@@ -47,7 +47,8 @@ $periodBootstrapRoute = in_array($bootstrapSyncPath, ['/api/code-access', '/api/
     || preg_match('~^/api/constancia/public/HC-\d{4}-\d{6}(?:\.cod)?$~', $bootstrapSyncPath) === 1;
 if (!$periodBootstrapRoute && preg_match('~^/(?:api/|hashcod-(?:workspace|file-vault|sync\.php)|toolbox-secure\.php)~', $bootstrapSyncPath)) {
     require_once __DIR__ . '/platform-period-lib.php';
-    platformPeriodGuard(!in_array($bootstrapSyncPath, ['/api/hashcod-tokenization', '/hashcod-tokenization.php', '/api/hashcod-review', '/api/hashcod-comments'], true));
+    // drawDB (AGPL-3.0) and its share backend are open to every active platform period, free or Pro.
+    platformPeriodGuard(!in_array($bootstrapSyncPath, ['/api/hashcod-tokenization', '/hashcod-tokenization.php', '/api/hashcod-review', '/api/hashcod-comments'], true) && strpos($bootstrapSyncPath, '/api/drawdb-share/') !== 0);
 }
 // The policy is a public HTML page, including old .php bookmarks. Normalize
 // only these exact aliases before the generic PHP-file denial. The full web

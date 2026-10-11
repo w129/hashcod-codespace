@@ -54,7 +54,7 @@ export default function DrawdbTool({ onClose, onPublish }) {
 
   useEffect(() => {
     alive.current = true;
-    // Probe the entry document first so a missing Pro period or a server without the build shows a clear message instead of a blank frame.
+    // Probe the entry document first so a missing platform period or a server without the build shows a clear message instead of a blank frame.
     fetch('/apps/drawdb/', { credentials: 'same-origin', method: 'HEAD' }).then(response => { if (alive.current) setState(response.ok ? 'ready' : response.status === 403 ? 'pro' : 'blocked'); }).catch(() => alive.current && setState('blocked'));
     const previous = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -67,7 +67,14 @@ export default function DrawdbTool({ onClose, onPublish }) {
     try {
       const data = await readBackup();
       if (!data.diagrams.length && !data.templates.length) { setNotice({ kind: 'error', text: 'Aún no hay diagramas que copiar.' }); return; }
-      const stored = onPublish ? await onPublish(new File([JSON.stringify(data)], `drawdb-copia-${data.exportedAt.slice(0, 10)}.json`, { type: 'application/json' })) : false;
+      const file = new File([JSON.stringify(data)], `drawdb-copia-${data.exportedAt.slice(0, 10)}.json`, { type: 'application/json' });
+      if (!onPublish) {                                              // no Files without Pro: hand the backup over as a download
+        const url = URL.createObjectURL(file), link = document.createElement('a');
+        link.href = url; link.download = file.name; document.body.appendChild(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+        setNotice({ kind: 'ok', text: `Copia descargada (${data.diagrams.length} diagrama(s)). Con «Restaurar copia» la vuelves a cargar.` });
+        return;
+      }
+      const stored = await onPublish(file);
       setNotice(stored ? { kind: 'ok', text: `Copia guardada en Files (${data.diagrams.length} diagrama(s)).` } : { kind: 'error', text: 'No se guardó la copia. Revisa el aviso de Files.' });
     } catch (failure) { setNotice({ kind: 'error', text: failure.message || 'No se pudo crear la copia.' }); }
   }, [onPublish]);
@@ -89,7 +96,7 @@ export default function DrawdbTool({ onClose, onPublish }) {
         <div className="htk-title-group"><span className="htk-mark"><DrawdbIcon /></span>
           <div><span className="htk-eyebrow">Hashcod · drawDB</span><h2 id="hdd-title">Diagramas de base de datos</h2></div></div>
         <div className="hdd-actions">
-          <button type="button" className="htk-button" disabled={state !== 'ready'} onClick={saveBackup}>Copia en Files</button>
+          <button type="button" className="htk-button" disabled={state !== 'ready'} onClick={saveBackup}>{onPublish ? 'Copia en Files' : 'Descargar copia'}</button>
           <button type="button" className="htk-button" disabled={state !== 'ready'} onClick={() => picker.current?.click()}>Restaurar copia</button>
           <input ref={picker} type="file" accept="application/json,.json" hidden onChange={event => { restoreBackup(event.target.files?.[0]); event.target.value = ''; }} />
           <a className="htk-button" href={APP} target="_blank" rel="noopener noreferrer">Abrir en pestaña nueva</a>
@@ -101,7 +108,7 @@ export default function DrawdbTool({ onClose, onPublish }) {
         {state === 'ready' && <iframe key={frameKey} className="hdd-frame" title="drawDB: editor de diagramas de base de datos" src={APP}
           sandbox="allow-scripts allow-same-origin allow-downloads allow-modals allow-popups allow-forms" allow="clipboard-read; clipboard-write" />}
         {state === 'loading' && <p className="htk-muted hdd-note" role="status">Cargando drawDB…</p>}
-        {state === 'pro' && <p className="htk-error hdd-note" role="alert">Tu periodo Pro no está activo.</p>}
+        {state === 'pro' && <p className="htk-error hdd-note" role="alert">Inicia la sesión en la plataforma (Entrar Gratis) para usar drawDB.</p>}
         {state === 'blocked' && <p className="htk-error hdd-note" role="alert">drawDB no está disponible en este servidor (falta compilarlo). Revisa el despliegue.</p>}
       </div>
       <footer className="htk-footer"><span className="htk-muted">

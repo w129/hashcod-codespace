@@ -132,11 +132,37 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     assert(info.deep.status === 200 && /html/.test(info.deep.type) && /default-src 'none'/.test(info.deep.csp) && info.deep.xfo === 'SAMEORIGIN', 'client routes fall back to the app under its own strict CSP');
     assert(info.trav.status !== 200 || !/<\?php/.test(info.trav.text), 'no path traversal');
     assert.equal(info.post, 405, 'only GET/HEAD');
-    // without a Pro period the app files are closed
+    // no platform period at all: closed. A FREE period (no Pro subscription): drawDB (AGPL software) stays usable, paid tools stay closed
     const anon = await browser.newContext(); const ap = await anon.newPage();
     const status = (await ap.goto(target + 'apps/drawdb/editor')).status();
-    assert.equal(status === 403 || status === 401 || status === 302, true, 'no Pro period: closed (' + status + ')');
+    assert.equal(status === 403 || status === 401 || status === 302, true, 'no platform period: closed (' + status + ')');
     await anon.close();
+    const free = await browser.newContext({ locale: 'en-US' });
+    const exp2 = Math.floor(Date.now() / 1000) + 86400, host2 = `127.0.0.1:${appPort}`;
+    await free.addCookies([
+      { name: 'hashcod_platform_period_v1', value: seal({ kind: 'platform-period-v1', host: host2, state: 'active', days: 10, expiresAt: exp2, token: 't' }), url: target, httpOnly: true, sameSite: 'Strict' },
+      (await page.context().cookies()).find(c => c.name === 'hashcod_policy_consent_v1')]);
+    const fp = await free.newPage();
+    const opened = await fp.goto(target + 'apps/drawdb/editor');
+    assert.equal(opened.status(), 200, 'free period: drawDB opens (' + opened.status() + ')');
+    const freeApi = await fp.evaluate(async () => ({
+      share: (await fetch('/api/drawdb-share/gists', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ filename: 'share.json', content: '{}' }) })).status,
+      paid: (await fetch('/api/backend-runtime/status', { credentials: 'same-origin' })).status,
+    }));
+    assert.equal(freeApi.share, 201, 'free period: the share backend works');
+    assert.equal(freeApi.paid, 403, 'free period: Pro tools stay closed (the guard still distinguishes)');
+    // the Toolbook circle 1-4 opens the tool for a free period too (no "requires Pro" interception)
+    const up = await free.newPage();
+    await up.route('**/api/platform-period', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, state: 'active', days: 10, expiresAt: exp2, serverNow: Math.floor(Date.now() / 1000) }) }));
+    await up.route('**/api/hashcod-shared-*', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, files: [], state: {}, text: '', updatedAt: 0 }) }));
+    let proRequired = false; await up.exposeFunction('markProRequired', () => { proRequired = true; });
+    await up.addInitScript(() => window.addEventListener('hashcod:pro-required', () => window.markProRequired()));
+    await up.goto(target, { waitUntil: 'domcontentloaded' });
+    await up.waitForSelector('.htb-slot--tool[data-slot="1-4"]', { timeout: 20000 });
+    await up.click('.htb-slot--tool[data-slot="1-4"]');
+    await up.waitForSelector('#d5DrawdbTool iframe.hdd-frame', { timeout: 20000 });
+    assert.equal(proRequired, false, 'drawDB does not ask for Pro');
+    await free.close();
     await page.keyboard.press('Escape');
     console.log('drawDB tool: OK');
   } catch (e) { console.error(e); process.exitCode = 1; }

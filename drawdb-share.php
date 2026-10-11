@@ -11,8 +11,8 @@
  *   GET    /gists/{id}/file/{file}/compare/{a}/{b} -> {data:{contentA, contentB}}
  *   DELETE /gists/{id}
  *
- * Ids are 128-bit random tokens: whoever has the link can read and change that diagram (like a secret gist). Access to the API is the
- * platform's Pro period (router guard); writes also need a same-origin request and are rate limited. Storage: data_storage/drawdb-share/.
+ * Ids are 128-bit random tokens: whoever has the link can read and change that diagram (like a secret gist). Access to the API is any active
+ * platform period (free or Pro; router guard); writes also need a same-origin request and are rate limited. Storage: data_storage/drawdb-share/.
  */
 
 const DRAWDB_SHARE_MAX_CONTENT = 2097152;   // 2 MB per version

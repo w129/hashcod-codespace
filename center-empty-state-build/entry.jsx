@@ -1939,18 +1939,26 @@ function CenterWorkspaceEmptyState() {
   const [tokenizationOpen, setTokenizationOpen] = useState(false);
   const [reviewOpen, setReviewOpen] = useState(false);
   const [skillChatOpen, setSkillChatOpen] = useState(false);
+  // drawDB is AGPL software and is not a paid benefit: without Pro (where the Files tools below are not mounted) it opens from here.
+  const [freeDrawdbOpen, setFreeDrawdbOpen] = useState(false);
+  useEffect(() => {
+    if (pro) return undefined;
+    const open = () => setFreeDrawdbOpen(true);
+    window.addEventListener("hashcod:drawdb-open", open);
+    return () => window.removeEventListener("hashcod:drawdb-open", open);
+  }, [pro]);
   useEffect(() => {
     if (pro) return undefined;
     const needPro = () => window.dispatchEvent(new CustomEvent("hashcod:pro-required"));
     window.addEventListener("hashcod:notebook-open", needPro);
     window.addEventListener("hashcod:diagrams-open", needPro);
     window.addEventListener("hashcod:backend-open", needPro);
-    window.addEventListener("hashcod:drawdb-open", needPro);
-    return () => { window.removeEventListener("hashcod:drawdb-open", needPro); window.removeEventListener("hashcod:notebook-open", needPro); window.removeEventListener("hashcod:diagrams-open", needPro); window.removeEventListener("hashcod:backend-open", needPro); };
+    return () => { window.removeEventListener("hashcod:notebook-open", needPro); window.removeEventListener("hashcod:diagrams-open", needPro); window.removeEventListener("hashcod:backend-open", needPro); };
   }, [pro]);
 
   return (
     <>
+      {!pro && freeDrawdbOpen && <DrawdbTool onClose={() => setFreeDrawdbOpen(false)} />}
       <EmptyState
         className="hashcod-files-empty-state"
         label="VC"

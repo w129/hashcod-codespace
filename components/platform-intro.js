@@ -32,11 +32,13 @@
   button.innerHTML = svg + '<span class="hpi-sr">Entrar a la plataforma</span>';
   var logo = doc.createElement('img');
   logo.className = 'hpi-logo';
-  logo.src = base + 'assets/intro/hashcod-logo.webp?v=20261010-8';
+  logo.src = base + 'assets/intro/hashcod-logo.webp?v=20261011-9';
   logo.width = 778; logo.height = 154; logo.decoding = 'async';
   logo.alt = 'Hashcod Codespace · PSOT · Registro de comprobación';
   stage.appendChild(canvas); root.appendChild(stage); root.appendChild(logo); root.appendChild(button);
-  body.insertBefore(root, body.firstChild);
+  // Child of <html>, not of <body>: a transform, filter or contain on <body> (or an ancestor) would otherwise become the containing block of
+  // this fixed overlay and shrink it to the body's box, leaving a strip of the platform visible beside and below the welcome.
+  doc.documentElement.appendChild(root);
 
   // Keep the platform behind the welcome out of reach of the keyboard and screen readers until it lifts.
   var held = [], html = doc.documentElement, saved = [html.style.overflow, body.style.overflow];
@@ -57,7 +59,7 @@
   // Live background: Wire Terrain (WebGL). If WebGL or the script is unavailable the black welcome stays.
   var terrain = null;
   var engine = doc.createElement('script');
-  engine.src = base + 'components/platform-intro-terrain.js?v=20261010-8';
+  engine.src = base + 'components/platform-intro-terrain.js?v=20261011-9';
   engine.async = true;
   engine.onload = function () {
     if (root.parentNode && window.HashcodPlatformIntroTerrain && !leaving) terrain = window.HashcodPlatformIntroTerrain.start({ root: root, canvas: canvas });

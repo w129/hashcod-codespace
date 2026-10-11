@@ -121,6 +121,7 @@
     resize();
     var ro = window.ResizeObserver ? new ResizeObserver(resize) : null;
     if (ro) ro.observe(root); else window.addEventListener('resize', resize);
+    window.addEventListener('resize', resize);   // some embeds (previews, split panes) change the window without resizing the observed box
 
     var pointer = { nx: 0, ny: 0, active: false, presence: 0 };
     var cam = { yaw: 0, roll: 0, lift: 0, init: false };
@@ -235,7 +236,8 @@
     return {
       stop: function () {
         stopped = true; cancelAnimationFrame(raf);
-        if (ro) ro.disconnect(); else window.removeEventListener('resize', resize);
+        if (ro) ro.disconnect();
+        window.removeEventListener('resize', resize);
         root.removeEventListener('pointermove', onMove); root.removeEventListener('pointerleave', onLeave);
       }
     };

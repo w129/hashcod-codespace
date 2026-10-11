@@ -64,6 +64,14 @@ async function waitFor(page,predicate,arg,options){
     assert.equal(m.z, '2147483647'); assert.equal(m.over, 'hidden', 'the page behind does not scroll');
     assert.equal(await page.locator('#d5CenterEmptyStateAction').evaluate(el => el.closest('[inert]') !== null), true, 'the platform is inert behind the welcome');
   }
+  // A transform / filter / contain on <body> must not shrink the welcome (the overlay lives under <html>, not inside <body>).
+  await page.setViewportSize({ width: 1920, height: 930 });
+  await page.goto(target + '?intro=1', { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('#hashcodPlatformIntro .hpi-terrain', { state: 'attached' });
+  await page.evaluate(() => { const st = document.body.style; st.setProperty('transform', 'scale(.9375)'); st.setProperty('transform-origin', '0 0'); st.setProperty('filter', 'saturate(1)'); st.setProperty('contain', 'paint'); st.setProperty('width', '1800px'); st.setProperty('height', '900px'); });   // CSSOM: inline <style> is blocked by the page CSP
+  await page.waitForTimeout(700);
+  const trapped = await page.evaluate(() => { const b = document.querySelector('#hashcodPlatformIntro').getBoundingClientRect(); return [b.left, b.top, b.width, b.height, innerWidth, innerHeight, document.querySelector('#hashcodPlatformIntro').parentElement.tagName]; });
+  assert.deepEqual(trapped, [0, 0, 1920, 930, 1920, 930, 'HTML'], 'the welcome still fills the window when <body> is transformed');
   // The logo is white on a transparent background (no plate): corners clear, ink white.
   await page.goto(target + '?intro=1', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => document.querySelector('.hpi-logo')?.complete);

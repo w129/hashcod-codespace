@@ -1123,6 +1123,12 @@ function securityBootstrap($mode = 'web') {
         return;
     }
 
+    // The bundled PSOT forms are static, read-only PDFs behind the Pro-period guard: they must not be starved (or challenged) by the
+    // shared API burst budget that the rest of the page consumes while it loads.
+    if (strpos($uri, '/api/forms-library/') === 0 && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') {
+        return;
+    }
+
     // Rate limit adaptativo para API con desafío Turnstile
     if ($mode === 'api' || strpos($uri, '/api/') === 0) {
         $resGlobal = securityRateAllowSliding('api_global', 120, 60);

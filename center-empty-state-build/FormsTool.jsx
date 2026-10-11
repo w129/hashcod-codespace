@@ -17,6 +17,7 @@ const ALL = FORM_CATEGORIES.flatMap(category => category.forms.map(([code, title
 
 export default function FormsTool({ onClose }) {
   const [query, setQuery] = useState('');
+  const [reloadKey, setReloadKey] = useState(0);
   const [selected, setSelected] = useState(ALL[0]);
   const [openCategory, setOpenCategory] = useState(FORM_CATEGORIES[0].id);
   const [blob, setBlob] = useState(null);
@@ -34,8 +35,9 @@ export default function FormsTool({ onClose }) {
 
   useEffect(() => {
     const controller = new AbortController();
+    let timer = 0;
     setBlob(null); setError(''); setLoading(true);
-    fetch(url(selected.code), { credentials: 'same-origin', signal: controller.signal })
+    const load = attempt => fetch(url(selected.code), { credentials: 'same-origin', signal: controller.signal })
       .then(response => {
         if (!response.ok) throw new Error(String(response.status));
         return response.blob();
@@ -43,11 +45,15 @@ export default function FormsTool({ onClose }) {
       .then(file => { setBlob(file); setLoading(false); })
       .catch(failure => {
         if (failure.name === 'AbortError') return;
-        setError(failure.message === '403' || failure.message === '402' ? 'Tu periodo Pro no está activo.' : 'No se pudo cargar el formulario.');
+        const code = failure.message;
+        if (code === '403' || code === '402') { setError('Tu periodo Pro no está activo.'); setLoading(false); return; }
+        if (code !== '404' && attempt < 3) { timer = setTimeout(() => load(attempt + 1), 1200 * attempt); return; }   // 429 / 5xx / network: retry with backoff
+        setError(code === '404' ? 'Este formulario no está disponible en el servidor.' : 'No se pudo cargar el formulario. Revisa tu conexión e inténtalo de nuevo.');
         setLoading(false);
       });
-    return () => controller.abort();
-  }, [selected]);
+    load(1);
+    return () => { controller.abort(); clearTimeout(timer); };
+  }, [selected, reloadKey]);
 
   const needle = norm(query.trim());
   const groups = useMemo(() => FORM_CATEGORIES
@@ -75,7 +81,7 @@ export default function FormsTool({ onClose }) {
           <div><span className="htk-eyebrow">Hashcod · PSOT</span><h2 id="hfm-title">Formularios</h2></div></div>
         <button className="htk-icon-button" type="button" aria-label="Cerrar" onClick={onClose}>×</button>
       </header>
-      {error && <p className="htk-error" role="alert">{error}</p>}
+      {error && <p className="htk-error" role="alert">{error} <button type="button" className="htk-button" onClick={() => setReloadKey(key => key + 1)}>Reintentar</button></p>}
       <div className="hfm-body">
         <nav className="hfm-list" aria-label="Formularios por categoría">
           <input className="hfm-search" type="search" data-autofocus maxLength={80} placeholder={`Buscar entre ${ALL.length} formularios`} aria-label="Buscar formulario"

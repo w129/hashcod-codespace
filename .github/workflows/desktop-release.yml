@@ -55,6 +55,13 @@ jobs:
           npm install --no-audit --no-fund
           npm run build
 
+      - name: Build drawDB (AGPL-3.0) for the desktop package
+        working-directory: third_party/drawdb
+        run: |
+          npm ci --no-audit --no-fund --ignore-scripts
+          DRAWDB_BASE=/apps/drawdb/ sh scripts/build.sh ../../apps/drawdb
+          test -s ../../apps/drawdb/index.html
+
       - name: Verify file previews and free checkout session
         run: |
           node tests/e2e/test_skill_chat_preview.cjs

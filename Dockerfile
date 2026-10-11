@@ -153,6 +153,13 @@ RUN cd /var/www/html/center-empty-state-build \
     && test -s /var/www/html/components/center-empty-state.bundle.css \
     && rm -rf /var/www/html/center-empty-state-build/node_modules /root/.npm
 
+# Build drawDB (AGPL-3.0, third_party/drawdb) to /apps/drawdb; its source stays in the image and is offered at /apps/drawdb/source.tar.gz.
+RUN cd /var/www/html/third_party/drawdb \
+    && npm ci --no-fund --no-audit --ignore-scripts \
+    && DRAWDB_BASE=/apps/drawdb/ sh scripts/build.sh /var/www/html/apps/drawdb \
+    && test -s /var/www/html/apps/drawdb/index.html \
+    && rm -rf /var/www/html/third_party/drawdb/node_modules /root/.npm
+
 # Build the Animate UI / Motion TOTP dialog that protects File Vault objects.
 RUN cd /var/www/html/file-vault-totp-build \
     && npm install --no-fund --no-audit \

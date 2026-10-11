@@ -1,0 +1,77 @@
+<?php
+/**
+ * drawDB (https://github.com/drawdb-io/drawdb, AGPL-3.0) served inside the platform at /apps/drawdb/.
+ *
+ *   GET /apps/drawdb/...              the built app (apps/drawdb/, produced by third_party/drawdb/scripts/build.sh), SPA fallback to index.html
+ *   GET /apps/drawdb/source.tar.gz    Corresponding Source of the served build (AGPL-3.0 §13), straight from third_party/drawdb
+ *
+ * Access is the platform's Pro period. The app is static, runs entirely in the browser (diagrams live in the user's IndexedDB) and gets its own
+ * strict CSP: only its own files, no network, so it cannot call out even though it shares the platform's origin (it needs that for IndexedDB).
+ */
+
+const DRAWDB_PREFIX = '/apps/drawdb/';
+
+function drawdbRoot(): string { return __DIR__ . '/apps/drawdb'; }
+
+function drawdbHeaders(string $type, bool $html): void {
+    header('Content-Type: ' . $type);
+    header('X-Content-Type-Options: nosniff');
+    header('Referrer-Policy: no-referrer');
+    header('X-Frame-Options: SAMEORIGIN');
+    header("Content-Security-Policy: default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; frame-ancestors 'self'");
+    header($html ? 'Cache-Control: no-cache' : 'Cache-Control: private, max-age=31536000, immutable');
+}
+
+function drawdbSendFile(string $path, string $uri): void {
+    static $mimes = ['html' => 'text/html; charset=utf-8', 'js' => 'application/javascript; charset=utf-8', 'mjs' => 'application/javascript; charset=utf-8', 'css' => 'text/css; charset=utf-8',
+        'json' => 'application/json; charset=utf-8', 'map' => 'application/json; charset=utf-8', 'svg' => 'image/svg+xml', 'png' => 'image/png', 'jpg' => 'image/jpeg', 'ico' => 'image/x-icon',
+        'woff' => 'font/woff', 'woff2' => 'font/woff2', 'ttf' => 'font/ttf', 'txt' => 'text/plain; charset=utf-8', 'wasm' => 'application/wasm'];
+    $ext = strtolower(pathinfo($path, PATHINFO_EXTENSION));
+    $html = $ext === 'html';
+    drawdbHeaders($mimes[$ext] ?? 'application/octet-stream', $html || !str_contains($uri, '/assets/') && !str_contains($uri, '/monaco/'));
+    header('Content-Length: ' . (int)filesize($path));
+    while (ob_get_level()) ob_end_clean();
+    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'HEAD') readfile($path);
+}
+
+/** Streams a gzip tarball of the vendored source (no node_modules / build output). Returns false when `tar` is unavailable. */
+function drawdbSendSource(): bool {
+    $dir = __DIR__ . '/third_party';
+    if (!is_dir($dir . '/drawdb')) return false;
+    $cmd = 'tar -czf - --exclude=node_modules --exclude=dist -C ' . escapeshellarg($dir) . ' drawdb 2>/dev/null';
+    $proc = @popen($cmd, 'r');
+    if (!$proc) return false;
+    header('Content-Type: application/gzip');
+    header('Content-Disposition: attachment; filename="drawdb-hashcod-source.tar.gz"');
+    header('Cache-Control: private, no-store');
+    header('X-Content-Type-Options: nosniff');
+    while (ob_get_level()) ob_end_clean();
+    while (!feof($proc)) { echo fread($proc, 65536); flush(); }
+    pclose($proc);
+    return true;
+}
+
+/** Returns true when the request was answered. */
+function drawdbServe(string $uri): bool {
+    if ($uri !== rtrim(DRAWDB_PREFIX, '/') && strpos($uri, DRAWDB_PREFIX) !== 0) return false;
+    if (!in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)) { http_response_code(405); header('Allow: GET, HEAD'); return true; }
+    require_once __DIR__ . '/platform-period-lib.php';
+    platformPeriodGuard(true);                                                  // Pro period, same as the other Toolbook tools
+    if ($uri === rtrim(DRAWDB_PREFIX, '/')) { header('Location: ' . DRAWDB_PREFIX . 'editor', true, 302); return true; }
+    $rel = substr($uri, strlen(DRAWDB_PREFIX));
+    if ($rel === 'source.tar.gz') {
+        if (!drawdbSendSource()) { http_response_code(501); header('Content-Type: text/plain; charset=utf-8'); echo "El código fuente está en third_party/drawdb del repositorio de la plataforma.\n"; }
+        return true;
+    }
+    $root = realpath(drawdbRoot());
+    if ($root === false || !is_file($root . '/index.html')) {
+        http_response_code(503); header('Content-Type: text/plain; charset=utf-8'); header('Cache-Control: no-store');
+        echo "drawDB no está compilado en este servidor (third_party/drawdb/scripts/build.sh).\n";
+        return true;
+    }
+    $file = $rel === '' ? false : realpath($root . '/' . $rel);
+    if ($file !== false && is_file($file) && strpos($file, $root . DIRECTORY_SEPARATOR) === 0) { drawdbSendFile($file, $uri); return true; }
+    if ($rel !== '' && pathinfo($rel, PATHINFO_EXTENSION) !== '') { http_response_code(404); header('Content-Type: text/plain; charset=utf-8'); echo "No encontrado\n"; return true; }   // a missing asset is a 404, not the app
+    drawdbSendFile($root . '/index.html', DRAWDB_PREFIX . 'index.html');                                       // client-side routes (/editor, /editor/diagrams/…)
+    return true;
+}

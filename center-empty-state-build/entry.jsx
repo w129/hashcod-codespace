@@ -19,6 +19,7 @@ import FormsIcon from './FormsIcon';
 import SealTool from './SealTool';
 import DiagramTool from './DiagramTool';
 import BackendTool from './BackendTool';
+import DrawdbTool from './DrawdbTool';
 import SealIcon from './SealIcon';
 import ReviewChat from './ReviewChat';
 import { ReviewIcon } from './ReviewIcons';
@@ -1500,6 +1501,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
   const [notebookOpen, setNotebookOpen] = useState(false);
   const [diagramsOpen, setDiagramsOpen] = useState(false);
   const [backendOpen, setBackendOpen] = useState(false);
+  const [drawdbOpen, setDrawdbOpen] = useState(false);
   const inputRef = useRef(null);
   const reduce = useReducedMotion() ?? false;
 
@@ -1508,10 +1510,12 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
     const openNotebook = () => setNotebookOpen(true);
     const openDiagrams = () => setDiagramsOpen(true);
     const openBackend = () => setBackendOpen(true);
+    const openDrawdb = () => setDrawdbOpen(true);
     window.addEventListener("hashcod:notebook-open", openNotebook);
     window.addEventListener("hashcod:diagrams-open", openDiagrams);
     window.addEventListener("hashcod:backend-open", openBackend);
-    return () => { window.removeEventListener("hashcod:notebook-open", openNotebook); window.removeEventListener("hashcod:diagrams-open", openDiagrams); window.removeEventListener("hashcod:backend-open", openBackend); };
+    window.addEventListener("hashcod:drawdb-open", openDrawdb);
+    return () => { window.removeEventListener("hashcod:drawdb-open", openDrawdb); window.removeEventListener("hashcod:notebook-open", openNotebook); window.removeEventListener("hashcod:diagrams-open", openDiagrams); window.removeEventListener("hashcod:backend-open", openBackend); };
   }, []);
 
   const refresh = async () => {
@@ -1913,6 +1917,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       {modal}
       {notebookOpen && <NotebookTool files={files} loading={loadingFiles} onRefresh={refresh} onPublish={file => saveFiles([file])} onClose={() => setNotebookOpen(false)} />}
       {diagramsOpen && <DiagramTool onPublish={file => saveFiles([file])} onClose={() => setDiagramsOpen(false)} />}
+      {drawdbOpen && <DrawdbTool onClose={() => setDrawdbOpen(false)} />}
       {backendOpen && <BackendTool onClose={() => setBackendOpen(false)} />}
       {formsOpen && <FormsTool onClose={() => setFormsOpen(false)} />}
       {sealOpen && <SealTool onClose={() => setSealOpen(false)} />}
@@ -1940,7 +1945,8 @@ function CenterWorkspaceEmptyState() {
     window.addEventListener("hashcod:notebook-open", needPro);
     window.addEventListener("hashcod:diagrams-open", needPro);
     window.addEventListener("hashcod:backend-open", needPro);
-    return () => { window.removeEventListener("hashcod:notebook-open", needPro); window.removeEventListener("hashcod:diagrams-open", needPro); window.removeEventListener("hashcod:backend-open", needPro); };
+    window.addEventListener("hashcod:drawdb-open", needPro);
+    return () => { window.removeEventListener("hashcod:drawdb-open", needPro); window.removeEventListener("hashcod:notebook-open", needPro); window.removeEventListener("hashcod:diagrams-open", needPro); window.removeEventListener("hashcod:backend-open", needPro); };
   }, [pro]);
 
   return (

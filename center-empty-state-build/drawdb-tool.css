@@ -1,0 +1,6 @@
+/* drawDB tool: the app fills the shell. */
+.hdd { width: min(1500px, 100%); height: min(940px, calc(100dvh - 24px)); }
+.hdd-actions { display: flex; gap: 8px; align-items: center; }
+.hdd-stage { flex: 1 1 auto; min-height: 0; display: flex; background: #f4f4f5; }
+.hdd-frame { flex: 1 1 auto; width: 100%; height: 100%; border: 0; background: #fff; }
+.hdd-note { margin: auto; padding: 24px; text-align: center; }

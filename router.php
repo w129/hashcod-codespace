@@ -189,6 +189,12 @@ if (strpos($uri, '/health/') === 0 || strpos($uri, '/_cron/') === 0) {
     if (hashcodHealthServe($uri) || hashcodCronServe($uri)) exit;
 }
 
+// drawDB (AGPL-3.0) app files and its source offer, behind the Pro-period guard (see drawdb-app.php).
+if ($uri === '/apps/drawdb' || strpos($uri, '/apps/drawdb/') === 0) {
+    require_once __DIR__ . '/drawdb-app.php';
+    if (drawdbServe($uri)) exit;
+}
+
 // Constancia verification page and issuer DID document: public by design (QR codes and did:web resolvers).
 if ($uri === '/.well-known/did.json' || preg_match('~^/verify/HC-\d{4}-\d{6}$~', $uri) === 1) {
     require __DIR__ . '/constancia.php';

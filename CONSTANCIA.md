@@ -60,3 +60,7 @@ Genera otra con `seal-keygen.php <nuevo-id>`, cambia las dos variables y añade 
 
 
 **Archivo tokenizado:** al elegirlo y al emitir, la herramienta lo muestra (imagen, texto, audio/vídeo, o nombre, tamaño y hash) desde la memoria del navegador; nunca se sube. La constancia solo guarda su huella SHA-512.
+
+**Llave y DID automáticos:** si no defines `HASHCOD_SEAL_ED25519_SEED_B64`, la plataforma genera una llave Ed25519 la primera vez (`data_storage/constancia/issuer.seed`, 0600), publica su clave pública en `/.well-known/did.json` y conserva todas las claves públicas que haya generado (`keys.json`) para que las constancias antiguas sigan verificando. Si defines la variable, esa llave tiene prioridad (más seguro: la semilla no vive en disco).
+
+**Copia externa (siempre guardadas):** con Supabase configurado, cada constancia emitida o revocada y el libro (ledger) se copian a Storage (`constancia/…`); la semilla automática se copia **cifrada** con la clave de datos de la plataforma (`L8_DATA_ENCRYPTION_KEY`: fíjala, o la copia no se podrá descifrar tras un redeploy). Si el servidor arranca con la base vacía (sin volumen), se reconstruye desde la copia —libro primero, comprobando su cadena de hashes— y la numeración continúa. Si Storage no responde, la constancia queda en cola (`mirror-pending.json`) y se reintenta. Pruebas: `php tests/test_constancia_store.php`.

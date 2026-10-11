@@ -276,7 +276,8 @@ export default function SealTool({ onClose }) {
             <AccordionItem value="generated">
               <AccordionTrigger showArrow>Lo que genera la herramienta (no editable)</AccordionTrigger>
               <AccordionContent keepRendered={false}><ul className="hst-generated">{GENERATED.map(item => <li key={item}>{item}</li>)}</ul>
-                <p className="htk-muted">Emisor: {info.issuerDid}#{info.keyId} · plantilla {info.template}</p></AccordionContent>
+                <p className="htk-muted">Emisor: {info.issuerDid}#{info.keyId} · plantilla {info.template}</p>
+                <p className="htk-muted">{info.autoKey ? 'Llave del emisor creada automáticamente por la plataforma.' : 'Llave del emisor tomada de la configuración del servidor.'} Copia externa de las constancias: <b>{info.mirror ? 'activa (se restauran solas si el servidor se reinicia)' : 'no configurada: depende del volumen del servidor'}</b>.</p></AccordionContent>
             </AccordionItem>
           </Accordion>
           <div className="hst-actions"><button type="submit" className="htk-button htk-button--primary" disabled={busy || !!hashing}>{busy ? 'Firmando y sellando…' : 'Emitir constancia'}</button></div>

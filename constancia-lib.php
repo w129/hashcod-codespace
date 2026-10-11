@@ -62,6 +62,7 @@ function constanciaDomain(): string {
 }
 function constanciaIssuerDid(): string { return 'did:web:' . constanciaDomain(); }
 function constanciaKeyId(): string {
+    if (!constanciaEnvSeedConfigured() && ($auto = constanciaAutoKeypair()) !== null) return constanciaAutoKeyId(sodium_crypto_sign_publickey($auto));
     $k = constanciaEnv('HASHCOD_SEAL_KEY_ID', 'key-2026-01');
     return preg_match('/^[A-Za-z0-9._-]{3,60}$/', $k) ? $k : 'key-2026-01';
 }
@@ -78,10 +79,12 @@ function constanciaCaFile(): ?string {
     return null;
 }
 function constanciaDataDir(): string {
-    $dir = __DIR__ . '/data_storage/constancia';
+    $dir = constanciaEnv('HASHCOD_SEAL_DATA_DIR') ?: __DIR__ . '/data_storage/constancia';
     if (!is_dir($dir)) @mkdir($dir, 0700, true);
     return $dir;
 }
+
+require_once __DIR__ . '/constancia-store.php';
 
 /* ---------- JCS (RFC 8785), base58btc, hex helpers ---------- */
 
@@ -168,7 +171,7 @@ function constanciaMerkleRoot(array $manifest): string {
 
 function constanciaIssuerKeypair(): ?string {
     $seed = base64_decode(constanciaEnv('HASHCOD_SEAL_ED25519_SEED_B64'), true);
-    if (!is_string($seed) || strlen($seed) !== SODIUM_CRYPTO_SIGN_SEEDBYTES) return null;
+    if (!is_string($seed) || strlen($seed) !== SODIUM_CRYPTO_SIGN_SEEDBYTES) return constanciaAutoKeypair();   // no env seed: the platform creates its own
     return sodium_crypto_sign_seed_keypair($seed);
 }
 
@@ -192,6 +195,7 @@ function constanciaDidDocument(): array {
     }
     $history = __DIR__ . '/config/seal-did-keys.json';
     $rows = is_readable($history) ? json_decode((string)file_get_contents($history), true) : [];
+    $rows = array_merge(is_array($rows) ? $rows : [], constanciaPublicKeys());     // keys the platform generated itself (all stay valid for old certificates)
     foreach (is_array($rows) ? $rows : [] as $row) {
         $kid = (string)($row['id'] ?? '');
         $mb = (string)($row['publicKeyMultibase'] ?? '');
@@ -363,6 +367,7 @@ function constanciaDb(): PDO {
     // Append-only: rows of the ledger can never be changed or removed.
     $pdo->exec('CREATE TRIGGER IF NOT EXISTS ledger_no_update BEFORE UPDATE ON ledger BEGIN SELECT RAISE(ABORT, "ledger is append-only"); END;
         CREATE TRIGGER IF NOT EXISTS ledger_no_delete BEFORE DELETE ON ledger BEGIN SELECT RAISE(ABORT, "ledger is append-only"); END;');
+    constanciaStoreMaintenance($pdo);   // rebuilds an empty database from the mirror, retries queued mirror writes
     return $pdo;
 }
 
@@ -607,6 +612,7 @@ function constanciaSeal(array $in): array {
         $pdo->exec('ROLLBACK');
         throw $err;
     }
+    constanciaMirrorCertificate($pdo, $number);   // off-container copy; queued for retry if the mirror is unreachable
     return ['number' => $number, 'fingerprint' => $fingerprint, 'genTime' => $stamp['genTime'], 'digest' => $c['digest'], 'merkleRoot' => $c['merkleRoot']];
 }
 

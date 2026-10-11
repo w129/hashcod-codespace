@@ -113,7 +113,7 @@ function constanciaHandleApi($uri): bool {
     if ($path === 'status' && $method === 'GET') {
         constanciaJson(['ok' => true, 'unlocked' => constanciaGateOpen(),
             'configured' => ['gate' => count(constanciaAllowedSignatureHashes()) > 0, 'issuer' => constanciaIssuerKeypair() !== null, 'tsa' => constanciaTsaUrl() !== ''] + constanciaCapabilities(),
-            'issuerDid' => constanciaIssuerDid(), 'domain' => constanciaDomain(), 'didUrl' => 'https://' . constanciaDomain() . '/.well-known/did.json', 'didHostMatches' => strtolower((string)preg_replace('/:\d+$/', '', (string)($_SERVER['HTTP_HOST'] ?? ''))) === constanciaDomain(), 'keyId' => constanciaKeyId(), 'declaration' => CONSTANCIA_DECLARATION, 'template' => CONSTANCIA_TEMPLATE_VERSION,
+            'issuerDid' => constanciaIssuerDid(), 'domain' => constanciaDomain(), 'mirror' => constanciaMirrorReady(), 'autoKey' => !constanciaEnvSeedConfigured(), 'didUrl' => 'https://' . constanciaDomain() . '/.well-known/did.json', 'didHostMatches' => strtolower((string)preg_replace('/:\d+$/', '', (string)($_SERVER['HTTP_HOST'] ?? ''))) === constanciaDomain(), 'keyId' => constanciaKeyId(), 'declaration' => CONSTANCIA_DECLARATION, 'template' => CONSTANCIA_TEMPLATE_VERSION,
             'assetTypes' => CONSTANCIA_ASSET_TYPES, 'aiUse' => CONSTANCIA_AI_USE]);
         return true;
     }
@@ -199,6 +199,7 @@ function constanciaHandleApi($uri): bool {
             $pdo->prepare("UPDATE constancias SET status='revocada', revoked_at=?, revoke_reason=? WHERE number=?")->execute([$at, $reason, $number]);
             $pdo->exec('COMMIT');
         } catch (Throwable $e) { $pdo->exec('ROLLBACK'); error_log('constancia revoke: ' . $e->getMessage()); constanciaJson(['ok' => false, 'error' => 'No se pudo revocar.'], 500); return true; }
+        constanciaMirrorCertificate($pdo, $number);
         constanciaJson(['ok' => true, 'number' => $number, 'status' => 'revocada']);
         return true;
     }

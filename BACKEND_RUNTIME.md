@@ -19,3 +19,6 @@ Railway: crea un servicio *Cron* (o un cron externo) con, por ejemplo cada 15 mi
 y una vez al día `…/_cron/diagram-cleanup`. En local o en el escritorio: `php scripts/cron.php <tarea>` (sin secreto, corre en el propio equipo).
 
 Paridad web ↔ escritorio: el mismo código corre en ambas ediciones (servidor PHP integrado); el escritorio no tiene planificador, así que usa el CLI.
+
+## Panel «Backend» en el Toolbook (tercer círculo, slot 1-3)
+`BackendTool.jsx` muestra en vivo las comprobaciones de dependencias (se actualiza cada 15 s), las URL de las sondas, el estado del cron externo y de la cola de copias de constancias, y permite **ejecutar ahora** cada tarea. API (detrás del periodo Pro): `GET /api/backend-runtime/status` y `POST /api/backend-runtime/run {task}` (cabecera `X-Requested-With` + mismo origen, 10 ejecuciones por minuto). Pruebas: `node tests/e2e/test_backend_tool_browser.js`. Local (escritorio): mismo código y mismas rutas; la prueba `127.0.0.1`/Electron queda pendiente.

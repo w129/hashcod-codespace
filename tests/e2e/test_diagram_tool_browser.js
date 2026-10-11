@@ -27,7 +27,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const slot = '.htb-slot--tool[data-slot="1-2"]';
     await page.waitForSelector(slot, { timeout: 20000 });
     assert.equal(await page.getAttribute(slot, 'aria-label'), 'Abrir Diagramas', 'Toolbook slot 1-2 is the diagrams tool');
-    assert.equal(await page.locator('.htb-slot--tool').count(), 2, 'two Toolbook tools now');
+    assert.equal(await page.locator('.htb-slot--tool').count(), 3, 'three Toolbook tools now');
     await page.click(slot);
     await page.waitForSelector('#d5DiagramTool');
 

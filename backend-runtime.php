@@ -120,6 +120,11 @@ function hashcodHealthServe(string $uri): bool {
 
 /* ------------------------------------------------------------------ 3. cron */
 
+/** Human description of each cron task (shown in the Toolbook panel). */
+function hashcodCronDescriptions(): array {
+    return ['constancia-mirror' => 'Vacía la cola de copias externas de las constancias.', 'diagram-cleanup' => 'Borra vistas previas y trabajos de diagramas caducados.'];
+}
+
 /** name => callable returning a short result array. Tasks must be idempotent and finish well under a minute. */
 function hashcodCronTasks(): array {
     return [
@@ -160,5 +165,48 @@ function hashcodCronServe(string $uri): bool {
     try { $result = $tasks[$task](); }
     catch (Throwable $e) { error_log('cron ' . $task . ': ' . $e->getMessage()); hashcodJsonResponse(['ok' => false, 'task' => $task, 'error' => 'Task failed'], 500); return true; }
     hashcodJsonResponse(['ok' => true, 'task' => $task, 'result' => $result]);
+    return true;
+}
+
+/* ------------------------------------------------------------------ Toolbook panel API (behind the Pro-period guard) */
+
+/**
+ *   GET  /api/backend-runtime/status   live dependency checks, cron tasks, post-response mode, queued mirror copies
+ *   POST /api/backend-runtime/run      {task}: runs one idempotent cron task now (same-origin XHR header required, rate limited)
+ */
+function backendRuntimeHandleApi($uri): bool {
+    $uri = (string)$uri;
+    if (strpos($uri, '/api/backend-runtime/') !== 0) return false;
+    $path = substr($uri, strlen('/api/backend-runtime/'));
+    $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+    if ($path === 'status' && $method === 'GET') {
+        [$status, $checks] = hashcodHealthRun(hashcodHealthChecks());
+        $pending = 0;
+        if (function_exists('constanciaPendingList') || is_file(__DIR__ . '/constancia-lib.php')) { require_once __DIR__ . '/constancia-lib.php'; $pending = count(constanciaPendingList()); }
+        hashcodJsonResponse(['ok' => true, 'status' => $status, 'checks' => $checks,
+            'probes' => ['/health/live', '/health/ready', '/health/startup'],
+            'cron' => ['secretConfigured' => strlen(hashcodCronSecret()) >= 24, 'path' => '/_cron/', 'tasks' => array_map(fn($name, $text) => ['name' => $name, 'description' => $text], array_keys(hashcodCronDescriptions()), array_values(hashcodCronDescriptions()))],
+            'after' => ['mode' => function_exists('fastcgi_finish_request') ? 'fastcgi' : 'content-length'],
+            'mirror' => ['configured' => function_exists('constanciaMirrorReady') ? constanciaMirrorReady() : false, 'pending' => $pending],
+            'checkedAt' => gmdate('Y-m-d\TH:i:s\Z')]);
+        return true;
+    }
+    if ($path === 'run' && $method === 'POST') {
+        if (!function_exists('mldsaOriginAllowed') || !mldsaOriginAllowed() || strcasecmp((string)($_SERVER['HTTP_X_REQUESTED_WITH'] ?? ''), 'XMLHttpRequest') !== 0) {
+            hashcodJsonResponse(['ok' => false, 'error' => 'Se requiere una solicitud del mismo origen.'], 403); return true;
+        }
+        $body = json_decode((string)file_get_contents('php://input', false, null, 0, 4096), true);
+        $task = is_array($body) ? (string)($body['task'] ?? '') : '';
+        $tasks = hashcodCronTasks();
+        if (!isset($tasks[$task])) { hashcodJsonResponse(['ok' => false, 'error' => 'Tarea desconocida.'], 404); return true; }
+        $limit = securityRateAllowSliding('backend_runtime_run', 10, 60);
+        if (empty($limit['allowed'])) { hashcodJsonResponse(['ok' => false, 'error' => 'Demasiadas ejecuciones seguidas. Espera un minuto.'], 429); return true; }
+        $t = microtime(true);
+        try { $result = $tasks[$task](); }
+        catch (Throwable $e) { error_log('backend-runtime run ' . $task . ': ' . $e->getMessage()); hashcodJsonResponse(['ok' => false, 'error' => 'La tarea falló.'], 500); return true; }
+        hashcodJsonResponse(['ok' => true, 'task' => $task, 'result' => $result, 'ms' => (int)round((microtime(true) - $t) * 1000)]);
+        return true;
+    }
+    hashcodJsonResponse(['ok' => false, 'error' => 'Ruta no encontrada'], 404);
     return true;
 }

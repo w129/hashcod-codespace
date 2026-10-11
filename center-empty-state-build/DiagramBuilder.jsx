@@ -1,19 +1,23 @@
 import React from 'react';
-import { KINDS, TREATMENTS } from './diagram-builder';
+import { REGISTRY, TREATMENTS } from './diagram-builder';
 import { SAMPLES } from './diagram-samples';
+import { DIAGRAM_GROUPS } from './diagram-types';
+import './diagram-kinds';
 
 // "Construir": the no-AI builder. Pure editors over a small model; diagram-builder.js turns the model into the skill's exact markup.
 const CARD_DOTS = ['coral', 'ink', 'muted', 'link', 'soft'];
-const KIND_SAMPLE = { graph: 'architecture', sequence: 'sequence', timeline: 'timeline', bar: 'bar', quadrant: 'quadrant', layers: 'layers', pyramid: 'pyramid' };
 const TREAT_OPTIONS = Object.entries(TREATMENTS).map(([id, t]) => [id, t.label]);
 const STYLE_OPTIONS = [['default', 'Normal'], ['accent', 'Acento'], ['link', 'HTTP / API']];
 const nextId = (list, prefix) => { let n = list.length + 1; while (list.some(item => item.id === prefix + n)) n += 1; return prefix + n; };
 
-export const sampleFor = kind => structuredClone(SAMPLES[kind === 'graph' ? 'architecture' : KIND_SAMPLE[kind] || kind]);
-export const emptyFor = kind => ({
-  graph: { kind, subtype: 'architecture', direction: 'LR', nodes: [], edges: [], zones: [] }, sequence: { kind, actors: [], messages: [] }, timeline: { kind, events: [] },
-  bar: { kind, bars: [] }, quadrant: { kind, axes: {}, corners: [], items: [] }, layers: { kind, layers: [] }, pyramid: { kind, orientation: 'pyramid', levels: [] },
-}[kind]);
+export const hasBuilder = id => !!(REGISTRY[id] || SAMPLES[id]);
+export const sampleFor = id => structuredClone(REGISTRY[id]?.sample || SAMPLES[id]);
+export function emptyFor(id) {
+  if (REGISTRY[id]) { const spec = REGISTRY[id].spec || {}; return { kind: id, ...Object.fromEntries((spec.lists || []).map(l => [l.key, []])) }; }
+  if (id === 'architecture' || id === 'flowchart') return { kind: 'graph', subtype: id, direction: id === 'flowchart' ? 'TB' : 'LR', nodes: [], edges: [], zones: [] };
+  return { sequence: { kind: id, actors: [], messages: [] }, timeline: { kind: id, events: [] }, bar: { kind: id, bars: [] }, quadrant: { kind: id, axes: {}, corners: [], items: [] },
+    layers: { kind: id, layers: [] }, pyramid: { kind: id, orientation: 'pyramid', levels: [] } }[id];
+}
 
 function Cell({ col, row, refs, onChange }) {
   const common = { 'aria-label': col.label, title: col.label };
@@ -44,6 +48,26 @@ const NODE_COLS = [{ key: 'name', label: 'Nombre', max: 40 }, { key: 'sub', labe
   { key: 'shape', label: 'Forma', type: 'select', options: [['box', 'Caja'], ['oval', 'Óvalo (inicio/fin)'], ['diamond', 'Rombo (decisión)']] }, { key: 'tag', label: 'Etiqueta', max: 5 }];
 const EDGE_COLS = [{ key: 'from', label: 'Origen', type: 'ref', ref: 'nodes' }, { key: 'to', label: 'Destino', type: 'ref', ref: 'nodes' }, { key: 'label', label: 'Texto (máx. 14)', max: 14 },
   { key: 'style', label: 'Estilo', type: 'select', options: STYLE_OPTIONS }, { key: 'dashed', label: 'Discontinua (opcional / retorno)', short: 'Discontinua', type: 'check' }];
+
+// Declarative editor for the registered kinds (spec: see diagram-kinds.js)
+function GenericEditor({ spec, model, set }) {
+  return <>
+    {(spec.fields || []).length > 0 && <div className="hdg-row">{spec.fields.map(f => <label key={f.key} className="hdg-field"><span>{f.label}</span>
+      {f.type === 'select' ? <select value={model[f.key] ?? ''} onChange={event => set({ [f.key]: event.target.value })}>{f.options.map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select>
+        : <input type={f.type === 'number' ? 'number' : 'text'} step="any" maxLength={f.max || 80} value={model[f.key] ?? ''} onChange={event => set({ [f.key]: f.type === 'number' ? (event.target.value === '' ? '' : Number(event.target.value)) : event.target.value })} />}</label>)}</div>}
+    {(spec.lists || []).map(list => <Rows key={list.key} title={list.title} hint={list.hint} list={model[list.key] || []} cols={list.cols} max={list.max}
+      refs={Object.fromEntries((spec.lists || []).map(l => [l.key, model[l.key] || []]))}
+      blank={items => ({ ...(list.blank || {}), id: nextId(items, list.key.slice(0, 1))  })}
+      onChange={next => {
+        const patch = { [list.key]: next };
+        for (const other of spec.lists) {                       // drop rows that point at a removed item
+          const refCols = other.cols.filter(c => c.type === 'ref' && c.ref === list.key);
+          if (refCols.length && other.key !== list.key) patch[other.key] = (model[other.key] || []).filter(row => refCols.every(c => !row[c.key] || next.some(n => n.id === row[c.key])));
+        }
+        set(patch);
+      }} />)}
+  </>;
+}
 
 const SPECS = {
   graph: m => <>
@@ -116,12 +140,11 @@ export default function DiagramBuilder({ kind, model, meta, variant, disabled, o
   const cards = meta.cards || [];
   const setCard = (i, patch) => onMeta({ ...meta, cards: cards.map((c, j) => (j === i ? { ...c, ...patch } : c)) });
   return <div className="hdg-build">
-    <label className="hdg-field"><span>Tipo de diagrama</span><select value={kind} disabled={disabled} onChange={event => onKind(event.target.value)}>{Object.entries(KINDS).map(([id, k]) => <option key={id} value={id}>{k.label}</option>)}</select>
-      <small>Hay más tipos (44) en «Crear con IA», la Galería y el Editor.</small></label>
+    <label className="hdg-field"><span>Tipo de diagrama</span><select value={kind} disabled={disabled} onChange={event => onKind(event.target.value)}>{DIAGRAM_GROUPS.map(group => <optgroup key={group.id} label={group.title}>{group.types.filter(([id]) => hasBuilder(id)).map(([id, label]) => <option key={id} value={id}>{label}</option>)}</optgroup>)}</select></label>
     <div className="hdg-segment" role="group" aria-label="Variante">{[['light', 'Claro'], ['dark', 'Oscuro'], ['full', 'Editorial']].map(([id, label]) => <button key={id} type="button" aria-pressed={variant === id} onClick={() => onVariant(id)}>{label}</button>)}</div>
     <div className="hdg-row">{text('eyebrow', 'Sobretítulo', 60)}{text('title', 'Título', 80)}</div>
     {text('desc', 'Descripción accesible (una frase)', 240)}
-    {SPECS[kind](api)}
+    {REGISTRY[kind] ? <GenericEditor spec={REGISTRY[kind].spec || {}} model={model} set={api.set} /> : SPECS[model.kind](api)}
     {variant === 'full' && <fieldset className="hdg-rows"><legend>Editorial: subtítulo, tarjetas y pie<span className="hpx-meta">{cards.length}/3</span></legend>
       <label className="hdg-field"><span>Subtítulo</span><input maxLength={200} value={meta.subtitle || ''} onChange={event => onMeta({ ...meta, subtitle: event.target.value })} /></label>
       {cards.map((card, i) => <div key={i} className="hdg-zone">

@@ -36,8 +36,8 @@ async function api(path, options = {}) {
 
 export default function DiagramTool({ onPublish, onClose }) {
   const [tab, setTab] = useState('build');
-  const [kind, setKind] = useState('graph');
-  const [models, setModels] = useState(() => ({ graph: sampleFor('graph') }));
+  const [kind, setKind] = useState('architecture');
+  const [models, setModels] = useState(() => ({ architecture: sampleFor('architecture') }));
   const [bvariant, setBvariant] = useState('light');
   const [meta, setMeta] = useState({ subtitle: '', cards: [], footer: ['', ''] });
   const [templates, setTemplates] = useState({});

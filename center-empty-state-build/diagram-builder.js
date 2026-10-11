@@ -708,12 +708,22 @@ export function renderPyramid(input, skinName = 'light') {
   return { width: W, height, warnings, svg: svgShell({ width: W, height, skin, slug: slugify(input.title), title: input.title || (funnel ? 'Embudo' : 'Pirámide'), desc: input.desc || `${funnel ? 'Embudo' : 'Pirámide'} de ${rows.length} niveles.`, body }), model: input };
 }
 
-/* ------------------------------------------------------------------ dispatch */
+/* ------------------------------------------------------------------ dispatch + registry for the extra kinds */
 export const KINDS = {
   graph: { label: 'Arquitectura / flujo / proceso', render: renderGraph }, sequence: { label: 'Secuencia', render: renderSequence }, timeline: { label: 'Línea de tiempo', render: renderTimeline },
   bar: { label: 'Barras', render: renderBar }, quadrant: { label: 'Cuadrante', render: renderQuadrant }, layers: { label: 'Capas', render: renderLayers }, pyramid: { label: 'Pirámide / embudo', render: renderPyramid },
 };
+/**
+ * Extra kinds register themselves here (diagram-kinds-*.js, wired by diagram-kinds.js):
+ *   { [id]: { label, group, render(model, skinName) -> {width,height,warnings,svg,model}, sample: model, spec: {fields, lists} } }
+ * `spec` drives the generic editor in DiagramBuilder.jsx (see GenericEditor there).
+ */
+export const REGISTRY = {};
+export function registerKinds(map) { Object.assign(REGISTRY, map); }
 export function renderDiagram(model, skinName = 'light') {
-  const kind = KINDS[model.kind] ? model.kind : 'graph';
-  return KINDS[kind].render(model, skinName);
+  if (REGISTRY[model.kind]) return REGISTRY[model.kind].render(model, skinName);
+  return KINDS[KINDS[model.kind] ? model.kind : 'graph'].render(model, skinName);
 }
+
+/** Shared drawing primitives for the extra kinds: they all emit the skill's exact markup through these. */
+export const lib = { make, rgba, ceil4, num, slugify, svgShell, legendStrip, arrowLabel, roundedPath, treatment, treatmentSwatch, sansW, monoW, pickWidth, SANS, MONO, NODE_WIDTHS, esc, TREATMENTS, SKINS, niceMax, fmt, renderNode, normalizeGraph, autoLayout, routeGraph, renderGraph };

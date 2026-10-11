@@ -353,6 +353,12 @@ function ddHandleApi($uri): bool {
         ddJson(['ok' => true, 'catalog' => ddCatalog()]);
         return true;
     }
+    if (preg_match('#^template/(light|dark|full)$#', $path, $m) && $method === 'GET') {   // the skill's own page templates, used by the no-AI builder
+        $html = ddRead('assets/template' . DD_VARIANTS[$m[1]] . '.html');
+        if ($html === '') { ddJson(['ok' => false, 'error' => 'Plantilla no encontrada'], 404); return true; }
+        ddJson(['ok' => true, 'html' => $html]);
+        return true;
+    }
     if (preg_match('#^example/([a-z0-9-]+)/(light|dark|full)$#', $path, $m) && $method === 'GET') {
         $file = DD_ROOT . '/assets/example-' . $m[1] . DD_VARIANTS[$m[2]] . '.html';
         if (!ddValidType($m[1]) || !is_file($file)) { ddJson(['ok' => false, 'error' => 'Ejemplo no encontrado'], 404); return true; }

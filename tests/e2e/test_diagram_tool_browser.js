@@ -31,6 +31,29 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await page.click(slot);
     await page.waitForSelector('#d5DiagramTool');
 
+    // "Construir": no AI, no key. The skill's design from elements.
+    await page.waitForSelector('.hdg-inline svg[role=img]', { timeout: 15000 });
+    assert.equal(await page.locator('.hdg-tabs [aria-selected=true]').innerText(), 'Construir', 'the builder is the default tab');
+    assert(await page.locator('.hdg-inline svg marker#arrow-accent').count() === 1 && (await page.locator('.hdg-inline svg').innerHTML()).includes('Cloudflare'), 'sample architecture drawn live');
+    assert.equal(await page.locator('.hdg-build select').first().locator('option').count(), 7, 'seven builder kinds');
+    const nodesBefore = await page.locator('.hdg-inline svg text:has-text("Servicio")').count();
+    const textsBefore = await page.locator('.hdg-inline svg text').count();
+    await page.click('.hdg-palette button.hdg-chip--backend');
+    await page.waitForFunction(n => document.querySelectorAll('.hdg-inline svg text').length > n, textsBefore);
+    assert((await page.locator('.hdg-inline svg text:has-text("Servicio")').count()) > nodesBefore, 'palette adds an element to the drawing');
+    await page.click('.hdg-segment button:has-text("Oscuro")');
+    await page.waitForFunction(() => /#2d3142/.test(document.querySelector('.hdg-inline svg rect')?.getAttribute('fill') || ''));
+    await page.selectOption('.hdg-build select >> nth=0', 'bar');
+    await page.waitForSelector('.hdg-inline svg:has-text("Escritorio")');
+    let [bdl] = await Promise.all([page.waitForEvent('download'), page.click('.hdg-tools button:has-text("HTML")')]);
+    const builtHtml = fs.readFileSync(await bdl.path(), 'utf8');
+    assert(/bar-dark\.html$/.test(bdl.suggestedFilename()) && builtHtml.includes('--color-paper') && builtHtml.includes('aria-labelledby') && !/<script/i.test(builtHtml), 'exported HTML is the skill template with the diagram, accessible, no scripts');
+    await page.selectOption('.hdg-build select >> nth=0', 'graph');
+    await page.click('button:has-text("Vista fiel")');
+    await page.waitForFunction(() => /\/api\/diagram-design\/view\/[a-f0-9]{32}$/.test(document.querySelector('iframe.hdg-frame')?.getAttribute('src') || ''), null, { timeout: 15000 });
+    await page.click('button:has-text("Vista rápida")');
+    await page.click('[role=tab]:has-text("Crear con IA")');
+
     // create tab without a key
     assert.equal(await page.locator('button[type=submit]').isDisabled(), true, 'generate needs an AI key');
     assert((await page.locator('.hdg-side').innerText()).includes('Sin conectar'), 'AI state shown');

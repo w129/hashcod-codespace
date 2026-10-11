@@ -10,6 +10,7 @@ $types = ddTypes();
 check(count($types) === 44, 'the skill ships 44 visual types (' . count($types) . ')');
 $cat = ddCatalog();
 check(count($cat) === 44 && !array_filter($cat, fn($v) => !in_array('light', $v, true)), 'every type has a light example');
+foreach (['light', 'dark', 'full'] as $v) check(str_contains(ddRead('assets/template' . DD_VARIANTS[$v] . '.html'), '<svg'), "template $v is served to the builder");
 check(is_file(DD_ROOT . '/LICENSE') && str_contains(ddRead('SKILL.md'), 'name: diagram-design'), 'SKILL.md and the MIT license are vendored');
 
 // --- sanitizer: harmless on shipped examples, hostile content removed

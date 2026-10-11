@@ -5,14 +5,17 @@ import { Checkbox } from './animate-ui/checkbox-radix';
 import { Progress } from './animate-ui/progress-radix';
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from './animate-ui/accordion-radix';
 import DiagramIcon from './DiagramIcon';
+import DiagramBuilder, { emptyFor, sampleFor } from './DiagramBuilder';
+import { buildHtml, renderDiagram } from './diagram-builder';
 import { AUDIENCES, DETAILS, DIAGRAM_GROUPS, SIZES, TYPE_BY_ID, VARIANTS } from './diagram-types';
 import { diagramToPng, diagramToSvg, saveBlob } from './diagram-export';
 import './tokenization.css';
 import './pdf-extract.css';
 import './diagram-tool.css';
 
-// Diagramas: the open-source `diagram-design` skill (MIT, Cathryn Lavery) inside the platform. "Crear" runs the skill with the
-// user's own AI key (shared with the Cuaderno), "Galería" shows its shipped examples and "Editor" edits and exports any of them.
+// Diagramas: the open-source `diagram-design` skill (MIT, Cathryn Lavery) inside the platform. "Construir" draws it from elements with no AI
+// (diagram-builder.js reproduces the skill's markup), "Crear con IA" is optional and runs the skill with the user's own key (shared with the
+// Cuaderno), "Galería" shows its shipped examples and "Editor" edits and exports any of them.
 const API = '/api/diagram-design';
 const PROVIDERS = {
   anthropic: { label: 'Anthropic', model: 'claude-sonnet-5-5', models: ['claude-sonnet-5-5', 'claude-opus-5-5'], hint: 'sk-ant-…' },
@@ -32,7 +35,13 @@ async function api(path, options = {}) {
 }
 
 export default function DiagramTool({ onPublish, onClose }) {
-  const [tab, setTab] = useState('create');
+  const [tab, setTab] = useState('build');
+  const [kind, setKind] = useState('graph');
+  const [models, setModels] = useState(() => ({ graph: sampleFor('graph') }));
+  const [bvariant, setBvariant] = useState('light');
+  const [meta, setMeta] = useState({ subtitle: '', cards: [], footer: ['', ''] });
+  const [templates, setTemplates] = useState({});
+  const [fidelity, setFidelity] = useState(false);
   const [status, setStatus] = useState(null);
   const [catalog, setCatalog] = useState({});
   const [form, setForm] = useState(FORM);
@@ -89,6 +98,26 @@ export default function DiagramTool({ onPublish, onClose }) {
     previewTimer.current = setTimeout(() => preview(value), 1000);
   };
 
+  /* ---------- no-AI builder: model -> the skill's own markup ---------- */
+  const model = models[kind] || emptyFor(kind);
+  const rendered = useMemo(() => { try { return renderDiagram(model, bvariant === 'dark' ? 'dark' : 'light'); } catch (failure) { return { error: failure }; } }, [model, bvariant]);
+  useEffect(() => {
+    if (tab !== 'build' || templates[bvariant] !== undefined) return;
+    api('template/' + bvariant).then(({ data }) => { if (alive.current) setTemplates(current => ({ ...current, [bvariant]: data.ok ? data.html : '' })); });
+  }, [tab, bvariant, templates]);
+  const built = useMemo(() => {
+    if (!templates[bvariant] || rendered.error) return '';
+    try { return buildHtml(templates[bvariant], rendered, { eyebrow: model.eyebrow, title: model.title, subtitle: meta.subtitle || model.desc, cards: meta.cards.map(card => ({ ...card, items: (card.items || []).filter(Boolean) })), footer: meta.footer }); } catch { return ''; }
+  }, [templates, bvariant, rendered, meta, model]);
+  useEffect(() => { if (tab === 'build' && built) setHtml(built); }, [tab, built]);
+  useEffect(() => {
+    if (tab !== 'build' || !fidelity || !built) return undefined;
+    const wait = setTimeout(() => preview(built), 500);
+    return () => clearTimeout(wait);
+  }, [tab, fidelity, built, preview]);
+  const changeKind = next => { setKind(next); setModels(current => (current[next] ? current : { ...current, [next]: sampleFor(next) })); };
+  const buildWarnings = tab === 'build' && !rendered.error ? rendered.warnings || [] : [];
+
   /* ---------- AI key (shared with the Cuaderno) ---------- */
   const saveKey = async event => {
     event.preventDefault();
@@ -140,7 +169,7 @@ export default function DiagramTool({ onPublish, onClose }) {
     if (data.ok) { setHtml(data.html); setTab('editor'); preview(data.html); setNotice('Ejemplo cargado: edítalo y exporta.'); }
     else setError('No se pudo cargar el ejemplo.');
   };
-  const baseName = (form.type || 'diagrama') + '-' + form.variant;
+  const baseName = tab === 'build' ? kind + '-' + bvariant : (form.type || 'diagrama') + '-' + form.variant;
   const guard = async action => { try { await action(); setError(''); } catch (failure) { setError(failure.message || 'No se pudo exportar.'); } };
   const downloadHtml = () => saveBlob(new Blob([html], { type: 'text/html;charset=utf-8' }), baseName + '.html');
   const downloadSvg = () => guard(async () => saveBlob(new Blob([diagramToSvg(html)], { type: 'image/svg+xml' }), baseName + '.svg'));
@@ -169,14 +198,17 @@ export default function DiagramTool({ onPublish, onClose }) {
         <button className="htk-icon-button" type="button" aria-label="Cerrar" disabled={generating} onClick={onClose}>×</button>
       </header>
       <div className="hdg-tabs" role="tablist" aria-label="Diagramas">
-        {[['create', 'Crear con IA'], ['gallery', 'Galería'], ['editor', 'Editor']].map(([id, label]) =>
-          <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => { setTab(id); if (id === 'editor' && hasDoc) preview(html); if (id === 'create' && hasDoc) preview(html); }}>{label}</button>)}
+        {[['build', 'Construir'], ['create', 'Crear con IA (opcional)'], ['gallery', 'Galería'], ['editor', 'Editor']].map(([id, label]) =>
+          <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => { setTab(id); if (id !== 'build' && id !== 'gallery' && hasDoc) preview(html); }}>{label}</button>)}
       </div>
       {error && <p className="htk-error" role="alert">{error}</p>}
       {notice && !error && <p className="htk-notice" role="status">{notice}</p>}
 
       <div className="hdg-body">
         <div className="hdg-side">
+          {tab === 'build' && <DiagramBuilder kind={kind} model={model} meta={meta} variant={bvariant} onKind={changeKind} onVariant={setBvariant}
+            onModel={next => setModels(current => ({ ...current, [kind]: next }))} onMeta={setMeta}
+            onSample={() => setModels(current => ({ ...current, [kind]: sampleFor(kind) }))} onClear={() => setModels(current => ({ ...current, [kind]: { ...emptyFor(kind), title: current[kind]?.title, eyebrow: current[kind]?.eyebrow } }))} />}
           {tab === 'create' && <form onSubmit={generate} noValidate>
             <label className="hdg-field"><span>Tipo de diagrama</span>
               <select value={form.type} disabled={generating} onChange={event => set('type', event.target.value)} aria-describedby="hdg-type-desc">
@@ -251,10 +283,13 @@ export default function DiagramTool({ onPublish, onClose }) {
         <section className="hdg-view" aria-label="Vista del diagrama">
           <div className="hdg-view-head">{tab === 'gallery' ? <span className="htk-muted">Ejemplo de la skill</span> : <span className="htk-muted">{hasDoc ? 'Vista previa' : 'Aquí aparecerá el diagrama'}</span>}
             <div className="hdg-zoom" role="group" aria-label="Zoom">{[[1, '100 %'], [0.75, '75 %'], [0.5, '50 %']].map(([value, label]) => <button key={value} type="button" aria-pressed={zoom === value} onClick={() => setZoom(value)}>{label}</button>)}</div>
+            {tab === 'build' && <button type="button" className="htk-button" aria-pressed={fidelity} onClick={() => setFidelity(value => !value)}>{fidelity ? 'Vista rápida' : 'Vista fiel (fuentes)'}</button>}
             {tab !== 'gallery' && tools}</div>
+          {buildWarnings.length > 0 && <details className="hdg-issues" open><summary>{buildWarnings.length} aviso(s) de diseño de la skill</summary><ul>{buildWarnings.map((issue, index) => <li key={index}>{issue}</li>)}</ul></details>}
           {issues.length > 0 && <details className="hdg-issues"><summary>{issues.length} aviso(s) de las comprobaciones de la skill</summary><ul>{issues.map((issue, index) => <li key={index}>{issue}</li>)}</ul></details>}
           <div className="hdg-frame-wrap">
-            {frame ? <div className="hdg-frame-box"><iframe className="hdg-frame" title="Vista del diagrama" sandbox="" src={frame} style={{ width: `${100 / zoom}%`, height: `${100 / zoom}%`, transform: `scale(${zoom})` }} /></div> : <p className="htk-muted hdg-empty">Describe tu diagrama y pulsa «Generar», abre uno de la galería o pega tu propio HTML en el editor.</p>}
+            {tab === 'build' && !fidelity ? (rendered.error ? <p className="htk-error" role="alert">No se pudo dibujar: revisa los datos.</p> : <div className="hdg-frame-box hdg-inline" style={{ background: bvariant === 'dark' ? '#2d3142' : '#f5f5f5' }}><div style={{ width: `${zoom * 100}%`, minWidth: `${Math.round(rendered.width * zoom)}px` }} dangerouslySetInnerHTML={{ __html: rendered.svg }} /></div>)
+              : frame ? <div className="hdg-frame-box"><iframe className="hdg-frame" title="Vista del diagrama" sandbox="" src={frame} style={{ width: `${100 / zoom}%`, height: `${100 / zoom}%`, transform: `scale(${zoom})` }} /></div> : <p className="htk-muted hdg-empty">Construye tu diagrama con los elementos de la izquierda, o abre uno de la galería, o pega tu HTML en el editor.</p>}
           </div>
         </section>
       </div>

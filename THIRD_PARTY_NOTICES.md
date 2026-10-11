@@ -145,3 +145,6 @@ The Toolbook "Cuaderno de IA" adapts the product ideas of Open Notebook: chat gr
 ## Diagramas (Toolbook slot 1-2)
 - The no-AI builder (`center-empty-state-build/diagram-builder.js`) is original code that re-implements, from the skill's published rules and templates, the markup patterns of **diagram-design** (MIT, © 2025 Cathryn Lavery); the skill's templates are used unmodified.
 - **diagram-design** v2.6 (MIT, © 2025 Cathryn Lavery, https://github.com/cathrynlavery/diagram-design, commit 7a2e221): the skill (`SKILL.md`, `references/`, templates, 200+ example diagrams and its verification scripts `self_check.py`, `verify-geometry.py`, `*_extract.py`) is vendored unchanged in `assets/diagram-design/` together with its `LICENSE`. `diagram-design.php` feeds that text to the user's own AI model and runs the skill's own checks on the result; the Spanish type descriptions in `center-empty-state-build/diagram-types.js` are ours.
+
+## Backend runtime
+- **Farm.js** (MIT, © Farming Labs, https://github.com/farming-labs/farm.js): sus patrones de `after()` (trabajo posterior a la respuesta), `@farm.js/health` (sondas live/ready/startup) y Cron (tareas programadas como rutas GET) se reimplementaron desde cero en PHP en `backend-runtime.php`. No se copió código.

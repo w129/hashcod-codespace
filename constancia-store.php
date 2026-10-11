@@ -120,6 +120,14 @@ function constanciaMirrorEncodeRow(array $row): array {
     return $row;
 }
 
+/** Queues the certificate durably, then mirrors it after the response is sent (inline under the CLI, e.g. tests and cron). */
+function constanciaMirrorLater(string $number): void {
+    $pending = constanciaPendingList();
+    if (!in_array($number, $pending, true)) { $pending[] = $number; constanciaPendingSave($pending); }
+    if (PHP_SAPI !== 'cli') { if (!function_exists('hashcodAfter')) require_once __DIR__ . '/backend-runtime.php'; hashcodAfter(fn() => constanciaMirrorCertificate(constanciaDb(), $number)); return; }
+    constanciaMirrorCertificate(constanciaDb(), $number);
+}
+
 /** Writes this certificate and the whole ledger to the mirror; on failure keeps the number queued so the next call retries. */
 function constanciaMirrorCertificate(PDO $pdo, string $number): bool {
     $pending = constanciaPendingList();

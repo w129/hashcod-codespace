@@ -612,7 +612,7 @@ function constanciaSeal(array $in): array {
         $pdo->exec('ROLLBACK');
         throw $err;
     }
-    constanciaMirrorCertificate($pdo, $number);   // off-container copy; queued for retry if the mirror is unreachable
+    constanciaMirrorLater($number);   // off-container copy after the response; stays queued for retry if the mirror is unreachable
     return ['number' => $number, 'fingerprint' => $fingerprint, 'genTime' => $stamp['genTime'], 'digest' => $c['digest'], 'merkleRoot' => $c['merkleRoot']];
 }
 

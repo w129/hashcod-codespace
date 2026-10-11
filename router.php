@@ -183,6 +183,12 @@ $rawUri = is_string($rawUri) ? $rawUri : '/';
 $uri = preg_replace('#^/(?:l8|l8-codespace)(?=/|$)#i', '', $rawUri);
 if ($uri === '' || $uri === false) $uri = '/';
 
+// Farm.js-style runtime primitives: dependency-aware health probes and secret-protected cron tasks (see backend-runtime.php).
+if (strpos($uri, '/health/') === 0 || strpos($uri, '/_cron/') === 0) {
+    require_once __DIR__ . '/backend-runtime.php';
+    if (hashcodHealthServe($uri) || hashcodCronServe($uri)) exit;
+}
+
 // Constancia verification page and issuer DID document: public by design (QR codes and did:web resolvers).
 if ($uri === '/.well-known/did.json' || preg_match('~^/verify/HC-\d{4}-\d{6}$~', $uri) === 1) {
     require __DIR__ . '/constancia.php';

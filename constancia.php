@@ -25,7 +25,10 @@ function constanciaJson(array $payload, int $code = 200): void {
     header('Content-Type: application/json; charset=utf-8');
     header('Cache-Control: no-store');
     header('X-Content-Type-Options: nosniff');
-    echo json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);
+    $body = (string)json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);
+    if (!empty($GLOBALS['HASHCOD_AFTER'])) { header('Content-Length: ' . strlen($body)); header('Connection: close'); }   // post-response work (mirror) must not delay the client
+    echo $body;
+    if (!empty($GLOBALS['HASHCOD_AFTER']) && function_exists('hashcodFinishResponse')) hashcodFinishResponse();
 }
 
 function constanciaGateOpen(): bool {
@@ -199,7 +202,7 @@ function constanciaHandleApi($uri): bool {
             $pdo->prepare("UPDATE constancias SET status='revocada', revoked_at=?, revoke_reason=? WHERE number=?")->execute([$at, $reason, $number]);
             $pdo->exec('COMMIT');
         } catch (Throwable $e) { $pdo->exec('ROLLBACK'); error_log('constancia revoke: ' . $e->getMessage()); constanciaJson(['ok' => false, 'error' => 'No se pudo revocar.'], 500); return true; }
-        constanciaMirrorCertificate($pdo, $number);
+        constanciaMirrorLater($number);
         constanciaJson(['ok' => true, 'number' => $number, 'status' => 'revocada']);
         return true;
     }

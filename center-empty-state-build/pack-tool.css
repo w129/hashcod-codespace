@@ -1,0 +1,20 @@
+/* Empaquetador tool. Shell from .htk-*; checks from the scoped .hpx block. */
+.hpk { width: min(1180px, 100%); height: min(840px, calc(100dvh - 40px)); }
+.hpk-body { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 380px minmax(0, 1fr); }
+.hpk-side { min-height: 0; overflow-y: auto; padding: 14px 16px 18px; border-right: 1px solid #ededed; display: flex; flex-direction: column; gap: 12px; }
+.hpk-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; } .hpk-head h3 { margin: 0; font-size: 14px; }
+.hpk-files { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; max-height: 260px; overflow-y: auto; }
+.hpk-file { display: flex; flex-direction: column; min-width: 0; } .hpk-file strong { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 260px; } .hpk-file small { color: #858585; font-size: 11px; }
+.hpk-options { border: 1px solid #ededed; border-radius: 10px; padding: 8px 12px 12px; display: flex; flex-direction: column; gap: 8px; } .hpk-options legend { padding: 0 6px; font-size: 12px; font-weight: 600; }
+.hpk-field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 500; }
+.hpk-field select, .hpk-field textarea { width: 100%; border: 1px solid #e5e5e5; border-radius: 8px; background: #fafafa; padding: 6px 10px; font-weight: 400; }
+.hpk-progress { display: flex; flex-direction: column; gap: 6px; } .hpk-progress small { color: #858585; overflow-wrap: anywhere; }
+.hpk-actions { display: flex; justify-content: flex-end; }
+.hpk-out { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; background: #f4f4f5; overflow-y: auto; }
+.hpk-empty { margin: auto; max-width: 340px; text-align: center; }
+.hpk-stats { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; } .hpk-stats b { font-variant-numeric: tabular-nums; }
+.hpk-warn { color: #8a5a00; }
+.hpk-secrets { padding: 8px 12px; border: 1px solid #f0d9a8; border-radius: 8px; background: #fff9ec; font-size: 12px; } .hpk-secrets ul { margin: 6px 0 0; padding-left: 18px; max-height: 120px; overflow: auto; }
+.hpk-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+.hpk-preview { flex: 1 1 auto; min-height: 280px; width: 100%; border: 1px solid #e5e5e5; border-radius: 10px; background: #fff; padding: 10px 12px; font: 12px/1.45 'IBM Plex Mono', ui-monospace, monospace; resize: none; white-space: pre; overflow: auto; }
+@media (max-width: 860px) { .hpk { height: calc(100dvh - 40px); } .hpk-body { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); overflow-y: auto; } .hpk-side { border-right: 0; border-bottom: 1px solid #ededed; overflow: visible; } }

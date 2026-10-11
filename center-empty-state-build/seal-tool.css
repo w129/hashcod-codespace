@@ -34,3 +34,12 @@
 .hst-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid #ededed; border-radius: 10px; }
 .hst-badge { padding: 1px 8px; border-radius: 999px; font-size: 11px; background: #e6f4ec; color: #1d7a46; } .hst-badge--revocada { background: #fdeceb; color: #b3261e; }
 @media (max-width: 640px) { .hst-grid { grid-template-columns: 1fr; } .hst-generated { columns: 1; } .hst-files li { grid-template-columns: minmax(0, 1fr) auto; } }
+/* local preview of the tokenized file(s) */
+.hst-previews { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.hst-preview { margin: 0; border: 1px solid #ededed; border-radius: 10px; background: #fafafa; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.hst-preview img, .hst-preview video { display: block; width: 100%; max-height: 220px; object-fit: contain; background: #fff; }
+.hst-preview audio { width: 100%; }
+.hst-preview pre { margin: 0; padding: 8px 10px; max-height: 180px; overflow: auto; font: 11px/1.4 'IBM Plex Mono', ui-monospace, monospace; white-space: pre-wrap; word-break: break-word; background: #fff; }
+.hst-preview > p { margin: 0; padding: 14px 10px; }
+.hst-preview figcaption { padding: 8px 10px; font-size: 12px; border-top: 1px solid #ededed; overflow-wrap: anywhere; }
+.hst-h { margin: 12px 0 8px; font-size: 14px; }

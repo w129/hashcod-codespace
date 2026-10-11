@@ -132,6 +132,12 @@ try { $pdo->exec('DELETE FROM ledger WHERE seq=1'); check(false, 'ledger rows ca
 $pdo->exec('DROP TRIGGER ledger_no_update'); $pdo->exec("UPDATE ledger SET entry_json='{\"event\":\"x\"}' WHERE seq=1");
 check(constanciaLedgerCheck($pdo) === 1, 'even if the triggers are bypassed, the hash chain exposes the edit');
 
+foreach ([['app.example.com', 'on', 'app.example.com'], ['app.example.com', '', ''], ['localhost', 'on', ''], ['127.0.0.1', 'on', ''], ['10.0.0.5', 'on', ''], ['x.y:8080', 'on', ''], ['EVIL host', 'on', '']] as [$h, $https, $want]) {
+    $_SERVER['HTTP_HOST'] = $h; $_SERVER['HTTPS'] = $https;
+    check(constanciaPublicHost() === $want, "did:web host from the request: '$h' https=" . ($https ?: 'off') . " -> '" . $want . "'");
+}
+unset($_SERVER['HTTP_HOST'], $_SERVER['HTTPS']);
+
 proc_terminate($srv); proc_close($srv);
 constanciaRun(['rm', '-rf', $tmp]);
 echo $failed ? "\n$failed FAILED\n" : "\nAll passed\n";

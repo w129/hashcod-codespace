@@ -37,9 +37,28 @@ function constanciaEnv(string $name, string $default = ''): string {
     return is_string($v) && $v !== '' ? trim($v) : $default;
 }
 
+/**
+ * did:web domain. Order: HASHCOD_SEAL_DOMAIN, then the public HTTPS host this platform is served from (pinned in data_storage/constancia/domain.txt
+ * the first time it is seen, so the issuer DID never changes later), then the legacy default. A did:web only resolves when its domain is the
+ * real HTTPS host that serves /.well-known/did.json, so the default is used only where no public host exists (desktop, CLI).
+ */
+function constanciaPublicHost(): string {
+    $host = strtolower(trim((string)($_SERVER['HTTP_HOST'] ?? '')));
+    $https = function_exists('mldsaHttps') ? mldsaHttps() : (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off');
+    $ok = $https && preg_match('/^(?=.{4,120}$)([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/', $host) === 1 && !preg_match('/^\d+(\.\d+){3}$/', $host);
+    return $ok ? $host : '';
+}
 function constanciaDomain(): string {
-    $d = strtolower(constanciaEnv('HASHCOD_SEAL_DOMAIN', 'hashcodcodespace.dev'));
-    return preg_match('/^[a-z0-9.-]{3,120}$/', $d) ? $d : 'hashcodcodespace.dev';
+    static $cached = null;
+    if ($cached !== null) return $cached;
+    $env = strtolower(constanciaEnv('HASHCOD_SEAL_DOMAIN'));
+    if (preg_match('/^[a-z0-9.-]{3,120}$/', $env)) return $cached = $env;
+    $pin = constanciaDataDir() . '/domain.txt';
+    $pinned = is_readable($pin) ? strtolower(trim((string)file_get_contents($pin))) : '';
+    if (preg_match('/^[a-z0-9.-]{3,120}$/', $pinned)) return $cached = $pinned;
+    $host = constanciaPublicHost();
+    if ($host !== '') { @file_put_contents($pin, $host . "\n", LOCK_EX); return $cached = $host; }
+    return 'hashcodcodespace.dev';
 }
 function constanciaIssuerDid(): string { return 'did:web:' . constanciaDomain(); }
 function constanciaKeyId(): string {

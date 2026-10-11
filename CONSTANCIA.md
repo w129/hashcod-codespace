@@ -11,7 +11,7 @@ RFC 3161, libro de solo-anexión, PDF con el paquete `.cod` incrustado, página 
 | `HASHCOD_SEAL_ED25519_SEED_B64` | sí | Semilla Ed25519 (32 bytes, base64) del emisor. Se genera con `php scripts/seal-keygen.php` y **solo** vive aquí. |
 | `HASHCOD_SEAL_KEY_ID` | no (`key-2026-01`) | ID de la llave: `did:web:<dominio>#<id>`. Cámbialo al rotar. |
 | `HASHCOD_SEAL_ACCESS_SIGNATURE_SHA256` | sí | SHA-256 (hex) de cada firma autorizada a entrar en la herramienta, separadas por coma. `php scripts/seal-signature-hash.php < firma.txt` |
-| `HASHCOD_SEAL_DOMAIN` | no (`hashcodcodespace.dev`) | Dominio del DID (`did:web`), del QR y de `/.well-known/did.json`. |
+| `HASHCOD_SEAL_DOMAIN` | no (`hashcodcodespace.dev`) | Dominio del DID (`did:web`), del QR y de `/.well-known/did.json`. Si no se define, se toma el host público HTTPS desde el que se sirve la plataforma (no IP/localhost) y se fija en `data_storage/constancia/domain.txt` la primera vez, para que el DID no cambie. Un `did:web` solo resuelve si su dominio es el host HTTPS real: la herramienta avisa si no coincide con el sitio. |
 | `HASHCOD_TSA_URL` / `HASHCOD_TSA2_URL` | no | TSA RFC 3161 principal (DigiCert) y segundo anclaje independiente (Sectigo, `off` lo desactiva). Solo se envía el SHA-512 de la credencial firmada. |
 | `HASHCOD_TSA_CA_FILE` | no | CA para verificar la cadena del TSA (por defecto el bundle del sistema). |
 | `HASHCOD_SEAL_DB` | no | Ruta del SQLite (por defecto `data_storage/constancia/constancias.sqlite`). |
@@ -57,3 +57,6 @@ Genera otra con `seal-keygen.php <nuevo-id>`, cambia las dos variables y añade 
 * No hay anclaje OpenTimestamps; el segundo anclaje es otro TSA RFC 3161.
 * PDF/A-3b se validó con veraPDF 1.30.3 en desarrollo, no en CI.
 * Escritorio (Windows): faltan el comando `openssl` y Python con reportlab; la herramienta lo detecta y avisa en vez de fallar. Pendiente empaquetarlos.
+
+
+**Archivo tokenizado:** al elegirlo y al emitir, la herramienta lo muestra (imagen, texto, audio/vídeo, o nombre, tamaño y hash) desde la memoria del navegador; nunca se sube. La constancia solo guarda su huella SHA-512.

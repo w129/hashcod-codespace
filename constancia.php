@@ -113,7 +113,7 @@ function constanciaHandleApi($uri): bool {
     if ($path === 'status' && $method === 'GET') {
         constanciaJson(['ok' => true, 'unlocked' => constanciaGateOpen(),
             'configured' => ['gate' => count(constanciaAllowedSignatureHashes()) > 0, 'issuer' => constanciaIssuerKeypair() !== null, 'tsa' => constanciaTsaUrl() !== ''] + constanciaCapabilities(),
-            'issuerDid' => constanciaIssuerDid(), 'keyId' => constanciaKeyId(), 'declaration' => CONSTANCIA_DECLARATION, 'template' => CONSTANCIA_TEMPLATE_VERSION,
+            'issuerDid' => constanciaIssuerDid(), 'domain' => constanciaDomain(), 'didUrl' => 'https://' . constanciaDomain() . '/.well-known/did.json', 'didHostMatches' => strtolower((string)preg_replace('/:\d+$/', '', (string)($_SERVER['HTTP_HOST'] ?? ''))) === constanciaDomain(), 'keyId' => constanciaKeyId(), 'declaration' => CONSTANCIA_DECLARATION, 'template' => CONSTANCIA_TEMPLATE_VERSION,
             'assetTypes' => CONSTANCIA_ASSET_TYPES, 'aiUse' => CONSTANCIA_AI_USE]);
         return true;
     }

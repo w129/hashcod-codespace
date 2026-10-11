@@ -36,6 +36,33 @@ async function api(path, options) {
   return { status: response.status, data };
 }
 
+// Local preview of a tokenized file. Built from the in-memory File only: nothing is uploaded, and html/svg documents are never opened as blob pages.
+const PREVIEWABLE = /^(image\/(png|jpe?g|gif|webp|avif|bmp)|application\/pdf|audio\/|video\/)/;
+const TEXTUAL = /^(text\/(plain|markdown|csv)|application\/json)$|\.(txt|md|csv|json|log|ya?ml|toml)$/i;
+function FilePreview({ entry }) {
+  const { file } = entry;
+  const [url, setUrl] = useState('');
+  const [text, setText] = useState('');
+  useEffect(() => {
+    if (!file) return undefined;
+    let made = '', live = true;
+    if (PREVIEWABLE.test(file.type)) { made = URL.createObjectURL(file); setUrl(made); }
+    if (TEXTUAL.test(file.type) || TEXTUAL.test(file.name)) file.slice(0, 4096).text().then(value => { if (live) setText(value); }).catch(() => {});
+    return () => { live = false; if (made) URL.revokeObjectURL(made); };
+  }, [file]);
+  if (!file) return null;
+  const kind = file.type;
+  return <figure className="hst-preview">
+    {url && kind.startsWith('image/') && <img src={url} alt={`Vista del archivo ${entry.path}`} />}
+    {url && kind.startsWith('video/') && <video src={url} controls preload="metadata" />}
+    {url && kind.startsWith('audio/') && <audio src={url} controls preload="metadata" />}
+    {text && <pre tabIndex={0}>{text}{file.size > 4096 ? '\n…' : ''}</pre>}
+    {!url && !text && <p className="htk-muted">Sin vista previa para este tipo de archivo ({kind || 'desconocido'}). El hash identifica su contenido.</p>}
+    <figcaption><b>{entry.path}</b> · {size(entry.size)}{kind ? ` · ${kind}` : ''}<br /><code>SHA-512 {entry.sha512.slice(0, 32)}…</code>
+      {url && (kind === 'application/pdf' || kind.startsWith('image/')) && <> · <a href={url} target="_blank" rel="noreferrer">Abrir</a></>}</figcaption>
+  </figure>;
+}
+
 function Field({ label, error, children, hint, wide }) {
   return <label className={`hst-field${wide ? ' hst-field--wide' : ''}`}><span>{label}</span>{children}{hint && <small>{hint}</small>}{error && <em role="alert">{error}</em>}</label>;
 }
@@ -52,6 +79,7 @@ export default function SealTool({ onClose }) {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState(null);
+  const [issuedFiles, setIssuedFiles] = useState([]);   // the files that were tokenized, kept in memory only (never uploaded)
   const [pdf, setPdf] = useState(null);
   const [items, setItems] = useState([]);
   const [open, setOpen] = useState('');
@@ -101,7 +129,7 @@ export default function SealTool({ onClose }) {
         let base = done;
         const sha = await sha512File(file, bytes => alive.current && setHashing({ done: base + bytes, total }));
         done += file.size;
-        added.push({ name: file.name, path: file.webkitRelativePath || file.name, size: file.size, sha512: sha });
+        added.push({ name: file.name, path: file.webkitRelativePath || file.name, size: file.size, sha512: sha, file });
       }
       if (alive.current) setFiles(current => {
         const merged = new Map(current.map(f => [f.path, f]));
@@ -127,7 +155,7 @@ export default function SealTool({ onClose }) {
     const { status, data } = await api('/seal', { method: 'POST', json: payload });
     if (!alive.current) return;
     setBusy(false);
-    if (data.ok) { setResult(data); loadPdf(data.number); return; }
+    if (data.ok) { setIssuedFiles(files); setResult(data); loadPdf(data.number); return; }
     if (status === 401) { setUnlocked(false); setError('La sesión de firma expiró. Introduce la firma otra vez.'); return; }
     if (data.fields) setErrors(Object.fromEntries(Object.keys(data.fields).map(key => [key, FIELD_ERRORS[key] || 'Revisa este campo.'])));
     setError(data.error || 'No se pudo emitir la constancia.');
@@ -145,7 +173,7 @@ export default function SealTool({ onClose }) {
     link.href = `${API}/file/${number}.${ext}`; link.download = '';
     document.body.appendChild(link); link.click(); link.remove();
   };
-  const reset = () => { setResult(null); setPdf(null); setForm(EMPTY); setFiles([]); setErrors({}); setError(''); };
+  const reset = () => { setIssuedFiles([]); setResult(null); setPdf(null); setForm(EMPTY); setFiles([]); setErrors({}); setError(''); };
 
   const loadList = useCallback(async (retries = 2) => {
     const { status, data } = await api('/list');
@@ -233,6 +261,7 @@ export default function SealTool({ onClose }) {
               {files.map(f => <li key={f.path}><span>{f.path}</span><small>{size(f.size)}</small><code>{f.sha512.slice(0, 20)}…</code>
                 <button type="button" aria-label={`Quitar ${f.path}`} onClick={() => setFiles(current => current.filter(x => x.path !== f.path))}>×</button></li>)}
             </ul>}
+            {files.length > 0 && <div className="hst-previews hst-field--wide" aria-label="Archivos seleccionados">{files.slice(0, 6).map(f => <FilePreview key={f.path} entry={f} />)}{files.length > 6 && <small className="htk-muted">+ {files.length - 6} archivo(s) más en la lista.</small>}</div>}
             {root && <p className="hst-root hst-field--wide"><b>{files.length > 1 ? 'Raíz Merkle (SHA-512)' : 'Hash del activo (SHA-512)'}</b><code>{root}</code></p>}
           </fieldset>
           <fieldset className="hst-grid" disabled={busy || !!hashing}>
@@ -259,8 +288,12 @@ export default function SealTool({ onClose }) {
             <dt>Sello temporal (UTC)</dt><dd>{result.genTimeUtc}</dd><dt>Hora AST</dt><dd>{result.genTimeAst}</dd>
             <dt>{result.merkleRoot ? 'Raíz Merkle' : 'Hash del activo'}</dt><dd className="hst-mono">{result.digest}</dd>
             <dt>Huella de la constancia</dt><dd className="hst-mono">{result.fingerprint}</dd>
+            <dt>Emisor (DID)</dt><dd className="hst-mono">{info.issuerDid}#{info.keyId}<br /><a href={`/.well-known/did.json`} target="_blank" rel="noreferrer">{info.didUrl}</a></dd>
             <dt>Verificación</dt><dd><a href={result.verifyUrl.replace(/^https:\/\/[^/]+/, '')} target="_blank" rel="noreferrer">{result.verifyUrl}</a></dd>
           </dl>
+          {!info.didHostMatches && <p className="htk-error" role="alert">El DID del emisor es <b>{info.issuerDid}</b>, que no coincide con este sitio: no se resolverá por HTTPS desde aquí. Define <code>HASHCOD_SEAL_DOMAIN</code> con el dominio público de la plataforma.</p>}
+          {issuedFiles.length > 0 && <section aria-label="Archivo tokenizado"><h3 className="hst-h">Archivo tokenizado</h3><div className="hst-previews">{issuedFiles.slice(0, 6).map(f => <FilePreview key={f.path} entry={f} />)}</div>
+            <small className="htk-muted">Se muestra desde tu navegador: el archivo nunca se subió. La constancia guarda solo su huella SHA-512.</small></section>}
           <div className="hst-actions"><button type="button" className="htk-button htk-button--primary" onClick={() => download(result.number)('pdf')}>Descargar PDF</button>
             <button type="button" className="htk-button" onClick={() => download(result.number)('cod')}>Descargar .cod</button>
             <button type="button" className="htk-button" onClick={reset}>Nueva constancia</button></div>

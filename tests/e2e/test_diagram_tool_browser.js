@@ -92,7 +92,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await page.fill('.hdg-source', source.replace('</body>', '<script>alert(1)</script><!-- editado --></body>'));
     await page.waitForFunction(old => document.querySelector('iframe.hdg-frame').getAttribute('src') !== old, before, { timeout: 15000 });
     const viewUrl = await page.getAttribute('iframe.hdg-frame', 'src');
-    const served = await page.evaluate(async url => (await fetch(url, { credentials: 'same-origin' })).text(), viewUrl);
+    let served = '';
+    for (let i = 0; i < 4 && !served.includes('editado'); i++) { if (i) await sleep(6000); served = await page.evaluate(async url => (await fetch(url, { credentials: 'same-origin' })).text(), viewUrl); } // the platform burst limiter may answer 429 under load
     assert(!/<script/i.test(served) && served.includes('editado'), 'the preview is sanitized server-side (script removed, edit kept)');
 
     // exports

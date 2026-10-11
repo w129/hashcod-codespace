@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Progress } from './animate-ui/progress-radix';
 import NotebookIcon from './NotebookIcon';
+import DiagramIcon from './DiagramIcon';
 import './toolbook-panel.css';
 
 // Page S1TB of the Toolbook design: a 4x4 matrix of empty circular slots with an inner ring.
@@ -12,6 +13,7 @@ export const TOOLBOOK_EVENT = 'hashcod:toolbook-slots';
 // Tools built into the Toolbook: they fill their slot themselves and open on click through `event`.
 export const TOOLS = {
   '1-1': { label: 'Cuaderno de IA', Icon: NotebookIcon, event: 'hashcod:notebook-open' },
+  '1-2': { label: 'Diagramas', Icon: DiagramIcon, event: 'hashcod:diagrams-open' },
 };
 
 // Tools register the slots they occupy with `HashcodToolbook.setFilled(['1-1', ...])` (or by dispatching

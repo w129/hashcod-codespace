@@ -141,3 +141,6 @@ The Toolbook "Cuaderno de IA" adapts the product ideas of Open Notebook: chat gr
 - **DejaVu fonts** (`assets/constancia/fonts/`, Bitstream Vera / DejaVu license, see `DEJAVU-LICENSE.txt`): embedded in the constancia PDF. The two Mono files carry a one-unit tweak on an unused glyph advance so ReportLab's subsetter keeps the real widths (PDF/A rule 6.2.11.5).
 - **ReportLab** (BSD-3-Clause) and **pypdf** (BSD-3-Clause) render and post-process the PDF; **Pillow** (HPND) supplies the sRGB profile.
 - Time-stamping uses the system `openssl ts` and the public RFC 3161 services of DigiCert and Sectigo (only a hash is sent).
+
+## Diagramas (Toolbook slot 1-2)
+- **diagram-design** v2.6 (MIT, © 2025 Cathryn Lavery, https://github.com/cathrynlavery/diagram-design, commit 7a2e221): the skill (`SKILL.md`, `references/`, templates, 200+ example diagrams and its verification scripts `self_check.py`, `verify-geometry.py`, `*_extract.py`) is vendored unchanged in `assets/diagram-design/` together with its `LICENSE`. `diagram-design.php` feeds that text to the user's own AI model and runs the skill's own checks on the result; the Spanish type descriptions in `center-empty-state-build/diagram-types.js` are ours.

@@ -1,0 +1,39 @@
+/* Diagramas tool. Shell from .htk-*; Animate UI utility equivalents come from the scoped .hpx block in pdf-extract.css. */
+.hdg { width: min(1280px, 100%); height: min(860px, calc(100dvh - 40px)); }
+.hdg-tabs { flex: none; display: flex; gap: 4px; padding: 8px 20px 0; border-bottom: 1px solid #ededed; }
+.hdg-tabs button { padding: 8px 12px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: #858585; cursor: pointer; font-weight: 500; }
+.hdg-tabs button[aria-selected=true] { color: #141413; border-bottom-color: #141413; }
+.hdg-body { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 380px minmax(0, 1fr); }
+.hdg-side { min-height: 0; overflow-y: auto; padding: 14px 16px 18px; border-right: 1px solid #ededed; display: flex; flex-direction: column; gap: 12px; }
+.hdg-side form { display: flex; flex-direction: column; gap: 12px; }
+.hdg-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; } .hdg-field > span:first-child { font-size: 12px; font-weight: 500; }
+.hdg-field input:not([type=color]), .hdg-field select, .hdg-field textarea { width: 100%; min-height: 36px; border: 1px solid #e5e5e5; border-radius: 8px; background: #fafafa; padding: 6px 10px; }
+.hdg-field input:focus-visible, .hdg-field select:focus-visible, .hdg-field textarea:focus-visible { outline: none; border-color: #141413; box-shadow: 0 0 0 3px rgba(20, 20, 19, .12); }
+.hdg-field small { color: #858585; font-size: 11px; }
+.hdg-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.hdg-colors { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hdg-color { display: flex; align-items: center; gap: 6px; } .hdg-color input[type=color] { width: 34px; height: 30px; padding: 0; border: 1px solid #e5e5e5; border-radius: 6px; background: #fff; }
+.hdg-color button { border: 0; background: transparent; color: #858585; font: 11px 'IBM Plex Mono', ui-monospace, monospace; cursor: pointer; }
+.hdg-key { display: flex; flex-direction: column; gap: 10px; padding-bottom: 8px; }
+.hdg-check { display: flex; gap: 10px; align-items: flex-start; font-size: 12px; cursor: pointer; }
+.hdg-code { font: 12px/1.45 'IBM Plex Mono', ui-monospace, monospace; white-space: pre; overflow: auto; }
+.hdg-field textarea.hdg-source { min-height: 52vh; resize: vertical; }
+.hdg-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+.hdg-progress { display: flex; flex-direction: column; gap: 6px; } .hdg-progress small { color: #858585; }
+.hdg-segment { display: flex; gap: 6px; flex-wrap: wrap; } .hdg-segment button { padding: 6px 12px; border: 1px solid #e5e5e5; border-radius: 999px; background: #fff; cursor: pointer; }
+.hdg-segment button[aria-pressed=true] { background: #141413; color: #fff; border-color: #141413; }
+.hdg-view { min-width: 0; min-height: 0; display: flex; flex-direction: column; background: #f4f4f5; }
+.hdg-view-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 16px; background: #fff; border-bottom: 1px solid #ededed; }
+.hdg-tools { display: flex; gap: 6px; flex-wrap: wrap; }
+.hdg-issues { flex: none; margin: 8px 16px 0; padding: 8px 12px; border: 1px solid #f0d9a8; border-radius: 8px; background: #fff9ec; font-size: 12px; } .hdg-issues ul { margin: 6px 0 0; padding-left: 18px; }
+.hdg-frame-wrap { flex: 1 1 auto; min-height: 0; padding: 12px; display: flex; }
+.hdg-frame-box { flex: 1 1 auto; min-width: 0; overflow: hidden; border-radius: 10px; }
+.hdg-frame { display: block; border: 1px solid #e5e5e5; border-radius: 10px; background: #fff; transform-origin: 0 0; }
+.hdg-zoom { display: flex; gap: 4px; } .hdg-zoom button { padding: 3px 9px; border: 1px solid #e5e5e5; border-radius: 6px; background: #fff; cursor: pointer; font-size: 12px; } .hdg-zoom button[aria-pressed=true] { background: #141413; color: #fff; border-color: #141413; }
+.hdg-empty { margin: auto; max-width: 320px; text-align: center; }
+@media (max-width: 860px) {
+  .hdg { height: calc(100dvh - 40px); }
+  .hdg-body { grid-template-columns: 1fr; grid-template-rows: minmax(0, 58%) minmax(0, 1fr); }
+  .hdg-side { border-right: 0; border-bottom: 1px solid #ededed; }
+  .hdg-colors { grid-template-columns: 1fr; }
+}

@@ -96,7 +96,11 @@ function nbaiValidKey($key): bool {
 }
 
 /** One non-streaming completion. Returns [text, null] or [null, error-code]. */
-function nbaiComplete(array $config, string $system, array $messages, int $maxTokens): array {
+function nbaiComplete(array $config, string $system, array $messages, int $maxTokens, int $timeout = 90): array {
+    // Test seam: in-process tests can replace the network call ($GLOBALS is not reachable from requests or the environment).
+    if (isset($GLOBALS['NBAI_TRANSPORT']) && is_callable($GLOBALS['NBAI_TRANSPORT'])) {
+        return ($GLOBALS['NBAI_TRANSPORT'])($config, $system, $messages, $maxTokens);
+    }
     $provider = nbaiProviders()[$config['provider']];
     $headers = ['Content-Type: application/json'];
     if ($provider['style'] === 'anthropic') {
@@ -115,7 +119,7 @@ function nbaiComplete(array $config, string $system, array $messages, int $maxTo
         CURLOPT_POSTFIELDS => json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE),
         CURLOPT_HTTPHEADER => $headers,
         CURLOPT_CONNECTTIMEOUT => 8,
-        CURLOPT_TIMEOUT => 90,
+        CURLOPT_TIMEOUT => $timeout,
         CURLOPT_FOLLOWLOCATION => false,
         CURLOPT_PROTOCOLS => CURLPROTO_HTTPS,
         CURLOPT_WRITEFUNCTION => static function ($c, string $chunk) use (&$raw): int {

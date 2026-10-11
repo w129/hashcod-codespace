@@ -17,6 +17,7 @@ import NotebookTool from './NotebookTool';
 import FormsTool from './FormsTool';
 import FormsIcon from './FormsIcon';
 import SealTool from './SealTool';
+import DiagramTool from './DiagramTool';
 import SealIcon from './SealIcon';
 import ReviewChat from './ReviewChat';
 import { ReviewIcon } from './ReviewIcons';
@@ -1496,14 +1497,17 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
   const [formsOpen, setFormsOpen] = useState(false);
   const [sealOpen, setSealOpen] = useState(false);
   const [notebookOpen, setNotebookOpen] = useState(false);
+  const [diagramsOpen, setDiagramsOpen] = useState(false);
   const inputRef = useRef(null);
   const reduce = useReducedMotion() ?? false;
 
   // The Toolbook slot 1-1 asks to open the Cuaderno de IA, which works on the files listed here.
   useEffect(() => {
     const openNotebook = () => setNotebookOpen(true);
+    const openDiagrams = () => setDiagramsOpen(true);
     window.addEventListener("hashcod:notebook-open", openNotebook);
-    return () => window.removeEventListener("hashcod:notebook-open", openNotebook);
+    window.addEventListener("hashcod:diagrams-open", openDiagrams);
+    return () => { window.removeEventListener("hashcod:notebook-open", openNotebook); window.removeEventListener("hashcod:diagrams-open", openDiagrams); };
   }, []);
 
   const refresh = async () => {
@@ -1904,6 +1908,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       {preview && <FilePreview file={preview.file} blob={preview.blob} onClose={() => setPreview(null)} onDownload={downloadFile} onDelete={deleteFile} />}
       {modal}
       {notebookOpen && <NotebookTool files={files} loading={loadingFiles} onRefresh={refresh} onPublish={file => saveFiles([file])} onClose={() => setNotebookOpen(false)} />}
+      {diagramsOpen && <DiagramTool onPublish={file => saveFiles([file])} onClose={() => setDiagramsOpen(false)} />}
       {formsOpen && <FormsTool onClose={() => setFormsOpen(false)} />}
       {sealOpen && <SealTool onClose={() => setSealOpen(false)} />}
       {pdfToolOpen && <PdfExtractTool onPublish={file => saveFiles([file])} onClose={() => setPdfToolOpen(false)} />}
@@ -1928,7 +1933,8 @@ function CenterWorkspaceEmptyState() {
     if (pro) return undefined;
     const needPro = () => window.dispatchEvent(new CustomEvent("hashcod:pro-required"));
     window.addEventListener("hashcod:notebook-open", needPro);
-    return () => window.removeEventListener("hashcod:notebook-open", needPro);
+    window.addEventListener("hashcod:diagrams-open", needPro);
+    return () => { window.removeEventListener("hashcod:notebook-open", needPro); window.removeEventListener("hashcod:diagrams-open", needPro); };
   }, [pro]);
 
   return (

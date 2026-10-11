@@ -1917,7 +1917,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       {modal}
       {notebookOpen && <NotebookTool files={files} loading={loadingFiles} onRefresh={refresh} onPublish={file => saveFiles([file])} onClose={() => setNotebookOpen(false)} />}
       {diagramsOpen && <DiagramTool onPublish={file => saveFiles([file])} onClose={() => setDiagramsOpen(false)} />}
-      {drawdbOpen && <DrawdbTool onClose={() => setDrawdbOpen(false)} />}
+      {drawdbOpen && <DrawdbTool onPublish={file => saveFiles([file])} onClose={() => setDrawdbOpen(false)} />}
       {backendOpen && <BackendTool onClose={() => setBackendOpen(false)} />}
       {formsOpen && <FormsTool onClose={() => setFormsOpen(false)} />}
       {sealOpen && <SealTool onClose={() => setSealOpen(false)} />}

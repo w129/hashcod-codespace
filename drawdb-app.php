@@ -34,21 +34,37 @@ function drawdbSendFile(string $path, string $uri): void {
     if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'HEAD') readfile($path);
 }
 
-/** Streams a gzip tarball of the vendored source (no node_modules / build output). Returns false when `tar` is unavailable. */
+/** Streams a gzip tarball of the vendored source (no node_modules / build output): `tar` when present, PharData otherwise (Windows without tar). */
 function drawdbSendSource(): bool {
     $dir = __DIR__ . '/third_party';
     if (!is_dir($dir . '/drawdb')) return false;
-    $cmd = 'tar -czf - --exclude=node_modules --exclude=dist -C ' . escapeshellarg($dir) . ' drawdb 2>/dev/null';
-    $proc = @popen($cmd, 'r');
-    if (!$proc) return false;
-    header('Content-Type: application/gzip');
-    header('Content-Disposition: attachment; filename="drawdb-hashcod-source.tar.gz"');
-    header('Cache-Control: private, no-store');
-    header('X-Content-Type-Options: nosniff');
-    while (ob_get_level()) ob_end_clean();
-    while (!feof($proc)) { echo fread($proc, 65536); flush(); }
-    pclose($proc);
-    return true;
+    $headers = function () {
+        header('Content-Type: application/gzip');
+        header('Content-Disposition: attachment; filename="drawdb-hashcod-source.tar.gz"');
+        header('Cache-Control: private, no-store');
+        header('X-Content-Type-Options: nosniff');
+        while (ob_get_level()) ob_end_clean();
+    };
+    $tarOk = function_exists('proc_open') && @shell_exec('tar --version 2>&1') !== null && str_contains((string)@shell_exec('tar --version 2>&1'), 'tar');
+    if ($tarOk && ($proc = @popen('tar -czf - --exclude=node_modules --exclude=dist -C ' . escapeshellarg($dir) . ' drawdb 2>/dev/null', 'r'))) {
+        $headers();
+        while (!feof($proc)) { echo fread($proc, 65536); flush(); }
+        pclose($proc);
+        return true;
+    }
+    if (!class_exists('PharData')) return false;
+    $base = tempnam(sys_get_temp_dir(), 'ddsrc');
+    try {
+        @unlink($base);
+        $tar = new PharData($base . '.tar');
+        $tar->buildFromDirectory($dir, '~^(?!.*[\\/](node_modules|dist)[\\/]).*drawdb~');
+        $tar->compress(Phar::GZ);
+        $headers();
+        header('Content-Length: ' . filesize($base . '.tar.gz'));
+        readfile($base . '.tar.gz');
+        return true;
+    } catch (Throwable $e) { error_log('drawdb source: ' . $e->getMessage()); return false; }
+    finally { @unlink($base . '.tar'); @unlink($base . '.tar.gz'); }
 }
 
 /** Returns true when the request was answered. */

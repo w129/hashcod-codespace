@@ -14,7 +14,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 (async () => {
   const browser = await chromium.launch({ headless: true });
   try {
-    const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, locale: 'en-US' });
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'en-US' });
+    const page = await context.newPage();
     const exp = Math.floor(Date.now() / 1000) + 86400, host = `127.0.0.1:${appPort}`;
     await page.context().addCookies([
       { name: 'hashcod_platform_period_v1', value: seal({ kind: 'platform-period-v1', host, state: 'active', subscription: { tier: 'pro', expiresAt: exp + 800000 }, days: 10, expiresAt: exp, proExpiresAt: exp, token: 't' }), url: target, httpOnly: true, sameSite: 'Strict' },
@@ -51,6 +52,75 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     assert(dbs.some(n => /drawdb/i.test(n)), 'the diagram store lives in IndexedDB: ' + dbs.join(','));
     assert.deepEqual(external, [], 'no request leaves the platform origin (fonts, CDN, analytics): ' + external.join(' '));
     assert.deepEqual(problems.filter(t => /Content Security Policy/i.test(t) || /apps\/drawdb/.test(t)), [], 'no CSP violations');
+    // diagram as saved by the app (read straight from IndexedDB, as the Toolbook backup does)
+    const saved = await page.evaluate(async () => {
+      const db = await new Promise((res, rej) => { const q = indexedDB.open('drawDB'); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); });
+      const rows = await new Promise((res, rej) => { const q = db.transaction('diagrams').objectStore('diagrams').getAll(); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); });
+      db.close(); return rows;
+    });
+    assert.equal(saved.length, 1, 'one diagram saved locally');
+    // share + version backend (gist API implemented by the platform)
+    const diagram = saved[0];
+    const shareJson = JSON.stringify({ title: 'Compartido', tables: diagram.tables, relationships: diagram.references || [], notes: diagram.notes || [], subjectAreas: diagram.areas || [], database: diagram.database, transform: diagram.transform || { zoom: 1, pan: { x: 0, y: 0 } } });
+    const api = await page.evaluate(async content => {
+      const call = async (method, path, body) => { const r = await fetch('/api/drawdb-share/gists' + path, { method, credentials: 'same-origin', headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined }); return { status: r.status, json: await r.json().catch(() => ({})) }; };
+      const created = await call('POST', '', { public: false, filename: 'versionned.json', content: JSON.stringify({ v: 1 }) });
+      const id = created.json.data.id;
+      await call('PATCH', '/' + id, { filename: 'versionned.json', content: JSON.stringify({ v: 2 }) });
+      await call('PATCH', '/' + id, { filename: 'share.json', content });
+      const latest = await call('GET', '/' + id);
+      const versions = await call('GET', `/${id}/file-versions/versionned.json?limit=1`);
+      const all = await call('GET', `/${id}/file-versions/versionned.json?limit=10`);
+      const old = await call('GET', `/${id}/${all.json.data[1].version}`);
+      const cmp = await call('GET', `/${id}/file/versionned.json/compare/${all.json.data[0].version}/${all.json.data[1].version}`);
+      const bad = await call('POST', '', { filename: '../evil', content: 'x' });
+      const missing = await call('GET', '/' + '0'.repeat(32));
+      const noOrigin = (await fetch('/api/drawdb-share/gists', { method: 'POST', credentials: 'same-origin', mode: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: '{}' })).status;
+      const unshare = await call('PATCH', '/' + id, { filename: 'share.json' });
+      const last = await call('PATCH', '/' + id, { filename: 'versionned.json' });
+      const gone = await call('GET', '/' + id);
+      return { id, created: created.status, latest: latest.json.data.files, versions: versions.json, all: all.json.data.length, old: old.json.data.files, cmp: cmp.json.data, bad: bad.status, missing: missing.status, noOrigin, unshare: unshare.json, last: last.json, gone: gone.status };
+    }, shareJson);
+    assert.equal(api.created, 201); assert(/^[a-f0-9]{32}$/.test(api.id), 'unguessable id');
+    assert(JSON.parse(api.latest['versionned.json'].content).v === 2 && api.latest['share.json'].content === shareJson, 'GET returns the latest version of every file');
+    assert(api.versions.data.length === 1 && api.versions.pagination.hasMore === true && api.all === 2, 'file-versions paginates, newest first');
+    assert(JSON.parse(api.old['versionned.json'].content).v === 1, 'an old version can be read by its id');
+    assert(JSON.parse(api.cmp.contentA).v === 2 && JSON.parse(api.cmp.contentB).v === 1, 'compare returns both contents');
+    assert.equal(api.bad, 422, 'only drawDB file names are accepted'); assert.equal(api.missing, 404);
+    assert.equal(api.unshare.deleted, false); assert.equal(api.last.deleted, true, 'removing the last file deletes the gist'); assert.equal(api.gone, 404);
+    // a shared diagram opens from its link
+    const shareId = await page.evaluate(async content => (await (await fetch('/api/drawdb-share/gists', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ filename: 'share.json', content }) })).json()).data.id, shareJson);
+    const sp = await page.context().newPage();
+    await sp.goto(`${target}apps/drawdb/editor?shareId=${shareId}`, { waitUntil: 'domcontentloaded' });
+    await sp.locator('text=Tables (1)').waitFor({ timeout: 30000 });
+    await sp.close();
+    // Toolbook backup: wipe the local diagrams, restore them from the backup file, the editor reloads with them
+    const backup = await page.evaluate(async () => {
+      const db = await new Promise((res, rej) => { const q = indexedDB.open('drawDB'); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); });
+      const get = store => new Promise((res, rej) => { const q = db.transaction(store).objectStore(store).getAll(); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); });
+      const data = { format: 'hashcod-drawdb-backup', version: 1, exportedAt: new Date().toISOString(), diagrams: await get('diagrams'), templates: (await get('templates')).filter(t => t.custom === 1) };
+      await new Promise((res, rej) => { const tx = db.transaction('diagrams', 'readwrite'); tx.objectStore('diagrams').clear(); tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+      db.close(); return JSON.stringify(data);
+    });
+    await page.setInputFiles('#d5DrawdbTool input[type=file]', { name: 'drawdb-copia.json', mimeType: 'application/json', buffer: Buffer.from(backup) });
+    await page.waitForSelector('.htk-notice:has-text("Restaurado: 2 diagrama")', { timeout: 20000 });
+    await page.setInputFiles('#d5DrawdbTool input[type=file]', { name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"nope":1}') });
+    await page.waitForSelector('.htk-error:has-text("no es una copia")', { timeout: 10000 });
+    // a locale that Intl rejects no longer blanks the editor: a context WITHOUT an explicit locale uses this machine's (en-US@POSIX on CI)
+    const plain = await browser.newContext({ viewport: { width: 1200, height: 800 } });
+    await plain.addCookies(await page.context().cookies());
+    const lp = await plain.newPage();
+    const lerrors = []; lp.on('pageerror', e => lerrors.push(String(e)));
+    const locale = await lp.evaluate(() => navigator.language);
+    await lp.goto(target + 'apps/drawdb/editor', { waitUntil: 'domcontentloaded' });
+    await lp.locator('text=PostgreSQL').first().click({ timeout: 30000 });
+    await lp.locator('button:has-text("Confirm")').click();
+    await lp.locator('button:has-text("Add table")').click();
+    await lp.locator('text=Tables (1)').waitFor({ timeout: 15000 });   // creating a diagram navigates and formats dates: this is where the old build went blank
+    await sleep(2500);
+    assert.deepEqual(lerrors, [], `no page errors with locale ${locale}`);
+    assert((await lp.locator('body').innerText()).includes('Tables (1)'), 'the editor is still on screen (not blanked)');
+    await plain.close();
     // app and licence files, source offer, 404 for missing assets, own CSP
     const info = await page.evaluate(async () => {
       const get = async (u, o) => { const r = await fetch(u, { credentials: 'same-origin', ...o }); return { status: r.status, type: r.headers.get('content-type'), csp: r.headers.get('content-security-policy'), xfo: r.headers.get('x-frame-options'), text: u.endsWith('.tar.gz') ? '' : (await r.text()).slice(0, 80), size: u.endsWith('.tar.gz') ? (await r.arrayBuffer()).byteLength : 0 }; };

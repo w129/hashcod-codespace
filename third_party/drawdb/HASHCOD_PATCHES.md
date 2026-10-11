@@ -13,3 +13,5 @@ inside the Hashcod platform at `/apps/drawdb/` without third-party requests. The
    build time by `scripts/build.sh`) instead of the jsdelivr CDN.
 6. `package.json`: dependencies `bootstrap-icons`, `@fortawesome/fontawesome-free`, `monaco-editor` added; `@vercel/analytics` removed.
 7. `scripts/build.sh` (new): builds and copies Monaco into the output.
+8. `src/utils/locale.js` (new) + `Versions.jsx`, `ControlPanel.jsx`: dates use a locale tag that `Intl` accepts (the detected `en-US@POSIX` made luxon throw and blanked the editor).
+9. `public/config.js`: `gistBackendUrl` points at `/api/drawdb-share`, the platform's own implementation of the gist API the app uses for Share and Versions (`drawdb-share.php`).

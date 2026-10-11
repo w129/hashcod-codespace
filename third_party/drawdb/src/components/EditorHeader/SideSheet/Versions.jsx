@@ -1,4 +1,5 @@
 import { useCallback, useContext, useEffect, useState, useMemo } from "react";
+import { dateLocale } from "../../../utils/locale";
 import { IdContext } from "../../Workspace";
 import { useTranslation } from "react-i18next";
 import { Button, Spin, Steps, Tag, Toast, Tooltip } from "@douyinfe/semi-ui";
@@ -330,7 +331,7 @@ export default function Versions({ open, title, setTitle }) {
                 description={`${t("committed_at")} ${DateTime.fromISO(
                   r.committed_at,
                 )
-                  .setLocale(i18n.language)
+                  .setLocale(dateLocale(i18n.language))
                   .toLocaleString(DateTime.DATETIME_MED)}`}
                 icon={
                   r.version === loadingVersion ? (

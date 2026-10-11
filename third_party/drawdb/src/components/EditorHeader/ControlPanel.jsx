@@ -1,4 +1,5 @@
 import { useContext, useEffect, useMemo, useState } from "react";
+import { dateLocale } from "../../utils/locale";
 import { v4 as uuidv4 } from "uuid";
 import { Slot, useExtensions } from "../../context/ExtensionsContext";
 import { createPortal } from "react-dom";
@@ -1202,7 +1203,7 @@ export default function ControlPanel({
                 ...recentlyOpenedDiagrams.map((diagram) => ({
                   name: diagram.name,
                   label: DateTime.fromJSDate(new Date(diagram.lastModified))
-                    .setLocale(i18n.language)
+                    .setLocale(dateLocale(i18n.language))
                     .toRelative(),
                   function: () => {
                     navigate(`/editor/diagrams/${diagram.diagramId}`);

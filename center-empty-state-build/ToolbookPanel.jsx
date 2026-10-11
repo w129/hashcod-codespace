@@ -5,6 +5,7 @@ import DiagramIcon from './DiagramIcon';
 import BackendIcon from './BackendIcon';
 import DrawdbIcon from './DrawdbIcon';
 import PackIcon from './PackIcon';
+import PiIcon from './PiIcon';
 import './toolbook-panel.css';
 
 // Page S1TB of the Toolbook design: a 4x4 matrix of empty circular slots with an inner ring.
@@ -20,6 +21,7 @@ export const TOOLS = {
   '1-3': { label: 'Backend', Icon: BackendIcon, event: 'hashcod:backend-open' },
   '1-4': { label: 'drawDB', Icon: DrawdbIcon, event: 'hashcod:drawdb-open' },
   '2-1': { label: 'Empaquetador', Icon: PackIcon, event: 'hashcod:pack-open' },
+  '2-2': { label: 'Espacio de agentes', Icon: PiIcon, event: 'hashcod:pi-open' },
 };
 
 // Tools register the slots they occupy with `HashcodToolbook.setFilled(['1-1', ...])` (or by dispatching

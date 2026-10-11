@@ -154,3 +154,6 @@ The Toolbook "Cuaderno de IA" adapts the product ideas of Open Notebook: chat gr
 
 ## Empaquetador
 - **Repomix** (MIT, https://github.com/yamadashy/repomix): the idea (one AI-ready document with a summary, a directory tree, the files, comment/whitespace removal, structure-only compression and secret detection) comes from Repomix; `pack-engine.js` is an original JavaScript implementation, no code copied.
+
+## Espacio de agentes
+- **PI-Desktop** (LGPL-3.0, https://github.com/vastsa/PI-Desktop): the product idea (a persistent workspace for AI agents: projects, sessions, plan, sub-agents, model freedom, plugins on the desktop) inspired the web adaptation. No PI-Desktop code, assets or packages are included or linked; `pi-engine.js`, `pi-store.js`, `PiTool.jsx` and `pi-agent.php` are original.

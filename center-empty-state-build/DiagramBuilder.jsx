@@ -24,7 +24,7 @@ function Cell({ col, row, refs, onChange }) {
   const value = row[col.key] ?? '';
   if (col.type === 'check') return <label className="hdg-mini-check" title={col.label}><input type="checkbox" checked={!!row[col.key]} onChange={event => onChange(col.key, event.target.checked)} /><span>{col.short || col.label}</span></label>;
   if (col.type === 'select' || col.type === 'ref') {
-    const options = col.type === 'ref' ? (refs[col.ref] || []).map(item => [item.id, item.name || item.id]) : col.options;
+    const options = col.type === 'ref' ? (refs[col.ref] || []).map(item => [item.id, item.name || item.label || item.id]) : col.options;
     return <select {...common} value={value} onChange={event => onChange(col.key, event.target.value)}>{options.map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select>;
   }
   return <input {...common} type={col.type === 'number' ? 'number' : 'text'} value={value} placeholder={col.label} maxLength={col.max || 60} min={col.type === 'number' ? 0 : undefined} step="any" onChange={event => onChange(col.key, col.type === 'number' ? (event.target.value === '' ? '' : Number(event.target.value)) : event.target.value)} />;

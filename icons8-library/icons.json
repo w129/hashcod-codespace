@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 2679,
+  "count": 2936,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -32152,6 +32152,3090 @@
       },
       "source": "https://icons8.com/icons/set/windows-explorer--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/folders/windows-explorer.svg"
+    },
+    {
+      "id": "food/alcoholic-beverage-licensing",
+      "area": "food",
+      "name": "alcoholic-beverage-licensing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/alcoholic-beverage-licensing.png",
+        "96": "/icons8-library/ios-filled/96/food/alcoholic-beverage-licensing.png"
+      },
+      "source": "https://icons8.com/icons/set/alcoholic-beverage-licensing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/alcoholic-beverage-licensing.svg"
+    },
+    {
+      "id": "food/apple-jam--v2",
+      "area": "food",
+      "name": "apple-jam--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/apple-jam--v2.png",
+        "96": "/icons8-library/ios-filled/96/food/apple-jam--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/apple-jam--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/apple-jam--v2.svg"
+    },
+    {
+      "id": "food/apple-jam",
+      "area": "food",
+      "name": "apple-jam",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/apple-jam.png",
+        "96": "/icons8-library/ios-filled/96/food/apple-jam.png"
+      },
+      "source": "https://icons8.com/icons/set/apple-jam--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/apple-jam.svg"
+    },
+    {
+      "id": "food/apple-pie",
+      "area": "food",
+      "name": "apple-pie",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/apple-pie.png",
+        "96": "/icons8-library/ios-filled/96/food/apple-pie.png"
+      },
+      "source": "https://icons8.com/icons/set/apple-pie--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/apple-pie.svg"
+    },
+    {
+      "id": "food/apple",
+      "area": "food",
+      "name": "apple",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/apple.png",
+        "96": "/icons8-library/ios-filled/96/food/apple.png"
+      },
+      "source": "https://icons8.com/icons/set/apple--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/apple.svg"
+    },
+    {
+      "id": "food/apples--plate",
+      "area": "food",
+      "name": "apples--plate",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/apples--plate.png",
+        "96": "/icons8-library/ios-filled/96/food/apples--plate.png"
+      },
+      "source": "https://icons8.com/icons/set/apples--plate--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/apples--plate.svg"
+    },
+    {
+      "id": "food/apricot",
+      "area": "food",
+      "name": "apricot",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/apricot.png",
+        "96": "/icons8-library/ios-filled/96/food/apricot.png"
+      },
+      "source": "https://icons8.com/icons/set/apricot--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/apricot.svg"
+    },
+    {
+      "id": "food/avocado",
+      "area": "food",
+      "name": "avocado",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/avocado.png",
+        "96": "/icons8-library/ios-filled/96/food/avocado.png"
+      },
+      "source": "https://icons8.com/icons/set/avocado--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/avocado.svg"
+    },
+    {
+      "id": "food/bacon",
+      "area": "food",
+      "name": "bacon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/bacon.png",
+        "96": "/icons8-library/ios-filled/96/food/bacon.png"
+      },
+      "source": "https://icons8.com/icons/set/bacon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/bacon.svg"
+    },
+    {
+      "id": "food/baguette",
+      "area": "food",
+      "name": "baguette",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/baguette.png",
+        "96": "/icons8-library/ios-filled/96/food/baguette.png"
+      },
+      "source": "https://icons8.com/icons/set/baguette--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/baguette.svg"
+    },
+    {
+      "id": "food/bake",
+      "area": "food",
+      "name": "bake",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/bake.png",
+        "96": "/icons8-library/ios-filled/96/food/bake.png"
+      },
+      "source": "https://icons8.com/icons/set/bake--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/bake.svg"
+    },
+    {
+      "id": "food/banana-split",
+      "area": "food",
+      "name": "banana-split",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/banana-split.png",
+        "96": "/icons8-library/ios-filled/96/food/banana-split.png"
+      },
+      "source": "https://icons8.com/icons/set/banana-split--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/banana-split.svg"
+    },
+    {
+      "id": "food/banana",
+      "area": "food",
+      "name": "banana",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/banana.png",
+        "96": "/icons8-library/ios-filled/96/food/banana.png"
+      },
+      "source": "https://icons8.com/icons/set/banana--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/banana.svg"
+    },
+    {
+      "id": "food/bavarian-pretzel",
+      "area": "food",
+      "name": "bavarian-pretzel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/bavarian-pretzel.png",
+        "96": "/icons8-library/ios-filled/96/food/bavarian-pretzel.png"
+      },
+      "source": "https://icons8.com/icons/set/bavarian-pretzel--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/bavarian-pretzel.svg"
+    },
+    {
+      "id": "food/bento",
+      "area": "food",
+      "name": "bento",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/bento.png",
+        "96": "/icons8-library/ios-filled/96/food/bento.png"
+      },
+      "source": "https://icons8.com/icons/set/bento--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/bento.svg"
+    },
+    {
+      "id": "food/berry-jam--v2",
+      "area": "food",
+      "name": "berry-jam--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/berry-jam--v2.png",
+        "96": "/icons8-library/ios-filled/96/food/berry-jam--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/berry-jam--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/berry-jam--v2.svg"
+    },
+    {
+      "id": "food/berry-jam",
+      "area": "food",
+      "name": "berry-jam",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/berry-jam.png",
+        "96": "/icons8-library/ios-filled/96/food/berry-jam.png"
+      },
+      "source": "https://icons8.com/icons/set/berry-jam--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/berry-jam.svg"
+    },
+    {
+      "id": "food/birthday-cake",
+      "area": "food",
+      "name": "birthday-cake",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/birthday-cake.png",
+        "96": "/icons8-library/ios-filled/96/food/birthday-cake.png"
+      },
+      "source": "https://icons8.com/icons/set/birthday-cake--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/birthday-cake.svg"
+    },
+    {
+      "id": "food/biscuits--v2",
+      "area": "food",
+      "name": "biscuits--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/biscuits--v2.png",
+        "96": "/icons8-library/ios-filled/96/food/biscuits--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/biscuits--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/biscuits--v2.svg"
+    },
+    {
+      "id": "food/biscuits",
+      "area": "food",
+      "name": "biscuits",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/biscuits.png",
+        "96": "/icons8-library/ios-filled/96/food/biscuits.png"
+      },
+      "source": "https://icons8.com/icons/set/biscuits--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/biscuits.svg"
+    },
+    {
+      "id": "food/bitten-sandwich",
+      "area": "food",
+      "name": "bitten-sandwich",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/bitten-sandwich.png",
+        "96": "/icons8-library/ios-filled/96/food/bitten-sandwich.png"
+      },
+      "source": "https://icons8.com/icons/set/bitten-sandwich--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/bitten-sandwich.svg"
+    },
+    {
+      "id": "food/box-of-cereal",
+      "area": "food",
+      "name": "box-of-cereal",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/box-of-cereal.png",
+        "96": "/icons8-library/ios-filled/96/food/box-of-cereal.png"
+      },
+      "source": "https://icons8.com/icons/set/box-of-cereal--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/box-of-cereal.svg"
+    },
+    {
+      "id": "food/bread-and-rolling-pin--v2",
+      "area": "food",
+      "name": "bread-and-rolling-pin--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/bread-and-rolling-pin--v2.png",
+        "96": "/icons8-library/ios-filled/96/food/bread-and-rolling-pin--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/bread-and-rolling-pin--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/bread-and-rolling-pin--v2.svg"
+    },
+    {
+      "id": "food/bread-and-rolling-pin",
+      "area": "food",
+      "name": "bread-and-rolling-pin",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/bread-and-rolling-pin.png",
+        "96": "/icons8-library/ios-filled/96/food/bread-and-rolling-pin.png"
+      },
+      "source": "https://icons8.com/icons/set/bread-and-rolling-pin--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/bread-and-rolling-pin.svg"
+    },
+    {
+      "id": "food/bread-and-rye--v2",
+      "area": "food",
+      "name": "bread-and-rye--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/bread-and-rye--v2.png",
+        "96": "/icons8-library/ios-filled/96/food/bread-and-rye--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/bread-and-rye--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/bread-and-rye--v2.svg"
+    },
+    {
+      "id": "food/bread-and-rye",
+      "area": "food",
+      "name": "bread-and-rye",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/bread-and-rye.png",
+        "96": "/icons8-library/ios-filled/96/food/bread-and-rye.png"
+      },
+      "source": "https://icons8.com/icons/set/bread-and-rye--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/bread-and-rye.svg"
+    },
+    {
+      "id": "food/bread-loaf",
+      "area": "food",
+      "name": "bread-loaf",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/bread-loaf.png",
+        "96": "/icons8-library/ios-filled/96/food/bread-loaf.png"
+      },
+      "source": "https://icons8.com/icons/set/bread-loaf--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/bread-loaf.svg"
+    },
+    {
+      "id": "food/bread",
+      "area": "food",
+      "name": "bread",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/bread.png",
+        "96": "/icons8-library/ios-filled/96/food/bread.png"
+      },
+      "source": "https://icons8.com/icons/set/bread--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/bread.svg"
+    },
+    {
+      "id": "food/brigadeiro",
+      "area": "food",
+      "name": "brigadeiro",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/brigadeiro.png",
+        "96": "/icons8-library/ios-filled/96/food/brigadeiro.png"
+      },
+      "source": "https://icons8.com/icons/set/brigadeiro--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/brigadeiro.svg"
+    },
+    {
+      "id": "food/burger-dip",
+      "area": "food",
+      "name": "burger-dip",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/burger-dip.png",
+        "96": "/icons8-library/ios-filled/96/food/burger-dip.png"
+      },
+      "source": "https://icons8.com/icons/set/burger-dip--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/burger-dip.svg"
+    },
+    {
+      "id": "food/burrito",
+      "area": "food",
+      "name": "burrito",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/burrito.png",
+        "96": "/icons8-library/ios-filled/96/food/burrito.png"
+      },
+      "source": "https://icons8.com/icons/set/burrito--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/burrito.svg"
+    },
+    {
+      "id": "food/butter",
+      "area": "food",
+      "name": "butter",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/butter.png",
+        "96": "/icons8-library/ios-filled/96/food/butter.png"
+      },
+      "source": "https://icons8.com/icons/set/butter--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/butter.svg"
+    },
+    {
+      "id": "food/cake",
+      "area": "food",
+      "name": "cake",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/cake.png",
+        "96": "/icons8-library/ios-filled/96/food/cake.png"
+      },
+      "source": "https://icons8.com/icons/set/cake--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/cake.svg"
+    },
+    {
+      "id": "food/caloric-energy--v2",
+      "area": "food",
+      "name": "caloric-energy--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/caloric-energy--v2.png",
+        "96": "/icons8-library/ios-filled/96/food/caloric-energy--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/caloric-energy--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/caloric-energy--v2.svg"
+    },
+    {
+      "id": "food/caloric-energy",
+      "area": "food",
+      "name": "caloric-energy",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/caloric-energy.png",
+        "96": "/icons8-library/ios-filled/96/food/caloric-energy.png"
+      },
+      "source": "https://icons8.com/icons/set/caloric-energy--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/caloric-energy.svg"
+    },
+    {
+      "id": "food/carbohydrates",
+      "area": "food",
+      "name": "carbohydrates",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/carbohydrates.png",
+        "96": "/icons8-library/ios-filled/96/food/carbohydrates.png"
+      },
+      "source": "https://icons8.com/icons/set/carbohydrates--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/carbohydrates.svg"
+    },
+    {
+      "id": "food/carrot",
+      "area": "food",
+      "name": "carrot",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/carrot.png",
+        "96": "/icons8-library/ios-filled/96/food/carrot.png"
+      },
+      "source": "https://icons8.com/icons/set/carrot--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/carrot.svg"
+    },
+    {
+      "id": "food/cauliflower",
+      "area": "food",
+      "name": "cauliflower",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/cauliflower.png",
+        "96": "/icons8-library/ios-filled/96/food/cauliflower.png"
+      },
+      "source": "https://icons8.com/icons/set/cauliflower--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/cauliflower.svg"
+    },
+    {
+      "id": "food/caviar",
+      "area": "food",
+      "name": "caviar",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/caviar.png",
+        "96": "/icons8-library/ios-filled/96/food/caviar.png"
+      },
+      "source": "https://icons8.com/icons/set/caviar--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/caviar.svg"
+    },
+    {
+      "id": "food/cereal",
+      "area": "food",
+      "name": "cereal",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/cereal.png",
+        "96": "/icons8-library/ios-filled/96/food/cereal.png"
+      },
+      "source": "https://icons8.com/icons/set/cereal--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/cereal.svg"
+    },
+    {
+      "id": "food/cheese",
+      "area": "food",
+      "name": "cheese",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/cheese.png",
+        "96": "/icons8-library/ios-filled/96/food/cheese.png"
+      },
+      "source": "https://icons8.com/icons/set/cheese--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/cheese.svg"
+    },
+    {
+      "id": "food/cheesecake",
+      "area": "food",
+      "name": "cheesecake",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/cheesecake.png",
+        "96": "/icons8-library/ios-filled/96/food/cheesecake.png"
+      },
+      "source": "https://icons8.com/icons/set/cheesecake--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/cheesecake.svg"
+    },
+    {
+      "id": "food/cherry-cheesecake",
+      "area": "food",
+      "name": "cherry-cheesecake",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/cherry-cheesecake.png",
+        "96": "/icons8-library/ios-filled/96/food/cherry-cheesecake.png"
+      },
+      "source": "https://icons8.com/icons/set/cherry-cheesecake--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/cherry-cheesecake.svg"
+    },
+    {
+      "id": "food/chia-seeds",
+      "area": "food",
+      "name": "chia-seeds",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/chia-seeds.png",
+        "96": "/icons8-library/ios-filled/96/food/chia-seeds.png"
+      },
+      "source": "https://icons8.com/icons/set/chia-seeds--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/chia-seeds.svg"
+    },
+    {
+      "id": "food/chickpeas",
+      "area": "food",
+      "name": "chickpeas",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/chickpeas.png",
+        "96": "/icons8-library/ios-filled/96/food/chickpeas.png"
+      },
+      "source": "https://icons8.com/icons/set/chickpeas--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/chickpeas.svg"
+    },
+    {
+      "id": "food/chili-pepper",
+      "area": "food",
+      "name": "chili-pepper",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/chili-pepper.png",
+        "96": "/icons8-library/ios-filled/96/food/chili-pepper.png"
+      },
+      "source": "https://icons8.com/icons/set/chili-pepper--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/chili-pepper.svg"
+    },
+    {
+      "id": "food/chinese-fried-rice--v2",
+      "area": "food",
+      "name": "chinese-fried-rice--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/chinese-fried-rice--v2.png",
+        "96": "/icons8-library/ios-filled/96/food/chinese-fried-rice--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/chinese-fried-rice--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/chinese-fried-rice--v2.svg"
+    },
+    {
+      "id": "food/chinese-fried-rice",
+      "area": "food",
+      "name": "chinese-fried-rice",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/chinese-fried-rice.png",
+        "96": "/icons8-library/ios-filled/96/food/chinese-fried-rice.png"
+      },
+      "source": "https://icons8.com/icons/set/chinese-fried-rice--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/chinese-fried-rice.svg"
+    },
+    {
+      "id": "food/chinese-noodle--v2",
+      "area": "food",
+      "name": "chinese-noodle--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/chinese-noodle--v2.png",
+        "96": "/icons8-library/ios-filled/96/food/chinese-noodle--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/chinese-noodle--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/chinese-noodle--v2.svg"
+    },
+    {
+      "id": "food/chinese-noodle",
+      "area": "food",
+      "name": "chinese-noodle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/chinese-noodle.png",
+        "96": "/icons8-library/ios-filled/96/food/chinese-noodle.png"
+      },
+      "source": "https://icons8.com/icons/set/chinese-noodle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/chinese-noodle.svg"
+    },
+    {
+      "id": "food/chocolate-bar",
+      "area": "food",
+      "name": "chocolate-bar",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/chocolate-bar.png",
+        "96": "/icons8-library/ios-filled/96/food/chocolate-bar.png"
+      },
+      "source": "https://icons8.com/icons/set/chocolate-bar--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/chocolate-bar.svg"
+    },
+    {
+      "id": "food/chocolate-spread",
+      "area": "food",
+      "name": "chocolate-spread",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/chocolate-spread.png",
+        "96": "/icons8-library/ios-filled/96/food/chocolate-spread.png"
+      },
+      "source": "https://icons8.com/icons/set/chocolate-spread--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/chocolate-spread.svg"
+    },
+    {
+      "id": "food/cinnamon-roll",
+      "area": "food",
+      "name": "cinnamon-roll",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/cinnamon-roll.png",
+        "96": "/icons8-library/ios-filled/96/food/cinnamon-roll.png"
+      },
+      "source": "https://icons8.com/icons/set/cinnamon-roll--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/cinnamon-roll.svg"
+    },
+    {
+      "id": "food/citrus-1",
+      "area": "food",
+      "name": "citrus-1",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/citrus-1.png",
+        "96": "/icons8-library/ios-filled/96/food/citrus-1.png"
+      },
+      "source": "https://icons8.com/icons/set/citrus-1--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/citrus-1.svg"
+    },
+    {
+      "id": "food/coconut--v2",
+      "area": "food",
+      "name": "coconut--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/coconut--v2.png",
+        "96": "/icons8-library/ios-filled/96/food/coconut--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/coconut--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/coconut--v2.svg"
+    },
+    {
+      "id": "food/coconut-milk",
+      "area": "food",
+      "name": "coconut-milk",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/coconut-milk.png",
+        "96": "/icons8-library/ios-filled/96/food/coconut-milk.png"
+      },
+      "source": "https://icons8.com/icons/set/coconut-milk--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/coconut-milk.svg"
+    },
+    {
+      "id": "food/coconut",
+      "area": "food",
+      "name": "coconut",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/coconut.png",
+        "96": "/icons8-library/ios-filled/96/food/coconut.png"
+      },
+      "source": "https://icons8.com/icons/set/coconut--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/coconut.svg"
+    },
+    {
+      "id": "food/coffee-capsule",
+      "area": "food",
+      "name": "coffee-capsule",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/coffee-capsule.png",
+        "96": "/icons8-library/ios-filled/96/food/coffee-capsule.png"
+      },
+      "source": "https://icons8.com/icons/set/coffee-capsule--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/coffee-capsule.svg"
+    },
+    {
+      "id": "food/cola--v2",
+      "area": "food",
+      "name": "cola--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/cola--v2.png",
+        "96": "/icons8-library/ios-filled/96/food/cola--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/cola--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/cola--v2.svg"
+    },
+    {
+      "id": "food/cola",
+      "area": "food",
+      "name": "cola",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/cola.png",
+        "96": "/icons8-library/ios-filled/96/food/cola.png"
+      },
+      "source": "https://icons8.com/icons/set/cola--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/cola.svg"
+    },
+    {
+      "id": "food/cookie",
+      "area": "food",
+      "name": "cookie",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/cookie.png",
+        "96": "/icons8-library/ios-filled/96/food/cookie.png"
+      },
+      "source": "https://icons8.com/icons/set/cookie--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/cookie.svg"
+    },
+    {
+      "id": "food/cookies",
+      "area": "food",
+      "name": "cookies",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/cookies.png",
+        "96": "/icons8-library/ios-filled/96/food/cookies.png"
+      },
+      "source": "https://icons8.com/icons/set/cookies--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/cookies.svg"
+    },
+    {
+      "id": "food/cucumber",
+      "area": "food",
+      "name": "cucumber",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/cucumber.png",
+        "96": "/icons8-library/ios-filled/96/food/cucumber.png"
+      },
+      "source": "https://icons8.com/icons/set/cucumber--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/cucumber.svg"
+    },
+    {
+      "id": "food/cupcake",
+      "area": "food",
+      "name": "cupcake",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/cupcake.png",
+        "96": "/icons8-library/ios-filled/96/food/cupcake.png"
+      },
+      "source": "https://icons8.com/icons/set/cupcake--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/cupcake.svg"
+    },
+    {
+      "id": "food/cute-pumpkin",
+      "area": "food",
+      "name": "cute-pumpkin",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/cute-pumpkin.png",
+        "96": "/icons8-library/ios-filled/96/food/cute-pumpkin.png"
+      },
+      "source": "https://icons8.com/icons/set/cute-pumpkin--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/cute-pumpkin.svg"
+    },
+    {
+      "id": "food/cuts-of-beef",
+      "area": "food",
+      "name": "cuts-of-beef",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/cuts-of-beef.png",
+        "96": "/icons8-library/ios-filled/96/food/cuts-of-beef.png"
+      },
+      "source": "https://icons8.com/icons/set/cuts-of-beef--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/cuts-of-beef.svg"
+    },
+    {
+      "id": "food/cuts-of-pork",
+      "area": "food",
+      "name": "cuts-of-pork",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/cuts-of-pork.png",
+        "96": "/icons8-library/ios-filled/96/food/cuts-of-pork.png"
+      },
+      "source": "https://icons8.com/icons/set/cuts-of-pork--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/cuts-of-pork.svg"
+    },
+    {
+      "id": "food/cutted-melon",
+      "area": "food",
+      "name": "cutted-melon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/cutted-melon.png",
+        "96": "/icons8-library/ios-filled/96/food/cutted-melon.png"
+      },
+      "source": "https://icons8.com/icons/set/cutted-melon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/cutted-melon.svg"
+    },
+    {
+      "id": "food/cutted-watermelon",
+      "area": "food",
+      "name": "cutted-watermelon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/cutted-watermelon.png",
+        "96": "/icons8-library/ios-filled/96/food/cutted-watermelon.png"
+      },
+      "source": "https://icons8.com/icons/set/cutted-watermelon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/cutted-watermelon.svg"
+    },
+    {
+      "id": "food/dead-food",
+      "area": "food",
+      "name": "dead-food",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/dead-food.png",
+        "96": "/icons8-library/ios-filled/96/food/dead-food.png"
+      },
+      "source": "https://icons8.com/icons/set/dead-food--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/dead-food.svg"
+    },
+    {
+      "id": "food/dessert",
+      "area": "food",
+      "name": "dessert",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/dessert.png",
+        "96": "/icons8-library/ios-filled/96/food/dessert.png"
+      },
+      "source": "https://icons8.com/icons/set/dessert--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/dessert.svg"
+    },
+    {
+      "id": "food/diabetic-food",
+      "area": "food",
+      "name": "diabetic-food",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/diabetic-food.png",
+        "96": "/icons8-library/ios-filled/96/food/diabetic-food.png"
+      },
+      "source": "https://icons8.com/icons/set/diabetic-food--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/diabetic-food.svg"
+    },
+    {
+      "id": "food/dim-sum",
+      "area": "food",
+      "name": "dim-sum",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/dim-sum.png",
+        "96": "/icons8-library/ios-filled/96/food/dim-sum.png"
+      },
+      "source": "https://icons8.com/icons/set/dim-sum--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/dim-sum.svg"
+    },
+    {
+      "id": "food/dinner--v2",
+      "area": "food",
+      "name": "dinner--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/dinner--v2.png",
+        "96": "/icons8-library/ios-filled/96/food/dinner--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/dinner--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/dinner--v2.svg"
+    },
+    {
+      "id": "food/dinner",
+      "area": "food",
+      "name": "dinner",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/dinner.png",
+        "96": "/icons8-library/ios-filled/96/food/dinner.png"
+      },
+      "source": "https://icons8.com/icons/set/dinner--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/dinner.svg"
+    },
+    {
+      "id": "food/dolmades",
+      "area": "food",
+      "name": "dolmades",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/dolmades.png",
+        "96": "/icons8-library/ios-filled/96/food/dolmades.png"
+      },
+      "source": "https://icons8.com/icons/set/dolmades--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/dolmades.svg"
+    },
+    {
+      "id": "food/doordash",
+      "area": "food",
+      "name": "doordash",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/doordash.png",
+        "96": "/icons8-library/ios-filled/96/food/doordash.png"
+      },
+      "source": "https://icons8.com/icons/set/doordash--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/doordash.svg"
+    },
+    {
+      "id": "food/doughnut",
+      "area": "food",
+      "name": "doughnut",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/doughnut.png",
+        "96": "/icons8-library/ios-filled/96/food/doughnut.png"
+      },
+      "source": "https://icons8.com/icons/set/doughnut--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/doughnut.svg"
+    },
+    {
+      "id": "food/dozen-eggs",
+      "area": "food",
+      "name": "dozen-eggs",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/dozen-eggs.png",
+        "96": "/icons8-library/ios-filled/96/food/dozen-eggs.png"
+      },
+      "source": "https://icons8.com/icons/set/dozen-eggs--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/dozen-eggs.svg"
+    },
+    {
+      "id": "food/dragon-fruit",
+      "area": "food",
+      "name": "dragon-fruit",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/dragon-fruit.png",
+        "96": "/icons8-library/ios-filled/96/food/dragon-fruit.png"
+      },
+      "source": "https://icons8.com/icons/set/dragon-fruit--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/dragon-fruit.svg"
+    },
+    {
+      "id": "food/dressed-fish",
+      "area": "food",
+      "name": "dressed-fish",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/dressed-fish.png",
+        "96": "/icons8-library/ios-filled/96/food/dressed-fish.png"
+      },
+      "source": "https://icons8.com/icons/set/dressed-fish--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/dressed-fish.svg"
+    },
+    {
+      "id": "food/dressing",
+      "area": "food",
+      "name": "dressing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/dressing.png",
+        "96": "/icons8-library/ios-filled/96/food/dressing.png"
+      },
+      "source": "https://icons8.com/icons/set/dressing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/dressing.svg"
+    },
+    {
+      "id": "food/dumplings",
+      "area": "food",
+      "name": "dumplings",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/dumplings.png",
+        "96": "/icons8-library/ios-filled/96/food/dumplings.png"
+      },
+      "source": "https://icons8.com/icons/set/dumplings--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/dumplings.svg"
+    },
+    {
+      "id": "food/egg-basket",
+      "area": "food",
+      "name": "egg-basket",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/egg-basket.png",
+        "96": "/icons8-library/ios-filled/96/food/egg-basket.png"
+      },
+      "source": "https://icons8.com/icons/set/egg-basket--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/egg-basket.svg"
+    },
+    {
+      "id": "food/egg-carton",
+      "area": "food",
+      "name": "egg-carton",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/egg-carton.png",
+        "96": "/icons8-library/ios-filled/96/food/egg-carton.png"
+      },
+      "source": "https://icons8.com/icons/set/egg-carton--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/egg-carton.svg"
+    },
+    {
+      "id": "food/eggs",
+      "area": "food",
+      "name": "eggs",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/eggs.png",
+        "96": "/icons8-library/ios-filled/96/food/eggs.png"
+      },
+      "source": "https://icons8.com/icons/set/eggs--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/eggs.svg"
+    },
+    {
+      "id": "food/fast-food",
+      "area": "food",
+      "name": "fast-food",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/fast-food.png",
+        "96": "/icons8-library/ios-filled/96/food/fast-food.png"
+      },
+      "source": "https://icons8.com/icons/set/fast-food--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/fast-food.svg"
+    },
+    {
+      "id": "food/fennel",
+      "area": "food",
+      "name": "fennel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/fennel.png",
+        "96": "/icons8-library/ios-filled/96/food/fennel.png"
+      },
+      "source": "https://icons8.com/icons/set/fennel--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/fennel.svg"
+    },
+    {
+      "id": "food/fiber",
+      "area": "food",
+      "name": "fiber",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/fiber.png",
+        "96": "/icons8-library/ios-filled/96/food/fiber.png"
+      },
+      "source": "https://icons8.com/icons/set/fiber--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/fiber.svg"
+    },
+    {
+      "id": "food/filleted-fish",
+      "area": "food",
+      "name": "filleted-fish",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/filleted-fish.png",
+        "96": "/icons8-library/ios-filled/96/food/filleted-fish.png"
+      },
+      "source": "https://icons8.com/icons/set/filleted-fish--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/filleted-fish.svg"
+    },
+    {
+      "id": "food/fish-and-chips",
+      "area": "food",
+      "name": "fish-and-chips",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/fish-and-chips.png",
+        "96": "/icons8-library/ios-filled/96/food/fish-and-chips.png"
+      },
+      "source": "https://icons8.com/icons/set/fish-and-chips--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/fish-and-chips.svg"
+    },
+    {
+      "id": "food/fish-and-vegetables--v2",
+      "area": "food",
+      "name": "fish-and-vegetables--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/fish-and-vegetables--v2.png",
+        "96": "/icons8-library/ios-filled/96/food/fish-and-vegetables--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/fish-and-vegetables--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/fish-and-vegetables--v2.svg"
+    },
+    {
+      "id": "food/fish-and-vegetables",
+      "area": "food",
+      "name": "fish-and-vegetables",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/fish-and-vegetables.png",
+        "96": "/icons8-library/ios-filled/96/food/fish-and-vegetables.png"
+      },
+      "source": "https://icons8.com/icons/set/fish-and-vegetables--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/fish-and-vegetables.svg"
+    },
+    {
+      "id": "food/fish-food",
+      "area": "food",
+      "name": "fish-food",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/fish-food.png",
+        "96": "/icons8-library/ios-filled/96/food/fish-food.png"
+      },
+      "source": "https://icons8.com/icons/set/fish-food--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/fish-food.svg"
+    },
+    {
+      "id": "food/flax-seeds",
+      "area": "food",
+      "name": "flax-seeds",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/flax-seeds.png",
+        "96": "/icons8-library/ios-filled/96/food/flax-seeds.png"
+      },
+      "source": "https://icons8.com/icons/set/flax-seeds--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/flax-seeds.svg"
+    },
+    {
+      "id": "food/flour-of-rye--v2",
+      "area": "food",
+      "name": "flour-of-rye--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/flour-of-rye--v2.png",
+        "96": "/icons8-library/ios-filled/96/food/flour-of-rye--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/flour-of-rye--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/flour-of-rye--v2.svg"
+    },
+    {
+      "id": "food/flour-of-rye",
+      "area": "food",
+      "name": "flour-of-rye",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/flour-of-rye.png",
+        "96": "/icons8-library/ios-filled/96/food/flour-of-rye.png"
+      },
+      "source": "https://icons8.com/icons/set/flour-of-rye--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/flour-of-rye.svg"
+    },
+    {
+      "id": "food/fondue",
+      "area": "food",
+      "name": "fondue",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/fondue.png",
+        "96": "/icons8-library/ios-filled/96/food/fondue.png"
+      },
+      "source": "https://icons8.com/icons/set/fondue--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/fondue.svg"
+    },
+    {
+      "id": "food/food-and-wine",
+      "area": "food",
+      "name": "food-and-wine",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/food-and-wine.png",
+        "96": "/icons8-library/ios-filled/96/food/food-and-wine.png"
+      },
+      "source": "https://icons8.com/icons/set/food-and-wine--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/food-and-wine.svg"
+    },
+    {
+      "id": "food/french-fries",
+      "area": "food",
+      "name": "french-fries",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/french-fries.png",
+        "96": "/icons8-library/ios-filled/96/food/french-fries.png"
+      },
+      "source": "https://icons8.com/icons/set/french-fries--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/french-fries.svg"
+    },
+    {
+      "id": "food/fried-chicken",
+      "area": "food",
+      "name": "fried-chicken",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/fried-chicken.png",
+        "96": "/icons8-library/ios-filled/96/food/fried-chicken.png"
+      },
+      "source": "https://icons8.com/icons/set/fried-chicken--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/fried-chicken.svg"
+    },
+    {
+      "id": "food/fruit-bag",
+      "area": "food",
+      "name": "fruit-bag",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/fruit-bag.png",
+        "96": "/icons8-library/ios-filled/96/food/fruit-bag.png"
+      },
+      "source": "https://icons8.com/icons/set/fruit-bag--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/fruit-bag.svg"
+    },
+    {
+      "id": "food/fry",
+      "area": "food",
+      "name": "fry",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/fry.png",
+        "96": "/icons8-library/ios-filled/96/food/fry.png"
+      },
+      "source": "https://icons8.com/icons/set/fry--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/fry.svg"
+    },
+    {
+      "id": "food/garlic",
+      "area": "food",
+      "name": "garlic",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/garlic.png",
+        "96": "/icons8-library/ios-filled/96/food/garlic.png"
+      },
+      "source": "https://icons8.com/icons/set/garlic--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/garlic.svg"
+    },
+    {
+      "id": "food/ginger",
+      "area": "food",
+      "name": "ginger",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/ginger.png",
+        "96": "/icons8-library/ios-filled/96/food/ginger.png"
+      },
+      "source": "https://icons8.com/icons/set/ginger--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/ginger.svg"
+    },
+    {
+      "id": "food/gingerbread-house",
+      "area": "food",
+      "name": "gingerbread-house",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/gingerbread-house.png",
+        "96": "/icons8-library/ios-filled/96/food/gingerbread-house.png"
+      },
+      "source": "https://icons8.com/icons/set/gingerbread-house--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/gingerbread-house.svg"
+    },
+    {
+      "id": "food/grains-of-rice",
+      "area": "food",
+      "name": "grains-of-rice",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/grains-of-rice.png",
+        "96": "/icons8-library/ios-filled/96/food/grains-of-rice.png"
+      },
+      "source": "https://icons8.com/icons/set/grains-of-rice--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/grains-of-rice.svg"
+    },
+    {
+      "id": "food/grocery-shelf",
+      "area": "food",
+      "name": "grocery-shelf",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/grocery-shelf.png",
+        "96": "/icons8-library/ios-filled/96/food/grocery-shelf.png"
+      },
+      "source": "https://icons8.com/icons/set/grocery-shelf--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/grocery-shelf.svg"
+    },
+    {
+      "id": "food/halal-food",
+      "area": "food",
+      "name": "halal-food",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/halal-food.png",
+        "96": "/icons8-library/ios-filled/96/food/halal-food.png"
+      },
+      "source": "https://icons8.com/icons/set/halal-food--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/halal-food.svg"
+    },
+    {
+      "id": "food/halal-sign",
+      "area": "food",
+      "name": "halal-sign",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/halal-sign.png",
+        "96": "/icons8-library/ios-filled/96/food/halal-sign.png"
+      },
+      "source": "https://icons8.com/icons/set/halal-sign--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/halal-sign.svg"
+    },
+    {
+      "id": "food/hamburger",
+      "area": "food",
+      "name": "hamburger",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/hamburger.png",
+        "96": "/icons8-library/ios-filled/96/food/hamburger.png"
+      },
+      "source": "https://icons8.com/icons/set/hamburger--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/hamburger.svg"
+    },
+    {
+      "id": "food/hamper",
+      "area": "food",
+      "name": "hamper",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/hamper.png",
+        "96": "/icons8-library/ios-filled/96/food/hamper.png"
+      },
+      "source": "https://icons8.com/icons/set/hamper--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/hamper.svg"
+    },
+    {
+      "id": "food/haram-food",
+      "area": "food",
+      "name": "haram-food",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/haram-food.png",
+        "96": "/icons8-library/ios-filled/96/food/haram-food.png"
+      },
+      "source": "https://icons8.com/icons/set/haram-food--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/haram-food.svg"
+    },
+    {
+      "id": "food/healthy-eating",
+      "area": "food",
+      "name": "healthy-eating",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/healthy-eating.png",
+        "96": "/icons8-library/ios-filled/96/food/healthy-eating.png"
+      },
+      "source": "https://icons8.com/icons/set/healthy-eating--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/healthy-eating.svg"
+    },
+    {
+      "id": "food/healthy-food",
+      "area": "food",
+      "name": "healthy-food",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/healthy-food.png",
+        "96": "/icons8-library/ios-filled/96/food/healthy-food.png"
+      },
+      "source": "https://icons8.com/icons/set/healthy-food--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/healthy-food.svg"
+    },
+    {
+      "id": "food/hemp-milk",
+      "area": "food",
+      "name": "hemp-milk",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/hemp-milk.png",
+        "96": "/icons8-library/ios-filled/96/food/hemp-milk.png"
+      },
+      "source": "https://icons8.com/icons/set/hemp-milk--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/hemp-milk.svg"
+    },
+    {
+      "id": "food/hot-dog",
+      "area": "food",
+      "name": "hot-dog",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/hot-dog.png",
+        "96": "/icons8-library/ios-filled/96/food/hot-dog.png"
+      },
+      "source": "https://icons8.com/icons/set/hot-dog--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/hot-dog.svg"
+    },
+    {
+      "id": "food/ice-cream-bowl",
+      "area": "food",
+      "name": "ice-cream-bowl",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/ice-cream-bowl.png",
+        "96": "/icons8-library/ios-filled/96/food/ice-cream-bowl.png"
+      },
+      "source": "https://icons8.com/icons/set/ice-cream-bowl--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/ice-cream-bowl.svg"
+    },
+    {
+      "id": "food/icing-sugar",
+      "area": "food",
+      "name": "icing-sugar",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/icing-sugar.png",
+        "96": "/icons8-library/ios-filled/96/food/icing-sugar.png"
+      },
+      "source": "https://icons8.com/icons/set/icing-sugar--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/icing-sugar.svg"
+    },
+    {
+      "id": "food/ingredients-for-cooking",
+      "area": "food",
+      "name": "ingredients-for-cooking",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/ingredients-for-cooking.png",
+        "96": "/icons8-library/ios-filled/96/food/ingredients-for-cooking.png"
+      },
+      "source": "https://icons8.com/icons/set/ingredients-for-cooking--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/ingredients-for-cooking.svg"
+    },
+    {
+      "id": "food/ingredients-list",
+      "area": "food",
+      "name": "ingredients-list",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/ingredients-list.png",
+        "96": "/icons8-library/ios-filled/96/food/ingredients-list.png"
+      },
+      "source": "https://icons8.com/icons/set/ingredients-list--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/ingredients-list.svg"
+    },
+    {
+      "id": "food/ingredients",
+      "area": "food",
+      "name": "ingredients",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/ingredients.png",
+        "96": "/icons8-library/ios-filled/96/food/ingredients.png"
+      },
+      "source": "https://icons8.com/icons/set/ingredients--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/ingredients.svg"
+    },
+    {
+      "id": "food/international-food",
+      "area": "food",
+      "name": "international-food",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/international-food.png",
+        "96": "/icons8-library/ios-filled/96/food/international-food.png"
+      },
+      "source": "https://icons8.com/icons/set/international-food--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/international-food.svg"
+    },
+    {
+      "id": "food/iranian-kebab",
+      "area": "food",
+      "name": "iranian-kebab",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/iranian-kebab.png",
+        "96": "/icons8-library/ios-filled/96/food/iranian-kebab.png"
+      },
+      "source": "https://icons8.com/icons/set/iranian-kebab--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/iranian-kebab.svg"
+    },
+    {
+      "id": "food/jam--v2",
+      "area": "food",
+      "name": "jam--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/jam--v2.png",
+        "96": "/icons8-library/ios-filled/96/food/jam--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/jam--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/jam--v2.svg"
+    },
+    {
+      "id": "food/jam",
+      "area": "food",
+      "name": "jam",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/jam.png",
+        "96": "/icons8-library/ios-filled/96/food/jam.png"
+      },
+      "source": "https://icons8.com/icons/set/jam--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/jam.svg"
+    },
+    {
+      "id": "food/kawaii-bread-1",
+      "area": "food",
+      "name": "kawaii-bread-1",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/kawaii-bread-1.png",
+        "96": "/icons8-library/ios-filled/96/food/kawaii-bread-1.png"
+      },
+      "source": "https://icons8.com/icons/set/kawaii-bread-1--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/kawaii-bread-1.svg"
+    },
+    {
+      "id": "food/kebab",
+      "area": "food",
+      "name": "kebab",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/kebab.png",
+        "96": "/icons8-library/ios-filled/96/food/kebab.png"
+      },
+      "source": "https://icons8.com/icons/set/kebab--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/kebab.svg"
+    },
+    {
+      "id": "food/kfc-chicken",
+      "area": "food",
+      "name": "kfc-chicken",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/kfc-chicken.png",
+        "96": "/icons8-library/ios-filled/96/food/kfc-chicken.png"
+      },
+      "source": "https://icons8.com/icons/set/kfc-chicken--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/kfc-chicken.svg"
+    },
+    {
+      "id": "food/kohlrabi",
+      "area": "food",
+      "name": "kohlrabi",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/kohlrabi.png",
+        "96": "/icons8-library/ios-filled/96/food/kohlrabi.png"
+      },
+      "source": "https://icons8.com/icons/set/kohlrabi--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/kohlrabi.svg"
+    },
+    {
+      "id": "food/kosher-food",
+      "area": "food",
+      "name": "kosher-food",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/kosher-food.png",
+        "96": "/icons8-library/ios-filled/96/food/kosher-food.png"
+      },
+      "source": "https://icons8.com/icons/set/kosher-food--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/kosher-food.svg"
+    },
+    {
+      "id": "food/lasagna",
+      "area": "food",
+      "name": "lasagna",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/lasagna.png",
+        "96": "/icons8-library/ios-filled/96/food/lasagna.png"
+      },
+      "source": "https://icons8.com/icons/set/lasagna--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/lasagna.svg"
+    },
+    {
+      "id": "food/lentil",
+      "area": "food",
+      "name": "lentil",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/lentil.png",
+        "96": "/icons8-library/ios-filled/96/food/lentil.png"
+      },
+      "source": "https://icons8.com/icons/set/lentil--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/lentil.svg"
+    },
+    {
+      "id": "food/lipids",
+      "area": "food",
+      "name": "lipids",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/lipids.png",
+        "96": "/icons8-library/ios-filled/96/food/lipids.png"
+      },
+      "source": "https://icons8.com/icons/set/lipids--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/lipids.svg"
+    },
+    {
+      "id": "food/low-cholesterol-food",
+      "area": "food",
+      "name": "low-cholesterol-food",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/low-cholesterol-food.png",
+        "96": "/icons8-library/ios-filled/96/food/low-cholesterol-food.png"
+      },
+      "source": "https://icons8.com/icons/set/low-cholesterol-food--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/low-cholesterol-food.svg"
+    },
+    {
+      "id": "food/lychee",
+      "area": "food",
+      "name": "lychee",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/lychee.png",
+        "96": "/icons8-library/ios-filled/96/food/lychee.png"
+      },
+      "source": "https://icons8.com/icons/set/lychee--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/lychee.svg"
+    },
+    {
+      "id": "food/mangosteen",
+      "area": "food",
+      "name": "mangosteen",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/mangosteen.png",
+        "96": "/icons8-library/ios-filled/96/food/mangosteen.png"
+      },
+      "source": "https://icons8.com/icons/set/mangosteen--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/mangosteen.svg"
+    },
+    {
+      "id": "food/mashed-potatoes",
+      "area": "food",
+      "name": "mashed-potatoes",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/mashed-potatoes.png",
+        "96": "/icons8-library/ios-filled/96/food/mashed-potatoes.png"
+      },
+      "source": "https://icons8.com/icons/set/mashed-potatoes--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/mashed-potatoes.svg"
+    },
+    {
+      "id": "food/melon",
+      "area": "food",
+      "name": "melon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/melon.png",
+        "96": "/icons8-library/ios-filled/96/food/melon.png"
+      },
+      "source": "https://icons8.com/icons/set/melon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/melon.svg"
+    },
+    {
+      "id": "food/melting-ice-cream",
+      "area": "food",
+      "name": "melting-ice-cream",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/melting-ice-cream.png",
+        "96": "/icons8-library/ios-filled/96/food/melting-ice-cream.png"
+      },
+      "source": "https://icons8.com/icons/set/melting-ice-cream--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/melting-ice-cream.svg"
+    },
+    {
+      "id": "food/merry-pie",
+      "area": "food",
+      "name": "merry-pie",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/merry-pie.png",
+        "96": "/icons8-library/ios-filled/96/food/merry-pie.png"
+      },
+      "source": "https://icons8.com/icons/set/merry-pie--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/merry-pie.svg"
+    },
+    {
+      "id": "food/milk-bottle",
+      "area": "food",
+      "name": "milk-bottle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/milk-bottle.png",
+        "96": "/icons8-library/ios-filled/96/food/milk-bottle.png"
+      },
+      "source": "https://icons8.com/icons/set/milk-bottle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/milk-bottle.svg"
+    },
+    {
+      "id": "food/milk-carton",
+      "area": "food",
+      "name": "milk-carton",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/milk-carton.png",
+        "96": "/icons8-library/ios-filled/96/food/milk-carton.png"
+      },
+      "source": "https://icons8.com/icons/set/milk-carton--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/milk-carton.svg"
+    },
+    {
+      "id": "food/miso-soup",
+      "area": "food",
+      "name": "miso-soup",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/miso-soup.png",
+        "96": "/icons8-library/ios-filled/96/food/miso-soup.png"
+      },
+      "source": "https://icons8.com/icons/set/miso-soup--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/miso-soup.svg"
+    },
+    {
+      "id": "food/mulled-wine",
+      "area": "food",
+      "name": "mulled-wine",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/mulled-wine.png",
+        "96": "/icons8-library/ios-filled/96/food/mulled-wine.png"
+      },
+      "source": "https://icons8.com/icons/set/mulled-wine--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/mulled-wine.svg"
+    },
+    {
+      "id": "food/mushbooh-food",
+      "area": "food",
+      "name": "mushbooh-food",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/mushbooh-food.png",
+        "96": "/icons8-library/ios-filled/96/food/mushbooh-food.png"
+      },
+      "source": "https://icons8.com/icons/set/mushbooh-food--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/mushbooh-food.svg"
+    },
+    {
+      "id": "food/mushroom",
+      "area": "food",
+      "name": "mushroom",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/mushroom.png",
+        "96": "/icons8-library/ios-filled/96/food/mushroom.png"
+      },
+      "source": "https://icons8.com/icons/set/mushroom--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/mushroom.svg"
+    },
+    {
+      "id": "food/naan",
+      "area": "food",
+      "name": "naan",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/naan.png",
+        "96": "/icons8-library/ios-filled/96/food/naan.png"
+      },
+      "source": "https://icons8.com/icons/set/naan--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/naan.svg"
+    },
+    {
+      "id": "food/natural-food",
+      "area": "food",
+      "name": "natural-food",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/natural-food.png",
+        "96": "/icons8-library/ios-filled/96/food/natural-food.png"
+      },
+      "source": "https://icons8.com/icons/set/natural-food--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/natural-food.svg"
+    },
+    {
+      "id": "food/no-apple",
+      "area": "food",
+      "name": "no-apple",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/no-apple.png",
+        "96": "/icons8-library/ios-filled/96/food/no-apple.png"
+      },
+      "source": "https://icons8.com/icons/set/no-apple--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/no-apple.svg"
+    },
+    {
+      "id": "food/no-celery",
+      "area": "food",
+      "name": "no-celery",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/no-celery.png",
+        "96": "/icons8-library/ios-filled/96/food/no-celery.png"
+      },
+      "source": "https://icons8.com/icons/set/no-celery--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/no-celery.svg"
+    },
+    {
+      "id": "food/no-crustaceans",
+      "area": "food",
+      "name": "no-crustaceans",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/no-crustaceans.png",
+        "96": "/icons8-library/ios-filled/96/food/no-crustaceans.png"
+      },
+      "source": "https://icons8.com/icons/set/no-crustaceans--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/no-crustaceans.svg"
+    },
+    {
+      "id": "food/no-eggs",
+      "area": "food",
+      "name": "no-eggs",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/no-eggs.png",
+        "96": "/icons8-library/ios-filled/96/food/no-eggs.png"
+      },
+      "source": "https://icons8.com/icons/set/no-eggs--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/no-eggs.svg"
+    },
+    {
+      "id": "food/no-fish",
+      "area": "food",
+      "name": "no-fish",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/no-fish.png",
+        "96": "/icons8-library/ios-filled/96/food/no-fish.png"
+      },
+      "source": "https://icons8.com/icons/set/no-fish--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/no-fish.svg"
+    },
+    {
+      "id": "food/no-fructose",
+      "area": "food",
+      "name": "no-fructose",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/no-fructose.png",
+        "96": "/icons8-library/ios-filled/96/food/no-fructose.png"
+      },
+      "source": "https://icons8.com/icons/set/no-fructose--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/no-fructose.svg"
+    },
+    {
+      "id": "food/no-lupines",
+      "area": "food",
+      "name": "no-lupines",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/no-lupines.png",
+        "96": "/icons8-library/ios-filled/96/food/no-lupines.png"
+      },
+      "source": "https://icons8.com/icons/set/no-lupines--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/no-lupines.svg"
+    },
+    {
+      "id": "food/no-meat",
+      "area": "food",
+      "name": "no-meat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/no-meat.png",
+        "96": "/icons8-library/ios-filled/96/food/no-meat.png"
+      },
+      "source": "https://icons8.com/icons/set/no-meat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/no-meat.svg"
+    },
+    {
+      "id": "food/no-milk",
+      "area": "food",
+      "name": "no-milk",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/no-milk.png",
+        "96": "/icons8-library/ios-filled/96/food/no-milk.png"
+      },
+      "source": "https://icons8.com/icons/set/no-milk--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/no-milk.svg"
+    },
+    {
+      "id": "food/no-mustard",
+      "area": "food",
+      "name": "no-mustard",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/no-mustard.png",
+        "96": "/icons8-library/ios-filled/96/food/no-mustard.png"
+      },
+      "source": "https://icons8.com/icons/set/no-mustard--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/no-mustard.svg"
+    },
+    {
+      "id": "food/no-nuts",
+      "area": "food",
+      "name": "no-nuts",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/no-nuts.png",
+        "96": "/icons8-library/ios-filled/96/food/no-nuts.png"
+      },
+      "source": "https://icons8.com/icons/set/no-nuts--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/no-nuts.svg"
+    },
+    {
+      "id": "food/no-peanut",
+      "area": "food",
+      "name": "no-peanut",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/no-peanut.png",
+        "96": "/icons8-library/ios-filled/96/food/no-peanut.png"
+      },
+      "source": "https://icons8.com/icons/set/no-peanut--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/no-peanut.svg"
+    },
+    {
+      "id": "food/no-pork",
+      "area": "food",
+      "name": "no-pork",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/no-pork.png",
+        "96": "/icons8-library/ios-filled/96/food/no-pork.png"
+      },
+      "source": "https://icons8.com/icons/set/no-pork--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/no-pork.svg"
+    },
+    {
+      "id": "food/no-sesame",
+      "area": "food",
+      "name": "no-sesame",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/no-sesame.png",
+        "96": "/icons8-library/ios-filled/96/food/no-sesame.png"
+      },
+      "source": "https://icons8.com/icons/set/no-sesame--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/no-sesame.svg"
+    },
+    {
+      "id": "food/no-shellfish",
+      "area": "food",
+      "name": "no-shellfish",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/no-shellfish.png",
+        "96": "/icons8-library/ios-filled/96/food/no-shellfish.png"
+      },
+      "source": "https://icons8.com/icons/set/no-shellfish--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/no-shellfish.svg"
+    },
+    {
+      "id": "food/no-soy",
+      "area": "food",
+      "name": "no-soy",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/no-soy.png",
+        "96": "/icons8-library/ios-filled/96/food/no-soy.png"
+      },
+      "source": "https://icons8.com/icons/set/no-soy--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/no-soy.svg"
+    },
+    {
+      "id": "food/no-sugar",
+      "area": "food",
+      "name": "no-sugar",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/no-sugar.png",
+        "96": "/icons8-library/ios-filled/96/food/no-sugar.png"
+      },
+      "source": "https://icons8.com/icons/set/no-sugar--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/no-sugar.svg"
+    },
+    {
+      "id": "food/no-sugar2",
+      "area": "food",
+      "name": "no-sugar2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/no-sugar2.png",
+        "96": "/icons8-library/ios-filled/96/food/no-sugar2.png"
+      },
+      "source": "https://icons8.com/icons/set/no-sugar2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/no-sugar2.svg"
+    },
+    {
+      "id": "food/non-lactose-food",
+      "area": "food",
+      "name": "non-lactose-food",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/non-lactose-food.png",
+        "96": "/icons8-library/ios-filled/96/food/non-lactose-food.png"
+      },
+      "source": "https://icons8.com/icons/set/non-lactose-food--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/non-lactose-food.svg"
+    },
+    {
+      "id": "food/noodles",
+      "area": "food",
+      "name": "noodles",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/noodles.png",
+        "96": "/icons8-library/ios-filled/96/food/noodles.png"
+      },
+      "source": "https://icons8.com/icons/set/noodles--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/noodles.svg"
+    },
+    {
+      "id": "food/oat-milk",
+      "area": "food",
+      "name": "oat-milk",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/oat-milk.png",
+        "96": "/icons8-library/ios-filled/96/food/oat-milk.png"
+      },
+      "source": "https://icons8.com/icons/set/oat-milk--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/oat-milk.svg"
+    },
+    {
+      "id": "food/olive-oil",
+      "area": "food",
+      "name": "olive-oil",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/olive-oil.png",
+        "96": "/icons8-library/ios-filled/96/food/olive-oil.png"
+      },
+      "source": "https://icons8.com/icons/set/olive-oil--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/olive-oil.svg"
+    },
+    {
+      "id": "food/olive",
+      "area": "food",
+      "name": "olive",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/olive.png",
+        "96": "/icons8-library/ios-filled/96/food/olive.png"
+      },
+      "source": "https://icons8.com/icons/set/olive--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/olive.svg"
+    },
+    {
+      "id": "food/orange",
+      "area": "food",
+      "name": "orange",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/orange.png",
+        "96": "/icons8-library/ios-filled/96/food/orange.png"
+      },
+      "source": "https://icons8.com/icons/set/orange--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/orange.svg"
+    },
+    {
+      "id": "food/organic-food",
+      "area": "food",
+      "name": "organic-food",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/organic-food.png",
+        "96": "/icons8-library/ios-filled/96/food/organic-food.png"
+      },
+      "source": "https://icons8.com/icons/set/organic-food--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/organic-food.svg"
+    },
+    {
+      "id": "food/paella",
+      "area": "food",
+      "name": "paella",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/paella.png",
+        "96": "/icons8-library/ios-filled/96/food/paella.png"
+      },
+      "source": "https://icons8.com/icons/set/paella--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/paella.svg"
+    },
+    {
+      "id": "food/paleo-diet",
+      "area": "food",
+      "name": "paleo-diet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/paleo-diet.png",
+        "96": "/icons8-library/ios-filled/96/food/paleo-diet.png"
+      },
+      "source": "https://icons8.com/icons/set/paleo-diet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/paleo-diet.svg"
+    },
+    {
+      "id": "food/pancake",
+      "area": "food",
+      "name": "pancake",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/pancake.png",
+        "96": "/icons8-library/ios-filled/96/food/pancake.png"
+      },
+      "source": "https://icons8.com/icons/set/pancake--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/pancake.svg"
+    },
+    {
+      "id": "food/paprika",
+      "area": "food",
+      "name": "paprika",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/paprika.png",
+        "96": "/icons8-library/ios-filled/96/food/paprika.png"
+      },
+      "source": "https://icons8.com/icons/set/paprika--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/paprika.svg"
+    },
+    {
+      "id": "food/peach",
+      "area": "food",
+      "name": "peach",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/peach.png",
+        "96": "/icons8-library/ios-filled/96/food/peach.png"
+      },
+      "source": "https://icons8.com/icons/set/peach--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/peach.svg"
+    },
+    {
+      "id": "food/pear",
+      "area": "food",
+      "name": "pear",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/pear.png",
+        "96": "/icons8-library/ios-filled/96/food/pear.png"
+      },
+      "source": "https://icons8.com/icons/set/pear--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/pear.svg"
+    },
+    {
+      "id": "food/pecan",
+      "area": "food",
+      "name": "pecan",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/pecan.png",
+        "96": "/icons8-library/ios-filled/96/food/pecan.png"
+      },
+      "source": "https://icons8.com/icons/set/pecan--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/pecan.svg"
+    },
+    {
+      "id": "food/pelmeni",
+      "area": "food",
+      "name": "pelmeni",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/pelmeni.png",
+        "96": "/icons8-library/ios-filled/96/food/pelmeni.png"
+      },
+      "source": "https://icons8.com/icons/set/pelmeni--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/pelmeni.svg"
+    },
+    {
+      "id": "food/picnic",
+      "area": "food",
+      "name": "picnic",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/picnic.png",
+        "96": "/icons8-library/ios-filled/96/food/picnic.png"
+      },
+      "source": "https://icons8.com/icons/set/picnic--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/picnic.svg"
+    },
+    {
+      "id": "food/pie",
+      "area": "food",
+      "name": "pie",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/pie.png",
+        "96": "/icons8-library/ios-filled/96/food/pie.png"
+      },
+      "source": "https://icons8.com/icons/set/pie--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/pie.svg"
+    },
+    {
+      "id": "food/pizza-five-eighths",
+      "area": "food",
+      "name": "pizza-five-eighths",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/pizza-five-eighths.png",
+        "96": "/icons8-library/ios-filled/96/food/pizza-five-eighths.png"
+      },
+      "source": "https://icons8.com/icons/set/pizza-five-eighths--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/pizza-five-eighths.svg"
+    },
+    {
+      "id": "food/pizza",
+      "area": "food",
+      "name": "pizza",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/pizza.png",
+        "96": "/icons8-library/ios-filled/96/food/pizza.png"
+      },
+      "source": "https://icons8.com/icons/set/pizza--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/pizza.svg"
+    },
+    {
+      "id": "food/plastic-food-container",
+      "area": "food",
+      "name": "plastic-food-container",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/plastic-food-container.png",
+        "96": "/icons8-library/ios-filled/96/food/plastic-food-container.png"
+      },
+      "source": "https://icons8.com/icons/set/plastic-food-container--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/plastic-food-container.svg"
+    },
+    {
+      "id": "food/pomegranate",
+      "area": "food",
+      "name": "pomegranate",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/pomegranate.png",
+        "96": "/icons8-library/ios-filled/96/food/pomegranate.png"
+      },
+      "source": "https://icons8.com/icons/set/pomegranate--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/pomegranate.svg"
+    },
+    {
+      "id": "food/popcorn",
+      "area": "food",
+      "name": "popcorn",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/popcorn.png",
+        "96": "/icons8-library/ios-filled/96/food/popcorn.png"
+      },
+      "source": "https://icons8.com/icons/set/popcorn--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/popcorn.svg"
+    },
+    {
+      "id": "food/porridge",
+      "area": "food",
+      "name": "porridge",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/porridge.png",
+        "96": "/icons8-library/ios-filled/96/food/porridge.png"
+      },
+      "source": "https://icons8.com/icons/set/porridge--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/porridge.svg"
+    },
+    {
+      "id": "food/potato-chips",
+      "area": "food",
+      "name": "potato-chips",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/potato-chips.png",
+        "96": "/icons8-library/ios-filled/96/food/potato-chips.png"
+      },
+      "source": "https://icons8.com/icons/set/potato-chips--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/potato-chips.svg"
+    },
+    {
+      "id": "food/poultry-leg",
+      "area": "food",
+      "name": "poultry-leg",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/poultry-leg.png",
+        "96": "/icons8-library/ios-filled/96/food/poultry-leg.png"
+      },
+      "source": "https://icons8.com/icons/set/poultry-leg--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/poultry-leg.svg"
+    },
+    {
+      "id": "food/prawn",
+      "area": "food",
+      "name": "prawn",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/prawn.png",
+        "96": "/icons8-library/ios-filled/96/food/prawn.png"
+      },
+      "source": "https://icons8.com/icons/set/prawn--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/prawn.svg"
+    },
+    {
+      "id": "food/pudding",
+      "area": "food",
+      "name": "pudding",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/pudding.png",
+        "96": "/icons8-library/ios-filled/96/food/pudding.png"
+      },
+      "source": "https://icons8.com/icons/set/pudding--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/pudding.svg"
+    },
+    {
+      "id": "food/quesadilla",
+      "area": "food",
+      "name": "quesadilla",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/quesadilla.png",
+        "96": "/icons8-library/ios-filled/96/food/quesadilla.png"
+      },
+      "source": "https://icons8.com/icons/set/quesadilla--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/quesadilla.svg"
+    },
+    {
+      "id": "food/rack-of-lamb",
+      "area": "food",
+      "name": "rack-of-lamb",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/rack-of-lamb.png",
+        "96": "/icons8-library/ios-filled/96/food/rack-of-lamb.png"
+      },
+      "source": "https://icons8.com/icons/set/rack-of-lamb--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/rack-of-lamb.svg"
+    },
+    {
+      "id": "food/radish",
+      "area": "food",
+      "name": "radish",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/radish.png",
+        "96": "/icons8-library/ios-filled/96/food/radish.png"
+      },
+      "source": "https://icons8.com/icons/set/radish--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/radish.svg"
+    },
+    {
+      "id": "food/rambutan",
+      "area": "food",
+      "name": "rambutan",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/rambutan.png",
+        "96": "/icons8-library/ios-filled/96/food/rambutan.png"
+      },
+      "source": "https://icons8.com/icons/set/rambutan--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/rambutan.svg"
+    },
+    {
+      "id": "food/raspberry",
+      "area": "food",
+      "name": "raspberry",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/raspberry.png",
+        "96": "/icons8-library/ios-filled/96/food/raspberry.png"
+      },
+      "source": "https://icons8.com/icons/set/raspberry--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/raspberry.svg"
+    },
+    {
+      "id": "food/refreshments",
+      "area": "food",
+      "name": "refreshments",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/refreshments.png",
+        "96": "/icons8-library/ios-filled/96/food/refreshments.png"
+      },
+      "source": "https://icons8.com/icons/set/refreshments--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/refreshments.svg"
+    },
+    {
+      "id": "food/rice-bowl",
+      "area": "food",
+      "name": "rice-bowl",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/rice-bowl.png",
+        "96": "/icons8-library/ios-filled/96/food/rice-bowl.png"
+      },
+      "source": "https://icons8.com/icons/set/rice-bowl--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/rice-bowl.svg"
+    },
+    {
+      "id": "food/rice-vinegar",
+      "area": "food",
+      "name": "rice-vinegar",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/rice-vinegar.png",
+        "96": "/icons8-library/ios-filled/96/food/rice-vinegar.png"
+      },
+      "source": "https://icons8.com/icons/set/rice-vinegar--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/rice-vinegar.svg"
+    },
+    {
+      "id": "food/roast-beef",
+      "area": "food",
+      "name": "roast-beef",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/roast-beef.png",
+        "96": "/icons8-library/ios-filled/96/food/roast-beef.png"
+      },
+      "source": "https://icons8.com/icons/set/roast-beef--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/roast-beef.svg"
+    },
+    {
+      "id": "food/roast",
+      "area": "food",
+      "name": "roast",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/roast.png",
+        "96": "/icons8-library/ios-filled/96/food/roast.png"
+      },
+      "source": "https://icons8.com/icons/set/roast--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/roast.svg"
+    },
+    {
+      "id": "food/rolled-oats",
+      "area": "food",
+      "name": "rolled-oats",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/rolled-oats.png",
+        "96": "/icons8-library/ios-filled/96/food/rolled-oats.png"
+      },
+      "source": "https://icons8.com/icons/set/rolled-oats--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/rolled-oats.svg"
+    },
+    {
+      "id": "food/sabzeh",
+      "area": "food",
+      "name": "sabzeh",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/sabzeh.png",
+        "96": "/icons8-library/ios-filled/96/food/sabzeh.png"
+      },
+      "source": "https://icons8.com/icons/set/sabzeh--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/sabzeh.svg"
+    },
+    {
+      "id": "food/sack-of-flour",
+      "area": "food",
+      "name": "sack-of-flour",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/sack-of-flour.png",
+        "96": "/icons8-library/ios-filled/96/food/sack-of-flour.png"
+      },
+      "source": "https://icons8.com/icons/set/sack-of-flour--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/sack-of-flour.svg"
+    },
+    {
+      "id": "food/salad",
+      "area": "food",
+      "name": "salad",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/salad.png",
+        "96": "/icons8-library/ios-filled/96/food/salad.png"
+      },
+      "source": "https://icons8.com/icons/set/salad--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/salad.svg"
+    },
+    {
+      "id": "food/salami--v2",
+      "area": "food",
+      "name": "salami--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/salami--v2.png",
+        "96": "/icons8-library/ios-filled/96/food/salami--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/salami--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/salami--v2.svg"
+    },
+    {
+      "id": "food/salami-pizza",
+      "area": "food",
+      "name": "salami-pizza",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/salami-pizza.png",
+        "96": "/icons8-library/ios-filled/96/food/salami-pizza.png"
+      },
+      "source": "https://icons8.com/icons/set/salami-pizza--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/salami-pizza.svg"
+    },
+    {
+      "id": "food/salami",
+      "area": "food",
+      "name": "salami",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/salami.png",
+        "96": "/icons8-library/ios-filled/96/food/salami.png"
+      },
+      "source": "https://icons8.com/icons/set/salami--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/salami.svg"
+    },
+    {
+      "id": "food/samosa",
+      "area": "food",
+      "name": "samosa",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/samosa.png",
+        "96": "/icons8-library/ios-filled/96/food/samosa.png"
+      },
+      "source": "https://icons8.com/icons/set/samosa--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/samosa.svg"
+    },
+    {
+      "id": "food/sandwich-with-fried-egg",
+      "area": "food",
+      "name": "sandwich-with-fried-egg",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/sandwich-with-fried-egg.png",
+        "96": "/icons8-library/ios-filled/96/food/sandwich-with-fried-egg.png"
+      },
+      "source": "https://icons8.com/icons/set/sandwich-with-fried-egg--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/sandwich-with-fried-egg.svg"
+    },
+    {
+      "id": "food/sandwich",
+      "area": "food",
+      "name": "sandwich",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/sandwich.png",
+        "96": "/icons8-library/ios-filled/96/food/sandwich.png"
+      },
+      "source": "https://icons8.com/icons/set/sandwich--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/sandwich.svg"
+    },
+    {
+      "id": "food/sausage",
+      "area": "food",
+      "name": "sausage",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/sausage.png",
+        "96": "/icons8-library/ios-filled/96/food/sausage.png"
+      },
+      "source": "https://icons8.com/icons/set/sausage--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/sausage.svg"
+    },
+    {
+      "id": "food/sausages",
+      "area": "food",
+      "name": "sausages",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/sausages.png",
+        "96": "/icons8-library/ios-filled/96/food/sausages.png"
+      },
+      "source": "https://icons8.com/icons/set/sausages--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/sausages.svg"
+    },
+    {
+      "id": "food/seafood",
+      "area": "food",
+      "name": "seafood",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/seafood.png",
+        "96": "/icons8-library/ios-filled/96/food/seafood.png"
+      },
+      "source": "https://icons8.com/icons/set/seafood--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/seafood.svg"
+    },
+    {
+      "id": "food/sesame",
+      "area": "food",
+      "name": "sesame",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/sesame.png",
+        "96": "/icons8-library/ios-filled/96/food/sesame.png"
+      },
+      "source": "https://icons8.com/icons/set/sesame--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/sesame.svg"
+    },
+    {
+      "id": "food/shellfish",
+      "area": "food",
+      "name": "shellfish",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/shellfish.png",
+        "96": "/icons8-library/ios-filled/96/food/shellfish.png"
+      },
+      "source": "https://icons8.com/icons/set/shellfish--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/shellfish.svg"
+    },
+    {
+      "id": "food/shrimp-and-lobster",
+      "area": "food",
+      "name": "shrimp-and-lobster",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/shrimp-and-lobster.png",
+        "96": "/icons8-library/ios-filled/96/food/shrimp-and-lobster.png"
+      },
+      "source": "https://icons8.com/icons/set/shrimp-and-lobster--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/shrimp-and-lobster.svg"
+    },
+    {
+      "id": "food/slice-of-watermelon",
+      "area": "food",
+      "name": "slice-of-watermelon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/slice-of-watermelon.png",
+        "96": "/icons8-library/ios-filled/96/food/slice-of-watermelon.png"
+      },
+      "source": "https://icons8.com/icons/set/slice-of-watermelon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/slice-of-watermelon.svg"
+    },
+    {
+      "id": "food/soup-plate",
+      "area": "food",
+      "name": "soup-plate",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/soup-plate.png",
+        "96": "/icons8-library/ios-filled/96/food/soup-plate.png"
+      },
+      "source": "https://icons8.com/icons/set/soup-plate--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/soup-plate.svg"
+    },
+    {
+      "id": "food/soy-sauce",
+      "area": "food",
+      "name": "soy-sauce",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/soy-sauce.png",
+        "96": "/icons8-library/ios-filled/96/food/soy-sauce.png"
+      },
+      "source": "https://icons8.com/icons/set/soy-sauce--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/soy-sauce.svg"
+    },
+    {
+      "id": "food/spaghetti",
+      "area": "food",
+      "name": "spaghetti",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/spaghetti.png",
+        "96": "/icons8-library/ios-filled/96/food/spaghetti.png"
+      },
+      "source": "https://icons8.com/icons/set/spaghetti--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/spaghetti.svg"
+    },
+    {
+      "id": "food/spam-can",
+      "area": "food",
+      "name": "spam-can",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/spam-can.png",
+        "96": "/icons8-library/ios-filled/96/food/spam-can.png"
+      },
+      "source": "https://icons8.com/icons/set/spam-can--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/spam-can.svg"
+    },
+    {
+      "id": "food/steak-hot",
+      "area": "food",
+      "name": "steak-hot",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/steak-hot.png",
+        "96": "/icons8-library/ios-filled/96/food/steak-hot.png"
+      },
+      "source": "https://icons8.com/icons/set/steak-hot--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/steak-hot.svg"
+    },
+    {
+      "id": "food/steak-medium",
+      "area": "food",
+      "name": "steak-medium",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/steak-medium.png",
+        "96": "/icons8-library/ios-filled/96/food/steak-medium.png"
+      },
+      "source": "https://icons8.com/icons/set/steak-medium--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/steak-medium.svg"
+    },
+    {
+      "id": "food/steak-rare",
+      "area": "food",
+      "name": "steak-rare",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/steak-rare.png",
+        "96": "/icons8-library/ios-filled/96/food/steak-rare.png"
+      },
+      "source": "https://icons8.com/icons/set/steak-rare--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/steak-rare.svg"
+    },
+    {
+      "id": "food/steak-very-hot",
+      "area": "food",
+      "name": "steak-very-hot",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/steak-very-hot.png",
+        "96": "/icons8-library/ios-filled/96/food/steak-very-hot.png"
+      },
+      "source": "https://icons8.com/icons/set/steak-very-hot--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/steak-very-hot.svg"
+    },
+    {
+      "id": "food/steak-well-done",
+      "area": "food",
+      "name": "steak-well-done",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/steak-well-done.png",
+        "96": "/icons8-library/ios-filled/96/food/steak-well-done.png"
+      },
+      "source": "https://icons8.com/icons/set/steak-well-done--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/steak-well-done.svg"
+    },
+    {
+      "id": "food/steak",
+      "area": "food",
+      "name": "steak",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/steak.png",
+        "96": "/icons8-library/ios-filled/96/food/steak.png"
+      },
+      "source": "https://icons8.com/icons/set/steak--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/steak.svg"
+    },
+    {
+      "id": "food/stir",
+      "area": "food",
+      "name": "stir",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/stir.png",
+        "96": "/icons8-library/ios-filled/96/food/stir.png"
+      },
+      "source": "https://icons8.com/icons/set/stir--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/stir.svg"
+    },
+    {
+      "id": "food/strawberry-cheesecake",
+      "area": "food",
+      "name": "strawberry-cheesecake",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/strawberry-cheesecake.png",
+        "96": "/icons8-library/ios-filled/96/food/strawberry-cheesecake.png"
+      },
+      "source": "https://icons8.com/icons/set/strawberry-cheesecake--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/strawberry-cheesecake.svg"
+    },
+    {
+      "id": "food/street-food--v2",
+      "area": "food",
+      "name": "street-food--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/street-food--v2.png",
+        "96": "/icons8-library/ios-filled/96/food/street-food--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/street-food--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/street-food--v2.svg"
+    },
+    {
+      "id": "food/street-food",
+      "area": "food",
+      "name": "street-food",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/street-food.png",
+        "96": "/icons8-library/ios-filled/96/food/street-food.png"
+      },
+      "source": "https://icons8.com/icons/set/street-food--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/street-food.svg"
+    },
+    {
+      "id": "food/sugar-cube",
+      "area": "food",
+      "name": "sugar-cube",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/sugar-cube.png",
+        "96": "/icons8-library/ios-filled/96/food/sugar-cube.png"
+      },
+      "source": "https://icons8.com/icons/set/sugar-cube--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/sugar-cube.svg"
+    },
+    {
+      "id": "food/sugar",
+      "area": "food",
+      "name": "sugar",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/sugar.png",
+        "96": "/icons8-library/ios-filled/96/food/sugar.png"
+      },
+      "source": "https://icons8.com/icons/set/sugar--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/sugar.svg"
+    },
+    {
+      "id": "food/sunny-side-up-eggs",
+      "area": "food",
+      "name": "sunny-side-up-eggs",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/sunny-side-up-eggs.png",
+        "96": "/icons8-library/ios-filled/96/food/sunny-side-up-eggs.png"
+      },
+      "source": "https://icons8.com/icons/set/sunny-side-up-eggs--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/sunny-side-up-eggs.svg"
+    },
+    {
+      "id": "food/sweet-potato",
+      "area": "food",
+      "name": "sweet-potato",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/sweet-potato.png",
+        "96": "/icons8-library/ios-filled/96/food/sweet-potato.png"
+      },
+      "source": "https://icons8.com/icons/set/sweet-potato--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/sweet-potato.svg"
+    },
+    {
+      "id": "food/taco",
+      "area": "food",
+      "name": "taco",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/taco.png",
+        "96": "/icons8-library/ios-filled/96/food/taco.png"
+      },
+      "source": "https://icons8.com/icons/set/taco--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/taco.svg"
+    },
+    {
+      "id": "food/take-away-food",
+      "area": "food",
+      "name": "take-away-food",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/take-away-food.png",
+        "96": "/icons8-library/ios-filled/96/food/take-away-food.png"
+      },
+      "source": "https://icons8.com/icons/set/take-away-food--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/take-away-food.svg"
+    },
+    {
+      "id": "food/tangelo",
+      "area": "food",
+      "name": "tangelo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/tangelo.png",
+        "96": "/icons8-library/ios-filled/96/food/tangelo.png"
+      },
+      "source": "https://icons8.com/icons/set/tangelo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/tangelo.svg"
+    },
+    {
+      "id": "food/tapas",
+      "area": "food",
+      "name": "tapas",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/tapas.png",
+        "96": "/icons8-library/ios-filled/96/food/tapas.png"
+      },
+      "source": "https://icons8.com/icons/set/tapas--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/tapas.svg"
+    },
+    {
+      "id": "food/thanksgiving",
+      "area": "food",
+      "name": "thanksgiving",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/thanksgiving.png",
+        "96": "/icons8-library/ios-filled/96/food/thanksgiving.png"
+      },
+      "source": "https://icons8.com/icons/set/thanksgiving--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/thanksgiving.svg"
+    },
+    {
+      "id": "food/tiffin",
+      "area": "food",
+      "name": "tiffin",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/tiffin.png",
+        "96": "/icons8-library/ios-filled/96/food/tiffin.png"
+      },
+      "source": "https://icons8.com/icons/set/tiffin--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/tiffin.svg"
+    },
+    {
+      "id": "food/tin-can",
+      "area": "food",
+      "name": "tin-can",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/tin-can.png",
+        "96": "/icons8-library/ios-filled/96/food/tin-can.png"
+      },
+      "source": "https://icons8.com/icons/set/tin-can--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/tin-can.svg"
+    },
+    {
+      "id": "food/toast",
+      "area": "food",
+      "name": "toast",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/toast.png",
+        "96": "/icons8-library/ios-filled/96/food/toast.png"
+      },
+      "source": "https://icons8.com/icons/set/toast--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/toast.svg"
+    },
+    {
+      "id": "food/vegan-food",
+      "area": "food",
+      "name": "vegan-food",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/vegan-food.png",
+        "96": "/icons8-library/ios-filled/96/food/vegan-food.png"
+      },
+      "source": "https://icons8.com/icons/set/vegan-food--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/vegan-food.svg"
+    },
+    {
+      "id": "food/vegetables-bag--v2",
+      "area": "food",
+      "name": "vegetables-bag--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/vegetables-bag--v2.png",
+        "96": "/icons8-library/ios-filled/96/food/vegetables-bag--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/vegetables-bag--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/vegetables-bag--v2.svg"
+    },
+    {
+      "id": "food/vegetables-bag",
+      "area": "food",
+      "name": "vegetables-bag",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/vegetables-bag.png",
+        "96": "/icons8-library/ios-filled/96/food/vegetables-bag.png"
+      },
+      "source": "https://icons8.com/icons/set/vegetables-bag--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/vegetables-bag.svg"
+    },
+    {
+      "id": "food/vegetarian-food",
+      "area": "food",
+      "name": "vegetarian-food",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/vegetarian-food.png",
+        "96": "/icons8-library/ios-filled/96/food/vegetarian-food.png"
+      },
+      "source": "https://icons8.com/icons/set/vegetarian-food--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/vegetarian-food.svg"
+    },
+    {
+      "id": "food/whipped-cream",
+      "area": "food",
+      "name": "whipped-cream",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/whipped-cream.png",
+        "96": "/icons8-library/ios-filled/96/food/whipped-cream.png"
+      },
+      "source": "https://icons8.com/icons/set/whipped-cream--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/whipped-cream.svg"
+    },
+    {
+      "id": "food/white-beans",
+      "area": "food",
+      "name": "white-beans",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/white-beans.png",
+        "96": "/icons8-library/ios-filled/96/food/white-beans.png"
+      },
+      "source": "https://icons8.com/icons/set/white-beans--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/white-beans.svg"
+    },
+    {
+      "id": "food/whole-fish",
+      "area": "food",
+      "name": "whole-fish",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/whole-fish.png",
+        "96": "/icons8-library/ios-filled/96/food/whole-fish.png"
+      },
+      "source": "https://icons8.com/icons/set/whole-fish--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/whole-fish.svg"
+    },
+    {
+      "id": "food/whole-melon",
+      "area": "food",
+      "name": "whole-melon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/whole-melon.png",
+        "96": "/icons8-library/ios-filled/96/food/whole-melon.png"
+      },
+      "source": "https://icons8.com/icons/set/whole-melon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/whole-melon.svg"
+    },
+    {
+      "id": "food/wrap",
+      "area": "food",
+      "name": "wrap",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/wrap.png",
+        "96": "/icons8-library/ios-filled/96/food/wrap.png"
+      },
+      "source": "https://icons8.com/icons/set/wrap--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/wrap.svg"
+    },
+    {
+      "id": "food/zucchini",
+      "area": "food",
+      "name": "zucchini",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/zucchini.png",
+        "96": "/icons8-library/ios-filled/96/food/zucchini.png"
+      },
+      "source": "https://icons8.com/icons/set/zucchini--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/zucchini.svg"
     }
   ]
 }

@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 4991,
+  "count": 5097,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -59896,6 +59896,1278 @@
       },
       "source": "https://icons8.com/icons/set/z12com--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/network/z12com.svg"
+    },
+    {
+      "id": "photo-video/480p",
+      "area": "photo-video",
+      "name": "480p",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/480p.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/480p.png"
+      },
+      "source": "https://icons8.com/icons/set/480p--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/480p.svg"
+    },
+    {
+      "id": "photo-video/4k",
+      "area": "photo-video",
+      "name": "4k",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/4k.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/4k.png"
+      },
+      "source": "https://icons8.com/icons/set/4k--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/4k.svg"
+    },
+    {
+      "id": "photo-video/add-camera",
+      "area": "photo-video",
+      "name": "add-camera",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/add-camera.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/add-camera.png"
+      },
+      "source": "https://icons8.com/icons/set/add-camera--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/add-camera.svg"
+    },
+    {
+      "id": "photo-video/add-image",
+      "area": "photo-video",
+      "name": "add-image",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/add-image.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/add-image.png"
+      },
+      "source": "https://icons8.com/icons/set/add-image--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/add-image.svg"
+    },
+    {
+      "id": "photo-video/animated",
+      "area": "photo-video",
+      "name": "animated",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/animated.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/animated.png"
+      },
+      "source": "https://icons8.com/icons/set/animated--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/animated.svg"
+    },
+    {
+      "id": "photo-video/aperture",
+      "area": "photo-video",
+      "name": "aperture",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/aperture.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/aperture.png"
+      },
+      "source": "https://icons8.com/icons/set/aperture--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/aperture.svg"
+    },
+    {
+      "id": "photo-video/bursts",
+      "area": "photo-video",
+      "name": "bursts",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/bursts.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/bursts.png"
+      },
+      "source": "https://icons8.com/icons/set/bursts--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/bursts.svg"
+    },
+    {
+      "id": "photo-video/camcorder-pro",
+      "area": "photo-video",
+      "name": "camcorder-pro",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/camcorder-pro.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/camcorder-pro.png"
+      },
+      "source": "https://icons8.com/icons/set/camcorder-pro--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/camcorder-pro.svg"
+    },
+    {
+      "id": "photo-video/camcorder",
+      "area": "photo-video",
+      "name": "camcorder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/camcorder.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/camcorder.png"
+      },
+      "source": "https://icons8.com/icons/set/camcorder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/camcorder.svg"
+    },
+    {
+      "id": "photo-video/camera--v2",
+      "area": "photo-video",
+      "name": "camera--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/camera--v2.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/camera--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/camera--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/camera--v2.svg"
+    },
+    {
+      "id": "photo-video/camera--v3",
+      "area": "photo-video",
+      "name": "camera--v3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/camera--v3.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/camera--v3.png"
+      },
+      "source": "https://icons8.com/icons/set/camera--v3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/camera--v3.svg"
+    },
+    {
+      "id": "photo-video/camera-addon-identification",
+      "area": "photo-video",
+      "name": "camera-addon-identification",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/camera-addon-identification.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/camera-addon-identification.png"
+      },
+      "source": "https://icons8.com/icons/set/camera-addon-identification--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/camera-addon-identification.svg"
+    },
+    {
+      "id": "photo-video/camera-addon",
+      "area": "photo-video",
+      "name": "camera-addon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/camera-addon.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/camera-addon.png"
+      },
+      "source": "https://icons8.com/icons/set/camera-addon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/camera-addon.svg"
+    },
+    {
+      "id": "photo-video/camera-enhance",
+      "area": "photo-video",
+      "name": "camera-enhance",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/camera-enhance.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/camera-enhance.png"
+      },
+      "source": "https://icons8.com/icons/set/camera-enhance--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/camera-enhance.svg"
+    },
+    {
+      "id": "photo-video/camera-flash",
+      "area": "photo-video",
+      "name": "camera-flash",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/camera-flash.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/camera-flash.png"
+      },
+      "source": "https://icons8.com/icons/set/camera-flash--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/camera-flash.svg"
+    },
+    {
+      "id": "photo-video/camera-icon-with-face",
+      "area": "photo-video",
+      "name": "camera-icon-with-face",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/camera-icon-with-face.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/camera-icon-with-face.png"
+      },
+      "source": "https://icons8.com/icons/set/camera-icon-with-face--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/camera-icon-with-face.svg"
+    },
+    {
+      "id": "photo-video/camera-identification",
+      "area": "photo-video",
+      "name": "camera-identification",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/camera-identification.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/camera-identification.png"
+      },
+      "source": "https://icons8.com/icons/set/camera-identification--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/camera-identification.svg"
+    },
+    {
+      "id": "photo-video/camera-microphone",
+      "area": "photo-video",
+      "name": "camera-microphone",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/camera-microphone.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/camera-microphone.png"
+      },
+      "source": "https://icons8.com/icons/set/camera-microphone--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/camera-microphone.svg"
+    },
+    {
+      "id": "photo-video/camera-on-tripod",
+      "area": "photo-video",
+      "name": "camera-on-tripod",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/camera-on-tripod.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/camera-on-tripod.png"
+      },
+      "source": "https://icons8.com/icons/set/camera-on-tripod--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/camera-on-tripod.svg"
+    },
+    {
+      "id": "photo-video/camera",
+      "area": "photo-video",
+      "name": "camera",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/camera.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/camera.png"
+      },
+      "source": "https://icons8.com/icons/set/camera--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/camera.svg"
+    },
+    {
+      "id": "photo-video/cinema---v2",
+      "area": "photo-video",
+      "name": "cinema---v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/cinema---v2.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/cinema---v2.png"
+      },
+      "source": "https://icons8.com/icons/set/cinema---v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/cinema---v2.svg"
+    },
+    {
+      "id": "photo-video/cinema-",
+      "area": "photo-video",
+      "name": "cinema-",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/cinema-.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/cinema-.png"
+      },
+      "source": "https://icons8.com/icons/set/cinema---style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/cinema-.svg"
+    },
+    {
+      "id": "photo-video/cinema-film-play",
+      "area": "photo-video",
+      "name": "cinema-film-play",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/cinema-film-play.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/cinema-film-play.png"
+      },
+      "source": "https://icons8.com/icons/set/cinema-film-play--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/cinema-film-play.svg"
+    },
+    {
+      "id": "photo-video/clapperboard",
+      "area": "photo-video",
+      "name": "clapperboard",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/clapperboard.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/clapperboard.png"
+      },
+      "source": "https://icons8.com/icons/set/clapperboard--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/clapperboard.svg"
+    },
+    {
+      "id": "photo-video/close-up-mode",
+      "area": "photo-video",
+      "name": "close-up-mode",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/close-up-mode.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/close-up-mode.png"
+      },
+      "source": "https://icons8.com/icons/set/close-up-mode--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/close-up-mode.svg"
+    },
+    {
+      "id": "photo-video/collage",
+      "area": "photo-video",
+      "name": "collage",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/collage.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/collage.png"
+      },
+      "source": "https://icons8.com/icons/set/collage--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/collage.svg"
+    },
+    {
+      "id": "photo-video/compact-camera",
+      "area": "photo-video",
+      "name": "compact-camera",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/compact-camera.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/compact-camera.png"
+      },
+      "source": "https://icons8.com/icons/set/compact-camera--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/compact-camera.svg"
+    },
+    {
+      "id": "photo-video/depth-effect",
+      "area": "photo-video",
+      "name": "depth-effect",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/depth-effect.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/depth-effect.png"
+      },
+      "source": "https://icons8.com/icons/set/depth-effect--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/depth-effect.svg"
+    },
+    {
+      "id": "photo-video/document-camera",
+      "area": "photo-video",
+      "name": "document-camera",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/document-camera.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/document-camera.png"
+      },
+      "source": "https://icons8.com/icons/set/document-camera--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/document-camera.svg"
+    },
+    {
+      "id": "photo-video/exposure-value",
+      "area": "photo-video",
+      "name": "exposure-value",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/exposure-value.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/exposure-value.png"
+      },
+      "source": "https://icons8.com/icons/set/exposure-value--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/exposure-value.svg"
+    },
+    {
+      "id": "photo-video/film-reel--v2",
+      "area": "photo-video",
+      "name": "film-reel--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/film-reel--v2.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/film-reel--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/film-reel--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/film-reel--v2.svg"
+    },
+    {
+      "id": "photo-video/film-reel",
+      "area": "photo-video",
+      "name": "film-reel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/film-reel.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/film-reel.png"
+      },
+      "source": "https://icons8.com/icons/set/film-reel--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/film-reel.svg"
+    },
+    {
+      "id": "photo-video/flash-auto",
+      "area": "photo-video",
+      "name": "flash-auto",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/flash-auto.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/flash-auto.png"
+      },
+      "source": "https://icons8.com/icons/set/flash-auto--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/flash-auto.svg"
+    },
+    {
+      "id": "photo-video/flash-off",
+      "area": "photo-video",
+      "name": "flash-off",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/flash-off.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/flash-off.png"
+      },
+      "source": "https://icons8.com/icons/set/flash-off--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/flash-off.svg"
+    },
+    {
+      "id": "photo-video/flash-on",
+      "area": "photo-video",
+      "name": "flash-on",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/flash-on.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/flash-on.png"
+      },
+      "source": "https://icons8.com/icons/set/flash-on--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/flash-on.svg"
+    },
+    {
+      "id": "photo-video/focal-length",
+      "area": "photo-video",
+      "name": "focal-length",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/focal-length.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/focal-length.png"
+      },
+      "source": "https://icons8.com/icons/set/focal-length--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/focal-length.svg"
+    },
+    {
+      "id": "photo-video/frame-rate",
+      "area": "photo-video",
+      "name": "frame-rate",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/frame-rate.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/frame-rate.png"
+      },
+      "source": "https://icons8.com/icons/set/frame-rate--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/frame-rate.svg"
+    },
+    {
+      "id": "photo-video/frame",
+      "area": "photo-video",
+      "name": "frame",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/frame.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/frame.png"
+      },
+      "source": "https://icons8.com/icons/set/frame--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/frame.svg"
+    },
+    {
+      "id": "photo-video/frames",
+      "area": "photo-video",
+      "name": "frames",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/frames.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/frames.png"
+      },
+      "source": "https://icons8.com/icons/set/frames--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/frames.svg"
+    },
+    {
+      "id": "photo-video/full-screen",
+      "area": "photo-video",
+      "name": "full-screen",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/full-screen.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/full-screen.png"
+      },
+      "source": "https://icons8.com/icons/set/full-screen--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/full-screen.svg"
+    },
+    {
+      "id": "photo-video/gallery",
+      "area": "photo-video",
+      "name": "gallery",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/gallery.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/gallery.png"
+      },
+      "source": "https://icons8.com/icons/set/gallery--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/gallery.svg"
+    },
+    {
+      "id": "photo-video/gopro",
+      "area": "photo-video",
+      "name": "gopro",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/gopro.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/gopro.png"
+      },
+      "source": "https://icons8.com/icons/set/gopro--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/gopro.svg"
+    },
+    {
+      "id": "photo-video/hd-1080p",
+      "area": "photo-video",
+      "name": "hd-1080p",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/hd-1080p.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/hd-1080p.png"
+      },
+      "source": "https://icons8.com/icons/set/hd-1080p--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/hd-1080p.svg"
+    },
+    {
+      "id": "photo-video/hd-720p",
+      "area": "photo-video",
+      "name": "hd-720p",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/hd-720p.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/hd-720p.png"
+      },
+      "source": "https://icons8.com/icons/set/hd-720p--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/hd-720p.svg"
+    },
+    {
+      "id": "photo-video/hd",
+      "area": "photo-video",
+      "name": "hd",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/hd.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/hd.png"
+      },
+      "source": "https://icons8.com/icons/set/hd--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/hd.svg"
+    },
+    {
+      "id": "photo-video/hdr-photo",
+      "area": "photo-video",
+      "name": "hdr-photo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/hdr-photo.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/hdr-photo.png"
+      },
+      "source": "https://icons8.com/icons/set/hdr-photo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/hdr-photo.svg"
+    },
+    {
+      "id": "photo-video/image-gallery",
+      "area": "photo-video",
+      "name": "image-gallery",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/image-gallery.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/image-gallery.png"
+      },
+      "source": "https://icons8.com/icons/set/image-gallery--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/image-gallery.svg"
+    },
+    {
+      "id": "photo-video/image",
+      "area": "photo-video",
+      "name": "image",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/image.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/image.png"
+      },
+      "source": "https://icons8.com/icons/set/image--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/image.svg"
+    },
+    {
+      "id": "photo-video/integrated-webcam",
+      "area": "photo-video",
+      "name": "integrated-webcam",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/integrated-webcam.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/integrated-webcam.png"
+      },
+      "source": "https://icons8.com/icons/set/integrated-webcam--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/integrated-webcam.svg"
+    },
+    {
+      "id": "photo-video/large-lens",
+      "area": "photo-video",
+      "name": "large-lens",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/large-lens.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/large-lens.png"
+      },
+      "source": "https://icons8.com/icons/set/large-lens--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/large-lens.svg"
+    },
+    {
+      "id": "photo-video/live-photos",
+      "area": "photo-video",
+      "name": "live-photos",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/live-photos.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/live-photos.png"
+      },
+      "source": "https://icons8.com/icons/set/live-photos--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/live-photos.svg"
+    },
+    {
+      "id": "photo-video/movie-projector",
+      "area": "photo-video",
+      "name": "movie-projector",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/movie-projector.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/movie-projector.png"
+      },
+      "source": "https://icons8.com/icons/set/movie-projector--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/movie-projector.svg"
+    },
+    {
+      "id": "photo-video/movie",
+      "area": "photo-video",
+      "name": "movie",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/movie.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/movie.png"
+      },
+      "source": "https://icons8.com/icons/set/movie--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/movie.svg"
+    },
+    {
+      "id": "photo-video/multiple-cameras",
+      "area": "photo-video",
+      "name": "multiple-cameras",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/multiple-cameras.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/multiple-cameras.png"
+      },
+      "source": "https://icons8.com/icons/set/multiple-cameras--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/multiple-cameras.svg"
+    },
+    {
+      "id": "photo-video/night-landscape",
+      "area": "photo-video",
+      "name": "night-landscape",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/night-landscape.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/night-landscape.png"
+      },
+      "source": "https://icons8.com/icons/set/night-landscape--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/night-landscape.svg"
+    },
+    {
+      "id": "photo-video/night-portrait",
+      "area": "photo-video",
+      "name": "night-portrait",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/night-portrait.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/night-portrait.png"
+      },
+      "source": "https://icons8.com/icons/set/night-portrait--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/night-portrait.svg"
+    },
+    {
+      "id": "photo-video/no-image-gallery",
+      "area": "photo-video",
+      "name": "no-image-gallery",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/no-image-gallery.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/no-image-gallery.png"
+      },
+      "source": "https://icons8.com/icons/set/no-image-gallery--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/no-image-gallery.svg"
+    },
+    {
+      "id": "photo-video/not-sending-video-frames",
+      "area": "photo-video",
+      "name": "not-sending-video-frames",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/not-sending-video-frames.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/not-sending-video-frames.png"
+      },
+      "source": "https://icons8.com/icons/set/not-sending-video-frames--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/not-sending-video-frames.svg"
+    },
+    {
+      "id": "photo-video/not-showing-video-frames",
+      "area": "photo-video",
+      "name": "not-showing-video-frames",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/not-showing-video-frames.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/not-showing-video-frames.png"
+      },
+      "source": "https://icons8.com/icons/set/not-showing-video-frames--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/not-showing-video-frames.svg"
+    },
+    {
+      "id": "photo-video/old-time-camera",
+      "area": "photo-video",
+      "name": "old-time-camera",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/old-time-camera.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/old-time-camera.png"
+      },
+      "source": "https://icons8.com/icons/set/old-time-camera--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/old-time-camera.svg"
+    },
+    {
+      "id": "photo-video/panorama",
+      "area": "photo-video",
+      "name": "panorama",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/panorama.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/panorama.png"
+      },
+      "source": "https://icons8.com/icons/set/panorama--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/panorama.svg"
+    },
+    {
+      "id": "photo-video/photo-reel--v2",
+      "area": "photo-video",
+      "name": "photo-reel--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/photo-reel--v2.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/photo-reel--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/photo-reel--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/photo-reel--v2.svg"
+    },
+    {
+      "id": "photo-video/photo-reel",
+      "area": "photo-video",
+      "name": "photo-reel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/photo-reel.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/photo-reel.png"
+      },
+      "source": "https://icons8.com/icons/set/photo-reel--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/photo-reel.svg"
+    },
+    {
+      "id": "photo-video/portrait-mode-female",
+      "area": "photo-video",
+      "name": "portrait-mode-female",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/portrait-mode-female.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/portrait-mode-female.png"
+      },
+      "source": "https://icons8.com/icons/set/portrait-mode-female--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/portrait-mode-female.svg"
+    },
+    {
+      "id": "photo-video/portrait",
+      "area": "photo-video",
+      "name": "portrait",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/portrait.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/portrait.png"
+      },
+      "source": "https://icons8.com/icons/set/portrait--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/portrait.svg"
+    },
+    {
+      "id": "photo-video/portraits",
+      "area": "photo-video",
+      "name": "portraits",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/portraits.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/portraits.png"
+      },
+      "source": "https://icons8.com/icons/set/portraits--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/portraits.svg"
+    },
+    {
+      "id": "photo-video/remove-image",
+      "area": "photo-video",
+      "name": "remove-image",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/remove-image.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/remove-image.png"
+      },
+      "source": "https://icons8.com/icons/set/remove-image--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/remove-image.svg"
+    },
+    {
+      "id": "photo-video/resolution",
+      "area": "photo-video",
+      "name": "resolution",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/resolution.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/resolution.png"
+      },
+      "source": "https://icons8.com/icons/set/resolution--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/resolution.svg"
+    },
+    {
+      "id": "photo-video/retake",
+      "area": "photo-video",
+      "name": "retake",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/retake.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/retake.png"
+      },
+      "source": "https://icons8.com/icons/set/retake--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/retake.svg"
+    },
+    {
+      "id": "photo-video/rotate-camera",
+      "area": "photo-video",
+      "name": "rotate-camera",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/rotate-camera.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/rotate-camera.png"
+      },
+      "source": "https://icons8.com/icons/set/rotate-camera--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/rotate-camera.svg"
+    },
+    {
+      "id": "photo-video/selfie-booth",
+      "area": "photo-video",
+      "name": "selfie-booth",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/selfie-booth.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/selfie-booth.png"
+      },
+      "source": "https://icons8.com/icons/set/selfie-booth--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/selfie-booth.svg"
+    },
+    {
+      "id": "photo-video/selfie",
+      "area": "photo-video",
+      "name": "selfie",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/selfie.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/selfie.png"
+      },
+      "source": "https://icons8.com/icons/set/selfie--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/selfie.svg"
+    },
+    {
+      "id": "photo-video/selfies",
+      "area": "photo-video",
+      "name": "selfies",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/selfies.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/selfies.png"
+      },
+      "source": "https://icons8.com/icons/set/selfies--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/selfies.svg"
+    },
+    {
+      "id": "photo-video/sending-video-frames",
+      "area": "photo-video",
+      "name": "sending-video-frames",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/sending-video-frames.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/sending-video-frames.png"
+      },
+      "source": "https://icons8.com/icons/set/sending-video-frames--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/sending-video-frames.svg"
+    },
+    {
+      "id": "photo-video/shadow-photography",
+      "area": "photo-video",
+      "name": "shadow-photography",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/shadow-photography.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/shadow-photography.png"
+      },
+      "source": "https://icons8.com/icons/set/shadow-photography--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/shadow-photography.svg"
+    },
+    {
+      "id": "photo-video/share-moment",
+      "area": "photo-video",
+      "name": "share-moment",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/share-moment.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/share-moment.png"
+      },
+      "source": "https://icons8.com/icons/set/share-moment--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/share-moment.svg"
+    },
+    {
+      "id": "photo-video/showing-video-frames",
+      "area": "photo-video",
+      "name": "showing-video-frames",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/showing-video-frames.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/showing-video-frames.png"
+      },
+      "source": "https://icons8.com/icons/set/showing-video-frames--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/showing-video-frames.svg"
+    },
+    {
+      "id": "photo-video/slo-mo",
+      "area": "photo-video",
+      "name": "slo-mo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/slo-mo.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/slo-mo.png"
+      },
+      "source": "https://icons8.com/icons/set/slo-mo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/slo-mo.svg"
+    },
+    {
+      "id": "photo-video/slr-back-side",
+      "area": "photo-video",
+      "name": "slr-back-side",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/slr-back-side.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/slr-back-side.png"
+      },
+      "source": "https://icons8.com/icons/set/slr-back-side--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/slr-back-side.svg"
+    },
+    {
+      "id": "photo-video/slr-camera-body",
+      "area": "photo-video",
+      "name": "slr-camera-body",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/slr-camera-body.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/slr-camera-body.png"
+      },
+      "source": "https://icons8.com/icons/set/slr-camera-body--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/slr-camera-body.svg"
+    },
+    {
+      "id": "photo-video/slr-camera",
+      "area": "photo-video",
+      "name": "slr-camera",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/slr-camera.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/slr-camera.png"
+      },
+      "source": "https://icons8.com/icons/set/slr-camera--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/slr-camera.svg"
+    },
+    {
+      "id": "photo-video/slr-large-lens",
+      "area": "photo-video",
+      "name": "slr-large-lens",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/slr-large-lens.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/slr-large-lens.png"
+      },
+      "source": "https://icons8.com/icons/set/slr-large-lens--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/slr-large-lens.svg"
+    },
+    {
+      "id": "photo-video/slr-small-lens",
+      "area": "photo-video",
+      "name": "slr-small-lens",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/slr-small-lens.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/slr-small-lens.png"
+      },
+      "source": "https://icons8.com/icons/set/slr-small-lens--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/slr-small-lens.svg"
+    },
+    {
+      "id": "photo-video/small-lens",
+      "area": "photo-video",
+      "name": "small-lens",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/small-lens.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/small-lens.png"
+      },
+      "source": "https://icons8.com/icons/set/small-lens--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/small-lens.svg"
+    },
+    {
+      "id": "photo-video/sports-mode",
+      "area": "photo-video",
+      "name": "sports-mode",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/sports-mode.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/sports-mode.png"
+      },
+      "source": "https://icons8.com/icons/set/sports-mode--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/sports-mode.svg"
+    },
+    {
+      "id": "photo-video/stack-of-photos--v2",
+      "area": "photo-video",
+      "name": "stack-of-photos--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/stack-of-photos--v2.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/stack-of-photos--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/stack-of-photos--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/stack-of-photos--v2.svg"
+    },
+    {
+      "id": "photo-video/stack-of-photos",
+      "area": "photo-video",
+      "name": "stack-of-photos",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/stack-of-photos.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/stack-of-photos.png"
+      },
+      "source": "https://icons8.com/icons/set/stack-of-photos--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/stack-of-photos.svg"
+    },
+    {
+      "id": "photo-video/steganographie",
+      "area": "photo-video",
+      "name": "steganographie",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/steganographie.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/steganographie.png"
+      },
+      "source": "https://icons8.com/icons/set/steganographie--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/steganographie.svg"
+    },
+    {
+      "id": "photo-video/switch-camera",
+      "area": "photo-video",
+      "name": "switch-camera",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/switch-camera.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/switch-camera.png"
+      },
+      "source": "https://icons8.com/icons/set/switch-camera--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/switch-camera.svg"
+    },
+    {
+      "id": "photo-video/time-lapse",
+      "area": "photo-video",
+      "name": "time-lapse",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/time-lapse.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/time-lapse.png"
+      },
+      "source": "https://icons8.com/icons/set/time-lapse--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/time-lapse.svg"
+    },
+    {
+      "id": "photo-video/time-slider",
+      "area": "photo-video",
+      "name": "time-slider",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/time-slider.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/time-slider.png"
+      },
+      "source": "https://icons8.com/icons/set/time-slider--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/time-slider.svg"
+    },
+    {
+      "id": "photo-video/toggle-full-screen",
+      "area": "photo-video",
+      "name": "toggle-full-screen",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/toggle-full-screen.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/toggle-full-screen.png"
+      },
+      "source": "https://icons8.com/icons/set/toggle-full-screen--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/toggle-full-screen.svg"
+    },
+    {
+      "id": "photo-video/video-editing",
+      "area": "photo-video",
+      "name": "video-editing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/video-editing.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/video-editing.png"
+      },
+      "source": "https://icons8.com/icons/set/video-editing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/video-editing.svg"
+    },
+    {
+      "id": "photo-video/video-gallery",
+      "area": "photo-video",
+      "name": "video-gallery",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/video-gallery.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/video-gallery.png"
+      },
+      "source": "https://icons8.com/icons/set/video-gallery--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/video-gallery.svg"
+    },
+    {
+      "id": "photo-video/video-playlist",
+      "area": "photo-video",
+      "name": "video-playlist",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/video-playlist.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/video-playlist.png"
+      },
+      "source": "https://icons8.com/icons/set/video-playlist--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/video-playlist.svg"
+    },
+    {
+      "id": "photo-video/video-record--v2",
+      "area": "photo-video",
+      "name": "video-record--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/video-record--v2.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/video-record--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/video-record--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/video-record--v2.svg"
+    },
+    {
+      "id": "photo-video/video-record",
+      "area": "photo-video",
+      "name": "video-record",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/video-record.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/video-record.png"
+      },
+      "source": "https://icons8.com/icons/set/video-record--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/video-record.svg"
+    },
+    {
+      "id": "photo-video/video-stabilization",
+      "area": "photo-video",
+      "name": "video-stabilization",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/video-stabilization.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/video-stabilization.png"
+      },
+      "source": "https://icons8.com/icons/set/video-stabilization--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/video-stabilization.svg"
+    },
+    {
+      "id": "photo-video/video-trimming",
+      "area": "photo-video",
+      "name": "video-trimming",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/video-trimming.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/video-trimming.png"
+      },
+      "source": "https://icons8.com/icons/set/video-trimming--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/video-trimming.svg"
+    },
+    {
+      "id": "photo-video/video-wall",
+      "area": "photo-video",
+      "name": "video-wall",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/video-wall.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/video-wall.png"
+      },
+      "source": "https://icons8.com/icons/set/video-wall--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/video-wall.svg"
+    },
+    {
+      "id": "photo-video/video",
+      "area": "photo-video",
+      "name": "video",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/video.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/video.png"
+      },
+      "source": "https://icons8.com/icons/set/video--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/video.svg"
+    },
+    {
+      "id": "photo-video/viewfinder",
+      "area": "photo-video",
+      "name": "viewfinder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/viewfinder.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/viewfinder.png"
+      },
+      "source": "https://icons8.com/icons/set/viewfinder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/viewfinder.svg"
+    },
+    {
+      "id": "photo-video/webcam-man",
+      "area": "photo-video",
+      "name": "webcam-man",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/webcam-man.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/webcam-man.png"
+      },
+      "source": "https://icons8.com/icons/set/webcam-man--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/webcam-man.svg"
+    },
+    {
+      "id": "photo-video/webcam-woman",
+      "area": "photo-video",
+      "name": "webcam-woman",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/webcam-woman.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/webcam-woman.png"
+      },
+      "source": "https://icons8.com/icons/set/webcam-woman--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/webcam-woman.svg"
+    },
+    {
+      "id": "photo-video/webcam",
+      "area": "photo-video",
+      "name": "webcam",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/webcam.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/webcam.png"
+      },
+      "source": "https://icons8.com/icons/set/webcam--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/webcam.svg"
+    },
+    {
+      "id": "photo-video/youtuber",
+      "area": "photo-video",
+      "name": "youtuber",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/photo-video/youtuber.png",
+        "96": "/icons8-library/ios-filled/96/photo-video/youtuber.png"
+      },
+      "source": "https://icons8.com/icons/set/youtuber--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/photo-video/youtuber.svg"
     }
   ]
 }

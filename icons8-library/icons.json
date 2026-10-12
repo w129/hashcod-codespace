@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 4881,
+  "count": 4906,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -58576,6 +58576,306 @@
       },
       "source": "https://icons8.com/icons/set/xylophone--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/music/xylophone.svg"
+    },
+    {
+      "id": "nature/alps",
+      "area": "nature",
+      "name": "alps",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/nature/alps.png",
+        "96": "/icons8-library/ios-filled/96/nature/alps.png"
+      },
+      "source": "https://icons8.com/icons/set/alps--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/nature/alps.svg"
+    },
+    {
+      "id": "nature/beach",
+      "area": "nature",
+      "name": "beach",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/nature/beach.png",
+        "96": "/icons8-library/ios-filled/96/nature/beach.png"
+      },
+      "source": "https://icons8.com/icons/set/beach--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/nature/beach.svg"
+    },
+    {
+      "id": "nature/cave",
+      "area": "nature",
+      "name": "cave",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/nature/cave.png",
+        "96": "/icons8-library/ios-filled/96/nature/cave.png"
+      },
+      "source": "https://icons8.com/icons/set/cave--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/nature/cave.svg"
+    },
+    {
+      "id": "nature/creek",
+      "area": "nature",
+      "name": "creek",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/nature/creek.png",
+        "96": "/icons8-library/ios-filled/96/nature/creek.png"
+      },
+      "source": "https://icons8.com/icons/set/creek--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/nature/creek.svg"
+    },
+    {
+      "id": "nature/deforestation--v2",
+      "area": "nature",
+      "name": "deforestation--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/nature/deforestation--v2.png",
+        "96": "/icons8-library/ios-filled/96/nature/deforestation--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/deforestation--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/nature/deforestation--v2.svg"
+    },
+    {
+      "id": "nature/ditch",
+      "area": "nature",
+      "name": "ditch",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/nature/ditch.png",
+        "96": "/icons8-library/ios-filled/96/nature/ditch.png"
+      },
+      "source": "https://icons8.com/icons/set/ditch--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/nature/ditch.svg"
+    },
+    {
+      "id": "nature/ecosystem-2",
+      "area": "nature",
+      "name": "ecosystem-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/nature/ecosystem-2.png",
+        "96": "/icons8-library/ios-filled/96/nature/ecosystem-2.png"
+      },
+      "source": "https://icons8.com/icons/set/ecosystem-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/nature/ecosystem-2.svg"
+    },
+    {
+      "id": "nature/forest",
+      "area": "nature",
+      "name": "forest",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/nature/forest.png",
+        "96": "/icons8-library/ios-filled/96/nature/forest.png"
+      },
+      "source": "https://icons8.com/icons/set/forest--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/nature/forest.svg"
+    },
+    {
+      "id": "nature/glacier",
+      "area": "nature",
+      "name": "glacier",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/nature/glacier.png",
+        "96": "/icons8-library/ios-filled/96/nature/glacier.png"
+      },
+      "source": "https://icons8.com/icons/set/glacier--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/nature/glacier.svg"
+    },
+    {
+      "id": "nature/greenhouse-effect",
+      "area": "nature",
+      "name": "greenhouse-effect",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/nature/greenhouse-effect.png",
+        "96": "/icons8-library/ios-filled/96/nature/greenhouse-effect.png"
+      },
+      "source": "https://icons8.com/icons/set/greenhouse-effect--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/nature/greenhouse-effect.svg"
+    },
+    {
+      "id": "nature/hard-bottom",
+      "area": "nature",
+      "name": "hard-bottom",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/nature/hard-bottom.png",
+        "96": "/icons8-library/ios-filled/96/nature/hard-bottom.png"
+      },
+      "source": "https://icons8.com/icons/set/hard-bottom--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/nature/hard-bottom.svg"
+    },
+    {
+      "id": "nature/hot-springs",
+      "area": "nature",
+      "name": "hot-springs",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/nature/hot-springs.png",
+        "96": "/icons8-library/ios-filled/96/nature/hot-springs.png"
+      },
+      "source": "https://icons8.com/icons/set/hot-springs--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/nature/hot-springs.svg"
+    },
+    {
+      "id": "nature/island-on-water",
+      "area": "nature",
+      "name": "island-on-water",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/nature/island-on-water.png",
+        "96": "/icons8-library/ios-filled/96/nature/island-on-water.png"
+      },
+      "source": "https://icons8.com/icons/set/island-on-water--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/nature/island-on-water.svg"
+    },
+    {
+      "id": "nature/lake",
+      "area": "nature",
+      "name": "lake",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/nature/lake.png",
+        "96": "/icons8-library/ios-filled/96/nature/lake.png"
+      },
+      "source": "https://icons8.com/icons/set/lake--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/nature/lake.svg"
+    },
+    {
+      "id": "nature/marine-polution",
+      "area": "nature",
+      "name": "marine-polution",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/nature/marine-polution.png",
+        "96": "/icons8-library/ios-filled/96/nature/marine-polution.png"
+      },
+      "source": "https://icons8.com/icons/set/marine-polution--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/nature/marine-polution.svg"
+    },
+    {
+      "id": "nature/national-park",
+      "area": "nature",
+      "name": "national-park",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/nature/national-park.png",
+        "96": "/icons8-library/ios-filled/96/nature/national-park.png"
+      },
+      "source": "https://icons8.com/icons/set/national-park--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/nature/national-park.svg"
+    },
+    {
+      "id": "nature/nature",
+      "area": "nature",
+      "name": "nature",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/nature/nature.png",
+        "96": "/icons8-library/ios-filled/96/nature/nature.png"
+      },
+      "source": "https://icons8.com/icons/set/nature--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/nature/nature.svg"
+    },
+    {
+      "id": "nature/ocean-wave",
+      "area": "nature",
+      "name": "ocean-wave",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/nature/ocean-wave.png",
+        "96": "/icons8-library/ios-filled/96/nature/ocean-wave.png"
+      },
+      "source": "https://icons8.com/icons/set/ocean-wave--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/nature/ocean-wave.svg"
+    },
+    {
+      "id": "nature/path",
+      "area": "nature",
+      "name": "path",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/nature/path.png",
+        "96": "/icons8-library/ios-filled/96/nature/path.png"
+      },
+      "source": "https://icons8.com/icons/set/path--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/nature/path.svg"
+    },
+    {
+      "id": "nature/rip-current",
+      "area": "nature",
+      "name": "rip-current",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/nature/rip-current.png",
+        "96": "/icons8-library/ios-filled/96/nature/rip-current.png"
+      },
+      "source": "https://icons8.com/icons/set/rip-current--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/nature/rip-current.svg"
+    },
+    {
+      "id": "nature/ski-resort",
+      "area": "nature",
+      "name": "ski-resort",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/nature/ski-resort.png",
+        "96": "/icons8-library/ios-filled/96/nature/ski-resort.png"
+      },
+      "source": "https://icons8.com/icons/set/ski-resort--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/nature/ski-resort.svg"
+    },
+    {
+      "id": "nature/sky",
+      "area": "nature",
+      "name": "sky",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/nature/sky.png",
+        "96": "/icons8-library/ios-filled/96/nature/sky.png"
+      },
+      "source": "https://icons8.com/icons/set/sky--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/nature/sky.svg"
+    },
+    {
+      "id": "nature/soft-bottom",
+      "area": "nature",
+      "name": "soft-bottom",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/nature/soft-bottom.png",
+        "96": "/icons8-library/ios-filled/96/nature/soft-bottom.png"
+      },
+      "source": "https://icons8.com/icons/set/soft-bottom--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/nature/soft-bottom.svg"
+    },
+    {
+      "id": "nature/swamp",
+      "area": "nature",
+      "name": "swamp",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/nature/swamp.png",
+        "96": "/icons8-library/ios-filled/96/nature/swamp.png"
+      },
+      "source": "https://icons8.com/icons/set/swamp--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/nature/swamp.svg"
+    },
+    {
+      "id": "nature/top-of-a-hill",
+      "area": "nature",
+      "name": "top-of-a-hill",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/nature/top-of-a-hill.png",
+        "96": "/icons8-library/ios-filled/96/nature/top-of-a-hill.png"
+      },
+      "source": "https://icons8.com/icons/set/top-of-a-hill--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/nature/top-of-a-hill.svg"
     }
   ]
 }

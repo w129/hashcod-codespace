@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 5534,
+  "count": 5649,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -66412,6 +66412,1386 @@
       },
       "source": "https://icons8.com/icons/set/z-coordinate--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/science/z-coordinate.svg"
+    },
+    {
+      "id": "security/add-fingerprint--v2",
+      "area": "security",
+      "name": "add-fingerprint--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/add-fingerprint--v2.png",
+        "96": "/icons8-library/ios-filled/96/security/add-fingerprint--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/add-fingerprint--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/add-fingerprint--v2.svg"
+    },
+    {
+      "id": "security/add-fingerprint",
+      "area": "security",
+      "name": "add-fingerprint",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/add-fingerprint.png",
+        "96": "/icons8-library/ios-filled/96/security/add-fingerprint.png"
+      },
+      "source": "https://icons8.com/icons/set/add-fingerprint--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/add-fingerprint.svg"
+    },
+    {
+      "id": "security/add-key",
+      "area": "security",
+      "name": "add-key",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/add-key.png",
+        "96": "/icons8-library/ios-filled/96/security/add-key.png"
+      },
+      "source": "https://icons8.com/icons/set/add-key--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/add-key.svg"
+    },
+    {
+      "id": "security/antivirus-scanner",
+      "area": "security",
+      "name": "antivirus-scanner",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/antivirus-scanner.png",
+        "96": "/icons8-library/ios-filled/96/security/antivirus-scanner.png"
+      },
+      "source": "https://icons8.com/icons/set/antivirus-scanner--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/antivirus-scanner.svg"
+    },
+    {
+      "id": "security/application-shield",
+      "area": "security",
+      "name": "application-shield",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/application-shield.png",
+        "96": "/icons8-library/ios-filled/96/security/application-shield.png"
+      },
+      "source": "https://icons8.com/icons/set/application-shield--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/application-shield.svg"
+    },
+    {
+      "id": "security/behavior-blocker",
+      "area": "security",
+      "name": "behavior-blocker",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/behavior-blocker.png",
+        "96": "/icons8-library/ios-filled/96/security/behavior-blocker.png"
+      },
+      "source": "https://icons8.com/icons/set/behavior-blocker--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/behavior-blocker.svg"
+    },
+    {
+      "id": "security/block",
+      "area": "security",
+      "name": "block",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/block.png",
+        "96": "/icons8-library/ios-filled/96/security/block.png"
+      },
+      "source": "https://icons8.com/icons/set/block--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/block.svg"
+    },
+    {
+      "id": "security/blue--screen-of-death",
+      "area": "security",
+      "name": "blue--screen-of-death",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/blue--screen-of-death.png",
+        "96": "/icons8-library/ios-filled/96/security/blue--screen-of-death.png"
+      },
+      "source": "https://icons8.com/icons/set/blue--screen-of-death--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/blue--screen-of-death.svg"
+    },
+    {
+      "id": "security/building-insurance-card",
+      "area": "security",
+      "name": "building-insurance-card",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/building-insurance-card.png",
+        "96": "/icons8-library/ios-filled/96/security/building-insurance-card.png"
+      },
+      "source": "https://icons8.com/icons/set/building-insurance-card--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/building-insurance-card.svg"
+    },
+    {
+      "id": "security/bullet-camera",
+      "area": "security",
+      "name": "bullet-camera",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/bullet-camera.png",
+        "96": "/icons8-library/ios-filled/96/security/bullet-camera.png"
+      },
+      "source": "https://icons8.com/icons/set/bullet-camera--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/bullet-camera.svg"
+    },
+    {
+      "id": "security/cancel-4-digits",
+      "area": "security",
+      "name": "cancel-4-digits",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/cancel-4-digits.png",
+        "96": "/icons8-library/ios-filled/96/security/cancel-4-digits.png"
+      },
+      "source": "https://icons8.com/icons/set/cancel-4-digits--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/cancel-4-digits.svg"
+    },
+    {
+      "id": "security/cancel-last-digit",
+      "area": "security",
+      "name": "cancel-last-digit",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/cancel-last-digit.png",
+        "96": "/icons8-library/ios-filled/96/security/cancel-last-digit.png"
+      },
+      "source": "https://icons8.com/icons/set/cancel-last-digit--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/cancel-last-digit.svg"
+    },
+    {
+      "id": "security/captcha",
+      "area": "security",
+      "name": "captcha",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/captcha.png",
+        "96": "/icons8-library/ios-filled/96/security/captcha.png"
+      },
+      "source": "https://icons8.com/icons/set/captcha--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/captcha.svg"
+    },
+    {
+      "id": "security/cloud-firewall",
+      "area": "security",
+      "name": "cloud-firewall",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/cloud-firewall.png",
+        "96": "/icons8-library/ios-filled/96/security/cloud-firewall.png"
+      },
+      "source": "https://icons8.com/icons/set/cloud-firewall--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/cloud-firewall.svg"
+    },
+    {
+      "id": "security/cyber-security",
+      "area": "security",
+      "name": "cyber-security",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/cyber-security.png",
+        "96": "/icons8-library/ios-filled/96/security/cyber-security.png"
+      },
+      "source": "https://icons8.com/icons/set/cyber-security--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/cyber-security.svg"
+    },
+    {
+      "id": "security/day-camera",
+      "area": "security",
+      "name": "day-camera",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/day-camera.png",
+        "96": "/icons8-library/ios-filled/96/security/day-camera.png"
+      },
+      "source": "https://icons8.com/icons/set/day-camera--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/day-camera.svg"
+    },
+    {
+      "id": "security/defensive-wood-wall",
+      "area": "security",
+      "name": "defensive-wood-wall",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/defensive-wood-wall.png",
+        "96": "/icons8-library/ios-filled/96/security/defensive-wood-wall.png"
+      },
+      "source": "https://icons8.com/icons/set/defensive-wood-wall--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/defensive-wood-wall.svg"
+    },
+    {
+      "id": "security/delete-lock",
+      "area": "security",
+      "name": "delete-lock",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/delete-lock.png",
+        "96": "/icons8-library/ios-filled/96/security/delete-lock.png"
+      },
+      "source": "https://icons8.com/icons/set/delete-lock--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/delete-lock.svg"
+    },
+    {
+      "id": "security/delete-shield--v2",
+      "area": "security",
+      "name": "delete-shield--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/delete-shield--v2.png",
+        "96": "/icons8-library/ios-filled/96/security/delete-shield--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/delete-shield--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/delete-shield--v2.svg"
+    },
+    {
+      "id": "security/delete-shield--v3",
+      "area": "security",
+      "name": "delete-shield--v3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/delete-shield--v3.png",
+        "96": "/icons8-library/ios-filled/96/security/delete-shield--v3.png"
+      },
+      "source": "https://icons8.com/icons/set/delete-shield--v3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/delete-shield--v3.svg"
+    },
+    {
+      "id": "security/delete-shield",
+      "area": "security",
+      "name": "delete-shield",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/delete-shield.png",
+        "96": "/icons8-library/ios-filled/96/security/delete-shield.png"
+      },
+      "source": "https://icons8.com/icons/set/delete-shield--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/delete-shield.svg"
+    },
+    {
+      "id": "security/dome-camera",
+      "area": "security",
+      "name": "dome-camera",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/dome-camera.png",
+        "96": "/icons8-library/ios-filled/96/security/dome-camera.png"
+      },
+      "source": "https://icons8.com/icons/set/dome-camera--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/dome-camera.svg"
+    },
+    {
+      "id": "security/door-sensor-checked",
+      "area": "security",
+      "name": "door-sensor-checked",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/door-sensor-checked.png",
+        "96": "/icons8-library/ios-filled/96/security/door-sensor-checked.png"
+      },
+      "source": "https://icons8.com/icons/set/door-sensor-checked--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/door-sensor-checked.svg"
+    },
+    {
+      "id": "security/electric-fence",
+      "area": "security",
+      "name": "electric-fence",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/electric-fence.png",
+        "96": "/icons8-library/ios-filled/96/security/electric-fence.png"
+      },
+      "source": "https://icons8.com/icons/set/electric-fence--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/electric-fence.svg"
+    },
+    {
+      "id": "security/enter-pin",
+      "area": "security",
+      "name": "enter-pin",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/enter-pin.png",
+        "96": "/icons8-library/ios-filled/96/security/enter-pin.png"
+      },
+      "source": "https://icons8.com/icons/set/enter-pin--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/enter-pin.svg"
+    },
+    {
+      "id": "security/face-id",
+      "area": "security",
+      "name": "face-id",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/face-id.png",
+        "96": "/icons8-library/ios-filled/96/security/face-id.png"
+      },
+      "source": "https://icons8.com/icons/set/face-id--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/face-id.svg"
+    },
+    {
+      "id": "security/facial-recognition-scan",
+      "area": "security",
+      "name": "facial-recognition-scan",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/facial-recognition-scan.png",
+        "96": "/icons8-library/ios-filled/96/security/facial-recognition-scan.png"
+      },
+      "source": "https://icons8.com/icons/set/facial-recognition-scan--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/facial-recognition-scan.svg"
+    },
+    {
+      "id": "security/favorites-shield",
+      "area": "security",
+      "name": "favorites-shield",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/favorites-shield.png",
+        "96": "/icons8-library/ios-filled/96/security/favorites-shield.png"
+      },
+      "source": "https://icons8.com/icons/set/favorites-shield--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/favorites-shield.svg"
+    },
+    {
+      "id": "security/fingerprint-accepted--v2",
+      "area": "security",
+      "name": "fingerprint-accepted--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/fingerprint-accepted--v2.png",
+        "96": "/icons8-library/ios-filled/96/security/fingerprint-accepted--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/fingerprint-accepted--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/fingerprint-accepted--v2.svg"
+    },
+    {
+      "id": "security/fingerprint-accepted",
+      "area": "security",
+      "name": "fingerprint-accepted",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/fingerprint-accepted.png",
+        "96": "/icons8-library/ios-filled/96/security/fingerprint-accepted.png"
+      },
+      "source": "https://icons8.com/icons/set/fingerprint-accepted--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/fingerprint-accepted.svg"
+    },
+    {
+      "id": "security/fingerprint-error--v2",
+      "area": "security",
+      "name": "fingerprint-error--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/fingerprint-error--v2.png",
+        "96": "/icons8-library/ios-filled/96/security/fingerprint-error--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/fingerprint-error--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/fingerprint-error--v2.svg"
+    },
+    {
+      "id": "security/fingerprint-error",
+      "area": "security",
+      "name": "fingerprint-error",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/fingerprint-error.png",
+        "96": "/icons8-library/ios-filled/96/security/fingerprint-error.png"
+      },
+      "source": "https://icons8.com/icons/set/fingerprint-error--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/fingerprint-error.svg"
+    },
+    {
+      "id": "security/fingerprint-scan",
+      "area": "security",
+      "name": "fingerprint-scan",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/fingerprint-scan.png",
+        "96": "/icons8-library/ios-filled/96/security/fingerprint-scan.png"
+      },
+      "source": "https://icons8.com/icons/set/fingerprint-scan--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/fingerprint-scan.svg"
+    },
+    {
+      "id": "security/fire-alarm-box",
+      "area": "security",
+      "name": "fire-alarm-box",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/fire-alarm-box.png",
+        "96": "/icons8-library/ios-filled/96/security/fire-alarm-box.png"
+      },
+      "source": "https://icons8.com/icons/set/fire-alarm-box--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/fire-alarm-box.svg"
+    },
+    {
+      "id": "security/firewall",
+      "area": "security",
+      "name": "firewall",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/firewall.png",
+        "96": "/icons8-library/ios-filled/96/security/firewall.png"
+      },
+      "source": "https://icons8.com/icons/set/firewall--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/firewall.svg"
+    },
+    {
+      "id": "security/forgot-password",
+      "area": "security",
+      "name": "forgot-password",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/forgot-password.png",
+        "96": "/icons8-library/ios-filled/96/security/forgot-password.png"
+      },
+      "source": "https://icons8.com/icons/set/forgot-password--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/forgot-password.svg"
+    },
+    {
+      "id": "security/gdpr-cloud",
+      "area": "security",
+      "name": "gdpr-cloud",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/gdpr-cloud.png",
+        "96": "/icons8-library/ios-filled/96/security/gdpr-cloud.png"
+      },
+      "source": "https://icons8.com/icons/set/gdpr-cloud--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/gdpr-cloud.svg"
+    },
+    {
+      "id": "security/gdpr-data",
+      "area": "security",
+      "name": "gdpr-data",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/gdpr-data.png",
+        "96": "/icons8-library/ios-filled/96/security/gdpr-data.png"
+      },
+      "source": "https://icons8.com/icons/set/gdpr-data--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/gdpr-data.svg"
+    },
+    {
+      "id": "security/gdpr-database",
+      "area": "security",
+      "name": "gdpr-database",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/gdpr-database.png",
+        "96": "/icons8-library/ios-filled/96/security/gdpr-database.png"
+      },
+      "source": "https://icons8.com/icons/set/gdpr-database--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/gdpr-database.svg"
+    },
+    {
+      "id": "security/gdpr-document",
+      "area": "security",
+      "name": "gdpr-document",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/gdpr-document.png",
+        "96": "/icons8-library/ios-filled/96/security/gdpr-document.png"
+      },
+      "source": "https://icons8.com/icons/set/gdpr-document--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/gdpr-document.svg"
+    },
+    {
+      "id": "security/gdpr-fingerprint",
+      "area": "security",
+      "name": "gdpr-fingerprint",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/gdpr-fingerprint.png",
+        "96": "/icons8-library/ios-filled/96/security/gdpr-fingerprint.png"
+      },
+      "source": "https://icons8.com/icons/set/gdpr-fingerprint--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/gdpr-fingerprint.svg"
+    },
+    {
+      "id": "security/gdpr-laptop",
+      "area": "security",
+      "name": "gdpr-laptop",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/gdpr-laptop.png",
+        "96": "/icons8-library/ios-filled/96/security/gdpr-laptop.png"
+      },
+      "source": "https://icons8.com/icons/set/gdpr-laptop--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/gdpr-laptop.svg"
+    },
+    {
+      "id": "security/gdpr-law",
+      "area": "security",
+      "name": "gdpr-law",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/gdpr-law.png",
+        "96": "/icons8-library/ios-filled/96/security/gdpr-law.png"
+      },
+      "source": "https://icons8.com/icons/set/gdpr-law--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/gdpr-law.svg"
+    },
+    {
+      "id": "security/gdpr",
+      "area": "security",
+      "name": "gdpr",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/gdpr.png",
+        "96": "/icons8-library/ios-filled/96/security/gdpr.png"
+      },
+      "source": "https://icons8.com/icons/set/gdpr--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/gdpr.svg"
+    },
+    {
+      "id": "security/good-pincode",
+      "area": "security",
+      "name": "good-pincode",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/good-pincode.png",
+        "96": "/icons8-library/ios-filled/96/security/good-pincode.png"
+      },
+      "source": "https://icons8.com/icons/set/good-pincode--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/good-pincode.svg"
+    },
+    {
+      "id": "security/grand-master-key",
+      "area": "security",
+      "name": "grand-master-key",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/grand-master-key.png",
+        "96": "/icons8-library/ios-filled/96/security/grand-master-key.png"
+      },
+      "source": "https://icons8.com/icons/set/grand-master-key--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/grand-master-key.svg"
+    },
+    {
+      "id": "security/hips",
+      "area": "security",
+      "name": "hips",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/hips.png",
+        "96": "/icons8-library/ios-filled/96/security/hips.png"
+      },
+      "source": "https://icons8.com/icons/set/hips--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/hips.svg"
+    },
+    {
+      "id": "security/id-verified",
+      "area": "security",
+      "name": "id-verified",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/id-verified.png",
+        "96": "/icons8-library/ios-filled/96/security/id-verified.png"
+      },
+      "source": "https://icons8.com/icons/set/id-verified--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/id-verified.svg"
+    },
+    {
+      "id": "security/indoor-camera",
+      "area": "security",
+      "name": "indoor-camera",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/indoor-camera.png",
+        "96": "/icons8-library/ios-filled/96/security/indoor-camera.png"
+      },
+      "source": "https://icons8.com/icons/set/indoor-camera--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/indoor-camera.svg"
+    },
+    {
+      "id": "security/iris-scan",
+      "area": "security",
+      "name": "iris-scan",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/iris-scan.png",
+        "96": "/icons8-library/ios-filled/96/security/iris-scan.png"
+      },
+      "source": "https://icons8.com/icons/set/iris-scan--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/iris-scan.svg"
+    },
+    {
+      "id": "security/kensington-lock",
+      "area": "security",
+      "name": "kensington-lock",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/kensington-lock.png",
+        "96": "/icons8-library/ios-filled/96/security/kensington-lock.png"
+      },
+      "source": "https://icons8.com/icons/set/kensington-lock--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/kensington-lock.svg"
+    },
+    {
+      "id": "security/key-security",
+      "area": "security",
+      "name": "key-security",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/key-security.png",
+        "96": "/icons8-library/ios-filled/96/security/key-security.png"
+      },
+      "source": "https://icons8.com/icons/set/key-security--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/key-security.svg"
+    },
+    {
+      "id": "security/keyhole-shield",
+      "area": "security",
+      "name": "keyhole-shield",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/keyhole-shield.png",
+        "96": "/icons8-library/ios-filled/96/security/keyhole-shield.png"
+      },
+      "source": "https://icons8.com/icons/set/keyhole-shield--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/keyhole-shield.svg"
+    },
+    {
+      "id": "security/lock-2",
+      "area": "security",
+      "name": "lock-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/lock-2.png",
+        "96": "/icons8-library/ios-filled/96/security/lock-2.png"
+      },
+      "source": "https://icons8.com/icons/set/lock-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/lock-2.svg"
+    },
+    {
+      "id": "security/lock-error",
+      "area": "security",
+      "name": "lock-error",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/lock-error.png",
+        "96": "/icons8-library/ios-filled/96/security/lock-error.png"
+      },
+      "source": "https://icons8.com/icons/set/lock-error--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/lock-error.svg"
+    },
+    {
+      "id": "security/microsoft-admin",
+      "area": "security",
+      "name": "microsoft-admin",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/microsoft-admin.png",
+        "96": "/icons8-library/ios-filled/96/security/microsoft-admin.png"
+      },
+      "source": "https://icons8.com/icons/set/microsoft-admin--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/microsoft-admin.svg"
+    },
+    {
+      "id": "security/mobile-id-verification",
+      "area": "security",
+      "name": "mobile-id-verification",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/mobile-id-verification.png",
+        "96": "/icons8-library/ios-filled/96/security/mobile-id-verification.png"
+      },
+      "source": "https://icons8.com/icons/set/mobile-id-verification--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/mobile-id-verification.svg"
+    },
+    {
+      "id": "security/mobile-shop-secured-login",
+      "area": "security",
+      "name": "mobile-shop-secured-login",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/mobile-shop-secured-login.png",
+        "96": "/icons8-library/ios-filled/96/security/mobile-shop-secured-login.png"
+      },
+      "source": "https://icons8.com/icons/set/mobile-shop-secured-login--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/mobile-shop-secured-login.svg"
+    },
+    {
+      "id": "security/night-camera",
+      "area": "security",
+      "name": "night-camera",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/night-camera.png",
+        "96": "/icons8-library/ios-filled/96/security/night-camera.png"
+      },
+      "source": "https://icons8.com/icons/set/night-camera--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/night-camera.svg"
+    },
+    {
+      "id": "security/no-key",
+      "area": "security",
+      "name": "no-key",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/no-key.png",
+        "96": "/icons8-library/ios-filled/96/security/no-key.png"
+      },
+      "source": "https://icons8.com/icons/set/no-key--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/no-key.svg"
+    },
+    {
+      "id": "security/one-time-password",
+      "area": "security",
+      "name": "one-time-password",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/one-time-password.png",
+        "96": "/icons8-library/ios-filled/96/security/one-time-password.png"
+      },
+      "source": "https://icons8.com/icons/set/one-time-password--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/one-time-password.svg"
+    },
+    {
+      "id": "security/palm-scan--v2",
+      "area": "security",
+      "name": "palm-scan--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/palm-scan--v2.png",
+        "96": "/icons8-library/ios-filled/96/security/palm-scan--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/palm-scan--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/palm-scan--v2.svg"
+    },
+    {
+      "id": "security/palm-scan",
+      "area": "security",
+      "name": "palm-scan",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/palm-scan.png",
+        "96": "/icons8-library/ios-filled/96/security/palm-scan.png"
+      },
+      "source": "https://icons8.com/icons/set/palm-scan--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/palm-scan.svg"
+    },
+    {
+      "id": "security/password-check",
+      "area": "security",
+      "name": "password-check",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/password-check.png",
+        "96": "/icons8-library/ios-filled/96/security/password-check.png"
+      },
+      "source": "https://icons8.com/icons/set/password-check--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/password-check.svg"
+    },
+    {
+      "id": "security/password",
+      "area": "security",
+      "name": "password",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/password.png",
+        "96": "/icons8-library/ios-filled/96/security/password.png"
+      },
+      "source": "https://icons8.com/icons/set/password--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/password.svg"
+    },
+    {
+      "id": "security/password1",
+      "area": "security",
+      "name": "password1",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/password1.png",
+        "96": "/icons8-library/ios-filled/96/security/password1.png"
+      },
+      "source": "https://icons8.com/icons/set/password1--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/password1.svg"
+    },
+    {
+      "id": "security/pincode-keyboard",
+      "area": "security",
+      "name": "pincode-keyboard",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/pincode-keyboard.png",
+        "96": "/icons8-library/ios-filled/96/security/pincode-keyboard.png"
+      },
+      "source": "https://icons8.com/icons/set/pincode-keyboard--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/pincode-keyboard.svg"
+    },
+    {
+      "id": "security/private-lock",
+      "area": "security",
+      "name": "private-lock",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/private-lock.png",
+        "96": "/icons8-library/ios-filled/96/security/private-lock.png"
+      },
+      "source": "https://icons8.com/icons/set/private-lock--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/private-lock.svg"
+    },
+    {
+      "id": "security/private-wall-mount-camera--v2",
+      "area": "security",
+      "name": "private-wall-mount-camera--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/private-wall-mount-camera--v2.png",
+        "96": "/icons8-library/ios-filled/96/security/private-wall-mount-camera--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/private-wall-mount-camera--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/private-wall-mount-camera--v2.svg"
+    },
+    {
+      "id": "security/private-wall-mount-camera--v3",
+      "area": "security",
+      "name": "private-wall-mount-camera--v3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/private-wall-mount-camera--v3.png",
+        "96": "/icons8-library/ios-filled/96/security/private-wall-mount-camera--v3.png"
+      },
+      "source": "https://icons8.com/icons/set/private-wall-mount-camera--v3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/private-wall-mount-camera--v3.svg"
+    },
+    {
+      "id": "security/private-wall-mount-camera",
+      "area": "security",
+      "name": "private-wall-mount-camera",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/private-wall-mount-camera.png",
+        "96": "/icons8-library/ios-filled/96/security/private-wall-mount-camera.png"
+      },
+      "source": "https://icons8.com/icons/set/private-wall-mount-camera--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/private-wall-mount-camera.svg"
+    },
+    {
+      "id": "security/question-shield",
+      "area": "security",
+      "name": "question-shield",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/question-shield.png",
+        "96": "/icons8-library/ios-filled/96/security/question-shield.png"
+      },
+      "source": "https://icons8.com/icons/set/question-shield--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/question-shield.svg"
+    },
+    {
+      "id": "security/re-enter-pincode",
+      "area": "security",
+      "name": "re-enter-pincode",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/re-enter-pincode.png",
+        "96": "/icons8-library/ios-filled/96/security/re-enter-pincode.png"
+      },
+      "source": "https://icons8.com/icons/set/re-enter-pincode--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/re-enter-pincode.svg"
+    },
+    {
+      "id": "security/realtime-protection",
+      "area": "security",
+      "name": "realtime-protection",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/realtime-protection.png",
+        "96": "/icons8-library/ios-filled/96/security/realtime-protection.png"
+      },
+      "source": "https://icons8.com/icons/set/realtime-protection--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/realtime-protection.svg"
+    },
+    {
+      "id": "security/refresh-shield",
+      "area": "security",
+      "name": "refresh-shield",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/refresh-shield.png",
+        "96": "/icons8-library/ios-filled/96/security/refresh-shield.png"
+      },
+      "source": "https://icons8.com/icons/set/refresh-shield--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/refresh-shield.svg"
+    },
+    {
+      "id": "security/remove-fingerprint--v2",
+      "area": "security",
+      "name": "remove-fingerprint--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/remove-fingerprint--v2.png",
+        "96": "/icons8-library/ios-filled/96/security/remove-fingerprint--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/remove-fingerprint--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/remove-fingerprint--v2.svg"
+    },
+    {
+      "id": "security/remove-fingerprint",
+      "area": "security",
+      "name": "remove-fingerprint",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/remove-fingerprint.png",
+        "96": "/icons8-library/ios-filled/96/security/remove-fingerprint.png"
+      },
+      "source": "https://icons8.com/icons/set/remove-fingerprint--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/remove-fingerprint.svg"
+    },
+    {
+      "id": "security/remove-key",
+      "area": "security",
+      "name": "remove-key",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/remove-key.png",
+        "96": "/icons8-library/ios-filled/96/security/remove-key.png"
+      },
+      "source": "https://icons8.com/icons/set/remove-key--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/remove-key.svg"
+    },
+    {
+      "id": "security/restrict",
+      "area": "security",
+      "name": "restrict",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/restrict.png",
+        "96": "/icons8-library/ios-filled/96/security/restrict.png"
+      },
+      "source": "https://icons8.com/icons/set/restrict--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/restrict.svg"
+    },
+    {
+      "id": "security/restriction-shield",
+      "area": "security",
+      "name": "restriction-shield",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/restriction-shield.png",
+        "96": "/icons8-library/ios-filled/96/security/restriction-shield.png"
+      },
+      "source": "https://icons8.com/icons/set/restriction-shield--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/restriction-shield.svg"
+    },
+    {
+      "id": "security/safe-browsing",
+      "area": "security",
+      "name": "safe-browsing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/safe-browsing.png",
+        "96": "/icons8-library/ios-filled/96/security/safe-browsing.png"
+      },
+      "source": "https://icons8.com/icons/set/safe-browsing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/safe-browsing.svg"
+    },
+    {
+      "id": "security/sandbox",
+      "area": "security",
+      "name": "sandbox",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/sandbox.png",
+        "96": "/icons8-library/ios-filled/96/security/sandbox.png"
+      },
+      "source": "https://icons8.com/icons/set/sandbox--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/sandbox.svg"
+    },
+    {
+      "id": "security/secured-by-alarm-system",
+      "area": "security",
+      "name": "secured-by-alarm-system",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/secured-by-alarm-system.png",
+        "96": "/icons8-library/ios-filled/96/security/secured-by-alarm-system.png"
+      },
+      "source": "https://icons8.com/icons/set/secured-by-alarm-system--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/secured-by-alarm-system.svg"
+    },
+    {
+      "id": "security/security-aes",
+      "area": "security",
+      "name": "security-aes",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/security-aes.png",
+        "96": "/icons8-library/ios-filled/96/security/security-aes.png"
+      },
+      "source": "https://icons8.com/icons/set/security-aes--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/security-aes.svg"
+    },
+    {
+      "id": "security/security-checked",
+      "area": "security",
+      "name": "security-checked",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/security-checked.png",
+        "96": "/icons8-library/ios-filled/96/security/security-checked.png"
+      },
+      "source": "https://icons8.com/icons/set/security-checked--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/security-checked.svg"
+    },
+    {
+      "id": "security/security-configuration",
+      "area": "security",
+      "name": "security-configuration",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/security-configuration.png",
+        "96": "/icons8-library/ios-filled/96/security/security-configuration.png"
+      },
+      "source": "https://icons8.com/icons/set/security-configuration--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/security-configuration.svg"
+    },
+    {
+      "id": "security/security-eye",
+      "area": "security",
+      "name": "security-eye",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/security-eye.png",
+        "96": "/icons8-library/ios-filled/96/security/security-eye.png"
+      },
+      "source": "https://icons8.com/icons/set/security-eye--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/security-eye.svg"
+    },
+    {
+      "id": "security/security-shield-green",
+      "area": "security",
+      "name": "security-shield-green",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/security-shield-green.png",
+        "96": "/icons8-library/ios-filled/96/security/security-shield-green.png"
+      },
+      "source": "https://icons8.com/icons/set/security-shield-green--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/security-shield-green.svg"
+    },
+    {
+      "id": "security/security-ssl",
+      "area": "security",
+      "name": "security-ssl",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/security-ssl.png",
+        "96": "/icons8-library/ios-filled/96/security/security-ssl.png"
+      },
+      "source": "https://icons8.com/icons/set/security-ssl--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/security-ssl.svg"
+    },
+    {
+      "id": "security/security-time",
+      "area": "security",
+      "name": "security-time",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/security-time.png",
+        "96": "/icons8-library/ios-filled/96/security/security-time.png"
+      },
+      "source": "https://icons8.com/icons/set/security-time--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/security-time.svg"
+    },
+    {
+      "id": "security/security-user-female",
+      "area": "security",
+      "name": "security-user-female",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/security-user-female.png",
+        "96": "/icons8-library/ios-filled/96/security/security-user-female.png"
+      },
+      "source": "https://icons8.com/icons/set/security-user-female--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/security-user-female.svg"
+    },
+    {
+      "id": "security/security-user-male",
+      "area": "security",
+      "name": "security-user-male",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/security-user-male.png",
+        "96": "/icons8-library/ios-filled/96/security/security-user-male.png"
+      },
+      "source": "https://icons8.com/icons/set/security-user-male--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/security-user-male.svg"
+    },
+    {
+      "id": "security/security-wi-fi",
+      "area": "security",
+      "name": "security-wi-fi",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/security-wi-fi.png",
+        "96": "/icons8-library/ios-filled/96/security/security-wi-fi.png"
+      },
+      "source": "https://icons8.com/icons/set/security-wi-fi--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/security-wi-fi.svg"
+    },
+    {
+      "id": "security/shield-with-a-dollar-sign--v2",
+      "area": "security",
+      "name": "shield-with-a-dollar-sign--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/shield-with-a-dollar-sign--v2.png",
+        "96": "/icons8-library/ios-filled/96/security/shield-with-a-dollar-sign--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/shield-with-a-dollar-sign--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/shield-with-a-dollar-sign--v2.svg"
+    },
+    {
+      "id": "security/shield-with-a-dollar-sign",
+      "area": "security",
+      "name": "shield-with-a-dollar-sign",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/shield-with-a-dollar-sign.png",
+        "96": "/icons8-library/ios-filled/96/security/shield-with-a-dollar-sign.png"
+      },
+      "source": "https://icons8.com/icons/set/shield-with-a-dollar-sign--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/shield-with-a-dollar-sign.svg"
+    },
+    {
+      "id": "security/show-password",
+      "area": "security",
+      "name": "show-password",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/show-password.png",
+        "96": "/icons8-library/ios-filled/96/security/show-password.png"
+      },
+      "source": "https://icons8.com/icons/set/show-password--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/show-password.svg"
+    },
+    {
+      "id": "security/smart-home-shield",
+      "area": "security",
+      "name": "smart-home-shield",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/smart-home-shield.png",
+        "96": "/icons8-library/ios-filled/96/security/smart-home-shield.png"
+      },
+      "source": "https://icons8.com/icons/set/smart-home-shield--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/smart-home-shield.svg"
+    },
+    {
+      "id": "security/sms-token",
+      "area": "security",
+      "name": "sms-token",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/sms-token.png",
+        "96": "/icons8-library/ios-filled/96/security/sms-token.png"
+      },
+      "source": "https://icons8.com/icons/set/sms-token--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/sms-token.svg"
+    },
+    {
+      "id": "security/spyware-free",
+      "area": "security",
+      "name": "spyware-free",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/spyware-free.png",
+        "96": "/icons8-library/ios-filled/96/security/spyware-free.png"
+      },
+      "source": "https://icons8.com/icons/set/spyware-free--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/spyware-free.svg"
+    },
+    {
+      "id": "security/tls--v2",
+      "area": "security",
+      "name": "tls--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/tls--v2.png",
+        "96": "/icons8-library/ios-filled/96/security/tls--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/tls--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/tls--v2.svg"
+    },
+    {
+      "id": "security/tls",
+      "area": "security",
+      "name": "tls",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/tls.png",
+        "96": "/icons8-library/ios-filled/96/security/tls.png"
+      },
+      "source": "https://icons8.com/icons/set/tls--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/tls.svg"
+    },
+    {
+      "id": "security/unlock-2",
+      "area": "security",
+      "name": "unlock-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/unlock-2.png",
+        "96": "/icons8-library/ios-filled/96/security/unlock-2.png"
+      },
+      "source": "https://icons8.com/icons/set/unlock-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/unlock-2.svg"
+    },
+    {
+      "id": "security/user-credentials",
+      "area": "security",
+      "name": "user-credentials",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/user-credentials.png",
+        "96": "/icons8-library/ios-filled/96/security/user-credentials.png"
+      },
+      "source": "https://icons8.com/icons/set/user-credentials--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/user-credentials.svg"
+    },
+    {
+      "id": "security/user-shield",
+      "area": "security",
+      "name": "user-shield",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/user-shield.png",
+        "96": "/icons8-library/ios-filled/96/security/user-shield.png"
+      },
+      "source": "https://icons8.com/icons/set/user-shield--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/user-shield.svg"
+    },
+    {
+      "id": "security/vehicle-security",
+      "area": "security",
+      "name": "vehicle-security",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/vehicle-security.png",
+        "96": "/icons8-library/ios-filled/96/security/vehicle-security.png"
+      },
+      "source": "https://icons8.com/icons/set/vehicle-security--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/vehicle-security.svg"
+    },
+    {
+      "id": "security/video-id-verification",
+      "area": "security",
+      "name": "video-id-verification",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/video-id-verification.png",
+        "96": "/icons8-library/ios-filled/96/security/video-id-verification.png"
+      },
+      "source": "https://icons8.com/icons/set/video-id-verification--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/video-id-verification.svg"
+    },
+    {
+      "id": "security/virus-free",
+      "area": "security",
+      "name": "virus-free",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/virus-free.png",
+        "96": "/icons8-library/ios-filled/96/security/virus-free.png"
+      },
+      "source": "https://icons8.com/icons/set/virus-free--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/virus-free.svg"
+    },
+    {
+      "id": "security/voice-id",
+      "area": "security",
+      "name": "voice-id",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/voice-id.png",
+        "96": "/icons8-library/ios-filled/96/security/voice-id.png"
+      },
+      "source": "https://icons8.com/icons/set/voice-id--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/voice-id.svg"
+    },
+    {
+      "id": "security/wall-mount-camera-error--v2",
+      "area": "security",
+      "name": "wall-mount-camera-error--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/wall-mount-camera-error--v2.png",
+        "96": "/icons8-library/ios-filled/96/security/wall-mount-camera-error--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/wall-mount-camera-error--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/wall-mount-camera-error--v2.svg"
+    },
+    {
+      "id": "security/wall-mount-camera-error",
+      "area": "security",
+      "name": "wall-mount-camera-error",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/wall-mount-camera-error.png",
+        "96": "/icons8-library/ios-filled/96/security/wall-mount-camera-error.png"
+      },
+      "source": "https://icons8.com/icons/set/wall-mount-camera-error--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/wall-mount-camera-error.svg"
+    },
+    {
+      "id": "security/wallmount-camera",
+      "area": "security",
+      "name": "wallmount-camera",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/wallmount-camera.png",
+        "96": "/icons8-library/ios-filled/96/security/wallmount-camera.png"
+      },
+      "source": "https://icons8.com/icons/set/wallmount-camera--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/wallmount-camera.svg"
+    },
+    {
+      "id": "security/warning-shield",
+      "area": "security",
+      "name": "warning-shield",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/warning-shield.png",
+        "96": "/icons8-library/ios-filled/96/security/warning-shield.png"
+      },
+      "source": "https://icons8.com/icons/set/warning-shield--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/warning-shield.svg"
+    },
+    {
+      "id": "security/web-application-firewall",
+      "area": "security",
+      "name": "web-application-firewall",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/web-application-firewall.png",
+        "96": "/icons8-library/ios-filled/96/security/web-application-firewall.png"
+      },
+      "source": "https://icons8.com/icons/set/web-application-firewall--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/web-application-firewall.svg"
+    },
+    {
+      "id": "security/web-shield",
+      "area": "security",
+      "name": "web-shield",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/web-shield.png",
+        "96": "/icons8-library/ios-filled/96/security/web-shield.png"
+      },
+      "source": "https://icons8.com/icons/set/web-shield--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/web-shield.svg"
+    },
+    {
+      "id": "security/wrong-pincode",
+      "area": "security",
+      "name": "wrong-pincode",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/security/wrong-pincode.png",
+        "96": "/icons8-library/ios-filled/96/security/wrong-pincode.png"
+      },
+      "source": "https://icons8.com/icons/set/wrong-pincode--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/security/wrong-pincode.svg"
     }
   ]
 }

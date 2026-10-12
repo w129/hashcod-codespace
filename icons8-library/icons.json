@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 288,
+  "count": 442,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -3460,6 +3460,1854 @@
       },
       "source": "https://icons8.com/icons/set/z--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/alphabet/z.svg"
+    },
+    {
+      "id": "animals/alligator",
+      "area": "animals",
+      "name": "alligator",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/alligator.png",
+        "96": "/icons8-library/ios-filled/96/animals/alligator.png"
+      },
+      "source": "https://icons8.com/icons/set/alligator--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/alligator.svg"
+    },
+    {
+      "id": "animals/ant",
+      "area": "animals",
+      "name": "ant",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/ant.png",
+        "96": "/icons8-library/ios-filled/96/animals/ant.png"
+      },
+      "source": "https://icons8.com/icons/set/ant--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/ant.svg"
+    },
+    {
+      "id": "animals/baboon",
+      "area": "animals",
+      "name": "baboon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/baboon.png",
+        "96": "/icons8-library/ios-filled/96/animals/baboon.png"
+      },
+      "source": "https://icons8.com/icons/set/baboon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/baboon.svg"
+    },
+    {
+      "id": "animals/badger",
+      "area": "animals",
+      "name": "badger",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/badger.png",
+        "96": "/icons8-library/ios-filled/96/animals/badger.png"
+      },
+      "source": "https://icons8.com/icons/set/badger--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/badger.svg"
+    },
+    {
+      "id": "animals/bat-face",
+      "area": "animals",
+      "name": "bat-face",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/bat-face.png",
+        "96": "/icons8-library/ios-filled/96/animals/bat-face.png"
+      },
+      "source": "https://icons8.com/icons/set/bat-face--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/bat-face.svg"
+    },
+    {
+      "id": "animals/bear-footprint",
+      "area": "animals",
+      "name": "bear-footprint",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/bear-footprint.png",
+        "96": "/icons8-library/ios-filled/96/animals/bear-footprint.png"
+      },
+      "source": "https://icons8.com/icons/set/bear-footprint--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/bear-footprint.svg"
+    },
+    {
+      "id": "animals/bear",
+      "area": "animals",
+      "name": "bear",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/bear.png",
+        "96": "/icons8-library/ios-filled/96/animals/bear.png"
+      },
+      "source": "https://icons8.com/icons/set/bear--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/bear.svg"
+    },
+    {
+      "id": "animals/beaver",
+      "area": "animals",
+      "name": "beaver",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/beaver.png",
+        "96": "/icons8-library/ios-filled/96/animals/beaver.png"
+      },
+      "source": "https://icons8.com/icons/set/beaver--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/beaver.svg"
+    },
+    {
+      "id": "animals/bee-swarm",
+      "area": "animals",
+      "name": "bee-swarm",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/bee-swarm.png",
+        "96": "/icons8-library/ios-filled/96/animals/bee-swarm.png"
+      },
+      "source": "https://icons8.com/icons/set/bee-swarm--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/bee-swarm.svg"
+    },
+    {
+      "id": "animals/bee-top-view",
+      "area": "animals",
+      "name": "bee-top-view",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/bee-top-view.png",
+        "96": "/icons8-library/ios-filled/96/animals/bee-top-view.png"
+      },
+      "source": "https://icons8.com/icons/set/bee-top-view--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/bee-top-view.svg"
+    },
+    {
+      "id": "animals/beehive",
+      "area": "animals",
+      "name": "beehive",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/beehive.png",
+        "96": "/icons8-library/ios-filled/96/animals/beehive.png"
+      },
+      "source": "https://icons8.com/icons/set/beehive--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/beehive.svg"
+    },
+    {
+      "id": "animals/bird-feeder",
+      "area": "animals",
+      "name": "bird-feeder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/bird-feeder.png",
+        "96": "/icons8-library/ios-filled/96/animals/bird-feeder.png"
+      },
+      "source": "https://icons8.com/icons/set/bird-feeder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/bird-feeder.svg"
+    },
+    {
+      "id": "animals/bird",
+      "area": "animals",
+      "name": "bird",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/bird.png",
+        "96": "/icons8-library/ios-filled/96/animals/bird.png"
+      },
+      "source": "https://icons8.com/icons/set/bird--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/bird.svg"
+    },
+    {
+      "id": "animals/black-cat",
+      "area": "animals",
+      "name": "black-cat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/black-cat.png",
+        "96": "/icons8-library/ios-filled/96/animals/black-cat.png"
+      },
+      "source": "https://icons8.com/icons/set/black-cat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/black-cat.svg"
+    },
+    {
+      "id": "animals/black-jaguar",
+      "area": "animals",
+      "name": "black-jaguar",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/black-jaguar.png",
+        "96": "/icons8-library/ios-filled/96/animals/black-jaguar.png"
+      },
+      "source": "https://icons8.com/icons/set/black-jaguar--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/black-jaguar.svg"
+    },
+    {
+      "id": "animals/bumblebee",
+      "area": "animals",
+      "name": "bumblebee",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/bumblebee.png",
+        "96": "/icons8-library/ios-filled/96/animals/bumblebee.png"
+      },
+      "source": "https://icons8.com/icons/set/bumblebee--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/bumblebee.svg"
+    },
+    {
+      "id": "animals/butterfly-side-view",
+      "area": "animals",
+      "name": "butterfly-side-view",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/butterfly-side-view.png",
+        "96": "/icons8-library/ios-filled/96/animals/butterfly-side-view.png"
+      },
+      "source": "https://icons8.com/icons/set/butterfly-side-view--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/butterfly-side-view.svg"
+    },
+    {
+      "id": "animals/capybara",
+      "area": "animals",
+      "name": "capybara",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/capybara.png",
+        "96": "/icons8-library/ios-filled/96/animals/capybara.png"
+      },
+      "source": "https://icons8.com/icons/set/capybara--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/capybara.svg"
+    },
+    {
+      "id": "animals/cat-footprint",
+      "area": "animals",
+      "name": "cat-footprint",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/cat-footprint.png",
+        "96": "/icons8-library/ios-filled/96/animals/cat-footprint.png"
+      },
+      "source": "https://icons8.com/icons/set/cat-footprint--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/cat-footprint.svg"
+    },
+    {
+      "id": "animals/cat-head",
+      "area": "animals",
+      "name": "cat-head",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/cat-head.png",
+        "96": "/icons8-library/ios-filled/96/animals/cat-head.png"
+      },
+      "source": "https://icons8.com/icons/set/cat-head--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/cat-head.svg"
+    },
+    {
+      "id": "animals/caterpillar",
+      "area": "animals",
+      "name": "caterpillar",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/caterpillar.png",
+        "96": "/icons8-library/ios-filled/96/animals/caterpillar.png"
+      },
+      "source": "https://icons8.com/icons/set/caterpillar--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/caterpillar.svg"
+    },
+    {
+      "id": "animals/chicken",
+      "area": "animals",
+      "name": "chicken",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/chicken.png",
+        "96": "/icons8-library/ios-filled/96/animals/chicken.png"
+      },
+      "source": "https://icons8.com/icons/set/chicken--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/chicken.svg"
+    },
+    {
+      "id": "animals/chimpanzee",
+      "area": "animals",
+      "name": "chimpanzee",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/chimpanzee.png",
+        "96": "/icons8-library/ios-filled/96/animals/chimpanzee.png"
+      },
+      "source": "https://icons8.com/icons/set/chimpanzee--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/chimpanzee.svg"
+    },
+    {
+      "id": "animals/chinchilla",
+      "area": "animals",
+      "name": "chinchilla",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/chinchilla.png",
+        "96": "/icons8-library/ios-filled/96/animals/chinchilla.png"
+      },
+      "source": "https://icons8.com/icons/set/chinchilla--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/chinchilla.svg"
+    },
+    {
+      "id": "animals/clown-fish",
+      "area": "animals",
+      "name": "clown-fish",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/clown-fish.png",
+        "96": "/icons8-library/ios-filled/96/animals/clown-fish.png"
+      },
+      "source": "https://icons8.com/icons/set/clown-fish--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/clown-fish.svg"
+    },
+    {
+      "id": "animals/cod",
+      "area": "animals",
+      "name": "cod",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/cod.png",
+        "96": "/icons8-library/ios-filled/96/animals/cod.png"
+      },
+      "source": "https://icons8.com/icons/set/cod--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/cod.svg"
+    },
+    {
+      "id": "animals/coral",
+      "area": "animals",
+      "name": "coral",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/coral.png",
+        "96": "/icons8-library/ios-filled/96/animals/coral.png"
+      },
+      "source": "https://icons8.com/icons/set/coral--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/coral.svg"
+    },
+    {
+      "id": "animals/cow",
+      "area": "animals",
+      "name": "cow",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/cow.png",
+        "96": "/icons8-library/ios-filled/96/animals/cow.png"
+      },
+      "source": "https://icons8.com/icons/set/cow--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/cow.svg"
+    },
+    {
+      "id": "animals/crab",
+      "area": "animals",
+      "name": "crab",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/crab.png",
+        "96": "/icons8-library/ios-filled/96/animals/crab.png"
+      },
+      "source": "https://icons8.com/icons/set/crab--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/crab.svg"
+    },
+    {
+      "id": "animals/crane-bird",
+      "area": "animals",
+      "name": "crane-bird",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/crane-bird.png",
+        "96": "/icons8-library/ios-filled/96/animals/crane-bird.png"
+      },
+      "source": "https://icons8.com/icons/set/crane-bird--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/crane-bird.svg"
+    },
+    {
+      "id": "animals/crocodile-icon",
+      "area": "animals",
+      "name": "crocodile-icon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/crocodile-icon.png",
+        "96": "/icons8-library/ios-filled/96/animals/crocodile-icon.png"
+      },
+      "source": "https://icons8.com/icons/set/crocodile-icon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/crocodile-icon.svg"
+    },
+    {
+      "id": "animals/crow",
+      "area": "animals",
+      "name": "crow",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/crow.png",
+        "96": "/icons8-library/ios-filled/96/animals/crow.png"
+      },
+      "source": "https://icons8.com/icons/set/crow--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/crow.svg"
+    },
+    {
+      "id": "animals/dinosaur-egg",
+      "area": "animals",
+      "name": "dinosaur-egg",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/dinosaur-egg.png",
+        "96": "/icons8-library/ios-filled/96/animals/dinosaur-egg.png"
+      },
+      "source": "https://icons8.com/icons/set/dinosaur-egg--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/dinosaur-egg.svg"
+    },
+    {
+      "id": "animals/dog--v2",
+      "area": "animals",
+      "name": "dog--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/dog--v2.png",
+        "96": "/icons8-library/ios-filled/96/animals/dog--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/dog--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/dog--v2.svg"
+    },
+    {
+      "id": "animals/dog-paw-print",
+      "area": "animals",
+      "name": "dog-paw-print",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/dog-paw-print.png",
+        "96": "/icons8-library/ios-filled/96/animals/dog-paw-print.png"
+      },
+      "source": "https://icons8.com/icons/set/dog-paw-print--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/dog-paw-print.svg"
+    },
+    {
+      "id": "animals/dog",
+      "area": "animals",
+      "name": "dog",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/dog.png",
+        "96": "/icons8-library/ios-filled/96/animals/dog.png"
+      },
+      "source": "https://icons8.com/icons/set/dog--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/dog.svg"
+    },
+    {
+      "id": "animals/dolphin",
+      "area": "animals",
+      "name": "dolphin",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/dolphin.png",
+        "96": "/icons8-library/ios-filled/96/animals/dolphin.png"
+      },
+      "source": "https://icons8.com/icons/set/dolphin--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/dolphin.svg"
+    },
+    {
+      "id": "animals/dove",
+      "area": "animals",
+      "name": "dove",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/dove.png",
+        "96": "/icons8-library/ios-filled/96/animals/dove.png"
+      },
+      "source": "https://icons8.com/icons/set/dove--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/dove.svg"
+    },
+    {
+      "id": "animals/dragonfly",
+      "area": "animals",
+      "name": "dragonfly",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/dragonfly.png",
+        "96": "/icons8-library/ios-filled/96/animals/dragonfly.png"
+      },
+      "source": "https://icons8.com/icons/set/dragonfly--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/dragonfly.svg"
+    },
+    {
+      "id": "animals/duck",
+      "area": "animals",
+      "name": "duck",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/duck.png",
+        "96": "/icons8-library/ios-filled/96/animals/duck.png"
+      },
+      "source": "https://icons8.com/icons/set/duck--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/duck.svg"
+    },
+    {
+      "id": "animals/earth-worm",
+      "area": "animals",
+      "name": "earth-worm",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/earth-worm.png",
+        "96": "/icons8-library/ios-filled/96/animals/earth-worm.png"
+      },
+      "source": "https://icons8.com/icons/set/earth-worm--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/earth-worm.svg"
+    },
+    {
+      "id": "animals/elephant",
+      "area": "animals",
+      "name": "elephant",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/elephant.png",
+        "96": "/icons8-library/ios-filled/96/animals/elephant.png"
+      },
+      "source": "https://icons8.com/icons/set/elephant--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/elephant.svg"
+    },
+    {
+      "id": "animals/falcon",
+      "area": "animals",
+      "name": "falcon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/falcon.png",
+        "96": "/icons8-library/ios-filled/96/animals/falcon.png"
+      },
+      "source": "https://icons8.com/icons/set/falcon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/falcon.svg"
+    },
+    {
+      "id": "animals/flamingo",
+      "area": "animals",
+      "name": "flamingo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/flamingo.png",
+        "96": "/icons8-library/ios-filled/96/animals/flamingo.png"
+      },
+      "source": "https://icons8.com/icons/set/flamingo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/flamingo.svg"
+    },
+    {
+      "id": "animals/flea",
+      "area": "animals",
+      "name": "flea",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/flea.png",
+        "96": "/icons8-library/ios-filled/96/animals/flea.png"
+      },
+      "source": "https://icons8.com/icons/set/flea--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/flea.svg"
+    },
+    {
+      "id": "animals/flying-duck",
+      "area": "animals",
+      "name": "flying-duck",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/flying-duck.png",
+        "96": "/icons8-library/ios-filled/96/animals/flying-duck.png"
+      },
+      "source": "https://icons8.com/icons/set/flying-duck--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/flying-duck.svg"
+    },
+    {
+      "id": "animals/flying-stork",
+      "area": "animals",
+      "name": "flying-stork",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/flying-stork.png",
+        "96": "/icons8-library/ios-filled/96/animals/flying-stork.png"
+      },
+      "source": "https://icons8.com/icons/set/flying-stork--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/flying-stork.svg"
+    },
+    {
+      "id": "animals/fox",
+      "area": "animals",
+      "name": "fox",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/fox.png",
+        "96": "/icons8-library/ios-filled/96/animals/fox.png"
+      },
+      "source": "https://icons8.com/icons/set/fox--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/fox.svg"
+    },
+    {
+      "id": "animals/frog",
+      "area": "animals",
+      "name": "frog",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/frog.png",
+        "96": "/icons8-library/ios-filled/96/animals/frog.png"
+      },
+      "source": "https://icons8.com/icons/set/frog--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/frog.svg"
+    },
+    {
+      "id": "animals/full-body-crow",
+      "area": "animals",
+      "name": "full-body-crow",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/full-body-crow.png",
+        "96": "/icons8-library/ios-filled/96/animals/full-body-crow.png"
+      },
+      "source": "https://icons8.com/icons/set/full-body-crow--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/full-body-crow.svg"
+    },
+    {
+      "id": "animals/funny-zebra",
+      "area": "animals",
+      "name": "funny-zebra",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/funny-zebra.png",
+        "96": "/icons8-library/ios-filled/96/animals/funny-zebra.png"
+      },
+      "source": "https://icons8.com/icons/set/funny-zebra--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/funny-zebra.svg"
+    },
+    {
+      "id": "animals/giraffe-full-body",
+      "area": "animals",
+      "name": "giraffe-full-body",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/giraffe-full-body.png",
+        "96": "/icons8-library/ios-filled/96/animals/giraffe-full-body.png"
+      },
+      "source": "https://icons8.com/icons/set/giraffe-full-body--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/giraffe-full-body.svg"
+    },
+    {
+      "id": "animals/giraffe",
+      "area": "animals",
+      "name": "giraffe",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/giraffe.png",
+        "96": "/icons8-library/ios-filled/96/animals/giraffe.png"
+      },
+      "source": "https://icons8.com/icons/set/giraffe--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/giraffe.svg"
+    },
+    {
+      "id": "animals/gorilla",
+      "area": "animals",
+      "name": "gorilla",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/gorilla.png",
+        "96": "/icons8-library/ios-filled/96/animals/gorilla.png"
+      },
+      "source": "https://icons8.com/icons/set/gorilla--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/gorilla.svg"
+    },
+    {
+      "id": "animals/grasshopper",
+      "area": "animals",
+      "name": "grasshopper",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/grasshopper.png",
+        "96": "/icons8-library/ios-filled/96/animals/grasshopper.png"
+      },
+      "source": "https://icons8.com/icons/set/grasshopper--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/grasshopper.svg"
+    },
+    {
+      "id": "animals/ground-squirrel",
+      "area": "animals",
+      "name": "ground-squirrel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/ground-squirrel.png",
+        "96": "/icons8-library/ios-filled/96/animals/ground-squirrel.png"
+      },
+      "source": "https://icons8.com/icons/set/ground-squirrel--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/ground-squirrel.svg"
+    },
+    {
+      "id": "animals/group-of-animals",
+      "area": "animals",
+      "name": "group-of-animals",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/group-of-animals.png",
+        "96": "/icons8-library/ios-filled/96/animals/group-of-animals.png"
+      },
+      "source": "https://icons8.com/icons/set/group-of-animals--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/group-of-animals.svg"
+    },
+    {
+      "id": "animals/hamster",
+      "area": "animals",
+      "name": "hamster",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/hamster.png",
+        "96": "/icons8-library/ios-filled/96/animals/hamster.png"
+      },
+      "source": "https://icons8.com/icons/set/hamster--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/hamster.svg"
+    },
+    {
+      "id": "animals/harambe-the-gorilla",
+      "area": "animals",
+      "name": "harambe-the-gorilla",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/harambe-the-gorilla.png",
+        "96": "/icons8-library/ios-filled/96/animals/harambe-the-gorilla.png"
+      },
+      "source": "https://icons8.com/icons/set/harambe-the-gorilla--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/harambe-the-gorilla.svg"
+    },
+    {
+      "id": "animals/hedgehog",
+      "area": "animals",
+      "name": "hedgehog",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/hedgehog.png",
+        "96": "/icons8-library/ios-filled/96/animals/hedgehog.png"
+      },
+      "source": "https://icons8.com/icons/set/hedgehog--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/hedgehog.svg"
+    },
+    {
+      "id": "animals/henhouse--v2",
+      "area": "animals",
+      "name": "henhouse--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/henhouse--v2.png",
+        "96": "/icons8-library/ios-filled/96/animals/henhouse--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/henhouse--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/henhouse--v2.svg"
+    },
+    {
+      "id": "animals/henhouse",
+      "area": "animals",
+      "name": "henhouse",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/henhouse.png",
+        "96": "/icons8-library/ios-filled/96/animals/henhouse.png"
+      },
+      "source": "https://icons8.com/icons/set/henhouse--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/henhouse.svg"
+    },
+    {
+      "id": "animals/hippopotamus",
+      "area": "animals",
+      "name": "hippopotamus",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/hippopotamus.png",
+        "96": "/icons8-library/ios-filled/96/animals/hippopotamus.png"
+      },
+      "source": "https://icons8.com/icons/set/hippopotamus--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/hippopotamus.svg"
+    },
+    {
+      "id": "animals/hornet-hive",
+      "area": "animals",
+      "name": "hornet-hive",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/hornet-hive.png",
+        "96": "/icons8-library/ios-filled/96/animals/hornet-hive.png"
+      },
+      "source": "https://icons8.com/icons/set/hornet-hive--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/hornet-hive.svg"
+    },
+    {
+      "id": "animals/horse-stable",
+      "area": "animals",
+      "name": "horse-stable",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/horse-stable.png",
+        "96": "/icons8-library/ios-filled/96/animals/horse-stable.png"
+      },
+      "source": "https://icons8.com/icons/set/horse-stable--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/horse-stable.svg"
+    },
+    {
+      "id": "animals/hummingbird",
+      "area": "animals",
+      "name": "hummingbird",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/hummingbird.png",
+        "96": "/icons8-library/ios-filled/96/animals/hummingbird.png"
+      },
+      "source": "https://icons8.com/icons/set/hummingbird--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/hummingbird.svg"
+    },
+    {
+      "id": "animals/incubator2",
+      "area": "animals",
+      "name": "incubator2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/incubator2.png",
+        "96": "/icons8-library/ios-filled/96/animals/incubator2.png"
+      },
+      "source": "https://icons8.com/icons/set/incubator2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/incubator2.svg"
+    },
+    {
+      "id": "animals/insect",
+      "area": "animals",
+      "name": "insect",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/insect.png",
+        "96": "/icons8-library/ios-filled/96/animals/insect.png"
+      },
+      "source": "https://icons8.com/icons/set/insect--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/insect.svg"
+    },
+    {
+      "id": "animals/kangaroo",
+      "area": "animals",
+      "name": "kangaroo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/kangaroo.png",
+        "96": "/icons8-library/ios-filled/96/animals/kangaroo.png"
+      },
+      "source": "https://icons8.com/icons/set/kangaroo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/kangaroo.svg"
+    },
+    {
+      "id": "animals/kiwi-bird",
+      "area": "animals",
+      "name": "kiwi-bird",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/kiwi-bird.png",
+        "96": "/icons8-library/ios-filled/96/animals/kiwi-bird.png"
+      },
+      "source": "https://icons8.com/icons/set/kiwi-bird--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/kiwi-bird.svg"
+    },
+    {
+      "id": "animals/koala",
+      "area": "animals",
+      "name": "koala",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/koala.png",
+        "96": "/icons8-library/ios-filled/96/animals/koala.png"
+      },
+      "source": "https://icons8.com/icons/set/koala--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/koala.svg"
+    },
+    {
+      "id": "animals/lemur",
+      "area": "animals",
+      "name": "lemur",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/lemur.png",
+        "96": "/icons8-library/ios-filled/96/animals/lemur.png"
+      },
+      "source": "https://icons8.com/icons/set/lemur--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/lemur.svg"
+    },
+    {
+      "id": "animals/lion",
+      "area": "animals",
+      "name": "lion",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/lion.png",
+        "96": "/icons8-library/ios-filled/96/animals/lion.png"
+      },
+      "source": "https://icons8.com/icons/set/lion--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/lion.svg"
+    },
+    {
+      "id": "animals/livestock",
+      "area": "animals",
+      "name": "livestock",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/livestock.png",
+        "96": "/icons8-library/ios-filled/96/animals/livestock.png"
+      },
+      "source": "https://icons8.com/icons/set/livestock--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/livestock.svg"
+    },
+    {
+      "id": "animals/lizard",
+      "area": "animals",
+      "name": "lizard",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/lizard.png",
+        "96": "/icons8-library/ios-filled/96/animals/lizard.png"
+      },
+      "source": "https://icons8.com/icons/set/lizard--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/lizard.svg"
+    },
+    {
+      "id": "animals/llama",
+      "area": "animals",
+      "name": "llama",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/llama.png",
+        "96": "/icons8-library/ios-filled/96/animals/llama.png"
+      },
+      "source": "https://icons8.com/icons/set/llama--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/llama.svg"
+    },
+    {
+      "id": "animals/lobster",
+      "area": "animals",
+      "name": "lobster",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/lobster.png",
+        "96": "/icons8-library/ios-filled/96/animals/lobster.png"
+      },
+      "source": "https://icons8.com/icons/set/lobster--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/lobster.svg"
+    },
+    {
+      "id": "animals/locust",
+      "area": "animals",
+      "name": "locust",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/locust.png",
+        "96": "/icons8-library/ios-filled/96/animals/locust.png"
+      },
+      "source": "https://icons8.com/icons/set/locust--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/locust.svg"
+    },
+    {
+      "id": "animals/manatee",
+      "area": "animals",
+      "name": "manatee",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/manatee.png",
+        "96": "/icons8-library/ios-filled/96/animals/manatee.png"
+      },
+      "source": "https://icons8.com/icons/set/manatee--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/manatee.svg"
+    },
+    {
+      "id": "animals/narwhal",
+      "area": "animals",
+      "name": "narwhal",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/narwhal.png",
+        "96": "/icons8-library/ios-filled/96/animals/narwhal.png"
+      },
+      "source": "https://icons8.com/icons/set/narwhal--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/narwhal.svg"
+    },
+    {
+      "id": "animals/nautilus",
+      "area": "animals",
+      "name": "nautilus",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/nautilus.png",
+        "96": "/icons8-library/ios-filled/96/animals/nautilus.png"
+      },
+      "source": "https://icons8.com/icons/set/nautilus--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/nautilus.svg"
+    },
+    {
+      "id": "animals/octopus",
+      "area": "animals",
+      "name": "octopus",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/octopus.png",
+        "96": "/icons8-library/ios-filled/96/animals/octopus.png"
+      },
+      "source": "https://icons8.com/icons/set/octopus--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/octopus.svg"
+    },
+    {
+      "id": "animals/osprey",
+      "area": "animals",
+      "name": "osprey",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/osprey.png",
+        "96": "/icons8-library/ios-filled/96/animals/osprey.png"
+      },
+      "source": "https://icons8.com/icons/set/osprey--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/osprey.svg"
+    },
+    {
+      "id": "animals/owl",
+      "area": "animals",
+      "name": "owl",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/owl.png",
+        "96": "/icons8-library/ios-filled/96/animals/owl.png"
+      },
+      "source": "https://icons8.com/icons/set/owl--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/owl.svg"
+    },
+    {
+      "id": "animals/panda",
+      "area": "animals",
+      "name": "panda",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/panda.png",
+        "96": "/icons8-library/ios-filled/96/animals/panda.png"
+      },
+      "source": "https://icons8.com/icons/set/panda--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/panda.svg"
+    },
+    {
+      "id": "animals/papillon-dog",
+      "area": "animals",
+      "name": "papillon-dog",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/papillon-dog.png",
+        "96": "/icons8-library/ios-filled/96/animals/papillon-dog.png"
+      },
+      "source": "https://icons8.com/icons/set/papillon-dog--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/papillon-dog.svg"
+    },
+    {
+      "id": "animals/parrot-speaking",
+      "area": "animals",
+      "name": "parrot-speaking",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/parrot-speaking.png",
+        "96": "/icons8-library/ios-filled/96/animals/parrot-speaking.png"
+      },
+      "source": "https://icons8.com/icons/set/parrot-speaking--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/parrot-speaking.svg"
+    },
+    {
+      "id": "animals/parrot",
+      "area": "animals",
+      "name": "parrot",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/parrot.png",
+        "96": "/icons8-library/ios-filled/96/animals/parrot.png"
+      },
+      "source": "https://icons8.com/icons/set/parrot--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/parrot.svg"
+    },
+    {
+      "id": "animals/peacock-head",
+      "area": "animals",
+      "name": "peacock-head",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/peacock-head.png",
+        "96": "/icons8-library/ios-filled/96/animals/peacock-head.png"
+      },
+      "source": "https://icons8.com/icons/set/peacock-head--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/peacock-head.svg"
+    },
+    {
+      "id": "animals/peacock",
+      "area": "animals",
+      "name": "peacock",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/peacock.png",
+        "96": "/icons8-library/ios-filled/96/animals/peacock.png"
+      },
+      "source": "https://icons8.com/icons/set/peacock--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/peacock.svg"
+    },
+    {
+      "id": "animals/pelican",
+      "area": "animals",
+      "name": "pelican",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/pelican.png",
+        "96": "/icons8-library/ios-filled/96/animals/pelican.png"
+      },
+      "source": "https://icons8.com/icons/set/pelican--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/pelican.svg"
+    },
+    {
+      "id": "animals/pet-commands-follow",
+      "area": "animals",
+      "name": "pet-commands-follow",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/pet-commands-follow.png",
+        "96": "/icons8-library/ios-filled/96/animals/pet-commands-follow.png"
+      },
+      "source": "https://icons8.com/icons/set/pet-commands-follow--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/pet-commands-follow.svg"
+    },
+    {
+      "id": "animals/pet-commands-stay",
+      "area": "animals",
+      "name": "pet-commands-stay",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/pet-commands-stay.png",
+        "96": "/icons8-library/ios-filled/96/animals/pet-commands-stay.png"
+      },
+      "source": "https://icons8.com/icons/set/pet-commands-stay--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/pet-commands-stay.svg"
+    },
+    {
+      "id": "animals/pet-commands-train",
+      "area": "animals",
+      "name": "pet-commands-train",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/pet-commands-train.png",
+        "96": "/icons8-library/ios-filled/96/animals/pet-commands-train.png"
+      },
+      "source": "https://icons8.com/icons/set/pet-commands-train--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/pet-commands-train.svg"
+    },
+    {
+      "id": "animals/pet",
+      "area": "animals",
+      "name": "pet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/pet.png",
+        "96": "/icons8-library/ios-filled/96/animals/pet.png"
+      },
+      "source": "https://icons8.com/icons/set/pet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/pet.svg"
+    },
+    {
+      "id": "animals/pets",
+      "area": "animals",
+      "name": "pets",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/pets.png",
+        "96": "/icons8-library/ios-filled/96/animals/pets.png"
+      },
+      "source": "https://icons8.com/icons/set/pets--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/pets.svg"
+    },
+    {
+      "id": "animals/phasmatodea",
+      "area": "animals",
+      "name": "phasmatodea",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/phasmatodea.png",
+        "96": "/icons8-library/ios-filled/96/animals/phasmatodea.png"
+      },
+      "source": "https://icons8.com/icons/set/phasmatodea--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/phasmatodea.svg"
+    },
+    {
+      "id": "animals/pig",
+      "area": "animals",
+      "name": "pig",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/pig.png",
+        "96": "/icons8-library/ios-filled/96/animals/pig.png"
+      },
+      "source": "https://icons8.com/icons/set/pig--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/pig.svg"
+    },
+    {
+      "id": "animals/pinguin",
+      "area": "animals",
+      "name": "pinguin",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/pinguin.png",
+        "96": "/icons8-library/ios-filled/96/animals/pinguin.png"
+      },
+      "source": "https://icons8.com/icons/set/pinguin--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/pinguin.svg"
+    },
+    {
+      "id": "animals/pixel-cat",
+      "area": "animals",
+      "name": "pixel-cat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/pixel-cat.png",
+        "96": "/icons8-library/ios-filled/96/animals/pixel-cat.png"
+      },
+      "source": "https://icons8.com/icons/set/pixel-cat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/pixel-cat.svg"
+    },
+    {
+      "id": "animals/platypus",
+      "area": "animals",
+      "name": "platypus",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/platypus.png",
+        "96": "/icons8-library/ios-filled/96/animals/platypus.png"
+      },
+      "source": "https://icons8.com/icons/set/platypus--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/platypus.svg"
+    },
+    {
+      "id": "animals/pterodactyl-skeleton",
+      "area": "animals",
+      "name": "pterodactyl-skeleton",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/pterodactyl-skeleton.png",
+        "96": "/icons8-library/ios-filled/96/animals/pterodactyl-skeleton.png"
+      },
+      "source": "https://icons8.com/icons/set/pterodactyl-skeleton--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/pterodactyl-skeleton.svg"
+    },
+    {
+      "id": "animals/puffin-bird",
+      "area": "animals",
+      "name": "puffin-bird",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/puffin-bird.png",
+        "96": "/icons8-library/ios-filled/96/animals/puffin-bird.png"
+      },
+      "source": "https://icons8.com/icons/set/puffin-bird--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/puffin-bird.svg"
+    },
+    {
+      "id": "animals/quail",
+      "area": "animals",
+      "name": "quail",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/quail.png",
+        "96": "/icons8-library/ios-filled/96/animals/quail.png"
+      },
+      "source": "https://icons8.com/icons/set/quail--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/quail.svg"
+    },
+    {
+      "id": "animals/qween-bee",
+      "area": "animals",
+      "name": "qween-bee",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/qween-bee.png",
+        "96": "/icons8-library/ios-filled/96/animals/qween-bee.png"
+      },
+      "source": "https://icons8.com/icons/set/qween-bee--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/qween-bee.svg"
+    },
+    {
+      "id": "animals/rabbit",
+      "area": "animals",
+      "name": "rabbit",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/rabbit.png",
+        "96": "/icons8-library/ios-filled/96/animals/rabbit.png"
+      },
+      "source": "https://icons8.com/icons/set/rabbit--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/rabbit.svg"
+    },
+    {
+      "id": "animals/ram-1",
+      "area": "animals",
+      "name": "ram-1",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/ram-1.png",
+        "96": "/icons8-library/ios-filled/96/animals/ram-1.png"
+      },
+      "source": "https://icons8.com/icons/set/ram-1--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/ram-1.svg"
+    },
+    {
+      "id": "animals/rat-silhuette",
+      "area": "animals",
+      "name": "rat-silhuette",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/rat-silhuette.png",
+        "96": "/icons8-library/ios-filled/96/animals/rat-silhuette.png"
+      },
+      "source": "https://icons8.com/icons/set/rat-silhuette--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/rat-silhuette.svg"
+    },
+    {
+      "id": "animals/rattlesnake",
+      "area": "animals",
+      "name": "rattlesnake",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/rattlesnake.png",
+        "96": "/icons8-library/ios-filled/96/animals/rattlesnake.png"
+      },
+      "source": "https://icons8.com/icons/set/rattlesnake--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/rattlesnake.svg"
+    },
+    {
+      "id": "animals/rectangular-aquarium",
+      "area": "animals",
+      "name": "rectangular-aquarium",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/rectangular-aquarium.png",
+        "96": "/icons8-library/ios-filled/96/animals/rectangular-aquarium.png"
+      },
+      "source": "https://icons8.com/icons/set/rectangular-aquarium--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/rectangular-aquarium.svg"
+    },
+    {
+      "id": "animals/red-panda",
+      "area": "animals",
+      "name": "red-panda",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/red-panda.png",
+        "96": "/icons8-library/ios-filled/96/animals/red-panda.png"
+      },
+      "source": "https://icons8.com/icons/set/red-panda--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/red-panda.svg"
+    },
+    {
+      "id": "animals/rhinoceros-front-view",
+      "area": "animals",
+      "name": "rhinoceros-front-view",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/rhinoceros-front-view.png",
+        "96": "/icons8-library/ios-filled/96/animals/rhinoceros-front-view.png"
+      },
+      "source": "https://icons8.com/icons/set/rhinoceros-front-view--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/rhinoceros-front-view.svg"
+    },
+    {
+      "id": "animals/rhinoceros",
+      "area": "animals",
+      "name": "rhinoceros",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/rhinoceros.png",
+        "96": "/icons8-library/ios-filled/96/animals/rhinoceros.png"
+      },
+      "source": "https://icons8.com/icons/set/rhinoceros--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/rhinoceros.svg"
+    },
+    {
+      "id": "animals/running-rabbit",
+      "area": "animals",
+      "name": "running-rabbit",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/running-rabbit.png",
+        "96": "/icons8-library/ios-filled/96/animals/running-rabbit.png"
+      },
+      "source": "https://icons8.com/icons/set/running-rabbit--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/running-rabbit.svg"
+    },
+    {
+      "id": "animals/saddle",
+      "area": "animals",
+      "name": "saddle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/saddle.png",
+        "96": "/icons8-library/ios-filled/96/animals/saddle.png"
+      },
+      "source": "https://icons8.com/icons/set/saddle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/saddle.svg"
+    },
+    {
+      "id": "animals/seagull",
+      "area": "animals",
+      "name": "seagull",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/seagull.png",
+        "96": "/icons8-library/ios-filled/96/animals/seagull.png"
+      },
+      "source": "https://icons8.com/icons/set/seagull--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/seagull.svg"
+    },
+    {
+      "id": "animals/seahorse",
+      "area": "animals",
+      "name": "seahorse",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/seahorse.png",
+        "96": "/icons8-library/ios-filled/96/animals/seahorse.png"
+      },
+      "source": "https://icons8.com/icons/set/seahorse--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/seahorse.svg"
+    },
+    {
+      "id": "animals/seal",
+      "area": "animals",
+      "name": "seal",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/seal.png",
+        "96": "/icons8-library/ios-filled/96/animals/seal.png"
+      },
+      "source": "https://icons8.com/icons/set/seal--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/seal.svg"
+    },
+    {
+      "id": "animals/shark-body",
+      "area": "animals",
+      "name": "shark-body",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/shark-body.png",
+        "96": "/icons8-library/ios-filled/96/animals/shark-body.png"
+      },
+      "source": "https://icons8.com/icons/set/shark-body--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/shark-body.svg"
+    },
+    {
+      "id": "animals/shark",
+      "area": "animals",
+      "name": "shark",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/shark.png",
+        "96": "/icons8-library/ios-filled/96/animals/shark.png"
+      },
+      "source": "https://icons8.com/icons/set/shark--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/shark.svg"
+    },
+    {
+      "id": "animals/sheep-on-bike",
+      "area": "animals",
+      "name": "sheep-on-bike",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/sheep-on-bike.png",
+        "96": "/icons8-library/ios-filled/96/animals/sheep-on-bike.png"
+      },
+      "source": "https://icons8.com/icons/set/sheep-on-bike--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/sheep-on-bike.svg"
+    },
+    {
+      "id": "animals/sheep",
+      "area": "animals",
+      "name": "sheep",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/sheep.png",
+        "96": "/icons8-library/ios-filled/96/animals/sheep.png"
+      },
+      "source": "https://icons8.com/icons/set/sheep--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/sheep.svg"
+    },
+    {
+      "id": "animals/sloth",
+      "area": "animals",
+      "name": "sloth",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/sloth.png",
+        "96": "/icons8-library/ios-filled/96/animals/sloth.png"
+      },
+      "source": "https://icons8.com/icons/set/sloth--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/sloth.svg"
+    },
+    {
+      "id": "animals/slug-eating",
+      "area": "animals",
+      "name": "slug-eating",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/slug-eating.png",
+        "96": "/icons8-library/ios-filled/96/animals/slug-eating.png"
+      },
+      "source": "https://icons8.com/icons/set/slug-eating--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/slug-eating.svg"
+    },
+    {
+      "id": "animals/slug",
+      "area": "animals",
+      "name": "slug",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/slug.png",
+        "96": "/icons8-library/ios-filled/96/animals/slug.png"
+      },
+      "source": "https://icons8.com/icons/set/slug--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/slug.svg"
+    },
+    {
+      "id": "animals/sparrowhawk",
+      "area": "animals",
+      "name": "sparrowhawk",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/sparrowhawk.png",
+        "96": "/icons8-library/ios-filled/96/animals/sparrowhawk.png"
+      },
+      "source": "https://icons8.com/icons/set/sparrowhawk--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/sparrowhawk.svg"
+    },
+    {
+      "id": "animals/squirrel",
+      "area": "animals",
+      "name": "squirrel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/squirrel.png",
+        "96": "/icons8-library/ios-filled/96/animals/squirrel.png"
+      },
+      "source": "https://icons8.com/icons/set/squirrel--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/squirrel.svg"
+    },
+    {
+      "id": "animals/starfish",
+      "area": "animals",
+      "name": "starfish",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/starfish.png",
+        "96": "/icons8-library/ios-filled/96/animals/starfish.png"
+      },
+      "source": "https://icons8.com/icons/set/starfish--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/starfish.svg"
+    },
+    {
+      "id": "animals/stingray",
+      "area": "animals",
+      "name": "stingray",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/stingray.png",
+        "96": "/icons8-library/ios-filled/96/animals/stingray.png"
+      },
+      "source": "https://icons8.com/icons/set/stingray--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/stingray.svg"
+    },
+    {
+      "id": "animals/stoned-bat",
+      "area": "animals",
+      "name": "stoned-bat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/stoned-bat.png",
+        "96": "/icons8-library/ios-filled/96/animals/stoned-bat.png"
+      },
+      "source": "https://icons8.com/icons/set/stoned-bat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/stoned-bat.svg"
+    },
+    {
+      "id": "animals/stork",
+      "area": "animals",
+      "name": "stork",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/stork.png",
+        "96": "/icons8-library/ios-filled/96/animals/stork.png"
+      },
+      "source": "https://icons8.com/icons/set/stork--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/stork.svg"
+    },
+    {
+      "id": "animals/swan",
+      "area": "animals",
+      "name": "swan",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/swan.png",
+        "96": "/icons8-library/ios-filled/96/animals/swan.png"
+      },
+      "source": "https://icons8.com/icons/set/swan--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/swan.svg"
+    },
+    {
+      "id": "animals/tail-of-whale",
+      "area": "animals",
+      "name": "tail-of-whale",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/tail-of-whale.png",
+        "96": "/icons8-library/ios-filled/96/animals/tail-of-whale.png"
+      },
+      "source": "https://icons8.com/icons/set/tail-of-whale--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/tail-of-whale.svg"
+    },
+    {
+      "id": "animals/tapir",
+      "area": "animals",
+      "name": "tapir",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/tapir.png",
+        "96": "/icons8-library/ios-filled/96/animals/tapir.png"
+      },
+      "source": "https://icons8.com/icons/set/tapir--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/tapir.svg"
+    },
+    {
+      "id": "animals/tentacles",
+      "area": "animals",
+      "name": "tentacles",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/tentacles.png",
+        "96": "/icons8-library/ios-filled/96/animals/tentacles.png"
+      },
+      "source": "https://icons8.com/icons/set/tentacles--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/tentacles.svg"
+    },
+    {
+      "id": "animals/tiger-butterfly",
+      "area": "animals",
+      "name": "tiger-butterfly",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/tiger-butterfly.png",
+        "96": "/icons8-library/ios-filled/96/animals/tiger-butterfly.png"
+      },
+      "source": "https://icons8.com/icons/set/tiger-butterfly--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/tiger-butterfly.svg"
+    },
+    {
+      "id": "animals/top-view-bird",
+      "area": "animals",
+      "name": "top-view-bird",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/top-view-bird.png",
+        "96": "/icons8-library/ios-filled/96/animals/top-view-bird.png"
+      },
+      "source": "https://icons8.com/icons/set/top-view-bird--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/top-view-bird.svg"
+    },
+    {
+      "id": "animals/top-view-fish",
+      "area": "animals",
+      "name": "top-view-fish",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/top-view-fish.png",
+        "96": "/icons8-library/ios-filled/96/animals/top-view-fish.png"
+      },
+      "source": "https://icons8.com/icons/set/top-view-fish--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/top-view-fish.svg"
+    },
+    {
+      "id": "animals/trilobite",
+      "area": "animals",
+      "name": "trilobite",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/trilobite.png",
+        "96": "/icons8-library/ios-filled/96/animals/trilobite.png"
+      },
+      "source": "https://icons8.com/icons/set/trilobite--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/trilobite.svg"
+    },
+    {
+      "id": "animals/turkey-",
+      "area": "animals",
+      "name": "turkey-",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/turkey-.png",
+        "96": "/icons8-library/ios-filled/96/animals/turkey-.png"
+      },
+      "source": "https://icons8.com/icons/set/turkey---style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/turkey-.svg"
+    },
+    {
+      "id": "animals/turtle",
+      "area": "animals",
+      "name": "turtle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/turtle.png",
+        "96": "/icons8-library/ios-filled/96/animals/turtle.png"
+      },
+      "source": "https://icons8.com/icons/set/turtle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/turtle.svg"
+    },
+    {
+      "id": "animals/unicorn",
+      "area": "animals",
+      "name": "unicorn",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/unicorn.png",
+        "96": "/icons8-library/ios-filled/96/animals/unicorn.png"
+      },
+      "source": "https://icons8.com/icons/set/unicorn--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/unicorn.svg"
+    },
+    {
+      "id": "animals/veterinarian-female",
+      "area": "animals",
+      "name": "veterinarian-female",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/veterinarian-female.png",
+        "96": "/icons8-library/ios-filled/96/animals/veterinarian-female.png"
+      },
+      "source": "https://icons8.com/icons/set/veterinarian-female--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/veterinarian-female.svg"
+    },
+    {
+      "id": "animals/veterinarian",
+      "area": "animals",
+      "name": "veterinarian",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/veterinarian.png",
+        "96": "/icons8-library/ios-filled/96/animals/veterinarian.png"
+      },
+      "source": "https://icons8.com/icons/set/veterinarian--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/veterinarian.svg"
+    },
+    {
+      "id": "animals/veterinary-medicine",
+      "area": "animals",
+      "name": "veterinary-medicine",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/veterinary-medicine.png",
+        "96": "/icons8-library/ios-filled/96/animals/veterinary-medicine.png"
+      },
+      "source": "https://icons8.com/icons/set/veterinary-medicine--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/veterinary-medicine.svg"
+    },
+    {
+      "id": "animals/vivarium",
+      "area": "animals",
+      "name": "vivarium",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/vivarium.png",
+        "96": "/icons8-library/ios-filled/96/animals/vivarium.png"
+      },
+      "source": "https://icons8.com/icons/set/vivarium--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/vivarium.svg"
+    },
+    {
+      "id": "animals/walrus--v2",
+      "area": "animals",
+      "name": "walrus--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/walrus--v2.png",
+        "96": "/icons8-library/ios-filled/96/animals/walrus--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/walrus--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/walrus--v2.svg"
+    },
+    {
+      "id": "animals/wasp",
+      "area": "animals",
+      "name": "wasp",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/wasp.png",
+        "96": "/icons8-library/ios-filled/96/animals/wasp.png"
+      },
+      "source": "https://icons8.com/icons/set/wasp--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/wasp.svg"
+    },
+    {
+      "id": "animals/whale",
+      "area": "animals",
+      "name": "whale",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/whale.png",
+        "96": "/icons8-library/ios-filled/96/animals/whale.png"
+      },
+      "source": "https://icons8.com/icons/set/whale--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/whale.svg"
+    },
+    {
+      "id": "animals/wildlife-animals",
+      "area": "animals",
+      "name": "wildlife-animals",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/wildlife-animals.png",
+        "96": "/icons8-library/ios-filled/96/animals/wildlife-animals.png"
+      },
+      "source": "https://icons8.com/icons/set/wildlife-animals--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/wildlife-animals.svg"
+    },
+    {
+      "id": "animals/wildlife",
+      "area": "animals",
+      "name": "wildlife",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/wildlife.png",
+        "96": "/icons8-library/ios-filled/96/animals/wildlife.png"
+      },
+      "source": "https://icons8.com/icons/set/wildlife--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/wildlife.svg"
+    },
+    {
+      "id": "animals/wings",
+      "area": "animals",
+      "name": "wings",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/wings.png",
+        "96": "/icons8-library/ios-filled/96/animals/wings.png"
+      },
+      "source": "https://icons8.com/icons/set/wings--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/wings.svg"
+    },
+    {
+      "id": "animals/wolf",
+      "area": "animals",
+      "name": "wolf",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/wolf.png",
+        "96": "/icons8-library/ios-filled/96/animals/wolf.png"
+      },
+      "source": "https://icons8.com/icons/set/wolf--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/wolf.svg"
+    },
+    {
+      "id": "animals/woodpecker",
+      "area": "animals",
+      "name": "woodpecker",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/animals/woodpecker.png",
+        "96": "/icons8-library/ios-filled/96/animals/woodpecker.png"
+      },
+      "source": "https://icons8.com/icons/set/woodpecker--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/animals/woodpecker.svg"
     }
   ]
 }

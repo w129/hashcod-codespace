@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 3251,
+  "count": 3478,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -39016,6 +39016,2730 @@
       },
       "source": "https://icons8.com/icons/set/welfare--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/hands/welfare.svg"
+    },
+    {
+      "id": "healthcare/accessibility1--v2",
+      "area": "healthcare",
+      "name": "accessibility1--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/accessibility1--v2.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/accessibility1--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/accessibility1--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/accessibility1--v2.svg"
+    },
+    {
+      "id": "healthcare/accessibility1",
+      "area": "healthcare",
+      "name": "accessibility1",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/accessibility1.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/accessibility1.png"
+      },
+      "source": "https://icons8.com/icons/set/accessibility1--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/accessibility1.svg"
+    },
+    {
+      "id": "healthcare/activity",
+      "area": "healthcare",
+      "name": "activity",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/activity.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/activity.png"
+      },
+      "source": "https://icons8.com/icons/set/activity--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/activity.svg"
+    },
+    {
+      "id": "healthcare/acupressure",
+      "area": "healthcare",
+      "name": "acupressure",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/acupressure.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/acupressure.png"
+      },
+      "source": "https://icons8.com/icons/set/acupressure--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/acupressure.svg"
+    },
+    {
+      "id": "healthcare/acupuncture-needles",
+      "area": "healthcare",
+      "name": "acupuncture-needles",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/acupuncture-needles.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/acupuncture-needles.png"
+      },
+      "source": "https://icons8.com/icons/set/acupuncture-needles--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/acupuncture-needles.svg"
+    },
+    {
+      "id": "healthcare/acupuncture-point",
+      "area": "healthcare",
+      "name": "acupuncture-point",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/acupuncture-point.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/acupuncture-point.png"
+      },
+      "source": "https://icons8.com/icons/set/acupuncture-point--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/acupuncture-point.svg"
+    },
+    {
+      "id": "healthcare/adhd",
+      "area": "healthcare",
+      "name": "adhd",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/adhd.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/adhd.png"
+      },
+      "source": "https://icons8.com/icons/set/adhd--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/adhd.svg"
+    },
+    {
+      "id": "healthcare/aed",
+      "area": "healthcare",
+      "name": "aed",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/aed.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/aed.png"
+      },
+      "source": "https://icons8.com/icons/set/aed--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/aed.svg"
+    },
+    {
+      "id": "healthcare/aids-ribbon",
+      "area": "healthcare",
+      "name": "aids-ribbon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/aids-ribbon.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/aids-ribbon.png"
+      },
+      "source": "https://icons8.com/icons/set/aids-ribbon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/aids-ribbon.svg"
+    },
+    {
+      "id": "healthcare/alluminium-massagetable",
+      "area": "healthcare",
+      "name": "alluminium-massagetable",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/alluminium-massagetable.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/alluminium-massagetable.png"
+      },
+      "source": "https://icons8.com/icons/set/alluminium-massagetable--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/alluminium-massagetable.svg"
+    },
+    {
+      "id": "healthcare/alzheimer",
+      "area": "healthcare",
+      "name": "alzheimer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/alzheimer.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/alzheimer.png"
+      },
+      "source": "https://icons8.com/icons/set/alzheimer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/alzheimer.svg"
+    },
+    {
+      "id": "healthcare/ambulance--v2",
+      "area": "healthcare",
+      "name": "ambulance--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/ambulance--v2.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/ambulance--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/ambulance--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/ambulance--v2.svg"
+    },
+    {
+      "id": "healthcare/ambulance",
+      "area": "healthcare",
+      "name": "ambulance",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/ambulance.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/ambulance.png"
+      },
+      "source": "https://icons8.com/icons/set/ambulance--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/ambulance.svg"
+    },
+    {
+      "id": "healthcare/ankle",
+      "area": "healthcare",
+      "name": "ankle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/ankle.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/ankle.png"
+      },
+      "source": "https://icons8.com/icons/set/ankle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/ankle.svg"
+    },
+    {
+      "id": "healthcare/arm-massage-area",
+      "area": "healthcare",
+      "name": "arm-massage-area",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/arm-massage-area.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/arm-massage-area.png"
+      },
+      "source": "https://icons8.com/icons/set/arm-massage-area--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/arm-massage-area.svg"
+    },
+    {
+      "id": "healthcare/audio-description",
+      "area": "healthcare",
+      "name": "audio-description",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/audio-description.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/audio-description.png"
+      },
+      "source": "https://icons8.com/icons/set/audio-description--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/audio-description.svg"
+    },
+    {
+      "id": "healthcare/autism",
+      "area": "healthcare",
+      "name": "autism",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/autism.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/autism.png"
+      },
+      "source": "https://icons8.com/icons/set/autism--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/autism.svg"
+    },
+    {
+      "id": "healthcare/back-massage-area",
+      "area": "healthcare",
+      "name": "back-massage-area",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/back-massage-area.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/back-massage-area.png"
+      },
+      "source": "https://icons8.com/icons/set/back-massage-area--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/back-massage-area.svg"
+    },
+    {
+      "id": "healthcare/back-pain",
+      "area": "healthcare",
+      "name": "back-pain",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/back-pain.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/back-pain.png"
+      },
+      "source": "https://icons8.com/icons/set/back-pain--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/back-pain.svg"
+    },
+    {
+      "id": "healthcare/bandage--v2",
+      "area": "healthcare",
+      "name": "bandage--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/bandage--v2.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/bandage--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/bandage--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/bandage--v2.svg"
+    },
+    {
+      "id": "healthcare/bandage",
+      "area": "healthcare",
+      "name": "bandage",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/bandage.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/bandage.png"
+      },
+      "source": "https://icons8.com/icons/set/bandage--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/bandage.svg"
+    },
+    {
+      "id": "healthcare/bioavailability",
+      "area": "healthcare",
+      "name": "bioavailability",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/bioavailability.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/bioavailability.png"
+      },
+      "source": "https://icons8.com/icons/set/bioavailability--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/bioavailability.svg"
+    },
+    {
+      "id": "healthcare/bladder-flush",
+      "area": "healthcare",
+      "name": "bladder-flush",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/bladder-flush.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/bladder-flush.png"
+      },
+      "source": "https://icons8.com/icons/set/bladder-flush--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/bladder-flush.svg"
+    },
+    {
+      "id": "healthcare/blind",
+      "area": "healthcare",
+      "name": "blind",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/blind.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/blind.png"
+      },
+      "source": "https://icons8.com/icons/set/blind--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/blind.svg"
+    },
+    {
+      "id": "healthcare/blister-pack",
+      "area": "healthcare",
+      "name": "blister-pack",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/blister-pack.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/blister-pack.png"
+      },
+      "source": "https://icons8.com/icons/set/blister-pack--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/blister-pack.svg"
+    },
+    {
+      "id": "healthcare/blood-sample--v2",
+      "area": "healthcare",
+      "name": "blood-sample--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/blood-sample--v2.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/blood-sample--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/blood-sample--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/blood-sample--v2.svg"
+    },
+    {
+      "id": "healthcare/blood-sample",
+      "area": "healthcare",
+      "name": "blood-sample",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/blood-sample.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/blood-sample.png"
+      },
+      "source": "https://icons8.com/icons/set/blood-sample--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/blood-sample.svg"
+    },
+    {
+      "id": "healthcare/body-cells",
+      "area": "healthcare",
+      "name": "body-cells",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/body-cells.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/body-cells.png"
+      },
+      "source": "https://icons8.com/icons/set/body-cells--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/body-cells.svg"
+    },
+    {
+      "id": "healthcare/body-scan",
+      "area": "healthcare",
+      "name": "body-scan",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/body-scan.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/body-scan.png"
+      },
+      "source": "https://icons8.com/icons/set/body-scan--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/body-scan.svg"
+    },
+    {
+      "id": "healthcare/bowel-flush",
+      "area": "healthcare",
+      "name": "bowel-flush",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/bowel-flush.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/bowel-flush.png"
+      },
+      "source": "https://icons8.com/icons/set/bowel-flush--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/bowel-flush.svg"
+    },
+    {
+      "id": "healthcare/braces",
+      "area": "healthcare",
+      "name": "braces",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/braces.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/braces.png"
+      },
+      "source": "https://icons8.com/icons/set/braces--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/braces.svg"
+    },
+    {
+      "id": "healthcare/broken-bone",
+      "area": "healthcare",
+      "name": "broken-bone",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/broken-bone.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/broken-bone.png"
+      },
+      "source": "https://icons8.com/icons/set/broken-bone--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/broken-bone.svg"
+    },
+    {
+      "id": "healthcare/caduceus-gavel",
+      "area": "healthcare",
+      "name": "caduceus-gavel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/caduceus-gavel.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/caduceus-gavel.png"
+      },
+      "source": "https://icons8.com/icons/set/caduceus-gavel--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/caduceus-gavel.svg"
+    },
+    {
+      "id": "healthcare/caduceus",
+      "area": "healthcare",
+      "name": "caduceus",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/caduceus.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/caduceus.png"
+      },
+      "source": "https://icons8.com/icons/set/caduceus--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/caduceus.svg"
+    },
+    {
+      "id": "healthcare/cancer-ribbon",
+      "area": "healthcare",
+      "name": "cancer-ribbon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/cancer-ribbon.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/cancer-ribbon.png"
+      },
+      "source": "https://icons8.com/icons/set/cancer-ribbon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/cancer-ribbon.svg"
+    },
+    {
+      "id": "healthcare/capsule",
+      "area": "healthcare",
+      "name": "capsule",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/capsule.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/capsule.png"
+      },
+      "source": "https://icons8.com/icons/set/capsule--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/capsule.svg"
+    },
+    {
+      "id": "healthcare/cervix",
+      "area": "healthcare",
+      "name": "cervix",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/cervix.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/cervix.png"
+      },
+      "source": "https://icons8.com/icons/set/cervix--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/cervix.svg"
+    },
+    {
+      "id": "healthcare/cheeks",
+      "area": "healthcare",
+      "name": "cheeks",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/cheeks.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/cheeks.png"
+      },
+      "source": "https://icons8.com/icons/set/cheeks--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/cheeks.svg"
+    },
+    {
+      "id": "healthcare/chickenpox",
+      "area": "healthcare",
+      "name": "chickenpox",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/chickenpox.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/chickenpox.png"
+      },
+      "source": "https://icons8.com/icons/set/chickenpox--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/chickenpox.svg"
+    },
+    {
+      "id": "healthcare/chin",
+      "area": "healthcare",
+      "name": "chin",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/chin.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/chin.png"
+      },
+      "source": "https://icons8.com/icons/set/chin--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/chin.svg"
+    },
+    {
+      "id": "healthcare/chiropractic-caduceus",
+      "area": "healthcare",
+      "name": "chiropractic-caduceus",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/chiropractic-caduceus.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/chiropractic-caduceus.png"
+      },
+      "source": "https://icons8.com/icons/set/chiropractic-caduceus--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/chiropractic-caduceus.svg"
+    },
+    {
+      "id": "healthcare/clean-hands",
+      "area": "healthcare",
+      "name": "clean-hands",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/clean-hands.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/clean-hands.png"
+      },
+      "source": "https://icons8.com/icons/set/clean-hands--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/clean-hands.svg"
+    },
+    {
+      "id": "healthcare/clinic",
+      "area": "healthcare",
+      "name": "clinic",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/clinic.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/clinic.png"
+      },
+      "source": "https://icons8.com/icons/set/clinic--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/clinic.svg"
+    },
+    {
+      "id": "healthcare/closed-eye",
+      "area": "healthcare",
+      "name": "closed-eye",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/closed-eye.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/closed-eye.png"
+      },
+      "source": "https://icons8.com/icons/set/closed-eye--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/closed-eye.svg"
+    },
+    {
+      "id": "healthcare/condom-on",
+      "area": "healthcare",
+      "name": "condom-on",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/condom-on.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/condom-on.png"
+      },
+      "source": "https://icons8.com/icons/set/condom-on--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/condom-on.svg"
+    },
+    {
+      "id": "healthcare/condom-used",
+      "area": "healthcare",
+      "name": "condom-used",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/condom-used.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/condom-used.png"
+      },
+      "source": "https://icons8.com/icons/set/condom-used--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/condom-used.svg"
+    },
+    {
+      "id": "healthcare/counselor",
+      "area": "healthcare",
+      "name": "counselor",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/counselor.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/counselor.png"
+      },
+      "source": "https://icons8.com/icons/set/counselor--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/counselor.svg"
+    },
+    {
+      "id": "healthcare/deceleration-of-runner",
+      "area": "healthcare",
+      "name": "deceleration-of-runner",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/deceleration-of-runner.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/deceleration-of-runner.png"
+      },
+      "source": "https://icons8.com/icons/set/deceleration-of-runner--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/deceleration-of-runner.svg"
+    },
+    {
+      "id": "healthcare/dental-braces",
+      "area": "healthcare",
+      "name": "dental-braces",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/dental-braces.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/dental-braces.png"
+      },
+      "source": "https://icons8.com/icons/set/dental-braces--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/dental-braces.svg"
+    },
+    {
+      "id": "healthcare/dental-checkup",
+      "area": "healthcare",
+      "name": "dental-checkup",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/dental-checkup.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/dental-checkup.png"
+      },
+      "source": "https://icons8.com/icons/set/dental-checkup--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/dental-checkup.svg"
+    },
+    {
+      "id": "healthcare/dental-crown",
+      "area": "healthcare",
+      "name": "dental-crown",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/dental-crown.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/dental-crown.png"
+      },
+      "source": "https://icons8.com/icons/set/dental-crown--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/dental-crown.svg"
+    },
+    {
+      "id": "healthcare/dental-decay",
+      "area": "healthcare",
+      "name": "dental-decay",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/dental-decay.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/dental-decay.png"
+      },
+      "source": "https://icons8.com/icons/set/dental-decay--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/dental-decay.svg"
+    },
+    {
+      "id": "healthcare/dental-filling",
+      "area": "healthcare",
+      "name": "dental-filling",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/dental-filling.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/dental-filling.png"
+      },
+      "source": "https://icons8.com/icons/set/dental-filling--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/dental-filling.svg"
+    },
+    {
+      "id": "healthcare/dental-floss",
+      "area": "healthcare",
+      "name": "dental-floss",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/dental-floss.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/dental-floss.png"
+      },
+      "source": "https://icons8.com/icons/set/dental-floss--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/dental-floss.svg"
+    },
+    {
+      "id": "healthcare/dental-implant",
+      "area": "healthcare",
+      "name": "dental-implant",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/dental-implant.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/dental-implant.png"
+      },
+      "source": "https://icons8.com/icons/set/dental-implant--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/dental-implant.svg"
+    },
+    {
+      "id": "healthcare/dental-machine",
+      "area": "healthcare",
+      "name": "dental-machine",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/dental-machine.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/dental-machine.png"
+      },
+      "source": "https://icons8.com/icons/set/dental-machine--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/dental-machine.svg"
+    },
+    {
+      "id": "healthcare/dental-mirror",
+      "area": "healthcare",
+      "name": "dental-mirror",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/dental-mirror.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/dental-mirror.png"
+      },
+      "source": "https://icons8.com/icons/set/dental-mirror--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/dental-mirror.svg"
+    },
+    {
+      "id": "healthcare/dentist-female",
+      "area": "healthcare",
+      "name": "dentist-female",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/dentist-female.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/dentist-female.png"
+      },
+      "source": "https://icons8.com/icons/set/dentist-female--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/dentist-female.svg"
+    },
+    {
+      "id": "healthcare/depression",
+      "area": "healthcare",
+      "name": "depression",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/depression.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/depression.png"
+      },
+      "source": "https://icons8.com/icons/set/depression--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/depression.svg"
+    },
+    {
+      "id": "healthcare/diabetes-monitor",
+      "area": "healthcare",
+      "name": "diabetes-monitor",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/diabetes-monitor.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/diabetes-monitor.png"
+      },
+      "source": "https://icons8.com/icons/set/diabetes-monitor--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/diabetes-monitor.svg"
+    },
+    {
+      "id": "healthcare/diabetes",
+      "area": "healthcare",
+      "name": "diabetes",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/diabetes.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/diabetes.png"
+      },
+      "source": "https://icons8.com/icons/set/diabetes--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/diabetes.svg"
+    },
+    {
+      "id": "healthcare/dialysis-machine",
+      "area": "healthcare",
+      "name": "dialysis-machine",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/dialysis-machine.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/dialysis-machine.png"
+      },
+      "source": "https://icons8.com/icons/set/dialysis-machine--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/dialysis-machine.svg"
+    },
+    {
+      "id": "healthcare/disability-insurance",
+      "area": "healthcare",
+      "name": "disability-insurance",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/disability-insurance.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/disability-insurance.png"
+      },
+      "source": "https://icons8.com/icons/set/disability-insurance--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/disability-insurance.svg"
+    },
+    {
+      "id": "healthcare/do-not-touch-your-face",
+      "area": "healthcare",
+      "name": "do-not-touch-your-face",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/do-not-touch-your-face.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/do-not-touch-your-face.png"
+      },
+      "source": "https://icons8.com/icons/set/do-not-touch-your-face--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/do-not-touch-your-face.svg"
+    },
+    {
+      "id": "healthcare/doctor-giving-advice",
+      "area": "healthcare",
+      "name": "doctor-giving-advice",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/doctor-giving-advice.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/doctor-giving-advice.png"
+      },
+      "source": "https://icons8.com/icons/set/doctor-giving-advice--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/doctor-giving-advice.svg"
+    },
+    {
+      "id": "healthcare/doctors-bag",
+      "area": "healthcare",
+      "name": "doctors-bag",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/doctors-bag.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/doctors-bag.png"
+      },
+      "source": "https://icons8.com/icons/set/doctors-bag--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/doctors-bag.svg"
+    },
+    {
+      "id": "healthcare/doctors-without-borders",
+      "area": "healthcare",
+      "name": "doctors-without-borders",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/doctors-without-borders.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/doctors-without-borders.png"
+      },
+      "source": "https://icons8.com/icons/set/doctors-without-borders--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/doctors-without-borders.svg"
+    },
+    {
+      "id": "healthcare/dorsal-view",
+      "area": "healthcare",
+      "name": "dorsal-view",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/dorsal-view.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/dorsal-view.png"
+      },
+      "source": "https://icons8.com/icons/set/dorsal-view--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/dorsal-view.svg"
+    },
+    {
+      "id": "healthcare/drop-of-blood",
+      "area": "healthcare",
+      "name": "drop-of-blood",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/drop-of-blood.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/drop-of-blood.png"
+      },
+      "source": "https://icons8.com/icons/set/drop-of-blood--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/drop-of-blood.svg"
+    },
+    {
+      "id": "healthcare/dying",
+      "area": "healthcare",
+      "name": "dying",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/dying.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/dying.png"
+      },
+      "source": "https://icons8.com/icons/set/dying--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/dying.svg"
+    },
+    {
+      "id": "healthcare/ear-ache",
+      "area": "healthcare",
+      "name": "ear-ache",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/ear-ache.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/ear-ache.png"
+      },
+      "source": "https://icons8.com/icons/set/ear-ache--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/ear-ache.svg"
+    },
+    {
+      "id": "healthcare/elbow-pain",
+      "area": "healthcare",
+      "name": "elbow-pain",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/elbow-pain.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/elbow-pain.png"
+      },
+      "source": "https://icons8.com/icons/set/elbow-pain--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/elbow-pain.svg"
+    },
+    {
+      "id": "healthcare/elbow",
+      "area": "healthcare",
+      "name": "elbow",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/elbow.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/elbow.png"
+      },
+      "source": "https://icons8.com/icons/set/elbow--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/elbow.svg"
+    },
+    {
+      "id": "healthcare/electric-toothbrush",
+      "area": "healthcare",
+      "name": "electric-toothbrush",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/electric-toothbrush.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/electric-toothbrush.png"
+      },
+      "source": "https://icons8.com/icons/set/electric-toothbrush--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/electric-toothbrush.svg"
+    },
+    {
+      "id": "healthcare/endoscope",
+      "area": "healthcare",
+      "name": "endoscope",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/endoscope.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/endoscope.png"
+      },
+      "source": "https://icons8.com/icons/set/endoscope--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/endoscope.svg"
+    },
+    {
+      "id": "healthcare/enema",
+      "area": "healthcare",
+      "name": "enema",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/enema.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/enema.png"
+      },
+      "source": "https://icons8.com/icons/set/enema--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/enema.svg"
+    },
+    {
+      "id": "healthcare/evacuation-chair",
+      "area": "healthcare",
+      "name": "evacuation-chair",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/evacuation-chair.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/evacuation-chair.png"
+      },
+      "source": "https://icons8.com/icons/set/evacuation-chair--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/evacuation-chair.svg"
+    },
+    {
+      "id": "healthcare/examination",
+      "area": "healthcare",
+      "name": "examination",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/examination.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/examination.png"
+      },
+      "source": "https://icons8.com/icons/set/examination--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/examination.svg"
+    },
+    {
+      "id": "healthcare/eye-checked",
+      "area": "healthcare",
+      "name": "eye-checked",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/eye-checked.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/eye-checked.png"
+      },
+      "source": "https://icons8.com/icons/set/eye-checked--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/eye-checked.svg"
+    },
+    {
+      "id": "healthcare/eye-disease",
+      "area": "healthcare",
+      "name": "eye-disease",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/eye-disease.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/eye-disease.png"
+      },
+      "source": "https://icons8.com/icons/set/eye-disease--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/eye-disease.svg"
+    },
+    {
+      "id": "healthcare/false-teeth",
+      "area": "healthcare",
+      "name": "false-teeth",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/false-teeth.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/false-teeth.png"
+      },
+      "source": "https://icons8.com/icons/set/false-teeth--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/false-teeth.svg"
+    },
+    {
+      "id": "healthcare/fat-man",
+      "area": "healthcare",
+      "name": "fat-man",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/fat-man.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/fat-man.png"
+      },
+      "source": "https://icons8.com/icons/set/fat-man--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/fat-man.svg"
+    },
+    {
+      "id": "healthcare/female-arm-amputee",
+      "area": "healthcare",
+      "name": "female-arm-amputee",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/female-arm-amputee.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/female-arm-amputee.png"
+      },
+      "source": "https://icons8.com/icons/set/female-arm-amputee--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/female-arm-amputee.svg"
+    },
+    {
+      "id": "healthcare/fever",
+      "area": "healthcare",
+      "name": "fever",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/fever.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/fever.png"
+      },
+      "source": "https://icons8.com/icons/set/fever--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/fever.svg"
+    },
+    {
+      "id": "healthcare/foot-angle",
+      "area": "healthcare",
+      "name": "foot-angle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/foot-angle.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/foot-angle.png"
+      },
+      "source": "https://icons8.com/icons/set/foot-angle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/foot-angle.svg"
+    },
+    {
+      "id": "healthcare/foot-landing-impact",
+      "area": "healthcare",
+      "name": "foot-landing-impact",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/foot-landing-impact.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/foot-landing-impact.png"
+      },
+      "source": "https://icons8.com/icons/set/foot-landing-impact--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/foot-landing-impact.svg"
+    },
+    {
+      "id": "healthcare/gastrointestinal-tract",
+      "area": "healthcare",
+      "name": "gastrointestinal-tract",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/gastrointestinal-tract.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/gastrointestinal-tract.png"
+      },
+      "source": "https://icons8.com/icons/set/gastrointestinal-tract--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/gastrointestinal-tract.svg"
+    },
+    {
+      "id": "healthcare/gastroscopy",
+      "area": "healthcare",
+      "name": "gastroscopy",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/gastroscopy.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/gastroscopy.png"
+      },
+      "source": "https://icons8.com/icons/set/gastroscopy--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/gastroscopy.svg"
+    },
+    {
+      "id": "healthcare/general-massage-area",
+      "area": "healthcare",
+      "name": "general-massage-area",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/general-massage-area.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/general-massage-area.png"
+      },
+      "source": "https://icons8.com/icons/set/general-massage-area--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/general-massage-area.svg"
+    },
+    {
+      "id": "healthcare/gentle-on-stomach",
+      "area": "healthcare",
+      "name": "gentle-on-stomach",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/gentle-on-stomach.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/gentle-on-stomach.png"
+      },
+      "source": "https://icons8.com/icons/set/gentle-on-stomach--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/gentle-on-stomach.svg"
+    },
+    {
+      "id": "healthcare/hand-with-a-pill",
+      "area": "healthcare",
+      "name": "hand-with-a-pill",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/hand-with-a-pill.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/hand-with-a-pill.png"
+      },
+      "source": "https://icons8.com/icons/set/hand-with-a-pill--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/hand-with-a-pill.svg"
+    },
+    {
+      "id": "healthcare/head-massage-area",
+      "area": "healthcare",
+      "name": "head-massage-area",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/head-massage-area.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/head-massage-area.png"
+      },
+      "source": "https://icons8.com/icons/set/head-massage-area--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/head-massage-area.svg"
+    },
+    {
+      "id": "healthcare/head-with-brain",
+      "area": "healthcare",
+      "name": "head-with-brain",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/head-with-brain.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/head-with-brain.png"
+      },
+      "source": "https://icons8.com/icons/set/head-with-brain--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/head-with-brain.svg"
+    },
+    {
+      "id": "healthcare/headache",
+      "area": "healthcare",
+      "name": "headache",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/headache.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/headache.png"
+      },
+      "source": "https://icons8.com/icons/set/headache--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/headache.svg"
+    },
+    {
+      "id": "healthcare/health-book",
+      "area": "healthcare",
+      "name": "health-book",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/health-book.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/health-book.png"
+      },
+      "source": "https://icons8.com/icons/set/health-book--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/health-book.svg"
+    },
+    {
+      "id": "healthcare/health-checkup",
+      "area": "healthcare",
+      "name": "health-checkup",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/health-checkup.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/health-checkup.png"
+      },
+      "source": "https://icons8.com/icons/set/health-checkup--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/health-checkup.svg"
+    },
+    {
+      "id": "healthcare/health-graph",
+      "area": "healthcare",
+      "name": "health-graph",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/health-graph.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/health-graph.png"
+      },
+      "source": "https://icons8.com/icons/set/health-graph--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/health-graph.svg"
+    },
+    {
+      "id": "healthcare/health-insurance",
+      "area": "healthcare",
+      "name": "health-insurance",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/health-insurance.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/health-insurance.png"
+      },
+      "source": "https://icons8.com/icons/set/health-insurance--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/health-insurance.svg"
+    },
+    {
+      "id": "healthcare/health-sources",
+      "area": "healthcare",
+      "name": "health-sources",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/health-sources.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/health-sources.png"
+      },
+      "source": "https://icons8.com/icons/set/health-sources--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/health-sources.svg"
+    },
+    {
+      "id": "healthcare/heart-health",
+      "area": "healthcare",
+      "name": "heart-health",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/heart-health.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/heart-health.png"
+      },
+      "source": "https://icons8.com/icons/set/heart-health--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/heart-health.svg"
+    },
+    {
+      "id": "healthcare/heart-with-pulse--v2",
+      "area": "healthcare",
+      "name": "heart-with-pulse--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/heart-with-pulse--v2.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/heart-with-pulse--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/heart-with-pulse--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/heart-with-pulse--v2.svg"
+    },
+    {
+      "id": "healthcare/heart-with-pulse",
+      "area": "healthcare",
+      "name": "heart-with-pulse",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/heart-with-pulse.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/heart-with-pulse.png"
+      },
+      "source": "https://icons8.com/icons/set/heart-with-pulse--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/heart-with-pulse.svg"
+    },
+    {
+      "id": "healthcare/herbal-medicine",
+      "area": "healthcare",
+      "name": "herbal-medicine",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/herbal-medicine.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/herbal-medicine.png"
+      },
+      "source": "https://icons8.com/icons/set/herbal-medicine--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/herbal-medicine.svg"
+    },
+    {
+      "id": "healthcare/hospital-2",
+      "area": "healthcare",
+      "name": "hospital-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/hospital-2.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/hospital-2.png"
+      },
+      "source": "https://icons8.com/icons/set/hospital-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/hospital-2.svg"
+    },
+    {
+      "id": "healthcare/hospital-3",
+      "area": "healthcare",
+      "name": "hospital-3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/hospital-3.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/hospital-3.png"
+      },
+      "source": "https://icons8.com/icons/set/hospital-3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/hospital-3.svg"
+    },
+    {
+      "id": "healthcare/hospital-bed-with-iv-machine",
+      "area": "healthcare",
+      "name": "hospital-bed-with-iv-machine",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/hospital-bed-with-iv-machine.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/hospital-bed-with-iv-machine.png"
+      },
+      "source": "https://icons8.com/icons/set/hospital-bed-with-iv-machine--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/hospital-bed-with-iv-machine.svg"
+    },
+    {
+      "id": "healthcare/hospital-bed",
+      "area": "healthcare",
+      "name": "hospital-bed",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/hospital-bed.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/hospital-bed.png"
+      },
+      "source": "https://icons8.com/icons/set/hospital-bed--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/hospital-bed.svg"
+    },
+    {
+      "id": "healthcare/hospital-gown",
+      "area": "healthcare",
+      "name": "hospital-gown",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/hospital-gown.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/hospital-gown.png"
+      },
+      "source": "https://icons8.com/icons/set/hospital-gown--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/hospital-gown.svg"
+    },
+    {
+      "id": "healthcare/hospital-room--v2",
+      "area": "healthcare",
+      "name": "hospital-room--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/hospital-room--v2.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/hospital-room--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/hospital-room--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/hospital-room--v2.svg"
+    },
+    {
+      "id": "healthcare/hospital-room",
+      "area": "healthcare",
+      "name": "hospital-room",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/hospital-room.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/hospital-room.png"
+      },
+      "source": "https://icons8.com/icons/set/hospital-room--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/hospital-room.svg"
+    },
+    {
+      "id": "healthcare/hospital-wagon-without-a-siren",
+      "area": "healthcare",
+      "name": "hospital-wagon-without-a-siren",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/hospital-wagon-without-a-siren.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/hospital-wagon-without-a-siren.png"
+      },
+      "source": "https://icons8.com/icons/set/hospital-wagon-without-a-siren--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/hospital-wagon-without-a-siren.svg"
+    },
+    {
+      "id": "healthcare/hospital-wheel-bed",
+      "area": "healthcare",
+      "name": "hospital-wheel-bed",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/hospital-wheel-bed.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/hospital-wheel-bed.png"
+      },
+      "source": "https://icons8.com/icons/set/hospital-wheel-bed--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/hospital-wheel-bed.svg"
+    },
+    {
+      "id": "healthcare/human-bone",
+      "area": "healthcare",
+      "name": "human-bone",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/human-bone.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/human-bone.png"
+      },
+      "source": "https://icons8.com/icons/set/human-bone--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/human-bone.svg"
+    },
+    {
+      "id": "healthcare/hypertension",
+      "area": "healthcare",
+      "name": "hypertension",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/hypertension.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/hypertension.png"
+      },
+      "source": "https://icons8.com/icons/set/hypertension--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/hypertension.svg"
+    },
+    {
+      "id": "healthcare/illness",
+      "area": "healthcare",
+      "name": "illness",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/illness.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/illness.png"
+      },
+      "source": "https://icons8.com/icons/set/illness--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/illness.svg"
+    },
+    {
+      "id": "healthcare/implant",
+      "area": "healthcare",
+      "name": "implant",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/implant.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/implant.png"
+      },
+      "source": "https://icons8.com/icons/set/implant--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/implant.svg"
+    },
+    {
+      "id": "healthcare/infusion-pumps",
+      "area": "healthcare",
+      "name": "infusion-pumps",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/infusion-pumps.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/infusion-pumps.png"
+      },
+      "source": "https://icons8.com/icons/set/infusion-pumps--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/infusion-pumps.svg"
+    },
+    {
+      "id": "healthcare/inhaler",
+      "area": "healthcare",
+      "name": "inhaler",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/inhaler.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/inhaler.png"
+      },
+      "source": "https://icons8.com/icons/set/inhaler--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/inhaler.svg"
+    },
+    {
+      "id": "healthcare/insulin-pen",
+      "area": "healthcare",
+      "name": "insulin-pen",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/insulin-pen.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/insulin-pen.png"
+      },
+      "source": "https://icons8.com/icons/set/insulin-pen--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/insulin-pen.svg"
+    },
+    {
+      "id": "healthcare/kidney-failure",
+      "area": "healthcare",
+      "name": "kidney-failure",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/kidney-failure.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/kidney-failure.png"
+      },
+      "source": "https://icons8.com/icons/set/kidney-failure--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/kidney-failure.svg"
+    },
+    {
+      "id": "healthcare/kidney",
+      "area": "healthcare",
+      "name": "kidney",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/kidney.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/kidney.png"
+      },
+      "source": "https://icons8.com/icons/set/kidney--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/kidney.svg"
+    },
+    {
+      "id": "healthcare/kidneys",
+      "area": "healthcare",
+      "name": "kidneys",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/kidneys.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/kidneys.png"
+      },
+      "source": "https://icons8.com/icons/set/kidneys--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/kidneys.svg"
+    },
+    {
+      "id": "healthcare/knee-joint",
+      "area": "healthcare",
+      "name": "knee-joint",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/knee-joint.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/knee-joint.png"
+      },
+      "source": "https://icons8.com/icons/set/knee-joint--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/knee-joint.svg"
+    },
+    {
+      "id": "healthcare/laps",
+      "area": "healthcare",
+      "name": "laps",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/laps.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/laps.png"
+      },
+      "source": "https://icons8.com/icons/set/laps--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/laps.svg"
+    },
+    {
+      "id": "healthcare/large-intestine",
+      "area": "healthcare",
+      "name": "large-intestine",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/large-intestine.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/large-intestine.png"
+      },
+      "source": "https://icons8.com/icons/set/large-intestine--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/large-intestine.svg"
+    },
+    {
+      "id": "healthcare/leg-massage-area",
+      "area": "healthcare",
+      "name": "leg-massage-area",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/leg-massage-area.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/leg-massage-area.png"
+      },
+      "source": "https://icons8.com/icons/set/leg-massage-area--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/leg-massage-area.svg"
+    },
+    {
+      "id": "healthcare/leg-trauma",
+      "area": "healthcare",
+      "name": "leg-trauma",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/leg-trauma.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/leg-trauma.png"
+      },
+      "source": "https://icons8.com/icons/set/leg-trauma--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/leg-trauma.svg"
+    },
+    {
+      "id": "healthcare/liver-failure",
+      "area": "healthcare",
+      "name": "liver-failure",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/liver-failure.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/liver-failure.png"
+      },
+      "source": "https://icons8.com/icons/set/liver-failure--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/liver-failure.svg"
+    },
+    {
+      "id": "healthcare/liver",
+      "area": "healthcare",
+      "name": "liver",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/liver.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/liver.png"
+      },
+      "source": "https://icons8.com/icons/set/liver--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/liver.svg"
+    },
+    {
+      "id": "healthcare/lungs",
+      "area": "healthcare",
+      "name": "lungs",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/lungs.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/lungs.png"
+      },
+      "source": "https://icons8.com/icons/set/lungs--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/lungs.svg"
+    },
+    {
+      "id": "healthcare/magnet-therapy",
+      "area": "healthcare",
+      "name": "magnet-therapy",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/magnet-therapy.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/magnet-therapy.png"
+      },
+      "source": "https://icons8.com/icons/set/magnet-therapy--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/magnet-therapy.svg"
+    },
+    {
+      "id": "healthcare/massage",
+      "area": "healthcare",
+      "name": "massage",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/massage.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/massage.png"
+      },
+      "source": "https://icons8.com/icons/set/massage--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/massage.svg"
+    },
+    {
+      "id": "healthcare/medical-doctor",
+      "area": "healthcare",
+      "name": "medical-doctor",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/medical-doctor.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/medical-doctor.png"
+      },
+      "source": "https://icons8.com/icons/set/medical-doctor--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/medical-doctor.svg"
+    },
+    {
+      "id": "healthcare/medical-heart",
+      "area": "healthcare",
+      "name": "medical-heart",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/medical-heart.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/medical-heart.png"
+      },
+      "source": "https://icons8.com/icons/set/medical-heart--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/medical-heart.svg"
+    },
+    {
+      "id": "healthcare/medical-history",
+      "area": "healthcare",
+      "name": "medical-history",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/medical-history.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/medical-history.png"
+      },
+      "source": "https://icons8.com/icons/set/medical-history--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/medical-history.svg"
+    },
+    {
+      "id": "healthcare/medical-id",
+      "area": "healthcare",
+      "name": "medical-id",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/medical-id.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/medical-id.png"
+      },
+      "source": "https://icons8.com/icons/set/medical-id--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/medical-id.svg"
+    },
+    {
+      "id": "healthcare/medical-insurance",
+      "area": "healthcare",
+      "name": "medical-insurance",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/medical-insurance.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/medical-insurance.png"
+      },
+      "source": "https://icons8.com/icons/set/medical-insurance--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/medical-insurance.svg"
+    },
+    {
+      "id": "healthcare/medical-thermometer",
+      "area": "healthcare",
+      "name": "medical-thermometer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/medical-thermometer.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/medical-thermometer.png"
+      },
+      "source": "https://icons8.com/icons/set/medical-thermometer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/medical-thermometer.svg"
+    },
+    {
+      "id": "healthcare/medicine-cabinet",
+      "area": "healthcare",
+      "name": "medicine-cabinet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/medicine-cabinet.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/medicine-cabinet.png"
+      },
+      "source": "https://icons8.com/icons/set/medicine-cabinet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/medicine-cabinet.svg"
+    },
+    {
+      "id": "healthcare/mental-health",
+      "area": "healthcare",
+      "name": "mental-health",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/mental-health.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/mental-health.png"
+      },
+      "source": "https://icons8.com/icons/set/mental-health--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/mental-health.svg"
+    },
+    {
+      "id": "healthcare/mental-state",
+      "area": "healthcare",
+      "name": "mental-state",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/mental-state.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/mental-state.png"
+      },
+      "source": "https://icons8.com/icons/set/mental-state--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/mental-state.svg"
+    },
+    {
+      "id": "healthcare/microbeam-radiation-therapy",
+      "area": "healthcare",
+      "name": "microbeam-radiation-therapy",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/microbeam-radiation-therapy.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/microbeam-radiation-therapy.png"
+      },
+      "source": "https://icons8.com/icons/set/microbeam-radiation-therapy--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/microbeam-radiation-therapy.svg"
+    },
+    {
+      "id": "healthcare/micropore-tape",
+      "area": "healthcare",
+      "name": "micropore-tape",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/micropore-tape.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/micropore-tape.png"
+      },
+      "source": "https://icons8.com/icons/set/micropore-tape--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/micropore-tape.svg"
+    },
+    {
+      "id": "healthcare/mortar-and-pestle",
+      "area": "healthcare",
+      "name": "mortar-and-pestle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/mortar-and-pestle.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/mortar-and-pestle.png"
+      },
+      "source": "https://icons8.com/icons/set/mortar-and-pestle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/mortar-and-pestle.svg"
+    },
+    {
+      "id": "healthcare/neck-and-shoulder-massage-area",
+      "area": "healthcare",
+      "name": "neck-and-shoulder-massage-area",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/neck-and-shoulder-massage-area.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/neck-and-shoulder-massage-area.png"
+      },
+      "source": "https://icons8.com/icons/set/neck-and-shoulder-massage-area--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/neck-and-shoulder-massage-area.svg"
+    },
+    {
+      "id": "healthcare/neuron",
+      "area": "healthcare",
+      "name": "neuron",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/neuron.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/neuron.png"
+      },
+      "source": "https://icons8.com/icons/set/neuron--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/neuron.svg"
+    },
+    {
+      "id": "healthcare/nurse-female",
+      "area": "healthcare",
+      "name": "nurse-female",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/nurse-female.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/nurse-female.png"
+      },
+      "source": "https://icons8.com/icons/set/nurse-female--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/nurse-female.svg"
+    },
+    {
+      "id": "healthcare/nurse-male",
+      "area": "healthcare",
+      "name": "nurse-male",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/nurse-male.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/nurse-male.png"
+      },
+      "source": "https://icons8.com/icons/set/nurse-male--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/nurse-male.svg"
+    },
+    {
+      "id": "healthcare/oil-massage",
+      "area": "healthcare",
+      "name": "oil-massage",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/oil-massage.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/oil-massage.png"
+      },
+      "source": "https://icons8.com/icons/set/oil-massage--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/oil-massage.svg"
+    },
+    {
+      "id": "healthcare/ophthalmology",
+      "area": "healthcare",
+      "name": "ophthalmology",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/ophthalmology.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/ophthalmology.png"
+      },
+      "source": "https://icons8.com/icons/set/ophthalmology--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/ophthalmology.svg"
+    },
+    {
+      "id": "healthcare/organ-transplantation",
+      "area": "healthcare",
+      "name": "organ-transplantation",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/organ-transplantation.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/organ-transplantation.png"
+      },
+      "source": "https://icons8.com/icons/set/organ-transplantation--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/organ-transplantation.svg"
+    },
+    {
+      "id": "healthcare/out-patient-department",
+      "area": "healthcare",
+      "name": "out-patient-department",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/out-patient-department.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/out-patient-department.png"
+      },
+      "source": "https://icons8.com/icons/set/out-patient-department--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/out-patient-department.svg"
+    },
+    {
+      "id": "healthcare/pain-point",
+      "area": "healthcare",
+      "name": "pain-point",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/pain-point.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/pain-point.png"
+      },
+      "source": "https://icons8.com/icons/set/pain-point--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/pain-point.svg"
+    },
+    {
+      "id": "healthcare/pain-points",
+      "area": "healthcare",
+      "name": "pain-points",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/pain-points.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/pain-points.png"
+      },
+      "source": "https://icons8.com/icons/set/pain-points--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/pain-points.svg"
+    },
+    {
+      "id": "healthcare/patient-oxygen-mask",
+      "area": "healthcare",
+      "name": "patient-oxygen-mask",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/patient-oxygen-mask.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/patient-oxygen-mask.png"
+      },
+      "source": "https://icons8.com/icons/set/patient-oxygen-mask--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/patient-oxygen-mask.svg"
+    },
+    {
+      "id": "healthcare/pharma",
+      "area": "healthcare",
+      "name": "pharma",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/pharma.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/pharma.png"
+      },
+      "source": "https://icons8.com/icons/set/pharma--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/pharma.svg"
+    },
+    {
+      "id": "healthcare/pharmacist",
+      "area": "healthcare",
+      "name": "pharmacist",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/pharmacist.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/pharmacist.png"
+      },
+      "source": "https://icons8.com/icons/set/pharmacist--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/pharmacist.svg"
+    },
+    {
+      "id": "healthcare/pharmacy-shop",
+      "area": "healthcare",
+      "name": "pharmacy-shop",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/pharmacy-shop.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/pharmacy-shop.png"
+      },
+      "source": "https://icons8.com/icons/set/pharmacy-shop--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/pharmacy-shop.svg"
+    },
+    {
+      "id": "healthcare/pharmacy",
+      "area": "healthcare",
+      "name": "pharmacy",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/pharmacy.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/pharmacy.png"
+      },
+      "source": "https://icons8.com/icons/set/pharmacy--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/pharmacy.svg"
+    },
+    {
+      "id": "healthcare/physical-therapy",
+      "area": "healthcare",
+      "name": "physical-therapy",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/physical-therapy.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/physical-therapy.png"
+      },
+      "source": "https://icons8.com/icons/set/physical-therapy--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/physical-therapy.svg"
+    },
+    {
+      "id": "healthcare/physiotherapy",
+      "area": "healthcare",
+      "name": "physiotherapy",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/physiotherapy.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/physiotherapy.png"
+      },
+      "source": "https://icons8.com/icons/set/physiotherapy--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/physiotherapy.svg"
+    },
+    {
+      "id": "healthcare/pill",
+      "area": "healthcare",
+      "name": "pill",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/pill.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/pill.png"
+      },
+      "source": "https://icons8.com/icons/set/pill--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/pill.svg"
+    },
+    {
+      "id": "healthcare/pills",
+      "area": "healthcare",
+      "name": "pills",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/pills.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/pills.png"
+      },
+      "source": "https://icons8.com/icons/set/pills--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/pills.svg"
+    },
+    {
+      "id": "healthcare/plastic-surgery",
+      "area": "healthcare",
+      "name": "plastic-surgery",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/plastic-surgery.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/plastic-surgery.png"
+      },
+      "source": "https://icons8.com/icons/set/plastic-surgery--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/plastic-surgery.svg"
+    },
+    {
+      "id": "healthcare/prescription-pill-bottle",
+      "area": "healthcare",
+      "name": "prescription-pill-bottle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/prescription-pill-bottle.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/prescription-pill-bottle.png"
+      },
+      "source": "https://icons8.com/icons/set/prescription-pill-bottle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/prescription-pill-bottle.svg"
+    },
+    {
+      "id": "healthcare/pronation-of-foot",
+      "area": "healthcare",
+      "name": "pronation-of-foot",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/pronation-of-foot.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/pronation-of-foot.png"
+      },
+      "source": "https://icons8.com/icons/set/pronation-of-foot--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/pronation-of-foot.svg"
+    },
+    {
+      "id": "healthcare/protection-mask",
+      "area": "healthcare",
+      "name": "protection-mask",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/protection-mask.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/protection-mask.png"
+      },
+      "source": "https://icons8.com/icons/set/protection-mask--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/protection-mask.svg"
+    },
+    {
+      "id": "healthcare/psychotherapy",
+      "area": "healthcare",
+      "name": "psychotherapy",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/psychotherapy.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/psychotherapy.png"
+      },
+      "source": "https://icons8.com/icons/set/psychotherapy--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/psychotherapy.svg"
+    },
+    {
+      "id": "healthcare/pull-up-in-trash",
+      "area": "healthcare",
+      "name": "pull-up-in-trash",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/pull-up-in-trash.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/pull-up-in-trash.png"
+      },
+      "source": "https://icons8.com/icons/set/pull-up-in-trash--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/pull-up-in-trash.svg"
+    },
+    {
+      "id": "healthcare/pulse-oximeter",
+      "area": "healthcare",
+      "name": "pulse-oximeter",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/pulse-oximeter.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/pulse-oximeter.png"
+      },
+      "source": "https://icons8.com/icons/set/pulse-oximeter--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/pulse-oximeter.svg"
+    },
+    {
+      "id": "healthcare/pulse",
+      "area": "healthcare",
+      "name": "pulse",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/pulse.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/pulse.png"
+      },
+      "source": "https://icons8.com/icons/set/pulse--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/pulse.svg"
+    },
+    {
+      "id": "healthcare/quarantine",
+      "area": "healthcare",
+      "name": "quarantine",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/quarantine.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/quarantine.png"
+      },
+      "source": "https://icons8.com/icons/set/quarantine--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/quarantine.svg"
+    },
+    {
+      "id": "healthcare/recovery",
+      "area": "healthcare",
+      "name": "recovery",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/recovery.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/recovery.png"
+      },
+      "source": "https://icons8.com/icons/set/recovery--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/recovery.svg"
+    },
+    {
+      "id": "healthcare/rh-plus",
+      "area": "healthcare",
+      "name": "rh-plus",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/rh-plus.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/rh-plus.png"
+      },
+      "source": "https://icons8.com/icons/set/rh-plus--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/rh-plus.svg"
+    },
+    {
+      "id": "healthcare/rod-of-asclepius",
+      "area": "healthcare",
+      "name": "rod-of-asclepius",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/rod-of-asclepius.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/rod-of-asclepius.png"
+      },
+      "source": "https://icons8.com/icons/set/rod-of-asclepius--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/rod-of-asclepius.svg"
+    },
+    {
+      "id": "healthcare/safety-collection-place",
+      "area": "healthcare",
+      "name": "safety-collection-place",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/safety-collection-place.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/safety-collection-place.png"
+      },
+      "source": "https://icons8.com/icons/set/safety-collection-place--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/safety-collection-place.svg"
+    },
+    {
+      "id": "healthcare/safety-shower",
+      "area": "healthcare",
+      "name": "safety-shower",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/safety-shower.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/safety-shower.png"
+      },
+      "source": "https://icons8.com/icons/set/safety-shower--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/safety-shower.svg"
+    },
+    {
+      "id": "healthcare/saliva-test",
+      "area": "healthcare",
+      "name": "saliva-test",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/saliva-test.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/saliva-test.png"
+      },
+      "source": "https://icons8.com/icons/set/saliva-test--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/saliva-test.svg"
+    },
+    {
+      "id": "healthcare/save-the-children",
+      "area": "healthcare",
+      "name": "save-the-children",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/save-the-children.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/save-the-children.png"
+      },
+      "source": "https://icons8.com/icons/set/save-the-children--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/save-the-children.svg"
+    },
+    {
+      "id": "healthcare/scalpel",
+      "area": "healthcare",
+      "name": "scalpel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/scalpel.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/scalpel.png"
+      },
+      "source": "https://icons8.com/icons/set/scalpel--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/scalpel.svg"
+    },
+    {
+      "id": "healthcare/schizophrenia",
+      "area": "healthcare",
+      "name": "schizophrenia",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/schizophrenia.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/schizophrenia.png"
+      },
+      "source": "https://icons8.com/icons/set/schizophrenia--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/schizophrenia.svg"
+    },
+    {
+      "id": "healthcare/set-of-teeth",
+      "area": "healthcare",
+      "name": "set-of-teeth",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/set-of-teeth.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/set-of-teeth.png"
+      },
+      "source": "https://icons8.com/icons/set/set-of-teeth--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/set-of-teeth.svg"
+    },
+    {
+      "id": "healthcare/sharps-disposal",
+      "area": "healthcare",
+      "name": "sharps-disposal",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/sharps-disposal.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/sharps-disposal.png"
+      },
+      "source": "https://icons8.com/icons/set/sharps-disposal--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/sharps-disposal.svg"
+    },
+    {
+      "id": "healthcare/smelling",
+      "area": "healthcare",
+      "name": "smelling",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/smelling.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/smelling.png"
+      },
+      "source": "https://icons8.com/icons/set/smelling--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/smelling.svg"
+    },
+    {
+      "id": "healthcare/smile-with-braces",
+      "area": "healthcare",
+      "name": "smile-with-braces",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/smile-with-braces.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/smile-with-braces.png"
+      },
+      "source": "https://icons8.com/icons/set/smile-with-braces--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/smile-with-braces.svg"
+    },
+    {
+      "id": "healthcare/sneeze",
+      "area": "healthcare",
+      "name": "sneeze",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/sneeze.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/sneeze.png"
+      },
+      "source": "https://icons8.com/icons/set/sneeze--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/sneeze.svg"
+    },
+    {
+      "id": "healthcare/sneezing-in-a-tissue",
+      "area": "healthcare",
+      "name": "sneezing-in-a-tissue",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/sneezing-in-a-tissue.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/sneezing-in-a-tissue.png"
+      },
+      "source": "https://icons8.com/icons/set/sneezing-in-a-tissue--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/sneezing-in-a-tissue.svg"
+    },
+    {
+      "id": "healthcare/sore-point",
+      "area": "healthcare",
+      "name": "sore-point",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/sore-point.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/sore-point.png"
+      },
+      "source": "https://icons8.com/icons/set/sore-point--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/sore-point.svg"
+    },
+    {
+      "id": "healthcare/sphygmomanometer",
+      "area": "healthcare",
+      "name": "sphygmomanometer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/sphygmomanometer.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/sphygmomanometer.png"
+      },
+      "source": "https://icons8.com/icons/set/sphygmomanometer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/sphygmomanometer.svg"
+    },
+    {
+      "id": "healthcare/spine",
+      "area": "healthcare",
+      "name": "spine",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/spine.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/spine.png"
+      },
+      "source": "https://icons8.com/icons/set/spine--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/spine.svg"
+    },
+    {
+      "id": "healthcare/spirometer",
+      "area": "healthcare",
+      "name": "spirometer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/spirometer.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/spirometer.png"
+      },
+      "source": "https://icons8.com/icons/set/spirometer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/spirometer.svg"
+    },
+    {
+      "id": "healthcare/step-length",
+      "area": "healthcare",
+      "name": "step-length",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/step-length.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/step-length.png"
+      },
+      "source": "https://icons8.com/icons/set/step-length--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/step-length.svg"
+    },
+    {
+      "id": "healthcare/stethoscope",
+      "area": "healthcare",
+      "name": "stethoscope",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/stethoscope.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/stethoscope.png"
+      },
+      "source": "https://icons8.com/icons/set/stethoscope--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/stethoscope.svg"
+    },
+    {
+      "id": "healthcare/stomachache",
+      "area": "healthcare",
+      "name": "stomachache",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/stomachache.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/stomachache.png"
+      },
+      "source": "https://icons8.com/icons/set/stomachache--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/stomachache.svg"
+    },
+    {
+      "id": "healthcare/stool-analysis",
+      "area": "healthcare",
+      "name": "stool-analysis",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/stool-analysis.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/stool-analysis.png"
+      },
+      "source": "https://icons8.com/icons/set/stool-analysis--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/stool-analysis.svg"
+    },
+    {
+      "id": "healthcare/straitjacket",
+      "area": "healthcare",
+      "name": "straitjacket",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/straitjacket.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/straitjacket.png"
+      },
+      "source": "https://icons8.com/icons/set/straitjacket--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/straitjacket.svg"
+    },
+    {
+      "id": "healthcare/stretcher",
+      "area": "healthcare",
+      "name": "stretcher",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/stretcher.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/stretcher.png"
+      },
+      "source": "https://icons8.com/icons/set/stretcher--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/stretcher.svg"
+    },
+    {
+      "id": "healthcare/supplement-bottle",
+      "area": "healthcare",
+      "name": "supplement-bottle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/supplement-bottle.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/supplement-bottle.png"
+      },
+      "source": "https://icons8.com/icons/set/supplement-bottle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/supplement-bottle.svg"
+    },
+    {
+      "id": "healthcare/surgery",
+      "area": "healthcare",
+      "name": "surgery",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/surgery.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/surgery.png"
+      },
+      "source": "https://icons8.com/icons/set/surgery--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/surgery.svg"
+    },
+    {
+      "id": "healthcare/surgical-scissors",
+      "area": "healthcare",
+      "name": "surgical-scissors",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/surgical-scissors.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/surgical-scissors.png"
+      },
+      "source": "https://icons8.com/icons/set/surgical-scissors--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/surgical-scissors.svg"
+    },
+    {
+      "id": "healthcare/syringe",
+      "area": "healthcare",
+      "name": "syringe",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/syringe.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/syringe.png"
+      },
+      "source": "https://icons8.com/icons/set/syringe--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/syringe.svg"
+    },
+    {
+      "id": "healthcare/telemedicine",
+      "area": "healthcare",
+      "name": "telemedicine",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/telemedicine.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/telemedicine.png"
+      },
+      "source": "https://icons8.com/icons/set/telemedicine--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/telemedicine.svg"
+    },
+    {
+      "id": "healthcare/therapy",
+      "area": "healthcare",
+      "name": "therapy",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/therapy.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/therapy.png"
+      },
+      "source": "https://icons8.com/icons/set/therapy--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/therapy.svg"
+    },
+    {
+      "id": "healthcare/throat-spray",
+      "area": "healthcare",
+      "name": "throat-spray",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/throat-spray.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/throat-spray.png"
+      },
+      "source": "https://icons8.com/icons/set/throat-spray--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/throat-spray.svg"
+    },
+    {
+      "id": "healthcare/tonometer",
+      "area": "healthcare",
+      "name": "tonometer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/tonometer.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/tonometer.png"
+      },
+      "source": "https://icons8.com/icons/set/tonometer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/tonometer.svg"
+    },
+    {
+      "id": "healthcare/tooth-caries",
+      "area": "healthcare",
+      "name": "tooth-caries",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/tooth-caries.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/tooth-caries.png"
+      },
+      "source": "https://icons8.com/icons/set/tooth-caries--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/tooth-caries.svg"
+    },
+    {
+      "id": "healthcare/tooth-cracked",
+      "area": "healthcare",
+      "name": "tooth-cracked",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/tooth-cracked.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/tooth-cracked.png"
+      },
+      "source": "https://icons8.com/icons/set/tooth-cracked--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/tooth-cracked.svg"
+    },
+    {
+      "id": "healthcare/tooth",
+      "area": "healthcare",
+      "name": "tooth",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/tooth.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/tooth.png"
+      },
+      "source": "https://icons8.com/icons/set/tooth--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/tooth.svg"
+    },
+    {
+      "id": "healthcare/toothache",
+      "area": "healthcare",
+      "name": "toothache",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/toothache.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/toothache.png"
+      },
+      "source": "https://icons8.com/icons/set/toothache--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/toothache.svg"
+    },
+    {
+      "id": "healthcare/toothbrush",
+      "area": "healthcare",
+      "name": "toothbrush",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/toothbrush.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/toothbrush.png"
+      },
+      "source": "https://icons8.com/icons/set/toothbrush--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/toothbrush.svg"
+    },
+    {
+      "id": "healthcare/treatment-list",
+      "area": "healthcare",
+      "name": "treatment-list",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/treatment-list.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/treatment-list.png"
+      },
+      "source": "https://icons8.com/icons/set/treatment-list--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/treatment-list.svg"
+    },
+    {
+      "id": "healthcare/treatment-plan",
+      "area": "healthcare",
+      "name": "treatment-plan",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/treatment-plan.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/treatment-plan.png"
+      },
+      "source": "https://icons8.com/icons/set/treatment-plan--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/treatment-plan.svg"
+    },
+    {
+      "id": "healthcare/tweezers",
+      "area": "healthcare",
+      "name": "tweezers",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/tweezers.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/tweezers.png"
+      },
+      "source": "https://icons8.com/icons/set/tweezers--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/tweezers.svg"
+    },
+    {
+      "id": "healthcare/ultrasound",
+      "area": "healthcare",
+      "name": "ultrasound",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/ultrasound.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/ultrasound.png"
+      },
+      "source": "https://icons8.com/icons/set/ultrasound--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/ultrasound.svg"
+    },
+    {
+      "id": "healthcare/urina-analysis",
+      "area": "healthcare",
+      "name": "urina-analysis",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/urina-analysis.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/urina-analysis.png"
+      },
+      "source": "https://icons8.com/icons/set/urina-analysis--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/urina-analysis.svg"
+    },
+    {
+      "id": "healthcare/urine-collection",
+      "area": "healthcare",
+      "name": "urine-collection",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/urine-collection.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/urine-collection.png"
+      },
+      "source": "https://icons8.com/icons/set/urine-collection--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/urine-collection.svg"
+    },
+    {
+      "id": "healthcare/vaccine-drop",
+      "area": "healthcare",
+      "name": "vaccine-drop",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/vaccine-drop.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/vaccine-drop.png"
+      },
+      "source": "https://icons8.com/icons/set/vaccine-drop--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/vaccine-drop.svg"
+    },
+    {
+      "id": "healthcare/vein",
+      "area": "healthcare",
+      "name": "vein",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/vein.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/vein.png"
+      },
+      "source": "https://icons8.com/icons/set/vein--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/vein.svg"
+    },
+    {
+      "id": "healthcare/virus-research",
+      "area": "healthcare",
+      "name": "virus-research",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/virus-research.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/virus-research.png"
+      },
+      "source": "https://icons8.com/icons/set/virus-research--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/virus-research.svg"
+    },
+    {
+      "id": "healthcare/virus",
+      "area": "healthcare",
+      "name": "virus",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/virus.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/virus.png"
+      },
+      "source": "https://icons8.com/icons/set/virus--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/virus.svg"
+    },
+    {
+      "id": "healthcare/vomiting-in-the-toilet",
+      "area": "healthcare",
+      "name": "vomiting-in-the-toilet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/vomiting-in-the-toilet.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/vomiting-in-the-toilet.png"
+      },
+      "source": "https://icons8.com/icons/set/vomiting-in-the-toilet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/vomiting-in-the-toilet.svg"
+    },
+    {
+      "id": "healthcare/walking-stick",
+      "area": "healthcare",
+      "name": "walking-stick",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/walking-stick.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/walking-stick.png"
+      },
+      "source": "https://icons8.com/icons/set/walking-stick--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/walking-stick.svg"
+    },
+    {
+      "id": "healthcare/weight-care",
+      "area": "healthcare",
+      "name": "weight-care",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/weight-care.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/weight-care.png"
+      },
+      "source": "https://icons8.com/icons/set/weight-care--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/weight-care.svg"
+    },
+    {
+      "id": "healthcare/wheelchair",
+      "area": "healthcare",
+      "name": "wheelchair",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/wheelchair.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/wheelchair.png"
+      },
+      "source": "https://icons8.com/icons/set/wheelchair--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/wheelchair.svg"
+    },
+    {
+      "id": "healthcare/wooden-massagetable",
+      "area": "healthcare",
+      "name": "wooden-massagetable",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/wooden-massagetable.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/wooden-massagetable.png"
+      },
+      "source": "https://icons8.com/icons/set/wooden-massagetable--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/wooden-massagetable.svg"
+    },
+    {
+      "id": "healthcare/world-health-organization",
+      "area": "healthcare",
+      "name": "world-health-organization",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/world-health-organization.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/world-health-organization.png"
+      },
+      "source": "https://icons8.com/icons/set/world-health-organization--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/world-health-organization.svg"
+    },
+    {
+      "id": "healthcare/wound",
+      "area": "healthcare",
+      "name": "wound",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/healthcare/wound.png",
+        "96": "/icons8-library/ios-filled/96/healthcare/wound.png"
+      },
+      "source": "https://icons8.com/icons/set/wound--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/healthcare/wound.svg"
     }
   ]
 }

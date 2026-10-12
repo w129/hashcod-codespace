@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 3478,
+  "count": 3579,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -41740,6 +41740,1218 @@
       },
       "source": "https://icons8.com/icons/set/wound--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/healthcare/wound.svg"
+    },
+    {
+      "id": "holidays/autumn-candle",
+      "area": "holidays",
+      "name": "autumn-candle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/autumn-candle.png",
+        "96": "/icons8-library/ios-filled/96/holidays/autumn-candle.png"
+      },
+      "source": "https://icons8.com/icons/set/autumn-candle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/autumn-candle.svg"
+    },
+    {
+      "id": "holidays/bat",
+      "area": "holidays",
+      "name": "bat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/bat.png",
+        "96": "/icons8-library/ios-filled/96/holidays/bat.png"
+      },
+      "source": "https://icons8.com/icons/set/bat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/bat.svg"
+    },
+    {
+      "id": "holidays/bell",
+      "area": "holidays",
+      "name": "bell",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/bell.png",
+        "96": "/icons8-library/ios-filled/96/holidays/bell.png"
+      },
+      "source": "https://icons8.com/icons/set/bell--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/bell.svg"
+    },
+    {
+      "id": "holidays/bride",
+      "area": "holidays",
+      "name": "bride",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/bride.png",
+        "96": "/icons8-library/ios-filled/96/holidays/bride.png"
+      },
+      "source": "https://icons8.com/icons/set/bride--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/bride.svg"
+    },
+    {
+      "id": "holidays/candy-cane",
+      "area": "holidays",
+      "name": "candy-cane",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/candy-cane.png",
+        "96": "/icons8-library/ios-filled/96/holidays/candy-cane.png"
+      },
+      "source": "https://icons8.com/icons/set/candy-cane--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/candy-cane.svg"
+    },
+    {
+      "id": "holidays/champagne",
+      "area": "holidays",
+      "name": "champagne",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/champagne.png",
+        "96": "/icons8-library/ios-filled/96/holidays/champagne.png"
+      },
+      "source": "https://icons8.com/icons/set/champagne--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/champagne.svg"
+    },
+    {
+      "id": "holidays/christmas-ball",
+      "area": "holidays",
+      "name": "christmas-ball",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/christmas-ball.png",
+        "96": "/icons8-library/ios-filled/96/holidays/christmas-ball.png"
+      },
+      "source": "https://icons8.com/icons/set/christmas-ball--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/christmas-ball.svg"
+    },
+    {
+      "id": "holidays/christmas-candle--v2",
+      "area": "holidays",
+      "name": "christmas-candle--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/christmas-candle--v2.png",
+        "96": "/icons8-library/ios-filled/96/holidays/christmas-candle--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/christmas-candle--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/christmas-candle--v2.svg"
+    },
+    {
+      "id": "holidays/christmas-candle",
+      "area": "holidays",
+      "name": "christmas-candle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/christmas-candle.png",
+        "96": "/icons8-library/ios-filled/96/holidays/christmas-candle.png"
+      },
+      "source": "https://icons8.com/icons/set/christmas-candle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/christmas-candle.svg"
+    },
+    {
+      "id": "holidays/christmas-candy",
+      "area": "holidays",
+      "name": "christmas-candy",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/christmas-candy.png",
+        "96": "/icons8-library/ios-filled/96/holidays/christmas-candy.png"
+      },
+      "source": "https://icons8.com/icons/set/christmas-candy--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/christmas-candy.svg"
+    },
+    {
+      "id": "holidays/christmas-gift",
+      "area": "holidays",
+      "name": "christmas-gift",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/christmas-gift.png",
+        "96": "/icons8-library/ios-filled/96/holidays/christmas-gift.png"
+      },
+      "source": "https://icons8.com/icons/set/christmas-gift--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/christmas-gift.svg"
+    },
+    {
+      "id": "holidays/christmas-mitten",
+      "area": "holidays",
+      "name": "christmas-mitten",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/christmas-mitten.png",
+        "96": "/icons8-library/ios-filled/96/holidays/christmas-mitten.png"
+      },
+      "source": "https://icons8.com/icons/set/christmas-mitten--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/christmas-mitten.svg"
+    },
+    {
+      "id": "holidays/christmas-penguin",
+      "area": "holidays",
+      "name": "christmas-penguin",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/christmas-penguin.png",
+        "96": "/icons8-library/ios-filled/96/holidays/christmas-penguin.png"
+      },
+      "source": "https://icons8.com/icons/set/christmas-penguin--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/christmas-penguin.svg"
+    },
+    {
+      "id": "holidays/christmas-star",
+      "area": "holidays",
+      "name": "christmas-star",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/christmas-star.png",
+        "96": "/icons8-library/ios-filled/96/holidays/christmas-star.png"
+      },
+      "source": "https://icons8.com/icons/set/christmas-star--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/christmas-star.svg"
+    },
+    {
+      "id": "holidays/christmas-stocking--v2",
+      "area": "holidays",
+      "name": "christmas-stocking--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/christmas-stocking--v2.png",
+        "96": "/icons8-library/ios-filled/96/holidays/christmas-stocking--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/christmas-stocking--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/christmas-stocking--v2.svg"
+    },
+    {
+      "id": "holidays/christmas-stocking",
+      "area": "holidays",
+      "name": "christmas-stocking",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/christmas-stocking.png",
+        "96": "/icons8-library/ios-filled/96/holidays/christmas-stocking.png"
+      },
+      "source": "https://icons8.com/icons/set/christmas-stocking--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/christmas-stocking.svg"
+    },
+    {
+      "id": "holidays/christmas-tree",
+      "area": "holidays",
+      "name": "christmas-tree",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/christmas-tree.png",
+        "96": "/icons8-library/ios-filled/96/holidays/christmas-tree.png"
+      },
+      "source": "https://icons8.com/icons/set/christmas-tree--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/christmas-tree.svg"
+    },
+    {
+      "id": "holidays/cinnamon-sticks",
+      "area": "holidays",
+      "name": "cinnamon-sticks",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/cinnamon-sticks.png",
+        "96": "/icons8-library/ios-filled/96/holidays/cinnamon-sticks.png"
+      },
+      "source": "https://icons8.com/icons/set/cinnamon-sticks--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/cinnamon-sticks.svg"
+    },
+    {
+      "id": "holidays/coffin",
+      "area": "holidays",
+      "name": "coffin",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/coffin.png",
+        "96": "/icons8-library/ios-filled/96/holidays/coffin.png"
+      },
+      "source": "https://icons8.com/icons/set/coffin--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/coffin.svg"
+    },
+    {
+      "id": "holidays/confetti",
+      "area": "holidays",
+      "name": "confetti",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/confetti.png",
+        "96": "/icons8-library/ios-filled/96/holidays/confetti.png"
+      },
+      "source": "https://icons8.com/icons/set/confetti--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/confetti.svg"
+    },
+    {
+      "id": "holidays/cruse",
+      "area": "holidays",
+      "name": "cruse",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/cruse.png",
+        "96": "/icons8-library/ios-filled/96/holidays/cruse.png"
+      },
+      "source": "https://icons8.com/icons/set/cruse--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/cruse.svg"
+    },
+    {
+      "id": "holidays/cute-monster",
+      "area": "holidays",
+      "name": "cute-monster",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/cute-monster.png",
+        "96": "/icons8-library/ios-filled/96/holidays/cute-monster.png"
+      },
+      "source": "https://icons8.com/icons/set/cute-monster--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/cute-monster.svg"
+    },
+    {
+      "id": "holidays/decorating-christmas-tree",
+      "area": "holidays",
+      "name": "decorating-christmas-tree",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/decorating-christmas-tree.png",
+        "96": "/icons8-library/ios-filled/96/holidays/decorating-christmas-tree.png"
+      },
+      "source": "https://icons8.com/icons/set/decorating-christmas-tree--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/decorating-christmas-tree.svg"
+    },
+    {
+      "id": "holidays/demon-mouth",
+      "area": "holidays",
+      "name": "demon-mouth",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/demon-mouth.png",
+        "96": "/icons8-library/ios-filled/96/holidays/demon-mouth.png"
+      },
+      "source": "https://icons8.com/icons/set/demon-mouth--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/demon-mouth.svg"
+    },
+    {
+      "id": "holidays/dreidel",
+      "area": "holidays",
+      "name": "dreidel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/dreidel.png",
+        "96": "/icons8-library/ios-filled/96/holidays/dreidel.png"
+      },
+      "source": "https://icons8.com/icons/set/dreidel--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/dreidel.svg"
+    },
+    {
+      "id": "holidays/easter-cake",
+      "area": "holidays",
+      "name": "easter-cake",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/easter-cake.png",
+        "96": "/icons8-library/ios-filled/96/holidays/easter-cake.png"
+      },
+      "source": "https://icons8.com/icons/set/easter-cake--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/easter-cake.svg"
+    },
+    {
+      "id": "holidays/easter-egg",
+      "area": "holidays",
+      "name": "easter-egg",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/easter-egg.png",
+        "96": "/icons8-library/ios-filled/96/holidays/easter-egg.png"
+      },
+      "source": "https://icons8.com/icons/set/easter-egg--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/easter-egg.svg"
+    },
+    {
+      "id": "holidays/easter-eggs",
+      "area": "holidays",
+      "name": "easter-eggs",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/easter-eggs.png",
+        "96": "/icons8-library/ios-filled/96/holidays/easter-eggs.png"
+      },
+      "source": "https://icons8.com/icons/set/easter-eggs--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/easter-eggs.svg"
+    },
+    {
+      "id": "holidays/easter-rabbit",
+      "area": "holidays",
+      "name": "easter-rabbit",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/easter-rabbit.png",
+        "96": "/icons8-library/ios-filled/96/holidays/easter-rabbit.png"
+      },
+      "source": "https://icons8.com/icons/set/easter-rabbit--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/easter-rabbit.svg"
+    },
+    {
+      "id": "holidays/elf",
+      "area": "holidays",
+      "name": "elf",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/elf.png",
+        "96": "/icons8-library/ios-filled/96/holidays/elf.png"
+      },
+      "source": "https://icons8.com/icons/set/elf--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/elf.svg"
+    },
+    {
+      "id": "holidays/engagement-ring",
+      "area": "holidays",
+      "name": "engagement-ring",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/engagement-ring.png",
+        "96": "/icons8-library/ios-filled/96/holidays/engagement-ring.png"
+      },
+      "source": "https://icons8.com/icons/set/engagement-ring--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/engagement-ring.svg"
+    },
+    {
+      "id": "holidays/festival",
+      "area": "holidays",
+      "name": "festival",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/festival.png",
+        "96": "/icons8-library/ios-filled/96/holidays/festival.png"
+      },
+      "source": "https://icons8.com/icons/set/festival--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/festival.svg"
+    },
+    {
+      "id": "holidays/fireplace",
+      "area": "holidays",
+      "name": "fireplace",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/fireplace.png",
+        "96": "/icons8-library/ios-filled/96/holidays/fireplace.png"
+      },
+      "source": "https://icons8.com/icons/set/fireplace--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/fireplace.svg"
+    },
+    {
+      "id": "holidays/firework--v2",
+      "area": "holidays",
+      "name": "firework--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/firework--v2.png",
+        "96": "/icons8-library/ios-filled/96/holidays/firework--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/firework--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/firework--v2.svg"
+    },
+    {
+      "id": "holidays/firework-explosion",
+      "area": "holidays",
+      "name": "firework-explosion",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/firework-explosion.png",
+        "96": "/icons8-library/ios-filled/96/holidays/firework-explosion.png"
+      },
+      "source": "https://icons8.com/icons/set/firework-explosion--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/firework-explosion.svg"
+    },
+    {
+      "id": "holidays/firework",
+      "area": "holidays",
+      "name": "firework",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/firework.png",
+        "96": "/icons8-library/ios-filled/96/holidays/firework.png"
+      },
+      "source": "https://icons8.com/icons/set/firework--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/firework.svg"
+    },
+    {
+      "id": "holidays/frankensteins-monster",
+      "area": "holidays",
+      "name": "frankensteins-monster",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/frankensteins-monster.png",
+        "96": "/icons8-library/ios-filled/96/holidays/frankensteins-monster.png"
+      },
+      "source": "https://icons8.com/icons/set/frankensteins-monster--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/frankensteins-monster.svg"
+    },
+    {
+      "id": "holidays/ghost",
+      "area": "holidays",
+      "name": "ghost",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/ghost.png",
+        "96": "/icons8-library/ios-filled/96/holidays/ghost.png"
+      },
+      "source": "https://icons8.com/icons/set/ghost--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/ghost.svg"
+    },
+    {
+      "id": "holidays/gingerbread-man--v2",
+      "area": "holidays",
+      "name": "gingerbread-man--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/gingerbread-man--v2.png",
+        "96": "/icons8-library/ios-filled/96/holidays/gingerbread-man--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/gingerbread-man--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/gingerbread-man--v2.svg"
+    },
+    {
+      "id": "holidays/gingerbread-man",
+      "area": "holidays",
+      "name": "gingerbread-man",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/gingerbread-man.png",
+        "96": "/icons8-library/ios-filled/96/holidays/gingerbread-man.png"
+      },
+      "source": "https://icons8.com/icons/set/gingerbread-man--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/gingerbread-man.svg"
+    },
+    {
+      "id": "holidays/grave",
+      "area": "holidays",
+      "name": "grave",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/grave.png",
+        "96": "/icons8-library/ios-filled/96/holidays/grave.png"
+      },
+      "source": "https://icons8.com/icons/set/grave--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/grave.svg"
+    },
+    {
+      "id": "holidays/grim-reaper",
+      "area": "holidays",
+      "name": "grim-reaper",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/grim-reaper.png",
+        "96": "/icons8-library/ios-filled/96/holidays/grim-reaper.png"
+      },
+      "source": "https://icons8.com/icons/set/grim-reaper--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/grim-reaper.svg"
+    },
+    {
+      "id": "holidays/grinch",
+      "area": "holidays",
+      "name": "grinch",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/grinch.png",
+        "96": "/icons8-library/ios-filled/96/holidays/grinch.png"
+      },
+      "source": "https://icons8.com/icons/set/grinch--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/grinch.svg"
+    },
+    {
+      "id": "holidays/groom",
+      "area": "holidays",
+      "name": "groom",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/groom.png",
+        "96": "/icons8-library/ios-filled/96/holidays/groom.png"
+      },
+      "source": "https://icons8.com/icons/set/groom--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/groom.svg"
+    },
+    {
+      "id": "holidays/halloween-candy",
+      "area": "holidays",
+      "name": "halloween-candy",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/halloween-candy.png",
+        "96": "/icons8-library/ios-filled/96/holidays/halloween-candy.png"
+      },
+      "source": "https://icons8.com/icons/set/halloween-candy--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/halloween-candy.svg"
+    },
+    {
+      "id": "holidays/hanukkah-donut",
+      "area": "holidays",
+      "name": "hanukkah-donut",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/hanukkah-donut.png",
+        "96": "/icons8-library/ios-filled/96/holidays/hanukkah-donut.png"
+      },
+      "source": "https://icons8.com/icons/set/hanukkah-donut--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/hanukkah-donut.svg"
+    },
+    {
+      "id": "holidays/headstone",
+      "area": "holidays",
+      "name": "headstone",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/headstone.png",
+        "96": "/icons8-library/ios-filled/96/holidays/headstone.png"
+      },
+      "source": "https://icons8.com/icons/set/headstone--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/headstone.svg"
+    },
+    {
+      "id": "holidays/heart-border",
+      "area": "holidays",
+      "name": "heart-border",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/heart-border.png",
+        "96": "/icons8-library/ios-filled/96/holidays/heart-border.png"
+      },
+      "source": "https://icons8.com/icons/set/heart-border--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/heart-border.svg"
+    },
+    {
+      "id": "holidays/heart-cross",
+      "area": "holidays",
+      "name": "heart-cross",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/heart-cross.png",
+        "96": "/icons8-library/ios-filled/96/holidays/heart-cross.png"
+      },
+      "source": "https://icons8.com/icons/set/heart-cross--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/heart-cross.svg"
+    },
+    {
+      "id": "holidays/holy-bible",
+      "area": "holidays",
+      "name": "holy-bible",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/holy-bible.png",
+        "96": "/icons8-library/ios-filled/96/holidays/holy-bible.png"
+      },
+      "source": "https://icons8.com/icons/set/holy-bible--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/holy-bible.svg"
+    },
+    {
+      "id": "holidays/honeymoon",
+      "area": "holidays",
+      "name": "honeymoon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/honeymoon.png",
+        "96": "/icons8-library/ios-filled/96/holidays/honeymoon.png"
+      },
+      "source": "https://icons8.com/icons/set/honeymoon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/honeymoon.svg"
+    },
+    {
+      "id": "holidays/ice-skate",
+      "area": "holidays",
+      "name": "ice-skate",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/ice-skate.png",
+        "96": "/icons8-library/ios-filled/96/holidays/ice-skate.png"
+      },
+      "source": "https://icons8.com/icons/set/ice-skate--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/ice-skate.svg"
+    },
+    {
+      "id": "holidays/invitation",
+      "area": "holidays",
+      "name": "invitation",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/invitation.png",
+        "96": "/icons8-library/ios-filled/96/holidays/invitation.png"
+      },
+      "source": "https://icons8.com/icons/set/invitation--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/invitation.svg"
+    },
+    {
+      "id": "holidays/jason-voorhees",
+      "area": "holidays",
+      "name": "jason-voorhees",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/jason-voorhees.png",
+        "96": "/icons8-library/ios-filled/96/holidays/jason-voorhees.png"
+      },
+      "source": "https://icons8.com/icons/set/jason-voorhees--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/jason-voorhees.svg"
+    },
+    {
+      "id": "holidays/jingle-bell--v2",
+      "area": "holidays",
+      "name": "jingle-bell--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/jingle-bell--v2.png",
+        "96": "/icons8-library/ios-filled/96/holidays/jingle-bell--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/jingle-bell--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/jingle-bell--v2.svg"
+    },
+    {
+      "id": "holidays/jingle-bell",
+      "area": "holidays",
+      "name": "jingle-bell",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/jingle-bell.png",
+        "96": "/icons8-library/ios-filled/96/holidays/jingle-bell.png"
+      },
+      "source": "https://icons8.com/icons/set/jingle-bell--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/jingle-bell.svg"
+    },
+    {
+      "id": "holidays/memorial-day",
+      "area": "holidays",
+      "name": "memorial-day",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/memorial-day.png",
+        "96": "/icons8-library/ios-filled/96/holidays/memorial-day.png"
+      },
+      "source": "https://icons8.com/icons/set/memorial-day--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/memorial-day.svg"
+    },
+    {
+      "id": "holidays/monster-face",
+      "area": "holidays",
+      "name": "monster-face",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/monster-face.png",
+        "96": "/icons8-library/ios-filled/96/holidays/monster-face.png"
+      },
+      "source": "https://icons8.com/icons/set/monster-face--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/monster-face.svg"
+    },
+    {
+      "id": "holidays/monster-mouth",
+      "area": "holidays",
+      "name": "monster-mouth",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/monster-mouth.png",
+        "96": "/icons8-library/ios-filled/96/holidays/monster-mouth.png"
+      },
+      "source": "https://icons8.com/icons/set/monster-mouth--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/monster-mouth.svg"
+    },
+    {
+      "id": "holidays/mummy",
+      "area": "holidays",
+      "name": "mummy",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/mummy.png",
+        "96": "/icons8-library/ios-filled/96/holidays/mummy.png"
+      },
+      "source": "https://icons8.com/icons/set/mummy--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/mummy.svg"
+    },
+    {
+      "id": "holidays/nativity",
+      "area": "holidays",
+      "name": "nativity",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/nativity.png",
+        "96": "/icons8-library/ios-filled/96/holidays/nativity.png"
+      },
+      "source": "https://icons8.com/icons/set/nativity--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/nativity.svg"
+    },
+    {
+      "id": "holidays/newlyweds",
+      "area": "holidays",
+      "name": "newlyweds",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/newlyweds.png",
+        "96": "/icons8-library/ios-filled/96/holidays/newlyweds.png"
+      },
+      "source": "https://icons8.com/icons/set/newlyweds--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/newlyweds.svg"
+    },
+    {
+      "id": "holidays/pumpkin",
+      "area": "holidays",
+      "name": "pumpkin",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/pumpkin.png",
+        "96": "/icons8-library/ios-filled/96/holidays/pumpkin.png"
+      },
+      "source": "https://icons8.com/icons/set/pumpkin--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/pumpkin.svg"
+    },
+    {
+      "id": "holidays/pussy-willow",
+      "area": "holidays",
+      "name": "pussy-willow",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/pussy-willow.png",
+        "96": "/icons8-library/ios-filled/96/holidays/pussy-willow.png"
+      },
+      "source": "https://icons8.com/icons/set/pussy-willow--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/pussy-willow.svg"
+    },
+    {
+      "id": "holidays/reindeer",
+      "area": "holidays",
+      "name": "reindeer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/reindeer.png",
+        "96": "/icons8-library/ios-filled/96/holidays/reindeer.png"
+      },
+      "source": "https://icons8.com/icons/set/reindeer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/reindeer.svg"
+    },
+    {
+      "id": "holidays/romantic-place",
+      "area": "holidays",
+      "name": "romantic-place",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/romantic-place.png",
+        "96": "/icons8-library/ios-filled/96/holidays/romantic-place.png"
+      },
+      "source": "https://icons8.com/icons/set/romantic-place--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/romantic-place.svg"
+    },
+    {
+      "id": "holidays/santa",
+      "area": "holidays",
+      "name": "santa",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/santa.png",
+        "96": "/icons8-library/ios-filled/96/holidays/santa.png"
+      },
+      "source": "https://icons8.com/icons/set/santa--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/santa.svg"
+    },
+    {
+      "id": "holidays/santas-hat",
+      "area": "holidays",
+      "name": "santas-hat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/santas-hat.png",
+        "96": "/icons8-library/ios-filled/96/holidays/santas-hat.png"
+      },
+      "source": "https://icons8.com/icons/set/santas-hat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/santas-hat.svg"
+    },
+    {
+      "id": "holidays/scary-hand",
+      "area": "holidays",
+      "name": "scary-hand",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/scary-hand.png",
+        "96": "/icons8-library/ios-filled/96/holidays/scary-hand.png"
+      },
+      "source": "https://icons8.com/icons/set/scary-hand--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/scary-hand.svg"
+    },
+    {
+      "id": "holidays/scary-tree",
+      "area": "holidays",
+      "name": "scary-tree",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/scary-tree.png",
+        "96": "/icons8-library/ios-filled/96/holidays/scary-tree.png"
+      },
+      "source": "https://icons8.com/icons/set/scary-tree--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/scary-tree.svg"
+    },
+    {
+      "id": "holidays/scream",
+      "area": "holidays",
+      "name": "scream",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/scream.png",
+        "96": "/icons8-library/ios-filled/96/holidays/scream.png"
+      },
+      "source": "https://icons8.com/icons/set/scream--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/scream.svg"
+    },
+    {
+      "id": "holidays/sled",
+      "area": "holidays",
+      "name": "sled",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/sled.png",
+        "96": "/icons8-library/ios-filled/96/holidays/sled.png"
+      },
+      "source": "https://icons8.com/icons/set/sled--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/sled.svg"
+    },
+    {
+      "id": "holidays/sleigh",
+      "area": "holidays",
+      "name": "sleigh",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/sleigh.png",
+        "96": "/icons8-library/ios-filled/96/holidays/sleigh.png"
+      },
+      "source": "https://icons8.com/icons/set/sleigh--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/sleigh.svg"
+    },
+    {
+      "id": "holidays/small-hearts",
+      "area": "holidays",
+      "name": "small-hearts",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/small-hearts.png",
+        "96": "/icons8-library/ios-filled/96/holidays/small-hearts.png"
+      },
+      "source": "https://icons8.com/icons/set/small-hearts--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/small-hearts.svg"
+    },
+    {
+      "id": "holidays/snowflake",
+      "area": "holidays",
+      "name": "snowflake",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/snowflake.png",
+        "96": "/icons8-library/ios-filled/96/holidays/snowflake.png"
+      },
+      "source": "https://icons8.com/icons/set/snowflake--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/snowflake.svg"
+    },
+    {
+      "id": "holidays/snowman",
+      "area": "holidays",
+      "name": "snowman",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/snowman.png",
+        "96": "/icons8-library/ios-filled/96/holidays/snowman.png"
+      },
+      "source": "https://icons8.com/icons/set/snowman--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/snowman.svg"
+    },
+    {
+      "id": "holidays/sparkler",
+      "area": "holidays",
+      "name": "sparkler",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/sparkler.png",
+        "96": "/icons8-library/ios-filled/96/holidays/sparkler.png"
+      },
+      "source": "https://icons8.com/icons/set/sparkler--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/sparkler.svg"
+    },
+    {
+      "id": "holidays/sparkles",
+      "area": "holidays",
+      "name": "sparkles",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/sparkles.png",
+        "96": "/icons8-library/ios-filled/96/holidays/sparkles.png"
+      },
+      "source": "https://icons8.com/icons/set/sparkles--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/sparkles.svg"
+    },
+    {
+      "id": "holidays/sparkling--v2",
+      "area": "holidays",
+      "name": "sparkling--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/sparkling--v2.png",
+        "96": "/icons8-library/ios-filled/96/holidays/sparkling--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/sparkling--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/sparkling--v2.svg"
+    },
+    {
+      "id": "holidays/sparkling",
+      "area": "holidays",
+      "name": "sparkling",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/sparkling.png",
+        "96": "/icons8-library/ios-filled/96/holidays/sparkling.png"
+      },
+      "source": "https://icons8.com/icons/set/sparkling--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/sparkling.svg"
+    },
+    {
+      "id": "holidays/spider",
+      "area": "holidays",
+      "name": "spider",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/spider.png",
+        "96": "/icons8-library/ios-filled/96/holidays/spider.png"
+      },
+      "source": "https://icons8.com/icons/set/spider--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/spider.svg"
+    },
+    {
+      "id": "holidays/spiderweb",
+      "area": "holidays",
+      "name": "spiderweb",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/spiderweb.png",
+        "96": "/icons8-library/ios-filled/96/holidays/spiderweb.png"
+      },
+      "source": "https://icons8.com/icons/set/spiderweb--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/spiderweb.svg"
+    },
+    {
+      "id": "holidays/staff-stick",
+      "area": "holidays",
+      "name": "staff-stick",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/staff-stick.png",
+        "96": "/icons8-library/ios-filled/96/holidays/staff-stick.png"
+      },
+      "source": "https://icons8.com/icons/set/staff-stick--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/staff-stick.svg"
+    },
+    {
+      "id": "holidays/star-of-bethlehem",
+      "area": "holidays",
+      "name": "star-of-bethlehem",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/star-of-bethlehem.png",
+        "96": "/icons8-library/ios-filled/96/holidays/star-of-bethlehem.png"
+      },
+      "source": "https://icons8.com/icons/set/star-of-bethlehem--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/star-of-bethlehem.svg"
+    },
+    {
+      "id": "holidays/thanksgiving-food",
+      "area": "holidays",
+      "name": "thanksgiving-food",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/thanksgiving-food.png",
+        "96": "/icons8-library/ios-filled/96/holidays/thanksgiving-food.png"
+      },
+      "source": "https://icons8.com/icons/set/thanksgiving-food--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/thanksgiving-food.svg"
+    },
+    {
+      "id": "holidays/thriller",
+      "area": "holidays",
+      "name": "thriller",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/thriller.png",
+        "96": "/icons8-library/ios-filled/96/holidays/thriller.png"
+      },
+      "source": "https://icons8.com/icons/set/thriller--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/thriller.svg"
+    },
+    {
+      "id": "holidays/two-hearts",
+      "area": "holidays",
+      "name": "two-hearts",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/two-hearts.png",
+        "96": "/icons8-library/ios-filled/96/holidays/two-hearts.png"
+      },
+      "source": "https://icons8.com/icons/set/two-hearts--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/two-hearts.svg"
+    },
+    {
+      "id": "holidays/vampire",
+      "area": "holidays",
+      "name": "vampire",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/vampire.png",
+        "96": "/icons8-library/ios-filled/96/holidays/vampire.png"
+      },
+      "source": "https://icons8.com/icons/set/vampire--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/vampire.svg"
+    },
+    {
+      "id": "holidays/wedding-cake",
+      "area": "holidays",
+      "name": "wedding-cake",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/wedding-cake.png",
+        "96": "/icons8-library/ios-filled/96/holidays/wedding-cake.png"
+      },
+      "source": "https://icons8.com/icons/set/wedding-cake--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/wedding-cake.svg"
+    },
+    {
+      "id": "holidays/wedding-day",
+      "area": "holidays",
+      "name": "wedding-day",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/wedding-day.png",
+        "96": "/icons8-library/ios-filled/96/holidays/wedding-day.png"
+      },
+      "source": "https://icons8.com/icons/set/wedding-day--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/wedding-day.svg"
+    },
+    {
+      "id": "holidays/wedding-gift",
+      "area": "holidays",
+      "name": "wedding-gift",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/wedding-gift.png",
+        "96": "/icons8-library/ios-filled/96/holidays/wedding-gift.png"
+      },
+      "source": "https://icons8.com/icons/set/wedding-gift--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/wedding-gift.svg"
+    },
+    {
+      "id": "holidays/wedding-photo",
+      "area": "holidays",
+      "name": "wedding-photo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/wedding-photo.png",
+        "96": "/icons8-library/ios-filled/96/holidays/wedding-photo.png"
+      },
+      "source": "https://icons8.com/icons/set/wedding-photo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/wedding-photo.svg"
+    },
+    {
+      "id": "holidays/wedding-rings",
+      "area": "holidays",
+      "name": "wedding-rings",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/wedding-rings.png",
+        "96": "/icons8-library/ios-filled/96/holidays/wedding-rings.png"
+      },
+      "source": "https://icons8.com/icons/set/wedding-rings--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/wedding-rings.svg"
+    },
+    {
+      "id": "holidays/wedding-travel",
+      "area": "holidays",
+      "name": "wedding-travel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/wedding-travel.png",
+        "96": "/icons8-library/ios-filled/96/holidays/wedding-travel.png"
+      },
+      "source": "https://icons8.com/icons/set/wedding-travel--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/wedding-travel.svg"
+    },
+    {
+      "id": "holidays/werewolf",
+      "area": "holidays",
+      "name": "werewolf",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/werewolf.png",
+        "96": "/icons8-library/ios-filled/96/holidays/werewolf.png"
+      },
+      "source": "https://icons8.com/icons/set/werewolf--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/werewolf.svg"
+    },
+    {
+      "id": "holidays/wishbone--v2",
+      "area": "holidays",
+      "name": "wishbone--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/wishbone--v2.png",
+        "96": "/icons8-library/ios-filled/96/holidays/wishbone--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/wishbone--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/wishbone--v2.svg"
+    },
+    {
+      "id": "holidays/wishbone--v3",
+      "area": "holidays",
+      "name": "wishbone--v3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/wishbone--v3.png",
+        "96": "/icons8-library/ios-filled/96/holidays/wishbone--v3.png"
+      },
+      "source": "https://icons8.com/icons/set/wishbone--v3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/wishbone--v3.svg"
+    },
+    {
+      "id": "holidays/wishbone",
+      "area": "holidays",
+      "name": "wishbone",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/wishbone.png",
+        "96": "/icons8-library/ios-filled/96/holidays/wishbone.png"
+      },
+      "source": "https://icons8.com/icons/set/wishbone--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/wishbone.svg"
+    },
+    {
+      "id": "holidays/witch",
+      "area": "holidays",
+      "name": "witch",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/witch.png",
+        "96": "/icons8-library/ios-filled/96/holidays/witch.png"
+      },
+      "source": "https://icons8.com/icons/set/witch--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/witch.svg"
+    },
+    {
+      "id": "holidays/wizard",
+      "area": "holidays",
+      "name": "wizard",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/wizard.png",
+        "96": "/icons8-library/ios-filled/96/holidays/wizard.png"
+      },
+      "source": "https://icons8.com/icons/set/wizard--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/wizard.svg"
+    },
+    {
+      "id": "holidays/zombie",
+      "area": "holidays",
+      "name": "zombie",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/zombie.png",
+        "96": "/icons8-library/ios-filled/96/holidays/zombie.png"
+      },
+      "source": "https://icons8.com/icons/set/zombie--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/zombie.svg"
     }
   ]
 }

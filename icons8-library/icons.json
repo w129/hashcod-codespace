@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 1874,
+  "count": 1911,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -22492,6 +22492,450 @@
       },
       "source": "https://icons8.com/icons/set/zipper--v6--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/diy/zipper--v6.svg"
+    },
+    {
+      "id": "drinks/bar",
+      "area": "drinks",
+      "name": "bar",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/drinks/bar.png",
+        "96": "/icons8-library/ios-filled/96/drinks/bar.png"
+      },
+      "source": "https://icons8.com/icons/set/bar--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/drinks/bar.svg"
+    },
+    {
+      "id": "drinks/bavarian-wheat-beer",
+      "area": "drinks",
+      "name": "bavarian-wheat-beer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/drinks/bavarian-wheat-beer.png",
+        "96": "/icons8-library/ios-filled/96/drinks/bavarian-wheat-beer.png"
+      },
+      "source": "https://icons8.com/icons/set/bavarian-wheat-beer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/drinks/bavarian-wheat-beer.svg"
+    },
+    {
+      "id": "drinks/beer-bottle-cap",
+      "area": "drinks",
+      "name": "beer-bottle-cap",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/drinks/beer-bottle-cap.png",
+        "96": "/icons8-library/ios-filled/96/drinks/beer-bottle-cap.png"
+      },
+      "source": "https://icons8.com/icons/set/beer-bottle-cap--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/drinks/beer-bottle-cap.svg"
+    },
+    {
+      "id": "drinks/beer-bottle",
+      "area": "drinks",
+      "name": "beer-bottle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/drinks/beer-bottle.png",
+        "96": "/icons8-library/ios-filled/96/drinks/beer-bottle.png"
+      },
+      "source": "https://icons8.com/icons/set/beer-bottle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/drinks/beer-bottle.svg"
+    },
+    {
+      "id": "drinks/beer-can",
+      "area": "drinks",
+      "name": "beer-can",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/drinks/beer-can.png",
+        "96": "/icons8-library/ios-filled/96/drinks/beer-can.png"
+      },
+      "source": "https://icons8.com/icons/set/beer-can--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/drinks/beer-can.svg"
+    },
+    {
+      "id": "drinks/beer-glass",
+      "area": "drinks",
+      "name": "beer-glass",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/drinks/beer-glass.png",
+        "96": "/icons8-library/ios-filled/96/drinks/beer-glass.png"
+      },
+      "source": "https://icons8.com/icons/set/beer-glass--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/drinks/beer-glass.svg"
+    },
+    {
+      "id": "drinks/beer-keg",
+      "area": "drinks",
+      "name": "beer-keg",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/drinks/beer-keg.png",
+        "96": "/icons8-library/ios-filled/96/drinks/beer-keg.png"
+      },
+      "source": "https://icons8.com/icons/set/beer-keg--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/drinks/beer-keg.svg"
+    },
+    {
+      "id": "drinks/beer-pump",
+      "area": "drinks",
+      "name": "beer-pump",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/drinks/beer-pump.png",
+        "96": "/icons8-library/ios-filled/96/drinks/beer-pump.png"
+      },
+      "source": "https://icons8.com/icons/set/beer-pump--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/drinks/beer-pump.svg"
+    },
+    {
+      "id": "drinks/beer",
+      "area": "drinks",
+      "name": "beer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/drinks/beer.png",
+        "96": "/icons8-library/ios-filled/96/drinks/beer.png"
+      },
+      "source": "https://icons8.com/icons/set/beer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/drinks/beer.svg"
+    },
+    {
+      "id": "drinks/cafe",
+      "area": "drinks",
+      "name": "cafe",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/drinks/cafe.png",
+        "96": "/icons8-library/ios-filled/96/drinks/cafe.png"
+      },
+      "source": "https://icons8.com/icons/set/cafe--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/drinks/cafe.svg"
+    },
+    {
+      "id": "drinks/champagne-bottle",
+      "area": "drinks",
+      "name": "champagne-bottle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/drinks/champagne-bottle.png",
+        "96": "/icons8-library/ios-filled/96/drinks/champagne-bottle.png"
+      },
+      "source": "https://icons8.com/icons/set/champagne-bottle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/drinks/champagne-bottle.svg"
+    },
+    {
+      "id": "drinks/cocktail",
+      "area": "drinks",
+      "name": "cocktail",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/drinks/cocktail.png",
+        "96": "/icons8-library/ios-filled/96/drinks/cocktail.png"
+      },
+      "source": "https://icons8.com/icons/set/cocktail--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/drinks/cocktail.svg"
+    },
+    {
+      "id": "drinks/coffee-bag",
+      "area": "drinks",
+      "name": "coffee-bag",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/drinks/coffee-bag.png",
+        "96": "/icons8-library/ios-filled/96/drinks/coffee-bag.png"
+      },
+      "source": "https://icons8.com/icons/set/coffee-bag--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/drinks/coffee-bag.svg"
+    },
+    {
+      "id": "drinks/coffee-to-go",
+      "area": "drinks",
+      "name": "coffee-to-go",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/drinks/coffee-to-go.png",
+        "96": "/icons8-library/ios-filled/96/drinks/coffee-to-go.png"
+      },
+      "source": "https://icons8.com/icons/set/coffee-to-go--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/drinks/coffee-to-go.svg"
+    },
+    {
+      "id": "drinks/coffee",
+      "area": "drinks",
+      "name": "coffee",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/drinks/coffee.png",
+        "96": "/icons8-library/ios-filled/96/drinks/coffee.png"
+      },
+      "source": "https://icons8.com/icons/set/coffee--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/drinks/coffee.svg"
+    },
+    {
+      "id": "drinks/crumpled-coffee-cup",
+      "area": "drinks",
+      "name": "crumpled-coffee-cup",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/drinks/crumpled-coffee-cup.png",
+        "96": "/icons8-library/ios-filled/96/drinks/crumpled-coffee-cup.png"
+      },
+      "source": "https://icons8.com/icons/set/crumpled-coffee-cup--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/drinks/crumpled-coffee-cup.svg"
+    },
+    {
+      "id": "drinks/espresso-cup",
+      "area": "drinks",
+      "name": "espresso-cup",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/drinks/espresso-cup.png",
+        "96": "/icons8-library/ios-filled/96/drinks/espresso-cup.png"
+      },
+      "source": "https://icons8.com/icons/set/espresso-cup--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/drinks/espresso-cup.svg"
+    },
+    {
+      "id": "drinks/french-press",
+      "area": "drinks",
+      "name": "french-press",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/drinks/french-press.png",
+        "96": "/icons8-library/ios-filled/96/drinks/french-press.png"
+      },
+      "source": "https://icons8.com/icons/set/french-press--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/drinks/french-press.svg"
+    },
+    {
+      "id": "drinks/glass-of-whiskey",
+      "area": "drinks",
+      "name": "glass-of-whiskey",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/drinks/glass-of-whiskey.png",
+        "96": "/icons8-library/ios-filled/96/drinks/glass-of-whiskey.png"
+      },
+      "source": "https://icons8.com/icons/set/glass-of-whiskey--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/drinks/glass-of-whiskey.svg"
+    },
+    {
+      "id": "drinks/mate",
+      "area": "drinks",
+      "name": "mate",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/drinks/mate.png",
+        "96": "/icons8-library/ios-filled/96/drinks/mate.png"
+      },
+      "source": "https://icons8.com/icons/set/mate--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/drinks/mate.svg"
+    },
+    {
+      "id": "drinks/milk",
+      "area": "drinks",
+      "name": "milk",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/drinks/milk.png",
+        "96": "/icons8-library/ios-filled/96/drinks/milk.png"
+      },
+      "source": "https://icons8.com/icons/set/milk--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/drinks/milk.svg"
+    },
+    {
+      "id": "drinks/milkshake",
+      "area": "drinks",
+      "name": "milkshake",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/drinks/milkshake.png",
+        "96": "/icons8-library/ios-filled/96/drinks/milkshake.png"
+      },
+      "source": "https://icons8.com/icons/set/milkshake--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/drinks/milkshake.svg"
+    },
+    {
+      "id": "drinks/pour",
+      "area": "drinks",
+      "name": "pour",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/drinks/pour.png",
+        "96": "/icons8-library/ios-filled/96/drinks/pour.png"
+      },
+      "source": "https://icons8.com/icons/set/pour--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/drinks/pour.svg"
+    },
+    {
+      "id": "drinks/soda-bottle",
+      "area": "drinks",
+      "name": "soda-bottle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/drinks/soda-bottle.png",
+        "96": "/icons8-library/ios-filled/96/drinks/soda-bottle.png"
+      },
+      "source": "https://icons8.com/icons/set/soda-bottle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/drinks/soda-bottle.svg"
+    },
+    {
+      "id": "drinks/soda-cup",
+      "area": "drinks",
+      "name": "soda-cup",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/drinks/soda-cup.png",
+        "96": "/icons8-library/ios-filled/96/drinks/soda-cup.png"
+      },
+      "source": "https://icons8.com/icons/set/soda-cup--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/drinks/soda-cup.svg"
+    },
+    {
+      "id": "drinks/spill",
+      "area": "drinks",
+      "name": "spill",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/drinks/spill.png",
+        "96": "/icons8-library/ios-filled/96/drinks/spill.png"
+      },
+      "source": "https://icons8.com/icons/set/spill--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/drinks/spill.svg"
+    },
+    {
+      "id": "drinks/tea--v2",
+      "area": "drinks",
+      "name": "tea--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/drinks/tea--v2.png",
+        "96": "/icons8-library/ios-filled/96/drinks/tea--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/tea--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/drinks/tea--v2.svg"
+    },
+    {
+      "id": "drinks/tea",
+      "area": "drinks",
+      "name": "tea",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/drinks/tea.png",
+        "96": "/icons8-library/ios-filled/96/drinks/tea.png"
+      },
+      "source": "https://icons8.com/icons/set/tea--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/drinks/tea.svg"
+    },
+    {
+      "id": "drinks/thirst",
+      "area": "drinks",
+      "name": "thirst",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/drinks/thirst.png",
+        "96": "/icons8-library/ios-filled/96/drinks/thirst.png"
+      },
+      "source": "https://icons8.com/icons/set/thirst--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/drinks/thirst.svg"
+    },
+    {
+      "id": "drinks/vietnamese-coffee",
+      "area": "drinks",
+      "name": "vietnamese-coffee",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/drinks/vietnamese-coffee.png",
+        "96": "/icons8-library/ios-filled/96/drinks/vietnamese-coffee.png"
+      },
+      "source": "https://icons8.com/icons/set/vietnamese-coffee--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/drinks/vietnamese-coffee.svg"
+    },
+    {
+      "id": "drinks/vodka-shot",
+      "area": "drinks",
+      "name": "vodka-shot",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/drinks/vodka-shot.png",
+        "96": "/icons8-library/ios-filled/96/drinks/vodka-shot.png"
+      },
+      "source": "https://icons8.com/icons/set/vodka-shot--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/drinks/vodka-shot.svg"
+    },
+    {
+      "id": "drinks/vodka",
+      "area": "drinks",
+      "name": "vodka",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/drinks/vodka.png",
+        "96": "/icons8-library/ios-filled/96/drinks/vodka.png"
+      },
+      "source": "https://icons8.com/icons/set/vodka--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/drinks/vodka.svg"
+    },
+    {
+      "id": "drinks/water-cooler",
+      "area": "drinks",
+      "name": "water-cooler",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/drinks/water-cooler.png",
+        "96": "/icons8-library/ios-filled/96/drinks/water-cooler.png"
+      },
+      "source": "https://icons8.com/icons/set/water-cooler--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/drinks/water-cooler.svg"
+    },
+    {
+      "id": "drinks/wine-bottle",
+      "area": "drinks",
+      "name": "wine-bottle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/drinks/wine-bottle.png",
+        "96": "/icons8-library/ios-filled/96/drinks/wine-bottle.png"
+      },
+      "source": "https://icons8.com/icons/set/wine-bottle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/drinks/wine-bottle.svg"
+    },
+    {
+      "id": "drinks/wine-glass",
+      "area": "drinks",
+      "name": "wine-glass",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/drinks/wine-glass.png",
+        "96": "/icons8-library/ios-filled/96/drinks/wine-glass.png"
+      },
+      "source": "https://icons8.com/icons/set/wine-glass--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/drinks/wine-glass.svg"
+    },
+    {
+      "id": "drinks/wine",
+      "area": "drinks",
+      "name": "wine",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/drinks/wine.png",
+        "96": "/icons8-library/ios-filled/96/drinks/wine.png"
+      },
+      "source": "https://icons8.com/icons/set/wine--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/drinks/wine.svg"
+    },
+    {
+      "id": "drinks/wooden-beer-keg",
+      "area": "drinks",
+      "name": "wooden-beer-keg",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/drinks/wooden-beer-keg.png",
+        "96": "/icons8-library/ios-filled/96/drinks/wooden-beer-keg.png"
+      },
+      "source": "https://icons8.com/icons/set/wooden-beer-keg--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/drinks/wooden-beer-keg.svg"
     }
   ]
 }

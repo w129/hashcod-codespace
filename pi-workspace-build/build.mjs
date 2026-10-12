@@ -17,7 +17,7 @@ fs.mkdirSync(path.join(out, 'assets'), { recursive: true });
 execFileSync(path.join(here, 'node_modules/.bin/tailwindcss'), ['-i', path.join(here, 'vendor/pi-desktop/styles/globals.css'), '-o', path.join(out, 'assets/app.css'), '--minify'], { cwd: here, stdio: 'inherit' });
 await build({
   entryPoints: [path.join(here, 'src/main.jsx')], bundle: true, minify: true, format: 'iife', target: 'es2022', jsx: 'automatic', outfile: path.join(out, 'assets/app.js'),
-  define: { 'process.env.NODE_ENV': '"production"' }, loader: { '.png': 'file', '.gif': 'file', '.svg': 'file', '.webp': 'file' }, assetNames: 'assets/[name]-[hash]', publicPath: base,
+  define: { 'process.env.NODE_ENV': '"production"' }, loader: { '.png': 'file', '.gif': 'file', '.svg': 'file', '.webp': 'file' }, assetNames: '[name]-[hash]', publicPath: base + 'assets/',
   logLevel: 'warning',
 });
 // content-hashed names: /assets/ is served immutable (drawdb-app.php), so a changed build must change its URLs

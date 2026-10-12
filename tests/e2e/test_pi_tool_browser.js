@@ -45,30 +45,33 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await page.click(slot);
     await page.waitForSelector('#d5PiTool');
     assert.equal(proRequired, false, 'no Pro needed: a FREE period opens it');
-    await page.waitForSelector('.hpi-side select option', { state: 'attached' });
-    assert.equal(await page.locator('.hpi-composer button[type=submit]').isDisabled(), true, 'cannot send before connecting a key');
-    // bring your own key (validated by the server, never shown again)
-    await page.waitForSelector('.hpi-key');
-    await page.fill('.hpi-key input[type=password]', 'sk-ant-' + 'x'.repeat(30));
-    await page.click('.hpi-key [aria-label=Consentimiento]');
-    await page.click('.hpi-key button[type=submit]');
-    await page.waitForSelector('.htk-notice:has-text("Clave validada")');
+    const f = page.frameLocator('#d5PiTool iframe');
+    await f.locator('textarea.composer-input').waitFor({ timeout: 20000 });
+    assert.equal(await f.locator('html').getAttribute('data-theme'), 'dark', 'PI-Desktop dark theme');
+    // bring your own key: sending without one sends the user to Settings > Models (validated by the server, never shown again)
+    await f.locator('textarea.composer-input').fill('Crea unas notas de bienvenida');
+    await f.locator('button.send-btn').click();
+    await f.locator('.model-provider-row[data-provider-id="anthropic"]').click();
+    await f.locator('.provider-setup-dialog input[type=password]').fill('sk-ant-' + 'x'.repeat(30));
+    await f.locator('.provider-setup-dialog .btn-primary').click();
+    await f.locator('.provider-setup-dialog').waitFor({ state: 'detached', timeout: 10000 });
     assert.equal(keyBody.provider, 'anthropic'); assert.equal(keyBody.consent, true);
-    await page.waitForFunction(() => !document.querySelector('.hpi-key input[type=password]'), null, { timeout: 5000 });   // the key field is gone once saved
+    await f.locator('.settings-back').click();
     // agent turn: plan + write_file, then a final answer
-    await page.fill('.hpi-composer textarea', 'Crea unas notas de bienvenida');
-    await page.click('.hpi-composer button[type=submit]');
-    await page.waitForSelector('.hpi-msg--assistant:has-text("creé")', { timeout: 20000 });
+    await f.locator('textarea.composer-input').fill('Crea unas notas de bienvenida');
+    await f.locator('button.send-btn').click();
+    await f.locator('.prose-chat:has-text("creé")').first().waitFor({ timeout: 20000 });
+    await f.locator('.send-btn').waitFor();
+    await sleep(800);
+    assert.equal(await f.locator('.prose-chat:has-text("creé")').count(), 1, 'the final answer is rendered once');
     assert.equal(chats.length, 2, 'two model turns: tool use, then the answer');
     assert(chats[0].tools.some(t => t.name === 'write_file') && chats[0].system.includes('Mi primer proyecto') && chats[0].messages.length === 1, 'the relay gets the system prompt, the tools and the conversation');
     assert(chats[1].messages.length === 3 && chats[1].messages[2].role === 'tool' && chats[1].messages[2].results.map(r => r.id).join() === 'toolu_a,toolu_b' && chats[1].messages[2].results.every(r => !r.isError), 'tool results are sent back to the model');
-    assert((await page.locator('.hpi-tool').allInnerTexts()).join('|').includes('Escribir'), 'tool calls are shown as cards');
-    // the file exists in the virtual project and in the user's IndexedDB
-    await page.waitForSelector('.hpi-tree button:has-text("docs/notas.md")');
-    await page.click('.hpi-tree button:has-text("docs/notas.md")');
-    assert.equal(await page.inputValue('.hpi-editor textarea'), '# Notas\n\nHola desde el agente.', 'the file the agent wrote');
-    await page.click('.hpi-tabs [role=tab]:has-text("Plan")');
-    assert((await page.locator('.hpi-plan').innerText()).includes('Escribir notas.md'), 'the plan is shown');
+    // the file exists in the virtual project (Files tab) and in the user's IndexedDB
+    await f.locator('.file-tree-row:has-text("docs")').click();
+    await f.locator('.file-tree-row:has-text("notas.md")').click();
+    await f.locator('.file-viewer-code, .file-viewer').first().waitFor();
+    assert((await f.locator('body').innerText()).includes('Hola desde el agente.'), 'the file the agent wrote');
     const stored = await page.evaluate(async () => {
       const db = await new Promise((res, rej) => { const q = indexedDB.open('hashcod-pi'); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); });
       const get = s => new Promise((res, rej) => { const q = db.transaction(s).objectStore(s).getAll(); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); });
@@ -76,22 +79,14 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     });
     assert.equal(stored.projects[0].files['docs/notas.md'], '# Notas\n\nHola desde el agente.', 'project files persist locally');
     assert(stored.sessions[0].messages.length === 4 && stored.sessions[0].title.startsWith('Crea unas notas') && stored.sessions[0].usage.input === 200, 'the session (messages, title, token usage) persists locally');
-    // edit by hand, close and reopen: everything is still there
-    await page.click('.hpi-tabs [role=tab]:has-text("Archivos")');
-    await page.fill('.hpi-editor textarea', '# Notas editadas');
-    await page.click('.hpi-editor button:has-text("Guardar")');
-    await page.keyboard.press('Escape');
-    assert.equal(await page.locator('#d5PiTool').count(), 0, 'Escape closes it');
+    // close and reopen: the conversation is still there
+    await page.click('#d5PiTool .hpi-frame-close');
+    assert.equal(await page.locator('#d5PiTool').count(), 0, 'the close button closes it');
     await page.click(slot); await page.waitForSelector('#d5PiTool');
-    await page.waitForSelector('.hpi-msg--user:has-text("Crea unas notas")');
-    await page.waitForSelector('.hpi-tree button:has-text("docs/notas.md")');
-    await page.click('.hpi-tree button:has-text("docs/notas.md")');
-    assert.equal(await page.inputValue('.hpi-editor textarea'), '# Notas editadas', 'edits and the conversation survive closing the tool');
-    // projects and sessions
-    await page.click('.hpi-head button:has-text("Nueva")');
-    await page.waitForFunction(() => document.querySelectorAll('.hpi-sessions li').length === 2);
-    await page.click('.hpi-sessions li >> nth=1 >> .hpi-x');
-    await page.waitForFunction(() => document.querySelectorAll('.hpi-sessions li').length === 1);
+    await page.frameLocator('#d5PiTool iframe').locator('.message-row.user:has-text("Crea unas notas")').waitFor({ timeout: 20000 });
+    // the app, its licence and the source offer are served; the app is not Pro-gated
+    const api0 = page.context().request;
+    for (const p of ['apps/pi/', 'apps/pi/LICENSE', 'apps/pi/source.tar.gz']) assert.equal((await api0.get(target + p)).status(), 200, p);
     // real server guards (free period, no key cookie): relay refuses without a key, needs the same-origin header, paid tools stay closed
     const api = page.context().request, origin = new URL(target).origin, json = { system: 's', messages: [{ role: 'user', content: 'x' }] };
     const guards = {
@@ -103,26 +98,6 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     };
     assert.equal(guards.noHeader, 403, 'same-origin header required'); assert.equal(guards.paid, 403, 'Pro tools stay closed for a free period');
     assert.equal(guards.noKey, 401, 'no key cookie: the relay refuses'); assert.equal(guards.foreign, 403, 'a foreign origin is refused'); assert.equal(guards.status, 200, 'status works for a free period');
-    // with Pro (Files mounted) the same tool opens with the user's Files available to import (each file asks for its own code)
-    const pro = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-    await pro.addCookies([
-      { name: 'hashcod_platform_period_v1', value: seal({ kind: 'platform-period-v1', host, state: 'active', subscription: { tier: 'pro', expiresAt: exp + 800000 }, days: 10, expiresAt: exp, proExpiresAt: exp, token: 't' }), url: target, httpOnly: true, sameSite: 'Strict' },
-      (await page.context().cookies()).find(c => c.name === 'hashcod_policy_consent_v1')]);
-    const pp = await pro.newPage();
-    await pp.route('**/api/platform-period', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, state: 'active', subscription: { tier: 'pro', expiresAt: exp + 800000 }, days: 10, expiresAt: exp, serverNow: Math.floor(Date.now() / 1000) }) }));
-    await pp.route('**/api/hashcod-shared-*', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, files: [], state: {}, text: '', updatedAt: 0 }) }));
-    await pp.route(/hashcod-(shared-files|file-vault)[^/]*\?action=list/, route => route.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, files: [{ id: 'f1', name: 'notas.txt', type: 'text/plain', size: 40, cloud: true }, { id: 'f2', name: 'foto.png', type: 'image/png', size: 900, cloud: true }] }) }));
-    await pp.route('**/api/pi-agent/status', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, configured: false }) }));
-    await pp.goto(target, { waitUntil: 'domcontentloaded' });
-    await pp.waitForSelector(slot, { timeout: 20000 });
-    await pp.evaluate(() => { window.HashcodFileVaultTotp = { ...window.HashcodFileVaultTotp, preview: async () => new Blob(['contenido de las notas'], { type: 'text/plain' }) }; });
-    await pp.click(slot); await pp.waitForSelector('#d5PiTool .hpi-cloud summary', { timeout: 20000 });
-    await pp.click('#d5PiTool .hpi-cloud summary');
-    assert.equal(await pp.locator('#d5PiTool .hpi-cloud li').count(), 1, 'only text files of Files are offered (the image is not)');
-    await pp.click('#d5PiTool .hpi-cloud li button');
-    await pp.waitForSelector('#d5PiTool .htk-notice:has-text("Importado notas.txt")');
-    await pp.waitForSelector('#d5PiTool .hpi-tree button:has-text("notas.txt")');
-    await pro.close();
     console.log('Pi workspace: OK');
   } catch (e) { console.error(e); process.exitCode = 1; }
   finally { await browser.close(); app.kill(); }

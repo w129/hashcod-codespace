@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 5777,
+  "count": 5974,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -69328,6 +69328,2370 @@
       },
       "source": "https://icons8.com/icons/set/youtube--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/social-networks/youtube.svg"
+    },
+    {
+      "id": "sports/acrobatics",
+      "area": "sports",
+      "name": "acrobatics",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/acrobatics.png",
+        "96": "/icons8-library/ios-filled/96/sports/acrobatics.png"
+      },
+      "source": "https://icons8.com/icons/set/acrobatics--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/acrobatics.svg"
+    },
+    {
+      "id": "sports/acroyoga",
+      "area": "sports",
+      "name": "acroyoga",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/acroyoga.png",
+        "96": "/icons8-library/ios-filled/96/sports/acroyoga.png"
+      },
+      "source": "https://icons8.com/icons/set/acroyoga--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/acroyoga.svg"
+    },
+    {
+      "id": "sports/american-football-defensive-stance",
+      "area": "sports",
+      "name": "american-football-defensive-stance",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/american-football-defensive-stance.png",
+        "96": "/icons8-library/ios-filled/96/sports/american-football-defensive-stance.png"
+      },
+      "source": "https://icons8.com/icons/set/american-football-defensive-stance--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/american-football-defensive-stance.svg"
+    },
+    {
+      "id": "sports/american-football-goal",
+      "area": "sports",
+      "name": "american-football-goal",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/american-football-goal.png",
+        "96": "/icons8-library/ios-filled/96/sports/american-football-goal.png"
+      },
+      "source": "https://icons8.com/icons/set/american-football-goal--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/american-football-goal.svg"
+    },
+    {
+      "id": "sports/archers-bow",
+      "area": "sports",
+      "name": "archers-bow",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/archers-bow.png",
+        "96": "/icons8-library/ios-filled/96/sports/archers-bow.png"
+      },
+      "source": "https://icons8.com/icons/set/archers-bow--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/archers-bow.svg"
+    },
+    {
+      "id": "sports/athlete-female",
+      "area": "sports",
+      "name": "athlete-female",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/athlete-female.png",
+        "96": "/icons8-library/ios-filled/96/sports/athlete-female.png"
+      },
+      "source": "https://icons8.com/icons/set/athlete-female--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/athlete-female.svg"
+    },
+    {
+      "id": "sports/athlete",
+      "area": "sports",
+      "name": "athlete",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/athlete.png",
+        "96": "/icons8-library/ios-filled/96/sports/athlete.png"
+      },
+      "source": "https://icons8.com/icons/set/athlete--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/athlete.svg"
+    },
+    {
+      "id": "sports/back-muscles",
+      "area": "sports",
+      "name": "back-muscles",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/back-muscles.png",
+        "96": "/icons8-library/ios-filled/96/sports/back-muscles.png"
+      },
+      "source": "https://icons8.com/icons/set/back-muscles--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/back-muscles.svg"
+    },
+    {
+      "id": "sports/badminton-racquet",
+      "area": "sports",
+      "name": "badminton-racquet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/badminton-racquet.png",
+        "96": "/icons8-library/ios-filled/96/sports/badminton-racquet.png"
+      },
+      "source": "https://icons8.com/icons/set/badminton-racquet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/badminton-racquet.svg"
+    },
+    {
+      "id": "sports/balance",
+      "area": "sports",
+      "name": "balance",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/balance.png",
+        "96": "/icons8-library/ios-filled/96/sports/balance.png"
+      },
+      "source": "https://icons8.com/icons/set/balance--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/balance.svg"
+    },
+    {
+      "id": "sports/barbell",
+      "area": "sports",
+      "name": "barbell",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/barbell.png",
+        "96": "/icons8-library/ios-filled/96/sports/barbell.png"
+      },
+      "source": "https://icons8.com/icons/set/barbell--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/barbell.svg"
+    },
+    {
+      "id": "sports/base-jumping",
+      "area": "sports",
+      "name": "base-jumping",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/base-jumping.png",
+        "96": "/icons8-library/ios-filled/96/sports/base-jumping.png"
+      },
+      "source": "https://icons8.com/icons/set/base-jumping--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/base-jumping.svg"
+    },
+    {
+      "id": "sports/baseball-field",
+      "area": "sports",
+      "name": "baseball-field",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/baseball-field.png",
+        "96": "/icons8-library/ios-filled/96/sports/baseball-field.png"
+      },
+      "source": "https://icons8.com/icons/set/baseball-field--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/baseball-field.svg"
+    },
+    {
+      "id": "sports/baseball",
+      "area": "sports",
+      "name": "baseball",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/baseball.png",
+        "96": "/icons8-library/ios-filled/96/sports/baseball.png"
+      },
+      "source": "https://icons8.com/icons/set/baseball--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/baseball.svg"
+    },
+    {
+      "id": "sports/basketball-2",
+      "area": "sports",
+      "name": "basketball-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/basketball-2.png",
+        "96": "/icons8-library/ios-filled/96/sports/basketball-2.png"
+      },
+      "source": "https://icons8.com/icons/set/basketball-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/basketball-2.svg"
+    },
+    {
+      "id": "sports/basketball-field",
+      "area": "sports",
+      "name": "basketball-field",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/basketball-field.png",
+        "96": "/icons8-library/ios-filled/96/sports/basketball-field.png"
+      },
+      "source": "https://icons8.com/icons/set/basketball-field--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/basketball-field.svg"
+    },
+    {
+      "id": "sports/basketball-net",
+      "area": "sports",
+      "name": "basketball-net",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/basketball-net.png",
+        "96": "/icons8-library/ios-filled/96/sports/basketball-net.png"
+      },
+      "source": "https://icons8.com/icons/set/basketball-net--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/basketball-net.svg"
+    },
+    {
+      "id": "sports/basketball",
+      "area": "sports",
+      "name": "basketball",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/basketball.png",
+        "96": "/icons8-library/ios-filled/96/sports/basketball.png"
+      },
+      "source": "https://icons8.com/icons/set/basketball--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/basketball.svg"
+    },
+    {
+      "id": "sports/battle-ropes--v2",
+      "area": "sports",
+      "name": "battle-ropes--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/battle-ropes--v2.png",
+        "96": "/icons8-library/ios-filled/96/sports/battle-ropes--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/battle-ropes--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/battle-ropes--v2.svg"
+    },
+    {
+      "id": "sports/belayer",
+      "area": "sports",
+      "name": "belayer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/belayer.png",
+        "96": "/icons8-library/ios-filled/96/sports/belayer.png"
+      },
+      "source": "https://icons8.com/icons/set/belayer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/belayer.svg"
+    },
+    {
+      "id": "sports/bench-over-head",
+      "area": "sports",
+      "name": "bench-over-head",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/bench-over-head.png",
+        "96": "/icons8-library/ios-filled/96/sports/bench-over-head.png"
+      },
+      "source": "https://icons8.com/icons/set/bench-over-head--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/bench-over-head.svg"
+    },
+    {
+      "id": "sports/bench-press-with-dumbbells",
+      "area": "sports",
+      "name": "bench-press-with-dumbbells",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/bench-press-with-dumbbells.png",
+        "96": "/icons8-library/ios-filled/96/sports/bench-press-with-dumbbells.png"
+      },
+      "source": "https://icons8.com/icons/set/bench-press-with-dumbbells--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/bench-press-with-dumbbells.svg"
+    },
+    {
+      "id": "sports/bench-press",
+      "area": "sports",
+      "name": "bench-press",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/bench-press.png",
+        "96": "/icons8-library/ios-filled/96/sports/bench-press.png"
+      },
+      "source": "https://icons8.com/icons/set/bench-press--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/bench-press.svg"
+    },
+    {
+      "id": "sports/biceps",
+      "area": "sports",
+      "name": "biceps",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/biceps.png",
+        "96": "/icons8-library/ios-filled/96/sports/biceps.png"
+      },
+      "source": "https://icons8.com/icons/set/biceps--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/biceps.svg"
+    },
+    {
+      "id": "sports/bike-trainer",
+      "area": "sports",
+      "name": "bike-trainer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/bike-trainer.png",
+        "96": "/icons8-library/ios-filled/96/sports/bike-trainer.png"
+      },
+      "source": "https://icons8.com/icons/set/bike-trainer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/bike-trainer.svg"
+    },
+    {
+      "id": "sports/body-positive-female",
+      "area": "sports",
+      "name": "body-positive-female",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/body-positive-female.png",
+        "96": "/icons8-library/ios-filled/96/sports/body-positive-female.png"
+      },
+      "source": "https://icons8.com/icons/set/body-positive-female--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/body-positive-female.svg"
+    },
+    {
+      "id": "sports/bowling-pin",
+      "area": "sports",
+      "name": "bowling-pin",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/bowling-pin.png",
+        "96": "/icons8-library/ios-filled/96/sports/bowling-pin.png"
+      },
+      "source": "https://icons8.com/icons/set/bowling-pin--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/bowling-pin.svg"
+    },
+    {
+      "id": "sports/bowling-pins",
+      "area": "sports",
+      "name": "bowling-pins",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/bowling-pins.png",
+        "96": "/icons8-library/ios-filled/96/sports/bowling-pins.png"
+      },
+      "source": "https://icons8.com/icons/set/bowling-pins--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/bowling-pins.svg"
+    },
+    {
+      "id": "sports/bowling-spare",
+      "area": "sports",
+      "name": "bowling-spare",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/bowling-spare.png",
+        "96": "/icons8-library/ios-filled/96/sports/bowling-spare.png"
+      },
+      "source": "https://icons8.com/icons/set/bowling-spare--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/bowling-spare.svg"
+    },
+    {
+      "id": "sports/bowling-strike",
+      "area": "sports",
+      "name": "bowling-strike",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/bowling-strike.png",
+        "96": "/icons8-library/ios-filled/96/sports/bowling-strike.png"
+      },
+      "source": "https://icons8.com/icons/set/bowling-strike--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/bowling-strike.svg"
+    },
+    {
+      "id": "sports/bowling",
+      "area": "sports",
+      "name": "bowling",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/bowling.png",
+        "96": "/icons8-library/ios-filled/96/sports/bowling.png"
+      },
+      "source": "https://icons8.com/icons/set/bowling--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/bowling.svg"
+    },
+    {
+      "id": "sports/bungee-jumping",
+      "area": "sports",
+      "name": "bungee-jumping",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/bungee-jumping.png",
+        "96": "/icons8-library/ios-filled/96/sports/bungee-jumping.png"
+      },
+      "source": "https://icons8.com/icons/set/bungee-jumping--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/bungee-jumping.svg"
+    },
+    {
+      "id": "sports/canyoning",
+      "area": "sports",
+      "name": "canyoning",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/canyoning.png",
+        "96": "/icons8-library/ios-filled/96/sports/canyoning.png"
+      },
+      "source": "https://icons8.com/icons/set/canyoning--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/canyoning.svg"
+    },
+    {
+      "id": "sports/centre-of-gravity",
+      "area": "sports",
+      "name": "centre-of-gravity",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/centre-of-gravity.png",
+        "96": "/icons8-library/ios-filled/96/sports/centre-of-gravity.png"
+      },
+      "source": "https://icons8.com/icons/set/centre-of-gravity--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/centre-of-gravity.svg"
+    },
+    {
+      "id": "sports/chalk-bag",
+      "area": "sports",
+      "name": "chalk-bag",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/chalk-bag.png",
+        "96": "/icons8-library/ios-filled/96/sports/chalk-bag.png"
+      },
+      "source": "https://icons8.com/icons/set/chalk-bag--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/chalk-bag.svg"
+    },
+    {
+      "id": "sports/cheerleader-female",
+      "area": "sports",
+      "name": "cheerleader-female",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/cheerleader-female.png",
+        "96": "/icons8-library/ios-filled/96/sports/cheerleader-female.png"
+      },
+      "source": "https://icons8.com/icons/set/cheerleader-female--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/cheerleader-female.svg"
+    },
+    {
+      "id": "sports/chest",
+      "area": "sports",
+      "name": "chest",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/chest.png",
+        "96": "/icons8-library/ios-filled/96/sports/chest.png"
+      },
+      "source": "https://icons8.com/icons/set/chest--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/chest.svg"
+    },
+    {
+      "id": "sports/climbing-anchor",
+      "area": "sports",
+      "name": "climbing-anchor",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/climbing-anchor.png",
+        "96": "/icons8-library/ios-filled/96/sports/climbing-anchor.png"
+      },
+      "source": "https://icons8.com/icons/set/climbing-anchor--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/climbing-anchor.svg"
+    },
+    {
+      "id": "sports/climbing-helmet",
+      "area": "sports",
+      "name": "climbing-helmet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/climbing-helmet.png",
+        "96": "/icons8-library/ios-filled/96/sports/climbing-helmet.png"
+      },
+      "source": "https://icons8.com/icons/set/climbing-helmet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/climbing-helmet.svg"
+    },
+    {
+      "id": "sports/climbing-shoes",
+      "area": "sports",
+      "name": "climbing-shoes",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/climbing-shoes.png",
+        "96": "/icons8-library/ios-filled/96/sports/climbing-shoes.png"
+      },
+      "source": "https://icons8.com/icons/set/climbing-shoes--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/climbing-shoes.svg"
+    },
+    {
+      "id": "sports/coach",
+      "area": "sports",
+      "name": "coach",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/coach.png",
+        "96": "/icons8-library/ios-filled/96/sports/coach.png"
+      },
+      "source": "https://icons8.com/icons/set/coach--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/coach.svg"
+    },
+    {
+      "id": "sports/cross-country-skiing",
+      "area": "sports",
+      "name": "cross-country-skiing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/cross-country-skiing.png",
+        "96": "/icons8-library/ios-filled/96/sports/cross-country-skiing.png"
+      },
+      "source": "https://icons8.com/icons/set/cross-country-skiing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/cross-country-skiing.svg"
+    },
+    {
+      "id": "sports/crossfit",
+      "area": "sports",
+      "name": "crossfit",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/crossfit.png",
+        "96": "/icons8-library/ios-filled/96/sports/crossfit.png"
+      },
+      "source": "https://icons8.com/icons/set/crossfit--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/crossfit.svg"
+    },
+    {
+      "id": "sports/curling",
+      "area": "sports",
+      "name": "curling",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/curling.png",
+        "96": "/icons8-library/ios-filled/96/sports/curling.png"
+      },
+      "source": "https://icons8.com/icons/set/curling--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/curling.svg"
+    },
+    {
+      "id": "sports/curls-with-dumbbells",
+      "area": "sports",
+      "name": "curls-with-dumbbells",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/curls-with-dumbbells.png",
+        "96": "/icons8-library/ios-filled/96/sports/curls-with-dumbbells.png"
+      },
+      "source": "https://icons8.com/icons/set/curls-with-dumbbells--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/curls-with-dumbbells.svg"
+    },
+    {
+      "id": "sports/cycling-bmx",
+      "area": "sports",
+      "name": "cycling-bmx",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/cycling-bmx.png",
+        "96": "/icons8-library/ios-filled/96/sports/cycling-bmx.png"
+      },
+      "source": "https://icons8.com/icons/set/cycling-bmx--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/cycling-bmx.svg"
+    },
+    {
+      "id": "sports/cycling-mountain-bike",
+      "area": "sports",
+      "name": "cycling-mountain-bike",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/cycling-mountain-bike.png",
+        "96": "/icons8-library/ios-filled/96/sports/cycling-mountain-bike.png"
+      },
+      "source": "https://icons8.com/icons/set/cycling-mountain-bike--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/cycling-mountain-bike.svg"
+    },
+    {
+      "id": "sports/cycling-track",
+      "area": "sports",
+      "name": "cycling-track",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/cycling-track.png",
+        "96": "/icons8-library/ios-filled/96/sports/cycling-track.png"
+      },
+      "source": "https://icons8.com/icons/set/cycling-track--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/cycling-track.svg"
+    },
+    {
+      "id": "sports/deadlift",
+      "area": "sports",
+      "name": "deadlift",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/deadlift.png",
+        "96": "/icons8-library/ios-filled/96/sports/deadlift.png"
+      },
+      "source": "https://icons8.com/icons/set/deadlift--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/deadlift.svg"
+    },
+    {
+      "id": "sports/drop-zone",
+      "area": "sports",
+      "name": "drop-zone",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/drop-zone.png",
+        "96": "/icons8-library/ios-filled/96/sports/drop-zone.png"
+      },
+      "source": "https://icons8.com/icons/set/drop-zone--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/drop-zone.svg"
+    },
+    {
+      "id": "sports/dumbbell",
+      "area": "sports",
+      "name": "dumbbell",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/dumbbell.png",
+        "96": "/icons8-library/ios-filled/96/sports/dumbbell.png"
+      },
+      "source": "https://icons8.com/icons/set/dumbbell--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/dumbbell.svg"
+    },
+    {
+      "id": "sports/escrima-sticks",
+      "area": "sports",
+      "name": "escrima-sticks",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/escrima-sticks.png",
+        "96": "/icons8-library/ios-filled/96/sports/escrima-sticks.png"
+      },
+      "source": "https://icons8.com/icons/set/escrima-sticks--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/escrima-sticks.svg"
+    },
+    {
+      "id": "sports/female-meditation",
+      "area": "sports",
+      "name": "female-meditation",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/female-meditation.png",
+        "96": "/icons8-library/ios-filled/96/sports/female-meditation.png"
+      },
+      "source": "https://icons8.com/icons/set/female-meditation--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/female-meditation.svg"
+    },
+    {
+      "id": "sports/fencing-pants",
+      "area": "sports",
+      "name": "fencing-pants",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/fencing-pants.png",
+        "96": "/icons8-library/ios-filled/96/sports/fencing-pants.png"
+      },
+      "source": "https://icons8.com/icons/set/fencing-pants--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/fencing-pants.svg"
+    },
+    {
+      "id": "sports/fencing",
+      "area": "sports",
+      "name": "fencing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/fencing.png",
+        "96": "/icons8-library/ios-filled/96/sports/fencing.png"
+      },
+      "source": "https://icons8.com/icons/set/fencing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/fencing.svg"
+    },
+    {
+      "id": "sports/finish-flag",
+      "area": "sports",
+      "name": "finish-flag",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/finish-flag.png",
+        "96": "/icons8-library/ios-filled/96/sports/finish-flag.png"
+      },
+      "source": "https://icons8.com/icons/set/finish-flag--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/finish-flag.svg"
+    },
+    {
+      "id": "sports/fishing",
+      "area": "sports",
+      "name": "fishing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/fishing.png",
+        "96": "/icons8-library/ios-filled/96/sports/fishing.png"
+      },
+      "source": "https://icons8.com/icons/set/fishing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/fishing.svg"
+    },
+    {
+      "id": "sports/fit",
+      "area": "sports",
+      "name": "fit",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/fit.png",
+        "96": "/icons8-library/ios-filled/96/sports/fit.png"
+      },
+      "source": "https://icons8.com/icons/set/fit--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/fit.svg"
+    },
+    {
+      "id": "sports/flex-biceps",
+      "area": "sports",
+      "name": "flex-biceps",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/flex-biceps.png",
+        "96": "/icons8-library/ios-filled/96/sports/flex-biceps.png"
+      },
+      "source": "https://icons8.com/icons/set/flex-biceps--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/flex-biceps.svg"
+    },
+    {
+      "id": "sports/floating-guru",
+      "area": "sports",
+      "name": "floating-guru",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/floating-guru.png",
+        "96": "/icons8-library/ios-filled/96/sports/floating-guru.png"
+      },
+      "source": "https://icons8.com/icons/set/floating-guru--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/floating-guru.svg"
+    },
+    {
+      "id": "sports/football-blocking-sled",
+      "area": "sports",
+      "name": "football-blocking-sled",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/football-blocking-sled.png",
+        "96": "/icons8-library/ios-filled/96/sports/football-blocking-sled.png"
+      },
+      "source": "https://icons8.com/icons/set/football-blocking-sled--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/football-blocking-sled.svg"
+    },
+    {
+      "id": "sports/football",
+      "area": "sports",
+      "name": "football",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/football.png",
+        "96": "/icons8-library/ios-filled/96/sports/football.png"
+      },
+      "source": "https://icons8.com/icons/set/football--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/football.svg"
+    },
+    {
+      "id": "sports/football2--v2",
+      "area": "sports",
+      "name": "football2--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/football2--v2.png",
+        "96": "/icons8-library/ios-filled/96/sports/football2--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/football2--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/football2--v2.svg"
+    },
+    {
+      "id": "sports/football2",
+      "area": "sports",
+      "name": "football2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/football2.png",
+        "96": "/icons8-library/ios-filled/96/sports/football2.png"
+      },
+      "source": "https://icons8.com/icons/set/football2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/football2.svg"
+    },
+    {
+      "id": "sports/foul",
+      "area": "sports",
+      "name": "foul",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/foul.png",
+        "96": "/icons8-library/ios-filled/96/sports/foul.png"
+      },
+      "source": "https://icons8.com/icons/set/foul--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/foul.svg"
+    },
+    {
+      "id": "sports/functional-training",
+      "area": "sports",
+      "name": "functional-training",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/functional-training.png",
+        "96": "/icons8-library/ios-filled/96/sports/functional-training.png"
+      },
+      "source": "https://icons8.com/icons/set/functional-training--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/functional-training.svg"
+    },
+    {
+      "id": "sports/goalkeeper-with-net",
+      "area": "sports",
+      "name": "goalkeeper-with-net",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/goalkeeper-with-net.png",
+        "96": "/icons8-library/ios-filled/96/sports/goalkeeper-with-net.png"
+      },
+      "source": "https://icons8.com/icons/set/goalkeeper-with-net--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/goalkeeper-with-net.svg"
+    },
+    {
+      "id": "sports/goalkeeper",
+      "area": "sports",
+      "name": "goalkeeper",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/goalkeeper.png",
+        "96": "/icons8-library/ios-filled/96/sports/goalkeeper.png"
+      },
+      "source": "https://icons8.com/icons/set/goalkeeper--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/goalkeeper.svg"
+    },
+    {
+      "id": "sports/goggles",
+      "area": "sports",
+      "name": "goggles",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/goggles.png",
+        "96": "/icons8-library/ios-filled/96/sports/goggles.png"
+      },
+      "source": "https://icons8.com/icons/set/goggles--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/goggles.svg"
+    },
+    {
+      "id": "sports/golf-bag",
+      "area": "sports",
+      "name": "golf-bag",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/golf-bag.png",
+        "96": "/icons8-library/ios-filled/96/sports/golf-bag.png"
+      },
+      "source": "https://icons8.com/icons/set/golf-bag--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/golf-bag.svg"
+    },
+    {
+      "id": "sports/golf-ball",
+      "area": "sports",
+      "name": "golf-ball",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/golf-ball.png",
+        "96": "/icons8-library/ios-filled/96/sports/golf-ball.png"
+      },
+      "source": "https://icons8.com/icons/set/golf-ball--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/golf-ball.svg"
+    },
+    {
+      "id": "sports/golf-hole",
+      "area": "sports",
+      "name": "golf-hole",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/golf-hole.png",
+        "96": "/icons8-library/ios-filled/96/sports/golf-hole.png"
+      },
+      "source": "https://icons8.com/icons/set/golf-hole--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/golf-hole.svg"
+    },
+    {
+      "id": "sports/guru",
+      "area": "sports",
+      "name": "guru",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/guru.png",
+        "96": "/icons8-library/ios-filled/96/sports/guru.png"
+      },
+      "source": "https://icons8.com/icons/set/guru--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/guru.svg"
+    },
+    {
+      "id": "sports/gymnastics",
+      "area": "sports",
+      "name": "gymnastics",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/gymnastics.png",
+        "96": "/icons8-library/ios-filled/96/sports/gymnastics.png"
+      },
+      "source": "https://icons8.com/icons/set/gymnastics--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/gymnastics.svg"
+    },
+    {
+      "id": "sports/hammer-throw",
+      "area": "sports",
+      "name": "hammer-throw",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/hammer-throw.png",
+        "96": "/icons8-library/ios-filled/96/sports/hammer-throw.png"
+      },
+      "source": "https://icons8.com/icons/set/hammer-throw--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/hammer-throw.svg"
+    },
+    {
+      "id": "sports/hamstrings",
+      "area": "sports",
+      "name": "hamstrings",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/hamstrings.png",
+        "96": "/icons8-library/ios-filled/96/sports/hamstrings.png"
+      },
+      "source": "https://icons8.com/icons/set/hamstrings--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/hamstrings.svg"
+    },
+    {
+      "id": "sports/high-jump",
+      "area": "sports",
+      "name": "high-jump",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/high-jump.png",
+        "96": "/icons8-library/ios-filled/96/sports/high-jump.png"
+      },
+      "source": "https://icons8.com/icons/set/high-jump--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/high-jump.svg"
+    },
+    {
+      "id": "sports/hockey-2",
+      "area": "sports",
+      "name": "hockey-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/hockey-2.png",
+        "96": "/icons8-library/ios-filled/96/sports/hockey-2.png"
+      },
+      "source": "https://icons8.com/icons/set/hockey-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/hockey-2.svg"
+    },
+    {
+      "id": "sports/hockey-ball",
+      "area": "sports",
+      "name": "hockey-ball",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/hockey-ball.png",
+        "96": "/icons8-library/ios-filled/96/sports/hockey-ball.png"
+      },
+      "source": "https://icons8.com/icons/set/hockey-ball--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/hockey-ball.svg"
+    },
+    {
+      "id": "sports/hockey-field",
+      "area": "sports",
+      "name": "hockey-field",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/hockey-field.png",
+        "96": "/icons8-library/ios-filled/96/sports/hockey-field.png"
+      },
+      "source": "https://icons8.com/icons/set/hockey-field--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/hockey-field.svg"
+    },
+    {
+      "id": "sports/hockey-gates",
+      "area": "sports",
+      "name": "hockey-gates",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/hockey-gates.png",
+        "96": "/icons8-library/ios-filled/96/sports/hockey-gates.png"
+      },
+      "source": "https://icons8.com/icons/set/hockey-gates--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/hockey-gates.svg"
+    },
+    {
+      "id": "sports/hockey-glove",
+      "area": "sports",
+      "name": "hockey-glove",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/hockey-glove.png",
+        "96": "/icons8-library/ios-filled/96/sports/hockey-glove.png"
+      },
+      "source": "https://icons8.com/icons/set/hockey-glove--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/hockey-glove.svg"
+    },
+    {
+      "id": "sports/hockey-helmet",
+      "area": "sports",
+      "name": "hockey-helmet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/hockey-helmet.png",
+        "96": "/icons8-library/ios-filled/96/sports/hockey-helmet.png"
+      },
+      "source": "https://icons8.com/icons/set/hockey-helmet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/hockey-helmet.svg"
+    },
+    {
+      "id": "sports/horseback-riding",
+      "area": "sports",
+      "name": "horseback-riding",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/horseback-riding.png",
+        "96": "/icons8-library/ios-filled/96/sports/horseback-riding.png"
+      },
+      "source": "https://icons8.com/icons/set/horseback-riding--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/horseback-riding.svg"
+    },
+    {
+      "id": "sports/in-air",
+      "area": "sports",
+      "name": "in-air",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/in-air.png",
+        "96": "/icons8-library/ios-filled/96/sports/in-air.png"
+      },
+      "source": "https://icons8.com/icons/set/in-air--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/in-air.svg"
+    },
+    {
+      "id": "sports/javelin-throw",
+      "area": "sports",
+      "name": "javelin-throw",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/javelin-throw.png",
+        "96": "/icons8-library/ios-filled/96/sports/javelin-throw.png"
+      },
+      "source": "https://icons8.com/icons/set/javelin-throw--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/javelin-throw.svg"
+    },
+    {
+      "id": "sports/jump-rope",
+      "area": "sports",
+      "name": "jump-rope",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/jump-rope.png",
+        "96": "/icons8-library/ios-filled/96/sports/jump-rope.png"
+      },
+      "source": "https://icons8.com/icons/set/jump-rope--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/jump-rope.svg"
+    },
+    {
+      "id": "sports/kitesurfing",
+      "area": "sports",
+      "name": "kitesurfing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/kitesurfing.png",
+        "96": "/icons8-library/ios-filled/96/sports/kitesurfing.png"
+      },
+      "source": "https://icons8.com/icons/set/kitesurfing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/kitesurfing.svg"
+    },
+    {
+      "id": "sports/leaderboard",
+      "area": "sports",
+      "name": "leaderboard",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/leaderboard.png",
+        "96": "/icons8-library/ios-filled/96/sports/leaderboard.png"
+      },
+      "source": "https://icons8.com/icons/set/leaderboard--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/leaderboard.svg"
+    },
+    {
+      "id": "sports/leg",
+      "area": "sports",
+      "name": "leg",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/leg.png",
+        "96": "/icons8-library/ios-filled/96/sports/leg.png"
+      },
+      "source": "https://icons8.com/icons/set/leg--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/leg.svg"
+    },
+    {
+      "id": "sports/long-jump",
+      "area": "sports",
+      "name": "long-jump",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/long-jump.png",
+        "96": "/icons8-library/ios-filled/96/sports/long-jump.png"
+      },
+      "source": "https://icons8.com/icons/set/long-jump--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/long-jump.svg"
+    },
+    {
+      "id": "sports/meditation-guru",
+      "area": "sports",
+      "name": "meditation-guru",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/meditation-guru.png",
+        "96": "/icons8-library/ios-filled/96/sports/meditation-guru.png"
+      },
+      "source": "https://icons8.com/icons/set/meditation-guru--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/meditation-guru.svg"
+    },
+    {
+      "id": "sports/mma-fighter-glove",
+      "area": "sports",
+      "name": "mma-fighter-glove",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/mma-fighter-glove.png",
+        "96": "/icons8-library/ios-filled/96/sports/mma-fighter-glove.png"
+      },
+      "source": "https://icons8.com/icons/set/mma-fighter-glove--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/mma-fighter-glove.svg"
+    },
+    {
+      "id": "sports/mommy-fitness",
+      "area": "sports",
+      "name": "mommy-fitness",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/mommy-fitness.png",
+        "96": "/icons8-library/ios-filled/96/sports/mommy-fitness.png"
+      },
+      "source": "https://icons8.com/icons/set/mommy-fitness--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/mommy-fitness.svg"
+    },
+    {
+      "id": "sports/motosport",
+      "area": "sports",
+      "name": "motosport",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/motosport.png",
+        "96": "/icons8-library/ios-filled/96/sports/motosport.png"
+      },
+      "source": "https://icons8.com/icons/set/motosport--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/motosport.svg"
+    },
+    {
+      "id": "sports/muscle-flexing",
+      "area": "sports",
+      "name": "muscle-flexing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/muscle-flexing.png",
+        "96": "/icons8-library/ios-filled/96/sports/muscle-flexing.png"
+      },
+      "source": "https://icons8.com/icons/set/muscle-flexing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/muscle-flexing.svg"
+    },
+    {
+      "id": "sports/muscle",
+      "area": "sports",
+      "name": "muscle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/muscle.png",
+        "96": "/icons8-library/ios-filled/96/sports/muscle.png"
+      },
+      "source": "https://icons8.com/icons/set/muscle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/muscle.svg"
+    },
+    {
+      "id": "sports/neck",
+      "area": "sports",
+      "name": "neck",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/neck.png",
+        "96": "/icons8-library/ios-filled/96/sports/neck.png"
+      },
+      "source": "https://icons8.com/icons/set/neck--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/neck.svg"
+    },
+    {
+      "id": "sports/neck2",
+      "area": "sports",
+      "name": "neck2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/neck2.png",
+        "96": "/icons8-library/ios-filled/96/sports/neck2.png"
+      },
+      "source": "https://icons8.com/icons/set/neck2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/neck2.svg"
+    },
+    {
+      "id": "sports/nordic-walking",
+      "area": "sports",
+      "name": "nordic-walking",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/nordic-walking.png",
+        "96": "/icons8-library/ios-filled/96/sports/nordic-walking.png"
+      },
+      "source": "https://icons8.com/icons/set/nordic-walking--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/nordic-walking.svg"
+    },
+    {
+      "id": "sports/olympic-medal-silver",
+      "area": "sports",
+      "name": "olympic-medal-silver",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/olympic-medal-silver.png",
+        "96": "/icons8-library/ios-filled/96/sports/olympic-medal-silver.png"
+      },
+      "source": "https://icons8.com/icons/set/olympic-medal-silver--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/olympic-medal-silver.svg"
+    },
+    {
+      "id": "sports/olympic-rings",
+      "area": "sports",
+      "name": "olympic-rings",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/olympic-rings.png",
+        "96": "/icons8-library/ios-filled/96/sports/olympic-rings.png"
+      },
+      "source": "https://icons8.com/icons/set/olympic-rings--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/olympic-rings.svg"
+    },
+    {
+      "id": "sports/olympic-torch",
+      "area": "sports",
+      "name": "olympic-torch",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/olympic-torch.png",
+        "96": "/icons8-library/ios-filled/96/sports/olympic-torch.png"
+      },
+      "source": "https://icons8.com/icons/set/olympic-torch--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/olympic-torch.svg"
+    },
+    {
+      "id": "sports/parachute",
+      "area": "sports",
+      "name": "parachute",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/parachute.png",
+        "96": "/icons8-library/ios-filled/96/sports/parachute.png"
+      },
+      "source": "https://icons8.com/icons/set/parachute--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/parachute.svg"
+    },
+    {
+      "id": "sports/paragliding",
+      "area": "sports",
+      "name": "paragliding",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/paragliding.png",
+        "96": "/icons8-library/ios-filled/96/sports/paragliding.png"
+      },
+      "source": "https://icons8.com/icons/set/paragliding--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/paragliding.svg"
+    },
+    {
+      "id": "sports/paralympic-runner",
+      "area": "sports",
+      "name": "paralympic-runner",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/paralympic-runner.png",
+        "96": "/icons8-library/ios-filled/96/sports/paralympic-runner.png"
+      },
+      "source": "https://icons8.com/icons/set/paralympic-runner--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/paralympic-runner.svg"
+    },
+    {
+      "id": "sports/parkour",
+      "area": "sports",
+      "name": "parkour",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/parkour.png",
+        "96": "/icons8-library/ios-filled/96/sports/parkour.png"
+      },
+      "source": "https://icons8.com/icons/set/parkour--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/parkour.svg"
+    },
+    {
+      "id": "sports/personal-trainer",
+      "area": "sports",
+      "name": "personal-trainer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/personal-trainer.png",
+        "96": "/icons8-library/ios-filled/96/sports/personal-trainer.png"
+      },
+      "source": "https://icons8.com/icons/set/personal-trainer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/personal-trainer.svg"
+    },
+    {
+      "id": "sports/pilates",
+      "area": "sports",
+      "name": "pilates",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/pilates.png",
+        "96": "/icons8-library/ios-filled/96/sports/pilates.png"
+      },
+      "source": "https://icons8.com/icons/set/pilates--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/pilates.svg"
+    },
+    {
+      "id": "sports/plank",
+      "area": "sports",
+      "name": "plank",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/plank.png",
+        "96": "/icons8-library/ios-filled/96/sports/plank.png"
+      },
+      "source": "https://icons8.com/icons/set/plank--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/plank.svg"
+    },
+    {
+      "id": "sports/player-shirt",
+      "area": "sports",
+      "name": "player-shirt",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/player-shirt.png",
+        "96": "/icons8-library/ios-filled/96/sports/player-shirt.png"
+      },
+      "source": "https://icons8.com/icons/set/player-shirt--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/player-shirt.svg"
+    },
+    {
+      "id": "sports/pole-vault",
+      "area": "sports",
+      "name": "pole-vault",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/pole-vault.png",
+        "96": "/icons8-library/ios-filled/96/sports/pole-vault.png"
+      },
+      "source": "https://icons8.com/icons/set/pole-vault--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/pole-vault.svg"
+    },
+    {
+      "id": "sports/pony-trekking",
+      "area": "sports",
+      "name": "pony-trekking",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/pony-trekking.png",
+        "96": "/icons8-library/ios-filled/96/sports/pony-trekking.png"
+      },
+      "source": "https://icons8.com/icons/set/pony-trekking--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/pony-trekking.svg"
+    },
+    {
+      "id": "sports/postnatal-yoga",
+      "area": "sports",
+      "name": "postnatal-yoga",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/postnatal-yoga.png",
+        "96": "/icons8-library/ios-filled/96/sports/postnatal-yoga.png"
+      },
+      "source": "https://icons8.com/icons/set/postnatal-yoga--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/postnatal-yoga.svg"
+    },
+    {
+      "id": "sports/prelum",
+      "area": "sports",
+      "name": "prelum",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/prelum.png",
+        "96": "/icons8-library/ios-filled/96/sports/prelum.png"
+      },
+      "source": "https://icons8.com/icons/set/prelum--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/prelum.svg"
+    },
+    {
+      "id": "sports/prenatal-yoga",
+      "area": "sports",
+      "name": "prenatal-yoga",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/prenatal-yoga.png",
+        "96": "/icons8-library/ios-filled/96/sports/prenatal-yoga.png"
+      },
+      "source": "https://icons8.com/icons/set/prenatal-yoga--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/prenatal-yoga.svg"
+    },
+    {
+      "id": "sports/pull-up-bar",
+      "area": "sports",
+      "name": "pull-up-bar",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/pull-up-bar.png",
+        "96": "/icons8-library/ios-filled/96/sports/pull-up-bar.png"
+      },
+      "source": "https://icons8.com/icons/set/pull-up-bar--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/pull-up-bar.svg"
+    },
+    {
+      "id": "sports/pullups",
+      "area": "sports",
+      "name": "pullups",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/pullups.png",
+        "96": "/icons8-library/ios-filled/96/sports/pullups.png"
+      },
+      "source": "https://icons8.com/icons/set/pullups--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/pullups.svg"
+    },
+    {
+      "id": "sports/punching-bag",
+      "area": "sports",
+      "name": "punching-bag",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/punching-bag.png",
+        "96": "/icons8-library/ios-filled/96/sports/punching-bag.png"
+      },
+      "source": "https://icons8.com/icons/set/punching-bag--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/punching-bag.svg"
+    },
+    {
+      "id": "sports/push",
+      "area": "sports",
+      "name": "push",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/push.png",
+        "96": "/icons8-library/ios-filled/96/sports/push.png"
+      },
+      "source": "https://icons8.com/icons/set/push--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/push.svg"
+    },
+    {
+      "id": "sports/pushups",
+      "area": "sports",
+      "name": "pushups",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/pushups.png",
+        "96": "/icons8-library/ios-filled/96/sports/pushups.png"
+      },
+      "source": "https://icons8.com/icons/set/pushups--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/pushups.svg"
+    },
+    {
+      "id": "sports/quickdraw",
+      "area": "sports",
+      "name": "quickdraw",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/quickdraw.png",
+        "96": "/icons8-library/ios-filled/96/sports/quickdraw.png"
+      },
+      "source": "https://icons8.com/icons/set/quickdraw--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/quickdraw.svg"
+    },
+    {
+      "id": "sports/ramp",
+      "area": "sports",
+      "name": "ramp",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/ramp.png",
+        "96": "/icons8-library/ios-filled/96/sports/ramp.png"
+      },
+      "source": "https://icons8.com/icons/set/ramp--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/ramp.svg"
+    },
+    {
+      "id": "sports/referee-jersey",
+      "area": "sports",
+      "name": "referee-jersey",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/referee-jersey.png",
+        "96": "/icons8-library/ios-filled/96/sports/referee-jersey.png"
+      },
+      "source": "https://icons8.com/icons/set/referee-jersey--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/referee-jersey.svg"
+    },
+    {
+      "id": "sports/referee",
+      "area": "sports",
+      "name": "referee",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/referee.png",
+        "96": "/icons8-library/ios-filled/96/sports/referee.png"
+      },
+      "source": "https://icons8.com/icons/set/referee--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/referee.svg"
+    },
+    {
+      "id": "sports/rod-barbells",
+      "area": "sports",
+      "name": "rod-barbells",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/rod-barbells.png",
+        "96": "/icons8-library/ios-filled/96/sports/rod-barbells.png"
+      },
+      "source": "https://icons8.com/icons/set/rod-barbells--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/rod-barbells.svg"
+    },
+    {
+      "id": "sports/roller-skates",
+      "area": "sports",
+      "name": "roller-skates",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/roller-skates.png",
+        "96": "/icons8-library/ios-filled/96/sports/roller-skates.png"
+      },
+      "source": "https://icons8.com/icons/set/roller-skates--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/roller-skates.svg"
+    },
+    {
+      "id": "sports/roller-skating",
+      "area": "sports",
+      "name": "roller-skating",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/roller-skating.png",
+        "96": "/icons8-library/ios-filled/96/sports/roller-skating.png"
+      },
+      "source": "https://icons8.com/icons/set/roller-skating--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/roller-skating.svg"
+    },
+    {
+      "id": "sports/roller-skis",
+      "area": "sports",
+      "name": "roller-skis",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/roller-skis.png",
+        "96": "/icons8-library/ios-filled/96/sports/roller-skis.png"
+      },
+      "source": "https://icons8.com/icons/set/roller-skis--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/roller-skis.svg"
+    },
+    {
+      "id": "sports/rollerblade",
+      "area": "sports",
+      "name": "rollerblade",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/rollerblade.png",
+        "96": "/icons8-library/ios-filled/96/sports/rollerblade.png"
+      },
+      "source": "https://icons8.com/icons/set/rollerblade--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/rollerblade.svg"
+    },
+    {
+      "id": "sports/rope",
+      "area": "sports",
+      "name": "rope",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/rope.png",
+        "96": "/icons8-library/ios-filled/96/sports/rope.png"
+      },
+      "source": "https://icons8.com/icons/set/rope--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/rope.svg"
+    },
+    {
+      "id": "sports/rowing-2",
+      "area": "sports",
+      "name": "rowing-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/rowing-2.png",
+        "96": "/icons8-library/ios-filled/96/sports/rowing-2.png"
+      },
+      "source": "https://icons8.com/icons/set/rowing-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/rowing-2.svg"
+    },
+    {
+      "id": "sports/rowing",
+      "area": "sports",
+      "name": "rowing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/rowing.png",
+        "96": "/icons8-library/ios-filled/96/sports/rowing.png"
+      },
+      "source": "https://icons8.com/icons/set/rowing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/rowing.svg"
+    },
+    {
+      "id": "sports/runner-starting-the-race",
+      "area": "sports",
+      "name": "runner-starting-the-race",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/runner-starting-the-race.png",
+        "96": "/icons8-library/ios-filled/96/sports/runner-starting-the-race.png"
+      },
+      "source": "https://icons8.com/icons/set/runner-starting-the-race--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/runner-starting-the-race.svg"
+    },
+    {
+      "id": "sports/shot-put",
+      "area": "sports",
+      "name": "shot-put",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/shot-put.png",
+        "96": "/icons8-library/ios-filled/96/sports/shot-put.png"
+      },
+      "source": "https://icons8.com/icons/set/shot-put--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/shot-put.svg"
+    },
+    {
+      "id": "sports/shunt",
+      "area": "sports",
+      "name": "shunt",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/shunt.png",
+        "96": "/icons8-library/ios-filled/96/sports/shunt.png"
+      },
+      "source": "https://icons8.com/icons/set/shunt--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/shunt.svg"
+    },
+    {
+      "id": "sports/shuttercock",
+      "area": "sports",
+      "name": "shuttercock",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/shuttercock.png",
+        "96": "/icons8-library/ios-filled/96/sports/shuttercock.png"
+      },
+      "source": "https://icons8.com/icons/set/shuttercock--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/shuttercock.svg"
+    },
+    {
+      "id": "sports/skateboard-grip-tape",
+      "area": "sports",
+      "name": "skateboard-grip-tape",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/skateboard-grip-tape.png",
+        "96": "/icons8-library/ios-filled/96/sports/skateboard-grip-tape.png"
+      },
+      "source": "https://icons8.com/icons/set/skateboard-grip-tape--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/skateboard-grip-tape.svg"
+    },
+    {
+      "id": "sports/skateboard-truck",
+      "area": "sports",
+      "name": "skateboard-truck",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/skateboard-truck.png",
+        "96": "/icons8-library/ios-filled/96/sports/skateboard-truck.png"
+      },
+      "source": "https://icons8.com/icons/set/skateboard-truck--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/skateboard-truck.svg"
+    },
+    {
+      "id": "sports/skateboard-without-wheels",
+      "area": "sports",
+      "name": "skateboard-without-wheels",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/skateboard-without-wheels.png",
+        "96": "/icons8-library/ios-filled/96/sports/skateboard-without-wheels.png"
+      },
+      "source": "https://icons8.com/icons/set/skateboard-without-wheels--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/skateboard-without-wheels.svg"
+    },
+    {
+      "id": "sports/skateboard",
+      "area": "sports",
+      "name": "skateboard",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/skateboard.png",
+        "96": "/icons8-library/ios-filled/96/sports/skateboard.png"
+      },
+      "source": "https://icons8.com/icons/set/skateboard--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/skateboard.svg"
+    },
+    {
+      "id": "sports/skateboarding",
+      "area": "sports",
+      "name": "skateboarding",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/skateboarding.png",
+        "96": "/icons8-library/ios-filled/96/sports/skateboarding.png"
+      },
+      "source": "https://icons8.com/icons/set/skateboarding--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/skateboarding.svg"
+    },
+    {
+      "id": "sports/skatepark",
+      "area": "sports",
+      "name": "skatepark",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/skatepark.png",
+        "96": "/icons8-library/ios-filled/96/sports/skatepark.png"
+      },
+      "source": "https://icons8.com/icons/set/skatepark--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/skatepark.svg"
+    },
+    {
+      "id": "sports/ski-goggles",
+      "area": "sports",
+      "name": "ski-goggles",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/ski-goggles.png",
+        "96": "/icons8-library/ios-filled/96/sports/ski-goggles.png"
+      },
+      "source": "https://icons8.com/icons/set/ski-goggles--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/ski-goggles.svg"
+    },
+    {
+      "id": "sports/ski-lift",
+      "area": "sports",
+      "name": "ski-lift",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/ski-lift.png",
+        "96": "/icons8-library/ios-filled/96/sports/ski-lift.png"
+      },
+      "source": "https://icons8.com/icons/set/ski-lift--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/ski-lift.svg"
+    },
+    {
+      "id": "sports/ski-simulator",
+      "area": "sports",
+      "name": "ski-simulator",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/ski-simulator.png",
+        "96": "/icons8-library/ios-filled/96/sports/ski-simulator.png"
+      },
+      "source": "https://icons8.com/icons/set/ski-simulator--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/ski-simulator.svg"
+    },
+    {
+      "id": "sports/ski",
+      "area": "sports",
+      "name": "ski",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/ski.png",
+        "96": "/icons8-library/ios-filled/96/sports/ski.png"
+      },
+      "source": "https://icons8.com/icons/set/ski--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/ski.svg"
+    },
+    {
+      "id": "sports/skiing",
+      "area": "sports",
+      "name": "skiing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/skiing.png",
+        "96": "/icons8-library/ios-filled/96/sports/skiing.png"
+      },
+      "source": "https://icons8.com/icons/set/skiing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/skiing.svg"
+    },
+    {
+      "id": "sports/skipping-rope",
+      "area": "sports",
+      "name": "skipping-rope",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/skipping-rope.png",
+        "96": "/icons8-library/ios-filled/96/sports/skipping-rope.png"
+      },
+      "source": "https://icons8.com/icons/set/skipping-rope--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/skipping-rope.svg"
+    },
+    {
+      "id": "sports/skydiving-gear",
+      "area": "sports",
+      "name": "skydiving-gear",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/skydiving-gear.png",
+        "96": "/icons8-library/ios-filled/96/sports/skydiving-gear.png"
+      },
+      "source": "https://icons8.com/icons/set/skydiving-gear--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/skydiving-gear.svg"
+    },
+    {
+      "id": "sports/skydiving",
+      "area": "sports",
+      "name": "skydiving",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/skydiving.png",
+        "96": "/icons8-library/ios-filled/96/sports/skydiving.png"
+      },
+      "source": "https://icons8.com/icons/set/skydiving--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/skydiving.svg"
+    },
+    {
+      "id": "sports/sledge-hockey",
+      "area": "sports",
+      "name": "sledge-hockey",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/sledge-hockey.png",
+        "96": "/icons8-library/ios-filled/96/sports/sledge-hockey.png"
+      },
+      "source": "https://icons8.com/icons/set/sledge-hockey--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/sledge-hockey.svg"
+    },
+    {
+      "id": "sports/sleeping-mat",
+      "area": "sports",
+      "name": "sleeping-mat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/sleeping-mat.png",
+        "96": "/icons8-library/ios-filled/96/sports/sleeping-mat.png"
+      },
+      "source": "https://icons8.com/icons/set/sleeping-mat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/sleeping-mat.svg"
+    },
+    {
+      "id": "sports/snowboarding",
+      "area": "sports",
+      "name": "snowboarding",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/snowboarding.png",
+        "96": "/icons8-library/ios-filled/96/sports/snowboarding.png"
+      },
+      "source": "https://icons8.com/icons/set/snowboarding--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/snowboarding.svg"
+    },
+    {
+      "id": "sports/soccer-corner",
+      "area": "sports",
+      "name": "soccer-corner",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/soccer-corner.png",
+        "96": "/icons8-library/ios-filled/96/sports/soccer-corner.png"
+      },
+      "source": "https://icons8.com/icons/set/soccer-corner--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/soccer-corner.svg"
+    },
+    {
+      "id": "sports/soccer-goal",
+      "area": "sports",
+      "name": "soccer-goal",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/soccer-goal.png",
+        "96": "/icons8-library/ios-filled/96/sports/soccer-goal.png"
+      },
+      "source": "https://icons8.com/icons/set/soccer-goal--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/soccer-goal.svg"
+    },
+    {
+      "id": "sports/soccer-yellow-card",
+      "area": "sports",
+      "name": "soccer-yellow-card",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/soccer-yellow-card.png",
+        "96": "/icons8-library/ios-filled/96/sports/soccer-yellow-card.png"
+      },
+      "source": "https://icons8.com/icons/set/soccer-yellow-card--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/soccer-yellow-card.svg"
+    },
+    {
+      "id": "sports/softball-handbook",
+      "area": "sports",
+      "name": "softball-handbook",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/softball-handbook.png",
+        "96": "/icons8-library/ios-filled/96/sports/softball-handbook.png"
+      },
+      "source": "https://icons8.com/icons/set/softball-handbook--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/softball-handbook.svg"
+    },
+    {
+      "id": "sports/softball-mitt",
+      "area": "sports",
+      "name": "softball-mitt",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/softball-mitt.png",
+        "96": "/icons8-library/ios-filled/96/sports/softball-mitt.png"
+      },
+      "source": "https://icons8.com/icons/set/softball-mitt--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/softball-mitt.svg"
+    },
+    {
+      "id": "sports/spinning",
+      "area": "sports",
+      "name": "spinning",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/spinning.png",
+        "96": "/icons8-library/ios-filled/96/sports/spinning.png"
+      },
+      "source": "https://icons8.com/icons/set/spinning--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/spinning.svg"
+    },
+    {
+      "id": "sports/sport-bottle",
+      "area": "sports",
+      "name": "sport-bottle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/sport-bottle.png",
+        "96": "/icons8-library/ios-filled/96/sports/sport-bottle.png"
+      },
+      "source": "https://icons8.com/icons/set/sport-bottle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/sport-bottle.svg"
+    },
+    {
+      "id": "sports/sport-net",
+      "area": "sports",
+      "name": "sport-net",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/sport-net.png",
+        "96": "/icons8-library/ios-filled/96/sports/sport-net.png"
+      },
+      "source": "https://icons8.com/icons/set/sport-net--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/sport-net.svg"
+    },
+    {
+      "id": "sports/sports-gun",
+      "area": "sports",
+      "name": "sports-gun",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/sports-gun.png",
+        "96": "/icons8-library/ios-filled/96/sports/sports-gun.png"
+      },
+      "source": "https://icons8.com/icons/set/sports-gun--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/sports-gun.svg"
+    },
+    {
+      "id": "sports/squash-racquet",
+      "area": "sports",
+      "name": "squash-racquet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/squash-racquet.png",
+        "96": "/icons8-library/ios-filled/96/sports/squash-racquet.png"
+      },
+      "source": "https://icons8.com/icons/set/squash-racquet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/squash-racquet.svg"
+    },
+    {
+      "id": "sports/squats",
+      "area": "sports",
+      "name": "squats",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/squats.png",
+        "96": "/icons8-library/ios-filled/96/sports/squats.png"
+      },
+      "source": "https://icons8.com/icons/set/squats--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/squats.svg"
+    },
+    {
+      "id": "sports/stepper",
+      "area": "sports",
+      "name": "stepper",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/stepper.png",
+        "96": "/icons8-library/ios-filled/96/sports/stepper.png"
+      },
+      "source": "https://icons8.com/icons/set/stepper--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/stepper.svg"
+    },
+    {
+      "id": "sports/strength",
+      "area": "sports",
+      "name": "strength",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/strength.png",
+        "96": "/icons8-library/ios-filled/96/sports/strength.png"
+      },
+      "source": "https://icons8.com/icons/set/strength--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/strength.svg"
+    },
+    {
+      "id": "sports/stretching-hamstring",
+      "area": "sports",
+      "name": "stretching-hamstring",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/stretching-hamstring.png",
+        "96": "/icons8-library/ios-filled/96/sports/stretching-hamstring.png"
+      },
+      "source": "https://icons8.com/icons/set/stretching-hamstring--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/stretching-hamstring.svg"
+    },
+    {
+      "id": "sports/stretching",
+      "area": "sports",
+      "name": "stretching",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/stretching.png",
+        "96": "/icons8-library/ios-filled/96/sports/stretching.png"
+      },
+      "source": "https://icons8.com/icons/set/stretching--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/stretching.svg"
+    },
+    {
+      "id": "sports/sup",
+      "area": "sports",
+      "name": "sup",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/sup.png",
+        "96": "/icons8-library/ios-filled/96/sports/sup.png"
+      },
+      "source": "https://icons8.com/icons/set/sup--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/sup.svg"
+    },
+    {
+      "id": "sports/surf",
+      "area": "sports",
+      "name": "surf",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/surf.png",
+        "96": "/icons8-library/ios-filled/96/sports/surf.png"
+      },
+      "source": "https://icons8.com/icons/set/surf--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/surf.svg"
+    },
+    {
+      "id": "sports/surfing",
+      "area": "sports",
+      "name": "surfing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/surfing.png",
+        "96": "/icons8-library/ios-filled/96/sports/surfing.png"
+      },
+      "source": "https://icons8.com/icons/set/surfing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/surfing.svg"
+    },
+    {
+      "id": "sports/swimmer-back-view",
+      "area": "sports",
+      "name": "swimmer-back-view",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/swimmer-back-view.png",
+        "96": "/icons8-library/ios-filled/96/sports/swimmer-back-view.png"
+      },
+      "source": "https://icons8.com/icons/set/swimmer-back-view--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/swimmer-back-view.svg"
+    },
+    {
+      "id": "sports/swimming",
+      "area": "sports",
+      "name": "swimming",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/swimming.png",
+        "96": "/icons8-library/ios-filled/96/sports/swimming.png"
+      },
+      "source": "https://icons8.com/icons/set/swimming--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/swimming.svg"
+    },
+    {
+      "id": "sports/swivel",
+      "area": "sports",
+      "name": "swivel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/swivel.png",
+        "96": "/icons8-library/ios-filled/96/sports/swivel.png"
+      },
+      "source": "https://icons8.com/icons/set/swivel--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/swivel.svg"
+    },
+    {
+      "id": "sports/teams",
+      "area": "sports",
+      "name": "teams",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/teams.png",
+        "96": "/icons8-library/ios-filled/96/sports/teams.png"
+      },
+      "source": "https://icons8.com/icons/set/teams--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/teams.svg"
+    },
+    {
+      "id": "sports/tennis-ball",
+      "area": "sports",
+      "name": "tennis-ball",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/tennis-ball.png",
+        "96": "/icons8-library/ios-filled/96/sports/tennis-ball.png"
+      },
+      "source": "https://icons8.com/icons/set/tennis-ball--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/tennis-ball.svg"
+    },
+    {
+      "id": "sports/tennis",
+      "area": "sports",
+      "name": "tennis",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/tennis.png",
+        "96": "/icons8-library/ios-filled/96/sports/tennis.png"
+      },
+      "source": "https://icons8.com/icons/set/tennis--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/tennis.svg"
+    },
+    {
+      "id": "sports/time-out",
+      "area": "sports",
+      "name": "time-out",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/time-out.png",
+        "96": "/icons8-library/ios-filled/96/sports/time-out.png"
+      },
+      "source": "https://icons8.com/icons/set/time-out--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/time-out.svg"
+    },
+    {
+      "id": "sports/torso",
+      "area": "sports",
+      "name": "torso",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/torso.png",
+        "96": "/icons8-library/ios-filled/96/sports/torso.png"
+      },
+      "source": "https://icons8.com/icons/set/torso--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/torso.svg"
+    },
+    {
+      "id": "sports/track-and-field",
+      "area": "sports",
+      "name": "track-and-field",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/track-and-field.png",
+        "96": "/icons8-library/ios-filled/96/sports/track-and-field.png"
+      },
+      "source": "https://icons8.com/icons/set/track-and-field--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/track-and-field.svg"
+    },
+    {
+      "id": "sports/treadmill",
+      "area": "sports",
+      "name": "treadmill",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/treadmill.png",
+        "96": "/icons8-library/ios-filled/96/sports/treadmill.png"
+      },
+      "source": "https://icons8.com/icons/set/treadmill--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/treadmill.svg"
+    },
+    {
+      "id": "sports/triceps",
+      "area": "sports",
+      "name": "triceps",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/triceps.png",
+        "96": "/icons8-library/ios-filled/96/sports/triceps.png"
+      },
+      "source": "https://icons8.com/icons/set/triceps--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/triceps.svg"
+    },
+    {
+      "id": "sports/trophy",
+      "area": "sports",
+      "name": "trophy",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/trophy.png",
+        "96": "/icons8-library/ios-filled/96/sports/trophy.png"
+      },
+      "source": "https://icons8.com/icons/set/trophy--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/trophy.svg"
+    },
+    {
+      "id": "sports/trotting-horse",
+      "area": "sports",
+      "name": "trotting-horse",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/trotting-horse.png",
+        "96": "/icons8-library/ios-filled/96/sports/trotting-horse.png"
+      },
+      "source": "https://icons8.com/icons/set/trotting-horse--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/trotting-horse.svg"
+    },
+    {
+      "id": "sports/trotting",
+      "area": "sports",
+      "name": "trotting",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/trotting.png",
+        "96": "/icons8-library/ios-filled/96/sports/trotting.png"
+      },
+      "source": "https://icons8.com/icons/set/trotting--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/trotting.svg"
+    },
+    {
+      "id": "sports/volleyball-2",
+      "area": "sports",
+      "name": "volleyball-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/volleyball-2.png",
+        "96": "/icons8-library/ios-filled/96/sports/volleyball-2.png"
+      },
+      "source": "https://icons8.com/icons/set/volleyball-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/volleyball-2.svg"
+    },
+    {
+      "id": "sports/wakeup-hill-on-stairs",
+      "area": "sports",
+      "name": "wakeup-hill-on-stairs",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/wakeup-hill-on-stairs.png",
+        "96": "/icons8-library/ios-filled/96/sports/wakeup-hill-on-stairs.png"
+      },
+      "source": "https://icons8.com/icons/set/wakeup-hill-on-stairs--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/wakeup-hill-on-stairs.svg"
+    },
+    {
+      "id": "sports/water-polo",
+      "area": "sports",
+      "name": "water-polo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/water-polo.png",
+        "96": "/icons8-library/ios-filled/96/sports/water-polo.png"
+      },
+      "source": "https://icons8.com/icons/set/water-polo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/water-polo.svg"
+    },
+    {
+      "id": "sports/waterskiing",
+      "area": "sports",
+      "name": "waterskiing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/waterskiing.png",
+        "96": "/icons8-library/ios-filled/96/sports/waterskiing.png"
+      },
+      "source": "https://icons8.com/icons/set/waterskiing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/waterskiing.svg"
+    },
+    {
+      "id": "sports/weightlift",
+      "area": "sports",
+      "name": "weightlift",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/weightlift.png",
+        "96": "/icons8-library/ios-filled/96/sports/weightlift.png"
+      },
+      "source": "https://icons8.com/icons/set/weightlift--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/weightlift.svg"
+    },
+    {
+      "id": "sports/windsurfing",
+      "area": "sports",
+      "name": "windsurfing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/windsurfing.png",
+        "96": "/icons8-library/ios-filled/96/sports/windsurfing.png"
+      },
+      "source": "https://icons8.com/icons/set/windsurfing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/windsurfing.svg"
+    },
+    {
+      "id": "sports/wingsuit",
+      "area": "sports",
+      "name": "wingsuit",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/wingsuit.png",
+        "96": "/icons8-library/ios-filled/96/sports/wingsuit.png"
+      },
+      "source": "https://icons8.com/icons/set/wingsuit--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/wingsuit.svg"
+    },
+    {
+      "id": "sports/woman-athlete",
+      "area": "sports",
+      "name": "woman-athlete",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/woman-athlete.png",
+        "96": "/icons8-library/ios-filled/96/sports/woman-athlete.png"
+      },
+      "source": "https://icons8.com/icons/set/woman-athlete--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/woman-athlete.svg"
+    },
+    {
+      "id": "sports/world-cup",
+      "area": "sports",
+      "name": "world-cup",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/world-cup.png",
+        "96": "/icons8-library/ios-filled/96/sports/world-cup.png"
+      },
+      "source": "https://icons8.com/icons/set/world-cup--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/world-cup.svg"
+    },
+    {
+      "id": "sports/wrestling",
+      "area": "sports",
+      "name": "wrestling",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/wrestling.png",
+        "96": "/icons8-library/ios-filled/96/sports/wrestling.png"
+      },
+      "source": "https://icons8.com/icons/set/wrestling--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/wrestling.svg"
+    },
+    {
+      "id": "sports/yoga",
+      "area": "sports",
+      "name": "yoga",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/yoga.png",
+        "96": "/icons8-library/ios-filled/96/sports/yoga.png"
+      },
+      "source": "https://icons8.com/icons/set/yoga--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/yoga.svg"
     }
   ]
 }

@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 4284,
+  "count": 4496,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -51412,6 +51412,2550 @@
       },
       "source": "https://icons8.com/icons/set/why-quest--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/men/why-quest.svg"
+    },
+    {
+      "id": "messaging/add-message",
+      "area": "messaging",
+      "name": "add-message",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/add-message.png",
+        "96": "/icons8-library/ios-filled/96/messaging/add-message.png"
+      },
+      "source": "https://icons8.com/icons/set/add-message--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/add-message.svg"
+    },
+    {
+      "id": "messaging/add-open-envelope",
+      "area": "messaging",
+      "name": "add-open-envelope",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/add-open-envelope.png",
+        "96": "/icons8-library/ios-filled/96/messaging/add-open-envelope.png"
+      },
+      "source": "https://icons8.com/icons/set/add-open-envelope--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/add-open-envelope.svg"
+    },
+    {
+      "id": "messaging/alien",
+      "area": "messaging",
+      "name": "alien",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/alien.png",
+        "96": "/icons8-library/ios-filled/96/messaging/alien.png"
+      },
+      "source": "https://icons8.com/icons/set/alien--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/alien.svg"
+    },
+    {
+      "id": "messaging/angel",
+      "area": "messaging",
+      "name": "angel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/angel.png",
+        "96": "/icons8-library/ios-filled/96/messaging/angel.png"
+      },
+      "source": "https://icons8.com/icons/set/angel--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/angel.svg"
+    },
+    {
+      "id": "messaging/angry",
+      "area": "messaging",
+      "name": "angry",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/angry.png",
+        "96": "/icons8-library/ios-filled/96/messaging/angry.png"
+      },
+      "source": "https://icons8.com/icons/set/angry--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/angry.svg"
+    },
+    {
+      "id": "messaging/anime-emoji--v2",
+      "area": "messaging",
+      "name": "anime-emoji--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/anime-emoji--v2.png",
+        "96": "/icons8-library/ios-filled/96/messaging/anime-emoji--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/anime-emoji--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/anime-emoji--v2.svg"
+    },
+    {
+      "id": "messaging/anime-emoji",
+      "area": "messaging",
+      "name": "anime-emoji",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/anime-emoji.png",
+        "96": "/icons8-library/ios-filled/96/messaging/anime-emoji.png"
+      },
+      "source": "https://icons8.com/icons/set/anime-emoji--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/anime-emoji.svg"
+    },
+    {
+      "id": "messaging/ask-question",
+      "area": "messaging",
+      "name": "ask-question",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/ask-question.png",
+        "96": "/icons8-library/ios-filled/96/messaging/ask-question.png"
+      },
+      "source": "https://icons8.com/icons/set/ask-question--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/ask-question.svg"
+    },
+    {
+      "id": "messaging/batman-emoji",
+      "area": "messaging",
+      "name": "batman-emoji",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/batman-emoji.png",
+        "96": "/icons8-library/ios-filled/96/messaging/batman-emoji.png"
+      },
+      "source": "https://icons8.com/icons/set/batman-emoji--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/batman-emoji.svg"
+    },
+    {
+      "id": "messaging/blushing--v2",
+      "area": "messaging",
+      "name": "blushing--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/blushing--v2.png",
+        "96": "/icons8-library/ios-filled/96/messaging/blushing--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/blushing--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/blushing--v2.svg"
+    },
+    {
+      "id": "messaging/blushing",
+      "area": "messaging",
+      "name": "blushing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/blushing.png",
+        "96": "/icons8-library/ios-filled/96/messaging/blushing.png"
+      },
+      "source": "https://icons8.com/icons/set/blushing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/blushing.svg"
+    },
+    {
+      "id": "messaging/bored",
+      "area": "messaging",
+      "name": "bored",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/bored.png",
+        "96": "/icons8-library/ios-filled/96/messaging/bored.png"
+      },
+      "source": "https://icons8.com/icons/set/bored--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/bored.svg"
+    },
+    {
+      "id": "messaging/boring--v2",
+      "area": "messaging",
+      "name": "boring--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/boring--v2.png",
+        "96": "/icons8-library/ios-filled/96/messaging/boring--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/boring--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/boring--v2.svg"
+    },
+    {
+      "id": "messaging/boring",
+      "area": "messaging",
+      "name": "boring",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/boring.png",
+        "96": "/icons8-library/ios-filled/96/messaging/boring.png"
+      },
+      "source": "https://icons8.com/icons/set/boring--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/boring.svg"
+    },
+    {
+      "id": "messaging/business-e-mail",
+      "area": "messaging",
+      "name": "business-e-mail",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/business-e-mail.png",
+        "96": "/icons8-library/ios-filled/96/messaging/business-e-mail.png"
+      },
+      "source": "https://icons8.com/icons/set/business-e-mail--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/business-e-mail.svg"
+    },
+    {
+      "id": "messaging/chat-message--v2",
+      "area": "messaging",
+      "name": "chat-message--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/chat-message--v2.png",
+        "96": "/icons8-library/ios-filled/96/messaging/chat-message--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/chat-message--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/chat-message--v2.svg"
+    },
+    {
+      "id": "messaging/chat-message-sent",
+      "area": "messaging",
+      "name": "chat-message-sent",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/chat-message-sent.png",
+        "96": "/icons8-library/ios-filled/96/messaging/chat-message-sent.png"
+      },
+      "source": "https://icons8.com/icons/set/chat-message-sent--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/chat-message-sent.svg"
+    },
+    {
+      "id": "messaging/chat-message",
+      "area": "messaging",
+      "name": "chat-message",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/chat-message.png",
+        "96": "/icons8-library/ios-filled/96/messaging/chat-message.png"
+      },
+      "source": "https://icons8.com/icons/set/chat-message--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/chat-message.svg"
+    },
+    {
+      "id": "messaging/circled-envelope",
+      "area": "messaging",
+      "name": "circled-envelope",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/circled-envelope.png",
+        "96": "/icons8-library/ios-filled/96/messaging/circled-envelope.png"
+      },
+      "source": "https://icons8.com/icons/set/circled-envelope--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/circled-envelope.svg"
+    },
+    {
+      "id": "messaging/closed-topic",
+      "area": "messaging",
+      "name": "closed-topic",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/closed-topic.png",
+        "96": "/icons8-library/ios-filled/96/messaging/closed-topic.png"
+      },
+      "source": "https://icons8.com/icons/set/closed-topic--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/closed-topic.svg"
+    },
+    {
+      "id": "messaging/cloud-mail",
+      "area": "messaging",
+      "name": "cloud-mail",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/cloud-mail.png",
+        "96": "/icons8-library/ios-filled/96/messaging/cloud-mail.png"
+      },
+      "source": "https://icons8.com/icons/set/cloud-mail--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/cloud-mail.svg"
+    },
+    {
+      "id": "messaging/comment-discussion",
+      "area": "messaging",
+      "name": "comment-discussion",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/comment-discussion.png",
+        "96": "/icons8-library/ios-filled/96/messaging/comment-discussion.png"
+      },
+      "source": "https://icons8.com/icons/set/comment-discussion--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/comment-discussion.svg"
+    },
+    {
+      "id": "messaging/composing-mail",
+      "area": "messaging",
+      "name": "composing-mail",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/composing-mail.png",
+        "96": "/icons8-library/ios-filled/96/messaging/composing-mail.png"
+      },
+      "source": "https://icons8.com/icons/set/composing-mail--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/composing-mail.svg"
+    },
+    {
+      "id": "messaging/computer-chat",
+      "area": "messaging",
+      "name": "computer-chat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/computer-chat.png",
+        "96": "/icons8-library/ios-filled/96/messaging/computer-chat.png"
+      },
+      "source": "https://icons8.com/icons/set/computer-chat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/computer-chat.svg"
+    },
+    {
+      "id": "messaging/confused",
+      "area": "messaging",
+      "name": "confused",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/confused.png",
+        "96": "/icons8-library/ios-filled/96/messaging/confused.png"
+      },
+      "source": "https://icons8.com/icons/set/confused--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/confused.svg"
+    },
+    {
+      "id": "messaging/construction-mail-open",
+      "area": "messaging",
+      "name": "construction-mail-open",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/construction-mail-open.png",
+        "96": "/icons8-library/ios-filled/96/messaging/construction-mail-open.png"
+      },
+      "source": "https://icons8.com/icons/set/construction-mail-open--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/construction-mail-open.svg"
+    },
+    {
+      "id": "messaging/crazy",
+      "area": "messaging",
+      "name": "crazy",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/crazy.png",
+        "96": "/icons8-library/ios-filled/96/messaging/crazy.png"
+      },
+      "source": "https://icons8.com/icons/set/crazy--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/crazy.svg"
+    },
+    {
+      "id": "messaging/create-new-child-post",
+      "area": "messaging",
+      "name": "create-new-child-post",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/create-new-child-post.png",
+        "96": "/icons8-library/ios-filled/96/messaging/create-new-child-post.png"
+      },
+      "source": "https://icons8.com/icons/set/create-new-child-post--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/create-new-child-post.svg"
+    },
+    {
+      "id": "messaging/crown",
+      "area": "messaging",
+      "name": "crown",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/crown.png",
+        "96": "/icons8-library/ios-filled/96/messaging/crown.png"
+      },
+      "source": "https://icons8.com/icons/set/crown--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/crown.svg"
+    },
+    {
+      "id": "messaging/crying",
+      "area": "messaging",
+      "name": "crying",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/crying.png",
+        "96": "/icons8-library/ios-filled/96/messaging/crying.png"
+      },
+      "source": "https://icons8.com/icons/set/crying--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/crying.svg"
+    },
+    {
+      "id": "messaging/cute-skull",
+      "area": "messaging",
+      "name": "cute-skull",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/cute-skull.png",
+        "96": "/icons8-library/ios-filled/96/messaging/cute-skull.png"
+      },
+      "source": "https://icons8.com/icons/set/cute-skull--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/cute-skull.svg"
+    },
+    {
+      "id": "messaging/dance-with-devil",
+      "area": "messaging",
+      "name": "dance-with-devil",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/dance-with-devil.png",
+        "96": "/icons8-library/ios-filled/96/messaging/dance-with-devil.png"
+      },
+      "source": "https://icons8.com/icons/set/dance-with-devil--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/dance-with-devil.svg"
+    },
+    {
+      "id": "messaging/delete-chat",
+      "area": "messaging",
+      "name": "delete-chat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/delete-chat.png",
+        "96": "/icons8-library/ios-filled/96/messaging/delete-chat.png"
+      },
+      "source": "https://icons8.com/icons/set/delete-chat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/delete-chat.svg"
+    },
+    {
+      "id": "messaging/delete-message",
+      "area": "messaging",
+      "name": "delete-message",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/delete-message.png",
+        "96": "/icons8-library/ios-filled/96/messaging/delete-message.png"
+      },
+      "source": "https://icons8.com/icons/set/delete-message--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/delete-message.svg"
+    },
+    {
+      "id": "messaging/delete-open-envelope",
+      "area": "messaging",
+      "name": "delete-open-envelope",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/delete-open-envelope.png",
+        "96": "/icons8-library/ios-filled/96/messaging/delete-open-envelope.png"
+      },
+      "source": "https://icons8.com/icons/set/delete-open-envelope--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/delete-open-envelope.svg"
+    },
+    {
+      "id": "messaging/deleted-message",
+      "area": "messaging",
+      "name": "deleted-message",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/deleted-message.png",
+        "96": "/icons8-library/ios-filled/96/messaging/deleted-message.png"
+      },
+      "source": "https://icons8.com/icons/set/deleted-message--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/deleted-message.svg"
+    },
+    {
+      "id": "messaging/delivered-mail",
+      "area": "messaging",
+      "name": "delivered-mail",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/delivered-mail.png",
+        "96": "/icons8-library/ios-filled/96/messaging/delivered-mail.png"
+      },
+      "source": "https://icons8.com/icons/set/delivered-mail--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/delivered-mail.svg"
+    },
+    {
+      "id": "messaging/download-mail",
+      "area": "messaging",
+      "name": "download-mail",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/download-mail.png",
+        "96": "/icons8-library/ios-filled/96/messaging/download-mail.png"
+      },
+      "source": "https://icons8.com/icons/set/download-mail--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/download-mail.svg"
+    },
+    {
+      "id": "messaging/drooling-face",
+      "area": "messaging",
+      "name": "drooling-face",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/drooling-face.png",
+        "96": "/icons8-library/ios-filled/96/messaging/drooling-face.png"
+      },
+      "source": "https://icons8.com/icons/set/drooling-face--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/drooling-face.svg"
+    },
+    {
+      "id": "messaging/edit-chat-history",
+      "area": "messaging",
+      "name": "edit-chat-history",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/edit-chat-history.png",
+        "96": "/icons8-library/ios-filled/96/messaging/edit-chat-history.png"
+      },
+      "source": "https://icons8.com/icons/set/edit-chat-history--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/edit-chat-history.svg"
+    },
+    {
+      "id": "messaging/edit-mailbox",
+      "area": "messaging",
+      "name": "edit-mailbox",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/edit-mailbox.png",
+        "96": "/icons8-library/ios-filled/96/messaging/edit-mailbox.png"
+      },
+      "source": "https://icons8.com/icons/set/edit-mailbox--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/edit-mailbox.svg"
+    },
+    {
+      "id": "messaging/edit-message",
+      "area": "messaging",
+      "name": "edit-message",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/edit-message.png",
+        "96": "/icons8-library/ios-filled/96/messaging/edit-message.png"
+      },
+      "source": "https://icons8.com/icons/set/edit-message--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/edit-message.svg"
+    },
+    {
+      "id": "messaging/email-open",
+      "area": "messaging",
+      "name": "email-open",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/email-open.png",
+        "96": "/icons8-library/ios-filled/96/messaging/email-open.png"
+      },
+      "source": "https://icons8.com/icons/set/email-open--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/email-open.svg"
+    },
+    {
+      "id": "messaging/envelope-dots",
+      "area": "messaging",
+      "name": "envelope-dots",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/envelope-dots.png",
+        "96": "/icons8-library/ios-filled/96/messaging/envelope-dots.png"
+      },
+      "source": "https://icons8.com/icons/set/envelope-dots--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/envelope-dots.svg"
+    },
+    {
+      "id": "messaging/envelope-love-1",
+      "area": "messaging",
+      "name": "envelope-love-1",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/envelope-love-1.png",
+        "96": "/icons8-library/ios-filled/96/messaging/envelope-love-1.png"
+      },
+      "source": "https://icons8.com/icons/set/envelope-love-1--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/envelope-love-1.svg"
+    },
+    {
+      "id": "messaging/envelope-number",
+      "area": "messaging",
+      "name": "envelope-number",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/envelope-number.png",
+        "96": "/icons8-library/ios-filled/96/messaging/envelope-number.png"
+      },
+      "source": "https://icons8.com/icons/set/envelope-number--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/envelope-number.svg"
+    },
+    {
+      "id": "messaging/envelope-secured",
+      "area": "messaging",
+      "name": "envelope-secured",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/envelope-secured.png",
+        "96": "/icons8-library/ios-filled/96/messaging/envelope-secured.png"
+      },
+      "source": "https://icons8.com/icons/set/envelope-secured--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/envelope-secured.svg"
+    },
+    {
+      "id": "messaging/facepalm",
+      "area": "messaging",
+      "name": "facepalm",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/facepalm.png",
+        "96": "/icons8-library/ios-filled/96/messaging/facepalm.png"
+      },
+      "source": "https://icons8.com/icons/set/facepalm--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/facepalm.svg"
+    },
+    {
+      "id": "messaging/fat-emoji",
+      "area": "messaging",
+      "name": "fat-emoji",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/fat-emoji.png",
+        "96": "/icons8-library/ios-filled/96/messaging/fat-emoji.png"
+      },
+      "source": "https://icons8.com/icons/set/fat-emoji--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/fat-emoji.svg"
+    },
+    {
+      "id": "messaging/favorite-chat",
+      "area": "messaging",
+      "name": "favorite-chat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/favorite-chat.png",
+        "96": "/icons8-library/ios-filled/96/messaging/favorite-chat.png"
+      },
+      "source": "https://icons8.com/icons/set/favorite-chat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/favorite-chat.svg"
+    },
+    {
+      "id": "messaging/feedback",
+      "area": "messaging",
+      "name": "feedback",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/feedback.png",
+        "96": "/icons8-library/ios-filled/96/messaging/feedback.png"
+      },
+      "source": "https://icons8.com/icons/set/feedback--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/feedback.svg"
+    },
+    {
+      "id": "messaging/filled-chat",
+      "area": "messaging",
+      "name": "filled-chat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/filled-chat.png",
+        "96": "/icons8-library/ios-filled/96/messaging/filled-chat.png"
+      },
+      "source": "https://icons8.com/icons/set/filled-chat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/filled-chat.svg"
+    },
+    {
+      "id": "messaging/filled-message",
+      "area": "messaging",
+      "name": "filled-message",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/filled-message.png",
+        "96": "/icons8-library/ios-filled/96/messaging/filled-message.png"
+      },
+      "source": "https://icons8.com/icons/set/filled-message--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/filled-message.svg"
+    },
+    {
+      "id": "messaging/filled-speech-bubble-with-dots--v2",
+      "area": "messaging",
+      "name": "filled-speech-bubble-with-dots--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/filled-speech-bubble-with-dots--v2.png",
+        "96": "/icons8-library/ios-filled/96/messaging/filled-speech-bubble-with-dots--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/filled-speech-bubble-with-dots--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/filled-speech-bubble-with-dots--v2.svg"
+    },
+    {
+      "id": "messaging/filled-speech-bubble-with-dots",
+      "area": "messaging",
+      "name": "filled-speech-bubble-with-dots",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/filled-speech-bubble-with-dots.png",
+        "96": "/icons8-library/ios-filled/96/messaging/filled-speech-bubble-with-dots.png"
+      },
+      "source": "https://icons8.com/icons/set/filled-speech-bubble-with-dots--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/filled-speech-bubble-with-dots.svg"
+    },
+    {
+      "id": "messaging/filled-star",
+      "area": "messaging",
+      "name": "filled-star",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/filled-star.png",
+        "96": "/icons8-library/ios-filled/96/messaging/filled-star.png"
+      },
+      "source": "https://icons8.com/icons/set/filled-star--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/filled-star.svg"
+    },
+    {
+      "id": "messaging/flat-mailer",
+      "area": "messaging",
+      "name": "flat-mailer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/flat-mailer.png",
+        "96": "/icons8-library/ios-filled/96/messaging/flat-mailer.png"
+      },
+      "source": "https://icons8.com/icons/set/flat-mailer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/flat-mailer.svg"
+    },
+    {
+      "id": "messaging/forward-message",
+      "area": "messaging",
+      "name": "forward-message",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/forward-message.png",
+        "96": "/icons8-library/ios-filled/96/messaging/forward-message.png"
+      },
+      "source": "https://icons8.com/icons/set/forward-message--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/forward-message.svg"
+    },
+    {
+      "id": "messaging/guest-female",
+      "area": "messaging",
+      "name": "guest-female",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/guest-female.png",
+        "96": "/icons8-library/ios-filled/96/messaging/guest-female.png"
+      },
+      "source": "https://icons8.com/icons/set/guest-female--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/guest-female.svg"
+    },
+    {
+      "id": "messaging/hah",
+      "area": "messaging",
+      "name": "hah",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/hah.png",
+        "96": "/icons8-library/ios-filled/96/messaging/hah.png"
+      },
+      "source": "https://icons8.com/icons/set/hah--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/hah.svg"
+    },
+    {
+      "id": "messaging/hand-drawn-star",
+      "area": "messaging",
+      "name": "hand-drawn-star",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/hand-drawn-star.png",
+        "96": "/icons8-library/ios-filled/96/messaging/hand-drawn-star.png"
+      },
+      "source": "https://icons8.com/icons/set/hand-drawn-star--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/hand-drawn-star.svg"
+    },
+    {
+      "id": "messaging/happy--v2",
+      "area": "messaging",
+      "name": "happy--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/happy--v2.png",
+        "96": "/icons8-library/ios-filled/96/messaging/happy--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/happy--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/happy--v2.svg"
+    },
+    {
+      "id": "messaging/happy--v3",
+      "area": "messaging",
+      "name": "happy--v3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/happy--v3.png",
+        "96": "/icons8-library/ios-filled/96/messaging/happy--v3.png"
+      },
+      "source": "https://icons8.com/icons/set/happy--v3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/happy--v3.svg"
+    },
+    {
+      "id": "messaging/happy",
+      "area": "messaging",
+      "name": "happy",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/happy.png",
+        "96": "/icons8-library/ios-filled/96/messaging/happy.png"
+      },
+      "source": "https://icons8.com/icons/set/happy--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/happy.svg"
+    },
+    {
+      "id": "messaging/hashtag-large",
+      "area": "messaging",
+      "name": "hashtag-large",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/hashtag-large.png",
+        "96": "/icons8-library/ios-filled/96/messaging/hashtag-large.png"
+      },
+      "source": "https://icons8.com/icons/set/hashtag-large--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/hashtag-large.svg"
+    },
+    {
+      "id": "messaging/heart-lock",
+      "area": "messaging",
+      "name": "heart-lock",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/heart-lock.png",
+        "96": "/icons8-library/ios-filled/96/messaging/heart-lock.png"
+      },
+      "source": "https://icons8.com/icons/set/heart-lock--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/heart-lock.svg"
+    },
+    {
+      "id": "messaging/heart-upside-down",
+      "area": "messaging",
+      "name": "heart-upside-down",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/heart-upside-down.png",
+        "96": "/icons8-library/ios-filled/96/messaging/heart-upside-down.png"
+      },
+      "source": "https://icons8.com/icons/set/heart-upside-down--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/heart-upside-down.svg"
+    },
+    {
+      "id": "messaging/hearts",
+      "area": "messaging",
+      "name": "hearts",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/hearts.png",
+        "96": "/icons8-library/ios-filled/96/messaging/hearts.png"
+      },
+      "source": "https://icons8.com/icons/set/hearts--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/hearts.svg"
+    },
+    {
+      "id": "messaging/in-love--v2",
+      "area": "messaging",
+      "name": "in-love--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/in-love--v2.png",
+        "96": "/icons8-library/ios-filled/96/messaging/in-love--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/in-love--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/in-love--v2.svg"
+    },
+    {
+      "id": "messaging/in-love",
+      "area": "messaging",
+      "name": "in-love",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/in-love.png",
+        "96": "/icons8-library/ios-filled/96/messaging/in-love.png"
+      },
+      "source": "https://icons8.com/icons/set/in-love--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/in-love.svg"
+    },
+    {
+      "id": "messaging/inbox-1--v2",
+      "area": "messaging",
+      "name": "inbox-1--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/inbox-1--v2.png",
+        "96": "/icons8-library/ios-filled/96/messaging/inbox-1--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/inbox-1--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/inbox-1--v2.svg"
+    },
+    {
+      "id": "messaging/inbox-1",
+      "area": "messaging",
+      "name": "inbox-1",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/inbox-1.png",
+        "96": "/icons8-library/ios-filled/96/messaging/inbox-1.png"
+      },
+      "source": "https://icons8.com/icons/set/inbox-1--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/inbox-1.svg"
+    },
+    {
+      "id": "messaging/kiss-panda",
+      "area": "messaging",
+      "name": "kiss-panda",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/kiss-panda.png",
+        "96": "/icons8-library/ios-filled/96/messaging/kiss-panda.png"
+      },
+      "source": "https://icons8.com/icons/set/kiss-panda--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/kiss-panda.svg"
+    },
+    {
+      "id": "messaging/kiss",
+      "area": "messaging",
+      "name": "kiss",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/kiss.png",
+        "96": "/icons8-library/ios-filled/96/messaging/kiss.png"
+      },
+      "source": "https://icons8.com/icons/set/kiss--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/kiss.svg"
+    },
+    {
+      "id": "messaging/law-message",
+      "area": "messaging",
+      "name": "law-message",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/law-message.png",
+        "96": "/icons8-library/ios-filled/96/messaging/law-message.png"
+      },
+      "source": "https://icons8.com/icons/set/law-message--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/law-message.svg"
+    },
+    {
+      "id": "messaging/letter-from-clinic",
+      "area": "messaging",
+      "name": "letter-from-clinic",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/letter-from-clinic.png",
+        "96": "/icons8-library/ios-filled/96/messaging/letter-from-clinic.png"
+      },
+      "source": "https://icons8.com/icons/set/letter-from-clinic--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/letter-from-clinic.svg"
+    },
+    {
+      "id": "messaging/letter-from-hospital",
+      "area": "messaging",
+      "name": "letter-from-hospital",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/letter-from-hospital.png",
+        "96": "/icons8-library/ios-filled/96/messaging/letter-from-hospital.png"
+      },
+      "source": "https://icons8.com/icons/set/letter-from-hospital--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/letter-from-hospital.svg"
+    },
+    {
+      "id": "messaging/like--v2",
+      "area": "messaging",
+      "name": "like--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/like--v2.png",
+        "96": "/icons8-library/ios-filled/96/messaging/like--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/like--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/like--v2.svg"
+    },
+    {
+      "id": "messaging/like",
+      "area": "messaging",
+      "name": "like",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/like.png",
+        "96": "/icons8-library/ios-filled/96/messaging/like.png"
+      },
+      "source": "https://icons8.com/icons/set/like--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/like.svg"
+    },
+    {
+      "id": "messaging/linked-mailbox",
+      "area": "messaging",
+      "name": "linked-mailbox",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/linked-mailbox.png",
+        "96": "/icons8-library/ios-filled/96/messaging/linked-mailbox.png"
+      },
+      "source": "https://icons8.com/icons/set/linked-mailbox--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/linked-mailbox.svg"
+    },
+    {
+      "id": "messaging/lol--v2",
+      "area": "messaging",
+      "name": "lol--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/lol--v2.png",
+        "96": "/icons8-library/ios-filled/96/messaging/lol--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/lol--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/lol--v2.svg"
+    },
+    {
+      "id": "messaging/lol",
+      "area": "messaging",
+      "name": "lol",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/lol.png",
+        "96": "/icons8-library/ios-filled/96/messaging/lol.png"
+      },
+      "source": "https://icons8.com/icons/set/lol--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/lol.svg"
+    },
+    {
+      "id": "messaging/mail-by-timer",
+      "area": "messaging",
+      "name": "mail-by-timer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/mail-by-timer.png",
+        "96": "/icons8-library/ios-filled/96/messaging/mail-by-timer.png"
+      },
+      "source": "https://icons8.com/icons/set/mail-by-timer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/mail-by-timer.svg"
+    },
+    {
+      "id": "messaging/mail-configuration",
+      "area": "messaging",
+      "name": "mail-configuration",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/mail-configuration.png",
+        "96": "/icons8-library/ios-filled/96/messaging/mail-configuration.png"
+      },
+      "source": "https://icons8.com/icons/set/mail-configuration--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/mail-configuration.svg"
+    },
+    {
+      "id": "messaging/mail-error",
+      "area": "messaging",
+      "name": "mail-error",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/mail-error.png",
+        "96": "/icons8-library/ios-filled/96/messaging/mail-error.png"
+      },
+      "source": "https://icons8.com/icons/set/mail-error--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/mail-error.svg"
+    },
+    {
+      "id": "messaging/mail-network",
+      "area": "messaging",
+      "name": "mail-network",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/mail-network.png",
+        "96": "/icons8-library/ios-filled/96/messaging/mail-network.png"
+      },
+      "source": "https://icons8.com/icons/set/mail-network--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/mail-network.svg"
+    },
+    {
+      "id": "messaging/mail-privacy",
+      "area": "messaging",
+      "name": "mail-privacy",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/mail-privacy.png",
+        "96": "/icons8-library/ios-filled/96/messaging/mail-privacy.png"
+      },
+      "source": "https://icons8.com/icons/set/mail-privacy--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/mail-privacy.svg"
+    },
+    {
+      "id": "messaging/mail",
+      "area": "messaging",
+      "name": "mail",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/mail.png",
+        "96": "/icons8-library/ios-filled/96/messaging/mail.png"
+      },
+      "source": "https://icons8.com/icons/set/mail--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/mail.svg"
+    },
+    {
+      "id": "messaging/mailbox-closed-flag-down--v2",
+      "area": "messaging",
+      "name": "mailbox-closed-flag-down--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/mailbox-closed-flag-down--v2.png",
+        "96": "/icons8-library/ios-filled/96/messaging/mailbox-closed-flag-down--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/mailbox-closed-flag-down--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/mailbox-closed-flag-down--v2.svg"
+    },
+    {
+      "id": "messaging/mailbox-closed-flag-down",
+      "area": "messaging",
+      "name": "mailbox-closed-flag-down",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/mailbox-closed-flag-down.png",
+        "96": "/icons8-library/ios-filled/96/messaging/mailbox-closed-flag-down.png"
+      },
+      "source": "https://icons8.com/icons/set/mailbox-closed-flag-down--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/mailbox-closed-flag-down.svg"
+    },
+    {
+      "id": "messaging/mailbox-closed-flag-up",
+      "area": "messaging",
+      "name": "mailbox-closed-flag-up",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/mailbox-closed-flag-up.png",
+        "96": "/icons8-library/ios-filled/96/messaging/mailbox-closed-flag-up.png"
+      },
+      "source": "https://icons8.com/icons/set/mailbox-closed-flag-up--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/mailbox-closed-flag-up.svg"
+    },
+    {
+      "id": "messaging/mailbox-coins",
+      "area": "messaging",
+      "name": "mailbox-coins",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/mailbox-coins.png",
+        "96": "/icons8-library/ios-filled/96/messaging/mailbox-coins.png"
+      },
+      "source": "https://icons8.com/icons/set/mailbox-coins--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/mailbox-coins.svg"
+    },
+    {
+      "id": "messaging/mailbox-lock",
+      "area": "messaging",
+      "name": "mailbox-lock",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/mailbox-lock.png",
+        "96": "/icons8-library/ios-filled/96/messaging/mailbox-lock.png"
+      },
+      "source": "https://icons8.com/icons/set/mailbox-lock--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/mailbox-lock.svg"
+    },
+    {
+      "id": "messaging/mailbox-opened-flag-down",
+      "area": "messaging",
+      "name": "mailbox-opened-flag-down",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/mailbox-opened-flag-down.png",
+        "96": "/icons8-library/ios-filled/96/messaging/mailbox-opened-flag-down.png"
+      },
+      "source": "https://icons8.com/icons/set/mailbox-opened-flag-down--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/mailbox-opened-flag-down.svg"
+    },
+    {
+      "id": "messaging/mailbox-opened-flag-up",
+      "area": "messaging",
+      "name": "mailbox-opened-flag-up",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/mailbox-opened-flag-up.png",
+        "96": "/icons8-library/ios-filled/96/messaging/mailbox-opened-flag-up.png"
+      },
+      "source": "https://icons8.com/icons/set/mailbox-opened-flag-up--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/mailbox-opened-flag-up.svg"
+    },
+    {
+      "id": "messaging/mailbox-plane",
+      "area": "messaging",
+      "name": "mailbox-plane",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/mailbox-plane.png",
+        "96": "/icons8-library/ios-filled/96/messaging/mailbox-plane.png"
+      },
+      "source": "https://icons8.com/icons/set/mailbox-plane--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/mailbox-plane.svg"
+    },
+    {
+      "id": "messaging/mailbox-promotion",
+      "area": "messaging",
+      "name": "mailbox-promotion",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/mailbox-promotion.png",
+        "96": "/icons8-library/ios-filled/96/messaging/mailbox-promotion.png"
+      },
+      "source": "https://icons8.com/icons/set/mailbox-promotion--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/mailbox-promotion.svg"
+    },
+    {
+      "id": "messaging/mailbox-with-letter",
+      "area": "messaging",
+      "name": "mailbox-with-letter",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/mailbox-with-letter.png",
+        "96": "/icons8-library/ios-filled/96/messaging/mailbox-with-letter.png"
+      },
+      "source": "https://icons8.com/icons/set/mailbox-with-letter--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/mailbox-with-letter.svg"
+    },
+    {
+      "id": "messaging/mailer",
+      "area": "messaging",
+      "name": "mailer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/mailer.png",
+        "96": "/icons8-library/ios-filled/96/messaging/mailer.png"
+      },
+      "source": "https://icons8.com/icons/set/mailer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/mailer.svg"
+    },
+    {
+      "id": "messaging/mailing",
+      "area": "messaging",
+      "name": "mailing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/mailing.png",
+        "96": "/icons8-library/ios-filled/96/messaging/mailing.png"
+      },
+      "source": "https://icons8.com/icons/set/mailing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/mailing.svg"
+    },
+    {
+      "id": "messaging/marked-mail",
+      "area": "messaging",
+      "name": "marked-mail",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/marked-mail.png",
+        "96": "/icons8-library/ios-filled/96/messaging/marked-mail.png"
+      },
+      "source": "https://icons8.com/icons/set/marked-mail--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/marked-mail.svg"
+    },
+    {
+      "id": "messaging/media-message",
+      "area": "messaging",
+      "name": "media-message",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/media-message.png",
+        "96": "/icons8-library/ios-filled/96/messaging/media-message.png"
+      },
+      "source": "https://icons8.com/icons/set/media-message--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/media-message.svg"
+    },
+    {
+      "id": "messaging/message-bot",
+      "area": "messaging",
+      "name": "message-bot",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/message-bot.png",
+        "96": "/icons8-library/ios-filled/96/messaging/message-bot.png"
+      },
+      "source": "https://icons8.com/icons/set/message-bot--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/message-bot.svg"
+    },
+    {
+      "id": "messaging/message-group",
+      "area": "messaging",
+      "name": "message-group",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/message-group.png",
+        "96": "/icons8-library/ios-filled/96/messaging/message-group.png"
+      },
+      "source": "https://icons8.com/icons/set/message-group--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/message-group.svg"
+    },
+    {
+      "id": "messaging/message-link",
+      "area": "messaging",
+      "name": "message-link",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/message-link.png",
+        "96": "/icons8-library/ios-filled/96/messaging/message-link.png"
+      },
+      "source": "https://icons8.com/icons/set/message-link--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/message-link.svg"
+    },
+    {
+      "id": "messaging/message-preview",
+      "area": "messaging",
+      "name": "message-preview",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/message-preview.png",
+        "96": "/icons8-library/ios-filled/96/messaging/message-preview.png"
+      },
+      "source": "https://icons8.com/icons/set/message-preview--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/message-preview.svg"
+    },
+    {
+      "id": "messaging/message-settings",
+      "area": "messaging",
+      "name": "message-settings",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/message-settings.png",
+        "96": "/icons8-library/ios-filled/96/messaging/message-settings.png"
+      },
+      "source": "https://icons8.com/icons/set/message-settings--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/message-settings.svg"
+    },
+    {
+      "id": "messaging/message-squared",
+      "area": "messaging",
+      "name": "message-squared",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/message-squared.png",
+        "96": "/icons8-library/ios-filled/96/messaging/message-squared.png"
+      },
+      "source": "https://icons8.com/icons/set/message-squared--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/message-squared.svg"
+    },
+    {
+      "id": "messaging/messaging-",
+      "area": "messaging",
+      "name": "messaging-",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/messaging-.png",
+        "96": "/icons8-library/ios-filled/96/messaging/messaging-.png"
+      },
+      "source": "https://icons8.com/icons/set/messaging---style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/messaging-.svg"
+    },
+    {
+      "id": "messaging/moved-topic",
+      "area": "messaging",
+      "name": "moved-topic",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/moved-topic.png",
+        "96": "/icons8-library/ios-filled/96/messaging/moved-topic.png"
+      },
+      "source": "https://icons8.com/icons/set/moved-topic--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/moved-topic.svg"
+    },
+    {
+      "id": "messaging/multiple-messages",
+      "area": "messaging",
+      "name": "multiple-messages",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/multiple-messages.png",
+        "96": "/icons8-library/ios-filled/96/messaging/multiple-messages.png"
+      },
+      "source": "https://icons8.com/icons/set/multiple-messages--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/multiple-messages.svg"
+    },
+    {
+      "id": "messaging/my-topic",
+      "area": "messaging",
+      "name": "my-topic",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/my-topic.png",
+        "96": "/icons8-library/ios-filled/96/messaging/my-topic.png"
+      },
+      "source": "https://icons8.com/icons/set/my-topic--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/my-topic.svg"
+    },
+    {
+      "id": "messaging/nerd",
+      "area": "messaging",
+      "name": "nerd",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/nerd.png",
+        "96": "/icons8-library/ios-filled/96/messaging/nerd.png"
+      },
+      "source": "https://icons8.com/icons/set/nerd--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/nerd.svg"
+    },
+    {
+      "id": "messaging/neutral-emoticon--v3",
+      "area": "messaging",
+      "name": "neutral-emoticon--v3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/neutral-emoticon--v3.png",
+        "96": "/icons8-library/ios-filled/96/messaging/neutral-emoticon--v3.png"
+      },
+      "source": "https://icons8.com/icons/set/neutral-emoticon--v3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/neutral-emoticon--v3.svg"
+    },
+    {
+      "id": "messaging/neutral-emoticon",
+      "area": "messaging",
+      "name": "neutral-emoticon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/neutral-emoticon.png",
+        "96": "/icons8-library/ios-filled/96/messaging/neutral-emoticon.png"
+      },
+      "source": "https://icons8.com/icons/set/neutral-emoticon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/neutral-emoticon.svg"
+    },
+    {
+      "id": "messaging/new-letter--v2",
+      "area": "messaging",
+      "name": "new-letter--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/new-letter--v2.png",
+        "96": "/icons8-library/ios-filled/96/messaging/new-letter--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/new-letter--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/new-letter--v2.svg"
+    },
+    {
+      "id": "messaging/new-letter",
+      "area": "messaging",
+      "name": "new-letter",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/new-letter.png",
+        "96": "/icons8-library/ios-filled/96/messaging/new-letter.png"
+      },
+      "source": "https://icons8.com/icons/set/new-letter--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/new-letter.svg"
+    },
+    {
+      "id": "messaging/new-message",
+      "area": "messaging",
+      "name": "new-message",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/new-message.png",
+        "96": "/icons8-library/ios-filled/96/messaging/new-message.png"
+      },
+      "source": "https://icons8.com/icons/set/new-message--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/new-message.svg"
+    },
+    {
+      "id": "messaging/new-post",
+      "area": "messaging",
+      "name": "new-post",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/new-post.png",
+        "96": "/icons8-library/ios-filled/96/messaging/new-post.png"
+      },
+      "source": "https://icons8.com/icons/set/new-post--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/new-post.svg"
+    },
+    {
+      "id": "messaging/no-chat-message",
+      "area": "messaging",
+      "name": "no-chat-message",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/no-chat-message.png",
+        "96": "/icons8-library/ios-filled/96/messaging/no-chat-message.png"
+      },
+      "source": "https://icons8.com/icons/set/no-chat-message--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/no-chat-message.svg"
+    },
+    {
+      "id": "messaging/no-message",
+      "area": "messaging",
+      "name": "no-message",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/no-message.png",
+        "96": "/icons8-library/ios-filled/96/messaging/no-message.png"
+      },
+      "source": "https://icons8.com/icons/set/no-message--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/no-message.svg"
+    },
+    {
+      "id": "messaging/ok--v2",
+      "area": "messaging",
+      "name": "ok--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/ok--v2.png",
+        "96": "/icons8-library/ios-filled/96/messaging/ok--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/ok--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/ok--v2.svg"
+    },
+    {
+      "id": "messaging/ok--v3",
+      "area": "messaging",
+      "name": "ok--v3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/ok--v3.png",
+        "96": "/icons8-library/ios-filled/96/messaging/ok--v3.png"
+      },
+      "source": "https://icons8.com/icons/set/ok--v3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/ok--v3.svg"
+    },
+    {
+      "id": "messaging/ok-message",
+      "area": "messaging",
+      "name": "ok-message",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/ok-message.png",
+        "96": "/icons8-library/ios-filled/96/messaging/ok-message.png"
+      },
+      "source": "https://icons8.com/icons/set/ok-message--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/ok-message.svg"
+    },
+    {
+      "id": "messaging/ok",
+      "area": "messaging",
+      "name": "ok",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/ok.png",
+        "96": "/icons8-library/ios-filled/96/messaging/ok.png"
+      },
+      "source": "https://icons8.com/icons/set/ok--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/ok.svg"
+    },
+    {
+      "id": "messaging/open-envelope-clock",
+      "area": "messaging",
+      "name": "open-envelope-clock",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/open-envelope-clock.png",
+        "96": "/icons8-library/ios-filled/96/messaging/open-envelope-clock.png"
+      },
+      "source": "https://icons8.com/icons/set/open-envelope-clock--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/open-envelope-clock.svg"
+    },
+    {
+      "id": "messaging/open-envelope-idea",
+      "area": "messaging",
+      "name": "open-envelope-idea",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/open-envelope-idea.png",
+        "96": "/icons8-library/ios-filled/96/messaging/open-envelope-idea.png"
+      },
+      "source": "https://icons8.com/icons/set/open-envelope-idea--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/open-envelope-idea.svg"
+    },
+    {
+      "id": "messaging/open-envelope-stamp",
+      "area": "messaging",
+      "name": "open-envelope-stamp",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/open-envelope-stamp.png",
+        "96": "/icons8-library/ios-filled/96/messaging/open-envelope-stamp.png"
+      },
+      "source": "https://icons8.com/icons/set/open-envelope-stamp--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/open-envelope-stamp.svg"
+    },
+    {
+      "id": "messaging/outbox",
+      "area": "messaging",
+      "name": "outbox",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/outbox.png",
+        "96": "/icons8-library/ios-filled/96/messaging/outbox.png"
+      },
+      "source": "https://icons8.com/icons/set/outbox--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/outbox.svg"
+    },
+    {
+      "id": "messaging/poo",
+      "area": "messaging",
+      "name": "poo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/poo.png",
+        "96": "/icons8-library/ios-filled/96/messaging/poo.png"
+      },
+      "source": "https://icons8.com/icons/set/poo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/poo.svg"
+    },
+    {
+      "id": "messaging/popular-man",
+      "area": "messaging",
+      "name": "popular-man",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/popular-man.png",
+        "96": "/icons8-library/ios-filled/96/messaging/popular-man.png"
+      },
+      "source": "https://icons8.com/icons/set/popular-man--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/popular-man.svg"
+    },
+    {
+      "id": "messaging/popular-topic",
+      "area": "messaging",
+      "name": "popular-topic",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/popular-topic.png",
+        "96": "/icons8-library/ios-filled/96/messaging/popular-topic.png"
+      },
+      "source": "https://icons8.com/icons/set/popular-topic--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/popular-topic.svg"
+    },
+    {
+      "id": "messaging/popular-woman",
+      "area": "messaging",
+      "name": "popular-woman",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/popular-woman.png",
+        "96": "/icons8-library/ios-filled/96/messaging/popular-woman.png"
+      },
+      "source": "https://icons8.com/icons/set/popular-woman--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/popular-woman.svg"
+    },
+    {
+      "id": "messaging/post-stamp",
+      "area": "messaging",
+      "name": "post-stamp",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/post-stamp.png",
+        "96": "/icons8-library/ios-filled/96/messaging/post-stamp.png"
+      },
+      "source": "https://icons8.com/icons/set/post-stamp--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/post-stamp.svg"
+    },
+    {
+      "id": "messaging/postcard-with-barcode",
+      "area": "messaging",
+      "name": "postcard-with-barcode",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/postcard-with-barcode.png",
+        "96": "/icons8-library/ios-filled/96/messaging/postcard-with-barcode.png"
+      },
+      "source": "https://icons8.com/icons/set/postcard-with-barcode--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/postcard-with-barcode.svg"
+    },
+    {
+      "id": "messaging/postcard",
+      "area": "messaging",
+      "name": "postcard",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/postcard.png",
+        "96": "/icons8-library/ios-filled/96/messaging/postcard.png"
+      },
+      "source": "https://icons8.com/icons/set/postcard--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/postcard.svg"
+    },
+    {
+      "id": "messaging/postcode",
+      "area": "messaging",
+      "name": "postcode",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/postcode.png",
+        "96": "/icons8-library/ios-filled/96/messaging/postcode.png"
+      },
+      "source": "https://icons8.com/icons/set/postcode--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/postcode.svg"
+    },
+    {
+      "id": "messaging/print-message",
+      "area": "messaging",
+      "name": "print-message",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/print-message.png",
+        "96": "/icons8-library/ios-filled/96/messaging/print-message.png"
+      },
+      "source": "https://icons8.com/icons/set/print-message--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/print-message.svg"
+    },
+    {
+      "id": "messaging/question",
+      "area": "messaging",
+      "name": "question",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/question.png",
+        "96": "/icons8-library/ios-filled/96/messaging/question.png"
+      },
+      "source": "https://icons8.com/icons/set/question--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/question.svg"
+    },
+    {
+      "id": "messaging/rating-off",
+      "area": "messaging",
+      "name": "rating-off",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/rating-off.png",
+        "96": "/icons8-library/ios-filled/96/messaging/rating-off.png"
+      },
+      "source": "https://icons8.com/icons/set/rating-off--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/rating-off.svg"
+    },
+    {
+      "id": "messaging/rating",
+      "area": "messaging",
+      "name": "rating",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/rating.png",
+        "96": "/icons8-library/ios-filled/96/messaging/rating.png"
+      },
+      "source": "https://icons8.com/icons/set/rating--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/rating.svg"
+    },
+    {
+      "id": "messaging/reading-confirmation",
+      "area": "messaging",
+      "name": "reading-confirmation",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/reading-confirmation.png",
+        "96": "/icons8-library/ios-filled/96/messaging/reading-confirmation.png"
+      },
+      "source": "https://icons8.com/icons/set/reading-confirmation--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/reading-confirmation.svg"
+    },
+    {
+      "id": "messaging/reddit-inbox",
+      "area": "messaging",
+      "name": "reddit-inbox",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/reddit-inbox.png",
+        "96": "/icons8-library/ios-filled/96/messaging/reddit-inbox.png"
+      },
+      "source": "https://icons8.com/icons/set/reddit-inbox--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/reddit-inbox.svg"
+    },
+    {
+      "id": "messaging/refuse",
+      "area": "messaging",
+      "name": "refuse",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/refuse.png",
+        "96": "/icons8-library/ios-filled/96/messaging/refuse.png"
+      },
+      "source": "https://icons8.com/icons/set/refuse--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/refuse.svg"
+    },
+    {
+      "id": "messaging/remove-message",
+      "area": "messaging",
+      "name": "remove-message",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/remove-message.png",
+        "96": "/icons8-library/ios-filled/96/messaging/remove-message.png"
+      },
+      "source": "https://icons8.com/icons/set/remove-message--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/remove-message.svg"
+    },
+    {
+      "id": "messaging/remove-open-envelope",
+      "area": "messaging",
+      "name": "remove-open-envelope",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/remove-open-envelope.png",
+        "96": "/icons8-library/ios-filled/96/messaging/remove-open-envelope.png"
+      },
+      "source": "https://icons8.com/icons/set/remove-open-envelope--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/remove-open-envelope.svg"
+    },
+    {
+      "id": "messaging/reply",
+      "area": "messaging",
+      "name": "reply",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/reply.png",
+        "96": "/icons8-library/ios-filled/96/messaging/reply.png"
+      },
+      "source": "https://icons8.com/icons/set/reply--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/reply.svg"
+    },
+    {
+      "id": "messaging/response",
+      "area": "messaging",
+      "name": "response",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/response.png",
+        "96": "/icons8-library/ios-filled/96/messaging/response.png"
+      },
+      "source": "https://icons8.com/icons/set/response--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/response.svg"
+    },
+    {
+      "id": "messaging/returned-mail",
+      "area": "messaging",
+      "name": "returned-mail",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/returned-mail.png",
+        "96": "/icons8-library/ios-filled/96/messaging/returned-mail.png"
+      },
+      "source": "https://icons8.com/icons/set/returned-mail--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/returned-mail.svg"
+    },
+    {
+      "id": "messaging/retweet",
+      "area": "messaging",
+      "name": "retweet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/retweet.png",
+        "96": "/icons8-library/ios-filled/96/messaging/retweet.png"
+      },
+      "source": "https://icons8.com/icons/set/retweet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/retweet.svg"
+    },
+    {
+      "id": "messaging/reviewer-female",
+      "area": "messaging",
+      "name": "reviewer-female",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/reviewer-female.png",
+        "96": "/icons8-library/ios-filled/96/messaging/reviewer-female.png"
+      },
+      "source": "https://icons8.com/icons/set/reviewer-female--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/reviewer-female.svg"
+    },
+    {
+      "id": "messaging/sad",
+      "area": "messaging",
+      "name": "sad",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/sad.png",
+        "96": "/icons8-library/ios-filled/96/messaging/sad.png"
+      },
+      "source": "https://icons8.com/icons/set/sad--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/sad.svg"
+    },
+    {
+      "id": "messaging/savouring-delicious-food-face",
+      "area": "messaging",
+      "name": "savouring-delicious-food-face",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/savouring-delicious-food-face.png",
+        "96": "/icons8-library/ios-filled/96/messaging/savouring-delicious-food-face.png"
+      },
+      "source": "https://icons8.com/icons/set/savouring-delicious-food-face--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/savouring-delicious-food-face.svg"
+    },
+    {
+      "id": "messaging/schedule-mail",
+      "area": "messaging",
+      "name": "schedule-mail",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/schedule-mail.png",
+        "96": "/icons8-library/ios-filled/96/messaging/schedule-mail.png"
+      },
+      "source": "https://icons8.com/icons/set/schedule-mail--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/schedule-mail.svg"
+    },
+    {
+      "id": "messaging/search-chat",
+      "area": "messaging",
+      "name": "search-chat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/search-chat.png",
+        "96": "/icons8-library/ios-filled/96/messaging/search-chat.png"
+      },
+      "source": "https://icons8.com/icons/set/search-chat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/search-chat.svg"
+    },
+    {
+      "id": "messaging/search-in-mail",
+      "area": "messaging",
+      "name": "search-in-mail",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/search-in-mail.png",
+        "96": "/icons8-library/ios-filled/96/messaging/search-in-mail.png"
+      },
+      "source": "https://icons8.com/icons/set/search-in-mail--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/search-in-mail.svg"
+    },
+    {
+      "id": "messaging/search-in-malebox--v2",
+      "area": "messaging",
+      "name": "search-in-malebox--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/search-in-malebox--v2.png",
+        "96": "/icons8-library/ios-filled/96/messaging/search-in-malebox--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/search-in-malebox--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/search-in-malebox--v2.svg"
+    },
+    {
+      "id": "messaging/search-in-malebox",
+      "area": "messaging",
+      "name": "search-in-malebox",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/search-in-malebox.png",
+        "96": "/icons8-library/ios-filled/96/messaging/search-in-malebox.png"
+      },
+      "source": "https://icons8.com/icons/set/search-in-malebox--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/search-in-malebox.svg"
+    },
+    {
+      "id": "messaging/secure-mail",
+      "area": "messaging",
+      "name": "secure-mail",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/secure-mail.png",
+        "96": "/icons8-library/ios-filled/96/messaging/secure-mail.png"
+      },
+      "source": "https://icons8.com/icons/set/secure-mail--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/secure-mail.svg"
+    },
+    {
+      "id": "messaging/secured-letter--v2",
+      "area": "messaging",
+      "name": "secured-letter--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/secured-letter--v2.png",
+        "96": "/icons8-library/ios-filled/96/messaging/secured-letter--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/secured-letter--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/secured-letter--v2.svg"
+    },
+    {
+      "id": "messaging/secured-letter",
+      "area": "messaging",
+      "name": "secured-letter",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/secured-letter.png",
+        "96": "/icons8-library/ios-filled/96/messaging/secured-letter.png"
+      },
+      "source": "https://icons8.com/icons/set/secured-letter--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/secured-letter.svg"
+    },
+    {
+      "id": "messaging/send-box",
+      "area": "messaging",
+      "name": "send-box",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/send-box.png",
+        "96": "/icons8-library/ios-filled/96/messaging/send-box.png"
+      },
+      "source": "https://icons8.com/icons/set/send-box--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/send-box.svg"
+    },
+    {
+      "id": "messaging/send-comment",
+      "area": "messaging",
+      "name": "send-comment",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/send-comment.png",
+        "96": "/icons8-library/ios-filled/96/messaging/send-comment.png"
+      },
+      "source": "https://icons8.com/icons/set/send-comment--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/send-comment.svg"
+    },
+    {
+      "id": "messaging/send-letter--v2",
+      "area": "messaging",
+      "name": "send-letter--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/send-letter--v2.png",
+        "96": "/icons8-library/ios-filled/96/messaging/send-letter--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/send-letter--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/send-letter--v2.svg"
+    },
+    {
+      "id": "messaging/send-letter-1",
+      "area": "messaging",
+      "name": "send-letter-1",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/send-letter-1.png",
+        "96": "/icons8-library/ios-filled/96/messaging/send-letter-1.png"
+      },
+      "source": "https://icons8.com/icons/set/send-letter-1--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/send-letter-1.svg"
+    },
+    {
+      "id": "messaging/send-letter",
+      "area": "messaging",
+      "name": "send-letter",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/send-letter.png",
+        "96": "/icons8-library/ios-filled/96/messaging/send-letter.png"
+      },
+      "source": "https://icons8.com/icons/set/send-letter--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/send-letter.svg"
+    },
+    {
+      "id": "messaging/send-mass-email",
+      "area": "messaging",
+      "name": "send-mass-email",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/send-mass-email.png",
+        "96": "/icons8-library/ios-filled/96/messaging/send-mass-email.png"
+      },
+      "source": "https://icons8.com/icons/set/send-mass-email--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/send-mass-email.svg"
+    },
+    {
+      "id": "messaging/send",
+      "area": "messaging",
+      "name": "send",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/send.png",
+        "96": "/icons8-library/ios-filled/96/messaging/send.png"
+      },
+      "source": "https://icons8.com/icons/set/send--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/send.svg"
+    },
+    {
+      "id": "messaging/sent",
+      "area": "messaging",
+      "name": "sent",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/sent.png",
+        "96": "/icons8-library/ios-filled/96/messaging/sent.png"
+      },
+      "source": "https://icons8.com/icons/set/sent--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/sent.svg"
+    },
+    {
+      "id": "messaging/share-message",
+      "area": "messaging",
+      "name": "share-message",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/share-message.png",
+        "96": "/icons8-library/ios-filled/96/messaging/share-message.png"
+      },
+      "source": "https://icons8.com/icons/set/share-message--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/share-message.svg"
+    },
+    {
+      "id": "messaging/shared-mail",
+      "area": "messaging",
+      "name": "shared-mail",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/shared-mail.png",
+        "96": "/icons8-library/ios-filled/96/messaging/shared-mail.png"
+      },
+      "source": "https://icons8.com/icons/set/shared-mail--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/shared-mail.svg"
+    },
+    {
+      "id": "messaging/shocked",
+      "area": "messaging",
+      "name": "shocked",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/shocked.png",
+        "96": "/icons8-library/ios-filled/96/messaging/shocked.png"
+      },
+      "source": "https://icons8.com/icons/set/shocked--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/shocked.svg"
+    },
+    {
+      "id": "messaging/shocker-emoji--v2",
+      "area": "messaging",
+      "name": "shocker-emoji--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/shocker-emoji--v2.png",
+        "96": "/icons8-library/ios-filled/96/messaging/shocker-emoji--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/shocker-emoji--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/shocker-emoji--v2.svg"
+    },
+    {
+      "id": "messaging/shocker-emoji",
+      "area": "messaging",
+      "name": "shocker-emoji",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/shocker-emoji.png",
+        "96": "/icons8-library/ios-filled/96/messaging/shocker-emoji.png"
+      },
+      "source": "https://icons8.com/icons/set/shocker-emoji--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/shocker-emoji.svg"
+    },
+    {
+      "id": "messaging/shrug-emoticon",
+      "area": "messaging",
+      "name": "shrug-emoticon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/shrug-emoticon.png",
+        "96": "/icons8-library/ios-filled/96/messaging/shrug-emoticon.png"
+      },
+      "source": "https://icons8.com/icons/set/shrug-emoticon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/shrug-emoticon.svg"
+    },
+    {
+      "id": "messaging/sleeping--v2",
+      "area": "messaging",
+      "name": "sleeping--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/sleeping--v2.png",
+        "96": "/icons8-library/ios-filled/96/messaging/sleeping--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/sleeping--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/sleeping--v2.svg"
+    },
+    {
+      "id": "messaging/sleeping",
+      "area": "messaging",
+      "name": "sleeping",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/sleeping.png",
+        "96": "/icons8-library/ios-filled/96/messaging/sleeping.png"
+      },
+      "source": "https://icons8.com/icons/set/sleeping--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/sleeping.svg"
+    },
+    {
+      "id": "messaging/smiling-mouth",
+      "area": "messaging",
+      "name": "smiling-mouth",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/smiling-mouth.png",
+        "96": "/icons8-library/ios-filled/96/messaging/smiling-mouth.png"
+      },
+      "source": "https://icons8.com/icons/set/smiling-mouth--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/smiling-mouth.svg"
+    },
+    {
+      "id": "messaging/smiling",
+      "area": "messaging",
+      "name": "smiling",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/smiling.png",
+        "96": "/icons8-library/ios-filled/96/messaging/smiling.png"
+      },
+      "source": "https://icons8.com/icons/set/smiling--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/smiling.svg"
+    },
+    {
+      "id": "messaging/sos",
+      "area": "messaging",
+      "name": "sos",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/sos.png",
+        "96": "/icons8-library/ios-filled/96/messaging/sos.png"
+      },
+      "source": "https://icons8.com/icons/set/sos--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/sos.svg"
+    },
+    {
+      "id": "messaging/speech-bubble--v2",
+      "area": "messaging",
+      "name": "speech-bubble--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/speech-bubble--v2.png",
+        "96": "/icons8-library/ios-filled/96/messaging/speech-bubble--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/speech-bubble--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/speech-bubble--v2.svg"
+    },
+    {
+      "id": "messaging/speech-bubble-with-dots",
+      "area": "messaging",
+      "name": "speech-bubble-with-dots",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/speech-bubble-with-dots.png",
+        "96": "/icons8-library/ios-filled/96/messaging/speech-bubble-with-dots.png"
+      },
+      "source": "https://icons8.com/icons/set/speech-bubble-with-dots--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/speech-bubble-with-dots.svg"
+    },
+    {
+      "id": "messaging/speech-bubble",
+      "area": "messaging",
+      "name": "speech-bubble",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/speech-bubble.png",
+        "96": "/icons8-library/ios-filled/96/messaging/speech-bubble.png"
+      },
+      "source": "https://icons8.com/icons/set/speech-bubble--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/speech-bubble.svg"
+    },
+    {
+      "id": "messaging/stack-of-tweets",
+      "area": "messaging",
+      "name": "stack-of-tweets",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/stack-of-tweets.png",
+        "96": "/icons8-library/ios-filled/96/messaging/stack-of-tweets.png"
+      },
+      "source": "https://icons8.com/icons/set/stack-of-tweets--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/stack-of-tweets.svg"
+    },
+    {
+      "id": "messaging/star--v2",
+      "area": "messaging",
+      "name": "star--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/star--v2.png",
+        "96": "/icons8-library/ios-filled/96/messaging/star--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/star--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/star--v2.svg"
+    },
+    {
+      "id": "messaging/star-half-empty",
+      "area": "messaging",
+      "name": "star-half-empty",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/star-half-empty.png",
+        "96": "/icons8-library/ios-filled/96/messaging/star-half-empty.png"
+      },
+      "source": "https://icons8.com/icons/set/star-half-empty--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/star-half-empty.svg"
+    },
+    {
+      "id": "messaging/star-half",
+      "area": "messaging",
+      "name": "star-half",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/star-half.png",
+        "96": "/icons8-library/ios-filled/96/messaging/star-half.png"
+      },
+      "source": "https://icons8.com/icons/set/star-half--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/star-half.svg"
+    },
+    {
+      "id": "messaging/star",
+      "area": "messaging",
+      "name": "star",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/star.png",
+        "96": "/icons8-library/ios-filled/96/messaging/star.png"
+      },
+      "source": "https://icons8.com/icons/set/star--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/star.svg"
+    },
+    {
+      "id": "messaging/subscribe--v2",
+      "area": "messaging",
+      "name": "subscribe--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/subscribe--v2.png",
+        "96": "/icons8-library/ios-filled/96/messaging/subscribe--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/subscribe--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/subscribe--v2.svg"
+    },
+    {
+      "id": "messaging/subscribe--v3",
+      "area": "messaging",
+      "name": "subscribe--v3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/subscribe--v3.png",
+        "96": "/icons8-library/ios-filled/96/messaging/subscribe--v3.png"
+      },
+      "source": "https://icons8.com/icons/set/subscribe--v3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/subscribe--v3.svg"
+    },
+    {
+      "id": "messaging/subscribe",
+      "area": "messaging",
+      "name": "subscribe",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/subscribe.png",
+        "96": "/icons8-library/ios-filled/96/messaging/subscribe.png"
+      },
+      "source": "https://icons8.com/icons/set/subscribe--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/subscribe.svg"
+    },
+    {
+      "id": "messaging/swearing-male",
+      "area": "messaging",
+      "name": "swearing-male",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/swearing-male.png",
+        "96": "/icons8-library/ios-filled/96/messaging/swearing-male.png"
+      },
+      "source": "https://icons8.com/icons/set/swearing-male--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/swearing-male.svg"
+    },
+    {
+      "id": "messaging/tongue-out--v2",
+      "area": "messaging",
+      "name": "tongue-out--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/tongue-out--v2.png",
+        "96": "/icons8-library/ios-filled/96/messaging/tongue-out--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/tongue-out--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/tongue-out--v2.svg"
+    },
+    {
+      "id": "messaging/tongue-out",
+      "area": "messaging",
+      "name": "tongue-out",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/tongue-out.png",
+        "96": "/icons8-library/ios-filled/96/messaging/tongue-out.png"
+      },
+      "source": "https://icons8.com/icons/set/tongue-out--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/tongue-out.svg"
+    },
+    {
+      "id": "messaging/topic-push-notification",
+      "area": "messaging",
+      "name": "topic-push-notification",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/topic-push-notification.png",
+        "96": "/icons8-library/ios-filled/96/messaging/topic-push-notification.png"
+      },
+      "source": "https://icons8.com/icons/set/topic-push-notification--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/topic-push-notification.svg"
+    },
+    {
+      "id": "messaging/topic",
+      "area": "messaging",
+      "name": "topic",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/topic.png",
+        "96": "/icons8-library/ios-filled/96/messaging/topic.png"
+      },
+      "source": "https://icons8.com/icons/set/topic--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/topic.svg"
+    },
+    {
+      "id": "messaging/travel-letter",
+      "area": "messaging",
+      "name": "travel-letter",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/travel-letter.png",
+        "96": "/icons8-library/ios-filled/96/messaging/travel-letter.png"
+      },
+      "source": "https://icons8.com/icons/set/travel-letter--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/travel-letter.svg"
+    },
+    {
+      "id": "messaging/unflag",
+      "area": "messaging",
+      "name": "unflag",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/unflag.png",
+        "96": "/icons8-library/ios-filled/96/messaging/unflag.png"
+      },
+      "source": "https://icons8.com/icons/set/unflag--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/unflag.svg"
+    },
+    {
+      "id": "messaging/unknown-status",
+      "area": "messaging",
+      "name": "unknown-status",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/unknown-status.png",
+        "96": "/icons8-library/ios-filled/96/messaging/unknown-status.png"
+      },
+      "source": "https://icons8.com/icons/set/unknown-status--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/unknown-status.svg"
+    },
+    {
+      "id": "messaging/unlock-message",
+      "area": "messaging",
+      "name": "unlock-message",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/unlock-message.png",
+        "96": "/icons8-library/ios-filled/96/messaging/unlock-message.png"
+      },
+      "source": "https://icons8.com/icons/set/unlock-message--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/unlock-message.svg"
+    },
+    {
+      "id": "messaging/unsubscribe",
+      "area": "messaging",
+      "name": "unsubscribe",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/unsubscribe.png",
+        "96": "/icons8-library/ios-filled/96/messaging/unsubscribe.png"
+      },
+      "source": "https://icons8.com/icons/set/unsubscribe--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/unsubscribe.svg"
+    },
+    {
+      "id": "messaging/upload-mail",
+      "area": "messaging",
+      "name": "upload-mail",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/upload-mail.png",
+        "96": "/icons8-library/ios-filled/96/messaging/upload-mail.png"
+      },
+      "source": "https://icons8.com/icons/set/upload-mail--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/upload-mail.svg"
+    },
+    {
+      "id": "messaging/urgent-message",
+      "area": "messaging",
+      "name": "urgent-message",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/urgent-message.png",
+        "96": "/icons8-library/ios-filled/96/messaging/urgent-message.png"
+      },
+      "source": "https://icons8.com/icons/set/urgent-message--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/urgent-message.svg"
+    },
+    {
+      "id": "messaging/uwu-emoji",
+      "area": "messaging",
+      "name": "uwu-emoji",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/uwu-emoji.png",
+        "96": "/icons8-library/ios-filled/96/messaging/uwu-emoji.png"
+      },
+      "source": "https://icons8.com/icons/set/uwu-emoji--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/uwu-emoji.svg"
+    },
+    {
+      "id": "messaging/very-popular-topic",
+      "area": "messaging",
+      "name": "very-popular-topic",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/very-popular-topic.png",
+        "96": "/icons8-library/ios-filled/96/messaging/very-popular-topic.png"
+      },
+      "source": "https://icons8.com/icons/set/very-popular-topic--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/very-popular-topic.svg"
+    },
+    {
+      "id": "messaging/video-message",
+      "area": "messaging",
+      "name": "video-message",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/video-message.png",
+        "96": "/icons8-library/ios-filled/96/messaging/video-message.png"
+      },
+      "source": "https://icons8.com/icons/set/video-message--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/video-message.svg"
+    },
+    {
+      "id": "messaging/vomited",
+      "area": "messaging",
+      "name": "vomited",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/vomited.png",
+        "96": "/icons8-library/ios-filled/96/messaging/vomited.png"
+      },
+      "source": "https://icons8.com/icons/set/vomited--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/vomited.svg"
+    },
+    {
+      "id": "messaging/wink--v2",
+      "area": "messaging",
+      "name": "wink--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/wink--v2.png",
+        "96": "/icons8-library/ios-filled/96/messaging/wink--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/wink--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/wink--v2.svg"
+    },
+    {
+      "id": "messaging/wink",
+      "area": "messaging",
+      "name": "wink",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/wink.png",
+        "96": "/icons8-library/ios-filled/96/messaging/wink.png"
+      },
+      "source": "https://icons8.com/icons/set/wink--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/wink.svg"
+    },
+    {
+      "id": "messaging/wireless-mail-access",
+      "area": "messaging",
+      "name": "wireless-mail-access",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/wireless-mail-access.png",
+        "96": "/icons8-library/ios-filled/96/messaging/wireless-mail-access.png"
+      },
+      "source": "https://icons8.com/icons/set/wireless-mail-access--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/wireless-mail-access.svg"
+    },
+    {
+      "id": "messaging/wtf",
+      "area": "messaging",
+      "name": "wtf",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/wtf.png",
+        "96": "/icons8-library/ios-filled/96/messaging/wtf.png"
+      },
+      "source": "https://icons8.com/icons/set/wtf--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/wtf.svg"
+    },
+    {
+      "id": "messaging/xd",
+      "area": "messaging",
+      "name": "xd",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/xd.png",
+        "96": "/icons8-library/ios-filled/96/messaging/xd.png"
+      },
+      "source": "https://icons8.com/icons/set/xd--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/xd.svg"
     }
   ]
 }

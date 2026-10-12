@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 2118,
+  "count": 2319,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -25420,6 +25420,2418 @@
       },
       "source": "https://icons8.com/icons/set/yard-sale--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/ecommerce/yard-sale.svg"
+    },
+    {
+      "id": "editing/360-view--v3",
+      "area": "editing",
+      "name": "360-view--v3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/360-view--v3.png",
+        "96": "/icons8-library/ios-filled/96/editing/360-view--v3.png"
+      },
+      "source": "https://icons8.com/icons/set/360-view--v3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/360-view--v3.svg"
+    },
+    {
+      "id": "editing/3d-rotate",
+      "area": "editing",
+      "name": "3d-rotate",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/3d-rotate.png",
+        "96": "/icons8-library/ios-filled/96/editing/3d-rotate.png"
+      },
+      "source": "https://icons8.com/icons/set/3d-rotate--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/3d-rotate.svg"
+    },
+    {
+      "id": "editing/3d-scale",
+      "area": "editing",
+      "name": "3d-scale",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/3d-scale.png",
+        "96": "/icons8-library/ios-filled/96/editing/3d-scale.png"
+      },
+      "source": "https://icons8.com/icons/set/3d-scale--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/3d-scale.svg"
+    },
+    {
+      "id": "editing/3d-select",
+      "area": "editing",
+      "name": "3d-select",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/3d-select.png",
+        "96": "/icons8-library/ios-filled/96/editing/3d-select.png"
+      },
+      "source": "https://icons8.com/icons/set/3d-select--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/3d-select.svg"
+    },
+    {
+      "id": "editing/3d",
+      "area": "editing",
+      "name": "3d",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/3d.png",
+        "96": "/icons8-library/ios-filled/96/editing/3d.png"
+      },
+      "source": "https://icons8.com/icons/set/3d--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/3d.svg"
+    },
+    {
+      "id": "editing/add-text",
+      "area": "editing",
+      "name": "add-text",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/add-text.png",
+        "96": "/icons8-library/ios-filled/96/editing/add-text.png"
+      },
+      "source": "https://icons8.com/icons/set/add-text--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/add-text.svg"
+    },
+    {
+      "id": "editing/add-trash",
+      "area": "editing",
+      "name": "add-trash",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/add-trash.png",
+        "96": "/icons8-library/ios-filled/96/editing/add-trash.png"
+      },
+      "source": "https://icons8.com/icons/set/add-trash--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/add-trash.svg"
+    },
+    {
+      "id": "editing/add-white-space",
+      "area": "editing",
+      "name": "add-white-space",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/add-white-space.png",
+        "96": "/icons8-library/ios-filled/96/editing/add-white-space.png"
+      },
+      "source": "https://icons8.com/icons/set/add-white-space--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/add-white-space.svg"
+    },
+    {
+      "id": "editing/align-cell-content-bottom",
+      "area": "editing",
+      "name": "align-cell-content-bottom",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/align-cell-content-bottom.png",
+        "96": "/icons8-library/ios-filled/96/editing/align-cell-content-bottom.png"
+      },
+      "source": "https://icons8.com/icons/set/align-cell-content-bottom--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/align-cell-content-bottom.svg"
+    },
+    {
+      "id": "editing/align-cell-content-top",
+      "area": "editing",
+      "name": "align-cell-content-top",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/align-cell-content-top.png",
+        "96": "/icons8-library/ios-filled/96/editing/align-cell-content-top.png"
+      },
+      "source": "https://icons8.com/icons/set/align-cell-content-top--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/align-cell-content-top.svg"
+    },
+    {
+      "id": "editing/align-justify",
+      "area": "editing",
+      "name": "align-justify",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/align-justify.png",
+        "96": "/icons8-library/ios-filled/96/editing/align-justify.png"
+      },
+      "source": "https://icons8.com/icons/set/align-justify--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/align-justify.svg"
+    },
+    {
+      "id": "editing/align-left",
+      "area": "editing",
+      "name": "align-left",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/align-left.png",
+        "96": "/icons8-library/ios-filled/96/editing/align-left.png"
+      },
+      "source": "https://icons8.com/icons/set/align-left--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/align-left.svg"
+    },
+    {
+      "id": "editing/align-right",
+      "area": "editing",
+      "name": "align-right",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/align-right.png",
+        "96": "/icons8-library/ios-filled/96/editing/align-right.png"
+      },
+      "source": "https://icons8.com/icons/set/align-right--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/align-right.svg"
+    },
+    {
+      "id": "editing/align-top",
+      "area": "editing",
+      "name": "align-top",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/align-top.png",
+        "96": "/icons8-library/ios-filled/96/editing/align-top.png"
+      },
+      "source": "https://icons8.com/icons/set/align-top--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/align-top.svg"
+    },
+    {
+      "id": "editing/append-clip",
+      "area": "editing",
+      "name": "append-clip",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/append-clip.png",
+        "96": "/icons8-library/ios-filled/96/editing/append-clip.png"
+      },
+      "source": "https://icons8.com/icons/set/append-clip--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/append-clip.svg"
+    },
+    {
+      "id": "editing/audio-skimming",
+      "area": "editing",
+      "name": "audio-skimming",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/audio-skimming.png",
+        "96": "/icons8-library/ios-filled/96/editing/audio-skimming.png"
+      },
+      "source": "https://icons8.com/icons/set/audio-skimming--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/audio-skimming.svg"
+    },
+    {
+      "id": "editing/automatic-brightness",
+      "area": "editing",
+      "name": "automatic-brightness",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/automatic-brightness.png",
+        "96": "/icons8-library/ios-filled/96/editing/automatic-brightness.png"
+      },
+      "source": "https://icons8.com/icons/set/automatic-brightness--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/automatic-brightness.svg"
+    },
+    {
+      "id": "editing/automatic-contrast",
+      "area": "editing",
+      "name": "automatic-contrast",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/automatic-contrast.png",
+        "96": "/icons8-library/ios-filled/96/editing/automatic-contrast.png"
+      },
+      "source": "https://icons8.com/icons/set/automatic-contrast--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/automatic-contrast.svg"
+    },
+    {
+      "id": "editing/back-sorting",
+      "area": "editing",
+      "name": "back-sorting",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/back-sorting.png",
+        "96": "/icons8-library/ios-filled/96/editing/back-sorting.png"
+      },
+      "source": "https://icons8.com/icons/set/back-sorting--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/back-sorting.svg"
+    },
+    {
+      "id": "editing/ball-point-pen",
+      "area": "editing",
+      "name": "ball-point-pen",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/ball-point-pen.png",
+        "96": "/icons8-library/ios-filled/96/editing/ball-point-pen.png"
+      },
+      "source": "https://icons8.com/icons/set/ball-point-pen--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/ball-point-pen.svg"
+    },
+    {
+      "id": "editing/baseline",
+      "area": "editing",
+      "name": "baseline",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/baseline.png",
+        "96": "/icons8-library/ios-filled/96/editing/baseline.png"
+      },
+      "source": "https://icons8.com/icons/set/baseline--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/baseline.svg"
+    },
+    {
+      "id": "editing/border-bottom",
+      "area": "editing",
+      "name": "border-bottom",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/border-bottom.png",
+        "96": "/icons8-library/ios-filled/96/editing/border-bottom.png"
+      },
+      "source": "https://icons8.com/icons/set/border-bottom--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/border-bottom.svg"
+    },
+    {
+      "id": "editing/border-horizontal",
+      "area": "editing",
+      "name": "border-horizontal",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/border-horizontal.png",
+        "96": "/icons8-library/ios-filled/96/editing/border-horizontal.png"
+      },
+      "source": "https://icons8.com/icons/set/border-horizontal--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/border-horizontal.svg"
+    },
+    {
+      "id": "editing/border-left",
+      "area": "editing",
+      "name": "border-left",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/border-left.png",
+        "96": "/icons8-library/ios-filled/96/editing/border-left.png"
+      },
+      "source": "https://icons8.com/icons/set/border-left--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/border-left.svg"
+    },
+    {
+      "id": "editing/border-right",
+      "area": "editing",
+      "name": "border-right",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/border-right.png",
+        "96": "/icons8-library/ios-filled/96/editing/border-right.png"
+      },
+      "source": "https://icons8.com/icons/set/border-right--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/border-right.svg"
+    },
+    {
+      "id": "editing/border-top",
+      "area": "editing",
+      "name": "border-top",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/border-top.png",
+        "96": "/icons8-library/ios-filled/96/editing/border-top.png"
+      },
+      "source": "https://icons8.com/icons/set/border-top--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/border-top.svg"
+    },
+    {
+      "id": "editing/border-vertical",
+      "area": "editing",
+      "name": "border-vertical",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/border-vertical.png",
+        "96": "/icons8-library/ios-filled/96/editing/border-vertical.png"
+      },
+      "source": "https://icons8.com/icons/set/border-vertical--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/border-vertical.svg"
+    },
+    {
+      "id": "editing/candy-cane-pattern",
+      "area": "editing",
+      "name": "candy-cane-pattern",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/candy-cane-pattern.png",
+        "96": "/icons8-library/ios-filled/96/editing/candy-cane-pattern.png"
+      },
+      "source": "https://icons8.com/icons/set/candy-cane-pattern--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/candy-cane-pattern.svg"
+    },
+    {
+      "id": "editing/categorize",
+      "area": "editing",
+      "name": "categorize",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/categorize.png",
+        "96": "/icons8-library/ios-filled/96/editing/categorize.png"
+      },
+      "source": "https://icons8.com/icons/set/categorize--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/categorize.svg"
+    },
+    {
+      "id": "editing/cleanup-edges",
+      "area": "editing",
+      "name": "cleanup-edges",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/cleanup-edges.png",
+        "96": "/icons8-library/ios-filled/96/editing/cleanup-edges.png"
+      },
+      "source": "https://icons8.com/icons/set/cleanup-edges--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/cleanup-edges.svg"
+    },
+    {
+      "id": "editing/cleanup-noise",
+      "area": "editing",
+      "name": "cleanup-noise",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/cleanup-noise.png",
+        "96": "/icons8-library/ios-filled/96/editing/cleanup-noise.png"
+      },
+      "source": "https://icons8.com/icons/set/cleanup-noise--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/cleanup-noise.svg"
+    },
+    {
+      "id": "editing/clear-formatting",
+      "area": "editing",
+      "name": "clear-formatting",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/clear-formatting.png",
+        "96": "/icons8-library/ios-filled/96/editing/clear-formatting.png"
+      },
+      "source": "https://icons8.com/icons/set/clear-formatting--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/clear-formatting.svg"
+    },
+    {
+      "id": "editing/clip-snapping",
+      "area": "editing",
+      "name": "clip-snapping",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/clip-snapping.png",
+        "96": "/icons8-library/ios-filled/96/editing/clip-snapping.png"
+      },
+      "source": "https://icons8.com/icons/set/clip-snapping--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/clip-snapping.svg"
+    },
+    {
+      "id": "editing/clipboard",
+      "area": "editing",
+      "name": "clipboard",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/clipboard.png",
+        "96": "/icons8-library/ios-filled/96/editing/clipboard.png"
+      },
+      "source": "https://icons8.com/icons/set/clipboard--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/clipboard.svg"
+    },
+    {
+      "id": "editing/clips-apperance",
+      "area": "editing",
+      "name": "clips-apperance",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/clips-apperance.png",
+        "96": "/icons8-library/ios-filled/96/editing/clips-apperance.png"
+      },
+      "source": "https://icons8.com/icons/set/clips-apperance--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/clips-apperance.svg"
+    },
+    {
+      "id": "editing/colon",
+      "area": "editing",
+      "name": "colon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/colon.png",
+        "96": "/icons8-library/ios-filled/96/editing/colon.png"
+      },
+      "source": "https://icons8.com/icons/set/colon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/colon.svg"
+    },
+    {
+      "id": "editing/column",
+      "area": "editing",
+      "name": "column",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/column.png",
+        "96": "/icons8-library/ios-filled/96/editing/column.png"
+      },
+      "source": "https://icons8.com/icons/set/column--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/column.svg"
+    },
+    {
+      "id": "editing/compress",
+      "area": "editing",
+      "name": "compress",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/compress.png",
+        "96": "/icons8-library/ios-filled/96/editing/compress.png"
+      },
+      "source": "https://icons8.com/icons/set/compress--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/compress.svg"
+    },
+    {
+      "id": "editing/connect-clip",
+      "area": "editing",
+      "name": "connect-clip",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/connect-clip.png",
+        "96": "/icons8-library/ios-filled/96/editing/connect-clip.png"
+      },
+      "source": "https://icons8.com/icons/set/connect-clip--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/connect-clip.svg"
+    },
+    {
+      "id": "editing/copy-2",
+      "area": "editing",
+      "name": "copy-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/copy-2.png",
+        "96": "/icons8-library/ios-filled/96/editing/copy-2.png"
+      },
+      "source": "https://icons8.com/icons/set/copy-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/copy-2.svg"
+    },
+    {
+      "id": "editing/copy",
+      "area": "editing",
+      "name": "copy",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/copy.png",
+        "96": "/icons8-library/ios-filled/96/editing/copy.png"
+      },
+      "source": "https://icons8.com/icons/set/copy--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/copy.svg"
+    },
+    {
+      "id": "editing/crop",
+      "area": "editing",
+      "name": "crop",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/crop.png",
+        "96": "/icons8-library/ios-filled/96/editing/crop.png"
+      },
+      "source": "https://icons8.com/icons/set/crop--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/crop.svg"
+    },
+    {
+      "id": "editing/crossing-out",
+      "area": "editing",
+      "name": "crossing-out",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/crossing-out.png",
+        "96": "/icons8-library/ios-filled/96/editing/crossing-out.png"
+      },
+      "source": "https://icons8.com/icons/set/crossing-out--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/crossing-out.svg"
+    },
+    {
+      "id": "editing/dashed-line",
+      "area": "editing",
+      "name": "dashed-line",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/dashed-line.png",
+        "96": "/icons8-library/ios-filled/96/editing/dashed-line.png"
+      },
+      "source": "https://icons8.com/icons/set/dashed-line--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/dashed-line.svg"
+    },
+    {
+      "id": "editing/decompress",
+      "area": "editing",
+      "name": "decompress",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/decompress.png",
+        "96": "/icons8-library/ios-filled/96/editing/decompress.png"
+      },
+      "source": "https://icons8.com/icons/set/decompress--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/decompress.svg"
+    },
+    {
+      "id": "editing/decrease-font",
+      "area": "editing",
+      "name": "decrease-font",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/decrease-font.png",
+        "96": "/icons8-library/ios-filled/96/editing/decrease-font.png"
+      },
+      "source": "https://icons8.com/icons/set/decrease-font--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/decrease-font.svg"
+    },
+    {
+      "id": "editing/delete--v2",
+      "area": "editing",
+      "name": "delete--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/delete--v2.png",
+        "96": "/icons8-library/ios-filled/96/editing/delete--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/delete--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/delete--v2.svg"
+    },
+    {
+      "id": "editing/delete-all",
+      "area": "editing",
+      "name": "delete-all",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/delete-all.png",
+        "96": "/icons8-library/ios-filled/96/editing/delete-all.png"
+      },
+      "source": "https://icons8.com/icons/set/delete-all--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/delete-all.svg"
+    },
+    {
+      "id": "editing/delete-forever",
+      "area": "editing",
+      "name": "delete-forever",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/delete-forever.png",
+        "96": "/icons8-library/ios-filled/96/editing/delete-forever.png"
+      },
+      "source": "https://icons8.com/icons/set/delete-forever--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/delete-forever.svg"
+    },
+    {
+      "id": "editing/delete-trash",
+      "area": "editing",
+      "name": "delete-trash",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/delete-trash.png",
+        "96": "/icons8-library/ios-filled/96/editing/delete-trash.png"
+      },
+      "source": "https://icons8.com/icons/set/delete-trash--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/delete-trash.svg"
+    },
+    {
+      "id": "editing/delete",
+      "area": "editing",
+      "name": "delete",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/delete.png",
+        "96": "/icons8-library/ios-filled/96/editing/delete.png"
+      },
+      "source": "https://icons8.com/icons/set/delete--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/delete.svg"
+    },
+    {
+      "id": "editing/document-body",
+      "area": "editing",
+      "name": "document-body",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/document-body.png",
+        "96": "/icons8-library/ios-filled/96/editing/document-body.png"
+      },
+      "source": "https://icons8.com/icons/set/document-body--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/document-body.svg"
+    },
+    {
+      "id": "editing/document-footer",
+      "area": "editing",
+      "name": "document-footer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/document-footer.png",
+        "96": "/icons8-library/ios-filled/96/editing/document-footer.png"
+      },
+      "source": "https://icons8.com/icons/set/document-footer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/document-footer.svg"
+    },
+    {
+      "id": "editing/document-header",
+      "area": "editing",
+      "name": "document-header",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/document-header.png",
+        "96": "/icons8-library/ios-filled/96/editing/document-header.png"
+      },
+      "source": "https://icons8.com/icons/set/document-header--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/document-header.svg"
+    },
+    {
+      "id": "editing/dont-move",
+      "area": "editing",
+      "name": "dont-move",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/dont-move.png",
+        "96": "/icons8-library/ios-filled/96/editing/dont-move.png"
+      },
+      "source": "https://icons8.com/icons/set/dont-move--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/dont-move.svg"
+    },
+    {
+      "id": "editing/drag-list-up",
+      "area": "editing",
+      "name": "drag-list-up",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/drag-list-up.png",
+        "96": "/icons8-library/ios-filled/96/editing/drag-list-up.png"
+      },
+      "source": "https://icons8.com/icons/set/drag-list-up--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/drag-list-up.svg"
+    },
+    {
+      "id": "editing/drawing-process",
+      "area": "editing",
+      "name": "drawing-process",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/drawing-process.png",
+        "96": "/icons8-library/ios-filled/96/editing/drawing-process.png"
+      },
+      "source": "https://icons8.com/icons/set/drawing-process--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/drawing-process.svg"
+    },
+    {
+      "id": "editing/duplication",
+      "area": "editing",
+      "name": "duplication",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/duplication.png",
+        "96": "/icons8-library/ios-filled/96/editing/duplication.png"
+      },
+      "source": "https://icons8.com/icons/set/duplication--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/duplication.svg"
+    },
+    {
+      "id": "editing/edit-image",
+      "area": "editing",
+      "name": "edit-image",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/edit-image.png",
+        "96": "/icons8-library/ios-filled/96/editing/edit-image.png"
+      },
+      "source": "https://icons8.com/icons/set/edit-image--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/edit-image.svg"
+    },
+    {
+      "id": "editing/email-document",
+      "area": "editing",
+      "name": "email-document",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/email-document.png",
+        "96": "/icons8-library/ios-filled/96/editing/email-document.png"
+      },
+      "source": "https://icons8.com/icons/set/email-document--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/email-document.svg"
+    },
+    {
+      "id": "editing/empty-trash",
+      "area": "editing",
+      "name": "empty-trash",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/empty-trash.png",
+        "96": "/icons8-library/ios-filled/96/editing/empty-trash.png"
+      },
+      "source": "https://icons8.com/icons/set/empty-trash--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/empty-trash.svg"
+    },
+    {
+      "id": "editing/erase-image",
+      "area": "editing",
+      "name": "erase-image",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/erase-image.png",
+        "96": "/icons8-library/ios-filled/96/editing/erase-image.png"
+      },
+      "source": "https://icons8.com/icons/set/erase-image--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/erase-image.svg"
+    },
+    {
+      "id": "editing/erase",
+      "area": "editing",
+      "name": "erase",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/erase.png",
+        "96": "/icons8-library/ios-filled/96/editing/erase.png"
+      },
+      "source": "https://icons8.com/icons/set/erase--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/erase.svg"
+    },
+    {
+      "id": "editing/fibonacci-circles",
+      "area": "editing",
+      "name": "fibonacci-circles",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/fibonacci-circles.png",
+        "96": "/icons8-library/ios-filled/96/editing/fibonacci-circles.png"
+      },
+      "source": "https://icons8.com/icons/set/fibonacci-circles--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/fibonacci-circles.svg"
+    },
+    {
+      "id": "editing/fold",
+      "area": "editing",
+      "name": "fold",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/fold.png",
+        "96": "/icons8-library/ios-filled/96/editing/fold.png"
+      },
+      "source": "https://icons8.com/icons/set/fold--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/fold.svg"
+    },
+    {
+      "id": "editing/font-style-formatting",
+      "area": "editing",
+      "name": "font-style-formatting",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/font-style-formatting.png",
+        "96": "/icons8-library/ios-filled/96/editing/font-style-formatting.png"
+      },
+      "source": "https://icons8.com/icons/set/font-style-formatting--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/font-style-formatting.svg"
+    },
+    {
+      "id": "editing/four-squares",
+      "area": "editing",
+      "name": "four-squares",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/four-squares.png",
+        "96": "/icons8-library/ios-filled/96/editing/four-squares.png"
+      },
+      "source": "https://icons8.com/icons/set/four-squares--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/four-squares.svg"
+    },
+    {
+      "id": "editing/front-view",
+      "area": "editing",
+      "name": "front-view",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/front-view.png",
+        "96": "/icons8-library/ios-filled/96/editing/front-view.png"
+      },
+      "source": "https://icons8.com/icons/set/front-view--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/front-view.svg"
+    },
+    {
+      "id": "editing/full-trash--v2",
+      "area": "editing",
+      "name": "full-trash--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/full-trash--v2.png",
+        "96": "/icons8-library/ios-filled/96/editing/full-trash--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/full-trash--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/full-trash--v2.svg"
+    },
+    {
+      "id": "editing/full-trash",
+      "area": "editing",
+      "name": "full-trash",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/full-trash.png",
+        "96": "/icons8-library/ios-filled/96/editing/full-trash.png"
+      },
+      "source": "https://icons8.com/icons/set/full-trash--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/full-trash.svg"
+    },
+    {
+      "id": "editing/generic-text",
+      "area": "editing",
+      "name": "generic-text",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/generic-text.png",
+        "96": "/icons8-library/ios-filled/96/editing/generic-text.png"
+      },
+      "source": "https://icons8.com/icons/set/generic-text--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/generic-text.svg"
+    },
+    {
+      "id": "editing/group-objects",
+      "area": "editing",
+      "name": "group-objects",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/group-objects.png",
+        "96": "/icons8-library/ios-filled/96/editing/group-objects.png"
+      },
+      "source": "https://icons8.com/icons/set/group-objects--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/group-objects.svg"
+    },
+    {
+      "id": "editing/header-1",
+      "area": "editing",
+      "name": "header-1",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/header-1.png",
+        "96": "/icons8-library/ios-filled/96/editing/header-1.png"
+      },
+      "source": "https://icons8.com/icons/set/header-1--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/header-1.svg"
+    },
+    {
+      "id": "editing/header-3",
+      "area": "editing",
+      "name": "header-3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/header-3.png",
+        "96": "/icons8-library/ios-filled/96/editing/header-3.png"
+      },
+      "source": "https://icons8.com/icons/set/header-3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/header-3.svg"
+    },
+    {
+      "id": "editing/header",
+      "area": "editing",
+      "name": "header",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/header.png",
+        "96": "/icons8-library/ios-filled/96/editing/header.png"
+      },
+      "source": "https://icons8.com/icons/set/header--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/header.svg"
+    },
+    {
+      "id": "editing/hexagonal-pattern",
+      "area": "editing",
+      "name": "hexagonal-pattern",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/hexagonal-pattern.png",
+        "96": "/icons8-library/ios-filled/96/editing/hexagonal-pattern.png"
+      },
+      "source": "https://icons8.com/icons/set/hexagonal-pattern--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/hexagonal-pattern.svg"
+    },
+    {
+      "id": "editing/huion",
+      "area": "editing",
+      "name": "huion",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/huion.png",
+        "96": "/icons8-library/ios-filled/96/editing/huion.png"
+      },
+      "source": "https://icons8.com/icons/set/huion--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/huion.svg"
+    },
+    {
+      "id": "editing/impossible-shapes",
+      "area": "editing",
+      "name": "impossible-shapes",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/impossible-shapes.png",
+        "96": "/icons8-library/ios-filled/96/editing/impossible-shapes.png"
+      },
+      "source": "https://icons8.com/icons/set/impossible-shapes--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/impossible-shapes.svg"
+    },
+    {
+      "id": "editing/increase-font",
+      "area": "editing",
+      "name": "increase-font",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/increase-font.png",
+        "96": "/icons8-library/ios-filled/96/editing/increase-font.png"
+      },
+      "source": "https://icons8.com/icons/set/increase-font--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/increase-font.svg"
+    },
+    {
+      "id": "editing/indent",
+      "area": "editing",
+      "name": "indent",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/indent.png",
+        "96": "/icons8-library/ios-filled/96/editing/indent.png"
+      },
+      "source": "https://icons8.com/icons/set/indent--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/indent.svg"
+    },
+    {
+      "id": "editing/inscription",
+      "area": "editing",
+      "name": "inscription",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/inscription.png",
+        "96": "/icons8-library/ios-filled/96/editing/inscription.png"
+      },
+      "source": "https://icons8.com/icons/set/inscription--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/inscription.svg"
+    },
+    {
+      "id": "editing/insert-clip",
+      "area": "editing",
+      "name": "insert-clip",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/insert-clip.png",
+        "96": "/icons8-library/ios-filled/96/editing/insert-clip.png"
+      },
+      "source": "https://icons8.com/icons/set/insert-clip--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/insert-clip.svg"
+    },
+    {
+      "id": "editing/insert-page",
+      "area": "editing",
+      "name": "insert-page",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/insert-page.png",
+        "96": "/icons8-library/ios-filled/96/editing/insert-page.png"
+      },
+      "source": "https://icons8.com/icons/set/insert-page--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/insert-page.svg"
+    },
+    {
+      "id": "editing/insert-white-space",
+      "area": "editing",
+      "name": "insert-white-space",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/insert-white-space.png",
+        "96": "/icons8-library/ios-filled/96/editing/insert-white-space.png"
+      },
+      "source": "https://icons8.com/icons/set/insert-white-space--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/insert-white-space.svg"
+    },
+    {
+      "id": "editing/irregular-quadrilateral",
+      "area": "editing",
+      "name": "irregular-quadrilateral",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/irregular-quadrilateral.png",
+        "96": "/icons8-library/ios-filled/96/editing/irregular-quadrilateral.png"
+      },
+      "source": "https://icons8.com/icons/set/irregular-quadrilateral--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/irregular-quadrilateral.svg"
+    },
+    {
+      "id": "editing/italic",
+      "area": "editing",
+      "name": "italic",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/italic.png",
+        "96": "/icons8-library/ios-filled/96/editing/italic.png"
+      },
+      "source": "https://icons8.com/icons/set/italic--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/italic.svg"
+    },
+    {
+      "id": "editing/large-icons",
+      "area": "editing",
+      "name": "large-icons",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/large-icons.png",
+        "96": "/icons8-library/ios-filled/96/editing/large-icons.png"
+      },
+      "source": "https://icons8.com/icons/set/large-icons--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/large-icons.svg"
+    },
+    {
+      "id": "editing/lattice-pattern",
+      "area": "editing",
+      "name": "lattice-pattern",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/lattice-pattern.png",
+        "96": "/icons8-library/ios-filled/96/editing/lattice-pattern.png"
+      },
+      "source": "https://icons8.com/icons/set/lattice-pattern--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/lattice-pattern.svg"
+    },
+    {
+      "id": "editing/layer-mask",
+      "area": "editing",
+      "name": "layer-mask",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/layer-mask.png",
+        "96": "/icons8-library/ios-filled/96/editing/layer-mask.png"
+      },
+      "source": "https://icons8.com/icons/set/layer-mask--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/layer-mask.svg"
+    },
+    {
+      "id": "editing/left-view",
+      "area": "editing",
+      "name": "left-view",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/left-view.png",
+        "96": "/icons8-library/ios-filled/96/editing/left-view.png"
+      },
+      "source": "https://icons8.com/icons/set/left-view--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/left-view.svg"
+    },
+    {
+      "id": "editing/line-style",
+      "area": "editing",
+      "name": "line-style",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/line-style.png",
+        "96": "/icons8-library/ios-filled/96/editing/line-style.png"
+      },
+      "source": "https://icons8.com/icons/set/line-style--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/line-style.svg"
+    },
+    {
+      "id": "editing/line-width",
+      "area": "editing",
+      "name": "line-width",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/line-width.png",
+        "96": "/icons8-library/ios-filled/96/editing/line-width.png"
+      },
+      "source": "https://icons8.com/icons/set/line-width--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/line-width.svg"
+    },
+    {
+      "id": "editing/long",
+      "area": "editing",
+      "name": "long",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/long.png",
+        "96": "/icons8-library/ios-filled/96/editing/long.png"
+      },
+      "source": "https://icons8.com/icons/set/long--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/long.svg"
+    },
+    {
+      "id": "editing/lowercase-2",
+      "area": "editing",
+      "name": "lowercase-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/lowercase-2.png",
+        "96": "/icons8-library/ios-filled/96/editing/lowercase-2.png"
+      },
+      "source": "https://icons8.com/icons/set/lowercase-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/lowercase-2.svg"
+    },
+    {
+      "id": "editing/lowercase",
+      "area": "editing",
+      "name": "lowercase",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/lowercase.png",
+        "96": "/icons8-library/ios-filled/96/editing/lowercase.png"
+      },
+      "source": "https://icons8.com/icons/set/lowercase--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/lowercase.svg"
+    },
+    {
+      "id": "editing/medibang-paint",
+      "area": "editing",
+      "name": "medibang-paint",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/medibang-paint.png",
+        "96": "/icons8-library/ios-filled/96/editing/medibang-paint.png"
+      },
+      "source": "https://icons8.com/icons/set/medibang-paint--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/medibang-paint.svg"
+    },
+    {
+      "id": "editing/medium-icons",
+      "area": "editing",
+      "name": "medium-icons",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/medium-icons.png",
+        "96": "/icons8-library/ios-filled/96/editing/medium-icons.png"
+      },
+      "source": "https://icons8.com/icons/set/medium-icons--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/medium-icons.svg"
+    },
+    {
+      "id": "editing/merge-docunemts",
+      "area": "editing",
+      "name": "merge-docunemts",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/merge-docunemts.png",
+        "96": "/icons8-library/ios-filled/96/editing/merge-docunemts.png"
+      },
+      "source": "https://icons8.com/icons/set/merge-docunemts--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/merge-docunemts.svg"
+    },
+    {
+      "id": "editing/metamorphose",
+      "area": "editing",
+      "name": "metamorphose",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/metamorphose.png",
+        "96": "/icons8-library/ios-filled/96/editing/metamorphose.png"
+      },
+      "source": "https://icons8.com/icons/set/metamorphose--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/metamorphose.svg"
+    },
+    {
+      "id": "editing/mix-words",
+      "area": "editing",
+      "name": "mix-words",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/mix-words.png",
+        "96": "/icons8-library/ios-filled/96/editing/mix-words.png"
+      },
+      "source": "https://icons8.com/icons/set/mix-words--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/mix-words.svg"
+    },
+    {
+      "id": "editing/monospaced-font",
+      "area": "editing",
+      "name": "monospaced-font",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/monospaced-font.png",
+        "96": "/icons8-library/ios-filled/96/editing/monospaced-font.png"
+      },
+      "source": "https://icons8.com/icons/set/monospaced-font--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/monospaced-font.svg"
+    },
+    {
+      "id": "editing/move",
+      "area": "editing",
+      "name": "move",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/move.png",
+        "96": "/icons8-library/ios-filled/96/editing/move.png"
+      },
+      "source": "https://icons8.com/icons/set/move--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/move.svg"
+    },
+    {
+      "id": "editing/multi-edit",
+      "area": "editing",
+      "name": "multi-edit",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/multi-edit.png",
+        "96": "/icons8-library/ios-filled/96/editing/multi-edit.png"
+      },
+      "source": "https://icons8.com/icons/set/multi-edit--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/multi-edit.svg"
+    },
+    {
+      "id": "editing/multiline-text",
+      "area": "editing",
+      "name": "multiline-text",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/multiline-text.png",
+        "96": "/icons8-library/ios-filled/96/editing/multiline-text.png"
+      },
+      "source": "https://icons8.com/icons/set/multiline-text--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/multiline-text.svg"
+    },
+    {
+      "id": "editing/no-image",
+      "area": "editing",
+      "name": "no-image",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/no-image.png",
+        "96": "/icons8-library/ios-filled/96/editing/no-image.png"
+      },
+      "source": "https://icons8.com/icons/set/no-image--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/no-image.svg"
+    },
+    {
+      "id": "editing/no-stretch",
+      "area": "editing",
+      "name": "no-stretch",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/no-stretch.png",
+        "96": "/icons8-library/ios-filled/96/editing/no-stretch.png"
+      },
+      "source": "https://icons8.com/icons/set/no-stretch--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/no-stretch.svg"
+    },
+    {
+      "id": "editing/object-rotation",
+      "area": "editing",
+      "name": "object-rotation",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/object-rotation.png",
+        "96": "/icons8-library/ios-filled/96/editing/object-rotation.png"
+      },
+      "source": "https://icons8.com/icons/set/object-rotation--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/object-rotation.svg"
+    },
+    {
+      "id": "editing/open-document",
+      "area": "editing",
+      "name": "open-document",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/open-document.png",
+        "96": "/icons8-library/ios-filled/96/editing/open-document.png"
+      },
+      "source": "https://icons8.com/icons/set/open-document--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/open-document.svg"
+    },
+    {
+      "id": "editing/original-size",
+      "area": "editing",
+      "name": "original-size",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/original-size.png",
+        "96": "/icons8-library/ios-filled/96/editing/original-size.png"
+      },
+      "source": "https://icons8.com/icons/set/original-size--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/original-size.svg"
+    },
+    {
+      "id": "editing/orthogonal-view--v2",
+      "area": "editing",
+      "name": "orthogonal-view--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/orthogonal-view--v2.png",
+        "96": "/icons8-library/ios-filled/96/editing/orthogonal-view--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/orthogonal-view--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/orthogonal-view--v2.svg"
+    },
+    {
+      "id": "editing/orthogonal-view",
+      "area": "editing",
+      "name": "orthogonal-view",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/orthogonal-view.png",
+        "96": "/icons8-library/ios-filled/96/editing/orthogonal-view.png"
+      },
+      "source": "https://icons8.com/icons/set/orthogonal-view--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/orthogonal-view.svg"
+    },
+    {
+      "id": "editing/outdent",
+      "area": "editing",
+      "name": "outdent",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/outdent.png",
+        "96": "/icons8-library/ios-filled/96/editing/outdent.png"
+      },
+      "source": "https://icons8.com/icons/set/outdent--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/outdent.svg"
+    },
+    {
+      "id": "editing/overview-pages-1",
+      "area": "editing",
+      "name": "overview-pages-1",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/overview-pages-1.png",
+        "96": "/icons8-library/ios-filled/96/editing/overview-pages-1.png"
+      },
+      "source": "https://icons8.com/icons/set/overview-pages-1--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/overview-pages-1.svg"
+    },
+    {
+      "id": "editing/overview-pages-2",
+      "area": "editing",
+      "name": "overview-pages-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/overview-pages-2.png",
+        "96": "/icons8-library/ios-filled/96/editing/overview-pages-2.png"
+      },
+      "source": "https://icons8.com/icons/set/overview-pages-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/overview-pages-2.svg"
+    },
+    {
+      "id": "editing/overview-pages-3",
+      "area": "editing",
+      "name": "overview-pages-3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/overview-pages-3.png",
+        "96": "/icons8-library/ios-filled/96/editing/overview-pages-3.png"
+      },
+      "source": "https://icons8.com/icons/set/overview-pages-3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/overview-pages-3.svg"
+    },
+    {
+      "id": "editing/overview-pages-4",
+      "area": "editing",
+      "name": "overview-pages-4",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/overview-pages-4.png",
+        "96": "/icons8-library/ios-filled/96/editing/overview-pages-4.png"
+      },
+      "source": "https://icons8.com/icons/set/overview-pages-4--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/overview-pages-4.svg"
+    },
+    {
+      "id": "editing/overwrite-clip",
+      "area": "editing",
+      "name": "overwrite-clip",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/overwrite-clip.png",
+        "96": "/icons8-library/ios-filled/96/editing/overwrite-clip.png"
+      },
+      "source": "https://icons8.com/icons/set/overwrite-clip--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/overwrite-clip.svg"
+    },
+    {
+      "id": "editing/page-orientation",
+      "area": "editing",
+      "name": "page-orientation",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/page-orientation.png",
+        "96": "/icons8-library/ios-filled/96/editing/page-orientation.png"
+      },
+      "source": "https://icons8.com/icons/set/page-orientation--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/page-orientation.svg"
+    },
+    {
+      "id": "editing/page-size",
+      "area": "editing",
+      "name": "page-size",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/page-size.png",
+        "96": "/icons8-library/ios-filled/96/editing/page-size.png"
+      },
+      "source": "https://icons8.com/icons/set/page-size--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/page-size.svg"
+    },
+    {
+      "id": "editing/paper-waste",
+      "area": "editing",
+      "name": "paper-waste",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/paper-waste.png",
+        "96": "/icons8-library/ios-filled/96/editing/paper-waste.png"
+      },
+      "source": "https://icons8.com/icons/set/paper-waste--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/paper-waste.svg"
+    },
+    {
+      "id": "editing/paragraph",
+      "area": "editing",
+      "name": "paragraph",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/paragraph.png",
+        "96": "/icons8-library/ios-filled/96/editing/paragraph.png"
+      },
+      "source": "https://icons8.com/icons/set/paragraph--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/paragraph.svg"
+    },
+    {
+      "id": "editing/paste-as-text",
+      "area": "editing",
+      "name": "paste-as-text",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/paste-as-text.png",
+        "96": "/icons8-library/ios-filled/96/editing/paste-as-text.png"
+      },
+      "source": "https://icons8.com/icons/set/paste-as-text--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/paste-as-text.svg"
+    },
+    {
+      "id": "editing/paste",
+      "area": "editing",
+      "name": "paste",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/paste.png",
+        "96": "/icons8-library/ios-filled/96/editing/paste.png"
+      },
+      "source": "https://icons8.com/icons/set/paste--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/paste.svg"
+    },
+    {
+      "id": "editing/pencil--v2",
+      "area": "editing",
+      "name": "pencil--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/pencil--v2.png",
+        "96": "/icons8-library/ios-filled/96/editing/pencil--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/pencil--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/pencil--v2.svg"
+    },
+    {
+      "id": "editing/pencil-eraser",
+      "area": "editing",
+      "name": "pencil-eraser",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/pencil-eraser.png",
+        "96": "/icons8-library/ios-filled/96/editing/pencil-eraser.png"
+      },
+      "source": "https://icons8.com/icons/set/pencil-eraser--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/pencil-eraser.svg"
+    },
+    {
+      "id": "editing/pencil-tip",
+      "area": "editing",
+      "name": "pencil-tip",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/pencil-tip.png",
+        "96": "/icons8-library/ios-filled/96/editing/pencil-tip.png"
+      },
+      "source": "https://icons8.com/icons/set/pencil-tip--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/pencil-tip.svg"
+    },
+    {
+      "id": "editing/pencil",
+      "area": "editing",
+      "name": "pencil",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/pencil.png",
+        "96": "/icons8-library/ios-filled/96/editing/pencil.png"
+      },
+      "source": "https://icons8.com/icons/set/pencil--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/pencil.svg"
+    },
+    {
+      "id": "editing/photo-editor",
+      "area": "editing",
+      "name": "photo-editor",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/photo-editor.png",
+        "96": "/icons8-library/ios-filled/96/editing/photo-editor.png"
+      },
+      "source": "https://icons8.com/icons/set/photo-editor--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/photo-editor.svg"
+    },
+    {
+      "id": "editing/polyline",
+      "area": "editing",
+      "name": "polyline",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/polyline.png",
+        "96": "/icons8-library/ios-filled/96/editing/polyline.png"
+      },
+      "source": "https://icons8.com/icons/set/polyline--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/polyline.svg"
+    },
+    {
+      "id": "editing/rearrange",
+      "area": "editing",
+      "name": "rearrange",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/rearrange.png",
+        "96": "/icons8-library/ios-filled/96/editing/rearrange.png"
+      },
+      "source": "https://icons8.com/icons/set/rearrange--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/rearrange.svg"
+    },
+    {
+      "id": "editing/redo",
+      "area": "editing",
+      "name": "redo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/redo.png",
+        "96": "/icons8-library/ios-filled/96/editing/redo.png"
+      },
+      "source": "https://icons8.com/icons/set/redo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/redo.svg"
+    },
+    {
+      "id": "editing/resize-diagonal",
+      "area": "editing",
+      "name": "resize-diagonal",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/resize-diagonal.png",
+        "96": "/icons8-library/ios-filled/96/editing/resize-diagonal.png"
+      },
+      "source": "https://icons8.com/icons/set/resize-diagonal--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/resize-diagonal.svg"
+    },
+    {
+      "id": "editing/resize-file",
+      "area": "editing",
+      "name": "resize-file",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/resize-file.png",
+        "96": "/icons8-library/ios-filled/96/editing/resize-file.png"
+      },
+      "source": "https://icons8.com/icons/set/resize-file--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/resize-file.svg"
+    },
+    {
+      "id": "editing/resize-four-directions",
+      "area": "editing",
+      "name": "resize-four-directions",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/resize-four-directions.png",
+        "96": "/icons8-library/ios-filled/96/editing/resize-four-directions.png"
+      },
+      "source": "https://icons8.com/icons/set/resize-four-directions--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/resize-four-directions.svg"
+    },
+    {
+      "id": "editing/resize-horizontal",
+      "area": "editing",
+      "name": "resize-horizontal",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/resize-horizontal.png",
+        "96": "/icons8-library/ios-filled/96/editing/resize-horizontal.png"
+      },
+      "source": "https://icons8.com/icons/set/resize-horizontal--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/resize-horizontal.svg"
+    },
+    {
+      "id": "editing/resize-vertical",
+      "area": "editing",
+      "name": "resize-vertical",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/resize-vertical.png",
+        "96": "/icons8-library/ios-filled/96/editing/resize-vertical.png"
+      },
+      "source": "https://icons8.com/icons/set/resize-vertical--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/resize-vertical.svg"
+    },
+    {
+      "id": "editing/resize",
+      "area": "editing",
+      "name": "resize",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/resize.png",
+        "96": "/icons8-library/ios-filled/96/editing/resize.png"
+      },
+      "source": "https://icons8.com/icons/set/resize--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/resize.svg"
+    },
+    {
+      "id": "editing/restore-page",
+      "area": "editing",
+      "name": "restore-page",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/restore-page.png",
+        "96": "/icons8-library/ios-filled/96/editing/restore-page.png"
+      },
+      "source": "https://icons8.com/icons/set/restore-page--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/restore-page.svg"
+    },
+    {
+      "id": "editing/rich-text-converter",
+      "area": "editing",
+      "name": "rich-text-converter",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/rich-text-converter.png",
+        "96": "/icons8-library/ios-filled/96/editing/rich-text-converter.png"
+      },
+      "source": "https://icons8.com/icons/set/rich-text-converter--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/rich-text-converter.svg"
+    },
+    {
+      "id": "editing/rotate-left",
+      "area": "editing",
+      "name": "rotate-left",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/rotate-left.png",
+        "96": "/icons8-library/ios-filled/96/editing/rotate-left.png"
+      },
+      "source": "https://icons8.com/icons/set/rotate-left--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/rotate-left.svg"
+    },
+    {
+      "id": "editing/rotate-page-clockwise",
+      "area": "editing",
+      "name": "rotate-page-clockwise",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/rotate-page-clockwise.png",
+        "96": "/icons8-library/ios-filled/96/editing/rotate-page-clockwise.png"
+      },
+      "source": "https://icons8.com/icons/set/rotate-page-clockwise--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/rotate-page-clockwise.svg"
+    },
+    {
+      "id": "editing/rotate-page-counterclockwise",
+      "area": "editing",
+      "name": "rotate-page-counterclockwise",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/rotate-page-counterclockwise.png",
+        "96": "/icons8-library/ios-filled/96/editing/rotate-page-counterclockwise.png"
+      },
+      "source": "https://icons8.com/icons/set/rotate-page-counterclockwise--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/rotate-page-counterclockwise.svg"
+    },
+    {
+      "id": "editing/row",
+      "area": "editing",
+      "name": "row",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/row.png",
+        "96": "/icons8-library/ios-filled/96/editing/row.png"
+      },
+      "source": "https://icons8.com/icons/set/row--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/row.svg"
+    },
+    {
+      "id": "editing/save-scene",
+      "area": "editing",
+      "name": "save-scene",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/save-scene.png",
+        "96": "/icons8-library/ios-filled/96/editing/save-scene.png"
+      },
+      "source": "https://icons8.com/icons/set/save-scene--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/save-scene.svg"
+    },
+    {
+      "id": "editing/save-to-grid",
+      "area": "editing",
+      "name": "save-to-grid",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/save-to-grid.png",
+        "96": "/icons8-library/ios-filled/96/editing/save-to-grid.png"
+      },
+      "source": "https://icons8.com/icons/set/save-to-grid--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/save-to-grid.svg"
+    },
+    {
+      "id": "editing/scissors",
+      "area": "editing",
+      "name": "scissors",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/scissors.png",
+        "96": "/icons8-library/ios-filled/96/editing/scissors.png"
+      },
+      "source": "https://icons8.com/icons/set/scissors--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/scissors.svg"
+    },
+    {
+      "id": "editing/search-in-list",
+      "area": "editing",
+      "name": "search-in-list",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/search-in-list.png",
+        "96": "/icons8-library/ios-filled/96/editing/search-in-list.png"
+      },
+      "source": "https://icons8.com/icons/set/search-in-list--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/search-in-list.svg"
+    },
+    {
+      "id": "editing/select-all",
+      "area": "editing",
+      "name": "select-all",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/select-all.png",
+        "96": "/icons8-library/ios-filled/96/editing/select-all.png"
+      },
+      "source": "https://icons8.com/icons/set/select-all--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/select-all.svg"
+    },
+    {
+      "id": "editing/select-none",
+      "area": "editing",
+      "name": "select-none",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/select-none.png",
+        "96": "/icons8-library/ios-filled/96/editing/select-none.png"
+      },
+      "source": "https://icons8.com/icons/set/select-none--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/select-none.svg"
+    },
+    {
+      "id": "editing/send-backward",
+      "area": "editing",
+      "name": "send-backward",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/send-backward.png",
+        "96": "/icons8-library/ios-filled/96/editing/send-backward.png"
+      },
+      "source": "https://icons8.com/icons/set/send-backward--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/send-backward.svg"
+    },
+    {
+      "id": "editing/send-to-back",
+      "area": "editing",
+      "name": "send-to-back",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/send-to-back.png",
+        "96": "/icons8-library/ios-filled/96/editing/send-to-back.png"
+      },
+      "source": "https://icons8.com/icons/set/send-to-back--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/send-to-back.svg"
+    },
+    {
+      "id": "editing/sentence-case",
+      "area": "editing",
+      "name": "sentence-case",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/sentence-case.png",
+        "96": "/icons8-library/ios-filled/96/editing/sentence-case.png"
+      },
+      "source": "https://icons8.com/icons/set/sentence-case--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/sentence-case.svg"
+    },
+    {
+      "id": "editing/separate-document",
+      "area": "editing",
+      "name": "separate-document",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/separate-document.png",
+        "96": "/icons8-library/ios-filled/96/editing/separate-document.png"
+      },
+      "source": "https://icons8.com/icons/set/separate-document--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/separate-document.svg"
+    },
+    {
+      "id": "editing/separated-lists",
+      "area": "editing",
+      "name": "separated-lists",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/separated-lists.png",
+        "96": "/icons8-library/ios-filled/96/editing/separated-lists.png"
+      },
+      "source": "https://icons8.com/icons/set/separated-lists--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/separated-lists.svg"
+    },
+    {
+      "id": "editing/shrink",
+      "area": "editing",
+      "name": "shrink",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/shrink.png",
+        "96": "/icons8-library/ios-filled/96/editing/shrink.png"
+      },
+      "source": "https://icons8.com/icons/set/shrink--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/shrink.svg"
+    },
+    {
+      "id": "editing/small-icons",
+      "area": "editing",
+      "name": "small-icons",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/small-icons.png",
+        "96": "/icons8-library/ios-filled/96/editing/small-icons.png"
+      },
+      "source": "https://icons8.com/icons/set/small-icons--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/small-icons.svg"
+    },
+    {
+      "id": "editing/smooth-background-color",
+      "area": "editing",
+      "name": "smooth-background-color",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/smooth-background-color.png",
+        "96": "/icons8-library/ios-filled/96/editing/smooth-background-color.png"
+      },
+      "source": "https://icons8.com/icons/set/smooth-background-color--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/smooth-background-color.svg"
+    },
+    {
+      "id": "editing/space-after-paragraph",
+      "area": "editing",
+      "name": "space-after-paragraph",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/space-after-paragraph.png",
+        "96": "/icons8-library/ios-filled/96/editing/space-after-paragraph.png"
+      },
+      "source": "https://icons8.com/icons/set/space-after-paragraph--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/space-after-paragraph.svg"
+    },
+    {
+      "id": "editing/space-before-paragraph",
+      "area": "editing",
+      "name": "space-before-paragraph",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/space-before-paragraph.png",
+        "96": "/icons8-library/ios-filled/96/editing/space-before-paragraph.png"
+      },
+      "source": "https://icons8.com/icons/set/space-before-paragraph--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/space-before-paragraph.svg"
+    },
+    {
+      "id": "editing/spellcheck",
+      "area": "editing",
+      "name": "spellcheck",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/spellcheck.png",
+        "96": "/icons8-library/ios-filled/96/editing/spellcheck.png"
+      },
+      "source": "https://icons8.com/icons/set/spellcheck--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/spellcheck.svg"
+    },
+    {
+      "id": "editing/square-border",
+      "area": "editing",
+      "name": "square-border",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/square-border.png",
+        "96": "/icons8-library/ios-filled/96/editing/square-border.png"
+      },
+      "source": "https://icons8.com/icons/set/square-border--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/square-border.svg"
+    },
+    {
+      "id": "editing/stretch-uniform-to-fill",
+      "area": "editing",
+      "name": "stretch-uniform-to-fill",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/stretch-uniform-to-fill.png",
+        "96": "/icons8-library/ios-filled/96/editing/stretch-uniform-to-fill.png"
+      },
+      "source": "https://icons8.com/icons/set/stretch-uniform-to-fill--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/stretch-uniform-to-fill.svg"
+    },
+    {
+      "id": "editing/stretch-uniform",
+      "area": "editing",
+      "name": "stretch-uniform",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/stretch-uniform.png",
+        "96": "/icons8-library/ios-filled/96/editing/stretch-uniform.png"
+      },
+      "source": "https://icons8.com/icons/set/stretch-uniform--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/stretch-uniform.svg"
+    },
+    {
+      "id": "editing/submit-document",
+      "area": "editing",
+      "name": "submit-document",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/submit-document.png",
+        "96": "/icons8-library/ios-filled/96/editing/submit-document.png"
+      },
+      "source": "https://icons8.com/icons/set/submit-document--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/submit-document.svg"
+    },
+    {
+      "id": "editing/table-of-content",
+      "area": "editing",
+      "name": "table-of-content",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/table-of-content.png",
+        "96": "/icons8-library/ios-filled/96/editing/table-of-content.png"
+      },
+      "source": "https://icons8.com/icons/set/table-of-content--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/table-of-content.svg"
+    },
+    {
+      "id": "editing/tails",
+      "area": "editing",
+      "name": "tails",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/tails.png",
+        "96": "/icons8-library/ios-filled/96/editing/tails.png"
+      },
+      "source": "https://icons8.com/icons/set/tails--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/tails.svg"
+    },
+    {
+      "id": "editing/take-screenshot",
+      "area": "editing",
+      "name": "take-screenshot",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/take-screenshot.png",
+        "96": "/icons8-library/ios-filled/96/editing/take-screenshot.png"
+      },
+      "source": "https://icons8.com/icons/set/take-screenshot--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/take-screenshot.svg"
+    },
+    {
+      "id": "editing/term",
+      "area": "editing",
+      "name": "term",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/term.png",
+        "96": "/icons8-library/ios-filled/96/editing/term.png"
+      },
+      "source": "https://icons8.com/icons/set/term--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/term.svg"
+    },
+    {
+      "id": "editing/text-box",
+      "area": "editing",
+      "name": "text-box",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/text-box.png",
+        "96": "/icons8-library/ios-filled/96/editing/text-box.png"
+      },
+      "source": "https://icons8.com/icons/set/text-box--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/text-box.svg"
+    },
+    {
+      "id": "editing/text-color",
+      "area": "editing",
+      "name": "text-color",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/text-color.png",
+        "96": "/icons8-library/ios-filled/96/editing/text-color.png"
+      },
+      "source": "https://icons8.com/icons/set/text-color--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/text-color.svg"
+    },
+    {
+      "id": "editing/text-cursor",
+      "area": "editing",
+      "name": "text-cursor",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/text-cursor.png",
+        "96": "/icons8-library/ios-filled/96/editing/text-cursor.png"
+      },
+      "source": "https://icons8.com/icons/set/text-cursor--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/text-cursor.svg"
+    },
+    {
+      "id": "editing/text-height",
+      "area": "editing",
+      "name": "text-height",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/text-height.png",
+        "96": "/icons8-library/ios-filled/96/editing/text-height.png"
+      },
+      "source": "https://icons8.com/icons/set/text-height--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/text-height.svg"
+    },
+    {
+      "id": "editing/text-width",
+      "area": "editing",
+      "name": "text-width",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/text-width.png",
+        "96": "/icons8-library/ios-filled/96/editing/text-width.png"
+      },
+      "source": "https://icons8.com/icons/set/text-width--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/text-width.svg"
+    },
+    {
+      "id": "editing/thick-vertical-line",
+      "area": "editing",
+      "name": "thick-vertical-line",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/thick-vertical-line.png",
+        "96": "/icons8-library/ios-filled/96/editing/thick-vertical-line.png"
+      },
+      "source": "https://icons8.com/icons/set/thick-vertical-line--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/thick-vertical-line.svg"
+    },
+    {
+      "id": "editing/timecode",
+      "area": "editing",
+      "name": "timecode",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/timecode.png",
+        "96": "/icons8-library/ios-filled/96/editing/timecode.png"
+      },
+      "source": "https://icons8.com/icons/set/timecode--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/timecode.svg"
+    },
+    {
+      "id": "editing/title",
+      "area": "editing",
+      "name": "title",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/title.png",
+        "96": "/icons8-library/ios-filled/96/editing/title.png"
+      },
+      "source": "https://icons8.com/icons/set/title--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/title.svg"
+    },
+    {
+      "id": "editing/top-view",
+      "area": "editing",
+      "name": "top-view",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/top-view.png",
+        "96": "/icons8-library/ios-filled/96/editing/top-view.png"
+      },
+      "source": "https://icons8.com/icons/set/top-view--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/top-view.svg"
+    },
+    {
+      "id": "editing/transform-clip",
+      "area": "editing",
+      "name": "transform-clip",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/transform-clip.png",
+        "96": "/icons8-library/ios-filled/96/editing/transform-clip.png"
+      },
+      "source": "https://icons8.com/icons/set/transform-clip--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/transform-clip.svg"
+    },
+    {
+      "id": "editing/transitions-browser",
+      "area": "editing",
+      "name": "transitions-browser",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/transitions-browser.png",
+        "96": "/icons8-library/ios-filled/96/editing/transitions-browser.png"
+      },
+      "source": "https://icons8.com/icons/set/transitions-browser--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/transitions-browser.svg"
+    },
+    {
+      "id": "editing/trash",
+      "area": "editing",
+      "name": "trash",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/trash.png",
+        "96": "/icons8-library/ios-filled/96/editing/trash.png"
+      },
+      "source": "https://icons8.com/icons/set/trash--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/trash.svg"
+    },
+    {
+      "id": "editing/type",
+      "area": "editing",
+      "name": "type",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/type.png",
+        "96": "/icons8-library/ios-filled/96/editing/type.png"
+      },
+      "source": "https://icons8.com/icons/set/type--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/type.svg"
+    },
+    {
+      "id": "editing/underline",
+      "area": "editing",
+      "name": "underline",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/underline.png",
+        "96": "/icons8-library/ios-filled/96/editing/underline.png"
+      },
+      "source": "https://icons8.com/icons/set/underline--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/underline.svg"
+    },
+    {
+      "id": "editing/unfold-logo",
+      "area": "editing",
+      "name": "unfold-logo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/unfold-logo.png",
+        "96": "/icons8-library/ios-filled/96/editing/unfold-logo.png"
+      },
+      "source": "https://icons8.com/icons/set/unfold-logo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/unfold-logo.svg"
+    },
+    {
+      "id": "editing/unfold",
+      "area": "editing",
+      "name": "unfold",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/unfold.png",
+        "96": "/icons8-library/ios-filled/96/editing/unfold.png"
+      },
+      "source": "https://icons8.com/icons/set/unfold--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/unfold.svg"
+    },
+    {
+      "id": "editing/ungroup-objects",
+      "area": "editing",
+      "name": "ungroup-objects",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/ungroup-objects.png",
+        "96": "/icons8-library/ios-filled/96/editing/ungroup-objects.png"
+      },
+      "source": "https://icons8.com/icons/set/ungroup-objects--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/ungroup-objects.svg"
+    },
+    {
+      "id": "editing/vector",
+      "area": "editing",
+      "name": "vector",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/vector.png",
+        "96": "/icons8-library/ios-filled/96/editing/vector.png"
+      },
+      "source": "https://icons8.com/icons/set/vector--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/vector.svg"
+    },
+    {
+      "id": "editing/vertical-line",
+      "area": "editing",
+      "name": "vertical-line",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/vertical-line.png",
+        "96": "/icons8-library/ios-filled/96/editing/vertical-line.png"
+      },
+      "source": "https://icons8.com/icons/set/vertical-line--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/vertical-line.svg"
+    },
+    {
+      "id": "editing/vibrance",
+      "area": "editing",
+      "name": "vibrance",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/vibrance.png",
+        "96": "/icons8-library/ios-filled/96/editing/vibrance.png"
+      },
+      "source": "https://icons8.com/icons/set/vibrance--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/vibrance.svg"
+    },
+    {
+      "id": "editing/video-skimming",
+      "area": "editing",
+      "name": "video-skimming",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/video-skimming.png",
+        "96": "/icons8-library/ios-filled/96/editing/video-skimming.png"
+      },
+      "source": "https://icons8.com/icons/set/video-skimming--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/video-skimming.svg"
+    },
+    {
+      "id": "editing/view-array",
+      "area": "editing",
+      "name": "view-array",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/view-array.png",
+        "96": "/icons8-library/ios-filled/96/editing/view-array.png"
+      },
+      "source": "https://icons8.com/icons/set/view-array--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/view-array.svg"
+    },
+    {
+      "id": "editing/view-carousel",
+      "area": "editing",
+      "name": "view-carousel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/view-carousel.png",
+        "96": "/icons8-library/ios-filled/96/editing/view-carousel.png"
+      },
+      "source": "https://icons8.com/icons/set/view-carousel--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/view-carousel.svg"
+    },
+    {
+      "id": "editing/view-column",
+      "area": "editing",
+      "name": "view-column",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/view-column.png",
+        "96": "/icons8-library/ios-filled/96/editing/view-column.png"
+      },
+      "source": "https://icons8.com/icons/set/view-column--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/view-column.svg"
+    },
+    {
+      "id": "editing/view-headline",
+      "area": "editing",
+      "name": "view-headline",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/view-headline.png",
+        "96": "/icons8-library/ios-filled/96/editing/view-headline.png"
+      },
+      "source": "https://icons8.com/icons/set/view-headline--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/view-headline.svg"
+    },
+    {
+      "id": "editing/view-module",
+      "area": "editing",
+      "name": "view-module",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/view-module.png",
+        "96": "/icons8-library/ios-filled/96/editing/view-module.png"
+      },
+      "source": "https://icons8.com/icons/set/view-module--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/view-module.svg"
+    },
+    {
+      "id": "editing/view-quilt",
+      "area": "editing",
+      "name": "view-quilt",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/view-quilt.png",
+        "96": "/icons8-library/ios-filled/96/editing/view-quilt.png"
+      },
+      "source": "https://icons8.com/icons/set/view-quilt--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/view-quilt.svg"
+    },
+    {
+      "id": "editing/view-stream",
+      "area": "editing",
+      "name": "view-stream",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/view-stream.png",
+        "96": "/icons8-library/ios-filled/96/editing/view-stream.png"
+      },
+      "source": "https://icons8.com/icons/set/view-stream--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/view-stream.svg"
+    },
+    {
+      "id": "editing/visual-effects",
+      "area": "editing",
+      "name": "visual-effects",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/visual-effects.png",
+        "96": "/icons8-library/ios-filled/96/editing/visual-effects.png"
+      },
+      "source": "https://icons8.com/icons/set/visual-effects--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/visual-effects.svg"
+    },
+    {
+      "id": "editing/wavy-line",
+      "area": "editing",
+      "name": "wavy-line",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/wavy-line.png",
+        "96": "/icons8-library/ios-filled/96/editing/wavy-line.png"
+      },
+      "source": "https://icons8.com/icons/set/wavy-line--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/wavy-line.svg"
+    },
+    {
+      "id": "editing/word-wrap",
+      "area": "editing",
+      "name": "word-wrap",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/word-wrap.png",
+        "96": "/icons8-library/ios-filled/96/editing/word-wrap.png"
+      },
+      "source": "https://icons8.com/icons/set/word-wrap--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/word-wrap.svg"
+    },
+    {
+      "id": "editing/xlarge-icons",
+      "area": "editing",
+      "name": "xlarge-icons",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/xlarge-icons.png",
+        "96": "/icons8-library/ios-filled/96/editing/xlarge-icons.png"
+      },
+      "source": "https://icons8.com/icons/set/xlarge-icons--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/xlarge-icons.svg"
+    },
+    {
+      "id": "editing/zoom-out",
+      "area": "editing",
+      "name": "zoom-out",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/editing/zoom-out.png",
+        "96": "/icons8-library/ios-filled/96/editing/zoom-out.png"
+      },
+      "source": "https://icons8.com/icons/set/zoom-out--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/editing/zoom-out.svg"
     }
   ]
 }

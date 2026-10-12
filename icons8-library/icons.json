@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 3157,
+  "count": 3251,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -37888,6 +37888,1134 @@
       },
       "source": "https://icons8.com/icons/set/zr-button--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/gaming/zr-button.svg"
+    },
+    {
+      "id": "hands/call-me",
+      "area": "hands",
+      "name": "call-me",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/call-me.png",
+        "96": "/icons8-library/ios-filled/96/hands/call-me.png"
+      },
+      "source": "https://icons8.com/icons/set/call-me--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/call-me.svg"
+    },
+    {
+      "id": "hands/clenched-fist",
+      "area": "hands",
+      "name": "clenched-fist",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/clenched-fist.png",
+        "96": "/icons8-library/ios-filled/96/hands/clenched-fist.png"
+      },
+      "source": "https://icons8.com/icons/set/clenched-fist--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/clenched-fist.svg"
+    },
+    {
+      "id": "hands/come",
+      "area": "hands",
+      "name": "come",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/come.png",
+        "96": "/icons8-library/ios-filled/96/hands/come.png"
+      },
+      "source": "https://icons8.com/icons/set/come--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/come.svg"
+    },
+    {
+      "id": "hands/connectivity-and-help",
+      "area": "hands",
+      "name": "connectivity-and-help",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/connectivity-and-help.png",
+        "96": "/icons8-library/ios-filled/96/hands/connectivity-and-help.png"
+      },
+      "source": "https://icons8.com/icons/set/connectivity-and-help--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/connectivity-and-help.svg"
+    },
+    {
+      "id": "hands/do-not-touch",
+      "area": "hands",
+      "name": "do-not-touch",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/do-not-touch.png",
+        "96": "/icons8-library/ios-filled/96/hands/do-not-touch.png"
+      },
+      "source": "https://icons8.com/icons/set/do-not-touch--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/do-not-touch.svg"
+    },
+    {
+      "id": "hands/easy",
+      "area": "hands",
+      "name": "easy",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/easy.png",
+        "96": "/icons8-library/ios-filled/96/hands/easy.png"
+      },
+      "source": "https://icons8.com/icons/set/easy--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/easy.svg"
+    },
+    {
+      "id": "hands/facebook-like",
+      "area": "hands",
+      "name": "facebook-like",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/facebook-like.png",
+        "96": "/icons8-library/ios-filled/96/hands/facebook-like.png"
+      },
+      "source": "https://icons8.com/icons/set/facebook-like--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/facebook-like.svg"
+    },
+    {
+      "id": "hands/finger-and-thumb",
+      "area": "hands",
+      "name": "finger-and-thumb",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/finger-and-thumb.png",
+        "96": "/icons8-library/ios-filled/96/hands/finger-and-thumb.png"
+      },
+      "source": "https://icons8.com/icons/set/finger-and-thumb--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/finger-and-thumb.svg"
+    },
+    {
+      "id": "hands/fingers-crossed",
+      "area": "hands",
+      "name": "fingers-crossed",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/fingers-crossed.png",
+        "96": "/icons8-library/ios-filled/96/hands/fingers-crossed.png"
+      },
+      "source": "https://icons8.com/icons/set/fingers-crossed--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/fingers-crossed.svg"
+    },
+    {
+      "id": "hands/foam-fingers",
+      "area": "hands",
+      "name": "foam-fingers",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/foam-fingers.png",
+        "96": "/icons8-library/ios-filled/96/hands/foam-fingers.png"
+      },
+      "source": "https://icons8.com/icons/set/foam-fingers--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/foam-fingers.svg"
+    },
+    {
+      "id": "hands/forward-punch",
+      "area": "hands",
+      "name": "forward-punch",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/forward-punch.png",
+        "96": "/icons8-library/ios-filled/96/hands/forward-punch.png"
+      },
+      "source": "https://icons8.com/icons/set/forward-punch--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/forward-punch.svg"
+    },
+    {
+      "id": "hands/four-fingers--v2",
+      "area": "hands",
+      "name": "four-fingers--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/four-fingers--v2.png",
+        "96": "/icons8-library/ios-filled/96/hands/four-fingers--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/four-fingers--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/four-fingers--v2.svg"
+    },
+    {
+      "id": "hands/four-fingers",
+      "area": "hands",
+      "name": "four-fingers",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/four-fingers.png",
+        "96": "/icons8-library/ios-filled/96/hands/four-fingers.png"
+      },
+      "source": "https://icons8.com/icons/set/four-fingers--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/four-fingers.svg"
+    },
+    {
+      "id": "hands/gaming",
+      "area": "hands",
+      "name": "gaming",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/gaming.png",
+        "96": "/icons8-library/ios-filled/96/hands/gaming.png"
+      },
+      "source": "https://icons8.com/icons/set/gaming--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/gaming.svg"
+    },
+    {
+      "id": "hands/grab",
+      "area": "hands",
+      "name": "grab",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/grab.png",
+        "96": "/icons8-library/ios-filled/96/hands/grab.png"
+      },
+      "source": "https://icons8.com/icons/set/grab--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/grab.svg"
+    },
+    {
+      "id": "hands/hand-down",
+      "area": "hands",
+      "name": "hand-down",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/hand-down.png",
+        "96": "/icons8-library/ios-filled/96/hands/hand-down.png"
+      },
+      "source": "https://icons8.com/icons/set/hand-down--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/hand-down.svg"
+    },
+    {
+      "id": "hands/hand-drag",
+      "area": "hands",
+      "name": "hand-drag",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/hand-drag.png",
+        "96": "/icons8-library/ios-filled/96/hands/hand-drag.png"
+      },
+      "source": "https://icons8.com/icons/set/hand-drag--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/hand-drag.svg"
+    },
+    {
+      "id": "hands/hand-holding-needle",
+      "area": "hands",
+      "name": "hand-holding-needle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/hand-holding-needle.png",
+        "96": "/icons8-library/ios-filled/96/hands/hand-holding-needle.png"
+      },
+      "source": "https://icons8.com/icons/set/hand-holding-needle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/hand-holding-needle.svg"
+    },
+    {
+      "id": "hands/hand-left",
+      "area": "hands",
+      "name": "hand-left",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/hand-left.png",
+        "96": "/icons8-library/ios-filled/96/hands/hand-left.png"
+      },
+      "source": "https://icons8.com/icons/set/hand-left--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/hand-left.svg"
+    },
+    {
+      "id": "hands/hand-lizard",
+      "area": "hands",
+      "name": "hand-lizard",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/hand-lizard.png",
+        "96": "/icons8-library/ios-filled/96/hands/hand-lizard.png"
+      },
+      "source": "https://icons8.com/icons/set/hand-lizard--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/hand-lizard.svg"
+    },
+    {
+      "id": "hands/hand-peace--v2",
+      "area": "hands",
+      "name": "hand-peace--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/hand-peace--v2.png",
+        "96": "/icons8-library/ios-filled/96/hands/hand-peace--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/hand-peace--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/hand-peace--v2.svg"
+    },
+    {
+      "id": "hands/hand-peace",
+      "area": "hands",
+      "name": "hand-peace",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/hand-peace.png",
+        "96": "/icons8-library/ios-filled/96/hands/hand-peace.png"
+      },
+      "source": "https://icons8.com/icons/set/hand-peace--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/hand-peace.svg"
+    },
+    {
+      "id": "hands/hand-right",
+      "area": "hands",
+      "name": "hand-right",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/hand-right.png",
+        "96": "/icons8-library/ios-filled/96/hands/hand-right.png"
+      },
+      "source": "https://icons8.com/icons/set/hand-right--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/hand-right.svg"
+    },
+    {
+      "id": "hands/hand-rock",
+      "area": "hands",
+      "name": "hand-rock",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/hand-rock.png",
+        "96": "/icons8-library/ios-filled/96/hands/hand-rock.png"
+      },
+      "source": "https://icons8.com/icons/set/hand-rock--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/hand-rock.svg"
+    },
+    {
+      "id": "hands/hand-scissors--v2",
+      "area": "hands",
+      "name": "hand-scissors--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/hand-scissors--v2.png",
+        "96": "/icons8-library/ios-filled/96/hands/hand-scissors--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/hand-scissors--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/hand-scissors--v2.svg"
+    },
+    {
+      "id": "hands/hand-scissors",
+      "area": "hands",
+      "name": "hand-scissors",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/hand-scissors.png",
+        "96": "/icons8-library/ios-filled/96/hands/hand-scissors.png"
+      },
+      "source": "https://icons8.com/icons/set/hand-scissors--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/hand-scissors.svg"
+    },
+    {
+      "id": "hands/hand-side-view",
+      "area": "hands",
+      "name": "hand-side-view",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/hand-side-view.png",
+        "96": "/icons8-library/ios-filled/96/hands/hand-side-view.png"
+      },
+      "source": "https://icons8.com/icons/set/hand-side-view--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/hand-side-view.svg"
+    },
+    {
+      "id": "hands/hand-up",
+      "area": "hands",
+      "name": "hand-up",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/hand-up.png",
+        "96": "/icons8-library/ios-filled/96/hands/hand-up.png"
+      },
+      "source": "https://icons8.com/icons/set/hand-up--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/hand-up.svg"
+    },
+    {
+      "id": "hands/hand-with-smartphone",
+      "area": "hands",
+      "name": "hand-with-smartphone",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/hand-with-smartphone.png",
+        "96": "/icons8-library/ios-filled/96/hands/hand-with-smartphone.png"
+      },
+      "source": "https://icons8.com/icons/set/hand-with-smartphone--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/hand-with-smartphone.svg"
+    },
+    {
+      "id": "hands/hand",
+      "area": "hands",
+      "name": "hand",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/hand.png",
+        "96": "/icons8-library/ios-filled/96/hands/hand.png"
+      },
+      "source": "https://icons8.com/icons/set/hand--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/hand.svg"
+    },
+    {
+      "id": "hands/handshake-heart",
+      "area": "hands",
+      "name": "handshake-heart",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/handshake-heart.png",
+        "96": "/icons8-library/ios-filled/96/hands/handshake-heart.png"
+      },
+      "source": "https://icons8.com/icons/set/handshake-heart--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/handshake-heart.svg"
+    },
+    {
+      "id": "hands/handshake",
+      "area": "hands",
+      "name": "handshake",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/handshake.png",
+        "96": "/icons8-library/ios-filled/96/hands/handshake.png"
+      },
+      "source": "https://icons8.com/icons/set/handshake--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/handshake.svg"
+    },
+    {
+      "id": "hands/hang-10",
+      "area": "hands",
+      "name": "hang-10",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/hang-10.png",
+        "96": "/icons8-library/ios-filled/96/hands/hang-10.png"
+      },
+      "source": "https://icons8.com/icons/set/hang-10--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/hang-10.svg"
+    },
+    {
+      "id": "hands/hang-ten",
+      "area": "hands",
+      "name": "hang-ten",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/hang-ten.png",
+        "96": "/icons8-library/ios-filled/96/hands/hang-ten.png"
+      },
+      "source": "https://icons8.com/icons/set/hang-ten--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/hang-ten.svg"
+    },
+    {
+      "id": "hands/helping-hand",
+      "area": "hands",
+      "name": "helping-hand",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/helping-hand.png",
+        "96": "/icons8-library/ios-filled/96/hands/helping-hand.png"
+      },
+      "source": "https://icons8.com/icons/set/helping-hand--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/helping-hand.svg"
+    },
+    {
+      "id": "hands/high-five",
+      "area": "hands",
+      "name": "high-five",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/high-five.png",
+        "96": "/icons8-library/ios-filled/96/hands/high-five.png"
+      },
+      "source": "https://icons8.com/icons/set/high-five--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/high-five.svg"
+    },
+    {
+      "id": "hands/mayura-gesture",
+      "area": "hands",
+      "name": "mayura-gesture",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/mayura-gesture.png",
+        "96": "/icons8-library/ios-filled/96/hands/mayura-gesture.png"
+      },
+      "source": "https://icons8.com/icons/set/mayura-gesture--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/mayura-gesture.svg"
+    },
+    {
+      "id": "hands/middle-finger--v2",
+      "area": "hands",
+      "name": "middle-finger--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/middle-finger--v2.png",
+        "96": "/icons8-library/ios-filled/96/hands/middle-finger--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/middle-finger--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/middle-finger--v2.svg"
+    },
+    {
+      "id": "hands/middle-finger",
+      "area": "hands",
+      "name": "middle-finger",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/middle-finger.png",
+        "96": "/icons8-library/ios-filled/96/hands/middle-finger.png"
+      },
+      "source": "https://icons8.com/icons/set/middle-finger--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/middle-finger.svg"
+    },
+    {
+      "id": "hands/ok-hand--v2",
+      "area": "hands",
+      "name": "ok-hand--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/ok-hand--v2.png",
+        "96": "/icons8-library/ios-filled/96/hands/ok-hand--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/ok-hand--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/ok-hand--v2.svg"
+    },
+    {
+      "id": "hands/ok-hand-2",
+      "area": "hands",
+      "name": "ok-hand-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/ok-hand-2.png",
+        "96": "/icons8-library/ios-filled/96/hands/ok-hand-2.png"
+      },
+      "source": "https://icons8.com/icons/set/ok-hand-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/ok-hand-2.svg"
+    },
+    {
+      "id": "hands/ok-hand",
+      "area": "hands",
+      "name": "ok-hand",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/ok-hand.png",
+        "96": "/icons8-library/ios-filled/96/hands/ok-hand.png"
+      },
+      "source": "https://icons8.com/icons/set/ok-hand--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/ok-hand.svg"
+    },
+    {
+      "id": "hands/one-finger--v2",
+      "area": "hands",
+      "name": "one-finger--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/one-finger--v2.png",
+        "96": "/icons8-library/ios-filled/96/hands/one-finger--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/one-finger--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/one-finger--v2.svg"
+    },
+    {
+      "id": "hands/one-finger",
+      "area": "hands",
+      "name": "one-finger",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/one-finger.png",
+        "96": "/icons8-library/ios-filled/96/hands/one-finger.png"
+      },
+      "source": "https://icons8.com/icons/set/one-finger--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/one-finger.svg"
+    },
+    {
+      "id": "hands/pray",
+      "area": "hands",
+      "name": "pray",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/pray.png",
+        "96": "/icons8-library/ios-filled/96/hands/pray.png"
+      },
+      "source": "https://icons8.com/icons/set/pray--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/pray.svg"
+    },
+    {
+      "id": "hands/promise",
+      "area": "hands",
+      "name": "promise",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/promise.png",
+        "96": "/icons8-library/ios-filled/96/hands/promise.png"
+      },
+      "source": "https://icons8.com/icons/set/promise--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/promise.svg"
+    },
+    {
+      "id": "hands/reminder",
+      "area": "hands",
+      "name": "reminder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/reminder.png",
+        "96": "/icons8-library/ios-filled/96/hands/reminder.png"
+      },
+      "source": "https://icons8.com/icons/set/reminder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/reminder.svg"
+    },
+    {
+      "id": "hands/scout-sign",
+      "area": "hands",
+      "name": "scout-sign",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/scout-sign.png",
+        "96": "/icons8-library/ios-filled/96/hands/scout-sign.png"
+      },
+      "source": "https://icons8.com/icons/set/scout-sign--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/scout-sign.svg"
+    },
+    {
+      "id": "hands/sign-language-a",
+      "area": "hands",
+      "name": "sign-language-a",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/sign-language-a.png",
+        "96": "/icons8-library/ios-filled/96/hands/sign-language-a.png"
+      },
+      "source": "https://icons8.com/icons/set/sign-language-a--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/sign-language-a.svg"
+    },
+    {
+      "id": "hands/sign-language-b",
+      "area": "hands",
+      "name": "sign-language-b",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/sign-language-b.png",
+        "96": "/icons8-library/ios-filled/96/hands/sign-language-b.png"
+      },
+      "source": "https://icons8.com/icons/set/sign-language-b--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/sign-language-b.svg"
+    },
+    {
+      "id": "hands/sign-language-c",
+      "area": "hands",
+      "name": "sign-language-c",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/sign-language-c.png",
+        "96": "/icons8-library/ios-filled/96/hands/sign-language-c.png"
+      },
+      "source": "https://icons8.com/icons/set/sign-language-c--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/sign-language-c.svg"
+    },
+    {
+      "id": "hands/sign-language-d",
+      "area": "hands",
+      "name": "sign-language-d",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/sign-language-d.png",
+        "96": "/icons8-library/ios-filled/96/hands/sign-language-d.png"
+      },
+      "source": "https://icons8.com/icons/set/sign-language-d--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/sign-language-d.svg"
+    },
+    {
+      "id": "hands/sign-language-e",
+      "area": "hands",
+      "name": "sign-language-e",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/sign-language-e.png",
+        "96": "/icons8-library/ios-filled/96/hands/sign-language-e.png"
+      },
+      "source": "https://icons8.com/icons/set/sign-language-e--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/sign-language-e.svg"
+    },
+    {
+      "id": "hands/sign-language-f",
+      "area": "hands",
+      "name": "sign-language-f",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/sign-language-f.png",
+        "96": "/icons8-library/ios-filled/96/hands/sign-language-f.png"
+      },
+      "source": "https://icons8.com/icons/set/sign-language-f--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/sign-language-f.svg"
+    },
+    {
+      "id": "hands/sign-language-g",
+      "area": "hands",
+      "name": "sign-language-g",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/sign-language-g.png",
+        "96": "/icons8-library/ios-filled/96/hands/sign-language-g.png"
+      },
+      "source": "https://icons8.com/icons/set/sign-language-g--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/sign-language-g.svg"
+    },
+    {
+      "id": "hands/sign-language-h",
+      "area": "hands",
+      "name": "sign-language-h",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/sign-language-h.png",
+        "96": "/icons8-library/ios-filled/96/hands/sign-language-h.png"
+      },
+      "source": "https://icons8.com/icons/set/sign-language-h--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/sign-language-h.svg"
+    },
+    {
+      "id": "hands/sign-language-i",
+      "area": "hands",
+      "name": "sign-language-i",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/sign-language-i.png",
+        "96": "/icons8-library/ios-filled/96/hands/sign-language-i.png"
+      },
+      "source": "https://icons8.com/icons/set/sign-language-i--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/sign-language-i.svg"
+    },
+    {
+      "id": "hands/sign-language-interpretation",
+      "area": "hands",
+      "name": "sign-language-interpretation",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/sign-language-interpretation.png",
+        "96": "/icons8-library/ios-filled/96/hands/sign-language-interpretation.png"
+      },
+      "source": "https://icons8.com/icons/set/sign-language-interpretation--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/sign-language-interpretation.svg"
+    },
+    {
+      "id": "hands/sign-language-j",
+      "area": "hands",
+      "name": "sign-language-j",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/sign-language-j.png",
+        "96": "/icons8-library/ios-filled/96/hands/sign-language-j.png"
+      },
+      "source": "https://icons8.com/icons/set/sign-language-j--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/sign-language-j.svg"
+    },
+    {
+      "id": "hands/sign-language-k",
+      "area": "hands",
+      "name": "sign-language-k",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/sign-language-k.png",
+        "96": "/icons8-library/ios-filled/96/hands/sign-language-k.png"
+      },
+      "source": "https://icons8.com/icons/set/sign-language-k--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/sign-language-k.svg"
+    },
+    {
+      "id": "hands/sign-language-l",
+      "area": "hands",
+      "name": "sign-language-l",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/sign-language-l.png",
+        "96": "/icons8-library/ios-filled/96/hands/sign-language-l.png"
+      },
+      "source": "https://icons8.com/icons/set/sign-language-l--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/sign-language-l.svg"
+    },
+    {
+      "id": "hands/sign-language-m",
+      "area": "hands",
+      "name": "sign-language-m",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/sign-language-m.png",
+        "96": "/icons8-library/ios-filled/96/hands/sign-language-m.png"
+      },
+      "source": "https://icons8.com/icons/set/sign-language-m--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/sign-language-m.svg"
+    },
+    {
+      "id": "hands/sign-language-n",
+      "area": "hands",
+      "name": "sign-language-n",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/sign-language-n.png",
+        "96": "/icons8-library/ios-filled/96/hands/sign-language-n.png"
+      },
+      "source": "https://icons8.com/icons/set/sign-language-n--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/sign-language-n.svg"
+    },
+    {
+      "id": "hands/sign-language-o",
+      "area": "hands",
+      "name": "sign-language-o",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/sign-language-o.png",
+        "96": "/icons8-library/ios-filled/96/hands/sign-language-o.png"
+      },
+      "source": "https://icons8.com/icons/set/sign-language-o--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/sign-language-o.svg"
+    },
+    {
+      "id": "hands/sign-language-p",
+      "area": "hands",
+      "name": "sign-language-p",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/sign-language-p.png",
+        "96": "/icons8-library/ios-filled/96/hands/sign-language-p.png"
+      },
+      "source": "https://icons8.com/icons/set/sign-language-p--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/sign-language-p.svg"
+    },
+    {
+      "id": "hands/sign-language-q",
+      "area": "hands",
+      "name": "sign-language-q",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/sign-language-q.png",
+        "96": "/icons8-library/ios-filled/96/hands/sign-language-q.png"
+      },
+      "source": "https://icons8.com/icons/set/sign-language-q--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/sign-language-q.svg"
+    },
+    {
+      "id": "hands/sign-language-r",
+      "area": "hands",
+      "name": "sign-language-r",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/sign-language-r.png",
+        "96": "/icons8-library/ios-filled/96/hands/sign-language-r.png"
+      },
+      "source": "https://icons8.com/icons/set/sign-language-r--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/sign-language-r.svg"
+    },
+    {
+      "id": "hands/sign-language-s",
+      "area": "hands",
+      "name": "sign-language-s",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/sign-language-s.png",
+        "96": "/icons8-library/ios-filled/96/hands/sign-language-s.png"
+      },
+      "source": "https://icons8.com/icons/set/sign-language-s--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/sign-language-s.svg"
+    },
+    {
+      "id": "hands/sign-language-t",
+      "area": "hands",
+      "name": "sign-language-t",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/sign-language-t.png",
+        "96": "/icons8-library/ios-filled/96/hands/sign-language-t.png"
+      },
+      "source": "https://icons8.com/icons/set/sign-language-t--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/sign-language-t.svg"
+    },
+    {
+      "id": "hands/sign-language-u",
+      "area": "hands",
+      "name": "sign-language-u",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/sign-language-u.png",
+        "96": "/icons8-library/ios-filled/96/hands/sign-language-u.png"
+      },
+      "source": "https://icons8.com/icons/set/sign-language-u--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/sign-language-u.svg"
+    },
+    {
+      "id": "hands/sign-language-v",
+      "area": "hands",
+      "name": "sign-language-v",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/sign-language-v.png",
+        "96": "/icons8-library/ios-filled/96/hands/sign-language-v.png"
+      },
+      "source": "https://icons8.com/icons/set/sign-language-v--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/sign-language-v.svg"
+    },
+    {
+      "id": "hands/sign-language-w",
+      "area": "hands",
+      "name": "sign-language-w",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/sign-language-w.png",
+        "96": "/icons8-library/ios-filled/96/hands/sign-language-w.png"
+      },
+      "source": "https://icons8.com/icons/set/sign-language-w--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/sign-language-w.svg"
+    },
+    {
+      "id": "hands/sign-language-x",
+      "area": "hands",
+      "name": "sign-language-x",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/sign-language-x.png",
+        "96": "/icons8-library/ios-filled/96/hands/sign-language-x.png"
+      },
+      "source": "https://icons8.com/icons/set/sign-language-x--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/sign-language-x.svg"
+    },
+    {
+      "id": "hands/sign-language-y",
+      "area": "hands",
+      "name": "sign-language-y",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/sign-language-y.png",
+        "96": "/icons8-library/ios-filled/96/hands/sign-language-y.png"
+      },
+      "source": "https://icons8.com/icons/set/sign-language-y--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/sign-language-y.svg"
+    },
+    {
+      "id": "hands/sign-language-z",
+      "area": "hands",
+      "name": "sign-language-z",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/sign-language-z.png",
+        "96": "/icons8-library/ios-filled/96/hands/sign-language-z.png"
+      },
+      "source": "https://icons8.com/icons/set/sign-language-z--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/sign-language-z.svg"
+    },
+    {
+      "id": "hands/so-so",
+      "area": "hands",
+      "name": "so-so",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/so-so.png",
+        "96": "/icons8-library/ios-filled/96/hands/so-so.png"
+      },
+      "source": "https://icons8.com/icons/set/so-so--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/so-so.svg"
+    },
+    {
+      "id": "hands/squeeze",
+      "area": "hands",
+      "name": "squeeze",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/squeeze.png",
+        "96": "/icons8-library/ios-filled/96/hands/squeeze.png"
+      },
+      "source": "https://icons8.com/icons/set/squeeze--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/squeeze.svg"
+    },
+    {
+      "id": "hands/star-trek-gesture",
+      "area": "hands",
+      "name": "star-trek-gesture",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/star-trek-gesture.png",
+        "96": "/icons8-library/ios-filled/96/hands/star-trek-gesture.png"
+      },
+      "source": "https://icons8.com/icons/set/star-trek-gesture--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/star-trek-gesture.svg"
+    },
+    {
+      "id": "hands/stop-gesture",
+      "area": "hands",
+      "name": "stop-gesture",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/stop-gesture.png",
+        "96": "/icons8-library/ios-filled/96/hands/stop-gesture.png"
+      },
+      "source": "https://icons8.com/icons/set/stop-gesture--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/stop-gesture.svg"
+    },
+    {
+      "id": "hands/take-it-easy",
+      "area": "hands",
+      "name": "take-it-easy",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/take-it-easy.png",
+        "96": "/icons8-library/ios-filled/96/hands/take-it-easy.png"
+      },
+      "source": "https://icons8.com/icons/set/take-it-easy--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/take-it-easy.svg"
+    },
+    {
+      "id": "hands/tearing",
+      "area": "hands",
+      "name": "tearing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/tearing.png",
+        "96": "/icons8-library/ios-filled/96/hands/tearing.png"
+      },
+      "source": "https://icons8.com/icons/set/tearing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/tearing.svg"
+    },
+    {
+      "id": "hands/three-fingers--v2",
+      "area": "hands",
+      "name": "three-fingers--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/three-fingers--v2.png",
+        "96": "/icons8-library/ios-filled/96/hands/three-fingers--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/three-fingers--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/three-fingers--v2.svg"
+    },
+    {
+      "id": "hands/three-fingers",
+      "area": "hands",
+      "name": "three-fingers",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/three-fingers.png",
+        "96": "/icons8-library/ios-filled/96/hands/three-fingers.png"
+      },
+      "source": "https://icons8.com/icons/set/three-fingers--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/three-fingers.svg"
+    },
+    {
+      "id": "hands/thumb-up--v2",
+      "area": "hands",
+      "name": "thumb-up--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/thumb-up--v2.png",
+        "96": "/icons8-library/ios-filled/96/hands/thumb-up--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/thumb-up--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/thumb-up--v2.svg"
+    },
+    {
+      "id": "hands/thumb-up--v3",
+      "area": "hands",
+      "name": "thumb-up--v3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/thumb-up--v3.png",
+        "96": "/icons8-library/ios-filled/96/hands/thumb-up--v3.png"
+      },
+      "source": "https://icons8.com/icons/set/thumb-up--v3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/thumb-up--v3.svg"
+    },
+    {
+      "id": "hands/thumb-up",
+      "area": "hands",
+      "name": "thumb-up",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/thumb-up.png",
+        "96": "/icons8-library/ios-filled/96/hands/thumb-up.png"
+      },
+      "source": "https://icons8.com/icons/set/thumb-up--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/thumb-up.svg"
+    },
+    {
+      "id": "hands/thumbs-down",
+      "area": "hands",
+      "name": "thumbs-down",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/thumbs-down.png",
+        "96": "/icons8-library/ios-filled/96/hands/thumbs-down.png"
+      },
+      "source": "https://icons8.com/icons/set/thumbs-down--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/thumbs-down.svg"
+    },
+    {
+      "id": "hands/thumbs-up-down",
+      "area": "hands",
+      "name": "thumbs-up-down",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/thumbs-up-down.png",
+        "96": "/icons8-library/ios-filled/96/hands/thumbs-up-down.png"
+      },
+      "source": "https://icons8.com/icons/set/thumbs-up-down--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/thumbs-up-down.svg"
+    },
+    {
+      "id": "hands/tiny",
+      "area": "hands",
+      "name": "tiny",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/tiny.png",
+        "96": "/icons8-library/ios-filled/96/hands/tiny.png"
+      },
+      "source": "https://icons8.com/icons/set/tiny--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/tiny.svg"
+    },
+    {
+      "id": "hands/two-fingers",
+      "area": "hands",
+      "name": "two-fingers",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/two-fingers.png",
+        "96": "/icons8-library/ios-filled/96/hands/two-fingers.png"
+      },
+      "source": "https://icons8.com/icons/set/two-fingers--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/two-fingers.svg"
+    },
+    {
+      "id": "hands/two-hands-1",
+      "area": "hands",
+      "name": "two-hands-1",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/two-hands-1.png",
+        "96": "/icons8-library/ios-filled/96/hands/two-hands-1.png"
+      },
+      "source": "https://icons8.com/icons/set/two-hands-1--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/two-hands-1.svg"
+    },
+    {
+      "id": "hands/two-hands",
+      "area": "hands",
+      "name": "two-hands",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/two-hands.png",
+        "96": "/icons8-library/ios-filled/96/hands/two-hands.png"
+      },
+      "source": "https://icons8.com/icons/set/two-hands--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/two-hands.svg"
+    },
+    {
+      "id": "hands/volunteering",
+      "area": "hands",
+      "name": "volunteering",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/volunteering.png",
+        "96": "/icons8-library/ios-filled/96/hands/volunteering.png"
+      },
+      "source": "https://icons8.com/icons/set/volunteering--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/volunteering.svg"
+    },
+    {
+      "id": "hands/welfare",
+      "area": "hands",
+      "name": "welfare",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/hands/welfare.png",
+        "96": "/icons8-library/ios-filled/96/hands/welfare.png"
+      },
+      "source": "https://icons8.com/icons/set/welfare--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/hands/welfare.svg"
     }
   ]
 }

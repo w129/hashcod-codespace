@@ -177,3 +177,7 @@ Hashcod Codespace includes PNG icons from Icons8 (iOS Filled style) for interfac
 - Location: `assets/icons/icons8/` (icons) and `assets/illustrations/icons8/` (illustrations)
 - Attribution: Icons by Icons8 (https://icons8.com)
 - Terms: used under the Icons8 license as interface elements of this platform; not owned by DIKTATCART; no rights granted; third-party use is at the user's own risk. See `assets/icons/icons8/LICENSE-ICONS8.md`.
+
+## Constructor visual (builder-build/)
+- Original code. Its page-builder concept is inspired by **Kaleta CMS** (GPL-2.0, https://github.com/phprs-cms/kaletacms); no Kaleta source, template or asset is included or copied. Corresponding source of the served build: `/apps/builder/source.tar.gz`; notice in `builder-build/NOTICES.txt`.
+- Bundles **React** and **React DOM** 19.1.0 (MIT), built with **esbuild** (MIT).

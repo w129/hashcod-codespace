@@ -23,6 +23,7 @@ import DrawdbTool from './DrawdbTool';
 import PackTool from './PackTool';
 import PiTool from './PiTool';
 import BashTool from './BashTool';
+import BuilderTool from './BuilderTool';
 import StorageQuota from './StorageQuota';
 import TortoiseButton from './TortoiseButton';
 import SealIcon from './SealIcon';
@@ -1510,6 +1511,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
   const [packOpen, setPackOpen] = useState(false);
   const [piOpen, setPiOpen] = useState(false);
   const [bashOpen, setBashOpen] = useState(false);
+  const [builderOpen, setBuilderOpen] = useState(false);
   const inputRef = useRef(null);
   const reduce = useReducedMotion() ?? false;
 
@@ -1522,6 +1524,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
     const openPack = () => setPackOpen(true);
     const openPi = () => setPiOpen(true);
     const openBash = () => setBashOpen(true);
+    const openBuilder = () => setBuilderOpen(true);
     window.addEventListener("hashcod:notebook-open", openNotebook);
     window.addEventListener("hashcod:diagrams-open", openDiagrams);
     window.addEventListener("hashcod:backend-open", openBackend);
@@ -1529,7 +1532,8 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
     window.addEventListener("hashcod:pack-open", openPack);
     window.addEventListener("hashcod:pi-open", openPi);
     window.addEventListener("hashcod:bash-open", openBash);
-    return () => { window.removeEventListener("hashcod:bash-open", openBash); window.removeEventListener("hashcod:pi-open", openPi); window.removeEventListener("hashcod:pack-open", openPack); window.removeEventListener("hashcod:drawdb-open", openDrawdb); window.removeEventListener("hashcod:notebook-open", openNotebook); window.removeEventListener("hashcod:diagrams-open", openDiagrams); window.removeEventListener("hashcod:backend-open", openBackend); };
+    window.addEventListener("hashcod:builder-open", openBuilder);
+    return () => { window.removeEventListener("hashcod:builder-open", openBuilder); window.removeEventListener("hashcod:bash-open", openBash); window.removeEventListener("hashcod:pi-open", openPi); window.removeEventListener("hashcod:pack-open", openPack); window.removeEventListener("hashcod:drawdb-open", openDrawdb); window.removeEventListener("hashcod:notebook-open", openNotebook); window.removeEventListener("hashcod:diagrams-open", openDiagrams); window.removeEventListener("hashcod:backend-open", openBackend); };
   }, []);
 
   const refresh = async () => {
@@ -1936,6 +1940,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       {diagramsOpen && <DiagramTool onPublish={file => saveFiles([file])} onClose={() => setDiagramsOpen(false)} />}
       {piOpen && <PiTool onClose={() => setPiOpen(false)} />}
       {bashOpen && <BashTool onClose={() => setBashOpen(false)} />}
+      {builderOpen && <BuilderTool onClose={() => setBuilderOpen(false)} />}
       {packOpen && <PackTool files={files} loading={loadingFiles} onRefresh={refresh} onPublish={file => saveFiles([file])} onClose={() => setPackOpen(false)} />}
       {drawdbOpen && <DrawdbTool onPublish={file => saveFiles([file])} onClose={() => setDrawdbOpen(false)} />}
       {backendOpen && <BackendTool onClose={() => setBackendOpen(false)} />}
@@ -1963,15 +1968,18 @@ function CenterWorkspaceEmptyState() {
   const [freeDrawdbOpen, setFreeDrawdbOpen] = useState(false);
   const [freePiOpen, setFreePiOpen] = useState(false);
   const [freeBashOpen, setFreeBashOpen] = useState(false);
+  const [freeBuilderOpen, setFreeBuilderOpen] = useState(false);
   useEffect(() => {
     if (pro) return undefined;
     const open = () => setFreeDrawdbOpen(true);
     const openPi = () => setFreePiOpen(true);
     const openBash = () => setFreeBashOpen(true);
+    const openBuilder = () => setFreeBuilderOpen(true);
     window.addEventListener("hashcod:drawdb-open", open);
     window.addEventListener("hashcod:pi-open", openPi);
     window.addEventListener("hashcod:bash-open", openBash);
-    return () => { window.removeEventListener("hashcod:drawdb-open", open); window.removeEventListener("hashcod:pi-open", openPi); window.removeEventListener("hashcod:bash-open", openBash); };
+    window.addEventListener("hashcod:builder-open", openBuilder);
+    return () => { window.removeEventListener("hashcod:builder-open", openBuilder); window.removeEventListener("hashcod:drawdb-open", open); window.removeEventListener("hashcod:pi-open", openPi); window.removeEventListener("hashcod:bash-open", openBash); };
   }, [pro]);
   useEffect(() => {
     if (pro) return undefined;
@@ -1988,6 +1996,7 @@ function CenterWorkspaceEmptyState() {
       {!pro && freeDrawdbOpen && <DrawdbTool onClose={() => setFreeDrawdbOpen(false)} />}
       {!pro && freePiOpen && <PiTool onClose={() => setFreePiOpen(false)} />}
       {!pro && freeBashOpen && <BashTool onClose={() => setFreeBashOpen(false)} />}
+      {!pro && freeBuilderOpen && <BuilderTool onClose={() => setFreeBuilderOpen(false)} />}
       <EmptyState
         className="hashcod-files-empty-state"
         label="VC"

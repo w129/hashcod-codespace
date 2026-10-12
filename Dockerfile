@@ -178,6 +178,13 @@ RUN cd /var/www/html/pi-workspace-build \
     && test -s /var/www/html/apps/pi/index.html \
     && rm -rf /var/www/html/pi-workspace-build/node_modules /root/.npm
 
+# Build the visual site builder (original editor, Kaleta-inspired; no third-party code) to /apps/builder; source offer at /apps/builder/source.tar.gz.
+RUN cd /var/www/html/builder-build \
+    && npm ci --no-fund --no-audit --ignore-scripts \
+    && BUILDER_BASE=/apps/builder/ node build.mjs /var/www/html/apps/builder \
+    && test -s /var/www/html/apps/builder/index.html \
+    && rm -rf /var/www/html/builder-build/node_modules /root/.npm
+
 # Build the Animate UI / Motion TOTP dialog that protects File Vault objects.
 RUN cd /var/www/html/file-vault-totp-build \
     && npm install --no-fund --no-audit \

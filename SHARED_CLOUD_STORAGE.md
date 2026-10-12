@@ -48,3 +48,14 @@ quota is used up, and offers to pay for more.
   as for Pro codes, a human decision: no gateway is connected.
 
 Verification: `HASHCOD_TEST_POSTGRES_URL=… node tests/e2e/test_storage_quota_postgres.cjs` (real PostgreSQL), `BISCUIT_ORACLE_PYTHON=python node tests/e2e/test_biscuit_storage.cjs`, `node tests/e2e/test_storage_unlock_ui.js`, `node tests/e2e/test_shared_cloud_proxy.js`.
+
+## Visual builder shares the same quota
+The Constructor visual (Toolbook slot 2-4, `builder-build/`, served at `/apps/builder/`) stores its sites in `hashcod_shared.builder_sites` (migration `supabase/migrations/20261012150000_builder_sites.sql`).
+
+- **Open to free periods.** `/api/hashcod-builder` (and `/api/hashcod-shared-storage`) only require an active period, free or Pro; Files and shared state stay Pro. The authoritative check is the owner of the period token inside the Edge Function (`builder.ts`).
+- **Same limit.** `used = files + sum(builder_sites.size)`. Every `save`, `publish`, `restore` and `create` that grows a site goes through `assertBuilderRoom` under the same per-owner advisory lock as file uploads, so both cannot overshoot together. When the allowance (10 MiB by default, `HASHCOD_STORAGE_INCLUDED_BYTES`) is spent the answer is HTTP 402 `code: storage_quota`; the editor keeps the work in the browser (`localStorage` backup), shows «Almacenamiento agotado» and the Biscuit dialog, and resumes saving once the user unlocks more space or frees some (shrinking and deleting are always allowed).
+- **Size accounting:** draft + published + up to 3 earlier versions. Hard caps (sanitiser in `builder-model.ts`): 20 sites per owner, 20 pages, 2500 nodes, depth 30, 1.5 MB per site; optimistic `revision` (409 on a second tab).
+- **Order of deployment matters:** apply the new migration **before** deploying the updated Edge Function (the quota now also reads `builder_sites`), then deploy `index.ts`, `storage-quota.ts`, `builder.ts` and `builder-model.ts`.
+- **What it does not do:** published sites are not hosted publicly (no public URLs, so no stored-XSS surface); the user exports HTML / ZIP. The preview runs in a script-less sandboxed frame.
+
+Verification: `node tests/test_builder_model.mjs`, `node tests/test_builder_library.mjs`, `HASHCOD_TEST_POSTGRES_URL=… node tests/e2e/test_builder_postgres.cjs` (real PostgreSQL, fresh database), `node tests/e2e/test_builder_ui.cjs` (Chromium + real PHP router).

@@ -48,7 +48,7 @@ $periodBootstrapRoute = in_array($bootstrapSyncPath, ['/api/code-access', '/api/
 if (!$periodBootstrapRoute && preg_match('~^/(?:api/|hashcod-(?:workspace|file-vault|sync\.php)|toolbox-secure\.php)~', $bootstrapSyncPath)) {
     require_once __DIR__ . '/platform-period-lib.php';
     // drawDB (AGPL-3.0), its share backend and the agent workspace (the user pays their own provider) are open to every active platform period, free or Pro.
-    platformPeriodGuard(!in_array($bootstrapSyncPath, ['/api/hashcod-tokenization', '/hashcod-tokenization.php', '/api/hashcod-review', '/api/hashcod-comments'], true) && strpos($bootstrapSyncPath, '/api/drawdb-share/') !== 0 && strpos($bootstrapSyncPath, '/api/pi-agent/') !== 0);
+    platformPeriodGuard(!in_array($bootstrapSyncPath, ['/api/hashcod-tokenization', '/hashcod-tokenization.php', '/api/hashcod-review', '/api/hashcod-comments'], true) && !in_array($bootstrapSyncPath, ['/api/hashcod-builder', '/api/hashcod-shared-storage'], true) && strpos($bootstrapSyncPath, '/api/drawdb-share/') !== 0 && strpos($bootstrapSyncPath, '/api/pi-agent/') !== 0);
 }
 // The policy is a public HTML page, including old .php bookmarks. Normalize
 // only these exact aliases before the generic PHP-file denial. The full web
@@ -91,11 +91,11 @@ if (str_starts_with($bootstrapSyncPath, '/api/skill-chat/')) {
     $bootstrapController = __DIR__ . '/hashcod-file-vault.php';
 } elseif (in_array($bootstrapSyncPath, ['/hashcod-file-vault-fast-upload.php', '/api/hashcod-file-vault-fast-upload'], true)) {
     $bootstrapController = __DIR__ . '/hashcod-file-vault-fast-upload.php';
-} elseif (in_array($bootstrapSyncPath, ['/api/hashcod-shared-files', '/api/hashcod-shared-upload', '/api/hashcod-shared-state', '/api/hashcod-shared-text-editor', '/api/hashcod-shared-storage'], true)) {
+} elseif (in_array($bootstrapSyncPath, ['/api/hashcod-shared-files', '/api/hashcod-shared-upload', '/api/hashcod-shared-state', '/api/hashcod-shared-text-editor', '/api/hashcod-shared-storage', '/api/hashcod-builder'], true)) {
     $bootstrapController = __DIR__ . '/hashcod-shared-cloud.php';
 }
 if ($bootstrapController !== null) {
-    if (is_string($bootstrapSyncPath) && str_starts_with($bootstrapSyncPath, '/api/hashcod-shared-')) {
+    if (is_string($bootstrapSyncPath) && (str_starts_with($bootstrapSyncPath, '/api/hashcod-shared-') || $bootstrapSyncPath === '/api/hashcod-builder')) {
         $_SERVER['HASHCOD_SHARED_ROUTE'] = $bootstrapSyncPath;
     }
     $bootstrapQuery = parse_url($bootstrapRequestUri, PHP_URL_QUERY);
@@ -194,6 +194,12 @@ if (strpos($uri, '/health/') === 0 || strpos($uri, '/_cron/') === 0) {
 if ($uri === '/apps/bash' || strpos($uri, '/apps/bash/') === 0) {
     require_once __DIR__ . '/bash-app.php';
     if (bashAppServe($uri)) exit;
+}
+
+// Visual site builder app files, behind any active platform period (see builder-app.php).
+if ($uri === '/apps/builder' || strpos($uri, '/apps/builder/') === 0) {
+    require_once __DIR__ . '/builder-app.php';
+    if (builderAppServe($uri)) exit;
 }
 
 // Espacio de agentes (PI-Desktop look) app files, behind any active platform period (see pi-app.php).
@@ -303,7 +309,7 @@ if ($uri === '/hashcod-file-vault.php' || $uri === '/api/hashcod-file-vault') {
     require __DIR__ . '/hashcod-file-vault.php';
     exit;
 }
-if (in_array($uri, ['/api/hashcod-shared-files', '/api/hashcod-shared-upload', '/api/hashcod-shared-state', '/api/hashcod-shared-text-editor', '/api/hashcod-shared-storage'], true)) {
+if (in_array($uri, ['/api/hashcod-shared-files', '/api/hashcod-shared-upload', '/api/hashcod-shared-state', '/api/hashcod-shared-text-editor', '/api/hashcod-shared-storage', '/api/hashcod-builder'], true)) {
     $_SERVER['HASHCOD_SHARED_ROUTE'] = $uri;
     require __DIR__ . '/hashcod-shared-cloud.php';
     exit;

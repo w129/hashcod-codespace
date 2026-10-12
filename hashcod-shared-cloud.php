@@ -48,6 +48,21 @@ function hcsAction(string $route, string $method, array $body, array $query): ar
         $now = (int)round(microtime(true) * 1000);
         return ['state', ['entries' => [$key => ['value' => $content, 'updatedAt' => $now, 'deleted' => false]]], $key];
     }
+    if ($route === '/api/hashcod-builder') {
+        // Visual builder: sites stored in the platform database, open to free and Pro periods (the storage quota limits it). Only known fields are forwarded.
+        if ($method !== 'POST') hcsJson(['ok' => false, 'error' => 'Method not allowed.'], 405);
+        $builderAction = strtolower(trim((string)($body['action'] ?? '')));
+        if (!in_array($builderAction, ['list', 'create', 'get', 'save', 'publish', 'restore', 'version', 'delete'], true)) hcsJson(['ok' => false, 'error' => 'Unsupported builder action.'], 400);
+        $forward = [];
+        if (isset($body['id'])) {
+            if (!is_string($body['id']) || !preg_match('/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/', $body['id'])) hcsJson(['ok' => false, 'error' => 'Sitio no válido.'], 400);
+            $forward['id'] = $body['id'];
+        }
+        if (isset($body['revision'])) { if (!is_int($body['revision']) || $body['revision'] < 1) hcsJson(['ok' => false, 'error' => 'Revisión no válida.'], 400); $forward['revision'] = $body['revision']; }
+        if (isset($body['version'])) { if (!(is_int($body['version']) && $body['version'] >= 0 && $body['version'] < 10) && $body['version'] !== 'published') hcsJson(['ok' => false, 'error' => 'Versión no válida.'], 400); $forward['version'] = $body['version']; }
+        if (isset($body['data'])) { if (!is_array($body['data'])) hcsJson(['ok' => false, 'error' => 'El sitio no es válido.'], 400); $forward['data'] = $body['data']; }
+        return ['builder.' . $builderAction, $forward];
+    }
     if ($route === '/api/hashcod-shared-storage') {
         // Storage quota: current numbers (GET) or redeem a Biscuit unlock token (POST). The edge function enforces the quota itself.
         if ($method === 'GET') return ['storage.status', null];
@@ -134,9 +149,10 @@ function hcsTextResponse(array $response, string $key): void {
 
 function hashcodSharedCloudHandle(): void {
     require_once __DIR__ . '/platform-period-lib.php';
-    platformPeriodGuard(true);
-    securityBootstrap('api');
     $route = (string)($_SERVER['HASHCOD_SHARED_ROUTE'] ?? '/api/hashcod-shared-files');
+    // The builder and the storage quota are open to every active period (free or Pro); the cloud Files and shared state still need Pro.
+    platformPeriodGuard(!in_array($route, ['/api/hashcod-builder', '/api/hashcod-shared-storage'], true));
+    securityBootstrap('api');
     $method = strtoupper((string)($_SERVER['REQUEST_METHOD'] ?? 'GET'));
     if ($method === 'POST') {
         $site = strtolower(trim((string)($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '')));

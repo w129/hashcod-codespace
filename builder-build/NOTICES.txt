@@ -1,0 +1,8 @@
+Constructor visual de Hashcod (Toolbook, círculo 8).
+
+Es una implementación propia (React). Su planteamiento (lienzo = página real, elementos a la izquierda, propiedades a la derecha, estilos por
+escritorio/tablet/móvil/hover, borradores y publicación, sistema de diseño con tokens) se inspira en el constructor del CMS Kaleta
+(https://github.com/phprs-cms/kaletacms, GPL-2.0), pero NO incluye código, textos ni recursos de Kaleta.
+React y React DOM (MIT) van empaquetados en la aplicación.
+
+Código fuente de esta compilación: /apps/builder/source.tar.gz

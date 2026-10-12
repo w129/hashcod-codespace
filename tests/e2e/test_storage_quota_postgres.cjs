@@ -35,6 +35,7 @@ const rejects = (promise, status, code) => assert.rejects(promise, e => { const 
       create table hashcod_shared.tokenization_config(id integer primary key, revision text); insert into hashcod_shared.tokenization_config values(1,'fixture');
       create table hashcod_shared.files(id text primary key, name text, mime text, size bigint, object_path text, price_usd_cents integer, code_hash text, status text, created_at timestamptz default now());`);
     await sql.unsafe(fs.readFileSync(path.join(__dirname, '../../supabase/migrations/20261012120000_storage_quota_unlock.sql'), 'utf8'));
+    await sql.unsafe(fs.readFileSync(path.join(__dirname, '../../supabase/migrations/20261012150000_builder_sites.sql'), 'utf8'));   // the quota counts builder sites too
     const { files } = load('files.ts'), quota = load('storage-quota.ts'), { mint } = load('biscuit.ts');
     const req = new Request('https://fixture.invalid', { method: 'POST', headers: { 'x-forwarded-for': 'fixture-test' } });
     let n = 0; const fid = () => 'fv_fixture' + String(++n).padStart(6, '0');

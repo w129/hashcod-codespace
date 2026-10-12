@@ -9,6 +9,7 @@ import { activePeriod } from './tokenization.ts';
 import { subscription, requirePro } from './subscription.ts';
 import { policyConsent } from './consent.ts';
 import { storageAdmin, storageUser } from './storage-quota.ts';
+import { builder } from './builder.ts';
 
 // Shared file metadata is public; reads/deletions require the uploader code.
 // Tokenization contacts use a separate private ledger and signed admin sessions.
@@ -43,6 +44,7 @@ Deno.serve(async (request: Request) => {
       }
       return await storageUser(sub, await activePeriod((body as any).token), body, request);
     }
+    if (action.startsWith('builder.')) return await builder(action.slice(8), await activePeriod((body as any).token), body, request);      // open to free and Pro periods; the storage quota limits it
     let owner = '';
     if (action === 'state' || action === 'state.read' || (action.startsWith('files.') && action !== 'files.list')) { owner = await activePeriod((body as any).token); await requirePro(owner); }
     if (action === 'state' || action === 'state.read') return await sharedState(request, body, action === 'state.read');

@@ -65,4 +65,5 @@ third_party/drawdb/node_modules/
 third_party/drawdb/dist/
 !/pi-workspace-build/vendor/
 /apps/bash/
+/apps/builder/
 !/bash-vm-build/vendor/

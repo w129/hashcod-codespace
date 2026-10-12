@@ -277,6 +277,10 @@ jobs:
           python -m pip install biscuit-python==0.4.0
           BISCUIT_ORACLE_PYTHON=python node tests/e2e/test_biscuit_storage.cjs
           node tests/e2e/test_storage_unlock_ui.js
+          node tests/test_builder_model.mjs
+          node tests/test_builder_library.mjs
+          PGPASSWORD=subscription-ci-only psql -h 127.0.0.1 -U postgres -c 'create database builder_test'
+          HASHCOD_TEST_POSTGRES_URL=postgres://postgres:subscription-ci-only@127.0.0.1:5432/builder_test node tests/e2e/test_builder_postgres.cjs
           node tests/test_tortoise_machine.mjs
           node tests/e2e/test_tortoise_button_ui.js
           node tests/e2e/test_platform_period.js
@@ -291,6 +295,9 @@ jobs:
           node "$RUNNER_TEMP/hashcod-browser-tests/node_modules/playwright/cli.js" install --with-deps chromium
           export NODE_PATH="$RUNNER_TEMP/hashcod-browser-tests/node_modules"
           export HFV_SCREENSHOT_DIR="$RUNNER_TEMP/hashcod-files-evidence"
+          npm ci --prefix builder-build --no-fund --no-audit --ignore-scripts
+          (cd builder-build && BUILDER_BASE=/apps/builder/ node build.mjs)
+          node tests/e2e/test_builder_ui.cjs
           node tests/e2e/test_file_vault_explorer_browser.js
           export HASHCOD_CHECKOUT_SCREENSHOT_DIR="$RUNNER_TEMP/hashcod-files-evidence/checkout"
           node tests/e2e/test_platform_period_browser.js

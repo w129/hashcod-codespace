@@ -42,6 +42,11 @@ async function main() {
       }
       res.setHeader('Content-Type','application/json');res.end(JSON.stringify(period));return;
     }
+    if (action.startsWith('builder.')) {
+      assert.equal(body.token, period.token, 'the HttpOnly identity is added by PHP'); res.setHeader('Content-Type', 'application/json');
+      if (action === 'builder.save' && body.revision === 3) { res.statusCode = 402; res.end(JSON.stringify({ ok: false, error: 'Almacenamiento agotado.', code: 'storage_quota', storage: { allowed: 10, used: 10, requested: 1 } })); return; }
+      assert(Object.keys(body).every(k => ['token', 'id', 'revision', 'version', 'data'].includes(k)), 'only known builder fields are forwarded: ' + Object.keys(body)); res.end(JSON.stringify({ ok: true, sites: [], action })); return;
+    }
     if (action==='storage.status') { res.setHeader('Content-Type','application/json'); res.end(JSON.stringify({ok:true,included:10485760,extra:0,allowed:10485760,used:10485760,remaining:0,locked:true})); return; }
     if (action==='storage.unlock') {
       assert.deepEqual(Object.keys(body).sort(),['biscuit','token'],'only the Biscuit and the HttpOnly identity may reach the quota ledger'); assert.equal(body.token,period.token);
@@ -121,6 +126,10 @@ async function main() {
     assert.equal(accepted.status,200);assert.equal((await accepted.json()).days,20);
     cookie=accepted.headers.get('set-cookie').split(';')[0];
     const freeDenied=await post({id:'json',code:'chosen-code'}); assert.equal(freeDenied.status,403); assert.equal((await freeDenied.json()).code,'subscription_required');
+    // a FREE period (no Pro) can use the visual builder and see its storage numbers; the cloud Files above stay Pro-only
+    const freeBuilder = await fetch(base + '/api/hashcod-builder', { method: 'POST', headers: { ...headers, Cookie: cookie }, body: JSON.stringify({ action: 'list' }) }); assert.equal(freeBuilder.status, 200, 'free periods can build');
+    assert.equal((await fetch(base + '/api/hashcod-shared-storage', { headers: { Cookie: cookie } })).status, 200, 'free periods see their storage meter');
+    assert.equal((await fetch(base + '/api/hashcod-builder', { method: 'POST', headers })).status, 403, 'no session, no builder');
     assert.equal((await periodPost({entry:'pro',code:'123456',paid:true,token:'forged'})).status,403);
     const paid=await periodPost({entry:'pro',code:'654321',price:0,plan:'yearly',token:'forged'}); assert.equal(paid.status,200); cookie=paid.headers.get('set-cookie').split(';')[0];
     for (const [id, bytes] of [['json', jsonFile], ['text', textFile]]) {
@@ -143,6 +152,15 @@ async function main() {
     const unlocked = await storagePost({ action: 'unlock', biscuit: 'B'.repeat(60) }); assert.equal(unlocked.status, 200); assert.equal((await unlocked.json()).locked, false);
     const quotaRefusal = await fetch(base + '/api/hashcod-shared-upload?action=prepare', { method: 'POST', headers: { ...headers, Cookie: cookie }, body: JSON.stringify({ id: 'fv_quota12345', access_code: 'c', name: 'a.bin', size: 1 }) });
     assert.equal(quotaRefusal.status, 402); const refusal = await quotaRefusal.json(); assert.equal(refusal.code, 'storage_quota'); assert.equal(refusal.storage.allowed, 10485760);
+    // visual builder: validated before it leaves PHP, forwarded fields only, 402 passes through
+    const builderUrl = base + '/api/hashcod-builder', builderPost = (b, h = headers) => fetch(builderUrl, { method: 'POST', headers: { ...h, Cookie: cookie }, body: JSON.stringify(b) });
+    const UUID = '12345678-1234-1234-1234-123456789abc'; const beforeBuilder = upstreamCalls;
+    for (const bad of [{}, { action: 'drop' }, { action: 'get', id: 'x' }, { action: 'get', id: UUID + 'x' }, { action: 'save', id: UUID, revision: '2' }, { action: 'save', id: UUID, revision: 0 }, { action: 'version', id: UUID, version: 10 }, { action: 'version', id: UUID, version: 'other' }, { action: 'create', data: 'text' }]) assert.equal((await builderPost(bad)).status, 400, JSON.stringify(bad));
+    assert.equal(upstreamCalls, beforeBuilder, 'malformed builder requests never reach the edge function');
+    assert.equal((await builderPost({ action: 'list' }, { ...headers, Origin: 'https://other.example' })).status, 403); assert.equal((await fetch(builderUrl, { headers: { Cookie: cookie } })).status, 405);
+    const listed = await builderPost({ action: 'list', evil: 'x', token: 'forged' }); assert.equal(listed.status, 200); assert.equal((await listed.json()).action, 'builder.list');
+    assert.equal((await builderPost({ action: 'save', id: UUID, revision: 2, data: { v: 1 }, extra: 'dropped' })).status, 200);
+    const builderRefusal = await builderPost({ action: 'save', id: UUID, revision: 3, data: { v: 1 } }); assert.equal(builderRefusal.status, 402); assert.equal((await builderRefusal.json()).code, 'storage_quota');
     // administrator endpoints: the payment confirmation and the signed admin ticket are required before anything reaches the edge function
     const adminPost = b => fetch(base + '/api/platform-subscription', { method: 'POST', headers: { ...headers, Cookie: cookie }, body: JSON.stringify(b) });
     const beforeAdmin = upstreamCalls;

@@ -20,8 +20,11 @@ type Tx = typeof sql;
 export async function storageStatus(owner: string, tx: Tx = sql, excludeId: string | null = null) {
   const account = (await tx`select extra_bytes, unlock_serial from hashcod_shared.storage_accounts where period_id = ${owner}`)[0];
   // uploads that were prepared but never completed stop counting after an hour
-  const used = Number((await tx`select coalesce(sum(size), 0)::bigint as used from hashcod_shared.files
+  const files = Number((await tx`select coalesce(sum(size), 0)::bigint as used from hashcod_shared.files
     where owner_id = ${owner} and id is distinct from ${excludeId}::text and (status = 'ready' or (status = 'pending' and created_at > now() - interval '1 hour'))`)[0].used);
+  // sites of the visual builder share the same quota as Files
+  const sites = Number((await tx`select coalesce(sum(size), 0)::bigint as used from hashcod_shared.builder_sites where owner_id = ${owner}`)[0].used);
+  const used = files + sites;
   const included = includedBytes(), extra = Number(account?.extra_bytes ?? 0), allowed = included + extra;
   return { included, extra, allowed, used, remaining: Math.max(0, allowed - used), locked: used >= allowed, serial: Number(account?.unlock_serial ?? 1) };
 }
@@ -34,6 +37,15 @@ export async function assertStorageRoom(tx: Tx, owner: string, size: number, fil
   if (status.used + size > status.allowed) {
     throw Object.assign(new Error('Tu almacenamiento en la nube está agotado. Para seguir subiendo archivos debes pagar más almacenamiento: pide al administrador un token Biscuit de desbloqueo e introdúcelo aquí.'),
       { status: 402, code: 'storage_quota', storage: { ...publicStatus(status), requested: size } });
+  }
+}
+
+/** Builder writes that make a site bigger: called inside the builder transaction, which already holds the owner's lock. */
+export async function assertBuilderRoom(tx: Tx, owner: string, extraBytes: number) {
+  const status = await storageStatus(owner, tx);
+  if (status.used + extraBytes > status.allowed) {
+    throw Object.assign(new Error('Tu almacenamiento en la nube está agotado. Para seguir guardando sitios o archivos debes pagar más almacenamiento: pide al administrador un token Biscuit de desbloqueo e introdúcelo aquí.'),
+      { status: 402, code: 'storage_quota', storage: { ...publicStatus(status), requested: extraBytes } });
   }
 }
 

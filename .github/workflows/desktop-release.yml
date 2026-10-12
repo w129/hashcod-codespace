@@ -105,6 +105,14 @@ jobs:
           node build.mjs ../apps/pi
           if (-not (Test-Path ../apps/pi/index.html)) { throw 'apps/pi was not built.' }
 
+      - name: Build the visual site builder for the desktop package
+        working-directory: builder-build
+        run: |
+          npm ci --no-audit --no-fund --ignore-scripts
+          $env:BUILDER_BASE = '/apps/builder/'
+          node build.mjs ../apps/builder
+          if (-not (Test-Path ../apps/builder/index.html)) { throw 'apps/builder was not built.' }
+
       - name: Verify file previews and free checkout session
         run: |
           node tests/e2e/test_skill_chat_preview.cjs

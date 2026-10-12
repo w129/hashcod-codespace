@@ -7,6 +7,7 @@ import DrawdbIcon from './DrawdbIcon';
 import PackIcon from './PackIcon';
 import PiIcon from './PiIcon';
 import BashIcon from './BashIcon';
+import BuilderIcon from './BuilderIcon';
 import { warmBash } from './BashTool';
 import './toolbook-panel.css';
 
@@ -25,6 +26,7 @@ export const TOOLS = {
   '2-1': { label: 'Empaquetador', Icon: PackIcon, event: 'hashcod:pack-open' },
   '2-2': { label: 'Espacio de agentes', Icon: PiIcon, event: 'hashcod:pi-open' },
   '2-3': { label: 'Hashcod Bash', Icon: BashIcon, event: 'hashcod:bash-open', warm: warmBash },
+  '2-4': { label: 'Constructor visual', Icon: BuilderIcon, event: 'hashcod:builder-open' },
 };
 
 // Tools register the slots they occupy with `HashcodToolbook.setFilled(['1-1', ...])` (or by dispatching

@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 1795,
+  "count": 1874,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -21544,6 +21544,954 @@
       },
       "source": "https://icons8.com/icons/set/xls--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/data/xls.svg"
+    },
+    {
+      "id": "diy/angle-grinder",
+      "area": "diy",
+      "name": "angle-grinder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/angle-grinder.png",
+        "96": "/icons8-library/ios-filled/96/diy/angle-grinder.png"
+      },
+      "source": "https://icons8.com/icons/set/angle-grinder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/angle-grinder.svg"
+    },
+    {
+      "id": "diy/ball-winder",
+      "area": "diy",
+      "name": "ball-winder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/ball-winder.png",
+        "96": "/icons8-library/ios-filled/96/diy/ball-winder.png"
+      },
+      "source": "https://icons8.com/icons/set/ball-winder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/ball-winder.svg"
+    },
+    {
+      "id": "diy/bobbin",
+      "area": "diy",
+      "name": "bobbin",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/bobbin.png",
+        "96": "/icons8-library/ios-filled/96/diy/bobbin.png"
+      },
+      "source": "https://icons8.com/icons/set/bobbin--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/bobbin.svg"
+    },
+    {
+      "id": "diy/button",
+      "area": "diy",
+      "name": "button",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/button.png",
+        "96": "/icons8-library/ios-filled/96/diy/button.png"
+      },
+      "source": "https://icons8.com/icons/set/button--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/button.svg"
+    },
+    {
+      "id": "diy/chain-start",
+      "area": "diy",
+      "name": "chain-start",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/chain-start.png",
+        "96": "/icons8-library/ios-filled/96/diy/chain-start.png"
+      },
+      "source": "https://icons8.com/icons/set/chain-start--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/chain-start.svg"
+    },
+    {
+      "id": "diy/circular-saw",
+      "area": "diy",
+      "name": "circular-saw",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/circular-saw.png",
+        "96": "/icons8-library/ios-filled/96/diy/circular-saw.png"
+      },
+      "source": "https://icons8.com/icons/set/circular-saw--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/circular-saw.svg"
+    },
+    {
+      "id": "diy/clew",
+      "area": "diy",
+      "name": "clew",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/clew.png",
+        "96": "/icons8-library/ios-filled/96/diy/clew.png"
+      },
+      "source": "https://icons8.com/icons/set/clew--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/clew.svg"
+    },
+    {
+      "id": "diy/craft-work",
+      "area": "diy",
+      "name": "craft-work",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/craft-work.png",
+        "96": "/icons8-library/ios-filled/96/diy/craft-work.png"
+      },
+      "source": "https://icons8.com/icons/set/craft-work--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/craft-work.svg"
+    },
+    {
+      "id": "diy/crossed-axes",
+      "area": "diy",
+      "name": "crossed-axes",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/crossed-axes.png",
+        "96": "/icons8-library/ios-filled/96/diy/crossed-axes.png"
+      },
+      "source": "https://icons8.com/icons/set/crossed-axes--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/crossed-axes.svg"
+    },
+    {
+      "id": "diy/deadly-spray",
+      "area": "diy",
+      "name": "deadly-spray",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/deadly-spray.png",
+        "96": "/icons8-library/ios-filled/96/diy/deadly-spray.png"
+      },
+      "source": "https://icons8.com/icons/set/deadly-spray--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/deadly-spray.svg"
+    },
+    {
+      "id": "diy/dowel",
+      "area": "diy",
+      "name": "dowel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/dowel.png",
+        "96": "/icons8-library/ios-filled/96/diy/dowel.png"
+      },
+      "source": "https://icons8.com/icons/set/dowel--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/dowel.svg"
+    },
+    {
+      "id": "diy/drawing",
+      "area": "diy",
+      "name": "drawing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/drawing.png",
+        "96": "/icons8-library/ios-filled/96/diy/drawing.png"
+      },
+      "source": "https://icons8.com/icons/set/drawing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/drawing.svg"
+    },
+    {
+      "id": "diy/embroidery",
+      "area": "diy",
+      "name": "embroidery",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/embroidery.png",
+        "96": "/icons8-library/ios-filled/96/diy/embroidery.png"
+      },
+      "source": "https://icons8.com/icons/set/embroidery--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/embroidery.svg"
+    },
+    {
+      "id": "diy/full-tool-storage-box-",
+      "area": "diy",
+      "name": "full-tool-storage-box-",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/full-tool-storage-box-.png",
+        "96": "/icons8-library/ios-filled/96/diy/full-tool-storage-box-.png"
+      },
+      "source": "https://icons8.com/icons/set/full-tool-storage-box---style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/full-tool-storage-box-.svg"
+    },
+    {
+      "id": "diy/garden-gloves",
+      "area": "diy",
+      "name": "garden-gloves",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/garden-gloves.png",
+        "96": "/icons8-library/ios-filled/96/diy/garden-gloves.png"
+      },
+      "source": "https://icons8.com/icons/set/garden-gloves--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/garden-gloves.svg"
+    },
+    {
+      "id": "diy/garden-shears",
+      "area": "diy",
+      "name": "garden-shears",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/garden-shears.png",
+        "96": "/icons8-library/ios-filled/96/diy/garden-shears.png"
+      },
+      "source": "https://icons8.com/icons/set/garden-shears--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/garden-shears.svg"
+    },
+    {
+      "id": "diy/garden-sprinkler",
+      "area": "diy",
+      "name": "garden-sprinkler",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/garden-sprinkler.png",
+        "96": "/icons8-library/ios-filled/96/diy/garden-sprinkler.png"
+      },
+      "source": "https://icons8.com/icons/set/garden-sprinkler--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/garden-sprinkler.svg"
+    },
+    {
+      "id": "diy/garden",
+      "area": "diy",
+      "name": "garden",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/garden.png",
+        "96": "/icons8-library/ios-filled/96/diy/garden.png"
+      },
+      "source": "https://icons8.com/icons/set/garden--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/garden.svg"
+    },
+    {
+      "id": "diy/grinding-machine",
+      "area": "diy",
+      "name": "grinding-machine",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/grinding-machine.png",
+        "96": "/icons8-library/ios-filled/96/diy/grinding-machine.png"
+      },
+      "source": "https://icons8.com/icons/set/grinding-machine--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/grinding-machine.svg"
+    },
+    {
+      "id": "diy/hammer",
+      "area": "diy",
+      "name": "hammer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/hammer.png",
+        "96": "/icons8-library/ios-filled/96/diy/hammer.png"
+      },
+      "source": "https://icons8.com/icons/set/hammer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/hammer.svg"
+    },
+    {
+      "id": "diy/hand-plane",
+      "area": "diy",
+      "name": "hand-plane",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/hand-plane.png",
+        "96": "/icons8-library/ios-filled/96/diy/hand-plane.png"
+      },
+      "source": "https://icons8.com/icons/set/hand-plane--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/hand-plane.svg"
+    },
+    {
+      "id": "diy/hand-planting",
+      "area": "diy",
+      "name": "hand-planting",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/hand-planting.png",
+        "96": "/icons8-library/ios-filled/96/diy/hand-planting.png"
+      },
+      "source": "https://icons8.com/icons/set/hand-planting--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/hand-planting.svg"
+    },
+    {
+      "id": "diy/handmade",
+      "area": "diy",
+      "name": "handmade",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/handmade.png",
+        "96": "/icons8-library/ios-filled/96/diy/handmade.png"
+      },
+      "source": "https://icons8.com/icons/set/handmade--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/handmade.svg"
+    },
+    {
+      "id": "diy/hatchet",
+      "area": "diy",
+      "name": "hatchet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/hatchet.png",
+        "96": "/icons8-library/ios-filled/96/diy/hatchet.png"
+      },
+      "source": "https://icons8.com/icons/set/hatchet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/hatchet.svg"
+    },
+    {
+      "id": "diy/jig-saw",
+      "area": "diy",
+      "name": "jig-saw",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/jig-saw.png",
+        "96": "/icons8-library/ios-filled/96/diy/jig-saw.png"
+      },
+      "source": "https://icons8.com/icons/set/jig-saw--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/jig-saw.svg"
+    },
+    {
+      "id": "diy/jigsaw",
+      "area": "diy",
+      "name": "jigsaw",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/jigsaw.png",
+        "96": "/icons8-library/ios-filled/96/diy/jigsaw.png"
+      },
+      "source": "https://icons8.com/icons/set/jigsaw--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/jigsaw.svg"
+    },
+    {
+      "id": "diy/knitted-frog",
+      "area": "diy",
+      "name": "knitted-frog",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/knitted-frog.png",
+        "96": "/icons8-library/ios-filled/96/diy/knitted-frog.png"
+      },
+      "source": "https://icons8.com/icons/set/knitted-frog--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/knitted-frog.svg"
+    },
+    {
+      "id": "diy/knitting-ball",
+      "area": "diy",
+      "name": "knitting-ball",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/knitting-ball.png",
+        "96": "/icons8-library/ios-filled/96/diy/knitting-ball.png"
+      },
+      "source": "https://icons8.com/icons/set/knitting-ball--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/knitting-ball.svg"
+    },
+    {
+      "id": "diy/knitting",
+      "area": "diy",
+      "name": "knitting",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/knitting.png",
+        "96": "/icons8-library/ios-filled/96/diy/knitting.png"
+      },
+      "source": "https://icons8.com/icons/set/knitting--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/knitting.svg"
+    },
+    {
+      "id": "diy/lawn-care",
+      "area": "diy",
+      "name": "lawn-care",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/lawn-care.png",
+        "96": "/icons8-library/ios-filled/96/diy/lawn-care.png"
+      },
+      "source": "https://icons8.com/icons/set/lawn-care--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/lawn-care.svg"
+    },
+    {
+      "id": "diy/lawn-mower",
+      "area": "diy",
+      "name": "lawn-mower",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/lawn-mower.png",
+        "96": "/icons8-library/ios-filled/96/diy/lawn-mower.png"
+      },
+      "source": "https://icons8.com/icons/set/lawn-mower--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/lawn-mower.svg"
+    },
+    {
+      "id": "diy/level-tool",
+      "area": "diy",
+      "name": "level-tool",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/level-tool.png",
+        "96": "/icons8-library/ios-filled/96/diy/level-tool.png"
+      },
+      "source": "https://icons8.com/icons/set/level-tool--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/level-tool.svg"
+    },
+    {
+      "id": "diy/macrame",
+      "area": "diy",
+      "name": "macrame",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/macrame.png",
+        "96": "/icons8-library/ios-filled/96/diy/macrame.png"
+      },
+      "source": "https://icons8.com/icons/set/macrame--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/macrame.svg"
+    },
+    {
+      "id": "diy/mosquito-coil",
+      "area": "diy",
+      "name": "mosquito-coil",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/mosquito-coil.png",
+        "96": "/icons8-library/ios-filled/96/diy/mosquito-coil.png"
+      },
+      "source": "https://icons8.com/icons/set/mosquito-coil--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/mosquito-coil.svg"
+    },
+    {
+      "id": "diy/needle",
+      "area": "diy",
+      "name": "needle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/needle.png",
+        "96": "/icons8-library/ios-filled/96/diy/needle.png"
+      },
+      "source": "https://icons8.com/icons/set/needle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/needle.svg"
+    },
+    {
+      "id": "diy/no-paint",
+      "area": "diy",
+      "name": "no-paint",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/no-paint.png",
+        "96": "/icons8-library/ios-filled/96/diy/no-paint.png"
+      },
+      "source": "https://icons8.com/icons/set/no-paint--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/no-paint.svg"
+    },
+    {
+      "id": "diy/open-end-wrench",
+      "area": "diy",
+      "name": "open-end-wrench",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/open-end-wrench.png",
+        "96": "/icons8-library/ios-filled/96/diy/open-end-wrench.png"
+      },
+      "source": "https://icons8.com/icons/set/open-end-wrench--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/open-end-wrench.svg"
+    },
+    {
+      "id": "diy/overlock-machine",
+      "area": "diy",
+      "name": "overlock-machine",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/overlock-machine.png",
+        "96": "/icons8-library/ios-filled/96/diy/overlock-machine.png"
+      },
+      "source": "https://icons8.com/icons/set/overlock-machine--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/overlock-machine.svg"
+    },
+    {
+      "id": "diy/paint-brush",
+      "area": "diy",
+      "name": "paint-brush",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/paint-brush.png",
+        "96": "/icons8-library/ios-filled/96/diy/paint-brush.png"
+      },
+      "source": "https://icons8.com/icons/set/paint-brush--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/paint-brush.svg"
+    },
+    {
+      "id": "diy/paint-bucket-with-label",
+      "area": "diy",
+      "name": "paint-bucket-with-label",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/paint-bucket-with-label.png",
+        "96": "/icons8-library/ios-filled/96/diy/paint-bucket-with-label.png"
+      },
+      "source": "https://icons8.com/icons/set/paint-bucket-with-label--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/paint-bucket-with-label.svg"
+    },
+    {
+      "id": "diy/paint-bucket-with-qr",
+      "area": "diy",
+      "name": "paint-bucket-with-qr",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/paint-bucket-with-qr.png",
+        "96": "/icons8-library/ios-filled/96/diy/paint-bucket-with-qr.png"
+      },
+      "source": "https://icons8.com/icons/set/paint-bucket-with-qr--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/paint-bucket-with-qr.svg"
+    },
+    {
+      "id": "diy/paint-bucket",
+      "area": "diy",
+      "name": "paint-bucket",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/paint-bucket.png",
+        "96": "/icons8-library/ios-filled/96/diy/paint-bucket.png"
+      },
+      "source": "https://icons8.com/icons/set/paint-bucket--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/paint-bucket.svg"
+    },
+    {
+      "id": "diy/paper-bag-with-seeds",
+      "area": "diy",
+      "name": "paper-bag-with-seeds",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/paper-bag-with-seeds.png",
+        "96": "/icons8-library/ios-filled/96/diy/paper-bag-with-seeds.png"
+      },
+      "source": "https://icons8.com/icons/set/paper-bag-with-seeds--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/paper-bag-with-seeds.svg"
+    },
+    {
+      "id": "diy/patch",
+      "area": "diy",
+      "name": "patch",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/patch.png",
+        "96": "/icons8-library/ios-filled/96/diy/patch.png"
+      },
+      "source": "https://icons8.com/icons/set/patch--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/patch.svg"
+    },
+    {
+      "id": "diy/pin-cushion",
+      "area": "diy",
+      "name": "pin-cushion",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/pin-cushion.png",
+        "96": "/icons8-library/ios-filled/96/diy/pin-cushion.png"
+      },
+      "source": "https://icons8.com/icons/set/pin-cushion--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/pin-cushion.svg"
+    },
+    {
+      "id": "diy/pliers",
+      "area": "diy",
+      "name": "pliers",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/pliers.png",
+        "96": "/icons8-library/ios-filled/96/diy/pliers.png"
+      },
+      "source": "https://icons8.com/icons/set/pliers--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/pliers.svg"
+    },
+    {
+      "id": "diy/pottery-workshop",
+      "area": "diy",
+      "name": "pottery-workshop",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/pottery-workshop.png",
+        "96": "/icons8-library/ios-filled/96/diy/pottery-workshop.png"
+      },
+      "source": "https://icons8.com/icons/set/pottery-workshop--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/pottery-workshop.svg"
+    },
+    {
+      "id": "diy/putty-knife",
+      "area": "diy",
+      "name": "putty-knife",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/putty-knife.png",
+        "96": "/icons8-library/ios-filled/96/diy/putty-knife.png"
+      },
+      "source": "https://icons8.com/icons/set/putty-knife--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/putty-knife.svg"
+    },
+    {
+      "id": "diy/reel",
+      "area": "diy",
+      "name": "reel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/reel.png",
+        "96": "/icons8-library/ios-filled/96/diy/reel.png"
+      },
+      "source": "https://icons8.com/icons/set/reel--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/reel.svg"
+    },
+    {
+      "id": "diy/robotic-lawn-mower",
+      "area": "diy",
+      "name": "robotic-lawn-mower",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/robotic-lawn-mower.png",
+        "96": "/icons8-library/ios-filled/96/diy/robotic-lawn-mower.png"
+      },
+      "source": "https://icons8.com/icons/set/robotic-lawn-mower--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/robotic-lawn-mower.svg"
+    },
+    {
+      "id": "diy/roller-brush--v2",
+      "area": "diy",
+      "name": "roller-brush--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/roller-brush--v2.png",
+        "96": "/icons8-library/ios-filled/96/diy/roller-brush--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/roller-brush--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/roller-brush--v2.svg"
+    },
+    {
+      "id": "diy/roller-brush",
+      "area": "diy",
+      "name": "roller-brush",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/roller-brush.png",
+        "96": "/icons8-library/ios-filled/96/diy/roller-brush.png"
+      },
+      "source": "https://icons8.com/icons/set/roller-brush--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/roller-brush.svg"
+    },
+    {
+      "id": "diy/rubber-gloves",
+      "area": "diy",
+      "name": "rubber-gloves",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/rubber-gloves.png",
+        "96": "/icons8-library/ios-filled/96/diy/rubber-gloves.png"
+      },
+      "source": "https://icons8.com/icons/set/rubber-gloves--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/rubber-gloves.svg"
+    },
+    {
+      "id": "diy/saw-blade",
+      "area": "diy",
+      "name": "saw-blade",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/saw-blade.png",
+        "96": "/icons8-library/ios-filled/96/diy/saw-blade.png"
+      },
+      "source": "https://icons8.com/icons/set/saw-blade--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/saw-blade.svg"
+    },
+    {
+      "id": "diy/saw",
+      "area": "diy",
+      "name": "saw",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/saw.png",
+        "96": "/icons8-library/ios-filled/96/diy/saw.png"
+      },
+      "source": "https://icons8.com/icons/set/saw--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/saw.svg"
+    },
+    {
+      "id": "diy/screw-eye",
+      "area": "diy",
+      "name": "screw-eye",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/screw-eye.png",
+        "96": "/icons8-library/ios-filled/96/diy/screw-eye.png"
+      },
+      "source": "https://icons8.com/icons/set/screw-eye--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/screw-eye.svg"
+    },
+    {
+      "id": "diy/scythe",
+      "area": "diy",
+      "name": "scythe",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/scythe.png",
+        "96": "/icons8-library/ios-filled/96/diy/scythe.png"
+      },
+      "source": "https://icons8.com/icons/set/scythe--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/scythe.svg"
+    },
+    {
+      "id": "diy/sewing-machine",
+      "area": "diy",
+      "name": "sewing-machine",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/sewing-machine.png",
+        "96": "/icons8-library/ios-filled/96/diy/sewing-machine.png"
+      },
+      "source": "https://icons8.com/icons/set/sewing-machine--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/sewing-machine.svg"
+    },
+    {
+      "id": "diy/sewing-scissors",
+      "area": "diy",
+      "name": "sewing-scissors",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/sewing-scissors.png",
+        "96": "/icons8-library/ios-filled/96/diy/sewing-scissors.png"
+      },
+      "source": "https://icons8.com/icons/set/sewing-scissors--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/sewing-scissors.svg"
+    },
+    {
+      "id": "diy/sickle",
+      "area": "diy",
+      "name": "sickle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/sickle.png",
+        "96": "/icons8-library/ios-filled/96/diy/sickle.png"
+      },
+      "source": "https://icons8.com/icons/set/sickle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/sickle.svg"
+    },
+    {
+      "id": "diy/skein-of-yarn",
+      "area": "diy",
+      "name": "skein-of-yarn",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/skein-of-yarn.png",
+        "96": "/icons8-library/ios-filled/96/diy/skein-of-yarn.png"
+      },
+      "source": "https://icons8.com/icons/set/skein-of-yarn--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/skein-of-yarn.svg"
+    },
+    {
+      "id": "diy/sledgehammer",
+      "area": "diy",
+      "name": "sledgehammer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/sledgehammer.png",
+        "96": "/icons8-library/ios-filled/96/diy/sledgehammer.png"
+      },
+      "source": "https://icons8.com/icons/set/sledgehammer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/sledgehammer.svg"
+    },
+    {
+      "id": "diy/solid-paint",
+      "area": "diy",
+      "name": "solid-paint",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/solid-paint.png",
+        "96": "/icons8-library/ios-filled/96/diy/solid-paint.png"
+      },
+      "source": "https://icons8.com/icons/set/solid-paint--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/solid-paint.svg"
+    },
+    {
+      "id": "diy/spade",
+      "area": "diy",
+      "name": "spade",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/spade.png",
+        "96": "/icons8-library/ios-filled/96/diy/spade.png"
+      },
+      "source": "https://icons8.com/icons/set/spade--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/spade.svg"
+    },
+    {
+      "id": "diy/stitch-marker",
+      "area": "diy",
+      "name": "stitch-marker",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/stitch-marker.png",
+        "96": "/icons8-library/ios-filled/96/diy/stitch-marker.png"
+      },
+      "source": "https://icons8.com/icons/set/stitch-marker--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/stitch-marker.svg"
+    },
+    {
+      "id": "diy/tailor-shirt-pattern",
+      "area": "diy",
+      "name": "tailor-shirt-pattern",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/tailor-shirt-pattern.png",
+        "96": "/icons8-library/ios-filled/96/diy/tailor-shirt-pattern.png"
+      },
+      "source": "https://icons8.com/icons/set/tailor-shirt-pattern--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/tailor-shirt-pattern.svg"
+    },
+    {
+      "id": "diy/tailoring-for-women",
+      "area": "diy",
+      "name": "tailoring-for-women",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/tailoring-for-women.png",
+        "96": "/icons8-library/ios-filled/96/diy/tailoring-for-women.png"
+      },
+      "source": "https://icons8.com/icons/set/tailoring-for-women--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/tailoring-for-women.svg"
+    },
+    {
+      "id": "diy/tape-measure-sewing",
+      "area": "diy",
+      "name": "tape-measure-sewing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/tape-measure-sewing.png",
+        "96": "/icons8-library/ios-filled/96/diy/tape-measure-sewing.png"
+      },
+      "source": "https://icons8.com/icons/set/tape-measure-sewing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/tape-measure-sewing.svg"
+    },
+    {
+      "id": "diy/tape-measure",
+      "area": "diy",
+      "name": "tape-measure",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/tape-measure.png",
+        "96": "/icons8-library/ios-filled/96/diy/tape-measure.png"
+      },
+      "source": "https://icons8.com/icons/set/tape-measure--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/tape-measure.svg"
+    },
+    {
+      "id": "diy/thimble",
+      "area": "diy",
+      "name": "thimble",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/thimble.png",
+        "96": "/icons8-library/ios-filled/96/diy/thimble.png"
+      },
+      "source": "https://icons8.com/icons/set/thimble--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/thimble.svg"
+    },
+    {
+      "id": "diy/toolbox",
+      "area": "diy",
+      "name": "toolbox",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/toolbox.png",
+        "96": "/icons8-library/ios-filled/96/diy/toolbox.png"
+      },
+      "source": "https://icons8.com/icons/set/toolbox--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/toolbox.svg"
+    },
+    {
+      "id": "diy/trowel",
+      "area": "diy",
+      "name": "trowel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/trowel.png",
+        "96": "/icons8-library/ios-filled/96/diy/trowel.png"
+      },
+      "source": "https://icons8.com/icons/set/trowel--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/trowel.svg"
+    },
+    {
+      "id": "diy/umbrella-swift",
+      "area": "diy",
+      "name": "umbrella-swift",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/umbrella-swift.png",
+        "96": "/icons8-library/ios-filled/96/diy/umbrella-swift.png"
+      },
+      "source": "https://icons8.com/icons/set/umbrella-swift--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/umbrella-swift.svg"
+    },
+    {
+      "id": "diy/water-hose",
+      "area": "diy",
+      "name": "water-hose",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/water-hose.png",
+        "96": "/icons8-library/ios-filled/96/diy/water-hose.png"
+      },
+      "source": "https://icons8.com/icons/set/water-hose--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/water-hose.svg"
+    },
+    {
+      "id": "diy/watering-can",
+      "area": "diy",
+      "name": "watering-can",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/watering-can.png",
+        "96": "/icons8-library/ios-filled/96/diy/watering-can.png"
+      },
+      "source": "https://icons8.com/icons/set/watering-can--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/watering-can.svg"
+    },
+    {
+      "id": "diy/wheelbarrow",
+      "area": "diy",
+      "name": "wheelbarrow",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/wheelbarrow.png",
+        "96": "/icons8-library/ios-filled/96/diy/wheelbarrow.png"
+      },
+      "source": "https://icons8.com/icons/set/wheelbarrow--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/wheelbarrow.svg"
+    },
+    {
+      "id": "diy/wooden-hand-plane",
+      "area": "diy",
+      "name": "wooden-hand-plane",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/wooden-hand-plane.png",
+        "96": "/icons8-library/ios-filled/96/diy/wooden-hand-plane.png"
+      },
+      "source": "https://icons8.com/icons/set/wooden-hand-plane--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/wooden-hand-plane.svg"
+    },
+    {
+      "id": "diy/yard-work",
+      "area": "diy",
+      "name": "yard-work",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/yard-work.png",
+        "96": "/icons8-library/ios-filled/96/diy/yard-work.png"
+      },
+      "source": "https://icons8.com/icons/set/yard-work--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/yard-work.svg"
+    },
+    {
+      "id": "diy/zipper--v6",
+      "area": "diy",
+      "name": "zipper--v6",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/diy/zipper--v6.png",
+        "96": "/icons8-library/ios-filled/96/diy/zipper--v6.png"
+      },
+      "source": "https://icons8.com/icons/set/zipper--v6--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/diy/zipper--v6.svg"
     }
   ]
 }

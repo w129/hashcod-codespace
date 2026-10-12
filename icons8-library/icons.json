@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 2319,
+  "count": 2324,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -27832,6 +27832,66 @@
       },
       "source": "https://icons8.com/icons/set/zoom-out--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/editing/zoom-out.svg"
+    },
+    {
+      "id": "emoji/ballet-dancer",
+      "area": "emoji",
+      "name": "ballet-dancer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/emoji/ballet-dancer.png",
+        "96": "/icons8-library/ios-filled/96/emoji/ballet-dancer.png"
+      },
+      "source": "https://icons8.com/icons/set/ballet-dancer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/emoji/ballet-dancer.svg"
+    },
+    {
+      "id": "emoji/jellyfish",
+      "area": "emoji",
+      "name": "jellyfish",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/emoji/jellyfish.png",
+        "96": "/icons8-library/ios-filled/96/emoji/jellyfish.png"
+      },
+      "source": "https://icons8.com/icons/set/jellyfish--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/emoji/jellyfish.svg"
+    },
+    {
+      "id": "emoji/landslide",
+      "area": "emoji",
+      "name": "landslide",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/emoji/landslide.png",
+        "96": "/icons8-library/ios-filled/96/emoji/landslide.png"
+      },
+      "source": "https://icons8.com/icons/set/landslide--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/emoji/landslide.svg"
+    },
+    {
+      "id": "emoji/lime",
+      "area": "emoji",
+      "name": "lime",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/emoji/lime.png",
+        "96": "/icons8-library/ios-filled/96/emoji/lime.png"
+      },
+      "source": "https://icons8.com/icons/set/lime--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/emoji/lime.svg"
+    },
+    {
+      "id": "emoji/moose",
+      "area": "emoji",
+      "name": "moose",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/emoji/moose.png",
+        "96": "/icons8-library/ios-filled/96/emoji/moose.png"
+      },
+      "source": "https://icons8.com/icons/set/moose--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/emoji/moose.svg"
     }
   ]
 }

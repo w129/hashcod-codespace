@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 4906,
+  "count": 4991,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -58876,6 +58876,1026 @@
       },
       "source": "https://icons8.com/icons/set/top-of-a-hill--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/nature/top-of-a-hill.svg"
+    },
+    {
+      "id": "network/4g",
+      "area": "network",
+      "name": "4g",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/4g.png",
+        "96": "/icons8-library/ios-filled/96/network/4g.png"
+      },
+      "source": "https://icons8.com/icons/set/4g--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/4g.svg"
+    },
+    {
+      "id": "network/5g",
+      "area": "network",
+      "name": "5g",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/5g.png",
+        "96": "/icons8-library/ios-filled/96/network/5g.png"
+      },
+      "source": "https://icons8.com/icons/set/5g--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/5g.svg"
+    },
+    {
+      "id": "network/active-directory",
+      "area": "network",
+      "name": "active-directory",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/active-directory.png",
+        "96": "/icons8-library/ios-filled/96/network/active-directory.png"
+      },
+      "source": "https://icons8.com/icons/set/active-directory--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/active-directory.svg"
+    },
+    {
+      "id": "network/broadband-modem-router",
+      "area": "network",
+      "name": "broadband-modem-router",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/broadband-modem-router.png",
+        "96": "/icons8-library/ios-filled/96/network/broadband-modem-router.png"
+      },
+      "source": "https://icons8.com/icons/set/broadband-modem-router--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/broadband-modem-router.svg"
+    },
+    {
+      "id": "network/centralized-network",
+      "area": "network",
+      "name": "centralized-network",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/centralized-network.png",
+        "96": "/icons8-library/ios-filled/96/network/centralized-network.png"
+      },
+      "source": "https://icons8.com/icons/set/centralized-network--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/centralized-network.svg"
+    },
+    {
+      "id": "network/cloud-access",
+      "area": "network",
+      "name": "cloud-access",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/cloud-access.png",
+        "96": "/icons8-library/ios-filled/96/network/cloud-access.png"
+      },
+      "source": "https://icons8.com/icons/set/cloud-access--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/cloud-access.svg"
+    },
+    {
+      "id": "network/cloud-backup-restore--v2",
+      "area": "network",
+      "name": "cloud-backup-restore--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/cloud-backup-restore--v2.png",
+        "96": "/icons8-library/ios-filled/96/network/cloud-backup-restore--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/cloud-backup-restore--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/cloud-backup-restore--v2.svg"
+    },
+    {
+      "id": "network/cloud-backup-restore",
+      "area": "network",
+      "name": "cloud-backup-restore",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/cloud-backup-restore.png",
+        "96": "/icons8-library/ios-filled/96/network/cloud-backup-restore.png"
+      },
+      "source": "https://icons8.com/icons/set/cloud-backup-restore--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/cloud-backup-restore.svg"
+    },
+    {
+      "id": "network/cloud-checked",
+      "area": "network",
+      "name": "cloud-checked",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/cloud-checked.png",
+        "96": "/icons8-library/ios-filled/96/network/cloud-checked.png"
+      },
+      "source": "https://icons8.com/icons/set/cloud-checked--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/cloud-checked.svg"
+    },
+    {
+      "id": "network/cloud-cross--v2",
+      "area": "network",
+      "name": "cloud-cross--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/cloud-cross--v2.png",
+        "96": "/icons8-library/ios-filled/96/network/cloud-cross--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/cloud-cross--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/cloud-cross--v2.svg"
+    },
+    {
+      "id": "network/cloud-cross",
+      "area": "network",
+      "name": "cloud-cross",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/cloud-cross.png",
+        "96": "/icons8-library/ios-filled/96/network/cloud-cross.png"
+      },
+      "source": "https://icons8.com/icons/set/cloud-cross--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/cloud-cross.svg"
+    },
+    {
+      "id": "network/cloud-database",
+      "area": "network",
+      "name": "cloud-database",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/cloud-database.png",
+        "96": "/icons8-library/ios-filled/96/network/cloud-database.png"
+      },
+      "source": "https://icons8.com/icons/set/cloud-database--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/cloud-database.svg"
+    },
+    {
+      "id": "network/cloud-development",
+      "area": "network",
+      "name": "cloud-development",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/cloud-development.png",
+        "96": "/icons8-library/ios-filled/96/network/cloud-development.png"
+      },
+      "source": "https://icons8.com/icons/set/cloud-development--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/cloud-development.svg"
+    },
+    {
+      "id": "network/cloud-favorites",
+      "area": "network",
+      "name": "cloud-favorites",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/cloud-favorites.png",
+        "96": "/icons8-library/ios-filled/96/network/cloud-favorites.png"
+      },
+      "source": "https://icons8.com/icons/set/cloud-favorites--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/cloud-favorites.svg"
+    },
+    {
+      "id": "network/cloud-issues",
+      "area": "network",
+      "name": "cloud-issues",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/cloud-issues.png",
+        "96": "/icons8-library/ios-filled/96/network/cloud-issues.png"
+      },
+      "source": "https://icons8.com/icons/set/cloud-issues--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/cloud-issues.svg"
+    },
+    {
+      "id": "network/cloud-line-chart",
+      "area": "network",
+      "name": "cloud-line-chart",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/cloud-line-chart.png",
+        "96": "/icons8-library/ios-filled/96/network/cloud-line-chart.png"
+      },
+      "source": "https://icons8.com/icons/set/cloud-line-chart--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/cloud-line-chart.svg"
+    },
+    {
+      "id": "network/cloud-link",
+      "area": "network",
+      "name": "cloud-link",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/cloud-link.png",
+        "96": "/icons8-library/ios-filled/96/network/cloud-link.png"
+      },
+      "source": "https://icons8.com/icons/set/cloud-link--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/cloud-link.svg"
+    },
+    {
+      "id": "network/cloud-lock",
+      "area": "network",
+      "name": "cloud-lock",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/cloud-lock.png",
+        "96": "/icons8-library/ios-filled/96/network/cloud-lock.png"
+      },
+      "source": "https://icons8.com/icons/set/cloud-lock--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/cloud-lock.svg"
+    },
+    {
+      "id": "network/cloud-network",
+      "area": "network",
+      "name": "cloud-network",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/cloud-network.png",
+        "96": "/icons8-library/ios-filled/96/network/cloud-network.png"
+      },
+      "source": "https://icons8.com/icons/set/cloud-network--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/cloud-network.svg"
+    },
+    {
+      "id": "network/cloud-privacy",
+      "area": "network",
+      "name": "cloud-privacy",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/cloud-privacy.png",
+        "96": "/icons8-library/ios-filled/96/network/cloud-privacy.png"
+      },
+      "source": "https://icons8.com/icons/set/cloud-privacy--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/cloud-privacy.svg"
+    },
+    {
+      "id": "network/cloud-refresh--v2",
+      "area": "network",
+      "name": "cloud-refresh--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/cloud-refresh--v2.png",
+        "96": "/icons8-library/ios-filled/96/network/cloud-refresh--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/cloud-refresh--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/cloud-refresh--v2.svg"
+    },
+    {
+      "id": "network/cloud-refresh",
+      "area": "network",
+      "name": "cloud-refresh",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/cloud-refresh.png",
+        "96": "/icons8-library/ios-filled/96/network/cloud-refresh.png"
+      },
+      "source": "https://icons8.com/icons/set/cloud-refresh--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/cloud-refresh.svg"
+    },
+    {
+      "id": "network/cloud-right",
+      "area": "network",
+      "name": "cloud-right",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/cloud-right.png",
+        "96": "/icons8-library/ios-filled/96/network/cloud-right.png"
+      },
+      "source": "https://icons8.com/icons/set/cloud-right--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/cloud-right.svg"
+    },
+    {
+      "id": "network/cloud-share-symbol",
+      "area": "network",
+      "name": "cloud-share-symbol",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/cloud-share-symbol.png",
+        "96": "/icons8-library/ios-filled/96/network/cloud-share-symbol.png"
+      },
+      "source": "https://icons8.com/icons/set/cloud-share-symbol--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/cloud-share-symbol.svg"
+    },
+    {
+      "id": "network/cloud-user",
+      "area": "network",
+      "name": "cloud-user",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/cloud-user.png",
+        "96": "/icons8-library/ios-filled/96/network/cloud-user.png"
+      },
+      "source": "https://icons8.com/icons/set/cloud-user--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/cloud-user.svg"
+    },
+    {
+      "id": "network/cloud",
+      "area": "network",
+      "name": "cloud",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/cloud.png",
+        "96": "/icons8-library/ios-filled/96/network/cloud.png"
+      },
+      "source": "https://icons8.com/icons/set/cloud--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/cloud.svg"
+    },
+    {
+      "id": "network/collaborating-in-circle",
+      "area": "network",
+      "name": "collaborating-in-circle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/collaborating-in-circle.png",
+        "96": "/icons8-library/ios-filled/96/network/collaborating-in-circle.png"
+      },
+      "source": "https://icons8.com/icons/set/collaborating-in-circle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/collaborating-in-circle.svg"
+    },
+    {
+      "id": "network/computers-connecting",
+      "area": "network",
+      "name": "computers-connecting",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/computers-connecting.png",
+        "96": "/icons8-library/ios-filled/96/network/computers-connecting.png"
+      },
+      "source": "https://icons8.com/icons/set/computers-connecting--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/computers-connecting.svg"
+    },
+    {
+      "id": "network/connected-people",
+      "area": "network",
+      "name": "connected-people",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/connected-people.png",
+        "96": "/icons8-library/ios-filled/96/network/connected-people.png"
+      },
+      "source": "https://icons8.com/icons/set/connected-people--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/connected-people.svg"
+    },
+    {
+      "id": "network/connected",
+      "area": "network",
+      "name": "connected",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/connected.png",
+        "96": "/icons8-library/ios-filled/96/network/connected.png"
+      },
+      "source": "https://icons8.com/icons/set/connected--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/connected.svg"
+    },
+    {
+      "id": "network/connection-status-on",
+      "area": "network",
+      "name": "connection-status-on",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/connection-status-on.png",
+        "96": "/icons8-library/ios-filled/96/network/connection-status-on.png"
+      },
+      "source": "https://icons8.com/icons/set/connection-status-on--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/connection-status-on.svg"
+    },
+    {
+      "id": "network/connection-sync",
+      "area": "network",
+      "name": "connection-sync",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/connection-sync.png",
+        "96": "/icons8-library/ios-filled/96/network/connection-sync.png"
+      },
+      "source": "https://icons8.com/icons/set/connection-sync--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/connection-sync.svg"
+    },
+    {
+      "id": "network/connection-to-account",
+      "area": "network",
+      "name": "connection-to-account",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/connection-to-account.png",
+        "96": "/icons8-library/ios-filled/96/network/connection-to-account.png"
+      },
+      "source": "https://icons8.com/icons/set/connection-to-account--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/connection-to-account.svg"
+    },
+    {
+      "id": "network/dashed-cloud",
+      "area": "network",
+      "name": "dashed-cloud",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/dashed-cloud.png",
+        "96": "/icons8-library/ios-filled/96/network/dashed-cloud.png"
+      },
+      "source": "https://icons8.com/icons/set/dashed-cloud--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/dashed-cloud.svg"
+    },
+    {
+      "id": "network/decentralized-network",
+      "area": "network",
+      "name": "decentralized-network",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/decentralized-network.png",
+        "96": "/icons8-library/ios-filled/96/network/decentralized-network.png"
+      },
+      "source": "https://icons8.com/icons/set/decentralized-network--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/decentralized-network.svg"
+    },
+    {
+      "id": "network/delete-from-cloud",
+      "area": "network",
+      "name": "delete-from-cloud",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/delete-from-cloud.png",
+        "96": "/icons8-library/ios-filled/96/network/delete-from-cloud.png"
+      },
+      "source": "https://icons8.com/icons/set/delete-from-cloud--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/delete-from-cloud.svg"
+    },
+    {
+      "id": "network/disconnected",
+      "area": "network",
+      "name": "disconnected",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/disconnected.png",
+        "96": "/icons8-library/ios-filled/96/network/disconnected.png"
+      },
+      "source": "https://icons8.com/icons/set/disconnected--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/disconnected.svg"
+    },
+    {
+      "id": "network/dns",
+      "area": "network",
+      "name": "dns",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/dns.png",
+        "96": "/icons8-library/ios-filled/96/network/dns.png"
+      },
+      "source": "https://icons8.com/icons/set/dns--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/dns.svg"
+    },
+    {
+      "id": "network/domain",
+      "area": "network",
+      "name": "domain",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/domain.png",
+        "96": "/icons8-library/ios-filled/96/network/domain.png"
+      },
+      "source": "https://icons8.com/icons/set/domain--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/domain.svg"
+    },
+    {
+      "id": "network/download-from-cloud--v2",
+      "area": "network",
+      "name": "download-from-cloud--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/download-from-cloud--v2.png",
+        "96": "/icons8-library/ios-filled/96/network/download-from-cloud--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/download-from-cloud--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/download-from-cloud--v2.svg"
+    },
+    {
+      "id": "network/download-from-cloud",
+      "area": "network",
+      "name": "download-from-cloud",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/download-from-cloud.png",
+        "96": "/icons8-library/ios-filled/96/network/download-from-cloud.png"
+      },
+      "source": "https://icons8.com/icons/set/download-from-cloud--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/download-from-cloud.svg"
+    },
+    {
+      "id": "network/download-from-ftp",
+      "area": "network",
+      "name": "download-from-ftp",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/download-from-ftp.png",
+        "96": "/icons8-library/ios-filled/96/network/download-from-ftp.png"
+      },
+      "source": "https://icons8.com/icons/set/download-from-ftp--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/download-from-ftp.svg"
+    },
+    {
+      "id": "network/error-cloud--v2",
+      "area": "network",
+      "name": "error-cloud--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/error-cloud--v2.png",
+        "96": "/icons8-library/ios-filled/96/network/error-cloud--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/error-cloud--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/error-cloud--v2.svg"
+    },
+    {
+      "id": "network/error-cloud",
+      "area": "network",
+      "name": "error-cloud",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/error-cloud.png",
+        "96": "/icons8-library/ios-filled/96/network/error-cloud.png"
+      },
+      "source": "https://icons8.com/icons/set/error-cloud--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/error-cloud.svg"
+    },
+    {
+      "id": "network/ethernet-settings",
+      "area": "network",
+      "name": "ethernet-settings",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/ethernet-settings.png",
+        "96": "/icons8-library/ios-filled/96/network/ethernet-settings.png"
+      },
+      "source": "https://icons8.com/icons/set/ethernet-settings--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/ethernet-settings.svg"
+    },
+    {
+      "id": "network/facebook-f",
+      "area": "network",
+      "name": "facebook-f",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/facebook-f.png",
+        "96": "/icons8-library/ios-filled/96/network/facebook-f.png"
+      },
+      "source": "https://icons8.com/icons/set/facebook-f--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/facebook-f.svg"
+    },
+    {
+      "id": "network/ftp-server",
+      "area": "network",
+      "name": "ftp-server",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/ftp-server.png",
+        "96": "/icons8-library/ios-filled/96/network/ftp-server.png"
+      },
+      "source": "https://icons8.com/icons/set/ftp-server--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/ftp-server.svg"
+    },
+    {
+      "id": "network/ftp",
+      "area": "network",
+      "name": "ftp",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/ftp.png",
+        "96": "/icons8-library/ios-filled/96/network/ftp.png"
+      },
+      "source": "https://icons8.com/icons/set/ftp--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/ftp.svg"
+    },
+    {
+      "id": "network/internet-of-things",
+      "area": "network",
+      "name": "internet-of-things",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/internet-of-things.png",
+        "96": "/icons8-library/ios-filled/96/network/internet-of-things.png"
+      },
+      "source": "https://icons8.com/icons/set/internet-of-things--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/internet-of-things.svg"
+    },
+    {
+      "id": "network/internet",
+      "area": "network",
+      "name": "internet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/internet.png",
+        "96": "/icons8-library/ios-filled/96/network/internet.png"
+      },
+      "source": "https://icons8.com/icons/set/internet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/internet.svg"
+    },
+    {
+      "id": "network/ip-address",
+      "area": "network",
+      "name": "ip-address",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/ip-address.png",
+        "96": "/icons8-library/ios-filled/96/network/ip-address.png"
+      },
+      "source": "https://icons8.com/icons/set/ip-address--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/ip-address.svg"
+    },
+    {
+      "id": "network/ipv6",
+      "area": "network",
+      "name": "ipv6",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/ipv6.png",
+        "96": "/icons8-library/ios-filled/96/network/ipv6.png"
+      },
+      "source": "https://icons8.com/icons/set/ipv6--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/ipv6.svg"
+    },
+    {
+      "id": "network/lan-over-powerline",
+      "area": "network",
+      "name": "lan-over-powerline",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/lan-over-powerline.png",
+        "96": "/icons8-library/ios-filled/96/network/lan-over-powerline.png"
+      },
+      "source": "https://icons8.com/icons/set/lan-over-powerline--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/lan-over-powerline.svg"
+    },
+    {
+      "id": "network/load-from-cloud",
+      "area": "network",
+      "name": "load-from-cloud",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/load-from-cloud.png",
+        "96": "/icons8-library/ios-filled/96/network/load-from-cloud.png"
+      },
+      "source": "https://icons8.com/icons/set/load-from-cloud--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/load-from-cloud.svg"
+    },
+    {
+      "id": "network/loading-and-unloading",
+      "area": "network",
+      "name": "loading-and-unloading",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/loading-and-unloading.png",
+        "96": "/icons8-library/ios-filled/96/network/loading-and-unloading.png"
+      },
+      "source": "https://icons8.com/icons/set/loading-and-unloading--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/loading-and-unloading.svg"
+    },
+    {
+      "id": "network/meanpath",
+      "area": "network",
+      "name": "meanpath",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/meanpath.png",
+        "96": "/icons8-library/ios-filled/96/network/meanpath.png"
+      },
+      "source": "https://icons8.com/icons/set/meanpath--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/meanpath.svg"
+    },
+    {
+      "id": "network/multicast",
+      "area": "network",
+      "name": "multicast",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/multicast.png",
+        "96": "/icons8-library/ios-filled/96/network/multicast.png"
+      },
+      "source": "https://icons8.com/icons/set/multicast--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/multicast.svg"
+    },
+    {
+      "id": "network/network",
+      "area": "network",
+      "name": "network",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/network.png",
+        "96": "/icons8-library/ios-filled/96/network/network.png"
+      },
+      "source": "https://icons8.com/icons/set/network--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/network.svg"
+    },
+    {
+      "id": "network/networking-manager",
+      "area": "network",
+      "name": "networking-manager",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/networking-manager.png",
+        "96": "/icons8-library/ios-filled/96/network/networking-manager.png"
+      },
+      "source": "https://icons8.com/icons/set/networking-manager--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/networking-manager.svg"
+    },
+    {
+      "id": "network/no-internet",
+      "area": "network",
+      "name": "no-internet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/no-internet.png",
+        "96": "/icons8-library/ios-filled/96/network/no-internet.png"
+      },
+      "source": "https://icons8.com/icons/set/no-internet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/no-internet.svg"
+    },
+    {
+      "id": "network/no-network",
+      "area": "network",
+      "name": "no-network",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/no-network.png",
+        "96": "/icons8-library/ios-filled/96/network/no-network.png"
+      },
+      "source": "https://icons8.com/icons/set/no-network--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/no-network.svg"
+    },
+    {
+      "id": "network/public-cloud",
+      "area": "network",
+      "name": "public-cloud",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/public-cloud.png",
+        "96": "/icons8-library/ios-filled/96/network/public-cloud.png"
+      },
+      "source": "https://icons8.com/icons/set/public-cloud--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/public-cloud.svg"
+    },
+    {
+      "id": "network/rdp-connection",
+      "area": "network",
+      "name": "rdp-connection",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/rdp-connection.png",
+        "96": "/icons8-library/ios-filled/96/network/rdp-connection.png"
+      },
+      "source": "https://icons8.com/icons/set/rdp-connection--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/rdp-connection.svg"
+    },
+    {
+      "id": "network/remote-working",
+      "area": "network",
+      "name": "remote-working",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/remote-working.png",
+        "96": "/icons8-library/ios-filled/96/network/remote-working.png"
+      },
+      "source": "https://icons8.com/icons/set/remote-working--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/remote-working.svg"
+    },
+    {
+      "id": "network/remote",
+      "area": "network",
+      "name": "remote",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/remote.png",
+        "96": "/icons8-library/ios-filled/96/network/remote.png"
+      },
+      "source": "https://icons8.com/icons/set/remote--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/remote.svg"
+    },
+    {
+      "id": "network/remove-from-cloud",
+      "area": "network",
+      "name": "remove-from-cloud",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/remove-from-cloud.png",
+        "96": "/icons8-library/ios-filled/96/network/remove-from-cloud.png"
+      },
+      "source": "https://icons8.com/icons/set/remove-from-cloud--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/remove-from-cloud.svg"
+    },
+    {
+      "id": "network/sad-cloud",
+      "area": "network",
+      "name": "sad-cloud",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/sad-cloud.png",
+        "96": "/icons8-library/ios-filled/96/network/sad-cloud.png"
+      },
+      "source": "https://icons8.com/icons/set/sad-cloud--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/sad-cloud.svg"
+    },
+    {
+      "id": "network/scan-wifi",
+      "area": "network",
+      "name": "scan-wifi",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/scan-wifi.png",
+        "96": "/icons8-library/ios-filled/96/network/scan-wifi.png"
+      },
+      "source": "https://icons8.com/icons/set/scan-wifi--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/scan-wifi.svg"
+    },
+    {
+      "id": "network/send-to-cloud",
+      "area": "network",
+      "name": "send-to-cloud",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/send-to-cloud.png",
+        "96": "/icons8-library/ios-filled/96/network/send-to-cloud.png"
+      },
+      "source": "https://icons8.com/icons/set/send-to-cloud--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/send-to-cloud.svg"
+    },
+    {
+      "id": "network/server-video",
+      "area": "network",
+      "name": "server-video",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/server-video.png",
+        "96": "/icons8-library/ios-filled/96/network/server-video.png"
+      },
+      "source": "https://icons8.com/icons/set/server-video--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/server-video.svg"
+    },
+    {
+      "id": "network/server-windows",
+      "area": "network",
+      "name": "server-windows",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/server-windows.png",
+        "96": "/icons8-library/ios-filled/96/network/server-windows.png"
+      },
+      "source": "https://icons8.com/icons/set/server-windows--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/server-windows.svg"
+    },
+    {
+      "id": "network/switchboard",
+      "area": "network",
+      "name": "switchboard",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/switchboard.png",
+        "96": "/icons8-library/ios-filled/96/network/switchboard.png"
+      },
+      "source": "https://icons8.com/icons/set/switchboard--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/switchboard.svg"
+    },
+    {
+      "id": "network/thin-client",
+      "area": "network",
+      "name": "thin-client",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/thin-client.png",
+        "96": "/icons8-library/ios-filled/96/network/thin-client.png"
+      },
+      "source": "https://icons8.com/icons/set/thin-client--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/thin-client.svg"
+    },
+    {
+      "id": "network/upload-to-cloud--v2",
+      "area": "network",
+      "name": "upload-to-cloud--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/upload-to-cloud--v2.png",
+        "96": "/icons8-library/ios-filled/96/network/upload-to-cloud--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/upload-to-cloud--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/upload-to-cloud--v2.svg"
+    },
+    {
+      "id": "network/upload-to-cloud",
+      "area": "network",
+      "name": "upload-to-cloud",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/upload-to-cloud.png",
+        "96": "/icons8-library/ios-filled/96/network/upload-to-cloud.png"
+      },
+      "source": "https://icons8.com/icons/set/upload-to-cloud--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/upload-to-cloud.svg"
+    },
+    {
+      "id": "network/upload-to-ftp",
+      "area": "network",
+      "name": "upload-to-ftp",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/upload-to-ftp.png",
+        "96": "/icons8-library/ios-filled/96/network/upload-to-ftp.png"
+      },
+      "source": "https://icons8.com/icons/set/upload-to-ftp--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/upload-to-ftp.svg"
+    },
+    {
+      "id": "network/whois",
+      "area": "network",
+      "name": "whois",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/whois.png",
+        "96": "/icons8-library/ios-filled/96/network/whois.png"
+      },
+      "source": "https://icons8.com/icons/set/whois--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/whois.svg"
+    },
+    {
+      "id": "network/wi-fi-direct",
+      "area": "network",
+      "name": "wi-fi-direct",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/wi-fi-direct.png",
+        "96": "/icons8-library/ios-filled/96/network/wi-fi-direct.png"
+      },
+      "source": "https://icons8.com/icons/set/wi-fi-direct--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/wi-fi-direct.svg"
+    },
+    {
+      "id": "network/wifi-logo",
+      "area": "network",
+      "name": "wifi-logo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/wifi-logo.png",
+        "96": "/icons8-library/ios-filled/96/network/wifi-logo.png"
+      },
+      "source": "https://icons8.com/icons/set/wifi-logo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/wifi-logo.svg"
+    },
+    {
+      "id": "network/wifi-router",
+      "area": "network",
+      "name": "wifi-router",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/wifi-router.png",
+        "96": "/icons8-library/ios-filled/96/network/wifi-router.png"
+      },
+      "source": "https://icons8.com/icons/set/wifi-router--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/wifi-router.svg"
+    },
+    {
+      "id": "network/wired-network-connection",
+      "area": "network",
+      "name": "wired-network-connection",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/wired-network-connection.png",
+        "96": "/icons8-library/ios-filled/96/network/wired-network-connection.png"
+      },
+      "source": "https://icons8.com/icons/set/wired-network-connection--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/wired-network-connection.svg"
+    },
+    {
+      "id": "network/wired-network",
+      "area": "network",
+      "name": "wired-network",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/wired-network.png",
+        "96": "/icons8-library/ios-filled/96/network/wired-network.png"
+      },
+      "source": "https://icons8.com/icons/set/wired-network--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/wired-network.svg"
+    },
+    {
+      "id": "network/wireless-cloud-access",
+      "area": "network",
+      "name": "wireless-cloud-access",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/wireless-cloud-access.png",
+        "96": "/icons8-library/ios-filled/96/network/wireless-cloud-access.png"
+      },
+      "source": "https://icons8.com/icons/set/wireless-cloud-access--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/wireless-cloud-access.svg"
+    },
+    {
+      "id": "network/wlan-repeater",
+      "area": "network",
+      "name": "wlan-repeater",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/wlan-repeater.png",
+        "96": "/icons8-library/ios-filled/96/network/wlan-repeater.png"
+      },
+      "source": "https://icons8.com/icons/set/wlan-repeater--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/wlan-repeater.svg"
+    },
+    {
+      "id": "network/z12com",
+      "area": "network",
+      "name": "z12com",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/network/z12com.png",
+        "96": "/icons8-library/ios-filled/96/network/z12com.png"
+      },
+      "source": "https://icons8.com/icons/set/z12com--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/network/z12com.svg"
     }
   ]
 }

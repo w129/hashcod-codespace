@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 4716,
+  "count": 4881,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -56596,6 +56596,1986 @@
       },
       "source": "https://icons8.com/icons/set/without-internet--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/mobile/without-internet.svg"
+    },
+    {
+      "id": "music/00s-music",
+      "area": "music",
+      "name": "00s-music",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/00s-music.png",
+        "96": "/icons8-library/ios-filled/96/music/00s-music.png"
+      },
+      "source": "https://icons8.com/icons/set/00s-music--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/00s-music.svg"
+    },
+    {
+      "id": "music/60s-music",
+      "area": "music",
+      "name": "60s-music",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/60s-music.png",
+        "96": "/icons8-library/ios-filled/96/music/60s-music.png"
+      },
+      "source": "https://icons8.com/icons/set/60s-music--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/60s-music.svg"
+    },
+    {
+      "id": "music/70s-music",
+      "area": "music",
+      "name": "70s-music",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/70s-music.png",
+        "96": "/icons8-library/ios-filled/96/music/70s-music.png"
+      },
+      "source": "https://icons8.com/icons/set/70s-music--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/70s-music.svg"
+    },
+    {
+      "id": "music/80s-music",
+      "area": "music",
+      "name": "80s-music",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/80s-music.png",
+        "96": "/icons8-library/ios-filled/96/music/80s-music.png"
+      },
+      "source": "https://icons8.com/icons/set/80s-music--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/80s-music.svg"
+    },
+    {
+      "id": "music/90s-music",
+      "area": "music",
+      "name": "90s-music",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/90s-music.png",
+        "96": "/icons8-library/ios-filled/96/music/90s-music.png"
+      },
+      "source": "https://icons8.com/icons/set/90s-music--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/90s-music.svg"
+    },
+    {
+      "id": "music/accordion",
+      "area": "music",
+      "name": "accordion",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/accordion.png",
+        "96": "/icons8-library/ios-filled/96/music/accordion.png"
+      },
+      "source": "https://icons8.com/icons/set/accordion--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/accordion.svg"
+    },
+    {
+      "id": "music/add-album",
+      "area": "music",
+      "name": "add-album",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/add-album.png",
+        "96": "/icons8-library/ios-filled/96/music/add-album.png"
+      },
+      "source": "https://icons8.com/icons/set/add-album--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/add-album.svg"
+    },
+    {
+      "id": "music/add-record",
+      "area": "music",
+      "name": "add-record",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/add-record.png",
+        "96": "/icons8-library/ios-filled/96/music/add-record.png"
+      },
+      "source": "https://icons8.com/icons/set/add-record--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/add-record.svg"
+    },
+    {
+      "id": "music/add-song",
+      "area": "music",
+      "name": "add-song",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/add-song.png",
+        "96": "/icons8-library/ios-filled/96/music/add-song.png"
+      },
+      "source": "https://icons8.com/icons/set/add-song--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/add-song.svg"
+    },
+    {
+      "id": "music/aipods-pro-max",
+      "area": "music",
+      "name": "aipods-pro-max",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/aipods-pro-max.png",
+        "96": "/icons8-library/ios-filled/96/music/aipods-pro-max.png"
+      },
+      "source": "https://icons8.com/icons/set/aipods-pro-max--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/aipods-pro-max.svg"
+    },
+    {
+      "id": "music/airpods-3",
+      "area": "music",
+      "name": "airpods-3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/airpods-3.png",
+        "96": "/icons8-library/ios-filled/96/music/airpods-3.png"
+      },
+      "source": "https://icons8.com/icons/set/airpods-3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/airpods-3.svg"
+    },
+    {
+      "id": "music/albums",
+      "area": "music",
+      "name": "albums",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/albums.png",
+        "96": "/icons8-library/ios-filled/96/music/albums.png"
+      },
+      "source": "https://icons8.com/icons/set/albums--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/albums.svg"
+    },
+    {
+      "id": "music/alternative",
+      "area": "music",
+      "name": "alternative",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/alternative.png",
+        "96": "/icons8-library/ios-filled/96/music/alternative.png"
+      },
+      "source": "https://icons8.com/icons/set/alternative--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/alternative.svg"
+    },
+    {
+      "id": "music/alto-saxophone",
+      "area": "music",
+      "name": "alto-saxophone",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/alto-saxophone.png",
+        "96": "/icons8-library/ios-filled/96/music/alto-saxophone.png"
+      },
+      "source": "https://icons8.com/icons/set/alto-saxophone--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/alto-saxophone.svg"
+    },
+    {
+      "id": "music/am-radio",
+      "area": "music",
+      "name": "am-radio",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/am-radio.png",
+        "96": "/icons8-library/ios-filled/96/music/am-radio.png"
+      },
+      "source": "https://icons8.com/icons/set/am-radio--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/am-radio.svg"
+    },
+    {
+      "id": "music/amazon-echo",
+      "area": "music",
+      "name": "amazon-echo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/amazon-echo.png",
+        "96": "/icons8-library/ios-filled/96/music/amazon-echo.png"
+      },
+      "source": "https://icons8.com/icons/set/amazon-echo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/amazon-echo.svg"
+    },
+    {
+      "id": "music/apple-homepod",
+      "area": "music",
+      "name": "apple-homepod",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/apple-homepod.png",
+        "96": "/icons8-library/ios-filled/96/music/apple-homepod.png"
+      },
+      "source": "https://icons8.com/icons/set/apple-homepod--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/apple-homepod.svg"
+    },
+    {
+      "id": "music/apple-music",
+      "area": "music",
+      "name": "apple-music",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/apple-music.png",
+        "96": "/icons8-library/ios-filled/96/music/apple-music.png"
+      },
+      "source": "https://icons8.com/icons/set/apple-music--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/apple-music.svg"
+    },
+    {
+      "id": "music/art-track",
+      "area": "music",
+      "name": "art-track",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/art-track.png",
+        "96": "/icons8-library/ios-filled/96/music/art-track.png"
+      },
+      "source": "https://icons8.com/icons/set/art-track--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/art-track.svg"
+    },
+    {
+      "id": "music/audio-channels",
+      "area": "music",
+      "name": "audio-channels",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/audio-channels.png",
+        "96": "/icons8-library/ios-filled/96/music/audio-channels.png"
+      },
+      "source": "https://icons8.com/icons/set/audio-channels--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/audio-channels.svg"
+    },
+    {
+      "id": "music/audio-wave--v2",
+      "area": "music",
+      "name": "audio-wave--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/audio-wave--v2.png",
+        "96": "/icons8-library/ios-filled/96/music/audio-wave--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/audio-wave--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/audio-wave--v2.svg"
+    },
+    {
+      "id": "music/audio-wave",
+      "area": "music",
+      "name": "audio-wave",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/audio-wave.png",
+        "96": "/icons8-library/ios-filled/96/music/audio-wave.png"
+      },
+      "source": "https://icons8.com/icons/set/audio-wave--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/audio-wave.svg"
+    },
+    {
+      "id": "music/audio-wave2",
+      "area": "music",
+      "name": "audio-wave2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/audio-wave2.png",
+        "96": "/icons8-library/ios-filled/96/music/audio-wave2.png"
+      },
+      "source": "https://icons8.com/icons/set/audio-wave2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/audio-wave2.svg"
+    },
+    {
+      "id": "music/balalaika",
+      "area": "music",
+      "name": "balalaika",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/balalaika.png",
+        "96": "/icons8-library/ios-filled/96/music/balalaika.png"
+      },
+      "source": "https://icons8.com/icons/set/balalaika--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/balalaika.svg"
+    },
+    {
+      "id": "music/bandmasters-mace",
+      "area": "music",
+      "name": "bandmasters-mace",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/bandmasters-mace.png",
+        "96": "/icons8-library/ios-filled/96/music/bandmasters-mace.png"
+      },
+      "source": "https://icons8.com/icons/set/bandmasters-mace--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/bandmasters-mace.svg"
+    },
+    {
+      "id": "music/bandoneon",
+      "area": "music",
+      "name": "bandoneon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/bandoneon.png",
+        "96": "/icons8-library/ios-filled/96/music/bandoneon.png"
+      },
+      "source": "https://icons8.com/icons/set/bandoneon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/bandoneon.svg"
+    },
+    {
+      "id": "music/banjo",
+      "area": "music",
+      "name": "banjo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/banjo.png",
+        "96": "/icons8-library/ios-filled/96/music/banjo.png"
+      },
+      "source": "https://icons8.com/icons/set/banjo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/banjo.svg"
+    },
+    {
+      "id": "music/bass-clef",
+      "area": "music",
+      "name": "bass-clef",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/bass-clef.png",
+        "96": "/icons8-library/ios-filled/96/music/bass-clef.png"
+      },
+      "source": "https://icons8.com/icons/set/bass-clef--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/bass-clef.svg"
+    },
+    {
+      "id": "music/bass-drum",
+      "area": "music",
+      "name": "bass-drum",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/bass-drum.png",
+        "96": "/icons8-library/ios-filled/96/music/bass-drum.png"
+      },
+      "source": "https://icons8.com/icons/set/bass-drum--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/bass-drum.svg"
+    },
+    {
+      "id": "music/bassoon",
+      "area": "music",
+      "name": "bassoon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/bassoon.png",
+        "96": "/icons8-library/ios-filled/96/music/bassoon.png"
+      },
+      "source": "https://icons8.com/icons/set/bassoon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/bassoon.svg"
+    },
+    {
+      "id": "music/bell-lyre",
+      "area": "music",
+      "name": "bell-lyre",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/bell-lyre.png",
+        "96": "/icons8-library/ios-filled/96/music/bell-lyre.png"
+      },
+      "source": "https://icons8.com/icons/set/bell-lyre--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/bell-lyre.svg"
+    },
+    {
+      "id": "music/bit-depth",
+      "area": "music",
+      "name": "bit-depth",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/bit-depth.png",
+        "96": "/icons8-library/ios-filled/96/music/bit-depth.png"
+      },
+      "source": "https://icons8.com/icons/set/bit-depth--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/bit-depth.svg"
+    },
+    {
+      "id": "music/bit-rate",
+      "area": "music",
+      "name": "bit-rate",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/bit-rate.png",
+        "96": "/icons8-library/ios-filled/96/music/bit-rate.png"
+      },
+      "source": "https://icons8.com/icons/set/bit-rate--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/bit-rate.svg"
+    },
+    {
+      "id": "music/blues",
+      "area": "music",
+      "name": "blues",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/blues.png",
+        "96": "/icons8-library/ios-filled/96/music/blues.png"
+      },
+      "source": "https://icons8.com/icons/set/blues--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/blues.svg"
+    },
+    {
+      "id": "music/boombox",
+      "area": "music",
+      "name": "boombox",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/boombox.png",
+        "96": "/icons8-library/ios-filled/96/music/boombox.png"
+      },
+      "source": "https://icons8.com/icons/set/boombox--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/boombox.svg"
+    },
+    {
+      "id": "music/browse-podcasts",
+      "area": "music",
+      "name": "browse-podcasts",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/browse-podcasts.png",
+        "96": "/icons8-library/ios-filled/96/music/browse-podcasts.png"
+      },
+      "source": "https://icons8.com/icons/set/browse-podcasts--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/browse-podcasts.svg"
+    },
+    {
+      "id": "music/bts-logo",
+      "area": "music",
+      "name": "bts-logo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/bts-logo.png",
+        "96": "/icons8-library/ios-filled/96/music/bts-logo.png"
+      },
+      "source": "https://icons8.com/icons/set/bts-logo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/bts-logo.svg"
+    },
+    {
+      "id": "music/bugle",
+      "area": "music",
+      "name": "bugle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/bugle.png",
+        "96": "/icons8-library/ios-filled/96/music/bugle.png"
+      },
+      "source": "https://icons8.com/icons/set/bugle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/bugle.svg"
+    },
+    {
+      "id": "music/cd-collection",
+      "area": "music",
+      "name": "cd-collection",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/cd-collection.png",
+        "96": "/icons8-library/ios-filled/96/music/cd-collection.png"
+      },
+      "source": "https://icons8.com/icons/set/cd-collection--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/cd-collection.svg"
+    },
+    {
+      "id": "music/cello",
+      "area": "music",
+      "name": "cello",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/cello.png",
+        "96": "/icons8-library/ios-filled/96/music/cello.png"
+      },
+      "source": "https://icons8.com/icons/set/cello--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/cello.svg"
+    },
+    {
+      "id": "music/child-music",
+      "area": "music",
+      "name": "child-music",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/child-music.png",
+        "96": "/icons8-library/ios-filled/96/music/child-music.png"
+      },
+      "source": "https://icons8.com/icons/set/child-music--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/child-music.svg"
+    },
+    {
+      "id": "music/choir--v2",
+      "area": "music",
+      "name": "choir--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/choir--v2.png",
+        "96": "/icons8-library/ios-filled/96/music/choir--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/choir--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/choir--v2.svg"
+    },
+    {
+      "id": "music/choir",
+      "area": "music",
+      "name": "choir",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/choir.png",
+        "96": "/icons8-library/ios-filled/96/music/choir.png"
+      },
+      "source": "https://icons8.com/icons/set/choir--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/choir.svg"
+    },
+    {
+      "id": "music/clarinet",
+      "area": "music",
+      "name": "clarinet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/clarinet.png",
+        "96": "/icons8-library/ios-filled/96/music/clarinet.png"
+      },
+      "source": "https://icons8.com/icons/set/clarinet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/clarinet.svg"
+    },
+    {
+      "id": "music/classic-music",
+      "area": "music",
+      "name": "classic-music",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/classic-music.png",
+        "96": "/icons8-library/ios-filled/96/music/classic-music.png"
+      },
+      "source": "https://icons8.com/icons/set/classic-music--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/classic-music.svg"
+    },
+    {
+      "id": "music/concert-day",
+      "area": "music",
+      "name": "concert-day",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/concert-day.png",
+        "96": "/icons8-library/ios-filled/96/music/concert-day.png"
+      },
+      "source": "https://icons8.com/icons/set/concert-day--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/concert-day.svg"
+    },
+    {
+      "id": "music/concert",
+      "area": "music",
+      "name": "concert",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/concert.png",
+        "96": "/icons8-library/ios-filled/96/music/concert.png"
+      },
+      "source": "https://icons8.com/icons/set/concert--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/concert.svg"
+    },
+    {
+      "id": "music/contemporary-christian-music",
+      "area": "music",
+      "name": "contemporary-christian-music",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/contemporary-christian-music.png",
+        "96": "/icons8-library/ios-filled/96/music/contemporary-christian-music.png"
+      },
+      "source": "https://icons8.com/icons/set/contemporary-christian-music--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/contemporary-christian-music.svg"
+    },
+    {
+      "id": "music/cornet",
+      "area": "music",
+      "name": "cornet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/cornet.png",
+        "96": "/icons8-library/ios-filled/96/music/cornet.png"
+      },
+      "source": "https://icons8.com/icons/set/cornet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/cornet.svg"
+    },
+    {
+      "id": "music/country-music",
+      "area": "music",
+      "name": "country-music",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/country-music.png",
+        "96": "/icons8-library/ios-filled/96/music/country-music.png"
+      },
+      "source": "https://icons8.com/icons/set/country-music--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/country-music.svg"
+    },
+    {
+      "id": "music/cymbals",
+      "area": "music",
+      "name": "cymbals",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/cymbals.png",
+        "96": "/icons8-library/ios-filled/96/music/cymbals.png"
+      },
+      "source": "https://icons8.com/icons/set/cymbals--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/cymbals.svg"
+    },
+    {
+      "id": "music/dj",
+      "area": "music",
+      "name": "dj",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/dj.png",
+        "96": "/icons8-library/ios-filled/96/music/dj.png"
+      },
+      "source": "https://icons8.com/icons/set/dj--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/dj.svg"
+    },
+    {
+      "id": "music/dolcaina",
+      "area": "music",
+      "name": "dolcaina",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/dolcaina.png",
+        "96": "/icons8-library/ios-filled/96/music/dolcaina.png"
+      },
+      "source": "https://icons8.com/icons/set/dolcaina--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/dolcaina.svg"
+    },
+    {
+      "id": "music/double-whole-note",
+      "area": "music",
+      "name": "double-whole-note",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/double-whole-note.png",
+        "96": "/icons8-library/ios-filled/96/music/double-whole-note.png"
+      },
+      "source": "https://icons8.com/icons/set/double-whole-note--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/double-whole-note.svg"
+    },
+    {
+      "id": "music/drum-set",
+      "area": "music",
+      "name": "drum-set",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/drum-set.png",
+        "96": "/icons8-library/ios-filled/96/music/drum-set.png"
+      },
+      "source": "https://icons8.com/icons/set/drum-set--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/drum-set.svg"
+    },
+    {
+      "id": "music/drums",
+      "area": "music",
+      "name": "drums",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/drums.png",
+        "96": "/icons8-library/ios-filled/96/music/drums.png"
+      },
+      "source": "https://icons8.com/icons/set/drums--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/drums.svg"
+    },
+    {
+      "id": "music/earbud-headphones",
+      "area": "music",
+      "name": "earbud-headphones",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/earbud-headphones.png",
+        "96": "/icons8-library/ios-filled/96/music/earbud-headphones.png"
+      },
+      "source": "https://icons8.com/icons/set/earbud-headphones--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/earbud-headphones.svg"
+    },
+    {
+      "id": "music/easy-listening",
+      "area": "music",
+      "name": "easy-listening",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/easy-listening.png",
+        "96": "/icons8-library/ios-filled/96/music/easy-listening.png"
+      },
+      "source": "https://icons8.com/icons/set/easy-listening--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/easy-listening.svg"
+    },
+    {
+      "id": "music/eight-rest",
+      "area": "music",
+      "name": "eight-rest",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/eight-rest.png",
+        "96": "/icons8-library/ios-filled/96/music/eight-rest.png"
+      },
+      "source": "https://icons8.com/icons/set/eight-rest--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/eight-rest.svg"
+    },
+    {
+      "id": "music/electronic-music",
+      "area": "music",
+      "name": "electronic-music",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/electronic-music.png",
+        "96": "/icons8-library/ios-filled/96/music/electronic-music.png"
+      },
+      "source": "https://icons8.com/icons/set/electronic-music--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/electronic-music.svg"
+    },
+    {
+      "id": "music/enka",
+      "area": "music",
+      "name": "enka",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/enka.png",
+        "96": "/icons8-library/ios-filled/96/music/enka.png"
+      },
+      "source": "https://icons8.com/icons/set/enka--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/enka.svg"
+    },
+    {
+      "id": "music/fm-radio",
+      "area": "music",
+      "name": "fm-radio",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/fm-radio.png",
+        "96": "/icons8-library/ios-filled/96/music/fm-radio.png"
+      },
+      "source": "https://icons8.com/icons/set/fm-radio--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/fm-radio.svg"
+    },
+    {
+      "id": "music/folk-music",
+      "area": "music",
+      "name": "folk-music",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/folk-music.png",
+        "96": "/icons8-library/ios-filled/96/music/folk-music.png"
+      },
+      "source": "https://icons8.com/icons/set/folk-music--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/folk-music.svg"
+    },
+    {
+      "id": "music/four-four",
+      "area": "music",
+      "name": "four-four",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/four-four.png",
+        "96": "/icons8-library/ios-filled/96/music/four-four.png"
+      },
+      "source": "https://icons8.com/icons/set/four-four--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/four-four.svg"
+    },
+    {
+      "id": "music/french-horn",
+      "area": "music",
+      "name": "french-horn",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/french-horn.png",
+        "96": "/icons8-library/ios-filled/96/music/french-horn.png"
+      },
+      "source": "https://icons8.com/icons/set/french-horn--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/french-horn.svg"
+    },
+    {
+      "id": "music/french-music",
+      "area": "music",
+      "name": "french-music",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/french-music.png",
+        "96": "/icons8-library/ios-filled/96/music/french-music.png"
+      },
+      "source": "https://icons8.com/icons/set/french-music--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/french-music.svg"
+    },
+    {
+      "id": "music/golden-microphone",
+      "area": "music",
+      "name": "golden-microphone",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/golden-microphone.png",
+        "96": "/icons8-library/ios-filled/96/music/golden-microphone.png"
+      },
+      "source": "https://icons8.com/icons/set/golden-microphone--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/golden-microphone.svg"
+    },
+    {
+      "id": "music/goth",
+      "area": "music",
+      "name": "goth",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/goth.png",
+        "96": "/icons8-library/ios-filled/96/music/goth.png"
+      },
+      "source": "https://icons8.com/icons/set/goth--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/goth.svg"
+    },
+    {
+      "id": "music/grand-piano",
+      "area": "music",
+      "name": "grand-piano",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/grand-piano.png",
+        "96": "/icons8-library/ios-filled/96/music/grand-piano.png"
+      },
+      "source": "https://icons8.com/icons/set/grand-piano--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/grand-piano.svg"
+    },
+    {
+      "id": "music/guitar-amp",
+      "area": "music",
+      "name": "guitar-amp",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/guitar-amp.png",
+        "96": "/icons8-library/ios-filled/96/music/guitar-amp.png"
+      },
+      "source": "https://icons8.com/icons/set/guitar-amp--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/guitar-amp.svg"
+    },
+    {
+      "id": "music/guitar-strings",
+      "area": "music",
+      "name": "guitar-strings",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/guitar-strings.png",
+        "96": "/icons8-library/ios-filled/96/music/guitar-strings.png"
+      },
+      "source": "https://icons8.com/icons/set/guitar-strings--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/guitar-strings.svg"
+    },
+    {
+      "id": "music/guitar",
+      "area": "music",
+      "name": "guitar",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/guitar.png",
+        "96": "/icons8-library/ios-filled/96/music/guitar.png"
+      },
+      "source": "https://icons8.com/icons/set/guitar--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/guitar.svg"
+    },
+    {
+      "id": "music/guitarist",
+      "area": "music",
+      "name": "guitarist",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/guitarist.png",
+        "96": "/icons8-library/ios-filled/96/music/guitarist.png"
+      },
+      "source": "https://icons8.com/icons/set/guitarist--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/guitarist.svg"
+    },
+    {
+      "id": "music/half-rest",
+      "area": "music",
+      "name": "half-rest",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/half-rest.png",
+        "96": "/icons8-library/ios-filled/96/music/half-rest.png"
+      },
+      "source": "https://icons8.com/icons/set/half-rest--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/half-rest.svg"
+    },
+    {
+      "id": "music/harmonica",
+      "area": "music",
+      "name": "harmonica",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/harmonica.png",
+        "96": "/icons8-library/ios-filled/96/music/harmonica.png"
+      },
+      "source": "https://icons8.com/icons/set/harmonica--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/harmonica.svg"
+    },
+    {
+      "id": "music/headphones",
+      "area": "music",
+      "name": "headphones",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/headphones.png",
+        "96": "/icons8-library/ios-filled/96/music/headphones.png"
+      },
+      "source": "https://icons8.com/icons/set/headphones--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/headphones.svg"
+    },
+    {
+      "id": "music/herald-trumpet",
+      "area": "music",
+      "name": "herald-trumpet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/herald-trumpet.png",
+        "96": "/icons8-library/ios-filled/96/music/herald-trumpet.png"
+      },
+      "source": "https://icons8.com/icons/set/herald-trumpet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/herald-trumpet.svg"
+    },
+    {
+      "id": "music/hip-hop-music",
+      "area": "music",
+      "name": "hip-hop-music",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/hip-hop-music.png",
+        "96": "/icons8-library/ios-filled/96/music/hip-hop-music.png"
+      },
+      "source": "https://icons8.com/icons/set/hip-hop-music--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/hip-hop-music.svg"
+    },
+    {
+      "id": "music/international-music",
+      "area": "music",
+      "name": "international-music",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/international-music.png",
+        "96": "/icons8-library/ios-filled/96/music/international-music.png"
+      },
+      "source": "https://icons8.com/icons/set/international-music--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/international-music.svg"
+    },
+    {
+      "id": "music/ipod-old",
+      "area": "music",
+      "name": "ipod-old",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/ipod-old.png",
+        "96": "/icons8-library/ios-filled/96/music/ipod-old.png"
+      },
+      "source": "https://icons8.com/icons/set/ipod-old--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/ipod-old.svg"
+    },
+    {
+      "id": "music/jazz",
+      "area": "music",
+      "name": "jazz",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/jazz.png",
+        "96": "/icons8-library/ios-filled/96/music/jazz.png"
+      },
+      "source": "https://icons8.com/icons/set/jazz--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/jazz.svg"
+    },
+    {
+      "id": "music/jukebox",
+      "area": "music",
+      "name": "jukebox",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/jukebox.png",
+        "96": "/icons8-library/ios-filled/96/music/jukebox.png"
+      },
+      "source": "https://icons8.com/icons/set/jukebox--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/jukebox.svg"
+    },
+    {
+      "id": "music/listening-to-music-on-headphones",
+      "area": "music",
+      "name": "listening-to-music-on-headphones",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/listening-to-music-on-headphones.png",
+        "96": "/icons8-library/ios-filled/96/music/listening-to-music-on-headphones.png"
+      },
+      "source": "https://icons8.com/icons/set/listening-to-music-on-headphones--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/listening-to-music-on-headphones.svg"
+    },
+    {
+      "id": "music/lo-fi",
+      "area": "music",
+      "name": "lo-fi",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/lo-fi.png",
+        "96": "/icons8-library/ios-filled/96/music/lo-fi.png"
+      },
+      "source": "https://icons8.com/icons/set/lo-fi--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/lo-fi.svg"
+    },
+    {
+      "id": "music/loudspeaker",
+      "area": "music",
+      "name": "loudspeaker",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/loudspeaker.png",
+        "96": "/icons8-library/ios-filled/96/music/loudspeaker.png"
+      },
+      "source": "https://icons8.com/icons/set/loudspeaker--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/loudspeaker.svg"
+    },
+    {
+      "id": "music/lullaby",
+      "area": "music",
+      "name": "lullaby",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/lullaby.png",
+        "96": "/icons8-library/ios-filled/96/music/lullaby.png"
+      },
+      "source": "https://icons8.com/icons/set/lullaby--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/lullaby.svg"
+    },
+    {
+      "id": "music/lyre",
+      "area": "music",
+      "name": "lyre",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/lyre.png",
+        "96": "/icons8-library/ios-filled/96/music/lyre.png"
+      },
+      "source": "https://icons8.com/icons/set/lyre--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/lyre.svg"
+    },
+    {
+      "id": "music/mandolin",
+      "area": "music",
+      "name": "mandolin",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/mandolin.png",
+        "96": "/icons8-library/ios-filled/96/music/mandolin.png"
+      },
+      "source": "https://icons8.com/icons/set/mandolin--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/mandolin.svg"
+    },
+    {
+      "id": "music/mediator",
+      "area": "music",
+      "name": "mediator",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/mediator.png",
+        "96": "/icons8-library/ios-filled/96/music/mediator.png"
+      },
+      "source": "https://icons8.com/icons/set/mediator--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/mediator.svg"
+    },
+    {
+      "id": "music/metal-music",
+      "area": "music",
+      "name": "metal-music",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/metal-music.png",
+        "96": "/icons8-library/ios-filled/96/music/metal-music.png"
+      },
+      "source": "https://icons8.com/icons/set/metal-music--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/metal-music.svg"
+    },
+    {
+      "id": "music/metronome",
+      "area": "music",
+      "name": "metronome",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/metronome.png",
+        "96": "/icons8-library/ios-filled/96/music/metronome.png"
+      },
+      "source": "https://icons8.com/icons/set/metronome--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/metronome.svg"
+    },
+    {
+      "id": "music/micro",
+      "area": "music",
+      "name": "micro",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/micro.png",
+        "96": "/icons8-library/ios-filled/96/music/micro.png"
+      },
+      "source": "https://icons8.com/icons/set/micro--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/micro.svg"
+    },
+    {
+      "id": "music/microphone--v2",
+      "area": "music",
+      "name": "microphone--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/microphone--v2.png",
+        "96": "/icons8-library/ios-filled/96/music/microphone--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/microphone--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/microphone--v2.svg"
+    },
+    {
+      "id": "music/microphone",
+      "area": "music",
+      "name": "microphone",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/microphone.png",
+        "96": "/icons8-library/ios-filled/96/music/microphone.png"
+      },
+      "source": "https://icons8.com/icons/set/microphone--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/microphone.svg"
+    },
+    {
+      "id": "music/middle-east-music",
+      "area": "music",
+      "name": "middle-east-music",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/middle-east-music.png",
+        "96": "/icons8-library/ios-filled/96/music/middle-east-music.png"
+      },
+      "source": "https://icons8.com/icons/set/middle-east-music--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/middle-east-music.svg"
+    },
+    {
+      "id": "music/motorola-s10-headphones",
+      "area": "music",
+      "name": "motorola-s10-headphones",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/motorola-s10-headphones.png",
+        "96": "/icons8-library/ios-filled/96/music/motorola-s10-headphones.png"
+      },
+      "source": "https://icons8.com/icons/set/motorola-s10-headphones--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/motorola-s10-headphones.svg"
+    },
+    {
+      "id": "music/music-album",
+      "area": "music",
+      "name": "music-album",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/music-album.png",
+        "96": "/icons8-library/ios-filled/96/music/music-album.png"
+      },
+      "source": "https://icons8.com/icons/set/music-album--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/music-album.svg"
+    },
+    {
+      "id": "music/music-conductor",
+      "area": "music",
+      "name": "music-conductor",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/music-conductor.png",
+        "96": "/icons8-library/ios-filled/96/music/music-conductor.png"
+      },
+      "source": "https://icons8.com/icons/set/music-conductor--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/music-conductor.svg"
+    },
+    {
+      "id": "music/music-festival",
+      "area": "music",
+      "name": "music-festival",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/music-festival.png",
+        "96": "/icons8-library/ios-filled/96/music/music-festival.png"
+      },
+      "source": "https://icons8.com/icons/set/music-festival--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/music-festival.svg"
+    },
+    {
+      "id": "music/music-heart",
+      "area": "music",
+      "name": "music-heart",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/music-heart.png",
+        "96": "/icons8-library/ios-filled/96/music/music-heart.png"
+      },
+      "source": "https://icons8.com/icons/set/music-heart--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/music-heart.svg"
+    },
+    {
+      "id": "music/music-library--v2",
+      "area": "music",
+      "name": "music-library--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/music-library--v2.png",
+        "96": "/icons8-library/ios-filled/96/music/music-library--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/music-library--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/music-library--v2.svg"
+    },
+    {
+      "id": "music/music-library--v3",
+      "area": "music",
+      "name": "music-library--v3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/music-library--v3.png",
+        "96": "/icons8-library/ios-filled/96/music/music-library--v3.png"
+      },
+      "source": "https://icons8.com/icons/set/music-library--v3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/music-library--v3.svg"
+    },
+    {
+      "id": "music/music-library",
+      "area": "music",
+      "name": "music-library",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/music-library.png",
+        "96": "/icons8-library/ios-filled/96/music/music-library.png"
+      },
+      "source": "https://icons8.com/icons/set/music-library--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/music-library.svg"
+    },
+    {
+      "id": "music/music-record",
+      "area": "music",
+      "name": "music-record",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/music-record.png",
+        "96": "/icons8-library/ios-filled/96/music/music-record.png"
+      },
+      "source": "https://icons8.com/icons/set/music-record--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/music-record.svg"
+    },
+    {
+      "id": "music/music-search",
+      "area": "music",
+      "name": "music-search",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/music-search.png",
+        "96": "/icons8-library/ios-filled/96/music/music-search.png"
+      },
+      "source": "https://icons8.com/icons/set/music-search--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/music-search.svg"
+    },
+    {
+      "id": "music/music-transcript",
+      "area": "music",
+      "name": "music-transcript",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/music-transcript.png",
+        "96": "/icons8-library/ios-filled/96/music/music-transcript.png"
+      },
+      "source": "https://icons8.com/icons/set/music-transcript--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/music-transcript.svg"
+    },
+    {
+      "id": "music/music",
+      "area": "music",
+      "name": "music",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/music.png",
+        "96": "/icons8-library/ios-filled/96/music/music.png"
+      },
+      "source": "https://icons8.com/icons/set/music--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/music.svg"
+    },
+    {
+      "id": "music/musical-notes",
+      "area": "music",
+      "name": "musical-notes",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/musical-notes.png",
+        "96": "/icons8-library/ios-filled/96/music/musical-notes.png"
+      },
+      "source": "https://icons8.com/icons/set/musical-notes--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/musical-notes.svg"
+    },
+    {
+      "id": "music/musical-stories",
+      "area": "music",
+      "name": "musical-stories",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/musical-stories.png",
+        "96": "/icons8-library/ios-filled/96/music/musical-stories.png"
+      },
+      "source": "https://icons8.com/icons/set/musical-stories--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/musical-stories.svg"
+    },
+    {
+      "id": "music/musical",
+      "area": "music",
+      "name": "musical",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/musical.png",
+        "96": "/icons8-library/ios-filled/96/music/musical.png"
+      },
+      "source": "https://icons8.com/icons/set/musical--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/musical.svg"
+    },
+    {
+      "id": "music/no-microphone--v2",
+      "area": "music",
+      "name": "no-microphone--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/no-microphone--v2.png",
+        "96": "/icons8-library/ios-filled/96/music/no-microphone--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/no-microphone--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/no-microphone--v2.svg"
+    },
+    {
+      "id": "music/no-microphone",
+      "area": "music",
+      "name": "no-microphone",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/no-microphone.png",
+        "96": "/icons8-library/ios-filled/96/music/no-microphone.png"
+      },
+      "source": "https://icons8.com/icons/set/no-microphone--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/no-microphone.svg"
+    },
+    {
+      "id": "music/park-concert-shell",
+      "area": "music",
+      "name": "park-concert-shell",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/park-concert-shell.png",
+        "96": "/icons8-library/ios-filled/96/music/park-concert-shell.png"
+      },
+      "source": "https://icons8.com/icons/set/park-concert-shell--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/park-concert-shell.svg"
+    },
+    {
+      "id": "music/personal-video-recorder-menu",
+      "area": "music",
+      "name": "personal-video-recorder-menu",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/personal-video-recorder-menu.png",
+        "96": "/icons8-library/ios-filled/96/music/personal-video-recorder-menu.png"
+      },
+      "source": "https://icons8.com/icons/set/personal-video-recorder-menu--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/personal-video-recorder-menu.svg"
+    },
+    {
+      "id": "music/piano",
+      "area": "music",
+      "name": "piano",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/piano.png",
+        "96": "/icons8-library/ios-filled/96/music/piano.png"
+      },
+      "source": "https://icons8.com/icons/set/piano--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/piano.svg"
+    },
+    {
+      "id": "music/piccolo",
+      "area": "music",
+      "name": "piccolo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/piccolo.png",
+        "96": "/icons8-library/ios-filled/96/music/piccolo.png"
+      },
+      "source": "https://icons8.com/icons/set/piccolo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/piccolo.svg"
+    },
+    {
+      "id": "music/pipe-organ",
+      "area": "music",
+      "name": "pipe-organ",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/pipe-organ.png",
+        "96": "/icons8-library/ios-filled/96/music/pipe-organ.png"
+      },
+      "source": "https://icons8.com/icons/set/pipe-organ--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/pipe-organ.svg"
+    },
+    {
+      "id": "music/podcast",
+      "area": "music",
+      "name": "podcast",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/podcast.png",
+        "96": "/icons8-library/ios-filled/96/music/podcast.png"
+      },
+      "source": "https://icons8.com/icons/set/podcast--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/podcast.svg"
+    },
+    {
+      "id": "music/portable-speaker2",
+      "area": "music",
+      "name": "portable-speaker2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/portable-speaker2.png",
+        "96": "/icons8-library/ios-filled/96/music/portable-speaker2.png"
+      },
+      "source": "https://icons8.com/icons/set/portable-speaker2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/portable-speaker2.svg"
+    },
+    {
+      "id": "music/powwow-drum",
+      "area": "music",
+      "name": "powwow-drum",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/powwow-drum.png",
+        "96": "/icons8-library/ios-filled/96/music/powwow-drum.png"
+      },
+      "source": "https://icons8.com/icons/set/powwow-drum--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/powwow-drum.svg"
+    },
+    {
+      "id": "music/punk",
+      "area": "music",
+      "name": "punk",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/punk.png",
+        "96": "/icons8-library/ios-filled/96/music/punk.png"
+      },
+      "source": "https://icons8.com/icons/set/punk--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/punk.svg"
+    },
+    {
+      "id": "music/quarter-rest",
+      "area": "music",
+      "name": "quarter-rest",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/quarter-rest.png",
+        "96": "/icons8-library/ios-filled/96/music/quarter-rest.png"
+      },
+      "source": "https://icons8.com/icons/set/quarter-rest--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/quarter-rest.svg"
+    },
+    {
+      "id": "music/radio-2",
+      "area": "music",
+      "name": "radio-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/radio-2.png",
+        "96": "/icons8-library/ios-filled/96/music/radio-2.png"
+      },
+      "source": "https://icons8.com/icons/set/radio-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/radio-2.svg"
+    },
+    {
+      "id": "music/radio-studio",
+      "area": "music",
+      "name": "radio-studio",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/radio-studio.png",
+        "96": "/icons8-library/ios-filled/96/music/radio-studio.png"
+      },
+      "source": "https://icons8.com/icons/set/radio-studio--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/radio-studio.svg"
+    },
+    {
+      "id": "music/radio-waves",
+      "area": "music",
+      "name": "radio-waves",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/radio-waves.png",
+        "96": "/icons8-library/ios-filled/96/music/radio-waves.png"
+      },
+      "source": "https://icons8.com/icons/set/radio-waves--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/radio-waves.svg"
+    },
+    {
+      "id": "music/rap",
+      "area": "music",
+      "name": "rap",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/rap.png",
+        "96": "/icons8-library/ios-filled/96/music/rap.png"
+      },
+      "source": "https://icons8.com/icons/set/rap--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/rap.svg"
+    },
+    {
+      "id": "music/record-player",
+      "area": "music",
+      "name": "record-player",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/record-player.png",
+        "96": "/icons8-library/ios-filled/96/music/record-player.png"
+      },
+      "source": "https://icons8.com/icons/set/record-player--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/record-player.svg"
+    },
+    {
+      "id": "music/reggae",
+      "area": "music",
+      "name": "reggae",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/reggae.png",
+        "96": "/icons8-library/ios-filled/96/music/reggae.png"
+      },
+      "source": "https://icons8.com/icons/set/reggae--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/reggae.svg"
+    },
+    {
+      "id": "music/rock-music",
+      "area": "music",
+      "name": "rock-music",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/rock-music.png",
+        "96": "/icons8-library/ios-filled/96/music/rock-music.png"
+      },
+      "source": "https://icons8.com/icons/set/rock-music--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/rock-music.svg"
+    },
+    {
+      "id": "music/russian-accordion",
+      "area": "music",
+      "name": "russian-accordion",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/russian-accordion.png",
+        "96": "/icons8-library/ios-filled/96/music/russian-accordion.png"
+      },
+      "source": "https://icons8.com/icons/set/russian-accordion--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/russian-accordion.svg"
+    },
+    {
+      "id": "music/sample-rate",
+      "area": "music",
+      "name": "sample-rate",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/sample-rate.png",
+        "96": "/icons8-library/ios-filled/96/music/sample-rate.png"
+      },
+      "source": "https://icons8.com/icons/set/sample-rate--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/sample-rate.svg"
+    },
+    {
+      "id": "music/satellite-radio",
+      "area": "music",
+      "name": "satellite-radio",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/satellite-radio.png",
+        "96": "/icons8-library/ios-filled/96/music/satellite-radio.png"
+      },
+      "source": "https://icons8.com/icons/set/satellite-radio--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/satellite-radio.svg"
+    },
+    {
+      "id": "music/saxophone",
+      "area": "music",
+      "name": "saxophone",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/saxophone.png",
+        "96": "/icons8-library/ios-filled/96/music/saxophone.png"
+      },
+      "source": "https://icons8.com/icons/set/saxophone--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/saxophone.svg"
+    },
+    {
+      "id": "music/sheet-music",
+      "area": "music",
+      "name": "sheet-music",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/sheet-music.png",
+        "96": "/icons8-library/ios-filled/96/music/sheet-music.png"
+      },
+      "source": "https://icons8.com/icons/set/sheet-music--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/sheet-music.svg"
+    },
+    {
+      "id": "music/singing-teacher",
+      "area": "music",
+      "name": "singing-teacher",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/singing-teacher.png",
+        "96": "/icons8-library/ios-filled/96/music/singing-teacher.png"
+      },
+      "source": "https://icons8.com/icons/set/singing-teacher--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/singing-teacher.svg"
+    },
+    {
+      "id": "music/ska",
+      "area": "music",
+      "name": "ska",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/ska.png",
+        "96": "/icons8-library/ios-filled/96/music/ska.png"
+      },
+      "source": "https://icons8.com/icons/set/ska--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/ska.svg"
+    },
+    {
+      "id": "music/snare-drum-top",
+      "area": "music",
+      "name": "snare-drum-top",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/snare-drum-top.png",
+        "96": "/icons8-library/ios-filled/96/music/snare-drum-top.png"
+      },
+      "source": "https://icons8.com/icons/set/snare-drum-top--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/snare-drum-top.svg"
+    },
+    {
+      "id": "music/snare-drum",
+      "area": "music",
+      "name": "snare-drum",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/snare-drum.png",
+        "96": "/icons8-library/ios-filled/96/music/snare-drum.png"
+      },
+      "source": "https://icons8.com/icons/set/snare-drum--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/snare-drum.svg"
+    },
+    {
+      "id": "music/sonometer",
+      "area": "music",
+      "name": "sonometer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/sonometer.png",
+        "96": "/icons8-library/ios-filled/96/music/sonometer.png"
+      },
+      "source": "https://icons8.com/icons/set/sonometer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/sonometer.svg"
+    },
+    {
+      "id": "music/soprano-saxophone",
+      "area": "music",
+      "name": "soprano-saxophone",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/soprano-saxophone.png",
+        "96": "/icons8-library/ios-filled/96/music/soprano-saxophone.png"
+      },
+      "source": "https://icons8.com/icons/set/soprano-saxophone--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/soprano-saxophone.svg"
+    },
+    {
+      "id": "music/sound-cloud-",
+      "area": "music",
+      "name": "sound-cloud-",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/sound-cloud-.png",
+        "96": "/icons8-library/ios-filled/96/music/sound-cloud-.png"
+      },
+      "source": "https://icons8.com/icons/set/sound-cloud---style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/sound-cloud-.svg"
+    },
+    {
+      "id": "music/sound-surround",
+      "area": "music",
+      "name": "sound-surround",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/sound-surround.png",
+        "96": "/icons8-library/ios-filled/96/music/sound-surround.png"
+      },
+      "source": "https://icons8.com/icons/set/sound-surround--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/sound-surround.svg"
+    },
+    {
+      "id": "music/speaker-phone",
+      "area": "music",
+      "name": "speaker-phone",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/speaker-phone.png",
+        "96": "/icons8-library/ios-filled/96/music/speaker-phone.png"
+      },
+      "source": "https://icons8.com/icons/set/speaker-phone--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/speaker-phone.svg"
+    },
+    {
+      "id": "music/subwoofer",
+      "area": "music",
+      "name": "subwoofer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/subwoofer.png",
+        "96": "/icons8-library/ios-filled/96/music/subwoofer.png"
+      },
+      "source": "https://icons8.com/icons/set/subwoofer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/subwoofer.svg"
+    },
+    {
+      "id": "music/swing",
+      "area": "music",
+      "name": "swing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/swing.png",
+        "96": "/icons8-library/ios-filled/96/music/swing.png"
+      },
+      "source": "https://icons8.com/icons/set/swing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/swing.svg"
+    },
+    {
+      "id": "music/tabal",
+      "area": "music",
+      "name": "tabal",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/tabal.png",
+        "96": "/icons8-library/ios-filled/96/music/tabal.png"
+      },
+      "source": "https://icons8.com/icons/set/tabal--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/tabal.svg"
+    },
+    {
+      "id": "music/tabletop-radio",
+      "area": "music",
+      "name": "tabletop-radio",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/tabletop-radio.png",
+        "96": "/icons8-library/ios-filled/96/music/tabletop-radio.png"
+      },
+      "source": "https://icons8.com/icons/set/tabletop-radio--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/tabletop-radio.svg"
+    },
+    {
+      "id": "music/tex-mex",
+      "area": "music",
+      "name": "tex-mex",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/tex-mex.png",
+        "96": "/icons8-library/ios-filled/96/music/tex-mex.png"
+      },
+      "source": "https://icons8.com/icons/set/tex-mex--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/tex-mex.svg"
+    },
+    {
+      "id": "music/theremin",
+      "area": "music",
+      "name": "theremin",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/theremin.png",
+        "96": "/icons8-library/ios-filled/96/music/theremin.png"
+      },
+      "source": "https://icons8.com/icons/set/theremin--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/theremin.svg"
+    },
+    {
+      "id": "music/three-four",
+      "area": "music",
+      "name": "three-four",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/three-four.png",
+        "96": "/icons8-library/ios-filled/96/music/three-four.png"
+      },
+      "source": "https://icons8.com/icons/set/three-four--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/three-four.svg"
+    },
+    {
+      "id": "music/time-signature",
+      "area": "music",
+      "name": "time-signature",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/time-signature.png",
+        "96": "/icons8-library/ios-filled/96/music/time-signature.png"
+      },
+      "source": "https://icons8.com/icons/set/time-signature--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/time-signature.svg"
+    },
+    {
+      "id": "music/timpani",
+      "area": "music",
+      "name": "timpani",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/timpani.png",
+        "96": "/icons8-library/ios-filled/96/music/timpani.png"
+      },
+      "source": "https://icons8.com/icons/set/timpani--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/timpani.svg"
+    },
+    {
+      "id": "music/treble-clef",
+      "area": "music",
+      "name": "treble-clef",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/treble-clef.png",
+        "96": "/icons8-library/ios-filled/96/music/treble-clef.png"
+      },
+      "source": "https://icons8.com/icons/set/treble-clef--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/treble-clef.svg"
+    },
+    {
+      "id": "music/trombone",
+      "area": "music",
+      "name": "trombone",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/trombone.png",
+        "96": "/icons8-library/ios-filled/96/music/trombone.png"
+      },
+      "source": "https://icons8.com/icons/set/trombone--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/trombone.svg"
+    },
+    {
+      "id": "music/trumpet",
+      "area": "music",
+      "name": "trumpet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/trumpet.png",
+        "96": "/icons8-library/ios-filled/96/music/trumpet.png"
+      },
+      "source": "https://icons8.com/icons/set/trumpet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/trumpet.svg"
+    },
+    {
+      "id": "music/tuba",
+      "area": "music",
+      "name": "tuba",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/tuba.png",
+        "96": "/icons8-library/ios-filled/96/music/tuba.png"
+      },
+      "source": "https://icons8.com/icons/set/tuba--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/tuba.svg"
+    },
+    {
+      "id": "music/tuning-fork",
+      "area": "music",
+      "name": "tuning-fork",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/tuning-fork.png",
+        "96": "/icons8-library/ios-filled/96/music/tuning-fork.png"
+      },
+      "source": "https://icons8.com/icons/set/tuning-fork--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/tuning-fork.svg"
+    },
+    {
+      "id": "music/underground-music",
+      "area": "music",
+      "name": "underground-music",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/underground-music.png",
+        "96": "/icons8-library/ios-filled/96/music/underground-music.png"
+      },
+      "source": "https://icons8.com/icons/set/underground-music--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/underground-music.svg"
+    },
+    {
+      "id": "music/us-music",
+      "area": "music",
+      "name": "us-music",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/us-music.png",
+        "96": "/icons8-library/ios-filled/96/music/us-music.png"
+      },
+      "source": "https://icons8.com/icons/set/us-music--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/us-music.svg"
+    },
+    {
+      "id": "music/violin",
+      "area": "music",
+      "name": "violin",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/violin.png",
+        "96": "/icons8-library/ios-filled/96/music/violin.png"
+      },
+      "source": "https://icons8.com/icons/set/violin--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/violin.svg"
+    },
+    {
+      "id": "music/violinist",
+      "area": "music",
+      "name": "violinist",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/violinist.png",
+        "96": "/icons8-library/ios-filled/96/music/violinist.png"
+      },
+      "source": "https://icons8.com/icons/set/violinist--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/violinist.svg"
+    },
+    {
+      "id": "music/vox-player",
+      "area": "music",
+      "name": "vox-player",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/vox-player.png",
+        "96": "/icons8-library/ios-filled/96/music/vox-player.png"
+      },
+      "source": "https://icons8.com/icons/set/vox-player--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/vox-player.svg"
+    },
+    {
+      "id": "music/whole-rest",
+      "area": "music",
+      "name": "whole-rest",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/whole-rest.png",
+        "96": "/icons8-library/ios-filled/96/music/whole-rest.png"
+      },
+      "source": "https://icons8.com/icons/set/whole-rest--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/whole-rest.svg"
+    },
+    {
+      "id": "music/xm-music",
+      "area": "music",
+      "name": "xm-music",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/xm-music.png",
+        "96": "/icons8-library/ios-filled/96/music/xm-music.png"
+      },
+      "source": "https://icons8.com/icons/set/xm-music--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/xm-music.svg"
+    },
+    {
+      "id": "music/xylophone",
+      "area": "music",
+      "name": "xylophone",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/music/xylophone.png",
+        "96": "/icons8-library/ios-filled/96/music/xylophone.png"
+      },
+      "source": "https://icons8.com/icons/set/xylophone--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/music/xylophone.svg"
     }
   ]
 }

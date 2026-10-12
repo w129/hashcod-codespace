@@ -11,7 +11,7 @@ async function until(check, what) { for (let i = 0; i < 200; i++) { try { if (ch
   // placement: the Tortoise is rendered immediately after the constancias trigger, in the same row
   const entry = fs.readFileSync(path.join(build, 'entry.jsx'), 'utf8');
   assert(/id="d5SealTrigger"[\s\S]{0,500}<SealIcon \/>\s*<\/button>\s*<TortoiseButton \/>\s*<\/div>/.test(entry), 'Tortoise button sits right after the constancias button');
-  assert(fs.readFileSync(path.join(build, 'TortoiseIcon.jsx'), 'utf8').includes('M 19.091797 2.9277344'), 'uses the supplied brain icon');
+  assert(fs.readFileSync(path.join(build, 'TortoiseIcon.jsx'), 'utf8').includes('M0.989,8.103c0.084'), 'uses the supplied icon');
 
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tortoise-ui-'));
   fs.writeFileSync(path.join(dir, 'entry.jsx'), `import React from 'react'; import { createRoot } from 'react-dom/client';

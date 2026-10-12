@@ -1,0 +1,866 @@
+{
+  "provider": "Icons8",
+  "attribution": "Icons by Icons8 (https://icons8.com)",
+  "style": "ios-filled",
+  "count": 78,
+  "icons": [
+    {
+      "id": "criptografia/binary-file",
+      "area": "criptografia",
+      "name": "binary-file",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/criptografia/binary-file.png",
+        "96": "/assets/icons/icons8/ios-filled/96/criptografia/binary-file.png"
+      },
+      "source": "https://icons8.com/icon/set/binary-file/ios-filled"
+    },
+    {
+      "id": "criptografia/blockchain-technology",
+      "area": "criptografia",
+      "name": "blockchain-technology",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/criptografia/blockchain-technology.png",
+        "96": "/assets/icons/icons8/ios-filled/96/criptografia/blockchain-technology.png"
+      },
+      "source": "https://icons8.com/icon/set/blockchain-technology/ios-filled"
+    },
+    {
+      "id": "criptografia/certificate",
+      "area": "criptografia",
+      "name": "certificate",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/criptografia/certificate.png",
+        "96": "/assets/icons/icons8/ios-filled/96/criptografia/certificate.png"
+      },
+      "source": "https://icons8.com/icon/set/certificate/ios-filled"
+    },
+    {
+      "id": "criptografia/data-encryption",
+      "area": "criptografia",
+      "name": "data-encryption",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/criptografia/data-encryption.png",
+        "96": "/assets/icons/icons8/ios-filled/96/criptografia/data-encryption.png"
+      },
+      "source": "https://icons8.com/icon/set/data-encryption/ios-filled"
+    },
+    {
+      "id": "criptografia/fingerprint",
+      "area": "criptografia",
+      "name": "fingerprint",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/criptografia/fingerprint.png",
+        "96": "/assets/icons/icons8/ios-filled/96/criptografia/fingerprint.png"
+      },
+      "source": "https://icons8.com/icon/set/fingerprint/ios-filled"
+    },
+    {
+      "id": "criptografia/hashtag",
+      "area": "criptografia",
+      "name": "hashtag",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/criptografia/hashtag.png",
+        "96": "/assets/icons/icons8/ios-filled/96/criptografia/hashtag.png"
+      },
+      "source": "https://icons8.com/icon/set/hashtag/ios-filled"
+    },
+    {
+      "id": "criptografia/key",
+      "area": "criptografia",
+      "name": "key",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/criptografia/key.png",
+        "96": "/assets/icons/icons8/ios-filled/96/criptografia/key.png"
+      },
+      "source": "https://icons8.com/icon/set/key/ios-filled"
+    },
+    {
+      "id": "criptografia/keyhole-shield",
+      "area": "criptografia",
+      "name": "keyhole-shield",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/criptografia/keyhole-shield.png",
+        "96": "/assets/icons/icons8/ios-filled/96/criptografia/keyhole-shield.png"
+      },
+      "source": "https://icons8.com/icon/set/keyhole-shield/ios-filled"
+    },
+    {
+      "id": "criptografia/lock",
+      "area": "criptografia",
+      "name": "lock",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/criptografia/lock.png",
+        "96": "/assets/icons/icons8/ios-filled/96/criptografia/lock.png"
+      },
+      "source": "https://icons8.com/icon/set/lock/ios-filled"
+    },
+    {
+      "id": "criptografia/password",
+      "area": "criptografia",
+      "name": "password",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/criptografia/password.png",
+        "96": "/assets/icons/icons8/ios-filled/96/criptografia/password.png"
+      },
+      "source": "https://icons8.com/icon/set/password/ios-filled"
+    },
+    {
+      "id": "criptografia/private-lock",
+      "area": "criptografia",
+      "name": "private-lock",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/criptografia/private-lock.png",
+        "96": "/assets/icons/icons8/ios-filled/96/criptografia/private-lock.png"
+      },
+      "source": "https://icons8.com/icon/set/private-lock/ios-filled"
+    },
+    {
+      "id": "criptografia/qr-code",
+      "area": "criptografia",
+      "name": "qr-code",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/criptografia/qr-code.png",
+        "96": "/assets/icons/icons8/ios-filled/96/criptografia/qr-code.png"
+      },
+      "source": "https://icons8.com/icon/set/qr-code/ios-filled"
+    },
+    {
+      "id": "criptografia/rubber-stamp",
+      "area": "criptografia",
+      "name": "rubber-stamp",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/criptografia/rubber-stamp.png",
+        "96": "/assets/icons/icons8/ios-filled/96/criptografia/rubber-stamp.png"
+      },
+      "source": "https://icons8.com/icon/set/rubber-stamp/ios-filled"
+    },
+    {
+      "id": "criptografia/safe",
+      "area": "criptografia",
+      "name": "safe",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/criptografia/safe.png",
+        "96": "/assets/icons/icons8/ios-filled/96/criptografia/safe.png"
+      },
+      "source": "https://icons8.com/icon/set/safe/ios-filled"
+    },
+    {
+      "id": "criptografia/secured-letter",
+      "area": "criptografia",
+      "name": "secured-letter",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/criptografia/secured-letter.png",
+        "96": "/assets/icons/icons8/ios-filled/96/criptografia/secured-letter.png"
+      },
+      "source": "https://icons8.com/icon/set/secured-letter/ios-filled"
+    },
+    {
+      "id": "criptografia/security-checked",
+      "area": "criptografia",
+      "name": "security-checked",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/criptografia/security-checked.png",
+        "96": "/assets/icons/icons8/ios-filled/96/criptografia/security-checked.png"
+      },
+      "source": "https://icons8.com/icon/set/security-checked/ios-filled"
+    },
+    {
+      "id": "criptografia/security-shield-green",
+      "area": "criptografia",
+      "name": "security-shield-green",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/criptografia/security-shield-green.png",
+        "96": "/assets/icons/icons8/ios-filled/96/criptografia/security-shield-green.png"
+      },
+      "source": "https://icons8.com/icon/set/security-shield-green/ios-filled"
+    },
+    {
+      "id": "criptografia/shield",
+      "area": "criptografia",
+      "name": "shield",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/criptografia/shield.png",
+        "96": "/assets/icons/icons8/ios-filled/96/criptografia/shield.png"
+      },
+      "source": "https://icons8.com/icon/set/shield/ios-filled"
+    },
+    {
+      "id": "criptografia/signature",
+      "area": "criptografia",
+      "name": "signature",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/criptografia/signature.png",
+        "96": "/assets/icons/icons8/ios-filled/96/criptografia/signature.png"
+      },
+      "source": "https://icons8.com/icon/set/signature/ios-filled"
+    },
+    {
+      "id": "criptografia/unlock",
+      "area": "criptografia",
+      "name": "unlock",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/criptografia/unlock.png",
+        "96": "/assets/icons/icons8/ios-filled/96/criptografia/unlock.png"
+      },
+      "source": "https://icons8.com/icon/set/unlock/ios-filled"
+    },
+    {
+      "id": "desarrollo/api",
+      "area": "desarrollo",
+      "name": "api",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/desarrollo/api.png",
+        "96": "/assets/icons/icons8/ios-filled/96/desarrollo/api.png"
+      },
+      "source": "https://icons8.com/icon/set/api/ios-filled"
+    },
+    {
+      "id": "desarrollo/bug",
+      "area": "desarrollo",
+      "name": "bug",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/desarrollo/bug.png",
+        "96": "/assets/icons/icons8/ios-filled/96/desarrollo/bug.png"
+      },
+      "source": "https://icons8.com/icon/set/bug/ios-filled"
+    },
+    {
+      "id": "desarrollo/cloud",
+      "area": "desarrollo",
+      "name": "cloud",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/desarrollo/cloud.png",
+        "96": "/assets/icons/icons8/ios-filled/96/desarrollo/cloud.png"
+      },
+      "source": "https://icons8.com/icon/set/cloud/ios-filled"
+    },
+    {
+      "id": "desarrollo/code-fork",
+      "area": "desarrollo",
+      "name": "code-fork",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/desarrollo/code-fork.png",
+        "96": "/assets/icons/icons8/ios-filled/96/desarrollo/code-fork.png"
+      },
+      "source": "https://icons8.com/icon/set/code-fork/ios-filled"
+    },
+    {
+      "id": "desarrollo/code",
+      "area": "desarrollo",
+      "name": "code",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/desarrollo/code.png",
+        "96": "/assets/icons/icons8/ios-filled/96/desarrollo/code.png"
+      },
+      "source": "https://icons8.com/icon/set/code/ios-filled"
+    },
+    {
+      "id": "desarrollo/command-line",
+      "area": "desarrollo",
+      "name": "command-line",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/desarrollo/command-line.png",
+        "96": "/assets/icons/icons8/ios-filled/96/desarrollo/command-line.png"
+      },
+      "source": "https://icons8.com/icon/set/command-line/ios-filled"
+    },
+    {
+      "id": "desarrollo/commit-git",
+      "area": "desarrollo",
+      "name": "commit-git",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/desarrollo/commit-git.png",
+        "96": "/assets/icons/icons8/ios-filled/96/desarrollo/commit-git.png"
+      },
+      "source": "https://icons8.com/icon/set/commit-git/ios-filled"
+    },
+    {
+      "id": "desarrollo/console",
+      "area": "desarrollo",
+      "name": "console",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/desarrollo/console.png",
+        "96": "/assets/icons/icons8/ios-filled/96/desarrollo/console.png"
+      },
+      "source": "https://icons8.com/icon/set/console/ios-filled"
+    },
+    {
+      "id": "desarrollo/database",
+      "area": "desarrollo",
+      "name": "database",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/desarrollo/database.png",
+        "96": "/assets/icons/icons8/ios-filled/96/desarrollo/database.png"
+      },
+      "source": "https://icons8.com/icon/set/database/ios-filled"
+    },
+    {
+      "id": "desarrollo/docker",
+      "area": "desarrollo",
+      "name": "docker",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/desarrollo/docker.png",
+        "96": "/assets/icons/icons8/ios-filled/96/desarrollo/docker.png"
+      },
+      "source": "https://icons8.com/icon/set/docker/ios-filled"
+    },
+    {
+      "id": "desarrollo/download",
+      "area": "desarrollo",
+      "name": "download",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/desarrollo/download.png",
+        "96": "/assets/icons/icons8/ios-filled/96/desarrollo/download.png"
+      },
+      "source": "https://icons8.com/icon/set/download/ios-filled"
+    },
+    {
+      "id": "desarrollo/file",
+      "area": "desarrollo",
+      "name": "file",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/desarrollo/file.png",
+        "96": "/assets/icons/icons8/ios-filled/96/desarrollo/file.png"
+      },
+      "source": "https://icons8.com/icon/set/file/ios-filled"
+    },
+    {
+      "id": "desarrollo/folder-invoices",
+      "area": "desarrollo",
+      "name": "folder-invoices",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/desarrollo/folder-invoices.png",
+        "96": "/assets/icons/icons8/ios-filled/96/desarrollo/folder-invoices.png"
+      },
+      "source": "https://icons8.com/icon/set/folder-invoices/ios-filled"
+    },
+    {
+      "id": "desarrollo/git",
+      "area": "desarrollo",
+      "name": "git",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/desarrollo/git.png",
+        "96": "/assets/icons/icons8/ios-filled/96/desarrollo/git.png"
+      },
+      "source": "https://icons8.com/icon/set/git/ios-filled"
+    },
+    {
+      "id": "desarrollo/github",
+      "area": "desarrollo",
+      "name": "github",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/desarrollo/github.png",
+        "96": "/assets/icons/icons8/ios-filled/96/desarrollo/github.png"
+      },
+      "source": "https://icons8.com/icon/set/github/ios-filled"
+    },
+    {
+      "id": "desarrollo/merge-git",
+      "area": "desarrollo",
+      "name": "merge-git",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/desarrollo/merge-git.png",
+        "96": "/assets/icons/icons8/ios-filled/96/desarrollo/merge-git.png"
+      },
+      "source": "https://icons8.com/icon/set/merge-git/ios-filled"
+    },
+    {
+      "id": "desarrollo/server",
+      "area": "desarrollo",
+      "name": "server",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/desarrollo/server.png",
+        "96": "/assets/icons/icons8/ios-filled/96/desarrollo/server.png"
+      },
+      "source": "https://icons8.com/icon/set/server/ios-filled"
+    },
+    {
+      "id": "desarrollo/settings",
+      "area": "desarrollo",
+      "name": "settings",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/desarrollo/settings.png",
+        "96": "/assets/icons/icons8/ios-filled/96/desarrollo/settings.png"
+      },
+      "source": "https://icons8.com/icon/set/settings/ios-filled"
+    },
+    {
+      "id": "desarrollo/source-code",
+      "area": "desarrollo",
+      "name": "source-code",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/desarrollo/source-code.png",
+        "96": "/assets/icons/icons8/ios-filled/96/desarrollo/source-code.png"
+      },
+      "source": "https://icons8.com/icon/set/source-code/ios-filled"
+    },
+    {
+      "id": "desarrollo/upload",
+      "area": "desarrollo",
+      "name": "upload",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/desarrollo/upload.png",
+        "96": "/assets/icons/icons8/ios-filled/96/desarrollo/upload.png"
+      },
+      "source": "https://icons8.com/icon/set/upload/ios-filled"
+    },
+    {
+      "id": "desarrollo/webhook",
+      "area": "desarrollo",
+      "name": "webhook",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/desarrollo/webhook.png",
+        "96": "/assets/icons/icons8/ios-filled/96/desarrollo/webhook.png"
+      },
+      "source": "https://icons8.com/icon/set/webhook/ios-filled"
+    },
+    {
+      "id": "ia-comercio/artificial-intelligence",
+      "area": "ia-comercio",
+      "name": "artificial-intelligence",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ia-comercio/artificial-intelligence.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ia-comercio/artificial-intelligence.png"
+      },
+      "source": "https://icons8.com/icon/set/artificial-intelligence/ios-filled"
+    },
+    {
+      "id": "ia-comercio/big-data",
+      "area": "ia-comercio",
+      "name": "big-data",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ia-comercio/big-data.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ia-comercio/big-data.png"
+      },
+      "source": "https://icons8.com/icon/set/big-data/ios-filled"
+    },
+    {
+      "id": "ia-comercio/bill",
+      "area": "ia-comercio",
+      "name": "bill",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ia-comercio/bill.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ia-comercio/bill.png"
+      },
+      "source": "https://icons8.com/icon/set/bill/ios-filled"
+    },
+    {
+      "id": "ia-comercio/bot",
+      "area": "ia-comercio",
+      "name": "bot",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ia-comercio/bot.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ia-comercio/bot.png"
+      },
+      "source": "https://icons8.com/icon/set/bot/ios-filled"
+    },
+    {
+      "id": "ia-comercio/brain",
+      "area": "ia-comercio",
+      "name": "brain",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ia-comercio/brain.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ia-comercio/brain.png"
+      },
+      "source": "https://icons8.com/icon/set/brain/ios-filled"
+    },
+    {
+      "id": "ia-comercio/card-in-use",
+      "area": "ia-comercio",
+      "name": "card-in-use",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ia-comercio/card-in-use.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ia-comercio/card-in-use.png"
+      },
+      "source": "https://icons8.com/icon/set/card-in-use/ios-filled"
+    },
+    {
+      "id": "ia-comercio/chat",
+      "area": "ia-comercio",
+      "name": "chat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ia-comercio/chat.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ia-comercio/chat.png"
+      },
+      "source": "https://icons8.com/icon/set/chat/ios-filled"
+    },
+    {
+      "id": "ia-comercio/cutting-coupon",
+      "area": "ia-comercio",
+      "name": "cutting-coupon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ia-comercio/cutting-coupon.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ia-comercio/cutting-coupon.png"
+      },
+      "source": "https://icons8.com/icon/set/cutting-coupon/ios-filled"
+    },
+    {
+      "id": "ia-comercio/diploma",
+      "area": "ia-comercio",
+      "name": "diploma",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ia-comercio/diploma.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ia-comercio/diploma.png"
+      },
+      "source": "https://icons8.com/icon/set/diploma/ios-filled"
+    },
+    {
+      "id": "ia-comercio/message-bot",
+      "area": "ia-comercio",
+      "name": "message-bot",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ia-comercio/message-bot.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ia-comercio/message-bot.png"
+      },
+      "source": "https://icons8.com/icon/set/message-bot/ios-filled"
+    },
+    {
+      "id": "ia-comercio/online-store",
+      "area": "ia-comercio",
+      "name": "online-store",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ia-comercio/online-store.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ia-comercio/online-store.png"
+      },
+      "source": "https://icons8.com/icon/set/online-store/ios-filled"
+    },
+    {
+      "id": "ia-comercio/price-tag",
+      "area": "ia-comercio",
+      "name": "price-tag",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ia-comercio/price-tag.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ia-comercio/price-tag.png"
+      },
+      "source": "https://icons8.com/icon/set/price-tag/ios-filled"
+    },
+    {
+      "id": "ia-comercio/receipt",
+      "area": "ia-comercio",
+      "name": "receipt",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ia-comercio/receipt.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ia-comercio/receipt.png"
+      },
+      "source": "https://icons8.com/icon/set/receipt/ios-filled"
+    },
+    {
+      "id": "ia-comercio/robot",
+      "area": "ia-comercio",
+      "name": "robot",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ia-comercio/robot.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ia-comercio/robot.png"
+      },
+      "source": "https://icons8.com/icon/set/robot/ios-filled"
+    },
+    {
+      "id": "ia-comercio/sell",
+      "area": "ia-comercio",
+      "name": "sell",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ia-comercio/sell.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ia-comercio/sell.png"
+      },
+      "source": "https://icons8.com/icon/set/sell/ios-filled"
+    },
+    {
+      "id": "ia-comercio/shopping-cart",
+      "area": "ia-comercio",
+      "name": "shopping-cart",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ia-comercio/shopping-cart.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ia-comercio/shopping-cart.png"
+      },
+      "source": "https://icons8.com/icon/set/shopping-cart/ios-filled"
+    },
+    {
+      "id": "ia-comercio/software-license",
+      "area": "ia-comercio",
+      "name": "software-license",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ia-comercio/software-license.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ia-comercio/software-license.png"
+      },
+      "source": "https://icons8.com/icon/set/software-license/ios-filled"
+    },
+    {
+      "id": "ia-comercio/sparkling",
+      "area": "ia-comercio",
+      "name": "sparkling",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ia-comercio/sparkling.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ia-comercio/sparkling.png"
+      },
+      "source": "https://icons8.com/icon/set/sparkling/ios-filled"
+    },
+    {
+      "id": "ia-comercio/wallet",
+      "area": "ia-comercio",
+      "name": "wallet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ia-comercio/wallet.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ia-comercio/wallet.png"
+      },
+      "source": "https://icons8.com/icon/set/wallet/ios-filled"
+    },
+    {
+      "id": "identidad/administrator-male",
+      "area": "identidad",
+      "name": "administrator-male",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/identidad/administrator-male.png",
+        "96": "/assets/icons/icons8/ios-filled/96/identidad/administrator-male.png"
+      },
+      "source": "https://icons8.com/icon/set/administrator-male/ios-filled"
+    },
+    {
+      "id": "identidad/approval",
+      "area": "identidad",
+      "name": "approval",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/identidad/approval.png",
+        "96": "/assets/icons/icons8/ios-filled/96/identidad/approval.png"
+      },
+      "source": "https://icons8.com/icon/set/approval/ios-filled"
+    },
+    {
+      "id": "identidad/cancel",
+      "area": "identidad",
+      "name": "cancel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/identidad/cancel.png",
+        "96": "/assets/icons/icons8/ios-filled/96/identidad/cancel.png"
+      },
+      "source": "https://icons8.com/icon/set/cancel/ios-filled"
+    },
+    {
+      "id": "identidad/counter",
+      "area": "identidad",
+      "name": "counter",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/identidad/counter.png",
+        "96": "/assets/icons/icons8/ios-filled/96/identidad/counter.png"
+      },
+      "source": "https://icons8.com/icon/set/counter/ios-filled"
+    },
+    {
+      "id": "identidad/expired",
+      "area": "identidad",
+      "name": "expired",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/identidad/expired.png",
+        "96": "/assets/icons/icons8/ios-filled/96/identidad/expired.png"
+      },
+      "source": "https://icons8.com/icon/set/expired/ios-filled"
+    },
+    {
+      "id": "identidad/face-id",
+      "area": "identidad",
+      "name": "face-id",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/identidad/face-id.png",
+        "96": "/assets/icons/icons8/ios-filled/96/identidad/face-id.png"
+      },
+      "source": "https://icons8.com/icon/set/face-id/ios-filled"
+    },
+    {
+      "id": "identidad/hourglass",
+      "area": "identidad",
+      "name": "hourglass",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/identidad/hourglass.png",
+        "96": "/assets/icons/icons8/ios-filled/96/identidad/hourglass.png"
+      },
+      "source": "https://icons8.com/icon/set/hourglass/ios-filled"
+    },
+    {
+      "id": "identidad/id-verified",
+      "area": "identidad",
+      "name": "id-verified",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/identidad/id-verified.png",
+        "96": "/assets/icons/icons8/ios-filled/96/identidad/id-verified.png"
+      },
+      "source": "https://icons8.com/icon/set/id-verified/ios-filled"
+    },
+    {
+      "id": "identidad/login-rounded-right",
+      "area": "identidad",
+      "name": "login-rounded-right",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/identidad/login-rounded-right.png",
+        "96": "/assets/icons/icons8/ios-filled/96/identidad/login-rounded-right.png"
+      },
+      "source": "https://icons8.com/icon/set/login-rounded-right/ios-filled"
+    },
+    {
+      "id": "identidad/logout-rounded",
+      "area": "identidad",
+      "name": "logout-rounded",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/identidad/logout-rounded.png",
+        "96": "/assets/icons/icons8/ios-filled/96/identidad/logout-rounded.png"
+      },
+      "source": "https://icons8.com/icon/set/logout-rounded/ios-filled"
+    },
+    {
+      "id": "identidad/restart",
+      "area": "identidad",
+      "name": "restart",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/identidad/restart.png",
+        "96": "/assets/icons/icons8/ios-filled/96/identidad/restart.png"
+      },
+      "source": "https://icons8.com/icon/set/restart/ios-filled"
+    },
+    {
+      "id": "identidad/security-pass",
+      "area": "identidad",
+      "name": "security-pass",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/identidad/security-pass.png",
+        "96": "/assets/icons/icons8/ios-filled/96/identidad/security-pass.png"
+      },
+      "source": "https://icons8.com/icon/set/security-pass/ios-filled"
+    },
+    {
+      "id": "identidad/sms-token",
+      "area": "identidad",
+      "name": "sms-token",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/identidad/sms-token.png",
+        "96": "/assets/icons/icons8/ios-filled/96/identidad/sms-token.png"
+      },
+      "source": "https://icons8.com/icon/set/sms-token/ios-filled"
+    },
+    {
+      "id": "identidad/speedometer",
+      "area": "identidad",
+      "name": "speedometer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/identidad/speedometer.png",
+        "96": "/assets/icons/icons8/ios-filled/96/identidad/speedometer.png"
+      },
+      "source": "https://icons8.com/icon/set/speedometer/ios-filled"
+    },
+    {
+      "id": "identidad/timer",
+      "area": "identidad",
+      "name": "timer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/identidad/timer.png",
+        "96": "/assets/icons/icons8/ios-filled/96/identidad/timer.png"
+      },
+      "source": "https://icons8.com/icon/set/timer/ios-filled"
+    },
+    {
+      "id": "identidad/user-group-man-man",
+      "area": "identidad",
+      "name": "user-group-man-man",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/identidad/user-group-man-man.png",
+        "96": "/assets/icons/icons8/ios-filled/96/identidad/user-group-man-man.png"
+      },
+      "source": "https://icons8.com/icon/set/user-group-man-man/ios-filled"
+    },
+    {
+      "id": "identidad/user",
+      "area": "identidad",
+      "name": "user",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/identidad/user.png",
+        "96": "/assets/icons/icons8/ios-filled/96/identidad/user.png"
+      },
+      "source": "https://icons8.com/icon/set/user/ios-filled"
+    },
+    {
+      "id": "identidad/verified-account",
+      "area": "identidad",
+      "name": "verified-account",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/identidad/verified-account.png",
+        "96": "/assets/icons/icons8/ios-filled/96/identidad/verified-account.png"
+      },
+      "source": "https://icons8.com/icon/set/verified-account/ios-filled"
+    }
+  ]
+}

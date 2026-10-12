@@ -167,3 +167,13 @@ The Toolbook "Cuaderno de IA" adapts the product ideas of Open Notebook: chat gr
 
 ## Biscuit tokens (storage unlock)
 - The unlock tokens follow the **Biscuit 3.x specification** (https://www.biscuitsec.org, https://github.com/biscuit-auth/biscuit, spec text under CC BY-SA/Apache terms of that project). `supabase/functions/hashcod-shared-cloud/biscuit.ts` is an original implementation of the needed subset (no Biscuit source code is copied or bundled). The official `biscuit-python` binding (Apache-2.0, https://github.com/biscuit-auth/biscuit-python) is used **only in the test suite** (`tests/tools/biscuit_oracle.py`) to cross-check compatibility; it is not part of the runtime.
+
+## Icons8
+
+Hashcod Codespace includes PNG icons from Icons8 (iOS Filled style) for interface elements.
+
+- Provider: Icons8
+- Source: https://icons8.com
+- Location: `assets/icons/icons8/`
+- Attribution: Icons by Icons8 (https://icons8.com)
+- Terms: used under the Icons8 license as interface elements of this platform; not redistributed as an icon set.

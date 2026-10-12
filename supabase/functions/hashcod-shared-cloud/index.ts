@@ -8,6 +8,7 @@ import { editorIdentity } from './editor-identity.ts';
 import { activePeriod } from './tokenization.ts';
 import { subscription, requirePro } from './subscription.ts';
 import { policyConsent } from './consent.ts';
+import { storageAdmin, storageUser } from './storage-quota.ts';
 
 // Shared file metadata is public; reads/deletions require the uploader code.
 // Tokenization contacts use a separate private ledger and signed admin sessions.
@@ -34,11 +35,20 @@ Deno.serve(async (request: Request) => {
     if (action === 'policy.consent') return await policyConsent(body);
     if (action === 'review.bridge') return await review(request, body);
     if (action === 'editor.identity') return await editorIdentity(request, body);
-    if (action === 'state' || action === 'state.read' || (action.startsWith('files.') && action !== 'files.list')) await requirePro(await activePeriod((body as any).token));
+    if (action.startsWith('storage.')) {
+      const sub = action.slice(8);
+      if (sub === 'inspect' || sub === 'issue') {      // administrator (signed admin ticket): same identity check as subscription.issue
+        const identity = await (await accessPeriod('status', body)).json();
+        return await storageAdmin(sub, identity.reference, body);
+      }
+      return await storageUser(sub, await activePeriod((body as any).token), body, request);
+    }
+    let owner = '';
+    if (action === 'state' || action === 'state.read' || (action.startsWith('files.') && action !== 'files.list')) { owner = await activePeriod((body as any).token); await requirePro(owner); }
     if (action === 'state' || action === 'state.read') return await sharedState(request, body, action === 'state.read');
-    if (action.startsWith('files.')) return await files(action.slice(6), request, body);
+    if (action.startsWith('files.')) return await files(action.slice(6), request, body, owner);
     fail(400, 'Unsupported action.');
   } catch (error: any) {
-    return json({ ok: false, error: error.status ? error.message : 'Shared cloud is temporarily unavailable.' }, error.status || 503);
+    return json({ ok: false, error: error.status ? error.message : 'Shared cloud is temporarily unavailable.', ...(error.code ? { code: error.code } : {}), ...(error.storage ? { storage: error.storage } : {}) }, error.status || 503);
   }
 });

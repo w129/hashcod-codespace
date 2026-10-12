@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { activationMessage, parseOrderMessage } from './checkout-data';
 import TokenizationTool from './TokenizationTool';
 import { PaymentsIcon, RequestsIcon } from './ProIcons';
+import StorageUnlockAdmin from './StorageUnlockAdmin';
 
 export default function SubscriptionAdmin() {
   const [open, setOpen] = useState(false), [authorized, setAuthorized] = useState(false);
@@ -59,5 +60,6 @@ export default function SubscriptionAdmin() {
         <div className="hco-admin-actions"><button type="button" onClick={copyCode} disabled={secondsLeft === 0}>{copied ? 'Copiado' : 'Copiar código'}</button>
           <a href={secondsLeft > 0 ? `https://wa.me/?text=${encodeURIComponent(activationMessage(result.code))}` : undefined} aria-disabled={secondsLeft === 0} target="_blank" rel="noopener noreferrer">Enviar por WhatsApp</a></div></div>}
     </form>}
+    {open && authorized && <StorageUnlockAdmin reference={reference} onReference={setReference} />}
   </div>;
 }

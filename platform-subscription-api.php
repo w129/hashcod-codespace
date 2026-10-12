@@ -21,6 +21,15 @@ if (($body['action'] ?? '')==='auth') {
     }
     unset($data['adminTicket']); hcsJson($data,$response['status']);
 }
+if (in_array($body['action'] ?? '', ['storage_inspect','storage_issue'], true)) {
+    // Storage unlock tokens: administrator only (signed admin ticket checked again by the edge function). Issuing needs the payment confirmation.
+    if (($body['action'] ?? '')==='storage_issue' && ($body['confirmedPayment'] ?? null)!==true) hcsJson(['ok'=>false,'error'=>'Confirma el pago recibido antes de emitir el token.'],400);
+    $ticket=tokenizationAdminTicket();
+    if ($ticket==='') hcsJson(['ok'=>false,'error'=>'Se requiere acceso administrativo.'],403);
+    $grant=$body['grantMiB'] ?? null;
+    hcsForwardResponse(hcsCall(($body['action'] ?? '')==='storage_issue' ? 'storage.issue' : 'storage.inspect',['token'=>$token,'adminTicket'=>$ticket,
+        'reference'=>is_string($body['reference'] ?? null)?$body['reference']:'','grantMiB'=>is_int($grant)?$grant:0]));
+}
 if (($body['action'] ?? '')!=='issue' || ($body['confirmedPayment'] ?? null)!==true) hcsJson(['ok'=>false,'error'=>'Confirma el pago recibido antes de emitir el código.'],400);
 $ticket=tokenizationAdminTicket();
 if ($ticket==='') hcsJson(['ok'=>false,'error'=>'Se requiere acceso administrativo.'],403);

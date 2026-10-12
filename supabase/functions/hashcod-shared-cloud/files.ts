@@ -1,9 +1,10 @@
 import { usdCents } from './file-value.ts';
+import { assertStorageRoom } from './storage-quota.ts';
 import { sql, json, fail, fileId, code, mac, equal, rate, bucket, storage, objectPath, ticket, openTicket, URL, MAX_FILE_BYTES } from './core.ts';
 function projection(row: any) {
   return { id: row.id, name: row.name, type: row.mime, size: Number(row.size), uploadedAt: new Date(row.created_at).toISOString(), cloud: true, totpProtected: true, accessProtection: 'access-code', priceUsdCents: row.price_usd_cents ?? null };
 }
-export async function files(action: string, request: Request, body: any) {
+export async function files(action: string, request: Request, body: any, owner = '') {
   if (action === 'list') {
     const rows = await sql`select id, name, mime, size, created_at, price_usd_cents from hashcod_shared.files where status = 'ready' order by created_at desc limit 500`;
     const deleted = await sql`select id from hashcod_shared.files where status = 'deleted' order by created_at desc limit 500`;
@@ -18,8 +19,12 @@ export async function files(action: string, request: Request, body: any) {
     await bucket();
     const hash = await mac('code|' + id + '|' + accessCode), object = 'files/' + id;
     // Reserve immutable identity/code before issuing a one-use upload URL.
-    const inserted = await sql`insert into hashcod_shared.files (id, name, mime, size, object_path, code_hash, status, price_usd_cents)
-      values (${id}, ${name}, ${mime}, ${size}, ${object}, ${hash}, 'pending', ${price}) on conflict (id) do nothing returning id`;
+    // The owner's storage is checked and the row reserved in one transaction (uploads of the same owner are serialised), so concurrent tabs cannot overrun the quota.
+    const inserted = await sql.begin(async tx => {
+      await assertStorageRoom(tx, owner, size, id);
+      return tx`insert into hashcod_shared.files (id, name, mime, size, object_path, code_hash, status, price_usd_cents, owner_id)
+        values (${id}, ${name}, ${mime}, ${size}, ${object}, ${hash}, 'pending', ${price}, ${owner}) on conflict (id) do nothing returning id`;
+    });
     if (!inserted.length) {
       const rows = await sql`select * from hashcod_shared.files where id = ${id}`;
       const row = rows[0];

@@ -77,6 +77,11 @@ async function prepareUpload(file,id,code,priceUsdCents){
   if(!response.ok||!payload.ok){
     var error=new Error(payload.error||'Could not prepare direct upload.');
     error.status=response.ok?502:response.status;
+    // Storage quota used up (HTTP 402): tell the Files window so it can block the upload and ask for the Biscuit unlock token.
+    if(response.status===402&&payload.code==='storage_quota'){
+      error.code='storage_quota';error.storage=payload.storage||null;
+      try{window.dispatchEvent(new CustomEvent('hashcod:storage-locked',{detail:{message:error.message,storage:error.storage}}));}catch(_){}
+    }
     throw error;
   }
   return payload;

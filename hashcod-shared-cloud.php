@@ -48,6 +48,16 @@ function hcsAction(string $route, string $method, array $body, array $query): ar
         $now = (int)round(microtime(true) * 1000);
         return ['state', ['entries' => [$key => ['value' => $content, 'updatedAt' => $now, 'deleted' => false]]], $key];
     }
+    if ($route === '/api/hashcod-shared-storage') {
+        // Storage quota: current numbers (GET) or redeem a Biscuit unlock token (POST). The edge function enforces the quota itself.
+        if ($method === 'GET') return ['storage.status', null];
+        if (strtolower(trim((string)($body['action'] ?? ''))) !== 'unlock') hcsJson(['ok' => false, 'error' => 'Unsupported storage action.'], 400);
+        $biscuit = $body['biscuit'] ?? null;
+        if (!is_string($biscuit) || strlen($biscuit) < 40 || strlen($biscuit) > 4096 || !preg_match('/^(?:biscuit:)?[A-Za-z0-9_=+\/-]+$/', trim($biscuit))) {
+            hcsJson(['ok' => false, 'error' => 'Pega el token Biscuit completo.'], 400);
+        }
+        return ['storage.unlock', ['biscuit' => trim($biscuit)]];
+    }
     $action = strtolower(trim((string)($query['action'] ?? 'list')));
     $allowed = ['list', 'prepare', 'complete', 'download', 'delete'];
     if (!in_array($action, $allowed, true)) hcsJson(['ok' => false, 'error' => 'Unsupported action.'], 400);

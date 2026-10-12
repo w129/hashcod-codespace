@@ -91,7 +91,7 @@ if (str_starts_with($bootstrapSyncPath, '/api/skill-chat/')) {
     $bootstrapController = __DIR__ . '/hashcod-file-vault.php';
 } elseif (in_array($bootstrapSyncPath, ['/hashcod-file-vault-fast-upload.php', '/api/hashcod-file-vault-fast-upload'], true)) {
     $bootstrapController = __DIR__ . '/hashcod-file-vault-fast-upload.php';
-} elseif (in_array($bootstrapSyncPath, ['/api/hashcod-shared-files', '/api/hashcod-shared-upload', '/api/hashcod-shared-state', '/api/hashcod-shared-text-editor'], true)) {
+} elseif (in_array($bootstrapSyncPath, ['/api/hashcod-shared-files', '/api/hashcod-shared-upload', '/api/hashcod-shared-state', '/api/hashcod-shared-text-editor', '/api/hashcod-shared-storage'], true)) {
     $bootstrapController = __DIR__ . '/hashcod-shared-cloud.php';
 }
 if ($bootstrapController !== null) {
@@ -303,7 +303,7 @@ if ($uri === '/hashcod-file-vault.php' || $uri === '/api/hashcod-file-vault') {
     require __DIR__ . '/hashcod-file-vault.php';
     exit;
 }
-if (in_array($uri, ['/api/hashcod-shared-files', '/api/hashcod-shared-upload', '/api/hashcod-shared-state', '/api/hashcod-shared-text-editor'], true)) {
+if (in_array($uri, ['/api/hashcod-shared-files', '/api/hashcod-shared-upload', '/api/hashcod-shared-state', '/api/hashcod-shared-text-editor', '/api/hashcod-shared-storage'], true)) {
     $_SERVER['HASHCOD_SHARED_ROUTE'] = $uri;
     require __DIR__ . '/hashcod-shared-cloud.php';
     exit;

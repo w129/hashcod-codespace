@@ -9,7 +9,7 @@ export async function subscriptionStatus(owner: string) {
 export async function requirePro(owner: string) {
   if ((await subscriptionStatus(owner)).tier !== 'pro') fail(403, 'Esta función requiere Hashcod Pro. Valida el código de tu pago.');
 }
-async function redeemRate(key: string, limit: number) {
+export async function redeemRate(key: string, limit: number) {
   const rows = await sql`insert into hashcod_shared.rate_limits(key,started,attempts) values (${key},now(),1)
     on conflict(key) do update set attempts=case when hashcod_shared.rate_limits.started<now()-interval '15 minutes' then 1 else hashcod_shared.rate_limits.attempts+1 end,
       started=case when hashcod_shared.rate_limits.started<now()-interval '15 minutes' then now() else hashcod_shared.rate_limits.started end returning attempts`;

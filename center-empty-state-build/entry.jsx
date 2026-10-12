@@ -23,6 +23,7 @@ import DrawdbTool from './DrawdbTool';
 import PackTool from './PackTool';
 import PiTool from './PiTool';
 import BashTool from './BashTool';
+import StorageQuota from './StorageQuota';
 import SealIcon from './SealIcon';
 import ReviewChat from './ReviewChat';
 import { ReviewIcon } from './ReviewIcons';
@@ -1710,6 +1711,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
                 <span className="hfv-eyebrow">Storage</span>
                 <h2>File vault</h2>
                 <p>Store any file type. Files remain available after reload.</p>
+                <div id="d5FileVaultMeterSlot" />
               </div>
               <button
                 id="d5FileVaultClose"
@@ -1870,6 +1872,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
 
   return (
     <>
+      {FILE_VAULT_SHARED && <StorageQuota active={open} />}
       <div className="hashcod-empty-state-actions-row">
       {actions}
       <button

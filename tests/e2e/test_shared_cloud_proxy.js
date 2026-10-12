@@ -42,6 +42,14 @@ async function main() {
       }
       res.setHeader('Content-Type','application/json');res.end(JSON.stringify(period));return;
     }
+    if (action==='storage.status') { res.setHeader('Content-Type','application/json'); res.end(JSON.stringify({ok:true,included:10485760,extra:0,allowed:10485760,used:10485760,remaining:0,locked:true})); return; }
+    if (action==='storage.unlock') {
+      assert.deepEqual(Object.keys(body).sort(),['biscuit','token'],'only the Biscuit and the HttpOnly identity may reach the quota ledger'); assert.equal(body.token,period.token);
+      res.setHeader('Content-Type','application/json');
+      if (body.biscuit!=='B'.repeat(60)) { res.statusCode=403; res.end(JSON.stringify({ok:false,error:'Token Biscuit no válido.'})); return; }
+      res.end(JSON.stringify({ok:true,unlocked:26214400,allowed:36700160,used:10485760,remaining:26214400,locked:false})); return;
+    }
+    if (action==='files.prepare') { res.writeHead(402,{'Content-Type':'application/json'}); res.end(JSON.stringify({ok:false,error:'Tu almacenamiento en la nube está agotado.',code:'storage_quota',storage:{allowed:10485760,used:10485760,requested:1}})); return; }
     if (action === 'files.download') {
       if (body.code !== 'chosen-code') {
         res.writeHead(401, { 'Content-Type': 'application/json' });
@@ -124,6 +132,24 @@ async function main() {
     const wrongCode = await post({ id: 'json', code: 'wrong' });
     assert.equal(wrongCode.status, 401);
     assert.equal((await wrongCode.json()).ok, false);
+    // storage quota: numbers, Biscuit redemption (validated before it leaves PHP) and the 402 from the edge function passing through intact
+    const storageUrl = base + '/api/hashcod-shared-storage', storagePost = (b, h = headers) => fetch(storageUrl, { method: 'POST', headers: { ...h, Cookie: cookie }, body: JSON.stringify(b) });
+    const quotaState = await fetch(storageUrl, { headers: { Cookie: cookie } }); assert.equal(quotaState.status, 200); assert.equal((await quotaState.json()).locked, true);
+    const beforeStorage = upstreamCalls;
+    for (const bad of [{ action: 'unlock', biscuit: 'short' }, { action: 'unlock', biscuit: {} }, { action: 'unlock', biscuit: 'B'.repeat(50) + '<script>' }, { action: 'other', biscuit: 'B'.repeat(60) }, { biscuit: 'B'.repeat(60) }, { action: 'unlock', biscuit: 'B'.repeat(5000) }]) assert.equal((await storagePost(bad)).status, 400);
+    assert.equal(upstreamCalls, beforeStorage, 'malformed unlock requests never reach the ledger');
+    assert.equal((await storagePost({ action: 'unlock', biscuit: 'B'.repeat(60) }, { ...headers, Origin: 'https://other.example' })).status, 403);
+    assert.equal((await storagePost({ action: 'unlock', biscuit: 'C'.repeat(60) })).status, 403);
+    const unlocked = await storagePost({ action: 'unlock', biscuit: 'B'.repeat(60) }); assert.equal(unlocked.status, 200); assert.equal((await unlocked.json()).locked, false);
+    const quotaRefusal = await fetch(base + '/api/hashcod-shared-upload?action=prepare', { method: 'POST', headers: { ...headers, Cookie: cookie }, body: JSON.stringify({ id: 'fv_quota12345', access_code: 'c', name: 'a.bin', size: 1 }) });
+    assert.equal(quotaRefusal.status, 402); const refusal = await quotaRefusal.json(); assert.equal(refusal.code, 'storage_quota'); assert.equal(refusal.storage.allowed, 10485760);
+    // administrator endpoints: the payment confirmation and the signed admin ticket are required before anything reaches the edge function
+    const adminPost = b => fetch(base + '/api/platform-subscription', { method: 'POST', headers: { ...headers, Cookie: cookie }, body: JSON.stringify(b) });
+    const beforeAdmin = upstreamCalls;
+    assert.equal((await adminPost({ action: 'storage_issue', reference: period.token.slice(0, 36), grantMiB: 25 })).status, 400, 'issuing needs the payment confirmation');
+    assert.equal((await adminPost({ action: 'storage_issue', reference: period.token.slice(0, 36), grantMiB: 25, confirmedPayment: true })).status, 403, 'issuing needs the administrator ticket');
+    assert.equal((await adminPost({ action: 'storage_inspect', reference: period.token.slice(0, 36) })).status, 403, 'inspecting needs the administrator ticket');
+    assert.equal(upstreamCalls, beforeAdmin, 'admin storage actions without a ticket never reach the edge function');
     const callsBeforeRejection = upstreamCalls;
     assert.equal((await post({}, { ...headers, Origin: 'https://other.example' })).status, 403);
     assert.equal((await post({}, { ...headers, 'Sec-Fetch-Site': 'cross-site' })).status, 403);
@@ -148,6 +174,7 @@ async function main() {
     assert(!JSON.stringify(result).includes(period.token),'Free identity must remain HttpOnly');
     console.log('Period PHP facade: HttpOnly identity, free-entry bounds/CSRF/privacy, expired API guards and legacy renewal OK');
     console.log('Shared PHP facade: exact JSON/text bytes, wrong-code errors and same-origin enforcement OK');
+    console.log('Storage quota PHP facade: status, validated Biscuit redemption and 402 pass-through OK');
   } finally {
     php.kill();
     await new Promise(resolve => upstream.close(resolve));

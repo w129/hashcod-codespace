@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Extractor de iconos Icons8 para Hashcod Codespace.
 //
-// Por cada icono: descarga PNG 48 y 96 px, descarga un PNG de 512 px solo para
+// Por cada icono: descarga PNG 48 y 96 px, descarga un PNG de 1600 px (el máximo disponible) solo para
 // vectorizarlo, y genera un SVG (potrace, color currentColor). Actualiza icons.json.
 //
 // Uso:
@@ -19,7 +19,7 @@ import potrace from "potrace";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const OUT = join(ROOT, "assets", "icons", "icons8");
 const SIZES = [48, 96];
-const TRACE_SIZE = 512;
+const TRACE_SIZE = 1600; // tamaño máximo que sirve img.icons8.com
 const NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 const args = process.argv.slice(2);

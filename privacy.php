@@ -423,6 +423,13 @@ function privacy_h(string $value): string {
             </section>
             <aside class="legal-note"><strong>ORIGEN DE LA PLANTILLA</strong><p><?= privacy_h($dpa['attribution']) ?></p></aside>
         </section>
+
+        <section id="third-party-credits" class="legal-references" aria-labelledby="credits-title">
+            <h2 id="credits-title">Créditos de terceros</h2>
+            <ul>
+                <li>Iconos de la plataforma: <a href="https://icons8.com" target="_blank" rel="noopener noreferrer">Icons by Icons8</a>.</li>
+            </ul>
+        </section>
     </article>
 
     <footer class="document-actions">

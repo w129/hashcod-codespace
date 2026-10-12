@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 6187,
+  "count": 6531,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -74248,6 +74248,4134 @@
       },
       "source": "https://icons8.com/icons/set/year-view--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/time-and-date/year-view.svg"
+    },
+    {
+      "id": "transport/10mph-speed-sign",
+      "area": "transport",
+      "name": "10mph-speed-sign",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/10mph-speed-sign.png",
+        "96": "/icons8-library/ios-filled/96/transport/10mph-speed-sign.png"
+      },
+      "source": "https://icons8.com/icons/set/10mph-speed-sign--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/10mph-speed-sign.svg"
+    },
+    {
+      "id": "transport/2x6-vehicle",
+      "area": "transport",
+      "name": "2x6-vehicle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/2x6-vehicle.png",
+        "96": "/icons8-library/ios-filled/96/transport/2x6-vehicle.png"
+      },
+      "source": "https://icons8.com/icons/set/2x6-vehicle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/2x6-vehicle.svg"
+    },
+    {
+      "id": "transport/3-wheel-scooter",
+      "area": "transport",
+      "name": "3-wheel-scooter",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/3-wheel-scooter.png",
+        "96": "/icons8-library/ios-filled/96/transport/3-wheel-scooter.png"
+      },
+      "source": "https://icons8.com/icons/set/3-wheel-scooter--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/3-wheel-scooter.svg"
+    },
+    {
+      "id": "transport/4x4-vehicle",
+      "area": "transport",
+      "name": "4x4-vehicle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/4x4-vehicle.png",
+        "96": "/icons8-library/ios-filled/96/transport/4x4-vehicle.png"
+      },
+      "source": "https://icons8.com/icons/set/4x4-vehicle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/4x4-vehicle.svg"
+    },
+    {
+      "id": "transport/8x8-vehicle",
+      "area": "transport",
+      "name": "8x8-vehicle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/8x8-vehicle.png",
+        "96": "/icons8-library/ios-filled/96/transport/8x8-vehicle.png"
+      },
+      "source": "https://icons8.com/icons/set/8x8-vehicle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/8x8-vehicle.svg"
+    },
+    {
+      "id": "transport/abs",
+      "area": "transport",
+      "name": "abs",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/abs.png",
+        "96": "/icons8-library/ios-filled/96/transport/abs.png"
+      },
+      "source": "https://icons8.com/icons/set/abs--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/abs.svg"
+    },
+    {
+      "id": "transport/air-recirculation--v2",
+      "area": "transport",
+      "name": "air-recirculation--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/air-recirculation--v2.png",
+        "96": "/icons8-library/ios-filled/96/transport/air-recirculation--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/air-recirculation--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/air-recirculation--v2.svg"
+    },
+    {
+      "id": "transport/air-suspension-warning--v2",
+      "area": "transport",
+      "name": "air-suspension-warning--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/air-suspension-warning--v2.png",
+        "96": "/icons8-library/ios-filled/96/transport/air-suspension-warning--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/air-suspension-warning--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/air-suspension-warning--v2.svg"
+    },
+    {
+      "id": "transport/airbag-off",
+      "area": "transport",
+      "name": "airbag-off",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/airbag-off.png",
+        "96": "/icons8-library/ios-filled/96/transport/airbag-off.png"
+      },
+      "source": "https://icons8.com/icons/set/airbag-off--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/airbag-off.svg"
+    },
+    {
+      "id": "transport/airbag-on",
+      "area": "transport",
+      "name": "airbag-on",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/airbag-on.png",
+        "96": "/icons8-library/ios-filled/96/transport/airbag-on.png"
+      },
+      "source": "https://icons8.com/icons/set/airbag-on--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/airbag-on.svg"
+    },
+    {
+      "id": "transport/aircraft-seat-aisle",
+      "area": "transport",
+      "name": "aircraft-seat-aisle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/aircraft-seat-aisle.png",
+        "96": "/icons8-library/ios-filled/96/transport/aircraft-seat-aisle.png"
+      },
+      "source": "https://icons8.com/icons/set/aircraft-seat-aisle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/aircraft-seat-aisle.svg"
+    },
+    {
+      "id": "transport/aircraft-seat-middle",
+      "area": "transport",
+      "name": "aircraft-seat-middle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/aircraft-seat-middle.png",
+        "96": "/icons8-library/ios-filled/96/transport/aircraft-seat-middle.png"
+      },
+      "source": "https://icons8.com/icons/set/aircraft-seat-middle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/aircraft-seat-middle.svg"
+    },
+    {
+      "id": "transport/aircraft-seat-window",
+      "area": "transport",
+      "name": "aircraft-seat-window",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/aircraft-seat-window.png",
+        "96": "/icons8-library/ios-filled/96/transport/aircraft-seat-window.png"
+      },
+      "source": "https://icons8.com/icons/set/aircraft-seat-window--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/aircraft-seat-window.svg"
+    },
+    {
+      "id": "transport/airplane-front-view",
+      "area": "transport",
+      "name": "airplane-front-view",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/airplane-front-view.png",
+        "96": "/icons8-library/ios-filled/96/transport/airplane-front-view.png"
+      },
+      "source": "https://icons8.com/icons/set/airplane-front-view--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/airplane-front-view.svg"
+    },
+    {
+      "id": "transport/airplane-landing",
+      "area": "transport",
+      "name": "airplane-landing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/airplane-landing.png",
+        "96": "/icons8-library/ios-filled/96/transport/airplane-landing.png"
+      },
+      "source": "https://icons8.com/icons/set/airplane-landing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/airplane-landing.svg"
+    },
+    {
+      "id": "transport/airplane-mode-off",
+      "area": "transport",
+      "name": "airplane-mode-off",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/airplane-mode-off.png",
+        "96": "/icons8-library/ios-filled/96/transport/airplane-mode-off.png"
+      },
+      "source": "https://icons8.com/icons/set/airplane-mode-off--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/airplane-mode-off.svg"
+    },
+    {
+      "id": "transport/airplane-mode-on",
+      "area": "transport",
+      "name": "airplane-mode-on",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/airplane-mode-on.png",
+        "96": "/icons8-library/ios-filled/96/transport/airplane-mode-on.png"
+      },
+      "source": "https://icons8.com/icons/set/airplane-mode-on--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/airplane-mode-on.svg"
+    },
+    {
+      "id": "transport/airplane-tail-fin",
+      "area": "transport",
+      "name": "airplane-tail-fin",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/airplane-tail-fin.png",
+        "96": "/icons8-library/ios-filled/96/transport/airplane-tail-fin.png"
+      },
+      "source": "https://icons8.com/icons/set/airplane-tail-fin--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/airplane-tail-fin.svg"
+    },
+    {
+      "id": "transport/airplane-take-off",
+      "area": "transport",
+      "name": "airplane-take-off",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/airplane-take-off.png",
+        "96": "/icons8-library/ios-filled/96/transport/airplane-take-off.png"
+      },
+      "source": "https://icons8.com/icons/set/airplane-take-off--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/airplane-take-off.svg"
+    },
+    {
+      "id": "transport/airplane-window-closed",
+      "area": "transport",
+      "name": "airplane-window-closed",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/airplane-window-closed.png",
+        "96": "/icons8-library/ios-filled/96/transport/airplane-window-closed.png"
+      },
+      "source": "https://icons8.com/icons/set/airplane-window-closed--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/airplane-window-closed.svg"
+    },
+    {
+      "id": "transport/airplane-window-open",
+      "area": "transport",
+      "name": "airplane-window-open",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/airplane-window-open.png",
+        "96": "/icons8-library/ios-filled/96/transport/airplane-window-open.png"
+      },
+      "source": "https://icons8.com/icons/set/airplane-window-open--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/airplane-window-open.svg"
+    },
+    {
+      "id": "transport/airport-transfer",
+      "area": "transport",
+      "name": "airport-transfer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/airport-transfer.png",
+        "96": "/icons8-library/ios-filled/96/transport/airport-transfer.png"
+      },
+      "source": "https://icons8.com/icons/set/airport-transfer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/airport-transfer.svg"
+    },
+    {
+      "id": "transport/airport",
+      "area": "transport",
+      "name": "airport",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/airport.png",
+        "96": "/icons8-library/ios-filled/96/transport/airport.png"
+      },
+      "source": "https://icons8.com/icons/set/airport--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/airport.svg"
+    },
+    {
+      "id": "transport/american-airlines",
+      "area": "transport",
+      "name": "american-airlines",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/american-airlines.png",
+        "96": "/icons8-library/ios-filled/96/transport/american-airlines.png"
+      },
+      "source": "https://icons8.com/icons/set/american-airlines--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/american-airlines.svg"
+    },
+    {
+      "id": "transport/amphibious-vehicle",
+      "area": "transport",
+      "name": "amphibious-vehicle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/amphibious-vehicle.png",
+        "96": "/icons8-library/ios-filled/96/transport/amphibious-vehicle.png"
+      },
+      "source": "https://icons8.com/icons/set/amphibious-vehicle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/amphibious-vehicle.svg"
+    },
+    {
+      "id": "transport/ark",
+      "area": "transport",
+      "name": "ark",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/ark.png",
+        "96": "/icons8-library/ios-filled/96/transport/ark.png"
+      },
+      "source": "https://icons8.com/icons/set/ark--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/ark.svg"
+    },
+    {
+      "id": "transport/atv",
+      "area": "transport",
+      "name": "atv",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/atv.png",
+        "96": "/icons8-library/ios-filled/96/transport/atv.png"
+      },
+      "source": "https://icons8.com/icons/set/atv--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/atv.svg"
+    },
+    {
+      "id": "transport/auto-rickshaw",
+      "area": "transport",
+      "name": "auto-rickshaw",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/auto-rickshaw.png",
+        "96": "/icons8-library/ios-filled/96/transport/auto-rickshaw.png"
+      },
+      "source": "https://icons8.com/icons/set/auto-rickshaw--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/auto-rickshaw.svg"
+    },
+    {
+      "id": "transport/autobahn",
+      "area": "transport",
+      "name": "autobahn",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/autobahn.png",
+        "96": "/icons8-library/ios-filled/96/transport/autobahn.png"
+      },
+      "source": "https://icons8.com/icons/set/autobahn--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/autobahn.svg"
+    },
+    {
+      "id": "transport/automatic-gearbox-warning--v2",
+      "area": "transport",
+      "name": "automatic-gearbox-warning--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/automatic-gearbox-warning--v2.png",
+        "96": "/icons8-library/ios-filled/96/transport/automatic-gearbox-warning--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/automatic-gearbox-warning--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/automatic-gearbox-warning--v2.svg"
+    },
+    {
+      "id": "transport/baby-car-seat",
+      "area": "transport",
+      "name": "baby-car-seat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/baby-car-seat.png",
+        "96": "/icons8-library/ios-filled/96/transport/baby-car-seat.png"
+      },
+      "source": "https://icons8.com/icons/set/baby-car-seat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/baby-car-seat.svg"
+    },
+    {
+      "id": "transport/bicycle-trailer",
+      "area": "transport",
+      "name": "bicycle-trailer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/bicycle-trailer.png",
+        "96": "/icons8-library/ios-filled/96/transport/bicycle-trailer.png"
+      },
+      "source": "https://icons8.com/icons/set/bicycle-trailer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/bicycle-trailer.svg"
+    },
+    {
+      "id": "transport/bicycle",
+      "area": "transport",
+      "name": "bicycle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/bicycle.png",
+        "96": "/icons8-library/ios-filled/96/transport/bicycle.png"
+      },
+      "source": "https://icons8.com/icons/set/bicycle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/bicycle.svg"
+    },
+    {
+      "id": "transport/bike-parking",
+      "area": "transport",
+      "name": "bike-parking",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/bike-parking.png",
+        "96": "/icons8-library/ios-filled/96/transport/bike-parking.png"
+      },
+      "source": "https://icons8.com/icons/set/bike-parking--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/bike-parking.svg"
+    },
+    {
+      "id": "transport/boarding-pass",
+      "area": "transport",
+      "name": "boarding-pass",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/boarding-pass.png",
+        "96": "/icons8-library/ios-filled/96/transport/boarding-pass.png"
+      },
+      "source": "https://icons8.com/icons/set/boarding-pass--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/boarding-pass.svg"
+    },
+    {
+      "id": "transport/boat-launch",
+      "area": "transport",
+      "name": "boat-launch",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/boat-launch.png",
+        "96": "/icons8-library/ios-filled/96/transport/boat-launch.png"
+      },
+      "source": "https://icons8.com/icons/set/boat-launch--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/boat-launch.svg"
+    },
+    {
+      "id": "transport/boat-returning-to-port",
+      "area": "transport",
+      "name": "boat-returning-to-port",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/boat-returning-to-port.png",
+        "96": "/icons8-library/ios-filled/96/transport/boat-returning-to-port.png"
+      },
+      "source": "https://icons8.com/icons/set/boat-returning-to-port--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/boat-returning-to-port.svg"
+    },
+    {
+      "id": "transport/booster-car-seat",
+      "area": "transport",
+      "name": "booster-car-seat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/booster-car-seat.png",
+        "96": "/icons8-library/ios-filled/96/transport/booster-car-seat.png"
+      },
+      "source": "https://icons8.com/icons/set/booster-car-seat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/booster-car-seat.svg"
+    },
+    {
+      "id": "transport/boot-open",
+      "area": "transport",
+      "name": "boot-open",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/boot-open.png",
+        "96": "/icons8-library/ios-filled/96/transport/boot-open.png"
+      },
+      "source": "https://icons8.com/icons/set/boot-open--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/boot-open.svg"
+    },
+    {
+      "id": "transport/brake-discs",
+      "area": "transport",
+      "name": "brake-discs",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/brake-discs.png",
+        "96": "/icons8-library/ios-filled/96/transport/brake-discs.png"
+      },
+      "source": "https://icons8.com/icons/set/brake-discs--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/brake-discs.svg"
+    },
+    {
+      "id": "transport/brake-pad-warning",
+      "area": "transport",
+      "name": "brake-pad-warning",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/brake-pad-warning.png",
+        "96": "/icons8-library/ios-filled/96/transport/brake-pad-warning.png"
+      },
+      "source": "https://icons8.com/icons/set/brake-pad-warning--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/brake-pad-warning.svg"
+    },
+    {
+      "id": "transport/break--v2",
+      "area": "transport",
+      "name": "break--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/break--v2.png",
+        "96": "/icons8-library/ios-filled/96/transport/break--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/break--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/break--v2.svg"
+    },
+    {
+      "id": "transport/break",
+      "area": "transport",
+      "name": "break",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/break.png",
+        "96": "/icons8-library/ios-filled/96/transport/break.png"
+      },
+      "source": "https://icons8.com/icons/set/break--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/break.svg"
+    },
+    {
+      "id": "transport/bulldozer",
+      "area": "transport",
+      "name": "bulldozer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/bulldozer.png",
+        "96": "/icons8-library/ios-filled/96/transport/bulldozer.png"
+      },
+      "source": "https://icons8.com/icons/set/bulldozer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/bulldozer.svg"
+    },
+    {
+      "id": "transport/bumpy-road-sign",
+      "area": "transport",
+      "name": "bumpy-road-sign",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/bumpy-road-sign.png",
+        "96": "/icons8-library/ios-filled/96/transport/bumpy-road-sign.png"
+      },
+      "source": "https://icons8.com/icons/set/bumpy-road-sign--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/bumpy-road-sign.svg"
+    },
+    {
+      "id": "transport/buoy",
+      "area": "transport",
+      "name": "buoy",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/buoy.png",
+        "96": "/icons8-library/ios-filled/96/transport/buoy.png"
+      },
+      "source": "https://icons8.com/icons/set/buoy--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/buoy.svg"
+    },
+    {
+      "id": "transport/bus-2",
+      "area": "transport",
+      "name": "bus-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/bus-2.png",
+        "96": "/icons8-library/ios-filled/96/transport/bus-2.png"
+      },
+      "source": "https://icons8.com/icons/set/bus-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/bus-2.svg"
+    },
+    {
+      "id": "transport/bus-depot",
+      "area": "transport",
+      "name": "bus-depot",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/bus-depot.png",
+        "96": "/icons8-library/ios-filled/96/transport/bus-depot.png"
+      },
+      "source": "https://icons8.com/icons/set/bus-depot--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/bus-depot.svg"
+    },
+    {
+      "id": "transport/bus-height",
+      "area": "transport",
+      "name": "bus-height",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/bus-height.png",
+        "96": "/icons8-library/ios-filled/96/transport/bus-height.png"
+      },
+      "source": "https://icons8.com/icons/set/bus-height--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/bus-height.svg"
+    },
+    {
+      "id": "transport/bus-length",
+      "area": "transport",
+      "name": "bus-length",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/bus-length.png",
+        "96": "/icons8-library/ios-filled/96/transport/bus-length.png"
+      },
+      "source": "https://icons8.com/icons/set/bus-length--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/bus-length.svg"
+    },
+    {
+      "id": "transport/bus-size",
+      "area": "transport",
+      "name": "bus-size",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/bus-size.png",
+        "96": "/icons8-library/ios-filled/96/transport/bus-size.png"
+      },
+      "source": "https://icons8.com/icons/set/bus-size--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/bus-size.svg"
+    },
+    {
+      "id": "transport/bus-width",
+      "area": "transport",
+      "name": "bus-width",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/bus-width.png",
+        "96": "/icons8-library/ios-filled/96/transport/bus-width.png"
+      },
+      "source": "https://icons8.com/icons/set/bus-width--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/bus-width.svg"
+    },
+    {
+      "id": "transport/bus",
+      "area": "transport",
+      "name": "bus",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/bus.png",
+        "96": "/icons8-library/ios-filled/96/transport/bus.png"
+      },
+      "source": "https://icons8.com/icons/set/bus--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/bus.svg"
+    },
+    {
+      "id": "transport/bus2",
+      "area": "transport",
+      "name": "bus2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/bus2.png",
+        "96": "/icons8-library/ios-filled/96/transport/bus2.png"
+      },
+      "source": "https://icons8.com/icons/set/bus2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/bus2.svg"
+    },
+    {
+      "id": "transport/cable-car",
+      "area": "transport",
+      "name": "cable-car",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/cable-car.png",
+        "96": "/icons8-library/ios-filled/96/transport/cable-car.png"
+      },
+      "source": "https://icons8.com/icons/set/cable-car--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/cable-car.svg"
+    },
+    {
+      "id": "transport/car-accident",
+      "area": "transport",
+      "name": "car-accident",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/car-accident.png",
+        "96": "/icons8-library/ios-filled/96/transport/car-accident.png"
+      },
+      "source": "https://icons8.com/icons/set/car-accident--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/car-accident.svg"
+    },
+    {
+      "id": "transport/car-badge",
+      "area": "transport",
+      "name": "car-badge",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/car-badge.png",
+        "96": "/icons8-library/ios-filled/96/transport/car-badge.png"
+      },
+      "source": "https://icons8.com/icons/set/car-badge--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/car-badge.svg"
+    },
+    {
+      "id": "transport/car-battery",
+      "area": "transport",
+      "name": "car-battery",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/car-battery.png",
+        "96": "/icons8-library/ios-filled/96/transport/car-battery.png"
+      },
+      "source": "https://icons8.com/icons/set/car-battery--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/car-battery.svg"
+    },
+    {
+      "id": "transport/car-crash",
+      "area": "transport",
+      "name": "car-crash",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/car-crash.png",
+        "96": "/icons8-library/ios-filled/96/transport/car-crash.png"
+      },
+      "source": "https://icons8.com/icons/set/car-crash--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/car-crash.svg"
+    },
+    {
+      "id": "transport/car-dealership-building",
+      "area": "transport",
+      "name": "car-dealership-building",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/car-dealership-building.png",
+        "96": "/icons8-library/ios-filled/96/transport/car-dealership-building.png"
+      },
+      "source": "https://icons8.com/icons/set/car-dealership-building--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/car-dealership-building.svg"
+    },
+    {
+      "id": "transport/car-fire",
+      "area": "transport",
+      "name": "car-fire",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/car-fire.png",
+        "96": "/icons8-library/ios-filled/96/transport/car-fire.png"
+      },
+      "source": "https://icons8.com/icons/set/car-fire--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/car-fire.svg"
+    },
+    {
+      "id": "transport/car-headlights",
+      "area": "transport",
+      "name": "car-headlights",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/car-headlights.png",
+        "96": "/icons8-library/ios-filled/96/transport/car-headlights.png"
+      },
+      "source": "https://icons8.com/icons/set/car-headlights--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/car-headlights.svg"
+    },
+    {
+      "id": "transport/car-insurance-card",
+      "area": "transport",
+      "name": "car-insurance-card",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/car-insurance-card.png",
+        "96": "/icons8-library/ios-filled/96/transport/car-insurance-card.png"
+      },
+      "source": "https://icons8.com/icons/set/car-insurance-card--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/car-insurance-card.svg"
+    },
+    {
+      "id": "transport/car-on-weight",
+      "area": "transport",
+      "name": "car-on-weight",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/car-on-weight.png",
+        "96": "/icons8-library/ios-filled/96/transport/car-on-weight.png"
+      },
+      "source": "https://icons8.com/icons/set/car-on-weight--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/car-on-weight.svg"
+    },
+    {
+      "id": "transport/car-racing",
+      "area": "transport",
+      "name": "car-racing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/car-racing.png",
+        "96": "/icons8-library/ios-filled/96/transport/car-racing.png"
+      },
+      "source": "https://icons8.com/icons/set/car-racing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/car-racing.svg"
+    },
+    {
+      "id": "transport/car-roof-box",
+      "area": "transport",
+      "name": "car-roof-box",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/car-roof-box.png",
+        "96": "/icons8-library/ios-filled/96/transport/car-roof-box.png"
+      },
+      "source": "https://icons8.com/icons/set/car-roof-box--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/car-roof-box.svg"
+    },
+    {
+      "id": "transport/car-seat",
+      "area": "transport",
+      "name": "car-seat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/car-seat.png",
+        "96": "/icons8-library/ios-filled/96/transport/car-seat.png"
+      },
+      "source": "https://icons8.com/icons/set/car-seat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/car-seat.svg"
+    },
+    {
+      "id": "transport/car-service",
+      "area": "transport",
+      "name": "car-service",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/car-service.png",
+        "96": "/icons8-library/ios-filled/96/transport/car-service.png"
+      },
+      "source": "https://icons8.com/icons/set/car-service--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/car-service.svg"
+    },
+    {
+      "id": "transport/car-top-view",
+      "area": "transport",
+      "name": "car-top-view",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/car-top-view.png",
+        "96": "/icons8-library/ios-filled/96/transport/car-top-view.png"
+      },
+      "source": "https://icons8.com/icons/set/car-top-view--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/car-top-view.svg"
+    },
+    {
+      "id": "transport/car-wipers",
+      "area": "transport",
+      "name": "car-wipers",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/car-wipers.png",
+        "96": "/icons8-library/ios-filled/96/transport/car-wipers.png"
+      },
+      "source": "https://icons8.com/icons/set/car-wipers--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/car-wipers.svg"
+    },
+    {
+      "id": "transport/car",
+      "area": "transport",
+      "name": "car",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/car.png",
+        "96": "/icons8-library/ios-filled/96/transport/car.png"
+      },
+      "source": "https://icons8.com/icons/set/car--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/car.svg"
+    },
+    {
+      "id": "transport/cargo-ship",
+      "area": "transport",
+      "name": "cargo-ship",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/cargo-ship.png",
+        "96": "/icons8-library/ios-filled/96/transport/cargo-ship.png"
+      },
+      "source": "https://icons8.com/icons/set/cargo-ship--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/cargo-ship.svg"
+    },
+    {
+      "id": "transport/carpool",
+      "area": "transport",
+      "name": "carpool",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/carpool.png",
+        "96": "/icons8-library/ios-filled/96/transport/carpool.png"
+      },
+      "source": "https://icons8.com/icons/set/carpool--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/carpool.svg"
+    },
+    {
+      "id": "transport/catalitic-converter-warning",
+      "area": "transport",
+      "name": "catalitic-converter-warning",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/catalitic-converter-warning.png",
+        "96": "/icons8-library/ios-filled/96/transport/catalitic-converter-warning.png"
+      },
+      "source": "https://icons8.com/icons/set/catalitic-converter-warning--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/catalitic-converter-warning.svg"
+    },
+    {
+      "id": "transport/checked-truck",
+      "area": "transport",
+      "name": "checked-truck",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/checked-truck.png",
+        "96": "/icons8-library/ios-filled/96/transport/checked-truck.png"
+      },
+      "source": "https://icons8.com/icons/set/checked-truck--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/checked-truck.svg"
+    },
+    {
+      "id": "transport/concrete-pump",
+      "area": "transport",
+      "name": "concrete-pump",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/concrete-pump.png",
+        "96": "/icons8-library/ios-filled/96/transport/concrete-pump.png"
+      },
+      "source": "https://icons8.com/icons/set/concrete-pump--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/concrete-pump.svg"
+    },
+    {
+      "id": "transport/congestion-charge",
+      "area": "transport",
+      "name": "congestion-charge",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/congestion-charge.png",
+        "96": "/icons8-library/ios-filled/96/transport/congestion-charge.png"
+      },
+      "source": "https://icons8.com/icons/set/congestion-charge--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/congestion-charge.svg"
+    },
+    {
+      "id": "transport/construction-worker",
+      "area": "transport",
+      "name": "construction-worker",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/construction-worker.png",
+        "96": "/icons8-library/ios-filled/96/transport/construction-worker.png"
+      },
+      "source": "https://icons8.com/icons/set/construction-worker--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/construction-worker.svg"
+    },
+    {
+      "id": "transport/container-truck",
+      "area": "transport",
+      "name": "container-truck",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/container-truck.png",
+        "96": "/icons8-library/ios-filled/96/transport/container-truck.png"
+      },
+      "source": "https://icons8.com/icons/set/container-truck--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/container-truck.svg"
+    },
+    {
+      "id": "transport/convertible-roof-warning--v2",
+      "area": "transport",
+      "name": "convertible-roof-warning--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/convertible-roof-warning--v2.png",
+        "96": "/icons8-library/ios-filled/96/transport/convertible-roof-warning--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/convertible-roof-warning--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/convertible-roof-warning--v2.svg"
+    },
+    {
+      "id": "transport/convertible",
+      "area": "transport",
+      "name": "convertible",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/convertible.png",
+        "96": "/icons8-library/ios-filled/96/transport/convertible.png"
+      },
+      "source": "https://icons8.com/icons/set/convertible--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/convertible.svg"
+    },
+    {
+      "id": "transport/crane-hook",
+      "area": "transport",
+      "name": "crane-hook",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/crane-hook.png",
+        "96": "/icons8-library/ios-filled/96/transport/crane-hook.png"
+      },
+      "source": "https://icons8.com/icons/set/crane-hook--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/crane-hook.svg"
+    },
+    {
+      "id": "transport/crane",
+      "area": "transport",
+      "name": "crane",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/crane.png",
+        "96": "/icons8-library/ios-filled/96/transport/crane.png"
+      },
+      "source": "https://icons8.com/icons/set/crane--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/crane.svg"
+    },
+    {
+      "id": "transport/crashed-car",
+      "area": "transport",
+      "name": "crashed-car",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/crashed-car.png",
+        "96": "/icons8-library/ios-filled/96/transport/crashed-car.png"
+      },
+      "source": "https://icons8.com/icons/set/crashed-car--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/crashed-car.svg"
+    },
+    {
+      "id": "transport/crossing",
+      "area": "transport",
+      "name": "crossing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/crossing.png",
+        "96": "/icons8-library/ios-filled/96/transport/crossing.png"
+      },
+      "source": "https://icons8.com/icons/set/crossing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/crossing.svg"
+    },
+    {
+      "id": "transport/crossroad",
+      "area": "transport",
+      "name": "crossroad",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/crossroad.png",
+        "96": "/icons8-library/ios-filled/96/transport/crossroad.png"
+      },
+      "source": "https://icons8.com/icons/set/crossroad--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/crossroad.svg"
+    },
+    {
+      "id": "transport/cruise-control-on--v2",
+      "area": "transport",
+      "name": "cruise-control-on--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/cruise-control-on--v2.png",
+        "96": "/icons8-library/ios-filled/96/transport/cruise-control-on--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/cruise-control-on--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/cruise-control-on--v2.svg"
+    },
+    {
+      "id": "transport/cruise-ship",
+      "area": "transport",
+      "name": "cruise-ship",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/cruise-ship.png",
+        "96": "/icons8-library/ios-filled/96/transport/cruise-ship.png"
+      },
+      "source": "https://icons8.com/icons/set/cruise-ship--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/cruise-ship.svg"
+    },
+    {
+      "id": "transport/cyclist-top-view",
+      "area": "transport",
+      "name": "cyclist-top-view",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/cyclist-top-view.png",
+        "96": "/icons8-library/ios-filled/96/transport/cyclist-top-view.png"
+      },
+      "source": "https://icons8.com/icons/set/cyclist-top-view--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/cyclist-top-view.svg"
+    },
+    {
+      "id": "transport/dash-camera",
+      "area": "transport",
+      "name": "dash-camera",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/dash-camera.png",
+        "96": "/icons8-library/ios-filled/96/transport/dash-camera.png"
+      },
+      "source": "https://icons8.com/icons/set/dash-camera--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/dash-camera.svg"
+    },
+    {
+      "id": "transport/dashboard",
+      "area": "transport",
+      "name": "dashboard",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/dashboard.png",
+        "96": "/icons8-library/ios-filled/96/transport/dashboard.png"
+      },
+      "source": "https://icons8.com/icons/set/dashboard--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/dashboard.svg"
+    },
+    {
+      "id": "transport/delete-ticket",
+      "area": "transport",
+      "name": "delete-ticket",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/delete-ticket.png",
+        "96": "/icons8-library/ios-filled/96/transport/delete-ticket.png"
+      },
+      "source": "https://icons8.com/icons/set/delete-ticket--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/delete-ticket.svg"
+    },
+    {
+      "id": "transport/deliver-food",
+      "area": "transport",
+      "name": "deliver-food",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/deliver-food.png",
+        "96": "/icons8-library/ios-filled/96/transport/deliver-food.png"
+      },
+      "source": "https://icons8.com/icons/set/deliver-food--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/deliver-food.svg"
+    },
+    {
+      "id": "transport/derailment-train",
+      "area": "transport",
+      "name": "derailment-train",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/derailment-train.png",
+        "96": "/icons8-library/ios-filled/96/transport/derailment-train.png"
+      },
+      "source": "https://icons8.com/icons/set/derailment-train--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/derailment-train.svg"
+    },
+    {
+      "id": "transport/diameter",
+      "area": "transport",
+      "name": "diameter",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/diameter.png",
+        "96": "/icons8-library/ios-filled/96/transport/diameter.png"
+      },
+      "source": "https://icons8.com/icons/set/diameter--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/diameter.svg"
+    },
+    {
+      "id": "transport/digger",
+      "area": "transport",
+      "name": "digger",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/digger.png",
+        "96": "/icons8-library/ios-filled/96/transport/digger.png"
+      },
+      "source": "https://icons8.com/icons/set/digger--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/digger.svg"
+    },
+    {
+      "id": "transport/dinghy",
+      "area": "transport",
+      "name": "dinghy",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/dinghy.png",
+        "96": "/icons8-library/ios-filled/96/transport/dinghy.png"
+      },
+      "source": "https://icons8.com/icons/set/dinghy--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/dinghy.svg"
+    },
+    {
+      "id": "transport/dirigible",
+      "area": "transport",
+      "name": "dirigible",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/dirigible.png",
+        "96": "/icons8-library/ios-filled/96/transport/dirigible.png"
+      },
+      "source": "https://icons8.com/icons/set/dirigible--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/dirigible.svg"
+    },
+    {
+      "id": "transport/dirt-bike",
+      "area": "transport",
+      "name": "dirt-bike",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/dirt-bike.png",
+        "96": "/icons8-library/ios-filled/96/transport/dirt-bike.png"
+      },
+      "source": "https://icons8.com/icons/set/dirt-bike--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/dirt-bike.svg"
+    },
+    {
+      "id": "transport/distance-warning--v2",
+      "area": "transport",
+      "name": "distance-warning--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/distance-warning--v2.png",
+        "96": "/icons8-library/ios-filled/96/transport/distance-warning--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/distance-warning--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/distance-warning--v2.svg"
+    },
+    {
+      "id": "transport/diver-helmet--v2",
+      "area": "transport",
+      "name": "diver-helmet--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/diver-helmet--v2.png",
+        "96": "/icons8-library/ios-filled/96/transport/diver-helmet--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/diver-helmet--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/diver-helmet--v2.svg"
+    },
+    {
+      "id": "transport/diver-helmet",
+      "area": "transport",
+      "name": "diver-helmet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/diver-helmet.png",
+        "96": "/icons8-library/ios-filled/96/transport/diver-helmet.png"
+      },
+      "source": "https://icons8.com/icons/set/diver-helmet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/diver-helmet.svg"
+    },
+    {
+      "id": "transport/door-ajar",
+      "area": "transport",
+      "name": "door-ajar",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/door-ajar.png",
+        "96": "/icons8-library/ios-filled/96/transport/door-ajar.png"
+      },
+      "source": "https://icons8.com/icons/set/door-ajar--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/door-ajar.svg"
+    },
+    {
+      "id": "transport/door-lock",
+      "area": "transport",
+      "name": "door-lock",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/door-lock.png",
+        "96": "/icons8-library/ios-filled/96/transport/door-lock.png"
+      },
+      "source": "https://icons8.com/icons/set/door-lock--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/door-lock.svg"
+    },
+    {
+      "id": "transport/double-decker-bus",
+      "area": "transport",
+      "name": "double-decker-bus",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/double-decker-bus.png",
+        "96": "/icons8-library/ios-filled/96/transport/double-decker-bus.png"
+      },
+      "source": "https://icons8.com/icons/set/double-decker-bus--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/double-decker-bus.svg"
+    },
+    {
+      "id": "transport/driving-guidelines",
+      "area": "transport",
+      "name": "driving-guidelines",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/driving-guidelines.png",
+        "96": "/icons8-library/ios-filled/96/transport/driving-guidelines.png"
+      },
+      "source": "https://icons8.com/icons/set/driving-guidelines--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/driving-guidelines.svg"
+    },
+    {
+      "id": "transport/driving",
+      "area": "transport",
+      "name": "driving",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/driving.png",
+        "96": "/icons8-library/ios-filled/96/transport/driving.png"
+      },
+      "source": "https://icons8.com/icons/set/driving--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/driving.svg"
+    },
+    {
+      "id": "transport/drone-with-camera",
+      "area": "transport",
+      "name": "drone-with-camera",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/drone-with-camera.png",
+        "96": "/icons8-library/ios-filled/96/transport/drone-with-camera.png"
+      },
+      "source": "https://icons8.com/icons/set/drone-with-camera--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/drone-with-camera.svg"
+    },
+    {
+      "id": "transport/dump-truck",
+      "area": "transport",
+      "name": "dump-truck",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/dump-truck.png",
+        "96": "/icons8-library/ios-filled/96/transport/dump-truck.png"
+      },
+      "source": "https://icons8.com/icons/set/dump-truck--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/dump-truck.svg"
+    },
+    {
+      "id": "transport/eco-driving-indicator--v2",
+      "area": "transport",
+      "name": "eco-driving-indicator--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/eco-driving-indicator--v2.png",
+        "96": "/icons8-library/ios-filled/96/transport/eco-driving-indicator--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/eco-driving-indicator--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/eco-driving-indicator--v2.svg"
+    },
+    {
+      "id": "transport/electric-bicycle",
+      "area": "transport",
+      "name": "electric-bicycle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/electric-bicycle.png",
+        "96": "/icons8-library/ios-filled/96/transport/electric-bicycle.png"
+      },
+      "source": "https://icons8.com/icons/set/electric-bicycle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/electric-bicycle.svg"
+    },
+    {
+      "id": "transport/electric-vehicle",
+      "area": "transport",
+      "name": "electric-vehicle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/electric-vehicle.png",
+        "96": "/icons8-library/ios-filled/96/transport/electric-vehicle.png"
+      },
+      "source": "https://icons8.com/icons/set/electric-vehicle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/electric-vehicle.svg"
+    },
+    {
+      "id": "transport/empty-tank",
+      "area": "transport",
+      "name": "empty-tank",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/empty-tank.png",
+        "96": "/icons8-library/ios-filled/96/transport/empty-tank.png"
+      },
+      "source": "https://icons8.com/icons/set/empty-tank--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/empty-tank.svg"
+    },
+    {
+      "id": "transport/engine-coolant",
+      "area": "transport",
+      "name": "engine-coolant",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/engine-coolant.png",
+        "96": "/icons8-library/ios-filled/96/transport/engine-coolant.png"
+      },
+      "source": "https://icons8.com/icons/set/engine-coolant--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/engine-coolant.svg"
+    },
+    {
+      "id": "transport/engine-oil-level",
+      "area": "transport",
+      "name": "engine-oil-level",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/engine-oil-level.png",
+        "96": "/icons8-library/ios-filled/96/transport/engine-oil-level.png"
+      },
+      "source": "https://icons8.com/icons/set/engine-oil-level--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/engine-oil-level.svg"
+    },
+    {
+      "id": "transport/engine",
+      "area": "transport",
+      "name": "engine",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/engine.png",
+        "96": "/icons8-library/ios-filled/96/transport/engine.png"
+      },
+      "source": "https://icons8.com/icons/set/engine--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/engine.svg"
+    },
+    {
+      "id": "transport/exhaust-pipe",
+      "area": "transport",
+      "name": "exhaust-pipe",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/exhaust-pipe.png",
+        "96": "/icons8-library/ios-filled/96/transport/exhaust-pipe.png"
+      },
+      "source": "https://icons8.com/icons/set/exhaust-pipe--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/exhaust-pipe.svg"
+    },
+    {
+      "id": "transport/f1-race-car-side-view",
+      "area": "transport",
+      "name": "f1-race-car-side-view",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/f1-race-car-side-view.png",
+        "96": "/icons8-library/ios-filled/96/transport/f1-race-car-side-view.png"
+      },
+      "source": "https://icons8.com/icons/set/f1-race-car-side-view--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/f1-race-car-side-view.svg"
+    },
+    {
+      "id": "transport/f1-race-car-top-veiw",
+      "area": "transport",
+      "name": "f1-race-car-top-veiw",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/f1-race-car-top-veiw.png",
+        "96": "/icons8-library/ios-filled/96/transport/f1-race-car-top-veiw.png"
+      },
+      "source": "https://icons8.com/icons/set/f1-race-car-top-veiw--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/f1-race-car-top-veiw.svg"
+    },
+    {
+      "id": "transport/fan-speed--v2",
+      "area": "transport",
+      "name": "fan-speed--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/fan-speed--v2.png",
+        "96": "/icons8-library/ios-filled/96/transport/fan-speed--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/fan-speed--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/fan-speed--v2.svg"
+    },
+    {
+      "id": "transport/ferry",
+      "area": "transport",
+      "name": "ferry",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/ferry.png",
+        "96": "/icons8-library/ios-filled/96/transport/ferry.png"
+      },
+      "source": "https://icons8.com/icons/set/ferry--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/ferry.svg"
+    },
+    {
+      "id": "transport/fiat-500",
+      "area": "transport",
+      "name": "fiat-500",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/fiat-500.png",
+        "96": "/icons8-library/ios-filled/96/transport/fiat-500.png"
+      },
+      "source": "https://icons8.com/icons/set/fiat-500--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/fiat-500.svg"
+    },
+    {
+      "id": "transport/finnair-airlines",
+      "area": "transport",
+      "name": "finnair-airlines",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/finnair-airlines.png",
+        "96": "/icons8-library/ios-filled/96/transport/finnair-airlines.png"
+      },
+      "source": "https://icons8.com/icons/set/finnair-airlines--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/finnair-airlines.svg"
+    },
+    {
+      "id": "transport/fire-truck",
+      "area": "transport",
+      "name": "fire-truck",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/fire-truck.png",
+        "96": "/icons8-library/ios-filled/96/transport/fire-truck.png"
+      },
+      "source": "https://icons8.com/icons/set/fire-truck--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/fire-truck.svg"
+    },
+    {
+      "id": "transport/flat-tire",
+      "area": "transport",
+      "name": "flat-tire",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/flat-tire.png",
+        "96": "/icons8-library/ios-filled/96/transport/flat-tire.png"
+      },
+      "source": "https://icons8.com/icons/set/flat-tire--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/flat-tire.svg"
+    },
+    {
+      "id": "transport/flight-seat",
+      "area": "transport",
+      "name": "flight-seat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/flight-seat.png",
+        "96": "/icons8-library/ios-filled/96/transport/flight-seat.png"
+      },
+      "source": "https://icons8.com/icons/set/flight-seat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/flight-seat.svg"
+    },
+    {
+      "id": "transport/flood-car",
+      "area": "transport",
+      "name": "flood-car",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/flood-car.png",
+        "96": "/icons8-library/ios-filled/96/transport/flood-car.png"
+      },
+      "source": "https://icons8.com/icons/set/flood-car--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/flood-car.svg"
+    },
+    {
+      "id": "transport/floor-scrubber",
+      "area": "transport",
+      "name": "floor-scrubber",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/floor-scrubber.png",
+        "96": "/icons8-library/ios-filled/96/transport/floor-scrubber.png"
+      },
+      "source": "https://icons8.com/icons/set/floor-scrubber--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/floor-scrubber.svg"
+    },
+    {
+      "id": "transport/fog-lamp",
+      "area": "transport",
+      "name": "fog-lamp",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/fog-lamp.png",
+        "96": "/icons8-library/ios-filled/96/transport/fog-lamp.png"
+      },
+      "source": "https://icons8.com/icons/set/fog-lamp--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/fog-lamp.svg"
+    },
+    {
+      "id": "transport/forwarder",
+      "area": "transport",
+      "name": "forwarder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/forwarder.png",
+        "96": "/icons8-library/ios-filled/96/transport/forwarder.png"
+      },
+      "source": "https://icons8.com/icons/set/forwarder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/forwarder.svg"
+    },
+    {
+      "id": "transport/fresh-air--v2",
+      "area": "transport",
+      "name": "fresh-air--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/fresh-air--v2.png",
+        "96": "/icons8-library/ios-filled/96/transport/fresh-air--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/fresh-air--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/fresh-air--v2.svg"
+    },
+    {
+      "id": "transport/frost-warning--v2",
+      "area": "transport",
+      "name": "frost-warning--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/frost-warning--v2.png",
+        "96": "/icons8-library/ios-filled/96/transport/frost-warning--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/frost-warning--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/frost-warning--v2.svg"
+    },
+    {
+      "id": "transport/fuel-filter-warning--v2",
+      "area": "transport",
+      "name": "fuel-filter-warning--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/fuel-filter-warning--v2.png",
+        "96": "/icons8-library/ios-filled/96/transport/fuel-filter-warning--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/fuel-filter-warning--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/fuel-filter-warning--v2.svg"
+    },
+    {
+      "id": "transport/full-tank",
+      "area": "transport",
+      "name": "full-tank",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/full-tank.png",
+        "96": "/icons8-library/ios-filled/96/transport/full-tank.png"
+      },
+      "source": "https://icons8.com/icons/set/full-tank--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/full-tank.svg"
+    },
+    {
+      "id": "transport/full-track-vehicle",
+      "area": "transport",
+      "name": "full-track-vehicle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/full-track-vehicle.png",
+        "96": "/icons8-library/ios-filled/96/transport/full-track-vehicle.png"
+      },
+      "source": "https://icons8.com/icons/set/full-track-vehicle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/full-track-vehicle.svg"
+    },
+    {
+      "id": "transport/funicular",
+      "area": "transport",
+      "name": "funicular",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/funicular.png",
+        "96": "/icons8-library/ios-filled/96/transport/funicular.png"
+      },
+      "source": "https://icons8.com/icons/set/funicular--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/funicular.svg"
+    },
+    {
+      "id": "transport/gas-pump",
+      "area": "transport",
+      "name": "gas-pump",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/gas-pump.png",
+        "96": "/icons8-library/ios-filled/96/transport/gas-pump.png"
+      },
+      "source": "https://icons8.com/icons/set/gas-pump--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/gas-pump.svg"
+    },
+    {
+      "id": "transport/gasoline-refill",
+      "area": "transport",
+      "name": "gasoline-refill",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/gasoline-refill.png",
+        "96": "/icons8-library/ios-filled/96/transport/gasoline-refill.png"
+      },
+      "source": "https://icons8.com/icons/set/gasoline-refill--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/gasoline-refill.svg"
+    },
+    {
+      "id": "transport/gear-stick",
+      "area": "transport",
+      "name": "gear-stick",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/gear-stick.png",
+        "96": "/icons8-library/ios-filled/96/transport/gear-stick.png"
+      },
+      "source": "https://icons8.com/icons/set/gear-stick--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/gear-stick.svg"
+    },
+    {
+      "id": "transport/give-way-signpost",
+      "area": "transport",
+      "name": "give-way-signpost",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/give-way-signpost.png",
+        "96": "/icons8-library/ios-filled/96/transport/give-way-signpost.png"
+      },
+      "source": "https://icons8.com/icons/set/give-way-signpost--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/give-way-signpost.svg"
+    },
+    {
+      "id": "transport/give-way",
+      "area": "transport",
+      "name": "give-way",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/give-way.png",
+        "96": "/icons8-library/ios-filled/96/transport/give-way.png"
+      },
+      "source": "https://icons8.com/icons/set/give-way--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/give-way.svg"
+    },
+    {
+      "id": "transport/giving-tickets",
+      "area": "transport",
+      "name": "giving-tickets",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/giving-tickets.png",
+        "96": "/icons8-library/ios-filled/96/transport/giving-tickets.png"
+      },
+      "source": "https://icons8.com/icons/set/giving-tickets--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/giving-tickets.svg"
+    },
+    {
+      "id": "transport/glow-plug",
+      "area": "transport",
+      "name": "glow-plug",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/glow-plug.png",
+        "96": "/icons8-library/ios-filled/96/transport/glow-plug.png"
+      },
+      "source": "https://icons8.com/icons/set/glow-plug--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/glow-plug.svg"
+    },
+    {
+      "id": "transport/go-kart",
+      "area": "transport",
+      "name": "go-kart",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/go-kart.png",
+        "96": "/icons8-library/ios-filled/96/transport/go-kart.png"
+      },
+      "source": "https://icons8.com/icons/set/go-kart--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/go-kart.svg"
+    },
+    {
+      "id": "transport/go",
+      "area": "transport",
+      "name": "go",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/go.png",
+        "96": "/icons8-library/ios-filled/96/transport/go.png"
+      },
+      "source": "https://icons8.com/icons/set/go--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/go.svg"
+    },
+    {
+      "id": "transport/golf-cart",
+      "area": "transport",
+      "name": "golf-cart",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/golf-cart.png",
+        "96": "/icons8-library/ios-filled/96/transport/golf-cart.png"
+      },
+      "source": "https://icons8.com/icons/set/golf-cart--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/golf-cart.svg"
+    },
+    {
+      "id": "transport/gondola",
+      "area": "transport",
+      "name": "gondola",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/gondola.png",
+        "96": "/icons8-library/ios-filled/96/transport/gondola.png"
+      },
+      "source": "https://icons8.com/icons/set/gondola--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/gondola.svg"
+    },
+    {
+      "id": "transport/ground-transportation",
+      "area": "transport",
+      "name": "ground-transportation",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/ground-transportation.png",
+        "96": "/icons8-library/ios-filled/96/transport/ground-transportation.png"
+      },
+      "source": "https://icons8.com/icons/set/ground-transportation--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/ground-transportation.svg"
+    },
+    {
+      "id": "transport/hail-damage--v2",
+      "area": "transport",
+      "name": "hail-damage--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/hail-damage--v2.png",
+        "96": "/icons8-library/ios-filled/96/transport/hail-damage--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/hail-damage--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/hail-damage--v2.svg"
+    },
+    {
+      "id": "transport/half-track-vehicle",
+      "area": "transport",
+      "name": "half-track-vehicle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/half-track-vehicle.png",
+        "96": "/icons8-library/ios-filled/96/transport/half-track-vehicle.png"
+      },
+      "source": "https://icons8.com/icons/set/half-track-vehicle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/half-track-vehicle.svg"
+    },
+    {
+      "id": "transport/harvester",
+      "area": "transport",
+      "name": "harvester",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/harvester.png",
+        "96": "/icons8-library/ios-filled/96/transport/harvester.png"
+      },
+      "source": "https://icons8.com/icons/set/harvester--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/harvester.svg"
+    },
+    {
+      "id": "transport/hatchback",
+      "area": "transport",
+      "name": "hatchback",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/hatchback.png",
+        "96": "/icons8-library/ios-filled/96/transport/hatchback.png"
+      },
+      "source": "https://icons8.com/icons/set/hatchback--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/hatchback.svg"
+    },
+    {
+      "id": "transport/hazard-warning-flasher--v2",
+      "area": "transport",
+      "name": "hazard-warning-flasher--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/hazard-warning-flasher--v2.png",
+        "96": "/icons8-library/ios-filled/96/transport/hazard-warning-flasher--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/hazard-warning-flasher--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/hazard-warning-flasher--v2.svg"
+    },
+    {
+      "id": "transport/headlight",
+      "area": "transport",
+      "name": "headlight",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/headlight.png",
+        "96": "/icons8-library/ios-filled/96/transport/headlight.png"
+      },
+      "source": "https://icons8.com/icons/set/headlight--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/headlight.svg"
+    },
+    {
+      "id": "transport/helicopter",
+      "area": "transport",
+      "name": "helicopter",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/helicopter.png",
+        "96": "/icons8-library/ios-filled/96/transport/helicopter.png"
+      },
+      "source": "https://icons8.com/icons/set/helicopter--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/helicopter.svg"
+    },
+    {
+      "id": "transport/high-speed-train",
+      "area": "transport",
+      "name": "high-speed-train",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/high-speed-train.png",
+        "96": "/icons8-library/ios-filled/96/transport/high-speed-train.png"
+      },
+      "source": "https://icons8.com/icons/set/high-speed-train--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/high-speed-train.svg"
+    },
+    {
+      "id": "transport/highway",
+      "area": "transport",
+      "name": "highway",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/highway.png",
+        "96": "/icons8-library/ios-filled/96/transport/highway.png"
+      },
+      "source": "https://icons8.com/icons/set/highway--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/highway.svg"
+    },
+    {
+      "id": "transport/hill-descent-control--v2",
+      "area": "transport",
+      "name": "hill-descent-control--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/hill-descent-control--v2.png",
+        "96": "/icons8-library/ios-filled/96/transport/hill-descent-control--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/hill-descent-control--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/hill-descent-control--v2.svg"
+    },
+    {
+      "id": "transport/horses-sign",
+      "area": "transport",
+      "name": "horses-sign",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/horses-sign.png",
+        "96": "/icons8-library/ios-filled/96/transport/horses-sign.png"
+      },
+      "source": "https://icons8.com/icons/set/horses-sign--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/horses-sign.svg"
+    },
+    {
+      "id": "transport/hummer",
+      "area": "transport",
+      "name": "hummer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/hummer.png",
+        "96": "/icons8-library/ios-filled/96/transport/hummer.png"
+      },
+      "source": "https://icons8.com/icons/set/hummer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/hummer.svg"
+    },
+    {
+      "id": "transport/hybrid",
+      "area": "transport",
+      "name": "hybrid",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/hybrid.png",
+        "96": "/icons8-library/ios-filled/96/transport/hybrid.png"
+      },
+      "source": "https://icons8.com/icons/set/hybrid--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/hybrid.svg"
+    },
+    {
+      "id": "transport/ignition-switch-warning--v2",
+      "area": "transport",
+      "name": "ignition-switch-warning--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/ignition-switch-warning--v2.png",
+        "96": "/icons8-library/ios-filled/96/transport/ignition-switch-warning--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/ignition-switch-warning--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/ignition-switch-warning--v2.svg"
+    },
+    {
+      "id": "transport/illumination-brightness",
+      "area": "transport",
+      "name": "illumination-brightness",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/illumination-brightness.png",
+        "96": "/icons8-library/ios-filled/96/transport/illumination-brightness.png"
+      },
+      "source": "https://icons8.com/icons/set/illumination-brightness--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/illumination-brightness.svg"
+    },
+    {
+      "id": "transport/impact-attenuator",
+      "area": "transport",
+      "name": "impact-attenuator",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/impact-attenuator.png",
+        "96": "/icons8-library/ios-filled/96/transport/impact-attenuator.png"
+      },
+      "source": "https://icons8.com/icons/set/impact-attenuator--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/impact-attenuator.svg"
+    },
+    {
+      "id": "transport/interstate-plow-truck",
+      "area": "transport",
+      "name": "interstate-plow-truck",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/interstate-plow-truck.png",
+        "96": "/icons8-library/ios-filled/96/transport/interstate-plow-truck.png"
+      },
+      "source": "https://icons8.com/icons/set/interstate-plow-truck--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/interstate-plow-truck.svg"
+    },
+    {
+      "id": "transport/interstate-truck",
+      "area": "transport",
+      "name": "interstate-truck",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/interstate-truck.png",
+        "96": "/icons8-library/ios-filled/96/transport/interstate-truck.png"
+      },
+      "source": "https://icons8.com/icons/set/interstate-truck--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/interstate-truck.svg"
+    },
+    {
+      "id": "transport/itinerary",
+      "area": "transport",
+      "name": "itinerary",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/itinerary.png",
+        "96": "/icons8-library/ios-filled/96/transport/itinerary.png"
+      },
+      "source": "https://icons8.com/icons/set/itinerary--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/itinerary.svg"
+    },
+    {
+      "id": "transport/japanese-bullet-train",
+      "area": "transport",
+      "name": "japanese-bullet-train",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/japanese-bullet-train.png",
+        "96": "/icons8-library/ios-filled/96/transport/japanese-bullet-train.png"
+      },
+      "source": "https://icons8.com/icons/set/japanese-bullet-train--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/japanese-bullet-train.svg"
+    },
+    {
+      "id": "transport/jet-engine-transportation-cradle",
+      "area": "transport",
+      "name": "jet-engine-transportation-cradle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/jet-engine-transportation-cradle.png",
+        "96": "/icons8-library/ios-filled/96/transport/jet-engine-transportation-cradle.png"
+      },
+      "source": "https://icons8.com/icons/set/jet-engine-transportation-cradle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/jet-engine-transportation-cradle.svg"
+    },
+    {
+      "id": "transport/jet-engine",
+      "area": "transport",
+      "name": "jet-engine",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/jet-engine.png",
+        "96": "/icons8-library/ios-filled/96/transport/jet-engine.png"
+      },
+      "source": "https://icons8.com/icons/set/jet-engine--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/jet-engine.svg"
+    },
+    {
+      "id": "transport/jetpack",
+      "area": "transport",
+      "name": "jetpack",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/jetpack.png",
+        "96": "/icons8-library/ios-filled/96/transport/jetpack.png"
+      },
+      "source": "https://icons8.com/icons/set/jetpack--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/jetpack.svg"
+    },
+    {
+      "id": "transport/key-exchange",
+      "area": "transport",
+      "name": "key-exchange",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/key-exchange.png",
+        "96": "/icons8-library/ios-filled/96/transport/key-exchange.png"
+      },
+      "source": "https://icons8.com/icons/set/key-exchange--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/key-exchange.svg"
+    },
+    {
+      "id": "transport/key-fob-battery-low",
+      "area": "transport",
+      "name": "key-fob-battery-low",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/key-fob-battery-low.png",
+        "96": "/icons8-library/ios-filled/96/transport/key-fob-battery-low.png"
+      },
+      "source": "https://icons8.com/icons/set/key-fob-battery-low--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/key-fob-battery-low.svg"
+    },
+    {
+      "id": "transport/key-not-in-vehicle",
+      "area": "transport",
+      "name": "key-not-in-vehicle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/key-not-in-vehicle.png",
+        "96": "/icons8-library/ios-filled/96/transport/key-not-in-vehicle.png"
+      },
+      "source": "https://icons8.com/icons/set/key-not-in-vehicle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/key-not-in-vehicle.svg"
+    },
+    {
+      "id": "transport/launched-rocket",
+      "area": "transport",
+      "name": "launched-rocket",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/launched-rocket.png",
+        "96": "/icons8-library/ios-filled/96/transport/launched-rocket.png"
+      },
+      "source": "https://icons8.com/icons/set/launched-rocket--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/launched-rocket.svg"
+    },
+    {
+      "id": "transport/licence-plate",
+      "area": "transport",
+      "name": "licence-plate",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/licence-plate.png",
+        "96": "/icons8-library/ios-filled/96/transport/licence-plate.png"
+      },
+      "source": "https://icons8.com/icons/set/licence-plate--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/licence-plate.svg"
+    },
+    {
+      "id": "transport/lifeboat",
+      "area": "transport",
+      "name": "lifeboat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/lifeboat.png",
+        "96": "/icons8-library/ios-filled/96/transport/lifeboat.png"
+      },
+      "source": "https://icons8.com/icons/set/lifeboat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/lifeboat.svg"
+    },
+    {
+      "id": "transport/limousine-car",
+      "area": "transport",
+      "name": "limousine-car",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/limousine-car.png",
+        "96": "/icons8-library/ios-filled/96/transport/limousine-car.png"
+      },
+      "source": "https://icons8.com/icons/set/limousine-car--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/limousine-car.svg"
+    },
+    {
+      "id": "transport/loading-truck",
+      "area": "transport",
+      "name": "loading-truck",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/loading-truck.png",
+        "96": "/icons8-library/ios-filled/96/transport/loading-truck.png"
+      },
+      "source": "https://icons8.com/icons/set/loading-truck--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/loading-truck.svg"
+    },
+    {
+      "id": "transport/maglev-vehicle",
+      "area": "transport",
+      "name": "maglev-vehicle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/maglev-vehicle.png",
+        "96": "/icons8-library/ios-filled/96/transport/maglev-vehicle.png"
+      },
+      "source": "https://icons8.com/icons/set/maglev-vehicle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/maglev-vehicle.svg"
+    },
+    {
+      "id": "transport/maintenance",
+      "area": "transport",
+      "name": "maintenance",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/maintenance.png",
+        "96": "/icons8-library/ios-filled/96/transport/maintenance.png"
+      },
+      "source": "https://icons8.com/icons/set/maintenance--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/maintenance.svg"
+    },
+    {
+      "id": "transport/maximum-speed",
+      "area": "transport",
+      "name": "maximum-speed",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/maximum-speed.png",
+        "96": "/icons8-library/ios-filled/96/transport/maximum-speed.png"
+      },
+      "source": "https://icons8.com/icons/set/maximum-speed--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/maximum-speed.svg"
+    },
+    {
+      "id": "transport/merge",
+      "area": "transport",
+      "name": "merge",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/merge.png",
+        "96": "/icons8-library/ios-filled/96/transport/merge.png"
+      },
+      "source": "https://icons8.com/icons/set/merge--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/merge.svg"
+    },
+    {
+      "id": "transport/milestone",
+      "area": "transport",
+      "name": "milestone",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/milestone.png",
+        "96": "/icons8-library/ios-filled/96/transport/milestone.png"
+      },
+      "source": "https://icons8.com/icons/set/milestone--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/milestone.svg"
+    },
+    {
+      "id": "transport/mobile-unit--v2",
+      "area": "transport",
+      "name": "mobile-unit--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/mobile-unit--v2.png",
+        "96": "/icons8-library/ios-filled/96/transport/mobile-unit--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/mobile-unit--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/mobile-unit--v2.svg"
+    },
+    {
+      "id": "transport/mobile-unit--v3",
+      "area": "transport",
+      "name": "mobile-unit--v3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/mobile-unit--v3.png",
+        "96": "/icons8-library/ios-filled/96/transport/mobile-unit--v3.png"
+      },
+      "source": "https://icons8.com/icons/set/mobile-unit--v3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/mobile-unit--v3.svg"
+    },
+    {
+      "id": "transport/mobile-unit",
+      "area": "transport",
+      "name": "mobile-unit",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/mobile-unit.png",
+        "96": "/icons8-library/ios-filled/96/transport/mobile-unit.png"
+      },
+      "source": "https://icons8.com/icons/set/mobile-unit--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/mobile-unit.svg"
+    },
+    {
+      "id": "transport/mooring-bollard",
+      "area": "transport",
+      "name": "mooring-bollard",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/mooring-bollard.png",
+        "96": "/icons8-library/ios-filled/96/transport/mooring-bollard.png"
+      },
+      "source": "https://icons8.com/icons/set/mooring-bollard--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/mooring-bollard.svg"
+    },
+    {
+      "id": "transport/mot",
+      "area": "transport",
+      "name": "mot",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/mot.png",
+        "96": "/icons8-library/ios-filled/96/transport/mot.png"
+      },
+      "source": "https://icons8.com/icons/set/mot--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/mot.svg"
+    },
+    {
+      "id": "transport/motocar",
+      "area": "transport",
+      "name": "motocar",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/motocar.png",
+        "96": "/icons8-library/ios-filled/96/transport/motocar.png"
+      },
+      "source": "https://icons8.com/icons/set/motocar--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/motocar.svg"
+    },
+    {
+      "id": "transport/motorcycle-delivery-multiple-boxes",
+      "area": "transport",
+      "name": "motorcycle-delivery-multiple-boxes",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/motorcycle-delivery-multiple-boxes.png",
+        "96": "/icons8-library/ios-filled/96/transport/motorcycle-delivery-multiple-boxes.png"
+      },
+      "source": "https://icons8.com/icons/set/motorcycle-delivery-multiple-boxes--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/motorcycle-delivery-multiple-boxes.svg"
+    },
+    {
+      "id": "transport/motorcycle-delivery-single-box",
+      "area": "transport",
+      "name": "motorcycle-delivery-single-box",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/motorcycle-delivery-single-box.png",
+        "96": "/icons8-library/ios-filled/96/transport/motorcycle-delivery-single-box.png"
+      },
+      "source": "https://icons8.com/icons/set/motorcycle-delivery-single-box--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/motorcycle-delivery-single-box.svg"
+    },
+    {
+      "id": "transport/motorcycle",
+      "area": "transport",
+      "name": "motorcycle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/motorcycle.png",
+        "96": "/icons8-library/ios-filled/96/transport/motorcycle.png"
+      },
+      "source": "https://icons8.com/icons/set/motorcycle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/motorcycle.svg"
+    },
+    {
+      "id": "transport/no-entry",
+      "area": "transport",
+      "name": "no-entry",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/no-entry.png",
+        "96": "/icons8-library/ios-filled/96/transport/no-entry.png"
+      },
+      "source": "https://icons8.com/icons/set/no-entry--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/no-entry.svg"
+    },
+    {
+      "id": "transport/no-parking",
+      "area": "transport",
+      "name": "no-parking",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/no-parking.png",
+        "96": "/icons8-library/ios-filled/96/transport/no-parking.png"
+      },
+      "source": "https://icons8.com/icons/set/no-parking--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/no-parking.svg"
+    },
+    {
+      "id": "transport/odometer",
+      "area": "transport",
+      "name": "odometer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/odometer.png",
+        "96": "/icons8-library/ios-filled/96/transport/odometer.png"
+      },
+      "source": "https://icons8.com/icons/set/odometer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/odometer.svg"
+    },
+    {
+      "id": "transport/outdoor-parking",
+      "area": "transport",
+      "name": "outdoor-parking",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/outdoor-parking.png",
+        "96": "/icons8-library/ios-filled/96/transport/outdoor-parking.png"
+      },
+      "source": "https://icons8.com/icons/set/outdoor-parking--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/outdoor-parking.svg"
+    },
+    {
+      "id": "transport/panel-and-foot-outlet",
+      "area": "transport",
+      "name": "panel-and-foot-outlet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/panel-and-foot-outlet.png",
+        "96": "/icons8-library/ios-filled/96/transport/panel-and-foot-outlet.png"
+      },
+      "source": "https://icons8.com/icons/set/panel-and-foot-outlet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/panel-and-foot-outlet.svg"
+    },
+    {
+      "id": "transport/panel-outlet",
+      "area": "transport",
+      "name": "panel-outlet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/panel-outlet.png",
+        "96": "/icons8-library/ios-filled/96/transport/panel-outlet.png"
+      },
+      "source": "https://icons8.com/icons/set/panel-outlet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/panel-outlet.svg"
+    },
+    {
+      "id": "transport/park-and-charge",
+      "area": "transport",
+      "name": "park-and-charge",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/park-and-charge.png",
+        "96": "/icons8-library/ios-filled/96/transport/park-and-charge.png"
+      },
+      "source": "https://icons8.com/icons/set/park-and-charge--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/park-and-charge.svg"
+    },
+    {
+      "id": "transport/parking-assist",
+      "area": "transport",
+      "name": "parking-assist",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/parking-assist.png",
+        "96": "/icons8-library/ios-filled/96/transport/parking-assist.png"
+      },
+      "source": "https://icons8.com/icons/set/parking-assist--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/parking-assist.svg"
+    },
+    {
+      "id": "transport/parking",
+      "area": "transport",
+      "name": "parking",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/parking.png",
+        "96": "/icons8-library/ios-filled/96/transport/parking.png"
+      },
+      "source": "https://icons8.com/icons/set/parking--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/parking.svg"
+    },
+    {
+      "id": "transport/pavement-sidewalk",
+      "area": "transport",
+      "name": "pavement-sidewalk",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/pavement-sidewalk.png",
+        "96": "/icons8-library/ios-filled/96/transport/pavement-sidewalk.png"
+      },
+      "source": "https://icons8.com/icons/set/pavement-sidewalk--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/pavement-sidewalk.svg"
+    },
+    {
+      "id": "transport/people-in-car-side-view",
+      "area": "transport",
+      "name": "people-in-car-side-view",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/people-in-car-side-view.png",
+        "96": "/icons8-library/ios-filled/96/transport/people-in-car-side-view.png"
+      },
+      "source": "https://icons8.com/icons/set/people-in-car-side-view--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/people-in-car-side-view.svg"
+    },
+    {
+      "id": "transport/people-in-car",
+      "area": "transport",
+      "name": "people-in-car",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/people-in-car.png",
+        "96": "/icons8-library/ios-filled/96/transport/people-in-car.png"
+      },
+      "source": "https://icons8.com/icons/set/people-in-car--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/people-in-car.svg"
+    },
+    {
+      "id": "transport/periscope",
+      "area": "transport",
+      "name": "periscope",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/periscope.png",
+        "96": "/icons8-library/ios-filled/96/transport/periscope.png"
+      },
+      "source": "https://icons8.com/icons/set/periscope--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/periscope.svg"
+    },
+    {
+      "id": "transport/pickup",
+      "area": "transport",
+      "name": "pickup",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/pickup.png",
+        "96": "/icons8-library/ios-filled/96/transport/pickup.png"
+      },
+      "source": "https://icons8.com/icons/set/pickup--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/pickup.svg"
+    },
+    {
+      "id": "transport/pioneer-wagon",
+      "area": "transport",
+      "name": "pioneer-wagon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/pioneer-wagon.png",
+        "96": "/icons8-library/ios-filled/96/transport/pioneer-wagon.png"
+      },
+      "source": "https://icons8.com/icons/set/pioneer-wagon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/pioneer-wagon.svg"
+    },
+    {
+      "id": "transport/piston",
+      "area": "transport",
+      "name": "piston",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/piston.png",
+        "96": "/icons8-library/ios-filled/96/transport/piston.png"
+      },
+      "source": "https://icons8.com/icons/set/piston--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/piston.svg"
+    },
+    {
+      "id": "transport/plane-ladder",
+      "area": "transport",
+      "name": "plane-ladder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/plane-ladder.png",
+        "96": "/icons8-library/ios-filled/96/transport/plane-ladder.png"
+      },
+      "source": "https://icons8.com/icons/set/plane-ladder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/plane-ladder.svg"
+    },
+    {
+      "id": "transport/port",
+      "area": "transport",
+      "name": "port",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/port.png",
+        "96": "/icons8-library/ios-filled/96/transport/port.png"
+      },
+      "source": "https://icons8.com/icons/set/port--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/port.svg"
+    },
+    {
+      "id": "transport/press-break-pedal",
+      "area": "transport",
+      "name": "press-break-pedal",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/press-break-pedal.png",
+        "96": "/icons8-library/ios-filled/96/transport/press-break-pedal.png"
+      },
+      "source": "https://icons8.com/icons/set/press-break-pedal--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/press-break-pedal.svg"
+    },
+    {
+      "id": "transport/press-clutch-pedal",
+      "area": "transport",
+      "name": "press-clutch-pedal",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/press-clutch-pedal.png",
+        "96": "/icons8-library/ios-filled/96/transport/press-clutch-pedal.png"
+      },
+      "source": "https://icons8.com/icons/set/press-clutch-pedal--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/press-clutch-pedal.svg"
+    },
+    {
+      "id": "transport/prop-plane",
+      "area": "transport",
+      "name": "prop-plane",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/prop-plane.png",
+        "96": "/icons8-library/ios-filled/96/transport/prop-plane.png"
+      },
+      "source": "https://icons8.com/icons/set/prop-plane--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/prop-plane.svg"
+    },
+    {
+      "id": "transport/quad-bike",
+      "area": "transport",
+      "name": "quad-bike",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/quad-bike.png",
+        "96": "/icons8-library/ios-filled/96/transport/quad-bike.png"
+      },
+      "source": "https://icons8.com/icons/set/quad-bike--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/quad-bike.svg"
+    },
+    {
+      "id": "transport/racing-lap",
+      "area": "transport",
+      "name": "racing-lap",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/racing-lap.png",
+        "96": "/icons8-library/ios-filled/96/transport/racing-lap.png"
+      },
+      "source": "https://icons8.com/icons/set/racing-lap--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/racing-lap.svg"
+    },
+    {
+      "id": "transport/railroad-car",
+      "area": "transport",
+      "name": "railroad-car",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/railroad-car.png",
+        "96": "/icons8-library/ios-filled/96/transport/railroad-car.png"
+      },
+      "source": "https://icons8.com/icons/set/railroad-car--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/railroad-car.svg"
+    },
+    {
+      "id": "transport/railroad-crossing-sign",
+      "area": "transport",
+      "name": "railroad-crossing-sign",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/railroad-crossing-sign.png",
+        "96": "/icons8-library/ios-filled/96/transport/railroad-crossing-sign.png"
+      },
+      "source": "https://icons8.com/icons/set/railroad-crossing-sign--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/railroad-crossing-sign.svg"
+    },
+    {
+      "id": "transport/railway-station",
+      "area": "transport",
+      "name": "railway-station",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/railway-station.png",
+        "96": "/icons8-library/ios-filled/96/transport/railway-station.png"
+      },
+      "source": "https://icons8.com/icons/set/railway-station--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/railway-station.svg"
+    },
+    {
+      "id": "transport/rain-and-light-sensor",
+      "area": "transport",
+      "name": "rain-and-light-sensor",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/rain-and-light-sensor.png",
+        "96": "/icons8-library/ios-filled/96/transport/rain-and-light-sensor.png"
+      },
+      "source": "https://icons8.com/icons/set/rain-and-light-sensor--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/rain-and-light-sensor.svg"
+    },
+    {
+      "id": "transport/rain-sensor",
+      "area": "transport",
+      "name": "rain-sensor",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/rain-sensor.png",
+        "96": "/icons8-library/ios-filled/96/transport/rain-sensor.png"
+      },
+      "source": "https://icons8.com/icons/set/rain-sensor--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/rain-sensor.svg"
+    },
+    {
+      "id": "transport/ratchet-strap-with-s-hook",
+      "area": "transport",
+      "name": "ratchet-strap-with-s-hook",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/ratchet-strap-with-s-hook.png",
+        "96": "/icons8-library/ios-filled/96/transport/ratchet-strap-with-s-hook.png"
+      },
+      "source": "https://icons8.com/icons/set/ratchet-strap-with-s-hook--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/ratchet-strap-with-s-hook.svg"
+    },
+    {
+      "id": "transport/rear-window-defogger",
+      "area": "transport",
+      "name": "rear-window-defogger",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/rear-window-defogger.png",
+        "96": "/icons8-library/ios-filled/96/transport/rear-window-defogger.png"
+      },
+      "source": "https://icons8.com/icons/set/rear-window-defogger--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/rear-window-defogger.svg"
+    },
+    {
+      "id": "transport/refueler",
+      "area": "transport",
+      "name": "refueler",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/refueler.png",
+        "96": "/icons8-library/ios-filled/96/transport/refueler.png"
+      },
+      "source": "https://icons8.com/icons/set/refueler--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/refueler.svg"
+    },
+    {
+      "id": "transport/road-closure",
+      "area": "transport",
+      "name": "road-closure",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/road-closure.png",
+        "96": "/icons8-library/ios-filled/96/transport/road-closure.png"
+      },
+      "source": "https://icons8.com/icons/set/road-closure--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/road-closure.svg"
+    },
+    {
+      "id": "transport/road-left-turn-sign",
+      "area": "transport",
+      "name": "road-left-turn-sign",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/road-left-turn-sign.png",
+        "96": "/icons8-library/ios-filled/96/transport/road-left-turn-sign.png"
+      },
+      "source": "https://icons8.com/icons/set/road-left-turn-sign--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/road-left-turn-sign.svg"
+    },
+    {
+      "id": "transport/road-roller",
+      "area": "transport",
+      "name": "road-roller",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/road-roller.png",
+        "96": "/icons8-library/ios-filled/96/transport/road-roller.png"
+      },
+      "source": "https://icons8.com/icons/set/road-roller--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/road-roller.svg"
+    },
+    {
+      "id": "transport/road-worker",
+      "area": "transport",
+      "name": "road-worker",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/road-worker.png",
+        "96": "/icons8-library/ios-filled/96/transport/road-worker.png"
+      },
+      "source": "https://icons8.com/icons/set/road-worker--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/road-worker.svg"
+    },
+    {
+      "id": "transport/road",
+      "area": "transport",
+      "name": "road",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/road.png",
+        "96": "/icons8-library/ios-filled/96/transport/road.png"
+      },
+      "source": "https://icons8.com/icons/set/road--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/road.svg"
+    },
+    {
+      "id": "transport/roadblock",
+      "area": "transport",
+      "name": "roadblock",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/roadblock.png",
+        "96": "/icons8-library/ios-filled/96/transport/roadblock.png"
+      },
+      "source": "https://icons8.com/icons/set/roadblock--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/roadblock.svg"
+    },
+    {
+      "id": "transport/roadside-assistance",
+      "area": "transport",
+      "name": "roadside-assistance",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/roadside-assistance.png",
+        "96": "/icons8-library/ios-filled/96/transport/roadside-assistance.png"
+      },
+      "source": "https://icons8.com/icons/set/roadside-assistance--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/roadside-assistance.svg"
+    },
+    {
+      "id": "transport/rocket",
+      "area": "transport",
+      "name": "rocket",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/rocket.png",
+        "96": "/icons8-library/ios-filled/96/transport/rocket.png"
+      },
+      "source": "https://icons8.com/icons/set/rocket--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/rocket.svg"
+    },
+    {
+      "id": "transport/rope-bridge",
+      "area": "transport",
+      "name": "rope-bridge",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/rope-bridge.png",
+        "96": "/icons8-library/ios-filled/96/transport/rope-bridge.png"
+      },
+      "source": "https://icons8.com/icons/set/rope-bridge--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/rope-bridge.svg"
+    },
+    {
+      "id": "transport/roundabout--",
+      "area": "transport",
+      "name": "roundabout--",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/roundabout--.png",
+        "96": "/icons8-library/ios-filled/96/transport/roundabout--.png"
+      },
+      "source": "https://icons8.com/icons/set/roundabout----style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/roundabout--.svg"
+    },
+    {
+      "id": "transport/route-sign",
+      "area": "transport",
+      "name": "route-sign",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/route-sign.png",
+        "96": "/icons8-library/ios-filled/96/transport/route-sign.png"
+      },
+      "source": "https://icons8.com/icons/set/route-sign--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/route-sign.svg"
+    },
+    {
+      "id": "transport/route",
+      "area": "transport",
+      "name": "route",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/route.png",
+        "96": "/icons8-library/ios-filled/96/transport/route.png"
+      },
+      "source": "https://icons8.com/icons/set/route--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/route.svg"
+    },
+    {
+      "id": "transport/runway",
+      "area": "transport",
+      "name": "runway",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/runway.png",
+        "96": "/icons8-library/ios-filled/96/transport/runway.png"
+      },
+      "source": "https://icons8.com/icons/set/runway--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/runway.svg"
+    },
+    {
+      "id": "transport/rv-campground",
+      "area": "transport",
+      "name": "rv-campground",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/rv-campground.png",
+        "96": "/icons8-library/ios-filled/96/transport/rv-campground.png"
+      },
+      "source": "https://icons8.com/icons/set/rv-campground--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/rv-campground.svg"
+    },
+    {
+      "id": "transport/safe-distance",
+      "area": "transport",
+      "name": "safe-distance",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/safe-distance.png",
+        "96": "/icons8-library/ios-filled/96/transport/safe-distance.png"
+      },
+      "source": "https://icons8.com/icons/set/safe-distance--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/safe-distance.svg"
+    },
+    {
+      "id": "transport/sail-boat",
+      "area": "transport",
+      "name": "sail-boat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/sail-boat.png",
+        "96": "/icons8-library/ios-filled/96/transport/sail-boat.png"
+      },
+      "source": "https://icons8.com/icons/set/sail-boat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/sail-boat.svg"
+    },
+    {
+      "id": "transport/sailing-ship-large",
+      "area": "transport",
+      "name": "sailing-ship-large",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/sailing-ship-large.png",
+        "96": "/icons8-library/ios-filled/96/transport/sailing-ship-large.png"
+      },
+      "source": "https://icons8.com/icons/set/sailing-ship-large--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/sailing-ship-large.svg"
+    },
+    {
+      "id": "transport/school-crossing-patrol",
+      "area": "transport",
+      "name": "school-crossing-patrol",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/school-crossing-patrol.png",
+        "96": "/icons8-library/ios-filled/96/transport/school-crossing-patrol.png"
+      },
+      "source": "https://icons8.com/icons/set/school-crossing-patrol--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/school-crossing-patrol.svg"
+    },
+    {
+      "id": "transport/scissor-lift",
+      "area": "transport",
+      "name": "scissor-lift",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/scissor-lift.png",
+        "96": "/icons8-library/ios-filled/96/transport/scissor-lift.png"
+      },
+      "source": "https://icons8.com/icons/set/scissor-lift--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/scissor-lift.svg"
+    },
+    {
+      "id": "transport/scooter",
+      "area": "transport",
+      "name": "scooter",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/scooter.png",
+        "96": "/icons8-library/ios-filled/96/transport/scooter.png"
+      },
+      "source": "https://icons8.com/icons/set/scooter--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/scooter.svg"
+    },
+    {
+      "id": "transport/seat-heater",
+      "area": "transport",
+      "name": "seat-heater",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/seat-heater.png",
+        "96": "/icons8-library/ios-filled/96/transport/seat-heater.png"
+      },
+      "source": "https://icons8.com/icons/set/seat-heater--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/seat-heater.svg"
+    },
+    {
+      "id": "transport/sedan",
+      "area": "transport",
+      "name": "sedan",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/sedan.png",
+        "96": "/icons8-library/ios-filled/96/transport/sedan.png"
+      },
+      "source": "https://icons8.com/icons/set/sedan--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/sedan.svg"
+    },
+    {
+      "id": "transport/semi-truck-side-view",
+      "area": "transport",
+      "name": "semi-truck-side-view",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/semi-truck-side-view.png",
+        "96": "/icons8-library/ios-filled/96/transport/semi-truck-side-view.png"
+      },
+      "source": "https://icons8.com/icons/set/semi-truck-side-view--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/semi-truck-side-view.svg"
+    },
+    {
+      "id": "transport/service-reminder-indicator",
+      "area": "transport",
+      "name": "service-reminder-indicator",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/service-reminder-indicator.png",
+        "96": "/icons8-library/ios-filled/96/transport/service-reminder-indicator.png"
+      },
+      "source": "https://icons8.com/icons/set/service-reminder-indicator--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/service-reminder-indicator.svg"
+    },
+    {
+      "id": "transport/ski-vehicle",
+      "area": "transport",
+      "name": "ski-vehicle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/ski-vehicle.png",
+        "96": "/icons8-library/ios-filled/96/transport/ski-vehicle.png"
+      },
+      "source": "https://icons8.com/icons/set/ski-vehicle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/ski-vehicle.svg"
+    },
+    {
+      "id": "transport/snow-plow-truck",
+      "area": "transport",
+      "name": "snow-plow-truck",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/snow-plow-truck.png",
+        "96": "/icons8-library/ios-filled/96/transport/snow-plow-truck.png"
+      },
+      "source": "https://icons8.com/icons/set/snow-plow-truck--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/snow-plow-truck.svg"
+    },
+    {
+      "id": "transport/snowmobile",
+      "area": "transport",
+      "name": "snowmobile",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/snowmobile.png",
+        "96": "/icons8-library/ios-filled/96/transport/snowmobile.png"
+      },
+      "source": "https://icons8.com/icons/set/snowmobile--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/snowmobile.svg"
+    },
+    {
+      "id": "transport/space-fighter",
+      "area": "transport",
+      "name": "space-fighter",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/space-fighter.png",
+        "96": "/icons8-library/ios-filled/96/transport/space-fighter.png"
+      },
+      "source": "https://icons8.com/icons/set/space-fighter--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/space-fighter.svg"
+    },
+    {
+      "id": "transport/space-shuttle",
+      "area": "transport",
+      "name": "space-shuttle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/space-shuttle.png",
+        "96": "/icons8-library/ios-filled/96/transport/space-shuttle.png"
+      },
+      "source": "https://icons8.com/icons/set/space-shuttle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/space-shuttle.svg"
+    },
+    {
+      "id": "transport/spark-plug",
+      "area": "transport",
+      "name": "spark-plug",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/spark-plug.png",
+        "96": "/icons8-library/ios-filled/96/transport/spark-plug.png"
+      },
+      "source": "https://icons8.com/icons/set/spark-plug--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/spark-plug.svg"
+    },
+    {
+      "id": "transport/speedometer",
+      "area": "transport",
+      "name": "speedometer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/speedometer.png",
+        "96": "/icons8-library/ios-filled/96/transport/speedometer.png"
+      },
+      "source": "https://icons8.com/icons/set/speedometer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/speedometer.svg"
+    },
+    {
+      "id": "transport/split",
+      "area": "transport",
+      "name": "split",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/split.png",
+        "96": "/icons8-library/ios-filled/96/transport/split.png"
+      },
+      "source": "https://icons8.com/icons/set/split--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/split.svg"
+    },
+    {
+      "id": "transport/station-wagon",
+      "area": "transport",
+      "name": "station-wagon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/station-wagon.png",
+        "96": "/icons8-library/ios-filled/96/transport/station-wagon.png"
+      },
+      "source": "https://icons8.com/icons/set/station-wagon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/station-wagon.svg"
+    },
+    {
+      "id": "transport/steam-engine",
+      "area": "transport",
+      "name": "steam-engine",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/steam-engine.png",
+        "96": "/icons8-library/ios-filled/96/transport/steam-engine.png"
+      },
+      "source": "https://icons8.com/icons/set/steam-engine--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/steam-engine.svg"
+    },
+    {
+      "id": "transport/steering-lock-warning--v2",
+      "area": "transport",
+      "name": "steering-lock-warning--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/steering-lock-warning--v2.png",
+        "96": "/icons8-library/ios-filled/96/transport/steering-lock-warning--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/steering-lock-warning--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/steering-lock-warning--v2.svg"
+    },
+    {
+      "id": "transport/steering-wheel",
+      "area": "transport",
+      "name": "steering-wheel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/steering-wheel.png",
+        "96": "/icons8-library/ios-filled/96/transport/steering-wheel.png"
+      },
+      "source": "https://icons8.com/icons/set/steering-wheel--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/steering-wheel.svg"
+    },
+    {
+      "id": "transport/stop-sign--v2",
+      "area": "transport",
+      "name": "stop-sign--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/stop-sign--v2.png",
+        "96": "/icons8-library/ios-filled/96/transport/stop-sign--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/stop-sign--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/stop-sign--v2.svg"
+    },
+    {
+      "id": "transport/stop-sign",
+      "area": "transport",
+      "name": "stop-sign",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/stop-sign.png",
+        "96": "/icons8-library/ios-filled/96/transport/stop-sign.png"
+      },
+      "source": "https://icons8.com/icons/set/stop-sign--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/stop-sign.svg"
+    },
+    {
+      "id": "transport/stop-train",
+      "area": "transport",
+      "name": "stop-train",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/stop-train.png",
+        "96": "/icons8-library/ios-filled/96/transport/stop-train.png"
+      },
+      "source": "https://icons8.com/icons/set/stop-train--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/stop-train.svg"
+    },
+    {
+      "id": "transport/streets",
+      "area": "transport",
+      "name": "streets",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/streets.png",
+        "96": "/icons8-library/ios-filled/96/transport/streets.png"
+      },
+      "source": "https://icons8.com/icons/set/streets--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/streets.svg"
+    },
+    {
+      "id": "transport/subway",
+      "area": "transport",
+      "name": "subway",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/subway.png",
+        "96": "/icons8-library/ios-filled/96/transport/subway.png"
+      },
+      "source": "https://icons8.com/icons/set/subway--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/subway.svg"
+    },
+    {
+      "id": "transport/sulky",
+      "area": "transport",
+      "name": "sulky",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/sulky.png",
+        "96": "/icons8-library/ios-filled/96/transport/sulky.png"
+      },
+      "source": "https://icons8.com/icons/set/sulky--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/sulky.svg"
+    },
+    {
+      "id": "transport/suspension-dampers",
+      "area": "transport",
+      "name": "suspension-dampers",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/suspension-dampers.png",
+        "96": "/icons8-library/ios-filled/96/transport/suspension-dampers.png"
+      },
+      "source": "https://icons8.com/icons/set/suspension-dampers--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/suspension-dampers.svg"
+    },
+    {
+      "id": "transport/suv-2",
+      "area": "transport",
+      "name": "suv-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/suv-2.png",
+        "96": "/icons8-library/ios-filled/96/transport/suv-2.png"
+      },
+      "source": "https://icons8.com/icons/set/suv-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/suv-2.svg"
+    },
+    {
+      "id": "transport/suv",
+      "area": "transport",
+      "name": "suv",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/suv.png",
+        "96": "/icons8-library/ios-filled/96/transport/suv.png"
+      },
+      "source": "https://icons8.com/icons/set/suv--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/suv.svg"
+    },
+    {
+      "id": "transport/switch-tracks",
+      "area": "transport",
+      "name": "switch-tracks",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/switch-tracks.png",
+        "96": "/icons8-library/ios-filled/96/transport/switch-tracks.png"
+      },
+      "source": "https://icons8.com/icons/set/switch-tracks--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/switch-tracks.svg"
+    },
+    {
+      "id": "transport/tesla-model-3",
+      "area": "transport",
+      "name": "tesla-model-3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/tesla-model-3.png",
+        "96": "/icons8-library/ios-filled/96/transport/tesla-model-3.png"
+      },
+      "source": "https://icons8.com/icons/set/tesla-model-3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/tesla-model-3.svg"
+    },
+    {
+      "id": "transport/tesla-model-s",
+      "area": "transport",
+      "name": "tesla-model-s",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/tesla-model-s.png",
+        "96": "/icons8-library/ios-filled/96/transport/tesla-model-s.png"
+      },
+      "source": "https://icons8.com/icons/set/tesla-model-s--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/tesla-model-s.svg"
+    },
+    {
+      "id": "transport/tesla-model-x",
+      "area": "transport",
+      "name": "tesla-model-x",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/tesla-model-x.png",
+        "96": "/icons8-library/ios-filled/96/transport/tesla-model-x.png"
+      },
+      "source": "https://icons8.com/icons/set/tesla-model-x--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/tesla-model-x.svg"
+    },
+    {
+      "id": "transport/tesla-supercharger-pin",
+      "area": "transport",
+      "name": "tesla-supercharger-pin",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/tesla-supercharger-pin.png",
+        "96": "/icons8-library/ios-filled/96/transport/tesla-supercharger-pin.png"
+      },
+      "source": "https://icons8.com/icons/set/tesla-supercharger-pin--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/tesla-supercharger-pin.svg"
+    },
+    {
+      "id": "transport/three-wheel-car",
+      "area": "transport",
+      "name": "three-wheel-car",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/three-wheel-car.png",
+        "96": "/icons8-library/ios-filled/96/transport/three-wheel-car.png"
+      },
+      "source": "https://icons8.com/icons/set/three-wheel-car--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/three-wheel-car.svg"
+    },
+    {
+      "id": "transport/ticket-confirmed",
+      "area": "transport",
+      "name": "ticket-confirmed",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/ticket-confirmed.png",
+        "96": "/icons8-library/ios-filled/96/transport/ticket-confirmed.png"
+      },
+      "source": "https://icons8.com/icons/set/ticket-confirmed--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/ticket-confirmed.svg"
+    },
+    {
+      "id": "transport/ticket",
+      "area": "transport",
+      "name": "ticket",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/ticket.png",
+        "96": "/icons8-library/ios-filled/96/transport/ticket.png"
+      },
+      "source": "https://icons8.com/icons/set/ticket--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/ticket.svg"
+    },
+    {
+      "id": "transport/tire-burning-rubber",
+      "area": "transport",
+      "name": "tire-burning-rubber",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/tire-burning-rubber.png",
+        "96": "/icons8-library/ios-filled/96/transport/tire-burning-rubber.png"
+      },
+      "source": "https://icons8.com/icons/set/tire-burning-rubber--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/tire-burning-rubber.svg"
+    },
+    {
+      "id": "transport/tire-iron",
+      "area": "transport",
+      "name": "tire-iron",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/tire-iron.png",
+        "96": "/icons8-library/ios-filled/96/transport/tire-iron.png"
+      },
+      "source": "https://icons8.com/icons/set/tire-iron--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/tire-iron.svg"
+    },
+    {
+      "id": "transport/tire-pressure",
+      "area": "transport",
+      "name": "tire-pressure",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/tire-pressure.png",
+        "96": "/icons8-library/ios-filled/96/transport/tire-pressure.png"
+      },
+      "source": "https://icons8.com/icons/set/tire-pressure--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/tire-pressure.svg"
+    },
+    {
+      "id": "transport/tire-track",
+      "area": "transport",
+      "name": "tire-track",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/tire-track.png",
+        "96": "/icons8-library/ios-filled/96/transport/tire-track.png"
+      },
+      "source": "https://icons8.com/icons/set/tire-track--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/tire-track.svg"
+    },
+    {
+      "id": "transport/tire",
+      "area": "transport",
+      "name": "tire",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/tire.png",
+        "96": "/icons8-library/ios-filled/96/transport/tire.png"
+      },
+      "source": "https://icons8.com/icons/set/tire--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/tire.svg"
+    },
+    {
+      "id": "transport/tony-kart",
+      "area": "transport",
+      "name": "tony-kart",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/tony-kart.png",
+        "96": "/icons8-library/ios-filled/96/transport/tony-kart.png"
+      },
+      "source": "https://icons8.com/icons/set/tony-kart--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/tony-kart.svg"
+    },
+    {
+      "id": "transport/tour-bus",
+      "area": "transport",
+      "name": "tour-bus",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/tour-bus.png",
+        "96": "/icons8-library/ios-filled/96/transport/tour-bus.png"
+      },
+      "source": "https://icons8.com/icons/set/tour-bus--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/tour-bus.svg"
+    },
+    {
+      "id": "transport/tow-truck-with-trailers",
+      "area": "transport",
+      "name": "tow-truck-with-trailers",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/tow-truck-with-trailers.png",
+        "96": "/icons8-library/ios-filled/96/transport/tow-truck-with-trailers.png"
+      },
+      "source": "https://icons8.com/icons/set/tow-truck-with-trailers--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/tow-truck-with-trailers.svg"
+    },
+    {
+      "id": "transport/tow-truck",
+      "area": "transport",
+      "name": "tow-truck",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/tow-truck.png",
+        "96": "/icons8-library/ios-filled/96/transport/tow-truck.png"
+      },
+      "source": "https://icons8.com/icons/set/tow-truck--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/tow-truck.svg"
+    },
+    {
+      "id": "transport/tracks-intersection",
+      "area": "transport",
+      "name": "tracks-intersection",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/tracks-intersection.png",
+        "96": "/icons8-library/ios-filled/96/transport/tracks-intersection.png"
+      },
+      "source": "https://icons8.com/icons/set/tracks-intersection--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/tracks-intersection.svg"
+    },
+    {
+      "id": "transport/tracks",
+      "area": "transport",
+      "name": "tracks",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/tracks.png",
+        "96": "/icons8-library/ios-filled/96/transport/tracks.png"
+      },
+      "source": "https://icons8.com/icons/set/tracks--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/tracks.svg"
+    },
+    {
+      "id": "transport/traction-control",
+      "area": "transport",
+      "name": "traction-control",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/traction-control.png",
+        "96": "/icons8-library/ios-filled/96/transport/traction-control.png"
+      },
+      "source": "https://icons8.com/icons/set/traction-control--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/traction-control.svg"
+    },
+    {
+      "id": "transport/traffic-accident",
+      "area": "transport",
+      "name": "traffic-accident",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/traffic-accident.png",
+        "96": "/icons8-library/ios-filled/96/transport/traffic-accident.png"
+      },
+      "source": "https://icons8.com/icons/set/traffic-accident--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/traffic-accident.svg"
+    },
+    {
+      "id": "transport/traffic-jam",
+      "area": "transport",
+      "name": "traffic-jam",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/traffic-jam.png",
+        "96": "/icons8-library/ios-filled/96/transport/traffic-jam.png"
+      },
+      "source": "https://icons8.com/icons/set/traffic-jam--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/traffic-jam.svg"
+    },
+    {
+      "id": "transport/traffic-light",
+      "area": "transport",
+      "name": "traffic-light",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/traffic-light.png",
+        "96": "/icons8-library/ios-filled/96/transport/traffic-light.png"
+      },
+      "source": "https://icons8.com/icons/set/traffic-light--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/traffic-light.svg"
+    },
+    {
+      "id": "transport/trailer-tow-hitch-warning--v2",
+      "area": "transport",
+      "name": "trailer-tow-hitch-warning--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/trailer-tow-hitch-warning--v2.png",
+        "96": "/icons8-library/ios-filled/96/transport/trailer-tow-hitch-warning--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/trailer-tow-hitch-warning--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/trailer-tow-hitch-warning--v2.svg"
+    },
+    {
+      "id": "transport/trailer",
+      "area": "transport",
+      "name": "trailer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/trailer.png",
+        "96": "/icons8-library/ios-filled/96/transport/trailer.png"
+      },
+      "source": "https://icons8.com/icons/set/trailer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/trailer.svg"
+    },
+    {
+      "id": "transport/train-accident",
+      "area": "transport",
+      "name": "train-accident",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/train-accident.png",
+        "96": "/icons8-library/ios-filled/96/transport/train-accident.png"
+      },
+      "source": "https://icons8.com/icons/set/train-accident--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/train-accident.svg"
+    },
+    {
+      "id": "transport/train-platform",
+      "area": "transport",
+      "name": "train-platform",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/train-platform.png",
+        "96": "/icons8-library/ios-filled/96/transport/train-platform.png"
+      },
+      "source": "https://icons8.com/icons/set/train-platform--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/train-platform.svg"
+    },
+    {
+      "id": "transport/train-station",
+      "area": "transport",
+      "name": "train-station",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/train-station.png",
+        "96": "/icons8-library/ios-filled/96/transport/train-station.png"
+      },
+      "source": "https://icons8.com/icons/set/train-station--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/train-station.svg"
+    },
+    {
+      "id": "transport/train-ticket",
+      "area": "transport",
+      "name": "train-ticket",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/train-ticket.png",
+        "96": "/icons8-library/ios-filled/96/transport/train-ticket.png"
+      },
+      "source": "https://icons8.com/icons/set/train-ticket--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/train-ticket.svg"
+    },
+    {
+      "id": "transport/train",
+      "area": "transport",
+      "name": "train",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/train.png",
+        "96": "/icons8-library/ios-filled/96/transport/train.png"
+      },
+      "source": "https://icons8.com/icons/set/train--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/train.svg"
+    },
+    {
+      "id": "transport/tram-2",
+      "area": "transport",
+      "name": "tram-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/tram-2.png",
+        "96": "/icons8-library/ios-filled/96/transport/tram-2.png"
+      },
+      "source": "https://icons8.com/icons/set/tram-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/tram-2.svg"
+    },
+    {
+      "id": "transport/tram",
+      "area": "transport",
+      "name": "tram",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/tram.png",
+        "96": "/icons8-library/ios-filled/96/transport/tram.png"
+      },
+      "source": "https://icons8.com/icons/set/tram--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/tram.svg"
+    },
+    {
+      "id": "transport/transportation",
+      "area": "transport",
+      "name": "transportation",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/transportation.png",
+        "96": "/icons8-library/ios-filled/96/transport/transportation.png"
+      },
+      "source": "https://icons8.com/icons/set/transportation--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/transportation.svg"
+    },
+    {
+      "id": "transport/tricycle",
+      "area": "transport",
+      "name": "tricycle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/tricycle.png",
+        "96": "/icons8-library/ios-filled/96/transport/tricycle.png"
+      },
+      "source": "https://icons8.com/icons/set/tricycle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/tricycle.svg"
+    },
+    {
+      "id": "transport/trolleybus",
+      "area": "transport",
+      "name": "trolleybus",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/trolleybus.png",
+        "96": "/icons8-library/ios-filled/96/transport/trolleybus.png"
+      },
+      "source": "https://icons8.com/icons/set/trolleybus--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/trolleybus.svg"
+    },
+    {
+      "id": "transport/truck-ban",
+      "area": "transport",
+      "name": "truck-ban",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/truck-ban.png",
+        "96": "/icons8-library/ios-filled/96/transport/truck-ban.png"
+      },
+      "source": "https://icons8.com/icons/set/truck-ban--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/truck-ban.svg"
+    },
+    {
+      "id": "transport/truck-height",
+      "area": "transport",
+      "name": "truck-height",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/truck-height.png",
+        "96": "/icons8-library/ios-filled/96/transport/truck-height.png"
+      },
+      "source": "https://icons8.com/icons/set/truck-height--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/truck-height.svg"
+    },
+    {
+      "id": "transport/truck-length",
+      "area": "transport",
+      "name": "truck-length",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/truck-length.png",
+        "96": "/icons8-library/ios-filled/96/transport/truck-length.png"
+      },
+      "source": "https://icons8.com/icons/set/truck-length--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/truck-length.svg"
+    },
+    {
+      "id": "transport/truck-ramp",
+      "area": "transport",
+      "name": "truck-ramp",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/truck-ramp.png",
+        "96": "/icons8-library/ios-filled/96/transport/truck-ramp.png"
+      },
+      "source": "https://icons8.com/icons/set/truck-ramp--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/truck-ramp.svg"
+    },
+    {
+      "id": "transport/truck-semi-trailer",
+      "area": "transport",
+      "name": "truck-semi-trailer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/truck-semi-trailer.png",
+        "96": "/icons8-library/ios-filled/96/transport/truck-semi-trailer.png"
+      },
+      "source": "https://icons8.com/icons/set/truck-semi-trailer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/truck-semi-trailer.svg"
+    },
+    {
+      "id": "transport/truck-stop-parking-lot",
+      "area": "transport",
+      "name": "truck-stop-parking-lot",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/truck-stop-parking-lot.png",
+        "96": "/icons8-library/ios-filled/96/transport/truck-stop-parking-lot.png"
+      },
+      "source": "https://icons8.com/icons/set/truck-stop-parking-lot--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/truck-stop-parking-lot.svg"
+    },
+    {
+      "id": "transport/truck-tail-lift",
+      "area": "transport",
+      "name": "truck-tail-lift",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/truck-tail-lift.png",
+        "96": "/icons8-library/ios-filled/96/transport/truck-tail-lift.png"
+      },
+      "source": "https://icons8.com/icons/set/truck-tail-lift--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/truck-tail-lift.svg"
+    },
+    {
+      "id": "transport/truck-top-view",
+      "area": "transport",
+      "name": "truck-top-view",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/truck-top-view.png",
+        "96": "/icons8-library/ios-filled/96/transport/truck-top-view.png"
+      },
+      "source": "https://icons8.com/icons/set/truck-top-view--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/truck-top-view.svg"
+    },
+    {
+      "id": "transport/truck-weight-empty",
+      "area": "transport",
+      "name": "truck-weight-empty",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/truck-weight-empty.png",
+        "96": "/icons8-library/ios-filled/96/transport/truck-weight-empty.png"
+      },
+      "source": "https://icons8.com/icons/set/truck-weight-empty--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/truck-weight-empty.svg"
+    },
+    {
+      "id": "transport/truck-weight-max-loading",
+      "area": "transport",
+      "name": "truck-weight-max-loading",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/truck-weight-max-loading.png",
+        "96": "/icons8-library/ios-filled/96/transport/truck-weight-max-loading.png"
+      },
+      "source": "https://icons8.com/icons/set/truck-weight-max-loading--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/truck-weight-max-loading.svg"
+    },
+    {
+      "id": "transport/truck-width",
+      "area": "transport",
+      "name": "truck-width",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/truck-width.png",
+        "96": "/icons8-library/ios-filled/96/transport/truck-width.png"
+      },
+      "source": "https://icons8.com/icons/set/truck-width--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/truck-width.svg"
+    },
+    {
+      "id": "transport/truck-with-trailer",
+      "area": "transport",
+      "name": "truck-with-trailer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/truck-with-trailer.png",
+        "96": "/icons8-library/ios-filled/96/transport/truck-with-trailer.png"
+      },
+      "source": "https://icons8.com/icons/set/truck-with-trailer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/truck-with-trailer.svg"
+    },
+    {
+      "id": "transport/truck",
+      "area": "transport",
+      "name": "truck",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/truck.png",
+        "96": "/icons8-library/ios-filled/96/transport/truck.png"
+      },
+      "source": "https://icons8.com/icons/set/truck--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/truck.svg"
+    },
+    {
+      "id": "transport/tunnel",
+      "area": "transport",
+      "name": "tunnel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/tunnel.png",
+        "96": "/icons8-library/ios-filled/96/transport/tunnel.png"
+      },
+      "source": "https://icons8.com/icons/set/tunnel--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/tunnel.svg"
+    },
+    {
+      "id": "transport/two-tickets",
+      "area": "transport",
+      "name": "two-tickets",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/two-tickets.png",
+        "96": "/icons8-library/ios-filled/96/transport/two-tickets.png"
+      },
+      "source": "https://icons8.com/icons/set/two-tickets--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/two-tickets.svg"
+    },
+    {
+      "id": "transport/under-construction",
+      "area": "transport",
+      "name": "under-construction",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/under-construction.png",
+        "96": "/icons8-library/ios-filled/96/transport/under-construction.png"
+      },
+      "source": "https://icons8.com/icons/set/under-construction--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/under-construction.svg"
+    },
+    {
+      "id": "transport/unicycle",
+      "area": "transport",
+      "name": "unicycle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/unicycle.png",
+        "96": "/icons8-library/ios-filled/96/transport/unicycle.png"
+      },
+      "source": "https://icons8.com/icons/set/unicycle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/unicycle.svg"
+    },
+    {
+      "id": "transport/united-airlines",
+      "area": "transport",
+      "name": "united-airlines",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/united-airlines.png",
+        "96": "/icons8-library/ios-filled/96/transport/united-airlines.png"
+      },
+      "source": "https://icons8.com/icons/set/united-airlines--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/united-airlines.svg"
+    },
+    {
+      "id": "transport/uphill--v2",
+      "area": "transport",
+      "name": "uphill--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/uphill--v2.png",
+        "96": "/icons8-library/ios-filled/96/transport/uphill--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/uphill--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/uphill--v2.svg"
+    },
+    {
+      "id": "transport/uphill--v3",
+      "area": "transport",
+      "name": "uphill--v3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/uphill--v3.png",
+        "96": "/icons8-library/ios-filled/96/transport/uphill--v3.png"
+      },
+      "source": "https://icons8.com/icons/set/uphill--v3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/uphill--v3.svg"
+    },
+    {
+      "id": "transport/uphill",
+      "area": "transport",
+      "name": "uphill",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/uphill.png",
+        "96": "/icons8-library/ios-filled/96/transport/uphill.png"
+      },
+      "source": "https://icons8.com/icons/set/uphill--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/uphill.svg"
+    },
+    {
+      "id": "transport/utv",
+      "area": "transport",
+      "name": "utv",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/utv.png",
+        "96": "/icons8-library/ios-filled/96/transport/utv.png"
+      },
+      "source": "https://icons8.com/icons/set/utv--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/utv.svg"
+    },
+    {
+      "id": "transport/van",
+      "area": "transport",
+      "name": "van",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/van.png",
+        "96": "/icons8-library/ios-filled/96/transport/van.png"
+      },
+      "source": "https://icons8.com/icons/set/van--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/van.svg"
+    },
+    {
+      "id": "transport/vanpool",
+      "area": "transport",
+      "name": "vanpool",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/vanpool.png",
+        "96": "/icons8-library/ios-filled/96/transport/vanpool.png"
+      },
+      "source": "https://icons8.com/icons/set/vanpool--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/vanpool.svg"
+    },
+    {
+      "id": "transport/vehicle-rim",
+      "area": "transport",
+      "name": "vehicle-rim",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/vehicle-rim.png",
+        "96": "/icons8-library/ios-filled/96/transport/vehicle-rim.png"
+      },
+      "source": "https://icons8.com/icons/set/vehicle-rim--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/vehicle-rim.svg"
+    },
+    {
+      "id": "transport/vehicle-tax",
+      "area": "transport",
+      "name": "vehicle-tax",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/vehicle-tax.png",
+        "96": "/icons8-library/ios-filled/96/transport/vehicle-tax.png"
+      },
+      "source": "https://icons8.com/icons/set/vehicle-tax--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/vehicle-tax.svg"
+    },
+    {
+      "id": "transport/viking-ship",
+      "area": "transport",
+      "name": "viking-ship",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/viking-ship.png",
+        "96": "/icons8-library/ios-filled/96/transport/viking-ship.png"
+      },
+      "source": "https://icons8.com/icons/set/viking-ship--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/viking-ship.svg"
+    },
+    {
+      "id": "transport/washer-fluid",
+      "area": "transport",
+      "name": "washer-fluid",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/washer-fluid.png",
+        "96": "/icons8-library/ios-filled/96/transport/washer-fluid.png"
+      },
+      "source": "https://icons8.com/icons/set/washer-fluid--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/washer-fluid.svg"
+    },
+    {
+      "id": "transport/water-sport-rental",
+      "area": "transport",
+      "name": "water-sport-rental",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/water-sport-rental.png",
+        "96": "/icons8-library/ios-filled/96/transport/water-sport-rental.png"
+      },
+      "source": "https://icons8.com/icons/set/water-sport-rental--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/water-sport-rental.svg"
+    },
+    {
+      "id": "transport/water-transportation",
+      "area": "transport",
+      "name": "water-transportation",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/water-transportation.png",
+        "96": "/icons8-library/ios-filled/96/transport/water-transportation.png"
+      },
+      "source": "https://icons8.com/icons/set/water-transportation--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/water-transportation.svg"
+    },
+    {
+      "id": "transport/weigh-station",
+      "area": "transport",
+      "name": "weigh-station",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/weigh-station.png",
+        "96": "/icons8-library/ios-filled/96/transport/weigh-station.png"
+      },
+      "source": "https://icons8.com/icons/set/weigh-station--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/weigh-station.svg"
+    },
+    {
+      "id": "transport/wharf",
+      "area": "transport",
+      "name": "wharf",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/wharf.png",
+        "96": "/icons8-library/ios-filled/96/transport/wharf.png"
+      },
+      "source": "https://icons8.com/icons/set/wharf--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/wharf.svg"
+    },
+    {
+      "id": "transport/wheel",
+      "area": "transport",
+      "name": "wheel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/wheel.png",
+        "96": "/icons8-library/ios-filled/96/transport/wheel.png"
+      },
+      "source": "https://icons8.com/icons/set/wheel--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/wheel.svg"
+    },
+    {
+      "id": "transport/wild-animals-sign",
+      "area": "transport",
+      "name": "wild-animals-sign",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/wild-animals-sign.png",
+        "96": "/icons8-library/ios-filled/96/transport/wild-animals-sign.png"
+      },
+      "source": "https://icons8.com/icons/set/wild-animals-sign--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/wild-animals-sign.svg"
+    },
+    {
+      "id": "transport/windscreen-defrost",
+      "area": "transport",
+      "name": "windscreen-defrost",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/windscreen-defrost.png",
+        "96": "/icons8-library/ios-filled/96/transport/windscreen-defrost.png"
+      },
+      "source": "https://icons8.com/icons/set/windscreen-defrost--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/windscreen-defrost.svg"
+    },
+    {
+      "id": "transport/windscreen",
+      "area": "transport",
+      "name": "windscreen",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/windscreen.png",
+        "96": "/icons8-library/ios-filled/96/transport/windscreen.png"
+      },
+      "source": "https://icons8.com/icons/set/windscreen--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/windscreen.svg"
+    },
+    {
+      "id": "transport/windshield-defroster-and-foot-outlet",
+      "area": "transport",
+      "name": "windshield-defroster-and-foot-outlet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/windshield-defroster-and-foot-outlet.png",
+        "96": "/icons8-library/ios-filled/96/transport/windshield-defroster-and-foot-outlet.png"
+      },
+      "source": "https://icons8.com/icons/set/windshield-defroster-and-foot-outlet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/windshield-defroster-and-foot-outlet.svg"
+    },
+    {
+      "id": "transport/windshield-defroster",
+      "area": "transport",
+      "name": "windshield-defroster",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/windshield-defroster.png",
+        "96": "/icons8-library/ios-filled/96/transport/windshield-defroster.png"
+      },
+      "source": "https://icons8.com/icons/set/windshield-defroster--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/windshield-defroster.svg"
+    },
+    {
+      "id": "transport/worker-with-roadblock",
+      "area": "transport",
+      "name": "worker-with-roadblock",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/worker-with-roadblock.png",
+        "96": "/icons8-library/ios-filled/96/transport/worker-with-roadblock.png"
+      },
+      "source": "https://icons8.com/icons/set/worker-with-roadblock--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/worker-with-roadblock.svg"
+    },
+    {
+      "id": "transport/wrench",
+      "area": "transport",
+      "name": "wrench",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/transport/wrench.png",
+        "96": "/icons8-library/ios-filled/96/transport/wrench.png"
+      },
+      "source": "https://icons8.com/icons/set/wrench--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/transport/wrench.svg"
     }
   ]
 }

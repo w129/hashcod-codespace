@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 5688,
+  "count": 5777,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -68260,6 +68260,1074 @@
       },
       "source": "https://icons8.com/icons/set/winter-sales--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/shopping/winter-sales.svg"
+    },
+    {
+      "id": "social-networks/angry-face-meme",
+      "area": "social-networks",
+      "name": "angry-face-meme",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/angry-face-meme.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/angry-face-meme.png"
+      },
+      "source": "https://icons8.com/icons/set/angry-face-meme--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/angry-face-meme.svg"
+    },
+    {
+      "id": "social-networks/anti-wechat",
+      "area": "social-networks",
+      "name": "anti-wechat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/anti-wechat.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/anti-wechat.png"
+      },
+      "source": "https://icons8.com/icons/set/anti-wechat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/anti-wechat.svg"
+    },
+    {
+      "id": "social-networks/bebo",
+      "area": "social-networks",
+      "name": "bebo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/bebo.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/bebo.png"
+      },
+      "source": "https://icons8.com/icons/set/bebo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/bebo.svg"
+    },
+    {
+      "id": "social-networks/behance",
+      "area": "social-networks",
+      "name": "behance",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/behance.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/behance.png"
+      },
+      "source": "https://icons8.com/icons/set/behance--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/behance.svg"
+    },
+    {
+      "id": "social-networks/delicious",
+      "area": "social-networks",
+      "name": "delicious",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/delicious.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/delicious.png"
+      },
+      "source": "https://icons8.com/icons/set/delicious--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/delicious.svg"
+    },
+    {
+      "id": "social-networks/devianart",
+      "area": "social-networks",
+      "name": "devianart",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/devianart.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/devianart.png"
+      },
+      "source": "https://icons8.com/icons/set/devianart--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/devianart.svg"
+    },
+    {
+      "id": "social-networks/digg",
+      "area": "social-networks",
+      "name": "digg",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/digg.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/digg.png"
+      },
+      "source": "https://icons8.com/icons/set/digg--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/digg.svg"
+    },
+    {
+      "id": "social-networks/dribbble-circled--v2",
+      "area": "social-networks",
+      "name": "dribbble-circled--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/dribbble-circled--v2.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/dribbble-circled--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/dribbble-circled--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/dribbble-circled--v2.svg"
+    },
+    {
+      "id": "social-networks/dribbble-circled--v3",
+      "area": "social-networks",
+      "name": "dribbble-circled--v3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/dribbble-circled--v3.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/dribbble-circled--v3.png"
+      },
+      "source": "https://icons8.com/icons/set/dribbble-circled--v3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/dribbble-circled--v3.svg"
+    },
+    {
+      "id": "social-networks/dribbble-circled--v4",
+      "area": "social-networks",
+      "name": "dribbble-circled--v4",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/dribbble-circled--v4.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/dribbble-circled--v4.png"
+      },
+      "source": "https://icons8.com/icons/set/dribbble-circled--v4--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/dribbble-circled--v4.svg"
+    },
+    {
+      "id": "social-networks/dribbble-circled--v5",
+      "area": "social-networks",
+      "name": "dribbble-circled--v5",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/dribbble-circled--v5.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/dribbble-circled--v5.png"
+      },
+      "source": "https://icons8.com/icons/set/dribbble-circled--v5--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/dribbble-circled--v5.svg"
+    },
+    {
+      "id": "social-networks/dribbble-circled",
+      "area": "social-networks",
+      "name": "dribbble-circled",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/dribbble-circled.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/dribbble-circled.png"
+      },
+      "source": "https://icons8.com/icons/set/dribbble-circled--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/dribbble-circled.svg"
+    },
+    {
+      "id": "social-networks/dribbble",
+      "area": "social-networks",
+      "name": "dribbble",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/dribbble.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/dribbble.png"
+      },
+      "source": "https://icons8.com/icons/set/dribbble--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/dribbble.svg"
+    },
+    {
+      "id": "social-networks/facebook--v2",
+      "area": "social-networks",
+      "name": "facebook--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/facebook--v2.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/facebook--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/facebook--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/facebook--v2.svg"
+    },
+    {
+      "id": "social-networks/facebook-circled--v2",
+      "area": "social-networks",
+      "name": "facebook-circled--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/facebook-circled--v2.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/facebook-circled--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/facebook-circled--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/facebook-circled--v2.svg"
+    },
+    {
+      "id": "social-networks/facebook-circled--v3",
+      "area": "social-networks",
+      "name": "facebook-circled--v3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/facebook-circled--v3.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/facebook-circled--v3.png"
+      },
+      "source": "https://icons8.com/icons/set/facebook-circled--v3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/facebook-circled--v3.svg"
+    },
+    {
+      "id": "social-networks/facebook-circled--v4",
+      "area": "social-networks",
+      "name": "facebook-circled--v4",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/facebook-circled--v4.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/facebook-circled--v4.png"
+      },
+      "source": "https://icons8.com/icons/set/facebook-circled--v4--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/facebook-circled--v4.svg"
+    },
+    {
+      "id": "social-networks/facebook-circled--v5",
+      "area": "social-networks",
+      "name": "facebook-circled--v5",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/facebook-circled--v5.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/facebook-circled--v5.png"
+      },
+      "source": "https://icons8.com/icons/set/facebook-circled--v5--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/facebook-circled--v5.svg"
+    },
+    {
+      "id": "social-networks/facebook-circled",
+      "area": "social-networks",
+      "name": "facebook-circled",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/facebook-circled.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/facebook-circled.png"
+      },
+      "source": "https://icons8.com/icons/set/facebook-circled--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/facebook-circled.svg"
+    },
+    {
+      "id": "social-networks/facebook-messenger",
+      "area": "social-networks",
+      "name": "facebook-messenger",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/facebook-messenger.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/facebook-messenger.png"
+      },
+      "source": "https://icons8.com/icons/set/facebook-messenger--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/facebook-messenger.svg"
+    },
+    {
+      "id": "social-networks/facebook-new",
+      "area": "social-networks",
+      "name": "facebook-new",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/facebook-new.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/facebook-new.png"
+      },
+      "source": "https://icons8.com/icons/set/facebook-new--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/facebook-new.svg"
+    },
+    {
+      "id": "social-networks/facebook",
+      "area": "social-networks",
+      "name": "facebook",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/facebook.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/facebook.png"
+      },
+      "source": "https://icons8.com/icons/set/facebook--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/facebook.svg"
+    },
+    {
+      "id": "social-networks/feedly",
+      "area": "social-networks",
+      "name": "feedly",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/feedly.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/feedly.png"
+      },
+      "source": "https://icons8.com/icons/set/feedly--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/feedly.svg"
+    },
+    {
+      "id": "social-networks/feels-guy",
+      "area": "social-networks",
+      "name": "feels-guy",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/feels-guy.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/feels-guy.png"
+      },
+      "source": "https://icons8.com/icons/set/feels-guy--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/feels-guy.svg"
+    },
+    {
+      "id": "social-networks/forrst",
+      "area": "social-networks",
+      "name": "forrst",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/forrst.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/forrst.png"
+      },
+      "source": "https://icons8.com/icons/set/forrst--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/forrst.svg"
+    },
+    {
+      "id": "social-networks/foursquare",
+      "area": "social-networks",
+      "name": "foursquare",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/foursquare.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/foursquare.png"
+      },
+      "source": "https://icons8.com/icons/set/foursquare--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/foursquare.svg"
+    },
+    {
+      "id": "social-networks/google-plus-circled",
+      "area": "social-networks",
+      "name": "google-plus-circled",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/google-plus-circled.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/google-plus-circled.png"
+      },
+      "source": "https://icons8.com/icons/set/google-plus-circled--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/google-plus-circled.svg"
+    },
+    {
+      "id": "social-networks/google-plus",
+      "area": "social-networks",
+      "name": "google-plus",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/google-plus.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/google-plus.png"
+      },
+      "source": "https://icons8.com/icons/set/google-plus--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/google-plus.svg"
+    },
+    {
+      "id": "social-networks/hatena-bookmark",
+      "area": "social-networks",
+      "name": "hatena-bookmark",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/hatena-bookmark.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/hatena-bookmark.png"
+      },
+      "source": "https://icons8.com/icons/set/hatena-bookmark--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/hatena-bookmark.svg"
+    },
+    {
+      "id": "social-networks/instagram-new--v2",
+      "area": "social-networks",
+      "name": "instagram-new--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/instagram-new--v2.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/instagram-new--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/instagram-new--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/instagram-new--v2.svg"
+    },
+    {
+      "id": "social-networks/instagram-new",
+      "area": "social-networks",
+      "name": "instagram-new",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/instagram-new.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/instagram-new.png"
+      },
+      "source": "https://icons8.com/icons/set/instagram-new--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/instagram-new.svg"
+    },
+    {
+      "id": "social-networks/line-me",
+      "area": "social-networks",
+      "name": "line-me",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/line-me.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/line-me.png"
+      },
+      "source": "https://icons8.com/icons/set/line-me--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/line-me.svg"
+    },
+    {
+      "id": "social-networks/linkedin-2--v2",
+      "area": "social-networks",
+      "name": "linkedin-2--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/linkedin-2--v2.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/linkedin-2--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/linkedin-2--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/linkedin-2--v2.svg"
+    },
+    {
+      "id": "social-networks/linkedin-2",
+      "area": "social-networks",
+      "name": "linkedin-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/linkedin-2.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/linkedin-2.png"
+      },
+      "source": "https://icons8.com/icons/set/linkedin-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/linkedin-2.svg"
+    },
+    {
+      "id": "social-networks/linkedin-circled--v2",
+      "area": "social-networks",
+      "name": "linkedin-circled--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/linkedin-circled--v2.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/linkedin-circled--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/linkedin-circled--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/linkedin-circled--v2.svg"
+    },
+    {
+      "id": "social-networks/linkedin-circled--v3",
+      "area": "social-networks",
+      "name": "linkedin-circled--v3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/linkedin-circled--v3.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/linkedin-circled--v3.png"
+      },
+      "source": "https://icons8.com/icons/set/linkedin-circled--v3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/linkedin-circled--v3.svg"
+    },
+    {
+      "id": "social-networks/linkedin-circled--v4",
+      "area": "social-networks",
+      "name": "linkedin-circled--v4",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/linkedin-circled--v4.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/linkedin-circled--v4.png"
+      },
+      "source": "https://icons8.com/icons/set/linkedin-circled--v4--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/linkedin-circled--v4.svg"
+    },
+    {
+      "id": "social-networks/linkedin-circled--v5",
+      "area": "social-networks",
+      "name": "linkedin-circled--v5",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/linkedin-circled--v5.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/linkedin-circled--v5.png"
+      },
+      "source": "https://icons8.com/icons/set/linkedin-circled--v5--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/linkedin-circled--v5.svg"
+    },
+    {
+      "id": "social-networks/linkedin-circled",
+      "area": "social-networks",
+      "name": "linkedin-circled",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/linkedin-circled.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/linkedin-circled.png"
+      },
+      "source": "https://icons8.com/icons/set/linkedin-circled--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/linkedin-circled.svg"
+    },
+    {
+      "id": "social-networks/linkedin",
+      "area": "social-networks",
+      "name": "linkedin",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/linkedin.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/linkedin.png"
+      },
+      "source": "https://icons8.com/icons/set/linkedin--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/linkedin.svg"
+    },
+    {
+      "id": "social-networks/medium--v2",
+      "area": "social-networks",
+      "name": "medium--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/medium--v2.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/medium--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/medium--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/medium--v2.svg"
+    },
+    {
+      "id": "social-networks/medium-logo",
+      "area": "social-networks",
+      "name": "medium-logo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/medium-logo.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/medium-logo.png"
+      },
+      "source": "https://icons8.com/icons/set/medium-logo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/medium-logo.svg"
+    },
+    {
+      "id": "social-networks/medium-new",
+      "area": "social-networks",
+      "name": "medium-new",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/medium-new.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/medium-new.png"
+      },
+      "source": "https://icons8.com/icons/set/medium-new--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/medium-new.svg"
+    },
+    {
+      "id": "social-networks/medium",
+      "area": "social-networks",
+      "name": "medium",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/medium.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/medium.png"
+      },
+      "source": "https://icons8.com/icons/set/medium--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/medium.svg"
+    },
+    {
+      "id": "social-networks/myspace-circled",
+      "area": "social-networks",
+      "name": "myspace-circled",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/myspace-circled.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/myspace-circled.png"
+      },
+      "source": "https://icons8.com/icons/set/myspace-circled--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/myspace-circled.svg"
+    },
+    {
+      "id": "social-networks/myspace-squared-outlined",
+      "area": "social-networks",
+      "name": "myspace-squared-outlined",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/myspace-squared-outlined.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/myspace-squared-outlined.png"
+      },
+      "source": "https://icons8.com/icons/set/myspace-squared-outlined--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/myspace-squared-outlined.svg"
+    },
+    {
+      "id": "social-networks/myspace-squared",
+      "area": "social-networks",
+      "name": "myspace-squared",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/myspace-squared.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/myspace-squared.png"
+      },
+      "source": "https://icons8.com/icons/set/myspace-squared--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/myspace-squared.svg"
+    },
+    {
+      "id": "social-networks/myspace",
+      "area": "social-networks",
+      "name": "myspace",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/myspace.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/myspace.png"
+      },
+      "source": "https://icons8.com/icons/set/myspace--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/myspace.svg"
+    },
+    {
+      "id": "social-networks/not-bad-meme",
+      "area": "social-networks",
+      "name": "not-bad-meme",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/not-bad-meme.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/not-bad-meme.png"
+      },
+      "source": "https://icons8.com/icons/set/not-bad-meme--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/not-bad-meme.svg"
+    },
+    {
+      "id": "social-networks/npc-face",
+      "area": "social-networks",
+      "name": "npc-face",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/npc-face.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/npc-face.png"
+      },
+      "source": "https://icons8.com/icons/set/npc-face--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/npc-face.svg"
+    },
+    {
+      "id": "social-networks/odnoklassniki-circled",
+      "area": "social-networks",
+      "name": "odnoklassniki-circled",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/odnoklassniki-circled.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/odnoklassniki-circled.png"
+      },
+      "source": "https://icons8.com/icons/set/odnoklassniki-circled--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/odnoklassniki-circled.svg"
+    },
+    {
+      "id": "social-networks/odnoklassniki",
+      "area": "social-networks",
+      "name": "odnoklassniki",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/odnoklassniki.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/odnoklassniki.png"
+      },
+      "source": "https://icons8.com/icons/set/odnoklassniki--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/odnoklassniki.svg"
+    },
+    {
+      "id": "social-networks/pinterest--v2",
+      "area": "social-networks",
+      "name": "pinterest--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/pinterest--v2.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/pinterest--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/pinterest--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/pinterest--v2.svg"
+    },
+    {
+      "id": "social-networks/pinterest--v3",
+      "area": "social-networks",
+      "name": "pinterest--v3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/pinterest--v3.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/pinterest--v3.png"
+      },
+      "source": "https://icons8.com/icons/set/pinterest--v3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/pinterest--v3.svg"
+    },
+    {
+      "id": "social-networks/pinterest--v4",
+      "area": "social-networks",
+      "name": "pinterest--v4",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/pinterest--v4.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/pinterest--v4.png"
+      },
+      "source": "https://icons8.com/icons/set/pinterest--v4--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/pinterest--v4.svg"
+    },
+    {
+      "id": "social-networks/pinterest--v5",
+      "area": "social-networks",
+      "name": "pinterest--v5",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/pinterest--v5.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/pinterest--v5.png"
+      },
+      "source": "https://icons8.com/icons/set/pinterest--v5--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/pinterest--v5.svg"
+    },
+    {
+      "id": "social-networks/pinterest",
+      "area": "social-networks",
+      "name": "pinterest",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/pinterest.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/pinterest.png"
+      },
+      "source": "https://icons8.com/icons/set/pinterest--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/pinterest.svg"
+    },
+    {
+      "id": "social-networks/play-button-circled--v2",
+      "area": "social-networks",
+      "name": "play-button-circled--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/play-button-circled--v2.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/play-button-circled--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/play-button-circled--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/play-button-circled--v2.svg"
+    },
+    {
+      "id": "social-networks/play-button-circled--v3",
+      "area": "social-networks",
+      "name": "play-button-circled--v3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/play-button-circled--v3.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/play-button-circled--v3.png"
+      },
+      "source": "https://icons8.com/icons/set/play-button-circled--v3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/play-button-circled--v3.svg"
+    },
+    {
+      "id": "social-networks/play-button-circled--v4",
+      "area": "social-networks",
+      "name": "play-button-circled--v4",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/play-button-circled--v4.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/play-button-circled--v4.png"
+      },
+      "source": "https://icons8.com/icons/set/play-button-circled--v4--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/play-button-circled--v4.svg"
+    },
+    {
+      "id": "social-networks/play-button-circled--v5",
+      "area": "social-networks",
+      "name": "play-button-circled--v5",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/play-button-circled--v5.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/play-button-circled--v5.png"
+      },
+      "source": "https://icons8.com/icons/set/play-button-circled--v5--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/play-button-circled--v5.svg"
+    },
+    {
+      "id": "social-networks/play-button-circled--v6",
+      "area": "social-networks",
+      "name": "play-button-circled--v6",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/play-button-circled--v6.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/play-button-circled--v6.png"
+      },
+      "source": "https://icons8.com/icons/set/play-button-circled--v6--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/play-button-circled--v6.svg"
+    },
+    {
+      "id": "social-networks/play-button-circled",
+      "area": "social-networks",
+      "name": "play-button-circled",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/play-button-circled.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/play-button-circled.png"
+      },
+      "source": "https://icons8.com/icons/set/play-button-circled--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/play-button-circled.svg"
+    },
+    {
+      "id": "social-networks/rating-circled",
+      "area": "social-networks",
+      "name": "rating-circled",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/rating-circled.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/rating-circled.png"
+      },
+      "source": "https://icons8.com/icons/set/rating-circled--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/rating-circled.svg"
+    },
+    {
+      "id": "social-networks/reddit--v2",
+      "area": "social-networks",
+      "name": "reddit--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/reddit--v2.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/reddit--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/reddit--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/reddit--v2.svg"
+    },
+    {
+      "id": "social-networks/reddit",
+      "area": "social-networks",
+      "name": "reddit",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/reddit.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/reddit.png"
+      },
+      "source": "https://icons8.com/icons/set/reddit--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/reddit.svg"
+    },
+    {
+      "id": "social-networks/renren",
+      "area": "social-networks",
+      "name": "renren",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/renren.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/renren.png"
+      },
+      "source": "https://icons8.com/icons/set/renren--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/renren.svg"
+    },
+    {
+      "id": "social-networks/share--v2",
+      "area": "social-networks",
+      "name": "share--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/share--v2.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/share--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/share--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/share--v2.svg"
+    },
+    {
+      "id": "social-networks/share",
+      "area": "social-networks",
+      "name": "share",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/share.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/share.png"
+      },
+      "source": "https://icons8.com/icons/set/share--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/share.svg"
+    },
+    {
+      "id": "social-networks/stackoverflow",
+      "area": "social-networks",
+      "name": "stackoverflow",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/stackoverflow.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/stackoverflow.png"
+      },
+      "source": "https://icons8.com/icons/set/stackoverflow--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/stackoverflow.svg"
+    },
+    {
+      "id": "social-networks/stumbleupon",
+      "area": "social-networks",
+      "name": "stumbleupon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/stumbleupon.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/stumbleupon.png"
+      },
+      "source": "https://icons8.com/icons/set/stumbleupon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/stumbleupon.svg"
+    },
+    {
+      "id": "social-networks/tencent-weibo",
+      "area": "social-networks",
+      "name": "tencent-weibo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/tencent-weibo.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/tencent-weibo.png"
+      },
+      "source": "https://icons8.com/icons/set/tencent-weibo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/tencent-weibo.svg"
+    },
+    {
+      "id": "social-networks/tiktok--v2",
+      "area": "social-networks",
+      "name": "tiktok--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/tiktok--v2.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/tiktok--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/tiktok--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/tiktok--v2.svg"
+    },
+    {
+      "id": "social-networks/tiktok",
+      "area": "social-networks",
+      "name": "tiktok",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/tiktok.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/tiktok.png"
+      },
+      "source": "https://icons8.com/icons/set/tiktok--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/tiktok.svg"
+    },
+    {
+      "id": "social-networks/tumblr--v2",
+      "area": "social-networks",
+      "name": "tumblr--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/tumblr--v2.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/tumblr--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/tumblr--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/tumblr--v2.svg"
+    },
+    {
+      "id": "social-networks/tumblr",
+      "area": "social-networks",
+      "name": "tumblr",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/tumblr.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/tumblr.png"
+      },
+      "source": "https://icons8.com/icons/set/tumblr--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/tumblr.svg"
+    },
+    {
+      "id": "social-networks/twitter-circled--v2",
+      "area": "social-networks",
+      "name": "twitter-circled--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/twitter-circled--v2.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/twitter-circled--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/twitter-circled--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/twitter-circled--v2.svg"
+    },
+    {
+      "id": "social-networks/twitter-circled",
+      "area": "social-networks",
+      "name": "twitter-circled",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/twitter-circled.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/twitter-circled.png"
+      },
+      "source": "https://icons8.com/icons/set/twitter-circled--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/twitter-circled.svg"
+    },
+    {
+      "id": "social-networks/twitterx--v2",
+      "area": "social-networks",
+      "name": "twitterx--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/twitterx--v2.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/twitterx--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/twitterx--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/twitterx--v2.svg"
+    },
+    {
+      "id": "social-networks/twitterx",
+      "area": "social-networks",
+      "name": "twitterx",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/twitterx.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/twitterx.png"
+      },
+      "source": "https://icons8.com/icons/set/twitterx--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/twitterx.svg"
+    },
+    {
+      "id": "social-networks/vk-circled",
+      "area": "social-networks",
+      "name": "vk-circled",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/vk-circled.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/vk-circled.png"
+      },
+      "source": "https://icons8.com/icons/set/vk-circled--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/vk-circled.svg"
+    },
+    {
+      "id": "social-networks/vk-com",
+      "area": "social-networks",
+      "name": "vk-com",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/vk-com.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/vk-com.png"
+      },
+      "source": "https://icons8.com/icons/set/vk-com--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/vk-com.svg"
+    },
+    {
+      "id": "social-networks/vkontakte--v2",
+      "area": "social-networks",
+      "name": "vkontakte--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/vkontakte--v2.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/vkontakte--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/vkontakte--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/vkontakte--v2.svg"
+    },
+    {
+      "id": "social-networks/vkontakte-circled",
+      "area": "social-networks",
+      "name": "vkontakte-circled",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/vkontakte-circled.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/vkontakte-circled.png"
+      },
+      "source": "https://icons8.com/icons/set/vkontakte-circled--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/vkontakte-circled.svg"
+    },
+    {
+      "id": "social-networks/vkontakte",
+      "area": "social-networks",
+      "name": "vkontakte",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/vkontakte.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/vkontakte.png"
+      },
+      "source": "https://icons8.com/icons/set/vkontakte--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/vkontakte.svg"
+    },
+    {
+      "id": "social-networks/weibo",
+      "area": "social-networks",
+      "name": "weibo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/weibo.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/weibo.png"
+      },
+      "source": "https://icons8.com/icons/set/weibo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/weibo.svg"
+    },
+    {
+      "id": "social-networks/youtube-play",
+      "area": "social-networks",
+      "name": "youtube-play",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/youtube-play.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/youtube-play.png"
+      },
+      "source": "https://icons8.com/icons/set/youtube-play--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/youtube-play.svg"
+    },
+    {
+      "id": "social-networks/youtube-squared",
+      "area": "social-networks",
+      "name": "youtube-squared",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/youtube-squared.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/youtube-squared.png"
+      },
+      "source": "https://icons8.com/icons/set/youtube-squared--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/youtube-squared.svg"
+    },
+    {
+      "id": "social-networks/youtube",
+      "area": "social-networks",
+      "name": "youtube",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/youtube.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/youtube.png"
+      },
+      "source": "https://icons8.com/icons/set/youtube--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/youtube.svg"
     }
   ]
 }

@@ -3,8 +3,12 @@
   "attribution": "Illustrations by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See ../../LICENSE-ICONS8.md",
   "style": "notion-line-art",
-  "count": 62,
+  "count": 148,
   "illustrations": [
+    {
+      "id": "agreement-paper-with-signed-signature-and-blank-lines-for-text",
+      "svg": "/icons8-library/illustrations/notion-line-art/agreement-paper-with-signed-signature-and-blank-lines-for-text.svg"
+    },
     {
       "id": "ai-assistant-robot-supporting-office-worker-productivity",
       "svg": "/icons8-library/illustrations/notion-line-art/ai-assistant-robot-supporting-office-worker-productivity.svg"
@@ -18,8 +22,20 @@
       "svg": "/icons8-library/illustrations/notion-line-art/artificial-intelligence-brain-icon-with-neural-connections-and-technology-nodes.svg"
     },
     {
+      "id": "artificial-intelligence-brain-network-connecting-search-and-security",
+      "svg": "/icons8-library/illustrations/notion-line-art/artificial-intelligence-brain-network-connecting-search-and-security.svg"
+    },
+    {
       "id": "automation-conveyor-belt-with-robotic-arm-connected-to-cloud-network",
       "svg": "/icons8-library/illustrations/notion-line-art/automation-conveyor-belt-with-robotic-arm-connected-to-cloud-network.svg"
+    },
+    {
+      "id": "avatar-profile-picture-attached-by-clip",
+      "svg": "/icons8-library/illustrations/notion-line-art/avatar-profile-picture-attached-by-clip.svg"
+    },
+    {
+      "id": "award-recognition-certificate-frame-with-emblem-ribbon-and-signature-scribble",
+      "svg": "/icons8-library/illustrations/notion-line-art/award-recognition-certificate-frame-with-emblem-ribbon-and-signature-scribble.svg"
     },
     {
       "id": "bar-chart-vertical-columns-showing-increasing-growth-data-over-time",
@@ -34,6 +50,30 @@
       "svg": "/icons8-library/illustrations/notion-line-art/battery-low-power-level-indicator-with-minimal-charge-bar-symbol.svg"
     },
     {
+      "id": "black-arrow-pointing-upward-showing-improvement",
+      "svg": "/icons8-library/illustrations/notion-line-art/black-arrow-pointing-upward-showing-improvement.svg"
+    },
+    {
+      "id": "books-simple-outline-stack-with-round-category-markers",
+      "svg": "/icons8-library/illustrations/notion-line-art/books-simple-outline-stack-with-round-category-markers.svg"
+    },
+    {
+      "id": "books-stack-with-reading-glasses-and-bookmark-for-study-time",
+      "svg": "/icons8-library/illustrations/notion-line-art/books-stack-with-reading-glasses-and-bookmark-for-study-time.svg"
+    },
+    {
+      "id": "business-character-in-tie-with-hands-in-pocket-confidently-walking",
+      "svg": "/icons8-library/illustrations/notion-line-art/business-character-in-tie-with-hands-in-pocket-confidently-walking.svg"
+    },
+    {
+      "id": "business-goal-reaching-bullseye-with-success-flag-and-rating-stars",
+      "svg": "/icons8-library/illustrations/notion-line-art/business-goal-reaching-bullseye-with-success-flag-and-rating-stars.svg"
+    },
+    {
+      "id": "business-professional-wearing-glasses-extending-hand-for-handshake-gesture",
+      "svg": "/icons8-library/illustrations/notion-line-art/business-professional-wearing-glasses-extending-hand-for-handshake-gesture.svg"
+    },
+    {
       "id": "business-professional-with-glasses-holding-tablet-and-standing-in-confident-pose",
       "svg": "/icons8-library/illustrations/notion-line-art/business-professional-with-glasses-holding-tablet-and-standing-in-confident-pose.svg"
     },
@@ -42,24 +82,96 @@
       "svg": "/icons8-library/illustrations/notion-line-art/business-report-with-growth-arrow-over-column-chart-financial-data.svg"
     },
     {
+      "id": "business-teamwork-with-smiling-characters-sharing-ideas-and-helping-each-other",
+      "svg": "/icons8-library/illustrations/notion-line-art/business-teamwork-with-smiling-characters-sharing-ideas-and-helping-each-other.svg"
+    },
+    {
+      "id": "businessman-climbing-stairs-carrying-briefcase-toward-career-success-goal",
+      "svg": "/icons8-library/illustrations/notion-line-art/businessman-climbing-stairs-carrying-briefcase-toward-career-success-goal.svg"
+    },
+    {
+      "id": "businessman-running-forward-carrying-briefcase-with-happy-smiling-expression",
+      "svg": "/icons8-library/illustrations/notion-line-art/businessman-running-forward-carrying-briefcase-with-happy-smiling-expression.svg"
+    },
+    {
       "id": "businesswoman-presenting-increasing-bar-chart-with-report-document-in-hand",
       "svg": "/icons8-library/illustrations/notion-line-art/businesswoman-presenting-increasing-bar-chart-with-report-document-in-hand.svg"
+    },
+    {
+      "id": "calculator-device-with-pie-chart-symbol-for-financial-data-analysis",
+      "svg": "/icons8-library/illustrations/notion-line-art/calculator-device-with-pie-chart-symbol-for-financial-data-analysis.svg"
+    },
+    {
+      "id": "character-holding-tablet-adjusting-glasses-with-confident-smile-and-sparkle",
+      "svg": "/icons8-library/illustrations/notion-line-art/character-holding-tablet-adjusting-glasses-with-confident-smile-and-sparkle.svg"
+    },
+    {
+      "id": "character-joyful-pose-with-raised-hands-and-smiling-open-mouth",
+      "svg": "/icons8-library/illustrations/notion-line-art/character-joyful-pose-with-raised-hands-and-smiling-open-mouth.svg"
+    },
+    {
+      "id": "character-silhouette-raising-hand-with-open-palm-gesture-upward",
+      "svg": "/icons8-library/illustrations/notion-line-art/character-silhouette-raising-hand-with-open-palm-gesture-upward.svg"
     },
     {
       "id": "checkout-window-confirmation-tick-with-credit-card-and-digital-receipt",
       "svg": "/icons8-library/illustrations/notion-line-art/checkout-window-confirmation-tick-with-credit-card-and-digital-receipt.svg"
     },
     {
+      "id": "chemistry-flask-with-atomic-orbitals-symbolizing-scientific-laboratory-research",
+      "svg": "/icons8-library/illustrations/notion-line-art/chemistry-flask-with-atomic-orbitals-symbolizing-scientific-laboratory-research.svg"
+    },
+    {
+      "id": "chemistry-molecular-model-with-linked-atoms-and-simple-bond-network",
+      "svg": "/icons8-library/illustrations/notion-line-art/chemistry-molecular-model-with-linked-atoms-and-simple-bond-network.svg"
+    },
+    {
+      "id": "classroom-lecture-with-teacher-presenting-equation-on-board",
+      "svg": "/icons8-library/illustrations/notion-line-art/classroom-lecture-with-teacher-presenting-equation-on-board.svg"
+    },
+    {
+      "id": "collaboration-puzzle-pieces-connected-by-colleagues-inside-digital-browser-frames",
+      "svg": "/icons8-library/illustrations/notion-line-art/collaboration-puzzle-pieces-connected-by-colleagues-inside-digital-browser-frames.svg"
+    },
+    {
+      "id": "colleagues-standing-together-with-confident-smiles-and-raised-fists",
+      "svg": "/icons8-library/illustrations/notion-line-art/colleagues-standing-together-with-confident-smiles-and-raised-fists.svg"
+    },
+    {
       "id": "communication-satellite-outline-with-symmetrical-solar-panel-wing-structures",
       "svg": "/icons8-library/illustrations/notion-line-art/communication-satellite-outline-with-symmetrical-solar-panel-wing-structures.svg"
+    },
+    {
+      "id": "community-members-standing-side-by-side-sharing-joyful-expressions",
+      "svg": "/icons8-library/illustrations/notion-line-art/community-members-standing-side-by-side-sharing-joyful-expressions.svg"
+    },
+    {
+      "id": "contract-document-signature-with-pen-and-sparkles-for-legal-agreement",
+      "svg": "/icons8-library/illustrations/notion-line-art/contract-document-signature-with-pen-and-sparkles-for-legal-agreement.svg"
+    },
+    {
+      "id": "corporate-character-striding-forward-carrying-file-folder-during-daily-commute",
+      "svg": "/icons8-library/illustrations/notion-line-art/corporate-character-striding-forward-carrying-file-folder-during-daily-commute.svg"
     },
     {
       "id": "coworkers-brainstorm-solutions-with-curious-magnifying-glass-and-rising-chart",
       "svg": "/icons8-library/illustrations/notion-line-art/coworkers-brainstorm-solutions-with-curious-magnifying-glass-and-rising-chart.svg"
     },
     {
+      "id": "coworkers-high-five-over-laptop-celebrating-successful-project-collaboration",
+      "svg": "/icons8-library/illustrations/notion-line-art/coworkers-high-five-over-laptop-celebrating-successful-project-collaboration.svg"
+    },
+    {
+      "id": "coworkers-joining-hands-circle-expressing-unity-cooperation-and-trust",
+      "svg": "/icons8-library/illustrations/notion-line-art/coworkers-joining-hands-circle-expressing-unity-cooperation-and-trust.svg"
+    },
+    {
       "id": "cube-package-with-radiating-asterisk-symbol-for-ai-technology",
       "svg": "/icons8-library/illustrations/notion-line-art/cube-package-with-radiating-asterisk-symbol-for-ai-technology.svg"
+    },
+    {
+      "id": "cube-simple-geometric-shape-with-bold-outline-and-three-faces",
+      "svg": "/icons8-library/illustrations/notion-line-art/cube-simple-geometric-shape-with-bold-outline-and-three-faces.svg"
     },
     {
       "id": "customer-relationship-management-crm-text-surrounded-by-marketing-communication-icons",
@@ -68,6 +180,10 @@
     {
       "id": "customer-targeting-bullseye-surrounded-by-profile-avatars-and-success-graph",
       "svg": "/icons8-library/illustrations/notion-line-art/customer-targeting-bullseye-surrounded-by-profile-avatars-and-success-graph.svg"
+    },
+    {
+      "id": "dashboard-analytics-with-user-avatar-pie-chart-and-line-graph",
+      "svg": "/icons8-library/illustrations/notion-line-art/dashboard-analytics-with-user-avatar-pie-chart-and-line-graph.svg"
     },
     {
       "id": "data-bar-chart-icon-with-ascending-columns-for-business-dashboard",
@@ -82,6 +198,18 @@
       "svg": "/icons8-library/illustrations/notion-line-art/device-mouse-stylized-shape-with-thick-bold-continuous-outer-stroke.svg"
     },
     {
+      "id": "dna-helix-simple-outline-icon-for-genetics-and-molecular-biology",
+      "svg": "/icons8-library/illustrations/notion-line-art/dna-helix-simple-outline-icon-for-genetics-and-molecular-biology.svg"
+    },
+    {
+      "id": "education-book-icon-showing-open-cover-and-turning-paper-sheets",
+      "svg": "/icons8-library/illustrations/notion-line-art/education-book-icon-showing-open-cover-and-turning-paper-sheets.svg"
+    },
+    {
+      "id": "educator-writing-on-board-with-outstretched-arm-and-relaxed-stance",
+      "svg": "/icons8-library/illustrations/notion-line-art/educator-writing-on-board-with-outstretched-arm-and-relaxed-stance.svg"
+    },
+    {
       "id": "employee-identification-badge-with-photo-portrait-and-hanging-lanyard-strap",
       "svg": "/icons8-library/illustrations/notion-line-art/employee-identification-badge-with-photo-portrait-and-hanging-lanyard-strap.svg"
     },
@@ -90,8 +218,16 @@
       "svg": "/icons8-library/illustrations/notion-line-art/energy-power-status-icon-showing-fully-charged-battery-capacity-bars.svg"
     },
     {
+      "id": "female-writer-holding-pen-and-extending-arm-for-explanation",
+      "svg": "/icons8-library/illustrations/notion-line-art/female-writer-holding-pen-and-extending-arm-for-explanation.svg"
+    },
+    {
       "id": "finance-pie-chart-highlighting-budget-allocation-among-multiple-expense-categories",
       "svg": "/icons8-library/illustrations/notion-line-art/finance-pie-chart-highlighting-budget-allocation-among-multiple-expense-categories.svg"
+    },
+    {
+      "id": "finance-report-growth-chart-with-upward-arrow-and-money-icons",
+      "svg": "/icons8-library/illustrations/notion-line-art/finance-report-growth-chart-with-upward-arrow-and-money-icons.svg"
     },
     {
       "id": "fingerprint-access-shield-symbol-for-secure-login-and-identity-verification",
@@ -100,6 +236,10 @@
     {
       "id": "fingerprint-security-icon-for-biometric-authentication-and-identity-verification-systems",
       "svg": "/icons8-library/illustrations/notion-line-art/fingerprint-security-icon-for-biometric-authentication-and-identity-verification-systems.svg"
+    },
+    {
+      "id": "flask-laboratory-equipment-outline-for-chemistry-experiments-and-science-education",
+      "svg": "/icons8-library/illustrations/notion-line-art/flask-laboratory-equipment-outline-for-chemistry-experiments-and-science-education.svg"
     },
     {
       "id": "gears-connected-with-circuit-lines-indicating-automation-and-system-integration",
@@ -114,8 +254,32 @@
       "svg": "/icons8-library/illustrations/notion-line-art/gold-bars-stacked-together-with-sparkles-indicating-wealth-and-investment.svg"
     },
     {
+      "id": "handshake-agreement-between-two-colleagues-with-speech-bubbles-overhead",
+      "svg": "/icons8-library/illustrations/notion-line-art/handshake-agreement-between-two-colleagues-with-speech-bubbles-overhead.svg"
+    },
+    {
+      "id": "happy-business-person-celebrating-with-open-arms-and-confetti-around",
+      "svg": "/icons8-library/illustrations/notion-line-art/happy-business-person-celebrating-with-open-arms-and-confetti-around.svg"
+    },
+    {
       "id": "headset-virtual-reality-experience-with-excited-user-and-sparkling-effects",
       "svg": "/icons8-library/illustrations/notion-line-art/headset-virtual-reality-experience-with-excited-user-and-sparkling-effects.svg"
+    },
+    {
+      "id": "homework-paper-stack-with-graded-a-plus-mark-and-lines",
+      "svg": "/icons8-library/illustrations/notion-line-art/homework-paper-stack-with-graded-a-plus-mark-and-lines.svg"
+    },
+    {
+      "id": "internet-browser-with-employee-giving-encouraging-thumbs-up",
+      "svg": "/icons8-library/illustrations/notion-line-art/internet-browser-with-employee-giving-encouraging-thumbs-up.svg"
+    },
+    {
+      "id": "laboratory-chemistry-flask-filled-with-dark-solution-for-science-experiments",
+      "svg": "/icons8-library/illustrations/notion-line-art/laboratory-chemistry-flask-filled-with-dark-solution-for-science-experiments.svg"
+    },
+    {
+      "id": "laboratory-microscope-equipment-for-biology-and-medical-experiments",
+      "svg": "/icons8-library/illustrations/notion-line-art/laboratory-microscope-equipment-for-biology-and-medical-experiments.svg"
     },
     {
       "id": "laptop-user-holding-magnifying-glass-searching-data-and-online-information",
@@ -138,6 +302,10 @@
       "svg": "/icons8-library/illustrations/notion-line-art/messaging-teenager-checking-smartphone-while-carrying-backpack-to-school.svg"
     },
     {
+      "id": "microscope-and-laboratory-flask-symbol-for-scientific-research-and-experiments",
+      "svg": "/icons8-library/illustrations/notion-line-art/microscope-and-laboratory-flask-symbol-for-scientific-research-and-experiments.svg"
+    },
+    {
       "id": "minimalist-white-laptop-device-back-view",
       "svg": "/icons8-library/illustrations/notion-line-art/minimalist-white-laptop-device-back-view.svg"
     },
@@ -150,6 +318,26 @@
       "svg": "/icons8-library/illustrations/notion-line-art/money-management-analytics-screen-showing-profit-trend-and-currency-notes.svg"
     },
     {
+      "id": "office-colleagues-walking-confidently-wearing-ties-and-holding-papers",
+      "svg": "/icons8-library/illustrations/notion-line-art/office-colleagues-walking-confidently-wearing-ties-and-holding-papers.svg"
+    },
+    {
+      "id": "office-employee-carrying-takeaway-coffee-tray-and-cup-for-coworkers",
+      "svg": "/icons8-library/illustrations/notion-line-art/office-employee-carrying-takeaway-coffee-tray-and-cup-for-coworkers.svg"
+    },
+    {
+      "id": "office-worker-striding-forward-with-laptop-and-outstretched-hand",
+      "svg": "/icons8-library/illustrations/notion-line-art/office-worker-striding-forward-with-laptop-and-outstretched-hand.svg"
+    },
+    {
+      "id": "olleagues-pointing-fingers-during-heated-workplace-disagreement",
+      "svg": "/icons8-library/illustrations/notion-line-art/olleagues-pointing-fingers-during-heated-workplace-disagreement.svg"
+    },
+    {
+      "id": "online-collaboration-through-laptop-conversation-window-and-digital-workspace",
+      "svg": "/icons8-library/illustrations/notion-line-art/online-collaboration-through-laptop-conversation-window-and-digital-workspace.svg"
+    },
+    {
       "id": "online-course-interface-with-study-notes-and-pencil",
       "svg": "/icons8-library/illustrations/notion-line-art/online-course-interface-with-study-notes-and-pencil.svg"
     },
@@ -158,12 +346,36 @@
       "svg": "/icons8-library/illustrations/notion-line-art/open-black-laptop-computer-with-abstract-logo.svg"
     },
     {
+      "id": "open-journal-with-pen-and-loose-paper-for-notes",
+      "svg": "/icons8-library/illustrations/notion-line-art/open-journal-with-pen-and-loose-paper-for-notes.svg"
+    },
+    {
+      "id": "paper-document-reviewed-during-office-administration",
+      "svg": "/icons8-library/illustrations/notion-line-art/paper-document-reviewed-during-office-administration.svg"
+    },
+    {
       "id": "paper-folder-with-label-indicating-sorted-documents-and-records",
       "svg": "/icons8-library/illustrations/notion-line-art/paper-folder-with-label-indicating-sorted-documents-and-records.svg"
     },
     {
+      "id": "people-commuting-in-city-street-carrying-bags-and-wearing-coats",
+      "svg": "/icons8-library/illustrations/notion-line-art/people-commuting-in-city-street-carrying-bags-and-wearing-coats.svg"
+    },
+    {
+      "id": "people-faces-with-different-emotions-and-expressions",
+      "svg": "/icons8-library/illustrations/notion-line-art/people-faces-with-different-emotions-and-expressions.svg"
+    },
+    {
+      "id": "person-sitting-cross-legged-reaching-forward-with-relaxed-happy-expression",
+      "svg": "/icons8-library/illustrations/notion-line-art/person-sitting-cross-legged-reaching-forward-with-relaxed-happy-expression.svg"
+    },
+    {
       "id": "pie-chart-segments-divided-into-unequal-slices-for-data-comparison",
       "svg": "/icons8-library/illustrations/notion-line-art/pie-chart-segments-divided-into-unequal-slices-for-data-comparison.svg"
+    },
+    {
+      "id": "play-block-with-people-faces-and-star-on-top",
+      "svg": "/icons8-library/illustrations/notion-line-art/play-block-with-people-faces-and-star-on-top.svg"
     },
     {
       "id": "portable-computer-outline-with-open-lid-and-simplified-key-arrangement",
@@ -182,6 +394,30 @@
       "svg": "/icons8-library/illustrations/notion-line-art/privacy-shield-indicating-strong-password-security-and-successful-verification-status.svg"
     },
     {
+      "id": "programmer-working-on-laptop-with-code-windows-and-interface-panels",
+      "svg": "/icons8-library/illustrations/notion-line-art/programmer-working-on-laptop-with-code-windows-and-interface-panels.svg"
+    },
+    {
+      "id": "puzzle-piece-with-banknotes-symbolizing-financial-planning-and-budget-strategy",
+      "svg": "/icons8-library/illustrations/notion-line-art/puzzle-piece-with-banknotes-symbolizing-financial-planning-and-budget-strategy.svg"
+    },
+    {
+      "id": "puzzle-piece-with-circular-pie-chart-for-business-analytics",
+      "svg": "/icons8-library/illustrations/notion-line-art/puzzle-piece-with-circular-pie-chart-for-business-analytics.svg"
+    },
+    {
+      "id": "puzzle-piece-with-team-silhouette-symbolizing-collaboration-and-groupwork",
+      "svg": "/icons8-library/illustrations/notion-line-art/puzzle-piece-with-team-silhouette-symbolizing-collaboration-and-groupwork.svg"
+    },
+    {
+      "id": "puzzle-pieces-connecting-teamwork-chart-and-money-finance-icons-together",
+      "svg": "/icons8-library/illustrations/notion-line-art/puzzle-pieces-connecting-teamwork-chart-and-money-finance-icons-together.svg"
+    },
+    {
+      "id": "reading-person-absorbed-in-story-holding-book-with-curiosity",
+      "svg": "/icons8-library/illustrations/notion-line-art/reading-person-absorbed-in-story-holding-book-with-curiosity.svg"
+    },
+    {
       "id": "research-magnifying-glass-focusing-on-molecular-structure-for-scientific-discovery",
       "svg": "/icons8-library/illustrations/notion-line-art/research-magnifying-glass-focusing-on-molecular-structure-for-scientific-discovery.svg"
     },
@@ -190,12 +426,28 @@
       "svg": "/icons8-library/illustrations/notion-line-art/retro-camera-icon-with-large-circular-lens.svg"
     },
     {
+      "id": "roadmap-journey-path-with-milestone-circles-and-destination-flag-marker",
+      "svg": "/icons8-library/illustrations/notion-line-art/roadmap-journey-path-with-milestone-circles-and-destination-flag-marker.svg"
+    },
+    {
       "id": "robot-chatbot-head-with-antenna-and-smiling-face-outline",
       "svg": "/icons8-library/illustrations/notion-line-art/robot-chatbot-head-with-antenna-and-smiling-face-outline.svg"
     },
     {
       "id": "robot-giving-thumbs-up-gesture-with-confident-stance",
       "svg": "/icons8-library/illustrations/notion-line-art/robot-giving-thumbs-up-gesture-with-confident-stance.svg"
+    },
+    {
+      "id": "robot-humanoid-waving-hand-with-simple-joints-and-minimal-face",
+      "svg": "/icons8-library/illustrations/notion-line-art/robot-humanoid-waving-hand-with-simple-joints-and-minimal-face.svg"
+    },
+    {
+      "id": "school-backpack-outline-with-hanging-keychain-and-diagonal-strap-shape",
+      "svg": "/icons8-library/illustrations/notion-line-art/school-backpack-outline-with-hanging-keychain-and-diagonal-strap-shape.svg"
+    },
+    {
+      "id": "science-atom-model-with-electron-orbits-for-physics-education-diagram",
+      "svg": "/icons8-library/illustrations/notion-line-art/science-atom-model-with-electron-orbits-for-physics-education-diagram.svg"
     },
     {
       "id": "seated-character-with-gamepad-in-hands-enjoying-video-game",
@@ -222,6 +474,10 @@
       "svg": "/icons8-library/illustrations/notion-line-art/smiling-employee-using-laptop-computer-for-remote-work.svg"
     },
     {
+      "id": "social-media-community-connections-surrounding-happy-central-profile-avatar",
+      "svg": "/icons8-library/illustrations/notion-line-art/social-media-community-connections-surrounding-happy-central-profile-avatar.svg"
+    },
+    {
       "id": "software-package-cube-containing-ai-neural-symbol-for-automation",
       "svg": "/icons8-library/illustrations/notion-line-art/software-package-cube-containing-ai-neural-symbol-for-automation.svg"
     },
@@ -230,8 +486,84 @@
       "svg": "/icons8-library/illustrations/notion-line-art/spam-email-envelope-with-exclamation-mark-security-alert-symbol.svg"
     },
     {
+      "id": "speaker-giving-presentation-beside-podium-wearing-conference-badge-lanyard",
+      "svg": "/icons8-library/illustrations/notion-line-art/speaker-giving-presentation-beside-podium-wearing-conference-badge-lanyard.svg"
+    },
+    {
       "id": "stacked-cubes-with-star-symbols-for-modular-ai-system",
       "svg": "/icons8-library/illustrations/notion-line-art/stacked-cubes-with-star-symbols-for-modular-ai-system.svg"
+    },
+    {
+      "id": "startup-rocket-icon-symbolizing-business-growth-acceleration-and-ambitious-goals",
+      "svg": "/icons8-library/illustrations/notion-line-art/startup-rocket-icon-symbolizing-business-growth-acceleration-and-ambitious-goals.svg"
+    },
+    {
+      "id": "stationery-pencil-with-tapered-tip-and-blank-barrel",
+      "svg": "/icons8-library/illustrations/notion-line-art/stationery-pencil-with-tapered-tip-and-blank-barrel.svg"
+    },
+    {
+      "id": "statistics-report-with-bar-diagram-and-circular-chart",
+      "svg": "/icons8-library/illustrations/notion-line-art/statistics-report-with-bar-diagram-and-circular-chart.svg"
+    },
+    {
+      "id": "store-front-with-striped-awning-and-sale-signboard",
+      "svg": "/icons8-library/illustrations/notion-line-art/store-front-with-striped-awning-and-sale-signboard.svg"
+    },
+    {
+      "id": "stressful-office-worker-surrounded-by-paperwork-and-scattered-reminder-notes",
+      "svg": "/icons8-library/illustrations/notion-line-art/stressful-office-worker-surrounded-by-paperwork-and-scattered-reminder-notes.svg"
+    },
+    {
+      "id": "student-carrying-backpack-and-book-walking-to-school-smiling",
+      "svg": "/icons8-library/illustrations/notion-line-art/student-carrying-backpack-and-book-walking-to-school-smiling.svg"
+    },
+    {
+      "id": "student-carrying-backpack-and-books-walking-to-school-smiling",
+      "svg": "/icons8-library/illustrations/notion-line-art/student-carrying-backpack-and-books-walking-to-school-smiling.svg"
+    },
+    {
+      "id": "student-carrying-shoulder-bag-walking-confidently-with-simple-minimal-style",
+      "svg": "/icons8-library/illustrations/notion-line-art/student-carrying-shoulder-bag-walking-confidently-with-simple-minimal-style.svg"
+    },
+    {
+      "id": "student-running-happily-with-test-paper-and-shoulder-bag",
+      "svg": "/icons8-library/illustrations/notion-line-art/student-running-happily-with-test-paper-and-shoulder-bag.svg"
+    },
+    {
+      "id": "student-sitting-on-books-enjoying-quiet-reading-and-learning-time",
+      "svg": "/icons8-library/illustrations/notion-line-art/student-sitting-on-books-enjoying-quiet-reading-and-learning-time.svg"
+    },
+    {
+      "id": "student-using-laptop-for-homework-while-stars-glow-above",
+      "svg": "/icons8-library/illustrations/notion-line-art/student-using-laptop-for-homework-while-stars-glow-above.svg"
+    },
+    {
+      "id": "students-talking-together-with-speech-bubbles-and-shoulder-bags",
+      "svg": "/icons8-library/illustrations/notion-line-art/students-talking-together-with-speech-bubbles-and-shoulder-bags.svg"
+    },
+    {
+      "id": "success-arrow-pointing-upward-showing-improvement-in-sales-or-metrics",
+      "svg": "/icons8-library/illustrations/notion-line-art/success-arrow-pointing-upward-showing-improvement-in-sales-or-metrics.svg"
+    },
+    {
+      "id": "success-goal-reached-by-employee-standing-on-step-with-flag",
+      "svg": "/icons8-library/illustrations/notion-line-art/success-goal-reached-by-employee-standing-on-step-with-flag.svg"
+    },
+    {
+      "id": "teacher-holding-chalk-and-paper-explaining-lesson-to-class",
+      "svg": "/icons8-library/illustrations/notion-line-art/teacher-holding-chalk-and-paper-explaining-lesson-to-class.svg"
+    },
+    {
+      "id": "teacher-holding-marker-standing-beside-blank-presentation-board-smiling",
+      "svg": "/icons8-library/illustrations/notion-line-art/teacher-holding-marker-standing-beside-blank-presentation-board-smiling.svg"
+    },
+    {
+      "id": "team-celebration-around-laptop-after-successful-project-completion-together",
+      "svg": "/icons8-library/illustrations/notion-line-art/team-celebration-around-laptop-after-successful-project-completion-together.svg"
+    },
+    {
+      "id": "team-members-walking-together-discussing-project-with-paper-and-id-badge",
+      "svg": "/icons8-library/illustrations/notion-line-art/team-members-walking-together-discussing-project-with-paper-and-id-badge.svg"
     },
     {
       "id": "technology-laptop-workspace-emphasizing-digital-folders-and-typing-keyboard-keys",
@@ -240,6 +572,14 @@
     {
       "id": "thin-desktop-computer-monitor-standing-in-side-view",
       "svg": "/icons8-library/illustrations/notion-line-art/thin-desktop-computer-monitor-standing-in-side-view.svg"
+    },
+    {
+      "id": "tutor-smiling-while-holding-clipboard-and-writing-tool",
+      "svg": "/icons8-library/illustrations/notion-line-art/tutor-smiling-while-holding-clipboard-and-writing-tool.svg"
+    },
+    {
+      "id": "university-degree-accomplishment-cheerful-graduate-wearing-mortarboard-hat",
+      "svg": "/icons8-library/illustrations/notion-line-art/university-degree-accomplishment-cheerful-graduate-wearing-mortarboard-hat.svg"
     },
     {
       "id": "virtual-reality-headset-on-woman-experiencing-immersive-digital-world",
@@ -252,6 +592,10 @@
     {
       "id": "wifi-router-hardware-with-signal-icon-indicating-strong-network-connectivity",
       "svg": "/icons8-library/illustrations/notion-line-art/wifi-router-hardware-with-signal-icon-indicating-strong-network-connectivity.svg"
+    },
+    {
+      "id": "workflow-diagram-connected-to-notes-with-arrows-showing-process-steps",
+      "svg": "/icons8-library/illustrations/notion-line-art/workflow-diagram-connected-to-notes-with-arrows-showing-process-steps.svg"
     }
   ]
 }

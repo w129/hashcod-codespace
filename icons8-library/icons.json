@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 5974,
+  "count": 6187,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -71692,6 +71692,2562 @@
       },
       "source": "https://icons8.com/icons/set/yoga--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/sports/yoga.svg"
+    },
+    {
+      "id": "time-and-date/0000",
+      "area": "time-and-date",
+      "name": "0000",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/0000.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/0000.png"
+      },
+      "source": "https://icons8.com/icons/set/0000--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/0000.svg"
+    },
+    {
+      "id": "time-and-date/0100",
+      "area": "time-and-date",
+      "name": "0100",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/0100.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/0100.png"
+      },
+      "source": "https://icons8.com/icons/set/0100--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/0100.svg"
+    },
+    {
+      "id": "time-and-date/0300",
+      "area": "time-and-date",
+      "name": "0300",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/0300.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/0300.png"
+      },
+      "source": "https://icons8.com/icons/set/0300--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/0300.svg"
+    },
+    {
+      "id": "time-and-date/0400",
+      "area": "time-and-date",
+      "name": "0400",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/0400.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/0400.png"
+      },
+      "source": "https://icons8.com/icons/set/0400--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/0400.svg"
+    },
+    {
+      "id": "time-and-date/0600",
+      "area": "time-and-date",
+      "name": "0600",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/0600.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/0600.png"
+      },
+      "source": "https://icons8.com/icons/set/0600--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/0600.svg"
+    },
+    {
+      "id": "time-and-date/0700",
+      "area": "time-and-date",
+      "name": "0700",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/0700.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/0700.png"
+      },
+      "source": "https://icons8.com/icons/set/0700--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/0700.svg"
+    },
+    {
+      "id": "time-and-date/0800",
+      "area": "time-and-date",
+      "name": "0800",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/0800.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/0800.png"
+      },
+      "source": "https://icons8.com/icons/set/0800--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/0800.svg"
+    },
+    {
+      "id": "time-and-date/1200",
+      "area": "time-and-date",
+      "name": "1200",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/1200.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/1200.png"
+      },
+      "source": "https://icons8.com/icons/set/1200--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/1200.svg"
+    },
+    {
+      "id": "time-and-date/1300",
+      "area": "time-and-date",
+      "name": "1300",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/1300.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/1300.png"
+      },
+      "source": "https://icons8.com/icons/set/1300--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/1300.svg"
+    },
+    {
+      "id": "time-and-date/1400",
+      "area": "time-and-date",
+      "name": "1400",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/1400.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/1400.png"
+      },
+      "source": "https://icons8.com/icons/set/1400--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/1400.svg"
+    },
+    {
+      "id": "time-and-date/1500",
+      "area": "time-and-date",
+      "name": "1500",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/1500.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/1500.png"
+      },
+      "source": "https://icons8.com/icons/set/1500--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/1500.svg"
+    },
+    {
+      "id": "time-and-date/1600",
+      "area": "time-and-date",
+      "name": "1600",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/1600.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/1600.png"
+      },
+      "source": "https://icons8.com/icons/set/1600--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/1600.svg"
+    },
+    {
+      "id": "time-and-date/1700",
+      "area": "time-and-date",
+      "name": "1700",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/1700.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/1700.png"
+      },
+      "source": "https://icons8.com/icons/set/1700--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/1700.svg"
+    },
+    {
+      "id": "time-and-date/1800",
+      "area": "time-and-date",
+      "name": "1800",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/1800.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/1800.png"
+      },
+      "source": "https://icons8.com/icons/set/1800--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/1800.svg"
+    },
+    {
+      "id": "time-and-date/1900",
+      "area": "time-and-date",
+      "name": "1900",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/1900.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/1900.png"
+      },
+      "source": "https://icons8.com/icons/set/1900--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/1900.svg"
+    },
+    {
+      "id": "time-and-date/2000",
+      "area": "time-and-date",
+      "name": "2000",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/2000.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/2000.png"
+      },
+      "source": "https://icons8.com/icons/set/2000--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/2000.svg"
+    },
+    {
+      "id": "time-and-date/2001",
+      "area": "time-and-date",
+      "name": "2001",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/2001.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/2001.png"
+      },
+      "source": "https://icons8.com/icons/set/2001--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/2001.svg"
+    },
+    {
+      "id": "time-and-date/2002",
+      "area": "time-and-date",
+      "name": "2002",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/2002.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/2002.png"
+      },
+      "source": "https://icons8.com/icons/set/2002--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/2002.svg"
+    },
+    {
+      "id": "time-and-date/2003",
+      "area": "time-and-date",
+      "name": "2003",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/2003.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/2003.png"
+      },
+      "source": "https://icons8.com/icons/set/2003--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/2003.svg"
+    },
+    {
+      "id": "time-and-date/2004",
+      "area": "time-and-date",
+      "name": "2004",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/2004.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/2004.png"
+      },
+      "source": "https://icons8.com/icons/set/2004--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/2004.svg"
+    },
+    {
+      "id": "time-and-date/2005",
+      "area": "time-and-date",
+      "name": "2005",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/2005.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/2005.png"
+      },
+      "source": "https://icons8.com/icons/set/2005--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/2005.svg"
+    },
+    {
+      "id": "time-and-date/2006",
+      "area": "time-and-date",
+      "name": "2006",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/2006.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/2006.png"
+      },
+      "source": "https://icons8.com/icons/set/2006--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/2006.svg"
+    },
+    {
+      "id": "time-and-date/2007",
+      "area": "time-and-date",
+      "name": "2007",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/2007.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/2007.png"
+      },
+      "source": "https://icons8.com/icons/set/2007--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/2007.svg"
+    },
+    {
+      "id": "time-and-date/2008",
+      "area": "time-and-date",
+      "name": "2008",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/2008.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/2008.png"
+      },
+      "source": "https://icons8.com/icons/set/2008--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/2008.svg"
+    },
+    {
+      "id": "time-and-date/2009",
+      "area": "time-and-date",
+      "name": "2009",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/2009.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/2009.png"
+      },
+      "source": "https://icons8.com/icons/set/2009--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/2009.svg"
+    },
+    {
+      "id": "time-and-date/2010",
+      "area": "time-and-date",
+      "name": "2010",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/2010.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/2010.png"
+      },
+      "source": "https://icons8.com/icons/set/2010--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/2010.svg"
+    },
+    {
+      "id": "time-and-date/2011",
+      "area": "time-and-date",
+      "name": "2011",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/2011.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/2011.png"
+      },
+      "source": "https://icons8.com/icons/set/2011--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/2011.svg"
+    },
+    {
+      "id": "time-and-date/2012",
+      "area": "time-and-date",
+      "name": "2012",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/2012.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/2012.png"
+      },
+      "source": "https://icons8.com/icons/set/2012--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/2012.svg"
+    },
+    {
+      "id": "time-and-date/2013",
+      "area": "time-and-date",
+      "name": "2013",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/2013.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/2013.png"
+      },
+      "source": "https://icons8.com/icons/set/2013--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/2013.svg"
+    },
+    {
+      "id": "time-and-date/2014",
+      "area": "time-and-date",
+      "name": "2014",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/2014.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/2014.png"
+      },
+      "source": "https://icons8.com/icons/set/2014--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/2014.svg"
+    },
+    {
+      "id": "time-and-date/2015",
+      "area": "time-and-date",
+      "name": "2015",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/2015.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/2015.png"
+      },
+      "source": "https://icons8.com/icons/set/2015--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/2015.svg"
+    },
+    {
+      "id": "time-and-date/2016",
+      "area": "time-and-date",
+      "name": "2016",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/2016.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/2016.png"
+      },
+      "source": "https://icons8.com/icons/set/2016--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/2016.svg"
+    },
+    {
+      "id": "time-and-date/2017",
+      "area": "time-and-date",
+      "name": "2017",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/2017.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/2017.png"
+      },
+      "source": "https://icons8.com/icons/set/2017--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/2017.svg"
+    },
+    {
+      "id": "time-and-date/2018",
+      "area": "time-and-date",
+      "name": "2018",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/2018.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/2018.png"
+      },
+      "source": "https://icons8.com/icons/set/2018--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/2018.svg"
+    },
+    {
+      "id": "time-and-date/2019",
+      "area": "time-and-date",
+      "name": "2019",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/2019.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/2019.png"
+      },
+      "source": "https://icons8.com/icons/set/2019--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/2019.svg"
+    },
+    {
+      "id": "time-and-date/2020",
+      "area": "time-and-date",
+      "name": "2020",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/2020.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/2020.png"
+      },
+      "source": "https://icons8.com/icons/set/2020--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/2020.svg"
+    },
+    {
+      "id": "time-and-date/2021",
+      "area": "time-and-date",
+      "name": "2021",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/2021.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/2021.png"
+      },
+      "source": "https://icons8.com/icons/set/2021--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/2021.svg"
+    },
+    {
+      "id": "time-and-date/2100",
+      "area": "time-and-date",
+      "name": "2100",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/2100.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/2100.png"
+      },
+      "source": "https://icons8.com/icons/set/2100--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/2100.svg"
+    },
+    {
+      "id": "time-and-date/2400",
+      "area": "time-and-date",
+      "name": "2400",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/2400.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/2400.png"
+      },
+      "source": "https://icons8.com/icons/set/2400--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/2400.svg"
+    },
+    {
+      "id": "time-and-date/add-time",
+      "area": "time-and-date",
+      "name": "add-time",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/add-time.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/add-time.png"
+      },
+      "source": "https://icons8.com/icons/set/add-time--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/add-time.svg"
+    },
+    {
+      "id": "time-and-date/age",
+      "area": "time-and-date",
+      "name": "age",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/age.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/age.png"
+      },
+      "source": "https://icons8.com/icons/set/age--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/age.svg"
+    },
+    {
+      "id": "time-and-date/alarm-add",
+      "area": "time-and-date",
+      "name": "alarm-add",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/alarm-add.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/alarm-add.png"
+      },
+      "source": "https://icons8.com/icons/set/alarm-add--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/alarm-add.svg"
+    },
+    {
+      "id": "time-and-date/alarm-clock--v2",
+      "area": "time-and-date",
+      "name": "alarm-clock--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/alarm-clock--v2.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/alarm-clock--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/alarm-clock--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/alarm-clock--v2.svg"
+    },
+    {
+      "id": "time-and-date/alarm-clock",
+      "area": "time-and-date",
+      "name": "alarm-clock",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/alarm-clock.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/alarm-clock.png"
+      },
+      "source": "https://icons8.com/icons/set/alarm-clock--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/alarm-clock.svg"
+    },
+    {
+      "id": "time-and-date/alarm-off",
+      "area": "time-and-date",
+      "name": "alarm-off",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/alarm-off.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/alarm-off.png"
+      },
+      "source": "https://icons8.com/icons/set/alarm-off--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/alarm-off.svg"
+    },
+    {
+      "id": "time-and-date/alarm-on",
+      "area": "time-and-date",
+      "name": "alarm-on",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/alarm-on.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/alarm-on.png"
+      },
+      "source": "https://icons8.com/icons/set/alarm-on--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/alarm-on.svg"
+    },
+    {
+      "id": "time-and-date/alarm-snooze",
+      "area": "time-and-date",
+      "name": "alarm-snooze",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/alarm-snooze.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/alarm-snooze.png"
+      },
+      "source": "https://icons8.com/icons/set/alarm-snooze--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/alarm-snooze.svg"
+    },
+    {
+      "id": "time-and-date/april",
+      "area": "time-and-date",
+      "name": "april",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/april.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/april.png"
+      },
+      "source": "https://icons8.com/icons/set/april--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/april.svg"
+    },
+    {
+      "id": "time-and-date/august",
+      "area": "time-and-date",
+      "name": "august",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/august.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/august.png"
+      },
+      "source": "https://icons8.com/icons/set/august--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/august.svg"
+    },
+    {
+      "id": "time-and-date/autumntime",
+      "area": "time-and-date",
+      "name": "autumntime",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/autumntime.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/autumntime.png"
+      },
+      "source": "https://icons8.com/icons/set/autumntime--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/autumntime.svg"
+    },
+    {
+      "id": "time-and-date/birth-date",
+      "area": "time-and-date",
+      "name": "birth-date",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/birth-date.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/birth-date.png"
+      },
+      "source": "https://icons8.com/icons/set/birth-date--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/birth-date.svg"
+    },
+    {
+      "id": "time-and-date/calendar--v2",
+      "area": "time-and-date",
+      "name": "calendar--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/calendar--v2.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/calendar--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/calendar--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/calendar--v2.svg"
+    },
+    {
+      "id": "time-and-date/calendar--v3",
+      "area": "time-and-date",
+      "name": "calendar--v3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/calendar--v3.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/calendar--v3.png"
+      },
+      "source": "https://icons8.com/icons/set/calendar--v3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/calendar--v3.svg"
+    },
+    {
+      "id": "time-and-date/calendar-1",
+      "area": "time-and-date",
+      "name": "calendar-1",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/calendar-1.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/calendar-1.png"
+      },
+      "source": "https://icons8.com/icons/set/calendar-1--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/calendar-1.svg"
+    },
+    {
+      "id": "time-and-date/calendar-10",
+      "area": "time-and-date",
+      "name": "calendar-10",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/calendar-10.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/calendar-10.png"
+      },
+      "source": "https://icons8.com/icons/set/calendar-10--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/calendar-10.svg"
+    },
+    {
+      "id": "time-and-date/calendar-11",
+      "area": "time-and-date",
+      "name": "calendar-11",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/calendar-11.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/calendar-11.png"
+      },
+      "source": "https://icons8.com/icons/set/calendar-11--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/calendar-11.svg"
+    },
+    {
+      "id": "time-and-date/calendar-12",
+      "area": "time-and-date",
+      "name": "calendar-12",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/calendar-12.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/calendar-12.png"
+      },
+      "source": "https://icons8.com/icons/set/calendar-12--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/calendar-12.svg"
+    },
+    {
+      "id": "time-and-date/calendar-13",
+      "area": "time-and-date",
+      "name": "calendar-13",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/calendar-13.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/calendar-13.png"
+      },
+      "source": "https://icons8.com/icons/set/calendar-13--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/calendar-13.svg"
+    },
+    {
+      "id": "time-and-date/calendar-14",
+      "area": "time-and-date",
+      "name": "calendar-14",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/calendar-14.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/calendar-14.png"
+      },
+      "source": "https://icons8.com/icons/set/calendar-14--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/calendar-14.svg"
+    },
+    {
+      "id": "time-and-date/calendar-15",
+      "area": "time-and-date",
+      "name": "calendar-15",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/calendar-15.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/calendar-15.png"
+      },
+      "source": "https://icons8.com/icons/set/calendar-15--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/calendar-15.svg"
+    },
+    {
+      "id": "time-and-date/calendar-16",
+      "area": "time-and-date",
+      "name": "calendar-16",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/calendar-16.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/calendar-16.png"
+      },
+      "source": "https://icons8.com/icons/set/calendar-16--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/calendar-16.svg"
+    },
+    {
+      "id": "time-and-date/calendar-17",
+      "area": "time-and-date",
+      "name": "calendar-17",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/calendar-17.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/calendar-17.png"
+      },
+      "source": "https://icons8.com/icons/set/calendar-17--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/calendar-17.svg"
+    },
+    {
+      "id": "time-and-date/calendar-19",
+      "area": "time-and-date",
+      "name": "calendar-19",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/calendar-19.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/calendar-19.png"
+      },
+      "source": "https://icons8.com/icons/set/calendar-19--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/calendar-19.svg"
+    },
+    {
+      "id": "time-and-date/calendar-2",
+      "area": "time-and-date",
+      "name": "calendar-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/calendar-2.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/calendar-2.png"
+      },
+      "source": "https://icons8.com/icons/set/calendar-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/calendar-2.svg"
+    },
+    {
+      "id": "time-and-date/calendar-20",
+      "area": "time-and-date",
+      "name": "calendar-20",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/calendar-20.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/calendar-20.png"
+      },
+      "source": "https://icons8.com/icons/set/calendar-20--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/calendar-20.svg"
+    },
+    {
+      "id": "time-and-date/calendar-21",
+      "area": "time-and-date",
+      "name": "calendar-21",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/calendar-21.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/calendar-21.png"
+      },
+      "source": "https://icons8.com/icons/set/calendar-21--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/calendar-21.svg"
+    },
+    {
+      "id": "time-and-date/calendar-22",
+      "area": "time-and-date",
+      "name": "calendar-22",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/calendar-22.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/calendar-22.png"
+      },
+      "source": "https://icons8.com/icons/set/calendar-22--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/calendar-22.svg"
+    },
+    {
+      "id": "time-and-date/calendar-23",
+      "area": "time-and-date",
+      "name": "calendar-23",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/calendar-23.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/calendar-23.png"
+      },
+      "source": "https://icons8.com/icons/set/calendar-23--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/calendar-23.svg"
+    },
+    {
+      "id": "time-and-date/calendar-24",
+      "area": "time-and-date",
+      "name": "calendar-24",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/calendar-24.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/calendar-24.png"
+      },
+      "source": "https://icons8.com/icons/set/calendar-24--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/calendar-24.svg"
+    },
+    {
+      "id": "time-and-date/calendar-25",
+      "area": "time-and-date",
+      "name": "calendar-25",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/calendar-25.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/calendar-25.png"
+      },
+      "source": "https://icons8.com/icons/set/calendar-25--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/calendar-25.svg"
+    },
+    {
+      "id": "time-and-date/calendar-26",
+      "area": "time-and-date",
+      "name": "calendar-26",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/calendar-26.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/calendar-26.png"
+      },
+      "source": "https://icons8.com/icons/set/calendar-26--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/calendar-26.svg"
+    },
+    {
+      "id": "time-and-date/calendar-27",
+      "area": "time-and-date",
+      "name": "calendar-27",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/calendar-27.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/calendar-27.png"
+      },
+      "source": "https://icons8.com/icons/set/calendar-27--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/calendar-27.svg"
+    },
+    {
+      "id": "time-and-date/calendar-28",
+      "area": "time-and-date",
+      "name": "calendar-28",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/calendar-28.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/calendar-28.png"
+      },
+      "source": "https://icons8.com/icons/set/calendar-28--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/calendar-28.svg"
+    },
+    {
+      "id": "time-and-date/calendar-29",
+      "area": "time-and-date",
+      "name": "calendar-29",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/calendar-29.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/calendar-29.png"
+      },
+      "source": "https://icons8.com/icons/set/calendar-29--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/calendar-29.svg"
+    },
+    {
+      "id": "time-and-date/calendar-3",
+      "area": "time-and-date",
+      "name": "calendar-3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/calendar-3.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/calendar-3.png"
+      },
+      "source": "https://icons8.com/icons/set/calendar-3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/calendar-3.svg"
+    },
+    {
+      "id": "time-and-date/calendar-30",
+      "area": "time-and-date",
+      "name": "calendar-30",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/calendar-30.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/calendar-30.png"
+      },
+      "source": "https://icons8.com/icons/set/calendar-30--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/calendar-30.svg"
+    },
+    {
+      "id": "time-and-date/calendar-31",
+      "area": "time-and-date",
+      "name": "calendar-31",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/calendar-31.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/calendar-31.png"
+      },
+      "source": "https://icons8.com/icons/set/calendar-31--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/calendar-31.svg"
+    },
+    {
+      "id": "time-and-date/calendar-4",
+      "area": "time-and-date",
+      "name": "calendar-4",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/calendar-4.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/calendar-4.png"
+      },
+      "source": "https://icons8.com/icons/set/calendar-4--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/calendar-4.svg"
+    },
+    {
+      "id": "time-and-date/calendar-5",
+      "area": "time-and-date",
+      "name": "calendar-5",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/calendar-5.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/calendar-5.png"
+      },
+      "source": "https://icons8.com/icons/set/calendar-5--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/calendar-5.svg"
+    },
+    {
+      "id": "time-and-date/calendar-6",
+      "area": "time-and-date",
+      "name": "calendar-6",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/calendar-6.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/calendar-6.png"
+      },
+      "source": "https://icons8.com/icons/set/calendar-6--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/calendar-6.svg"
+    },
+    {
+      "id": "time-and-date/calendar-7",
+      "area": "time-and-date",
+      "name": "calendar-7",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/calendar-7.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/calendar-7.png"
+      },
+      "source": "https://icons8.com/icons/set/calendar-7--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/calendar-7.svg"
+    },
+    {
+      "id": "time-and-date/calendar-8",
+      "area": "time-and-date",
+      "name": "calendar-8",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/calendar-8.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/calendar-8.png"
+      },
+      "source": "https://icons8.com/icons/set/calendar-8--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/calendar-8.svg"
+    },
+    {
+      "id": "time-and-date/calendar-9",
+      "area": "time-and-date",
+      "name": "calendar-9",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/calendar-9.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/calendar-9.png"
+      },
+      "source": "https://icons8.com/icons/set/calendar-9--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/calendar-9.svg"
+    },
+    {
+      "id": "time-and-date/calendar-delete",
+      "area": "time-and-date",
+      "name": "calendar-delete",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/calendar-delete.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/calendar-delete.png"
+      },
+      "source": "https://icons8.com/icons/set/calendar-delete--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/calendar-delete.svg"
+    },
+    {
+      "id": "time-and-date/calendar-minus",
+      "area": "time-and-date",
+      "name": "calendar-minus",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/calendar-minus.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/calendar-minus.png"
+      },
+      "source": "https://icons8.com/icons/set/calendar-minus--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/calendar-minus.svg"
+    },
+    {
+      "id": "time-and-date/calendar-plus",
+      "area": "time-and-date",
+      "name": "calendar-plus",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/calendar-plus.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/calendar-plus.png"
+      },
+      "source": "https://icons8.com/icons/set/calendar-plus--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/calendar-plus.svg"
+    },
+    {
+      "id": "time-and-date/calendar",
+      "area": "time-and-date",
+      "name": "calendar",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/calendar.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/calendar.png"
+      },
+      "source": "https://icons8.com/icons/set/calendar--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/calendar.svg"
+    },
+    {
+      "id": "time-and-date/clock--v2",
+      "area": "time-and-date",
+      "name": "clock--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/clock--v2.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/clock--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/clock--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/clock--v2.svg"
+    },
+    {
+      "id": "time-and-date/clock--v3",
+      "area": "time-and-date",
+      "name": "clock--v3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/clock--v3.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/clock--v3.png"
+      },
+      "source": "https://icons8.com/icons/set/clock--v3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/clock--v3.svg"
+    },
+    {
+      "id": "time-and-date/clock-add",
+      "area": "time-and-date",
+      "name": "clock-add",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/clock-add.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/clock-add.png"
+      },
+      "source": "https://icons8.com/icons/set/clock-add--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/clock-add.svg"
+    },
+    {
+      "id": "time-and-date/clock-alert",
+      "area": "time-and-date",
+      "name": "clock-alert",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/clock-alert.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/clock-alert.png"
+      },
+      "source": "https://icons8.com/icons/set/clock-alert--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/clock-alert.svg"
+    },
+    {
+      "id": "time-and-date/clock-checked",
+      "area": "time-and-date",
+      "name": "clock-checked",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/clock-checked.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/clock-checked.png"
+      },
+      "source": "https://icons8.com/icons/set/clock-checked--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/clock-checked.svg"
+    },
+    {
+      "id": "time-and-date/clock-settings",
+      "area": "time-and-date",
+      "name": "clock-settings",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/clock-settings.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/clock-settings.png"
+      },
+      "source": "https://icons8.com/icons/set/clock-settings--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/clock-settings.svg"
+    },
+    {
+      "id": "time-and-date/clock",
+      "area": "time-and-date",
+      "name": "clock",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/clock.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/clock.png"
+      },
+      "source": "https://icons8.com/icons/set/clock--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/clock.svg"
+    },
+    {
+      "id": "time-and-date/coming-soon",
+      "area": "time-and-date",
+      "name": "coming-soon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/coming-soon.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/coming-soon.png"
+      },
+      "source": "https://icons8.com/icons/set/coming-soon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/coming-soon.svg"
+    },
+    {
+      "id": "time-and-date/crossed-out-date",
+      "area": "time-and-date",
+      "name": "crossed-out-date",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/crossed-out-date.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/crossed-out-date.png"
+      },
+      "source": "https://icons8.com/icons/set/crossed-out-date--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/crossed-out-date.svg"
+    },
+    {
+      "id": "time-and-date/date-from",
+      "area": "time-and-date",
+      "name": "date-from",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/date-from.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/date-from.png"
+      },
+      "source": "https://icons8.com/icons/set/date-from--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/date-from.svg"
+    },
+    {
+      "id": "time-and-date/date-span",
+      "area": "time-and-date",
+      "name": "date-span",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/date-span.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/date-span.png"
+      },
+      "source": "https://icons8.com/icons/set/date-span--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/date-span.svg"
+    },
+    {
+      "id": "time-and-date/date-to",
+      "area": "time-and-date",
+      "name": "date-to",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/date-to.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/date-to.png"
+      },
+      "source": "https://icons8.com/icons/set/date-to--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/date-to.svg"
+    },
+    {
+      "id": "time-and-date/day-view",
+      "area": "time-and-date",
+      "name": "day-view",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/day-view.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/day-view.png"
+      },
+      "source": "https://icons8.com/icons/set/day-view--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/day-view.svg"
+    },
+    {
+      "id": "time-and-date/deadline",
+      "area": "time-and-date",
+      "name": "deadline",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/deadline.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/deadline.png"
+      },
+      "source": "https://icons8.com/icons/set/deadline--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/deadline.svg"
+    },
+    {
+      "id": "time-and-date/december",
+      "area": "time-and-date",
+      "name": "december",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/december.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/december.png"
+      },
+      "source": "https://icons8.com/icons/set/december--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/december.svg"
+    },
+    {
+      "id": "time-and-date/dentist-time",
+      "area": "time-and-date",
+      "name": "dentist-time",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/dentist-time.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/dentist-time.png"
+      },
+      "source": "https://icons8.com/icons/set/dentist-time--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/dentist-time.svg"
+    },
+    {
+      "id": "time-and-date/edit-calendar",
+      "area": "time-and-date",
+      "name": "edit-calendar",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/edit-calendar.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/edit-calendar.png"
+      },
+      "source": "https://icons8.com/icons/set/edit-calendar--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/edit-calendar.svg"
+    },
+    {
+      "id": "time-and-date/empty-hourglass",
+      "area": "time-and-date",
+      "name": "empty-hourglass",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/empty-hourglass.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/empty-hourglass.png"
+      },
+      "source": "https://icons8.com/icons/set/empty-hourglass--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/empty-hourglass.svg"
+    },
+    {
+      "id": "time-and-date/event-accepted-tentatively",
+      "area": "time-and-date",
+      "name": "event-accepted-tentatively",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/event-accepted-tentatively.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/event-accepted-tentatively.png"
+      },
+      "source": "https://icons8.com/icons/set/event-accepted-tentatively--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/event-accepted-tentatively.svg"
+    },
+    {
+      "id": "time-and-date/event-accepted",
+      "area": "time-and-date",
+      "name": "event-accepted",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/event-accepted.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/event-accepted.png"
+      },
+      "source": "https://icons8.com/icons/set/event-accepted--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/event-accepted.svg"
+    },
+    {
+      "id": "time-and-date/event-declined",
+      "area": "time-and-date",
+      "name": "event-declined",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/event-declined.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/event-declined.png"
+      },
+      "source": "https://icons8.com/icons/set/event-declined--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/event-declined.svg"
+    },
+    {
+      "id": "time-and-date/february",
+      "area": "time-and-date",
+      "name": "february",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/february.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/february.png"
+      },
+      "source": "https://icons8.com/icons/set/february--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/february.svg"
+    },
+    {
+      "id": "time-and-date/friday",
+      "area": "time-and-date",
+      "name": "friday",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/friday.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/friday.png"
+      },
+      "source": "https://icons8.com/icons/set/friday--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/friday.svg"
+    },
+    {
+      "id": "time-and-date/health-calendar",
+      "area": "time-and-date",
+      "name": "health-calendar",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/health-calendar.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/health-calendar.png"
+      },
+      "source": "https://icons8.com/icons/set/health-calendar--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/health-calendar.svg"
+    },
+    {
+      "id": "time-and-date/hourglass--v2",
+      "area": "time-and-date",
+      "name": "hourglass--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/hourglass--v2.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/hourglass--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/hourglass--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/hourglass--v2.svg"
+    },
+    {
+      "id": "time-and-date/hourglass-sand-bottom",
+      "area": "time-and-date",
+      "name": "hourglass-sand-bottom",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/hourglass-sand-bottom.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/hourglass-sand-bottom.png"
+      },
+      "source": "https://icons8.com/icons/set/hourglass-sand-bottom--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/hourglass-sand-bottom.svg"
+    },
+    {
+      "id": "time-and-date/hourglass-sand-top",
+      "area": "time-and-date",
+      "name": "hourglass-sand-top",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/hourglass-sand-top.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/hourglass-sand-top.png"
+      },
+      "source": "https://icons8.com/icons/set/hourglass-sand-top--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/hourglass-sand-top.svg"
+    },
+    {
+      "id": "time-and-date/hourglass",
+      "area": "time-and-date",
+      "name": "hourglass",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/hourglass.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/hourglass.png"
+      },
+      "source": "https://icons8.com/icons/set/hourglass--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/hourglass.svg"
+    },
+    {
+      "id": "time-and-date/important-event",
+      "area": "time-and-date",
+      "name": "important-event",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/important-event.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/important-event.png"
+      },
+      "source": "https://icons8.com/icons/set/important-event--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/important-event.svg"
+    },
+    {
+      "id": "time-and-date/important-month",
+      "area": "time-and-date",
+      "name": "important-month",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/important-month.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/important-month.png"
+      },
+      "source": "https://icons8.com/icons/set/important-month--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/important-month.svg"
+    },
+    {
+      "id": "time-and-date/important-time",
+      "area": "time-and-date",
+      "name": "important-time",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/important-time.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/important-time.png"
+      },
+      "source": "https://icons8.com/icons/set/important-time--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/important-time.svg"
+    },
+    {
+      "id": "time-and-date/january",
+      "area": "time-and-date",
+      "name": "january",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/january.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/january.png"
+      },
+      "source": "https://icons8.com/icons/set/january--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/january.svg"
+    },
+    {
+      "id": "time-and-date/july",
+      "area": "time-and-date",
+      "name": "july",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/july.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/july.png"
+      },
+      "source": "https://icons8.com/icons/set/july--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/july.svg"
+    },
+    {
+      "id": "time-and-date/june",
+      "area": "time-and-date",
+      "name": "june",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/june.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/june.png"
+      },
+      "source": "https://icons8.com/icons/set/june--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/june.svg"
+    },
+    {
+      "id": "time-and-date/last-12-hours",
+      "area": "time-and-date",
+      "name": "last-12-hours",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/last-12-hours.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/last-12-hours.png"
+      },
+      "source": "https://icons8.com/icons/set/last-12-hours--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/last-12-hours.svg"
+    },
+    {
+      "id": "time-and-date/last-24-hours",
+      "area": "time-and-date",
+      "name": "last-24-hours",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/last-24-hours.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/last-24-hours.png"
+      },
+      "source": "https://icons8.com/icons/set/last-24-hours--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/last-24-hours.svg"
+    },
+    {
+      "id": "time-and-date/last-48-hours",
+      "area": "time-and-date",
+      "name": "last-48-hours",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/last-48-hours.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/last-48-hours.png"
+      },
+      "source": "https://icons8.com/icons/set/last-48-hours--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/last-48-hours.svg"
+    },
+    {
+      "id": "time-and-date/last-6-hours",
+      "area": "time-and-date",
+      "name": "last-6-hours",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/last-6-hours.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/last-6-hours.png"
+      },
+      "source": "https://icons8.com/icons/set/last-6-hours--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/last-6-hours.svg"
+    },
+    {
+      "id": "time-and-date/last-60-sec",
+      "area": "time-and-date",
+      "name": "last-60-sec",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/last-60-sec.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/last-60-sec.png"
+      },
+      "source": "https://icons8.com/icons/set/last-60-sec--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/last-60-sec.svg"
+    },
+    {
+      "id": "time-and-date/last-72-hours",
+      "area": "time-and-date",
+      "name": "last-72-hours",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/last-72-hours.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/last-72-hours.png"
+      },
+      "source": "https://icons8.com/icons/set/last-72-hours--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/last-72-hours.svg"
+    },
+    {
+      "id": "time-and-date/last-hour",
+      "area": "time-and-date",
+      "name": "last-hour",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/last-hour.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/last-hour.png"
+      },
+      "source": "https://icons8.com/icons/set/last-hour--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/last-hour.svg"
+    },
+    {
+      "id": "time-and-date/love-time",
+      "area": "time-and-date",
+      "name": "love-time",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/love-time.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/love-time.png"
+      },
+      "source": "https://icons8.com/icons/set/love-time--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/love-time.svg"
+    },
+    {
+      "id": "time-and-date/maintenance-date",
+      "area": "time-and-date",
+      "name": "maintenance-date",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/maintenance-date.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/maintenance-date.png"
+      },
+      "source": "https://icons8.com/icons/set/maintenance-date--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/maintenance-date.svg"
+    },
+    {
+      "id": "time-and-date/march",
+      "area": "time-and-date",
+      "name": "march",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/march.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/march.png"
+      },
+      "source": "https://icons8.com/icons/set/march--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/march.svg"
+    },
+    {
+      "id": "time-and-date/may",
+      "area": "time-and-date",
+      "name": "may",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/may.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/may.png"
+      },
+      "source": "https://icons8.com/icons/set/may--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/may.svg"
+    },
+    {
+      "id": "time-and-date/meeting-time",
+      "area": "time-and-date",
+      "name": "meeting-time",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/meeting-time.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/meeting-time.png"
+      },
+      "source": "https://icons8.com/icons/set/meeting-time--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/meeting-time.svg"
+    },
+    {
+      "id": "time-and-date/midday",
+      "area": "time-and-date",
+      "name": "midday",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/midday.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/midday.png"
+      },
+      "source": "https://icons8.com/icons/set/midday--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/midday.svg"
+    },
+    {
+      "id": "time-and-date/midnight",
+      "area": "time-and-date",
+      "name": "midnight",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/midnight.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/midnight.png"
+      },
+      "source": "https://icons8.com/icons/set/midnight--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/midnight.svg"
+    },
+    {
+      "id": "time-and-date/minus-1-week",
+      "area": "time-and-date",
+      "name": "minus-1-week",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/minus-1-week.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/minus-1-week.png"
+      },
+      "source": "https://icons8.com/icons/set/minus-1-week--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/minus-1-week.svg"
+    },
+    {
+      "id": "time-and-date/minus-1day",
+      "area": "time-and-date",
+      "name": "minus-1day",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/minus-1day.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/minus-1day.png"
+      },
+      "source": "https://icons8.com/icons/set/minus-1day--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/minus-1day.svg"
+    },
+    {
+      "id": "time-and-date/minus-1month",
+      "area": "time-and-date",
+      "name": "minus-1month",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/minus-1month.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/minus-1month.png"
+      },
+      "source": "https://icons8.com/icons/set/minus-1month--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/minus-1month.svg"
+    },
+    {
+      "id": "time-and-date/minus-1year",
+      "area": "time-and-date",
+      "name": "minus-1year",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/minus-1year.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/minus-1year.png"
+      },
+      "source": "https://icons8.com/icons/set/minus-1year--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/minus-1year.svg"
+    },
+    {
+      "id": "time-and-date/monday",
+      "area": "time-and-date",
+      "name": "monday",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/monday.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/monday.png"
+      },
+      "source": "https://icons8.com/icons/set/monday--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/monday.svg"
+    },
+    {
+      "id": "time-and-date/money-time",
+      "area": "time-and-date",
+      "name": "money-time",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/money-time.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/money-time.png"
+      },
+      "source": "https://icons8.com/icons/set/money-time--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/money-time.svg"
+    },
+    {
+      "id": "time-and-date/month-in-love",
+      "area": "time-and-date",
+      "name": "month-in-love",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/month-in-love.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/month-in-love.png"
+      },
+      "source": "https://icons8.com/icons/set/month-in-love--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/month-in-love.svg"
+    },
+    {
+      "id": "time-and-date/month-view",
+      "area": "time-and-date",
+      "name": "month-view",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/month-view.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/month-view.png"
+      },
+      "source": "https://icons8.com/icons/set/month-view--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/month-view.svg"
+    },
+    {
+      "id": "time-and-date/music-time",
+      "area": "time-and-date",
+      "name": "music-time",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/music-time.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/music-time.png"
+      },
+      "source": "https://icons8.com/icons/set/music-time--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/music-time.svg"
+    },
+    {
+      "id": "time-and-date/new-year-calendar",
+      "area": "time-and-date",
+      "name": "new-year-calendar",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/new-year-calendar.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/new-year-calendar.png"
+      },
+      "source": "https://icons8.com/icons/set/new-year-calendar--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/new-year-calendar.svg"
+    },
+    {
+      "id": "time-and-date/november",
+      "area": "time-and-date",
+      "name": "november",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/november.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/november.png"
+      },
+      "source": "https://icons8.com/icons/set/november--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/november.svg"
+    },
+    {
+      "id": "time-and-date/october",
+      "area": "time-and-date",
+      "name": "october",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/october.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/october.png"
+      },
+      "source": "https://icons8.com/icons/set/october--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/october.svg"
+    },
+    {
+      "id": "time-and-date/overtime",
+      "area": "time-and-date",
+      "name": "overtime",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/overtime.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/overtime.png"
+      },
+      "source": "https://icons8.com/icons/set/overtime--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/overtime.svg"
+    },
+    {
+      "id": "time-and-date/pay-date",
+      "area": "time-and-date",
+      "name": "pay-date",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/pay-date.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/pay-date.png"
+      },
+      "source": "https://icons8.com/icons/set/pay-date--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/pay-date.svg"
+    },
+    {
+      "id": "time-and-date/person-calendar",
+      "area": "time-and-date",
+      "name": "person-calendar",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/person-calendar.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/person-calendar.png"
+      },
+      "source": "https://icons8.com/icons/set/person-calendar--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/person-calendar.svg"
+    },
+    {
+      "id": "time-and-date/phone-time",
+      "area": "time-and-date",
+      "name": "phone-time",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/phone-time.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/phone-time.png"
+      },
+      "source": "https://icons8.com/icons/set/phone-time--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/phone-time.svg"
+    },
+    {
+      "id": "time-and-date/plus-1-week",
+      "area": "time-and-date",
+      "name": "plus-1-week",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/plus-1-week.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/plus-1-week.png"
+      },
+      "source": "https://icons8.com/icons/set/plus-1-week--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/plus-1-week.svg"
+    },
+    {
+      "id": "time-and-date/plus-1day",
+      "area": "time-and-date",
+      "name": "plus-1day",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/plus-1day.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/plus-1day.png"
+      },
+      "source": "https://icons8.com/icons/set/plus-1day--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/plus-1day.svg"
+    },
+    {
+      "id": "time-and-date/plus-1hour",
+      "area": "time-and-date",
+      "name": "plus-1hour",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/plus-1hour.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/plus-1hour.png"
+      },
+      "source": "https://icons8.com/icons/set/plus-1hour--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/plus-1hour.svg"
+    },
+    {
+      "id": "time-and-date/plus-1month",
+      "area": "time-and-date",
+      "name": "plus-1month",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/plus-1month.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/plus-1month.png"
+      },
+      "source": "https://icons8.com/icons/set/plus-1month--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/plus-1month.svg"
+    },
+    {
+      "id": "time-and-date/plus-1year",
+      "area": "time-and-date",
+      "name": "plus-1year",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/plus-1year.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/plus-1year.png"
+      },
+      "source": "https://icons8.com/icons/set/plus-1year--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/plus-1year.svg"
+    },
+    {
+      "id": "time-and-date/present",
+      "area": "time-and-date",
+      "name": "present",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/present.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/present.png"
+      },
+      "source": "https://icons8.com/icons/set/present--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/present.svg"
+    },
+    {
+      "id": "time-and-date/ramadan-calendar",
+      "area": "time-and-date",
+      "name": "ramadan-calendar",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/ramadan-calendar.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/ramadan-calendar.png"
+      },
+      "source": "https://icons8.com/icons/set/ramadan-calendar--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/ramadan-calendar.svg"
+    },
+    {
+      "id": "time-and-date/remove-clock",
+      "area": "time-and-date",
+      "name": "remove-clock",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/remove-clock.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/remove-clock.png"
+      },
+      "source": "https://icons8.com/icons/set/remove-clock--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/remove-clock.svg"
+    },
+    {
+      "id": "time-and-date/rollback",
+      "area": "time-and-date",
+      "name": "rollback",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/rollback.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/rollback.png"
+      },
+      "source": "https://icons8.com/icons/set/rollback--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/rollback.svg"
+    },
+    {
+      "id": "time-and-date/saturday",
+      "area": "time-and-date",
+      "name": "saturday",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/saturday.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/saturday.png"
+      },
+      "source": "https://icons8.com/icons/set/saturday--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/saturday.svg"
+    },
+    {
+      "id": "time-and-date/september",
+      "area": "time-and-date",
+      "name": "september",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/september.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/september.png"
+      },
+      "source": "https://icons8.com/icons/set/september--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/september.svg"
+    },
+    {
+      "id": "time-and-date/session-timeout",
+      "area": "time-and-date",
+      "name": "session-timeout",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/session-timeout.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/session-timeout.png"
+      },
+      "source": "https://icons8.com/icons/set/session-timeout--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/session-timeout.svg"
+    },
+    {
+      "id": "time-and-date/sign-up-in-calendar",
+      "area": "time-and-date",
+      "name": "sign-up-in-calendar",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/sign-up-in-calendar.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/sign-up-in-calendar.png"
+      },
+      "source": "https://icons8.com/icons/set/sign-up-in-calendar--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/sign-up-in-calendar.svg"
+    },
+    {
+      "id": "time-and-date/springtime",
+      "area": "time-and-date",
+      "name": "springtime",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/springtime.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/springtime.png"
+      },
+      "source": "https://icons8.com/icons/set/springtime--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/springtime.svg"
+    },
+    {
+      "id": "time-and-date/square-clock",
+      "area": "time-and-date",
+      "name": "square-clock",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/square-clock.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/square-clock.png"
+      },
+      "source": "https://icons8.com/icons/set/square-clock--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/square-clock.svg"
+    },
+    {
+      "id": "time-and-date/stopwatch",
+      "area": "time-and-date",
+      "name": "stopwatch",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/stopwatch.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/stopwatch.png"
+      },
+      "source": "https://icons8.com/icons/set/stopwatch--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/stopwatch.svg"
+    },
+    {
+      "id": "time-and-date/summertime",
+      "area": "time-and-date",
+      "name": "summertime",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/summertime.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/summertime.png"
+      },
+      "source": "https://icons8.com/icons/set/summertime--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/summertime.svg"
+    },
+    {
+      "id": "time-and-date/sunday",
+      "area": "time-and-date",
+      "name": "sunday",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/sunday.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/sunday.png"
+      },
+      "source": "https://icons8.com/icons/set/sunday--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/sunday.svg"
+    },
+    {
+      "id": "time-and-date/tear-off-calendar",
+      "area": "time-and-date",
+      "name": "tear-off-calendar",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/tear-off-calendar.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/tear-off-calendar.png"
+      },
+      "source": "https://icons8.com/icons/set/tear-off-calendar--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/tear-off-calendar.svg"
+    },
+    {
+      "id": "time-and-date/thursday",
+      "area": "time-and-date",
+      "name": "thursday",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/thursday.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/thursday.png"
+      },
+      "source": "https://icons8.com/icons/set/thursday--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/thursday.svg"
+    },
+    {
+      "id": "time-and-date/time-machine",
+      "area": "time-and-date",
+      "name": "time-machine",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/time-machine.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/time-machine.png"
+      },
+      "source": "https://icons8.com/icons/set/time-machine--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/time-machine.svg"
+    },
+    {
+      "id": "time-and-date/time-search",
+      "area": "time-and-date",
+      "name": "time-search",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/time-search.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/time-search.png"
+      },
+      "source": "https://icons8.com/icons/set/time-search--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/time-search.svg"
+    },
+    {
+      "id": "time-and-date/time-span",
+      "area": "time-and-date",
+      "name": "time-span",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/time-span.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/time-span.png"
+      },
+      "source": "https://icons8.com/icons/set/time-span--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/time-span.svg"
+    },
+    {
+      "id": "time-and-date/timeline-week",
+      "area": "time-and-date",
+      "name": "timeline-week",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/timeline-week.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/timeline-week.png"
+      },
+      "source": "https://icons8.com/icons/set/timeline-week--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/timeline-week.svg"
+    },
+    {
+      "id": "time-and-date/timer",
+      "area": "time-and-date",
+      "name": "timer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/timer.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/timer.png"
+      },
+      "source": "https://icons8.com/icons/set/timer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/timer.svg"
+    },
+    {
+      "id": "time-and-date/timetable",
+      "area": "time-and-date",
+      "name": "timetable",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/timetable.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/timetable.png"
+      },
+      "source": "https://icons8.com/icons/set/timetable--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/timetable.svg"
+    },
+    {
+      "id": "time-and-date/timezone-1",
+      "area": "time-and-date",
+      "name": "timezone-1",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/timezone-1.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/timezone-1.png"
+      },
+      "source": "https://icons8.com/icons/set/timezone-1--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/timezone-1.svg"
+    },
+    {
+      "id": "time-and-date/timezone-10",
+      "area": "time-and-date",
+      "name": "timezone-10",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/timezone-10.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/timezone-10.png"
+      },
+      "source": "https://icons8.com/icons/set/timezone-10--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/timezone-10.svg"
+    },
+    {
+      "id": "time-and-date/timezone-11",
+      "area": "time-and-date",
+      "name": "timezone-11",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/timezone-11.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/timezone-11.png"
+      },
+      "source": "https://icons8.com/icons/set/timezone-11--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/timezone-11.svg"
+    },
+    {
+      "id": "time-and-date/timezone-12",
+      "area": "time-and-date",
+      "name": "timezone-12",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/timezone-12.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/timezone-12.png"
+      },
+      "source": "https://icons8.com/icons/set/timezone-12--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/timezone-12.svg"
+    },
+    {
+      "id": "time-and-date/timezone-2",
+      "area": "time-and-date",
+      "name": "timezone-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/timezone-2.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/timezone-2.png"
+      },
+      "source": "https://icons8.com/icons/set/timezone-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/timezone-2.svg"
+    },
+    {
+      "id": "time-and-date/timezone-3",
+      "area": "time-and-date",
+      "name": "timezone-3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/timezone-3.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/timezone-3.png"
+      },
+      "source": "https://icons8.com/icons/set/timezone-3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/timezone-3.svg"
+    },
+    {
+      "id": "time-and-date/timezone-4",
+      "area": "time-and-date",
+      "name": "timezone-4",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/timezone-4.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/timezone-4.png"
+      },
+      "source": "https://icons8.com/icons/set/timezone-4--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/timezone-4.svg"
+    },
+    {
+      "id": "time-and-date/timezone-5",
+      "area": "time-and-date",
+      "name": "timezone-5",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/timezone-5.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/timezone-5.png"
+      },
+      "source": "https://icons8.com/icons/set/timezone-5--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/timezone-5.svg"
+    },
+    {
+      "id": "time-and-date/timezone-6",
+      "area": "time-and-date",
+      "name": "timezone-6",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/timezone-6.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/timezone-6.png"
+      },
+      "source": "https://icons8.com/icons/set/timezone-6--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/timezone-6.svg"
+    },
+    {
+      "id": "time-and-date/timezone-7",
+      "area": "time-and-date",
+      "name": "timezone-7",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/timezone-7.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/timezone-7.png"
+      },
+      "source": "https://icons8.com/icons/set/timezone-7--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/timezone-7.svg"
+    },
+    {
+      "id": "time-and-date/timezone-8",
+      "area": "time-and-date",
+      "name": "timezone-8",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/timezone-8.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/timezone-8.png"
+      },
+      "source": "https://icons8.com/icons/set/timezone-8--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/timezone-8.svg"
+    },
+    {
+      "id": "time-and-date/timezone-9",
+      "area": "time-and-date",
+      "name": "timezone-9",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/timezone-9.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/timezone-9.png"
+      },
+      "source": "https://icons8.com/icons/set/timezone-9--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/timezone-9.svg"
+    },
+    {
+      "id": "time-and-date/timezone-globe",
+      "area": "time-and-date",
+      "name": "timezone-globe",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/timezone-globe.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/timezone-globe.png"
+      },
+      "source": "https://icons8.com/icons/set/timezone-globe--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/timezone-globe.svg"
+    },
+    {
+      "id": "time-and-date/timezone-plus-1",
+      "area": "time-and-date",
+      "name": "timezone-plus-1",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/timezone-plus-1.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/timezone-plus-1.png"
+      },
+      "source": "https://icons8.com/icons/set/timezone-plus-1--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/timezone-plus-1.svg"
+    },
+    {
+      "id": "time-and-date/timezone-plus-10",
+      "area": "time-and-date",
+      "name": "timezone-plus-10",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/timezone-plus-10.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/timezone-plus-10.png"
+      },
+      "source": "https://icons8.com/icons/set/timezone-plus-10--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/timezone-plus-10.svg"
+    },
+    {
+      "id": "time-and-date/timezone-plus-11",
+      "area": "time-and-date",
+      "name": "timezone-plus-11",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/timezone-plus-11.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/timezone-plus-11.png"
+      },
+      "source": "https://icons8.com/icons/set/timezone-plus-11--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/timezone-plus-11.svg"
+    },
+    {
+      "id": "time-and-date/timezone-plus-12",
+      "area": "time-and-date",
+      "name": "timezone-plus-12",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/timezone-plus-12.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/timezone-plus-12.png"
+      },
+      "source": "https://icons8.com/icons/set/timezone-plus-12--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/timezone-plus-12.svg"
+    },
+    {
+      "id": "time-and-date/timezone-plus-2",
+      "area": "time-and-date",
+      "name": "timezone-plus-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/timezone-plus-2.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/timezone-plus-2.png"
+      },
+      "source": "https://icons8.com/icons/set/timezone-plus-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/timezone-plus-2.svg"
+    },
+    {
+      "id": "time-and-date/timezone-plus-3",
+      "area": "time-and-date",
+      "name": "timezone-plus-3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/timezone-plus-3.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/timezone-plus-3.png"
+      },
+      "source": "https://icons8.com/icons/set/timezone-plus-3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/timezone-plus-3.svg"
+    },
+    {
+      "id": "time-and-date/timezone-plus-4",
+      "area": "time-and-date",
+      "name": "timezone-plus-4",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/timezone-plus-4.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/timezone-plus-4.png"
+      },
+      "source": "https://icons8.com/icons/set/timezone-plus-4--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/timezone-plus-4.svg"
+    },
+    {
+      "id": "time-and-date/timezone-plus-5",
+      "area": "time-and-date",
+      "name": "timezone-plus-5",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/timezone-plus-5.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/timezone-plus-5.png"
+      },
+      "source": "https://icons8.com/icons/set/timezone-plus-5--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/timezone-plus-5.svg"
+    },
+    {
+      "id": "time-and-date/timezone-plus-6",
+      "area": "time-and-date",
+      "name": "timezone-plus-6",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/timezone-plus-6.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/timezone-plus-6.png"
+      },
+      "source": "https://icons8.com/icons/set/timezone-plus-6--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/timezone-plus-6.svg"
+    },
+    {
+      "id": "time-and-date/timezone-plus-7",
+      "area": "time-and-date",
+      "name": "timezone-plus-7",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/timezone-plus-7.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/timezone-plus-7.png"
+      },
+      "source": "https://icons8.com/icons/set/timezone-plus-7--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/timezone-plus-7.svg"
+    },
+    {
+      "id": "time-and-date/timezone-plus-8",
+      "area": "time-and-date",
+      "name": "timezone-plus-8",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/timezone-plus-8.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/timezone-plus-8.png"
+      },
+      "source": "https://icons8.com/icons/set/timezone-plus-8--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/timezone-plus-8.svg"
+    },
+    {
+      "id": "time-and-date/timezone-plus-9",
+      "area": "time-and-date",
+      "name": "timezone-plus-9",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/timezone-plus-9.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/timezone-plus-9.png"
+      },
+      "source": "https://icons8.com/icons/set/timezone-plus-9--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/timezone-plus-9.svg"
+    },
+    {
+      "id": "time-and-date/timezone-utc",
+      "area": "time-and-date",
+      "name": "timezone-utc",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/timezone-utc.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/timezone-utc.png"
+      },
+      "source": "https://icons8.com/icons/set/timezone-utc--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/timezone-utc.svg"
+    },
+    {
+      "id": "time-and-date/timezone",
+      "area": "time-and-date",
+      "name": "timezone",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/timezone.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/timezone.png"
+      },
+      "source": "https://icons8.com/icons/set/timezone--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/timezone.svg"
+    },
+    {
+      "id": "time-and-date/today",
+      "area": "time-and-date",
+      "name": "today",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/today.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/today.png"
+      },
+      "source": "https://icons8.com/icons/set/today--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/today.svg"
+    },
+    {
+      "id": "time-and-date/tuesday",
+      "area": "time-and-date",
+      "name": "tuesday",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/tuesday.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/tuesday.png"
+      },
+      "source": "https://icons8.com/icons/set/tuesday--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/tuesday.svg"
+    },
+    {
+      "id": "time-and-date/view-shedule",
+      "area": "time-and-date",
+      "name": "view-shedule",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/view-shedule.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/view-shedule.png"
+      },
+      "source": "https://icons8.com/icons/set/view-shedule--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/view-shedule.svg"
+    },
+    {
+      "id": "time-and-date/wednesday",
+      "area": "time-and-date",
+      "name": "wednesday",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/wednesday.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/wednesday.png"
+      },
+      "source": "https://icons8.com/icons/set/wednesday--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/wednesday.svg"
+    },
+    {
+      "id": "time-and-date/week-view",
+      "area": "time-and-date",
+      "name": "week-view",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/week-view.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/week-view.png"
+      },
+      "source": "https://icons8.com/icons/set/week-view--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/week-view.svg"
+    },
+    {
+      "id": "time-and-date/weekend-1",
+      "area": "time-and-date",
+      "name": "weekend-1",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/weekend-1.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/weekend-1.png"
+      },
+      "source": "https://icons8.com/icons/set/weekend-1--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/weekend-1.svg"
+    },
+    {
+      "id": "time-and-date/when-quest",
+      "area": "time-and-date",
+      "name": "when-quest",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/when-quest.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/when-quest.png"
+      },
+      "source": "https://icons8.com/icons/set/when-quest--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/when-quest.svg"
+    },
+    {
+      "id": "time-and-date/wintertime",
+      "area": "time-and-date",
+      "name": "wintertime",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/wintertime.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/wintertime.png"
+      },
+      "source": "https://icons8.com/icons/set/wintertime--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/wintertime.svg"
+    },
+    {
+      "id": "time-and-date/year-view",
+      "area": "time-and-date",
+      "name": "year-view",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/time-and-date/year-view.png",
+        "96": "/icons8-library/ios-filled/96/time-and-date/year-view.png"
+      },
+      "source": "https://icons8.com/icons/set/year-view--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/time-and-date/year-view.svg"
     }
   ]
 }

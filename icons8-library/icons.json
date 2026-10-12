@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 3579,
+  "count": 3895,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -42952,6 +42952,3798 @@
       },
       "source": "https://icons8.com/icons/set/zombie--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/holidays/zombie.svg"
+    },
+    {
+      "id": "household/air-conditioner",
+      "area": "household",
+      "name": "air-conditioner",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/air-conditioner.png",
+        "96": "/icons8-library/ios-filled/96/household/air-conditioner.png"
+      },
+      "source": "https://icons8.com/icons/set/air-conditioner--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/air-conditioner.svg"
+    },
+    {
+      "id": "household/anti-mosquito-device",
+      "area": "household",
+      "name": "anti-mosquito-device",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/anti-mosquito-device.png",
+        "96": "/icons8-library/ios-filled/96/household/anti-mosquito-device.png"
+      },
+      "source": "https://icons8.com/icons/set/anti-mosquito-device--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/anti-mosquito-device.svg"
+    },
+    {
+      "id": "household/apartment",
+      "area": "household",
+      "name": "apartment",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/apartment.png",
+        "96": "/icons8-library/ios-filled/96/household/apartment.png"
+      },
+      "source": "https://icons8.com/icons/set/apartment--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/apartment.svg"
+    },
+    {
+      "id": "household/apple-tv",
+      "area": "household",
+      "name": "apple-tv",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/apple-tv.png",
+        "96": "/icons8-library/ios-filled/96/household/apple-tv.png"
+      },
+      "source": "https://icons8.com/icons/set/apple-tv--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/apple-tv.svg"
+    },
+    {
+      "id": "household/appliances",
+      "area": "household",
+      "name": "appliances",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/appliances.png",
+        "96": "/icons8-library/ios-filled/96/household/appliances.png"
+      },
+      "source": "https://icons8.com/icons/set/appliances--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/appliances.svg"
+    },
+    {
+      "id": "household/armchair",
+      "area": "household",
+      "name": "armchair",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/armchair.png",
+        "96": "/icons8-library/ios-filled/96/household/armchair.png"
+      },
+      "source": "https://icons8.com/icons/set/armchair--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/armchair.svg"
+    },
+    {
+      "id": "household/av-receiver",
+      "area": "household",
+      "name": "av-receiver",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/av-receiver.png",
+        "96": "/icons8-library/ios-filled/96/household/av-receiver.png"
+      },
+      "source": "https://icons8.com/icons/set/av-receiver--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/av-receiver.svg"
+    },
+    {
+      "id": "household/balcony",
+      "area": "household",
+      "name": "balcony",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/balcony.png",
+        "96": "/icons8-library/ios-filled/96/household/balcony.png"
+      },
+      "source": "https://icons8.com/icons/set/balcony--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/balcony.svg"
+    },
+    {
+      "id": "household/barn",
+      "area": "household",
+      "name": "barn",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/barn.png",
+        "96": "/icons8-library/ios-filled/96/household/barn.png"
+      },
+      "source": "https://icons8.com/icons/set/barn--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/barn.svg"
+    },
+    {
+      "id": "household/bath-fan",
+      "area": "household",
+      "name": "bath-fan",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/bath-fan.png",
+        "96": "/icons8-library/ios-filled/96/household/bath-fan.png"
+      },
+      "source": "https://icons8.com/icons/set/bath-fan--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/bath-fan.svg"
+    },
+    {
+      "id": "household/bath-light",
+      "area": "household",
+      "name": "bath-light",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/bath-light.png",
+        "96": "/icons8-library/ios-filled/96/household/bath-light.png"
+      },
+      "source": "https://icons8.com/icons/set/bath-light--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/bath-light.svg"
+    },
+    {
+      "id": "household/bath",
+      "area": "household",
+      "name": "bath",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/bath.png",
+        "96": "/icons8-library/ios-filled/96/household/bath.png"
+      },
+      "source": "https://icons8.com/icons/set/bath--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/bath.svg"
+    },
+    {
+      "id": "household/bathrobe",
+      "area": "household",
+      "name": "bathrobe",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/bathrobe.png",
+        "96": "/icons8-library/ios-filled/96/household/bathrobe.png"
+      },
+      "source": "https://icons8.com/icons/set/bathrobe--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/bathrobe.svg"
+    },
+    {
+      "id": "household/bathroom-sound",
+      "area": "household",
+      "name": "bathroom-sound",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/bathroom-sound.png",
+        "96": "/icons8-library/ios-filled/96/household/bathroom-sound.png"
+      },
+      "source": "https://icons8.com/icons/set/bathroom-sound--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/bathroom-sound.svg"
+    },
+    {
+      "id": "household/bathtub-mirror",
+      "area": "household",
+      "name": "bathtub-mirror",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/bathtub-mirror.png",
+        "96": "/icons8-library/ios-filled/96/household/bathtub-mirror.png"
+      },
+      "source": "https://icons8.com/icons/set/bathtub-mirror--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/bathtub-mirror.svg"
+    },
+    {
+      "id": "household/bed-size",
+      "area": "household",
+      "name": "bed-size",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/bed-size.png",
+        "96": "/icons8-library/ios-filled/96/household/bed-size.png"
+      },
+      "source": "https://icons8.com/icons/set/bed-size--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/bed-size.svg"
+    },
+    {
+      "id": "household/bed",
+      "area": "household",
+      "name": "bed",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/bed.png",
+        "96": "/icons8-library/ios-filled/96/household/bed.png"
+      },
+      "source": "https://icons8.com/icons/set/bed--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/bed.svg"
+    },
+    {
+      "id": "household/bedroom-interior",
+      "area": "household",
+      "name": "bedroom-interior",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/bedroom-interior.png",
+        "96": "/icons8-library/ios-filled/96/household/bedroom-interior.png"
+      },
+      "source": "https://icons8.com/icons/set/bedroom-interior--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/bedroom-interior.svg"
+    },
+    {
+      "id": "household/bidet",
+      "area": "household",
+      "name": "bidet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/bidet.png",
+        "96": "/icons8-library/ios-filled/96/household/bidet.png"
+      },
+      "source": "https://icons8.com/icons/set/bidet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/bidet.svg"
+    },
+    {
+      "id": "household/big-fork",
+      "area": "household",
+      "name": "big-fork",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/big-fork.png",
+        "96": "/icons8-library/ios-filled/96/household/big-fork.png"
+      },
+      "source": "https://icons8.com/icons/set/big-fork--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/big-fork.svg"
+    },
+    {
+      "id": "household/big-green-egg",
+      "area": "household",
+      "name": "big-green-egg",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/big-green-egg.png",
+        "96": "/icons8-library/ios-filled/96/household/big-green-egg.png"
+      },
+      "source": "https://icons8.com/icons/set/big-green-egg--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/big-green-egg.svg"
+    },
+    {
+      "id": "household/blankie",
+      "area": "household",
+      "name": "blankie",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/blankie.png",
+        "96": "/icons8-library/ios-filled/96/household/blankie.png"
+      },
+      "source": "https://icons8.com/icons/set/blankie--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/blankie.svg"
+    },
+    {
+      "id": "household/blender",
+      "area": "household",
+      "name": "blender",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/blender.png",
+        "96": "/icons8-library/ios-filled/96/household/blender.png"
+      },
+      "source": "https://icons8.com/icons/set/blender--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/blender.svg"
+    },
+    {
+      "id": "household/blind-automatic-mode",
+      "area": "household",
+      "name": "blind-automatic-mode",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/blind-automatic-mode.png",
+        "96": "/icons8-library/ios-filled/96/household/blind-automatic-mode.png"
+      },
+      "source": "https://icons8.com/icons/set/blind-automatic-mode--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/blind-automatic-mode.svg"
+    },
+    {
+      "id": "household/blind-down",
+      "area": "household",
+      "name": "blind-down",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/blind-down.png",
+        "96": "/icons8-library/ios-filled/96/household/blind-down.png"
+      },
+      "source": "https://icons8.com/icons/set/blind-down--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/blind-down.svg"
+    },
+    {
+      "id": "household/blind-up",
+      "area": "household",
+      "name": "blind-up",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/blind-up.png",
+        "96": "/icons8-library/ios-filled/96/household/blind-up.png"
+      },
+      "source": "https://icons8.com/icons/set/blind-up--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/blind-up.svg"
+    },
+    {
+      "id": "household/blunt-bulb",
+      "area": "household",
+      "name": "blunt-bulb",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/blunt-bulb.png",
+        "96": "/icons8-library/ios-filled/96/household/blunt-bulb.png"
+      },
+      "source": "https://icons8.com/icons/set/blunt-bulb--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/blunt-bulb.svg"
+    },
+    {
+      "id": "household/bookcase",
+      "area": "household",
+      "name": "bookcase",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/bookcase.png",
+        "96": "/icons8-library/ios-filled/96/household/bookcase.png"
+      },
+      "source": "https://icons8.com/icons/set/bookcase--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/bookcase.svg"
+    },
+    {
+      "id": "household/bowl-with-spoon",
+      "area": "household",
+      "name": "bowl-with-spoon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/bowl-with-spoon.png",
+        "96": "/icons8-library/ios-filled/96/household/bowl-with-spoon.png"
+      },
+      "source": "https://icons8.com/icons/set/bowl-with-spoon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/bowl-with-spoon.svg"
+    },
+    {
+      "id": "household/box-tissue",
+      "area": "household",
+      "name": "box-tissue",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/box-tissue.png",
+        "96": "/icons8-library/ios-filled/96/household/box-tissue.png"
+      },
+      "source": "https://icons8.com/icons/set/box-tissue--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/box-tissue.svg"
+    },
+    {
+      "id": "household/broom-with-a-lot-of-dust",
+      "area": "household",
+      "name": "broom-with-a-lot-of-dust",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/broom-with-a-lot-of-dust.png",
+        "96": "/icons8-library/ios-filled/96/household/broom-with-a-lot-of-dust.png"
+      },
+      "source": "https://icons8.com/icons/set/broom-with-a-lot-of-dust--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/broom-with-a-lot-of-dust.svg"
+    },
+    {
+      "id": "household/broom",
+      "area": "household",
+      "name": "broom",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/broom.png",
+        "96": "/icons8-library/ios-filled/96/household/broom.png"
+      },
+      "source": "https://icons8.com/icons/set/broom--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/broom.svg"
+    },
+    {
+      "id": "household/buffet",
+      "area": "household",
+      "name": "buffet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/buffet.png",
+        "96": "/icons8-library/ios-filled/96/household/buffet.png"
+      },
+      "source": "https://icons8.com/icons/set/buffet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/buffet.svg"
+    },
+    {
+      "id": "household/building",
+      "area": "household",
+      "name": "building",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/building.png",
+        "96": "/icons8-library/ios-filled/96/household/building.png"
+      },
+      "source": "https://icons8.com/icons/set/building--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/building.svg"
+    },
+    {
+      "id": "household/bungalow",
+      "area": "household",
+      "name": "bungalow",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/bungalow.png",
+        "96": "/icons8-library/ios-filled/96/household/bungalow.png"
+      },
+      "source": "https://icons8.com/icons/set/bungalow--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/bungalow.svg"
+    },
+    {
+      "id": "household/bureau",
+      "area": "household",
+      "name": "bureau",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/bureau.png",
+        "96": "/icons8-library/ios-filled/96/household/bureau.png"
+      },
+      "source": "https://icons8.com/icons/set/bureau--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/bureau.svg"
+    },
+    {
+      "id": "household/cabinet-light",
+      "area": "household",
+      "name": "cabinet-light",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/cabinet-light.png",
+        "96": "/icons8-library/ios-filled/96/household/cabinet-light.png"
+      },
+      "source": "https://icons8.com/icons/set/cabinet-light--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/cabinet-light.svg"
+    },
+    {
+      "id": "household/cage-of-a-bird",
+      "area": "household",
+      "name": "cage-of-a-bird",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/cage-of-a-bird.png",
+        "96": "/icons8-library/ios-filled/96/household/cage-of-a-bird.png"
+      },
+      "source": "https://icons8.com/icons/set/cage-of-a-bird--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/cage-of-a-bird.svg"
+    },
+    {
+      "id": "household/candle-bulb",
+      "area": "household",
+      "name": "candle-bulb",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/candle-bulb.png",
+        "96": "/icons8-library/ios-filled/96/household/candle-bulb.png"
+      },
+      "source": "https://icons8.com/icons/set/candle-bulb--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/candle-bulb.svg"
+    },
+    {
+      "id": "household/caretaker",
+      "area": "household",
+      "name": "caretaker",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/caretaker.png",
+        "96": "/icons8-library/ios-filled/96/household/caretaker.png"
+      },
+      "source": "https://icons8.com/icons/set/caretaker--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/caretaker.svg"
+    },
+    {
+      "id": "household/carpet-man",
+      "area": "household",
+      "name": "carpet-man",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/carpet-man.png",
+        "96": "/icons8-library/ios-filled/96/household/carpet-man.png"
+      },
+      "source": "https://icons8.com/icons/set/carpet-man--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/carpet-man.svg"
+    },
+    {
+      "id": "household/carpet",
+      "area": "household",
+      "name": "carpet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/carpet.png",
+        "96": "/icons8-library/ios-filled/96/household/carpet.png"
+      },
+      "source": "https://icons8.com/icons/set/carpet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/carpet.svg"
+    },
+    {
+      "id": "household/ceiling-fan-off",
+      "area": "household",
+      "name": "ceiling-fan-off",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/ceiling-fan-off.png",
+        "96": "/icons8-library/ios-filled/96/household/ceiling-fan-off.png"
+      },
+      "source": "https://icons8.com/icons/set/ceiling-fan-off--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/ceiling-fan-off.svg"
+    },
+    {
+      "id": "household/ceiling-fan-on",
+      "area": "household",
+      "name": "ceiling-fan-on",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/ceiling-fan-on.png",
+        "96": "/icons8-library/ios-filled/96/household/ceiling-fan-on.png"
+      },
+      "source": "https://icons8.com/icons/set/ceiling-fan-on--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/ceiling-fan-on.svg"
+    },
+    {
+      "id": "household/central-air-conditioning",
+      "area": "household",
+      "name": "central-air-conditioning",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/central-air-conditioning.png",
+        "96": "/icons8-library/ios-filled/96/household/central-air-conditioning.png"
+      },
+      "source": "https://icons8.com/icons/set/central-air-conditioning--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/central-air-conditioning.svg"
+    },
+    {
+      "id": "household/central-heating",
+      "area": "household",
+      "name": "central-heating",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/central-heating.png",
+        "96": "/icons8-library/ios-filled/96/household/central-heating.png"
+      },
+      "source": "https://icons8.com/icons/set/central-heating--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/central-heating.svg"
+    },
+    {
+      "id": "household/chair",
+      "area": "household",
+      "name": "chair",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/chair.png",
+        "96": "/icons8-library/ios-filled/96/household/chair.png"
+      },
+      "source": "https://icons8.com/icons/set/chair--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/chair.svg"
+    },
+    {
+      "id": "household/chaise",
+      "area": "household",
+      "name": "chaise",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/chaise.png",
+        "96": "/icons8-library/ios-filled/96/household/chaise.png"
+      },
+      "source": "https://icons8.com/icons/set/chaise--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/chaise.svg"
+    },
+    {
+      "id": "household/chandelier",
+      "area": "household",
+      "name": "chandelier",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/chandelier.png",
+        "96": "/icons8-library/ios-filled/96/household/chandelier.png"
+      },
+      "source": "https://icons8.com/icons/set/chandelier--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/chandelier.svg"
+    },
+    {
+      "id": "household/cheese-slicer",
+      "area": "household",
+      "name": "cheese-slicer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/cheese-slicer.png",
+        "96": "/icons8-library/ios-filled/96/household/cheese-slicer.png"
+      },
+      "source": "https://icons8.com/icons/set/cheese-slicer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/cheese-slicer.svg"
+    },
+    {
+      "id": "household/clean-toilet",
+      "area": "household",
+      "name": "clean-toilet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/clean-toilet.png",
+        "96": "/icons8-library/ios-filled/96/household/clean-toilet.png"
+      },
+      "source": "https://icons8.com/icons/set/clean-toilet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/clean-toilet.svg"
+    },
+    {
+      "id": "household/cleaning-a-surface",
+      "area": "household",
+      "name": "cleaning-a-surface",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/cleaning-a-surface.png",
+        "96": "/icons8-library/ios-filled/96/household/cleaning-a-surface.png"
+      },
+      "source": "https://icons8.com/icons/set/cleaning-a-surface--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/cleaning-a-surface.svg"
+    },
+    {
+      "id": "household/cleaver",
+      "area": "household",
+      "name": "cleaver",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/cleaver.png",
+        "96": "/icons8-library/ios-filled/96/household/cleaver.png"
+      },
+      "source": "https://icons8.com/icons/set/cleaver--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/cleaver.svg"
+    },
+    {
+      "id": "household/cloakroom",
+      "area": "household",
+      "name": "cloakroom",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/cloakroom.png",
+        "96": "/icons8-library/ios-filled/96/household/cloakroom.png"
+      },
+      "source": "https://icons8.com/icons/set/cloakroom--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/cloakroom.svg"
+    },
+    {
+      "id": "household/close-garage-door",
+      "area": "household",
+      "name": "close-garage-door",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/close-garage-door.png",
+        "96": "/icons8-library/ios-filled/96/household/close-garage-door.png"
+      },
+      "source": "https://icons8.com/icons/set/close-garage-door--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/close-garage-door.svg"
+    },
+    {
+      "id": "household/closed-sign",
+      "area": "household",
+      "name": "closed-sign",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/closed-sign.png",
+        "96": "/icons8-library/ios-filled/96/household/closed-sign.png"
+      },
+      "source": "https://icons8.com/icons/set/closed-sign--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/closed-sign.svg"
+    },
+    {
+      "id": "household/closed-window",
+      "area": "household",
+      "name": "closed-window",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/closed-window.png",
+        "96": "/icons8-library/ios-filled/96/household/closed-window.png"
+      },
+      "source": "https://icons8.com/icons/set/closed-window--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/closed-window.svg"
+    },
+    {
+      "id": "household/closet",
+      "area": "household",
+      "name": "closet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/closet.png",
+        "96": "/icons8-library/ios-filled/96/household/closet.png"
+      },
+      "source": "https://icons8.com/icons/set/closet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/closet.svg"
+    },
+    {
+      "id": "household/coastal",
+      "area": "household",
+      "name": "coastal",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/coastal.png",
+        "96": "/icons8-library/ios-filled/96/household/coastal.png"
+      },
+      "source": "https://icons8.com/icons/set/coastal--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/coastal.svg"
+    },
+    {
+      "id": "household/coat-rack",
+      "area": "household",
+      "name": "coat-rack",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/coat-rack.png",
+        "96": "/icons8-library/ios-filled/96/household/coat-rack.png"
+      },
+      "source": "https://icons8.com/icons/set/coat-rack--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/coat-rack.svg"
+    },
+    {
+      "id": "household/coffee-roaster",
+      "area": "household",
+      "name": "coffee-roaster",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/coffee-roaster.png",
+        "96": "/icons8-library/ios-filled/96/household/coffee-roaster.png"
+      },
+      "source": "https://icons8.com/icons/set/coffee-roaster--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/coffee-roaster.svg"
+    },
+    {
+      "id": "household/coffee-table",
+      "area": "household",
+      "name": "coffee-table",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/coffee-table.png",
+        "96": "/icons8-library/ios-filled/96/household/coffee-table.png"
+      },
+      "source": "https://icons8.com/icons/set/coffee-table--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/coffee-table.svg"
+    },
+    {
+      "id": "household/colander",
+      "area": "household",
+      "name": "colander",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/colander.png",
+        "96": "/icons8-library/ios-filled/96/household/colander.png"
+      },
+      "source": "https://icons8.com/icons/set/colander--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/colander.svg"
+    },
+    {
+      "id": "household/console-table",
+      "area": "household",
+      "name": "console-table",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/console-table.png",
+        "96": "/icons8-library/ios-filled/96/household/console-table.png"
+      },
+      "source": "https://icons8.com/icons/set/console-table--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/console-table.svg"
+    },
+    {
+      "id": "household/cookbook",
+      "area": "household",
+      "name": "cookbook",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/cookbook.png",
+        "96": "/icons8-library/ios-filled/96/household/cookbook.png"
+      },
+      "source": "https://icons8.com/icons/set/cookbook--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/cookbook.svg"
+    },
+    {
+      "id": "household/cooker-hood",
+      "area": "household",
+      "name": "cooker-hood",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/cooker-hood.png",
+        "96": "/icons8-library/ios-filled/96/household/cooker-hood.png"
+      },
+      "source": "https://icons8.com/icons/set/cooker-hood--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/cooker-hood.svg"
+    },
+    {
+      "id": "household/cooker",
+      "area": "household",
+      "name": "cooker",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/cooker.png",
+        "96": "/icons8-library/ios-filled/96/household/cooker.png"
+      },
+      "source": "https://icons8.com/icons/set/cooker--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/cooker.svg"
+    },
+    {
+      "id": "household/cookie-jar",
+      "area": "household",
+      "name": "cookie-jar",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/cookie-jar.png",
+        "96": "/icons8-library/ios-filled/96/household/cookie-jar.png"
+      },
+      "source": "https://icons8.com/icons/set/cookie-jar--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/cookie-jar.svg"
+    },
+    {
+      "id": "household/cooking-book--v2",
+      "area": "household",
+      "name": "cooking-book--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/cooking-book--v2.png",
+        "96": "/icons8-library/ios-filled/96/household/cooking-book--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/cooking-book--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/cooking-book--v2.svg"
+    },
+    {
+      "id": "household/cooking-book",
+      "area": "household",
+      "name": "cooking-book",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/cooking-book.png",
+        "96": "/icons8-library/ios-filled/96/household/cooking-book.png"
+      },
+      "source": "https://icons8.com/icons/set/cooking-book--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/cooking-book.svg"
+    },
+    {
+      "id": "household/cooking-pot",
+      "area": "household",
+      "name": "cooking-pot",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/cooking-pot.png",
+        "96": "/icons8-library/ios-filled/96/household/cooking-pot.png"
+      },
+      "source": "https://icons8.com/icons/set/cooking-pot--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/cooking-pot.svg"
+    },
+    {
+      "id": "household/corkscrew",
+      "area": "household",
+      "name": "corkscrew",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/corkscrew.png",
+        "96": "/icons8-library/ios-filled/96/household/corkscrew.png"
+      },
+      "source": "https://icons8.com/icons/set/corkscrew--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/corkscrew.svg"
+    },
+    {
+      "id": "household/cottage",
+      "area": "household",
+      "name": "cottage",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/cottage.png",
+        "96": "/icons8-library/ios-filled/96/household/cottage.png"
+      },
+      "source": "https://icons8.com/icons/set/cottage--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/cottage.svg"
+    },
+    {
+      "id": "household/country-house",
+      "area": "household",
+      "name": "country-house",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/country-house.png",
+        "96": "/icons8-library/ios-filled/96/household/country-house.png"
+      },
+      "source": "https://icons8.com/icons/set/country-house--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/country-house.svg"
+    },
+    {
+      "id": "household/cracked-pipe",
+      "area": "household",
+      "name": "cracked-pipe",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/cracked-pipe.png",
+        "96": "/icons8-library/ios-filled/96/household/cracked-pipe.png"
+      },
+      "source": "https://icons8.com/icons/set/cracked-pipe--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/cracked-pipe.svg"
+    },
+    {
+      "id": "household/cup--v2",
+      "area": "household",
+      "name": "cup--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/cup--v2.png",
+        "96": "/icons8-library/ios-filled/96/household/cup--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/cup--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/cup--v2.svg"
+    },
+    {
+      "id": "household/cup",
+      "area": "household",
+      "name": "cup",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/cup.png",
+        "96": "/icons8-library/ios-filled/96/household/cup.png"
+      },
+      "source": "https://icons8.com/icons/set/cup--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/cup.svg"
+    },
+    {
+      "id": "household/cupboard",
+      "area": "household",
+      "name": "cupboard",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/cupboard.png",
+        "96": "/icons8-library/ios-filled/96/household/cupboard.png"
+      },
+      "source": "https://icons8.com/icons/set/cupboard--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/cupboard.svg"
+    },
+    {
+      "id": "household/curtain-light",
+      "area": "household",
+      "name": "curtain-light",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/curtain-light.png",
+        "96": "/icons8-library/ios-filled/96/household/curtain-light.png"
+      },
+      "source": "https://icons8.com/icons/set/curtain-light--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/curtain-light.svg"
+    },
+    {
+      "id": "household/cushion",
+      "area": "household",
+      "name": "cushion",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/cushion.png",
+        "96": "/icons8-library/ios-filled/96/household/cushion.png"
+      },
+      "source": "https://icons8.com/icons/set/cushion--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/cushion.svg"
+    },
+    {
+      "id": "household/cutlery",
+      "area": "household",
+      "name": "cutlery",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/cutlery.png",
+        "96": "/icons8-library/ios-filled/96/household/cutlery.png"
+      },
+      "source": "https://icons8.com/icons/set/cutlery--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/cutlery.svg"
+    },
+    {
+      "id": "household/cutting-a-carrot",
+      "area": "household",
+      "name": "cutting-a-carrot",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/cutting-a-carrot.png",
+        "96": "/icons8-library/ios-filled/96/household/cutting-a-carrot.png"
+      },
+      "source": "https://icons8.com/icons/set/cutting-a-carrot--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/cutting-a-carrot.svg"
+    },
+    {
+      "id": "household/cutting-board2",
+      "area": "household",
+      "name": "cutting-board2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/cutting-board2.png",
+        "96": "/icons8-library/ios-filled/96/household/cutting-board2.png"
+      },
+      "source": "https://icons8.com/icons/set/cutting-board2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/cutting-board2.svg"
+    },
+    {
+      "id": "household/desk",
+      "area": "household",
+      "name": "desk",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/desk.png",
+        "96": "/icons8-library/ios-filled/96/household/desk.png"
+      },
+      "source": "https://icons8.com/icons/set/desk--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/desk.svg"
+    },
+    {
+      "id": "household/dining-room",
+      "area": "household",
+      "name": "dining-room",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/dining-room.png",
+        "96": "/icons8-library/ios-filled/96/household/dining-room.png"
+      },
+      "source": "https://icons8.com/icons/set/dining-room--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/dining-room.svg"
+    },
+    {
+      "id": "household/dining-table-light",
+      "area": "household",
+      "name": "dining-table-light",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/dining-table-light.png",
+        "96": "/icons8-library/ios-filled/96/household/dining-table-light.png"
+      },
+      "source": "https://icons8.com/icons/set/dining-table-light--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/dining-table-light.svg"
+    },
+    {
+      "id": "household/dinning-room",
+      "area": "household",
+      "name": "dinning-room",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/dinning-room.png",
+        "96": "/icons8-library/ios-filled/96/household/dinning-room.png"
+      },
+      "source": "https://icons8.com/icons/set/dinning-room--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/dinning-room.svg"
+    },
+    {
+      "id": "household/dirty-dishes",
+      "area": "household",
+      "name": "dirty-dishes",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/dirty-dishes.png",
+        "96": "/icons8-library/ios-filled/96/household/dirty-dishes.png"
+      },
+      "source": "https://icons8.com/icons/set/dirty-dishes--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/dirty-dishes.svg"
+    },
+    {
+      "id": "household/dirty-toilet",
+      "area": "household",
+      "name": "dirty-toilet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/dirty-toilet.png",
+        "96": "/icons8-library/ios-filled/96/household/dirty-toilet.png"
+      },
+      "source": "https://icons8.com/icons/set/dirty-toilet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/dirty-toilet.svg"
+    },
+    {
+      "id": "household/dirty",
+      "area": "household",
+      "name": "dirty",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/dirty.png",
+        "96": "/icons8-library/ios-filled/96/household/dirty.png"
+      },
+      "source": "https://icons8.com/icons/set/dirty--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/dirty.svg"
+    },
+    {
+      "id": "household/dishes-shelf",
+      "area": "household",
+      "name": "dishes-shelf",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/dishes-shelf.png",
+        "96": "/icons8-library/ios-filled/96/household/dishes-shelf.png"
+      },
+      "source": "https://icons8.com/icons/set/dishes-shelf--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/dishes-shelf.svg"
+    },
+    {
+      "id": "household/dishwasher",
+      "area": "household",
+      "name": "dishwasher",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/dishwasher.png",
+        "96": "/icons8-library/ios-filled/96/household/dishwasher.png"
+      },
+      "source": "https://icons8.com/icons/set/dishwasher--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/dishwasher.svg"
+    },
+    {
+      "id": "household/door-closed",
+      "area": "household",
+      "name": "door-closed",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/door-closed.png",
+        "96": "/icons8-library/ios-filled/96/household/door-closed.png"
+      },
+      "source": "https://icons8.com/icons/set/door-closed--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/door-closed.svg"
+    },
+    {
+      "id": "household/door-handle",
+      "area": "household",
+      "name": "door-handle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/door-handle.png",
+        "96": "/icons8-library/ios-filled/96/household/door-handle.png"
+      },
+      "source": "https://icons8.com/icons/set/door-handle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/door-handle.svg"
+    },
+    {
+      "id": "household/door-opened",
+      "area": "household",
+      "name": "door-opened",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/door-opened.png",
+        "96": "/icons8-library/ios-filled/96/household/door-opened.png"
+      },
+      "source": "https://icons8.com/icons/set/door-opened--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/door-opened.svg"
+    },
+    {
+      "id": "household/door-symbol",
+      "area": "household",
+      "name": "door-symbol",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/door-symbol.png",
+        "96": "/icons8-library/ios-filled/96/household/door-symbol.png"
+      },
+      "source": "https://icons8.com/icons/set/door-symbol--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/door-symbol.svg"
+    },
+    {
+      "id": "household/door",
+      "area": "household",
+      "name": "door",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/door.png",
+        "96": "/icons8-library/ios-filled/96/household/door.png"
+      },
+      "source": "https://icons8.com/icons/set/door--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/door.svg"
+    },
+    {
+      "id": "household/double-door-open",
+      "area": "household",
+      "name": "double-door-open",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/double-door-open.png",
+        "96": "/icons8-library/ios-filled/96/household/double-door-open.png"
+      },
+      "source": "https://icons8.com/icons/set/double-door-open--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/double-door-open.svg"
+    },
+    {
+      "id": "household/drawer",
+      "area": "household",
+      "name": "drawer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/drawer.png",
+        "96": "/icons8-library/ios-filled/96/household/drawer.png"
+      },
+      "source": "https://icons8.com/icons/set/drawer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/drawer.svg"
+    },
+    {
+      "id": "household/dressing-table",
+      "area": "household",
+      "name": "dressing-table",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/dressing-table.png",
+        "96": "/icons8-library/ios-filled/96/household/dressing-table.png"
+      },
+      "source": "https://icons8.com/icons/set/dressing-table--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/dressing-table.svg"
+    },
+    {
+      "id": "household/duster",
+      "area": "household",
+      "name": "duster",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/duster.png",
+        "96": "/icons8-library/ios-filled/96/household/duster.png"
+      },
+      "source": "https://icons8.com/icons/set/duster--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/duster.svg"
+    },
+    {
+      "id": "household/dustpan",
+      "area": "household",
+      "name": "dustpan",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/dustpan.png",
+        "96": "/icons8-library/ios-filled/96/household/dustpan.png"
+      },
+      "source": "https://icons8.com/icons/set/dustpan--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/dustpan.svg"
+    },
+    {
+      "id": "household/eco-cleaning",
+      "area": "household",
+      "name": "eco-cleaning",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/eco-cleaning.png",
+        "96": "/icons8-library/ios-filled/96/household/eco-cleaning.png"
+      },
+      "source": "https://icons8.com/icons/set/eco-cleaning--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/eco-cleaning.svg"
+    },
+    {
+      "id": "household/electric-stovetop",
+      "area": "household",
+      "name": "electric-stovetop",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/electric-stovetop.png",
+        "96": "/icons8-library/ios-filled/96/household/electric-stovetop.png"
+      },
+      "source": "https://icons8.com/icons/set/electric-stovetop--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/electric-stovetop.svg"
+    },
+    {
+      "id": "household/empty-bed",
+      "area": "household",
+      "name": "empty-bed",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/empty-bed.png",
+        "96": "/icons8-library/ios-filled/96/household/empty-bed.png"
+      },
+      "source": "https://icons8.com/icons/set/empty-bed--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/empty-bed.svg"
+    },
+    {
+      "id": "household/enter-house",
+      "area": "household",
+      "name": "enter-house",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/enter-house.png",
+        "96": "/icons8-library/ios-filled/96/household/enter-house.png"
+      },
+      "source": "https://icons8.com/icons/set/enter-house--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/enter-house.svg"
+    },
+    {
+      "id": "household/environment",
+      "area": "household",
+      "name": "environment",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/environment.png",
+        "96": "/icons8-library/ios-filled/96/household/environment.png"
+      },
+      "source": "https://icons8.com/icons/set/environment--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/environment.svg"
+    },
+    {
+      "id": "household/equal-housing-opportunity",
+      "area": "household",
+      "name": "equal-housing-opportunity",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/equal-housing-opportunity.png",
+        "96": "/icons8-library/ios-filled/96/household/equal-housing-opportunity.png"
+      },
+      "source": "https://icons8.com/icons/set/equal-housing-opportunity--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/equal-housing-opportunity.svg"
+    },
+    {
+      "id": "household/exit-sign",
+      "area": "household",
+      "name": "exit-sign",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/exit-sign.png",
+        "96": "/icons8-library/ios-filled/96/household/exit-sign.png"
+      },
+      "source": "https://icons8.com/icons/set/exit-sign--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/exit-sign.svg"
+    },
+    {
+      "id": "household/exterior",
+      "area": "household",
+      "name": "exterior",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/exterior.png",
+        "96": "/icons8-library/ios-filled/96/household/exterior.png"
+      },
+      "source": "https://icons8.com/icons/set/exterior--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/exterior.svg"
+    },
+    {
+      "id": "household/external-lights",
+      "area": "household",
+      "name": "external-lights",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/external-lights.png",
+        "96": "/icons8-library/ios-filled/96/household/external-lights.png"
+      },
+      "source": "https://icons8.com/icons/set/external-lights--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/external-lights.svg"
+    },
+    {
+      "id": "household/fan-head",
+      "area": "household",
+      "name": "fan-head",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/fan-head.png",
+        "96": "/icons8-library/ios-filled/96/household/fan-head.png"
+      },
+      "source": "https://icons8.com/icons/set/fan-head--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/fan-head.svg"
+    },
+    {
+      "id": "household/fan",
+      "area": "household",
+      "name": "fan",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/fan.png",
+        "96": "/icons8-library/ios-filled/96/household/fan.png"
+      },
+      "source": "https://icons8.com/icons/set/fan--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/fan.svg"
+    },
+    {
+      "id": "household/fire-exit",
+      "area": "household",
+      "name": "fire-exit",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/fire-exit.png",
+        "96": "/icons8-library/ios-filled/96/household/fire-exit.png"
+      },
+      "source": "https://icons8.com/icons/set/fire-exit--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/fire-exit.svg"
+    },
+    {
+      "id": "household/floor-plan",
+      "area": "household",
+      "name": "floor-plan",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/floor-plan.png",
+        "96": "/icons8-library/ios-filled/96/household/floor-plan.png"
+      },
+      "source": "https://icons8.com/icons/set/floor-plan--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/floor-plan.svg"
+    },
+    {
+      "id": "household/fluorescent-bulb",
+      "area": "household",
+      "name": "fluorescent-bulb",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/fluorescent-bulb.png",
+        "96": "/icons8-library/ios-filled/96/household/fluorescent-bulb.png"
+      },
+      "source": "https://icons8.com/icons/set/fluorescent-bulb--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/fluorescent-bulb.svg"
+    },
+    {
+      "id": "household/foil-roll",
+      "area": "household",
+      "name": "foil-roll",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/foil-roll.png",
+        "96": "/icons8-library/ios-filled/96/household/foil-roll.png"
+      },
+      "source": "https://icons8.com/icons/set/foil-roll--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/foil-roll.svg"
+    },
+    {
+      "id": "household/fork",
+      "area": "household",
+      "name": "fork",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/fork.png",
+        "96": "/icons8-library/ios-filled/96/household/fork.png"
+      },
+      "source": "https://icons8.com/icons/set/fork--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/fork.svg"
+    },
+    {
+      "id": "household/four-beds",
+      "area": "household",
+      "name": "four-beds",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/four-beds.png",
+        "96": "/icons8-library/ios-filled/96/household/four-beds.png"
+      },
+      "source": "https://icons8.com/icons/set/four-beds--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/four-beds.svg"
+    },
+    {
+      "id": "household/fridge",
+      "area": "household",
+      "name": "fridge",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/fridge.png",
+        "96": "/icons8-library/ios-filled/96/household/fridge.png"
+      },
+      "source": "https://icons8.com/icons/set/fridge--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/fridge.svg"
+    },
+    {
+      "id": "household/frying-pan",
+      "area": "household",
+      "name": "frying-pan",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/frying-pan.png",
+        "96": "/icons8-library/ios-filled/96/household/frying-pan.png"
+      },
+      "source": "https://icons8.com/icons/set/frying-pan--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/frying-pan.svg"
+    },
+    {
+      "id": "household/furniture",
+      "area": "household",
+      "name": "furniture",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/furniture.png",
+        "96": "/icons8-library/ios-filled/96/household/furniture.png"
+      },
+      "source": "https://icons8.com/icons/set/furniture--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/furniture.svg"
+    },
+    {
+      "id": "household/garage-closed",
+      "area": "household",
+      "name": "garage-closed",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/garage-closed.png",
+        "96": "/icons8-library/ios-filled/96/household/garage-closed.png"
+      },
+      "source": "https://icons8.com/icons/set/garage-closed--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/garage-closed.svg"
+    },
+    {
+      "id": "household/garage-door-part-open",
+      "area": "household",
+      "name": "garage-door-part-open",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/garage-door-part-open.png",
+        "96": "/icons8-library/ios-filled/96/household/garage-door-part-open.png"
+      },
+      "source": "https://icons8.com/icons/set/garage-door-part-open--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/garage-door-part-open.svg"
+    },
+    {
+      "id": "household/garage-door",
+      "area": "household",
+      "name": "garage-door",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/garage-door.png",
+        "96": "/icons8-library/ios-filled/96/household/garage-door.png"
+      },
+      "source": "https://icons8.com/icons/set/garage-door--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/garage-door.svg"
+    },
+    {
+      "id": "household/garage-open--v2",
+      "area": "household",
+      "name": "garage-open--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/garage-open--v2.png",
+        "96": "/icons8-library/ios-filled/96/household/garage-open--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/garage-open--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/garage-open--v2.svg"
+    },
+    {
+      "id": "household/garage-open",
+      "area": "household",
+      "name": "garage-open",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/garage-open.png",
+        "96": "/icons8-library/ios-filled/96/household/garage-open.png"
+      },
+      "source": "https://icons8.com/icons/set/garage-open--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/garage-open.svg"
+    },
+    {
+      "id": "household/garage",
+      "area": "household",
+      "name": "garage",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/garage.png",
+        "96": "/icons8-library/ios-filled/96/household/garage.png"
+      },
+      "source": "https://icons8.com/icons/set/garage--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/garage.svg"
+    },
+    {
+      "id": "household/garbage-disposal",
+      "area": "household",
+      "name": "garbage-disposal",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/garbage-disposal.png",
+        "96": "/icons8-library/ios-filled/96/household/garbage-disposal.png"
+      },
+      "source": "https://icons8.com/icons/set/garbage-disposal--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/garbage-disposal.svg"
+    },
+    {
+      "id": "household/gas-burner",
+      "area": "household",
+      "name": "gas-burner",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/gas-burner.png",
+        "96": "/icons8-library/ios-filled/96/household/gas-burner.png"
+      },
+      "source": "https://icons8.com/icons/set/gas-burner--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/gas-burner.svg"
+    },
+    {
+      "id": "household/general-blind",
+      "area": "household",
+      "name": "general-blind",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/general-blind.png",
+        "96": "/icons8-library/ios-filled/96/household/general-blind.png"
+      },
+      "source": "https://icons8.com/icons/set/general-blind--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/general-blind.svg"
+    },
+    {
+      "id": "household/grill",
+      "area": "household",
+      "name": "grill",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/grill.png",
+        "96": "/icons8-library/ios-filled/96/household/grill.png"
+      },
+      "source": "https://icons8.com/icons/set/grill--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/grill.svg"
+    },
+    {
+      "id": "household/hanging-frame",
+      "area": "household",
+      "name": "hanging-frame",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/hanging-frame.png",
+        "96": "/icons8-library/ios-filled/96/household/hanging-frame.png"
+      },
+      "source": "https://icons8.com/icons/set/hanging-frame--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/hanging-frame.svg"
+    },
+    {
+      "id": "household/hanging-sign-in-window",
+      "area": "household",
+      "name": "hanging-sign-in-window",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/hanging-sign-in-window.png",
+        "96": "/icons8-library/ios-filled/96/household/hanging-sign-in-window.png"
+      },
+      "source": "https://icons8.com/icons/set/hanging-sign-in-window--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/hanging-sign-in-window.svg"
+    },
+    {
+      "id": "household/hdtv",
+      "area": "household",
+      "name": "hdtv",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/hdtv.png",
+        "96": "/icons8-library/ios-filled/96/household/hdtv.png"
+      },
+      "source": "https://icons8.com/icons/set/hdtv--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/hdtv.svg"
+    },
+    {
+      "id": "household/heating-automation",
+      "area": "household",
+      "name": "heating-automation",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/heating-automation.png",
+        "96": "/icons8-library/ios-filled/96/household/heating-automation.png"
+      },
+      "source": "https://icons8.com/icons/set/heating-automation--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/heating-automation.svg"
+    },
+    {
+      "id": "household/heating-radiator",
+      "area": "household",
+      "name": "heating-radiator",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/heating-radiator.png",
+        "96": "/icons8-library/ios-filled/96/household/heating-radiator.png"
+      },
+      "source": "https://icons8.com/icons/set/heating-radiator--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/heating-radiator.svg"
+    },
+    {
+      "id": "household/heating-room",
+      "area": "household",
+      "name": "heating-room",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/heating-room.png",
+        "96": "/icons8-library/ios-filled/96/household/heating-room.png"
+      },
+      "source": "https://icons8.com/icons/set/heating-room--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/heating-room.svg"
+    },
+    {
+      "id": "household/home-automation",
+      "area": "household",
+      "name": "home-automation",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/home-automation.png",
+        "96": "/icons8-library/ios-filled/96/household/home-automation.png"
+      },
+      "source": "https://icons8.com/icons/set/home-automation--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/home-automation.svg"
+    },
+    {
+      "id": "household/home-office",
+      "area": "household",
+      "name": "home-office",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/home-office.png",
+        "96": "/icons8-library/ios-filled/96/household/home-office.png"
+      },
+      "source": "https://icons8.com/icons/set/home-office--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/home-office.svg"
+    },
+    {
+      "id": "household/home-safety",
+      "area": "household",
+      "name": "home-safety",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/home-safety.png",
+        "96": "/icons8-library/ios-filled/96/household/home-safety.png"
+      },
+      "source": "https://icons8.com/icons/set/home-safety--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/home-safety.svg"
+    },
+    {
+      "id": "household/home",
+      "area": "household",
+      "name": "home",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/home.png",
+        "96": "/icons8-library/ios-filled/96/household/home.png"
+      },
+      "source": "https://icons8.com/icons/set/home--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/home.svg"
+    },
+    {
+      "id": "household/house-with-a-garden",
+      "area": "household",
+      "name": "house-with-a-garden",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/house-with-a-garden.png",
+        "96": "/icons8-library/ios-filled/96/household/house-with-a-garden.png"
+      },
+      "source": "https://icons8.com/icons/set/house-with-a-garden--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/house-with-a-garden.svg"
+    },
+    {
+      "id": "household/housekeeper-female",
+      "area": "household",
+      "name": "housekeeper-female",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/housekeeper-female.png",
+        "96": "/icons8-library/ios-filled/96/household/housekeeper-female.png"
+      },
+      "source": "https://icons8.com/icons/set/housekeeper-female--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/housekeeper-female.svg"
+    },
+    {
+      "id": "household/housekeeper-male",
+      "area": "household",
+      "name": "housekeeper-male",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/housekeeper-male.png",
+        "96": "/icons8-library/ios-filled/96/household/housekeeper-male.png"
+      },
+      "source": "https://icons8.com/icons/set/housekeeper-male--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/housekeeper-male.svg"
+    },
+    {
+      "id": "household/housekeeping",
+      "area": "household",
+      "name": "housekeeping",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/housekeeping.png",
+        "96": "/icons8-library/ios-filled/96/household/housekeeping.png"
+      },
+      "source": "https://icons8.com/icons/set/housekeeping--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/housekeeping.svg"
+    },
+    {
+      "id": "household/housewife",
+      "area": "household",
+      "name": "housewife",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/housewife.png",
+        "96": "/icons8-library/ios-filled/96/household/housewife.png"
+      },
+      "source": "https://icons8.com/icons/set/housewife--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/housewife.svg"
+    },
+    {
+      "id": "household/humidifier",
+      "area": "household",
+      "name": "humidifier",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/humidifier.png",
+        "96": "/icons8-library/ios-filled/96/household/humidifier.png"
+      },
+      "source": "https://icons8.com/icons/set/humidifier--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/humidifier.svg"
+    },
+    {
+      "id": "household/hut",
+      "area": "household",
+      "name": "hut",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/hut.png",
+        "96": "/icons8-library/ios-filled/96/household/hut.png"
+      },
+      "source": "https://icons8.com/icons/set/hut--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/hut.svg"
+    },
+    {
+      "id": "household/ice-maker--v2",
+      "area": "household",
+      "name": "ice-maker--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/ice-maker--v2.png",
+        "96": "/icons8-library/ios-filled/96/household/ice-maker--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/ice-maker--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/ice-maker--v2.svg"
+    },
+    {
+      "id": "household/ice-maker",
+      "area": "household",
+      "name": "ice-maker",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/ice-maker.png",
+        "96": "/icons8-library/ios-filled/96/household/ice-maker.png"
+      },
+      "source": "https://icons8.com/icons/set/ice-maker--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/ice-maker.svg"
+    },
+    {
+      "id": "household/inland",
+      "area": "household",
+      "name": "inland",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/inland.png",
+        "96": "/icons8-library/ios-filled/96/household/inland.png"
+      },
+      "source": "https://icons8.com/icons/set/inland--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/inland.svg"
+    },
+    {
+      "id": "household/interior-accesories",
+      "area": "household",
+      "name": "interior-accesories",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/interior-accesories.png",
+        "96": "/icons8-library/ios-filled/96/household/interior-accesories.png"
+      },
+      "source": "https://icons8.com/icons/set/interior-accesories--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/interior-accesories.svg"
+    },
+    {
+      "id": "household/interior-design",
+      "area": "household",
+      "name": "interior-design",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/interior-design.png",
+        "96": "/icons8-library/ios-filled/96/household/interior-design.png"
+      },
+      "source": "https://icons8.com/icons/set/interior-design--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/interior-design.svg"
+    },
+    {
+      "id": "household/interior",
+      "area": "household",
+      "name": "interior",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/interior.png",
+        "96": "/icons8-library/ios-filled/96/household/interior.png"
+      },
+      "source": "https://icons8.com/icons/set/interior--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/interior.svg"
+    },
+    {
+      "id": "household/iron",
+      "area": "household",
+      "name": "iron",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/iron.png",
+        "96": "/icons8-library/ios-filled/96/household/iron.png"
+      },
+      "source": "https://icons8.com/icons/set/iron--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/iron.svg"
+    },
+    {
+      "id": "household/japanese-knife",
+      "area": "household",
+      "name": "japanese-knife",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/japanese-knife.png",
+        "96": "/icons8-library/ios-filled/96/household/japanese-knife.png"
+      },
+      "source": "https://icons8.com/icons/set/japanese-knife--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/japanese-knife.svg"
+    },
+    {
+      "id": "household/kettle",
+      "area": "household",
+      "name": "kettle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/kettle.png",
+        "96": "/icons8-library/ios-filled/96/household/kettle.png"
+      },
+      "source": "https://icons8.com/icons/set/kettle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/kettle.svg"
+    },
+    {
+      "id": "household/kitchen-light",
+      "area": "household",
+      "name": "kitchen-light",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/kitchen-light.png",
+        "96": "/icons8-library/ios-filled/96/household/kitchen-light.png"
+      },
+      "source": "https://icons8.com/icons/set/kitchen-light--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/kitchen-light.svg"
+    },
+    {
+      "id": "household/kitchen-room",
+      "area": "household",
+      "name": "kitchen-room",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/kitchen-room.png",
+        "96": "/icons8-library/ios-filled/96/household/kitchen-room.png"
+      },
+      "source": "https://icons8.com/icons/set/kitchen-room--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/kitchen-room.svg"
+    },
+    {
+      "id": "household/kitchen",
+      "area": "household",
+      "name": "kitchen",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/kitchen.png",
+        "96": "/icons8-library/ios-filled/96/household/kitchen.png"
+      },
+      "source": "https://icons8.com/icons/set/kitchen--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/kitchen.svg"
+    },
+    {
+      "id": "household/knife-and-spatchula",
+      "area": "household",
+      "name": "knife-and-spatchula",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/knife-and-spatchula.png",
+        "96": "/icons8-library/ios-filled/96/household/knife-and-spatchula.png"
+      },
+      "source": "https://icons8.com/icons/set/knife-and-spatchula--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/knife-and-spatchula.svg"
+    },
+    {
+      "id": "household/knife",
+      "area": "household",
+      "name": "knife",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/knife.png",
+        "96": "/icons8-library/ios-filled/96/household/knife.png"
+      },
+      "source": "https://icons8.com/icons/set/knife--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/knife.svg"
+    },
+    {
+      "id": "household/ladle",
+      "area": "household",
+      "name": "ladle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/ladle.png",
+        "96": "/icons8-library/ios-filled/96/household/ladle.png"
+      },
+      "source": "https://icons8.com/icons/set/ladle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/ladle.svg"
+    },
+    {
+      "id": "household/lamp",
+      "area": "household",
+      "name": "lamp",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/lamp.png",
+        "96": "/icons8-library/ios-filled/96/household/lamp.png"
+      },
+      "source": "https://icons8.com/icons/set/lamp--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/lamp.svg"
+    },
+    {
+      "id": "household/latern",
+      "area": "household",
+      "name": "latern",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/latern.png",
+        "96": "/icons8-library/ios-filled/96/household/latern.png"
+      },
+      "source": "https://icons8.com/icons/set/latern--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/latern.svg"
+    },
+    {
+      "id": "household/laundry-bag",
+      "area": "household",
+      "name": "laundry-bag",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/laundry-bag.png",
+        "96": "/icons8-library/ios-filled/96/household/laundry-bag.png"
+      },
+      "source": "https://icons8.com/icons/set/laundry-bag--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/laundry-bag.svg"
+    },
+    {
+      "id": "household/lava-lamp",
+      "area": "household",
+      "name": "lava-lamp",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/lava-lamp.png",
+        "96": "/icons8-library/ios-filled/96/household/lava-lamp.png"
+      },
+      "source": "https://icons8.com/icons/set/lava-lamp--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/lava-lamp.svg"
+    },
+    {
+      "id": "household/laying-bricks",
+      "area": "household",
+      "name": "laying-bricks",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/laying-bricks.png",
+        "96": "/icons8-library/ios-filled/96/household/laying-bricks.png"
+      },
+      "source": "https://icons8.com/icons/set/laying-bricks--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/laying-bricks.svg"
+    },
+    {
+      "id": "household/leave-house",
+      "area": "household",
+      "name": "leave-house",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/leave-house.png",
+        "96": "/icons8-library/ios-filled/96/household/leave-house.png"
+      },
+      "source": "https://icons8.com/icons/set/leave-house--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/leave-house.svg"
+    },
+    {
+      "id": "household/led-bulb",
+      "area": "household",
+      "name": "led-bulb",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/led-bulb.png",
+        "96": "/icons8-library/ios-filled/96/household/led-bulb.png"
+      },
+      "source": "https://icons8.com/icons/set/led-bulb--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/led-bulb.svg"
+    },
+    {
+      "id": "household/light-on",
+      "area": "household",
+      "name": "light-on",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/light-on.png",
+        "96": "/icons8-library/ios-filled/96/household/light-on.png"
+      },
+      "source": "https://icons8.com/icons/set/light-on--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/light-on.svg"
+    },
+    {
+      "id": "household/log-cabin",
+      "area": "household",
+      "name": "log-cabin",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/log-cabin.png",
+        "96": "/icons8-library/ios-filled/96/household/log-cabin.png"
+      },
+      "source": "https://icons8.com/icons/set/log-cabin--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/log-cabin.svg"
+    },
+    {
+      "id": "household/lounge",
+      "area": "household",
+      "name": "lounge",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/lounge.png",
+        "96": "/icons8-library/ios-filled/96/household/lounge.png"
+      },
+      "source": "https://icons8.com/icons/set/lounge--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/lounge.svg"
+    },
+    {
+      "id": "household/main-gate-close",
+      "area": "household",
+      "name": "main-gate-close",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/main-gate-close.png",
+        "96": "/icons8-library/ios-filled/96/household/main-gate-close.png"
+      },
+      "source": "https://icons8.com/icons/set/main-gate-close--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/main-gate-close.svg"
+    },
+    {
+      "id": "household/man-wants-to-pee",
+      "area": "household",
+      "name": "man-wants-to-pee",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/man-wants-to-pee.png",
+        "96": "/icons8-library/ios-filled/96/household/man-wants-to-pee.png"
+      },
+      "source": "https://icons8.com/icons/set/man-wants-to-pee--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/man-wants-to-pee.svg"
+    },
+    {
+      "id": "household/measuring-cup",
+      "area": "household",
+      "name": "measuring-cup",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/measuring-cup.png",
+        "96": "/icons8-library/ios-filled/96/household/measuring-cup.png"
+      },
+      "source": "https://icons8.com/icons/set/measuring-cup--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/measuring-cup.svg"
+    },
+    {
+      "id": "household/meat-grinder",
+      "area": "household",
+      "name": "meat-grinder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/meat-grinder.png",
+        "96": "/icons8-library/ios-filled/96/household/meat-grinder.png"
+      },
+      "source": "https://icons8.com/icons/set/meat-grinder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/meat-grinder.svg"
+    },
+    {
+      "id": "household/messy-shelf",
+      "area": "household",
+      "name": "messy-shelf",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/messy-shelf.png",
+        "96": "/icons8-library/ios-filled/96/household/messy-shelf.png"
+      },
+      "source": "https://icons8.com/icons/set/messy-shelf--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/messy-shelf.svg"
+    },
+    {
+      "id": "household/microorganisms",
+      "area": "household",
+      "name": "microorganisms",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/microorganisms.png",
+        "96": "/icons8-library/ios-filled/96/household/microorganisms.png"
+      },
+      "source": "https://icons8.com/icons/set/microorganisms--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/microorganisms.svg"
+    },
+    {
+      "id": "household/microwave",
+      "area": "household",
+      "name": "microwave",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/microwave.png",
+        "96": "/icons8-library/ios-filled/96/household/microwave.png"
+      },
+      "source": "https://icons8.com/icons/set/microwave--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/microwave.svg"
+    },
+    {
+      "id": "household/mirrored-reflector-bulb",
+      "area": "household",
+      "name": "mirrored-reflector-bulb",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/mirrored-reflector-bulb.png",
+        "96": "/icons8-library/ios-filled/96/household/mirrored-reflector-bulb.png"
+      },
+      "source": "https://icons8.com/icons/set/mirrored-reflector-bulb--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/mirrored-reflector-bulb.svg"
+    },
+    {
+      "id": "household/mixer",
+      "area": "household",
+      "name": "mixer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/mixer.png",
+        "96": "/icons8-library/ios-filled/96/household/mixer.png"
+      },
+      "source": "https://icons8.com/icons/set/mixer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/mixer.svg"
+    },
+    {
+      "id": "household/mobile-home",
+      "area": "household",
+      "name": "mobile-home",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/mobile-home.png",
+        "96": "/icons8-library/ios-filled/96/household/mobile-home.png"
+      },
+      "source": "https://icons8.com/icons/set/mobile-home--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/mobile-home.svg"
+    },
+    {
+      "id": "household/mortgage-interest",
+      "area": "household",
+      "name": "mortgage-interest",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/mortgage-interest.png",
+        "96": "/icons8-library/ios-filled/96/household/mortgage-interest.png"
+      },
+      "source": "https://icons8.com/icons/set/mortgage-interest--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/mortgage-interest.svg"
+    },
+    {
+      "id": "household/mortgage",
+      "area": "household",
+      "name": "mortgage",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/mortgage.png",
+        "96": "/icons8-library/ios-filled/96/household/mortgage.png"
+      },
+      "source": "https://icons8.com/icons/set/mortgage--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/mortgage.svg"
+    },
+    {
+      "id": "household/mosquito-net",
+      "area": "household",
+      "name": "mosquito-net",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/mosquito-net.png",
+        "96": "/icons8-library/ios-filled/96/household/mosquito-net.png"
+      },
+      "source": "https://icons8.com/icons/set/mosquito-net--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/mosquito-net.svg"
+    },
+    {
+      "id": "household/mouse-trap-mouse",
+      "area": "household",
+      "name": "mouse-trap-mouse",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/mouse-trap-mouse.png",
+        "96": "/icons8-library/ios-filled/96/household/mouse-trap-mouse.png"
+      },
+      "source": "https://icons8.com/icons/set/mouse-trap-mouse--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/mouse-trap-mouse.svg"
+    },
+    {
+      "id": "household/neighbor",
+      "area": "household",
+      "name": "neighbor",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/neighbor.png",
+        "96": "/icons8-library/ios-filled/96/household/neighbor.png"
+      },
+      "source": "https://icons8.com/icons/set/neighbor--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/neighbor.svg"
+    },
+    {
+      "id": "household/neighborhood",
+      "area": "household",
+      "name": "neighborhood",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/neighborhood.png",
+        "96": "/icons8-library/ios-filled/96/household/neighborhood.png"
+      },
+      "source": "https://icons8.com/icons/set/neighborhood--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/neighborhood.svg"
+    },
+    {
+      "id": "household/neighbour",
+      "area": "household",
+      "name": "neighbour",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/neighbour.png",
+        "96": "/icons8-library/ios-filled/96/household/neighbour.png"
+      },
+      "source": "https://icons8.com/icons/set/neighbour--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/neighbour.svg"
+    },
+    {
+      "id": "household/nightmare",
+      "area": "household",
+      "name": "nightmare",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/nightmare.png",
+        "96": "/icons8-library/ios-filled/96/household/nightmare.png"
+      },
+      "source": "https://icons8.com/icons/set/nightmare--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/nightmare.svg"
+    },
+    {
+      "id": "household/office-chair-2",
+      "area": "household",
+      "name": "office-chair-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/office-chair-2.png",
+        "96": "/icons8-library/ios-filled/96/household/office-chair-2.png"
+      },
+      "source": "https://icons8.com/icons/set/office-chair-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/office-chair-2.svg"
+    },
+    {
+      "id": "household/open-garage-door",
+      "area": "household",
+      "name": "open-garage-door",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/open-garage-door.png",
+        "96": "/icons8-library/ios-filled/96/household/open-garage-door.png"
+      },
+      "source": "https://icons8.com/icons/set/open-garage-door--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/open-garage-door.svg"
+    },
+    {
+      "id": "household/open-sign--v2",
+      "area": "household",
+      "name": "open-sign--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/open-sign--v2.png",
+        "96": "/icons8-library/ios-filled/96/household/open-sign--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/open-sign--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/open-sign--v2.svg"
+    },
+    {
+      "id": "household/open-sign",
+      "area": "household",
+      "name": "open-sign",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/open-sign.png",
+        "96": "/icons8-library/ios-filled/96/household/open-sign.png"
+      },
+      "source": "https://icons8.com/icons/set/open-sign--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/open-sign.svg"
+    },
+    {
+      "id": "household/open-window",
+      "area": "household",
+      "name": "open-window",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/open-window.png",
+        "96": "/icons8-library/ios-filled/96/household/open-window.png"
+      },
+      "source": "https://icons8.com/icons/set/open-window--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/open-window.svg"
+    },
+    {
+      "id": "household/pack-luggage",
+      "area": "household",
+      "name": "pack-luggage",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/pack-luggage.png",
+        "96": "/icons8-library/ios-filled/96/household/pack-luggage.png"
+      },
+      "source": "https://icons8.com/icons/set/pack-luggage--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/pack-luggage.svg"
+    },
+    {
+      "id": "household/pantry--v2",
+      "area": "household",
+      "name": "pantry--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/pantry--v2.png",
+        "96": "/icons8-library/ios-filled/96/household/pantry--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/pantry--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/pantry--v2.svg"
+    },
+    {
+      "id": "household/pantry",
+      "area": "household",
+      "name": "pantry",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/pantry.png",
+        "96": "/icons8-library/ios-filled/96/household/pantry.png"
+      },
+      "source": "https://icons8.com/icons/set/pantry--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/pantry.svg"
+    },
+    {
+      "id": "household/pastry-bag",
+      "area": "household",
+      "name": "pastry-bag",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/pastry-bag.png",
+        "96": "/icons8-library/ios-filled/96/household/pastry-bag.png"
+      },
+      "source": "https://icons8.com/icons/set/pastry-bag--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/pastry-bag.svg"
+    },
+    {
+      "id": "household/pastry-spatula",
+      "area": "household",
+      "name": "pastry-spatula",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/pastry-spatula.png",
+        "96": "/icons8-library/ios-filled/96/household/pastry-spatula.png"
+      },
+      "source": "https://icons8.com/icons/set/pastry-spatula--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/pastry-spatula.svg"
+    },
+    {
+      "id": "household/patio-heater",
+      "area": "household",
+      "name": "patio-heater",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/patio-heater.png",
+        "96": "/icons8-library/ios-filled/96/household/patio-heater.png"
+      },
+      "source": "https://icons8.com/icons/set/patio-heater--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/patio-heater.svg"
+    },
+    {
+      "id": "household/pc-on-desk",
+      "area": "household",
+      "name": "pc-on-desk",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/pc-on-desk.png",
+        "96": "/icons8-library/ios-filled/96/household/pc-on-desk.png"
+      },
+      "source": "https://icons8.com/icons/set/pc-on-desk--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/pc-on-desk.svg"
+    },
+    {
+      "id": "household/peeling-a-potato",
+      "area": "household",
+      "name": "peeling-a-potato",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/peeling-a-potato.png",
+        "96": "/icons8-library/ios-filled/96/household/peeling-a-potato.png"
+      },
+      "source": "https://icons8.com/icons/set/peeling-a-potato--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/peeling-a-potato.svg"
+    },
+    {
+      "id": "household/person-at-home",
+      "area": "household",
+      "name": "person-at-home",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/person-at-home.png",
+        "96": "/icons8-library/ios-filled/96/household/person-at-home.png"
+      },
+      "source": "https://icons8.com/icons/set/person-at-home--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/person-at-home.svg"
+    },
+    {
+      "id": "household/phone-office",
+      "area": "household",
+      "name": "phone-office",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/phone-office.png",
+        "96": "/icons8-library/ios-filled/96/household/phone-office.png"
+      },
+      "source": "https://icons8.com/icons/set/phone-office--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/phone-office.svg"
+    },
+    {
+      "id": "household/picnic-table",
+      "area": "household",
+      "name": "picnic-table",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/picnic-table.png",
+        "96": "/icons8-library/ios-filled/96/household/picnic-table.png"
+      },
+      "source": "https://icons8.com/icons/set/picnic-table--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/picnic-table.svg"
+    },
+    {
+      "id": "household/pillow",
+      "area": "household",
+      "name": "pillow",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/pillow.png",
+        "96": "/icons8-library/ios-filled/96/household/pillow.png"
+      },
+      "source": "https://icons8.com/icons/set/pillow--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/pillow.svg"
+    },
+    {
+      "id": "household/pizza-cutter--v2",
+      "area": "household",
+      "name": "pizza-cutter--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/pizza-cutter--v2.png",
+        "96": "/icons8-library/ios-filled/96/household/pizza-cutter--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/pizza-cutter--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/pizza-cutter--v2.svg"
+    },
+    {
+      "id": "household/plastic-wrap",
+      "area": "household",
+      "name": "plastic-wrap",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/plastic-wrap.png",
+        "96": "/icons8-library/ios-filled/96/household/plastic-wrap.png"
+      },
+      "source": "https://icons8.com/icons/set/plastic-wrap--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/plastic-wrap.svg"
+    },
+    {
+      "id": "household/plate",
+      "area": "household",
+      "name": "plate",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/plate.png",
+        "96": "/icons8-library/ios-filled/96/household/plate.png"
+      },
+      "source": "https://icons8.com/icons/set/plate--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/plate.svg"
+    },
+    {
+      "id": "household/portable-toilet",
+      "area": "household",
+      "name": "portable-toilet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/portable-toilet.png",
+        "96": "/icons8-library/ios-filled/96/household/portable-toilet.png"
+      },
+      "source": "https://icons8.com/icons/set/portable-toilet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/portable-toilet.svg"
+    },
+    {
+      "id": "household/pour-over-kettle",
+      "area": "household",
+      "name": "pour-over-kettle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/pour-over-kettle.png",
+        "96": "/icons8-library/ios-filled/96/household/pour-over-kettle.png"
+      },
+      "source": "https://icons8.com/icons/set/pour-over-kettle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/pour-over-kettle.svg"
+    },
+    {
+      "id": "household/prefab-house",
+      "area": "household",
+      "name": "prefab-house",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/prefab-house.png",
+        "96": "/icons8-library/ios-filled/96/household/prefab-house.png"
+      },
+      "source": "https://icons8.com/icons/set/prefab-house--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/prefab-house.svg"
+    },
+    {
+      "id": "household/property",
+      "area": "household",
+      "name": "property",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/property.png",
+        "96": "/icons8-library/ios-filled/96/household/property.png"
+      },
+      "source": "https://icons8.com/icons/set/property--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/property.svg"
+    },
+    {
+      "id": "household/pull-door",
+      "area": "household",
+      "name": "pull-door",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/pull-door.png",
+        "96": "/icons8-library/ios-filled/96/household/pull-door.png"
+      },
+      "source": "https://icons8.com/icons/set/pull-door--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/pull-door.svg"
+    },
+    {
+      "id": "household/pyramid-patio-heater",
+      "area": "household",
+      "name": "pyramid-patio-heater",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/pyramid-patio-heater.png",
+        "96": "/icons8-library/ios-filled/96/household/pyramid-patio-heater.png"
+      },
+      "source": "https://icons8.com/icons/set/pyramid-patio-heater--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/pyramid-patio-heater.svg"
+    },
+    {
+      "id": "household/radiator",
+      "area": "household",
+      "name": "radiator",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/radiator.png",
+        "96": "/icons8-library/ios-filled/96/household/radiator.png"
+      },
+      "source": "https://icons8.com/icons/set/radiator--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/radiator.svg"
+    },
+    {
+      "id": "household/real-estate",
+      "area": "household",
+      "name": "real-estate",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/real-estate.png",
+        "96": "/icons8-library/ios-filled/96/household/real-estate.png"
+      },
+      "source": "https://icons8.com/icons/set/real-estate--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/real-estate.svg"
+    },
+    {
+      "id": "household/relay-home-automation",
+      "area": "household",
+      "name": "relay-home-automation",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/relay-home-automation.png",
+        "96": "/icons8-library/ios-filled/96/household/relay-home-automation.png"
+      },
+      "source": "https://icons8.com/icons/set/relay-home-automation--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/relay-home-automation.svg"
+    },
+    {
+      "id": "household/remote-control",
+      "area": "household",
+      "name": "remote-control",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/remote-control.png",
+        "96": "/icons8-library/ios-filled/96/household/remote-control.png"
+      },
+      "source": "https://icons8.com/icons/set/remote-control--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/remote-control.svg"
+    },
+    {
+      "id": "household/rental-house-contract",
+      "area": "household",
+      "name": "rental-house-contract",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/rental-house-contract.png",
+        "96": "/icons8-library/ios-filled/96/household/rental-house-contract.png"
+      },
+      "source": "https://icons8.com/icons/set/rental-house-contract--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/rental-house-contract.svg"
+    },
+    {
+      "id": "household/residence",
+      "area": "household",
+      "name": "residence",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/residence.png",
+        "96": "/icons8-library/ios-filled/96/household/residence.png"
+      },
+      "source": "https://icons8.com/icons/set/residence--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/residence.svg"
+    },
+    {
+      "id": "household/retro-tv",
+      "area": "household",
+      "name": "retro-tv",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/retro-tv.png",
+        "96": "/icons8-library/ios-filled/96/household/retro-tv.png"
+      },
+      "source": "https://icons8.com/icons/set/retro-tv--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/retro-tv.svg"
+    },
+    {
+      "id": "household/robot-vacuum-cleaner",
+      "area": "household",
+      "name": "robot-vacuum-cleaner",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/robot-vacuum-cleaner.png",
+        "96": "/icons8-library/ios-filled/96/household/robot-vacuum-cleaner.png"
+      },
+      "source": "https://icons8.com/icons/set/robot-vacuum-cleaner--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/robot-vacuum-cleaner.svg"
+    },
+    {
+      "id": "household/rocking-chair",
+      "area": "household",
+      "name": "rocking-chair",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/rocking-chair.png",
+        "96": "/icons8-library/ios-filled/96/household/rocking-chair.png"
+      },
+      "source": "https://icons8.com/icons/set/rocking-chair--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/rocking-chair.svg"
+    },
+    {
+      "id": "household/rolling-pin",
+      "area": "household",
+      "name": "rolling-pin",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/rolling-pin.png",
+        "96": "/icons8-library/ios-filled/96/household/rolling-pin.png"
+      },
+      "source": "https://icons8.com/icons/set/rolling-pin--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/rolling-pin.svg"
+    },
+    {
+      "id": "household/roof-tiles",
+      "area": "household",
+      "name": "roof-tiles",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/roof-tiles.png",
+        "96": "/icons8-library/ios-filled/96/household/roof-tiles.png"
+      },
+      "source": "https://icons8.com/icons/set/roof-tiles--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/roof-tiles.svg"
+    },
+    {
+      "id": "household/room-sound",
+      "area": "household",
+      "name": "room-sound",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/room-sound.png",
+        "96": "/icons8-library/ios-filled/96/household/room-sound.png"
+      },
+      "source": "https://icons8.com/icons/set/room-sound--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/room-sound.svg"
+    },
+    {
+      "id": "household/rug",
+      "area": "household",
+      "name": "rug",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/rug.png",
+        "96": "/icons8-library/ios-filled/96/household/rug.png"
+      },
+      "source": "https://icons8.com/icons/set/rug--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/rug.svg"
+    },
+    {
+      "id": "household/salad-bowl",
+      "area": "household",
+      "name": "salad-bowl",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/salad-bowl.png",
+        "96": "/icons8-library/ios-filled/96/household/salad-bowl.png"
+      },
+      "source": "https://icons8.com/icons/set/salad-bowl--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/salad-bowl.svg"
+    },
+    {
+      "id": "household/saucepan",
+      "area": "household",
+      "name": "saucepan",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/saucepan.png",
+        "96": "/icons8-library/ios-filled/96/household/saucepan.png"
+      },
+      "source": "https://icons8.com/icons/set/saucepan--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/saucepan.svg"
+    },
+    {
+      "id": "household/saucer",
+      "area": "household",
+      "name": "saucer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/saucer.png",
+        "96": "/icons8-library/ios-filled/96/household/saucer.png"
+      },
+      "source": "https://icons8.com/icons/set/saucer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/saucer.svg"
+    },
+    {
+      "id": "household/sdtv",
+      "area": "household",
+      "name": "sdtv",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/sdtv.png",
+        "96": "/icons8-library/ios-filled/96/household/sdtv.png"
+      },
+      "source": "https://icons8.com/icons/set/sdtv--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/sdtv.svg"
+    },
+    {
+      "id": "household/shampoo",
+      "area": "household",
+      "name": "shampoo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/shampoo.png",
+        "96": "/icons8-library/ios-filled/96/household/shampoo.png"
+      },
+      "source": "https://icons8.com/icons/set/shampoo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/shampoo.svg"
+    },
+    {
+      "id": "household/sheets",
+      "area": "household",
+      "name": "sheets",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/sheets.png",
+        "96": "/icons8-library/ios-filled/96/household/sheets.png"
+      },
+      "source": "https://icons8.com/icons/set/sheets--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/sheets.svg"
+    },
+    {
+      "id": "household/shower-and-tub",
+      "area": "household",
+      "name": "shower-and-tub",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/shower-and-tub.png",
+        "96": "/icons8-library/ios-filled/96/household/shower-and-tub.png"
+      },
+      "source": "https://icons8.com/icons/set/shower-and-tub--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/shower-and-tub.svg"
+    },
+    {
+      "id": "household/shower",
+      "area": "household",
+      "name": "shower",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/shower.png",
+        "96": "/icons8-library/ios-filled/96/household/shower.png"
+      },
+      "source": "https://icons8.com/icons/set/shower--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/shower.svg"
+    },
+    {
+      "id": "household/shutter-closed",
+      "area": "household",
+      "name": "shutter-closed",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/shutter-closed.png",
+        "96": "/icons8-library/ios-filled/96/household/shutter-closed.png"
+      },
+      "source": "https://icons8.com/icons/set/shutter-closed--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/shutter-closed.svg"
+    },
+    {
+      "id": "household/shutter-middle-position",
+      "area": "household",
+      "name": "shutter-middle-position",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/shutter-middle-position.png",
+        "96": "/icons8-library/ios-filled/96/household/shutter-middle-position.png"
+      },
+      "source": "https://icons8.com/icons/set/shutter-middle-position--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/shutter-middle-position.svg"
+    },
+    {
+      "id": "household/shutter-open",
+      "area": "household",
+      "name": "shutter-open",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/shutter-open.png",
+        "96": "/icons8-library/ios-filled/96/household/shutter-open.png"
+      },
+      "source": "https://icons8.com/icons/set/shutter-open--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/shutter-open.svg"
+    },
+    {
+      "id": "household/shutters",
+      "area": "household",
+      "name": "shutters",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/shutters.png",
+        "96": "/icons8-library/ios-filled/96/household/shutters.png"
+      },
+      "source": "https://icons8.com/icons/set/shutters--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/shutters.svg"
+    },
+    {
+      "id": "household/side-gate-closed",
+      "area": "household",
+      "name": "side-gate-closed",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/side-gate-closed.png",
+        "96": "/icons8-library/ios-filled/96/household/side-gate-closed.png"
+      },
+      "source": "https://icons8.com/icons/set/side-gate-closed--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/side-gate-closed.svg"
+    },
+    {
+      "id": "household/single-bed",
+      "area": "household",
+      "name": "single-bed",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/single-bed.png",
+        "96": "/icons8-library/ios-filled/96/household/single-bed.png"
+      },
+      "source": "https://icons8.com/icons/set/single-bed--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/single-bed.svg"
+    },
+    {
+      "id": "household/sink",
+      "area": "household",
+      "name": "sink",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/sink.png",
+        "96": "/icons8-library/ios-filled/96/household/sink.png"
+      },
+      "source": "https://icons8.com/icons/set/sink--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/sink.svg"
+    },
+    {
+      "id": "household/sleeper-chair",
+      "area": "household",
+      "name": "sleeper-chair",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/sleeper-chair.png",
+        "96": "/icons8-library/ios-filled/96/household/sleeper-chair.png"
+      },
+      "source": "https://icons8.com/icons/set/sleeper-chair--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/sleeper-chair.svg"
+    },
+    {
+      "id": "household/sliding-door-closet",
+      "area": "household",
+      "name": "sliding-door-closet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/sliding-door-closet.png",
+        "96": "/icons8-library/ios-filled/96/household/sliding-door-closet.png"
+      },
+      "source": "https://icons8.com/icons/set/sliding-door-closet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/sliding-door-closet.svg"
+    },
+    {
+      "id": "household/sliding-door",
+      "area": "household",
+      "name": "sliding-door",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/sliding-door.png",
+        "96": "/icons8-library/ios-filled/96/household/sliding-door.png"
+      },
+      "source": "https://icons8.com/icons/set/sliding-door--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/sliding-door.svg"
+    },
+    {
+      "id": "household/smart-home-automation",
+      "area": "household",
+      "name": "smart-home-automation",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/smart-home-automation.png",
+        "96": "/icons8-library/ios-filled/96/household/smart-home-automation.png"
+      },
+      "source": "https://icons8.com/icons/set/smart-home-automation--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/smart-home-automation.svg"
+    },
+    {
+      "id": "household/sofa-with-buttons",
+      "area": "household",
+      "name": "sofa-with-buttons",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/sofa-with-buttons.png",
+        "96": "/icons8-library/ios-filled/96/household/sofa-with-buttons.png"
+      },
+      "source": "https://icons8.com/icons/set/sofa-with-buttons--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/sofa-with-buttons.svg"
+    },
+    {
+      "id": "household/sofa",
+      "area": "household",
+      "name": "sofa",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/sofa.png",
+        "96": "/icons8-library/ios-filled/96/household/sofa.png"
+      },
+      "source": "https://icons8.com/icons/set/sofa--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/sofa.svg"
+    },
+    {
+      "id": "household/spachelor",
+      "area": "household",
+      "name": "spachelor",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/spachelor.png",
+        "96": "/icons8-library/ios-filled/96/household/spachelor.png"
+      },
+      "source": "https://icons8.com/icons/set/spachelor--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/spachelor.svg"
+    },
+    {
+      "id": "household/spatula",
+      "area": "household",
+      "name": "spatula",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/spatula.png",
+        "96": "/icons8-library/ios-filled/96/household/spatula.png"
+      },
+      "source": "https://icons8.com/icons/set/spatula--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/spatula.svg"
+    },
+    {
+      "id": "household/sponge",
+      "area": "household",
+      "name": "sponge",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/sponge.png",
+        "96": "/icons8-library/ios-filled/96/household/sponge.png"
+      },
+      "source": "https://icons8.com/icons/set/sponge--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/sponge.svg"
+    },
+    {
+      "id": "household/spoon",
+      "area": "household",
+      "name": "spoon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/spoon.png",
+        "96": "/icons8-library/ios-filled/96/household/spoon.png"
+      },
+      "source": "https://icons8.com/icons/set/spoon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/spoon.svg"
+    },
+    {
+      "id": "household/structural",
+      "area": "household",
+      "name": "structural",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/structural.png",
+        "96": "/icons8-library/ios-filled/96/household/structural.png"
+      },
+      "source": "https://icons8.com/icons/set/structural--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/structural.svg"
+    },
+    {
+      "id": "household/studio-floor-plan",
+      "area": "household",
+      "name": "studio-floor-plan",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/studio-floor-plan.png",
+        "96": "/icons8-library/ios-filled/96/household/studio-floor-plan.png"
+      },
+      "source": "https://icons8.com/icons/set/studio-floor-plan--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/studio-floor-plan.svg"
+    },
+    {
+      "id": "household/table-lights",
+      "area": "household",
+      "name": "table-lights",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/table-lights.png",
+        "96": "/icons8-library/ios-filled/96/household/table-lights.png"
+      },
+      "source": "https://icons8.com/icons/set/table-lights--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/table-lights.svg"
+    },
+    {
+      "id": "household/table-top-view",
+      "area": "household",
+      "name": "table-top-view",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/table-top-view.png",
+        "96": "/icons8-library/ios-filled/96/household/table-top-view.png"
+      },
+      "source": "https://icons8.com/icons/set/table-top-view--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/table-top-view.svg"
+    },
+    {
+      "id": "household/table",
+      "area": "household",
+      "name": "table",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/table.png",
+        "96": "/icons8-library/ios-filled/96/household/table.png"
+      },
+      "source": "https://icons8.com/icons/set/table--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/table.svg"
+    },
+    {
+      "id": "household/tablecloth",
+      "area": "household",
+      "name": "tablecloth",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/tablecloth.png",
+        "96": "/icons8-library/ios-filled/96/household/tablecloth.png"
+      },
+      "source": "https://icons8.com/icons/set/tablecloth--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/tablecloth.svg"
+    },
+    {
+      "id": "household/tableware",
+      "area": "household",
+      "name": "tableware",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/tableware.png",
+        "96": "/icons8-library/ios-filled/96/household/tableware.png"
+      },
+      "source": "https://icons8.com/icons/set/tableware--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/tableware.svg"
+    },
+    {
+      "id": "household/tea-cup",
+      "area": "household",
+      "name": "tea-cup",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/tea-cup.png",
+        "96": "/icons8-library/ios-filled/96/household/tea-cup.png"
+      },
+      "source": "https://icons8.com/icons/set/tea-cup--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/tea-cup.svg"
+    },
+    {
+      "id": "household/tea-tin",
+      "area": "household",
+      "name": "tea-tin",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/tea-tin.png",
+        "96": "/icons8-library/ios-filled/96/household/tea-tin.png"
+      },
+      "source": "https://icons8.com/icons/set/tea-tin--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/tea-tin.svg"
+    },
+    {
+      "id": "household/teapot",
+      "area": "household",
+      "name": "teapot",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/teapot.png",
+        "96": "/icons8-library/ios-filled/96/household/teapot.png"
+      },
+      "source": "https://icons8.com/icons/set/teapot--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/teapot.svg"
+    },
+    {
+      "id": "household/teaspoon",
+      "area": "household",
+      "name": "teaspoon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/teaspoon.png",
+        "96": "/icons8-library/ios-filled/96/household/teaspoon.png"
+      },
+      "source": "https://icons8.com/icons/set/teaspoon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/teaspoon.svg"
+    },
+    {
+      "id": "household/temperature-inside",
+      "area": "household",
+      "name": "temperature-inside",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/temperature-inside.png",
+        "96": "/icons8-library/ios-filled/96/household/temperature-inside.png"
+      },
+      "source": "https://icons8.com/icons/set/temperature-inside--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/temperature-inside.svg"
+    },
+    {
+      "id": "household/three-beds",
+      "area": "household",
+      "name": "three-beds",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/three-beds.png",
+        "96": "/icons8-library/ios-filled/96/household/three-beds.png"
+      },
+      "source": "https://icons8.com/icons/set/three-beds--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/three-beds.svg"
+    },
+    {
+      "id": "household/three-seater-sofa",
+      "area": "household",
+      "name": "three-seater-sofa",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/three-seater-sofa.png",
+        "96": "/icons8-library/ios-filled/96/household/three-seater-sofa.png"
+      },
+      "source": "https://icons8.com/icons/set/three-seater-sofa--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/three-seater-sofa.svg"
+    },
+    {
+      "id": "household/tivo",
+      "area": "household",
+      "name": "tivo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/tivo.png",
+        "96": "/icons8-library/ios-filled/96/household/tivo.png"
+      },
+      "source": "https://icons8.com/icons/set/tivo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/tivo.svg"
+    },
+    {
+      "id": "household/toaster-oven",
+      "area": "household",
+      "name": "toaster-oven",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/toaster-oven.png",
+        "96": "/icons8-library/ios-filled/96/household/toaster-oven.png"
+      },
+      "source": "https://icons8.com/icons/set/toaster-oven--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/toaster-oven.svg"
+    },
+    {
+      "id": "household/toaster",
+      "area": "household",
+      "name": "toaster",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/toaster.png",
+        "96": "/icons8-library/ios-filled/96/household/toaster.png"
+      },
+      "source": "https://icons8.com/icons/set/toaster--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/toaster.svg"
+    },
+    {
+      "id": "household/toilet-bowl",
+      "area": "household",
+      "name": "toilet-bowl",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/toilet-bowl.png",
+        "96": "/icons8-library/ios-filled/96/household/toilet-bowl.png"
+      },
+      "source": "https://icons8.com/icons/set/toilet-bowl--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/toilet-bowl.svg"
+    },
+    {
+      "id": "household/toilet-paper",
+      "area": "household",
+      "name": "toilet-paper",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/toilet-paper.png",
+        "96": "/icons8-library/ios-filled/96/household/toilet-paper.png"
+      },
+      "source": "https://icons8.com/icons/set/toilet-paper--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/toilet-paper.svg"
+    },
+    {
+      "id": "household/toilet-room",
+      "area": "household",
+      "name": "toilet-room",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/toilet-room.png",
+        "96": "/icons8-library/ios-filled/96/household/toilet-room.png"
+      },
+      "source": "https://icons8.com/icons/set/toilet-room--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/toilet-room.svg"
+    },
+    {
+      "id": "household/toilet",
+      "area": "household",
+      "name": "toilet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/toilet.png",
+        "96": "/icons8-library/ios-filled/96/household/toilet.png"
+      },
+      "source": "https://icons8.com/icons/set/toilet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/toilet.svg"
+    },
+    {
+      "id": "household/tongs",
+      "area": "household",
+      "name": "tongs",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/tongs.png",
+        "96": "/icons8-library/ios-filled/96/household/tongs.png"
+      },
+      "source": "https://icons8.com/icons/set/tongs--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/tongs.svg"
+    },
+    {
+      "id": "household/tooth-cleaning-kit",
+      "area": "household",
+      "name": "tooth-cleaning-kit",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/tooth-cleaning-kit.png",
+        "96": "/icons8-library/ios-filled/96/household/tooth-cleaning-kit.png"
+      },
+      "source": "https://icons8.com/icons/set/tooth-cleaning-kit--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/tooth-cleaning-kit.svg"
+    },
+    {
+      "id": "household/treehouse",
+      "area": "household",
+      "name": "treehouse",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/treehouse.png",
+        "96": "/icons8-library/ios-filled/96/household/treehouse.png"
+      },
+      "source": "https://icons8.com/icons/set/treehouse--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/treehouse.svg"
+    },
+    {
+      "id": "household/tumble-dryer",
+      "area": "household",
+      "name": "tumble-dryer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/tumble-dryer.png",
+        "96": "/icons8-library/ios-filled/96/household/tumble-dryer.png"
+      },
+      "source": "https://icons8.com/icons/set/tumble-dryer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/tumble-dryer.svg"
+    },
+    {
+      "id": "household/tv-antenna",
+      "area": "household",
+      "name": "tv-antenna",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/tv-antenna.png",
+        "96": "/icons8-library/ios-filled/96/household/tv-antenna.png"
+      },
+      "source": "https://icons8.com/icons/set/tv-antenna--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/tv-antenna.svg"
+    },
+    {
+      "id": "household/tv-off",
+      "area": "household",
+      "name": "tv-off",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/tv-off.png",
+        "96": "/icons8-library/ios-filled/96/household/tv-off.png"
+      },
+      "source": "https://icons8.com/icons/set/tv-off--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/tv-off.svg"
+    },
+    {
+      "id": "household/tv-on",
+      "area": "household",
+      "name": "tv-on",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/tv-on.png",
+        "96": "/icons8-library/ios-filled/96/household/tv-on.png"
+      },
+      "source": "https://icons8.com/icons/set/tv-on--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/tv-on.svg"
+    },
+    {
+      "id": "household/tv-show",
+      "area": "household",
+      "name": "tv-show",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/tv-show.png",
+        "96": "/icons8-library/ios-filled/96/household/tv-show.png"
+      },
+      "source": "https://icons8.com/icons/set/tv-show--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/tv-show.svg"
+    },
+    {
+      "id": "household/tv",
+      "area": "household",
+      "name": "tv",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/tv.png",
+        "96": "/icons8-library/ios-filled/96/household/tv.png"
+      },
+      "source": "https://icons8.com/icons/set/tv--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/tv.svg"
+    },
+    {
+      "id": "household/two-beds",
+      "area": "household",
+      "name": "two-beds",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/two-beds.png",
+        "96": "/icons8-library/ios-filled/96/household/two-beds.png"
+      },
+      "source": "https://icons8.com/icons/set/two-beds--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/two-beds.svg"
+    },
+    {
+      "id": "household/vacuum-cleaner",
+      "area": "household",
+      "name": "vacuum-cleaner",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/vacuum-cleaner.png",
+        "96": "/icons8-library/ios-filled/96/household/vacuum-cleaner.png"
+      },
+      "source": "https://icons8.com/icons/set/vacuum-cleaner--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/vacuum-cleaner.svg"
+    },
+    {
+      "id": "household/vacuuming",
+      "area": "household",
+      "name": "vacuuming",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/vacuuming.png",
+        "96": "/icons8-library/ios-filled/96/household/vacuuming.png"
+      },
+      "source": "https://icons8.com/icons/set/vacuuming--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/vacuuming.svg"
+    },
+    {
+      "id": "household/wall-socket",
+      "area": "household",
+      "name": "wall-socket",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/wall-socket.png",
+        "96": "/icons8-library/ios-filled/96/household/wall-socket.png"
+      },
+      "source": "https://icons8.com/icons/set/wall-socket--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/wall-socket.svg"
+    },
+    {
+      "id": "household/wardrobe--v2",
+      "area": "household",
+      "name": "wardrobe--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/wardrobe--v2.png",
+        "96": "/icons8-library/ios-filled/96/household/wardrobe--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/wardrobe--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/wardrobe--v2.svg"
+    },
+    {
+      "id": "household/wardrobe",
+      "area": "household",
+      "name": "wardrobe",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/wardrobe.png",
+        "96": "/icons8-library/ios-filled/96/household/wardrobe.png"
+      },
+      "source": "https://icons8.com/icons/set/wardrobe--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/wardrobe.svg"
+    },
+    {
+      "id": "household/warehouse-1",
+      "area": "household",
+      "name": "warehouse-1",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/warehouse-1.png",
+        "96": "/icons8-library/ios-filled/96/household/warehouse-1.png"
+      },
+      "source": "https://icons8.com/icons/set/warehouse-1--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/warehouse-1.svg"
+    },
+    {
+      "id": "household/wash-your-hands",
+      "area": "household",
+      "name": "wash-your-hands",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/wash-your-hands.png",
+        "96": "/icons8-library/ios-filled/96/household/wash-your-hands.png"
+      },
+      "source": "https://icons8.com/icons/set/wash-your-hands--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/wash-your-hands.svg"
+    },
+    {
+      "id": "household/washing-dishes",
+      "area": "household",
+      "name": "washing-dishes",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/washing-dishes.png",
+        "96": "/icons8-library/ios-filled/96/household/washing-dishes.png"
+      },
+      "source": "https://icons8.com/icons/set/washing-dishes--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/washing-dishes.svg"
+    },
+    {
+      "id": "household/washing-machine",
+      "area": "household",
+      "name": "washing-machine",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/washing-machine.png",
+        "96": "/icons8-library/ios-filled/96/household/washing-machine.png"
+      },
+      "source": "https://icons8.com/icons/set/washing-machine--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/washing-machine.svg"
+    },
+    {
+      "id": "household/washing",
+      "area": "household",
+      "name": "washing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/washing.png",
+        "96": "/icons8-library/ios-filled/96/household/washing.png"
+      },
+      "source": "https://icons8.com/icons/set/washing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/washing.svg"
+    },
+    {
+      "id": "household/waste-separation",
+      "area": "household",
+      "name": "waste-separation",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/waste-separation.png",
+        "96": "/icons8-library/ios-filled/96/household/waste-separation.png"
+      },
+      "source": "https://icons8.com/icons/set/waste-separation--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/waste-separation.svg"
+    },
+    {
+      "id": "household/waste-sorting--v2",
+      "area": "household",
+      "name": "waste-sorting--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/waste-sorting--v2.png",
+        "96": "/icons8-library/ios-filled/96/household/waste-sorting--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/waste-sorting--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/waste-sorting--v2.svg"
+    },
+    {
+      "id": "household/waste-sorting",
+      "area": "household",
+      "name": "waste-sorting",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/waste-sorting.png",
+        "96": "/icons8-library/ios-filled/96/household/waste-sorting.png"
+      },
+      "source": "https://icons8.com/icons/set/waste-sorting--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/waste-sorting.svg"
+    },
+    {
+      "id": "household/waste",
+      "area": "household",
+      "name": "waste",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/waste.png",
+        "96": "/icons8-library/ios-filled/96/household/waste.png"
+      },
+      "source": "https://icons8.com/icons/set/waste--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/waste.svg"
+    },
+    {
+      "id": "household/watch-tv-in-bed",
+      "area": "household",
+      "name": "watch-tv-in-bed",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/watch-tv-in-bed.png",
+        "96": "/icons8-library/ios-filled/96/household/watch-tv-in-bed.png"
+      },
+      "source": "https://icons8.com/icons/set/watch-tv-in-bed--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/watch-tv-in-bed.svg"
+    },
+    {
+      "id": "household/watch-tv",
+      "area": "household",
+      "name": "watch-tv",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/watch-tv.png",
+        "96": "/icons8-library/ios-filled/96/household/watch-tv.png"
+      },
+      "source": "https://icons8.com/icons/set/watch-tv--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/watch-tv.svg"
+    },
+    {
+      "id": "household/water-heater",
+      "area": "household",
+      "name": "water-heater",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/water-heater.png",
+        "96": "/icons8-library/ios-filled/96/household/water-heater.png"
+      },
+      "source": "https://icons8.com/icons/set/water-heater--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/water-heater.svg"
+    },
+    {
+      "id": "household/water-pipe",
+      "area": "household",
+      "name": "water-pipe",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/water-pipe.png",
+        "96": "/icons8-library/ios-filled/96/household/water-pipe.png"
+      },
+      "source": "https://icons8.com/icons/set/water-pipe--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/water-pipe.svg"
+    },
+    {
+      "id": "household/waterbucket",
+      "area": "household",
+      "name": "waterbucket",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/waterbucket.png",
+        "96": "/icons8-library/ios-filled/96/household/waterbucket.png"
+      },
+      "source": "https://icons8.com/icons/set/waterbucket--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/waterbucket.svg"
+    },
+    {
+      "id": "household/wc-man",
+      "area": "household",
+      "name": "wc-man",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/wc-man.png",
+        "96": "/icons8-library/ios-filled/96/household/wc-man.png"
+      },
+      "source": "https://icons8.com/icons/set/wc-man--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/wc-man.svg"
+    },
+    {
+      "id": "household/wc",
+      "area": "household",
+      "name": "wc",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/wc.png",
+        "96": "/icons8-library/ios-filled/96/household/wc.png"
+      },
+      "source": "https://icons8.com/icons/set/wc--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/wc.svg"
+    },
+    {
+      "id": "household/weber",
+      "area": "household",
+      "name": "weber",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/weber.png",
+        "96": "/icons8-library/ios-filled/96/household/weber.png"
+      },
+      "source": "https://icons8.com/icons/set/weber--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/weber.svg"
+    },
+    {
+      "id": "household/widescreen-tv",
+      "area": "household",
+      "name": "widescreen-tv",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/widescreen-tv.png",
+        "96": "/icons8-library/ios-filled/96/household/widescreen-tv.png"
+      },
+      "source": "https://icons8.com/icons/set/widescreen-tv--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/widescreen-tv.svg"
+    },
+    {
+      "id": "household/wok",
+      "area": "household",
+      "name": "wok",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/wok.png",
+        "96": "/icons8-library/ios-filled/96/household/wok.png"
+      },
+      "source": "https://icons8.com/icons/set/wok--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/wok.svg"
+    },
+    {
+      "id": "household/woman-wants-to-pee",
+      "area": "household",
+      "name": "woman-wants-to-pee",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/woman-wants-to-pee.png",
+        "96": "/icons8-library/ios-filled/96/household/woman-wants-to-pee.png"
+      },
+      "source": "https://icons8.com/icons/set/woman-wants-to-pee--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/woman-wants-to-pee.svg"
+    },
+    {
+      "id": "household/wooden-floor--v2",
+      "area": "household",
+      "name": "wooden-floor--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/wooden-floor--v2.png",
+        "96": "/icons8-library/ios-filled/96/household/wooden-floor--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/wooden-floor--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/wooden-floor--v2.svg"
+    },
+    {
+      "id": "household/wooden-floor",
+      "area": "household",
+      "name": "wooden-floor",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/wooden-floor.png",
+        "96": "/icons8-library/ios-filled/96/household/wooden-floor.png"
+      },
+      "source": "https://icons8.com/icons/set/wooden-floor--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/wooden-floor.svg"
+    },
+    {
+      "id": "household/work-in-bed",
+      "area": "household",
+      "name": "work-in-bed",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/work-in-bed.png",
+        "96": "/icons8-library/ios-filled/96/household/work-in-bed.png"
+      },
+      "source": "https://icons8.com/icons/set/work-in-bed--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/work-in-bed.svg"
+    },
+    {
+      "id": "household/work-light",
+      "area": "household",
+      "name": "work-light",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/household/work-light.png",
+        "96": "/icons8-library/ios-filled/96/household/work-light.png"
+      },
+      "source": "https://icons8.com/icons/set/work-light--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/household/work-light.svg"
     }
   ]
 }

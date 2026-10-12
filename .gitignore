@@ -63,3 +63,4 @@ tools/tokenization/hashcod-tokenization.exe
 pi-workspace-build/node_modules/
 third_party/drawdb/node_modules/
 third_party/drawdb/dist/
+!/pi-workspace-build/vendor/

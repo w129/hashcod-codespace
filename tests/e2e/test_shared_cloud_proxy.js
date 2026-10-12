@@ -42,10 +42,14 @@ async function main() {
       }
       res.setHeader('Content-Type','application/json');res.end(JSON.stringify(period));return;
     }
+    if (action.startsWith('review.')) {          // public review link: no period identity is attached
+      assert.equal(body.token, '', 'no platform identity on a public review request'); assert(Object.keys(body).every(k => ['token', 'review', 'author', 'node', 'page', 'parent', 'body'].includes(k)), 'only known review fields: ' + Object.keys(body));
+      res.setHeader('Content-Type', 'application/json'); if (body.review === 'B'.repeat(43)) { res.statusCode = 404; res.end(JSON.stringify({ ok: false, error: 'Enlace no válido o caducado.' })); return; } res.end(JSON.stringify({ ok: true, action, review: body.review })); return;
+    }
     if (action.startsWith('builder.')) {
       assert.equal(body.token, period.token, 'the HttpOnly identity is added by PHP'); res.setHeader('Content-Type', 'application/json');
       if (action === 'builder.save' && body.revision === 3) { res.statusCode = 402; res.end(JSON.stringify({ ok: false, error: 'Almacenamiento agotado.', code: 'storage_quota', storage: { allowed: 10, used: 10, requested: 1 } })); return; }
-      assert(Object.keys(body).every(k => ['token', 'id', 'revision', 'version', 'data'].includes(k)), 'only known builder fields are forwarded: ' + Object.keys(body)); res.end(JSON.stringify({ ok: true, sites: [], action })); return;
+      assert(Object.keys(body).every(k => ['token', 'id', 'revision', 'version', 'data', 'cid', 'sid', 'parent', 'node', 'page', 'body', 'label', 'days', 'canComment', 'done'].includes(k)), 'only known builder fields are forwarded: ' + Object.keys(body)); res.end(JSON.stringify({ ok: true, sites: [], action })); return;
     }
     if (action==='storage.status') { res.setHeader('Content-Type','application/json'); res.end(JSON.stringify({ok:true,included:10485760,extra:0,allowed:10485760,used:10485760,remaining:0,locked:true})); return; }
     if (action==='storage.unlock') {
@@ -161,6 +165,22 @@ async function main() {
     const listed = await builderPost({ action: 'list', evil: 'x', token: 'forged' }); assert.equal(listed.status, 200); assert.equal((await listed.json()).action, 'builder.list');
     assert.equal((await builderPost({ action: 'save', id: UUID, revision: 2, data: { v: 1 }, extra: 'dropped' })).status, 200);
     const builderRefusal = await builderPost({ action: 'save', id: UUID, revision: 3, data: { v: 1 } }); assert.equal(builderRefusal.status, 402); assert.equal((await builderRefusal.json()).code, 'storage_quota');
+    // review links (no account at all): validated in PHP, no period needed, same-origin only, only known fields reach the edge function
+    const reviewUrl = base + '/api/hashcod-builder-review', TOKEN = 'A'.repeat(43), anon = (b, h = headers) => fetch(reviewUrl, { method: 'POST', headers: h, body: JSON.stringify(b) }), beforeReview = upstreamCalls;
+    for (const bad of [{}, { action: 'view' }, { action: 'view', review: 'short' }, { action: 'view', review: TOKEN + 'A' }, { action: 'view', review: 'A'.repeat(42) + '=' }, { action: 'drop', review: TOKEN }, { action: 'comment', review: TOKEN, author: 5 }, { action: 'comment', review: TOKEN, body: 'x'.repeat(4001) }, { action: 'comment', review: TOKEN, node: ['x'] }]) {
+      const r = await anon(bad); assert([400, 404].includes(r.status), 'malformed review request refused: ' + JSON.stringify(bad).slice(0, 60) + ' -> ' + r.status);
+    }
+    assert.equal(upstreamCalls, beforeReview, 'malformed review requests never reach the edge function');
+    assert.equal((await anon({ action: 'view', review: TOKEN }, { 'Content-Type': 'application/json' })).status, 403, 'review calls still need same-origin'); assert.equal((await anon({ action: 'view', review: TOKEN }, { ...headers, Origin: 'https://other.example' })).status, 403); assert.equal((await fetch(reviewUrl)).status, 405);
+    const viewed = await anon({ action: 'view', review: TOKEN, evil: 'x', token: 'forged' }); assert.equal(viewed.status, 200, 'a reviewer needs no platform period'); assert.equal((await viewed.json()).action, 'review.view');
+    assert.equal((await anon({ action: 'comment', review: TOKEN, author: 'Marta', node: 'n1abc', page: 'p123', parent: 'x', body: 'hola', extra: 1 })).status, 200);
+    assert.equal((await anon({ action: 'view', review: 'B'.repeat(43) })).status, 404, 'edge refusal passes through');
+    // owner side: comments and links go through the builder route with validated fields
+    const beforeOwner = upstreamCalls;
+    for (const bad of [{ action: 'comment', id: UUID, body: 5 }, { action: 'comment.done', id: UUID, cid: 'nope' }, { action: 'share.create', id: UUID, days: 0 }, { action: 'share.create', id: UUID, days: 61 }, { action: 'share.create', id: UUID, canComment: 'yes' }, { action: 'share.revoke', id: UUID, sid: 'x' }, { action: 'comment', id: UUID, parent: 'x', body: 'a' }]) assert.equal((await builderPost(bad)).status, 400, 'owner review input validated: ' + JSON.stringify(bad));
+    assert.equal(upstreamCalls, beforeOwner);
+    assert.equal((await builderPost({ action: 'share.create', id: UUID, days: 7, canComment: true, label: 'Cliente', evil: 1 })).status, 200); assert.equal((await builderPost({ action: 'comment', id: UUID, node: 'n1abc', page: 'p123', body: 'ok', parent: UUID })).status, 200);
+    console.log('Builder review PHP facade: public link without a period, same-origin, validated fields, owner comments and links OK');
     // administrator endpoints: the payment confirmation and the signed admin ticket are required before anything reaches the edge function
     const adminPost = b => fetch(base + '/api/platform-subscription', { method: 'POST', headers: { ...headers, Cookie: cookie }, body: JSON.stringify(b) });
     const beforeAdmin = upstreamCalls;

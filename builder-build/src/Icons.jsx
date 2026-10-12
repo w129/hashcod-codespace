@@ -16,6 +16,7 @@ const P = {
   up: 'M6 15l6-6 6 6', down: 'M6 9l6 6 6-6', copy: 'M9 9h11v11H9z M5 15V4h11', more: 'M5 12h.01 M12 12h.01 M19 12h.01', trash: 'M4 7h16 M9 7V4h6v3 M6 7l1 13h10l1-13 M10 11v6 M14 11v6',
   search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z M20 20l-4-4', check: 'M5 12l5 5 9-10', close: 'M6 6l12 12 M18 6L6 18', palette: 'M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2-.6-1.3.2-3 2-3H18a3 3 0 0 0 3-3c0-5-4-10-9-10z M7.5 11h.01 M10 7.5h.01 M14.5 7.5h.01',
   layers: 'M12 4l9 5-9 5-9-5z M3 14l9 5 9-5',
+  play: 'M7 4l13 8-13 8z', tabs: 'M3 8h6v3H3z M10 8h6v3h-6z M3 11h18v9H3z', embed: 'M8 8l-4 4 4 4 M16 8l4 4-4 4 M14 6l-4 12',
   carousel: 'M7 6h10v12H7z M3 9v6 M21 9v6', numbered: 'M10 7h10 M10 12h10 M10 17h10 M4 6l1.5-1v4 M4 14h3l-3 4h3', spacer: 'M12 3v5 M9 6l3 3 3-3 M12 21v-5 M9 18l3-3 3 3 M4 12h16', icon: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z',
   badge: 'M4 9h16v6H4z M8 12h8', buttons: 'M3 6h8v5H3z M13 6h8v5h-8z M3 14h18v4H3z', alert: 'M12 4l9 16H3z M12 10v4 M12 17h.01', card: 'M5 4h14v16H5z M5 12h14 M8 16h5',
   accordion: 'M4 5h16v4H4z M4 11h16v3H4z M4 16h16v3H4z M17 7l-2-1.5', gallery: 'M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z M6 9l2-2 2 2', timeline: 'M7 4v16 M7 7h10 M7 12h8 M7 17h11 M7 7h.01',

@@ -42,7 +42,7 @@ if ($bootstrapSyncPath === '/api/platform-subscription') {
     exit;
 }
 // Only entrance proofs and runtime security configuration may precede selection.
-$periodBootstrapRoute = in_array($bootstrapSyncPath, ['/api/code-access', '/api/mldsa-access', '/api/pqc-actions', '/api/admin-device/status', '/api/cloudflare/turnstile/config'], true)
+$periodBootstrapRoute = in_array($bootstrapSyncPath, ['/api/code-access', '/api/mldsa-access', '/api/pqc-actions', '/api/admin-device/status', '/api/cloudflare/turnstile/config', '/api/hashcod-builder-review'], true)   // the builder's review link is its own credential: no platform period
     // Public verification of printed constancias (QR / hcod verify) must work for anyone, without a platform period.
     || preg_match('~^/api/constancia/public/HC-\d{4}-\d{6}(?:\.cod)?$~', $bootstrapSyncPath) === 1;
 if (!$periodBootstrapRoute && preg_match('~^/(?:api/|hashcod-(?:workspace|file-vault|sync\.php)|toolbox-secure\.php)~', $bootstrapSyncPath)) {
@@ -91,11 +91,11 @@ if (str_starts_with($bootstrapSyncPath, '/api/skill-chat/')) {
     $bootstrapController = __DIR__ . '/hashcod-file-vault.php';
 } elseif (in_array($bootstrapSyncPath, ['/hashcod-file-vault-fast-upload.php', '/api/hashcod-file-vault-fast-upload'], true)) {
     $bootstrapController = __DIR__ . '/hashcod-file-vault-fast-upload.php';
-} elseif (in_array($bootstrapSyncPath, ['/api/hashcod-shared-files', '/api/hashcod-shared-upload', '/api/hashcod-shared-state', '/api/hashcod-shared-text-editor', '/api/hashcod-shared-storage', '/api/hashcod-builder'], true)) {
+} elseif (in_array($bootstrapSyncPath, ['/api/hashcod-shared-files', '/api/hashcod-shared-upload', '/api/hashcod-shared-state', '/api/hashcod-shared-text-editor', '/api/hashcod-shared-storage', '/api/hashcod-builder', '/api/hashcod-builder-review'], true)) {
     $bootstrapController = __DIR__ . '/hashcod-shared-cloud.php';
 }
 if ($bootstrapController !== null) {
-    if (is_string($bootstrapSyncPath) && (str_starts_with($bootstrapSyncPath, '/api/hashcod-shared-') || $bootstrapSyncPath === '/api/hashcod-builder')) {
+    if (is_string($bootstrapSyncPath) && (str_starts_with($bootstrapSyncPath, '/api/hashcod-shared-') || in_array($bootstrapSyncPath, ['/api/hashcod-builder', '/api/hashcod-builder-review'], true))) {
         $_SERVER['HASHCOD_SHARED_ROUTE'] = $bootstrapSyncPath;
     }
     $bootstrapQuery = parse_url($bootstrapRequestUri, PHP_URL_QUERY);
@@ -200,6 +200,12 @@ if ($uri === '/apps/bash' || strpos($uri, '/apps/bash/') === 0) {
 if ($uri === '/apps/builder' || strpos($uri, '/apps/builder/') === 0) {
     require_once __DIR__ . '/builder-app.php';
     if (builderAppServe($uri)) exit;
+}
+
+// Review page of the visual builder: public, the link's secret (in the URL fragment) is the credential (see builder-app.php).
+if ($uri === '/builder-review' || strpos($uri, '/builder-review/') === 0) {
+    require_once __DIR__ . '/builder-app.php';
+    if (builderReviewServe($uri)) exit;
 }
 
 // Espacio de agentes (PI-Desktop look) app files, behind any active platform period (see pi-app.php).
@@ -309,7 +315,7 @@ if ($uri === '/hashcod-file-vault.php' || $uri === '/api/hashcod-file-vault') {
     require __DIR__ . '/hashcod-file-vault.php';
     exit;
 }
-if (in_array($uri, ['/api/hashcod-shared-files', '/api/hashcod-shared-upload', '/api/hashcod-shared-state', '/api/hashcod-shared-text-editor', '/api/hashcod-shared-storage', '/api/hashcod-builder'], true)) {
+if (in_array($uri, ['/api/hashcod-shared-files', '/api/hashcod-shared-upload', '/api/hashcod-shared-state', '/api/hashcod-shared-text-editor', '/api/hashcod-shared-storage', '/api/hashcod-builder', '/api/hashcod-builder-review'], true)) {
     $_SERVER['HASHCOD_SHARED_ROUTE'] = $uri;
     require __DIR__ . '/hashcod-shared-cloud.php';
     exit;

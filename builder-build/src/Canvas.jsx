@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { renderBody, renderCss } from '../../supabase/functions/hashcod-shared-cloud/builder-model.ts';
+import { renderBody, renderCss, renderDocument } from '../../supabase/functions/hashcod-shared-cloud/builder-model.ts';
 import { canContain, find, label } from './tree.js';
 
 // The canvas is the page itself, rendered with the very same HTML/CSS the export uses, in a frame without scripts (sandbox="allow-same-origin" only:
@@ -18,7 +18,7 @@ function useSize(ref) {
   return size;
 }
 
-export default function Canvas({ site, page, selId, device, zoom = 'fit', onSelect, onDropItem, onEditText, onScale }) {
+export default function Canvas({ site, page, selId, device, zoom = 'fit', testing = false, onSelect, onDropItem, onEditText, onScale }) {
   const frame = useRef(null), stage = useRef(null), live = useRef({});
   const size = useSize(stage), width = WIDTHS[device], fit = Math.min(1, size.w / width), scale = zoom === 'fit' ? fit : Number(zoom);
   const [box, setBox] = useState(null);
@@ -70,11 +70,15 @@ export default function Canvas({ site, page, selId, device, zoom = 'fit', onSele
   }, [paint, measure]);
   useEffect(() => { measure(); }, [scale, device, measure]);
 
-  return <div className="hbd-stage" data-device={device} ref={stage}>
+  const dims = { width, height: size.h / scale, transform: `scale(${scale})`, transformOrigin: 'top left' };
+  return <div className="hbd-stage" data-device={device} data-live={testing ? 'true' : undefined} ref={stage}>
     <div className="hbd-scale" style={{ width: width * scale, height: size.h }}>
-      {box && <div className="hbd-sel" style={{ top: box.top * scale, left: box.left * scale, width: box.width * scale, height: box.height * scale }} aria-hidden="true"><span style={{ top: box.top * scale >= 20 ? -19 : 0 }}>{box.name}</span></div>}
-      <iframe ref={frame} title="Lienzo: tu página" className="hbd-frame" data-scale={scale.toFixed(3)} sandbox="allow-same-origin" srcDoc={SKELETON} onLoad={attach}
-        style={{ width, height: size.h / scale, transform: `scale(${scale})`, transformOrigin: 'top left' }} />
+      {testing
+        ? <iframe key="live" className="hbd-frame" title="Prueba: tu página funcionando" data-scale={scale.toFixed(3)} sandbox="allow-scripts allow-presentation" allow="fullscreen" srcDoc={renderDocument(site, page)} style={dims} />
+        : <>
+          {box && <div className="hbd-sel" style={{ top: box.top * scale, left: box.left * scale, width: box.width * scale, height: box.height * scale }} aria-hidden="true"><span style={{ top: box.top * scale >= 20 ? -19 : 0 }}>{box.name}</span></div>}
+          <iframe key="edit" ref={frame} title="Lienzo: tu página" className="hbd-frame" data-scale={scale.toFixed(3)} sandbox="allow-same-origin" srcDoc={SKELETON} onLoad={attach} style={dims} />
+        </>}
     </div>
   </div>;
 }

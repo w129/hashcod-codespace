@@ -18,7 +18,7 @@ export default function BuilderTool({ onClose }) {
     return () => { alive = false; document.body.style.overflow = previous; window.removeEventListener('keydown', onKey); };
   }, [onClose]);
   return createPortal(<div id="d5BuilderTool" className="hbuilder-frame-shell" role="dialog" aria-modal="true" aria-label="Constructor visual">
-    {state === 'ready' && <iframe className="hbuilder-frame" title="Constructor visual" src={APP} sandbox="allow-scripts allow-same-origin allow-downloads allow-modals allow-forms" />}
+    {state === 'ready' && <iframe className="hbuilder-frame" title="Constructor visual" src={APP} sandbox="allow-scripts allow-same-origin allow-downloads allow-modals allow-forms allow-presentation" allow="fullscreen" />}
     {state === 'loading' && <p className="hbuilder-frame-note" role="status">Cargando…</p>}
     {state === 'pro' && <p className="hbuilder-frame-note" role="alert">Inicia la sesión en la plataforma (Entrar Gratis) para usar el constructor visual.</p>}
     {state === 'blocked' && <p className="hbuilder-frame-note" role="alert">El constructor visual no está disponible en este servidor (falta compilarlo). Revisa el despliegue.</p>}

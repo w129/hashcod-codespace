@@ -5,12 +5,19 @@
  *
  *   GET /apps/builder/...             the built app (apps/builder/, produced by builder-build/build.mjs)
  *   GET /apps/builder/source.tar.gz   Corresponding Source of the served build: builder-build/ and the shared document model
- * Same rules as drawDB (drawdb-app.php): any active platform period (free or Pro), own strict CSP (images from https: are allowed because sites embed pictures), static files.
+ * Same rules as drawDB (drawdb-app.php): any active platform period (free or Pro), own strict CSP (https images and frames are allowed because sites embed pictures, videos and maps; the only inline script allowed is the fixed site runtime, by hash), static files.
  */
 require_once __DIR__ . '/drawdb-app.php';
 
 const BUILDER_APP_PREFIX = '/apps/builder/';
 const BUILDER_IMG_SRC = "'self' data: blob: https:";
+const BUILDER_FRAME_SRC = 'https:';   // "Probar" and "Vista previa" show embeds (video, map, any https page) inside sandboxed frames
+
+/** CSP source for the platform's fixed site runtime (hash written by build.mjs next to index.html): lets the sandboxed test frames run exactly that script and nothing else. */
+function builderRuntimeScriptSource(string $root): string {
+    $hash = @file_get_contents($root . '/runtime.sha256');
+    return is_string($hash) && preg_match('/^[A-Za-z0-9+\/]{43}=$/', trim($hash)) ? " 'sha256-" . trim($hash) . "'" : '';
+}
 
 function builderAppSendSource(): bool {
     $root = __DIR__;
@@ -62,7 +69,32 @@ function builderAppServe(string $uri): bool {
         return true;
     }
     $file = $rel === '' ? realpath($root . '/index.html') : realpath($root . '/' . $rel);
-    if ($file !== false && is_file($file) && strpos($file, $root . DIRECTORY_SEPARATOR) === 0) { drawdbSendFile($file, BUILDER_APP_PREFIX . ($rel === '' ? 'index.html' : $rel), BUILDER_IMG_SRC); return true; }
+    if ($file !== false && is_file($file) && strpos($file, $root . DIRECTORY_SEPARATOR) === 0) { drawdbSendFile($file, BUILDER_APP_PREFIX . ($rel === '' ? 'index.html' : $rel), BUILDER_IMG_SRC, builderRuntimeScriptSource($root), BUILDER_FRAME_SRC); return true; }
+    http_response_code(404); header('Content-Type: text/plain; charset=utf-8'); echo "No encontrado\n";
+    return true;
+}
+
+const BUILDER_REVIEW_PREFIX = '/builder-review/';
+
+/**
+ * Public review page (builder-build/src/ReviewApp.jsx, built to apps/builder-review/): people with a review link read the draft and comment.
+ * No platform period is needed (the link's secret, kept in the URL fragment, is the credential; the edge function checks it), so this is the only builder
+ * route outside the period guard. It is static, noindex, own strict CSP, no frames and no scripts besides its own bundle. Returns true when answered.
+ */
+function builderReviewServe(string $uri): bool {
+    if ($uri !== rtrim(BUILDER_REVIEW_PREFIX, '/') && strpos($uri, BUILDER_REVIEW_PREFIX) !== 0) return false;
+    if (!in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)) { http_response_code(405); header('Allow: GET, HEAD'); return true; }
+    if ($uri === rtrim(BUILDER_REVIEW_PREFIX, '/')) { header('Location: ' . BUILDER_REVIEW_PREFIX, true, 302); return true; }
+    header('X-Robots-Tag: noindex, nofollow');
+    $rel = substr($uri, strlen(BUILDER_REVIEW_PREFIX));
+    $root = realpath(__DIR__ . '/apps/builder-review');
+    if ($root === false || !is_file($root . '/index.html')) {
+        http_response_code(503); header('Content-Type: text/plain; charset=utf-8'); header('Cache-Control: no-store');
+        echo "La página de revisión no está compilada en este servidor (builder-build/build.mjs).\n";
+        return true;
+    }
+    $file = $rel === '' ? realpath($root . '/index.html') : realpath($root . '/' . $rel);
+    if ($file !== false && is_file($file) && strpos($file, $root . DIRECTORY_SEPARATOR) === 0 && basename($file) !== 'runtime.sha256') { drawdbSendFile($file, BUILDER_REVIEW_PREFIX . ($rel === '' ? 'index.html' : $rel), BUILDER_IMG_SRC); return true; }
     http_response_code(404); header('Content-Type: text/plain; charset=utf-8'); echo "No encontrado\n";
     return true;
 }

@@ -182,7 +182,7 @@ RUN cd /var/www/html/pi-workspace-build \
 RUN cd /var/www/html/builder-build \
     && npm ci --no-fund --no-audit --ignore-scripts \
     && BUILDER_BASE=/apps/builder/ node build.mjs /var/www/html/apps/builder \
-    && test -s /var/www/html/apps/builder/index.html \
+    && test -s /var/www/html/apps/builder/index.html && test -s /var/www/html/apps/builder/runtime.sha256 && test -s /var/www/html/apps/builder-review/index.html \
     && rm -rf /var/www/html/builder-build/node_modules /root/.npm
 
 # Build the Animate UI / Motion TOTP dialog that protects File Vault objects.

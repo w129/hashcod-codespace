@@ -45,23 +45,27 @@ for (const bad of [null, [], 'x', { pages: [] }, { pages: new Array(21).fill({ r
 const huge = M.emptySite(); huge.pages[0].root.c = Array.from({ length: 400 }, () => M.newNode('p', { text: 'x'.repeat(4900) })); assert.throws(() => M.sanitizeSite(huge), /demasiado grande/);
 const dupe = M.emptySite(); dupe.pages.push({ ...M.emptyPage(), slug: dupe.pages[0].slug }); const dd = M.sanitizeSite(dupe); assert.notEqual(dd.pages[0].slug, dd.pages[1].slug, 'slugs stay unique');
 
-// embeds: only three exact shapes; no arbitrary iframes, no scripts, placeholder in the editor, notes bounded
+// embeds: https only with a plain host name; no scripts from users; the only script is the platform's fixed runtime
 {
   const OSM = 'https://www.openstreetmap.org/export/embed.html?bbox=-3.7%2C40.4%2C-3.6%2C40.5&layer=mapnik&marker=40.4%2C-3.7';
-  const good = ['https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ', 'https://player.vimeo.com/video/123456789', OSM];
-  const bad = ['https://evil.example/embed/dQw4w9WgXcQ', 'https://www.youtube.com/embed/dQw4w9WgXcQ', 'javascript:alert(1)', 'data:text/html;base64,PHNjcmlwdD4=', 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1', 'https://www.openstreetmap.org/export/embed.html?bbox=1%2C2%2C3%2C4&layer=mapnik"onload="x', 'https://player.vimeo.com/video/12'];
+  const good = ['https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ', 'https://player.vimeo.com/video/123456789', OSM, 'https://example.com/widget?a=1&b=2#x', 'https://sub.example.co.uk:8443/p'];
+  const bad = ['http://example.com/x', 'javascript:alert(1)', 'data:text/html;base64,PHNjcmlwdD4=', 'https://user:pass@evil.com/x', 'https://127.0.0.1/x', 'https://localhost/x', 'HTTPS://EXAMPLE.COM/x', 'https://exa mple.com/x', 'https://example.com/"onload="x', "https://example.com/'x", 'https://example.com/<x>', '//example.com/x', 'https://example.com/' + 'a'.repeat(900)];
   const site = M.emptySite(); site.pages[0].root.c = [...good, ...bad].map(src => M.newNode('iframe', { a: { src, title: 'T' }, c: [M.newNode('p', { text: 'x' })] }));
   const out = M.sanitizeSite(site).pages[0].root.c;
-  assert.deepEqual(out.map(n => !!n.a?.src), [true, true, true, ...bad.map(() => false)], 'iframe src allowlist'); assert(out.every(n => !n.c), 'iframes have no children');
+  assert.deepEqual(out.map(n => !!n.a?.src), [...good.map(() => true), ...bad.map(() => false)], 'iframe src validation'); assert(out.every(n => !n.c), 'iframes have no children');
   const html = M.renderDocument(M.sanitizeSite(site), M.sanitizeSite(site).pages[0]);
-  assert.equal((html.match(/<iframe /g) || []).length, 3, 'only allowed frames are emitted'); assert(!/<iframe [^>]*src=""/.test(html)); assert(/sandbox="allow-scripts allow-same-origin allow-presentation"/.test(html));
-  const editor = M.renderBody(M.sanitizeSite(site).pages[0].root, { placeholder: true }); assert(!editor.includes('<iframe') && editor.includes('b-embed'), 'editor shows a box instead of loading third parties');
+  assert.equal((html.match(/<iframe /g) || []).length, good.length, 'only valid frames are emitted'); assert(!/<iframe [^>]*src=""/.test(html)); assert(/sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-presentation"/.test(html));
+  assert(!/<script/i.test(html), 'a page without behaviours has no script at all');
+  const editor = M.renderBody(M.sanitizeSite(site).pages[0].root, { placeholder: true }); assert(!editor.includes('<iframe') && editor.includes('b-embed'), 'the editor canvas shows a box instead of loading third parties');
   const det = M.emptySite(); det.pages[0].root.c = [M.newNode('details', { a: { open: 'open', title: 'a"b' }, c: [M.newNode('summary', { text: 'Q' }), M.newNode('p', { text: 'A' })] }), M.newNode('details', { c: [M.newNode('summary', { text: 'Q2' })] })];
   const dh = M.renderBody(M.sanitizeSite(det).pages[0].root); assert(dh.includes('title="a&quot;b"') && /<details [^>]*\bopen\b/.test(dh) && dh.includes('<summary'), 'details/summary with escaped title'); assert.equal((dh.match(/<details [^>]*\bopen\b/g) || []).length, 1, 'only the first starts open');
-  const ns = M.emptySite(); ns.notes = [{ id: 'cabc123', node: 'n1abc', text: '  Revisar <b>esto</b>  ', done: true, at: 1700000000000 }, { id: 'bad id', node: '"><x', text: 'ok', done: 'yes', at: 'x' }, { text: '   ' }, null, ...Array.from({ length: 80 }, (_, i) => ({ id: 'c' + i + 'zz', node: '', text: 'n' + i }))];
-  const sn = M.sanitizeSite(ns).notes; assert(sn.length > 2 && sn.length <= M.LIMITS.notes, 'notes are capped'); assert.equal(sn[0].text, 'Revisar <b>esto</b>', 'notes are plain text (escaped when shown)'); assert.equal(sn[0].done, true);
-  assert.equal(sn[1].node, '', 'a hostile node id is dropped'); assert.equal(sn[1].done, false); assert(!M.renderDocument(M.sanitizeSite(ns), M.sanitizeSite(ns).pages[0]).includes('Revisar'), 'notes never reach the exported page');
   const pos = M.emptySite(); pos.pages[0].root.c = [M.newNode('div', { s: { base: { position: 'absolute', top: '10%', transform: 'translate(-50%, -50%)', overflowX: 'auto', scrollSnapType: 'x mandatory', borderLeft: '2px solid var(--b-primary)' } } }), M.newNode('div', { s: { base: { position: 'fixed', transform: 'rotate(9deg)', top: 'calc(1px)', behavior: 'url(x)' } } })];
   const pc = M.sanitizeSite(pos).pages[0].root.c; assert.deepEqual(pc[0].s.base, { position: 'absolute', top: '10%', transform: 'translate(-50%, -50%)', overflowX: 'auto', scrollSnapType: 'x mandatory', borderLeft: '2px solid var(--b-primary)' }); assert(!pc[1].s, 'fixed position, arbitrary transforms and unknown properties are dropped');
+  // behaviours: only whitelisted data-b values; the page then carries exactly the platform runtime and nothing else
+  const bh = M.emptySite(); bh.pages[0].root.c = [M.newNode('div', { a: { b: 'tabs' }, c: [M.newNode('div', { a: { b: 'tablist' }, c: [M.newNode('button', { a: { b: 'tab' }, text: 'A' })] }), M.newNode('div', { a: { b: 'panel' }, c: [M.newNode('p', { text: 'x' })] })] }), M.newNode('div', { a: { b: 'evil" onclick="x' } }), M.newNode('p', { a: { b: 'counter' }, text: '1.250' })];
+  const bs = M.sanitizeSite(bh), bc = bs.pages[0].root.c; assert.equal(bc[0].a.b, 'tabs'); assert(!bc[1].a, 'unknown behaviour dropped'); assert.equal(bc[2].a.b, 'counter');
+  const bd = M.renderDocument(bs, bs.pages[0]); assert.equal((bd.match(/<script/g) || []).length, 1, 'exactly one script'); assert(bd.includes('<script>' + M.RUNTIME_JS + '</script>'), 'the script is the fixed runtime'); assert(bd.includes('data-b="tabs"') && !/onclick|evil/.test(bd));
+  assert(!M.renderDocument(bs, bs.pages[0], { placeholder: true }).includes('<script'), 'the editor canvas never runs the runtime');
+  assert(!/\b(?:fetch|XMLHttpRequest|eval|Function|localStorage|cookie|innerHTML|outerHTML|document\.write|import)\b/.test(M.RUNTIME_JS), 'the runtime does not touch the network, storage, cookies or HTML strings');
 }
 console.log('Builder model: whitelists, escaping, layered CSS with breakpoints/hover, limits and hostile-input rejection OK');

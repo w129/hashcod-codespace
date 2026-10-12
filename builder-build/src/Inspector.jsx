@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { COLOR_KEYS, PROPS, SHADOW_KEYS } from '../../supabase/functions/hashcod-shared-cloud/builder-model.ts';
 import { NAMES } from './tree.js';
 import Icon, { iconFor } from './Icons.jsx';
-import { osmUrl, parseOsm, videoEmbed } from './library.js';
+import { embedFrom, osmUrl, parseOsm } from './library.js';
 
 // Right panel: content of the selected element plus its style for one state (desktop / tablet / mobile / hover). Values are checked with the very same
 // validators the server uses (PROPS), so nothing the panel accepts is dropped on save.
@@ -69,23 +69,20 @@ function Field({ f, value, onChange }) {
 }
 
 function EmbedFields({ node, actions }) {
-  const a = node.a ?? {}, map = parseOsm(a.src) ?? (a.src?.includes('openstreetmap.org') ? null : undefined), isMap = map !== undefined || node.a?.title === 'Mapa';
-  const [link, setLink] = useState(''), [error, setError] = useState('');
-  const point = parseOsm(a.src) ?? { lat: 40.4168, lon: -3.7038, zoom: 14 };
+  const a = node.a ?? {}, point = parseOsm(a.src), [link, setLink] = useState(''), [error, setError] = useState('');
   const setPoint = patch => { const next = { ...point, ...patch }; if (Math.abs(next.lat) <= 85 && Math.abs(next.lon) <= 180 && next.zoom >= 1 && next.zoom <= 19 && [next.lat, next.lon, next.zoom].every(Number.isFinite)) actions.attr(node.id, 'src', osmUrl(next.lat, next.lon, next.zoom)); };
-  const applyLink = () => { const url = videoEmbed(link); if (!url) { setError('Pega un enlace de YouTube o Vimeo.'); return; } setError(''); actions.attr(node.id, 'src', url); setLink(''); };
+  const apply = () => { if (!link.trim()) return; const url = embedFrom(link); if (!url) { setError('Pega un enlace https:// o el código <iframe> de la página que quieres incrustar.'); return; } setError(''); actions.attr(node.id, 'src', url); setLink(''); };
+  let host = ''; try { host = a.src ? new URL(a.src).host : ''; } catch { host = ''; }
   return <>
-    {isMap ? <>
+    <label className="hbd-field"><span>Enlace o código para incrustar</span>
+      <textarea rows={2} value={link} spellCheck={false} placeholder={host ? `Ahora: ${host}. Pega otro enlace para cambiarlo` : 'YouTube, Vimeo, OpenStreetMap, cualquier https:// o <iframe …>'} onChange={e => setLink(e.target.value)} onBlur={apply} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); apply(); } }} /></label>
+    {error && <p role="alert" className="hbd-error hbd-small">{error}</p>}
+    {point && <>
       <label className="hbd-field"><span>Latitud</span><input type="number" step="0.0001" value={point.lat} onChange={e => setPoint({ lat: Number(e.target.value) })} /></label>
       <label className="hbd-field"><span>Longitud</span><input type="number" step="0.0001" value={point.lon} onChange={e => setPoint({ lon: Number(e.target.value) })} /></label>
       <label className="hbd-field"><span>Zoom (1–19)</span><input type="number" min="1" max="19" value={point.zoom} onChange={e => setPoint({ zoom: Number(e.target.value) })} /></label>
-      <p className="hbd-muted hbd-small">Mapa de OpenStreetMap. Se muestra en la página exportada; aquí ves un recuadro.</p>
-    </> : <>
-      <label className="hbd-field"><span>Enlace del vídeo (YouTube o Vimeo)</span>
-        <input type="text" value={link} placeholder={a.src ? 'Vídeo asignado. Pega otro enlace para cambiarlo' : 'https://www.youtube.com/watch?v=…'} onChange={e => setLink(e.target.value)} onBlur={() => link && applyLink()} onKeyDown={e => { if (e.key === 'Enter') applyLink(); }} /></label>
-      {error && <p role="alert" className="hbd-error hbd-small">{error}</p>}
-      <p className="hbd-muted hbd-small">Solo se admiten YouTube (sin cookies) y Vimeo. Se muestra en la página exportada; aquí ves un recuadro.</p>
     </>}
+    <p className="hbd-muted hbd-small">Aquí ves un recuadro; pulsa «Probar» arriba para verlo de verdad. Algunas páginas no permiten ser incrustadas.</p>
     <label className="hbd-field"><span>Título accesible</span><input type="text" maxLength={120} value={a.title ?? ''} onChange={e => actions.attr(node.id, 'title', e.target.value)} /></label>
   </>;
 }

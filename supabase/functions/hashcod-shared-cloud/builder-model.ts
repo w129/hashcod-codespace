@@ -10,10 +10,9 @@ export type Styles = { base?: Style; tablet?: Style; mobile?: Style; hover?: Sty
 export type Node = { id: string; t: string; text?: string; a?: Record<string, string>; s?: Styles; c?: Node[] };
 export type Page = { id: string; name: string; slug: string; title: string; description: string; root: Node };
 export type Tokens = { colors: Record<string, string>; font: string; radius: number; dark: boolean };
-export type Note = { id: string; node: string; text: string; done: boolean; at: number };
-export type Site = { v: 1; name: string; tokens: Tokens; pages: Page[]; notes?: Note[] };
+export type Site = { v: 1; name: string; tokens: Tokens; pages: Page[] };
 
-export const LIMITS = Object.freeze({ pages: 20, nodes: 2500, depth: 30, text: 5000, bytes: 1_500_000, name: 80, sites: 20, versions: 3, notes: 60, noteText: 500 });
+export const LIMITS = Object.freeze({ pages: 20, nodes: 2500, depth: 30, text: 5000, bytes: 1_500_000, name: 80, sites: 20, versions: 3 });
 export const TAGS = Object.freeze(['section', 'div', 'header', 'footer', 'nav', 'main', 'article', 'aside', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'span', 'a', 'button', 'img', 'ul', 'ol', 'li', 'hr', 'blockquote', 'figure', 'figcaption', 'strong', 'em', 'details', 'summary', 'iframe']);
 const VOID = new Set(['img', 'hr', 'iframe']);
 const TEXT_TAGS = new Set(['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'span', 'a', 'button', 'li', 'blockquote', 'figcaption', 'strong', 'em', 'summary']);
@@ -21,6 +20,8 @@ export const BREAKPOINTS = Object.freeze({ tablet: 1024, mobile: 640 });        
 export const FONTS: Record<string, string> = Object.freeze({
   system: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif', serif: 'Georgia, "Times New Roman", Times, serif',
   mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace', rounded: 'ui-rounded, "Hiragino Maru Gothic ProN", Quicksand, "Segoe UI", system-ui, sans-serif' });
+// Declarative behaviours: the exported page carries one fixed script (RUNTIME_JS, written by the platform, never by users) that brings these elements to life.
+export const BEHAVIORS = Object.freeze(['tabs', 'tablist', 'tab', 'panel', 'counter', 'compare', 'hotspot', 'carousel']);
 export const COLOR_KEYS = Object.freeze(['primary', 'text', 'bg', 'surface', 'muted', 'accent']);
 export const DEFAULT_TOKENS: Tokens = Object.freeze({ colors: { primary: '#2563eb', text: '#111827', bg: '#ffffff', surface: '#f3f4f6', muted: '#6b7280', accent: '#f59e0b' }, font: 'system', radius: 10, dark: false }) as Tokens;
 
@@ -57,9 +58,9 @@ export const SHADOW_KEYS = Object.keys(SHADOWS);
 
 const ID = /^[a-z][a-z0-9_-]{1,31}$/, SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const URL_OK = /^(?:https?:\/\/[^\s"'<>\\]{1,1000}|mailto:[^\s"'<>\\]{3,200}|tel:[+0-9() .-]{3,30}|#(?:[a-zA-Z][\w-]{0,40})?|[a-z0-9][a-z0-9-]{0,60}\.html(?:#[a-zA-Z][\w-]{0,40})?|\/[^\s"'<>\\]{0,500})$/;
-const NUM = String.raw`-?\d{1,3}(?:\.\d{1,6})?`;
-// Embeds are limited to three exact shapes (no arbitrary iframes): YouTube (no-cookie), Vimeo and an OpenStreetMap map.
-const EMBED_OK = new RegExp(String.raw`^(?:https://www\.youtube-nocookie\.com/embed/[A-Za-z0-9_-]{11}|https://player\.vimeo\.com/video/\d{6,12}|https://www\.openstreetmap\.org/export/embed\.html\?bbox=${NUM}%2C${NUM}%2C${NUM}%2C${NUM}&layer=mapnik(?:&marker=${NUM}%2C${NUM})?)$`);
+// Embeds (video, map, any page): https only, a plain host name (no user:pass@, no IP, no port tricks) and a path without quotes or spaces. They are shown
+// in a sandboxed <iframe> by the exported page; the platform never loads them inside the editor canvas.
+const EMBED_OK = /^https:\/\/(?:[a-z0-9-]{1,63}\.)+[a-z]{2,24}(?::\d{2,5})?(?:[/?#][^\s"'<>\\]{0,800})?$/;
 const IMG_OK = /^(?:https:\/\/[^\s"'<>\\]{1,1000}|data:image\/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]{1,400000})$/;
 const clean = (value: unknown, max: number) => String(value ?? '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '').slice(0, max);
 
@@ -92,6 +93,7 @@ function sanitizeNode(raw: any, depth: number, counter: Counter): Node | null {
   if (t === 'iframe') { if (typeof ra.src === 'string' && EMBED_OK.test(ra.src.trim())) a.src = ra.src.trim(); a.title = clean(ra.title, 120); }
   if (t === 'details' && ra.open === 'open') a.open = 'open';
   if (typeof ra.title === 'string' && ra.title && t !== 'iframe') a.title = clean(ra.title, 120);
+  if (typeof ra.b === 'string' && (BEHAVIORS as readonly string[]).includes(ra.b)) a.b = ra.b;
   if (typeof ra.anchor === 'string' && /^[a-z][a-z0-9-]{0,40}$/.test(ra.anchor)) a.anchor = ra.anchor;
   if (typeof ra.label === 'string' && ra.label) a.label = clean(ra.label, 120);
   if (Object.keys(a).length) node.a = a;
@@ -130,17 +132,46 @@ export function sanitizeSite(raw: unknown): Site {
     const root = sanitizeNode(p.root, 0, counter) ?? emptyPage().root; if (root.t !== 'main') root.t = 'main';
     return { id, name: clean(p.name, LIMITS.name) || 'Página', slug, title: clean(p.title, 120), description: clean(p.description, 300), root };
   });
-  const notes: Note[] = [], noteIds = new Set<string>();
-  for (const n of Array.isArray(r.notes) ? r.notes.slice(0, LIMITS.notes) : []) {
-    if (!n || typeof n !== 'object' || typeof n.text !== 'string' || !n.text.trim()) continue;
-    const id = typeof n.id === 'string' && /^c[a-z0-9]{3,10}$/.test(n.id) && !noteIds.has(n.id) ? n.id : 'c' + Math.random().toString(36).slice(2, 8); noteIds.add(id);
-    notes.push({ id, node: typeof n.node === 'string' && ID.test(n.node) ? n.node : '', text: clean(n.text, LIMITS.noteText).trim(), done: n.done === true, at: Number.isFinite(Number(n.at)) ? Math.max(0, Math.floor(Number(n.at))) : 0 });
-  }
-  const site: Site = { v: 1, name: clean(r.name, LIMITS.name).trim() || 'Mi sitio', tokens, pages, ...(notes.length ? { notes } : {}) };
+  const site: Site = { v: 1, name: clean(r.name, LIMITS.name).trim() || 'Mi sitio', tokens, pages };
   if (byteLength(site) > LIMITS.bytes) fail('El sitio es demasiado grande (máximo 1,5 MB).');
   return site;
 }
 export const byteLength = (value: unknown) => new TextEncoder().encode(JSON.stringify(value)).length;
+
+/* ---------- fixed runtime ---------- */
+export const usesRuntime = (page: Page): boolean => { const walk = (n: Node): boolean => !!n.a?.b || !!n.c?.some(walk); return walk(page.root); };
+/** CSS for the states the runtime sets (active tab, hidden panel, comparison overlay, pop-over, carousel buttons). Unlayered so it wins over the builder layer. */
+const BEHAVIOR_CSS = '[data-b=panel][hidden]{display:none}[data-b=tab]{cursor:pointer}[data-b=tab][aria-selected=true]{border-bottom-color:var(--b-primary)!important;color:var(--b-primary)!important;font-weight:700}'
+  + '[data-b=compare].b-on{position:relative;display:block;overflow:hidden}[data-b=compare].b-on>img{width:100%;height:auto}[data-b=compare].b-on>img:nth-of-type(2){position:absolute;top:0;left:0;height:100%;clip-path:inset(0 0 0 var(--p,50%))}'
+  + '[data-b=compare].b-on::after{content:"";position:absolute;top:0;bottom:0;left:var(--p,50%);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);pointer-events:none}.b-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}'
+  + '[data-b=hotspot]{position:absolute}.b-pop{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);background:#111827;color:#fff;font:600 13px/1.3 system-ui,sans-serif;padding:6px 10px;border-radius:8px;width:max-content;max-width:240px;z-index:5;text-align:center}.b-pop[hidden]{display:none}'
+  + '.b-nav{display:flex;justify-content:center;gap:10px;margin-top:10px}.b-nav button{width:40px;height:40px;border-radius:999px;border:1px solid rgba(128,128,128,.45);background:transparent;color:inherit;font-size:22px;line-height:1;cursor:pointer}';
+/** The only script a site can contain. It is a constant (reviewed with the platform, hashed in the builder app's CSP) that reads data-b attributes; user content never reaches eval or innerHTML. */
+export const RUNTIME_JS = String.raw`(function(){var d=document,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function all(s,r){return Array.prototype.slice.call((r||d).querySelectorAll(s))}
+all('[data-b="tablist"]').forEach(function(l){l.setAttribute('role','tablist')});
+all('[data-b="tabs"]').forEach(function(box){var tabs=all('[data-b="tab"]',box),panels=all('[data-b="panel"]',box);
+function show(i){tabs.forEach(function(t,k){t.setAttribute('aria-selected',k===i?'true':'false');t.tabIndex=k===i?0:-1});panels.forEach(function(p,k){p.hidden=k!==i})}
+tabs.forEach(function(t,i){t.setAttribute('role','tab');t.addEventListener('click',function(){show(i)});t.addEventListener('keydown',function(e){var n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:-1;if(n>=0&&n<tabs.length){e.preventDefault();show(n);tabs[n].focus()}})});
+panels.forEach(function(p){p.setAttribute('role','tabpanel')});show(0)});
+all('[data-b="counter"]').forEach(function(el){var text=el.textContent.trim(),m=/^(\D*?)(\d[\d.,]*)(.*)$/.exec(text);if(!m||reduce||!window.IntersectionObserver)return;
+var raw=m[2],dec=0,num;if(/^\d{1,3}([.,]\d{3})+$/.test(raw))num=parseInt(raw.replace(/[.,]/g,''),10);else if(/^\d+[.,]\d{1,2}$/.test(raw)){dec=raw.length-raw.search(/[.,]/)-1;num=parseFloat(raw.replace(',','.'))}else num=parseInt(raw,10);
+if(!isFinite(num))return;var lang=d.documentElement.lang||undefined;
+function fmt(v){try{return new Intl.NumberFormat(lang,{minimumFractionDigits:dec,maximumFractionDigits:dec}).format(v)}catch(e){return String(v)}}
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;io.disconnect();var t0=null;
+function step(t){if(t0===null)t0=t;var k=Math.min(1,(t-t0)/1200),e=1-Math.pow(1-k,3);el.textContent=m[1]+fmt(num*e)+m[3];if(k<1)requestAnimationFrame(step);else el.textContent=text}
+el.textContent=m[1]+fmt(0)+m[3];requestAnimationFrame(step)})},{threshold:.4});io.observe(el)});
+all('[data-b="compare"]').forEach(function(box){if(all('img',box).length<2)return;box.classList.add('b-on');var r=d.createElement('input');r.type='range';r.min=0;r.max=100;r.value=50;r.className='b-range';r.setAttribute('aria-label','Comparar antes y después');
+function set(){box.style.setProperty('--p',r.value+'%')}r.addEventListener('input',set);set();box.appendChild(r)});
+function closePops(){all('.b-pop').forEach(function(x){x.hidden=true})}
+all('[data-b="hotspot"]').forEach(function(p){var t=p.getAttribute('title');if(!t)return;p.removeAttribute('title');p.tabIndex=0;p.setAttribute('role','button');p.setAttribute('aria-label',t);
+var pop=d.createElement('span');pop.className='b-pop';pop.textContent=t;pop.hidden=true;p.appendChild(pop);
+function toggle(){var was=pop.hidden;closePops();pop.hidden=!was}
+p.addEventListener('click',function(e){e.stopPropagation();toggle()});p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}else if(e.key==='Escape')closePops()})});
+d.addEventListener('click',closePops);
+all('[data-b="carousel"]').forEach(function(c){var nav=d.createElement('div');nav.className='b-nav';
+[['‹','Anterior',-1],['›','Siguiente',1]].forEach(function(a){var b=d.createElement('button');b.type='button';b.textContent=a[0];b.setAttribute('aria-label',a[1]);b.addEventListener('click',function(){c.scrollBy({left:a[2]*c.clientWidth*.8,behavior:reduce?'auto':'smooth'})});nav.appendChild(b)});
+c.parentNode.insertBefore(nav,c.nextSibling)})})();`;
 
 /* ---------- rendering ---------- */
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -167,6 +198,7 @@ export function renderCss(site: Site, page: Page, { editor = false } = {}): stri
     `@layer tokens{:root{${vars}${dark}}body{background:var(--b-bg);color:var(--b-text);font-family:${FONTS[t.font] ?? FONTS.system};line-height:1.55}}`,
     `@layer builder{${base.join('')}${hover.join('')}@media (max-width:${BREAKPOINTS.tablet}px){${tablet.join('')}}@media (max-width:${BREAKPOINTS.mobile}px){${mobile.join('')}}}`,
   ];
+  if (!editor && usesRuntime(page)) parts.push(BEHAVIOR_CSS);
   if (editor) parts.push('[data-bid]{cursor:default}[data-bid].b-hover{outline:1px dashed #60a5fa;outline-offset:-1px}[data-bid].b-selected{outline:2px solid #2563eb!important;outline-offset:-2px}[data-bid].b-drop-in{outline:2px solid #10b981!important;outline-offset:-2px}[data-bid].b-drop-before{box-shadow:0 -3px 0 #10b981!important}[data-bid].b-drop-after{box-shadow:0 3px 0 #10b981!important}[data-bid].b-embed{display:grid;place-items:center;min-height:160px;background:#e5e7eb;color:#4b5563;font:13px system-ui;text-align:center;padding:12px}main:empty::before{content:"Arrastra una sección o un elemento aquí";display:block;padding:80px 24px;text-align:center;color:#9ca3af;font:14px system-ui}');
   return parts.join('\n');
 }
@@ -175,11 +207,12 @@ export function renderBody(node: Node, opts: { placeholder?: boolean } = {}): st
   const attrs: string[] = [`data-bid="${node.id}"`];
   const a = node.a ?? {}, kids = () => (node.c ?? []).map(k => renderBody(k, opts)).join('');
   if (a.anchor) attrs.push(`id="${esc(a.anchor)}"`);
+  if (a.b) attrs.push(`data-b="${esc(a.b)}"`);
   if (a.label) attrs.push(`aria-label="${esc(a.label)}"`);
   if (a.title && node.t !== 'iframe') attrs.push(`title="${esc(a.title)}"`);
   if (node.t === 'iframe') {
-    if (opts.placeholder || !a.src) return `<div ${attrs.join(' ')} class="b-embed">${esc(a.title || 'Contenido incrustado')}${a.src ? ' (se muestra en la página exportada)' : ': añade el enlace en el panel'}</div>`;
-    return `<iframe ${attrs.join(' ')} src="${esc(a.src)}" title="${esc(a.title || 'Contenido incrustado')}" loading="lazy" referrerpolicy="no-referrer" allowfullscreen sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>`;
+    if (opts.placeholder || !a.src) return `<div ${attrs.join(' ')} class="b-embed">${esc(a.title || 'Contenido incrustado')}${a.src ? ' (se ve en «Probar» y en la página exportada)' : ': añade el enlace en el panel'}</div>`;
+    return `<iframe ${attrs.join(' ')} src="${esc(a.src)}" title="${esc(a.title || 'Contenido incrustado')}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen allow="fullscreen; picture-in-picture" sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-presentation"></iframe>`;
   }
   if (node.t === 'details' && (a.open === 'open' || opts.placeholder)) attrs.push('open');
   if (node.t === 'a') { if (a.href) attrs.push(`href="${esc(a.href)}"`); if (a.target === '_blank') attrs.push('target="_blank"', 'rel="noopener noreferrer"'); }
@@ -191,5 +224,5 @@ export function renderBody(node: Node, opts: { placeholder?: boolean } = {}): st
 }
 /** A complete standalone document (no scripts) for the page, ready to save as .html. */
 export function renderDocument(site: Site, page: Page, { lang = 'es', placeholder = false } = {}): string {
-  return `<!doctype html>\n<html lang="${esc(lang)}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${esc(page.title || page.name)}</title>\n${page.description ? `<meta name="description" content="${esc(page.description)}">\n` : ''}<style>\n${renderCss(site, page)}\n</style>\n</head>\n<body>\n${renderBody(page.root, { placeholder })}\n</body>\n</html>\n`;
+  return `<!doctype html>\n<html lang="${esc(lang)}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${esc(page.title || page.name)}</title>\n${page.description ? `<meta name="description" content="${esc(page.description)}">\n` : ''}<style>\n${renderCss(site, page)}\n</style>\n</head>\n<body>\n${renderBody(page.root, { placeholder })}\n${!placeholder && usesRuntime(page) ? `<script>${RUNTIME_JS}</script>\n` : ''}</body>\n</html>\n`;
 }

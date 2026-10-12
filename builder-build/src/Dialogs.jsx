@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { renderDocument } from '../../supabase/functions/hashcod-shared-cloud/builder-model.ts';
 import { unlockStorage } from './api.js';
+import { Thread, threadsOf, when as whenShort } from './Threads.jsx';
 
 export const mib = bytes => (bytes / 1048576).toLocaleString('es', { maximumFractionDigits: 2 }) + ' MiB';
 const when = iso => { try { return new Date(iso).toLocaleString('es', { dateStyle: 'medium', timeStyle: 'short' }); } catch { return ''; } };
@@ -88,7 +89,7 @@ export function PreviewDialog({ site, page, onClose }) {
   const width = { desktop: '100%', tablet: '820px', mobile: '390px' }[device];
   return <Modal title={`Vista previa · ${page.name}`} onClose={onClose} wide>
     <div className="hbd-states">{[['desktop', 'Escritorio'], ['tablet', 'Tablet'], ['mobile', 'Móvil']].map(([k, n]) => <button key={k} type="button" data-on={device === k ? 'true' : undefined} onClick={() => setDevice(k)}>{n}</button>)}</div>
-    <div className="hbd-preview"><iframe title="Vista previa" sandbox="" srcDoc={renderDocument(site, page, { placeholder: true })} style={{ width }} /></div>
+    <div className="hbd-preview"><iframe title="Vista previa" sandbox="allow-scripts allow-presentation" allow="fullscreen" srcDoc={renderDocument(site, page)} style={{ width }} /></div>
   </Modal>;
 }
 
@@ -119,22 +120,42 @@ export function HelpDialog({ onClose }) {
   </Modal>;
 }
 
-export function NotesDialog({ notes, selectedLabel, canAdd, labelOf, onAdd, onToggle, onDelete, onGo, onClose }) {
-  const [text, setText] = useState('');
-  const submit = e => { e.preventDefault(); if (!text.trim()) return; onAdd(text.trim()); setText(''); };
-  return <Modal title="Comentarios" onClose={onClose}>
-    <p className="hbd-muted">Notas de revisión sobre elementos del sitio. Solo las ves tú en el editor: no aparecen en la página exportada.</p>
-    <form onSubmit={submit}>
-      <label className="hbd-field"><span>Comentar «{selectedLabel}»</span><textarea rows={2} maxLength={500} value={text} onChange={e => setText(e.target.value)} placeholder="Escribe una nota…" /></label>
-      <button type="submit" className="hbd-primary" disabled={!text.trim() || !canAdd}>Añadir comentario</button>{!canAdd && <small className="hbd-muted"> Máximo 60 comentarios.</small>}
-    </form>
-    <ul className="hbd-list">
-      {notes.map(n => <li key={n.id} data-done={n.done ? 'true' : undefined}>
-        <div><strong>{labelOf(n)}</strong><small>{n.text}</small></div>
-        <span><button type="button" onClick={() => onGo(n)}>Ir</button><button type="button" onClick={() => onToggle(n.id)}>{n.done ? 'Reabrir' : 'Resolver'}</button><button type="button" className="hbd-danger" aria-label="Eliminar comentario" onClick={() => onDelete(n.id)}>Eliminar</button></span>
-      </li>)}
-      {!notes.length && <li><em>No hay comentarios.</em></li>}
-    </ul>
+/** Owner's review panel: threaded comments on elements, and the links that let people without an account read the draft and comment. */
+export function CommentsDialog({ comments, shares, selectedLabel, canComment, whereOf, onAdd, onDone, onDelete, onGo, onShareCreate, onShareRevoke, onClose, busy }) {
+  const [tab, setTab] = useState('comments'), [text, setText] = useState(''), [filter, setFilter] = useState('open');
+  const [label, setLabel] = useState(''), [days, setDays] = useState(14), [allow, setAllow] = useState(true), [fresh, setFresh] = useState(null), [copied, setCopied] = useState(false);
+  const threads = threadsOf(comments).filter(t => filter === 'all' || (filter === 'open' ? !t.done : t.done)).reverse();
+  const create = async e => { e.preventDefault(); const out = await onShareCreate({ label, days: Number(days), canComment: allow }); if (out) { setFresh(`${location.origin}/builder-review/#${out.token}`); setLabel(''); setCopied(false); } };
+  const copy = async () => { try { await navigator.clipboard.writeText(fresh); setCopied(true); } catch { setCopied(false); } };
+  return <Modal title="Comentarios y revisión" onClose={onClose} wide>
+    <div className="hbd-tabs hbd-tabs-line" role="tablist">{[['comments', 'Comentarios'], ['links', 'Enlaces de revisión']].map(([k, n]) => <button key={k} type="button" role="tab" aria-selected={tab === k} data-on={tab === k ? 'true' : undefined} onClick={() => setTab(k)}>{n}</button>)}</div>
+    {tab === 'comments' && <>
+      <form onSubmit={e => { e.preventDefault(); if (text.trim()) { onAdd(text.trim(), null); setText(''); } }}>
+        <label className="hbd-field"><span>Comentar «{selectedLabel}»</span><textarea rows={2} maxLength={500} value={text} onChange={e => setText(e.target.value)} placeholder="Escribe una nota. Usa @nombre para mencionar a alguien." /></label>
+        <button type="submit" className="hbd-primary" disabled={!text.trim() || !canComment || busy}>Añadir comentario</button>{!canComment && <small className="hbd-muted"> Máximo 400 comentarios por sitio.</small>}
+      </form>
+      <div className="hbd-states" role="group" aria-label="Filtro">{[['open', 'Abiertos'], ['done', 'Resueltos'], ['all', 'Todos']].map(([k, n]) => <button key={k} type="button" data-on={filter === k ? 'true' : undefined} onClick={() => setFilter(k)}>{n}</button>)}</div>
+      <ul className="hbd-threads">
+        {threads.map(t => <Thread key={t.id} thread={t} name={c => (c.byOwner ? 'Tú' : c.author)} where={whereOf(t)} onReply={body => onAdd(body, t.id)}
+          actions={<><button type="button" onClick={() => onGo(t)}>Ir al elemento</button><button type="button" disabled={busy} onClick={() => onDone(t.id, !t.done)}>{t.done ? 'Reabrir' : 'Resolver'}</button><button type="button" className="hbd-danger" disabled={busy} aria-label="Eliminar comentario" onClick={() => onDelete(t.id)}>Eliminar</button></>} />)}
+        {!threads.length && <li><em>No hay comentarios {filter === 'open' ? 'abiertos' : filter === 'done' ? 'resueltos' : ''}.</em></li>}
+      </ul>
+    </>}
+    {tab === 'links' && <>
+      <p className="hbd-muted">Un enlace de revisión deja a quien lo tenga ver el <strong>borrador</strong> y comentar, sin cuenta y sin poder editar. Caduca solo y se puede revocar. Los comentarios no salen en la página exportada.</p>
+      <form onSubmit={create} className="hbd-share-form">
+        <label className="hbd-field"><span>Para quién (opcional)</span><input type="text" maxLength={60} value={label} onChange={e => setLabel(e.target.value)} placeholder="Cliente, diseñador…" /></label>
+        <label className="hbd-field"><span>Caduca en</span><select value={days} onChange={e => setDays(e.target.value)}>{[[1, '1 día'], [7, '7 días'], [14, '14 días'], [30, '30 días'], [60, '60 días']].map(([v, n]) => <option key={v} value={v}>{n}</option>)}</select></label>
+        <label className="hbd-check"><input type="checkbox" checked={allow} onChange={e => setAllow(e.target.checked)} /> Puede comentar (si no, solo lee)</label>
+        <button type="submit" className="hbd-primary" disabled={busy}>Crear enlace</button>
+      </form>
+      {fresh && <div className="hbd-fresh" role="status"><p><strong>Copia el enlace ahora:</strong> por seguridad no se vuelve a mostrar.</p>{/^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname) && <p className="hbd-error">Estás en la edición de escritorio: este enlace apunta a tu propio equipo y nadie más podrá abrirlo. Para revisar con otras personas crea el enlace desde la plataforma en línea.</p>}<input type="text" readOnly value={fresh} aria-label="Enlace de revisión" onFocus={e => e.target.select()} /><button type="button" onClick={copy}>{copied ? 'Copiado' : 'Copiar'}</button></div>}
+      <ul className="hbd-list">
+        {shares.map(s => <li key={s.id}><div><strong>{s.label || 'Enlace sin nombre'}</strong><small>{s.revoked ? 'Revocado' : s.expired ? 'Caducado' : `Activo hasta ${whenShort(s.expiresAt)}`} · {s.canComment ? 'puede comentar' : 'solo lectura'}</small></div>
+          <span>{!s.revoked && !s.expired && <button type="button" className="hbd-danger" disabled={busy} onClick={() => onShareRevoke(s.id)}>Revocar</button>}</span></li>)}
+        {!shares.length && <li><em>Aún no has creado enlaces.</em></li>}
+      </ul>
+    </>}
     <footer><button type="button" onClick={onClose}>Cerrar</button></footer>
   </Modal>;
 }

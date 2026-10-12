@@ -112,6 +112,7 @@ jobs:
           $env:BUILDER_BASE = '/apps/builder/'
           node build.mjs ../apps/builder
           if (-not (Test-Path ../apps/builder/index.html)) { throw 'apps/builder was not built.' }
+          if (-not (Test-Path ../apps/builder-review/index.html)) { throw 'apps/builder-review was not built.' }
 
       - name: Verify file previews and free checkout session
         run: |

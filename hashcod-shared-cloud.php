@@ -48,19 +48,38 @@ function hcsAction(string $route, string $method, array $body, array $query): ar
         $now = (int)round(microtime(true) * 1000);
         return ['state', ['entries' => [$key => ['value' => $content, 'updatedAt' => $now, 'deleted' => false]]], $key];
     }
+    if ($route === '/api/hashcod-builder-review') {
+        // Review link of the visual builder (no account): read the draft and comment. The edge function checks the link; only known fields are forwarded.
+        if ($method !== 'POST') hcsJson(['ok' => false, 'error' => 'Method not allowed.'], 405);
+        $reviewAction = strtolower(trim((string)($body['action'] ?? '')));
+        if (!in_array($reviewAction, ['view', 'comment'], true)) hcsJson(['ok' => false, 'error' => 'Unsupported review action.'], 400);
+        if (!is_string($body['review'] ?? null) || !preg_match('/^[A-Za-z0-9_-]{43}$/', $body['review'])) hcsJson(['ok' => false, 'error' => 'Enlace no válido o caducado.'], 404);
+        $forward = ['review' => $body['review']];
+        if ($reviewAction === 'comment') {
+            foreach (['author' => 120, 'node' => 40, 'page' => 20, 'parent' => 40, 'body' => 4000] as $field => $max) {
+                if (isset($body[$field])) { if (!is_string($body[$field]) || strlen($body[$field]) > $max) hcsJson(['ok' => false, 'error' => 'Datos no válidos.'], 400); $forward[$field] = $body[$field]; }
+            }
+        }
+        return ['review.' . $reviewAction, $forward];
+    }
     if ($route === '/api/hashcod-builder') {
         // Visual builder: sites stored in the platform database, open to free and Pro periods (the storage quota limits it). Only known fields are forwarded.
         if ($method !== 'POST') hcsJson(['ok' => false, 'error' => 'Method not allowed.'], 405);
         $builderAction = strtolower(trim((string)($body['action'] ?? '')));
-        if (!in_array($builderAction, ['list', 'create', 'get', 'save', 'publish', 'restore', 'version', 'delete'], true)) hcsJson(['ok' => false, 'error' => 'Unsupported builder action.'], 400);
+        if (!in_array($builderAction, ['list', 'create', 'get', 'save', 'publish', 'restore', 'version', 'delete', 'comments', 'comment', 'comment.done', 'comment.delete', 'share.create', 'share.revoke'], true)) hcsJson(['ok' => false, 'error' => 'Unsupported builder action.'], 400);
         $forward = [];
-        if (isset($body['id'])) {
-            if (!is_string($body['id']) || !preg_match('/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/', $body['id'])) hcsJson(['ok' => false, 'error' => 'Sitio no válido.'], 400);
-            $forward['id'] = $body['id'];
+        $uuid = '/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/';
+        foreach (['id' => 'Sitio no válido.', 'cid' => 'Comentario no válido.', 'sid' => 'Enlace no válido.', 'parent' => 'Comentario no válido.'] as $field => $message) {
+            if (isset($body[$field])) { if (!is_string($body[$field]) || !preg_match($uuid, $body[$field])) hcsJson(['ok' => false, 'error' => $message], 400); $forward[$field] = $body[$field]; }
         }
         if (isset($body['revision'])) { if (!is_int($body['revision']) || $body['revision'] < 1) hcsJson(['ok' => false, 'error' => 'Revisión no válida.'], 400); $forward['revision'] = $body['revision']; }
         if (isset($body['version'])) { if (!(is_int($body['version']) && $body['version'] >= 0 && $body['version'] < 10) && $body['version'] !== 'published') hcsJson(['ok' => false, 'error' => 'Versión no válida.'], 400); $forward['version'] = $body['version']; }
         if (isset($body['data'])) { if (!is_array($body['data'])) hcsJson(['ok' => false, 'error' => 'El sitio no es válido.'], 400); $forward['data'] = $body['data']; }
+        foreach (['node' => 40, 'page' => 20, 'body' => 4000, 'label' => 200] as $field => $max) {
+            if (isset($body[$field])) { if (!is_string($body[$field]) || strlen($body[$field]) > $max) hcsJson(['ok' => false, 'error' => 'Datos no válidos.'], 400); $forward[$field] = $body[$field]; }
+        }
+        if (isset($body['days'])) { if (!is_int($body['days']) || $body['days'] < 1 || $body['days'] > 60) hcsJson(['ok' => false, 'error' => 'Duración no válida.'], 400); $forward['days'] = $body['days']; }
+        foreach (['canComment', 'done'] as $flag) { if (isset($body[$flag])) { if (!is_bool($body[$flag])) hcsJson(['ok' => false, 'error' => 'Datos no válidos.'], 400); $forward[$flag] = $body[$flag]; } }
         return ['builder.' . $builderAction, $forward];
     }
     if ($route === '/api/hashcod-shared-storage') {
@@ -151,7 +170,7 @@ function hashcodSharedCloudHandle(): void {
     require_once __DIR__ . '/platform-period-lib.php';
     $route = (string)($_SERVER['HASHCOD_SHARED_ROUTE'] ?? '/api/hashcod-shared-files');
     // The builder and the storage quota are open to every active period (free or Pro); the cloud Files and shared state still need Pro.
-    platformPeriodGuard(!in_array($route, ['/api/hashcod-builder', '/api/hashcod-shared-storage'], true));
+    if ($route !== '/api/hashcod-builder-review') platformPeriodGuard(!in_array($route, ['/api/hashcod-builder', '/api/hashcod-shared-storage'], true));      // the review link is its own credential
     securityBootstrap('api');
     $method = strtoupper((string)($_SERVER['REQUEST_METHOD'] ?? 'GET'));
     if ($method === 'POST') {
@@ -178,7 +197,7 @@ function hashcodSharedCloudHandle(): void {
         if (empty($rate['allowed'])) hcsJson(['ok' => false, 'error' => 'Too many requests.'], 429);
     }
     $forwardBody = is_array($forwardBody) ? $forwardBody : [];
-    $forwardBody['token'] = (string)(platformPeriodData()['token'] ?? '');
+    $forwardBody['token'] = $route === '/api/hashcod-builder-review' ? '' : (string)(platformPeriodData()['token'] ?? '');
     if ($action === 'state' && $method === 'GET') $action = 'state.read';
     $response = hcsCall((string)$action, $forwardBody);
     if ($textKey !== null) hcsTextResponse($response, $textKey);

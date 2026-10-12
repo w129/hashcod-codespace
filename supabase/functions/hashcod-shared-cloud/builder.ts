@@ -1,6 +1,7 @@
 import { sql, json, fail, rate } from './core.ts';
 import { LIMITS, byteLength, sanitizeSite } from './builder-model.ts';
 import { assertBuilderRoom } from './storage-quota.ts';
+import { reviewOwner } from './builder-review.ts';
 
 // Visual builder storage. Any active access period (free or Pro) may build; the quota decides how much. Reads, publishing a smaller site and
 // deleting always work, so a blocked user can still export and clean up. Sites are only data: nothing is rendered or served from here.
@@ -14,6 +15,7 @@ const lock = (tx: any, owner: string) => tx`select pg_advisory_xact_lock(hashtex
 export async function builder(action: string, owner: string, body: any, request: Request) {
   if (request.method !== 'POST') fail(405, 'Method not allowed.');
   await rate('builder|' + owner, 120);
+  if (/^(?:comments?(?:\.|$)|share\.)/.test(action)) return reviewOwner(action, owner, body);        // review comments and links
   if (action === 'list') {
     const rows = await sql`select id, name, revision, size, jsonb_array_length(draft->'pages') as np, updated_at, published_at, jsonb_array_length(versions) as nv from hashcod_shared.builder_sites where owner_id = ${owner} order by updated_at desc limit ${LIMITS.sites}`;
     return json({ ok: true, sites: rows.map((r: any) => ({ id: r.id, name: r.name, revision: Number(r.revision), size: Number(r.size), pages: Number(r.np), updatedAt: new Date(r.updated_at).toISOString(), publishedAt: r.published_at ? new Date(r.published_at).toISOString() : null, versions: Number(r.nv) })) });

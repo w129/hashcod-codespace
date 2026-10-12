@@ -1,7 +1,7 @@
 // Every palette element / ready-made section / starter site must survive the server sanitiser unchanged (nothing the editor produces is silently dropped).
 import assert from 'node:assert/strict';
 import { sanitizeSite, emptyPage, DEFAULT_TOKENS, renderBody } from '../supabase/functions/hashcod-shared-cloud/builder-model.ts';
-import { ELEMENTS, SECTIONS, starterChildren, osmUrl, parseOsm, videoEmbed } from '../builder-build/src/library.js';
+import { ELEMENTS, SECTIONS, starterChildren, osmUrl, parseOsm, videoEmbed, embedFrom } from '../builder-build/src/library.js';
 import { insert, remove, move, duplicate, find, insertionPoint, shift } from '../builder-build/src/tree.js';
 
 const siteWith = children => { const page = emptyPage(); page.root = { ...page.root, c: children }; return { v: 1, name: 'T', tokens: JSON.parse(JSON.stringify(DEFAULT_TOKENS)), pages: [page] }; };
@@ -32,5 +32,10 @@ for (const [lat, lon, zoom] of [[40.4168, -3.7038, 14], [-33.8688, 151.2093, 10]
   assert(Math.abs(back.lat - lat) < 1e-5 && Math.abs(back.lon - lon) < 1e-5 && back.zoom === zoom, `osm round trip ${lat},${lon},${zoom}`);
   assert(sanitizeSite(site).pages[0].root.c[0].a?.src === url, 'server accepts every map URL the editor builds');
 }
+assert.equal(embedFrom('<iframe width="560" src="https://www.youtube.com/embed/dQw4w9WgXcQ?si=abc" title="x"></iframe>'), 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ');
+assert.equal(embedFrom('<iframe src="https://example.com/w?a=1&amp;b=2"></iframe>'), 'https://example.com/w?a=1&b=2'); assert.equal(embedFrom('//example.com/x'), 'https://example.com/x');
+assert.equal(embedFrom('https://www.openstreetmap.org/#map=15/40.4168/-3.7038'), osmUrl(40.4168, -3.7038, 15));
+for (const bad of ['', 'http://example.com', 'javascript:alert(1)', 'ftp://x.com', 'texto sin enlace', 'https://exa mple.com']) assert.equal(embedFrom(bad), null, 'embedFrom rejects ' + bad);
+for (const url of [embedFrom('https://example.com/w?a=1&b=2'), embedFrom('https://vimeo.com/123456789')]) assert(sanitizeSite(siteWith([n(url)])).pages[0].root.c[0].a?.src === url, 'the server accepts what the editor stores');
 function n(src) { return { id: 'nmap1', t: 'iframe', a: { src, title: 'Mapa' } }; }
 console.log('builder library/tree tests passed');

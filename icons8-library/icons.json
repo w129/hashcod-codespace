@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 6531,
+  "count": 6640,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -78376,6 +78376,1314 @@
       },
       "source": "https://icons8.com/icons/set/wrench--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/transport/wrench.svg"
+    },
+    {
+      "id": "travel/25-de-abril-bridge",
+      "area": "travel",
+      "name": "25-de-abril-bridge",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/25-de-abril-bridge.png",
+        "96": "/icons8-library/ios-filled/96/travel/25-de-abril-bridge.png"
+      },
+      "source": "https://icons8.com/icons/set/25-de-abril-bridge--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/25-de-abril-bridge.svg"
+    },
+    {
+      "id": "travel/angkor-wat",
+      "area": "travel",
+      "name": "angkor-wat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/angkor-wat.png",
+        "96": "/icons8-library/ios-filled/96/travel/angkor-wat.png"
+      },
+      "source": "https://icons8.com/icons/set/angkor-wat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/angkor-wat.svg"
+    },
+    {
+      "id": "travel/arch-tent",
+      "area": "travel",
+      "name": "arch-tent",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/arch-tent.png",
+        "96": "/icons8-library/ios-filled/96/travel/arch-tent.png"
+      },
+      "source": "https://icons8.com/icons/set/arch-tent--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/arch-tent.svg"
+    },
+    {
+      "id": "travel/baggage-weight",
+      "area": "travel",
+      "name": "baggage-weight",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/baggage-weight.png",
+        "96": "/icons8-library/ios-filled/96/travel/baggage-weight.png"
+      },
+      "source": "https://icons8.com/icons/set/baggage-weight--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/baggage-weight.svg"
+    },
+    {
+      "id": "travel/bay",
+      "area": "travel",
+      "name": "bay",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/bay.png",
+        "96": "/icons8-library/ios-filled/96/travel/bay.png"
+      },
+      "source": "https://icons8.com/icons/set/bay--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/bay.svg"
+    },
+    {
+      "id": "travel/beach-ball",
+      "area": "travel",
+      "name": "beach-ball",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/beach-ball.png",
+        "96": "/icons8-library/ios-filled/96/travel/beach-ball.png"
+      },
+      "source": "https://icons8.com/icons/set/beach-ball--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/beach-ball.svg"
+    },
+    {
+      "id": "travel/beach-umbrella",
+      "area": "travel",
+      "name": "beach-umbrella",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/beach-umbrella.png",
+        "96": "/icons8-library/ios-filled/96/travel/beach-umbrella.png"
+      },
+      "source": "https://icons8.com/icons/set/beach-umbrella--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/beach-umbrella.svg"
+    },
+    {
+      "id": "travel/biometric-passport",
+      "area": "travel",
+      "name": "biometric-passport",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/biometric-passport.png",
+        "96": "/icons8-library/ios-filled/96/travel/biometric-passport.png"
+      },
+      "source": "https://icons8.com/icons/set/biometric-passport--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/biometric-passport.svg"
+    },
+    {
+      "id": "travel/boat-leaving-port",
+      "area": "travel",
+      "name": "boat-leaving-port",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/boat-leaving-port.png",
+        "96": "/icons8-library/ios-filled/96/travel/boat-leaving-port.png"
+      },
+      "source": "https://icons8.com/icons/set/boat-leaving-port--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/boat-leaving-port.svg"
+    },
+    {
+      "id": "travel/booking",
+      "area": "travel",
+      "name": "booking",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/booking.png",
+        "96": "/icons8-library/ios-filled/96/travel/booking.png"
+      },
+      "source": "https://icons8.com/icons/set/booking--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/booking.svg"
+    },
+    {
+      "id": "travel/campfire",
+      "area": "travel",
+      "name": "campfire",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/campfire.png",
+        "96": "/icons8-library/ios-filled/96/travel/campfire.png"
+      },
+      "source": "https://icons8.com/icons/set/campfire--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/campfire.svg"
+    },
+    {
+      "id": "travel/camping-chair",
+      "area": "travel",
+      "name": "camping-chair",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/camping-chair.png",
+        "96": "/icons8-library/ios-filled/96/travel/camping-chair.png"
+      },
+      "source": "https://icons8.com/icons/set/camping-chair--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/camping-chair.svg"
+    },
+    {
+      "id": "travel/camping-gas-burner",
+      "area": "travel",
+      "name": "camping-gas-burner",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/camping-gas-burner.png",
+        "96": "/icons8-library/ios-filled/96/travel/camping-gas-burner.png"
+      },
+      "source": "https://icons8.com/icons/set/camping-gas-burner--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/camping-gas-burner.svg"
+    },
+    {
+      "id": "travel/camping-tent",
+      "area": "travel",
+      "name": "camping-tent",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/camping-tent.png",
+        "96": "/icons8-library/ios-filled/96/travel/camping-tent.png"
+      },
+      "source": "https://icons8.com/icons/set/camping-tent--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/camping-tent.svg"
+    },
+    {
+      "id": "travel/campsite",
+      "area": "travel",
+      "name": "campsite",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/campsite.png",
+        "96": "/icons8-library/ios-filled/96/travel/campsite.png"
+      },
+      "source": "https://icons8.com/icons/set/campsite--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/campsite.svg"
+    },
+    {
+      "id": "travel/can-soup",
+      "area": "travel",
+      "name": "can-soup",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/can-soup.png",
+        "96": "/icons8-library/ios-filled/96/travel/can-soup.png"
+      },
+      "source": "https://icons8.com/icons/set/can-soup--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/can-soup.svg"
+    },
+    {
+      "id": "travel/car-rental",
+      "area": "travel",
+      "name": "car-rental",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/car-rental.png",
+        "96": "/icons8-library/ios-filled/96/travel/car-rental.png"
+      },
+      "source": "https://icons8.com/icons/set/car-rental--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/car-rental.svg"
+    },
+    {
+      "id": "travel/carry-on-bag",
+      "area": "travel",
+      "name": "carry-on-bag",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/carry-on-bag.png",
+        "96": "/icons8-library/ios-filled/96/travel/carry-on-bag.png"
+      },
+      "source": "https://icons8.com/icons/set/carry-on-bag--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/carry-on-bag.svg"
+    },
+    {
+      "id": "travel/carry-on-luggage",
+      "area": "travel",
+      "name": "carry-on-luggage",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/carry-on-luggage.png",
+        "96": "/icons8-library/ios-filled/96/travel/carry-on-luggage.png"
+      },
+      "source": "https://icons8.com/icons/set/carry-on-luggage--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/carry-on-luggage.svg"
+    },
+    {
+      "id": "travel/check-in-desk",
+      "area": "travel",
+      "name": "check-in-desk",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/check-in-desk.png",
+        "96": "/icons8-library/ios-filled/96/travel/check-in-desk.png"
+      },
+      "source": "https://icons8.com/icons/set/check-in-desk--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/check-in-desk.svg"
+    },
+    {
+      "id": "travel/checked-identification-documents--v2",
+      "area": "travel",
+      "name": "checked-identification-documents--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/checked-identification-documents--v2.png",
+        "96": "/icons8-library/ios-filled/96/travel/checked-identification-documents--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/checked-identification-documents--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/checked-identification-documents--v2.svg"
+    },
+    {
+      "id": "travel/checked-identification-documents",
+      "area": "travel",
+      "name": "checked-identification-documents",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/checked-identification-documents.png",
+        "96": "/icons8-library/ios-filled/96/travel/checked-identification-documents.png"
+      },
+      "source": "https://icons8.com/icons/set/checked-identification-documents--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/checked-identification-documents.svg"
+    },
+    {
+      "id": "travel/chicago",
+      "area": "travel",
+      "name": "chicago",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/chicago.png",
+        "96": "/icons8-library/ios-filled/96/travel/chicago.png"
+      },
+      "source": "https://icons8.com/icons/set/chicago--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/chicago.svg"
+    },
+    {
+      "id": "travel/city-guide",
+      "area": "travel",
+      "name": "city-guide",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/city-guide.png",
+        "96": "/icons8-library/ios-filled/96/travel/city-guide.png"
+      },
+      "source": "https://icons8.com/icons/set/city-guide--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/city-guide.svg"
+    },
+    {
+      "id": "travel/classical-tent",
+      "area": "travel",
+      "name": "classical-tent",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/classical-tent.png",
+        "96": "/icons8-library/ios-filled/96/travel/classical-tent.png"
+      },
+      "source": "https://icons8.com/icons/set/classical-tent--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/classical-tent.svg"
+    },
+    {
+      "id": "travel/cliff",
+      "area": "travel",
+      "name": "cliff",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/cliff.png",
+        "96": "/icons8-library/ios-filled/96/travel/cliff.png"
+      },
+      "source": "https://icons8.com/icons/set/cliff--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/cliff.svg"
+    },
+    {
+      "id": "travel/cn-tower",
+      "area": "travel",
+      "name": "cn-tower",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/cn-tower.png",
+        "96": "/icons8-library/ios-filled/96/travel/cn-tower.png"
+      },
+      "source": "https://icons8.com/icons/set/cn-tower--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/cn-tower.svg"
+    },
+    {
+      "id": "travel/coconut-cocktail",
+      "area": "travel",
+      "name": "coconut-cocktail",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/coconut-cocktail.png",
+        "96": "/icons8-library/ios-filled/96/travel/coconut-cocktail.png"
+      },
+      "source": "https://icons8.com/icons/set/coconut-cocktail--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/coconut-cocktail.svg"
+    },
+    {
+      "id": "travel/combi-ticket",
+      "area": "travel",
+      "name": "combi-ticket",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/combi-ticket.png",
+        "96": "/icons8-library/ios-filled/96/travel/combi-ticket.png"
+      },
+      "source": "https://icons8.com/icons/set/combi-ticket--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/combi-ticket.svg"
+    },
+    {
+      "id": "travel/compass-eye",
+      "area": "travel",
+      "name": "compass-eye",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/compass-eye.png",
+        "96": "/icons8-library/ios-filled/96/travel/compass-eye.png"
+      },
+      "source": "https://icons8.com/icons/set/compass-eye--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/compass-eye.svg"
+    },
+    {
+      "id": "travel/customs",
+      "area": "travel",
+      "name": "customs",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/customs.png",
+        "96": "/icons8-library/ios-filled/96/travel/customs.png"
+      },
+      "source": "https://icons8.com/icons/set/customs--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/customs.svg"
+    },
+    {
+      "id": "travel/dog-walking",
+      "area": "travel",
+      "name": "dog-walking",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/dog-walking.png",
+        "96": "/icons8-library/ios-filled/96/travel/dog-walking.png"
+      },
+      "source": "https://icons8.com/icons/set/dog-walking--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/dog-walking.svg"
+    },
+    {
+      "id": "travel/dome-tent",
+      "area": "travel",
+      "name": "dome-tent",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/dome-tent.png",
+        "96": "/icons8-library/ios-filled/96/travel/dome-tent.png"
+      },
+      "source": "https://icons8.com/icons/set/dome-tent--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/dome-tent.svg"
+    },
+    {
+      "id": "travel/door-hanger",
+      "area": "travel",
+      "name": "door-hanger",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/door-hanger.png",
+        "96": "/icons8-library/ios-filled/96/travel/door-hanger.png"
+      },
+      "source": "https://icons8.com/icons/set/door-hanger--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/door-hanger.svg"
+    },
+    {
+      "id": "travel/duty-free",
+      "area": "travel",
+      "name": "duty-free",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/duty-free.png",
+        "96": "/icons8-library/ios-filled/96/travel/duty-free.png"
+      },
+      "source": "https://icons8.com/icons/set/duty-free--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/duty-free.svg"
+    },
+    {
+      "id": "travel/entrance-visa",
+      "area": "travel",
+      "name": "entrance-visa",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/entrance-visa.png",
+        "96": "/icons8-library/ios-filled/96/travel/entrance-visa.png"
+      },
+      "source": "https://icons8.com/icons/set/entrance-visa--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/entrance-visa.svg"
+    },
+    {
+      "id": "travel/escalator-down",
+      "area": "travel",
+      "name": "escalator-down",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/escalator-down.png",
+        "96": "/icons8-library/ios-filled/96/travel/escalator-down.png"
+      },
+      "source": "https://icons8.com/icons/set/escalator-down--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/escalator-down.svg"
+    },
+    {
+      "id": "travel/exhibition",
+      "area": "travel",
+      "name": "exhibition",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/exhibition.png",
+        "96": "/icons8-library/ios-filled/96/travel/exhibition.png"
+      },
+      "source": "https://icons8.com/icons/set/exhibition--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/exhibition.svg"
+    },
+    {
+      "id": "travel/expedition-backpack",
+      "area": "travel",
+      "name": "expedition-backpack",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/expedition-backpack.png",
+        "96": "/icons8-library/ios-filled/96/travel/expedition-backpack.png"
+      },
+      "source": "https://icons8.com/icons/set/expedition-backpack--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/expedition-backpack.svg"
+    },
+    {
+      "id": "travel/fast-track",
+      "area": "travel",
+      "name": "fast-track",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/fast-track.png",
+        "96": "/icons8-library/ios-filled/96/travel/fast-track.png"
+      },
+      "source": "https://icons8.com/icons/set/fast-track--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/fast-track.svg"
+    },
+    {
+      "id": "travel/fisherman-in-a-boat",
+      "area": "travel",
+      "name": "fisherman-in-a-boat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/fisherman-in-a-boat.png",
+        "96": "/icons8-library/ios-filled/96/travel/fisherman-in-a-boat.png"
+      },
+      "source": "https://icons8.com/icons/set/fisherman-in-a-boat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/fisherman-in-a-boat.svg"
+    },
+    {
+      "id": "travel/fishing-pole",
+      "area": "travel",
+      "name": "fishing-pole",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/fishing-pole.png",
+        "96": "/icons8-library/ios-filled/96/travel/fishing-pole.png"
+      },
+      "source": "https://icons8.com/icons/set/fishing-pole--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/fishing-pole.svg"
+    },
+    {
+      "id": "travel/flight-insurance",
+      "area": "travel",
+      "name": "flight-insurance",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/flight-insurance.png",
+        "96": "/icons8-library/ios-filled/96/travel/flight-insurance.png"
+      },
+      "source": "https://icons8.com/icons/set/flight-insurance--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/flight-insurance.svg"
+    },
+    {
+      "id": "travel/float",
+      "area": "travel",
+      "name": "float",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/float.png",
+        "96": "/icons8-library/ios-filled/96/travel/float.png"
+      },
+      "source": "https://icons8.com/icons/set/float--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/float.svg"
+    },
+    {
+      "id": "travel/hammock",
+      "area": "travel",
+      "name": "hammock",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/hammock.png",
+        "96": "/icons8-library/ios-filled/96/travel/hammock.png"
+      },
+      "source": "https://icons8.com/icons/set/hammock--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/hammock.svg"
+    },
+    {
+      "id": "travel/headlamp",
+      "area": "travel",
+      "name": "headlamp",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/headlamp.png",
+        "96": "/icons8-library/ios-filled/96/travel/headlamp.png"
+      },
+      "source": "https://icons8.com/icons/set/headlamp--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/headlamp.svg"
+    },
+    {
+      "id": "travel/historic-ship",
+      "area": "travel",
+      "name": "historic-ship",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/historic-ship.png",
+        "96": "/icons8-library/ios-filled/96/travel/historic-ship.png"
+      },
+      "source": "https://icons8.com/icons/set/historic-ship--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/historic-ship.svg"
+    },
+    {
+      "id": "travel/hitchhike",
+      "area": "travel",
+      "name": "hitchhike",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/hitchhike.png",
+        "96": "/icons8-library/ios-filled/96/travel/hitchhike.png"
+      },
+      "source": "https://icons8.com/icons/set/hitchhike--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/hitchhike.svg"
+    },
+    {
+      "id": "travel/hot-air-balloon",
+      "area": "travel",
+      "name": "hot-air-balloon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/hot-air-balloon.png",
+        "96": "/icons8-library/ios-filled/96/travel/hot-air-balloon.png"
+      },
+      "source": "https://icons8.com/icons/set/hot-air-balloon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/hot-air-balloon.svg"
+    },
+    {
+      "id": "travel/hotel-check-in",
+      "area": "travel",
+      "name": "hotel-check-in",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/hotel-check-in.png",
+        "96": "/icons8-library/ios-filled/96/travel/hotel-check-in.png"
+      },
+      "source": "https://icons8.com/icons/set/hotel-check-in--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/hotel-check-in.svg"
+    },
+    {
+      "id": "travel/hotel-chekc-out",
+      "area": "travel",
+      "name": "hotel-chekc-out",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/hotel-chekc-out.png",
+        "96": "/icons8-library/ios-filled/96/travel/hotel-chekc-out.png"
+      },
+      "source": "https://icons8.com/icons/set/hotel-chekc-out--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/hotel-chekc-out.svg"
+    },
+    {
+      "id": "travel/hotel-information",
+      "area": "travel",
+      "name": "hotel-information",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/hotel-information.png",
+        "96": "/icons8-library/ios-filled/96/travel/hotel-information.png"
+      },
+      "source": "https://icons8.com/icons/set/hotel-information--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/hotel-information.svg"
+    },
+    {
+      "id": "travel/hotel-star",
+      "area": "travel",
+      "name": "hotel-star",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/hotel-star.png",
+        "96": "/icons8-library/ios-filled/96/travel/hotel-star.png"
+      },
+      "source": "https://icons8.com/icons/set/hotel-star--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/hotel-star.svg"
+    },
+    {
+      "id": "travel/hotel-upgrade",
+      "area": "travel",
+      "name": "hotel-upgrade",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/hotel-upgrade.png",
+        "96": "/icons8-library/ios-filled/96/travel/hotel-upgrade.png"
+      },
+      "source": "https://icons8.com/icons/set/hotel-upgrade--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/hotel-upgrade.svg"
+    },
+    {
+      "id": "travel/human-footprints",
+      "area": "travel",
+      "name": "human-footprints",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/human-footprints.png",
+        "96": "/icons8-library/ios-filled/96/travel/human-footprints.png"
+      },
+      "source": "https://icons8.com/icons/set/human-footprints--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/human-footprints.svg"
+    },
+    {
+      "id": "travel/identification-documents-error--v2",
+      "area": "travel",
+      "name": "identification-documents-error--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/identification-documents-error--v2.png",
+        "96": "/icons8-library/ios-filled/96/travel/identification-documents-error--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/identification-documents-error--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/identification-documents-error--v2.svg"
+    },
+    {
+      "id": "travel/identification-documents-error",
+      "area": "travel",
+      "name": "identification-documents-error",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/identification-documents-error.png",
+        "96": "/icons8-library/ios-filled/96/travel/identification-documents-error.png"
+      },
+      "source": "https://icons8.com/icons/set/identification-documents-error--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/identification-documents-error.svg"
+    },
+    {
+      "id": "travel/identification-documents",
+      "area": "travel",
+      "name": "identification-documents",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/identification-documents.png",
+        "96": "/icons8-library/ios-filled/96/travel/identification-documents.png"
+      },
+      "source": "https://icons8.com/icons/set/identification-documents--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/identification-documents.svg"
+    },
+    {
+      "id": "travel/indoor-swimming-pool",
+      "area": "travel",
+      "name": "indoor-swimming-pool",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/indoor-swimming-pool.png",
+        "96": "/icons8-library/ios-filled/96/travel/indoor-swimming-pool.png"
+      },
+      "source": "https://icons8.com/icons/set/indoor-swimming-pool--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/indoor-swimming-pool.svg"
+    },
+    {
+      "id": "travel/lost-and-found",
+      "area": "travel",
+      "name": "lost-and-found",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/lost-and-found.png",
+        "96": "/icons8-library/ios-filled/96/travel/lost-and-found.png"
+      },
+      "source": "https://icons8.com/icons/set/lost-and-found--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/lost-and-found.svg"
+    },
+    {
+      "id": "travel/majestic-tent",
+      "area": "travel",
+      "name": "majestic-tent",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/majestic-tent.png",
+        "96": "/icons8-library/ios-filled/96/travel/majestic-tent.png"
+      },
+      "source": "https://icons8.com/icons/set/majestic-tent--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/majestic-tent.svg"
+    },
+    {
+      "id": "travel/mess-tin",
+      "area": "travel",
+      "name": "mess-tin",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/mess-tin.png",
+        "96": "/icons8-library/ios-filled/96/travel/mess-tin.png"
+      },
+      "source": "https://icons8.com/icons/set/mess-tin--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/mess-tin.svg"
+    },
+    {
+      "id": "travel/mexican-hammock",
+      "area": "travel",
+      "name": "mexican-hammock",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/mexican-hammock.png",
+        "96": "/icons8-library/ios-filled/96/travel/mexican-hammock.png"
+      },
+      "source": "https://icons8.com/icons/set/mexican-hammock--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/mexican-hammock.svg"
+    },
+    {
+      "id": "travel/monument",
+      "area": "travel",
+      "name": "monument",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/monument.png",
+        "96": "/icons8-library/ios-filled/96/travel/monument.png"
+      },
+      "source": "https://icons8.com/icons/set/monument--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/monument.svg"
+    },
+    {
+      "id": "travel/not-working-elevator",
+      "area": "travel",
+      "name": "not-working-elevator",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/not-working-elevator.png",
+        "96": "/icons8-library/ios-filled/96/travel/not-working-elevator.png"
+      },
+      "source": "https://icons8.com/icons/set/not-working-elevator--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/not-working-elevator.svg"
+    },
+    {
+      "id": "travel/outdoor-toilet",
+      "area": "travel",
+      "name": "outdoor-toilet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/outdoor-toilet.png",
+        "96": "/icons8-library/ios-filled/96/travel/outdoor-toilet.png"
+      },
+      "source": "https://icons8.com/icons/set/outdoor-toilet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/outdoor-toilet.svg"
+    },
+    {
+      "id": "travel/paid-parking",
+      "area": "travel",
+      "name": "paid-parking",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/paid-parking.png",
+        "96": "/icons8-library/ios-filled/96/travel/paid-parking.png"
+      },
+      "source": "https://icons8.com/icons/set/paid-parking--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/paid-parking.svg"
+    },
+    {
+      "id": "travel/park-with-street-light",
+      "area": "travel",
+      "name": "park-with-street-light",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/park-with-street-light.png",
+        "96": "/icons8-library/ios-filled/96/travel/park-with-street-light.png"
+      },
+      "source": "https://icons8.com/icons/set/park-with-street-light--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/park-with-street-light.svg"
+    },
+    {
+      "id": "travel/passenger-with-baggage",
+      "area": "travel",
+      "name": "passenger-with-baggage",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/passenger-with-baggage.png",
+        "96": "/icons8-library/ios-filled/96/travel/passenger-with-baggage.png"
+      },
+      "source": "https://icons8.com/icons/set/passenger-with-baggage--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/passenger-with-baggage.svg"
+    },
+    {
+      "id": "travel/passport",
+      "area": "travel",
+      "name": "passport",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/passport.png",
+        "96": "/icons8-library/ios-filled/96/travel/passport.png"
+      },
+      "source": "https://icons8.com/icons/set/passport--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/passport.svg"
+    },
+    {
+      "id": "travel/point-of-interest",
+      "area": "travel",
+      "name": "point-of-interest",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/point-of-interest.png",
+        "96": "/icons8-library/ios-filled/96/travel/point-of-interest.png"
+      },
+      "source": "https://icons8.com/icons/set/point-of-interest--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/point-of-interest.svg"
+    },
+    {
+      "id": "travel/polygonal-tent",
+      "area": "travel",
+      "name": "polygonal-tent",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/polygonal-tent.png",
+        "96": "/icons8-library/ios-filled/96/travel/polygonal-tent.png"
+      },
+      "source": "https://icons8.com/icons/set/polygonal-tent--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/polygonal-tent.svg"
+    },
+    {
+      "id": "travel/royal-tent",
+      "area": "travel",
+      "name": "royal-tent",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/royal-tent.png",
+        "96": "/icons8-library/ios-filled/96/travel/royal-tent.png"
+      },
+      "source": "https://icons8.com/icons/set/royal-tent--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/royal-tent.svg"
+    },
+    {
+      "id": "travel/scout-knot",
+      "area": "travel",
+      "name": "scout-knot",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/scout-knot.png",
+        "96": "/icons8-library/ios-filled/96/travel/scout-knot.png"
+      },
+      "source": "https://icons8.com/icons/set/scout-knot--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/scout-knot.svg"
+    },
+    {
+      "id": "travel/scuba-diving",
+      "area": "travel",
+      "name": "scuba-diving",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/scuba-diving.png",
+        "96": "/icons8-library/ios-filled/96/travel/scuba-diving.png"
+      },
+      "source": "https://icons8.com/icons/set/scuba-diving--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/scuba-diving.svg"
+    },
+    {
+      "id": "travel/scuba-mask",
+      "area": "travel",
+      "name": "scuba-mask",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/scuba-mask.png",
+        "96": "/icons8-library/ios-filled/96/travel/scuba-mask.png"
+      },
+      "source": "https://icons8.com/icons/set/scuba-mask--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/scuba-mask.svg"
+    },
+    {
+      "id": "travel/scuba-tank",
+      "area": "travel",
+      "name": "scuba-tank",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/scuba-tank.png",
+        "96": "/icons8-library/ios-filled/96/travel/scuba-tank.png"
+      },
+      "source": "https://icons8.com/icons/set/scuba-tank--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/scuba-tank.svg"
+    },
+    {
+      "id": "travel/sea-waves",
+      "area": "travel",
+      "name": "sea-waves",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/sea-waves.png",
+        "96": "/icons8-library/ios-filled/96/travel/sea-waves.png"
+      },
+      "source": "https://icons8.com/icons/set/sea-waves--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/sea-waves.svg"
+    },
+    {
+      "id": "travel/service-bell",
+      "area": "travel",
+      "name": "service-bell",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/service-bell.png",
+        "96": "/icons8-library/ios-filled/96/travel/service-bell.png"
+      },
+      "source": "https://icons8.com/icons/set/service-bell--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/service-bell.svg"
+    },
+    {
+      "id": "travel/sleeping-bag",
+      "area": "travel",
+      "name": "sleeping-bag",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/sleeping-bag.png",
+        "96": "/icons8-library/ios-filled/96/travel/sleeping-bag.png"
+      },
+      "source": "https://icons8.com/icons/set/sleeping-bag--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/sleeping-bag.svg"
+    },
+    {
+      "id": "travel/small-axe",
+      "area": "travel",
+      "name": "small-axe",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/small-axe.png",
+        "96": "/icons8-library/ios-filled/96/travel/small-axe.png"
+      },
+      "source": "https://icons8.com/icons/set/small-axe--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/small-axe.svg"
+    },
+    {
+      "id": "travel/souvenir-from-vacation",
+      "area": "travel",
+      "name": "souvenir-from-vacation",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/souvenir-from-vacation.png",
+        "96": "/icons8-library/ios-filled/96/travel/souvenir-from-vacation.png"
+      },
+      "source": "https://icons8.com/icons/set/souvenir-from-vacation--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/souvenir-from-vacation.svg"
+    },
+    {
+      "id": "travel/suitcase",
+      "area": "travel",
+      "name": "suitcase",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/suitcase.png",
+        "96": "/icons8-library/ios-filled/96/travel/suitcase.png"
+      },
+      "source": "https://icons8.com/icons/set/suitcase--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/suitcase.svg"
+    },
+    {
+      "id": "travel/sun-lounger",
+      "area": "travel",
+      "name": "sun-lounger",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/sun-lounger.png",
+        "96": "/icons8-library/ios-filled/96/travel/sun-lounger.png"
+      },
+      "source": "https://icons8.com/icons/set/sun-lounger--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/sun-lounger.svg"
+    },
+    {
+      "id": "travel/sunbathe",
+      "area": "travel",
+      "name": "sunbathe",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/sunbathe.png",
+        "96": "/icons8-library/ios-filled/96/travel/sunbathe.png"
+      },
+      "source": "https://icons8.com/icons/set/sunbathe--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/sunbathe.svg"
+    },
+    {
+      "id": "travel/tent",
+      "area": "travel",
+      "name": "tent",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/tent.png",
+        "96": "/icons8-library/ios-filled/96/travel/tent.png"
+      },
+      "source": "https://icons8.com/icons/set/tent--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/tent.svg"
+    },
+    {
+      "id": "travel/tipi-tent",
+      "area": "travel",
+      "name": "tipi-tent",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/tipi-tent.png",
+        "96": "/icons8-library/ios-filled/96/travel/tipi-tent.png"
+      },
+      "source": "https://icons8.com/icons/set/tipi-tent--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/tipi-tent.svg"
+    },
+    {
+      "id": "travel/tourist-female",
+      "area": "travel",
+      "name": "tourist-female",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/tourist-female.png",
+        "96": "/icons8-library/ios-filled/96/travel/tourist-female.png"
+      },
+      "source": "https://icons8.com/icons/set/tourist-female--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/tourist-female.svg"
+    },
+    {
+      "id": "travel/tourist-male",
+      "area": "travel",
+      "name": "tourist-male",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/tourist-male.png",
+        "96": "/icons8-library/ios-filled/96/travel/tourist-male.png"
+      },
+      "source": "https://icons8.com/icons/set/tourist-male--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/tourist-male.svg"
+    },
+    {
+      "id": "travel/tower",
+      "area": "travel",
+      "name": "tower",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/tower.png",
+        "96": "/icons8-library/ios-filled/96/travel/tower.png"
+      },
+      "source": "https://icons8.com/icons/set/tower--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/tower.svg"
+    },
+    {
+      "id": "travel/trail",
+      "area": "travel",
+      "name": "trail",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/trail.png",
+        "96": "/icons8-library/ios-filled/96/travel/trail.png"
+      },
+      "source": "https://icons8.com/icons/set/trail--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/trail.svg"
+    },
+    {
+      "id": "travel/trangia-stove",
+      "area": "travel",
+      "name": "trangia-stove",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/trangia-stove.png",
+        "96": "/icons8-library/ios-filled/96/travel/trangia-stove.png"
+      },
+      "source": "https://icons8.com/icons/set/trangia-stove--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/trangia-stove.svg"
+    },
+    {
+      "id": "travel/trave-diary",
+      "area": "travel",
+      "name": "trave-diary",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/trave-diary.png",
+        "96": "/icons8-library/ios-filled/96/travel/trave-diary.png"
+      },
+      "source": "https://icons8.com/icons/set/trave-diary--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/trave-diary.svg"
+    },
+    {
+      "id": "travel/travel-card",
+      "area": "travel",
+      "name": "travel-card",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/travel-card.png",
+        "96": "/icons8-library/ios-filled/96/travel/travel-card.png"
+      },
+      "source": "https://icons8.com/icons/set/travel-card--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/travel-card.svg"
+    },
+    {
+      "id": "travel/travel-insurance",
+      "area": "travel",
+      "name": "travel-insurance",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/travel-insurance.png",
+        "96": "/icons8-library/ios-filled/96/travel/travel-insurance.png"
+      },
+      "source": "https://icons8.com/icons/set/travel-insurance--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/travel-insurance.svg"
+    },
+    {
+      "id": "travel/travelator",
+      "area": "travel",
+      "name": "travelator",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/travelator.png",
+        "96": "/icons8-library/ios-filled/96/travel/travelator.png"
+      },
+      "source": "https://icons8.com/icons/set/travelator--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/travelator.svg"
+    },
+    {
+      "id": "travel/tropics",
+      "area": "travel",
+      "name": "tropics",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/tropics.png",
+        "96": "/icons8-library/ios-filled/96/travel/tropics.png"
+      },
+      "source": "https://icons8.com/icons/set/tropics--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/tropics.svg"
+    },
+    {
+      "id": "travel/unpack-luggage",
+      "area": "travel",
+      "name": "unpack-luggage",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/unpack-luggage.png",
+        "96": "/icons8-library/ios-filled/96/travel/unpack-luggage.png"
+      },
+      "source": "https://icons8.com/icons/set/unpack-luggage--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/unpack-luggage.svg"
+    },
+    {
+      "id": "travel/valet-parking",
+      "area": "travel",
+      "name": "valet-parking",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/valet-parking.png",
+        "96": "/icons8-library/ios-filled/96/travel/valet-parking.png"
+      },
+      "source": "https://icons8.com/icons/set/valet-parking--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/valet-parking.svg"
+    },
+    {
+      "id": "travel/valet",
+      "area": "travel",
+      "name": "valet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/valet.png",
+        "96": "/icons8-library/ios-filled/96/travel/valet.png"
+      },
+      "source": "https://icons8.com/icons/set/valet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/valet.svg"
+    },
+    {
+      "id": "travel/valley",
+      "area": "travel",
+      "name": "valley",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/valley.png",
+        "96": "/icons8-library/ios-filled/96/travel/valley.png"
+      },
+      "source": "https://icons8.com/icons/set/valley--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/valley.svg"
+    },
+    {
+      "id": "travel/waiting-room",
+      "area": "travel",
+      "name": "waiting-room",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/waiting-room.png",
+        "96": "/icons8-library/ios-filled/96/travel/waiting-room.png"
+      },
+      "source": "https://icons8.com/icons/set/waiting-room--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/waiting-room.svg"
+    },
+    {
+      "id": "travel/walking-bridge",
+      "area": "travel",
+      "name": "walking-bridge",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/walking-bridge.png",
+        "96": "/icons8-library/ios-filled/96/travel/walking-bridge.png"
+      },
+      "source": "https://icons8.com/icons/set/walking-bridge--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/walking-bridge.svg"
+    },
+    {
+      "id": "travel/water-gun",
+      "area": "travel",
+      "name": "water-gun",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/water-gun.png",
+        "96": "/icons8-library/ios-filled/96/travel/water-gun.png"
+      },
+      "source": "https://icons8.com/icons/set/water-gun--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/water-gun.svg"
+    },
+    {
+      "id": "travel/waterfall",
+      "area": "travel",
+      "name": "waterfall",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/waterfall.png",
+        "96": "/icons8-library/ios-filled/96/travel/waterfall.png"
+      },
+      "source": "https://icons8.com/icons/set/waterfall--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/waterfall.svg"
+    },
+    {
+      "id": "travel/wine-tour",
+      "area": "travel",
+      "name": "wine-tour",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/wine-tour.png",
+        "96": "/icons8-library/ios-filled/96/travel/wine-tour.png"
+      },
+      "source": "https://icons8.com/icons/set/wine-tour--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/wine-tour.svg"
+    },
+    {
+      "id": "travel/wobbler-lure",
+      "area": "travel",
+      "name": "wobbler-lure",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/wobbler-lure.png",
+        "96": "/icons8-library/ios-filled/96/travel/wobbler-lure.png"
+      },
+      "source": "https://icons8.com/icons/set/wobbler-lure--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/wobbler-lure.svg"
+    },
+    {
+      "id": "travel/woman-sunbathing",
+      "area": "travel",
+      "name": "woman-sunbathing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/woman-sunbathing.png",
+        "96": "/icons8-library/ios-filled/96/travel/woman-sunbathing.png"
+      },
+      "source": "https://icons8.com/icons/set/woman-sunbathing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/woman-sunbathing.svg"
+    },
+    {
+      "id": "travel/yellowstone",
+      "area": "travel",
+      "name": "yellowstone",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/travel/yellowstone.png",
+        "96": "/icons8-library/ios-filled/96/travel/yellowstone.png"
+      },
+      "source": "https://icons8.com/icons/set/yellowstone--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/travel/yellowstone.svg"
     }
   ]
 }

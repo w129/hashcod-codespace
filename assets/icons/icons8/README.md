@@ -1,6 +1,6 @@
 # Iconos Icons8 (iOS relleno)
 
-78 iconos del estilo **iOS Filled** de [Icons8](https://icons8.com): PNG en 48 y 96 px, y **SVG** vectorizado de cada uno (color `currentColor`, escala a cualquier tamaño).
+297 iconos del estilo **iOS Filled** de [Icons8](https://icons8.com): PNG en 48 y 96 px, y **SVG** vectorizado de cada uno (color `currentColor`, escala a cualquier tamaño).
 
 **Atribución obligatoria:** `Icons by Icons8` con enlace a https://icons8.com, visible en la plataforma (footer o créditos).
 
@@ -14,7 +14,9 @@ ios-filled/
 icons.json   ← lista de todos los iconos con sus rutas
 ```
 
-Áreas: `criptografia`, `identidad`, `desarrollo`, `ia-comercio`.
+Áreas: `interfaz`, `criptografia`, `identidad`, `desarrollo`, `ia-comercio`, `marca-redes`, `archivos` y `ciencias-*` (matemáticas, física, química, biología, tierra-espacio, computación, ingeniería, sociales).
+
+Ilustraciones originales en SVG (estilo Notion Line Art): `assets/illustrations/icons8/`.
 
 ## Uso
 

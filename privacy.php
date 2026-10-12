@@ -427,7 +427,7 @@ function privacy_h(string $value): string {
         <section id="third-party-credits" class="legal-references" aria-labelledby="credits-title">
             <h2 id="credits-title">Créditos de terceros</h2>
             <ul>
-                <li>Iconos de la plataforma: <a href="https://icons8.com" target="_blank" rel="noopener noreferrer">Icons by Icons8</a>.</li>
+                <li>Iconos e ilustraciones de la plataforma: <a href="https://icons8.com" target="_blank" rel="noopener noreferrer">Icons8</a>.</li>
             </ul>
         </section>
     </article>

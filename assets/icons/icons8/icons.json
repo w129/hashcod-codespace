@@ -2,8 +2,1664 @@
   "provider": "Icons8",
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "style": "ios-filled",
-  "count": 78,
+  "count": 297,
   "icons": [
+    {
+      "id": "archivos/audio-file",
+      "area": "archivos",
+      "name": "audio-file",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/archivos/audio-file.png",
+        "96": "/assets/icons/icons8/ios-filled/96/archivos/audio-file.png"
+      },
+      "source": "https://icons8.com/icons/set/audio-file--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/archivos/audio-file.svg"
+    },
+    {
+      "id": "archivos/csv",
+      "area": "archivos",
+      "name": "csv",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/archivos/csv.png",
+        "96": "/assets/icons/icons8/ios-filled/96/archivos/csv.png"
+      },
+      "source": "https://icons8.com/icons/set/csv--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/archivos/csv.svg"
+    },
+    {
+      "id": "archivos/html-filetype",
+      "area": "archivos",
+      "name": "html-filetype",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/archivos/html-filetype.png",
+        "96": "/assets/icons/icons8/ios-filled/96/archivos/html-filetype.png"
+      },
+      "source": "https://icons8.com/icons/set/html-filetype--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/archivos/html-filetype.svg"
+    },
+    {
+      "id": "archivos/image-file",
+      "area": "archivos",
+      "name": "image-file",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/archivos/image-file.png",
+        "96": "/assets/icons/icons8/ios-filled/96/archivos/image-file.png"
+      },
+      "source": "https://icons8.com/icons/set/image-file--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/archivos/image-file.svg"
+    },
+    {
+      "id": "archivos/json",
+      "area": "archivos",
+      "name": "json",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/archivos/json.png",
+        "96": "/assets/icons/icons8/ios-filled/96/archivos/json.png"
+      },
+      "source": "https://icons8.com/icons/set/json--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/archivos/json.svg"
+    },
+    {
+      "id": "archivos/markdown",
+      "area": "archivos",
+      "name": "markdown",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/archivos/markdown.png",
+        "96": "/assets/icons/icons8/ios-filled/96/archivos/markdown.png"
+      },
+      "source": "https://icons8.com/icons/set/markdown--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/archivos/markdown.svg"
+    },
+    {
+      "id": "archivos/ms-excel",
+      "area": "archivos",
+      "name": "ms-excel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/archivos/ms-excel.png",
+        "96": "/assets/icons/icons8/ios-filled/96/archivos/ms-excel.png"
+      },
+      "source": "https://icons8.com/icons/set/ms-excel--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/archivos/ms-excel.svg"
+    },
+    {
+      "id": "archivos/pdf",
+      "area": "archivos",
+      "name": "pdf",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/archivos/pdf.png",
+        "96": "/assets/icons/icons8/ios-filled/96/archivos/pdf.png"
+      },
+      "source": "https://icons8.com/icons/set/pdf--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/archivos/pdf.svg"
+    },
+    {
+      "id": "archivos/png",
+      "area": "archivos",
+      "name": "png",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/archivos/png.png",
+        "96": "/assets/icons/icons8/ios-filled/96/archivos/png.png"
+      },
+      "source": "https://icons8.com/icons/set/png--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/archivos/png.svg"
+    },
+    {
+      "id": "archivos/txt",
+      "area": "archivos",
+      "name": "txt",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/archivos/txt.png",
+        "96": "/assets/icons/icons8/ios-filled/96/archivos/txt.png"
+      },
+      "source": "https://icons8.com/icons/set/txt--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/archivos/txt.svg"
+    },
+    {
+      "id": "archivos/video-file",
+      "area": "archivos",
+      "name": "video-file",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/archivos/video-file.png",
+        "96": "/assets/icons/icons8/ios-filled/96/archivos/video-file.png"
+      },
+      "source": "https://icons8.com/icons/set/video-file--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/archivos/video-file.svg"
+    },
+    {
+      "id": "archivos/word",
+      "area": "archivos",
+      "name": "word",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/archivos/word.png",
+        "96": "/assets/icons/icons8/ios-filled/96/archivos/word.png"
+      },
+      "source": "https://icons8.com/icons/set/word--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/archivos/word.svg"
+    },
+    {
+      "id": "archivos/xml",
+      "area": "archivos",
+      "name": "xml",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/archivos/xml.png",
+        "96": "/assets/icons/icons8/ios-filled/96/archivos/xml.png"
+      },
+      "source": "https://icons8.com/icons/set/xml--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/archivos/xml.svg"
+    },
+    {
+      "id": "archivos/zip",
+      "area": "archivos",
+      "name": "zip",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/archivos/zip.png",
+        "96": "/assets/icons/icons8/ios-filled/96/archivos/zip.png"
+      },
+      "source": "https://icons8.com/icons/set/zip--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/archivos/zip.svg"
+    },
+    {
+      "id": "ciencias-biologia/bacteria",
+      "area": "ciencias-biologia",
+      "name": "bacteria",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-biologia/bacteria.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-biologia/bacteria.png"
+      },
+      "source": "https://icons8.com/icons/set/bacteria--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-biologia/bacteria.svg"
+    },
+    {
+      "id": "ciencias-biologia/biology-book",
+      "area": "ciencias-biologia",
+      "name": "biology-book",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-biologia/biology-book.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-biologia/biology-book.png"
+      },
+      "source": "https://icons8.com/icons/set/biology-book--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-biologia/biology-book.svg"
+    },
+    {
+      "id": "ciencias-biologia/butterfly",
+      "area": "ciencias-biologia",
+      "name": "butterfly",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-biologia/butterfly.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-biologia/butterfly.png"
+      },
+      "source": "https://icons8.com/icons/set/butterfly--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-biologia/butterfly.svg"
+    },
+    {
+      "id": "ciencias-biologia/deciduous-tree",
+      "area": "ciencias-biologia",
+      "name": "deciduous-tree",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-biologia/deciduous-tree.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-biologia/deciduous-tree.png"
+      },
+      "source": "https://icons8.com/icons/set/deciduous-tree--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-biologia/deciduous-tree.svg"
+    },
+    {
+      "id": "ciencias-biologia/dna-helix",
+      "area": "ciencias-biologia",
+      "name": "dna-helix",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-biologia/dna-helix.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-biologia/dna-helix.png"
+      },
+      "source": "https://icons8.com/icons/set/dna-helix--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-biologia/dna-helix.svg"
+    },
+    {
+      "id": "ciencias-biologia/erythrocytes",
+      "area": "ciencias-biologia",
+      "name": "erythrocytes",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-biologia/erythrocytes.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-biologia/erythrocytes.png"
+      },
+      "source": "https://icons8.com/icons/set/erythrocytes--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-biologia/erythrocytes.svg"
+    },
+    {
+      "id": "ciencias-biologia/heart-with-pulse",
+      "area": "ciencias-biologia",
+      "name": "heart-with-pulse",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-biologia/heart-with-pulse.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-biologia/heart-with-pulse.png"
+      },
+      "source": "https://icons8.com/icons/set/heart-with-pulse--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-biologia/heart-with-pulse.svg"
+    },
+    {
+      "id": "ciencias-biologia/leaf",
+      "area": "ciencias-biologia",
+      "name": "leaf",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-biologia/leaf.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-biologia/leaf.png"
+      },
+      "source": "https://icons8.com/icons/set/leaf--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-biologia/leaf.svg"
+    },
+    {
+      "id": "ciencias-biologia/lungs",
+      "area": "ciencias-biologia",
+      "name": "lungs",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-biologia/lungs.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-biologia/lungs.png"
+      },
+      "source": "https://icons8.com/icons/set/lungs--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-biologia/lungs.svg"
+    },
+    {
+      "id": "ciencias-biologia/microscope",
+      "area": "ciencias-biologia",
+      "name": "microscope",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-biologia/microscope.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-biologia/microscope.png"
+      },
+      "source": "https://icons8.com/icons/set/microscope--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-biologia/microscope.svg"
+    },
+    {
+      "id": "ciencias-biologia/pill",
+      "area": "ciencias-biologia",
+      "name": "pill",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-biologia/pill.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-biologia/pill.png"
+      },
+      "source": "https://icons8.com/icons/set/pill--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-biologia/pill.svg"
+    },
+    {
+      "id": "ciencias-biologia/potted-plant",
+      "area": "ciencias-biologia",
+      "name": "potted-plant",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-biologia/potted-plant.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-biologia/potted-plant.png"
+      },
+      "source": "https://icons8.com/icons/set/potted-plant--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-biologia/potted-plant.svg"
+    },
+    {
+      "id": "ciencias-biologia/skeleton",
+      "area": "ciencias-biologia",
+      "name": "skeleton",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-biologia/skeleton.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-biologia/skeleton.png"
+      },
+      "source": "https://icons8.com/icons/set/skeleton--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-biologia/skeleton.svg"
+    },
+    {
+      "id": "ciencias-biologia/stethoscope",
+      "area": "ciencias-biologia",
+      "name": "stethoscope",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-biologia/stethoscope.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-biologia/stethoscope.png"
+      },
+      "source": "https://icons8.com/icons/set/stethoscope--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-biologia/stethoscope.svg"
+    },
+    {
+      "id": "ciencias-biologia/syringe",
+      "area": "ciencias-biologia",
+      "name": "syringe",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-biologia/syringe.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-biologia/syringe.png"
+      },
+      "source": "https://icons8.com/icons/set/syringe--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-biologia/syringe.svg"
+    },
+    {
+      "id": "ciencias-biologia/virus",
+      "area": "ciencias-biologia",
+      "name": "virus",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-biologia/virus.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-biologia/virus.png"
+      },
+      "source": "https://icons8.com/icons/set/virus--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-biologia/virus.svg"
+    },
+    {
+      "id": "ciencias-computacion/base-64",
+      "area": "ciencias-computacion",
+      "name": "base-64",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-computacion/base-64.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-computacion/base-64.png"
+      },
+      "source": "https://icons8.com/icons/set/base-64--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-computacion/base-64.svg"
+    },
+    {
+      "id": "ciencias-computacion/flow-chart",
+      "area": "ciencias-computacion",
+      "name": "flow-chart",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-computacion/flow-chart.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-computacion/flow-chart.png"
+      },
+      "source": "https://icons8.com/icons/set/flow-chart--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-computacion/flow-chart.svg"
+    },
+    {
+      "id": "ciencias-computacion/hdd",
+      "area": "ciencias-computacion",
+      "name": "hdd",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-computacion/hdd.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-computacion/hdd.png"
+      },
+      "source": "https://icons8.com/icons/set/hdd--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-computacion/hdd.svg"
+    },
+    {
+      "id": "ciencias-computacion/keyboard",
+      "area": "ciencias-computacion",
+      "name": "keyboard",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-computacion/keyboard.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-computacion/keyboard.png"
+      },
+      "source": "https://icons8.com/icons/set/keyboard--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-computacion/keyboard.svg"
+    },
+    {
+      "id": "ciencias-computacion/laptop",
+      "area": "ciencias-computacion",
+      "name": "laptop",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-computacion/laptop.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-computacion/laptop.png"
+      },
+      "source": "https://icons8.com/icons/set/laptop--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-computacion/laptop.svg"
+    },
+    {
+      "id": "ciencias-computacion/memory-slot",
+      "area": "ciencias-computacion",
+      "name": "memory-slot",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-computacion/memory-slot.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-computacion/memory-slot.png"
+      },
+      "source": "https://icons8.com/icons/set/memory-slot--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-computacion/memory-slot.svg"
+    },
+    {
+      "id": "ciencias-computacion/monitor",
+      "area": "ciencias-computacion",
+      "name": "monitor",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-computacion/monitor.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-computacion/monitor.png"
+      },
+      "source": "https://icons8.com/icons/set/monitor--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-computacion/monitor.svg"
+    },
+    {
+      "id": "ciencias-computacion/network",
+      "area": "ciencias-computacion",
+      "name": "network",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-computacion/network.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-computacion/network.png"
+      },
+      "source": "https://icons8.com/icons/set/network--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-computacion/network.svg"
+    },
+    {
+      "id": "ciencias-computacion/processor",
+      "area": "ciencias-computacion",
+      "name": "processor",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-computacion/processor.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-computacion/processor.png"
+      },
+      "source": "https://icons8.com/icons/set/processor--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-computacion/processor.svg"
+    },
+    {
+      "id": "ciencias-computacion/sorting-arrows",
+      "area": "ciencias-computacion",
+      "name": "sorting-arrows",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-computacion/sorting-arrows.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-computacion/sorting-arrows.png"
+      },
+      "source": "https://icons8.com/icons/set/sorting-arrows--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-computacion/sorting-arrows.svg"
+    },
+    {
+      "id": "ciencias-computacion/ssd",
+      "area": "ciencias-computacion",
+      "name": "ssd",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-computacion/ssd.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-computacion/ssd.png"
+      },
+      "source": "https://icons8.com/icons/set/ssd--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-computacion/ssd.svg"
+    },
+    {
+      "id": "ciencias-computacion/tree-structure",
+      "area": "ciencias-computacion",
+      "name": "tree-structure",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-computacion/tree-structure.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-computacion/tree-structure.png"
+      },
+      "source": "https://icons8.com/icons/set/tree-structure--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-computacion/tree-structure.svg"
+    },
+    {
+      "id": "ciencias-computacion/variable",
+      "area": "ciencias-computacion",
+      "name": "variable",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-computacion/variable.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-computacion/variable.png"
+      },
+      "source": "https://icons8.com/icons/set/variable--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-computacion/variable.svg"
+    },
+    {
+      "id": "ciencias-computacion/wifi",
+      "area": "ciencias-computacion",
+      "name": "wifi",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-computacion/wifi.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-computacion/wifi.png"
+      },
+      "source": "https://icons8.com/icons/set/wifi--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-computacion/wifi.svg"
+    },
+    {
+      "id": "ciencias-computacion/workflow",
+      "area": "ciencias-computacion",
+      "name": "workflow",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-computacion/workflow.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-computacion/workflow.png"
+      },
+      "source": "https://icons8.com/icons/set/workflow--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-computacion/workflow.svg"
+    },
+    {
+      "id": "ciencias-fisica/audio-wave",
+      "area": "ciencias-fisica",
+      "name": "audio-wave",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-fisica/audio-wave.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-fisica/audio-wave.png"
+      },
+      "source": "https://icons8.com/icons/set/audio-wave--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-fisica/audio-wave.svg"
+    },
+    {
+      "id": "ciencias-fisica/einstein",
+      "area": "ciencias-fisica",
+      "name": "einstein",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-fisica/einstein.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-fisica/einstein.png"
+      },
+      "source": "https://icons8.com/icons/set/einstein--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-fisica/einstein.svg"
+    },
+    {
+      "id": "ciencias-fisica/electricity",
+      "area": "ciencias-fisica",
+      "name": "electricity",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-fisica/electricity.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-fisica/electricity.png"
+      },
+      "source": "https://icons8.com/icons/set/electricity--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-fisica/electricity.svg"
+    },
+    {
+      "id": "ciencias-fisica/light",
+      "area": "ciencias-fisica",
+      "name": "light",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-fisica/light.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-fisica/light.png"
+      },
+      "source": "https://icons8.com/icons/set/light--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-fisica/light.svg"
+    },
+    {
+      "id": "ciencias-fisica/lightning-bolt",
+      "area": "ciencias-fisica",
+      "name": "lightning-bolt",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-fisica/lightning-bolt.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-fisica/lightning-bolt.png"
+      },
+      "source": "https://icons8.com/icons/set/lightning-bolt--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-fisica/lightning-bolt.svg"
+    },
+    {
+      "id": "ciencias-fisica/magnet",
+      "area": "ciencias-fisica",
+      "name": "magnet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-fisica/magnet.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-fisica/magnet.png"
+      },
+      "source": "https://icons8.com/icons/set/magnet--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-fisica/magnet.svg"
+    },
+    {
+      "id": "ciencias-fisica/nuclear",
+      "area": "ciencias-fisica",
+      "name": "nuclear",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-fisica/nuclear.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-fisica/nuclear.png"
+      },
+      "source": "https://icons8.com/icons/set/nuclear--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-fisica/nuclear.svg"
+    },
+    {
+      "id": "ciencias-fisica/physics",
+      "area": "ciencias-fisica",
+      "name": "physics",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-fisica/physics.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-fisica/physics.png"
+      },
+      "source": "https://icons8.com/icons/set/physics--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-fisica/physics.svg"
+    },
+    {
+      "id": "ciencias-fisica/prism",
+      "area": "ciencias-fisica",
+      "name": "prism",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-fisica/prism.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-fisica/prism.png"
+      },
+      "source": "https://icons8.com/icons/set/prism--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-fisica/prism.svg"
+    },
+    {
+      "id": "ciencias-fisica/radio-active",
+      "area": "ciencias-fisica",
+      "name": "radio-active",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-fisica/radio-active.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-fisica/radio-active.png"
+      },
+      "source": "https://icons8.com/icons/set/radio-active--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-fisica/radio-active.svg"
+    },
+    {
+      "id": "ciencias-fisica/speed",
+      "area": "ciencias-fisica",
+      "name": "speed",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-fisica/speed.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-fisica/speed.png"
+      },
+      "source": "https://icons8.com/icons/set/speed--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-fisica/speed.svg"
+    },
+    {
+      "id": "ciencias-fisica/thermometer",
+      "area": "ciencias-fisica",
+      "name": "thermometer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-fisica/thermometer.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-fisica/thermometer.png"
+      },
+      "source": "https://icons8.com/icons/set/thermometer--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-fisica/thermometer.svg"
+    },
+    {
+      "id": "ciencias-fisica/wave-lines",
+      "area": "ciencias-fisica",
+      "name": "wave-lines",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-fisica/wave-lines.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-fisica/wave-lines.png"
+      },
+      "source": "https://icons8.com/icons/set/wave-lines--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-fisica/wave-lines.svg"
+    },
+    {
+      "id": "ciencias-fisica/weight",
+      "area": "ciencias-fisica",
+      "name": "weight",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-fisica/weight.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-fisica/weight.png"
+      },
+      "source": "https://icons8.com/icons/set/weight--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-fisica/weight.svg"
+    },
+    {
+      "id": "ciencias-ingenieria/3d-printer",
+      "area": "ciencias-ingenieria",
+      "name": "3d-printer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-ingenieria/3d-printer.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-ingenieria/3d-printer.png"
+      },
+      "source": "https://icons8.com/icons/set/3d-printer--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-ingenieria/3d-printer.svg"
+    },
+    {
+      "id": "ciencias-ingenieria/blueprint",
+      "area": "ciencias-ingenieria",
+      "name": "blueprint",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-ingenieria/blueprint.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-ingenieria/blueprint.png"
+      },
+      "source": "https://icons8.com/icons/set/blueprint--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-ingenieria/blueprint.svg"
+    },
+    {
+      "id": "ciencias-ingenieria/circuit",
+      "area": "ciencias-ingenieria",
+      "name": "circuit",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-ingenieria/circuit.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-ingenieria/circuit.png"
+      },
+      "source": "https://icons8.com/icons/set/circuit--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-ingenieria/circuit.svg"
+    },
+    {
+      "id": "ciencias-ingenieria/drone",
+      "area": "ciencias-ingenieria",
+      "name": "drone",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-ingenieria/drone.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-ingenieria/drone.png"
+      },
+      "source": "https://icons8.com/icons/set/drone--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-ingenieria/drone.svg"
+    },
+    {
+      "id": "ciencias-ingenieria/electronics",
+      "area": "ciencias-ingenieria",
+      "name": "electronics",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-ingenieria/electronics.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-ingenieria/electronics.png"
+      },
+      "source": "https://icons8.com/icons/set/electronics--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-ingenieria/electronics.svg"
+    },
+    {
+      "id": "ciencias-ingenieria/engine",
+      "area": "ciencias-ingenieria",
+      "name": "engine",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-ingenieria/engine.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-ingenieria/engine.png"
+      },
+      "source": "https://icons8.com/icons/set/engine--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-ingenieria/engine.svg"
+    },
+    {
+      "id": "ciencias-ingenieria/factory",
+      "area": "ciencias-ingenieria",
+      "name": "factory",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-ingenieria/factory.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-ingenieria/factory.png"
+      },
+      "source": "https://icons8.com/icons/set/factory--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-ingenieria/factory.svg"
+    },
+    {
+      "id": "ciencias-ingenieria/full-battery",
+      "area": "ciencias-ingenieria",
+      "name": "full-battery",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-ingenieria/full-battery.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-ingenieria/full-battery.png"
+      },
+      "source": "https://icons8.com/icons/set/full-battery--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-ingenieria/full-battery.svg"
+    },
+    {
+      "id": "ciencias-ingenieria/gears",
+      "area": "ciencias-ingenieria",
+      "name": "gears",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-ingenieria/gears.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-ingenieria/gears.png"
+      },
+      "source": "https://icons8.com/icons/set/gears--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-ingenieria/gears.svg"
+    },
+    {
+      "id": "ciencias-ingenieria/hammer",
+      "area": "ciencias-ingenieria",
+      "name": "hammer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-ingenieria/hammer.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-ingenieria/hammer.png"
+      },
+      "source": "https://icons8.com/icons/set/hammer--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-ingenieria/hammer.svg"
+    },
+    {
+      "id": "ciencias-ingenieria/plug",
+      "area": "ciencias-ingenieria",
+      "name": "plug",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-ingenieria/plug.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-ingenieria/plug.png"
+      },
+      "source": "https://icons8.com/icons/set/plug--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-ingenieria/plug.svg"
+    },
+    {
+      "id": "ciencias-ingenieria/resistor",
+      "area": "ciencias-ingenieria",
+      "name": "resistor",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-ingenieria/resistor.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-ingenieria/resistor.png"
+      },
+      "source": "https://icons8.com/icons/set/resistor--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-ingenieria/resistor.svg"
+    },
+    {
+      "id": "ciencias-ingenieria/screwdriver",
+      "area": "ciencias-ingenieria",
+      "name": "screwdriver",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-ingenieria/screwdriver.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-ingenieria/screwdriver.png"
+      },
+      "source": "https://icons8.com/icons/set/screwdriver--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-ingenieria/screwdriver.svg"
+    },
+    {
+      "id": "ciencias-ingenieria/sensor",
+      "area": "ciencias-ingenieria",
+      "name": "sensor",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-ingenieria/sensor.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-ingenieria/sensor.png"
+      },
+      "source": "https://icons8.com/icons/set/sensor--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-ingenieria/sensor.svg"
+    },
+    {
+      "id": "ciencias-ingenieria/solar-panel",
+      "area": "ciencias-ingenieria",
+      "name": "solar-panel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-ingenieria/solar-panel.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-ingenieria/solar-panel.png"
+      },
+      "source": "https://icons8.com/icons/set/solar-panel--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-ingenieria/solar-panel.svg"
+    },
+    {
+      "id": "ciencias-ingenieria/wrench",
+      "area": "ciencias-ingenieria",
+      "name": "wrench",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-ingenieria/wrench.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-ingenieria/wrench.png"
+      },
+      "source": "https://icons8.com/icons/set/wrench--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-ingenieria/wrench.svg"
+    },
+    {
+      "id": "ciencias-matematicas/bar-chart",
+      "area": "ciencias-matematicas",
+      "name": "bar-chart",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-matematicas/bar-chart.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-matematicas/bar-chart.png"
+      },
+      "source": "https://icons8.com/icons/set/bar-chart--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-matematicas/bar-chart.svg"
+    },
+    {
+      "id": "ciencias-matematicas/calculator",
+      "area": "ciencias-matematicas",
+      "name": "calculator",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-matematicas/calculator.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-matematicas/calculator.png"
+      },
+      "source": "https://icons8.com/icons/set/calculator--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-matematicas/calculator.svg"
+    },
+    {
+      "id": "ciencias-matematicas/dice",
+      "area": "ciencias-matematicas",
+      "name": "dice",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-matematicas/dice.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-matematicas/dice.png"
+      },
+      "source": "https://icons8.com/icons/set/dice--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-matematicas/dice.svg"
+    },
+    {
+      "id": "ciencias-matematicas/graph",
+      "area": "ciencias-matematicas",
+      "name": "graph",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-matematicas/graph.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-matematicas/graph.png"
+      },
+      "source": "https://icons8.com/icons/set/graph--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-matematicas/graph.svg"
+    },
+    {
+      "id": "ciencias-matematicas/infinity",
+      "area": "ciencias-matematicas",
+      "name": "infinity",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-matematicas/infinity.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-matematicas/infinity.png"
+      },
+      "source": "https://icons8.com/icons/set/infinity--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-matematicas/infinity.svg"
+    },
+    {
+      "id": "ciencias-matematicas/integral",
+      "area": "ciencias-matematicas",
+      "name": "integral",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-matematicas/integral.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-matematicas/integral.png"
+      },
+      "source": "https://icons8.com/icons/set/integral--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-matematicas/integral.svg"
+    },
+    {
+      "id": "ciencias-matematicas/line-chart",
+      "area": "ciencias-matematicas",
+      "name": "line-chart",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-matematicas/line-chart.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-matematicas/line-chart.png"
+      },
+      "source": "https://icons8.com/icons/set/line-chart--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-matematicas/line-chart.svg"
+    },
+    {
+      "id": "ciencias-matematicas/measurement-tool",
+      "area": "ciencias-matematicas",
+      "name": "measurement-tool",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-matematicas/measurement-tool.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-matematicas/measurement-tool.png"
+      },
+      "source": "https://icons8.com/icons/set/measurement-tool--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-matematicas/measurement-tool.svg"
+    },
+    {
+      "id": "ciencias-matematicas/metamorphose",
+      "area": "ciencias-matematicas",
+      "name": "metamorphose",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-matematicas/metamorphose.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-matematicas/metamorphose.png"
+      },
+      "source": "https://icons8.com/icons/set/metamorphose--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-matematicas/metamorphose.svg"
+    },
+    {
+      "id": "ciencias-matematicas/percentage",
+      "area": "ciencias-matematicas",
+      "name": "percentage",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-matematicas/percentage.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-matematicas/percentage.png"
+      },
+      "source": "https://icons8.com/icons/set/percentage--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-matematicas/percentage.svg"
+    },
+    {
+      "id": "ciencias-matematicas/pi",
+      "area": "ciencias-matematicas",
+      "name": "pi",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-matematicas/pi.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-matematicas/pi.png"
+      },
+      "source": "https://icons8.com/icons/set/pi--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-matematicas/pi.svg"
+    },
+    {
+      "id": "ciencias-matematicas/pie-chart",
+      "area": "ciencias-matematicas",
+      "name": "pie-chart",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-matematicas/pie-chart.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-matematicas/pie-chart.png"
+      },
+      "source": "https://icons8.com/icons/set/pie-chart--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-matematicas/pie-chart.svg"
+    },
+    {
+      "id": "ciencias-matematicas/plus-minus",
+      "area": "ciencias-matematicas",
+      "name": "plus-minus",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-matematicas/plus-minus.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-matematicas/plus-minus.png"
+      },
+      "source": "https://icons8.com/icons/set/plus-minus--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-matematicas/plus-minus.svg"
+    },
+    {
+      "id": "ciencias-matematicas/ruler",
+      "area": "ciencias-matematicas",
+      "name": "ruler",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-matematicas/ruler.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-matematicas/ruler.png"
+      },
+      "source": "https://icons8.com/icons/set/ruler--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-matematicas/ruler.svg"
+    },
+    {
+      "id": "ciencias-matematicas/sigma",
+      "area": "ciencias-matematicas",
+      "name": "sigma",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-matematicas/sigma.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-matematicas/sigma.png"
+      },
+      "source": "https://icons8.com/icons/set/sigma--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-matematicas/sigma.svg"
+    },
+    {
+      "id": "ciencias-matematicas/square-root",
+      "area": "ciencias-matematicas",
+      "name": "square-root",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-matematicas/square-root.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-matematicas/square-root.png"
+      },
+      "source": "https://icons8.com/icons/set/square-root--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-matematicas/square-root.svg"
+    },
+    {
+      "id": "ciencias-matematicas/statistics",
+      "area": "ciencias-matematicas",
+      "name": "statistics",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-matematicas/statistics.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-matematicas/statistics.png"
+      },
+      "source": "https://icons8.com/icons/set/statistics--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-matematicas/statistics.svg"
+    },
+    {
+      "id": "ciencias-quimica/acid-flask",
+      "area": "ciencias-quimica",
+      "name": "acid-flask",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-quimica/acid-flask.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-quimica/acid-flask.png"
+      },
+      "source": "https://icons8.com/icons/set/acid-flask--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-quimica/acid-flask.svg"
+    },
+    {
+      "id": "ciencias-quimica/bunsen-burner",
+      "area": "ciencias-quimica",
+      "name": "bunsen-burner",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-quimica/bunsen-burner.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-quimica/bunsen-burner.png"
+      },
+      "source": "https://icons8.com/icons/set/bunsen-burner--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-quimica/bunsen-burner.svg"
+    },
+    {
+      "id": "ciencias-quimica/carbon",
+      "area": "ciencias-quimica",
+      "name": "carbon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-quimica/carbon.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-quimica/carbon.png"
+      },
+      "source": "https://icons8.com/icons/set/carbon--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-quimica/carbon.svg"
+    },
+    {
+      "id": "ciencias-quimica/chemistry-book",
+      "area": "ciencias-quimica",
+      "name": "chemistry-book",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-quimica/chemistry-book.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-quimica/chemistry-book.png"
+      },
+      "source": "https://icons8.com/icons/set/chemistry-book--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-quimica/chemistry-book.svg"
+    },
+    {
+      "id": "ciencias-quimica/fire-element",
+      "area": "ciencias-quimica",
+      "name": "fire-element",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-quimica/fire-element.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-quimica/fire-element.png"
+      },
+      "source": "https://icons8.com/icons/set/fire-element--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-quimica/fire-element.svg"
+    },
+    {
+      "id": "ciencias-quimica/gas-industry",
+      "area": "ciencias-quimica",
+      "name": "gas-industry",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-quimica/gas-industry.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-quimica/gas-industry.png"
+      },
+      "source": "https://icons8.com/icons/set/gas-industry--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-quimica/gas-industry.svg"
+    },
+    {
+      "id": "ciencias-quimica/h2o-molecule",
+      "area": "ciencias-quimica",
+      "name": "h2o-molecule",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-quimica/h2o-molecule.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-quimica/h2o-molecule.png"
+      },
+      "source": "https://icons8.com/icons/set/h2o-molecule--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-quimica/h2o-molecule.svg"
+    },
+    {
+      "id": "ciencias-quimica/lab-items",
+      "area": "ciencias-quimica",
+      "name": "lab-items",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-quimica/lab-items.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-quimica/lab-items.png"
+      },
+      "source": "https://icons8.com/icons/set/lab-items--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-quimica/lab-items.svg"
+    },
+    {
+      "id": "ciencias-quimica/laboratory",
+      "area": "ciencias-quimica",
+      "name": "laboratory",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-quimica/laboratory.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-quimica/laboratory.png"
+      },
+      "source": "https://icons8.com/icons/set/laboratory--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-quimica/laboratory.svg"
+    },
+    {
+      "id": "ciencias-quimica/mortar-and-pestle",
+      "area": "ciencias-quimica",
+      "name": "mortar-and-pestle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-quimica/mortar-and-pestle.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-quimica/mortar-and-pestle.png"
+      },
+      "source": "https://icons8.com/icons/set/mortar-and-pestle--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-quimica/mortar-and-pestle.svg"
+    },
+    {
+      "id": "ciencias-quimica/peptide",
+      "area": "ciencias-quimica",
+      "name": "peptide",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-quimica/peptide.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-quimica/peptide.png"
+      },
+      "source": "https://icons8.com/icons/set/peptide--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-quimica/peptide.svg"
+    },
+    {
+      "id": "ciencias-quimica/test-tube",
+      "area": "ciencias-quimica",
+      "name": "test-tube",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-quimica/test-tube.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-quimica/test-tube.png"
+      },
+      "source": "https://icons8.com/icons/set/test-tube--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-quimica/test-tube.svg"
+    },
+    {
+      "id": "ciencias-quimica/water",
+      "area": "ciencias-quimica",
+      "name": "water",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-quimica/water.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-quimica/water.png"
+      },
+      "source": "https://icons8.com/icons/set/water--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-quimica/water.svg"
+    },
+    {
+      "id": "ciencias-sociales/ballot",
+      "area": "ciencias-sociales",
+      "name": "ballot",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-sociales/ballot.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-sociales/ballot.png"
+      },
+      "source": "https://icons8.com/icons/set/ballot--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-sociales/ballot.svg"
+    },
+    {
+      "id": "ciencias-sociales/bank",
+      "area": "ciencias-sociales",
+      "name": "bank",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-sociales/bank.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-sociales/bank.png"
+      },
+      "source": "https://icons8.com/icons/set/bank--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-sociales/bank.svg"
+    },
+    {
+      "id": "ciencias-sociales/book",
+      "area": "ciencias-sociales",
+      "name": "book",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-sociales/book.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-sociales/book.png"
+      },
+      "source": "https://icons8.com/icons/set/book--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-sociales/book.svg"
+    },
+    {
+      "id": "ciencias-sociales/bullish",
+      "area": "ciencias-sociales",
+      "name": "bullish",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-sociales/bullish.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-sociales/bullish.png"
+      },
+      "source": "https://icons8.com/icons/set/bullish--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-sociales/bullish.svg"
+    },
+    {
+      "id": "ciencias-sociales/coins",
+      "area": "ciencias-sociales",
+      "name": "coins",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-sociales/coins.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-sociales/coins.png"
+      },
+      "source": "https://icons8.com/icons/set/coins--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-sociales/coins.svg"
+    },
+    {
+      "id": "ciencias-sociales/contract",
+      "area": "ciencias-sociales",
+      "name": "contract",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-sociales/contract.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-sociales/contract.png"
+      },
+      "source": "https://icons8.com/icons/set/contract--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-sociales/contract.svg"
+    },
+    {
+      "id": "ciencias-sociales/courthouse",
+      "area": "ciencias-sociales",
+      "name": "courthouse",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-sociales/courthouse.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-sociales/courthouse.png"
+      },
+      "source": "https://icons8.com/icons/set/courthouse--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-sociales/courthouse.svg"
+    },
+    {
+      "id": "ciencias-sociales/crowd",
+      "area": "ciencias-sociales",
+      "name": "crowd",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-sociales/crowd.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-sociales/crowd.png"
+      },
+      "source": "https://icons8.com/icons/set/crowd--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-sociales/crowd.svg"
+    },
+    {
+      "id": "ciencias-sociales/financial-growth-analysis",
+      "area": "ciencias-sociales",
+      "name": "financial-growth-analysis",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-sociales/financial-growth-analysis.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-sociales/financial-growth-analysis.png"
+      },
+      "source": "https://icons8.com/icons/set/financial-growth-analysis--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-sociales/financial-growth-analysis.svg"
+    },
+    {
+      "id": "ciencias-sociales/graduation-cap",
+      "area": "ciencias-sociales",
+      "name": "graduation-cap",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-sociales/graduation-cap.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-sociales/graduation-cap.png"
+      },
+      "source": "https://icons8.com/icons/set/graduation-cap--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-sociales/graduation-cap.svg"
+    },
+    {
+      "id": "ciencias-sociales/handshake",
+      "area": "ciencias-sociales",
+      "name": "handshake",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-sociales/handshake.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-sociales/handshake.png"
+      },
+      "source": "https://icons8.com/icons/set/handshake--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-sociales/handshake.svg"
+    },
+    {
+      "id": "ciencias-sociales/law",
+      "area": "ciencias-sociales",
+      "name": "law",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-sociales/law.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-sociales/law.png"
+      },
+      "source": "https://icons8.com/icons/set/law--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-sociales/law.svg"
+    },
+    {
+      "id": "ciencias-sociales/money",
+      "area": "ciencias-sociales",
+      "name": "money",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-sociales/money.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-sociales/money.png"
+      },
+      "source": "https://icons8.com/icons/set/money--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-sociales/money.svg"
+    },
+    {
+      "id": "ciencias-sociales/parliament",
+      "area": "ciencias-sociales",
+      "name": "parliament",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-sociales/parliament.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-sociales/parliament.png"
+      },
+      "source": "https://icons8.com/icons/set/parliament--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-sociales/parliament.svg"
+    },
+    {
+      "id": "ciencias-sociales/scales",
+      "area": "ciencias-sociales",
+      "name": "scales",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-sociales/scales.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-sociales/scales.png"
+      },
+      "source": "https://icons8.com/icons/set/scales--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-sociales/scales.svg"
+    },
+    {
+      "id": "ciencias-tierra-espacio/astronaut-helmet",
+      "area": "ciencias-tierra-espacio",
+      "name": "astronaut-helmet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-tierra-espacio/astronaut-helmet.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-tierra-espacio/astronaut-helmet.png"
+      },
+      "source": "https://icons8.com/icons/set/astronaut-helmet--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-tierra-espacio/astronaut-helmet.svg"
+    },
+    {
+      "id": "ciencias-tierra-espacio/astronaut",
+      "area": "ciencias-tierra-espacio",
+      "name": "astronaut",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-tierra-espacio/astronaut.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-tierra-espacio/astronaut.png"
+      },
+      "source": "https://icons8.com/icons/set/astronaut--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-tierra-espacio/astronaut.svg"
+    },
+    {
+      "id": "ciencias-tierra-espacio/comet",
+      "area": "ciencias-tierra-espacio",
+      "name": "comet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-tierra-espacio/comet.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-tierra-espacio/comet.png"
+      },
+      "source": "https://icons8.com/icons/set/comet--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-tierra-espacio/comet.svg"
+    },
+    {
+      "id": "ciencias-tierra-espacio/compass",
+      "area": "ciencias-tierra-espacio",
+      "name": "compass",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-tierra-espacio/compass.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-tierra-espacio/compass.png"
+      },
+      "source": "https://icons8.com/icons/set/compass--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-tierra-espacio/compass.svg"
+    },
+    {
+      "id": "ciencias-tierra-espacio/crescent-moon",
+      "area": "ciencias-tierra-espacio",
+      "name": "crescent-moon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-tierra-espacio/crescent-moon.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-tierra-espacio/crescent-moon.png"
+      },
+      "source": "https://icons8.com/icons/set/crescent-moon--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-tierra-espacio/crescent-moon.svg"
+    },
+    {
+      "id": "ciencias-tierra-espacio/earth-planet",
+      "area": "ciencias-tierra-espacio",
+      "name": "earth-planet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-tierra-espacio/earth-planet.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-tierra-espacio/earth-planet.png"
+      },
+      "source": "https://icons8.com/icons/set/earth-planet--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-tierra-espacio/earth-planet.svg"
+    },
+    {
+      "id": "ciencias-tierra-espacio/earthquakes",
+      "area": "ciencias-tierra-espacio",
+      "name": "earthquakes",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-tierra-espacio/earthquakes.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-tierra-espacio/earthquakes.png"
+      },
+      "source": "https://icons8.com/icons/set/earthquakes--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-tierra-espacio/earthquakes.svg"
+    },
+    {
+      "id": "ciencias-tierra-espacio/full-moon",
+      "area": "ciencias-tierra-espacio",
+      "name": "full-moon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-tierra-espacio/full-moon.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-tierra-espacio/full-moon.png"
+      },
+      "source": "https://icons8.com/icons/set/full-moon--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-tierra-espacio/full-moon.svg"
+    },
+    {
+      "id": "ciencias-tierra-espacio/galaxy",
+      "area": "ciencias-tierra-espacio",
+      "name": "galaxy",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-tierra-espacio/galaxy.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-tierra-espacio/galaxy.png"
+      },
+      "source": "https://icons8.com/icons/set/galaxy--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-tierra-espacio/galaxy.svg"
+    },
+    {
+      "id": "ciencias-tierra-espacio/map",
+      "area": "ciencias-tierra-espacio",
+      "name": "map",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-tierra-espacio/map.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-tierra-espacio/map.png"
+      },
+      "source": "https://icons8.com/icons/set/map--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-tierra-espacio/map.svg"
+    },
+    {
+      "id": "ciencias-tierra-espacio/mountain",
+      "area": "ciencias-tierra-espacio",
+      "name": "mountain",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-tierra-espacio/mountain.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-tierra-espacio/mountain.png"
+      },
+      "source": "https://icons8.com/icons/set/mountain--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-tierra-espacio/mountain.svg"
+    },
+    {
+      "id": "ciencias-tierra-espacio/planet",
+      "area": "ciencias-tierra-espacio",
+      "name": "planet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-tierra-espacio/planet.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-tierra-espacio/planet.png"
+      },
+      "source": "https://icons8.com/icons/set/planet--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-tierra-espacio/planet.svg"
+    },
+    {
+      "id": "ciencias-tierra-espacio/rocket",
+      "area": "ciencias-tierra-espacio",
+      "name": "rocket",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-tierra-espacio/rocket.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-tierra-espacio/rocket.png"
+      },
+      "source": "https://icons8.com/icons/set/rocket--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-tierra-espacio/rocket.svg"
+    },
+    {
+      "id": "ciencias-tierra-espacio/satellite",
+      "area": "ciencias-tierra-espacio",
+      "name": "satellite",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-tierra-espacio/satellite.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-tierra-espacio/satellite.png"
+      },
+      "source": "https://icons8.com/icons/set/satellite--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-tierra-espacio/satellite.svg"
+    },
+    {
+      "id": "ciencias-tierra-espacio/storm",
+      "area": "ciencias-tierra-espacio",
+      "name": "storm",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-tierra-espacio/storm.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-tierra-espacio/storm.png"
+      },
+      "source": "https://icons8.com/icons/set/storm--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-tierra-espacio/storm.svg"
+    },
+    {
+      "id": "ciencias-tierra-espacio/telescope",
+      "area": "ciencias-tierra-espacio",
+      "name": "telescope",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-tierra-espacio/telescope.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-tierra-espacio/telescope.png"
+      },
+      "source": "https://icons8.com/icons/set/telescope--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-tierra-espacio/telescope.svg"
+    },
+    {
+      "id": "ciencias-tierra-espacio/universe",
+      "area": "ciencias-tierra-espacio",
+      "name": "universe",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-tierra-espacio/universe.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-tierra-espacio/universe.png"
+      },
+      "source": "https://icons8.com/icons/set/universe--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-tierra-espacio/universe.svg"
+    },
+    {
+      "id": "ciencias-tierra-espacio/volcano",
+      "area": "ciencias-tierra-espacio",
+      "name": "volcano",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/ciencias-tierra-espacio/volcano.png",
+        "96": "/assets/icons/icons8/ios-filled/96/ciencias-tierra-espacio/volcano.png"
+      },
+      "source": "https://icons8.com/icons/set/volcano--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/ciencias-tierra-espacio/volcano.svg"
+    },
     {
       "id": "criptografia/binary-file",
       "area": "criptografia",
@@ -939,6 +2595,978 @@
       },
       "source": "https://icons8.com/icons/set/verified-account--style-ios-filled",
       "svg": "/assets/icons/icons8/ios-filled/svg/identidad/verified-account.svg"
+    },
+    {
+      "id": "interfaz/add-user-male",
+      "area": "interfaz",
+      "name": "add-user-male",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/add-user-male.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/add-user-male.png"
+      },
+      "source": "https://icons8.com/icons/set/add-user-male--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/add-user-male.svg"
+    },
+    {
+      "id": "interfaz/add",
+      "area": "interfaz",
+      "name": "add",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/add.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/add.png"
+      },
+      "source": "https://icons8.com/icons/set/add--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/add.svg"
+    },
+    {
+      "id": "interfaz/archive",
+      "area": "interfaz",
+      "name": "archive",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/archive.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/archive.png"
+      },
+      "source": "https://icons8.com/icons/set/archive--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/archive.svg"
+    },
+    {
+      "id": "interfaz/attach",
+      "area": "interfaz",
+      "name": "attach",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/attach.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/attach.png"
+      },
+      "source": "https://icons8.com/icons/set/attach--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/attach.svg"
+    },
+    {
+      "id": "interfaz/back",
+      "area": "interfaz",
+      "name": "back",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/back.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/back.png"
+      },
+      "source": "https://icons8.com/icons/set/back--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/back.svg"
+    },
+    {
+      "id": "interfaz/bell",
+      "area": "interfaz",
+      "name": "bell",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/bell.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/bell.png"
+      },
+      "source": "https://icons8.com/icons/set/bell--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/bell.svg"
+    },
+    {
+      "id": "interfaz/bookmark",
+      "area": "interfaz",
+      "name": "bookmark",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/bookmark.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/bookmark.png"
+      },
+      "source": "https://icons8.com/icons/set/bookmark--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/bookmark.svg"
+    },
+    {
+      "id": "interfaz/calendar",
+      "area": "interfaz",
+      "name": "calendar",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/calendar.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/calendar.png"
+      },
+      "source": "https://icons8.com/icons/set/calendar--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/calendar.svg"
+    },
+    {
+      "id": "interfaz/checked-checkbox",
+      "area": "interfaz",
+      "name": "checked-checkbox",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/checked-checkbox.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/checked-checkbox.png"
+      },
+      "source": "https://icons8.com/icons/set/checked-checkbox--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/checked-checkbox.svg"
+    },
+    {
+      "id": "interfaz/checkmark",
+      "area": "interfaz",
+      "name": "checkmark",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/checkmark.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/checkmark.png"
+      },
+      "source": "https://icons8.com/icons/set/checkmark--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/checkmark.svg"
+    },
+    {
+      "id": "interfaz/clipboard",
+      "area": "interfaz",
+      "name": "clipboard",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/clipboard.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/clipboard.png"
+      },
+      "source": "https://icons8.com/icons/set/clipboard--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/clipboard.svg"
+    },
+    {
+      "id": "interfaz/clock",
+      "area": "interfaz",
+      "name": "clock",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/clock.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/clock.png"
+      },
+      "source": "https://icons8.com/icons/set/clock--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/clock.svg"
+    },
+    {
+      "id": "interfaz/collapse-arrow",
+      "area": "interfaz",
+      "name": "collapse-arrow",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/collapse-arrow.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/collapse-arrow.png"
+      },
+      "source": "https://icons8.com/icons/set/collapse-arrow--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/collapse-arrow.svg"
+    },
+    {
+      "id": "interfaz/copy",
+      "area": "interfaz",
+      "name": "copy",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/copy.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/copy.png"
+      },
+      "source": "https://icons8.com/icons/set/copy--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/copy.svg"
+    },
+    {
+      "id": "interfaz/cut",
+      "area": "interfaz",
+      "name": "cut",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/cut.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/cut.png"
+      },
+      "source": "https://icons8.com/icons/set/cut--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/cut.svg"
+    },
+    {
+      "id": "interfaz/dashboard",
+      "area": "interfaz",
+      "name": "dashboard",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/dashboard.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/dashboard.png"
+      },
+      "source": "https://icons8.com/icons/set/dashboard--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/dashboard.svg"
+    },
+    {
+      "id": "interfaz/delete",
+      "area": "interfaz",
+      "name": "delete",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/delete.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/delete.png"
+      },
+      "source": "https://icons8.com/icons/set/delete--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/delete.svg"
+    },
+    {
+      "id": "interfaz/documents",
+      "area": "interfaz",
+      "name": "documents",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/documents.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/documents.png"
+      },
+      "source": "https://icons8.com/icons/set/documents--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/documents.svg"
+    },
+    {
+      "id": "interfaz/drag-reorder",
+      "area": "interfaz",
+      "name": "drag-reorder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/drag-reorder.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/drag-reorder.png"
+      },
+      "source": "https://icons8.com/icons/set/drag-reorder--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/drag-reorder.svg"
+    },
+    {
+      "id": "interfaz/edit",
+      "area": "interfaz",
+      "name": "edit",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/edit.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/edit.png"
+      },
+      "source": "https://icons8.com/icons/set/edit--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/edit.svg"
+    },
+    {
+      "id": "interfaz/error",
+      "area": "interfaz",
+      "name": "error",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/error.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/error.png"
+      },
+      "source": "https://icons8.com/icons/set/error--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/error.svg"
+    },
+    {
+      "id": "interfaz/expand-arrow",
+      "area": "interfaz",
+      "name": "expand-arrow",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/expand-arrow.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/expand-arrow.png"
+      },
+      "source": "https://icons8.com/icons/set/expand-arrow--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/expand-arrow.svg"
+    },
+    {
+      "id": "interfaz/external-link",
+      "area": "interfaz",
+      "name": "external-link",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/external-link.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/external-link.png"
+      },
+      "source": "https://icons8.com/icons/set/external-link--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/external-link.svg"
+    },
+    {
+      "id": "interfaz/filter",
+      "area": "interfaz",
+      "name": "filter",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/filter.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/filter.png"
+      },
+      "source": "https://icons8.com/icons/set/filter--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/filter.svg"
+    },
+    {
+      "id": "interfaz/forward",
+      "area": "interfaz",
+      "name": "forward",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/forward.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/forward.png"
+      },
+      "source": "https://icons8.com/icons/set/forward--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/forward.svg"
+    },
+    {
+      "id": "interfaz/full-screen",
+      "area": "interfaz",
+      "name": "full-screen",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/full-screen.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/full-screen.png"
+      },
+      "source": "https://icons8.com/icons/set/full-screen--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/full-screen.svg"
+    },
+    {
+      "id": "interfaz/globe",
+      "area": "interfaz",
+      "name": "globe",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/globe.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/globe.png"
+      },
+      "source": "https://icons8.com/icons/set/globe--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/globe.svg"
+    },
+    {
+      "id": "interfaz/grid",
+      "area": "interfaz",
+      "name": "grid",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/grid.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/grid.png"
+      },
+      "source": "https://icons8.com/icons/set/grid--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/grid.svg"
+    },
+    {
+      "id": "interfaz/help",
+      "area": "interfaz",
+      "name": "help",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/help.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/help.png"
+      },
+      "source": "https://icons8.com/icons/set/help--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/help.svg"
+    },
+    {
+      "id": "interfaz/hide",
+      "area": "interfaz",
+      "name": "hide",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/hide.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/hide.png"
+      },
+      "source": "https://icons8.com/icons/set/hide--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/hide.svg"
+    },
+    {
+      "id": "interfaz/high-priority",
+      "area": "interfaz",
+      "name": "high-priority",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/high-priority.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/high-priority.png"
+      },
+      "source": "https://icons8.com/icons/set/high-priority--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/high-priority.svg"
+    },
+    {
+      "id": "interfaz/home",
+      "area": "interfaz",
+      "name": "home",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/home.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/home.png"
+      },
+      "source": "https://icons8.com/icons/set/home--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/home.svg"
+    },
+    {
+      "id": "interfaz/inbox",
+      "area": "interfaz",
+      "name": "inbox",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/inbox.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/inbox.png"
+      },
+      "source": "https://icons8.com/icons/set/inbox--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/inbox.svg"
+    },
+    {
+      "id": "interfaz/info",
+      "area": "interfaz",
+      "name": "info",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/info.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/info.png"
+      },
+      "source": "https://icons8.com/icons/set/info--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/info.svg"
+    },
+    {
+      "id": "interfaz/language",
+      "area": "interfaz",
+      "name": "language",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/language.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/language.png"
+      },
+      "source": "https://icons8.com/icons/set/language--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/language.svg"
+    },
+    {
+      "id": "interfaz/link",
+      "area": "interfaz",
+      "name": "link",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/link.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/link.png"
+      },
+      "source": "https://icons8.com/icons/set/link--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/link.svg"
+    },
+    {
+      "id": "interfaz/list",
+      "area": "interfaz",
+      "name": "list",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/list.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/list.png"
+      },
+      "source": "https://icons8.com/icons/set/list--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/list.svg"
+    },
+    {
+      "id": "interfaz/loading",
+      "area": "interfaz",
+      "name": "loading",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/loading.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/loading.png"
+      },
+      "source": "https://icons8.com/icons/set/loading--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/loading.svg"
+    },
+    {
+      "id": "interfaz/mail",
+      "area": "interfaz",
+      "name": "mail",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/mail.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/mail.png"
+      },
+      "source": "https://icons8.com/icons/set/mail--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/mail.svg"
+    },
+    {
+      "id": "interfaz/marker",
+      "area": "interfaz",
+      "name": "marker",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/marker.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/marker.png"
+      },
+      "source": "https://icons8.com/icons/set/marker--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/marker.svg"
+    },
+    {
+      "id": "interfaz/menu-2",
+      "area": "interfaz",
+      "name": "menu-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/menu-2.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/menu-2.png"
+      },
+      "source": "https://icons8.com/icons/set/menu-2--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/menu-2.svg"
+    },
+    {
+      "id": "interfaz/menu",
+      "area": "interfaz",
+      "name": "menu",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/menu.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/menu.png"
+      },
+      "source": "https://icons8.com/icons/set/menu--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/menu.svg"
+    },
+    {
+      "id": "interfaz/minus",
+      "area": "interfaz",
+      "name": "minus",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/minus.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/minus.png"
+      },
+      "source": "https://icons8.com/icons/set/minus--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/minus.svg"
+    },
+    {
+      "id": "interfaz/moon-symbol",
+      "area": "interfaz",
+      "name": "moon-symbol",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/moon-symbol.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/moon-symbol.png"
+      },
+      "source": "https://icons8.com/icons/set/moon-symbol--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/moon-symbol.svg"
+    },
+    {
+      "id": "interfaz/more",
+      "area": "interfaz",
+      "name": "more",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/more.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/more.png"
+      },
+      "source": "https://icons8.com/icons/set/more--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/more.svg"
+    },
+    {
+      "id": "interfaz/ok",
+      "area": "interfaz",
+      "name": "ok",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/ok.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/ok.png"
+      },
+      "source": "https://icons8.com/icons/set/ok--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/ok.svg"
+    },
+    {
+      "id": "interfaz/paste",
+      "area": "interfaz",
+      "name": "paste",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/paste.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/paste.png"
+      },
+      "source": "https://icons8.com/icons/set/paste--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/paste.svg"
+    },
+    {
+      "id": "interfaz/phone",
+      "area": "interfaz",
+      "name": "phone",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/phone.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/phone.png"
+      },
+      "source": "https://icons8.com/icons/set/phone--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/phone.svg"
+    },
+    {
+      "id": "interfaz/pin",
+      "area": "interfaz",
+      "name": "pin",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/pin.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/pin.png"
+      },
+      "source": "https://icons8.com/icons/set/pin--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/pin.svg"
+    },
+    {
+      "id": "interfaz/plus-math",
+      "area": "interfaz",
+      "name": "plus-math",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/plus-math.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/plus-math.png"
+      },
+      "source": "https://icons8.com/icons/set/plus-math--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/plus-math.svg"
+    },
+    {
+      "id": "interfaz/print",
+      "area": "interfaz",
+      "name": "print",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/print.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/print.png"
+      },
+      "source": "https://icons8.com/icons/set/print--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/print.svg"
+    },
+    {
+      "id": "interfaz/redo",
+      "area": "interfaz",
+      "name": "redo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/redo.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/redo.png"
+      },
+      "source": "https://icons8.com/icons/set/redo--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/redo.svg"
+    },
+    {
+      "id": "interfaz/refresh",
+      "area": "interfaz",
+      "name": "refresh",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/refresh.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/refresh.png"
+      },
+      "source": "https://icons8.com/icons/set/refresh--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/refresh.svg"
+    },
+    {
+      "id": "interfaz/save",
+      "area": "interfaz",
+      "name": "save",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/save.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/save.png"
+      },
+      "source": "https://icons8.com/icons/set/save--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/save.svg"
+    },
+    {
+      "id": "interfaz/search",
+      "area": "interfaz",
+      "name": "search",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/search.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/search.png"
+      },
+      "source": "https://icons8.com/icons/set/search--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/search.svg"
+    },
+    {
+      "id": "interfaz/sent",
+      "area": "interfaz",
+      "name": "sent",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/sent.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/sent.png"
+      },
+      "source": "https://icons8.com/icons/set/sent--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/sent.svg"
+    },
+    {
+      "id": "interfaz/share",
+      "area": "interfaz",
+      "name": "share",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/share.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/share.png"
+      },
+      "source": "https://icons8.com/icons/set/share--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/share.svg"
+    },
+    {
+      "id": "interfaz/sort",
+      "area": "interfaz",
+      "name": "sort",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/sort.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/sort.png"
+      },
+      "source": "https://icons8.com/icons/set/sort--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/sort.svg"
+    },
+    {
+      "id": "interfaz/star",
+      "area": "interfaz",
+      "name": "star",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/star.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/star.png"
+      },
+      "source": "https://icons8.com/icons/set/star--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/star.svg"
+    },
+    {
+      "id": "interfaz/sun",
+      "area": "interfaz",
+      "name": "sun",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/sun.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/sun.png"
+      },
+      "source": "https://icons8.com/icons/set/sun--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/sun.svg"
+    },
+    {
+      "id": "interfaz/todo-list",
+      "area": "interfaz",
+      "name": "todo-list",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/todo-list.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/todo-list.png"
+      },
+      "source": "https://icons8.com/icons/set/todo-list--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/todo-list.svg"
+    },
+    {
+      "id": "interfaz/toggle-off",
+      "area": "interfaz",
+      "name": "toggle-off",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/toggle-off.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/toggle-off.png"
+      },
+      "source": "https://icons8.com/icons/set/toggle-off--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/toggle-off.svg"
+    },
+    {
+      "id": "interfaz/toggle-on",
+      "area": "interfaz",
+      "name": "toggle-on",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/toggle-on.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/toggle-on.png"
+      },
+      "source": "https://icons8.com/icons/set/toggle-on--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/toggle-on.svg"
+    },
+    {
+      "id": "interfaz/trash",
+      "area": "interfaz",
+      "name": "trash",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/trash.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/trash.png"
+      },
+      "source": "https://icons8.com/icons/set/trash--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/trash.svg"
+    },
+    {
+      "id": "interfaz/unchecked-checkbox",
+      "area": "interfaz",
+      "name": "unchecked-checkbox",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/unchecked-checkbox.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/unchecked-checkbox.png"
+      },
+      "source": "https://icons8.com/icons/set/unchecked-checkbox--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/unchecked-checkbox.svg"
+    },
+    {
+      "id": "interfaz/undo",
+      "area": "interfaz",
+      "name": "undo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/undo.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/undo.png"
+      },
+      "source": "https://icons8.com/icons/set/undo--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/undo.svg"
+    },
+    {
+      "id": "interfaz/visible",
+      "area": "interfaz",
+      "name": "visible",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/visible.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/visible.png"
+      },
+      "source": "https://icons8.com/icons/set/visible--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/visible.svg"
+    },
+    {
+      "id": "interfaz/zoom-in",
+      "area": "interfaz",
+      "name": "zoom-in",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/zoom-in.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/zoom-in.png"
+      },
+      "source": "https://icons8.com/icons/set/zoom-in--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/zoom-in.svg"
+    },
+    {
+      "id": "interfaz/zoom-out",
+      "area": "interfaz",
+      "name": "zoom-out",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/interfaz/zoom-out.png",
+        "96": "/assets/icons/icons8/ios-filled/96/interfaz/zoom-out.png"
+      },
+      "source": "https://icons8.com/icons/set/zoom-out--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/interfaz/zoom-out.svg"
+    },
+    {
+      "id": "marca-redes/discord-logo",
+      "area": "marca-redes",
+      "name": "discord-logo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/marca-redes/discord-logo.png",
+        "96": "/assets/icons/icons8/ios-filled/96/marca-redes/discord-logo.png"
+      },
+      "source": "https://icons8.com/icons/set/discord-logo--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/marca-redes/discord-logo.svg"
+    },
+    {
+      "id": "marca-redes/domain",
+      "area": "marca-redes",
+      "name": "domain",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/marca-redes/domain.png",
+        "96": "/assets/icons/icons8/ios-filled/96/marca-redes/domain.png"
+      },
+      "source": "https://icons8.com/icons/set/domain--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/marca-redes/domain.svg"
+    },
+    {
+      "id": "marca-redes/facebook-new",
+      "area": "marca-redes",
+      "name": "facebook-new",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/marca-redes/facebook-new.png",
+        "96": "/assets/icons/icons8/ios-filled/96/marca-redes/facebook-new.png"
+      },
+      "source": "https://icons8.com/icons/set/facebook-new--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/marca-redes/facebook-new.svg"
+    },
+    {
+      "id": "marca-redes/gmail",
+      "area": "marca-redes",
+      "name": "gmail",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/marca-redes/gmail.png",
+        "96": "/assets/icons/icons8/ios-filled/96/marca-redes/gmail.png"
+      },
+      "source": "https://icons8.com/icons/set/gmail--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/marca-redes/gmail.svg"
+    },
+    {
+      "id": "marca-redes/instagram-new",
+      "area": "marca-redes",
+      "name": "instagram-new",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/marca-redes/instagram-new.png",
+        "96": "/assets/icons/icons8/ios-filled/96/marca-redes/instagram-new.png"
+      },
+      "source": "https://icons8.com/icons/set/instagram-new--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/marca-redes/instagram-new.svg"
+    },
+    {
+      "id": "marca-redes/linkedin",
+      "area": "marca-redes",
+      "name": "linkedin",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/marca-redes/linkedin.png",
+        "96": "/assets/icons/icons8/ios-filled/96/marca-redes/linkedin.png"
+      },
+      "source": "https://icons8.com/icons/set/linkedin--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/marca-redes/linkedin.svg"
+    },
+    {
+      "id": "marca-redes/new-post",
+      "area": "marca-redes",
+      "name": "new-post",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/marca-redes/new-post.png",
+        "96": "/assets/icons/icons8/ios-filled/96/marca-redes/new-post.png"
+      },
+      "source": "https://icons8.com/icons/set/new-post--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/marca-redes/new-post.svg"
+    },
+    {
+      "id": "marca-redes/telegram-app",
+      "area": "marca-redes",
+      "name": "telegram-app",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/marca-redes/telegram-app.png",
+        "96": "/assets/icons/icons8/ios-filled/96/marca-redes/telegram-app.png"
+      },
+      "source": "https://icons8.com/icons/set/telegram-app--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/marca-redes/telegram-app.svg"
+    },
+    {
+      "id": "marca-redes/tiktok",
+      "area": "marca-redes",
+      "name": "tiktok",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/marca-redes/tiktok.png",
+        "96": "/assets/icons/icons8/ios-filled/96/marca-redes/tiktok.png"
+      },
+      "source": "https://icons8.com/icons/set/tiktok--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/marca-redes/tiktok.svg"
+    },
+    {
+      "id": "marca-redes/twitterx",
+      "area": "marca-redes",
+      "name": "twitterx",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/marca-redes/twitterx.png",
+        "96": "/assets/icons/icons8/ios-filled/96/marca-redes/twitterx.png"
+      },
+      "source": "https://icons8.com/icons/set/twitterx--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/marca-redes/twitterx.svg"
+    },
+    {
+      "id": "marca-redes/whatsapp",
+      "area": "marca-redes",
+      "name": "whatsapp",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/marca-redes/whatsapp.png",
+        "96": "/assets/icons/icons8/ios-filled/96/marca-redes/whatsapp.png"
+      },
+      "source": "https://icons8.com/icons/set/whatsapp--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/marca-redes/whatsapp.svg"
+    },
+    {
+      "id": "marca-redes/youtube-play",
+      "area": "marca-redes",
+      "name": "youtube-play",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/assets/icons/icons8/ios-filled/48/marca-redes/youtube-play.png",
+        "96": "/assets/icons/icons8/ios-filled/96/marca-redes/youtube-play.png"
+      },
+      "source": "https://icons8.com/icons/set/youtube-play--style-ios-filled",
+      "svg": "/assets/icons/icons8/ios-filled/svg/marca-redes/youtube-play.svg"
     }
   ]
 }

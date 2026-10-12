@@ -1,0 +1,78 @@
+{
+  "provider": "Icons8 (Ouch)",
+  "attribution": "Illustrations by Icons8 (https://icons8.com)",
+  "style": "notion-line-art",
+  "count": 14,
+  "illustrations": [
+    {
+      "id": "analisis-datos",
+      "svg": "/assets/illustrations/icons8/notion-line-art/analisis-datos.svg",
+      "icons8_id": "6a3cd9d402889ccd2653abd3"
+    },
+    {
+      "id": "bienvenida",
+      "svg": "/assets/illustrations/icons8/notion-line-art/bienvenida.svg",
+      "icons8_id": "6a3cc5f5ab70b33b5553abb7"
+    },
+    {
+      "id": "busqueda",
+      "svg": "/assets/illustrations/icons8/notion-line-art/busqueda.svg",
+      "icons8_id": "6a3cf1961b307df7ed5a38e3"
+    },
+    {
+      "id": "certificado",
+      "svg": "/assets/illustrations/icons8/notion-line-art/certificado.svg",
+      "icons8_id": "6ab0df901878d34d57148ea1"
+    },
+    {
+      "id": "error-404",
+      "svg": "/assets/illustrations/icons8/notion-line-art/error-404.svg",
+      "icons8_id": "6a3bb5750964c6bd45be754d"
+    },
+    {
+      "id": "estado-vacio",
+      "svg": "/assets/illustrations/icons8/notion-line-art/estado-vacio.svg",
+      "icons8_id": "6a5f846ff7ce9e563077e75b"
+    },
+    {
+      "id": "exito",
+      "svg": "/assets/illustrations/icons8/notion-line-art/exito.svg",
+      "icons8_id": "6ac611970fb033b1fc4b31c0"
+    },
+    {
+      "id": "inteligencia-artificial",
+      "svg": "/assets/illustrations/icons8/notion-line-art/inteligencia-artificial.svg",
+      "icons8_id": "6a57afdd2f5b7e3c235e6b49"
+    },
+    {
+      "id": "login-contrasena",
+      "svg": "/assets/illustrations/icons8/notion-line-art/login-contrasena.svg",
+      "icons8_id": "6a4514f90fbd218b2e8cd795"
+    },
+    {
+      "id": "pago",
+      "svg": "/assets/illustrations/icons8/notion-line-art/pago.svg",
+      "icons8_id": "6a8c48a55f8ed3d82571a815"
+    },
+    {
+      "id": "programador",
+      "svg": "/assets/illustrations/icons8/notion-line-art/programador.svg",
+      "icons8_id": "6a58e70064e9edc3393a7d06"
+    },
+    {
+      "id": "seguridad-escudo",
+      "svg": "/assets/illustrations/icons8/notion-line-art/seguridad-escudo.svg",
+      "icons8_id": "6a4514f40fbd218b2e8cd783"
+    },
+    {
+      "id": "subida-nube",
+      "svg": "/assets/illustrations/icons8/notion-line-art/subida-nube.svg",
+      "icons8_id": "6a96bbe50e92acb186740ef8"
+    },
+    {
+      "id": "trabajo-en-equipo",
+      "svg": "/assets/illustrations/icons8/notion-line-art/trabajo-en-equipo.svg",
+      "icons8_id": "6a59034564e9edc3393a7d19"
+    }
+  ]
+}

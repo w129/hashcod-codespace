@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 5294,
+  "count": 5369,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -63532,6 +63532,906 @@
       },
       "source": "https://icons8.com/icons/set/username--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/profile/username.svg"
+    },
+    {
+      "id": "programming/add-property",
+      "area": "programming",
+      "name": "add-property",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/add-property.png",
+        "96": "/icons8-library/ios-filled/96/programming/add-property.png"
+      },
+      "source": "https://icons8.com/icons/set/add-property--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/add-property.svg"
+    },
+    {
+      "id": "programming/api-settings",
+      "area": "programming",
+      "name": "api-settings",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/api-settings.png",
+        "96": "/icons8-library/ios-filled/96/programming/api-settings.png"
+      },
+      "source": "https://icons8.com/icons/set/api-settings--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/api-settings.svg"
+    },
+    {
+      "id": "programming/api",
+      "area": "programming",
+      "name": "api",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/api.png",
+        "96": "/icons8-library/ios-filled/96/programming/api.png"
+      },
+      "source": "https://icons8.com/icons/set/api--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/api.svg"
+    },
+    {
+      "id": "programming/app-symbol",
+      "area": "programming",
+      "name": "app-symbol",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/app-symbol.png",
+        "96": "/icons8-library/ios-filled/96/programming/app-symbol.png"
+      },
+      "source": "https://icons8.com/icons/set/app-symbol--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/app-symbol.svg"
+    },
+    {
+      "id": "programming/azure-api-manager",
+      "area": "programming",
+      "name": "azure-api-manager",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/azure-api-manager.png",
+        "96": "/icons8-library/ios-filled/96/programming/azure-api-manager.png"
+      },
+      "source": "https://icons8.com/icons/set/azure-api-manager--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/azure-api-manager.svg"
+    },
+    {
+      "id": "programming/blockly-blue",
+      "area": "programming",
+      "name": "blockly-blue",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/blockly-blue.png",
+        "96": "/icons8-library/ios-filled/96/programming/blockly-blue.png"
+      },
+      "source": "https://icons8.com/icons/set/blockly-blue--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/blockly-blue.svg"
+    },
+    {
+      "id": "programming/blockly-green",
+      "area": "programming",
+      "name": "blockly-green",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/blockly-green.png",
+        "96": "/icons8-library/ios-filled/96/programming/blockly-green.png"
+      },
+      "source": "https://icons8.com/icons/set/blockly-green--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/blockly-green.svg"
+    },
+    {
+      "id": "programming/blockly-light-green",
+      "area": "programming",
+      "name": "blockly-light-green",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/blockly-light-green.png",
+        "96": "/icons8-library/ios-filled/96/programming/blockly-light-green.png"
+      },
+      "source": "https://icons8.com/icons/set/blockly-light-green--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/blockly-light-green.svg"
+    },
+    {
+      "id": "programming/blockly-orange",
+      "area": "programming",
+      "name": "blockly-orange",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/blockly-orange.png",
+        "96": "/icons8-library/ios-filled/96/programming/blockly-orange.png"
+      },
+      "source": "https://icons8.com/icons/set/blockly-orange--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/blockly-orange.svg"
+    },
+    {
+      "id": "programming/blockly-pink",
+      "area": "programming",
+      "name": "blockly-pink",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/blockly-pink.png",
+        "96": "/icons8-library/ios-filled/96/programming/blockly-pink.png"
+      },
+      "source": "https://icons8.com/icons/set/blockly-pink--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/blockly-pink.svg"
+    },
+    {
+      "id": "programming/blockly-turquoise",
+      "area": "programming",
+      "name": "blockly-turquoise",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/blockly-turquoise.png",
+        "96": "/icons8-library/ios-filled/96/programming/blockly-turquoise.png"
+      },
+      "source": "https://icons8.com/icons/set/blockly-turquoise--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/blockly-turquoise.svg"
+    },
+    {
+      "id": "programming/blockly-violet",
+      "area": "programming",
+      "name": "blockly-violet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/blockly-violet.png",
+        "96": "/icons8-library/ios-filled/96/programming/blockly-violet.png"
+      },
+      "source": "https://icons8.com/icons/set/blockly-violet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/blockly-violet.svg"
+    },
+    {
+      "id": "programming/bootstrap",
+      "area": "programming",
+      "name": "bootstrap",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/bootstrap.png",
+        "96": "/icons8-library/ios-filled/96/programming/bootstrap.png"
+      },
+      "source": "https://icons8.com/icons/set/bootstrap--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/bootstrap.svg"
+    },
+    {
+      "id": "programming/code-fork",
+      "area": "programming",
+      "name": "code-fork",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/code-fork.png",
+        "96": "/icons8-library/ios-filled/96/programming/code-fork.png"
+      },
+      "source": "https://icons8.com/icons/set/code-fork--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/code-fork.svg"
+    },
+    {
+      "id": "programming/code",
+      "area": "programming",
+      "name": "code",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/code.png",
+        "96": "/icons8-library/ios-filled/96/programming/code.png"
+      },
+      "source": "https://icons8.com/icons/set/code--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/code.svg"
+    },
+    {
+      "id": "programming/command-line",
+      "area": "programming",
+      "name": "command-line",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/command-line.png",
+        "96": "/icons8-library/ios-filled/96/programming/command-line.png"
+      },
+      "source": "https://icons8.com/icons/set/command-line--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/command-line.svg"
+    },
+    {
+      "id": "programming/commit-git",
+      "area": "programming",
+      "name": "commit-git",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/commit-git.png",
+        "96": "/icons8-library/ios-filled/96/programming/commit-git.png"
+      },
+      "source": "https://icons8.com/icons/set/commit-git--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/commit-git.svg"
+    },
+    {
+      "id": "programming/compare-git",
+      "area": "programming",
+      "name": "compare-git",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/compare-git.png",
+        "96": "/icons8-library/ios-filled/96/programming/compare-git.png"
+      },
+      "source": "https://icons8.com/icons/set/compare-git--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/compare-git.svg"
+    },
+    {
+      "id": "programming/delete-property",
+      "area": "programming",
+      "name": "delete-property",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/delete-property.png",
+        "96": "/icons8-library/ios-filled/96/programming/delete-property.png"
+      },
+      "source": "https://icons8.com/icons/set/delete-property--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/delete-property.svg"
+    },
+    {
+      "id": "programming/developer-mode",
+      "area": "programming",
+      "name": "developer-mode",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/developer-mode.png",
+        "96": "/icons8-library/ios-filled/96/programming/developer-mode.png"
+      },
+      "source": "https://icons8.com/icons/set/developer-mode--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/developer-mode.svg"
+    },
+    {
+      "id": "programming/docker-container",
+      "area": "programming",
+      "name": "docker-container",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/docker-container.png",
+        "96": "/icons8-library/ios-filled/96/programming/docker-container.png"
+      },
+      "source": "https://icons8.com/icons/set/docker-container--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/docker-container.svg"
+    },
+    {
+      "id": "programming/edit-property",
+      "area": "programming",
+      "name": "edit-property",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/edit-property.png",
+        "96": "/icons8-library/ios-filled/96/programming/edit-property.png"
+      },
+      "source": "https://icons8.com/icons/set/edit-property--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/edit-property.svg"
+    },
+    {
+      "id": "programming/espn",
+      "area": "programming",
+      "name": "espn",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/espn.png",
+        "96": "/icons8-library/ios-filled/96/programming/espn.png"
+      },
+      "source": "https://icons8.com/icons/set/espn--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/espn.svg"
+    },
+    {
+      "id": "programming/full-version",
+      "area": "programming",
+      "name": "full-version",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/full-version.png",
+        "96": "/icons8-library/ios-filled/96/programming/full-version.png"
+      },
+      "source": "https://icons8.com/icons/set/full-version--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/full-version.svg"
+    },
+    {
+      "id": "programming/goto",
+      "area": "programming",
+      "name": "goto",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/goto.png",
+        "96": "/icons8-library/ios-filled/96/programming/goto.png"
+      },
+      "source": "https://icons8.com/icons/set/goto--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/goto.svg"
+    },
+    {
+      "id": "programming/imac-settings",
+      "area": "programming",
+      "name": "imac-settings",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/imac-settings.png",
+        "96": "/icons8-library/ios-filled/96/programming/imac-settings.png"
+      },
+      "source": "https://icons8.com/icons/set/imac-settings--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/imac-settings.svg"
+    },
+    {
+      "id": "programming/inspect-code",
+      "area": "programming",
+      "name": "inspect-code",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/inspect-code.png",
+        "96": "/icons8-library/ios-filled/96/programming/inspect-code.png"
+      },
+      "source": "https://icons8.com/icons/set/inspect-code--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/inspect-code.svg"
+    },
+    {
+      "id": "programming/laravel",
+      "area": "programming",
+      "name": "laravel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/laravel.png",
+        "96": "/icons8-library/ios-filled/96/programming/laravel.png"
+      },
+      "source": "https://icons8.com/icons/set/laravel--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/laravel.svg"
+    },
+    {
+      "id": "programming/markdown",
+      "area": "programming",
+      "name": "markdown",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/markdown.png",
+        "96": "/icons8-library/ios-filled/96/programming/markdown.png"
+      },
+      "source": "https://icons8.com/icons/set/markdown--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/markdown.svg"
+    },
+    {
+      "id": "programming/merge-git",
+      "area": "programming",
+      "name": "merge-git",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/merge-git.png",
+        "96": "/icons8-library/ios-filled/96/programming/merge-git.png"
+      },
+      "source": "https://icons8.com/icons/set/merge-git--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/merge-git.svg"
+    },
+    {
+      "id": "programming/microservices",
+      "area": "programming",
+      "name": "microservices",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/microservices.png",
+        "96": "/icons8-library/ios-filled/96/programming/microservices.png"
+      },
+      "source": "https://icons8.com/icons/set/microservices--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/microservices.svg"
+    },
+    {
+      "id": "programming/module",
+      "area": "programming",
+      "name": "module",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/module.png",
+        "96": "/icons8-library/ios-filled/96/programming/module.png"
+      },
+      "source": "https://icons8.com/icons/set/module--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/module.svg"
+    },
+    {
+      "id": "programming/outline",
+      "area": "programming",
+      "name": "outline",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/outline.png",
+        "96": "/icons8-library/ios-filled/96/programming/outline.png"
+      },
+      "source": "https://icons8.com/icons/set/outline--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/outline.svg"
+    },
+    {
+      "id": "programming/php",
+      "area": "programming",
+      "name": "php",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/php.png",
+        "96": "/icons8-library/ios-filled/96/programming/php.png"
+      },
+      "source": "https://icons8.com/icons/set/php--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/php.svg"
+    },
+    {
+      "id": "programming/plugin",
+      "area": "programming",
+      "name": "plugin",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/plugin.png",
+        "96": "/icons8-library/ios-filled/96/programming/plugin.png"
+      },
+      "source": "https://icons8.com/icons/set/plugin--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/plugin.svg"
+    },
+    {
+      "id": "programming/program",
+      "area": "programming",
+      "name": "program",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/program.png",
+        "96": "/icons8-library/ios-filled/96/programming/program.png"
+      },
+      "source": "https://icons8.com/icons/set/program--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/program.svg"
+    },
+    {
+      "id": "programming/programming-flag",
+      "area": "programming",
+      "name": "programming-flag",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/programming-flag.png",
+        "96": "/icons8-library/ios-filled/96/programming/programming-flag.png"
+      },
+      "source": "https://icons8.com/icons/set/programming-flag--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/programming-flag.svg"
+    },
+    {
+      "id": "programming/property-script",
+      "area": "programming",
+      "name": "property-script",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/property-script.png",
+        "96": "/icons8-library/ios-filled/96/programming/property-script.png"
+      },
+      "source": "https://icons8.com/icons/set/property-script--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/property-script.svg"
+    },
+    {
+      "id": "programming/property-with-timer",
+      "area": "programming",
+      "name": "property-with-timer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/property-with-timer.png",
+        "96": "/icons8-library/ios-filled/96/programming/property-with-timer.png"
+      },
+      "source": "https://icons8.com/icons/set/property-with-timer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/property-with-timer.svg"
+    },
+    {
+      "id": "programming/pull-request",
+      "area": "programming",
+      "name": "pull-request",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/pull-request.png",
+        "96": "/icons8-library/ios-filled/96/programming/pull-request.png"
+      },
+      "source": "https://icons8.com/icons/set/pull-request--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/pull-request.svg"
+    },
+    {
+      "id": "programming/que",
+      "area": "programming",
+      "name": "que",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/que.png",
+        "96": "/icons8-library/ios-filled/96/programming/que.png"
+      },
+      "source": "https://icons8.com/icons/set/que--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/que.svg"
+    },
+    {
+      "id": "programming/registry-editor",
+      "area": "programming",
+      "name": "registry-editor",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/registry-editor.png",
+        "96": "/icons8-library/ios-filled/96/programming/registry-editor.png"
+      },
+      "source": "https://icons8.com/icons/set/registry-editor--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/registry-editor.svg"
+    },
+    {
+      "id": "programming/remove-property",
+      "area": "programming",
+      "name": "remove-property",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/remove-property.png",
+        "96": "/icons8-library/ios-filled/96/programming/remove-property.png"
+      },
+      "source": "https://icons8.com/icons/set/remove-property--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/remove-property.svg"
+    },
+    {
+      "id": "programming/romper-coding-school",
+      "area": "programming",
+      "name": "romper-coding-school",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/romper-coding-school.png",
+        "96": "/icons8-library/ios-filled/96/programming/romper-coding-school.png"
+      },
+      "source": "https://icons8.com/icons/set/romper-coding-school--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/romper-coding-school.svg"
+    },
+    {
+      "id": "programming/ruby-programming-language",
+      "area": "programming",
+      "name": "ruby-programming-language",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/ruby-programming-language.png",
+        "96": "/icons8-library/ios-filled/96/programming/ruby-programming-language.png"
+      },
+      "source": "https://icons8.com/icons/set/ruby-programming-language--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/ruby-programming-language.svg"
+    },
+    {
+      "id": "programming/run-command",
+      "area": "programming",
+      "name": "run-command",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/run-command.png",
+        "96": "/icons8-library/ios-filled/96/programming/run-command.png"
+      },
+      "source": "https://icons8.com/icons/set/run-command--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/run-command.svg"
+    },
+    {
+      "id": "programming/search-property",
+      "area": "programming",
+      "name": "search-property",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/search-property.png",
+        "96": "/icons8-library/ios-filled/96/programming/search-property.png"
+      },
+      "source": "https://icons8.com/icons/set/search-property--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/search-property.svg"
+    },
+    {
+      "id": "programming/selenium-test-automation",
+      "area": "programming",
+      "name": "selenium-test-automation",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/selenium-test-automation.png",
+        "96": "/icons8-library/ios-filled/96/programming/selenium-test-automation.png"
+      },
+      "source": "https://icons8.com/icons/set/selenium-test-automation--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/selenium-test-automation.svg"
+    },
+    {
+      "id": "programming/software-box",
+      "area": "programming",
+      "name": "software-box",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/software-box.png",
+        "96": "/icons8-library/ios-filled/96/programming/software-box.png"
+      },
+      "source": "https://icons8.com/icons/set/software-box--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/software-box.svg"
+    },
+    {
+      "id": "programming/software-installer",
+      "area": "programming",
+      "name": "software-installer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/software-installer.png",
+        "96": "/icons8-library/ios-filled/96/programming/software-installer.png"
+      },
+      "source": "https://icons8.com/icons/set/software-installer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/software-installer.svg"
+    },
+    {
+      "id": "programming/software-license",
+      "area": "programming",
+      "name": "software-license",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/software-license.png",
+        "96": "/icons8-library/ios-filled/96/programming/software-license.png"
+      },
+      "source": "https://icons8.com/icons/set/software-license--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/software-license.svg"
+    },
+    {
+      "id": "programming/solidworks-flow-simulation",
+      "area": "programming",
+      "name": "solidworks-flow-simulation",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/solidworks-flow-simulation.png",
+        "96": "/icons8-library/ios-filled/96/programming/solidworks-flow-simulation.png"
+      },
+      "source": "https://icons8.com/icons/set/solidworks-flow-simulation--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/solidworks-flow-simulation.svg"
+    },
+    {
+      "id": "programming/solidworks-plastics",
+      "area": "programming",
+      "name": "solidworks-plastics",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/solidworks-plastics.png",
+        "96": "/icons8-library/ios-filled/96/programming/solidworks-plastics.png"
+      },
+      "source": "https://icons8.com/icons/set/solidworks-plastics--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/solidworks-plastics.svg"
+    },
+    {
+      "id": "programming/source-code",
+      "area": "programming",
+      "name": "source-code",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/source-code.png",
+        "96": "/icons8-library/ios-filled/96/programming/source-code.png"
+      },
+      "source": "https://icons8.com/icons/set/source-code--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/source-code.svg"
+    },
+    {
+      "id": "programming/ssh",
+      "area": "programming",
+      "name": "ssh",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/ssh.png",
+        "96": "/icons8-library/ios-filled/96/programming/ssh.png"
+      },
+      "source": "https://icons8.com/icons/set/ssh--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/ssh.svg"
+    },
+    {
+      "id": "programming/step-into",
+      "area": "programming",
+      "name": "step-into",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/step-into.png",
+        "96": "/icons8-library/ios-filled/96/programming/step-into.png"
+      },
+      "source": "https://icons8.com/icons/set/step-into--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/step-into.svg"
+    },
+    {
+      "id": "programming/step-over",
+      "area": "programming",
+      "name": "step-over",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/step-over.png",
+        "96": "/icons8-library/ios-filled/96/programming/step-over.png"
+      },
+      "source": "https://icons8.com/icons/set/step-over--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/step-over.svg"
+    },
+    {
+      "id": "programming/stop-property",
+      "area": "programming",
+      "name": "stop-property",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/stop-property.png",
+        "96": "/icons8-library/ios-filled/96/programming/stop-property.png"
+      },
+      "source": "https://icons8.com/icons/set/stop-property--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/stop-property.svg"
+    },
+    {
+      "id": "programming/swift",
+      "area": "programming",
+      "name": "swift",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/swift.png",
+        "96": "/icons8-library/ios-filled/96/programming/swift.png"
+      },
+      "source": "https://icons8.com/icons/set/swift--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/swift.svg"
+    },
+    {
+      "id": "programming/swiftui",
+      "area": "programming",
+      "name": "swiftui",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/swiftui.png",
+        "96": "/icons8-library/ios-filled/96/programming/swiftui.png"
+      },
+      "source": "https://icons8.com/icons/set/swiftui--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/swiftui.svg"
+    },
+    {
+      "id": "programming/system-information",
+      "area": "programming",
+      "name": "system-information",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/system-information.png",
+        "96": "/icons8-library/ios-filled/96/programming/system-information.png"
+      },
+      "source": "https://icons8.com/icons/set/system-information--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/system-information.svg"
+    },
+    {
+      "id": "programming/system-report",
+      "area": "programming",
+      "name": "system-report",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/system-report.png",
+        "96": "/icons8-library/ios-filled/96/programming/system-report.png"
+      },
+      "source": "https://icons8.com/icons/set/system-report--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/system-report.svg"
+    },
+    {
+      "id": "programming/system-task",
+      "area": "programming",
+      "name": "system-task",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/system-task.png",
+        "96": "/icons8-library/ios-filled/96/programming/system-task.png"
+      },
+      "source": "https://icons8.com/icons/set/system-task--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/system-task.svg"
+    },
+    {
+      "id": "programming/test-partial-passed",
+      "area": "programming",
+      "name": "test-partial-passed",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/test-partial-passed.png",
+        "96": "/icons8-library/ios-filled/96/programming/test-partial-passed.png"
+      },
+      "source": "https://icons8.com/icons/set/test-partial-passed--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/test-partial-passed.svg"
+    },
+    {
+      "id": "programming/test",
+      "area": "programming",
+      "name": "test",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/test.png",
+        "96": "/icons8-library/ios-filled/96/programming/test.png"
+      },
+      "source": "https://icons8.com/icons/set/test--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/test.svg"
+    },
+    {
+      "id": "programming/trial-version",
+      "area": "programming",
+      "name": "trial-version",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/trial-version.png",
+        "96": "/icons8-library/ios-filled/96/programming/trial-version.png"
+      },
+      "source": "https://icons8.com/icons/set/trial-version--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/trial-version.svg"
+    },
+    {
+      "id": "programming/uninstall-programs",
+      "area": "programming",
+      "name": "uninstall-programs",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/uninstall-programs.png",
+        "96": "/icons8-library/ios-filled/96/programming/uninstall-programs.png"
+      },
+      "source": "https://icons8.com/icons/set/uninstall-programs--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/uninstall-programs.svg"
+    },
+    {
+      "id": "programming/urgent-property",
+      "area": "programming",
+      "name": "urgent-property",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/urgent-property.png",
+        "96": "/icons8-library/ios-filled/96/programming/urgent-property.png"
+      },
+      "source": "https://icons8.com/icons/set/urgent-property--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/urgent-property.svg"
+    },
+    {
+      "id": "programming/variable",
+      "area": "programming",
+      "name": "variable",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/variable.png",
+        "96": "/icons8-library/ios-filled/96/programming/variable.png"
+      },
+      "source": "https://icons8.com/icons/set/variable--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/variable.svg"
+    },
+    {
+      "id": "programming/vercel",
+      "area": "programming",
+      "name": "vercel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/vercel.png",
+        "96": "/icons8-library/ios-filled/96/programming/vercel.png"
+      },
+      "source": "https://icons8.com/icons/set/vercel--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/vercel.svg"
+    },
+    {
+      "id": "programming/virtual-machine",
+      "area": "programming",
+      "name": "virtual-machine",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/virtual-machine.png",
+        "96": "/icons8-library/ios-filled/96/programming/virtual-machine.png"
+      },
+      "source": "https://icons8.com/icons/set/virtual-machine--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/virtual-machine.svg"
+    },
+    {
+      "id": "programming/virtual-machine2",
+      "area": "programming",
+      "name": "virtual-machine2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/virtual-machine2.png",
+        "96": "/icons8-library/ios-filled/96/programming/virtual-machine2.png"
+      },
+      "source": "https://icons8.com/icons/set/virtual-machine2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/virtual-machine2.svg"
+    },
+    {
+      "id": "programming/visual-basic",
+      "area": "programming",
+      "name": "visual-basic",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/visual-basic.png",
+        "96": "/icons8-library/ios-filled/96/programming/visual-basic.png"
+      },
+      "source": "https://icons8.com/icons/set/visual-basic--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/visual-basic.svg"
+    },
+    {
+      "id": "programming/web-assembly",
+      "area": "programming",
+      "name": "web-assembly",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/web-assembly.png",
+        "96": "/icons8-library/ios-filled/96/programming/web-assembly.png"
+      },
+      "source": "https://icons8.com/icons/set/web-assembly--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/web-assembly.svg"
+    },
+    {
+      "id": "programming/window-bug",
+      "area": "programming",
+      "name": "window-bug",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/programming/window-bug.png",
+        "96": "/icons8-library/ios-filled/96/programming/window-bug.png"
+      },
+      "source": "https://icons8.com/icons/set/window-bug--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/programming/window-bug.svg"
     }
   ]
 }

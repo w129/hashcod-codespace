@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 4084,
+  "count": 4229,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -49012,6 +49012,1746 @@
       },
       "source": "https://icons8.com/icons/set/workers-male--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/industry/workers-male.svg"
+    },
+    {
+      "id": "maps/address--v2",
+      "area": "maps",
+      "name": "address--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/address--v2.png",
+        "96": "/icons8-library/ios-filled/96/maps/address--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/address--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/address--v2.svg"
+    },
+    {
+      "id": "maps/address",
+      "area": "maps",
+      "name": "address",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/address.png",
+        "96": "/icons8-library/ios-filled/96/maps/address.png"
+      },
+      "source": "https://icons8.com/icons/set/address--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/address.svg"
+    },
+    {
+      "id": "maps/alabama",
+      "area": "maps",
+      "name": "alabama",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/alabama.png",
+        "96": "/icons8-library/ios-filled/96/maps/alabama.png"
+      },
+      "source": "https://icons8.com/icons/set/alabama--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/alabama.svg"
+    },
+    {
+      "id": "maps/alaska",
+      "area": "maps",
+      "name": "alaska",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/alaska.png",
+        "96": "/icons8-library/ios-filled/96/maps/alaska.png"
+      },
+      "source": "https://icons8.com/icons/set/alaska--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/alaska.svg"
+    },
+    {
+      "id": "maps/america",
+      "area": "maps",
+      "name": "america",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/america.png",
+        "96": "/icons8-library/ios-filled/96/maps/america.png"
+      },
+      "source": "https://icons8.com/icons/set/america--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/america.svg"
+    },
+    {
+      "id": "maps/arizona",
+      "area": "maps",
+      "name": "arizona",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/arizona.png",
+        "96": "/icons8-library/ios-filled/96/maps/arizona.png"
+      },
+      "source": "https://icons8.com/icons/set/arizona--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/arizona.svg"
+    },
+    {
+      "id": "maps/arkansas",
+      "area": "maps",
+      "name": "arkansas",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/arkansas.png",
+        "96": "/icons8-library/ios-filled/96/maps/arkansas.png"
+      },
+      "source": "https://icons8.com/icons/set/arkansas--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/arkansas.svg"
+    },
+    {
+      "id": "maps/around-the-globe",
+      "area": "maps",
+      "name": "around-the-globe",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/around-the-globe.png",
+        "96": "/icons8-library/ios-filled/96/maps/around-the-globe.png"
+      },
+      "source": "https://icons8.com/icons/set/around-the-globe--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/around-the-globe.svg"
+    },
+    {
+      "id": "maps/azimuth--v5",
+      "area": "maps",
+      "name": "azimuth--v5",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/azimuth--v5.png",
+        "96": "/icons8-library/ios-filled/96/maps/azimuth--v5.png"
+      },
+      "source": "https://icons8.com/icons/set/azimuth--v5--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/azimuth--v5.svg"
+    },
+    {
+      "id": "maps/boat-location",
+      "area": "maps",
+      "name": "boat-location",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/boat-location.png",
+        "96": "/icons8-library/ios-filled/96/maps/boat-location.png"
+      },
+      "source": "https://icons8.com/icons/set/boat-location--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/boat-location.svg"
+    },
+    {
+      "id": "maps/california",
+      "area": "maps",
+      "name": "california",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/california.png",
+        "96": "/icons8-library/ios-filled/96/maps/california.png"
+      },
+      "source": "https://icons8.com/icons/set/california--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/california.svg"
+    },
+    {
+      "id": "maps/center-direction",
+      "area": "maps",
+      "name": "center-direction",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/center-direction.png",
+        "96": "/icons8-library/ios-filled/96/maps/center-direction.png"
+      },
+      "source": "https://icons8.com/icons/set/center-direction--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/center-direction.svg"
+    },
+    {
+      "id": "maps/colorado",
+      "area": "maps",
+      "name": "colorado",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/colorado.png",
+        "96": "/icons8-library/ios-filled/96/maps/colorado.png"
+      },
+      "source": "https://icons8.com/icons/set/colorado--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/colorado.svg"
+    },
+    {
+      "id": "maps/compass--v2",
+      "area": "maps",
+      "name": "compass--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/compass--v2.png",
+        "96": "/icons8-library/ios-filled/96/maps/compass--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/compass--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/compass--v2.svg"
+    },
+    {
+      "id": "maps/compass--v3",
+      "area": "maps",
+      "name": "compass--v3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/compass--v3.png",
+        "96": "/icons8-library/ios-filled/96/maps/compass--v3.png"
+      },
+      "source": "https://icons8.com/icons/set/compass--v3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/compass--v3.svg"
+    },
+    {
+      "id": "maps/compass-east",
+      "area": "maps",
+      "name": "compass-east",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/compass-east.png",
+        "96": "/icons8-library/ios-filled/96/maps/compass-east.png"
+      },
+      "source": "https://icons8.com/icons/set/compass-east--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/compass-east.svg"
+    },
+    {
+      "id": "maps/compass-south",
+      "area": "maps",
+      "name": "compass-south",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/compass-south.png",
+        "96": "/icons8-library/ios-filled/96/maps/compass-south.png"
+      },
+      "source": "https://icons8.com/icons/set/compass-south--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/compass-south.svg"
+    },
+    {
+      "id": "maps/compass-west",
+      "area": "maps",
+      "name": "compass-west",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/compass-west.png",
+        "96": "/icons8-library/ios-filled/96/maps/compass-west.png"
+      },
+      "source": "https://icons8.com/icons/set/compass-west--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/compass-west.svg"
+    },
+    {
+      "id": "maps/compass",
+      "area": "maps",
+      "name": "compass",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/compass.png",
+        "96": "/icons8-library/ios-filled/96/maps/compass.png"
+      },
+      "source": "https://icons8.com/icons/set/compass--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/compass.svg"
+    },
+    {
+      "id": "maps/connecticut",
+      "area": "maps",
+      "name": "connecticut",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/connecticut.png",
+        "96": "/icons8-library/ios-filled/96/maps/connecticut.png"
+      },
+      "source": "https://icons8.com/icons/set/connecticut--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/connecticut.svg"
+    },
+    {
+      "id": "maps/country",
+      "area": "maps",
+      "name": "country",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/country.png",
+        "96": "/icons8-library/ios-filled/96/maps/country.png"
+      },
+      "source": "https://icons8.com/icons/set/country--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/country.svg"
+    },
+    {
+      "id": "maps/delaware",
+      "area": "maps",
+      "name": "delaware",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/delaware.png",
+        "96": "/icons8-library/ios-filled/96/maps/delaware.png"
+      },
+      "source": "https://icons8.com/icons/set/delaware--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/delaware.svg"
+    },
+    {
+      "id": "maps/district-of-columbia",
+      "area": "maps",
+      "name": "district-of-columbia",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/district-of-columbia.png",
+        "96": "/icons8-library/ios-filled/96/maps/district-of-columbia.png"
+      },
+      "source": "https://icons8.com/icons/set/district-of-columbia--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/district-of-columbia.svg"
+    },
+    {
+      "id": "maps/dollar-place-marker",
+      "area": "maps",
+      "name": "dollar-place-marker",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/dollar-place-marker.png",
+        "96": "/icons8-library/ios-filled/96/maps/dollar-place-marker.png"
+      },
+      "source": "https://icons8.com/icons/set/dollar-place-marker--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/dollar-place-marker.svg"
+    },
+    {
+      "id": "maps/earth-care",
+      "area": "maps",
+      "name": "earth-care",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/earth-care.png",
+        "96": "/icons8-library/ios-filled/96/maps/earth-care.png"
+      },
+      "source": "https://icons8.com/icons/set/earth-care--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/earth-care.svg"
+    },
+    {
+      "id": "maps/east-direction",
+      "area": "maps",
+      "name": "east-direction",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/east-direction.png",
+        "96": "/icons8-library/ios-filled/96/maps/east-direction.png"
+      },
+      "source": "https://icons8.com/icons/set/east-direction--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/east-direction.svg"
+    },
+    {
+      "id": "maps/east-north-east",
+      "area": "maps",
+      "name": "east-north-east",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/east-north-east.png",
+        "96": "/icons8-library/ios-filled/96/maps/east-north-east.png"
+      },
+      "source": "https://icons8.com/icons/set/east-north-east--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/east-north-east.svg"
+    },
+    {
+      "id": "maps/east-south-east",
+      "area": "maps",
+      "name": "east-south-east",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/east-south-east.png",
+        "96": "/icons8-library/ios-filled/96/maps/east-south-east.png"
+      },
+      "source": "https://icons8.com/icons/set/east-south-east--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/east-south-east.svg"
+    },
+    {
+      "id": "maps/entering-geo-fence",
+      "area": "maps",
+      "name": "entering-geo-fence",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/entering-geo-fence.png",
+        "96": "/icons8-library/ios-filled/96/maps/entering-geo-fence.png"
+      },
+      "source": "https://icons8.com/icons/set/entering-geo-fence--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/entering-geo-fence.svg"
+    },
+    {
+      "id": "maps/environment-care",
+      "area": "maps",
+      "name": "environment-care",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/environment-care.png",
+        "96": "/icons8-library/ios-filled/96/maps/environment-care.png"
+      },
+      "source": "https://icons8.com/icons/set/environment-care--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/environment-care.svg"
+    },
+    {
+      "id": "maps/europe",
+      "area": "maps",
+      "name": "europe",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/europe.png",
+        "96": "/icons8-library/ios-filled/96/maps/europe.png"
+      },
+      "source": "https://icons8.com/icons/set/europe--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/europe.svg"
+    },
+    {
+      "id": "maps/find-clinic",
+      "area": "maps",
+      "name": "find-clinic",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/find-clinic.png",
+        "96": "/icons8-library/ios-filled/96/maps/find-clinic.png"
+      },
+      "source": "https://icons8.com/icons/set/find-clinic--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/find-clinic.svg"
+    },
+    {
+      "id": "maps/find-hospital",
+      "area": "maps",
+      "name": "find-hospital",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/find-hospital.png",
+        "96": "/icons8-library/ios-filled/96/maps/find-hospital.png"
+      },
+      "source": "https://icons8.com/icons/set/find-hospital--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/find-hospital.svg"
+    },
+    {
+      "id": "maps/florida",
+      "area": "maps",
+      "name": "florida",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/florida.png",
+        "96": "/icons8-library/ios-filled/96/maps/florida.png"
+      },
+      "source": "https://icons8.com/icons/set/florida--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/florida.svg"
+    },
+    {
+      "id": "maps/georgia-state",
+      "area": "maps",
+      "name": "georgia-state",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/georgia-state.png",
+        "96": "/icons8-library/ios-filled/96/maps/georgia-state.png"
+      },
+      "source": "https://icons8.com/icons/set/georgia-state--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/georgia-state.svg"
+    },
+    {
+      "id": "maps/globe--v2",
+      "area": "maps",
+      "name": "globe--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/globe--v2.png",
+        "96": "/icons8-library/ios-filled/96/maps/globe--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/globe--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/globe--v2.svg"
+    },
+    {
+      "id": "maps/globe-asia",
+      "area": "maps",
+      "name": "globe-asia",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/globe-asia.png",
+        "96": "/icons8-library/ios-filled/96/maps/globe-asia.png"
+      },
+      "source": "https://icons8.com/icons/set/globe-asia--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/globe-asia.svg"
+    },
+    {
+      "id": "maps/globe-earth",
+      "area": "maps",
+      "name": "globe-earth",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/globe-earth.png",
+        "96": "/icons8-library/ios-filled/96/maps/globe-earth.png"
+      },
+      "source": "https://icons8.com/icons/set/globe-earth--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/globe-earth.svg"
+    },
+    {
+      "id": "maps/globe",
+      "area": "maps",
+      "name": "globe",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/globe.png",
+        "96": "/icons8-library/ios-filled/96/maps/globe.png"
+      },
+      "source": "https://icons8.com/icons/set/globe--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/globe.svg"
+    },
+    {
+      "id": "maps/gps-device",
+      "area": "maps",
+      "name": "gps-device",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/gps-device.png",
+        "96": "/icons8-library/ios-filled/96/maps/gps-device.png"
+      },
+      "source": "https://icons8.com/icons/set/gps-device--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/gps-device.svg"
+    },
+    {
+      "id": "maps/gps-disconnected",
+      "area": "maps",
+      "name": "gps-disconnected",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/gps-disconnected.png",
+        "96": "/icons8-library/ios-filled/96/maps/gps-disconnected.png"
+      },
+      "source": "https://icons8.com/icons/set/gps-disconnected--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/gps-disconnected.svg"
+    },
+    {
+      "id": "maps/gps-receiving--v2",
+      "area": "maps",
+      "name": "gps-receiving--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/gps-receiving--v2.png",
+        "96": "/icons8-library/ios-filled/96/maps/gps-receiving--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/gps-receiving--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/gps-receiving--v2.svg"
+    },
+    {
+      "id": "maps/gps-receiving",
+      "area": "maps",
+      "name": "gps-receiving",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/gps-receiving.png",
+        "96": "/icons8-library/ios-filled/96/maps/gps-receiving.png"
+      },
+      "source": "https://icons8.com/icons/set/gps-receiving--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/gps-receiving.svg"
+    },
+    {
+      "id": "maps/gps-searching",
+      "area": "maps",
+      "name": "gps-searching",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/gps-searching.png",
+        "96": "/icons8-library/ios-filled/96/maps/gps-searching.png"
+      },
+      "source": "https://icons8.com/icons/set/gps-searching--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/gps-searching.svg"
+    },
+    {
+      "id": "maps/green-earth",
+      "area": "maps",
+      "name": "green-earth",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/green-earth.png",
+        "96": "/icons8-library/ios-filled/96/maps/green-earth.png"
+      },
+      "source": "https://icons8.com/icons/set/green-earth--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/green-earth.svg"
+    },
+    {
+      "id": "maps/hawaii",
+      "area": "maps",
+      "name": "hawaii",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/hawaii.png",
+        "96": "/icons8-library/ios-filled/96/maps/hawaii.png"
+      },
+      "source": "https://icons8.com/icons/set/hawaii--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/hawaii.svg"
+    },
+    {
+      "id": "maps/here",
+      "area": "maps",
+      "name": "here",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/here.png",
+        "96": "/icons8-library/ios-filled/96/maps/here.png"
+      },
+      "source": "https://icons8.com/icons/set/here--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/here.svg"
+    },
+    {
+      "id": "maps/idaho",
+      "area": "maps",
+      "name": "idaho",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/idaho.png",
+        "96": "/icons8-library/ios-filled/96/maps/idaho.png"
+      },
+      "source": "https://icons8.com/icons/set/idaho--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/idaho.svg"
+    },
+    {
+      "id": "maps/illinois",
+      "area": "maps",
+      "name": "illinois",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/illinois.png",
+        "96": "/icons8-library/ios-filled/96/maps/illinois.png"
+      },
+      "source": "https://icons8.com/icons/set/illinois--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/illinois.svg"
+    },
+    {
+      "id": "maps/indiana",
+      "area": "maps",
+      "name": "indiana",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/indiana.png",
+        "96": "/icons8-library/ios-filled/96/maps/indiana.png"
+      },
+      "source": "https://icons8.com/icons/set/indiana--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/indiana.svg"
+    },
+    {
+      "id": "maps/iowa",
+      "area": "maps",
+      "name": "iowa",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/iowa.png",
+        "96": "/icons8-library/ios-filled/96/maps/iowa.png"
+      },
+      "source": "https://icons8.com/icons/set/iowa--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/iowa.svg"
+    },
+    {
+      "id": "maps/journey",
+      "area": "maps",
+      "name": "journey",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/journey.png",
+        "96": "/icons8-library/ios-filled/96/maps/journey.png"
+      },
+      "source": "https://icons8.com/icons/set/journey--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/journey.svg"
+    },
+    {
+      "id": "maps/kansas",
+      "area": "maps",
+      "name": "kansas",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/kansas.png",
+        "96": "/icons8-library/ios-filled/96/maps/kansas.png"
+      },
+      "source": "https://icons8.com/icons/set/kansas--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/kansas.svg"
+    },
+    {
+      "id": "maps/kentucky",
+      "area": "maps",
+      "name": "kentucky",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/kentucky.png",
+        "96": "/icons8-library/ios-filled/96/maps/kentucky.png"
+      },
+      "source": "https://icons8.com/icons/set/kentucky--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/kentucky.svg"
+    },
+    {
+      "id": "maps/layers",
+      "area": "maps",
+      "name": "layers",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/layers.png",
+        "96": "/icons8-library/ios-filled/96/maps/layers.png"
+      },
+      "source": "https://icons8.com/icons/set/layers--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/layers.svg"
+    },
+    {
+      "id": "maps/leaving-geo-fence",
+      "area": "maps",
+      "name": "leaving-geo-fence",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/leaving-geo-fence.png",
+        "96": "/icons8-library/ios-filled/96/maps/leaving-geo-fence.png"
+      },
+      "source": "https://icons8.com/icons/set/leaving-geo-fence--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/leaving-geo-fence.svg"
+    },
+    {
+      "id": "maps/location-off",
+      "area": "maps",
+      "name": "location-off",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/location-off.png",
+        "96": "/icons8-library/ios-filled/96/maps/location-off.png"
+      },
+      "source": "https://icons8.com/icons/set/location-off--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/location-off.svg"
+    },
+    {
+      "id": "maps/location-update",
+      "area": "maps",
+      "name": "location-update",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/location-update.png",
+        "96": "/icons8-library/ios-filled/96/maps/location-update.png"
+      },
+      "source": "https://icons8.com/icons/set/location-update--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/location-update.svg"
+    },
+    {
+      "id": "maps/louisiana",
+      "area": "maps",
+      "name": "louisiana",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/louisiana.png",
+        "96": "/icons8-library/ios-filled/96/maps/louisiana.png"
+      },
+      "source": "https://icons8.com/icons/set/louisiana--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/louisiana.svg"
+    },
+    {
+      "id": "maps/maine",
+      "area": "maps",
+      "name": "maine",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/maine.png",
+        "96": "/icons8-library/ios-filled/96/maps/maine.png"
+      },
+      "source": "https://icons8.com/icons/set/maine--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/maine.svg"
+    },
+    {
+      "id": "maps/map-editing",
+      "area": "maps",
+      "name": "map-editing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/map-editing.png",
+        "96": "/icons8-library/ios-filled/96/maps/map-editing.png"
+      },
+      "source": "https://icons8.com/icons/set/map-editing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/map-editing.svg"
+    },
+    {
+      "id": "maps/map-grid",
+      "area": "maps",
+      "name": "map-grid",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/map-grid.png",
+        "96": "/icons8-library/ios-filled/96/maps/map-grid.png"
+      },
+      "source": "https://icons8.com/icons/set/map-grid--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/map-grid.svg"
+    },
+    {
+      "id": "maps/map-marker--v2",
+      "area": "maps",
+      "name": "map-marker--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/map-marker--v2.png",
+        "96": "/icons8-library/ios-filled/96/maps/map-marker--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/map-marker--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/map-marker--v2.svg"
+    },
+    {
+      "id": "maps/map-marker",
+      "area": "maps",
+      "name": "map-marker",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/map-marker.png",
+        "96": "/icons8-library/ios-filled/96/maps/map-marker.png"
+      },
+      "source": "https://icons8.com/icons/set/map-marker--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/map-marker.svg"
+    },
+    {
+      "id": "maps/map-pin",
+      "area": "maps",
+      "name": "map-pin",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/map-pin.png",
+        "96": "/icons8-library/ios-filled/96/maps/map-pin.png"
+      },
+      "source": "https://icons8.com/icons/set/map-pin--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/map-pin.svg"
+    },
+    {
+      "id": "maps/map",
+      "area": "maps",
+      "name": "map",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/map.png",
+        "96": "/icons8-library/ios-filled/96/maps/map.png"
+      },
+      "source": "https://icons8.com/icons/set/map--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/map.svg"
+    },
+    {
+      "id": "maps/marker-off",
+      "area": "maps",
+      "name": "marker-off",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/marker-off.png",
+        "96": "/icons8-library/ios-filled/96/maps/marker-off.png"
+      },
+      "source": "https://icons8.com/icons/set/marker-off--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/marker-off.svg"
+    },
+    {
+      "id": "maps/marker-storm",
+      "area": "maps",
+      "name": "marker-storm",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/marker-storm.png",
+        "96": "/icons8-library/ios-filled/96/maps/marker-storm.png"
+      },
+      "source": "https://icons8.com/icons/set/marker-storm--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/marker-storm.svg"
+    },
+    {
+      "id": "maps/marker-sun",
+      "area": "maps",
+      "name": "marker-sun",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/marker-sun.png",
+        "96": "/icons8-library/ios-filled/96/maps/marker-sun.png"
+      },
+      "source": "https://icons8.com/icons/set/marker-sun--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/marker-sun.svg"
+    },
+    {
+      "id": "maps/marker",
+      "area": "maps",
+      "name": "marker",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/marker.png",
+        "96": "/icons8-library/ios-filled/96/maps/marker.png"
+      },
+      "source": "https://icons8.com/icons/set/marker--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/marker.svg"
+    },
+    {
+      "id": "maps/maryland",
+      "area": "maps",
+      "name": "maryland",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/maryland.png",
+        "96": "/icons8-library/ios-filled/96/maps/maryland.png"
+      },
+      "source": "https://icons8.com/icons/set/maryland--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/maryland.svg"
+    },
+    {
+      "id": "maps/massachusetts",
+      "area": "maps",
+      "name": "massachusetts",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/massachusetts.png",
+        "96": "/icons8-library/ios-filled/96/maps/massachusetts.png"
+      },
+      "source": "https://icons8.com/icons/set/massachusetts--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/massachusetts.svg"
+    },
+    {
+      "id": "maps/meeting-arrows-globe",
+      "area": "maps",
+      "name": "meeting-arrows-globe",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/meeting-arrows-globe.png",
+        "96": "/icons8-library/ios-filled/96/maps/meeting-arrows-globe.png"
+      },
+      "source": "https://icons8.com/icons/set/meeting-arrows-globe--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/meeting-arrows-globe.svg"
+    },
+    {
+      "id": "maps/michigan",
+      "area": "maps",
+      "name": "michigan",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/michigan.png",
+        "96": "/icons8-library/ios-filled/96/maps/michigan.png"
+      },
+      "source": "https://icons8.com/icons/set/michigan--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/michigan.svg"
+    },
+    {
+      "id": "maps/minnesota",
+      "area": "maps",
+      "name": "minnesota",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/minnesota.png",
+        "96": "/icons8-library/ios-filled/96/maps/minnesota.png"
+      },
+      "source": "https://icons8.com/icons/set/minnesota--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/minnesota.svg"
+    },
+    {
+      "id": "maps/mississippi",
+      "area": "maps",
+      "name": "mississippi",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/mississippi.png",
+        "96": "/icons8-library/ios-filled/96/maps/mississippi.png"
+      },
+      "source": "https://icons8.com/icons/set/mississippi--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/mississippi.svg"
+    },
+    {
+      "id": "maps/missouri",
+      "area": "maps",
+      "name": "missouri",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/missouri.png",
+        "96": "/icons8-library/ios-filled/96/maps/missouri.png"
+      },
+      "source": "https://icons8.com/icons/set/missouri--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/missouri.svg"
+    },
+    {
+      "id": "maps/mobile-navigator",
+      "area": "maps",
+      "name": "mobile-navigator",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/mobile-navigator.png",
+        "96": "/icons8-library/ios-filled/96/maps/mobile-navigator.png"
+      },
+      "source": "https://icons8.com/icons/set/mobile-navigator--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/mobile-navigator.svg"
+    },
+    {
+      "id": "maps/montana",
+      "area": "maps",
+      "name": "montana",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/montana.png",
+        "96": "/icons8-library/ios-filled/96/maps/montana.png"
+      },
+      "source": "https://icons8.com/icons/set/montana--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/montana.svg"
+    },
+    {
+      "id": "maps/navigation",
+      "area": "maps",
+      "name": "navigation",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/navigation.png",
+        "96": "/icons8-library/ios-filled/96/maps/navigation.png"
+      },
+      "source": "https://icons8.com/icons/set/navigation--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/navigation.svg"
+    },
+    {
+      "id": "maps/near-me",
+      "area": "maps",
+      "name": "near-me",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/near-me.png",
+        "96": "/icons8-library/ios-filled/96/maps/near-me.png"
+      },
+      "source": "https://icons8.com/icons/set/near-me--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/near-me.svg"
+    },
+    {
+      "id": "maps/nebraska",
+      "area": "maps",
+      "name": "nebraska",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/nebraska.png",
+        "96": "/icons8-library/ios-filled/96/maps/nebraska.png"
+      },
+      "source": "https://icons8.com/icons/set/nebraska--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/nebraska.svg"
+    },
+    {
+      "id": "maps/nevada",
+      "area": "maps",
+      "name": "nevada",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/nevada.png",
+        "96": "/icons8-library/ios-filled/96/maps/nevada.png"
+      },
+      "source": "https://icons8.com/icons/set/nevada--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/nevada.svg"
+    },
+    {
+      "id": "maps/new-hampshire",
+      "area": "maps",
+      "name": "new-hampshire",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/new-hampshire.png",
+        "96": "/icons8-library/ios-filled/96/maps/new-hampshire.png"
+      },
+      "source": "https://icons8.com/icons/set/new-hampshire--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/new-hampshire.svg"
+    },
+    {
+      "id": "maps/new-jersey",
+      "area": "maps",
+      "name": "new-jersey",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/new-jersey.png",
+        "96": "/icons8-library/ios-filled/96/maps/new-jersey.png"
+      },
+      "source": "https://icons8.com/icons/set/new-jersey--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/new-jersey.svg"
+    },
+    {
+      "id": "maps/new-mexico",
+      "area": "maps",
+      "name": "new-mexico",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/new-mexico.png",
+        "96": "/icons8-library/ios-filled/96/maps/new-mexico.png"
+      },
+      "source": "https://icons8.com/icons/set/new-mexico--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/new-mexico.svg"
+    },
+    {
+      "id": "maps/new-york-state",
+      "area": "maps",
+      "name": "new-york-state",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/new-york-state.png",
+        "96": "/icons8-library/ios-filled/96/maps/new-york-state.png"
+      },
+      "source": "https://icons8.com/icons/set/new-york-state--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/new-york-state.svg"
+    },
+    {
+      "id": "maps/next-location",
+      "area": "maps",
+      "name": "next-location",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/next-location.png",
+        "96": "/icons8-library/ios-filled/96/maps/next-location.png"
+      },
+      "source": "https://icons8.com/icons/set/next-location--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/next-location.svg"
+    },
+    {
+      "id": "maps/north-carolina",
+      "area": "maps",
+      "name": "north-carolina",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/north-carolina.png",
+        "96": "/icons8-library/ios-filled/96/maps/north-carolina.png"
+      },
+      "source": "https://icons8.com/icons/set/north-carolina--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/north-carolina.svg"
+    },
+    {
+      "id": "maps/north-dakota",
+      "area": "maps",
+      "name": "north-dakota",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/north-dakota.png",
+        "96": "/icons8-library/ios-filled/96/maps/north-dakota.png"
+      },
+      "source": "https://icons8.com/icons/set/north-dakota--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/north-dakota.svg"
+    },
+    {
+      "id": "maps/north-direction",
+      "area": "maps",
+      "name": "north-direction",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/north-direction.png",
+        "96": "/icons8-library/ios-filled/96/maps/north-direction.png"
+      },
+      "source": "https://icons8.com/icons/set/north-direction--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/north-direction.svg"
+    },
+    {
+      "id": "maps/north-north-east",
+      "area": "maps",
+      "name": "north-north-east",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/north-north-east.png",
+        "96": "/icons8-library/ios-filled/96/maps/north-north-east.png"
+      },
+      "source": "https://icons8.com/icons/set/north-north-east--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/north-north-east.svg"
+    },
+    {
+      "id": "maps/north-north-west",
+      "area": "maps",
+      "name": "north-north-west",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/north-north-west.png",
+        "96": "/icons8-library/ios-filled/96/maps/north-north-west.png"
+      },
+      "source": "https://icons8.com/icons/set/north-north-west--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/north-north-west.svg"
+    },
+    {
+      "id": "maps/north-west",
+      "area": "maps",
+      "name": "north-west",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/north-west.png",
+        "96": "/icons8-library/ios-filled/96/maps/north-west.png"
+      },
+      "source": "https://icons8.com/icons/set/north-west--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/north-west.svg"
+    },
+    {
+      "id": "maps/north",
+      "area": "maps",
+      "name": "north",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/north.png",
+        "96": "/icons8-library/ios-filled/96/maps/north.png"
+      },
+      "source": "https://icons8.com/icons/set/north--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/north.svg"
+    },
+    {
+      "id": "maps/ohio",
+      "area": "maps",
+      "name": "ohio",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/ohio.png",
+        "96": "/icons8-library/ios-filled/96/maps/ohio.png"
+      },
+      "source": "https://icons8.com/icons/set/ohio--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/ohio.svg"
+    },
+    {
+      "id": "maps/oklahoma",
+      "area": "maps",
+      "name": "oklahoma",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/oklahoma.png",
+        "96": "/icons8-library/ios-filled/96/maps/oklahoma.png"
+      },
+      "source": "https://icons8.com/icons/set/oklahoma--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/oklahoma.svg"
+    },
+    {
+      "id": "maps/oregon",
+      "area": "maps",
+      "name": "oregon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/oregon.png",
+        "96": "/icons8-library/ios-filled/96/maps/oregon.png"
+      },
+      "source": "https://icons8.com/icons/set/oregon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/oregon.svg"
+    },
+    {
+      "id": "maps/orientation",
+      "area": "maps",
+      "name": "orientation",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/orientation.png",
+        "96": "/icons8-library/ios-filled/96/maps/orientation.png"
+      },
+      "source": "https://icons8.com/icons/set/orientation--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/orientation.svg"
+    },
+    {
+      "id": "maps/pennsylvania",
+      "area": "maps",
+      "name": "pennsylvania",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/pennsylvania.png",
+        "96": "/icons8-library/ios-filled/96/maps/pennsylvania.png"
+      },
+      "source": "https://icons8.com/icons/set/pennsylvania--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/pennsylvania.svg"
+    },
+    {
+      "id": "maps/place-marker--v2",
+      "area": "maps",
+      "name": "place-marker--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/place-marker--v2.png",
+        "96": "/icons8-library/ios-filled/96/maps/place-marker--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/place-marker--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/place-marker--v2.svg"
+    },
+    {
+      "id": "maps/place-marker",
+      "area": "maps",
+      "name": "place-marker",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/place-marker.png",
+        "96": "/icons8-library/ios-filled/96/maps/place-marker.png"
+      },
+      "source": "https://icons8.com/icons/set/place-marker--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/place-marker.svg"
+    },
+    {
+      "id": "maps/point-objects",
+      "area": "maps",
+      "name": "point-objects",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/point-objects.png",
+        "96": "/icons8-library/ios-filled/96/maps/point-objects.png"
+      },
+      "source": "https://icons8.com/icons/set/point-objects--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/point-objects.svg"
+    },
+    {
+      "id": "maps/previous--location--v2",
+      "area": "maps",
+      "name": "previous--location--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/previous--location--v2.png",
+        "96": "/icons8-library/ios-filled/96/maps/previous--location--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/previous--location--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/previous--location--v2.svg"
+    },
+    {
+      "id": "maps/previous--location",
+      "area": "maps",
+      "name": "previous--location",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/previous--location.png",
+        "96": "/icons8-library/ios-filled/96/maps/previous--location.png"
+      },
+      "source": "https://icons8.com/icons/set/previous--location--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/previous--location.svg"
+    },
+    {
+      "id": "maps/quest",
+      "area": "maps",
+      "name": "quest",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/quest.png",
+        "96": "/icons8-library/ios-filled/96/maps/quest.png"
+      },
+      "source": "https://icons8.com/icons/set/quest--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/quest.svg"
+    },
+    {
+      "id": "maps/rhode-island",
+      "area": "maps",
+      "name": "rhode-island",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/rhode-island.png",
+        "96": "/icons8-library/ios-filled/96/maps/rhode-island.png"
+      },
+      "source": "https://icons8.com/icons/set/rhode-island--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/rhode-island.svg"
+    },
+    {
+      "id": "maps/rotating-globe-",
+      "area": "maps",
+      "name": "rotating-globe-",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/rotating-globe-.png",
+        "96": "/icons8-library/ios-filled/96/maps/rotating-globe-.png"
+      },
+      "source": "https://icons8.com/icons/set/rotating-globe---style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/rotating-globe-.svg"
+    },
+    {
+      "id": "maps/satellite-in-orbit",
+      "area": "maps",
+      "name": "satellite-in-orbit",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/satellite-in-orbit.png",
+        "96": "/icons8-library/ios-filled/96/maps/satellite-in-orbit.png"
+      },
+      "source": "https://icons8.com/icons/set/satellite-in-orbit--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/satellite-in-orbit.svg"
+    },
+    {
+      "id": "maps/satellite-sending-signal",
+      "area": "maps",
+      "name": "satellite-sending-signal",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/satellite-sending-signal.png",
+        "96": "/icons8-library/ios-filled/96/maps/satellite-sending-signal.png"
+      },
+      "source": "https://icons8.com/icons/set/satellite-sending-signal--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/satellite-sending-signal.svg"
+    },
+    {
+      "id": "maps/satellite",
+      "area": "maps",
+      "name": "satellite",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/satellite.png",
+        "96": "/icons8-library/ios-filled/96/maps/satellite.png"
+      },
+      "source": "https://icons8.com/icons/set/satellite--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/satellite.svg"
+    },
+    {
+      "id": "maps/south-carolina",
+      "area": "maps",
+      "name": "south-carolina",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/south-carolina.png",
+        "96": "/icons8-library/ios-filled/96/maps/south-carolina.png"
+      },
+      "source": "https://icons8.com/icons/set/south-carolina--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/south-carolina.svg"
+    },
+    {
+      "id": "maps/south-dakota",
+      "area": "maps",
+      "name": "south-dakota",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/south-dakota.png",
+        "96": "/icons8-library/ios-filled/96/maps/south-dakota.png"
+      },
+      "source": "https://icons8.com/icons/set/south-dakota--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/south-dakota.svg"
+    },
+    {
+      "id": "maps/south-direction",
+      "area": "maps",
+      "name": "south-direction",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/south-direction.png",
+        "96": "/icons8-library/ios-filled/96/maps/south-direction.png"
+      },
+      "source": "https://icons8.com/icons/set/south-direction--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/south-direction.svg"
+    },
+    {
+      "id": "maps/south-east",
+      "area": "maps",
+      "name": "south-east",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/south-east.png",
+        "96": "/icons8-library/ios-filled/96/maps/south-east.png"
+      },
+      "source": "https://icons8.com/icons/set/south-east--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/south-east.svg"
+    },
+    {
+      "id": "maps/south-south-east",
+      "area": "maps",
+      "name": "south-south-east",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/south-south-east.png",
+        "96": "/icons8-library/ios-filled/96/maps/south-south-east.png"
+      },
+      "source": "https://icons8.com/icons/set/south-south-east--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/south-south-east.svg"
+    },
+    {
+      "id": "maps/south-south-west",
+      "area": "maps",
+      "name": "south-south-west",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/south-south-west.png",
+        "96": "/icons8-library/ios-filled/96/maps/south-south-west.png"
+      },
+      "source": "https://icons8.com/icons/set/south-south-west--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/south-south-west.svg"
+    },
+    {
+      "id": "maps/south-west",
+      "area": "maps",
+      "name": "south-west",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/south-west.png",
+        "96": "/icons8-library/ios-filled/96/maps/south-west.png"
+      },
+      "source": "https://icons8.com/icons/set/south-west--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/south-west.svg"
+    },
+    {
+      "id": "maps/south",
+      "area": "maps",
+      "name": "south",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/south.png",
+        "96": "/icons8-library/ios-filled/96/maps/south.png"
+      },
+      "source": "https://icons8.com/icons/set/south--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/south.svg"
+    },
+    {
+      "id": "maps/street-view",
+      "area": "maps",
+      "name": "street-view",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/street-view.png",
+        "96": "/icons8-library/ios-filled/96/maps/street-view.png"
+      },
+      "source": "https://icons8.com/icons/set/street-view--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/street-view.svg"
+    },
+    {
+      "id": "maps/sun-elevation",
+      "area": "maps",
+      "name": "sun-elevation",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/sun-elevation.png",
+        "96": "/icons8-library/ios-filled/96/maps/sun-elevation.png"
+      },
+      "source": "https://icons8.com/icons/set/sun-elevation--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/sun-elevation.svg"
+    },
+    {
+      "id": "maps/tennessee",
+      "area": "maps",
+      "name": "tennessee",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/tennessee.png",
+        "96": "/icons8-library/ios-filled/96/maps/tennessee.png"
+      },
+      "source": "https://icons8.com/icons/set/tennessee--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/tennessee.svg"
+    },
+    {
+      "id": "maps/texas",
+      "area": "maps",
+      "name": "texas",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/texas.png",
+        "96": "/icons8-library/ios-filled/96/maps/texas.png"
+      },
+      "source": "https://icons8.com/icons/set/texas--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/texas.svg"
+    },
+    {
+      "id": "maps/trash-location",
+      "area": "maps",
+      "name": "trash-location",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/trash-location.png",
+        "96": "/icons8-library/ios-filled/96/maps/trash-location.png"
+      },
+      "source": "https://icons8.com/icons/set/trash-location--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/trash-location.svg"
+    },
+    {
+      "id": "maps/treasure-map",
+      "area": "maps",
+      "name": "treasure-map",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/treasure-map.png",
+        "96": "/icons8-library/ios-filled/96/maps/treasure-map.png"
+      },
+      "source": "https://icons8.com/icons/set/treasure-map--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/treasure-map.svg"
+    },
+    {
+      "id": "maps/utah",
+      "area": "maps",
+      "name": "utah",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/utah.png",
+        "96": "/icons8-library/ios-filled/96/maps/utah.png"
+      },
+      "source": "https://icons8.com/icons/set/utah--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/utah.svg"
+    },
+    {
+      "id": "maps/vermont",
+      "area": "maps",
+      "name": "vermont",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/vermont.png",
+        "96": "/icons8-library/ios-filled/96/maps/vermont.png"
+      },
+      "source": "https://icons8.com/icons/set/vermont--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/vermont.svg"
+    },
+    {
+      "id": "maps/virginia",
+      "area": "maps",
+      "name": "virginia",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/virginia.png",
+        "96": "/icons8-library/ios-filled/96/maps/virginia.png"
+      },
+      "source": "https://icons8.com/icons/set/virginia--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/virginia.svg"
+    },
+    {
+      "id": "maps/visit",
+      "area": "maps",
+      "name": "visit",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/visit.png",
+        "96": "/icons8-library/ios-filled/96/maps/visit.png"
+      },
+      "source": "https://icons8.com/icons/set/visit--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/visit.svg"
+    },
+    {
+      "id": "maps/washington",
+      "area": "maps",
+      "name": "washington",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/washington.png",
+        "96": "/icons8-library/ios-filled/96/maps/washington.png"
+      },
+      "source": "https://icons8.com/icons/set/washington--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/washington.svg"
+    },
+    {
+      "id": "maps/waypoint-map",
+      "area": "maps",
+      "name": "waypoint-map",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/waypoint-map.png",
+        "96": "/icons8-library/ios-filled/96/maps/waypoint-map.png"
+      },
+      "source": "https://icons8.com/icons/set/waypoint-map--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/waypoint-map.svg"
+    },
+    {
+      "id": "maps/west-direction",
+      "area": "maps",
+      "name": "west-direction",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/west-direction.png",
+        "96": "/icons8-library/ios-filled/96/maps/west-direction.png"
+      },
+      "source": "https://icons8.com/icons/set/west-direction--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/west-direction.svg"
+    },
+    {
+      "id": "maps/west-north-west",
+      "area": "maps",
+      "name": "west-north-west",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/west-north-west.png",
+        "96": "/icons8-library/ios-filled/96/maps/west-north-west.png"
+      },
+      "source": "https://icons8.com/icons/set/west-north-west--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/west-north-west.svg"
+    },
+    {
+      "id": "maps/west-south-west",
+      "area": "maps",
+      "name": "west-south-west",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/west-south-west.png",
+        "96": "/icons8-library/ios-filled/96/maps/west-south-west.png"
+      },
+      "source": "https://icons8.com/icons/set/west-south-west--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/west-south-west.svg"
+    },
+    {
+      "id": "maps/west-virginia",
+      "area": "maps",
+      "name": "west-virginia",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/west-virginia.png",
+        "96": "/icons8-library/ios-filled/96/maps/west-virginia.png"
+      },
+      "source": "https://icons8.com/icons/set/west-virginia--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/west-virginia.svg"
+    },
+    {
+      "id": "maps/west",
+      "area": "maps",
+      "name": "west",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/west.png",
+        "96": "/icons8-library/ios-filled/96/maps/west.png"
+      },
+      "source": "https://icons8.com/icons/set/west--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/west.svg"
+    },
+    {
+      "id": "maps/where-to-quest",
+      "area": "maps",
+      "name": "where-to-quest",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/where-to-quest.png",
+        "96": "/icons8-library/ios-filled/96/maps/where-to-quest.png"
+      },
+      "source": "https://icons8.com/icons/set/where-to-quest--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/where-to-quest.svg"
+    },
+    {
+      "id": "maps/where",
+      "area": "maps",
+      "name": "where",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/where.png",
+        "96": "/icons8-library/ios-filled/96/maps/where.png"
+      },
+      "source": "https://icons8.com/icons/set/where--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/where.svg"
+    },
+    {
+      "id": "maps/wind-rose",
+      "area": "maps",
+      "name": "wind-rose",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/wind-rose.png",
+        "96": "/icons8-library/ios-filled/96/maps/wind-rose.png"
+      },
+      "source": "https://icons8.com/icons/set/wind-rose--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/wind-rose.svg"
+    },
+    {
+      "id": "maps/wisconsin",
+      "area": "maps",
+      "name": "wisconsin",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/wisconsin.png",
+        "96": "/icons8-library/ios-filled/96/maps/wisconsin.png"
+      },
+      "source": "https://icons8.com/icons/set/wisconsin--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/wisconsin.svg"
+    },
+    {
+      "id": "maps/world-map",
+      "area": "maps",
+      "name": "world-map",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/world-map.png",
+        "96": "/icons8-library/ios-filled/96/maps/world-map.png"
+      },
+      "source": "https://icons8.com/icons/set/world-map--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/world-map.svg"
+    },
+    {
+      "id": "maps/world",
+      "area": "maps",
+      "name": "world",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/world.png",
+        "96": "/icons8-library/ios-filled/96/maps/world.png"
+      },
+      "source": "https://icons8.com/icons/set/world--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/world.svg"
+    },
+    {
+      "id": "maps/worldwide-location--v2",
+      "area": "maps",
+      "name": "worldwide-location--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/worldwide-location--v2.png",
+        "96": "/icons8-library/ios-filled/96/maps/worldwide-location--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/worldwide-location--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/worldwide-location--v2.svg"
+    },
+    {
+      "id": "maps/worldwide-location",
+      "area": "maps",
+      "name": "worldwide-location",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/worldwide-location.png",
+        "96": "/icons8-library/ios-filled/96/maps/worldwide-location.png"
+      },
+      "source": "https://icons8.com/icons/set/worldwide-location--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/worldwide-location.svg"
+    },
+    {
+      "id": "maps/wyoming",
+      "area": "maps",
+      "name": "wyoming",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/wyoming.png",
+        "96": "/icons8-library/ios-filled/96/maps/wyoming.png"
+      },
+      "source": "https://icons8.com/icons/set/wyoming--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/wyoming.svg"
     }
   ]
 }

@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 687,
+  "count": 958,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -8248,6 +8248,3258 @@
       },
       "source": "https://icons8.com/icons/set/womans-hair--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/beauty/womans-hair.svg"
+    },
+    {
+      "id": "business/accounting",
+      "area": "business",
+      "name": "accounting",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/accounting.png",
+        "96": "/icons8-library/ios-filled/96/business/accounting.png"
+      },
+      "source": "https://icons8.com/icons/set/accounting--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/accounting.svg"
+    },
+    {
+      "id": "business/add-contact-to-company",
+      "area": "business",
+      "name": "add-contact-to-company",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/add-contact-to-company.png",
+        "96": "/icons8-library/ios-filled/96/business/add-contact-to-company.png"
+      },
+      "source": "https://icons8.com/icons/set/add-contact-to-company--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/add-contact-to-company.svg"
+    },
+    {
+      "id": "business/add-graph-report",
+      "area": "business",
+      "name": "add-graph-report",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/add-graph-report.png",
+        "96": "/icons8-library/ios-filled/96/business/add-graph-report.png"
+      },
+      "source": "https://icons8.com/icons/set/add-graph-report--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/add-graph-report.svg"
+    },
+    {
+      "id": "business/add-rule",
+      "area": "business",
+      "name": "add-rule",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/add-rule.png",
+        "96": "/icons8-library/ios-filled/96/business/add-rule.png"
+      },
+      "source": "https://icons8.com/icons/set/add-rule--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/add-rule.svg"
+    },
+    {
+      "id": "business/agree-",
+      "area": "business",
+      "name": "agree-",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/agree-.png",
+        "96": "/icons8-library/ios-filled/96/business/agree-.png"
+      },
+      "source": "https://icons8.com/icons/set/agree---style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/agree-.svg"
+    },
+    {
+      "id": "business/agreement-delete",
+      "area": "business",
+      "name": "agreement-delete",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/agreement-delete.png",
+        "96": "/icons8-library/ios-filled/96/business/agreement-delete.png"
+      },
+      "source": "https://icons8.com/icons/set/agreement-delete--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/agreement-delete.svg"
+    },
+    {
+      "id": "business/agreement-like",
+      "area": "business",
+      "name": "agreement-like",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/agreement-like.png",
+        "96": "/icons8-library/ios-filled/96/business/agreement-like.png"
+      },
+      "source": "https://icons8.com/icons/set/agreement-like--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/agreement-like.svg"
+    },
+    {
+      "id": "business/agreement-new",
+      "area": "business",
+      "name": "agreement-new",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/agreement-new.png",
+        "96": "/icons8-library/ios-filled/96/business/agreement-new.png"
+      },
+      "source": "https://icons8.com/icons/set/agreement-new--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/agreement-new.svg"
+    },
+    {
+      "id": "business/agreement",
+      "area": "business",
+      "name": "agreement",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/agreement.png",
+        "96": "/icons8-library/ios-filled/96/business/agreement.png"
+      },
+      "source": "https://icons8.com/icons/set/agreement--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/agreement.svg"
+    },
+    {
+      "id": "business/appointment-scheduling",
+      "area": "business",
+      "name": "appointment-scheduling",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/appointment-scheduling.png",
+        "96": "/icons8-library/ios-filled/96/business/appointment-scheduling.png"
+      },
+      "source": "https://icons8.com/icons/set/appointment-scheduling--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/appointment-scheduling.svg"
+    },
+    {
+      "id": "business/assignment-turned-in",
+      "area": "business",
+      "name": "assignment-turned-in",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/assignment-turned-in.png",
+        "96": "/icons8-library/ios-filled/96/business/assignment-turned-in.png"
+      },
+      "source": "https://icons8.com/icons/set/assignment-turned-in--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/assignment-turned-in.svg"
+    },
+    {
+      "id": "business/atlassian-confluence",
+      "area": "business",
+      "name": "atlassian-confluence",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/atlassian-confluence.png",
+        "96": "/icons8-library/ios-filled/96/business/atlassian-confluence.png"
+      },
+      "source": "https://icons8.com/icons/set/atlassian-confluence--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/atlassian-confluence.svg"
+    },
+    {
+      "id": "business/attract-customers",
+      "area": "business",
+      "name": "attract-customers",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/attract-customers.png",
+        "96": "/icons8-library/ios-filled/96/business/attract-customers.png"
+      },
+      "source": "https://icons8.com/icons/set/attract-customers--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/attract-customers.svg"
+    },
+    {
+      "id": "business/b2b",
+      "area": "business",
+      "name": "b2b",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/b2b.png",
+        "96": "/icons8-library/ios-filled/96/business/b2b.png"
+      },
+      "source": "https://icons8.com/icons/set/b2b--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/b2b.svg"
+    },
+    {
+      "id": "business/bad-idea",
+      "area": "business",
+      "name": "bad-idea",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/bad-idea.png",
+        "96": "/icons8-library/ios-filled/96/business/bad-idea.png"
+      },
+      "source": "https://icons8.com/icons/set/bad-idea--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/bad-idea.svg"
+    },
+    {
+      "id": "business/badge",
+      "area": "business",
+      "name": "badge",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/badge.png",
+        "96": "/icons8-library/ios-filled/96/business/badge.png"
+      },
+      "source": "https://icons8.com/icons/set/badge--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/badge.svg"
+    },
+    {
+      "id": "business/bank-safe",
+      "area": "business",
+      "name": "bank-safe",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/bank-safe.png",
+        "96": "/icons8-library/ios-filled/96/business/bank-safe.png"
+      },
+      "source": "https://icons8.com/icons/set/bank-safe--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/bank-safe.svg"
+    },
+    {
+      "id": "business/big-eats-small",
+      "area": "business",
+      "name": "big-eats-small",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/big-eats-small.png",
+        "96": "/icons8-library/ios-filled/96/business/big-eats-small.png"
+      },
+      "source": "https://icons8.com/icons/set/big-eats-small--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/big-eats-small.svg"
+    },
+    {
+      "id": "business/bitcoin-exchange--v2",
+      "area": "business",
+      "name": "bitcoin-exchange--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/bitcoin-exchange--v2.png",
+        "96": "/icons8-library/ios-filled/96/business/bitcoin-exchange--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/bitcoin-exchange--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/bitcoin-exchange--v2.svg"
+    },
+    {
+      "id": "business/bitcoin-exchange",
+      "area": "business",
+      "name": "bitcoin-exchange",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/bitcoin-exchange.png",
+        "96": "/icons8-library/ios-filled/96/business/bitcoin-exchange.png"
+      },
+      "source": "https://icons8.com/icons/set/bitcoin-exchange--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/bitcoin-exchange.svg"
+    },
+    {
+      "id": "business/blockchain-new-logo",
+      "area": "business",
+      "name": "blockchain-new-logo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/blockchain-new-logo.png",
+        "96": "/icons8-library/ios-filled/96/business/blockchain-new-logo.png"
+      },
+      "source": "https://icons8.com/icons/set/blockchain-new-logo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/blockchain-new-logo.svg"
+    },
+    {
+      "id": "business/blockchain",
+      "area": "business",
+      "name": "blockchain",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/blockchain.png",
+        "96": "/icons8-library/ios-filled/96/business/blockchain.png"
+      },
+      "source": "https://icons8.com/icons/set/blockchain--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/blockchain.svg"
+    },
+    {
+      "id": "business/bonds",
+      "area": "business",
+      "name": "bonds",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/bonds.png",
+        "96": "/icons8-library/ios-filled/96/business/bonds.png"
+      },
+      "source": "https://icons8.com/icons/set/bonds--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/bonds.svg"
+    },
+    {
+      "id": "business/bounced-check",
+      "area": "business",
+      "name": "bounced-check",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/bounced-check.png",
+        "96": "/icons8-library/ios-filled/96/business/bounced-check.png"
+      },
+      "source": "https://icons8.com/icons/set/bounced-check--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/bounced-check.svg"
+    },
+    {
+      "id": "business/brainstorm-skill",
+      "area": "business",
+      "name": "brainstorm-skill",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/brainstorm-skill.png",
+        "96": "/icons8-library/ios-filled/96/business/brainstorm-skill.png"
+      },
+      "source": "https://icons8.com/icons/set/brainstorm-skill--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/brainstorm-skill.svg"
+    },
+    {
+      "id": "business/branding",
+      "area": "business",
+      "name": "branding",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/branding.png",
+        "96": "/icons8-library/ios-filled/96/business/branding.png"
+      },
+      "source": "https://icons8.com/icons/set/branding--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/branding.svg"
+    },
+    {
+      "id": "business/brief",
+      "area": "business",
+      "name": "brief",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/brief.png",
+        "96": "/icons8-library/ios-filled/96/business/brief.png"
+      },
+      "source": "https://icons8.com/icons/set/brief--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/brief.svg"
+    },
+    {
+      "id": "business/briefcase-settings",
+      "area": "business",
+      "name": "briefcase-settings",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/briefcase-settings.png",
+        "96": "/icons8-library/ios-filled/96/business/briefcase-settings.png"
+      },
+      "source": "https://icons8.com/icons/set/briefcase-settings--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/briefcase-settings.svg"
+    },
+    {
+      "id": "business/briefcase",
+      "area": "business",
+      "name": "briefcase",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/briefcase.png",
+        "96": "/icons8-library/ios-filled/96/business/briefcase.png"
+      },
+      "source": "https://icons8.com/icons/set/briefcase--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/briefcase.svg"
+    },
+    {
+      "id": "business/business-card-scanner",
+      "area": "business",
+      "name": "business-card-scanner",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/business-card-scanner.png",
+        "96": "/icons8-library/ios-filled/96/business/business-card-scanner.png"
+      },
+      "source": "https://icons8.com/icons/set/business-card-scanner--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/business-card-scanner.svg"
+    },
+    {
+      "id": "business/business-contact",
+      "area": "business",
+      "name": "business-contact",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/business-contact.png",
+        "96": "/icons8-library/ios-filled/96/business/business-contact.png"
+      },
+      "source": "https://icons8.com/icons/set/business-contact--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/business-contact.svg"
+    },
+    {
+      "id": "business/business-documentation",
+      "area": "business",
+      "name": "business-documentation",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/business-documentation.png",
+        "96": "/icons8-library/ios-filled/96/business/business-documentation.png"
+      },
+      "source": "https://icons8.com/icons/set/business-documentation--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/business-documentation.svg"
+    },
+    {
+      "id": "business/business-framework",
+      "area": "business",
+      "name": "business-framework",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/business-framework.png",
+        "96": "/icons8-library/ios-filled/96/business/business-framework.png"
+      },
+      "source": "https://icons8.com/icons/set/business-framework--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/business-framework.svg"
+    },
+    {
+      "id": "business/business-goal",
+      "area": "business",
+      "name": "business-goal",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/business-goal.png",
+        "96": "/icons8-library/ios-filled/96/business/business-goal.png"
+      },
+      "source": "https://icons8.com/icons/set/business-goal--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/business-goal.svg"
+    },
+    {
+      "id": "business/business-model-canvas",
+      "area": "business",
+      "name": "business-model-canvas",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/business-model-canvas.png",
+        "96": "/icons8-library/ios-filled/96/business/business-model-canvas.png"
+      },
+      "source": "https://icons8.com/icons/set/business-model-canvas--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/business-model-canvas.svg"
+    },
+    {
+      "id": "business/business-network",
+      "area": "business",
+      "name": "business-network",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/business-network.png",
+        "96": "/icons8-library/ios-filled/96/business/business-network.png"
+      },
+      "source": "https://icons8.com/icons/set/business-network--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/business-network.svg"
+    },
+    {
+      "id": "business/business-report",
+      "area": "business",
+      "name": "business-report",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/business-report.png",
+        "96": "/icons8-library/ios-filled/96/business/business-report.png"
+      },
+      "source": "https://icons8.com/icons/set/business-report--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/business-report.svg"
+    },
+    {
+      "id": "business/business",
+      "area": "business",
+      "name": "business",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/business.png",
+        "96": "/icons8-library/ios-filled/96/business/business.png"
+      },
+      "source": "https://icons8.com/icons/set/business--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/business.svg"
+    },
+    {
+      "id": "business/businessman",
+      "area": "business",
+      "name": "businessman",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/businessman.png",
+        "96": "/icons8-library/ios-filled/96/business/businessman.png"
+      },
+      "source": "https://icons8.com/icons/set/businessman--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/businessman.svg"
+    },
+    {
+      "id": "business/businesswoman",
+      "area": "business",
+      "name": "businesswoman",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/businesswoman.png",
+        "96": "/icons8-library/ios-filled/96/business/businesswoman.png"
+      },
+      "source": "https://icons8.com/icons/set/businesswoman--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/businesswoman.svg"
+    },
+    {
+      "id": "business/candle-sticks",
+      "area": "business",
+      "name": "candle-sticks",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/candle-sticks.png",
+        "96": "/icons8-library/ios-filled/96/business/candle-sticks.png"
+      },
+      "source": "https://icons8.com/icons/set/candle-sticks--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/candle-sticks.svg"
+    },
+    {
+      "id": "business/case-study",
+      "area": "business",
+      "name": "case-study",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/case-study.png",
+        "96": "/icons8-library/ios-filled/96/business/case-study.png"
+      },
+      "source": "https://icons8.com/icons/set/case-study--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/case-study.svg"
+    },
+    {
+      "id": "business/cashbook",
+      "area": "business",
+      "name": "cashbook",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/cashbook.png",
+        "96": "/icons8-library/ios-filled/96/business/cashbook.png"
+      },
+      "source": "https://icons8.com/icons/set/cashbook--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/cashbook.svg"
+    },
+    {
+      "id": "business/cent",
+      "area": "business",
+      "name": "cent",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/cent.png",
+        "96": "/icons8-library/ios-filled/96/business/cent.png"
+      },
+      "source": "https://icons8.com/icons/set/cent--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/cent.svg"
+    },
+    {
+      "id": "business/certificate",
+      "area": "business",
+      "name": "certificate",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/certificate.png",
+        "96": "/icons8-library/ios-filled/96/business/certificate.png"
+      },
+      "source": "https://icons8.com/icons/set/certificate--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/certificate.svg"
+    },
+    {
+      "id": "business/client-company",
+      "area": "business",
+      "name": "client-company",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/client-company.png",
+        "96": "/icons8-library/ios-filled/96/business/client-company.png"
+      },
+      "source": "https://icons8.com/icons/set/client-company--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/client-company.svg"
+    },
+    {
+      "id": "business/client-management",
+      "area": "business",
+      "name": "client-management",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/client-management.png",
+        "96": "/icons8-library/ios-filled/96/business/client-management.png"
+      },
+      "source": "https://icons8.com/icons/set/client-management--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/client-management.svg"
+    },
+    {
+      "id": "business/cloud-business",
+      "area": "business",
+      "name": "cloud-business",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/cloud-business.png",
+        "96": "/icons8-library/ios-filled/96/business/cloud-business.png"
+      },
+      "source": "https://icons8.com/icons/set/cloud-business--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/cloud-business.svg"
+    },
+    {
+      "id": "business/collaboration-female-male",
+      "area": "business",
+      "name": "collaboration-female-male",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/collaboration-female-male.png",
+        "96": "/icons8-library/ios-filled/96/business/collaboration-female-male.png"
+      },
+      "source": "https://icons8.com/icons/set/collaboration-female-male--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/collaboration-female-male.svg"
+    },
+    {
+      "id": "business/collaboration",
+      "area": "business",
+      "name": "collaboration",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/collaboration.png",
+        "96": "/icons8-library/ios-filled/96/business/collaboration.png"
+      },
+      "source": "https://icons8.com/icons/set/collaboration--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/collaboration.svg"
+    },
+    {
+      "id": "business/collectibles",
+      "area": "business",
+      "name": "collectibles",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/collectibles.png",
+        "96": "/icons8-library/ios-filled/96/business/collectibles.png"
+      },
+      "source": "https://icons8.com/icons/set/collectibles--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/collectibles.svg"
+    },
+    {
+      "id": "business/comments",
+      "area": "business",
+      "name": "comments",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/comments.png",
+        "96": "/icons8-library/ios-filled/96/business/comments.png"
+      },
+      "source": "https://icons8.com/icons/set/comments--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/comments.svg"
+    },
+    {
+      "id": "business/commercial-development-management--v2",
+      "area": "business",
+      "name": "commercial-development-management--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/commercial-development-management--v2.png",
+        "96": "/icons8-library/ios-filled/96/business/commercial-development-management--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/commercial-development-management--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/commercial-development-management--v2.svg"
+    },
+    {
+      "id": "business/commercial-development-management",
+      "area": "business",
+      "name": "commercial-development-management",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/commercial-development-management.png",
+        "96": "/icons8-library/ios-filled/96/business/commercial-development-management.png"
+      },
+      "source": "https://icons8.com/icons/set/commercial-development-management--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/commercial-development-management.svg"
+    },
+    {
+      "id": "business/commercial",
+      "area": "business",
+      "name": "commercial",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/commercial.png",
+        "96": "/icons8-library/ios-filled/96/business/commercial.png"
+      },
+      "source": "https://icons8.com/icons/set/commercial--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/commercial.svg"
+    },
+    {
+      "id": "business/communication-skill",
+      "area": "business",
+      "name": "communication-skill",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/communication-skill.png",
+        "96": "/icons8-library/ios-filled/96/business/communication-skill.png"
+      },
+      "source": "https://icons8.com/icons/set/communication-skill--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/communication-skill.svg"
+    },
+    {
+      "id": "business/communication",
+      "area": "business",
+      "name": "communication",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/communication.png",
+        "96": "/icons8-library/ios-filled/96/business/communication.png"
+      },
+      "source": "https://icons8.com/icons/set/communication--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/communication.svg"
+    },
+    {
+      "id": "business/company",
+      "area": "business",
+      "name": "company",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/company.png",
+        "96": "/icons8-library/ios-filled/96/business/company.png"
+      },
+      "source": "https://icons8.com/icons/set/company--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/company.svg"
+    },
+    {
+      "id": "business/complaint",
+      "area": "business",
+      "name": "complaint",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/complaint.png",
+        "96": "/icons8-library/ios-filled/96/business/complaint.png"
+      },
+      "source": "https://icons8.com/icons/set/complaint--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/complaint.svg"
+    },
+    {
+      "id": "business/concept",
+      "area": "business",
+      "name": "concept",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/concept.png",
+        "96": "/icons8-library/ios-filled/96/business/concept.png"
+      },
+      "source": "https://icons8.com/icons/set/concept--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/concept.svg"
+    },
+    {
+      "id": "business/conference-call",
+      "area": "business",
+      "name": "conference-call",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/conference-call.png",
+        "96": "/icons8-library/ios-filled/96/business/conference-call.png"
+      },
+      "source": "https://icons8.com/icons/set/conference-call--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/conference-call.svg"
+    },
+    {
+      "id": "business/conference",
+      "area": "business",
+      "name": "conference",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/conference.png",
+        "96": "/icons8-library/ios-filled/96/business/conference.png"
+      },
+      "source": "https://icons8.com/icons/set/conference--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/conference.svg"
+    },
+    {
+      "id": "business/consultation",
+      "area": "business",
+      "name": "consultation",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/consultation.png",
+        "96": "/icons8-library/ios-filled/96/business/consultation.png"
+      },
+      "source": "https://icons8.com/icons/set/consultation--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/consultation.svg"
+    },
+    {
+      "id": "business/contract-job",
+      "area": "business",
+      "name": "contract-job",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/contract-job.png",
+        "96": "/icons8-library/ios-filled/96/business/contract-job.png"
+      },
+      "source": "https://icons8.com/icons/set/contract-job--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/contract-job.svg"
+    },
+    {
+      "id": "business/conversion-rate",
+      "area": "business",
+      "name": "conversion-rate",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/conversion-rate.png",
+        "96": "/icons8-library/ios-filled/96/business/conversion-rate.png"
+      },
+      "source": "https://icons8.com/icons/set/conversion-rate--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/conversion-rate.svg"
+    },
+    {
+      "id": "business/copyleft",
+      "area": "business",
+      "name": "copyleft",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/copyleft.png",
+        "96": "/icons8-library/ios-filled/96/business/copyleft.png"
+      },
+      "source": "https://icons8.com/icons/set/copyleft--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/copyleft.svg"
+    },
+    {
+      "id": "business/copyright",
+      "area": "business",
+      "name": "copyright",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/copyright.png",
+        "96": "/icons8-library/ios-filled/96/business/copyright.png"
+      },
+      "source": "https://icons8.com/icons/set/copyright--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/copyright.svg"
+    },
+    {
+      "id": "business/cover-up",
+      "area": "business",
+      "name": "cover-up",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/cover-up.png",
+        "96": "/icons8-library/ios-filled/96/business/cover-up.png"
+      },
+      "source": "https://icons8.com/icons/set/cover-up--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/cover-up.svg"
+    },
+    {
+      "id": "business/creative-commons-all-rights-reserved",
+      "area": "business",
+      "name": "creative-commons-all-rights-reserved",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/creative-commons-all-rights-reserved.png",
+        "96": "/icons8-library/ios-filled/96/business/creative-commons-all-rights-reserved.png"
+      },
+      "source": "https://icons8.com/icons/set/creative-commons-all-rights-reserved--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/creative-commons-all-rights-reserved.svg"
+    },
+    {
+      "id": "business/creative-commons-by",
+      "area": "business",
+      "name": "creative-commons-by",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/creative-commons-by.png",
+        "96": "/icons8-library/ios-filled/96/business/creative-commons-by.png"
+      },
+      "source": "https://icons8.com/icons/set/creative-commons-by--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/creative-commons-by.svg"
+    },
+    {
+      "id": "business/creative-commons-commercial",
+      "area": "business",
+      "name": "creative-commons-commercial",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/creative-commons-commercial.png",
+        "96": "/icons8-library/ios-filled/96/business/creative-commons-commercial.png"
+      },
+      "source": "https://icons8.com/icons/set/creative-commons-commercial--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/creative-commons-commercial.svg"
+    },
+    {
+      "id": "business/creative-commons-nc",
+      "area": "business",
+      "name": "creative-commons-nc",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/creative-commons-nc.png",
+        "96": "/icons8-library/ios-filled/96/business/creative-commons-nc.png"
+      },
+      "source": "https://icons8.com/icons/set/creative-commons-nc--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/creative-commons-nc.svg"
+    },
+    {
+      "id": "business/creative-commons-nd",
+      "area": "business",
+      "name": "creative-commons-nd",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/creative-commons-nd.png",
+        "96": "/icons8-library/ios-filled/96/business/creative-commons-nd.png"
+      },
+      "source": "https://icons8.com/icons/set/creative-commons-nd--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/creative-commons-nd.svg"
+    },
+    {
+      "id": "business/creative-commons-pd",
+      "area": "business",
+      "name": "creative-commons-pd",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/creative-commons-pd.png",
+        "96": "/icons8-library/ios-filled/96/business/creative-commons-pd.png"
+      },
+      "source": "https://icons8.com/icons/set/creative-commons-pd--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/creative-commons-pd.svg"
+    },
+    {
+      "id": "business/creative-commons-remix",
+      "area": "business",
+      "name": "creative-commons-remix",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/creative-commons-remix.png",
+        "96": "/icons8-library/ios-filled/96/business/creative-commons-remix.png"
+      },
+      "source": "https://icons8.com/icons/set/creative-commons-remix--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/creative-commons-remix.svg"
+    },
+    {
+      "id": "business/creative-commons-sa",
+      "area": "business",
+      "name": "creative-commons-sa",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/creative-commons-sa.png",
+        "96": "/icons8-library/ios-filled/96/business/creative-commons-sa.png"
+      },
+      "source": "https://icons8.com/icons/set/creative-commons-sa--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/creative-commons-sa.svg"
+    },
+    {
+      "id": "business/creative-commons-share",
+      "area": "business",
+      "name": "creative-commons-share",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/creative-commons-share.png",
+        "96": "/icons8-library/ios-filled/96/business/creative-commons-share.png"
+      },
+      "source": "https://icons8.com/icons/set/creative-commons-share--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/creative-commons-share.svg"
+    },
+    {
+      "id": "business/creative-commons-zero",
+      "area": "business",
+      "name": "creative-commons-zero",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/creative-commons-zero.png",
+        "96": "/icons8-library/ios-filled/96/business/creative-commons-zero.png"
+      },
+      "source": "https://icons8.com/icons/set/creative-commons-zero--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/creative-commons-zero.svg"
+    },
+    {
+      "id": "business/creative-commons",
+      "area": "business",
+      "name": "creative-commons",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/creative-commons.png",
+        "96": "/icons8-library/ios-filled/96/business/creative-commons.png"
+      },
+      "source": "https://icons8.com/icons/set/creative-commons--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/creative-commons.svg"
+    },
+    {
+      "id": "business/credit-control",
+      "area": "business",
+      "name": "credit-control",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/credit-control.png",
+        "96": "/icons8-library/ios-filled/96/business/credit-control.png"
+      },
+      "source": "https://icons8.com/icons/set/credit-control--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/credit-control.svg"
+    },
+    {
+      "id": "business/currency-exchange",
+      "area": "business",
+      "name": "currency-exchange",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/currency-exchange.png",
+        "96": "/icons8-library/ios-filled/96/business/currency-exchange.png"
+      },
+      "source": "https://icons8.com/icons/set/currency-exchange--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/currency-exchange.svg"
+    },
+    {
+      "id": "business/customer-support",
+      "area": "business",
+      "name": "customer-support",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/customer-support.png",
+        "96": "/icons8-library/ios-filled/96/business/customer-support.png"
+      },
+      "source": "https://icons8.com/icons/set/customer-support--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/customer-support.svg"
+    },
+    {
+      "id": "business/decision-making",
+      "area": "business",
+      "name": "decision-making",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/decision-making.png",
+        "96": "/icons8-library/ios-filled/96/business/decision-making.png"
+      },
+      "source": "https://icons8.com/icons/set/decision-making--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/decision-making.svg"
+    },
+    {
+      "id": "business/delete-pie-chart-report",
+      "area": "business",
+      "name": "delete-pie-chart-report",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/delete-pie-chart-report.png",
+        "96": "/icons8-library/ios-filled/96/business/delete-pie-chart-report.png"
+      },
+      "source": "https://icons8.com/icons/set/delete-pie-chart-report--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/delete-pie-chart-report.svg"
+    },
+    {
+      "id": "business/demand",
+      "area": "business",
+      "name": "demand",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/demand.png",
+        "96": "/icons8-library/ios-filled/96/business/demand.png"
+      },
+      "source": "https://icons8.com/icons/set/demand--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/demand.svg"
+    },
+    {
+      "id": "business/department",
+      "area": "business",
+      "name": "department",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/department.png",
+        "96": "/icons8-library/ios-filled/96/business/department.png"
+      },
+      "source": "https://icons8.com/icons/set/department--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/department.svg"
+    },
+    {
+      "id": "business/deposit",
+      "area": "business",
+      "name": "deposit",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/deposit.png",
+        "96": "/icons8-library/ios-filled/96/business/deposit.png"
+      },
+      "source": "https://icons8.com/icons/set/deposit--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/deposit.svg"
+    },
+    {
+      "id": "business/disapprove",
+      "area": "business",
+      "name": "disapprove",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/disapprove.png",
+        "96": "/icons8-library/ios-filled/96/business/disapprove.png"
+      },
+      "source": "https://icons8.com/icons/set/disapprove--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/disapprove.svg"
+    },
+    {
+      "id": "business/dividends",
+      "area": "business",
+      "name": "dividends",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/dividends.png",
+        "96": "/icons8-library/ios-filled/96/business/dividends.png"
+      },
+      "source": "https://icons8.com/icons/set/dividends--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/dividends.svg"
+    },
+    {
+      "id": "business/documents",
+      "area": "business",
+      "name": "documents",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/documents.png",
+        "96": "/icons8-library/ios-filled/96/business/documents.png"
+      },
+      "source": "https://icons8.com/icons/set/documents--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/documents.svg"
+    },
+    {
+      "id": "business/download-graph-report",
+      "area": "business",
+      "name": "download-graph-report",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/download-graph-report.png",
+        "96": "/icons8-library/ios-filled/96/business/download-graph-report.png"
+      },
+      "source": "https://icons8.com/icons/set/download-graph-report--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/download-graph-report.svg"
+    },
+    {
+      "id": "business/economic-improvement",
+      "area": "business",
+      "name": "economic-improvement",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/economic-improvement.png",
+        "96": "/icons8-library/ios-filled/96/business/economic-improvement.png"
+      },
+      "source": "https://icons8.com/icons/set/economic-improvement--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/economic-improvement.svg"
+    },
+    {
+      "id": "business/employee-card",
+      "area": "business",
+      "name": "employee-card",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/employee-card.png",
+        "96": "/icons8-library/ios-filled/96/business/employee-card.png"
+      },
+      "source": "https://icons8.com/icons/set/employee-card--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/employee-card.svg"
+    },
+    {
+      "id": "business/engage",
+      "area": "business",
+      "name": "engage",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/engage.png",
+        "96": "/icons8-library/ios-filled/96/business/engage.png"
+      },
+      "source": "https://icons8.com/icons/set/engage--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/engage.svg"
+    },
+    {
+      "id": "business/enneagram",
+      "area": "business",
+      "name": "enneagram",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/enneagram.png",
+        "96": "/icons8-library/ios-filled/96/business/enneagram.png"
+      },
+      "source": "https://icons8.com/icons/set/enneagram--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/enneagram.svg"
+    },
+    {
+      "id": "business/enterprise-resource-planning",
+      "area": "business",
+      "name": "enterprise-resource-planning",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/enterprise-resource-planning.png",
+        "96": "/icons8-library/ios-filled/96/business/enterprise-resource-planning.png"
+      },
+      "source": "https://icons8.com/icons/set/enterprise-resource-planning--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/enterprise-resource-planning.svg"
+    },
+    {
+      "id": "business/equity-security",
+      "area": "business",
+      "name": "equity-security",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/equity-security.png",
+        "96": "/icons8-library/ios-filled/96/business/equity-security.png"
+      },
+      "source": "https://icons8.com/icons/set/equity-security--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/equity-security.svg"
+    },
+    {
+      "id": "business/estimate",
+      "area": "business",
+      "name": "estimate",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/estimate.png",
+        "96": "/icons8-library/ios-filled/96/business/estimate.png"
+      },
+      "source": "https://icons8.com/icons/set/estimate--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/estimate.svg"
+    },
+    {
+      "id": "business/estimates",
+      "area": "business",
+      "name": "estimates",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/estimates.png",
+        "96": "/icons8-library/ios-filled/96/business/estimates.png"
+      },
+      "source": "https://icons8.com/icons/set/estimates--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/estimates.svg"
+    },
+    {
+      "id": "business/euro-pound-exchange",
+      "area": "business",
+      "name": "euro-pound-exchange",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/euro-pound-exchange.png",
+        "96": "/icons8-library/ios-filled/96/business/euro-pound-exchange.png"
+      },
+      "source": "https://icons8.com/icons/set/euro-pound-exchange--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/euro-pound-exchange.svg"
+    },
+    {
+      "id": "business/europe-news",
+      "area": "business",
+      "name": "europe-news",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/europe-news.png",
+        "96": "/icons8-library/ios-filled/96/business/europe-news.png"
+      },
+      "source": "https://icons8.com/icons/set/europe-news--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/europe-news.svg"
+    },
+    {
+      "id": "business/event-management",
+      "area": "business",
+      "name": "event-management",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/event-management.png",
+        "96": "/icons8-library/ios-filled/96/business/event-management.png"
+      },
+      "source": "https://icons8.com/icons/set/event-management--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/event-management.svg"
+    },
+    {
+      "id": "business/exchange",
+      "area": "business",
+      "name": "exchange",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/exchange.png",
+        "96": "/icons8-library/ios-filled/96/business/exchange.png"
+      },
+      "source": "https://icons8.com/icons/set/exchange--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/exchange.svg"
+    },
+    {
+      "id": "business/exhibitor",
+      "area": "business",
+      "name": "exhibitor",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/exhibitor.png",
+        "96": "/icons8-library/ios-filled/96/business/exhibitor.png"
+      },
+      "source": "https://icons8.com/icons/set/exhibitor--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/exhibitor.svg"
+    },
+    {
+      "id": "business/fast-food-drive-thru",
+      "area": "business",
+      "name": "fast-food-drive-thru",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/fast-food-drive-thru.png",
+        "96": "/icons8-library/ios-filled/96/business/fast-food-drive-thru.png"
+      },
+      "source": "https://icons8.com/icons/set/fast-food-drive-thru--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/fast-food-drive-thru.svg"
+    },
+    {
+      "id": "business/file-2",
+      "area": "business",
+      "name": "file-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/file-2.png",
+        "96": "/icons8-library/ios-filled/96/business/file-2.png"
+      },
+      "source": "https://icons8.com/icons/set/file-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/file-2.svg"
+    },
+    {
+      "id": "business/financial-analytics",
+      "area": "business",
+      "name": "financial-analytics",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/financial-analytics.png",
+        "96": "/icons8-library/ios-filled/96/business/financial-analytics.png"
+      },
+      "source": "https://icons8.com/icons/set/financial-analytics--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/financial-analytics.svg"
+    },
+    {
+      "id": "business/financial-changes",
+      "area": "business",
+      "name": "financial-changes",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/financial-changes.png",
+        "96": "/icons8-library/ios-filled/96/business/financial-changes.png"
+      },
+      "source": "https://icons8.com/icons/set/financial-changes--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/financial-changes.svg"
+    },
+    {
+      "id": "business/financial-dynamic-presentation",
+      "area": "business",
+      "name": "financial-dynamic-presentation",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/financial-dynamic-presentation.png",
+        "96": "/icons8-library/ios-filled/96/business/financial-dynamic-presentation.png"
+      },
+      "source": "https://icons8.com/icons/set/financial-dynamic-presentation--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/financial-dynamic-presentation.svg"
+    },
+    {
+      "id": "business/financial-growth-analysis",
+      "area": "business",
+      "name": "financial-growth-analysis",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/financial-growth-analysis.png",
+        "96": "/icons8-library/ios-filled/96/business/financial-growth-analysis.png"
+      },
+      "source": "https://icons8.com/icons/set/financial-growth-analysis--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/financial-growth-analysis.svg"
+    },
+    {
+      "id": "business/financial-success",
+      "area": "business",
+      "name": "financial-success",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/financial-success.png",
+        "96": "/icons8-library/ios-filled/96/business/financial-success.png"
+      },
+      "source": "https://icons8.com/icons/set/financial-success--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/financial-success.svg"
+    },
+    {
+      "id": "business/financial-tasks",
+      "area": "business",
+      "name": "financial-tasks",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/financial-tasks.png",
+        "96": "/icons8-library/ios-filled/96/business/financial-tasks.png"
+      },
+      "source": "https://icons8.com/icons/set/financial-tasks--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/financial-tasks.svg"
+    },
+    {
+      "id": "business/find-matching-job",
+      "area": "business",
+      "name": "find-matching-job",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/find-matching-job.png",
+        "96": "/icons8-library/ios-filled/96/business/find-matching-job.png"
+      },
+      "source": "https://icons8.com/icons/set/find-matching-job--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/find-matching-job.svg"
+    },
+    {
+      "id": "business/flow-chart",
+      "area": "business",
+      "name": "flow-chart",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/flow-chart.png",
+        "96": "/icons8-library/ios-filled/96/business/flow-chart.png"
+      },
+      "source": "https://icons8.com/icons/set/flow-chart--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/flow-chart.svg"
+    },
+    {
+      "id": "business/franchise",
+      "area": "business",
+      "name": "franchise",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/franchise.png",
+        "96": "/icons8-library/ios-filled/96/business/franchise.png"
+      },
+      "source": "https://icons8.com/icons/set/franchise--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/franchise.svg"
+    },
+    {
+      "id": "business/futures",
+      "area": "business",
+      "name": "futures",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/futures.png",
+        "96": "/icons8-library/ios-filled/96/business/futures.png"
+      },
+      "source": "https://icons8.com/icons/set/futures--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/futures.svg"
+    },
+    {
+      "id": "business/general-ledger",
+      "area": "business",
+      "name": "general-ledger",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/general-ledger.png",
+        "96": "/icons8-library/ios-filled/96/business/general-ledger.png"
+      },
+      "source": "https://icons8.com/icons/set/general-ledger--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/general-ledger.svg"
+    },
+    {
+      "id": "business/goal--v2",
+      "area": "business",
+      "name": "goal--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/goal--v2.png",
+        "96": "/icons8-library/ios-filled/96/business/goal--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/goal--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/goal--v2.svg"
+    },
+    {
+      "id": "business/goal",
+      "area": "business",
+      "name": "goal",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/goal.png",
+        "96": "/icons8-library/ios-filled/96/business/goal.png"
+      },
+      "source": "https://icons8.com/icons/set/goal--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/goal.svg"
+    },
+    {
+      "id": "business/good-decision",
+      "area": "business",
+      "name": "good-decision",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/good-decision.png",
+        "96": "/icons8-library/ios-filled/96/business/good-decision.png"
+      },
+      "source": "https://icons8.com/icons/set/good-decision--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/good-decision.svg"
+    },
+    {
+      "id": "business/graph-report",
+      "area": "business",
+      "name": "graph-report",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/graph-report.png",
+        "96": "/icons8-library/ios-filled/96/business/graph-report.png"
+      },
+      "source": "https://icons8.com/icons/set/graph-report--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/graph-report.svg"
+    },
+    {
+      "id": "business/group-of-companies",
+      "area": "business",
+      "name": "group-of-companies",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/group-of-companies.png",
+        "96": "/icons8-library/ios-filled/96/business/group-of-companies.png"
+      },
+      "source": "https://icons8.com/icons/set/group-of-companies--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/group-of-companies.svg"
+    },
+    {
+      "id": "business/growing-money",
+      "area": "business",
+      "name": "growing-money",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/growing-money.png",
+        "96": "/icons8-library/ios-filled/96/business/growing-money.png"
+      },
+      "source": "https://icons8.com/icons/set/growing-money--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/growing-money.svg"
+    },
+    {
+      "id": "business/hire-me",
+      "area": "business",
+      "name": "hire-me",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/hire-me.png",
+        "96": "/icons8-library/ios-filled/96/business/hire-me.png"
+      },
+      "source": "https://icons8.com/icons/set/hire-me--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/hire-me.svg"
+    },
+    {
+      "id": "business/human-resources",
+      "area": "business",
+      "name": "human-resources",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/human-resources.png",
+        "96": "/icons8-library/ios-filled/96/business/human-resources.png"
+      },
+      "source": "https://icons8.com/icons/set/human-resources--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/human-resources.svg"
+    },
+    {
+      "id": "business/hurry",
+      "area": "business",
+      "name": "hurry",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/hurry.png",
+        "96": "/icons8-library/ios-filled/96/business/hurry.png"
+      },
+      "source": "https://icons8.com/icons/set/hurry--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/hurry.svg"
+    },
+    {
+      "id": "business/income-tax",
+      "area": "business",
+      "name": "income-tax",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/income-tax.png",
+        "96": "/icons8-library/ios-filled/96/business/income-tax.png"
+      },
+      "source": "https://icons8.com/icons/set/income-tax--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/income-tax.svg"
+    },
+    {
+      "id": "business/initiate-money-transfer",
+      "area": "business",
+      "name": "initiate-money-transfer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/initiate-money-transfer.png",
+        "96": "/icons8-library/ios-filled/96/business/initiate-money-transfer.png"
+      },
+      "source": "https://icons8.com/icons/set/initiate-money-transfer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/initiate-money-transfer.svg"
+    },
+    {
+      "id": "business/innovation",
+      "area": "business",
+      "name": "innovation",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/innovation.png",
+        "96": "/icons8-library/ios-filled/96/business/innovation.png"
+      },
+      "source": "https://icons8.com/icons/set/innovation--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/innovation.svg"
+    },
+    {
+      "id": "business/internship",
+      "area": "business",
+      "name": "internship",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/internship.png",
+        "96": "/icons8-library/ios-filled/96/business/internship.png"
+      },
+      "source": "https://icons8.com/icons/set/internship--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/internship.svg"
+    },
+    {
+      "id": "business/investment",
+      "area": "business",
+      "name": "investment",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/investment.png",
+        "96": "/icons8-library/ios-filled/96/business/investment.png"
+      },
+      "source": "https://icons8.com/icons/set/investment--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/investment.svg"
+    },
+    {
+      "id": "business/job",
+      "area": "business",
+      "name": "job",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/job.png",
+        "96": "/icons8-library/ios-filled/96/business/job.png"
+      },
+      "source": "https://icons8.com/icons/set/job--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/job.svg"
+    },
+    {
+      "id": "business/knowledge-transfer--v2",
+      "area": "business",
+      "name": "knowledge-transfer--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/knowledge-transfer--v2.png",
+        "96": "/icons8-library/ios-filled/96/business/knowledge-transfer--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/knowledge-transfer--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/knowledge-transfer--v2.svg"
+    },
+    {
+      "id": "business/knowledge-transfer",
+      "area": "business",
+      "name": "knowledge-transfer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/knowledge-transfer.png",
+        "96": "/icons8-library/ios-filled/96/business/knowledge-transfer.png"
+      },
+      "source": "https://icons8.com/icons/set/knowledge-transfer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/knowledge-transfer.svg"
+    },
+    {
+      "id": "business/language-skill",
+      "area": "business",
+      "name": "language-skill",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/language-skill.png",
+        "96": "/icons8-library/ios-filled/96/business/language-skill.png"
+      },
+      "source": "https://icons8.com/icons/set/language-skill--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/language-skill.svg"
+    },
+    {
+      "id": "business/layoff",
+      "area": "business",
+      "name": "layoff",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/layoff.png",
+        "96": "/icons8-library/ios-filled/96/business/layoff.png"
+      },
+      "source": "https://icons8.com/icons/set/layoff--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/layoff.svg"
+    },
+    {
+      "id": "business/learn-more",
+      "area": "business",
+      "name": "learn-more",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/learn-more.png",
+        "96": "/icons8-library/ios-filled/96/business/learn-more.png"
+      },
+      "source": "https://icons8.com/icons/set/learn-more--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/learn-more.svg"
+    },
+    {
+      "id": "business/leave",
+      "area": "business",
+      "name": "leave",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/leave.png",
+        "96": "/icons8-library/ios-filled/96/business/leave.png"
+      },
+      "source": "https://icons8.com/icons/set/leave--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/leave.svg"
+    },
+    {
+      "id": "business/ledger",
+      "area": "business",
+      "name": "ledger",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/ledger.png",
+        "96": "/icons8-library/ios-filled/96/business/ledger.png"
+      },
+      "source": "https://icons8.com/icons/set/ledger--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/ledger.svg"
+    },
+    {
+      "id": "business/licence",
+      "area": "business",
+      "name": "licence",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/licence.png",
+        "96": "/icons8-library/ios-filled/96/business/licence.png"
+      },
+      "source": "https://icons8.com/icons/set/licence--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/licence.svg"
+    },
+    {
+      "id": "business/link-company-child",
+      "area": "business",
+      "name": "link-company-child",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/link-company-child.png",
+        "96": "/icons8-library/ios-filled/96/business/link-company-child.png"
+      },
+      "source": "https://icons8.com/icons/set/link-company-child--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/link-company-child.svg"
+    },
+    {
+      "id": "business/load-resume-template",
+      "area": "business",
+      "name": "load-resume-template",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/load-resume-template.png",
+        "96": "/icons8-library/ios-filled/96/business/load-resume-template.png"
+      },
+      "source": "https://icons8.com/icons/set/load-resume-template--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/load-resume-template.svg"
+    },
+    {
+      "id": "business/logbook",
+      "area": "business",
+      "name": "logbook",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/logbook.png",
+        "96": "/icons8-library/ios-filled/96/business/logbook.png"
+      },
+      "source": "https://icons8.com/icons/set/logbook--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/logbook.svg"
+    },
+    {
+      "id": "business/logo",
+      "area": "business",
+      "name": "logo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/logo.png",
+        "96": "/icons8-library/ios-filled/96/business/logo.png"
+      },
+      "source": "https://icons8.com/icons/set/logo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/logo.svg"
+    },
+    {
+      "id": "business/long-position",
+      "area": "business",
+      "name": "long-position",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/long-position.png",
+        "96": "/icons8-library/ios-filled/96/business/long-position.png"
+      },
+      "source": "https://icons8.com/icons/set/long-position--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/long-position.svg"
+    },
+    {
+      "id": "business/mail-advertising",
+      "area": "business",
+      "name": "mail-advertising",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/mail-advertising.png",
+        "96": "/icons8-library/ios-filled/96/business/mail-advertising.png"
+      },
+      "source": "https://icons8.com/icons/set/mail-advertising--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/mail-advertising.svg"
+    },
+    {
+      "id": "business/management",
+      "area": "business",
+      "name": "management",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/management.png",
+        "96": "/icons8-library/ios-filled/96/business/management.png"
+      },
+      "source": "https://icons8.com/icons/set/management--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/management.svg"
+    },
+    {
+      "id": "business/manager",
+      "area": "business",
+      "name": "manager",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/manager.png",
+        "96": "/icons8-library/ios-filled/96/business/manager.png"
+      },
+      "source": "https://icons8.com/icons/set/manager--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/manager.svg"
+    },
+    {
+      "id": "business/medium-priority",
+      "area": "business",
+      "name": "medium-priority",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/medium-priority.png",
+        "96": "/icons8-library/ios-filled/96/business/medium-priority.png"
+      },
+      "source": "https://icons8.com/icons/set/medium-priority--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/medium-priority.svg"
+    },
+    {
+      "id": "business/meeting-room",
+      "area": "business",
+      "name": "meeting-room",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/meeting-room.png",
+        "96": "/icons8-library/ios-filled/96/business/meeting-room.png"
+      },
+      "source": "https://icons8.com/icons/set/meeting-room--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/meeting-room.svg"
+    },
+    {
+      "id": "business/methodology--v2",
+      "area": "business",
+      "name": "methodology--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/methodology--v2.png",
+        "96": "/icons8-library/ios-filled/96/business/methodology--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/methodology--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/methodology--v2.svg"
+    },
+    {
+      "id": "business/mind-map",
+      "area": "business",
+      "name": "mind-map",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/mind-map.png",
+        "96": "/icons8-library/ios-filled/96/business/mind-map.png"
+      },
+      "source": "https://icons8.com/icons/set/mind-map--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/mind-map.svg"
+    },
+    {
+      "id": "business/mission-of-a-company",
+      "area": "business",
+      "name": "mission-of-a-company",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/mission-of-a-company.png",
+        "96": "/icons8-library/ios-filled/96/business/mission-of-a-company.png"
+      },
+      "source": "https://icons8.com/icons/set/mission-of-a-company--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/mission-of-a-company.svg"
+    },
+    {
+      "id": "business/money-circulation",
+      "area": "business",
+      "name": "money-circulation",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/money-circulation.png",
+        "96": "/icons8-library/ios-filled/96/business/money-circulation.png"
+      },
+      "source": "https://icons8.com/icons/set/money-circulation--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/money-circulation.svg"
+    },
+    {
+      "id": "business/money-yours",
+      "area": "business",
+      "name": "money-yours",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/money-yours.png",
+        "96": "/icons8-library/ios-filled/96/business/money-yours.png"
+      },
+      "source": "https://icons8.com/icons/set/money-yours--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/money-yours.svg"
+    },
+    {
+      "id": "business/name-tag-woman",
+      "area": "business",
+      "name": "name-tag-woman",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/name-tag-woman.png",
+        "96": "/icons8-library/ios-filled/96/business/name-tag-woman.png"
+      },
+      "source": "https://icons8.com/icons/set/name-tag-woman--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/name-tag-woman.svg"
+    },
+    {
+      "id": "business/new-company",
+      "area": "business",
+      "name": "new-company",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/new-company.png",
+        "96": "/icons8-library/ios-filled/96/business/new-company.png"
+      },
+      "source": "https://icons8.com/icons/set/new-company--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/new-company.svg"
+    },
+    {
+      "id": "business/new-contact",
+      "area": "business",
+      "name": "new-contact",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/new-contact.png",
+        "96": "/icons8-library/ios-filled/96/business/new-contact.png"
+      },
+      "source": "https://icons8.com/icons/set/new-contact--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/new-contact.svg"
+    },
+    {
+      "id": "business/new-job",
+      "area": "business",
+      "name": "new-job",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/new-job.png",
+        "96": "/icons8-library/ios-filled/96/business/new-job.png"
+      },
+      "source": "https://icons8.com/icons/set/new-job--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/new-job.svg"
+    },
+    {
+      "id": "business/new-store",
+      "area": "business",
+      "name": "new-store",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/new-store.png",
+        "96": "/icons8-library/ios-filled/96/business/new-store.png"
+      },
+      "source": "https://icons8.com/icons/set/new-store--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/new-store.svg"
+    },
+    {
+      "id": "business/news",
+      "area": "business",
+      "name": "news",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/news.png",
+        "96": "/icons8-library/ios-filled/96/business/news.png"
+      },
+      "source": "https://icons8.com/icons/set/news--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/news.svg"
+    },
+    {
+      "id": "business/newspaper-",
+      "area": "business",
+      "name": "newspaper-",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/newspaper-.png",
+        "96": "/icons8-library/ios-filled/96/business/newspaper-.png"
+      },
+      "source": "https://icons8.com/icons/set/newspaper---style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/newspaper-.svg"
+    },
+    {
+      "id": "business/no-hidden-fee-british-pound",
+      "area": "business",
+      "name": "no-hidden-fee-british-pound",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/no-hidden-fee-british-pound.png",
+        "96": "/icons8-library/ios-filled/96/business/no-hidden-fee-british-pound.png"
+      },
+      "source": "https://icons8.com/icons/set/no-hidden-fee-british-pound--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/no-hidden-fee-british-pound.svg"
+    },
+    {
+      "id": "business/no-hidden-fee",
+      "area": "business",
+      "name": "no-hidden-fee",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/no-hidden-fee.png",
+        "96": "/icons8-library/ios-filled/96/business/no-hidden-fee.png"
+      },
+      "source": "https://icons8.com/icons/set/no-hidden-fee--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/no-hidden-fee.svg"
+    },
+    {
+      "id": "business/no-register",
+      "area": "business",
+      "name": "no-register",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/no-register.png",
+        "96": "/icons8-library/ios-filled/96/business/no-register.png"
+      },
+      "source": "https://icons8.com/icons/set/no-register--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/no-register.svg"
+    },
+    {
+      "id": "business/non-profit-organisation",
+      "area": "business",
+      "name": "non-profit-organisation",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/non-profit-organisation.png",
+        "96": "/icons8-library/ios-filled/96/business/non-profit-organisation.png"
+      },
+      "source": "https://icons8.com/icons/set/non-profit-organisation--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/non-profit-organisation.svg"
+    },
+    {
+      "id": "business/office",
+      "area": "business",
+      "name": "office",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/office.png",
+        "96": "/icons8-library/ios-filled/96/business/office.png"
+      },
+      "source": "https://icons8.com/icons/set/office--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/office.svg"
+    },
+    {
+      "id": "business/omnichannel",
+      "area": "business",
+      "name": "omnichannel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/omnichannel.png",
+        "96": "/icons8-library/ios-filled/96/business/omnichannel.png"
+      },
+      "source": "https://icons8.com/icons/set/omnichannel--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/omnichannel.svg"
+    },
+    {
+      "id": "business/online-support",
+      "area": "business",
+      "name": "online-support",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/online-support.png",
+        "96": "/icons8-library/ios-filled/96/business/online-support.png"
+      },
+      "source": "https://icons8.com/icons/set/online-support--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/online-support.svg"
+    },
+    {
+      "id": "business/org-unit",
+      "area": "business",
+      "name": "org-unit",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/org-unit.png",
+        "96": "/icons8-library/ios-filled/96/business/org-unit.png"
+      },
+      "source": "https://icons8.com/icons/set/org-unit--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/org-unit.svg"
+    },
+    {
+      "id": "business/organization-chart-people",
+      "area": "business",
+      "name": "organization-chart-people",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/organization-chart-people.png",
+        "96": "/icons8-library/ios-filled/96/business/organization-chart-people.png"
+      },
+      "source": "https://icons8.com/icons/set/organization-chart-people--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/organization-chart-people.svg"
+    },
+    {
+      "id": "business/organization",
+      "area": "business",
+      "name": "organization",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/organization.png",
+        "96": "/icons8-library/ios-filled/96/business/organization.png"
+      },
+      "source": "https://icons8.com/icons/set/organization--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/organization.svg"
+    },
+    {
+      "id": "business/paralell-workflow",
+      "area": "business",
+      "name": "paralell-workflow",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/paralell-workflow.png",
+        "96": "/icons8-library/ios-filled/96/business/paralell-workflow.png"
+      },
+      "source": "https://icons8.com/icons/set/paralell-workflow--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/paralell-workflow.svg"
+    },
+    {
+      "id": "business/parallel-tasks",
+      "area": "business",
+      "name": "parallel-tasks",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/parallel-tasks.png",
+        "96": "/icons8-library/ios-filled/96/business/parallel-tasks.png"
+      },
+      "source": "https://icons8.com/icons/set/parallel-tasks--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/parallel-tasks.svg"
+    },
+    {
+      "id": "business/parse-from-clipboard",
+      "area": "business",
+      "name": "parse-from-clipboard",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/parse-from-clipboard.png",
+        "96": "/icons8-library/ios-filled/96/business/parse-from-clipboard.png"
+      },
+      "source": "https://icons8.com/icons/set/parse-from-clipboard--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/parse-from-clipboard.svg"
+    },
+    {
+      "id": "business/parse-resume",
+      "area": "business",
+      "name": "parse-resume",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/parse-resume.png",
+        "96": "/icons8-library/ios-filled/96/business/parse-resume.png"
+      },
+      "source": "https://icons8.com/icons/set/parse-resume--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/parse-resume.svg"
+    },
+    {
+      "id": "business/parse-resumes",
+      "area": "business",
+      "name": "parse-resumes",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/parse-resumes.png",
+        "96": "/icons8-library/ios-filled/96/business/parse-resumes.png"
+      },
+      "source": "https://icons8.com/icons/set/parse-resumes--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/parse-resumes.svg"
+    },
+    {
+      "id": "business/paycheque",
+      "area": "business",
+      "name": "paycheque",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/paycheque.png",
+        "96": "/icons8-library/ios-filled/96/business/paycheque.png"
+      },
+      "source": "https://icons8.com/icons/set/paycheque--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/paycheque.svg"
+    },
+    {
+      "id": "business/peak-performers",
+      "area": "business",
+      "name": "peak-performers",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/peak-performers.png",
+        "96": "/icons8-library/ios-filled/96/business/peak-performers.png"
+      },
+      "source": "https://icons8.com/icons/set/peak-performers--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/peak-performers.svg"
+    },
+    {
+      "id": "business/people-working-together",
+      "area": "business",
+      "name": "people-working-together",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/people-working-together.png",
+        "96": "/icons8-library/ios-filled/96/business/people-working-together.png"
+      },
+      "source": "https://icons8.com/icons/set/people-working-together--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/people-working-together.svg"
+    },
+    {
+      "id": "business/permanent-job",
+      "area": "business",
+      "name": "permanent-job",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/permanent-job.png",
+        "96": "/icons8-library/ios-filled/96/business/permanent-job.png"
+      },
+      "source": "https://icons8.com/icons/set/permanent-job--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/permanent-job.svg"
+    },
+    {
+      "id": "business/person-growth",
+      "area": "business",
+      "name": "person-growth",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/person-growth.png",
+        "96": "/icons8-library/ios-filled/96/business/person-growth.png"
+      },
+      "source": "https://icons8.com/icons/set/person-growth--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/person-growth.svg"
+    },
+    {
+      "id": "business/pie-chart-report-script",
+      "area": "business",
+      "name": "pie-chart-report-script",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/pie-chart-report-script.png",
+        "96": "/icons8-library/ios-filled/96/business/pie-chart-report-script.png"
+      },
+      "source": "https://icons8.com/icons/set/pie-chart-report-script--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/pie-chart-report-script.svg"
+    },
+    {
+      "id": "business/pie-chart-report",
+      "area": "business",
+      "name": "pie-chart-report",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/pie-chart-report.png",
+        "96": "/icons8-library/ios-filled/96/business/pie-chart-report.png"
+      },
+      "source": "https://icons8.com/icons/set/pie-chart-report--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/pie-chart-report.svg"
+    },
+    {
+      "id": "business/pie-chart",
+      "area": "business",
+      "name": "pie-chart",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/pie-chart.png",
+        "96": "/icons8-library/ios-filled/96/business/pie-chart.png"
+      },
+      "source": "https://icons8.com/icons/set/pie-chart--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/pie-chart.svg"
+    },
+    {
+      "id": "business/pipeline",
+      "area": "business",
+      "name": "pipeline",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/pipeline.png",
+        "96": "/icons8-library/ios-filled/96/business/pipeline.png"
+      },
+      "source": "https://icons8.com/icons/set/pipeline--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/pipeline.svg"
+    },
+    {
+      "id": "business/planner",
+      "area": "business",
+      "name": "planner",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/planner.png",
+        "96": "/icons8-library/ios-filled/96/business/planner.png"
+      },
+      "source": "https://icons8.com/icons/set/planner--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/planner.svg"
+    },
+    {
+      "id": "business/planning-skill",
+      "area": "business",
+      "name": "planning-skill",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/planning-skill.png",
+        "96": "/icons8-library/ios-filled/96/business/planning-skill.png"
+      },
+      "source": "https://icons8.com/icons/set/planning-skill--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/planning-skill.svg"
+    },
+    {
+      "id": "business/play-graph-report",
+      "area": "business",
+      "name": "play-graph-report",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/play-graph-report.png",
+        "96": "/icons8-library/ios-filled/96/business/play-graph-report.png"
+      },
+      "source": "https://icons8.com/icons/set/play-graph-report--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/play-graph-report.svg"
+    },
+    {
+      "id": "business/podium-without-speaker",
+      "area": "business",
+      "name": "podium-without-speaker",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/podium-without-speaker.png",
+        "96": "/icons8-library/ios-filled/96/business/podium-without-speaker.png"
+      },
+      "source": "https://icons8.com/icons/set/podium-without-speaker--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/podium-without-speaker.svg"
+    },
+    {
+      "id": "business/portfolio",
+      "area": "business",
+      "name": "portfolio",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/portfolio.png",
+        "96": "/icons8-library/ios-filled/96/business/portfolio.png"
+      },
+      "source": "https://icons8.com/icons/set/portfolio--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/portfolio.svg"
+    },
+    {
+      "id": "business/positive-dynamic",
+      "area": "business",
+      "name": "positive-dynamic",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/positive-dynamic.png",
+        "96": "/icons8-library/ios-filled/96/business/positive-dynamic.png"
+      },
+      "source": "https://icons8.com/icons/set/positive-dynamic--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/positive-dynamic.svg"
+    },
+    {
+      "id": "business/post-ads",
+      "area": "business",
+      "name": "post-ads",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/post-ads.png",
+        "96": "/icons8-library/ios-filled/96/business/post-ads.png"
+      },
+      "source": "https://icons8.com/icons/set/post-ads--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/post-ads.svg"
+    },
+    {
+      "id": "business/privacy-policy",
+      "area": "business",
+      "name": "privacy-policy",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/privacy-policy.png",
+        "96": "/icons8-library/ios-filled/96/business/privacy-policy.png"
+      },
+      "source": "https://icons8.com/icons/set/privacy-policy--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/privacy-policy.svg"
+    },
+    {
+      "id": "business/process-improvement",
+      "area": "business",
+      "name": "process-improvement",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/process-improvement.png",
+        "96": "/icons8-library/ios-filled/96/business/process-improvement.png"
+      },
+      "source": "https://icons8.com/icons/set/process-improvement--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/process-improvement.svg"
+    },
+    {
+      "id": "business/process",
+      "area": "business",
+      "name": "process",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/process.png",
+        "96": "/icons8-library/ios-filled/96/business/process.png"
+      },
+      "source": "https://icons8.com/icons/set/process--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/process.svg"
+    },
+    {
+      "id": "business/product-documents",
+      "area": "business",
+      "name": "product-documents",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/product-documents.png",
+        "96": "/icons8-library/ios-filled/96/business/product-documents.png"
+      },
+      "source": "https://icons8.com/icons/set/product-documents--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/product-documents.svg"
+    },
+    {
+      "id": "business/profit-analysis",
+      "area": "business",
+      "name": "profit-analysis",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/profit-analysis.png",
+        "96": "/icons8-library/ios-filled/96/business/profit-analysis.png"
+      },
+      "source": "https://icons8.com/icons/set/profit-analysis--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/profit-analysis.svg"
+    },
+    {
+      "id": "business/profit-presentation",
+      "area": "business",
+      "name": "profit-presentation",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/profit-presentation.png",
+        "96": "/icons8-library/ios-filled/96/business/profit-presentation.png"
+      },
+      "source": "https://icons8.com/icons/set/profit-presentation--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/profit-presentation.svg"
+    },
+    {
+      "id": "business/profit-report",
+      "area": "business",
+      "name": "profit-report",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/profit-report.png",
+        "96": "/icons8-library/ios-filled/96/business/profit-report.png"
+      },
+      "source": "https://icons8.com/icons/set/profit-report--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/profit-report.svg"
+    },
+    {
+      "id": "business/project-management",
+      "area": "business",
+      "name": "project-management",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/project-management.png",
+        "96": "/icons8-library/ios-filled/96/business/project-management.png"
+      },
+      "source": "https://icons8.com/icons/set/project-management--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/project-management.svg"
+    },
+    {
+      "id": "business/project-setup--v2",
+      "area": "business",
+      "name": "project-setup--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/project-setup--v2.png",
+        "96": "/icons8-library/ios-filled/96/business/project-setup--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/project-setup--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/project-setup--v2.svg"
+    },
+    {
+      "id": "business/project-setup",
+      "area": "business",
+      "name": "project-setup",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/project-setup.png",
+        "96": "/icons8-library/ios-filled/96/business/project-setup.png"
+      },
+      "source": "https://icons8.com/icons/set/project-setup--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/project-setup.svg"
+    },
+    {
+      "id": "business/project",
+      "area": "business",
+      "name": "project",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/project.png",
+        "96": "/icons8-library/ios-filled/96/business/project.png"
+      },
+      "source": "https://icons8.com/icons/set/project--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/project.svg"
+    },
+    {
+      "id": "business/ratings",
+      "area": "business",
+      "name": "ratings",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/ratings.png",
+        "96": "/icons8-library/ios-filled/96/business/ratings.png"
+      },
+      "source": "https://icons8.com/icons/set/ratings--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/ratings.svg"
+    },
+    {
+      "id": "business/real-time-news",
+      "area": "business",
+      "name": "real-time-news",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/real-time-news.png",
+        "96": "/icons8-library/ios-filled/96/business/real-time-news.png"
+      },
+      "source": "https://icons8.com/icons/set/real-time-news--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/real-time-news.svg"
+    },
+    {
+      "id": "business/rebalance-portfolio",
+      "area": "business",
+      "name": "rebalance-portfolio",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/rebalance-portfolio.png",
+        "96": "/icons8-library/ios-filled/96/business/rebalance-portfolio.png"
+      },
+      "source": "https://icons8.com/icons/set/rebalance-portfolio--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/rebalance-portfolio.svg"
+    },
+    {
+      "id": "business/registered-trademark",
+      "area": "business",
+      "name": "registered-trademark",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/registered-trademark.png",
+        "96": "/icons8-library/ios-filled/96/business/registered-trademark.png"
+      },
+      "source": "https://icons8.com/icons/set/registered-trademark--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/registered-trademark.svg"
+    },
+    {
+      "id": "business/related-companies",
+      "area": "business",
+      "name": "related-companies",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/related-companies.png",
+        "96": "/icons8-library/ios-filled/96/business/related-companies.png"
+      },
+      "source": "https://icons8.com/icons/set/related-companies--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/related-companies.svg"
+    },
+    {
+      "id": "business/request-service",
+      "area": "business",
+      "name": "request-service",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/request-service.png",
+        "96": "/icons8-library/ios-filled/96/business/request-service.png"
+      },
+      "source": "https://icons8.com/icons/set/request-service--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/request-service.svg"
+    },
+    {
+      "id": "business/requirement",
+      "area": "business",
+      "name": "requirement",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/requirement.png",
+        "96": "/icons8-library/ios-filled/96/business/requirement.png"
+      },
+      "source": "https://icons8.com/icons/set/requirement--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/requirement.svg"
+    },
+    {
+      "id": "business/reseller",
+      "area": "business",
+      "name": "reseller",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/reseller.png",
+        "96": "/icons8-library/ios-filled/96/business/reseller.png"
+      },
+      "source": "https://icons8.com/icons/set/reseller--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/reseller.svg"
+    },
+    {
+      "id": "business/resume-template",
+      "area": "business",
+      "name": "resume-template",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/resume-template.png",
+        "96": "/icons8-library/ios-filled/96/business/resume-template.png"
+      },
+      "source": "https://icons8.com/icons/set/resume-template--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/resume-template.svg"
+    },
+    {
+      "id": "business/resume-website",
+      "area": "business",
+      "name": "resume-website",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/resume-website.png",
+        "96": "/icons8-library/ios-filled/96/business/resume-website.png"
+      },
+      "source": "https://icons8.com/icons/set/resume-website--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/resume-website.svg"
+    },
+    {
+      "id": "business/resume",
+      "area": "business",
+      "name": "resume",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/resume.png",
+        "96": "/icons8-library/ios-filled/96/business/resume.png"
+      },
+      "source": "https://icons8.com/icons/set/resume--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/resume.svg"
+    },
+    {
+      "id": "business/room-finder",
+      "area": "business",
+      "name": "room-finder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/room-finder.png",
+        "96": "/icons8-library/ios-filled/96/business/room-finder.png"
+      },
+      "source": "https://icons8.com/icons/set/room-finder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/room-finder.svg"
+    },
+    {
+      "id": "business/salary-male",
+      "area": "business",
+      "name": "salary-male",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/salary-male.png",
+        "96": "/icons8-library/ios-filled/96/business/salary-male.png"
+      },
+      "source": "https://icons8.com/icons/set/salary-male--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/salary-male.svg"
+    },
+    {
+      "id": "business/sales-balance-1",
+      "area": "business",
+      "name": "sales-balance-1",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/sales-balance-1.png",
+        "96": "/icons8-library/ios-filled/96/business/sales-balance-1.png"
+      },
+      "source": "https://icons8.com/icons/set/sales-balance-1--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/sales-balance-1.svg"
+    },
+    {
+      "id": "business/sales-balance",
+      "area": "business",
+      "name": "sales-balance",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/sales-balance.png",
+        "96": "/icons8-library/ios-filled/96/business/sales-balance.png"
+      },
+      "source": "https://icons8.com/icons/set/sales-balance--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/sales-balance.svg"
+    },
+    {
+      "id": "business/sales-channels",
+      "area": "business",
+      "name": "sales-channels",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/sales-channels.png",
+        "96": "/icons8-library/ios-filled/96/business/sales-channels.png"
+      },
+      "source": "https://icons8.com/icons/set/sales-channels--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/sales-channels.svg"
+    },
+    {
+      "id": "business/satisfaction",
+      "area": "business",
+      "name": "satisfaction",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/satisfaction.png",
+        "96": "/icons8-library/ios-filled/96/business/satisfaction.png"
+      },
+      "source": "https://icons8.com/icons/set/satisfaction--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/satisfaction.svg"
+    },
+    {
+      "id": "business/saving-book",
+      "area": "business",
+      "name": "saving-book",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/saving-book.png",
+        "96": "/icons8-library/ios-filled/96/business/saving-book.png"
+      },
+      "source": "https://icons8.com/icons/set/saving-book--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/saving-book.svg"
+    },
+    {
+      "id": "business/scatter-plot",
+      "area": "business",
+      "name": "scatter-plot",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/scatter-plot.png",
+        "96": "/icons8-library/ios-filled/96/business/scatter-plot.png"
+      },
+      "source": "https://icons8.com/icons/set/scatter-plot--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/scatter-plot.svg"
+    },
+    {
+      "id": "business/school",
+      "area": "business",
+      "name": "school",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/school.png",
+        "96": "/icons8-library/ios-filled/96/business/school.png"
+      },
+      "source": "https://icons8.com/icons/set/school--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/school.svg"
+    },
+    {
+      "id": "business/search-client",
+      "area": "business",
+      "name": "search-client",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/search-client.png",
+        "96": "/icons8-library/ios-filled/96/business/search-client.png"
+      },
+      "source": "https://icons8.com/icons/set/search-client--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/search-client.svg"
+    },
+    {
+      "id": "business/self-service-kiosk",
+      "area": "business",
+      "name": "self-service-kiosk",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/self-service-kiosk.png",
+        "96": "/icons8-library/ios-filled/96/business/self-service-kiosk.png"
+      },
+      "source": "https://icons8.com/icons/set/self-service-kiosk--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/self-service-kiosk.svg"
+    },
+    {
+      "id": "business/selling-strategy-document",
+      "area": "business",
+      "name": "selling-strategy-document",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/selling-strategy-document.png",
+        "96": "/icons8-library/ios-filled/96/business/selling-strategy-document.png"
+      },
+      "source": "https://icons8.com/icons/set/selling-strategy-document--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/selling-strategy-document.svg"
+    },
+    {
+      "id": "business/send-hot-list",
+      "area": "business",
+      "name": "send-hot-list",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/send-hot-list.png",
+        "96": "/icons8-library/ios-filled/96/business/send-hot-list.png"
+      },
+      "source": "https://icons8.com/icons/set/send-hot-list--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/send-hot-list.svg"
+    },
+    {
+      "id": "business/send-job-list",
+      "area": "business",
+      "name": "send-job-list",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/send-job-list.png",
+        "96": "/icons8-library/ios-filled/96/business/send-job-list.png"
+      },
+      "source": "https://icons8.com/icons/set/send-job-list--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/send-job-list.svg"
+    },
+    {
+      "id": "business/sepa",
+      "area": "business",
+      "name": "sepa",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/sepa.png",
+        "96": "/icons8-library/ios-filled/96/business/sepa.png"
+      },
+      "source": "https://icons8.com/icons/set/sepa--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/sepa.svg"
+    },
+    {
+      "id": "business/serial-tasks",
+      "area": "business",
+      "name": "serial-tasks",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/serial-tasks.png",
+        "96": "/icons8-library/ios-filled/96/business/serial-tasks.png"
+      },
+      "source": "https://icons8.com/icons/set/serial-tasks--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/serial-tasks.svg"
+    },
+    {
+      "id": "business/service-mark",
+      "area": "business",
+      "name": "service-mark",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/service-mark.png",
+        "96": "/icons8-library/ios-filled/96/business/service-mark.png"
+      },
+      "source": "https://icons8.com/icons/set/service-mark--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/service-mark.svg"
+    },
+    {
+      "id": "business/service",
+      "area": "business",
+      "name": "service",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/service.png",
+        "96": "/icons8-library/ios-filled/96/business/service.png"
+      },
+      "source": "https://icons8.com/icons/set/service--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/service.svg"
+    },
+    {
+      "id": "business/shopify",
+      "area": "business",
+      "name": "shopify",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/shopify.png",
+        "96": "/icons8-library/ios-filled/96/business/shopify.png"
+      },
+      "source": "https://icons8.com/icons/set/shopify--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/shopify.svg"
+    },
+    {
+      "id": "business/shortlist",
+      "area": "business",
+      "name": "shortlist",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/shortlist.png",
+        "96": "/icons8-library/ios-filled/96/business/shortlist.png"
+      },
+      "source": "https://icons8.com/icons/set/shortlist--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/shortlist.svg"
+    },
+    {
+      "id": "business/signing-a-document",
+      "area": "business",
+      "name": "signing-a-document",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/signing-a-document.png",
+        "96": "/icons8-library/ios-filled/96/business/signing-a-document.png"
+      },
+      "source": "https://icons8.com/icons/set/signing-a-document--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/signing-a-document.svg"
+    },
+    {
+      "id": "business/slice",
+      "area": "business",
+      "name": "slice",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/slice.png",
+        "96": "/icons8-library/ios-filled/96/business/slice.png"
+      },
+      "source": "https://icons8.com/icons/set/slice--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/slice.svg"
+    },
+    {
+      "id": "business/small-business",
+      "area": "business",
+      "name": "small-business",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/small-business.png",
+        "96": "/icons8-library/ios-filled/96/business/small-business.png"
+      },
+      "source": "https://icons8.com/icons/set/small-business--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/small-business.svg"
+    },
+    {
+      "id": "business/sound-recording-copyright",
+      "area": "business",
+      "name": "sound-recording-copyright",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/sound-recording-copyright.png",
+        "96": "/icons8-library/ios-filled/96/business/sound-recording-copyright.png"
+      },
+      "source": "https://icons8.com/icons/set/sound-recording-copyright--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/sound-recording-copyright.svg"
+    },
+    {
+      "id": "business/split-money",
+      "area": "business",
+      "name": "split-money",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/split-money.png",
+        "96": "/icons8-library/ios-filled/96/business/split-money.png"
+      },
+      "source": "https://icons8.com/icons/set/split-money--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/split-money.svg"
+    },
+    {
+      "id": "business/sprint-iteration",
+      "area": "business",
+      "name": "sprint-iteration",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/sprint-iteration.png",
+        "96": "/icons8-library/ios-filled/96/business/sprint-iteration.png"
+      },
+      "source": "https://icons8.com/icons/set/sprint-iteration--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/sprint-iteration.svg"
+    },
+    {
+      "id": "business/statistics-report",
+      "area": "business",
+      "name": "statistics-report",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/statistics-report.png",
+        "96": "/icons8-library/ios-filled/96/business/statistics-report.png"
+      },
+      "source": "https://icons8.com/icons/set/statistics-report--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/statistics-report.svg"
+    },
+    {
+      "id": "business/stock-share",
+      "area": "business",
+      "name": "stock-share",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/stock-share.png",
+        "96": "/icons8-library/ios-filled/96/business/stock-share.png"
+      },
+      "source": "https://icons8.com/icons/set/stock-share--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/stock-share.svg"
+    },
+    {
+      "id": "business/stop-graph-report",
+      "area": "business",
+      "name": "stop-graph-report",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/stop-graph-report.png",
+        "96": "/icons8-library/ios-filled/96/business/stop-graph-report.png"
+      },
+      "source": "https://icons8.com/icons/set/stop-graph-report--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/stop-graph-report.svg"
+    },
+    {
+      "id": "business/strategy-news",
+      "area": "business",
+      "name": "strategy-news",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/strategy-news.png",
+        "96": "/icons8-library/ios-filled/96/business/strategy-news.png"
+      },
+      "source": "https://icons8.com/icons/set/strategy-news--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/strategy-news.svg"
+    },
+    {
+      "id": "business/submit-resume",
+      "area": "business",
+      "name": "submit-resume",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/submit-resume.png",
+        "96": "/icons8-library/ios-filled/96/business/submit-resume.png"
+      },
+      "source": "https://icons8.com/icons/set/submit-resume--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/submit-resume.svg"
+    },
+    {
+      "id": "business/submt-idea",
+      "area": "business",
+      "name": "submt-idea",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/submt-idea.png",
+        "96": "/icons8-library/ios-filled/96/business/submt-idea.png"
+      },
+      "source": "https://icons8.com/icons/set/submt-idea--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/submt-idea.svg"
+    },
+    {
+      "id": "business/summary-list",
+      "area": "business",
+      "name": "summary-list",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/summary-list.png",
+        "96": "/icons8-library/ios-filled/96/business/summary-list.png"
+      },
+      "source": "https://icons8.com/icons/set/summary-list--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/summary-list.svg"
+    },
+    {
+      "id": "business/supplier",
+      "area": "business",
+      "name": "supplier",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/supplier.png",
+        "96": "/icons8-library/ios-filled/96/business/supplier.png"
+      },
+      "source": "https://icons8.com/icons/set/supplier--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/supplier.svg"
+    },
+    {
+      "id": "business/task-planning",
+      "area": "business",
+      "name": "task-planning",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/task-planning.png",
+        "96": "/icons8-library/ios-filled/96/business/task-planning.png"
+      },
+      "source": "https://icons8.com/icons/set/task-planning--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/task-planning.svg"
+    },
+    {
+      "id": "business/task",
+      "area": "business",
+      "name": "task",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/task.png",
+        "96": "/icons8-library/ios-filled/96/business/task.png"
+      },
+      "source": "https://icons8.com/icons/set/task--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/task.svg"
+    },
+    {
+      "id": "business/tax",
+      "area": "business",
+      "name": "tax",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/tax.png",
+        "96": "/icons8-library/ios-filled/96/business/tax.png"
+      },
+      "source": "https://icons8.com/icons/set/tax--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/tax.svg"
+    },
+    {
+      "id": "business/technical-support",
+      "area": "business",
+      "name": "technical-support",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/technical-support.png",
+        "96": "/icons8-library/ios-filled/96/business/technical-support.png"
+      },
+      "source": "https://icons8.com/icons/set/technical-support--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/technical-support.svg"
+    },
+    {
+      "id": "business/terms-and-conditions",
+      "area": "business",
+      "name": "terms-and-conditions",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/terms-and-conditions.png",
+        "96": "/icons8-library/ios-filled/96/business/terms-and-conditions.png"
+      },
+      "source": "https://icons8.com/icons/set/terms-and-conditions--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/terms-and-conditions.svg"
+    },
+    {
+      "id": "business/to-do",
+      "area": "business",
+      "name": "to-do",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/to-do.png",
+        "96": "/icons8-library/ios-filled/96/business/to-do.png"
+      },
+      "source": "https://icons8.com/icons/set/to-do--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/to-do.svg"
+    },
+    {
+      "id": "business/trademark",
+      "area": "business",
+      "name": "trademark",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/trademark.png",
+        "96": "/icons8-library/ios-filled/96/business/trademark.png"
+      },
+      "source": "https://icons8.com/icons/set/trademark--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/trademark.svg"
+    },
+    {
+      "id": "business/travel-agency",
+      "area": "business",
+      "name": "travel-agency",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/travel-agency.png",
+        "96": "/icons8-library/ios-filled/96/business/travel-agency.png"
+      },
+      "source": "https://icons8.com/icons/set/travel-agency--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/travel-agency.svg"
+    },
+    {
+      "id": "business/u-shaped-style",
+      "area": "business",
+      "name": "u-shaped-style",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/u-shaped-style.png",
+        "96": "/icons8-library/ios-filled/96/business/u-shaped-style.png"
+      },
+      "source": "https://icons8.com/icons/set/u-shaped-style--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/u-shaped-style.svg"
+    },
+    {
+      "id": "business/uk-news",
+      "area": "business",
+      "name": "uk-news",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/uk-news.png",
+        "96": "/icons8-library/ios-filled/96/business/uk-news.png"
+      },
+      "source": "https://icons8.com/icons/set/uk-news--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/uk-news.svg"
+    },
+    {
+      "id": "business/upload-link-document",
+      "area": "business",
+      "name": "upload-link-document",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/upload-link-document.png",
+        "96": "/icons8-library/ios-filled/96/business/upload-link-document.png"
+      },
+      "source": "https://icons8.com/icons/set/upload-link-document--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/upload-link-document.svg"
+    },
+    {
+      "id": "business/upwork",
+      "area": "business",
+      "name": "upwork",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/upwork.png",
+        "96": "/icons8-library/ios-filled/96/business/upwork.png"
+      },
+      "source": "https://icons8.com/icons/set/upwork--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/upwork.svg"
+    },
+    {
+      "id": "business/us-news",
+      "area": "business",
+      "name": "us-news",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/us-news.png",
+        "96": "/icons8-library/ios-filled/96/business/us-news.png"
+      },
+      "source": "https://icons8.com/icons/set/us-news--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/us-news.svg"
+    },
+    {
+      "id": "business/video-projector",
+      "area": "business",
+      "name": "video-projector",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/video-projector.png",
+        "96": "/icons8-library/ios-filled/96/business/video-projector.png"
+      },
+      "source": "https://icons8.com/icons/set/video-projector--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/video-projector.svg"
+    },
+    {
+      "id": "business/visa-stamp",
+      "area": "business",
+      "name": "visa-stamp",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/visa-stamp.png",
+        "96": "/icons8-library/ios-filled/96/business/visa-stamp.png"
+      },
+      "source": "https://icons8.com/icons/set/visa-stamp--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/visa-stamp.svg"
+    },
+    {
+      "id": "business/voice-presentation--v2",
+      "area": "business",
+      "name": "voice-presentation--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/voice-presentation--v2.png",
+        "96": "/icons8-library/ios-filled/96/business/voice-presentation--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/voice-presentation--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/voice-presentation--v2.svg"
+    },
+    {
+      "id": "business/voice-presentation",
+      "area": "business",
+      "name": "voice-presentation",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/voice-presentation.png",
+        "96": "/icons8-library/ios-filled/96/business/voice-presentation.png"
+      },
+      "source": "https://icons8.com/icons/set/voice-presentation--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/voice-presentation.svg"
+    },
+    {
+      "id": "business/weak-financial-growth",
+      "area": "business",
+      "name": "weak-financial-growth",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/weak-financial-growth.png",
+        "96": "/icons8-library/ios-filled/96/business/weak-financial-growth.png"
+      },
+      "source": "https://icons8.com/icons/set/weak-financial-growth--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/weak-financial-growth.svg"
+    },
+    {
+      "id": "business/web-advertising",
+      "area": "business",
+      "name": "web-advertising",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/web-advertising.png",
+        "96": "/icons8-library/ios-filled/96/business/web-advertising.png"
+      },
+      "source": "https://icons8.com/icons/set/web-advertising--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/web-advertising.svg"
+    },
+    {
+      "id": "business/what-i-do",
+      "area": "business",
+      "name": "what-i-do",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/what-i-do.png",
+        "96": "/icons8-library/ios-filled/96/business/what-i-do.png"
+      },
+      "source": "https://icons8.com/icons/set/what-i-do--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/what-i-do.svg"
+    },
+    {
+      "id": "business/work",
+      "area": "business",
+      "name": "work",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/work.png",
+        "96": "/icons8-library/ios-filled/96/business/work.png"
+      },
+      "source": "https://icons8.com/icons/set/work--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/work.svg"
+    },
+    {
+      "id": "business/workflow",
+      "area": "business",
+      "name": "workflow",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/business/workflow.png",
+        "96": "/icons8-library/ios-filled/96/business/workflow.png"
+      },
+      "source": "https://icons8.com/icons/set/workflow--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/business/workflow.svg"
     }
   ]
 }

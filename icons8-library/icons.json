@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 4496,
+  "count": 4575,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -53956,6 +53956,954 @@
       },
       "source": "https://icons8.com/icons/set/xd--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/messaging/xd.svg"
+    },
+    {
+      "id": "military/ammo-tin",
+      "area": "military",
+      "name": "ammo-tin",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/ammo-tin.png",
+        "96": "/icons8-library/ios-filled/96/military/ammo-tin.png"
+      },
+      "source": "https://icons8.com/icons/set/ammo-tin--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/ammo-tin.svg"
+    },
+    {
+      "id": "military/armored-boot",
+      "area": "military",
+      "name": "armored-boot",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/armored-boot.png",
+        "96": "/icons8-library/ios-filled/96/military/armored-boot.png"
+      },
+      "source": "https://icons8.com/icons/set/armored-boot--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/armored-boot.svg"
+    },
+    {
+      "id": "military/armored-breastplate",
+      "area": "military",
+      "name": "armored-breastplate",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/armored-breastplate.png",
+        "96": "/icons8-library/ios-filled/96/military/armored-breastplate.png"
+      },
+      "source": "https://icons8.com/icons/set/armored-breastplate--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/armored-breastplate.svg"
+    },
+    {
+      "id": "military/armored-gauntlet",
+      "area": "military",
+      "name": "armored-gauntlet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/armored-gauntlet.png",
+        "96": "/icons8-library/ios-filled/96/military/armored-gauntlet.png"
+      },
+      "source": "https://icons8.com/icons/set/armored-gauntlet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/armored-gauntlet.svg"
+    },
+    {
+      "id": "military/armored-helmet",
+      "area": "military",
+      "name": "armored-helmet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/armored-helmet.png",
+        "96": "/icons8-library/ios-filled/96/military/armored-helmet.png"
+      },
+      "source": "https://icons8.com/icons/set/armored-helmet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/armored-helmet.svg"
+    },
+    {
+      "id": "military/assault-rifle",
+      "area": "military",
+      "name": "assault-rifle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/assault-rifle.png",
+        "96": "/icons8-library/ios-filled/96/military/assault-rifle.png"
+      },
+      "source": "https://icons8.com/icons/set/assault-rifle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/assault-rifle.svg"
+    },
+    {
+      "id": "military/balista",
+      "area": "military",
+      "name": "balista",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/balista.png",
+        "96": "/icons8-library/ios-filled/96/military/balista.png"
+      },
+      "source": "https://icons8.com/icons/set/balista--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/balista.svg"
+    },
+    {
+      "id": "military/battle",
+      "area": "military",
+      "name": "battle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/battle.png",
+        "96": "/icons8-library/ios-filled/96/military/battle.png"
+      },
+      "source": "https://icons8.com/icons/set/battle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/battle.svg"
+    },
+    {
+      "id": "military/battleship-top-view",
+      "area": "military",
+      "name": "battleship-top-view",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/battleship-top-view.png",
+        "96": "/icons8-library/ios-filled/96/military/battleship-top-view.png"
+      },
+      "source": "https://icons8.com/icons/set/battleship-top-view--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/battleship-top-view.svg"
+    },
+    {
+      "id": "military/battleship",
+      "area": "military",
+      "name": "battleship",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/battleship.png",
+        "96": "/icons8-library/ios-filled/96/military/battleship.png"
+      },
+      "source": "https://icons8.com/icons/set/battleship--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/battleship.svg"
+    },
+    {
+      "id": "military/blunderbuss",
+      "area": "military",
+      "name": "blunderbuss",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/blunderbuss.png",
+        "96": "/icons8-library/ios-filled/96/military/blunderbuss.png"
+      },
+      "source": "https://icons8.com/icons/set/blunderbuss--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/blunderbuss.svg"
+    },
+    {
+      "id": "military/bomb",
+      "area": "military",
+      "name": "bomb",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/bomb.png",
+        "96": "/icons8-library/ios-filled/96/military/bomb.png"
+      },
+      "source": "https://icons8.com/icons/set/bomb--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/bomb.svg"
+    },
+    {
+      "id": "military/boots",
+      "area": "military",
+      "name": "boots",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/boots.png",
+        "96": "/icons8-library/ios-filled/96/military/boots.png"
+      },
+      "source": "https://icons8.com/icons/set/boots--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/boots.svg"
+    },
+    {
+      "id": "military/bullet-2",
+      "area": "military",
+      "name": "bullet-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/bullet-2.png",
+        "96": "/icons8-library/ios-filled/96/military/bullet-2.png"
+      },
+      "source": "https://icons8.com/icons/set/bullet-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/bullet-2.svg"
+    },
+    {
+      "id": "military/bulletproof-vest",
+      "area": "military",
+      "name": "bulletproof-vest",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/bulletproof-vest.png",
+        "96": "/icons8-library/ios-filled/96/military/bulletproof-vest.png"
+      },
+      "source": "https://icons8.com/icons/set/bulletproof-vest--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/bulletproof-vest.svg"
+    },
+    {
+      "id": "military/camo-cream",
+      "area": "military",
+      "name": "camo-cream",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/camo-cream.png",
+        "96": "/icons8-library/ios-filled/96/military/camo-cream.png"
+      },
+      "source": "https://icons8.com/icons/set/camo-cream--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/camo-cream.svg"
+    },
+    {
+      "id": "military/cannon",
+      "area": "military",
+      "name": "cannon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/cannon.png",
+        "96": "/icons8-library/ios-filled/96/military/cannon.png"
+      },
+      "source": "https://icons8.com/icons/set/cannon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/cannon.svg"
+    },
+    {
+      "id": "military/catapult-firing",
+      "area": "military",
+      "name": "catapult-firing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/catapult-firing.png",
+        "96": "/icons8-library/ios-filled/96/military/catapult-firing.png"
+      },
+      "source": "https://icons8.com/icons/set/catapult-firing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/catapult-firing.svg"
+    },
+    {
+      "id": "military/command-sergeant-major-csm",
+      "area": "military",
+      "name": "command-sergeant-major-csm",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/command-sergeant-major-csm.png",
+        "96": "/icons8-library/ios-filled/96/military/command-sergeant-major-csm.png"
+      },
+      "source": "https://icons8.com/icons/set/command-sergeant-major-csm--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/command-sergeant-major-csm.svg"
+    },
+    {
+      "id": "military/corporal-cpl",
+      "area": "military",
+      "name": "corporal-cpl",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/corporal-cpl.png",
+        "96": "/icons8-library/ios-filled/96/military/corporal-cpl.png"
+      },
+      "source": "https://icons8.com/icons/set/corporal-cpl--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/corporal-cpl.svg"
+    },
+    {
+      "id": "military/crusader",
+      "area": "military",
+      "name": "crusader",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/crusader.png",
+        "96": "/icons8-library/ios-filled/96/military/crusader.png"
+      },
+      "source": "https://icons8.com/icons/set/crusader--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/crusader.svg"
+    },
+    {
+      "id": "military/dual-helicopter",
+      "area": "military",
+      "name": "dual-helicopter",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/dual-helicopter.png",
+        "96": "/icons8-library/ios-filled/96/military/dual-helicopter.png"
+      },
+      "source": "https://icons8.com/icons/set/dual-helicopter--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/dual-helicopter.svg"
+    },
+    {
+      "id": "military/eod-badge",
+      "area": "military",
+      "name": "eod-badge",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/eod-badge.png",
+        "96": "/icons8-library/ios-filled/96/military/eod-badge.png"
+      },
+      "source": "https://icons8.com/icons/set/eod-badge--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/eod-badge.svg"
+    },
+    {
+      "id": "military/fighter-jet",
+      "area": "military",
+      "name": "fighter-jet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/fighter-jet.png",
+        "96": "/icons8-library/ios-filled/96/military/fighter-jet.png"
+      },
+      "source": "https://icons8.com/icons/set/fighter-jet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/fighter-jet.svg"
+    },
+    {
+      "id": "military/firing-gun",
+      "area": "military",
+      "name": "firing-gun",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/firing-gun.png",
+        "96": "/icons8-library/ios-filled/96/military/firing-gun.png"
+      },
+      "source": "https://icons8.com/icons/set/firing-gun--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/firing-gun.svg"
+    },
+    {
+      "id": "military/flash-bang",
+      "area": "military",
+      "name": "flash-bang",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/flash-bang.png",
+        "96": "/icons8-library/ios-filled/96/military/flash-bang.png"
+      },
+      "source": "https://icons8.com/icons/set/flash-bang--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/flash-bang.svg"
+    },
+    {
+      "id": "military/gatling-gun",
+      "area": "military",
+      "name": "gatling-gun",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/gatling-gun.png",
+        "96": "/icons8-library/ios-filled/96/military/gatling-gun.png"
+      },
+      "source": "https://icons8.com/icons/set/gatling-gun--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/gatling-gun.svg"
+    },
+    {
+      "id": "military/greek-helmet",
+      "area": "military",
+      "name": "greek-helmet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/greek-helmet.png",
+        "96": "/icons8-library/ios-filled/96/military/greek-helmet.png"
+      },
+      "source": "https://icons8.com/icons/set/greek-helmet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/greek-helmet.svg"
+    },
+    {
+      "id": "military/grenade",
+      "area": "military",
+      "name": "grenade",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/grenade.png",
+        "96": "/icons8-library/ios-filled/96/military/grenade.png"
+      },
+      "source": "https://icons8.com/icons/set/grenade--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/grenade.svg"
+    },
+    {
+      "id": "military/gun",
+      "area": "military",
+      "name": "gun",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/gun.png",
+        "96": "/icons8-library/ios-filled/96/military/gun.png"
+      },
+      "source": "https://icons8.com/icons/set/gun--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/gun.svg"
+    },
+    {
+      "id": "military/incendiary-grenade",
+      "area": "military",
+      "name": "incendiary-grenade",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/incendiary-grenade.png",
+        "96": "/icons8-library/ios-filled/96/military/incendiary-grenade.png"
+      },
+      "source": "https://icons8.com/icons/set/incendiary-grenade--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/incendiary-grenade.svg"
+    },
+    {
+      "id": "military/infantry-knife",
+      "area": "military",
+      "name": "infantry-knife",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/infantry-knife.png",
+        "96": "/icons8-library/ios-filled/96/military/infantry-knife.png"
+      },
+      "source": "https://icons8.com/icons/set/infantry-knife--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/infantry-knife.svg"
+    },
+    {
+      "id": "military/kicking",
+      "area": "military",
+      "name": "kicking",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/kicking.png",
+        "96": "/icons8-library/ios-filled/96/military/kicking.png"
+      },
+      "source": "https://icons8.com/icons/set/kicking--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/kicking.svg"
+    },
+    {
+      "id": "military/land-mine",
+      "area": "military",
+      "name": "land-mine",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/land-mine.png",
+        "96": "/icons8-library/ios-filled/96/military/land-mine.png"
+      },
+      "source": "https://icons8.com/icons/set/land-mine--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/land-mine.svg"
+    },
+    {
+      "id": "military/legs-greaves",
+      "area": "military",
+      "name": "legs-greaves",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/legs-greaves.png",
+        "96": "/icons8-library/ios-filled/96/military/legs-greaves.png"
+      },
+      "source": "https://icons8.com/icons/set/legs-greaves--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/legs-greaves.svg"
+    },
+    {
+      "id": "military/machete",
+      "area": "military",
+      "name": "machete",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/machete.png",
+        "96": "/icons8-library/ios-filled/96/military/machete.png"
+      },
+      "source": "https://icons8.com/icons/set/machete--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/machete.svg"
+    },
+    {
+      "id": "military/marine-radio",
+      "area": "military",
+      "name": "marine-radio",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/marine-radio.png",
+        "96": "/icons8-library/ios-filled/96/military/marine-radio.png"
+      },
+      "source": "https://icons8.com/icons/set/marine-radio--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/marine-radio.svg"
+    },
+    {
+      "id": "military/master-sergeant-msg",
+      "area": "military",
+      "name": "master-sergeant-msg",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/master-sergeant-msg.png",
+        "96": "/icons8-library/ios-filled/96/military/master-sergeant-msg.png"
+      },
+      "source": "https://icons8.com/icons/set/master-sergeant-msg--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/master-sergeant-msg.svg"
+    },
+    {
+      "id": "military/military-aircraft-propeller",
+      "area": "military",
+      "name": "military-aircraft-propeller",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/military-aircraft-propeller.png",
+        "96": "/icons8-library/ios-filled/96/military/military-aircraft-propeller.png"
+      },
+      "source": "https://icons8.com/icons/set/military-aircraft-propeller--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/military-aircraft-propeller.svg"
+    },
+    {
+      "id": "military/military-backpack-radio",
+      "area": "military",
+      "name": "military-backpack-radio",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/military-backpack-radio.png",
+        "96": "/icons8-library/ios-filled/96/military/military-backpack-radio.png"
+      },
+      "source": "https://icons8.com/icons/set/military-backpack-radio--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/military-backpack-radio.svg"
+    },
+    {
+      "id": "military/military-helicopter",
+      "area": "military",
+      "name": "military-helicopter",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/military-helicopter.png",
+        "96": "/icons8-library/ios-filled/96/military/military-helicopter.png"
+      },
+      "source": "https://icons8.com/icons/set/military-helicopter--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/military-helicopter.svg"
+    },
+    {
+      "id": "military/military-uniform",
+      "area": "military",
+      "name": "military-uniform",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/military-uniform.png",
+        "96": "/icons8-library/ios-filled/96/military/military-uniform.png"
+      },
+      "source": "https://icons8.com/icons/set/military-uniform--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/military-uniform.svg"
+    },
+    {
+      "id": "military/minigun",
+      "area": "military",
+      "name": "minigun",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/minigun.png",
+        "96": "/icons8-library/ios-filled/96/military/minigun.png"
+      },
+      "source": "https://icons8.com/icons/set/minigun--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/minigun.svg"
+    },
+    {
+      "id": "military/missile",
+      "area": "military",
+      "name": "missile",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/missile.png",
+        "96": "/icons8-library/ios-filled/96/military/missile.png"
+      },
+      "source": "https://icons8.com/icons/set/missile--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/missile.svg"
+    },
+    {
+      "id": "military/mushroom-cloud",
+      "area": "military",
+      "name": "mushroom-cloud",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/mushroom-cloud.png",
+        "96": "/icons8-library/ios-filled/96/military/mushroom-cloud.png"
+      },
+      "source": "https://icons8.com/icons/set/mushroom-cloud--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/mushroom-cloud.svg"
+    },
+    {
+      "id": "military/naval-mine",
+      "area": "military",
+      "name": "naval-mine",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/naval-mine.png",
+        "96": "/icons8-library/ios-filled/96/military/naval-mine.png"
+      },
+      "source": "https://icons8.com/icons/set/naval-mine--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/naval-mine.svg"
+    },
+    {
+      "id": "military/night-vision",
+      "area": "military",
+      "name": "night-vision",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/night-vision.png",
+        "96": "/icons8-library/ios-filled/96/military/night-vision.png"
+      },
+      "source": "https://icons8.com/icons/set/night-vision--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/night-vision.svg"
+    },
+    {
+      "id": "military/paintball-gun",
+      "area": "military",
+      "name": "paintball-gun",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/paintball-gun.png",
+        "96": "/icons8-library/ios-filled/96/military/paintball-gun.png"
+      },
+      "source": "https://icons8.com/icons/set/paintball-gun--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/paintball-gun.svg"
+    },
+    {
+      "id": "military/private-first-class-pfc",
+      "area": "military",
+      "name": "private-first-class-pfc",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/private-first-class-pfc.png",
+        "96": "/icons8-library/ios-filled/96/military/private-first-class-pfc.png"
+      },
+      "source": "https://icons8.com/icons/set/private-first-class-pfc--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/private-first-class-pfc.svg"
+    },
+    {
+      "id": "military/private-pv2",
+      "area": "military",
+      "name": "private-pv2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/private-pv2.png",
+        "96": "/icons8-library/ios-filled/96/military/private-pv2.png"
+      },
+      "source": "https://icons8.com/icons/set/private-pv2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/private-pv2.svg"
+    },
+    {
+      "id": "military/rifle-magazine",
+      "area": "military",
+      "name": "rifle-magazine",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/rifle-magazine.png",
+        "96": "/icons8-library/ios-filled/96/military/rifle-magazine.png"
+      },
+      "source": "https://icons8.com/icons/set/rifle-magazine--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/rifle-magazine.svg"
+    },
+    {
+      "id": "military/roman-soldier",
+      "area": "military",
+      "name": "roman-soldier",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/roman-soldier.png",
+        "96": "/icons8-library/ios-filled/96/military/roman-soldier.png"
+      },
+      "source": "https://icons8.com/icons/set/roman-soldier--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/roman-soldier.svg"
+    },
+    {
+      "id": "military/rpg",
+      "area": "military",
+      "name": "rpg",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/rpg.png",
+        "96": "/icons8-library/ios-filled/96/military/rpg.png"
+      },
+      "source": "https://icons8.com/icons/set/rpg--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/rpg.svg"
+    },
+    {
+      "id": "military/russian-vdv",
+      "area": "military",
+      "name": "russian-vdv",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/russian-vdv.png",
+        "96": "/icons8-library/ios-filled/96/military/russian-vdv.png"
+      },
+      "source": "https://icons8.com/icons/set/russian-vdv--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/russian-vdv.svg"
+    },
+    {
+      "id": "military/saber-weapon",
+      "area": "military",
+      "name": "saber-weapon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/saber-weapon.png",
+        "96": "/icons8-library/ios-filled/96/military/saber-weapon.png"
+      },
+      "source": "https://icons8.com/icons/set/saber-weapon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/saber-weapon.svg"
+    },
+    {
+      "id": "military/self-destruct-button",
+      "area": "military",
+      "name": "self-destruct-button",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/self-destruct-button.png",
+        "96": "/icons8-library/ios-filled/96/military/self-destruct-button.png"
+      },
+      "source": "https://icons8.com/icons/set/self-destruct-button--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/self-destruct-button.svg"
+    },
+    {
+      "id": "military/sergeant-first-class-sfc",
+      "area": "military",
+      "name": "sergeant-first-class-sfc",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/sergeant-first-class-sfc.png",
+        "96": "/icons8-library/ios-filled/96/military/sergeant-first-class-sfc.png"
+      },
+      "source": "https://icons8.com/icons/set/sergeant-first-class-sfc--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/sergeant-first-class-sfc.svg"
+    },
+    {
+      "id": "military/sergeant-major-of-army-sma",
+      "area": "military",
+      "name": "sergeant-major-of-army-sma",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/sergeant-major-of-army-sma.png",
+        "96": "/icons8-library/ios-filled/96/military/sergeant-major-of-army-sma.png"
+      },
+      "source": "https://icons8.com/icons/set/sergeant-major-of-army-sma--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/sergeant-major-of-army-sma.svg"
+    },
+    {
+      "id": "military/sergeant-major-sgt",
+      "area": "military",
+      "name": "sergeant-major-sgt",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/sergeant-major-sgt.png",
+        "96": "/icons8-library/ios-filled/96/military/sergeant-major-sgt.png"
+      },
+      "source": "https://icons8.com/icons/set/sergeant-major-sgt--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/sergeant-major-sgt.svg"
+    },
+    {
+      "id": "military/sergeant-sgt",
+      "area": "military",
+      "name": "sergeant-sgt",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/sergeant-sgt.png",
+        "96": "/icons8-library/ios-filled/96/military/sergeant-sgt.png"
+      },
+      "source": "https://icons8.com/icons/set/sergeant-sgt--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/sergeant-sgt.svg"
+    },
+    {
+      "id": "military/smoke-explosion",
+      "area": "military",
+      "name": "smoke-explosion",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/smoke-explosion.png",
+        "96": "/icons8-library/ios-filled/96/military/smoke-explosion.png"
+      },
+      "source": "https://icons8.com/icons/set/smoke-explosion--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/smoke-explosion.svg"
+    },
+    {
+      "id": "military/soldier-man",
+      "area": "military",
+      "name": "soldier-man",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/soldier-man.png",
+        "96": "/icons8-library/ios-filled/96/military/soldier-man.png"
+      },
+      "source": "https://icons8.com/icons/set/soldier-man--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/soldier-man.svg"
+    },
+    {
+      "id": "military/soldier",
+      "area": "military",
+      "name": "soldier",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/soldier.png",
+        "96": "/icons8-library/ios-filled/96/military/soldier.png"
+      },
+      "source": "https://icons8.com/icons/set/soldier--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/soldier.svg"
+    },
+    {
+      "id": "military/sparring",
+      "area": "military",
+      "name": "sparring",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/sparring.png",
+        "96": "/icons8-library/ios-filled/96/military/sparring.png"
+      },
+      "source": "https://icons8.com/icons/set/sparring--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/sparring.svg"
+    },
+    {
+      "id": "military/staff-sergeant-ssg",
+      "area": "military",
+      "name": "staff-sergeant-ssg",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/staff-sergeant-ssg.png",
+        "96": "/icons8-library/ios-filled/96/military/staff-sergeant-ssg.png"
+      },
+      "source": "https://icons8.com/icons/set/staff-sergeant-ssg--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/staff-sergeant-ssg.svg"
+    },
+    {
+      "id": "military/stick-fighting",
+      "area": "military",
+      "name": "stick-fighting",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/stick-fighting.png",
+        "96": "/icons8-library/ios-filled/96/military/stick-fighting.png"
+      },
+      "source": "https://icons8.com/icons/set/stick-fighting--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/stick-fighting.svg"
+    },
+    {
+      "id": "military/su-27",
+      "area": "military",
+      "name": "su-27",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/su-27.png",
+        "96": "/icons8-library/ios-filled/96/military/su-27.png"
+      },
+      "source": "https://icons8.com/icons/set/su-27--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/su-27.svg"
+    },
+    {
+      "id": "military/sword",
+      "area": "military",
+      "name": "sword",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/sword.png",
+        "96": "/icons8-library/ios-filled/96/military/sword.png"
+      },
+      "source": "https://icons8.com/icons/set/sword--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/sword.svg"
+    },
+    {
+      "id": "military/tank-mine",
+      "area": "military",
+      "name": "tank-mine",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/tank-mine.png",
+        "96": "/icons8-library/ios-filled/96/military/tank-mine.png"
+      },
+      "source": "https://icons8.com/icons/set/tank-mine--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/tank-mine.svg"
+    },
+    {
+      "id": "military/tank-top-view",
+      "area": "military",
+      "name": "tank-top-view",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/tank-top-view.png",
+        "96": "/icons8-library/ios-filled/96/military/tank-top-view.png"
+      },
+      "source": "https://icons8.com/icons/set/tank-top-view--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/tank-top-view.svg"
+    },
+    {
+      "id": "military/tank",
+      "area": "military",
+      "name": "tank",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/tank.png",
+        "96": "/icons8-library/ios-filled/96/military/tank.png"
+      },
+      "source": "https://icons8.com/icons/set/tank--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/tank.svg"
+    },
+    {
+      "id": "military/torpedo",
+      "area": "military",
+      "name": "torpedo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/torpedo.png",
+        "96": "/icons8-library/ios-filled/96/military/torpedo.png"
+      },
+      "source": "https://icons8.com/icons/set/torpedo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/torpedo.svg"
+    },
+    {
+      "id": "military/us-airborne",
+      "area": "military",
+      "name": "us-airborne",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/us-airborne.png",
+        "96": "/icons8-library/ios-filled/96/military/us-airborne.png"
+      },
+      "source": "https://icons8.com/icons/set/us-airborne--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/us-airborne.svg"
+    },
+    {
+      "id": "military/us-army",
+      "area": "military",
+      "name": "us-army",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/us-army.png",
+        "96": "/icons8-library/ios-filled/96/military/us-army.png"
+      },
+      "source": "https://icons8.com/icons/set/us-army--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/us-army.svg"
+    },
+    {
+      "id": "military/us-coast-guard",
+      "area": "military",
+      "name": "us-coast-guard",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/us-coast-guard.png",
+        "96": "/icons8-library/ios-filled/96/military/us-coast-guard.png"
+      },
+      "source": "https://icons8.com/icons/set/us-coast-guard--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/us-coast-guard.svg"
+    },
+    {
+      "id": "military/us-marines-ega",
+      "area": "military",
+      "name": "us-marines-ega",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/us-marines-ega.png",
+        "96": "/icons8-library/ios-filled/96/military/us-marines-ega.png"
+      },
+      "source": "https://icons8.com/icons/set/us-marines-ega--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/us-marines-ega.svg"
+    },
+    {
+      "id": "military/weapons",
+      "area": "military",
+      "name": "weapons",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/weapons.png",
+        "96": "/icons8-library/ios-filled/96/military/weapons.png"
+      },
+      "source": "https://icons8.com/icons/set/weapons--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/weapons.svg"
+    },
+    {
+      "id": "military/webbing",
+      "area": "military",
+      "name": "webbing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/webbing.png",
+        "96": "/icons8-library/ios-filled/96/military/webbing.png"
+      },
+      "source": "https://icons8.com/icons/set/webbing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/webbing.svg"
+    },
+    {
+      "id": "military/wwi-german-helmet",
+      "area": "military",
+      "name": "wwi-german-helmet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/military/wwi-german-helmet.png",
+        "96": "/icons8-library/ios-filled/96/military/wwi-german-helmet.png"
+      },
+      "source": "https://icons8.com/icons/set/wwi-german-helmet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/military/wwi-german-helmet.svg"
     }
   ]
 }

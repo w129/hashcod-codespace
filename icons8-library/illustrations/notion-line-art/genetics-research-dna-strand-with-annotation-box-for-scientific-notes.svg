@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <g>
+    <path d="M529.5116,175.6634c-49.9141,163.7624,139.9806,221.6416,90.0665,385.404-49.9141,163.7624-239.8089,105.8833-289.723,269.6457" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <path d="M719.4064,233.5426c-49.9141,163.7624-239.8089,105.8833-289.723,269.6457-49.9141,163.7624,139.9806,221.6416,90.0665,385.404" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <line x1="660.846" y1="321.1349" x2="529.2595" y2="281.0278" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <line x1="705.6293" y1="267.4003" x2="562.8874" y2="223.8931" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <line x1="622.1205" y1="463.4847" x2="525.4936" y2="434.0332" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <line x1="429.6834" y1="503.1883" x2="566.0069" y2="544.7392" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <line x1="578.4035" y1="632.9131" x2="423.7843" y2="585.7858" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <line x1="520.0019" y1="783.2279" x2="454.2087" y2="763.1744" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <line x1="527.2" y1="852.8063" x2="343.6321" y2="796.8555" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+  </g>
+  <polyline points="595.0528 812.0377 691.6681 783.2279 739.0214 684.548" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+  <ellipse cx="776.8941" cy="602.772" rx="104.9064" ry="89.282" style="fill: #fff; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+  <g>
+    <line x1="776.8941" y1="588.7588" x2="776.8941" y2="642.077" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <line x1="776.8941" y1="563.467" x2="776.8941" y2="563.4671" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+  </g>
+  <rect x="100.3788" y="158.5352" width="304.3366" height="129.9878" style="fill: #fff; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+  <polyline points="320.1201 288.5231 320.1201 368.9917 410.9053 448.759" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+  <g>
+    <line x1="148.3505" y1="201.1222" x2="295.9623" y2="201.1222" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <line x1="148.3505" y1="245.9361" x2="356.7437" y2="245.9361" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+  </g>
+</svg>

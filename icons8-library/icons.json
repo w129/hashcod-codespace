@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 1911,
+  "count": 2118,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -22936,6 +22936,2490 @@
       },
       "source": "https://icons8.com/icons/set/wooden-beer-keg--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/drinks/wooden-beer-keg.svg"
+    },
+    {
+      "id": "ecommerce/add-basket",
+      "area": "ecommerce",
+      "name": "add-basket",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/add-basket.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/add-basket.png"
+      },
+      "source": "https://icons8.com/icons/set/add-basket--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/add-basket.svg"
+    },
+    {
+      "id": "ecommerce/add-shopping-cart",
+      "area": "ecommerce",
+      "name": "add-shopping-cart",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/add-shopping-cart.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/add-shopping-cart.png"
+      },
+      "source": "https://icons8.com/icons/set/add-shopping-cart--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/add-shopping-cart.svg"
+    },
+    {
+      "id": "ecommerce/add-to-collection",
+      "area": "ecommerce",
+      "name": "add-to-collection",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/add-to-collection.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/add-to-collection.png"
+      },
+      "source": "https://icons8.com/icons/set/add-to-collection--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/add-to-collection.svg"
+    },
+    {
+      "id": "ecommerce/amex",
+      "area": "ecommerce",
+      "name": "amex",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/amex.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/amex.png"
+      },
+      "source": "https://icons8.com/icons/set/amex--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/amex.svg"
+    },
+    {
+      "id": "ecommerce/approved-delivery",
+      "area": "ecommerce",
+      "name": "approved-delivery",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/approved-delivery.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/approved-delivery.png"
+      },
+      "source": "https://icons8.com/icons/set/approved-delivery--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/approved-delivery.svg"
+    },
+    {
+      "id": "ecommerce/art-prices",
+      "area": "ecommerce",
+      "name": "art-prices",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/art-prices.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/art-prices.png"
+      },
+      "source": "https://icons8.com/icons/set/art-prices--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/art-prices.svg"
+    },
+    {
+      "id": "ecommerce/atm",
+      "area": "ecommerce",
+      "name": "atm",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/atm.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/atm.png"
+      },
+      "source": "https://icons8.com/icons/set/atm--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/atm.svg"
+    },
+    {
+      "id": "ecommerce/auction",
+      "area": "ecommerce",
+      "name": "auction",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/auction.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/auction.png"
+      },
+      "source": "https://icons8.com/icons/set/auction--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/auction.svg"
+    },
+    {
+      "id": "ecommerce/average-2",
+      "area": "ecommerce",
+      "name": "average-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/average-2.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/average-2.png"
+      },
+      "source": "https://icons8.com/icons/set/average-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/average-2.svg"
+    },
+    {
+      "id": "ecommerce/average",
+      "area": "ecommerce",
+      "name": "average",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/average.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/average.png"
+      },
+      "source": "https://icons8.com/icons/set/average--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/average.svg"
+    },
+    {
+      "id": "ecommerce/bank-card-back-side",
+      "area": "ecommerce",
+      "name": "bank-card-back-side",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/bank-card-back-side.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/bank-card-back-side.png"
+      },
+      "source": "https://icons8.com/icons/set/bank-card-back-side--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/bank-card-back-side.svg"
+    },
+    {
+      "id": "ecommerce/bank-card-dollar",
+      "area": "ecommerce",
+      "name": "bank-card-dollar",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/bank-card-dollar.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/bank-card-dollar.png"
+      },
+      "source": "https://icons8.com/icons/set/bank-card-dollar--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/bank-card-dollar.svg"
+    },
+    {
+      "id": "ecommerce/bank-card-euro",
+      "area": "ecommerce",
+      "name": "bank-card-euro",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/bank-card-euro.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/bank-card-euro.png"
+      },
+      "source": "https://icons8.com/icons/set/bank-card-euro--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/bank-card-euro.svg"
+    },
+    {
+      "id": "ecommerce/bank-card-front-side--v2",
+      "area": "ecommerce",
+      "name": "bank-card-front-side--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/bank-card-front-side--v2.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/bank-card-front-side--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/bank-card-front-side--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/bank-card-front-side--v2.svg"
+    },
+    {
+      "id": "ecommerce/bank-card-front-side",
+      "area": "ecommerce",
+      "name": "bank-card-front-side",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/bank-card-front-side.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/bank-card-front-side.png"
+      },
+      "source": "https://icons8.com/icons/set/bank-card-front-side--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/bank-card-front-side.svg"
+    },
+    {
+      "id": "ecommerce/bank-cards--v2",
+      "area": "ecommerce",
+      "name": "bank-cards--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/bank-cards--v2.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/bank-cards--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/bank-cards--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/bank-cards--v2.svg"
+    },
+    {
+      "id": "ecommerce/bank-cards",
+      "area": "ecommerce",
+      "name": "bank-cards",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/bank-cards.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/bank-cards.png"
+      },
+      "source": "https://icons8.com/icons/set/bank-cards--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/bank-cards.svg"
+    },
+    {
+      "id": "ecommerce/best-seller",
+      "area": "ecommerce",
+      "name": "best-seller",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/best-seller.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/best-seller.png"
+      },
+      "source": "https://icons8.com/icons/set/best-seller--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/best-seller.svg"
+    },
+    {
+      "id": "ecommerce/big-parcel",
+      "area": "ecommerce",
+      "name": "big-parcel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/big-parcel.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/big-parcel.png"
+      },
+      "source": "https://icons8.com/icons/set/big-parcel--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/big-parcel.svg"
+    },
+    {
+      "id": "ecommerce/bitcoin-sccepted",
+      "area": "ecommerce",
+      "name": "bitcoin-sccepted",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/bitcoin-sccepted.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/bitcoin-sccepted.png"
+      },
+      "source": "https://icons8.com/icons/set/bitcoin-sccepted--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/bitcoin-sccepted.svg"
+    },
+    {
+      "id": "ecommerce/bitcoin",
+      "area": "ecommerce",
+      "name": "bitcoin",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/bitcoin.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/bitcoin.png"
+      },
+      "source": "https://icons8.com/icons/set/bitcoin--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/bitcoin.svg"
+    },
+    {
+      "id": "ecommerce/box--v2",
+      "area": "ecommerce",
+      "name": "box--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/box--v2.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/box--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/box--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/box--v2.svg"
+    },
+    {
+      "id": "ecommerce/box--v3",
+      "area": "ecommerce",
+      "name": "box--v3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/box--v3.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/box--v3.png"
+      },
+      "source": "https://icons8.com/icons/set/box--v3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/box--v3.svg"
+    },
+    {
+      "id": "ecommerce/box-settings-1",
+      "area": "ecommerce",
+      "name": "box-settings-1",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/box-settings-1.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/box-settings-1.png"
+      },
+      "source": "https://icons8.com/icons/set/box-settings-1--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/box-settings-1.svg"
+    },
+    {
+      "id": "ecommerce/box",
+      "area": "ecommerce",
+      "name": "box",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/box.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/box.png"
+      },
+      "source": "https://icons8.com/icons/set/box--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/box.svg"
+    },
+    {
+      "id": "ecommerce/brand-new",
+      "area": "ecommerce",
+      "name": "brand-new",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/brand-new.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/brand-new.png"
+      },
+      "source": "https://icons8.com/icons/set/brand-new--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/brand-new.svg"
+    },
+    {
+      "id": "ecommerce/buy--v2",
+      "area": "ecommerce",
+      "name": "buy--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/buy--v2.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/buy--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/buy--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/buy--v2.svg"
+    },
+    {
+      "id": "ecommerce/buy-for-change",
+      "area": "ecommerce",
+      "name": "buy-for-change",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/buy-for-change.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/buy-for-change.png"
+      },
+      "source": "https://icons8.com/icons/set/buy-for-change--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/buy-for-change.svg"
+    },
+    {
+      "id": "ecommerce/buy-upgrade",
+      "area": "ecommerce",
+      "name": "buy-upgrade",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/buy-upgrade.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/buy-upgrade.png"
+      },
+      "source": "https://icons8.com/icons/set/buy-upgrade--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/buy-upgrade.svg"
+    },
+    {
+      "id": "ecommerce/buy",
+      "area": "ecommerce",
+      "name": "buy",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/buy.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/buy.png"
+      },
+      "source": "https://icons8.com/icons/set/buy--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/buy.svg"
+    },
+    {
+      "id": "ecommerce/card-exchange",
+      "area": "ecommerce",
+      "name": "card-exchange",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/card-exchange.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/card-exchange.png"
+      },
+      "source": "https://icons8.com/icons/set/card-exchange--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/card-exchange.svg"
+    },
+    {
+      "id": "ecommerce/card-security-code",
+      "area": "ecommerce",
+      "name": "card-security-code",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/card-security-code.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/card-security-code.png"
+      },
+      "source": "https://icons8.com/icons/set/card-security-code--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/card-security-code.svg"
+    },
+    {
+      "id": "ecommerce/card-security",
+      "area": "ecommerce",
+      "name": "card-security",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/card-security.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/card-security.png"
+      },
+      "source": "https://icons8.com/icons/set/card-security--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/card-security.svg"
+    },
+    {
+      "id": "ecommerce/card-verification-value",
+      "area": "ecommerce",
+      "name": "card-verification-value",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/card-verification-value.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/card-verification-value.png"
+      },
+      "source": "https://icons8.com/icons/set/card-verification-value--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/card-verification-value.svg"
+    },
+    {
+      "id": "ecommerce/cardboard-box",
+      "area": "ecommerce",
+      "name": "cardboard-box",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/cardboard-box.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/cardboard-box.png"
+      },
+      "source": "https://icons8.com/icons/set/cardboard-box--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/cardboard-box.svg"
+    },
+    {
+      "id": "ecommerce/carousell",
+      "area": "ecommerce",
+      "name": "carousell",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/carousell.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/carousell.png"
+      },
+      "source": "https://icons8.com/icons/set/carousell--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/carousell.svg"
+    },
+    {
+      "id": "ecommerce/cash-on-delivery",
+      "area": "ecommerce",
+      "name": "cash-on-delivery",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/cash-on-delivery.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/cash-on-delivery.png"
+      },
+      "source": "https://icons8.com/icons/set/cash-on-delivery--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/cash-on-delivery.svg"
+    },
+    {
+      "id": "ecommerce/cheap--v2",
+      "area": "ecommerce",
+      "name": "cheap--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/cheap--v2.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/cheap--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/cheap--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/cheap--v2.svg"
+    },
+    {
+      "id": "ecommerce/cheap--v3",
+      "area": "ecommerce",
+      "name": "cheap--v3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/cheap--v3.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/cheap--v3.png"
+      },
+      "source": "https://icons8.com/icons/set/cheap--v3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/cheap--v3.svg"
+    },
+    {
+      "id": "ecommerce/cheap-2",
+      "area": "ecommerce",
+      "name": "cheap-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/cheap-2.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/cheap-2.png"
+      },
+      "source": "https://icons8.com/icons/set/cheap-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/cheap-2.svg"
+    },
+    {
+      "id": "ecommerce/cheap",
+      "area": "ecommerce",
+      "name": "cheap",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/cheap.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/cheap.png"
+      },
+      "source": "https://icons8.com/icons/set/cheap--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/cheap.svg"
+    },
+    {
+      "id": "ecommerce/check--v2",
+      "area": "ecommerce",
+      "name": "check--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/check--v2.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/check--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/check--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/check--v2.svg"
+    },
+    {
+      "id": "ecommerce/check",
+      "area": "ecommerce",
+      "name": "check",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/check.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/check.png"
+      },
+      "source": "https://icons8.com/icons/set/check--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/check.svg"
+    },
+    {
+      "id": "ecommerce/checkout",
+      "area": "ecommerce",
+      "name": "checkout",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/checkout.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/checkout.png"
+      },
+      "source": "https://icons8.com/icons/set/checkout--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/checkout.svg"
+    },
+    {
+      "id": "ecommerce/clear-shopping-cart",
+      "area": "ecommerce",
+      "name": "clear-shopping-cart",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/clear-shopping-cart.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/clear-shopping-cart.png"
+      },
+      "source": "https://icons8.com/icons/set/clear-shopping-cart--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/clear-shopping-cart.svg"
+    },
+    {
+      "id": "ecommerce/click-and-collect",
+      "area": "ecommerce",
+      "name": "click-and-collect",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/click-and-collect.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/click-and-collect.png"
+      },
+      "source": "https://icons8.com/icons/set/click-and-collect--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/click-and-collect.svg"
+    },
+    {
+      "id": "ecommerce/commodity-turnover",
+      "area": "ecommerce",
+      "name": "commodity-turnover",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/commodity-turnover.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/commodity-turnover.png"
+      },
+      "source": "https://icons8.com/icons/set/commodity-turnover--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/commodity-turnover.svg"
+    },
+    {
+      "id": "ecommerce/commodity",
+      "area": "ecommerce",
+      "name": "commodity",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/commodity.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/commodity.png"
+      },
+      "source": "https://icons8.com/icons/set/commodity--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/commodity.svg"
+    },
+    {
+      "id": "ecommerce/cost",
+      "area": "ecommerce",
+      "name": "cost",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/cost.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/cost.png"
+      },
+      "source": "https://icons8.com/icons/set/cost--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/cost.svg"
+    },
+    {
+      "id": "ecommerce/credit-card-front",
+      "area": "ecommerce",
+      "name": "credit-card-front",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/credit-card-front.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/credit-card-front.png"
+      },
+      "source": "https://icons8.com/icons/set/credit-card-front--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/credit-card-front.svg"
+    },
+    {
+      "id": "ecommerce/cutting-coupon",
+      "area": "ecommerce",
+      "name": "cutting-coupon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/cutting-coupon.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/cutting-coupon.png"
+      },
+      "source": "https://icons8.com/icons/set/cutting-coupon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/cutting-coupon.svg"
+    },
+    {
+      "id": "ecommerce/data-matrix-code",
+      "area": "ecommerce",
+      "name": "data-matrix-code",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/data-matrix-code.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/data-matrix-code.png"
+      },
+      "source": "https://icons8.com/icons/set/data-matrix-code--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/data-matrix-code.svg"
+    },
+    {
+      "id": "ecommerce/delivered-box",
+      "area": "ecommerce",
+      "name": "delivered-box",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/delivered-box.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/delivered-box.png"
+      },
+      "source": "https://icons8.com/icons/set/delivered-box--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/delivered-box.svg"
+    },
+    {
+      "id": "ecommerce/delivery--v2",
+      "area": "ecommerce",
+      "name": "delivery--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/delivery--v2.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/delivery--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/delivery--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/delivery--v2.svg"
+    },
+    {
+      "id": "ecommerce/delivery-settings",
+      "area": "ecommerce",
+      "name": "delivery-settings",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/delivery-settings.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/delivery-settings.png"
+      },
+      "source": "https://icons8.com/icons/set/delivery-settings--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/delivery-settings.svg"
+    },
+    {
+      "id": "ecommerce/delivery-time",
+      "area": "ecommerce",
+      "name": "delivery-time",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/delivery-time.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/delivery-time.png"
+      },
+      "source": "https://icons8.com/icons/set/delivery-time--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/delivery-time.svg"
+    },
+    {
+      "id": "ecommerce/delivery",
+      "area": "ecommerce",
+      "name": "delivery",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/delivery.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/delivery.png"
+      },
+      "source": "https://icons8.com/icons/set/delivery--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/delivery.svg"
+    },
+    {
+      "id": "ecommerce/digibyte",
+      "area": "ecommerce",
+      "name": "digibyte",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/digibyte.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/digibyte.png"
+      },
+      "source": "https://icons8.com/icons/set/digibyte--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/digibyte.svg"
+    },
+    {
+      "id": "ecommerce/discount--v2",
+      "area": "ecommerce",
+      "name": "discount--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/discount--v2.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/discount--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/discount--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/discount--v2.svg"
+    },
+    {
+      "id": "ecommerce/discount-finder",
+      "area": "ecommerce",
+      "name": "discount-finder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/discount-finder.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/discount-finder.png"
+      },
+      "source": "https://icons8.com/icons/set/discount-finder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/discount-finder.svg"
+    },
+    {
+      "id": "ecommerce/discount",
+      "area": "ecommerce",
+      "name": "discount",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/discount.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/discount.png"
+      },
+      "source": "https://icons8.com/icons/set/discount--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/discount.svg"
+    },
+    {
+      "id": "ecommerce/document-delivery",
+      "area": "ecommerce",
+      "name": "document-delivery",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/document-delivery.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/document-delivery.png"
+      },
+      "source": "https://icons8.com/icons/set/document-delivery--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/document-delivery.svg"
+    },
+    {
+      "id": "ecommerce/door-to-door-delivery",
+      "area": "ecommerce",
+      "name": "door-to-door-delivery",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/door-to-door-delivery.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/door-to-door-delivery.png"
+      },
+      "source": "https://icons8.com/icons/set/door-to-door-delivery--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/door-to-door-delivery.svg"
+    },
+    {
+      "id": "ecommerce/drop-shipping",
+      "area": "ecommerce",
+      "name": "drop-shipping",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/drop-shipping.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/drop-shipping.png"
+      },
+      "source": "https://icons8.com/icons/set/drop-shipping--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/drop-shipping.svg"
+    },
+    {
+      "id": "ecommerce/e-commerce",
+      "area": "ecommerce",
+      "name": "e-commerce",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/e-commerce.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/e-commerce.png"
+      },
+      "source": "https://icons8.com/icons/set/e-commerce--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/e-commerce.svg"
+    },
+    {
+      "id": "ecommerce/edit-online-order",
+      "area": "ecommerce",
+      "name": "edit-online-order",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/edit-online-order.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/edit-online-order.png"
+      },
+      "source": "https://icons8.com/icons/set/edit-online-order--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/edit-online-order.svg"
+    },
+    {
+      "id": "ecommerce/electronic-invoice",
+      "area": "ecommerce",
+      "name": "electronic-invoice",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/electronic-invoice.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/electronic-invoice.png"
+      },
+      "source": "https://icons8.com/icons/set/electronic-invoice--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/electronic-invoice.svg"
+    },
+    {
+      "id": "ecommerce/empty-box",
+      "area": "ecommerce",
+      "name": "empty-box",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/empty-box.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/empty-box.png"
+      },
+      "source": "https://icons8.com/icons/set/empty-box--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/empty-box.svg"
+    },
+    {
+      "id": "ecommerce/expensive-2--v2",
+      "area": "ecommerce",
+      "name": "expensive-2--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/expensive-2--v2.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/expensive-2--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/expensive-2--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/expensive-2--v2.svg"
+    },
+    {
+      "id": "ecommerce/expensive-2",
+      "area": "ecommerce",
+      "name": "expensive-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/expensive-2.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/expensive-2.png"
+      },
+      "source": "https://icons8.com/icons/set/expensive-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/expensive-2.svg"
+    },
+    {
+      "id": "ecommerce/expensive",
+      "area": "ecommerce",
+      "name": "expensive",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/expensive.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/expensive.png"
+      },
+      "source": "https://icons8.com/icons/set/expensive--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/expensive.svg"
+    },
+    {
+      "id": "ecommerce/favorite-cart",
+      "area": "ecommerce",
+      "name": "favorite-cart",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/favorite-cart.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/favorite-cart.png"
+      },
+      "source": "https://icons8.com/icons/set/favorite-cart--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/favorite-cart.svg"
+    },
+    {
+      "id": "ecommerce/file-delivery",
+      "area": "ecommerce",
+      "name": "file-delivery",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/file-delivery.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/file-delivery.png"
+      },
+      "source": "https://icons8.com/icons/set/file-delivery--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/file-delivery.svg"
+    },
+    {
+      "id": "ecommerce/free-shipping",
+      "area": "ecommerce",
+      "name": "free-shipping",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/free-shipping.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/free-shipping.png"
+      },
+      "source": "https://icons8.com/icons/set/free-shipping--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/free-shipping.svg"
+    },
+    {
+      "id": "ecommerce/get-revenue",
+      "area": "ecommerce",
+      "name": "get-revenue",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/get-revenue.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/get-revenue.png"
+      },
+      "source": "https://icons8.com/icons/set/get-revenue--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/get-revenue.svg"
+    },
+    {
+      "id": "ecommerce/gg",
+      "area": "ecommerce",
+      "name": "gg",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/gg.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/gg.png"
+      },
+      "source": "https://icons8.com/icons/set/gg--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/gg.svg"
+    },
+    {
+      "id": "ecommerce/google-wallet",
+      "area": "ecommerce",
+      "name": "google-wallet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/google-wallet.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/google-wallet.png"
+      },
+      "source": "https://icons8.com/icons/set/google-wallet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/google-wallet.svg"
+    },
+    {
+      "id": "ecommerce/handcart",
+      "area": "ecommerce",
+      "name": "handcart",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/handcart.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/handcart.png"
+      },
+      "source": "https://icons8.com/icons/set/handcart--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/handcart.svg"
+    },
+    {
+      "id": "ecommerce/handle-with-care",
+      "area": "ecommerce",
+      "name": "handle-with-care",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/handle-with-care.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/handle-with-care.png"
+      },
+      "source": "https://icons8.com/icons/set/handle-with-care--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/handle-with-care.svg"
+    },
+    {
+      "id": "ecommerce/heavy",
+      "area": "ecommerce",
+      "name": "heavy",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/heavy.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/heavy.png"
+      },
+      "source": "https://icons8.com/icons/set/heavy--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/heavy.svg"
+    },
+    {
+      "id": "ecommerce/holding-box",
+      "area": "ecommerce",
+      "name": "holding-box",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/holding-box.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/holding-box.png"
+      },
+      "source": "https://icons8.com/icons/set/holding-box--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/holding-box.svg"
+    },
+    {
+      "id": "ecommerce/important-delivery",
+      "area": "ecommerce",
+      "name": "important-delivery",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/important-delivery.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/important-delivery.png"
+      },
+      "source": "https://icons8.com/icons/set/important-delivery--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/important-delivery.svg"
+    },
+    {
+      "id": "ecommerce/in-transit--v2",
+      "area": "ecommerce",
+      "name": "in-transit--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/in-transit--v2.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/in-transit--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/in-transit--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/in-transit--v2.svg"
+    },
+    {
+      "id": "ecommerce/in-transit",
+      "area": "ecommerce",
+      "name": "in-transit",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/in-transit.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/in-transit.png"
+      },
+      "source": "https://icons8.com/icons/set/in-transit--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/in-transit.svg"
+    },
+    {
+      "id": "ecommerce/invoice-1",
+      "area": "ecommerce",
+      "name": "invoice-1",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/invoice-1.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/invoice-1.png"
+      },
+      "source": "https://icons8.com/icons/set/invoice-1--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/invoice-1.svg"
+    },
+    {
+      "id": "ecommerce/invoice",
+      "area": "ecommerce",
+      "name": "invoice",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/invoice.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/invoice.png"
+      },
+      "source": "https://icons8.com/icons/set/invoice--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/invoice.svg"
+    },
+    {
+      "id": "ecommerce/load-cargo",
+      "area": "ecommerce",
+      "name": "load-cargo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/load-cargo.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/load-cargo.png"
+      },
+      "source": "https://icons8.com/icons/set/load-cargo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/load-cargo.svg"
+    },
+    {
+      "id": "ecommerce/low-price-euro",
+      "area": "ecommerce",
+      "name": "low-price-euro",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/low-price-euro.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/low-price-euro.png"
+      },
+      "source": "https://icons8.com/icons/set/low-price-euro--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/low-price-euro.svg"
+    },
+    {
+      "id": "ecommerce/low-price-pound",
+      "area": "ecommerce",
+      "name": "low-price-pound",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/low-price-pound.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/low-price-pound.png"
+      },
+      "source": "https://icons8.com/icons/set/low-price-pound--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/low-price-pound.svg"
+    },
+    {
+      "id": "ecommerce/low-price",
+      "area": "ecommerce",
+      "name": "low-price",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/low-price.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/low-price.png"
+      },
+      "source": "https://icons8.com/icons/set/low-price--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/low-price.svg"
+    },
+    {
+      "id": "ecommerce/loyalty-card",
+      "area": "ecommerce",
+      "name": "loyalty-card",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/loyalty-card.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/loyalty-card.png"
+      },
+      "source": "https://icons8.com/icons/set/loyalty-card--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/loyalty-card.svg"
+    },
+    {
+      "id": "ecommerce/loyalty",
+      "area": "ecommerce",
+      "name": "loyalty",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/loyalty.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/loyalty.png"
+      },
+      "source": "https://icons8.com/icons/set/loyalty--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/loyalty.svg"
+    },
+    {
+      "id": "ecommerce/magento",
+      "area": "ecommerce",
+      "name": "magento",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/magento.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/magento.png"
+      },
+      "source": "https://icons8.com/icons/set/magento--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/magento.svg"
+    },
+    {
+      "id": "ecommerce/mobile-order",
+      "area": "ecommerce",
+      "name": "mobile-order",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/mobile-order.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/mobile-order.png"
+      },
+      "source": "https://icons8.com/icons/set/mobile-order--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/mobile-order.svg"
+    },
+    {
+      "id": "ecommerce/mobile-package-tracking",
+      "area": "ecommerce",
+      "name": "mobile-package-tracking",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/mobile-package-tracking.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/mobile-package-tracking.png"
+      },
+      "source": "https://icons8.com/icons/set/mobile-package-tracking--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/mobile-package-tracking.svg"
+    },
+    {
+      "id": "ecommerce/mobile-shop-addres",
+      "area": "ecommerce",
+      "name": "mobile-shop-addres",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/mobile-shop-addres.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/mobile-shop-addres.png"
+      },
+      "source": "https://icons8.com/icons/set/mobile-shop-addres--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/mobile-shop-addres.svg"
+    },
+    {
+      "id": "ecommerce/mobile-shop-cards",
+      "area": "ecommerce",
+      "name": "mobile-shop-cards",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/mobile-shop-cards.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/mobile-shop-cards.png"
+      },
+      "source": "https://icons8.com/icons/set/mobile-shop-cards--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/mobile-shop-cards.svg"
+    },
+    {
+      "id": "ecommerce/mobile-shop-coins",
+      "area": "ecommerce",
+      "name": "mobile-shop-coins",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/mobile-shop-coins.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/mobile-shop-coins.png"
+      },
+      "source": "https://icons8.com/icons/set/mobile-shop-coins--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/mobile-shop-coins.svg"
+    },
+    {
+      "id": "ecommerce/mobile-shop-credit",
+      "area": "ecommerce",
+      "name": "mobile-shop-credit",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/mobile-shop-credit.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/mobile-shop-credit.png"
+      },
+      "source": "https://icons8.com/icons/set/mobile-shop-credit--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/mobile-shop-credit.svg"
+    },
+    {
+      "id": "ecommerce/mobile-shop-favorite",
+      "area": "ecommerce",
+      "name": "mobile-shop-favorite",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/mobile-shop-favorite.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/mobile-shop-favorite.png"
+      },
+      "source": "https://icons8.com/icons/set/mobile-shop-favorite--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/mobile-shop-favorite.svg"
+    },
+    {
+      "id": "ecommerce/mobile-shop-star",
+      "area": "ecommerce",
+      "name": "mobile-shop-star",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/mobile-shop-star.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/mobile-shop-star.png"
+      },
+      "source": "https://icons8.com/icons/set/mobile-shop-star--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/mobile-shop-star.svg"
+    },
+    {
+      "id": "ecommerce/mobile-shop-wallet",
+      "area": "ecommerce",
+      "name": "mobile-shop-wallet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/mobile-shop-wallet.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/mobile-shop-wallet.png"
+      },
+      "source": "https://icons8.com/icons/set/mobile-shop-wallet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/mobile-shop-wallet.svg"
+    },
+    {
+      "id": "ecommerce/mobile-shopping-bag--v2",
+      "area": "ecommerce",
+      "name": "mobile-shopping-bag--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/mobile-shopping-bag--v2.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/mobile-shopping-bag--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/mobile-shopping-bag--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/mobile-shopping-bag--v2.svg"
+    },
+    {
+      "id": "ecommerce/mobile-shopping-bag",
+      "area": "ecommerce",
+      "name": "mobile-shopping-bag",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/mobile-shopping-bag.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/mobile-shopping-bag.png"
+      },
+      "source": "https://icons8.com/icons/set/mobile-shopping-bag--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/mobile-shopping-bag.svg"
+    },
+    {
+      "id": "ecommerce/move-by-trolley",
+      "area": "ecommerce",
+      "name": "move-by-trolley",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/move-by-trolley.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/move-by-trolley.png"
+      },
+      "source": "https://icons8.com/icons/set/move-by-trolley--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/move-by-trolley.svg"
+    },
+    {
+      "id": "ecommerce/move-stock--v2",
+      "area": "ecommerce",
+      "name": "move-stock--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/move-stock--v2.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/move-stock--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/move-stock--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/move-stock--v2.svg"
+    },
+    {
+      "id": "ecommerce/move-stock",
+      "area": "ecommerce",
+      "name": "move-stock",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/move-stock.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/move-stock.png"
+      },
+      "source": "https://icons8.com/icons/set/move-stock--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/move-stock.svg"
+    },
+    {
+      "id": "ecommerce/multibanco",
+      "area": "ecommerce",
+      "name": "multibanco",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/multibanco.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/multibanco.png"
+      },
+      "source": "https://icons8.com/icons/set/multibanco--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/multibanco.svg"
+    },
+    {
+      "id": "ecommerce/new-product",
+      "area": "ecommerce",
+      "name": "new-product",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/new-product.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/new-product.png"
+      },
+      "source": "https://icons8.com/icons/set/new-product--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/new-product.svg"
+    },
+    {
+      "id": "ecommerce/new-stamp",
+      "area": "ecommerce",
+      "name": "new-stamp",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/new-stamp.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/new-stamp.png"
+      },
+      "source": "https://icons8.com/icons/set/new-stamp--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/new-stamp.svg"
+    },
+    {
+      "id": "ecommerce/new",
+      "area": "ecommerce",
+      "name": "new",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/new.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/new.png"
+      },
+      "source": "https://icons8.com/icons/set/new--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/new.svg"
+    },
+    {
+      "id": "ecommerce/nft",
+      "area": "ecommerce",
+      "name": "nft",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/nft.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/nft.png"
+      },
+      "source": "https://icons8.com/icons/set/nft--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/nft.svg"
+    },
+    {
+      "id": "ecommerce/one-free",
+      "area": "ecommerce",
+      "name": "one-free",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/one-free.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/one-free.png"
+      },
+      "source": "https://icons8.com/icons/set/one-free--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/one-free.svg"
+    },
+    {
+      "id": "ecommerce/online-money-transfer",
+      "area": "ecommerce",
+      "name": "online-money-transfer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/online-money-transfer.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/online-money-transfer.png"
+      },
+      "source": "https://icons8.com/icons/set/online-money-transfer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/online-money-transfer.svg"
+    },
+    {
+      "id": "ecommerce/online-package-tracking",
+      "area": "ecommerce",
+      "name": "online-package-tracking",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/online-package-tracking.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/online-package-tracking.png"
+      },
+      "source": "https://icons8.com/icons/set/online-package-tracking--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/online-package-tracking.svg"
+    },
+    {
+      "id": "ecommerce/online-payment-",
+      "area": "ecommerce",
+      "name": "online-payment-",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/online-payment-.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/online-payment-.png"
+      },
+      "source": "https://icons8.com/icons/set/online-payment---style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/online-payment-.svg"
+    },
+    {
+      "id": "ecommerce/online-payment-with-a-credit-card",
+      "area": "ecommerce",
+      "name": "online-payment-with-a-credit-card",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/online-payment-with-a-credit-card.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/online-payment-with-a-credit-card.png"
+      },
+      "source": "https://icons8.com/icons/set/online-payment-with-a-credit-card--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/online-payment-with-a-credit-card.svg"
+    },
+    {
+      "id": "ecommerce/online-shop-card-payment",
+      "area": "ecommerce",
+      "name": "online-shop-card-payment",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/online-shop-card-payment.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/online-shop-card-payment.png"
+      },
+      "source": "https://icons8.com/icons/set/online-shop-card-payment--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/online-shop-card-payment.svg"
+    },
+    {
+      "id": "ecommerce/online-shop-favorite",
+      "area": "ecommerce",
+      "name": "online-shop-favorite",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/online-shop-favorite.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/online-shop-favorite.png"
+      },
+      "source": "https://icons8.com/icons/set/online-shop-favorite--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/online-shop-favorite.svg"
+    },
+    {
+      "id": "ecommerce/online-shop-sale",
+      "area": "ecommerce",
+      "name": "online-shop-sale",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/online-shop-sale.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/online-shop-sale.png"
+      },
+      "source": "https://icons8.com/icons/set/online-shop-sale--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/online-shop-sale.svg"
+    },
+    {
+      "id": "ecommerce/online-shop-shopping-bag",
+      "area": "ecommerce",
+      "name": "online-shop-shopping-bag",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/online-shop-shopping-bag.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/online-shop-shopping-bag.png"
+      },
+      "source": "https://icons8.com/icons/set/online-shop-shopping-bag--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/online-shop-shopping-bag.svg"
+    },
+    {
+      "id": "ecommerce/online-shop",
+      "area": "ecommerce",
+      "name": "online-shop",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/online-shop.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/online-shop.png"
+      },
+      "source": "https://icons8.com/icons/set/online-shop--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/online-shop.svg"
+    },
+    {
+      "id": "ecommerce/online-shopping",
+      "area": "ecommerce",
+      "name": "online-shopping",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/online-shopping.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/online-shopping.png"
+      },
+      "source": "https://icons8.com/icons/set/online-shopping--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/online-shopping.svg"
+    },
+    {
+      "id": "ecommerce/online-store",
+      "area": "ecommerce",
+      "name": "online-store",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/online-store.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/online-store.png"
+      },
+      "source": "https://icons8.com/icons/set/online-store--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/online-store.svg"
+    },
+    {
+      "id": "ecommerce/only-cash--v2",
+      "area": "ecommerce",
+      "name": "only-cash--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/only-cash--v2.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/only-cash--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/only-cash--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/only-cash--v2.svg"
+    },
+    {
+      "id": "ecommerce/only-cash",
+      "area": "ecommerce",
+      "name": "only-cash",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/only-cash.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/only-cash.png"
+      },
+      "source": "https://icons8.com/icons/set/only-cash--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/only-cash.svg"
+    },
+    {
+      "id": "ecommerce/open-box",
+      "area": "ecommerce",
+      "name": "open-box",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/open-box.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/open-box.png"
+      },
+      "source": "https://icons8.com/icons/set/open-box--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/open-box.svg"
+    },
+    {
+      "id": "ecommerce/open-delivered-box",
+      "area": "ecommerce",
+      "name": "open-delivered-box",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/open-delivered-box.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/open-delivered-box.png"
+      },
+      "source": "https://icons8.com/icons/set/open-delivered-box--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/open-delivered-box.svg"
+    },
+    {
+      "id": "ecommerce/open-parcel",
+      "area": "ecommerce",
+      "name": "open-parcel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/open-parcel.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/open-parcel.png"
+      },
+      "source": "https://icons8.com/icons/set/open-parcel--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/open-parcel.svg"
+    },
+    {
+      "id": "ecommerce/order-delivered",
+      "area": "ecommerce",
+      "name": "order-delivered",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/order-delivered.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/order-delivered.png"
+      },
+      "source": "https://icons8.com/icons/set/order-delivered--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/order-delivered.svg"
+    },
+    {
+      "id": "ecommerce/order-on-the-way",
+      "area": "ecommerce",
+      "name": "order-on-the-way",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/order-on-the-way.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/order-on-the-way.png"
+      },
+      "source": "https://icons8.com/icons/set/order-on-the-way--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/order-on-the-way.svg"
+    },
+    {
+      "id": "ecommerce/order-shipped",
+      "area": "ecommerce",
+      "name": "order-shipped",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/order-shipped.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/order-shipped.png"
+      },
+      "source": "https://icons8.com/icons/set/order-shipped--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/order-shipped.svg"
+    },
+    {
+      "id": "ecommerce/package-delivery-logistics",
+      "area": "ecommerce",
+      "name": "package-delivery-logistics",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/package-delivery-logistics.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/package-delivery-logistics.png"
+      },
+      "source": "https://icons8.com/icons/set/package-delivery-logistics--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/package-delivery-logistics.svg"
+    },
+    {
+      "id": "ecommerce/package",
+      "area": "ecommerce",
+      "name": "package",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/package.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/package.png"
+      },
+      "source": "https://icons8.com/icons/set/package--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/package.svg"
+    },
+    {
+      "id": "ecommerce/packaging",
+      "area": "ecommerce",
+      "name": "packaging",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/packaging.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/packaging.png"
+      },
+      "source": "https://icons8.com/icons/set/packaging--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/packaging.svg"
+    },
+    {
+      "id": "ecommerce/packing",
+      "area": "ecommerce",
+      "name": "packing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/packing.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/packing.png"
+      },
+      "source": "https://icons8.com/icons/set/packing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/packing.svg"
+    },
+    {
+      "id": "ecommerce/paid--v2",
+      "area": "ecommerce",
+      "name": "paid--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/paid--v2.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/paid--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/paid--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/paid--v2.svg"
+    },
+    {
+      "id": "ecommerce/paid",
+      "area": "ecommerce",
+      "name": "paid",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/paid.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/paid.png"
+      },
+      "source": "https://icons8.com/icons/set/paid--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/paid.svg"
+    },
+    {
+      "id": "ecommerce/partially-shipped",
+      "area": "ecommerce",
+      "name": "partially-shipped",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/partially-shipped.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/partially-shipped.png"
+      },
+      "source": "https://icons8.com/icons/set/partially-shipped--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/partially-shipped.svg"
+    },
+    {
+      "id": "ecommerce/pay-wall",
+      "area": "ecommerce",
+      "name": "pay-wall",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/pay-wall.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/pay-wall.png"
+      },
+      "source": "https://icons8.com/icons/set/pay-wall--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/pay-wall.svg"
+    },
+    {
+      "id": "ecommerce/paypal",
+      "area": "ecommerce",
+      "name": "paypal",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/paypal.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/paypal.png"
+      },
+      "source": "https://icons8.com/icons/set/paypal--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/paypal.svg"
+    },
+    {
+      "id": "ecommerce/paytm",
+      "area": "ecommerce",
+      "name": "paytm",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/paytm.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/paytm.png"
+      },
+      "source": "https://icons8.com/icons/set/paytm--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/paytm.svg"
+    },
+    {
+      "id": "ecommerce/pos-terminal--v2",
+      "area": "ecommerce",
+      "name": "pos-terminal--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/pos-terminal--v2.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/pos-terminal--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/pos-terminal--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/pos-terminal--v2.svg"
+    },
+    {
+      "id": "ecommerce/pos-terminal--v3",
+      "area": "ecommerce",
+      "name": "pos-terminal--v3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/pos-terminal--v3.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/pos-terminal--v3.png"
+      },
+      "source": "https://icons8.com/icons/set/pos-terminal--v3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/pos-terminal--v3.svg"
+    },
+    {
+      "id": "ecommerce/pos-terminal",
+      "area": "ecommerce",
+      "name": "pos-terminal",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/pos-terminal.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/pos-terminal.png"
+      },
+      "source": "https://icons8.com/icons/set/pos-terminal--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/pos-terminal.svg"
+    },
+    {
+      "id": "ecommerce/prepaid-recharge",
+      "area": "ecommerce",
+      "name": "prepaid-recharge",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/prepaid-recharge.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/prepaid-recharge.png"
+      },
+      "source": "https://icons8.com/icons/set/prepaid-recharge--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/prepaid-recharge.svg"
+    },
+    {
+      "id": "ecommerce/price-comparison",
+      "area": "ecommerce",
+      "name": "price-comparison",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/price-comparison.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/price-comparison.png"
+      },
+      "source": "https://icons8.com/icons/set/price-comparison--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/price-comparison.svg"
+    },
+    {
+      "id": "ecommerce/procurement",
+      "area": "ecommerce",
+      "name": "procurement",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/procurement.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/procurement.png"
+      },
+      "source": "https://icons8.com/icons/set/procurement--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/procurement.svg"
+    },
+    {
+      "id": "ecommerce/product-loading",
+      "area": "ecommerce",
+      "name": "product-loading",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/product-loading.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/product-loading.png"
+      },
+      "source": "https://icons8.com/icons/set/product-loading--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/product-loading.svg"
+    },
+    {
+      "id": "ecommerce/product",
+      "area": "ecommerce",
+      "name": "product",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/product.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/product.png"
+      },
+      "source": "https://icons8.com/icons/set/product--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/product.svg"
+    },
+    {
+      "id": "ecommerce/purchase-order",
+      "area": "ecommerce",
+      "name": "purchase-order",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/purchase-order.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/purchase-order.png"
+      },
+      "source": "https://icons8.com/icons/set/purchase-order--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/purchase-order.svg"
+    },
+    {
+      "id": "ecommerce/qr-code--v2",
+      "area": "ecommerce",
+      "name": "qr-code--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/qr-code--v2.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/qr-code--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/qr-code--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/qr-code--v2.svg"
+    },
+    {
+      "id": "ecommerce/qr-code",
+      "area": "ecommerce",
+      "name": "qr-code",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/qr-code.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/qr-code.png"
+      },
+      "source": "https://icons8.com/icons/set/qr-code--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/qr-code.svg"
+    },
+    {
+      "id": "ecommerce/questrade",
+      "area": "ecommerce",
+      "name": "questrade",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/questrade.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/questrade.png"
+      },
+      "source": "https://icons8.com/icons/set/questrade--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/questrade.svg"
+    },
+    {
+      "id": "ecommerce/receipt",
+      "area": "ecommerce",
+      "name": "receipt",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/receipt.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/receipt.png"
+      },
+      "source": "https://icons8.com/icons/set/receipt--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/receipt.svg"
+    },
+    {
+      "id": "ecommerce/redeem",
+      "area": "ecommerce",
+      "name": "redeem",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/redeem.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/redeem.png"
+      },
+      "source": "https://icons8.com/icons/set/redeem--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/redeem.svg"
+    },
+    {
+      "id": "ecommerce/refresh-barcode",
+      "area": "ecommerce",
+      "name": "refresh-barcode",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/refresh-barcode.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/refresh-barcode.png"
+      },
+      "source": "https://icons8.com/icons/set/refresh-barcode--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/refresh-barcode.svg"
+    },
+    {
+      "id": "ecommerce/refusing",
+      "area": "ecommerce",
+      "name": "refusing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/refusing.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/refusing.png"
+      },
+      "source": "https://icons8.com/icons/set/refusing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/refusing.svg"
+    },
+    {
+      "id": "ecommerce/remove-delivery",
+      "area": "ecommerce",
+      "name": "remove-delivery",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/remove-delivery.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/remove-delivery.png"
+      },
+      "source": "https://icons8.com/icons/set/remove-delivery--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/remove-delivery.svg"
+    },
+    {
+      "id": "ecommerce/return-merchandise-authorization",
+      "area": "ecommerce",
+      "name": "return-merchandise-authorization",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/return-merchandise-authorization.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/return-merchandise-authorization.png"
+      },
+      "source": "https://icons8.com/icons/set/return-merchandise-authorization--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/return-merchandise-authorization.svg"
+    },
+    {
+      "id": "ecommerce/return-purchase",
+      "area": "ecommerce",
+      "name": "return-purchase",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/return-purchase.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/return-purchase.png"
+      },
+      "source": "https://icons8.com/icons/set/return-purchase--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/return-purchase.svg"
+    },
+    {
+      "id": "ecommerce/sale",
+      "area": "ecommerce",
+      "name": "sale",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/sale.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/sale.png"
+      },
+      "source": "https://icons8.com/icons/set/sale--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/sale.svg"
+    },
+    {
+      "id": "ecommerce/scan-stock",
+      "area": "ecommerce",
+      "name": "scan-stock",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/scan-stock.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/scan-stock.png"
+      },
+      "source": "https://icons8.com/icons/set/scan-stock--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/scan-stock.svg"
+    },
+    {
+      "id": "ecommerce/secured-delivery",
+      "area": "ecommerce",
+      "name": "secured-delivery",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/secured-delivery.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/secured-delivery.png"
+      },
+      "source": "https://icons8.com/icons/set/secured-delivery--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/secured-delivery.svg"
+    },
+    {
+      "id": "ecommerce/sell-property--v2",
+      "area": "ecommerce",
+      "name": "sell-property--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/sell-property--v2.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/sell-property--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/sell-property--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/sell-property--v2.svg"
+    },
+    {
+      "id": "ecommerce/sell-property",
+      "area": "ecommerce",
+      "name": "sell-property",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/sell-property.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/sell-property.png"
+      },
+      "source": "https://icons8.com/icons/set/sell-property--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/sell-property.svg"
+    },
+    {
+      "id": "ecommerce/sell-stock",
+      "area": "ecommerce",
+      "name": "sell-stock",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/sell-stock.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/sell-stock.png"
+      },
+      "source": "https://icons8.com/icons/set/sell-stock--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/sell-stock.svg"
+    },
+    {
+      "id": "ecommerce/sell",
+      "area": "ecommerce",
+      "name": "sell",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/sell.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/sell.png"
+      },
+      "source": "https://icons8.com/icons/set/sell--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/sell.svg"
+    },
+    {
+      "id": "ecommerce/shipment-logistic",
+      "area": "ecommerce",
+      "name": "shipment-logistic",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/shipment-logistic.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/shipment-logistic.png"
+      },
+      "source": "https://icons8.com/icons/set/shipment-logistic--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/shipment-logistic.svg"
+    },
+    {
+      "id": "ecommerce/shipped",
+      "area": "ecommerce",
+      "name": "shipped",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/shipped.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/shipped.png"
+      },
+      "source": "https://icons8.com/icons/set/shipped--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/shipped.svg"
+    },
+    {
+      "id": "ecommerce/shipping-center",
+      "area": "ecommerce",
+      "name": "shipping-center",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/shipping-center.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/shipping-center.png"
+      },
+      "source": "https://icons8.com/icons/set/shipping-center--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/shipping-center.svg"
+    },
+    {
+      "id": "ecommerce/shipping-centre-loading-belt",
+      "area": "ecommerce",
+      "name": "shipping-centre-loading-belt",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/shipping-centre-loading-belt.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/shipping-centre-loading-belt.png"
+      },
+      "source": "https://icons8.com/icons/set/shipping-centre-loading-belt--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/shipping-centre-loading-belt.svg"
+    },
+    {
+      "id": "ecommerce/shipping-container",
+      "area": "ecommerce",
+      "name": "shipping-container",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/shipping-container.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/shipping-container.png"
+      },
+      "source": "https://icons8.com/icons/set/shipping-container--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/shipping-container.svg"
+    },
+    {
+      "id": "ecommerce/shop-two",
+      "area": "ecommerce",
+      "name": "shop-two",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/shop-two.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/shop-two.png"
+      },
+      "source": "https://icons8.com/icons/set/shop-two--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/shop-two.svg"
+    },
+    {
+      "id": "ecommerce/shop",
+      "area": "ecommerce",
+      "name": "shop",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/shop.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/shop.png"
+      },
+      "source": "https://icons8.com/icons/set/shop--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/shop.svg"
+    },
+    {
+      "id": "ecommerce/shopaholic",
+      "area": "ecommerce",
+      "name": "shopaholic",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/shopaholic.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/shopaholic.png"
+      },
+      "source": "https://icons8.com/icons/set/shopaholic--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/shopaholic.svg"
+    },
+    {
+      "id": "ecommerce/shopping-1",
+      "area": "ecommerce",
+      "name": "shopping-1",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/shopping-1.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/shopping-1.png"
+      },
+      "source": "https://icons8.com/icons/set/shopping-1--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/shopping-1.svg"
+    },
+    {
+      "id": "ecommerce/shopping-bag",
+      "area": "ecommerce",
+      "name": "shopping-bag",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/shopping-bag.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/shopping-bag.png"
+      },
+      "source": "https://icons8.com/icons/set/shopping-bag--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/shopping-bag.svg"
+    },
+    {
+      "id": "ecommerce/shopping-basket--v2",
+      "area": "ecommerce",
+      "name": "shopping-basket--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/shopping-basket--v2.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/shopping-basket--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/shopping-basket--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/shopping-basket--v2.svg"
+    },
+    {
+      "id": "ecommerce/shopping-basket-2",
+      "area": "ecommerce",
+      "name": "shopping-basket-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/shopping-basket-2.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/shopping-basket-2.png"
+      },
+      "source": "https://icons8.com/icons/set/shopping-basket-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/shopping-basket-2.svg"
+    },
+    {
+      "id": "ecommerce/shopping-basket",
+      "area": "ecommerce",
+      "name": "shopping-basket",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/shopping-basket.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/shopping-basket.png"
+      },
+      "source": "https://icons8.com/icons/set/shopping-basket--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/shopping-basket.svg"
+    },
+    {
+      "id": "ecommerce/shopping-cart-loaded--v2",
+      "area": "ecommerce",
+      "name": "shopping-cart-loaded--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/shopping-cart-loaded--v2.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/shopping-cart-loaded--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/shopping-cart-loaded--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/shopping-cart-loaded--v2.svg"
+    },
+    {
+      "id": "ecommerce/shopping-cart-loaded",
+      "area": "ecommerce",
+      "name": "shopping-cart-loaded",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/shopping-cart-loaded.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/shopping-cart-loaded.png"
+      },
+      "source": "https://icons8.com/icons/set/shopping-cart-loaded--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/shopping-cart-loaded.svg"
+    },
+    {
+      "id": "ecommerce/shopping-cart-promotion",
+      "area": "ecommerce",
+      "name": "shopping-cart-promotion",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/shopping-cart-promotion.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/shopping-cart-promotion.png"
+      },
+      "source": "https://icons8.com/icons/set/shopping-cart-promotion--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/shopping-cart-promotion.svg"
+    },
+    {
+      "id": "ecommerce/shopping-cart-with-money",
+      "area": "ecommerce",
+      "name": "shopping-cart-with-money",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/shopping-cart-with-money.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/shopping-cart-with-money.png"
+      },
+      "source": "https://icons8.com/icons/set/shopping-cart-with-money--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/shopping-cart-with-money.svg"
+    },
+    {
+      "id": "ecommerce/shopping-cart",
+      "area": "ecommerce",
+      "name": "shopping-cart",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/shopping-cart.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/shopping-cart.png"
+      },
+      "source": "https://icons8.com/icons/set/shopping-cart--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/shopping-cart.svg"
+    },
+    {
+      "id": "ecommerce/stationery",
+      "area": "ecommerce",
+      "name": "stationery",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/stationery.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/stationery.png"
+      },
+      "source": "https://icons8.com/icons/set/stationery--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/stationery.svg"
+    },
+    {
+      "id": "ecommerce/store-setting",
+      "area": "ecommerce",
+      "name": "store-setting",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/store-setting.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/store-setting.png"
+      },
+      "source": "https://icons8.com/icons/set/store-setting--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/store-setting.svg"
+    },
+    {
+      "id": "ecommerce/stripe",
+      "area": "ecommerce",
+      "name": "stripe",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/stripe.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/stripe.png"
+      },
+      "source": "https://icons8.com/icons/set/stripe--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/stripe.svg"
+    },
+    {
+      "id": "ecommerce/successful-delivery",
+      "area": "ecommerce",
+      "name": "successful-delivery",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/successful-delivery.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/successful-delivery.png"
+      },
+      "source": "https://icons8.com/icons/set/successful-delivery--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/successful-delivery.svg"
+    },
+    {
+      "id": "ecommerce/supply-chain",
+      "area": "ecommerce",
+      "name": "supply-chain",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/supply-chain.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/supply-chain.png"
+      },
+      "source": "https://icons8.com/icons/set/supply-chain--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/supply-chain.svg"
+    },
+    {
+      "id": "ecommerce/tag-window",
+      "area": "ecommerce",
+      "name": "tag-window",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/tag-window.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/tag-window.png"
+      },
+      "source": "https://icons8.com/icons/set/tag-window--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/tag-window.svg"
+    },
+    {
+      "id": "ecommerce/teaser",
+      "area": "ecommerce",
+      "name": "teaser",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/teaser.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/teaser.png"
+      },
+      "source": "https://icons8.com/icons/set/teaser--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/teaser.svg"
+    },
+    {
+      "id": "ecommerce/technology-items",
+      "area": "ecommerce",
+      "name": "technology-items",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/technology-items.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/technology-items.png"
+      },
+      "source": "https://icons8.com/icons/set/technology-items--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/technology-items.svg"
+    },
+    {
+      "id": "ecommerce/track-order",
+      "area": "ecommerce",
+      "name": "track-order",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/track-order.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/track-order.png"
+      },
+      "source": "https://icons8.com/icons/set/track-order--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/track-order.svg"
+    },
+    {
+      "id": "ecommerce/try-and-buy",
+      "area": "ecommerce",
+      "name": "try-and-buy",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/try-and-buy.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/try-and-buy.png"
+      },
+      "source": "https://icons8.com/icons/set/try-and-buy--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/try-and-buy.svg"
+    },
+    {
+      "id": "ecommerce/unload-cargo",
+      "area": "ecommerce",
+      "name": "unload-cargo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/unload-cargo.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/unload-cargo.png"
+      },
+      "source": "https://icons8.com/icons/set/unload-cargo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/unload-cargo.svg"
+    },
+    {
+      "id": "ecommerce/unpacking",
+      "area": "ecommerce",
+      "name": "unpacking",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/unpacking.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/unpacking.png"
+      },
+      "source": "https://icons8.com/icons/set/unpacking--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/unpacking.svg"
+    },
+    {
+      "id": "ecommerce/used-product",
+      "area": "ecommerce",
+      "name": "used-product",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/used-product.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/used-product.png"
+      },
+      "source": "https://icons8.com/icons/set/used-product--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/used-product.svg"
+    },
+    {
+      "id": "ecommerce/view-delivery",
+      "area": "ecommerce",
+      "name": "view-delivery",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/view-delivery.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/view-delivery.png"
+      },
+      "source": "https://icons8.com/icons/set/view-delivery--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/view-delivery.svg"
+    },
+    {
+      "id": "ecommerce/visa",
+      "area": "ecommerce",
+      "name": "visa",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/visa.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/visa.png"
+      },
+      "source": "https://icons8.com/icons/set/visa--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/visa.svg"
+    },
+    {
+      "id": "ecommerce/wallet-app",
+      "area": "ecommerce",
+      "name": "wallet-app",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/wallet-app.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/wallet-app.png"
+      },
+      "source": "https://icons8.com/icons/set/wallet-app--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/wallet-app.svg"
+    },
+    {
+      "id": "ecommerce/warranty-card",
+      "area": "ecommerce",
+      "name": "warranty-card",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/warranty-card.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/warranty-card.png"
+      },
+      "source": "https://icons8.com/icons/set/warranty-card--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/warranty-card.svg"
+    },
+    {
+      "id": "ecommerce/wooden-box-1",
+      "area": "ecommerce",
+      "name": "wooden-box-1",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/wooden-box-1.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/wooden-box-1.png"
+      },
+      "source": "https://icons8.com/icons/set/wooden-box-1--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/wooden-box-1.svg"
+    },
+    {
+      "id": "ecommerce/worldwide-delivery",
+      "area": "ecommerce",
+      "name": "worldwide-delivery",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/worldwide-delivery.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/worldwide-delivery.png"
+      },
+      "source": "https://icons8.com/icons/set/worldwide-delivery--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/worldwide-delivery.svg"
+    },
+    {
+      "id": "ecommerce/yandex-money",
+      "area": "ecommerce",
+      "name": "yandex-money",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/yandex-money.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/yandex-money.png"
+      },
+      "source": "https://icons8.com/icons/set/yandex-money--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/yandex-money.svg"
+    },
+    {
+      "id": "ecommerce/yard-sale",
+      "area": "ecommerce",
+      "name": "yard-sale",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/yard-sale.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/yard-sale.png"
+      },
+      "source": "https://icons8.com/icons/set/yard-sale--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/yard-sale.svg"
     }
   ]
 }

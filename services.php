@@ -58,7 +58,7 @@ $canonical = 'https://hashcodcodespace.dev/services';
         </div>
       </section>
     </main>
-    <footer class="hc-footer">© <?= date('Y') ?> Hashcod Codespace · Created by diktatcart · Hecho por Emil Enmanuel Pieter Mora</footer>
+    <footer class="hc-footer">© <?= date('Y') ?> Hashcod Codespace · Created by diktatcart · Hecho por Emil Enmanuel Pieter Mora · Icons by <a href="https://icons8.com" target="_blank" rel="noopener noreferrer">Icons8</a></footer>
   </div>
 </div>
 </body>

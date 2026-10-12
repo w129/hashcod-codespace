@@ -1,0 +1,7 @@
+{
+  "name": "hashcod-icons8-fetch",
+  "private": true,
+  "type": "module",
+  "scripts": { "fetch": "node fetch.mjs" },
+  "dependencies": { "potrace": "2.1.8" }
+}

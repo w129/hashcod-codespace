@@ -1,0 +1,120 @@
+#!/usr/bin/env node
+// Extractor de iconos Icons8 para Hashcod Codespace.
+//
+// Por cada icono: descarga PNG 48 y 96 px, descarga un PNG de 512 px solo para
+// vectorizarlo, y genera un SVG (potrace, color currentColor). Actualiza icons.json.
+//
+// Uso:
+//   cd tools/icons8 && npm ci
+//   node fetch.mjs lista.txt                # una línea por icono: "<area> <nombre-icons8>"
+//   node fetch.mjs lista.txt --style ios-filled
+//   node fetch.mjs --resvg                  # solo regenera los SVG de los PNG ya bajados
+//
+// El <nombre-icons8> es el commonName de la búsqueda (MCP search_icons o icons8.com).
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import potrace from "potrace";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+const OUT = join(ROOT, "assets", "icons", "icons8");
+const SIZES = [48, 96];
+const TRACE_SIZE = 512;
+const NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+
+const args = process.argv.slice(2);
+const styleIdx = args.indexOf("--style");
+const style = styleIdx >= 0 ? args[styleIdx + 1] : "ios-filled";
+const resvg = args.includes("--resvg");
+const listFile = args.find((a, i) => !a.startsWith("--") && args[i - 1] !== "--style");
+if (!NAME.test(style)) throw new Error(`Estilo inválido: ${style}`);
+
+const base = join(OUT, style);
+const url = (size, name) => `https://img.icons8.com/${style}/${size}/${name}.png`;
+
+async function download(size, name) {
+  const res = await fetch(url(size, name), { signal: AbortSignal.timeout(20000) });
+  if (!res.ok) return null;
+  const buf = Buffer.from(await res.arrayBuffer());
+  if (buf.subarray(1, 4).toString() !== "PNG") return null;
+  return buf;
+}
+
+function trace(png) {
+  return new Promise((resolve, reject) =>
+    potrace.trace(png, { threshold: 128, turdSize: 2, optTolerance: 0.2, color: "currentColor" },
+      (err, svg) => (err ? reject(err) : resolve(svg))));
+}
+
+function cleanSvg(svg) {
+  // viewBox fijo, sin width/height ni fondo: escala con CSS y toma el color del texto.
+  return svg
+    .replace(/<svg[^>]*>/, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${TRACE_SIZE} ${TRACE_SIZE}">`)
+    .replace(/<rect[^>]*\/>/g, "")
+    .replace(/\s+stroke="none"/g, "")
+    .replace(/\n/g, "")
+    .trim() + "\n";
+}
+
+async function processIcon(area, name, failures) {
+  const traceSrc = await download(TRACE_SIZE, name);
+  if (!traceSrc) { failures.push(`${area} ${name}`); return false; }
+  for (const size of SIZES) {
+    const png = await download(size, name);
+    if (!png) { failures.push(`${area} ${name} (${size}px)`); return false; }
+    mkdirSync(join(base, String(size), area), { recursive: true });
+    writeFileSync(join(base, String(size), area, `${name}.png`), png);
+  }
+  mkdirSync(join(base, "svg", area), { recursive: true });
+  writeFileSync(join(base, "svg", area, `${name}.svg`), cleanSvg(await trace(traceSrc)));
+  return true;
+}
+
+function writeManifest() {
+  const dir96 = join(base, "96");
+  const items = [];
+  for (const area of existsSync(dir96) ? readdirSync(dir96).sort() : []) {
+    for (const f of readdirSync(join(dir96, area)).filter((f) => f.endsWith(".png")).sort()) {
+      const name = f.slice(0, -4);
+      const rel = (p) => `/assets/icons/icons8/${style}/${p}`;
+      const item = { id: `${area}/${name}`, area, name, style,
+        sizes: { 48: rel(`48/${area}/${name}.png`), 96: rel(`96/${area}/${name}.png`) },
+        source: `https://icons8.com/icons/set/${name}--style-${style}` };
+      if (existsSync(join(base, "svg", area, `${name}.svg`))) item.svg = rel(`svg/${area}/${name}.svg`);
+      items.push(item);
+    }
+  }
+  writeFileSync(join(OUT, "icons.json"), JSON.stringify(
+    { provider: "Icons8", attribution: "Icons by Icons8 (https://icons8.com)", style, count: items.length, icons: items },
+    null, 2) + "\n");
+  return items.length;
+}
+
+const failures = [];
+let done = 0;
+if (resvg) {
+  const dir96 = join(base, "96");
+  for (const area of readdirSync(dir96)) for (const f of readdirSync(join(dir96, area))) {
+    const name = f.replace(/\.png$/, "");
+    const src = await download(TRACE_SIZE, name);
+    if (!src) { failures.push(`${area} ${name}`); continue; }
+    mkdirSync(join(base, "svg", area), { recursive: true });
+    writeFileSync(join(base, "svg", area, `${name}.svg`), cleanSvg(await trace(src)));
+    done++;
+  }
+} else {
+  if (!listFile) throw new Error("Falta la lista: node fetch.mjs lista.txt");
+  for (const line of readFileSync(listFile, "utf8").split(/\r?\n/)) {
+    const [area, name] = line.trim().split(/\s+/);
+    if (!area || area.startsWith("#")) continue;
+    if (!NAME.test(area) || !NAME.test(name || "")) { failures.push(`línea inválida: ${line}`); continue; }
+    if (await processIcon(area, name, failures)) done++;
+  }
+}
+const total = writeManifest();
+console.log(`✔ ${done} iconos procesados · ${total} en icons.json`);
+if (failures.length) {
+  console.log(`✘ ${failures.length} sin resultado (busca el nombre correcto con el MCP):`);
+  failures.forEach((f) => console.log("  " + f));
+  process.exitCode = 1;
+}

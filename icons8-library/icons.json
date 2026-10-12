@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 958,
+  "count": 1095,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -11500,6 +11500,1650 @@
       },
       "source": "https://icons8.com/icons/set/workflow--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/business/workflow.svg"
+    },
+    {
+      "id": "city/3-star-hotel",
+      "area": "city",
+      "name": "3-star-hotel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/3-star-hotel.png",
+        "96": "/icons8-library/ios-filled/96/city/3-star-hotel.png"
+      },
+      "source": "https://icons8.com/icons/set/3-star-hotel--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/3-star-hotel.svg"
+    },
+    {
+      "id": "city/4-star-hotel--v2",
+      "area": "city",
+      "name": "4-star-hotel--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/4-star-hotel--v2.png",
+        "96": "/icons8-library/ios-filled/96/city/4-star-hotel--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/4-star-hotel--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/4-star-hotel--v2.svg"
+    },
+    {
+      "id": "city/4-star-hotel",
+      "area": "city",
+      "name": "4-star-hotel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/4-star-hotel.png",
+        "96": "/icons8-library/ios-filled/96/city/4-star-hotel.png"
+      },
+      "source": "https://icons8.com/icons/set/4-star-hotel--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/4-star-hotel.svg"
+    },
+    {
+      "id": "city/airport-building",
+      "area": "city",
+      "name": "airport-building",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/airport-building.png",
+        "96": "/icons8-library/ios-filled/96/city/airport-building.png"
+      },
+      "source": "https://icons8.com/icons/set/airport-building--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/airport-building.svg"
+    },
+    {
+      "id": "city/animal-shelter",
+      "area": "city",
+      "name": "animal-shelter",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/animal-shelter.png",
+        "96": "/icons8-library/ios-filled/96/city/animal-shelter.png"
+      },
+      "source": "https://icons8.com/icons/set/animal-shelter--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/animal-shelter.svg"
+    },
+    {
+      "id": "city/automatic-car-wash",
+      "area": "city",
+      "name": "automatic-car-wash",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/automatic-car-wash.png",
+        "96": "/icons8-library/ios-filled/96/city/automatic-car-wash.png"
+      },
+      "source": "https://icons8.com/icons/set/automatic-car-wash--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/automatic-car-wash.svg"
+    },
+    {
+      "id": "city/autonomous-vehicles",
+      "area": "city",
+      "name": "autonomous-vehicles",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/autonomous-vehicles.png",
+        "96": "/icons8-library/ios-filled/96/city/autonomous-vehicles.png"
+      },
+      "source": "https://icons8.com/icons/set/autonomous-vehicles--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/autonomous-vehicles.svg"
+    },
+    {
+      "id": "city/bad-taxi-driver",
+      "area": "city",
+      "name": "bad-taxi-driver",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/bad-taxi-driver.png",
+        "96": "/icons8-library/ios-filled/96/city/bad-taxi-driver.png"
+      },
+      "source": "https://icons8.com/icons/set/bad-taxi-driver--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/bad-taxi-driver.svg"
+    },
+    {
+      "id": "city/bar-building",
+      "area": "city",
+      "name": "bar-building",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/bar-building.png",
+        "96": "/icons8-library/ios-filled/96/city/bar-building.png"
+      },
+      "source": "https://icons8.com/icons/set/bar-building--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/bar-building.svg"
+    },
+    {
+      "id": "city/big-drop",
+      "area": "city",
+      "name": "big-drop",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/big-drop.png",
+        "96": "/icons8-library/ios-filled/96/city/big-drop.png"
+      },
+      "source": "https://icons8.com/icons/set/big-drop--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/big-drop.svg"
+    },
+    {
+      "id": "city/billboard",
+      "area": "city",
+      "name": "billboard",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/billboard.png",
+        "96": "/icons8-library/ios-filled/96/city/billboard.png"
+      },
+      "source": "https://icons8.com/icons/set/billboard--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/billboard.svg"
+    },
+    {
+      "id": "city/bong",
+      "area": "city",
+      "name": "bong",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/bong.png",
+        "96": "/icons8-library/ios-filled/96/city/bong.png"
+      },
+      "source": "https://icons8.com/icons/set/bong--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/bong.svg"
+    },
+    {
+      "id": "city/bookshop",
+      "area": "city",
+      "name": "bookshop",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/bookshop.png",
+        "96": "/icons8-library/ios-filled/96/city/bookshop.png"
+      },
+      "source": "https://icons8.com/icons/set/bookshop--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/bookshop.svg"
+    },
+    {
+      "id": "city/buffet-breakfast",
+      "area": "city",
+      "name": "buffet-breakfast",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/buffet-breakfast.png",
+        "96": "/icons8-library/ios-filled/96/city/buffet-breakfast.png"
+      },
+      "source": "https://icons8.com/icons/set/buffet-breakfast--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/buffet-breakfast.svg"
+    },
+    {
+      "id": "city/building-with-rooftop-terrace",
+      "area": "city",
+      "name": "building-with-rooftop-terrace",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/building-with-rooftop-terrace.png",
+        "96": "/icons8-library/ios-filled/96/city/building-with-rooftop-terrace.png"
+      },
+      "source": "https://icons8.com/icons/set/building-with-rooftop-terrace--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/building-with-rooftop-terrace.svg"
+    },
+    {
+      "id": "city/bus-stop",
+      "area": "city",
+      "name": "bus-stop",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/bus-stop.png",
+        "96": "/icons8-library/ios-filled/96/city/bus-stop.png"
+      },
+      "source": "https://icons8.com/icons/set/bus-stop--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/bus-stop.svg"
+    },
+    {
+      "id": "city/cab-stand",
+      "area": "city",
+      "name": "cab-stand",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/cab-stand.png",
+        "96": "/icons8-library/ios-filled/96/city/cab-stand.png"
+      },
+      "source": "https://icons8.com/icons/set/cab-stand--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/cab-stand.svg"
+    },
+    {
+      "id": "city/cafe-building",
+      "area": "city",
+      "name": "cafe-building",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/cafe-building.png",
+        "96": "/icons8-library/ios-filled/96/city/cafe-building.png"
+      },
+      "source": "https://icons8.com/icons/set/cafe-building--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/cafe-building.svg"
+    },
+    {
+      "id": "city/car-cleaning",
+      "area": "city",
+      "name": "car-cleaning",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/car-cleaning.png",
+        "96": "/icons8-library/ios-filled/96/city/car-cleaning.png"
+      },
+      "source": "https://icons8.com/icons/set/car-cleaning--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/car-cleaning.svg"
+    },
+    {
+      "id": "city/car-sale",
+      "area": "city",
+      "name": "car-sale",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/car-sale.png",
+        "96": "/icons8-library/ios-filled/96/city/car-sale.png"
+      },
+      "source": "https://icons8.com/icons/set/car-sale--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/car-sale.svg"
+    },
+    {
+      "id": "city/carousel",
+      "area": "city",
+      "name": "carousel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/carousel.png",
+        "96": "/icons8-library/ios-filled/96/city/carousel.png"
+      },
+      "source": "https://icons8.com/icons/set/carousel--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/carousel.svg"
+    },
+    {
+      "id": "city/chapel",
+      "area": "city",
+      "name": "chapel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/chapel.png",
+        "96": "/icons8-library/ios-filled/96/city/chapel.png"
+      },
+      "source": "https://icons8.com/icons/set/chapel--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/chapel.svg"
+    },
+    {
+      "id": "city/chase",
+      "area": "city",
+      "name": "chase",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/chase.png",
+        "96": "/icons8-library/ios-filled/96/city/chase.png"
+      },
+      "source": "https://icons8.com/icons/set/chase--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/chase.svg"
+    },
+    {
+      "id": "city/church",
+      "area": "city",
+      "name": "church",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/church.png",
+        "96": "/icons8-library/ios-filled/96/city/church.png"
+      },
+      "source": "https://icons8.com/icons/set/church--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/church.svg"
+    },
+    {
+      "id": "city/circus-cannon",
+      "area": "city",
+      "name": "circus-cannon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/circus-cannon.png",
+        "96": "/icons8-library/ios-filled/96/city/circus-cannon.png"
+      },
+      "source": "https://icons8.com/icons/set/circus-cannon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/circus-cannon.svg"
+    },
+    {
+      "id": "city/circus-ring-of-fire",
+      "area": "city",
+      "name": "circus-ring-of-fire",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/circus-ring-of-fire.png",
+        "96": "/icons8-library/ios-filled/96/city/circus-ring-of-fire.png"
+      },
+      "source": "https://icons8.com/icons/set/circus-ring-of-fire--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/circus-ring-of-fire.svg"
+    },
+    {
+      "id": "city/circus-tent",
+      "area": "city",
+      "name": "circus-tent",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/circus-tent.png",
+        "96": "/icons8-library/ios-filled/96/city/circus-tent.png"
+      },
+      "source": "https://icons8.com/icons/set/circus-tent--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/circus-tent.svg"
+    },
+    {
+      "id": "city/city-bench",
+      "area": "city",
+      "name": "city-bench",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/city-bench.png",
+        "96": "/icons8-library/ios-filled/96/city/city-bench.png"
+      },
+      "source": "https://icons8.com/icons/set/city-bench--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/city-bench.svg"
+    },
+    {
+      "id": "city/city-block",
+      "area": "city",
+      "name": "city-block",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/city-block.png",
+        "96": "/icons8-library/ios-filled/96/city/city-block.png"
+      },
+      "source": "https://icons8.com/icons/set/city-block--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/city-block.svg"
+    },
+    {
+      "id": "city/city-buildings",
+      "area": "city",
+      "name": "city-buildings",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/city-buildings.png",
+        "96": "/icons8-library/ios-filled/96/city/city-buildings.png"
+      },
+      "source": "https://icons8.com/icons/set/city-buildings--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/city-buildings.svg"
+    },
+    {
+      "id": "city/city-church",
+      "area": "city",
+      "name": "city-church",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/city-church.png",
+        "96": "/icons8-library/ios-filled/96/city/city-church.png"
+      },
+      "source": "https://icons8.com/icons/set/city-church--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/city-church.svg"
+    },
+    {
+      "id": "city/city-hall",
+      "area": "city",
+      "name": "city-hall",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/city-hall.png",
+        "96": "/icons8-library/ios-filled/96/city/city-hall.png"
+      },
+      "source": "https://icons8.com/icons/set/city-hall--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/city-hall.svg"
+    },
+    {
+      "id": "city/city-railway-station",
+      "area": "city",
+      "name": "city-railway-station",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/city-railway-station.png",
+        "96": "/icons8-library/ios-filled/96/city/city-railway-station.png"
+      },
+      "source": "https://icons8.com/icons/set/city-railway-station--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/city-railway-station.svg"
+    },
+    {
+      "id": "city/city",
+      "area": "city",
+      "name": "city",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/city.png",
+        "96": "/icons8-library/ios-filled/96/city/city.png"
+      },
+      "source": "https://icons8.com/icons/set/city--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/city.svg"
+    },
+    {
+      "id": "city/claw-machine",
+      "area": "city",
+      "name": "claw-machine",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/claw-machine.png",
+        "96": "/icons8-library/ios-filled/96/city/claw-machine.png"
+      },
+      "source": "https://icons8.com/icons/set/claw-machine--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/claw-machine.svg"
+    },
+    {
+      "id": "city/collapse-building",
+      "area": "city",
+      "name": "collapse-building",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/collapse-building.png",
+        "96": "/icons8-library/ios-filled/96/city/collapse-building.png"
+      },
+      "source": "https://icons8.com/icons/set/collapse-building--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/collapse-building.svg"
+    },
+    {
+      "id": "city/constructing",
+      "area": "city",
+      "name": "constructing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/constructing.png",
+        "96": "/icons8-library/ios-filled/96/city/constructing.png"
+      },
+      "source": "https://icons8.com/icons/set/constructing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/constructing.svg"
+    },
+    {
+      "id": "city/cosh-weapon",
+      "area": "city",
+      "name": "cosh-weapon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/cosh-weapon.png",
+        "96": "/icons8-library/ios-filled/96/city/cosh-weapon.png"
+      },
+      "source": "https://icons8.com/icons/set/cosh-weapon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/cosh-weapon.svg"
+    },
+    {
+      "id": "city/court",
+      "area": "city",
+      "name": "court",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/court.png",
+        "96": "/icons8-library/ios-filled/96/city/court.png"
+      },
+      "source": "https://icons8.com/icons/set/court--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/court.svg"
+    },
+    {
+      "id": "city/courthouse",
+      "area": "city",
+      "name": "courthouse",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/courthouse.png",
+        "96": "/icons8-library/ios-filled/96/city/courthouse.png"
+      },
+      "source": "https://icons8.com/icons/set/courthouse--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/courthouse.svg"
+    },
+    {
+      "id": "city/curb-extension",
+      "area": "city",
+      "name": "curb-extension",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/curb-extension.png",
+        "96": "/icons8-library/ios-filled/96/city/curb-extension.png"
+      },
+      "source": "https://icons8.com/icons/set/curb-extension--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/curb-extension.svg"
+    },
+    {
+      "id": "city/dancing-party",
+      "area": "city",
+      "name": "dancing-party",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/dancing-party.png",
+        "96": "/icons8-library/ios-filled/96/city/dancing-party.png"
+      },
+      "source": "https://icons8.com/icons/set/dancing-party--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/dancing-party.svg"
+    },
+    {
+      "id": "city/detain",
+      "area": "city",
+      "name": "detain",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/detain.png",
+        "96": "/icons8-library/ios-filled/96/city/detain.png"
+      },
+      "source": "https://icons8.com/icons/set/detain--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/detain.svg"
+    },
+    {
+      "id": "city/dog-park",
+      "area": "city",
+      "name": "dog-park",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/dog-park.png",
+        "96": "/icons8-library/ios-filled/96/city/dog-park.png"
+      },
+      "source": "https://icons8.com/icons/set/dog-park--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/dog-park.svg"
+    },
+    {
+      "id": "city/downtown",
+      "area": "city",
+      "name": "downtown",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/downtown.png",
+        "96": "/icons8-library/ios-filled/96/city/downtown.png"
+      },
+      "source": "https://icons8.com/icons/set/downtown--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/downtown.svg"
+    },
+    {
+      "id": "city/electric-bike",
+      "area": "city",
+      "name": "electric-bike",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/electric-bike.png",
+        "96": "/icons8-library/ios-filled/96/city/electric-bike.png"
+      },
+      "source": "https://icons8.com/icons/set/electric-bike--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/electric-bike.svg"
+    },
+    {
+      "id": "city/electric-bumper-car",
+      "area": "city",
+      "name": "electric-bumper-car",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/electric-bumper-car.png",
+        "96": "/icons8-library/ios-filled/96/city/electric-bumper-car.png"
+      },
+      "source": "https://icons8.com/icons/set/electric-bumper-car--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/electric-bumper-car.svg"
+    },
+    {
+      "id": "city/elephant-circus",
+      "area": "city",
+      "name": "elephant-circus",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/elephant-circus.png",
+        "96": "/icons8-library/ios-filled/96/city/elephant-circus.png"
+      },
+      "source": "https://icons8.com/icons/set/elephant-circus--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/elephant-circus.svg"
+    },
+    {
+      "id": "city/embassy",
+      "area": "city",
+      "name": "embassy",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/embassy.png",
+        "96": "/icons8-library/ios-filled/96/city/embassy.png"
+      },
+      "source": "https://icons8.com/icons/set/embassy--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/embassy.svg"
+    },
+    {
+      "id": "city/environmental-planning",
+      "area": "city",
+      "name": "environmental-planning",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/environmental-planning.png",
+        "96": "/icons8-library/ios-filled/96/city/environmental-planning.png"
+      },
+      "source": "https://icons8.com/icons/set/environmental-planning--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/environmental-planning.svg"
+    },
+    {
+      "id": "city/ferris-wheel",
+      "area": "city",
+      "name": "ferris-wheel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/ferris-wheel.png",
+        "96": "/icons8-library/ios-filled/96/city/ferris-wheel.png"
+      },
+      "source": "https://icons8.com/icons/set/ferris-wheel--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/ferris-wheel.svg"
+    },
+    {
+      "id": "city/fire-station",
+      "area": "city",
+      "name": "fire-station",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/fire-station.png",
+        "96": "/icons8-library/ios-filled/96/city/fire-station.png"
+      },
+      "source": "https://icons8.com/icons/set/fire-station--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/fire-station.svg"
+    },
+    {
+      "id": "city/firebreather",
+      "area": "city",
+      "name": "firebreather",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/firebreather.png",
+        "96": "/icons8-library/ios-filled/96/city/firebreather.png"
+      },
+      "source": "https://icons8.com/icons/set/firebreather--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/firebreather.svg"
+    },
+    {
+      "id": "city/flammable",
+      "area": "city",
+      "name": "flammable",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/flammable.png",
+        "96": "/icons8-library/ios-filled/96/city/flammable.png"
+      },
+      "source": "https://icons8.com/icons/set/flammable--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/flammable.svg"
+    },
+    {
+      "id": "city/food-bar",
+      "area": "city",
+      "name": "food-bar",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/food-bar.png",
+        "96": "/icons8-library/ios-filled/96/city/food-bar.png"
+      },
+      "source": "https://icons8.com/icons/set/food-bar--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/food-bar.svg"
+    },
+    {
+      "id": "city/food-cart",
+      "area": "city",
+      "name": "food-cart",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/food-cart.png",
+        "96": "/icons8-library/ios-filled/96/city/food-cart.png"
+      },
+      "source": "https://icons8.com/icons/set/food-cart--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/food-cart.svg"
+    },
+    {
+      "id": "city/gas-station",
+      "area": "city",
+      "name": "gas-station",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/gas-station.png",
+        "96": "/icons8-library/ios-filled/96/city/gas-station.png"
+      },
+      "source": "https://icons8.com/icons/set/gas-station--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/gas-station.svg"
+    },
+    {
+      "id": "city/get-off-bus",
+      "area": "city",
+      "name": "get-off-bus",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/get-off-bus.png",
+        "96": "/icons8-library/ios-filled/96/city/get-off-bus.png"
+      },
+      "source": "https://icons8.com/icons/set/get-off-bus--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/get-off-bus.svg"
+    },
+    {
+      "id": "city/get-on-bus",
+      "area": "city",
+      "name": "get-on-bus",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/get-on-bus.png",
+        "96": "/icons8-library/ios-filled/96/city/get-on-bus.png"
+      },
+      "source": "https://icons8.com/icons/set/get-on-bus--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/get-on-bus.svg"
+    },
+    {
+      "id": "city/hole",
+      "area": "city",
+      "name": "hole",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/hole.png",
+        "96": "/icons8-library/ios-filled/96/city/hole.png"
+      },
+      "source": "https://icons8.com/icons/set/hole--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/hole.svg"
+    },
+    {
+      "id": "city/home-salon",
+      "area": "city",
+      "name": "home-salon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/home-salon.png",
+        "96": "/icons8-library/ios-filled/96/city/home-salon.png"
+      },
+      "source": "https://icons8.com/icons/set/home-salon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/home-salon.svg"
+    },
+    {
+      "id": "city/hotline",
+      "area": "city",
+      "name": "hotline",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/hotline.png",
+        "96": "/icons8-library/ios-filled/96/city/hotline.png"
+      },
+      "source": "https://icons8.com/icons/set/hotline--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/hotline.svg"
+    },
+    {
+      "id": "city/indoor-parking",
+      "area": "city",
+      "name": "indoor-parking",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/indoor-parking.png",
+        "96": "/icons8-library/ios-filled/96/city/indoor-parking.png"
+      },
+      "source": "https://icons8.com/icons/set/indoor-parking--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/indoor-parking.svg"
+    },
+    {
+      "id": "city/israeli-parliament",
+      "area": "city",
+      "name": "israeli-parliament",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/israeli-parliament.png",
+        "96": "/icons8-library/ios-filled/96/city/israeli-parliament.png"
+      },
+      "source": "https://icons8.com/icons/set/israeli-parliament--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/israeli-parliament.svg"
+    },
+    {
+      "id": "city/joint",
+      "area": "city",
+      "name": "joint",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/joint.png",
+        "96": "/icons8-library/ios-filled/96/city/joint.png"
+      },
+      "source": "https://icons8.com/icons/set/joint--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/joint.svg"
+    },
+    {
+      "id": "city/kaaba",
+      "area": "city",
+      "name": "kaaba",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/kaaba.png",
+        "96": "/icons8-library/ios-filled/96/city/kaaba.png"
+      },
+      "source": "https://icons8.com/icons/set/kaaba--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/kaaba.svg"
+    },
+    {
+      "id": "city/kick-scooter",
+      "area": "city",
+      "name": "kick-scooter",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/kick-scooter.png",
+        "96": "/icons8-library/ios-filled/96/city/kick-scooter.png"
+      },
+      "source": "https://icons8.com/icons/set/kick-scooter--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/kick-scooter.svg"
+    },
+    {
+      "id": "city/kids-pool",
+      "area": "city",
+      "name": "kids-pool",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/kids-pool.png",
+        "96": "/icons8-library/ios-filled/96/city/kids-pool.png"
+      },
+      "source": "https://icons8.com/icons/set/kids-pool--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/kids-pool.svg"
+    },
+    {
+      "id": "city/landfill",
+      "area": "city",
+      "name": "landfill",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/landfill.png",
+        "96": "/icons8-library/ios-filled/96/city/landfill.png"
+      },
+      "source": "https://icons8.com/icons/set/landfill--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/landfill.svg"
+    },
+    {
+      "id": "city/law-court",
+      "area": "city",
+      "name": "law-court",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/law-court.png",
+        "96": "/icons8-library/ios-filled/96/city/law-court.png"
+      },
+      "source": "https://icons8.com/icons/set/law-court--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/law-court.svg"
+    },
+    {
+      "id": "city/lion-circus",
+      "area": "city",
+      "name": "lion-circus",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/lion-circus.png",
+        "96": "/icons8-library/ios-filled/96/city/lion-circus.png"
+      },
+      "source": "https://icons8.com/icons/set/lion-circus--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/lion-circus.svg"
+    },
+    {
+      "id": "city/london-cab",
+      "area": "city",
+      "name": "london-cab",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/london-cab.png",
+        "96": "/icons8-library/ios-filled/96/city/london-cab.png"
+      },
+      "source": "https://icons8.com/icons/set/london-cab--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/london-cab.svg"
+    },
+    {
+      "id": "city/modern-statue",
+      "area": "city",
+      "name": "modern-statue",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/modern-statue.png",
+        "96": "/icons8-library/ios-filled/96/city/modern-statue.png"
+      },
+      "source": "https://icons8.com/icons/set/modern-statue--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/modern-statue.svg"
+    },
+    {
+      "id": "city/monastery",
+      "area": "city",
+      "name": "monastery",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/monastery.png",
+        "96": "/icons8-library/ios-filled/96/city/monastery.png"
+      },
+      "source": "https://icons8.com/icons/set/monastery--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/monastery.svg"
+    },
+    {
+      "id": "city/mountain-city",
+      "area": "city",
+      "name": "mountain-city",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/mountain-city.png",
+        "96": "/icons8-library/ios-filled/96/city/mountain-city.png"
+      },
+      "source": "https://icons8.com/icons/set/mountain-city--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/mountain-city.svg"
+    },
+    {
+      "id": "city/move-shit-around",
+      "area": "city",
+      "name": "move-shit-around",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/move-shit-around.png",
+        "96": "/icons8-library/ios-filled/96/city/move-shit-around.png"
+      },
+      "source": "https://icons8.com/icons/set/move-shit-around--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/move-shit-around.svg"
+    },
+    {
+      "id": "city/no-beverages",
+      "area": "city",
+      "name": "no-beverages",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/no-beverages.png",
+        "96": "/icons8-library/ios-filled/96/city/no-beverages.png"
+      },
+      "source": "https://icons8.com/icons/set/no-beverages--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/no-beverages.svg"
+    },
+    {
+      "id": "city/no-diving",
+      "area": "city",
+      "name": "no-diving",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/no-diving.png",
+        "96": "/icons8-library/ios-filled/96/city/no-diving.png"
+      },
+      "source": "https://icons8.com/icons/set/no-diving--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/no-diving.svg"
+    },
+    {
+      "id": "city/no-food",
+      "area": "city",
+      "name": "no-food",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/no-food.png",
+        "96": "/icons8-library/ios-filled/96/city/no-food.png"
+      },
+      "source": "https://icons8.com/icons/set/no-food--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/no-food.svg"
+    },
+    {
+      "id": "city/no-running",
+      "area": "city",
+      "name": "no-running",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/no-running.png",
+        "96": "/icons8-library/ios-filled/96/city/no-running.png"
+      },
+      "source": "https://icons8.com/icons/set/no-running--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/no-running.svg"
+    },
+    {
+      "id": "city/no-smoking",
+      "area": "city",
+      "name": "no-smoking",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/no-smoking.png",
+        "96": "/icons8-library/ios-filled/96/city/no-smoking.png"
+      },
+      "source": "https://icons8.com/icons/set/no-smoking--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/no-smoking.svg"
+    },
+    {
+      "id": "city/no-yelling",
+      "area": "city",
+      "name": "no-yelling",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/no-yelling.png",
+        "96": "/icons8-library/ios-filled/96/city/no-yelling.png"
+      },
+      "source": "https://icons8.com/icons/set/no-yelling--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/no-yelling.svg"
+    },
+    {
+      "id": "city/orthodox-church",
+      "area": "city",
+      "name": "orthodox-church",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/orthodox-church.png",
+        "96": "/icons8-library/ios-filled/96/city/orthodox-church.png"
+      },
+      "source": "https://icons8.com/icons/set/orthodox-church--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/orthodox-church.svg"
+    },
+    {
+      "id": "city/outdoor-swimming-pool",
+      "area": "city",
+      "name": "outdoor-swimming-pool",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/outdoor-swimming-pool.png",
+        "96": "/icons8-library/ios-filled/96/city/outdoor-swimming-pool.png"
+      },
+      "source": "https://icons8.com/icons/set/outdoor-swimming-pool--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/outdoor-swimming-pool.svg"
+    },
+    {
+      "id": "city/pagoda",
+      "area": "city",
+      "name": "pagoda",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/pagoda.png",
+        "96": "/icons8-library/ios-filled/96/city/pagoda.png"
+      },
+      "source": "https://icons8.com/icons/set/pagoda--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/pagoda.svg"
+    },
+    {
+      "id": "city/parking-and-1st-floor",
+      "area": "city",
+      "name": "parking-and-1st-floor",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/parking-and-1st-floor.png",
+        "96": "/icons8-library/ios-filled/96/city/parking-and-1st-floor.png"
+      },
+      "source": "https://icons8.com/icons/set/parking-and-1st-floor--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/parking-and-1st-floor.svg"
+    },
+    {
+      "id": "city/parking-and-2nd-floor",
+      "area": "city",
+      "name": "parking-and-2nd-floor",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/parking-and-2nd-floor.png",
+        "96": "/icons8-library/ios-filled/96/city/parking-and-2nd-floor.png"
+      },
+      "source": "https://icons8.com/icons/set/parking-and-2nd-floor--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/parking-and-2nd-floor.svg"
+    },
+    {
+      "id": "city/parking-and-3rd-floor",
+      "area": "city",
+      "name": "parking-and-3rd-floor",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/parking-and-3rd-floor.png",
+        "96": "/icons8-library/ios-filled/96/city/parking-and-3rd-floor.png"
+      },
+      "source": "https://icons8.com/icons/set/parking-and-3rd-floor--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/parking-and-3rd-floor.svg"
+    },
+    {
+      "id": "city/parking-and-4th-floor",
+      "area": "city",
+      "name": "parking-and-4th-floor",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/parking-and-4th-floor.png",
+        "96": "/icons8-library/ios-filled/96/city/parking-and-4th-floor.png"
+      },
+      "source": "https://icons8.com/icons/set/parking-and-4th-floor--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/parking-and-4th-floor.svg"
+    },
+    {
+      "id": "city/parking-and-5th-floor",
+      "area": "city",
+      "name": "parking-and-5th-floor",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/parking-and-5th-floor.png",
+        "96": "/icons8-library/ios-filled/96/city/parking-and-5th-floor.png"
+      },
+      "source": "https://icons8.com/icons/set/parking-and-5th-floor--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/parking-and-5th-floor.svg"
+    },
+    {
+      "id": "city/parking-meter",
+      "area": "city",
+      "name": "parking-meter",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/parking-meter.png",
+        "96": "/icons8-library/ios-filled/96/city/parking-meter.png"
+      },
+      "source": "https://icons8.com/icons/set/parking-meter--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/parking-meter.svg"
+    },
+    {
+      "id": "city/parking-ticket",
+      "area": "city",
+      "name": "parking-ticket",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/parking-ticket.png",
+        "96": "/icons8-library/ios-filled/96/city/parking-ticket.png"
+      },
+      "source": "https://icons8.com/icons/set/parking-ticket--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/parking-ticket.svg"
+    },
+    {
+      "id": "city/parliament",
+      "area": "city",
+      "name": "parliament",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/parliament.png",
+        "96": "/icons8-library/ios-filled/96/city/parliament.png"
+      },
+      "source": "https://icons8.com/icons/set/parliament--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/parliament.svg"
+    },
+    {
+      "id": "city/pipe-digging",
+      "area": "city",
+      "name": "pipe-digging",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/pipe-digging.png",
+        "96": "/icons8-library/ios-filled/96/city/pipe-digging.png"
+      },
+      "source": "https://icons8.com/icons/set/pipe-digging--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/pipe-digging.svg"
+    },
+    {
+      "id": "city/police-fine",
+      "area": "city",
+      "name": "police-fine",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/police-fine.png",
+        "96": "/icons8-library/ios-filled/96/city/police-fine.png"
+      },
+      "source": "https://icons8.com/icons/set/police-fine--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/police-fine.svg"
+    },
+    {
+      "id": "city/police-officer",
+      "area": "city",
+      "name": "police-officer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/police-officer.png",
+        "96": "/icons8-library/ios-filled/96/city/police-officer.png"
+      },
+      "source": "https://icons8.com/icons/set/police-officer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/police-officer.svg"
+    },
+    {
+      "id": "city/police-station",
+      "area": "city",
+      "name": "police-station",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/police-station.png",
+        "96": "/icons8-library/ios-filled/96/city/police-station.png"
+      },
+      "source": "https://icons8.com/icons/set/police-station--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/police-station.svg"
+    },
+    {
+      "id": "city/poolside-bar",
+      "area": "city",
+      "name": "poolside-bar",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/poolside-bar.png",
+        "96": "/icons8-library/ios-filled/96/city/poolside-bar.png"
+      },
+      "source": "https://icons8.com/icons/set/poolside-bar--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/poolside-bar.svg"
+    },
+    {
+      "id": "city/post-office",
+      "area": "city",
+      "name": "post-office",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/post-office.png",
+        "96": "/icons8-library/ios-filled/96/city/post-office.png"
+      },
+      "source": "https://icons8.com/icons/set/post-office--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/post-office.svg"
+    },
+    {
+      "id": "city/prison-building",
+      "area": "city",
+      "name": "prison-building",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/prison-building.png",
+        "96": "/icons8-library/ios-filled/96/city/prison-building.png"
+      },
+      "source": "https://icons8.com/icons/set/prison-building--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/prison-building.svg"
+    },
+    {
+      "id": "city/prison",
+      "area": "city",
+      "name": "prison",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/prison.png",
+        "96": "/icons8-library/ios-filled/96/city/prison.png"
+      },
+      "source": "https://icons8.com/icons/set/prison--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/prison.svg"
+    },
+    {
+      "id": "city/protected-bike-lane",
+      "area": "city",
+      "name": "protected-bike-lane",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/protected-bike-lane.png",
+        "96": "/icons8-library/ios-filled/96/city/protected-bike-lane.png"
+      },
+      "source": "https://icons8.com/icons/set/protected-bike-lane--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/protected-bike-lane.svg"
+    },
+    {
+      "id": "city/public-safety",
+      "area": "city",
+      "name": "public-safety",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/public-safety.png",
+        "96": "/icons8-library/ios-filled/96/city/public-safety.png"
+      },
+      "source": "https://icons8.com/icons/set/public-safety--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/public-safety.svg"
+    },
+    {
+      "id": "city/restaurant-membership-card",
+      "area": "city",
+      "name": "restaurant-membership-card",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/restaurant-membership-card.png",
+        "96": "/icons8-library/ios-filled/96/city/restaurant-membership-card.png"
+      },
+      "source": "https://icons8.com/icons/set/restaurant-membership-card--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/restaurant-membership-card.svg"
+    },
+    {
+      "id": "city/restaurant-menu",
+      "area": "city",
+      "name": "restaurant-menu",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/restaurant-menu.png",
+        "96": "/icons8-library/ios-filled/96/city/restaurant-menu.png"
+      },
+      "source": "https://icons8.com/icons/set/restaurant-menu--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/restaurant-menu.svg"
+    },
+    {
+      "id": "city/restaurant-pickup",
+      "area": "city",
+      "name": "restaurant-pickup",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/restaurant-pickup.png",
+        "96": "/icons8-library/ios-filled/96/city/restaurant-pickup.png"
+      },
+      "source": "https://icons8.com/icons/set/restaurant-pickup--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/restaurant-pickup.svg"
+    },
+    {
+      "id": "city/restaurant-table",
+      "area": "city",
+      "name": "restaurant-table",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/restaurant-table.png",
+        "96": "/icons8-library/ios-filled/96/city/restaurant-table.png"
+      },
+      "source": "https://icons8.com/icons/set/restaurant-table--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/restaurant-table.svg"
+    },
+    {
+      "id": "city/road-spikes",
+      "area": "city",
+      "name": "road-spikes",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/road-spikes.png",
+        "96": "/icons8-library/ios-filled/96/city/road-spikes.png"
+      },
+      "source": "https://icons8.com/icons/set/road-spikes--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/road-spikes.svg"
+    },
+    {
+      "id": "city/roller-coaster-car",
+      "area": "city",
+      "name": "roller-coaster-car",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/roller-coaster-car.png",
+        "96": "/icons8-library/ios-filled/96/city/roller-coaster-car.png"
+      },
+      "source": "https://icons8.com/icons/set/roller-coaster-car--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/roller-coaster-car.svg"
+    },
+    {
+      "id": "city/roller-coaster",
+      "area": "city",
+      "name": "roller-coaster",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/roller-coaster.png",
+        "96": "/icons8-library/ios-filled/96/city/roller-coaster.png"
+      },
+      "source": "https://icons8.com/icons/set/roller-coaster--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/roller-coaster.svg"
+    },
+    {
+      "id": "city/school-bus",
+      "area": "city",
+      "name": "school-bus",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/school-bus.png",
+        "96": "/icons8-library/ios-filled/96/city/school-bus.png"
+      },
+      "source": "https://icons8.com/icons/set/school-bus--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/school-bus.svg"
+    },
+    {
+      "id": "city/school-cafeteria",
+      "area": "city",
+      "name": "school-cafeteria",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/school-cafeteria.png",
+        "96": "/icons8-library/ios-filled/96/city/school-cafeteria.png"
+      },
+      "source": "https://icons8.com/icons/set/school-cafeteria--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/school-cafeteria.svg"
+    },
+    {
+      "id": "city/seal-circus",
+      "area": "city",
+      "name": "seal-circus",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/seal-circus.png",
+        "96": "/icons8-library/ios-filled/96/city/seal-circus.png"
+      },
+      "source": "https://icons8.com/icons/set/seal-circus--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/seal-circus.svg"
+    },
+    {
+      "id": "city/seesaw",
+      "area": "city",
+      "name": "seesaw",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/seesaw.png",
+        "96": "/icons8-library/ios-filled/96/city/seesaw.png"
+      },
+      "source": "https://icons8.com/icons/set/seesaw--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/seesaw.svg"
+    },
+    {
+      "id": "city/segway",
+      "area": "city",
+      "name": "segway",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/segway.png",
+        "96": "/icons8-library/ios-filled/96/city/segway.png"
+      },
+      "source": "https://icons8.com/icons/set/segway--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/segway.svg"
+    },
+    {
+      "id": "city/sheriff",
+      "area": "city",
+      "name": "sheriff",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/sheriff.png",
+        "96": "/icons8-library/ios-filled/96/city/sheriff.png"
+      },
+      "source": "https://icons8.com/icons/set/sheriff--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/sheriff.svg"
+    },
+    {
+      "id": "city/shopping-mall",
+      "area": "city",
+      "name": "shopping-mall",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/shopping-mall.png",
+        "96": "/icons8-library/ios-filled/96/city/shopping-mall.png"
+      },
+      "source": "https://icons8.com/icons/set/shopping-mall--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/shopping-mall.svg"
+    },
+    {
+      "id": "city/skeeball",
+      "area": "city",
+      "name": "skeeball",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/skeeball.png",
+        "96": "/icons8-library/ios-filled/96/city/skeeball.png"
+      },
+      "source": "https://icons8.com/icons/set/skeeball--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/skeeball.svg"
+    },
+    {
+      "id": "city/skyscrapers",
+      "area": "city",
+      "name": "skyscrapers",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/skyscrapers.png",
+        "96": "/icons8-library/ios-filled/96/city/skyscrapers.png"
+      },
+      "source": "https://icons8.com/icons/set/skyscrapers--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/skyscrapers.svg"
+    },
+    {
+      "id": "city/statue",
+      "area": "city",
+      "name": "statue",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/statue.png",
+        "96": "/icons8-library/ios-filled/96/city/statue.png"
+      },
+      "source": "https://icons8.com/icons/set/statue--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/statue.svg"
+    },
+    {
+      "id": "city/swing-ride",
+      "area": "city",
+      "name": "swing-ride",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/swing-ride.png",
+        "96": "/icons8-library/ios-filled/96/city/swing-ride.png"
+      },
+      "source": "https://icons8.com/icons/set/swing-ride--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/swing-ride.svg"
+    },
+    {
+      "id": "city/swinging-boat",
+      "area": "city",
+      "name": "swinging-boat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/swinging-boat.png",
+        "96": "/icons8-library/ios-filled/96/city/swinging-boat.png"
+      },
+      "source": "https://icons8.com/icons/set/swinging-boat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/swinging-boat.svg"
+    },
+    {
+      "id": "city/swingset",
+      "area": "city",
+      "name": "swingset",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/swingset.png",
+        "96": "/icons8-library/ios-filled/96/city/swingset.png"
+      },
+      "source": "https://icons8.com/icons/set/swingset--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/swingset.svg"
+    },
+    {
+      "id": "city/taxi-location",
+      "area": "city",
+      "name": "taxi-location",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/taxi-location.png",
+        "96": "/icons8-library/ios-filled/96/city/taxi-location.png"
+      },
+      "source": "https://icons8.com/icons/set/taxi-location--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/taxi-location.svg"
+    },
+    {
+      "id": "city/taxi-mobile-app",
+      "area": "city",
+      "name": "taxi-mobile-app",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/taxi-mobile-app.png",
+        "96": "/icons8-library/ios-filled/96/city/taxi-mobile-app.png"
+      },
+      "source": "https://icons8.com/icons/set/taxi-mobile-app--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/taxi-mobile-app.svg"
+    },
+    {
+      "id": "city/taxi",
+      "area": "city",
+      "name": "taxi",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/taxi.png",
+        "96": "/icons8-library/ios-filled/96/city/taxi.png"
+      },
+      "source": "https://icons8.com/icons/set/taxi--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/taxi.svg"
+    },
+    {
+      "id": "city/temple",
+      "area": "city",
+      "name": "temple",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/temple.png",
+        "96": "/icons8-library/ios-filled/96/city/temple.png"
+      },
+      "source": "https://icons8.com/icons/set/temple--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/temple.svg"
+    },
+    {
+      "id": "city/theme-park",
+      "area": "city",
+      "name": "theme-park",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/theme-park.png",
+        "96": "/icons8-library/ios-filled/96/city/theme-park.png"
+      },
+      "source": "https://icons8.com/icons/set/theme-park--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/theme-park.svg"
+    },
+    {
+      "id": "city/throw-away",
+      "area": "city",
+      "name": "throw-away",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/throw-away.png",
+        "96": "/icons8-library/ios-filled/96/city/throw-away.png"
+      },
+      "source": "https://icons8.com/icons/set/throw-away--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/throw-away.svg"
+    },
+    {
+      "id": "city/tollbooth",
+      "area": "city",
+      "name": "tollbooth",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/tollbooth.png",
+        "96": "/icons8-library/ios-filled/96/city/tollbooth.png"
+      },
+      "source": "https://icons8.com/icons/set/tollbooth--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/tollbooth.svg"
+    },
+    {
+      "id": "city/tourniquet",
+      "area": "city",
+      "name": "tourniquet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/tourniquet.png",
+        "96": "/icons8-library/ios-filled/96/city/tourniquet.png"
+      },
+      "source": "https://icons8.com/icons/set/tourniquet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/tourniquet.svg"
+    },
+    {
+      "id": "city/trampoline-park",
+      "area": "city",
+      "name": "trampoline-park",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/trampoline-park.png",
+        "96": "/icons8-library/ios-filled/96/city/trampoline-park.png"
+      },
+      "source": "https://icons8.com/icons/set/trampoline-park--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/trampoline-park.svg"
+    },
+    {
+      "id": "city/trash-pile",
+      "area": "city",
+      "name": "trash-pile",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/trash-pile.png",
+        "96": "/icons8-library/ios-filled/96/city/trash-pile.png"
+      },
+      "source": "https://icons8.com/icons/set/trash-pile--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/trash-pile.svg"
+    },
+    {
+      "id": "city/turnstile",
+      "area": "city",
+      "name": "turnstile",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/turnstile.png",
+        "96": "/icons8-library/ios-filled/96/city/turnstile.png"
+      },
+      "source": "https://icons8.com/icons/set/turnstile--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/turnstile.svg"
+    },
+    {
+      "id": "city/underground",
+      "area": "city",
+      "name": "underground",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/underground.png",
+        "96": "/icons8-library/ios-filled/96/city/underground.png"
+      },
+      "source": "https://icons8.com/icons/set/underground--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/underground.svg"
+    },
+    {
+      "id": "city/waiter",
+      "area": "city",
+      "name": "waiter",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/waiter.png",
+        "96": "/icons8-library/ios-filled/96/city/waiter.png"
+      },
+      "source": "https://icons8.com/icons/set/waiter--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/waiter.svg"
+    },
+    {
+      "id": "city/water-park",
+      "area": "city",
+      "name": "water-park",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/water-park.png",
+        "96": "/icons8-library/ios-filled/96/city/water-park.png"
+      },
+      "source": "https://icons8.com/icons/set/water-park--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/water-park.svg"
     }
   ]
 }

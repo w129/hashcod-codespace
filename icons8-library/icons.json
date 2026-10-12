@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 1095,
+  "count": 1261,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -13144,6 +13144,1998 @@
       },
       "source": "https://icons8.com/icons/set/water-park--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/city/water-park.svg"
+    },
+    {
+      "id": "clothing/anzac-slouch-hat",
+      "area": "clothing",
+      "name": "anzac-slouch-hat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/anzac-slouch-hat.png",
+        "96": "/icons8-library/ios-filled/96/clothing/anzac-slouch-hat.png"
+      },
+      "source": "https://icons8.com/icons/set/anzac-slouch-hat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/anzac-slouch-hat.svg"
+    },
+    {
+      "id": "clothing/apron",
+      "area": "clothing",
+      "name": "apron",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/apron.png",
+        "96": "/icons8-library/ios-filled/96/clothing/apron.png"
+      },
+      "source": "https://icons8.com/icons/set/apron--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/apron.svg"
+    },
+    {
+      "id": "clothing/arm-bracer",
+      "area": "clothing",
+      "name": "arm-bracer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/arm-bracer.png",
+        "96": "/icons8-library/ios-filled/96/clothing/arm-bracer.png"
+      },
+      "source": "https://icons8.com/icons/set/arm-bracer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/arm-bracer.svg"
+    },
+    {
+      "id": "clothing/backpack",
+      "area": "clothing",
+      "name": "backpack",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/backpack.png",
+        "96": "/icons8-library/ios-filled/96/clothing/backpack.png"
+      },
+      "source": "https://icons8.com/icons/set/backpack--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/backpack.svg"
+    },
+    {
+      "id": "clothing/bag-diagonal-view",
+      "area": "clothing",
+      "name": "bag-diagonal-view",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/bag-diagonal-view.png",
+        "96": "/icons8-library/ios-filled/96/clothing/bag-diagonal-view.png"
+      },
+      "source": "https://icons8.com/icons/set/bag-diagonal-view--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/bag-diagonal-view.svg"
+    },
+    {
+      "id": "clothing/bangles",
+      "area": "clothing",
+      "name": "bangles",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/bangles.png",
+        "96": "/icons8-library/ios-filled/96/clothing/bangles.png"
+      },
+      "source": "https://icons8.com/icons/set/bangles--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/bangles.svg"
+    },
+    {
+      "id": "clothing/baseball-cap",
+      "area": "clothing",
+      "name": "baseball-cap",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/baseball-cap.png",
+        "96": "/icons8-library/ios-filled/96/clothing/baseball-cap.png"
+      },
+      "source": "https://icons8.com/icons/set/baseball-cap--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/baseball-cap.svg"
+    },
+    {
+      "id": "clothing/basketball-jersey",
+      "area": "clothing",
+      "name": "basketball-jersey",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/basketball-jersey.png",
+        "96": "/icons8-library/ios-filled/96/clothing/basketball-jersey.png"
+      },
+      "source": "https://icons8.com/icons/set/basketball-jersey--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/basketball-jersey.svg"
+    },
+    {
+      "id": "clothing/beanie",
+      "area": "clothing",
+      "name": "beanie",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/beanie.png",
+        "96": "/icons8-library/ios-filled/96/clothing/beanie.png"
+      },
+      "source": "https://icons8.com/icons/set/beanie--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/beanie.svg"
+    },
+    {
+      "id": "clothing/beeswax",
+      "area": "clothing",
+      "name": "beeswax",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/beeswax.png",
+        "96": "/icons8-library/ios-filled/96/clothing/beeswax.png"
+      },
+      "source": "https://icons8.com/icons/set/beeswax--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/beeswax.svg"
+    },
+    {
+      "id": "clothing/beeswax2",
+      "area": "clothing",
+      "name": "beeswax2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/beeswax2.png",
+        "96": "/icons8-library/ios-filled/96/clothing/beeswax2.png"
+      },
+      "source": "https://icons8.com/icons/set/beeswax2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/beeswax2.svg"
+    },
+    {
+      "id": "clothing/black-hat",
+      "area": "clothing",
+      "name": "black-hat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/black-hat.png",
+        "96": "/icons8-library/ios-filled/96/clothing/black-hat.png"
+      },
+      "source": "https://icons8.com/icons/set/black-hat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/black-hat.svg"
+    },
+    {
+      "id": "clothing/bleach-bottle",
+      "area": "clothing",
+      "name": "bleach-bottle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/bleach-bottle.png",
+        "96": "/icons8-library/ios-filled/96/clothing/bleach-bottle.png"
+      },
+      "source": "https://icons8.com/icons/set/bleach-bottle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/bleach-bottle.svg"
+    },
+    {
+      "id": "clothing/bleach",
+      "area": "clothing",
+      "name": "bleach",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/bleach.png",
+        "96": "/icons8-library/ios-filled/96/clothing/bleach.png"
+      },
+      "source": "https://icons8.com/icons/set/bleach--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/bleach.svg"
+    },
+    {
+      "id": "clothing/bow-tie-half",
+      "area": "clothing",
+      "name": "bow-tie-half",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/bow-tie-half.png",
+        "96": "/icons8-library/ios-filled/96/clothing/bow-tie-half.png"
+      },
+      "source": "https://icons8.com/icons/set/bow-tie-half--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/bow-tie-half.svg"
+    },
+    {
+      "id": "clothing/bow-tie",
+      "area": "clothing",
+      "name": "bow-tie",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/bow-tie.png",
+        "96": "/icons8-library/ios-filled/96/clothing/bow-tie.png"
+      },
+      "source": "https://icons8.com/icons/set/bow-tie--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/bow-tie.svg"
+    },
+    {
+      "id": "clothing/chef-hat",
+      "area": "clothing",
+      "name": "chef-hat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/chef-hat.png",
+        "96": "/icons8-library/ios-filled/96/clothing/chef-hat.png"
+      },
+      "source": "https://icons8.com/icons/set/chef-hat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/chef-hat.svg"
+    },
+    {
+      "id": "clothing/cleats",
+      "area": "clothing",
+      "name": "cleats",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/cleats.png",
+        "96": "/icons8-library/ios-filled/96/clothing/cleats.png"
+      },
+      "source": "https://icons8.com/icons/set/cleats--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/cleats.svg"
+    },
+    {
+      "id": "clothing/closed-umbrella",
+      "area": "clothing",
+      "name": "closed-umbrella",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/closed-umbrella.png",
+        "96": "/icons8-library/ios-filled/96/clothing/closed-umbrella.png"
+      },
+      "source": "https://icons8.com/icons/set/closed-umbrella--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/closed-umbrella.svg"
+    },
+    {
+      "id": "clothing/clothes-tag",
+      "area": "clothing",
+      "name": "clothes-tag",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/clothes-tag.png",
+        "96": "/icons8-library/ios-filled/96/clothing/clothes-tag.png"
+      },
+      "source": "https://icons8.com/icons/set/clothes-tag--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/clothes-tag.svg"
+    },
+    {
+      "id": "clothing/clothesline",
+      "area": "clothing",
+      "name": "clothesline",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/clothesline.png",
+        "96": "/icons8-library/ios-filled/96/clothing/clothesline.png"
+      },
+      "source": "https://icons8.com/icons/set/clothesline--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/clothesline.svg"
+    },
+    {
+      "id": "clothing/coat",
+      "area": "clothing",
+      "name": "coat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/coat.png",
+        "96": "/icons8-library/ios-filled/96/clothing/coat.png"
+      },
+      "source": "https://icons8.com/icons/set/coat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/coat.svg"
+    },
+    {
+      "id": "clothing/cotton",
+      "area": "clothing",
+      "name": "cotton",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/cotton.png",
+        "96": "/icons8-library/ios-filled/96/clothing/cotton.png"
+      },
+      "source": "https://icons8.com/icons/set/cotton--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/cotton.svg"
+    },
+    {
+      "id": "clothing/denim-shorts--v2",
+      "area": "clothing",
+      "name": "denim-shorts--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/denim-shorts--v2.png",
+        "96": "/icons8-library/ios-filled/96/clothing/denim-shorts--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/denim-shorts--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/denim-shorts--v2.svg"
+    },
+    {
+      "id": "clothing/denim-shorts",
+      "area": "clothing",
+      "name": "denim-shorts",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/denim-shorts.png",
+        "96": "/icons8-library/ios-filled/96/clothing/denim-shorts.png"
+      },
+      "source": "https://icons8.com/icons/set/denim-shorts--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/denim-shorts.svg"
+    },
+    {
+      "id": "clothing/detective-hat",
+      "area": "clothing",
+      "name": "detective-hat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/detective-hat.png",
+        "96": "/icons8-library/ios-filled/96/clothing/detective-hat.png"
+      },
+      "source": "https://icons8.com/icons/set/detective-hat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/detective-hat.svg"
+    },
+    {
+      "id": "clothing/diamond-ring",
+      "area": "clothing",
+      "name": "diamond-ring",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/diamond-ring.png",
+        "96": "/icons8-library/ios-filled/96/clothing/diamond-ring.png"
+      },
+      "source": "https://icons8.com/icons/set/diamond-ring--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/diamond-ring.svg"
+    },
+    {
+      "id": "clothing/dirty-clothes",
+      "area": "clothing",
+      "name": "dirty-clothes",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/dirty-clothes.png",
+        "96": "/icons8-library/ios-filled/96/clothing/dirty-clothes.png"
+      },
+      "source": "https://icons8.com/icons/set/dirty-clothes--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/dirty-clothes.svg"
+    },
+    {
+      "id": "clothing/do-not-bleach",
+      "area": "clothing",
+      "name": "do-not-bleach",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/do-not-bleach.png",
+        "96": "/icons8-library/ios-filled/96/clothing/do-not-bleach.png"
+      },
+      "source": "https://icons8.com/icons/set/do-not-bleach--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/do-not-bleach.svg"
+    },
+    {
+      "id": "clothing/do-not-dry",
+      "area": "clothing",
+      "name": "do-not-dry",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/do-not-dry.png",
+        "96": "/icons8-library/ios-filled/96/clothing/do-not-dry.png"
+      },
+      "source": "https://icons8.com/icons/set/do-not-dry--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/do-not-dry.svg"
+    },
+    {
+      "id": "clothing/do-not-dryclean",
+      "area": "clothing",
+      "name": "do-not-dryclean",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/do-not-dryclean.png",
+        "96": "/icons8-library/ios-filled/96/clothing/do-not-dryclean.png"
+      },
+      "source": "https://icons8.com/icons/set/do-not-dryclean--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/do-not-dryclean.svg"
+    },
+    {
+      "id": "clothing/do-not-iron",
+      "area": "clothing",
+      "name": "do-not-iron",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/do-not-iron.png",
+        "96": "/icons8-library/ios-filled/96/clothing/do-not-iron.png"
+      },
+      "source": "https://icons8.com/icons/set/do-not-iron--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/do-not-iron.svg"
+    },
+    {
+      "id": "clothing/do-not-steam",
+      "area": "clothing",
+      "name": "do-not-steam",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/do-not-steam.png",
+        "96": "/icons8-library/ios-filled/96/clothing/do-not-steam.png"
+      },
+      "source": "https://icons8.com/icons/set/do-not-steam--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/do-not-steam.svg"
+    },
+    {
+      "id": "clothing/do-not-tumble-dry",
+      "area": "clothing",
+      "name": "do-not-tumble-dry",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/do-not-tumble-dry.png",
+        "96": "/icons8-library/ios-filled/96/clothing/do-not-tumble-dry.png"
+      },
+      "source": "https://icons8.com/icons/set/do-not-tumble-dry--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/do-not-tumble-dry.svg"
+    },
+    {
+      "id": "clothing/do-not-wring",
+      "area": "clothing",
+      "name": "do-not-wring",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/do-not-wring.png",
+        "96": "/icons8-library/ios-filled/96/clothing/do-not-wring.png"
+      },
+      "source": "https://icons8.com/icons/set/do-not-wring--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/do-not-wring.svg"
+    },
+    {
+      "id": "clothing/doctors-laboratory-coat",
+      "area": "clothing",
+      "name": "doctors-laboratory-coat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/doctors-laboratory-coat.png",
+        "96": "/icons8-library/ios-filled/96/clothing/doctors-laboratory-coat.png"
+      },
+      "source": "https://icons8.com/icons/set/doctors-laboratory-coat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/doctors-laboratory-coat.svg"
+    },
+    {
+      "id": "clothing/dress-back-view",
+      "area": "clothing",
+      "name": "dress-back-view",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/dress-back-view.png",
+        "96": "/icons8-library/ios-filled/96/clothing/dress-back-view.png"
+      },
+      "source": "https://icons8.com/icons/set/dress-back-view--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/dress-back-view.svg"
+    },
+    {
+      "id": "clothing/dress-front-view",
+      "area": "clothing",
+      "name": "dress-front-view",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/dress-front-view.png",
+        "96": "/icons8-library/ios-filled/96/clothing/dress-front-view.png"
+      },
+      "source": "https://icons8.com/icons/set/dress-front-view--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/dress-front-view.svg"
+    },
+    {
+      "id": "clothing/drip-dry",
+      "area": "clothing",
+      "name": "drip-dry",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/drip-dry.png",
+        "96": "/icons8-library/ios-filled/96/clothing/drip-dry.png"
+      },
+      "source": "https://icons8.com/icons/set/drip-dry--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/drip-dry.svg"
+    },
+    {
+      "id": "clothing/dry-flat",
+      "area": "clothing",
+      "name": "dry-flat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/dry-flat.png",
+        "96": "/icons8-library/ios-filled/96/clothing/dry-flat.png"
+      },
+      "source": "https://icons8.com/icons/set/dry-flat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/dry-flat.svg"
+    },
+    {
+      "id": "clothing/dry-in-shade",
+      "area": "clothing",
+      "name": "dry-in-shade",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/dry-in-shade.png",
+        "96": "/icons8-library/ios-filled/96/clothing/dry-in-shade.png"
+      },
+      "source": "https://icons8.com/icons/set/dry-in-shade--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/dry-in-shade.svg"
+    },
+    {
+      "id": "clothing/dryclean-low-heat",
+      "area": "clothing",
+      "name": "dryclean-low-heat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/dryclean-low-heat.png",
+        "96": "/icons8-library/ios-filled/96/clothing/dryclean-low-heat.png"
+      },
+      "source": "https://icons8.com/icons/set/dryclean-low-heat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/dryclean-low-heat.svg"
+    },
+    {
+      "id": "clothing/dryclean-no-steam",
+      "area": "clothing",
+      "name": "dryclean-no-steam",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/dryclean-no-steam.png",
+        "96": "/icons8-library/ios-filled/96/clothing/dryclean-no-steam.png"
+      },
+      "source": "https://icons8.com/icons/set/dryclean-no-steam--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/dryclean-no-steam.svg"
+    },
+    {
+      "id": "clothing/dryclean-reduced-moisture",
+      "area": "clothing",
+      "name": "dryclean-reduced-moisture",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/dryclean-reduced-moisture.png",
+        "96": "/icons8-library/ios-filled/96/clothing/dryclean-reduced-moisture.png"
+      },
+      "source": "https://icons8.com/icons/set/dryclean-reduced-moisture--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/dryclean-reduced-moisture.svg"
+    },
+    {
+      "id": "clothing/dryclean-short-cycle",
+      "area": "clothing",
+      "name": "dryclean-short-cycle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/dryclean-short-cycle.png",
+        "96": "/icons8-library/ios-filled/96/clothing/dryclean-short-cycle.png"
+      },
+      "source": "https://icons8.com/icons/set/dryclean-short-cycle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/dryclean-short-cycle.svg"
+    },
+    {
+      "id": "clothing/dryclean-with-any-solvent-except-trichloroethylene",
+      "area": "clothing",
+      "name": "dryclean-with-any-solvent-except-trichloroethylene",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/dryclean-with-any-solvent-except-trichloroethylene.png",
+        "96": "/icons8-library/ios-filled/96/clothing/dryclean-with-any-solvent-except-trichloroethylene.png"
+      },
+      "source": "https://icons8.com/icons/set/dryclean-with-any-solvent-except-trichloroethylene--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/dryclean-with-any-solvent-except-trichloroethylene.svg"
+    },
+    {
+      "id": "clothing/dryclean-with-any-solvent",
+      "area": "clothing",
+      "name": "dryclean-with-any-solvent",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/dryclean-with-any-solvent.png",
+        "96": "/icons8-library/ios-filled/96/clothing/dryclean-with-any-solvent.png"
+      },
+      "source": "https://icons8.com/icons/set/dryclean-with-any-solvent--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/dryclean-with-any-solvent.svg"
+    },
+    {
+      "id": "clothing/dryclean-with-petroleum-solvent-only",
+      "area": "clothing",
+      "name": "dryclean-with-petroleum-solvent-only",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/dryclean-with-petroleum-solvent-only.png",
+        "96": "/icons8-library/ios-filled/96/clothing/dryclean-with-petroleum-solvent-only.png"
+      },
+      "source": "https://icons8.com/icons/set/dryclean-with-petroleum-solvent-only--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/dryclean-with-petroleum-solvent-only.svg"
+    },
+    {
+      "id": "clothing/dryclean",
+      "area": "clothing",
+      "name": "dryclean",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/dryclean.png",
+        "96": "/icons8-library/ios-filled/96/clothing/dryclean.png"
+      },
+      "source": "https://icons8.com/icons/set/dryclean--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/dryclean.svg"
+    },
+    {
+      "id": "clothing/drying-clothes",
+      "area": "clothing",
+      "name": "drying-clothes",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/drying-clothes.png",
+        "96": "/icons8-library/ios-filled/96/clothing/drying-clothes.png"
+      },
+      "source": "https://icons8.com/icons/set/drying-clothes--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/drying-clothes.svg"
+    },
+    {
+      "id": "clothing/earring",
+      "area": "clothing",
+      "name": "earring",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/earring.png",
+        "96": "/icons8-library/ios-filled/96/clothing/earring.png"
+      },
+      "source": "https://icons8.com/icons/set/earring--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/earring.svg"
+    },
+    {
+      "id": "clothing/earrings",
+      "area": "clothing",
+      "name": "earrings",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/earrings.png",
+        "96": "/icons8-library/ios-filled/96/clothing/earrings.png"
+      },
+      "source": "https://icons8.com/icons/set/earrings--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/earrings.svg"
+    },
+    {
+      "id": "clothing/epilepsy-smart-watch",
+      "area": "clothing",
+      "name": "epilepsy-smart-watch",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/epilepsy-smart-watch.png",
+        "96": "/icons8-library/ios-filled/96/clothing/epilepsy-smart-watch.png"
+      },
+      "source": "https://icons8.com/icons/set/epilepsy-smart-watch--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/epilepsy-smart-watch.svg"
+    },
+    {
+      "id": "clothing/fashion-trend",
+      "area": "clothing",
+      "name": "fashion-trend",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/fashion-trend.png",
+        "96": "/icons8-library/ios-filled/96/clothing/fashion-trend.png"
+      },
+      "source": "https://icons8.com/icons/set/fashion-trend--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/fashion-trend.svg"
+    },
+    {
+      "id": "clothing/fireman-boots",
+      "area": "clothing",
+      "name": "fireman-boots",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/fireman-boots.png",
+        "96": "/icons8-library/ios-filled/96/clothing/fireman-boots.png"
+      },
+      "source": "https://icons8.com/icons/set/fireman-boots--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/fireman-boots.svg"
+    },
+    {
+      "id": "clothing/flip-flops",
+      "area": "clothing",
+      "name": "flip-flops",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/flip-flops.png",
+        "96": "/icons8-library/ios-filled/96/clothing/flip-flops.png"
+      },
+      "source": "https://icons8.com/icons/set/flip-flops--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/flip-flops.svg"
+    },
+    {
+      "id": "clothing/formal-outfit",
+      "area": "clothing",
+      "name": "formal-outfit",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/formal-outfit.png",
+        "96": "/icons8-library/ios-filled/96/clothing/formal-outfit.png"
+      },
+      "source": "https://icons8.com/icons/set/formal-outfit--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/formal-outfit.svg"
+    },
+    {
+      "id": "clothing/get-dressed",
+      "area": "clothing",
+      "name": "get-dressed",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/get-dressed.png",
+        "96": "/icons8-library/ios-filled/96/clothing/get-dressed.png"
+      },
+      "source": "https://icons8.com/icons/set/get-dressed--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/get-dressed.svg"
+    },
+    {
+      "id": "clothing/get-undressed",
+      "area": "clothing",
+      "name": "get-undressed",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/get-undressed.png",
+        "96": "/icons8-library/ios-filled/96/clothing/get-undressed.png"
+      },
+      "source": "https://icons8.com/icons/set/get-undressed--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/get-undressed.svg"
+    },
+    {
+      "id": "clothing/glasses",
+      "area": "clothing",
+      "name": "glasses",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/glasses.png",
+        "96": "/icons8-library/ios-filled/96/clothing/glasses.png"
+      },
+      "source": "https://icons8.com/icons/set/glasses--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/glasses.svg"
+    },
+    {
+      "id": "clothing/halloween-costume",
+      "area": "clothing",
+      "name": "halloween-costume",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/halloween-costume.png",
+        "96": "/icons8-library/ios-filled/96/clothing/halloween-costume.png"
+      },
+      "source": "https://icons8.com/icons/set/halloween-costume--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/halloween-costume.svg"
+    },
+    {
+      "id": "clothing/hand-wash",
+      "area": "clothing",
+      "name": "hand-wash",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/hand-wash.png",
+        "96": "/icons8-library/ios-filled/96/clothing/hand-wash.png"
+      },
+      "source": "https://icons8.com/icons/set/hand-wash--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/hand-wash.svg"
+    },
+    {
+      "id": "clothing/hanger",
+      "area": "clothing",
+      "name": "hanger",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/hanger.png",
+        "96": "/icons8-library/ios-filled/96/clothing/hanger.png"
+      },
+      "source": "https://icons8.com/icons/set/hanger--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/hanger.svg"
+    },
+    {
+      "id": "clothing/heel",
+      "area": "clothing",
+      "name": "heel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/heel.png",
+        "96": "/icons8-library/ios-filled/96/clothing/heel.png"
+      },
+      "source": "https://icons8.com/icons/set/heel--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/heel.svg"
+    },
+    {
+      "id": "clothing/iron-high-temperature",
+      "area": "clothing",
+      "name": "iron-high-temperature",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/iron-high-temperature.png",
+        "96": "/icons8-library/ios-filled/96/clothing/iron-high-temperature.png"
+      },
+      "source": "https://icons8.com/icons/set/iron-high-temperature--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/iron-high-temperature.svg"
+    },
+    {
+      "id": "clothing/iron-low-temperature",
+      "area": "clothing",
+      "name": "iron-low-temperature",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/iron-low-temperature.png",
+        "96": "/icons8-library/ios-filled/96/clothing/iron-low-temperature.png"
+      },
+      "source": "https://icons8.com/icons/set/iron-low-temperature--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/iron-low-temperature.svg"
+    },
+    {
+      "id": "clothing/iron-medium-temperature",
+      "area": "clothing",
+      "name": "iron-medium-temperature",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/iron-medium-temperature.png",
+        "96": "/icons8-library/ios-filled/96/clothing/iron-medium-temperature.png"
+      },
+      "source": "https://icons8.com/icons/set/iron-medium-temperature--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/iron-medium-temperature.svg"
+    },
+    {
+      "id": "clothing/ironing",
+      "area": "clothing",
+      "name": "ironing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/ironing.png",
+        "96": "/icons8-library/ios-filled/96/clothing/ironing.png"
+      },
+      "source": "https://icons8.com/icons/set/ironing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/ironing.svg"
+    },
+    {
+      "id": "clothing/jeans",
+      "area": "clothing",
+      "name": "jeans",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/jeans.png",
+        "96": "/icons8-library/ios-filled/96/clothing/jeans.png"
+      },
+      "source": "https://icons8.com/icons/set/jeans--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/jeans.svg"
+    },
+    {
+      "id": "clothing/jumper",
+      "area": "clothing",
+      "name": "jumper",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/jumper.png",
+        "96": "/icons8-library/ios-filled/96/clothing/jumper.png"
+      },
+      "source": "https://icons8.com/icons/set/jumper--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/jumper.svg"
+    },
+    {
+      "id": "clothing/lederhosen",
+      "area": "clothing",
+      "name": "lederhosen",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/lederhosen.png",
+        "96": "/icons8-library/ios-filled/96/clothing/lederhosen.png"
+      },
+      "source": "https://icons8.com/icons/set/lederhosen--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/lederhosen.svg"
+    },
+    {
+      "id": "clothing/line-dry",
+      "area": "clothing",
+      "name": "line-dry",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/line-dry.png",
+        "96": "/icons8-library/ios-filled/96/clothing/line-dry.png"
+      },
+      "source": "https://icons8.com/icons/set/line-dry--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/line-dry.svg"
+    },
+    {
+      "id": "clothing/little-black-dress",
+      "area": "clothing",
+      "name": "little-black-dress",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/little-black-dress.png",
+        "96": "/icons8-library/ios-filled/96/clothing/little-black-dress.png"
+      },
+      "source": "https://icons8.com/icons/set/little-black-dress--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/little-black-dress.svg"
+    },
+    {
+      "id": "clothing/long-shorts--v2",
+      "area": "clothing",
+      "name": "long-shorts--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/long-shorts--v2.png",
+        "96": "/icons8-library/ios-filled/96/clothing/long-shorts--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/long-shorts--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/long-shorts--v2.svg"
+    },
+    {
+      "id": "clothing/long-shorts",
+      "area": "clothing",
+      "name": "long-shorts",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/long-shorts.png",
+        "96": "/icons8-library/ios-filled/96/clothing/long-shorts.png"
+      },
+      "source": "https://icons8.com/icons/set/long-shorts--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/long-shorts.svg"
+    },
+    {
+      "id": "clothing/machine-wash-cold",
+      "area": "clothing",
+      "name": "machine-wash-cold",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/machine-wash-cold.png",
+        "96": "/icons8-library/ios-filled/96/clothing/machine-wash-cold.png"
+      },
+      "source": "https://icons8.com/icons/set/machine-wash-cold--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/machine-wash-cold.svg"
+    },
+    {
+      "id": "clothing/machine-wash-hot",
+      "area": "clothing",
+      "name": "machine-wash-hot",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/machine-wash-hot.png",
+        "96": "/icons8-library/ios-filled/96/clothing/machine-wash-hot.png"
+      },
+      "source": "https://icons8.com/icons/set/machine-wash-hot--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/machine-wash-hot.svg"
+    },
+    {
+      "id": "clothing/machine-wash-warm",
+      "area": "clothing",
+      "name": "machine-wash-warm",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/machine-wash-warm.png",
+        "96": "/icons8-library/ios-filled/96/clothing/machine-wash-warm.png"
+      },
+      "source": "https://icons8.com/icons/set/machine-wash-warm--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/machine-wash-warm.svg"
+    },
+    {
+      "id": "clothing/machine-wash",
+      "area": "clothing",
+      "name": "machine-wash",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/machine-wash.png",
+        "96": "/icons8-library/ios-filled/96/clothing/machine-wash.png"
+      },
+      "source": "https://icons8.com/icons/set/machine-wash--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/machine-wash.svg"
+    },
+    {
+      "id": "clothing/mens-hoodie--v2",
+      "area": "clothing",
+      "name": "mens-hoodie--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/mens-hoodie--v2.png",
+        "96": "/icons8-library/ios-filled/96/clothing/mens-hoodie--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/mens-hoodie--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/mens-hoodie--v2.svg"
+    },
+    {
+      "id": "clothing/mens-hoodie--v3",
+      "area": "clothing",
+      "name": "mens-hoodie--v3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/mens-hoodie--v3.png",
+        "96": "/icons8-library/ios-filled/96/clothing/mens-hoodie--v3.png"
+      },
+      "source": "https://icons8.com/icons/set/mens-hoodie--v3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/mens-hoodie--v3.svg"
+    },
+    {
+      "id": "clothing/mens-hoodie",
+      "area": "clothing",
+      "name": "mens-hoodie",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/mens-hoodie.png",
+        "96": "/icons8-library/ios-filled/96/clothing/mens-hoodie.png"
+      },
+      "source": "https://icons8.com/icons/set/mens-hoodie--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/mens-hoodie.svg"
+    },
+    {
+      "id": "clothing/mens-pajama",
+      "area": "clothing",
+      "name": "mens-pajama",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/mens-pajama.png",
+        "96": "/icons8-library/ios-filled/96/clothing/mens-pajama.png"
+      },
+      "source": "https://icons8.com/icons/set/mens-pajama--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/mens-pajama.svg"
+    },
+    {
+      "id": "clothing/mens-shoe",
+      "area": "clothing",
+      "name": "mens-shoe",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/mens-shoe.png",
+        "96": "/icons8-library/ios-filled/96/clothing/mens-shoe.png"
+      },
+      "source": "https://icons8.com/icons/set/mens-shoe--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/mens-shoe.svg"
+    },
+    {
+      "id": "clothing/mens-underwear",
+      "area": "clothing",
+      "name": "mens-underwear",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/mens-underwear.png",
+        "96": "/icons8-library/ios-filled/96/clothing/mens-underwear.png"
+      },
+      "source": "https://icons8.com/icons/set/mens-underwear--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/mens-underwear.svg"
+    },
+    {
+      "id": "clothing/mittens",
+      "area": "clothing",
+      "name": "mittens",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/mittens.png",
+        "96": "/icons8-library/ios-filled/96/clothing/mittens.png"
+      },
+      "source": "https://icons8.com/icons/set/mittens--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/mittens.svg"
+    },
+    {
+      "id": "clothing/modelled-dress",
+      "area": "clothing",
+      "name": "modelled-dress",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/modelled-dress.png",
+        "96": "/icons8-library/ios-filled/96/clothing/modelled-dress.png"
+      },
+      "source": "https://icons8.com/icons/set/modelled-dress--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/modelled-dress.svg"
+    },
+    {
+      "id": "clothing/monocle",
+      "area": "clothing",
+      "name": "monocle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/monocle.png",
+        "96": "/icons8-library/ios-filled/96/clothing/monocle.png"
+      },
+      "source": "https://icons8.com/icons/set/monocle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/monocle.svg"
+    },
+    {
+      "id": "clothing/motorbike-helmet",
+      "area": "clothing",
+      "name": "motorbike-helmet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/motorbike-helmet.png",
+        "96": "/icons8-library/ios-filled/96/clothing/motorbike-helmet.png"
+      },
+      "source": "https://icons8.com/icons/set/motorbike-helmet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/motorbike-helmet.svg"
+    },
+    {
+      "id": "clothing/necklace",
+      "area": "clothing",
+      "name": "necklace",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/necklace.png",
+        "96": "/icons8-library/ios-filled/96/clothing/necklace.png"
+      },
+      "source": "https://icons8.com/icons/set/necklace--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/necklace.svg"
+    },
+    {
+      "id": "clothing/no-cotton",
+      "area": "clothing",
+      "name": "no-cotton",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/no-cotton.png",
+        "96": "/icons8-library/ios-filled/96/clothing/no-cotton.png"
+      },
+      "source": "https://icons8.com/icons/set/no-cotton--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/no-cotton.svg"
+    },
+    {
+      "id": "clothing/no-leather",
+      "area": "clothing",
+      "name": "no-leather",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/no-leather.png",
+        "96": "/icons8-library/ios-filled/96/clothing/no-leather.png"
+      },
+      "source": "https://icons8.com/icons/set/no-leather--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/no-leather.svg"
+    },
+    {
+      "id": "clothing/non-chlorine-bleach-when-needed",
+      "area": "clothing",
+      "name": "non-chlorine-bleach-when-needed",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/non-chlorine-bleach-when-needed.png",
+        "96": "/icons8-library/ios-filled/96/clothing/non-chlorine-bleach-when-needed.png"
+      },
+      "source": "https://icons8.com/icons/set/non-chlorine-bleach-when-needed--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/non-chlorine-bleach-when-needed.svg"
+    },
+    {
+      "id": "clothing/pair-of-sneakers",
+      "area": "clothing",
+      "name": "pair-of-sneakers",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/pair-of-sneakers.png",
+        "96": "/icons8-library/ios-filled/96/clothing/pair-of-sneakers.png"
+      },
+      "source": "https://icons8.com/icons/set/pair-of-sneakers--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/pair-of-sneakers.svg"
+    },
+    {
+      "id": "clothing/pair-of-socks",
+      "area": "clothing",
+      "name": "pair-of-socks",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/pair-of-socks.png",
+        "96": "/icons8-library/ios-filled/96/clothing/pair-of-socks.png"
+      },
+      "source": "https://icons8.com/icons/set/pair-of-socks--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/pair-of-socks.svg"
+    },
+    {
+      "id": "clothing/panama-hat",
+      "area": "clothing",
+      "name": "panama-hat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/panama-hat.png",
+        "96": "/icons8-library/ios-filled/96/clothing/panama-hat.png"
+      },
+      "source": "https://icons8.com/icons/set/panama-hat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/panama-hat.svg"
+    },
+    {
+      "id": "clothing/panties",
+      "area": "clothing",
+      "name": "panties",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/panties.png",
+        "96": "/icons8-library/ios-filled/96/clothing/panties.png"
+      },
+      "source": "https://icons8.com/icons/set/panties--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/panties.svg"
+    },
+    {
+      "id": "clothing/piercing",
+      "area": "clothing",
+      "name": "piercing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/piercing.png",
+        "96": "/icons8-library/ios-filled/96/clothing/piercing.png"
+      },
+      "source": "https://icons8.com/icons/set/piercing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/piercing.svg"
+    },
+    {
+      "id": "clothing/pocket",
+      "area": "clothing",
+      "name": "pocket",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/pocket.png",
+        "96": "/icons8-library/ios-filled/96/clothing/pocket.png"
+      },
+      "source": "https://icons8.com/icons/set/pocket--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/pocket.svg"
+    },
+    {
+      "id": "clothing/polo-shirt",
+      "area": "clothing",
+      "name": "polo-shirt",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/polo-shirt.png",
+        "96": "/icons8-library/ios-filled/96/clothing/polo-shirt.png"
+      },
+      "source": "https://icons8.com/icons/set/polo-shirt--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/polo-shirt.svg"
+    },
+    {
+      "id": "clothing/raincoat",
+      "area": "clothing",
+      "name": "raincoat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/raincoat.png",
+        "96": "/icons8-library/ios-filled/96/clothing/raincoat.png"
+      },
+      "source": "https://icons8.com/icons/set/raincoat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/raincoat.svg"
+    },
+    {
+      "id": "clothing/ring-back-view",
+      "area": "clothing",
+      "name": "ring-back-view",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/ring-back-view.png",
+        "96": "/icons8-library/ios-filled/96/clothing/ring-back-view.png"
+      },
+      "source": "https://icons8.com/icons/set/ring-back-view--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/ring-back-view.svg"
+    },
+    {
+      "id": "clothing/ring-details",
+      "area": "clothing",
+      "name": "ring-details",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/ring-details.png",
+        "96": "/icons8-library/ios-filled/96/clothing/ring-details.png"
+      },
+      "source": "https://icons8.com/icons/set/ring-details--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/ring-details.svg"
+    },
+    {
+      "id": "clothing/ring-front-view",
+      "area": "clothing",
+      "name": "ring-front-view",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/ring-front-view.png",
+        "96": "/icons8-library/ios-filled/96/clothing/ring-front-view.png"
+      },
+      "source": "https://icons8.com/icons/set/ring-front-view--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/ring-front-view.svg"
+    },
+    {
+      "id": "clothing/ring-side-view",
+      "area": "clothing",
+      "name": "ring-side-view",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/ring-side-view.png",
+        "96": "/icons8-library/ios-filled/96/clothing/ring-side-view.png"
+      },
+      "source": "https://icons8.com/icons/set/ring-side-view--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/ring-side-view.svg"
+    },
+    {
+      "id": "clothing/ruby",
+      "area": "clothing",
+      "name": "ruby",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/ruby.png",
+        "96": "/icons8-library/ios-filled/96/clothing/ruby.png"
+      },
+      "source": "https://icons8.com/icons/set/ruby--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/ruby.svg"
+    },
+    {
+      "id": "clothing/sandals",
+      "area": "clothing",
+      "name": "sandals",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/sandals.png",
+        "96": "/icons8-library/ios-filled/96/clothing/sandals.png"
+      },
+      "source": "https://icons8.com/icons/set/sandals--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/sandals.svg"
+    },
+    {
+      "id": "clothing/scarf",
+      "area": "clothing",
+      "name": "scarf",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/scarf.png",
+        "96": "/icons8-library/ios-filled/96/clothing/scarf.png"
+      },
+      "source": "https://icons8.com/icons/set/scarf--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/scarf.svg"
+    },
+    {
+      "id": "clothing/shirt",
+      "area": "clothing",
+      "name": "shirt",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/shirt.png",
+        "96": "/icons8-library/ios-filled/96/clothing/shirt.png"
+      },
+      "source": "https://icons8.com/icons/set/shirt--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/shirt.svg"
+    },
+    {
+      "id": "clothing/shoe-brush1",
+      "area": "clothing",
+      "name": "shoe-brush1",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/shoe-brush1.png",
+        "96": "/icons8-library/ios-filled/96/clothing/shoe-brush1.png"
+      },
+      "source": "https://icons8.com/icons/set/shoe-brush1--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/shoe-brush1.svg"
+    },
+    {
+      "id": "clothing/shoe-brush2",
+      "area": "clothing",
+      "name": "shoe-brush2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/shoe-brush2.png",
+        "96": "/icons8-library/ios-filled/96/clothing/shoe-brush2.png"
+      },
+      "source": "https://icons8.com/icons/set/shoe-brush2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/shoe-brush2.svg"
+    },
+    {
+      "id": "clothing/shoe-polish",
+      "area": "clothing",
+      "name": "shoe-polish",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/shoe-polish.png",
+        "96": "/icons8-library/ios-filled/96/clothing/shoe-polish.png"
+      },
+      "source": "https://icons8.com/icons/set/shoe-polish--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/shoe-polish.svg"
+    },
+    {
+      "id": "clothing/shoes",
+      "area": "clothing",
+      "name": "shoes",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/shoes.png",
+        "96": "/icons8-library/ios-filled/96/clothing/shoes.png"
+      },
+      "source": "https://icons8.com/icons/set/shoes--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/shoes.svg"
+    },
+    {
+      "id": "clothing/shorts",
+      "area": "clothing",
+      "name": "shorts",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/shorts.png",
+        "96": "/icons8-library/ios-filled/96/clothing/shorts.png"
+      },
+      "source": "https://icons8.com/icons/set/shorts--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/shorts.svg"
+    },
+    {
+      "id": "clothing/silver-ring",
+      "area": "clothing",
+      "name": "silver-ring",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/silver-ring.png",
+        "96": "/icons8-library/ios-filled/96/clothing/silver-ring.png"
+      },
+      "source": "https://icons8.com/icons/set/silver-ring--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/silver-ring.svg"
+    },
+    {
+      "id": "clothing/skirt",
+      "area": "clothing",
+      "name": "skirt",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/skirt.png",
+        "96": "/icons8-library/ios-filled/96/clothing/skirt.png"
+      },
+      "source": "https://icons8.com/icons/set/skirt--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/skirt.svg"
+    },
+    {
+      "id": "clothing/slip-dress",
+      "area": "clothing",
+      "name": "slip-dress",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/slip-dress.png",
+        "96": "/icons8-library/ios-filled/96/clothing/slip-dress.png"
+      },
+      "source": "https://icons8.com/icons/set/slip-dress--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/slip-dress.svg"
+    },
+    {
+      "id": "clothing/slippers",
+      "area": "clothing",
+      "name": "slippers",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/slippers.png",
+        "96": "/icons8-library/ios-filled/96/clothing/slippers.png"
+      },
+      "source": "https://icons8.com/icons/set/slippers--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/slippers.svg"
+    },
+    {
+      "id": "clothing/sneakers",
+      "area": "clothing",
+      "name": "sneakers",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/sneakers.png",
+        "96": "/icons8-library/ios-filled/96/clothing/sneakers.png"
+      },
+      "source": "https://icons8.com/icons/set/sneakers--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/sneakers.svg"
+    },
+    {
+      "id": "clothing/socks",
+      "area": "clothing",
+      "name": "socks",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/socks.png",
+        "96": "/icons8-library/ios-filled/96/clothing/socks.png"
+      },
+      "source": "https://icons8.com/icons/set/socks--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/socks.svg"
+    },
+    {
+      "id": "clothing/sparkling-diamond",
+      "area": "clothing",
+      "name": "sparkling-diamond",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/sparkling-diamond.png",
+        "96": "/icons8-library/ios-filled/96/clothing/sparkling-diamond.png"
+      },
+      "source": "https://icons8.com/icons/set/sparkling-diamond--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/sparkling-diamond.svg"
+    },
+    {
+      "id": "clothing/suit",
+      "area": "clothing",
+      "name": "suit",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/suit.png",
+        "96": "/icons8-library/ios-filled/96/clothing/suit.png"
+      },
+      "source": "https://icons8.com/icons/set/suit--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/suit.svg"
+    },
+    {
+      "id": "clothing/sun-glasses",
+      "area": "clothing",
+      "name": "sun-glasses",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/sun-glasses.png",
+        "96": "/icons8-library/ios-filled/96/clothing/sun-glasses.png"
+      },
+      "source": "https://icons8.com/icons/set/sun-glasses--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/sun-glasses.svg"
+    },
+    {
+      "id": "clothing/sweater",
+      "area": "clothing",
+      "name": "sweater",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/sweater.png",
+        "96": "/icons8-library/ios-filled/96/clothing/sweater.png"
+      },
+      "source": "https://icons8.com/icons/set/sweater--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/sweater.svg"
+    },
+    {
+      "id": "clothing/swimming-cap",
+      "area": "clothing",
+      "name": "swimming-cap",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/swimming-cap.png",
+        "96": "/icons8-library/ios-filled/96/clothing/swimming-cap.png"
+      },
+      "source": "https://icons8.com/icons/set/swimming-cap--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/swimming-cap.svg"
+    },
+    {
+      "id": "clothing/swimming-suit",
+      "area": "clothing",
+      "name": "swimming-suit",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/swimming-suit.png",
+        "96": "/icons8-library/ios-filled/96/clothing/swimming-suit.png"
+      },
+      "source": "https://icons8.com/icons/set/swimming-suit--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/swimming-suit.svg"
+    },
+    {
+      "id": "clothing/t-shirt",
+      "area": "clothing",
+      "name": "t-shirt",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/t-shirt.png",
+        "96": "/icons8-library/ios-filled/96/clothing/t-shirt.png"
+      },
+      "source": "https://icons8.com/icons/set/t-shirt--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/t-shirt.svg"
+    },
+    {
+      "id": "clothing/tap-shoe",
+      "area": "clothing",
+      "name": "tap-shoe",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/tap-shoe.png",
+        "96": "/icons8-library/ios-filled/96/clothing/tap-shoe.png"
+      },
+      "source": "https://icons8.com/icons/set/tap-shoe--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/tap-shoe.svg"
+    },
+    {
+      "id": "clothing/tie",
+      "area": "clothing",
+      "name": "tie",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/tie.png",
+        "96": "/icons8-library/ios-filled/96/clothing/tie.png"
+      },
+      "source": "https://icons8.com/icons/set/tie--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/tie.svg"
+    },
+    {
+      "id": "clothing/tights",
+      "area": "clothing",
+      "name": "tights",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/tights.png",
+        "96": "/icons8-library/ios-filled/96/clothing/tights.png"
+      },
+      "source": "https://icons8.com/icons/set/tights--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/tights.svg"
+    },
+    {
+      "id": "clothing/tracksuit",
+      "area": "clothing",
+      "name": "tracksuit",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/tracksuit.png",
+        "96": "/icons8-library/ios-filled/96/clothing/tracksuit.png"
+      },
+      "source": "https://icons8.com/icons/set/tracksuit--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/tracksuit.svg"
+    },
+    {
+      "id": "clothing/trainers",
+      "area": "clothing",
+      "name": "trainers",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/trainers.png",
+        "96": "/icons8-library/ios-filled/96/clothing/trainers.png"
+      },
+      "source": "https://icons8.com/icons/set/trainers--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/trainers.svg"
+    },
+    {
+      "id": "clothing/trousers",
+      "area": "clothing",
+      "name": "trousers",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/trousers.png",
+        "96": "/icons8-library/ios-filled/96/clothing/trousers.png"
+      },
+      "source": "https://icons8.com/icons/set/trousers--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/trousers.svg"
+    },
+    {
+      "id": "clothing/tumble-dry-high-heat",
+      "area": "clothing",
+      "name": "tumble-dry-high-heat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/tumble-dry-high-heat.png",
+        "96": "/icons8-library/ios-filled/96/clothing/tumble-dry-high-heat.png"
+      },
+      "source": "https://icons8.com/icons/set/tumble-dry-high-heat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/tumble-dry-high-heat.svg"
+    },
+    {
+      "id": "clothing/tumble-dry-low-heat",
+      "area": "clothing",
+      "name": "tumble-dry-low-heat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/tumble-dry-low-heat.png",
+        "96": "/icons8-library/ios-filled/96/clothing/tumble-dry-low-heat.png"
+      },
+      "source": "https://icons8.com/icons/set/tumble-dry-low-heat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/tumble-dry-low-heat.svg"
+    },
+    {
+      "id": "clothing/tumble-dry-medium-heat",
+      "area": "clothing",
+      "name": "tumble-dry-medium-heat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/tumble-dry-medium-heat.png",
+        "96": "/icons8-library/ios-filled/96/clothing/tumble-dry-medium-heat.png"
+      },
+      "source": "https://icons8.com/icons/set/tumble-dry-medium-heat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/tumble-dry-medium-heat.svg"
+    },
+    {
+      "id": "clothing/tumble-dry",
+      "area": "clothing",
+      "name": "tumble-dry",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/tumble-dry.png",
+        "96": "/icons8-library/ios-filled/96/clothing/tumble-dry.png"
+      },
+      "source": "https://icons8.com/icons/set/tumble-dry--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/tumble-dry.svg"
+    },
+    {
+      "id": "clothing/vegan-clothing",
+      "area": "clothing",
+      "name": "vegan-clothing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/vegan-clothing.png",
+        "96": "/icons8-library/ios-filled/96/clothing/vegan-clothing.png"
+      },
+      "source": "https://icons8.com/icons/set/vegan-clothing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/vegan-clothing.svg"
+    },
+    {
+      "id": "clothing/vegan-shoes",
+      "area": "clothing",
+      "name": "vegan-shoes",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/vegan-shoes.png",
+        "96": "/icons8-library/ios-filled/96/clothing/vegan-shoes.png"
+      },
+      "source": "https://icons8.com/icons/set/vegan-shoes--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/vegan-shoes.svg"
+    },
+    {
+      "id": "clothing/victoria-secret-angel",
+      "area": "clothing",
+      "name": "victoria-secret-angel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/victoria-secret-angel.png",
+        "96": "/icons8-library/ios-filled/96/clothing/victoria-secret-angel.png"
+      },
+      "source": "https://icons8.com/icons/set/victoria-secret-angel--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/victoria-secret-angel.svg"
+    },
+    {
+      "id": "clothing/vintage-glasses",
+      "area": "clothing",
+      "name": "vintage-glasses",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/vintage-glasses.png",
+        "96": "/icons8-library/ios-filled/96/clothing/vintage-glasses.png"
+      },
+      "source": "https://icons8.com/icons/set/vintage-glasses--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/vintage-glasses.svg"
+    },
+    {
+      "id": "clothing/watches-back-view",
+      "area": "clothing",
+      "name": "watches-back-view",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/watches-back-view.png",
+        "96": "/icons8-library/ios-filled/96/clothing/watches-back-view.png"
+      },
+      "source": "https://icons8.com/icons/set/watches-back-view--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/watches-back-view.svg"
+    },
+    {
+      "id": "clothing/watches-clasp",
+      "area": "clothing",
+      "name": "watches-clasp",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/watches-clasp.png",
+        "96": "/icons8-library/ios-filled/96/clothing/watches-clasp.png"
+      },
+      "source": "https://icons8.com/icons/set/watches-clasp--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/watches-clasp.svg"
+    },
+    {
+      "id": "clothing/watches-details",
+      "area": "clothing",
+      "name": "watches-details",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/watches-details.png",
+        "96": "/icons8-library/ios-filled/96/clothing/watches-details.png"
+      },
+      "source": "https://icons8.com/icons/set/watches-details--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/watches-details.svg"
+    },
+    {
+      "id": "clothing/watches-front-view",
+      "area": "clothing",
+      "name": "watches-front-view",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/watches-front-view.png",
+        "96": "/icons8-library/ios-filled/96/clothing/watches-front-view.png"
+      },
+      "source": "https://icons8.com/icons/set/watches-front-view--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/watches-front-view.svg"
+    },
+    {
+      "id": "clothing/watches-side-view",
+      "area": "clothing",
+      "name": "watches-side-view",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/watches-side-view.png",
+        "96": "/icons8-library/ios-filled/96/clothing/watches-side-view.png"
+      },
+      "source": "https://icons8.com/icons/set/watches-side-view--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/watches-side-view.svg"
+    },
+    {
+      "id": "clothing/wedding-dress",
+      "area": "clothing",
+      "name": "wedding-dress",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/wedding-dress.png",
+        "96": "/icons8-library/ios-filled/96/clothing/wedding-dress.png"
+      },
+      "source": "https://icons8.com/icons/set/wedding-dress--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/wedding-dress.svg"
+    },
+    {
+      "id": "clothing/winter-boots",
+      "area": "clothing",
+      "name": "winter-boots",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/winter-boots.png",
+        "96": "/icons8-library/ios-filled/96/clothing/winter-boots.png"
+      },
+      "source": "https://icons8.com/icons/set/winter-boots--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/winter-boots.svg"
+    },
+    {
+      "id": "clothing/women-shoe-back-view",
+      "area": "clothing",
+      "name": "women-shoe-back-view",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/women-shoe-back-view.png",
+        "96": "/icons8-library/ios-filled/96/clothing/women-shoe-back-view.png"
+      },
+      "source": "https://icons8.com/icons/set/women-shoe-back-view--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/women-shoe-back-view.svg"
+    },
+    {
+      "id": "clothing/women-shoe-details",
+      "area": "clothing",
+      "name": "women-shoe-details",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/women-shoe-details.png",
+        "96": "/icons8-library/ios-filled/96/clothing/women-shoe-details.png"
+      },
+      "source": "https://icons8.com/icons/set/women-shoe-details--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/women-shoe-details.svg"
+    },
+    {
+      "id": "clothing/women-shoe-diagonal-view",
+      "area": "clothing",
+      "name": "women-shoe-diagonal-view",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/women-shoe-diagonal-view.png",
+        "96": "/icons8-library/ios-filled/96/clothing/women-shoe-diagonal-view.png"
+      },
+      "source": "https://icons8.com/icons/set/women-shoe-diagonal-view--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/women-shoe-diagonal-view.svg"
+    },
+    {
+      "id": "clothing/women-shoe-front-view",
+      "area": "clothing",
+      "name": "women-shoe-front-view",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/women-shoe-front-view.png",
+        "96": "/icons8-library/ios-filled/96/clothing/women-shoe-front-view.png"
+      },
+      "source": "https://icons8.com/icons/set/women-shoe-front-view--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/women-shoe-front-view.svg"
+    },
+    {
+      "id": "clothing/women-shoe-side-view",
+      "area": "clothing",
+      "name": "women-shoe-side-view",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/women-shoe-side-view.png",
+        "96": "/icons8-library/ios-filled/96/clothing/women-shoe-side-view.png"
+      },
+      "source": "https://icons8.com/icons/set/women-shoe-side-view--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/women-shoe-side-view.svg"
+    },
+    {
+      "id": "clothing/women-shoe-sole-view",
+      "area": "clothing",
+      "name": "women-shoe-sole-view",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/women-shoe-sole-view.png",
+        "96": "/icons8-library/ios-filled/96/clothing/women-shoe-sole-view.png"
+      },
+      "source": "https://icons8.com/icons/set/women-shoe-sole-view--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/women-shoe-sole-view.svg"
+    },
+    {
+      "id": "clothing/women-shoes--v2",
+      "area": "clothing",
+      "name": "women-shoes--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/women-shoes--v2.png",
+        "96": "/icons8-library/ios-filled/96/clothing/women-shoes--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/women-shoes--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/women-shoes--v2.svg"
+    },
+    {
+      "id": "clothing/women-shoes",
+      "area": "clothing",
+      "name": "women-shoes",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/women-shoes.png",
+        "96": "/icons8-library/ios-filled/96/clothing/women-shoes.png"
+      },
+      "source": "https://icons8.com/icons/set/women-shoes--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/women-shoes.svg"
+    },
+    {
+      "id": "clothing/womens-blouse",
+      "area": "clothing",
+      "name": "womens-blouse",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/womens-blouse.png",
+        "96": "/icons8-library/ios-filled/96/clothing/womens-blouse.png"
+      },
+      "source": "https://icons8.com/icons/set/womens-blouse--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/womens-blouse.svg"
+    },
+    {
+      "id": "clothing/womens-pajama",
+      "area": "clothing",
+      "name": "womens-pajama",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/womens-pajama.png",
+        "96": "/icons8-library/ios-filled/96/clothing/womens-pajama.png"
+      },
+      "source": "https://icons8.com/icons/set/womens-pajama--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/womens-pajama.svg"
+    },
+    {
+      "id": "clothing/womens-shoe",
+      "area": "clothing",
+      "name": "womens-shoe",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/womens-shoe.png",
+        "96": "/icons8-library/ios-filled/96/clothing/womens-shoe.png"
+      },
+      "source": "https://icons8.com/icons/set/womens-shoe--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/womens-shoe.svg"
+    },
+    {
+      "id": "clothing/womens-suit--v2",
+      "area": "clothing",
+      "name": "womens-suit--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/womens-suit--v2.png",
+        "96": "/icons8-library/ios-filled/96/clothing/womens-suit--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/womens-suit--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/womens-suit--v2.svg"
+    },
+    {
+      "id": "clothing/womens-suit--v3",
+      "area": "clothing",
+      "name": "womens-suit--v3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/womens-suit--v3.png",
+        "96": "/icons8-library/ios-filled/96/clothing/womens-suit--v3.png"
+      },
+      "source": "https://icons8.com/icons/set/womens-suit--v3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/womens-suit--v3.svg"
+    },
+    {
+      "id": "clothing/womens-suit",
+      "area": "clothing",
+      "name": "womens-suit",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/womens-suit.png",
+        "96": "/icons8-library/ios-filled/96/clothing/womens-suit.png"
+      },
+      "source": "https://icons8.com/icons/set/womens-suit--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/womens-suit.svg"
+    },
+    {
+      "id": "clothing/womens-t-shirt",
+      "area": "clothing",
+      "name": "womens-t-shirt",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/womens-t-shirt.png",
+        "96": "/icons8-library/ios-filled/96/clothing/womens-t-shirt.png"
+      },
+      "source": "https://icons8.com/icons/set/womens-t-shirt--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/womens-t-shirt.svg"
+    },
+    {
+      "id": "clothing/worn-out-clothes",
+      "area": "clothing",
+      "name": "worn-out-clothes",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/worn-out-clothes.png",
+        "96": "/icons8-library/ios-filled/96/clothing/worn-out-clothes.png"
+      },
+      "source": "https://icons8.com/icons/set/worn-out-clothes--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/worn-out-clothes.svg"
+    },
+    {
+      "id": "clothing/wring",
+      "area": "clothing",
+      "name": "wring",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/wring.png",
+        "96": "/icons8-library/ios-filled/96/clothing/wring.png"
+      },
+      "source": "https://icons8.com/icons/set/wring--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/wring.svg"
+    },
+    {
+      "id": "clothing/zipper-details",
+      "area": "clothing",
+      "name": "zipper-details",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/clothing/zipper-details.png",
+        "96": "/icons8-library/ios-filled/96/clothing/zipper-details.png"
+      },
+      "source": "https://icons8.com/icons/set/zipper-details--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/clothing/zipper-details.svg"
     }
   ]
 }

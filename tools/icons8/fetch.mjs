@@ -121,12 +121,22 @@ if (resvg) {
   }
 } else {
   if (!listFile) throw new Error("Falta la lista: node fetch.mjs lista.txt");
+  const jobs = [];
   for (const line of readFileSync(listFile, "utf8").split(/\r?\n/)) {
     const [area, name] = line.trim().split(/\s+/);
     if (!area || area.startsWith("#")) continue;
     if (!NAME.test(area) || !ICON.test(name || "")) { failures.push(`línea inválida: ${line}`); continue; }
-    if (await processIcon(area, name, failures)) done++;
+    jobs.push([area, name]);
   }
+  // 4 descargas a la vez: rápido sin saturar el CDN de Icons8.
+  const CONCURRENCY = 4;
+  let next = 0;
+  await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
+    while (next < jobs.length) {
+      const [area, name] = jobs[next++];
+      if (await processIcon(area, name, failures)) done++;
+    }
+  }));
 }
 const total = writeManifest();
 const lic = join(OUT, "LICENSE-ICONS8.md");

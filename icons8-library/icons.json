@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 2324,
+  "count": 2332,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -27892,6 +27892,102 @@
       },
       "source": "https://icons8.com/icons/set/moose--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/emoji/moose.svg"
+    },
+    {
+      "id": "farming/drill",
+      "area": "farming",
+      "name": "drill",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/farming/drill.png",
+        "96": "/icons8-library/ios-filled/96/farming/drill.png"
+      },
+      "source": "https://icons8.com/icons/set/drill--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/farming/drill.svg"
+    },
+    {
+      "id": "farming/farm",
+      "area": "farming",
+      "name": "farm",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/farming/farm.png",
+        "96": "/icons8-library/ios-filled/96/farming/farm.png"
+      },
+      "source": "https://icons8.com/icons/set/farm--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/farming/farm.svg"
+    },
+    {
+      "id": "farming/feeding-chicken",
+      "area": "farming",
+      "name": "feeding-chicken",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/farming/feeding-chicken.png",
+        "96": "/icons8-library/ios-filled/96/farming/feeding-chicken.png"
+      },
+      "source": "https://icons8.com/icons/set/feeding-chicken--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/farming/feeding-chicken.svg"
+    },
+    {
+      "id": "farming/honeycombs",
+      "area": "farming",
+      "name": "honeycombs",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/farming/honeycombs.png",
+        "96": "/icons8-library/ios-filled/96/farming/honeycombs.png"
+      },
+      "source": "https://icons8.com/icons/set/honeycombs--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/farming/honeycombs.svg"
+    },
+    {
+      "id": "farming/pig-food",
+      "area": "farming",
+      "name": "pig-food",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/farming/pig-food.png",
+        "96": "/icons8-library/ios-filled/96/farming/pig-food.png"
+      },
+      "source": "https://icons8.com/icons/set/pig-food--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/farming/pig-food.svg"
+    },
+    {
+      "id": "farming/pitchfork",
+      "area": "farming",
+      "name": "pitchfork",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/farming/pitchfork.png",
+        "96": "/icons8-library/ios-filled/96/farming/pitchfork.png"
+      },
+      "source": "https://icons8.com/icons/set/pitchfork--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/farming/pitchfork.svg"
+    },
+    {
+      "id": "farming/plow",
+      "area": "farming",
+      "name": "plow",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/farming/plow.png",
+        "96": "/icons8-library/ios-filled/96/farming/plow.png"
+      },
+      "source": "https://icons8.com/icons/set/plow--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/farming/plow.svg"
+    },
+    {
+      "id": "farming/tractor",
+      "area": "farming",
+      "name": "tractor",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/farming/tractor.png",
+        "96": "/icons8-library/ios-filled/96/farming/tractor.png"
+      },
+      "source": "https://icons8.com/icons/set/tractor--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/farming/tractor.svg"
     }
   ]
 }

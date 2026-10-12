@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { COLOR_KEYS, PROPS, SHADOW_KEYS } from '../../supabase/functions/hashcod-shared-cloud/builder-model.ts';
 import { NAMES } from './tree.js';
+import Icon, { iconFor } from './Icons.jsx';
 
 // Right panel: content of the selected element plus its style for one state (desktop / tablet / mobile / hover). Values are checked with the very same
 // validators the server uses (PROPS), so nothing the panel accepts is dropped on save.
@@ -58,9 +59,9 @@ function Field({ f, value, onChange }) {
   </div>;
 }
 
-export default function Inspector({ site, node, state, setState, focusText, actions }) {
-  const textRef = useRef(null);
-  useEffect(() => { if (focusText && textRef.current) { textRef.current.focus(); textRef.current.select(); } }, [focusText]);
+export default function Inspector({ site, node, state, setState, focusText, actions, tab, setTab }) {
+  const textRef = useRef(null), [menu, setMenu] = useState(false);
+  useEffect(() => { if (focusText && textRef.current) { setTab('content'); setTimeout(() => { textRef.current?.focus(); textRef.current?.select(); }, 0); } }, [focusText]);   // eslint-disable-line
   const chipVars = Object.fromEntries(COLOR_KEYS.map(k => [`--chip-${k}`, site.tokens.colors[k]]));
   if (!node) return <aside className="hbd-inspector"><p className="hbd-muted">Selecciona un elemento en el lienzo.</p></aside>;
   const isRoot = node.t === 'main', a = node.a ?? {}, style = node.s?.[state] ?? {};
@@ -71,19 +72,24 @@ export default function Inspector({ site, node, state, setState, focusText, acti
     const url = await new Promise(res => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.readAsDataURL(file); });
     actions.attr(node.id, 'src', url);
   };
+  const hasContent = TEXT_TAGS.has(node.t) || node.t === 'a' || node.t === 'img';
   return <aside className="hbd-inspector" style={chipVars} aria-label="Propiedades del elemento">
     <header className="hbd-insp-head">
-      <strong>{NAMES[node.t] ?? node.t}</strong>
+      <span className="hbd-insp-icon"><Icon name={iconFor(node.t)} /></span><strong>{NAMES[node.t] ?? node.t}</strong>
       {!isRoot && <span className="hbd-insp-actions">
-        <button type="button" title="Subir" aria-label="Subir elemento" onClick={() => actions.shift(node.id, -1)}>↑</button>
-        <button type="button" title="Bajar" aria-label="Bajar elemento" onClick={() => actions.shift(node.id, 1)}>↓</button>
-        <button type="button" title="Seleccionar el padre" aria-label="Seleccionar el contenedor" onClick={() => actions.selectParent(node.id)}>⇱</button>
-        <button type="button" title="Duplicar (Ctrl+D)" aria-label="Duplicar elemento" onClick={() => actions.duplicate(node.id)}>⧉</button>
-        <button type="button" title="Eliminar (Supr)" aria-label="Eliminar elemento" className="hbd-danger" onClick={() => actions.remove(node.id)}>🗑</button>
+        <button type="button" title="Subir" aria-label="Subir elemento" onClick={() => actions.shift(node.id, -1)}><Icon name="up" size={16} /></button>
+        <button type="button" title="Bajar" aria-label="Bajar elemento" onClick={() => actions.shift(node.id, 1)}><Icon name="down" size={16} /></button>
+        <button type="button" title="Duplicar (Ctrl+D)" aria-label="Duplicar elemento" onClick={() => actions.duplicate(node.id)}><Icon name="copy" size={16} /></button>
+        <span className="hbd-menu"><button type="button" title="Más" aria-label="Más acciones" aria-haspopup="true" aria-expanded={menu} onClick={() => setMenu(m => !m)}><Icon name="more" size={16} /></button>
+          {menu && <div className="hbd-menu-list" role="menu"><button type="button" role="menuitem" onClick={() => { setMenu(false); actions.selectParent(node.id); }}>Seleccionar el contenedor</button></div>}</span>
+        <button type="button" title="Eliminar (Supr)" aria-label="Eliminar elemento" className="hbd-danger" onClick={() => actions.remove(node.id)}><Icon name="trash" size={16} /></button>
       </span>}
     </header>
-    <section className="hbd-group">
-      <h3>Contenido</h3>
+    <div className="hbd-tabs hbd-tabs-line" role="tablist" aria-label="Secciones del panel">
+      {[['content', 'Contenido'], ['style', 'Estilo'], ['advanced', 'Avanzado']].map(([k, n]) => <button key={k} type="button" role="tab" aria-selected={tab === k} data-on={tab === k ? 'true' : undefined} onClick={() => setTab(k)}>{n}</button>)}
+    </div>
+    {tab === 'content' && <section className="hbd-group">
+      {!hasContent && <p className="hbd-muted hbd-small">Este elemento es un contenedor: añade elementos dentro desde «Añadir» o arrástralos aquí.</p>}
       {TEXT_TAGS.has(node.t) && <label className="hbd-field"><span>Texto</span><textarea ref={textRef} rows={3} maxLength={5000} value={node.text ?? ''} onChange={e => actions.text(node.id, e.target.value)} /></label>}
       {node.t === 'a' && <>
         <label className="hbd-field"><span>Enlace (https://, #ancla, otra página.html, mailto:, tel:)</span><input type="text" value={a.href ?? ''} onChange={e => actions.attr(node.id, 'href', e.target.value)} placeholder="https://…" /></label>
@@ -94,14 +100,21 @@ export default function Inspector({ site, node, state, setState, focusText, acti
         <label className="hbd-field"><span>…o sube una (máx. 250 KB)</span><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={e => { fileToImage(e.target.files?.[0]); e.target.value = ''; }} /></label>
         <label className="hbd-field"><span>Texto alternativo</span><input type="text" maxLength={200} value={a.alt ?? ''} onChange={e => actions.attr(node.id, 'alt', e.target.value)} /></label>
       </>}
-      {!isRoot && <label className="hbd-field"><span>Ancla (id para enlaces #)</span><input type="text" maxLength={41} value={a.anchor ?? ''} onChange={e => actions.attr(node.id, 'anchor', e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ''))} /></label>}
-      {!isRoot && <label className="hbd-field"><span>Etiqueta accesible (aria-label)</span><input type="text" maxLength={120} value={a.label ?? ''} onChange={e => actions.attr(node.id, 'label', e.target.value)} /></label>}
-    </section>
-    <div className="hbd-states" role="tablist" aria-label="Estado del estilo">
-      {STATES.map(([k, name]) => <button key={k} type="button" role="tab" aria-selected={state === k} data-on={state === k ? 'true' : undefined} onClick={() => setState(k)}>{name}</button>)}
-    </div>
-    <p className="hbd-muted hbd-small">{state === 'base' ? 'Estilo base: se aplica en todas las pantallas.' : state === 'hover' ? 'Solo cuando el cursor pasa por encima.' : `Solo en pantallas de hasta ${state === 'tablet' ? '1024' : '640'} px: sobrescribe el estilo base.`}</p>
-    {GROUPS.filter(([name]) => name !== 'Imagen' || node.t === 'img').map(([name, fields]) => <section className="hbd-group" key={name}><h3>{name}</h3>
-      {fields.map(f => <Field key={state + node.id + f.k} f={f} value={style[f.k]} onChange={v => actions.style(node.id, state, f.k, v)} />)}</section>)}
+    </section>}
+    {tab === 'style' && <>
+      <div className="hbd-states" role="tablist" aria-label="Estado del estilo">
+        {STATES.map(([k, name]) => <button key={k} type="button" role="tab" aria-selected={state === k} data-on={state === k ? 'true' : undefined} onClick={() => setState(k)}>{name}</button>)}
+      </div>
+      <p className="hbd-muted hbd-small">{state === 'base' ? 'Estilo base: se aplica en todas las pantallas.' : state === 'hover' ? 'Solo cuando el cursor pasa por encima.' : `Solo en pantallas de hasta ${state === 'tablet' ? '1024' : '640'} px: sobrescribe el estilo base.`}</p>
+      {GROUPS.filter(([name]) => name !== 'Imagen' || node.t === 'img').map(([name, fields]) => <section className="hbd-group" key={name}><h3>{name}</h3>
+        {fields.map(f => <Field key={state + node.id + f.k} f={f} value={style[f.k]} onChange={v => actions.style(node.id, state, f.k, v)} />)}</section>)}
+    </>}
+    {tab === 'advanced' && <section className="hbd-group">
+      {!isRoot ? <>
+        <label className="hbd-field"><span>Ancla (id para enlaces #)</span><input type="text" maxLength={41} value={a.anchor ?? ''} onChange={e => actions.attr(node.id, 'anchor', e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ''))} /></label>
+        <label className="hbd-field"><span>Etiqueta accesible (aria-label)</span><input type="text" maxLength={120} value={a.label ?? ''} onChange={e => actions.attr(node.id, 'label', e.target.value)} /></label>
+      </> : <p className="hbd-muted hbd-small">La raíz de la página no tiene opciones avanzadas.</p>}
+      <p className="hbd-muted hbd-small">Etiqueta HTML: &lt;{node.t}&gt;. No se permiten scripts ni atributos personalizados.</p>
+    </section>}
   </aside>;
 }

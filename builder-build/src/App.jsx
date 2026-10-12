@@ -4,9 +4,10 @@ import { api, storageStatus } from './api.js';
 import Canvas, { drag } from './Canvas.jsx';
 import Inspector from './Inspector.jsx';
 import { ELEMENTS, SECTIONS, starterChildren } from './library.js';
-import { PreviewDialog, SitesDialog, UnlockDialog, VersionsDialog, mib } from './Dialogs.jsx';
+import { HelpDialog, PagesDialog, PreviewDialog, SitesDialog, UnlockDialog, VersionsDialog, mib } from './Dialogs.jsx';
 import { duplicate, find, insert, insertionPoint, label, sectionPoint, move, parentOf, reid, remove, shift, update } from './tree.js';
 import { zip } from './zip.js';
+import Icon from './Icons.jsx';
 
 const HISTORY = 100, SAVE_DELAY = 1200, LAST = 'hashcod-builder:last';
 const store = {
@@ -24,7 +25,7 @@ export default function App() {
   const [meta, setMeta] = useState(null);                              // { id, revision, name, publishedAt, ... }
   const [site, setSiteState] = useState(null);
   const [pageId, setPageId] = useState(null), [selId, setSelId] = useState(null), [device, setDevice] = useState('desktop'), [state, setState] = useState('base');
-  const [tab, setTab] = useState('add'), [save, setSave] = useState('saved'), [dialog, setDialog] = useState(null), [busy, setBusy] = useState(false);
+  const [tab, setTab] = useState('add'), [rtab, setRtab] = useState('content'), [zoom, setZoom] = useState('fit'), [dims, setDims] = useState({ width: 1280, scale: 1 }), [query, setQuery] = useState(''), [save, setSave] = useState('saved'), [dialog, setDialog] = useState(null), [busy, setBusy] = useState(false);
   const [storage, setStorage] = useState(null), [toast, setToast] = useState(''), [focusText, setFocusText] = useState(0), [versions, setVersions] = useState(null);
   const [exportOpen, setExportOpen] = useState(false), [, tick] = useState(0);
   const ref = useRef({ site: null, meta: null, undo: [], redo: [], dirty: false, saving: false, timer: 0, lastKey: '', lastAt: 0 });
@@ -208,57 +209,64 @@ export default function App() {
   const stateOf = d => (d === 'desktop' ? 'base' : d);
   const setDev = d => { setDevice(d); setState(s => (s === 'hover' ? s : stateOf(d))); };
 
+  const ICON = { columns2: 'grid', h1: 'heading', h2: 'subheading', p: 'text', img: 'image', ul: 'list', hr: 'divider' };
+  const q = query.trim().toLowerCase(), shown = list => list.filter(i => !q || i.name.toLowerCase().includes(q));
   const layers = (node, depth = 0) => <li key={node.id}>
     <button type="button" className="hbd-layer" data-on={node.id === sel.id ? 'true' : undefined} style={{ paddingLeft: 8 + depth * 14 }} onClick={() => setSelId(node.id)}>{label(node)}</button>
     {node.c?.length > 0 && <ul>{node.c.map(k => layers(k, depth + 1))}</ul>}
   </li>;
-  const palette = (list, section = false) => list.map(item => <button key={item.key} type="button" className="hbd-item" draggable
+  const tiles = (list, section = false, wide = false) => shown(list).map(item => <button key={item.key} type="button" className="hbd-item" data-wide={wide ? 'true' : undefined} draggable
     onDragStart={e => { drag.current = { make: item.make }; e.dataTransfer.effectAllowed = 'copy'; e.dataTransfer.setData('text/plain', item.name); }} onDragEnd={() => { drag.current = null; }}
-    onClick={() => insertNode(item.make(), section)}>{item.name}</button>);
+    onClick={() => insertNode(item.make(), section)}><Icon name={ICON[item.key] ?? item.key} size={22} /><span>{item.name}</span></button>);
+  const unpublished = !meta.publishedAt || r.dirty || save === 'dirty' || (meta.updatedAt && new Date(meta.updatedAt) - new Date(meta.publishedAt) > 2500);
+  const subtitle = !meta.publishedAt ? 'aún sin publicar' : unpublished ? 'cambios sin publicar' : 'sin cambios frente a lo publicado';
+  const elementTiles = tiles(ELEMENTS.filter(e => ['section', 'container', 'columns2', 'columns3'].includes(e.key)));
+  const contentTiles = tiles(ELEMENTS.filter(e => !['section', 'container', 'columns2', 'columns3'].includes(e.key)));
+  const sectionTiles = tiles(SECTIONS, true, true);
 
   return <div className="hbd-app" data-locked={save === 'locked' ? 'true' : undefined}>
     <header className="hbd-top">
-      <input className="hbd-name" aria-label="Nombre del sitio" value={site.name} maxLength={LIMITS.name} onChange={e => rename(e.target.value)} />
-      <button type="button" onClick={() => setDialog('sites')}>Mis sitios</button>
-      <span className="hbd-sep" />
-      <button type="button" aria-label="Deshacer" title="Deshacer (Ctrl+Z)" disabled={!r.undo.length} onClick={undo}>↶</button>
-      <button type="button" aria-label="Rehacer" title="Rehacer (Ctrl+Y)" disabled={!r.redo.length} onClick={redo}>↷</button>
-      <span className="hbd-sep" />
-      <div className="hbd-devices" role="group" aria-label="Tamaño de pantalla">{[['desktop', 'Escritorio'], ['tablet', 'Tablet'], ['mobile', 'Móvil']].map(([k, n]) => <button key={k} type="button" data-on={device === k ? 'true' : undefined} aria-pressed={device === k} onClick={() => setDev(k)}>{n}</button>)}</div>
+      <button type="button" className="hbd-pill" onClick={() => setDialog('pages')}><Icon name="arrowLeft" size={18} /> Páginas</button>
+      <div className="hbd-title"><input className="hbd-name" aria-label="Nombre del sitio" value={site.name} maxLength={LIMITS.name} onChange={e => rename(e.target.value)} />
+        <small>{page.name} · {subtitle}</small></div>
+      <span className="hbd-grow" />
+      <div className="hbd-group-box" role="group" aria-label="Tamaño de pantalla">{[['desktop', 'Escritorio'], ['tablet', 'Tablet'], ['mobile', 'Móvil']].map(([k, n]) => <button key={k} type="button" title={n} aria-label={n} data-on={device === k ? 'true' : undefined} aria-pressed={device === k} onClick={() => setDev(k)}><Icon name={k} size={20} /></button>)}</div>
+      <select className="hbd-zoom" aria-label="Zoom del lienzo" value={zoom} onChange={e => setZoom(e.target.value)}>
+        <option value="fit">Ajustar</option><option value="1">100 %</option><option value="0.75">75 %</option><option value="0.5">50 %</option><option value="0.25">25 %</option></select>
+      <div className="hbd-group-box"><button type="button" aria-label="Deshacer" title="Deshacer (Ctrl+Z)" disabled={!r.undo.length} onClick={undo}><Icon name="undo" size={20} /></button>
+        <button type="button" aria-label="Rehacer" title="Rehacer (Ctrl+Y)" disabled={!r.redo.length} onClick={redo}><Icon name="redo" size={20} /></button></div>
       <span className="hbd-grow" />
       <span className="hbd-save" data-state={save} role="status">{SAVE_TEXT[save]}</span>
-      {save === 'conflict' && <button type="button" onClick={() => switchSite(meta.id)}>Recargar</button>}
-      {save === 'locked' && <button type="button" className="hbd-primary" onClick={() => setDialog('unlock')}>Desbloquear</button>}
-      <button type="button" onClick={() => setDialog('preview')}>Vista previa</button>
-      <div className="hbd-menu"><button type="button" aria-haspopup="true" aria-expanded={exportOpen} onClick={() => setExportOpen(o => !o)}>Exportar ▾</button>
+      {save === 'conflict' && <button type="button" className="hbd-pill" onClick={() => switchSite(meta.id)}>Recargar</button>}
+      {save === 'locked' && <button type="button" className="hbd-pill" onClick={() => setDialog('unlock')}>Desbloquear</button>}
+      <span className="hbd-state-text">{meta.publishedAt ? 'Publicado' : 'Borrador'}</span>
+      <button type="button" className="hbd-pill" onClick={showVersions}><Icon name="clock" size={18} /> Versiones</button>
+      <div className="hbd-menu"><button type="button" className="hbd-pill" aria-haspopup="true" aria-expanded={exportOpen} onClick={() => setExportOpen(o => !o)}><Icon name="share" size={18} /> Compartir</button>
         {exportOpen && <div className="hbd-menu-list" role="menu">
           <button type="button" role="menuitem" onClick={exportPage}>Esta página (.html)</button>
           <button type="button" role="menuitem" onClick={exportZip}>Todo el sitio (.zip)</button>
           <button type="button" role="menuitem" onClick={exportJson}>Copia editable (.json)</button></div>}</div>
-      <button type="button" className="hbd-primary" onClick={showVersions}>Publicar</button>
+      <button type="button" className="hbd-pill hbd-square" aria-label="Vista previa" title="Vista previa" onClick={() => setDialog('preview')}><Icon name="eye" size={20} /></button>
+      <button type="button" className="hbd-pill hbd-square" aria-label="Ayuda" title="Ayuda y atajos" onClick={() => setDialog('help')}><Icon name="help" size={20} /></button>
+      <button type="button" className="hbd-publish" disabled={busy || (!!meta.publishedAt && !unpublished)} onClick={publish}>Publicar</button>
     </header>
     <div className="hbd-body">
       <nav className="hbd-left" aria-label="Herramientas">
-        <div className="hbd-tabs" role="tablist">{[['add', 'Añadir'], ['layers', 'Capas'], ['pages', 'Páginas'], ['design', 'Diseño']].map(([k, n]) => <button key={k} type="button" role="tab" aria-selected={tab === k} data-on={tab === k ? 'true' : undefined} onClick={() => setTab(k)}>{n}</button>)}</div>
+        <div className="hbd-tabs hbd-tabs-line" role="tablist">{[['add', 'Añadir'], ['layers', 'Estructura'], ['design', 'Diseño']].map(([k, n]) => <button key={k} type="button" role="tab" aria-selected={tab === k} data-on={tab === k ? 'true' : undefined} onClick={() => setTab(k)}>{n}</button>)}</div>
         <div className="hbd-panel">
-          {tab === 'add' && <><h3>Elementos</h3><div className="hbd-items">{palette(ELEMENTS)}</div><h3>Secciones listas</h3><div className="hbd-items hbd-items-wide">{palette(SECTIONS, true)}</div>
+          {tab === 'add' && <>
+            <label className="hbd-search"><Icon name="search" size={16} /><input type="search" placeholder="Buscar elementos o secciones…" aria-label="Buscar elementos o secciones" value={query} onChange={e => setQuery(e.target.value)} /></label>
+            {elementTiles.length > 0 && <><h3>Diseño</h3><div className="hbd-items">{elementTiles}</div></>}
+            {contentTiles.length > 0 && <><h3>Contenido</h3><div className="hbd-items">{contentTiles}</div></>}
+            {sectionTiles.length > 0 && <><h3>Secciones listas</h3><div className="hbd-items hbd-items-wide">{sectionTiles}</div></>}
+            {!elementTiles.length && !contentTiles.length && !sectionTiles.length && <p className="hbd-muted">Nada coincide con «{query}».</p>}
             <p className="hbd-muted hbd-small">Haz clic para añadir en la selección o arrastra al lienzo.</p></>}
           {tab === 'layers' && <ul className="hbd-layers">{layers(page.root)}</ul>}
-          {tab === 'pages' && <>
-            <ul className="hbd-pages">{site.pages.map(p => <li key={p.id} data-on={p.id === page.id ? 'true' : undefined}>
-              <button type="button" onClick={() => { setPageId(p.id); setSelId(p.root.id); }}>{p.name}<small>{p.slug}.html</small></button>
-              <button type="button" aria-label={`Duplicar ${p.name}`} onClick={() => dupPage(p.id)}>⧉</button>
-              <button type="button" aria-label={`Eliminar ${p.name}`} disabled={site.pages.length < 2} onClick={() => removePage(p.id)}>🗑</button></li>)}</ul>
-            <button type="button" onClick={addPage}>Añadir página</button>
-            <h3>Esta página</h3>
-            <label className="hbd-field"><span>Nombre</span><input value={page.name} maxLength={LIMITS.name} onChange={e => patchPage(page.id, { name: e.target.value })} /></label>
-            <label className="hbd-field"><span>Archivo (slug)</span><input value={page.slug} maxLength={60} onChange={e => { const v = e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '').replace(/^-+/, ''); if (v && !site.pages.some(p => p.id !== page.id && p.slug === v)) patchPage(page.id, { slug: v }); }} /></label>
-            <label className="hbd-field"><span>Título SEO</span><input value={page.title} maxLength={120} onChange={e => patchPage(page.id, { title: e.target.value })} /></label>
-            <label className="hbd-field"><span>Descripción</span><textarea rows={3} value={page.description} maxLength={300} onChange={e => patchPage(page.id, { description: e.target.value })} /></label></>}
           {tab === 'design' && <>
             <h3>Colores del sitio</h3>
             {COLOR_KEYS.map(k => <label className="hbd-field hbd-inline" key={k}><span>{{ primary: 'Principal', text: 'Texto', bg: 'Fondo', surface: 'Superficie', muted: 'Texto suave', accent: 'Acento' }[k]}</span>
               <input type="color" value={site.tokens.colors[k]} onChange={e => setToken({ colors: { [k]: e.target.value } })} /></label>)}
+            <h3>Tipografía y forma</h3>
             <label className="hbd-field"><span>Tipografía</span><select value={site.tokens.font} onChange={e => setToken({ font: e.target.value })}>{Object.keys(FONTS).map(f => <option key={f} value={f}>{f}</option>)}</select></label>
             <label className="hbd-field"><span>Redondeo base: {site.tokens.radius}px</span><input type="range" min="0" max="32" value={site.tokens.radius} onChange={e => setToken({ radius: Number(e.target.value) })} /></label>
             <label className="hbd-check"><input type="checkbox" checked={site.tokens.dark} onChange={e => setToken({ dark: e.target.checked })} /> Tema oscuro</label>
@@ -271,14 +279,17 @@ export default function App() {
         </div>
       </nav>
       <main className="hbd-main">
-        <Canvas site={site} page={page} selId={sel.id} device={device} onSelect={id => { setSelId(id); }} onDropItem={onDropItem} onEditText={id => { setSelId(id); setFocusText(n => n + 1); }} />
+        <Canvas site={site} page={page} selId={sel.id} device={device} zoom={zoom} onScale={(width, scale) => setDims(d => (d.width === width && d.scale === scale ? d : { width, scale }))} onSelect={id => { setSelId(id); }} onDropItem={onDropItem} onEditText={id => { setSelId(id); setFocusText(n => n + 1); }} />
+        <span className="hbd-badge" aria-live="off">{dims.width} px · {Math.round(dims.scale * 100)} %</span>
       </main>
-      <Inspector site={site} node={sel} state={state} setState={setState} focusText={focusText} actions={actions} />
+      <Inspector site={site} node={sel} state={state} setState={setState} focusText={focusText} actions={actions} tab={rtab} setTab={setRtab} />
     </div>
     {toast && <div className="hbd-toast" role="status">{toast}</div>}
+    {dialog === 'pages' && <PagesDialog site={site} pageId={page.id} onClose={() => setDialog(null)} onPick={id => { const p = site.pages.find(x => x.id === id); setPageId(id); setSelId(p.root.id); }} onAdd={addPage} onDuplicate={dupPage} onRemove={removePage} onPatch={patchPage} onSites={() => setDialog('sites')} />}
     {dialog === 'sites' && <SitesDialog sites={sites} currentId={meta.id} busy={busy} onClose={() => setDialog(null)} onOpen={switchSite} onCreate={createSite} onDelete={deleteSite} onImport={importBackup} />}
     {dialog === 'versions' && versions && <VersionsDialog meta={meta} info={versions} busy={busy} onClose={() => setDialog(null)} onPublish={publish} onRestore={restore} />}
     {dialog === 'unlock' && <UnlockDialog storage={storage} onClose={() => setDialog(null)} onUnlocked={s => { setStorage(s); setSave(v => (v === 'locked' ? 'dirty' : v)); schedule(200); }} />}
     {dialog === 'preview' && <PreviewDialog site={site} page={page} onClose={() => setDialog(null)} />}
+    {dialog === 'help' && <HelpDialog onClose={() => setDialog(null)} />}
   </div>;
 }

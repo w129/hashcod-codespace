@@ -91,3 +91,30 @@ export function PreviewDialog({ site, page, onClose }) {
     <div className="hbd-preview"><iframe title="Vista previa" sandbox="" srcDoc={renderDocument(site, page)} style={{ width }} /></div>
   </Modal>;
 }
+
+export function PagesDialog({ site, pageId, onClose, onPick, onAdd, onDuplicate, onRemove, onPatch, onSites }) {
+  const page = site.pages.find(p => p.id === pageId) ?? site.pages[0];
+  const slug = v => { const s = v.toLowerCase().replace(/[^a-z0-9-]/g, '').replace(/^-+/, ''); if (s && !site.pages.some(p => p.id !== page.id && p.slug === s)) onPatch(page.id, { slug: s }); };
+  return <Modal title="Páginas del sitio" onClose={onClose}>
+    <ul className="hbd-list">{site.pages.map(p => <li key={p.id} data-current={p.id === page.id ? 'true' : undefined}>
+      <div><strong>{p.name}</strong><small>{p.slug}.html</small></div>
+      <span><button type="button" disabled={p.id === page.id} onClick={() => onPick(p.id)}>{p.id === page.id ? 'Abierta' : 'Abrir'}</button>
+        <button type="button" aria-label={`Duplicar ${p.name}`} onClick={() => onDuplicate(p.id)}>Duplicar</button>
+        <button type="button" aria-label={`Eliminar ${p.name}`} disabled={site.pages.length < 2} onClick={() => onRemove(p.id)}>Eliminar</button></span></li>)}</ul>
+    <h3 className="hbd-h3">Ajustes de «{page.name}»</h3>
+    <label className="hbd-field"><span>Nombre</span><input value={page.name} maxLength={80} onChange={e => onPatch(page.id, { name: e.target.value })} /></label>
+    <label className="hbd-field"><span>Archivo (slug)</span><input value={page.slug} maxLength={60} onChange={e => slug(e.target.value)} /></label>
+    <label className="hbd-field"><span>Título SEO</span><input value={page.title} maxLength={120} onChange={e => onPatch(page.id, { title: e.target.value })} /></label>
+    <label className="hbd-field"><span>Descripción</span><textarea rows={2} value={page.description} maxLength={300} onChange={e => onPatch(page.id, { description: e.target.value })} /></label>
+    <footer><button type="button" className="hbd-primary" disabled={site.pages.length >= 20} onClick={onAdd}>Añadir página</button><button type="button" onClick={onSites}>Mis sitios…</button><button type="button" onClick={onClose}>Listo</button></footer>
+  </Modal>;
+}
+
+export function HelpDialog({ onClose }) {
+  const rows = [['Ctrl + Z / Ctrl + Y', 'Deshacer / rehacer'], ['Ctrl + S', 'Guardar ahora'], ['Ctrl + D', 'Duplicar el elemento'], ['Supr', 'Eliminar el elemento'], ['Doble clic', 'Editar el texto en el panel'], ['Arrastrar', 'Mover elementos o soltar nuevos en el lienzo']];
+  return <Modal title="Ayuda y atajos" onClose={onClose}>
+    <p>El lienzo es la página real: elige un elemento, cámbialo a la derecha y usa los botones de pantalla (escritorio, tablet, móvil) para ver y ajustar cada tamaño. El borrador se guarda solo.</p>
+    <table className="hbd-keys"><tbody>{rows.map(([k, v]) => <tr key={k}><th scope="row"><kbd>{k}</kbd></th><td>{v}</td></tr>)}</tbody></table>
+    <footer><button type="button" className="hbd-primary" onClick={onClose}>Entendido</button></footer>
+  </Modal>;
+}

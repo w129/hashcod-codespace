@@ -105,14 +105,16 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     assert.equal(await canvas.locator('hr').count(), hrs + 1, 'dropping a palette item on the canvas inserts it');
     // --- per-breakpoint style: mobile font size of the selected h1
     await canvas.locator('h1').first().click();
+    await f.locator('.hbd-inspector [role=tab]', { hasText: 'Estilo' }).click();
+    if (process.env.HASHCOD_BUILDER_SCREENSHOT) await page.screenshot({ path: process.env.HASHCOD_BUILDER_SCREENSHOT });
     await f.locator('.hbd-states button', { hasText: 'Móvil' }).click();
     await f.locator('.hbd-field', { hasText: 'Tamaño' }).locator('input[type=text]').fill('20px');
     await f.locator('.hbd-field', { hasText: 'Tamaño' }).locator('input[type=text]').press('Enter');
-    await f.locator('.hbd-devices button', { hasText: 'Móvil' }).click();
+    await f.locator('.hbd-group-box button[aria-label="Móvil"]').click();
     await sleep(300);
     const mobileSize = await canvas.locator('h1').first().evaluate(el => getComputedStyle(el).fontSize);
     assert.equal(mobileSize, '20px', 'mobile override applies in the mobile canvas');
-    await f.locator('.hbd-devices button', { hasText: 'Escritorio' }).click();
+    await f.locator('.hbd-group-box button[aria-label="Escritorio"]').click();
     await sleep(300);
     assert.equal(await canvas.locator('h1').first().evaluate(el => getComputedStyle(el).fontSize), '56px', 'desktop keeps the base size');
     // invalid values are refused locally
@@ -134,21 +136,23 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const f2 = page.frameLocator('#d5BuilderTool iframe'), canvas2 = f2.frameLocator('iframe.hbd-frame');
     await canvas2.locator('h1', { hasText: 'Titular editado' }).waitFor({ timeout: 20000 });
     // --- publish + versions
-    await f2.locator('button', { hasText: 'Publicar' }).first().click();
-    await f2.locator('.hbd-modal button', { hasText: 'Publicar borrador actual' }).click();
+    await f2.locator('.hbd-publish').click();
     await f2.locator('.hbd-toast', { hasText: 'Versión publicada' }).waitFor();
+    await f2.locator('button', { hasText: 'Versiones' }).click();
+    await f2.locator('.hbd-modal li', { hasText: 'Publicada actualmente' }).waitFor();
+    await f2.locator('.hbd-modal button[aria-label="Cerrar"]').click();
     assert.ok([...sites.values()][0].published, 'publish stored a stable version');
     // --- export a page as HTML: standalone, no scripts
-    await f2.locator('button', { hasText: 'Exportar' }).click();
+    await f2.locator('button', { hasText: 'Compartir' }).click();
     const [dl] = await Promise.all([page.waitForEvent('download'), f2.locator('[role=menuitem]', { hasText: 'Esta página' }).click()]);
     const html = fs.readFileSync(await dl.path(), 'utf8');
     assert(html.startsWith('<!doctype html>') && html.includes('Titular editado') && !/<script/i.test(html), 'exported page is standalone HTML without scripts');
-    const [zdl] = await Promise.all([page.waitForEvent('download'), (async () => { await f2.locator('button', { hasText: 'Exportar' }).click(); await f2.locator('[role=menuitem]', { hasText: '.zip' }).click(); })()]);
+    const [zdl] = await Promise.all([page.waitForEvent('download'), (async () => { await f2.locator('button', { hasText: 'Compartir' }).click(); await f2.locator('[role=menuitem]', { hasText: '.zip' }).click(); })()]);
     const zipPath = path.join(os.tmpdir(), 'builder-test-' + process.pid + '.zip'); await zdl.saveAs(zipPath);
     assert.equal(execFileSync('python3', ['-c', "import zipfile,sys;z=zipfile.ZipFile(sys.argv[1]);assert z.testzip() is None;print(','.join(sorted(z.namelist())))", zipPath], { encoding: 'utf8' }).trim(), 'index.html,inicio.html', 'ZIP is valid and has index.html');
     fs.unlinkSync(zipPath);
     // --- preview dialog renders the document without scripts
-    await f2.locator('button', { hasText: 'Vista previa' }).click();
+    await f2.locator('button[aria-label="Vista previa"]').click();
     await f2.frameLocator('.hbd-modal iframe').locator('h1', { hasText: 'Titular editado' }).waitFor();
     await f2.locator('.hbd-modal button[aria-label="Cerrar"]').click();
 
@@ -169,11 +173,13 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     assert(JSON.stringify([...sites.values()][0].draft).includes('Titular Titular Titular'), 'the pending edit was saved after unlocking');
 
     // --- my sites dialog: create a second site, switch, delete
-    await f2.locator('button', { hasText: 'Mis sitios' }).click();
+    await f2.locator('button', { hasText: 'Páginas' }).first().click();
+    await f2.locator('.hbd-modal button', { hasText: 'Mis sitios' }).click();
     await f2.locator('.hbd-modal button', { hasText: 'Nuevo sitio' }).click();
     await f2.locator('.hbd-modal').waitFor({ state: 'detached' });
     assert.equal(sites.size, 2);
-    await f2.locator('button', { hasText: 'Mis sitios' }).click();
+    await f2.locator('button', { hasText: 'Páginas' }).first().click();
+    await f2.locator('.hbd-modal button', { hasText: 'Mis sitios' }).click();
     await f2.locator('.hbd-modal li').first().locator('button', { hasText: 'Borrar' }).click();
     await f2.locator('.hbd-modal button', { hasText: 'Confirmar borrado' }).click();
     await sleep(600); assert.equal(sites.size, 1);

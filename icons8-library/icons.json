@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 5369,
+  "count": 5534,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -64432,6 +64432,1986 @@
       },
       "source": "https://icons8.com/icons/set/window-bug--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/programming/window-bug.svg"
+    },
+    {
+      "id": "science/abacus",
+      "area": "science",
+      "name": "abacus",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/abacus.png",
+        "96": "/icons8-library/ios-filled/96/science/abacus.png"
+      },
+      "source": "https://icons8.com/icons/set/abacus--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/abacus.svg"
+    },
+    {
+      "id": "science/abscissa",
+      "area": "science",
+      "name": "abscissa",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/abscissa.png",
+        "96": "/icons8-library/ios-filled/96/science/abscissa.png"
+      },
+      "source": "https://icons8.com/icons/set/abscissa--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/abscissa.svg"
+    },
+    {
+      "id": "science/add-book",
+      "area": "science",
+      "name": "add-book",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/add-book.png",
+        "96": "/icons8-library/ios-filled/96/science/add-book.png"
+      },
+      "source": "https://icons8.com/icons/set/add-book--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/add-book.svg"
+    },
+    {
+      "id": "science/ai-using--v2",
+      "area": "science",
+      "name": "ai-using--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/ai-using--v2.png",
+        "96": "/icons8-library/ios-filled/96/science/ai-using--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/ai-using--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/ai-using--v2.svg"
+    },
+    {
+      "id": "science/ai-using",
+      "area": "science",
+      "name": "ai-using",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/ai-using.png",
+        "96": "/icons8-library/ios-filled/96/science/ai-using.png"
+      },
+      "source": "https://icons8.com/icons/set/ai-using--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/ai-using.svg"
+    },
+    {
+      "id": "science/airodynamic",
+      "area": "science",
+      "name": "airodynamic",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/airodynamic.png",
+        "96": "/icons8-library/ios-filled/96/science/airodynamic.png"
+      },
+      "source": "https://icons8.com/icons/set/airodynamic--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/airodynamic.svg"
+    },
+    {
+      "id": "science/alcohol-burner",
+      "area": "science",
+      "name": "alcohol-burner",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/alcohol-burner.png",
+        "96": "/icons8-library/ios-filled/96/science/alcohol-burner.png"
+      },
+      "source": "https://icons8.com/icons/set/alcohol-burner--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/alcohol-burner.svg"
+    },
+    {
+      "id": "science/anki",
+      "area": "science",
+      "name": "anki",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/anki.png",
+        "96": "/icons8-library/ios-filled/96/science/anki.png"
+      },
+      "source": "https://icons8.com/icons/set/anki--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/anki.svg"
+    },
+    {
+      "id": "science/approximately-equal",
+      "area": "science",
+      "name": "approximately-equal",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/approximately-equal.png",
+        "96": "/icons8-library/ios-filled/96/science/approximately-equal.png"
+      },
+      "source": "https://icons8.com/icons/set/approximately-equal--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/approximately-equal.svg"
+    },
+    {
+      "id": "science/approximately-not-equal-2",
+      "area": "science",
+      "name": "approximately-not-equal-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/approximately-not-equal-2.png",
+        "96": "/icons8-library/ios-filled/96/science/approximately-not-equal-2.png"
+      },
+      "source": "https://icons8.com/icons/set/approximately-not-equal-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/approximately-not-equal-2.svg"
+    },
+    {
+      "id": "science/artificial-intelligence",
+      "area": "science",
+      "name": "artificial-intelligence",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/artificial-intelligence.png",
+        "96": "/icons8-library/ios-filled/96/science/artificial-intelligence.png"
+      },
+      "source": "https://icons8.com/icons/set/artificial-intelligence--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/artificial-intelligence.svg"
+    },
+    {
+      "id": "science/astrolabe",
+      "area": "science",
+      "name": "astrolabe",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/astrolabe.png",
+        "96": "/icons8-library/ios-filled/96/science/astrolabe.png"
+      },
+      "source": "https://icons8.com/icons/set/astrolabe--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/astrolabe.svg"
+    },
+    {
+      "id": "science/average-math",
+      "area": "science",
+      "name": "average-math",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/average-math.png",
+        "96": "/icons8-library/ios-filled/96/science/average-math.png"
+      },
+      "source": "https://icons8.com/icons/set/average-math--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/average-math.svg"
+    },
+    {
+      "id": "science/batch-assign",
+      "area": "science",
+      "name": "batch-assign",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/batch-assign.png",
+        "96": "/icons8-library/ios-filled/96/science/batch-assign.png"
+      },
+      "source": "https://icons8.com/icons/set/batch-assign--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/batch-assign.svg"
+    },
+    {
+      "id": "science/benzene-ring",
+      "area": "science",
+      "name": "benzene-ring",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/benzene-ring.png",
+        "96": "/icons8-library/ios-filled/96/science/benzene-ring.png"
+      },
+      "source": "https://icons8.com/icons/set/benzene-ring--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/benzene-ring.svg"
+    },
+    {
+      "id": "science/biology-book",
+      "area": "science",
+      "name": "biology-book",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/biology-book.png",
+        "96": "/icons8-library/ios-filled/96/science/biology-book.png"
+      },
+      "source": "https://icons8.com/icons/set/biology-book--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/biology-book.svg"
+    },
+    {
+      "id": "science/book-and-pencil",
+      "area": "science",
+      "name": "book-and-pencil",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/book-and-pencil.png",
+        "96": "/icons8-library/ios-filled/96/science/book-and-pencil.png"
+      },
+      "source": "https://icons8.com/icons/set/book-and-pencil--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/book-and-pencil.svg"
+    },
+    {
+      "id": "science/book-philosophy",
+      "area": "science",
+      "name": "book-philosophy",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/book-philosophy.png",
+        "96": "/icons8-library/ios-filled/96/science/book-philosophy.png"
+      },
+      "source": "https://icons8.com/icons/set/book-philosophy--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/book-philosophy.svg"
+    },
+    {
+      "id": "science/book-reading",
+      "area": "science",
+      "name": "book-reading",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/book-reading.png",
+        "96": "/icons8-library/ios-filled/96/science/book-reading.png"
+      },
+      "source": "https://icons8.com/icons/set/book-reading--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/book-reading.svg"
+    },
+    {
+      "id": "science/book-stack",
+      "area": "science",
+      "name": "book-stack",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/book-stack.png",
+        "96": "/icons8-library/ios-filled/96/science/book-stack.png"
+      },
+      "source": "https://icons8.com/icons/set/book-stack--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/book-stack.svg"
+    },
+    {
+      "id": "science/book",
+      "area": "science",
+      "name": "book",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/book.png",
+        "96": "/icons8-library/ios-filled/96/science/book.png"
+      },
+      "source": "https://icons8.com/icons/set/book--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/book.svg"
+    },
+    {
+      "id": "science/books",
+      "area": "science",
+      "name": "books",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/books.png",
+        "96": "/icons8-library/ios-filled/96/science/books.png"
+      },
+      "source": "https://icons8.com/icons/set/books--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/books.svg"
+    },
+    {
+      "id": "science/borrow-book",
+      "area": "science",
+      "name": "borrow-book",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/borrow-book.png",
+        "96": "/icons8-library/ios-filled/96/science/borrow-book.png"
+      },
+      "source": "https://icons8.com/icons/set/borrow-book--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/borrow-book.svg"
+    },
+    {
+      "id": "science/bouncing-ball",
+      "area": "science",
+      "name": "bouncing-ball",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/bouncing-ball.png",
+        "96": "/icons8-library/ios-filled/96/science/bouncing-ball.png"
+      },
+      "source": "https://icons8.com/icons/set/bouncing-ball--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/bouncing-ball.svg"
+    },
+    {
+      "id": "science/broken-pencil",
+      "area": "science",
+      "name": "broken-pencil",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/broken-pencil.png",
+        "96": "/icons8-library/ios-filled/96/science/broken-pencil.png"
+      },
+      "source": "https://icons8.com/icons/set/broken-pencil--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/broken-pencil.svg"
+    },
+    {
+      "id": "science/bunsen-burner",
+      "area": "science",
+      "name": "bunsen-burner",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/bunsen-burner.png",
+        "96": "/icons8-library/ios-filled/96/science/bunsen-burner.png"
+      },
+      "source": "https://icons8.com/icons/set/bunsen-burner--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/bunsen-burner.svg"
+    },
+    {
+      "id": "science/calculate",
+      "area": "science",
+      "name": "calculate",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/calculate.png",
+        "96": "/icons8-library/ios-filled/96/science/calculate.png"
+      },
+      "source": "https://icons8.com/icons/set/calculate--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/calculate.svg"
+    },
+    {
+      "id": "science/calculator",
+      "area": "science",
+      "name": "calculator",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/calculator.png",
+        "96": "/icons8-library/ios-filled/96/science/calculator.png"
+      },
+      "source": "https://icons8.com/icons/set/calculator--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/calculator.svg"
+    },
+    {
+      "id": "science/chemistry-book",
+      "area": "science",
+      "name": "chemistry-book",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/chemistry-book.png",
+        "96": "/icons8-library/ios-filled/96/science/chemistry-book.png"
+      },
+      "source": "https://icons8.com/icons/set/chemistry-book--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/chemistry-book.svg"
+    },
+    {
+      "id": "science/classroom",
+      "area": "science",
+      "name": "classroom",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/classroom.png",
+        "96": "/icons8-library/ios-filled/96/science/classroom.png"
+      },
+      "source": "https://icons8.com/icons/set/classroom--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/classroom.svg"
+    },
+    {
+      "id": "science/congruent-symbol",
+      "area": "science",
+      "name": "congruent-symbol",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/congruent-symbol.png",
+        "96": "/icons8-library/ios-filled/96/science/congruent-symbol.png"
+      },
+      "source": "https://icons8.com/icons/set/congruent-symbol--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/congruent-symbol.svg"
+    },
+    {
+      "id": "science/contract",
+      "area": "science",
+      "name": "contract",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/contract.png",
+        "96": "/icons8-library/ios-filled/96/science/contract.png"
+      },
+      "source": "https://icons8.com/icons/set/contract--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/contract.svg"
+    },
+    {
+      "id": "science/copy-off",
+      "area": "science",
+      "name": "copy-off",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/copy-off.png",
+        "96": "/icons8-library/ios-filled/96/science/copy-off.png"
+      },
+      "source": "https://icons8.com/icons/set/copy-off--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/copy-off.svg"
+    },
+    {
+      "id": "science/cosine",
+      "area": "science",
+      "name": "cosine",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/cosine.png",
+        "96": "/icons8-library/ios-filled/96/science/cosine.png"
+      },
+      "source": "https://icons8.com/icons/set/cosine--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/cosine.svg"
+    },
+    {
+      "id": "science/course-assign",
+      "area": "science",
+      "name": "course-assign",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/course-assign.png",
+        "96": "/icons8-library/ios-filled/96/science/course-assign.png"
+      },
+      "source": "https://icons8.com/icons/set/course-assign--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/course-assign.svg"
+    },
+    {
+      "id": "science/courses",
+      "area": "science",
+      "name": "courses",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/courses.png",
+        "96": "/icons8-library/ios-filled/96/science/courses.png"
+      },
+      "source": "https://icons8.com/icons/set/courses--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/courses.svg"
+    },
+    {
+      "id": "science/critical-thinking",
+      "area": "science",
+      "name": "critical-thinking",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/critical-thinking.png",
+        "96": "/icons8-library/ios-filled/96/science/critical-thinking.png"
+      },
+      "source": "https://icons8.com/icons/set/critical-thinking--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/critical-thinking.svg"
+    },
+    {
+      "id": "science/curly-brackets",
+      "area": "science",
+      "name": "curly-brackets",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/curly-brackets.png",
+        "96": "/icons8-library/ios-filled/96/science/curly-brackets.png"
+      },
+      "source": "https://icons8.com/icons/set/curly-brackets--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/curly-brackets.svg"
+    },
+    {
+      "id": "science/curriculum",
+      "area": "science",
+      "name": "curriculum",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/curriculum.png",
+        "96": "/icons8-library/ios-filled/96/science/curriculum.png"
+      },
+      "source": "https://icons8.com/icons/set/curriculum--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/curriculum.svg"
+    },
+    {
+      "id": "science/deg",
+      "area": "science",
+      "name": "deg",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/deg.png",
+        "96": "/icons8-library/ios-filled/96/science/deg.png"
+      },
+      "source": "https://icons8.com/icons/set/deg--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/deg.svg"
+    },
+    {
+      "id": "science/diploma",
+      "area": "science",
+      "name": "diploma",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/diploma.png",
+        "96": "/icons8-library/ios-filled/96/science/diploma.png"
+      },
+      "source": "https://icons8.com/icons/set/diploma--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/diploma.svg"
+    },
+    {
+      "id": "science/dna-helix",
+      "area": "science",
+      "name": "dna-helix",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/dna-helix.png",
+        "96": "/icons8-library/ios-filled/96/science/dna-helix.png"
+      },
+      "source": "https://icons8.com/icons/set/dna-helix--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/dna-helix.svg"
+    },
+    {
+      "id": "science/e-learning",
+      "area": "science",
+      "name": "e-learning",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/e-learning.png",
+        "96": "/icons8-library/ios-filled/96/science/e-learning.png"
+      },
+      "source": "https://icons8.com/icons/set/e-learning--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/e-learning.svg"
+    },
+    {
+      "id": "science/eclipse",
+      "area": "science",
+      "name": "eclipse",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/eclipse.png",
+        "96": "/icons8-library/ios-filled/96/science/eclipse.png"
+      },
+      "source": "https://icons8.com/icons/set/eclipse--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/eclipse.svg"
+    },
+    {
+      "id": "science/education",
+      "area": "science",
+      "name": "education",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/education.png",
+        "96": "/icons8-library/ios-filled/96/science/education.png"
+      },
+      "source": "https://icons8.com/icons/set/education--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/education.svg"
+    },
+    {
+      "id": "science/elective",
+      "area": "science",
+      "name": "elective",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/elective.png",
+        "96": "/icons8-library/ios-filled/96/science/elective.png"
+      },
+      "source": "https://icons8.com/icons/set/elective--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/elective.svg"
+    },
+    {
+      "id": "science/electrolyser",
+      "area": "science",
+      "name": "electrolyser",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/electrolyser.png",
+        "96": "/icons8-library/ios-filled/96/science/electrolyser.png"
+      },
+      "source": "https://icons8.com/icons/set/electrolyser--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/electrolyser.svg"
+    },
+    {
+      "id": "science/empty-test-tube",
+      "area": "science",
+      "name": "empty-test-tube",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/empty-test-tube.png",
+        "96": "/icons8-library/ios-filled/96/science/empty-test-tube.png"
+      },
+      "source": "https://icons8.com/icons/set/empty-test-tube--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/empty-test-tube.svg"
+    },
+    {
+      "id": "science/eppendorf",
+      "area": "science",
+      "name": "eppendorf",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/eppendorf.png",
+        "96": "/icons8-library/ios-filled/96/science/eppendorf.png"
+      },
+      "source": "https://icons8.com/icons/set/eppendorf--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/eppendorf.svg"
+    },
+    {
+      "id": "science/equal-sign-2",
+      "area": "science",
+      "name": "equal-sign-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/equal-sign-2.png",
+        "96": "/icons8-library/ios-filled/96/science/equal-sign-2.png"
+      },
+      "source": "https://icons8.com/icons/set/equal-sign-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/equal-sign-2.svg"
+    },
+    {
+      "id": "science/equivalent",
+      "area": "science",
+      "name": "equivalent",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/equivalent.png",
+        "96": "/icons8-library/ios-filled/96/science/equivalent.png"
+      },
+      "source": "https://icons8.com/icons/set/equivalent--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/equivalent.svg"
+    },
+    {
+      "id": "science/eukaryotic-cells",
+      "area": "science",
+      "name": "eukaryotic-cells",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/eukaryotic-cells.png",
+        "96": "/icons8-library/ios-filled/96/science/eukaryotic-cells.png"
+      },
+      "source": "https://icons8.com/icons/set/eukaryotic-cells--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/eukaryotic-cells.svg"
+    },
+    {
+      "id": "science/exam",
+      "area": "science",
+      "name": "exam",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/exam.png",
+        "96": "/icons8-library/ios-filled/96/science/exam.png"
+      },
+      "source": "https://icons8.com/icons/set/exam--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/exam.svg"
+    },
+    {
+      "id": "science/flip-chart",
+      "area": "science",
+      "name": "flip-chart",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/flip-chart.png",
+        "96": "/icons8-library/ios-filled/96/science/flip-chart.png"
+      },
+      "source": "https://icons8.com/icons/set/flip-chart--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/flip-chart.svg"
+    },
+    {
+      "id": "science/flying-motarboard",
+      "area": "science",
+      "name": "flying-motarboard",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/flying-motarboard.png",
+        "96": "/icons8-library/ios-filled/96/science/flying-motarboard.png"
+      },
+      "source": "https://icons8.com/icons/set/flying-motarboard--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/flying-motarboard.svg"
+    },
+    {
+      "id": "science/formula-fx",
+      "area": "science",
+      "name": "formula-fx",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/formula-fx.png",
+        "96": "/icons8-library/ios-filled/96/science/formula-fx.png"
+      },
+      "source": "https://icons8.com/icons/set/formula-fx--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/formula-fx.svg"
+    },
+    {
+      "id": "science/frequency-f",
+      "area": "science",
+      "name": "frequency-f",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/frequency-f.png",
+        "96": "/icons8-library/ios-filled/96/science/frequency-f.png"
+      },
+      "source": "https://icons8.com/icons/set/frequency-f--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/frequency-f.svg"
+    },
+    {
+      "id": "science/geography",
+      "area": "science",
+      "name": "geography",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/geography.png",
+        "96": "/icons8-library/ios-filled/96/science/geography.png"
+      },
+      "source": "https://icons8.com/icons/set/geography--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/geography.svg"
+    },
+    {
+      "id": "science/glossary",
+      "area": "science",
+      "name": "glossary",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/glossary.png",
+        "96": "/icons8-library/ios-filled/96/science/glossary.png"
+      },
+      "source": "https://icons8.com/icons/set/glossary--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/glossary.svg"
+    },
+    {
+      "id": "science/gpa-calculator",
+      "area": "science",
+      "name": "gpa-calculator",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/gpa-calculator.png",
+        "96": "/icons8-library/ios-filled/96/science/gpa-calculator.png"
+      },
+      "source": "https://icons8.com/icons/set/gpa-calculator--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/gpa-calculator.svg"
+    },
+    {
+      "id": "science/grades",
+      "area": "science",
+      "name": "grades",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/grades.png",
+        "96": "/icons8-library/ios-filled/96/science/grades.png"
+      },
+      "source": "https://icons8.com/icons/set/grades--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/grades.svg"
+    },
+    {
+      "id": "science/graduation-cap",
+      "area": "science",
+      "name": "graduation-cap",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/graduation-cap.png",
+        "96": "/icons8-library/ios-filled/96/science/graduation-cap.png"
+      },
+      "source": "https://icons8.com/icons/set/graduation-cap--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/graduation-cap.svg"
+    },
+    {
+      "id": "science/graduation-scroll",
+      "area": "science",
+      "name": "graduation-scroll",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/graduation-scroll.png",
+        "96": "/icons8-library/ios-filled/96/science/graduation-scroll.png"
+      },
+      "source": "https://icons8.com/icons/set/graduation-scroll--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/graduation-scroll.svg"
+    },
+    {
+      "id": "science/graph-clique",
+      "area": "science",
+      "name": "graph-clique",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/graph-clique.png",
+        "96": "/icons8-library/ios-filled/96/science/graph-clique.png"
+      },
+      "source": "https://icons8.com/icons/set/graph-clique--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/graph-clique.svg"
+    },
+    {
+      "id": "science/h2o-molecule",
+      "area": "science",
+      "name": "h2o-molecule",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/h2o-molecule.png",
+        "96": "/icons8-library/ios-filled/96/science/h2o-molecule.png"
+      },
+      "source": "https://icons8.com/icons/set/h2o-molecule--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/h2o-molecule.svg"
+    },
+    {
+      "id": "science/history-book",
+      "area": "science",
+      "name": "history-book",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/history-book.png",
+        "96": "/icons8-library/ios-filled/96/science/history-book.png"
+      },
+      "source": "https://icons8.com/icons/set/history-book--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/history-book.svg"
+    },
+    {
+      "id": "science/homework",
+      "area": "science",
+      "name": "homework",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/homework.png",
+        "96": "/icons8-library/ios-filled/96/science/homework.png"
+      },
+      "source": "https://icons8.com/icons/set/homework--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/homework.svg"
+    },
+    {
+      "id": "science/hygrometer",
+      "area": "science",
+      "name": "hygrometer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/hygrometer.png",
+        "96": "/icons8-library/ios-filled/96/science/hygrometer.png"
+      },
+      "source": "https://icons8.com/icons/set/hygrometer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/hygrometer.svg"
+    },
+    {
+      "id": "science/infinity-large",
+      "area": "science",
+      "name": "infinity-large",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/infinity-large.png",
+        "96": "/icons8-library/ios-filled/96/science/infinity-large.png"
+      },
+      "source": "https://icons8.com/icons/set/infinity-large--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/infinity-large.svg"
+    },
+    {
+      "id": "science/infinity",
+      "area": "science",
+      "name": "infinity",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/infinity.png",
+        "96": "/icons8-library/ios-filled/96/science/infinity.png"
+      },
+      "source": "https://icons8.com/icons/set/infinity--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/infinity.svg"
+    },
+    {
+      "id": "science/informatics-book",
+      "area": "science",
+      "name": "informatics-book",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/informatics-book.png",
+        "96": "/icons8-library/ios-filled/96/science/informatics-book.png"
+      },
+      "source": "https://icons8.com/icons/set/informatics-book--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/informatics-book.svg"
+    },
+    {
+      "id": "science/informatics",
+      "area": "science",
+      "name": "informatics",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/informatics.png",
+        "96": "/icons8-library/ios-filled/96/science/informatics.png"
+      },
+      "source": "https://icons8.com/icons/set/informatics--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/informatics.svg"
+    },
+    {
+      "id": "science/interactive-whiteboard",
+      "area": "science",
+      "name": "interactive-whiteboard",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/interactive-whiteboard.png",
+        "96": "/icons8-library/ios-filled/96/science/interactive-whiteboard.png"
+      },
+      "source": "https://icons8.com/icons/set/interactive-whiteboard--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/interactive-whiteboard.svg"
+    },
+    {
+      "id": "science/klein-bottle",
+      "area": "science",
+      "name": "klein-bottle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/klein-bottle.png",
+        "96": "/icons8-library/ios-filled/96/science/klein-bottle.png"
+      },
+      "source": "https://icons8.com/icons/set/klein-bottle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/klein-bottle.svg"
+    },
+    {
+      "id": "science/knowledge-sharing",
+      "area": "science",
+      "name": "knowledge-sharing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/knowledge-sharing.png",
+        "96": "/icons8-library/ios-filled/96/science/knowledge-sharing.png"
+      },
+      "source": "https://icons8.com/icons/set/knowledge-sharing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/knowledge-sharing.svg"
+    },
+    {
+      "id": "science/lab-items",
+      "area": "science",
+      "name": "lab-items",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/lab-items.png",
+        "96": "/icons8-library/ios-filled/96/science/lab-items.png"
+      },
+      "source": "https://icons8.com/icons/set/lab-items--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/lab-items.svg"
+    },
+    {
+      "id": "science/laboratory",
+      "area": "science",
+      "name": "laboratory",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/laboratory.png",
+        "96": "/icons8-library/ios-filled/96/science/laboratory.png"
+      },
+      "source": "https://icons8.com/icons/set/laboratory--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/laboratory.svg"
+    },
+    {
+      "id": "science/learn-information",
+      "area": "science",
+      "name": "learn-information",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/learn-information.png",
+        "96": "/icons8-library/ios-filled/96/science/learn-information.png"
+      },
+      "source": "https://icons8.com/icons/set/learn-information--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/learn-information.svg"
+    },
+    {
+      "id": "science/length",
+      "area": "science",
+      "name": "length",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/length.png",
+        "96": "/icons8-library/ios-filled/96/science/length.png"
+      },
+      "source": "https://icons8.com/icons/set/length--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/length.svg"
+    },
+    {
+      "id": "science/less-or-equal-2",
+      "area": "science",
+      "name": "less-or-equal-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/less-or-equal-2.png",
+        "96": "/icons8-library/ios-filled/96/science/less-or-equal-2.png"
+      },
+      "source": "https://icons8.com/icons/set/less-or-equal-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/less-or-equal-2.svg"
+    },
+    {
+      "id": "science/less-or-equal",
+      "area": "science",
+      "name": "less-or-equal",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/less-or-equal.png",
+        "96": "/icons8-library/ios-filled/96/science/less-or-equal.png"
+      },
+      "source": "https://icons8.com/icons/set/less-or-equal--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/less-or-equal.svg"
+    },
+    {
+      "id": "science/less-than-2",
+      "area": "science",
+      "name": "less-than-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/less-than-2.png",
+        "96": "/icons8-library/ios-filled/96/science/less-than-2.png"
+      },
+      "source": "https://icons8.com/icons/set/less-than-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/less-than-2.svg"
+    },
+    {
+      "id": "science/less-than",
+      "area": "science",
+      "name": "less-than",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/less-than.png",
+        "96": "/icons8-library/ios-filled/96/science/less-than.png"
+      },
+      "source": "https://icons8.com/icons/set/less-than--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/less-than.svg"
+    },
+    {
+      "id": "science/library",
+      "area": "science",
+      "name": "library",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/library.png",
+        "96": "/icons8-library/ios-filled/96/science/library.png"
+      },
+      "source": "https://icons8.com/icons/set/library--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/library.svg"
+    },
+    {
+      "id": "science/literature--v2",
+      "area": "science",
+      "name": "literature--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/literature--v2.png",
+        "96": "/icons8-library/ios-filled/96/science/literature--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/literature--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/literature--v2.svg"
+    },
+    {
+      "id": "science/literature",
+      "area": "science",
+      "name": "literature",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/literature.png",
+        "96": "/icons8-library/ios-filled/96/science/literature.png"
+      },
+      "source": "https://icons8.com/icons/set/literature--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/literature.svg"
+    },
+    {
+      "id": "science/math-book",
+      "area": "science",
+      "name": "math-book",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/math-book.png",
+        "96": "/icons8-library/ios-filled/96/science/math-book.png"
+      },
+      "source": "https://icons8.com/icons/set/math-book--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/math-book.svg"
+    },
+    {
+      "id": "science/math",
+      "area": "science",
+      "name": "math",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/math.png",
+        "96": "/icons8-library/ios-filled/96/science/math.png"
+      },
+      "source": "https://icons8.com/icons/set/math--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/math.svg"
+    },
+    {
+      "id": "science/mba",
+      "area": "science",
+      "name": "mba",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/mba.png",
+        "96": "/icons8-library/ios-filled/96/science/mba.png"
+      },
+      "source": "https://icons8.com/icons/set/mba--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/mba.svg"
+    },
+    {
+      "id": "science/micrometer",
+      "area": "science",
+      "name": "micrometer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/micrometer.png",
+        "96": "/icons8-library/ios-filled/96/science/micrometer.png"
+      },
+      "source": "https://icons8.com/icons/set/micrometer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/micrometer.svg"
+    },
+    {
+      "id": "science/minus-2-math",
+      "area": "science",
+      "name": "minus-2-math",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/minus-2-math.png",
+        "96": "/icons8-library/ios-filled/96/science/minus-2-math.png"
+      },
+      "source": "https://icons8.com/icons/set/minus-2-math--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/minus-2-math.svg"
+    },
+    {
+      "id": "science/mold",
+      "area": "science",
+      "name": "mold",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/mold.png",
+        "96": "/icons8-library/ios-filled/96/science/mold.png"
+      },
+      "source": "https://icons8.com/icons/set/mold--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/mold.svg"
+    },
+    {
+      "id": "science/more-or-equal-2",
+      "area": "science",
+      "name": "more-or-equal-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/more-or-equal-2.png",
+        "96": "/icons8-library/ios-filled/96/science/more-or-equal-2.png"
+      },
+      "source": "https://icons8.com/icons/set/more-or-equal-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/more-or-equal-2.svg"
+    },
+    {
+      "id": "science/more-than-2",
+      "area": "science",
+      "name": "more-than-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/more-than-2.png",
+        "96": "/icons8-library/ios-filled/96/science/more-than-2.png"
+      },
+      "source": "https://icons8.com/icons/set/more-than-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/more-than-2.svg"
+    },
+    {
+      "id": "science/motarboard",
+      "area": "science",
+      "name": "motarboard",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/motarboard.png",
+        "96": "/icons8-library/ios-filled/96/science/motarboard.png"
+      },
+      "source": "https://icons8.com/icons/set/motarboard--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/motarboard.svg"
+    },
+    {
+      "id": "science/no-parabens",
+      "area": "science",
+      "name": "no-parabens",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/no-parabens.png",
+        "96": "/icons8-library/ios-filled/96/science/no-parabens.png"
+      },
+      "source": "https://icons8.com/icons/set/no-parabens--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/no-parabens.svg"
+    },
+    {
+      "id": "science/no-sulfats",
+      "area": "science",
+      "name": "no-sulfats",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/no-sulfats.png",
+        "96": "/icons8-library/ios-filled/96/science/no-sulfats.png"
+      },
+      "source": "https://icons8.com/icons/set/no-sulfats--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/no-sulfats.svg"
+    },
+    {
+      "id": "science/not-equal-2",
+      "area": "science",
+      "name": "not-equal-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/not-equal-2.png",
+        "96": "/icons8-library/ios-filled/96/science/not-equal-2.png"
+      },
+      "source": "https://icons8.com/icons/set/not-equal-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/not-equal-2.svg"
+    },
+    {
+      "id": "science/not-equal",
+      "area": "science",
+      "name": "not-equal",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/not-equal.png",
+        "96": "/icons8-library/ios-filled/96/science/not-equal.png"
+      },
+      "source": "https://icons8.com/icons/set/not-equal--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/not-equal.svg"
+    },
+    {
+      "id": "science/null-symbol",
+      "area": "science",
+      "name": "null-symbol",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/null-symbol.png",
+        "96": "/icons8-library/ios-filled/96/science/null-symbol.png"
+      },
+      "source": "https://icons8.com/icons/set/null-symbol--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/null-symbol.svg"
+    },
+    {
+      "id": "science/online-group-studying",
+      "area": "science",
+      "name": "online-group-studying",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/online-group-studying.png",
+        "96": "/icons8-library/ios-filled/96/science/online-group-studying.png"
+      },
+      "source": "https://icons8.com/icons/set/online-group-studying--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/online-group-studying.svg"
+    },
+    {
+      "id": "science/percentage2",
+      "area": "science",
+      "name": "percentage2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/percentage2.png",
+        "96": "/icons8-library/ios-filled/96/science/percentage2.png"
+      },
+      "source": "https://icons8.com/icons/set/percentage2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/percentage2.svg"
+    },
+    {
+      "id": "science/ph-meter",
+      "area": "science",
+      "name": "ph-meter",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/ph-meter.png",
+        "96": "/icons8-library/ios-filled/96/science/ph-meter.png"
+      },
+      "source": "https://icons8.com/icons/set/ph-meter--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/ph-meter.svg"
+    },
+    {
+      "id": "science/philosophy-book",
+      "area": "science",
+      "name": "philosophy-book",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/philosophy-book.png",
+        "96": "/icons8-library/ios-filled/96/science/philosophy-book.png"
+      },
+      "source": "https://icons8.com/icons/set/philosophy-book--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/philosophy-book.svg"
+    },
+    {
+      "id": "science/physics-book",
+      "area": "science",
+      "name": "physics-book",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/physics-book.png",
+        "96": "/icons8-library/ios-filled/96/science/physics-book.png"
+      },
+      "source": "https://icons8.com/icons/set/physics-book--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/physics-book.svg"
+    },
+    {
+      "id": "science/physics",
+      "area": "science",
+      "name": "physics",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/physics.png",
+        "96": "/icons8-library/ios-filled/96/science/physics.png"
+      },
+      "source": "https://icons8.com/icons/set/physics--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/physics.svg"
+    },
+    {
+      "id": "science/plasma-ball",
+      "area": "science",
+      "name": "plasma-ball",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/plasma-ball.png",
+        "96": "/icons8-library/ios-filled/96/science/plasma-ball.png"
+      },
+      "source": "https://icons8.com/icons/set/plasma-ball--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/plasma-ball.svg"
+    },
+    {
+      "id": "science/plasmid",
+      "area": "science",
+      "name": "plasmid",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/plasmid.png",
+        "96": "/icons8-library/ios-filled/96/science/plasmid.png"
+      },
+      "source": "https://icons8.com/icons/set/plasmid--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/plasmid.svg"
+    },
+    {
+      "id": "science/plus-2-math",
+      "area": "science",
+      "name": "plus-2-math",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/plus-2-math.png",
+        "96": "/icons8-library/ios-filled/96/science/plus-2-math.png"
+      },
+      "source": "https://icons8.com/icons/set/plus-2-math--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/plus-2-math.svg"
+    },
+    {
+      "id": "science/plus-slash-minus",
+      "area": "science",
+      "name": "plus-slash-minus",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/plus-slash-minus.png",
+        "96": "/icons8-library/ios-filled/96/science/plus-slash-minus.png"
+      },
+      "source": "https://icons8.com/icons/set/plus-slash-minus--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/plus-slash-minus.svg"
+    },
+    {
+      "id": "science/polarize",
+      "area": "science",
+      "name": "polarize",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/polarize.png",
+        "96": "/icons8-library/ios-filled/96/science/polarize.png"
+      },
+      "source": "https://icons8.com/icons/set/polarize--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/polarize.svg"
+    },
+    {
+      "id": "science/prepositions-around",
+      "area": "science",
+      "name": "prepositions-around",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/prepositions-around.png",
+        "96": "/icons8-library/ios-filled/96/science/prepositions-around.png"
+      },
+      "source": "https://icons8.com/icons/set/prepositions-around--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/prepositions-around.svg"
+    },
+    {
+      "id": "science/prepositions-behind",
+      "area": "science",
+      "name": "prepositions-behind",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/prepositions-behind.png",
+        "96": "/icons8-library/ios-filled/96/science/prepositions-behind.png"
+      },
+      "source": "https://icons8.com/icons/set/prepositions-behind--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/prepositions-behind.svg"
+    },
+    {
+      "id": "science/prepositions-between",
+      "area": "science",
+      "name": "prepositions-between",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/prepositions-between.png",
+        "96": "/icons8-library/ios-filled/96/science/prepositions-between.png"
+      },
+      "source": "https://icons8.com/icons/set/prepositions-between--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/prepositions-between.svg"
+    },
+    {
+      "id": "science/prepositions-in-front-on",
+      "area": "science",
+      "name": "prepositions-in-front-on",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/prepositions-in-front-on.png",
+        "96": "/icons8-library/ios-filled/96/science/prepositions-in-front-on.png"
+      },
+      "source": "https://icons8.com/icons/set/prepositions-in-front-on--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/prepositions-in-front-on.svg"
+    },
+    {
+      "id": "science/prepositions-in",
+      "area": "science",
+      "name": "prepositions-in",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/prepositions-in.png",
+        "96": "/icons8-library/ios-filled/96/science/prepositions-in.png"
+      },
+      "source": "https://icons8.com/icons/set/prepositions-in--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/prepositions-in.svg"
+    },
+    {
+      "id": "science/prepositions-next-to",
+      "area": "science",
+      "name": "prepositions-next-to",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/prepositions-next-to.png",
+        "96": "/icons8-library/ios-filled/96/science/prepositions-next-to.png"
+      },
+      "source": "https://icons8.com/icons/set/prepositions-next-to--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/prepositions-next-to.svg"
+    },
+    {
+      "id": "science/prepositions-on",
+      "area": "science",
+      "name": "prepositions-on",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/prepositions-on.png",
+        "96": "/icons8-library/ios-filled/96/science/prepositions-on.png"
+      },
+      "source": "https://icons8.com/icons/set/prepositions-on--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/prepositions-on.svg"
+    },
+    {
+      "id": "science/prepositions-over",
+      "area": "science",
+      "name": "prepositions-over",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/prepositions-over.png",
+        "96": "/icons8-library/ios-filled/96/science/prepositions-over.png"
+      },
+      "source": "https://icons8.com/icons/set/prepositions-over--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/prepositions-over.svg"
+    },
+    {
+      "id": "science/prepositions-through",
+      "area": "science",
+      "name": "prepositions-through",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/prepositions-through.png",
+        "96": "/icons8-library/ios-filled/96/science/prepositions-through.png"
+      },
+      "source": "https://icons8.com/icons/set/prepositions-through--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/prepositions-through.svg"
+    },
+    {
+      "id": "science/prepositions-under",
+      "area": "science",
+      "name": "prepositions-under",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/prepositions-under.png",
+        "96": "/icons8-library/ios-filled/96/science/prepositions-under.png"
+      },
+      "source": "https://icons8.com/icons/set/prepositions-under--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/prepositions-under.svg"
+    },
+    {
+      "id": "science/probability-collision",
+      "area": "science",
+      "name": "probability-collision",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/probability-collision.png",
+        "96": "/icons8-library/ios-filled/96/science/probability-collision.png"
+      },
+      "source": "https://icons8.com/icons/set/probability-collision--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/probability-collision.svg"
+    },
+    {
+      "id": "science/quiz",
+      "area": "science",
+      "name": "quiz",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/quiz.png",
+        "96": "/icons8-library/ios-filled/96/science/quiz.png"
+      },
+      "source": "https://icons8.com/icons/set/quiz--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/quiz.svg"
+    },
+    {
+      "id": "science/radius",
+      "area": "science",
+      "name": "radius",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/radius.png",
+        "96": "/icons8-library/ios-filled/96/science/radius.png"
+      },
+      "source": "https://icons8.com/icons/set/radius--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/radius.svg"
+    },
+    {
+      "id": "science/reading-ebook",
+      "area": "science",
+      "name": "reading-ebook",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/reading-ebook.png",
+        "96": "/icons8-library/ios-filled/96/science/reading-ebook.png"
+      },
+      "source": "https://icons8.com/icons/set/reading-ebook--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/reading-ebook.svg"
+    },
+    {
+      "id": "science/reading",
+      "area": "science",
+      "name": "reading",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/reading.png",
+        "96": "/icons8-library/ios-filled/96/science/reading.png"
+      },
+      "source": "https://icons8.com/icons/set/reading--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/reading.svg"
+    },
+    {
+      "id": "science/refractometer",
+      "area": "science",
+      "name": "refractometer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/refractometer.png",
+        "96": "/icons8-library/ios-filled/96/science/refractometer.png"
+      },
+      "source": "https://icons8.com/icons/set/refractometer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/refractometer.svg"
+    },
+    {
+      "id": "science/remove-book",
+      "area": "science",
+      "name": "remove-book",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/remove-book.png",
+        "96": "/icons8-library/ios-filled/96/science/remove-book.png"
+      },
+      "source": "https://icons8.com/icons/set/remove-book--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/remove-book.svg"
+    },
+    {
+      "id": "science/report-card",
+      "area": "science",
+      "name": "report-card",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/report-card.png",
+        "96": "/icons8-library/ios-filled/96/science/report-card.png"
+      },
+      "source": "https://icons8.com/icons/set/report-card--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/report-card.svg"
+    },
+    {
+      "id": "science/rising-edge",
+      "area": "science",
+      "name": "rising-edge",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/rising-edge.png",
+        "96": "/icons8-library/ios-filled/96/science/rising-edge.png"
+      },
+      "source": "https://icons8.com/icons/set/rising-edge--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/rising-edge.svg"
+    },
+    {
+      "id": "science/scales",
+      "area": "science",
+      "name": "scales",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/scales.png",
+        "96": "/icons8-library/ios-filled/96/science/scales.png"
+      },
+      "source": "https://icons8.com/icons/set/scales--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/scales.svg"
+    },
+    {
+      "id": "science/science-application",
+      "area": "science",
+      "name": "science-application",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/science-application.png",
+        "96": "/icons8-library/ios-filled/96/science/science-application.png"
+      },
+      "source": "https://icons8.com/icons/set/science-application--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/science-application.svg"
+    },
+    {
+      "id": "science/sine",
+      "area": "science",
+      "name": "sine",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/sine.png",
+        "96": "/icons8-library/ios-filled/96/science/sine.png"
+      },
+      "source": "https://icons8.com/icons/set/sine--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/sine.svg"
+    },
+    {
+      "id": "science/socrates",
+      "area": "science",
+      "name": "socrates",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/socrates.png",
+        "96": "/icons8-library/ios-filled/96/science/socrates.png"
+      },
+      "source": "https://icons8.com/icons/set/socrates--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/socrates.svg"
+    },
+    {
+      "id": "science/speed",
+      "area": "science",
+      "name": "speed",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/speed.png",
+        "96": "/icons8-library/ios-filled/96/science/speed.png"
+      },
+      "source": "https://icons8.com/icons/set/speed--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/speed.svg"
+    },
+    {
+      "id": "science/square-root-2",
+      "area": "science",
+      "name": "square-root-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/square-root-2.png",
+        "96": "/icons8-library/ios-filled/96/science/square-root-2.png"
+      },
+      "source": "https://icons8.com/icons/set/square-root-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/square-root-2.svg"
+    },
+    {
+      "id": "science/square-root",
+      "area": "science",
+      "name": "square-root",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/square-root.png",
+        "96": "/icons8-library/ios-filled/96/science/square-root.png"
+      },
+      "source": "https://icons8.com/icons/set/square-root--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/square-root.svg"
+    },
+    {
+      "id": "science/student-center",
+      "area": "science",
+      "name": "student-center",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/student-center.png",
+        "96": "/icons8-library/ios-filled/96/science/student-center.png"
+      },
+      "source": "https://icons8.com/icons/set/student-center--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/student-center.svg"
+    },
+    {
+      "id": "science/student-female",
+      "area": "science",
+      "name": "student-female",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/student-female.png",
+        "96": "/icons8-library/ios-filled/96/science/student-female.png"
+      },
+      "source": "https://icons8.com/icons/set/student-female--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/student-female.svg"
+    },
+    {
+      "id": "science/student-male",
+      "area": "science",
+      "name": "student-male",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/student-male.png",
+        "96": "/icons8-library/ios-filled/96/science/student-male.png"
+      },
+      "source": "https://icons8.com/icons/set/student-male--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/student-male.svg"
+    },
+    {
+      "id": "science/student-registration",
+      "area": "science",
+      "name": "student-registration",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/student-registration.png",
+        "96": "/icons8-library/ios-filled/96/science/student-registration.png"
+      },
+      "source": "https://icons8.com/icons/set/student-registration--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/student-registration.svg"
+    },
+    {
+      "id": "science/students",
+      "area": "science",
+      "name": "students",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/students.png",
+        "96": "/icons8-library/ios-filled/96/science/students.png"
+      },
+      "source": "https://icons8.com/icons/set/students--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/students.svg"
+    },
+    {
+      "id": "science/sulfates--v2",
+      "area": "science",
+      "name": "sulfates--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/sulfates--v2.png",
+        "96": "/icons8-library/ios-filled/96/science/sulfates--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/sulfates--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/sulfates--v2.svg"
+    },
+    {
+      "id": "science/sulfates",
+      "area": "science",
+      "name": "sulfates",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/sulfates.png",
+        "96": "/icons8-library/ios-filled/96/science/sulfates.png"
+      },
+      "source": "https://icons8.com/icons/set/sulfates--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/sulfates.svg"
+    },
+    {
+      "id": "science/tangent",
+      "area": "science",
+      "name": "tangent",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/tangent.png",
+        "96": "/icons8-library/ios-filled/96/science/tangent.png"
+      },
+      "source": "https://icons8.com/icons/set/tangent--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/tangent.svg"
+    },
+    {
+      "id": "science/tardis",
+      "area": "science",
+      "name": "tardis",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/tardis.png",
+        "96": "/icons8-library/ios-filled/96/science/tardis.png"
+      },
+      "source": "https://icons8.com/icons/set/tardis--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/tardis.svg"
+    },
+    {
+      "id": "science/teaching",
+      "area": "science",
+      "name": "teaching",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/teaching.png",
+        "96": "/icons8-library/ios-filled/96/science/teaching.png"
+      },
+      "source": "https://icons8.com/icons/set/teaching--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/teaching.svg"
+    },
+    {
+      "id": "science/temperature--v2",
+      "area": "science",
+      "name": "temperature--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/temperature--v2.png",
+        "96": "/icons8-library/ios-filled/96/science/temperature--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/temperature--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/temperature--v2.svg"
+    },
+    {
+      "id": "science/temperature",
+      "area": "science",
+      "name": "temperature",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/temperature.png",
+        "96": "/icons8-library/ios-filled/96/science/temperature.png"
+      },
+      "source": "https://icons8.com/icons/set/temperature--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/temperature.svg"
+    },
+    {
+      "id": "science/test-cheating",
+      "area": "science",
+      "name": "test-cheating",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/test-cheating.png",
+        "96": "/icons8-library/ios-filled/96/science/test-cheating.png"
+      },
+      "source": "https://icons8.com/icons/set/test-cheating--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/test-cheating.svg"
+    },
+    {
+      "id": "science/test-tube",
+      "area": "science",
+      "name": "test-tube",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/test-tube.png",
+        "96": "/icons8-library/ios-filled/96/science/test-tube.png"
+      },
+      "source": "https://icons8.com/icons/set/test-tube--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/test-tube.svg"
+    },
+    {
+      "id": "science/thin-test-tube",
+      "area": "science",
+      "name": "thin-test-tube",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/thin-test-tube.png",
+        "96": "/icons8-library/ios-filled/96/science/thin-test-tube.png"
+      },
+      "source": "https://icons8.com/icons/set/thin-test-tube--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/thin-test-tube.svg"
+    },
+    {
+      "id": "science/time",
+      "area": "science",
+      "name": "time",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/time.png",
+        "96": "/icons8-library/ios-filled/96/science/time.png"
+      },
+      "source": "https://icons8.com/icons/set/time--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/time.svg"
+    },
+    {
+      "id": "science/training",
+      "area": "science",
+      "name": "training",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/training.png",
+        "96": "/icons8-library/ios-filled/96/science/training.png"
+      },
+      "source": "https://icons8.com/icons/set/training--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/training.svg"
+    },
+    {
+      "id": "science/trigonometry",
+      "area": "science",
+      "name": "trigonometry",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/trigonometry.png",
+        "96": "/icons8-library/ios-filled/96/science/trigonometry.png"
+      },
+      "source": "https://icons8.com/icons/set/trigonometry--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/trigonometry.svg"
+    },
+    {
+      "id": "science/universe",
+      "area": "science",
+      "name": "universe",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/universe.png",
+        "96": "/icons8-library/ios-filled/96/science/universe.png"
+      },
+      "source": "https://icons8.com/icons/set/universe--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/universe.svg"
+    },
+    {
+      "id": "science/university",
+      "area": "science",
+      "name": "university",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/university.png",
+        "96": "/icons8-library/ios-filled/96/science/university.png"
+      },
+      "source": "https://icons8.com/icons/set/university--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/university.svg"
+    },
+    {
+      "id": "science/vacuum-bell-jar",
+      "area": "science",
+      "name": "vacuum-bell-jar",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/vacuum-bell-jar.png",
+        "96": "/icons8-library/ios-filled/96/science/vacuum-bell-jar.png"
+      },
+      "source": "https://icons8.com/icons/set/vacuum-bell-jar--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/vacuum-bell-jar.svg"
+    },
+    {
+      "id": "science/volume",
+      "area": "science",
+      "name": "volume",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/volume.png",
+        "96": "/icons8-library/ios-filled/96/science/volume.png"
+      },
+      "source": "https://icons8.com/icons/set/volume--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/volume.svg"
+    },
+    {
+      "id": "science/weight-kg",
+      "area": "science",
+      "name": "weight-kg",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/weight-kg.png",
+        "96": "/icons8-library/ios-filled/96/science/weight-kg.png"
+      },
+      "source": "https://icons8.com/icons/set/weight-kg--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/weight-kg.svg"
+    },
+    {
+      "id": "science/weight-pound",
+      "area": "science",
+      "name": "weight-pound",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/weight-pound.png",
+        "96": "/icons8-library/ios-filled/96/science/weight-pound.png"
+      },
+      "source": "https://icons8.com/icons/set/weight-pound--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/weight-pound.svg"
+    },
+    {
+      "id": "science/wordbook",
+      "area": "science",
+      "name": "wordbook",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/wordbook.png",
+        "96": "/icons8-library/ios-filled/96/science/wordbook.png"
+      },
+      "source": "https://icons8.com/icons/set/wordbook--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/wordbook.svg"
+    },
+    {
+      "id": "science/x-coordinate",
+      "area": "science",
+      "name": "x-coordinate",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/x-coordinate.png",
+        "96": "/icons8-library/ios-filled/96/science/x-coordinate.png"
+      },
+      "source": "https://icons8.com/icons/set/x-coordinate--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/x-coordinate.svg"
+    },
+    {
+      "id": "science/y-coordinate",
+      "area": "science",
+      "name": "y-coordinate",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/y-coordinate.png",
+        "96": "/icons8-library/ios-filled/96/science/y-coordinate.png"
+      },
+      "source": "https://icons8.com/icons/set/y-coordinate--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/y-coordinate.svg"
+    },
+    {
+      "id": "science/z-coordinate",
+      "area": "science",
+      "name": "z-coordinate",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/z-coordinate.png",
+        "96": "/icons8-library/ios-filled/96/science/z-coordinate.png"
+      },
+      "source": "https://icons8.com/icons/set/z-coordinate--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/z-coordinate.svg"
     }
   ]
 }

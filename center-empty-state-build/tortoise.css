@@ -1,4 +1,8 @@
 /* The face colour comes from the machine (inline style); these are only the behaviours of Walter's tortoise. */
+.htw-slot { display: flex; flex-direction: column; align-items: center; align-self: start; }
+/* small caption under the button; it may be wider than the 48px column, so it is right-aligned to the button and grows to the left */
+.htw-caption { align-self: flex-end; margin-top: 5px; max-width: 190px; font: italic 10px/1.25 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #71717a; text-align: right; white-space: nowrap; user-select: none; }
+@media (max-width: 380px) { .htw-caption { white-space: normal; width: 120px; } }
 .hashcod-tortoise { transition: background 600ms ease, color 600ms ease, transform 150ms ease, box-shadow 600ms ease, opacity 300ms ease; }
 .hashcod-tortoise svg { transition: transform 300ms ease; }
 .hashcod-tortoise[data-mode="seek"] svg { animation: htw-scan 3.4s ease-in-out infinite; }                  /* the scanning eye sweeps */
@@ -22,3 +26,5 @@
 
 /* The tools row of the first screen is a two-column grid (tool + 48px button); the Tortoise adds a third column on the right of the constancias button. */
 body[data-hashcod-entry-intro="1"] .hashcod-empty-state-actions-row.hashcod-forms-row { grid-template-columns: minmax(0, 1fr) 48px 48px; }
+/* In the first-screen grid the neighbouring tool buttons stretch to 48px; the slot wrapper would otherwise leave this one at 34px. */
+body[data-hashcod-entry-intro="1"] .htw-slot .hashcod-tortoise { width: 48px; height: 48px; flex: 0 0 48px; }

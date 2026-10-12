@@ -39,6 +39,7 @@ async function until(check, what) { for (let i = 0; i < 200; i++) { try { if (ch
   await until(() => w.document.querySelector('#d5TortoiseTrigger'), 'button'); await wait(100);       // effects (listeners) attach after the first render
   const btn = () => w.document.querySelector('#d5TortoiseTrigger');
   assert(btn().classList.contains('hashcod-file-vault-trigger') && btn().classList.contains('hashcod-tortoise'), 'same button family as its neighbours');
+  const caption = w.document.querySelector('.htw-caption'); assert(caption && caption.textContent === 'The more I degrade, the worse I get.' && caption.getAttribute('lang') === 'en', 'small English caption'); assert(btn().compareDocumentPosition(caption) & w.Node.DOCUMENT_POSITION_FOLLOWING, 'the caption is below the button (after it in the same slot)'); assert.equal(caption.parentElement, btn().parentElement);
   assert(btn().querySelector('svg path'), 'icon present'); assert.equal(mode(w), 'seek', 'idle: scanning'); assert.equal(btn().style.color, 'rgb(250, 250, 250)', 'dark face, light icon');
   const first = lightness(w); assert(first < 10, 'a new tortoise is dark: ' + first); assert.match(btn().getAttribute('aria-label'), /carga 0 %/);
 

@@ -55,11 +55,12 @@ export default function TortoiseButton() {
 
   const now = Date.now(), state = machine.current, mode = modeAt(state, now), [label, note] = MODE_TEXT[mode];
   const percent = Math.round(state.charge * 100);
-  return <>
+  return <span className="htw-slot">
     <button ref={button} id="d5TortoiseTrigger" type="button" className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger hashcod-tortoise" data-mode={mode}
       style={{ background: `hsl(0 0% ${faceLightness(state.charge)}%)`, color: inkFor(state.charge) }}
       aria-label={`Tortuga de Grey Walter: ${label}, carga ${percent} %`} aria-haspopup="dialog" aria-expanded={open ? 'true' : 'false'} title={`Tortuga · ${label} · ${percent} %`}
       onClick={() => setOpen(value => !value)}><TortoiseIcon /></button>
+    <small className="htw-caption" lang="en">The more I degrade, the worse I get.</small>
     {open && anchor && createPortal(<div className="htw-pop" role="dialog" aria-label="Tortuga de Grey Walter" style={{ left: anchor.left, top: anchor.top }}>
       <strong>Tortuga de Grey Walter</strong>
       <span className="htw-sub">Machina Speculatrix</span>
@@ -68,5 +69,5 @@ export default function TortoiseButton() {
       <span className="htw-stats">Carga {percent} % · {state.events} interacciones contadas{state.ignored ? ` · ${state.ignored} ráfagas ignoradas` : ''}</span>
       <p className="htw-help">Cuanto más usas la plataforma, más se carga y más clara se vuelve. Se guarda solo en este navegador.</p>
     </div>, document.body)}
-  </>;
+  </span>;
 }

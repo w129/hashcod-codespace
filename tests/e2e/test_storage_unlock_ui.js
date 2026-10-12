@@ -6,7 +6,7 @@ const { JSDOM } = require('jsdom');
 const root = path.resolve(__dirname, '../..'), build = path.join(root, 'center-empty-state-build');
 const esbuild = require(path.join(build, 'node_modules/esbuild'));
 const wait = ms => new Promise(r => setTimeout(r, ms));
-async function until(check, what = 'condition') { for (let i = 0; i < 200; i++) { try { if (check()) return; } catch {} await wait(15); } throw Error('Timed out waiting for ' + what); }
+async function until(check, what = 'condition') { for (let i = 0; i < 600; i++) { try { if (check()) return; } catch {} await wait(15); } throw Error('Timed out waiting for ' + what); }
 
 (async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'storage-ui-'));

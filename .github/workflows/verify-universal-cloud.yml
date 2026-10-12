@@ -277,6 +277,8 @@ jobs:
           python -m pip install biscuit-python==0.4.0
           BISCUIT_ORACLE_PYTHON=python node tests/e2e/test_biscuit_storage.cjs
           node tests/e2e/test_storage_unlock_ui.js
+          node tests/test_tortoise_machine.mjs
+          node tests/e2e/test_tortoise_button_ui.js
           node tests/e2e/test_platform_period.js
           node tests/e2e/test_tokenization_edge.js
           node tests/e2e/test_tokenization_ui.js

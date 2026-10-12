@@ -24,6 +24,7 @@ import PackTool from './PackTool';
 import PiTool from './PiTool';
 import BashTool from './BashTool';
 import StorageQuota from './StorageQuota';
+import TortoiseButton from './TortoiseButton';
 import SealIcon from './SealIcon';
 import ReviewChat from './ReviewChat';
 import { ReviewIcon } from './ReviewIcons';
@@ -1925,6 +1926,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       >
         <SealIcon />
       </button>
+      <TortoiseButton />
       </div>
       <FilesExplorer files={files} loading={loadingFiles} uploading={uploading || activeTransfers.length > 0} busy={previewBusy} onPreview={previewFile} />
       {notice && !open && <p className="hfv-explorer-notice" role="status">{notice}</p>}

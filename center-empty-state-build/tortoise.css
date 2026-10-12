@@ -1,0 +1,24 @@
+/* The face colour comes from the machine (inline style); these are only the behaviours of Walter's tortoise. */
+.hashcod-tortoise { transition: background 600ms ease, color 600ms ease, transform 150ms ease, box-shadow 600ms ease, opacity 300ms ease; }
+.hashcod-tortoise svg { transition: transform 300ms ease; }
+.hashcod-tortoise[data-mode="seek"] svg { animation: htw-scan 3.4s ease-in-out infinite; }                  /* the scanning eye sweeps */
+.hashcod-tortoise[data-mode="approach"] { box-shadow: 0 0 0 3px rgba(52, 211, 153, .35), 0 0 12px rgba(52, 211, 153, .45); }   /* drives towards the light */
+.hashcod-tortoise[data-mode="retreat"] { opacity: .55; }
+.hashcod-tortoise[data-mode="retreat"] svg { transform: scale(.88); }
+.hashcod-tortoise[data-mode="obstacle"] svg { animation: htw-flinch .5s ease-in-out 2; }
+@keyframes htw-scan { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+@keyframes htw-flinch { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+@media (prefers-reduced-motion: reduce) { .hashcod-tortoise svg { animation: none !important; } .hashcod-tortoise { transition: none; } }
+.htw-pop { position: fixed; z-index: 2147483200; width: min(280px, calc(100vw - 24px)); transform: translateX(-50%); display: flex; flex-direction: column; gap: 6px; padding: 14px; border: 1px solid #d4d4d8; border-radius: 12px; background: #fff; color: #0a0a0a; box-shadow: 0 12px 32px rgba(0, 0, 0, .18); font: 13px/1.45 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+.htw-pop p { margin: 0; overflow-wrap: anywhere; }
+.htw-sub { color: #71717a; font-size: 12px; margin-top: -4px; }
+.htw-mode { padding: 8px 10px; border-radius: 8px; background: #f4f4f5; }
+.htw-mode[data-mode="approach"] { background: #ecfdf5; }
+.htw-mode[data-mode="retreat"], .htw-mode[data-mode="obstacle"] { background: #fef2f2; }
+.htw-bar { height: 8px; border-radius: 8px; background: #e4e4e7; overflow: hidden; }
+.htw-bar span { display: block; height: 100%; background: linear-gradient(90deg, #52525b, #0a0a0a); transition: width .5s ease; }
+.htw-stats { font-size: 12px; color: #52525b; }
+.htw-help { font-size: 12px; color: #71717a; }
+
+/* The tools row of the first screen is a two-column grid (tool + 48px button); the Tortoise adds a third column on the right of the constancias button. */
+body[data-hashcod-entry-intro="1"] .hashcod-empty-state-actions-row.hashcod-forms-row { grid-template-columns: minmax(0, 1fr) 48px 48px; }

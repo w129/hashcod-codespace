@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 1261,
+  "count": 1411,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -15136,6 +15136,1806 @@
       },
       "source": "https://icons8.com/icons/set/zipper-details--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/clothing/zipper-details.svg"
+    },
+    {
+      "id": "computer-hardware/32bit",
+      "area": "computer-hardware",
+      "name": "32bit",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/32bit.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/32bit.png"
+      },
+      "source": "https://icons8.com/icons/set/32bit--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/32bit.svg"
+    },
+    {
+      "id": "computer-hardware/64bit--v2",
+      "area": "computer-hardware",
+      "name": "64bit--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/64bit--v2.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/64bit--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/64bit--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/64bit--v2.svg"
+    },
+    {
+      "id": "computer-hardware/64bit",
+      "area": "computer-hardware",
+      "name": "64bit",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/64bit.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/64bit.png"
+      },
+      "source": "https://icons8.com/icons/set/64bit--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/64bit.svg"
+    },
+    {
+      "id": "computer-hardware/alt",
+      "area": "computer-hardware",
+      "name": "alt",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/alt.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/alt.png"
+      },
+      "source": "https://icons8.com/icons/set/alt--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/alt.svg"
+    },
+    {
+      "id": "computer-hardware/apple-vision-pro",
+      "area": "computer-hardware",
+      "name": "apple-vision-pro",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/apple-vision-pro.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/apple-vision-pro.png"
+      },
+      "source": "https://icons8.com/icons/set/apple-vision-pro--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/apple-vision-pro.svg"
+    },
+    {
+      "id": "computer-hardware/arduino-uno-board",
+      "area": "computer-hardware",
+      "name": "arduino-uno-board",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/arduino-uno-board.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/arduino-uno-board.png"
+      },
+      "source": "https://icons8.com/icons/set/arduino-uno-board--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/arduino-uno-board.svg"
+    },
+    {
+      "id": "computer-hardware/benchmark",
+      "area": "computer-hardware",
+      "name": "benchmark",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/benchmark.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/benchmark.png"
+      },
+      "source": "https://icons8.com/icons/set/benchmark--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/benchmark.svg"
+    },
+    {
+      "id": "computer-hardware/bios",
+      "area": "computer-hardware",
+      "name": "bios",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/bios.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/bios.png"
+      },
+      "source": "https://icons8.com/icons/set/bios--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/bios.svg"
+    },
+    {
+      "id": "computer-hardware/c-drive-2",
+      "area": "computer-hardware",
+      "name": "c-drive-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/c-drive-2.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/c-drive-2.png"
+      },
+      "source": "https://icons8.com/icons/set/c-drive-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/c-drive-2.svg"
+    },
+    {
+      "id": "computer-hardware/c-drive",
+      "area": "computer-hardware",
+      "name": "c-drive",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/c-drive.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/c-drive.png"
+      },
+      "source": "https://icons8.com/icons/set/c-drive--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/c-drive.svg"
+    },
+    {
+      "id": "computer-hardware/c-key",
+      "area": "computer-hardware",
+      "name": "c-key",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/c-key.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/c-key.png"
+      },
+      "source": "https://icons8.com/icons/set/c-key--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/c-key.svg"
+    },
+    {
+      "id": "computer-hardware/checked-laptop",
+      "area": "computer-hardware",
+      "name": "checked-laptop",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/checked-laptop.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/checked-laptop.png"
+      },
+      "source": "https://icons8.com/icons/set/checked-laptop--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/checked-laptop.svg"
+    },
+    {
+      "id": "computer-hardware/chipping",
+      "area": "computer-hardware",
+      "name": "chipping",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/chipping.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/chipping.png"
+      },
+      "source": "https://icons8.com/icons/set/chipping--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/chipping.svg"
+    },
+    {
+      "id": "computer-hardware/chromebook",
+      "area": "computer-hardware",
+      "name": "chromebook",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/chromebook.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/chromebook.png"
+      },
+      "source": "https://icons8.com/icons/set/chromebook--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/chromebook.svg"
+    },
+    {
+      "id": "computer-hardware/chromecast",
+      "area": "computer-hardware",
+      "name": "chromecast",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/chromecast.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/chromecast.png"
+      },
+      "source": "https://icons8.com/icons/set/chromecast--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/chromecast.svg"
+    },
+    {
+      "id": "computer-hardware/cisco-router",
+      "area": "computer-hardware",
+      "name": "cisco-router",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/cisco-router.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/cisco-router.png"
+      },
+      "source": "https://icons8.com/icons/set/cisco-router--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/cisco-router.svg"
+    },
+    {
+      "id": "computer-hardware/cmd",
+      "area": "computer-hardware",
+      "name": "cmd",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/cmd.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/cmd.png"
+      },
+      "source": "https://icons8.com/icons/set/cmd--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/cmd.svg"
+    },
+    {
+      "id": "computer-hardware/command",
+      "area": "computer-hardware",
+      "name": "command",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/command.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/command.png"
+      },
+      "source": "https://icons8.com/icons/set/command--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/command.svg"
+    },
+    {
+      "id": "computer-hardware/computer--v2",
+      "area": "computer-hardware",
+      "name": "computer--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/computer--v2.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/computer--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/computer--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/computer--v2.svg"
+    },
+    {
+      "id": "computer-hardware/computer",
+      "area": "computer-hardware",
+      "name": "computer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/computer.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/computer.png"
+      },
+      "source": "https://icons8.com/icons/set/computer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/computer.svg"
+    },
+    {
+      "id": "computer-hardware/control",
+      "area": "computer-hardware",
+      "name": "control",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/control.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/control.png"
+      },
+      "source": "https://icons8.com/icons/set/control--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/control.svg"
+    },
+    {
+      "id": "computer-hardware/ctrl",
+      "area": "computer-hardware",
+      "name": "ctrl",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/ctrl.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/ctrl.png"
+      },
+      "source": "https://icons8.com/icons/set/ctrl--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/ctrl.svg"
+    },
+    {
+      "id": "computer-hardware/data-center",
+      "area": "computer-hardware",
+      "name": "data-center",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/data-center.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/data-center.png"
+      },
+      "source": "https://icons8.com/icons/set/data-center--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/data-center.svg"
+    },
+    {
+      "id": "computer-hardware/device-manager",
+      "area": "computer-hardware",
+      "name": "device-manager",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/device-manager.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/device-manager.png"
+      },
+      "source": "https://icons8.com/icons/set/device-manager--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/device-manager.svg"
+    },
+    {
+      "id": "computer-hardware/dvi",
+      "area": "computer-hardware",
+      "name": "dvi",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/dvi.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/dvi.png"
+      },
+      "source": "https://icons8.com/icons/set/dvi--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/dvi.svg"
+    },
+    {
+      "id": "computer-hardware/e-key",
+      "area": "computer-hardware",
+      "name": "e-key",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/e-key.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/e-key.png"
+      },
+      "source": "https://icons8.com/icons/set/e-key--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/e-key.svg"
+    },
+    {
+      "id": "computer-hardware/end-button",
+      "area": "computer-hardware",
+      "name": "end-button",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/end-button.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/end-button.png"
+      },
+      "source": "https://icons8.com/icons/set/end-button--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/end-button.svg"
+    },
+    {
+      "id": "computer-hardware/enter-mac-key",
+      "area": "computer-hardware",
+      "name": "enter-mac-key",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/enter-mac-key.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/enter-mac-key.png"
+      },
+      "source": "https://icons8.com/icons/set/enter-mac-key--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/enter-mac-key.svg"
+    },
+    {
+      "id": "computer-hardware/ergonomic-keyboard",
+      "area": "computer-hardware",
+      "name": "ergonomic-keyboard",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/ergonomic-keyboard.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/ergonomic-keyboard.png"
+      },
+      "source": "https://icons8.com/icons/set/ergonomic-keyboard--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/ergonomic-keyboard.svg"
+    },
+    {
+      "id": "computer-hardware/ethernet-off",
+      "area": "computer-hardware",
+      "name": "ethernet-off",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/ethernet-off.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/ethernet-off.png"
+      },
+      "source": "https://icons8.com/icons/set/ethernet-off--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/ethernet-off.svg"
+    },
+    {
+      "id": "computer-hardware/ethernet-on",
+      "area": "computer-hardware",
+      "name": "ethernet-on",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/ethernet-on.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/ethernet-on.png"
+      },
+      "source": "https://icons8.com/icons/set/ethernet-on--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/ethernet-on.svg"
+    },
+    {
+      "id": "computer-hardware/f-key",
+      "area": "computer-hardware",
+      "name": "f-key",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/f-key.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/f-key.png"
+      },
+      "source": "https://icons8.com/icons/set/f-key--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/f-key.svg"
+    },
+    {
+      "id": "computer-hardware/firewire",
+      "area": "computer-hardware",
+      "name": "firewire",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/firewire.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/firewire.png"
+      },
+      "source": "https://icons8.com/icons/set/firewire--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/firewire.svg"
+    },
+    {
+      "id": "computer-hardware/generic-mouse",
+      "area": "computer-hardware",
+      "name": "generic-mouse",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/generic-mouse.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/generic-mouse.png"
+      },
+      "source": "https://icons8.com/icons/set/generic-mouse--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/generic-mouse.svg"
+    },
+    {
+      "id": "computer-hardware/google-glass",
+      "area": "computer-hardware",
+      "name": "google-glass",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/google-glass.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/google-glass.png"
+      },
+      "source": "https://icons8.com/icons/set/google-glass--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/google-glass.svg"
+    },
+    {
+      "id": "computer-hardware/h-key",
+      "area": "computer-hardware",
+      "name": "h-key",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/h-key.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/h-key.png"
+      },
+      "source": "https://icons8.com/icons/set/h-key--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/h-key.svg"
+    },
+    {
+      "id": "computer-hardware/happy-mac",
+      "area": "computer-hardware",
+      "name": "happy-mac",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/happy-mac.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/happy-mac.png"
+      },
+      "source": "https://icons8.com/icons/set/happy-mac--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/happy-mac.svg"
+    },
+    {
+      "id": "computer-hardware/hdmi-cable",
+      "area": "computer-hardware",
+      "name": "hdmi-cable",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/hdmi-cable.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/hdmi-cable.png"
+      },
+      "source": "https://icons8.com/icons/set/hdmi-cable--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/hdmi-cable.svg"
+    },
+    {
+      "id": "computer-hardware/heart-with-mouse",
+      "area": "computer-hardware",
+      "name": "heart-with-mouse",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/heart-with-mouse.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/heart-with-mouse.png"
+      },
+      "source": "https://icons8.com/icons/set/heart-with-mouse--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/heart-with-mouse.svg"
+    },
+    {
+      "id": "computer-hardware/hibernate",
+      "area": "computer-hardware",
+      "name": "hibernate",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/hibernate.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/hibernate.png"
+      },
+      "source": "https://icons8.com/icons/set/hibernate--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/hibernate.svg"
+    },
+    {
+      "id": "computer-hardware/htc-vive-headset",
+      "area": "computer-hardware",
+      "name": "htc-vive-headset",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/htc-vive-headset.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/htc-vive-headset.png"
+      },
+      "source": "https://icons8.com/icons/set/htc-vive-headset--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/htc-vive-headset.svg"
+    },
+    {
+      "id": "computer-hardware/hub",
+      "area": "computer-hardware",
+      "name": "hub",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/hub.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/hub.png"
+      },
+      "source": "https://icons8.com/icons/set/hub--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/hub.svg"
+    },
+    {
+      "id": "computer-hardware/imac-picture-1",
+      "area": "computer-hardware",
+      "name": "imac-picture-1",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/imac-picture-1.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/imac-picture-1.png"
+      },
+      "source": "https://icons8.com/icons/set/imac-picture-1--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/imac-picture-1.svg"
+    },
+    {
+      "id": "computer-hardware/imac",
+      "area": "computer-hardware",
+      "name": "imac",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/imac.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/imac.png"
+      },
+      "source": "https://icons8.com/icons/set/imac--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/imac.svg"
+    },
+    {
+      "id": "computer-hardware/individual-server",
+      "area": "computer-hardware",
+      "name": "individual-server",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/individual-server.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/individual-server.png"
+      },
+      "source": "https://icons8.com/icons/set/individual-server--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/individual-server.svg"
+    },
+    {
+      "id": "computer-hardware/input-component",
+      "area": "computer-hardware",
+      "name": "input-component",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/input-component.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/input-component.png"
+      },
+      "source": "https://icons8.com/icons/set/input-component--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/input-component.svg"
+    },
+    {
+      "id": "computer-hardware/j-key",
+      "area": "computer-hardware",
+      "name": "j-key",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/j-key.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/j-key.png"
+      },
+      "source": "https://icons8.com/icons/set/j-key--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/j-key.svg"
+    },
+    {
+      "id": "computer-hardware/keyboard",
+      "area": "computer-hardware",
+      "name": "keyboard",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/keyboard.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/keyboard.png"
+      },
+      "source": "https://icons8.com/icons/set/keyboard--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/keyboard.svg"
+    },
+    {
+      "id": "computer-hardware/laptop-alert",
+      "area": "computer-hardware",
+      "name": "laptop-alert",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/laptop-alert.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/laptop-alert.png"
+      },
+      "source": "https://icons8.com/icons/set/laptop-alert--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/laptop-alert.svg"
+    },
+    {
+      "id": "computer-hardware/laptop-application",
+      "area": "computer-hardware",
+      "name": "laptop-application",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/laptop-application.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/laptop-application.png"
+      },
+      "source": "https://icons8.com/icons/set/laptop-application--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/laptop-application.svg"
+    },
+    {
+      "id": "computer-hardware/laptop-cleaning",
+      "area": "computer-hardware",
+      "name": "laptop-cleaning",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/laptop-cleaning.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/laptop-cleaning.png"
+      },
+      "source": "https://icons8.com/icons/set/laptop-cleaning--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/laptop-cleaning.svg"
+    },
+    {
+      "id": "computer-hardware/laptop-coding",
+      "area": "computer-hardware",
+      "name": "laptop-coding",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/laptop-coding.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/laptop-coding.png"
+      },
+      "source": "https://icons8.com/icons/set/laptop-coding--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/laptop-coding.svg"
+    },
+    {
+      "id": "computer-hardware/laptop-e-mail",
+      "area": "computer-hardware",
+      "name": "laptop-e-mail",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/laptop-e-mail.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/laptop-e-mail.png"
+      },
+      "source": "https://icons8.com/icons/set/laptop-e-mail--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/laptop-e-mail.svg"
+    },
+    {
+      "id": "computer-hardware/laptop-error",
+      "area": "computer-hardware",
+      "name": "laptop-error",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/laptop-error.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/laptop-error.png"
+      },
+      "source": "https://icons8.com/icons/set/laptop-error--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/laptop-error.svg"
+    },
+    {
+      "id": "computer-hardware/laptop-metrics",
+      "area": "computer-hardware",
+      "name": "laptop-metrics",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/laptop-metrics.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/laptop-metrics.png"
+      },
+      "source": "https://icons8.com/icons/set/laptop-metrics--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/laptop-metrics.svg"
+    },
+    {
+      "id": "computer-hardware/laptop-play-video",
+      "area": "computer-hardware",
+      "name": "laptop-play-video",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/laptop-play-video.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/laptop-play-video.png"
+      },
+      "source": "https://icons8.com/icons/set/laptop-play-video--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/laptop-play-video.svg"
+    },
+    {
+      "id": "computer-hardware/laptop-settings",
+      "area": "computer-hardware",
+      "name": "laptop-settings",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/laptop-settings.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/laptop-settings.png"
+      },
+      "source": "https://icons8.com/icons/set/laptop-settings--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/laptop-settings.svg"
+    },
+    {
+      "id": "computer-hardware/laptop-webcam",
+      "area": "computer-hardware",
+      "name": "laptop-webcam",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/laptop-webcam.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/laptop-webcam.png"
+      },
+      "source": "https://icons8.com/icons/set/laptop-webcam--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/laptop-webcam.svg"
+    },
+    {
+      "id": "computer-hardware/laptop",
+      "area": "computer-hardware",
+      "name": "laptop",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/laptop.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/laptop.png"
+      },
+      "source": "https://icons8.com/icons/set/laptop--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/laptop.svg"
+    },
+    {
+      "id": "computer-hardware/left-angle-parentheses-key",
+      "area": "computer-hardware",
+      "name": "left-angle-parentheses-key",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/left-angle-parentheses-key.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/left-angle-parentheses-key.png"
+      },
+      "source": "https://icons8.com/icons/set/left-angle-parentheses-key--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/left-angle-parentheses-key.svg"
+    },
+    {
+      "id": "computer-hardware/m-key",
+      "area": "computer-hardware",
+      "name": "m-key",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/m-key.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/m-key.png"
+      },
+      "source": "https://icons8.com/icons/set/m-key--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/m-key.svg"
+    },
+    {
+      "id": "computer-hardware/mac-book-air",
+      "area": "computer-hardware",
+      "name": "mac-book-air",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/mac-book-air.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/mac-book-air.png"
+      },
+      "source": "https://icons8.com/icons/set/mac-book-air--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/mac-book-air.svg"
+    },
+    {
+      "id": "computer-hardware/mac-book-pro-m1",
+      "area": "computer-hardware",
+      "name": "mac-book-pro-m1",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/mac-book-pro-m1.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/mac-book-pro-m1.png"
+      },
+      "source": "https://icons8.com/icons/set/mac-book-pro-m1--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/mac-book-pro-m1.svg"
+    },
+    {
+      "id": "computer-hardware/mac-mini",
+      "area": "computer-hardware",
+      "name": "mac-mini",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/mac-mini.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/mac-mini.png"
+      },
+      "source": "https://icons8.com/icons/set/mac-mini--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/mac-mini.svg"
+    },
+    {
+      "id": "computer-hardware/mac-pro",
+      "area": "computer-hardware",
+      "name": "mac-pro",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/mac-pro.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/mac-pro.png"
+      },
+      "source": "https://icons8.com/icons/set/mac-pro--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/mac-pro.svg"
+    },
+    {
+      "id": "computer-hardware/mac-studio",
+      "area": "computer-hardware",
+      "name": "mac-studio",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/mac-studio.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/mac-studio.png"
+      },
+      "source": "https://icons8.com/icons/set/mac-studio--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/mac-studio.svg"
+    },
+    {
+      "id": "computer-hardware/macbook",
+      "area": "computer-hardware",
+      "name": "macbook",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/macbook.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/macbook.png"
+      },
+      "source": "https://icons8.com/icons/set/macbook--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/macbook.svg"
+    },
+    {
+      "id": "computer-hardware/master",
+      "area": "computer-hardware",
+      "name": "master",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/master.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/master.png"
+      },
+      "source": "https://icons8.com/icons/set/master--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/master.svg"
+    },
+    {
+      "id": "computer-hardware/memory-slot",
+      "area": "computer-hardware",
+      "name": "memory-slot",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/memory-slot.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/memory-slot.png"
+      },
+      "source": "https://icons8.com/icons/set/memory-slot--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/memory-slot.svg"
+    },
+    {
+      "id": "computer-hardware/microsoft-hololens",
+      "area": "computer-hardware",
+      "name": "microsoft-hololens",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/microsoft-hololens.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/microsoft-hololens.png"
+      },
+      "source": "https://icons8.com/icons/set/microsoft-hololens--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/microsoft-hololens.svg"
+    },
+    {
+      "id": "computer-hardware/minus-key",
+      "area": "computer-hardware",
+      "name": "minus-key",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/minus-key.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/minus-key.png"
+      },
+      "source": "https://icons8.com/icons/set/minus-key--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/minus-key.svg"
+    },
+    {
+      "id": "computer-hardware/monitor--v2",
+      "area": "computer-hardware",
+      "name": "monitor--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/monitor--v2.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/monitor--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/monitor--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/monitor--v2.svg"
+    },
+    {
+      "id": "computer-hardware/monitor",
+      "area": "computer-hardware",
+      "name": "monitor",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/monitor.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/monitor.png"
+      },
+      "source": "https://icons8.com/icons/set/monitor--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/monitor.svg"
+    },
+    {
+      "id": "computer-hardware/motherboard",
+      "area": "computer-hardware",
+      "name": "motherboard",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/motherboard.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/motherboard.png"
+      },
+      "source": "https://icons8.com/icons/set/motherboard--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/motherboard.svg"
+    },
+    {
+      "id": "computer-hardware/mouse-left-click",
+      "area": "computer-hardware",
+      "name": "mouse-left-click",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/mouse-left-click.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/mouse-left-click.png"
+      },
+      "source": "https://icons8.com/icons/set/mouse-left-click--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/mouse-left-click.svg"
+    },
+    {
+      "id": "computer-hardware/mouse-right-click",
+      "area": "computer-hardware",
+      "name": "mouse-right-click",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/mouse-right-click.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/mouse-right-click.png"
+      },
+      "source": "https://icons8.com/icons/set/mouse-right-click--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/mouse-right-click.svg"
+    },
+    {
+      "id": "computer-hardware/mouse-scrolling",
+      "area": "computer-hardware",
+      "name": "mouse-scrolling",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/mouse-scrolling.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/mouse-scrolling.png"
+      },
+      "source": "https://icons8.com/icons/set/mouse-scrolling--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/mouse-scrolling.svg"
+    },
+    {
+      "id": "computer-hardware/mouse",
+      "area": "computer-hardware",
+      "name": "mouse",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/mouse.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/mouse.png"
+      },
+      "source": "https://icons8.com/icons/set/mouse--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/mouse.svg"
+    },
+    {
+      "id": "computer-hardware/nas",
+      "area": "computer-hardware",
+      "name": "nas",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/nas.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/nas.png"
+      },
+      "source": "https://icons8.com/icons/set/nas--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/nas.svg"
+    },
+    {
+      "id": "computer-hardware/network-cable",
+      "area": "computer-hardware",
+      "name": "network-cable",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/network-cable.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/network-cable.png"
+      },
+      "source": "https://icons8.com/icons/set/network-cable--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/network-cable.svg"
+    },
+    {
+      "id": "computer-hardware/network-card",
+      "area": "computer-hardware",
+      "name": "network-card",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/network-card.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/network-card.png"
+      },
+      "source": "https://icons8.com/icons/set/network-card--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/network-card.svg"
+    },
+    {
+      "id": "computer-hardware/network-drive",
+      "area": "computer-hardware",
+      "name": "network-drive",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/network-drive.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/network-drive.png"
+      },
+      "source": "https://icons8.com/icons/set/network-drive--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/network-drive.svg"
+    },
+    {
+      "id": "computer-hardware/network-gateway",
+      "area": "computer-hardware",
+      "name": "network-gateway",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/network-gateway.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/network-gateway.png"
+      },
+      "source": "https://icons8.com/icons/set/network-gateway--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/network-gateway.svg"
+    },
+    {
+      "id": "computer-hardware/oculus-rift",
+      "area": "computer-hardware",
+      "name": "oculus-rift",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/oculus-rift.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/oculus-rift.png"
+      },
+      "source": "https://icons8.com/icons/set/oculus-rift--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/oculus-rift.svg"
+    },
+    {
+      "id": "computer-hardware/pc-docking-station",
+      "area": "computer-hardware",
+      "name": "pc-docking-station",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/pc-docking-station.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/pc-docking-station.png"
+      },
+      "source": "https://icons8.com/icons/set/pc-docking-station--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/pc-docking-station.svg"
+    },
+    {
+      "id": "computer-hardware/pen-drive",
+      "area": "computer-hardware",
+      "name": "pen-drive",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/pen-drive.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/pen-drive.png"
+      },
+      "source": "https://icons8.com/icons/set/pen-drive--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/pen-drive.svg"
+    },
+    {
+      "id": "computer-hardware/performance-macbook",
+      "area": "computer-hardware",
+      "name": "performance-macbook",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/performance-macbook.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/performance-macbook.png"
+      },
+      "source": "https://icons8.com/icons/set/performance-macbook--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/performance-macbook.svg"
+    },
+    {
+      "id": "computer-hardware/power-off-button",
+      "area": "computer-hardware",
+      "name": "power-off-button",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/power-off-button.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/power-off-button.png"
+      },
+      "source": "https://icons8.com/icons/set/power-off-button--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/power-off-button.svg"
+    },
+    {
+      "id": "computer-hardware/power-over-ethernet",
+      "area": "computer-hardware",
+      "name": "power-over-ethernet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/power-over-ethernet.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/power-over-ethernet.png"
+      },
+      "source": "https://icons8.com/icons/set/power-over-ethernet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/power-over-ethernet.svg"
+    },
+    {
+      "id": "computer-hardware/pro-display-xdr-back-side",
+      "area": "computer-hardware",
+      "name": "pro-display-xdr-back-side",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/pro-display-xdr-back-side.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/pro-display-xdr-back-side.png"
+      },
+      "source": "https://icons8.com/icons/set/pro-display-xdr-back-side--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/pro-display-xdr-back-side.svg"
+    },
+    {
+      "id": "computer-hardware/pro-display-xdr",
+      "area": "computer-hardware",
+      "name": "pro-display-xdr",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/pro-display-xdr.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/pro-display-xdr.png"
+      },
+      "source": "https://icons8.com/icons/set/pro-display-xdr--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/pro-display-xdr.svg"
+    },
+    {
+      "id": "computer-hardware/programming",
+      "area": "computer-hardware",
+      "name": "programming",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/programming.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/programming.png"
+      },
+      "source": "https://icons8.com/icons/set/programming--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/programming.svg"
+    },
+    {
+      "id": "computer-hardware/remote-desktop",
+      "area": "computer-hardware",
+      "name": "remote-desktop",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/remote-desktop.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/remote-desktop.png"
+      },
+      "source": "https://icons8.com/icons/set/remote-desktop--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/remote-desktop.svg"
+    },
+    {
+      "id": "computer-hardware/remove-from-laptop",
+      "area": "computer-hardware",
+      "name": "remove-from-laptop",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/remove-from-laptop.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/remove-from-laptop.png"
+      },
+      "source": "https://icons8.com/icons/set/remove-from-laptop--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/remove-from-laptop.svg"
+    },
+    {
+      "id": "computer-hardware/rev-robotics-expansion-hub",
+      "area": "computer-hardware",
+      "name": "rev-robotics-expansion-hub",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/rev-robotics-expansion-hub.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/rev-robotics-expansion-hub.png"
+      },
+      "source": "https://icons8.com/icons/set/rev-robotics-expansion-hub--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/rev-robotics-expansion-hub.svg"
+    },
+    {
+      "id": "computer-hardware/right-angle-parentheses-key",
+      "area": "computer-hardware",
+      "name": "right-angle-parentheses-key",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/right-angle-parentheses-key.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/right-angle-parentheses-key.png"
+      },
+      "source": "https://icons8.com/icons/set/right-angle-parentheses-key--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/right-angle-parentheses-key.svg"
+    },
+    {
+      "id": "computer-hardware/root-server",
+      "area": "computer-hardware",
+      "name": "root-server",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/root-server.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/root-server.png"
+      },
+      "source": "https://icons8.com/icons/set/root-server--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/root-server.svg"
+    },
+    {
+      "id": "computer-hardware/router",
+      "area": "computer-hardware",
+      "name": "router",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/router.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/router.png"
+      },
+      "source": "https://icons8.com/icons/set/router--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/router.svg"
+    },
+    {
+      "id": "computer-hardware/rs-232-female",
+      "area": "computer-hardware",
+      "name": "rs-232-female",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/rs-232-female.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/rs-232-female.png"
+      },
+      "source": "https://icons8.com/icons/set/rs-232-female--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/rs-232-female.svg"
+    },
+    {
+      "id": "computer-hardware/rs-232-male",
+      "area": "computer-hardware",
+      "name": "rs-232-male",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/rs-232-male.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/rs-232-male.png"
+      },
+      "source": "https://icons8.com/icons/set/rs-232-male--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/rs-232-male.svg"
+    },
+    {
+      "id": "computer-hardware/s-key",
+      "area": "computer-hardware",
+      "name": "s-key",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/s-key.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/s-key.png"
+      },
+      "source": "https://icons8.com/icons/set/s-key--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/s-key.svg"
+    },
+    {
+      "id": "computer-hardware/scanner",
+      "area": "computer-hardware",
+      "name": "scanner",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/scanner.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/scanner.png"
+      },
+      "source": "https://icons8.com/icons/set/scanner--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/scanner.svg"
+    },
+    {
+      "id": "computer-hardware/scart",
+      "area": "computer-hardware",
+      "name": "scart",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/scart.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/scart.png"
+      },
+      "source": "https://icons8.com/icons/set/scart--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/scart.svg"
+    },
+    {
+      "id": "computer-hardware/server-shutdown",
+      "area": "computer-hardware",
+      "name": "server-shutdown",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/server-shutdown.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/server-shutdown.png"
+      },
+      "source": "https://icons8.com/icons/set/server-shutdown--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/server-shutdown.svg"
+    },
+    {
+      "id": "computer-hardware/server",
+      "area": "computer-hardware",
+      "name": "server",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/server.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/server.png"
+      },
+      "source": "https://icons8.com/icons/set/server--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/server.svg"
+    },
+    {
+      "id": "computer-hardware/servers-group",
+      "area": "computer-hardware",
+      "name": "servers-group",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/servers-group.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/servers-group.png"
+      },
+      "source": "https://icons8.com/icons/set/servers-group--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/servers-group.svg"
+    },
+    {
+      "id": "computer-hardware/simulation",
+      "area": "computer-hardware",
+      "name": "simulation",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/simulation.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/simulation.png"
+      },
+      "source": "https://icons8.com/icons/set/simulation--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/simulation.svg"
+    },
+    {
+      "id": "computer-hardware/slave",
+      "area": "computer-hardware",
+      "name": "slave",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/slave.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/slave.png"
+      },
+      "source": "https://icons8.com/icons/set/slave--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/slave.svg"
+    },
+    {
+      "id": "computer-hardware/sleep-mode",
+      "area": "computer-hardware",
+      "name": "sleep-mode",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/sleep-mode.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/sleep-mode.png"
+      },
+      "source": "https://icons8.com/icons/set/sleep-mode--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/sleep-mode.svg"
+    },
+    {
+      "id": "computer-hardware/smart-card-reader-with-usb-cable",
+      "area": "computer-hardware",
+      "name": "smart-card-reader-with-usb-cable",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/smart-card-reader-with-usb-cable.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/smart-card-reader-with-usb-cable.png"
+      },
+      "source": "https://icons8.com/icons/set/smart-card-reader-with-usb-cable--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/smart-card-reader-with-usb-cable.svg"
+    },
+    {
+      "id": "computer-hardware/smart-card-reader",
+      "area": "computer-hardware",
+      "name": "smart-card-reader",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/smart-card-reader.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/smart-card-reader.png"
+      },
+      "source": "https://icons8.com/icons/set/smart-card-reader--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/smart-card-reader.svg"
+    },
+    {
+      "id": "computer-hardware/solidus-key",
+      "area": "computer-hardware",
+      "name": "solidus-key",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/solidus-key.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/solidus-key.png"
+      },
+      "source": "https://icons8.com/icons/set/solidus-key--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/solidus-key.svg"
+    },
+    {
+      "id": "computer-hardware/stack",
+      "area": "computer-hardware",
+      "name": "stack",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/stack.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/stack.png"
+      },
+      "source": "https://icons8.com/icons/set/stack--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/stack.svg"
+    },
+    {
+      "id": "computer-hardware/studio-display",
+      "area": "computer-hardware",
+      "name": "studio-display",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/studio-display.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/studio-display.png"
+      },
+      "source": "https://icons8.com/icons/set/studio-display--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/studio-display.svg"
+    },
+    {
+      "id": "computer-hardware/switch",
+      "area": "computer-hardware",
+      "name": "switch",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/switch.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/switch.png"
+      },
+      "source": "https://icons8.com/icons/set/switch--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/switch.svg"
+    },
+    {
+      "id": "computer-hardware/t-key",
+      "area": "computer-hardware",
+      "name": "t-key",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/t-key.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/t-key.png"
+      },
+      "source": "https://icons8.com/icons/set/t-key--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/t-key.svg"
+    },
+    {
+      "id": "computer-hardware/tab-key--v2",
+      "area": "computer-hardware",
+      "name": "tab-key--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/tab-key--v2.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/tab-key--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/tab-key--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/tab-key--v2.svg"
+    },
+    {
+      "id": "computer-hardware/tab-key",
+      "area": "computer-hardware",
+      "name": "tab-key",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/tab-key.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/tab-key.png"
+      },
+      "source": "https://icons8.com/icons/set/tab-key--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/tab-key.svg"
+    },
+    {
+      "id": "computer-hardware/tab-mac",
+      "area": "computer-hardware",
+      "name": "tab-mac",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/tab-mac.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/tab-mac.png"
+      },
+      "source": "https://icons8.com/icons/set/tab-mac--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/tab-mac.svg"
+    },
+    {
+      "id": "computer-hardware/ten-keys",
+      "area": "computer-hardware",
+      "name": "ten-keys",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/ten-keys.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/ten-keys.png"
+      },
+      "source": "https://icons8.com/icons/set/ten-keys--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/ten-keys.svg"
+    },
+    {
+      "id": "computer-hardware/thunderbolt",
+      "area": "computer-hardware",
+      "name": "thunderbolt",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/thunderbolt.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/thunderbolt.png"
+      },
+      "source": "https://icons8.com/icons/set/thunderbolt--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/thunderbolt.svg"
+    },
+    {
+      "id": "computer-hardware/toslink",
+      "area": "computer-hardware",
+      "name": "toslink",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/toslink.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/toslink.png"
+      },
+      "source": "https://icons8.com/icons/set/toslink--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/toslink.svg"
+    },
+    {
+      "id": "computer-hardware/touchpad",
+      "area": "computer-hardware",
+      "name": "touchpad",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/touchpad.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/touchpad.png"
+      },
+      "source": "https://icons8.com/icons/set/touchpad--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/touchpad.svg"
+    },
+    {
+      "id": "computer-hardware/under-computer",
+      "area": "computer-hardware",
+      "name": "under-computer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/under-computer.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/under-computer.png"
+      },
+      "source": "https://icons8.com/icons/set/under-computer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/under-computer.svg"
+    },
+    {
+      "id": "computer-hardware/usb-2",
+      "area": "computer-hardware",
+      "name": "usb-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/usb-2.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/usb-2.png"
+      },
+      "source": "https://icons8.com/icons/set/usb-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/usb-2.svg"
+    },
+    {
+      "id": "computer-hardware/usb-c",
+      "area": "computer-hardware",
+      "name": "usb-c",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/usb-c.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/usb-c.png"
+      },
+      "source": "https://icons8.com/icons/set/usb-c--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/usb-c.svg"
+    },
+    {
+      "id": "computer-hardware/usb-connected",
+      "area": "computer-hardware",
+      "name": "usb-connected",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/usb-connected.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/usb-connected.png"
+      },
+      "source": "https://icons8.com/icons/set/usb-connected--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/usb-connected.svg"
+    },
+    {
+      "id": "computer-hardware/usb-connector",
+      "area": "computer-hardware",
+      "name": "usb-connector",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/usb-connector.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/usb-connector.png"
+      },
+      "source": "https://icons8.com/icons/set/usb-connector--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/usb-connector.svg"
+    },
+    {
+      "id": "computer-hardware/usb-disconnected",
+      "area": "computer-hardware",
+      "name": "usb-disconnected",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/usb-disconnected.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/usb-disconnected.png"
+      },
+      "source": "https://icons8.com/icons/set/usb-disconnected--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/usb-disconnected.svg"
+    },
+    {
+      "id": "computer-hardware/usb-memory-stick",
+      "area": "computer-hardware",
+      "name": "usb-memory-stick",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/usb-memory-stick.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/usb-memory-stick.png"
+      },
+      "source": "https://icons8.com/icons/set/usb-memory-stick--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/usb-memory-stick.svg"
+    },
+    {
+      "id": "computer-hardware/usb-micro-a",
+      "area": "computer-hardware",
+      "name": "usb-micro-a",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/usb-micro-a.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/usb-micro-a.png"
+      },
+      "source": "https://icons8.com/icons/set/usb-micro-a--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/usb-micro-a.svg"
+    },
+    {
+      "id": "computer-hardware/usb-micro-b",
+      "area": "computer-hardware",
+      "name": "usb-micro-b",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/usb-micro-b.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/usb-micro-b.png"
+      },
+      "source": "https://icons8.com/icons/set/usb-micro-b--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/usb-micro-b.svg"
+    },
+    {
+      "id": "computer-hardware/usb-mini-a",
+      "area": "computer-hardware",
+      "name": "usb-mini-a",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/usb-mini-a.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/usb-mini-a.png"
+      },
+      "source": "https://icons8.com/icons/set/usb-mini-a--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/usb-mini-a.svg"
+    },
+    {
+      "id": "computer-hardware/usb-mini-b",
+      "area": "computer-hardware",
+      "name": "usb-mini-b",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/usb-mini-b.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/usb-mini-b.png"
+      },
+      "source": "https://icons8.com/icons/set/usb-mini-b--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/usb-mini-b.svg"
+    },
+    {
+      "id": "computer-hardware/usb-off",
+      "area": "computer-hardware",
+      "name": "usb-off",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/usb-off.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/usb-off.png"
+      },
+      "source": "https://icons8.com/icons/set/usb-off--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/usb-off.svg"
+    },
+    {
+      "id": "computer-hardware/usb-on",
+      "area": "computer-hardware",
+      "name": "usb-on",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/usb-on.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/usb-on.png"
+      },
+      "source": "https://icons8.com/icons/set/usb-on--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/usb-on.svg"
+    },
+    {
+      "id": "computer-hardware/usb-type-c",
+      "area": "computer-hardware",
+      "name": "usb-type-c",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/usb-type-c.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/usb-type-c.png"
+      },
+      "source": "https://icons8.com/icons/set/usb-type-c--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/usb-type-c.svg"
+    },
+    {
+      "id": "computer-hardware/vga",
+      "area": "computer-hardware",
+      "name": "vga",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/vga.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/vga.png"
+      },
+      "source": "https://icons8.com/icons/set/vga--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/vga.svg"
+    },
+    {
+      "id": "computer-hardware/video-card",
+      "area": "computer-hardware",
+      "name": "video-card",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/video-card.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/video-card.png"
+      },
+      "source": "https://icons8.com/icons/set/video-card--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/video-card.svg"
+    },
+    {
+      "id": "computer-hardware/virtual-reality",
+      "area": "computer-hardware",
+      "name": "virtual-reality",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/virtual-reality.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/virtual-reality.png"
+      },
+      "source": "https://icons8.com/icons/set/virtual-reality--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/virtual-reality.svg"
+    },
+    {
+      "id": "computer-hardware/voip-gateway",
+      "area": "computer-hardware",
+      "name": "voip-gateway",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/voip-gateway.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/voip-gateway.png"
+      },
+      "source": "https://icons8.com/icons/set/voip-gateway--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/voip-gateway.svg"
+    },
+    {
+      "id": "computer-hardware/w-key",
+      "area": "computer-hardware",
+      "name": "w-key",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/w-key.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/w-key.png"
+      },
+      "source": "https://icons8.com/icons/set/w-key--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/w-key.svg"
+    },
+    {
+      "id": "computer-hardware/wacom-tablet",
+      "area": "computer-hardware",
+      "name": "wacom-tablet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/wacom-tablet.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/wacom-tablet.png"
+      },
+      "source": "https://icons8.com/icons/set/wacom-tablet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/wacom-tablet.svg"
+    },
+    {
+      "id": "computer-hardware/windows-key",
+      "area": "computer-hardware",
+      "name": "windows-key",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/windows-key.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/windows-key.png"
+      },
+      "source": "https://icons8.com/icons/set/windows-key--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/windows-key.svg"
+    },
+    {
+      "id": "computer-hardware/woman-at-computer",
+      "area": "computer-hardware",
+      "name": "woman-at-computer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/woman-at-computer.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/woman-at-computer.png"
+      },
+      "source": "https://icons8.com/icons/set/woman-at-computer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/woman-at-computer.svg"
+    },
+    {
+      "id": "computer-hardware/workstation",
+      "area": "computer-hardware",
+      "name": "workstation",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/workstation.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/workstation.png"
+      },
+      "source": "https://icons8.com/icons/set/workstation--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/workstation.svg"
+    },
+    {
+      "id": "computer-hardware/x64",
+      "area": "computer-hardware",
+      "name": "x64",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/x64.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/x64.png"
+      },
+      "source": "https://icons8.com/icons/set/x64--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/x64.svg"
+    },
+    {
+      "id": "computer-hardware/x86",
+      "area": "computer-hardware",
+      "name": "x86",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/x86.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/x86.png"
+      },
+      "source": "https://icons8.com/icons/set/x86--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/x86.svg"
+    },
+    {
+      "id": "computer-hardware/y-key",
+      "area": "computer-hardware",
+      "name": "y-key",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/y-key.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/y-key.png"
+      },
+      "source": "https://icons8.com/icons/set/y-key--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/y-key.svg"
+    },
+    {
+      "id": "computer-hardware/z-key",
+      "area": "computer-hardware",
+      "name": "z-key",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/computer-hardware/z-key.png",
+        "96": "/icons8-library/ios-filled/96/computer-hardware/z-key.png"
+      },
+      "source": "https://icons8.com/icons/set/z-key--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/computer-hardware/z-key.svg"
     }
   ]
 }

@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 540,
+  "count": 597,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -6484,6 +6484,690 @@
       },
       "source": "https://icons8.com/icons/set/year-of-tiger--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/astrology/year-of-tiger.svg"
+    },
+    {
+      "id": "baby/adoption",
+      "area": "baby",
+      "name": "adoption",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/adoption.png",
+        "96": "/icons8-library/ios-filled/96/baby/adoption.png"
+      },
+      "source": "https://icons8.com/icons/set/adoption--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/adoption.svg"
+    },
+    {
+      "id": "baby/baby--v2",
+      "area": "baby",
+      "name": "baby--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/baby--v2.png",
+        "96": "/icons8-library/ios-filled/96/baby/baby--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/baby--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/baby--v2.svg"
+    },
+    {
+      "id": "baby/baby-bottle",
+      "area": "baby",
+      "name": "baby-bottle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/baby-bottle.png",
+        "96": "/icons8-library/ios-filled/96/baby/baby-bottle.png"
+      },
+      "source": "https://icons8.com/icons/set/baby-bottle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/baby-bottle.svg"
+    },
+    {
+      "id": "baby/baby-feet",
+      "area": "baby",
+      "name": "baby-feet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/baby-feet.png",
+        "96": "/icons8-library/ios-filled/96/baby/baby-feet.png"
+      },
+      "source": "https://icons8.com/icons/set/baby-feet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/baby-feet.svg"
+    },
+    {
+      "id": "baby/baby-footprints-path",
+      "area": "baby",
+      "name": "baby-footprints-path",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/baby-footprints-path.png",
+        "96": "/icons8-library/ios-filled/96/baby/baby-footprints-path.png"
+      },
+      "source": "https://icons8.com/icons/set/baby-footprints-path--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/baby-footprints-path.svg"
+    },
+    {
+      "id": "baby/baby-mobile",
+      "area": "baby",
+      "name": "baby-mobile",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/baby-mobile.png",
+        "96": "/icons8-library/ios-filled/96/baby/baby-mobile.png"
+      },
+      "source": "https://icons8.com/icons/set/baby-mobile--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/baby-mobile.svg"
+    },
+    {
+      "id": "baby/baby-sling",
+      "area": "baby",
+      "name": "baby-sling",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/baby-sling.png",
+        "96": "/icons8-library/ios-filled/96/baby/baby-sling.png"
+      },
+      "source": "https://icons8.com/icons/set/baby-sling--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/baby-sling.svg"
+    },
+    {
+      "id": "baby/baby-weight",
+      "area": "baby",
+      "name": "baby-weight",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/baby-weight.png",
+        "96": "/icons8-library/ios-filled/96/baby/baby-weight.png"
+      },
+      "source": "https://icons8.com/icons/set/baby-weight--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/baby-weight.svg"
+    },
+    {
+      "id": "baby/baby",
+      "area": "baby",
+      "name": "baby",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/baby.png",
+        "96": "/icons8-library/ios-filled/96/baby/baby.png"
+      },
+      "source": "https://icons8.com/icons/set/baby--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/baby.svg"
+    },
+    {
+      "id": "baby/babys-room",
+      "area": "baby",
+      "name": "babys-room",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/babys-room.png",
+        "96": "/icons8-library/ios-filled/96/baby/babys-room.png"
+      },
+      "source": "https://icons8.com/icons/set/babys-room--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/babys-room.svg"
+    },
+    {
+      "id": "baby/bib",
+      "area": "baby",
+      "name": "bib",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/bib.png",
+        "96": "/icons8-library/ios-filled/96/baby/bib.png"
+      },
+      "source": "https://icons8.com/icons/set/bib--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/bib.svg"
+    },
+    {
+      "id": "baby/boy-stroller",
+      "area": "baby",
+      "name": "boy-stroller",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/boy-stroller.png",
+        "96": "/icons8-library/ios-filled/96/baby/boy-stroller.png"
+      },
+      "source": "https://icons8.com/icons/set/boy-stroller--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/boy-stroller.svg"
+    },
+    {
+      "id": "baby/boy",
+      "area": "baby",
+      "name": "boy",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/boy.png",
+        "96": "/icons8-library/ios-filled/96/baby/boy.png"
+      },
+      "source": "https://icons8.com/icons/set/boy--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/boy.svg"
+    },
+    {
+      "id": "baby/breastfeeding",
+      "area": "baby",
+      "name": "breastfeeding",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/breastfeeding.png",
+        "96": "/icons8-library/ios-filled/96/baby/breastfeeding.png"
+      },
+      "source": "https://icons8.com/icons/set/breastfeeding--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/breastfeeding.svg"
+    },
+    {
+      "id": "baby/child-tasty",
+      "area": "baby",
+      "name": "child-tasty",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/child-tasty.png",
+        "96": "/icons8-library/ios-filled/96/baby/child-tasty.png"
+      },
+      "source": "https://icons8.com/icons/set/child-tasty--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/child-tasty.svg"
+    },
+    {
+      "id": "baby/children-faces",
+      "area": "baby",
+      "name": "children-faces",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/children-faces.png",
+        "96": "/icons8-library/ios-filled/96/baby/children-faces.png"
+      },
+      "source": "https://icons8.com/icons/set/children-faces--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/children-faces.svg"
+    },
+    {
+      "id": "baby/crib",
+      "area": "baby",
+      "name": "crib",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/crib.png",
+        "96": "/icons8-library/ios-filled/96/baby/crib.png"
+      },
+      "source": "https://icons8.com/icons/set/crib--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/crib.svg"
+    },
+    {
+      "id": "baby/crying-baby",
+      "area": "baby",
+      "name": "crying-baby",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/crying-baby.png",
+        "96": "/icons8-library/ios-filled/96/baby/crying-baby.png"
+      },
+      "source": "https://icons8.com/icons/set/crying-baby--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/crying-baby.svg"
+    },
+    {
+      "id": "baby/date",
+      "area": "baby",
+      "name": "date",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/date.png",
+        "96": "/icons8-library/ios-filled/96/baby/date.png"
+      },
+      "source": "https://icons8.com/icons/set/date--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/date.svg"
+    },
+    {
+      "id": "baby/day-care",
+      "area": "baby",
+      "name": "day-care",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/day-care.png",
+        "96": "/icons8-library/ios-filled/96/baby/day-care.png"
+      },
+      "source": "https://icons8.com/icons/set/day-care--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/day-care.svg"
+    },
+    {
+      "id": "baby/defend-family",
+      "area": "baby",
+      "name": "defend-family",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/defend-family.png",
+        "96": "/icons8-library/ios-filled/96/baby/defend-family.png"
+      },
+      "source": "https://icons8.com/icons/set/defend-family--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/defend-family.svg"
+    },
+    {
+      "id": "baby/doll",
+      "area": "baby",
+      "name": "doll",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/doll.png",
+        "96": "/icons8-library/ios-filled/96/baby/doll.png"
+      },
+      "source": "https://icons8.com/icons/set/doll--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/doll.svg"
+    },
+    {
+      "id": "baby/embryo",
+      "area": "baby",
+      "name": "embryo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/embryo.png",
+        "96": "/icons8-library/ios-filled/96/baby/embryo.png"
+      },
+      "source": "https://icons8.com/icons/set/embryo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/embryo.svg"
+    },
+    {
+      "id": "baby/father",
+      "area": "baby",
+      "name": "father",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/father.png",
+        "96": "/icons8-library/ios-filled/96/baby/father.png"
+      },
+      "source": "https://icons8.com/icons/set/father--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/father.svg"
+    },
+    {
+      "id": "baby/feeding-baby",
+      "area": "baby",
+      "name": "feeding-baby",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/feeding-baby.png",
+        "96": "/icons8-library/ios-filled/96/baby/feeding-baby.png"
+      },
+      "source": "https://icons8.com/icons/set/feeding-baby--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/feeding-baby.svg"
+    },
+    {
+      "id": "baby/flying-stork-with-bundle",
+      "area": "baby",
+      "name": "flying-stork-with-bundle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/flying-stork-with-bundle.png",
+        "96": "/icons8-library/ios-filled/96/baby/flying-stork-with-bundle.png"
+      },
+      "source": "https://icons8.com/icons/set/flying-stork-with-bundle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/flying-stork-with-bundle.svg"
+    },
+    {
+      "id": "baby/giving-birth",
+      "area": "baby",
+      "name": "giving-birth",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/giving-birth.png",
+        "96": "/icons8-library/ios-filled/96/baby/giving-birth.png"
+      },
+      "source": "https://icons8.com/icons/set/giving-birth--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/giving-birth.svg"
+    },
+    {
+      "id": "baby/housekeeper",
+      "area": "baby",
+      "name": "housekeeper",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/housekeeper.png",
+        "96": "/icons8-library/ios-filled/96/baby/housekeeper.png"
+      },
+      "source": "https://icons8.com/icons/set/housekeeper--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/housekeeper.svg"
+    },
+    {
+      "id": "baby/infant-massage",
+      "area": "baby",
+      "name": "infant-massage",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/infant-massage.png",
+        "96": "/icons8-library/ios-filled/96/baby/infant-massage.png"
+      },
+      "source": "https://icons8.com/icons/set/infant-massage--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/infant-massage.svg"
+    },
+    {
+      "id": "baby/keep-away-from-children",
+      "area": "baby",
+      "name": "keep-away-from-children",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/keep-away-from-children.png",
+        "96": "/icons8-library/ios-filled/96/baby/keep-away-from-children.png"
+      },
+      "source": "https://icons8.com/icons/set/keep-away-from-children--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/keep-away-from-children.svg"
+    },
+    {
+      "id": "baby/maternity",
+      "area": "baby",
+      "name": "maternity",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/maternity.png",
+        "96": "/icons8-library/ios-filled/96/baby/maternity.png"
+      },
+      "source": "https://icons8.com/icons/set/maternity--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/maternity.svg"
+    },
+    {
+      "id": "baby/mommy-and-me-classes",
+      "area": "baby",
+      "name": "mommy-and-me-classes",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/mommy-and-me-classes.png",
+        "96": "/icons8-library/ios-filled/96/baby/mommy-and-me-classes.png"
+      },
+      "source": "https://icons8.com/icons/set/mommy-and-me-classes--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/mommy-and-me-classes.svg"
+    },
+    {
+      "id": "baby/moms",
+      "area": "baby",
+      "name": "moms",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/moms.png",
+        "96": "/icons8-library/ios-filled/96/baby/moms.png"
+      },
+      "source": "https://icons8.com/icons/set/moms--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/moms.svg"
+    },
+    {
+      "id": "baby/mother-room",
+      "area": "baby",
+      "name": "mother-room",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/mother-room.png",
+        "96": "/icons8-library/ios-filled/96/baby/mother-room.png"
+      },
+      "source": "https://icons8.com/icons/set/mother-room--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/mother-room.svg"
+    },
+    {
+      "id": "baby/mother",
+      "area": "baby",
+      "name": "mother",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/mother.png",
+        "96": "/icons8-library/ios-filled/96/baby/mother.png"
+      },
+      "source": "https://icons8.com/icons/set/mother--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/mother.svg"
+    },
+    {
+      "id": "baby/nappy",
+      "area": "baby",
+      "name": "nappy",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/nappy.png",
+        "96": "/icons8-library/ios-filled/96/baby/nappy.png"
+      },
+      "source": "https://icons8.com/icons/set/nappy--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/nappy.svg"
+    },
+    {
+      "id": "baby/not-suitable-for-children-under-age-x",
+      "area": "baby",
+      "name": "not-suitable-for-children-under-age-x",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/not-suitable-for-children-under-age-x.png",
+        "96": "/icons8-library/ios-filled/96/baby/not-suitable-for-children-under-age-x.png"
+      },
+      "source": "https://icons8.com/icons/set/not-suitable-for-children-under-age-x--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/not-suitable-for-children-under-age-x.svg"
+    },
+    {
+      "id": "baby/onesie",
+      "area": "baby",
+      "name": "onesie",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/onesie.png",
+        "96": "/icons8-library/ios-filled/96/baby/onesie.png"
+      },
+      "source": "https://icons8.com/icons/set/onesie--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/onesie.svg"
+    },
+    {
+      "id": "baby/pacifier",
+      "area": "baby",
+      "name": "pacifier",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/pacifier.png",
+        "96": "/icons8-library/ios-filled/96/baby/pacifier.png"
+      },
+      "source": "https://icons8.com/icons/set/pacifier--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/pacifier.svg"
+    },
+    {
+      "id": "baby/parenting",
+      "area": "baby",
+      "name": "parenting",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/parenting.png",
+        "96": "/icons8-library/ios-filled/96/baby/parenting.png"
+      },
+      "source": "https://icons8.com/icons/set/parenting--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/parenting.svg"
+    },
+    {
+      "id": "baby/paternity",
+      "area": "baby",
+      "name": "paternity",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/paternity.png",
+        "96": "/icons8-library/ios-filled/96/baby/paternity.png"
+      },
+      "source": "https://icons8.com/icons/set/paternity--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/paternity.svg"
+    },
+    {
+      "id": "baby/powder",
+      "area": "baby",
+      "name": "powder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/powder.png",
+        "96": "/icons8-library/ios-filled/96/baby/powder.png"
+      },
+      "source": "https://icons8.com/icons/set/powder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/powder.svg"
+    },
+    {
+      "id": "baby/pregnant",
+      "area": "baby",
+      "name": "pregnant",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/pregnant.png",
+        "96": "/icons8-library/ios-filled/96/baby/pregnant.png"
+      },
+      "source": "https://icons8.com/icons/set/pregnant--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/pregnant.svg"
+    },
+    {
+      "id": "baby/radio-nanny",
+      "area": "baby",
+      "name": "radio-nanny",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/radio-nanny.png",
+        "96": "/icons8-library/ios-filled/96/baby/radio-nanny.png"
+      },
+      "source": "https://icons8.com/icons/set/radio-nanny--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/radio-nanny.svg"
+    },
+    {
+      "id": "baby/rattle",
+      "area": "baby",
+      "name": "rattle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/rattle.png",
+        "96": "/icons8-library/ios-filled/96/baby/rattle.png"
+      },
+      "source": "https://icons8.com/icons/set/rattle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/rattle.svg"
+    },
+    {
+      "id": "baby/red-children-s-tights-",
+      "area": "baby",
+      "name": "red-children-s-tights-",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/red-children-s-tights-.png",
+        "96": "/icons8-library/ios-filled/96/baby/red-children-s-tights-.png"
+      },
+      "source": "https://icons8.com/icons/set/red-children-s-tights---style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/red-children-s-tights-.svg"
+    },
+    {
+      "id": "baby/rocking-horse",
+      "area": "baby",
+      "name": "rocking-horse",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/rocking-horse.png",
+        "96": "/icons8-library/ios-filled/96/baby/rocking-horse.png"
+      },
+      "source": "https://icons8.com/icons/set/rocking-horse--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/rocking-horse.svg"
+    },
+    {
+      "id": "baby/romper",
+      "area": "baby",
+      "name": "romper",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/romper.png",
+        "96": "/icons8-library/ios-filled/96/baby/romper.png"
+      },
+      "source": "https://icons8.com/icons/set/romper--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/romper.svg"
+    },
+    {
+      "id": "baby/sippy-cup",
+      "area": "baby",
+      "name": "sippy-cup",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/sippy-cup.png",
+        "96": "/icons8-library/ios-filled/96/baby/sippy-cup.png"
+      },
+      "source": "https://icons8.com/icons/set/sippy-cup--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/sippy-cup.svg"
+    },
+    {
+      "id": "baby/sleeping-baby",
+      "area": "baby",
+      "name": "sleeping-baby",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/sleeping-baby.png",
+        "96": "/icons8-library/ios-filled/96/baby/sleeping-baby.png"
+      },
+      "source": "https://icons8.com/icons/set/sleeping-baby--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/sleeping-baby.svg"
+    },
+    {
+      "id": "baby/stork-with-bundle",
+      "area": "baby",
+      "name": "stork-with-bundle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/stork-with-bundle.png",
+        "96": "/icons8-library/ios-filled/96/baby/stork-with-bundle.png"
+      },
+      "source": "https://icons8.com/icons/set/stork-with-bundle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/stork-with-bundle.svg"
+    },
+    {
+      "id": "baby/stroller",
+      "area": "baby",
+      "name": "stroller",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/stroller.png",
+        "96": "/icons8-library/ios-filled/96/baby/stroller.png"
+      },
+      "source": "https://icons8.com/icons/set/stroller--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/stroller.svg"
+    },
+    {
+      "id": "baby/teddy-bear",
+      "area": "baby",
+      "name": "teddy-bear",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/teddy-bear.png",
+        "96": "/icons8-library/ios-filled/96/baby/teddy-bear.png"
+      },
+      "source": "https://icons8.com/icons/set/teddy-bear--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/teddy-bear.svg"
+    },
+    {
+      "id": "baby/tire-swing",
+      "area": "baby",
+      "name": "tire-swing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/tire-swing.png",
+        "96": "/icons8-library/ios-filled/96/baby/tire-swing.png"
+      },
+      "source": "https://icons8.com/icons/set/tire-swing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/tire-swing.svg"
+    },
+    {
+      "id": "baby/toy-car",
+      "area": "baby",
+      "name": "toy-car",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/toy-car.png",
+        "96": "/icons8-library/ios-filled/96/baby/toy-car.png"
+      },
+      "source": "https://icons8.com/icons/set/toy-car--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/toy-car.svg"
+    },
+    {
+      "id": "baby/twins",
+      "area": "baby",
+      "name": "twins",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/twins.png",
+        "96": "/icons8-library/ios-filled/96/baby/twins.png"
+      },
+      "source": "https://icons8.com/icons/set/twins--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/twins.svg"
+    },
+    {
+      "id": "baby/working-mom",
+      "area": "baby",
+      "name": "working-mom",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/baby/working-mom.png",
+        "96": "/icons8-library/ios-filled/96/baby/working-mom.png"
+      },
+      "source": "https://icons8.com/icons/set/working-mom--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/baby/working-mom.svg"
     }
   ]
 }

@@ -8,6 +8,10 @@ const idb = request => new Promise((resolve, reject) => { request.onsuccess = ()
 async function db() { const open = indexedDB.open(DB, 1); open.onupgradeneeded = () => open.result.createObjectStore(STORE); return idb(open); }
 export async function kvGet(key) { const d = await db(); try { return await idb(d.transaction(STORE).objectStore(STORE).get(key)); } finally { d.close(); } }
 export async function kvSet(key, value) { const d = await db(); try { await idb(d.transaction(STORE, 'readwrite').objectStore(STORE).put(value, key)); } finally { d.close(); } }
+export async function kvKeys() { const d = await db(); try { return await idb(d.transaction(STORE).objectStore(STORE).getAllKeys()); } finally { d.close(); } }
+export async function kvDel(key) { const d = await db(); try { await idb(d.transaction(STORE, 'readwrite').objectStore(STORE).delete(key)); } finally { d.close(); } }
+const gzip = async buffer => new Response(new Blob([buffer]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer();
+const gunzip = async buffer => new Response(new Blob([buffer]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 export async function kvClear() { await new Promise(resolve => { const r = indexedDB.deleteDatabase(DB); r.onsuccess = r.onerror = r.onblocked = () => resolve(); }); }
 
 async function fetchBytes(url, onProgress) {
@@ -26,7 +30,12 @@ export async function startVm(assets, { onOutput, onProgress, memoryMb = 256 }) 
   const [wasm, seabios, vgabios, kernel, initrd] = await Promise.all([
     fetchBytes(assets.wasm, report('wasm')), fetchBytes(assets.seabios, report('seabios')), fetchBytes(assets.vgabios, report('vgabios')),
     fetchBytes(assets.kernel, report('kernel')), fetchBytes(assets.initrd, report('initrd'))]);
+  // quick start: a snapshot of the booted machine (taken once, after the first boot) is restored instead of booting Linux again
+  const snapKey = `snap:${assets.initrd}:${memoryMb}`;
+  let initial = null;
+  try { const packed = await kvGet(snapKey); if (packed) initial = await gunzip(packed); } catch { initial = null; await kvDel(snapKey).catch(() => {}); }
   const emu = new V86({
+    ...(initial ? { initial_state: { buffer: initial } } : {}),
     wasm_fn: async imports => (await WebAssembly.instantiate(wasm, imports)).instance.exports,
     bios: { buffer: seabios }, vga_bios: { buffer: vgabios }, bzimage: { buffer: kernel }, initrd: { buffer: initrd },
     memory_size: memoryMb * 1024 * 1024, vga_memory_size: 2 * 1024 * 1024, filesystem: {},
@@ -35,15 +44,15 @@ export async function startVm(assets, { onOutput, onProgress, memoryMb = 256 }) 
   let pending = [], scheduled = false;
   emu.add_listener('serial0-output-byte', byte => { pending.push(byte); if (!scheduled) { scheduled = true; setTimeout(() => { scheduled = false; const chunk = Uint8Array.from(pending); pending = []; onOutput(chunk); }, 8); } });
   await new Promise(resolve => emu.add_listener('emulator-ready', resolve));
-  // restore the user's saved files (the guest waits for `ready` before it starts the shell)
-  const saved = await kvGet('state').catch(() => null);
-  if (saved?.length) await emu.create_file('/state.tgz', saved);
-  await emu.create_file('/ready', new Uint8Array([49]));
-  return makeApi(emu);
+  const api = makeApi(emu, snapKey);
+  api.fromSnapshot = !!initial;
+  if (initial) emu.serial0_send('\n');                      // the restored shell is idle at its prompt: ask for a fresh one so the page sees it
+  return api;
 }
 
-function makeApi(emu) {
+function makeApi(emu, snapKey) {
   const send = text => { const bytes = enc.encode(text); emu.serial0_send(String.fromCharCode(...bytes)); };    // the UART takes bytes: UTF-8 input as latin-1 characters
+  let restoring = false, saving = false;
   const read = async path => { try { return await emu.read_file(path); } catch { return null; } };
   const api = {
     send,
@@ -51,12 +60,28 @@ function makeApi(emu) {
     run(command) { send(` ${command}\n`); },
     read, write: (path, data) => emu.create_file(path, typeof data === 'string' ? enc.encode(data) : data),
     async text(path) { const bytes = await read(path); return bytes ? dec.decode(bytes) : ''; },
-    async saveNow() { const bytes = await read('/state.tgz'); if (bytes?.length) await kvSet('state', bytes); return bytes?.length || 0; },
+    /** Stores the booted (still pristine) machine so the next visit starts in ~2 s instead of booting Linux. */
+    async makeSnapshot() {
+      try {
+        const keys = await kvKeys(); for (const k of keys) if (String(k).startsWith('snap:') && k !== snapKey) await kvDel(k);   // drop snapshots of older images
+        await kvSet(snapKey, await gzip(await emu.save_state()));
+      } catch { /* storage full or unsupported: the next start just boots normally */ }
+    },
+    /** Hands the user's saved files to the guest (it unpacks them with _hv_restore) and only then lets the page keep its saved copy up to date. */
+    async restoreUserState() {
+      const saved = await kvGet('state').catch(() => null);
+      if (saved?.length) { await emu.create_file('/restore.tgz', saved); restoring = true; send(' _hv_restore\n'); }
+      else saving = true;
+    },
+    finishRestore() { restoring = false; saving = true; },
+    get restoring() { return restoring; },
+    async saveNow() { if (!saving) return 0; const bytes = await read('/state.tgz'); if (bytes?.length) await kvSet('state', bytes); return bytes?.length || 0; },
     stop() { try { emu.stop(); } catch { /* already stopped */ } },
   };
   // keep the saved copy in this browser's storage once the guest has written a stable archive
   let last = '';
   const timer = setInterval(async () => {
+    if (!saving) return;
     const bytes = await read('/state.tgz'); if (!bytes?.length) return;
     const stamp = `${bytes.length}:${bytes[bytes.length - 1]}:${bytes[Math.floor(bytes.length / 2)]}`;
     if (stamp === last) return; last = stamp;

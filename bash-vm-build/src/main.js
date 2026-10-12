@@ -25,10 +25,11 @@ const setLoading = (text, ratio) => { $('boot-text').textContent = text; $('boot
 
 // OSC 133;D;<exit code>: the guest's PROMPT_COMMAND reports the end of every command (the shell is idle again)
 term.parser.registerOscHandler(133, data => {
+  if (data === 'R') { vm.finishRestore(); busy = false; $('boot').hidden = true; syncSize(true); return true; }   // the saved files are back
   if (!data.startsWith('D')) return true;
   const code = data.split(';')[1] ?? '0', ms = lastEnter ? Date.now() - lastEnter : 0;
   const first = !ready; busy = false;
-  if (first) { ready = true; $('boot').hidden = true; term.focus(); syncSize(true); }
+  if (first) { ready = true; onFirstPrompt(); }
   else $('status-right').innerHTML = `<span class="hb-dot ${code === '0' ? 'ok' : 'err'}"></span>salida ${esc(code)}${ms ? ` · ${ms < 1000 ? ms + ' ms' : (ms / 1000).toFixed(1) + ' s'}` : ''}`;
   window.dispatchEvent(new CustomEvent('hb:prompt'));
   return true;
@@ -36,9 +37,18 @@ term.parser.registerOscHandler(133, data => {
 
 term.onData(data => { if (!vm) return; if (data.includes('\r')) { busy = true; lastEnter = Date.now(); } vm.send(data); });
 
+async function onFirstPrompt() {
+  $('boot-bar').style.width = '95%';
+  if (!vm.fromSnapshot) { $('boot-text').textContent = 'Guardando el arranque rápido (solo la primera vez)…'; await vm.makeSnapshot(); }   // keep the booted machine for a faster next start
+  $('boot-text').textContent = 'Recuperando tus archivos…';
+  term.focus();
+  await vm.restoreUserState();
+  if (!vm.restoring) { $('boot').hidden = true; syncSize(true); }
+}
+
 function syncSize(force) {
   fit.fit();
-  if (!vm || !ready || (busy && !force)) return;
+  if (!vm || !ready || vm.restoring || (busy && !force)) return;
   vm.send(` stty cols ${term.cols} rows ${term.rows}; clear\n`);    // the serial line has no window size: tell the shell
 }
 let resizeTimer = 0;

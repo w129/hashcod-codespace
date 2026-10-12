@@ -4,7 +4,7 @@
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 const { spawn, execFileSync } = require('node:child_process');
-const path = require('node:path');
+const path = require('node:path'), fs = require('node:fs'), os = require('node:os');
 const root = path.resolve(__dirname, '../..');
 const appPort = 41000 + Math.floor(Math.random() * 4000);
 const app = spawn('php', ['-S', `127.0.0.1:${appPort}`, 'router.php'], { cwd: root, stdio: 'ignore' });
@@ -37,14 +37,16 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await page.waitForSelector('#d5BashTool iframe');
     assert.equal(proRequired, false, 'no Pro needed: a FREE period opens it');
     const f = page.frameLocator('#d5BashTool iframe');
+    const bootStart = Date.now();
     await f.locator('#boot').waitFor({ state: 'hidden', timeout: 240000 });
+    const firstBoot = (Date.now() - bootStart) / 1000;
     const screen = () => f.locator('.xterm-rows').innerText();
     const until = async (re, ms = 20000) => { const t0 = Date.now(); let text = ''; while (Date.now() - t0 < ms) { text = await screen(); if (re.test(text)) return text; await sleep(300); } throw new Error(`terminal never showed ${re}; got:\n${text.slice(-600)}`); };
     const type = async text => { await f.locator('#term').click(); await page.keyboard.type(text + '\n'); };
 
     // a real Bash with bash-it and composure
     await type('echo "v=$BASH_VERSION"; type bash-it | head -1; type draft | head -1');
-    const first = await until(/v=5\.\d/);
+    const first = await until(/v=5\.\d[\s\S]*draft is a function/);
     assert(/bash-it is a function/.test(first) && /draft is a function/.test(first), 'bash-it and composure (draft / write) are loaded');
     await type('echo $((6*7)) > /workspace/nota.txt; cat /workspace/nota.txt; echo "ñ é" | wc -c');
     await until(/\n42\n/);
@@ -80,17 +82,49 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await until(/\n1\n/, 30000);
     await f.locator('#panel-close').click();
 
+    // folders of the user's computer: import one (file-picker path, node_modules skipped), copy /workspace back through a directory handle
+    const proj = fs.mkdtempSync(path.join(os.tmpdir(), 'hb-proj-'));
+    fs.mkdirSync(path.join(proj, 'sub')); fs.mkdirSync(path.join(proj, 'node_modules')); fs.writeFileSync(path.join(proj, 'sub', 'a.txt'), 'desde mi equipo\n'); fs.writeFileSync(path.join(proj, 'node_modules', 'x.js'), 'no'); fs.writeFileSync(path.join(proj, 'raiz.md'), '# raiz\n');
+    await f.locator('[data-panel=files]').click();
+    await f.locator('body').evaluate(() => { window.showDirectoryPicker = undefined; });
+    const [chooser] = await Promise.all([page.waitForEvent('filechooser'), f.locator('#f-folder-in').click()]);
+    await chooser.setFiles(proj);
+    await f.locator('#panel-close').click();
+    const projName = path.basename(proj);
+    await until(/Importados 2 archivos/, 40000);
+    await type(`cat sub/a.txt raiz.md; ls /workspace/${projName} | grep -c node_modules`);
+    await until(/desde mi equipo[\s\S]*# raiz[\s\S]*\n0\n/);
+    const written = {};
+    await f.locator('body').evaluate(() => {
+      const handle = (path) => ({ async getDirectoryHandle(n) { return handle(path + n + '/'); }, async getFileHandle(n) { return { async createWritable() { const chunks = []; return { async write(d) { chunks.push(d); }, async close() { window.__written[path + n] = new TextDecoder().decode(chunks[0]); } }; } }; } });
+      window.__written = {}; window.showDirectoryPicker = async () => Object.assign(handle(''), { name: 'destino' });
+    });
+    page.on('dialog', d => d.accept());
+    await f.locator('[data-panel=files]').click();
+    await f.locator('#f-folder-out').click();
+    await f.locator('.hb-toast:has-text("Copiados")').waitFor({ timeout: 60000 });
+    const out = await f.locator('body').evaluate(() => window.__written);
+    assert.equal(out[`${projName}/sub/a.txt`], 'desde mi equipo\n', 'the workspace is copied back into the chosen folder');
+    assert.equal(out['saluda'], undefined);
+    await f.locator('#panel-close').click();
+
     // everything is saved in this browser: wait for the saved copy, then reopen from scratch
     await type('echo guardado > /workspace/persist.txt');
     await sleep(14000);
     const saved = await page.evaluate(() => new Promise(res => { const q = indexedDB.open('hashcod-bash'); q.onsuccess = () => { try { const g = q.result.transaction('kv').objectStore('kv').get('state'); g.onsuccess = () => res(g.result ? g.result.length : 0); } catch { res(-1); } }; q.onerror = () => res(-2); }));
     // the frame's origin is the platform's, so the page itself sees the same IndexedDB
     assert(saved > 200, `state saved in IndexedDB (${saved} bytes)`);
+    const snaps = await page.evaluate(() => new Promise(res => { const q = indexedDB.open('hashcod-bash'); q.onsuccess = () => { const g = q.result.transaction('kv').objectStore('kv').getAllKeys(); g.onsuccess = () => res(g.result.filter(k => String(k).startsWith('snap:')).length); }; q.onerror = () => res(-1); }));
+    assert.equal(snaps, 1, 'a quick-start snapshot of the booted machine is kept');
     await page.click('#d5BashTool .hbash-frame-close');
     assert.equal(await page.locator('#d5BashTool').count(), 0, 'the close button closes it');
+    const reopen = Date.now();
     await page.click(slot); await page.waitForSelector('#d5BashTool iframe');
     const g = page.frameLocator('#d5BashTool iframe');
     await g.locator('#boot').waitFor({ state: 'hidden', timeout: 240000 });
+    const secondBoot = (Date.now() - reopen) / 1000;
+    console.log(`boot: first ${firstBoot.toFixed(1)} s, with the saved quick start ${secondBoot.toFixed(1)} s`);
+    assert(secondBoot < firstBoot * 0.75, 'the quick start is faster than the first boot');
     const screen2 = () => g.locator('.xterm-rows').innerText();
     await g.locator('#term').click(); await page.keyboard.type('cat /workspace/persist.txt /workspace/nota.txt; saluda otra; despedir; ls ~/.bash_it/enabled | grep -c docker\n');
     for (let i = 0; i < 80; i++) { const t = await screen2(); if (/hola otra desde saluda/.test(t) && /hola-draft/.test(t) && /guardado/.test(t)) break; await sleep(500); if (i === 79) throw new Error('state not restored:\n' + t.slice(-600)); }

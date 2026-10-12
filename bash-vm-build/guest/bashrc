@@ -21,3 +21,15 @@ _hv_save() {
   ls /root/.bash_it/enabled > /mnt/hv/enabled.txt 2>/dev/null; ls /mnt/hv/data/composure > /mnt/hv/commands.txt 2>/dev/null
 }
 case "$PROMPT_COMMAND" in *_hv_save*) ;; *) PROMPT_COMMAND="_hv_mark;_hv_save${PROMPT_COMMAND:+;$PROMPT_COMMAND}" ;; esac
+# the page hands over the user's saved files as /mnt/hv/restore.tgz (after a quick start from a snapshot or a fresh boot)
+_hv_restore() {
+  local before after f
+  before=$(ls /root/.bash_it/enabled 2>/dev/null)
+  [ -s /mnt/hv/restore.tgz ] && tar xzf /mnt/hv/restore.tgz -C / 2>/dev/null
+  rm -f /mnt/hv/restore.tgz
+  after=$(ls /root/.bash_it/enabled 2>/dev/null)
+  if [ "$before" != "$after" ] || [ -s /mnt/hv/data/theme ]; then source ~/.bashrc      # components or theme differ from the booted machine: reload bash-it
+  else for f in /mnt/hv/data/composure/*.inc; do [ -f "$f" ] && source "$f"; done; fi     # otherwise only the user's commands need loading
+  history -c; history -r 2>/dev/null; cd /workspace 2>/dev/null
+  printf '\033]133;R\007'
+}

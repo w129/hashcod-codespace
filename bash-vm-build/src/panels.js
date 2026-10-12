@@ -1,4 +1,6 @@
 // Side panels: bash-it catalog, the user's commands (composure), files and the theme. All of them act on the VM through the shell or the 9p share.
+import { makeTar, parseTar } from './tar.js';
+
 const COMPOSURE = '/data/composure', NAME = /^[a-z][a-z0-9_-]{0,39}$/;
 const KINDS = [['alias', 'Aliases'], ['plugin', 'Plugins'], ['completion', 'Autocompletado'], ['theme', 'Temas']];
 const q = s => `'${String(s).replace(/'/g, `'\\''`)}'`;
@@ -94,6 +96,59 @@ export function mountPanels({ vm, term, assets, esc, focusTerm, isIdle }) {
     for (let i = 0; i < 60; i++) { await new Promise(r => setTimeout(r, 1000)); const a = await vm.read('/' + name); if (a?.length) { await new Promise(r => setTimeout(r, 800)); const b = await vm.read('/' + name); download('workspace.tgz', b || a, 'application/gzip'); vm.run(`rm -f /mnt/hv/${name}`); return; } }
     toast('No se pudo preparar la descarga.');
   }
+  /* ---------- folders of the user's computer (File System Access API; a file picker as fallback) ---------- */
+  const SKIP_DIRS = new Set(['node_modules', '.git', '.hg', '.svn', '__pycache__']), MAX_FILES = 3000, MAX_BYTES = 80 * 1048576;
+  async function readFolder() {
+    const entries = []; let bytes = 0, skipped = 0, name = 'carpeta';
+    const add = async (path, file) => { if (entries.length >= MAX_FILES || bytes + file.size > MAX_BYTES) { skipped += 1; return; } entries.push({ path, data: new Uint8Array(await file.arrayBuffer()) }); bytes += file.size; };
+    if (window.showDirectoryPicker) {
+      const root = await window.showDirectoryPicker({ mode: 'read' }); name = root.name;
+      const walk = async (dir, prefix) => { for await (const [entry, handle] of dir.entries()) { if (handle.kind === 'directory') { if (SKIP_DIRS.has(entry)) { skipped += 1; continue; } await walk(handle, `${prefix}${entry}/`); } else await add(`${prefix}${entry}`, await handle.getFile()); } };
+      await walk(root, '');
+    } else {
+      const files = await new Promise(resolve => { const input = document.createElement('input'); input.type = 'file'; input.multiple = true; input.webkitdirectory = true; input.onchange = () => resolve([...input.files]); input.oncancel = () => resolve([]); input.click(); });
+      if (!files.length) return null;
+      name = (files[0].webkitRelativePath || '').split('/')[0] || name;
+      for (const file of files) { const rel = (file.webkitRelativePath || file.name).split('/').slice(1); if (rel.some(p => SKIP_DIRS.has(p))) { skipped += 1; continue; } await add(rel.join('/'), file); }
+    }
+    return { name, entries, skipped, bytes };
+  }
+  async function importFolder() {
+    let folder;
+    try { folder = await readFolder(); } catch (e) { if (e?.name !== 'AbortError') toast('No se pudo leer la carpeta.'); return; }
+    if (!folder) return;
+    if (!folder.entries.length) { toast('La carpeta está vacía o supera los límites.'); return; }
+    const safe = folder.name.replace(/[^\w.\- ]+/g, '_').slice(0, 60) || 'carpeta';
+    const { tar, skipped } = makeTar(folder.entries.map(e => ({ path: `${safe}/${e.path}`, data: e.data })));
+    if (!await needIdle()) return;
+    await vm.write('/inbox/folder.tar', tar);
+    vm.run(`tar xf /mnt/hv/inbox/folder.tar -C /workspace && rm -f /mnt/hv/inbox/folder.tar && echo "Importados ${folder.entries.length - skipped.length} archivos en /workspace/${safe}" && cd /workspace/${q(safe).slice(1, -1)}`);
+    toast(`Importando ${folder.entries.length} archivos${folder.skipped + skipped.length ? ` (${folder.skipped + skipped.length} omitidos: carpetas de dependencias, rutas largas o límite de ${MAX_FILES} archivos / 80 MB)` : ''}…`);
+    setTimeout(refresh, 2000); focusTerm();
+  }
+  async function exportFolder() {
+    if (!window.showDirectoryPicker) { toast('Tu navegador no permite escribir en carpetas: se descargará un .tgz.'); return exportWorkspace(); }
+    let root;
+    try { root = await window.showDirectoryPicker({ mode: 'readwrite' }); } catch (e) { if (e?.name !== 'AbortError') toast('No se pudo abrir la carpeta.'); return; }
+    if (!confirm(`Se copiará /workspace dentro de «${root.name}». Los archivos con el mismo nombre se sobrescribirán. ¿Continuar?`)) return;
+    if (!await needIdle()) return;
+    const name = `out/ws-${Date.now()}.tar`;
+    vm.run(`tar cf /mnt/hv/${name} -C /workspace . && echo "Preparado para copiar a tu carpeta"`);
+    let bytes = null;
+    for (let i = 0; i < 90 && !bytes; i++) { await new Promise(r => setTimeout(r, 1000)); const a = await vm.read('/' + name); if (a?.length) { await new Promise(r => setTimeout(r, 800)); bytes = await vm.read('/' + name) || a; } }
+    if (!bytes) { toast('No se pudo preparar la copia.'); return; }
+    vm.run(`rm -f /mnt/hv/${name}`);
+    let written = 0;
+    for (const entry of parseTar(bytes)) {
+      const parts = entry.path.split('/').filter(p => p && p !== '.' && p !== '..'); if (!parts.length) continue;
+      let dir = root;
+      for (const part of entry.dir ? parts : parts.slice(0, -1)) dir = await dir.getDirectoryHandle(part, { create: true });
+      if (entry.dir) continue;
+      const handle = await dir.getFileHandle(parts[parts.length - 1], { create: true }), out = await handle.createWritable();
+      await out.write(entry.data); await out.close(); written += 1;
+    }
+    toast(`Copiados ${written} archivos a «${root.name}».`);
+  }
   async function exportCommands() {
     if (!state.commands.length) { toast('No hay comandos que exportar.'); return; }
     let all = '#!/usr/bin/env bash\n# Mis comandos de Hashcod Bash (formato composure de bash-it)\n\n';
@@ -101,7 +156,11 @@ export function mountPanels({ vm, term, assets, esc, focusTerm, isIdle }) {
     download('mis-comandos.bash', all, 'text/plain');
   }
   function renderFiles() {
-    return `<div class="hb-row"><button class="hb-btn primary" id="f-import">Importar archivos a /workspace</button><button class="hb-btn" id="f-export">Descargar /workspace (.tgz)</button></div>
+    return `<h4>Tu ordenador</h4>
+      <div class="hb-row"><button class="hb-btn primary" id="f-folder-in">Importar una carpeta de mi equipo</button><button class="hb-btn" id="f-folder-out">Copiar /workspace a una carpeta</button></div>
+      <p class="hb-note">Tú eliges la carpeta y el navegador te pide permiso; la terminal solo ve lo que importes. Se omiten <code>node_modules</code> y <code>.git</code> (máx. 3000 archivos / 80 MB). Para copiar de vuelta se necesita Chrome o Edge; en otros navegadores se descarga un .tgz.</p>
+      <h4>Archivos sueltos</h4>
+      <div class="hb-row"><button class="hb-btn" id="f-import">Importar archivos a /workspace</button><button class="hb-btn" id="f-export">Descargar /workspace (.tgz)</button></div>
       <p class="hb-note">/workspace es la carpeta de trabajo de la terminal; vive en este navegador y se conserva al cerrar la pestaña. Nada se envía a la plataforma.</p>
       <h4>Exportar tu configuración</h4><div class="hb-row"><button class="hb-btn" id="f-bashrc">Descargar .bashrc</button></div>
       <p class="hb-note">Para usar bash-it en tu propio equipo: <code>git clone https://github.com/Bash-it/bash-it.git ~/.bash_it &amp;&amp; ~/.bash_it/install.sh</code> y carga «Mis comandos» exportados.</p>`;
@@ -138,6 +197,8 @@ export function mountPanels({ vm, term, assets, esc, focusTerm, isIdle }) {
       }
       state.editing = null; setTimeout(refresh, 1500); render();
     });
+    on('#f-folder-in', importFolder);
+    on('#f-folder-out', exportFolder);
     on('#f-import', () => pick('', true, f => importFiles(f, false)));
     on('#f-export', exportWorkspace);
     on('#f-bashrc', async () => { download('.bashrc', `# Hashcod Bash: configuración de bash-it\nexport BASH_IT="$HOME/.bash_it"\nexport BASH_IT_THEME='${(state.theme || 'bobby').replace(/[^\w-]/g, '')}'\nsource "$BASH_IT/bash_it.sh"\n# bash-it enable plugin base history alias-completion; bash-it enable alias general; bash-it enable completion git system\n`, 'text/plain'); });

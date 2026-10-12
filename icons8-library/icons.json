@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 2625,
+  "count": 2634,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -31504,6 +31504,114 @@
       },
       "source": "https://icons8.com/icons/set/zloty--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/finance/zloty.svg"
+    },
+    {
+      "id": "flags/brazil",
+      "area": "flags",
+      "name": "brazil",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/flags/brazil.png",
+        "96": "/icons8-library/ios-filled/96/flags/brazil.png"
+      },
+      "source": "https://icons8.com/icons/set/brazil--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/flags/brazil.svg"
+    },
+    {
+      "id": "flags/brazilian-imperia",
+      "area": "flags",
+      "name": "brazilian-imperia",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/flags/brazilian-imperia.png",
+        "96": "/icons8-library/ios-filled/96/flags/brazilian-imperia.png"
+      },
+      "source": "https://icons8.com/icons/set/brazilian-imperia--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/flags/brazilian-imperia.svg"
+    },
+    {
+      "id": "flags/cross-flag",
+      "area": "flags",
+      "name": "cross-flag",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/flags/cross-flag.png",
+        "96": "/icons8-library/ios-filled/96/flags/cross-flag.png"
+      },
+      "source": "https://icons8.com/icons/set/cross-flag--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/flags/cross-flag.svg"
+    },
+    {
+      "id": "flags/cyprus",
+      "area": "flags",
+      "name": "cyprus",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/flags/cyprus.png",
+        "96": "/icons8-library/ios-filled/96/flags/cyprus.png"
+      },
+      "source": "https://icons8.com/icons/set/cyprus--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/flags/cyprus.svg"
+    },
+    {
+      "id": "flags/district-of-columbia-flag",
+      "area": "flags",
+      "name": "district-of-columbia-flag",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/flags/district-of-columbia-flag.png",
+        "96": "/icons8-library/ios-filled/96/flags/district-of-columbia-flag.png"
+      },
+      "source": "https://icons8.com/icons/set/district-of-columbia-flag--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/flags/district-of-columbia-flag.svg"
+    },
+    {
+      "id": "flags/flag-of-afghanistan",
+      "area": "flags",
+      "name": "flag-of-afghanistan",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/flags/flag-of-afghanistan.png",
+        "96": "/icons8-library/ios-filled/96/flags/flag-of-afghanistan.png"
+      },
+      "source": "https://icons8.com/icons/set/flag-of-afghanistan--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/flags/flag-of-afghanistan.svg"
+    },
+    {
+      "id": "flags/flag-of-europe",
+      "area": "flags",
+      "name": "flag-of-europe",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/flags/flag-of-europe.png",
+        "96": "/icons8-library/ios-filled/96/flags/flag-of-europe.png"
+      },
+      "source": "https://icons8.com/icons/set/flag-of-europe--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/flags/flag-of-europe.svg"
+    },
+    {
+      "id": "flags/puerto-rico",
+      "area": "flags",
+      "name": "puerto-rico",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/flags/puerto-rico.png",
+        "96": "/icons8-library/ios-filled/96/flags/puerto-rico.png"
+      },
+      "source": "https://icons8.com/icons/set/puerto-rico--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/flags/puerto-rico.svg"
+    },
+    {
+      "id": "flags/usa",
+      "area": "flags",
+      "name": "usa",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/flags/usa.png",
+        "96": "/icons8-library/ios-filled/96/flags/usa.png"
+      },
+      "source": "https://icons8.com/icons/set/usa--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/flags/usa.svg"
     }
   ]
 }

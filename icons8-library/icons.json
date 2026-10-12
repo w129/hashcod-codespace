@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 5097,
+  "count": 5197,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -61168,6 +61168,1206 @@
       },
       "source": "https://icons8.com/icons/set/youtuber--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/photo-video/youtuber.svg"
+    },
+    {
+      "id": "plants/algae",
+      "area": "plants",
+      "name": "algae",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/algae.png",
+        "96": "/icons8-library/ios-filled/96/plants/algae.png"
+      },
+      "source": "https://icons8.com/icons/set/algae--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/algae.svg"
+    },
+    {
+      "id": "plants/almond",
+      "area": "plants",
+      "name": "almond",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/almond.png",
+        "96": "/icons8-library/ios-filled/96/plants/almond.png"
+      },
+      "source": "https://icons8.com/icons/set/almond--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/almond.svg"
+    },
+    {
+      "id": "plants/amanita",
+      "area": "plants",
+      "name": "amanita",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/amanita.png",
+        "96": "/icons8-library/ios-filled/96/plants/amanita.png"
+      },
+      "source": "https://icons8.com/icons/set/amanita--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/amanita.svg"
+    },
+    {
+      "id": "plants/asparagus",
+      "area": "plants",
+      "name": "asparagus",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/asparagus.png",
+        "96": "/icons8-library/ios-filled/96/plants/asparagus.png"
+      },
+      "source": "https://icons8.com/icons/set/asparagus--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/asparagus.svg"
+    },
+    {
+      "id": "plants/barley",
+      "area": "plants",
+      "name": "barley",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/barley.png",
+        "96": "/icons8-library/ios-filled/96/plants/barley.png"
+      },
+      "source": "https://icons8.com/icons/set/barley--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/barley.svg"
+    },
+    {
+      "id": "plants/basil",
+      "area": "plants",
+      "name": "basil",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/basil.png",
+        "96": "/icons8-library/ios-filled/96/plants/basil.png"
+      },
+      "source": "https://icons8.com/icons/set/basil--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/basil.svg"
+    },
+    {
+      "id": "plants/beet-seeds",
+      "area": "plants",
+      "name": "beet-seeds",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/beet-seeds.png",
+        "96": "/icons8-library/ios-filled/96/plants/beet-seeds.png"
+      },
+      "source": "https://icons8.com/icons/set/beet-seeds--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/beet-seeds.svg"
+    },
+    {
+      "id": "plants/beet",
+      "area": "plants",
+      "name": "beet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/beet.png",
+        "96": "/icons8-library/ios-filled/96/plants/beet.png"
+      },
+      "source": "https://icons8.com/icons/set/beet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/beet.svg"
+    },
+    {
+      "id": "plants/blueberry",
+      "area": "plants",
+      "name": "blueberry",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/blueberry.png",
+        "96": "/icons8-library/ios-filled/96/plants/blueberry.png"
+      },
+      "source": "https://icons8.com/icons/set/blueberry--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/blueberry.svg"
+    },
+    {
+      "id": "plants/bonsai",
+      "area": "plants",
+      "name": "bonsai",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/bonsai.png",
+        "96": "/icons8-library/ios-filled/96/plants/bonsai.png"
+      },
+      "source": "https://icons8.com/icons/set/bonsai--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/bonsai.svg"
+    },
+    {
+      "id": "plants/brazil-nut",
+      "area": "plants",
+      "name": "brazil-nut",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/brazil-nut.png",
+        "96": "/icons8-library/ios-filled/96/plants/brazil-nut.png"
+      },
+      "source": "https://icons8.com/icons/set/brazil-nut--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/brazil-nut.svg"
+    },
+    {
+      "id": "plants/broccoli",
+      "area": "plants",
+      "name": "broccoli",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/broccoli.png",
+        "96": "/icons8-library/ios-filled/96/plants/broccoli.png"
+      },
+      "source": "https://icons8.com/icons/set/broccoli--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/broccoli.svg"
+    },
+    {
+      "id": "plants/bunch-flowers",
+      "area": "plants",
+      "name": "bunch-flowers",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/bunch-flowers.png",
+        "96": "/icons8-library/ios-filled/96/plants/bunch-flowers.png"
+      },
+      "source": "https://icons8.com/icons/set/bunch-flowers--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/bunch-flowers.svg"
+    },
+    {
+      "id": "plants/cabbage",
+      "area": "plants",
+      "name": "cabbage",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/cabbage.png",
+        "96": "/icons8-library/ios-filled/96/plants/cabbage.png"
+      },
+      "source": "https://icons8.com/icons/set/cabbage--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/cabbage.svg"
+    },
+    {
+      "id": "plants/cactus",
+      "area": "plants",
+      "name": "cactus",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/cactus.png",
+        "96": "/icons8-library/ios-filled/96/plants/cactus.png"
+      },
+      "source": "https://icons8.com/icons/set/cactus--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/cactus.svg"
+    },
+    {
+      "id": "plants/camellia",
+      "area": "plants",
+      "name": "camellia",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/camellia.png",
+        "96": "/icons8-library/ios-filled/96/plants/camellia.png"
+      },
+      "source": "https://icons8.com/icons/set/camellia--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/camellia.svg"
+    },
+    {
+      "id": "plants/canola",
+      "area": "plants",
+      "name": "canola",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/canola.png",
+        "96": "/icons8-library/ios-filled/96/plants/canola.png"
+      },
+      "source": "https://icons8.com/icons/set/canola--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/canola.svg"
+    },
+    {
+      "id": "plants/celery",
+      "area": "plants",
+      "name": "celery",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/celery.png",
+        "96": "/icons8-library/ios-filled/96/plants/celery.png"
+      },
+      "source": "https://icons8.com/icons/set/celery--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/celery.svg"
+    },
+    {
+      "id": "plants/chaff",
+      "area": "plants",
+      "name": "chaff",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/chaff.png",
+        "96": "/icons8-library/ios-filled/96/plants/chaff.png"
+      },
+      "source": "https://icons8.com/icons/set/chaff--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/chaff.svg"
+    },
+    {
+      "id": "plants/cherry",
+      "area": "plants",
+      "name": "cherry",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/cherry.png",
+        "96": "/icons8-library/ios-filled/96/plants/cherry.png"
+      },
+      "source": "https://icons8.com/icons/set/cherry--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/cherry.svg"
+    },
+    {
+      "id": "plants/citrus--v2",
+      "area": "plants",
+      "name": "citrus--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/citrus--v2.png",
+        "96": "/icons8-library/ios-filled/96/plants/citrus--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/citrus--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/citrus--v2.svg"
+    },
+    {
+      "id": "plants/citrus",
+      "area": "plants",
+      "name": "citrus",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/citrus.png",
+        "96": "/icons8-library/ios-filled/96/plants/citrus.png"
+      },
+      "source": "https://icons8.com/icons/set/citrus--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/citrus.svg"
+    },
+    {
+      "id": "plants/compost-heap",
+      "area": "plants",
+      "name": "compost-heap",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/compost-heap.png",
+        "96": "/icons8-library/ios-filled/96/plants/compost-heap.png"
+      },
+      "source": "https://icons8.com/icons/set/compost-heap--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/compost-heap.svg"
+    },
+    {
+      "id": "plants/coniferous-tree",
+      "area": "plants",
+      "name": "coniferous-tree",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/coniferous-tree.png",
+        "96": "/icons8-library/ios-filled/96/plants/coniferous-tree.png"
+      },
+      "source": "https://icons8.com/icons/set/coniferous-tree--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/coniferous-tree.svg"
+    },
+    {
+      "id": "plants/corn",
+      "area": "plants",
+      "name": "corn",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/corn.png",
+        "96": "/icons8-library/ios-filled/96/plants/corn.png"
+      },
+      "source": "https://icons8.com/icons/set/corn--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/corn.svg"
+    },
+    {
+      "id": "plants/dandelion",
+      "area": "plants",
+      "name": "dandelion",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/dandelion.png",
+        "96": "/icons8-library/ios-filled/96/plants/dandelion.png"
+      },
+      "source": "https://icons8.com/icons/set/dandelion--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/dandelion.svg"
+    },
+    {
+      "id": "plants/deciduous-tree",
+      "area": "plants",
+      "name": "deciduous-tree",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/deciduous-tree.png",
+        "96": "/icons8-library/ios-filled/96/plants/deciduous-tree.png"
+      },
+      "source": "https://icons8.com/icons/set/deciduous-tree--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/deciduous-tree.svg"
+    },
+    {
+      "id": "plants/digestate",
+      "area": "plants",
+      "name": "digestate",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/digestate.png",
+        "96": "/icons8-library/ios-filled/96/plants/digestate.png"
+      },
+      "source": "https://icons8.com/icons/set/digestate--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/digestate.svg"
+    },
+    {
+      "id": "plants/durian",
+      "area": "plants",
+      "name": "durian",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/durian.png",
+        "96": "/icons8-library/ios-filled/96/plants/durian.png"
+      },
+      "source": "https://icons8.com/icons/set/durian--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/durian.svg"
+    },
+    {
+      "id": "plants/eggplant",
+      "area": "plants",
+      "name": "eggplant",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/eggplant.png",
+        "96": "/icons8-library/ios-filled/96/plants/eggplant.png"
+      },
+      "source": "https://icons8.com/icons/set/eggplant--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/eggplant.svg"
+    },
+    {
+      "id": "plants/farm-2",
+      "area": "plants",
+      "name": "farm-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/farm-2.png",
+        "96": "/icons8-library/ios-filled/96/plants/farm-2.png"
+      },
+      "source": "https://icons8.com/icons/set/farm-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/farm-2.svg"
+    },
+    {
+      "id": "plants/farmer-male",
+      "area": "plants",
+      "name": "farmer-male",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/farmer-male.png",
+        "96": "/icons8-library/ios-filled/96/plants/farmer-male.png"
+      },
+      "source": "https://icons8.com/icons/set/farmer-male--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/farmer-male.svg"
+    },
+    {
+      "id": "plants/field-and-tractor",
+      "area": "plants",
+      "name": "field-and-tractor",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/field-and-tractor.png",
+        "96": "/icons8-library/ios-filled/96/plants/field-and-tractor.png"
+      },
+      "source": "https://icons8.com/icons/set/field-and-tractor--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/field-and-tractor.svg"
+    },
+    {
+      "id": "plants/field",
+      "area": "plants",
+      "name": "field",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/field.png",
+        "96": "/icons8-library/ios-filled/96/plants/field.png"
+      },
+      "source": "https://icons8.com/icons/set/field--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/field.svg"
+    },
+    {
+      "id": "plants/flower",
+      "area": "plants",
+      "name": "flower",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/flower.png",
+        "96": "/icons8-library/ios-filled/96/plants/flower.png"
+      },
+      "source": "https://icons8.com/icons/set/flower--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/flower.svg"
+    },
+    {
+      "id": "plants/forage-mixed",
+      "area": "plants",
+      "name": "forage-mixed",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/forage-mixed.png",
+        "96": "/icons8-library/ios-filled/96/plants/forage-mixed.png"
+      },
+      "source": "https://icons8.com/icons/set/forage-mixed--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/forage-mixed.svg"
+    },
+    {
+      "id": "plants/forage",
+      "area": "plants",
+      "name": "forage",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/forage.png",
+        "96": "/icons8-library/ios-filled/96/plants/forage.png"
+      },
+      "source": "https://icons8.com/icons/set/forage--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/forage.svg"
+    },
+    {
+      "id": "plants/geometric-flowers",
+      "area": "plants",
+      "name": "geometric-flowers",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/geometric-flowers.png",
+        "96": "/icons8-library/ios-filled/96/plants/geometric-flowers.png"
+      },
+      "source": "https://icons8.com/icons/set/geometric-flowers--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/geometric-flowers.svg"
+    },
+    {
+      "id": "plants/grapes",
+      "area": "plants",
+      "name": "grapes",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/grapes.png",
+        "96": "/icons8-library/ios-filled/96/plants/grapes.png"
+      },
+      "source": "https://icons8.com/icons/set/grapes--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/grapes.svg"
+    },
+    {
+      "id": "plants/grass-pile",
+      "area": "plants",
+      "name": "grass-pile",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/grass-pile.png",
+        "96": "/icons8-library/ios-filled/96/plants/grass-pile.png"
+      },
+      "source": "https://icons8.com/icons/set/grass-pile--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/grass-pile.svg"
+    },
+    {
+      "id": "plants/grass",
+      "area": "plants",
+      "name": "grass",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/grass.png",
+        "96": "/icons8-library/ios-filled/96/plants/grass.png"
+      },
+      "source": "https://icons8.com/icons/set/grass--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/grass.svg"
+    },
+    {
+      "id": "plants/ground",
+      "area": "plants",
+      "name": "ground",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/ground.png",
+        "96": "/icons8-library/ios-filled/96/plants/ground.png"
+      },
+      "source": "https://icons8.com/icons/set/ground--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/ground.svg"
+    },
+    {
+      "id": "plants/growing-plant",
+      "area": "plants",
+      "name": "growing-plant",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/growing-plant.png",
+        "96": "/icons8-library/ios-filled/96/plants/growing-plant.png"
+      },
+      "source": "https://icons8.com/icons/set/growing-plant--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/growing-plant.svg"
+    },
+    {
+      "id": "plants/hay-bale",
+      "area": "plants",
+      "name": "hay-bale",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/hay-bale.png",
+        "96": "/icons8-library/ios-filled/96/plants/hay-bale.png"
+      },
+      "source": "https://icons8.com/icons/set/hay-bale--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/hay-bale.svg"
+    },
+    {
+      "id": "plants/hay",
+      "area": "plants",
+      "name": "hay",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/hay.png",
+        "96": "/icons8-library/ios-filled/96/plants/hay.png"
+      },
+      "source": "https://icons8.com/icons/set/hay--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/hay.svg"
+    },
+    {
+      "id": "plants/hazelnut",
+      "area": "plants",
+      "name": "hazelnut",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/hazelnut.png",
+        "96": "/icons8-library/ios-filled/96/plants/hazelnut.png"
+      },
+      "source": "https://icons8.com/icons/set/hazelnut--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/hazelnut.svg"
+    },
+    {
+      "id": "plants/herbicide",
+      "area": "plants",
+      "name": "herbicide",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/herbicide.png",
+        "96": "/icons8-library/ios-filled/96/plants/herbicide.png"
+      },
+      "source": "https://icons8.com/icons/set/herbicide--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/herbicide.svg"
+    },
+    {
+      "id": "plants/hops",
+      "area": "plants",
+      "name": "hops",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/hops.png",
+        "96": "/icons8-library/ios-filled/96/plants/hops.png"
+      },
+      "source": "https://icons8.com/icons/set/hops--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/hops.svg"
+    },
+    {
+      "id": "plants/hydropponics",
+      "area": "plants",
+      "name": "hydropponics",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/hydropponics.png",
+        "96": "/icons8-library/ios-filled/96/plants/hydropponics.png"
+      },
+      "source": "https://icons8.com/icons/set/hydropponics--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/hydropponics.svg"
+    },
+    {
+      "id": "plants/kiwi",
+      "area": "plants",
+      "name": "kiwi",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/kiwi.png",
+        "96": "/icons8-library/ios-filled/96/plants/kiwi.png"
+      },
+      "source": "https://icons8.com/icons/set/kiwi--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/kiwi.svg"
+    },
+    {
+      "id": "plants/leaf",
+      "area": "plants",
+      "name": "leaf",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/leaf.png",
+        "96": "/icons8-library/ios-filled/96/plants/leaf.png"
+      },
+      "source": "https://icons8.com/icons/set/leaf--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/leaf.svg"
+    },
+    {
+      "id": "plants/leek",
+      "area": "plants",
+      "name": "leek",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/leek.png",
+        "96": "/icons8-library/ios-filled/96/plants/leek.png"
+      },
+      "source": "https://icons8.com/icons/set/leek--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/leek.svg"
+    },
+    {
+      "id": "plants/liquid-fertilizer",
+      "area": "plants",
+      "name": "liquid-fertilizer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/liquid-fertilizer.png",
+        "96": "/icons8-library/ios-filled/96/plants/liquid-fertilizer.png"
+      },
+      "source": "https://icons8.com/icons/set/liquid-fertilizer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/liquid-fertilizer.svg"
+    },
+    {
+      "id": "plants/lotus",
+      "area": "plants",
+      "name": "lotus",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/lotus.png",
+        "96": "/icons8-library/ios-filled/96/plants/lotus.png"
+      },
+      "source": "https://icons8.com/icons/set/lotus--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/lotus.svg"
+    },
+    {
+      "id": "plants/manure",
+      "area": "plants",
+      "name": "manure",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/manure.png",
+        "96": "/icons8-library/ios-filled/96/plants/manure.png"
+      },
+      "source": "https://icons8.com/icons/set/manure--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/manure.svg"
+    },
+    {
+      "id": "plants/maple-leaf",
+      "area": "plants",
+      "name": "maple-leaf",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/maple-leaf.png",
+        "96": "/icons8-library/ios-filled/96/plants/maple-leaf.png"
+      },
+      "source": "https://icons8.com/icons/set/maple-leaf--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/maple-leaf.svg"
+    },
+    {
+      "id": "plants/marijuana-leaf",
+      "area": "plants",
+      "name": "marijuana-leaf",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/marijuana-leaf.png",
+        "96": "/icons8-library/ios-filled/96/plants/marijuana-leaf.png"
+      },
+      "source": "https://icons8.com/icons/set/marijuana-leaf--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/marijuana-leaf.svg"
+    },
+    {
+      "id": "plants/moss",
+      "area": "plants",
+      "name": "moss",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/moss.png",
+        "96": "/icons8-library/ios-filled/96/plants/moss.png"
+      },
+      "source": "https://icons8.com/icons/set/moss--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/moss.svg"
+    },
+    {
+      "id": "plants/nut",
+      "area": "plants",
+      "name": "nut",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/nut.png",
+        "96": "/icons8-library/ios-filled/96/plants/nut.png"
+      },
+      "source": "https://icons8.com/icons/set/nut--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/nut.svg"
+    },
+    {
+      "id": "plants/oak-leaf",
+      "area": "plants",
+      "name": "oak-leaf",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/oak-leaf.png",
+        "96": "/icons8-library/ios-filled/96/plants/oak-leaf.png"
+      },
+      "source": "https://icons8.com/icons/set/oak-leaf--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/oak-leaf.svg"
+    },
+    {
+      "id": "plants/oat",
+      "area": "plants",
+      "name": "oat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/oat.png",
+        "96": "/icons8-library/ios-filled/96/plants/oat.png"
+      },
+      "source": "https://icons8.com/icons/set/oat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/oat.svg"
+    },
+    {
+      "id": "plants/oilseed-radish",
+      "area": "plants",
+      "name": "oilseed-radish",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/oilseed-radish.png",
+        "96": "/icons8-library/ios-filled/96/plants/oilseed-radish.png"
+      },
+      "source": "https://icons8.com/icons/set/oilseed-radish--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/oilseed-radish.svg"
+    },
+    {
+      "id": "plants/onion",
+      "area": "plants",
+      "name": "onion",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/onion.png",
+        "96": "/icons8-library/ios-filled/96/plants/onion.png"
+      },
+      "source": "https://icons8.com/icons/set/onion--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/onion.svg"
+    },
+    {
+      "id": "plants/palm-tree",
+      "area": "plants",
+      "name": "palm-tree",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/palm-tree.png",
+        "96": "/icons8-library/ios-filled/96/plants/palm-tree.png"
+      },
+      "source": "https://icons8.com/icons/set/palm-tree--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/palm-tree.svg"
+    },
+    {
+      "id": "plants/papaya",
+      "area": "plants",
+      "name": "papaya",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/papaya.png",
+        "96": "/icons8-library/ios-filled/96/plants/papaya.png"
+      },
+      "source": "https://icons8.com/icons/set/papaya--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/papaya.svg"
+    },
+    {
+      "id": "plants/peanuts",
+      "area": "plants",
+      "name": "peanuts",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/peanuts.png",
+        "96": "/icons8-library/ios-filled/96/plants/peanuts.png"
+      },
+      "source": "https://icons8.com/icons/set/peanuts--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/peanuts.svg"
+    },
+    {
+      "id": "plants/peas",
+      "area": "plants",
+      "name": "peas",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/peas.png",
+        "96": "/icons8-library/ios-filled/96/plants/peas.png"
+      },
+      "source": "https://icons8.com/icons/set/peas--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/peas.svg"
+    },
+    {
+      "id": "plants/pine-cone",
+      "area": "plants",
+      "name": "pine-cone",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/pine-cone.png",
+        "96": "/icons8-library/ios-filled/96/plants/pine-cone.png"
+      },
+      "source": "https://icons8.com/icons/set/pine-cone--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/pine-cone.svg"
+    },
+    {
+      "id": "plants/pineapple",
+      "area": "plants",
+      "name": "pineapple",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/pineapple.png",
+        "96": "/icons8-library/ios-filled/96/plants/pineapple.png"
+      },
+      "source": "https://icons8.com/icons/set/pineapple--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/pineapple.svg"
+    },
+    {
+      "id": "plants/plant-under-rain",
+      "area": "plants",
+      "name": "plant-under-rain",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/plant-under-rain.png",
+        "96": "/icons8-library/ios-filled/96/plants/plant-under-rain.png"
+      },
+      "source": "https://icons8.com/icons/set/plant-under-rain--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/plant-under-rain.svg"
+    },
+    {
+      "id": "plants/plant-under-sun",
+      "area": "plants",
+      "name": "plant-under-sun",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/plant-under-sun.png",
+        "96": "/icons8-library/ios-filled/96/plants/plant-under-sun.png"
+      },
+      "source": "https://icons8.com/icons/set/plant-under-sun--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/plant-under-sun.svg"
+    },
+    {
+      "id": "plants/plum",
+      "area": "plants",
+      "name": "plum",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/plum.png",
+        "96": "/icons8-library/ios-filled/96/plants/plum.png"
+      },
+      "source": "https://icons8.com/icons/set/plum--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/plum.svg"
+    },
+    {
+      "id": "plants/pollen",
+      "area": "plants",
+      "name": "pollen",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/pollen.png",
+        "96": "/icons8-library/ios-filled/96/plants/pollen.png"
+      },
+      "source": "https://icons8.com/icons/set/pollen--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/pollen.svg"
+    },
+    {
+      "id": "plants/poplar",
+      "area": "plants",
+      "name": "poplar",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/poplar.png",
+        "96": "/icons8-library/ios-filled/96/plants/poplar.png"
+      },
+      "source": "https://icons8.com/icons/set/poplar--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/poplar.svg"
+    },
+    {
+      "id": "plants/potato",
+      "area": "plants",
+      "name": "potato",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/potato.png",
+        "96": "/icons8-library/ios-filled/96/plants/potato.png"
+      },
+      "source": "https://icons8.com/icons/set/potato--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/potato.svg"
+    },
+    {
+      "id": "plants/potted-plant",
+      "area": "plants",
+      "name": "potted-plant",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/potted-plant.png",
+        "96": "/icons8-library/ios-filled/96/plants/potted-plant.png"
+      },
+      "source": "https://icons8.com/icons/set/potted-plant--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/potted-plant.svg"
+    },
+    {
+      "id": "plants/rose-bouquet",
+      "area": "plants",
+      "name": "rose-bouquet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/rose-bouquet.png",
+        "96": "/icons8-library/ios-filled/96/plants/rose-bouquet.png"
+      },
+      "source": "https://icons8.com/icons/set/rose-bouquet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/rose-bouquet.svg"
+    },
+    {
+      "id": "plants/rose",
+      "area": "plants",
+      "name": "rose",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/rose.png",
+        "96": "/icons8-library/ios-filled/96/plants/rose.png"
+      },
+      "source": "https://icons8.com/icons/set/rose--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/rose.svg"
+    },
+    {
+      "id": "plants/seeding",
+      "area": "plants",
+      "name": "seeding",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/seeding.png",
+        "96": "/icons8-library/ios-filled/96/plants/seeding.png"
+      },
+      "source": "https://icons8.com/icons/set/seeding--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/seeding.svg"
+    },
+    {
+      "id": "plants/silage",
+      "area": "plants",
+      "name": "silage",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/silage.png",
+        "96": "/icons8-library/ios-filled/96/plants/silage.png"
+      },
+      "source": "https://icons8.com/icons/set/silage--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/silage.svg"
+    },
+    {
+      "id": "plants/slurry",
+      "area": "plants",
+      "name": "slurry",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/slurry.png",
+        "96": "/icons8-library/ios-filled/96/plants/slurry.png"
+      },
+      "source": "https://icons8.com/icons/set/slurry--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/slurry.svg"
+    },
+    {
+      "id": "plants/sod",
+      "area": "plants",
+      "name": "sod",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/sod.png",
+        "96": "/icons8-library/ios-filled/96/plants/sod.png"
+      },
+      "source": "https://icons8.com/icons/set/sod--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/sod.svg"
+    },
+    {
+      "id": "plants/soil",
+      "area": "plants",
+      "name": "soil",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/soil.png",
+        "96": "/icons8-library/ios-filled/96/plants/soil.png"
+      },
+      "source": "https://icons8.com/icons/set/soil--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/soil.svg"
+    },
+    {
+      "id": "plants/solid-fertilizer",
+      "area": "plants",
+      "name": "solid-fertilizer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/solid-fertilizer.png",
+        "96": "/icons8-library/ios-filled/96/plants/solid-fertilizer.png"
+      },
+      "source": "https://icons8.com/icons/set/solid-fertilizer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/solid-fertilizer.svg"
+    },
+    {
+      "id": "plants/soursop",
+      "area": "plants",
+      "name": "soursop",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/soursop.png",
+        "96": "/icons8-library/ios-filled/96/plants/soursop.png"
+      },
+      "source": "https://icons8.com/icons/set/soursop--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/soursop.svg"
+    },
+    {
+      "id": "plants/soy",
+      "area": "plants",
+      "name": "soy",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/soy.png",
+        "96": "/icons8-library/ios-filled/96/plants/soy.png"
+      },
+      "source": "https://icons8.com/icons/set/soy--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/soy.svg"
+    },
+    {
+      "id": "plants/spa-flower",
+      "area": "plants",
+      "name": "spa-flower",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/spa-flower.png",
+        "96": "/icons8-library/ios-filled/96/plants/spa-flower.png"
+      },
+      "source": "https://icons8.com/icons/set/spa-flower--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/spa-flower.svg"
+    },
+    {
+      "id": "plants/spinach",
+      "area": "plants",
+      "name": "spinach",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/spinach.png",
+        "96": "/icons8-library/ios-filled/96/plants/spinach.png"
+      },
+      "source": "https://icons8.com/icons/set/spinach--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/spinach.svg"
+    },
+    {
+      "id": "plants/sprout",
+      "area": "plants",
+      "name": "sprout",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/sprout.png",
+        "96": "/icons8-library/ios-filled/96/plants/sprout.png"
+      },
+      "source": "https://icons8.com/icons/set/sprout--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/sprout.svg"
+    },
+    {
+      "id": "plants/squash",
+      "area": "plants",
+      "name": "squash",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/squash.png",
+        "96": "/icons8-library/ios-filled/96/plants/squash.png"
+      },
+      "source": "https://icons8.com/icons/set/squash--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/squash.svg"
+    },
+    {
+      "id": "plants/strawberry",
+      "area": "plants",
+      "name": "strawberry",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/strawberry.png",
+        "96": "/icons8-library/ios-filled/96/plants/strawberry.png"
+      },
+      "source": "https://icons8.com/icons/set/strawberry--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/strawberry.svg"
+    },
+    {
+      "id": "plants/stump-with-roots",
+      "area": "plants",
+      "name": "stump-with-roots",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/stump-with-roots.png",
+        "96": "/icons8-library/ios-filled/96/plants/stump-with-roots.png"
+      },
+      "source": "https://icons8.com/icons/set/stump-with-roots--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/stump-with-roots.svg"
+    },
+    {
+      "id": "plants/succulent",
+      "area": "plants",
+      "name": "succulent",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/succulent.png",
+        "96": "/icons8-library/ios-filled/96/plants/succulent.png"
+      },
+      "source": "https://icons8.com/icons/set/succulent--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/succulent.svg"
+    },
+    {
+      "id": "plants/sugarcane",
+      "area": "plants",
+      "name": "sugarcane",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/sugarcane.png",
+        "96": "/icons8-library/ios-filled/96/plants/sugarcane.png"
+      },
+      "source": "https://icons8.com/icons/set/sugarcane--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/sugarcane.svg"
+    },
+    {
+      "id": "plants/sunflower",
+      "area": "plants",
+      "name": "sunflower",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/sunflower.png",
+        "96": "/icons8-library/ios-filled/96/plants/sunflower.png"
+      },
+      "source": "https://icons8.com/icons/set/sunflower--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/sunflower.svg"
+    },
+    {
+      "id": "plants/tomato",
+      "area": "plants",
+      "name": "tomato",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/tomato.png",
+        "96": "/icons8-library/ios-filled/96/plants/tomato.png"
+      },
+      "source": "https://icons8.com/icons/set/tomato--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/tomato.svg"
+    },
+    {
+      "id": "plants/trillium",
+      "area": "plants",
+      "name": "trillium",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/trillium.png",
+        "96": "/icons8-library/ios-filled/96/plants/trillium.png"
+      },
+      "source": "https://icons8.com/icons/set/trillium--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/trillium.svg"
+    },
+    {
+      "id": "plants/tumbleweed",
+      "area": "plants",
+      "name": "tumbleweed",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/tumbleweed.png",
+        "96": "/icons8-library/ios-filled/96/plants/tumbleweed.png"
+      },
+      "source": "https://icons8.com/icons/set/tumbleweed--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/tumbleweed.svg"
+    },
+    {
+      "id": "plants/watermelon",
+      "area": "plants",
+      "name": "watermelon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/watermelon.png",
+        "96": "/icons8-library/ios-filled/96/plants/watermelon.png"
+      },
+      "source": "https://icons8.com/icons/set/watermelon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/watermelon.svg"
+    },
+    {
+      "id": "plants/wheat",
+      "area": "plants",
+      "name": "wheat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/wheat.png",
+        "96": "/icons8-library/ios-filled/96/plants/wheat.png"
+      },
+      "source": "https://icons8.com/icons/set/wheat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/wheat.svg"
     }
   ]
 }

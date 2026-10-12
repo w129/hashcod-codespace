@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 3895,
+  "count": 4084,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -46744,6 +46744,2274 @@
       },
       "source": "https://icons8.com/icons/set/work-light--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/household/work-light.svg"
+    },
+    {
+      "id": "industry/ac-dc-converter",
+      "area": "industry",
+      "name": "ac-dc-converter",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/ac-dc-converter.png",
+        "96": "/icons8-library/ios-filled/96/industry/ac-dc-converter.png"
+      },
+      "source": "https://icons8.com/icons/set/ac-dc-converter--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/ac-dc-converter.svg"
+    },
+    {
+      "id": "industry/acid-flask",
+      "area": "industry",
+      "name": "acid-flask",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/acid-flask.png",
+        "96": "/icons8-library/ios-filled/96/industry/acid-flask.png"
+      },
+      "source": "https://icons8.com/icons/set/acid-flask--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/acid-flask.svg"
+    },
+    {
+      "id": "industry/acid-on-surface",
+      "area": "industry",
+      "name": "acid-on-surface",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/acid-on-surface.png",
+        "96": "/icons8-library/ios-filled/96/industry/acid-on-surface.png"
+      },
+      "source": "https://icons8.com/icons/set/acid-on-surface--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/acid-on-surface.svg"
+    },
+    {
+      "id": "industry/ai-robot--v2",
+      "area": "industry",
+      "name": "ai-robot--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/ai-robot--v2.png",
+        "96": "/icons8-library/ios-filled/96/industry/ai-robot--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/ai-robot--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/ai-robot--v2.svg"
+    },
+    {
+      "id": "industry/ai-robot--v3",
+      "area": "industry",
+      "name": "ai-robot--v3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/ai-robot--v3.png",
+        "96": "/icons8-library/ios-filled/96/industry/ai-robot--v3.png"
+      },
+      "source": "https://icons8.com/icons/set/ai-robot--v3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/ai-robot--v3.svg"
+    },
+    {
+      "id": "industry/ai-robot--v4",
+      "area": "industry",
+      "name": "ai-robot--v4",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/ai-robot--v4.png",
+        "96": "/icons8-library/ios-filled/96/industry/ai-robot--v4.png"
+      },
+      "source": "https://icons8.com/icons/set/ai-robot--v4--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/ai-robot--v4.svg"
+    },
+    {
+      "id": "industry/ai-robot--v5",
+      "area": "industry",
+      "name": "ai-robot--v5",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/ai-robot--v5.png",
+        "96": "/icons8-library/ios-filled/96/industry/ai-robot--v5.png"
+      },
+      "source": "https://icons8.com/icons/set/ai-robot--v5--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/ai-robot--v5.svg"
+    },
+    {
+      "id": "industry/ai-robot--v6",
+      "area": "industry",
+      "name": "ai-robot--v6",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/ai-robot--v6.png",
+        "96": "/icons8-library/ios-filled/96/industry/ai-robot--v6.png"
+      },
+      "source": "https://icons8.com/icons/set/ai-robot--v6--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/ai-robot--v6.svg"
+    },
+    {
+      "id": "industry/ai-robot--v7",
+      "area": "industry",
+      "name": "ai-robot--v7",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/ai-robot--v7.png",
+        "96": "/icons8-library/ios-filled/96/industry/ai-robot--v7.png"
+      },
+      "source": "https://icons8.com/icons/set/ai-robot--v7--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/ai-robot--v7.svg"
+    },
+    {
+      "id": "industry/ai-robot",
+      "area": "industry",
+      "name": "ai-robot",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/ai-robot.png",
+        "96": "/icons8-library/ios-filled/96/industry/ai-robot.png"
+      },
+      "source": "https://icons8.com/icons/set/ai-robot--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/ai-robot.svg"
+    },
+    {
+      "id": "industry/automatic",
+      "area": "industry",
+      "name": "automatic",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/automatic.png",
+        "96": "/icons8-library/ios-filled/96/industry/automatic.png"
+      },
+      "source": "https://icons8.com/icons/set/automatic--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/automatic.svg"
+    },
+    {
+      "id": "industry/battery-symbol",
+      "area": "industry",
+      "name": "battery-symbol",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/battery-symbol.png",
+        "96": "/icons8-library/ios-filled/96/industry/battery-symbol.png"
+      },
+      "source": "https://icons8.com/icons/set/battery-symbol--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/battery-symbol.svg"
+    },
+    {
+      "id": "industry/beer-recipe",
+      "area": "industry",
+      "name": "beer-recipe",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/beer-recipe.png",
+        "96": "/icons8-library/ios-filled/96/industry/beer-recipe.png"
+      },
+      "source": "https://icons8.com/icons/set/beer-recipe--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/beer-recipe.svg"
+    },
+    {
+      "id": "industry/biomass",
+      "area": "industry",
+      "name": "biomass",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/biomass.png",
+        "96": "/icons8-library/ios-filled/96/industry/biomass.png"
+      },
+      "source": "https://icons8.com/icons/set/biomass--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/biomass.svg"
+    },
+    {
+      "id": "industry/biotech",
+      "area": "industry",
+      "name": "biotech",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/biotech.png",
+        "96": "/icons8-library/ios-filled/96/industry/biotech.png"
+      },
+      "source": "https://icons8.com/icons/set/biotech--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/biotech.svg"
+    },
+    {
+      "id": "industry/bulk-gas-tanker",
+      "area": "industry",
+      "name": "bulk-gas-tanker",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/bulk-gas-tanker.png",
+        "96": "/icons8-library/ios-filled/96/industry/bulk-gas-tanker.png"
+      },
+      "source": "https://icons8.com/icons/set/bulk-gas-tanker--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/bulk-gas-tanker.svg"
+    },
+    {
+      "id": "industry/butt-welding",
+      "area": "industry",
+      "name": "butt-welding",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/butt-welding.png",
+        "96": "/icons8-library/ios-filled/96/industry/butt-welding.png"
+      },
+      "source": "https://icons8.com/icons/set/butt-welding--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/butt-welding.svg"
+    },
+    {
+      "id": "industry/butterfly-valve",
+      "area": "industry",
+      "name": "butterfly-valve",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/butterfly-valve.png",
+        "96": "/icons8-library/ios-filled/96/industry/butterfly-valve.png"
+      },
+      "source": "https://icons8.com/icons/set/butterfly-valve--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/butterfly-valve.svg"
+    },
+    {
+      "id": "industry/cable-detector",
+      "area": "industry",
+      "name": "cable-detector",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/cable-detector.png",
+        "96": "/icons8-library/ios-filled/96/industry/cable-detector.png"
+      },
+      "source": "https://icons8.com/icons/set/cable-detector--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/cable-detector.svg"
+    },
+    {
+      "id": "industry/capacitor-symbol",
+      "area": "industry",
+      "name": "capacitor-symbol",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/capacitor-symbol.png",
+        "96": "/icons8-library/ios-filled/96/industry/capacitor-symbol.png"
+      },
+      "source": "https://icons8.com/icons/set/capacitor-symbol--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/capacitor-symbol.svg"
+    },
+    {
+      "id": "industry/capacitor",
+      "area": "industry",
+      "name": "capacitor",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/capacitor.png",
+        "96": "/icons8-library/ios-filled/96/industry/capacitor.png"
+      },
+      "source": "https://icons8.com/icons/set/capacitor--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/capacitor.svg"
+    },
+    {
+      "id": "industry/car-production",
+      "area": "industry",
+      "name": "car-production",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/car-production.png",
+        "96": "/icons8-library/ios-filled/96/industry/car-production.png"
+      },
+      "source": "https://icons8.com/icons/set/car-production--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/car-production.svg"
+    },
+    {
+      "id": "industry/carbon-brush",
+      "area": "industry",
+      "name": "carbon-brush",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/carbon-brush.png",
+        "96": "/icons8-library/ios-filled/96/industry/carbon-brush.png"
+      },
+      "source": "https://icons8.com/icons/set/carbon-brush--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/carbon-brush.svg"
+    },
+    {
+      "id": "industry/cement-bag",
+      "area": "industry",
+      "name": "cement-bag",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/cement-bag.png",
+        "96": "/icons8-library/ios-filled/96/industry/cement-bag.png"
+      },
+      "source": "https://icons8.com/icons/set/cement-bag--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/cement-bag.svg"
+    },
+    {
+      "id": "industry/cement-kiln-pier",
+      "area": "industry",
+      "name": "cement-kiln-pier",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/cement-kiln-pier.png",
+        "96": "/icons8-library/ios-filled/96/industry/cement-kiln-pier.png"
+      },
+      "source": "https://icons8.com/icons/set/cement-kiln-pier--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/cement-kiln-pier.svg"
+    },
+    {
+      "id": "industry/cement-kiln",
+      "area": "industry",
+      "name": "cement-kiln",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/cement-kiln.png",
+        "96": "/icons8-library/ios-filled/96/industry/cement-kiln.png"
+      },
+      "source": "https://icons8.com/icons/set/cement-kiln--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/cement-kiln.svg"
+    },
+    {
+      "id": "industry/chain-end",
+      "area": "industry",
+      "name": "chain-end",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/chain-end.png",
+        "96": "/icons8-library/ios-filled/96/industry/chain-end.png"
+      },
+      "source": "https://icons8.com/icons/set/chain-end--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/chain-end.svg"
+    },
+    {
+      "id": "industry/chain-intermidiate",
+      "area": "industry",
+      "name": "chain-intermidiate",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/chain-intermidiate.png",
+        "96": "/icons8-library/ios-filled/96/industry/chain-intermidiate.png"
+      },
+      "source": "https://icons8.com/icons/set/chain-intermidiate--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/chain-intermidiate.svg"
+    },
+    {
+      "id": "industry/chain",
+      "area": "industry",
+      "name": "chain",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/chain.png",
+        "96": "/icons8-library/ios-filled/96/industry/chain.png"
+      },
+      "source": "https://icons8.com/icons/set/chain--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/chain.svg"
+    },
+    {
+      "id": "industry/chemical-plant-2",
+      "area": "industry",
+      "name": "chemical-plant-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/chemical-plant-2.png",
+        "96": "/icons8-library/ios-filled/96/industry/chemical-plant-2.png"
+      },
+      "source": "https://icons8.com/icons/set/chemical-plant-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/chemical-plant-2.svg"
+    },
+    {
+      "id": "industry/chemical-plant-3",
+      "area": "industry",
+      "name": "chemical-plant-3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/chemical-plant-3.png",
+        "96": "/icons8-library/ios-filled/96/industry/chemical-plant-3.png"
+      },
+      "source": "https://icons8.com/icons/set/chemical-plant-3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/chemical-plant-3.svg"
+    },
+    {
+      "id": "industry/chemical-plant",
+      "area": "industry",
+      "name": "chemical-plant",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/chemical-plant.png",
+        "96": "/icons8-library/ios-filled/96/industry/chemical-plant.png"
+      },
+      "source": "https://icons8.com/icons/set/chemical-plant--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/chemical-plant.svg"
+    },
+    {
+      "id": "industry/chemical-storage-tank",
+      "area": "industry",
+      "name": "chemical-storage-tank",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/chemical-storage-tank.png",
+        "96": "/icons8-library/ios-filled/96/industry/chemical-storage-tank.png"
+      },
+      "source": "https://icons8.com/icons/set/chemical-storage-tank--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/chemical-storage-tank.svg"
+    },
+    {
+      "id": "industry/circuit",
+      "area": "industry",
+      "name": "circuit",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/circuit.png",
+        "96": "/icons8-library/ios-filled/96/industry/circuit.png"
+      },
+      "source": "https://icons8.com/icons/set/circuit--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/circuit.svg"
+    },
+    {
+      "id": "industry/clay-paky",
+      "area": "industry",
+      "name": "clay-paky",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/clay-paky.png",
+        "96": "/icons8-library/ios-filled/96/industry/clay-paky.png"
+      },
+      "source": "https://icons8.com/icons/set/clay-paky--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/clay-paky.svg"
+    },
+    {
+      "id": "industry/co2-reduction",
+      "area": "industry",
+      "name": "co2-reduction",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/co2-reduction.png",
+        "96": "/icons8-library/ios-filled/96/industry/co2-reduction.png"
+      },
+      "source": "https://icons8.com/icons/set/co2-reduction--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/co2-reduction.svg"
+    },
+    {
+      "id": "industry/co2",
+      "area": "industry",
+      "name": "co2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/co2.png",
+        "96": "/icons8-library/ios-filled/96/industry/co2.png"
+      },
+      "source": "https://icons8.com/icons/set/co2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/co2.svg"
+    },
+    {
+      "id": "industry/coal",
+      "area": "industry",
+      "name": "coal",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/coal.png",
+        "96": "/icons8-library/ios-filled/96/industry/coal.png"
+      },
+      "source": "https://icons8.com/icons/set/coal--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/coal.svg"
+    },
+    {
+      "id": "industry/compressor",
+      "area": "industry",
+      "name": "compressor",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/compressor.png",
+        "96": "/icons8-library/ios-filled/96/industry/compressor.png"
+      },
+      "source": "https://icons8.com/icons/set/compressor--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/compressor.svg"
+    },
+    {
+      "id": "industry/continuous-miner",
+      "area": "industry",
+      "name": "continuous-miner",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/continuous-miner.png",
+        "96": "/icons8-library/ios-filled/96/industry/continuous-miner.png"
+      },
+      "source": "https://icons8.com/icons/set/continuous-miner--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/continuous-miner.svg"
+    },
+    {
+      "id": "industry/crystal-oscillator",
+      "area": "industry",
+      "name": "crystal-oscillator",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/crystal-oscillator.png",
+        "96": "/icons8-library/ios-filled/96/industry/crystal-oscillator.png"
+      },
+      "source": "https://icons8.com/icons/set/crystal-oscillator--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/crystal-oscillator.svg"
+    },
+    {
+      "id": "industry/dam",
+      "area": "industry",
+      "name": "dam",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/dam.png",
+        "96": "/icons8-library/ios-filled/96/industry/dam.png"
+      },
+      "source": "https://icons8.com/icons/set/dam--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/dam.svg"
+    },
+    {
+      "id": "industry/demolition-excavator",
+      "area": "industry",
+      "name": "demolition-excavator",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/demolition-excavator.png",
+        "96": "/icons8-library/ios-filled/96/industry/demolition-excavator.png"
+      },
+      "source": "https://icons8.com/icons/set/demolition-excavator--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/demolition-excavator.svg"
+    },
+    {
+      "id": "industry/deployment",
+      "area": "industry",
+      "name": "deployment",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/deployment.png",
+        "96": "/icons8-library/ios-filled/96/industry/deployment.png"
+      },
+      "source": "https://icons8.com/icons/set/deployment--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/deployment.svg"
+    },
+    {
+      "id": "industry/detailed-cement-kiln",
+      "area": "industry",
+      "name": "detailed-cement-kiln",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/detailed-cement-kiln.png",
+        "96": "/icons8-library/ios-filled/96/industry/detailed-cement-kiln.png"
+      },
+      "source": "https://icons8.com/icons/set/detailed-cement-kiln--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/detailed-cement-kiln.svg"
+    },
+    {
+      "id": "industry/diode-symbol",
+      "area": "industry",
+      "name": "diode-symbol",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/diode-symbol.png",
+        "96": "/icons8-library/ios-filled/96/industry/diode-symbol.png"
+      },
+      "source": "https://icons8.com/icons/set/diode-symbol--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/diode-symbol.svg"
+    },
+    {
+      "id": "industry/display",
+      "area": "industry",
+      "name": "display",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/display.png",
+        "96": "/icons8-library/ios-filled/96/industry/display.png"
+      },
+      "source": "https://icons8.com/icons/set/display--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/display.svg"
+    },
+    {
+      "id": "industry/do-not-mix",
+      "area": "industry",
+      "name": "do-not-mix",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/do-not-mix.png",
+        "96": "/icons8-library/ios-filled/96/industry/do-not-mix.png"
+      },
+      "source": "https://icons8.com/icons/set/do-not-mix--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/do-not-mix.svg"
+    },
+    {
+      "id": "industry/drilled-well",
+      "area": "industry",
+      "name": "drilled-well",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/drilled-well.png",
+        "96": "/icons8-library/ios-filled/96/industry/drilled-well.png"
+      },
+      "source": "https://icons8.com/icons/set/drilled-well--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/drilled-well.svg"
+    },
+    {
+      "id": "industry/eco-fuel--v2",
+      "area": "industry",
+      "name": "eco-fuel--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/eco-fuel--v2.png",
+        "96": "/icons8-library/ios-filled/96/industry/eco-fuel--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/eco-fuel--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/eco-fuel--v2.svg"
+    },
+    {
+      "id": "industry/electric-armature",
+      "area": "industry",
+      "name": "electric-armature",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/electric-armature.png",
+        "96": "/icons8-library/ios-filled/96/industry/electric-armature.png"
+      },
+      "source": "https://icons8.com/icons/set/electric-armature--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/electric-armature.svg"
+    },
+    {
+      "id": "industry/electrical-sensor",
+      "area": "industry",
+      "name": "electrical-sensor",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/electrical-sensor.png",
+        "96": "/icons8-library/ios-filled/96/industry/electrical-sensor.png"
+      },
+      "source": "https://icons8.com/icons/set/electrical-sensor--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/electrical-sensor.svg"
+    },
+    {
+      "id": "industry/electrical-threshold",
+      "area": "industry",
+      "name": "electrical-threshold",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/electrical-threshold.png",
+        "96": "/icons8-library/ios-filled/96/industry/electrical-threshold.png"
+      },
+      "source": "https://icons8.com/icons/set/electrical-threshold--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/electrical-threshold.svg"
+    },
+    {
+      "id": "industry/electricity",
+      "area": "industry",
+      "name": "electricity",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/electricity.png",
+        "96": "/icons8-library/ios-filled/96/industry/electricity.png"
+      },
+      "source": "https://icons8.com/icons/set/electricity--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/electricity.svg"
+    },
+    {
+      "id": "industry/electronic-brain",
+      "area": "industry",
+      "name": "electronic-brain",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/electronic-brain.png",
+        "96": "/icons8-library/ios-filled/96/industry/electronic-brain.png"
+      },
+      "source": "https://icons8.com/icons/set/electronic-brain--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/electronic-brain.svg"
+    },
+    {
+      "id": "industry/electronics",
+      "area": "industry",
+      "name": "electronics",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/electronics.png",
+        "96": "/icons8-library/ios-filled/96/industry/electronics.png"
+      },
+      "source": "https://icons8.com/icons/set/electronics--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/electronics.svg"
+    },
+    {
+      "id": "industry/ellipsoidal-reflector",
+      "area": "industry",
+      "name": "ellipsoidal-reflector",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/ellipsoidal-reflector.png",
+        "96": "/icons8-library/ios-filled/96/industry/ellipsoidal-reflector.png"
+      },
+      "source": "https://icons8.com/icons/set/ellipsoidal-reflector--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/ellipsoidal-reflector.svg"
+    },
+    {
+      "id": "industry/emergency-exit",
+      "area": "industry",
+      "name": "emergency-exit",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/emergency-exit.png",
+        "96": "/icons8-library/ios-filled/96/industry/emergency-exit.png"
+      },
+      "source": "https://icons8.com/icons/set/emergency-exit--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/emergency-exit.svg"
+    },
+    {
+      "id": "industry/energy-meter",
+      "area": "industry",
+      "name": "energy-meter",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/energy-meter.png",
+        "96": "/icons8-library/ios-filled/96/industry/energy-meter.png"
+      },
+      "source": "https://icons8.com/icons/set/energy-meter--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/energy-meter.svg"
+    },
+    {
+      "id": "industry/engineer",
+      "area": "industry",
+      "name": "engineer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/engineer.png",
+        "96": "/icons8-library/ios-filled/96/industry/engineer.png"
+      },
+      "source": "https://icons8.com/icons/set/engineer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/engineer.svg"
+    },
+    {
+      "id": "industry/engineering",
+      "area": "industry",
+      "name": "engineering",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/engineering.png",
+        "96": "/icons8-library/ios-filled/96/industry/engineering.png"
+      },
+      "source": "https://icons8.com/icons/set/engineering--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/engineering.svg"
+    },
+    {
+      "id": "industry/error--v2",
+      "area": "industry",
+      "name": "error--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/error--v2.png",
+        "96": "/icons8-library/ios-filled/96/industry/error--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/error--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/error--v2.svg"
+    },
+    {
+      "id": "industry/error--v3",
+      "area": "industry",
+      "name": "error--v3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/error--v3.png",
+        "96": "/icons8-library/ios-filled/96/industry/error--v3.png"
+      },
+      "source": "https://icons8.com/icons/set/error--v3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/error--v3.svg"
+    },
+    {
+      "id": "industry/error",
+      "area": "industry",
+      "name": "error",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/error.png",
+        "96": "/icons8-library/ios-filled/96/industry/error.png"
+      },
+      "source": "https://icons8.com/icons/set/error--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/error.svg"
+    },
+    {
+      "id": "industry/factory-1",
+      "area": "industry",
+      "name": "factory-1",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/factory-1.png",
+        "96": "/icons8-library/ios-filled/96/industry/factory-1.png"
+      },
+      "source": "https://icons8.com/icons/set/factory-1--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/factory-1.svg"
+    },
+    {
+      "id": "industry/factory-breakdown",
+      "area": "industry",
+      "name": "factory-breakdown",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/factory-breakdown.png",
+        "96": "/icons8-library/ios-filled/96/industry/factory-breakdown.png"
+      },
+      "source": "https://icons8.com/icons/set/factory-breakdown--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/factory-breakdown.svg"
+    },
+    {
+      "id": "industry/factory",
+      "area": "industry",
+      "name": "factory",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/factory.png",
+        "96": "/icons8-library/ios-filled/96/industry/factory.png"
+      },
+      "source": "https://icons8.com/icons/set/factory--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/factory.svg"
+    },
+    {
+      "id": "industry/feed-in",
+      "area": "industry",
+      "name": "feed-in",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/feed-in.png",
+        "96": "/icons8-library/ios-filled/96/industry/feed-in.png"
+      },
+      "source": "https://icons8.com/icons/set/feed-in--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/feed-in.svg"
+    },
+    {
+      "id": "industry/fire-extinguisher",
+      "area": "industry",
+      "name": "fire-extinguisher",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/fire-extinguisher.png",
+        "96": "/icons8-library/ios-filled/96/industry/fire-extinguisher.png"
+      },
+      "source": "https://icons8.com/icons/set/fire-extinguisher--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/fire-extinguisher.svg"
+    },
+    {
+      "id": "industry/flicker-free",
+      "area": "industry",
+      "name": "flicker-free",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/flicker-free.png",
+        "96": "/icons8-library/ios-filled/96/industry/flicker-free.png"
+      },
+      "source": "https://icons8.com/icons/set/flicker-free--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/flicker-free.svg"
+    },
+    {
+      "id": "industry/fork-lift",
+      "area": "industry",
+      "name": "fork-lift",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/fork-lift.png",
+        "96": "/icons8-library/ios-filled/96/industry/fork-lift.png"
+      },
+      "source": "https://icons8.com/icons/set/fork-lift--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/fork-lift.svg"
+    },
+    {
+      "id": "industry/foundry",
+      "area": "industry",
+      "name": "foundry",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/foundry.png",
+        "96": "/icons8-library/ios-filled/96/industry/foundry.png"
+      },
+      "source": "https://icons8.com/icons/set/foundry--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/foundry.svg"
+    },
+    {
+      "id": "industry/fresnel-lantern",
+      "area": "industry",
+      "name": "fresnel-lantern",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/fresnel-lantern.png",
+        "96": "/icons8-library/ios-filled/96/industry/fresnel-lantern.png"
+      },
+      "source": "https://icons8.com/icons/set/fresnel-lantern--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/fresnel-lantern.svg"
+    },
+    {
+      "id": "industry/fuse-symbol",
+      "area": "industry",
+      "name": "fuse-symbol",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/fuse-symbol.png",
+        "96": "/icons8-library/ios-filled/96/industry/fuse-symbol.png"
+      },
+      "source": "https://icons8.com/icons/set/fuse-symbol--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/fuse-symbol.svg"
+    },
+    {
+      "id": "industry/gas-bottle",
+      "area": "industry",
+      "name": "gas-bottle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/gas-bottle.png",
+        "96": "/icons8-library/ios-filled/96/industry/gas-bottle.png"
+      },
+      "source": "https://icons8.com/icons/set/gas-bottle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/gas-bottle.svg"
+    },
+    {
+      "id": "industry/gas-industry",
+      "area": "industry",
+      "name": "gas-industry",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/gas-industry.png",
+        "96": "/icons8-library/ios-filled/96/industry/gas-industry.png"
+      },
+      "source": "https://icons8.com/icons/set/gas-industry--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/gas-industry.svg"
+    },
+    {
+      "id": "industry/gas-mask",
+      "area": "industry",
+      "name": "gas-mask",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/gas-mask.png",
+        "96": "/icons8-library/ios-filled/96/industry/gas-mask.png"
+      },
+      "source": "https://icons8.com/icons/set/gas-mask--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/gas-mask.svg"
+    },
+    {
+      "id": "industry/gas-rig",
+      "area": "industry",
+      "name": "gas-rig",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/gas-rig.png",
+        "96": "/icons8-library/ios-filled/96/industry/gas-rig.png"
+      },
+      "source": "https://icons8.com/icons/set/gas-rig--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/gas-rig.svg"
+    },
+    {
+      "id": "industry/gas",
+      "area": "industry",
+      "name": "gas",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/gas.png",
+        "96": "/icons8-library/ios-filled/96/industry/gas.png"
+      },
+      "source": "https://icons8.com/icons/set/gas--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/gas.svg"
+    },
+    {
+      "id": "industry/gear",
+      "area": "industry",
+      "name": "gear",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/gear.png",
+        "96": "/icons8-library/ios-filled/96/industry/gear.png"
+      },
+      "source": "https://icons8.com/icons/set/gear--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/gear.svg"
+    },
+    {
+      "id": "industry/gears",
+      "area": "industry",
+      "name": "gears",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/gears.png",
+        "96": "/icons8-library/ios-filled/96/industry/gears.png"
+      },
+      "source": "https://icons8.com/icons/set/gears--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/gears.svg"
+    },
+    {
+      "id": "industry/geothermal",
+      "area": "industry",
+      "name": "geothermal",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/geothermal.png",
+        "96": "/icons8-library/ios-filled/96/industry/geothermal.png"
+      },
+      "source": "https://icons8.com/icons/set/geothermal--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/geothermal.svg"
+    },
+    {
+      "id": "industry/greentech",
+      "area": "industry",
+      "name": "greentech",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/greentech.png",
+        "96": "/icons8-library/ios-filled/96/industry/greentech.png"
+      },
+      "source": "https://icons8.com/icons/set/greentech--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/greentech.svg"
+    },
+    {
+      "id": "industry/hammer-and-anvil",
+      "area": "industry",
+      "name": "hammer-and-anvil",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/hammer-and-anvil.png",
+        "96": "/icons8-library/ios-filled/96/industry/hammer-and-anvil.png"
+      },
+      "source": "https://icons8.com/icons/set/hammer-and-anvil--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/hammer-and-anvil.svg"
+    },
+    {
+      "id": "industry/hand-dug-well",
+      "area": "industry",
+      "name": "hand-dug-well",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/hand-dug-well.png",
+        "96": "/icons8-library/ios-filled/96/industry/hand-dug-well.png"
+      },
+      "source": "https://icons8.com/icons/set/hand-dug-well--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/hand-dug-well.svg"
+    },
+    {
+      "id": "industry/heater-resistor",
+      "area": "industry",
+      "name": "heater-resistor",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/heater-resistor.png",
+        "96": "/icons8-library/ios-filled/96/industry/heater-resistor.png"
+      },
+      "source": "https://icons8.com/icons/set/heater-resistor--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/heater-resistor.svg"
+    },
+    {
+      "id": "industry/high-risk",
+      "area": "industry",
+      "name": "high-risk",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/high-risk.png",
+        "96": "/icons8-library/ios-filled/96/industry/high-risk.png"
+      },
+      "source": "https://icons8.com/icons/set/high-risk--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/high-risk.svg"
+    },
+    {
+      "id": "industry/homebrew",
+      "area": "industry",
+      "name": "homebrew",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/homebrew.png",
+        "96": "/icons8-library/ios-filled/96/industry/homebrew.png"
+      },
+      "source": "https://icons8.com/icons/set/homebrew--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/homebrew.svg"
+    },
+    {
+      "id": "industry/hydroelectric",
+      "area": "industry",
+      "name": "hydroelectric",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/hydroelectric.png",
+        "96": "/icons8-library/ios-filled/96/industry/hydroelectric.png"
+      },
+      "source": "https://icons8.com/icons/set/hydroelectric--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/hydroelectric.svg"
+    },
+    {
+      "id": "industry/industrial-scales-connected",
+      "area": "industry",
+      "name": "industrial-scales-connected",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/industrial-scales-connected.png",
+        "96": "/icons8-library/ios-filled/96/industry/industrial-scales-connected.png"
+      },
+      "source": "https://icons8.com/icons/set/industrial-scales-connected--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/industrial-scales-connected.svg"
+    },
+    {
+      "id": "industry/industrial-scales-connecting",
+      "area": "industry",
+      "name": "industrial-scales-connecting",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/industrial-scales-connecting.png",
+        "96": "/icons8-library/ios-filled/96/industry/industrial-scales-connecting.png"
+      },
+      "source": "https://icons8.com/icons/set/industrial-scales-connecting--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/industrial-scales-connecting.svg"
+    },
+    {
+      "id": "industry/industrial-scales-disconnected",
+      "area": "industry",
+      "name": "industrial-scales-disconnected",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/industrial-scales-disconnected.png",
+        "96": "/icons8-library/ios-filled/96/industry/industrial-scales-disconnected.png"
+      },
+      "source": "https://icons8.com/icons/set/industrial-scales-disconnected--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/industrial-scales-disconnected.svg"
+    },
+    {
+      "id": "industry/industrial-scales",
+      "area": "industry",
+      "name": "industrial-scales",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/industrial-scales.png",
+        "96": "/icons8-library/ios-filled/96/industry/industrial-scales.png"
+      },
+      "source": "https://icons8.com/icons/set/industrial-scales--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/industrial-scales.svg"
+    },
+    {
+      "id": "industry/infrared-beam-sending",
+      "area": "industry",
+      "name": "infrared-beam-sending",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/infrared-beam-sending.png",
+        "96": "/icons8-library/ios-filled/96/industry/infrared-beam-sending.png"
+      },
+      "source": "https://icons8.com/icons/set/infrared-beam-sending--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/infrared-beam-sending.svg"
+    },
+    {
+      "id": "industry/infrared-sensor",
+      "area": "industry",
+      "name": "infrared-sensor",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/infrared-sensor.png",
+        "96": "/icons8-library/ios-filled/96/industry/infrared-sensor.png"
+      },
+      "source": "https://icons8.com/icons/set/infrared-sensor--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/infrared-sensor.svg"
+    },
+    {
+      "id": "industry/infrared",
+      "area": "industry",
+      "name": "infrared",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/infrared.png",
+        "96": "/icons8-library/ios-filled/96/industry/infrared.png"
+      },
+      "source": "https://icons8.com/icons/set/infrared--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/infrared.svg"
+    },
+    {
+      "id": "industry/integrated-circuit",
+      "area": "industry",
+      "name": "integrated-circuit",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/integrated-circuit.png",
+        "96": "/icons8-library/ios-filled/96/industry/integrated-circuit.png"
+      },
+      "source": "https://icons8.com/icons/set/integrated-circuit--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/integrated-circuit.svg"
+    },
+    {
+      "id": "industry/jackhammer",
+      "area": "industry",
+      "name": "jackhammer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/jackhammer.png",
+        "96": "/icons8-library/ios-filled/96/industry/jackhammer.png"
+      },
+      "source": "https://icons8.com/icons/set/jackhammer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/jackhammer.svg"
+    },
+    {
+      "id": "industry/jog-forward",
+      "area": "industry",
+      "name": "jog-forward",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/jog-forward.png",
+        "96": "/icons8-library/ios-filled/96/industry/jog-forward.png"
+      },
+      "source": "https://icons8.com/icons/set/jog-forward--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/jog-forward.svg"
+    },
+    {
+      "id": "industry/jog-reverse",
+      "area": "industry",
+      "name": "jog-reverse",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/jog-reverse.png",
+        "96": "/icons8-library/ios-filled/96/industry/jog-reverse.png"
+      },
+      "source": "https://icons8.com/icons/set/jog-reverse--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/jog-reverse.svg"
+    },
+    {
+      "id": "industry/ladder",
+      "area": "industry",
+      "name": "ladder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/ladder.png",
+        "96": "/icons8-library/ios-filled/96/industry/ladder.png"
+      },
+      "source": "https://icons8.com/icons/set/ladder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/ladder.svg"
+    },
+    {
+      "id": "industry/land-surveying",
+      "area": "industry",
+      "name": "land-surveying",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/land-surveying.png",
+        "96": "/icons8-library/ios-filled/96/industry/land-surveying.png"
+      },
+      "source": "https://icons8.com/icons/set/land-surveying--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/land-surveying.svg"
+    },
+    {
+      "id": "industry/lcd",
+      "area": "industry",
+      "name": "lcd",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/lcd.png",
+        "96": "/icons8-library/ios-filled/96/industry/lcd.png"
+      },
+      "source": "https://icons8.com/icons/set/lcd--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/lcd.svg"
+    },
+    {
+      "id": "industry/led-diode",
+      "area": "industry",
+      "name": "led-diode",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/led-diode.png",
+        "96": "/icons8-library/ios-filled/96/industry/led-diode.png"
+      },
+      "source": "https://icons8.com/icons/set/led-diode--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/led-diode.svg"
+    },
+    {
+      "id": "industry/light-switch",
+      "area": "industry",
+      "name": "light-switch",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/light-switch.png",
+        "96": "/icons8-library/ios-filled/96/industry/light-switch.png"
+      },
+      "source": "https://icons8.com/icons/set/light-switch--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/light-switch.svg"
+    },
+    {
+      "id": "industry/low-risk",
+      "area": "industry",
+      "name": "low-risk",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/low-risk.png",
+        "96": "/icons8-library/ios-filled/96/industry/low-risk.png"
+      },
+      "source": "https://icons8.com/icons/set/low-risk--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/low-risk.svg"
+    },
+    {
+      "id": "industry/manual",
+      "area": "industry",
+      "name": "manual",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/manual.png",
+        "96": "/icons8-library/ios-filled/96/industry/manual.png"
+      },
+      "source": "https://icons8.com/icons/set/manual--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/manual.svg"
+    },
+    {
+      "id": "industry/manufacturing",
+      "area": "industry",
+      "name": "manufacturing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/manufacturing.png",
+        "96": "/icons8-library/ios-filled/96/industry/manufacturing.png"
+      },
+      "source": "https://icons8.com/icons/set/manufacturing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/manufacturing.svg"
+    },
+    {
+      "id": "industry/mechanical-spring",
+      "area": "industry",
+      "name": "mechanical-spring",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/mechanical-spring.png",
+        "96": "/icons8-library/ios-filled/96/industry/mechanical-spring.png"
+      },
+      "source": "https://icons8.com/icons/set/mechanical-spring--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/mechanical-spring.svg"
+    },
+    {
+      "id": "industry/medium-risk",
+      "area": "industry",
+      "name": "medium-risk",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/medium-risk.png",
+        "96": "/icons8-library/ios-filled/96/industry/medium-risk.png"
+      },
+      "source": "https://icons8.com/icons/set/medium-risk--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/medium-risk.svg"
+    },
+    {
+      "id": "industry/metal-inert-gas-welding",
+      "area": "industry",
+      "name": "metal-inert-gas-welding",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/metal-inert-gas-welding.png",
+        "96": "/icons8-library/ios-filled/96/industry/metal-inert-gas-welding.png"
+      },
+      "source": "https://icons8.com/icons/set/metal-inert-gas-welding--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/metal-inert-gas-welding.svg"
+    },
+    {
+      "id": "industry/metal-mesh",
+      "area": "industry",
+      "name": "metal-mesh",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/metal-mesh.png",
+        "96": "/icons8-library/ios-filled/96/industry/metal-mesh.png"
+      },
+      "source": "https://icons8.com/icons/set/metal-mesh--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/metal-mesh.svg"
+    },
+    {
+      "id": "industry/microscope",
+      "area": "industry",
+      "name": "microscope",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/microscope.png",
+        "96": "/icons8-library/ios-filled/96/industry/microscope.png"
+      },
+      "source": "https://icons8.com/icons/set/microscope--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/microscope.svg"
+    },
+    {
+      "id": "industry/mine-cart",
+      "area": "industry",
+      "name": "mine-cart",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/mine-cart.png",
+        "96": "/icons8-library/ios-filled/96/industry/mine-cart.png"
+      },
+      "source": "https://icons8.com/icons/set/mine-cart--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/mine-cart.svg"
+    },
+    {
+      "id": "industry/moonshine-jug",
+      "area": "industry",
+      "name": "moonshine-jug",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/moonshine-jug.png",
+        "96": "/icons8-library/ios-filled/96/industry/moonshine-jug.png"
+      },
+      "source": "https://icons8.com/icons/set/moonshine-jug--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/moonshine-jug.svg"
+    },
+    {
+      "id": "industry/motion-detector",
+      "area": "industry",
+      "name": "motion-detector",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/motion-detector.png",
+        "96": "/icons8-library/ios-filled/96/industry/motion-detector.png"
+      },
+      "source": "https://icons8.com/icons/set/motion-detector--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/motion-detector.svg"
+    },
+    {
+      "id": "industry/motor-symbol",
+      "area": "industry",
+      "name": "motor-symbol",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/motor-symbol.png",
+        "96": "/icons8-library/ios-filled/96/industry/motor-symbol.png"
+      },
+      "source": "https://icons8.com/icons/set/motor-symbol--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/motor-symbol.svg"
+    },
+    {
+      "id": "industry/no-plastic",
+      "area": "industry",
+      "name": "no-plastic",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/no-plastic.png",
+        "96": "/icons8-library/ios-filled/96/industry/no-plastic.png"
+      },
+      "source": "https://icons8.com/icons/set/no-plastic--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/no-plastic.svg"
+    },
+    {
+      "id": "industry/nuclear-power-plant",
+      "area": "industry",
+      "name": "nuclear-power-plant",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/nuclear-power-plant.png",
+        "96": "/icons8-library/ios-filled/96/industry/nuclear-power-plant.png"
+      },
+      "source": "https://icons8.com/icons/set/nuclear-power-plant--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/nuclear-power-plant.svg"
+    },
+    {
+      "id": "industry/oil-industry",
+      "area": "industry",
+      "name": "oil-industry",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/oil-industry.png",
+        "96": "/icons8-library/ios-filled/96/industry/oil-industry.png"
+      },
+      "source": "https://icons8.com/icons/set/oil-industry--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/oil-industry.svg"
+    },
+    {
+      "id": "industry/oil-offshore-rig",
+      "area": "industry",
+      "name": "oil-offshore-rig",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/oil-offshore-rig.png",
+        "96": "/icons8-library/ios-filled/96/industry/oil-offshore-rig.png"
+      },
+      "source": "https://icons8.com/icons/set/oil-offshore-rig--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/oil-offshore-rig.svg"
+    },
+    {
+      "id": "industry/oil-pump-jack",
+      "area": "industry",
+      "name": "oil-pump-jack",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/oil-pump-jack.png",
+        "96": "/icons8-library/ios-filled/96/industry/oil-pump-jack.png"
+      },
+      "source": "https://icons8.com/icons/set/oil-pump-jack--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/oil-pump-jack.svg"
+    },
+    {
+      "id": "industry/oil-rig",
+      "area": "industry",
+      "name": "oil-rig",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/oil-rig.png",
+        "96": "/icons8-library/ios-filled/96/industry/oil-rig.png"
+      },
+      "source": "https://icons8.com/icons/set/oil-rig--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/oil-rig.svg"
+    },
+    {
+      "id": "industry/oil-storage-tank",
+      "area": "industry",
+      "name": "oil-storage-tank",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/oil-storage-tank.png",
+        "96": "/icons8-library/ios-filled/96/industry/oil-storage-tank.png"
+      },
+      "source": "https://icons8.com/icons/set/oil-storage-tank--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/oil-storage-tank.svg"
+    },
+    {
+      "id": "industry/oil-transportation",
+      "area": "industry",
+      "name": "oil-transportation",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/oil-transportation.png",
+        "96": "/icons8-library/ios-filled/96/industry/oil-transportation.png"
+      },
+      "source": "https://icons8.com/icons/set/oil-transportation--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/oil-transportation.svg"
+    },
+    {
+      "id": "industry/ovality-sensor",
+      "area": "industry",
+      "name": "ovality-sensor",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/ovality-sensor.png",
+        "96": "/icons8-library/ios-filled/96/industry/ovality-sensor.png"
+      },
+      "source": "https://icons8.com/icons/set/ovality-sensor--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/ovality-sensor.svg"
+    },
+    {
+      "id": "industry/overhead-crane",
+      "area": "industry",
+      "name": "overhead-crane",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/overhead-crane.png",
+        "96": "/icons8-library/ios-filled/96/industry/overhead-crane.png"
+      },
+      "source": "https://icons8.com/icons/set/overhead-crane--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/overhead-crane.svg"
+    },
+    {
+      "id": "industry/pallet",
+      "area": "industry",
+      "name": "pallet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/pallet.png",
+        "96": "/icons8-library/ios-filled/96/industry/pallet.png"
+      },
+      "source": "https://icons8.com/icons/set/pallet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/pallet.svg"
+    },
+    {
+      "id": "industry/petrol",
+      "area": "industry",
+      "name": "petrol",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/petrol.png",
+        "96": "/icons8-library/ios-filled/96/industry/petrol.png"
+      },
+      "source": "https://icons8.com/icons/set/petrol--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/petrol.svg"
+    },
+    {
+      "id": "industry/pipelines",
+      "area": "industry",
+      "name": "pipelines",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/pipelines.png",
+        "96": "/icons8-library/ios-filled/96/industry/pipelines.png"
+      },
+      "source": "https://icons8.com/icons/set/pipelines--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/pipelines.svg"
+    },
+    {
+      "id": "industry/plug-1",
+      "area": "industry",
+      "name": "plug-1",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/plug-1.png",
+        "96": "/icons8-library/ios-filled/96/industry/plug-1.png"
+      },
+      "source": "https://icons8.com/icons/set/plug-1--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/plug-1.svg"
+    },
+    {
+      "id": "industry/plug-2",
+      "area": "industry",
+      "name": "plug-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/plug-2.png",
+        "96": "/icons8-library/ios-filled/96/industry/plug-2.png"
+      },
+      "source": "https://icons8.com/icons/set/plug-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/plug-2.svg"
+    },
+    {
+      "id": "industry/plug-4",
+      "area": "industry",
+      "name": "plug-4",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/plug-4.png",
+        "96": "/icons8-library/ios-filled/96/industry/plug-4.png"
+      },
+      "source": "https://icons8.com/icons/set/plug-4--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/plug-4.svg"
+    },
+    {
+      "id": "industry/potentiometer",
+      "area": "industry",
+      "name": "potentiometer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/potentiometer.png",
+        "96": "/icons8-library/ios-filled/96/industry/potentiometer.png"
+      },
+      "source": "https://icons8.com/icons/set/potentiometer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/potentiometer.svg"
+    },
+    {
+      "id": "industry/power-plant",
+      "area": "industry",
+      "name": "power-plant",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/power-plant.png",
+        "96": "/icons8-library/ios-filled/96/industry/power-plant.png"
+      },
+      "source": "https://icons8.com/icons/set/power-plant--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/power-plant.svg"
+    },
+    {
+      "id": "industry/pressure-vessel",
+      "area": "industry",
+      "name": "pressure-vessel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/pressure-vessel.png",
+        "96": "/icons8-library/ios-filled/96/industry/pressure-vessel.png"
+      },
+      "source": "https://icons8.com/icons/set/pressure-vessel--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/pressure-vessel.svg"
+    },
+    {
+      "id": "industry/processor",
+      "area": "industry",
+      "name": "processor",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/processor.png",
+        "96": "/icons8-library/ios-filled/96/industry/processor.png"
+      },
+      "source": "https://icons8.com/icons/set/processor--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/processor.svg"
+    },
+    {
+      "id": "industry/pump-breast",
+      "area": "industry",
+      "name": "pump-breast",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/pump-breast.png",
+        "96": "/icons8-library/ios-filled/96/industry/pump-breast.png"
+      },
+      "source": "https://icons8.com/icons/set/pump-breast--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/pump-breast.svg"
+    },
+    {
+      "id": "industry/pump",
+      "area": "industry",
+      "name": "pump",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/pump.png",
+        "96": "/icons8-library/ios-filled/96/industry/pump.png"
+      },
+      "source": "https://icons8.com/icons/set/pump--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/pump.svg"
+    },
+    {
+      "id": "industry/radio-active",
+      "area": "industry",
+      "name": "radio-active",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/radio-active.png",
+        "96": "/icons8-library/ios-filled/96/industry/radio-active.png"
+      },
+      "source": "https://icons8.com/icons/set/radio-active--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/radio-active.svg"
+    },
+    {
+      "id": "industry/radio-tower",
+      "area": "industry",
+      "name": "radio-tower",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/radio-tower.png",
+        "96": "/icons8-library/ios-filled/96/industry/radio-tower.png"
+      },
+      "source": "https://icons8.com/icons/set/radio-tower--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/radio-tower.svg"
+    },
+    {
+      "id": "industry/recycling",
+      "area": "industry",
+      "name": "recycling",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/recycling.png",
+        "96": "/icons8-library/ios-filled/96/industry/recycling.png"
+      },
+      "source": "https://icons8.com/icons/set/recycling--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/recycling.svg"
+    },
+    {
+      "id": "industry/reinforced-concrete",
+      "area": "industry",
+      "name": "reinforced-concrete",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/reinforced-concrete.png",
+        "96": "/icons8-library/ios-filled/96/industry/reinforced-concrete.png"
+      },
+      "source": "https://icons8.com/icons/set/reinforced-concrete--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/reinforced-concrete.svg"
+    },
+    {
+      "id": "industry/relay",
+      "area": "industry",
+      "name": "relay",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/relay.png",
+        "96": "/icons8-library/ios-filled/96/industry/relay.png"
+      },
+      "source": "https://icons8.com/icons/set/relay--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/relay.svg"
+    },
+    {
+      "id": "industry/resistor-symbol",
+      "area": "industry",
+      "name": "resistor-symbol",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/resistor-symbol.png",
+        "96": "/icons8-library/ios-filled/96/industry/resistor-symbol.png"
+      },
+      "source": "https://icons8.com/icons/set/resistor-symbol--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/resistor-symbol.svg"
+    },
+    {
+      "id": "industry/resistor",
+      "area": "industry",
+      "name": "resistor",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/resistor.png",
+        "96": "/icons8-library/ios-filled/96/industry/resistor.png"
+      },
+      "source": "https://icons8.com/icons/set/resistor--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/resistor.svg"
+    },
+    {
+      "id": "industry/retro-robot",
+      "area": "industry",
+      "name": "retro-robot",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/retro-robot.png",
+        "96": "/icons8-library/ios-filled/96/industry/retro-robot.png"
+      },
+      "source": "https://icons8.com/icons/set/retro-robot--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/retro-robot.svg"
+    },
+    {
+      "id": "industry/reuse",
+      "area": "industry",
+      "name": "reuse",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/reuse.png",
+        "96": "/icons8-library/ios-filled/96/industry/reuse.png"
+      },
+      "source": "https://icons8.com/icons/set/reuse--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/reuse.svg"
+    },
+    {
+      "id": "industry/reverse-conveyor-movement",
+      "area": "industry",
+      "name": "reverse-conveyor-movement",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/reverse-conveyor-movement.png",
+        "96": "/icons8-library/ios-filled/96/industry/reverse-conveyor-movement.png"
+      },
+      "source": "https://icons8.com/icons/set/reverse-conveyor-movement--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/reverse-conveyor-movement.svg"
+    },
+    {
+      "id": "industry/rfid-sensor",
+      "area": "industry",
+      "name": "rfid-sensor",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/rfid-sensor.png",
+        "96": "/icons8-library/ios-filled/96/industry/rfid-sensor.png"
+      },
+      "source": "https://icons8.com/icons/set/rfid-sensor--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/rfid-sensor.svg"
+    },
+    {
+      "id": "industry/rfid-signal",
+      "area": "industry",
+      "name": "rfid-signal",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/rfid-signal.png",
+        "96": "/icons8-library/ios-filled/96/industry/rfid-signal.png"
+      },
+      "source": "https://icons8.com/icons/set/rfid-signal--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/rfid-signal.svg"
+    },
+    {
+      "id": "industry/rfid-tag",
+      "area": "industry",
+      "name": "rfid-tag",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/rfid-tag.png",
+        "96": "/icons8-library/ios-filled/96/industry/rfid-tag.png"
+      },
+      "source": "https://icons8.com/icons/set/rfid-tag--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/rfid-tag.svg"
+    },
+    {
+      "id": "industry/robot",
+      "area": "industry",
+      "name": "robot",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/robot.png",
+        "96": "/icons8-library/ios-filled/96/industry/robot.png"
+      },
+      "source": "https://icons8.com/icons/set/robot--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/robot.svg"
+    },
+    {
+      "id": "industry/robotic-dog",
+      "area": "industry",
+      "name": "robotic-dog",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/robotic-dog.png",
+        "96": "/icons8-library/ios-filled/96/industry/robotic-dog.png"
+      },
+      "source": "https://icons8.com/icons/set/robotic-dog--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/robotic-dog.svg"
+    },
+    {
+      "id": "industry/rtg-crane",
+      "area": "industry",
+      "name": "rtg-crane",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/rtg-crane.png",
+        "96": "/icons8-library/ios-filled/96/industry/rtg-crane.png"
+      },
+      "source": "https://icons8.com/icons/set/rtg-crane--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/rtg-crane.svg"
+    },
+    {
+      "id": "industry/safety-hat",
+      "area": "industry",
+      "name": "safety-hat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/safety-hat.png",
+        "96": "/icons8-library/ios-filled/96/industry/safety-hat.png"
+      },
+      "source": "https://icons8.com/icons/set/safety-hat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/safety-hat.svg"
+    },
+    {
+      "id": "industry/sand-drain",
+      "area": "industry",
+      "name": "sand-drain",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/sand-drain.png",
+        "96": "/icons8-library/ios-filled/96/industry/sand-drain.png"
+      },
+      "source": "https://icons8.com/icons/set/sand-drain--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/sand-drain.svg"
+    },
+    {
+      "id": "industry/scoop-lighting",
+      "area": "industry",
+      "name": "scoop-lighting",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/scoop-lighting.png",
+        "96": "/icons8-library/ios-filled/96/industry/scoop-lighting.png"
+      },
+      "source": "https://icons8.com/icons/set/scoop-lighting--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/scoop-lighting.svg"
+    },
+    {
+      "id": "industry/searchlight",
+      "area": "industry",
+      "name": "searchlight",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/searchlight.png",
+        "96": "/icons8-library/ios-filled/96/industry/searchlight.png"
+      },
+      "source": "https://icons8.com/icons/set/searchlight--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/searchlight.svg"
+    },
+    {
+      "id": "industry/sensor",
+      "area": "industry",
+      "name": "sensor",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/sensor.png",
+        "96": "/icons8-library/ios-filled/96/industry/sensor.png"
+      },
+      "source": "https://icons8.com/icons/set/sensor--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/sensor.svg"
+    },
+    {
+      "id": "industry/settings-3",
+      "area": "industry",
+      "name": "settings-3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/settings-3.png",
+        "96": "/icons8-library/ios-filled/96/industry/settings-3.png"
+      },
+      "source": "https://icons8.com/icons/set/settings-3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/settings-3.svg"
+    },
+    {
+      "id": "industry/shell-and-tube-heat-exchanger",
+      "area": "industry",
+      "name": "shell-and-tube-heat-exchanger",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/shell-and-tube-heat-exchanger.png",
+        "96": "/icons8-library/ios-filled/96/industry/shell-and-tube-heat-exchanger.png"
+      },
+      "source": "https://icons8.com/icons/set/shell-and-tube-heat-exchanger--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/shell-and-tube-heat-exchanger.svg"
+    },
+    {
+      "id": "industry/solar-energy",
+      "area": "industry",
+      "name": "solar-energy",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/solar-energy.png",
+        "96": "/icons8-library/ios-filled/96/industry/solar-energy.png"
+      },
+      "source": "https://icons8.com/icons/set/solar-energy--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/solar-energy.svg"
+    },
+    {
+      "id": "industry/solar-panel--v2",
+      "area": "industry",
+      "name": "solar-panel--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/solar-panel--v2.png",
+        "96": "/icons8-library/ios-filled/96/industry/solar-panel--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/solar-panel--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/solar-panel--v2.svg"
+    },
+    {
+      "id": "industry/solar-panel",
+      "area": "industry",
+      "name": "solar-panel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/solar-panel.png",
+        "96": "/icons8-library/ios-filled/96/industry/solar-panel.png"
+      },
+      "source": "https://icons8.com/icons/set/solar-panel--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/solar-panel.svg"
+    },
+    {
+      "id": "industry/soldering-iron",
+      "area": "industry",
+      "name": "soldering-iron",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/soldering-iron.png",
+        "96": "/icons8-library/ios-filled/96/industry/soldering-iron.png"
+      },
+      "source": "https://icons8.com/icons/set/soldering-iron--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/soldering-iron.svg"
+    },
+    {
+      "id": "industry/source-four-par",
+      "area": "industry",
+      "name": "source-four-par",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/source-four-par.png",
+        "96": "/icons8-library/ios-filled/96/industry/source-four-par.png"
+      },
+      "source": "https://icons8.com/icons/set/source-four-par--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/source-four-par.svg"
+    },
+    {
+      "id": "industry/spectrophotometer",
+      "area": "industry",
+      "name": "spectrophotometer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/spectrophotometer.png",
+        "96": "/icons8-library/ios-filled/96/industry/spectrophotometer.png"
+      },
+      "source": "https://icons8.com/icons/set/spectrophotometer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/spectrophotometer.svg"
+    },
+    {
+      "id": "industry/spring-in-motion",
+      "area": "industry",
+      "name": "spring-in-motion",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/spring-in-motion.png",
+        "96": "/icons8-library/ios-filled/96/industry/spring-in-motion.png"
+      },
+      "source": "https://icons8.com/icons/set/spring-in-motion--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/spring-in-motion.svg"
+    },
+    {
+      "id": "industry/stack-light",
+      "area": "industry",
+      "name": "stack-light",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/stack-light.png",
+        "96": "/icons8-library/ios-filled/96/industry/stack-light.png"
+      },
+      "source": "https://icons8.com/icons/set/stack-light--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/stack-light.svg"
+    },
+    {
+      "id": "industry/steel-i-beam",
+      "area": "industry",
+      "name": "steel-i-beam",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/steel-i-beam.png",
+        "96": "/icons8-library/ios-filled/96/industry/steel-i-beam.png"
+      },
+      "source": "https://icons8.com/icons/set/steel-i-beam--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/steel-i-beam.svg"
+    },
+    {
+      "id": "industry/stepper-motor",
+      "area": "industry",
+      "name": "stepper-motor",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/stepper-motor.png",
+        "96": "/icons8-library/ios-filled/96/industry/stepper-motor.png"
+      },
+      "source": "https://icons8.com/icons/set/stepper-motor--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/stepper-motor.svg"
+    },
+    {
+      "id": "industry/sts-crane",
+      "area": "industry",
+      "name": "sts-crane",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/sts-crane.png",
+        "96": "/icons8-library/ios-filled/96/industry/sts-crane.png"
+      },
+      "source": "https://icons8.com/icons/set/sts-crane--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/sts-crane.svg"
+    },
+    {
+      "id": "industry/substation",
+      "area": "industry",
+      "name": "substation",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/substation.png",
+        "96": "/icons8-library/ios-filled/96/industry/substation.png"
+      },
+      "source": "https://icons8.com/icons/set/substation--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/substation.svg"
+    },
+    {
+      "id": "industry/sustainable-energy",
+      "area": "industry",
+      "name": "sustainable-energy",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/sustainable-energy.png",
+        "96": "/icons8-library/ios-filled/96/industry/sustainable-energy.png"
+      },
+      "source": "https://icons8.com/icons/set/sustainable-energy--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/sustainable-energy.svg"
+    },
+    {
+      "id": "industry/telephone-pole",
+      "area": "industry",
+      "name": "telephone-pole",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/telephone-pole.png",
+        "96": "/icons8-library/ios-filled/96/industry/telephone-pole.png"
+      },
+      "source": "https://icons8.com/icons/set/telephone-pole--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/telephone-pole.svg"
+    },
+    {
+      "id": "industry/threading-metal",
+      "area": "industry",
+      "name": "threading-metal",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/threading-metal.png",
+        "96": "/icons8-library/ios-filled/96/industry/threading-metal.png"
+      },
+      "source": "https://icons8.com/icons/set/threading-metal--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/threading-metal.svg"
+    },
+    {
+      "id": "industry/three-cell-cyclorama-lights",
+      "area": "industry",
+      "name": "three-cell-cyclorama-lights",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/three-cell-cyclorama-lights.png",
+        "96": "/icons8-library/ios-filled/96/industry/three-cell-cyclorama-lights.png"
+      },
+      "source": "https://icons8.com/icons/set/three-cell-cyclorama-lights--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/three-cell-cyclorama-lights.svg"
+    },
+    {
+      "id": "industry/transistor",
+      "area": "industry",
+      "name": "transistor",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/transistor.png",
+        "96": "/icons8-library/ios-filled/96/industry/transistor.png"
+      },
+      "source": "https://icons8.com/icons/set/transistor--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/transistor.svg"
+    },
+    {
+      "id": "industry/water-wheel",
+      "area": "industry",
+      "name": "water-wheel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/water-wheel.png",
+        "96": "/icons8-library/ios-filled/96/industry/water-wheel.png"
+      },
+      "source": "https://icons8.com/icons/set/water-wheel--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/water-wheel.svg"
+    },
+    {
+      "id": "industry/water-wind-turbine",
+      "area": "industry",
+      "name": "water-wind-turbine",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/water-wind-turbine.png",
+        "96": "/icons8-library/ios-filled/96/industry/water-wind-turbine.png"
+      },
+      "source": "https://icons8.com/icons/set/water-wind-turbine--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/water-wind-turbine.svg"
+    },
+    {
+      "id": "industry/wearable-technology",
+      "area": "industry",
+      "name": "wearable-technology",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/wearable-technology.png",
+        "96": "/icons8-library/ios-filled/96/industry/wearable-technology.png"
+      },
+      "source": "https://icons8.com/icons/set/wearable-technology--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/wearable-technology.svg"
+    },
+    {
+      "id": "industry/welder-shield-1",
+      "area": "industry",
+      "name": "welder-shield-1",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/welder-shield-1.png",
+        "96": "/icons8-library/ios-filled/96/industry/welder-shield-1.png"
+      },
+      "source": "https://icons8.com/icons/set/welder-shield-1--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/welder-shield-1.svg"
+    },
+    {
+      "id": "industry/wind-turbine-2",
+      "area": "industry",
+      "name": "wind-turbine-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/wind-turbine-2.png",
+        "96": "/icons8-library/ios-filled/96/industry/wind-turbine-2.png"
+      },
+      "source": "https://icons8.com/icons/set/wind-turbine-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/wind-turbine-2.svg"
+    },
+    {
+      "id": "industry/wind-turbine",
+      "area": "industry",
+      "name": "wind-turbine",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/wind-turbine.png",
+        "96": "/icons8-library/ios-filled/96/industry/wind-turbine.png"
+      },
+      "source": "https://icons8.com/icons/set/wind-turbine--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/wind-turbine.svg"
+    },
+    {
+      "id": "industry/wind-turbines",
+      "area": "industry",
+      "name": "wind-turbines",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/wind-turbines.png",
+        "96": "/icons8-library/ios-filled/96/industry/wind-turbines.png"
+      },
+      "source": "https://icons8.com/icons/set/wind-turbines--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/wind-turbines.svg"
+    },
+    {
+      "id": "industry/worker-female",
+      "area": "industry",
+      "name": "worker-female",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/worker-female.png",
+        "96": "/icons8-library/ios-filled/96/industry/worker-female.png"
+      },
+      "source": "https://icons8.com/icons/set/worker-female--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/worker-female.svg"
+    },
+    {
+      "id": "industry/worker-male",
+      "area": "industry",
+      "name": "worker-male",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/worker-male.png",
+        "96": "/icons8-library/ios-filled/96/industry/worker-male.png"
+      },
+      "source": "https://icons8.com/icons/set/worker-male--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/worker-male.svg"
+    },
+    {
+      "id": "industry/workers-male",
+      "area": "industry",
+      "name": "workers-male",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/industry/workers-male.png",
+        "96": "/icons8-library/ios-filled/96/industry/workers-male.png"
+      },
+      "source": "https://icons8.com/icons/set/workers-male--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/industry/workers-male.svg"
     }
   ]
 }

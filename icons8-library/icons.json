@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 4575,
+  "count": 4716,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -54904,6 +54904,1698 @@
       },
       "source": "https://icons8.com/icons/set/wwi-german-helmet--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/military/wwi-german-helmet.svg"
+    },
+    {
+      "id": "mobile/2f-swipe-down",
+      "area": "mobile",
+      "name": "2f-swipe-down",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/2f-swipe-down.png",
+        "96": "/icons8-library/ios-filled/96/mobile/2f-swipe-down.png"
+      },
+      "source": "https://icons8.com/icons/set/2f-swipe-down--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/2f-swipe-down.svg"
+    },
+    {
+      "id": "mobile/2f-swipe-left",
+      "area": "mobile",
+      "name": "2f-swipe-left",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/2f-swipe-left.png",
+        "96": "/icons8-library/ios-filled/96/mobile/2f-swipe-left.png"
+      },
+      "source": "https://icons8.com/icons/set/2f-swipe-left--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/2f-swipe-left.svg"
+    },
+    {
+      "id": "mobile/airpods-pro",
+      "area": "mobile",
+      "name": "airpods-pro",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/airpods-pro.png",
+        "96": "/icons8-library/ios-filled/96/mobile/airpods-pro.png"
+      },
+      "source": "https://icons8.com/icons/set/airpods-pro--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/airpods-pro.svg"
+    },
+    {
+      "id": "mobile/android-app-drawer",
+      "area": "mobile",
+      "name": "android-app-drawer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/android-app-drawer.png",
+        "96": "/icons8-library/ios-filled/96/mobile/android-app-drawer.png"
+      },
+      "source": "https://icons8.com/icons/set/android-app-drawer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/android-app-drawer.svg"
+    },
+    {
+      "id": "mobile/android",
+      "area": "mobile",
+      "name": "android",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/android.png",
+        "96": "/icons8-library/ios-filled/96/mobile/android.png"
+      },
+      "source": "https://icons8.com/icons/set/android--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/android.svg"
+    },
+    {
+      "id": "mobile/apple-user",
+      "area": "mobile",
+      "name": "apple-user",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/apple-user.png",
+        "96": "/icons8-library/ios-filled/96/mobile/apple-user.png"
+      },
+      "source": "https://icons8.com/icons/set/apple-user--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/apple-user.svg"
+    },
+    {
+      "id": "mobile/apple-watch-apps",
+      "area": "mobile",
+      "name": "apple-watch-apps",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/apple-watch-apps.png",
+        "96": "/icons8-library/ios-filled/96/mobile/apple-watch-apps.png"
+      },
+      "source": "https://icons8.com/icons/set/apple-watch-apps--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/apple-watch-apps.svg"
+    },
+    {
+      "id": "mobile/battery-",
+      "area": "mobile",
+      "name": "battery-",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/battery-.png",
+        "96": "/icons8-library/ios-filled/96/mobile/battery-.png"
+      },
+      "source": "https://icons8.com/icons/set/battery---style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/battery-.svg"
+    },
+    {
+      "id": "mobile/battery-alert",
+      "area": "mobile",
+      "name": "battery-alert",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/battery-alert.png",
+        "96": "/icons8-library/ios-filled/96/mobile/battery-alert.png"
+      },
+      "source": "https://icons8.com/icons/set/battery-alert--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/battery-alert.svg"
+    },
+    {
+      "id": "mobile/battery-unknown",
+      "area": "mobile",
+      "name": "battery-unknown",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/battery-unknown.png",
+        "96": "/icons8-library/ios-filled/96/mobile/battery-unknown.png"
+      },
+      "source": "https://icons8.com/icons/set/battery-unknown--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/battery-unknown.svg"
+    },
+    {
+      "id": "mobile/blackberry",
+      "area": "mobile",
+      "name": "blackberry",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/blackberry.png",
+        "96": "/icons8-library/ios-filled/96/mobile/blackberry.png"
+      },
+      "source": "https://icons8.com/icons/set/blackberry--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/blackberry.svg"
+    },
+    {
+      "id": "mobile/block-microphone",
+      "area": "mobile",
+      "name": "block-microphone",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/block-microphone.png",
+        "96": "/icons8-library/ios-filled/96/mobile/block-microphone.png"
+      },
+      "source": "https://icons8.com/icons/set/block-microphone--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/block-microphone.svg"
+    },
+    {
+      "id": "mobile/bluetooth-2",
+      "area": "mobile",
+      "name": "bluetooth-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/bluetooth-2.png",
+        "96": "/icons8-library/ios-filled/96/mobile/bluetooth-2.png"
+      },
+      "source": "https://icons8.com/icons/set/bluetooth-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/bluetooth-2.svg"
+    },
+    {
+      "id": "mobile/bluetooth-connected",
+      "area": "mobile",
+      "name": "bluetooth-connected",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/bluetooth-connected.png",
+        "96": "/icons8-library/ios-filled/96/mobile/bluetooth-connected.png"
+      },
+      "source": "https://icons8.com/icons/set/bluetooth-connected--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/bluetooth-connected.svg"
+    },
+    {
+      "id": "mobile/bluetooth",
+      "area": "mobile",
+      "name": "bluetooth",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/bluetooth.png",
+        "96": "/icons8-library/ios-filled/96/mobile/bluetooth.png"
+      },
+      "source": "https://icons8.com/icons/set/bluetooth--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/bluetooth.svg"
+    },
+    {
+      "id": "mobile/broken-phone",
+      "area": "mobile",
+      "name": "broken-phone",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/broken-phone.png",
+        "96": "/icons8-library/ios-filled/96/mobile/broken-phone.png"
+      },
+      "source": "https://icons8.com/icons/set/broken-phone--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/broken-phone.svg"
+    },
+    {
+      "id": "mobile/call-forwarding--v2",
+      "area": "mobile",
+      "name": "call-forwarding--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/call-forwarding--v2.png",
+        "96": "/icons8-library/ios-filled/96/mobile/call-forwarding--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/call-forwarding--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/call-forwarding--v2.svg"
+    },
+    {
+      "id": "mobile/call-forwarding",
+      "area": "mobile",
+      "name": "call-forwarding",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/call-forwarding.png",
+        "96": "/icons8-library/ios-filled/96/mobile/call-forwarding.png"
+      },
+      "source": "https://icons8.com/icons/set/call-forwarding--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/call-forwarding.svg"
+    },
+    {
+      "id": "mobile/call-list",
+      "area": "mobile",
+      "name": "call-list",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/call-list.png",
+        "96": "/icons8-library/ios-filled/96/mobile/call-list.png"
+      },
+      "source": "https://icons8.com/icons/set/call-list--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/call-list.svg"
+    },
+    {
+      "id": "mobile/call-male",
+      "area": "mobile",
+      "name": "call-male",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/call-male.png",
+        "96": "/icons8-library/ios-filled/96/mobile/call-male.png"
+      },
+      "source": "https://icons8.com/icons/set/call-male--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/call-male.svg"
+    },
+    {
+      "id": "mobile/call-statistics",
+      "area": "mobile",
+      "name": "call-statistics",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/call-statistics.png",
+        "96": "/icons8-library/ios-filled/96/mobile/call-statistics.png"
+      },
+      "source": "https://icons8.com/icons/set/call-statistics--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/call-statistics.svg"
+    },
+    {
+      "id": "mobile/call-transfer",
+      "area": "mobile",
+      "name": "call-transfer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/call-transfer.png",
+        "96": "/icons8-library/ios-filled/96/mobile/call-transfer.png"
+      },
+      "source": "https://icons8.com/icons/set/call-transfer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/call-transfer.svg"
+    },
+    {
+      "id": "mobile/callback",
+      "area": "mobile",
+      "name": "callback",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/callback.png",
+        "96": "/icons8-library/ios-filled/96/mobile/callback.png"
+      },
+      "source": "https://icons8.com/icons/set/callback--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/callback.svg"
+    },
+    {
+      "id": "mobile/calling",
+      "area": "mobile",
+      "name": "calling",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/calling.png",
+        "96": "/icons8-library/ios-filled/96/mobile/calling.png"
+      },
+      "source": "https://icons8.com/icons/set/calling--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/calling.svg"
+    },
+    {
+      "id": "mobile/cell-phone",
+      "area": "mobile",
+      "name": "cell-phone",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/cell-phone.png",
+        "96": "/icons8-library/ios-filled/96/mobile/cell-phone.png"
+      },
+      "source": "https://icons8.com/icons/set/cell-phone--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/cell-phone.svg"
+    },
+    {
+      "id": "mobile/cellular-network",
+      "area": "mobile",
+      "name": "cellular-network",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/cellular-network.png",
+        "96": "/icons8-library/ios-filled/96/mobile/cellular-network.png"
+      },
+      "source": "https://icons8.com/icons/set/cellular-network--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/cellular-network.svg"
+    },
+    {
+      "id": "mobile/charge-battery--v2",
+      "area": "mobile",
+      "name": "charge-battery--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/charge-battery--v2.png",
+        "96": "/icons8-library/ios-filled/96/mobile/charge-battery--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/charge-battery--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/charge-battery--v2.svg"
+    },
+    {
+      "id": "mobile/charge-battery",
+      "area": "mobile",
+      "name": "charge-battery",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/charge-battery.png",
+        "96": "/icons8-library/ios-filled/96/mobile/charge-battery.png"
+      },
+      "source": "https://icons8.com/icons/set/charge-battery--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/charge-battery.svg"
+    },
+    {
+      "id": "mobile/device-information",
+      "area": "mobile",
+      "name": "device-information",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/device-information.png",
+        "96": "/icons8-library/ios-filled/96/mobile/device-information.png"
+      },
+      "source": "https://icons8.com/icons/set/device-information--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/device-information.svg"
+    },
+    {
+      "id": "mobile/doctolib",
+      "area": "mobile",
+      "name": "doctolib",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/doctolib.png",
+        "96": "/icons8-library/ios-filled/96/mobile/doctolib.png"
+      },
+      "source": "https://icons8.com/icons/set/doctolib--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/doctolib.svg"
+    },
+    {
+      "id": "mobile/double-tap",
+      "area": "mobile",
+      "name": "double-tap",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/double-tap.png",
+        "96": "/icons8-library/ios-filled/96/mobile/double-tap.png"
+      },
+      "source": "https://icons8.com/icons/set/double-tap--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/double-tap.svg"
+    },
+    {
+      "id": "mobile/earbud-headphones-airpods-pro",
+      "area": "mobile",
+      "name": "earbud-headphones-airpods-pro",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/earbud-headphones-airpods-pro.png",
+        "96": "/icons8-library/ios-filled/96/mobile/earbud-headphones-airpods-pro.png"
+      },
+      "source": "https://icons8.com/icons/set/earbud-headphones-airpods-pro--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/earbud-headphones-airpods-pro.svg"
+    },
+    {
+      "id": "mobile/empty-battery",
+      "area": "mobile",
+      "name": "empty-battery",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/empty-battery.png",
+        "96": "/icons8-library/ios-filled/96/mobile/empty-battery.png"
+      },
+      "source": "https://icons8.com/icons/set/empty-battery--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/empty-battery.svg"
+    },
+    {
+      "id": "mobile/end-call-male",
+      "area": "mobile",
+      "name": "end-call-male",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/end-call-male.png",
+        "96": "/icons8-library/ios-filled/96/mobile/end-call-male.png"
+      },
+      "source": "https://icons8.com/icons/set/end-call-male--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/end-call-male.svg"
+    },
+    {
+      "id": "mobile/end-call",
+      "area": "mobile",
+      "name": "end-call",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/end-call.png",
+        "96": "/icons8-library/ios-filled/96/mobile/end-call.png"
+      },
+      "source": "https://icons8.com/icons/set/end-call--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/end-call.svg"
+    },
+    {
+      "id": "mobile/full-battery",
+      "area": "mobile",
+      "name": "full-battery",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/full-battery.png",
+        "96": "/icons8-library/ios-filled/96/mobile/full-battery.png"
+      },
+      "source": "https://icons8.com/icons/set/full-battery--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/full-battery.svg"
+    },
+    {
+      "id": "mobile/google-pixel6",
+      "area": "mobile",
+      "name": "google-pixel6",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/google-pixel6.png",
+        "96": "/icons8-library/ios-filled/96/mobile/google-pixel6.png"
+      },
+      "source": "https://icons8.com/icons/set/google-pixel6--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/google-pixel6.svg"
+    },
+    {
+      "id": "mobile/hang-up",
+      "area": "mobile",
+      "name": "hang-up",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/hang-up.png",
+        "96": "/icons8-library/ios-filled/96/mobile/hang-up.png"
+      },
+      "source": "https://icons8.com/icons/set/hang-up--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/hang-up.svg"
+    },
+    {
+      "id": "mobile/high-battery--v2",
+      "area": "mobile",
+      "name": "high-battery--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/high-battery--v2.png",
+        "96": "/icons8-library/ios-filled/96/mobile/high-battery--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/high-battery--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/high-battery--v2.svg"
+    },
+    {
+      "id": "mobile/high-battery",
+      "area": "mobile",
+      "name": "high-battery",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/high-battery.png",
+        "96": "/icons8-library/ios-filled/96/mobile/high-battery.png"
+      },
+      "source": "https://icons8.com/icons/set/high-battery--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/high-battery.svg"
+    },
+    {
+      "id": "mobile/high-connection",
+      "area": "mobile",
+      "name": "high-connection",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/high-connection.png",
+        "96": "/icons8-library/ios-filled/96/mobile/high-connection.png"
+      },
+      "source": "https://icons8.com/icons/set/high-connection--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/high-connection.svg"
+    },
+    {
+      "id": "mobile/high-priority-message",
+      "area": "mobile",
+      "name": "high-priority-message",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/high-priority-message.png",
+        "96": "/icons8-library/ios-filled/96/mobile/high-priority-message.png"
+      },
+      "source": "https://icons8.com/icons/set/high-priority-message--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/high-priority-message.svg"
+    },
+    {
+      "id": "mobile/home-button",
+      "area": "mobile",
+      "name": "home-button",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/home-button.png",
+        "96": "/icons8-library/ios-filled/96/mobile/home-button.png"
+      },
+      "source": "https://icons8.com/icons/set/home-button--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/home-button.svg"
+    },
+    {
+      "id": "mobile/incoming-call",
+      "area": "mobile",
+      "name": "incoming-call",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/incoming-call.png",
+        "96": "/icons8-library/ios-filled/96/mobile/incoming-call.png"
+      },
+      "source": "https://icons8.com/icons/set/incoming-call--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/incoming-call.svg"
+    },
+    {
+      "id": "mobile/installing-updates--v2",
+      "area": "mobile",
+      "name": "installing-updates--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/installing-updates--v2.png",
+        "96": "/icons8-library/ios-filled/96/mobile/installing-updates--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/installing-updates--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/installing-updates--v2.svg"
+    },
+    {
+      "id": "mobile/installing-updates",
+      "area": "mobile",
+      "name": "installing-updates",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/installing-updates.png",
+        "96": "/icons8-library/ios-filled/96/mobile/installing-updates.png"
+      },
+      "source": "https://icons8.com/icons/set/installing-updates--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/installing-updates.svg"
+    },
+    {
+      "id": "mobile/internal-call",
+      "area": "mobile",
+      "name": "internal-call",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/internal-call.png",
+        "96": "/icons8-library/ios-filled/96/mobile/internal-call.png"
+      },
+      "source": "https://icons8.com/icons/set/internal-call--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/internal-call.svg"
+    },
+    {
+      "id": "mobile/inverts-color-off",
+      "area": "mobile",
+      "name": "inverts-color-off",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/inverts-color-off.png",
+        "96": "/icons8-library/ios-filled/96/mobile/inverts-color-off.png"
+      },
+      "source": "https://icons8.com/icons/set/inverts-color-off--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/inverts-color-off.svg"
+    },
+    {
+      "id": "mobile/ios-screenshot",
+      "area": "mobile",
+      "name": "ios-screenshot",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/ios-screenshot.png",
+        "96": "/icons8-library/ios-filled/96/mobile/ios-screenshot.png"
+      },
+      "source": "https://icons8.com/icons/set/ios-screenshot--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/ios-screenshot.svg"
+    },
+    {
+      "id": "mobile/ipad",
+      "area": "mobile",
+      "name": "ipad",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/ipad.png",
+        "96": "/icons8-library/ios-filled/96/mobile/ipad.png"
+      },
+      "source": "https://icons8.com/icons/set/ipad--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/ipad.svg"
+    },
+    {
+      "id": "mobile/iphone-duo",
+      "area": "mobile",
+      "name": "iphone-duo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/iphone-duo.png",
+        "96": "/icons8-library/ios-filled/96/mobile/iphone-duo.png"
+      },
+      "source": "https://icons8.com/icons/set/iphone-duo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/iphone-duo.svg"
+    },
+    {
+      "id": "mobile/iphone-x",
+      "area": "mobile",
+      "name": "iphone-x",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/iphone-x.png",
+        "96": "/icons8-library/ios-filled/96/mobile/iphone-x.png"
+      },
+      "source": "https://icons8.com/icons/set/iphone-x--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/iphone-x.svg"
+    },
+    {
+      "id": "mobile/iphone",
+      "area": "mobile",
+      "name": "iphone",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/iphone.png",
+        "96": "/icons8-library/ios-filled/96/mobile/iphone.png"
+      },
+      "source": "https://icons8.com/icons/set/iphone--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/iphone.svg"
+    },
+    {
+      "id": "mobile/iphone13",
+      "area": "mobile",
+      "name": "iphone13",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/iphone13.png",
+        "96": "/icons8-library/ios-filled/96/mobile/iphone13.png"
+      },
+      "source": "https://icons8.com/icons/set/iphone13--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/iphone13.svg"
+    },
+    {
+      "id": "mobile/iphone14-pro",
+      "area": "mobile",
+      "name": "iphone14-pro",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/iphone14-pro.png",
+        "96": "/icons8-library/ios-filled/96/mobile/iphone14-pro.png"
+      },
+      "source": "https://icons8.com/icons/set/iphone14-pro--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/iphone14-pro.svg"
+    },
+    {
+      "id": "mobile/iphone17-air",
+      "area": "mobile",
+      "name": "iphone17-air",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/iphone17-air.png",
+        "96": "/icons8-library/ios-filled/96/mobile/iphone17-air.png"
+      },
+      "source": "https://icons8.com/icons/set/iphone17-air--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/iphone17-air.svg"
+    },
+    {
+      "id": "mobile/iphone17-pro",
+      "area": "mobile",
+      "name": "iphone17-pro",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/iphone17-pro.png",
+        "96": "/icons8-library/ios-filled/96/mobile/iphone17-pro.png"
+      },
+      "source": "https://icons8.com/icons/set/iphone17-pro--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/iphone17-pro.svg"
+    },
+    {
+      "id": "mobile/iphone17",
+      "area": "mobile",
+      "name": "iphone17",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/iphone17.png",
+        "96": "/icons8-library/ios-filled/96/mobile/iphone17.png"
+      },
+      "source": "https://icons8.com/icons/set/iphone17--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/iphone17.svg"
+    },
+    {
+      "id": "mobile/iphone18-pro",
+      "area": "mobile",
+      "name": "iphone18-pro",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/iphone18-pro.png",
+        "96": "/icons8-library/ios-filled/96/mobile/iphone18-pro.png"
+      },
+      "source": "https://icons8.com/icons/set/iphone18-pro--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/iphone18-pro.svg"
+    },
+    {
+      "id": "mobile/live-video-on",
+      "area": "mobile",
+      "name": "live-video-on",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/live-video-on.png",
+        "96": "/icons8-library/ios-filled/96/mobile/live-video-on.png"
+      },
+      "source": "https://icons8.com/icons/set/live-video-on--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/live-video-on.svg"
+    },
+    {
+      "id": "mobile/lock-landscape",
+      "area": "mobile",
+      "name": "lock-landscape",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/lock-landscape.png",
+        "96": "/icons8-library/ios-filled/96/mobile/lock-landscape.png"
+      },
+      "source": "https://icons8.com/icons/set/lock-landscape--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/lock-landscape.svg"
+    },
+    {
+      "id": "mobile/lock-orientation",
+      "area": "mobile",
+      "name": "lock-orientation",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/lock-orientation.png",
+        "96": "/icons8-library/ios-filled/96/mobile/lock-orientation.png"
+      },
+      "source": "https://icons8.com/icons/set/lock-orientation--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/lock-orientation.svg"
+    },
+    {
+      "id": "mobile/lock-portrait",
+      "area": "mobile",
+      "name": "lock-portrait",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/lock-portrait.png",
+        "96": "/icons8-library/ios-filled/96/mobile/lock-portrait.png"
+      },
+      "source": "https://icons8.com/icons/set/lock-portrait--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/lock-portrait.svg"
+    },
+    {
+      "id": "mobile/low-battery",
+      "area": "mobile",
+      "name": "low-battery",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/low-battery.png",
+        "96": "/icons8-library/ios-filled/96/mobile/low-battery.png"
+      },
+      "source": "https://icons8.com/icons/set/low-battery--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/low-battery.svg"
+    },
+    {
+      "id": "mobile/low-connection",
+      "area": "mobile",
+      "name": "low-connection",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/low-connection.png",
+        "96": "/icons8-library/ios-filled/96/mobile/low-connection.png"
+      },
+      "source": "https://icons8.com/icons/set/low-connection--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/low-connection.svg"
+    },
+    {
+      "id": "mobile/man-on-phone",
+      "area": "mobile",
+      "name": "man-on-phone",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/man-on-phone.png",
+        "96": "/icons8-library/ios-filled/96/mobile/man-on-phone.png"
+      },
+      "source": "https://icons8.com/icons/set/man-on-phone--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/man-on-phone.svg"
+    },
+    {
+      "id": "mobile/many-batteries",
+      "area": "mobile",
+      "name": "many-batteries",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/many-batteries.png",
+        "96": "/icons8-library/ios-filled/96/mobile/many-batteries.png"
+      },
+      "source": "https://icons8.com/icons/set/many-batteries--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/many-batteries.svg"
+    },
+    {
+      "id": "mobile/medium-battery--v2",
+      "area": "mobile",
+      "name": "medium-battery--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/medium-battery--v2.png",
+        "96": "/icons8-library/ios-filled/96/mobile/medium-battery--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/medium-battery--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/medium-battery--v2.svg"
+    },
+    {
+      "id": "mobile/medium-battery",
+      "area": "mobile",
+      "name": "medium-battery",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/medium-battery.png",
+        "96": "/icons8-library/ios-filled/96/mobile/medium-battery.png"
+      },
+      "source": "https://icons8.com/icons/set/medium-battery--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/medium-battery.svg"
+    },
+    {
+      "id": "mobile/medium-connection",
+      "area": "mobile",
+      "name": "medium-connection",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/medium-connection.png",
+        "96": "/icons8-library/ios-filled/96/mobile/medium-connection.png"
+      },
+      "source": "https://icons8.com/icons/set/medium-connection--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/medium-connection.svg"
+    },
+    {
+      "id": "mobile/micro-sim-card",
+      "area": "mobile",
+      "name": "micro-sim-card",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/micro-sim-card.png",
+        "96": "/icons8-library/ios-filled/96/mobile/micro-sim-card.png"
+      },
+      "source": "https://icons8.com/icons/set/micro-sim-card--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/micro-sim-card.svg"
+    },
+    {
+      "id": "mobile/missed-call",
+      "area": "mobile",
+      "name": "missed-call",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/missed-call.png",
+        "96": "/icons8-library/ios-filled/96/mobile/missed-call.png"
+      },
+      "source": "https://icons8.com/icons/set/missed-call--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/missed-call.svg"
+    },
+    {
+      "id": "mobile/mms",
+      "area": "mobile",
+      "name": "mms",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/mms.png",
+        "96": "/icons8-library/ios-filled/96/mobile/mms.png"
+      },
+      "source": "https://icons8.com/icons/set/mms--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/mms.svg"
+    },
+    {
+      "id": "mobile/mobile-email",
+      "area": "mobile",
+      "name": "mobile-email",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/mobile-email.png",
+        "96": "/icons8-library/ios-filled/96/mobile/mobile-email.png"
+      },
+      "source": "https://icons8.com/icons/set/mobile-email--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/mobile-email.svg"
+    },
+    {
+      "id": "mobile/mobile-texting",
+      "area": "mobile",
+      "name": "mobile-texting",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/mobile-texting.png",
+        "96": "/icons8-library/ios-filled/96/mobile/mobile-texting.png"
+      },
+      "source": "https://icons8.com/icons/set/mobile-texting--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/mobile-texting.svg"
+    },
+    {
+      "id": "mobile/multiple-devices",
+      "area": "mobile",
+      "name": "multiple-devices",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/multiple-devices.png",
+        "96": "/icons8-library/ios-filled/96/mobile/multiple-devices.png"
+      },
+      "source": "https://icons8.com/icons/set/multiple-devices--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/multiple-devices.svg"
+    },
+    {
+      "id": "mobile/multiple-smartphones",
+      "area": "mobile",
+      "name": "multiple-smartphones",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/multiple-smartphones.png",
+        "96": "/icons8-library/ios-filled/96/mobile/multiple-smartphones.png"
+      },
+      "source": "https://icons8.com/icons/set/multiple-smartphones--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/multiple-smartphones.svg"
+    },
+    {
+      "id": "mobile/nano-sim-card",
+      "area": "mobile",
+      "name": "nano-sim-card",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/nano-sim-card.png",
+        "96": "/icons8-library/ios-filled/96/mobile/nano-sim-card.png"
+      },
+      "source": "https://icons8.com/icons/set/nano-sim-card--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/nano-sim-card.svg"
+    },
+    {
+      "id": "mobile/nfc-c",
+      "area": "mobile",
+      "name": "nfc-c",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/nfc-c.png",
+        "96": "/icons8-library/ios-filled/96/mobile/nfc-c.png"
+      },
+      "source": "https://icons8.com/icons/set/nfc-c--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/nfc-c.svg"
+    },
+    {
+      "id": "mobile/nfc-checkpoint",
+      "area": "mobile",
+      "name": "nfc-checkpoint",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/nfc-checkpoint.png",
+        "96": "/icons8-library/ios-filled/96/mobile/nfc-checkpoint.png"
+      },
+      "source": "https://icons8.com/icons/set/nfc-checkpoint--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/nfc-checkpoint.svg"
+    },
+    {
+      "id": "mobile/nfc-f",
+      "area": "mobile",
+      "name": "nfc-f",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/nfc-f.png",
+        "96": "/icons8-library/ios-filled/96/mobile/nfc-f.png"
+      },
+      "source": "https://icons8.com/icons/set/nfc-f--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/nfc-f.svg"
+    },
+    {
+      "id": "mobile/nfc-logo",
+      "area": "mobile",
+      "name": "nfc-logo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/nfc-logo.png",
+        "96": "/icons8-library/ios-filled/96/mobile/nfc-logo.png"
+      },
+      "source": "https://icons8.com/icons/set/nfc-logo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/nfc-logo.svg"
+    },
+    {
+      "id": "mobile/nfc-n",
+      "area": "mobile",
+      "name": "nfc-n",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/nfc-n.png",
+        "96": "/icons8-library/ios-filled/96/mobile/nfc-n.png"
+      },
+      "source": "https://icons8.com/icons/set/nfc-n--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/nfc-n.svg"
+    },
+    {
+      "id": "mobile/nfc-round-tag",
+      "area": "mobile",
+      "name": "nfc-round-tag",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/nfc-round-tag.png",
+        "96": "/icons8-library/ios-filled/96/mobile/nfc-round-tag.png"
+      },
+      "source": "https://icons8.com/icons/set/nfc-round-tag--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/nfc-round-tag.svg"
+    },
+    {
+      "id": "mobile/nfc-sign",
+      "area": "mobile",
+      "name": "nfc-sign",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/nfc-sign.png",
+        "96": "/icons8-library/ios-filled/96/mobile/nfc-sign.png"
+      },
+      "source": "https://icons8.com/icons/set/nfc-sign--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/nfc-sign.svg"
+    },
+    {
+      "id": "mobile/nfc-square-tag",
+      "area": "mobile",
+      "name": "nfc-square-tag",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/nfc-square-tag.png",
+        "96": "/icons8-library/ios-filled/96/mobile/nfc-square-tag.png"
+      },
+      "source": "https://icons8.com/icons/set/nfc-square-tag--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/nfc-square-tag.svg"
+    },
+    {
+      "id": "mobile/no-battery",
+      "area": "mobile",
+      "name": "no-battery",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/no-battery.png",
+        "96": "/icons8-library/ios-filled/96/mobile/no-battery.png"
+      },
+      "source": "https://icons8.com/icons/set/no-battery--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/no-battery.svg"
+    },
+    {
+      "id": "mobile/no-connection",
+      "area": "mobile",
+      "name": "no-connection",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/no-connection.png",
+        "96": "/icons8-library/ios-filled/96/mobile/no-connection.png"
+      },
+      "source": "https://icons8.com/icons/set/no-connection--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/no-connection.svg"
+    },
+    {
+      "id": "mobile/no-phones",
+      "area": "mobile",
+      "name": "no-phones",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/no-phones.png",
+        "96": "/icons8-library/ios-filled/96/mobile/no-phones.png"
+      },
+      "source": "https://icons8.com/icons/set/no-phones--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/no-phones.svg"
+    },
+    {
+      "id": "mobile/no-video--v2",
+      "area": "mobile",
+      "name": "no-video--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/no-video--v2.png",
+        "96": "/icons8-library/ios-filled/96/mobile/no-video--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/no-video--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/no-video--v2.svg"
+    },
+    {
+      "id": "mobile/no-video",
+      "area": "mobile",
+      "name": "no-video",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/no-video.png",
+        "96": "/icons8-library/ios-filled/96/mobile/no-video.png"
+      },
+      "source": "https://icons8.com/icons/set/no-video--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/no-video.svg"
+    },
+    {
+      "id": "mobile/nokia-3310",
+      "area": "mobile",
+      "name": "nokia-3310",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/nokia-3310.png",
+        "96": "/icons8-library/ios-filled/96/mobile/nokia-3310.png"
+      },
+      "source": "https://icons8.com/icons/set/nokia-3310--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/nokia-3310.svg"
+    },
+    {
+      "id": "mobile/nook",
+      "area": "mobile",
+      "name": "nook",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/nook.png",
+        "96": "/icons8-library/ios-filled/96/mobile/nook.png"
+      },
+      "source": "https://icons8.com/icons/set/nook--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/nook.svg"
+    },
+    {
+      "id": "mobile/performance-smartphone",
+      "area": "mobile",
+      "name": "performance-smartphone",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/performance-smartphone.png",
+        "96": "/icons8-library/ios-filled/96/mobile/performance-smartphone.png"
+      },
+      "source": "https://icons8.com/icons/set/performance-smartphone--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/performance-smartphone.svg"
+    },
+    {
+      "id": "mobile/personal-hotspot",
+      "area": "mobile",
+      "name": "personal-hotspot",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/personal-hotspot.png",
+        "96": "/icons8-library/ios-filled/96/mobile/personal-hotspot.png"
+      },
+      "source": "https://icons8.com/icons/set/personal-hotspot--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/personal-hotspot.svg"
+    },
+    {
+      "id": "mobile/phone-case",
+      "area": "mobile",
+      "name": "phone-case",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/phone-case.png",
+        "96": "/icons8-library/ios-filled/96/mobile/phone-case.png"
+      },
+      "source": "https://icons8.com/icons/set/phone-case--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/phone-case.svg"
+    },
+    {
+      "id": "mobile/phone-message",
+      "area": "mobile",
+      "name": "phone-message",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/phone-message.png",
+        "96": "/icons8-library/ios-filled/96/mobile/phone-message.png"
+      },
+      "source": "https://icons8.com/icons/set/phone-message--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/phone-message.svg"
+    },
+    {
+      "id": "mobile/phone-off-the-hook",
+      "area": "mobile",
+      "name": "phone-off-the-hook",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/phone-off-the-hook.png",
+        "96": "/icons8-library/ios-filled/96/mobile/phone-off-the-hook.png"
+      },
+      "source": "https://icons8.com/icons/set/phone-off-the-hook--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/phone-off-the-hook.svg"
+    },
+    {
+      "id": "mobile/phonelink-erase",
+      "area": "mobile",
+      "name": "phonelink-erase",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/phonelink-erase.png",
+        "96": "/icons8-library/ios-filled/96/mobile/phonelink-erase.png"
+      },
+      "source": "https://icons8.com/icons/set/phonelink-erase--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/phonelink-erase.svg"
+    },
+    {
+      "id": "mobile/phonelink-lock",
+      "area": "mobile",
+      "name": "phonelink-lock",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/phonelink-lock.png",
+        "96": "/icons8-library/ios-filled/96/mobile/phonelink-lock.png"
+      },
+      "source": "https://icons8.com/icons/set/phonelink-lock--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/phonelink-lock.svg"
+    },
+    {
+      "id": "mobile/phonelink-ring--v2",
+      "area": "mobile",
+      "name": "phonelink-ring--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/phonelink-ring--v2.png",
+        "96": "/icons8-library/ios-filled/96/mobile/phonelink-ring--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/phonelink-ring--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/phonelink-ring--v2.svg"
+    },
+    {
+      "id": "mobile/phonelink-ring",
+      "area": "mobile",
+      "name": "phonelink-ring",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/phonelink-ring.png",
+        "96": "/icons8-library/ios-filled/96/mobile/phonelink-ring.png"
+      },
+      "source": "https://icons8.com/icons/set/phonelink-ring--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/phonelink-ring.svg"
+    },
+    {
+      "id": "mobile/phonelink-setup",
+      "area": "mobile",
+      "name": "phonelink-setup",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/phonelink-setup.png",
+        "96": "/icons8-library/ios-filled/96/mobile/phonelink-setup.png"
+      },
+      "source": "https://icons8.com/icons/set/phonelink-setup--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/phonelink-setup.svg"
+    },
+    {
+      "id": "mobile/pinch",
+      "area": "mobile",
+      "name": "pinch",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/pinch.png",
+        "96": "/icons8-library/ios-filled/96/mobile/pinch.png"
+      },
+      "source": "https://icons8.com/icons/set/pinch--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/pinch.svg"
+    },
+    {
+      "id": "mobile/portrait-orientation-lock",
+      "area": "mobile",
+      "name": "portrait-orientation-lock",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/portrait-orientation-lock.png",
+        "96": "/icons8-library/ios-filled/96/mobile/portrait-orientation-lock.png"
+      },
+      "source": "https://icons8.com/icons/set/portrait-orientation-lock--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/portrait-orientation-lock.svg"
+    },
+    {
+      "id": "mobile/push-notifications",
+      "area": "mobile",
+      "name": "push-notifications",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/push-notifications.png",
+        "96": "/icons8-library/ios-filled/96/mobile/push-notifications.png"
+      },
+      "source": "https://icons8.com/icons/set/push-notifications--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/push-notifications.svg"
+    },
+    {
+      "id": "mobile/recharge-battery",
+      "area": "mobile",
+      "name": "recharge-battery",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/recharge-battery.png",
+        "96": "/icons8-library/ios-filled/96/mobile/recharge-battery.png"
+      },
+      "source": "https://icons8.com/icons/set/recharge-battery--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/recharge-battery.svg"
+    },
+    {
+      "id": "mobile/remove-battery",
+      "area": "mobile",
+      "name": "remove-battery",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/remove-battery.png",
+        "96": "/icons8-library/ios-filled/96/mobile/remove-battery.png"
+      },
+      "source": "https://icons8.com/icons/set/remove-battery--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/remove-battery.svg"
+    },
+    {
+      "id": "mobile/ringer-volume",
+      "area": "mobile",
+      "name": "ringer-volume",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/ringer-volume.png",
+        "96": "/icons8-library/ios-filled/96/mobile/ringer-volume.png"
+      },
+      "source": "https://icons8.com/icons/set/ringer-volume--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/ringer-volume.svg"
+    },
+    {
+      "id": "mobile/rotate-to-landscape--v2",
+      "area": "mobile",
+      "name": "rotate-to-landscape--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/rotate-to-landscape--v2.png",
+        "96": "/icons8-library/ios-filled/96/mobile/rotate-to-landscape--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/rotate-to-landscape--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/rotate-to-landscape--v2.svg"
+    },
+    {
+      "id": "mobile/rotate-to-landscape",
+      "area": "mobile",
+      "name": "rotate-to-landscape",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/rotate-to-landscape.png",
+        "96": "/icons8-library/ios-filled/96/mobile/rotate-to-landscape.png"
+      },
+      "source": "https://icons8.com/icons/set/rotate-to-landscape--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/rotate-to-landscape.svg"
+    },
+    {
+      "id": "mobile/rotate-to-portrait",
+      "area": "mobile",
+      "name": "rotate-to-portrait",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/rotate-to-portrait.png",
+        "96": "/icons8-library/ios-filled/96/mobile/rotate-to-portrait.png"
+      },
+      "source": "https://icons8.com/icons/set/rotate-to-portrait--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/rotate-to-portrait.svg"
+    },
+    {
+      "id": "mobile/shake-phone",
+      "area": "mobile",
+      "name": "shake-phone",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/shake-phone.png",
+        "96": "/icons8-library/ios-filled/96/mobile/shake-phone.png"
+      },
+      "source": "https://icons8.com/icons/set/shake-phone--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/shake-phone.svg"
+    },
+    {
+      "id": "mobile/silent-call",
+      "area": "mobile",
+      "name": "silent-call",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/silent-call.png",
+        "96": "/icons8-library/ios-filled/96/mobile/silent-call.png"
+      },
+      "source": "https://icons8.com/icons/set/silent-call--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/silent-call.svg"
+    },
+    {
+      "id": "mobile/sim-card",
+      "area": "mobile",
+      "name": "sim-card",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/sim-card.png",
+        "96": "/icons8-library/ios-filled/96/mobile/sim-card.png"
+      },
+      "source": "https://icons8.com/icons/set/sim-card--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/sim-card.svg"
+    },
+    {
+      "id": "mobile/sip-dialer",
+      "area": "mobile",
+      "name": "sip-dialer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/sip-dialer.png",
+        "96": "/icons8-library/ios-filled/96/mobile/sip-dialer.png"
+      },
+      "source": "https://icons8.com/icons/set/sip-dialer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/sip-dialer.svg"
+    },
+    {
+      "id": "mobile/smartphone--v2",
+      "area": "mobile",
+      "name": "smartphone--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/smartphone--v2.png",
+        "96": "/icons8-library/ios-filled/96/mobile/smartphone--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/smartphone--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/smartphone--v2.svg"
+    },
+    {
+      "id": "mobile/smartphone-tablet",
+      "area": "mobile",
+      "name": "smartphone-tablet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/smartphone-tablet.png",
+        "96": "/icons8-library/ios-filled/96/mobile/smartphone-tablet.png"
+      },
+      "source": "https://icons8.com/icons/set/smartphone-tablet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/smartphone-tablet.svg"
+    },
+    {
+      "id": "mobile/smartphone",
+      "area": "mobile",
+      "name": "smartphone",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/smartphone.png",
+        "96": "/icons8-library/ios-filled/96/mobile/smartphone.png"
+      },
+      "source": "https://icons8.com/icons/set/smartphone--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/smartphone.svg"
+    },
+    {
+      "id": "mobile/speaker",
+      "area": "mobile",
+      "name": "speaker",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/speaker.png",
+        "96": "/icons8-library/ios-filled/96/mobile/speaker.png"
+      },
+      "source": "https://icons8.com/icons/set/speaker--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/speaker.svg"
+    },
+    {
+      "id": "mobile/swipe-down",
+      "area": "mobile",
+      "name": "swipe-down",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/swipe-down.png",
+        "96": "/icons8-library/ios-filled/96/mobile/swipe-down.png"
+      },
+      "source": "https://icons8.com/icons/set/swipe-down--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/swipe-down.svg"
+    },
+    {
+      "id": "mobile/switch-off",
+      "area": "mobile",
+      "name": "switch-off",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/switch-off.png",
+        "96": "/icons8-library/ios-filled/96/mobile/switch-off.png"
+      },
+      "source": "https://icons8.com/icons/set/switch-off--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/switch-off.svg"
+    },
+    {
+      "id": "mobile/switch-on",
+      "area": "mobile",
+      "name": "switch-on",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/switch-on.png",
+        "96": "/icons8-library/ios-filled/96/mobile/switch-on.png"
+      },
+      "source": "https://icons8.com/icons/set/switch-on--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/switch-on.svg"
+    },
+    {
+      "id": "mobile/tap",
+      "area": "mobile",
+      "name": "tap",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/tap.png",
+        "96": "/icons8-library/ios-filled/96/mobile/tap.png"
+      },
+      "source": "https://icons8.com/icons/set/tap--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/tap.svg"
+    },
+    {
+      "id": "mobile/toggle-indeterminate",
+      "area": "mobile",
+      "name": "toggle-indeterminate",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/toggle-indeterminate.png",
+        "96": "/icons8-library/ios-filled/96/mobile/toggle-indeterminate.png"
+      },
+      "source": "https://icons8.com/icons/set/toggle-indeterminate--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/toggle-indeterminate.svg"
+    },
+    {
+      "id": "mobile/toggle-off",
+      "area": "mobile",
+      "name": "toggle-off",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/toggle-off.png",
+        "96": "/icons8-library/ios-filled/96/mobile/toggle-off.png"
+      },
+      "source": "https://icons8.com/icons/set/toggle-off--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/toggle-off.svg"
+    },
+    {
+      "id": "mobile/toggle-on",
+      "area": "mobile",
+      "name": "toggle-on",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/toggle-on.png",
+        "96": "/icons8-library/ios-filled/96/mobile/toggle-on.png"
+      },
+      "source": "https://icons8.com/icons/set/toggle-on--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/toggle-on.svg"
+    },
+    {
+      "id": "mobile/topup-payment",
+      "area": "mobile",
+      "name": "topup-payment",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/topup-payment.png",
+        "96": "/icons8-library/ios-filled/96/mobile/topup-payment.png"
+      },
+      "source": "https://icons8.com/icons/set/topup-payment--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/topup-payment.svg"
+    },
+    {
+      "id": "mobile/two-smartphones",
+      "area": "mobile",
+      "name": "two-smartphones",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/two-smartphones.png",
+        "96": "/icons8-library/ios-filled/96/mobile/two-smartphones.png"
+      },
+      "source": "https://icons8.com/icons/set/two-smartphones--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/two-smartphones.svg"
+    },
+    {
+      "id": "mobile/uninstalling-updates",
+      "area": "mobile",
+      "name": "uninstalling-updates",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/uninstalling-updates.png",
+        "96": "/icons8-library/ios-filled/96/mobile/uninstalling-updates.png"
+      },
+      "source": "https://icons8.com/icons/set/uninstalling-updates--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/uninstalling-updates.svg"
+    },
+    {
+      "id": "mobile/vpn-status-bar-icon",
+      "area": "mobile",
+      "name": "vpn-status-bar-icon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/vpn-status-bar-icon.png",
+        "96": "/icons8-library/ios-filled/96/mobile/vpn-status-bar-icon.png"
+      },
+      "source": "https://icons8.com/icons/set/vpn-status-bar-icon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/vpn-status-bar-icon.svg"
+    },
+    {
+      "id": "mobile/wi-fi-connected",
+      "area": "mobile",
+      "name": "wi-fi-connected",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/wi-fi-connected.png",
+        "96": "/icons8-library/ios-filled/96/mobile/wi-fi-connected.png"
+      },
+      "source": "https://icons8.com/icons/set/wi-fi-connected--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/wi-fi-connected.svg"
+    },
+    {
+      "id": "mobile/wi-fi-disconnected",
+      "area": "mobile",
+      "name": "wi-fi-disconnected",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/wi-fi-disconnected.png",
+        "96": "/icons8-library/ios-filled/96/mobile/wi-fi-disconnected.png"
+      },
+      "source": "https://icons8.com/icons/set/wi-fi-disconnected--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/wi-fi-disconnected.svg"
+    },
+    {
+      "id": "mobile/wi-fi-password",
+      "area": "mobile",
+      "name": "wi-fi-password",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/wi-fi-password.png",
+        "96": "/icons8-library/ios-filled/96/mobile/wi-fi-password.png"
+      },
+      "source": "https://icons8.com/icons/set/wi-fi-password--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/wi-fi-password.svg"
+    },
+    {
+      "id": "mobile/wifi--v2",
+      "area": "mobile",
+      "name": "wifi--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/wifi--v2.png",
+        "96": "/icons8-library/ios-filled/96/mobile/wifi--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/wifi--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/wifi--v2.svg"
+    },
+    {
+      "id": "mobile/wifi-lock",
+      "area": "mobile",
+      "name": "wifi-lock",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/wifi-lock.png",
+        "96": "/icons8-library/ios-filled/96/mobile/wifi-lock.png"
+      },
+      "source": "https://icons8.com/icons/set/wifi-lock--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/wifi-lock.svg"
+    },
+    {
+      "id": "mobile/wifi-off",
+      "area": "mobile",
+      "name": "wifi-off",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/wifi-off.png",
+        "96": "/icons8-library/ios-filled/96/mobile/wifi-off.png"
+      },
+      "source": "https://icons8.com/icons/set/wifi-off--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/wifi-off.svg"
+    },
+    {
+      "id": "mobile/wifi",
+      "area": "mobile",
+      "name": "wifi",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/wifi.png",
+        "96": "/icons8-library/ios-filled/96/mobile/wifi.png"
+      },
+      "source": "https://icons8.com/icons/set/wifi--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/wifi.svg"
+    },
+    {
+      "id": "mobile/windows-mobile",
+      "area": "mobile",
+      "name": "windows-mobile",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/windows-mobile.png",
+        "96": "/icons8-library/ios-filled/96/mobile/windows-mobile.png"
+      },
+      "source": "https://icons8.com/icons/set/windows-mobile--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/windows-mobile.svg"
+    },
+    {
+      "id": "mobile/windows8-tablet",
+      "area": "mobile",
+      "name": "windows8-tablet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/windows8-tablet.png",
+        "96": "/icons8-library/ios-filled/96/mobile/windows8-tablet.png"
+      },
+      "source": "https://icons8.com/icons/set/windows8-tablet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/windows8-tablet.svg"
+    },
+    {
+      "id": "mobile/without-internet",
+      "area": "mobile",
+      "name": "without-internet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/mobile/without-internet.png",
+        "96": "/icons8-library/ios-filled/96/mobile/without-internet.png"
+      },
+      "source": "https://icons8.com/icons/set/without-internet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/mobile/without-internet.svg"
     }
   ]
 }

@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 7118,
+  "count": 7119,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -85420,6 +85420,18 @@
       },
       "source": "https://icons8.com/icons/set/winter--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/weather/winter.svg"
+    },
+    {
+      "id": "women/brown-long-curly-hair-lady",
+      "area": "women",
+      "name": "brown-long-curly-hair-lady",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/women/brown-long-curly-hair-lady.png",
+        "96": "/icons8-library/ios-filled/96/women/brown-long-curly-hair-lady.png"
+      },
+      "source": "https://icons8.com/icons/set/brown-long-curly-hair-lady--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/women/brown-long-curly-hair-lady.svg"
     }
   ]
 }

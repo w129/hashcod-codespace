@@ -181,7 +181,7 @@ jobs:
 
           # The repository root is canonical for both hosted and desktop editions.
           # Keep this copy broad so new platform files automatically enter the local installer.
-          $excludedRootEntries = @('.git', '.github', 'local-app')
+          $excludedRootEntries = @('.git', '.github', 'local-app', 'icons8-library')
           Get-ChildItem -LiteralPath $repo -Force | Where-Object {
             $excludedRootEntries -notcontains $_.Name
           } | ForEach-Object {
@@ -234,7 +234,7 @@ jobs:
 
           $trackedFiles = git -C $repo ls-files
           foreach ($relative in $trackedFiles) {
-            if ($relative -match '^\.github/' -or $relative -match '^local-app/') {
+            if ($relative -match '^\.github/' -or $relative -match '^local-app/' -or $relative -match '^icons8-library/') {
               continue
             }
 

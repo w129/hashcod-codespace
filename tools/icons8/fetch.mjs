@@ -8,36 +8,50 @@
 //   cd tools/icons8 && npm ci
 //   node fetch.mjs lista.txt                # una línea por icono: "<area> <nombre-icons8>"
 //   node fetch.mjs lista.txt --style ios-filled
+//   node fetch.mjs lista.txt --out icons8-library   # otra carpeta (relativa al repo)
 //   node fetch.mjs --resvg                  # solo regenera los SVG de los PNG ya bajados
+// Si se corta, vuelve a ejecutarlo: salta los iconos que ya tienen PNG y SVG.
 //
 // El <nombre-icons8> es el commonName de la búsqueda (MCP search_icons o icons8.com).
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
-import { join, dirname } from "node:path";
+import { join, dirname, relative, resolve } from "node:path";
+import { copyFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import potrace from "potrace";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
-const OUT = join(ROOT, "assets", "icons", "icons8");
+const argv = process.argv.slice(2);
+const outArg = argv.includes("--out") ? argv[argv.indexOf("--out") + 1] : join("assets", "icons", "icons8");
+const OUT = resolve(ROOT, outArg);
+if (relative(ROOT, OUT).startsWith("..")) throw new Error(`--out debe estar dentro del repo: ${outArg}`);
 const SIZES = [48, 96];
 const TRACE_SIZE = 1600; // tamaño máximo que sirve img.icons8.com
-const NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+const NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/;      // áreas y estilos
+const ICON = /^[a-z0-9][a-z0-9-]*$/;            // commonName de Icons8 (admite "--v2")
 
-const args = process.argv.slice(2);
+const args = argv;
 const styleIdx = args.indexOf("--style");
 const style = styleIdx >= 0 ? args[styleIdx + 1] : "ios-filled";
 const resvg = args.includes("--resvg");
-const listFile = args.find((a, i) => !a.startsWith("--") && args[i - 1] !== "--style");
+const listFile = args.find((a, i) => !a.startsWith("--") && !["--style", "--out"].includes(args[i - 1]));
 if (!NAME.test(style)) throw new Error(`Estilo inválido: ${style}`);
 
 const base = join(OUT, style);
 const url = (size, name) => `https://img.icons8.com/${style}/${size}/${name}.png`;
 
 async function download(size, name) {
-  const res = await fetch(url(size, name), { signal: AbortSignal.timeout(20000) });
-  if (!res.ok) return null;
-  const buf = Buffer.from(await res.arrayBuffer());
-  if (buf.subarray(1, 4).toString() !== "PNG") return null;
-  return buf;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const res = await fetch(url(size, name), { signal: AbortSignal.timeout(20000) });
+      if (res.status === 404) return null;
+      if (res.ok) {
+        const buf = Buffer.from(await res.arrayBuffer());
+        return buf.subarray(1, 4).toString() === "PNG" ? buf : null;
+      }
+    } catch {}
+    await new Promise((r) => setTimeout(r, 2000 * (attempt + 1)));
+  }
+  return null;
 }
 
 function trace(png) {
@@ -57,6 +71,7 @@ function cleanSvg(svg) {
 }
 
 async function processIcon(area, name, failures) {
+  if (existsSync(join(base, "svg", area, `${name}.svg`)) && existsSync(join(base, "96", area, `${name}.png`))) return true; // ya extraído
   const traceSrc = await download(TRACE_SIZE, name);
   if (!traceSrc) { failures.push(`${area} ${name}`); return false; }
   for (const size of SIZES) {
@@ -76,7 +91,7 @@ function writeManifest() {
   for (const area of existsSync(dir96) ? readdirSync(dir96).sort() : []) {
     for (const f of readdirSync(join(dir96, area)).filter((f) => f.endsWith(".png")).sort()) {
       const name = f.slice(0, -4);
-      const rel = (p) => `/assets/icons/icons8/${style}/${p}`;
+      const rel = (p) => "/" + relative(ROOT, join(OUT, style, p)).split("\\").join("/");
       const item = { id: `${area}/${name}`, area, name, style,
         sizes: { 48: rel(`48/${area}/${name}.png`), 96: rel(`96/${area}/${name}.png`) },
         source: `https://icons8.com/icons/set/${name}--style-${style}` };
@@ -109,11 +124,14 @@ if (resvg) {
   for (const line of readFileSync(listFile, "utf8").split(/\r?\n/)) {
     const [area, name] = line.trim().split(/\s+/);
     if (!area || area.startsWith("#")) continue;
-    if (!NAME.test(area) || !NAME.test(name || "")) { failures.push(`línea inválida: ${line}`); continue; }
+    if (!NAME.test(area) || !ICON.test(name || "")) { failures.push(`línea inválida: ${line}`); continue; }
     if (await processIcon(area, name, failures)) done++;
   }
 }
 const total = writeManifest();
+const lic = join(OUT, "LICENSE-ICONS8.md");
+const licSrc = join(ROOT, "assets", "icons", "icons8", "LICENSE-ICONS8.md");
+if (!existsSync(lic) && existsSync(licSrc)) copyFileSync(licSrc, lic);
 console.log(`✔ ${done} iconos procesados · ${total} en icons.json`);
 if (failures.length) {
   console.log(`✘ ${failures.length} sin resultado (busca el nombre correcto con el MCP):`);

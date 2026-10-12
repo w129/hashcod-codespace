@@ -1,0 +1,1157 @@
+[
+ {
+  "code": "users",
+  "name": "People",
+  "subs": [
+   "Generic Users",
+   "Genders",
+   "Professions",
+   "State of Mind",
+   "Celebrities",
+   "Ages",
+   "Queue",
+   "LGBT",
+   "Skills",
+   "Pronouns",
+   "Historical Figures",
+   "Soft Skills",
+   "Death"
+  ]
+ },
+ {
+  "code": "ecommerce",
+  "name": "Ecommerce",
+  "subs": [
+   "Currency",
+   "Payment Systems",
+   "Billing",
+   "Price",
+   "Sale",
+   "Codes",
+   "Buy and Sell",
+   "Delivery",
+   "Product Type",
+   "Bank Cards",
+   "Tracking",
+   "Packing",
+   "Shopping cards",
+   "Online Shopping"
+  ]
+ },
+ {
+  "code": "business",
+  "name": "Business",
+  "subs": [
+   "Business People",
+   "Decisions",
+   "Business Planning",
+   "Service",
+   "Presentations",
+   "Education",
+   "Document Flow",
+   "Business Communication",
+   "Financial Relations",
+   "Copyright",
+   "Charts",
+   "Currency",
+   "Planning",
+   "Business Types",
+   "Job",
+   "Recruitment",
+   "News",
+   "Company",
+   "Branding",
+   "Reports",
+   "Skills",
+   "Asset Classification",
+   "Workplace"
+  ]
+ },
+ {
+  "code": "editing",
+  "name": "Editing",
+  "subs": [
+   "Image Editing",
+   "Page View",
+   "Text Editing",
+   "Forms",
+   "Aligning",
+   "Resize",
+   "Trash",
+   "Document Editing",
+   "Arrange",
+   "Objects Editing",
+   "3D Objects",
+   "Page View Effects",
+   "3D Objects Editing"
+  ]
+ },
+ {
+  "code": "city",
+  "name": "City",
+  "subs": [
+   "Urban Service",
+   "Religious Buildings",
+   "Amusement Park",
+   "Restrictions",
+   "People",
+   "Monuments",
+   "City Transport",
+   "Crime",
+   "Eating Places",
+   "Restaurants",
+   "Traffic Arrows",
+   "City Buildings",
+   "Government bodies",
+   "Taxi Service"
+  ]
+ },
+ {
+  "code": "animals",
+  "name": "Animals",
+  "subs": [
+   "Sea Life",
+   "Pets",
+   "Livestock",
+   "Birds",
+   "Wildlife",
+   "Insects",
+   "Fantastic Animals",
+   "Veterinary"
+  ]
+ },
+ {
+  "code": "security",
+  "name": "Security",
+  "subs": [
+   "Computer Security",
+   "System Recognition",
+   "Property Protection",
+   "Video monitoring",
+   "Pincode",
+   "Passwords",
+   "Shields"
+  ]
+ },
+ {
+  "code": "military",
+  "name": "Military",
+  "subs": [
+   "Military Outfit",
+   "Explosive",
+   "Military Symbols",
+   "Arms",
+   "Military Transport",
+   "Chevrons",
+   "Base Maps",
+   "Armour",
+   "Fighting",
+   "Building"
+  ]
+ },
+ {
+  "code": "arrows",
+  "name": "Arrows",
+  "subs": [
+   "Circled Arrows",
+   "Split and Merge",
+   "Chevrons",
+   "Multiple Arrows",
+   "Square Arrows",
+   "Resize",
+   "Triangular Arrows",
+   "Caret",
+   "Actions",
+   "Basic Arrows",
+   "Curved Arrows"
+  ]
+ },
+ {
+  "code": "folders",
+  "name": "Folders",
+  "subs": [
+   "Photo and Video",
+   "Bluetooth Folder",
+   "Folder Types",
+   "Basic folders"
+  ]
+ },
+ {
+  "code": "profile",
+  "name": "Profile",
+  "subs": [
+   "Baby Care",
+   "Urban Service",
+   "Work Station",
+   "Currency",
+   "Musical Instruments",
+   "Generic Users",
+   "Cameras",
+   "Photo and Video",
+   "Lab Measurements",
+   "Bikes",
+   "Cars",
+   "Restaurants",
+   "Radio",
+   "Groups",
+   "Administration",
+   "Circled Users",
+   "Skin Types",
+   "Users Operations"
+  ]
+ },
+ {
+  "code": "data",
+  "name": "Data",
+  "subs": [
+   "Charts",
+   "Managing Data",
+   "Data Storage",
+   "Discs",
+   "Sorting",
+   "Grids",
+   "Feeds",
+   "Data Exchange",
+   "Degrees",
+   "Node operations",
+   "Percents",
+   "Queries",
+   "Sorting Options",
+   "Filters",
+   "Database Operations",
+   "Table Operations",
+   "Percentage"
+  ]
+ },
+ {
+  "code": "diy",
+  "name": "DIY",
+  "subs": [
+   "Gardening",
+   "Sewing",
+   "Hand tools",
+   "Knitting",
+   "Garden tools",
+   "Painting"
+  ]
+ },
+ {
+  "code": "music",
+  "name": "Music",
+  "subs": [
+   "Sound Record",
+   "Musical Instruments",
+   "Notes",
+   "Performance",
+   "Musical Genres",
+   "Music Devices",
+   "Music by Decades",
+   "String Instruments",
+   "Wind Instruments",
+   "Keyboard Instruments",
+   "Percussion Instruments",
+   "Broadcasting",
+   "Playlists",
+   "Singers"
+  ]
+ },
+ {
+  "code": "transport",
+  "name": "Transport",
+  "subs": [
+   "Military Transport",
+   "Railway Sector",
+   "Urban Public Transport",
+   "Aircraft",
+   "Water Transport",
+   "Cargo",
+   "Bikes",
+   "Cars",
+   "Road Signs",
+   "Vehicle Parts",
+   "Tourism",
+   "Vehicle Essentials",
+   "Construction",
+   "Car dashboard symbols",
+   "Tickets",
+   "Documents",
+   "All-terrain Vehicle",
+   "Roads",
+   "Service Vehicle",
+   "Vehicle type",
+   "Vehicle Size",
+   "Taxi Service",
+   "Accident"
+  ]
+ },
+ {
+  "code": "hands",
+  "name": "Hands",
+  "subs": [
+   "Hand Gestures",
+   "Sign Language"
+  ]
+ },
+ {
+  "code": "logos",
+  "name": "Logos",
+  "subs": [
+   "Education",
+   "Video Games",
+   "Military Symbols",
+   "Google Services",
+   "Adobe",
+   "Microsoft",
+   "Photo and Video",
+   "Eating Places",
+   "Social Media",
+   "Browsers",
+   "Social Bookmarking",
+   "Hosting",
+   "Software Development",
+   "Messengers",
+   "Cloud Storage",
+   "Streaming",
+   "Ecommerce",
+   "Publishing",
+   "Enterprise",
+   "Transport",
+   "Cinema",
+   "Sports",
+   "Music",
+   "Marketing",
+   "Apple",
+   "Hardware",
+   "Utilities",
+   "Creative Software",
+   "Search Engines",
+   "Travel",
+   "Networks",
+   "Clothing Brands",
+   "Cryptocurrency",
+   "Icons8",
+   "Outdated Logos",
+   "AI"
+  ]
+ },
+ {
+  "code": "weather",
+  "name": "Weather",
+  "subs": [
+   "Seasons",
+   "Weather Patterns",
+   "Instruments",
+   "Natural Hazards",
+   "Clouds",
+   "Wind Speed",
+   "Precipitation",
+   "Moon influence"
+  ]
+ },
+ {
+  "code": "industry",
+  "name": "Industry",
+  "subs": [
+   "Materials",
+   "Base Industry",
+   "High Tech",
+   "Electrical System",
+   "Warning Signs",
+   "Green Tech",
+   "RFID",
+   "Lighting",
+   "Industrial equipment",
+   "Signs",
+   "Gas & Oil Industry",
+   "Electronics",
+   "Sockets",
+   "Scales",
+   "Infrared",
+   "Tools & Equipment",
+   "Workers",
+   "Food & Drink Industry",
+   "Industrial Machinery",
+   "Production Process",
+   "Production Order Operations",
+   "Hazard Symbols",
+   "Life Saving Rules",
+   "Mandatory Signs"
+  ]
+ },
+ {
+  "code": "baby",
+  "name": "Baby",
+  "subs": [
+   "Storks",
+   "Toys",
+   "Baby Care",
+   "Family"
+  ]
+ },
+ {
+  "code": "alphabet",
+  "name": "Alphabet",
+  "subs": [
+   "Numbers squared",
+   "Letters",
+   "Punctuation Marks",
+   "Parts of Speech",
+   "Greek Letters",
+   "Numbers circled",
+   "Japanese Hiragana",
+   "Japanese Katakana",
+   "Letters Circled",
+   "Sign Language",
+   "Marker Letters",
+   "cute letters",
+   "cute numbers",
+   "Numbers"
+  ]
+ },
+ {
+  "code": "shopping",
+  "name": "Shopping",
+  "subs": [
+   "Service",
+   "Currency",
+   "Payment Systems",
+   "Price",
+   "Sale",
+   "Product Type",
+   "Cash",
+   "Buy",
+   "Price Tags",
+   "Online Shopping"
+  ]
+ },
+ {
+  "code": "astrology",
+  "name": "Astrology",
+  "subs": [
+   "Zodiac Symbols",
+   "Moon's phases",
+   "Seasons",
+   "Chinese Zodiac",
+   "Psychic",
+   "Planet Symbols",
+   "Classical elements",
+   "Aspect",
+   "Celestial Bodies"
+  ]
+ },
+ {
+  "code": "cultures",
+  "name": "Culture",
+  "subs": [
+   "Religious Buildings",
+   "Religion",
+   "Japan",
+   "Russia",
+   "Germany",
+   "China",
+   "Art",
+   "Italy",
+   "France",
+   "Spain",
+   "Great Britain",
+   "Israel",
+   "Scandinavia",
+   "America",
+   "Egypt",
+   "Tattoo",
+   "India",
+   "Portugal",
+   "UAE",
+   "Ireland",
+   "Indonesia",
+   "Greece",
+   "Taiwan",
+   "Ukraine",
+   "Stone Age"
+  ]
+ },
+ {
+  "code": "plants",
+  "name": "Plants",
+  "subs": [
+   "Leaves",
+   "Edible Plants",
+   "Nature",
+   "Gardening",
+   "Nuts",
+   "Vegetables",
+   "Fruits",
+   "Berries",
+   "Flowers",
+   "Trees",
+   "Farming"
+  ]
+ },
+ {
+  "code": "mobile",
+  "name": "Mobile",
+  "subs": [
+   "Devices",
+   "Mobile Interface",
+   "Battery Level",
+   "NFC",
+   "Wireless Network",
+   "Touchscreen",
+   "Turn on/off",
+   "Connection",
+   "Parts",
+   "Calls",
+   "Messages",
+   "Orientation",
+   "Software",
+   "Phonelink"
+  ]
+ },
+ {
+  "code": "messaging",
+  "name": "Messaging",
+  "subs": [
+   "Envelopes",
+   "Emoji",
+   "Rating",
+   "Bubbles",
+   "User Status",
+   "Composing Message",
+   "Message Status",
+   "Feeds",
+   "Mailboxes",
+   "Links",
+   "Notifications",
+   "Post Office"
+  ]
+ },
+ {
+  "code": "clothing",
+  "name": "Clothing",
+  "subs": [
+   "Accessories",
+   "Clothes",
+   "Shoes",
+   "Vegan Clothing",
+   "Hattery",
+   "Jewelry",
+   "Shoe care",
+   "Watches",
+   "Bags",
+   "Glasses",
+   "Dresses",
+   "Underwear",
+   "Ties",
+   "Clothing Care",
+   "Laundry Symbols"
+  ]
+ },
+ {
+  "code": "maps",
+  "name": "Maps",
+  "subs": [
+   "Generic Flags",
+   "Navigation",
+   "Cardinal Points",
+   "GPS",
+   "Ordinal Directions",
+   "Satellites",
+   "Geotags",
+   "Base Maps",
+   "Flags of Countries",
+   "Globe",
+   "Location",
+   "United States of America",
+   "Map of Australia",
+   "Italian Regions"
+  ]
+ },
+ {
+  "code": "food",
+  "name": "Food",
+  "subs": [
+   "Drinks",
+   "Ingredients",
+   "Dishes",
+   "Warnings",
+   "Nutrition Facts",
+   "Eating Places",
+   "Pastry",
+   "Nuts",
+   "Seafood",
+   "Vegetables",
+   "Fruits",
+   "Berries",
+   "Desserts",
+   "Meat",
+   "Fast food",
+   "Bakery products",
+   "Kawaii food"
+  ]
+ },
+ {
+  "code": "household",
+  "name": "Household",
+  "subs": [
+   "Service",
+   "Utensils",
+   "Home Appliances",
+   "Furniture",
+   "Types of Homes",
+   "Rooms",
+   "Bathroom",
+   "Kitchen Appliances",
+   "Home Plan",
+   "Home Environment",
+   "Beds",
+   "Heating",
+   "Window Treatments",
+   "TV and Radio",
+   "Trash",
+   "Lighting",
+   "Outdoor Cooking",
+   "Cutlery",
+   "Housekeeping",
+   "Real Estate",
+   "Toilet",
+   "Signs",
+   "Garage",
+   "Home Decor",
+   "TV Ratings",
+   "Door Locks"
+  ]
+ },
+ {
+  "code": "sports",
+  "name": "Sports",
+  "subs": [
+   "Fitness",
+   "Set of Muscles",
+   "Sports Equipment",
+   "Team Sports",
+   "Watersports",
+   "Awards",
+   "Olympics",
+   "Recreation",
+   "Bikes",
+   "Single Sports",
+   "Martial arts",
+   "Yoga",
+   "Athletics",
+   "Skateboarding",
+   "Gymnastics",
+   "Basketball",
+   "Soccer",
+   "Horse Riding",
+   "Rowing",
+   "Sailing",
+   "Winter Sports"
+  ]
+ },
+ {
+  "code": "photo-video",
+  "name": "Photo and Video",
+  "subs": [
+   "Cameras",
+   "Photos",
+   "Photo and Video",
+   "Camera Addons",
+   "Shooting Modes",
+   "Video Frames",
+   "Resolution",
+   "Flash",
+   "Video Editing"
+  ]
+ },
+ {
+  "code": "free-icons",
+  "name": "Popular",
+  "subs": [
+   "Common Actions",
+   "Status",
+   "Social Media",
+   "Settings",
+   "Documents and Folders",
+   "Website Sections"
+  ]
+ },
+ {
+  "code": "time-and-date",
+  "name": "Time And Date",
+  "subs": [
+   "Clocks",
+   "Basic Calendars",
+   "Time Spans",
+   "Timezones",
+   "Planning",
+   "Weekdays",
+   "Events",
+   "Past Time",
+   "Dates",
+   "Hourglass",
+   "Calendar View",
+   "Date Spans",
+   "Time Corrections",
+   "Calendar Operations",
+   "Years",
+   "Time",
+   "Months of the Year",
+   "Weeks of the Year"
+  ]
+ },
+ {
+  "code": "computer-hardware",
+  "name": "Computer Hardware",
+  "subs": [
+   "Data Storage",
+   "Keys",
+   "Discs",
+   "Work Station",
+   "Device Connection",
+   "Network Hardware",
+   "USB",
+   "Mouse",
+   "Modes",
+   "Processor",
+   "Macbook Keys",
+   "Computer Parts",
+   "Virtual Reality"
+  ]
+ },
+ {
+  "code": "social-networks",
+  "name": "Social Media",
+  "subs": [
+   "Social Bookmarking",
+   "Messengers",
+   "Big Ass Social Media",
+   "Designers, Photographers, and Other Hipsters",
+   "Old School Social Media",
+   "Chinese Social Media",
+   "Russian Social Media",
+   "Blogs",
+   "Nerdy Social Networks",
+   "Likes, Shares, and Retweets",
+   "Memes",
+   "Geosocial Networking",
+   "Boring (I Mean, Business)",
+   "Circled logos"
+  ]
+ },
+ {
+  "code": "media-controls",
+  "name": "Media Controls",
+  "subs": [
+   "Sound",
+   "Player controls",
+   "Squared controls",
+   "Circled controls"
+  ]
+ },
+ {
+  "code": "finance",
+  "name": "Finance",
+  "subs": [
+   "Currency",
+   "Payment Systems",
+   "Billing",
+   "Operations",
+   "Cash",
+   "Bank Cards",
+   "Asset Classification",
+   "Cryptocurrency",
+   "Opportunity"
+  ]
+ },
+ {
+  "code": "healthcare",
+  "name": "Healthcare",
+  "subs": [
+   "Medical Facilities",
+   "People with reduced capabilities",
+   "Health Workers",
+   "Parts of Body",
+   "Health Organizations",
+   "Medicine Symbols",
+   "Medicine",
+   "Health Issues",
+   "Internal Organs",
+   "Gait Analysis",
+   "Medical Institutions",
+   "Therapy",
+   "Periods",
+   "Massage areas of the body",
+   "Dental Care",
+   "Alternative Medicine"
+  ]
+ },
+ {
+  "code": "files",
+  "name": "Files",
+  "subs": [
+   "File Types",
+   "Operations",
+   "Archives",
+   "Programming",
+   "Photo and Video",
+   "Data base",
+   "Audio",
+   "Geography",
+   "Image",
+   "Camera",
+   "Office",
+   "Books",
+   "Font Files",
+   "Executable Files",
+   "Text"
+  ]
+ },
+ {
+  "code": "printing",
+  "name": "Printing",
+  "subs": [
+   "Printers",
+   "Office Goods",
+   "Paper Goods",
+   "Printing Interface",
+   "Typewriter",
+   "Printed Editions"
+  ]
+ },
+ {
+  "code": "nature",
+  "name": "Nature",
+  "subs": [
+   "Landscapes & Terrain",
+   "Plants & Trees",
+   "Animals",
+   "Weather & Sky",
+   "Environment"
+  ]
+ },
+ {
+  "code": "programming",
+  "name": "Programming",
+  "subs": [
+   "Pins",
+   "Properties",
+   "Product",
+   "Toolbars",
+   "Command Line",
+   "Coding",
+   "System Notifications",
+   "Antivirus",
+   "Software Development",
+   "Git",
+   "Testing",
+   "Blockly Visual Programming"
+  ]
+ },
+ {
+  "code": "cinema",
+  "name": "Cinema",
+  "subs": [
+   "Seasons",
+   "Theatre",
+   "Cinema Genres",
+   "Characters",
+   "People",
+   "Symbols",
+   "Erotic",
+   "Game of Thrones",
+   "Interplanetary",
+   "Celebrities",
+   "Tickets",
+   "Star Wars",
+   "The Matrix",
+   "Star Trek",
+   "Animation",
+   "ABC Warriors",
+   "TV Ratings",
+   "Martial arts",
+   "TV series",
+   "The Simpsons",
+   "Adventure Time",
+   "Marvel Universe",
+   "DC",
+   "Babylon 5",
+   "Battlestar Galactica",
+   "Comic Sound Effects",
+   "Futurama",
+   "Harry Potter",
+   "Animation Characters",
+   "Movie Characters",
+   "TV Shows Characters",
+   "Naruto",
+   "friends"
+  ]
+ },
+ {
+  "code": "user-interface",
+  "name": "User Interface",
+  "subs": [
+   "Decisions",
+   "Charts",
+   "Page View",
+   "Forms",
+   "Symbols",
+   "Window Controls",
+   "Checkbox",
+   "Touchscreen",
+   "Spinners",
+   "States",
+   "Turn on/off",
+   "Attributes",
+   "Toolbars",
+   "Basic Arrows",
+   "Basic Elements",
+   "Users",
+   "Customer Support",
+   "Open",
+   "Login & Logout",
+   "Zoom",
+   "Menu",
+   "Window Docking",
+   "Tabs",
+   "Search",
+   "Virtual Reality",
+   "Application Windows",
+   "Websites"
+  ]
+ },
+ {
+  "code": "travel",
+  "name": "Travel",
+  "subs": [
+   "Nature",
+   "Monuments",
+   "Navigation",
+   "Beach Holiday",
+   "Sights",
+   "Footprints",
+   "Camping",
+   "Tourism",
+   "Hotel",
+   "Transportation",
+   "Geotags",
+   "Base Maps",
+   "Tickets",
+   "Tents",
+   "Taxi Service",
+   "Identity Documents"
+  ]
+ },
+ {
+  "code": "network",
+  "name": "Network",
+  "subs": [
+   "Clouds",
+   "Connection Identification",
+   "Wireless Network",
+   "Wired Network",
+   "Network Hardware",
+   "Data Exchange",
+   "Clients",
+   "FTP",
+   "Internet"
+  ]
+ },
+ {
+  "code": "gaming",
+  "name": "Gaming",
+  "subs": [
+   "Casino",
+   "Dice",
+   "Minecraft",
+   "Chess",
+   "Video Games",
+   "Xbox",
+   "Armour",
+   "Strategy",
+   "Card deck",
+   "Shooters",
+   "Quest",
+   "Card Suits",
+   "Pokemons",
+   "Undertale",
+   "Ingress",
+   "Game Consoles",
+   "Virtual Reality"
+  ]
+ },
+ {
+  "code": "science",
+  "name": "Science",
+  "subs": [
+   "People",
+   "Arithmetic Operations",
+   "Lab Measurements",
+   "Education Process",
+   "Humanities",
+   "Maths",
+   "Natural Sciences",
+   "Greek Letters",
+   "Books",
+   "Diplomas",
+   "Arithmetic Operations Squared",
+   "Coordinate system",
+   "Meteorology",
+   "Solar System",
+   "Prepositions",
+   "Education",
+   "Artificial intelligence"
+  ]
+ },
+ {
+  "code": "holidays",
+  "name": "Holidays",
+  "subs": [
+   "Wedding",
+   "Easter",
+   "Christmas",
+   "Halloween",
+   "Hanukkah",
+   "Thanksgiving",
+   "National Holidays"
+  ]
+ },
+ {
+  "code": "beauty",
+  "name": "Beauty",
+  "subs": [
+   "Hair Care",
+   "Facial Hair",
+   "Beauty Products",
+   "Spa",
+   "Mustaches",
+   "Beard care",
+   "Body Piercing Types",
+   "Body and Skin Care",
+   "Nail Care",
+   "Makeup",
+   "Dressing up"
+  ]
+ },
+ {
+  "code": "flags",
+  "name": "Flags",
+  "subs": [
+   "Generic Flags",
+   "Flags of Countries",
+   "Regional flags",
+   "Flags of German States",
+   "Circular Flags",
+   "LGBT flags",
+   "Flags of the U.S. states and territories"
+  ]
+ },
+ {
+  "code": "crime",
+  "name": "Crime",
+  "subs": [
+   "Fighting",
+   "Police",
+   "Types of Crime",
+   "Weapons",
+   "Jail"
+  ]
+ },
+ {
+  "code": "drinks",
+  "name": "Drinks",
+  "subs": [
+   "Alcohol",
+   "Hot drinks",
+   "Milk",
+   "Beer",
+   "Soft Drinks",
+   "Liquid Actions"
+  ]
+ },
+ {
+  "code": "women",
+  "name": "Women",
+  "subs": [
+   "Devices",
+   "Ecommerce",
+   "Couples",
+   "ID",
+   "User Interface",
+   "Thinking Bubbles",
+   "Speech Bubbles",
+   "Women Generic Users",
+   "Weather"
+  ]
+ },
+ {
+  "code": "men",
+  "name": "Men",
+  "subs": [
+   "Devices",
+   "Generic Users",
+   "Ecommerce",
+   "Couples",
+   "ID",
+   "User Interface",
+   "Thinking Bubbles",
+   "Speech Bubbles",
+   "Weather",
+   "Popular Icons"
+  ]
+ },
+ {
+  "code": "characters",
+  "name": "Characters",
+  "subs": [
+   "The Matrix",
+   "ABC Warriors Characters",
+   "Adventure Time Cartoon",
+   "Animation Characters",
+   "Movie Characters",
+   "DC Characters",
+   "Marvel Characters",
+   "Houses of Game of Thrones",
+   "Star Trek Movie",
+   "Star Wars Movie",
+   "Cinema Symbols",
+   "The Simpsons Movie",
+   "Gaming",
+   "Futurama",
+   "Naruto",
+   "Steven Universe",
+   "BT21",
+   "Mascotes"
+  ]
+ },
+ {
+  "code": "emoji",
+  "name": "Emoji",
+  "subs": [
+   "Smileys & Emotion",
+   "People & Body",
+   "Component",
+   "Animals & Nature",
+   "Food & Drink",
+   "Travel & Places",
+   "Activities",
+   "Objects",
+   "Symbols",
+   "Flags"
+  ]
+ },
+ {
+  "code": "farming",
+  "name": "Farming",
+  "subs": [
+   "Tools",
+   "Machinery",
+   "Livestock",
+   "Buildings",
+   "Clothes",
+   "Process",
+   "Plants",
+   "Food",
+   "Weather"
+  ]
+ }
+]

@@ -22,3 +22,6 @@ NUL
 .ssh/
 secrets/
 
+
+# Biblioteca completa de Icons8: solo vive en el repo privado; no se sirve en la web ni va al instalador
+icons8-library

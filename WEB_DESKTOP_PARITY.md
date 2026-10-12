@@ -57,6 +57,12 @@ The exception must identify:
 - whether a later desktop implementation is planned;
 - any security, privacy, storage, licensing, or provider constraint involved.
 
+### Parity note: Icons8 library (`icons8-library/`) — repository-only
+
+- `icons8-library/` is the full Icons8 extraction (PNG 48/96 + SVG per icon) kept only in the private repository as a design source. It is **not a runtime feature**: it is excluded from the hosted image (`.dockerignore`) and from the desktop payload and its parity check (`.github/workflows/desktop-release.yml`).
+- Reason: licensing. Icons8 assets may be used inside the platform, not redistributed as a collection, so the library must not be served by either edition.
+- What both editions use instead: the icons the interface actually needs, copied into `assets/icons/icons8/` (identical in both editions). Nothing changes for the desktop user.
+
 ### Parity note: full-screen welcome (platform intro)
 
 - `components/platform-intro.js|css`, `components/platform-intro-terrain.js` (Originkit Wire Terrain, WebGL) and `assets/intro/hashcod-logo.webp` are loaded by `mldsaGateHtml()` for every edition, so the Windows desktop shows the same welcome before the platform.

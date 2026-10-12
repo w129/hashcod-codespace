@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 2466,
+  "count": 2625,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -29596,6 +29596,1914 @@
       },
       "source": "https://icons8.com/icons/set/zip--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/files/zip.svg"
+    },
+    {
+      "id": "finance/add-dollar",
+      "area": "finance",
+      "name": "add-dollar",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/add-dollar.png",
+        "96": "/icons8-library/ios-filled/96/finance/add-dollar.png"
+      },
+      "source": "https://icons8.com/icons/set/add-dollar--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/add-dollar.svg"
+    },
+    {
+      "id": "finance/add-receipt",
+      "area": "finance",
+      "name": "add-receipt",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/add-receipt.png",
+        "96": "/icons8-library/ios-filled/96/finance/add-receipt.png"
+      },
+      "source": "https://icons8.com/icons/set/add-receipt--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/add-receipt.svg"
+    },
+    {
+      "id": "finance/albanian-lek",
+      "area": "finance",
+      "name": "albanian-lek",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/albanian-lek.png",
+        "96": "/icons8-library/ios-filled/96/finance/albanian-lek.png"
+      },
+      "source": "https://icons8.com/icons/set/albanian-lek--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/albanian-lek.svg"
+    },
+    {
+      "id": "finance/aud",
+      "area": "finance",
+      "name": "aud",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/aud.png",
+        "96": "/icons8-library/ios-filled/96/finance/aud.png"
+      },
+      "source": "https://icons8.com/icons/set/aud--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/aud.svg"
+    },
+    {
+      "id": "finance/balance-write-off",
+      "area": "finance",
+      "name": "balance-write-off",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/balance-write-off.png",
+        "96": "/icons8-library/ios-filled/96/finance/balance-write-off.png"
+      },
+      "source": "https://icons8.com/icons/set/balance-write-off--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/balance-write-off.svg"
+    },
+    {
+      "id": "finance/bank-card-missing",
+      "area": "finance",
+      "name": "bank-card-missing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/bank-card-missing.png",
+        "96": "/icons8-library/ios-filled/96/finance/bank-card-missing.png"
+      },
+      "source": "https://icons8.com/icons/set/bank-card-missing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/bank-card-missing.svg"
+    },
+    {
+      "id": "finance/bhim-upi",
+      "area": "finance",
+      "name": "bhim-upi",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/bhim-upi.png",
+        "96": "/icons8-library/ios-filled/96/finance/bhim-upi.png"
+      },
+      "source": "https://icons8.com/icons/set/bhim-upi--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/bhim-upi.svg"
+    },
+    {
+      "id": "finance/bhim",
+      "area": "finance",
+      "name": "bhim",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/bhim.png",
+        "96": "/icons8-library/ios-filled/96/finance/bhim.png"
+      },
+      "source": "https://icons8.com/icons/set/bhim--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/bhim.svg"
+    },
+    {
+      "id": "finance/bill",
+      "area": "finance",
+      "name": "bill",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/bill.png",
+        "96": "/icons8-library/ios-filled/96/finance/bill.png"
+      },
+      "source": "https://icons8.com/icons/set/bill--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/bill.svg"
+    },
+    {
+      "id": "finance/billing-machine",
+      "area": "finance",
+      "name": "billing-machine",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/billing-machine.png",
+        "96": "/icons8-library/ios-filled/96/finance/billing-machine.png"
+      },
+      "source": "https://icons8.com/icons/set/billing-machine--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/billing-machine.svg"
+    },
+    {
+      "id": "finance/billing",
+      "area": "finance",
+      "name": "billing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/billing.png",
+        "96": "/icons8-library/ios-filled/96/finance/billing.png"
+      },
+      "source": "https://icons8.com/icons/set/billing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/billing.svg"
+    },
+    {
+      "id": "finance/bitcoin-cryptocurrency",
+      "area": "finance",
+      "name": "bitcoin-cryptocurrency",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/bitcoin-cryptocurrency.png",
+        "96": "/icons8-library/ios-filled/96/finance/bitcoin-cryptocurrency.png"
+      },
+      "source": "https://icons8.com/icons/set/bitcoin-cryptocurrency--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/bitcoin-cryptocurrency.svg"
+    },
+    {
+      "id": "finance/bitconnect",
+      "area": "finance",
+      "name": "bitconnect",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/bitconnect.png",
+        "96": "/icons8-library/ios-filled/96/finance/bitconnect.png"
+      },
+      "source": "https://icons8.com/icons/set/bitconnect--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/bitconnect.svg"
+    },
+    {
+      "id": "finance/british-pound",
+      "area": "finance",
+      "name": "british-pound",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/british-pound.png",
+        "96": "/icons8-library/ios-filled/96/finance/british-pound.png"
+      },
+      "source": "https://icons8.com/icons/set/british-pound--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/british-pound.svg"
+    },
+    {
+      "id": "finance/broker",
+      "area": "finance",
+      "name": "broker",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/broker.png",
+        "96": "/icons8-library/ios-filled/96/finance/broker.png"
+      },
+      "source": "https://icons8.com/icons/set/broker--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/broker.svg"
+    },
+    {
+      "id": "finance/canadian-dollar",
+      "area": "finance",
+      "name": "canadian-dollar",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/canadian-dollar.png",
+        "96": "/icons8-library/ios-filled/96/finance/canadian-dollar.png"
+      },
+      "source": "https://icons8.com/icons/set/canadian-dollar--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/canadian-dollar.svg"
+    },
+    {
+      "id": "finance/card-in-use-1",
+      "area": "finance",
+      "name": "card-in-use-1",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/card-in-use-1.png",
+        "96": "/icons8-library/ios-filled/96/finance/card-in-use-1.png"
+      },
+      "source": "https://icons8.com/icons/set/card-in-use-1--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/card-in-use-1.svg"
+    },
+    {
+      "id": "finance/card-in-use",
+      "area": "finance",
+      "name": "card-in-use",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/card-in-use.png",
+        "96": "/icons8-library/ios-filled/96/finance/card-in-use.png"
+      },
+      "source": "https://icons8.com/icons/set/card-in-use--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/card-in-use.svg"
+    },
+    {
+      "id": "finance/cardano",
+      "area": "finance",
+      "name": "cardano",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/cardano.png",
+        "96": "/icons8-library/ios-filled/96/finance/cardano.png"
+      },
+      "source": "https://icons8.com/icons/set/cardano--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/cardano.svg"
+    },
+    {
+      "id": "finance/cash-in-hand",
+      "area": "finance",
+      "name": "cash-in-hand",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/cash-in-hand.png",
+        "96": "/icons8-library/ios-filled/96/finance/cash-in-hand.png"
+      },
+      "source": "https://icons8.com/icons/set/cash-in-hand--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/cash-in-hand.svg"
+    },
+    {
+      "id": "finance/cash-receipt",
+      "area": "finance",
+      "name": "cash-receipt",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/cash-receipt.png",
+        "96": "/icons8-library/ios-filled/96/finance/cash-receipt.png"
+      },
+      "source": "https://icons8.com/icons/set/cash-receipt--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/cash-receipt.svg"
+    },
+    {
+      "id": "finance/cash",
+      "area": "finance",
+      "name": "cash",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/cash.png",
+        "96": "/icons8-library/ios-filled/96/finance/cash.png"
+      },
+      "source": "https://icons8.com/icons/set/cash--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/cash.svg"
+    },
+    {
+      "id": "finance/charity-box",
+      "area": "finance",
+      "name": "charity-box",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/charity-box.png",
+        "96": "/icons8-library/ios-filled/96/finance/charity-box.png"
+      },
+      "source": "https://icons8.com/icons/set/charity-box--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/charity-box.svg"
+    },
+    {
+      "id": "finance/check-book",
+      "area": "finance",
+      "name": "check-book",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/check-book.png",
+        "96": "/icons8-library/ios-filled/96/finance/check-book.png"
+      },
+      "source": "https://icons8.com/icons/set/check-book--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/check-book.svg"
+    },
+    {
+      "id": "finance/check-dollar",
+      "area": "finance",
+      "name": "check-dollar",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/check-dollar.png",
+        "96": "/icons8-library/ios-filled/96/finance/check-dollar.png"
+      },
+      "source": "https://icons8.com/icons/set/check-dollar--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/check-dollar.svg"
+    },
+    {
+      "id": "finance/company-assets-",
+      "area": "finance",
+      "name": "company-assets-",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/company-assets-.png",
+        "96": "/icons8-library/ios-filled/96/finance/company-assets-.png"
+      },
+      "source": "https://icons8.com/icons/set/company-assets---style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/company-assets-.svg"
+    },
+    {
+      "id": "finance/create-order--v2",
+      "area": "finance",
+      "name": "create-order--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/create-order--v2.png",
+        "96": "/icons8-library/ios-filled/96/finance/create-order--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/create-order--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/create-order--v2.svg"
+    },
+    {
+      "id": "finance/create-order",
+      "area": "finance",
+      "name": "create-order",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/create-order.png",
+        "96": "/icons8-library/ios-filled/96/finance/create-order.png"
+      },
+      "source": "https://icons8.com/icons/set/create-order--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/create-order.svg"
+    },
+    {
+      "id": "finance/credit-card-cash-withdrawal",
+      "area": "finance",
+      "name": "credit-card-cash-withdrawal",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/credit-card-cash-withdrawal.png",
+        "96": "/icons8-library/ios-filled/96/finance/credit-card-cash-withdrawal.png"
+      },
+      "source": "https://icons8.com/icons/set/credit-card-cash-withdrawal--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/credit-card-cash-withdrawal.svg"
+    },
+    {
+      "id": "finance/credit-card-interest",
+      "area": "finance",
+      "name": "credit-card-interest",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/credit-card-interest.png",
+        "96": "/icons8-library/ios-filled/96/finance/credit-card-interest.png"
+      },
+      "source": "https://icons8.com/icons/set/credit-card-interest--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/credit-card-interest.svg"
+    },
+    {
+      "id": "finance/credit-card-transfer",
+      "area": "finance",
+      "name": "credit-card-transfer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/credit-card-transfer.png",
+        "96": "/icons8-library/ios-filled/96/finance/credit-card-transfer.png"
+      },
+      "source": "https://icons8.com/icons/set/credit-card-transfer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/credit-card-transfer.svg"
+    },
+    {
+      "id": "finance/crypto-trading-futures",
+      "area": "finance",
+      "name": "crypto-trading-futures",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/crypto-trading-futures.png",
+        "96": "/icons8-library/ios-filled/96/finance/crypto-trading-futures.png"
+      },
+      "source": "https://icons8.com/icons/set/crypto-trading-futures--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/crypto-trading-futures.svg"
+    },
+    {
+      "id": "finance/crypto-trading-margin",
+      "area": "finance",
+      "name": "crypto-trading-margin",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/crypto-trading-margin.png",
+        "96": "/icons8-library/ios-filled/96/finance/crypto-trading-margin.png"
+      },
+      "source": "https://icons8.com/icons/set/crypto-trading-margin--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/crypto-trading-margin.svg"
+    },
+    {
+      "id": "finance/crypto-trading-options",
+      "area": "finance",
+      "name": "crypto-trading-options",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/crypto-trading-options.png",
+        "96": "/icons8-library/ios-filled/96/finance/crypto-trading-options.png"
+      },
+      "source": "https://icons8.com/icons/set/crypto-trading-options--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/crypto-trading-options.svg"
+    },
+    {
+      "id": "finance/crypto-transaction",
+      "area": "finance",
+      "name": "crypto-transaction",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/crypto-transaction.png",
+        "96": "/icons8-library/ios-filled/96/finance/crypto-transaction.png"
+      },
+      "source": "https://icons8.com/icons/set/crypto-transaction--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/crypto-transaction.svg"
+    },
+    {
+      "id": "finance/cryptocurrency-wallet",
+      "area": "finance",
+      "name": "cryptocurrency-wallet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/cryptocurrency-wallet.png",
+        "96": "/icons8-library/ios-filled/96/finance/cryptocurrency-wallet.png"
+      },
+      "source": "https://icons8.com/icons/set/cryptocurrency-wallet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/cryptocurrency-wallet.svg"
+    },
+    {
+      "id": "finance/cryptocurrency",
+      "area": "finance",
+      "name": "cryptocurrency",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/cryptocurrency.png",
+        "96": "/icons8-library/ios-filled/96/finance/cryptocurrency.png"
+      },
+      "source": "https://icons8.com/icons/set/cryptocurrency--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/cryptocurrency.svg"
+    },
+    {
+      "id": "finance/currency",
+      "area": "finance",
+      "name": "currency",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/currency.png",
+        "96": "/icons8-library/ios-filled/96/finance/currency.png"
+      },
+      "source": "https://icons8.com/icons/set/currency--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/currency.svg"
+    },
+    {
+      "id": "finance/debt",
+      "area": "finance",
+      "name": "debt",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/debt.png",
+        "96": "/icons8-library/ios-filled/96/finance/debt.png"
+      },
+      "source": "https://icons8.com/icons/set/debt--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/debt.svg"
+    },
+    {
+      "id": "finance/delete-dollar",
+      "area": "finance",
+      "name": "delete-dollar",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/delete-dollar.png",
+        "96": "/icons8-library/ios-filled/96/finance/delete-dollar.png"
+      },
+      "source": "https://icons8.com/icons/set/delete-dollar--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/delete-dollar.svg"
+    },
+    {
+      "id": "finance/delete-receipt",
+      "area": "finance",
+      "name": "delete-receipt",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/delete-receipt.png",
+        "96": "/icons8-library/ios-filled/96/finance/delete-receipt.png"
+      },
+      "source": "https://icons8.com/icons/set/delete-receipt--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/delete-receipt.svg"
+    },
+    {
+      "id": "finance/diners-club",
+      "area": "finance",
+      "name": "diners-club",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/diners-club.png",
+        "96": "/icons8-library/ios-filled/96/finance/diners-club.png"
+      },
+      "source": "https://icons8.com/icons/set/diners-club--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/diners-club.svg"
+    },
+    {
+      "id": "finance/dogecoin",
+      "area": "finance",
+      "name": "dogecoin",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/dogecoin.png",
+        "96": "/icons8-library/ios-filled/96/finance/dogecoin.png"
+      },
+      "source": "https://icons8.com/icons/set/dogecoin--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/dogecoin.svg"
+    },
+    {
+      "id": "finance/donation",
+      "area": "finance",
+      "name": "donation",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/donation.png",
+        "96": "/icons8-library/ios-filled/96/finance/donation.png"
+      },
+      "source": "https://icons8.com/icons/set/donation--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/donation.svg"
+    },
+    {
+      "id": "finance/duration-finance",
+      "area": "finance",
+      "name": "duration-finance",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/duration-finance.png",
+        "96": "/icons8-library/ios-filled/96/finance/duration-finance.png"
+      },
+      "source": "https://icons8.com/icons/set/duration-finance--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/duration-finance.svg"
+    },
+    {
+      "id": "finance/escrow-process",
+      "area": "finance",
+      "name": "escrow-process",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/escrow-process.png",
+        "96": "/icons8-library/ios-filled/96/finance/escrow-process.png"
+      },
+      "source": "https://icons8.com/icons/set/escrow-process--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/escrow-process.svg"
+    },
+    {
+      "id": "finance/ethereum",
+      "area": "finance",
+      "name": "ethereum",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/ethereum.png",
+        "96": "/icons8-library/ios-filled/96/finance/ethereum.png"
+      },
+      "source": "https://icons8.com/icons/set/ethereum--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/ethereum.svg"
+    },
+    {
+      "id": "finance/euro-exchange",
+      "area": "finance",
+      "name": "euro-exchange",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/euro-exchange.png",
+        "96": "/icons8-library/ios-filled/96/finance/euro-exchange.png"
+      },
+      "source": "https://icons8.com/icons/set/euro-exchange--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/euro-exchange.svg"
+    },
+    {
+      "id": "finance/euro-pound-exchange-1--v2",
+      "area": "finance",
+      "name": "euro-pound-exchange-1--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/euro-pound-exchange-1--v2.png",
+        "96": "/icons8-library/ios-filled/96/finance/euro-pound-exchange-1--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/euro-pound-exchange-1--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/euro-pound-exchange-1--v2.svg"
+    },
+    {
+      "id": "finance/euro-pound-exchange-1",
+      "area": "finance",
+      "name": "euro-pound-exchange-1",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/euro-pound-exchange-1.png",
+        "96": "/icons8-library/ios-filled/96/finance/euro-pound-exchange-1.png"
+      },
+      "source": "https://icons8.com/icons/set/euro-pound-exchange-1--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/euro-pound-exchange-1.svg"
+    },
+    {
+      "id": "finance/exchange-bitcoin",
+      "area": "finance",
+      "name": "exchange-bitcoin",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/exchange-bitcoin.png",
+        "96": "/icons8-library/ios-filled/96/finance/exchange-bitcoin.png"
+      },
+      "source": "https://icons8.com/icons/set/exchange-bitcoin--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/exchange-bitcoin.svg"
+    },
+    {
+      "id": "finance/exchange-dollar",
+      "area": "finance",
+      "name": "exchange-dollar",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/exchange-dollar.png",
+        "96": "/icons8-library/ios-filled/96/finance/exchange-dollar.png"
+      },
+      "source": "https://icons8.com/icons/set/exchange-dollar--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/exchange-dollar.svg"
+    },
+    {
+      "id": "finance/exchange-euro",
+      "area": "finance",
+      "name": "exchange-euro",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/exchange-euro.png",
+        "96": "/icons8-library/ios-filled/96/finance/exchange-euro.png"
+      },
+      "source": "https://icons8.com/icons/set/exchange-euro--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/exchange-euro.svg"
+    },
+    {
+      "id": "finance/exchange-krone",
+      "area": "finance",
+      "name": "exchange-krone",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/exchange-krone.png",
+        "96": "/icons8-library/ios-filled/96/finance/exchange-krone.png"
+      },
+      "source": "https://icons8.com/icons/set/exchange-krone--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/exchange-krone.svg"
+    },
+    {
+      "id": "finance/exchange-lira",
+      "area": "finance",
+      "name": "exchange-lira",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/exchange-lira.png",
+        "96": "/icons8-library/ios-filled/96/finance/exchange-lira.png"
+      },
+      "source": "https://icons8.com/icons/set/exchange-lira--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/exchange-lira.svg"
+    },
+    {
+      "id": "finance/exchange-money-ethereum",
+      "area": "finance",
+      "name": "exchange-money-ethereum",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/exchange-money-ethereum.png",
+        "96": "/icons8-library/ios-filled/96/finance/exchange-money-ethereum.png"
+      },
+      "source": "https://icons8.com/icons/set/exchange-money-ethereum--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/exchange-money-ethereum.svg"
+    },
+    {
+      "id": "finance/exchange-pound",
+      "area": "finance",
+      "name": "exchange-pound",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/exchange-pound.png",
+        "96": "/icons8-library/ios-filled/96/finance/exchange-pound.png"
+      },
+      "source": "https://icons8.com/icons/set/exchange-pound--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/exchange-pound.svg"
+    },
+    {
+      "id": "finance/exchange-yen",
+      "area": "finance",
+      "name": "exchange-yen",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/exchange-yen.png",
+        "96": "/icons8-library/ios-filled/96/finance/exchange-yen.png"
+      },
+      "source": "https://icons8.com/icons/set/exchange-yen--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/exchange-yen.svg"
+    },
+    {
+      "id": "finance/expense",
+      "area": "finance",
+      "name": "expense",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/expense.png",
+        "96": "/icons8-library/ios-filled/96/finance/expense.png"
+      },
+      "source": "https://icons8.com/icons/set/expense--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/expense.svg"
+    },
+    {
+      "id": "finance/feathercoin",
+      "area": "finance",
+      "name": "feathercoin",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/feathercoin.png",
+        "96": "/icons8-library/ios-filled/96/finance/feathercoin.png"
+      },
+      "source": "https://icons8.com/icons/set/feathercoin--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/feathercoin.svg"
+    },
+    {
+      "id": "finance/fund-accounting",
+      "area": "finance",
+      "name": "fund-accounting",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/fund-accounting.png",
+        "96": "/icons8-library/ios-filled/96/finance/fund-accounting.png"
+      },
+      "source": "https://icons8.com/icons/set/fund-accounting--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/fund-accounting.svg"
+    },
+    {
+      "id": "finance/get-cash",
+      "area": "finance",
+      "name": "get-cash",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/get-cash.png",
+        "96": "/icons8-library/ios-filled/96/finance/get-cash.png"
+      },
+      "source": "https://icons8.com/icons/set/get-cash--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/get-cash.svg"
+    },
+    {
+      "id": "finance/hongkong-dollar",
+      "area": "finance",
+      "name": "hongkong-dollar",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/hongkong-dollar.png",
+        "96": "/icons8-library/ios-filled/96/finance/hongkong-dollar.png"
+      },
+      "source": "https://icons8.com/icons/set/hongkong-dollar--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/hongkong-dollar.svg"
+    },
+    {
+      "id": "finance/income-protection-insurance",
+      "area": "finance",
+      "name": "income-protection-insurance",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/income-protection-insurance.png",
+        "96": "/icons8-library/ios-filled/96/finance/income-protection-insurance.png"
+      },
+      "source": "https://icons8.com/icons/set/income-protection-insurance--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/income-protection-insurance.svg"
+    },
+    {
+      "id": "finance/income",
+      "area": "finance",
+      "name": "income",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/income.png",
+        "96": "/icons8-library/ios-filled/96/finance/income.png"
+      },
+      "source": "https://icons8.com/icons/set/income--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/income.svg"
+    },
+    {
+      "id": "finance/insert-card",
+      "area": "finance",
+      "name": "insert-card",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/insert-card.png",
+        "96": "/icons8-library/ios-filled/96/finance/insert-card.png"
+      },
+      "source": "https://icons8.com/icons/set/insert-card--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/insert-card.svg"
+    },
+    {
+      "id": "finance/insert-credit-card",
+      "area": "finance",
+      "name": "insert-credit-card",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/insert-credit-card.png",
+        "96": "/icons8-library/ios-filled/96/finance/insert-credit-card.png"
+      },
+      "source": "https://icons8.com/icons/set/insert-credit-card--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/insert-credit-card.svg"
+    },
+    {
+      "id": "finance/insert-money-euro",
+      "area": "finance",
+      "name": "insert-money-euro",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/insert-money-euro.png",
+        "96": "/icons8-library/ios-filled/96/finance/insert-money-euro.png"
+      },
+      "source": "https://icons8.com/icons/set/insert-money-euro--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/insert-money-euro.svg"
+    },
+    {
+      "id": "finance/iota",
+      "area": "finance",
+      "name": "iota",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/iota.png",
+        "96": "/icons8-library/ios-filled/96/finance/iota.png"
+      },
+      "source": "https://icons8.com/icons/set/iota--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/iota.svg"
+    },
+    {
+      "id": "finance/japanese-yen",
+      "area": "finance",
+      "name": "japanese-yen",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/japanese-yen.png",
+        "96": "/icons8-library/ios-filled/96/finance/japanese-yen.png"
+      },
+      "source": "https://icons8.com/icons/set/japanese-yen--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/japanese-yen.svg"
+    },
+    {
+      "id": "finance/jcb",
+      "area": "finance",
+      "name": "jcb",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/jcb.png",
+        "96": "/icons8-library/ios-filled/96/finance/jcb.png"
+      },
+      "source": "https://icons8.com/icons/set/jcb--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/jcb.svg"
+    },
+    {
+      "id": "finance/kyrgyzstani-som",
+      "area": "finance",
+      "name": "kyrgyzstani-som",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/kyrgyzstani-som.png",
+        "96": "/icons8-library/ios-filled/96/finance/kyrgyzstani-som.png"
+      },
+      "source": "https://icons8.com/icons/set/kyrgyzstani-som--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/kyrgyzstani-som.svg"
+    },
+    {
+      "id": "finance/litecoin-exchange",
+      "area": "finance",
+      "name": "litecoin-exchange",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/litecoin-exchange.png",
+        "96": "/icons8-library/ios-filled/96/finance/litecoin-exchange.png"
+      },
+      "source": "https://icons8.com/icons/set/litecoin-exchange--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/litecoin-exchange.svg"
+    },
+    {
+      "id": "finance/litecoin",
+      "area": "finance",
+      "name": "litecoin",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/litecoin.png",
+        "96": "/icons8-library/ios-filled/96/finance/litecoin.png"
+      },
+      "source": "https://icons8.com/icons/set/litecoin--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/litecoin.svg"
+    },
+    {
+      "id": "finance/loss",
+      "area": "finance",
+      "name": "loss",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/loss.png",
+        "96": "/icons8-library/ios-filled/96/finance/loss.png"
+      },
+      "source": "https://icons8.com/icons/set/loss--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/loss.svg"
+    },
+    {
+      "id": "finance/lost-opportunity",
+      "area": "finance",
+      "name": "lost-opportunity",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/lost-opportunity.png",
+        "96": "/icons8-library/ios-filled/96/finance/lost-opportunity.png"
+      },
+      "source": "https://icons8.com/icons/set/lost-opportunity--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/lost-opportunity.svg"
+    },
+    {
+      "id": "finance/merchant-account",
+      "area": "finance",
+      "name": "merchant-account",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/merchant-account.png",
+        "96": "/icons8-library/ios-filled/96/finance/merchant-account.png"
+      },
+      "source": "https://icons8.com/icons/set/merchant-account--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/merchant-account.svg"
+    },
+    {
+      "id": "finance/monero",
+      "area": "finance",
+      "name": "monero",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/monero.png",
+        "96": "/icons8-library/ios-filled/96/finance/monero.png"
+      },
+      "source": "https://icons8.com/icons/set/monero--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/monero.svg"
+    },
+    {
+      "id": "finance/money-bag-bitcoin",
+      "area": "finance",
+      "name": "money-bag-bitcoin",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/money-bag-bitcoin.png",
+        "96": "/icons8-library/ios-filled/96/finance/money-bag-bitcoin.png"
+      },
+      "source": "https://icons8.com/icons/set/money-bag-bitcoin--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/money-bag-bitcoin.svg"
+    },
+    {
+      "id": "finance/money-bag-euro",
+      "area": "finance",
+      "name": "money-bag-euro",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/money-bag-euro.png",
+        "96": "/icons8-library/ios-filled/96/finance/money-bag-euro.png"
+      },
+      "source": "https://icons8.com/icons/set/money-bag-euro--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/money-bag-euro.svg"
+    },
+    {
+      "id": "finance/money-bag-franc",
+      "area": "finance",
+      "name": "money-bag-franc",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/money-bag-franc.png",
+        "96": "/icons8-library/ios-filled/96/finance/money-bag-franc.png"
+      },
+      "source": "https://icons8.com/icons/set/money-bag-franc--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/money-bag-franc.svg"
+    },
+    {
+      "id": "finance/money-bag-krona",
+      "area": "finance",
+      "name": "money-bag-krona",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/money-bag-krona.png",
+        "96": "/icons8-library/ios-filled/96/finance/money-bag-krona.png"
+      },
+      "source": "https://icons8.com/icons/set/money-bag-krona--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/money-bag-krona.svg"
+    },
+    {
+      "id": "finance/money-bag-lira",
+      "area": "finance",
+      "name": "money-bag-lira",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/money-bag-lira.png",
+        "96": "/icons8-library/ios-filled/96/finance/money-bag-lira.png"
+      },
+      "source": "https://icons8.com/icons/set/money-bag-lira--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/money-bag-lira.svg"
+    },
+    {
+      "id": "finance/money-bag-pound",
+      "area": "finance",
+      "name": "money-bag-pound",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/money-bag-pound.png",
+        "96": "/icons8-library/ios-filled/96/finance/money-bag-pound.png"
+      },
+      "source": "https://icons8.com/icons/set/money-bag-pound--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/money-bag-pound.svg"
+    },
+    {
+      "id": "finance/money-bag-ruble",
+      "area": "finance",
+      "name": "money-bag-ruble",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/money-bag-ruble.png",
+        "96": "/icons8-library/ios-filled/96/finance/money-bag-ruble.png"
+      },
+      "source": "https://icons8.com/icons/set/money-bag-ruble--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/money-bag-ruble.svg"
+    },
+    {
+      "id": "finance/money-bag-rupee",
+      "area": "finance",
+      "name": "money-bag-rupee",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/money-bag-rupee.png",
+        "96": "/icons8-library/ios-filled/96/finance/money-bag-rupee.png"
+      },
+      "source": "https://icons8.com/icons/set/money-bag-rupee--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/money-bag-rupee.svg"
+    },
+    {
+      "id": "finance/money-bag-shekel-",
+      "area": "finance",
+      "name": "money-bag-shekel-",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/money-bag-shekel-.png",
+        "96": "/icons8-library/ios-filled/96/finance/money-bag-shekel-.png"
+      },
+      "source": "https://icons8.com/icons/set/money-bag-shekel---style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/money-bag-shekel-.svg"
+    },
+    {
+      "id": "finance/money-bag-won",
+      "area": "finance",
+      "name": "money-bag-won",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/money-bag-won.png",
+        "96": "/icons8-library/ios-filled/96/finance/money-bag-won.png"
+      },
+      "source": "https://icons8.com/icons/set/money-bag-won--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/money-bag-won.svg"
+    },
+    {
+      "id": "finance/money-bag-yen",
+      "area": "finance",
+      "name": "money-bag-yen",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/money-bag-yen.png",
+        "96": "/icons8-library/ios-filled/96/finance/money-bag-yen.png"
+      },
+      "source": "https://icons8.com/icons/set/money-bag-yen--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/money-bag-yen.svg"
+    },
+    {
+      "id": "finance/money-box--v2",
+      "area": "finance",
+      "name": "money-box--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/money-box--v2.png",
+        "96": "/icons8-library/ios-filled/96/finance/money-box--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/money-box--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/money-box--v2.svg"
+    },
+    {
+      "id": "finance/money-box",
+      "area": "finance",
+      "name": "money-box",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/money-box.png",
+        "96": "/icons8-library/ios-filled/96/finance/money-box.png"
+      },
+      "source": "https://icons8.com/icons/set/money-box--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/money-box.svg"
+    },
+    {
+      "id": "finance/money-pound",
+      "area": "finance",
+      "name": "money-pound",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/money-pound.png",
+        "96": "/icons8-library/ios-filled/96/finance/money-pound.png"
+      },
+      "source": "https://icons8.com/icons/set/money-pound--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/money-pound.svg"
+    },
+    {
+      "id": "finance/money-transfer",
+      "area": "finance",
+      "name": "money-transfer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/money-transfer.png",
+        "96": "/icons8-library/ios-filled/96/finance/money-transfer.png"
+      },
+      "source": "https://icons8.com/icons/set/money-transfer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/money-transfer.svg"
+    },
+    {
+      "id": "finance/money-with-wings",
+      "area": "finance",
+      "name": "money-with-wings",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/money-with-wings.png",
+        "96": "/icons8-library/ios-filled/96/finance/money-with-wings.png"
+      },
+      "source": "https://icons8.com/icons/set/money-with-wings--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/money-with-wings.svg"
+    },
+    {
+      "id": "finance/naira",
+      "area": "finance",
+      "name": "naira",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/naira.png",
+        "96": "/icons8-library/ios-filled/96/finance/naira.png"
+      },
+      "source": "https://icons8.com/icons/set/naira--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/naira.svg"
+    },
+    {
+      "id": "finance/neo-cryptocurrency",
+      "area": "finance",
+      "name": "neo-cryptocurrency",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/neo-cryptocurrency.png",
+        "96": "/icons8-library/ios-filled/96/finance/neo-cryptocurrency.png"
+      },
+      "source": "https://icons8.com/icons/set/neo-cryptocurrency--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/neo-cryptocurrency.svg"
+    },
+    {
+      "id": "finance/network-fee",
+      "area": "finance",
+      "name": "network-fee",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/network-fee.png",
+        "96": "/icons8-library/ios-filled/96/finance/network-fee.png"
+      },
+      "source": "https://icons8.com/icons/set/network-fee--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/network-fee.svg"
+    },
+    {
+      "id": "finance/open-opportunity",
+      "area": "finance",
+      "name": "open-opportunity",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/open-opportunity.png",
+        "96": "/icons8-library/ios-filled/96/finance/open-opportunity.png"
+      },
+      "source": "https://icons8.com/icons/set/open-opportunity--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/open-opportunity.svg"
+    },
+    {
+      "id": "finance/opportunity",
+      "area": "finance",
+      "name": "opportunity",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/opportunity.png",
+        "96": "/icons8-library/ios-filled/96/finance/opportunity.png"
+      },
+      "source": "https://icons8.com/icons/set/opportunity--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/opportunity.svg"
+    },
+    {
+      "id": "finance/order-completed",
+      "area": "finance",
+      "name": "order-completed",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/order-completed.png",
+        "96": "/icons8-library/ios-filled/96/finance/order-completed.png"
+      },
+      "source": "https://icons8.com/icons/set/order-completed--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/order-completed.svg"
+    },
+    {
+      "id": "finance/paid-bill-stamp",
+      "area": "finance",
+      "name": "paid-bill-stamp",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/paid-bill-stamp.png",
+        "96": "/icons8-library/ios-filled/96/finance/paid-bill-stamp.png"
+      },
+      "source": "https://icons8.com/icons/set/paid-bill-stamp--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/paid-bill-stamp.svg"
+    },
+    {
+      "id": "finance/paid-bill",
+      "area": "finance",
+      "name": "paid-bill",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/paid-bill.png",
+        "96": "/icons8-library/ios-filled/96/finance/paid-bill.png"
+      },
+      "source": "https://icons8.com/icons/set/paid-bill--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/paid-bill.svg"
+    },
+    {
+      "id": "finance/payment-history",
+      "area": "finance",
+      "name": "payment-history",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/payment-history.png",
+        "96": "/icons8-library/ios-filled/96/finance/payment-history.png"
+      },
+      "source": "https://icons8.com/icons/set/payment-history--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/payment-history.svg"
+    },
+    {
+      "id": "finance/payment-processed",
+      "area": "finance",
+      "name": "payment-processed",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/payment-processed.png",
+        "96": "/icons8-library/ios-filled/96/finance/payment-processed.png"
+      },
+      "source": "https://icons8.com/icons/set/payment-processed--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/payment-processed.svg"
+    },
+    {
+      "id": "finance/peercoin",
+      "area": "finance",
+      "name": "peercoin",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/peercoin.png",
+        "96": "/icons8-library/ios-filled/96/finance/peercoin.png"
+      },
+      "source": "https://icons8.com/icons/set/peercoin--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/peercoin.svg"
+    },
+    {
+      "id": "finance/peso-symbol",
+      "area": "finance",
+      "name": "peso-symbol",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/peso-symbol.png",
+        "96": "/icons8-library/ios-filled/96/finance/peso-symbol.png"
+      },
+      "source": "https://icons8.com/icons/set/peso-symbol--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/peso-symbol.svg"
+    },
+    {
+      "id": "finance/pix",
+      "area": "finance",
+      "name": "pix",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/pix.png",
+        "96": "/icons8-library/ios-filled/96/finance/pix.png"
+      },
+      "source": "https://icons8.com/icons/set/pix--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/pix.svg"
+    },
+    {
+      "id": "finance/proforma-invoice",
+      "area": "finance",
+      "name": "proforma-invoice",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/proforma-invoice.png",
+        "96": "/icons8-library/ios-filled/96/finance/proforma-invoice.png"
+      },
+      "source": "https://icons8.com/icons/set/proforma-invoice--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/proforma-invoice.svg"
+    },
+    {
+      "id": "finance/receipt-and-change",
+      "area": "finance",
+      "name": "receipt-and-change",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/receipt-and-change.png",
+        "96": "/icons8-library/ios-filled/96/finance/receipt-and-change.png"
+      },
+      "source": "https://icons8.com/icons/set/receipt-and-change--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/receipt-and-change.svg"
+    },
+    {
+      "id": "finance/receipt-approved",
+      "area": "finance",
+      "name": "receipt-approved",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/receipt-approved.png",
+        "96": "/icons8-library/ios-filled/96/finance/receipt-approved.png"
+      },
+      "source": "https://icons8.com/icons/set/receipt-approved--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/receipt-approved.svg"
+    },
+    {
+      "id": "finance/receipt-declined",
+      "area": "finance",
+      "name": "receipt-declined",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/receipt-declined.png",
+        "96": "/icons8-library/ios-filled/96/finance/receipt-declined.png"
+      },
+      "source": "https://icons8.com/icons/set/receipt-declined--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/receipt-declined.svg"
+    },
+    {
+      "id": "finance/receipt-dollar",
+      "area": "finance",
+      "name": "receipt-dollar",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/receipt-dollar.png",
+        "96": "/icons8-library/ios-filled/96/finance/receipt-dollar.png"
+      },
+      "source": "https://icons8.com/icons/set/receipt-dollar--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/receipt-dollar.svg"
+    },
+    {
+      "id": "finance/receipt-euro",
+      "area": "finance",
+      "name": "receipt-euro",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/receipt-euro.png",
+        "96": "/icons8-library/ios-filled/96/finance/receipt-euro.png"
+      },
+      "source": "https://icons8.com/icons/set/receipt-euro--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/receipt-euro.svg"
+    },
+    {
+      "id": "finance/receipt-terminal",
+      "area": "finance",
+      "name": "receipt-terminal",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/receipt-terminal.png",
+        "96": "/icons8-library/ios-filled/96/finance/receipt-terminal.png"
+      },
+      "source": "https://icons8.com/icons/set/receipt-terminal--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/receipt-terminal.svg"
+    },
+    {
+      "id": "finance/receive-cash",
+      "area": "finance",
+      "name": "receive-cash",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/receive-cash.png",
+        "96": "/icons8-library/ios-filled/96/finance/receive-cash.png"
+      },
+      "source": "https://icons8.com/icons/set/receive-cash--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/receive-cash.svg"
+    },
+    {
+      "id": "finance/receive-change",
+      "area": "finance",
+      "name": "receive-change",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/receive-change.png",
+        "96": "/icons8-library/ios-filled/96/finance/receive-change.png"
+      },
+      "source": "https://icons8.com/icons/set/receive-change--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/receive-change.svg"
+    },
+    {
+      "id": "finance/receive-euro",
+      "area": "finance",
+      "name": "receive-euro",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/receive-euro.png",
+        "96": "/icons8-library/ios-filled/96/finance/receive-euro.png"
+      },
+      "source": "https://icons8.com/icons/set/receive-euro--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/receive-euro.svg"
+    },
+    {
+      "id": "finance/refund-2",
+      "area": "finance",
+      "name": "refund-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/refund-2.png",
+        "96": "/icons8-library/ios-filled/96/finance/refund-2.png"
+      },
+      "source": "https://icons8.com/icons/set/refund-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/refund-2.svg"
+    },
+    {
+      "id": "finance/refund",
+      "area": "finance",
+      "name": "refund",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/refund.png",
+        "96": "/icons8-library/ios-filled/96/finance/refund.png"
+      },
+      "source": "https://icons8.com/icons/set/refund--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/refund.svg"
+    },
+    {
+      "id": "finance/remittance-slip",
+      "area": "finance",
+      "name": "remittance-slip",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/remittance-slip.png",
+        "96": "/icons8-library/ios-filled/96/finance/remittance-slip.png"
+      },
+      "source": "https://icons8.com/icons/set/remittance-slip--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/remittance-slip.svg"
+    },
+    {
+      "id": "finance/reversal-invoice",
+      "area": "finance",
+      "name": "reversal-invoice",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/reversal-invoice.png",
+        "96": "/icons8-library/ios-filled/96/finance/reversal-invoice.png"
+      },
+      "source": "https://icons8.com/icons/set/reversal-invoice--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/reversal-invoice.svg"
+    },
+    {
+      "id": "finance/rial",
+      "area": "finance",
+      "name": "rial",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/rial.png",
+        "96": "/icons8-library/ios-filled/96/finance/rial.png"
+      },
+      "source": "https://icons8.com/icons/set/rial--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/rial.svg"
+    },
+    {
+      "id": "finance/ripple",
+      "area": "finance",
+      "name": "ripple",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/ripple.png",
+        "96": "/icons8-library/ios-filled/96/finance/ripple.png"
+      },
+      "source": "https://icons8.com/icons/set/ripple--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/ripple.svg"
+    },
+    {
+      "id": "finance/robux--v2",
+      "area": "finance",
+      "name": "robux--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/robux--v2.png",
+        "96": "/icons8-library/ios-filled/96/finance/robux--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/robux--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/robux--v2.svg"
+    },
+    {
+      "id": "finance/robux",
+      "area": "finance",
+      "name": "robux",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/robux.png",
+        "96": "/icons8-library/ios-filled/96/finance/robux.png"
+      },
+      "source": "https://icons8.com/icons/set/robux--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/robux.svg"
+    },
+    {
+      "id": "finance/ruble",
+      "area": "finance",
+      "name": "ruble",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/ruble.png",
+        "96": "/icons8-library/ios-filled/96/finance/ruble.png"
+      },
+      "source": "https://icons8.com/icons/set/ruble--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/ruble.svg"
+    },
+    {
+      "id": "finance/rupee-exchange",
+      "area": "finance",
+      "name": "rupee-exchange",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/rupee-exchange.png",
+        "96": "/icons8-library/ios-filled/96/finance/rupee-exchange.png"
+      },
+      "source": "https://icons8.com/icons/set/rupee-exchange--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/rupee-exchange.svg"
+    },
+    {
+      "id": "finance/rupee",
+      "area": "finance",
+      "name": "rupee",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/rupee.png",
+        "96": "/icons8-library/ios-filled/96/finance/rupee.png"
+      },
+      "source": "https://icons8.com/icons/set/rupee--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/rupee.svg"
+    },
+    {
+      "id": "finance/safe-out",
+      "area": "finance",
+      "name": "safe-out",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/safe-out.png",
+        "96": "/icons8-library/ios-filled/96/finance/safe-out.png"
+      },
+      "source": "https://icons8.com/icons/set/safe-out--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/safe-out.svg"
+    },
+    {
+      "id": "finance/safe",
+      "area": "finance",
+      "name": "safe",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/safe.png",
+        "96": "/icons8-library/ios-filled/96/finance/safe.png"
+      },
+      "source": "https://icons8.com/icons/set/safe--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/safe.svg"
+    },
+    {
+      "id": "finance/sales-performance-balance-1",
+      "area": "finance",
+      "name": "sales-performance-balance-1",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/sales-performance-balance-1.png",
+        "96": "/icons8-library/ios-filled/96/finance/sales-performance-balance-1.png"
+      },
+      "source": "https://icons8.com/icons/set/sales-performance-balance-1--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/sales-performance-balance-1.svg"
+    },
+    {
+      "id": "finance/sales-performance-balance",
+      "area": "finance",
+      "name": "sales-performance-balance",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/sales-performance-balance.png",
+        "96": "/icons8-library/ios-filled/96/finance/sales-performance-balance.png"
+      },
+      "source": "https://icons8.com/icons/set/sales-performance-balance--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/sales-performance-balance.svg"
+    },
+    {
+      "id": "finance/shekel",
+      "area": "finance",
+      "name": "shekel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/shekel.png",
+        "96": "/icons8-library/ios-filled/96/finance/shekel.png"
+      },
+      "source": "https://icons8.com/icons/set/shekel--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/shekel.svg"
+    },
+    {
+      "id": "finance/split-transaction--v2",
+      "area": "finance",
+      "name": "split-transaction--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/split-transaction--v2.png",
+        "96": "/icons8-library/ios-filled/96/finance/split-transaction--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/split-transaction--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/split-transaction--v2.svg"
+    },
+    {
+      "id": "finance/split-transaction",
+      "area": "finance",
+      "name": "split-transaction",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/split-transaction.png",
+        "96": "/icons8-library/ios-filled/96/finance/split-transaction.png"
+      },
+      "source": "https://icons8.com/icons/set/split-transaction--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/split-transaction.svg"
+    },
+    {
+      "id": "finance/stack-of-money",
+      "area": "finance",
+      "name": "stack-of-money",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/stack-of-money.png",
+        "96": "/icons8-library/ios-filled/96/finance/stack-of-money.png"
+      },
+      "source": "https://icons8.com/icons/set/stack-of-money--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/stack-of-money.svg"
+    },
+    {
+      "id": "finance/swedish-krona",
+      "area": "finance",
+      "name": "swedish-krona",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/swedish-krona.png",
+        "96": "/icons8-library/ios-filled/96/finance/swedish-krona.png"
+      },
+      "source": "https://icons8.com/icons/set/swedish-krona--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/swedish-krona.svg"
+    },
+    {
+      "id": "finance/sweepstakes",
+      "area": "finance",
+      "name": "sweepstakes",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/sweepstakes.png",
+        "96": "/icons8-library/ios-filled/96/finance/sweepstakes.png"
+      },
+      "source": "https://icons8.com/icons/set/sweepstakes--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/sweepstakes.svg"
+    },
+    {
+      "id": "finance/swiss-franc",
+      "area": "finance",
+      "name": "swiss-franc",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/swiss-franc.png",
+        "96": "/icons8-library/ios-filled/96/finance/swiss-franc.png"
+      },
+      "source": "https://icons8.com/icons/set/swiss-franc--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/swiss-franc.svg"
+    },
+    {
+      "id": "finance/taiwan-dollar-exchange",
+      "area": "finance",
+      "name": "taiwan-dollar-exchange",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/taiwan-dollar-exchange.png",
+        "96": "/icons8-library/ios-filled/96/finance/taiwan-dollar-exchange.png"
+      },
+      "source": "https://icons8.com/icons/set/taiwan-dollar-exchange--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/taiwan-dollar-exchange.svg"
+    },
+    {
+      "id": "finance/taiwan-dollar",
+      "area": "finance",
+      "name": "taiwan-dollar",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/taiwan-dollar.png",
+        "96": "/icons8-library/ios-filled/96/finance/taiwan-dollar.png"
+      },
+      "source": "https://icons8.com/icons/set/taiwan-dollar--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/taiwan-dollar.svg"
+    },
+    {
+      "id": "finance/testnet",
+      "area": "finance",
+      "name": "testnet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/testnet.png",
+        "96": "/icons8-library/ios-filled/96/finance/testnet.png"
+      },
+      "source": "https://icons8.com/icons/set/testnet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/testnet.svg"
+    },
+    {
+      "id": "finance/tether",
+      "area": "finance",
+      "name": "tether",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/tether.png",
+        "96": "/icons8-library/ios-filled/96/finance/tether.png"
+      },
+      "source": "https://icons8.com/icons/set/tether--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/tether.svg"
+    },
+    {
+      "id": "finance/thai-baht",
+      "area": "finance",
+      "name": "thai-baht",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/thai-baht.png",
+        "96": "/icons8-library/ios-filled/96/finance/thai-baht.png"
+      },
+      "source": "https://icons8.com/icons/set/thai-baht--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/thai-baht.svg"
+    },
+    {
+      "id": "finance/transaction-approved",
+      "area": "finance",
+      "name": "transaction-approved",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/transaction-approved.png",
+        "96": "/icons8-library/ios-filled/96/finance/transaction-approved.png"
+      },
+      "source": "https://icons8.com/icons/set/transaction-approved--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/transaction-approved.svg"
+    },
+    {
+      "id": "finance/transaction-declined",
+      "area": "finance",
+      "name": "transaction-declined",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/transaction-declined.png",
+        "96": "/icons8-library/ios-filled/96/finance/transaction-declined.png"
+      },
+      "source": "https://icons8.com/icons/set/transaction-declined--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/transaction-declined.svg"
+    },
+    {
+      "id": "finance/turkish-lira",
+      "area": "finance",
+      "name": "turkish-lira",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/turkish-lira.png",
+        "96": "/icons8-library/ios-filled/96/finance/turkish-lira.png"
+      },
+      "source": "https://icons8.com/icons/set/turkish-lira--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/turkish-lira.svg"
+    },
+    {
+      "id": "finance/ukrainian-hryvnia",
+      "area": "finance",
+      "name": "ukrainian-hryvnia",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/ukrainian-hryvnia.png",
+        "96": "/icons8-library/ios-filled/96/finance/ukrainian-hryvnia.png"
+      },
+      "source": "https://icons8.com/icons/set/ukrainian-hryvnia--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/ukrainian-hryvnia.svg"
+    },
+    {
+      "id": "finance/us-dollar-circled--v2",
+      "area": "finance",
+      "name": "us-dollar-circled--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/us-dollar-circled--v2.png",
+        "96": "/icons8-library/ios-filled/96/finance/us-dollar-circled--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/us-dollar-circled--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/us-dollar-circled--v2.svg"
+    },
+    {
+      "id": "finance/us-dollar-circled--v3",
+      "area": "finance",
+      "name": "us-dollar-circled--v3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/us-dollar-circled--v3.png",
+        "96": "/icons8-library/ios-filled/96/finance/us-dollar-circled--v3.png"
+      },
+      "source": "https://icons8.com/icons/set/us-dollar-circled--v3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/us-dollar-circled--v3.svg"
+    },
+    {
+      "id": "finance/us-dollar-circled",
+      "area": "finance",
+      "name": "us-dollar-circled",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/us-dollar-circled.png",
+        "96": "/icons8-library/ios-filled/96/finance/us-dollar-circled.png"
+      },
+      "source": "https://icons8.com/icons/set/us-dollar-circled--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/us-dollar-circled.svg"
+    },
+    {
+      "id": "finance/vertcoin",
+      "area": "finance",
+      "name": "vertcoin",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/vertcoin.png",
+        "96": "/icons8-library/ios-filled/96/finance/vertcoin.png"
+      },
+      "source": "https://icons8.com/icons/set/vertcoin--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/vertcoin.svg"
+    },
+    {
+      "id": "finance/withdrawal-limit",
+      "area": "finance",
+      "name": "withdrawal-limit",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/withdrawal-limit.png",
+        "96": "/icons8-library/ios-filled/96/finance/withdrawal-limit.png"
+      },
+      "source": "https://icons8.com/icons/set/withdrawal-limit--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/withdrawal-limit.svg"
+    },
+    {
+      "id": "finance/withdrawal",
+      "area": "finance",
+      "name": "withdrawal",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/withdrawal.png",
+        "96": "/icons8-library/ios-filled/96/finance/withdrawal.png"
+      },
+      "source": "https://icons8.com/icons/set/withdrawal--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/withdrawal.svg"
+    },
+    {
+      "id": "finance/won-exchange",
+      "area": "finance",
+      "name": "won-exchange",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/won-exchange.png",
+        "96": "/icons8-library/ios-filled/96/finance/won-exchange.png"
+      },
+      "source": "https://icons8.com/icons/set/won-exchange--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/won-exchange.svg"
+    },
+    {
+      "id": "finance/won-opportunity",
+      "area": "finance",
+      "name": "won-opportunity",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/won-opportunity.png",
+        "96": "/icons8-library/ios-filled/96/finance/won-opportunity.png"
+      },
+      "source": "https://icons8.com/icons/set/won-opportunity--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/won-opportunity.svg"
+    },
+    {
+      "id": "finance/won",
+      "area": "finance",
+      "name": "won",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/won.png",
+        "96": "/icons8-library/ios-filled/96/finance/won.png"
+      },
+      "source": "https://icons8.com/icons/set/won--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/won.svg"
+    },
+    {
+      "id": "finance/yuan-exchange",
+      "area": "finance",
+      "name": "yuan-exchange",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/yuan-exchange.png",
+        "96": "/icons8-library/ios-filled/96/finance/yuan-exchange.png"
+      },
+      "source": "https://icons8.com/icons/set/yuan-exchange--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/yuan-exchange.svg"
+    },
+    {
+      "id": "finance/zloty",
+      "area": "finance",
+      "name": "zloty",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/finance/zloty.png",
+        "96": "/icons8-library/ios-filled/96/finance/zloty.png"
+      },
+      "source": "https://icons8.com/icons/set/zloty--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/finance/zloty.svg"
     }
   ]
 }

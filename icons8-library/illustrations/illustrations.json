@@ -3,8 +3,12 @@
   "attribution": "Illustrations by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See ../../LICENSE-ICONS8.md",
   "style": "notion-line-art",
-  "count": 267,
+  "count": 353,
   "illustrations": [
+    {
+      "id": "advertising-campaign-megaphone-promoting-discount-percentage-and-online-purchase-button",
+      "svg": "/icons8-library/illustrations/notion-line-art/advertising-campaign-megaphone-promoting-discount-percentage-and-online-purchase-button.svg"
+    },
     {
       "id": "aggressive-colleague-yelling-at-scared-coworker-during-workplace-argument",
       "svg": "/icons8-library/illustrations/notion-line-art/aggressive-colleague-yelling-at-scared-coworker-during-workplace-argument.svg"
@@ -34,6 +38,10 @@
       "svg": "/icons8-library/illustrations/notion-line-art/anxious-character-hugging-knees-on-ground-conveying-loneliness-and-fear.svg"
     },
     {
+      "id": "archive-drawer-system-for-documents-with-blank-label-strips-displayed",
+      "svg": "/icons8-library/illustrations/notion-line-art/archive-drawer-system-for-documents-with-blank-label-strips-displayed.svg"
+    },
+    {
       "id": "artificial-intelligence-brain-icon-with-neural-connections-and-technology-nodes",
       "svg": "/icons8-library/illustrations/notion-line-art/artificial-intelligence-brain-icon-with-neural-connections-and-technology-nodes.svg"
     },
@@ -44,6 +52,10 @@
     {
       "id": "automation-conveyor-belt-with-robotic-arm-connected-to-cloud-network",
       "svg": "/icons8-library/illustrations/notion-line-art/automation-conveyor-belt-with-robotic-arm-connected-to-cloud-network.svg"
+    },
+    {
+      "id": "automobile-side-profile-with-happy-driver-gripping-steering-wheel",
+      "svg": "/icons8-library/illustrations/notion-line-art/automobile-side-profile-with-happy-driver-gripping-steering-wheel.svg"
     },
     {
       "id": "avatar-profile-picture-attached-by-clip",
@@ -66,6 +78,10 @@
       "svg": "/icons8-library/illustrations/notion-line-art/barcode-scanner-line-crossing-stylized-qr-code-matrix-pattern.svg"
     },
     {
+      "id": "basket-shopping-icon-with-handle-and-vertical-stripes-for-retail",
+      "svg": "/icons8-library/illustrations/notion-line-art/basket-shopping-icon-with-handle-and-vertical-stripes-for-retail.svg"
+    },
+    {
       "id": "battery-low-power-level-indicator-with-minimal-charge-bar-symbol",
       "svg": "/icons8-library/illustrations/notion-line-art/battery-low-power-level-indicator-with-minimal-charge-bar-symbol.svg"
     },
@@ -82,6 +98,14 @@
       "svg": "/icons8-library/illustrations/notion-line-art/black-arrow-pointing-upward-showing-improvement.svg"
     },
     {
+      "id": "blank-office-pages-with-paperclip-for-document-organization",
+      "svg": "/icons8-library/illustrations/notion-line-art/blank-office-pages-with-paperclip-for-document-organization.svg"
+    },
+    {
+      "id": "bookcase-shelves-with-neatly-arranged-standing-and-leaning-books-outline",
+      "svg": "/icons8-library/illustrations/notion-line-art/bookcase-shelves-with-neatly-arranged-standing-and-leaning-books-outline.svg"
+    },
+    {
       "id": "books-simple-outline-stack-with-round-category-markers",
       "svg": "/icons8-library/illustrations/notion-line-art/books-simple-outline-stack-with-round-category-markers.svg"
     },
@@ -92,6 +116,10 @@
     {
       "id": "bookshelf-with-folders-documents-and-photo-storage-boxes",
       "svg": "/icons8-library/illustrations/notion-line-art/bookshelf-with-folders-documents-and-photo-storage-boxes.svg"
+    },
+    {
+      "id": "bottle-thermos-container-for-hot-drinks-with-minimalist-simple-shape",
+      "svg": "/icons8-library/illustrations/notion-line-art/bottle-thermos-container-for-hot-drinks-with-minimalist-simple-shape.svg"
     },
     {
       "id": "boy-standing-upright-hugging-teddy-bear-plush-toy-companion",
@@ -122,8 +150,20 @@
       "svg": "/icons8-library/illustrations/notion-line-art/business-teamwork-with-smiling-characters-sharing-ideas-and-helping-each-other.svg"
     },
     {
+      "id": "businessman-adjusting-glasses-walking-confidently-with-briefcase-and-suit",
+      "svg": "/icons8-library/illustrations/notion-line-art/businessman-adjusting-glasses-walking-confidently-with-briefcase-and-suit.svg"
+    },
+    {
       "id": "businessman-climbing-stairs-carrying-briefcase-toward-career-success-goal",
       "svg": "/icons8-library/illustrations/notion-line-art/businessman-climbing-stairs-carrying-briefcase-toward-career-success-goal.svg"
+    },
+    {
+      "id": "businessman-looking-ahead-with-hand-raised-and-confident-smile",
+      "svg": "/icons8-library/illustrations/notion-line-art/businessman-looking-ahead-with-hand-raised-and-confident-smile.svg"
+    },
+    {
+      "id": "businessman-raising-fist-gesture-expressing-success-and-positive-confidence",
+      "svg": "/icons8-library/illustrations/notion-line-art/businessman-raising-fist-gesture-expressing-success-and-positive-confidence.svg"
     },
     {
       "id": "businessman-running-forward-carrying-briefcase-with-happy-smiling-expression",
@@ -142,12 +182,24 @@
       "svg": "/icons8-library/illustrations/notion-line-art/calculator-outline-with-simple-screen-layout-and-round-input-keys.svg"
     },
     {
+      "id": "cart-symbol-for-online-store-checkout-and-retail-ecommerce-interface",
+      "svg": "/icons8-library/illustrations/notion-line-art/cart-symbol-for-online-store-checkout-and-retail-ecommerce-interface.svg"
+    },
+    {
       "id": "cash-banknote-bundle-with-corner-marks-and-oval-detail",
       "svg": "/icons8-library/illustrations/notion-line-art/cash-banknote-bundle-with-corner-marks-and-oval-detail.svg"
     },
     {
       "id": "chair-with-curved-backrest-and-four-legs-minimal-line-drawing",
       "svg": "/icons8-library/illustrations/notion-line-art/chair-with-curved-backrest-and-four-legs-minimal-line-drawing.svg"
+    },
+    {
+      "id": "character-eating-watermelon-piece-while-kneeling-beside-fan-trying-to-cool-down",
+      "svg": "/icons8-library/illustrations/notion-line-art/character-eating-watermelon-piece-while-kneeling-beside-fan-trying-to-cool-down.svg"
+    },
+    {
+      "id": "character-holding-clipboard-extending-hand-for-greeting-or-introduction",
+      "svg": "/icons8-library/illustrations/notion-line-art/character-holding-clipboard-extending-hand-for-greeting-or-introduction.svg"
     },
     {
       "id": "character-holding-tablet-adjusting-glasses-with-confident-smile-and-sparkle",
@@ -168,6 +220,14 @@
     {
       "id": "character-silhouette-raising-hand-with-open-palm-gesture-upward",
       "svg": "/icons8-library/illustrations/notion-line-art/character-silhouette-raising-hand-with-open-palm-gesture-upward.svg"
+    },
+    {
+      "id": "character-smiling-with-necklace-and-skirt-standing-in-relaxed-pose",
+      "svg": "/icons8-library/illustrations/notion-line-art/character-smiling-with-necklace-and-skirt-standing-in-relaxed-pose.svg"
+    },
+    {
+      "id": "character-waving-hand-wearing-sunglasses-and-smiling-with-raised-arm",
+      "svg": "/icons8-library/illustrations/notion-line-art/character-waving-hand-wearing-sunglasses-and-smiling-with-raised-arm.svg"
     },
     {
       "id": "character-waving-hand-while-sitting-beside-table-and-smiling-cactus",
@@ -202,6 +262,14 @@
       "svg": "/icons8-library/illustrations/notion-line-art/chemistry-molecular-model-with-linked-atoms-and-simple-bond-network.svg"
     },
     {
+      "id": "chicken-drumstick-meal-on-plate-with-beverage-cup-outline",
+      "svg": "/icons8-library/illustrations/notion-line-art/chicken-drumstick-meal-on-plate-with-beverage-cup-outline.svg"
+    },
+    {
+      "id": "christmas-tree-decoration-with-smiling-couple-hanging-ornaments-together",
+      "svg": "/icons8-library/illustrations/notion-line-art/christmas-tree-decoration-with-smiling-couple-hanging-ornaments-together.svg"
+    },
+    {
       "id": "classroom-lecture-with-teacher-presenting-equation-on-board",
       "svg": "/icons8-library/illustrations/notion-line-art/classroom-lecture-with-teacher-presenting-equation-on-board.svg"
     },
@@ -230,6 +298,10 @@
       "svg": "/icons8-library/illustrations/notion-line-art/communication-satellite-outline-with-symmetrical-solar-panel-wing-structures.svg"
     },
     {
+      "id": "community-friends-laughing-together-waving-hands-and-giving-thumbs",
+      "svg": "/icons8-library/illustrations/notion-line-art/community-friends-laughing-together-waving-hands-and-giving-thumbs.svg"
+    },
+    {
       "id": "community-members-standing-side-by-side-sharing-joyful-expressions",
       "svg": "/icons8-library/illustrations/notion-line-art/community-members-standing-side-by-side-sharing-joyful-expressions.svg"
     },
@@ -244,6 +316,10 @@
     {
       "id": "corporate-character-striding-forward-carrying-file-folder-during-daily-commute",
       "svg": "/icons8-library/illustrations/notion-line-art/corporate-character-striding-forward-carrying-file-folder-during-daily-commute.svg"
+    },
+    {
+      "id": "couple-eating-together-sharing-food-with-bowl-and-heart-symbol",
+      "svg": "/icons8-library/illustrations/notion-line-art/couple-eating-together-sharing-food-with-bowl-and-heart-symbol.svg"
     },
     {
       "id": "coworkers-brainstorm-solutions-with-curious-magnifying-glass-and-rising-chart",
@@ -268,6 +344,10 @@
     {
       "id": "cube-simple-geometric-shape-with-bold-outline-and-three-faces",
       "svg": "/icons8-library/illustrations/notion-line-art/cube-simple-geometric-shape-with-bold-outline-and-three-faces.svg"
+    },
+    {
+      "id": "cup-takeaway-coffee-container-minimal-silhouette-with-blank-label",
+      "svg": "/icons8-library/illustrations/notion-line-art/cup-takeaway-coffee-container-minimal-silhouette-with-blank-label.svg"
     },
     {
       "id": "customer-relationship-management-crm-text-surrounded-by-marketing-communication-icons",
@@ -318,12 +398,24 @@
       "svg": "/icons8-library/illustrations/notion-line-art/doctor-with-stethoscope-around-neck-waving-and-holding-clipboard.svg"
     },
     {
+      "id": "document-window-open-on-laptop-display-with-horizontal-text-lines",
+      "svg": "/icons8-library/illustrations/notion-line-art/document-window-open-on-laptop-display-with-horizontal-text-lines.svg"
+    },
+    {
       "id": "education-book-icon-showing-open-cover-and-turning-paper-sheets",
       "svg": "/icons8-library/illustrations/notion-line-art/education-book-icon-showing-open-cover-and-turning-paper-sheets.svg"
     },
     {
       "id": "educator-writing-on-board-with-outstretched-arm-and-relaxed-stance",
       "svg": "/icons8-library/illustrations/notion-line-art/educator-writing-on-board-with-outstretched-arm-and-relaxed-stance.svg"
+    },
+    {
+      "id": "employee-checking-documents-on-clipboard-near-vertical-filing-cabinet",
+      "svg": "/icons8-library/illustrations/notion-line-art/employee-checking-documents-on-clipboard-near-vertical-filing-cabinet.svg"
+    },
+    {
+      "id": "employee-holding-report-walking-casually-with-comfortable-shoes-and-shirt",
+      "svg": "/icons8-library/illustrations/notion-line-art/employee-holding-report-walking-casually-with-comfortable-shoes-and-shirt.svg"
     },
     {
       "id": "employee-identification-badge-with-photo-portrait-and-hanging-lanyard-strap",
@@ -344,6 +436,14 @@
     {
       "id": "exhausted-woman-dragging-feet-forward-with-drooping-shoulders-and-head",
       "svg": "/icons8-library/illustrations/notion-line-art/exhausted-woman-dragging-feet-forward-with-drooping-shoulders-and-head.svg"
+    },
+    {
+      "id": "fashion-customer-choosing-between-comfortable-jumpsuit-and-elegant-dress",
+      "svg": "/icons8-library/illustrations/notion-line-art/fashion-customer-choosing-between-comfortable-jumpsuit-and-elegant-dress.svg"
+    },
+    {
+      "id": "fast-food-pizza-with-pepperoni-topping-and-cheesy-slice",
+      "svg": "/icons8-library/illustrations/notion-line-art/fast-food-pizza-with-pepperoni-topping-and-cheesy-slice.svg"
     },
     {
       "id": "fatigue-character-walking-with-low-battery-energy-level-symbol",
@@ -372,6 +472,10 @@
     {
       "id": "flask-laboratory-equipment-outline-for-chemistry-experiments-and-science-education",
       "svg": "/icons8-library/illustrations/notion-line-art/flask-laboratory-equipment-outline-for-chemistry-experiments-and-science-education.svg"
+    },
+    {
+      "id": "food-courier-riding-bike-with-insulated-box-for-restaurant-orders",
+      "svg": "/icons8-library/illustrations/notion-line-art/food-courier-riding-bike-with-insulated-box-for-restaurant-orders.svg"
     },
     {
       "id": "freelancer-looking-tired-during-late-night-laptop-work-session",
@@ -414,6 +518,10 @@
       "svg": "/icons8-library/illustrations/notion-line-art/genetics-research-dna-strand-with-annotation-box-for-scientific-notes.svg"
     },
     {
+      "id": "gift-boxes-with-bow-and-discount-tag-for-holiday-sale",
+      "svg": "/icons8-library/illustrations/notion-line-art/gift-boxes-with-bow-and-discount-tag-for-holiday-sale.svg"
+    },
+    {
       "id": "globe-communication-bubbles-with-question-mark-and-typing-ellipsis-symbols",
       "svg": "/icons8-library/illustrations/notion-line-art/globe-communication-bubbles-with-question-mark-and-typing-ellipsis-symbols.svg"
     },
@@ -438,12 +546,24 @@
       "svg": "/icons8-library/illustrations/notion-line-art/greeting-character-with-cheerful-face-kneeling-and-waving-friendly-hand.svg"
     },
     {
+      "id": "grocery-cart-carrying-food-items-and-paper-bag-for-supermarket",
+      "svg": "/icons8-library/illustrations/notion-line-art/grocery-cart-carrying-food-items-and-paper-bag-for-supermarket.svg"
+    },
+    {
       "id": "handshake-agreement-between-two-colleagues-with-speech-bubbles-overhead",
       "svg": "/icons8-library/illustrations/notion-line-art/handshake-agreement-between-two-colleagues-with-speech-bubbles-overhead.svg"
     },
     {
       "id": "happy-business-person-celebrating-with-open-arms-and-confetti-around",
       "svg": "/icons8-library/illustrations/notion-line-art/happy-business-person-celebrating-with-open-arms-and-confetti-around.svg"
+    },
+    {
+      "id": "happy-businessman-celebrating-accomplishment-and-workplace-confidence",
+      "svg": "/icons8-library/illustrations/notion-line-art/happy-businessman-celebrating-accomplishment-and-workplace-confidence.svg"
+    },
+    {
+      "id": "happy-retail-customer-pushing-shopping-cart-with-groceries",
+      "svg": "/icons8-library/illustrations/notion-line-art/happy-retail-customer-pushing-shopping-cart-with-groceries.svg"
     },
     {
       "id": "headset-virtual-reality-experience-with-excited-user-and-sparkling-effects",
@@ -482,12 +602,20 @@
       "svg": "/icons8-library/illustrations/notion-line-art/hospital-staff-doctor-figure-wearing-scrubs-and-stethoscope-around-neck.svg"
     },
     {
+      "id": "hotel-building-facade-with-three-stars-and-entrance-door-sign",
+      "svg": "/icons8-library/illustrations/notion-line-art/hotel-building-facade-with-three-stars-and-entrance-door-sign.svg"
+    },
+    {
       "id": "hotline-assistant-providing-answers-to-confused-customer-inquiry-speech-bubbles",
       "svg": "/icons8-library/illustrations/notion-line-art/hotline-assistant-providing-answers-to-confused-customer-inquiry-speech-bubbles.svg"
     },
     {
       "id": "housekeeper-sweeping-dust-with-feather-duster-during-energetic-cleaning-routine",
       "svg": "/icons8-library/illustrations/notion-line-art/housekeeper-sweeping-dust-with-feather-duster-during-energetic-cleaning-routine.svg"
+    },
+    {
+      "id": "hr-worker-holding-magnifier-and-writing-notes-on-laptop",
+      "svg": "/icons8-library/illustrations/notion-line-art/hr-worker-holding-magnifier-and-writing-notes-on-laptop.svg"
     },
     {
       "id": "incoming-call-interface-displaying-contact-profile-picture-and-phone-symbols",
@@ -512,6 +640,10 @@
     {
       "id": "internet-globe-symbol-indicating-global-network-access-and-online-communication",
       "svg": "/icons8-library/illustrations/notion-line-art/internet-globe-symbol-indicating-global-network-access-and-online-communication.svg"
+    },
+    {
+      "id": "journal-notebook-with-ribbon-and-photograph-for-planning-tasks",
+      "svg": "/icons8-library/illustrations/notion-line-art/journal-notebook-with-ribbon-and-photograph-for-planning-tasks.svg"
     },
     {
       "id": "journalist-conducting-interview-conversation-with-microphone-and-speaking-participant",
@@ -548,6 +680,10 @@
     {
       "id": "logistics-drone-carrying-shipping-box-for-fast-ecommerce-delivery",
       "svg": "/icons8-library/illustrations/notion-line-art/logistics-drone-carrying-shipping-box-for-fast-ecommerce-delivery.svg"
+    },
+    {
+      "id": "map-navigation-route-with-location-pin-and-dashed-pathway-line",
+      "svg": "/icons8-library/illustrations/notion-line-art/map-navigation-route-with-location-pin-and-dashed-pathway-line.svg"
     },
     {
       "id": "medical-cross-symbol-inside-rounded-square-emergency-sign-outline",
@@ -598,8 +734,28 @@
       "svg": "/icons8-library/illustrations/notion-line-art/money-stacked-coin-columns-representing-savings-budget-and-financial-planning.svg"
     },
     {
+      "id": "mother-walking-with-rolling-suitcase-and-happy-child-riding-luggage",
+      "svg": "/icons8-library/illustrations/notion-line-art/mother-walking-with-rolling-suitcase-and-happy-child-riding-luggage.svg"
+    },
+    {
+      "id": "navigation-compass-with-directional-needle-and-minimalist-circular-frame",
+      "svg": "/icons8-library/illustrations/notion-line-art/navigation-compass-with-directional-needle-and-minimalist-circular-frame.svg"
+    },
+    {
+      "id": "navigation-route-path-from-starting-circle-to-map-pin-destination",
+      "svg": "/icons8-library/illustrations/notion-line-art/navigation-route-path-from-starting-circle-to-map-pin-destination.svg"
+    },
+    {
+      "id": "navigation-route-planning-on-folded-map-with-destination-marker-pins",
+      "svg": "/icons8-library/illustrations/notion-line-art/navigation-route-planning-on-folded-map-with-destination-marker-pins.svg"
+    },
+    {
       "id": "note-document-page-icon-with-curved-doodle-writing-mark",
       "svg": "/icons8-library/illustrations/notion-line-art/note-document-page-icon-with-curved-doodle-writing-mark.svg"
+    },
+    {
+      "id": "notes-note-paper-with-handwritten-symbol-over-clipboard",
+      "svg": "/icons8-library/illustrations/notion-line-art/notes-note-paper-with-handwritten-symbol-over-clipboard.svg"
     },
     {
       "id": "notification-message-envelope-stack-with-urgent-exclamation-mark-symbol",
@@ -626,8 +782,16 @@
       "svg": "/icons8-library/illustrations/notion-line-art/office-worker-striding-forward-with-laptop-and-outstretched-hand.svg"
     },
     {
+      "id": "office-worker-with-clipboard-waving-hand-for-meeting-presentation",
+      "svg": "/icons8-library/illustrations/notion-line-art/office-worker-with-clipboard-waving-hand-for-meeting-presentation.svg"
+    },
+    {
       "id": "olleagues-pointing-fingers-during-heated-workplace-disagreement",
       "svg": "/icons8-library/illustrations/notion-line-art/olleagues-pointing-fingers-during-heated-workplace-disagreement.svg"
+    },
+    {
+      "id": "onfident-businesswoman-smiling-with-raised-fist-gesture",
+      "svg": "/icons8-library/illustrations/notion-line-art/onfident-businesswoman-smiling-with-raised-fist-gesture.svg"
     },
     {
       "id": "online-collaboration-through-laptop-conversation-window-and-digital-workspace",
@@ -648,6 +812,10 @@
     {
       "id": "open-journal-with-pen-and-loose-paper-for-notes",
       "svg": "/icons8-library/illustrations/notion-line-art/open-journal-with-pen-and-loose-paper-for-notes.svg"
+    },
+    {
+      "id": "outdoor-traveler-marching-confidently-with-backpack-and-supportive-trekking-sticks",
+      "svg": "/icons8-library/illustrations/notion-line-art/outdoor-traveler-marching-confidently-with-backpack-and-supportive-trekking-sticks.svg"
     },
     {
       "id": "package-delivery-worker-walking-happily-carrying-gift-boxes",
@@ -674,12 +842,28 @@
       "svg": "/icons8-library/illustrations/notion-line-art/paper-plane-duo-symbolizing-fast-message-delivery-and-communication-speed.svg"
     },
     {
+      "id": "paper-sheets-tower-with-abstract-text-lines-representing-files-organization",
+      "svg": "/icons8-library/illustrations/notion-line-art/paper-sheets-tower-with-abstract-text-lines-representing-files-organization.svg"
+    },
+    {
+      "id": "paper-stack-organization-with-attached-note-and-simple-handwritten-scribble",
+      "svg": "/icons8-library/illustrations/notion-line-art/paper-stack-organization-with-attached-note-and-simple-handwritten-scribble.svg"
+    },
+    {
+      "id": "paper-sticky-notes-scattered-corners-composition-for-reminder-or-organization",
+      "svg": "/icons8-library/illustrations/notion-line-art/paper-sticky-notes-scattered-corners-composition-for-reminder-or-organization.svg"
+    },
+    {
       "id": "password-field-with-four-asterisks-masking-hidden-login-characters",
       "svg": "/icons8-library/illustrations/notion-line-art/password-field-with-four-asterisks-masking-hidden-login-characters.svg"
     },
     {
       "id": "pediatrician-explaining-treatment-while-parent-comforts-child-with-toy",
       "svg": "/icons8-library/illustrations/notion-line-art/pediatrician-explaining-treatment-while-parent-comforts-child-with-toy.svg"
+    },
+    {
+      "id": "pen-silhouette-with-retractable-click-mechanism-and-side-pocket-clip",
+      "svg": "/icons8-library/illustrations/notion-line-art/pen-silhouette-with-retractable-click-mechanism-and-side-pocket-clip.svg"
     },
     {
       "id": "people-commuting-in-city-street-carrying-bags-and-wearing-coats",
@@ -690,12 +874,20 @@
       "svg": "/icons8-library/illustrations/notion-line-art/people-faces-with-different-emotions-and-expressions.svg"
     },
     {
+      "id": "person-eating-noodles-while-sitting-and-enjoying",
+      "svg": "/icons8-library/illustrations/notion-line-art/person-eating-noodles-while-sitting-and-enjoying.svg"
+    },
+    {
       "id": "person-experiencing-budget-stress-looking-at-empty-wallet",
       "svg": "/icons8-library/illustrations/notion-line-art/person-experiencing-budget-stress-looking-at-empty-wallet.svg"
     },
     {
       "id": "person-making-heart-shape-with-hands-expressing-love-and-gratitude",
       "svg": "/icons8-library/illustrations/notion-line-art/person-making-heart-shape-with-hands-expressing-love-and-gratitude.svg"
+    },
+    {
+      "id": "person-marching-confidently-on-outdoor-adventure-with-backpack-and-trekking-poles",
+      "svg": "/icons8-library/illustrations/notion-line-art/person-marching-confidently-on-outdoor-adventure-with-backpack-and-trekking-poles.svg"
     },
     {
       "id": "person-sitting-cross-legged-reaching-forward-with-relaxed-happy-expression",
@@ -728,6 +920,10 @@
     {
       "id": "play-block-with-people-faces-and-star-on-top",
       "svg": "/icons8-library/illustrations/notion-line-art/play-block-with-people-faces-and-star-on-top.svg"
+    },
+    {
+      "id": "popcorn-bucket-full-of-fluffy-kernels-for-movie-night-snack",
+      "svg": "/icons8-library/illustrations/notion-line-art/popcorn-bucket-full-of-fluffy-kernels-for-movie-night-snack.svg"
     },
     {
       "id": "portable-computer-outline-with-open-lid-and-simplified-key-arrangement",
@@ -786,6 +982,22 @@
       "svg": "/icons8-library/illustrations/notion-line-art/research-magnifying-glass-focusing-on-molecular-structure-for-scientific-discovery.svg"
     },
     {
+      "id": "retail-bag-symbol-for-sale-promotion-and-discount-advertising",
+      "svg": "/icons8-library/illustrations/notion-line-art/retail-bag-symbol-for-sale-promotion-and-discount-advertising.svg"
+    },
+    {
+      "id": "retail-customer-enjoying-big-sale-holding-percent-sign-and-purchases",
+      "svg": "/icons8-library/illustrations/notion-line-art/retail-customer-enjoying-big-sale-holding-percent-sign-and-purchases.svg"
+    },
+    {
+      "id": "retail-shopping-bag-outline-for-sale-promotion-and-discount-advertisement",
+      "svg": "/icons8-library/illustrations/notion-line-art/retail-shopping-bag-outline-for-sale-promotion-and-discount-advertisement.svg"
+    },
+    {
+      "id": "retail-shopping-bags-stylized-angled-silhouette-for-store-sale",
+      "svg": "/icons8-library/illustrations/notion-line-art/retail-shopping-bags-stylized-angled-silhouette-for-store-sale.svg"
+    },
+    {
       "id": "retro-camera-icon-with-large-circular-lens",
       "svg": "/icons8-library/illustrations/notion-line-art/retro-camera-icon-with-large-circular-lens.svg"
     },
@@ -804,6 +1016,10 @@
     {
       "id": "robot-humanoid-waving-hand-with-simple-joints-and-minimal-face",
       "svg": "/icons8-library/illustrations/notion-line-art/robot-humanoid-waving-hand-with-simple-joints-and-minimal-face.svg"
+    },
+    {
+      "id": "round-planet-earth-with-continents-for-global-environment",
+      "svg": "/icons8-library/illustrations/notion-line-art/round-planet-earth-with-continents-for-global-environment.svg"
     },
     {
       "id": "sad-character-sitting-hugging-knees-expressing-loneliness-and-emotional-pain",
@@ -834,8 +1050,44 @@
       "svg": "/icons8-library/illustrations/notion-line-art/shield-blank-emblem-outline-for-security-badge-and-protection-symbol.svg"
     },
     {
+      "id": "shipping-parcel-and-retail-bag-indicating-successful-online-order-delivery",
+      "svg": "/icons8-library/illustrations/notion-line-art/shipping-parcel-and-retail-bag-indicating-successful-online-order-delivery.svg"
+    },
+    {
+      "id": "shirt-icon-in-square-for-online-shopping",
+      "svg": "/icons8-library/illustrations/notion-line-art/shirt-icon-in-square-for-online-shopping.svg"
+    },
+    {
+      "id": "shopper-holding-multiple-bags-celebrating-discount-percent-sign-symbol",
+      "svg": "/icons8-library/illustrations/notion-line-art/shopper-holding-multiple-bags-celebrating-discount-percent-sign-symbol.svg"
+    },
+    {
+      "id": "shopping-bag-icon-inside-square-frame-for-retail-store-signage",
+      "svg": "/icons8-library/illustrations/notion-line-art/shopping-bag-icon-inside-square-frame-for-retail-store-signage.svg"
+    },
+    {
+      "id": "shopping-bag-paper-package-with-handle-for-retail-store-purchases",
+      "svg": "/icons8-library/illustrations/notion-line-art/shopping-bag-paper-package-with-handle-for-retail-store-purchases.svg"
+    },
+    {
+      "id": "shopping-bag-with-percent-for-retail-store-discount-promotion-and-marketing",
+      "svg": "/icons8-library/illustrations/notion-line-art/shopping-bag-with-percent-for-retail-store-discount-promotion-and-marketing.svg"
+    },
+    {
+      "id": "shopping-bags-carried-by-happy-shopper-running-with-excited-expression",
+      "svg": "/icons8-library/illustrations/notion-line-art/shopping-bags-carried-by-happy-shopper-running-with-excited-expression.svg"
+    },
+    {
+      "id": "shopping-basket-smartphone-and-discount-percent-symbol-for-online-purchases",
+      "svg": "/icons8-library/illustrations/notion-line-art/shopping-basket-smartphone-and-discount-percent-symbol-for-online-purchases.svg"
+    },
+    {
       "id": "shrubbery-hedge-row-forming-decorative-garden-border-along-bottom-edge",
       "svg": "/icons8-library/illustrations/notion-line-art/shrubbery-hedge-row-forming-decorative-garden-border-along-bottom-edge.svg"
+    },
+    {
+      "id": "signpost-directional-arrows-pointing-opposite-ways-on-vertical-pole",
+      "svg": "/icons8-library/illustrations/notion-line-art/signpost-directional-arrows-pointing-opposite-ways-on-vertical-pole.svg"
     },
     {
       "id": "silhouette-computer-laptop-outline-emphasizing-screen-rectangle-and-base",
@@ -852,6 +1104,10 @@
     {
       "id": "simple-cylinder-shape-for-minimal-money-symbol",
       "svg": "/icons8-library/illustrations/notion-line-art/simple-cylinder-shape-for-minimal-money-symbol.svg"
+    },
+    {
+      "id": "simple-pencil-with-angled-barrel-and-nib",
+      "svg": "/icons8-library/illustrations/notion-line-art/simple-pencil-with-angled-barrel-and-nib.svg"
     },
     {
       "id": "skincare-enthusiast-admiring-smooth-face-with-hands-near-cheeks",
@@ -890,6 +1146,14 @@
       "svg": "/icons8-library/illustrations/notion-line-art/software-package-cube-containing-ai-neural-symbol-for-automation.svg"
     },
     {
+      "id": "space-explorer-character-running-forward-with-helmet-and-raised-arm",
+      "svg": "/icons8-library/illustrations/notion-line-art/space-explorer-character-running-forward-with-helmet-and-raised-arm.svg"
+    },
+    {
+      "id": "spaceship-icon-simple-black-silhouette-with-central-round-window",
+      "svg": "/icons8-library/illustrations/notion-line-art/spaceship-icon-simple-black-silhouette-with-central-round-window.svg"
+    },
+    {
       "id": "spam-email-envelope-with-exclamation-mark-security-alert-symbol",
       "svg": "/icons8-library/illustrations/notion-line-art/spam-email-envelope-with-exclamation-mark-security-alert-symbol.svg"
     },
@@ -920,6 +1184,10 @@
     {
       "id": "startup-rocket-icon-symbolizing-business-growth-acceleration-and-ambitious-goals",
       "svg": "/icons8-library/illustrations/notion-line-art/startup-rocket-icon-symbolizing-business-growth-acceleration-and-ambitious-goals.svg"
+    },
+    {
+      "id": "stationery-cup-with-pencils-for-workspace-supplies",
+      "svg": "/icons8-library/illustrations/notion-line-art/stationery-cup-with-pencils-for-workspace-supplies.svg"
     },
     {
       "id": "stationery-pencil-with-tapered-tip-and-blank-barrel",
@@ -978,8 +1246,16 @@
       "svg": "/icons8-library/illustrations/notion-line-art/success-goal-reached-by-employee-standing-on-step-with-flag.svg"
     },
     {
+      "id": "suitcase-outline-with-handle-and-two-wheels-for-travel-label",
+      "svg": "/icons8-library/illustrations/notion-line-art/suitcase-outline-with-handle-and-two-wheels-for-travel-label.svg"
+    },
+    {
       "id": "sun-shining-over-snowy-mountain-peaks-and-puffy-cloud-outline",
       "svg": "/icons8-library/illustrations/notion-line-art/sun-shining-over-snowy-mountain-peaks-and-puffy-cloud-outline.svg"
+    },
+    {
+      "id": "supermarket-customer-using-smartphone-list-while-moving-grocery-cart",
+      "svg": "/icons8-library/illustrations/notion-line-art/supermarket-customer-using-smartphone-list-while-moving-grocery-cart.svg"
     },
     {
       "id": "support-agent-using-telephone-handset-communicating-and-writing-with-pen",
@@ -988,6 +1264,10 @@
     {
       "id": "supportive-friends-hugging-each-other-offering-emotional-encouragement-together",
       "svg": "/icons8-library/illustrations/notion-line-art/supportive-friends-hugging-each-other-offering-emotional-encouragement-together.svg"
+    },
+    {
+      "id": "tablet-device-with-employee-id-card-and-portable-wireless-earbuds-case",
+      "svg": "/icons8-library/illustrations/notion-line-art/tablet-device-with-employee-id-card-and-portable-wireless-earbuds-case.svg"
     },
     {
       "id": "teacher-holding-chalk-and-paper-explaining-lesson-to-class",
@@ -1026,8 +1306,48 @@
       "svg": "/icons8-library/illustrations/notion-line-art/thin-desktop-computer-monitor-standing-in-side-view.svg"
     },
     {
+      "id": "time-management-calendar-with-highlighted-day-and-planning-symbols",
+      "svg": "/icons8-library/illustrations/notion-line-art/time-management-calendar-with-highlighted-day-and-planning-symbols.svg"
+    },
+    {
+      "id": "tourist-carrying-airline-boarding-passes-and-standing-with-excited-expression",
+      "svg": "/icons8-library/illustrations/notion-line-art/tourist-carrying-airline-boarding-passes-and-standing-with-excited-expression.svg"
+    },
+    {
+      "id": "transportation-kick-scooter-used-for-urban-travel-by-happy-rider",
+      "svg": "/icons8-library/illustrations/notion-line-art/transportation-kick-scooter-used-for-urban-travel-by-happy-rider.svg"
+    },
+    {
+      "id": "travel-and-everyday-walk-essentials-for-rainy-adventures",
+      "svg": "/icons8-library/illustrations/notion-line-art/travel-and-everyday-walk-essentials-for-rainy-adventures.svg"
+    },
+    {
+      "id": "travel-and-hiking-symbols-for-world-exploration",
+      "svg": "/icons8-library/illustrations/notion-line-art/travel-and-hiking-symbols-for-world-exploration.svg"
+    },
+    {
+      "id": "travel-suitcase-handle-extended-with-rolling-wheels",
+      "svg": "/icons8-library/illustrations/notion-line-art/travel-suitcase-handle-extended-with-rolling-wheels.svg"
+    },
+    {
+      "id": "traveler-holding-suitcase-and-boarding-pass-ready-for-airport-departure",
+      "svg": "/icons8-library/illustrations/notion-line-art/traveler-holding-suitcase-and-boarding-pass-ready-for-airport-departure.svg"
+    },
+    {
+      "id": "traveler-with-backpack-reading-paper-map-while-walking-through-city-streets",
+      "svg": "/icons8-library/illustrations/notion-line-art/traveler-with-backpack-reading-paper-map-while-walking-through-city-streets.svg"
+    },
+    {
       "id": "tree-planting-girl-kneeling-with-gloves-holding-young-sapling",
       "svg": "/icons8-library/illustrations/notion-line-art/tree-planting-girl-kneeling-with-gloves-holding-young-sapling.svg"
+    },
+    {
+      "id": "trophy-award-celebration-with-happy-employee-holding-prize-and-smiling",
+      "svg": "/icons8-library/illustrations/notion-line-art/trophy-award-celebration-with-happy-employee-holding-prize-and-smiling.svg"
+    },
+    {
+      "id": "turkey-roast-on-serving-platter-with-steam-lines-and-garnish",
+      "svg": "/icons8-library/illustrations/notion-line-art/turkey-roast-on-serving-platter-with-steam-lines-and-garnish.svg"
     },
     {
       "id": "tutor-smiling-while-holding-clipboard-and-writing-tool",
@@ -1036,6 +1356,10 @@
     {
       "id": "university-degree-accomplishment-cheerful-graduate-wearing-mortarboard-hat",
       "svg": "/icons8-library/illustrations/notion-line-art/university-degree-accomplishment-cheerful-graduate-wearing-mortarboard-hat.svg"
+    },
+    {
+      "id": "urban-downtown-buildings-with-office-tower-and-multi-story-apartment-house",
+      "svg": "/icons8-library/illustrations/notion-line-art/urban-downtown-buildings-with-office-tower-and-multi-story-apartment-house.svg"
     },
     {
       "id": "user-analytics-interface-combining-pie-chart-metrics-and-area-graph",
@@ -1058,16 +1382,36 @@
       "svg": "/icons8-library/illustrations/notion-line-art/web-browser-navigation-globe-with-arrow-cursor-and-search-symbol.svg"
     },
     {
+      "id": "white-travel-suitcase-silhouette-with-black-outline",
+      "svg": "/icons8-library/illustrations/notion-line-art/white-travel-suitcase-silhouette-with-black-outline.svg"
+    },
+    {
       "id": "wifi-router-hardware-with-signal-icon-indicating-strong-network-connectivity",
       "svg": "/icons8-library/illustrations/notion-line-art/wifi-router-hardware-with-signal-icon-indicating-strong-network-connectivity.svg"
+    },
+    {
+      "id": "wooden-easel-supporting-rectangular-canvas-for-classroom-presentation-or-workshop",
+      "svg": "/icons8-library/illustrations/notion-line-art/wooden-easel-supporting-rectangular-canvas-for-classroom-presentation-or-workshop.svg"
+    },
+    {
+      "id": "worker-using-laptop-computer-for-remote-office-job-tasks",
+      "svg": "/icons8-library/illustrations/notion-line-art/worker-using-laptop-computer-for-remote-office-job-tasks.svg"
     },
     {
       "id": "workflow-diagram-connected-to-notes-with-arrows-showing-process-steps",
       "svg": "/icons8-library/illustrations/notion-line-art/workflow-diagram-connected-to-notes-with-arrows-showing-process-steps.svg"
     },
     {
+      "id": "workplace-break-time-with-coffee-cups-and-computer-on-desk",
+      "svg": "/icons8-library/illustrations/notion-line-art/workplace-break-time-with-coffee-cups-and-computer-on-desk.svg"
+    },
+    {
       "id": "worried-character-hugging-self-with-confused-spiral-doodle-above",
       "svg": "/icons8-library/illustrations/notion-line-art/worried-character-hugging-self-with-confused-spiral-doodle-above.svg"
+    },
+    {
+      "id": "writing-highlighter-pen-symbol-for-notes-studying-and-document-emphasis",
+      "svg": "/icons8-library/illustrations/notion-line-art/writing-highlighter-pen-symbol-for-notes-studying-and-document-emphasis.svg"
     },
     {
       "id": "yoga-mat-simple-outline-for-fitness-and-home-exercise-routines",

@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 5649,
+  "count": 5688,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -67792,6 +67792,474 @@
       },
       "source": "https://icons8.com/icons/set/wrong-pincode--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/security/wrong-pincode.svg"
+    },
+    {
+      "id": "shopping/add-tag",
+      "area": "shopping",
+      "name": "add-tag",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/shopping/add-tag.png",
+        "96": "/icons8-library/ios-filled/96/shopping/add-tag.png"
+      },
+      "source": "https://icons8.com/icons/set/add-tag--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/shopping/add-tag.svg"
+    },
+    {
+      "id": "shopping/banknotes",
+      "area": "shopping",
+      "name": "banknotes",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/shopping/banknotes.png",
+        "96": "/icons8-library/ios-filled/96/shopping/banknotes.png"
+      },
+      "source": "https://icons8.com/icons/set/banknotes--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/shopping/banknotes.svg"
+    },
+    {
+      "id": "shopping/black-friday-tag",
+      "area": "shopping",
+      "name": "black-friday-tag",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/shopping/black-friday-tag.png",
+        "96": "/icons8-library/ios-filled/96/shopping/black-friday-tag.png"
+      },
+      "source": "https://icons8.com/icons/set/black-friday-tag--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/shopping/black-friday-tag.svg"
+    },
+    {
+      "id": "shopping/budget",
+      "area": "shopping",
+      "name": "budget",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/shopping/budget.png",
+        "96": "/icons8-library/ios-filled/96/shopping/budget.png"
+      },
+      "source": "https://icons8.com/icons/set/budget--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/shopping/budget.svg"
+    },
+    {
+      "id": "shopping/buy-for-cash",
+      "area": "shopping",
+      "name": "buy-for-cash",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/shopping/buy-for-cash.png",
+        "96": "/icons8-library/ios-filled/96/shopping/buy-for-cash.png"
+      },
+      "source": "https://icons8.com/icons/set/buy-for-cash--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/shopping/buy-for-cash.svg"
+    },
+    {
+      "id": "shopping/buy-for-coins",
+      "area": "shopping",
+      "name": "buy-for-coins",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/shopping/buy-for-coins.png",
+        "96": "/icons8-library/ios-filled/96/shopping/buy-for-coins.png"
+      },
+      "source": "https://icons8.com/icons/set/buy-for-coins--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/shopping/buy-for-coins.svg"
+    },
+    {
+      "id": "shopping/buy-for-euro",
+      "area": "shopping",
+      "name": "buy-for-euro",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/shopping/buy-for-euro.png",
+        "96": "/icons8-library/ios-filled/96/shopping/buy-for-euro.png"
+      },
+      "source": "https://icons8.com/icons/set/buy-for-euro--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/shopping/buy-for-euro.svg"
+    },
+    {
+      "id": "shopping/buy-with-card",
+      "area": "shopping",
+      "name": "buy-with-card",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/shopping/buy-with-card.png",
+        "96": "/icons8-library/ios-filled/96/shopping/buy-with-card.png"
+      },
+      "source": "https://icons8.com/icons/set/buy-with-card--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/shopping/buy-with-card.svg"
+    },
+    {
+      "id": "shopping/cash-register",
+      "area": "shopping",
+      "name": "cash-register",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/shopping/cash-register.png",
+        "96": "/icons8-library/ios-filled/96/shopping/cash-register.png"
+      },
+      "source": "https://icons8.com/icons/set/cash-register--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/shopping/cash-register.svg"
+    },
+    {
+      "id": "shopping/coins",
+      "area": "shopping",
+      "name": "coins",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/shopping/coins.png",
+        "96": "/icons8-library/ios-filled/96/shopping/coins.png"
+      },
+      "source": "https://icons8.com/icons/set/coins--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/shopping/coins.svg"
+    },
+    {
+      "id": "shopping/credit-note",
+      "area": "shopping",
+      "name": "credit-note",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/shopping/credit-note.png",
+        "96": "/icons8-library/ios-filled/96/shopping/credit-note.png"
+      },
+      "source": "https://icons8.com/icons/set/credit-note--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/shopping/credit-note.svg"
+    },
+    {
+      "id": "shopping/cyber-monday",
+      "area": "shopping",
+      "name": "cyber-monday",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/shopping/cyber-monday.png",
+        "96": "/icons8-library/ios-filled/96/shopping/cyber-monday.png"
+      },
+      "source": "https://icons8.com/icons/set/cyber-monday--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/shopping/cyber-monday.svg"
+    },
+    {
+      "id": "shopping/electronic-cigarette",
+      "area": "shopping",
+      "name": "electronic-cigarette",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/shopping/electronic-cigarette.png",
+        "96": "/icons8-library/ios-filled/96/shopping/electronic-cigarette.png"
+      },
+      "source": "https://icons8.com/icons/set/electronic-cigarette--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/shopping/electronic-cigarette.svg"
+    },
+    {
+      "id": "shopping/fast-moving-consumer-goods",
+      "area": "shopping",
+      "name": "fast-moving-consumer-goods",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/shopping/fast-moving-consumer-goods.png",
+        "96": "/icons8-library/ios-filled/96/shopping/fast-moving-consumer-goods.png"
+      },
+      "source": "https://icons8.com/icons/set/fast-moving-consumer-goods--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/shopping/fast-moving-consumer-goods.svg"
+    },
+    {
+      "id": "shopping/fitting-room",
+      "area": "shopping",
+      "name": "fitting-room",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/shopping/fitting-room.png",
+        "96": "/icons8-library/ios-filled/96/shopping/fitting-room.png"
+      },
+      "source": "https://icons8.com/icons/set/fitting-room--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/shopping/fitting-room.svg"
+    },
+    {
+      "id": "shopping/fnac",
+      "area": "shopping",
+      "name": "fnac",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/shopping/fnac.png",
+        "96": "/icons8-library/ios-filled/96/shopping/fnac.png"
+      },
+      "source": "https://icons8.com/icons/set/fnac--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/shopping/fnac.svg"
+    },
+    {
+      "id": "shopping/food-donor",
+      "area": "shopping",
+      "name": "food-donor",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/shopping/food-donor.png",
+        "96": "/icons8-library/ios-filled/96/shopping/food-donor.png"
+      },
+      "source": "https://icons8.com/icons/set/food-donor--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/shopping/food-donor.svg"
+    },
+    {
+      "id": "shopping/food-receiver",
+      "area": "shopping",
+      "name": "food-receiver",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/shopping/food-receiver.png",
+        "96": "/icons8-library/ios-filled/96/shopping/food-receiver.png"
+      },
+      "source": "https://icons8.com/icons/set/food-receiver--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/shopping/food-receiver.svg"
+    },
+    {
+      "id": "shopping/ikea",
+      "area": "shopping",
+      "name": "ikea",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/shopping/ikea.png",
+        "96": "/icons8-library/ios-filled/96/shopping/ikea.png"
+      },
+      "source": "https://icons8.com/icons/set/ikea--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/shopping/ikea.svg"
+    },
+    {
+      "id": "shopping/iqos",
+      "area": "shopping",
+      "name": "iqos",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/shopping/iqos.png",
+        "96": "/icons8-library/ios-filled/96/shopping/iqos.png"
+      },
+      "source": "https://icons8.com/icons/set/iqos--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/shopping/iqos.svg"
+    },
+    {
+      "id": "shopping/money--v2",
+      "area": "shopping",
+      "name": "money--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/shopping/money--v2.png",
+        "96": "/icons8-library/ios-filled/96/shopping/money--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/money--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/shopping/money--v2.svg"
+    },
+    {
+      "id": "shopping/money-bag-1",
+      "area": "shopping",
+      "name": "money-bag-1",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/shopping/money-bag-1.png",
+        "96": "/icons8-library/ios-filled/96/shopping/money-bag-1.png"
+      },
+      "source": "https://icons8.com/icons/set/money-bag-1--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/shopping/money-bag-1.svg"
+    },
+    {
+      "id": "shopping/money-bag",
+      "area": "shopping",
+      "name": "money-bag",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/shopping/money-bag.png",
+        "96": "/icons8-library/ios-filled/96/shopping/money-bag.png"
+      },
+      "source": "https://icons8.com/icons/set/money-bag--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/shopping/money-bag.svg"
+    },
+    {
+      "id": "shopping/money",
+      "area": "shopping",
+      "name": "money",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/shopping/money.png",
+        "96": "/icons8-library/ios-filled/96/shopping/money.png"
+      },
+      "source": "https://icons8.com/icons/set/money--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/shopping/money.svg"
+    },
+    {
+      "id": "shopping/price-tag-euro",
+      "area": "shopping",
+      "name": "price-tag-euro",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/shopping/price-tag-euro.png",
+        "96": "/icons8-library/ios-filled/96/shopping/price-tag-euro.png"
+      },
+      "source": "https://icons8.com/icons/set/price-tag-euro--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/shopping/price-tag-euro.svg"
+    },
+    {
+      "id": "shopping/price-tag-pound",
+      "area": "shopping",
+      "name": "price-tag-pound",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/shopping/price-tag-pound.png",
+        "96": "/icons8-library/ios-filled/96/shopping/price-tag-pound.png"
+      },
+      "source": "https://icons8.com/icons/set/price-tag-pound--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/shopping/price-tag-pound.svg"
+    },
+    {
+      "id": "shopping/price-tag-usd--v2",
+      "area": "shopping",
+      "name": "price-tag-usd--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/shopping/price-tag-usd--v2.png",
+        "96": "/icons8-library/ios-filled/96/shopping/price-tag-usd--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/price-tag-usd--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/shopping/price-tag-usd--v2.svg"
+    },
+    {
+      "id": "shopping/price-tag-usd",
+      "area": "shopping",
+      "name": "price-tag-usd",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/shopping/price-tag-usd.png",
+        "96": "/icons8-library/ios-filled/96/shopping/price-tag-usd.png"
+      },
+      "source": "https://icons8.com/icons/set/price-tag-usd--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/shopping/price-tag-usd.svg"
+    },
+    {
+      "id": "shopping/price-tag",
+      "area": "shopping",
+      "name": "price-tag",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/shopping/price-tag.png",
+        "96": "/icons8-library/ios-filled/96/shopping/price-tag.png"
+      },
+      "source": "https://icons8.com/icons/set/price-tag--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/shopping/price-tag.svg"
+    },
+    {
+      "id": "shopping/remove-tag",
+      "area": "shopping",
+      "name": "remove-tag",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/shopping/remove-tag.png",
+        "96": "/icons8-library/ios-filled/96/shopping/remove-tag.png"
+      },
+      "source": "https://icons8.com/icons/set/remove-tag--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/shopping/remove-tag.svg"
+    },
+    {
+      "id": "shopping/season-sale",
+      "area": "shopping",
+      "name": "season-sale",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/shopping/season-sale.png",
+        "96": "/icons8-library/ios-filled/96/shopping/season-sale.png"
+      },
+      "source": "https://icons8.com/icons/set/season-sale--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/shopping/season-sale.svg"
+    },
+    {
+      "id": "shopping/shop-local",
+      "area": "shopping",
+      "name": "shop-local",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/shopping/shop-local.png",
+        "96": "/icons8-library/ios-filled/96/shopping/shop-local.png"
+      },
+      "source": "https://icons8.com/icons/set/shop-local--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/shopping/shop-local.svg"
+    },
+    {
+      "id": "shopping/smoking-pipe",
+      "area": "shopping",
+      "name": "smoking-pipe",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/shopping/smoking-pipe.png",
+        "96": "/icons8-library/ios-filled/96/shopping/smoking-pipe.png"
+      },
+      "source": "https://icons8.com/icons/set/smoking-pipe--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/shopping/smoking-pipe.svg"
+    },
+    {
+      "id": "shopping/stall",
+      "area": "shopping",
+      "name": "stall",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/shopping/stall.png",
+        "96": "/icons8-library/ios-filled/96/shopping/stall.png"
+      },
+      "source": "https://icons8.com/icons/set/stall--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/shopping/stall.svg"
+    },
+    {
+      "id": "shopping/summer-sales",
+      "area": "shopping",
+      "name": "summer-sales",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/shopping/summer-sales.png",
+        "96": "/icons8-library/ios-filled/96/shopping/summer-sales.png"
+      },
+      "source": "https://icons8.com/icons/set/summer-sales--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/shopping/summer-sales.svg"
+    },
+    {
+      "id": "shopping/tags",
+      "area": "shopping",
+      "name": "tags",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/shopping/tags.png",
+        "96": "/icons8-library/ios-filled/96/shopping/tags.png"
+      },
+      "source": "https://icons8.com/icons/set/tags--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/shopping/tags.svg"
+    },
+    {
+      "id": "shopping/update-tag",
+      "area": "shopping",
+      "name": "update-tag",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/shopping/update-tag.png",
+        "96": "/icons8-library/ios-filled/96/shopping/update-tag.png"
+      },
+      "source": "https://icons8.com/icons/set/update-tag--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/shopping/update-tag.svg"
+    },
+    {
+      "id": "shopping/wallet",
+      "area": "shopping",
+      "name": "wallet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/shopping/wallet.png",
+        "96": "/icons8-library/ios-filled/96/shopping/wallet.png"
+      },
+      "source": "https://icons8.com/icons/set/wallet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/shopping/wallet.svg"
+    },
+    {
+      "id": "shopping/winter-sales",
+      "area": "shopping",
+      "name": "winter-sales",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/shopping/winter-sales.png",
+        "96": "/icons8-library/ios-filled/96/shopping/winter-sales.png"
+      },
+      "source": "https://icons8.com/icons/set/winter-sales--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/shopping/winter-sales.svg"
     }
   ]
 }

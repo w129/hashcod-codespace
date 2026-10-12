@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1800">
+  <g>
+    <path d="M387.857,497.21c-94.108-19.355-224.265,132.898-240.238,281.13-15.973,148.232-35.141,167.4,95.84,186.568,130.981,19.168,165.2,15.973,177.481-65.171,12.281-81.144,80.647-379.136-33.083-402.527Z" style="stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <g>
+      <rect x="694.89" y="380.171" width="104.64" height="194.794" rx="21.798" ry="21.798" transform="translate(98.376 -126.922) rotate(10.39)" style="fill: #fff; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+      <circle cx="739.503" cy="408.83" r="11.136"/>
+    </g>
+    <path d="M746.669,543.034c21.839,82.599-.293,166.622-63.268,181.779-4.343-18.458-18.458-76.005-28.23-102.063l-85.927,57.546s3.908,132.278,87.045,145.445c90.381,14.315,151.434-47.426,168.264-155.217,14.025-89.819-.365-160.933-28.38-192.956-37.079-42.384-78.026-7.914-78.026-7.914" style="fill: #fff; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <path d="M772.854,491.523c-11.346-15.711-37.531-12.943-52.368,9.239" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <path d="M754.525,517.707c-14.838-8.728-29.675-8.728-40.149,11.346" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <path d="M597.598,505.213c50.788,32.909,69.6,106.057,76.228,130.362l-110.476,74.08s-14.669-58.614-41.029-85.128" style="fill: #fff; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <path d="M294.376,959.52s-43.028,476.972-41.911,594.181l137.302,23.442s49.113-297.053,79.941-430.725l74.105,436.307,149.581-49.116-79.249-555.753-319.769-18.335Z" style="fill: #fff; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <path d="M597.598,505.213c-17.978-12.128-38.043-23.638-55.303-31.989l-142.718-26.903c-61.418,7.141-93.821,31.246-93.821,31.246-52.351,38.642-47.72,457.568-42.9,472.864,5.405,17.153,364.571,37.562,377.828,23.2,13.257-14.362-59.657-320.38-50.819-384.456" style="fill: #fff; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <g>
+      <path d="M399.577,446.322l29.826-3.758,13.902-58.198,74.774,18.387-10.364,55.161c11.403,4.352,22.671,9.211,34.581,15.311,0,0-16.46,36.173-66.106,25.141-49.645-11.032-76.613-52.044-76.613-52.044Z" style="fill: #fff; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+      <path d="M372.609,261.785c-36.786-38.279-73.548,66.776,9.807,61.179,0,0,3.323,61.402,57.15,77.054,21.273,11.22,48.631,22.404,79.305,22.404,0,0,60.844,0,88.407-44.204,24.282-38.941-4.736-104.194,0-154.712,22.569-57.033-134.657-81.601-246.926,29.864l12.258,8.415Z" style="fill: #fff;"/>
+      <path d="M607.278,223.506c-4.736,50.518,24.492,115.903,0,154.712-25.859,40.976-76.403,51.198-111.471,42.361" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+      <path d="M372.609,261.785c-36.786-38.279-73.548,66.776,9.806,61.179,0,0,3.323,61.402,57.15,77.054" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+      <path d="M360.351,253.37c14.71-22.23,133.613-114.166,242.71-61.456,0,0,80.903-66.194,57.613-102.968-22.933-36.21-91.431,0-91.431,0,15.43-46.581-61.528-51.484-99.795,3.677,15.935-39.226-78.571-21.153-109.097,55.161-22.065,55.161,0,105.585,0,105.585Z" style="stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+      <path d="M495.807,349.208c8.286,18.101,35.629,23.201,53.03,15.743" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+      <ellipse cx="571.916" cy="285.434" rx="11.873" ry="14.454"/>
+      <ellipse cx="486.482" cy="285.498" rx="11.873" ry="14.454"/>
+    </g>
+    <path d="M221.173,601.755c-33.399,91.247-38.223,163.524-26.994,230.897,15.624,93.744,54.285,145.839,107.276,200.155,0,0,35.826-16.409,36.704-59.319-32.556-42.368-51.019-86.373-60.496-148.693-9.477-62.32,17.856-168.354,17.856-168.354l-74.347-54.685Z" style="fill: #fff; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <path d="M305.675,477.541c-40.857,25.44-105.804,89.601-119.028,133.802l123.795,81.659s21.47-38.646,58.237-62.29" style="fill: #fff; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <path d="M390.261,449.251c69.156,149.368,31.188,372.65-106.448,404-3.956-17.814-6.196-32.668-6.149-49.942,91.016-47.328,85.302-244.378,47.536-336.673,21.745-9.898,43.433-15.686,65.062-17.385Z" style="stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <path d="M469.708,1146.418c5.768-25.009,10.896-44.299,14.942-54.855" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <polygon points="372.941 1574.271 372.941 1631.841 306.046 1647.469 306.046 1562.849 372.941 1574.271" style="fill: #fff; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <polygon points="597.473 1565.105 606.324 1647.469 669.952 1606.287 663.541 1543.411 597.473 1565.105" style="fill: #fff; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <path d="M306.046,1647.469c0,73.157,52.946,82.628,124.81,98.318,45.536,9.942,52.823-29.208,19.402-53.92-30.172-22.31-77.317-60.026-77.317-60.026-24.904-16.552-66.895-6.88-66.895,15.628Z" style="stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <path d="M606.324,1647.469s-5.118,28.854,9.999,34.352c15.117,5.497,114.754,8.933,140.178,0,25.425-8.933,43.978-38.48,0-52.223-43.978-13.743-86.55-23.31-86.55-23.31-22.707-5.55-60.5,11.629-63.628,41.182Z" style="stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+  </g>
+  <path d="M846.276,194.081c-44.992,0-81.465,29.527-81.465,65.951,0,16.887,7.844,32.289,20.738,43.956l-4.343,37.854,39.237-19.246c8.118,2.196,16.803,3.387,25.833,3.387,44.992,0,81.465-29.527,81.465-65.951s-36.473-65.951-81.465-65.951Z" style="fill: #fff; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+</svg>

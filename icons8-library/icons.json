@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 597,
+  "count": 687,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -7168,6 +7168,1086 @@
       },
       "source": "https://icons8.com/icons/set/working-mom--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/baby/working-mom.svg"
+    },
+    {
+      "id": "beauty/aesthetics-procedure",
+      "area": "beauty",
+      "name": "aesthetics-procedure",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/aesthetics-procedure.png",
+        "96": "/icons8-library/ios-filled/96/beauty/aesthetics-procedure.png"
+      },
+      "source": "https://icons8.com/icons/set/aesthetics-procedure--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/aesthetics-procedure.svg"
+    },
+    {
+      "id": "beauty/afro-pick",
+      "area": "beauty",
+      "name": "afro-pick",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/afro-pick.png",
+        "96": "/icons8-library/ios-filled/96/beauty/afro-pick.png"
+      },
+      "source": "https://icons8.com/icons/set/afro-pick--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/afro-pick.svg"
+    },
+    {
+      "id": "beauty/aroma",
+      "area": "beauty",
+      "name": "aroma",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/aroma.png",
+        "96": "/icons8-library/ios-filled/96/beauty/aroma.png"
+      },
+      "source": "https://icons8.com/icons/set/aroma--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/aroma.svg"
+    },
+    {
+      "id": "beauty/aromatic-stick",
+      "area": "beauty",
+      "name": "aromatic-stick",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/aromatic-stick.png",
+        "96": "/icons8-library/ios-filled/96/beauty/aromatic-stick.png"
+      },
+      "source": "https://icons8.com/icons/set/aromatic-stick--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/aromatic-stick.svg"
+    },
+    {
+      "id": "beauty/asterix-mustache",
+      "area": "beauty",
+      "name": "asterix-mustache",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/asterix-mustache.png",
+        "96": "/icons8-library/ios-filled/96/beauty/asterix-mustache.png"
+      },
+      "source": "https://icons8.com/icons/set/asterix-mustache--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/asterix-mustache.svg"
+    },
+    {
+      "id": "beauty/barber-brush",
+      "area": "beauty",
+      "name": "barber-brush",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/barber-brush.png",
+        "96": "/icons8-library/ios-filled/96/beauty/barber-brush.png"
+      },
+      "source": "https://icons8.com/icons/set/barber-brush--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/barber-brush.svg"
+    },
+    {
+      "id": "beauty/barber-chair",
+      "area": "beauty",
+      "name": "barber-chair",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/barber-chair.png",
+        "96": "/icons8-library/ios-filled/96/beauty/barber-chair.png"
+      },
+      "source": "https://icons8.com/icons/set/barber-chair--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/barber-chair.svg"
+    },
+    {
+      "id": "beauty/barber-pole",
+      "area": "beauty",
+      "name": "barber-pole",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/barber-pole.png",
+        "96": "/icons8-library/ios-filled/96/beauty/barber-pole.png"
+      },
+      "source": "https://icons8.com/icons/set/barber-pole--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/barber-pole.svg"
+    },
+    {
+      "id": "beauty/barber-scissors",
+      "area": "beauty",
+      "name": "barber-scissors",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/barber-scissors.png",
+        "96": "/icons8-library/ios-filled/96/beauty/barber-scissors.png"
+      },
+      "source": "https://icons8.com/icons/set/barber-scissors--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/barber-scissors.svg"
+    },
+    {
+      "id": "beauty/barbershop",
+      "area": "beauty",
+      "name": "barbershop",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/barbershop.png",
+        "96": "/icons8-library/ios-filled/96/beauty/barbershop.png"
+      },
+      "source": "https://icons8.com/icons/set/barbershop--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/barbershop.svg"
+    },
+    {
+      "id": "beauty/beard-trimmer",
+      "area": "beauty",
+      "name": "beard-trimmer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/beard-trimmer.png",
+        "96": "/icons8-library/ios-filled/96/beauty/beard-trimmer.png"
+      },
+      "source": "https://icons8.com/icons/set/beard-trimmer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/beard-trimmer.svg"
+    },
+    {
+      "id": "beauty/blade",
+      "area": "beauty",
+      "name": "blade",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/blade.png",
+        "96": "/icons8-library/ios-filled/96/beauty/blade.png"
+      },
+      "source": "https://icons8.com/icons/set/blade--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/blade.svg"
+    },
+    {
+      "id": "beauty/bobby-pin",
+      "area": "beauty",
+      "name": "bobby-pin",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/bobby-pin.png",
+        "96": "/icons8-library/ios-filled/96/beauty/bobby-pin.png"
+      },
+      "source": "https://icons8.com/icons/set/bobby-pin--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/bobby-pin.svg"
+    },
+    {
+      "id": "beauty/chaplin-mustache",
+      "area": "beauty",
+      "name": "chaplin-mustache",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/chaplin-mustache.png",
+        "96": "/icons8-library/ios-filled/96/beauty/chaplin-mustache.png"
+      },
+      "source": "https://icons8.com/icons/set/chaplin-mustache--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/chaplin-mustache.svg"
+    },
+    {
+      "id": "beauty/chevron-mustache",
+      "area": "beauty",
+      "name": "chevron-mustache",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/chevron-mustache.png",
+        "96": "/icons8-library/ios-filled/96/beauty/chevron-mustache.png"
+      },
+      "source": "https://icons8.com/icons/set/chevron-mustache--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/chevron-mustache.svg"
+    },
+    {
+      "id": "beauty/cleansing",
+      "area": "beauty",
+      "name": "cleansing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/cleansing.png",
+        "96": "/icons8-library/ios-filled/96/beauty/cleansing.png"
+      },
+      "source": "https://icons8.com/icons/set/cleansing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/cleansing.svg"
+    },
+    {
+      "id": "beauty/comb",
+      "area": "beauty",
+      "name": "comb",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/comb.png",
+        "96": "/icons8-library/ios-filled/96/beauty/comb.png"
+      },
+      "source": "https://icons8.com/icons/set/comb--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/comb.svg"
+    },
+    {
+      "id": "beauty/cosmetic-brush",
+      "area": "beauty",
+      "name": "cosmetic-brush",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/cosmetic-brush.png",
+        "96": "/icons8-library/ios-filled/96/beauty/cosmetic-brush.png"
+      },
+      "source": "https://icons8.com/icons/set/cosmetic-brush--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/cosmetic-brush.svg"
+    },
+    {
+      "id": "beauty/dali-mustache",
+      "area": "beauty",
+      "name": "dali-mustache",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/dali-mustache.png",
+        "96": "/icons8-library/ios-filled/96/beauty/dali-mustache.png"
+      },
+      "source": "https://icons8.com/icons/set/dali-mustache--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/dali-mustache.svg"
+    },
+    {
+      "id": "beauty/deodorant-stick",
+      "area": "beauty",
+      "name": "deodorant-stick",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/deodorant-stick.png",
+        "96": "/icons8-library/ios-filled/96/beauty/deodorant-stick.png"
+      },
+      "source": "https://icons8.com/icons/set/deodorant-stick--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/deodorant-stick.svg"
+    },
+    {
+      "id": "beauty/dupont-mustache",
+      "area": "beauty",
+      "name": "dupont-mustache",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/dupont-mustache.png",
+        "96": "/icons8-library/ios-filled/96/beauty/dupont-mustache.png"
+      },
+      "source": "https://icons8.com/icons/set/dupont-mustache--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/dupont-mustache.svg"
+    },
+    {
+      "id": "beauty/einstein-mustache",
+      "area": "beauty",
+      "name": "einstein-mustache",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/einstein-mustache.png",
+        "96": "/icons8-library/ios-filled/96/beauty/einstein-mustache.png"
+      },
+      "source": "https://icons8.com/icons/set/einstein-mustache--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/einstein-mustache.svg"
+    },
+    {
+      "id": "beauty/electric-shaver",
+      "area": "beauty",
+      "name": "electric-shaver",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/electric-shaver.png",
+        "96": "/icons8-library/ios-filled/96/beauty/electric-shaver.png"
+      },
+      "source": "https://icons8.com/icons/set/electric-shaver--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/electric-shaver.svg"
+    },
+    {
+      "id": "beauty/english-mustache",
+      "area": "beauty",
+      "name": "english-mustache",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/english-mustache.png",
+        "96": "/icons8-library/ios-filled/96/beauty/english-mustache.png"
+      },
+      "source": "https://icons8.com/icons/set/english-mustache--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/english-mustache.svg"
+    },
+    {
+      "id": "beauty/eye-shadows--v2",
+      "area": "beauty",
+      "name": "eye-shadows--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/eye-shadows--v2.png",
+        "96": "/icons8-library/ios-filled/96/beauty/eye-shadows--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/eye-shadows--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/eye-shadows--v2.svg"
+    },
+    {
+      "id": "beauty/eye-shadows",
+      "area": "beauty",
+      "name": "eye-shadows",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/eye-shadows.png",
+        "96": "/icons8-library/ios-filled/96/beauty/eye-shadows.png"
+      },
+      "source": "https://icons8.com/icons/set/eye-shadows--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/eye-shadows.svg"
+    },
+    {
+      "id": "beauty/eyebrow",
+      "area": "beauty",
+      "name": "eyebrow",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/eyebrow.png",
+        "96": "/icons8-library/ios-filled/96/beauty/eyebrow.png"
+      },
+      "source": "https://icons8.com/icons/set/eyebrow--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/eyebrow.svg"
+    },
+    {
+      "id": "beauty/eyelash",
+      "area": "beauty",
+      "name": "eyelash",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/eyelash.png",
+        "96": "/icons8-library/ios-filled/96/beauty/eyelash.png"
+      },
+      "source": "https://icons8.com/icons/set/eyelash--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/eyelash.svg"
+    },
+    {
+      "id": "beauty/face-powder",
+      "area": "beauty",
+      "name": "face-powder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/face-powder.png",
+        "96": "/icons8-library/ios-filled/96/beauty/face-powder.png"
+      },
+      "source": "https://icons8.com/icons/set/face-powder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/face-powder.svg"
+    },
+    {
+      "id": "beauty/facemask",
+      "area": "beauty",
+      "name": "facemask",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/facemask.png",
+        "96": "/icons8-library/ios-filled/96/beauty/facemask.png"
+      },
+      "source": "https://icons8.com/icons/set/facemask--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/facemask.svg"
+    },
+    {
+      "id": "beauty/formula-active",
+      "area": "beauty",
+      "name": "formula-active",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/formula-active.png",
+        "96": "/icons8-library/ios-filled/96/beauty/formula-active.png"
+      },
+      "source": "https://icons8.com/icons/set/formula-active--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/formula-active.svg"
+    },
+    {
+      "id": "beauty/foundation-makeup",
+      "area": "beauty",
+      "name": "foundation-makeup",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/foundation-makeup.png",
+        "96": "/icons8-library/ios-filled/96/beauty/foundation-makeup.png"
+      },
+      "source": "https://icons8.com/icons/set/foundation-makeup--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/foundation-makeup.svg"
+    },
+    {
+      "id": "beauty/frank-zappa-mustache",
+      "area": "beauty",
+      "name": "frank-zappa-mustache",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/frank-zappa-mustache.png",
+        "96": "/icons8-library/ios-filled/96/beauty/frank-zappa-mustache.png"
+      },
+      "source": "https://icons8.com/icons/set/frank-zappa-mustache--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/frank-zappa-mustache.svg"
+    },
+    {
+      "id": "beauty/fu-manchu-mustache",
+      "area": "beauty",
+      "name": "fu-manchu-mustache",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/fu-manchu-mustache.png",
+        "96": "/icons8-library/ios-filled/96/beauty/fu-manchu-mustache.png"
+      },
+      "source": "https://icons8.com/icons/set/fu-manchu-mustache--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/fu-manchu-mustache.svg"
+    },
+    {
+      "id": "beauty/george-michael-mustache-----",
+      "area": "beauty",
+      "name": "george-michael-mustache-----",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/george-michael-mustache-----.png",
+        "96": "/icons8-library/ios-filled/96/beauty/george-michael-mustache-----.png"
+      },
+      "source": "https://icons8.com/icons/set/george-michael-mustache-------style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/george-michael-mustache-----.svg"
+    },
+    {
+      "id": "beauty/ghandhi-mustache",
+      "area": "beauty",
+      "name": "ghandhi-mustache",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/ghandhi-mustache.png",
+        "96": "/icons8-library/ios-filled/96/beauty/ghandhi-mustache.png"
+      },
+      "source": "https://icons8.com/icons/set/ghandhi-mustache--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/ghandhi-mustache.svg"
+    },
+    {
+      "id": "beauty/goatee",
+      "area": "beauty",
+      "name": "goatee",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/goatee.png",
+        "96": "/icons8-library/ios-filled/96/beauty/goatee.png"
+      },
+      "source": "https://icons8.com/icons/set/goatee--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/goatee.svg"
+    },
+    {
+      "id": "beauty/hair-band",
+      "area": "beauty",
+      "name": "hair-band",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/hair-band.png",
+        "96": "/icons8-library/ios-filled/96/beauty/hair-band.png"
+      },
+      "source": "https://icons8.com/icons/set/hair-band--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/hair-band.svg"
+    },
+    {
+      "id": "beauty/hair-brush",
+      "area": "beauty",
+      "name": "hair-brush",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/hair-brush.png",
+        "96": "/icons8-library/ios-filled/96/beauty/hair-brush.png"
+      },
+      "source": "https://icons8.com/icons/set/hair-brush--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/hair-brush.svg"
+    },
+    {
+      "id": "beauty/hair-clip",
+      "area": "beauty",
+      "name": "hair-clip",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/hair-clip.png",
+        "96": "/icons8-library/ios-filled/96/beauty/hair-clip.png"
+      },
+      "source": "https://icons8.com/icons/set/hair-clip--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/hair-clip.svg"
+    },
+    {
+      "id": "beauty/hair-colouring",
+      "area": "beauty",
+      "name": "hair-colouring",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/hair-colouring.png",
+        "96": "/icons8-library/ios-filled/96/beauty/hair-colouring.png"
+      },
+      "source": "https://icons8.com/icons/set/hair-colouring--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/hair-colouring.svg"
+    },
+    {
+      "id": "beauty/hair-dryer",
+      "area": "beauty",
+      "name": "hair-dryer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/hair-dryer.png",
+        "96": "/icons8-library/ios-filled/96/beauty/hair-dryer.png"
+      },
+      "source": "https://icons8.com/icons/set/hair-dryer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/hair-dryer.svg"
+    },
+    {
+      "id": "beauty/hair-washing-sink",
+      "area": "beauty",
+      "name": "hair-washing-sink",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/hair-washing-sink.png",
+        "96": "/icons8-library/ios-filled/96/beauty/hair-washing-sink.png"
+      },
+      "source": "https://icons8.com/icons/set/hair-washing-sink--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/hair-washing-sink.svg"
+    },
+    {
+      "id": "beauty/haircut",
+      "area": "beauty",
+      "name": "haircut",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/haircut.png",
+        "96": "/icons8-library/ios-filled/96/beauty/haircut.png"
+      },
+      "source": "https://icons8.com/icons/set/haircut--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/haircut.svg"
+    },
+    {
+      "id": "beauty/handlebar-mustache",
+      "area": "beauty",
+      "name": "handlebar-mustache",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/handlebar-mustache.png",
+        "96": "/icons8-library/ios-filled/96/beauty/handlebar-mustache.png"
+      },
+      "source": "https://icons8.com/icons/set/handlebar-mustache--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/handlebar-mustache.svg"
+    },
+    {
+      "id": "beauty/hercule-poirot-mustache",
+      "area": "beauty",
+      "name": "hercule-poirot-mustache",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/hercule-poirot-mustache.png",
+        "96": "/icons8-library/ios-filled/96/beauty/hercule-poirot-mustache.png"
+      },
+      "source": "https://icons8.com/icons/set/hercule-poirot-mustache--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/hercule-poirot-mustache.svg"
+    },
+    {
+      "id": "beauty/horseshoe-mustache",
+      "area": "beauty",
+      "name": "horseshoe-mustache",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/horseshoe-mustache.png",
+        "96": "/icons8-library/ios-filled/96/beauty/horseshoe-mustache.png"
+      },
+      "source": "https://icons8.com/icons/set/horseshoe-mustache--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/horseshoe-mustache.svg"
+    },
+    {
+      "id": "beauty/imperial-mustache",
+      "area": "beauty",
+      "name": "imperial-mustache",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/imperial-mustache.png",
+        "96": "/icons8-library/ios-filled/96/beauty/imperial-mustache.png"
+      },
+      "source": "https://icons8.com/icons/set/imperial-mustache--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/imperial-mustache.svg"
+    },
+    {
+      "id": "beauty/jose-bove-mustache",
+      "area": "beauty",
+      "name": "jose-bove-mustache",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/jose-bove-mustache.png",
+        "96": "/icons8-library/ios-filled/96/beauty/jose-bove-mustache.png"
+      },
+      "source": "https://icons8.com/icons/set/jose-bove-mustache--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/jose-bove-mustache.svg"
+    },
+    {
+      "id": "beauty/lampshade-mustache",
+      "area": "beauty",
+      "name": "lampshade-mustache",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/lampshade-mustache.png",
+        "96": "/icons8-library/ios-filled/96/beauty/lampshade-mustache.png"
+      },
+      "source": "https://icons8.com/icons/set/lampshade-mustache--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/lampshade-mustache.svg"
+    },
+    {
+      "id": "beauty/lars-the-viking-mustache",
+      "area": "beauty",
+      "name": "lars-the-viking-mustache",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/lars-the-viking-mustache.png",
+        "96": "/icons8-library/ios-filled/96/beauty/lars-the-viking-mustache.png"
+      },
+      "source": "https://icons8.com/icons/set/lars-the-viking-mustache--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/lars-the-viking-mustache.svg"
+    },
+    {
+      "id": "beauty/lip-gloss",
+      "area": "beauty",
+      "name": "lip-gloss",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/lip-gloss.png",
+        "96": "/icons8-library/ios-filled/96/beauty/lip-gloss.png"
+      },
+      "source": "https://icons8.com/icons/set/lip-gloss--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/lip-gloss.svg"
+    },
+    {
+      "id": "beauty/lips",
+      "area": "beauty",
+      "name": "lips",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/lips.png",
+        "96": "/icons8-library/ios-filled/96/beauty/lips.png"
+      },
+      "source": "https://icons8.com/icons/set/lips--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/lips.svg"
+    },
+    {
+      "id": "beauty/lipstick",
+      "area": "beauty",
+      "name": "lipstick",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/lipstick.png",
+        "96": "/icons8-library/ios-filled/96/beauty/lipstick.png"
+      },
+      "source": "https://icons8.com/icons/set/lipstick--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/lipstick.svg"
+    },
+    {
+      "id": "beauty/long-beard",
+      "area": "beauty",
+      "name": "long-beard",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/long-beard.png",
+        "96": "/icons8-library/ios-filled/96/beauty/long-beard.png"
+      },
+      "source": "https://icons8.com/icons/set/long-beard--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/long-beard.svg"
+    },
+    {
+      "id": "beauty/man-combing-hair",
+      "area": "beauty",
+      "name": "man-combing-hair",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/man-combing-hair.png",
+        "96": "/icons8-library/ios-filled/96/beauty/man-combing-hair.png"
+      },
+      "source": "https://icons8.com/icons/set/man-combing-hair--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/man-combing-hair.svg"
+    },
+    {
+      "id": "beauty/manicure",
+      "area": "beauty",
+      "name": "manicure",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/manicure.png",
+        "96": "/icons8-library/ios-filled/96/beauty/manicure.png"
+      },
+      "source": "https://icons8.com/icons/set/manicure--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/manicure.svg"
+    },
+    {
+      "id": "beauty/mario-mustache",
+      "area": "beauty",
+      "name": "mario-mustache",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/mario-mustache.png",
+        "96": "/icons8-library/ios-filled/96/beauty/mario-mustache.png"
+      },
+      "source": "https://icons8.com/icons/set/mario-mustache--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/mario-mustache.svg"
+    },
+    {
+      "id": "beauty/mascara",
+      "area": "beauty",
+      "name": "mascara",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/mascara.png",
+        "96": "/icons8-library/ios-filled/96/beauty/mascara.png"
+      },
+      "source": "https://icons8.com/icons/set/mascara--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/mascara.svg"
+    },
+    {
+      "id": "beauty/mirror",
+      "area": "beauty",
+      "name": "mirror",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/mirror.png",
+        "96": "/icons8-library/ios-filled/96/beauty/mirror.png"
+      },
+      "source": "https://icons8.com/icons/set/mirror--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/mirror.svg"
+    },
+    {
+      "id": "beauty/modern-razor",
+      "area": "beauty",
+      "name": "modern-razor",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/modern-razor.png",
+        "96": "/icons8-library/ios-filled/96/beauty/modern-razor.png"
+      },
+      "source": "https://icons8.com/icons/set/modern-razor--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/modern-razor.svg"
+    },
+    {
+      "id": "beauty/motorhead-mustache",
+      "area": "beauty",
+      "name": "motorhead-mustache",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/motorhead-mustache.png",
+        "96": "/icons8-library/ios-filled/96/beauty/motorhead-mustache.png"
+      },
+      "source": "https://icons8.com/icons/set/motorhead-mustache--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/motorhead-mustache.svg"
+    },
+    {
+      "id": "beauty/mustache",
+      "area": "beauty",
+      "name": "mustache",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/mustache.png",
+        "96": "/icons8-library/ios-filled/96/beauty/mustache.png"
+      },
+      "source": "https://icons8.com/icons/set/mustache--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/mustache.svg"
+    },
+    {
+      "id": "beauty/nail-polish",
+      "area": "beauty",
+      "name": "nail-polish",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/nail-polish.png",
+        "96": "/icons8-library/ios-filled/96/beauty/nail-polish.png"
+      },
+      "source": "https://icons8.com/icons/set/nail-polish--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/nail-polish.svg"
+    },
+    {
+      "id": "beauty/nails",
+      "area": "beauty",
+      "name": "nails",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/nails.png",
+        "96": "/icons8-library/ios-filled/96/beauty/nails.png"
+      },
+      "source": "https://icons8.com/icons/set/nails--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/nails.svg"
+    },
+    {
+      "id": "beauty/painters-mustache",
+      "area": "beauty",
+      "name": "painters-mustache",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/painters-mustache.png",
+        "96": "/icons8-library/ios-filled/96/beauty/painters-mustache.png"
+      },
+      "source": "https://icons8.com/icons/set/painters-mustache--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/painters-mustache.svg"
+    },
+    {
+      "id": "beauty/pedicure",
+      "area": "beauty",
+      "name": "pedicure",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/pedicure.png",
+        "96": "/icons8-library/ios-filled/96/beauty/pedicure.png"
+      },
+      "source": "https://icons8.com/icons/set/pedicure--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/pedicure.svg"
+    },
+    {
+      "id": "beauty/peeling",
+      "area": "beauty",
+      "name": "peeling",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/peeling.png",
+        "96": "/icons8-library/ios-filled/96/beauty/peeling.png"
+      },
+      "source": "https://icons8.com/icons/set/peeling--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/peeling.svg"
+    },
+    {
+      "id": "beauty/pencil-mustache",
+      "area": "beauty",
+      "name": "pencil-mustache",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/pencil-mustache.png",
+        "96": "/icons8-library/ios-filled/96/beauty/pencil-mustache.png"
+      },
+      "source": "https://icons8.com/icons/set/pencil-mustache--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/pencil-mustache.svg"
+    },
+    {
+      "id": "beauty/perfume--v2",
+      "area": "beauty",
+      "name": "perfume--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/perfume--v2.png",
+        "96": "/icons8-library/ios-filled/96/beauty/perfume--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/perfume--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/perfume--v2.svg"
+    },
+    {
+      "id": "beauty/perfume",
+      "area": "beauty",
+      "name": "perfume",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/perfume.png",
+        "96": "/icons8-library/ios-filled/96/beauty/perfume.png"
+      },
+      "source": "https://icons8.com/icons/set/perfume--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/perfume.svg"
+    },
+    {
+      "id": "beauty/pigtails-haircut",
+      "area": "beauty",
+      "name": "pigtails-haircut",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/pigtails-haircut.png",
+        "96": "/icons8-library/ios-filled/96/beauty/pigtails-haircut.png"
+      },
+      "source": "https://icons8.com/icons/set/pigtails-haircut--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/pigtails-haircut.svg"
+    },
+    {
+      "id": "beauty/pyramidal-mustache",
+      "area": "beauty",
+      "name": "pyramidal-mustache",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/pyramidal-mustache.png",
+        "96": "/icons8-library/ios-filled/96/beauty/pyramidal-mustache.png"
+      },
+      "source": "https://icons8.com/icons/set/pyramidal-mustache--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/pyramidal-mustache.svg"
+    },
+    {
+      "id": "beauty/scrunchy",
+      "area": "beauty",
+      "name": "scrunchy",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/scrunchy.png",
+        "96": "/icons8-library/ios-filled/96/beauty/scrunchy.png"
+      },
+      "source": "https://icons8.com/icons/set/scrunchy--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/scrunchy.svg"
+    },
+    {
+      "id": "beauty/shake-gently",
+      "area": "beauty",
+      "name": "shake-gently",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/shake-gently.png",
+        "96": "/icons8-library/ios-filled/96/beauty/shake-gently.png"
+      },
+      "source": "https://icons8.com/icons/set/shake-gently--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/shake-gently.svg"
+    },
+    {
+      "id": "beauty/shaving-cream",
+      "area": "beauty",
+      "name": "shaving-cream",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/shaving-cream.png",
+        "96": "/icons8-library/ios-filled/96/beauty/shaving-cream.png"
+      },
+      "source": "https://icons8.com/icons/set/shaving-cream--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/shaving-cream.svg"
+    },
+    {
+      "id": "beauty/short-beard",
+      "area": "beauty",
+      "name": "short-beard",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/short-beard.png",
+        "96": "/icons8-library/ios-filled/96/beauty/short-beard.png"
+      },
+      "source": "https://icons8.com/icons/set/short-beard--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/short-beard.svg"
+    },
+    {
+      "id": "beauty/sideburns",
+      "area": "beauty",
+      "name": "sideburns",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/sideburns.png",
+        "96": "/icons8-library/ios-filled/96/beauty/sideburns.png"
+      },
+      "source": "https://icons8.com/icons/set/sideburns--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/sideburns.svg"
+    },
+    {
+      "id": "beauty/spa-candle",
+      "area": "beauty",
+      "name": "spa-candle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/spa-candle.png",
+        "96": "/icons8-library/ios-filled/96/beauty/spa-candle.png"
+      },
+      "source": "https://icons8.com/icons/set/spa-candle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/spa-candle.svg"
+    },
+    {
+      "id": "beauty/spa-mask",
+      "area": "beauty",
+      "name": "spa-mask",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/spa-mask.png",
+        "96": "/icons8-library/ios-filled/96/beauty/spa-mask.png"
+      },
+      "source": "https://icons8.com/icons/set/spa-mask--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/spa-mask.svg"
+    },
+    {
+      "id": "beauty/stalin-mustache",
+      "area": "beauty",
+      "name": "stalin-mustache",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/stalin-mustache.png",
+        "96": "/icons8-library/ios-filled/96/beauty/stalin-mustache.png"
+      },
+      "source": "https://icons8.com/icons/set/stalin-mustache--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/stalin-mustache.svg"
+    },
+    {
+      "id": "beauty/stones",
+      "area": "beauty",
+      "name": "stones",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/stones.png",
+        "96": "/icons8-library/ios-filled/96/beauty/stones.png"
+      },
+      "source": "https://icons8.com/icons/set/stones--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/stones.svg"
+    },
+    {
+      "id": "beauty/straight-razor",
+      "area": "beauty",
+      "name": "straight-razor",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/straight-razor.png",
+        "96": "/icons8-library/ios-filled/96/beauty/straight-razor.png"
+      },
+      "source": "https://icons8.com/icons/set/straight-razor--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/straight-razor.svg"
+    },
+    {
+      "id": "beauty/stubble",
+      "area": "beauty",
+      "name": "stubble",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/stubble.png",
+        "96": "/icons8-library/ios-filled/96/beauty/stubble.png"
+      },
+      "source": "https://icons8.com/icons/set/stubble--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/stubble.svg"
+    },
+    {
+      "id": "beauty/van-dyke",
+      "area": "beauty",
+      "name": "van-dyke",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/van-dyke.png",
+        "96": "/icons8-library/ios-filled/96/beauty/van-dyke.png"
+      },
+      "source": "https://icons8.com/icons/set/van-dyke--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/van-dyke.svg"
+    },
+    {
+      "id": "beauty/walrus-mustache",
+      "area": "beauty",
+      "name": "walrus-mustache",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/walrus-mustache.png",
+        "96": "/icons8-library/ios-filled/96/beauty/walrus-mustache.png"
+      },
+      "source": "https://icons8.com/icons/set/walrus-mustache--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/walrus-mustache.svg"
+    },
+    {
+      "id": "beauty/wario-mustache",
+      "area": "beauty",
+      "name": "wario-mustache",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/wario-mustache.png",
+        "96": "/icons8-library/ios-filled/96/beauty/wario-mustache.png"
+      },
+      "source": "https://icons8.com/icons/set/wario-mustache--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/wario-mustache.svg"
+    },
+    {
+      "id": "beauty/waxing",
+      "area": "beauty",
+      "name": "waxing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/waxing.png",
+        "96": "/icons8-library/ios-filled/96/beauty/waxing.png"
+      },
+      "source": "https://icons8.com/icons/set/waxing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/waxing.svg"
+    },
+    {
+      "id": "beauty/woman-combing-hair",
+      "area": "beauty",
+      "name": "woman-combing-hair",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/woman-combing-hair.png",
+        "96": "/icons8-library/ios-filled/96/beauty/woman-combing-hair.png"
+      },
+      "source": "https://icons8.com/icons/set/woman-combing-hair--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/woman-combing-hair.svg"
+    },
+    {
+      "id": "beauty/womans-hair",
+      "area": "beauty",
+      "name": "womans-hair",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/beauty/womans-hair.png",
+        "96": "/icons8-library/ios-filled/96/beauty/womans-hair.png"
+      },
+      "source": "https://icons8.com/icons/set/womans-hair--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/beauty/womans-hair.svg"
     }
   ]
 }

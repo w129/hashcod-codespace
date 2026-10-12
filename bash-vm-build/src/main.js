@@ -3,7 +3,7 @@
 import { Terminal } from '@xterm/xterm';
 import { FitAddon } from '@xterm/addon-fit';
 import '@xterm/xterm/css/xterm.css';
-import { startVm, kvClear } from './vm.js';
+import { startVm, kvClear, kvGet } from './vm.js';
 import { mountPanels } from './panels.js';
 
 const assets = __ASSETS__;
@@ -57,7 +57,10 @@ new ResizeObserver(() => { fit.fit(); clearTimeout(resizeTimer); resizeTimer = s
 async function boot() {
   try {
     setLoading('Descargando Linux…', 0);
+    const settings = (await kvGet('settings').catch(() => null)) || {};
+    window.__hbSettings = settings;
     vm = await startVm(assets, {
+      memoryMb: [256, 512, 1024].includes(settings.memoryMb) ? settings.memoryMb : 256, devpack: !!settings.devpack,
       onOutput: bytes => term.write(bytes),
       onProgress: (loaded, total) => setLoading(`Descargando Linux… ${(loaded / 1048576).toFixed(0)} MB`, total ? loaded / total * .6 : .3),
     });

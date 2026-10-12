@@ -7,6 +7,7 @@ import DrawdbIcon from './DrawdbIcon';
 import PackIcon from './PackIcon';
 import PiIcon from './PiIcon';
 import BashIcon from './BashIcon';
+import { warmBash } from './BashTool';
 import './toolbook-panel.css';
 
 // Page S1TB of the Toolbook design: a 4x4 matrix of empty circular slots with an inner ring.
@@ -23,7 +24,7 @@ export const TOOLS = {
   '1-4': { label: 'drawDB', Icon: DrawdbIcon, event: 'hashcod:drawdb-open' },
   '2-1': { label: 'Empaquetador', Icon: PackIcon, event: 'hashcod:pack-open' },
   '2-2': { label: 'Espacio de agentes', Icon: PiIcon, event: 'hashcod:pi-open' },
-  '2-3': { label: 'Hashcod Bash', Icon: BashIcon, event: 'hashcod:bash-open' },
+  '2-3': { label: 'Hashcod Bash', Icon: BashIcon, event: 'hashcod:bash-open', warm: warmBash },
 };
 
 // Tools register the slots they occupy with `HashcodToolbook.setFilled(['1-1', ...])` (or by dispatching
@@ -78,6 +79,7 @@ export default function ToolbookPanel() {
             const state = filled.includes(id) ? 'true' : 'false';
             return <li key={id}>{tool
               ? <button type="button" className="htb-slot htb-slot--tool" data-slot={id} data-filled={state} aria-label={`Abrir ${tool.label}`} title={tool.label}
+                onPointerEnter={tool.warm} onFocus={tool.warm} onTouchStart={tool.warm}
                 onClick={() => window.dispatchEvent(new CustomEvent(tool.event))}><span className="htb-ring"><tool.Icon /></span></button>
               : <span className="htb-slot" data-slot={id} data-filled={state}><span className="htb-ring" /></span>}</li>;
           })}

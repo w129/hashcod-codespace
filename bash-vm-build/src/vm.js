@@ -24,14 +24,17 @@ async function fetchBytes(url, onProgress) {
   return out.buffer;
 }
 
-export async function startVm(assets, { onOutput, onProgress, memoryMb = 256 }) {
+export async function startVm(assets, { onOutput, onProgress, memoryMb = 256, devpack = false }) {
   if (typeof WebAssembly !== 'object') throw new Error('Este navegador no admite WebAssembly.');
   const sizes = new Map(), report = name => (loaded, total) => { sizes.set(name, [loaded, total]); let l = 0, t = 0; for (const [a, b] of sizes.values()) { l += a; t += b || a; } onProgress?.(l, t); };
-  const [wasm, seabios, vgabios, kernel, initrd] = await Promise.all([
+  const [wasm, seabios, vgabios, kernel, base, extra] = await Promise.all([
     fetchBytes(assets.wasm, report('wasm')), fetchBytes(assets.seabios, report('seabios')), fetchBytes(assets.vgabios, report('vgabios')),
-    fetchBytes(assets.kernel, report('kernel')), fetchBytes(assets.initrd, report('initrd'))]);
+    fetchBytes(assets.kernel, report('kernel')), fetchBytes(assets.initrd, report('initrd')), devpack ? fetchBytes(assets.devpack, report('devpack')) : null]);
+  // the kernel unpacks concatenated initramfs archives in order: the optional pack just adds files on top of the base image
+  let initrd = base;
+  if (extra) { const both = new Uint8Array(base.byteLength + extra.byteLength); both.set(new Uint8Array(base), 0); both.set(new Uint8Array(extra), base.byteLength); initrd = both.buffer; }
   // quick start: a snapshot of the booted machine (taken once, after the first boot) is restored instead of booting Linux again
-  const snapKey = `snap:${assets.initrd}:${memoryMb}`;
+  const snapKey = `snap:${assets.initrd}:${memoryMb}:${devpack ? 'dev' : 'base'}`;
   let initial = null;
   try { const packed = await kvGet(snapKey); if (packed) initial = await gunzip(packed); } catch { initial = null; await kvDel(snapKey).catch(() => {}); }
   const emu = new V86({

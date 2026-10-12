@@ -11,7 +11,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const out = path.resolve(here, process.argv[2] || '../apps/bash');
 const base = process.env.BASH_BASE || '/apps/bash/';
 const imageDir = process.env.BASH_IMAGE_DIR ? path.resolve(process.env.BASH_IMAGE_DIR) : path.join(out, 'image');
-for (const f of ['bzImage', 'rootfs.cpio.gz', 'catalog.json']) if (!fs.existsSync(path.join(imageDir, f))) throw new Error(`Missing ${f}: run "sh build-image.sh ${imageDir}" first.`);
+for (const f of ['bzImage', 'rootfs.cpio.gz', 'devpack.cpio.gz', 'catalog.json']) if (!fs.existsSync(path.join(imageDir, f))) throw new Error(`Missing ${f}: run "sh build-image.sh ${imageDir}" first.`);
 const tmp = fs.mkdtempSync(path.join(path.dirname(out), '.bashimg-'));
 fs.cpSync(imageDir, tmp, { recursive: true });
 fs.rmSync(out, { recursive: true, force: true });
@@ -22,7 +22,7 @@ const put = (src, name) => { const data = fs.readFileSync(src), hash = crypto.cr
 const assets = {
   wasm: put(path.join(here, 'node_modules/v86/build/v86.wasm'), 'v86.wasm'),
   seabios: put(path.join(here, 'vendor/bios/seabios.bin'), 'seabios.bin'), vgabios: put(path.join(here, 'vendor/bios/vgabios.bin'), 'vgabios.bin'),
-  kernel: put(path.join(tmp, 'bzImage'), 'bzImage.bin'), initrd: put(path.join(tmp, 'rootfs.cpio.gz'), 'rootfs.cpio.gz'),
+  kernel: put(path.join(tmp, 'bzImage'), 'bzImage.bin'), initrd: put(path.join(tmp, 'rootfs.cpio.gz'), 'rootfs.cpio.gz'), devpack: put(path.join(tmp, 'devpack.cpio.gz'), 'devpack.cpio.gz'),
   catalog: JSON.parse(fs.readFileSync(path.join(tmp, 'catalog.json'), 'utf8')),
 };
 fs.copyFileSync(path.join(tmp, 'SHA256SUMS'), path.join(out, 'SHA256SUMS'));
@@ -54,6 +54,7 @@ fs.writeFileSync(path.join(out, 'index.html'), `<!doctype html>
     <button data-panel="commands" title="Mis comandos"><svg viewBox="0 0 24 24"><path d="M8 4c-2 0-3 1-3 3v2c0 1-.8 2-2 3 1.2 1 2 2 2 3v2c0 2 1 3 3 3M16 4c2 0 3 1 3 3v2c0 1 .8 2 2 3-1.2 1-2 2-2 3v2c0 2-1 3-3 3"/></svg></button>
     <button data-panel="files" title="Archivos y exportar"><svg viewBox="0 0 24 24"><path d="M3.5 7a2 2 0 0 1 2-2H10l2 2.5h6.5a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg></button>
     <span class="sp"></span>
+    <button data-panel="settings" title="Ajustes (memoria y paquete de desarrollo)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     <button id="btn-help" title="Ayuda de bash-it"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg></button>
     <button id="btn-reset" title="Borrar lo guardado"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13"/></svg></button>
   </aside>
@@ -72,4 +73,6 @@ fs.writeFileSync(path.join(out, 'index.html'), `<!doctype html>
 </html>
 `);
 fs.copyFileSync(path.join(here, 'NOTICES.txt'), path.join(out, 'NOTICES.txt'));
+// the Toolbook warms the browser cache with these when the user points at the tool (small, mutable file: not under /assets/)
+fs.writeFileSync(path.join(out, 'manifest.json'), JSON.stringify({ warm: [assets.wasm, assets.seabios, assets.vgabios, assets.kernel, assets.initrd] }));
 console.log('bash-vm built to', out);

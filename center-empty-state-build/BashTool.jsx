@@ -6,7 +6,26 @@ import './bash-tool.css';
 // Nothing typed there reaches the server; files and commands are kept in the browser's IndexedDB. Source offer: /apps/bash/source.tar.gz.
 const APP = '/apps/bash/';
 
+// Pointing at the tool (hover / focus / touch) warms the browser cache with the ≈ 25 MB image, so opening it later starts sooner.
+// Skipped on Save-Data or slow connections; it only runs once and silently ignores errors (e.g. no active platform period).
+let warmed = false, warmAbort = null;
+export function warmBash() {
+  if (warmed) return;
+  const link = navigator.connection;
+  if (link && (link.saveData || /(^|-)2g$|^3g$/.test(link.effectiveType || ''))) return;
+  warmed = true; warmAbort = new AbortController();
+  const signal = warmAbort.signal;
+  const run = async () => {
+    try {
+      const manifest = await (await fetch(APP + 'manifest.json', { credentials: 'same-origin', signal })).json();
+      for (const url of manifest.warm || []) { const response = await fetch(url, { credentials: 'same-origin', signal }); await response.arrayBuffer(); }
+    } catch { if (!signal.aborted) warmed = false; }
+  };
+  (window.requestIdleCallback || (fn => setTimeout(fn, 400)))(run);
+}
+
 export default function BashTool({ onClose }) {
+  useEffect(() => { warmAbort?.abort(); }, []);                    // the tool itself is about to download the same files
   const [state, setState] = useState('loading');            // loading | ready | pro | blocked
   useEffect(() => {
     let alive = true;

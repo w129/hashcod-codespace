@@ -131,6 +131,19 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const t2 = await screen2();
     assert(/\n42\n/.test(t2) && /guardado/.test(t2), 'workspace files survive a reload');
 
+    // optional development pack (Python, make, tcc) + more memory, applied on restart
+    await g.locator('[data-panel=settings]').click();
+    await g.locator('#set-dev').check();
+    await g.locator('#set-save').click();
+    await sleep(2500);
+    await g.locator('#boot').waitFor({ state: 'hidden', timeout: 300000 });
+    await g.locator('#term').click();
+    await page.keyboard.type(`python3 -c "print(6*7)"; printf 'int main(){return 42;}' > /tmp/t.c && tcc /tmp/t.c -o /tmp/t && /tmp/t; echo rc=$?; grep MemTotal /proc/meminfo; cat /workspace/persist.txt\n`);
+    for (let i = 0; i < 100; i++) { const t = await screen2(); if (/rc=42/.test(t) && /MemTotal/.test(t) && /guardado/.test(t)) break; await sleep(500); if (i === 99) throw new Error('dev pack missing:\n' + t.slice(-600)); }
+    const t3 = await screen2();
+    assert(/\n42\n/.test(t3), 'python3 runs');
+    assert(/MemTotal:\s+[4-9]\d{5}/.test(t3), 'the VM got 512 MB');
+
     // nothing leaves the browser: only the platform's own files were requested and no terminal API exists
     assert.deepEqual([...hosts].filter(h => h !== host), [], 'only same-origin requests');
     assert(!apiCalls.some(p => p.startsWith('/api/bash')), 'the terminal never calls /api/bash');

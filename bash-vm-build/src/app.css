@@ -44,3 +44,5 @@ h4{margin:6px 0 0;font-size:12px;color:#c7c7cd}
 #boot p{margin:0;color:#cfcfd6}.hb-bar{width:min(340px,80%);height:4px;background:#1c1c20;border-radius:4px;overflow:hidden}.hb-bar div{height:100%;width:0;background:var(--accent);transition:width .3s}
 #boot small{color:var(--muted);max-width:420px}#boot.failed p{color:var(--err)}
 @media (max-width:760px){.hb-panel{position:absolute;right:0;top:0;bottom:0;max-width:92%;width:92%;z-index:4}.hb-side{width:46px}}
+
+.hb-check{flex-direction:row;align-items:flex-start;gap:8px;color:var(--text);font-size:12px}.hb-check input{margin-top:2px}select.hb-input{appearance:auto}

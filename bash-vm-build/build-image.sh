@@ -41,7 +41,21 @@ rm -rf "$R/var/cache" "$R/usr/share/man" "$R/usr/share/doc" "$R/usr/share/info"
 # catalog of bash-it components for the page (name + about), read from the pinned checkout
 node "$HERE/tools/catalog.mjs" "$R/root/.bash_it" "$OUT/catalog.json"
 
+# optional development pack (python3, make, a small C compiler): only the files that the base image does not already have, as a second
+# initramfs that the page appends when the user turns the pack on (the kernel unpacks concatenated archives in order)
+D="$WORK/devroot"; cp -a "$R" "$D"
+"$WORK/tools/sbin/apk.static" --root "$D" --arch x86 --no-scripts --no-cache --allow-untrusted -X "$ALPINE/main" -X "$ALPINE/community" add python3 make tcc tcc-libs-static musl-dev >/dev/null
+ln -s . "$D/usr/lib/i386-linux-gnu"      # tcc looks for the C runtime (crt1.o) in the Debian-style multiarch folder: point it at musl-dev
+rm -rf "$D/var/cache" "$D/usr/share/man" "$D/usr/share/doc" "$D/usr/share/info"
+for py in "$D"/usr/lib/python3*; do rm -rf "$py/test" "$py/idlelib" "$py/tkinter" "$py/turtledemo" "$py/lib2to3" "$py/ensurepip" "$py/pydoc_data" "$py/unittest/test" "$py/config-"*; done
+find "$D/usr/lib" -name __pycache__ -type d -prune -exec rm -rf {} + 2>/dev/null || true
+(cd "$D" && find . -mindepth 1 \( -type d -o -type f -o -type l \) | while read -r f; do     # directories too: the kernel does not create missing parents
+   if [ -d "$f" ] && [ ! -L "$f" ]; then [ -d "$R/$f" ] && continue
+   elif [ -L "$f" ]; then [ -L "$R/$f" ] && [ "$(readlink "$f")" = "$(readlink "$R/$f")" ] && continue
+   else [ -f "$R/$f" ] && cmp -s "$f" "$R/$f" && continue; fi
+   echo "$f"; done | cpio -o -H newc --owner=0:0 2>/dev/null | gzip -9 > "$OUT/devpack.cpio.gz")
+
 # 4. initramfs
 (cd "$R" && find . | cpio -o -H newc --owner=0:0 | gzip -9 > "$OUT/rootfs.cpio.gz")
-( cd "$OUT" && sha256sum bzImage rootfs.cpio.gz > SHA256SUMS )
+( cd "$OUT" && sha256sum bzImage rootfs.cpio.gz devpack.cpio.gz > SHA256SUMS )
 ls -l "$OUT"

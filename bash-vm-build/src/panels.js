@@ -1,5 +1,6 @@
 // Side panels: bash-it catalog, the user's commands (composure), files and the theme. All of them act on the VM through the shell or the 9p share.
 import { makeTar, parseTar } from './tar.js';
+import { kvSet, kvGet } from './vm.js';
 
 const COMPOSURE = '/data/composure', NAME = /^[a-z][a-z0-9_-]{0,39}$/;
 const KINDS = [['alias', 'Aliases'], ['plugin', 'Plugins'], ['completion', 'Autocompletado'], ['theme', 'Temas']];
@@ -166,9 +167,18 @@ export function mountPanels({ vm, term, assets, esc, focusTerm, isIdle }) {
       <p class="hb-note">Para usar bash-it en tu propio equipo: <code>git clone https://github.com/Bash-it/bash-it.git ~/.bash_it &amp;&amp; ~/.bash_it/install.sh</code> y carga «Mis comandos» exportados.</p>`;
   }
 
+  /* ---------- settings: memory and the optional development pack (applied on restart) ---------- */
+  function renderSettings() {
+    const cur = window.__hbSettings || {}, mem = cur.memoryMb || 256;
+    return `<label>Memoria de la máquina<select class="hb-input" id="set-mem">${[256, 512, 1024].map(m => `<option value="${m}" ${m === mem ? 'selected' : ''}>${m} MB${m === 256 ? ' (predeterminado)' : ''}</option>`).join('')}</select></label>
+      <label class="hb-check"><input type="checkbox" id="set-dev" ${cur.devpack ? 'checked' : ''}> Paquete de desarrollo: Python 3, make y un compilador de C (tcc) · descarga ≈ 13 MB, requiere al menos 512 MB</label>
+      <div class="hb-row"><button class="hb-btn primary" id="set-save">Guardar y reiniciar la terminal</button></div>
+      <p class="hb-note">Más memoria permite proyectos y programas más grandes, pero usa más RAM de tu equipo. Tus archivos y comandos se conservan al reiniciar. La máquina sigue sin conexión de red: lo que necesites, impórtalo desde tu equipo.</p>
+      <p class="hb-note">Rendimiento: es un emulador, así que va varias veces más lento que un Bash nativo. La primera visita guarda un «arranque rápido» (≈ 40 MB en este navegador) para abrir en pocos segundos las siguientes veces.</p>`;
+  }
   function render() {
-    title.textContent = { catalog: 'bash-it', commands: 'Mis comandos', files: 'Archivos y exportar' }[state.open] || '';
-    body.innerHTML = (state.notice ? `<div class="hb-toast" role="status">${esc(state.notice)}</div>` : '') + (state.open === 'catalog' ? renderCatalog() : state.open === 'commands' ? renderCommands() : state.open === 'files' ? renderFiles() : '');
+    title.textContent = { catalog: 'bash-it', commands: 'Mis comandos', files: 'Archivos y exportar', settings: 'Ajustes' }[state.open] || '';
+    body.innerHTML = (state.notice ? `<div class="hb-toast" role="status">${esc(state.notice)}</div>` : '') + (state.open === 'catalog' ? renderCatalog() : state.open === 'commands' ? renderCommands() : state.open === 'files' ? renderFiles() : state.open === 'settings' ? renderSettings() : '');
     bind();
   }
   function bind() {
@@ -196,6 +206,11 @@ export function mountPanels({ vm, term, assets, esc, focusTerm, isIdle }) {
         await saveCommand(`${COMPOSURE}/${name}.inc`, compose({ name, about: body.querySelector('#cmd-about').value.trim(), params: '', body: bodyText }), name);
       }
       state.editing = null; setTimeout(refresh, 1500); render();
+    });
+    on('#set-save', async () => {
+      let memoryMb = Number(body.querySelector('#set-mem').value); const devpack = body.querySelector('#set-dev').checked;
+      if (devpack && memoryMb < 512) memoryMb = 512;
+      await kvSet('settings', { memoryMb, devpack }); location.reload();
     });
     on('#f-folder-in', importFolder);
     on('#f-folder-out', exportFolder);

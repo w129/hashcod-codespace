@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 2634,
+  "count": 2679,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -31612,6 +31612,546 @@
       },
       "source": "https://icons8.com/icons/set/usa--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/flags/usa.svg"
+    },
+    {
+      "id": "folders/add-folder--v2",
+      "area": "folders",
+      "name": "add-folder--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/add-folder--v2.png",
+        "96": "/icons8-library/ios-filled/96/folders/add-folder--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/add-folder--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/add-folder--v2.svg"
+    },
+    {
+      "id": "folders/add-folder",
+      "area": "folders",
+      "name": "add-folder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/add-folder.png",
+        "96": "/icons8-library/ios-filled/96/folders/add-folder.png"
+      },
+      "source": "https://icons8.com/icons/set/add-folder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/add-folder.svg"
+    },
+    {
+      "id": "folders/animal-folder",
+      "area": "folders",
+      "name": "animal-folder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/animal-folder.png",
+        "96": "/icons8-library/ios-filled/96/folders/animal-folder.png"
+      },
+      "source": "https://icons8.com/icons/set/animal-folder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/animal-folder.svg"
+    },
+    {
+      "id": "folders/archive-folder",
+      "area": "folders",
+      "name": "archive-folder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/archive-folder.png",
+        "96": "/icons8-library/ios-filled/96/folders/archive-folder.png"
+      },
+      "source": "https://icons8.com/icons/set/archive-folder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/archive-folder.svg"
+    },
+    {
+      "id": "folders/battelefied",
+      "area": "folders",
+      "name": "battelefied",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/battelefied.png",
+        "96": "/icons8-library/ios-filled/96/folders/battelefied.png"
+      },
+      "source": "https://icons8.com/icons/set/battelefied--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/battelefied.svg"
+    },
+    {
+      "id": "folders/binders-folder",
+      "area": "folders",
+      "name": "binders-folder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/binders-folder.png",
+        "96": "/icons8-library/ios-filled/96/folders/binders-folder.png"
+      },
+      "source": "https://icons8.com/icons/set/binders-folder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/binders-folder.svg"
+    },
+    {
+      "id": "folders/browse-folder",
+      "area": "folders",
+      "name": "browse-folder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/browse-folder.png",
+        "96": "/icons8-library/ios-filled/96/folders/browse-folder.png"
+      },
+      "source": "https://icons8.com/icons/set/browse-folder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/browse-folder.svg"
+    },
+    {
+      "id": "folders/burn-folder",
+      "area": "folders",
+      "name": "burn-folder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/burn-folder.png",
+        "96": "/icons8-library/ios-filled/96/folders/burn-folder.png"
+      },
+      "source": "https://icons8.com/icons/set/burn-folder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/burn-folder.svg"
+    },
+    {
+      "id": "folders/cloud-folder",
+      "area": "folders",
+      "name": "cloud-folder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/cloud-folder.png",
+        "96": "/icons8-library/ios-filled/96/folders/cloud-folder.png"
+      },
+      "source": "https://icons8.com/icons/set/cloud-folder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/cloud-folder.svg"
+    },
+    {
+      "id": "folders/delete-folder",
+      "area": "folders",
+      "name": "delete-folder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/delete-folder.png",
+        "96": "/icons8-library/ios-filled/96/folders/delete-folder.png"
+      },
+      "source": "https://icons8.com/icons/set/delete-folder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/delete-folder.svg"
+    },
+    {
+      "id": "folders/doctors-folder",
+      "area": "folders",
+      "name": "doctors-folder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/doctors-folder.png",
+        "96": "/icons8-library/ios-filled/96/folders/doctors-folder.png"
+      },
+      "source": "https://icons8.com/icons/set/doctors-folder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/doctors-folder.svg"
+    },
+    {
+      "id": "folders/document-in-folder",
+      "area": "folders",
+      "name": "document-in-folder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/document-in-folder.png",
+        "96": "/icons8-library/ios-filled/96/folders/document-in-folder.png"
+      },
+      "source": "https://icons8.com/icons/set/document-in-folder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/document-in-folder.svg"
+    },
+    {
+      "id": "folders/documents-folder--v2",
+      "area": "folders",
+      "name": "documents-folder--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/documents-folder--v2.png",
+        "96": "/icons8-library/ios-filled/96/folders/documents-folder--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/documents-folder--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/documents-folder--v2.svg"
+    },
+    {
+      "id": "folders/documents-folder",
+      "area": "folders",
+      "name": "documents-folder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/documents-folder.png",
+        "96": "/icons8-library/ios-filled/96/folders/documents-folder.png"
+      },
+      "source": "https://icons8.com/icons/set/documents-folder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/documents-folder.svg"
+    },
+    {
+      "id": "folders/downloads-folder--v2",
+      "area": "folders",
+      "name": "downloads-folder--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/downloads-folder--v2.png",
+        "96": "/icons8-library/ios-filled/96/folders/downloads-folder--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/downloads-folder--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/downloads-folder--v2.svg"
+    },
+    {
+      "id": "folders/downloads-folder",
+      "area": "folders",
+      "name": "downloads-folder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/downloads-folder.png",
+        "96": "/icons8-library/ios-filled/96/folders/downloads-folder.png"
+      },
+      "source": "https://icons8.com/icons/set/downloads-folder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/downloads-folder.svg"
+    },
+    {
+      "id": "folders/education-folder",
+      "area": "folders",
+      "name": "education-folder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/education-folder.png",
+        "96": "/icons8-library/ios-filled/96/folders/education-folder.png"
+      },
+      "source": "https://icons8.com/icons/set/education-folder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/education-folder.svg"
+    },
+    {
+      "id": "folders/extensions-folder",
+      "area": "folders",
+      "name": "extensions-folder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/extensions-folder.png",
+        "96": "/icons8-library/ios-filled/96/folders/extensions-folder.png"
+      },
+      "source": "https://icons8.com/icons/set/extensions-folder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/extensions-folder.svg"
+    },
+    {
+      "id": "folders/file-submodule",
+      "area": "folders",
+      "name": "file-submodule",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/file-submodule.png",
+        "96": "/icons8-library/ios-filled/96/folders/file-submodule.png"
+      },
+      "source": "https://icons8.com/icons/set/file-submodule--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/file-submodule.svg"
+    },
+    {
+      "id": "folders/folder-invoices--v2",
+      "area": "folders",
+      "name": "folder-invoices--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/folder-invoices--v2.png",
+        "96": "/icons8-library/ios-filled/96/folders/folder-invoices--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/folder-invoices--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/folder-invoices--v2.svg"
+    },
+    {
+      "id": "folders/folder-invoices--v3",
+      "area": "folders",
+      "name": "folder-invoices--v3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/folder-invoices--v3.png",
+        "96": "/icons8-library/ios-filled/96/folders/folder-invoices--v3.png"
+      },
+      "source": "https://icons8.com/icons/set/folder-invoices--v3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/folder-invoices--v3.svg"
+    },
+    {
+      "id": "folders/hospital-folder",
+      "area": "folders",
+      "name": "hospital-folder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/hospital-folder.png",
+        "96": "/icons8-library/ios-filled/96/folders/hospital-folder.png"
+      },
+      "source": "https://icons8.com/icons/set/hospital-folder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/hospital-folder.svg"
+    },
+    {
+      "id": "folders/images-folder",
+      "area": "folders",
+      "name": "images-folder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/images-folder.png",
+        "96": "/icons8-library/ios-filled/96/folders/images-folder.png"
+      },
+      "source": "https://icons8.com/icons/set/images-folder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/images-folder.svg"
+    },
+    {
+      "id": "folders/import-folder",
+      "area": "folders",
+      "name": "import-folder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/import-folder.png",
+        "96": "/icons8-library/ios-filled/96/folders/import-folder.png"
+      },
+      "source": "https://icons8.com/icons/set/import-folder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/import-folder.svg"
+    },
+    {
+      "id": "folders/internet-folder",
+      "area": "folders",
+      "name": "internet-folder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/internet-folder.png",
+        "96": "/icons8-library/ios-filled/96/folders/internet-folder.png"
+      },
+      "source": "https://icons8.com/icons/set/internet-folder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/internet-folder.svg"
+    },
+    {
+      "id": "folders/likes-folder--v2",
+      "area": "folders",
+      "name": "likes-folder--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/likes-folder--v2.png",
+        "96": "/icons8-library/ios-filled/96/folders/likes-folder--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/likes-folder--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/likes-folder--v2.svg"
+    },
+    {
+      "id": "folders/likes-folder--v3",
+      "area": "folders",
+      "name": "likes-folder--v3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/likes-folder--v3.png",
+        "96": "/icons8-library/ios-filled/96/folders/likes-folder--v3.png"
+      },
+      "source": "https://icons8.com/icons/set/likes-folder--v3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/likes-folder--v3.svg"
+    },
+    {
+      "id": "folders/likes-folder",
+      "area": "folders",
+      "name": "likes-folder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/likes-folder.png",
+        "96": "/icons8-library/ios-filled/96/folders/likes-folder.png"
+      },
+      "source": "https://icons8.com/icons/set/likes-folder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/likes-folder.svg"
+    },
+    {
+      "id": "folders/math-folder",
+      "area": "folders",
+      "name": "math-folder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/math-folder.png",
+        "96": "/icons8-library/ios-filled/96/folders/math-folder.png"
+      },
+      "source": "https://icons8.com/icons/set/math-folder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/math-folder.svg"
+    },
+    {
+      "id": "folders/movies-folder--v2",
+      "area": "folders",
+      "name": "movies-folder--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/movies-folder--v2.png",
+        "96": "/icons8-library/ios-filled/96/folders/movies-folder--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/movies-folder--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/movies-folder--v2.svg"
+    },
+    {
+      "id": "folders/movies-folder",
+      "area": "folders",
+      "name": "movies-folder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/movies-folder.png",
+        "96": "/icons8-library/ios-filled/96/folders/movies-folder.png"
+      },
+      "source": "https://icons8.com/icons/set/movies-folder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/movies-folder.svg"
+    },
+    {
+      "id": "folders/opened-folder",
+      "area": "folders",
+      "name": "opened-folder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/opened-folder.png",
+        "96": "/icons8-library/ios-filled/96/folders/opened-folder.png"
+      },
+      "source": "https://icons8.com/icons/set/opened-folder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/opened-folder.svg"
+    },
+    {
+      "id": "folders/photos-folder",
+      "area": "folders",
+      "name": "photos-folder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/photos-folder.png",
+        "96": "/icons8-library/ios-filled/96/folders/photos-folder.png"
+      },
+      "source": "https://icons8.com/icons/set/photos-folder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/photos-folder.svg"
+    },
+    {
+      "id": "folders/pictures-folder",
+      "area": "folders",
+      "name": "pictures-folder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/pictures-folder.png",
+        "96": "/icons8-library/ios-filled/96/folders/pictures-folder.png"
+      },
+      "source": "https://icons8.com/icons/set/pictures-folder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/pictures-folder.svg"
+    },
+    {
+      "id": "folders/porn-folder--v2",
+      "area": "folders",
+      "name": "porn-folder--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/porn-folder--v2.png",
+        "96": "/icons8-library/ios-filled/96/folders/porn-folder--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/porn-folder--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/porn-folder--v2.svg"
+    },
+    {
+      "id": "folders/porn-folder",
+      "area": "folders",
+      "name": "porn-folder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/porn-folder.png",
+        "96": "/icons8-library/ios-filled/96/folders/porn-folder.png"
+      },
+      "source": "https://icons8.com/icons/set/porn-folder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/porn-folder.svg"
+    },
+    {
+      "id": "folders/recycle-bin",
+      "area": "folders",
+      "name": "recycle-bin",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/recycle-bin.png",
+        "96": "/icons8-library/ios-filled/96/folders/recycle-bin.png"
+      },
+      "source": "https://icons8.com/icons/set/recycle-bin--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/recycle-bin.svg"
+    },
+    {
+      "id": "folders/refresh-folder",
+      "area": "folders",
+      "name": "refresh-folder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/refresh-folder.png",
+        "96": "/icons8-library/ios-filled/96/folders/refresh-folder.png"
+      },
+      "source": "https://icons8.com/icons/set/refresh-folder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/refresh-folder.svg"
+    },
+    {
+      "id": "folders/shared-folder",
+      "area": "folders",
+      "name": "shared-folder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/shared-folder.png",
+        "96": "/icons8-library/ios-filled/96/folders/shared-folder.png"
+      },
+      "source": "https://icons8.com/icons/set/shared-folder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/shared-folder.svg"
+    },
+    {
+      "id": "folders/symlink-directory",
+      "area": "folders",
+      "name": "symlink-directory",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/symlink-directory.png",
+        "96": "/icons8-library/ios-filled/96/folders/symlink-directory.png"
+      },
+      "source": "https://icons8.com/icons/set/symlink-directory--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/symlink-directory.svg"
+    },
+    {
+      "id": "folders/synchronize-folder",
+      "area": "folders",
+      "name": "synchronize-folder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/synchronize-folder.png",
+        "96": "/icons8-library/ios-filled/96/folders/synchronize-folder.png"
+      },
+      "source": "https://icons8.com/icons/set/synchronize-folder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/synchronize-folder.svg"
+    },
+    {
+      "id": "folders/test-folder",
+      "area": "folders",
+      "name": "test-folder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/test-folder.png",
+        "96": "/icons8-library/ios-filled/96/folders/test-folder.png"
+      },
+      "source": "https://icons8.com/icons/set/test-folder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/test-folder.svg"
+    },
+    {
+      "id": "folders/user-folder--v2",
+      "area": "folders",
+      "name": "user-folder--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/user-folder--v2.png",
+        "96": "/icons8-library/ios-filled/96/folders/user-folder--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/user-folder--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/user-folder--v2.svg"
+    },
+    {
+      "id": "folders/videos-folder",
+      "area": "folders",
+      "name": "videos-folder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/videos-folder.png",
+        "96": "/icons8-library/ios-filled/96/folders/videos-folder.png"
+      },
+      "source": "https://icons8.com/icons/set/videos-folder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/videos-folder.svg"
+    },
+    {
+      "id": "folders/windows-explorer",
+      "area": "folders",
+      "name": "windows-explorer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/folders/windows-explorer.png",
+        "96": "/icons8-library/ios-filled/96/folders/windows-explorer.png"
+      },
+      "source": "https://icons8.com/icons/set/windows-explorer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/folders/windows-explorer.svg"
     }
   ]
 }

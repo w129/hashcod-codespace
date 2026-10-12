@@ -176,4 +176,4 @@ Hashcod Codespace includes PNG icons from Icons8 (iOS Filled style) for interfac
 - Source: https://icons8.com
 - Location: `assets/icons/icons8/` (icons) and `assets/illustrations/icons8/` (illustrations)
 - Attribution: Icons by Icons8 (https://icons8.com)
-- Terms: used under the Icons8 license as interface elements of this platform; not redistributed as an icon set.
+- Terms: used under the Icons8 license as interface elements of this platform; not owned by DIKTATCART; no rights granted; third-party use is at the user's own risk. See `assets/icons/icons8/LICENSE-ICONS8.md`.

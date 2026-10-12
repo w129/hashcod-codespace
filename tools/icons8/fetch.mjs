@@ -85,7 +85,9 @@ function writeManifest() {
     }
   }
   writeFileSync(join(OUT, "icons.json"), JSON.stringify(
-    { provider: "Icons8", attribution: "Icons by Icons8 (https://icons8.com)", style, count: items.length, icons: items },
+    { provider: "Icons8", attribution: "Icons by Icons8 (https://icons8.com)",
+      license: "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
+      style, count: items.length, icons: items },
     null, 2) + "\n");
   return items.length;
 }

@@ -41,3 +41,8 @@ Cualquier solicitud de acceso, licenciamiento corporativo o coordinación técni
 - **WhatsApp Oficial:** +1 (829) 472-1257
 - **Emisor Corporativo:** DIKTATCART (RNC: 40209369293)
 - **Jurisdicción:** República Dominicana.
+
+---
+
+### 4. EXCEPCIÓN: RECURSOS DE TERCEROS (ICONS8)
+Los iconos de `assets/icons/icons8/` y las ilustraciones de `assets/illustrations/icons8/` **no son propiedad de DIKTATCART**: fueron obtenidos de **Icons8** (https://icons8.com) y se rigen exclusivamente por su licencia. Esta licencia propietaria no aplica a esos archivos y no otorga ningún derecho sobre ellos. Quien los extraiga o use fuera de Hashcod Codespace lo hace bajo su exclusiva responsabilidad; DIKTATCART no se hace responsable de ese uso. Ver `assets/icons/icons8/LICENSE-ICONS8.md`.

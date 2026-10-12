@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 1411,
+  "count": 1436,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -16936,6 +16936,306 @@
       },
       "source": "https://icons8.com/icons/set/z-key--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/computer-hardware/z-key.svg"
+    },
+    {
+      "id": "crime/arrest",
+      "area": "crime",
+      "name": "arrest",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/crime/arrest.png",
+        "96": "/icons8-library/ios-filled/96/crime/arrest.png"
+      },
+      "source": "https://icons8.com/icons/set/arrest--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/crime/arrest.svg"
+    },
+    {
+      "id": "crime/bribery",
+      "area": "crime",
+      "name": "bribery",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/crime/bribery.png",
+        "96": "/icons8-library/ios-filled/96/crime/bribery.png"
+      },
+      "source": "https://icons8.com/icons/set/bribery--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/crime/bribery.svg"
+    },
+    {
+      "id": "crime/broken-bottle",
+      "area": "crime",
+      "name": "broken-bottle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/crime/broken-bottle.png",
+        "96": "/icons8-library/ios-filled/96/crime/broken-bottle.png"
+      },
+      "source": "https://icons8.com/icons/set/broken-bottle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/crime/broken-bottle.svg"
+    },
+    {
+      "id": "crime/burglary",
+      "area": "crime",
+      "name": "burglary",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/crime/burglary.png",
+        "96": "/icons8-library/ios-filled/96/crime/burglary.png"
+      },
+      "source": "https://icons8.com/icons/set/burglary--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/crime/burglary.svg"
+    },
+    {
+      "id": "crime/car-theft",
+      "area": "crime",
+      "name": "car-theft",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/crime/car-theft.png",
+        "96": "/icons8-library/ios-filled/96/crime/car-theft.png"
+      },
+      "source": "https://icons8.com/icons/set/car-theft--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/crime/car-theft.svg"
+    },
+    {
+      "id": "crime/crime",
+      "area": "crime",
+      "name": "crime",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/crime/crime.png",
+        "96": "/icons8-library/ios-filled/96/crime/crime.png"
+      },
+      "source": "https://icons8.com/icons/set/crime--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/crime/crime.svg"
+    },
+    {
+      "id": "crime/detective",
+      "area": "crime",
+      "name": "detective",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/crime/detective.png",
+        "96": "/icons8-library/ios-filled/96/crime/detective.png"
+      },
+      "source": "https://icons8.com/icons/set/detective--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/crime/detective.svg"
+    },
+    {
+      "id": "crime/escape",
+      "area": "crime",
+      "name": "escape",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/crime/escape.png",
+        "96": "/icons8-library/ios-filled/96/crime/escape.png"
+      },
+      "source": "https://icons8.com/icons/set/escape--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/crime/escape.svg"
+    },
+    {
+      "id": "crime/evidence",
+      "area": "crime",
+      "name": "evidence",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/crime/evidence.png",
+        "96": "/icons8-library/ios-filled/96/crime/evidence.png"
+      },
+      "source": "https://icons8.com/icons/set/evidence--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/crime/evidence.svg"
+    },
+    {
+      "id": "crime/follow",
+      "area": "crime",
+      "name": "follow",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/crime/follow.png",
+        "96": "/icons8-library/ios-filled/96/crime/follow.png"
+      },
+      "source": "https://icons8.com/icons/set/follow--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/crime/follow.svg"
+    },
+    {
+      "id": "crime/fraud",
+      "area": "crime",
+      "name": "fraud",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/crime/fraud.png",
+        "96": "/icons8-library/ios-filled/96/crime/fraud.png"
+      },
+      "source": "https://icons8.com/icons/set/fraud--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/crime/fraud.svg"
+    },
+    {
+      "id": "crime/gang",
+      "area": "crime",
+      "name": "gang",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/crime/gang.png",
+        "96": "/icons8-library/ios-filled/96/crime/gang.png"
+      },
+      "source": "https://icons8.com/icons/set/gang--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/crime/gang.svg"
+    },
+    {
+      "id": "crime/hacking",
+      "area": "crime",
+      "name": "hacking",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/crime/hacking.png",
+        "96": "/icons8-library/ios-filled/96/crime/hacking.png"
+      },
+      "source": "https://icons8.com/icons/set/hacking--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/crime/hacking.svg"
+    },
+    {
+      "id": "crime/handcuffs",
+      "area": "crime",
+      "name": "handcuffs",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/crime/handcuffs.png",
+        "96": "/icons8-library/ios-filled/96/crime/handcuffs.png"
+      },
+      "source": "https://icons8.com/icons/set/handcuffs--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/crime/handcuffs.svg"
+    },
+    {
+      "id": "crime/jail-cell-door--v2",
+      "area": "crime",
+      "name": "jail-cell-door--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/crime/jail-cell-door--v2.png",
+        "96": "/icons8-library/ios-filled/96/crime/jail-cell-door--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/jail-cell-door--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/crime/jail-cell-door--v2.svg"
+    },
+    {
+      "id": "crime/jail-cell-door",
+      "area": "crime",
+      "name": "jail-cell-door",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/crime/jail-cell-door.png",
+        "96": "/icons8-library/ios-filled/96/crime/jail-cell-door.png"
+      },
+      "source": "https://icons8.com/icons/set/jail-cell-door--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/crime/jail-cell-door.svg"
+    },
+    {
+      "id": "crime/jail-door",
+      "area": "crime",
+      "name": "jail-door",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/crime/jail-door.png",
+        "96": "/icons8-library/ios-filled/96/crime/jail-door.png"
+      },
+      "source": "https://icons8.com/icons/set/jail-door--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/crime/jail-door.svg"
+    },
+    {
+      "id": "crime/jail-doors-with-bars",
+      "area": "crime",
+      "name": "jail-doors-with-bars",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/crime/jail-doors-with-bars.png",
+        "96": "/icons8-library/ios-filled/96/crime/jail-doors-with-bars.png"
+      },
+      "source": "https://icons8.com/icons/set/jail-doors-with-bars--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/crime/jail-doors-with-bars.svg"
+    },
+    {
+      "id": "crime/phishing",
+      "area": "crime",
+      "name": "phishing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/crime/phishing.png",
+        "96": "/icons8-library/ios-filled/96/crime/phishing.png"
+      },
+      "source": "https://icons8.com/icons/set/phishing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/crime/phishing.svg"
+    },
+    {
+      "id": "crime/pickpocket",
+      "area": "crime",
+      "name": "pickpocket",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/crime/pickpocket.png",
+        "96": "/icons8-library/ios-filled/96/crime/pickpocket.png"
+      },
+      "source": "https://icons8.com/icons/set/pickpocket--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/crime/pickpocket.svg"
+    },
+    {
+      "id": "crime/piece-of-evidence",
+      "area": "crime",
+      "name": "piece-of-evidence",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/crime/piece-of-evidence.png",
+        "96": "/icons8-library/ios-filled/96/crime/piece-of-evidence.png"
+      },
+      "source": "https://icons8.com/icons/set/piece-of-evidence--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/crime/piece-of-evidence.svg"
+    },
+    {
+      "id": "crime/police-badge",
+      "area": "crime",
+      "name": "police-badge",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/crime/police-badge.png",
+        "96": "/icons8-library/ios-filled/96/crime/police-badge.png"
+      },
+      "source": "https://icons8.com/icons/set/police-badge--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/crime/police-badge.svg"
+    },
+    {
+      "id": "crime/prisoner",
+      "area": "crime",
+      "name": "prisoner",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/crime/prisoner.png",
+        "96": "/icons8-library/ios-filled/96/crime/prisoner.png"
+      },
+      "source": "https://icons8.com/icons/set/prisoner--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/crime/prisoner.svg"
+    },
+    {
+      "id": "crime/robber",
+      "area": "crime",
+      "name": "robber",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/crime/robber.png",
+        "96": "/icons8-library/ios-filled/96/crime/robber.png"
+      },
+      "source": "https://icons8.com/icons/set/robber--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/crime/robber.svg"
+    },
+    {
+      "id": "crime/siren",
+      "area": "crime",
+      "name": "siren",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/crime/siren.png",
+        "96": "/icons8-library/ios-filled/96/crime/siren.png"
+      },
+      "source": "https://icons8.com/icons/set/siren--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/crime/siren.svg"
     }
   ]
 }

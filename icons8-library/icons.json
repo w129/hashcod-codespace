@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 1436,
+  "count": 1621,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -17236,6 +17236,2226 @@
       },
       "source": "https://icons8.com/icons/set/siren--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/crime/siren.svg"
+    },
+    {
+      "id": "cultures/acupuncture",
+      "area": "cultures",
+      "name": "acupuncture",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/acupuncture.png",
+        "96": "/icons8-library/ios-filled/96/cultures/acupuncture.png"
+      },
+      "source": "https://icons8.com/icons/set/acupuncture--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/acupuncture.svg"
+    },
+    {
+      "id": "cultures/akshardham",
+      "area": "cultures",
+      "name": "akshardham",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/akshardham.png",
+        "96": "/icons8-library/ios-filled/96/cultures/akshardham.png"
+      },
+      "source": "https://icons8.com/icons/set/akshardham--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/akshardham.svg"
+    },
+    {
+      "id": "cultures/american-indians-aztec",
+      "area": "cultures",
+      "name": "american-indians-aztec",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/american-indians-aztec.png",
+        "96": "/icons8-library/ios-filled/96/cultures/american-indians-aztec.png"
+      },
+      "source": "https://icons8.com/icons/set/american-indians-aztec--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/american-indians-aztec.svg"
+    },
+    {
+      "id": "cultures/american-indians-seminole",
+      "area": "cultures",
+      "name": "american-indians-seminole",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/american-indians-seminole.png",
+        "96": "/icons8-library/ios-filled/96/cultures/american-indians-seminole.png"
+      },
+      "source": "https://icons8.com/icons/set/american-indians-seminole--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/american-indians-seminole.svg"
+    },
+    {
+      "id": "cultures/angel-with-sword",
+      "area": "cultures",
+      "name": "angel-with-sword",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/angel-with-sword.png",
+        "96": "/icons8-library/ios-filled/96/cultures/angel-with-sword.png"
+      },
+      "source": "https://icons8.com/icons/set/angel-with-sword--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/angel-with-sword.svg"
+    },
+    {
+      "id": "cultures/angklung",
+      "area": "cultures",
+      "name": "angklung",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/angklung.png",
+        "96": "/icons8-library/ios-filled/96/cultures/angklung.png"
+      },
+      "source": "https://icons8.com/icons/set/angklung--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/angklung.svg"
+    },
+    {
+      "id": "cultures/ankh",
+      "area": "cultures",
+      "name": "ankh",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/ankh.png",
+        "96": "/icons8-library/ios-filled/96/cultures/ankh.png"
+      },
+      "source": "https://icons8.com/icons/set/ankh--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/ankh.svg"
+    },
+    {
+      "id": "cultures/anubis",
+      "area": "cultures",
+      "name": "anubis",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/anubis.png",
+        "96": "/icons8-library/ios-filled/96/cultures/anubis.png"
+      },
+      "source": "https://icons8.com/icons/set/anubis--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/anubis.svg"
+    },
+    {
+      "id": "cultures/asian-character",
+      "area": "cultures",
+      "name": "asian-character",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/asian-character.png",
+        "96": "/icons8-library/ios-filled/96/cultures/asian-character.png"
+      },
+      "source": "https://icons8.com/icons/set/asian-character--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/asian-character.svg"
+    },
+    {
+      "id": "cultures/asian-hat",
+      "area": "cultures",
+      "name": "asian-hat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/asian-hat.png",
+        "96": "/icons8-library/ios-filled/96/cultures/asian-hat.png"
+      },
+      "source": "https://icons8.com/icons/set/asian-hat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/asian-hat.svg"
+    },
+    {
+      "id": "cultures/aztec-headdress",
+      "area": "cultures",
+      "name": "aztec-headdress",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/aztec-headdress.png",
+        "96": "/icons8-library/ios-filled/96/cultures/aztec-headdress.png"
+      },
+      "source": "https://icons8.com/icons/set/aztec-headdress--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/aztec-headdress.svg"
+    },
+    {
+      "id": "cultures/aztec-warpaint",
+      "area": "cultures",
+      "name": "aztec-warpaint",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/aztec-warpaint.png",
+        "96": "/icons8-library/ios-filled/96/cultures/aztec-warpaint.png"
+      },
+      "source": "https://icons8.com/icons/set/aztec-warpaint--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/aztec-warpaint.svg"
+    },
+    {
+      "id": "cultures/bahai-star",
+      "area": "cultures",
+      "name": "bahai-star",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/bahai-star.png",
+        "96": "/icons8-library/ios-filled/96/cultures/bahai-star.png"
+      },
+      "source": "https://icons8.com/icons/set/bahai-star--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/bahai-star.svg"
+    },
+    {
+      "id": "cultures/balance-symbol",
+      "area": "cultures",
+      "name": "balance-symbol",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/balance-symbol.png",
+        "96": "/icons8-library/ios-filled/96/cultures/balance-symbol.png"
+      },
+      "source": "https://icons8.com/icons/set/balance-symbol--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/balance-symbol.svg"
+    },
+    {
+      "id": "cultures/bandore",
+      "area": "cultures",
+      "name": "bandore",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/bandore.png",
+        "96": "/icons8-library/ios-filled/96/cultures/bandore.png"
+      },
+      "source": "https://icons8.com/icons/set/bandore--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/bandore.svg"
+    },
+    {
+      "id": "cultures/basilica",
+      "area": "cultures",
+      "name": "basilica",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/basilica.png",
+        "96": "/icons8-library/ios-filled/96/cultures/basilica.png"
+      },
+      "source": "https://icons8.com/icons/set/basilica--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/basilica.svg"
+    },
+    {
+      "id": "cultures/batik",
+      "area": "cultures",
+      "name": "batik",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/batik.png",
+        "96": "/icons8-library/ios-filled/96/cultures/batik.png"
+      },
+      "source": "https://icons8.com/icons/set/batik--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/batik.svg"
+    },
+    {
+      "id": "cultures/bavarian-beer-mug",
+      "area": "cultures",
+      "name": "bavarian-beer-mug",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/bavarian-beer-mug.png",
+        "96": "/icons8-library/ios-filled/96/cultures/bavarian-beer-mug.png"
+      },
+      "source": "https://icons8.com/icons/set/bavarian-beer-mug--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/bavarian-beer-mug.svg"
+    },
+    {
+      "id": "cultures/beijing",
+      "area": "cultures",
+      "name": "beijing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/beijing.png",
+        "96": "/icons8-library/ios-filled/96/cultures/beijing.png"
+      },
+      "source": "https://icons8.com/icons/set/beijing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/beijing.svg"
+    },
+    {
+      "id": "cultures/beret",
+      "area": "cultures",
+      "name": "beret",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/beret.png",
+        "96": "/icons8-library/ios-filled/96/cultures/beret.png"
+      },
+      "source": "https://icons8.com/icons/set/beret--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/beret.svg"
+    },
+    {
+      "id": "cultures/berlin-tv-tower",
+      "area": "cultures",
+      "name": "berlin-tv-tower",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/berlin-tv-tower.png",
+        "96": "/icons8-library/ios-filled/96/cultures/berlin-tv-tower.png"
+      },
+      "source": "https://icons8.com/icons/set/berlin-tv-tower--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/berlin-tv-tower.svg"
+    },
+    {
+      "id": "cultures/billie-holiday",
+      "area": "cultures",
+      "name": "billie-holiday",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/billie-holiday.png",
+        "96": "/icons8-library/ios-filled/96/cultures/billie-holiday.png"
+      },
+      "source": "https://icons8.com/icons/set/billie-holiday--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/billie-holiday.svg"
+    },
+    {
+      "id": "cultures/bowler-hat",
+      "area": "cultures",
+      "name": "bowler-hat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/bowler-hat.png",
+        "96": "/icons8-library/ios-filled/96/cultures/bowler-hat.png"
+      },
+      "source": "https://icons8.com/icons/set/bowler-hat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/bowler-hat.svg"
+    },
+    {
+      "id": "cultures/brandenburg-gate",
+      "area": "cultures",
+      "name": "brandenburg-gate",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/brandenburg-gate.png",
+        "96": "/icons8-library/ios-filled/96/cultures/brandenburg-gate.png"
+      },
+      "source": "https://icons8.com/icons/set/brandenburg-gate--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/brandenburg-gate.svg"
+    },
+    {
+      "id": "cultures/brexit",
+      "area": "cultures",
+      "name": "brexit",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/brexit.png",
+        "96": "/icons8-library/ios-filled/96/cultures/brexit.png"
+      },
+      "source": "https://icons8.com/icons/set/brexit--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/brexit.svg"
+    },
+    {
+      "id": "cultures/buddha",
+      "area": "cultures",
+      "name": "buddha",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/buddha.png",
+        "96": "/icons8-library/ios-filled/96/cultures/buddha.png"
+      },
+      "source": "https://icons8.com/icons/set/buddha--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/buddha.svg"
+    },
+    {
+      "id": "cultures/burj-al-arab",
+      "area": "cultures",
+      "name": "burj-al-arab",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/burj-al-arab.png",
+        "96": "/icons8-library/ios-filled/96/cultures/burj-al-arab.png"
+      },
+      "source": "https://icons8.com/icons/set/burj-al-arab--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/burj-al-arab.svg"
+    },
+    {
+      "id": "cultures/california-tower",
+      "area": "cultures",
+      "name": "california-tower",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/california-tower.png",
+        "96": "/icons8-library/ios-filled/96/cultures/california-tower.png"
+      },
+      "source": "https://icons8.com/icons/set/california-tower--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/california-tower.svg"
+    },
+    {
+      "id": "cultures/cathedral-of-christ-the-saviour",
+      "area": "cultures",
+      "name": "cathedral-of-christ-the-saviour",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/cathedral-of-christ-the-saviour.png",
+        "96": "/icons8-library/ios-filled/96/cultures/cathedral-of-christ-the-saviour.png"
+      },
+      "source": "https://icons8.com/icons/set/cathedral-of-christ-the-saviour--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/cathedral-of-christ-the-saviour.svg"
+    },
+    {
+      "id": "cultures/cheburashka",
+      "area": "cultures",
+      "name": "cheburashka",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/cheburashka.png",
+        "96": "/icons8-library/ios-filled/96/cultures/cheburashka.png"
+      },
+      "source": "https://icons8.com/icons/set/cheburashka--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/cheburashka.svg"
+    },
+    {
+      "id": "cultures/chichen-itza",
+      "area": "cultures",
+      "name": "chichen-itza",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/chichen-itza.png",
+        "96": "/icons8-library/ios-filled/96/cultures/chichen-itza.png"
+      },
+      "source": "https://icons8.com/icons/set/chichen-itza--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/chichen-itza.svg"
+    },
+    {
+      "id": "cultures/coliseum",
+      "area": "cultures",
+      "name": "coliseum",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/coliseum.png",
+        "96": "/icons8-library/ios-filled/96/cultures/coliseum.png"
+      },
+      "source": "https://icons8.com/icons/set/coliseum--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/coliseum.svg"
+    },
+    {
+      "id": "cultures/cologne-cathedral",
+      "area": "cultures",
+      "name": "cologne-cathedral",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/cologne-cathedral.png",
+        "96": "/icons8-library/ios-filled/96/cultures/cologne-cathedral.png"
+      },
+      "source": "https://icons8.com/icons/set/cologne-cathedral--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/cologne-cathedral.svg"
+    },
+    {
+      "id": "cultures/colorado-state-capitol",
+      "area": "cultures",
+      "name": "colorado-state-capitol",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/colorado-state-capitol.png",
+        "96": "/icons8-library/ios-filled/96/cultures/colorado-state-capitol.png"
+      },
+      "source": "https://icons8.com/icons/set/colorado-state-capitol--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/colorado-state-capitol.svg"
+    },
+    {
+      "id": "cultures/coral-castle",
+      "area": "cultures",
+      "name": "coral-castle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/coral-castle.png",
+        "96": "/icons8-library/ios-filled/96/cultures/coral-castle.png"
+      },
+      "source": "https://icons8.com/icons/set/coral-castle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/coral-castle.svg"
+    },
+    {
+      "id": "cultures/cossack",
+      "area": "cultures",
+      "name": "cossack",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/cossack.png",
+        "96": "/icons8-library/ios-filled/96/cultures/cossack.png"
+      },
+      "source": "https://icons8.com/icons/set/cossack--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/cossack.svg"
+    },
+    {
+      "id": "cultures/courage-symbol",
+      "area": "cultures",
+      "name": "courage-symbol",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/courage-symbol.png",
+        "96": "/icons8-library/ios-filled/96/cultures/courage-symbol.png"
+      },
+      "source": "https://icons8.com/icons/set/courage-symbol--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/courage-symbol.svg"
+    },
+    {
+      "id": "cultures/croissant",
+      "area": "cultures",
+      "name": "croissant",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/croissant.png",
+        "96": "/icons8-library/ios-filled/96/cultures/croissant.png"
+      },
+      "source": "https://icons8.com/icons/set/croissant--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/croissant.svg"
+    },
+    {
+      "id": "cultures/cross",
+      "area": "cultures",
+      "name": "cross",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/cross.png",
+        "96": "/icons8-library/ios-filled/96/cultures/cross.png"
+      },
+      "source": "https://icons8.com/icons/set/cross--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/cross.svg"
+    },
+    {
+      "id": "cultures/crown-of-thorns",
+      "area": "cultures",
+      "name": "crown-of-thorns",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/crown-of-thorns.png",
+        "96": "/icons8-library/ios-filled/96/cultures/crown-of-thorns.png"
+      },
+      "source": "https://icons8.com/icons/set/crown-of-thorns--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/crown-of-thorns.svg"
+    },
+    {
+      "id": "cultures/dali",
+      "area": "cultures",
+      "name": "dali",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/dali.png",
+        "96": "/icons8-library/ios-filled/96/cultures/dali.png"
+      },
+      "source": "https://icons8.com/icons/set/dali--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/dali.svg"
+    },
+    {
+      "id": "cultures/daruma-doll",
+      "area": "cultures",
+      "name": "daruma-doll",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/daruma-doll.png",
+        "96": "/icons8-library/ios-filled/96/cultures/daruma-doll.png"
+      },
+      "source": "https://icons8.com/icons/set/daruma-doll--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/daruma-doll.svg"
+    },
+    {
+      "id": "cultures/day-of-the-dead",
+      "area": "cultures",
+      "name": "day-of-the-dead",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/day-of-the-dead.png",
+        "96": "/icons8-library/ios-filled/96/cultures/day-of-the-dead.png"
+      },
+      "source": "https://icons8.com/icons/set/day-of-the-dead--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/day-of-the-dead.svg"
+    },
+    {
+      "id": "cultures/dharmacakra",
+      "area": "cultures",
+      "name": "dharmacakra",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/dharmacakra.png",
+        "96": "/icons8-library/ios-filled/96/cultures/dharmacakra.png"
+      },
+      "source": "https://icons8.com/icons/set/dharmacakra--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/dharmacakra.svg"
+    },
+    {
+      "id": "cultures/dharmachakra",
+      "area": "cultures",
+      "name": "dharmachakra",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/dharmachakra.png",
+        "96": "/icons8-library/ios-filled/96/cultures/dharmachakra.png"
+      },
+      "source": "https://icons8.com/icons/set/dharmachakra--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/dharmachakra.svg"
+    },
+    {
+      "id": "cultures/easel",
+      "area": "cultures",
+      "name": "easel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/easel.png",
+        "96": "/icons8-library/ios-filled/96/cultures/easel.png"
+      },
+      "source": "https://icons8.com/icons/set/easel--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/easel.svg"
+    },
+    {
+      "id": "cultures/edvard-munch",
+      "area": "cultures",
+      "name": "edvard-munch",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/edvard-munch.png",
+        "96": "/icons8-library/ios-filled/96/cultures/edvard-munch.png"
+      },
+      "source": "https://icons8.com/icons/set/edvard-munch--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/edvard-munch.svg"
+    },
+    {
+      "id": "cultures/eiffel-tower",
+      "area": "cultures",
+      "name": "eiffel-tower",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/eiffel-tower.png",
+        "96": "/icons8-library/ios-filled/96/cultures/eiffel-tower.png"
+      },
+      "source": "https://icons8.com/icons/set/eiffel-tower--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/eiffel-tower.svg"
+    },
+    {
+      "id": "cultures/emirati-traditional-coffee-pot",
+      "area": "cultures",
+      "name": "emirati-traditional-coffee-pot",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/emirati-traditional-coffee-pot.png",
+        "96": "/icons8-library/ios-filled/96/cultures/emirati-traditional-coffee-pot.png"
+      },
+      "source": "https://icons8.com/icons/set/emirati-traditional-coffee-pot--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/emirati-traditional-coffee-pot.svg"
+    },
+    {
+      "id": "cultures/fan-2",
+      "area": "cultures",
+      "name": "fan-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/fan-2.png",
+        "96": "/icons8-library/ios-filled/96/cultures/fan-2.png"
+      },
+      "source": "https://icons8.com/icons/set/fan-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/fan-2.svg"
+    },
+    {
+      "id": "cultures/faneuil-hall",
+      "area": "cultures",
+      "name": "faneuil-hall",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/faneuil-hall.png",
+        "96": "/icons8-library/ios-filled/96/cultures/faneuil-hall.png"
+      },
+      "source": "https://icons8.com/icons/set/faneuil-hall--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/faneuil-hall.svg"
+    },
+    {
+      "id": "cultures/feather",
+      "area": "cultures",
+      "name": "feather",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/feather.png",
+        "96": "/icons8-library/ios-filled/96/cultures/feather.png"
+      },
+      "source": "https://icons8.com/icons/set/feather--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/feather.svg"
+    },
+    {
+      "id": "cultures/frida-kahlo",
+      "area": "cultures",
+      "name": "frida-kahlo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/frida-kahlo.png",
+        "96": "/icons8-library/ios-filled/96/cultures/frida-kahlo.png"
+      },
+      "source": "https://icons8.com/icons/set/frida-kahlo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/frida-kahlo.svg"
+    },
+    {
+      "id": "cultures/gateway-of-india",
+      "area": "cultures",
+      "name": "gateway-of-india",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/gateway-of-india.png",
+        "96": "/icons8-library/ios-filled/96/cultures/gateway-of-india.png"
+      },
+      "source": "https://icons8.com/icons/set/gateway-of-india--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/gateway-of-india.svg"
+    },
+    {
+      "id": "cultures/geisha",
+      "area": "cultures",
+      "name": "geisha",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/geisha.png",
+        "96": "/icons8-library/ios-filled/96/cultures/geisha.png"
+      },
+      "source": "https://icons8.com/icons/set/geisha--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/geisha.svg"
+    },
+    {
+      "id": "cultures/german-hat",
+      "area": "cultures",
+      "name": "german-hat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/german-hat.png",
+        "96": "/icons8-library/ios-filled/96/cultures/german-hat.png"
+      },
+      "source": "https://icons8.com/icons/set/german-hat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/german-hat.svg"
+    },
+    {
+      "id": "cultures/german-house",
+      "area": "cultures",
+      "name": "german-house",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/german-house.png",
+        "96": "/icons8-library/ios-filled/96/cultures/german-house.png"
+      },
+      "source": "https://icons8.com/icons/set/german-house--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/german-house.svg"
+    },
+    {
+      "id": "cultures/gong",
+      "area": "cultures",
+      "name": "gong",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/gong.png",
+        "96": "/icons8-library/ios-filled/96/cultures/gong.png"
+      },
+      "source": "https://icons8.com/icons/set/gong--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/gong.svg"
+    },
+    {
+      "id": "cultures/grand-canyon",
+      "area": "cultures",
+      "name": "grand-canyon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/grand-canyon.png",
+        "96": "/icons8-library/ios-filled/96/cultures/grand-canyon.png"
+      },
+      "source": "https://icons8.com/icons/set/grand-canyon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/grand-canyon.svg"
+    },
+    {
+      "id": "cultures/graumans-chinese-theatre",
+      "area": "cultures",
+      "name": "graumans-chinese-theatre",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/graumans-chinese-theatre.png",
+        "96": "/icons8-library/ios-filled/96/cultures/graumans-chinese-theatre.png"
+      },
+      "source": "https://icons8.com/icons/set/graumans-chinese-theatre--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/graumans-chinese-theatre.svg"
+    },
+    {
+      "id": "cultures/great-wall",
+      "area": "cultures",
+      "name": "great-wall",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/great-wall.png",
+        "96": "/icons8-library/ios-filled/96/cultures/great-wall.png"
+      },
+      "source": "https://icons8.com/icons/set/great-wall--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/great-wall.svg"
+    },
+    {
+      "id": "cultures/greek-pillar-base",
+      "area": "cultures",
+      "name": "greek-pillar-base",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/greek-pillar-base.png",
+        "96": "/icons8-library/ios-filled/96/cultures/greek-pillar-base.png"
+      },
+      "source": "https://icons8.com/icons/set/greek-pillar-base--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/greek-pillar-base.svg"
+    },
+    {
+      "id": "cultures/guinness-beer",
+      "area": "cultures",
+      "name": "guinness-beer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/guinness-beer.png",
+        "96": "/icons8-library/ios-filled/96/cultures/guinness-beer.png"
+      },
+      "source": "https://icons8.com/icons/set/guinness-beer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/guinness-beer.svg"
+    },
+    {
+      "id": "cultures/halo",
+      "area": "cultures",
+      "name": "halo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/halo.png",
+        "96": "/icons8-library/ios-filled/96/cultures/halo.png"
+      },
+      "source": "https://icons8.com/icons/set/halo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/halo.svg"
+    },
+    {
+      "id": "cultures/hand-poking-tool",
+      "area": "cultures",
+      "name": "hand-poking-tool",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/hand-poking-tool.png",
+        "96": "/icons8-library/ios-filled/96/cultures/hand-poking-tool.png"
+      },
+      "source": "https://icons8.com/icons/set/hand-poking-tool--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/hand-poking-tool.svg"
+    },
+    {
+      "id": "cultures/hanukkah-gelt",
+      "area": "cultures",
+      "name": "hanukkah-gelt",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/hanukkah-gelt.png",
+        "96": "/icons8-library/ios-filled/96/cultures/hanukkah-gelt.png"
+      },
+      "source": "https://icons8.com/icons/set/hanukkah-gelt--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/hanukkah-gelt.svg"
+    },
+    {
+      "id": "cultures/hanukkah-glass",
+      "area": "cultures",
+      "name": "hanukkah-glass",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/hanukkah-glass.png",
+        "96": "/icons8-library/ios-filled/96/cultures/hanukkah-glass.png"
+      },
+      "source": "https://icons8.com/icons/set/hanukkah-glass--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/hanukkah-glass.svg"
+    },
+    {
+      "id": "cultures/hanukkah",
+      "area": "cultures",
+      "name": "hanukkah",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/hanukkah.png",
+        "96": "/icons8-library/ios-filled/96/cultures/hanukkah.png"
+      },
+      "source": "https://icons8.com/icons/set/hanukkah--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/hanukkah.svg"
+    },
+    {
+      "id": "cultures/hindu-swastik",
+      "area": "cultures",
+      "name": "hindu-swastik",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/hindu-swastik.png",
+        "96": "/icons8-library/ios-filled/96/cultures/hindu-swastik.png"
+      },
+      "source": "https://icons8.com/icons/set/hindu-swastik--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/hindu-swastik.svg"
+    },
+    {
+      "id": "cultures/indian-hat",
+      "area": "cultures",
+      "name": "indian-hat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/indian-hat.png",
+        "96": "/icons8-library/ios-filled/96/cultures/indian-hat.png"
+      },
+      "source": "https://icons8.com/icons/set/indian-hat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/indian-hat.svg"
+    },
+    {
+      "id": "cultures/iolani-palace",
+      "area": "cultures",
+      "name": "iolani-palace",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/iolani-palace.png",
+        "96": "/icons8-library/ios-filled/96/cultures/iolani-palace.png"
+      },
+      "source": "https://icons8.com/icons/set/iolani-palace--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/iolani-palace.svg"
+    },
+    {
+      "id": "cultures/jamon",
+      "area": "cultures",
+      "name": "jamon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/jamon.png",
+        "96": "/icons8-library/ios-filled/96/cultures/jamon.png"
+      },
+      "source": "https://icons8.com/icons/set/jamon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/jamon.svg"
+    },
+    {
+      "id": "cultures/jantar-mantar",
+      "area": "cultures",
+      "name": "jantar-mantar",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/jantar-mantar.png",
+        "96": "/icons8-library/ios-filled/96/cultures/jantar-mantar.png"
+      },
+      "source": "https://icons8.com/icons/set/jantar-mantar--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/jantar-mantar.svg"
+    },
+    {
+      "id": "cultures/katana",
+      "area": "cultures",
+      "name": "katana",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/katana.png",
+        "96": "/icons8-library/ios-filled/96/cultures/katana.png"
+      },
+      "source": "https://icons8.com/icons/set/katana--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/katana.svg"
+    },
+    {
+      "id": "cultures/kawaii-broccoli--v2",
+      "area": "cultures",
+      "name": "kawaii-broccoli--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/kawaii-broccoli--v2.png",
+        "96": "/icons8-library/ios-filled/96/cultures/kawaii-broccoli--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/kawaii-broccoli--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/kawaii-broccoli--v2.svg"
+    },
+    {
+      "id": "cultures/kawaii-coffee",
+      "area": "cultures",
+      "name": "kawaii-coffee",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/kawaii-coffee.png",
+        "96": "/icons8-library/ios-filled/96/cultures/kawaii-coffee.png"
+      },
+      "source": "https://icons8.com/icons/set/kawaii-coffee--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/kawaii-coffee.svg"
+    },
+    {
+      "id": "cultures/kawaii-croissant--v2",
+      "area": "cultures",
+      "name": "kawaii-croissant--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/kawaii-croissant--v2.png",
+        "96": "/icons8-library/ios-filled/96/cultures/kawaii-croissant--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/kawaii-croissant--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/kawaii-croissant--v2.svg"
+    },
+    {
+      "id": "cultures/kawaii-croissant",
+      "area": "cultures",
+      "name": "kawaii-croissant",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/kawaii-croissant.png",
+        "96": "/icons8-library/ios-filled/96/cultures/kawaii-croissant.png"
+      },
+      "source": "https://icons8.com/icons/set/kawaii-croissant--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/kawaii-croissant.svg"
+    },
+    {
+      "id": "cultures/kawaii-cupcake",
+      "area": "cultures",
+      "name": "kawaii-cupcake",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/kawaii-cupcake.png",
+        "96": "/icons8-library/ios-filled/96/cultures/kawaii-cupcake.png"
+      },
+      "source": "https://icons8.com/icons/set/kawaii-cupcake--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/kawaii-cupcake.svg"
+    },
+    {
+      "id": "cultures/kawaii-egg",
+      "area": "cultures",
+      "name": "kawaii-egg",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/kawaii-egg.png",
+        "96": "/icons8-library/ios-filled/96/cultures/kawaii-egg.png"
+      },
+      "source": "https://icons8.com/icons/set/kawaii-egg--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/kawaii-egg.svg"
+    },
+    {
+      "id": "cultures/kawaii-french-fries",
+      "area": "cultures",
+      "name": "kawaii-french-fries",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/kawaii-french-fries.png",
+        "96": "/icons8-library/ios-filled/96/cultures/kawaii-french-fries.png"
+      },
+      "source": "https://icons8.com/icons/set/kawaii-french-fries--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/kawaii-french-fries.svg"
+    },
+    {
+      "id": "cultures/kawaii-ice-cream",
+      "area": "cultures",
+      "name": "kawaii-ice-cream",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/kawaii-ice-cream.png",
+        "96": "/icons8-library/ios-filled/96/cultures/kawaii-ice-cream.png"
+      },
+      "source": "https://icons8.com/icons/set/kawaii-ice-cream--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/kawaii-ice-cream.svg"
+    },
+    {
+      "id": "cultures/kawaii-jam",
+      "area": "cultures",
+      "name": "kawaii-jam",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/kawaii-jam.png",
+        "96": "/icons8-library/ios-filled/96/cultures/kawaii-jam.png"
+      },
+      "source": "https://icons8.com/icons/set/kawaii-jam--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/kawaii-jam.svg"
+    },
+    {
+      "id": "cultures/kawaii-milk--v2",
+      "area": "cultures",
+      "name": "kawaii-milk--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/kawaii-milk--v2.png",
+        "96": "/icons8-library/ios-filled/96/cultures/kawaii-milk--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/kawaii-milk--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/kawaii-milk--v2.svg"
+    },
+    {
+      "id": "cultures/kawaii-milk",
+      "area": "cultures",
+      "name": "kawaii-milk",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/kawaii-milk.png",
+        "96": "/icons8-library/ios-filled/96/cultures/kawaii-milk.png"
+      },
+      "source": "https://icons8.com/icons/set/kawaii-milk--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/kawaii-milk.svg"
+    },
+    {
+      "id": "cultures/kawaii-noodle--v2",
+      "area": "cultures",
+      "name": "kawaii-noodle--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/kawaii-noodle--v2.png",
+        "96": "/icons8-library/ios-filled/96/cultures/kawaii-noodle--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/kawaii-noodle--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/kawaii-noodle--v2.svg"
+    },
+    {
+      "id": "cultures/kawaii-noodle",
+      "area": "cultures",
+      "name": "kawaii-noodle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/kawaii-noodle.png",
+        "96": "/icons8-library/ios-filled/96/cultures/kawaii-noodle.png"
+      },
+      "source": "https://icons8.com/icons/set/kawaii-noodle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/kawaii-noodle.svg"
+    },
+    {
+      "id": "cultures/kawaii-pizza",
+      "area": "cultures",
+      "name": "kawaii-pizza",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/kawaii-pizza.png",
+        "96": "/icons8-library/ios-filled/96/cultures/kawaii-pizza.png"
+      },
+      "source": "https://icons8.com/icons/set/kawaii-pizza--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/kawaii-pizza.svg"
+    },
+    {
+      "id": "cultures/kawaii-shellfish",
+      "area": "cultures",
+      "name": "kawaii-shellfish",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/kawaii-shellfish.png",
+        "96": "/icons8-library/ios-filled/96/cultures/kawaii-shellfish.png"
+      },
+      "source": "https://icons8.com/icons/set/kawaii-shellfish--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/kawaii-shellfish.svg"
+    },
+    {
+      "id": "cultures/kawaii-soda",
+      "area": "cultures",
+      "name": "kawaii-soda",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/kawaii-soda.png",
+        "96": "/icons8-library/ios-filled/96/cultures/kawaii-soda.png"
+      },
+      "source": "https://icons8.com/icons/set/kawaii-soda--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/kawaii-soda.svg"
+    },
+    {
+      "id": "cultures/kawaii-steak",
+      "area": "cultures",
+      "name": "kawaii-steak",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/kawaii-steak.png",
+        "96": "/icons8-library/ios-filled/96/cultures/kawaii-steak.png"
+      },
+      "source": "https://icons8.com/icons/set/kawaii-steak--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/kawaii-steak.svg"
+    },
+    {
+      "id": "cultures/kawaii-sushi",
+      "area": "cultures",
+      "name": "kawaii-sushi",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/kawaii-sushi.png",
+        "96": "/icons8-library/ios-filled/96/cultures/kawaii-sushi.png"
+      },
+      "source": "https://icons8.com/icons/set/kawaii-sushi--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/kawaii-sushi.svg"
+    },
+    {
+      "id": "cultures/kawaii-taco",
+      "area": "cultures",
+      "name": "kawaii-taco",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/kawaii-taco.png",
+        "96": "/icons8-library/ios-filled/96/cultures/kawaii-taco.png"
+      },
+      "source": "https://icons8.com/icons/set/kawaii-taco--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/kawaii-taco.svg"
+    },
+    {
+      "id": "cultures/kimono",
+      "area": "cultures",
+      "name": "kimono",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/kimono.png",
+        "96": "/icons8-library/ios-filled/96/cultures/kimono.png"
+      },
+      "source": "https://icons8.com/icons/set/kimono--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/kimono.svg"
+    },
+    {
+      "id": "cultures/kippah",
+      "area": "cultures",
+      "name": "kippah",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/kippah.png",
+        "96": "/icons8-library/ios-filled/96/cultures/kippah.png"
+      },
+      "source": "https://icons8.com/icons/set/kippah--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/kippah.svg"
+    },
+    {
+      "id": "cultures/koi-fish",
+      "area": "cultures",
+      "name": "koi-fish",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/koi-fish.png",
+        "96": "/icons8-library/ios-filled/96/cultures/koi-fish.png"
+      },
+      "source": "https://icons8.com/icons/set/koi-fish--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/koi-fish.svg"
+    },
+    {
+      "id": "cultures/kokoshnik",
+      "area": "cultures",
+      "name": "kokoshnik",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/kokoshnik.png",
+        "96": "/icons8-library/ios-filled/96/cultures/kokoshnik.png"
+      },
+      "source": "https://icons8.com/icons/set/kokoshnik--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/kokoshnik.svg"
+    },
+    {
+      "id": "cultures/koran",
+      "area": "cultures",
+      "name": "koran",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/koran.png",
+        "96": "/icons8-library/ios-filled/96/cultures/koran.png"
+      },
+      "source": "https://icons8.com/icons/set/koran--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/koran.svg"
+    },
+    {
+      "id": "cultures/lantern",
+      "area": "cultures",
+      "name": "lantern",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/lantern.png",
+        "96": "/icons8-library/ios-filled/96/cultures/lantern.png"
+      },
+      "source": "https://icons8.com/icons/set/lantern--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/lantern.svg"
+    },
+    {
+      "id": "cultures/lilith-symbol",
+      "area": "cultures",
+      "name": "lilith-symbol",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/lilith-symbol.png",
+        "96": "/icons8-library/ios-filled/96/cultures/lilith-symbol.png"
+      },
+      "source": "https://icons8.com/icons/set/lilith-symbol--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/lilith-symbol.svg"
+    },
+    {
+      "id": "cultures/lotus-temple",
+      "area": "cultures",
+      "name": "lotus-temple",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/lotus-temple.png",
+        "96": "/icons8-library/ios-filled/96/cultures/lotus-temple.png"
+      },
+      "source": "https://icons8.com/icons/set/lotus-temple--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/lotus-temple.svg"
+    },
+    {
+      "id": "cultures/louvre-pyramid",
+      "area": "cultures",
+      "name": "louvre-pyramid",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/louvre-pyramid.png",
+        "96": "/icons8-library/ios-filled/96/cultures/louvre-pyramid.png"
+      },
+      "source": "https://icons8.com/icons/set/louvre-pyramid--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/louvre-pyramid.svg"
+    },
+    {
+      "id": "cultures/lucifer-sigil",
+      "area": "cultures",
+      "name": "lucifer-sigil",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/lucifer-sigil.png",
+        "96": "/icons8-library/ios-filled/96/cultures/lucifer-sigil.png"
+      },
+      "source": "https://icons8.com/icons/set/lucifer-sigil--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/lucifer-sigil.svg"
+    },
+    {
+      "id": "cultures/lulav",
+      "area": "cultures",
+      "name": "lulav",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/lulav.png",
+        "96": "/icons8-library/ios-filled/96/cultures/lulav.png"
+      },
+      "source": "https://icons8.com/icons/set/lulav--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/lulav.svg"
+    },
+    {
+      "id": "cultures/magritte",
+      "area": "cultures",
+      "name": "magritte",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/magritte.png",
+        "96": "/icons8-library/ios-filled/96/cultures/magritte.png"
+      },
+      "source": "https://icons8.com/icons/set/magritte--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/magritte.svg"
+    },
+    {
+      "id": "cultures/maharashtra-state",
+      "area": "cultures",
+      "name": "maharashtra-state",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/maharashtra-state.png",
+        "96": "/icons8-library/ios-filled/96/cultures/maharashtra-state.png"
+      },
+      "source": "https://icons8.com/icons/set/maharashtra-state--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/maharashtra-state.svg"
+    },
+    {
+      "id": "cultures/mandala",
+      "area": "cultures",
+      "name": "mandala",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/mandala.png",
+        "96": "/icons8-library/ios-filled/96/cultures/mandala.png"
+      },
+      "source": "https://icons8.com/icons/set/mandala--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/mandala.svg"
+    },
+    {
+      "id": "cultures/manga",
+      "area": "cultures",
+      "name": "manga",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/manga.png",
+        "96": "/icons8-library/ios-filled/96/cultures/manga.png"
+      },
+      "source": "https://icons8.com/icons/set/manga--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/manga.svg"
+    },
+    {
+      "id": "cultures/mayan-sculpture",
+      "area": "cultures",
+      "name": "mayan-sculpture",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/mayan-sculpture.png",
+        "96": "/icons8-library/ios-filled/96/cultures/mayan-sculpture.png"
+      },
+      "source": "https://icons8.com/icons/set/mayan-sculpture--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/mayan-sculpture.svg"
+    },
+    {
+      "id": "cultures/menorah",
+      "area": "cultures",
+      "name": "menorah",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/menorah.png",
+        "96": "/icons8-library/ios-filled/96/cultures/menorah.png"
+      },
+      "source": "https://icons8.com/icons/set/menorah--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/menorah.svg"
+    },
+    {
+      "id": "cultures/mexican--v2",
+      "area": "cultures",
+      "name": "mexican--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/mexican--v2.png",
+        "96": "/icons8-library/ios-filled/96/cultures/mexican--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/mexican--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/mexican--v2.svg"
+    },
+    {
+      "id": "cultures/mexican",
+      "area": "cultures",
+      "name": "mexican",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/mexican.png",
+        "96": "/icons8-library/ios-filled/96/cultures/mexican.png"
+      },
+      "source": "https://icons8.com/icons/set/mexican--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/mexican.svg"
+    },
+    {
+      "id": "cultures/mezuzah",
+      "area": "cultures",
+      "name": "mezuzah",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/mezuzah.png",
+        "96": "/icons8-library/ios-filled/96/cultures/mezuzah.png"
+      },
+      "source": "https://icons8.com/icons/set/mezuzah--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/mezuzah.svg"
+    },
+    {
+      "id": "cultures/modern-art",
+      "area": "cultures",
+      "name": "modern-art",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/modern-art.png",
+        "96": "/icons8-library/ios-filled/96/cultures/modern-art.png"
+      },
+      "source": "https://icons8.com/icons/set/modern-art--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/modern-art.svg"
+    },
+    {
+      "id": "cultures/modern-hookah",
+      "area": "cultures",
+      "name": "modern-hookah",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/modern-hookah.png",
+        "96": "/icons8-library/ios-filled/96/cultures/modern-hookah.png"
+      },
+      "source": "https://icons8.com/icons/set/modern-hookah--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/modern-hookah.svg"
+    },
+    {
+      "id": "cultures/moscow-kremlin",
+      "area": "cultures",
+      "name": "moscow-kremlin",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/moscow-kremlin.png",
+        "96": "/icons8-library/ios-filled/96/cultures/moscow-kremlin.png"
+      },
+      "source": "https://icons8.com/icons/set/moscow-kremlin--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/moscow-kremlin.svg"
+    },
+    {
+      "id": "cultures/munich-cathedral",
+      "area": "cultures",
+      "name": "munich-cathedral",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/munich-cathedral.png",
+        "96": "/icons8-library/ios-filled/96/cultures/munich-cathedral.png"
+      },
+      "source": "https://icons8.com/icons/set/munich-cathedral--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/munich-cathedral.svg"
+    },
+    {
+      "id": "cultures/neil-gaiman",
+      "area": "cultures",
+      "name": "neil-gaiman",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/neil-gaiman.png",
+        "96": "/icons8-library/ios-filled/96/cultures/neil-gaiman.png"
+      },
+      "source": "https://icons8.com/icons/set/neil-gaiman--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/neil-gaiman.svg"
+    },
+    {
+      "id": "cultures/ninja",
+      "area": "cultures",
+      "name": "ninja",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/ninja.png",
+        "96": "/icons8-library/ios-filled/96/cultures/ninja.png"
+      },
+      "source": "https://icons8.com/icons/set/ninja--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/ninja.svg"
+    },
+    {
+      "id": "cultures/notre-dame",
+      "area": "cultures",
+      "name": "notre-dame",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/notre-dame.png",
+        "96": "/icons8-library/ios-filled/96/cultures/notre-dame.png"
+      },
+      "source": "https://icons8.com/icons/set/notre-dame--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/notre-dame.svg"
+    },
+    {
+      "id": "cultures/origami",
+      "area": "cultures",
+      "name": "origami",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/origami.png",
+        "96": "/icons8-library/ios-filled/96/cultures/origami.png"
+      },
+      "source": "https://icons8.com/icons/set/origami--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/origami.svg"
+    },
+    {
+      "id": "cultures/orthodox-cross",
+      "area": "cultures",
+      "name": "orthodox-cross",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/orthodox-cross.png",
+        "96": "/icons8-library/ios-filled/96/cultures/orthodox-cross.png"
+      },
+      "source": "https://icons8.com/icons/set/orthodox-cross--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/orthodox-cross.svg"
+    },
+    {
+      "id": "cultures/orthodox-priest",
+      "area": "cultures",
+      "name": "orthodox-priest",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/orthodox-priest.png",
+        "96": "/icons8-library/ios-filled/96/cultures/orthodox-priest.png"
+      },
+      "source": "https://icons8.com/icons/set/orthodox-priest--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/orthodox-priest.svg"
+    },
+    {
+      "id": "cultures/paisley",
+      "area": "cultures",
+      "name": "paisley",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/paisley.png",
+        "96": "/icons8-library/ios-filled/96/cultures/paisley.png"
+      },
+      "source": "https://icons8.com/icons/set/paisley--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/paisley.svg"
+    },
+    {
+      "id": "cultures/patriarchal-cross",
+      "area": "cultures",
+      "name": "patriarchal-cross",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/patriarchal-cross.png",
+        "96": "/icons8-library/ios-filled/96/cultures/patriarchal-cross.png"
+      },
+      "source": "https://icons8.com/icons/set/patriarchal-cross--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/patriarchal-cross.svg"
+    },
+    {
+      "id": "cultures/peace-pigeon",
+      "area": "cultures",
+      "name": "peace-pigeon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/peace-pigeon.png",
+        "96": "/icons8-library/ios-filled/96/cultures/peace-pigeon.png"
+      },
+      "source": "https://icons8.com/icons/set/peace-pigeon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/peace-pigeon.svg"
+    },
+    {
+      "id": "cultures/peace-pipe",
+      "area": "cultures",
+      "name": "peace-pipe",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/peace-pipe.png",
+        "96": "/icons8-library/ios-filled/96/cultures/peace-pipe.png"
+      },
+      "source": "https://icons8.com/icons/set/peace-pipe--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/peace-pipe.svg"
+    },
+    {
+      "id": "cultures/pelmen",
+      "area": "cultures",
+      "name": "pelmen",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/pelmen.png",
+        "96": "/icons8-library/ios-filled/96/cultures/pelmen.png"
+      },
+      "source": "https://icons8.com/icons/set/pelmen--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/pelmen.svg"
+    },
+    {
+      "id": "cultures/pentagram-devil",
+      "area": "cultures",
+      "name": "pentagram-devil",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/pentagram-devil.png",
+        "96": "/icons8-library/ios-filled/96/cultures/pentagram-devil.png"
+      },
+      "source": "https://icons8.com/icons/set/pentagram-devil--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/pentagram-devil.svg"
+    },
+    {
+      "id": "cultures/perseverance-symbol",
+      "area": "cultures",
+      "name": "perseverance-symbol",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/perseverance-symbol.png",
+        "96": "/icons8-library/ios-filled/96/cultures/perseverance-symbol.png"
+      },
+      "source": "https://icons8.com/icons/set/perseverance-symbol--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/perseverance-symbol.svg"
+    },
+    {
+      "id": "cultures/picasso",
+      "area": "cultures",
+      "name": "picasso",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/picasso.png",
+        "96": "/icons8-library/ios-filled/96/cultures/picasso.png"
+      },
+      "source": "https://icons8.com/icons/set/picasso--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/picasso.svg"
+    },
+    {
+      "id": "cultures/prayer",
+      "area": "cultures",
+      "name": "prayer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/prayer.png",
+        "96": "/icons8-library/ios-filled/96/cultures/prayer.png"
+      },
+      "source": "https://icons8.com/icons/set/prayer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/prayer.svg"
+    },
+    {
+      "id": "cultures/praying-beads",
+      "area": "cultures",
+      "name": "praying-beads",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/praying-beads.png",
+        "96": "/icons8-library/ios-filled/96/cultures/praying-beads.png"
+      },
+      "source": "https://icons8.com/icons/set/praying-beads--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/praying-beads.svg"
+    },
+    {
+      "id": "cultures/praying-man",
+      "area": "cultures",
+      "name": "praying-man",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/praying-man.png",
+        "96": "/icons8-library/ios-filled/96/cultures/praying-man.png"
+      },
+      "source": "https://icons8.com/icons/set/praying-man--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/praying-man.svg"
+    },
+    {
+      "id": "cultures/pyramids",
+      "area": "cultures",
+      "name": "pyramids",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/pyramids.png",
+        "96": "/icons8-library/ios-filled/96/cultures/pyramids.png"
+      },
+      "source": "https://icons8.com/icons/set/pyramids--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/pyramids.svg"
+    },
+    {
+      "id": "cultures/qibla-direction",
+      "area": "cultures",
+      "name": "qibla-direction",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/qibla-direction.png",
+        "96": "/icons8-library/ios-filled/96/cultures/qibla-direction.png"
+      },
+      "source": "https://icons8.com/icons/set/qibla-direction--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/qibla-direction.svg"
+    },
+    {
+      "id": "cultures/queens-guard",
+      "area": "cultures",
+      "name": "queens-guard",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/queens-guard.png",
+        "96": "/icons8-library/ios-filled/96/cultures/queens-guard.png"
+      },
+      "source": "https://icons8.com/icons/set/queens-guard--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/queens-guard.svg"
+    },
+    {
+      "id": "cultures/ramadan",
+      "area": "cultures",
+      "name": "ramadan",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/ramadan.png",
+        "96": "/icons8-library/ios-filled/96/cultures/ramadan.png"
+      },
+      "source": "https://icons8.com/icons/set/ramadan--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/ramadan.svg"
+    },
+    {
+      "id": "cultures/red-fort",
+      "area": "cultures",
+      "name": "red-fort",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/red-fort.png",
+        "96": "/icons8-library/ios-filled/96/cultures/red-fort.png"
+      },
+      "source": "https://icons8.com/icons/set/red-fort--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/red-fort.svg"
+    },
+    {
+      "id": "cultures/reichstag",
+      "area": "cultures",
+      "name": "reichstag",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/reichstag.png",
+        "96": "/icons8-library/ios-filled/96/cultures/reichstag.png"
+      },
+      "source": "https://icons8.com/icons/set/reichstag--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/reichstag.svg"
+    },
+    {
+      "id": "cultures/republican",
+      "area": "cultures",
+      "name": "republican",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/republican.png",
+        "96": "/icons8-library/ios-filled/96/cultures/republican.png"
+      },
+      "source": "https://icons8.com/icons/set/republican--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/republican.svg"
+    },
+    {
+      "id": "cultures/rodeo",
+      "area": "cultures",
+      "name": "rodeo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/rodeo.png",
+        "96": "/icons8-library/ios-filled/96/cultures/rodeo.png"
+      },
+      "source": "https://icons8.com/icons/set/rodeo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/rodeo.svg"
+    },
+    {
+      "id": "cultures/ruins",
+      "area": "cultures",
+      "name": "ruins",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/ruins.png",
+        "96": "/icons8-library/ios-filled/96/cultures/ruins.png"
+      },
+      "source": "https://icons8.com/icons/set/ruins--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/ruins.svg"
+    },
+    {
+      "id": "cultures/sagrada-familia",
+      "area": "cultures",
+      "name": "sagrada-familia",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/sagrada-familia.png",
+        "96": "/icons8-library/ios-filled/96/cultures/sagrada-familia.png"
+      },
+      "source": "https://icons8.com/icons/set/sagrada-familia--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/sagrada-familia.svg"
+    },
+    {
+      "id": "cultures/salmon-sushi",
+      "area": "cultures",
+      "name": "salmon-sushi",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/salmon-sushi.png",
+        "96": "/icons8-library/ios-filled/96/cultures/salmon-sushi.png"
+      },
+      "source": "https://icons8.com/icons/set/salmon-sushi--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/salmon-sushi.svg"
+    },
+    {
+      "id": "cultures/seed-of-life",
+      "area": "cultures",
+      "name": "seed-of-life",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/seed-of-life.png",
+        "96": "/icons8-library/ios-filled/96/cultures/seed-of-life.png"
+      },
+      "source": "https://icons8.com/icons/set/seed-of-life--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/seed-of-life.svg"
+    },
+    {
+      "id": "cultures/seminole-headdress",
+      "area": "cultures",
+      "name": "seminole-headdress",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/seminole-headdress.png",
+        "96": "/icons8-library/ios-filled/96/cultures/seminole-headdress.png"
+      },
+      "source": "https://icons8.com/icons/set/seminole-headdress--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/seminole-headdress.svg"
+    },
+    {
+      "id": "cultures/seminole-warpaint",
+      "area": "cultures",
+      "name": "seminole-warpaint",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/seminole-warpaint.png",
+        "96": "/icons8-library/ios-filled/96/cultures/seminole-warpaint.png"
+      },
+      "source": "https://icons8.com/icons/set/seminole-warpaint--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/seminole-warpaint.svg"
+    },
+    {
+      "id": "cultures/shabbat",
+      "area": "cultures",
+      "name": "shabbat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/shabbat.png",
+        "96": "/icons8-library/ios-filled/96/cultures/shabbat.png"
+      },
+      "source": "https://icons8.com/icons/set/shabbat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/shabbat.svg"
+    },
+    {
+      "id": "cultures/sikh",
+      "area": "cultures",
+      "name": "sikh",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/sikh.png",
+        "96": "/icons8-library/ios-filled/96/cultures/sikh.png"
+      },
+      "source": "https://icons8.com/icons/set/sikh--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/sikh.svg"
+    },
+    {
+      "id": "cultures/sombrero",
+      "area": "cultures",
+      "name": "sombrero",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/sombrero.png",
+        "96": "/icons8-library/ios-filled/96/cultures/sombrero.png"
+      },
+      "source": "https://icons8.com/icons/set/sombrero--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/sombrero.svg"
+    },
+    {
+      "id": "cultures/south-dakota-state-bird",
+      "area": "cultures",
+      "name": "south-dakota-state-bird",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/south-dakota-state-bird.png",
+        "96": "/icons8-library/ios-filled/96/cultures/south-dakota-state-bird.png"
+      },
+      "source": "https://icons8.com/icons/set/south-dakota-state-bird--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/south-dakota-state-bird.svg"
+    },
+    {
+      "id": "cultures/st-patricks-day",
+      "area": "cultures",
+      "name": "st-patricks-day",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/st-patricks-day.png",
+        "96": "/icons8-library/ios-filled/96/cultures/st-patricks-day.png"
+      },
+      "source": "https://icons8.com/icons/set/st-patricks-day--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/st-patricks-day.svg"
+    },
+    {
+      "id": "cultures/star-of-david",
+      "area": "cultures",
+      "name": "star-of-david",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/star-of-david.png",
+        "96": "/icons8-library/ios-filled/96/cultures/star-of-david.png"
+      },
+      "source": "https://icons8.com/icons/set/star-of-david--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/star-of-david.svg"
+    },
+    {
+      "id": "cultures/statue-of-liberty",
+      "area": "cultures",
+      "name": "statue-of-liberty",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/statue-of-liberty.png",
+        "96": "/icons8-library/ios-filled/96/cultures/statue-of-liberty.png"
+      },
+      "source": "https://icons8.com/icons/set/statue-of-liberty--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/statue-of-liberty.svg"
+    },
+    {
+      "id": "cultures/stupa-of-borobudur-temple",
+      "area": "cultures",
+      "name": "stupa-of-borobudur-temple",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/stupa-of-borobudur-temple.png",
+        "96": "/icons8-library/ios-filled/96/cultures/stupa-of-borobudur-temple.png"
+      },
+      "source": "https://icons8.com/icons/set/stupa-of-borobudur-temple--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/stupa-of-borobudur-temple.svg"
+    },
+    {
+      "id": "cultures/sumo",
+      "area": "cultures",
+      "name": "sumo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/sumo.png",
+        "96": "/icons8-library/ios-filled/96/cultures/sumo.png"
+      },
+      "source": "https://icons8.com/icons/set/sumo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/sumo.svg"
+    },
+    {
+      "id": "cultures/sushi",
+      "area": "cultures",
+      "name": "sushi",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/sushi.png",
+        "96": "/icons8-library/ios-filled/96/cultures/sushi.png"
+      },
+      "source": "https://icons8.com/icons/set/sushi--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/sushi.svg"
+    },
+    {
+      "id": "cultures/sydney-opera-house",
+      "area": "cultures",
+      "name": "sydney-opera-house",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/sydney-opera-house.png",
+        "96": "/icons8-library/ios-filled/96/cultures/sydney-opera-house.png"
+      },
+      "source": "https://icons8.com/icons/set/sydney-opera-house--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/sydney-opera-house.svg"
+    },
+    {
+      "id": "cultures/taipei-towers",
+      "area": "cultures",
+      "name": "taipei-towers",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/taipei-towers.png",
+        "96": "/icons8-library/ios-filled/96/cultures/taipei-towers.png"
+      },
+      "source": "https://icons8.com/icons/set/taipei-towers--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/taipei-towers.svg"
+    },
+    {
+      "id": "cultures/taj-mahal",
+      "area": "cultures",
+      "name": "taj-mahal",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/taj-mahal.png",
+        "96": "/icons8-library/ios-filled/96/cultures/taj-mahal.png"
+      },
+      "source": "https://icons8.com/icons/set/taj-mahal--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/taj-mahal.svg"
+    },
+    {
+      "id": "cultures/tattoo-machine",
+      "area": "cultures",
+      "name": "tattoo-machine",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/tattoo-machine.png",
+        "96": "/icons8-library/ios-filled/96/cultures/tattoo-machine.png"
+      },
+      "source": "https://icons8.com/icons/set/tattoo-machine--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/tattoo-machine.svg"
+    },
+    {
+      "id": "cultures/tattoo",
+      "area": "cultures",
+      "name": "tattoo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/tattoo.png",
+        "96": "/icons8-library/ios-filled/96/cultures/tattoo.png"
+      },
+      "source": "https://icons8.com/icons/set/tattoo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/tattoo.svg"
+    },
+    {
+      "id": "cultures/the-pope",
+      "area": "cultures",
+      "name": "the-pope",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/the-pope.png",
+        "96": "/icons8-library/ios-filled/96/cultures/the-pope.png"
+      },
+      "source": "https://icons8.com/icons/set/the-pope--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/the-pope.svg"
+    },
+    {
+      "id": "cultures/third-eye-symbol",
+      "area": "cultures",
+      "name": "third-eye-symbol",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/third-eye-symbol.png",
+        "96": "/icons8-library/ios-filled/96/cultures/third-eye-symbol.png"
+      },
+      "source": "https://icons8.com/icons/set/third-eye-symbol--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/third-eye-symbol.svg"
+    },
+    {
+      "id": "cultures/thor-hammer",
+      "area": "cultures",
+      "name": "thor-hammer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/thor-hammer.png",
+        "96": "/icons8-library/ios-filled/96/cultures/thor-hammer.png"
+      },
+      "source": "https://icons8.com/icons/set/thor-hammer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/thor-hammer.svg"
+    },
+    {
+      "id": "cultures/tomahawk",
+      "area": "cultures",
+      "name": "tomahawk",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/tomahawk.png",
+        "96": "/icons8-library/ios-filled/96/cultures/tomahawk.png"
+      },
+      "source": "https://icons8.com/icons/set/tomahawk--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/tomahawk.svg"
+    },
+    {
+      "id": "cultures/torah",
+      "area": "cultures",
+      "name": "torah",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/torah.png",
+        "96": "/icons8-library/ios-filled/96/cultures/torah.png"
+      },
+      "source": "https://icons8.com/icons/set/torah--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/torah.svg"
+    },
+    {
+      "id": "cultures/torii",
+      "area": "cultures",
+      "name": "torii",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/torii.png",
+        "96": "/icons8-library/ios-filled/96/cultures/torii.png"
+      },
+      "source": "https://icons8.com/icons/set/torii--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/torii.svg"
+    },
+    {
+      "id": "cultures/tower-of-pisa",
+      "area": "cultures",
+      "name": "tower-of-pisa",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/tower-of-pisa.png",
+        "96": "/icons8-library/ios-filled/96/cultures/tower-of-pisa.png"
+      },
+      "source": "https://icons8.com/icons/set/tower-of-pisa--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/tower-of-pisa.svg"
+    },
+    {
+      "id": "cultures/tribal-symbols",
+      "area": "cultures",
+      "name": "tribal-symbols",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/tribal-symbols.png",
+        "96": "/icons8-library/ios-filled/96/cultures/tribal-symbols.png"
+      },
+      "source": "https://icons8.com/icons/set/tribal-symbols--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/tribal-symbols.svg"
+    },
+    {
+      "id": "cultures/triskelion",
+      "area": "cultures",
+      "name": "triskelion",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/triskelion.png",
+        "96": "/icons8-library/ios-filled/96/cultures/triskelion.png"
+      },
+      "source": "https://icons8.com/icons/set/triskelion--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/triskelion.svg"
+    },
+    {
+      "id": "cultures/triumphal-arch",
+      "area": "cultures",
+      "name": "triumphal-arch",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/triumphal-arch.png",
+        "96": "/icons8-library/ios-filled/96/cultures/triumphal-arch.png"
+      },
+      "source": "https://icons8.com/icons/set/triumphal-arch--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/triumphal-arch.svg"
+    },
+    {
+      "id": "cultures/trojan-horse",
+      "area": "cultures",
+      "name": "trojan-horse",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/trojan-horse.png",
+        "96": "/icons8-library/ios-filled/96/cultures/trojan-horse.png"
+      },
+      "source": "https://icons8.com/icons/set/trojan-horse--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/trojan-horse.svg"
+    },
+    {
+      "id": "cultures/unity-symbol",
+      "area": "cultures",
+      "name": "unity-symbol",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/unity-symbol.png",
+        "96": "/icons8-library/ios-filled/96/cultures/unity-symbol.png"
+      },
+      "source": "https://icons8.com/icons/set/unity-symbol--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/unity-symbol.svg"
+    },
+    {
+      "id": "cultures/unlucky",
+      "area": "cultures",
+      "name": "unlucky",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/unlucky.png",
+        "96": "/icons8-library/ios-filled/96/cultures/unlucky.png"
+      },
+      "source": "https://icons8.com/icons/set/unlucky--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/unlucky.svg"
+    },
+    {
+      "id": "cultures/us-capitol",
+      "area": "cultures",
+      "name": "us-capitol",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/us-capitol.png",
+        "96": "/icons8-library/ios-filled/96/cultures/us-capitol.png"
+      },
+      "source": "https://icons8.com/icons/set/us-capitol--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/us-capitol.svg"
+    },
+    {
+      "id": "cultures/valenki",
+      "area": "cultures",
+      "name": "valenki",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/valenki.png",
+        "96": "/icons8-library/ios-filled/96/cultures/valenki.png"
+      },
+      "source": "https://icons8.com/icons/set/valenki--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/valenki.svg"
+    },
+    {
+      "id": "cultures/venice-canal",
+      "area": "cultures",
+      "name": "venice-canal",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/venice-canal.png",
+        "96": "/icons8-library/ios-filled/96/cultures/venice-canal.png"
+      },
+      "source": "https://icons8.com/icons/set/venice-canal--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/venice-canal.svg"
+    },
+    {
+      "id": "cultures/venus-de-milo--v2",
+      "area": "cultures",
+      "name": "venus-de-milo--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/venus-de-milo--v2.png",
+        "96": "/icons8-library/ios-filled/96/cultures/venus-de-milo--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/venus-de-milo--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/venus-de-milo--v2.svg"
+    },
+    {
+      "id": "cultures/viking-helmet",
+      "area": "cultures",
+      "name": "viking-helmet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/viking-helmet.png",
+        "96": "/icons8-library/ios-filled/96/cultures/viking-helmet.png"
+      },
+      "source": "https://icons8.com/icons/set/viking-helmet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/viking-helmet.svg"
+    },
+    {
+      "id": "cultures/virgin-of-quito",
+      "area": "cultures",
+      "name": "virgin-of-quito",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/virgin-of-quito.png",
+        "96": "/icons8-library/ios-filled/96/cultures/virgin-of-quito.png"
+      },
+      "source": "https://icons8.com/icons/set/virgin-of-quito--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/virgin-of-quito.svg"
+    },
+    {
+      "id": "cultures/wayang-shadow-puppet",
+      "area": "cultures",
+      "name": "wayang-shadow-puppet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/wayang-shadow-puppet.png",
+        "96": "/icons8-library/ios-filled/96/cultures/wayang-shadow-puppet.png"
+      },
+      "source": "https://icons8.com/icons/set/wayang-shadow-puppet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/wayang-shadow-puppet.svg"
+    },
+    {
+      "id": "cultures/yad",
+      "area": "cultures",
+      "name": "yad",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/yad.png",
+        "96": "/icons8-library/ios-filled/96/cultures/yad.png"
+      },
+      "source": "https://icons8.com/icons/set/yad--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/yad.svg"
+    },
+    {
+      "id": "cultures/zen-symbol",
+      "area": "cultures",
+      "name": "zen-symbol",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/cultures/zen-symbol.png",
+        "96": "/icons8-library/ios-filled/96/cultures/zen-symbol.png"
+      },
+      "source": "https://icons8.com/icons/set/zen-symbol--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/cultures/zen-symbol.svg"
     }
   ]
 }

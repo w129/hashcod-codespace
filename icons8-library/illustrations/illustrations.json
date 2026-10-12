@@ -1,0 +1,161 @@
+{
+  "provider": "Icons8 (Ouch)",
+  "attribution": "Illustrations by Icons8 (https://icons8.com)",
+  "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See ../../LICENSE-ICONS8.md",
+  "style": "notion-line-art",
+  "count": 38,
+  "illustrations": [
+    {
+      "id": "ai-assistant-robot-supporting-office-worker-productivity",
+      "svg": "/icons8-library/illustrations/notion-line-art/ai-assistant-robot-supporting-office-worker-productivity.svg"
+    },
+    {
+      "id": "artificial-intelligence-brain-icon-with-neural-connections-and-technology-nodes",
+      "svg": "/icons8-library/illustrations/notion-line-art/artificial-intelligence-brain-icon-with-neural-connections-and-technology-nodes.svg"
+    },
+    {
+      "id": "automation-conveyor-belt-with-robotic-arm-connected-to-cloud-network",
+      "svg": "/icons8-library/illustrations/notion-line-art/automation-conveyor-belt-with-robotic-arm-connected-to-cloud-network.svg"
+    },
+    {
+      "id": "barcode-scanner-line-crossing-stylized-qr-code-matrix-pattern",
+      "svg": "/icons8-library/illustrations/notion-line-art/barcode-scanner-line-crossing-stylized-qr-code-matrix-pattern.svg"
+    },
+    {
+      "id": "battery-low-power-level-indicator-with-minimal-charge-bar-symbol",
+      "svg": "/icons8-library/illustrations/notion-line-art/battery-low-power-level-indicator-with-minimal-charge-bar-symbol.svg"
+    },
+    {
+      "id": "business-professional-with-glasses-holding-tablet-and-standing-in-confident-pose",
+      "svg": "/icons8-library/illustrations/notion-line-art/business-professional-with-glasses-holding-tablet-and-standing-in-confident-pose.svg"
+    },
+    {
+      "id": "checkout-window-confirmation-tick-with-credit-card-and-digital-receipt",
+      "svg": "/icons8-library/illustrations/notion-line-art/checkout-window-confirmation-tick-with-credit-card-and-digital-receipt.svg"
+    },
+    {
+      "id": "communication-satellite-outline-with-symmetrical-solar-panel-wing-structures",
+      "svg": "/icons8-library/illustrations/notion-line-art/communication-satellite-outline-with-symmetrical-solar-panel-wing-structures.svg"
+    },
+    {
+      "id": "cube-package-with-radiating-asterisk-symbol-for-ai-technology",
+      "svg": "/icons8-library/illustrations/notion-line-art/cube-package-with-radiating-asterisk-symbol-for-ai-technology.svg"
+    },
+    {
+      "id": "device-mouse-stylized-shape-with-thick-bold-continuous-outer-stroke",
+      "svg": "/icons8-library/illustrations/notion-line-art/device-mouse-stylized-shape-with-thick-bold-continuous-outer-stroke.svg"
+    },
+    {
+      "id": "energy-power-status-icon-showing-fully-charged-battery-capacity-bars",
+      "svg": "/icons8-library/illustrations/notion-line-art/energy-power-status-icon-showing-fully-charged-battery-capacity-bars.svg"
+    },
+    {
+      "id": "fingerprint-security-icon-for-biometric-authentication-and-identity-verification-systems",
+      "svg": "/icons8-library/illustrations/notion-line-art/fingerprint-security-icon-for-biometric-authentication-and-identity-verification-systems.svg"
+    },
+    {
+      "id": "gears-connected-with-circuit-lines-indicating-automation-and-system-integration",
+      "svg": "/icons8-library/illustrations/notion-line-art/gears-connected-with-circuit-lines-indicating-automation-and-system-integration.svg"
+    },
+    {
+      "id": "headset-virtual-reality-experience-with-excited-user-and-sparkling-effects",
+      "svg": "/icons8-library/illustrations/notion-line-art/headset-virtual-reality-experience-with-excited-user-and-sparkling-effects.svg"
+    },
+    {
+      "id": "laptop-user-interacting-with-ai-chatbot-and-online-search-interface",
+      "svg": "/icons8-library/illustrations/notion-line-art/laptop-user-interacting-with-ai-chatbot-and-online-search-interface.svg"
+    },
+    {
+      "id": "logistics-drone-carrying-shipping-box-for-fast-ecommerce-delivery",
+      "svg": "/icons8-library/illustrations/notion-line-art/logistics-drone-carrying-shipping-box-for-fast-ecommerce-delivery.svg"
+    },
+    {
+      "id": "messaging-teenager-checking-smartphone-while-carrying-backpack-to-school",
+      "svg": "/icons8-library/illustrations/notion-line-art/messaging-teenager-checking-smartphone-while-carrying-backpack-to-school.svg"
+    },
+    {
+      "id": "minimalist-white-laptop-device-back-view",
+      "svg": "/icons8-library/illustrations/notion-line-art/minimalist-white-laptop-device-back-view.svg"
+    },
+    {
+      "id": "minimalistic-ai-typography-black-letters",
+      "svg": "/icons8-library/illustrations/notion-line-art/minimalistic-ai-typography-black-letters.svg"
+    },
+    {
+      "id": "online-course-interface-with-study-notes-and-pencil",
+      "svg": "/icons8-library/illustrations/notion-line-art/online-course-interface-with-study-notes-and-pencil.svg"
+    },
+    {
+      "id": "open-black-laptop-computer-with-abstract-logo",
+      "svg": "/icons8-library/illustrations/notion-line-art/open-black-laptop-computer-with-abstract-logo.svg"
+    },
+    {
+      "id": "portable-computer-outline-with-open-lid-and-simplified-key-arrangement",
+      "svg": "/icons8-library/illustrations/notion-line-art/portable-computer-outline-with-open-lid-and-simplified-key-arrangement.svg"
+    },
+    {
+      "id": "retro-camera-icon-with-large-circular-lens",
+      "svg": "/icons8-library/illustrations/notion-line-art/retro-camera-icon-with-large-circular-lens.svg"
+    },
+    {
+      "id": "robot-chatbot-head-with-antenna-and-smiling-face-outline",
+      "svg": "/icons8-library/illustrations/notion-line-art/robot-chatbot-head-with-antenna-and-smiling-face-outline.svg"
+    },
+    {
+      "id": "robot-giving-thumbs-up-gesture-with-confident-stance",
+      "svg": "/icons8-library/illustrations/notion-line-art/robot-giving-thumbs-up-gesture-with-confident-stance.svg"
+    },
+    {
+      "id": "seated-character-with-gamepad-in-hands-enjoying-video-game",
+      "svg": "/icons8-library/illustrations/notion-line-art/seated-character-with-gamepad-in-hands-enjoying-video-game.svg"
+    },
+    {
+      "id": "server-stack-with-document-files-and-folder-for-data-storage",
+      "svg": "/icons8-library/illustrations/notion-line-art/server-stack-with-document-files-and-folder-for-data-storage.svg"
+    },
+    {
+      "id": "silhouette-computer-laptop-outline-emphasizing-screen-rectangle-and-base",
+      "svg": "/icons8-library/illustrations/notion-line-art/silhouette-computer-laptop-outline-emphasizing-screen-rectangle-and-base.svg"
+    },
+    {
+      "id": "smartphone-banking-app-interface-with-user-avatar-and-transaction-buttons",
+      "svg": "/icons8-library/illustrations/notion-line-art/smartphone-banking-app-interface-with-user-avatar-and-transaction-buttons.svg"
+    },
+    {
+      "id": "smartphone-screen-with-hand-gesture-scrolling-through-content-feed-interface",
+      "svg": "/icons8-library/illustrations/notion-line-art/smartphone-screen-with-hand-gesture-scrolling-through-content-feed-interface.svg"
+    },
+    {
+      "id": "smiling-employee-using-laptop-computer-for-remote-work",
+      "svg": "/icons8-library/illustrations/notion-line-art/smiling-employee-using-laptop-computer-for-remote-work.svg"
+    },
+    {
+      "id": "software-package-cube-containing-ai-neural-symbol-for-automation",
+      "svg": "/icons8-library/illustrations/notion-line-art/software-package-cube-containing-ai-neural-symbol-for-automation.svg"
+    },
+    {
+      "id": "stacked-cubes-with-star-symbols-for-modular-ai-system",
+      "svg": "/icons8-library/illustrations/notion-line-art/stacked-cubes-with-star-symbols-for-modular-ai-system.svg"
+    },
+    {
+      "id": "technology-laptop-workspace-emphasizing-digital-folders-and-typing-keyboard-keys",
+      "svg": "/icons8-library/illustrations/notion-line-art/technology-laptop-workspace-emphasizing-digital-folders-and-typing-keyboard-keys.svg"
+    },
+    {
+      "id": "thin-desktop-computer-monitor-standing-in-side-view",
+      "svg": "/icons8-library/illustrations/notion-line-art/thin-desktop-computer-monitor-standing-in-side-view.svg"
+    },
+    {
+      "id": "virtual-reality-headset-on-woman-experiencing-immersive-digital-world",
+      "svg": "/icons8-library/illustrations/notion-line-art/virtual-reality-headset-on-woman-experiencing-immersive-digital-world.svg"
+    },
+    {
+      "id": "web-browser-internet-globe-sign-indicating-online-worldwide-access",
+      "svg": "/icons8-library/illustrations/notion-line-art/web-browser-internet-globe-sign-indicating-online-worldwide-access.svg"
+    },
+    {
+      "id": "wifi-router-hardware-with-signal-icon-indicating-strong-network-connectivity",
+      "svg": "/icons8-library/illustrations/notion-line-art/wifi-router-hardware-with-signal-icon-indicating-strong-network-connectivity.svg"
+    }
+  ]
+}

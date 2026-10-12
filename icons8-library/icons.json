@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 1621,
+  "count": 1795,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -19456,6 +19456,2094 @@
       },
       "source": "https://icons8.com/icons/set/zen-symbol--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/cultures/zen-symbol.svg"
+    },
+    {
+      "id": "data/0-degrees",
+      "area": "data",
+      "name": "0-degrees",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/0-degrees.png",
+        "96": "/icons8-library/ios-filled/96/data/0-degrees.png"
+      },
+      "source": "https://icons8.com/icons/set/0-degrees--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/0-degrees.svg"
+    },
+    {
+      "id": "data/10-percents",
+      "area": "data",
+      "name": "10-percents",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/10-percents.png",
+        "96": "/icons8-library/ios-filled/96/data/10-percents.png"
+      },
+      "source": "https://icons8.com/icons/set/10-percents--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/10-percents.svg"
+    },
+    {
+      "id": "data/100-percents",
+      "area": "data",
+      "name": "100-percents",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/100-percents.png",
+        "96": "/icons8-library/ios-filled/96/data/100-percents.png"
+      },
+      "source": "https://icons8.com/icons/set/100-percents--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/100-percents.svg"
+    },
+    {
+      "id": "data/120-degrees",
+      "area": "data",
+      "name": "120-degrees",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/120-degrees.png",
+        "96": "/icons8-library/ios-filled/96/data/120-degrees.png"
+      },
+      "source": "https://icons8.com/icons/set/120-degrees--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/120-degrees.svg"
+    },
+    {
+      "id": "data/135-degrees",
+      "area": "data",
+      "name": "135-degrees",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/135-degrees.png",
+        "96": "/icons8-library/ios-filled/96/data/135-degrees.png"
+      },
+      "source": "https://icons8.com/icons/set/135-degrees--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/135-degrees.svg"
+    },
+    {
+      "id": "data/150-degrees",
+      "area": "data",
+      "name": "150-degrees",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/150-degrees.png",
+        "96": "/icons8-library/ios-filled/96/data/150-degrees.png"
+      },
+      "source": "https://icons8.com/icons/set/150-degrees--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/150-degrees.svg"
+    },
+    {
+      "id": "data/180-degrees",
+      "area": "data",
+      "name": "180-degrees",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/180-degrees.png",
+        "96": "/icons8-library/ios-filled/96/data/180-degrees.png"
+      },
+      "source": "https://icons8.com/icons/set/180-degrees--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/180-degrees.svg"
+    },
+    {
+      "id": "data/20-percents",
+      "area": "data",
+      "name": "20-percents",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/20-percents.png",
+        "96": "/icons8-library/ios-filled/96/data/20-percents.png"
+      },
+      "source": "https://icons8.com/icons/set/20-percents--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/20-percents.svg"
+    },
+    {
+      "id": "data/210-degrees",
+      "area": "data",
+      "name": "210-degrees",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/210-degrees.png",
+        "96": "/icons8-library/ios-filled/96/data/210-degrees.png"
+      },
+      "source": "https://icons8.com/icons/set/210-degrees--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/210-degrees.svg"
+    },
+    {
+      "id": "data/225-degrees",
+      "area": "data",
+      "name": "225-degrees",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/225-degrees.png",
+        "96": "/icons8-library/ios-filled/96/data/225-degrees.png"
+      },
+      "source": "https://icons8.com/icons/set/225-degrees--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/225-degrees.svg"
+    },
+    {
+      "id": "data/240-degrees",
+      "area": "data",
+      "name": "240-degrees",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/240-degrees.png",
+        "96": "/icons8-library/ios-filled/96/data/240-degrees.png"
+      },
+      "source": "https://icons8.com/icons/set/240-degrees--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/240-degrees.svg"
+    },
+    {
+      "id": "data/25-percents",
+      "area": "data",
+      "name": "25-percents",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/25-percents.png",
+        "96": "/icons8-library/ios-filled/96/data/25-percents.png"
+      },
+      "source": "https://icons8.com/icons/set/25-percents--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/25-percents.svg"
+    },
+    {
+      "id": "data/270-degrees",
+      "area": "data",
+      "name": "270-degrees",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/270-degrees.png",
+        "96": "/icons8-library/ios-filled/96/data/270-degrees.png"
+      },
+      "source": "https://icons8.com/icons/set/270-degrees--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/270-degrees.svg"
+    },
+    {
+      "id": "data/30-degrees",
+      "area": "data",
+      "name": "30-degrees",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/30-degrees.png",
+        "96": "/icons8-library/ios-filled/96/data/30-degrees.png"
+      },
+      "source": "https://icons8.com/icons/set/30-degrees--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/30-degrees.svg"
+    },
+    {
+      "id": "data/30-percents",
+      "area": "data",
+      "name": "30-percents",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/30-percents.png",
+        "96": "/icons8-library/ios-filled/96/data/30-percents.png"
+      },
+      "source": "https://icons8.com/icons/set/30-percents--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/30-percents.svg"
+    },
+    {
+      "id": "data/300-degrees",
+      "area": "data",
+      "name": "300-degrees",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/300-degrees.png",
+        "96": "/icons8-library/ios-filled/96/data/300-degrees.png"
+      },
+      "source": "https://icons8.com/icons/set/300-degrees--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/300-degrees.svg"
+    },
+    {
+      "id": "data/315-degrees",
+      "area": "data",
+      "name": "315-degrees",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/315-degrees.png",
+        "96": "/icons8-library/ios-filled/96/data/315-degrees.png"
+      },
+      "source": "https://icons8.com/icons/set/315-degrees--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/315-degrees.svg"
+    },
+    {
+      "id": "data/330-degrees",
+      "area": "data",
+      "name": "330-degrees",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/330-degrees.png",
+        "96": "/icons8-library/ios-filled/96/data/330-degrees.png"
+      },
+      "source": "https://icons8.com/icons/set/330-degrees--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/330-degrees.svg"
+    },
+    {
+      "id": "data/360-degrees",
+      "area": "data",
+      "name": "360-degrees",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/360-degrees.png",
+        "96": "/icons8-library/ios-filled/96/data/360-degrees.png"
+      },
+      "source": "https://icons8.com/icons/set/360-degrees--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/360-degrees.svg"
+    },
+    {
+      "id": "data/45-degrees",
+      "area": "data",
+      "name": "45-degrees",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/45-degrees.png",
+        "96": "/icons8-library/ios-filled/96/data/45-degrees.png"
+      },
+      "source": "https://icons8.com/icons/set/45-degrees--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/45-degrees.svg"
+    },
+    {
+      "id": "data/50-percents",
+      "area": "data",
+      "name": "50-percents",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/50-percents.png",
+        "96": "/icons8-library/ios-filled/96/data/50-percents.png"
+      },
+      "source": "https://icons8.com/icons/set/50-percents--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/50-percents.svg"
+    },
+    {
+      "id": "data/60-degrees",
+      "area": "data",
+      "name": "60-degrees",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/60-degrees.png",
+        "96": "/icons8-library/ios-filled/96/data/60-degrees.png"
+      },
+      "source": "https://icons8.com/icons/set/60-degrees--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/60-degrees.svg"
+    },
+    {
+      "id": "data/70-percents",
+      "area": "data",
+      "name": "70-percents",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/70-percents.png",
+        "96": "/icons8-library/ios-filled/96/data/70-percents.png"
+      },
+      "source": "https://icons8.com/icons/set/70-percents--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/70-percents.svg"
+    },
+    {
+      "id": "data/75-percents",
+      "area": "data",
+      "name": "75-percents",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/75-percents.png",
+        "96": "/icons8-library/ios-filled/96/data/75-percents.png"
+      },
+      "source": "https://icons8.com/icons/set/75-percents--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/75-percents.svg"
+    },
+    {
+      "id": "data/80-percents",
+      "area": "data",
+      "name": "80-percents",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/80-percents.png",
+        "96": "/icons8-library/ios-filled/96/data/80-percents.png"
+      },
+      "source": "https://icons8.com/icons/set/80-percents--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/80-percents.svg"
+    },
+    {
+      "id": "data/90-degrees",
+      "area": "data",
+      "name": "90-degrees",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/90-degrees.png",
+        "96": "/icons8-library/ios-filled/96/data/90-degrees.png"
+      },
+      "source": "https://icons8.com/icons/set/90-degrees--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/90-degrees.svg"
+    },
+    {
+      "id": "data/90-percents",
+      "area": "data",
+      "name": "90-percents",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/90-percents.png",
+        "96": "/icons8-library/ios-filled/96/data/90-percents.png"
+      },
+      "source": "https://icons8.com/icons/set/90-percents--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/90-percents.svg"
+    },
+    {
+      "id": "data/abridged-edition--v2",
+      "area": "data",
+      "name": "abridged-edition--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/abridged-edition--v2.png",
+        "96": "/icons8-library/ios-filled/96/data/abridged-edition--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/abridged-edition--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/abridged-edition--v2.svg"
+    },
+    {
+      "id": "data/abridged-edition",
+      "area": "data",
+      "name": "abridged-edition",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/abridged-edition.png",
+        "96": "/icons8-library/ios-filled/96/data/abridged-edition.png"
+      },
+      "source": "https://icons8.com/icons/set/abridged-edition--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/abridged-edition.svg"
+    },
+    {
+      "id": "data/accept-database",
+      "area": "data",
+      "name": "accept-database",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/accept-database.png",
+        "96": "/icons8-library/ios-filled/96/data/accept-database.png"
+      },
+      "source": "https://icons8.com/icons/set/accept-database--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/accept-database.svg"
+    },
+    {
+      "id": "data/activity-grid--v2",
+      "area": "data",
+      "name": "activity-grid--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/activity-grid--v2.png",
+        "96": "/icons8-library/ios-filled/96/data/activity-grid--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/activity-grid--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/activity-grid--v2.svg"
+    },
+    {
+      "id": "data/activity-grid-2",
+      "area": "data",
+      "name": "activity-grid-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/activity-grid-2.png",
+        "96": "/icons8-library/ios-filled/96/data/activity-grid-2.png"
+      },
+      "source": "https://icons8.com/icons/set/activity-grid-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/activity-grid-2.svg"
+    },
+    {
+      "id": "data/activity-grid",
+      "area": "data",
+      "name": "activity-grid",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/activity-grid.png",
+        "96": "/icons8-library/ios-filled/96/data/activity-grid.png"
+      },
+      "source": "https://icons8.com/icons/set/activity-grid--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/activity-grid.svg"
+    },
+    {
+      "id": "data/add-column",
+      "area": "data",
+      "name": "add-column",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/add-column.png",
+        "96": "/icons8-library/ios-filled/96/data/add-column.png"
+      },
+      "source": "https://icons8.com/icons/set/add-column--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/add-column.svg"
+    },
+    {
+      "id": "data/add-database",
+      "area": "data",
+      "name": "add-database",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/add-database.png",
+        "96": "/icons8-library/ios-filled/96/data/add-database.png"
+      },
+      "source": "https://icons8.com/icons/set/add-database--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/add-database.svg"
+    },
+    {
+      "id": "data/add-node",
+      "area": "data",
+      "name": "add-node",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/add-node.png",
+        "96": "/icons8-library/ios-filled/96/data/add-node.png"
+      },
+      "source": "https://icons8.com/icons/set/add-node--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/add-node.svg"
+    },
+    {
+      "id": "data/add-row",
+      "area": "data",
+      "name": "add-row",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/add-row.png",
+        "96": "/icons8-library/ios-filled/96/data/add-row.png"
+      },
+      "source": "https://icons8.com/icons/set/add-row--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/add-row.svg"
+    },
+    {
+      "id": "data/add-subnode",
+      "area": "data",
+      "name": "add-subnode",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/add-subnode.png",
+        "96": "/icons8-library/ios-filled/96/data/add-subnode.png"
+      },
+      "source": "https://icons8.com/icons/set/add-subnode--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/add-subnode.svg"
+    },
+    {
+      "id": "data/add-to-database",
+      "area": "data",
+      "name": "add-to-database",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/add-to-database.png",
+        "96": "/icons8-library/ios-filled/96/data/add-to-database.png"
+      },
+      "source": "https://icons8.com/icons/set/add-to-database--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/add-to-database.svg"
+    },
+    {
+      "id": "data/align-cell-content-center",
+      "area": "data",
+      "name": "align-cell-content-center",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/align-cell-content-center.png",
+        "96": "/icons8-library/ios-filled/96/data/align-cell-content-center.png"
+      },
+      "source": "https://icons8.com/icons/set/align-cell-content-center--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/align-cell-content-center.svg"
+    },
+    {
+      "id": "data/alphabetical-sorting-2",
+      "area": "data",
+      "name": "alphabetical-sorting-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/alphabetical-sorting-2.png",
+        "96": "/icons8-library/ios-filled/96/data/alphabetical-sorting-2.png"
+      },
+      "source": "https://icons8.com/icons/set/alphabetical-sorting-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/alphabetical-sorting-2.svg"
+    },
+    {
+      "id": "data/alphabetical-sorting",
+      "area": "data",
+      "name": "alphabetical-sorting",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/alphabetical-sorting.png",
+        "96": "/icons8-library/ios-filled/96/data/alphabetical-sorting.png"
+      },
+      "source": "https://icons8.com/icons/set/alphabetical-sorting--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/alphabetical-sorting.svg"
+    },
+    {
+      "id": "data/area-chart",
+      "area": "data",
+      "name": "area-chart",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/area-chart.png",
+        "96": "/icons8-library/ios-filled/96/data/area-chart.png"
+      },
+      "source": "https://icons8.com/icons/set/area-chart--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/area-chart.svg"
+    },
+    {
+      "id": "data/bar-chart--v2",
+      "area": "data",
+      "name": "bar-chart--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/bar-chart--v2.png",
+        "96": "/icons8-library/ios-filled/96/data/bar-chart--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/bar-chart--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/bar-chart--v2.svg"
+    },
+    {
+      "id": "data/bar-chart",
+      "area": "data",
+      "name": "bar-chart",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/bar-chart.png",
+        "96": "/icons8-library/ios-filled/96/data/bar-chart.png"
+      },
+      "source": "https://icons8.com/icons/set/bar-chart--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/bar-chart.svg"
+    },
+    {
+      "id": "data/big-data",
+      "area": "data",
+      "name": "big-data",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/big-data.png",
+        "96": "/icons8-library/ios-filled/96/data/big-data.png"
+      },
+      "source": "https://icons8.com/icons/set/big-data--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/big-data.svg"
+    },
+    {
+      "id": "data/blockchain-technology",
+      "area": "data",
+      "name": "blockchain-technology",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/blockchain-technology.png",
+        "96": "/icons8-library/ios-filled/96/data/blockchain-technology.png"
+      },
+      "source": "https://icons8.com/icons/set/blockchain-technology--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/blockchain-technology.svg"
+    },
+    {
+      "id": "data/blu-ray",
+      "area": "data",
+      "name": "blu-ray",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/blu-ray.png",
+        "96": "/icons8-library/ios-filled/96/data/blu-ray.png"
+      },
+      "source": "https://icons8.com/icons/set/blu-ray--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/blu-ray.svg"
+    },
+    {
+      "id": "data/broadcasting",
+      "area": "data",
+      "name": "broadcasting",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/broadcasting.png",
+        "96": "/icons8-library/ios-filled/96/data/broadcasting.png"
+      },
+      "source": "https://icons8.com/icons/set/broadcasting--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/broadcasting.svg"
+    },
+    {
+      "id": "data/cd--v2",
+      "area": "data",
+      "name": "cd--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/cd--v2.png",
+        "96": "/icons8-library/ios-filled/96/data/cd--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/cd--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/cd--v2.svg"
+    },
+    {
+      "id": "data/cd--v3",
+      "area": "data",
+      "name": "cd--v3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/cd--v3.png",
+        "96": "/icons8-library/ios-filled/96/data/cd--v3.png"
+      },
+      "source": "https://icons8.com/icons/set/cd--v3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/cd--v3.svg"
+    },
+    {
+      "id": "data/cd-logo",
+      "area": "data",
+      "name": "cd-logo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/cd-logo.png",
+        "96": "/icons8-library/ios-filled/96/data/cd-logo.png"
+      },
+      "source": "https://icons8.com/icons/set/cd-logo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/cd-logo.svg"
+    },
+    {
+      "id": "data/cd",
+      "area": "data",
+      "name": "cd",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/cd.png",
+        "96": "/icons8-library/ios-filled/96/data/cd.png"
+      },
+      "source": "https://icons8.com/icons/set/cd--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/cd.svg"
+    },
+    {
+      "id": "data/change",
+      "area": "data",
+      "name": "change",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/change.png",
+        "96": "/icons8-library/ios-filled/96/data/change.png"
+      },
+      "source": "https://icons8.com/icons/set/change--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/change.svg"
+    },
+    {
+      "id": "data/clear-filters",
+      "area": "data",
+      "name": "clear-filters",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/clear-filters.png",
+        "96": "/icons8-library/ios-filled/96/data/clear-filters.png"
+      },
+      "source": "https://icons8.com/icons/set/clear-filters--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/clear-filters.svg"
+    },
+    {
+      "id": "data/climate-change",
+      "area": "data",
+      "name": "climate-change",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/climate-change.png",
+        "96": "/icons8-library/ios-filled/96/data/climate-change.png"
+      },
+      "source": "https://icons8.com/icons/set/climate-change--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/climate-change.svg"
+    },
+    {
+      "id": "data/cloud-connection",
+      "area": "data",
+      "name": "cloud-connection",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/cloud-connection.png",
+        "96": "/icons8-library/ios-filled/96/data/cloud-connection.png"
+      },
+      "source": "https://icons8.com/icons/set/cloud-connection--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/cloud-connection.svg"
+    },
+    {
+      "id": "data/cloud-storage",
+      "area": "data",
+      "name": "cloud-storage",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/cloud-storage.png",
+        "96": "/icons8-library/ios-filled/96/data/cloud-storage.png"
+      },
+      "source": "https://icons8.com/icons/set/cloud-storage--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/cloud-storage.svg"
+    },
+    {
+      "id": "data/columns",
+      "area": "data",
+      "name": "columns",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/columns.png",
+        "96": "/icons8-library/ios-filled/96/data/columns.png"
+      },
+      "source": "https://icons8.com/icons/set/columns--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/columns.svg"
+    },
+    {
+      "id": "data/combo-chart--v2",
+      "area": "data",
+      "name": "combo-chart--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/combo-chart--v2.png",
+        "96": "/icons8-library/ios-filled/96/data/combo-chart--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/combo-chart--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/combo-chart--v2.svg"
+    },
+    {
+      "id": "data/combo-chart",
+      "area": "data",
+      "name": "combo-chart",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/combo-chart.png",
+        "96": "/icons8-library/ios-filled/96/data/combo-chart.png"
+      },
+      "source": "https://icons8.com/icons/set/combo-chart--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/combo-chart.svg"
+    },
+    {
+      "id": "data/connected-no-data",
+      "area": "data",
+      "name": "connected-no-data",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/connected-no-data.png",
+        "96": "/icons8-library/ios-filled/96/data/connected-no-data.png"
+      },
+      "source": "https://icons8.com/icons/set/connected-no-data--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/connected-no-data.svg"
+    },
+    {
+      "id": "data/data-arrived",
+      "area": "data",
+      "name": "data-arrived",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/data-arrived.png",
+        "96": "/icons8-library/ios-filled/96/data/data-arrived.png"
+      },
+      "source": "https://icons8.com/icons/set/data-arrived--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/data-arrived.svg"
+    },
+    {
+      "id": "data/data-backup",
+      "area": "data",
+      "name": "data-backup",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/data-backup.png",
+        "96": "/icons8-library/ios-filled/96/data/data-backup.png"
+      },
+      "source": "https://icons8.com/icons/set/data-backup--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/data-backup.svg"
+    },
+    {
+      "id": "data/data-configuration",
+      "area": "data",
+      "name": "data-configuration",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/data-configuration.png",
+        "96": "/icons8-library/ios-filled/96/data/data-configuration.png"
+      },
+      "source": "https://icons8.com/icons/set/data-configuration--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/data-configuration.svg"
+    },
+    {
+      "id": "data/data-encryption",
+      "area": "data",
+      "name": "data-encryption",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/data-encryption.png",
+        "96": "/icons8-library/ios-filled/96/data/data-encryption.png"
+      },
+      "source": "https://icons8.com/icons/set/data-encryption--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/data-encryption.svg"
+    },
+    {
+      "id": "data/data-in-both-directions",
+      "area": "data",
+      "name": "data-in-both-directions",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/data-in-both-directions.png",
+        "96": "/icons8-library/ios-filled/96/data/data-in-both-directions.png"
+      },
+      "source": "https://icons8.com/icons/set/data-in-both-directions--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/data-in-both-directions.svg"
+    },
+    {
+      "id": "data/data-pending",
+      "area": "data",
+      "name": "data-pending",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/data-pending.png",
+        "96": "/icons8-library/ios-filled/96/data/data-pending.png"
+      },
+      "source": "https://icons8.com/icons/set/data-pending--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/data-pending.svg"
+    },
+    {
+      "id": "data/data-protection",
+      "area": "data",
+      "name": "data-protection",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/data-protection.png",
+        "96": "/icons8-library/ios-filled/96/data/data-protection.png"
+      },
+      "source": "https://icons8.com/icons/set/data-protection--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/data-protection.svg"
+    },
+    {
+      "id": "data/data-provider",
+      "area": "data",
+      "name": "data-provider",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/data-provider.png",
+        "96": "/icons8-library/ios-filled/96/data/data-provider.png"
+      },
+      "source": "https://icons8.com/icons/set/data-provider--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/data-provider.svg"
+    },
+    {
+      "id": "data/data-recovery",
+      "area": "data",
+      "name": "data-recovery",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/data-recovery.png",
+        "96": "/icons8-library/ios-filled/96/data/data-recovery.png"
+      },
+      "source": "https://icons8.com/icons/set/data-recovery--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/data-recovery.svg"
+    },
+    {
+      "id": "data/data-setting",
+      "area": "data",
+      "name": "data-setting",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/data-setting.png",
+        "96": "/icons8-library/ios-filled/96/data/data-setting.png"
+      },
+      "source": "https://icons8.com/icons/set/data-setting--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/data-setting.svg"
+    },
+    {
+      "id": "data/data-sheet",
+      "area": "data",
+      "name": "data-sheet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/data-sheet.png",
+        "96": "/icons8-library/ios-filled/96/data/data-sheet.png"
+      },
+      "source": "https://icons8.com/icons/set/data-sheet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/data-sheet.svg"
+    },
+    {
+      "id": "data/database-error",
+      "area": "data",
+      "name": "database-error",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/database-error.png",
+        "96": "/icons8-library/ios-filled/96/data/database-error.png"
+      },
+      "source": "https://icons8.com/icons/set/database-error--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/database-error.svg"
+    },
+    {
+      "id": "data/database-export",
+      "area": "data",
+      "name": "database-export",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/database-export.png",
+        "96": "/icons8-library/ios-filled/96/data/database-export.png"
+      },
+      "source": "https://icons8.com/icons/set/database-export--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/database-export.svg"
+    },
+    {
+      "id": "data/database-import",
+      "area": "data",
+      "name": "database-import",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/database-import.png",
+        "96": "/icons8-library/ios-filled/96/data/database-import.png"
+      },
+      "source": "https://icons8.com/icons/set/database-import--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/database-import.svg"
+    },
+    {
+      "id": "data/database-options",
+      "area": "data",
+      "name": "database-options",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/database-options.png",
+        "96": "/icons8-library/ios-filled/96/data/database-options.png"
+      },
+      "source": "https://icons8.com/icons/set/database-options--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/database-options.svg"
+    },
+    {
+      "id": "data/database-restore",
+      "area": "data",
+      "name": "database-restore",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/database-restore.png",
+        "96": "/icons8-library/ios-filled/96/data/database-restore.png"
+      },
+      "source": "https://icons8.com/icons/set/database-restore--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/database-restore.svg"
+    },
+    {
+      "id": "data/database",
+      "area": "data",
+      "name": "database",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/database.png",
+        "96": "/icons8-library/ios-filled/96/data/database.png"
+      },
+      "source": "https://icons8.com/icons/set/database--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/database.svg"
+    },
+    {
+      "id": "data/delete-column",
+      "area": "data",
+      "name": "delete-column",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/delete-column.png",
+        "96": "/icons8-library/ios-filled/96/data/delete-column.png"
+      },
+      "source": "https://icons8.com/icons/set/delete-column--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/delete-column.svg"
+    },
+    {
+      "id": "data/delete-database",
+      "area": "data",
+      "name": "delete-database",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/delete-database.png",
+        "96": "/icons8-library/ios-filled/96/data/delete-database.png"
+      },
+      "source": "https://icons8.com/icons/set/delete-database--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/delete-database.svg"
+    },
+    {
+      "id": "data/delete-node",
+      "area": "data",
+      "name": "delete-node",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/delete-node.png",
+        "96": "/icons8-library/ios-filled/96/data/delete-node.png"
+      },
+      "source": "https://icons8.com/icons/set/delete-node--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/delete-node.svg"
+    },
+    {
+      "id": "data/delete-row",
+      "area": "data",
+      "name": "delete-row",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/delete-row.png",
+        "96": "/icons8-library/ios-filled/96/data/delete-row.png"
+      },
+      "source": "https://icons8.com/icons/set/delete-row--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/delete-row.svg"
+    },
+    {
+      "id": "data/delete-subnode",
+      "area": "data",
+      "name": "delete-subnode",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/delete-subnode.png",
+        "96": "/icons8-library/ios-filled/96/data/delete-subnode.png"
+      },
+      "source": "https://icons8.com/icons/set/delete-subnode--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/delete-subnode.svg"
+    },
+    {
+      "id": "data/delete-table",
+      "area": "data",
+      "name": "delete-table",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/delete-table.png",
+        "96": "/icons8-library/ios-filled/96/data/delete-table.png"
+      },
+      "source": "https://icons8.com/icons/set/delete-table--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/delete-table.svg"
+    },
+    {
+      "id": "data/doughnut-chart",
+      "area": "data",
+      "name": "doughnut-chart",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/doughnut-chart.png",
+        "96": "/icons8-library/ios-filled/96/data/doughnut-chart.png"
+      },
+      "source": "https://icons8.com/icons/set/doughnut-chart--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/doughnut-chart.svg"
+    },
+    {
+      "id": "data/dvd-logo",
+      "area": "data",
+      "name": "dvd-logo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/dvd-logo.png",
+        "96": "/icons8-library/ios-filled/96/data/dvd-logo.png"
+      },
+      "source": "https://icons8.com/icons/set/dvd-logo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/dvd-logo.svg"
+    },
+    {
+      "id": "data/dwg",
+      "area": "data",
+      "name": "dwg",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/dwg.png",
+        "96": "/icons8-library/ios-filled/96/data/dwg.png"
+      },
+      "source": "https://icons8.com/icons/set/dwg--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/dwg.svg"
+    },
+    {
+      "id": "data/edit-column",
+      "area": "data",
+      "name": "edit-column",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/edit-column.png",
+        "96": "/icons8-library/ios-filled/96/data/edit-column.png"
+      },
+      "source": "https://icons8.com/icons/set/edit-column--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/edit-column.svg"
+    },
+    {
+      "id": "data/edit-node",
+      "area": "data",
+      "name": "edit-node",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/edit-node.png",
+        "96": "/icons8-library/ios-filled/96/data/edit-node.png"
+      },
+      "source": "https://icons8.com/icons/set/edit-node--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/edit-node.svg"
+    },
+    {
+      "id": "data/empty-filter",
+      "area": "data",
+      "name": "empty-filter",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/empty-filter.png",
+        "96": "/icons8-library/ios-filled/96/data/empty-filter.png"
+      },
+      "source": "https://icons8.com/icons/set/empty-filter--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/empty-filter.svg"
+    },
+    {
+      "id": "data/export",
+      "area": "data",
+      "name": "export",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/export.png",
+        "96": "/icons8-library/ios-filled/96/data/export.png"
+      },
+      "source": "https://icons8.com/icons/set/export--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/export.svg"
+    },
+    {
+      "id": "data/falling-edge",
+      "area": "data",
+      "name": "falling-edge",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/falling-edge.png",
+        "96": "/icons8-library/ios-filled/96/data/falling-edge.png"
+      },
+      "source": "https://icons8.com/icons/set/falling-edge--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/falling-edge.svg"
+    },
+    {
+      "id": "data/favorite-database",
+      "area": "data",
+      "name": "favorite-database",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/favorite-database.png",
+        "96": "/icons8-library/ios-filled/96/data/favorite-database.png"
+      },
+      "source": "https://icons8.com/icons/set/favorite-database--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/favorite-database.svg"
+    },
+    {
+      "id": "data/filing-cabinet",
+      "area": "data",
+      "name": "filing-cabinet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/filing-cabinet.png",
+        "96": "/icons8-library/ios-filled/96/data/filing-cabinet.png"
+      },
+      "source": "https://icons8.com/icons/set/filing-cabinet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/filing-cabinet.svg"
+    },
+    {
+      "id": "data/filter--v2",
+      "area": "data",
+      "name": "filter--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/filter--v2.png",
+        "96": "/icons8-library/ios-filled/96/data/filter--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/filter--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/filter--v2.svg"
+    },
+    {
+      "id": "data/filter--v3",
+      "area": "data",
+      "name": "filter--v3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/filter--v3.png",
+        "96": "/icons8-library/ios-filled/96/data/filter--v3.png"
+      },
+      "source": "https://icons8.com/icons/set/filter--v3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/filter--v3.svg"
+    },
+    {
+      "id": "data/filter",
+      "area": "data",
+      "name": "filter",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/filter.png",
+        "96": "/icons8-library/ios-filled/96/data/filter.png"
+      },
+      "source": "https://icons8.com/icons/set/filter--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/filter.svg"
+    },
+    {
+      "id": "data/genealogy",
+      "area": "data",
+      "name": "genealogy",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/genealogy.png",
+        "96": "/icons8-library/ios-filled/96/data/genealogy.png"
+      },
+      "source": "https://icons8.com/icons/set/genealogy--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/genealogy.svg"
+    },
+    {
+      "id": "data/generic-sorting-2",
+      "area": "data",
+      "name": "generic-sorting-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/generic-sorting-2.png",
+        "96": "/icons8-library/ios-filled/96/data/generic-sorting-2.png"
+      },
+      "source": "https://icons8.com/icons/set/generic-sorting-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/generic-sorting-2.svg"
+    },
+    {
+      "id": "data/generic-sorting",
+      "area": "data",
+      "name": "generic-sorting",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/generic-sorting.png",
+        "96": "/icons8-library/ios-filled/96/data/generic-sorting.png"
+      },
+      "source": "https://icons8.com/icons/set/generic-sorting--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/generic-sorting.svg"
+    },
+    {
+      "id": "data/grid-2",
+      "area": "data",
+      "name": "grid-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/grid-2.png",
+        "96": "/icons8-library/ios-filled/96/data/grid-2.png"
+      },
+      "source": "https://icons8.com/icons/set/grid-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/grid-2.svg"
+    },
+    {
+      "id": "data/grid-3",
+      "area": "data",
+      "name": "grid-3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/grid-3.png",
+        "96": "/icons8-library/ios-filled/96/data/grid-3.png"
+      },
+      "source": "https://icons8.com/icons/set/grid-3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/grid-3.svg"
+    },
+    {
+      "id": "data/grid",
+      "area": "data",
+      "name": "grid",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/grid.png",
+        "96": "/icons8-library/ios-filled/96/data/grid.png"
+      },
+      "source": "https://icons8.com/icons/set/grid--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/grid.svg"
+    },
+    {
+      "id": "data/hashtag-activity-feed",
+      "area": "data",
+      "name": "hashtag-activity-feed",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/hashtag-activity-feed.png",
+        "96": "/icons8-library/ios-filled/96/data/hashtag-activity-feed.png"
+      },
+      "source": "https://icons8.com/icons/set/hashtag-activity-feed--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/hashtag-activity-feed.svg"
+    },
+    {
+      "id": "data/hashtag-activity-grid",
+      "area": "data",
+      "name": "hashtag-activity-grid",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/hashtag-activity-grid.png",
+        "96": "/icons8-library/ios-filled/96/data/hashtag-activity-grid.png"
+      },
+      "source": "https://icons8.com/icons/set/hashtag-activity-grid--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/hashtag-activity-grid.svg"
+    },
+    {
+      "id": "data/hdd",
+      "area": "data",
+      "name": "hdd",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/hdd.png",
+        "96": "/icons8-library/ios-filled/96/data/hdd.png"
+      },
+      "source": "https://icons8.com/icons/set/hdd--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/hdd.svg"
+    },
+    {
+      "id": "data/health-data",
+      "area": "data",
+      "name": "health-data",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/health-data.png",
+        "96": "/icons8-library/ios-filled/96/data/health-data.png"
+      },
+      "source": "https://icons8.com/icons/set/health-data--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/health-data.svg"
+    },
+    {
+      "id": "data/heat-map",
+      "area": "data",
+      "name": "heat-map",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/heat-map.png",
+        "96": "/icons8-library/ios-filled/96/data/heat-map.png"
+      },
+      "source": "https://icons8.com/icons/set/heat-map--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/heat-map.svg"
+    },
+    {
+      "id": "data/improvement",
+      "area": "data",
+      "name": "improvement",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/improvement.png",
+        "96": "/icons8-library/ios-filled/96/data/improvement.png"
+      },
+      "source": "https://icons8.com/icons/set/improvement--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/improvement.svg"
+    },
+    {
+      "id": "data/incoming-data",
+      "area": "data",
+      "name": "incoming-data",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/incoming-data.png",
+        "96": "/icons8-library/ios-filled/96/data/incoming-data.png"
+      },
+      "source": "https://icons8.com/icons/set/incoming-data--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/incoming-data.svg"
+    },
+    {
+      "id": "data/insert-column-left",
+      "area": "data",
+      "name": "insert-column-left",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/insert-column-left.png",
+        "96": "/icons8-library/ios-filled/96/data/insert-column-left.png"
+      },
+      "source": "https://icons8.com/icons/set/insert-column-left--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/insert-column-left.svg"
+    },
+    {
+      "id": "data/insert-column-right",
+      "area": "data",
+      "name": "insert-column-right",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/insert-column-right.png",
+        "96": "/icons8-library/ios-filled/96/data/insert-column-right.png"
+      },
+      "source": "https://icons8.com/icons/set/insert-column-right--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/insert-column-right.svg"
+    },
+    {
+      "id": "data/insert-row-above",
+      "area": "data",
+      "name": "insert-row-above",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/insert-row-above.png",
+        "96": "/icons8-library/ios-filled/96/data/insert-row-above.png"
+      },
+      "source": "https://icons8.com/icons/set/insert-row-above--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/insert-row-above.svg"
+    },
+    {
+      "id": "data/insert-table",
+      "area": "data",
+      "name": "insert-table",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/insert-table.png",
+        "96": "/icons8-library/ios-filled/96/data/insert-table.png"
+      },
+      "source": "https://icons8.com/icons/set/insert-table--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/insert-table.svg"
+    },
+    {
+      "id": "data/investment-portfolio",
+      "area": "data",
+      "name": "investment-portfolio",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/investment-portfolio.png",
+        "96": "/icons8-library/ios-filled/96/data/investment-portfolio.png"
+      },
+      "source": "https://icons8.com/icons/set/investment-portfolio--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/investment-portfolio.svg"
+    },
+    {
+      "id": "data/line-chart",
+      "area": "data",
+      "name": "line-chart",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/line-chart.png",
+        "96": "/icons8-library/ios-filled/96/data/line-chart.png"
+      },
+      "source": "https://icons8.com/icons/set/line-chart--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/line-chart.svg"
+    },
+    {
+      "id": "data/lock-database-",
+      "area": "data",
+      "name": "lock-database-",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/lock-database-.png",
+        "96": "/icons8-library/ios-filled/96/data/lock-database-.png"
+      },
+      "source": "https://icons8.com/icons/set/lock-database---style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/lock-database-.svg"
+    },
+    {
+      "id": "data/logic-data-types",
+      "area": "data",
+      "name": "logic-data-types",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/logic-data-types.png",
+        "96": "/icons8-library/ios-filled/96/data/logic-data-types.png"
+      },
+      "source": "https://icons8.com/icons/set/logic-data-types--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/logic-data-types.svg"
+    },
+    {
+      "id": "data/many-to-many",
+      "area": "data",
+      "name": "many-to-many",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/many-to-many.png",
+        "96": "/icons8-library/ios-filled/96/data/many-to-many.png"
+      },
+      "source": "https://icons8.com/icons/set/many-to-many--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/many-to-many.svg"
+    },
+    {
+      "id": "data/merge-cells",
+      "area": "data",
+      "name": "merge-cells",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/merge-cells.png",
+        "96": "/icons8-library/ios-filled/96/data/merge-cells.png"
+      },
+      "source": "https://icons8.com/icons/set/merge-cells--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/merge-cells.svg"
+    },
+    {
+      "id": "data/micro-sd",
+      "area": "data",
+      "name": "micro-sd",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/micro-sd.png",
+        "96": "/icons8-library/ios-filled/96/data/micro-sd.png"
+      },
+      "source": "https://icons8.com/icons/set/micro-sd--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/micro-sd.svg"
+    },
+    {
+      "id": "data/minimum-value",
+      "area": "data",
+      "name": "minimum-value",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/minimum-value.png",
+        "96": "/icons8-library/ios-filled/96/data/minimum-value.png"
+      },
+      "source": "https://icons8.com/icons/set/minimum-value--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/minimum-value.svg"
+    },
+    {
+      "id": "data/move-node-down",
+      "area": "data",
+      "name": "move-node-down",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/move-node-down.png",
+        "96": "/icons8-library/ios-filled/96/data/move-node-down.png"
+      },
+      "source": "https://icons8.com/icons/set/move-node-down--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/move-node-down.svg"
+    },
+    {
+      "id": "data/move-node-up",
+      "area": "data",
+      "name": "move-node-up",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/move-node-up.png",
+        "96": "/icons8-library/ios-filled/96/data/move-node-up.png"
+      },
+      "source": "https://icons8.com/icons/set/move-node-up--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/move-node-up.svg"
+    },
+    {
+      "id": "data/numerical-sorting-12",
+      "area": "data",
+      "name": "numerical-sorting-12",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/numerical-sorting-12.png",
+        "96": "/icons8-library/ios-filled/96/data/numerical-sorting-12.png"
+      },
+      "source": "https://icons8.com/icons/set/numerical-sorting-12--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/numerical-sorting-12.svg"
+    },
+    {
+      "id": "data/numerical-sorting-21",
+      "area": "data",
+      "name": "numerical-sorting-21",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/numerical-sorting-21.png",
+        "96": "/icons8-library/ios-filled/96/data/numerical-sorting-21.png"
+      },
+      "source": "https://icons8.com/icons/set/numerical-sorting-21--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/numerical-sorting-21.svg"
+    },
+    {
+      "id": "data/one-to-many",
+      "area": "data",
+      "name": "one-to-many",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/one-to-many.png",
+        "96": "/icons8-library/ios-filled/96/data/one-to-many.png"
+      },
+      "source": "https://icons8.com/icons/set/one-to-many--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/one-to-many.svg"
+    },
+    {
+      "id": "data/one-to-one",
+      "area": "data",
+      "name": "one-to-one",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/one-to-one.png",
+        "96": "/icons8-library/ios-filled/96/data/one-to-one.png"
+      },
+      "source": "https://icons8.com/icons/set/one-to-one--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/one-to-one.svg"
+    },
+    {
+      "id": "data/outgoing-data",
+      "area": "data",
+      "name": "outgoing-data",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/outgoing-data.png",
+        "96": "/icons8-library/ios-filled/96/data/outgoing-data.png"
+      },
+      "source": "https://icons8.com/icons/set/outgoing-data--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/outgoing-data.svg"
+    },
+    {
+      "id": "data/pdf--v2",
+      "area": "data",
+      "name": "pdf--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/pdf--v2.png",
+        "96": "/icons8-library/ios-filled/96/data/pdf--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/pdf--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/pdf--v2.svg"
+    },
+    {
+      "id": "data/pdf",
+      "area": "data",
+      "name": "pdf",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/pdf.png",
+        "96": "/icons8-library/ios-filled/96/data/pdf.png"
+      },
+      "source": "https://icons8.com/icons/set/pdf--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/pdf.svg"
+    },
+    {
+      "id": "data/php-server",
+      "area": "data",
+      "name": "php-server",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/php-server.png",
+        "96": "/icons8-library/ios-filled/96/data/php-server.png"
+      },
+      "source": "https://icons8.com/icons/set/php-server--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/php-server.svg"
+    },
+    {
+      "id": "data/pivot-table",
+      "area": "data",
+      "name": "pivot-table",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/pivot-table.png",
+        "96": "/icons8-library/ios-filled/96/data/pivot-table.png"
+      },
+      "source": "https://icons8.com/icons/set/pivot-table--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/pivot-table.svg"
+    },
+    {
+      "id": "data/private-cloud-storage",
+      "area": "data",
+      "name": "private-cloud-storage",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/private-cloud-storage.png",
+        "96": "/icons8-library/ios-filled/96/data/private-cloud-storage.png"
+      },
+      "source": "https://icons8.com/icons/set/private-cloud-storage--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/private-cloud-storage.svg"
+    },
+    {
+      "id": "data/query-inner-join-left",
+      "area": "data",
+      "name": "query-inner-join-left",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/query-inner-join-left.png",
+        "96": "/icons8-library/ios-filled/96/data/query-inner-join-left.png"
+      },
+      "source": "https://icons8.com/icons/set/query-inner-join-left--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/query-inner-join-left.svg"
+    },
+    {
+      "id": "data/query-inner-join-right",
+      "area": "data",
+      "name": "query-inner-join-right",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/query-inner-join-right.png",
+        "96": "/icons8-library/ios-filled/96/data/query-inner-join-right.png"
+      },
+      "source": "https://icons8.com/icons/set/query-inner-join-right--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/query-inner-join-right.svg"
+    },
+    {
+      "id": "data/query-inner-join",
+      "area": "data",
+      "name": "query-inner-join",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/query-inner-join.png",
+        "96": "/icons8-library/ios-filled/96/data/query-inner-join.png"
+      },
+      "source": "https://icons8.com/icons/set/query-inner-join--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/query-inner-join.svg"
+    },
+    {
+      "id": "data/query-outer-join-left",
+      "area": "data",
+      "name": "query-outer-join-left",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/query-outer-join-left.png",
+        "96": "/icons8-library/ios-filled/96/data/query-outer-join-left.png"
+      },
+      "source": "https://icons8.com/icons/set/query-outer-join-left--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/query-outer-join-left.svg"
+    },
+    {
+      "id": "data/query-outer-join-right",
+      "area": "data",
+      "name": "query-outer-join-right",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/query-outer-join-right.png",
+        "96": "/icons8-library/ios-filled/96/data/query-outer-join-right.png"
+      },
+      "source": "https://icons8.com/icons/set/query-outer-join-right--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/query-outer-join-right.svg"
+    },
+    {
+      "id": "data/query-outer-join",
+      "area": "data",
+      "name": "query-outer-join",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/query-outer-join.png",
+        "96": "/icons8-library/ios-filled/96/data/query-outer-join.png"
+      },
+      "source": "https://icons8.com/icons/set/query-outer-join--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/query-outer-join.svg"
+    },
+    {
+      "id": "data/radar-plot",
+      "area": "data",
+      "name": "radar-plot",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/radar-plot.png",
+        "96": "/icons8-library/ios-filled/96/data/radar-plot.png"
+      },
+      "source": "https://icons8.com/icons/set/radar-plot--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/radar-plot.svg"
+    },
+    {
+      "id": "data/remove-data",
+      "area": "data",
+      "name": "remove-data",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/remove-data.png",
+        "96": "/icons8-library/ios-filled/96/data/remove-data.png"
+      },
+      "source": "https://icons8.com/icons/set/remove-data--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/remove-data.svg"
+    },
+    {
+      "id": "data/replicate-rows",
+      "area": "data",
+      "name": "replicate-rows",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/replicate-rows.png",
+        "96": "/icons8-library/ios-filled/96/data/replicate-rows.png"
+      },
+      "source": "https://icons8.com/icons/set/replicate-rows--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/replicate-rows.svg"
+    },
+    {
+      "id": "data/rows",
+      "area": "data",
+      "name": "rows",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/rows.png",
+        "96": "/icons8-library/ios-filled/96/data/rows.png"
+      },
+      "source": "https://icons8.com/icons/set/rows--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/rows.svg"
+    },
+    {
+      "id": "data/sd",
+      "area": "data",
+      "name": "sd",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/sd.png",
+        "96": "/icons8-library/ios-filled/96/data/sd.png"
+      },
+      "source": "https://icons8.com/icons/set/sd--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/sd.svg"
+    },
+    {
+      "id": "data/search-database",
+      "area": "data",
+      "name": "search-database",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/search-database.png",
+        "96": "/icons8-library/ios-filled/96/data/search-database.png"
+      },
+      "source": "https://icons8.com/icons/set/search-database--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/search-database.svg"
+    },
+    {
+      "id": "data/select-cell",
+      "area": "data",
+      "name": "select-cell",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/select-cell.png",
+        "96": "/icons8-library/ios-filled/96/data/select-cell.png"
+      },
+      "source": "https://icons8.com/icons/set/select-cell--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/select-cell.svg"
+    },
+    {
+      "id": "data/select-column",
+      "area": "data",
+      "name": "select-column",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/select-column.png",
+        "96": "/icons8-library/ios-filled/96/data/select-column.png"
+      },
+      "source": "https://icons8.com/icons/set/select-column--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/select-column.svg"
+    },
+    {
+      "id": "data/select-left-column--v2",
+      "area": "data",
+      "name": "select-left-column--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/select-left-column--v2.png",
+        "96": "/icons8-library/ios-filled/96/data/select-left-column--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/select-left-column--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/select-left-column--v2.svg"
+    },
+    {
+      "id": "data/select-middle-column--v2",
+      "area": "data",
+      "name": "select-middle-column--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/select-middle-column--v2.png",
+        "96": "/icons8-library/ios-filled/96/data/select-middle-column--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/select-middle-column--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/select-middle-column--v2.svg"
+    },
+    {
+      "id": "data/select-right-column--v2",
+      "area": "data",
+      "name": "select-right-column--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/select-right-column--v2.png",
+        "96": "/icons8-library/ios-filled/96/data/select-right-column--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/select-right-column--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/select-right-column--v2.svg"
+    },
+    {
+      "id": "data/select-row",
+      "area": "data",
+      "name": "select-row",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/select-row.png",
+        "96": "/icons8-library/ios-filled/96/data/select-row.png"
+      },
+      "source": "https://icons8.com/icons/set/select-row--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/select-row.svg"
+    },
+    {
+      "id": "data/select-table",
+      "area": "data",
+      "name": "select-table",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/select-table.png",
+        "96": "/icons8-library/ios-filled/96/data/select-table.png"
+      },
+      "source": "https://icons8.com/icons/set/select-table--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/select-table.svg"
+    },
+    {
+      "id": "data/sort-by-closing-date",
+      "area": "data",
+      "name": "sort-by-closing-date",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/sort-by-closing-date.png",
+        "96": "/icons8-library/ios-filled/96/data/sort-by-closing-date.png"
+      },
+      "source": "https://icons8.com/icons/set/sort-by-closing-date--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/sort-by-closing-date.svg"
+    },
+    {
+      "id": "data/sort-by-creation-date",
+      "area": "data",
+      "name": "sort-by-creation-date",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/sort-by-creation-date.png",
+        "96": "/icons8-library/ios-filled/96/data/sort-by-creation-date.png"
+      },
+      "source": "https://icons8.com/icons/set/sort-by-creation-date--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/sort-by-creation-date.svg"
+    },
+    {
+      "id": "data/sort-by-end-date",
+      "area": "data",
+      "name": "sort-by-end-date",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/sort-by-end-date.png",
+        "96": "/icons8-library/ios-filled/96/data/sort-by-end-date.png"
+      },
+      "source": "https://icons8.com/icons/set/sort-by-end-date--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/sort-by-end-date.svg"
+    },
+    {
+      "id": "data/sort-by-follow-up-date",
+      "area": "data",
+      "name": "sort-by-follow-up-date",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/sort-by-follow-up-date.png",
+        "96": "/icons8-library/ios-filled/96/data/sort-by-follow-up-date.png"
+      },
+      "source": "https://icons8.com/icons/set/sort-by-follow-up-date--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/sort-by-follow-up-date.svg"
+    },
+    {
+      "id": "data/sort-by-modified-date",
+      "area": "data",
+      "name": "sort-by-modified-date",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/sort-by-modified-date.png",
+        "96": "/icons8-library/ios-filled/96/data/sort-by-modified-date.png"
+      },
+      "source": "https://icons8.com/icons/set/sort-by-modified-date--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/sort-by-modified-date.svg"
+    },
+    {
+      "id": "data/sort-by-price",
+      "area": "data",
+      "name": "sort-by-price",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/sort-by-price.png",
+        "96": "/icons8-library/ios-filled/96/data/sort-by-price.png"
+      },
+      "source": "https://icons8.com/icons/set/sort-by-price--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/sort-by-price.svg"
+    },
+    {
+      "id": "data/sort-by-recently-viewed",
+      "area": "data",
+      "name": "sort-by-recently-viewed",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/sort-by-recently-viewed.png",
+        "96": "/icons8-library/ios-filled/96/data/sort-by-recently-viewed.png"
+      },
+      "source": "https://icons8.com/icons/set/sort-by-recently-viewed--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/sort-by-recently-viewed.svg"
+    },
+    {
+      "id": "data/sort-by-start-date",
+      "area": "data",
+      "name": "sort-by-start-date",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/sort-by-start-date.png",
+        "96": "/icons8-library/ios-filled/96/data/sort-by-start-date.png"
+      },
+      "source": "https://icons8.com/icons/set/sort-by-start-date--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/sort-by-start-date.svg"
+    },
+    {
+      "id": "data/sorting-options",
+      "area": "data",
+      "name": "sorting-options",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/sorting-options.png",
+        "96": "/icons8-library/ios-filled/96/data/sorting-options.png"
+      },
+      "source": "https://icons8.com/icons/set/sorting-options--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/sorting-options.svg"
+    },
+    {
+      "id": "data/split-cells",
+      "area": "data",
+      "name": "split-cells",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/split-cells.png",
+        "96": "/icons8-library/ios-filled/96/data/split-cells.png"
+      },
+      "source": "https://icons8.com/icons/set/split-cells--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/split-cells.svg"
+    },
+    {
+      "id": "data/split-table",
+      "area": "data",
+      "name": "split-table",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/split-table.png",
+        "96": "/icons8-library/ios-filled/96/data/split-table.png"
+      },
+      "source": "https://icons8.com/icons/set/split-table--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/split-table.svg"
+    },
+    {
+      "id": "data/ssd",
+      "area": "data",
+      "name": "ssd",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/ssd.png",
+        "96": "/icons8-library/ios-filled/96/data/ssd.png"
+      },
+      "source": "https://icons8.com/icons/set/ssd--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/ssd.svg"
+    },
+    {
+      "id": "data/statistics--v2",
+      "area": "data",
+      "name": "statistics--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/statistics--v2.png",
+        "96": "/icons8-library/ios-filled/96/data/statistics--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/statistics--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/statistics--v2.svg"
+    },
+    {
+      "id": "data/statistics",
+      "area": "data",
+      "name": "statistics",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/statistics.png",
+        "96": "/icons8-library/ios-filled/96/data/statistics.png"
+      },
+      "source": "https://icons8.com/icons/set/statistics--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/statistics.svg"
+    },
+    {
+      "id": "data/table-1",
+      "area": "data",
+      "name": "table-1",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/table-1.png",
+        "96": "/icons8-library/ios-filled/96/data/table-1.png"
+      },
+      "source": "https://icons8.com/icons/set/table-1--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/table-1.svg"
+    },
+    {
+      "id": "data/table-properties",
+      "area": "data",
+      "name": "table-properties",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/table-properties.png",
+        "96": "/icons8-library/ios-filled/96/data/table-properties.png"
+      },
+      "source": "https://icons8.com/icons/set/table-properties--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/table-properties.svg"
+    },
+    {
+      "id": "data/unabridged-edition",
+      "area": "data",
+      "name": "unabridged-edition",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/unabridged-edition.png",
+        "96": "/icons8-library/ios-filled/96/data/unabridged-edition.png"
+      },
+      "source": "https://icons8.com/icons/set/unabridged-edition--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/unabridged-edition.svg"
+    },
+    {
+      "id": "data/unicast",
+      "area": "data",
+      "name": "unicast",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/unicast.png",
+        "96": "/icons8-library/ios-filled/96/data/unicast.png"
+      },
+      "source": "https://icons8.com/icons/set/unicast--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/unicast.svg"
+    },
+    {
+      "id": "data/vertical-timeline",
+      "area": "data",
+      "name": "vertical-timeline",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/vertical-timeline.png",
+        "96": "/icons8-library/ios-filled/96/data/vertical-timeline.png"
+      },
+      "source": "https://icons8.com/icons/set/vertical-timeline--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/vertical-timeline.svg"
+    },
+    {
+      "id": "data/xls",
+      "area": "data",
+      "name": "xls",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/data/xls.png",
+        "96": "/icons8-library/ios-filled/96/data/xls.png"
+      },
+      "source": "https://icons8.com/icons/set/xls--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/data/xls.svg"
     }
   ]
 }

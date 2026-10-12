@@ -1,0 +1,23 @@
+# Bash + bash-it of the Hashcod terminal (runs inside the browser VM; nothing here reaches the platform).
+export BASH_IT="$HOME/.bash_it" BASH_IT_THEME='bobby' SCM_CHECK=true
+[ -s /mnt/hv/data/theme ] && BASH_IT_THEME=$(head -c 40 /mnt/hv/data/theme | tr -cd 'a-zA-Z0-9_-')   # theme picked in the page HISTFILE="$HOME/.bash_history" HISTCONTROL=ignorespace:ignoredups
+export LANG=C.UTF-8 EDITOR=nano XDG_DATA_HOME=/mnt/hv/data   # composure (draft/write/…) keeps the user's commands in /mnt/hv/data/composure
+[ -d "$XDG_DATA_HOME/composure/.git" ] || git init -q "$XDG_DATA_HOME/composure" 2>/dev/null   # composure stores draft/revise functions only in a git-versioned folder
+cd /workspace 2>/dev/null
+[ -f "$BASH_IT/bash_it.sh" ] && source "$BASH_IT/bash_it.sh"
+# first start: a sensible default set (the user can change it with `bash-it enable|disable`; the page keeps the state)
+if [ -z "$(ls "$BASH_IT/enabled" 2>/dev/null)" ]; then
+  bash-it enable alias general >/dev/null 2>&1; bash-it enable plugin base history alias-completion >/dev/null 2>&1; bash-it enable completion bash-it system git >/dev/null 2>&1
+fi
+for f in /mnt/hv/data/custom/*.bash; do [ -f "$f" ] && source "$f"; done      # commands created with the page's editor
+# after every command: tell the page the exit code (OSC 133) and, if the user's files changed, refresh the saved state
+_hv_mark() { printf '\033]133;D;%s\007' "$?"; }
+_hv_save() {
+  if [ ! -e /tmp/.hv_mark ] || [ -n "$(find /workspace /root/.bash_history /root/.bash_it/enabled /mnt/hv/data -newer /tmp/.hv_mark 2>/dev/null | head -1)" ]; then
+    touch /tmp/.hv_mark2
+    tar czf /tmp/state.tgz -C / workspace root/.bash_history root/.bash_it/enabled mnt/hv/data 2>/dev/null && cat /tmp/state.tgz > /mnt/hv/state.tgz
+    mv /tmp/.hv_mark2 /tmp/.hv_mark
+  fi
+  ls /root/.bash_it/enabled > /mnt/hv/enabled.txt 2>/dev/null; ls /mnt/hv/data/composure > /mnt/hv/commands.txt 2>/dev/null
+}
+case "$PROMPT_COMMAND" in *_hv_save*) ;; *) PROMPT_COMMAND="_hv_mark;_hv_save${PROMPT_COMMAND:+;$PROMPT_COMMAND}" ;; esac

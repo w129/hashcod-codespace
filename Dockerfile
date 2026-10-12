@@ -160,6 +160,17 @@ RUN cd /var/www/html/third_party/drawdb \
     && test -s /var/www/html/apps/drawdb/index.html \
     && rm -rf /var/www/html/third_party/drawdb/node_modules /root/.npm
 
+# Build Hashcod Bash (Bash + bash-it in a Linux VM that runs in the user's browser; the server only serves these files) to /apps/bash.
+# The image recipe needs curl, tar, cpio and git at build time only.
+RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates cpio git \
+    && rm -rf /var/lib/apt/lists/* \
+    && cd /var/www/html/bash-vm-build \
+    && sh build-image.sh /tmp/bash-image \
+    && npm ci --no-fund --no-audit --ignore-scripts \
+    && BASH_BASE=/apps/bash/ BASH_IMAGE_DIR=/tmp/bash-image node build.mjs /var/www/html/apps/bash \
+    && test -s /var/www/html/apps/bash/index.html \
+    && rm -rf /var/www/html/bash-vm-build/node_modules /tmp/bash-image /root/.npm
+
 # Build the Espacio de agentes (PI-Desktop look, LGPL-3.0 styles vendored unmodified) to /apps/pi; source offer at /apps/pi/source.tar.gz.
 RUN cd /var/www/html/pi-workspace-build \
     && npm ci --no-fund --no-audit --ignore-scripts \

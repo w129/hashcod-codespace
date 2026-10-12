@@ -1,0 +1,13 @@
+#!/bin/sh
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin HOME=/root TERM=xterm-256color
+mount -t proc proc /proc; mount -t sysfs sys /sys; mount -t devtmpfs dev /dev 2>/dev/null; mkdir -p /dev/pts; mount -t devpts devpts /dev/pts
+mount -t tmpfs tmpfs /tmp
+hostname hashcod
+# 9p share with the page (virtio): the page reads/writes files there (saved state, custom commands, imports and exports). Nothing leaves the browser.
+mkdir -p /mnt/hv; mount -t 9p host9p /mnt/hv -o trans=virtio,version=9p2000.L,msize=262144 2>/dev/null
+mkdir -p /mnt/hv/data/composure /mnt/hv/inbox /mnt/hv/out
+# the page writes `ready` once it has restored the user's saved files
+i=0; while [ ! -e /mnt/hv/ready ] && [ $i -lt 100 ]; do sleep 0.2; i=$((i+1)); done
+[ -s /mnt/hv/state.tgz ] && tar xzf /mnt/hv/state.tgz -C / 2>/dev/null
+# own session, controlling terminal = the serial line the page is attached to
+exec setsid sh -c 'exec /bin/bash -l </dev/ttyS0 >/dev/ttyS0 2>&1'

@@ -190,6 +190,12 @@ if (strpos($uri, '/health/') === 0 || strpos($uri, '/_cron/') === 0) {
     if (hashcodHealthServe($uri) || hashcodCronServe($uri)) exit;
 }
 
+// Hashcod Bash (Bash + bash-it inside the user's browser) app files, behind any active platform period (see bash-app.php).
+if ($uri === '/apps/bash' || strpos($uri, '/apps/bash/') === 0) {
+    require_once __DIR__ . '/bash-app.php';
+    if (bashAppServe($uri)) exit;
+}
+
 // Espacio de agentes (PI-Desktop look) app files, behind any active platform period (see pi-app.php).
 if ($uri === '/apps/pi' || strpos($uri, '/apps/pi/') === 0) {
     require_once __DIR__ . '/pi-app.php';

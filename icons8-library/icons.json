@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 487,
+  "count": 540,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -5848,6 +5848,642 @@
       },
       "source": "https://icons8.com/icons/set/up3--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/arrows/up3.svg"
+    },
+    {
+      "id": "astrology/aquarius",
+      "area": "astrology",
+      "name": "aquarius",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/aquarius.png",
+        "96": "/icons8-library/ios-filled/96/astrology/aquarius.png"
+      },
+      "source": "https://icons8.com/icons/set/aquarius--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/aquarius.svg"
+    },
+    {
+      "id": "astrology/aries",
+      "area": "astrology",
+      "name": "aries",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/aries.png",
+        "96": "/icons8-library/ios-filled/96/astrology/aries.png"
+      },
+      "source": "https://icons8.com/icons/set/aries--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/aries.svg"
+    },
+    {
+      "id": "astrology/bi-quintile-144",
+      "area": "astrology",
+      "name": "bi-quintile-144",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/bi-quintile-144.png",
+        "96": "/icons8-library/ios-filled/96/astrology/bi-quintile-144.png"
+      },
+      "source": "https://icons8.com/icons/set/bi-quintile-144--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/bi-quintile-144.svg"
+    },
+    {
+      "id": "astrology/cancer",
+      "area": "astrology",
+      "name": "cancer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/cancer.png",
+        "96": "/icons8-library/ios-filled/96/astrology/cancer.png"
+      },
+      "source": "https://icons8.com/icons/set/cancer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/cancer.svg"
+    },
+    {
+      "id": "astrology/capricorn",
+      "area": "astrology",
+      "name": "capricorn",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/capricorn.png",
+        "96": "/icons8-library/ios-filled/96/astrology/capricorn.png"
+      },
+      "source": "https://icons8.com/icons/set/capricorn--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/capricorn.svg"
+    },
+    {
+      "id": "astrology/constellation",
+      "area": "astrology",
+      "name": "constellation",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/constellation.png",
+        "96": "/icons8-library/ios-filled/96/astrology/constellation.png"
+      },
+      "source": "https://icons8.com/icons/set/constellation--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/constellation.svg"
+    },
+    {
+      "id": "astrology/crescent-moon",
+      "area": "astrology",
+      "name": "crescent-moon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/crescent-moon.png",
+        "96": "/icons8-library/ios-filled/96/astrology/crescent-moon.png"
+      },
+      "source": "https://icons8.com/icons/set/crescent-moon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/crescent-moon.svg"
+    },
+    {
+      "id": "astrology/crystal-ball",
+      "area": "astrology",
+      "name": "crystal-ball",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/crystal-ball.png",
+        "96": "/icons8-library/ios-filled/96/astrology/crystal-ball.png"
+      },
+      "source": "https://icons8.com/icons/set/crystal-ball--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/crystal-ball.svg"
+    },
+    {
+      "id": "astrology/earth-symbol",
+      "area": "astrology",
+      "name": "earth-symbol",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/earth-symbol.png",
+        "96": "/icons8-library/ios-filled/96/astrology/earth-symbol.png"
+      },
+      "source": "https://icons8.com/icons/set/earth-symbol--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/earth-symbol.svg"
+    },
+    {
+      "id": "astrology/fortune-teller",
+      "area": "astrology",
+      "name": "fortune-teller",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/fortune-teller.png",
+        "96": "/icons8-library/ios-filled/96/astrology/fortune-teller.png"
+      },
+      "source": "https://icons8.com/icons/set/fortune-teller--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/fortune-teller.svg"
+    },
+    {
+      "id": "astrology/gemini",
+      "area": "astrology",
+      "name": "gemini",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/gemini.png",
+        "96": "/icons8-library/ios-filled/96/astrology/gemini.png"
+      },
+      "source": "https://icons8.com/icons/set/gemini--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/gemini.svg"
+    },
+    {
+      "id": "astrology/jupiter-symbol",
+      "area": "astrology",
+      "name": "jupiter-symbol",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/jupiter-symbol.png",
+        "96": "/icons8-library/ios-filled/96/astrology/jupiter-symbol.png"
+      },
+      "source": "https://icons8.com/icons/set/jupiter-symbol--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/jupiter-symbol.svg"
+    },
+    {
+      "id": "astrology/leo",
+      "area": "astrology",
+      "name": "leo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/leo.png",
+        "96": "/icons8-library/ios-filled/96/astrology/leo.png"
+      },
+      "source": "https://icons8.com/icons/set/leo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/leo.svg"
+    },
+    {
+      "id": "astrology/libra",
+      "area": "astrology",
+      "name": "libra",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/libra.png",
+        "96": "/icons8-library/ios-filled/96/astrology/libra.png"
+      },
+      "source": "https://icons8.com/icons/set/libra--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/libra.svg"
+    },
+    {
+      "id": "astrology/mars-symbol",
+      "area": "astrology",
+      "name": "mars-symbol",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/mars-symbol.png",
+        "96": "/icons8-library/ios-filled/96/astrology/mars-symbol.png"
+      },
+      "source": "https://icons8.com/icons/set/mars-symbol--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/mars-symbol.svg"
+    },
+    {
+      "id": "astrology/mercury",
+      "area": "astrology",
+      "name": "mercury",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/mercury.png",
+        "96": "/icons8-library/ios-filled/96/astrology/mercury.png"
+      },
+      "source": "https://icons8.com/icons/set/mercury--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/mercury.svg"
+    },
+    {
+      "id": "astrology/moon-symbol",
+      "area": "astrology",
+      "name": "moon-symbol",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/moon-symbol.png",
+        "96": "/icons8-library/ios-filled/96/astrology/moon-symbol.png"
+      },
+      "source": "https://icons8.com/icons/set/moon-symbol--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/moon-symbol.svg"
+    },
+    {
+      "id": "astrology/neptune-symbol",
+      "area": "astrology",
+      "name": "neptune-symbol",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/neptune-symbol.png",
+        "96": "/icons8-library/ios-filled/96/astrology/neptune-symbol.png"
+      },
+      "source": "https://icons8.com/icons/set/neptune-symbol--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/neptune-symbol.svg"
+    },
+    {
+      "id": "astrology/opposition-180",
+      "area": "astrology",
+      "name": "opposition-180",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/opposition-180.png",
+        "96": "/icons8-library/ios-filled/96/astrology/opposition-180.png"
+      },
+      "source": "https://icons8.com/icons/set/opposition-180--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/opposition-180.svg"
+    },
+    {
+      "id": "astrology/pisces",
+      "area": "astrology",
+      "name": "pisces",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/pisces.png",
+        "96": "/icons8-library/ios-filled/96/astrology/pisces.png"
+      },
+      "source": "https://icons8.com/icons/set/pisces--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/pisces.svg"
+    },
+    {
+      "id": "astrology/pluto",
+      "area": "astrology",
+      "name": "pluto",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/pluto.png",
+        "96": "/icons8-library/ios-filled/96/astrology/pluto.png"
+      },
+      "source": "https://icons8.com/icons/set/pluto--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/pluto.svg"
+    },
+    {
+      "id": "astrology/quincunx-150",
+      "area": "astrology",
+      "name": "quincunx-150",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/quincunx-150.png",
+        "96": "/icons8-library/ios-filled/96/astrology/quincunx-150.png"
+      },
+      "source": "https://icons8.com/icons/set/quincunx-150--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/quincunx-150.svg"
+    },
+    {
+      "id": "astrology/quintile-72",
+      "area": "astrology",
+      "name": "quintile-72",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/quintile-72.png",
+        "96": "/icons8-library/ios-filled/96/astrology/quintile-72.png"
+      },
+      "source": "https://icons8.com/icons/set/quintile-72--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/quintile-72.svg"
+    },
+    {
+      "id": "astrology/sagittarius",
+      "area": "astrology",
+      "name": "sagittarius",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/sagittarius.png",
+        "96": "/icons8-library/ios-filled/96/astrology/sagittarius.png"
+      },
+      "source": "https://icons8.com/icons/set/sagittarius--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/sagittarius.svg"
+    },
+    {
+      "id": "astrology/saturn-symbol",
+      "area": "astrology",
+      "name": "saturn-symbol",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/saturn-symbol.png",
+        "96": "/icons8-library/ios-filled/96/astrology/saturn-symbol.png"
+      },
+      "source": "https://icons8.com/icons/set/saturn-symbol--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/saturn-symbol.svg"
+    },
+    {
+      "id": "astrology/scorpio",
+      "area": "astrology",
+      "name": "scorpio",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/scorpio.png",
+        "96": "/icons8-library/ios-filled/96/astrology/scorpio.png"
+      },
+      "source": "https://icons8.com/icons/set/scorpio--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/scorpio.svg"
+    },
+    {
+      "id": "astrology/semi-sextile-30",
+      "area": "astrology",
+      "name": "semi-sextile-30",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/semi-sextile-30.png",
+        "96": "/icons8-library/ios-filled/96/astrology/semi-sextile-30.png"
+      },
+      "source": "https://icons8.com/icons/set/semi-sextile-30--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/semi-sextile-30.svg"
+    },
+    {
+      "id": "astrology/semi-square-45",
+      "area": "astrology",
+      "name": "semi-square-45",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/semi-square-45.png",
+        "96": "/icons8-library/ios-filled/96/astrology/semi-square-45.png"
+      },
+      "source": "https://icons8.com/icons/set/semi-square-45--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/semi-square-45.svg"
+    },
+    {
+      "id": "astrology/sesquare-135",
+      "area": "astrology",
+      "name": "sesquare-135",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/sesquare-135.png",
+        "96": "/icons8-library/ios-filled/96/astrology/sesquare-135.png"
+      },
+      "source": "https://icons8.com/icons/set/sesquare-135--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/sesquare-135.svg"
+    },
+    {
+      "id": "astrology/sextile-60",
+      "area": "astrology",
+      "name": "sextile-60",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/sextile-60.png",
+        "96": "/icons8-library/ios-filled/96/astrology/sextile-60.png"
+      },
+      "source": "https://icons8.com/icons/set/sextile-60--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/sextile-60.svg"
+    },
+    {
+      "id": "astrology/sun-symbol",
+      "area": "astrology",
+      "name": "sun-symbol",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/sun-symbol.png",
+        "96": "/icons8-library/ios-filled/96/astrology/sun-symbol.png"
+      },
+      "source": "https://icons8.com/icons/set/sun-symbol--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/sun-symbol.svg"
+    },
+    {
+      "id": "astrology/taurus",
+      "area": "astrology",
+      "name": "taurus",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/taurus.png",
+        "96": "/icons8-library/ios-filled/96/astrology/taurus.png"
+      },
+      "source": "https://icons8.com/icons/set/taurus--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/taurus.svg"
+    },
+    {
+      "id": "astrology/trine-120",
+      "area": "astrology",
+      "name": "trine-120",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/trine-120.png",
+        "96": "/icons8-library/ios-filled/96/astrology/trine-120.png"
+      },
+      "source": "https://icons8.com/icons/set/trine-120--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/trine-120.svg"
+    },
+    {
+      "id": "astrology/uranus-symbol",
+      "area": "astrology",
+      "name": "uranus-symbol",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/uranus-symbol.png",
+        "96": "/icons8-library/ios-filled/96/astrology/uranus-symbol.png"
+      },
+      "source": "https://icons8.com/icons/set/uranus-symbol--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/uranus-symbol.svg"
+    },
+    {
+      "id": "astrology/venus-symbol",
+      "area": "astrology",
+      "name": "venus-symbol",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/venus-symbol.png",
+        "96": "/icons8-library/ios-filled/96/astrology/venus-symbol.png"
+      },
+      "source": "https://icons8.com/icons/set/venus-symbol--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/venus-symbol.svg"
+    },
+    {
+      "id": "astrology/virgo",
+      "area": "astrology",
+      "name": "virgo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/virgo.png",
+        "96": "/icons8-library/ios-filled/96/astrology/virgo.png"
+      },
+      "source": "https://icons8.com/icons/set/virgo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/virgo.svg"
+    },
+    {
+      "id": "astrology/waning-crescent",
+      "area": "astrology",
+      "name": "waning-crescent",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/waning-crescent.png",
+        "96": "/icons8-library/ios-filled/96/astrology/waning-crescent.png"
+      },
+      "source": "https://icons8.com/icons/set/waning-crescent--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/waning-crescent.svg"
+    },
+    {
+      "id": "astrology/waning-gibbous",
+      "area": "astrology",
+      "name": "waning-gibbous",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/waning-gibbous.png",
+        "96": "/icons8-library/ios-filled/96/astrology/waning-gibbous.png"
+      },
+      "source": "https://icons8.com/icons/set/waning-gibbous--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/waning-gibbous.svg"
+    },
+    {
+      "id": "astrology/water-element",
+      "area": "astrology",
+      "name": "water-element",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/water-element.png",
+        "96": "/icons8-library/ios-filled/96/astrology/water-element.png"
+      },
+      "source": "https://icons8.com/icons/set/water-element--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/water-element.svg"
+    },
+    {
+      "id": "astrology/waxing-crescent",
+      "area": "astrology",
+      "name": "waxing-crescent",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/waxing-crescent.png",
+        "96": "/icons8-library/ios-filled/96/astrology/waxing-crescent.png"
+      },
+      "source": "https://icons8.com/icons/set/waxing-crescent--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/waxing-crescent.svg"
+    },
+    {
+      "id": "astrology/waxing-gibbous",
+      "area": "astrology",
+      "name": "waxing-gibbous",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/waxing-gibbous.png",
+        "96": "/icons8-library/ios-filled/96/astrology/waxing-gibbous.png"
+      },
+      "source": "https://icons8.com/icons/set/waxing-gibbous--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/waxing-gibbous.svg"
+    },
+    {
+      "id": "astrology/year-of-dog",
+      "area": "astrology",
+      "name": "year-of-dog",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/year-of-dog.png",
+        "96": "/icons8-library/ios-filled/96/astrology/year-of-dog.png"
+      },
+      "source": "https://icons8.com/icons/set/year-of-dog--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/year-of-dog.svg"
+    },
+    {
+      "id": "astrology/year-of-dragon",
+      "area": "astrology",
+      "name": "year-of-dragon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/year-of-dragon.png",
+        "96": "/icons8-library/ios-filled/96/astrology/year-of-dragon.png"
+      },
+      "source": "https://icons8.com/icons/set/year-of-dragon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/year-of-dragon.svg"
+    },
+    {
+      "id": "astrology/year-of-goat",
+      "area": "astrology",
+      "name": "year-of-goat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/year-of-goat.png",
+        "96": "/icons8-library/ios-filled/96/astrology/year-of-goat.png"
+      },
+      "source": "https://icons8.com/icons/set/year-of-goat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/year-of-goat.svg"
+    },
+    {
+      "id": "astrology/year-of-horse",
+      "area": "astrology",
+      "name": "year-of-horse",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/year-of-horse.png",
+        "96": "/icons8-library/ios-filled/96/astrology/year-of-horse.png"
+      },
+      "source": "https://icons8.com/icons/set/year-of-horse--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/year-of-horse.svg"
+    },
+    {
+      "id": "astrology/year-of-monkey",
+      "area": "astrology",
+      "name": "year-of-monkey",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/year-of-monkey.png",
+        "96": "/icons8-library/ios-filled/96/astrology/year-of-monkey.png"
+      },
+      "source": "https://icons8.com/icons/set/year-of-monkey--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/year-of-monkey.svg"
+    },
+    {
+      "id": "astrology/year-of-ox",
+      "area": "astrology",
+      "name": "year-of-ox",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/year-of-ox.png",
+        "96": "/icons8-library/ios-filled/96/astrology/year-of-ox.png"
+      },
+      "source": "https://icons8.com/icons/set/year-of-ox--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/year-of-ox.svg"
+    },
+    {
+      "id": "astrology/year-of-pig",
+      "area": "astrology",
+      "name": "year-of-pig",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/year-of-pig.png",
+        "96": "/icons8-library/ios-filled/96/astrology/year-of-pig.png"
+      },
+      "source": "https://icons8.com/icons/set/year-of-pig--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/year-of-pig.svg"
+    },
+    {
+      "id": "astrology/year-of-rabbit",
+      "area": "astrology",
+      "name": "year-of-rabbit",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/year-of-rabbit.png",
+        "96": "/icons8-library/ios-filled/96/astrology/year-of-rabbit.png"
+      },
+      "source": "https://icons8.com/icons/set/year-of-rabbit--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/year-of-rabbit.svg"
+    },
+    {
+      "id": "astrology/year-of-rat",
+      "area": "astrology",
+      "name": "year-of-rat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/year-of-rat.png",
+        "96": "/icons8-library/ios-filled/96/astrology/year-of-rat.png"
+      },
+      "source": "https://icons8.com/icons/set/year-of-rat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/year-of-rat.svg"
+    },
+    {
+      "id": "astrology/year-of-rooster",
+      "area": "astrology",
+      "name": "year-of-rooster",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/year-of-rooster.png",
+        "96": "/icons8-library/ios-filled/96/astrology/year-of-rooster.png"
+      },
+      "source": "https://icons8.com/icons/set/year-of-rooster--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/year-of-rooster.svg"
+    },
+    {
+      "id": "astrology/year-of-snake",
+      "area": "astrology",
+      "name": "year-of-snake",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/year-of-snake.png",
+        "96": "/icons8-library/ios-filled/96/astrology/year-of-snake.png"
+      },
+      "source": "https://icons8.com/icons/set/year-of-snake--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/year-of-snake.svg"
+    },
+    {
+      "id": "astrology/year-of-tiger",
+      "area": "astrology",
+      "name": "year-of-tiger",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/astrology/year-of-tiger.png",
+        "96": "/icons8-library/ios-filled/96/astrology/year-of-tiger.png"
+      },
+      "source": "https://icons8.com/icons/set/year-of-tiger--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/astrology/year-of-tiger.svg"
     }
   ]
 }

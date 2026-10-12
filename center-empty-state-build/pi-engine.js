@@ -42,6 +42,8 @@ export const TOOLS = [
   { name: 'delegate', description: 'Delega una tarea de investigación a un subagente de solo lectura (lee y busca en el proyecto) y recibe su informe. Úsalo para explorar sin llenar tu contexto.', parameters: obj({ task: str('Tarea concreta y autocontenida') }, ['task']) },
 ];
 export const READONLY_TOOLS = new Set(['list_files', 'read_file', 'search']);
+export const PLAN_TOOLS = new Set([...READONLY_TOOLS, 'update_plan', 'delegate']);   // plan mode: investigate and plan, never change files
+export const WRITE_TOOLS = new Set(['write_file', 'edit_file', 'delete_file']);
 const clip = (text, n = LIMITS.resultChars) => (text.length > n ? text.slice(0, n) + `\n… (recortado: ${text.length - n} caracteres más)` : text);
 
 /** Executes one tool call. Returns {content, isError}. `ctx.delegate` runs a sub-agent. Never throws. */
@@ -90,10 +92,11 @@ export async function executeTool(ws, call, ctx = {}) {
 const ok = content => ({ content, isError: false });
 const bad = content => ({ content, isError: true });
 
-export function systemPrompt({ project, ws, plan = [], readonly = false }) {
+export function systemPrompt({ project, ws, plan = [], readonly = false, planMode = false }) {
   const files = ws.list().slice(0, 80).map(p => `- ${p}`).join('\n') || '(vacío)';
   return [
     `Eres un agente de trabajo dentro de «Espacio de agentes» de Hashcod. Trabajas SOLO dentro del proyecto virtual «${project}» del usuario: no tienes terminal, red ni acceso a su equipo.`,
+    planMode ? 'Estás en modo Plan: investiga con list_files, read_file y search (o delega) y deja el plan con update_plan; NO modifiques archivos. El usuario aprobará el plan antes de que lo ejecutes.' : '',
     readonly ? 'Eres un subagente de solo lectura: investiga con list_files, read_file y search y responde con un informe claro y breve.'
       : 'Usa las herramientas para leer, crear y editar archivos del proyecto. Para tareas de varios pasos mantén el plan con update_plan. Para explorar mucho contenido sin llenar tu contexto, delega con delegate.',
     'Reglas: lee antes de editar; usa edit_file para cambios pequeños y write_file para archivos nuevos; no inventes contenido de archivos que no leíste; responde en el idioma del usuario, con claridad y sin rodeos; al terminar resume qué hiciste.',
@@ -106,16 +109,16 @@ export function systemPrompt({ project, ws, plan = [], readonly = false }) {
  * Runs the agent loop for one user turn. `send({system, messages, tools})` returns {text, toolCalls, stop, usage} (the server relay) or throws.
  * Returns { messages (new ones), steps, stopped }. onEvent receives {type:'text'|'tool'|'result'|'plan'|'usage', ...}.
  */
-export async function runAgent({ send, project, ws, history = [], userText, plan = [], setPlan = () => {}, maxSteps = LIMITS.steps, signal, onEvent = () => {}, readonly = false, depth = 0 }) {
+export async function runAgent({ send, project, ws, history = [], userText, plan = [], setPlan = () => {}, maxSteps = LIMITS.steps, signal, onEvent = () => {}, readonly = false, depth = 0, planMode = false, confirm = null }) {
   const messages = [...history, { role: 'user', content: userText }];
   const added = [{ role: 'user', content: userText }];
-  const tools = readonly ? TOOLS.filter(t => READONLY_TOOLS.has(t.name)) : TOOLS;
+  const tools = readonly ? TOOLS.filter(t => READONLY_TOOLS.has(t.name)) : planMode ? TOOLS.filter(t => PLAN_TOOLS.has(t.name)) : TOOLS;
   let currentPlan = plan; const setP = items => { currentPlan = items; setPlan(items); onEvent({ type: 'plan', items }); };
   let steps = 0, stopped = '';
   while (steps < maxSteps) {
     if (signal?.aborted) { stopped = 'abort'; break; }
     steps += 1;
-    const turn = await send({ system: systemPrompt({ project, ws, plan: currentPlan, readonly }), messages, tools });
+    const turn = await send({ system: systemPrompt({ project, ws, plan: currentPlan, readonly, planMode }), messages, tools });
     if (signal?.aborted) { stopped = 'abort'; break; }
     const assistant = { role: 'assistant', text: turn.text || '', toolCalls: turn.toolCalls || [] };
     messages.push(assistant); added.push(assistant);
@@ -125,12 +128,15 @@ export async function runAgent({ send, project, ws, history = [], userText, plan
     const results = [];
     for (const call of assistant.toolCalls) {
       onEvent({ type: 'tool', call, depth });
-      const allowed = !readonly || READONLY_TOOLS.has(call.name);
+      const allowed = readonly ? READONLY_TOOLS.has(call.name) : planMode ? PLAN_TOOLS.has(call.name) : true;
       const ctx = { setPlan: setP, delegate: readonly || depth > 0 ? null : async task => {
         const sub = await runAgent({ send, project, ws, userText: task, maxSteps: LIMITS.subSteps, signal, onEvent, readonly: true, depth: depth + 1 });
         return [...sub.messages].reverse().find(m => m.role === 'assistant' && m.text)?.text || '';
       } };
-      const result = allowed ? await executeTool(ws, call, ctx) : { content: 'Herramienta no permitida para un subagente de solo lectura.', isError: true };
+      let result;
+      if (!allowed) result = { content: readonly ? 'Herramienta no permitida para un subagente de solo lectura.' : 'Modo Plan: no se pueden modificar archivos hasta aprobar el plan.', isError: true };
+      else if (confirm && WRITE_TOOLS.has(call.name) && !(await confirm(call))) result = { content: 'El usuario denegó esta acción.', isError: true };   // permission mode «Preguntar»
+      else result = await executeTool(ws, call, ctx);
       results.push({ id: call.id, name: call.name, content: clip(result.content), isError: result.isError });
       onEvent({ type: 'result', call, result, depth });
     }

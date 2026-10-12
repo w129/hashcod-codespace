@@ -1,37 +1,5 @@
-/* Espacio de agentes. Shell from .htk-*; checks and accordion from the scoped .hpx block. */
-.hpi { width: min(1440px, 100%); height: min(900px, calc(100dvh - 24px)); }
-.hpi-body { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 270px minmax(0, 1fr) 340px; }
-.hpi-side, .hpi-work { min-height: 0; overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
-.hpi-side { border-right: 1px solid #ededed; } .hpi-work { border-left: 1px solid #ededed; background: #fafafa; }
-.hpi-main { min-width: 0; min-height: 0; display: flex; flex-direction: column; background: #f4f4f5; }
-.hpi-field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 500; min-width: 0; }
-.hpi-field select, .hpi-field input, .hpi-row input, .hpi-composer textarea, .hpi-editor textarea { width: 100%; min-height: 34px; border: 1px solid #e5e5e5; border-radius: 8px; background: #fff; padding: 6px 10px; font-weight: 400; }
-.hpi-field input:focus-visible, .hpi-field select:focus-visible, .hpi-row input:focus-visible, .hpi-composer textarea:focus-visible, .hpi-editor textarea:focus-visible { outline: none; border-color: #141413; box-shadow: 0 0 0 3px rgba(20, 20, 19, .12); }
-.hpi-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-.hpi-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; } .hpi-head h3 { margin: 0; font-size: 13px; } .hpi-head b { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 150px; }
-.hpi-sessions { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; max-height: 230px; overflow-y: auto; }
-.hpi-sessions li { display: flex; align-items: stretch; gap: 2px; }
-.hpi-sessions li > button:first-child { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding: 7px 10px; border: 1px solid transparent; border-radius: 8px; background: transparent; cursor: pointer; }
-.hpi-sessions li > button:first-child b { font-size: 13px; font-weight: 500; max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .hpi-sessions small { color: #858585; font-size: 11px; }
-.hpi-sessions [aria-current=true] { background: #141413; color: #fff; } .hpi-sessions [aria-current=true] small { color: #c9c9c9; }
-.hpi-x { border: 0; background: transparent; color: #858585; cursor: pointer; font-size: 16px; padding: 0 6px; border-radius: 6px; } .hpi-x:hover { color: #b3261e; background: #f5f5f5; }
-.hpi-key { display: flex; flex-direction: column; gap: 10px; padding-bottom: 8px; }
-.hpi-log { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
-.hpi-empty { margin: auto; max-width: 420px; text-align: center; }
-.hpi-msg { max-width: 92%; padding: 10px 14px; border-radius: 12px; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
-.hpi-msg--user { align-self: flex-end; background: #141413; color: #fff; white-space: pre-wrap; }
-.hpi-msg--assistant { align-self: flex-start; background: #fff; border: 1px solid #ededed; } .hpi-msg--assistant > :first-child { margin-top: 0; } .hpi-msg--assistant > :last-child { margin-bottom: 0; }
-.hpi-msg--assistant pre, .hpi-tool pre { overflow: auto; background: #f4f4f5; padding: 8px 10px; border-radius: 8px; font: 12px/1.45 'IBM Plex Mono', ui-monospace, monospace; }
-.hpi-tool { align-self: flex-start; max-width: 92%; border: 1px solid #e5e5e5; border-radius: 10px; background: #fff; font-size: 12px; } .hpi-tool > summary { cursor: pointer; padding: 6px 10px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; } .hpi-tool pre { margin: 0 10px 8px; max-height: 220px; white-space: pre-wrap; }
-.hpi-tool-name { font-weight: 600; } .hpi-tool code { color: #4f5d75; } .hpi-tool-state { margin-left: auto; color: #858585; } .hpi-tool--error { border-color: #f3c2bf; background: #fdf3f2; } .hpi-tool--error .hpi-tool-state { color: #b3261e; }
-.hpi-composer { flex: none; display: flex; gap: 8px; padding: 10px 14px; background: #fff; border-top: 1px solid #ededed; } .hpi-composer textarea { resize: none; }
-.hpi-usage { padding: 4px 16px 8px; background: #fff; } .hpi-working { margin: 0; }
-.hpi-tabs { display: flex; gap: 4px; border-bottom: 1px solid #ededed; } .hpi-tabs button { padding: 6px 10px; border: 0; border-bottom: 2px solid transparent; background: transparent; cursor: pointer; color: #858585; font-weight: 500; } .hpi-tabs [aria-selected=true] { color: #141413; border-bottom-color: #141413; }
-.hpi-files { display: flex; flex-direction: column; gap: 10px; }
-.hpi-tree { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; max-height: 200px; overflow-y: auto; } .hpi-tree button { width: 100%; display: flex; justify-content: space-between; gap: 8px; padding: 5px 8px; border: 0; border-radius: 6px; background: transparent; cursor: pointer; text-align: left; font: 12px 'IBM Plex Mono', ui-monospace, monospace; } .hpi-tree button:hover { background: #f0f0f0; } .hpi-tree [aria-current=true] { background: #e8e8ea; } .hpi-tree small { color: #858585; }
-.hpi-editor { display: flex; flex-direction: column; gap: 6px; } .hpi-editor textarea { min-height: 220px; font: 12px/1.45 'IBM Plex Mono', ui-monospace, monospace; white-space: pre; resize: vertical; }
-.hpi-cloud ul { list-style: none; margin: 6px 0; padding: 0; display: flex; flex-direction: column; gap: 4px; max-height: 140px; overflow-y: auto; }
-.hpi-plan { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; } .hpi-plan li { display: grid; grid-template-columns: 12px 1fr auto; gap: 8px; align-items: start; padding: 8px 10px; border: 1px solid #ededed; border-radius: 8px; background: #fff; font-size: 13px; } .hpi-plan small { color: #858585; }
-.hpi-dot { width: 9px; height: 9px; margin-top: 5px; border-radius: 50%; background: #c9c9c9; } .hpi-plan [data-status=en_curso] .hpi-dot { background: #d99a00; } .hpi-plan [data-status=hecho] .hpi-dot { background: #1f9d55; } .hpi-plan [data-status=hecho] span:nth-child(2) { text-decoration: line-through; color: #858585; }
-@media (max-width: 1100px) { .hpi-body { grid-template-columns: 230px minmax(0, 1fr); } .hpi-work { display: none; } }
-@media (max-width: 720px) { .hpi { height: calc(100dvh - 12px); } .hpi-body { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); } .hpi-side { border-right: 0; border-bottom: 1px solid #ededed; max-height: 38%; } }
+.hpi-frame-shell{position:fixed;inset:0;z-index:2147483000;background:#0b0b0d;display:flex;align-items:center;justify-content:center}
+.hpi-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0b0b0d}
+.hpi-frame-note{color:#d4d4d8;font:14px system-ui,sans-serif;margin:0;padding:24px;text-align:center}
+.hpi-frame-close{position:absolute;top:6px;right:8px;z-index:2;width:30px;height:30px;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:rgba(20,20,24,.85);color:#e4e4e7;font:20px/1 system-ui,sans-serif;cursor:pointer}
+.hpi-frame-close:hover{background:rgba(60,60,70,.95)}

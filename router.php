@@ -190,6 +190,12 @@ if (strpos($uri, '/health/') === 0 || strpos($uri, '/_cron/') === 0) {
     if (hashcodHealthServe($uri) || hashcodCronServe($uri)) exit;
 }
 
+// Espacio de agentes (PI-Desktop look) app files, behind any active platform period (see pi-app.php).
+if ($uri === '/apps/pi' || strpos($uri, '/apps/pi/') === 0) {
+    require_once __DIR__ . '/pi-app.php';
+    if (piAppServe($uri)) exit;
+}
+
 // drawDB (AGPL-3.0) app files and its source offer, behind the Pro-period guard (see drawdb-app.php).
 if ($uri === '/apps/drawdb' || strpos($uri, '/apps/drawdb/') === 0) {
     require_once __DIR__ . '/drawdb-app.php';

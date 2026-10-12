@@ -59,5 +59,7 @@ tools/tokenization/hashcod-tokenization.exe
 
 # drawDB: compiled app and its dependencies (built by third_party/drawdb/scripts/build.sh)
 /apps/drawdb/
+/apps/pi/
+pi-workspace-build/node_modules/
 third_party/drawdb/node_modules/
 third_party/drawdb/dist/

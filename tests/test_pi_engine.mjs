@@ -59,4 +59,15 @@ const ctl = new AbortController(); let k = 0;
 const aborted = await runAgent({ send: async () => { if (k++ === 1) ctl.abort(); return { text: '', toolCalls: [{ id: 'a' + k, name: 'list_files', input: {} }] }; }, project: 'D', ws: loop, userText: 'x', signal: ctl.signal });
 assert.equal(aborted.stopped, 'abort');
 assert.equal(titleOf('  hola   mundo  '), 'hola mundo'); assert.equal(titleOf(''), 'Sesión nueva');
+// plan mode: read tools + plan, never writes; permission mode: a denied write is not executed
+const pw = new Workspace({ 'a.md': 'x' }); let pn = 0; const planSeen = [];
+await runAgent({ send: async req => { planSeen.push(req.tools.map(t => t.name)); return pn++ ? { text: 'plan listo', toolCalls: [] } : { text: '', toolCalls: [{ id: 'w1', name: 'write_file', input: { path: 'b.md', content: 'x' } }, { id: 'p1', name: 'update_plan', input: { items: [{ text: 'a', status: 'pendiente' }] } }] }; }, project: 'D', ws: pw, userText: 'planifica', planMode: true });
+assert(planSeen[0].includes('update_plan') && planSeen[0].includes('delegate') && !planSeen[0].includes('write_file'), 'plan mode offers read tools, plan and delegate only');
+assert.equal(pw.read('b.md'), undefined, 'plan mode cannot write even if the model asks');
+const cw = new Workspace(); let cn = 0; const asked = [];
+await runAgent({ send: async () => (cn++ ? { text: 'fin', toolCalls: [] } : { text: '', toolCalls: [{ id: 'c1', name: 'write_file', input: { path: 'n.md', content: 'x' } }, { id: 'c2', name: 'list_files', input: {} }] }), project: 'D', ws: cw, userText: 'x', confirm: async call => { asked.push(call.name); return false; } });
+assert.deepEqual(asked, ['write_file'], 'only changes ask for permission'); assert.equal(cw.read('n.md'), undefined, 'a denied write is not executed');
+const aw = new Workspace(); cn = 0;
+await runAgent({ send: async () => (cn++ ? { text: 'fin', toolCalls: [] } : { text: '', toolCalls: [{ id: 'c1', name: 'write_file', input: { path: 'n.md', content: 'ok' } }] }), project: 'D', ws: aw, userText: 'x', confirm: async () => true });
+assert.equal(aw.read('n.md'), 'ok', 'an allowed write runs');
 console.log('Pi engine: OK');

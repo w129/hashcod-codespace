@@ -62,6 +62,14 @@ jobs:
           DRAWDB_BASE=/apps/drawdb/ sh scripts/build.sh ../../apps/drawdb
           test -s ../../apps/drawdb/index.html
 
+      - name: Build Espacio de agentes (PI-Desktop look, LGPL-3.0) for the desktop package
+        working-directory: pi-workspace-build
+        run: |
+          npm ci --no-audit --no-fund --ignore-scripts
+          $env:PI_BASE = '/apps/pi/'
+          node build.mjs ../apps/pi
+          if (-not (Test-Path ../apps/pi/index.html)) { throw 'apps/pi was not built.' }
+
       - name: Verify file previews and free checkout session
         run: |
           node tests/e2e/test_skill_chat_preview.cjs

@@ -160,6 +160,13 @@ RUN cd /var/www/html/third_party/drawdb \
     && test -s /var/www/html/apps/drawdb/index.html \
     && rm -rf /var/www/html/third_party/drawdb/node_modules /root/.npm
 
+# Build the Espacio de agentes (PI-Desktop look, LGPL-3.0 styles vendored unmodified) to /apps/pi; source offer at /apps/pi/source.tar.gz.
+RUN cd /var/www/html/pi-workspace-build \
+    && npm ci --no-fund --no-audit --ignore-scripts \
+    && PI_BASE=/apps/pi/ node build.mjs /var/www/html/apps/pi \
+    && test -s /var/www/html/apps/pi/index.html \
+    && rm -rf /var/www/html/pi-workspace-build/node_modules /root/.npm
+
 # Build the Animate UI / Motion TOTP dialog that protects File Vault objects.
 RUN cd /var/www/html/file-vault-totp-build \
     && npm install --no-fund --no-audit \

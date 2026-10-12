@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 5197,
+  "count": 5260,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -62368,6 +62368,762 @@
       },
       "source": "https://icons8.com/icons/set/wheat--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/plants/wheat.svg"
+    },
+    {
+      "id": "printing/3d-printer",
+      "area": "printing",
+      "name": "3d-printer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/3d-printer.png",
+        "96": "/icons8-library/ios-filled/96/printing/3d-printer.png"
+      },
+      "source": "https://icons8.com/icons/set/3d-printer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/3d-printer.svg"
+    },
+    {
+      "id": "printing/accordion-fold-leaflet",
+      "area": "printing",
+      "name": "accordion-fold-leaflet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/accordion-fold-leaflet.png",
+        "96": "/icons8-library/ios-filled/96/printing/accordion-fold-leaflet.png"
+      },
+      "source": "https://icons8.com/icons/set/accordion-fold-leaflet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/accordion-fold-leaflet.svg"
+    },
+    {
+      "id": "printing/c-fold-leaflet",
+      "area": "printing",
+      "name": "c-fold-leaflet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/c-fold-leaflet.png",
+        "96": "/icons8-library/ios-filled/96/printing/c-fold-leaflet.png"
+      },
+      "source": "https://icons8.com/icons/set/c-fold-leaflet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/c-fold-leaflet.svg"
+    },
+    {
+      "id": "printing/cloud-print",
+      "area": "printing",
+      "name": "cloud-print",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/cloud-print.png",
+        "96": "/icons8-library/ios-filled/96/printing/cloud-print.png"
+      },
+      "source": "https://icons8.com/icons/set/cloud-print--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/cloud-print.svg"
+    },
+    {
+      "id": "printing/comics-magazine",
+      "area": "printing",
+      "name": "comics-magazine",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/comics-magazine.png",
+        "96": "/icons8-library/ios-filled/96/printing/comics-magazine.png"
+      },
+      "source": "https://icons8.com/icons/set/comics-magazine--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/comics-magazine.svg"
+    },
+    {
+      "id": "printing/copy-machine",
+      "area": "printing",
+      "name": "copy-machine",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/copy-machine.png",
+        "96": "/icons8-library/ios-filled/96/printing/copy-machine.png"
+      },
+      "source": "https://icons8.com/icons/set/copy-machine--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/copy-machine.svg"
+    },
+    {
+      "id": "printing/cut-paper",
+      "area": "printing",
+      "name": "cut-paper",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/cut-paper.png",
+        "96": "/icons8-library/ios-filled/96/printing/cut-paper.png"
+      },
+      "source": "https://icons8.com/icons/set/cut-paper--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/cut-paper.svg"
+    },
+    {
+      "id": "printing/deskew-image-automatically",
+      "area": "printing",
+      "name": "deskew-image-automatically",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/deskew-image-automatically.png",
+        "96": "/icons8-library/ios-filled/96/printing/deskew-image-automatically.png"
+      },
+      "source": "https://icons8.com/icons/set/deskew-image-automatically--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/deskew-image-automatically.svg"
+    },
+    {
+      "id": "printing/diary",
+      "area": "printing",
+      "name": "diary",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/diary.png",
+        "96": "/icons8-library/ios-filled/96/printing/diary.png"
+      },
+      "source": "https://icons8.com/icons/set/diary--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/diary.svg"
+    },
+    {
+      "id": "printing/double-gate-fold-leaflet",
+      "area": "printing",
+      "name": "double-gate-fold-leaflet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/double-gate-fold-leaflet.png",
+        "96": "/icons8-library/ios-filled/96/printing/double-gate-fold-leaflet.png"
+      },
+      "source": "https://icons8.com/icons/set/double-gate-fold-leaflet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/double-gate-fold-leaflet.svg"
+    },
+    {
+      "id": "printing/double-parallel-fold-leaflet",
+      "area": "printing",
+      "name": "double-parallel-fold-leaflet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/double-parallel-fold-leaflet.png",
+        "96": "/icons8-library/ios-filled/96/printing/double-parallel-fold-leaflet.png"
+      },
+      "source": "https://icons8.com/icons/set/double-parallel-fold-leaflet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/double-parallel-fold-leaflet.svg"
+    },
+    {
+      "id": "printing/drafting-compass",
+      "area": "printing",
+      "name": "drafting-compass",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/drafting-compass.png",
+        "96": "/icons8-library/ios-filled/96/printing/drafting-compass.png"
+      },
+      "source": "https://icons8.com/icons/set/drafting-compass--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/drafting-compass.svg"
+    },
+    {
+      "id": "printing/feed-paper",
+      "area": "printing",
+      "name": "feed-paper",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/feed-paper.png",
+        "96": "/icons8-library/ios-filled/96/printing/feed-paper.png"
+      },
+      "source": "https://icons8.com/icons/set/feed-paper--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/feed-paper.svg"
+    },
+    {
+      "id": "printing/fine-print",
+      "area": "printing",
+      "name": "fine-print",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/fine-print.png",
+        "96": "/icons8-library/ios-filled/96/printing/fine-print.png"
+      },
+      "source": "https://icons8.com/icons/set/fine-print--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/fine-print.svg"
+    },
+    {
+      "id": "printing/fit-to-page",
+      "area": "printing",
+      "name": "fit-to-page",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/fit-to-page.png",
+        "96": "/icons8-library/ios-filled/96/printing/fit-to-page.png"
+      },
+      "source": "https://icons8.com/icons/set/fit-to-page--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/fit-to-page.svg"
+    },
+    {
+      "id": "printing/fit-vertical",
+      "area": "printing",
+      "name": "fit-vertical",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/fit-vertical.png",
+        "96": "/icons8-library/ios-filled/96/printing/fit-vertical.png"
+      },
+      "source": "https://icons8.com/icons/set/fit-vertical--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/fit-vertical.svg"
+    },
+    {
+      "id": "printing/folded-booklet",
+      "area": "printing",
+      "name": "folded-booklet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/folded-booklet.png",
+        "96": "/icons8-library/ios-filled/96/printing/folded-booklet.png"
+      },
+      "source": "https://icons8.com/icons/set/folded-booklet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/folded-booklet.svg"
+    },
+    {
+      "id": "printing/french-fold-leaflet",
+      "area": "printing",
+      "name": "french-fold-leaflet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/french-fold-leaflet.png",
+        "96": "/icons8-library/ios-filled/96/printing/french-fold-leaflet.png"
+      },
+      "source": "https://icons8.com/icons/set/french-fold-leaflet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/french-fold-leaflet.svg"
+    },
+    {
+      "id": "printing/gate-fold-leaflet",
+      "area": "printing",
+      "name": "gate-fold-leaflet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/gate-fold-leaflet.png",
+        "96": "/icons8-library/ios-filled/96/printing/gate-fold-leaflet.png"
+      },
+      "source": "https://icons8.com/icons/set/gate-fold-leaflet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/gate-fold-leaflet.svg"
+    },
+    {
+      "id": "printing/general-ocr",
+      "area": "printing",
+      "name": "general-ocr",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/general-ocr.png",
+        "96": "/icons8-library/ios-filled/96/printing/general-ocr.png"
+      },
+      "source": "https://icons8.com/icons/set/general-ocr--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/general-ocr.svg"
+    },
+    {
+      "id": "printing/gloss-paper",
+      "area": "printing",
+      "name": "gloss-paper",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/gloss-paper.png",
+        "96": "/icons8-library/ios-filled/96/printing/gloss-paper.png"
+      },
+      "source": "https://icons8.com/icons/set/gloss-paper--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/gloss-paper.svg"
+    },
+    {
+      "id": "printing/half-fold-leaflet",
+      "area": "printing",
+      "name": "half-fold-leaflet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/half-fold-leaflet.png",
+        "96": "/icons8-library/ios-filled/96/printing/half-fold-leaflet.png"
+      },
+      "source": "https://icons8.com/icons/set/half-fold-leaflet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/half-fold-leaflet.svg"
+    },
+    {
+      "id": "printing/hole-punch",
+      "area": "printing",
+      "name": "hole-punch",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/hole-punch.png",
+        "96": "/icons8-library/ios-filled/96/printing/hole-punch.png"
+      },
+      "source": "https://icons8.com/icons/set/hole-punch--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/hole-punch.svg"
+    },
+    {
+      "id": "printing/label-printer",
+      "area": "printing",
+      "name": "label-printer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/label-printer.png",
+        "96": "/icons8-library/ios-filled/96/printing/label-printer.png"
+      },
+      "source": "https://icons8.com/icons/set/label-printer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/label-printer.svg"
+    },
+    {
+      "id": "printing/magazine",
+      "area": "printing",
+      "name": "magazine",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/magazine.png",
+        "96": "/icons8-library/ios-filled/96/printing/magazine.png"
+      },
+      "source": "https://icons8.com/icons/set/magazine--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/magazine.svg"
+    },
+    {
+      "id": "printing/manual-page-rotation",
+      "area": "printing",
+      "name": "manual-page-rotation",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/manual-page-rotation.png",
+        "96": "/icons8-library/ios-filled/96/printing/manual-page-rotation.png"
+      },
+      "source": "https://icons8.com/icons/set/manual-page-rotation--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/manual-page-rotation.svg"
+    },
+    {
+      "id": "printing/matt-paper",
+      "area": "printing",
+      "name": "matt-paper",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/matt-paper.png",
+        "96": "/icons8-library/ios-filled/96/printing/matt-paper.png"
+      },
+      "source": "https://icons8.com/icons/set/matt-paper--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/matt-paper.svg"
+    },
+    {
+      "id": "printing/multifunction-printer",
+      "area": "printing",
+      "name": "multifunction-printer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/multifunction-printer.png",
+        "96": "/icons8-library/ios-filled/96/printing/multifunction-printer.png"
+      },
+      "source": "https://icons8.com/icons/set/multifunction-printer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/multifunction-printer.svg"
+    },
+    {
+      "id": "printing/notepad",
+      "area": "printing",
+      "name": "notepad",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/notepad.png",
+        "96": "/icons8-library/ios-filled/96/printing/notepad.png"
+      },
+      "source": "https://icons8.com/icons/set/notepad--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/notepad.svg"
+    },
+    {
+      "id": "printing/one-page",
+      "area": "printing",
+      "name": "one-page",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/one-page.png",
+        "96": "/icons8-library/ios-filled/96/printing/one-page.png"
+      },
+      "source": "https://icons8.com/icons/set/one-page--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/one-page.svg"
+    },
+    {
+      "id": "printing/one-pocket-folder",
+      "area": "printing",
+      "name": "one-pocket-folder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/one-pocket-folder.png",
+        "96": "/icons8-library/ios-filled/96/printing/one-pocket-folder.png"
+      },
+      "source": "https://icons8.com/icons/set/one-pocket-folder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/one-pocket-folder.svg"
+    },
+    {
+      "id": "printing/paper-clamp",
+      "area": "printing",
+      "name": "paper-clamp",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/paper-clamp.png",
+        "96": "/icons8-library/ios-filled/96/printing/paper-clamp.png"
+      },
+      "source": "https://icons8.com/icons/set/paper-clamp--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/paper-clamp.svg"
+    },
+    {
+      "id": "printing/paper",
+      "area": "printing",
+      "name": "paper",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/paper.png",
+        "96": "/icons8-library/ios-filled/96/printing/paper.png"
+      },
+      "source": "https://icons8.com/icons/set/paper--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/paper.svg"
+    },
+    {
+      "id": "printing/pencil-case",
+      "area": "printing",
+      "name": "pencil-case",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/pencil-case.png",
+        "96": "/icons8-library/ios-filled/96/printing/pencil-case.png"
+      },
+      "source": "https://icons8.com/icons/set/pencil-case--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/pencil-case.svg"
+    },
+    {
+      "id": "printing/print",
+      "area": "printing",
+      "name": "print",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/print.png",
+        "96": "/icons8-library/ios-filled/96/printing/print.png"
+      },
+      "source": "https://icons8.com/icons/set/print--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/print.svg"
+    },
+    {
+      "id": "printing/printed-ocr",
+      "area": "printing",
+      "name": "printed-ocr",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/printed-ocr.png",
+        "96": "/icons8-library/ios-filled/96/printing/printed-ocr.png"
+      },
+      "source": "https://icons8.com/icons/set/printed-ocr--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/printed-ocr.svg"
+    },
+    {
+      "id": "printing/printer-door-open",
+      "area": "printing",
+      "name": "printer-door-open",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/printer-door-open.png",
+        "96": "/icons8-library/ios-filled/96/printing/printer-door-open.png"
+      },
+      "source": "https://icons8.com/icons/set/printer-door-open--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/printer-door-open.svg"
+    },
+    {
+      "id": "printing/printer-error",
+      "area": "printing",
+      "name": "printer-error",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/printer-error.png",
+        "96": "/icons8-library/ios-filled/96/printing/printer-error.png"
+      },
+      "source": "https://icons8.com/icons/set/printer-error--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/printer-error.svg"
+    },
+    {
+      "id": "printing/printer-maintenance",
+      "area": "printing",
+      "name": "printer-maintenance",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/printer-maintenance.png",
+        "96": "/icons8-library/ios-filled/96/printing/printer-maintenance.png"
+      },
+      "source": "https://icons8.com/icons/set/printer-maintenance--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/printer-maintenance.svg"
+    },
+    {
+      "id": "printing/printer-out-of-paper",
+      "area": "printing",
+      "name": "printer-out-of-paper",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/printer-out-of-paper.png",
+        "96": "/icons8-library/ios-filled/96/printing/printer-out-of-paper.png"
+      },
+      "source": "https://icons8.com/icons/set/printer-out-of-paper--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/printer-out-of-paper.svg"
+    },
+    {
+      "id": "printing/saddle-stitched-booklet",
+      "area": "printing",
+      "name": "saddle-stitched-booklet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/saddle-stitched-booklet.png",
+        "96": "/icons8-library/ios-filled/96/printing/saddle-stitched-booklet.png"
+      },
+      "source": "https://icons8.com/icons/set/saddle-stitched-booklet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/saddle-stitched-booklet.svg"
+    },
+    {
+      "id": "printing/screen-printing",
+      "area": "printing",
+      "name": "screen-printing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/screen-printing.png",
+        "96": "/icons8-library/ios-filled/96/printing/screen-printing.png"
+      },
+      "source": "https://icons8.com/icons/set/screen-printing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/screen-printing.svg"
+    },
+    {
+      "id": "printing/separate-by-using-blank-sheets",
+      "area": "printing",
+      "name": "separate-by-using-blank-sheets",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/separate-by-using-blank-sheets.png",
+        "96": "/icons8-library/ios-filled/96/printing/separate-by-using-blank-sheets.png"
+      },
+      "source": "https://icons8.com/icons/set/separate-by-using-blank-sheets--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/separate-by-using-blank-sheets.svg"
+    },
+    {
+      "id": "printing/separate-every-n-sheets",
+      "area": "printing",
+      "name": "separate-every-n-sheets",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/separate-every-n-sheets.png",
+        "96": "/icons8-library/ios-filled/96/printing/separate-every-n-sheets.png"
+      },
+      "source": "https://icons8.com/icons/set/separate-every-n-sheets--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/separate-every-n-sheets.svg"
+    },
+    {
+      "id": "printing/separate-for-every-new-imported-file",
+      "area": "printing",
+      "name": "separate-for-every-new-imported-file",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/separate-for-every-new-imported-file.png",
+        "96": "/icons8-library/ios-filled/96/printing/separate-for-every-new-imported-file.png"
+      },
+      "source": "https://icons8.com/icons/set/separate-for-every-new-imported-file--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/separate-for-every-new-imported-file.svg"
+    },
+    {
+      "id": "printing/separate-using-a-bar-code",
+      "area": "printing",
+      "name": "separate-using-a-bar-code",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/separate-using-a-bar-code.png",
+        "96": "/icons8-library/ios-filled/96/printing/separate-using-a-bar-code.png"
+      },
+      "source": "https://icons8.com/icons/set/separate-using-a-bar-code--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/separate-using-a-bar-code.svg"
+    },
+    {
+      "id": "printing/separate-using-a-patch-code",
+      "area": "printing",
+      "name": "separate-using-a-patch-code",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/separate-using-a-patch-code.png",
+        "96": "/icons8-library/ios-filled/96/printing/separate-using-a-patch-code.png"
+      },
+      "source": "https://icons8.com/icons/set/separate-using-a-patch-code--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/separate-using-a-patch-code.svg"
+    },
+    {
+      "id": "printing/sheet-of-paper",
+      "area": "printing",
+      "name": "sheet-of-paper",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/sheet-of-paper.png",
+        "96": "/icons8-library/ios-filled/96/printing/sheet-of-paper.png"
+      },
+      "source": "https://icons8.com/icons/set/sheet-of-paper--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/sheet-of-paper.svg"
+    },
+    {
+      "id": "printing/short2",
+      "area": "printing",
+      "name": "short2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/short2.png",
+        "96": "/icons8-library/ios-filled/96/printing/short2.png"
+      },
+      "source": "https://icons8.com/icons/set/short2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/short2.svg"
+    },
+    {
+      "id": "printing/single-sided-scanning",
+      "area": "printing",
+      "name": "single-sided-scanning",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/single-sided-scanning.png",
+        "96": "/icons8-library/ios-filled/96/printing/single-sided-scanning.png"
+      },
+      "source": "https://icons8.com/icons/set/single-sided-scanning--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/single-sided-scanning.svg"
+    },
+    {
+      "id": "printing/spiral-bound-booklet",
+      "area": "printing",
+      "name": "spiral-bound-booklet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/spiral-bound-booklet.png",
+        "96": "/icons8-library/ios-filled/96/printing/spiral-bound-booklet.png"
+      },
+      "source": "https://icons8.com/icons/set/spiral-bound-booklet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/spiral-bound-booklet.svg"
+    },
+    {
+      "id": "printing/stack-of-paper",
+      "area": "printing",
+      "name": "stack-of-paper",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/stack-of-paper.png",
+        "96": "/icons8-library/ios-filled/96/printing/stack-of-paper.png"
+      },
+      "source": "https://icons8.com/icons/set/stack-of-paper--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/stack-of-paper.svg"
+    },
+    {
+      "id": "printing/stanley-knife",
+      "area": "printing",
+      "name": "stanley-knife",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/stanley-knife.png",
+        "96": "/icons8-library/ios-filled/96/printing/stanley-knife.png"
+      },
+      "source": "https://icons8.com/icons/set/stanley-knife--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/stanley-knife.svg"
+    },
+    {
+      "id": "printing/stapler",
+      "area": "printing",
+      "name": "stapler",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/stapler.png",
+        "96": "/icons8-library/ios-filled/96/printing/stapler.png"
+      },
+      "source": "https://icons8.com/icons/set/stapler--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/stapler.svg"
+    },
+    {
+      "id": "printing/sticky-tape",
+      "area": "printing",
+      "name": "sticky-tape",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/sticky-tape.png",
+        "96": "/icons8-library/ios-filled/96/printing/sticky-tape.png"
+      },
+      "source": "https://icons8.com/icons/set/sticky-tape--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/sticky-tape.svg"
+    },
+    {
+      "id": "printing/two-pocket-folder",
+      "area": "printing",
+      "name": "two-pocket-folder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/two-pocket-folder.png",
+        "96": "/icons8-library/ios-filled/96/printing/two-pocket-folder.png"
+      },
+      "source": "https://icons8.com/icons/set/two-pocket-folder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/two-pocket-folder.svg"
+    },
+    {
+      "id": "printing/two-sided-scanning",
+      "area": "printing",
+      "name": "two-sided-scanning",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/two-sided-scanning.png",
+        "96": "/icons8-library/ios-filled/96/printing/two-sided-scanning.png"
+      },
+      "source": "https://icons8.com/icons/set/two-sided-scanning--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/two-sided-scanning.svg"
+    },
+    {
+      "id": "printing/typewriter-with-paper",
+      "area": "printing",
+      "name": "typewriter-with-paper",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/typewriter-with-paper.png",
+        "96": "/icons8-library/ios-filled/96/printing/typewriter-with-paper.png"
+      },
+      "source": "https://icons8.com/icons/set/typewriter-with-paper--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/typewriter-with-paper.svg"
+    },
+    {
+      "id": "printing/typewriter-with-screen",
+      "area": "printing",
+      "name": "typewriter-with-screen",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/typewriter-with-screen.png",
+        "96": "/icons8-library/ios-filled/96/printing/typewriter-with-screen.png"
+      },
+      "source": "https://icons8.com/icons/set/typewriter-with-screen--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/typewriter-with-screen.svg"
+    },
+    {
+      "id": "printing/typewriter-with-tablet",
+      "area": "printing",
+      "name": "typewriter-with-tablet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/typewriter-with-tablet.png",
+        "96": "/icons8-library/ios-filled/96/printing/typewriter-with-tablet.png"
+      },
+      "source": "https://icons8.com/icons/set/typewriter-with-tablet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/typewriter-with-tablet.svg"
+    },
+    {
+      "id": "printing/typewriter-without-paper",
+      "area": "printing",
+      "name": "typewriter-without-paper",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/typewriter-without-paper.png",
+        "96": "/icons8-library/ios-filled/96/printing/typewriter-without-paper.png"
+      },
+      "source": "https://icons8.com/icons/set/typewriter-without-paper--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/typewriter-without-paper.svg"
+    },
+    {
+      "id": "printing/user-typing-using-typewriter",
+      "area": "printing",
+      "name": "user-typing-using-typewriter",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/user-typing-using-typewriter.png",
+        "96": "/icons8-library/ios-filled/96/printing/user-typing-using-typewriter.png"
+      },
+      "source": "https://icons8.com/icons/set/user-typing-using-typewriter--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/user-typing-using-typewriter.svg"
+    },
+    {
+      "id": "printing/z-fold-leaflet",
+      "area": "printing",
+      "name": "z-fold-leaflet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/printing/z-fold-leaflet.png",
+        "96": "/icons8-library/ios-filled/96/printing/z-fold-leaflet.png"
+      },
+      "source": "https://icons8.com/icons/set/z-fold-leaflet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/printing/z-fold-leaflet.svg"
     }
   ]
 }

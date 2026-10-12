@@ -2,10 +2,11 @@ import React, { useEffect, useRef, useState } from 'react';
 import { COLOR_KEYS, PROPS, SHADOW_KEYS } from '../../supabase/functions/hashcod-shared-cloud/builder-model.ts';
 import { NAMES } from './tree.js';
 import Icon, { iconFor } from './Icons.jsx';
+import { osmUrl, parseOsm, videoEmbed } from './library.js';
 
 // Right panel: content of the selected element plus its style for one state (desktop / tablet / mobile / hover). Values are checked with the very same
 // validators the server uses (PROPS), so nothing the panel accepts is dropped on save.
-export const TEXT_TAGS = new Set(['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'span', 'a', 'button', 'li', 'blockquote', 'figcaption', 'strong', 'em']);
+export const TEXT_TAGS = new Set(['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'span', 'a', 'button', 'li', 'blockquote', 'figcaption', 'strong', 'em', 'summary']);
 const opts = (...v) => v.map(x => (Array.isArray(x) ? x : [x, x]));
 const SIDES = opts(['', '—'], 'flex-start', 'center', 'flex-end', 'space-between', 'space-around', 'space-evenly');
 export const GROUPS = [
@@ -31,6 +32,14 @@ export const GROUPS = [
   ['Color y borde', [
     { k: 'color', l: 'Texto', color: true }, { k: 'backgroundColor', l: 'Fondo', color: true }, { k: 'borderRadius', l: 'Redondeo' },
     { k: 'border', l: 'Borde (ej. 1px solid #ccc)' }, { k: 'boxShadow', l: 'Sombra', o: opts(['', '—'], ...SHADOW_KEYS.map(s => [s, s === 'none' ? 'Ninguna' : s]) ) }, { k: 'opacity', l: 'Opacidad (0–1)' },
+  ]],
+  ['Posición y desplazamiento', [
+    { k: 'position', l: 'Posición', o: opts(['', '—'], ['relative', 'Relativa'], ['absolute', 'Absoluta (dentro de un contenedor relativo)']) },
+    { k: 'top', l: 'Arriba' }, { k: 'left', l: 'Izquierda' }, { k: 'right', l: 'Derecha' }, { k: 'bottom', l: 'Abajo' },
+    { k: 'transform', l: 'Centrar sobre el punto', o: opts(['', '—'], ['translate(-50%, -50%)', 'Centro'], ['translateX(-50%)', 'Centro horizontal'], ['none', 'Ninguno']) },
+    { k: 'overflowX', l: 'Desbordar en horizontal', o: opts(['', '—'], 'hidden', 'auto', 'scroll', 'visible') },
+    { k: 'scrollSnapType', l: 'Imán de desplazamiento (carrusel)', o: opts(['', '—'], ['x mandatory', 'Activado'], ['none', 'No']) }, { k: 'scrollSnapAlign', l: 'Alinear al desplazar', o: opts(['', '—'], 'start', 'center') },
+    { k: 'borderTop', l: 'Borde superior' }, { k: 'borderBottom', l: 'Borde inferior' }, { k: 'borderLeft', l: 'Borde izquierdo' },
   ]],
   ['Imagen', [{ k: 'objectFit', l: 'Ajuste', o: opts(['', '—'], ['cover', 'Recortar'], ['contain', 'Contener'], ['fill', 'Estirar']) }, { k: 'aspectRatio', l: 'Proporción (16 / 9)' }]],
 ];
@@ -59,6 +68,28 @@ function Field({ f, value, onChange }) {
   </div>;
 }
 
+function EmbedFields({ node, actions }) {
+  const a = node.a ?? {}, map = parseOsm(a.src) ?? (a.src?.includes('openstreetmap.org') ? null : undefined), isMap = map !== undefined || node.a?.title === 'Mapa';
+  const [link, setLink] = useState(''), [error, setError] = useState('');
+  const point = parseOsm(a.src) ?? { lat: 40.4168, lon: -3.7038, zoom: 14 };
+  const setPoint = patch => { const next = { ...point, ...patch }; if (Math.abs(next.lat) <= 85 && Math.abs(next.lon) <= 180 && next.zoom >= 1 && next.zoom <= 19 && [next.lat, next.lon, next.zoom].every(Number.isFinite)) actions.attr(node.id, 'src', osmUrl(next.lat, next.lon, next.zoom)); };
+  const applyLink = () => { const url = videoEmbed(link); if (!url) { setError('Pega un enlace de YouTube o Vimeo.'); return; } setError(''); actions.attr(node.id, 'src', url); setLink(''); };
+  return <>
+    {isMap ? <>
+      <label className="hbd-field"><span>Latitud</span><input type="number" step="0.0001" value={point.lat} onChange={e => setPoint({ lat: Number(e.target.value) })} /></label>
+      <label className="hbd-field"><span>Longitud</span><input type="number" step="0.0001" value={point.lon} onChange={e => setPoint({ lon: Number(e.target.value) })} /></label>
+      <label className="hbd-field"><span>Zoom (1–19)</span><input type="number" min="1" max="19" value={point.zoom} onChange={e => setPoint({ zoom: Number(e.target.value) })} /></label>
+      <p className="hbd-muted hbd-small">Mapa de OpenStreetMap. Se muestra en la página exportada; aquí ves un recuadro.</p>
+    </> : <>
+      <label className="hbd-field"><span>Enlace del vídeo (YouTube o Vimeo)</span>
+        <input type="text" value={link} placeholder={a.src ? 'Vídeo asignado. Pega otro enlace para cambiarlo' : 'https://www.youtube.com/watch?v=…'} onChange={e => setLink(e.target.value)} onBlur={() => link && applyLink()} onKeyDown={e => { if (e.key === 'Enter') applyLink(); }} /></label>
+      {error && <p role="alert" className="hbd-error hbd-small">{error}</p>}
+      <p className="hbd-muted hbd-small">Solo se admiten YouTube (sin cookies) y Vimeo. Se muestra en la página exportada; aquí ves un recuadro.</p>
+    </>}
+    <label className="hbd-field"><span>Título accesible</span><input type="text" maxLength={120} value={a.title ?? ''} onChange={e => actions.attr(node.id, 'title', e.target.value)} /></label>
+  </>;
+}
+
 export default function Inspector({ site, node, state, setState, focusText, actions, tab, setTab }) {
   const textRef = useRef(null), [menu, setMenu] = useState(false);
   useEffect(() => { if (focusText && textRef.current) { setTab('content'); setTimeout(() => { textRef.current?.focus(); textRef.current?.select(); }, 0); } }, [focusText]);   // eslint-disable-line
@@ -72,7 +103,7 @@ export default function Inspector({ site, node, state, setState, focusText, acti
     const url = await new Promise(res => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.readAsDataURL(file); });
     actions.attr(node.id, 'src', url);
   };
-  const hasContent = TEXT_TAGS.has(node.t) || node.t === 'a' || node.t === 'img';
+  const hasContent = TEXT_TAGS.has(node.t) || node.t === 'a' || node.t === 'img' || node.t === 'iframe' || node.t === 'details';
   return <aside className="hbd-inspector" style={chipVars} aria-label="Propiedades del elemento">
     <header className="hbd-insp-head">
       <span className="hbd-insp-icon"><Icon name={iconFor(node.t)} /></span><strong>{NAMES[node.t] ?? node.t}</strong>
@@ -100,6 +131,8 @@ export default function Inspector({ site, node, state, setState, focusText, acti
         <label className="hbd-field"><span>…o sube una (máx. 250 KB)</span><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={e => { fileToImage(e.target.files?.[0]); e.target.value = ''; }} /></label>
         <label className="hbd-field"><span>Texto alternativo</span><input type="text" maxLength={200} value={a.alt ?? ''} onChange={e => actions.attr(node.id, 'alt', e.target.value)} /></label>
       </>}
+      {node.t === 'iframe' && <EmbedFields node={node} actions={actions} />}
+      {node.t === 'details' && <label className="hbd-check"><input type="checkbox" checked={a.open === 'open'} onChange={e => actions.attr(node.id, 'open', e.target.checked ? 'open' : '')} /> Abierto al cargar la página</label>}
     </section>}
     {tab === 'style' && <>
       <div className="hbd-states" role="tablist" aria-label="Estado del estilo">
@@ -112,6 +145,7 @@ export default function Inspector({ site, node, state, setState, focusText, acti
     {tab === 'advanced' && <section className="hbd-group">
       {!isRoot ? <>
         <label className="hbd-field"><span>Ancla (id para enlaces #)</span><input type="text" maxLength={41} value={a.anchor ?? ''} onChange={e => actions.attr(node.id, 'anchor', e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ''))} /></label>
+        {node.t !== 'iframe' && <label className="hbd-field"><span>Texto emergente (title)</span><input type="text" maxLength={120} value={a.title ?? ''} onChange={e => actions.attr(node.id, 'title', e.target.value)} /></label>}
         <label className="hbd-field"><span>Etiqueta accesible (aria-label)</span><input type="text" maxLength={120} value={a.label ?? ''} onChange={e => actions.attr(node.id, 'label', e.target.value)} /></label>
       </> : <p className="hbd-muted hbd-small">La raíz de la página no tiene opciones avanzadas.</p>}
       <p className="hbd-muted hbd-small">Etiqueta HTML: &lt;{node.t}&gt;. No se permiten scripts ni atributos personalizados.</p>

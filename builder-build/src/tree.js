@@ -1,8 +1,8 @@
 // Pure, immutable operations on a page tree (nodes of builder-model.ts).
 import { newNode } from '../../supabase/functions/hashcod-shared-cloud/builder-model.ts';
 
-export const VOID = new Set(['img', 'hr']);
-export const TEXT_ONLY = new Set(['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'span', 'button', 'strong', 'em', 'figcaption']);   // hold text, not children
+export const VOID = new Set(['img', 'hr', 'iframe']);
+export const TEXT_ONLY = new Set(['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'span', 'button', 'strong', 'em', 'figcaption', 'summary']);   // hold text, not children
 export const canContain = node => !VOID.has(node.t) && !TEXT_ONLY.has(node.t) && node.t !== 'a' ? true : node.t === 'a';          // links may wrap elements (a card, an image)
 
 export function find(root, id) { if (root.id === id) return root; for (const c of root.c ?? []) { const f = find(c, id); if (f) return f; } return null; }
@@ -57,5 +57,5 @@ export function label(node) {
   const text = node.text ? node.text.replace(/\s+/g, ' ').trim().slice(0, 26) : '';
   return `${NAMES[node.t] ?? node.t}${text ? ` · ${text}` : ''}`;
 }
-export const NAMES = { main: 'Página', section: 'Sección', div: 'Contenedor', header: 'Cabecera', footer: 'Pie', nav: 'Navegación', article: 'Artículo', aside: 'Lateral', h1: 'Título 1', h2: 'Título 2', h3: 'Título 3', h4: 'Título 4', h5: 'Título 5', h6: 'Título 6',
+export const NAMES = { details: 'Desplegable', summary: 'Título del desplegable', iframe: 'Vídeo o mapa', main: 'Página', section: 'Sección', div: 'Contenedor', header: 'Cabecera', footer: 'Pie', nav: 'Navegación', article: 'Artículo', aside: 'Lateral', h1: 'Título 1', h2: 'Título 2', h3: 'Título 3', h4: 'Título 4', h5: 'Título 5', h6: 'Título 6',
   p: 'Párrafo', span: 'Texto', a: 'Enlace', button: 'Botón', img: 'Imagen', ul: 'Lista', ol: 'Lista numerada', li: 'Elemento', hr: 'Separador', blockquote: 'Cita', figure: 'Figura', figcaption: 'Pie de figura', strong: 'Negrita', em: 'Cursiva' };

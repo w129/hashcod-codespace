@@ -29,7 +29,7 @@ export default function Canvas({ site, page, selId, device, zoom = 'fit', onSele
     const doc = frame.current?.contentDocument; if (!doc?.body || !doc.getElementById('css')) return;
     const { site: s, page: p, selId: sel } = live.current, top = doc.scrollingElement?.scrollTop ?? 0;
     doc.getElementById('css').textContent = renderCss(s, p, { editor: true }) + '\n[data-bid].b-selected{outline:2px solid #ff4d2e!important;outline-offset:-2px}[data-bid].b-hover{outline:1px dashed #ff4d2e;outline-offset:-1px}[data-bid].b-drop-in{outline:2px solid #2257e0!important}[data-bid].b-drop-before{box-shadow:0 -3px 0 #2257e0!important}[data-bid].b-drop-after{box-shadow:0 3px 0 #2257e0!important}';
-    doc.body.innerHTML = renderBody(p.root);
+    doc.body.innerHTML = renderBody(p.root, { placeholder: true });
     if (sel) doc.querySelector(`[data-bid="${sel}"]`)?.classList.add('b-selected');
     if (doc.scrollingElement) doc.scrollingElement.scrollTop = top;
     measure();

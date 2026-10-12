@@ -4,7 +4,7 @@ import { api, storageStatus } from './api.js';
 import Canvas, { drag } from './Canvas.jsx';
 import Inspector from './Inspector.jsx';
 import { ELEMENTS, SECTIONS, starterChildren } from './library.js';
-import { HelpDialog, PagesDialog, PreviewDialog, SitesDialog, UnlockDialog, VersionsDialog, mib } from './Dialogs.jsx';
+import { HelpDialog, NotesDialog, PagesDialog, PreviewDialog, SitesDialog, UnlockDialog, VersionsDialog, mib } from './Dialogs.jsx';
 import { duplicate, find, insert, insertionPoint, label, sectionPoint, move, parentOf, reid, remove, shift, update } from './tree.js';
 import { zip } from './zip.js';
 import Icon from './Icons.jsx';
@@ -174,6 +174,11 @@ export default function App() {
   });
   const rename = name => { const v = name.slice(0, LIMITS.name); if (r.site && v !== r.site.name) set({ ...r.site, name: v }, { key: 'name' }); };
 
+  const addNote = text => { const s = r.site; if ((s.notes ?? []).length >= LIMITS.notes) return notify(`Máximo ${LIMITS.notes} comentarios.`); set({ ...s, notes: [...(s.notes ?? []), { id: 'c' + Math.random().toString(36).slice(2, 8), node: selRef.current ?? '', text: text.slice(0, LIMITS.noteText), done: false, at: Date.now() }] }); };
+  const toggleNote = id => set({ ...r.site, notes: r.site.notes.map(n => (n.id === id ? { ...n, done: !n.done } : n)) });
+  const deleteNote = id => set({ ...r.site, notes: r.site.notes.filter(n => n.id !== id) });
+  const noteLabel = n => { const p = r.site.pages.find(q => find(q.root, n.node)); return p ? `${label(find(p.root, n.node))} · ${p.name}` : 'Elemento eliminado'; };
+  const goNote = n => { const p = r.site.pages.find(q => find(q.root, n.node)); if (!p) return notify('Ese elemento ya no existe.'); setPageId(p.id); setSelId(n.node); setDialog(null); };
   const exportPage = () => { const p = page; download(`${p.slug}.html`, new Blob([renderDocument(site, p)], { type: 'text/html;charset=utf-8' })); setExportOpen(false); };
   const exportZip = () => {
     const files = site.pages.map(p => ({ name: `${p.slug}.html`, text: renderDocument(site, p) }));
@@ -209,7 +214,7 @@ export default function App() {
   const stateOf = d => (d === 'desktop' ? 'base' : d);
   const setDev = d => { setDevice(d); setState(s => (s === 'hover' ? s : stateOf(d))); };
 
-  const ICON = { columns2: 'grid', h1: 'heading', h2: 'subheading', p: 'text', img: 'image', ul: 'list', hr: 'divider' };
+  const ICON = { columns2: 'grid', grid4: 'grid', h1: 'heading', h2: 'subheading', p: 'text', img: 'image', ul: 'list', hr: 'divider', features4: 'features', gallerySec: 'gallery', carouselSec: 'carousel', timelineSec: 'timeline', logosSec: 'logos', accordionSec: 'accordion', progressSec: 'progress', videoSec: 'video', mapSec: 'map' };
   const q = query.trim().toLowerCase(), shown = list => list.filter(i => !q || i.name.toLowerCase().includes(q));
   const layers = (node, depth = 0) => <li key={node.id}>
     <button type="button" className="hbd-layer" data-on={node.id === sel.id ? 'true' : undefined} style={{ paddingLeft: 8 + depth * 14 }} onClick={() => setSelId(node.id)}>{label(node)}</button>
@@ -220,8 +225,8 @@ export default function App() {
     onClick={() => insertNode(item.make(), section)}><Icon name={ICON[item.key] ?? item.key} size={22} /><span>{item.name}</span></button>);
   const unpublished = !meta.publishedAt || r.dirty || save === 'dirty' || (meta.updatedAt && new Date(meta.updatedAt) - new Date(meta.publishedAt) > 2500);
   const subtitle = !meta.publishedAt ? 'aún sin publicar' : unpublished ? 'cambios sin publicar' : 'sin cambios frente a lo publicado';
-  const elementTiles = tiles(ELEMENTS.filter(e => ['section', 'container', 'columns2', 'columns3'].includes(e.key)));
-  const contentTiles = tiles(ELEMENTS.filter(e => !['section', 'container', 'columns2', 'columns3'].includes(e.key)));
+  const elementTiles = tiles(ELEMENTS.filter(e => ['section', 'container', 'columns2', 'columns3', 'grid4', 'carousel'].includes(e.key)));
+  const contentTiles = tiles(ELEMENTS.filter(e => !['section', 'container', 'columns2', 'columns3', 'grid4', 'carousel'].includes(e.key)));
   const sectionTiles = tiles(SECTIONS, true, true);
 
   return <div className="hbd-app" data-locked={save === 'locked' ? 'true' : undefined}>
@@ -246,6 +251,7 @@ export default function App() {
           <button type="button" role="menuitem" onClick={exportPage}>Esta página (.html)</button>
           <button type="button" role="menuitem" onClick={exportZip}>Todo el sitio (.zip)</button>
           <button type="button" role="menuitem" onClick={exportJson}>Copia editable (.json)</button></div>}</div>
+      <button type="button" className="hbd-pill" onClick={() => setDialog('notes')}><Icon name="comment" size={18} /> Comentarios{(site.notes ?? []).filter(n => !n.done).length > 0 && <span className="hbd-count">{(site.notes ?? []).filter(n => !n.done).length}</span>}</button>
       <button type="button" className="hbd-pill hbd-square" aria-label="Vista previa" title="Vista previa" onClick={() => setDialog('preview')}><Icon name="eye" size={20} /></button>
       <button type="button" className="hbd-pill hbd-square" aria-label="Ayuda" title="Ayuda y atajos" onClick={() => setDialog('help')}><Icon name="help" size={20} /></button>
       <button type="button" className="hbd-publish" disabled={busy || (!!meta.publishedAt && !unpublished)} onClick={publish}>Publicar</button>
@@ -290,6 +296,7 @@ export default function App() {
     {dialog === 'versions' && versions && <VersionsDialog meta={meta} info={versions} busy={busy} onClose={() => setDialog(null)} onPublish={publish} onRestore={restore} />}
     {dialog === 'unlock' && <UnlockDialog storage={storage} onClose={() => setDialog(null)} onUnlocked={s => { setStorage(s); setSave(v => (v === 'locked' ? 'dirty' : v)); schedule(200); }} />}
     {dialog === 'preview' && <PreviewDialog site={site} page={page} onClose={() => setDialog(null)} />}
+    {dialog === 'notes' && <NotesDialog notes={site.notes ?? []} selectedLabel={label(sel)} canAdd={(site.notes ?? []).length < LIMITS.notes} labelOf={noteLabel} onAdd={addNote} onToggle={toggleNote} onDelete={deleteNote} onGo={goNote} onClose={() => setDialog(null)} />}
     {dialog === 'help' && <HelpDialog onClose={() => setDialog(null)} />}
   </div>;
 }

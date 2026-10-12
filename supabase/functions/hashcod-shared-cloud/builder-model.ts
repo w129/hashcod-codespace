@@ -10,12 +10,13 @@ export type Styles = { base?: Style; tablet?: Style; mobile?: Style; hover?: Sty
 export type Node = { id: string; t: string; text?: string; a?: Record<string, string>; s?: Styles; c?: Node[] };
 export type Page = { id: string; name: string; slug: string; title: string; description: string; root: Node };
 export type Tokens = { colors: Record<string, string>; font: string; radius: number; dark: boolean };
-export type Site = { v: 1; name: string; tokens: Tokens; pages: Page[] };
+export type Note = { id: string; node: string; text: string; done: boolean; at: number };
+export type Site = { v: 1; name: string; tokens: Tokens; pages: Page[]; notes?: Note[] };
 
-export const LIMITS = Object.freeze({ pages: 20, nodes: 2500, depth: 30, text: 5000, bytes: 1_500_000, name: 80, sites: 20, versions: 3 });
-export const TAGS = Object.freeze(['section', 'div', 'header', 'footer', 'nav', 'main', 'article', 'aside', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'span', 'a', 'button', 'img', 'ul', 'ol', 'li', 'hr', 'blockquote', 'figure', 'figcaption', 'strong', 'em']);
-const VOID = new Set(['img', 'hr']);
-const TEXT_TAGS = new Set(['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'span', 'a', 'button', 'li', 'blockquote', 'figcaption', 'strong', 'em']);
+export const LIMITS = Object.freeze({ pages: 20, nodes: 2500, depth: 30, text: 5000, bytes: 1_500_000, name: 80, sites: 20, versions: 3, notes: 60, noteText: 500 });
+export const TAGS = Object.freeze(['section', 'div', 'header', 'footer', 'nav', 'main', 'article', 'aside', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'span', 'a', 'button', 'img', 'ul', 'ol', 'li', 'hr', 'blockquote', 'figure', 'figcaption', 'strong', 'em', 'details', 'summary', 'iframe']);
+const VOID = new Set(['img', 'hr', 'iframe']);
+const TEXT_TAGS = new Set(['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'span', 'a', 'button', 'li', 'blockquote', 'figcaption', 'strong', 'em', 'summary']);
 export const BREAKPOINTS = Object.freeze({ tablet: 1024, mobile: 640 });         // max-width of the tablet / mobile overrides, like the hover state a per-element layer
 export const FONTS: Record<string, string> = Object.freeze({
   system: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif', serif: 'Georgia, "Times New Roman", Times, serif',
@@ -46,12 +47,19 @@ export const PROPS: Record<string, [string, (v: string) => string | null]> = {
   fontSize: ['font-size', length], fontWeight: ['font-weight', oneOf('300', '400', '500', '600', '700', '800', '900')], lineHeight: ['line-height', v => (number(0.8, 3)(v) ?? length(v))], letterSpacing: ['letter-spacing', length],
   textAlign: ['text-align', oneOf('left', 'center', 'right', 'justify')], textTransform: ['text-transform', oneOf('none', 'uppercase', 'lowercase', 'capitalize')], textDecoration: ['text-decoration', oneOf('none', 'underline')], fontStyle: ['font-style', oneOf('normal', 'italic')],
   color: ['color', color], backgroundColor: ['background-color', color], borderRadius: ['border-radius', length], border: ['border', border], boxShadow: ['box-shadow', v => (v in SHADOWS ? SHADOWS[v] : null)],
+  position: ['position', oneOf('relative', 'absolute')], top: ['top', length], left: ['left', length], right: ['right', length], bottom: ['bottom', length],
+  transform: ['transform', oneOf('none', 'translate(-50%, -50%)', 'translateX(-50%)')], overflowX: ['overflow-x', oneOf('hidden', 'visible', 'auto', 'scroll')],
+  scrollSnapType: ['scroll-snap-type', oneOf('none', 'x mandatory')], scrollSnapAlign: ['scroll-snap-align', oneOf('start', 'center')],
+  borderTop: ['border-top', border], borderBottom: ['border-bottom', border], borderLeft: ['border-left', border],
   opacity: ['opacity', number(0, 1)], objectFit: ['object-fit', oneOf('cover', 'contain', 'fill')], overflow: ['overflow', oneOf('hidden', 'visible', 'auto')], listStyle: ['list-style', oneOf('none', 'disc', 'decimal')], cursor: ['cursor', oneOf('pointer', 'default')],
 };
 export const SHADOW_KEYS = Object.keys(SHADOWS);
 
 const ID = /^[a-z][a-z0-9_-]{1,31}$/, SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const URL_OK = /^(?:https?:\/\/[^\s"'<>\\]{1,1000}|mailto:[^\s"'<>\\]{3,200}|tel:[+0-9() .-]{3,30}|#(?:[a-zA-Z][\w-]{0,40})?|[a-z0-9][a-z0-9-]{0,60}\.html(?:#[a-zA-Z][\w-]{0,40})?|\/[^\s"'<>\\]{0,500})$/;
+const NUM = String.raw`-?\d{1,3}(?:\.\d{1,6})?`;
+// Embeds are limited to three exact shapes (no arbitrary iframes): YouTube (no-cookie), Vimeo and an OpenStreetMap map.
+const EMBED_OK = new RegExp(String.raw`^(?:https://www\.youtube-nocookie\.com/embed/[A-Za-z0-9_-]{11}|https://player\.vimeo\.com/video/\d{6,12}|https://www\.openstreetmap\.org/export/embed\.html\?bbox=${NUM}%2C${NUM}%2C${NUM}%2C${NUM}&layer=mapnik(?:&marker=${NUM}%2C${NUM})?)$`);
 const IMG_OK = /^(?:https:\/\/[^\s"'<>\\]{1,1000}|data:image\/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]{1,400000})$/;
 const clean = (value: unknown, max: number) => String(value ?? '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '').slice(0, max);
 
@@ -81,6 +89,9 @@ function sanitizeNode(raw: any, depth: number, counter: Counter): Node | null {
   const a: Record<string, string> = {}, ra = raw.a && typeof raw.a === 'object' ? raw.a : {};
   if (t === 'a') { if (typeof ra.href === 'string' && URL_OK.test(ra.href.trim())) a.href = ra.href.trim(); if (ra.target === '_blank') a.target = '_blank'; }
   if (t === 'img') { if (typeof ra.src === 'string' && IMG_OK.test(ra.src.trim())) a.src = ra.src.trim(); a.alt = clean(ra.alt, 200); }
+  if (t === 'iframe') { if (typeof ra.src === 'string' && EMBED_OK.test(ra.src.trim())) a.src = ra.src.trim(); a.title = clean(ra.title, 120); }
+  if (t === 'details' && ra.open === 'open') a.open = 'open';
+  if (typeof ra.title === 'string' && ra.title && t !== 'iframe') a.title = clean(ra.title, 120);
   if (typeof ra.anchor === 'string' && /^[a-z][a-z0-9-]{0,40}$/.test(ra.anchor)) a.anchor = ra.anchor;
   if (typeof ra.label === 'string' && ra.label) a.label = clean(ra.label, 120);
   if (Object.keys(a).length) node.a = a;
@@ -119,7 +130,13 @@ export function sanitizeSite(raw: unknown): Site {
     const root = sanitizeNode(p.root, 0, counter) ?? emptyPage().root; if (root.t !== 'main') root.t = 'main';
     return { id, name: clean(p.name, LIMITS.name) || 'Página', slug, title: clean(p.title, 120), description: clean(p.description, 300), root };
   });
-  const site: Site = { v: 1, name: clean(r.name, LIMITS.name).trim() || 'Mi sitio', tokens, pages };
+  const notes: Note[] = [], noteIds = new Set<string>();
+  for (const n of Array.isArray(r.notes) ? r.notes.slice(0, LIMITS.notes) : []) {
+    if (!n || typeof n !== 'object' || typeof n.text !== 'string' || !n.text.trim()) continue;
+    const id = typeof n.id === 'string' && /^c[a-z0-9]{3,10}$/.test(n.id) && !noteIds.has(n.id) ? n.id : 'c' + Math.random().toString(36).slice(2, 8); noteIds.add(id);
+    notes.push({ id, node: typeof n.node === 'string' && ID.test(n.node) ? n.node : '', text: clean(n.text, LIMITS.noteText).trim(), done: n.done === true, at: Number.isFinite(Number(n.at)) ? Math.max(0, Math.floor(Number(n.at))) : 0 });
+  }
+  const site: Site = { v: 1, name: clean(r.name, LIMITS.name).trim() || 'Mi sitio', tokens, pages, ...(notes.length ? { notes } : {}) };
   if (byteLength(site) > LIMITS.bytes) fail('El sitio es demasiado grande (máximo 1,5 MB).');
   return site;
 }
@@ -150,23 +167,29 @@ export function renderCss(site: Site, page: Page, { editor = false } = {}): stri
     `@layer tokens{:root{${vars}${dark}}body{background:var(--b-bg);color:var(--b-text);font-family:${FONTS[t.font] ?? FONTS.system};line-height:1.55}}`,
     `@layer builder{${base.join('')}${hover.join('')}@media (max-width:${BREAKPOINTS.tablet}px){${tablet.join('')}}@media (max-width:${BREAKPOINTS.mobile}px){${mobile.join('')}}}`,
   ];
-  if (editor) parts.push('[data-bid]{cursor:default}[data-bid].b-hover{outline:1px dashed #60a5fa;outline-offset:-1px}[data-bid].b-selected{outline:2px solid #2563eb!important;outline-offset:-2px}[data-bid].b-drop-in{outline:2px solid #10b981!important;outline-offset:-2px}[data-bid].b-drop-before{box-shadow:0 -3px 0 #10b981!important}[data-bid].b-drop-after{box-shadow:0 3px 0 #10b981!important}main:empty::before{content:"Arrastra una sección o un elemento aquí";display:block;padding:80px 24px;text-align:center;color:#9ca3af;font:14px system-ui}');
+  if (editor) parts.push('[data-bid]{cursor:default}[data-bid].b-hover{outline:1px dashed #60a5fa;outline-offset:-1px}[data-bid].b-selected{outline:2px solid #2563eb!important;outline-offset:-2px}[data-bid].b-drop-in{outline:2px solid #10b981!important;outline-offset:-2px}[data-bid].b-drop-before{box-shadow:0 -3px 0 #10b981!important}[data-bid].b-drop-after{box-shadow:0 3px 0 #10b981!important}[data-bid].b-embed{display:grid;place-items:center;min-height:160px;background:#e5e7eb;color:#4b5563;font:13px system-ui;text-align:center;padding:12px}main:empty::before{content:"Arrastra una sección o un elemento aquí";display:block;padding:80px 24px;text-align:center;color:#9ca3af;font:14px system-ui}');
   return parts.join('\n');
 }
-/** HTML of one page body. `editor` adds data-bid hooks for selection; published/exported pages carry only the ids needed by the CSS. */
-export function renderBody(node: Node): string {
+/** HTML of one page body. `placeholder` (editor canvas and sandboxed preview) swaps embeds for a plain box and opens every <details>, so everything stays selectable without loading third-party content. */
+export function renderBody(node: Node, opts: { placeholder?: boolean } = {}): string {
   const attrs: string[] = [`data-bid="${node.id}"`];
-  const a = node.a ?? {};
+  const a = node.a ?? {}, kids = () => (node.c ?? []).map(k => renderBody(k, opts)).join('');
   if (a.anchor) attrs.push(`id="${esc(a.anchor)}"`);
   if (a.label) attrs.push(`aria-label="${esc(a.label)}"`);
+  if (a.title && node.t !== 'iframe') attrs.push(`title="${esc(a.title)}"`);
+  if (node.t === 'iframe') {
+    if (opts.placeholder || !a.src) return `<div ${attrs.join(' ')} class="b-embed">${esc(a.title || 'Contenido incrustado')}${a.src ? ' (se muestra en la página exportada)' : ': añade el enlace en el panel'}</div>`;
+    return `<iframe ${attrs.join(' ')} src="${esc(a.src)}" title="${esc(a.title || 'Contenido incrustado')}" loading="lazy" referrerpolicy="no-referrer" allowfullscreen sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>`;
+  }
+  if (node.t === 'details' && (a.open === 'open' || opts.placeholder)) attrs.push('open');
   if (node.t === 'a') { if (a.href) attrs.push(`href="${esc(a.href)}"`); if (a.target === '_blank') attrs.push('target="_blank"', 'rel="noopener noreferrer"'); }
   if (node.t === 'button') attrs.push('type="button"');
   if (node.t === 'img') { if (a.src) attrs.push(`src="${esc(a.src)}"`); attrs.push(`alt="${esc(a.alt ?? '')}"`, 'loading="lazy"', 'referrerpolicy="no-referrer"'); }
   const open = `<${node.t} ${attrs.join(' ')}>`;
   if (VOID.has(node.t)) return open;
-  return `${open}${node.text ? esc(node.text).replace(/\n/g, '<br>') : ''}${(node.c ?? []).map(renderBody).join('')}</${node.t}>`;
+  return `${open}${node.text ? esc(node.text).replace(/\n/g, '<br>') : ''}${kids()}</${node.t}>`;
 }
 /** A complete standalone document (no scripts) for the page, ready to save as .html. */
-export function renderDocument(site: Site, page: Page, { lang = 'es' } = {}): string {
-  return `<!doctype html>\n<html lang="${esc(lang)}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${esc(page.title || page.name)}</title>\n${page.description ? `<meta name="description" content="${esc(page.description)}">\n` : ''}<style>\n${renderCss(site, page)}\n</style>\n</head>\n<body>\n${renderBody(page.root)}\n</body>\n</html>\n`;
+export function renderDocument(site: Site, page: Page, { lang = 'es', placeholder = false } = {}): string {
+  return `<!doctype html>\n<html lang="${esc(lang)}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${esc(page.title || page.name)}</title>\n${page.description ? `<meta name="description" content="${esc(page.description)}">\n` : ''}<style>\n${renderCss(site, page)}\n</style>\n</head>\n<body>\n${renderBody(page.root, { placeholder })}\n</body>\n</html>\n`;
 }

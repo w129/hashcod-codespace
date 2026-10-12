@@ -54,3 +54,76 @@ export const SECTIONS = [
 
 /** The first site a new user gets. */
 export function starterChildren() { return ['header', 'hero', 'features', 'cta', 'footer'].map(k => SECTIONS.find(s => s.key === k).make()); }
+
+/* ---------- more elements: static or pure-CSS versions of what needs scripts elsewhere (no scripts are ever allowed in a site) ---------- */
+const BORDER = '1px solid #e5e7eb';
+const col = (gap, kids, base = {}) => n('div', { s: { base: { display: 'flex', flexDirection: 'column', gap, ...base } }, c: kids });
+const row = (gap, kids, base = {}) => n('div', { s: { base: { display: 'flex', flexWrap: 'wrap', gap, alignItems: 'center', ...base } }, c: kids });
+const pic = (alt, base = {}) => n('img', { a: { src: PLACEHOLDER, alt }, s: { base: { width: '100%', aspectRatio: '4 / 3', borderRadius: '12px', objectFit: 'cover', ...base } } });
+const detailsItem = (q, a, open = false) => n('details', { ...(open ? { a: { open: 'open' } } : {}), s: { base: { border: BORDER, borderRadius: '12px', padding: '14px 18px' } }, c: [
+  n('summary', { text: q, s: { base: { fontWeight: '700', cursor: 'pointer' } } }), n('p', { text: a, s: { base: { color: 'var(--b-muted)', margin: '10px 0 0 0' } } })] });
+
+/** OpenStreetMap embed URL for a point (the only map the server accepts) and its inverse, used by the inspector. */
+export function osmUrl(lat, lon, zoom = 14) {
+  const half = 360 / 2 ** zoom * 2, f = v => Number(v.toFixed(6));
+  return `https://www.openstreetmap.org/export/embed.html?bbox=${f(lon - half)}%2C${f(lat - half * 0.6)}%2C${f(lon + half)}%2C${f(lat + half * 0.6)}&layer=mapnik&marker=${f(lat)}%2C${f(lon)}`;
+}
+export function parseOsm(src) {
+  const m = /bbox=(-?[\d.]+)%2C(-?[\d.]+)%2C(-?[\d.]+)%2C(-?[\d.]+)&layer=mapnik&marker=(-?[\d.]+)%2C(-?[\d.]+)/.exec(src || '');
+  if (!m) return null; const half = (Number(m[3]) - Number(m[1])) / 2;
+  return { lat: Number(m[5]), lon: Number(m[6]), zoom: Math.max(1, Math.min(19, Math.round(Math.log2(720 / half)))) };
+}
+/** YouTube / Vimeo page link → embed URL (null when it is neither). */
+export function videoEmbed(link) {
+  const text = String(link || '').trim(), yt = /(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/.exec(text), vm = /vimeo\.com\/(?:video\/)?(\d{6,12})/.exec(text);
+  return yt ? `https://www.youtube-nocookie.com/embed/${yt[1]}` : vm ? `https://player.vimeo.com/video/${vm[1]}` : null;
+}
+
+ELEMENTS.push(
+  { key: 'grid4', name: '4 columnas', make: () => grid(4, [1, 2, 3, 4].map(i => col('12px', [n('p', { text: 'Columna ' + i })]))) },
+  { key: 'carousel', name: 'Carrusel', make: () => n('div', { s: { base: { display: 'flex', gap: '16px', overflowX: 'auto', scrollSnapType: 'x mandatory', padding: '4px' } }, c: [1, 2, 3, 4].map(i => n('div', {
+    s: { base: { flex: '0 0 70%', scrollSnapAlign: 'start', padding: '56px 24px', backgroundColor: 'var(--b-surface)', borderRadius: '14px', textAlign: 'center' }, mobile: { flex: '0 0 88%' } },
+    c: [n('h3', { text: 'Diapositiva ' + i, s: { base: { fontSize: '24px', fontWeight: '700' } } }), n('p', { text: 'Desliza hacia un lado para ver la siguiente.', s: { base: { color: 'var(--b-muted)' } } })] })) }) },
+  { key: 'numbered', name: 'Lista numerada', make: () => n('ol', { s: { base: { display: 'flex', flexDirection: 'column', gap: '8px', padding: '0 0 0 22px' } }, c: ['Primer paso', 'Segundo paso', 'Tercer paso'].map(t => n('li', { text: t })) }) },
+  { key: 'spacer', name: 'Espacio', make: () => n('div', { s: { base: { height: '48px' } } }) },
+  { key: 'icon', name: 'Icono', make: () => n('span', { text: '★', s: { base: { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '48px', height: '48px', borderRadius: '999px', backgroundColor: 'var(--b-primary)', color: '#ffffff', fontSize: '22px' } } }) },
+  { key: 'badge', name: 'Etiqueta', make: () => n('span', { text: 'Nuevo', s: { base: { display: 'inline-block', padding: '4px 12px', borderRadius: '999px', backgroundColor: 'var(--b-accent)', color: '#111827', fontSize: '13px', fontWeight: '700' } } }) },
+  { key: 'buttons', name: 'Grupo de botones', make: () => row('14px', [button('Acción principal', '#contacto'), button('Más información', '#servicios', true)]) },
+  { key: 'alert', name: 'Aviso', make: () => n('div', { s: { base: { padding: '16px 20px', backgroundColor: 'var(--b-surface)', borderLeft: '4px solid var(--b-primary)', borderRadius: '8px' } }, c: [n('p', { text: 'Un aviso importante que no debe pasar desapercibido.', s: { base: { fontWeight: '600' } } })] }) },
+  { key: 'card', name: 'Tarjeta', make: () => n('div', { s: { base: { display: 'flex', flexDirection: 'column', gap: '12px', padding: '16px', border: BORDER, borderRadius: '14px', boxShadow: 'sm' } }, c: [
+    pic('Imagen de la tarjeta'), n('h3', { text: 'Título de la tarjeta', s: { base: { fontSize: '20px', fontWeight: '700' } } }), n('p', { text: 'Una descripción breve de lo que ofrece.', s: { base: { color: 'var(--b-muted)' } } }), button('Saber más', '#contacto')] }) },
+  { key: 'accordion', name: 'Preguntas y respuestas', make: () => col('10px', [detailsItem('¿Cómo funciona?', 'Haz clic en la pregunta para ver la respuesta.', true), detailsItem('¿Puedo editarlo?', 'Sí: selecciona el texto en el lienzo y cámbialo a la derecha.'), detailsItem('¿Cuesta algo?', 'Escribe aquí tu respuesta.')]) },
+  { key: 'gallery', name: 'Galería', make: () => grid(3, [1, 2, 3, 4, 5, 6].map(i => pic('Foto ' + i, { aspectRatio: '1 / 1' }))) },
+  { key: 'timeline', name: 'Cronología', make: () => n('div', { s: { base: { display: 'flex', flexDirection: 'column', gap: '28px', padding: '0 0 0 22px', borderLeft: '2px solid var(--b-primary)' } }, c: [['2019', 'Nace el proyecto'], ['2022', 'Primeros 100 clientes'], ['2025', 'Nueva etapa']].map(([y, t]) => col('4px', [
+    n('strong', { text: y, s: { base: { color: 'var(--b-primary)' } } }), n('p', { text: t })])) }) },
+  { key: 'breadcrumbs', name: 'Migas de pan', make: () => n('nav', { s: { base: { display: 'flex', flexWrap: 'wrap', gap: '8px', fontSize: '14px', color: 'var(--b-muted)' } }, c: [
+    n('a', { text: 'Inicio', a: { href: 'inicio.html' }, s: { base: { textDecoration: 'underline' } } }), n('span', { text: '/' }), n('a', { text: 'Servicios', a: { href: '#servicios' }, s: { base: { textDecoration: 'underline' } } }), n('span', { text: '/' }), n('span', { text: 'Página actual' })] }) },
+  { key: 'counter', name: 'Contador', make: () => col('4px', [n('p', { text: '1.250', s: { base: { fontSize: '56px', fontWeight: '800', lineHeight: '1', color: 'var(--b-primary)' } } }), n('p', { text: 'clientes satisfechos', s: { base: { color: 'var(--b-muted)' } } })], { alignItems: 'center', textAlign: 'center' }) },
+  { key: 'progress', name: 'Barras de progreso', make: () => col('16px', [['Diseño', '90%'], ['Desarrollo', '75%'], ['Soporte', '60%']].map(([name, pct]) => col('6px', [
+    n('p', { text: `${name} · ${pct}`, s: { base: { fontWeight: '600' } } }), n('div', { s: { base: { height: '10px', backgroundColor: 'var(--b-surface)', borderRadius: '999px', overflow: 'hidden' } }, c: [n('div', { s: { base: { height: '10px', width: pct, backgroundColor: 'var(--b-primary)', borderRadius: '999px' } } })] })])) ) },
+  { key: 'video', name: 'Vídeo', make: () => n('iframe', { a: { title: 'Vídeo' }, s: { base: { width: '100%', aspectRatio: '16 / 9', border: 'none', borderRadius: '12px' } } }) },
+  { key: 'map', name: 'Mapa', make: () => n('iframe', { a: { src: osmUrl(40.4168, -3.7038, 14), title: 'Mapa' }, s: { base: { width: '100%', aspectRatio: '16 / 9', border: 'none', borderRadius: '12px' } } }) },
+  { key: 'hotspots', name: 'Puntos sobre imagen', make: () => n('div', { s: { base: { position: 'relative' } }, c: [pic('Imagen con puntos', { aspectRatio: '16 / 9' }), ...[['1', '25%', '30%', 'Primer punto de interés'], ['2', '55%', '60%', 'Segundo punto de interés'], ['3', '78%', '35%', 'Tercer punto de interés']].map(([t, left, top, title]) => n('span', {
+    text: t, a: { title }, s: { base: { position: 'absolute', left, top, transform: 'translate(-50%, -50%)', width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '999px', backgroundColor: 'var(--b-primary)', color: '#ffffff', fontWeight: '700', cursor: 'pointer' }, hover: { opacity: '0.8' } } }))] }) },
+  { key: 'beforeafter', name: 'Antes y después', make: () => grid(2, [['Antes'], ['Después']].map(([t]) => n('figure', { s: { base: { display: 'flex', flexDirection: 'column', gap: '8px' } }, c: [pic(t), n('figcaption', { text: t, s: { base: { textAlign: 'center', fontWeight: '600' } } })] }))) },
+  { key: 'logos', name: 'Logotipos', make: () => row('32px', ['EMPRESA', 'MARCA', 'ESTUDIO', 'GRUPO', 'LABS'].map(t => n('span', { text: t, s: { base: { fontSize: '20px', fontWeight: '800', letterSpacing: '2px', color: 'var(--b-muted)' } } })), { justifyContent: 'center' }) },
+);
+
+const el = key => ELEMENTS.find(e => e.key === key).make();
+SECTIONS.push(
+  { key: 'banner', name: 'Aviso superior', make: () => n('div', { s: { base: { padding: '10px 24px', backgroundColor: 'var(--b-accent)', color: '#111827', textAlign: 'center', fontWeight: '600' } }, c: [n('span', { text: '🎉 Oferta de lanzamiento: 20 % de descuento este mes.' })] }) },
+  { key: 'hero2', name: 'Portada con imagen', make: () => n('section', { s: { base: sec({ padding: '80px 24px' }) }, c: [wrap([grid(2, [
+    col('18px', [n('h1', { text: 'Una propuesta clara para tus clientes', s: { base: { fontSize: '48px', fontWeight: '800', lineHeight: '1.1' }, mobile: { fontSize: '32px' } } }), n('p', { text: 'Cuenta en dos frases qué haces y por qué eres la mejor opción.', s: { base: { fontSize: '18px', color: 'var(--b-muted)' } } }), row('12px', [button('Empezar'), button('Saber más', '#servicios', true)])], { justifyContent: 'center' }),
+    pic('Imagen de portada')])])] }) },
+  { key: 'imagetext', name: 'Imagen y texto', make: () => n('section', { s: { base: sec() }, c: [wrap([grid(2, [pic('Imagen'), col('14px', [n('h2', { text: 'Cuéntanos tu historia', s: { base: { fontSize: '32px', fontWeight: '800' } } }), n('p', { text: 'Un párrafo que explique tu propuesta con claridad y cercanía.', s: { base: { color: 'var(--b-muted)' } } }), button('Más información')], { justifyContent: 'center' })])])] }) },
+  { key: 'textimage', name: 'Texto e imagen', make: () => n('section', { s: { base: sec() }, c: [wrap([grid(2, [col('14px', [n('h2', { text: 'Lo que nos distingue', s: { base: { fontSize: '32px', fontWeight: '800' } } }), n('p', { text: 'Explica aquí tu diferencial con ejemplos concretos.', s: { base: { color: 'var(--b-muted)' } } }), button('Hablemos')], { justifyContent: 'center' }), pic('Imagen')])])] }) },
+  { key: 'features4', name: 'Servicios (4 tarjetas)', make: () => n('section', { s: { base: sec() }, c: [wrap([h2('Lo que hacemos'), grid(4, [['Estrategia', 'Definimos objetivos medibles.'], ['Diseño', 'Creamos una imagen coherente.'], ['Desarrollo', 'Construimos y mantenemos tu web.'], ['Soporte', 'Resolvemos tus dudas rápido.']].map(([t, d]) => card(t, d)))])] }) },
+  { key: 'gallerySec', name: 'Galería de fotos', make: () => n('section', { s: { base: sec() }, c: [wrap([h2('Galería'), el('gallery')])] }) },
+  { key: 'carouselSec', name: 'Carrusel de opiniones', make: () => n('section', { s: { base: sec({ backgroundColor: 'var(--b-surface)' }) }, c: [wrap([h2('Opiniones'), n('div', { s: { base: { display: 'flex', gap: '16px', overflowX: 'auto', scrollSnapType: 'x mandatory' } }, c: [['“Un trabajo impecable.”', 'Ana · Barcelona'], ['“Rápidos y muy claros.”', 'Luis · Valencia'], ['“Lo recomiendo.”', 'Eva · Sevilla']].map(([q, who]) => n('div', { s: { base: { flex: '0 0 70%', scrollSnapAlign: 'start', padding: '32px', backgroundColor: 'var(--b-bg)', borderRadius: '14px' }, mobile: { flex: '0 0 88%' } }, c: [n('p', { text: q, s: { base: { fontSize: '20px', fontStyle: 'italic' } } }), n('p', { text: who, s: { base: { color: 'var(--b-muted)', margin: '12px 0 0 0' } } })] })) })])] }) },
+  { key: 'timelineSec', name: 'Nuestra historia', make: () => n('section', { s: { base: sec() }, c: [wrap([h2('Nuestra historia'), el('timeline')], { maxWidth: '720px' })] }) },
+  { key: 'logosSec', name: 'Clientes', make: () => n('section', { s: { base: sec({ padding: '40px 24px' }) }, c: [wrap([n('p', { text: 'Confían en nosotros', s: { base: { textAlign: 'center', color: 'var(--b-muted)', fontWeight: '600' } } }), el('logos')])] }) },
+  { key: 'accordionSec', name: 'Preguntas (desplegable)', make: () => n('section', { s: { base: sec() }, c: [wrap([h2('Preguntas frecuentes'), el('accordion')], { maxWidth: '760px' })] }) },
+  { key: 'progressSec', name: 'Habilidades', make: () => n('section', { s: { base: sec() }, c: [wrap([h2('Cómo trabajamos'), el('progress')], { maxWidth: '640px' })] }) },
+  { key: 'videoSec', name: 'Vídeo destacado', make: () => n('section', { s: { base: sec() }, c: [wrap([h2('Míranos en acción'), el('video')], { maxWidth: '860px' })] }) },
+  { key: 'mapSec', name: 'Mapa y contacto', make: () => n('section', { a: { anchor: 'contacto' }, s: { base: sec() }, c: [wrap([h2('Dónde estamos'), grid(2, [col('10px', [n('h3', { text: 'Visítanos', s: { base: { fontSize: '22px', fontWeight: '700' } } }), n('p', { text: 'Calle Mayor 1, 28001 Madrid' }), n('p', { text: 'Lunes a viernes, de 9:00 a 18:00' }), n('p', { text: 'hola@tuempresa.com' })], { justifyContent: 'center' }), el('map')])])] }) },
+);

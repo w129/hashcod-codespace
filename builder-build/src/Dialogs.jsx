@@ -88,7 +88,7 @@ export function PreviewDialog({ site, page, onClose }) {
   const width = { desktop: '100%', tablet: '820px', mobile: '390px' }[device];
   return <Modal title={`Vista previa · ${page.name}`} onClose={onClose} wide>
     <div className="hbd-states">{[['desktop', 'Escritorio'], ['tablet', 'Tablet'], ['mobile', 'Móvil']].map(([k, n]) => <button key={k} type="button" data-on={device === k ? 'true' : undefined} onClick={() => setDevice(k)}>{n}</button>)}</div>
-    <div className="hbd-preview"><iframe title="Vista previa" sandbox="" srcDoc={renderDocument(site, page)} style={{ width }} /></div>
+    <div className="hbd-preview"><iframe title="Vista previa" sandbox="" srcDoc={renderDocument(site, page, { placeholder: true })} style={{ width }} /></div>
   </Modal>;
 }
 
@@ -116,5 +116,25 @@ export function HelpDialog({ onClose }) {
     <p>El lienzo es la página real: elige un elemento, cámbialo a la derecha y usa los botones de pantalla (escritorio, tablet, móvil) para ver y ajustar cada tamaño. El borrador se guarda solo.</p>
     <table className="hbd-keys"><tbody>{rows.map(([k, v]) => <tr key={k}><th scope="row"><kbd>{k}</kbd></th><td>{v}</td></tr>)}</tbody></table>
     <footer><button type="button" className="hbd-primary" onClick={onClose}>Entendido</button></footer>
+  </Modal>;
+}
+
+export function NotesDialog({ notes, selectedLabel, canAdd, labelOf, onAdd, onToggle, onDelete, onGo, onClose }) {
+  const [text, setText] = useState('');
+  const submit = e => { e.preventDefault(); if (!text.trim()) return; onAdd(text.trim()); setText(''); };
+  return <Modal title="Comentarios" onClose={onClose}>
+    <p className="hbd-muted">Notas de revisión sobre elementos del sitio. Solo las ves tú en el editor: no aparecen en la página exportada.</p>
+    <form onSubmit={submit}>
+      <label className="hbd-field"><span>Comentar «{selectedLabel}»</span><textarea rows={2} maxLength={500} value={text} onChange={e => setText(e.target.value)} placeholder="Escribe una nota…" /></label>
+      <button type="submit" className="hbd-primary" disabled={!text.trim() || !canAdd}>Añadir comentario</button>{!canAdd && <small className="hbd-muted"> Máximo 60 comentarios.</small>}
+    </form>
+    <ul className="hbd-list">
+      {notes.map(n => <li key={n.id} data-done={n.done ? 'true' : undefined}>
+        <div><strong>{labelOf(n)}</strong><small>{n.text}</small></div>
+        <span><button type="button" onClick={() => onGo(n)}>Ir</button><button type="button" onClick={() => onToggle(n.id)}>{n.done ? 'Reabrir' : 'Resolver'}</button><button type="button" className="hbd-danger" aria-label="Eliminar comentario" onClick={() => onDelete(n.id)}>Eliminar</button></span>
+      </li>)}
+      {!notes.length && <li><em>No hay comentarios.</em></li>}
+    </ul>
+    <footer><button type="button" onClick={onClose}>Cerrar</button></footer>
   </Modal>;
 }

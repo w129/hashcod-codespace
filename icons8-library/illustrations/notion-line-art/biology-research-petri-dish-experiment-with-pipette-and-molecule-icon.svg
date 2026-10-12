@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <g>
+    <path d="M683.582,151.121h0c21.698,0,39.314,17.616,39.314,39.314v43.611h-78.627v-43.611c0-21.698,17.616-39.314,39.314-39.314Z" transform="translate(174.776 -302.885) rotate(28.505)" style="stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <rect x="586.496" y="227.194" width="140.223" height="30.12" transform="translate(195.21 -283.99) rotate(28.505)" style="stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <path d="M623.429,241.372l-89.978,165.683c-5.944,10.945-4.258,23.979,3.238,33.011l-11.816,21.758c-2.893,5.328-.92,11.992,4.408,14.885s11.992.92,14.885-4.408l11.816-21.758c11.658,1.37,23.508-4.313,29.452-15.258l89.978-165.683-51.983-28.231Z" style="fill: #fff; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <path d="M533.451,407.056c-5.944,10.945-4.258,23.979,3.238,33.011l-11.816,21.758c-2.893,5.327-.92,11.992,4.407,14.885,5.328,2.893,11.992.92,14.885-4.408l11.816-21.758c11.657,1.37,23.508-4.313,29.452-15.258l54.56-100.465-82.853,28.612-23.69,43.622Z" style="fill: #fff; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+  </g>
+  <g>
+    <path d="M576.531,886.157c41.041-67.138-30.461-185.61-159.703-264.614-129.242-79.004-267.283-88.623-308.324-21.485l44.445-72.707c41.041-67.138,179.082-57.519,308.324,21.485,129.242,79.004,200.743,197.475,159.703,264.614l-44.445,72.707Z" style="fill: #fff; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <ellipse cx="342.518" cy="743.108" rx="142.478" ry="274.272" transform="translate(-470.156 647.775) rotate(-58.563)" style="fill: #fff; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <path d="M474.021,770.804c27.064-1.256,43.589,73.711,17.046,94.235-26.543,20.524-78.119-17.224-51.319-38.167,26.799-20.943,11.865-55.028,34.274-56.068Z" style="stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <path d="M357.965,770.13c40.508.335,48.804,70.269,1.249,69.193-47.554-1.075-55.408-69.64-1.249-69.193Z" style="stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <path d="M108.505,600.059c-41.041,67.138,30.461,185.61,159.703,264.614,129.242,79.004,267.283,88.623,308.324,21.485l44.445-72.707c-41.041,67.138-179.082,57.519-308.324-21.485-129.242-79.004-200.743-197.475-159.703-264.614l-44.445,72.707Z" style="fill: #fff; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <path d="M288.853,623.683c45.105-33.081,137.25,34.127,132.967,75.06-3.212,30.696-92.663,59.997-86.491,1.562,5.234-49.553-93.615-42.048-46.475-76.621Z" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+  </g>
+  <path d="M535.704,584.776c3.557-17.155-17.958-69.643-17.958-69.643,0,0-40.609,39.608-44.166,56.763-3.557,17.155,7.467,33.945,24.622,37.502s33.945-7.467,37.502-24.622Z" style="fill: #fff; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+  <path d="M450.076,365.347v-142.764c0-16.569-13.431-30-30-30H104.593c-16.569,0-30,13.431-30,30v153.849c0,16.568,13.431,30,30,30h300.963l77.281,65.945-32.76-107.03Z" style="fill: #fff; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+  <g>
+    <polyline points="355.599 321.33 261.143 276.035 167.434 334.854" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <circle cx="261.143" cy="276.035" r="41.789" style="fill: #fff; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <circle cx="167.434" cy="334.854" r="24.853" style="fill: #fff; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <circle cx="355.599" cy="321.33" r="24.853" style="fill: #fff; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+  </g>
+</svg>

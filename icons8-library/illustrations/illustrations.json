@@ -3,11 +3,15 @@
   "attribution": "Illustrations by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See ../../LICENSE-ICONS8.md",
   "style": "notion-line-art",
-  "count": 38,
+  "count": 62,
   "illustrations": [
     {
       "id": "ai-assistant-robot-supporting-office-worker-productivity",
       "svg": "/icons8-library/illustrations/notion-line-art/ai-assistant-robot-supporting-office-worker-productivity.svg"
+    },
+    {
+      "id": "analyst-presenting-bar-chart-and-pie-chart-data-insights",
+      "svg": "/icons8-library/illustrations/notion-line-art/analyst-presenting-bar-chart-and-pie-chart-data-insights.svg"
     },
     {
       "id": "artificial-intelligence-brain-icon-with-neural-connections-and-technology-nodes",
@@ -16,6 +20,10 @@
     {
       "id": "automation-conveyor-belt-with-robotic-arm-connected-to-cloud-network",
       "svg": "/icons8-library/illustrations/notion-line-art/automation-conveyor-belt-with-robotic-arm-connected-to-cloud-network.svg"
+    },
+    {
+      "id": "bar-chart-vertical-columns-showing-increasing-growth-data-over-time",
+      "svg": "/icons8-library/illustrations/notion-line-art/bar-chart-vertical-columns-showing-increasing-growth-data-over-time.svg"
     },
     {
       "id": "barcode-scanner-line-crossing-stylized-qr-code-matrix-pattern",
@@ -30,6 +38,14 @@
       "svg": "/icons8-library/illustrations/notion-line-art/business-professional-with-glasses-holding-tablet-and-standing-in-confident-pose.svg"
     },
     {
+      "id": "business-report-with-growth-arrow-over-column-chart-financial-data",
+      "svg": "/icons8-library/illustrations/notion-line-art/business-report-with-growth-arrow-over-column-chart-financial-data.svg"
+    },
+    {
+      "id": "businesswoman-presenting-increasing-bar-chart-with-report-document-in-hand",
+      "svg": "/icons8-library/illustrations/notion-line-art/businesswoman-presenting-increasing-bar-chart-with-report-document-in-hand.svg"
+    },
+    {
       "id": "checkout-window-confirmation-tick-with-credit-card-and-digital-receipt",
       "svg": "/icons8-library/illustrations/notion-line-art/checkout-window-confirmation-tick-with-credit-card-and-digital-receipt.svg"
     },
@@ -38,16 +54,48 @@
       "svg": "/icons8-library/illustrations/notion-line-art/communication-satellite-outline-with-symmetrical-solar-panel-wing-structures.svg"
     },
     {
+      "id": "coworkers-brainstorm-solutions-with-curious-magnifying-glass-and-rising-chart",
+      "svg": "/icons8-library/illustrations/notion-line-art/coworkers-brainstorm-solutions-with-curious-magnifying-glass-and-rising-chart.svg"
+    },
+    {
       "id": "cube-package-with-radiating-asterisk-symbol-for-ai-technology",
       "svg": "/icons8-library/illustrations/notion-line-art/cube-package-with-radiating-asterisk-symbol-for-ai-technology.svg"
+    },
+    {
+      "id": "customer-relationship-management-crm-text-surrounded-by-marketing-communication-icons",
+      "svg": "/icons8-library/illustrations/notion-line-art/customer-relationship-management-crm-text-surrounded-by-marketing-communication-icons.svg"
+    },
+    {
+      "id": "customer-targeting-bullseye-surrounded-by-profile-avatars-and-success-graph",
+      "svg": "/icons8-library/illustrations/notion-line-art/customer-targeting-bullseye-surrounded-by-profile-avatars-and-success-graph.svg"
+    },
+    {
+      "id": "data-bar-chart-icon-with-ascending-columns-for-business-dashboard",
+      "svg": "/icons8-library/illustrations/notion-line-art/data-bar-chart-icon-with-ascending-columns-for-business-dashboard.svg"
+    },
+    {
+      "id": "data-bar-chart-icon-with-ascending-rectangles-inside-frame",
+      "svg": "/icons8-library/illustrations/notion-line-art/data-bar-chart-icon-with-ascending-rectangles-inside-frame.svg"
     },
     {
       "id": "device-mouse-stylized-shape-with-thick-bold-continuous-outer-stroke",
       "svg": "/icons8-library/illustrations/notion-line-art/device-mouse-stylized-shape-with-thick-bold-continuous-outer-stroke.svg"
     },
     {
+      "id": "employee-identification-badge-with-photo-portrait-and-hanging-lanyard-strap",
+      "svg": "/icons8-library/illustrations/notion-line-art/employee-identification-badge-with-photo-portrait-and-hanging-lanyard-strap.svg"
+    },
+    {
       "id": "energy-power-status-icon-showing-fully-charged-battery-capacity-bars",
       "svg": "/icons8-library/illustrations/notion-line-art/energy-power-status-icon-showing-fully-charged-battery-capacity-bars.svg"
+    },
+    {
+      "id": "finance-pie-chart-highlighting-budget-allocation-among-multiple-expense-categories",
+      "svg": "/icons8-library/illustrations/notion-line-art/finance-pie-chart-highlighting-budget-allocation-among-multiple-expense-categories.svg"
+    },
+    {
+      "id": "fingerprint-access-shield-symbol-for-secure-login-and-identity-verification",
+      "svg": "/icons8-library/illustrations/notion-line-art/fingerprint-access-shield-symbol-for-secure-login-and-identity-verification.svg"
     },
     {
       "id": "fingerprint-security-icon-for-biometric-authentication-and-identity-verification-systems",
@@ -58,8 +106,24 @@
       "svg": "/icons8-library/illustrations/notion-line-art/gears-connected-with-circuit-lines-indicating-automation-and-system-integration.svg"
     },
     {
+      "id": "genetics-research-dna-strand-with-annotation-box-for-scientific-notes",
+      "svg": "/icons8-library/illustrations/notion-line-art/genetics-research-dna-strand-with-annotation-box-for-scientific-notes.svg"
+    },
+    {
+      "id": "gold-bars-stacked-together-with-sparkles-indicating-wealth-and-investment",
+      "svg": "/icons8-library/illustrations/notion-line-art/gold-bars-stacked-together-with-sparkles-indicating-wealth-and-investment.svg"
+    },
+    {
       "id": "headset-virtual-reality-experience-with-excited-user-and-sparkling-effects",
       "svg": "/icons8-library/illustrations/notion-line-art/headset-virtual-reality-experience-with-excited-user-and-sparkling-effects.svg"
+    },
+    {
+      "id": "laptop-user-holding-magnifying-glass-searching-data-and-online-information",
+      "svg": "/icons8-library/illustrations/notion-line-art/laptop-user-holding-magnifying-glass-searching-data-and-online-information.svg"
+    },
+    {
+      "id": "laptop-user-holding-magnifying-glass-searching-data-with-sparkles-around",
+      "svg": "/icons8-library/illustrations/notion-line-art/laptop-user-holding-magnifying-glass-searching-data-with-sparkles-around.svg"
     },
     {
       "id": "laptop-user-interacting-with-ai-chatbot-and-online-search-interface",
@@ -82,6 +146,10 @@
       "svg": "/icons8-library/illustrations/notion-line-art/minimalistic-ai-typography-black-letters.svg"
     },
     {
+      "id": "money-management-analytics-screen-showing-profit-trend-and-currency-notes",
+      "svg": "/icons8-library/illustrations/notion-line-art/money-management-analytics-screen-showing-profit-trend-and-currency-notes.svg"
+    },
+    {
       "id": "online-course-interface-with-study-notes-and-pencil",
       "svg": "/icons8-library/illustrations/notion-line-art/online-course-interface-with-study-notes-and-pencil.svg"
     },
@@ -90,8 +158,32 @@
       "svg": "/icons8-library/illustrations/notion-line-art/open-black-laptop-computer-with-abstract-logo.svg"
     },
     {
+      "id": "paper-folder-with-label-indicating-sorted-documents-and-records",
+      "svg": "/icons8-library/illustrations/notion-line-art/paper-folder-with-label-indicating-sorted-documents-and-records.svg"
+    },
+    {
+      "id": "pie-chart-segments-divided-into-unequal-slices-for-data-comparison",
+      "svg": "/icons8-library/illustrations/notion-line-art/pie-chart-segments-divided-into-unequal-slices-for-data-comparison.svg"
+    },
+    {
       "id": "portable-computer-outline-with-open-lid-and-simplified-key-arrangement",
       "svg": "/icons8-library/illustrations/notion-line-art/portable-computer-outline-with-open-lid-and-simplified-key-arrangement.svg"
+    },
+    {
+      "id": "presenter-explaining-data-with-raised-hand-and-confident-expression",
+      "svg": "/icons8-library/illustrations/notion-line-art/presenter-explaining-data-with-raised-hand-and-confident-expression.svg"
+    },
+    {
+      "id": "privacy-lock-safeguarding-personal-information-and-access-control",
+      "svg": "/icons8-library/illustrations/notion-line-art/privacy-lock-safeguarding-personal-information-and-access-control.svg"
+    },
+    {
+      "id": "privacy-shield-indicating-strong-password-security-and-successful-verification-status",
+      "svg": "/icons8-library/illustrations/notion-line-art/privacy-shield-indicating-strong-password-security-and-successful-verification-status.svg"
+    },
+    {
+      "id": "research-magnifying-glass-focusing-on-molecular-structure-for-scientific-discovery",
+      "svg": "/icons8-library/illustrations/notion-line-art/research-magnifying-glass-focusing-on-molecular-structure-for-scientific-discovery.svg"
     },
     {
       "id": "retro-camera-icon-with-large-circular-lens",
@@ -132,6 +224,10 @@
     {
       "id": "software-package-cube-containing-ai-neural-symbol-for-automation",
       "svg": "/icons8-library/illustrations/notion-line-art/software-package-cube-containing-ai-neural-symbol-for-automation.svg"
+    },
+    {
+      "id": "spam-email-envelope-with-exclamation-mark-security-alert-symbol",
+      "svg": "/icons8-library/illustrations/notion-line-art/spam-email-envelope-with-exclamation-mark-security-alert-symbol.svg"
     },
     {
       "id": "stacked-cubes-with-star-symbols-for-modular-ai-system",

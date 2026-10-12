@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 7008,
+  "count": 7118,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -84100,6 +84100,1326 @@
       },
       "source": "https://icons8.com/icons/set/you-singular--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/users/you-singular.svg"
+    },
+    {
+      "id": "weather/atmospheric-pressure",
+      "area": "weather",
+      "name": "atmospheric-pressure",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/atmospheric-pressure.png",
+        "96": "/icons8-library/ios-filled/96/weather/atmospheric-pressure.png"
+      },
+      "source": "https://icons8.com/icons/set/atmospheric-pressure--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/atmospheric-pressure.svg"
+    },
+    {
+      "id": "weather/autumn",
+      "area": "weather",
+      "name": "autumn",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/autumn.png",
+        "96": "/icons8-library/ios-filled/96/weather/autumn.png"
+      },
+      "source": "https://icons8.com/icons/set/autumn--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/autumn.svg"
+    },
+    {
+      "id": "weather/avalanche",
+      "area": "weather",
+      "name": "avalanche",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/avalanche.png",
+        "96": "/icons8-library/ios-filled/96/weather/avalanche.png"
+      },
+      "source": "https://icons8.com/icons/set/avalanche--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/avalanche.svg"
+    },
+    {
+      "id": "weather/barometer",
+      "area": "weather",
+      "name": "barometer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/barometer.png",
+        "96": "/icons8-library/ios-filled/96/weather/barometer.png"
+      },
+      "source": "https://icons8.com/icons/set/barometer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/barometer.svg"
+    },
+    {
+      "id": "weather/bright-moon",
+      "area": "weather",
+      "name": "bright-moon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/bright-moon.png",
+        "96": "/icons8-library/ios-filled/96/weather/bright-moon.png"
+      },
+      "source": "https://icons8.com/icons/set/bright-moon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/bright-moon.svg"
+    },
+    {
+      "id": "weather/circled-umbrella",
+      "area": "weather",
+      "name": "circled-umbrella",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/circled-umbrella.png",
+        "96": "/icons8-library/ios-filled/96/weather/circled-umbrella.png"
+      },
+      "source": "https://icons8.com/icons/set/circled-umbrella--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/circled-umbrella.svg"
+    },
+    {
+      "id": "weather/cloud-lighting--v2",
+      "area": "weather",
+      "name": "cloud-lighting--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/cloud-lighting--v2.png",
+        "96": "/icons8-library/ios-filled/96/weather/cloud-lighting--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/cloud-lighting--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/cloud-lighting--v2.svg"
+    },
+    {
+      "id": "weather/cloud-lighting",
+      "area": "weather",
+      "name": "cloud-lighting",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/cloud-lighting.png",
+        "96": "/icons8-library/ios-filled/96/weather/cloud-lighting.png"
+      },
+      "source": "https://icons8.com/icons/set/cloud-lighting--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/cloud-lighting.svg"
+    },
+    {
+      "id": "weather/clouds",
+      "area": "weather",
+      "name": "clouds",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/clouds.png",
+        "96": "/icons8-library/ios-filled/96/weather/clouds.png"
+      },
+      "source": "https://icons8.com/icons/set/clouds--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/clouds.svg"
+    },
+    {
+      "id": "weather/day-and-night",
+      "area": "weather",
+      "name": "day-and-night",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/day-and-night.png",
+        "96": "/icons8-library/ios-filled/96/weather/day-and-night.png"
+      },
+      "source": "https://icons8.com/icons/set/day-and-night--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/day-and-night.svg"
+    },
+    {
+      "id": "weather/dew-point",
+      "area": "weather",
+      "name": "dew-point",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/dew-point.png",
+        "96": "/icons8-library/ios-filled/96/weather/dew-point.png"
+      },
+      "source": "https://icons8.com/icons/set/dew-point--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/dew-point.svg"
+    },
+    {
+      "id": "weather/downpour",
+      "area": "weather",
+      "name": "downpour",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/downpour.png",
+        "96": "/icons8-library/ios-filled/96/weather/downpour.png"
+      },
+      "source": "https://icons8.com/icons/set/downpour--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/downpour.svg"
+    },
+    {
+      "id": "weather/drought--v4",
+      "area": "weather",
+      "name": "drought--v4",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/drought--v4.png",
+        "96": "/icons8-library/ios-filled/96/weather/drought--v4.png"
+      },
+      "source": "https://icons8.com/icons/set/drought--v4--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/drought--v4.svg"
+    },
+    {
+      "id": "weather/dry",
+      "area": "weather",
+      "name": "dry",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/dry.png",
+        "96": "/icons8-library/ios-filled/96/weather/dry.png"
+      },
+      "source": "https://icons8.com/icons/set/dry--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/dry.svg"
+    },
+    {
+      "id": "weather/earthquakes",
+      "area": "weather",
+      "name": "earthquakes",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/earthquakes.png",
+        "96": "/icons8-library/ios-filled/96/weather/earthquakes.png"
+      },
+      "source": "https://icons8.com/icons/set/earthquakes--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/earthquakes.svg"
+    },
+    {
+      "id": "weather/fahrenheit-symbol",
+      "area": "weather",
+      "name": "fahrenheit-symbol",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/fahrenheit-symbol.png",
+        "96": "/icons8-library/ios-filled/96/weather/fahrenheit-symbol.png"
+      },
+      "source": "https://icons8.com/icons/set/fahrenheit-symbol--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/fahrenheit-symbol.svg"
+    },
+    {
+      "id": "weather/floods",
+      "area": "weather",
+      "name": "floods",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/floods.png",
+        "96": "/icons8-library/ios-filled/96/weather/floods.png"
+      },
+      "source": "https://icons8.com/icons/set/floods--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/floods.svg"
+    },
+    {
+      "id": "weather/fog-day--v2",
+      "area": "weather",
+      "name": "fog-day--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/fog-day--v2.png",
+        "96": "/icons8-library/ios-filled/96/weather/fog-day--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/fog-day--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/fog-day--v2.svg"
+    },
+    {
+      "id": "weather/fog-day",
+      "area": "weather",
+      "name": "fog-day",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/fog-day.png",
+        "96": "/icons8-library/ios-filled/96/weather/fog-day.png"
+      },
+      "source": "https://icons8.com/icons/set/fog-day--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/fog-day.svg"
+    },
+    {
+      "id": "weather/fog-night--v2",
+      "area": "weather",
+      "name": "fog-night--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/fog-night--v2.png",
+        "96": "/icons8-library/ios-filled/96/weather/fog-night--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/fog-night--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/fog-night--v2.svg"
+    },
+    {
+      "id": "weather/fog-night",
+      "area": "weather",
+      "name": "fog-night",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/fog-night.png",
+        "96": "/icons8-library/ios-filled/96/weather/fog-night.png"
+      },
+      "source": "https://icons8.com/icons/set/fog-night--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/fog-night.svg"
+    },
+    {
+      "id": "weather/full-moon",
+      "area": "weather",
+      "name": "full-moon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/full-moon.png",
+        "96": "/icons8-library/ios-filled/96/weather/full-moon.png"
+      },
+      "source": "https://icons8.com/icons/set/full-moon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/full-moon.svg"
+    },
+    {
+      "id": "weather/hail",
+      "area": "weather",
+      "name": "hail",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/hail.png",
+        "96": "/icons8-library/ios-filled/96/weather/hail.png"
+      },
+      "source": "https://icons8.com/icons/set/hail--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/hail.svg"
+    },
+    {
+      "id": "weather/heavy-rain",
+      "area": "weather",
+      "name": "heavy-rain",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/heavy-rain.png",
+        "96": "/icons8-library/ios-filled/96/weather/heavy-rain.png"
+      },
+      "source": "https://icons8.com/icons/set/heavy-rain--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/heavy-rain.svg"
+    },
+    {
+      "id": "weather/hurricane",
+      "area": "weather",
+      "name": "hurricane",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/hurricane.png",
+        "96": "/icons8-library/ios-filled/96/weather/hurricane.png"
+      },
+      "source": "https://icons8.com/icons/set/hurricane--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/hurricane.svg"
+    },
+    {
+      "id": "weather/icy",
+      "area": "weather",
+      "name": "icy",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/icy.png",
+        "96": "/icons8-library/ios-filled/96/weather/icy.png"
+      },
+      "source": "https://icons8.com/icons/set/icy--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/icy.svg"
+    },
+    {
+      "id": "weather/intense-rain",
+      "area": "weather",
+      "name": "intense-rain",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/intense-rain.png",
+        "96": "/icons8-library/ios-filled/96/weather/intense-rain.png"
+      },
+      "source": "https://icons8.com/icons/set/intense-rain--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/intense-rain.svg"
+    },
+    {
+      "id": "weather/light-rain--v2",
+      "area": "weather",
+      "name": "light-rain--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/light-rain--v2.png",
+        "96": "/icons8-library/ios-filled/96/weather/light-rain--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/light-rain--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/light-rain--v2.svg"
+    },
+    {
+      "id": "weather/light-rain-2--v2",
+      "area": "weather",
+      "name": "light-rain-2--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/light-rain-2--v2.png",
+        "96": "/icons8-library/ios-filled/96/weather/light-rain-2--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/light-rain-2--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/light-rain-2--v2.svg"
+    },
+    {
+      "id": "weather/light-rain-2",
+      "area": "weather",
+      "name": "light-rain-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/light-rain-2.png",
+        "96": "/icons8-library/ios-filled/96/weather/light-rain-2.png"
+      },
+      "source": "https://icons8.com/icons/set/light-rain-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/light-rain-2.svg"
+    },
+    {
+      "id": "weather/light-rain",
+      "area": "weather",
+      "name": "light-rain",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/light-rain.png",
+        "96": "/icons8-library/ios-filled/96/weather/light-rain.png"
+      },
+      "source": "https://icons8.com/icons/set/light-rain--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/light-rain.svg"
+    },
+    {
+      "id": "weather/light-snow--v2",
+      "area": "weather",
+      "name": "light-snow--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/light-snow--v2.png",
+        "96": "/icons8-library/ios-filled/96/weather/light-snow--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/light-snow--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/light-snow--v2.svg"
+    },
+    {
+      "id": "weather/light-snow",
+      "area": "weather",
+      "name": "light-snow",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/light-snow.png",
+        "96": "/icons8-library/ios-filled/96/weather/light-snow.png"
+      },
+      "source": "https://icons8.com/icons/set/light-snow--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/light-snow.svg"
+    },
+    {
+      "id": "weather/lightning-bolt--v2",
+      "area": "weather",
+      "name": "lightning-bolt--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/lightning-bolt--v2.png",
+        "96": "/icons8-library/ios-filled/96/weather/lightning-bolt--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/lightning-bolt--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/lightning-bolt--v2.svg"
+    },
+    {
+      "id": "weather/lightning-bolt",
+      "area": "weather",
+      "name": "lightning-bolt",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/lightning-bolt.png",
+        "96": "/icons8-library/ios-filled/96/weather/lightning-bolt.png"
+      },
+      "source": "https://icons8.com/icons/set/lightning-bolt--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/lightning-bolt.svg"
+    },
+    {
+      "id": "weather/moisture",
+      "area": "weather",
+      "name": "moisture",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/moisture.png",
+        "96": "/icons8-library/ios-filled/96/weather/moisture.png"
+      },
+      "source": "https://icons8.com/icons/set/moisture--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/moisture.svg"
+    },
+    {
+      "id": "weather/moon",
+      "area": "weather",
+      "name": "moon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/moon.png",
+        "96": "/icons8-library/ios-filled/96/weather/moon.png"
+      },
+      "source": "https://icons8.com/icons/set/moon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/moon.svg"
+    },
+    {
+      "id": "weather/moonrise",
+      "area": "weather",
+      "name": "moonrise",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/moonrise.png",
+        "96": "/icons8-library/ios-filled/96/weather/moonrise.png"
+      },
+      "source": "https://icons8.com/icons/set/moonrise--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/moonrise.svg"
+    },
+    {
+      "id": "weather/moonset",
+      "area": "weather",
+      "name": "moonset",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/moonset.png",
+        "96": "/icons8-library/ios-filled/96/weather/moonset.png"
+      },
+      "source": "https://icons8.com/icons/set/moonset--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/moonset.svg"
+    },
+    {
+      "id": "weather/netatmo-rain-module",
+      "area": "weather",
+      "name": "netatmo-rain-module",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/netatmo-rain-module.png",
+        "96": "/icons8-library/ios-filled/96/weather/netatmo-rain-module.png"
+      },
+      "source": "https://icons8.com/icons/set/netatmo-rain-module--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/netatmo-rain-module.svg"
+    },
+    {
+      "id": "weather/netatmo-weather-station",
+      "area": "weather",
+      "name": "netatmo-weather-station",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/netatmo-weather-station.png",
+        "96": "/icons8-library/ios-filled/96/weather/netatmo-weather-station.png"
+      },
+      "source": "https://icons8.com/icons/set/netatmo-weather-station--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/netatmo-weather-station.svg"
+    },
+    {
+      "id": "weather/netatmo-wind-module",
+      "area": "weather",
+      "name": "netatmo-wind-module",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/netatmo-wind-module.png",
+        "96": "/icons8-library/ios-filled/96/weather/netatmo-wind-module.png"
+      },
+      "source": "https://icons8.com/icons/set/netatmo-wind-module--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/netatmo-wind-module.svg"
+    },
+    {
+      "id": "weather/new-moon",
+      "area": "weather",
+      "name": "new-moon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/new-moon.png",
+        "96": "/icons8-library/ios-filled/96/weather/new-moon.png"
+      },
+      "source": "https://icons8.com/icons/set/new-moon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/new-moon.svg"
+    },
+    {
+      "id": "weather/no-rain",
+      "area": "weather",
+      "name": "no-rain",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/no-rain.png",
+        "96": "/icons8-library/ios-filled/96/weather/no-rain.png"
+      },
+      "source": "https://icons8.com/icons/set/no-rain--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/no-rain.svg"
+    },
+    {
+      "id": "weather/partly-cloudy-day--v2",
+      "area": "weather",
+      "name": "partly-cloudy-day--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/partly-cloudy-day--v2.png",
+        "96": "/icons8-library/ios-filled/96/weather/partly-cloudy-day--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/partly-cloudy-day--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/partly-cloudy-day--v2.svg"
+    },
+    {
+      "id": "weather/partly-cloudy-day--v3",
+      "area": "weather",
+      "name": "partly-cloudy-day--v3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/partly-cloudy-day--v3.png",
+        "96": "/icons8-library/ios-filled/96/weather/partly-cloudy-day--v3.png"
+      },
+      "source": "https://icons8.com/icons/set/partly-cloudy-day--v3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/partly-cloudy-day--v3.svg"
+    },
+    {
+      "id": "weather/partly-cloudy-day",
+      "area": "weather",
+      "name": "partly-cloudy-day",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/partly-cloudy-day.png",
+        "96": "/icons8-library/ios-filled/96/weather/partly-cloudy-day.png"
+      },
+      "source": "https://icons8.com/icons/set/partly-cloudy-day--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/partly-cloudy-day.svg"
+    },
+    {
+      "id": "weather/partly-cloudy-night--v2",
+      "area": "weather",
+      "name": "partly-cloudy-night--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/partly-cloudy-night--v2.png",
+        "96": "/icons8-library/ios-filled/96/weather/partly-cloudy-night--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/partly-cloudy-night--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/partly-cloudy-night--v2.svg"
+    },
+    {
+      "id": "weather/partly-cloudy-night",
+      "area": "weather",
+      "name": "partly-cloudy-night",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/partly-cloudy-night.png",
+        "96": "/icons8-library/ios-filled/96/weather/partly-cloudy-night.png"
+      },
+      "source": "https://icons8.com/icons/set/partly-cloudy-night--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/partly-cloudy-night.svg"
+    },
+    {
+      "id": "weather/partly-cloudy-rain--v2",
+      "area": "weather",
+      "name": "partly-cloudy-rain--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/partly-cloudy-rain--v2.png",
+        "96": "/icons8-library/ios-filled/96/weather/partly-cloudy-rain--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/partly-cloudy-rain--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/partly-cloudy-rain--v2.svg"
+    },
+    {
+      "id": "weather/partly-cloudy-rain",
+      "area": "weather",
+      "name": "partly-cloudy-rain",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/partly-cloudy-rain.png",
+        "96": "/icons8-library/ios-filled/96/weather/partly-cloudy-rain.png"
+      },
+      "source": "https://icons8.com/icons/set/partly-cloudy-rain--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/partly-cloudy-rain.svg"
+    },
+    {
+      "id": "weather/rain--v2",
+      "area": "weather",
+      "name": "rain--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/rain--v2.png",
+        "96": "/icons8-library/ios-filled/96/weather/rain--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/rain--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/rain--v2.svg"
+    },
+    {
+      "id": "weather/rain-gauge",
+      "area": "weather",
+      "name": "rain-gauge",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/rain-gauge.png",
+        "96": "/icons8-library/ios-filled/96/weather/rain-gauge.png"
+      },
+      "source": "https://icons8.com/icons/set/rain-gauge--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/rain-gauge.svg"
+    },
+    {
+      "id": "weather/rain",
+      "area": "weather",
+      "name": "rain",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/rain.png",
+        "96": "/icons8-library/ios-filled/96/weather/rain.png"
+      },
+      "source": "https://icons8.com/icons/set/rain--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/rain.svg"
+    },
+    {
+      "id": "weather/rainbow",
+      "area": "weather",
+      "name": "rainbow",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/rainbow.png",
+        "96": "/icons8-library/ios-filled/96/weather/rainbow.png"
+      },
+      "source": "https://icons8.com/icons/set/rainbow--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/rainbow.svg"
+    },
+    {
+      "id": "weather/rainy-weather",
+      "area": "weather",
+      "name": "rainy-weather",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/rainy-weather.png",
+        "96": "/icons8-library/ios-filled/96/weather/rainy-weather.png"
+      },
+      "source": "https://icons8.com/icons/set/rainy-weather--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/rainy-weather.svg"
+    },
+    {
+      "id": "weather/sad-sun",
+      "area": "weather",
+      "name": "sad-sun",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/sad-sun.png",
+        "96": "/icons8-library/ios-filled/96/weather/sad-sun.png"
+      },
+      "source": "https://icons8.com/icons/set/sad-sun--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/sad-sun.svg"
+    },
+    {
+      "id": "weather/sleet",
+      "area": "weather",
+      "name": "sleet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/sleet.png",
+        "96": "/icons8-library/ios-filled/96/weather/sleet.png"
+      },
+      "source": "https://icons8.com/icons/set/sleet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/sleet.svg"
+    },
+    {
+      "id": "weather/smiling-sun",
+      "area": "weather",
+      "name": "smiling-sun",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/smiling-sun.png",
+        "96": "/icons8-library/ios-filled/96/weather/smiling-sun.png"
+      },
+      "source": "https://icons8.com/icons/set/smiling-sun--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/smiling-sun.svg"
+    },
+    {
+      "id": "weather/snow-storm",
+      "area": "weather",
+      "name": "snow-storm",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/snow-storm.png",
+        "96": "/icons8-library/ios-filled/96/weather/snow-storm.png"
+      },
+      "source": "https://icons8.com/icons/set/snow-storm--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/snow-storm.svg"
+    },
+    {
+      "id": "weather/snow",
+      "area": "weather",
+      "name": "snow",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/snow.png",
+        "96": "/icons8-library/ios-filled/96/weather/snow.png"
+      },
+      "source": "https://icons8.com/icons/set/snow--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/snow.svg"
+    },
+    {
+      "id": "weather/spring",
+      "area": "weather",
+      "name": "spring",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/spring.png",
+        "96": "/icons8-library/ios-filled/96/weather/spring.png"
+      },
+      "source": "https://icons8.com/icons/set/spring--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/spring.svg"
+    },
+    {
+      "id": "weather/storm--v2",
+      "area": "weather",
+      "name": "storm--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/storm--v2.png",
+        "96": "/icons8-library/ios-filled/96/weather/storm--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/storm--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/storm--v2.svg"
+    },
+    {
+      "id": "weather/storm",
+      "area": "weather",
+      "name": "storm",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/storm.png",
+        "96": "/icons8-library/ios-filled/96/weather/storm.png"
+      },
+      "source": "https://icons8.com/icons/set/storm--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/storm.svg"
+    },
+    {
+      "id": "weather/summer",
+      "area": "weather",
+      "name": "summer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/summer.png",
+        "96": "/icons8-library/ios-filled/96/weather/summer.png"
+      },
+      "source": "https://icons8.com/icons/set/summer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/summer.svg"
+    },
+    {
+      "id": "weather/sun--v2",
+      "area": "weather",
+      "name": "sun--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/sun--v2.png",
+        "96": "/icons8-library/ios-filled/96/weather/sun--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/sun--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/sun--v2.svg"
+    },
+    {
+      "id": "weather/sun--v3",
+      "area": "weather",
+      "name": "sun--v3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/sun--v3.png",
+        "96": "/icons8-library/ios-filled/96/weather/sun--v3.png"
+      },
+      "source": "https://icons8.com/icons/set/sun--v3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/sun--v3.svg"
+    },
+    {
+      "id": "weather/sun",
+      "area": "weather",
+      "name": "sun",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/sun.png",
+        "96": "/icons8-library/ios-filled/96/weather/sun.png"
+      },
+      "source": "https://icons8.com/icons/set/sun--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/sun.svg"
+    },
+    {
+      "id": "weather/sunrise",
+      "area": "weather",
+      "name": "sunrise",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/sunrise.png",
+        "96": "/icons8-library/ios-filled/96/weather/sunrise.png"
+      },
+      "source": "https://icons8.com/icons/set/sunrise--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/sunrise.svg"
+    },
+    {
+      "id": "weather/temperature-outside",
+      "area": "weather",
+      "name": "temperature-outside",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/temperature-outside.png",
+        "96": "/icons8-library/ios-filled/96/weather/temperature-outside.png"
+      },
+      "source": "https://icons8.com/icons/set/temperature-outside--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/temperature-outside.svg"
+    },
+    {
+      "id": "weather/thermometer-down",
+      "area": "weather",
+      "name": "thermometer-down",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/thermometer-down.png",
+        "96": "/icons8-library/ios-filled/96/weather/thermometer-down.png"
+      },
+      "source": "https://icons8.com/icons/set/thermometer-down--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/thermometer-down.svg"
+    },
+    {
+      "id": "weather/thermometer-up",
+      "area": "weather",
+      "name": "thermometer-up",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/thermometer-up.png",
+        "96": "/icons8-library/ios-filled/96/weather/thermometer-up.png"
+      },
+      "source": "https://icons8.com/icons/set/thermometer-up--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/thermometer-up.svg"
+    },
+    {
+      "id": "weather/tornado",
+      "area": "weather",
+      "name": "tornado",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/tornado.png",
+        "96": "/icons8-library/ios-filled/96/weather/tornado.png"
+      },
+      "source": "https://icons8.com/icons/set/tornado--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/tornado.svg"
+    },
+    {
+      "id": "weather/torrential-rain--v2",
+      "area": "weather",
+      "name": "torrential-rain--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/torrential-rain--v2.png",
+        "96": "/icons8-library/ios-filled/96/weather/torrential-rain--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/torrential-rain--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/torrential-rain--v2.svg"
+    },
+    {
+      "id": "weather/torrential-rain",
+      "area": "weather",
+      "name": "torrential-rain",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/torrential-rain.png",
+        "96": "/icons8-library/ios-filled/96/weather/torrential-rain.png"
+      },
+      "source": "https://icons8.com/icons/set/torrential-rain--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/torrential-rain.svg"
+    },
+    {
+      "id": "weather/tsunami--v3",
+      "area": "weather",
+      "name": "tsunami--v3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/tsunami--v3.png",
+        "96": "/icons8-library/ios-filled/96/weather/tsunami--v3.png"
+      },
+      "source": "https://icons8.com/icons/set/tsunami--v3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/tsunami--v3.svg"
+    },
+    {
+      "id": "weather/umbrella",
+      "area": "weather",
+      "name": "umbrella",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/umbrella.png",
+        "96": "/icons8-library/ios-filled/96/weather/umbrella.png"
+      },
+      "source": "https://icons8.com/icons/set/umbrella--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/umbrella.svg"
+    },
+    {
+      "id": "weather/wet",
+      "area": "weather",
+      "name": "wet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/wet.png",
+        "96": "/icons8-library/ios-filled/96/weather/wet.png"
+      },
+      "source": "https://icons8.com/icons/set/wet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/wet.svg"
+    },
+    {
+      "id": "weather/wildfire",
+      "area": "weather",
+      "name": "wildfire",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/wildfire.png",
+        "96": "/icons8-library/ios-filled/96/weather/wildfire.png"
+      },
+      "source": "https://icons8.com/icons/set/wildfire--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/wildfire.svg"
+    },
+    {
+      "id": "weather/wind--v2",
+      "area": "weather",
+      "name": "wind--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/wind--v2.png",
+        "96": "/icons8-library/ios-filled/96/weather/wind--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/wind--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/wind--v2.svg"
+    },
+    {
+      "id": "weather/wind-gauge",
+      "area": "weather",
+      "name": "wind-gauge",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/wind-gauge.png",
+        "96": "/icons8-library/ios-filled/96/weather/wind-gauge.png"
+      },
+      "source": "https://icons8.com/icons/set/wind-gauge--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/wind-gauge.svg"
+    },
+    {
+      "id": "weather/wind-speed-1-2",
+      "area": "weather",
+      "name": "wind-speed-1-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/wind-speed-1-2.png",
+        "96": "/icons8-library/ios-filled/96/weather/wind-speed-1-2.png"
+      },
+      "source": "https://icons8.com/icons/set/wind-speed-1-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/wind-speed-1-2.svg"
+    },
+    {
+      "id": "weather/wind-speed-103-107",
+      "area": "weather",
+      "name": "wind-speed-103-107",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/wind-speed-103-107.png",
+        "96": "/icons8-library/ios-filled/96/weather/wind-speed-103-107.png"
+      },
+      "source": "https://icons8.com/icons/set/wind-speed-103-107--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/wind-speed-103-107.svg"
+    },
+    {
+      "id": "weather/wind-speed-13-17",
+      "area": "weather",
+      "name": "wind-speed-13-17",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/wind-speed-13-17.png",
+        "96": "/icons8-library/ios-filled/96/weather/wind-speed-13-17.png"
+      },
+      "source": "https://icons8.com/icons/set/wind-speed-13-17--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/wind-speed-13-17.svg"
+    },
+    {
+      "id": "weather/wind-speed-18-22",
+      "area": "weather",
+      "name": "wind-speed-18-22",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/wind-speed-18-22.png",
+        "96": "/icons8-library/ios-filled/96/weather/wind-speed-18-22.png"
+      },
+      "source": "https://icons8.com/icons/set/wind-speed-18-22--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/wind-speed-18-22.svg"
+    },
+    {
+      "id": "weather/wind-speed-23-27",
+      "area": "weather",
+      "name": "wind-speed-23-27",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/wind-speed-23-27.png",
+        "96": "/icons8-library/ios-filled/96/weather/wind-speed-23-27.png"
+      },
+      "source": "https://icons8.com/icons/set/wind-speed-23-27--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/wind-speed-23-27.svg"
+    },
+    {
+      "id": "weather/wind-speed-28-32",
+      "area": "weather",
+      "name": "wind-speed-28-32",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/wind-speed-28-32.png",
+        "96": "/icons8-library/ios-filled/96/weather/wind-speed-28-32.png"
+      },
+      "source": "https://icons8.com/icons/set/wind-speed-28-32--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/wind-speed-28-32.svg"
+    },
+    {
+      "id": "weather/wind-speed-3-7",
+      "area": "weather",
+      "name": "wind-speed-3-7",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/wind-speed-3-7.png",
+        "96": "/icons8-library/ios-filled/96/weather/wind-speed-3-7.png"
+      },
+      "source": "https://icons8.com/icons/set/wind-speed-3-7--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/wind-speed-3-7.svg"
+    },
+    {
+      "id": "weather/wind-speed-33-37",
+      "area": "weather",
+      "name": "wind-speed-33-37",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/wind-speed-33-37.png",
+        "96": "/icons8-library/ios-filled/96/weather/wind-speed-33-37.png"
+      },
+      "source": "https://icons8.com/icons/set/wind-speed-33-37--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/wind-speed-33-37.svg"
+    },
+    {
+      "id": "weather/wind-speed-38-42",
+      "area": "weather",
+      "name": "wind-speed-38-42",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/wind-speed-38-42.png",
+        "96": "/icons8-library/ios-filled/96/weather/wind-speed-38-42.png"
+      },
+      "source": "https://icons8.com/icons/set/wind-speed-38-42--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/wind-speed-38-42.svg"
+    },
+    {
+      "id": "weather/wind-speed-43-47",
+      "area": "weather",
+      "name": "wind-speed-43-47",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/wind-speed-43-47.png",
+        "96": "/icons8-library/ios-filled/96/weather/wind-speed-43-47.png"
+      },
+      "source": "https://icons8.com/icons/set/wind-speed-43-47--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/wind-speed-43-47.svg"
+    },
+    {
+      "id": "weather/wind-speed-48-52",
+      "area": "weather",
+      "name": "wind-speed-48-52",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/wind-speed-48-52.png",
+        "96": "/icons8-library/ios-filled/96/weather/wind-speed-48-52.png"
+      },
+      "source": "https://icons8.com/icons/set/wind-speed-48-52--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/wind-speed-48-52.svg"
+    },
+    {
+      "id": "weather/wind-speed-53-57",
+      "area": "weather",
+      "name": "wind-speed-53-57",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/wind-speed-53-57.png",
+        "96": "/icons8-library/ios-filled/96/weather/wind-speed-53-57.png"
+      },
+      "source": "https://icons8.com/icons/set/wind-speed-53-57--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/wind-speed-53-57.svg"
+    },
+    {
+      "id": "weather/wind-speed-58-62",
+      "area": "weather",
+      "name": "wind-speed-58-62",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/wind-speed-58-62.png",
+        "96": "/icons8-library/ios-filled/96/weather/wind-speed-58-62.png"
+      },
+      "source": "https://icons8.com/icons/set/wind-speed-58-62--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/wind-speed-58-62.svg"
+    },
+    {
+      "id": "weather/wind-speed-63-67",
+      "area": "weather",
+      "name": "wind-speed-63-67",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/wind-speed-63-67.png",
+        "96": "/icons8-library/ios-filled/96/weather/wind-speed-63-67.png"
+      },
+      "source": "https://icons8.com/icons/set/wind-speed-63-67--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/wind-speed-63-67.svg"
+    },
+    {
+      "id": "weather/wind-speed-68-72",
+      "area": "weather",
+      "name": "wind-speed-68-72",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/wind-speed-68-72.png",
+        "96": "/icons8-library/ios-filled/96/weather/wind-speed-68-72.png"
+      },
+      "source": "https://icons8.com/icons/set/wind-speed-68-72--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/wind-speed-68-72.svg"
+    },
+    {
+      "id": "weather/wind-speed-73-77",
+      "area": "weather",
+      "name": "wind-speed-73-77",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/wind-speed-73-77.png",
+        "96": "/icons8-library/ios-filled/96/weather/wind-speed-73-77.png"
+      },
+      "source": "https://icons8.com/icons/set/wind-speed-73-77--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/wind-speed-73-77.svg"
+    },
+    {
+      "id": "weather/wind-speed-78-82",
+      "area": "weather",
+      "name": "wind-speed-78-82",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/wind-speed-78-82.png",
+        "96": "/icons8-library/ios-filled/96/weather/wind-speed-78-82.png"
+      },
+      "source": "https://icons8.com/icons/set/wind-speed-78-82--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/wind-speed-78-82.svg"
+    },
+    {
+      "id": "weather/wind-speed-8-12",
+      "area": "weather",
+      "name": "wind-speed-8-12",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/wind-speed-8-12.png",
+        "96": "/icons8-library/ios-filled/96/weather/wind-speed-8-12.png"
+      },
+      "source": "https://icons8.com/icons/set/wind-speed-8-12--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/wind-speed-8-12.svg"
+    },
+    {
+      "id": "weather/wind-speed-83-87",
+      "area": "weather",
+      "name": "wind-speed-83-87",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/wind-speed-83-87.png",
+        "96": "/icons8-library/ios-filled/96/weather/wind-speed-83-87.png"
+      },
+      "source": "https://icons8.com/icons/set/wind-speed-83-87--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/wind-speed-83-87.svg"
+    },
+    {
+      "id": "weather/wind-speed-88-92",
+      "area": "weather",
+      "name": "wind-speed-88-92",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/wind-speed-88-92.png",
+        "96": "/icons8-library/ios-filled/96/weather/wind-speed-88-92.png"
+      },
+      "source": "https://icons8.com/icons/set/wind-speed-88-92--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/wind-speed-88-92.svg"
+    },
+    {
+      "id": "weather/wind-speed-93-97",
+      "area": "weather",
+      "name": "wind-speed-93-97",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/wind-speed-93-97.png",
+        "96": "/icons8-library/ios-filled/96/weather/wind-speed-93-97.png"
+      },
+      "source": "https://icons8.com/icons/set/wind-speed-93-97--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/wind-speed-93-97.svg"
+    },
+    {
+      "id": "weather/wind-speed-98-102",
+      "area": "weather",
+      "name": "wind-speed-98-102",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/wind-speed-98-102.png",
+        "96": "/icons8-library/ios-filled/96/weather/wind-speed-98-102.png"
+      },
+      "source": "https://icons8.com/icons/set/wind-speed-98-102--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/wind-speed-98-102.svg"
+    },
+    {
+      "id": "weather/wind-speed-less-1",
+      "area": "weather",
+      "name": "wind-speed-less-1",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/wind-speed-less-1.png",
+        "96": "/icons8-library/ios-filled/96/weather/wind-speed-less-1.png"
+      },
+      "source": "https://icons8.com/icons/set/wind-speed-less-1--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/wind-speed-less-1.svg"
+    },
+    {
+      "id": "weather/wind",
+      "area": "weather",
+      "name": "wind",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/wind.png",
+        "96": "/icons8-library/ios-filled/96/weather/wind.png"
+      },
+      "source": "https://icons8.com/icons/set/wind--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/wind.svg"
+    },
+    {
+      "id": "weather/windchill",
+      "area": "weather",
+      "name": "windchill",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/windchill.png",
+        "96": "/icons8-library/ios-filled/96/weather/windchill.png"
+      },
+      "source": "https://icons8.com/icons/set/windchill--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/windchill.svg"
+    },
+    {
+      "id": "weather/windsock",
+      "area": "weather",
+      "name": "windsock",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/windsock.png",
+        "96": "/icons8-library/ios-filled/96/weather/windsock.png"
+      },
+      "source": "https://icons8.com/icons/set/windsock--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/windsock.svg"
+    },
+    {
+      "id": "weather/windy-weather--v2",
+      "area": "weather",
+      "name": "windy-weather--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/windy-weather--v2.png",
+        "96": "/icons8-library/ios-filled/96/weather/windy-weather--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/windy-weather--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/windy-weather--v2.svg"
+    },
+    {
+      "id": "weather/windy-weather",
+      "area": "weather",
+      "name": "windy-weather",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/windy-weather.png",
+        "96": "/icons8-library/ios-filled/96/weather/windy-weather.png"
+      },
+      "source": "https://icons8.com/icons/set/windy-weather--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/windy-weather.svg"
+    },
+    {
+      "id": "weather/winter",
+      "area": "weather",
+      "name": "winter",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/weather/winter.png",
+        "96": "/icons8-library/ios-filled/96/weather/winter.png"
+      },
+      "source": "https://icons8.com/icons/set/winter--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/weather/winter.svg"
     }
   ]
 }

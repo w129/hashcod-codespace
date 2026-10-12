@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 2936,
+  "count": 3157,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -35236,6 +35236,2658 @@
       },
       "source": "https://icons8.com/icons/set/zucchini--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/food/zucchini.svg"
+    },
+    {
+      "id": "gaming/10-of-clubs",
+      "area": "gaming",
+      "name": "10-of-clubs",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/10-of-clubs.png",
+        "96": "/icons8-library/ios-filled/96/gaming/10-of-clubs.png"
+      },
+      "source": "https://icons8.com/icons/set/10-of-clubs--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/10-of-clubs.svg"
+    },
+    {
+      "id": "gaming/10-of-diamonds",
+      "area": "gaming",
+      "name": "10-of-diamonds",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/10-of-diamonds.png",
+        "96": "/icons8-library/ios-filled/96/gaming/10-of-diamonds.png"
+      },
+      "source": "https://icons8.com/icons/set/10-of-diamonds--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/10-of-diamonds.svg"
+    },
+    {
+      "id": "gaming/10-of-hearts",
+      "area": "gaming",
+      "name": "10-of-hearts",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/10-of-hearts.png",
+        "96": "/icons8-library/ios-filled/96/gaming/10-of-hearts.png"
+      },
+      "source": "https://icons8.com/icons/set/10-of-hearts--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/10-of-hearts.svg"
+    },
+    {
+      "id": "gaming/10-of-spades",
+      "area": "gaming",
+      "name": "10-of-spades",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/10-of-spades.png",
+        "96": "/icons8-library/ios-filled/96/gaming/10-of-spades.png"
+      },
+      "source": "https://icons8.com/icons/set/10-of-spades--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/10-of-spades.svg"
+    },
+    {
+      "id": "gaming/2-of-clubs",
+      "area": "gaming",
+      "name": "2-of-clubs",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/2-of-clubs.png",
+        "96": "/icons8-library/ios-filled/96/gaming/2-of-clubs.png"
+      },
+      "source": "https://icons8.com/icons/set/2-of-clubs--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/2-of-clubs.svg"
+    },
+    {
+      "id": "gaming/2-of-diamonds",
+      "area": "gaming",
+      "name": "2-of-diamonds",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/2-of-diamonds.png",
+        "96": "/icons8-library/ios-filled/96/gaming/2-of-diamonds.png"
+      },
+      "source": "https://icons8.com/icons/set/2-of-diamonds--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/2-of-diamonds.svg"
+    },
+    {
+      "id": "gaming/2-of-hearts",
+      "area": "gaming",
+      "name": "2-of-hearts",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/2-of-hearts.png",
+        "96": "/icons8-library/ios-filled/96/gaming/2-of-hearts.png"
+      },
+      "source": "https://icons8.com/icons/set/2-of-hearts--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/2-of-hearts.svg"
+    },
+    {
+      "id": "gaming/2-of-spades",
+      "area": "gaming",
+      "name": "2-of-spades",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/2-of-spades.png",
+        "96": "/icons8-library/ios-filled/96/gaming/2-of-spades.png"
+      },
+      "source": "https://icons8.com/icons/set/2-of-spades--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/2-of-spades.svg"
+    },
+    {
+      "id": "gaming/3-of-clubs",
+      "area": "gaming",
+      "name": "3-of-clubs",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/3-of-clubs.png",
+        "96": "/icons8-library/ios-filled/96/gaming/3-of-clubs.png"
+      },
+      "source": "https://icons8.com/icons/set/3-of-clubs--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/3-of-clubs.svg"
+    },
+    {
+      "id": "gaming/3-of-diamonds",
+      "area": "gaming",
+      "name": "3-of-diamonds",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/3-of-diamonds.png",
+        "96": "/icons8-library/ios-filled/96/gaming/3-of-diamonds.png"
+      },
+      "source": "https://icons8.com/icons/set/3-of-diamonds--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/3-of-diamonds.svg"
+    },
+    {
+      "id": "gaming/3-of-hearts",
+      "area": "gaming",
+      "name": "3-of-hearts",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/3-of-hearts.png",
+        "96": "/icons8-library/ios-filled/96/gaming/3-of-hearts.png"
+      },
+      "source": "https://icons8.com/icons/set/3-of-hearts--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/3-of-hearts.svg"
+    },
+    {
+      "id": "gaming/3-of-spades",
+      "area": "gaming",
+      "name": "3-of-spades",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/3-of-spades.png",
+        "96": "/icons8-library/ios-filled/96/gaming/3-of-spades.png"
+      },
+      "source": "https://icons8.com/icons/set/3-of-spades--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/3-of-spades.svg"
+    },
+    {
+      "id": "gaming/4-of-clubs",
+      "area": "gaming",
+      "name": "4-of-clubs",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/4-of-clubs.png",
+        "96": "/icons8-library/ios-filled/96/gaming/4-of-clubs.png"
+      },
+      "source": "https://icons8.com/icons/set/4-of-clubs--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/4-of-clubs.svg"
+    },
+    {
+      "id": "gaming/4-of-diamonds",
+      "area": "gaming",
+      "name": "4-of-diamonds",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/4-of-diamonds.png",
+        "96": "/icons8-library/ios-filled/96/gaming/4-of-diamonds.png"
+      },
+      "source": "https://icons8.com/icons/set/4-of-diamonds--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/4-of-diamonds.svg"
+    },
+    {
+      "id": "gaming/4-of-hearts",
+      "area": "gaming",
+      "name": "4-of-hearts",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/4-of-hearts.png",
+        "96": "/icons8-library/ios-filled/96/gaming/4-of-hearts.png"
+      },
+      "source": "https://icons8.com/icons/set/4-of-hearts--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/4-of-hearts.svg"
+    },
+    {
+      "id": "gaming/4-of-spades",
+      "area": "gaming",
+      "name": "4-of-spades",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/4-of-spades.png",
+        "96": "/icons8-library/ios-filled/96/gaming/4-of-spades.png"
+      },
+      "source": "https://icons8.com/icons/set/4-of-spades--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/4-of-spades.svg"
+    },
+    {
+      "id": "gaming/5-of-clubs",
+      "area": "gaming",
+      "name": "5-of-clubs",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/5-of-clubs.png",
+        "96": "/icons8-library/ios-filled/96/gaming/5-of-clubs.png"
+      },
+      "source": "https://icons8.com/icons/set/5-of-clubs--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/5-of-clubs.svg"
+    },
+    {
+      "id": "gaming/5-of-diamonds",
+      "area": "gaming",
+      "name": "5-of-diamonds",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/5-of-diamonds.png",
+        "96": "/icons8-library/ios-filled/96/gaming/5-of-diamonds.png"
+      },
+      "source": "https://icons8.com/icons/set/5-of-diamonds--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/5-of-diamonds.svg"
+    },
+    {
+      "id": "gaming/5-of-hearts",
+      "area": "gaming",
+      "name": "5-of-hearts",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/5-of-hearts.png",
+        "96": "/icons8-library/ios-filled/96/gaming/5-of-hearts.png"
+      },
+      "source": "https://icons8.com/icons/set/5-of-hearts--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/5-of-hearts.svg"
+    },
+    {
+      "id": "gaming/5-of-spades",
+      "area": "gaming",
+      "name": "5-of-spades",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/5-of-spades.png",
+        "96": "/icons8-library/ios-filled/96/gaming/5-of-spades.png"
+      },
+      "source": "https://icons8.com/icons/set/5-of-spades--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/5-of-spades.svg"
+    },
+    {
+      "id": "gaming/6-of-clubs",
+      "area": "gaming",
+      "name": "6-of-clubs",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/6-of-clubs.png",
+        "96": "/icons8-library/ios-filled/96/gaming/6-of-clubs.png"
+      },
+      "source": "https://icons8.com/icons/set/6-of-clubs--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/6-of-clubs.svg"
+    },
+    {
+      "id": "gaming/6-of-diamonds",
+      "area": "gaming",
+      "name": "6-of-diamonds",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/6-of-diamonds.png",
+        "96": "/icons8-library/ios-filled/96/gaming/6-of-diamonds.png"
+      },
+      "source": "https://icons8.com/icons/set/6-of-diamonds--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/6-of-diamonds.svg"
+    },
+    {
+      "id": "gaming/6-of-hearts",
+      "area": "gaming",
+      "name": "6-of-hearts",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/6-of-hearts.png",
+        "96": "/icons8-library/ios-filled/96/gaming/6-of-hearts.png"
+      },
+      "source": "https://icons8.com/icons/set/6-of-hearts--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/6-of-hearts.svg"
+    },
+    {
+      "id": "gaming/6-of-spades",
+      "area": "gaming",
+      "name": "6-of-spades",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/6-of-spades.png",
+        "96": "/icons8-library/ios-filled/96/gaming/6-of-spades.png"
+      },
+      "source": "https://icons8.com/icons/set/6-of-spades--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/6-of-spades.svg"
+    },
+    {
+      "id": "gaming/7-of-clubs",
+      "area": "gaming",
+      "name": "7-of-clubs",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/7-of-clubs.png",
+        "96": "/icons8-library/ios-filled/96/gaming/7-of-clubs.png"
+      },
+      "source": "https://icons8.com/icons/set/7-of-clubs--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/7-of-clubs.svg"
+    },
+    {
+      "id": "gaming/7-of-diamonds",
+      "area": "gaming",
+      "name": "7-of-diamonds",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/7-of-diamonds.png",
+        "96": "/icons8-library/ios-filled/96/gaming/7-of-diamonds.png"
+      },
+      "source": "https://icons8.com/icons/set/7-of-diamonds--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/7-of-diamonds.svg"
+    },
+    {
+      "id": "gaming/7-of-hearts",
+      "area": "gaming",
+      "name": "7-of-hearts",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/7-of-hearts.png",
+        "96": "/icons8-library/ios-filled/96/gaming/7-of-hearts.png"
+      },
+      "source": "https://icons8.com/icons/set/7-of-hearts--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/7-of-hearts.svg"
+    },
+    {
+      "id": "gaming/7-of-spades",
+      "area": "gaming",
+      "name": "7-of-spades",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/7-of-spades.png",
+        "96": "/icons8-library/ios-filled/96/gaming/7-of-spades.png"
+      },
+      "source": "https://icons8.com/icons/set/7-of-spades--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/7-of-spades.svg"
+    },
+    {
+      "id": "gaming/8-of-clubs",
+      "area": "gaming",
+      "name": "8-of-clubs",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/8-of-clubs.png",
+        "96": "/icons8-library/ios-filled/96/gaming/8-of-clubs.png"
+      },
+      "source": "https://icons8.com/icons/set/8-of-clubs--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/8-of-clubs.svg"
+    },
+    {
+      "id": "gaming/8-of-diamonds",
+      "area": "gaming",
+      "name": "8-of-diamonds",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/8-of-diamonds.png",
+        "96": "/icons8-library/ios-filled/96/gaming/8-of-diamonds.png"
+      },
+      "source": "https://icons8.com/icons/set/8-of-diamonds--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/8-of-diamonds.svg"
+    },
+    {
+      "id": "gaming/8-of-hearts",
+      "area": "gaming",
+      "name": "8-of-hearts",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/8-of-hearts.png",
+        "96": "/icons8-library/ios-filled/96/gaming/8-of-hearts.png"
+      },
+      "source": "https://icons8.com/icons/set/8-of-hearts--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/8-of-hearts.svg"
+    },
+    {
+      "id": "gaming/8-of-spades",
+      "area": "gaming",
+      "name": "8-of-spades",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/8-of-spades.png",
+        "96": "/icons8-library/ios-filled/96/gaming/8-of-spades.png"
+      },
+      "source": "https://icons8.com/icons/set/8-of-spades--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/8-of-spades.svg"
+    },
+    {
+      "id": "gaming/9-of-clubs",
+      "area": "gaming",
+      "name": "9-of-clubs",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/9-of-clubs.png",
+        "96": "/icons8-library/ios-filled/96/gaming/9-of-clubs.png"
+      },
+      "source": "https://icons8.com/icons/set/9-of-clubs--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/9-of-clubs.svg"
+    },
+    {
+      "id": "gaming/9-of-diamonds",
+      "area": "gaming",
+      "name": "9-of-diamonds",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/9-of-diamonds.png",
+        "96": "/icons8-library/ios-filled/96/gaming/9-of-diamonds.png"
+      },
+      "source": "https://icons8.com/icons/set/9-of-diamonds--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/9-of-diamonds.svg"
+    },
+    {
+      "id": "gaming/9-of-hearts",
+      "area": "gaming",
+      "name": "9-of-hearts",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/9-of-hearts.png",
+        "96": "/icons8-library/ios-filled/96/gaming/9-of-hearts.png"
+      },
+      "source": "https://icons8.com/icons/set/9-of-hearts--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/9-of-hearts.svg"
+    },
+    {
+      "id": "gaming/9-of-spades",
+      "area": "gaming",
+      "name": "9-of-spades",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/9-of-spades.png",
+        "96": "/icons8-library/ios-filled/96/gaming/9-of-spades.png"
+      },
+      "source": "https://icons8.com/icons/set/9-of-spades--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/9-of-spades.svg"
+    },
+    {
+      "id": "gaming/ace-of-clubs",
+      "area": "gaming",
+      "name": "ace-of-clubs",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/ace-of-clubs.png",
+        "96": "/icons8-library/ios-filled/96/gaming/ace-of-clubs.png"
+      },
+      "source": "https://icons8.com/icons/set/ace-of-clubs--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/ace-of-clubs.svg"
+    },
+    {
+      "id": "gaming/ace-of-diamonds",
+      "area": "gaming",
+      "name": "ace-of-diamonds",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/ace-of-diamonds.png",
+        "96": "/icons8-library/ios-filled/96/gaming/ace-of-diamonds.png"
+      },
+      "source": "https://icons8.com/icons/set/ace-of-diamonds--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/ace-of-diamonds.svg"
+    },
+    {
+      "id": "gaming/ace-of-hearts",
+      "area": "gaming",
+      "name": "ace-of-hearts",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/ace-of-hearts.png",
+        "96": "/icons8-library/ios-filled/96/gaming/ace-of-hearts.png"
+      },
+      "source": "https://icons8.com/icons/set/ace-of-hearts--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/ace-of-hearts.svg"
+    },
+    {
+      "id": "gaming/ace-of-spades",
+      "area": "gaming",
+      "name": "ace-of-spades",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/ace-of-spades.png",
+        "96": "/icons8-library/ios-filled/96/gaming/ace-of-spades.png"
+      },
+      "source": "https://icons8.com/icons/set/ace-of-spades--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/ace-of-spades.svg"
+    },
+    {
+      "id": "gaming/adventure",
+      "area": "gaming",
+      "name": "adventure",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/adventure.png",
+        "96": "/icons8-library/ios-filled/96/gaming/adventure.png"
+      },
+      "source": "https://icons8.com/icons/set/adventure--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/adventure.svg"
+    },
+    {
+      "id": "gaming/ahri",
+      "area": "gaming",
+      "name": "ahri",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/ahri.png",
+        "96": "/icons8-library/ios-filled/96/gaming/ahri.png"
+      },
+      "source": "https://icons8.com/icons/set/ahri--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/ahri.svg"
+    },
+    {
+      "id": "gaming/air-raider",
+      "area": "gaming",
+      "name": "air-raider",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/air-raider.png",
+        "96": "/icons8-library/ios-filled/96/gaming/air-raider.png"
+      },
+      "source": "https://icons8.com/icons/set/air-raider--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/air-raider.svg"
+    },
+    {
+      "id": "gaming/apple-arcade",
+      "area": "gaming",
+      "name": "apple-arcade",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/apple-arcade.png",
+        "96": "/icons8-library/ios-filled/96/gaming/apple-arcade.png"
+      },
+      "source": "https://icons8.com/icons/set/apple-arcade--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/apple-arcade.svg"
+    },
+    {
+      "id": "gaming/arcade-cabinet",
+      "area": "gaming",
+      "name": "arcade-cabinet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/arcade-cabinet.png",
+        "96": "/icons8-library/ios-filled/96/gaming/arcade-cabinet.png"
+      },
+      "source": "https://icons8.com/icons/set/arcade-cabinet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/arcade-cabinet.svg"
+    },
+    {
+      "id": "gaming/archer",
+      "area": "gaming",
+      "name": "archer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/archer.png",
+        "96": "/icons8-library/ios-filled/96/gaming/archer.png"
+      },
+      "source": "https://icons8.com/icons/set/archer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/archer.svg"
+    },
+    {
+      "id": "gaming/asgore",
+      "area": "gaming",
+      "name": "asgore",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/asgore.png",
+        "96": "/icons8-library/ios-filled/96/gaming/asgore.png"
+      },
+      "source": "https://icons8.com/icons/set/asgore--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/asgore.svg"
+    },
+    {
+      "id": "gaming/asriel",
+      "area": "gaming",
+      "name": "asriel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/asriel.png",
+        "96": "/icons8-library/ios-filled/96/gaming/asriel.png"
+      },
+      "source": "https://icons8.com/icons/set/asriel--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/asriel.svg"
+    },
+    {
+      "id": "gaming/assetto-corsa-content-manager",
+      "area": "gaming",
+      "name": "assetto-corsa-content-manager",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/assetto-corsa-content-manager.png",
+        "96": "/icons8-library/ios-filled/96/gaming/assetto-corsa-content-manager.png"
+      },
+      "source": "https://icons8.com/icons/set/assetto-corsa-content-manager--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/assetto-corsa-content-manager.svg"
+    },
+    {
+      "id": "gaming/assetto-corsa",
+      "area": "gaming",
+      "name": "assetto-corsa",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/assetto-corsa.png",
+        "96": "/icons8-library/ios-filled/96/gaming/assetto-corsa.png"
+      },
+      "source": "https://icons8.com/icons/set/assetto-corsa--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/assetto-corsa.svg"
+    },
+    {
+      "id": "gaming/bad-piggies",
+      "area": "gaming",
+      "name": "bad-piggies",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/bad-piggies.png",
+        "96": "/icons8-library/ios-filled/96/gaming/bad-piggies.png"
+      },
+      "source": "https://icons8.com/icons/set/bad-piggies--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/bad-piggies.svg"
+    },
+    {
+      "id": "gaming/badlion",
+      "area": "gaming",
+      "name": "badlion",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/badlion.png",
+        "96": "/icons8-library/ios-filled/96/gaming/badlion.png"
+      },
+      "source": "https://icons8.com/icons/set/badlion--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/badlion.svg"
+    },
+    {
+      "id": "gaming/battle-pokemon",
+      "area": "gaming",
+      "name": "battle-pokemon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/battle-pokemon.png",
+        "96": "/icons8-library/ios-filled/96/gaming/battle-pokemon.png"
+      },
+      "source": "https://icons8.com/icons/set/battle-pokemon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/battle-pokemon.svg"
+    },
+    {
+      "id": "gaming/bendy",
+      "area": "gaming",
+      "name": "bendy",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/bendy.png",
+        "96": "/icons8-library/ios-filled/96/gaming/bendy.png"
+      },
+      "source": "https://icons8.com/icons/set/bendy--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/bendy.svg"
+    },
+    {
+      "id": "gaming/bingo",
+      "area": "gaming",
+      "name": "bingo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/bingo.png",
+        "96": "/icons8-library/ios-filled/96/gaming/bingo.png"
+      },
+      "source": "https://icons8.com/icons/set/bingo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/bingo.svg"
+    },
+    {
+      "id": "gaming/bishop",
+      "area": "gaming",
+      "name": "bishop",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/bishop.png",
+        "96": "/icons8-library/ios-filled/96/gaming/bishop.png"
+      },
+      "source": "https://icons8.com/icons/set/bishop--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/bishop.svg"
+    },
+    {
+      "id": "gaming/board-game",
+      "area": "gaming",
+      "name": "board-game",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/board-game.png",
+        "96": "/icons8-library/ios-filled/96/gaming/board-game.png"
+      },
+      "source": "https://icons8.com/icons/set/board-game--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/board-game.svg"
+    },
+    {
+      "id": "gaming/brawl-stars",
+      "area": "gaming",
+      "name": "brawl-stars",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/brawl-stars.png",
+        "96": "/icons8-library/ios-filled/96/gaming/brawl-stars.png"
+      },
+      "source": "https://icons8.com/icons/set/brawl-stars--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/brawl-stars.svg"
+    },
+    {
+      "id": "gaming/cards",
+      "area": "gaming",
+      "name": "cards",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/cards.png",
+        "96": "/icons8-library/ios-filled/96/gaming/cards.png"
+      },
+      "source": "https://icons8.com/icons/set/cards--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/cards.svg"
+    },
+    {
+      "id": "gaming/chess-clock",
+      "area": "gaming",
+      "name": "chess-clock",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/chess-clock.png",
+        "96": "/icons8-library/ios-filled/96/gaming/chess-clock.png"
+      },
+      "source": "https://icons8.com/icons/set/chess-clock--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/chess-clock.svg"
+    },
+    {
+      "id": "gaming/chessboard",
+      "area": "gaming",
+      "name": "chessboard",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/chessboard.png",
+        "96": "/icons8-library/ios-filled/96/gaming/chessboard.png"
+      },
+      "source": "https://icons8.com/icons/set/chessboard--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/chessboard.svg"
+    },
+    {
+      "id": "gaming/chip--v2",
+      "area": "gaming",
+      "name": "chip--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/chip--v2.png",
+        "96": "/icons8-library/ios-filled/96/gaming/chip--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/chip--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/chip--v2.svg"
+    },
+    {
+      "id": "gaming/chip",
+      "area": "gaming",
+      "name": "chip",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/chip.png",
+        "96": "/icons8-library/ios-filled/96/gaming/chip.png"
+      },
+      "source": "https://icons8.com/icons/set/chip--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/chip.svg"
+    },
+    {
+      "id": "gaming/clash-of-clans",
+      "area": "gaming",
+      "name": "clash-of-clans",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/clash-of-clans.png",
+        "96": "/icons8-library/ios-filled/96/gaming/clash-of-clans.png"
+      },
+      "source": "https://icons8.com/icons/set/clash-of-clans--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/clash-of-clans.svg"
+    },
+    {
+      "id": "gaming/closed-treasure-chest",
+      "area": "gaming",
+      "name": "closed-treasure-chest",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/closed-treasure-chest.png",
+        "96": "/icons8-library/ios-filled/96/gaming/closed-treasure-chest.png"
+      },
+      "source": "https://icons8.com/icons/set/closed-treasure-chest--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/closed-treasure-chest.svg"
+    },
+    {
+      "id": "gaming/clubs",
+      "area": "gaming",
+      "name": "clubs",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/clubs.png",
+        "96": "/icons8-library/ios-filled/96/gaming/clubs.png"
+      },
+      "source": "https://icons8.com/icons/set/clubs--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/clubs.svg"
+    },
+    {
+      "id": "gaming/controller",
+      "area": "gaming",
+      "name": "controller",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/controller.png",
+        "96": "/icons8-library/ios-filled/96/gaming/controller.png"
+      },
+      "source": "https://icons8.com/icons/set/controller--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/controller.svg"
+    },
+    {
+      "id": "gaming/counter-strike",
+      "area": "gaming",
+      "name": "counter-strike",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/counter-strike.png",
+        "96": "/icons8-library/ios-filled/96/gaming/counter-strike.png"
+      },
+      "source": "https://icons8.com/icons/set/counter-strike--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/counter-strike.svg"
+    },
+    {
+      "id": "gaming/crafting-table",
+      "area": "gaming",
+      "name": "crafting-table",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/crafting-table.png",
+        "96": "/icons8-library/ios-filled/96/gaming/crafting-table.png"
+      },
+      "source": "https://icons8.com/icons/set/crafting-table--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/crafting-table.svg"
+    },
+    {
+      "id": "gaming/crash-bandicoot",
+      "area": "gaming",
+      "name": "crash-bandicoot",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/crash-bandicoot.png",
+        "96": "/icons8-library/ios-filled/96/gaming/crash-bandicoot.png"
+      },
+      "source": "https://icons8.com/icons/set/crash-bandicoot--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/crash-bandicoot.svg"
+    },
+    {
+      "id": "gaming/crystal",
+      "area": "gaming",
+      "name": "crystal",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/crystal.png",
+        "96": "/icons8-library/ios-filled/96/gaming/crystal.png"
+      },
+      "source": "https://icons8.com/icons/set/crystal--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/crystal.svg"
+    },
+    {
+      "id": "gaming/cuphead",
+      "area": "gaming",
+      "name": "cuphead",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/cuphead.png",
+        "96": "/icons8-library/ios-filled/96/gaming/cuphead.png"
+      },
+      "source": "https://icons8.com/icons/set/cuphead--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/cuphead.svg"
+    },
+    {
+      "id": "gaming/day-of-the-tentacle",
+      "area": "gaming",
+      "name": "day-of-the-tentacle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/day-of-the-tentacle.png",
+        "96": "/icons8-library/ios-filled/96/gaming/day-of-the-tentacle.png"
+      },
+      "source": "https://icons8.com/icons/set/day-of-the-tentacle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/day-of-the-tentacle.svg"
+    },
+    {
+      "id": "gaming/dexdrive-for-nintendo-64-without-card",
+      "area": "gaming",
+      "name": "dexdrive-for-nintendo-64-without-card",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/dexdrive-for-nintendo-64-without-card.png",
+        "96": "/icons8-library/ios-filled/96/gaming/dexdrive-for-nintendo-64-without-card.png"
+      },
+      "source": "https://icons8.com/icons/set/dexdrive-for-nintendo-64-without-card--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/dexdrive-for-nintendo-64-without-card.svg"
+    },
+    {
+      "id": "gaming/dexdrive-for-nintendo-64",
+      "area": "gaming",
+      "name": "dexdrive-for-nintendo-64",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/dexdrive-for-nintendo-64.png",
+        "96": "/icons8-library/ios-filled/96/gaming/dexdrive-for-nintendo-64.png"
+      },
+      "source": "https://icons8.com/icons/set/dexdrive-for-nintendo-64--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/dexdrive-for-nintendo-64.svg"
+    },
+    {
+      "id": "gaming/dexdrive-for-playstation-without-card",
+      "area": "gaming",
+      "name": "dexdrive-for-playstation-without-card",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/dexdrive-for-playstation-without-card.png",
+        "96": "/icons8-library/ios-filled/96/gaming/dexdrive-for-playstation-without-card.png"
+      },
+      "source": "https://icons8.com/icons/set/dexdrive-for-playstation-without-card--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/dexdrive-for-playstation-without-card.svg"
+    },
+    {
+      "id": "gaming/dexdrive-for-playstation",
+      "area": "gaming",
+      "name": "dexdrive-for-playstation",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/dexdrive-for-playstation.png",
+        "96": "/icons8-library/ios-filled/96/gaming/dexdrive-for-playstation.png"
+      },
+      "source": "https://icons8.com/icons/set/dexdrive-for-playstation--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/dexdrive-for-playstation.svg"
+    },
+    {
+      "id": "gaming/diamonds",
+      "area": "gaming",
+      "name": "diamonds",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/diamonds.png",
+        "96": "/icons8-library/ios-filled/96/gaming/diamonds.png"
+      },
+      "source": "https://icons8.com/icons/set/diamonds--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/diamonds.svg"
+    },
+    {
+      "id": "gaming/dice",
+      "area": "gaming",
+      "name": "dice",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/dice.png",
+        "96": "/icons8-library/ios-filled/96/gaming/dice.png"
+      },
+      "source": "https://icons8.com/icons/set/dice--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/dice.svg"
+    },
+    {
+      "id": "gaming/doom-logo",
+      "area": "gaming",
+      "name": "doom-logo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/doom-logo.png",
+        "96": "/icons8-library/ios-filled/96/gaming/doom-logo.png"
+      },
+      "source": "https://icons8.com/icons/set/doom-logo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/doom-logo.svg"
+    },
+    {
+      "id": "gaming/dota",
+      "area": "gaming",
+      "name": "dota",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/dota.png",
+        "96": "/icons8-library/ios-filled/96/gaming/dota.png"
+      },
+      "source": "https://icons8.com/icons/set/dota--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/dota.svg"
+    },
+    {
+      "id": "gaming/dr--alphys",
+      "area": "gaming",
+      "name": "dr--alphys",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/dr--alphys.png",
+        "96": "/icons8-library/ios-filled/96/gaming/dr--alphys.png"
+      },
+      "source": "https://icons8.com/icons/set/dr--alphys--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/dr--alphys.svg"
+    },
+    {
+      "id": "gaming/ds3-tool",
+      "area": "gaming",
+      "name": "ds3-tool",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/ds3-tool.png",
+        "96": "/icons8-library/ios-filled/96/gaming/ds3-tool.png"
+      },
+      "source": "https://icons8.com/icons/set/ds3-tool--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/ds3-tool.svg"
+    },
+    {
+      "id": "gaming/egg-pokemon",
+      "area": "gaming",
+      "name": "egg-pokemon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/egg-pokemon.png",
+        "96": "/icons8-library/ios-filled/96/gaming/egg-pokemon.png"
+      },
+      "source": "https://icons8.com/icons/set/egg-pokemon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/egg-pokemon.svg"
+    },
+    {
+      "id": "gaming/enlightened",
+      "area": "gaming",
+      "name": "enlightened",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/enlightened.png",
+        "96": "/icons8-library/ios-filled/96/gaming/enlightened.png"
+      },
+      "source": "https://icons8.com/icons/set/enlightened--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/enlightened.svg"
+    },
+    {
+      "id": "gaming/fidget-spinner--v2",
+      "area": "gaming",
+      "name": "fidget-spinner--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/fidget-spinner--v2.png",
+        "96": "/icons8-library/ios-filled/96/gaming/fidget-spinner--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/fidget-spinner--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/fidget-spinner--v2.svg"
+    },
+    {
+      "id": "gaming/fidget-spinner",
+      "area": "gaming",
+      "name": "fidget-spinner",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/fidget-spinner.png",
+        "96": "/icons8-library/ios-filled/96/gaming/fidget-spinner.png"
+      },
+      "source": "https://icons8.com/icons/set/fidget-spinner--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/fidget-spinner.svg"
+    },
+    {
+      "id": "gaming/fist-pokemon",
+      "area": "gaming",
+      "name": "fist-pokemon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/fist-pokemon.png",
+        "96": "/icons8-library/ios-filled/96/gaming/fist-pokemon.png"
+      },
+      "source": "https://icons8.com/icons/set/fist-pokemon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/fist-pokemon.svg"
+    },
+    {
+      "id": "gaming/five-nights-at-freddys",
+      "area": "gaming",
+      "name": "five-nights-at-freddys",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/five-nights-at-freddys.png",
+        "96": "/icons8-library/ios-filled/96/gaming/five-nights-at-freddys.png"
+      },
+      "source": "https://icons8.com/icons/set/five-nights-at-freddys--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/five-nights-at-freddys.svg"
+    },
+    {
+      "id": "gaming/flowey",
+      "area": "gaming",
+      "name": "flowey",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/flowey.png",
+        "96": "/icons8-library/ios-filled/96/gaming/flowey.png"
+      },
+      "source": "https://icons8.com/icons/set/flowey--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/flowey.svg"
+    },
+    {
+      "id": "gaming/food-as-resources",
+      "area": "gaming",
+      "name": "food-as-resources",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/food-as-resources.png",
+        "96": "/icons8-library/ios-filled/96/gaming/food-as-resources.png"
+      },
+      "source": "https://icons8.com/icons/set/food-as-resources--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/food-as-resources.svg"
+    },
+    {
+      "id": "gaming/footman",
+      "area": "gaming",
+      "name": "footman",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/footman.png",
+        "96": "/icons8-library/ios-filled/96/gaming/footman.png"
+      },
+      "source": "https://icons8.com/icons/set/footman--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/footman.svg"
+    },
+    {
+      "id": "gaming/frisk",
+      "area": "gaming",
+      "name": "frisk",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/frisk.png",
+        "96": "/icons8-library/ios-filled/96/gaming/frisk.png"
+      },
+      "source": "https://icons8.com/icons/set/frisk--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/frisk.svg"
+    },
+    {
+      "id": "gaming/garrys-mod",
+      "area": "gaming",
+      "name": "garrys-mod",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/garrys-mod.png",
+        "96": "/icons8-library/ios-filled/96/gaming/garrys-mod.png"
+      },
+      "source": "https://icons8.com/icons/set/garrys-mod--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/garrys-mod.svg"
+    },
+    {
+      "id": "gaming/geometry-dash",
+      "area": "gaming",
+      "name": "geometry-dash",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/geometry-dash.png",
+        "96": "/icons8-library/ios-filled/96/gaming/geometry-dash.png"
+      },
+      "source": "https://icons8.com/icons/set/geometry-dash--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/geometry-dash.svg"
+    },
+    {
+      "id": "gaming/ghast",
+      "area": "gaming",
+      "name": "ghast",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/ghast.png",
+        "96": "/icons8-library/ios-filled/96/gaming/ghast.png"
+      },
+      "source": "https://icons8.com/icons/set/ghast--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/ghast.svg"
+    },
+    {
+      "id": "gaming/gotcha",
+      "area": "gaming",
+      "name": "gotcha",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/gotcha.png",
+        "96": "/icons8-library/ios-filled/96/gaming/gotcha.png"
+      },
+      "source": "https://icons8.com/icons/set/gotcha--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/gotcha.svg"
+    },
+    {
+      "id": "gaming/icosahedron",
+      "area": "gaming",
+      "name": "icosahedron",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/icosahedron.png",
+        "96": "/icons8-library/ios-filled/96/gaming/icosahedron.png"
+      },
+      "source": "https://icons8.com/icons/set/icosahedron--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/icosahedron.svg"
+    },
+    {
+      "id": "gaming/incredibox",
+      "area": "gaming",
+      "name": "incredibox",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/incredibox.png",
+        "96": "/icons8-library/ios-filled/96/gaming/incredibox.png"
+      },
+      "source": "https://icons8.com/icons/set/incredibox--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/incredibox.svg"
+    },
+    {
+      "id": "gaming/ingress",
+      "area": "gaming",
+      "name": "ingress",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/ingress.png",
+        "96": "/icons8-library/ios-filled/96/gaming/ingress.png"
+      },
+      "source": "https://icons8.com/icons/set/ingress--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/ingress.svg"
+    },
+    {
+      "id": "gaming/insignia-2",
+      "area": "gaming",
+      "name": "insignia-2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/insignia-2.png",
+        "96": "/icons8-library/ios-filled/96/gaming/insignia-2.png"
+      },
+      "source": "https://icons8.com/icons/set/insignia-2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/insignia-2.svg"
+    },
+    {
+      "id": "gaming/instinct-pokemon",
+      "area": "gaming",
+      "name": "instinct-pokemon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/instinct-pokemon.png",
+        "96": "/icons8-library/ios-filled/96/gaming/instinct-pokemon.png"
+      },
+      "source": "https://icons8.com/icons/set/instinct-pokemon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/instinct-pokemon.svg"
+    },
+    {
+      "id": "gaming/jack-of-clubs",
+      "area": "gaming",
+      "name": "jack-of-clubs",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/jack-of-clubs.png",
+        "96": "/icons8-library/ios-filled/96/gaming/jack-of-clubs.png"
+      },
+      "source": "https://icons8.com/icons/set/jack-of-clubs--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/jack-of-clubs.svg"
+    },
+    {
+      "id": "gaming/jack-of-diamonds",
+      "area": "gaming",
+      "name": "jack-of-diamonds",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/jack-of-diamonds.png",
+        "96": "/icons8-library/ios-filled/96/gaming/jack-of-diamonds.png"
+      },
+      "source": "https://icons8.com/icons/set/jack-of-diamonds--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/jack-of-diamonds.svg"
+    },
+    {
+      "id": "gaming/jack-of-hearts",
+      "area": "gaming",
+      "name": "jack-of-hearts",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/jack-of-hearts.png",
+        "96": "/icons8-library/ios-filled/96/gaming/jack-of-hearts.png"
+      },
+      "source": "https://icons8.com/icons/set/jack-of-hearts--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/jack-of-hearts.svg"
+    },
+    {
+      "id": "gaming/jack-of-spades",
+      "area": "gaming",
+      "name": "jack-of-spades",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/jack-of-spades.png",
+        "96": "/icons8-library/ios-filled/96/gaming/jack-of-spades.png"
+      },
+      "source": "https://icons8.com/icons/set/jack-of-spades--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/jack-of-spades.svg"
+    },
+    {
+      "id": "gaming/jetpack-joyride",
+      "area": "gaming",
+      "name": "jetpack-joyride",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/jetpack-joyride.png",
+        "96": "/icons8-library/ios-filled/96/gaming/jetpack-joyride.png"
+      },
+      "source": "https://icons8.com/icons/set/jetpack-joyride--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/jetpack-joyride.svg"
+    },
+    {
+      "id": "gaming/joker-card",
+      "area": "gaming",
+      "name": "joker-card",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/joker-card.png",
+        "96": "/icons8-library/ios-filled/96/gaming/joker-card.png"
+      },
+      "source": "https://icons8.com/icons/set/joker-card--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/joker-card.svg"
+    },
+    {
+      "id": "gaming/joker",
+      "area": "gaming",
+      "name": "joker",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/joker.png",
+        "96": "/icons8-library/ios-filled/96/gaming/joker.png"
+      },
+      "source": "https://icons8.com/icons/set/joker--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/joker.svg"
+    },
+    {
+      "id": "gaming/joy-con--v2",
+      "area": "gaming",
+      "name": "joy-con--v2",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/joy-con--v2.png",
+        "96": "/icons8-library/ios-filled/96/gaming/joy-con--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/joy-con--v2--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/joy-con--v2.svg"
+    },
+    {
+      "id": "gaming/joy-con",
+      "area": "gaming",
+      "name": "joy-con",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/joy-con.png",
+        "96": "/icons8-library/ios-filled/96/gaming/joy-con.png"
+      },
+      "source": "https://icons8.com/icons/set/joy-con--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/joy-con.svg"
+    },
+    {
+      "id": "gaming/joystick",
+      "area": "gaming",
+      "name": "joystick",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/joystick.png",
+        "96": "/icons8-library/ios-filled/96/gaming/joystick.png"
+      },
+      "source": "https://icons8.com/icons/set/joystick--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/joystick.svg"
+    },
+    {
+      "id": "gaming/king-of-clubs",
+      "area": "gaming",
+      "name": "king-of-clubs",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/king-of-clubs.png",
+        "96": "/icons8-library/ios-filled/96/gaming/king-of-clubs.png"
+      },
+      "source": "https://icons8.com/icons/set/king-of-clubs--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/king-of-clubs.svg"
+    },
+    {
+      "id": "gaming/king-of-diamonds",
+      "area": "gaming",
+      "name": "king-of-diamonds",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/king-of-diamonds.png",
+        "96": "/icons8-library/ios-filled/96/gaming/king-of-diamonds.png"
+      },
+      "source": "https://icons8.com/icons/set/king-of-diamonds--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/king-of-diamonds.svg"
+    },
+    {
+      "id": "gaming/king-of-hearts",
+      "area": "gaming",
+      "name": "king-of-hearts",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/king-of-hearts.png",
+        "96": "/icons8-library/ios-filled/96/gaming/king-of-hearts.png"
+      },
+      "source": "https://icons8.com/icons/set/king-of-hearts--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/king-of-hearts.svg"
+    },
+    {
+      "id": "gaming/king-of-spades",
+      "area": "gaming",
+      "name": "king-of-spades",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/king-of-spades.png",
+        "96": "/icons8-library/ios-filled/96/gaming/king-of-spades.png"
+      },
+      "source": "https://icons8.com/icons/set/king-of-spades--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/king-of-spades.svg"
+    },
+    {
+      "id": "gaming/king",
+      "area": "gaming",
+      "name": "king",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/king.png",
+        "96": "/icons8-library/ios-filled/96/gaming/king.png"
+      },
+      "source": "https://icons8.com/icons/set/king--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/king.svg"
+    },
+    {
+      "id": "gaming/knight",
+      "area": "gaming",
+      "name": "knight",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/knight.png",
+        "96": "/icons8-library/ios-filled/96/gaming/knight.png"
+      },
+      "source": "https://icons8.com/icons/set/knight--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/knight.svg"
+    },
+    {
+      "id": "gaming/lottery",
+      "area": "gaming",
+      "name": "lottery",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/lottery.png",
+        "96": "/icons8-library/ios-filled/96/gaming/lottery.png"
+      },
+      "source": "https://icons8.com/icons/set/lottery--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/lottery.svg"
+    },
+    {
+      "id": "gaming/lotto",
+      "area": "gaming",
+      "name": "lotto",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/lotto.png",
+        "96": "/icons8-library/ios-filled/96/gaming/lotto.png"
+      },
+      "source": "https://icons8.com/icons/set/lotto--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/lotto.svg"
+    },
+    {
+      "id": "gaming/mage-staff",
+      "area": "gaming",
+      "name": "mage-staff",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/mage-staff.png",
+        "96": "/icons8-library/ios-filled/96/gaming/mage-staff.png"
+      },
+      "source": "https://icons8.com/icons/set/mage-staff--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/mage-staff.svg"
+    },
+    {
+      "id": "gaming/magical-scroll",
+      "area": "gaming",
+      "name": "magical-scroll",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/magical-scroll.png",
+        "96": "/icons8-library/ios-filled/96/gaming/magical-scroll.png"
+      },
+      "source": "https://icons8.com/icons/set/magical-scroll--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/magical-scroll.svg"
+    },
+    {
+      "id": "gaming/mana",
+      "area": "gaming",
+      "name": "mana",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/mana.png",
+        "96": "/icons8-library/ios-filled/96/gaming/mana.png"
+      },
+      "source": "https://icons8.com/icons/set/mana--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/mana.svg"
+    },
+    {
+      "id": "gaming/mario-8-bit",
+      "area": "gaming",
+      "name": "mario-8-bit",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/mario-8-bit.png",
+        "96": "/icons8-library/ios-filled/96/gaming/mario-8-bit.png"
+      },
+      "source": "https://icons8.com/icons/set/mario-8-bit--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/mario-8-bit.svg"
+    },
+    {
+      "id": "gaming/mario",
+      "area": "gaming",
+      "name": "mario",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/mario.png",
+        "96": "/icons8-library/ios-filled/96/gaming/mario.png"
+      },
+      "source": "https://icons8.com/icons/set/mario--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/mario.svg"
+    },
+    {
+      "id": "gaming/minecraft-axe",
+      "area": "gaming",
+      "name": "minecraft-axe",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/minecraft-axe.png",
+        "96": "/icons8-library/ios-filled/96/gaming/minecraft-axe.png"
+      },
+      "source": "https://icons8.com/icons/set/minecraft-axe--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/minecraft-axe.svg"
+    },
+    {
+      "id": "gaming/minecraft-creeper",
+      "area": "gaming",
+      "name": "minecraft-creeper",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/minecraft-creeper.png",
+        "96": "/icons8-library/ios-filled/96/gaming/minecraft-creeper.png"
+      },
+      "source": "https://icons8.com/icons/set/minecraft-creeper--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/minecraft-creeper.svg"
+    },
+    {
+      "id": "gaming/minecraft-diamond",
+      "area": "gaming",
+      "name": "minecraft-diamond",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/minecraft-diamond.png",
+        "96": "/icons8-library/ios-filled/96/gaming/minecraft-diamond.png"
+      },
+      "source": "https://icons8.com/icons/set/minecraft-diamond--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/minecraft-diamond.svg"
+    },
+    {
+      "id": "gaming/minecraft-golden-apple",
+      "area": "gaming",
+      "name": "minecraft-golden-apple",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/minecraft-golden-apple.png",
+        "96": "/icons8-library/ios-filled/96/gaming/minecraft-golden-apple.png"
+      },
+      "source": "https://icons8.com/icons/set/minecraft-golden-apple--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/minecraft-golden-apple.svg"
+    },
+    {
+      "id": "gaming/minecraft-logo",
+      "area": "gaming",
+      "name": "minecraft-logo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/minecraft-logo.png",
+        "96": "/icons8-library/ios-filled/96/gaming/minecraft-logo.png"
+      },
+      "source": "https://icons8.com/icons/set/minecraft-logo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/minecraft-logo.svg"
+    },
+    {
+      "id": "gaming/minecraft-main-character",
+      "area": "gaming",
+      "name": "minecraft-main-character",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/minecraft-main-character.png",
+        "96": "/icons8-library/ios-filled/96/gaming/minecraft-main-character.png"
+      },
+      "source": "https://icons8.com/icons/set/minecraft-main-character--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/minecraft-main-character.svg"
+    },
+    {
+      "id": "gaming/minecraft-pickaxe",
+      "area": "gaming",
+      "name": "minecraft-pickaxe",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/minecraft-pickaxe.png",
+        "96": "/icons8-library/ios-filled/96/gaming/minecraft-pickaxe.png"
+      },
+      "source": "https://icons8.com/icons/set/minecraft-pickaxe--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/minecraft-pickaxe.svg"
+    },
+    {
+      "id": "gaming/minecraft-shovel",
+      "area": "gaming",
+      "name": "minecraft-shovel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/minecraft-shovel.png",
+        "96": "/icons8-library/ios-filled/96/gaming/minecraft-shovel.png"
+      },
+      "source": "https://icons8.com/icons/set/minecraft-shovel--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/minecraft-shovel.svg"
+    },
+    {
+      "id": "gaming/minecraft-skeleton",
+      "area": "gaming",
+      "name": "minecraft-skeleton",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/minecraft-skeleton.png",
+        "96": "/icons8-library/ios-filled/96/gaming/minecraft-skeleton.png"
+      },
+      "source": "https://icons8.com/icons/set/minecraft-skeleton--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/minecraft-skeleton.svg"
+    },
+    {
+      "id": "gaming/minecraft-sword",
+      "area": "gaming",
+      "name": "minecraft-sword",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/minecraft-sword.png",
+        "96": "/icons8-library/ios-filled/96/gaming/minecraft-sword.png"
+      },
+      "source": "https://icons8.com/icons/set/minecraft-sword--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/minecraft-sword.svg"
+    },
+    {
+      "id": "gaming/minecraft-zombie",
+      "area": "gaming",
+      "name": "minecraft-zombie",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/minecraft-zombie.png",
+        "96": "/icons8-library/ios-filled/96/gaming/minecraft-zombie.png"
+      },
+      "source": "https://icons8.com/icons/set/minecraft-zombie--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/minecraft-zombie.svg"
+    },
+    {
+      "id": "gaming/minesweeper",
+      "area": "gaming",
+      "name": "minesweeper",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/minesweeper.png",
+        "96": "/icons8-library/ios-filled/96/gaming/minesweeper.png"
+      },
+      "source": "https://icons8.com/icons/set/minesweeper--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/minesweeper.svg"
+    },
+    {
+      "id": "gaming/mugman",
+      "area": "gaming",
+      "name": "mugman",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/mugman.png",
+        "96": "/icons8-library/ios-filled/96/gaming/mugman.png"
+      },
+      "source": "https://icons8.com/icons/set/mugman--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/mugman.svg"
+    },
+    {
+      "id": "gaming/nintendo-ds",
+      "area": "gaming",
+      "name": "nintendo-ds",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/nintendo-ds.png",
+        "96": "/icons8-library/ios-filled/96/gaming/nintendo-ds.png"
+      },
+      "source": "https://icons8.com/icons/set/nintendo-ds--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/nintendo-ds.svg"
+    },
+    {
+      "id": "gaming/nintendo-switch-handheld",
+      "area": "gaming",
+      "name": "nintendo-switch-handheld",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/nintendo-switch-handheld.png",
+        "96": "/icons8-library/ios-filled/96/gaming/nintendo-switch-handheld.png"
+      },
+      "source": "https://icons8.com/icons/set/nintendo-switch-handheld--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/nintendo-switch-handheld.svg"
+    },
+    {
+      "id": "gaming/nintendo-switch-logo",
+      "area": "gaming",
+      "name": "nintendo-switch-logo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/nintendo-switch-logo.png",
+        "96": "/icons8-library/ios-filled/96/gaming/nintendo-switch-logo.png"
+      },
+      "source": "https://icons8.com/icons/set/nintendo-switch-logo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/nintendo-switch-logo.svg"
+    },
+    {
+      "id": "gaming/nintendo-switch-pro-controller",
+      "area": "gaming",
+      "name": "nintendo-switch-pro-controller",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/nintendo-switch-pro-controller.png",
+        "96": "/icons8-library/ios-filled/96/gaming/nintendo-switch-pro-controller.png"
+      },
+      "source": "https://icons8.com/icons/set/nintendo-switch-pro-controller--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/nintendo-switch-pro-controller.svg"
+    },
+    {
+      "id": "gaming/nintendo-switch",
+      "area": "gaming",
+      "name": "nintendo-switch",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/nintendo-switch.png",
+        "96": "/icons8-library/ios-filled/96/gaming/nintendo-switch.png"
+      },
+      "source": "https://icons8.com/icons/set/nintendo-switch--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/nintendo-switch.svg"
+    },
+    {
+      "id": "gaming/nintendo-wii-u",
+      "area": "gaming",
+      "name": "nintendo-wii-u",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/nintendo-wii-u.png",
+        "96": "/icons8-library/ios-filled/96/gaming/nintendo-wii-u.png"
+      },
+      "source": "https://icons8.com/icons/set/nintendo-wii-u--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/nintendo-wii-u.svg"
+    },
+    {
+      "id": "gaming/nintendo-with-card",
+      "area": "gaming",
+      "name": "nintendo-with-card",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/nintendo-with-card.png",
+        "96": "/icons8-library/ios-filled/96/gaming/nintendo-with-card.png"
+      },
+      "source": "https://icons8.com/icons/set/nintendo-with-card--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/nintendo-with-card.svg"
+    },
+    {
+      "id": "gaming/nintendo-without-card",
+      "area": "gaming",
+      "name": "nintendo-without-card",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/nintendo-without-card.png",
+        "96": "/icons8-library/ios-filled/96/gaming/nintendo-without-card.png"
+      },
+      "source": "https://icons8.com/icons/set/nintendo-without-card--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/nintendo-without-card.svg"
+    },
+    {
+      "id": "gaming/nintendo",
+      "area": "gaming",
+      "name": "nintendo",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/nintendo.png",
+        "96": "/icons8-library/ios-filled/96/gaming/nintendo.png"
+      },
+      "source": "https://icons8.com/icons/set/nintendo--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/nintendo.svg"
+    },
+    {
+      "id": "gaming/octahedron",
+      "area": "gaming",
+      "name": "octahedron",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/octahedron.png",
+        "96": "/icons8-library/ios-filled/96/gaming/octahedron.png"
+      },
+      "source": "https://icons8.com/icons/set/octahedron--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/octahedron.svg"
+    },
+    {
+      "id": "gaming/pacman",
+      "area": "gaming",
+      "name": "pacman",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/pacman.png",
+        "96": "/icons8-library/ios-filled/96/gaming/pacman.png"
+      },
+      "source": "https://icons8.com/icons/set/pacman--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/pacman.svg"
+    },
+    {
+      "id": "gaming/papyrus",
+      "area": "gaming",
+      "name": "papyrus",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/papyrus.png",
+        "96": "/icons8-library/ios-filled/96/gaming/papyrus.png"
+      },
+      "source": "https://icons8.com/icons/set/papyrus--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/papyrus.svg"
+    },
+    {
+      "id": "gaming/pawn",
+      "area": "gaming",
+      "name": "pawn",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/pawn.png",
+        "96": "/icons8-library/ios-filled/96/gaming/pawn.png"
+      },
+      "source": "https://icons8.com/icons/set/pawn--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/pawn.svg"
+    },
+    {
+      "id": "gaming/pet-commands-summon",
+      "area": "gaming",
+      "name": "pet-commands-summon",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/pet-commands-summon.png",
+        "96": "/icons8-library/ios-filled/96/gaming/pet-commands-summon.png"
+      },
+      "source": "https://icons8.com/icons/set/pet-commands-summon--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/pet-commands-summon.svg"
+    },
+    {
+      "id": "gaming/pixel-arrow",
+      "area": "gaming",
+      "name": "pixel-arrow",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/pixel-arrow.png",
+        "96": "/icons8-library/ios-filled/96/gaming/pixel-arrow.png"
+      },
+      "source": "https://icons8.com/icons/set/pixel-arrow--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/pixel-arrow.svg"
+    },
+    {
+      "id": "gaming/pixel-heart",
+      "area": "gaming",
+      "name": "pixel-heart",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/pixel-heart.png",
+        "96": "/icons8-library/ios-filled/96/gaming/pixel-heart.png"
+      },
+      "source": "https://icons8.com/icons/set/pixel-heart--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/pixel-heart.svg"
+    },
+    {
+      "id": "gaming/pixel-star",
+      "area": "gaming",
+      "name": "pixel-star",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/pixel-star.png",
+        "96": "/icons8-library/ios-filled/96/gaming/pixel-star.png"
+      },
+      "source": "https://icons8.com/icons/set/pixel-star--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/pixel-star.svg"
+    },
+    {
+      "id": "gaming/playing",
+      "area": "gaming",
+      "name": "playing",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/playing.png",
+        "96": "/icons8-library/ios-filled/96/gaming/playing.png"
+      },
+      "source": "https://icons8.com/icons/set/playing--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/playing.svg"
+    },
+    {
+      "id": "gaming/playstation-5",
+      "area": "gaming",
+      "name": "playstation-5",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/playstation-5.png",
+        "96": "/icons8-library/ios-filled/96/gaming/playstation-5.png"
+      },
+      "source": "https://icons8.com/icons/set/playstation-5--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/playstation-5.svg"
+    },
+    {
+      "id": "gaming/playstation-portable",
+      "area": "gaming",
+      "name": "playstation-portable",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/playstation-portable.png",
+        "96": "/icons8-library/ios-filled/96/gaming/playstation-portable.png"
+      },
+      "source": "https://icons8.com/icons/set/playstation-portable--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/playstation-portable.svg"
+    },
+    {
+      "id": "gaming/playstation-vr",
+      "area": "gaming",
+      "name": "playstation-vr",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/playstation-vr.png",
+        "96": "/icons8-library/ios-filled/96/gaming/playstation-vr.png"
+      },
+      "source": "https://icons8.com/icons/set/playstation-vr--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/playstation-vr.svg"
+    },
+    {
+      "id": "gaming/pointer",
+      "area": "gaming",
+      "name": "pointer",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/pointer.png",
+        "96": "/icons8-library/ios-filled/96/gaming/pointer.png"
+      },
+      "source": "https://icons8.com/icons/set/pointer--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/pointer.svg"
+    },
+    {
+      "id": "gaming/poison-bottle",
+      "area": "gaming",
+      "name": "poison-bottle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/poison-bottle.png",
+        "96": "/icons8-library/ios-filled/96/gaming/poison-bottle.png"
+      },
+      "source": "https://icons8.com/icons/set/poison-bottle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/poison-bottle.svg"
+    },
+    {
+      "id": "gaming/portal",
+      "area": "gaming",
+      "name": "portal",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/portal.png",
+        "96": "/icons8-library/ios-filled/96/gaming/portal.png"
+      },
+      "source": "https://icons8.com/icons/set/portal--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/portal.svg"
+    },
+    {
+      "id": "gaming/ps-controller",
+      "area": "gaming",
+      "name": "ps-controller",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/ps-controller.png",
+        "96": "/icons8-library/ios-filled/96/gaming/ps-controller.png"
+      },
+      "source": "https://icons8.com/icons/set/ps-controller--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/ps-controller.svg"
+    },
+    {
+      "id": "gaming/pubg-helmet",
+      "area": "gaming",
+      "name": "pubg-helmet",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/pubg-helmet.png",
+        "96": "/icons8-library/ios-filled/96/gaming/pubg-helmet.png"
+      },
+      "source": "https://icons8.com/icons/set/pubg-helmet--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/pubg-helmet.svg"
+    },
+    {
+      "id": "gaming/queen-of-clubs",
+      "area": "gaming",
+      "name": "queen-of-clubs",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/queen-of-clubs.png",
+        "96": "/icons8-library/ios-filled/96/gaming/queen-of-clubs.png"
+      },
+      "source": "https://icons8.com/icons/set/queen-of-clubs--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/queen-of-clubs.svg"
+    },
+    {
+      "id": "gaming/queen-of-diamonds",
+      "area": "gaming",
+      "name": "queen-of-diamonds",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/queen-of-diamonds.png",
+        "96": "/icons8-library/ios-filled/96/gaming/queen-of-diamonds.png"
+      },
+      "source": "https://icons8.com/icons/set/queen-of-diamonds--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/queen-of-diamonds.svg"
+    },
+    {
+      "id": "gaming/queen-of-hearts",
+      "area": "gaming",
+      "name": "queen-of-hearts",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/queen-of-hearts.png",
+        "96": "/icons8-library/ios-filled/96/gaming/queen-of-hearts.png"
+      },
+      "source": "https://icons8.com/icons/set/queen-of-hearts--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/queen-of-hearts.svg"
+    },
+    {
+      "id": "gaming/queen-of-spades",
+      "area": "gaming",
+      "name": "queen-of-spades",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/queen-of-spades.png",
+        "96": "/icons8-library/ios-filled/96/gaming/queen-of-spades.png"
+      },
+      "source": "https://icons8.com/icons/set/queen-of-spades--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/queen-of-spades.svg"
+    },
+    {
+      "id": "gaming/queen",
+      "area": "gaming",
+      "name": "queen",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/queen.png",
+        "96": "/icons8-library/ios-filled/96/gaming/queen.png"
+      },
+      "source": "https://icons8.com/icons/set/queen--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/queen.svg"
+    },
+    {
+      "id": "gaming/rainbow-six-siege",
+      "area": "gaming",
+      "name": "rainbow-six-siege",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/rainbow-six-siege.png",
+        "96": "/icons8-library/ios-filled/96/gaming/rainbow-six-siege.png"
+      },
+      "source": "https://icons8.com/icons/set/rainbow-six-siege--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/rainbow-six-siege.svg"
+    },
+    {
+      "id": "gaming/resistance",
+      "area": "gaming",
+      "name": "resistance",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/resistance.png",
+        "96": "/icons8-library/ios-filled/96/gaming/resistance.png"
+      },
+      "source": "https://icons8.com/icons/set/resistance--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/resistance.svg"
+    },
+    {
+      "id": "gaming/rook",
+      "area": "gaming",
+      "name": "rook",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/rook.png",
+        "96": "/icons8-library/ios-filled/96/gaming/rook.png"
+      },
+      "source": "https://icons8.com/icons/set/rook--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/rook.svg"
+    },
+    {
+      "id": "gaming/roulette",
+      "area": "gaming",
+      "name": "roulette",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/roulette.png",
+        "96": "/icons8-library/ios-filled/96/gaming/roulette.png"
+      },
+      "source": "https://icons8.com/icons/set/roulette--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/roulette.svg"
+    },
+    {
+      "id": "gaming/rubiks-cube",
+      "area": "gaming",
+      "name": "rubiks-cube",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/rubiks-cube.png",
+        "96": "/icons8-library/ios-filled/96/gaming/rubiks-cube.png"
+      },
+      "source": "https://icons8.com/icons/set/rubiks-cube--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/rubiks-cube.svg"
+    },
+    {
+      "id": "gaming/sans",
+      "area": "gaming",
+      "name": "sans",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/sans.png",
+        "96": "/icons8-library/ios-filled/96/gaming/sans.png"
+      },
+      "source": "https://icons8.com/icons/set/sans--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/sans.svg"
+    },
+    {
+      "id": "gaming/shield",
+      "area": "gaming",
+      "name": "shield",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/shield.png",
+        "96": "/icons8-library/ios-filled/96/gaming/shield.png"
+      },
+      "source": "https://icons8.com/icons/set/shield--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/shield.svg"
+    },
+    {
+      "id": "gaming/slot-machine",
+      "area": "gaming",
+      "name": "slot-machine",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/slot-machine.png",
+        "96": "/icons8-library/ios-filled/96/gaming/slot-machine.png"
+      },
+      "source": "https://icons8.com/icons/set/slot-machine--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/slot-machine.svg"
+    },
+    {
+      "id": "gaming/spades",
+      "area": "gaming",
+      "name": "spades",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/spades.png",
+        "96": "/icons8-library/ios-filled/96/gaming/spades.png"
+      },
+      "source": "https://icons8.com/icons/set/spades--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/spades.svg"
+    },
+    {
+      "id": "gaming/spligate-arena",
+      "area": "gaming",
+      "name": "spligate-arena",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/spligate-arena.png",
+        "96": "/icons8-library/ios-filled/96/gaming/spligate-arena.png"
+      },
+      "source": "https://icons8.com/icons/set/spligate-arena--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/spligate-arena.svg"
+    },
+    {
+      "id": "gaming/stardoll",
+      "area": "gaming",
+      "name": "stardoll",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/stardoll.png",
+        "96": "/icons8-library/ios-filled/96/gaming/stardoll.png"
+      },
+      "source": "https://icons8.com/icons/set/stardoll--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/stardoll.svg"
+    },
+    {
+      "id": "gaming/staring-contest",
+      "area": "gaming",
+      "name": "staring-contest",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/staring-contest.png",
+        "96": "/icons8-library/ios-filled/96/gaming/staring-contest.png"
+      },
+      "source": "https://icons8.com/icons/set/staring-contest--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/staring-contest.svg"
+    },
+    {
+      "id": "gaming/staring",
+      "area": "gaming",
+      "name": "staring",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/staring.png",
+        "96": "/icons8-library/ios-filled/96/gaming/staring.png"
+      },
+      "source": "https://icons8.com/icons/set/staring--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/staring.svg"
+    },
+    {
+      "id": "gaming/steam-controller",
+      "area": "gaming",
+      "name": "steam-controller",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/steam-controller.png",
+        "96": "/icons8-library/ios-filled/96/gaming/steam-controller.png"
+      },
+      "source": "https://icons8.com/icons/set/steam-controller--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/steam-controller.svg"
+    },
+    {
+      "id": "gaming/steam-deck",
+      "area": "gaming",
+      "name": "steam-deck",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/steam-deck.png",
+        "96": "/icons8-library/ios-filled/96/gaming/steam-deck.png"
+      },
+      "source": "https://icons8.com/icons/set/steam-deck--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/steam-deck.svg"
+    },
+    {
+      "id": "gaming/steam-frame-controllers",
+      "area": "gaming",
+      "name": "steam-frame-controllers",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/steam-frame-controllers.png",
+        "96": "/icons8-library/ios-filled/96/gaming/steam-frame-controllers.png"
+      },
+      "source": "https://icons8.com/icons/set/steam-frame-controllers--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/steam-frame-controllers.svg"
+    },
+    {
+      "id": "gaming/steam-frame",
+      "area": "gaming",
+      "name": "steam-frame",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/steam-frame.png",
+        "96": "/icons8-library/ios-filled/96/gaming/steam-frame.png"
+      },
+      "source": "https://icons8.com/icons/set/steam-frame--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/steam-frame.svg"
+    },
+    {
+      "id": "gaming/steam-machine",
+      "area": "gaming",
+      "name": "steam-machine",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/steam-machine.png",
+        "96": "/icons8-library/ios-filled/96/gaming/steam-machine.png"
+      },
+      "source": "https://icons8.com/icons/set/steam-machine--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/steam-machine.svg"
+    },
+    {
+      "id": "gaming/strategy-game",
+      "area": "gaming",
+      "name": "strategy-game",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/strategy-game.png",
+        "96": "/icons8-library/ios-filled/96/gaming/strategy-game.png"
+      },
+      "source": "https://icons8.com/icons/set/strategy-game--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/strategy-game.svg"
+    },
+    {
+      "id": "gaming/super-mario",
+      "area": "gaming",
+      "name": "super-mario",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/super-mario.png",
+        "96": "/icons8-library/ios-filled/96/gaming/super-mario.png"
+      },
+      "source": "https://icons8.com/icons/set/super-mario--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/super-mario.svg"
+    },
+    {
+      "id": "gaming/tarot-cards",
+      "area": "gaming",
+      "name": "tarot-cards",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/tarot-cards.png",
+        "96": "/icons8-library/ios-filled/96/gaming/tarot-cards.png"
+      },
+      "source": "https://icons8.com/icons/set/tarot-cards--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/tarot-cards.svg"
+    },
+    {
+      "id": "gaming/terraria",
+      "area": "gaming",
+      "name": "terraria",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/terraria.png",
+        "96": "/icons8-library/ios-filled/96/gaming/terraria.png"
+      },
+      "source": "https://icons8.com/icons/set/terraria--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/terraria.svg"
+    },
+    {
+      "id": "gaming/tetris",
+      "area": "gaming",
+      "name": "tetris",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/tetris.png",
+        "96": "/icons8-library/ios-filled/96/gaming/tetris.png"
+      },
+      "source": "https://icons8.com/icons/set/tetris--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/tetris.svg"
+    },
+    {
+      "id": "gaming/tomb-of-the-mask",
+      "area": "gaming",
+      "name": "tomb-of-the-mask",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/tomb-of-the-mask.png",
+        "96": "/icons8-library/ios-filled/96/gaming/tomb-of-the-mask.png"
+      },
+      "source": "https://icons8.com/icons/set/tomb-of-the-mask--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/tomb-of-the-mask.svg"
+    },
+    {
+      "id": "gaming/toriel",
+      "area": "gaming",
+      "name": "toriel",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/toriel.png",
+        "96": "/icons8-library/ios-filled/96/gaming/toriel.png"
+      },
+      "source": "https://icons8.com/icons/set/toriel--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/toriel.svg"
+    },
+    {
+      "id": "gaming/triforce",
+      "area": "gaming",
+      "name": "triforce",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/triforce.png",
+        "96": "/icons8-library/ios-filled/96/gaming/triforce.png"
+      },
+      "source": "https://icons8.com/icons/set/triforce--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/triforce.svg"
+    },
+    {
+      "id": "gaming/trigger-mode",
+      "area": "gaming",
+      "name": "trigger-mode",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/trigger-mode.png",
+        "96": "/icons8-library/ios-filled/96/gaming/trigger-mode.png"
+      },
+      "source": "https://icons8.com/icons/set/trigger-mode--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/trigger-mode.svg"
+    },
+    {
+      "id": "gaming/up-arrow",
+      "area": "gaming",
+      "name": "up-arrow",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/up-arrow.png",
+        "96": "/icons8-library/ios-filled/96/gaming/up-arrow.png"
+      },
+      "source": "https://icons8.com/icons/set/up-arrow--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/up-arrow.svg"
+    },
+    {
+      "id": "gaming/waluigi",
+      "area": "gaming",
+      "name": "waluigi",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/waluigi.png",
+        "96": "/icons8-library/ios-filled/96/gaming/waluigi.png"
+      },
+      "source": "https://icons8.com/icons/set/waluigi--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/waluigi.svg"
+    },
+    {
+      "id": "gaming/war-thunder",
+      "area": "gaming",
+      "name": "war-thunder",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/war-thunder.png",
+        "96": "/icons8-library/ios-filled/96/gaming/war-thunder.png"
+      },
+      "source": "https://icons8.com/icons/set/war-thunder--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/war-thunder.svg"
+    },
+    {
+      "id": "gaming/warcraft-iii",
+      "area": "gaming",
+      "name": "warcraft-iii",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/warcraft-iii.png",
+        "96": "/icons8-library/ios-filled/96/gaming/warcraft-iii.png"
+      },
+      "source": "https://icons8.com/icons/set/warcraft-iii--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/warcraft-iii.svg"
+    },
+    {
+      "id": "gaming/win",
+      "area": "gaming",
+      "name": "win",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/win.png",
+        "96": "/icons8-library/ios-filled/96/gaming/win.png"
+      },
+      "source": "https://icons8.com/icons/set/win--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/win.svg"
+    },
+    {
+      "id": "gaming/wumpus",
+      "area": "gaming",
+      "name": "wumpus",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/wumpus.png",
+        "96": "/icons8-library/ios-filled/96/gaming/wumpus.png"
+      },
+      "source": "https://icons8.com/icons/set/wumpus--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/wumpus.svg"
+    },
+    {
+      "id": "gaming/xbox-a",
+      "area": "gaming",
+      "name": "xbox-a",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/xbox-a.png",
+        "96": "/icons8-library/ios-filled/96/gaming/xbox-a.png"
+      },
+      "source": "https://icons8.com/icons/set/xbox-a--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/xbox-a.svg"
+    },
+    {
+      "id": "gaming/xbox-b",
+      "area": "gaming",
+      "name": "xbox-b",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/xbox-b.png",
+        "96": "/icons8-library/ios-filled/96/gaming/xbox-b.png"
+      },
+      "source": "https://icons8.com/icons/set/xbox-b--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/xbox-b.svg"
+    },
+    {
+      "id": "gaming/xbox-controller",
+      "area": "gaming",
+      "name": "xbox-controller",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/xbox-controller.png",
+        "96": "/icons8-library/ios-filled/96/gaming/xbox-controller.png"
+      },
+      "source": "https://icons8.com/icons/set/xbox-controller--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/xbox-controller.svg"
+    },
+    {
+      "id": "gaming/xbox-cross",
+      "area": "gaming",
+      "name": "xbox-cross",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/xbox-cross.png",
+        "96": "/icons8-library/ios-filled/96/gaming/xbox-cross.png"
+      },
+      "source": "https://icons8.com/icons/set/xbox-cross--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/xbox-cross.svg"
+    },
+    {
+      "id": "gaming/xbox-l",
+      "area": "gaming",
+      "name": "xbox-l",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/xbox-l.png",
+        "96": "/icons8-library/ios-filled/96/gaming/xbox-l.png"
+      },
+      "source": "https://icons8.com/icons/set/xbox-l--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/xbox-l.svg"
+    },
+    {
+      "id": "gaming/xbox-lb",
+      "area": "gaming",
+      "name": "xbox-lb",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/xbox-lb.png",
+        "96": "/icons8-library/ios-filled/96/gaming/xbox-lb.png"
+      },
+      "source": "https://icons8.com/icons/set/xbox-lb--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/xbox-lb.svg"
+    },
+    {
+      "id": "gaming/xbox-lt",
+      "area": "gaming",
+      "name": "xbox-lt",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/xbox-lt.png",
+        "96": "/icons8-library/ios-filled/96/gaming/xbox-lt.png"
+      },
+      "source": "https://icons8.com/icons/set/xbox-lt--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/xbox-lt.svg"
+    },
+    {
+      "id": "gaming/xbox-menu",
+      "area": "gaming",
+      "name": "xbox-menu",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/xbox-menu.png",
+        "96": "/icons8-library/ios-filled/96/gaming/xbox-menu.png"
+      },
+      "source": "https://icons8.com/icons/set/xbox-menu--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/xbox-menu.svg"
+    },
+    {
+      "id": "gaming/xbox-r",
+      "area": "gaming",
+      "name": "xbox-r",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/xbox-r.png",
+        "96": "/icons8-library/ios-filled/96/gaming/xbox-r.png"
+      },
+      "source": "https://icons8.com/icons/set/xbox-r--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/xbox-r.svg"
+    },
+    {
+      "id": "gaming/xbox-rb",
+      "area": "gaming",
+      "name": "xbox-rb",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/xbox-rb.png",
+        "96": "/icons8-library/ios-filled/96/gaming/xbox-rb.png"
+      },
+      "source": "https://icons8.com/icons/set/xbox-rb--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/xbox-rb.svg"
+    },
+    {
+      "id": "gaming/xbox-rt",
+      "area": "gaming",
+      "name": "xbox-rt",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/xbox-rt.png",
+        "96": "/icons8-library/ios-filled/96/gaming/xbox-rt.png"
+      },
+      "source": "https://icons8.com/icons/set/xbox-rt--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/xbox-rt.svg"
+    },
+    {
+      "id": "gaming/xbox-series-s",
+      "area": "gaming",
+      "name": "xbox-series-s",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/xbox-series-s.png",
+        "96": "/icons8-library/ios-filled/96/gaming/xbox-series-s.png"
+      },
+      "source": "https://icons8.com/icons/set/xbox-series-s--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/xbox-series-s.svg"
+    },
+    {
+      "id": "gaming/xbox-series-x",
+      "area": "gaming",
+      "name": "xbox-series-x",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/xbox-series-x.png",
+        "96": "/icons8-library/ios-filled/96/gaming/xbox-series-x.png"
+      },
+      "source": "https://icons8.com/icons/set/xbox-series-x--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/xbox-series-x.svg"
+    },
+    {
+      "id": "gaming/xbox-windows",
+      "area": "gaming",
+      "name": "xbox-windows",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/xbox-windows.png",
+        "96": "/icons8-library/ios-filled/96/gaming/xbox-windows.png"
+      },
+      "source": "https://icons8.com/icons/set/xbox-windows--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/xbox-windows.svg"
+    },
+    {
+      "id": "gaming/xbox-x",
+      "area": "gaming",
+      "name": "xbox-x",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/xbox-x.png",
+        "96": "/icons8-library/ios-filled/96/gaming/xbox-x.png"
+      },
+      "source": "https://icons8.com/icons/set/xbox-x--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/xbox-x.svg"
+    },
+    {
+      "id": "gaming/xbox-y",
+      "area": "gaming",
+      "name": "xbox-y",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/xbox-y.png",
+        "96": "/icons8-library/ios-filled/96/gaming/xbox-y.png"
+      },
+      "source": "https://icons8.com/icons/set/xbox-y--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/xbox-y.svg"
+    },
+    {
+      "id": "gaming/yellow-team",
+      "area": "gaming",
+      "name": "yellow-team",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/yellow-team.png",
+        "96": "/icons8-library/ios-filled/96/gaming/yellow-team.png"
+      },
+      "source": "https://icons8.com/icons/set/yellow-team--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/yellow-team.svg"
+    },
+    {
+      "id": "gaming/zl-button",
+      "area": "gaming",
+      "name": "zl-button",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/zl-button.png",
+        "96": "/icons8-library/ios-filled/96/gaming/zl-button.png"
+      },
+      "source": "https://icons8.com/icons/set/zl-button--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/zl-button.svg"
+    },
+    {
+      "id": "gaming/zr-button",
+      "area": "gaming",
+      "name": "zr-button",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/zr-button.png",
+        "96": "/icons8-library/ios-filled/96/gaming/zr-button.png"
+      },
+      "source": "https://icons8.com/icons/set/zr-button--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/zr-button.svg"
     }
   ]
 }

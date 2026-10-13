@@ -35,15 +35,20 @@ export async function pairAgent(base, { fetchImpl = fetch, timeoutMs = 120000 } 
   return { token: body.token, expiresAt: body.expiresAt };
 }
 
-/** Opens a shell session. Returns { send, resize, close }. Callbacks: onReady(backend), onOutput(text), onExit(code), onClose(code). */
-export function openSession(base, token, { cols = 80, rows = 24, WebSocketImpl = WebSocket, onReady, onOutput, onExit, onClose } = {}) {
+/**
+ * Opens a shell session. With persist the shell keeps running on the user's machine after this socket closes (tab closed, network drop) and can be
+ * resumed by passing its id as `session` (the agent answers 4404 when it no longer exists). Returns { send, resize, close, end }:
+ * close() detaches (the shell keeps running), end() terminates it.
+ * Callbacks: onReady(backend, { session, resumed }), onOutput(text, replay), onExit(code), onClose(code).
+ */
+export function openSession(base, token, { cols = 80, rows = 24, persist = false, session, WebSocketImpl = WebSocket, onReady, onOutput, onExit, onClose } = {}) {
   const ws = new WebSocketImpl(base.replace(/^http/, 'ws') + '/hashcod-agent/term');
   const send = m => { if (ws.readyState === 1) ws.send(JSON.stringify(m)); };
-  ws.onopen = () => send({ type: 'auth', token, cols, rows });
+  ws.onopen = () => send(session ? { type: 'auth', token, cols, rows, session } : { type: 'auth', token, cols, rows, persist });
   ws.onmessage = ev => {
     let m; try { m = JSON.parse(typeof ev.data === 'string' ? ev.data : String(ev.data)); } catch { return; }
-    if (m.type === 'ready') onReady?.(m.backend);
-    else if (m.type === 'output') onOutput?.(m.data);
+    if (m.type === 'ready') onReady?.(m.backend, { session: m.session, resumed: !!m.resumed });
+    else if (m.type === 'output') onOutput?.(m.data, !!m.replay);
     else if (m.type === 'exit') onExit?.(m.code);
   };
   ws.onclose = ev => onClose?.(ev.code);
@@ -52,5 +57,6 @@ export function openSession(base, token, { cols = 80, rows = 24, WebSocketImpl =
     send: data => send({ type: 'input', data }),
     resize: (c, r) => send({ type: 'resize', cols: c, rows: r }),
     close: () => { try { ws.close(1000, 'client'); } catch { /* already closed */ } },
+    end: () => { send({ type: 'end' }); },
   };
 }

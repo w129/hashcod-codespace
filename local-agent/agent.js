@@ -23,4 +23,4 @@ const server = createLocalTerminalServer({ allowedOrigins: [origin], approve, cw
 server.listen(Number(opt('--port', DEFAULT_PORT))).then((port) => {
   console.log(`Hashcod local agent escuchando solo en 127.0.0.1:${port}\nSitio permitido: ${origin}\nCtrl+C para cerrar.`);
 }).catch((e) => { console.error('No se pudo iniciar: ' + e.message); process.exit(1); });
-process.on('SIGINT', () => server.close().then(() => process.exit(0)));
+for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => server.close().then(() => process.exit(0)));   // ends every shell (and its children) before exiting

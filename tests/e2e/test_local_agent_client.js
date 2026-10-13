@@ -38,6 +38,32 @@ const EVIL = 'https://evil.example';
     assert.strictEqual(out.ready, 'pipe'); assert(out.text.includes('browser-42'), 'a live shell answers from the browser');
     assert.deepStrictEqual(asked, [GOOD], 'the agent asked its user exactly once, for the production origin');
 
+    // 1b) persistent session: close the "tab", the shell keeps running; resume gets the history back; end() really ends it
+    const persisted = await good.page.evaluate(async (base) => {
+      const { token } = await HLA.pairAgent(base);
+      const first = await new Promise((resolve, reject) => {
+        let text = ''; let id = '';
+        const s = HLA.openSession(base, token, { persist: true, onReady: (b, info) => { id = info.session; s.send('echo persist-$((8*8)); sleep 0.1; echo bg-done > /tmp/hla-' + info.session + '\n'); },
+          onOutput: (t) => { text += t; if (text.includes('persist-64')) { s.close(); resolve({ id, text }); } } });
+        setTimeout(() => reject(new Error('first session timed out')), 8000);
+      });
+      await new Promise((r) => setTimeout(r, 600));                                 // nobody is connected now
+      const second = await new Promise((resolve, reject) => {
+        let replay = ''; let info2 = null; let live = '';
+        const s = HLA.openSession(base, token, { session: first.id, onReady: (b, info) => { info2 = info; s.send('cat /tmp/hla-' + first.id + '; echo live-$((3*3))\n'); },
+          onOutput: (t, isReplay) => { if (isReplay) replay += t; else live += t; if (live.includes('live-9')) resolve({ replay, live, info2, s }); } });
+        setTimeout(() => reject(new Error('resume timed out')), 8000);
+        window.__resumed = s;
+      });
+      window.__resumed.end();
+      const gone = await new Promise((resolve) => { const s = HLA.openSession(base, token, { session: first.id, onClose: (code) => resolve(code) }); setTimeout(() => resolve('timeout'), 4000); });
+      return { id: first.id, replay: second.replay, live: second.live, resumed: second.info2.resumed, goneCode: gone };
+    }, found.base);
+    assert(/^[0-9a-f]{32}$/.test(persisted.id) && persisted.resumed === true, 'a persistent session returns an id and can be resumed from the page');
+    assert(persisted.replay.includes('persist-64'), 'the history of the first connection is replayed when the page comes back');
+    assert(persisted.live.includes('bg-done'), 'work started before disconnecting finished while nobody was connected');
+    assert.strictEqual(persisted.goneCode, 4404, 'after end() the session no longer exists (4404)');
+
     // 2) the user says no
     answer = false;
     const denied = await good.page.evaluate(async (base) => { try { await HLA.pairAgent(base); return 'paired'; } catch (e) { return e.code; } }, found.base);

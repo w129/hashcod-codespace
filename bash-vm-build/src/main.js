@@ -21,7 +21,7 @@ term.open($('term'));
 fit.fit();
 
 let vm = null, busy = false, lastEnter = 0, ready = false;
-let mode = 'vm', local = null;                 // 'vm' = Linux in this browser (default) · 'local' = real shell on this machine through the opt-in local agent
+let mode = 'vm', local = null, localSessionId = '';                 // 'vm' = Linux in this browser (default) · 'local' = real shell on this machine through the opt-in local agent
 const setStatus = text => { $('status-left').textContent = text; };
 const setLoading = (text, ratio) => { $('boot-text').textContent = text; $('boot-bar').style.width = `${Math.round((ratio || 0) * 100)}%`; };
 
@@ -88,13 +88,20 @@ $('btn-help').addEventListener('click', () => { term.focus(); vm?.run('bash-it h
 const dlg = $('local-dlg'), localMsg = (text, ok) => { $('local-msg').textContent = text; $('local-msg').className = ok ? 'ok' : ''; };
 function backToVm(note) {
   const was = mode; mode = 'vm'; local = null;
-  $('btn-local').textContent = 'Terminal: navegador'; $('btn-local').classList.remove('is-local');
+  $('btn-local').textContent = 'Terminal: navegador'; $('btn-local').classList.remove('is-local'); $('btn-local-end').hidden = true;
   $('top-note').textContent = 'Bash real · todo se ejecuta en tu navegador';
   if (was === 'local') { term.reset(); if (vm && ready) { vm.send('\n'); syncSize(true); } if (note) setStatus(note); }
 }
+const SESSION_KEY = 'hb:local-session';           // per tab (sessionStorage): the id alone is useless without the paired token of this site
+const savedSession = () => { try { return sessionStorage.getItem(SESSION_KEY) || ''; } catch { return ''; } };
+const saveSession = id => { try { if (id) sessionStorage.setItem(SESSION_KEY, id); else sessionStorage.removeItem(SESSION_KEY); } catch { /* storage blocked */ } };
 $('btn-local').addEventListener('click', () => {
-  if (mode === 'local') { local?.close(); backToVm('Terminal del navegador'); return; }
-  localMsg(''); $('local-go').disabled = false; dlg.showModal();
+  if (mode === 'local') { local?.close(); backToVm('Terminal del navegador (tu shell local sigue corriendo)'); return; }   // detach: it keeps running
+  localMsg(savedSession() ? 'Hay una sesión local anterior: se recuperará si sigue viva.' : ''); $('local-go').disabled = false; dlg.showModal();
+});
+$('btn-local-end').addEventListener('click', () => {
+  if (!confirm('¿Terminar el shell local? Se detendrán también los procesos que dejó corriendo.')) return;
+  local?.end(); saveSession(''); localSessionId = '';
 });
 $('local-cancel').addEventListener('click', () => dlg.close());
 $('local-go').addEventListener('click', async () => {
@@ -105,18 +112,27 @@ $('local-go').addEventListener('click', async () => {
     if (!agent) { localMsg('No encuentro el agente. Comprueba que lo ejecutaste (node agent.js) y que el navegador permite a este sitio acceder a tu red local (te muestra un aviso: acéptalo); luego vuelve a intentarlo.'); return; }
     localMsg('Aprueba la conexión en la ventana donde ejecutas el agente…');
     const { token } = await pairAgent(agent.base);
-    local = openSession(agent.base, token, {
-      cols: term.cols, rows: term.rows,
-      onReady: backend => {
-        mode = 'local'; term.reset(); dlg.close(); term.focus();
+    let resumeId = savedSession(), retriedFresh = false;
+    const connect = () => { local = openSession(agent.base, token, {
+      cols: term.cols, rows: term.rows, persist: true, session: resumeId || undefined,
+      onReady: (backend, info) => {
+        localSessionId = info.session || ''; saveSession(localSessionId);
+        mode = 'local'; term.reset(); dlg.close(); term.focus(); $('btn-local-end').hidden = false;
         $('btn-local').textContent = 'Terminal: este equipo'; $('btn-local').classList.add('is-local');
         $('top-note').textContent = backend === 'pty' ? 'Shell REAL en tu equipo (tus permisos)' : 'Shell REAL en tu equipo, sin TTY (instala node-pty para colores y edición de línea)';
         setStatus('Conectado al agente local');
       },
-      onOutput: text => { if (mode === 'local') term.write(text); },
-      onExit: () => { setStatus('El shell local terminó'); },
-      onClose: code => { if (mode === 'local') backToVm(code === 4401 ? 'Acceso del agente revocado o vencido' : 'Conexión con el agente cerrada'); else if (!dlg.open) return; else localMsg('No se pudo abrir la sesión (código ' + code + ').'); $('local-go').disabled = false; },
-    });
+      onOutput: (text, replay) => { if (mode !== 'local') return; if (replay) term.reset(); term.write(text); },    // on resume the agent replays the recent history
+      onExit: () => { saveSession(''); localSessionId = ''; setStatus('El shell local terminó'); },
+      onClose: code => {
+        if (code === 4404 && resumeId && !retriedFresh) { resumeId = ''; retriedFresh = true; saveSession(''); connect(); return; }   // the old session is gone: start a new one
+        if (code === 4409) { backToVm('Esta sesión se abrió en otra pestaña'); $('local-go').disabled = false; return; }
+        if (mode === 'local') backToVm(code === 4401 ? 'Acceso del agente revocado o vencido' : 'Conexión con el agente cerrada (tu shell local sigue corriendo si el agente sigue activo)');
+        else if (!dlg.open) return; else localMsg('No se pudo abrir la sesión (código ' + code + ').');
+        $('local-go').disabled = false;
+      },
+    }); };
+    connect();
   } catch (e) {
     const texts = { denied: 'Rechazaste la conexión en tu equipo.', recently_denied: 'Rechazada hace poco: espera unos segundos.', approval_pending: 'Ya hay una aprobación pendiente en el agente.', origin_not_allowed: 'El agente no está configurado para este sitio.', network: 'No se pudo hablar con el agente (¿el navegador bloquea el acceso a la red local?).' };
     localMsg(texts[e.code] || 'No se pudo conectar con el agente.');

@@ -12,7 +12,7 @@
  */
 const http = require('node:http');
 const crypto = require('node:crypto');
-const { spawn } = require('node:child_process');
+const { spawn, spawnSync } = require('node:child_process');
 const { WebSocketServer } = require('ws');
 
 const DEFAULT_PORT = 47615;
@@ -28,6 +28,21 @@ function scrubbedEnv(base) {
   return env;
 }
 
+/**
+ * Ends a shell AND everything it started. The shell is the leader of its own session/process group, so the whole group is signalled and
+ * any stragglers (jobs with their own group) are found by session. Windows: taskkill /T. Without this, background jobs would outlive the shell.
+ */
+function killTree(pid) {
+  if (!pid) return;
+  if (process.platform === 'win32') { try { spawnSync('taskkill', ['/pid', String(pid), '/T', '/F'], { windowsHide: true }); } catch { /* gone */ } return; }
+  const signal = (sig) => {
+    try { process.kill(-pid, sig); } catch { /* group already gone */ }
+    try { spawnSync('pkill', ['-' + sig.replace('SIG', ''), '-s', String(pid)]); } catch { /* pkill not available */ }
+  };
+  signal('SIGTERM');
+  const t = setTimeout(() => signal('SIGKILL'), 1500); t.unref();
+}
+
 /** Real PTY when node-pty is installed (needed for job control, colours, readline); plain pipes otherwise. */
 function createBackend({ shell, args, cwd, env, cols, rows, usePty }) {
   if (usePty !== false) {
@@ -36,16 +51,16 @@ function createBackend({ shell, args, cwd, env, cols, rows, usePty }) {
       const p = pty.spawn(shell, args, { name: 'xterm-256color', cols, rows, cwd, env });
       return {
         kind: 'pty', write: (d) => p.write(d), resize: (c, r) => { try { p.resize(c, r); } catch { /* already gone */ } },
-        kill: () => { try { p.kill(); } catch { /* already gone */ } },
+        kill: () => { killTree(p.pid); try { p.kill(); } catch { /* already gone */ } },
         onData: (fn) => p.onData(fn), onExit: (fn) => p.onExit((e) => fn(e.exitCode)),
       };
     } catch { /* node-pty not available: fall through to pipes */ }
   }
-  const child = spawn(shell, args, { cwd, env, stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true });
+  const child = spawn(shell, args, { cwd, env, stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true, detached: process.platform !== 'win32' });   // own session: the whole tree can be ended
   child.stdout.setEncoding('utf8'); child.stderr.setEncoding('utf8');
   return {
     kind: 'pipe', write: (d) => { if (!child.stdin.destroyed) child.stdin.write(d); }, resize: () => {},
-    kill: () => { child.kill('SIGTERM'); setTimeout(() => { if (child.exitCode === null) child.kill('SIGKILL'); }, 2000).unref(); },
+    kill: () => { killTree(child.pid); },
     onData: (fn) => { child.stdout.on('data', fn); child.stderr.on('data', fn); },
     onExit: (fn) => child.on('close', (code) => fn(code ?? 0)),
   };
@@ -55,11 +70,11 @@ function createLocalTerminalServer(opts) {
   const o = Object.assign({
     allowedOrigins: [], approve: async () => false, shell: process.platform === 'win32' ? 'powershell.exe' : (process.env.SHELL || '/bin/sh'),
     shellArgs: process.platform === 'win32' ? ['-NoLogo'] : [], cwd: process.cwd(), maxSessions: 3, tokenTtlMs: 8 * 3600e3, authTimeoutMs: 5000,
-    idleTimeoutMs: 30 * 60e3, maxMessageBytes: 65536, maxMessagesPerSecond: 200, denyCooldownMs: 30000, usePty: true, log: () => {},
+    idleTimeoutMs: 30 * 60e3, allowPersist: true, detachedTtlMs: 12 * 3600e3, maxDetached: 3, replayBytes: 262144, maxMessageBytes: 65536, maxMessagesPerSecond: 200, denyCooldownMs: 30000, usePty: true, log: () => {},
   }, opts);
   const origins = new Set(o.allowedOrigins);
   const tokens = new Map();          // token -> { origin, exp }
-  const sessions = new Set();
+  const live = new Map();            // session id -> Session (attached to a socket, or detached and still running)
   let port = 0; let approving = false; let deniedUntil = 0;
 
   const hostOk = (host) => typeof host === 'string' && (host === `127.0.0.1:${port}` || host === `localhost:${port}`);
@@ -124,16 +139,48 @@ function createLocalTerminalServer(opts) {
     wss.handleUpgrade(req, socket, head, (ws) => onConnection(ws, req.headers.origin));
   });
 
+  // ---- sessions: a shell lives in a Session, not in a socket. With persist it survives disconnects (tab closed, network drop) and can be resumed.
+  function pushBuffer(sess, text) {
+    sess.buf.push(text); sess.bufBytes += Buffer.byteLength(text);
+    while (sess.bufBytes > o.replayBytes && sess.buf.length > 1) sess.bufBytes -= Buffer.byteLength(sess.buf.shift());
+  }
+  function sendTo(sess, m) { if (sess.ws && sess.ws.readyState === 1) sess.ws.send(JSON.stringify(m)); }
+  function endSession(sess) {
+    if (sess.dead) return;
+    sess.dead = true; clearTimeout(sess.detachedTimer);
+    live.delete(sess.id);
+    try { sess.backend.kill(); } catch { /* already gone */ }
+    if (sess.ws) { try { sess.ws.close(1000, 'ended'); } catch { /* closed */ } }
+  }
+  function startDetachedTimer(sess) {
+    clearTimeout(sess.detachedTimer);
+    sess.detachedTimer = setTimeout(() => endSession(sess), o.detachedTtlMs); sess.detachedTimer.unref();
+  }
+  function createSession(origin, persist, cols, rows) {
+    const backend = createBackend({ shell: o.shell, args: o.shellArgs, cwd: o.cwd, env: scrubbedEnv(process.env), cols, rows, usePty: o.usePty });
+    const sess = { id: crypto.randomBytes(16).toString('hex'), origin, backend, persist, createdAt: Date.now(), lastActive: Date.now(), ws: null, buf: [], bufBytes: 0, detachedTimer: null, dead: false };
+    backend.onData((d) => { const t = String(d); sess.lastActive = Date.now(); pushBuffer(sess, t); sendTo(sess, { type: 'output', data: t }); });
+    backend.onExit((code) => {
+      sess.dead = true; clearTimeout(sess.detachedTimer); live.delete(sess.id);
+      sendTo(sess, { type: 'exit', code }); if (sess.ws) { try { sess.ws.close(1000, 'exit'); } catch { /* closed */ } }
+    });
+    live.set(sess.id, sess);
+    return sess;
+  }
+  const listFor = (origin) => [...live.values()].filter((x) => x.origin === origin && x.persist).map((x) => ({ id: x.id, createdAt: x.createdAt, lastActive: x.lastActive, attached: !!x.ws, backend: x.backend.kind }));
+
   function onConnection(ws, origin) {
-    let backend = null; let authed = false; let idle = null; let burst = 0;
+    let session = null; let authed = false; let idle = null; let burst = 0;
     const burstTimer = setInterval(() => { burst = 0; }, 1000); burstTimer.unref();
     const send = (m) => { if (ws.readyState === 1) ws.send(JSON.stringify(m)); };
     const resetIdle = () => { clearTimeout(idle); idle = setTimeout(() => ws.close(4408, 'idle'), o.idleTimeoutMs); idle.unref(); };
     const authTimer = setTimeout(() => { if (!authed) ws.close(4401, 'auth_timeout'); }, o.authTimeoutMs); authTimer.unref();
     const cleanup = () => {
       clearTimeout(authTimer); clearTimeout(idle); clearInterval(burstTimer);
-      if (backend) { backend.kill(); backend = null; }
-      sessions.delete(ws);
+      if (session && session.ws === ws) {
+        session.ws = null;
+        if (session.persist && !session.dead) startDetachedTimer(session); else endSession(session);   // persistent: keep running, wait to be resumed
+      }
     };
     ws.on('close', cleanup);
     ws.on('error', cleanup);
@@ -145,20 +192,34 @@ function createLocalTerminalServer(opts) {
       if (!authed) {
         const t = m && m.type === 'auth' && typeof m.token === 'string' ? tokens.get(m.token) : null;
         if (!t || t.exp < Date.now() || t.origin !== origin) return ws.close(4401, 'unauthorized');
-        if (sessions.size >= o.maxSessions) return ws.close(4429, 'too_many_sessions');
-        authed = true; clearTimeout(authTimer); sessions.add(ws); resetIdle();
+        if (m.list === true) { send({ type: 'sessions', sessions: listFor(origin) }); return ws.close(1000, 'list'); }
         const cols = Number.isInteger(m.cols) && m.cols >= 10 && m.cols <= 500 ? m.cols : 80;
         const rows = Number.isInteger(m.rows) && m.rows >= 2 && m.rows <= 200 ? m.rows : 24;
-        try {
-          backend = createBackend({ shell: o.shell, args: o.shellArgs, cwd: o.cwd, env: scrubbedEnv(process.env), cols, rows, usePty: o.usePty });
-        } catch (e) { send({ type: 'error', error: 'spawn_failed' }); return ws.close(1011, 'spawn_failed'); }
-        backend.onData((d) => send({ type: 'output', data: String(d) }));
-        backend.onExit((code) => { send({ type: 'exit', code }); backend = null; ws.close(1000, 'exit'); });
-        return send({ type: 'ready', backend: backend.kind });
+        let resumed = false;
+        if (m.session !== undefined) {
+          const found = typeof m.session === 'string' && /^[0-9a-f]{32}$/.test(m.session) ? live.get(m.session) : null;
+          if (!found || found.dead || found.origin !== origin) return ws.close(4404, 'session_not_found');   // another origin's id looks exactly like an unknown one
+          const previous = found.ws; session = found; session.ws = ws; resumed = true;
+          clearTimeout(session.detachedTimer);
+          if (previous && previous !== ws) { try { previous.close(4409, 'taken_over'); } catch { /* closed */ } }
+          session.backend.resize(cols, rows);
+        } else {
+          const persist = m.persist === true && o.allowPersist;
+          if (live.size >= o.maxSessions) return ws.close(4429, 'too_many_sessions');
+          if (persist && [...live.values()].filter((x) => x.persist && !x.ws).length >= o.maxDetached) return ws.close(4429, 'too_many_detached');
+          try { session = createSession(origin, persist, cols, rows); }
+          catch (e) { send({ type: 'error', error: 'spawn_failed' }); return ws.close(1011, 'spawn_failed'); }
+          session.ws = ws;
+        }
+        authed = true; clearTimeout(authTimer); resetIdle();
+        send({ type: 'ready', backend: session.backend.kind, session: session.persist ? session.id : undefined, persist: session.persist, resumed });
+        if (resumed && session.buf.length) send({ type: 'output', data: session.buf.join(''), replay: true });
+        return;
       }
-      resetIdle();
-      if (m.type === 'input' && typeof m.data === 'string') return backend && backend.write(m.data);
-      if (m.type === 'resize' && Number.isInteger(m.cols) && Number.isInteger(m.rows) && m.cols >= 10 && m.cols <= 500 && m.rows >= 2 && m.rows <= 200) return backend && backend.resize(m.cols, m.rows);
+      resetIdle(); session.lastActive = Date.now();
+      if (m.type === 'input' && typeof m.data === 'string') return session.backend.write(m.data);
+      if (m.type === 'resize' && Number.isInteger(m.cols) && Number.isInteger(m.rows) && m.cols >= 10 && m.cols <= 500 && m.rows >= 2 && m.rows <= 200) return session.backend.resize(m.cols, m.rows);
+      if (m.type === 'end') return endSession(session);
       if (m.type === 'ping') return send({ type: 'pong' });
     });
   }
@@ -175,9 +236,10 @@ function createLocalTerminalServer(opts) {
       });
     },
     get port() { return port; },
-    sessionCount: () => sessions.size,
-    revokeAll() { tokens.clear(); for (const ws of sessions) ws.close(4401, 'revoked'); },
-    close() { for (const ws of sessions) ws.terminate(); wss.close(); return new Promise((r) => server.close(r)); },
+    sessionCount: () => live.size,
+    detachedCount: () => [...live.values()].filter((x) => !x.ws).length,
+    revokeAll() { tokens.clear(); for (const sess of [...live.values()]) { const w = sess.ws; sess.ws = null; endSession(sess); if (w) { try { w.close(4401, 'revoked'); } catch { /* closed */ } } } },
+    close() { for (const sess of [...live.values()]) { const w = sess.ws; sess.ws = null; endSession(sess); if (w) w.terminate(); } wss.close(); return new Promise((r) => server.close(r)); },
   };
 }
 

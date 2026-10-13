@@ -1,6 +1,6 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { CERTIFICATE_PRICE_DOP, checkoutOrder, FIRST_TOKENIZATION_PAYMENT, formatCedula, formatDop, formatUsd, PLAN_PRICES } from './checkout-data';
+import { checkoutOrder, formatCedula, formatUsd, PLAN_PRICES } from './checkout-data';
 import CodecPreview from './CodecPreview';
 import CheckoutFaq from './CheckoutFaq';
 import HashcodLogo from './HashcodLogo';
@@ -52,16 +52,15 @@ export default function EntryCheckout({ onEnter, onVerify, reference = '', busy 
         <div className="hco-header"><button ref={back} type="button" aria-label="Volver" className="hco-back" onClick={onEnter} disabled={busy}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
         </button><Brand /></div>
-        <div className="hco-pricing"><span>Suscribirse a Hashcod Pro</span><div><strong>{formatUsd(yearly ? PLAN_PRICES.yearly : PLAN_PRICES.monthly)}</strong><span>{yearly ? 'por año' : 'por mes'}</span></div><p className="hco-first-payment">Primer pago para tokenizar: <b>{formatUsd(FIRST_TOKENIZATION_PAYMENT)}</b> <small>(pago único)</small></p><p className="hco-first-payment">Certificado PSOT (comprobante de registro): <b>{formatDop(CERTIFICATE_PRICE_DOP)}</b> <small>(por certificado)</small></p></div>
+        <div className="hco-pricing"><span>Suscribirse a Hashcod Pro</span><div><strong>{formatUsd(yearly ? PLAN_PRICES.yearly : PLAN_PRICES.monthly)}</strong><span>{yearly ? 'por año' : 'por mes'}</span></div><p className="hco-first-payment">Incluye primera tokenización y certificado PSOT</p></div>
         <div className="hco-billing" role="group" aria-label="Facturación">
           <button type="button" aria-pressed={!yearly} onClick={() => setYearly(false)}>Mensual</button>
           <button type="button" aria-pressed={yearly} onClick={() => setYearly(true)}>Anual · −20%</button>
         </div>
         <div className="hco-totals"><div><span><strong>Hashcod Pro</strong><small>Acceso completo a la plataforma, IA y almacenamiento en la nube</small></span><span>{order.planAmount}</span></div>
-          <div><span><strong>Primer pago para tokenizar</strong><small>Pago único. Incluye lo que tu caso requiera: verificación internacional (si aplica), asesoría y gastos legales</small></span><span>{order.firstAmount}</span></div>
-          <div className="hco-totals-note"><span><strong>Certificado PSOT</strong><small>Comprobante de registro. Precio por certificado, en pesos dominicanos; no suma al total en dólares</small></span><span>{order.certificateAmount}</span></div>
+          <div><span><strong>Primera tokenización</strong><small>Incluida en Hashcod Pro</small></span><span>Incluida</span></div>
+          <div className="hco-totals-note"><span><strong>Certificado PSOT</strong><small>Comprobante de registro incluido en Hashcod Pro</small></span><span>Incluido</span></div>
           <div><strong>Total a pagar hoy</strong><strong>{order.amount}</strong></div></div>
-        <p className="hco-price-note" role="note">Estos precios y tu pago total son variables, dependen de tu caso y de lo que necesites. No es un precio fijo: un asesor te confirma el monto exacto por WhatsApp antes de que pagues.</p>
         <div className="hco-benefits"><strong>Qué incluye</strong><ul><li>Acceso a la Toolbook</li><li>Permiso de IA y Prueba Sellada de Objeto y Tiempo (PSOT)</li><li>Uso de las Herramientas</li><li>+20 solicitudes /mes <small>(25 solicitudes al mes)</small></li></ul></div>
         <CodecPreview />
         <CheckoutFaq />
@@ -106,3 +105,4 @@ export default function EntryCheckout({ onEnter, onVerify, reference = '', busy 
     </section>
   </div>, document.body);
 }
+

@@ -11,15 +11,15 @@ import './checkout-faq.css';
 const ITEMS = [
   {
     title: '¿Qué recibo al pagar Hashcod Pro?',
-    content: 'Acceso a la Toolbook, permiso de IA, la Prueba Sellada de Objeto y Tiempo (PSOT), uso de las herramientas y 25 solicitudes al mes. La suscripción cuesta US$20 al mes, o US$192 al año con 20 % de descuento. El primer pago para tokenizar es de US$2,000 (pago único).',
+    content: 'Acceso a la Toolbook, permiso de IA, la Prueba Sellada de Objeto y Tiempo (PSOT), uso de las herramientas y 25 solicitudes al mes. La suscripción cuesta US$20 al mes, o US$192 al año con 20 % de descuento. La primera tokenización y el certificado PSOT están incluidos, sin cargos separados.',
   },
   {
-    title: '¿Por qué el primer pago para tokenizar es de US$2,000?',
-    content: 'Es un pago único por el proceso de tu primer objeto. Lo que incluye depende de lo que tu caso requiera: la verificación con una entidad de otro país (si aplica), que cobra por cada trámite; el tiempo de un asesor o abogado dedicado a tu caso; y los gastos legales, de notarización o un seguro (cuando aplican). Antes de que pagues, un asesor te confirma por WhatsApp qué incluye tu caso. Después de este primer pago, la suscripción es de US$20 al mes.',
+    title: '¿La primera tokenización se paga por separado?',
+    content: 'No. La primera tokenización está incluida junto con el acceso a Hashcod Pro y el certificado PSOT por US$20 al mes, o US$192 al año. El total corresponde al plan que elijas, sin cargos separados.',
   },
   {
     title: '¿Cuánto cuesta el certificado PSOT?',
-    content: 'RD$500 por cada certificado, en pesos dominicanos y aparte del primer pago. Es el documento que puedes usar como comprobante de tu registro en Hashcod. Lo emite Hashcod; no es una firma ni un certificado digital cualificado de una entidad autorizada por el INDOTEL.',
+    content: 'El certificado PSOT está incluido en Hashcod Pro, sin un cargo separado. Es el documento que puedes usar como comprobante de tu registro en Hashcod. Lo emite Hashcod; no es una firma ni un certificado digital cualificado de una entidad autorizada por el INDOTEL.',
   },
   {
     title: '¿Cómo funciona el pago?',
@@ -66,3 +66,4 @@ export default function CheckoutFaq() {
     </section>
   );
 }
+

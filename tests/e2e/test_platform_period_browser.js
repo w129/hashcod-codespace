@@ -23,7 +23,7 @@ async function run() {
     if (pathname === '/') {
       res.setHeader('Content-Type', 'text/html');
       res.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; frame-src 'none'; connect-src 'self'");
-      res.end('<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/components/center-empty-state.bundle.css"></head><body><main><div id="d5CenterEmptyStateMount"></div></main><footer></footer><script src="/components/center-empty-state.bundle.js"></script></body></html>'); return;
+      res.end('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/components/center-empty-state.bundle.css"></head><body><main><div id="d5CenterEmptyStateMount"></div></main><footer></footer><script src="/components/center-empty-state.bundle.js"></script></body></html>'); return;
     }
     const file = path.resolve(root, '.' + pathname);
     if (!pathname.startsWith('/components/') || !file.startsWith(root + path.sep) || !fs.existsSync(file) || !['.js', '.css'].includes(path.extname(file))) { res.writeHead(404); res.end(); return; }
@@ -49,12 +49,16 @@ async function run() {
       await page.locator('#hco-cedula').fill('00112345678');
       assert.equal(await page.locator('#hco-cedula').inputValue(), '001-1234567-8');
       const message = async () => new URL(await pay.getAttribute('href')).searchParams.get('text');
-      assert.match(await message(), /Plan: Mensual\nPeríodo: 1 mes/); assert.match(await message(), /Certificado PSOT \(precio por certificado, aparte\): RD\$500.00/); assert.match(await message(), /Primer pago para tokenizar: US\$2,000.00\nTotal: US\$2,020.00/);
+      assert.match(await message(), /Plan: Mensual\nPeríodo: 1 mes/); assert.match(await message(), /Certificado PSOT: incluido/); assert.match(await message(), /Primera tokenización: incluida\nTotal: US\$20\.00/);
+      assert.equal(await pay.textContent(), 'Pagar US$20.00 por WhatsApp');
+      assert.equal(await checkout.locator('.hco-totals > div').last().textContent(), 'Total a pagar hoyUS$20.00');
+      assert.doesNotMatch(await checkout.locator('.hco-summary').textContent(), /US\$2,000|RD\$500/);
       assert.equal(new URL(await pay.getAttribute('href')).pathname, '/18294721257');
       await checkout.getByRole('button', { name: 'Anual · −20%' }).click();
       await checkout.getByRole('group', { name: 'Comprobante fiscal' }).getByRole('button', { name: 'Sí', exact: true }).click();
-      assert.match(await message(), /Plan: Anual\nPeríodo: 1 año/); assert.match(await message(), /Total: US\$2,192.00/); assert.match(await message(), /Comprobante fiscal: Sí/);
-      assert.match(await checkout.locator('.hco-price-note').textContent(), /variables.*no es un precio fijo/is);
+      assert.match(await message(), /Plan: Anual\nPeríodo: 1 año/); assert.match(await message(), /Total: US\$192\.00/);
+      assert.equal(await pay.textContent(), 'Pagar US$192.00 por WhatsApp'); assert.match(await message(), /Comprobante fiscal: Sí/);
+      assert.equal(await checkout.locator('.hco-price-note').count(), 0);
       const requestsBeforeOtp = posts.length;
       await page.locator('#hco-otp').fill('a12345'); assert.equal(await page.locator('#hco-otp').inputValue(), '12345');
       await page.locator('#hco-otp').fill('123456');
@@ -105,3 +109,4 @@ async function run() {
   } finally { await browser?.close(); await new Promise(r => server.close(r)); }
 }
 run().catch(e => { console.error(e); process.exitCode = 1; });
+

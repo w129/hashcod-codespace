@@ -1,6 +1,6 @@
 # Checkout, free session and Hashcod Pro
 
-The checkout follows `Checkout-html (1).zip`. Prices are US$20 monthly / US$192 yearly (20% annual discount) plus a one-time first payment to tokenize of US$2,000, shown as its own line and included in "Total a pagar hoy" and the WhatsApp order, plus RD$500 per PSOT certificate (`CERTIFICATE_PRICE_DOP`), shown separately and never added to the USD total; they live in `PLAN_PRICES` and `FIRST_TOKENIZATION_PAYMENT` in `center-empty-state-build/checkout-data.js`. Benefits: Toolbook, AI permission/certification, tools and +20 requests/month, implemented as **25 requests per UTC calendar month**. Existing BYOK requirements, consent, model budgets, signatures, file access codes and isolation still apply. The free tier exposes presentation, FAQ, plans and administrative sign-in; it grants **zero** Pro requests or tool/cloud/certification permissions.
+The checkout follows `Checkout-html (1).zip`. Hashcod Pro bundles platform access, the first tokenization and the PSOT certificate for US$20 monthly / US$192 yearly (20% annual discount), with no separate tokenization or certificate fees. The selected plan is the full fixed amount in "Total a pagar hoy" and the WhatsApp order. Prices live in `PLAN_PRICES` in `center-empty-state-build/checkout-data.js`. Benefits: Toolbook, AI permission/certification, tools and +20 requests/month, implemented as **25 requests per UTC calendar month**. Existing BYOK requirements, consent, model budgets, signatures, file access codes and isolation still apply. The free tier exposes presentation, FAQ, plans and administrative sign-in; it grants **zero** Pro requests or tool/cloud/certification permissions.
 
 ## Activation and advisor workflow
 
@@ -31,3 +31,4 @@ Verification: `test_subscription_postgres.cjs` runs against isolated CI PostgreS
 ## Storage unlock tokens (Administrar pagos)
 
 When a customer uses up the cloud storage included in their plan, uploads are blocked and the Files window asks them to pay for more. In **Administrar pagos** (after the admin-key sign-in) the **Almacenamiento · token Biscuit** section takes the customer's reference, the amount paid (+10 MiB … +1 GiB) and the same "payment received" confirmation, and shows a Biscuit token to deliver over WhatsApp. It works once; when the customer redeems it, the window replaces it with a new one automatically. Details and security properties: `SHARED_CLOUD_STORAGE.md`.
+

@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "color",
-  "count": 7958,
+  "count": 7974,
   "icons": [
     {
       "id": "alphabet/0-c",
@@ -19012,6 +19012,18 @@
         "512": "/icons8-library/color/512/diy/garden.png"
       },
       "source": "https://icons8.com/icons/set/garden--style-color"
+    },
+    {
+      "id": "diy/grinding-machine",
+      "area": "diy",
+      "name": "grinding-machine",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/diy/grinding-machine.png",
+        "96": "/icons8-library/color/96/diy/grinding-machine.png",
+        "512": "/icons8-library/color/512/diy/grinding-machine.png"
+      },
+      "source": "https://icons8.com/icons/set/grinding-machine--style-color"
     },
     {
       "id": "diy/hammer",
@@ -66294,6 +66306,18 @@
       "source": "https://icons8.com/icons/set/inquiry-skin-type-7--style-color"
     },
     {
+      "id": "profile/join-skin-type-7",
+      "area": "profile",
+      "name": "join-skin-type-7",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/profile/join-skin-type-7.png",
+        "96": "/icons8-library/color/96/profile/join-skin-type-7.png",
+        "512": "/icons8-library/color/512/profile/join-skin-type-7.png"
+      },
+      "source": "https://icons8.com/icons/set/join-skin-type-7--style-color"
+    },
+    {
       "id": "profile/life-cycle-female--v3",
       "area": "profile",
       "name": "life-cycle-female--v3",
@@ -73734,6 +73758,18 @@
       "source": "https://icons8.com/icons/set/bodyboard--style-color"
     },
     {
+      "id": "sports/bouldering-skin-type-1",
+      "area": "sports",
+      "name": "bouldering-skin-type-1",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/sports/bouldering-skin-type-1.png",
+        "96": "/icons8-library/color/96/sports/bouldering-skin-type-1.png",
+        "512": "/icons8-library/color/512/sports/bouldering-skin-type-1.png"
+      },
+      "source": "https://icons8.com/icons/set/bouldering-skin-type-1--style-color"
+    },
+    {
       "id": "sports/bouldering-skin-type-2",
       "area": "sports",
       "name": "bouldering-skin-type-2",
@@ -74226,6 +74262,18 @@
       "source": "https://icons8.com/icons/set/climbing-shoes--style-color"
     },
     {
+      "id": "sports/climbing-skin-type-1",
+      "area": "sports",
+      "name": "climbing-skin-type-1",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/sports/climbing-skin-type-1.png",
+        "96": "/icons8-library/color/96/sports/climbing-skin-type-1.png",
+        "512": "/icons8-library/color/512/sports/climbing-skin-type-1.png"
+      },
+      "source": "https://icons8.com/icons/set/climbing-skin-type-1--style-color"
+    },
+    {
       "id": "sports/climbing-skin-type-2",
       "area": "sports",
       "name": "climbing-skin-type-2",
@@ -74236,6 +74284,18 @@
         "512": "/icons8-library/color/512/sports/climbing-skin-type-2.png"
       },
       "source": "https://icons8.com/icons/set/climbing-skin-type-2--style-color"
+    },
+    {
+      "id": "sports/climbing-skin-type-3",
+      "area": "sports",
+      "name": "climbing-skin-type-3",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/sports/climbing-skin-type-3.png",
+        "96": "/icons8-library/color/96/sports/climbing-skin-type-3.png",
+        "512": "/icons8-library/color/512/sports/climbing-skin-type-3.png"
+      },
+      "source": "https://icons8.com/icons/set/climbing-skin-type-3--style-color"
     },
     {
       "id": "sports/climbing-skin-type-4",
@@ -78988,6 +79048,18 @@
         "512": "/icons8-library/color/512/sports/tennis-player-skin-type-2.png"
       },
       "source": "https://icons8.com/icons/set/tennis-player-skin-type-2--style-color"
+    },
+    {
+      "id": "sports/tennis-player-skin-type-3",
+      "area": "sports",
+      "name": "tennis-player-skin-type-3",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/sports/tennis-player-skin-type-3.png",
+        "96": "/icons8-library/color/96/sports/tennis-player-skin-type-3.png",
+        "512": "/icons8-library/color/512/sports/tennis-player-skin-type-3.png"
+      },
+      "source": "https://icons8.com/icons/set/tennis-player-skin-type-3--style-color"
     },
     {
       "id": "sports/tennis-player-skin-type-4",
@@ -89478,6 +89550,18 @@
       "source": "https://icons8.com/icons/set/acting-skills--style-color"
     },
     {
+      "id": "users/actor-skin-type-1",
+      "area": "users",
+      "name": "actor-skin-type-1",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/users/actor-skin-type-1.png",
+        "96": "/icons8-library/color/96/users/actor-skin-type-1.png",
+        "512": "/icons8-library/color/512/users/actor-skin-type-1.png"
+      },
+      "source": "https://icons8.com/icons/set/actor-skin-type-1--style-color"
+    },
+    {
       "id": "users/actor-skin-type-2",
       "area": "users",
       "name": "actor-skin-type-2",
@@ -89500,6 +89584,18 @@
         "512": "/icons8-library/color/512/users/actor-skin-type-3.png"
       },
       "source": "https://icons8.com/icons/set/actor-skin-type-3--style-color"
+    },
+    {
+      "id": "users/actor-skin-type-4",
+      "area": "users",
+      "name": "actor-skin-type-4",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/users/actor-skin-type-4.png",
+        "96": "/icons8-library/color/96/users/actor-skin-type-4.png",
+        "512": "/icons8-library/color/512/users/actor-skin-type-4.png"
+      },
+      "source": "https://icons8.com/icons/set/actor-skin-type-4--style-color"
     },
     {
       "id": "users/actor-skin-type-5",
@@ -89536,6 +89632,18 @@
         "512": "/icons8-library/color/512/users/actress-skin-type-2.png"
       },
       "source": "https://icons8.com/icons/set/actress-skin-type-2--style-color"
+    },
+    {
+      "id": "users/actress-skin-type-3",
+      "area": "users",
+      "name": "actress-skin-type-3",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/users/actress-skin-type-3.png",
+        "96": "/icons8-library/color/96/users/actress-skin-type-3.png",
+        "512": "/icons8-library/color/512/users/actress-skin-type-3.png"
+      },
+      "source": "https://icons8.com/icons/set/actress-skin-type-3--style-color"
     },
     {
       "id": "users/actress-skin-type-4",
@@ -89874,6 +89982,18 @@
       "source": "https://icons8.com/icons/set/architect-skin-type-2--style-color"
     },
     {
+      "id": "users/architect-skin-type-3",
+      "area": "users",
+      "name": "architect-skin-type-3",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/users/architect-skin-type-3.png",
+        "96": "/icons8-library/color/96/users/architect-skin-type-3.png",
+        "512": "/icons8-library/color/512/users/architect-skin-type-3.png"
+      },
+      "source": "https://icons8.com/icons/set/architect-skin-type-3--style-color"
+    },
+    {
       "id": "users/architect-skin-type-4",
       "area": "users",
       "name": "architect-skin-type-4",
@@ -89884,6 +90004,18 @@
         "512": "/icons8-library/color/512/users/architect-skin-type-4.png"
       },
       "source": "https://icons8.com/icons/set/architect-skin-type-4--style-color"
+    },
+    {
+      "id": "users/architect-skin-type-5",
+      "area": "users",
+      "name": "architect-skin-type-5",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/users/architect-skin-type-5.png",
+        "96": "/icons8-library/color/96/users/architect-skin-type-5.png",
+        "512": "/icons8-library/color/512/users/architect-skin-type-5.png"
+      },
+      "source": "https://icons8.com/icons/set/architect-skin-type-5--style-color"
     },
     {
       "id": "users/arms-up--v2",
@@ -89908,6 +90040,18 @@
         "512": "/icons8-library/color/512/users/artist--v2.png"
       },
       "source": "https://icons8.com/icons/set/artist--v2--style-color"
+    },
+    {
+      "id": "users/artist-skin-type-1",
+      "area": "users",
+      "name": "artist-skin-type-1",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/users/artist-skin-type-1.png",
+        "96": "/icons8-library/color/96/users/artist-skin-type-1.png",
+        "512": "/icons8-library/color/512/users/artist-skin-type-1.png"
+      },
+      "source": "https://icons8.com/icons/set/artist-skin-type-1--style-color"
     },
     {
       "id": "users/artist-skin-type-2",
@@ -92874,6 +93018,18 @@
       "source": "https://icons8.com/icons/set/population-return--style-color"
     },
     {
+      "id": "users/postman-skin-type-1",
+      "area": "users",
+      "name": "postman-skin-type-1",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/users/postman-skin-type-1.png",
+        "96": "/icons8-library/color/96/users/postman-skin-type-1.png",
+        "512": "/icons8-library/color/512/users/postman-skin-type-1.png"
+      },
+      "source": "https://icons8.com/icons/set/postman-skin-type-1--style-color"
+    },
+    {
       "id": "users/postman-skin-type-2",
       "area": "users",
       "name": "postman-skin-type-2",
@@ -93918,6 +94074,30 @@
       "source": "https://icons8.com/icons/set/unisex-skin-type-5--style-color"
     },
     {
+      "id": "users/waitress-skin-type-1",
+      "area": "users",
+      "name": "waitress-skin-type-1",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/users/waitress-skin-type-1.png",
+        "96": "/icons8-library/color/96/users/waitress-skin-type-1.png",
+        "512": "/icons8-library/color/512/users/waitress-skin-type-1.png"
+      },
+      "source": "https://icons8.com/icons/set/waitress-skin-type-1--style-color"
+    },
+    {
+      "id": "users/waitress-skin-type-3",
+      "area": "users",
+      "name": "waitress-skin-type-3",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/users/waitress-skin-type-3.png",
+        "96": "/icons8-library/color/96/users/waitress-skin-type-3.png",
+        "512": "/icons8-library/color/512/users/waitress-skin-type-3.png"
+      },
+      "source": "https://icons8.com/icons/set/waitress-skin-type-3--style-color"
+    },
+    {
       "id": "users/waitress-skin-type-4",
       "area": "users",
       "name": "waitress-skin-type-4",
@@ -93928,6 +94108,18 @@
         "512": "/icons8-library/color/512/users/waitress-skin-type-4.png"
       },
       "source": "https://icons8.com/icons/set/waitress-skin-type-4--style-color"
+    },
+    {
+      "id": "users/waitress-skin-type-5",
+      "area": "users",
+      "name": "waitress-skin-type-5",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/users/waitress-skin-type-5.png",
+        "96": "/icons8-library/color/96/users/waitress-skin-type-5.png",
+        "512": "/icons8-library/color/512/users/waitress-skin-type-5.png"
+      },
+      "source": "https://icons8.com/icons/set/waitress-skin-type-5--style-color"
     },
     {
       "id": "users/waitress",

@@ -77,6 +77,7 @@ jobs:
 
       - name: Build drawDB (AGPL-3.0) for the desktop package
         working-directory: third_party/drawdb
+        shell: bash
         run: |
           npm ci --no-audit --no-fund --ignore-scripts
           DRAWDB_BASE=/apps/drawdb/ sh scripts/build.sh ../../apps/drawdb
@@ -129,6 +130,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'File format preview checks failed.' }
           node tests/e2e/test_checkout_access.cjs
           if ($LASTEXITCODE -ne 0) { throw 'Free checkout session checks failed.' }
+          node tests/test_checkout_order.mjs
+          if ($LASTEXITCODE -ne 0) { throw 'Bundled checkout price checks failed.' }
 
       - name: Build first-screen menu and current-date calendar
         working-directory: first-screen-branched-menu-build

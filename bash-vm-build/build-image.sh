@@ -22,8 +22,17 @@ cp "$WORK/bzImage" "$OUT/bzImage"
 APK=$(curl -fsS "$ALPINE/main/x86_64/" | grep -o 'apk-tools-static-[0-9a-z._-]*\.apk' | sort -u | tail -1)
 curl -fsSL -o "$WORK/apk.apk" "$ALPINE/main/x86_64/$APK"
 mkdir "$WORK/tools" && tar -xzf "$WORK/apk.apk" -C "$WORK/tools" 2>/dev/null
+# apk requires usermode for an unprivileged staging database, but rejects it as root.
+# The initramfs archives below normalize ownership to root in either build environment.
+apk_install() {
+  if [ "$(id -u)" -eq 0 ]; then
+    "$WORK/tools/sbin/apk.static" "$@"
+  else
+    "$WORK/tools/sbin/apk.static" --usermode "$@"
+  fi
+}
 R="$WORK/rootfs"; mkdir "$R"
-"$WORK/tools/sbin/apk.static" --root "$R" --arch x86 --initdb --no-scripts --no-cache --allow-untrusted -X "$ALPINE/main" -X "$ALPINE/community" \
+apk_install --root "$R" --arch x86 --initdb --no-scripts --no-cache --allow-untrusted -X "$ALPINE/main" -X "$ALPINE/community" \
   add alpine-baselayout busybox musl-utils bash coreutils grep sed gawk findutils less ncurses ncurses-terminfo-base readline git nano procps-ng
 # --no-scripts skips busybox's post-install: create its applet links from the list it ships
 while read -r p; do [ -e "$R$p" ] || { mkdir -p "$R$(dirname "$p")"; ln -s /bin/busybox "$R$p"; }; done < "$R/etc/busybox-paths.d/busybox"
@@ -44,7 +53,7 @@ node "$HERE/tools/catalog.mjs" "$R/root/.bash_it" "$OUT/catalog.json"
 # optional development pack (python3, make, a small C compiler): only the files that the base image does not already have, as a second
 # initramfs that the page appends when the user turns the pack on (the kernel unpacks concatenated archives in order)
 D="$WORK/devroot"; cp -a "$R" "$D"
-"$WORK/tools/sbin/apk.static" --root "$D" --arch x86 --no-scripts --no-cache --allow-untrusted -X "$ALPINE/main" -X "$ALPINE/community" add python3 make tcc tcc-libs-static musl-dev >/dev/null
+apk_install --root "$D" --arch x86 --no-scripts --no-cache --allow-untrusted -X "$ALPINE/main" -X "$ALPINE/community" add python3 make tcc tcc-libs-static musl-dev >/dev/null
 ln -s . "$D/usr/lib/i386-linux-gnu"      # tcc looks for the C runtime (crt1.o) in the Debian-style multiarch folder: point it at musl-dev
 rm -rf "$D/var/cache" "$D/usr/share/man" "$D/usr/share/doc" "$D/usr/share/info"
 for py in "$D"/usr/lib/python3*; do rm -rf "$py/test" "$py/idlelib" "$py/tkinter" "$py/turtledemo" "$py/lib2to3" "$py/ensurepip" "$py/pydoc_data" "$py/unittest/test" "$py/config-"*; done
@@ -59,3 +68,4 @@ find "$D/usr/lib" -name __pycache__ -type d -prune -exec rm -rf {} + 2>/dev/null
 (cd "$R" && find . | cpio -o -H newc --owner=0:0 | gzip -9 > "$OUT/rootfs.cpio.gz")
 ( cd "$OUT" && sha256sum bzImage rootfs.cpio.gz devpack.cpio.gz > SHA256SUMS )
 ls -l "$OUT"
+

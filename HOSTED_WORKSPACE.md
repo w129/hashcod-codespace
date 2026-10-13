@@ -48,3 +48,7 @@ El disco se vigila cada 50 ms mientras el comando corre; al superar la cuota se 
 - **Linux solamente:** en Windows (edición de escritorio) y donde falte bubblewrap o los espacios de nombres de usuario, reporta «no disponible».
 - **Sin interfaz todavía:** solo API. El Bash del navegador y el agente local siguen siendo las opciones con interfaz.
 - Verificado con bubblewrap 0.9.0 en Linux (`php tests/security/test-hosted-workspace.php`, 38 comprobaciones con sandboxes reales, incluidas pruebas de mutación: sin `--unshare-all`, sin `--clearenv`, sin directorio por cuenta, sin tope de salida o de memoria las pruebas fallan). **No probado en Railway.**
+
+## Resultado en Railway (2026-10-13)
+
+**No disponible en el servicio actual.** En la consola de `hashcod-codespace-1`, como `l8user`: `bwrap: Creating new namespace failed: Permission denied` (la carpeta de trabajo sí era escribible). El entorno de ejecución de Railway no permite crear espacios de nombres de usuario a un proceso sin privilegios, y bubblewrap los necesita. `hwAvailable()` devuelve `sandbox_probe_failed` y la función **no ejecuta nada** (comportamiento seguro). Lo mismo le ocurre a `execution-security.php`, que usa el mismo mecanismo. Para usarla hace falta un host Linux donde los espacios de nombres de usuario estén permitidos (un VPS o servidor propio); en ese caso las mismas pruebas aplican y el flujo es: `L8_HOSTED_WORKSPACE=1`, `gosu <usuario> php scripts/workspace-diagnose.php` debe terminar con `{"ok":true}`.

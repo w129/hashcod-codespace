@@ -71,7 +71,7 @@ if (!headers_sent()) {
     <title>Hashcod codespace</title>
     <meta name="description" content="Hashcod codespace — plataforma de códigospace con terminal, toolkit, gateway y herramientas en el navegador.">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://l8-codespace-1.onrender.com/">
+    <link rel="canonical" href="https://hashcodcodespace.dev/">
     <script>window.L8_BASE_PATH = <?php echo json_encode($L8_BASE, JSON_UNESCAPED_SLASHES); ?>;</script>
     <base href="<?php echo htmlspecialchars($L8_BASE, ENT_QUOTES, 'UTF-8'); ?>">
     <link rel="icon" href="favicon.svg?v=10" type="image/svg+xml">

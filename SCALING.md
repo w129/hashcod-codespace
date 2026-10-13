@@ -45,4 +45,4 @@ Orden recomendado: (1) medir con `k6`; (2) `L8_PHP_WORKERS` en una sola instanci
 
 ## Monitoreo
 
-`.github/workflows/uptime.yml` comprueba `https://hashcodcodespace.dev/healthz` y `/` cada 10 minutos (200 en menos de 8 s, 3 intentos); si falla, GitHub avisa al dueño del repo. `keepalive.yml` apunta al servicio antiguo de Render y no vigila producción.
+`.github/workflows/uptime.yml` comprueba `https://hashcodcodespace.dev/healthz` y `/` cada 10 minutos (200 en menos de 8 s, 3 intentos); si falla, GitHub avisa al dueño del repo. `keepalive.yml` ahora apunta a Railway (dominio y origen `*.up.railway.app`) y también falla si alguno no responde 200.

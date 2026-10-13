@@ -1,6 +1,6 @@
 name: uptime-hashcodcodespace-dev
 # Comprueba la producción actual cada 10 min. Si falla, GitHub avisa por correo al dueño del repo (workflow fallido).
-# (keepalive.yml solo despierta el servicio antiguo de Render; este vigila hashcodcodespace.dev.)
+# (keepalive.yml toca robots/sitemap/raíz en el dominio y en el origen Railway; este mide /healthz y la latencia.)
 on:
   schedule:
     - cron: '*/10 * * * *'

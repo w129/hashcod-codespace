@@ -1,18 +1,27 @@
-name: keepalive-render
+name: keepalive-railway
 on:
   schedule:
     # Cada 10 min (GitHub puede retrasar crons en repos free)
     - cron: '*/10 * * * *'
   workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   ping:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - name: Wake Render + touch SEO files
+      - name: Touch SEO files and root on Railway (custom domain + direct Railway origin)
         run: |
           set -e
           UA='l8-codespace-keepalive'
-          for path in /robots.txt /sitemap.xml /; do
-            code=$(curl -sS -o /dev/null -w '%{http_code}' -A "$UA" --max-time 60 "https://l8-codespace-1.onrender.com${path}" || echo 000)
-            echo "$path -> $code"
+          fail=0
+          # El dominio pasa por el edge; el origen *.up.railway.app permite distinguir si falla el servicio o el dominio.
+          for host in https://hashcodcodespace.dev https://hashcod-codespace-1-production.up.railway.app; do
+            for path in /robots.txt /sitemap.xml /; do
+              code=$(curl -sS -o /dev/null -w '%{http_code}' -A "$UA" --max-time 60 "${host}${path}" || echo 000)
+              echo "${host}${path} -> $code"
+              [ "$code" = "200" ] || fail=1
+            done
           done
+          exit $fail

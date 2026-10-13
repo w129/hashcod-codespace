@@ -119,6 +119,7 @@ if ($key === '') {
 }
 
 if (session_status() !== PHP_SESSION_ACTIVE) {
+    sharedStateUseSessions((int) ini_get('session.gc_maxlifetime') ?: 1440);   // con REDIS_URL, el cupón sobrevive entre instancias
     @session_start([
         'use_strict_mode' => 1,
         'cookie_httponly' => 1,

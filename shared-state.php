@@ -168,3 +168,79 @@ function sharedStateIncr(string $ns, string $key, int $step, int $ttlSeconds): ?
     $v = sharedStateTry(fn(HashcodRedis $r) => $r->command(['EVAL', $script, '1', sharedStateKey($ns, $key), (string)$step, (string)max(1, $ttlSeconds)]));
     return is_int($v) ? $v : null;
 }
+
+/**
+ * PHP sessions in Redis, so a session started on one instance is valid on all of them.
+ * Keeps PHP's file-session semantics: the session is locked while a request holds it (concurrent requests of one
+ * session don't lose each other's writes), strict mode works (validateId) and the TTL slides with use.
+ */
+final class HashcodRedisSessions implements SessionHandlerInterface, SessionUpdateTimestampHandlerInterface {
+    private ?string $lockKey = null;
+    private string $lockToken = '';
+
+    public function __construct(private int $ttl) {}
+
+    private static function key(string $id): string { return sharedStateKey('sess', $id); }
+
+    public function open(string $path, string $name): bool { return true; }
+    public function close(): bool { $this->unlock(); return true; }
+
+    private function lock(string $id): void {
+        $this->lockKey = sharedStateKey('sesslock', $id);
+        $this->lockToken = bin2hex(random_bytes(8));
+        $deadline = microtime(true) + 3.0;
+        do {
+            $res = sharedStateTry(fn(HashcodRedis $r) => $r->command(['SET', $this->lockKey, $this->lockToken, 'NX', 'EX', '20']));
+            if ($res === 'OK') return;
+            if ($res === sharedStateUnavailable()) break;
+            usleep(15000);
+        } while (microtime(true) < $deadline);
+        $this->lockKey = null;   // could not lock (timeout / Redis down): continue unlocked rather than hang the request
+    }
+
+    private function unlock(): void {
+        if ($this->lockKey === null) return;
+        $key = $this->lockKey; $token = $this->lockToken; $this->lockKey = null;
+        sharedStateTry(fn(HashcodRedis $r) => $r->command(['EVAL', "if redis.call('GET', KEYS[1]) == ARGV[1] then return redis.call('DEL', KEYS[1]) end return 0", '1', $key, $token]));
+    }
+
+    public function read(string $id): string|false {
+        $this->lock($id);
+        $v = sharedStateTry(fn(HashcodRedis $r) => $r->command(['GET', self::key($id)]));
+        return is_string($v) ? $v : '';
+    }
+
+    public function write(string $id, string $data): bool {
+        $res = sharedStateTry(fn(HashcodRedis $r) => $r->command(['SET', self::key($id), $data, 'EX', (string)max(1, $this->ttl)]));
+        $this->unlock();
+        return $res === 'OK';
+    }
+
+    public function destroy(string $id): bool {
+        sharedStateTry(fn(HashcodRedis $r) => $r->command(['DEL', self::key($id)]));
+        $this->unlock();
+        return true;
+    }
+
+    public function gc(int $max_lifetime): int|false { return 0; }   // Redis expires keys by itself
+
+    public function validateId(string $id): bool {
+        return sharedStateTry(fn(HashcodRedis $r) => $r->command(['EXISTS', self::key($id)])) === 1;
+    }
+
+    public function updateTimestamp(string $id, string $data): bool {
+        sharedStateTry(fn(HashcodRedis $r) => $r->command(['EXPIRE', self::key($id), (string)max(1, $this->ttl)]));
+        $this->unlock();
+        return true;
+    }
+}
+
+/**
+ * Call BEFORE session_start(). Returns true when sessions now live in Redis; false = keep PHP's default (files), e.g. no
+ * REDIS_URL or Redis unreachable right now. Never changes the cookie, its name or its flags.
+ */
+function sharedStateUseSessions(int $ttlSeconds): bool {
+    if (!sharedStateConfigured() || session_status() === PHP_SESSION_ACTIVE) return false;
+    if (sharedStateTry(fn(HashcodRedis $r) => $r->command(['PING'])) !== 'PONG') return false;
+    return session_set_save_handler(new HashcodRedisSessions($ttlSeconds), true);
+}

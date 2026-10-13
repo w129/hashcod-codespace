@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/desktop-runtime.php';
 require_once __DIR__ . '/secrets.php';
+require_once __DIR__ . '/shared-state.php';
 
 const ADMIN_DEVICE_RP = 'hashcodcodespace.dev';
 const ADMIN_DEVICE_ORIGIN = 'https://' . ADMIN_DEVICE_RP;
@@ -65,7 +66,8 @@ function adminSession(): void {
     ini_set('session.use_strict_mode', '1');
     ini_set('session.use_only_cookies', '1');
     ini_set('session.gc_maxlifetime', '900');
-    session_save_path($dir);
+    // Con REDIS_URL la sesión administrativa vale en todas las instancias; si no, archivos locales como siempre.
+    if (!sharedStateUseSessions(900)) session_save_path($dir);
 
     $desktop = hashcodDesktopEnabled();
     session_name($desktop ? 'hashcod_desktop_admin' : '__Host-hashcod_admin');

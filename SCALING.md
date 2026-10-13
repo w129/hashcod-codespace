@@ -46,6 +46,7 @@ El limitador de tasa y los bloqueos de IP guardan estado en archivos (no en memo
 | Anti-replay de desafíos ML-DSA (`mldsaConsumeJti`) | `SET NX EX`: solo una instancia gana. |
 | Límites de tasa (pasan por la capa `cache.php`) | Contador atómico global (`INCRBY` + `EXPIRE` en un script Lua). |
 | Bloqueos de IP | Se escriben también en Redis; cualquier instancia los ve. |
+| Sesiones PHP (administrador, cupones) | En Redis, ver abajo. |
 | Caché (`l8Cache*`) | Compartida. |
 
 Si Redis no responde, se abre un circuito de 10 s (las peticiones no esperan el timeout) y cada instancia degrada a su estado local, salvo con `L8_SHARED_STATE_STRICT=1`: entonces el anti-replay **rechaza** el desafío (más seguro con varias réplicas, pero una caída de Redis bloquea los accesos).
@@ -61,12 +62,12 @@ Probado (`php tests/security/test-shared-state.php`, 28 comprobaciones con un `r
 | Estado | Situación |
 |---|---|
 | `constancia/` (SQLite + `issuer.seed`) | SQLite admite un solo escritor: numeración y libro se romperían con dos réplicas. Necesita Postgres o una sola instancia. **Pendiente.** |
-| `admin-sessions` (sesiones PHP en archivos) | Sesión válida solo en la réplica que la creó, salvo afinidad de sesión. **Pendiente.** (Las sesiones de acciones PQC son cookies selladas con HMAC: sin estado local, pero exigen el mismo secreto en todas las instancias.) |
+| Sesiones PHP (administrador y cupones) | **Resuelto con Redis** (`sharedStateUseSessions`): la sesión vale en todas las instancias, con bloqueo por sesión (sin escrituras perdidas), modo estricto, TTL deslizante y respaldo a archivos si Redis cae. Prueba: `php tests/security/test-shared-state-sessions.php` (10 comprobaciones; con control sin Redis y prueba de mutación del bloqueo). Las sesiones de acciones PQC son cookies selladas con HMAC: sin estado local, pero exigen el mismo secreto en todas las instancias. |
 | `security/vault.enc`, `.vault_master`, `hashcod_keys` | Secretos y llaves por instancia. **Pendiente.** |
 | `device_usage`, `durable_objects`, `sync_queue`, `diagram`, `tiptap`, `drawdb-share` | Datos de usuario que deben ser compartidos. **Pendiente.** |
 | `repos`, `libreoffice`, cachés | Aceptable por instancia (se regeneran). |
 
-Orden recomendado: (1) `REDIS_URL` + `L8_PHP_WORKERS` en una sola instancia; (2) sesiones de administrador y constancias a un almacén compartido; (3) datos de usuario; (4) solo entonces 2+ réplicas; (5) PHP-FPM.
+Orden recomendado: (1) `REDIS_URL` + `L8_PHP_WORKERS` en una sola instancia; (2) constancias a Postgres (el proyecto de Railway ya tiene un servicio Postgres; la imagen necesita `pdo_pgsql` y portar el SQL, que usa `AUTOINCREMENT`, triggers `RAISE(ABORT)` y `BEGIN IMMEDIATE`); (3) datos de usuario; (4) solo entonces 2+ réplicas; (5) PHP-FPM.
 
 ## Monitoreo
 

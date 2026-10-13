@@ -75,6 +75,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends redis-server
           sudo systemctl stop redis-server || true
           php tests/security/test-shared-state.php
+          php tests/security/test-shared-state-sessions.php
 
       - name: Verify git clone target guard
         run: php tests/security/test-git-remote-guard.php

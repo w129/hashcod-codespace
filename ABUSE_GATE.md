@@ -34,6 +34,12 @@ Inundación de peticiones, ráfaga solo-API sin cargar páginas, 404 repetidos y
 ## Gestión (COBIT 4.1)
 La fase se gestiona con los 34 procesos de COBIT 4.1: ver `COBIT_GATE.md` y `php scripts/gate.php cobit`. Cada regla indica los procesos que sirve.
 
+## Red neuronal (SwiGLU / GELU / ReLU)
+`abuse-gate-nn.php`: una red feed-forward en PHP puro (sin dependencias) sobre 10 características derivadas de los contadores de la IP (volumen de peticiones, proporción API/páginas, 404, límites de tasa, fallos de entrada, trampa honeypot, rutas sondeadas, navegadores distintos). Capa oculta ReLU, GELU o SwiGLU (por defecto SwiGLU, 8 neuronas) y salida p(abuso) en [0,1]. Modelo en `config/abuse-gate-model.json`; entrenamiento offline con `php scripts/gate-train.php --synthetic` (o `--from-log` con datos reales).
+- **Es una señal, no la decisión.** En `config/abuse-gate-rules.json` la regla `neural_score` está en **modo sombra** (`"shadow": true`): se calcula y se registra con sus características, pero suma 0 puntos. Si la activas (`"shadow": false`) solo puede **sumar** hasta `max_points` (30) y la validación rechaza un tope que alcance el umbral de bloqueo: no puede bloquear una IP por sí sola ni bajar una puntuación. Un modelo ausente o inválido no tiene efecto (falla abierta).
+- **Qué aprendió el modelo incluido:** se entrenó con visitantes sintéticos etiquetados por las reglas actuales (destilación): aproxima las reglas (≈94 % de acuerdo en datos de prueba sintéticos), **no aporta información nueva**. Su valor llega al reentrenarlo con decisiones reales (`--from-log`, que se niega a entrenar con menos de 200 muestras o 20 marcadas) y compararlo en sombra con las reglas antes de activarlo.
+- Coste medido: unas decenas de microsegundos por inferencia; solo corre al reevaluar una IP (la decisión se cachea 10 s).
+
 ## Mitigaciones incorporadas
 - **IPv6**: toda la /64 cuenta como un único visitante (un equipo posee su /64; rotar dentro de ella no reinicia el historial). IPv4 mapeada = IPv4.
 - **Redes compartidas (NAT/CGNAT/oficinas)**: la regla `shared_network` resta puntos cuando tras una IP hay ≥ 4 navegadores distintos, salvo que exista una señal dura (honeypot, fallos de entrada).

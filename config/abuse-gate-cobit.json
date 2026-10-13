@@ -156,6 +156,10 @@
     {
      "type": "rule",
      "ref": "shared_network"
+    },
+    {
+     "type": "rule",
+     "ref": "neural_score"
     }
    ]
   },
@@ -424,6 +428,18 @@
     {
      "type": "rule",
      "ref": "verified_human"
+    },
+    {
+     "type": "rule",
+     "ref": "neural_score"
+    },
+    {
+     "type": "file",
+     "ref": "abuse-gate-nn.php"
+    },
+    {
+     "type": "test",
+     "ref": "tests/security/test-abuse-gate-nn.php"
     }
    ]
   },

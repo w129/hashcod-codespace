@@ -207,6 +207,19 @@
         "PO9",
         "DS1"
       ]
+    },
+    {
+      "id": "neural_score",
+      "type": "neural",
+      "label": "Modelo neuronal (SwiGLU) sobre los contadores de la IP",
+      "model": "config/abuse-gate-model.json",
+      "shadow": true,
+      "min_prob": 0.6,
+      "max_points": 30,
+      "cobit": [
+        "DS5",
+        "PO9"
+      ]
     }
   ],
   "slo": {

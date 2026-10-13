@@ -34,7 +34,10 @@ function gateValidRules($r): bool {
     if (!is_array($r) || !isset($r['thresholds']['challenge'], $r['thresholds']['block'], $r['rules']) || !is_array($r['rules'])) return false;
     if (!is_numeric($r['thresholds']['challenge']) || !is_numeric($r['thresholds']['block']) || $r['thresholds']['challenge'] >= $r['thresholds']['block']) return false;
     foreach ($r['rules'] as $rule) {
-        if (!is_array($rule) || !preg_match('/^[a-z0-9_]{1,40}$/', (string)($rule['id'] ?? '')) || !in_array($rule['type'] ?? '', ['count', 'ratio', 'distinct_paths', 'heuristic', 'verified_human', 'clean_history', 'shared_network'], true)) return false;
+        if (!is_array($rule) || !preg_match('/^[a-z0-9_]{1,40}$/', (string)($rule['id'] ?? '')) || !in_array($rule['type'] ?? '', ['count', 'ratio', 'distinct_paths', 'heuristic', 'verified_human', 'clean_history', 'shared_network', 'neural'], true)) return false;
+        if ($rule['type'] === 'neural' && (!isset($rule['model'], $rule['min_prob'], $rule['max_points']) || !is_string($rule['model']) || !preg_match('#^config/[A-Za-z0-9_.-]+\.json$#', $rule['model'])
+            || !is_numeric($rule['min_prob']) || $rule['min_prob'] <= 0 || $rule['min_prob'] >= 1 || !is_int($rule['max_points']) || $rule['max_points'] < 0
+            || $rule['max_points'] >= $r['thresholds']['block'])) return false;   // the net can never reach the block threshold on its own
         foreach ($rule['cobit'] ?? [] as $c) if (!is_string($c) || !preg_match('/^(PO|AI|DS|ME)\d{1,2}$/', $c)) return false;
         foreach ($rule['tiers'] ?? [] as $t) if (!isset($t['min'], $t['points']) || !is_numeric($t['min']) || !is_numeric($t['points'])) return false;
     }
@@ -214,6 +217,16 @@ function gateEvaluate(string $ip, ?string $ua = null, ?array $rules = null, arra
                 $hard = array_intersect(array_column($reasons, 'id'), (array)($rule['unless'] ?? []));
                 if (!$hard && ($u = gateDistinctUas($h)) >= ($rule['min_user_agents'] ?? 4)) $add($rule, (int)$rule['points'], $u . ' user-agents');
                 break;
+            case 'neural':   // learned signal over the same counters; shadow = computed and logged only. Never subtracts, capped below the block threshold.
+                require_once __DIR__ . '/abuse-gate-nn.php';
+                $model = nnLoadModel(__DIR__ . '/' . $rule['model']);
+                if ($model === null) break;
+                $x = nnFeatures(nnCountsFromCache($h)); $pr = nnForward($model, $x);
+                $shadow = !array_key_exists('shadow', $rule) || $rule['shadow'] !== false;
+                $pts = $shadow ? 0 : nnPoints($pr, (float)$rule['min_prob'], (int)$rule['max_points']);
+                $score += $pts;
+                $reasons[] = ['id' => $rule['id'], 'label' => (string)($rule['label'] ?? $rule['id']), 'points' => $pts, 'value' => ['p' => round($pr, 4), 'shadow' => $shadow, 'x' => array_map(fn($v) => round($v, 4), $x)], 'cobit' => (array)($rule['cobit'] ?? [])];
+                break;
             case 'clean_history':
                 if (l8CacheGet("g:bad:$h") === null && ($d = gateCleanDays($h)) >= ($rule['min_days'] ?? 3)) $add($rule, (int)$rule['points'], $d);
                 break;
@@ -242,6 +255,7 @@ function gateEnter(string $ip, string $uri, string $mode = 'web', ?string $ua = 
             $dec = gateEvaluate($ip, $ua);
             gateMetric('evaluated'); gateMetric($dec['action']);
             l8CacheSet("g:dec:$h", $dec, 10);
+            if ($dec['action'] === 'allow' && in_array('neural_score', array_column($dec['reasons'], 'id'), true) && random_int(1, 200) === 1) gateLog($h, $dec, $gm, $mode);   // a sample of normal traffic, so retraining has negatives
             if ($dec['action'] !== 'allow') {
                 l8CacheSet("g:bad:$h", 1, 7 * 86400);
                 if (l8CacheGet("g:logged:$h") !== $dec['action']) { l8CacheSet("g:logged:$h", $dec['action'], 60); gateLog($h, $dec, $gm, $mode); }

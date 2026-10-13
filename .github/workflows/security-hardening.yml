@@ -99,7 +99,9 @@ jobs:
           php tests/security/test-shared-state-sessions.php
 
       - name: Verify entry gate (IP-only history, rules, observe/enforce, privacy, Redis sharing)
-        run: php tests/security/test-abuse-gate.php
+        run: |
+          php tests/security/test-abuse-gate.php
+          php tests/security/test-abuse-gate-nn.php
 
       - name: Verify entry gate across replicas (real Redis, separate processes)
         run: php tests/security/test-abuse-gate-replicas.php

@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "color",
-  "count": 7983,
+  "count": 7984,
   "icons": [
     {
       "id": "alphabet/0-c",
@@ -11548,6 +11548,18 @@
         "512": "/icons8-library/color/512/clothing/black-hat.png"
       },
       "source": "https://icons8.com/icons/set/black-hat--style-color"
+    },
+    {
+      "id": "clothing/boots",
+      "area": "clothing",
+      "name": "boots",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/clothing/boots.png",
+        "96": "/icons8-library/color/96/clothing/boots.png",
+        "512": "/icons8-library/color/512/clothing/boots.png"
+      },
+      "source": "https://icons8.com/icons/set/boots--style-color"
     },
     {
       "id": "clothing/bow-tie-half",

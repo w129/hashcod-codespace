@@ -64,3 +64,13 @@ Genera otra con `seal-keygen.php <nuevo-id>`, cambia las dos variables y añade 
 **Llave y DID automáticos:** si no defines `HASHCOD_SEAL_ED25519_SEED_B64`, la plataforma genera una llave Ed25519 la primera vez (`data_storage/constancia/issuer.seed`, 0600), publica su clave pública en `/.well-known/did.json` y conserva todas las claves públicas que haya generado (`keys.json`) para que las constancias antiguas sigan verificando. Si defines la variable, esa llave tiene prioridad (más seguro: la semilla no vive en disco).
 
 **Copia externa (siempre guardadas):** con Supabase configurado, cada constancia emitida o revocada y el libro (ledger) se copian a Storage (`constancia/…`); la semilla automática se copia **cifrada** con la clave de datos de la plataforma (`L8_DATA_ENCRYPTION_KEY`: fíjala, o la copia no se podrá descifrar tras un redeploy). Si el servidor arranca con la base vacía (sin volumen), se reconstruye desde la copia —libro primero, comprobando su cadena de hashes— y la numeración continúa. Si Storage no responde, la constancia queda en cola (`mirror-pending.json`) y se reintenta. Pruebas: `php tests/test_constancia_store.php`.
+
+## Ancla pública del libro (verificable sin este servidor)
+
+El libro de solo-anexión solo prueba el orden ante quien confía en el servidor. Por eso, tras cada emisión o revocación (y con `php scripts/ledger-anchor.php`, idempotente, apto para cron) la plataforma firma la **cabeza del libro** (cantidad, última posición y hash; sin titulares ni activos) con la llave del emisor (`eddsa-jcs-2022`, igual que las credenciales) y la sella con RFC 3161 en el TSA principal y el externo. Se guarda en `ledger_anchors` (solo-anexión, con triggers).
+
+- Público: `GET /api/constancia/ledger-head` devuelve la cabeza firmada, la huella SHA-512, los tokens `.tsr` (base64) y la URL del `did.json`.
+- Verificación offline: `php scripts/ledger-anchor.php --verify anchor.json --did did.json --ca <bundle TSA> [--ledger copia.sqlite]`. Sale con 0 solo si firma, huella y token del TSA (con cadena a la CA) son válidos; con `--ledger` comprueba además que la copia del libro contiene esa cabeza y que su cadena de hashes está íntegra.
+- Si el TSA no responde, la emisión no falla: el ancla queda pendiente y el siguiente intento (próxima emisión o cron) la crea. Nunca se usa el reloj del servidor.
+- Límites: el ancla aún vive en el mismo volumen que el libro (el espejo de Supabase no la replica); quien quiera conservarla debe guardar el JSON publicado. Los TSA son autoridades de sellado de terceros, pero eso no equivale a una firma o sello cualificado eIDAS ni a un registro en blockchain.
+- Prueba: `php tests/test_constancia_ledger_anchor.php` (TSA local real, adulteraciones, CLI).

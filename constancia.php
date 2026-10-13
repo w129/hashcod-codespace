@@ -94,6 +94,15 @@ function constanciaHandleApi($uri): bool {
     $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
     // ----- public
+    if ($path === 'ledger-head') {
+        if ($method !== 'GET') { constanciaJson(['ok' => false, 'error' => 'Método no permitido'], 405); return true; }
+        $anchor = constanciaLedgerAnchorPublic(constanciaDb());
+        if (!$anchor) { constanciaJson(['ok' => false, 'error' => 'Aún no hay ancla pública.'], 404); return true; }
+        header('Access-Control-Allow-Origin: *');
+        header('Cache-Control: public, max-age=60');
+        constanciaJson(['ok' => true] + $anchor);
+        return true;
+    }
     if (preg_match('#^public/(HC-\d{4}-\d{6})(\.cod)?$#', $path, $m)) {
         if ($method !== 'GET') { constanciaJson(['ok' => false, 'error' => 'Método no permitido'], 405); return true; }
         $row = constanciaRowByNumber(constanciaDb(), $m[1]);
@@ -202,6 +211,7 @@ function constanciaHandleApi($uri): bool {
             $pdo->prepare("UPDATE constancias SET status='revocada', revoked_at=?, revoke_reason=? WHERE number=?")->execute([$at, $reason, $number]);
             $pdo->exec('COMMIT');
         } catch (Throwable $e) { $pdo->exec('ROLLBACK'); error_log('constancia revoke: ' . $e->getMessage()); constanciaJson(['ok' => false, 'error' => 'No se pudo revocar.'], 500); return true; }
+        constanciaAnchorLater();
         constanciaMirrorLater($number);
         constanciaJson(['ok' => true, 'number' => $number, 'status' => 'revocada']);
         return true;

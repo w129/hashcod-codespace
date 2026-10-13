@@ -28,6 +28,7 @@ jobs:
         with:
           php-version: '8.3'
           coverage: none
+          extensions: curl, mbstring, pdo_sqlite, sodium
 
       - name: Lint security-sensitive PHP
         shell: bash
@@ -65,6 +66,9 @@ jobs:
 
       - name: Verify isolated execution policy
         run: php tests/security/test-execution-security.php
+
+      - name: Verify constancia ledger public anchor (local RFC 3161 TSA)
+        run: php tests/test_constancia_ledger_anchor.php
 
       - name: Verify git clone target guard
         run: php tests/security/test-git-remote-guard.php

@@ -612,6 +612,7 @@ function constanciaSeal(array $in): array {
         $pdo->exec('ROLLBACK');
         throw $err;
     }
+    constanciaAnchorLater();          // sign + time-stamp the new ledger head (public anchor), also after the response
     constanciaMirrorLater($number);   // off-container copy after the response; stays queued for retry if the mirror is unreachable
     return ['number' => $number, 'fingerprint' => $fingerprint, 'genTime' => $stamp['genTime'], 'digest' => $c['digest'], 'merkleRoot' => $c['merkleRoot']];
 }
@@ -694,3 +695,5 @@ function constanciaSignatureAllowed(string $text): bool {
     foreach ($allowed as $candidate) $ok = hash_equals($candidate, $hash) || $ok; // no early exit
     return $ok;
 }
+
+require_once __DIR__ . '/constancia-ledger-anchor.php';

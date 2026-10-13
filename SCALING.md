@@ -31,6 +31,16 @@ Con 4 procesos, ≈2.6× más peticiones y la mitad de latencia. Esas rutas son 
 
 Los 68 ms mínimos son la latencia de red hasta el servidor. Lo importante: lo estático y `/healthz` suben con la carga; **`/` se estanca en ~45 peticiones/s** y su latencia crece en proporción a las conexiones, que es el comportamiento de una cola detrás de un único proceso PHP. Con 15 usuarios simultáneos ya espera ~300 ms. 0 errores en todas las rutas. Es un cliente y un momento; repite la medición tras activar `L8_PHP_WORKERS`.
 
+## Medido en producción con `L8_PHP_WORKERS=4` (2026-10-13, un solo cliente, 10 s por ruta)
+
+| `/` (página PHP) | Un proceso (inicio de la sesión) | Un proceso (Redis y Postgres activos) | **4 procesos** |
+|---|---|---|---|
+| 5 conexiones | 41 pet/s, p50 108 ms | 54 pet/s, p50 83 ms | 59 pet/s, p50 82 ms |
+| 15 conexiones | 47 pet/s, p50 309 ms, p95 367 ms | 97 pet/s, p50 151 ms, p95 169 ms | **174 pet/s, p50 82 ms, p95 100 ms** |
+| 40 conexiones | no medido | no medido | **458 pet/s, p50 83 ms, p95 112 ms** |
+
+Con 4 procesos la latencia de `/` se queda plana (~82 ms, casi todo es la red hasta el servidor) aunque suban las conexiones: ya no hay cola. Sin errores. Límite de la medición: desde un solo cliente con ~68 ms de latencia de red, 40 conexiones no pueden pasar de ~590 pet/s, así que a 40 conexiones el cliente, no el servidor, es el techo; la capacidad real es mayor y no está medida. Tampoco se midió memoria/CPU por proceso (míralo en la pestaña Metrics de Railway) ni rutas pesadas (Supabase, clonado, OCR).
+
 ## Activar varios procesos (opcional, desactivado por defecto)
 
 `docker-entrypoint.sh` lee `L8_PHP_WORKERS` (entero 2–16; cualquier otro valor se ignora con un aviso). Defínela en Railway → Variables, prueba primero en un entorno de staging con `k6` y vigila errores y memoria. PHP documenta `PHP_CLI_SERVER_WORKERS` como experimental; el reemplazo correcto a largo plazo es PHP-FPM, que exige cambiar la imagen base (`php:*-fpm`) y no se pudo probar sin Docker.

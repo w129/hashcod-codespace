@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 7135,
+  "count": 7139,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -12748,6 +12748,18 @@
       },
       "source": "https://icons8.com/icons/set/public-safety--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/city/public-safety.svg"
+    },
+    {
+      "id": "city/refugee",
+      "area": "city",
+      "name": "refugee",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/refugee.png",
+        "96": "/icons8-library/ios-filled/96/city/refugee.png"
+      },
+      "source": "https://icons8.com/icons/set/refugee--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/refugee.svg"
     },
     {
       "id": "city/restaurant-membership-card",
@@ -33700,6 +33712,30 @@
       },
       "source": "https://icons8.com/icons/set/kawaii-bread-1--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/food/kawaii-bread-1.svg"
+    },
+    {
+      "id": "food/kawaii-egg",
+      "area": "food",
+      "name": "kawaii-egg",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/kawaii-egg.png",
+        "96": "/icons8-library/ios-filled/96/food/kawaii-egg.png"
+      },
+      "source": "https://icons8.com/icons/set/kawaii-egg--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/kawaii-egg.svg"
+    },
+    {
+      "id": "food/kawaii-steak",
+      "area": "food",
+      "name": "kawaii-steak",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/food/kawaii-steak.png",
+        "96": "/icons8-library/ios-filled/96/food/kawaii-steak.png"
+      },
+      "source": "https://icons8.com/icons/set/kawaii-steak--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/food/kawaii-steak.svg"
     },
     {
       "id": "food/kebab",
@@ -64720,6 +64756,18 @@
       },
       "source": "https://icons8.com/icons/set/average-math--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/science/average-math.svg"
+    },
+    {
+      "id": "science/azimuth--v5",
+      "area": "science",
+      "name": "azimuth--v5",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/science/azimuth--v5.png",
+        "96": "/icons8-library/ios-filled/96/science/azimuth--v5.png"
+      },
+      "source": "https://icons8.com/icons/set/azimuth--v5--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/science/azimuth--v5.svg"
     },
     {
       "id": "science/batch-assign",

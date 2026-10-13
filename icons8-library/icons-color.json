@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "color",
-  "count": 7924,
+  "count": 7958,
   "icons": [
     {
       "id": "alphabet/0-c",
@@ -24678,6 +24678,18 @@
       "source": "https://icons8.com/icons/set/cbr--style-color"
     },
     {
+      "id": "files/cbz",
+      "area": "files",
+      "name": "cbz",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/files/cbz.png",
+        "96": "/icons8-library/color/96/files/cbz.png",
+        "512": "/icons8-library/color/512/files/cbz.png"
+      },
+      "source": "https://icons8.com/icons/set/cbz--style-color"
+    },
+    {
       "id": "files/check-file",
       "area": "files",
       "name": "check-file",
@@ -46662,6 +46674,18 @@
       "source": "https://icons8.com/icons/set/energy-efficiency-a--style-color"
     },
     {
+      "id": "household/energy-efficiency-b",
+      "area": "household",
+      "name": "energy-efficiency-b",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/household/energy-efficiency-b.png",
+        "96": "/icons8-library/color/96/household/energy-efficiency-b.png",
+        "512": "/icons8-library/color/512/household/energy-efficiency-b.png"
+      },
+      "source": "https://icons8.com/icons/set/energy-efficiency-b--style-color"
+    },
+    {
       "id": "household/energy-efficiency-d",
       "area": "household",
       "name": "energy-efficiency-d",
@@ -48244,6 +48268,18 @@
         "512": "/icons8-library/color/512/household/rolling-pin.png"
       },
       "source": "https://icons8.com/icons/set/rolling-pin--style-color"
+    },
+    {
+      "id": "household/roof-tiles",
+      "area": "household",
+      "name": "roof-tiles",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/household/roof-tiles.png",
+        "96": "/icons8-library/color/96/household/roof-tiles.png",
+        "512": "/icons8-library/color/512/household/roof-tiles.png"
+      },
+      "source": "https://icons8.com/icons/set/roof-tiles--style-color"
     },
     {
       "id": "household/roof-window-open",
@@ -56428,6 +56464,18 @@
         "512": "/icons8-library/color/512/messaging/hashtag-large.png"
       },
       "source": "https://icons8.com/icons/set/hashtag-large--style-color"
+    },
+    {
+      "id": "messaging/heart-lock--v2",
+      "area": "messaging",
+      "name": "heart-lock--v2",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/messaging/heart-lock--v2.png",
+        "96": "/icons8-library/color/96/messaging/heart-lock--v2.png",
+        "512": "/icons8-library/color/512/messaging/heart-lock--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/heart-lock--v2--style-color"
     },
     {
       "id": "messaging/heart-lock",
@@ -64840,6 +64888,18 @@
         "512": "/icons8-library/color/512/plants/slurry.png"
       },
       "source": "https://icons8.com/icons/set/slurry--style-color"
+    },
+    {
+      "id": "plants/smelling-a-flower",
+      "area": "plants",
+      "name": "smelling-a-flower",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/plants/smelling-a-flower.png",
+        "96": "/icons8-library/color/96/plants/smelling-a-flower.png",
+        "512": "/icons8-library/color/512/plants/smelling-a-flower.png"
+      },
+      "source": "https://icons8.com/icons/set/smelling-a-flower--style-color"
     },
     {
       "id": "plants/soil",
@@ -73362,6 +73422,18 @@
       "source": "https://icons8.com/icons/set/beach-volleyball--style-color"
     },
     {
+      "id": "sports/belayer",
+      "area": "sports",
+      "name": "belayer",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/sports/belayer.png",
+        "96": "/icons8-library/color/96/sports/belayer.png",
+        "512": "/icons8-library/color/512/sports/belayer.png"
+      },
+      "source": "https://icons8.com/icons/set/belayer--style-color"
+    },
+    {
       "id": "sports/bench-over-head",
       "area": "sports",
       "name": "bench-over-head",
@@ -74020,6 +74092,18 @@
         "512": "/icons8-library/color/512/sports/cliff-skin-type-1.png"
       },
       "source": "https://icons8.com/icons/set/cliff-skin-type-1--style-color"
+    },
+    {
+      "id": "sports/cliff-skin-type-2",
+      "area": "sports",
+      "name": "cliff-skin-type-2",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/sports/cliff-skin-type-2.png",
+        "96": "/icons8-library/color/96/sports/cliff-skin-type-2.png",
+        "512": "/icons8-library/color/512/sports/cliff-skin-type-2.png"
+      },
+      "source": "https://icons8.com/icons/set/cliff-skin-type-2--style-color"
     },
     {
       "id": "sports/cliff-skin-type-3",
@@ -75292,6 +75376,18 @@
         "512": "/icons8-library/color/512/sports/goalkeeper.png"
       },
       "source": "https://icons8.com/icons/set/goalkeeper--style-color"
+    },
+    {
+      "id": "sports/golf-bag",
+      "area": "sports",
+      "name": "golf-bag",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/sports/golf-bag.png",
+        "96": "/icons8-library/color/96/sports/golf-bag.png",
+        "512": "/icons8-library/color/512/sports/golf-bag.png"
+      },
+      "source": "https://icons8.com/icons/set/golf-bag--style-color"
     },
     {
       "id": "sports/golf-ball",
@@ -77046,6 +77142,18 @@
       "source": "https://icons8.com/icons/set/referee-skin-type-3--style-color"
     },
     {
+      "id": "sports/referee-skin-type-4",
+      "area": "sports",
+      "name": "referee-skin-type-4",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/sports/referee-skin-type-4.png",
+        "96": "/icons8-library/color/96/sports/referee-skin-type-4.png",
+        "512": "/icons8-library/color/512/sports/referee-skin-type-4.png"
+      },
+      "source": "https://icons8.com/icons/set/referee-skin-type-4--style-color"
+    },
+    {
       "id": "sports/referee-skin-type-5",
       "area": "sports",
       "name": "referee-skin-type-5",
@@ -77862,6 +77970,18 @@
       "source": "https://icons8.com/icons/set/ski-jumping-skin-type-2--style-color"
     },
     {
+      "id": "sports/ski-jumping-skin-type-3",
+      "area": "sports",
+      "name": "ski-jumping-skin-type-3",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/sports/ski-jumping-skin-type-3.png",
+        "96": "/icons8-library/color/96/sports/ski-jumping-skin-type-3.png",
+        "512": "/icons8-library/color/512/sports/ski-jumping-skin-type-3.png"
+      },
+      "source": "https://icons8.com/icons/set/ski-jumping-skin-type-3--style-color"
+    },
+    {
       "id": "sports/ski-jumping-skin-type-4",
       "area": "sports",
       "name": "ski-jumping-skin-type-4",
@@ -78088,6 +78208,18 @@
         "512": "/icons8-library/color/512/sports/sleeping-mat.png"
       },
       "source": "https://icons8.com/icons/set/sleeping-mat--style-color"
+    },
+    {
+      "id": "sports/snorkeling",
+      "area": "sports",
+      "name": "snorkeling",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/sports/snorkeling.png",
+        "96": "/icons8-library/color/96/sports/snorkeling.png",
+        "512": "/icons8-library/color/512/sports/snorkeling.png"
+      },
+      "source": "https://icons8.com/icons/set/snorkeling--style-color"
     },
     {
       "id": "sports/snowboarding-skin-type-1",
@@ -78532,6 +78664,30 @@
         "512": "/icons8-library/color/512/sports/stretching-skin-type-2.png"
       },
       "source": "https://icons8.com/icons/set/stretching-skin-type-2--style-color"
+    },
+    {
+      "id": "sports/stretching-skin-type-3",
+      "area": "sports",
+      "name": "stretching-skin-type-3",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/sports/stretching-skin-type-3.png",
+        "96": "/icons8-library/color/96/sports/stretching-skin-type-3.png",
+        "512": "/icons8-library/color/512/sports/stretching-skin-type-3.png"
+      },
+      "source": "https://icons8.com/icons/set/stretching-skin-type-3--style-color"
+    },
+    {
+      "id": "sports/stretching-skin-type-4",
+      "area": "sports",
+      "name": "stretching-skin-type-4",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/sports/stretching-skin-type-4.png",
+        "96": "/icons8-library/color/96/sports/stretching-skin-type-4.png",
+        "512": "/icons8-library/color/512/sports/stretching-skin-type-4.png"
+      },
+      "source": "https://icons8.com/icons/set/stretching-skin-type-4--style-color"
     },
     {
       "id": "sports/stretching",
@@ -86478,6 +86634,18 @@
       "source": "https://icons8.com/icons/set/fishing-pole--style-color"
     },
     {
+      "id": "travel/fishing",
+      "area": "travel",
+      "name": "fishing",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/travel/fishing.png",
+        "96": "/icons8-library/color/96/travel/fishing.png",
+        "512": "/icons8-library/color/512/travel/fishing.png"
+      },
+      "source": "https://icons8.com/icons/set/fishing--style-color"
+    },
+    {
       "id": "travel/float",
       "area": "travel",
       "name": "float",
@@ -89430,6 +89598,18 @@
       "source": "https://icons8.com/icons/set/age-timeline--style-color"
     },
     {
+      "id": "users/agender-symbol",
+      "area": "users",
+      "name": "agender-symbol",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/users/agender-symbol.png",
+        "96": "/icons8-library/color/96/users/agender-symbol.png",
+        "512": "/icons8-library/color/512/users/agender-symbol.png"
+      },
+      "source": "https://icons8.com/icons/set/agender-symbol--style-color"
+    },
+    {
       "id": "users/air-force-commander-female-skin-type-1",
       "area": "users",
       "name": "air-force-commander-female-skin-type-1",
@@ -89536,6 +89716,18 @@
         "512": "/icons8-library/color/512/users/air-force-commander-male-skin-type-3.png"
       },
       "source": "https://icons8.com/icons/set/air-force-commander-male-skin-type-3--style-color"
+    },
+    {
+      "id": "users/air-force-commander-male-skin-type-4",
+      "area": "users",
+      "name": "air-force-commander-male-skin-type-4",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/users/air-force-commander-male-skin-type-4.png",
+        "96": "/icons8-library/color/96/users/air-force-commander-male-skin-type-4.png",
+        "512": "/icons8-library/color/512/users/air-force-commander-male-skin-type-4.png"
+      },
+      "source": "https://icons8.com/icons/set/air-force-commander-male-skin-type-4--style-color"
     },
     {
       "id": "users/air-force-commander-male-skin-type-5",
@@ -89694,6 +89886,18 @@
       "source": "https://icons8.com/icons/set/architect-skin-type-4--style-color"
     },
     {
+      "id": "users/arms-up--v2",
+      "area": "users",
+      "name": "arms-up--v2",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/users/arms-up--v2.png",
+        "96": "/icons8-library/color/96/users/arms-up--v2.png",
+        "512": "/icons8-library/color/512/users/arms-up--v2.png"
+      },
+      "source": "https://icons8.com/icons/set/arms-up--v2--style-color"
+    },
+    {
       "id": "users/artist--v2",
       "area": "users",
       "name": "artist--v2",
@@ -89850,6 +90054,18 @@
       "source": "https://icons8.com/icons/set/birthday-girl-with-cake-skin-type-3--style-color"
     },
     {
+      "id": "users/body-type-overweight",
+      "area": "users",
+      "name": "body-type-overweight",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/users/body-type-overweight.png",
+        "96": "/icons8-library/color/96/users/body-type-overweight.png",
+        "512": "/icons8-library/color/512/users/body-type-overweight.png"
+      },
+      "source": "https://icons8.com/icons/set/body-type-overweight--style-color"
+    },
+    {
       "id": "users/body-type-short",
       "area": "users",
       "name": "body-type-short",
@@ -89860,6 +90076,18 @@
         "512": "/icons8-library/color/512/users/body-type-short.png"
       },
       "source": "https://icons8.com/icons/set/body-type-short--style-color"
+    },
+    {
+      "id": "users/body-type-slim",
+      "area": "users",
+      "name": "body-type-slim",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/users/body-type-slim.png",
+        "96": "/icons8-library/color/96/users/body-type-slim.png",
+        "512": "/icons8-library/color/512/users/body-type-slim.png"
+      },
+      "source": "https://icons8.com/icons/set/body-type-slim--style-color"
     },
     {
       "id": "users/body-type-tall",
@@ -90040,6 +90268,18 @@
         "512": "/icons8-library/color/512/users/communication-skills.png"
       },
       "source": "https://icons8.com/icons/set/communication-skills--style-color"
+    },
+    {
+      "id": "users/compare-heights",
+      "area": "users",
+      "name": "compare-heights",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/users/compare-heights.png",
+        "96": "/icons8-library/color/96/users/compare-heights.png",
+        "512": "/icons8-library/color/512/users/compare-heights.png"
+      },
+      "source": "https://icons8.com/icons/set/compare-heights--style-color"
     },
     {
       "id": "users/concerned-face",
@@ -90546,6 +90786,18 @@
       "source": "https://icons8.com/icons/set/deliveryman--style-color"
     },
     {
+      "id": "users/digging",
+      "area": "users",
+      "name": "digging",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/users/digging.png",
+        "96": "/icons8-library/color/96/users/digging.png",
+        "512": "/icons8-library/color/512/users/digging.png"
+      },
+      "source": "https://icons8.com/icons/set/digging--style-color"
+    },
+    {
       "id": "users/disagree",
       "area": "users",
       "name": "disagree",
@@ -91002,6 +91254,18 @@
       "source": "https://icons8.com/icons/set/flyer-distributor-female-skin-type-2--style-color"
     },
     {
+      "id": "users/flyer-distributor-female-skin-type-3",
+      "area": "users",
+      "name": "flyer-distributor-female-skin-type-3",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/users/flyer-distributor-female-skin-type-3.png",
+        "96": "/icons8-library/color/96/users/flyer-distributor-female-skin-type-3.png",
+        "512": "/icons8-library/color/512/users/flyer-distributor-female-skin-type-3.png"
+      },
+      "source": "https://icons8.com/icons/set/flyer-distributor-female-skin-type-3--style-color"
+    },
+    {
       "id": "users/flyer-distributor-female-skin-type-4",
       "area": "users",
       "name": "flyer-distributor-female-skin-type-4",
@@ -91326,6 +91590,30 @@
       "source": "https://icons8.com/icons/set/giving-up--style-color"
     },
     {
+      "id": "users/grandfather-with-a-boy",
+      "area": "users",
+      "name": "grandfather-with-a-boy",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/users/grandfather-with-a-boy.png",
+        "96": "/icons8-library/color/96/users/grandfather-with-a-boy.png",
+        "512": "/icons8-library/color/512/users/grandfather-with-a-boy.png"
+      },
+      "source": "https://icons8.com/icons/set/grandfather-with-a-boy--style-color"
+    },
+    {
+      "id": "users/grandfather-with-a-girl",
+      "area": "users",
+      "name": "grandfather-with-a-girl",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/users/grandfather-with-a-girl.png",
+        "96": "/icons8-library/color/96/users/grandfather-with-a-girl.png",
+        "512": "/icons8-library/color/512/users/grandfather-with-a-girl.png"
+      },
+      "source": "https://icons8.com/icons/set/grandfather-with-a-girl--style-color"
+    },
+    {
       "id": "users/granny-lesbian-skin-type-1",
       "area": "users",
       "name": "granny-lesbian-skin-type-1",
@@ -91564,6 +91852,18 @@
         "512": "/icons8-library/color/512/users/helping-skin-type-3.png"
       },
       "source": "https://icons8.com/icons/set/helping-skin-type-3--style-color"
+    },
+    {
+      "id": "users/helping-skin-type-4",
+      "area": "users",
+      "name": "helping-skin-type-4",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/users/helping-skin-type-4.png",
+        "96": "/icons8-library/color/96/users/helping-skin-type-4.png",
+        "512": "/icons8-library/color/512/users/helping-skin-type-4.png"
+      },
+      "source": "https://icons8.com/icons/set/helping-skin-type-4--style-color"
     },
     {
       "id": "users/helping-skin-type-5",
@@ -92082,6 +92382,18 @@
       "source": "https://icons8.com/icons/set/male-double--style-color"
     },
     {
+      "id": "users/man-in-a-tuxedo",
+      "area": "users",
+      "name": "man-in-a-tuxedo",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/users/man-in-a-tuxedo.png",
+        "96": "/icons8-library/color/96/users/man-in-a-tuxedo.png",
+        "512": "/icons8-library/color/512/users/man-in-a-tuxedo.png"
+      },
+      "source": "https://icons8.com/icons/set/man-in-a-tuxedo--style-color"
+    },
+    {
       "id": "users/man-with-dog",
       "area": "users",
       "name": "man-with-dog",
@@ -92406,6 +92718,18 @@
       "source": "https://icons8.com/icons/set/pocket-money-skin-type-2--style-color"
     },
     {
+      "id": "users/pocket-money-skin-type-3",
+      "area": "users",
+      "name": "pocket-money-skin-type-3",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/users/pocket-money-skin-type-3.png",
+        "96": "/icons8-library/color/96/users/pocket-money-skin-type-3.png",
+        "512": "/icons8-library/color/512/users/pocket-money-skin-type-3.png"
+      },
+      "source": "https://icons8.com/icons/set/pocket-money-skin-type-3--style-color"
+    },
+    {
       "id": "users/pocket-money-skin-type-4",
       "area": "users",
       "name": "pocket-money-skin-type-4",
@@ -92490,6 +92814,18 @@
       "source": "https://icons8.com/icons/set/population-return-skin-type-1--style-color"
     },
     {
+      "id": "users/population-return-skin-type-2",
+      "area": "users",
+      "name": "population-return-skin-type-2",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/users/population-return-skin-type-2.png",
+        "96": "/icons8-library/color/96/users/population-return-skin-type-2.png",
+        "512": "/icons8-library/color/512/users/population-return-skin-type-2.png"
+      },
+      "source": "https://icons8.com/icons/set/population-return-skin-type-2--style-color"
+    },
+    {
       "id": "users/population-return-skin-type-3",
       "area": "users",
       "name": "population-return-skin-type-3",
@@ -92512,6 +92848,18 @@
         "512": "/icons8-library/color/512/users/population-return-skin-type-4.png"
       },
       "source": "https://icons8.com/icons/set/population-return-skin-type-4--style-color"
+    },
+    {
+      "id": "users/population-return-skin-type-5",
+      "area": "users",
+      "name": "population-return-skin-type-5",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/users/population-return-skin-type-5.png",
+        "96": "/icons8-library/color/96/users/population-return-skin-type-5.png",
+        "512": "/icons8-library/color/512/users/population-return-skin-type-5.png"
+      },
+      "source": "https://icons8.com/icons/set/population-return-skin-type-5--style-color"
     },
     {
       "id": "users/population-return",
@@ -92656,6 +93004,18 @@
         "512": "/icons8-library/color/512/users/product-knowledge.png"
       },
       "source": "https://icons8.com/icons/set/product-knowledge--style-color"
+    },
+    {
+      "id": "users/pull-a-box",
+      "area": "users",
+      "name": "pull-a-box",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/users/pull-a-box.png",
+        "96": "/icons8-library/color/96/users/pull-a-box.png",
+        "512": "/icons8-library/color/512/users/pull-a-box.png"
+      },
+      "source": "https://icons8.com/icons/set/pull-a-box--style-color"
     },
     {
       "id": "users/push-a-box",
@@ -93306,6 +93666,42 @@
       "source": "https://icons8.com/icons/set/these--style-color"
     },
     {
+      "id": "users/they-skin-type-1",
+      "area": "users",
+      "name": "they-skin-type-1",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/users/they-skin-type-1.png",
+        "96": "/icons8-library/color/96/users/they-skin-type-1.png",
+        "512": "/icons8-library/color/512/users/they-skin-type-1.png"
+      },
+      "source": "https://icons8.com/icons/set/they-skin-type-1--style-color"
+    },
+    {
+      "id": "users/they-skin-type-2",
+      "area": "users",
+      "name": "they-skin-type-2",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/users/they-skin-type-2.png",
+        "96": "/icons8-library/color/96/users/they-skin-type-2.png",
+        "512": "/icons8-library/color/512/users/they-skin-type-2.png"
+      },
+      "source": "https://icons8.com/icons/set/they-skin-type-2--style-color"
+    },
+    {
+      "id": "users/they-skin-type-3",
+      "area": "users",
+      "name": "they-skin-type-3",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/users/they-skin-type-3.png",
+        "96": "/icons8-library/color/96/users/they-skin-type-3.png",
+        "512": "/icons8-library/color/512/users/they-skin-type-3.png"
+      },
+      "source": "https://icons8.com/icons/set/they-skin-type-3--style-color"
+    },
+    {
       "id": "users/they-skin-type-4",
       "area": "users",
       "name": "they-skin-type-4",
@@ -93316,6 +93712,18 @@
         "512": "/icons8-library/color/512/users/they-skin-type-4.png"
       },
       "source": "https://icons8.com/icons/set/they-skin-type-4--style-color"
+    },
+    {
+      "id": "users/they-skin-type-5",
+      "area": "users",
+      "name": "they-skin-type-5",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/users/they-skin-type-5.png",
+        "96": "/icons8-library/color/96/users/they-skin-type-5.png",
+        "512": "/icons8-library/color/512/users/they-skin-type-5.png"
+      },
+      "source": "https://icons8.com/icons/set/they-skin-type-5--style-color"
     },
     {
       "id": "users/they",

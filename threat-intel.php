@@ -681,6 +681,7 @@ function threatIntelHoneypotTrigger(string $uri, string $ip): void {
 
     $uri = '/' . ltrim((string)$uri, '/');
     $now = time();
+    if (function_exists('gateRecord')) gateRecord('honeypot', $ip, $uri);
 
     // 1. Registrar IP en lista persistente de honeypot bans
     $honeypotsPath = threatIntelTelemetryDir() . '/honeypot_bans.json';

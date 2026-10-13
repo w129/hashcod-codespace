@@ -17,6 +17,9 @@ if (!function_exists('cfTurnstileConfig')) {
 if (!function_exists('threatIntelCheckIp')) {
     require_once __DIR__ . '/threat-intel.php';
 }
+if (!function_exists('gateEnter')) {
+    require_once __DIR__ . '/abuse-gate.php';
+}
 if (!function_exists('circuitBreakerGetStatus')) {
     require_once __DIR__ . '/circuit-breaker.php';
 }
@@ -572,6 +575,7 @@ function securityIpBan($seconds = 900, $reason = 'abuse', $ip = null) {
 }
 
 function securityIpStrike($bucket = 'auth_fail', $limit = 12, $windowSec = 600, $banSec = 1800) {
+    if (function_exists('gateRecord')) gateRecord('entry_fail', securityClientIp(), (string)$bucket);
     if (!securityRateAllow('strike_' . $bucket, $limit, $windowSec)) {
         securityIpBan($banSec, $bucket);
         return false;
@@ -580,6 +584,7 @@ function securityIpStrike($bucket = 'auth_fail', $limit = 12, $windowSec = 600, 
 }
 
 function securityRateDenyJson($retryAfter = 60) {
+    if (function_exists('gateRecord')) gateRecord('rate_limited', securityClientIp());
     http_response_code(429);
     header('Content-Type: application/json; charset=utf-8');
     header('Retry-After: ' . (int)$retryAfter);
@@ -604,6 +609,7 @@ function securityIpBannedJson() {
 }
 
 function securityNotFoundQuiet() {
+    if (function_exists('gateRecord')) gateRecord('notfound', securityClientIp(), (string)($_SERVER['REQUEST_URI'] ?? ''));
     http_response_code(404);
     header('Content-Type: text/plain; charset=utf-8');
     header('Cache-Control: no-store');
@@ -1060,6 +1066,28 @@ function securityBootstrap($mode = 'web') {
     if (securityIpIsBanned($clientIp)) {
         if ($mode === 'api') securityIpBannedJson();
         securityNotFoundQuiet();
+    }
+
+    // Fase de entrada: historial por IP + ley de reglas -> dejar / verificar / sacar la IP.
+    // Fail-open; en modo 'observe' (por defecto) solo registra.
+    if (function_exists('gateEnter')) {
+        try {
+            $gate = gateEnter($clientIp, $uri, (string)$mode, $_SERVER['HTTP_USER_AGENT'] ?? '');
+        } catch (Throwable $e) {
+            $gate = null;
+        }
+        if (is_array($gate) && !empty($gate['enforce'])) {
+            if (($gate['action'] ?? '') === 'block') {
+                gateApplyBlock($clientIp, $gate);
+                if ($mode === 'api') securityIpBannedJson();
+                securityNotFoundQuiet();
+            } elseif (($gate['action'] ?? '') === 'challenge' && !$isAdminDeviceApi) {
+                $resGate = securityRateAllowSliding('gate_challenge', 10, 60, $clientIp);
+                if (!$resGate['allowed']) {
+                    securityRateChallengeJson($resGate['retry_after'] ?: 30, 'entry_gate');
+                }
+            }
+        }
     }
 
     // 1. Verificación en tiempo real de Inteligencia de Amenazas y Reputación de IP

@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "description": "La «ley» de la puerta de entrada. No hay cuentas: cada visitante es solo su IP. Cada regla suma o resta puntos según el comportamiento reciente de esa IP; el total decide: dejar pasar, verificar o sacar la IP. Ver ABUSE_GATE.md.",
+  "thresholds": { "challenge": 40, "block": 85 },
+  "ban_seconds": [ { "min": 85, "seconds": 900 }, { "min": 120, "seconds": 7200 }, { "min": 180, "seconds": 86400 } ],
+  "retention_days": 30,
+  "rules": [
+    { "id": "request_flood", "type": "count", "label": "Peticiones por minuto desde una misma IP", "kind": "hit", "window": 60,
+      "tiers": [ { "min": 240, "points": 20 }, { "min": 600, "points": 55 }, { "min": 1500, "points": 100 } ] },
+    { "id": "api_only_burst", "type": "ratio", "label": "Muchas llamadas a la API y casi ninguna carga de página (no se comporta como un navegador)", "numerator": "api", "denominator": "page", "window": 600,
+      "min_numerator": 80, "max_ratio_denominator": 0.02, "points": 30 },
+    { "id": "notfound_burst", "type": "count", "label": "Rutas que no existen pedidas en 10 minutos (sondeo)", "kind": "notfound", "window": 600,
+      "tiers": [ { "min": 10, "points": 30 }, { "min": 30, "points": 70 } ] },
+    { "id": "distinct_notfound_paths", "type": "distinct_paths", "label": "Rutas distintas inexistentes en 10 minutos (escaneo)", "window": 600,
+      "tiers": [ { "min": 8, "points": 30 }, { "min": 20, "points": 70 } ] },
+    { "id": "rate_limited_repeat", "type": "count", "label": "Límites de tasa superados repetidamente en 10 minutos", "kind": "rate_limited", "window": 600,
+      "tiers": [ { "min": 3, "points": 25 }, { "min": 8, "points": 60 } ] },
+    { "id": "entry_fail_burst", "type": "count", "label": "Pruebas de entrada fallidas (firmas, códigos, verificaciones) en 10 minutos", "kind": "entry_fail", "window": 600,
+      "tiers": [ { "min": 3, "points": 35 }, { "min": 8, "points": 80 } ] },
+    { "id": "honeypot", "type": "count", "label": "Tocó una trampa (una ruta que ningún visitante legítimo pide)", "kind": "honeypot", "window": 86400,
+      "tiers": [ { "min": 1, "points": 100 } ] },
+    { "id": "local_heuristic", "type": "heuristic", "label": "Firma de herramienta de ataque o petición sospechosa", "min_score": 40, "factor": 0.8 },
+    { "id": "verified_human", "type": "verified_human", "label": "Superó una verificación humana reciente (Cloudflare Turnstile)", "points": -45 },
+    { "id": "clean_history", "type": "clean_history", "label": "IP con varios días de historial sin incidentes", "min_days": 3, "points": -10 }
+  ]
+}

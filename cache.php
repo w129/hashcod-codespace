@@ -80,6 +80,7 @@ function l8CacheGet(string $key): mixed {
         if ($raw !== sharedStateUnavailable()) {
             if (!is_string($raw)) return null;
             $decoded = json_decode($raw, true);
+            if (is_int($decoded)) return $decoded;   // contador creado por l8CacheInc (entero crudo en Redis)
             return is_array($decoded) && array_key_exists('v', $decoded) ? $decoded['v'] : null;
         }
     }

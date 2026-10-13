@@ -337,6 +337,7 @@ function l8_require_html_page($file, $ok = true, $cacheTtl = 0) {
             . '<link rel="stylesheet" href="' . $base . 'components/percent-feature-button.css?v=20260914-1" data-hashcod-percent-feature-style="true">'
             . '<link rel="stylesheet" href="' . $base . 'components/page-mascot-panda.css?v=20261010-panda3" data-hashcod-page-mascot-style="true">'
             . '<link rel="stylesheet" href="' . $base . 'components/page-mascot-walker.css?v=20261010-walker1" data-hashcod-page-mascot-walker-style="true">'
+            . '<link rel="stylesheet" href="' . $base . 'components/keyboard-mouse.css?v=20261013-kbmouse1" data-hashcod-keyboard-mouse-style="true">'
             . '<link rel="stylesheet" href="' . $base . 'components/toolbook-page-blank.css?v=20261003-react2" data-hashcod-toolbook-blank-style="true">'
             . $inlinePlatformCrmCssTag
             . $platformCrmCssExternalTag
@@ -590,6 +591,7 @@ function l8_require_html_page($file, $ok = true, $cacheTtl = 0) {
             . '<script defer src="' . $base . 'components/device-usage-tracker.js?v=20260928-deviceusage1" data-hashcod-device-usage-tracker="true"></script>'
             . '<script defer src="' . $base . 'components/page-mascot-panda.js?v=20261010-panda3" data-hashcod-page-mascot="true"></script>'
             . '<script defer src="' . $base . 'components/page-mascot-walker.js?v=20261010-walker1" data-hashcod-page-mascot-walker="true"></script>'
+            . '<script defer src="' . $base . 'components/keyboard-mouse.js?v=20261013-kbmouse1" data-hashcod-keyboard-mouse="true"></script>'
             . '<script defer src="' . $base . 'components/toolbook-page-blank.js?v=20261003-react2" data-hashcod-toolbook-blank="true"></script>'
             . '<script defer src="' . $base . 'components/auth-tabs-rescue.js?v=20260919-perf1" data-hashcod-auth-tabs-rescue="true"></script>'
             . '<script defer src="' . $base . 'components/admin-codekey-picker-rescue.js?v=20261007-security1" data-hashcod-codekey-picker-rescue="true"></script>'

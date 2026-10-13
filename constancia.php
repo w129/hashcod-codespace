@@ -54,7 +54,7 @@ function constanciaRowByNumber(PDO $pdo, string $number): ?array {
     if (!preg_match('/^HC-\d{4}-\d{6}$/', $number)) return null;
     $st = $pdo->prepare('SELECT * FROM constancias WHERE number = ?');
     $st->execute([$number]);
-    return $st->fetch() ?: null;
+    return constanciaRowOut($pdo, $st->fetch()) ?: null;
 }
 
 /** Verification payload shared by the JSON API and the HTML page. Private constancias hide holder and asset. */
@@ -202,7 +202,7 @@ function constanciaHandleApi($uri): bool {
         $number = (string)($body['number'] ?? ''); $reason = trim((string)($body['reason'] ?? ''));
         if ($body === null || !preg_match('/^HC-\d{4}-\d{6}$/', $number) || mb_strlen($reason) < 3 || mb_strlen($reason) > 300) { constanciaJson(['ok' => false, 'error' => 'Indica el número y un motivo (3-300 caracteres).'], 422); return true; }
         $pdo = constanciaDb();
-        $pdo->exec('BEGIN IMMEDIATE');
+        constanciaBegin($pdo);
         try {
             $row = constanciaRowByNumber($pdo, $number);
             if (!$row || $row['status'] === 'revocada') { $pdo->exec('ROLLBACK'); constanciaJson(['ok' => false, 'error' => 'La constancia no existe o ya está revocada.'], 409); return true; }

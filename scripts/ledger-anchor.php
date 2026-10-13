@@ -2,7 +2,7 @@
 /**
  * Ledger anchor CLI (cron-safe, idempotent).
  *   php scripts/ledger-anchor.php             sign + time-stamp the current ledger head if it is not anchored yet
- *   php scripts/ledger-anchor.php --verify <anchor.json> [--did did.json] [--ca ca-bundle.pem] [--ledger constancias.sqlite]
+ *   php scripts/ledger-anchor.php --verify <anchor.json> [--did did.json] [--ca ca-bundle.pem] [--ledger constancias.sqlite|postgres://...]
  *       verifies a published anchor (GET /api/constancia/ledger-head) offline; exit 0 only when signature, fingerprint and TSA token hold
  */
 if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
@@ -20,7 +20,8 @@ if (in_array('--verify', $args, true)) {
     if (!is_array($did)) { fwrite(STDERR, "Falta --did did.json (descárgalo de https://<dominio>/.well-known/did.json)\n"); exit(2); }
     $result = constanciaLedgerAnchorVerify($published, $did, $opt('--ca') ?? constanciaCaFile());
     if ($ledger = $opt('--ledger')) {
-        $pdo = new PDO('sqlite:' . $ledger, null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);
+        $pdo = preg_match('#^postgres(ql)?://#', $ledger) ? constanciaOpenPg($ledger)
+            : new PDO('sqlite:' . $ledger, null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);
         $result['checks']['ledger_contains_head'] = constanciaLedgerContainsHead($pdo, (array)($published['head'] ?? []));
         $result['ok'] = $result['ok'] && $result['checks']['ledger_contains_head'];
     }

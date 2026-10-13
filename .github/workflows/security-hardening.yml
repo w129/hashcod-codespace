@@ -14,6 +14,15 @@ permissions:
 jobs:
   security-hardening:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -28,7 +37,7 @@ jobs:
         with:
           php-version: '8.3'
           coverage: none
-          extensions: curl, mbstring, pdo_sqlite, sodium
+          extensions: curl, mbstring, pdo_sqlite, pdo_pgsql, sodium
 
       - name: Lint security-sensitive PHP
         shell: bash
@@ -67,10 +76,19 @@ jobs:
       - name: Verify isolated execution policy
         run: php tests/security/test-execution-security.php
 
+      - name: Verify constancias on PostgreSQL (concurrent writers, append-only triggers, SQLite migration)
+        env:
+          CONSTANCIA_TEST_PG: postgres://postgres:postgres@127.0.0.1:5432/postgres
+        run: |
+          php tests/test_constancia_postgres.php
+          php tests/test_constancia.php
+          php tests/test_constancia_store.php
+          php tests/test_constancia_ledger_anchor.php
+
       - name: Verify constancia ledger public anchor (local RFC 3161 TSA)
         run: php tests/test_constancia_ledger_anchor.php
 
-      - name: Verify shared state across instances (Redis: anti-replay, rate limit, IP bans, fallbacks)
+      - name: Verify shared state across instances (Redis, anti-replay, rate limit, IP bans, fallbacks)
         run: |
           sudo apt-get install -y --no-install-recommends redis-server
           sudo systemctl stop redis-server || true

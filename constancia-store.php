@@ -138,7 +138,7 @@ function constanciaMirrorCertificate(PDO $pdo, string $number): bool {
     foreach ($pending as $n) {
         $st = $pdo->prepare('SELECT * FROM constancias WHERE number = ?');
         $st->execute([$n]);
-        $row = $st->fetch();
+        $row = constanciaRowOut($pdo, $st->fetch());
         if ($row && !constanciaMirrorPut('c/' . $n . '.json', constanciaMirrorEncodeRow($row))) { $ok = false; continue; }
         $pending = array_values(array_diff($pending, [$n]));
     }
@@ -161,21 +161,21 @@ function constanciaRestoreFromMirror(PDO $pdo): int {
             if (is_array($row) && ($row['number'] ?? '') === $e['number']) $rows[] = $row;
         }
     }
-    $pdo->exec('BEGIN IMMEDIATE');
+    constanciaBegin($pdo);
     try {
         if ((int)$pdo->query('SELECT COUNT(*) FROM ledger')->fetchColumn() > 0) { $pdo->exec('ROLLBACK'); return 0; }   // someone restored/issued first
         $insertLedger = $pdo->prepare('INSERT INTO ledger (seq, entry_json, prev_hash, entry_hash, created_at) VALUES (?,?,?,?,?)');
         foreach ($ledger as $l) $insertLedger->execute([(int)$l['seq'], $l['entry_json'], $l['prev_hash'], $l['entry_hash'], (int)$l['created_at']]);
         if (constanciaLedgerCheck($pdo) !== null) { $pdo->exec('ROLLBACK'); error_log('constancia restore: mirrored ledger fails its hash chain'); return 0; }
         $cols = ['number', 'year', 'seq', 'credential_id', 'holder_type', 'holder_name', 'holder_tax_id_enc', 'holder_did', 'asset_name', 'asset_type', 'version', 'description', 'license', 'ai_use', 'visibility', 'digest', 'merkle_root', 'manifest_json', 'credential_json', 'fingerprint', 'tsa_reply', 'tsa_gen_time', 'tsa_name', 'tsa_url', 'anchors_json', 'seal_seed', 'template_version', 'ledger_hash', 'cod', 'status', 'revoked_at', 'revoke_reason', 'created_at'];
-        $insert = $pdo->prepare('INSERT OR IGNORE INTO constancias (' . implode(',', $cols) . ') VALUES (' . implode(',', array_fill(0, count($cols), '?')) . ')');
+        $insert = $pdo->prepare('INSERT INTO constancias (' . implode(',', $cols) . ') VALUES (' . implode(',', array_fill(0, count($cols), '?')) . ') ON CONFLICT DO NOTHING');
         $count = 0;
         foreach ($rows as $row) {
             $values = [];
-            foreach ($cols as $c) $values[] = in_array($c, ['tsa_reply', 'cod'], true) ? base64_decode((string)($row[$c] ?? ''), true) : ($row[$c] ?? null);
+            foreach ($cols as $c) $values[] = in_array($c, ['tsa_reply', 'cod'], true) ? constanciaBlobIn($pdo, base64_decode((string)($row[$c] ?? ''), true) ?: '') : ($row[$c] ?? null);
             $insert->execute($values);
             $count += $insert->rowCount();
-            $pdo->prepare('INSERT INTO counters (year, last) VALUES (?,?) ON CONFLICT(year) DO UPDATE SET last=MAX(last, excluded.last)')->execute([(int)$row['year'], (int)$row['seq']]);
+            $pdo->prepare(constanciaCounterMaxSql($pdo))->execute([(int)$row['year'], (int)$row['seq']]);
         }
         $pdo->exec('COMMIT');
         return $count;
@@ -185,7 +185,7 @@ function constanciaRestoreFromMirror(PDO $pdo): int {
 /** Called once per process when the database is opened: restores an empty database and retries queued mirror writes. */
 function constanciaStoreMaintenance(PDO $pdo): void {
     static $done = [];
-    $key = (string)(constanciaEnv('HASHCOD_SEAL_DB', '') ?: 'default');
+    $key = constanciaDbUrl() !== '' ? 'pg:' . substr(hash('sha256', constanciaDbUrl()), 0, 12) : (string)(constanciaEnv('HASHCOD_SEAL_DB', '') ?: 'default');
     if (isset($done[$key])) return;
     $done[$key] = true;
     try {

@@ -17,6 +17,7 @@ RUN apt-get update && apt-get install -y \
     gnupg \
     libzip-dev \
     libcurl4-openssl-dev \
+    libpq-dev \
     unzip \
     openssh-client \
     git \
@@ -35,7 +36,7 @@ RUN apt-get update && apt-get install -y \
       > /etc/apt/sources.list.d/github-cli.list \
     && apt-get update \
     && apt-get install -y gh $PHPIZE_DEPS \
-    && docker-php-ext-install opcache zip curl \
+    && docker-php-ext-install opcache zip curl pdo_pgsql \
     && pecl install apcu \
     && docker-php-ext-enable apcu \
     && curl -fsSL https://bun.sh/install | bash \

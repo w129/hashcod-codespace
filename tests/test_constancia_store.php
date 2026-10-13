@@ -3,6 +3,7 @@
 $tmp = sys_get_temp_dir() . '/constancia_store_' . getmypid();
 mkdir($tmp, 0700, true);
 putenv('HASHCOD_SEAL_DB=' . $tmp . '/a.sqlite');
+require __DIR__ . '/fixtures/constancia-test-db.php';
 putenv('HASHCOD_SEAL_DATA_DIR=' . $tmp . '/data');
 putenv('HASHCOD_SEAL_DOMAIN=plataforma.example');
 putenv('HASHCOD_TSA2_URL=off');
@@ -44,16 +45,21 @@ $r2 = constanciaSeal(['assetName' => 'Dos'] + $valid);
 $mirror = $GLOBALS['CONSTANCIA_MIRROR_TEST'];
 check(isset($mirror['c/' . $r1['number'] . '.json'], $mirror['c/' . $r2['number'] . '.json']) && count($mirror['ledger.json']) === 2, 'every issued certificate and the ledger are mirrored');
 $pdo = constanciaDb();
-$files = constanciaReadCod((string)$pdo->query("SELECT * FROM constancias WHERE number='{$r1['number']}'")->fetch()['cod']);
+$files = constanciaReadCod((string)constanciaRowOut($pdo, $pdo->query("SELECT * FROM constancias WHERE number='{$r1['number']}'")->fetch())['cod']);
 check(constanciaVerifyPackage($files, constanciaDidDocument(), $tsaDir . '/cacert.pem')['ok'] ?? false, 'a certificate verifies against the automatic DID');
 
 // --- a brand-new container: empty database AND no seed file, only the mirror
 unlink($seedFile); unlink($tmp . '/data/keys.json');
 putenv('HASHCOD_SEAL_DB=' . $tmp . '/b.sqlite');
+if (constanciaDbUrl() !== '') {   // PostgreSQL run: a brand-new empty database (and a different URL, so the once-per-process maintenance runs again)
+    $c = constanciaPgParse(constanciaDbUrl());
+    (new PDO($c['dsn'], $c['user'], $c['pass'], [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]))->exec('DROP SCHEMA public CASCADE; CREATE SCHEMA public;');
+    putenv('HASHCOD_SEAL_DATABASE_URL=' . constanciaDbUrl() . '?application_name=fresh');
+}
 $pdo2 = constanciaDb();
 check((int)$pdo2->query('SELECT COUNT(*) FROM constancias')->fetchColumn() === 2, 'an empty database is rebuilt from the mirror');
 check(constanciaLedgerCheck($pdo2) === null, 'the restored ledger keeps its hash chain');
-$row = $pdo2->query("SELECT * FROM constancias WHERE number='{$r2['number']}'")->fetch();
+$row = constanciaRowOut($pdo2, $pdo2->query("SELECT * FROM constancias WHERE number='{$r2['number']}'")->fetch());
 check($row && $row['fingerprint'] === $r2['fingerprint'], 'restored certificates are byte-identical');
 $r3 = constanciaSeal(['assetName' => 'Tres'] + $valid);
 check(substr($r3['number'], -6) === '000003', 'numbering continues where it stopped');

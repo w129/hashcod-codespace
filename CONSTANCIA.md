@@ -74,3 +74,27 @@ El libro de solo-anexión solo prueba el orden ante quien confía en el servidor
 - Si el TSA no responde, la emisión no falla: el ancla queda pendiente y el siguiente intento (próxima emisión o cron) la crea. Nunca se usa el reloj del servidor.
 - Límites: el ancla aún vive en el mismo volumen que el libro (el espejo de Supabase no la replica); quien quiera conservarla debe guardar el JSON publicado. Los TSA son autoridades de sellado de terceros, pero eso no equivale a una firma o sello cualificado eIDAS ni a un registro en blockchain.
 - Prueba: `php tests/test_constancia_ledger_anchor.php` (TSA local real, adulteraciones, CLI).
+
+## Base de datos compartida (PostgreSQL) para 2+ instancias
+
+Por defecto el libro vive en SQLite (`constancias.sqlite`), que admite **un solo escritor**: con dos réplicas la numeración y la cadena de hashes se romperían. Con `HASHCOD_SEAL_DATABASE_URL=postgres://usuario:clave@host:5432/base[?sslmode=require]` todo pasa a PostgreSQL (el servicio Postgres de Railway sirve; usa su URL de **red privada**).
+
+- **Solo esa variable** activa PostgreSQL. Un `DATABASE_URL` genérico se ignora a propósito (para que un valor por defecto de la plataforma nunca mueva la evidencia). Si la variable existe pero falta la extensión `pdo_pgsql`, abrir la base **falla con un error claro**; nunca vuelve a SQLite en silencio (eso partiría el libro en dos).
+- **Escritores en serie:** cada emisión, revocación y restauración toma un candado consultivo de transacción (`pg_advisory_xact_lock`), de modo que la numeración (`HC-AAAA-NNNNNN`) y la cadena de hashes avanzan estrictamente en orden, sin huecos, desde cualquier número de instancias. El candado se mantiene mientras se llama al TSA (unos segundos); la emisión es poco frecuente, así que se acepta.
+- **Solo-anexión impuesto por la propia base:** triggers rechazan `UPDATE`, `DELETE` y `TRUNCATE` en `ledger` y `ledger_anchors` (también para quien conecte directo a Postgres sin pasar por la aplicación; un superusuario aún podría desactivarlos, igual que en SQLite).
+- Columnas binarias (`.cod`, tokens de sello) se guardan como base64 en TEXT; la aplicación siempre ve los bytes exactos.
+- **Llave del emisor y dominio compartidos:** con varias instancias define `HASHCOD_SEAL_ED25519_SEED_B64` (si no, cada instancia generaría su propia llave automática) y `HASHCOD_SEAL_DOMAIN`.
+- Los PDF se regeneran de forma determinista a partir de la fila (la caché en disco de cada instancia es solo un atajo). La cola de espejo a Supabase es por instancia y sigue siendo una copia de respaldo; con PostgreSQL ya no es la fuente de verdad.
+
+**Migrar desde SQLite (una vez, con las escrituras detenidas):**
+
+```bash
+HASHCOD_SEAL_DATABASE_URL=postgres://... php scripts/constancia-migrate-to-postgres.php --dry-run   # cuenta lo que migrará
+HASHCOD_SEAL_DATABASE_URL=postgres://... php scripts/constancia-migrate-to-postgres.php             # copia y verifica la cadena
+```
+
+Copia libro (con sus posiciones y hashes originales), certificados, contadores y anclas; verifica la cadena en PostgreSQL; se niega si el libro de origen está dañado o si PostgreSQL ya tiene filas. El SQLite no se toca (consérvalo como respaldo). Después define `HASHCOD_SEAL_DATABASE_URL` en el servicio y haz Redeploy.
+
+**Imagen:** `Dockerfile` instala `libpq-dev` y `pdo_pgsql`. **No pude construir la imagen en este entorno**: si el build de Railway falla en esa línea, quita `pdo_pgsql`/`libpq-dev` y la plataforma sigue funcionando con SQLite.
+
+Pruebas: `CONSTANCIA_TEST_PG=postgres://... php tests/test_constancia_postgres.php` (borra el esquema `public` de esa base: usa una desechable). Las tres suites de constancias (`test_constancia.php`, `test_constancia_store.php`, `test_constancia_ledger_anchor.php`) también corren contra PostgreSQL con esa misma variable. Verificado con PostgreSQL 16.

@@ -3,6 +3,7 @@
 $tmp = sys_get_temp_dir() . '/constancia_test_' . getmypid();
 mkdir($tmp, 0700, true);
 putenv('HASHCOD_SEAL_DB=' . $tmp . '/db.sqlite');
+require __DIR__ . '/fixtures/constancia-test-db.php';
 putenv('HASHCOD_SEAL_DOMAIN=hashcodcodespace.dev');
 putenv('HASHCOD_TSA2_URL=off');
 putenv('HASHCOD_SEAL_KEY_ID=key-2026-01');
@@ -71,13 +72,13 @@ $pub = constanciaLedgerAnchorPublic($pdo);
 $anchorFile = "$tmp/anchor.json"; $didFile = "$tmp/did.json";
 file_put_contents($anchorFile, json_encode($pub)); file_put_contents($didFile, json_encode($did));
 $cli = fn(string $a) => constanciaRun(['bash', '-c', 'php ' . escapeshellarg(__DIR__ . '/../scripts/ledger-anchor.php') . ' --verify ' . $a . ' 2>&1'])[0];
-check($cli(escapeshellarg($anchorFile) . ' --did ' . escapeshellarg($didFile) . ' --ca ' . escapeshellarg($ca) . ' --ledger ' . escapeshellarg("$tmp/db.sqlite")) === 0, 'CLI verifies the published anchor offline, including the ledger copy');
+check($cli(escapeshellarg($anchorFile) . ' --did ' . escapeshellarg($didFile) . ' --ca ' . escapeshellarg($ca) . ' --ledger ' . escapeshellarg(constanciaDbUrl() !== '' ? constanciaDbUrl() : "$tmp/db.sqlite")) === 0, 'CLI verifies the published anchor offline, including the ledger copy');
 $tampered = $pub; $tampered['head']['ledger']['seq'] = 1;
 file_put_contents($anchorFile, json_encode($tampered));
 check($cli(escapeshellarg($anchorFile) . ' --did ' . escapeshellarg($didFile) . ' --ca ' . escapeshellarg($ca)) === 1, 'CLI exits 1 for a tampered anchor');
 check($cli(escapeshellarg($anchorFile)) === 2, 'CLI exits 2 without did.json');
 
-$pdo->exec("INSERT INTO ledger (entry_json, prev_hash, entry_hash, created_at) VALUES ('{}', '" . $pdo->query('SELECT entry_hash FROM ledger ORDER BY seq DESC LIMIT 1')->fetchColumn() . "', 'x', 1)");
+$pdo->exec("INSERT INTO ledger (" . (constanciaIsPg($pdo) ? 'seq, ' : '') . "entry_json, prev_hash, entry_hash, created_at) VALUES (" . (constanciaIsPg($pdo) ? '(SELECT MAX(seq)+1 FROM ledger), ' : '') . "'{}', '" . $pdo->query('SELECT entry_hash FROM ledger ORDER BY seq DESC LIMIT 1')->fetchColumn() . "', 'x', 1)");
 putenv('HASHCOD_TSA_URL=http://127.0.0.1:1/');
 $before = (int)$pdo->query('SELECT COUNT(*) FROM ledger_anchors')->fetchColumn();
 constanciaLedgerAnchorQuietly($pdo);

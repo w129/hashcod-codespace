@@ -13,10 +13,14 @@
 require_once __DIR__ . '/constancia-lib.php';
 
 function constanciaAnchorSchema(PDO $pdo): void {
+    if (constanciaIsPg($pdo)) return;   // PostgreSQL: created with the rest of the schema (constancia-db.php)
     $pdo->exec('CREATE TABLE IF NOT EXISTS ledger_anchors (id INTEGER PRIMARY KEY AUTOINCREMENT, ledger_seq INTEGER NOT NULL, head_hash TEXT NOT NULL,
         head_json TEXT NOT NULL, fingerprint TEXT NOT NULL, anchors_json TEXT NOT NULL, tsr_primary BLOB NOT NULL, tsr_external BLOB, created_at INTEGER NOT NULL)');
     $pdo->exec('CREATE TRIGGER IF NOT EXISTS ledger_anchors_no_update BEFORE UPDATE ON ledger_anchors BEGIN SELECT RAISE(ABORT, "anchors are append-only"); END;
         CREATE TRIGGER IF NOT EXISTS ledger_anchors_no_delete BEFORE DELETE ON ledger_anchors BEGIN SELECT RAISE(ABORT, "anchors are append-only"); END;');
+    // One anchor per ledger position, even with concurrent writers (skipped, not fatal, if an older database already holds duplicates).
+    try { $pdo->exec('CREATE UNIQUE INDEX IF NOT EXISTS ledger_anchors_position ON ledger_anchors (ledger_seq, head_hash)'); }
+    catch (Throwable $e) { error_log('constancia anchors: ' . $e->getMessage()); }
 }
 
 /** Unsigned head document, or null while the ledger is empty. */
@@ -40,7 +44,7 @@ function constanciaLedgerAnchor(PDO $pdo, ?string $pair = null, ?callable $stamp
     if ($doc === null) return null;
     $existing = $pdo->prepare('SELECT * FROM ledger_anchors WHERE ledger_seq = ? AND head_hash = ? ORDER BY id DESC LIMIT 1');
     $existing->execute([$doc['ledger']['seq'], $doc['ledger']['headHash']]);
-    if ($found = $existing->fetch()) return $found;
+    if ($found = constanciaRowOut($pdo, $existing->fetch())) return $found;
 
     $pair = $pair ?? constanciaIssuerKeypair();
     if ($pair === null) throw new RuntimeException('issuer_not_configured');
@@ -57,10 +61,10 @@ function constanciaLedgerAnchor(PDO $pdo, ?string $pair = null, ?callable $stamp
         try { $external = $stamper($url2, $fingerprint); $anchors[] = ['role' => 'external', 'protocol' => 'rfc3161', 'url' => $external['url'], 'tsa' => $external['tsa'], 'genTime' => $external['genTime'], 'status' => 'ok']; }
         catch (Throwable $e) { $anchors[] = ['role' => 'external', 'protocol' => 'rfc3161', 'url' => $url2, 'status' => 'failed', 'reason' => $e->getMessage()]; }
     }
-    $pdo->prepare('INSERT INTO ledger_anchors (ledger_seq, head_hash, head_json, fingerprint, anchors_json, tsr_primary, tsr_external, created_at) VALUES (?,?,?,?,?,?,?,?)')
-        ->execute([$doc['ledger']['seq'], $doc['ledger']['headHash'], constanciaJcs($signed), $fingerprint, constanciaJcs($anchors), $primary['reply'], $external['reply'] ?? null, time()]);
+    $pdo->prepare('INSERT INTO ledger_anchors (ledger_seq, head_hash, head_json, fingerprint, anchors_json, tsr_primary, tsr_external, created_at) VALUES (?,?,?,?,?,?,?,?) ON CONFLICT DO NOTHING')
+        ->execute([$doc['ledger']['seq'], $doc['ledger']['headHash'], constanciaJcs($signed), $fingerprint, constanciaJcs($anchors), constanciaBlobIn($pdo, $primary['reply']), constanciaBlobIn($pdo, $external['reply'] ?? null), time()]);
     $existing->execute([$doc['ledger']['seq'], $doc['ledger']['headHash']]);
-    return $existing->fetch() ?: null;
+    return constanciaRowOut($pdo, $existing->fetch()) ?: null;
 }
 
 /** Never throws: issuance and revocation must not fail because an anchor could not be made; the cron catches up. */
@@ -78,7 +82,7 @@ function constanciaAnchorLater(): void {
 /** Public JSON for the latest anchor (no private data), or null. */
 function constanciaLedgerAnchorPublic(PDO $pdo): ?array {
     constanciaAnchorSchema($pdo);
-    $row = $pdo->query('SELECT * FROM ledger_anchors ORDER BY id DESC LIMIT 1')->fetch();
+    $row = constanciaRowOut($pdo, $pdo->query('SELECT * FROM ledger_anchors ORDER BY id DESC LIMIT 1')->fetch());
     if (!$row) return null;
     $out = ['head' => json_decode($row['head_json'], true), 'fingerprint' => $row['fingerprint'], 'fingerprintAlg' => 'sha512(JCS(head))',
         'anchors' => json_decode($row['anchors_json'], true), 'timestampTokens' => ['primary' => base64_encode($row['tsr_primary'])],

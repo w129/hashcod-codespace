@@ -3,6 +3,7 @@
 $tmp = sys_get_temp_dir() . '/constancia_test_' . getmypid();
 mkdir($tmp, 0700, true);
 putenv('HASHCOD_SEAL_DB=' . $tmp . '/db.sqlite');
+require __DIR__ . '/fixtures/constancia-test-db.php';
 putenv('HASHCOD_SEAL_DOMAIN=hashcodcodespace.dev');
 putenv('HASHCOD_TSA2_URL=off');
 putenv('HASHCOD_SEAL_KEY_ID=key-2026-01');
@@ -77,7 +78,7 @@ $r3 = constanciaSeal($valid);
 check(str_ends_with($r3['number'], '000003'), 'a failed attempt does not burn a number');
 
 $pdo = constanciaDb();
-$row = $pdo->query("SELECT * FROM constancias WHERE number='{$r1['number']}'")->fetch();
+$row = constanciaRowOut($pdo, $pdo->query("SELECT * FROM constancias WHERE number='{$r1['number']}'")->fetch());
 check($row['holder_tax_id_enc'] !== null && !str_contains((string)$row['credential_json'], '1-31-12345-6') && !str_contains((string)$row['holder_tax_id_enc'], '1-31-12345-6'), 'cédula/RNC is stored encrypted and never inside the credential');
 check(gmdate('Y-m-d') === substr($row['tsa_gen_time'], 0, 10) && $row['tsa_gen_time'] === $r1['genTime'], 'printed time comes from the TSA token genTime');
 
@@ -90,7 +91,7 @@ check(!constanciaVerifyPackage($files, constanciaDidDocument(), $ca, $f('other-b
 $noCa = constanciaVerifyPackage($files, constanciaDidDocument(), null);
 check($noCa['ok'] && !$noCa['chain'], 'without a CA the time-stamp is reported as chain-unverified');
 
-$row2 = $pdo->query("SELECT cod FROM constancias WHERE number='{$r2['number']}'")->fetch();
+$row2 = constanciaRowOut($pdo, $pdo->query("SELECT cod FROM constancias WHERE number='{$r2['number']}'")->fetch());
 $files2 = constanciaReadCod($row2['cod']);
 check(isset($files2['manifest.json']) && constanciaVerifyPackage($files2, constanciaDidDocument(), $ca, $f('b'))['ok'], 'Merkle constancia verifies and accepts a single file from the manifest');
 
@@ -129,7 +130,7 @@ else echo "  [SKIP] veraPDF (set VERAPDF=/path/to/verapdf)\n";
 check(constanciaLedgerCheck($pdo) === null && (int)$pdo->query('SELECT COUNT(*) FROM ledger')->fetchColumn() === 3, 'ledger chain is intact (3 entries)');
 try { $pdo->exec("UPDATE ledger SET entry_json='{}' WHERE seq=1"); check(false, 'ledger rows cannot be edited'); } catch (PDOException) { check(true, 'ledger rows cannot be edited'); }
 try { $pdo->exec('DELETE FROM ledger WHERE seq=1'); check(false, 'ledger rows cannot be deleted'); } catch (PDOException) { check(true, 'ledger rows cannot be deleted'); }
-$pdo->exec('DROP TRIGGER ledger_no_update'); $pdo->exec("UPDATE ledger SET entry_json='{\"event\":\"x\"}' WHERE seq=1");
+$pdo->exec(constanciaIsPg($pdo) ? 'ALTER TABLE ledger DISABLE TRIGGER ledger_no_change' : 'DROP TRIGGER ledger_no_update'); $pdo->exec("UPDATE ledger SET entry_json='{\"event\":\"x\"}' WHERE seq=1");
 check(constanciaLedgerCheck($pdo) === 1, 'even if the triggers are bypassed, the hash chain exposes the edit');
 
 foreach ([['app.example.com', 'on', 'app.example.com'], ['app.example.com', '', ''], ['localhost', 'on', ''], ['127.0.0.1', 'on', ''], ['10.0.0.5', 'on', ''], ['x.y:8080', 'on', ''], ['EVIL host', 'on', '']] as [$h, $https, $want]) {

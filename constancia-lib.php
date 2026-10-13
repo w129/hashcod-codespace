@@ -84,6 +84,7 @@ function constanciaDataDir(): string {
     return $dir;
 }
 
+require_once __DIR__ . '/constancia-db.php';
 require_once __DIR__ . '/constancia-store.php';
 
 /* ---------- JCS (RFC 8785), base58btc, hex helpers ---------- */
@@ -335,7 +336,13 @@ function constanciaLedgerAppend(PDO $pdo, array $entry): string {
     $prev = (string)$pdo->query('SELECT entry_hash FROM ledger ORDER BY seq DESC LIMIT 1')->fetchColumn();
     if ($prev === '') $prev = str_repeat('0', 64);
     $hash = constanciaLedgerHash($prev, $entry);
-    $pdo->prepare('INSERT INTO ledger (entry_json, prev_hash, entry_hash, created_at) VALUES (?,?,?,?)')->execute([constanciaJcs($entry), $prev, $hash, time()]);
+    if (constanciaIsPg($pdo)) {
+        // Strictly sequential positions without gaps: the writer lock (constanciaBegin) makes MAX+1 safe across instances.
+        $pdo->exec('SELECT pg_advisory_xact_lock(' . CONSTANCIA_PG_LOCK . ')');
+        $pdo->prepare('INSERT INTO ledger (seq, entry_json, prev_hash, entry_hash, created_at) VALUES ((SELECT COALESCE(MAX(seq), 0) + 1 FROM ledger),?,?,?,?)')->execute([constanciaJcs($entry), $prev, $hash, time()]);
+    } else {
+        $pdo->prepare('INSERT INTO ledger (entry_json, prev_hash, entry_hash, created_at) VALUES (?,?,?,?)')->execute([constanciaJcs($entry), $prev, $hash, time()]);
+    }
     return $hash;
 }
 
@@ -351,6 +358,11 @@ function constanciaLedgerCheck(PDO $pdo): ?int {
 }
 
 function constanciaDb(): PDO {
+    if (($pgUrl = constanciaDbUrl()) !== '') {
+        $pdo = constanciaOpenPg($pgUrl);
+        constanciaStoreMaintenance($pdo);
+        return $pdo;
+    }
     $path = constanciaEnv('HASHCOD_SEAL_DB', '') ?: constanciaDataDir() . '/constancias.sqlite';
     $pdo = new PDO('sqlite:' . $path, null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);
     $pdo->exec('PRAGMA journal_mode=WAL; PRAGMA busy_timeout=30000; PRAGMA synchronous=FULL;');
@@ -560,7 +572,7 @@ function constanciaSeal(array $in): array {
     if ($tsaUrl === '') throw new RuntimeException('tsa_not_configured');
 
     $pdo = constanciaDb();
-    $pdo->exec('BEGIN IMMEDIATE');
+    constanciaBegin($pdo);
     try {
         $year = (int)gmdate('Y');
         $seq = (int)$pdo->query('SELECT last FROM counters WHERE year=' . $year)->fetchColumn() + 1;
@@ -605,8 +617,8 @@ function constanciaSeal(array $in): array {
             anchors_json, seal_seed, template_version, ledger_hash, cod, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
             ->execute([$number, $year, $seq, $document['id'], $c['holderType'], $c['holderName'], $taxEnc, $c['holderDid'] ?: null, $c['assetName'], $c['assetType'], $c['version'],
                 $c['description'] ?: null, $c['license'] ?: null, $c['aiUse'], $c['visibility'], $c['digest'], $c['merkleRoot'], $c['manifest'] ? constanciaJcs($c['manifest']) : null,
-                constanciaJcs($signed), $fingerprint, $stamp['reply'], $stamp['genTime'], $stamp['tsa'], $stamp['url'], constanciaJcs($anchors), $fingerprint, CONSTANCIA_TEMPLATE_VERSION,
-                $ledgerHash, $cod, time()]);
+                constanciaJcs($signed), $fingerprint, constanciaBlobIn($pdo, $stamp['reply']), $stamp['genTime'], $stamp['tsa'], $stamp['url'], constanciaJcs($anchors), $fingerprint, CONSTANCIA_TEMPLATE_VERSION,
+                $ledgerHash, constanciaBlobIn($pdo, $cod), time()]);
         $pdo->exec('COMMIT');
     } catch (Throwable $err) {
         $pdo->exec('ROLLBACK');
@@ -626,7 +638,7 @@ function constanciaCapabilities(): array {
     static $caps = null;
     if ($caps !== null) return $caps;
     return $caps = [
-        'storage' => extension_loaded('pdo_sqlite') && extension_loaded('zip'),
+        'storage' => (constanciaDbUrl() !== '' ? extension_loaded('pdo_pgsql') : extension_loaded('pdo_sqlite')) && extension_loaded('zip'),
         'crypto' => function_exists('sodium_crypto_sign_detached'),
         'openssl' => constanciaRun(['openssl', 'version'])[0] === 0,
         'render' => constanciaRun([constanciaPython(), '-c', 'import reportlab, pypdf, PIL'])[0] === 0,

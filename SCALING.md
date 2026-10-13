@@ -63,11 +63,14 @@ Probado (`php tests/security/test-shared-state.php`, 28 comprobaciones con un `r
 |---|---|
 | `constancia/` (SQLite + `issuer.seed`) | **Resuelto con PostgreSQL** (`HASHCOD_SEAL_DATABASE_URL`): candado de escritores, triggers de solo-anexión, migración verificada desde SQLite. Con varias instancias define también `HASHCOD_SEAL_ED25519_SEED_B64` y `HASHCOD_SEAL_DOMAIN`. Ver `CONSTANCIA.md`. La imagen necesita `pdo_pgsql` (cambio en `Dockerfile` **sin construir en este entorno**). |
 | Sesiones PHP (administrador y cupones) | **Resuelto con Redis** (`sharedStateUseSessions`): la sesión vale en todas las instancias, con bloqueo por sesión (sin escrituras perdidas), modo estricto, TTL deslizante y respaldo a archivos si Redis cae. Prueba: `php tests/security/test-shared-state-sessions.php` (10 comprobaciones; con control sin Redis y prueba de mutación del bloqueo). Las sesiones de acciones PQC son cookies selladas con HMAC: sin estado local, pero exigen el mismo secreto en todas las instancias. |
-| `security/vault.enc`, `.vault_master`, `hashcod_keys` | Secretos y llaves por instancia. **Pendiente.** |
-| `device_usage`, `durable_objects`, `sync_queue`, `diagram`, `tiptap`, `drawdb-share` | Datos de usuario que deben ser compartidos. **Pendiente.** |
+| `device_usage`, `durable_objects`, `tiptap`, `text_editor`, `hashcod_keys` | **Revisado en el código (corrijo lo que dije antes):** guardan en Supabase como fuente de verdad (`l8_app_states`, `l8_durable_objects`, documentos, Storage); el disco local es caché o respaldo. No bloquean las réplicas mientras Supabase esté configurado. |
+| `drawdb-share` (enlaces compartidos), OpenCriptG (registro de unicidad de códigos), Diagramas (vistas previas y trabajos) | **Resuelto con el almacén compartido** (`shared-kv.php`, tabla `hc_kv` en PostgreSQL): lo crea una instancia y lo ven todas; OpenCriptG pasa a unicidad atómica global (`INSERT … ON CONFLICT`); las actualizaciones concurrentes usan bloqueo de fila. Se activa con `HASHCOD_STATE_DATABASE_URL` o, si falta, con `HASHCOD_SEAL_DATABASE_URL`; `HASHCOD_STATE_DATABASE_URL=off` lo desactiva. Con la base caída responde 503 (no usa estado local que otras instancias no ven). Prueba: `CONSTANCIA_TEST_PG=… php tests/test_shared_kv.php`. |
+| `sync_queue`, `activity_logs`, `command_logs` | Cola de reintentos y registros por instancia: se pierden al reiniciar, no rompen la coherencia entre instancias. |
+| `streamlit`, `openclaw`, `libreoffice`, `execution/workspace` | Espacios de trabajo del servidor, locales por instancia; solo administrador/ejecución aislada. |
+| `security/vault.enc` | **Sin verificar:** `L8_VAULT_MASTER_KEY` ya es una variable compartida, pero no revisé si el contenido de `vault.enc` se escribe desde la interfaz (en ese caso sería por instancia). |
 | `repos`, `libreoffice`, cachés | Aceptable por instancia (se regeneran). |
 
-Orden recomendado: (1) `REDIS_URL` + `L8_PHP_WORKERS` en una sola instancia; (2) constancias a Postgres (hecho en el código; falta migrar y activar `HASHCOD_SEAL_DATABASE_URL`); (3) datos de usuario; (4) solo entonces 2+ réplicas; (5) PHP-FPM.
+Orden recomendado: (1) `REDIS_URL` + `L8_PHP_WORKERS` en una sola instancia; (2) constancias a Postgres (hecho en el código; falta migrar y activar `HASHCOD_SEAL_DATABASE_URL`); (3) verificar `vault.enc`; (4) solo entonces 2+ réplicas; (5) PHP-FPM.
 
 ## Monitoreo
 

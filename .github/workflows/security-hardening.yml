@@ -81,6 +81,7 @@ jobs:
           CONSTANCIA_TEST_PG: postgres://postgres:postgres@127.0.0.1:5432/postgres
         run: |
           php tests/test_constancia_postgres.php
+          php tests/test_shared_kv.php
           php tests/test_constancia.php
           php tests/test_constancia_store.php
           php tests/test_constancia_ledger_anchor.php

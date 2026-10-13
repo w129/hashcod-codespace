@@ -15,6 +15,8 @@
  * platform period (free or Pro; router guard); writes also need a same-origin request and are rate limited. Storage: data_storage/drawdb-share/.
  */
 
+require_once __DIR__ . '/shared-kv.php';
+
 const DRAWDB_SHARE_MAX_CONTENT = 2097152;   // 2 MB per version
 const DRAWDB_SHARE_MAX_VERSIONS = 100;      // per file; the oldest are dropped
 const DRAWDB_SHARE_FILES = ['share.json', 'versionned.json'];
@@ -34,6 +36,11 @@ function drawdbSharePath(string $id): ?string { return preg_match('/^[a-f0-9]{32
 
 /** Reads a gist; [$doc|null, $handle|null]. With $lock the file stays locked until drawdbShareSave()/drawdbShareRelease(). */
 function drawdbShareLoad(string $id, bool $lock = false) {
+    if (drawdbShareShared()) {   // read-only path (PATCH goes through drawdbSharePatchShared)
+        $raw = preg_match('/^[a-f0-9]{32}$/', $id) ? sharedKvGet('drawdb-share', $id) : null;
+        $doc = $raw === null ? null : json_decode($raw, true);
+        return [is_array($doc) && isset($doc['files']) && is_array($doc['files']) ? $doc : null, null];
+    }
     $path = drawdbSharePath($id);
     if ($path === null || !is_file($path)) return [null, null];
     $h = fopen($path, 'r+');
@@ -54,7 +61,42 @@ function drawdbShareRelease($h): void { if ($h) { flock($h, LOCK_UN); fclose($h)
 function drawdbShareFileName($v): ?string { return is_string($v) && in_array($v, DRAWDB_SHARE_FILES, true) ? $v : null; }
 function drawdbShareLatest(array $versions): ?array { return $versions ? $versions[count($versions) - 1] : null; }
 
+/** With a shared database the gists live there (every instance sees them); without one, the instance-local files below, as before. */
+function drawdbShareShared(): bool { return sharedKvEnabled(); }
+
 function drawdbShareHandleApi($uri): bool {
+    try { return drawdbShareHandleApiInner($uri); }
+    catch (RuntimeException $e) {
+        if ($e->getMessage() !== 'shared_kv_unavailable') throw $e;
+        drawdbShareJson(['ok' => false, 'error' => 'El servicio de compartir no está disponible. Inténtalo en unos minutos.'], 503);
+        return true;
+    }
+}
+
+/** PATCH on a shared gist: the whole read-modify-write runs under a row lock. @return array{0:int,1:array} */
+function drawdbSharePatchShared(string $id, array $body, string $now): array {
+    $result = [404, ['ok' => false, 'error' => 'No encontrado']];
+    sharedKvUpdate('drawdb-share', $id, function (?string $cur) use (&$result, $body, $now) {
+        $doc = json_decode((string)$cur, true);
+        if (!is_array($doc) || !isset($doc['files']) || !is_array($doc['files'])) return ['keep'];
+        $file = drawdbShareFileName($body['filename'] ?? null);
+        if ($file === null) { $result = [422, ['ok' => false, 'error' => 'Archivo no válido']]; return ['keep']; }
+        if (array_key_exists('content', $body) && $body['content'] !== null) {
+            if (!is_string($body['content']) || $body['content'] === '' || strlen($body['content']) > DRAWDB_SHARE_MAX_CONTENT) { $result = [422, ['ok' => false, 'error' => 'Contenido no válido']]; return ['keep']; }
+            $doc['files'][$file][] = ['version' => bin2hex(random_bytes(10)), 'committed_at' => $now, 'content' => $body['content']];
+            if (count($doc['files'][$file]) > DRAWDB_SHARE_MAX_VERSIONS) $doc['files'][$file] = array_slice($doc['files'][$file], -DRAWDB_SHARE_MAX_VERSIONS);
+            $result = [200, ['deleted' => false]];
+            return ['write', json_encode($doc, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)];
+        }
+        unset($doc['files'][$file]);
+        if (!$doc['files']) { $result = [200, ['deleted' => true]]; return ['delete']; }
+        $result = [200, ['deleted' => false]];
+        return ['write', json_encode($doc, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)];
+    });
+    return $result;
+}
+
+function drawdbShareHandleApiInner($uri): bool {
     $uri = (string)$uri;
     if (strpos($uri, '/api/drawdb-share/gists') !== 0) return false;
     $path = trim(substr($uri, strlen('/api/drawdb-share/gists')), '/');
@@ -78,13 +120,20 @@ function drawdbShareHandleApi($uri): bool {
         if ($file === null || !is_string($content) || $content === '' || strlen($content) > DRAWDB_SHARE_MAX_CONTENT) { drawdbShareJson(['ok' => false, 'error' => 'Contenido no válido'], 422); return true; }
         $id = bin2hex(random_bytes(16));
         $doc = ['created' => $now, 'files' => [$file => [['version' => bin2hex(random_bytes(10)), 'committed_at' => $now, 'content' => $content]]]];
-        file_put_contents(drawdbSharePath($id), json_encode($doc, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), LOCK_EX);
-        @chmod(drawdbSharePath($id), 0600);
+        if (drawdbShareShared()) sharedKvInsertOnce('drawdb-share', $id, json_encode($doc, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+        else {
+            file_put_contents(drawdbSharePath($id), json_encode($doc, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), LOCK_EX);
+            @chmod(drawdbSharePath($id), 0600);
+        }
         drawdbShareJson(['data' => ['id' => $id]], 201); return true;
     }
     $id = $parts[0] ?? '';
     if (drawdbSharePath($id) === null) { drawdbShareJson(['ok' => false, 'error' => 'No encontrado'], 404); return true; }
 
+    if ($method === 'PATCH' && count($parts) === 1 && drawdbShareShared()) {
+        [$code, $payload] = drawdbSharePatchShared($id, $body, $now);
+        drawdbShareJson($payload, $code); return true;
+    }
     if ($method === 'PATCH' && count($parts) === 1) {
         [$doc, $h] = drawdbShareLoad($id, true);
         if ($doc === null) { drawdbShareJson(['ok' => false, 'error' => 'No encontrado'], 404); return true; }
@@ -100,7 +149,7 @@ function drawdbShareHandleApi($uri): bool {
         if (!$doc['files']) { drawdbShareRelease($h); @unlink(drawdbSharePath($id)); drawdbShareJson(['deleted' => true]); return true; }
         drawdbShareSave($h, $doc); drawdbShareJson(['deleted' => false]); return true;
     }
-    if ($method === 'DELETE' && count($parts) === 1) { @unlink(drawdbSharePath($id)); drawdbShareJson(['ok' => true]); return true; }
+    if ($method === 'DELETE' && count($parts) === 1) { if (drawdbShareShared()) sharedKvDelete('drawdb-share', $id); else @unlink(drawdbSharePath($id)); drawdbShareJson(['ok' => true]); return true; }
     if ($method !== 'GET') { header('Allow: GET, POST, PATCH, DELETE'); drawdbShareJson(['ok' => false, 'error' => 'Método no permitido'], 405); return true; }
 
     [$doc] = drawdbShareLoad($id);

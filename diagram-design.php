@@ -19,6 +19,7 @@
  * extractors first. Access is the Pro period (router.php's platformPeriodGuard for every /api route).
  */
 require_once __DIR__ . '/notebook-ai.php';
+require_once __DIR__ . '/shared-kv.php';
 if (!function_exists('mldsaSeal')) require_once __DIR__ . '/mldsa-access.php';
 
 const DD_ROOT = __DIR__ . '/assets/diagram-design';
@@ -162,6 +163,7 @@ function ddRun(array $cmd, ?string $stdin = null, int $timeout = 30): array {
 /* ---------- preview store ---------- */
 
 function ddCleanup(): void {
+    if (sharedKvEnabled()) return;   // shared entries expire by themselves (TTL)
     foreach (['previews', 'jobs'] as $sub) {
         foreach (glob(ddDir($sub) . '/*') ?: [] as $f) if (@filemtime($f) < time() - DD_PREVIEW_TTL) @unlink($f);
     }
@@ -170,13 +172,14 @@ function ddCleanup(): void {
 function ddStoreHtml(string $html): string {
     ddCleanup();
     $token = bin2hex(random_bytes(16));
+    if (sharedKvEnabled()) { sharedKvPut('dd-preview', $token, json_encode(['period' => ddPeriod(), 'html' => $html]), DD_PREVIEW_TTL); return $token; }
     file_put_contents(ddDir('previews') . '/' . $token . '.json', json_encode(['period' => ddPeriod(), 'html' => $html]), LOCK_EX);
     return $token;
 }
 
 function ddLoadHtml(string $token): ?string {
     if (!preg_match('/^[a-f0-9]{32}$/', $token)) return null;
-    $data = json_decode((string)@file_get_contents(ddDir('previews') . '/' . $token . '.json'), true);
+    $data = json_decode(sharedKvEnabled() ? (string)sharedKvGet('dd-preview', $token) : (string)@file_get_contents(ddDir('previews') . '/' . $token . '.json'), true);
     return is_array($data) && hash_equals((string)($data['period'] ?? ''), ddPeriod()) ? (string)$data['html'] : null;
 }
 
@@ -244,7 +247,20 @@ function ddUserMessage(array $req): string {
 
 function ddJobFile(string $id): string { return ddDir('jobs') . '/' . $id . '.json'; }
 
+function ddJobRead(string $id): ?array {
+    $raw = sharedKvEnabled() ? sharedKvGet('dd-job', $id) : @file_get_contents(ddJobFile($id));
+    $d = json_decode((string)$raw, true);
+    return is_array($d) ? $d : null;
+}
+
 function ddJobWrite(string $id, array $data): void {
+    if (sharedKvEnabled()) {   // read-merge-write under a row lock: the worker and the polling request may be on different instances
+        sharedKvUpdate('dd-job', $id, function (?string $cur) use ($data) {
+            $current = json_decode((string)$cur, true);
+            return ['write', json_encode(array_merge(is_array($current) ? $current : [], $data, ['updated' => time()]))];
+        }, true, DD_PREVIEW_TTL);
+        return;
+    }
     $file = ddJobFile($id);
     $current = json_decode((string)@file_get_contents($file), true);
     file_put_contents($file, json_encode(array_merge(is_array($current) ? $current : [], $data, ['updated' => time()])), LOCK_EX);
@@ -321,6 +337,13 @@ function ddSpawn(string $id, array $config, array $req): bool {
 
 function ddRunning(): int {
     $n = 0;
+    if (sharedKvEnabled()) {
+        foreach (sharedKvList('dd-job', '', 200) as $id) {
+            $d = ddJobRead($id);
+            if (is_array($d) && ($d['status'] ?? '') === 'running' && ($d['period'] ?? '') === ddPeriod() && ($d['updated'] ?? 0) > time() - 360) $n++;
+        }
+        return $n;
+    }
     foreach (glob(ddDir('jobs') . '/*.json') ?: [] as $f) {
         $d = json_decode((string)@file_get_contents($f), true);
         if (is_array($d) && ($d['status'] ?? '') === 'running' && ($d['period'] ?? '') === ddPeriod() && ($d['updated'] ?? 0) > time() - 360) $n++;
@@ -335,6 +358,15 @@ function ddBody(int $max = 1048576): ?array {
 }
 
 function ddHandleApi($uri): bool {
+    try { return ddHandleApiInner($uri); }
+    catch (RuntimeException $e) {
+        if ($e->getMessage() !== 'shared_kv_unavailable') throw $e;
+        ddJson(['ok' => false, 'error' => 'El almacenamiento compartido no está disponible. Inténtalo en unos minutos.'], 503);
+        return true;
+    }
+}
+
+function ddHandleApiInner($uri): bool {
     $uri = (string)$uri;
     if (!str_starts_with($uri, '/api/diagram-design/')) return false;
     $path = substr($uri, strlen('/api/diagram-design/'));
@@ -400,7 +432,7 @@ function ddHandleApi($uri): bool {
         return true;
     }
     if (preg_match('#^job/([a-f0-9]{32})$#', $path, $m) && $method === 'GET') {
-        $d = json_decode((string)@file_get_contents(ddJobFile($m[1])), true);
+        $d = ddJobRead($m[1]);
         if (!is_array($d) || !hash_equals((string)($d['period'] ?? ''), ddPeriod())) { ddJson(['ok' => false, 'error' => 'Trabajo no encontrado'], 404); return true; }
         if (($d['status'] ?? '') === 'running' && ($d['updated'] ?? 0) < time() - 360) { $d['status'] = 'error'; $d['error'] = 'La generación se interrumpió. Inténtalo de nuevo.'; }
         unset($d['period']);

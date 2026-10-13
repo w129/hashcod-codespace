@@ -70,6 +70,12 @@ jobs:
       - name: Verify constancia ledger public anchor (local RFC 3161 TSA)
         run: php tests/test_constancia_ledger_anchor.php
 
+      - name: Verify shared state across instances (Redis: anti-replay, rate limit, IP bans, fallbacks)
+        run: |
+          sudo apt-get install -y --no-install-recommends redis-server
+          sudo systemctl stop redis-server || true
+          php tests/security/test-shared-state.php
+
       - name: Verify git clone target guard
         run: php tests/security/test-git-remote-guard.php
 

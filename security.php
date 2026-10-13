@@ -547,6 +547,7 @@ function securityIpBanPath($ip) {
 
 function securityIpIsBanned($ip = null) {
     $ip = $ip !== null ? $ip : securityClientIp();
+    if (sharedStateConfigured() && sharedStateGet('ban', $ip) !== null) return true;   // el bloqueo lo puso otra instancia
     $path = securityIpBanPath($ip);
     if (!is_readable($path)) return false;
     $data = json_decode((string)@file_get_contents($path), true);
@@ -567,6 +568,7 @@ function securityIpBan($seconds = 900, $reason = 'abuse', $ip = null) {
         'at' => date('c'),
     ];
     @file_put_contents(securityIpBanPath($ip), json_encode($payload), LOCK_EX);
+    if (sharedStateConfigured()) sharedStateSetEx('ban', $ip, json_encode($payload), max(60, (int)$seconds));   // visible para todas las instancias
 }
 
 function securityIpStrike($bucket = 'auth_fail', $limit = 12, $windowSec = 600, $banSec = 1800) {

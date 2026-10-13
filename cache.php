@@ -8,6 +8,8 @@
  * 3. Operaciones atómicas: Get, Set, Increment, Delete, Flush, Remember.
  */
 
+require_once __DIR__ . '/shared-state.php';
+
 if (!defined('L8_CACHE_PREFIX')) {
     define('L8_CACHE_PREFIX', 'l8:');
 }
@@ -72,6 +74,15 @@ function l8CacheShardPath(string $key): string {
  * @return mixed
  */
 function l8CacheGet(string $key): mixed {
+    // 0. Estado compartido entre instancias (Redis) si está configurado; si no responde, sigue con lo local.
+    if (sharedStateConfigured()) {
+        $raw = sharedStateTry(fn(HashcodRedis $r) => $r->command(['GET', sharedStateKey('cache', $key)]));
+        if ($raw !== sharedStateUnavailable()) {
+            if (!is_string($raw)) return null;
+            $decoded = json_decode($raw, true);
+            return is_array($decoded) && array_key_exists('v', $decoded) ? $decoded['v'] : null;
+        }
+    }
     // 1. In-process static memory array (sub-microsegundo en el mismo ciclo PHP)
     $memKey = L8_CACHE_PREFIX . $key;
     if (isset($GLOBALS['__L8_MEM_CACHE'][$memKey])) {
@@ -129,6 +140,12 @@ function l8CacheGet(string $key): mixed {
  * @return bool
  */
 function l8CacheSet(string $key, mixed $value, int $ttlSeconds = 300): bool {
+    if (sharedStateConfigured()) {
+        $cmd = ['SET', sharedStateKey('cache', $key), json_encode(['v' => $value])];
+        if ($ttlSeconds > 0) { $cmd[] = 'EX'; $cmd[] = (string)$ttlSeconds; }
+        $res = sharedStateTry(fn(HashcodRedis $r) => $r->command($cmd));
+        if ($res !== sharedStateUnavailable()) return $res === 'OK';
+    }
     $memKey = L8_CACHE_PREFIX . $key;
     $exp = $ttlSeconds > 0 ? (time() + $ttlSeconds) : 0;
 
@@ -172,6 +189,10 @@ function l8CacheSet(string $key, mixed $value, int $ttlSeconds = 300): bool {
  * @return int Nuevo valor del contador
  */
 function l8CacheInc(string $key, int $step = 1, int $ttlSeconds = 60): int {
+    if (sharedStateConfigured()) {
+        $shared = sharedStateIncr('cache', $key, $step, $ttlSeconds);   // atómico entre instancias
+        if ($shared !== null) return $shared;
+    }
     $memKey = L8_CACHE_PREFIX . $key;
 
     if (l8CacheHasApcu()) {
@@ -201,6 +222,7 @@ function l8CacheInc(string $key, int $step = 1, int $ttlSeconds = 60): int {
  * @return bool
  */
 function l8CacheDel(string $key): bool {
+    if (sharedStateConfigured()) sharedStateDel('cache', $key);
     $memKey = L8_CACHE_PREFIX . $key;
     unset($GLOBALS['__L8_MEM_CACHE'][$memKey]);
 

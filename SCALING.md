@@ -21,27 +21,52 @@ No lances carga contra producción sin avisar: es tráfico real y el limitador d
 
 Con 4 procesos, ≈2.6× más peticiones y la mitad de latencia. Esas rutas son ligeras; las que llaman a Supabase o ejecutan procesos (clonar, OCR en servidor, TSA) se comportan distinto y no se midieron.
 
+## Medido en producción (2026-10-13, carga baja desde un solo cliente, 10 s por ruta)
+
+| Ruta | Conexiones | peticiones/s | p50 | p95 |
+|---|---|---|---|---|
+| `/healthz` | 5 → 15 | 58 → 209 | 68 ms | 83 ms |
+| `/components/platform-tools.js` (estático) | 5 → 15 | 71 → 214 | 68 ms | 81 ms |
+| `/` (página PHP) | 5 → 15 | **41 → 47** | 108 → 309 ms | 204 → 367 ms |
+
+Los 68 ms mínimos son la latencia de red hasta el servidor. Lo importante: lo estático y `/healthz` suben con la carga; **`/` se estanca en ~45 peticiones/s** y su latencia crece en proporción a las conexiones, que es el comportamiento de una cola detrás de un único proceso PHP. Con 15 usuarios simultáneos ya espera ~300 ms. 0 errores en todas las rutas. Es un cliente y un momento; repite la medición tras activar `L8_PHP_WORKERS`.
+
 ## Activar varios procesos (opcional, desactivado por defecto)
 
 `docker-entrypoint.sh` lee `L8_PHP_WORKERS` (entero 2–16; cualquier otro valor se ignora con un aviso). Defínela en Railway → Variables, prueba primero en un entorno de staging con `k6` y vigila errores y memoria. PHP documenta `PHP_CLI_SERVER_WORKERS` como experimental; el reemplazo correcto a largo plazo es PHP-FPM, que exige cambiar la imagen base (`php:*-fpm`) y no se pudo probar sin Docker.
 
 El limitador de tasa y los bloqueos de IP guardan estado en archivos (no en memoria del proceso), así que varios procesos en el mismo contenedor comparten el límite. Una prueba de concurrencia exacta del limitador con varios procesos queda pendiente.
 
-## Por qué todavía no hay varias réplicas
+## Estado compartido (Redis) — implementado, desactivado hasta que definas `REDIS_URL`
 
-Cada réplica tendría su propio `data_storage/`. Estado que hoy vive ahí y rompería o debilitaría la plataforma (inventario por nombres de ruta; no verifiqué cada caso):
+`shared-state.php` mueve a Redis lo que debe ser global con 2+ instancias. Sin `REDIS_URL` (o `L8_REDIS_URL`) todo sigue exactamente como hoy (archivos/APCu locales). Sin extensión PHP: cliente RESP mínimo; `rediss://` = TLS; `L8_REDIS_PREFIX` (por defecto `hashcod:`) permite compartir un Redis entre staging y producción.
 
-| Estado | Riesgo con réplicas |
+| Estado | Con Redis |
 |---|---|
-| `security/mldsa-replay`, `security/pqc-actions` | La protección anti-replay deja de ser global: se podría repetir una prueba en otra réplica. |
-| `security/` (límites de tasa, bloqueos de IP, circuit breakers, telemetría) | Límites y bloqueos por réplica, no globales. |
-| `admin-sessions` (sesiones PHP en archivos) | Sesión válida solo en la réplica que la creó, salvo afinidad de sesión. |
-| `constancia/` (SQLite + `issuer.seed`) | SQLite admite un solo escritor: numeración y libro se romperían con dos réplicas. Necesita Postgres o una sola instancia. |
-| `security/vault.enc`, `.vault_master`, `hashcod_keys` | Secretos y llaves por réplica. |
-| `device_usage`, `durable_objects`, `sync_queue`, `diagram`, `tiptap`, `drawdb-share` | Datos de usuario que deben ser compartidos. |
-| `repos`, `libreoffice`, cachés (`security/cache`, `threat_cache`) | Aceptable por réplica (se pueden regenerar). |
+| Anti-replay de desafíos ML-DSA (`mldsaConsumeJti`) | `SET NX EX`: solo una instancia gana. |
+| Límites de tasa (pasan por la capa `cache.php`) | Contador atómico global (`INCRBY` + `EXPIRE` en un script Lua). |
+| Bloqueos de IP | Se escriben también en Redis; cualquier instancia los ve. |
+| Caché (`l8Cache*`) | Compartida. |
 
-Orden recomendado: (1) medir con `k6`; (2) `L8_PHP_WORKERS` en una sola instancia más grande; (3) mover anti-replay, límites y sesiones a un almacén compartido (Redis/Postgres) y constancias a Postgres; (4) solo entonces 2+ réplicas; (5) PHP-FPM.
+Si Redis no responde, se abre un circuito de 10 s (las peticiones no esperan el timeout) y cada instancia degrada a su estado local, salvo con `L8_SHARED_STATE_STRICT=1`: entonces el anti-replay **rechaza** el desafío (más seguro con varias réplicas, pero una caída de Redis bloquea los accesos).
+
+Probado (`php tests/security/test-shared-state.php`, 28 comprobaciones con un `redis-server` real): 12 instancias compitiendo por un mismo desafío → gana exactamente una; contador exacto con 8×50 incrementos concurrentes; y dos instancias con código y `data_storage` propios, con control negativo: **sin Redis ambas aceptan el mismo desafío y cada una tiene su propio límite y bloqueos; con Redis no**. También AUTH, contraseña incorrecta, Redis caído (fallback y modo estricto) y el circuito.
+
+**Costo medido** (local, Redis en loopback, 32 conexiones, un proceso PHP): `/` 798 → 649 peticiones/s (−19 %), ruta con límite de tasa 1529 → 1348 (−12 %). Cada petición abre una conexión TCP a Redis; con Redis en la red privada de Railway la latencia añadida será mayor que en loopback. Es el precio de tener estado global; se compensa con varios procesos o réplicas.
+
+**Cómo activarlo en Railway:** añade el plugin Redis al proyecto, referencia su `REDIS_URL` en las variables del servicio de la plataforma y haz Redeploy. Mantén `L8_SHARED_STATE_STRICT` sin definir hasta que tengas 2+ réplicas y confíes en la disponibilidad de Redis. Cada petición que toca estado compartido abre una conexión TCP: usa la URL de red privada de Railway.
+
+## Lo que todavía impide varias réplicas
+
+| Estado | Situación |
+|---|---|
+| `constancia/` (SQLite + `issuer.seed`) | SQLite admite un solo escritor: numeración y libro se romperían con dos réplicas. Necesita Postgres o una sola instancia. **Pendiente.** |
+| `admin-sessions` (sesiones PHP en archivos) | Sesión válida solo en la réplica que la creó, salvo afinidad de sesión. **Pendiente.** (Las sesiones de acciones PQC son cookies selladas con HMAC: sin estado local, pero exigen el mismo secreto en todas las instancias.) |
+| `security/vault.enc`, `.vault_master`, `hashcod_keys` | Secretos y llaves por instancia. **Pendiente.** |
+| `device_usage`, `durable_objects`, `sync_queue`, `diagram`, `tiptap`, `drawdb-share` | Datos de usuario que deben ser compartidos. **Pendiente.** |
+| `repos`, `libreoffice`, cachés | Aceptable por instancia (se regeneran). |
+
+Orden recomendado: (1) `REDIS_URL` + `L8_PHP_WORKERS` en una sola instancia; (2) sesiones de administrador y constancias a un almacén compartido; (3) datos de usuario; (4) solo entonces 2+ réplicas; (5) PHP-FPM.
 
 ## Monitoreo
 

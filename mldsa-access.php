@@ -1,5 +1,6 @@
 <?php
 if (!function_exists('secretGet')) require_once __DIR__ . '/secrets.php';
+require_once __DIR__ . '/shared-state.php';
 require_once __DIR__ . '/entry-assets.php';
 
 function mldsaNormalizePublicKeyB64(string $raw): string {
@@ -190,6 +191,13 @@ function mldsaReplayCleanup(): void {
 }
 function mldsaConsumeJti(string $jti,int $exp): bool {
     if(!preg_match('/^[a-f0-9]{32}$/',$jti))return false;
+    if(sharedStateConfigured()){
+        // Anti-replay global: con varias instancias el archivo local no basta. Redis decide quién llegó primero.
+        $claimed=sharedStateClaim('mldsa-jti',$jti,max(1,$exp-time())+120);
+        if($claimed!==null)return $claimed;
+        if(sharedStateStrict())return false;   // modo estricto: sin estado compartido no se acepta el desafío
+        // Sin Redis (caído): se degrada al archivo local de esta instancia.
+    }
     mldsaReplayCleanup();
     $path=mldsaReplayDir().'/'.$jti.'.used';
     $fh=@fopen($path,'x');

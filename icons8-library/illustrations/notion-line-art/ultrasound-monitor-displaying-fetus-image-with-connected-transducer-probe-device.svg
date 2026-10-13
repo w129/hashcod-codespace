@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000">
+  <g>
+    <rect x="168.7794" y="128.1165" width="736.4076" height="521.4562" rx="41.7985" ry="41.7985" style="fill: #fff; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <polygon points="582.4518 742.1372 582.4518 649.5727 491.5146 649.5727 491.5146 742.1372 413.8342 742.1372 413.8342 795.4869 660.1322 795.4869 660.1322 742.1372 582.4518 742.1372" style="fill: #fff; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <path d="M818.6836,451.1589c-43.5948,68.8991-153.2716,117.7865-281.7004,117.7865s-238.1056-48.8874-281.7004-117.7865l164.7124-204.6762c18.1046,28.6133,63.6525,48.9158,116.988,48.9158s98.8834-20.3026,116.988-48.9158l164.7124,204.6762Z" style="stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <path d="M556.3114,388.8446c49.7123-32.281,81.458,26.5284,34.7735,57.6513-36.9073,24.6049-108.8264,27.1063-140.2606-6.2702-27.8034-29.5212-2.5958-78.2319,46.0748-51.3811,31.1618,17.1915,59.4123,0,59.4123,0Z" style="fill: #fff;"/>
+    <path d="M566.1866,337.5655c19.4518-10.893,49.0187-10.893,67.6924,6.2246" style="fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <path d="M386.4515,431.7125c3.8904,27.2326,42.016,66.1363,90.2566,63.024" style="fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+  </g>
+  <g>
+    <path d="M1098.9242,520.3955s19.6806,78.3862-33.8211,83.7879c0,0-15.9052,102.7285-25.7731,127.4677-9.8679,24.7391-25.2589,26.6047-37.5737,24.6336h0s0,0,0,0c-12.3148-1.9711-26.3547-8.5472-28.0081-35.1304-1.6534-26.5832,15.2992-129.1441,15.2992-129.1441-49.143-21.8306-5.9799-90.1583-5.9799-90.1583l115.8569,18.5436Z" style="fill: #fff; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <path d="M711.1808,649.5727c-17.5141,145.9143,50.7586,275.2123,147.1578,214.4289,63.4166-39.9866-8.1771-117.924-39.6551-38.6238-37.4633,94.3786,82.2279,131.8558,146.8564,29.4497,27.3606-43.3539,36.2164-98.5427,36.2164-98.5427" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <g>
+      <path d="M1079.3752,479.5806c-7.7472-9.3174-18.5944-15.5027-30.5434-17.4152-11.9498-1.9126-24.1849.5782-34.4532,7.0121" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+      <path d="M978.8327,412.4483c24.0047-15.0421,52.6218-20.8614,80.5795-16.3866,27.9561,4.4746,53.3273,18.935,71.4395,40.7182" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+      <path d="M1105.1133,458.1802c-12.4744-15.0024-30.2117-25.74-50.9916-29.0659-20.7798-3.326-40.9825,1.3391-57.5163,11.6985" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    </g>
+  </g>
+</svg>

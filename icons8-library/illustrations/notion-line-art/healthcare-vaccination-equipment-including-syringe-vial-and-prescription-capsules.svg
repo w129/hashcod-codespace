@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1200">
+  <g>
+    <rect x="585.922" y="462.605" width="151.19" height="485.967" transform="translate(345.71 -208.592) rotate(24.096)" style="fill: #fff; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <rect x="731.265" y="398.566" width="95.281" height="89.094" transform="translate(248.779 -279.389) rotate(24.096)" style="fill: #fff; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <polygon points="827.9 416.226 766.286 388.67 823.968 296.166 858.397 311.564 827.9 416.226" style="fill: #fff; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <polygon points="534.703 1071.799 580.998 968.287 519.384 940.731 473.09 1044.243 422.764 1054.269 560.78 1115.994 534.703 1071.799" style="fill: #fff; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <polygon points="687.494 1027.747 404.069 900.989 493.308 896.537 631.323 958.262 687.494 1027.747" style="fill: #fff; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <line x1="841.182" y1="303.865" x2="939.512" y2="84.006" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <g>
+      <line x1="790.103" y1="603.238" x2="735.609" y2="578.867" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+      <line x1="760.314" y1="669.845" x2="705.82" y2="645.473" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+      <line x1="730.525" y1="736.452" x2="676.031" y2="712.08" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+      <line x1="700.736" y1="803.058" x2="646.242" y2="778.687" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+      <line x1="670.947" y1="869.665" x2="616.453" y2="845.293" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    </g>
+  </g>
+  <g>
+    <path d="M293.682,563.01l166.227,229.12c12.824,17.677,58.106,6.697,101.14-24.524,43.033-31.221,67.523-70.86,54.698-88.537l-166.227-229.12-155.838,113.061Z" style="fill: #fff; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <ellipse cx="371.6" cy="506.479" rx="96.266" ry="39.542" transform="translate(-226.601 314.743) rotate(-35.961)" style="fill: #fff; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <path d="M340.123,627.022c12.824,17.677,58.106,6.697,101.14-24.524,12.717-9.226,23.814-19.187,32.807-29.099l-.009-.009,72.418,99.818.009.009c-8.994,9.912-20.091,19.873-32.807,29.099-43.034,31.221-88.315,42.201-101.14,24.524l-72.418-99.818Z" style="stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+  </g>
+  <g>
+    <path d="M67.747,444.522c16.897-13.835,57.899,8.296,91.581,49.432,33.682,41.136,47.289,85.699,30.392,99.534l30.595-25.051c16.897-13.835,3.29-58.398-30.392-99.534-33.682-41.136-74.684-63.267-91.581-49.432l-30.595,25.051Z" style="fill: #fff; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <ellipse cx="128.734" cy="519.005" rx="39.542" ry="96.266" transform="translate(-299.672 198.995) rotate(-39.311)" style="fill: #fff; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <path d="M189.721,593.488c-16.897,13.835-57.899-8.296-91.581-49.432-33.682-41.136-47.289-85.699-30.392-99.534l30.595-25.051c-16.897,13.835-3.29,58.398,30.392,99.534,33.682,41.136,74.684,63.267,91.581,49.432l-30.595,25.051Z" style="fill: #fff; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+  </g>
+  <g>
+    <rect x="188.04" y="301.734" width="46.44" height="96.046" rx="23.22" ry="23.22" transform="translate(-195.714 313.25) rotate(-53.741)" style="fill: #fff; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <line x1="197.527" y1="368.481" x2="224.993" y2="331.034" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+  </g>
+  <g>
+    <rect x="327.184" y="339.625" width="46.44" height="96.046" rx="23.22" ry="23.22" transform="translate(188.796 -109.279) rotate(24.096)" style="fill: #fff; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+    <line x1="329.207" y1="378.168" x2="371.6" y2="397.128" style="fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px;"/>
+  </g>
+</svg>

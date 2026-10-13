@@ -50,6 +50,11 @@ jobs:
           node --check components/main-platform-runtime.js
           node tests/security/test-main-platform-runtime-external.js
 
+      - name: Verify TypeScript platform modules (strict typecheck + committed build is current)
+        run: |
+          npm ci --prefix platform-src --no-fund --no-audit --ignore-scripts
+          npm run check --prefix platform-src
+
       - name: Verify delayed platform loading skeleton
         run: |
           node --check components/platform-loading-skeleton.js

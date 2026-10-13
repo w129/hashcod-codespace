@@ -1,0 +1,14 @@
+{
+  "name": "hashcod-platform-src",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build": "node build.mjs",
+    "check": "npm run typecheck && node build.mjs --check"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.5",
+    "typescript": "6.0.2"
+  }
+}

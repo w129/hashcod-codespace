@@ -69,3 +69,5 @@ third_party/drawdb/dist/
 /apps/builder-review/
 /apps/ocr/
 !/bash-vm-build/vendor/
+
+/platform-src/node_modules/

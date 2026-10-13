@@ -31,6 +31,10 @@ En Linux sin privilegios usa argv sin shell, Bubblewrap con todos los namespaces
 
 Streamlit (código Python subido), agent-browser, prompts del CLI Claude y descarga/ejecución de OriginKit quedan bloqueados con `isolation_required` hasta conectarlos a un worker aislado. No se instala código remoto desde una petición web. Los helpers fijos de criptografía y los metadatos Git no son un shell de usuario y mantienen sus validaciones y controles de acceso.
 
+## Clonado de repositorios
+
+Todo clon (API y terminal) pasa por `resolveCloneTarget`, que valida con `securityValidateRepoSlug`. `owner`/`repo` no pueden ser `.` ni `..` (evitaba apuntar la carpeta destino fuera de `data_storage/repos`, con `rm -rf` en el fallback SSH→HTTPS). Las URL git genéricas solo se aceptan por `https`, sin credenciales, puerto, query ni IP literal, y todas las IP a las que resuelve el host deben ser públicas (bloquea SSRF a localhost, redes privadas y metadatos de la nube). git se ejecuta con `protocol.allow=never` (solo https/ssh) y, en URL genéricas, `http.followRedirects=false`. Límite conocido: git vuelve a resolver el DNS al conectar (DNS rebinding); la mitigación completa requiere egress filtrado en la red del contenedor. Prueba: `php tests/security/test-git-remote-guard.php`.
+
 ## CSP y navegador
 
 - La ruta pública especial de Railway y la entrada local aplican los headers de seguridad antes de renderizar. La excepción de reputación de la portada no omite la CSP.

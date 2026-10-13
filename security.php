@@ -741,21 +741,65 @@ function securitySanitizeFilename($name) {
     return substr($name, 0, 180);
 }
 
+/** Segmento owner/repo válido: nunca "." ni ".." (evita escapar de data_storage/repos). */
+function securityRepoSegmentOk($segment) {
+    return is_string($segment)
+        && preg_match('/^[A-Za-z0-9_.-]{1,100}$/', $segment) === 1
+        && trim($segment, '.') !== '';
+}
+
+/**
+ * Remoto git genérico permitido: solo https, sin credenciales ni puerto, y un host
+ * público (todas sus IP deben ser públicas). Bloquea SSRF hacia localhost, redes privadas
+ * y metadatos de la nube. `$resolver` es inyectable para pruebas.
+ * Límite conocido: git vuelve a resolver el DNS al conectar; los redirects se desactivan
+ * al clonar (http.followRedirects=false) para no saltar este control.
+ */
+function securityGitRemoteAllowed($url, $resolver = null) {
+    $url = trim((string)$url);
+    if (!preg_match('#^https://#i', $url) || preg_match('/[\s\x00-\x1f\x7f\\\\]/', $url)) return false;
+    $parts = parse_url($url);
+    if (!is_array($parts) || empty($parts['host']) || isset($parts['user']) || isset($parts['pass']) || isset($parts['port'])) return false;
+    if (isset($parts['query']) || isset($parts['fragment'])) return false;
+    foreach (explode('/', (string)($parts['path'] ?? '')) as $seg) {
+        if ($seg !== '' && trim($seg, '.') === '') return false; // "." / ".." en la ruta
+    }
+    $host = strtolower(rtrim((string)$parts['host'], '.'));
+    if ($host === 'localhost' || str_ends_with($host, '.localhost') || str_ends_with($host, '.internal') || str_ends_with($host, '.local')) return false;
+    if (filter_var(trim($host, '[]'), FILTER_VALIDATE_IP)) return false; // ni IP literal: solo nombres DNS públicos
+    $ips = $resolver ? $resolver($host) : array_merge(
+        array_column((array)@dns_get_record($host, DNS_A), 'ip'),
+        array_column((array)@dns_get_record($host, DNS_AAAA), 'ipv6')
+    );
+    if (!is_array($ips) || !$ips) return false;
+    foreach ($ips as $ip) {
+        if (!filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) return false;
+    }
+    return true;
+}
+
 function securityValidateRepoSlug($repo) {
     $repo = trim((string)$repo);
     if ($repo === '') return ['ok' => false, 'error' => 'Repo vacío'];
-    // URL git genérica (LibreOffice anongit, etc.)
+    // URL git genérica (LibreOffice anongit, GitLab, etc.): solo https a hosts públicos
     if (preg_match('#^(https?|git)://[^\s]+#i', $repo)) {
+        $https = preg_replace('#^http://#i', 'https://', $repo);
+        if (!preg_match('#^https://#i', $https) || !securityGitRemoteAllowed($https)) {
+            return ['ok' => false, 'error' => 'URL git no permitida (solo https a hosts públicos)'];
+        }
         return ['ok' => true, 'slug' => $repo];
     }
     // owner/name or URL github
     if (preg_match('#^https?://(www\.)?github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+?)(?:\.git)?/?$#i', $repo, $m)) {
+        if (!securityRepoSegmentOk($m[2]) || !securityRepoSegmentOk($m[3])) return ['ok' => false, 'error' => 'Formato de repo inválido'];
         return ['ok' => true, 'slug' => $m[2] . '/' . $m[3]];
     }
     if (preg_match('#^git@github\.com:([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+?)(?:\.git)?$#i', $repo, $m)) {
+        if (!securityRepoSegmentOk($m[1]) || !securityRepoSegmentOk($m[2])) return ['ok' => false, 'error' => 'Formato de repo inválido'];
         return ['ok' => true, 'slug' => $m[1] . '/' . $m[2]];
     }
-    if (preg_match('#^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$#', $repo)) {
+    if (preg_match('#^([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)$#', $repo, $m)) {
+        if (!securityRepoSegmentOk($m[1]) || !securityRepoSegmentOk($m[2])) return ['ok' => false, 'error' => 'Formato de repo inválido'];
         return ['ok' => true, 'slug' => $repo];
     }
     if (strcasecmp($repo, 'libreoffice') === 0) {

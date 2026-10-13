@@ -61,6 +61,9 @@ jobs:
       - name: Verify isolated execution policy
         run: php tests/security/test-execution-security.php
 
+      - name: Verify git clone target guard
+        run: php tests/security/test-git-remote-guard.php
+
       - name: Verify current admin boundary
         env:
           L8_VAULT_MASTER_KEY: isolated-ci-master-key-at-least-32-characters

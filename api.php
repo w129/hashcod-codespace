@@ -860,6 +860,14 @@ function resolveCloneTarget($repoTarget) {
     if ($cleanTarget === '') {
         return ['ok' => false, 'error' => 'Especifica un repositorio para clonar'];
     }
+    // Punto único de entrada de todos los clones (API y terminal): validar aquí también.
+    if (function_exists('securityValidateRepoSlug')) {
+        $slugCheck = securityValidateRepoSlug($cleanTarget);
+        if (empty($slugCheck['ok'])) {
+            return ['ok' => false, 'error' => $slugCheck['error'] ?? 'Repo inválido'];
+        }
+        $cleanTarget = $slugCheck['slug'];
+    }
 
     // URL git genérica (http/https/git://) — LibreOffice anongit, GitLab, etc.
     if (preg_match('#^(https?|git)://.+#i', $cleanTarget)) {
@@ -985,23 +993,26 @@ function cloneOrUpdateRepository($repoTarget) {
     } else {
         $action = 'clone';
         @mkdir($REPOS_DIR, 0700, true);
+        // Solo https/ssh; en URLs genéricas además sin redirects (un host público no puede reenviar a la red interna).
+        $gitSafeOpts = '-c protocol.allow=never -c protocol.https.allow=always -c protocol.ssh.allow=always'
+            . ($kind === 'giturl' ? ' -c http.followRedirects=false' : '');
         // depth 1: todo el código en HEAD (el historial completo de LO es enorme)
         if ($kind === 'giturl' && stripos($httpsUrl, 'libreoffice') !== false) {
             $cmdHttps = sprintf(
-                'git clone --depth 1 --single-branch %s %s 2>&1',
+                'git ' . $gitSafeOpts . ' clone --depth 1 --single-branch %s %s 2>&1',
                 escapeshellarg($httpsUrl),
                 escapeshellarg($targetPath)
             );
         } else {
             $cmdHttps = sprintf(
-                'git clone --depth 1 %s %s 2>&1',
+                'git ' . $gitSafeOpts . ' clone --depth 1 %s %s 2>&1',
                 escapeshellarg($httpsUrl),
                 escapeshellarg($targetPath)
             );
         }
 
         if ($kind === 'github' && $sshUrl !== '') {
-            $cmdSsh = sprintf('git clone --depth 1 %s %s 2>&1', escapeshellarg($sshUrl), escapeshellarg($targetPath));
+            $cmdSsh = sprintf('git ' . $gitSafeOpts . ' clone --depth 1 %s %s 2>&1', escapeshellarg($sshUrl), escapeshellarg($targetPath));
             $outputSsh = shell_exec($cmdSsh);
             if (file_exists($targetPath . '/.git')) {
                 $output = $outputSsh;

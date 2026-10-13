@@ -77,6 +77,12 @@ jobs:
           php tests/security/test-shared-state.php
           php tests/security/test-shared-state-sessions.php
 
+      - name: Verify local terminal agent (Host/Origin/pairing/token gates, real sessions)
+        run: |
+          npm ci --prefix local-agent --no-audit --no-fund
+          node --check local-agent/terminal-server.js
+          node tests/e2e/test_local_agent.js
+
       - name: Verify git clone target guard
         run: php tests/security/test-git-remote-guard.php
 

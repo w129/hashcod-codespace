@@ -71,3 +71,4 @@ third_party/drawdb/dist/
 !/bash-vm-build/vendor/
 
 /platform-src/node_modules/
+/local-agent/node_modules/

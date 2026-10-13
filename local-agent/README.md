@@ -1,0 +1,33 @@
+# Hashcod local agent (opcional)
+
+Un programa pequeño que se ejecuta **en el equipo del usuario** y permite que `hashcodcodespace.dev` abra una terminal real allí (procesos reales, `git clone`, puertos propios, velocidad nativa). **La plataforma hospedada no depende de él**: sin el agente, todo sigue funcionando y la terminal es el Bash del navegador (`/apps/bash/`, v86).
+
+```bash
+cd local-agent && npm ci
+node agent.js                      # sitio permitido por defecto: https://hashcodcodespace.dev, solo en 127.0.0.1:47615
+node agent.js --origin https://otro.dominio --port 47615 --cwd ~/proyectos
+```
+
+## Modelo de amenazas
+
+Cualquier página web que el usuario visite puede intentar hablar con `127.0.0.1`. Por eso cada petición debe pasar, en este orden:
+
+1. **Host exacto** (`127.0.0.1:<puerto>` o `localhost:<puerto>`): bloquea DNS rebinding.
+2. **Origin en la lista permitida** (coincidencia exacta; sin Origin se rechaza, también el WebSocket): bloquea otros sitios y clientes que no son navegadores.
+3. **Aprobación del usuario en su equipo** (`POST /hashcod-agent/pair`, solo JSON para forzar preflight CORS): un sitio no puede aprobarse a sí mismo. Un solo aviso a la vez y enfriamiento tras una negativa (sin spam).
+4. **Token aleatorio de 256 bits ligado al origen**, caduca (8 h), solo en memoria, se envía en el primer mensaje del WebSocket (nunca en la URL). `revokeAll()` cierra sesiones y anula tokens.
+
+Además: solo escucha en loopback; el shell **no hereda** variables con `TOKEN/SECRET/PASSWORD/API_KEY/COOKIE/SESSION…` ni `HASHCOD_*`/`L8_*`; máximo 3 sesiones; mensajes ≤ 64 KiB, ≤ 200/s, sin binarios; cierre por inactividad (30 min); el shell termina al cerrar el socket.
+
+## Protocolo (WebSocket `ws://127.0.0.1:<puerto>/hashcod-agent/term`)
+
+Cliente → agente: `{type:"auth", token, cols?, rows?}` (primero, en 5 s), luego `{type:"input", data}`, `{type:"resize", cols, rows}`, `{type:"ping"}`.
+Agente → cliente: `{type:"ready", backend:"pty"|"pipe"}`, `{type:"output", data}`, `{type:"exit", code}`, `{type:"pong"}`. Códigos de cierre: 4401 no autorizado, 4408 inactividad, 4429 límite.
+
+## Límites conocidos (honestos)
+
+- **Probado** en Linux con `node tests/e2e/test_local_agent.js` (pipes y PTY real; incluye pruebas de que cada defensa falla si se desactiva). **No probado en Windows ni macOS.**
+- `node-pty` es opcional: con él hay PTY real (colores, readline, control de trabajos); sin él, tuberías sin TTY. En Windows depende de que `node-pty` tenga binario para esa versión de Node.
+- Aún **no está conectado a la interfaz web** (falta el cliente en el navegador y el selector "terminal local / Bash del navegador").
+- Los navegadores restringen cada vez más que una página pública hable con `127.0.0.1` (permiso de "red local"/Private Network Access): el agente responde al preflight, pero el comportamiento en Chrome, Edge y Firefox reales no está verificado.
+- El shell corre con **los permisos del usuario** en su propio equipo; la interfaz debe dejarlo claro antes de aprobar.

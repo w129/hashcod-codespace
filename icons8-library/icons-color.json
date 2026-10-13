@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "color",
-  "count": 7974,
+  "count": 7982,
   "icons": [
     {
       "id": "alphabet/0-c",
@@ -4348,6 +4348,18 @@
         "512": "/icons8-library/color/512/animals/tiger-butterfly.png"
       },
       "source": "https://icons8.com/icons/set/tiger-butterfly--style-color"
+    },
+    {
+      "id": "animals/toucan",
+      "area": "animals",
+      "name": "toucan",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/animals/toucan.png",
+        "96": "/icons8-library/color/96/animals/toucan.png",
+        "512": "/icons8-library/color/512/animals/toucan.png"
+      },
+      "source": "https://icons8.com/icons/set/toucan--style-color"
     },
     {
       "id": "animals/triceratops",
@@ -38514,6 +38526,18 @@
       "source": "https://icons8.com/icons/set/come-skin-type-5--style-color"
     },
     {
+      "id": "hands/come",
+      "area": "hands",
+      "name": "come",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/hands/come.png",
+        "96": "/icons8-library/color/96/hands/come.png",
+        "512": "/icons8-library/color/512/hands/come.png"
+      },
+      "source": "https://icons8.com/icons/set/come--style-color"
+    },
+    {
       "id": "hands/connectivity-and-help",
       "area": "hands",
       "name": "connectivity-and-help",
@@ -38692,6 +38716,18 @@
         "512": "/icons8-library/color/512/hands/facebook-like--v3.png"
       },
       "source": "https://icons8.com/icons/set/facebook-like--v3--style-color"
+    },
+    {
+      "id": "hands/facebook-like",
+      "area": "hands",
+      "name": "facebook-like",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/hands/facebook-like.png",
+        "96": "/icons8-library/color/96/hands/facebook-like.png",
+        "512": "/icons8-library/color/512/hands/facebook-like.png"
+      },
+      "source": "https://icons8.com/icons/set/facebook-like--style-color"
     },
     {
       "id": "hands/filthy",
@@ -40960,6 +40996,30 @@
         "512": "/icons8-library/color/512/hands/sign-language-interpretation.png"
       },
       "source": "https://icons8.com/icons/set/sign-language-interpretation--style-color"
+    },
+    {
+      "id": "hands/so-so-skin-type-1",
+      "area": "hands",
+      "name": "so-so-skin-type-1",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/hands/so-so-skin-type-1.png",
+        "96": "/icons8-library/color/96/hands/so-so-skin-type-1.png",
+        "512": "/icons8-library/color/512/hands/so-so-skin-type-1.png"
+      },
+      "source": "https://icons8.com/icons/set/so-so-skin-type-1--style-color"
+    },
+    {
+      "id": "hands/so-so-skin-type-2",
+      "area": "hands",
+      "name": "so-so-skin-type-2",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/hands/so-so-skin-type-2.png",
+        "96": "/icons8-library/color/96/hands/so-so-skin-type-2.png",
+        "512": "/icons8-library/color/512/hands/so-so-skin-type-2.png"
+      },
+      "source": "https://icons8.com/icons/set/so-so-skin-type-2--style-color"
     },
     {
       "id": "hands/so-so-skin-type-3",
@@ -64948,6 +65008,18 @@
         "512": "/icons8-library/color/512/plants/soursop.png"
       },
       "source": "https://icons8.com/icons/set/soursop--style-color"
+    },
+    {
+      "id": "plants/sow-seeds",
+      "area": "plants",
+      "name": "sow-seeds",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/plants/sow-seeds.png",
+        "96": "/icons8-library/color/96/plants/sow-seeds.png",
+        "512": "/icons8-library/color/512/plants/sow-seeds.png"
+      },
+      "source": "https://icons8.com/icons/set/sow-seeds--style-color"
     },
     {
       "id": "plants/soy",
@@ -90354,6 +90426,18 @@
       "source": "https://icons8.com/icons/set/captain-skin-type-1--style-color"
     },
     {
+      "id": "users/captain-skin-type-2",
+      "area": "users",
+      "name": "captain-skin-type-2",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/users/captain-skin-type-2.png",
+        "96": "/icons8-library/color/96/users/captain-skin-type-2.png",
+        "512": "/icons8-library/color/512/users/captain-skin-type-2.png"
+      },
+      "source": "https://icons8.com/icons/set/captain-skin-type-2--style-color"
+    },
+    {
       "id": "users/captain-skin-type-3",
       "area": "users",
       "name": "captain-skin-type-3",
@@ -94084,6 +94168,18 @@
         "512": "/icons8-library/color/512/users/waitress-skin-type-1.png"
       },
       "source": "https://icons8.com/icons/set/waitress-skin-type-1--style-color"
+    },
+    {
+      "id": "users/waitress-skin-type-2",
+      "area": "users",
+      "name": "waitress-skin-type-2",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/users/waitress-skin-type-2.png",
+        "96": "/icons8-library/color/96/users/waitress-skin-type-2.png",
+        "512": "/icons8-library/color/512/users/waitress-skin-type-2.png"
+      },
+      "source": "https://icons8.com/icons/set/waitress-skin-type-2--style-color"
     },
     {
       "id": "users/waitress-skin-type-3",

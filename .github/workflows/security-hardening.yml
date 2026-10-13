@@ -102,6 +102,12 @@ jobs:
           node --check local-agent/terminal-server.js
           node tests/e2e/test_local_agent.js
 
+      - name: Verify hosted per-user workspace (real bubblewrap sandboxes; skipped where user namespaces are blocked)
+        run: |
+          sudo apt-get install -y --no-install-recommends bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          php tests/security/test-hosted-workspace.php
+
       - name: Verify git clone target guard
         run: php tests/security/test-git-remote-guard.php
 

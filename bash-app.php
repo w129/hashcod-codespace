@@ -11,6 +11,14 @@
 require_once __DIR__ . '/drawdb-app.php';
 
 const BASH_APP_PREFIX = '/apps/bash/';
+// Opt-in local terminal agent (local-agent/): the Bash page may reach a server on the user's OWN loopback, nothing else. The agent itself
+// answers only this site's origin and only after the user approves the pairing on their machine.
+const BASH_LOCAL_AGENT_PORTS = [47615, 47624];   // inclusive range scanned by the client (bash-vm-build/src/local-agent.js)
+function bashLocalAgentConnect(): string {
+    $sources = [];
+    for ($port = BASH_LOCAL_AGENT_PORTS[0]; $port <= BASH_LOCAL_AGENT_PORTS[1]; $port++) foreach (['http', 'ws'] as $scheme) $sources[] = $scheme . '://127.0.0.1:' . $port;
+    return implode(' ', $sources);
+}
 const BASH_APP_SOURCE = ['bash-vm-build'];
 
 function bashAppSendSource(): bool {
@@ -66,7 +74,7 @@ function bashAppServe(string $uri): bool {
         return true;
     }
     $file = $rel === '' ? realpath($root . '/index.html') : realpath($root . '/' . $rel);
-    if ($file !== false && is_file($file) && strpos($file, $root . DIRECTORY_SEPARATOR) === 0) { drawdbSendFile($file, BASH_APP_PREFIX . ($rel === '' ? 'index.html' : $rel)); return true; }
+    if ($file !== false && is_file($file) && strpos($file, $root . DIRECTORY_SEPARATOR) === 0) { drawdbSendFile($file, BASH_APP_PREFIX . ($rel === '' ? 'index.html' : $rel), "'self' data: blob:", '', '', bashLocalAgentConnect()); return true; }
     http_response_code(404); header('Content-Type: text/plain; charset=utf-8'); echo "No encontrado\n";
     return true;
 }

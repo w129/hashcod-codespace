@@ -59,12 +59,19 @@ fs.writeFileSync(path.join(out, 'index.html'), `<!doctype html>
     <button id="btn-reset" title="Borrar lo guardado"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13"/></svg></button>
   </aside>
   <div class="hb-main">
-    <header class="hb-top"><span class="hb-tab"><i></i>bash</span><span class="sp"></span><small>Bash real · todo se ejecuta en tu navegador</small></header>
+    <header class="hb-top"><span class="hb-tab"><i></i>bash</span><span class="sp"></span><button id="btn-local" class="hb-switch" type="button" title="Cambiar entre el Bash del navegador y una terminal real en este equipo">Terminal: navegador</button><small id="top-note">Bash real · todo se ejecuta en tu navegador</small></header>
     <div class="hb-body">
       <div id="term"></div>
       <aside class="hb-panel" id="panel" hidden><header><span id="panel-title"></span><button id="panel-close" aria-label="Cerrar">×</button></header><div id="panel-body"></div></aside>
       <div id="boot">${logo}<p id="boot-text">Preparando tu Bash…</p><div class="hb-bar"><div id="boot-bar"></div></div><small>La primera vez se descargan unos 25 MB (se guardan en caché). Los comandos se ejecutan en una máquina Linux dentro de esta pestaña, sin acceso a la plataforma.</small></div>
     </div>
+    <dialog id="local-dlg" class="hb-dlg" aria-labelledby="local-dlg-title">
+      <h2 id="local-dlg-title">Terminal real en este equipo</h2>
+      <p>Esto abre un shell <b>real en tu computador, con tus permisos de usuario</b> (puede leer y borrar tus archivos). Hace falta el <b>agente local</b>, un programa que ejecutas tú mismo (<code>node agent.js</code> en la carpeta <code>local-agent</code> del repositorio). Es opcional: sin él, el Bash del navegador sigue funcionando.</p>
+      <p>Tu equipo te pedirá aprobar esta conexión. Aprueba solo si ejecutaste el agente tú.</p>
+      <p id="local-msg" role="status"></p>
+      <div class="hb-row"><button id="local-go" class="hb-btn" type="button">Conectar</button><button id="local-cancel" class="hb-btn" type="button">Cancelar</button></div>
+    </dialog>
     <footer class="hb-status"><span id="status-left">Iniciando…</span><span id="status-right"></span></footer>
   </div>
 </div>

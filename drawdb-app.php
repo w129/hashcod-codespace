@@ -13,22 +13,22 @@ const DRAWDB_PREFIX = '/apps/drawdb/';
 
 function drawdbRoot(): string { return __DIR__ . '/apps/drawdb'; }
 
-function drawdbHeaders(string $type, bool $html, string $imgSrc = "'self' data: blob:", string $scriptExtra = '', string $frameSrc = ''): void {
+function drawdbHeaders(string $type, bool $html, string $imgSrc = "'self' data: blob:", string $scriptExtra = '', string $frameSrc = '', string $connectExtra = ''): void {
     header('Content-Type: ' . $type);
     header('X-Content-Type-Options: nosniff');
     header('Referrer-Policy: no-referrer');
     header('X-Frame-Options: SAMEORIGIN');
-    header("Content-Security-Policy: default-src 'none'; script-src 'self' 'wasm-unsafe-eval'" . $scriptExtra . "; style-src 'self' 'unsafe-inline'; img-src " . $imgSrc . "; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; frame-ancestors 'self'" . ($frameSrc !== '' ? '; frame-src ' . $frameSrc : ''));
+    header("Content-Security-Policy: default-src 'none'; script-src 'self' 'wasm-unsafe-eval'" . $scriptExtra . "; style-src 'self' 'unsafe-inline'; img-src " . $imgSrc . "; font-src 'self' data:; connect-src 'self'" . ($connectExtra !== '' ? ' ' . $connectExtra : '') . "; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; frame-ancestors 'self'" . ($frameSrc !== '' ? '; frame-src ' . $frameSrc : ''));
     header($html ? 'Cache-Control: no-cache' : 'Cache-Control: private, max-age=31536000, immutable');
 }
 
-function drawdbSendFile(string $path, string $uri, string $imgSrc = "'self' data: blob:", string $scriptExtra = '', string $frameSrc = ''): void {
+function drawdbSendFile(string $path, string $uri, string $imgSrc = "'self' data: blob:", string $scriptExtra = '', string $frameSrc = '', string $connectExtra = ''): void {
     static $mimes = ['html' => 'text/html; charset=utf-8', 'js' => 'application/javascript; charset=utf-8', 'mjs' => 'application/javascript; charset=utf-8', 'css' => 'text/css; charset=utf-8',
         'json' => 'application/json; charset=utf-8', 'map' => 'application/json; charset=utf-8', 'svg' => 'image/svg+xml', 'png' => 'image/png', 'jpg' => 'image/jpeg', 'ico' => 'image/x-icon',
         'woff' => 'font/woff', 'woff2' => 'font/woff2', 'ttf' => 'font/ttf', 'txt' => 'text/plain; charset=utf-8', 'wasm' => 'application/wasm'];
     $ext = strtolower(pathinfo($path, PATHINFO_EXTENSION));
     $html = $ext === 'html';
-    drawdbHeaders($mimes[$ext] ?? 'application/octet-stream', $html || !str_contains($uri, '/assets/') && !str_contains($uri, '/monaco/'), $imgSrc, $scriptExtra, $frameSrc);
+    drawdbHeaders($mimes[$ext] ?? 'application/octet-stream', $html || !str_contains($uri, '/assets/') && !str_contains($uri, '/monaco/'), $imgSrc, $scriptExtra, $frameSrc, $connectExtra);
     header('Content-Length: ' . (int)filesize($path));
     while (ob_get_level()) ob_end_clean();
     if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'HEAD') readfile($path);

@@ -5,6 +5,7 @@ import { FitAddon } from '@xterm/addon-fit';
 import '@xterm/xterm/css/xterm.css';
 import { startVm, kvClear, kvGet } from './vm.js';
 import { mountPanels } from './panels.js';
+import { detectAgent, pairAgent, openSession } from './local-agent.js';
 
 const assets = __ASSETS__;
 const $ = id => document.getElementById(id);
@@ -20,6 +21,7 @@ term.open($('term'));
 fit.fit();
 
 let vm = null, busy = false, lastEnter = 0, ready = false;
+let mode = 'vm', local = null;                 // 'vm' = Linux in this browser (default) · 'local' = real shell on this machine through the opt-in local agent
 const setStatus = text => { $('status-left').textContent = text; };
 const setLoading = (text, ratio) => { $('boot-text').textContent = text; $('boot-bar').style.width = `${Math.round((ratio || 0) * 100)}%`; };
 
@@ -35,7 +37,7 @@ term.parser.registerOscHandler(133, data => {
   return true;
 });
 
-term.onData(data => { if (!vm) return; if (data.includes('\r')) { busy = true; lastEnter = Date.now(); } vm.send(data); });
+term.onData(data => { if (mode === 'local') { local?.send(data); return; } if (!vm) return; if (data.includes('\r')) { busy = true; lastEnter = Date.now(); } vm.send(data); });
 
 async function onFirstPrompt() {
   $('boot-bar').style.width = '95%';
@@ -52,7 +54,7 @@ function syncSize(force) {
   vm.send(` stty cols ${term.cols} rows ${term.rows}; clear\n`);    // the serial line has no window size: tell the shell
 }
 let resizeTimer = 0;
-new ResizeObserver(() => { fit.fit(); clearTimeout(resizeTimer); resizeTimer = setTimeout(() => syncSize(false), 400); }).observe($('term'));
+new ResizeObserver(() => { fit.fit(); if (mode === 'local') local?.resize(term.cols, term.rows); clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (mode === 'vm') syncSize(false); }, 400); }).observe($('term'));
 
 async function boot() {
   try {
@@ -61,7 +63,7 @@ async function boot() {
     window.__hbSettings = settings;
     vm = await startVm(assets, {
       memoryMb: [256, 512, 1024].includes(settings.memoryMb) ? settings.memoryMb : 256, devpack: !!settings.devpack,
-      onOutput: bytes => term.write(bytes),
+      onOutput: bytes => { if (mode === 'vm') term.write(bytes); },
       onProgress: (loaded, total) => setLoading(`Descargando Linux… ${(loaded / 1048576).toFixed(0)} MB`, total ? loaded / total * .6 : .3),
     });
     setLoading('Arrancando Bash…', .7);
@@ -81,5 +83,44 @@ $('btn-reset').addEventListener('click', async () => {
   vm?.dispose?.(); vm?.stop(); await kvClear(); location.reload();
 });
 $('btn-help').addEventListener('click', () => { term.focus(); vm?.run('bash-it help 2>/dev/null | head -40; echo; echo "Atajos: draft NOMBRE, revise NOMBRE, write NOMBRE (crear comandos) · glossary (listarlos)"'); });
+
+// ---- Optional: a real shell on the user's own machine (local agent). The browser VM above is untouched and stays the default.
+const dlg = $('local-dlg'), localMsg = (text, ok) => { $('local-msg').textContent = text; $('local-msg').className = ok ? 'ok' : ''; };
+function backToVm(note) {
+  const was = mode; mode = 'vm'; local = null;
+  $('btn-local').textContent = 'Terminal: navegador'; $('btn-local').classList.remove('is-local');
+  $('top-note').textContent = 'Bash real · todo se ejecuta en tu navegador';
+  if (was === 'local') { term.reset(); if (vm && ready) { vm.send('\n'); syncSize(true); } if (note) setStatus(note); }
+}
+$('btn-local').addEventListener('click', () => {
+  if (mode === 'local') { local?.close(); backToVm('Terminal del navegador'); return; }
+  localMsg(''); $('local-go').disabled = false; dlg.showModal();
+});
+$('local-cancel').addEventListener('click', () => dlg.close());
+$('local-go').addEventListener('click', async () => {
+  $('local-go').disabled = true;
+  try {
+    localMsg('Buscando el agente local…');
+    const agent = await detectAgent();
+    if (!agent) { localMsg('No encuentro el agente. Comprueba que lo ejecutaste (node agent.js) y que el navegador permite a este sitio acceder a tu red local (te muestra un aviso: acéptalo); luego vuelve a intentarlo.'); return; }
+    localMsg('Aprueba la conexión en la ventana donde ejecutas el agente…');
+    const { token } = await pairAgent(agent.base);
+    local = openSession(agent.base, token, {
+      cols: term.cols, rows: term.rows,
+      onReady: backend => {
+        mode = 'local'; term.reset(); dlg.close(); term.focus();
+        $('btn-local').textContent = 'Terminal: este equipo'; $('btn-local').classList.add('is-local');
+        $('top-note').textContent = backend === 'pty' ? 'Shell REAL en tu equipo (tus permisos)' : 'Shell REAL en tu equipo, sin TTY (instala node-pty para colores y edición de línea)';
+        setStatus('Conectado al agente local');
+      },
+      onOutput: text => { if (mode === 'local') term.write(text); },
+      onExit: () => { setStatus('El shell local terminó'); },
+      onClose: code => { if (mode === 'local') backToVm(code === 4401 ? 'Acceso del agente revocado o vencido' : 'Conexión con el agente cerrada'); else if (!dlg.open) return; else localMsg('No se pudo abrir la sesión (código ' + code + ').'); $('local-go').disabled = false; },
+    });
+  } catch (e) {
+    const texts = { denied: 'Rechazaste la conexión en tu equipo.', recently_denied: 'Rechazada hace poco: espera unos segundos.', approval_pending: 'Ya hay una aprobación pendiente en el agente.', origin_not_allowed: 'El agente no está configurado para este sitio.', network: 'No se pudo hablar con el agente (¿el navegador bloquea el acceso a la red local?).' };
+    localMsg(texts[e.code] || 'No se pudo conectar con el agente.');
+  } finally { if (mode !== 'local') $('local-go').disabled = false; }
+});
 
 boot();

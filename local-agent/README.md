@@ -28,6 +28,7 @@ Agente → cliente: `{type:"ready", backend:"pty"|"pipe"}`, `{type:"output", dat
 
 - **Probado** en Linux con `node tests/e2e/test_local_agent.js` (pipes y PTY real; incluye pruebas de que cada defensa falla si se desactiva). **No probado en Windows ni macOS.**
 - `node-pty` es opcional: con él hay PTY real (colores, readline, control de trabajos); sin él, tuberías sin TTY. En Windows depende de que `node-pty` tenga binario para esa versión de Node.
-- Aún **no está conectado a la interfaz web** (falta el cliente en el navegador y el selector "terminal local / Bash del navegador").
-- Los navegadores restringen cada vez más que una página pública hable con `127.0.0.1` (permiso de "red local"/Private Network Access): el agente responde al preflight, pero el comportamiento en Chrome, Edge y Firefox reales no está verificado.
+- **Interfaz web:** el Bash (`/apps/bash/`) tiene el botón «Terminal: navegador / este equipo» (`bash-vm-build/src/local-agent.js` + `main.js`). Solo ese app puede llegar a `127.0.0.1:47615-47624` (CSP `connect-src` acotada a esos puertos); el resto de apps siguen con `connect-src 'self'`.
+- **Permiso de red local del navegador (hallazgo real):** Chromium bloquea que una página pública llame a `127.0.0.1` hasta que el usuario acepte el aviso «acceso a la red local» (Local Network Access). En modo sin pantalla se deniega solo; el cliente lo trata como «agente no detectado» y el Bash del navegador sigue funcionando. El iframe del Bash declara `allow="local-network-access"`. Probado en Chromium 141; **Firefox, Safari y Edge no están verificados** (Safari suele bloquear `ws://` desde páginas https).
+- El token del navegador vive solo en memoria de la página: cada apertura del Bash vuelve a pedir aprobación en el agente (más seguro, algo más incómodo).
 - El shell corre con **los permisos del usuario** en su propio equipo; la interfaz debe dejarlo claro antes de aprobar.

@@ -306,6 +306,8 @@ jobs:
           node tests/test_ocr_pdf_unicode.mjs
           node tests/e2e/test_ocr_browser.js
           node tests/e2e/test_platform_ts_tools.js
+          npm ci --prefix local-agent --no-audit --no-fund
+          node tests/e2e/test_local_agent_client.js
           sudo apt-get install -y --no-install-recommends xvfb fonts-dejavu-core fonts-wqy-zenhei
           npm install --prefix "$RUNNER_TEMP/hashcod-electron" --no-fund --no-audit electron@37.6.0 playwright@1.55.0
           NODE_PATH="$RUNNER_TEMP/hashcod-electron/node_modules" xvfb-run -a node tests/e2e/test_ocr_electron.js

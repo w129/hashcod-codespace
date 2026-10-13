@@ -182,4 +182,4 @@ The objective is simple: **a user downloading the latest Hashcod Codespace deskt
 
 ### Parity note: Agente local de terminal (opt-in, `local-agent/`)
 - **Cloud-only by design, documented exception (AGENTS.md §11.3):** the hosted platform cannot run a shell on the visitor's machine, so the real local terminal exists only when the user runs `local-agent/`. Hosted and desktop editions keep working without it and fall back to the in-browser Bash (`/apps/bash/`). The agent is a standalone Node program (not part of the Electron package yet), so it does not change what the desktop installer ships.
-- Security model, protocol and limits: `local-agent/README.md`. Tests: `node tests/e2e/test_local_agent.js` (Linux only so far; Windows/macOS and real browsers pending).
+- Security model, protocol and limits: `local-agent/README.md`. The Bash page has the switch «Terminal: navegador / este equipo» (opt-in; its CSP may reach only `127.0.0.1:47615-47624`). Tests: `node tests/e2e/test_local_agent.js` (agent gates) and `node tests/e2e/test_local_agent_client.js` (real Chromium from the production origin). Linux/Chromium only so far; Windows, macOS and other browsers pending.

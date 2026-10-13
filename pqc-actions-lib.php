@@ -301,7 +301,20 @@ function pqaActionKeypair(): ?array {
     $pk = preg_replace('/\s+/', '', trim((string)secretGet('HASHCOD_ACTION_MLDSA87_PUBLIC_KEY_B64', ''))) ?? '';
     $sk = preg_replace('/\s+/', '', trim((string)secretGet('HASHCOD_ACTION_MLDSA87_SECRET_KEY_B64', ''))) ?? '';
     if (pqaValidPublicKeyB64($pk) && pqaValidSecretKeyB64($sk)) {
+        // A pair that lives only in this instance's local vault (not in the environment) is promoted to the shared store, so replicas use the same one.
+        if (function_exists('secretsSharedName') && secretsSharedName('PQC_ACTION_KEYPAIR') && (string)envValue('HASHCOD_ACTION_MLDSA87_SECRET_KEY_B64', '') === '') {
+            $won = json_decode((string)secretsSharedInsertOnce('PQC_ACTION_KEYPAIR', (string)json_encode(['pk' => $pk, 'sk' => $sk])), true);
+            if (is_array($won) && pqaValidPublicKeyB64((string)($won['pk'] ?? '')) && pqaValidSecretKeyB64((string)($won['sk'] ?? ''))) { $pk = $won['pk']; $sk = $won['sk']; }
+        }
         return $pair = ['public_key_b64' => $pk, 'secret_key_b64' => $sk];
+    }
+
+    // Several instances: the generated pair lives as ONE shared entry (never pk and sk separately, which could mix two pairs).
+    if (function_exists('secretsSharedName') && secretsSharedName('PQC_ACTION_KEYPAIR')) {
+        $sharedPair = json_decode((string)secretsSharedGet('PQC_ACTION_KEYPAIR'), true);
+        if (is_array($sharedPair) && pqaValidPublicKeyB64((string)($sharedPair['pk'] ?? '')) && pqaValidSecretKeyB64((string)($sharedPair['sk'] ?? ''))) {
+            return $pair = ['public_key_b64' => $sharedPair['pk'], 'secret_key_b64' => $sharedPair['sk']];
+        }
     }
 
     $lockPath = pqaDataDir() . '/keygen.lock';
@@ -348,7 +361,16 @@ function pqaActionKeypair(): ?array {
             @fclose($lock);
             return null;
         }
-        if (!function_exists('secretPutVault')
+        if (function_exists('secretsSharedName') && secretsSharedName('PQC_ACTION_KEYPAIR')) {
+            $won = json_decode((string)secretsSharedInsertOnce('PQC_ACTION_KEYPAIR', (string)json_encode(['pk' => $pk, 'sk' => $sk])), true);
+            if (is_array($won) && pqaValidPublicKeyB64((string)($won['pk'] ?? '')) && pqaValidSecretKeyB64((string)($won['sk'] ?? ''))) {
+                $pk = $won['pk']; $sk = $won['sk'];   // if another instance got there first, use ITS pair
+            } else {
+                @flock($lock, LOCK_UN);
+                @fclose($lock);
+                return null;   // shared store unreachable: do not hand out a pair no other instance will ever see
+            }
+        } elseif (!function_exists('secretPutVault')
             || !secretPutVault('HASHCOD_ACTION_MLDSA87_PUBLIC_KEY_B64', $pk)
             || !secretPutVault('HASHCOD_ACTION_MLDSA87_SECRET_KEY_B64', $sk)) {
             @flock($lock, LOCK_UN);

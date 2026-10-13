@@ -154,6 +154,17 @@ function secretGet($name, $default = '') {
         if ($v !== '') return $v;
     }
 
+    // 3a) secretos generados en ejecución: con varias instancias deben ser los mismos en todas (almacén compartido)
+    if (secretsSharedName($name)) {
+        $shared = secretsSharedGet($name);
+        if ($shared !== null) return $shared;
+        $local = secretsVaultLoad();
+        if (isset($local[$name]) && is_string($local[$name]) && $local[$name] !== '') {
+            $adopted = secretsSharedInsertOnce($name, $local[$name]);   // promociona el valor local existente (no invalida lo ya firmado con él)
+            return $adopted ?? $local[$name];
+        }
+    }
+
     // 3) bóveda cifrada
     $vault = secretsVaultLoad();
     if (isset($vault[$name]) && is_string($vault[$name]) && $vault[$name] !== '') {
@@ -169,10 +180,51 @@ function secretGet($name, $default = '') {
 function secretPutVault($name, $value) {
     $name = preg_replace('/[^A-Z0-9_]/i', '', (string) $name);
     if ($name === '') return false;
+    if (secretsSharedName($name) && secretsSharedInsertOnce($name, (string)$value) !== null) return true;   // la primera instancia gana; las demás leen ese valor
     $vault = secretsVaultLoad();
     $vault[$name] = (string) $value;
     $vault['_updated_at'] = date('c');
     return secretsVaultSave($vault);
+}
+
+/**
+ * Secretos que la plataforma genera sola en ejecución si no se configuran. En un solo servidor viven en la bóveda local; con el almacén
+ * compartido (PostgreSQL, shared-kv.php) se guardan allí, cifrados con la clave de la bóveda (la misma variable en todas las réplicas),
+ * para que todas las instancias usen el MISMO valor. La primera en escribir gana (INSERT atómico).
+ */
+function secretsSharedName($name): bool {
+    static $names = ['HASHCOD_PQC_ACTION_HMAC_SECRET', 'L8_ACCESS_GATE_COOKIE_SECRET', 'PQC_ACTION_KEYPAIR'];
+    if (!in_array($name, $names, true)) return false;
+    if (!function_exists('sharedKvEnabled')) {
+        $f = __DIR__ . '/shared-kv.php';
+        if (!is_file($f)) return false;
+        require_once $f;
+    }
+    return sharedKvEnabled();
+}
+
+/** @return string|null valor descifrado, o null si no existe o el almacén no responde (se usa entonces la bóveda local) */
+function secretsSharedGet($name): ?string {
+    static $memo = [];
+    if (!secretsSharedName($name)) return null;
+    if (isset($memo[$name])) return $memo[$name];
+    try {
+        $blob = sharedKvGet('vault', $name);
+        if ($blob === null || $blob === '') return null;
+        $v = secretsDecrypt($blob);
+        return $v === '' ? null : ($memo[$name] = $v);
+    } catch (Throwable $e) { error_log('secrets shared get: ' . $e->getMessage()); return null; }
+}
+
+/** Escribe solo si no existe y devuelve el valor que quedó (el nuestro o el de quien llegó antes). null = almacén no disponible. */
+function secretsSharedInsertOnce($name, string $value): ?string {
+    if (!secretsSharedName($name)) return null;
+    try {
+        $enc = secretsEncrypt($value);
+        if ($enc === '') return null;
+        sharedKvInsertOnce('vault', $name, $enc);
+        return secretsSharedGet($name);
+    } catch (Throwable $e) { error_log('secrets shared put: ' . $e->getMessage()); return null; }
 }
 
 /**
@@ -184,6 +236,7 @@ function secretEnsure($name, $generator) {
     $value = is_callable($generator) ? (string) $generator() : (string) $generator;
     if ($value === '') return '';
     secretPutVault($name, $value);
+    if (secretsSharedName($name)) { $winner = secretsSharedGet($name); if ($winner !== null) return $winner; }   // otra instancia pudo escribir antes
     return $value;
 }
 

@@ -1,0 +1,29 @@
+name: uptime-hashcodcodespace-dev
+# Comprueba la producción actual cada 10 min. Si falla, GitHub avisa por correo al dueño del repo (workflow fallido).
+# (keepalive.yml solo despierta el servicio antiguo de Render; este vigila hashcodcodespace.dev.)
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: GET /healthz y / (200 en menos de 8 s, 3 intentos)
+        run: |
+          fail=0
+          for path in /healthz /; do
+            ok=0
+            for attempt in 1 2 3; do
+              out=$(curl -sS -o /dev/null -w '%{http_code} %{time_total}' -A 'hashcod-uptime-check' --max-time 20 "https://hashcodcodespace.dev${path}" || echo '000 0')
+              code=${out%% *}; secs=${out##* }
+              echo "$path attempt $attempt -> $code in ${secs}s"
+              if [ "$code" = "200" ] && awk "BEGIN{exit !($secs < 8)}"; then ok=1; break; fi
+              sleep 10
+            done
+            [ "$ok" = "1" ] || fail=1
+          done
+          exit $fail

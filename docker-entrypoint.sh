@@ -85,6 +85,17 @@ if [ "${HASHCOD_SKIP_PHP_ROUTER:-0}" != "1" ] && [ -f /var/www/html/router.php ]
     php_router=/var/www/html/railway-router.php
   fi
 
+  # Opcional (por defecto desactivado): L8_PHP_WORKERS=2..16 arranca el servidor PHP con varios procesos
+  # (PHP_CLI_SERVER_WORKERS). Medido en local: ~2.6x más peticiones/s con 4 procesos. Ver SCALING.md.
+  php_workers="${L8_PHP_WORKERS:-}"
+  case "$php_workers" in ''|*[!0-9]*) php_workers="" ;; esac
+  if [ -n "$php_workers" ] && [ "$php_workers" -ge 2 ] && [ "$php_workers" -le 16 ]; then
+    export PHP_CLI_SERVER_WORKERS="$php_workers"
+    echo "[l8] PHP workers: ${php_workers}"
+  elif [ -n "${L8_PHP_WORKERS:-}" ]; then
+    echo "[l8] ignoring L8_PHP_WORKERS=${L8_PHP_WORKERS} (use an integer from 2 to 16)"
+  fi
+
   echo "[l8] starting PHP router on 127.0.0.1:8001 via ${php_router} (as l8user)"
   if [ "$(id -u)" = "0" ]; then
     gosu l8user php -S 127.0.0.1:8001 "$php_router" >/tmp/l8-php.log 2>&1 &

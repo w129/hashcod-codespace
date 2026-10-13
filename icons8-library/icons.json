@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 7133,
+  "count": 7134,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -83020,6 +83020,18 @@
       },
       "source": "https://icons8.com/icons/set/date-woman-woman--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/users/date-woman-woman.svg"
+    },
+    {
+      "id": "users/dead-face",
+      "area": "users",
+      "name": "dead-face",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/users/dead-face.png",
+        "96": "/icons8-library/ios-filled/96/users/dead-face.png"
+      },
+      "source": "https://icons8.com/icons/set/dead-face--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/users/dead-face.svg"
     },
     {
       "id": "users/dead-man-in-a-coffin",

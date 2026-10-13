@@ -270,7 +270,7 @@
    "domain": "Adquirir e Implementar",
    "name": "Instalar y acreditar soluciones y cambios",
    "status": "partial",
-   "control": "Pruebas en CI y fase observe como aceptación; falta acreditación en producción.",
+   "control": "Pruebas en CI, réplicas simuladas sobre Redis real y criterio objetivo de promoción (promote-check); falta acreditación en producción.",
    "evidence": [
     {
      "type": "test",
@@ -279,6 +279,10 @@
     {
      "type": "function",
      "ref": "gateMode"
+    },
+    {
+     "type": "test",
+     "ref": "tests/security/test-abuse-gate-replicas.php"
     }
    ]
   },
@@ -587,7 +591,7 @@
    "domain": "Monitorizar y Evaluar",
    "name": "Monitorizar y evaluar el control interno",
    "status": "implemented",
-   "control": "Las pruebas verifican los controles y este mapeo se verifica automáticamente.",
+   "control": "Las pruebas verifican los controles y este mapeo se verifica automáticamente. Dossier de auditoría externa preparado (GATE_AUDIT_BRIEF.md); la auditoría en sí no se ha realizado.",
    "evidence": [
     {
      "type": "test",
@@ -596,6 +600,10 @@
     {
      "type": "test",
      "ref": "tests/security/test-abuse-gate-cobit.php"
+    },
+    {
+     "type": "doc",
+     "ref": "GATE_AUDIT_BRIEF.md"
     }
    ]
   },
@@ -613,6 +621,10 @@
     {
      "type": "doc",
      "ref": "ABUSE_GATE.md"
+    },
+    {
+     "type": "doc",
+     "ref": "GATE_AUDIT_BRIEF.md"
     }
    ]
   },
@@ -621,7 +633,7 @@
    "domain": "Monitorizar y Evaluar",
    "name": "Proporcionar gobierno de TI",
    "status": "partial",
-   "control": "Mapeo COBIT verificable y decisión humana para pasar a enforce; sin comité ni revisión periódica.",
+   "control": "Mapa COBIT verificable, criterio objetivo para pasar a enforce (promote-check) y decisión humana; sin comité ni revisión periódica.",
    "evidence": [
     {
      "type": "doc",
@@ -630,6 +642,10 @@
     {
      "type": "function",
      "ref": "gateMode"
+    },
+    {
+     "type": "function",
+     "ref": "gatePromoteCheck"
     }
    ]
   }

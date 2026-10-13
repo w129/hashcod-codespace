@@ -41,6 +41,9 @@ La fase se gestiona con los 34 procesos de COBIT 4.1: ver `COBIT_GATE.md` y `php
 - **Calibración**: `php scripts/gate.php calibrate` resume lo observado y recomienda si es razonable pasar a `enforce`; `metrics` muestra evaluaciones, acciones, reversiones manuales y errores por día.
 - Procedimientos y formación: `GATE_RUNBOOK.md`.
 
+## Varias réplicas
+Las réplicas comparten historial, bans y métricas por Redis. La clave del hash se deriva de la credencial de Redis (idéntica en todas) cuando no se define `L8_ABUSE_GATE_KEY`; sin ella cada réplica tendría una clave distinta y un historial partido. Probado con procesos PHP reales sobre un Redis real (`tests/security/test-abuse-gate-replicas.php`). Dossier de auditoría: `GATE_AUDIT_BRIEF.md`. Paso a enforce: `php scripts/gate.php promote-check`.
+
 ## Límites que no se pueden eliminar desde el backend
 - Una IP nunca es una persona: la mitigación reduce los falsos positivos, no los elimina; quien rota entre /64 o redes distintas sigue esquivando el control. Por eso el castigo es temporal y existe `unban`.
 - Los umbrales solo se calibran con tráfico real: la herramienta existe, pero hay que ejecutar `observe` en producción unos días.

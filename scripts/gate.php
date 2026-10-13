@@ -25,6 +25,8 @@ switch ($cmd) {
         foreach (gateMetrics(7) as $day => $v) echo $day . '  ' . implode('  ', array_map(fn($k, $x) => "$k=$x", array_keys($v), $v)) . "\n"; break;
     case 'calibrate':
         $c = gateCalibrate((int)($argv[2] ?? 7)); echo json_encode($c, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) . "\n"; break;
+    case 'promote-check':
+        $v = gatePromoteCheck(); echo json_encode($v, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) . "\n"; exit($v['ready'] ? 0 : 1);
     case 'purge': echo gatePurge() . " registros antiguos eliminados.\n"; break;
-    default: echo "Uso: php scripts/gate.php report|explain <ip>|allow <ip> [seg]|unban <ip>|purge|cobit|metrics|calibrate [dias]\n";
+    default: echo "Uso: php scripts/gate.php report|explain <ip>|allow <ip> [seg]|unban <ip>|purge|cobit|metrics|calibrate [dias]|promote-check\n";
 }

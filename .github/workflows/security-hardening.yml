@@ -99,6 +99,9 @@ jobs:
       - name: Verify entry gate (IP-only history, rules, observe/enforce, privacy, Redis sharing)
         run: php tests/security/test-abuse-gate.php
 
+      - name: Verify entry gate across replicas (real Redis, separate processes)
+        run: php tests/security/test-abuse-gate-replicas.php
+
       - name: Measure entry gate overhead against its SLO
         run: php scripts/gate-bench.php 3000
 

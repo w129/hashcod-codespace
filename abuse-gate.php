@@ -62,6 +62,9 @@ function gateKey(): string {
         $v = function_exists('secretGet') ? (string)secretGet($name, '') : (string)getenv($name);
         if ($v !== '') return $key = hash('sha256', 'abuse-gate|' . $v, true);
     }
+    // Several replicas share history only if they hash IPs with the same key: derive it from the shared-state credential (secret, identical on every replica)
+    // instead of a per-instance generated file.
+    if (function_exists('sharedStateConfigured') && sharedStateConfigured()) return $key = hash('sha256', 'abuse-gate-shared|' . sharedStateUrl(), true);
     $dir = __DIR__ . '/data_storage/security'; if (!is_dir($dir)) @mkdir($dir, 0700, true);
     $file = $dir . '/gate.key';
     if (!is_file($file)) @file_put_contents($file, bin2hex(random_bytes(32)), LOCK_EX);
@@ -158,6 +161,7 @@ function gateRecord(string $kind, ?string $ip = null, ?string $detail = null): v
         if (gateIsPrivateIp($ip)) return;
         $h = gateHash($ip);
         gateBump($kind, $h);
+        if ($kind === 'honeypot') l8CacheDel("g:dec:$h");   // a hard signal is judged on the very next request, not after the 10 s decision cache
         if ($kind === 'notfound' && $detail !== null) gateNotePath($h, $detail);
         if (in_array($kind, ['notfound', 'rate_limited', 'entry_fail', 'honeypot'], true)) l8CacheSet("g:bad:$h", 1, 7 * 86400);   // an incident breaks the "clean history" streak
     } catch (Throwable $e) { error_log('abuse gate record: ' . $e->getMessage()); }
@@ -344,4 +348,25 @@ function gateCalibrate(int $days = 7): array {
         : ($rate > 0.02 ? 'Se marca más del 2% del tráfico evaluado: revisar las reglas dominantes antes de enforce.' : 'Tasa de marcado y reversiones bajas: razonable pasar a enforce y vigilar overrides.'));
     return ['days' => $days, 'evaluated' => $eval, 'flag_rate' => round($rate, 4), 'by_action' => $by, 'overrides' => $overrides, 'top_rules' => array_slice($reasons, 0, 5, true),
         'p50' => $scores ? $scores[intdiv(count($scores), 2)] : 0, 'p95' => $scores ? $scores[(int)floor((count($scores) - 1) * 0.95)] : 0, 'advice' => $advice];
+}
+
+/**
+ * Is it reasonable to move from observe to enforce? Pure verdict from observed data; it never changes the mode (that stays a human decision).
+ * Criteria: >= 7 days with traffic evaluated in the last 14, >= 1000 evaluations, flagged <= 2%, manual reversals <= 10% of flagged, internal errors <= 0.1%.
+ */
+function gatePromoteCheck(?array $metrics = null, ?array $calibration = null): array {
+    $metrics = $metrics ?? gateMetrics(14); $cal = $calibration ?? gateCalibrate(14);
+    $daysWithData = count(array_filter($metrics, fn($d) => ($d['evaluated'] ?? 0) > 0));
+    $eval = array_sum(array_column($metrics, 'evaluated')); $errors = array_sum(array_column($metrics, 'errors'));
+    $flagged = ($cal['by_action']['challenge'] ?? 0) + ($cal['by_action']['block'] ?? 0);
+    $checks = [
+        'dias_con_trafico>=7' => [$daysWithData >= 7, $daysWithData],
+        'evaluaciones>=1000' => [$eval >= 1000, $eval],
+        'marcado<=2%' => [$eval > 0 && $cal['flag_rate'] <= 0.02, round($cal['flag_rate'] * 100, 2) . '%'],
+        'reversiones<=10%_de_lo_marcado' => [$flagged === 0 || ($cal['overrides'] / $flagged) <= 0.10, $cal['overrides'] . '/' . $flagged],
+        'errores_internos<=0.1%' => [$eval > 0 && $errors / $eval <= 0.001, $errors],
+    ];
+    $ready = !in_array(false, array_column($checks, 0), true);
+    return ['ready' => $ready, 'mode' => gateMode(), 'checks' => array_map(fn($c) => ['ok' => $c[0], 'value' => $c[1]], $checks),
+        'verdict' => $ready ? 'Cumple los criterios: puedes pasar a enforce (L8_ABUSE_GATE=enforce) y vigilar metrics 48 h.' : 'No cumple todos los criterios: seguir en observe.'];
 }

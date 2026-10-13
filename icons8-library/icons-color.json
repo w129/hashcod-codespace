@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "color",
-  "count": 7982,
+  "count": 7983,
   "icons": [
     {
       "id": "alphabet/0-c",
@@ -66112,6 +66112,18 @@
         "512": "/icons8-library/color/512/profile/conference-foreground-selected-skin-type-7.png"
       },
       "source": "https://icons8.com/icons/set/conference-foreground-selected-skin-type-7--style-color"
+    },
+    {
+      "id": "profile/conference",
+      "area": "profile",
+      "name": "conference",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/profile/conference.png",
+        "96": "/icons8-library/color/96/profile/conference.png",
+        "512": "/icons8-library/color/512/profile/conference.png"
+      },
+      "source": "https://icons8.com/icons/set/conference--style-color"
     },
     {
       "id": "profile/confirm-skin-type-7",

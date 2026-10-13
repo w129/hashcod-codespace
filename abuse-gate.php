@@ -34,7 +34,7 @@ function gateValidRules($r): bool {
     if (!is_array($r) || !isset($r['thresholds']['challenge'], $r['thresholds']['block'], $r['rules']) || !is_array($r['rules'])) return false;
     if (!is_numeric($r['thresholds']['challenge']) || !is_numeric($r['thresholds']['block']) || $r['thresholds']['challenge'] >= $r['thresholds']['block']) return false;
     foreach ($r['rules'] as $rule) {
-        if (!is_array($rule) || !preg_match('/^[a-z0-9_]{1,40}$/', (string)($rule['id'] ?? '')) || !in_array($rule['type'] ?? '', ['count', 'ratio', 'distinct_paths', 'heuristic', 'verified_human', 'clean_history'], true)) return false;
+        if (!is_array($rule) || !preg_match('/^[a-z0-9_]{1,40}$/', (string)($rule['id'] ?? '')) || !in_array($rule['type'] ?? '', ['count', 'ratio', 'distinct_paths', 'heuristic', 'verified_human', 'clean_history', 'shared_network'], true)) return false;
         foreach ($rule['cobit'] ?? [] as $c) if (!is_string($c) || !preg_match('/^(PO|AI|DS|ME)\d{1,2}$/', $c)) return false;
         foreach ($rule['tiers'] ?? [] as $t) if (!isset($t['min'], $t['points']) || !is_numeric($t['min']) || !is_numeric($t['points'])) return false;
     }
@@ -70,7 +70,16 @@ function gateKey(): string {
 }
 
 /** Keyed hash of an IP: stable (so history works) but not reversible without the key. */
-function gateHash(string $ip): string { return substr(hash_hmac('sha256', strtolower(trim($ip)), gateKey()), 0, 24); }
+/** Visitor identity: the address, except IPv6 where the whole /64 is one visitor (a host owns the whole /64, so rotating inside it must not reset its history). */
+function gateIdentity(string $ip): string {
+    $ip = strtolower(trim($ip));
+    if (strpos($ip, ':') === false || !filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6)) return $ip;
+    $bin = @inet_pton($ip);
+    if ($bin === false) return $ip;
+    if (strncmp($bin, "\0\0\0\0\0\0\0\0\0\0\xff\xff", 12) === 0) return inet_ntop(substr($bin, 12));   // IPv4-mapped
+    return bin2hex(substr($bin, 0, 8)) . '/64';
+}
+function gateHash(string $ip): string { return substr(hash_hmac('sha256', gateIdentity($ip), gateKey()), 0, 24); }
 
 function gateIsPrivateIp(string $ip): bool {
     $ip = trim($ip);
@@ -101,6 +110,31 @@ function gateCount(string $kind, string $hash, int $w): float {
     $cur = (int)(l8CacheGet("g:$kind:$hash:$w:$b") ?? 0);
     $prev = (int)(l8CacheGet("g:$kind:$hash:$w:" . ($b - 1)) ?? 0);
     return $cur + $prev * (1 - (($now % $w) / $w));
+}
+
+/** Daily operational counters (evaluations, actions, overrides, internal errors): the gate's own monitoring. */
+function gateMetric(string $name, int $step = 1): void {
+    try { l8CacheInc('g:m:' . $name . ':' . gmdate('Ymd'), $step, 40 * 86400); } catch (Throwable $e) { /* monitoring never affects a request */ }
+}
+function gateMetrics(int $days = 7): array {
+    $out = [];
+    foreach (['evaluated', 'allow', 'challenge', 'block', 'override_allow', 'override_unban', 'errors'] as $m)
+        for ($i = 0; $i < $days; $i++) $out[gmdate('Ymd', time() - $i * 86400)][$m] = (int)(l8CacheGet('g:m:' . $m . ':' . gmdate('Ymd', time() - $i * 86400)) ?? 0);
+    return $out;
+}
+
+/** Distinct User-Agents seen from one visitor in the window (a shared network, like NAT, shows many; one attack tool shows few). */
+function gateNoteUa(string $hash, ?string $ua, int $w = 600): void {
+    if ($ua === null || $ua === '') return;
+    $key = "g:ua:$hash:$w:" . intdiv(time(), $w);
+    $list = l8CacheGet($key); $list = is_array($list) ? $list : [];
+    $p = substr(hash('crc32b', $ua), 0, 8);
+    if (!in_array($p, $list, true) && count($list) < 30) { $list[] = $p; l8CacheSet($key, $list, $w * 2 + 5); }
+}
+function gateDistinctUas(string $hash, int $w = 600): int {
+    $b = intdiv(time(), $w); $all = [];
+    foreach ([$b, $b - 1] as $bucket) { $l = l8CacheGet("g:ua:$hash:$w:$bucket"); if (is_array($l)) foreach ($l as $p) $all[$p] = true; }
+    return count($all);
 }
 
 function gateNotePath(string $hash, string $path, int $w = 600): void {
@@ -172,6 +206,10 @@ function gateEvaluate(string $ip, ?string $ua = null, ?array $rules = null, arra
                 $tok = (string)($env['clearance'] ?? ($_COOKIE['cf_clearance'] ?? ($_SERVER['HTTP_X_CF_CLEARANCE_TOKEN'] ?? '')));
                 if ($tok !== '' && function_exists('cfValidateClearanceToken') && cfValidateClearanceToken($tok, $ip)) $add($rule, (int)$rule['points'], 'turnstile');
                 break;
+            case 'shared_network':   // many different browsers behind one IP = NAT/CGNAT/office: lower the score, unless a hard signal exists
+                $hard = array_intersect(array_column($reasons, 'id'), (array)($rule['unless'] ?? []));
+                if (!$hard && ($u = gateDistinctUas($h)) >= ($rule['min_user_agents'] ?? 4)) $add($rule, (int)$rule['points'], $u . ' user-agents');
+                break;
             case 'clean_history':
                 if (l8CacheGet("g:bad:$h") === null && ($d = gateCleanDays($h)) >= ($rule['min_days'] ?? 3)) $add($rule, (int)$rule['points'], $d);
                 break;
@@ -193,11 +231,12 @@ function gateEnter(string $ip, string $uri, string $mode = 'web', ?string $ua = 
         $gm = gateMode();
         if ($gm === 'off' || gateIsPrivateIp($ip)) return null;
         $h = gateHash($ip);
-        gateBump('hit', $h); gateBump($mode === 'api' ? 'api' : 'page', $h);
+        gateBump('hit', $h); gateBump($mode === 'api' ? 'api' : 'page', $h); gateNoteUa($h, $ua);
         $dec = l8CacheGet("g:dec:$h");
         if (!is_array($dec)) {
             gateTouchDay($h);
             $dec = gateEvaluate($ip, $ua);
+            gateMetric('evaluated'); gateMetric($dec['action']);
             l8CacheSet("g:dec:$h", $dec, 10);
             if ($dec['action'] !== 'allow') {
                 l8CacheSet("g:bad:$h", 1, 7 * 86400);
@@ -206,7 +245,7 @@ function gateEnter(string $ip, string $uri, string $mode = 'web', ?string $ua = 
         }
         $dec['mode'] = $gm; $dec['enforce'] = $gm === 'enforce';
         return $dec;
-    } catch (Throwable $e) { error_log('abuse gate: ' . $e->getMessage()); return null; }
+    } catch (Throwable $e) { error_log('abuse gate: ' . $e->getMessage()); gateMetric('errors'); return null; }
 }
 
 /** Applies a block decision (a ban whose length grows with the score). */
@@ -279,14 +318,30 @@ function gateRecentDecisions(int $limit = 50, int $sinceSeconds = 86400): array 
 /* ------------------------------------------------------------- admin: leave / take out an IP ------------------------------------------------------------- */
 
 function gateAllow(string $ip, int $seconds = 86400, string $by = 'admin'): void {
+    gateMetric('override_allow');
     l8CacheSet('g:allow:' . gateHash($ip), ['until' => time() + max(60, min(30 * 86400, $seconds)), 'by' => substr($by, 0, 40)], max(60, min(30 * 86400, $seconds)));
     l8CacheDel('g:dec:' . gateHash($ip));
 }
 function gateUnban(string $ip): void {   // "leave the IP": lifts the ban and forgets the recent history that caused it
-    $h = gateHash($ip);
+    $h = gateHash($ip); gateMetric('override_unban');
     if (function_exists('securityIpBanPath')) { @unlink(securityIpBanPath($ip)); }
     if (function_exists('sharedStateConfigured') && sharedStateConfigured()) sharedStateDel('ban', $ip);
     foreach (['g:dec:', 'g:logged:', 'g:bad:'] as $p) l8CacheDel($p . $h);
     foreach (gateWindowsByKind(gateRules()) as $kind => $ws) foreach ($ws as $w) foreach ([0, 1] as $back) l8CacheDel("g:$kind:$h:$w:" . (intdiv(time(), $w) - $back));
     foreach ([600] as $w) foreach ([0, 1] as $back) l8CacheDel("g:paths:$h:$w:" . (intdiv(time(), $w) - $back));
+}
+
+/** Distribution of observed decisions + a recommendation on whether the thresholds look safe to enforce. Reads the decision log and the daily counters. */
+function gateCalibrate(int $days = 7): array {
+    $rows = gateRecentDecisions(1000, $days * 86400); $m = gateMetrics($days);
+    $eval = array_sum(array_column($m, 'evaluated')); $by = ['allow' => 0, 'challenge' => 0, 'block' => 0]; $reasons = []; $scores = [];
+    foreach ($rows as $r) { $by[$r['action']] = ($by[$r['action']] ?? 0) + 1; $scores[] = (int)$r['score']; foreach ((array)($r['reasons'] ?? []) as $x) $reasons[$x['id']] = ($reasons[$x['id']] ?? 0) + 1; }
+    sort($scores); arsort($reasons);
+    $overrides = array_sum(array_column($m, 'override_allow')) + array_sum(array_column($m, 'override_unban'));
+    $flagged = $by['challenge'] + $by['block']; $rate = $eval > 0 ? $flagged / $eval : 0.0;
+    $advice = $eval < 1000 ? 'Pocos datos (' . $eval . ' evaluaciones): seguir en observe.'
+        : ($overrides > 0 && $flagged > 0 && $overrides / $flagged > 0.1 ? 'Más del 10% de lo marcado fue revertido a mano: subir umbrales o suavizar reglas antes de enforce.'
+        : ($rate > 0.02 ? 'Se marca más del 2% del tráfico evaluado: revisar las reglas dominantes antes de enforce.' : 'Tasa de marcado y reversiones bajas: razonable pasar a enforce y vigilar overrides.'));
+    return ['days' => $days, 'evaluated' => $eval, 'flag_rate' => round($rate, 4), 'by_action' => $by, 'overrides' => $overrides, 'top_rules' => array_slice($reasons, 0, 5, true),
+        'p50' => $scores ? $scores[intdiv(count($scores), 2)] : 0, 'p95' => $scores ? $scores[(int)floor((count($scores) - 1) * 0.95)] : 0, 'advice' => $advice];
 }

@@ -96,9 +96,14 @@
    "id": "PO7",
    "domain": "Planificar y Organizar",
    "name": "Gestionar los recursos humanos de TI",
-   "status": "gap",
-   "control": "Sin formación ni asignación formal de personas para operar la puerta.",
-   "evidence": []
+   "status": "partial",
+   "control": "Runbook con roles, lista de formación del operador y simulacros (GATE_RUNBOOK.md); la formación aún no se ha impartido a nadie más que al propietario.",
+   "evidence": [
+    {
+     "type": "doc",
+     "ref": "GATE_RUNBOOK.md"
+    }
+   ]
   },
   {
    "id": "PO8",
@@ -147,6 +152,10 @@
     {
      "type": "rule",
      "ref": "clean_history"
+    },
+    {
+     "type": "rule",
+     "ref": "shared_network"
     }
    ]
   },
@@ -277,8 +286,8 @@
    "id": "DS1",
    "domain": "Entregar y Dar Soporte",
    "name": "Definir y gestionar niveles de servicio",
-   "status": "partial",
-   "control": "Falla abierta para proteger la disponibilidad; sin SLO numérico.",
+   "status": "implemented",
+   "control": "SLO numérico (p99 del sobrecoste por petición) en el archivo de reglas, medido con scripts/gate-bench.php; falla abierta para proteger la disponibilidad.",
    "evidence": [
     {
      "type": "function",
@@ -291,6 +300,14 @@
     {
      "type": "rule",
      "ref": "clean_history"
+    },
+    {
+     "type": "file",
+     "ref": "scripts/gate-bench.php"
+    },
+    {
+     "type": "rule",
+     "ref": "shared_network"
     }
    ]
   },
@@ -315,8 +332,8 @@
    "id": "DS3",
    "domain": "Entregar y Dar Soporte",
    "name": "Gestionar desempeño y capacidad",
-   "status": "partial",
-   "control": "Contadores O(1) y decisión en caché 10 s por IP; sin prueba de carga específica de la puerta.",
+   "status": "implemented",
+   "control": "Contadores O(1), decisión en caché 10 s por IP y medición real de carga con gate-bench.php (local y Redis).",
    "evidence": [
     {
      "type": "rule",
@@ -329,6 +346,10 @@
     {
      "type": "function",
      "ref": "gateEnter"
+    },
+    {
+     "type": "file",
+     "ref": "scripts/gate-bench.php"
     }
    ]
   },
@@ -473,8 +494,8 @@
    "id": "DS10",
    "domain": "Entregar y Dar Soporte",
    "name": "Gestionar problemas",
-   "status": "partial",
-   "control": "Razones por decisión y comando explain; sin análisis de tendencias de falsos positivos.",
+   "status": "implemented",
+   "control": "Razones por decisión, contador de reversiones manuales (falsos positivos) y calibración con recomendación.",
    "evidence": [
     {
      "type": "function",
@@ -483,6 +504,14 @@
     {
      "type": "file",
      "ref": "scripts/gate.php"
+    },
+    {
+     "type": "function",
+     "ref": "gateCalibrate"
+    },
+    {
+     "type": "function",
+     "ref": "gateMetrics"
     }
    ]
   },
@@ -536,12 +565,20 @@
    "id": "ME1",
    "domain": "Monitorizar y Evaluar",
    "name": "Monitorizar y evaluar el desempeño de TI",
-   "status": "partial",
-   "control": "Informe de decisiones; sin métricas ni panel.",
+   "status": "implemented",
+   "control": "Métricas diarias (evaluaciones, acciones, reversiones, errores), informe y calibración.",
    "evidence": [
     {
      "type": "function",
      "ref": "gateRecentDecisions"
+    },
+    {
+     "type": "function",
+     "ref": "gateMetrics"
+    },
+    {
+     "type": "function",
+     "ref": "gateCalibrate"
     }
    ]
   },

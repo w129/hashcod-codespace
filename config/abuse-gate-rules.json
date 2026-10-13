@@ -192,6 +192,25 @@
         "DS1",
         "PO9"
       ]
+    },
+    {
+      "id": "shared_network",
+      "type": "shared_network",
+      "label": "Red compartida (varios navegadores distintos tras la misma IP)",
+      "min_user_agents": 4,
+      "points": -25,
+      "unless": [
+        "honeypot",
+        "entry_fail_burst"
+      ],
+      "cobit": [
+        "PO9",
+        "DS1"
+      ]
     }
-  ]
+  ],
+  "slo": {
+    "entry_overhead_p99_ms": 10,
+    "description": "Sobrecoste máximo de la puerta por petición (percentil 99) medido con scripts/gate-bench.php. Medido en desarrollo: p99 ≈ 4.6 ms (caché local) y ≈ 1.7 ms (Redis)."
+  }
 }

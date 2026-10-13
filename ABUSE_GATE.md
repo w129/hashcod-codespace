@@ -34,8 +34,16 @@ Inundación de peticiones, ráfaga solo-API sin cargar páginas, 404 repetidos y
 ## Gestión (COBIT 4.1)
 La fase se gestiona con los 34 procesos de COBIT 4.1: ver `COBIT_GATE.md` y `php scripts/gate.php cobit`. Cada regla indica los procesos que sirve.
 
-## Límites honestos
-- Identificar solo por IP es débil: NAT/CGNAT, redes corporativas y VPN comparten IP (falso positivo) y un atacante puede rotar IPs (falso negativo). Por eso `observe` es el valor por defecto y el castigo es temporal.
-- Sin Redis, el historial es por instancia.
-- Probado en local (38 comprobaciones, incluida la compartición entre procesos con Redis); **no probado aún en producción**.
-- Edición de escritorio: todo es loopback, así que la puerta no actúa (ver `WEB_DESKTOP_PARITY.md`).
+## Mitigaciones incorporadas
+- **IPv6**: toda la /64 cuenta como un único visitante (un equipo posee su /64; rotar dentro de ella no reinicia el historial). IPv4 mapeada = IPv4.
+- **Redes compartidas (NAT/CGNAT/oficinas)**: la regla `shared_network` resta puntos cuando tras una IP hay ≥ 4 navegadores distintos, salvo que exista una señal dura (honeypot, fallos de entrada).
+- **Coste**: medido con `php scripts/gate-bench.php` (SLO p99 ≤ 10 ms; medido p99 ≈ 4.6 ms con caché local y ≈ 1.7 ms con Redis).
+- **Calibración**: `php scripts/gate.php calibrate` resume lo observado y recomienda si es razonable pasar a `enforce`; `metrics` muestra evaluaciones, acciones, reversiones manuales y errores por día.
+- Procedimientos y formación: `GATE_RUNBOOK.md`.
+
+## Límites que no se pueden eliminar desde el backend
+- Una IP nunca es una persona: la mitigación reduce los falsos positivos, no los elimina; quien rota entre /64 o redes distintas sigue esquivando el control. Por eso el castigo es temporal y existe `unban`.
+- Los umbrales solo se calibran con tráfico real: la herramienta existe, pero hay que ejecutar `observe` en producción unos días.
+- Con `REDIS_URL` el historial se comparte entre instancias; sin él es local a cada instancia.
+- Edición de escritorio: todo es loopback, la puerta no actúa (ver `WEB_DESKTOP_PARITY.md`).
+- COBIT es una autoevaluación, no una certificación.

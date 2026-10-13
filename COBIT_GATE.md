@@ -13,7 +13,7 @@ COBIT 4.1 define **34 procesos de TI** en cuatro dominios (PO 10, AI 7, DS 13, M
 Cada decisión de la puerta incluye en sus razones los procesos COBIT de las reglas que dispararon (`reasons[].cobit`), de modo que un bloqueo se puede rastrear hasta el proceso de gestión que lo justifica.
 
 ## Estado (autoevaluación, no una auditoría ni certificación COBIT)
-Ejecuta `php scripts/gate.php cobit` para el estado actual y la verificación. Resumen al crear este documento: 15 implementados, 14 parciales, 1 brecha (PO7, recursos humanos), 4 no aplicables (PO5, AI5, DS6, DS12). Los parciales y la brecha no se maquillan: son trabajo pendiente real (SLO numérico, métricas, formación, revisión periódica de gobierno, evaluación legal de privacidad).
+Ejecuta `php scripts/gate.php cobit` para el estado actual y la verificación. Resumen: 19 implementados, 11 parciales, 0 brechas, 4 no aplicables (PO5, AI5, DS6, DS12). Los parciales son trabajo real pendiente: formación impartida y separación de funciones (PO4, PO7), acreditación en producción (AI7), acuerdos con terceros (DS2), evaluación legal de privacidad y auditoría externa (ME3), revisión periódica de gobierno (ME4) y planificación formal (PO1, PO3, PO10, AI1, DS7).
 
 ## RACI de la fase (PO4)
 | Actividad | Propietario de la plataforma | Operador (CLI) | Agente de desarrollo |

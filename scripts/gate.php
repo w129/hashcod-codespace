@@ -21,6 +21,10 @@ switch ($cmd) {
         foreach ($map['processes'] as $p) printf("%-5s %s  %s\n", $p['id'], $icon[$p['status']], $p['name']);
         $c = gateCobitSummary($map); echo "\nimplementados {$c['implemented']}, parciales {$c['partial']}, brechas {$c['gap']}, no aplicables {$c['not_applicable']} de " . count($map['processes']) . "\n";
         $bad = gateCobitVerify(); foreach ($bad as $b) echo "PROBLEMA: $b\n"; exit($bad ? 1 : 0);
+    case 'metrics':
+        foreach (gateMetrics(7) as $day => $v) echo $day . '  ' . implode('  ', array_map(fn($k, $x) => "$k=$x", array_keys($v), $v)) . "\n"; break;
+    case 'calibrate':
+        $c = gateCalibrate((int)($argv[2] ?? 7)); echo json_encode($c, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) . "\n"; break;
     case 'purge': echo gatePurge() . " registros antiguos eliminados.\n"; break;
-    default: echo "Uso: php scripts/gate.php report|explain <ip>|allow <ip> [seg]|unban <ip>|purge|cobit\n";
+    default: echo "Uso: php scripts/gate.php report|explain <ip>|allow <ip> [seg]|unban <ip>|purge|cobit|metrics|calibrate [dias]\n";
 }

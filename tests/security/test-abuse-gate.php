@@ -94,6 +94,31 @@ check(strpos($sec, "gateRecord('rate_limited'") !== false && strpos($sec, "gateR
 check(strpos(file_get_contents($root . '/threat-intel.php'), "gateRecord('honeypot'") !== false, 'hook honeypot');
 check(strpos($sec, '!$isAdminDeviceApi) {' . "\n") !== false || strpos($sec, "'challenge' && !\$isAdminDeviceApi") !== false, 'challenge no interpone la ruta admin-device');
 
+
+// 17. IPv6: rotating inside one /64 is one visitor; v4-mapped equals v4; other /64 differ
+check(gateHash('2001:db8:1:2::1') === gateHash('2001:db8:1:2:aaaa:bbbb:cccc:dddd'), 'IPv6: misma /64 = mismo visitante');
+check(gateHash('2001:db8:1:2::1') !== gateHash('2001:db8:1:3::1'), 'IPv6: otra /64 = otro visitante');
+check(gateHash('::ffff:8.8.4.4') === gateHash('8.8.4.4'), 'IPv4 mapeada = IPv4');
+$v6 = '2a00:1450:4001:' . dechex(random_int(0x1000, 0xefff)) . '::1'; gateRecord('honeypot', $v6, '/.env');
+check(gateEnter('2a00:1450:4001:' . substr($v6, 15, strpos($v6, '::') - 15) . '::beef', '/', 'web', 'x')['action'] === 'block', 'IPv6: rotar dentro de la /64 no reinicia el historial');
+
+// 18. shared network (NAT): many different browsers lower a volumetric score, but never a hard signal
+$ip = freshIp(); for ($i = 0; $i < 700; $i++) gateEnter($ip, '/', 'web', 'Mozilla/5.0 browser-' . ($i % 8));
+l8CacheDel('g:dec:' . gateHash($ip)); $d = gateEnter($ip, '/', 'web', 'Mozilla/5.0 browser-1');
+check(in_array('shared_network', ids($d), true) && $d['action'] === 'allow', 'red compartida: inundacion con muchos navegadores no se castiga (score ' . $d['score'] . ')');
+$ip = freshIp(); hits($ip, 700); l8CacheDel('g:dec:' . gateHash($ip)); check(gateEnter($ip, '/', 'web', 'Mozilla/5.0')['action'] === 'challenge', 'control: el mismo volumen con un solo navegador si se verifica');
+$ip = freshIp(); for ($i = 0; $i < 20; $i++) gateEnter($ip, '/', 'web', 'ua-' . $i); gateRecord('honeypot', $ip, '/.env'); l8CacheDel('g:dec:' . gateHash($ip));
+check(gateEnter($ip, '/', 'web', 'ua-1')['action'] === 'block', 'la diversidad de navegadores no perdona una trampa honeypot');
+
+// 19. metrics + calibrate + overrides
+$before = gateMetrics(1)[gmdate('Ymd')]['override_unban']; gateUnban(freshIp()); check(gateMetrics(1)[gmdate('Ymd')]['override_unban'] === $before + 1, 'metricas: cuenta reversiones manuales');
+check(gateMetrics(1)[gmdate('Ymd')]['evaluated'] > 0, 'metricas: cuenta evaluaciones');
+$cal = gateCalibrate(1); check(isset($cal['advice'], $cal['flag_rate'], $cal['top_rules']) && is_string($cal['advice']), 'calibrate devuelve distribucion y recomendacion');
+
+// 20. cost under load (smoke; the SLO itself is enforced by scripts/gate-bench.php in CI)
+$t0 = hrtime(true); for ($i = 0; $i < 500; $i++) gateEnter('8.200.' . ($i % 40) . '.9', $i % 5 ? '/api/x' : '/', $i % 5 ? 'api' : 'web', 'Mozilla/5.0');
+$mean = (hrtime(true) - $t0) / 1e6 / 500; check($mean < (float)gateRules()['slo']['entry_overhead_p99_ms'], 'coste medio por peticion ' . round($mean, 2) . ' ms < SLO');
+
 // 16. Redis: history shared across separate processes (instances)
 if (trim((string)shell_exec('command -v redis-server')) !== '') {
     $port = random_int(30000, 60000);

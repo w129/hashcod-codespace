@@ -2,6 +2,7 @@
 // CLI de la puerta de entrada: php scripts/gate.php report|explain <ip>|allow <ip> [segundos]|unban <ip>|purge
 if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 require __DIR__ . '/../security.php';
+require __DIR__ . '/../abuse-gate-cobit.php';
 $cmd = $argv[1] ?? 'report'; $ip = $argv[2] ?? '';
 $needIp = fn() => ($ip !== '' && filter_var($ip, FILTER_VALIDATE_IP)) ? null : die("Falta una IP valida.\n");
 switch ($cmd) {
@@ -15,6 +16,11 @@ switch ($cmd) {
         break;
     case 'allow': $needIp(); gateAllow($ip, (int)($argv[3] ?? 86400), 'cli'); echo "IP permitida.\n"; break;
     case 'unban': $needIp(); gateUnban($ip); echo "IP liberada y su historial reciente olvidado.\n"; break;
+    case 'cobit':
+        $map = gateCobitLoad(); $icon = ['implemented' => 'OK ', 'partial' => '~  ', 'gap' => 'GAP', 'not_applicable' => 'N/A'];
+        foreach ($map['processes'] as $p) printf("%-5s %s  %s\n", $p['id'], $icon[$p['status']], $p['name']);
+        $c = gateCobitSummary($map); echo "\nimplementados {$c['implemented']}, parciales {$c['partial']}, brechas {$c['gap']}, no aplicables {$c['not_applicable']} de " . count($map['processes']) . "\n";
+        $bad = gateCobitVerify(); foreach ($bad as $b) echo "PROBLEMA: $b\n"; exit($bad ? 1 : 0);
     case 'purge': echo gatePurge() . " registros antiguos eliminados.\n"; break;
-    default: echo "Uso: php scripts/gate.php report|explain <ip>|allow <ip> [seg]|unban <ip>|purge\n";
+    default: echo "Uso: php scripts/gate.php report|explain <ip>|allow <ip> [seg]|unban <ip>|purge|cobit\n";
 }

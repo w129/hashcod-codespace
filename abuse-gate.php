@@ -35,6 +35,7 @@ function gateValidRules($r): bool {
     if (!is_numeric($r['thresholds']['challenge']) || !is_numeric($r['thresholds']['block']) || $r['thresholds']['challenge'] >= $r['thresholds']['block']) return false;
     foreach ($r['rules'] as $rule) {
         if (!is_array($rule) || !preg_match('/^[a-z0-9_]{1,40}$/', (string)($rule['id'] ?? '')) || !in_array($rule['type'] ?? '', ['count', 'ratio', 'distinct_paths', 'heuristic', 'verified_human', 'clean_history'], true)) return false;
+        foreach ($rule['cobit'] ?? [] as $c) if (!is_string($c) || !preg_match('/^(PO|AI|DS|ME)\d{1,2}$/', $c)) return false;
         foreach ($rule['tiers'] ?? [] as $t) if (!isset($t['min'], $t['points']) || !is_numeric($t['min']) || !is_numeric($t['points'])) return false;
     }
     return true;
@@ -152,7 +153,7 @@ function gateEvaluate(string $ip, ?string $ua = null, ?array $rules = null, arra
     $allow = l8CacheGet('g:allow:' . $h);
     if (is_array($allow) && (int)($allow['until'] ?? 0) > time()) return ['score' => 0, 'action' => 'allow', 'ttl' => 0, 'at' => time(), 'reasons' => [['id' => 'allowlist', 'label' => 'IP en la lista de permitidas', 'points' => 0, 'value' => 'allowlist']]];
     $score = 0; $reasons = [];
-    $add = function (array $rule, int $points, $value) use (&$score, &$reasons) { if ($points !== 0) { $score += $points; $reasons[] = ['id' => $rule['id'], 'label' => (string)($rule['label'] ?? $rule['id']), 'points' => $points, 'value' => $value]; } };
+    $add = function (array $rule, int $points, $value) use (&$score, &$reasons) { if ($points !== 0) { $score += $points; $reasons[] = ['id' => $rule['id'], 'label' => (string)($rule['label'] ?? $rule['id']), 'points' => $points, 'value' => $value, 'cobit' => (array)($rule['cobit'] ?? [])]; } };
     foreach ($rules['rules'] as $rule) {
         switch ($rule['type']) {
             case 'count': $v = gateCount($rule['kind'], $h, (int)$rule['window']); $add($rule, gateTierPoints($rule['tiers'], $v), round($v, 1)); break;

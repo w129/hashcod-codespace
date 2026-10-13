@@ -1,0 +1,600 @@
+{
+ "framework": "COBIT 4.1 (34 procesos de TI)",
+ "scope": "Fase de entrada por IP (abuse-gate.php)",
+ "note": "Mapeo de autoevaluación, no una certificación ni una auditoría COBIT. status: implemented | partial | gap | not_applicable.",
+ "processes": [
+  {
+   "id": "PO1",
+   "domain": "Planificar y Organizar",
+   "name": "Definir un plan estratégico de TI",
+   "status": "partial",
+   "control": "Objetivo, modos (off/observe/enforce) y límites declarados; sin hoja de ruta formal.",
+   "evidence": [
+    {
+     "type": "doc",
+     "ref": "ABUSE_GATE.md"
+    }
+   ]
+  },
+  {
+   "id": "PO2",
+   "domain": "Planificar y Organizar",
+   "name": "Definir la arquitectura de la información",
+   "status": "implemented",
+   "control": "Datos de la fase: contadores por IP con hash HMAC, decisiones y retención definidas.",
+   "evidence": [
+    {
+     "type": "function",
+     "ref": "gateHash"
+    },
+    {
+     "type": "function",
+     "ref": "gateKey"
+    },
+    {
+     "type": "doc",
+     "ref": "ABUSE_GATE.md"
+    }
+   ]
+  },
+  {
+   "id": "PO3",
+   "domain": "Planificar y Organizar",
+   "name": "Determinar la dirección tecnológica",
+   "status": "partial",
+   "control": "Reutiliza Redis/PostgreSQL/estado compartido existentes; sin servicios nuevos.",
+   "evidence": [
+    {
+     "type": "file",
+     "ref": "shared-state.php"
+    },
+    {
+     "type": "function",
+     "ref": "gatePdo"
+    }
+   ]
+  },
+  {
+   "id": "PO4",
+   "domain": "Planificar y Organizar",
+   "name": "Definir procesos, organización y relaciones de TI",
+   "status": "partial",
+   "control": "Roles y RACI de la fase en COBIT_GATE.md; proyecto de un solo propietario, sin separación de funciones real.",
+   "evidence": [
+    {
+     "type": "doc",
+     "ref": "COBIT_GATE.md"
+    }
+   ]
+  },
+  {
+   "id": "PO5",
+   "domain": "Planificar y Organizar",
+   "name": "Gestionar la inversión en TI",
+   "status": "not_applicable",
+   "control": "Sin presupuesto propio: se ejecuta sobre la infraestructura existente, coste adicional nulo.",
+   "evidence": []
+  },
+  {
+   "id": "PO6",
+   "domain": "Planificar y Organizar",
+   "name": "Comunicar metas y dirección de la gerencia",
+   "status": "implemented",
+   "control": "La ley es un archivo legible con descripción; cada decisión devuelve sus razones.",
+   "evidence": [
+    {
+     "type": "file",
+     "ref": "config/abuse-gate-rules.json"
+    },
+    {
+     "type": "doc",
+     "ref": "ABUSE_GATE.md"
+    }
+   ]
+  },
+  {
+   "id": "PO7",
+   "domain": "Planificar y Organizar",
+   "name": "Gestionar los recursos humanos de TI",
+   "status": "gap",
+   "control": "Sin formación ni asignación formal de personas para operar la puerta.",
+   "evidence": []
+  },
+  {
+   "id": "PO8",
+   "domain": "Planificar y Organizar",
+   "name": "Gestionar la calidad",
+   "status": "implemented",
+   "control": "Pruebas automáticas con comprobaciones de mutación y paso de CI.",
+   "evidence": [
+    {
+     "type": "test",
+     "ref": "tests/security/test-abuse-gate.php"
+    },
+    {
+     "type": "file",
+     "ref": ".github/workflows/security-hardening.yml"
+    }
+   ]
+  },
+  {
+   "id": "PO9",
+   "domain": "Planificar y Organizar",
+   "name": "Evaluar y gestionar los riesgos de TI",
+   "status": "implemented",
+   "control": "Las reglas puntúan el riesgo por IP; riesgos residuales (NAT/VPN/rotación) documentados.",
+   "evidence": [
+    {
+     "type": "rule",
+     "ref": "api_only_burst"
+    },
+    {
+     "type": "rule",
+     "ref": "local_heuristic"
+    },
+    {
+     "type": "doc",
+     "ref": "ABUSE_GATE.md"
+    },
+    {
+     "type": "rule",
+     "ref": "notfound_burst"
+    },
+    {
+     "type": "rule",
+     "ref": "distinct_notfound_paths"
+    },
+    {
+     "type": "rule",
+     "ref": "clean_history"
+    }
+   ]
+  },
+  {
+   "id": "PO10",
+   "domain": "Planificar y Organizar",
+   "name": "Gestionar proyectos",
+   "status": "partial",
+   "control": "Cambios trazados en git y documentación; sin gestión de proyecto formal.",
+   "evidence": [
+    {
+     "type": "doc",
+     "ref": "ABUSE_GATE.md"
+    }
+   ]
+  },
+  {
+   "id": "AI1",
+   "domain": "Adquirir e Implementar",
+   "name": "Identificar soluciones automatizadas",
+   "status": "partial",
+   "control": "Necesidad y alternativas razonadas en ABUSE_GATE.md; sin análisis de requisitos formal.",
+   "evidence": [
+    {
+     "type": "doc",
+     "ref": "ABUSE_GATE.md"
+    }
+   ]
+  },
+  {
+   "id": "AI2",
+   "domain": "Adquirir e Implementar",
+   "name": "Adquirir y mantener software de aplicación",
+   "status": "implemented",
+   "control": "Módulo propio con pruebas y comprobación de sintaxis.",
+   "evidence": [
+    {
+     "type": "file",
+     "ref": "abuse-gate.php"
+    },
+    {
+     "type": "test",
+     "ref": "tests/security/test-abuse-gate.php"
+    }
+   ]
+  },
+  {
+   "id": "AI3",
+   "domain": "Adquirir e Implementar",
+   "name": "Adquirir y mantener infraestructura tecnológica",
+   "status": "implemented",
+   "control": "Redis y PostgreSQL opcionales con respaldo local; sin dependencia dura.",
+   "evidence": [
+    {
+     "type": "function",
+     "ref": "gatePdo"
+    },
+    {
+     "type": "file",
+     "ref": "shared-state.php"
+    }
+   ]
+  },
+  {
+   "id": "AI4",
+   "domain": "Adquirir e Implementar",
+   "name": "Facilitar la operación y el uso",
+   "status": "implemented",
+   "control": "CLI de operación y documento de uso.",
+   "evidence": [
+    {
+     "type": "file",
+     "ref": "scripts/gate.php"
+    },
+    {
+     "type": "doc",
+     "ref": "ABUSE_GATE.md"
+    }
+   ]
+  },
+  {
+   "id": "AI5",
+   "domain": "Adquirir e Implementar",
+   "name": "Adquirir recursos de TI",
+   "status": "not_applicable",
+   "control": "No se adquirió nada externo ni dependencias nuevas.",
+   "evidence": []
+  },
+  {
+   "id": "AI6",
+   "domain": "Adquirir e Implementar",
+   "name": "Gestionar cambios",
+   "status": "implemented",
+   "control": "Reglas versionadas en git, validadas al cargar, con respaldo interno; paso observe→enforce escalonado.",
+   "evidence": [
+    {
+     "type": "function",
+     "ref": "gateValidRules"
+    },
+    {
+     "type": "function",
+     "ref": "gateRules"
+    },
+    {
+     "type": "file",
+     "ref": "config/abuse-gate-rules.json"
+    }
+   ]
+  },
+  {
+   "id": "AI7",
+   "domain": "Adquirir e Implementar",
+   "name": "Instalar y acreditar soluciones y cambios",
+   "status": "partial",
+   "control": "Pruebas en CI y fase observe como aceptación; falta acreditación en producción.",
+   "evidence": [
+    {
+     "type": "test",
+     "ref": "tests/security/test-abuse-gate.php"
+    },
+    {
+     "type": "function",
+     "ref": "gateMode"
+    }
+   ]
+  },
+  {
+   "id": "DS1",
+   "domain": "Entregar y Dar Soporte",
+   "name": "Definir y gestionar niveles de servicio",
+   "status": "partial",
+   "control": "Falla abierta para proteger la disponibilidad; sin SLO numérico.",
+   "evidence": [
+    {
+     "type": "function",
+     "ref": "gateEnter"
+    },
+    {
+     "type": "rule",
+     "ref": "verified_human"
+    },
+    {
+     "type": "rule",
+     "ref": "clean_history"
+    }
+   ]
+  },
+  {
+   "id": "DS2",
+   "domain": "Entregar y Dar Soporte",
+   "name": "Gestionar servicios de terceros",
+   "status": "partial",
+   "control": "Turnstile/Redis/PostgreSQL degradan sin bloquear; sin acuerdos formales.",
+   "evidence": [
+    {
+     "type": "function",
+     "ref": "gateEnter"
+    },
+    {
+     "type": "file",
+     "ref": "cloudflare-turnstile.php"
+    }
+   ]
+  },
+  {
+   "id": "DS3",
+   "domain": "Entregar y Dar Soporte",
+   "name": "Gestionar desempeño y capacidad",
+   "status": "partial",
+   "control": "Contadores O(1) y decisión en caché 10 s por IP; sin prueba de carga específica de la puerta.",
+   "evidence": [
+    {
+     "type": "rule",
+     "ref": "request_flood"
+    },
+    {
+     "type": "rule",
+     "ref": "rate_limited_repeat"
+    },
+    {
+     "type": "function",
+     "ref": "gateEnter"
+    }
+   ]
+  },
+  {
+   "id": "DS4",
+   "domain": "Entregar y Dar Soporte",
+   "name": "Garantizar la continuidad del servicio",
+   "status": "implemented",
+   "control": "Fail-open, reglas internas si el archivo falla, historial local si Redis cae.",
+   "evidence": [
+    {
+     "type": "function",
+     "ref": "gateDefaultRules"
+    },
+    {
+     "type": "function",
+     "ref": "gateEnter"
+    },
+    {
+     "type": "test",
+     "ref": "tests/security/test-abuse-gate.php"
+    }
+   ]
+  },
+  {
+   "id": "DS5",
+   "domain": "Entregar y Dar Soporte",
+   "name": "Garantizar la seguridad de los sistemas",
+   "status": "implemented",
+   "control": "Núcleo de la fase: reglas, ban temporal, honeypot, hash de IP, exención de loopback.",
+   "evidence": [
+    {
+     "type": "rule",
+     "ref": "request_flood"
+    },
+    {
+     "type": "rule",
+     "ref": "honeypot"
+    },
+    {
+     "type": "rule",
+     "ref": "entry_fail_burst"
+    },
+    {
+     "type": "function",
+     "ref": "gateApplyBlock"
+    },
+    {
+     "type": "rule",
+     "ref": "api_only_burst"
+    },
+    {
+     "type": "rule",
+     "ref": "notfound_burst"
+    },
+    {
+     "type": "rule",
+     "ref": "distinct_notfound_paths"
+    },
+    {
+     "type": "rule",
+     "ref": "rate_limited_repeat"
+    },
+    {
+     "type": "rule",
+     "ref": "local_heuristic"
+    },
+    {
+     "type": "rule",
+     "ref": "verified_human"
+    }
+   ]
+  },
+  {
+   "id": "DS6",
+   "domain": "Entregar y Dar Soporte",
+   "name": "Identificar y asignar costes",
+   "status": "not_applicable",
+   "control": "Sin coste propio que asignar.",
+   "evidence": []
+  },
+  {
+   "id": "DS7",
+   "domain": "Entregar y Dar Soporte",
+   "name": "Educar y formar a los usuarios",
+   "status": "partial",
+   "control": "La verificación responde con Retry-After y mensaje claro; sin formación.",
+   "evidence": [
+    {
+     "type": "function",
+     "ref": "gateEnter"
+    }
+   ]
+  },
+  {
+   "id": "DS8",
+   "domain": "Entregar y Dar Soporte",
+   "name": "Gestionar la mesa de servicio y los incidentes",
+   "status": "implemented",
+   "control": "Incidentes registrados y explicables; allow/unban para resolver falsos positivos.",
+   "evidence": [
+    {
+     "type": "function",
+     "ref": "gateAllow"
+    },
+    {
+     "type": "function",
+     "ref": "gateUnban"
+    },
+    {
+     "type": "function",
+     "ref": "gateRecentDecisions"
+    },
+    {
+     "type": "rule",
+     "ref": "honeypot"
+    },
+    {
+     "type": "rule",
+     "ref": "entry_fail_burst"
+    }
+   ]
+  },
+  {
+   "id": "DS9",
+   "domain": "Entregar y Dar Soporte",
+   "name": "Gestionar la configuración",
+   "status": "implemented",
+   "control": "Configuración en archivo de reglas y variables de entorno; modo por defecto seguro.",
+   "evidence": [
+    {
+     "type": "file",
+     "ref": "config/abuse-gate-rules.json"
+    },
+    {
+     "type": "function",
+     "ref": "gateMode"
+    }
+   ]
+  },
+  {
+   "id": "DS10",
+   "domain": "Entregar y Dar Soporte",
+   "name": "Gestionar problemas",
+   "status": "partial",
+   "control": "Razones por decisión y comando explain; sin análisis de tendencias de falsos positivos.",
+   "evidence": [
+    {
+     "type": "function",
+     "ref": "gateRecentDecisions"
+    },
+    {
+     "type": "file",
+     "ref": "scripts/gate.php"
+    }
+   ]
+  },
+  {
+   "id": "DS11",
+   "domain": "Entregar y Dar Soporte",
+   "name": "Gestionar los datos",
+   "status": "implemented",
+   "control": "Hash HMAC, retención configurable y purga.",
+   "evidence": [
+    {
+     "type": "function",
+     "ref": "gatePurge"
+    },
+    {
+     "type": "function",
+     "ref": "gateHash"
+    }
+   ]
+  },
+  {
+   "id": "DS12",
+   "domain": "Entregar y Dar Soporte",
+   "name": "Gestionar el entorno físico",
+   "status": "not_applicable",
+   "control": "Alojado en proveedor gestionado (Railway); fuera del alcance de la aplicación.",
+   "evidence": []
+  },
+  {
+   "id": "DS13",
+   "domain": "Entregar y Dar Soporte",
+   "name": "Gestionar las operaciones",
+   "status": "implemented",
+   "control": "Purga automática y manual, CLI y verificación en CI.",
+   "evidence": [
+    {
+     "type": "function",
+     "ref": "gatePurge"
+    },
+    {
+     "type": "file",
+     "ref": "scripts/gate.php"
+    },
+    {
+     "type": "file",
+     "ref": ".github/workflows/security-hardening.yml"
+    }
+   ]
+  },
+  {
+   "id": "ME1",
+   "domain": "Monitorizar y Evaluar",
+   "name": "Monitorizar y evaluar el desempeño de TI",
+   "status": "partial",
+   "control": "Informe de decisiones; sin métricas ni panel.",
+   "evidence": [
+    {
+     "type": "function",
+     "ref": "gateRecentDecisions"
+    }
+   ]
+  },
+  {
+   "id": "ME2",
+   "domain": "Monitorizar y Evaluar",
+   "name": "Monitorizar y evaluar el control interno",
+   "status": "implemented",
+   "control": "Las pruebas verifican los controles y este mapeo se verifica automáticamente.",
+   "evidence": [
+    {
+     "type": "test",
+     "ref": "tests/security/test-abuse-gate.php"
+    },
+    {
+     "type": "test",
+     "ref": "tests/security/test-abuse-gate-cobit.php"
+    }
+   ]
+  },
+  {
+   "id": "ME3",
+   "domain": "Monitorizar y Evaluar",
+   "name": "Garantizar el cumplimiento de requisitos externos",
+   "status": "partial",
+   "control": "Privacidad por diseño (hash, retención); sin evaluación legal (p. ej. RGPD) ni auditoría externa.",
+   "evidence": [
+    {
+     "type": "function",
+     "ref": "gatePurge"
+    },
+    {
+     "type": "doc",
+     "ref": "ABUSE_GATE.md"
+    }
+   ]
+  },
+  {
+   "id": "ME4",
+   "domain": "Monitorizar y Evaluar",
+   "name": "Proporcionar gobierno de TI",
+   "status": "partial",
+   "control": "Mapeo COBIT verificable y decisión humana para pasar a enforce; sin comité ni revisión periódica.",
+   "evidence": [
+    {
+     "type": "doc",
+     "ref": "COBIT_GATE.md"
+    },
+    {
+     "type": "function",
+     "ref": "gateMode"
+    }
+   ]
+  }
+ ]
+}

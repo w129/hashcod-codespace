@@ -31,6 +31,9 @@ Inundación de peticiones, ráfaga solo-API sin cargar páginas, 404 repetidos y
 ## Operación
 `php scripts/gate.php report | explain <ip> | allow <ip> [seg] | unban <ip> | purge`
 
+## Gestión (COBIT 4.1)
+La fase se gestiona con los 34 procesos de COBIT 4.1: ver `COBIT_GATE.md` y `php scripts/gate.php cobit`. Cada regla indica los procesos que sirve.
+
 ## Límites honestos
 - Identificar solo por IP es débil: NAT/CGNAT, redes corporativas y VPN comparten IP (falso positivo) y un atacante puede rotar IPs (falso negativo). Por eso `observe` es el valor por defecto y el castigo es temporal.
 - Sin Redis, el historial es por instancia.

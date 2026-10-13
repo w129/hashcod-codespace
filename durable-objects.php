@@ -7,6 +7,7 @@
  */
 
 require_once __DIR__ . '/supabase.php';
+require_once __DIR__ . '/user-state-store.php';
 
 function doStorageDir() {
     $dir = __DIR__ . '/data_storage/durable_objects';
@@ -23,6 +24,35 @@ function doNamespaceDir($namespace) {
         @mkdir($dir, 0777, true);
     }
     return $dir;
+}
+
+/** Key of a record in the shared store (same sanitising as the local file path). */
+function doSharedKey($namespace, $id) {
+    $ns = preg_replace('/[^a-zA-Z0-9_\-]/', '', (string)$namespace) ?: 'default';
+    $cleanId = preg_replace('/[^a-fA-F0-9]/', '', (string)$id);
+    if ($cleanId === '') $cleanId = hash('sha256', (string)$id);
+    return $ns . '/' . $cleanId;
+}
+
+/** Every stored record as [namespace, id-from-name, record]: from the shared store when it replaces the local files, else from the files. */
+function doAllRecords() {
+    $out = [];
+    if (l8usEnabled()) {
+        foreach (l8usKeys('dobj') as $key) {
+            [$ns, $fid] = array_pad(explode('/', $key, 2), 2, '');
+            $rec = json_decode((string)l8usGet('dobj', $key), true);
+            if ($ns !== '' && is_array($rec)) $out[] = [$ns, $fid, $rec];
+        }
+        return $out;
+    }
+    $dir = doStorageDir();
+    foreach (is_dir($dir) ? (glob($dir . '/*', GLOB_ONLYDIR) ?: []) : [] as $nsDir) {
+        foreach (glob($nsDir . '/*.json') ?: [] as $file) {
+            $rec = json_decode((string)@file_get_contents($file), true);
+            if (is_array($rec)) $out[] = [basename($nsDir), basename($file, '.json'), $rec];
+        }
+    }
+    return $out;
 }
 
 function doObjectPath($namespace, $id) {
@@ -61,6 +91,13 @@ function doIsValidId($id) {
 function doLoadRecord($namespace, $id, $accountKey = null) {
     $acct = $accountKey ?: (function_exists('supabaseCurrentAccountKey') ? supabaseCurrentAccountKey() : 'global');
     $path = doObjectPath($namespace, $id);
+
+    if (l8usEnabled()) {   // replicas: the shared store replaces the instance-local file (and Supabase is not configured)
+        $stored = json_decode((string)l8usGetOrImport('dobj', doSharedKey($namespace, $id), $path), true);
+        if (is_array($stored)) return $stored;
+        return ['id' => $id, 'namespace' => $namespace, 'name' => '', 'account_key' => $acct, 'storage' => [], 'alarm_at' => null,
+            'version' => 1, 'created_at' => date('c'), 'updated_at' => date('c')];
+    }
 
     if (is_file($path)) {
         $raw = @file_get_contents($path);
@@ -120,6 +157,7 @@ function doSaveRecord($namespace, $id, array $record, $accountKey = null) {
     $path = doObjectPath($namespace, $id);
     $tmp = $path . '.tmp.' . getmypid() . '.' . microtime(true);
     $json = json_encode($record, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+    if (l8usEnabled()) return $json !== false && l8usPut('dobj', doSharedKey($namespace, $id), $json);
 
     if ($json === false || @file_put_contents($tmp, $json) === false) {
         return false;
@@ -524,30 +562,21 @@ function doInstantiate($namespace, $id, $accountKey = null) {
  * Ejecuta y despacha alarmas pendientes en todos los Durable Objects.
  */
 function doDispatchPendingAlarms() {
-    $dir = doStorageDir();
     $dispatched = [];
     $nowMs = (int)(microtime(true) * 1000);
 
-    if (!is_dir($dir)) return ['ok' => true, 'dispatched' => []];
-
-    $nsDirs = glob($dir . '/*', GLOB_ONLYDIR);
-    foreach ($nsDirs as $nsDir) {
-        $ns = basename($nsDir);
-        $files = glob($nsDir . '/*.json');
-        foreach ($files as $file) {
-            $raw = @file_get_contents($file);
-            $record = json_decode((string)$raw, true);
-            if (is_array($record) && !empty($record['alarm_at']) && (int)$record['alarm_at'] <= $nowMs) {
-                $id = $record['id'] ?? basename($file, '.json');
-                $actor = doInstantiate($ns, $id, $record['account_key'] ?? null);
-                $actor->alarm();
-                $dispatched[] = [
-                    'namespace' => $ns,
-                    'id' => $id,
-                    'alarm_at' => $record['alarm_at']
-                ];
-            }
-        }
+    foreach (doAllRecords() as [$ns, $fid, $record]) {
+        if (empty($record['alarm_at']) || (int)$record['alarm_at'] > $nowMs) continue;
+        $id = $record['id'] ?? $fid;
+        // Replicas: each alarm fires once, even if several instances run the dispatcher at the same moment.
+        if (l8usEnabled() && !sharedKvInsertOnce('dobj-alarm', $ns . '/' . hash('sha256', $id . '|' . $record['alarm_at']), '1', 3600)) continue;
+        $actor = doInstantiate($ns, $id, $record['account_key'] ?? null);
+        $actor->alarm();
+        $dispatched[] = [
+            'namespace' => $ns,
+            'id' => $id,
+            'alarm_at' => $record['alarm_at']
+        ];
     }
 
     return ['ok' => true, 'dispatched' => $dispatched, 'count' => count($dispatched)];
@@ -658,29 +687,17 @@ function doHandleApi($uri) {
 
     // 6. Listar Durable Objects activos
     if ($uri === '/api/do/list') {
-        $dir = doStorageDir();
         $list = [];
-        if (is_dir($dir)) {
-            $nsDirs = glob($dir . '/*', GLOB_ONLYDIR);
-            foreach ($nsDirs as $nsDir) {
-                $ns = basename($nsDir);
-                $files = glob($nsDir . '/*.json');
-                foreach ($files as $f) {
-                    $raw = @file_get_contents($f);
-                    $rec = json_decode((string)$raw, true);
-                    if (is_array($rec)) {
-                        $list[] = [
-                            'namespace' => $ns,
-                            'id' => $rec['id'] ?? basename($f, '.json'),
-                            'name' => $rec['name'] ?? '',
-                            'version' => $rec['version'] ?? 1,
-                            'keys_count' => count($rec['storage'] ?? []),
-                            'alarm_at' => $rec['alarm_at'] ?? null,
-                            'updated_at' => $rec['updated_at'] ?? null
-                        ];
-                    }
-                }
-            }
+        foreach (doAllRecords() as [$ns, $fid, $rec]) {
+            $list[] = [
+                'namespace' => $ns,
+                'id' => $rec['id'] ?? $fid,
+                'name' => $rec['name'] ?? '',
+                'version' => $rec['version'] ?? 1,
+                'keys_count' => count($rec['storage'] ?? []),
+                'alarm_at' => $rec['alarm_at'] ?? null,
+                'updated_at' => $rec['updated_at'] ?? null
+            ];
         }
         echo json_encode([
             'ok' => true,

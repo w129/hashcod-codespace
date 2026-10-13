@@ -6,6 +6,7 @@
  */
 require_once __DIR__ . '/security.php';
 require_once __DIR__ . '/supabase.php';
+require_once __DIR__ . '/user-state-store.php';
 
 const HCC_TABLE = 'l8_chat_messages';
 const HCC_ROOM = 'hashcod-gate-comments';
@@ -116,6 +117,7 @@ function hccLocalPath(): string {
 function hccLocalAppend(array $row): bool {
     $path = hccLocalPath();
     $line = json_encode($row, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n";
+    if (l8usEnabled()) { l8usGetOrImport('chatmsg', basename($path), $path); return l8usAppendLine('chatmsg', basename($path), $line); }   // replicas: one shared room, not one per instance
     $fp = @fopen($path, 'ab');
     if (!$fp) return false;
     $ok = false;
@@ -130,8 +132,13 @@ function hccLocalAppend(array $row): bool {
 
 function hccLocalRows(int $limit): array {
     $path = hccLocalPath();
-    if (!is_file($path) || !is_readable($path)) return [];
-    $lines = @file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    if (l8usEnabled()) {
+        $raw = l8usGetOrImport('chatmsg', basename($path), $path);
+        $lines = $raw === null || $raw === '' ? [] : array_values(array_filter(explode("\n", $raw), fn($l) => $l !== ''));
+    } else {
+        if (!is_file($path) || !is_readable($path)) return [];
+        $lines = @file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    }
     if (!is_array($lines)) return [];
     $rows = [];
     foreach (array_slice($lines, -max($limit * 2, 40)) as $line) {

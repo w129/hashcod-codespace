@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/secrets.php';
 require_once __DIR__ . '/supabase.php';
+require_once __DIR__ . '/user-state-store.php';
 
 const HDU_APP_ID = 'hashcod-device-usage-v1';
 const HDU_COOKIE = 'hashcod_device_usage_v1';
@@ -215,6 +216,11 @@ function hduLocalPath(string $deviceId): string {
 
 function hduLocalLoad(string $deviceId): ?array {
     $path = hduLocalPath($deviceId);
+    if (l8usEnabled()) {   // replicas: the shared store replaces the instance-local file
+        $raw = l8usGetOrImport('devusage', basename($path), $path);
+        $data = is_string($raw) ? json_decode($raw, true) : null;
+        return is_array($data) ? hduNormalizeState($data) : null;
+    }
     if (!is_readable($path)) return null;
     $raw = @file_get_contents($path);
     $data = is_string($raw) ? json_decode($raw, true) : null;
@@ -234,6 +240,10 @@ function hduLoadState(string $deviceId): array {
 
 function hduLocalSave(string $deviceId, array $state): bool {
     $path = hduLocalPath($deviceId);
+    if (l8usEnabled()) {
+        $json = json_encode($state, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        return is_string($json) && l8usPut('devusage', basename($path), $json);
+    }
     $tmp = $path . '.' . bin2hex(random_bytes(6)) . '.tmp';
     $payload = json_encode($state, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     if (!is_string($payload)) return false;

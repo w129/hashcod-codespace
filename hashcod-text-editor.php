@@ -10,6 +10,7 @@ declare(strict_types=1);
  */
 require_once __DIR__ . '/security.php';
 require_once __DIR__ . '/supabase.php';
+require_once __DIR__ . '/user-state-store.php';
 
 const HTE_APP_ID = 'hashcod-gate-text-editor';
 const HTE_MAX_BYTES = 65536;
@@ -131,6 +132,13 @@ function hteLocalPath(string $owner): string {
 
 function hteLocalLoad(string $owner): array {
     $path = hteLocalPath($owner);
+    if (l8usEnabled()) {   // replicas: the shared store replaces the instance-local file
+        $raw = l8usGetOrImport('texted', basename($path), $path);
+        if ($raw === null) return ['ok' => true, 'content' => '', 'updated_at' => null, 'source' => 'local'];
+        $data = json_decode($raw, true);
+        if (!is_array($data)) return ['ok' => false];
+        return ['ok' => true, 'content' => (string)($data['content'] ?? ''), 'updated_at' => (string)($data['updated_at'] ?? ''), 'source' => 'local'];
+    }
     if (!is_file($path) || !is_readable($path)) {
         return ['ok' => true, 'content' => '', 'updated_at' => null, 'source' => 'local'];
     }
@@ -155,6 +163,7 @@ function hteLocalSave(string $owner, string $content, string $updatedAt): bool {
         'version' => 2,
     ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     if (!is_string($payload)) return false;
+    if (l8usEnabled()) return l8usPut('texted', basename($path), $payload);
 
     $fp = @fopen($tmp, 'xb');
     if (!$fp) return false;

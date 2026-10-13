@@ -4,6 +4,7 @@ require_once __DIR__ . '/platform-period-lib.php';
 platformPeriodGuard(true);
 
 require_once __DIR__ . '/supabase.php';
+require_once __DIR__ . '/user-state-store.php';
 require_once __DIR__ . '/security.php';
 require_once __DIR__ . '/hashcod-workspace-access.php';
 
@@ -67,12 +68,18 @@ function hcwsRows($body): array {
 
 function hcwsLoad(string $workspace): array {
     $id = hcwsStateId($workspace);
-    $query = 'select=state,updated_at&id=eq.' . rawurlencode($id) . '&account_key=eq.' . rawurlencode($workspace) . '&limit=1';
-    $res = supabaseDbSelect('l8_app_states', $query);
-    if (empty($res['ok'])) {
-        return ['ok' => false, 'entries' => [], 'revision' => 0, 'error' => (string)($res['error'] ?? 'cloud_unavailable')];
+    if (l8usEnabled()) {   // no Supabase: the shared store holds the same state row
+        $raw = l8usGet('wsstate', $id);
+        $stored = $raw === null ? null : json_decode($raw, true);
+        $rows = is_array($stored) ? [['state' => $stored, 'updated_at' => (string)($stored['updated_at'] ?? '')]] : [];
+    } else {
+        $query = 'select=state,updated_at&id=eq.' . rawurlencode($id) . '&account_key=eq.' . rawurlencode($workspace) . '&limit=1';
+        $res = supabaseDbSelect('l8_app_states', $query);
+        if (empty($res['ok'])) {
+            return ['ok' => false, 'entries' => [], 'revision' => 0, 'error' => (string)($res['error'] ?? 'cloud_unavailable')];
+        }
+        $rows = hcwsRows($res['body'] ?? []);
     }
-    $rows = hcwsRows($res['body'] ?? []);
     if (!$rows) return ['ok' => true, 'entries' => [], 'revision' => 0, 'updated_at' => null];
     $state = $rows[0]['state'] ?? [];
     if (is_string($state)) $state = json_decode($state, true);
@@ -106,6 +113,10 @@ function hcwsSave(string $workspace, array $entries, int $revision): bool {
         ],
         'updated_at' => $updatedAt,
     ]];
+    if (l8usEnabled()) {
+        $json = json_encode($row[0]['state'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        return is_string($json) && l8usPut('wsstate', $row[0]['id'], $json);
+    }
     $saved = supabaseDbUpsert('l8_app_states', $row, 'id');
     return !empty($saved['ok']);
 }

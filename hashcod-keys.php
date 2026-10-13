@@ -5,6 +5,7 @@
  */
 
 require_once __DIR__ . '/supabase.php';
+require_once __DIR__ . '/user-state-store.php';
 if (!function_exists('authBearerTokenFromRequest')) {
     require_once __DIR__ . '/auth.php';
 }
@@ -178,6 +179,12 @@ function hashcodKeysNormalizeBundle($accountKey, $data) {
 
 function hashcodKeysReadLocal($accountKey) {
     $path = hashcodKeysLocalPath($accountKey);
+    if (l8usEnabled()) {   // replicas: the shared store replaces the instance-local file
+        $raw = l8usGetOrImport('hckeys', basename($path), $path);
+        if ($raw === null) return hashcodKeysEmptyBundle($accountKey);
+        $data = json_decode($raw, true);
+        return hashcodKeysOpenBundle(hashcodKeysNormalizeBundle($accountKey, is_array($data) ? $data : []));
+    }
     if (!is_readable($path)) {
         return hashcodKeysEmptyBundle($accountKey);
     }
@@ -192,6 +199,10 @@ function hashcodKeysWriteLocal($accountKey, array $bundle) {
     $bundle['updated_at'] = date('c');
     $sealed = hashcodKeysSealBundle($bundle);
     $path = hashcodKeysLocalPath($accountKey);
+    if (l8usEnabled()) {
+        $json = json_encode($sealed, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+        return is_string($json) && l8usPut('hckeys', basename($path), $json) ? $bundle : null;
+    }
     $ok = @file_put_contents(
         $path,
         json_encode($sealed, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE),

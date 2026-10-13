@@ -83,6 +83,7 @@ jobs:
           php tests/test_constancia_postgres.php
           php tests/test_shared_kv.php
           php tests/security/test-secrets-shared.php
+          php tests/security/test-user-state-shared.php
           php tests/test_constancia.php
           php tests/test_constancia_store.php
           php tests/test_constancia_ledger_anchor.php

@@ -121,6 +121,7 @@ jobs:
           $env:OCR_BASE = '/apps/ocr/'
           node build.mjs ../apps/ocr
           if (-not (Test-Path ../apps/ocr/index.html)) { throw 'apps/ocr was not built.' }
+          Remove-Item -LiteralPath node_modules -Recurse -Force      # the built app already carries the engine and models; do not ship ~150 MB of npm packages in the installer
 
       - name: Verify file previews and free checkout session
         run: |

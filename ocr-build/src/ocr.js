@@ -4,8 +4,9 @@ import { createWorker, OEM } from 'tesseract.js';
 // The engine, the worker and the language models are static files of this app (nothing is fetched from a CDN, nothing leaves the browser).
 const ASSETS = typeof __OCR_ASSETS__ === 'string' ? __OCR_ASSETS__ : '/apps/ocr/assets/tesseract/';
 export const LANGS = Object.freeze([
-  { code: 'spa', name: 'Español' }, { code: 'eng', name: 'Inglés' }, { code: 'fra', name: 'Francés' },
-  { code: 'deu', name: 'Alemán' }, { code: 'por', name: 'Portugués' }, { code: 'ita', name: 'Italiano' },
+  { code: 'spa', name: 'Español' }, { code: 'eng', name: 'Inglés' }, { code: 'fra', name: 'Francés' }, { code: 'deu', name: 'Alemán' }, { code: 'por', name: 'Portugués' }, { code: 'ita', name: 'Italiano' },
+  { code: 'ell', name: 'Griego' }, { code: 'rus', name: 'Ruso' }, { code: 'ukr', name: 'Ucraniano' },
+  { code: 'chi_sim', name: 'Chino simplificado' }, { code: 'chi_tra', name: 'Chino tradicional' }, { code: 'jpn', name: 'Japonés' }, { code: 'kor', name: 'Coreano' }, { code: 'ara', name: 'Árabe' },
 ]);
 const STATUS = { 'loading tesseract core': 'Cargando el motor', 'initializing tesseract': 'Iniciando el motor', 'loading language traineddata': 'Cargando el idioma', 'initializing api': 'Preparando', 'recognizing text': 'Reconociendo el texto' };
 

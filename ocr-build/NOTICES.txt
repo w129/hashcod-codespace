@@ -1,7 +1,7 @@
 Escáner OCR de Hashcod (Toolbook, círculo 9).
 
 Reconocimiento de texto: Tesseract OCR (https://github.com/tesseract-ocr/tesseract), Apache License 2.0, compilado a WebAssembly por
-tesseract.js-core y ejecutado con tesseract.js (ambos Apache-2.0, https://github.com/naptha/tesseract.js). Modelos de idioma: tessdata_best
+tesseract.js-core y ejecutado con tesseract.js (ambos Apache-2.0, https://github.com/naptha/tesseract.js). PDF existentes: pdf.js (Apache-2.0). Modelos de idioma: tessdata_best
 (Apache-2.0, https://github.com/tesseract-ocr/tessdata_best) empaquetados en @tesseract.js-data/* (MIT). PDF: pdf-lib (MIT). Interfaz: React, motion
 (MIT) y componentes de Animate UI (MIT + Commons Clause, ver src/animate-ui/LICENSE.md; se usan como parte de la aplicación, no se venden aparte).
 Los controles dibujados a mano se inspiran en https://www.drawably.dev/ (código propio, sin recursos de drawably).

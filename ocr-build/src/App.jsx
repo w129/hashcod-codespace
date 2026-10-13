@@ -2,7 +2,9 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, Reorder, motion } from 'motion/react';
 import { Accordion, AccordionContent, AccordionHeader, AccordionItem, AccordionTrigger } from './animate-ui/accordion';
 import { Progress, ProgressIndicator } from './animate-ui/progress';
+import Camera from './Camera.jsx';
 import { ACCEPT, LIMITS, preparePage } from './image.js';
+import { isPdf, pdfToImages } from './pdfinput.js';
 import { LANGS, recognize } from './ocr.js';
 import { buildPdf } from './pdf.js';
 import { Sketch, SketchAlert, SketchBadge, SketchButton, SketchCard, SketchCheckbox, SketchDivider, SketchKbd, SketchSelect, SketchSteps, SketchUnderline } from './Sketch.jsx';
@@ -19,28 +21,43 @@ export default function App() {
   const [progress, setProgress] = useState({ fraction: 0, status: '', page: 0, pages: 0 });
   const [result, setResult] = useState(null);                                   // { pdf: Blob, name, text, pages: [{ text, confidence }], confidence }
   const [error, setError] = useState(''), [note, setNote] = useState(''), [tab, setTab] = useState('text'), [drag, setDrag] = useState(false);
-  const abort = useRef(null), files = useRef(null), camera = useRef(null), pagesRef = useRef(pages);
+  const [reading, setReading] = useState(null), [camera, setCamera] = useState(false);
+  const abort = useRef(null), files = useRef(null), phone = useRef(null), pagesRef = useRef(pages);
   pagesRef.current = pages;
 
   useEffect(() => () => pagesRef.current.forEach(p => URL.revokeObjectURL(p.url)), []);
 
   const addFiles = useCallback(async list => {
     setError(''); setNote('');
-    const accepted = []; let skipped = 0, big = 0;
+    const msg = []; let skipped = 0, big = 0;
+    const room = () => LIMITS.pages - pagesRef.current.length;
+    const accepted = [];
     for (const file of Array.from(list ?? [])) {
+      if (isPdf(file)) { accepted.push(file); continue; }
       if (!ACCEPT.test(file.type || '')) { skipped++; continue; }
       if (file.size > LIMITS.fileBytes) { big++; continue; }
       accepted.push(file);
     }
-    const room = LIMITS.pages - pagesRef.current.length, take = accepted.slice(0, Math.max(0, room)), entries = [];
-    for (const file of take) {
-      try { const bmp = await createImageBitmap(file); bmp.close?.(); } catch { skipped++; continue; }
+    const entries = []; let dropped = 0;
+    const push = async file => {
+      if (entries.length + pagesRef.current.length >= LIMITS.pages) { dropped++; return; }
+      try { const bmp = await createImageBitmap(file); bmp.close?.(); } catch { skipped++; return; }
       entries.push({ id: 'p' + (++counter), name: file.name || `página ${counter}`, blob: file, url: URL.createObjectURL(file), rotation: 0 });
+    };
+    for (const file of accepted) {
+      if (isPdf(file)) {
+        if (room() - entries.length <= 0) { dropped++; continue; }
+        try {
+          setReading({ name: file.name, done: 0, total: 0 });
+          const { files, total } = await pdfToImages(file, { limit: room() - entries.length, onPage: (done, count) => setReading({ name: file.name, done, total: count }) });
+          for (const f of files) await push(f);
+          if (total > files.length) msg.push(`«${file.name}» tiene ${total} páginas: se añadieron las ${files.length} primeras (máximo ${LIMITS.pages}).`);
+        } catch (e) { msg.push(e?.message || `«${file.name}» no se pudo leer.`); } finally { setReading(null); }
+      } else await push(file);
     }
     if (entries.length) { setPages(list => [...list, ...entries]); setResult(null); setPhase('idle'); }
-    const msg = [];
-    if (accepted.length > take.length) msg.push(`Máximo ${LIMITS.pages} páginas: sobraron ${accepted.length - take.length}.`);
-    if (skipped) msg.push(`${skipped} archivo(s) no son imágenes legibles (usa JPG, PNG, WebP…).`);
+    if (dropped) msg.push(`Máximo ${LIMITS.pages} páginas: sobraron ${dropped}.`);
+    if (skipped) msg.push(`${skipped} archivo(s) no son imágenes ni PDF legibles (usa JPG, PNG, WebP o PDF).`);
     if (big) msg.push(`${big} archivo(s) pesan más de ${mb(LIMITS.fileBytes)}.`);
     if (msg.length) setNote(msg.join(' '));
   }, []);
@@ -56,7 +73,7 @@ export default function App() {
   const toggleLang = code => setLangs(list => (list.includes(code) ? (list.length > 1 ? list.filter(c => c !== code) : list) : [...list, code]));
 
   const run = async () => {
-    if (!pages.length || phase === 'working') return;
+    if (!pages.length || phase === 'working' || reading) return;
     setError(''); setNote(''); setResult(null); setPhase('working'); setProgress({ fraction: 0, status: 'Preparando las páginas', page: 1, pages: pages.length });
     const ctl = new AbortController(); abort.current = ctl;
     const prepared = [], snapshot = pages;
@@ -102,15 +119,18 @@ export default function App() {
     <SketchCard dashed className={`ocr-drop${drag ? ' is-drag' : ''}`} aria-label="Zona para añadir páginas">
       <p className="ocr-drop-title">{drag ? 'Suelta las imágenes aquí' : 'Arrastra aquí tus fotos o escaneos'}</p>
       <div className="ocr-actions">
-        <SketchButton onClick={() => files.current?.click()} disabled={working}>Elegir imágenes</SketchButton>
-        <SketchButton variant="scribble" onClick={() => camera.current?.click()} disabled={working}>Hacer una foto</SketchButton>
+        <SketchButton onClick={() => files.current?.click()} disabled={working || !!reading}>Elegir imágenes o PDF</SketchButton>
+        <SketchButton variant="scribble" onClick={() => setCamera(v => !v)} disabled={working || !!reading} aria-pressed={camera}>{camera ? 'Cerrar la cámara' : 'Cámara en vivo'}</SketchButton>
+        <SketchButton variant="ghost" onClick={() => phone.current?.click()} disabled={working || !!reading}>Foto con el móvil</SketchButton>
         {pages.length > 0 && <SketchButton variant="ghost" onClick={clearAll} disabled={working}>Vaciar</SketchButton>}
       </div>
-      <p className="ocr-hint">También puedes pegar con <SketchKbd>Ctrl</SketchKbd> + <SketchKbd>V</SketchKbd>. Hasta {LIMITS.pages} páginas de {mb(LIMITS.fileBytes)}. Nada sale de tu equipo.</p>
-      <input ref={files} type="file" accept="image/*" multiple hidden data-testid="files" onChange={e => { addFiles(e.target.files); e.target.value = ''; }} />
-      <input ref={camera} type="file" accept="image/*" capture="environment" hidden onChange={e => { addFiles(e.target.files); e.target.value = ''; }} />
+      <p className="ocr-hint">También puedes pegar con <SketchKbd>Ctrl</SketchKbd> + <SketchKbd>V</SketchKbd>. Hasta {LIMITS.pages} páginas (imágenes de {mb(LIMITS.fileBytes)}, PDF de 60 MB). Nada sale de tu equipo.</p>
+      <input ref={files} type="file" accept="image/*,application/pdf,.pdf" multiple hidden data-testid="files" onChange={e => { addFiles(e.target.files); e.target.value = ''; }} />
+      <input ref={phone} type="file" accept="image/*" capture="environment" hidden onChange={e => { addFiles(e.target.files); e.target.value = ''; }} />
     </SketchCard>
 
+    {camera && <Camera onCapture={addFiles} onClose={() => setCamera(false)} />}
+    {reading && <SketchAlert>Leyendo «{reading.name}»{reading.total ? ` · página ${reading.done} de ${reading.total}` : '…'}</SketchAlert>}
     {note && <SketchAlert>{note}</SketchAlert>}
     {error && <SketchAlert tone="error">{error}</SketchAlert>}
 
@@ -139,7 +159,7 @@ export default function App() {
         <AccordionContent className="ocr-options-body">
           <div className="ocr-options-grid">
             <fieldset className="ocr-langs"><legend>Idioma del texto</legend>
-              {LANGS.map(l => <SketchCheckbox key={l.code} id={`lang-${l.code}`} label={l.name} checked={langs.includes(l.code)} onCheckedChange={() => toggleLang(l.code)} />)}
+              <div className="ocr-langs-list">{LANGS.map(l => <SketchCheckbox key={l.code} id={`lang-${l.code}`} label={l.name} checked={langs.includes(l.code)} onCheckedChange={() => toggleLang(l.code)} />)}</div>
             </fieldset>
             <div className="ocr-opts-col">
               <SketchCheckbox id="enhance" label="Limpiar el escaneo (grises y contraste)" checked={enhance} onCheckedChange={setEnhance} />
@@ -152,7 +172,7 @@ export default function App() {
     </Accordion>
 
     <div className="ocr-run">
-      <SketchButton onClick={run} disabled={!pages.length || working} className="ocr-go">{working ? 'Reconociendo…' : 'Reconocer y crear PDF'}</SketchButton>
+      <SketchButton onClick={run} disabled={!pages.length || working || !!reading} className="ocr-go">{working ? 'Reconociendo…' : 'Reconocer y crear PDF'}</SketchButton>
       {working && <SketchButton variant="ghost" onClick={cancel}>Cancelar</SketchButton>}
     </div>
     <AnimatePresence>

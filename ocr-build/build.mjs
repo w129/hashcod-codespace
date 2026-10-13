@@ -12,7 +12,9 @@ const out = path.resolve(here, process.argv[2] || '../apps/ocr');
 const base = process.env.OCR_BASE || '/apps/ocr/';
 const version = JSON.parse(fs.readFileSync(path.join(here, 'node_modules/tesseract.js/package.json'), 'utf8')).version;
 const engineDir = `tesseract-${version}`, engineBase = `${base}assets/${engineDir}/`;
-const LANGS = ['spa', 'eng', 'fra', 'deu', 'por', 'ita'];
+const LANGS = ['spa', 'eng', 'fra', 'deu', 'por', 'ita', 'ell', 'rus', 'ukr', 'chi_sim', 'chi_tra', 'jpn', 'kor', 'ara'];
+const pdfjsVersion = JSON.parse(fs.readFileSync(path.join(here, 'node_modules/pdfjs-dist/package.json'), 'utf8')).version;
+const pdfjsDir = `pdfjs-${pdfjsVersion}`, pdfjsBase = `${base}assets/${pdfjsDir}/`;
 
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(path.join(out, 'assets', engineDir, 'core'), { recursive: true });
@@ -29,9 +31,19 @@ for (const lang of LANGS) {
   fs.copyFileSync(src, path.join(out, 'assets', engineDir, 'lang', `${lang}.traineddata.gz`));
 }
 
+// pdf.js (Apache-2.0): worker, character maps, standard fonts and wasm decoders for reading existing PDFs, as versioned static files
+{
+  const src = path.join(here, 'node_modules/pdfjs-dist'), dest = path.join(out, 'assets', pdfjsDir);
+  fs.mkdirSync(dest, { recursive: true });
+  // the worker gets the same fallbacks as the page (see src/pdf-polyfill.js): Electron 37 lacks Uint8Array.toHex and Math.sumPrecise, which pdf.js 6 calls
+  fs.writeFileSync(path.join(dest, 'worker.js'), fs.readFileSync(path.join(here, 'src/pdf-polyfill.js'), 'utf8') + '\n' + fs.readFileSync(path.join(src, 'build/pdf.worker.min.mjs'), 'utf8'));
+  for (const name of ['cmaps', 'standard_fonts', 'wasm']) fs.cpSync(path.join(src, name), path.join(dest, name), { recursive: true });
+  fs.copyFileSync(path.join(src, 'LICENSE'), path.join(dest, 'LICENSE'));
+}
+
 await build({
   entryPoints: [path.join(here, 'src/main.jsx')], bundle: true, minify: true, format: 'iife', target: 'es2022', jsx: 'automatic', outfile: path.join(out, 'assets/app.js'),
-  define: { 'process.env.NODE_ENV': '"production"', __OCR_ASSETS__: JSON.stringify(engineBase), global: 'globalThis' }, loader: { '.css': 'css' }, logLevel: 'warning',
+  define: { 'process.env.NODE_ENV': '"production"', __OCR_ASSETS__: JSON.stringify(engineBase), __OCR_PDFJS__: JSON.stringify(pdfjsBase), global: 'globalThis' }, loader: { '.css': 'css' }, logLevel: 'warning',
 });
 fs.appendFileSync(path.join(out, 'assets/app.css'), '');
 const hashed = name => { const file = path.join(out, 'assets', name), data = fs.readFileSync(file), stem = name.replace(/\.[^.]+$/, ''), ext = name.replace(/^.*(\.[^.]+)$/, '$1'); const next = `${stem}-${crypto.createHash('sha1').update(data).digest('hex').slice(0, 10)}${ext}`; fs.renameSync(file, path.join(out, 'assets', next)); return next; };
@@ -54,4 +66,4 @@ fs.writeFileSync(path.join(out, 'index.html'), `<!doctype html>
 `);
 fs.copyFileSync(path.join(here, 'NOTICES.txt'), path.join(out, 'NOTICES.txt'));
 for (const [from, to] of [['node_modules/tesseract.js/LICENSE.md', 'LICENSE-tesseract.js.txt'], ['node_modules/tesseract.js-core/LICENSE', 'LICENSE-tesseract.js-core.txt']]) { const p = path.join(here, from); if (fs.existsSync(p)) fs.copyFileSync(p, path.join(out, to)); }
-console.log('ocr built to', out, `(engine ${engineDir}, ${LANGS.length} languages)`);
+console.log('ocr built to', out, `(engine ${engineDir}, ${LANGS.length} languages, ${pdfjsDir})`);

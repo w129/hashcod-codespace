@@ -16,7 +16,7 @@ export default function OcrTool({ onClose }) {
     return () => { alive = false; document.body.style.overflow = previous; };
   }, []);
   return createPortal(<div id="d5OcrTool" className="hocr-frame-shell" role="dialog" aria-modal="true" aria-label="Escáner OCR">
-    {state === 'ready' && <iframe className="hocr-frame" title="Escáner OCR" src={APP} sandbox="allow-scripts allow-same-origin allow-downloads" />}
+    {state === 'ready' && <iframe className="hocr-frame" title="Escáner OCR" src={APP} sandbox="allow-scripts allow-same-origin allow-downloads" allow="camera" />}
     {state === 'loading' && <p className="hocr-frame-note" role="status">Cargando…</p>}
     {state === 'pro' && <p className="hocr-frame-note" role="alert">Inicia la sesión en la plataforma (Entrar Gratis) para usar el escáner OCR.</p>}
     {state === 'blocked' && <p className="hocr-frame-note" role="alert">El escáner OCR no está disponible en este servidor (falta compilarlo). Revisa el despliegue.</p>}

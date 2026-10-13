@@ -303,7 +303,11 @@ jobs:
           npm ci --prefix ocr-build --no-fund --no-audit --ignore-scripts
           (cd ocr-build && OCR_BASE=/apps/ocr/ node build.mjs)
           python -m pip install pypdf==6.1.1
+          node tests/test_ocr_pdf_unicode.mjs
           node tests/e2e/test_ocr_browser.js
+          sudo apt-get install -y --no-install-recommends xvfb fonts-dejavu-core fonts-wqy-zenhei
+          npm install --prefix "$RUNNER_TEMP/hashcod-electron" --no-fund --no-audit electron@37.6.0 playwright@1.55.0
+          NODE_PATH="$RUNNER_TEMP/hashcod-electron/node_modules" xvfb-run -a node tests/e2e/test_ocr_electron.js
           node tests/e2e/test_file_vault_explorer_browser.js
           export HASHCOD_CHECKOUT_SCREENSHOT_DIR="$RUNNER_TEMP/hashcod-files-evidence/checkout"
           node tests/e2e/test_platform_period_browser.js

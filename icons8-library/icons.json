@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 7119,
+  "count": 7133,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -12100,6 +12100,18 @@
       },
       "source": "https://icons8.com/icons/set/environmental-planning--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/city/environmental-planning.svg"
+    },
+    {
+      "id": "city/fast-food-drive-thru",
+      "area": "city",
+      "name": "fast-food-drive-thru",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/city/fast-food-drive-thru.png",
+        "96": "/icons8-library/ios-filled/96/city/fast-food-drive-thru.png"
+      },
+      "source": "https://icons8.com/icons/set/fast-food-drive-thru--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/city/fast-food-drive-thru.svg"
     },
     {
       "id": "city/ferris-wheel",
@@ -24522,6 +24534,18 @@
       "svg": "/icons8-library/ios-filled/svg/ecommerce/order-shipped.svg"
     },
     {
+      "id": "ecommerce/out-of-stock",
+      "area": "ecommerce",
+      "name": "out-of-stock",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/ecommerce/out-of-stock.png",
+        "96": "/icons8-library/ios-filled/96/ecommerce/out-of-stock.png"
+      },
+      "source": "https://icons8.com/icons/set/out-of-stock--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/ecommerce/out-of-stock.svg"
+    },
+    {
       "id": "ecommerce/package-delivery-logistics",
       "area": "ecommerce",
       "name": "package-delivery-logistics",
@@ -36438,6 +36462,18 @@
       "svg": "/icons8-library/ios-filled/svg/gaming/ingress.svg"
     },
     {
+      "id": "gaming/insignia-1-stars",
+      "area": "gaming",
+      "name": "insignia-1-stars",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/insignia-1-stars.png",
+        "96": "/icons8-library/ios-filled/96/gaming/insignia-1-stars.png"
+      },
+      "source": "https://icons8.com/icons/set/insignia-1-stars--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/insignia-1-stars.svg"
+    },
+    {
       "id": "gaming/insignia-2",
       "area": "gaming",
       "name": "insignia-2",
@@ -36448,6 +36484,18 @@
       },
       "source": "https://icons8.com/icons/set/insignia-2--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/gaming/insignia-2.svg"
+    },
+    {
+      "id": "gaming/insignia-3",
+      "area": "gaming",
+      "name": "insignia-3",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/insignia-3.png",
+        "96": "/icons8-library/ios-filled/96/gaming/insignia-3.png"
+      },
+      "source": "https://icons8.com/icons/set/insignia-3--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/insignia-3.svg"
     },
     {
       "id": "gaming/instinct-pokemon",
@@ -37276,6 +37324,18 @@
       },
       "source": "https://icons8.com/icons/set/rainbow-six-siege--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/gaming/rainbow-six-siege.svg"
+    },
+    {
+      "id": "gaming/red-team",
+      "area": "gaming",
+      "name": "red-team",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/gaming/red-team.png",
+        "96": "/icons8-library/ios-filled/96/gaming/red-team.png"
+      },
+      "source": "https://icons8.com/icons/set/red-team--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/gaming/red-team.svg"
     },
     {
       "id": "gaming/resistance",
@@ -50106,6 +50166,18 @@
       "svg": "/icons8-library/ios-filled/svg/maps/north-direction.svg"
     },
     {
+      "id": "maps/north-east",
+      "area": "maps",
+      "name": "north-east",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/maps/north-east.png",
+        "96": "/icons8-library/ios-filled/96/maps/north-east.png"
+      },
+      "source": "https://icons8.com/icons/set/north-east--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/maps/north-east.svg"
+    },
+    {
       "id": "maps/north-north-east",
       "area": "maps",
       "name": "north-north-east",
@@ -51438,6 +51510,18 @@
       "svg": "/icons8-library/ios-filled/svg/messaging/add-open-envelope.svg"
     },
     {
+      "id": "messaging/add-to-chat",
+      "area": "messaging",
+      "name": "add-to-chat",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/add-to-chat.png",
+        "96": "/icons8-library/ios-filled/96/messaging/add-to-chat.png"
+      },
+      "source": "https://icons8.com/icons/set/add-to-chat--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/add-to-chat.svg"
+    },
+    {
       "id": "messaging/alien",
       "area": "messaging",
       "name": "alien",
@@ -51796,6 +51880,18 @@
       },
       "source": "https://icons8.com/icons/set/dance-with-devil--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/messaging/dance-with-devil.svg"
+    },
+    {
+      "id": "messaging/database-mail",
+      "area": "messaging",
+      "name": "database-mail",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/database-mail.png",
+        "96": "/icons8-library/ios-filled/96/messaging/database-mail.png"
+      },
+      "source": "https://icons8.com/icons/set/database-mail--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/database-mail.svg"
     },
     {
       "id": "messaging/delete-chat",
@@ -53164,6 +53260,18 @@
       },
       "source": "https://icons8.com/icons/set/remove-open-envelope--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/messaging/remove-open-envelope.svg"
+    },
+    {
+      "id": "messaging/reply-all",
+      "area": "messaging",
+      "name": "reply-all",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/messaging/reply-all.png",
+        "96": "/icons8-library/ios-filled/96/messaging/reply-all.png"
+      },
+      "source": "https://icons8.com/icons/set/reply-all--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/messaging/reply-all.svg"
     },
     {
       "id": "messaging/reply",
@@ -61578,6 +61686,18 @@
       "svg": "/icons8-library/ios-filled/svg/plants/field.svg"
     },
     {
+      "id": "plants/flower-doodle",
+      "area": "plants",
+      "name": "flower-doodle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/plants/flower-doodle.png",
+        "96": "/icons8-library/ios-filled/96/plants/flower-doodle.png"
+      },
+      "source": "https://icons8.com/icons/set/flower-doodle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/plants/flower-doodle.svg"
+    },
+    {
       "id": "plants/flower",
       "area": "plants",
       "name": "flower",
@@ -68490,6 +68610,18 @@
       "svg": "/icons8-library/ios-filled/svg/social-networks/facebook-circled.svg"
     },
     {
+      "id": "social-networks/facebook-like",
+      "area": "social-networks",
+      "name": "facebook-like",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/social-networks/facebook-like.png",
+        "96": "/icons8-library/ios-filled/96/social-networks/facebook-like.png"
+      },
+      "source": "https://icons8.com/icons/set/facebook-like--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/social-networks/facebook-like.svg"
+    },
+    {
       "id": "social-networks/facebook-messenger",
       "area": "social-networks",
       "name": "facebook-messenger",
@@ -69808,6 +69940,18 @@
       },
       "source": "https://icons8.com/icons/set/climbing-shoes--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/sports/climbing-shoes.svg"
+    },
+    {
+      "id": "sports/climbing-wall",
+      "area": "sports",
+      "name": "climbing-wall",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/sports/climbing-wall.png",
+        "96": "/icons8-library/ios-filled/96/sports/climbing-wall.png"
+      },
+      "source": "https://icons8.com/icons/set/climbing-wall--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/sports/climbing-wall.svg"
     },
     {
       "id": "sports/coach",
@@ -80154,6 +80298,18 @@
       "svg": "/icons8-library/ios-filled/svg/user-interface/desktop-download.svg"
     },
     {
+      "id": "user-interface/desktop-mac",
+      "area": "user-interface",
+      "name": "desktop-mac",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/user-interface/desktop-mac.png",
+        "96": "/icons8-library/ios-filled/96/user-interface/desktop-mac.png"
+      },
+      "source": "https://icons8.com/icons/set/desktop-mac--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/user-interface/desktop-mac.svg"
+    },
+    {
       "id": "user-interface/desktop",
       "area": "user-interface",
       "name": "desktop",
@@ -82504,6 +82660,18 @@
       },
       "source": "https://icons8.com/icons/set/agender-symbol--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/users/agender-symbol.svg"
+    },
+    {
+      "id": "users/alexander-hamilton",
+      "area": "users",
+      "name": "alexander-hamilton",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/users/alexander-hamilton.png",
+        "96": "/icons8-library/ios-filled/96/users/alexander-hamilton.png"
+      },
+      "source": "https://icons8.com/icons/set/alexander-hamilton--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/users/alexander-hamilton.svg"
     },
     {
       "id": "users/apologise",

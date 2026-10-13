@@ -3,7 +3,7 @@
   "attribution": "Illustrations by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See ../../LICENSE-ICONS8.md",
   "style": "notion-line-art",
-  "count": 610,
+  "count": 611,
   "illustrations": [
     {
       "id": "advertising-campaign-megaphone-promoting-discount-percentage-and-online-purchase-button",
@@ -1428,6 +1428,10 @@
     {
       "id": "paper-plane-duo-symbolizing-fast-message-delivery-and-communication-speed",
       "svg": "/icons8-library/illustrations/notion-line-art/paper-plane-duo-symbolizing-fast-message-delivery-and-communication-speed.svg"
+    },
+    {
+      "id": "paper-sheet-tilted-diagonal-blank-space-for-text-or-drawing",
+      "svg": "/icons8-library/illustrations/notion-line-art/paper-sheet-tilted-diagonal-blank-space-for-text-or-drawing.svg"
     },
     {
       "id": "paper-sheets-tower-with-abstract-text-lines-representing-files-organization",

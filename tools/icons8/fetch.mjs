@@ -10,6 +10,8 @@
 //   node fetch.mjs lista.txt --style ios-filled
 //   node fetch.mjs lista.txt --out icons8-library   # otra carpeta (relativa al repo)
 //   node fetch.mjs --resvg                  # solo regenera los SVG de los PNG ya bajados
+//   node fetch.mjs lista.txt --style color --raster  # estilos a color: PNG 48/96/512, sin SVG
+//     (trazar a SVG pierde los colores; el SVG original de Icons8 no es público)
 // Si se corta, vuelve a ejecutarlo: salta los iconos que ya tienen PNG y SVG.
 //
 // El <nombre-icons8> es el commonName de la búsqueda (MCP search_icons o icons8.com).
@@ -24,7 +26,6 @@ const argv = process.argv.slice(2);
 const outArg = argv.includes("--out") ? argv[argv.indexOf("--out") + 1] : join("assets", "icons", "icons8");
 const OUT = resolve(ROOT, outArg);
 if (relative(ROOT, OUT).startsWith("..")) throw new Error(`--out debe estar dentro del repo: ${outArg}`);
-const SIZES = [48, 96];
 const TRACE_SIZE = 1600; // tamaño máximo que sirve img.icons8.com
 const NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/;      // áreas y estilos
 const ICON = /^[a-z0-9][a-z0-9-]*$/;            // commonName de Icons8 (admite "--v2")
@@ -33,6 +34,11 @@ const args = argv;
 const styleIdx = args.indexOf("--style");
 const style = styleIdx >= 0 ? args[styleIdx + 1] : "ios-filled";
 const resvg = args.includes("--resvg");
+// --raster: estilos a color. Sin trazado (potrace es monocromo) y con un PNG grande de 512 px.
+const raster = args.includes("--raster");
+const SIZES = raster ? [48, 96, 512] : [48, 96];
+// Cada estilo tiene su índice; ios-filled conserva icons.json por compatibilidad.
+const MANIFEST = style === "ios-filled" ? "icons.json" : `icons-${style}.json`;
 const listFile = args.find((a, i) => !a.startsWith("--") && !["--style", "--out"].includes(args[i - 1]));
 if (!NAME.test(style)) throw new Error(`Estilo inválido: ${style}`);
 
@@ -71,15 +77,17 @@ function cleanSvg(svg) {
 }
 
 async function processIcon(area, name, failures) {
-  if (existsSync(join(base, "svg", area, `${name}.svg`)) && existsSync(join(base, "96", area, `${name}.png`))) return true; // ya extraído
-  const traceSrc = await download(TRACE_SIZE, name);
-  if (!traceSrc) { failures.push(`${area} ${name}`); return false; }
+  const last = join(base, String(SIZES[SIZES.length - 1]), area, `${name}.png`);
+  if (existsSync(last) && (raster || existsSync(join(base, "svg", area, `${name}.svg`)))) return true; // ya extraído
+  const traceSrc = raster ? null : await download(TRACE_SIZE, name);
+  if (!raster && !traceSrc) { failures.push(`${area} ${name}`); return false; }
   for (const size of SIZES) {
     const png = await download(size, name);
     if (!png) { failures.push(`${area} ${name} (${size}px)`); return false; }
     mkdirSync(join(base, String(size), area), { recursive: true });
     writeFileSync(join(base, String(size), area, `${name}.png`), png);
   }
+  if (raster) return true;
   mkdirSync(join(base, "svg", area), { recursive: true });
   writeFileSync(join(base, "svg", area, `${name}.svg`), cleanSvg(await trace(traceSrc)));
   return true;
@@ -93,13 +101,13 @@ function writeManifest() {
       const name = f.slice(0, -4);
       const rel = (p) => "/" + relative(ROOT, join(OUT, style, p)).split("\\").join("/");
       const item = { id: `${area}/${name}`, area, name, style,
-        sizes: { 48: rel(`48/${area}/${name}.png`), 96: rel(`96/${area}/${name}.png`) },
+        sizes: Object.fromEntries(SIZES.map((s) => [s, rel(`${s}/${area}/${name}.png`)])),
         source: `https://icons8.com/icons/set/${name}--style-${style}` };
       if (existsSync(join(base, "svg", area, `${name}.svg`))) item.svg = rel(`svg/${area}/${name}.svg`);
       items.push(item);
     }
   }
-  writeFileSync(join(OUT, "icons.json"), JSON.stringify(
+  writeFileSync(join(OUT, MANIFEST), JSON.stringify(
     { provider: "Icons8", attribution: "Icons by Icons8 (https://icons8.com)",
       license: "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
       style, count: items.length, icons: items },
@@ -142,7 +150,7 @@ const total = writeManifest();
 const lic = join(OUT, "LICENSE-ICONS8.md");
 const licSrc = join(ROOT, "assets", "icons", "icons8", "LICENSE-ICONS8.md");
 if (!existsSync(lic) && existsSync(licSrc)) copyFileSync(licSrc, lic);
-console.log(`✔ ${done} iconos procesados · ${total} en icons.json`);
+console.log(`✔ ${done} iconos procesados · ${total} en ${MANIFEST}`);
 if (failures.length) {
   console.log(`✘ ${failures.length} sin resultado (busca el nombre correcto con el MCP):`);
   failures.forEach((f) => console.log("  " + f));

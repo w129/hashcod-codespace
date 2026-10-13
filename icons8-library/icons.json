@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "ios-filled",
-  "count": 7134,
+  "count": 7135,
   "icons": [
     {
       "id": "alphabet/0-circle",
@@ -42544,6 +42544,18 @@
       },
       "source": "https://icons8.com/icons/set/newlyweds--style-ios-filled",
       "svg": "/icons8-library/ios-filled/svg/holidays/newlyweds.svg"
+    },
+    {
+      "id": "holidays/poison-bottle",
+      "area": "holidays",
+      "name": "poison-bottle",
+      "style": "ios-filled",
+      "sizes": {
+        "48": "/icons8-library/ios-filled/48/holidays/poison-bottle.png",
+        "96": "/icons8-library/ios-filled/96/holidays/poison-bottle.png"
+      },
+      "source": "https://icons8.com/icons/set/poison-bottle--style-ios-filled",
+      "svg": "/icons8-library/ios-filled/svg/holidays/poison-bottle.svg"
     },
     {
       "id": "holidays/pumpkin",

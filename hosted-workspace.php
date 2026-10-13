@@ -99,7 +99,9 @@ function hwAvailable(): array {
     foreach (hwBinaries() as $bin) if (!is_executable($bin) || (fileperms($bin) & 06000)) return $cached = ['ok' => false, 'reason' => 'missing_' . basename($bin)];
     if (function_exists('l8CacheGet') && ($hit = l8CacheGet('hw_available')) !== null && is_array($hit)) return $cached = $hit;   // the probe spawns a process: remember it for a minute
     $probeDir = hwBaseDir() . '/.probe'; if (!is_dir($probeDir)) @mkdir($probeDir, 0700, true);
+    if (!is_dir($probeDir) || !is_writable($probeDir)) { error_log('hosted workspace: ' . hwBaseDir() . ' is not writable by this user'); return $cached = ['ok' => false, 'reason' => 'workspace_dir_not_writable']; }
     $probe = hwRunProcess(hwSandboxArgv($probeDir, 'true', hwLimits(['timeout' => 5])), 5, 4096);
+    if ($probe['exit'] !== 0) error_log('hosted workspace: sandbox probe failed: ' . substr(trim($probe['err']), 0, 300));
     $cached = $probe['exit'] === 0 ? ['ok' => true, 'reason' => 'ok'] : ['ok' => false, 'reason' => 'sandbox_probe_failed'];
     if (function_exists('l8CacheSet')) l8CacheSet('hw_available', $cached, 60);
     return $cached;

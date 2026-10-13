@@ -185,3 +185,8 @@ Hashcod Codespace includes PNG icons from Icons8 (iOS Filled style) for interfac
 ## Mouse de teclado (components/keyboard-mouse.js)
 - Original code. Its hand-drawn look is inspired by the ideas shown at https://www.drawably.dev/ (pen/pencil strokes, hatching); no drawably code, asset or font is included.
 
+## Escáner OCR (ocr-build/)
+- **Tesseract OCR** (Apache-2.0, https://github.com/tesseract-ocr/tesseract), compiled to WebAssembly in **tesseract.js-core** (Apache-2.0) and used through **tesseract.js** 7.0.0 (Apache-2.0, https://github.com/naptha/tesseract.js). Language models: **tessdata_best** (Apache-2.0, https://github.com/tesseract-ocr/tessdata_best) as packaged in `@tesseract.js-data/*` (MIT). The worker, cores and models are served unmodified from `/apps/ocr/assets/tesseract-<version>/`; licence texts: `/apps/ocr/LICENSE-tesseract.js*.txt` and `/apps/ocr/NOTICES.txt`.
+- **pdf-lib** (MIT), **React** and **motion** (MIT). **Animate UI** components (Accordion, Checkbox, Progress, Highlight, strict-context, controlled-state; MIT + Commons Clause, copyright Elliot Sutton; see `ocr-build/src/animate-ui/LICENSE.md`), incorporated into the Hashcod application and not distributed as a standalone component library.
+- The hand-drawn controls are original code inspired by https://www.drawably.dev/ (no drawably code or assets).
+

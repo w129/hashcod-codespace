@@ -7,7 +7,7 @@ import './tortoise.css';
 // Tortoise button, right of the constancias tool. Its face is the battery of a Grey Walter "Machina Speculatrix" (see tortoise-machine.js):
 // the more the platform is used, the lighter it gets. State lives in this browser only (localStorage); nothing is sent anywhere.
 const KEY = 'hashcod-tortoise-v1';
-const STIMULI = ['hashcod:platform-entered', 'hashcod:notebook-open', 'hashcod:diagrams-open', 'hashcod:backend-open', 'hashcod:drawdb-open', 'hashcod:pack-open', 'hashcod:pi-open', 'hashcod:bash-open', 'hashcod:builder-open', 'hashcod:storage-unlocked'];
+const STIMULI = ['hashcod:platform-entered', 'hashcod:notebook-open', 'hashcod:diagrams-open', 'hashcod:backend-open', 'hashcod:drawdb-open', 'hashcod:pack-open', 'hashcod:pi-open', 'hashcod:bash-open', 'hashcod:builder-open', 'hashcod:ocr-open', 'hashcod:storage-unlocked'];
 const OBSTACLES = ['hashcod:storage-locked', 'hashcod:pro-required'];
 const CONTROLS = 'button, a[href], [role="button"], summary, input[type="file"], [role="tab"]';
 const read = () => { try { return window.localStorage.getItem(KEY); } catch { return null; } };

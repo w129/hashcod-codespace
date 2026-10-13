@@ -185,6 +185,13 @@ RUN cd /var/www/html/builder-build \
     && test -s /var/www/html/apps/builder/index.html && test -s /var/www/html/apps/builder/runtime.sha256 && test -s /var/www/html/apps/builder-review/index.html \
     && rm -rf /var/www/html/builder-build/node_modules /root/.npm
 
+# Build the OCR scanner (Tesseract compiled to WebAssembly, run in the user's browser) to /apps/ocr; engine and language models are copied from npm into versioned static assets.
+RUN cd /var/www/html/ocr-build \
+    && npm ci --no-fund --no-audit --ignore-scripts \
+    && OCR_BASE=/apps/ocr/ node build.mjs /var/www/html/apps/ocr \
+    && test -s /var/www/html/apps/ocr/index.html && test -s /var/www/html/apps/ocr/assets/tesseract-*/core/tesseract-core-lstm.wasm.js && test -s /var/www/html/apps/ocr/assets/tesseract-*/lang/spa.traineddata.gz \
+    && rm -rf /var/www/html/ocr-build/node_modules /root/.npm
+
 # Build the Animate UI / Motion TOTP dialog that protects File Vault objects.
 RUN cd /var/www/html/file-vault-totp-build \
     && npm install --no-fund --no-audit \

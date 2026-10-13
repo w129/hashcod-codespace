@@ -67,4 +67,5 @@ third_party/drawdb/dist/
 /apps/bash/
 /apps/builder/
 /apps/builder-review/
+/apps/ocr/
 !/bash-vm-build/vendor/

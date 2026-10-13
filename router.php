@@ -196,6 +196,12 @@ if ($uri === '/apps/bash' || strpos($uri, '/apps/bash/') === 0) {
     if (bashAppServe($uri)) exit;
 }
 
+// OCR scanner (Tesseract in the user's browser) app files, behind any active platform period (see ocr-app.php).
+if ($uri === '/apps/ocr' || strpos($uri, '/apps/ocr/') === 0) {
+    require_once __DIR__ . '/ocr-app.php';
+    if (ocrAppServe($uri)) exit;
+}
+
 // Visual site builder app files, behind any active platform period (see builder-app.php).
 if ($uri === '/apps/builder' || strpos($uri, '/apps/builder/') === 0) {
     require_once __DIR__ . '/builder-app.php';

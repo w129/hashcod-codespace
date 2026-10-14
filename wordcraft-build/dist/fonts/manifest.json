@@ -1,0 +1,1805 @@
+{
+"version": 1,
+"fonts": [
+{
+"file": "abel.woff2",
+"family": "Abel",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "abhaya-libre.woff2",
+"family": "Abhaya Libre",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "acme.woff2",
+"family": "Acme",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "adamina.woff2",
+"family": "Adamina",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "afacad.woff2",
+"family": "Afacad",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "agdasima.woff2",
+"family": "Agdasima",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "alata.woff2",
+"family": "Alata",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "albert-sans.woff2",
+"family": "Albert Sans",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "alegreya-sans.woff2",
+"family": "Alegreya Sans",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "alexandria.woff2",
+"family": "Alexandria",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "alice.woff2",
+"family": "Alice",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "alike-angular.woff2",
+"family": "Alike Angular",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "almendra.woff2",
+"family": "Almendra",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "alumni-sans-collegiate-one.woff2",
+"family": "Alumni Sans Collegiate One",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "amiko.woff2",
+"family": "Amiko",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "amiri.woff2",
+"family": "Amiri",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "anek-bangla.woff2",
+"family": "Anek Bangla Medium",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "anek-gurmukhi.woff2",
+"family": "Anek Gurmukhi Medium",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "anek-latin.woff2",
+"family": "Anek Latin Medium",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "anek-tamil.woff2",
+"family": "Anek Tamil Medium",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "annapurna-sil.woff2",
+"family": "Annapurna SIL",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "anonymous-pro.woff2",
+"family": "Anonymous Pro",
+"category": "monospace",
+"license": "OFL-1.1"
+},
+{
+"file": "anta.woff2",
+"family": "Anta",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "antic-slab.woff2",
+"family": "Antic Slab",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "anton.woff2",
+"family": "Anton",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "anuphan.woff2",
+"family": "Anuphan",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "arapey.woff2",
+"family": "Arapey",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "arbutus-slab.woff2",
+"family": "Arbutus Slab",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "archivo.woff2",
+"family": "Archivo SemiBold",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "aref-ruqaa-ink.woff2",
+"family": "Aref Ruqaa Ink",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "arimo.woff2",
+"family": "Arimo",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "arsenal.woff2",
+"family": "Arsenal",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "arvo.woff2",
+"family": "Arvo",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "arya.woff2",
+"family": "Arya",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "asap-sharp.woff2",
+"family": "Asap Sharp",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "asul.woff2",
+"family": "Asul",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "athiti.woff2",
+"family": "Athiti",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "atkinson-hyperlegible-next.woff2",
+"family": "Atkinson Hyperlegible Next",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "b612.woff2",
+"family": "B612",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "b612-mono.woff2",
+"family": "B612 Mono",
+"category": "monospace",
+"license": "OFL-1.1"
+},
+{
+"file": "bacasime-antique.woff2",
+"family": "Bacasime Antique",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "barlow-condensed.woff2",
+"family": "Barlow Condensed",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "basic.woff2",
+"family": "Basic",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "baskervville.woff2",
+"family": "Baskervville",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "beiruti.woff2",
+"family": "Beiruti",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "belleza.woff2",
+"family": "Belleza",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "bhutuka-expanded-one.woff2",
+"family": "BhuTuka Expanded One",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "biryani.woff2",
+"family": "Biryani",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "biz-udpmincho.woff2",
+"family": "BIZ UDPMincho",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "bjcree.woff2",
+"family": "BJCree",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "bree-serif.woff2",
+"family": "Bree Serif",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "bricolage-grotesque.woff2",
+"family": "Bricolage Grotesque 96pt ExtraBold",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "bytesized.woff2",
+"family": "Bytesized",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "cabin-condensed.woff2",
+"family": "Cabin Condensed",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "cairo-play.woff2",
+"family": "Cairo Play",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "caladea.woff2",
+"family": "Caladea",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "cambay.woff2",
+"family": "Cambay",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "cantata-one.woff2",
+"family": "Cantata One",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "cantora-one.woff2",
+"family": "Cantora One",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "carlito.woff2",
+"family": "Carlito",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "carrois-gothic.woff2",
+"family": "Carrois Gothic",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "cascadia-mono.woff2",
+"family": "Cascadia Mono",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "castoro.woff2",
+"family": "Castoro",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "chakra-petch.woff2",
+"family": "Chakra Petch",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "charis-sil.woff2",
+"family": "Charis SIL",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "chivo-mono.woff2",
+"family": "Chivo Mono Medium",
+"category": "monospace",
+"license": "OFL-1.1"
+},
+{
+"file": "chocolate-classical-sans.woff2",
+"family": "Chocolate Classical Sans",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "cinzel.woff2",
+"family": "Cinzel",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "cossette-texte.woff2",
+"family": "Cossette Texte",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "courier-prime.woff2",
+"family": "Courier Prime",
+"category": "monospace",
+"license": "OFL-1.1"
+},
+{
+"file": "coustard.woff2",
+"family": "Coustard",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "crimson-pro.woff2",
+"family": "Crimson Pro",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "cuprum.woff2",
+"family": "Cuprum",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "cutive.woff2",
+"family": "Cutive",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "cutive-mono.woff2",
+"family": "Cutive Mono",
+"category": "monospace",
+"license": "OFL-1.1"
+},
+{
+"file": "della-respira.woff2",
+"family": "Della Respira",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "denk-one.woff2",
+"family": "Denk One",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "didact-gothic.woff2",
+"family": "Didact Gothic",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "dm-mono.woff2",
+"family": "DM Mono",
+"category": "monospace",
+"license": "OFL-1.1"
+},
+{
+"file": "donegal-one.woff2",
+"family": "Donegal One",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "dongle.woff2",
+"family": "Dongle",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "dorsa.woff2",
+"family": "Dorsa",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "dotgothic16.woff2",
+"family": "DotGothic16",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "economica.woff2",
+"family": "Economica",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "encode-sans-condensed.woff2",
+"family": "Encode Sans Condensed",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "encode-sans-semi-expanded.woff2",
+"family": "Encode Sans Semi Expanded",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "exo.woff2",
+"family": "Exo",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "fahkwang.woff2",
+"family": "Fahkwang",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "fanwood-text.woff2",
+"family": "Fanwood Text",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "farro.woff2",
+"family": "Farro",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "finlandica-text.woff2",
+"family": "Finlandica Text Medium",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "fira-mono.woff2",
+"family": "Fira Mono",
+"category": "monospace",
+"license": "OFL-1.1"
+},
+{
+"file": "fira-sans-condensed.woff2",
+"family": "Fira Sans Condensed",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "fjalla-one.woff2",
+"family": "Fjalla One",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "fjord-one.woff2",
+"family": "Fjord",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "fragment-mono.woff2",
+"family": "Fragment Mono",
+"category": "monospace",
+"license": "OFL-1.1"
+},
+{
+"file": "fraunces.woff2",
+"family": "Fraunces",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "fresca.woff2",
+"family": "Fresca",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "fustat.woff2",
+"family": "Fustat",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "gantari.woff2",
+"family": "Gantari",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "geist-mono.woff2",
+"family": "Geist Mono",
+"category": "monospace",
+"license": "OFL-1.1"
+},
+{
+"file": "gelasio.woff2",
+"family": "Gelasio",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "gentium-book-plus.woff2",
+"family": "Gentium Book Plus",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "gfs-didot.woff2",
+"family": "GFS Didot",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "gidole.woff2",
+"family": "Gidole",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "glegoo.woff2",
+"family": "Glegoo",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "google-sans.woff2",
+"family": "Google Sans 18pt",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "google-sans-code.woff2",
+"family": "Google Sans Code Monospace",
+"category": "monospace",
+"license": "OFL-1.1"
+},
+{
+"file": "gotu.woff2",
+"family": "Gotu",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "goudy-bookletter-1911.woff2",
+"family": "Goudy Bookletter 1911",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "graduate.woff2",
+"family": "Graduate",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "grenze.woff2",
+"family": "Grenze",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "gruppo.woff2",
+"family": "Gruppo",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "gupter.woff2",
+"family": "Gupter",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "hahmlet.woff2",
+"family": "Hahmlet",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "hammersmith-one.woff2",
+"family": "Hammersmith One",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "harmattan.woff2",
+"family": "Harmattan",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "hedvig-letters-serif.woff2",
+"family": "Hedvig Letters Serif 24pt 24pt",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "heebo.woff2",
+"family": "Heebo",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "hibur-mono.woff2",
+"family": "Hibur Mono",
+"category": "monospace",
+"license": "OFL-1.1"
+},
+{
+"file": "hina-mincho.woff2",
+"family": "Hina Mincho",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "hind-siliguri.woff2",
+"family": "Hind Siliguri",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "ibm-plex-mono.woff2",
+"family": "IBM Plex Mono",
+"category": "monospace",
+"license": "OFL-1.1"
+},
+{
+"file": "ibm-plex-sans.woff2",
+"family": "IBM Plex Sans",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "ibm-plex-sans-devanagari.woff2",
+"family": "IBM Plex Sans Devanagari",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "ibm-plex-sans-jp.woff2",
+"family": "IBM Plex Sans JP",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "ibm-plex-sans-thai.woff2",
+"family": "IBM Plex Sans Thai",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "idiqlat.woff2",
+"family": "Idiqlat",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "im-fell-english.woff2",
+"family": "IM FELL English",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "im-fell-french-canon.woff2",
+"family": "IM FELL French Canon",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "im-fell-great-primer.woff2",
+"family": "IM FELL Great Primer",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "inconsolata.woff2",
+"family": "Inconsolata",
+"category": "monospace",
+"license": "OFL-1.1"
+},
+{
+"file": "inknut-antiqua.woff2",
+"family": "Inknut Antiqua",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "inria-sans.woff2",
+"family": "Inria Sans",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "instrument-serif.woff2",
+"family": "Instrument Serif",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "intel-one-mono.woff2",
+"family": "Intel One Mono",
+"category": "monospace",
+"license": "OFL-1.1"
+},
+{
+"file": "iosevka-charon.woff2",
+"family": "Iosevka Charon",
+"category": "monospace",
+"license": "OFL-1.1"
+},
+{
+"file": "iosevka-charon-mono.woff2",
+"family": "Iosevka Charon Mono",
+"category": "monospace",
+"license": "OFL-1.1"
+},
+{
+"file": "italiana.woff2",
+"family": "Italiana",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "jacques-francois.woff2",
+"family": "Jacques Francois",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "jaro.woff2",
+"family": "Jaro",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "jomolhari.woff2",
+"family": "Jomolhari",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "judson.woff2",
+"family": "Judson",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "julius-sans-one.woff2",
+"family": "Julius Sans One",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "k2d.woff2",
+"family": "K2D",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "kadwa.woff2",
+"family": "Kadwa",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "kaisei-harunoumi.woff2",
+"family": "Kaisei HarunoUmi",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "kameron.woff2",
+"family": "Kameron",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "kay-pho-du.woff2",
+"family": "Kay Pho Du",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "khand.woff2",
+"family": "Khand",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "kodchasan.woff2",
+"family": "Kodchasan",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "kode-mono.woff2",
+"family": "Kode Mono",
+"category": "monospace",
+"license": "OFL-1.1"
+},
+{
+"file": "krona-one.woff2",
+"family": "Krona One",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "kufam.woff2",
+"family": "Kufam",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "kumbh-sans.woff2",
+"family": "Kumbh Sans",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "labrada.woff2",
+"family": "Labrada",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "league-gothic.woff2",
+"family": "League Gothic",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "lexend.woff2",
+"family": "Lexend",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "lexend-giga.woff2",
+"family": "Lexend Giga",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "lexend-peta.woff2",
+"family": "Lexend Peta",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "lexend-zetta.woff2",
+"family": "Lexend Zetta",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "libertinus-serif.woff2",
+"family": "Libertinus Serif",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "lilex.woff2",
+"family": "Lilex",
+"category": "monospace",
+"license": "OFL-1.1"
+},
+{
+"file": "line-seed-jp.woff2",
+"family": "LINE Seed JP",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "lisu-bosa.woff2",
+"family": "Lisu Bosa",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "livvic.woff2",
+"family": "Livvic",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "lora.woff2",
+"family": "Lora",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "lustria.woff2",
+"family": "Lustria",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "lxgw-marker-gothic.woff2",
+"family": "LXGW Marker Gothic",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "m-plus-1-code.woff2",
+"family": "M PLUS 1 Code",
+"category": "monospace",
+"license": "OFL-1.1"
+},
+{
+"file": "madimi-one.woff2",
+"family": "Madimi One",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "mako.woff2",
+"family": "Mako",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "manuale.woff2",
+"family": "Manuale",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "marko-one.woff2",
+"family": "Marko One",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "marmelad.woff2",
+"family": "Marmelad",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "martian-mono.woff2",
+"family": "Martian Mono SemiExpanded",
+"category": "monospace",
+"license": "OFL-1.1"
+},
+{
+"file": "marvel.woff2",
+"family": "Marvel",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "mate.woff2",
+"family": "Mate",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "maven-pro.woff2",
+"family": "Maven Pro",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "metrophobic.woff2",
+"family": "Metrophobic",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "miriam-libre.woff2",
+"family": "Miriam Libre",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "mochiy-pop-p-one.woff2",
+"family": "Mochiy Pop P One",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "momo-signature.woff2",
+"family": "Momo Signature",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "monofett.woff2",
+"family": "Monofett",
+"category": "monospace",
+"license": "OFL-1.1"
+},
+{
+"file": "monomaniac-one.woff2",
+"family": "Monomaniac One",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "montaga.woff2",
+"family": "Montaga",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "montenegrin-gothic-one.woff2",
+"family": "Montenegrin Gothic One",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "mooli.woff2",
+"family": "Mooli",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "mouse-memoirs.woff2",
+"family": "Mouse Memoirs",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "mukta.woff2",
+"family": "Mukta",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "mukta-malar.woff2",
+"family": "Mukta Malar",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "narnoor.woff2",
+"family": "Narnoor",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "national-park.woff2",
+"family": "National Park",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "new-tegomin.woff2",
+"family": "New Tegomin",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "niramit.woff2",
+"family": "Niramit",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "noticia-text.woff2",
+"family": "Noticia Text",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "old-standard-tt.woff2",
+"family": "Old Standard TT",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "orbit.woff2",
+"family": "Orbit",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "orienta.woff2",
+"family": "Orienta",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "ovo.woff2",
+"family": "Ovo",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "padauk.woff2",
+"family": "Padauk",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "palanquin-dark.woff2",
+"family": "Palanquin Dark",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "parastoo.woff2",
+"family": "Parastoo",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "pathway-gothic-one.woff2",
+"family": "Pathway Gothic One",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "pavanam.woff2",
+"family": "Pavanam",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "peralta.woff2",
+"family": "Peralta",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "philosopher.woff2",
+"family": "Philosopher",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "plus-jakarta-sans.woff2",
+"family": "Plus Jakarta Sans",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "poppins.woff2",
+"family": "Poppins",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "prata.woff2",
+"family": "Prata",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "prociono.woff2",
+"family": "Prociono",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "proza-libre.woff2",
+"family": "Proza Libre",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "pt-mono.woff2",
+"family": "PT Mono",
+"category": "monospace",
+"license": "OFL-1.1"
+},
+{
+"file": "pt-sans-caption.woff2",
+"family": "PT Sans Caption",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "pt-serif-caption.woff2",
+"family": "PT Serif Caption",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "quantico.woff2",
+"family": "Quantico",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "quattrocento.woff2",
+"family": "Quattrocento",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "questrial.woff2",
+"family": "Questrial",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "radio-canada-big.woff2",
+"family": "Radio Canada Big",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "rasa.woff2",
+"family": "Rasa",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "rationale.woff2",
+"family": "Rationale",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "red-hat-mono.woff2",
+"family": "Red Hat Mono",
+"category": "monospace",
+"license": "OFL-1.1"
+},
+{
+"file": "reddit-mono.woff2",
+"family": "Reddit Mono",
+"category": "monospace",
+"license": "OFL-1.1"
+},
+{
+"file": "reem-kufi.woff2",
+"family": "Reem Kufi",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "reem-kufi-ink.woff2",
+"family": "Reem Kufi Ink",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "roboto.woff2",
+"family": "Roboto",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "roboto-flex.woff2",
+"family": "Roboto Flex",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "roboto-mono.woff2",
+"family": "Roboto Mono",
+"category": "monospace",
+"license": "OFL-1.1"
+},
+{
+"file": "rokkitt.woff2",
+"family": "Rokkitt SemiBold",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "ropa-sans.woff2",
+"family": "Ropa Sans",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "m-plus-rounded-1c.woff2",
+"family": "Rounded Mplus 1c",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "rozha-one.woff2",
+"family": "Rozha One",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "rubik-mono-one.woff2",
+"family": "Rubik Mono One",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "ruluko.woff2",
+"family": "Ruluko",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "ruwudu.woff2",
+"family": "Ruwudu",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "saira-extra-condensed.woff2",
+"family": "Saira ExtraCondensed",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "sanchez.woff2",
+"family": "Sanchez",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "sarabun.woff2",
+"family": "Sarabun",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "sarpanch.woff2",
+"family": "Sarpanch",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "scada.woff2",
+"family": "Scada",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "science-gothic.woff2",
+"family": "Science Gothic",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "secular-one.woff2",
+"family": "Secular One",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "shanti.woff2",
+"family": "Shanti",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "share-tech.woff2",
+"family": "Share Tech",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "shippori-antique-b1.woff2",
+"family": "Shippori Antique B1",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "shippori-mincho.woff2",
+"family": "Shippori Mincho",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "sintony.woff2",
+"family": "Sintony",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "six-caps.woff2",
+"family": "Six Caps",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "sixtyfour.woff2",
+"family": "Sixtyfour",
+"category": "monospace",
+"license": "OFL-1.1"
+},
+{
+"file": "sixtyfour-convergence.woff2",
+"family": "Sixtyfour Convergence",
+"category": "monospace",
+"license": "OFL-1.1"
+},
+{
+"file": "snippet.woff2",
+"family": "Snippet",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "sofia-sans-condensed.woff2",
+"family": "Sofia Sans Condensed",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "solway.woff2",
+"family": "Solway",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "sometype-mono.woff2",
+"family": "Sometype Mono",
+"category": "monospace",
+"license": "OFL-1.1"
+},
+{
+"file": "sorts-mill-goudy.woff2",
+"family": "Sorts Mill Goudy",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "space-mono.woff2",
+"family": "Space Mono",
+"category": "monospace",
+"license": "OFL-1.1"
+},
+{
+"file": "special-gothic-expanded-one.woff2",
+"family": "Special Gothic Expanded One",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "spectral.woff2",
+"family": "Spectral",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "spline-sans.woff2",
+"family": "Spline Sans",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "spline-sans-mono.woff2",
+"family": "Spline Sans Mono",
+"category": "monospace",
+"license": "OFL-1.1"
+},
+{
+"file": "stix-two-text.woff2",
+"family": "STIX Two Text",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "sulphur-point.woff2",
+"family": "Sulphur Point",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "syne.woff2",
+"family": "Syne",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "syne-mono.woff2",
+"family": "Syne Mono",
+"category": "monospace",
+"license": "OFL-1.1"
+},
+{
+"file": "tasa-explorer.woff2",
+"family": "TASA Explorer",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "tauri.woff2",
+"family": "Tauri",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "taviraj.woff2",
+"family": "Taviraj",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "telex.woff2",
+"family": "Telex",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "tenor-sans.woff2",
+"family": "Tenor Sans",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "thasadith.woff2",
+"family": "Thasadith",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "tienne.woff2",
+"family": "Tienne",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "tiny5.woff2",
+"family": "Tiny5",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "tiro-bangla.woff2",
+"family": "Tiro Bangla",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "tiro-devanagari-marathi.woff2",
+"family": "Tiro Devanagari Marathi",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "tiro-tamil.woff2",
+"family": "Tiro Tamil",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "titillium-web.woff2",
+"family": "Titillium Web",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "trirong.woff2",
+"family": "Trirong",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "ultra.woff2",
+"family": "Ultra",
+"category": "serif",
+"license": "Apache-2.0"
+},
+{
+"file": "uoqmunthenkhung.woff2",
+"family": "UoqMunThenKhung",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "urbanist.woff2",
+"family": "Urbanist",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "varela-round.woff2",
+"family": "Varela Round",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "vazirmatn.woff2",
+"family": "Vazirmatn",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "vesper-libre.woff2",
+"family": "Vesper Libre",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "viga.woff2",
+"family": "Viga",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "volkhov.woff2",
+"family": "Volkhov",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "vt323.woff2",
+"family": "VT323",
+"category": "monospace",
+"license": "OFL-1.1"
+},
+{
+"file": "wdxl-lubrifont-jp-n.woff2",
+"family": "WDXL Lubrifont JP N",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "wdxl-lubrifont-tc.woff2",
+"family": "WDXL Lubrifont TC",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "winky-sans.woff2",
+"family": "Winky Sans",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "wittgenstein.woff2",
+"family": "Wittgenstein",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "work-sans.woff2",
+"family": "Work Sans",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "workbench.woff2",
+"family": "Workbench",
+"category": "monospace",
+"license": "OFL-1.1"
+},
+{
+"file": "xanh-mono.woff2",
+"family": "Xanh Mono",
+"category": "monospace",
+"license": "OFL-1.1"
+},
+{
+"file": "yantramanav.woff2",
+"family": "Yantramanav",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "yrsa.woff2",
+"family": "Yrsa",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "ysabeau-infant.woff2",
+"family": "Ysabeau Infant",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "yuji-mai.woff2",
+"family": "Yuji Mai",
+"category": "serif",
+"license": "OFL-1.1"
+},
+{
+"file": "yusei-magic.woff2",
+"family": "Yusei Magic",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "zalando-sans-semiexpanded.woff2",
+"family": "Zalando Sans SemiExpanded",
+"category": "sans-serif",
+"license": "OFL-1.1"
+},
+{
+"file": "zen-antique.woff2",
+"family": "Zen Antique",
+"category": "serif",
+"license": "OFL-1.1"
+}
+]
+}

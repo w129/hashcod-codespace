@@ -70,7 +70,7 @@ Convierte **fotos y escaneos de páginas en un PDF con texto seleccionable** en 
 
 ![Hashcod Craft: procesador de textos con cinta de opciones, estilos y panel de navegación](img/captura-wordcraft.png)
 
-Procesador de textos con el flujo de trabajo de Word: **cinta de opciones** (Inicio, Insertar, Dibujar, Diseño, Disposición, Referencias, Correspondencia, Revisar, Vista y Ayuda), **galería de estilos** con vista previa, **panel de navegación** por encabezados, reglas, tablas, **control de cambios** y comentarios. Abre y guarda **.docx**. Se basa en **WordCraft** (MIT o Apache-2.0, equipo ArtCraft) compilado a WebAssembly: **tus documentos se quedan en tu navegador y nada sale de tu equipo**. Necesita un navegador con WebGPU o WebGL2.
+Procesador de textos con el flujo de trabajo de Word: **cinta de opciones** (Inicio, Insertar, Dibujar, Diseño, Disposición, Referencias, Correspondencia, Revisar, Vista y Ayuda), **galería de estilos** con vista previa, **panel de navegación** por encabezados, reglas, tablas, **control de cambios** y comentarios. Abre y guarda **.docx**. Se basa en **WordCraft** (MIT o Apache-2.0, equipo ArtCraft) compilado a WebAssembly: **tus documentos se quedan en tu navegador y nada sale de tu equipo**. Incluye **300 tipografías** adicionales (sans, serif y monoespaciadas, todas de licencia libre) que se preparan solo la primera vez que lo abres. Necesita un navegador con WebGPU o WebGL2.
 
 ## Vision
 

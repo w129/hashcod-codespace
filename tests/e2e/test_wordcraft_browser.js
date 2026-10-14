@@ -62,6 +62,12 @@ function pdfText(file) {
     await page.mouse.click(box.x + box.width * 0.5, box.y + box.height * 0.45); await sleep(300);
     await page.keyboard.type('Hola WordCraft', { delay: 40 }); await sleep(800);
     const b = await clip(); assert(!a.equals(b), 'typing changed what the canvas draws');
+    // --- the 300 bundled typefaces were copied (once) into WordCraft's own font store, and are all distinct
+    const manifest = JSON.parse(fs.readFileSync(path.join(root, 'wordcraft-build/dist/fonts/manifest.json'), 'utf8')).fonts;
+    assert.equal(manifest.length, 300); assert.equal(new Set(manifest.map(f => f.family.toLowerCase())).size, 300, 'no two typefaces share a family name');
+    assert.equal(new Set(manifest.map(f => require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(root, 'wordcraft-build/dist/fonts', f.file))).digest('hex'))).size, 300, 'no two font files are identical');
+    const stored = await frame.evaluate(() => new Promise((ok, no) => { const r = indexedDB.open('wordcraft', 1); r.onsuccess = () => { const q = r.result.transaction('fonts').objectStore('fonts').getAllKeys(); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); }; r.onerror = () => no(r.error); }));
+    assert.equal(stored.filter(k => k.startsWith('hc-')).length, 300, 'all 300 font files stored for WordCraft');
     // --- nothing left the origin
     for (const h of hosts) assert.equal(h, `127.0.0.1:${appPort}`, 'only same-origin requests: ' + [...hosts].join(','));
     assert.deepEqual(errors, [], 'no page errors: ' + errors.join(' | '));

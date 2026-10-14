@@ -1203,6 +1203,12 @@ function securityBootstrap($mode = 'web') {
         return;
     }
 
+    // Hashcod Craft AutoSave sends a save about every second while the user types: it has its own limits (craft-api.php) and must not use up
+    // the shared API budget the rest of the platform needs.
+    if ($uri === '/api/hashcod-craft') {
+        return;
+    }
+
     // Rate limit adaptativo para API con desafío Turnstile
     if ($mode === 'api' || strpos($uri, '/api/') === 0) {
         $resGlobal = securityRateAllowSliding('api_global', 120, 60);

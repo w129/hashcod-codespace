@@ -1,5 +1,5 @@
 diff --git a/apps/wordcraft-web/src/web.rs b/apps/wordcraft-web/src/web.rs
-index f6ccc77..4ff27cb 100644
+index f6ccc77..2b96989 100644
 --- a/apps/wordcraft-web/src/web.rs
 +++ b/apps/wordcraft-web/src/web.rs
 @@ -5,6 +5,7 @@ use std::cell::{Cell, RefCell};
@@ -10,7 +10,7 @@ index f6ccc77..4ff27cb 100644
  use wordcraft_engine::Session;
  use wordcraft_ui_egui::{Inbox, Services, WordApp};
  
-@@ -54,14 +55,25 @@ pub fn start() {
+@@ -54,14 +55,20 @@ pub fn start() {
                      // The browser's locale picks the new document's paper, the units and the
                      // decimal separator (#838).
                      let region = wordcraft_ui_egui::i18n::system_region();
@@ -24,13 +24,8 @@ index f6ccc77..4ff27cb 100644
                      let mut app = WordApp::new(session, services(inbox.clone(), cc.egui_ctx.clone(), dirty, saves.clone()));
                      app.autosave = false;
 +                    let restored = saved.is_some();
-+                    if let Some((name, bytes, state, autosave)) = saved {
-+                        let mut files = inbox.lock().unwrap_or_else(|e| e.into_inner());
-+                        files.push((name, bytes));
-+                        files.push(("\u{1}hashcod-view".to_string(), state.into_bytes()));
-+                        if autosave {
-+                            files.push(("\u{1}hashcod-autosave".to_string(), Vec::new()));
-+                        }
++                    if let Some(doc) = saved {
++                        push_cloud_doc(&inbox, doc);
 +                    }
                      // No document to show: start on File › Home, as the desktop app does (#766).
 -                    if !sample {
@@ -38,11 +33,22 @@ index f6ccc77..4ff27cb 100644
                          app.start_screen();
                      }
                      Ok(Box::new(WebShell { app, inbox, saves }))
-@@ -229,12 +241,46 @@ fn services(inbox: Inbox, ctx: egui::Context, dirty: Rc<Cell<bool>>, saves: Rc<P
+@@ -200,6 +207,8 @@ fn listen_for_pasted_pictures(inbox: Inbox, ctx: egui::Context) -> Result<(), St
+ fn services(inbox: Inbox, ctx: egui::Context, dirty: Rc<Cell<bool>>, saves: Rc<PickerSaves>) -> Services {
+     let open_inbox = inbox.clone();
+     let save_ctx = ctx.clone();
++    let save_ctx_for_cloud = ctx.clone();
++    let cloud_inbox = inbox.clone();
+     Services {
+         open_async: Some(Box::new(move |purpose: &str| {
+             let inbox = open_inbox.clone();
+@@ -229,12 +238,112 @@ fn services(inbox: Inbox, ctx: egui::Context, dirty: Rc<Cell<bool>>, saves: Rc<P
          inbox: Some(inbox),
          on_dirty: Some(Box::new(move |d| dirty.set(d))),
          animations_enabled: Some(animations_enabled()),
 +        cloud_save: cloud_hook(),
++        cloud_docs: cloud_docs_hook(),
++        cloud_action: cloud_action_hook(cloud_inbox, save_ctx_for_cloud),
          store_font: Some(Box::new(font_store::store)),
          forget_font: Some(Box::new(font_store::forget)),
          ..Default::default()
@@ -56,35 +62,184 @@ index f6ccc77..4ff27cb 100644
 +}
 +
 +/// The document saved in the cloud on an earlier visit: (file name, `.docx` bytes, view state JSON, AutoSave was on).
-+fn cloud_saved() -> Option<(String, Vec<u8>, String, bool)> {
++fn cloud_saved() -> Option<CloudCopy> {
 +    let saved = js_sys::Reflect::get(&cloud_bridge()?, &JsValue::from_str("saved")).ok()?;
-+    if saved.is_undefined() || saved.is_null() {
++    read_cloud_copy(&saved)
++}
++
++/// A document copy from the cloud bridge: (cloud id, file name, `.docx` bytes, view state JSON, AutoSave was on).
++type CloudCopy = (String, String, Vec<u8>, String, bool);
++
++fn read_cloud_copy(value: &JsValue) -> Option<CloudCopy> {
++    if value.is_undefined() || value.is_null() {
 +        return None;
 +    }
-+    let get = |key: &str| js_sys::Reflect::get(&saved, &JsValue::from_str(key)).ok();
++    let get = |key: &str| js_sys::Reflect::get(value, &JsValue::from_str(key)).ok();
++    let id = get("id")?.as_string()?;
 +    let name = get("name")?.as_string()?;
 +    let bytes = get("bytes")?.dyn_into::<js_sys::Uint8Array>().ok()?.to_vec();
 +    let state = get("state").and_then(|v| v.as_string()).unwrap_or_default();
 +    let autosave = get("autosave").and_then(|v| v.as_bool()).unwrap_or(false);
-+    Some((name, bytes, state, autosave))
++    Some((id, name, bytes, state, autosave))
++}
++
++/// Open a cloud copy through the inbox: the document, then where the user was, the cloud id and the AutoSave switch.
++fn push_cloud_doc(inbox: &Inbox, (id, name, bytes, state, autosave): CloudCopy) {
++    let mut files = inbox.lock().unwrap_or_else(|e| e.into_inner());
++    files.push((name, bytes));
++    files.push(("\u{1}hashcod-view".to_string(), state.into_bytes()));
++    files.push((format!("\u{1}hashcod-id:{id}"), Vec::new()));
++    if autosave {
++        files.push(("\u{1}hashcod-autosave".to_string(), Vec::new()));
++    }
 +}
 +
 +/// `Services::cloud_save`: hands (name, docx bytes or nothing, view state, AutoSave on) to `window.__hashcodCraft.save`, which sends them to the server.
-+fn cloud_hook() -> Option<Box<dyn Fn(&str, Option<&[u8]>, &str, bool)>> {
++fn cloud_hook() -> Option<Box<dyn Fn(&str, &str, Option<&[u8]>, &str, bool) -> String>> {
 +    let bridge = cloud_bridge()?;
 +    let save = js_sys::Reflect::get(&bridge, &JsValue::from_str("save")).ok()?.dyn_into::<js_sys::Function>().ok()?;
-+    Some(Box::new(move |name, bytes, state, autosave| {
++    Some(Box::new(move |id, name, bytes, state, autosave| {
 +        let data = bytes.map_or(JsValue::NULL, |b| js_sys::Uint8Array::from(b).into());
-+        let args = js_sys::Array::of4(&JsValue::from_str(name), &data, &JsValue::from_str(state), &JsValue::from_bool(autosave));
-+        if let Err(e) = save.apply(&bridge, &args) {
-+            log::error!("cloud save: {e:?}");
++        let args = js_sys::Array::new();
++        for v in [JsValue::from_str(id), JsValue::from_str(name), data, JsValue::from_str(state), JsValue::from_bool(autosave)] {
++            args.push(&v);
 +        }
++        match save.apply(&bridge, &args) {
++            Ok(v) => v.as_string().unwrap_or_else(|| id.to_string()),
++            Err(e) => {
++                log::error!("cloud save: {e:?}");
++                id.to_string()
++            }
++        }
++    }))
++}
++
++/// `Services::cloud_docs`: the list `window.__hashcodCraft.docs` keeps (id, name, size, updatedAt, autosave).
++fn cloud_docs_hook() -> Option<Box<dyn Fn() -> Vec<wordcraft_ui_egui::CloudDoc>>> {
++    let bridge = cloud_bridge()?;
++    Some(Box::new(move || {
++        let list = js_sys::Reflect::get(&bridge, &JsValue::from_str("docs")).ok().map(|v| js_sys::Array::from(&v)).unwrap_or_default();
++        list.iter()
++            .filter_map(|d| {
++                let get = |key: &str| js_sys::Reflect::get(&d, &JsValue::from_str(key)).ok();
++                Some(wordcraft_ui_egui::CloudDoc {
++                    id: get("id")?.as_string()?,
++                    name: get("name")?.as_string()?,
++                    size: get("size").and_then(|v| v.as_f64()).unwrap_or(0.0) as u64,
++                    updated_at: get("updatedAt").and_then(|v| v.as_f64()).unwrap_or(0.0) as i64,
++                    autosave: get("autosave").and_then(|v| v.as_bool()).unwrap_or(false),
++                })
++            })
++            .collect()
++    }))
++}
++
++/// `Services::cloud_action`: asks `window.__hashcodCraft.action(what, id)`; a document it answers with (`"open"`) is opened through the inbox.
++fn cloud_action_hook(inbox: Inbox, ctx: egui::Context) -> Option<Box<dyn Fn(&str, &str)>> {
++    let bridge = cloud_bridge()?;
++    let action = js_sys::Reflect::get(&bridge, &JsValue::from_str("action")).ok()?.dyn_into::<js_sys::Function>().ok()?;
++    Some(Box::new(move |what, id| {
++        let Ok(answer) = action.call2(&bridge, &JsValue::from_str(what), &JsValue::from_str(id)) else { return };
++        let (inbox, ctx) = (inbox.clone(), ctx.clone());
++        wasm_bindgen_futures::spawn_local(async move {
++            if let Ok(value) = wasm_bindgen_futures::JsFuture::from(js_sys::Promise::resolve(&answer)).await
++                && let Some(copy) = read_cloud_copy(&value)
++            {
++                push_cloud_doc(&inbox, copy);
++            }
++            ctx.request_repaint();
++        });
 +    }))
 +}
 +
  /// Whether the system has animation effects on, as the browser passes it on: off while the
  /// `prefers-reduced-motion: reduce` media query matches. `None` when the browser can't say. The
  /// query is made once and asked every frame; it follows the system's setting by itself.
+diff --git a/crates/ui-egui/src/backstage.rs b/crates/ui-egui/src/backstage.rs
+index 28dc72f..752c69f 100644
+--- a/crates/ui-egui/src/backstage.rs
++++ b/crates/ui-egui/src/backstage.rs
+@@ -309,6 +309,80 @@ fn open_page(app: &mut WordApp, ui: &mut Ui) {
+     }
+     ui.add_space(18.0);
+     open_list(app, ui);
++    cloud_list(app, ui);
++}
++
++/// Hashcod: the documents kept in the cloud (AutoSave), newest first; click to open, × to delete; recovery code to carry them to another browser.
++fn cloud_list(app: &mut WordApp, ui: &mut Ui) {
++    let (Some(docs), Some(act)) = (&app.services.cloud_docs, &app.services.cloud_action) else { return };
++    let docs = docs();
++    let t = Tokens::get(ui.ctx());
++    ui.add_space(22.0);
++    ui.label(egui::RichText::new("Hashcod cloud").font(semibold(16.0)));
++    ui.label(egui::RichText::new("Documents saved by AutoSave. They belong to this platform session; a recovery code carries them to another browser.").font(regular(11.5)).color(t.text_dim));
++    ui.add_space(6.0);
++    if docs.is_empty() {
++        ui.label(egui::RichText::new("Nothing saved yet: switch AutoSave on (top left) and your document is kept here.").color(t.text_dim));
++    }
++    let mut action: Option<(&str, String)> = None;
++    for d in &docs {
++        let (r, resp) = ui.allocate_exact_size(vec2(ui.available_width().min(700.0), 40.0), Sense::click());
++        if resp.hovered() {
++            ui.painter().rect_filled(r, 4.0, t.hover);
++        }
++        icons::paint(ui.painter(), Rect::from_center_size(pos2(r.min.x + 18.0, r.center().y), vec2(22.0, 22.0)), "printLayout", t.icon, t.accent);
++        ui.painter().text(pos2(r.min.x + 40.0, r.min.y + 13.0), Align2::LEFT_CENTER, &d.name, medium(13.0), t.text);
++        let when = cloud_time(d.updated_at);
++        let sub = format!("{when} · {}{}", cloud_size(d.size), if d.autosave { "" } else { " · AutoSave off" });
++        ui.painter().text(pos2(r.min.x + 40.0, r.min.y + 29.0), Align2::LEFT_CENTER, sub, regular(11.0), t.text_dim);
++        let x = Rect::from_center_size(pos2(r.max.x - 18.0, r.center().y), vec2(24.0, 24.0));
++        let xr = ui.interact(x, ui.id().with(("cloud_del", &d.id)), Sense::click());
++        ui.painter().text(x.center(), Align2::CENTER_CENTER, "×", medium(16.0), if xr.hovered() { t.accent } else { t.text_dim });
++        if xr.on_hover_text("Delete from the cloud").clicked() {
++            action = Some(("delete", d.id.clone()));
++        } else if resp.clicked() {
++            action = Some(("open", d.id.clone()));
++        }
++    }
++    ui.add_space(8.0);
++    ui.horizontal(|ui| {
++        if ui.button("Create recovery code").clicked() {
++            action = Some(("recovery.create", String::new()));
++        }
++        if ui.button("Use a recovery code…").clicked() {
++            action = Some(("recovery.use", String::new()));
++        }
++    });
++    if let Some((what, id)) = action {
++        act(what, &id);
++        if what == "open" {
++            app.ui.backstage = false;
++            app.canvas.want_focus = true;
++        }
++    }
++}
++
++fn cloud_size(bytes: u64) -> String {
++    if bytes >= 1 << 20 { format!("{:.1} MB", bytes as f64 / (1u64 << 20) as f64) } else { format!("{} KB", bytes.div_ceil(1024).max(1)) }
++}
++
++/// "14 Oct 2026 16:32" (UTC seconds → local-ish text; the browser's clock is not available here, so it is shown in UTC).
++fn cloud_time(secs: i64) -> String {
++    let days = secs.div_euclid(86_400);
++    let rem = secs.rem_euclid(86_400);
++    // civil from days (Howard Hinnant)
++    let z = days + 719_468;
++    let era = z.div_euclid(146_097);
++    let doe = z.rem_euclid(146_097);
++    let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365;
++    let y = yoe + era * 400;
++    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
++    let mp = (5 * doy + 2) / 153;
++    let d = doy - (153 * mp + 2) / 5 + 1;
++    let m = if mp < 10 { mp + 3 } else { mp - 9 };
++    let y = if m <= 2 { y + 1 } else { y };
++    const MONTHS: [&str; 12] = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
++    format!("{d} {} {y} {:02}:{:02} UTC", MONTHS[(m - 1) as usize], rem / 3600, rem % 3600 / 60)
+ }
+ 
+ /// Save As: Browse… asks where to save. It has no recent-documents list: clicking one of those
 diff --git a/crates/ui-egui/src/canvas.rs b/crates/ui-egui/src/canvas.rs
 index 49860fe..c60b4c1 100644
 --- a/crates/ui-egui/src/canvas.rs
@@ -272,45 +427,79 @@ index 7e7483a..3df6e0a 100644
                      let ptrack = TypeRung::Control.tracking();
                      paint_text(
 diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
-index af0385e..f5b7d8b 100644
+index af0385e..921224e 100644
 --- a/crates/ui-egui/src/lib.rs
 +++ b/crates/ui-egui/src/lib.rs
-@@ -141,6 +141,10 @@ pub struct Services {
+@@ -86,6 +86,16 @@ use wordcraft_engine::Session;
+ pub use control::ControlRequest;
+ pub use file_dialogs::{FileDialogAnswer, FileDialogRequest, open_filters};
+ 
++/// A document kept in the Hashcod cloud, as File › Open lists it.
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub struct CloudDoc {
++    pub id: String,
++    pub name: String,
++    pub size: u64,
++    pub updated_at: i64,
++    pub autosave: bool,
++}
++
+ /// Platform services injected by the host (file dialogs, file I/O).
+ #[derive(Default)]
+ pub struct Services {
+@@ -141,6 +151,14 @@ pub struct Services {
      /// names), where the platform lists them, so a paste that finds nothing it can use says what
      /// is there instead of "empty" (#833).
      pub clipboard_formats: Option<Box<dyn Fn() -> Vec<String>>>,
-+    /// Hashcod, web: keep the document being edited in the platform's database so it reopens where it was left. Called with (file name, the
-+    /// `.docx` bytes or `None` for a view-only update, the view state as JSON, whether AutoSave is on). Only called while AutoSave is on (and
-+    /// once when it is turned off). Its presence turns AutoSave from "not in the browser" into "saves to the cloud".
-+    pub cloud_save: Option<Box<dyn Fn(&str, Option<&[u8]>, &str, bool)>>,
++    /// Hashcod, web: keep the document being edited in the platform's database so it reopens where it was left. Called with (the document's
++    /// cloud id or "" for a new one, file name, the `.docx` bytes or `None` for a view-only update, the view state as JSON, whether AutoSave is
++    /// on); returns the id it was kept under. Only called while AutoSave is on (and once when it is turned off). Its presence turns AutoSave from "not in the browser" into "saves to the cloud".
++    pub cloud_save: Option<Box<dyn Fn(&str, &str, Option<&[u8]>, &str, bool) -> String>>,
++    /// Hashcod, web: the documents kept in the cloud (listed in File › Open), and what the user asks of them there: `"open"`, `"delete"` (a
++    /// document id), `"refresh"`, `"recovery.create"`, `"recovery.use"` (no id).
++    pub cloud_docs: Option<Box<dyn Fn() -> Vec<CloudDoc>>>,
++    pub cloud_action: Option<Box<dyn Fn(&str, &str)>>,
      /// Web: keep a font the user added (stored file name, original bytes) for the next visit
      /// (#582). Desktop fonts are stored by the font database itself, in the app's font folder.
      pub store_font: Option<Box<dyn Fn(&str, &[u8])>>,
-@@ -425,6 +429,12 @@ pub struct WordApp {
+@@ -425,6 +443,15 @@ pub struct WordApp {
      pub autosave: bool,
      pub word_count: (u64, usize),
      last_autosave: f64,
 +    /// Hashcod cloud AutoSave: save now whatever the debounce says (AutoSave was just turned on), the last view state sent and when,
 +    /// and a scroll position still being applied (offset, frames left) after a document was restored.
 +    cloud_force: bool,
++    /// The id the document is kept under in the cloud ("" until its first save), and the least wait between two saves.
++    cloud_id: String,
++    cloud_gap: f64,
 +    cloud_view: String,
 +    cloud_view_at: f64,
 +    pending_scroll: Option<(egui::Vec2, u8)>,
      /// The tab shown before the Equation tab came up (restored when editing ends).
      pub(crate) equation_prev_tab: Option<String>,
      /// SmartArt Text Pane: the item last focused (Promote, Demote and Add Shape act on it) and
-@@ -526,6 +536,10 @@ impl WordApp {
+@@ -526,6 +553,12 @@ impl WordApp {
              autosave: true,
              word_count: (0, 0),
              last_autosave: 0.0,
 +            cloud_force: false,
++            cloud_id: String::new(),
++            cloud_gap: 700.0,
 +            cloud_view: String::new(),
 +            cloud_view_at: 0.0,
 +            pending_scroll: None,
              equation_prev_tab: None,
              smart_art_item: None,
              smart_art_typing: None,
-@@ -1435,9 +1449,16 @@ impl WordApp {
+@@ -753,6 +786,7 @@ impl WordApp {
+         // "Save changes?" and AutoSave's go-ahead were both about the old one.
+         if self.session.document_id() != document {
+             self.autosave_path = None;
++            self.cloud_id.clear();
+             if matches!(self.dialog, Some(dialogs::Dialog::SaveChanges { .. })) {
+                 self.dialog = None;
+             }
+@@ -1435,9 +1469,16 @@ impl WordApp {
          self.drain_inbox();
          self.watch_fonts(ctx);
          self.autosave_tick(now_ms());
@@ -328,7 +517,7 @@ index af0385e..f5b7d8b 100644
          self.collect_screenshots(ctx);
          self.issue_screenshots(ctx);
          if !self.synthetic.is_empty() {
-@@ -1499,6 +1520,10 @@ impl WordApp {
+@@ -1499,6 +1540,10 @@ impl WordApp {
      /// user saved to in this session, in a format that keeps everything, and never in the browser
      /// (a page can't write to the user's files; saving there is a download, #176).
      pub fn autosave_block(&self) -> Option<AutoSaveBlock> {
@@ -339,16 +528,18 @@ index af0385e..f5b7d8b 100644
          if self.services.download.is_some() {
              return Some(AutoSaveBlock::Browser);
          }
-@@ -1528,12 +1553,24 @@ impl WordApp {
+@@ -1528,12 +1573,26 @@ impl WordApp {
          }
          self.autosave = on;
          self.session.autosave = on;
 +        if self.services.cloud_save.is_some() {
 +            if on {
 +                self.cloud_force = true;
-+            } else if let Some(save) = &self.services.cloud_save {
++            } else if let Some(save) = &self.services.cloud_save
++                && !self.cloud_id.is_empty()
++            {
 +                // Tell the database AutoSave is off (the last saved copy stays).
-+                save(&self.cloud_name(), None, &self.view_state_json(), false);
++                save(&self.cloud_id, &self.cloud_name(), None, &self.view_state_json(), false);
 +            }
 +        }
          Ok(json!({"value": on}))
@@ -364,7 +555,7 @@ index af0385e..f5b7d8b 100644
          if self.autosaves() && self.session.dirty && now - self.last_autosave > 2500.0 && now - self.canvas.caret_visible_since > 1500.0 {
              self.last_autosave = now;
              if let Err(e) = self.session.run("file.save", &json!({})) {
-@@ -1544,6 +1581,72 @@ impl WordApp {
+@@ -1544,6 +1603,74 @@ impl WordApp {
          }
      }
  
@@ -400,18 +591,20 @@ index af0385e..f5b7d8b 100644
 +        if !self.autosave || !self.has_document() {
 +            return;
 +        }
-+        let quiet = now - self.canvas.caret_visible_since > 1500.0;
-+        let due = self.cloud_force || (self.session.dirty && now - self.last_autosave > 2500.0 && quiet);
++        // Saves follow the typing closely (a short wait, longer for big documents whose export is slow), so little is lost if the tab closes.
++        let due = self.cloud_force || (self.session.dirty && now - self.last_autosave > self.cloud_gap);
 +        if due {
 +            self.last_autosave = now;
 +            self.cloud_force = false;
 +            let name = self.cloud_name();
++            let started = now_ms();
 +            match wordcraft_engine::io::save_bytes(&name, &self.session.doc) {
 +                Ok(bytes) => {
 +                    let view = self.view_state_json();
 +                    if let Some(save) = &self.services.cloud_save {
-+                        save(&name, Some(&bytes), &view, true);
++                        self.cloud_id = save(&self.cloud_id, &name, Some(&bytes), &view, true);
 +                    }
++                    self.cloud_gap = ((now_ms() - started) * 4.0).clamp(700.0, 6000.0);
 +                    self.cloud_view = view;
 +                    self.cloud_view_at = now;
 +                    self.session.dirty = false;
@@ -425,9 +618,9 @@ index af0385e..f5b7d8b 100644
 +            return;
 +        }
 +        let view = self.view_state_json();
-+        if view != self.cloud_view && now - self.cloud_view_at > 2500.0 && !self.session.dirty {
++        if view != self.cloud_view && now - self.cloud_view_at > 2500.0 && !self.session.dirty && !self.cloud_id.is_empty() {
 +            if let Some(save) = &self.services.cloud_save {
-+                save(&self.cloud_name(), None, &view, true);
++                save(&self.cloud_id, &self.cloud_name(), None, &view, true);
 +            }
 +            self.cloud_view = view;
 +            self.cloud_view_at = now;
@@ -437,13 +630,17 @@ index af0385e..f5b7d8b 100644
      /// Inject synthetic input events from the control channel (one pointer event per frame).
      pub fn raw_input_hook(&mut self, raw: &mut egui::RawInput) {
          if self.synthetic.is_empty() {
-@@ -1656,6 +1759,16 @@ impl WordApp {
+@@ -1656,6 +1783,20 @@ impl WordApp {
          let Some(inbox) = self.services.inbox.clone() else { return };
          let files = std::mem::take(&mut *inbox.lock().unwrap_or_else(|e| e.into_inner()));
          for (name, bytes) in files {
 +            // Hashcod: restoring the cloud copy sends the view state and the AutoSave switch after the document itself.
 +            if name == "\u{1}hashcod-view" {
 +                self.apply_view_state(&String::from_utf8_lossy(&bytes));
++                continue;
++            }
++            if let Some(id) = name.strip_prefix("\u{1}hashcod-id:") {
++                self.cloud_id = id.to_string();
 +                continue;
 +            }
 +            if name == "\u{1}hashcod-autosave" {

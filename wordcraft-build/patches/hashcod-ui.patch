@@ -1,3 +1,70 @@
+diff --git a/crates/ui-egui/src/canvas.rs b/crates/ui-egui/src/canvas.rs
+index 49860fe..4754309 100644
+--- a/crates/ui-egui/src/canvas.rs
++++ b/crates/ui-egui/src/canvas.rs
+@@ -16,7 +16,7 @@ use crate::theme::{Tokens, regular, semibold};
+ /// Points on screen per document point at 100% (96 px per inch, like a word processor).
+ pub const PX_PER_PT: f32 = 96.0 / 72.0;
+ const GAP: f32 = 18.0;
+-const RULER: f32 = 22.0;
++const RULER: f32 = 26.0;
+ 
+ /// Drag-select auto-scroll (#688): the pointer within this many points of the viewport's edge
+ /// starts scrolling, like Word.
+@@ -2059,11 +2059,17 @@ fn rulers(app: &mut WordApp, ui: &mut Ui, h: Rect, v: Rect, rects: &[Rect], layo
+     // A distance along the reading direction (points from the page's start edge) and back.
+     let sx = |d: f32| ruler_x(d, x0, scale, page.w, rtl);
+     let s_at = |x: f32| ruler_d(x, x0, scale, page.w, rtl);
++    hp.line_segment([pos2(h.min.x, h.max.y - 0.5), pos2(h.max.x, h.max.y - 0.5)], Stroke::new(1.0, t.border));
++    // Hashcod Craft: the scale is drawn over the text area only (the margins stay plain), with larger numbers.
++    let body_end = origin + page.body.w;
+     for (d, mark) in ruler_marks(origin, page.w, (unit, div, step), scale) {
++        if d < origin - 0.01 || d > body_end + 0.01 {
++            continue;
++        }
+         let x = sx(d);
+         match mark {
+             RulerMark::Label(n) => {
+-                hp.text(pos2(x, bar.center().y), egui::Align2::CENTER_CENTER, n.abs().to_string(), regular(9.5), t.ruler_tick);
++                hp.text(pos2(x, bar.center().y), egui::Align2::CENTER_CENTER, n.abs().to_string(), regular(11.0), t.text_dim);
+             }
+             RulerMark::Tick(len) => {
+                 hp.line_segment([pos2(x, bar.center().y - len / 2.0), pos2(x, bar.center().y + len / 2.0)], Stroke::new(1.0, t.ruler_tick));
+@@ -2169,9 +2175,13 @@ fn rulers(app: &mut WordApp, ui: &mut Ui, h: Rect, v: Rect, rects: &[Rect], layo
+         }
+     }
+     // Vertical.
+-    let vp = ui.painter_at(v);
++    // Hashcod Craft: the vertical ruler sits against the page's left edge (it follows the page when it is centred or zoomed),
++    // never further left than the editor's edge; it is clipped to the area under the horizontal ruler.
++    let vp = ui.painter_at(Rect::from_min_max(pos2(v.min.x, v.min.y), pos2(h.max.x, v.max.y)));
+     let y0 = pr.min.y;
+-    let vbar = Rect::from_min_max(pos2(v.min.x + 4.0, y0), pos2(v.max.x - 3.0, y0 + page.h.min(20_000.0) * scale));
++    let vw = v.width() - 7.0;
++    let vx = (pr.min.x - 8.0 - vw).max(v.min.x + 4.0);
++    let vbar = Rect::from_min_max(pos2(vx, y0), pos2(vx + vw, y0 + page.h.min(20_000.0) * scale));
+     vp.rect_filled(vbar, 0.0, t.ruler_margin);
+     let (te, be) = (y0 + page.body.y * scale, y0 + page.body.bottom() * scale);
+     vp.rect_filled(Rect::from_min_max(pos2(vbar.min.x, te), pos2(vbar.max.x, be)), 0.0, t.ruler);
+@@ -2186,13 +2196,15 @@ fn rulers(app: &mut WordApp, ui: &mut Ui, h: Rect, v: Rect, rects: &[Rect], layo
+         if ypt > page.h.min(20_000.0) {
+             break;
+         }
+-        if ypt >= 0.0 && k % div == 0 && k != 0 {
++        if ypt < page.body.y - 0.01 || ypt > page.body.bottom() + 0.01 {
++            // The margins stay plain: the scale is drawn over the text area only.
++        } else if ypt >= 0.0 && k % div == 0 && k != 0 {
+             vp.text(
+                 pos2(vbar.center().x, y0 + ypt * scale),
+                 egui::Align2::CENTER_CENTER,
+                 (k / div * step).abs().to_string(),
+-                regular(9.5),
+-                t.ruler_tick,
++                regular(11.0),
++                t.text_dim,
+             );
+         } else if ypt >= 0.0 && k % (div / 2) == 0 {
+             let sy = y0 + ypt * scale;
 diff --git a/crates/ui-egui/src/chrome.rs b/crates/ui-egui/src/chrome.rs
 index 7e7483a..dcc6d43 100644
 --- a/crates/ui-egui/src/chrome.rs

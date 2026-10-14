@@ -1,0 +1,37 @@
+name: Sync mini neural net
+
+# Tells the platform's mini neural net that the repository moved (push to main / merged PR). The request is signed (HMAC-SHA256 over "<timestamp>.<body>")
+# with the NEURAL_WEBHOOK_SECRET Actions secret; the platform verifies it with HASHCOD_NEURAL_WEBHOOK_SECRET (same value) and rejects anything unsigned,
+# stale or replayed. Without the secret this job does nothing.
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    types: [ closed ]
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send signed repository activity
+        env:
+          NEURAL_WEBHOOK_SECRET: ${{ secrets.NEURAL_WEBHOOK_SECRET }}
+          NEURAL_WEBHOOK_URL: ${{ secrets.NEURAL_WEBHOOK_URL || 'https://hashcodcodespace.dev/api/neural/webhook' }}
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_REF: ${{ github.ref }}
+          PR_MERGED: ${{ github.event.pull_request.merged || false }}
+          DELIVERY: ${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          if [ -z "$NEURAL_WEBHOOK_SECRET" ]; then echo "NEURAL_WEBHOOK_SECRET not set: nothing sent"; exit 0; fi
+          TS=$(date +%s)
+          BODY=$(printf '{"event":"%s","ref":"%s","merged":%s}' "$EVENT_NAME" "$EVENT_REF" "$PR_MERGED")
+          SIG=$(printf '%s.%s' "$TS" "$BODY" | openssl dgst -sha256 -hmac "$NEURAL_WEBHOOK_SECRET" | sed 's/^.* //')
+          curl -sS --max-time 20 -X POST "$NEURAL_WEBHOOK_URL" \
+            -H "Content-Type: application/json" \
+            -H "X-Neural-Timestamp: $TS" \
+            -H "X-Neural-Delivery: $DELIVERY" \
+            -H "X-Neural-Signature: sha256=$SIG" \
+            --data "$BODY" || echo "notification failed (the platform may be redeploying); not blocking CI"

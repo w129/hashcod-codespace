@@ -1,0 +1,52 @@
+name: Verify mini neural net
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - neural-net.php
+      - hashcod-neural.php
+      - config/neural-topology.json
+      - components/neural-*.js
+      - router.php
+      - scripts/neural-sim.php
+      - tests/security/test-neural-net.php
+      - tests/e2e/test_neural_front.js
+      - .github/workflows/verify-neural.yml
+  push:
+    branches: [main]
+    paths:
+      - neural-net.php
+      - hashcod-neural.php
+      - config/neural-topology.json
+      - components/neural-*.js
+      - router.php
+      - scripts/neural-sim.php
+      - tests/security/test-neural-net.php
+      - tests/e2e/test_neural_front.js
+      - .github/workflows/verify-neural.yml
+
+permissions:
+  contents: read
+
+jobs:
+  neural:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: PHP syntax + unit/integration tests (maths, learning, pulses, handler, signed webhook, concurrency)
+        run: |
+          php -l neural-net.php && php -l hashcod-neural.php && php -l router.php
+          php tests/security/test-neural-net.php
+      - name: Front end in Chromium (tracker + viewer)
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.55.0
+          npx playwright install --with-deps chromium
+          node tests/e2e/test_neural_front.js

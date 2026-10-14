@@ -1,6 +1,6 @@
 {
  "title": "Changelog",
- "note": "Cada entrada lleva una imagen. «Captura real» es una captura de la plataforma en producción; «Captura de ejemplo» usa datos de muestra; «Ilustración» es una tarjeta ilustrativa del área.",
+ "note": "Cada entrada lleva una imagen. «Captura real» es una captura de la plataforma (de las herramientas, la de hoy); «Captura de ejemplo» usa datos de muestra; «Ilustración» es una tarjeta ilustrativa del área.",
  "entries": [
   {
    "date": "2026-10-14",
@@ -95,16 +95,16 @@
    "area": "Espacio de agentes",
    "title": "Nuevo Espacio de agentes",
    "text": "Proyectos, sesiones, un agente con herramientas, plan y subagentes. Usas tu propio proveedor de IA.",
-   "image": null,
-   "kind": null
+   "image": "captura-espacio-agentes.png",
+   "kind": "captura"
   },
   {
    "date": "2026-10-11",
    "area": "Empaquetador",
    "title": "Nuevo Empaquetador",
    "text": "Reúne los archivos de Files en un solo paquete para compartir contexto, al estilo Repomix.",
-   "image": null,
-   "kind": null
+   "image": "captura-empaquetador.png",
+   "kind": "captura"
   },
   {
    "date": "2026-10-11",
@@ -118,25 +118,25 @@
    "date": "2026-10-11",
    "area": "Diagramas",
    "title": "Diagramas sin IA",
-   "text": "Constructor con muchos tipos de diagrama: ER, UML, Venn, swimlane, kanban, story map, recorrido de usuario y más.",
-   "image": null,
-   "kind": null
+   "text": "Constructor que funciona sin IA (la IA es opcional) con muchos tipos de diagrama: ER, UML, Venn, swimlane, kanban, story map, recorrido de usuario y más. Exporta a HTML, SVG o PNG.",
+   "image": "captura-diagramas.png",
+   "kind": "captura"
   },
   {
    "date": "2026-10-11",
    "area": "drawDB",
    "title": "drawDB con Compartir y Versiones",
    "text": "Comparte y versiona tus diagramas de bases de datos y guarda una copia en Files.",
-   "image": null,
-   "kind": null
+   "image": "captura-drawdb.png",
+   "kind": "captura"
   },
   {
    "date": "2026-10-10",
    "area": "Cuaderno de IA",
    "title": "Cuaderno de IA",
    "text": "Cuaderno para escribir con IA usando tu propia clave de proveedor, sellada y con caducidad.",
-   "image": null,
-   "kind": null
+   "image": "captura-cuaderno-ia.png",
+   "kind": "captura"
   },
   {
    "date": "2026-10-10",

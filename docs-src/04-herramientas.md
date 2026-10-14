@@ -10,15 +10,23 @@ slug: herramientas
 
 ## Cuaderno de IA
 
-Un cuaderno para escribir con ayuda de un modelo de IA **con tu propia clave de proveedor**: la validas una vez, se guarda sellada en tu navegador y caduca a los 30 minutos desde el último uso. Es la primera herramienta del Toolbook y requiere el periodo Pro.
+![Cuaderno de IA: proveedor, modelo, clave de API y fuentes de Files](img/captura-cuaderno-ia.png)
+
+Un cuaderno para **preguntar a una IA sobre tus propios archivos**. Eliges el **proveedor** (por ejemplo, Anthropic), el **modelo** y pegas **tu clave de API**; marcas la autorización de envío y pulsas *Validar y guardar clave*. La clave se cifra y se guarda **30 minutos en tu navegador** y no se muestra de nuevo; las llamadas consumen **tu** cuota del proveedor.
+
+Después eliges hasta **8 fuentes de Files** y usas atajos como *Resumen*, *Puntos clave*, *Guía de estudio* y *Glosario*, o escribes tu pregunta abajo. Requiere el periodo Pro.
 
 ## drawDB
 
-Editor visual de **bases de datos** (esquemas y relaciones). Incluye *Compartir* y *Versiones* propios y puede guardar una copia en **Files**. Está disponible para cualquier periodo activo, gratis o Pro.
+![drawDB: tablas, relaciones y barra de herramientas del diagrama](img/captura-drawdb.png)
+
+Editor visual de **diagramas de bases de datos**: tablas, vistas y relaciones, con *Archivo*, *Editar*, *Ver*, *Configuración* y *Ayuda*. Tus diagramas **se guardan en tu navegador**; *Copia en Files* los lleva a tu cuenta (web y escritorio) y *Restaurar copia* los recupera. Incluye **Compartir** y se puede abrir en una pestaña nueva. Se ejecuta **sin conexiones externas**. Es software libre (licencia AGPL-3.0), con el código fuente de esta versión enlazado al pie. Está disponible para cualquier periodo activo, gratis o Pro.
 
 ## Diagramas
 
-Constructor de diagramas **sin IA** con muchos tipos: ER, esquema de base de datos, clases UML, Venn, vistas explosionadas y axonométricas, swimlane, despliegue, anidados, matriz de seguridad, kanban, story map y recorrido de usuario.
+![Diagramas: tipo de diagrama, tema, nodos y vista previa](img/captura-diagramas.png)
+
+Constructor de diagramas **que funciona sin IA**: eliges un *tipo de diagrama* (por ejemplo, Arquitectura), un tema (*Claro*, *Oscuro* o *Editorial*), rellenas título, nodos y conexiones, y ves la **vista previa** al instante (zoom 100, 75 o 50 %). Hay pestañas para *Construir*, *Crear con IA (opcional)*, *Galería* y *Editor*. Puedes exportar a **HTML, SVG o PNG** o **publicarlo en Files**. Hay muchos tipos: ER, esquema de base de datos, clases UML, Venn, explotado y axonométrico, swimlane, despliegue, anidado, matriz de seguridad, kanban, story map y recorrido de usuario. Se basa en la skill *diagram-design* (licencia MIT, de Cathryn Lavery).
 
 ## Backend
 
@@ -26,11 +34,15 @@ Panel con el **estado en vivo** del backend de tu espacio y ejecución de tareas
 
 ## Empaquetador
 
-Reúne los archivos de **Files** en un único paquete, pensado para compartir contexto con una IA o con otras personas (estilo *Repomix*).
+![Empaquetador: archivos de Files, formato y opciones](img/captura-empaquetador.png)
+
+Reúne **archivos de Files** en un único documento pensado para dárselo a una IA (inspirado en *Repomix*, licencia MIT). Eliges el **formato** (por ejemplo, XML) y opciones: quitar comentarios, comprimir código (solo estructura), quitar líneas vacías, numerar líneas y **ocultar secretos** (claves, tokens y contraseñas; viene activado). Puedes añadir instrucciones para la IA. Verás el tamaño en **tokens** (una estimación: unos 4 caracteres por token) y los secretos encontrados. Cada archivo pide su código y **se lee en tu navegador: nada se sube**.
 
 ## Espacio de agentes
 
-Proyectos y sesiones con un **agente con herramientas**, plan y subagentes. Usas tu propio proveedor de IA: tú pagas tu uso.
+![Espacio de agentes: sesiones, proyectos, archivos y chat con el agente](img/captura-espacio-agentes.png)
+
+Un espacio de trabajo con **proyectos** y **sesiones**, un **agente con herramientas** (modo *Agente*, *Auto*), un panel de **archivos** del proyecto y **planificación**. Eliges el modelo en la parte inferior. Usas tu propio proveedor de IA: tú pagas tu uso. Está basado en *PI-Desktop*.
 
 ## Hashcod Bash
 

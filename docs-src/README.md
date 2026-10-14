@@ -11,4 +11,4 @@ php tests/security/test-docs-site.php
 - Cada página empieza con un encabezado `--- title / description / slug ---`. El Markdown admite títulos, listas, tablas, citas, código, imágenes y enlaces; el HTML crudo se escapa.
 - Cada entrada del changelog necesita imagen. Sin `image` se genera una **ilustración** (tarjeta SVG); con `kind: "captura"` es una captura real; con `"ejemplo"`, una captura con datos de muestra.
 - Se sirve en `/docs` y `/docs/<página>` (router.php, sin periodo de plataforma, CSP estricta y sin JavaScript).
-- Capturas reales: se obtienen de producción con Chromium (la política de uso debe aceptarse a mano la primera vez); las de herramientas internas aún faltan.
+- Capturas reales: se obtienen de producción con Chromium (la política de uso debe aceptarse a mano la primera vez); hay capturas reales de Cuaderno de IA, Diagramas, drawDB, Empaquetador y Espacio de agentes; faltan Backend, Hashcod Bash, Constructor visual, Escáner OCR y Vision.

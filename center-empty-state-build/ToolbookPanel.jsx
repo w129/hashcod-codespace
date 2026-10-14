@@ -30,7 +30,7 @@ export const TOOLS = {
   '2-3': { label: 'Hashcod Bash', Icon: BashIcon, event: 'hashcod:bash-open', warm: warmBash },
   '2-4': { label: 'Constructor visual', Icon: BuilderIcon, event: 'hashcod:builder-open' },
   '3-1': { label: 'Escáner OCR', Icon: OcrIcon, event: 'hashcod:ocr-open' },
-  '3-2': { label: 'Typora Craft', Icon: WordcraftIcon, event: 'hashcod:wordcraft-open' },
+  '3-2': { label: 'Hashcod Craft', Icon: WordcraftIcon, event: 'hashcod:wordcraft-open' },
 };
 
 // Tools register the slots they occupy with `HashcodToolbook.setFilled(['1-1', ...])` (or by dispatching

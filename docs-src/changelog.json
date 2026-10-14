@@ -5,7 +5,7 @@
   {
    "date": "2026-10-14",
    "area": "Toolbook",
-   "title": "Typora Craft: procesador de textos",
+   "title": "Hashcod Craft: procesador de textos",
    "text": "Nuevo círculo 10 del Toolbook: un procesador de textos con cinta de opciones, estilos, navegación por encabezados, control de cambios y archivos .docx. Funciona en tu navegador (WebAssembly) y tus documentos no salen de tu equipo.",
    "image": "captura-wordcraft.png",
    "kind": "captura"

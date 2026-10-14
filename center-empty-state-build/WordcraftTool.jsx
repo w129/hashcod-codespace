@@ -17,7 +17,7 @@ export default function WordcraftTool({ onClose }) {
     return () => { alive = false; document.body.style.overflow = previous; };
   }, []);
   return createPortal(<div id="d5WordcraftTool" className="hwc-frame-shell" role="dialog" aria-modal="true" aria-label="Typora Craft">
-    <div className="hwc-bar"><span className="hwc-title"><span className="hwc-logo"><WordcraftIcon /></span>Typora Craft</span><button type="button" className="hwc-frame-close" aria-label="Cerrar" onClick={onClose}>×</button></div>
+    <div className="hwc-bar"><span className="hwc-title"><span className="hwc-logo"><WordcraftIcon /></span><span className="hwc-word">Typora{' '}<b>Craft</b></span></span><button type="button" className="hwc-frame-close" aria-label="Cerrar" onClick={onClose}>×</button></div>
     {state === 'ready' && <iframe className="hwc-frame" title="Typora Craft" src={APP} sandbox="allow-scripts allow-same-origin allow-downloads allow-modals allow-popups" allow="clipboard-read; clipboard-write" />}
     {state === 'loading' && <p className="hwc-frame-note" role="status">Cargando…</p>}
     {state === 'pro' && <p className="hwc-frame-note" role="alert">Inicia la sesión en la plataforma (Entrar Gratis) para usar Typora Craft.</p>}

@@ -85,6 +85,7 @@ jobs:
           php tests/security/test-secrets-shared.php
           php tests/security/test-user-state-shared.php
           php tests/security/test-neural-net.php
+          php tests/security/test-ai-spend-guard.php
           php tests/test_constancia.php
           php tests/test_constancia_store.php
           php tests/test_constancia_ledger_anchor.php

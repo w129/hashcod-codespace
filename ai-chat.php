@@ -557,6 +557,12 @@ function aiChatComplete($providerId, $prompt, $noteContext = '') {
     }
 
     $auth = aiChatGetProviderAuth($session, $providerId);
+    // Server keys (env_*) are the owner's money: daily quotas and a kill switch (ai-spend-guard.php). The user's own OAuth/API key is not counted.
+    if (strpos((string)($auth['auth_method'] ?? ''), 'env_') === 0) {
+        require_once __DIR__ . '/ai-spend-guard.php';
+        $quota = aiSpendGuard('aichat');
+        if ($quota !== null) return ['ok' => false, 'error' => $quota['error'], 'code' => $quota['code'], 'retry_after' => $quota['retry_after'], 'provider' => $providerId];
+    }
     $userContent = $prompt;
     if (trim((string)$noteContext) !== '') {
         $userContent = "Contexto de la nota (selección/alrededor):\n" . mb_substr(trim($noteContext), 0, 4000)

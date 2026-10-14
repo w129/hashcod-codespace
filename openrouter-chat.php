@@ -183,6 +183,14 @@ if (function_exists('securityRateAllowSliding')) {
     }
 }
 
+// The OpenRouter key is the owner's: daily quotas per user and in total, plus a kill switch (ai-spend-guard.php).
+require_once __DIR__ . '/ai-spend-guard.php';
+$quota = aiSpendGuard('openrouter');
+if ($quota !== null) {
+    header('Retry-After: ' . (int)$quota['retry_after']);
+    openrouterChatJson(429, ['ok' => false, 'error' => $quota['error'], 'code' => $quota['code'], 'retry_after' => (int)$quota['retry_after']]);
+}
+
 if (function_exists('securityReadJsonBody')) {
     $read = securityReadJsonBody(32768);
     if (empty($read['ok'])) {

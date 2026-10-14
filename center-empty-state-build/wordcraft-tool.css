@@ -1,10 +1,7 @@
 .hwc-frame-shell{position:fixed;inset:0;z-index:2147483000;background:#e6e6e6;display:flex;flex-direction:column}
 .hwc-bar{--u:clamp(14px,2.4vmin,22px);flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:calc(var(--u)*.45) calc(var(--u)*.6) calc(var(--u)*.45) calc(var(--u)*.8);background:#fff;color:#000;border-bottom:1px solid #e4e4e0;font:400 var(--u)/1 Poppins,Inter,system-ui,sans-serif}
 .hwc-title{display:inline-flex;align-items:center;gap:calc(var(--u)*.55);min-width:0}
-.hwc-logo{display:inline-flex;flex:0 0 auto;width:calc(var(--u)*2);height:calc(var(--u)*2);color:#000}
-.hwc-logo svg{width:100%;height:100%;display:block}
-.hwc-word{font-size:calc(var(--u)*1.5);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hwc-word b{font-weight:800}
+.hwc-lockup{display:block;height:calc(var(--u)*2.1);width:auto;max-width:100%;color:#000}
 .hwc-frame{flex:1 1 auto;width:100%;border:0;background:#e6e6e6}
 .hwc-frame-note{color:#3f3f3a;font:14px system-ui,sans-serif;margin:0;padding:24px;text-align:center}
 .hwc-frame-close{flex:0 0 auto;width:calc(var(--u)*1.7);height:calc(var(--u)*1.7);border-radius:8px;border:1px solid #d4d4cf;background:#fff;color:#000;font:calc(var(--u)*1.3)/1 system-ui,sans-serif;cursor:pointer}

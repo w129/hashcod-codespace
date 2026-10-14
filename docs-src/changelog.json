@@ -47,16 +47,16 @@
    "area": "Hashcod Bash",
    "title": "Agente local opcional",
    "text": "Si quieres, la terminal puede ejecutar en tu equipo mediante un agente local que se empareja con un token y solo escucha en tu máquina.",
-   "image": null,
-   "kind": null
+   "image": "captura-hashcod-bash.png",
+   "kind": "captura"
   },
   {
    "date": "2026-10-13",
    "area": "Escáner OCR",
    "title": "OCR con PDF, cámara y 14 idiomas",
    "text": "El escáner lee PDF, usa la cámara en vivo y genera una capa de texto Unicode en 14 idiomas.",
-   "image": null,
-   "kind": null
+   "image": "captura-escaner-ocr.png",
+   "kind": "captura"
   },
   {
    "date": "2026-10-13",
@@ -79,8 +79,8 @@
    "area": "Constructor visual",
    "title": "Constructor sin las limitaciones antiguas",
    "text": "Paleta de más de 45 elementos y secciones, incrustados de vídeo y mapas permitidos, modo de prueba y enlaces de revisión con comentarios.",
-   "image": null,
-   "kind": null
+   "image": "captura-constructor-visual.png",
+   "kind": "captura"
   },
   {
    "date": "2026-10-12",

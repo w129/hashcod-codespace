@@ -46,15 +46,21 @@ Un espacio de trabajo con **proyectos** y **sesiones**, un **agente con herramie
 
 ## Hashcod Bash
 
-Un **Bash real** (con *bash-it*) dentro de una **máquina virtual Linux que corre en tu pestaña del navegador**: tus comandos no se ejecutan en el servidor. Si quieres ejecutar en tu propio equipo, hay un **agente local opcional**: se empareja con un token y solo escucha en tu equipo.
+![Hashcod Bash arrancando: un Bash real dentro de una máquina Linux en tu pestaña](img/captura-hashcod-bash.png)
+
+Un **Bash real (Bash 5 con bash-it)** que se ejecuta en una **máquina Linux dentro de tu pestaña del navegador**: los comandos **no tienen acceso a la plataforma** ni se ejecutan en el servidor. La primera vez se descargan unos **25 MB**, que se guardan en caché para que las siguientes aperturas sean rápidas. Si prefieres ejecutar en tu propio equipo, hay un **agente local opcional**: se empareja con un token y solo escucha en tu máquina.
 
 ## Constructor visual
 
-Constructor de **sitios sin código**: paleta de más de 45 elementos y secciones, incrustados de vídeo y mapas (solo de orígenes permitidos), modo de prueba y enlaces de revisión con comentarios. Se guarda bajo tu cuota de almacenamiento.
+![Constructor visual: páginas, paleta de elementos, vista previa y panel de la página](img/captura-constructor-visual.png)
+
+Constructor de **sitios web sin código**. A la izquierda eliges qué **añadir** (secciones, contenedores, 2, 3 o 4 columnas, pestañas, carrusel, títulos, párrafos, enlaces, botones, imágenes y más de 45 elementos y secciones), consultas la **estructura** y el **diseño**. En el centro ves la página y puedes cambiar entre **escritorio, tablet y móvil**; a la derecha editas el **contenido, el estilo y las opciones avanzadas** del elemento seleccionado. Arriba tienes **Probar**, deshacer y rehacer, **Versiones**, **Compartir**, **Comentarios** (enlaces de revisión) y **Publicar**. El trabajo se **guarda en la nube** como borrador y cuenta contra tu cuota de almacenamiento (la barra inferior muestra lo usado, por ejemplo 0,01 MiB de 10 MiB). Los vídeos y mapas incrustados solo admiten orígenes permitidos.
 
 ## Escáner OCR
 
-Lee **PDF** y usa la **cámara en vivo**; genera una capa de texto Unicode y reconoce **14 idiomas**.
+![Escáner OCR: añadir páginas, reconocer y descargar un PDF con texto seleccionable](img/captura-escaner-ocr.png)
+
+Convierte **fotos y escaneos de páginas en un PDF con texto seleccionable** en tres pasos: **añade páginas** (elige imágenes o un PDF, usa la **cámara en vivo** o una **foto con el móvil**; también puedes pegar con *Ctrl* + *V*), **reconoce** y **descarga**. Admite hasta **40 páginas** (imágenes de 25 MB, PDF de 60 MB) y **reconoce 14 idiomas**. Usa **Tesseract OCR** (Apache-2.0) compilado a WebAssembly: las imágenes, el texto y el PDF **se quedan en tu navegador y nada sale de tu equipo**.
 
 ## Vision
 

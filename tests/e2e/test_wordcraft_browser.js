@@ -41,11 +41,12 @@ function pdfText(file) {
     // --- Toolbook circle 10 opens it in a FREE period
     const slot = '.htb-slot--tool[data-slot="3-2"]';
     await page.waitForSelector(slot, { timeout: 20000 });
-    assert.equal(await page.getAttribute(slot, 'aria-label'), 'Abrir WordCraft');
+    assert.equal(await page.getAttribute(slot, 'aria-label'), 'Abrir Typora Craft');
     let proRequired = false; await page.exposeFunction('markProRequired', () => { proRequired = true; });
     await page.evaluate(() => window.addEventListener('hashcod:pro-required', () => window.markProRequired()));
     await page.click(slot); await page.waitForSelector('#d5WordcraftTool iframe');
-    assert.equal(proRequired, false, 'a FREE period opens WordCraft');
+    assert.equal(proRequired, false, 'a FREE period opens Typora Craft');
+    assert.equal((await page.locator('#d5WordcraftTool .hwc-title').innerText()).trim(), 'Typora Craft'); assert.equal(await page.locator('#d5WordcraftTool .hwc-logo svg').count(), 1, 'the bar carries the icon');
     const f = page.frameLocator('#d5WordcraftTool iframe');
     await f.locator('#wordcraft_canvas').waitFor({ timeout: 20000 });
     await page.waitForFunction(() => { const fr = document.querySelector('#d5WordcraftTool iframe'); return fr && !fr.contentDocument.getElementById('wordcraft_loading'); }, null, { timeout: 120000 });

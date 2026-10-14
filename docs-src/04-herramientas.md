@@ -30,7 +30,11 @@ Constructor de diagramas **que funciona sin IA**: eliges un *tipo de diagrama* (
 
 ## Backend
 
-Panel con el **estado en vivo** del backend de tu espacio y ejecución de tareas (comprobación de salud, tareas diferidas y programadas).
+![Backend: estado de los servicios y tareas programadas](img/captura-backend.png)
+
+Un panel con el **estado en vivo** del servidor. Muestra si están **operativos** el almacenamiento, el espacio en disco, la base de constancias, la criptografía y las copias externas, con el tiempo de respuesta de cada comprobación; puedes **actualizar a mano** o dejar la actualización cada 15 segundos. Los componentes obligatorios ponen el servidor en «no disponible» si fallan; los opcionales solo lo dejan «degradado». También enlaza las **comprobaciones de salud** públicas (`/health/live`, `/health/ready` y `/health/startup`).
+
+Más abajo están las **tareas programadas** (por ejemplo, vaciar la cola de copias externas de las constancias o borrar vistas previas de diagramas caducadas), con un botón **Ejecutar ahora** en cada una. Usa patrones de Farm.js (MIT): `after()`, health y cron, implementados en PHP.
 
 ## Empaquetador
 
@@ -66,9 +70,15 @@ Convierte **fotos y escaneos de páginas en un PDF con texto seleccionable** en 
 
 Cámara con detección de objetos, tabla de registro y grabación.
 
-## Analizador de PDF y formularios PSOT
+## Formularios PSOT
 
-El analizador extrae contenido de PDF y puede publicar el resultado en **Files**. La biblioteca PSOT ofrece **100 formularios PDF** con vista previa y descarga.
+![Formularios PSOT: 100 formularios por categoría con vista previa y descarga en PDF](img/captura-formularios-psot.png)
+
+Una biblioteca de **100 formularios rellenables** de Hashcod, con buscador y vista previa. Están agrupados por categorías: *Cuenta de usuario* (2), *Identidad y llaves* (10), *Consentimientos y políticas* (12), *Autoría y declaraciones* (12), *Modelos, datasets y prompts* (18), *Bitácora y trazabilidad* (12), *Licencias y cesiones* (12), *Verificación y disputas* (12) y *Privacidad, seguridad y auditoría* (10). Se ven en pantalla tal como son y se **descargan en PDF**.
+
+## Analizador de PDF
+
+Extrae el contenido de un PDF y puede publicar el resultado en **Files**.
 
 ## Files
 

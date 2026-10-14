@@ -111,8 +111,8 @@
    "area": "Backend",
    "title": "Herramienta Backend",
    "text": "Estado en vivo del backend de tu espacio y ejecución de tareas, con comprobación de salud y tareas programadas.",
-   "image": null,
-   "kind": null
+   "image": "captura-backend.png",
+   "kind": "captura"
   },
   {
    "date": "2026-10-11",
@@ -143,8 +143,8 @@
    "area": "Vision",
    "title": "Vision, analizador de PDF y formularios PSOT",
    "text": "Cámara con detección de objetos, análisis de PDF que se publica en Files y biblioteca de 100 formularios PSOT.",
-   "image": null,
-   "kind": null
+   "image": "captura-formularios-psot.png",
+   "kind": "captura"
   },
   {
    "date": "2026-10-10",

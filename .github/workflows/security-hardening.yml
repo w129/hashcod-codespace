@@ -102,6 +102,7 @@ jobs:
         run: |
           php tests/security/test-abuse-gate.php
           php tests/security/test-abuse-gate-nn.php
+          php tests/security/test-abuse-gate-visits.php
 
       - name: Verify entry gate across replicas (real Redis, separate processes)
         run: php tests/security/test-abuse-gate-replicas.php

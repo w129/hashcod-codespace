@@ -27,6 +27,10 @@ switch ($cmd) {
         $c = gateCalibrate((int)($argv[2] ?? 7)); echo json_encode($c, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) . "\n"; break;
     case 'promote-check':
         $v = gatePromoteCheck(); echo json_encode($v, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) . "\n"; exit($v['ready'] ? 0 : 1);
+    case 'visits':
+        foreach (gateRecentVisits((int)($argv[2] ?? 30)) as $r) printf("%s  %-9s %3d  %d  %4dms  %s  %-6s %s  %s\n", date('c', $r['at']), $r['action'], $r['score'], $r['status'], $r['duration_ms'], $r['instance'], $r['data']['ua'] ?? '?', $r['data']['path'] ?? '', $r['ip_hash']);
+        break;
+    case 'visits-summary': echo json_encode(gateVisitSummary((int)($argv[2] ?? 1)), JSON_PRETTY_PRINT) . "\n"; break;
     case 'purge': echo gatePurge() . " registros antiguos eliminados.\n"; break;
-    default: echo "Uso: php scripts/gate.php report|explain <ip>|allow <ip> [seg]|unban <ip>|purge|cobit|metrics|calibrate [dias]|promote-check\n";
+    default: echo "Uso: php scripts/gate.php report|explain <ip>|allow <ip> [seg]|unban <ip>|purge|cobit|metrics|calibrate [dias]|promote-check|visits [n]|visits-summary [dias]\n";
 }

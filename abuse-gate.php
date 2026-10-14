@@ -15,6 +15,7 @@
  * platform's own proxy). A failure inside the gate never blocks a visitor (fail-open).
  */
 require_once __DIR__ . '/cache.php';
+require_once __DIR__ . '/shared-kv.php';   // decision/visit logs go to PostgreSQL (shared by every replica) when it is configured
 
 const GATE_RULES_FILE = __DIR__ . '/config/abuse-gate-rules.json';
 
@@ -262,6 +263,7 @@ function gateEnter(string $ip, string $uri, string $mode = 'web', ?string $ua = 
             }
         }
         $dec['mode'] = $gm; $dec['enforce'] = $gm === 'enforce';
+        gateVisitStart($h, $dec, $uri, $mode, $ua);
         return $dec;
     } catch (Throwable $e) { error_log('abuse gate: ' . $e->getMessage()); gateMetric('errors'); return null; }
 }
@@ -278,14 +280,16 @@ function gateLogFile(): string { $d = __DIR__ . '/data_storage/security/gate'; i
 function gatePdo(): ?PDO {
     if (!function_exists('sharedKvEnabled') || !sharedKvEnabled()) return null;
     $pdo = sharedKvPdo();
-    if ($pdo->query("SELECT to_regclass('schema_meta')")->fetchColumn() !== null && $pdo->query("SELECT v FROM schema_meta WHERE k='gate'")->fetchColumn() === '1') return $pdo;
+    if ($pdo->query("SELECT to_regclass('schema_meta')")->fetchColumn() !== null && $pdo->query("SELECT v FROM schema_meta WHERE k='gate'")->fetchColumn() === '2') return $pdo;
     $pdo->exec('SELECT pg_advisory_lock(727004)');
     try {
         $pdo->exec('CREATE TABLE IF NOT EXISTS schema_meta (k TEXT PRIMARY KEY, v TEXT NOT NULL)');
-        if ($pdo->query("SELECT v FROM schema_meta WHERE k='gate'")->fetchColumn() !== '1') {
+        if ($pdo->query("SELECT v FROM schema_meta WHERE k='gate'")->fetchColumn() !== '2') {
+            $pdo->exec('CREATE TABLE IF NOT EXISTS gate_visits (id BIGSERIAL PRIMARY KEY, at BIGINT NOT NULL, ip_hash TEXT NOT NULL, visit_id TEXT NOT NULL, instance TEXT NOT NULL, action TEXT NOT NULL, score INTEGER NOT NULL, status INTEGER NOT NULL, duration_ms INTEGER NOT NULL, data TEXT NOT NULL);
+                CREATE INDEX IF NOT EXISTS gate_visits_at ON gate_visits (at); CREATE INDEX IF NOT EXISTS gate_visits_ip ON gate_visits (ip_hash, at)');
             $pdo->exec('CREATE TABLE IF NOT EXISTS gate_decisions (id BIGSERIAL PRIMARY KEY, at BIGINT NOT NULL, ip_hash TEXT NOT NULL, action TEXT NOT NULL, score INTEGER NOT NULL, mode TEXT NOT NULL, kind TEXT NOT NULL, reasons TEXT NOT NULL);
                 CREATE INDEX IF NOT EXISTS gate_decisions_at ON gate_decisions (at)');
-            $pdo->exec("INSERT INTO schema_meta (k, v) VALUES ('gate', '1') ON CONFLICT (k) DO UPDATE SET v = excluded.v");
+            $pdo->exec("INSERT INTO schema_meta (k, v) VALUES ('gate', '2') ON CONFLICT (k) DO UPDATE SET v = excluded.v");
         }
     } finally { $pdo->exec('SELECT pg_advisory_unlock(727004)'); }
     return $pdo;
@@ -309,7 +313,8 @@ function gateLog(string $hash, array $dec, string $mode, string $kind): void {
 function gatePurge(?array $rules = null): int {
     $cut = time() - (int)(($rules ?? gateRules())['retention_days'] ?? 30) * 86400; $n = 0;
     try { if ($pdo = gatePdo()) { $st = $pdo->prepare('DELETE FROM gate_decisions WHERE at < ?'); $st->execute([$cut]); $n += $st->rowCount(); } } catch (Throwable $e) { error_log('abuse gate purge: ' . $e->getMessage()); }
-    foreach ([gateLogFile(), gateLogFile() . '.1'] as $f) {
+    try { if ($pdo = gatePdo()) { $st = $pdo->prepare('DELETE FROM gate_visits WHERE at < ?'); $st->execute([$cut]); $n += $st->rowCount(); } } catch (Throwable $e) { error_log('abuse gate purge visits: ' . $e->getMessage()); }
+    foreach ([gateLogFile(), gateLogFile() . '.1', gateVisitsFile(), gateVisitsFile() . '.1'] as $f) {
         if (!is_file($f)) continue;
         $keep = []; foreach (file($f, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [] as $line) { $r = json_decode($line, true); if (is_array($r) && ($r['at'] ?? 0) >= $cut) $keep[] = $line; else $n++; }
         @file_put_contents($f, $keep ? implode("\n", $keep) . "\n" : '', LOCK_EX);
@@ -383,4 +388,97 @@ function gatePromoteCheck(?array $metrics = null, ?array $calibration = null): a
     $ready = !in_array(false, array_column($checks, 0), true);
     return ['ready' => $ready, 'mode' => gateMode(), 'checks' => array_map(fn($c) => ['ok' => $c[0], 'value' => $c[1]], $checks),
         'verdict' => $ready ? 'Cumple los criterios: puedes pasar a enforce (L8_ABUSE_GATE=enforce) y vigilar metrics 48 h.' : 'No cumple todos los criterios: seguir en observe.'];
+}
+
+/* ------------------------------------------------------------ visit trace: one record per visit, with how the platform behaved ------------------------------------------------------------ */
+
+/** L8_GATE_TRACE = all (default: every visit) | sample (1 in 20) | off. A "visit" starts when an IP shows up after 30 minutes of silence. */
+function gateTraceMode(): string {
+    $m = strtolower((string)getenv('L8_GATE_TRACE'));
+    return in_array($m, ['off', 'sample', 'all'], true) ? $m : 'all';
+}
+
+function gateVisitsFile(): string { return dirname(gateLogFile()) . '/visits.jsonl'; }
+
+/** Path without query string, at most 2 segments, anything that looks like an id/token replaced: enough to know WHERE a visit entered, never WHAT it carried. */
+function gateNormPath(string $uri): string {
+    $path = (string)(parse_url($uri, PHP_URL_PATH) ?? '/');
+    $seg = array_slice(array_values(array_filter(explode('/', $path), fn($x) => $x !== '')), 0, 2);
+    $seg = array_map(fn($x) => preg_match('/^[0-9]+$|^[0-9a-f-]{16,}$|[A-Za-z0-9_-]{24,}/i', $x) ? ':id' : substr(preg_replace('/[^A-Za-z0-9._-]/', '', $x), 0, 30), $seg);
+    return '/' . implode('/', $seg);
+}
+
+/** Coarse client family. The full User-Agent string is never stored. */
+function gateUaFamily(?string $ua): string {
+    $ua = (string)$ua;
+    if ($ua === '') return 'empty';
+    if (preg_match('/bot|crawl|spider|slurp|facebookexternalhit|headless/i', $ua)) return 'bot';
+    if (preg_match('/curl|wget|python|go-http|java\/|okhttp|libwww|httpclient|node-fetch|axios|postman/i', $ua)) return 'script';
+    if (preg_match('/edg\//i', $ua)) return 'edge';
+    if (preg_match('/firefox|fxios/i', $ua)) return 'firefox';
+    if (preg_match('/chrome|crios|chromium/i', $ua)) return 'chrome';
+    if (preg_match('/safari/i', $ua)) return 'safari';
+    return 'other';
+}
+
+/** Called from gateEnter for every judged request; records only the FIRST request of a visit (the entry), completing it at the end of the request. */
+function gateVisitStart(string $hash, array $dec, string $uri, string $kind, ?string $ua): void {
+    try {
+        $tm = gateTraceMode();
+        if ($tm === 'off') return;
+        $key = "g:visit:$hash";
+        if (l8CacheGet($key) !== null) { l8CacheSet($key, 1, 1800); return; }   // same visit: slide the 30-minute window, record nothing more
+        l8CacheSet($key, 1, 1800);
+        if ($tm === 'sample' && random_int(1, 20) !== 1) return;
+        $neural = null; foreach ($dec['reasons'] as $r) if (($r['id'] ?? '') === 'neural_score') $neural = $r['value'] ?? null;
+        $ctx = ['hash' => $hash, 'visit' => bin2hex(random_bytes(6)), 'at' => time(), 'action' => $dec['action'], 'score' => (int)$dec['score'],
+            'data' => ['mode' => $dec['mode'] ?? '', 'kind' => $kind === 'api' ? 'api' : 'page', 'path' => gateNormPath($uri), 'ua' => gateUaFamily($ua),
+                'reasons' => array_map(fn($r) => ['id' => $r['id'], 'points' => $r['points']], $dec['reasons']), 'nn' => is_array($neural) ? ['p' => $neural['p'] ?? null, 'shadow' => $neural['shadow'] ?? null, 'x' => $neural['x'] ?? null] : null,
+                'gate_ms' => round((microtime(true) - (float)($_SERVER['REQUEST_TIME_FLOAT'] ?? microtime(true))) * 1000, 2)]];
+        register_shutdown_function('gateVisitFinish', $ctx);
+    } catch (Throwable $e) { error_log('abuse gate visit: ' . $e->getMessage()); }
+}
+
+/** End of the entry request: adds how the platform behaved (status, time, memory, which shared services were on) and stores the record. Never throws. */
+function gateVisitFinish(array $ctx): void {
+    try {
+        $start = (float)($_SERVER['REQUEST_TIME_FLOAT'] ?? microtime(true));
+        $status = (int)(http_response_code() ?: 200); $ms = (int)round((microtime(true) - $start) * 1000);
+        $d = $ctx['data'] + ['mem_mb' => round(memory_get_peak_usage(true) / 1048576, 1), 'redis' => function_exists('sharedStateConfigured') && sharedStateConfigured(), 'pg' => function_exists('sharedKvEnabled') && sharedKvEnabled(),
+            'workers' => (int)getenv('L8_PHP_WORKERS') ?: 1, 'php' => PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION];
+        $inst = substr(hash('sha256', (string)gethostname()), 0, 8);
+        $pdo = null; try { $pdo = gatePdo(); } catch (Throwable $e) { error_log('abuse gate visit (pg): ' . $e->getMessage()); }
+        if ($pdo) { $pdo->prepare('INSERT INTO gate_visits (at, ip_hash, visit_id, instance, action, score, status, duration_ms, data) VALUES (?,?,?,?,?,?,?,?,?)')
+            ->execute([$ctx['at'], $ctx['hash'], $ctx['visit'], $inst, $ctx['action'], $ctx['score'], $status, $ms, json_encode($d, JSON_UNESCAPED_UNICODE)]); return; }
+        $f = gateVisitsFile();
+        if (is_file($f) && filesize($f) > 5 * 1048576) @rename($f, $f . '.1');
+        @file_put_contents($f, json_encode(['at' => $ctx['at'], 'ip_hash' => $ctx['hash'], 'visit_id' => $ctx['visit'], 'instance' => $inst, 'action' => $ctx['action'], 'score' => $ctx['score'], 'status' => $status, 'duration_ms' => $ms, 'data' => $d], JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX);
+        @chmod($f, 0600);
+    } catch (Throwable $e) { error_log('abuse gate visit finish: ' . $e->getMessage()); }
+}
+
+/** @return array[] newest first: at, ip_hash, visit_id, instance, action, score, status, duration_ms, data(array) */
+function gateRecentVisits(int $limit = 50, int $sinceSeconds = 86400): array {
+    $since = time() - $sinceSeconds; $limit = max(1, min(5000, $limit));
+    try {
+        if ($pdo = gatePdo()) {
+            $st = $pdo->prepare('SELECT at, ip_hash, visit_id, instance, action, score, status, duration_ms, data FROM gate_visits WHERE at >= ? ORDER BY id DESC LIMIT ' . $limit); $st->execute([$since]);
+            return array_map(fn($r) => ['data' => json_decode($r['data'], true) ?: []] + $r, $st->fetchAll());
+        }
+    } catch (Throwable $e) { error_log('abuse gate visits report: ' . $e->getMessage()); }
+    $rows = [];
+    foreach (array_reverse(is_file(gateVisitsFile()) ? (file(gateVisitsFile(), FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: []) : []) as $line) {
+        $r = json_decode($line, true); if (is_array($r) && $r['at'] >= $since) $rows[] = $r; if (count($rows) >= $limit) break;
+    }
+    return $rows;
+}
+
+/** How the platform behaved at entry: counts by outcome and kind, latency percentiles, server errors, per instance. */
+function gateVisitSummary(int $days = 1): array {
+    $rows = gateRecentVisits(5000, $days * 86400); $n = count($rows);
+    $ms = array_map(fn($r) => (int)$r['duration_ms'], $rows); sort($ms); $q = fn($p) => $ms ? $ms[(int)floor((count($ms) - 1) * $p)] : 0;
+    $by = fn($f) => array_count_values(array_map($f, $rows));
+    return ['visits' => $n, 'p50_ms' => $q(.5), 'p95_ms' => $q(.95), 'max_ms' => $ms ? end($ms) : 0,
+        'server_errors' => count(array_filter($rows, fn($r) => (int)$r['status'] >= 500)), 'client_errors' => count(array_filter($rows, fn($r) => (int)$r['status'] >= 400 && (int)$r['status'] < 500)),
+        'by_action' => $by(fn($r) => $r['action']), 'by_instance' => $by(fn($r) => $r['instance']), 'by_client' => $by(fn($r) => $r['data']['ua'] ?? '?'), 'by_kind' => $by(fn($r) => $r['data']['kind'] ?? '?')];
 }

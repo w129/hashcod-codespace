@@ -34,6 +34,10 @@
     {
      "type": "doc",
      "ref": "ABUSE_GATE.md"
+    },
+    {
+     "type": "function",
+     "ref": "gateUaFamily"
     }
    ]
   },
@@ -532,6 +536,10 @@
     {
      "type": "function",
      "ref": "gateMetrics"
+    },
+    {
+     "type": "function",
+     "ref": "gateRecentVisits"
     }
    ]
   },
@@ -549,6 +557,10 @@
     {
      "type": "function",
      "ref": "gateHash"
+    },
+    {
+     "type": "function",
+     "ref": "gateNormPath"
     }
    ]
   },
@@ -586,7 +598,7 @@
    "domain": "Monitorizar y Evaluar",
    "name": "Monitorizar y evaluar el desempeño de TI",
    "status": "implemented",
-   "control": "Métricas diarias (evaluaciones, acciones, reversiones, errores), informe y calibración.",
+   "control": "Métricas diarias (evaluaciones, acciones, reversiones, errores), informe y calibración. Registro de visitas: una entrada por visita con cómo respondió la plataforma (estado, tiempo, memoria, servicios compartidos, instancia).",
    "evidence": [
     {
      "type": "function",
@@ -599,6 +611,14 @@
     {
      "type": "function",
      "ref": "gateCalibrate"
+    },
+    {
+     "type": "function",
+     "ref": "gateVisitSummary"
+    },
+    {
+     "type": "test",
+     "ref": "tests/security/test-abuse-gate-visits.php"
     }
    ]
   },

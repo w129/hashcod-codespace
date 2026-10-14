@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seguridad y privacidad · Documentación de Hashcod Codespace</title><meta name="description" content="Cómo protege la plataforma el acceso y qué datos guarda.">
+<link rel="stylesheet" href="/docs-site/docs.css?v=fa8646df"><link rel="canonical" href="https://hashcodcodespace.dev/docs/seguridad-privacidad"></head>
+<body><header class="top"><a class="home" href="/docs">Hashcod Codespace · Docs</a><span class="sp"></span><a href="/">Ir a la plataforma</a></header>
+<div class="layout"><nav class="side" aria-label="Documentación"><a href="/docs">Hashcod Codespace</a><a href="/docs/primeros-pasos">Primeros pasos</a><a href="/docs/interfaz">La interfaz</a><a href="/docs/herramientas">Herramientas</a><a href="/docs/constancias">Constancias y certificado PSOT</a><a href="/docs/planes">Planes y pagos</a><a href="/docs/seguridad-privacidad" aria-current="page">Seguridad y privacidad</a><a href="/docs/escritorio">Versión de escritorio</a><a href="/docs/faq">Preguntas frecuentes</a><a href="/docs/soporte">Soporte</a><a href="/docs/changelog">Changelog</a></nav><main>
+<h1 id="seguridad-y-privacidad">Seguridad y privacidad</h1>
+<h2 id="sin-cuentas-para-entrar">Sin cuentas para entrar</h2>
+<p>Para entrar no se crea una cuenta. En la <strong>fase de entrada</strong>, a cada visitante solo se le identifica por su <strong>dirección IP</strong>, y eso se hace con un identificador cifrado (hash con clave): <strong>no se guarda la IP en claro</strong> en el historial ni en los registros.</p>
+<h2 id="la-puerta-de-entrada">La puerta de entrada</h2>
+<p><img src="/docs-site/img/diagrama-puerta.svg" alt="Diagrama de la puerta de entrada: visita, historial, reglas y tres salidas" loading="lazy"></p>
+<p>Una puerta analiza el comportamiento reciente de cada IP (por ejemplo, un exceso de peticiones o sondeos de rutas) y decide: <strong>dejar pasar</strong>, <strong>pedir verificación</strong> o <strong>sacar la IP</strong> temporalmente. Las redes compartidas (oficinas, datos móviles) cuentan con una regla que reduce los falsos positivos, y siempre existe una forma de levantar un bloqueo.</p>
+<h2 id="que-se-registra-de-cada-visita">Qué se registra de cada visita</h2>
+<p>Para diagnosticar la plataforma se guarda <strong>un registro por visita</strong> con: la hora, el identificador cifrado, la decisión de la puerta, una ruta de entrada simplificada (sin parámetros), una familia de navegador (por ejemplo, <em>chrome</em> o <em>firefox</em>) y cómo respondió la plataforma (estado, tiempo y memoria). <strong>No se guardan</strong>: tu IP en claro, el User-Agent completo, cookies, cabeceras, parámetros de la URL ni el contenido que escribes. Los registros se <strong>borran a los 30 días</strong>.</p>
+<h2 id="telemetria-de-uso">Telemetría de uso</h2>
+<p>La plataforma cuenta <strong>cuántos clics y teclas</strong> (solo el número, nunca cuáles), cuántas ejecuciones de código y errores hay en tu sesión, para aprender cuándo una sesión termina bien. Se respeta la señal <strong>No rastrear (Do Not Track)</strong> y puedes desactivarla con <code>localStorage.hashcod_neural_optout = &quot;1&quot;</code>.</p>
+<h2 id="donde-corre-todo">Dónde corre todo</h2>
+<p><img src="/docs-site/img/diagrama-arquitectura.svg" alt="Arquitectura: navegador, dos réplicas, Redis y PostgreSQL" loading="lazy"></p>
+<h2 id="tus-claves">Tus claves</h2>
+<p>Las claves de proveedores de IA que introduces se guardan <strong>selladas</strong> y por un tiempo limitado; la plataforma nunca las muestra de vuelta.</p>
+<h2 id="mas-informacion">Más información</h2>
+<p>La política completa está en <a href="/privacy">/privacy</a>. Si encuentras un problema de seguridad, escríbenos por los canales de <a href="/docs/soporte">Soporte</a> antes de publicarlo.</p>
+<div class="pn"><a href="/docs/planes">← Planes y pagos</a><a href="/docs/escritorio">Versión de escritorio →</a></div>
+</main></div><footer>Documentación pública de Hashcod Codespace. Última actualización: 2026-10-14.</footer></body></html>

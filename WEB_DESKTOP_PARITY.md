@@ -187,6 +187,10 @@ The objective is simple: **a user downloading the latest Hashcod Codespace deskt
 ### Parity note: Espacio de trabajo alojado por usuario (opt-in, `hosted-workspace.php`)
 - **Cloud-only by design, documented exception (AGENTS.md §11.3):** needs Linux namespaces (bubblewrap) on the server. The Windows desktop edition reports `unavailable` (`hwAvailable()` is false off Linux) and runs nothing; its local alternatives are the in-browser Bash and the local agent. Off by default (`L8_HOSTED_WORKSPACE=1`). Model, limits and honest gaps: `HOSTED_WORKSPACE.md`.
 
+### Parity note: public documentation (`docs-src/`, `docs-site/`, `/docs`) — shared code
+
+Static HTML built by `scripts/build-docs.mjs`; served by `router.php` at `/docs` in both editions (no network or platform period needed, strict CSP, no JavaScript), so the desktop app shows the same documentation offline. Details in `docs-src/README.md`.
+
 ### Parity note: mini neural net (`neural-net.php`, `hashcod-neural.php`, `components/neural-*.js`) — shared code
 
 Same source in both editions. The desktop edition keeps the model and sessions in local files (`data_storage/neural`), `/api/neural/sesion` and `/estado` work over loopback inside a platform period, and `/api/neural/webhook` is disabled (no `HASHCOD_NEURAL_WEBHOOK_SECRET`), so N0/N5 stay 0 there. Details in `NEURAL_NET.md`.

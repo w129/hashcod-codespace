@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-label="Arquitectura: navegador, dos réplicas de la plataforma, Redis y PostgreSQL compartidos">
+<style>text{font-family:system-ui,sans-serif;font-size:14px;fill:#1f2328}.t{font-weight:700}.s{font-size:12px;fill:#57606a}rect{fill:#fff;stroke:#1f2328;stroke-width:2;rx:10}.h{fill:#eef6ff}.l{stroke:#1f6feb;stroke-width:2;fill:none}</style>
+<rect width="720" height="300" rx="0" style="fill:#fafafa;stroke:none"/>
+<rect x="30" y="110" width="130" height="80"/><text x="95" y="145" text-anchor="middle" class="t">Tu navegador</text><text x="95" y="166" text-anchor="middle" class="s">o app de escritorio</text>
+<rect class="h" x="250" y="50" width="170" height="70"/><text x="335" y="82" text-anchor="middle" class="t">Réplica 1</text><text x="335" y="102" text-anchor="middle" class="s">PHP + Caddy</text>
+<rect class="h" x="250" y="180" width="170" height="70"/><text x="335" y="212" text-anchor="middle" class="t">Réplica 2</text><text x="335" y="232" text-anchor="middle" class="s">PHP + Caddy</text>
+<rect x="520" y="50" width="170" height="70"/><text x="605" y="82" text-anchor="middle" class="t">Redis</text><text x="605" y="102" text-anchor="middle" class="s">sesiones, límites, bloqueos</text>
+<rect x="520" y="180" width="170" height="70"/><text x="605" y="212" text-anchor="middle" class="t">PostgreSQL</text><text x="605" y="232" text-anchor="middle" class="s">constancias y datos de usuario</text>
+<path class="l" d="M160 140 L250 85"/><path class="l" d="M160 160 L250 215"/>
+<path class="l" d="M420 85 L520 85"/><path class="l" d="M420 95 L520 205"/><path class="l" d="M420 215 L520 215"/><path class="l" d="M420 205 L520 95"/>
+<text x="360" y="285" text-anchor="middle" class="s">Las dos réplicas comparten el mismo estado, así que da igual a cuál llegues.</text>
+</svg>

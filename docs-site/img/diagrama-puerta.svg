@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" role="img" aria-label="Puerta de entrada: visita, historial por IP, reglas, y tres salidas: dejar pasar, verificar o sacar la IP">
+<style>text{font-family:system-ui,sans-serif;font-size:14px;fill:#1f2328}.t{font-weight:700}.s{font-size:12px;fill:#57606a}rect{fill:#fff;stroke:#1f2328;stroke-width:2;rx:10}.l{stroke:#1f6feb;stroke-width:2;fill:none}</style>
+<rect width="720" height="260" rx="0" style="fill:#fafafa;stroke:none"/>
+<rect x="20" y="95" width="120" height="70"/><text x="80" y="125" text-anchor="middle" class="t">Visita</text><text x="80" y="145" text-anchor="middle" class="s">solo su IP</text>
+<rect x="180" y="95" width="130" height="70"/><text x="245" y="125" text-anchor="middle" class="t">Historial</text><text x="245" y="145" text-anchor="middle" class="s">contadores (hash)</text>
+<rect x="350" y="95" width="120" height="70"/><text x="410" y="125" text-anchor="middle" class="t">Reglas</text><text x="410" y="145" text-anchor="middle" class="s">suman o restan</text>
+<rect x="540" y="25" width="160" height="50" style="fill:#e6f6ea"/><text x="620" y="55" text-anchor="middle" class="t">Dejar pasar</text>
+<rect x="540" y="105" width="160" height="50" style="fill:#fff6dd"/><text x="620" y="135" text-anchor="middle" class="t">Pedir verificación</text>
+<rect x="540" y="185" width="160" height="50" style="fill:#ffe9e7"/><text x="620" y="215" text-anchor="middle" class="t">Sacar la IP (temporal)</text>
+<path class="l" d="M140 130 L180 130"/><path class="l" d="M310 130 L350 130"/><path class="l" d="M470 120 L540 50"/><path class="l" d="M470 130 L540 130"/><path class="l" d="M470 140 L540 210"/>
+</svg>

@@ -1,0 +1,182 @@
+{
+ "title": "Changelog",
+ "note": "Cada entrada lleva una imagen. «Captura real» es una captura de la plataforma en producción; «Captura de ejemplo» usa datos de muestra; «Ilustración» es una tarjeta ilustrativa del área.",
+ "entries": [
+  {
+   "date": "2026-10-14",
+   "area": "Seguridad",
+   "title": "Control de gasto de IA",
+   "text": "Las llamadas de IA pagadas con claves del servidor tienen cuota diaria por usuario (gratis y Pro), tope global e interruptor de emergencia. Las llamadas con tu propia cuenta no cuentan.",
+   "image": null,
+   "kind": null
+  },
+  {
+   "date": "2026-10-14",
+   "area": "IA y datos",
+   "title": "Mini red neuronal «Hashcod Integral Net»",
+   "text": "Una red de 9 nodos y 8 regiones aprende, en línea, cuándo una sesión termina bien. Solo informa: nunca decide sobre seguridad. Imagen de ejemplo con datos de muestra.",
+   "image": "captura-red-neuronal.png",
+   "kind": "ejemplo"
+  },
+  {
+   "date": "2026-10-13",
+   "area": "Seguridad",
+   "title": "Puerta de entrada por IP",
+   "text": "La fase de entrada decide por cada IP si dejar pasar, pedir verificación o sacarla, con reglas explicables, IPv6 por /64 y registro de visitas sin datos personales.",
+   "image": null,
+   "kind": null
+  },
+  {
+   "date": "2026-10-13",
+   "area": "Infraestructura",
+   "title": "Dos réplicas y estado compartido",
+   "text": "La plataforma corre en dos réplicas con Redis y PostgreSQL compartidos: sesiones, límites de tasa, constancias y datos de usuario son los mismos en todas.",
+   "image": null,
+   "kind": null
+  },
+  {
+   "date": "2026-10-13",
+   "area": "Constancias",
+   "title": "Constancias en PostgreSQL",
+   "text": "El libro de constancias solo admite añadir y se guarda en una base de datos común a todas las instancias.",
+   "image": null,
+   "kind": null
+  },
+  {
+   "date": "2026-10-13",
+   "area": "Hashcod Bash",
+   "title": "Agente local opcional",
+   "text": "Si quieres, la terminal puede ejecutar en tu equipo mediante un agente local que se empareja con un token y solo escucha en tu máquina.",
+   "image": null,
+   "kind": null
+  },
+  {
+   "date": "2026-10-13",
+   "area": "Escáner OCR",
+   "title": "OCR con PDF, cámara y 14 idiomas",
+   "text": "El escáner lee PDF, usa la cámara en vivo y genera una capa de texto Unicode en 14 idiomas.",
+   "image": null,
+   "kind": null
+  },
+  {
+   "date": "2026-10-13",
+   "area": "Interfaz",
+   "title": "Ratón de teclado",
+   "text": "Un puntero que se mueve por bloques con flechas y un teclado dibujado a mano bajo la mascota (F2 lo activa).",
+   "image": null,
+   "kind": null
+  },
+  {
+   "date": "2026-10-13",
+   "area": "Planes",
+   "title": "Tokenización y PSOT incluidos en Pro",
+   "text": "Hashcod Pro (US$20 al mes) incluye la primera tokenización y el certificado PSOT.",
+   "image": "captura-planes-pro.png",
+   "kind": "captura"
+  },
+  {
+   "date": "2026-10-12",
+   "area": "Constructor visual",
+   "title": "Constructor sin las limitaciones antiguas",
+   "text": "Paleta de más de 45 elementos y secciones, incrustados de vídeo y mapas permitidos, modo de prueba y enlaces de revisión con comentarios.",
+   "image": null,
+   "kind": null
+  },
+  {
+   "date": "2026-10-12",
+   "area": "Files",
+   "title": "Bloqueo con token y arranque rápido",
+   "text": "El almacenamiento en la nube se puede bloquear con un token de desbloqueo, y las carpetas de tu equipo se importan y exportan con instantáneas.",
+   "image": null,
+   "kind": null
+  },
+  {
+   "date": "2026-10-11",
+   "area": "Espacio de agentes",
+   "title": "Nuevo Espacio de agentes",
+   "text": "Proyectos, sesiones, un agente con herramientas, plan y subagentes. Usas tu propio proveedor de IA.",
+   "image": null,
+   "kind": null
+  },
+  {
+   "date": "2026-10-11",
+   "area": "Empaquetador",
+   "title": "Nuevo Empaquetador",
+   "text": "Reúne los archivos de Files en un solo paquete para compartir contexto, al estilo Repomix.",
+   "image": null,
+   "kind": null
+  },
+  {
+   "date": "2026-10-11",
+   "area": "Backend",
+   "title": "Herramienta Backend",
+   "text": "Estado en vivo del backend de tu espacio y ejecución de tareas, con comprobación de salud y tareas programadas.",
+   "image": null,
+   "kind": null
+  },
+  {
+   "date": "2026-10-11",
+   "area": "Diagramas",
+   "title": "Diagramas sin IA",
+   "text": "Constructor con muchos tipos de diagrama: ER, UML, Venn, swimlane, kanban, story map, recorrido de usuario y más.",
+   "image": null,
+   "kind": null
+  },
+  {
+   "date": "2026-10-11",
+   "area": "drawDB",
+   "title": "drawDB con Compartir y Versiones",
+   "text": "Comparte y versiona tus diagramas de bases de datos y guarda una copia en Files.",
+   "image": null,
+   "kind": null
+  },
+  {
+   "date": "2026-10-10",
+   "area": "Cuaderno de IA",
+   "title": "Cuaderno de IA",
+   "text": "Cuaderno para escribir con IA usando tu propia clave de proveedor, sellada y con caducidad.",
+   "image": null,
+   "kind": null
+  },
+  {
+   "date": "2026-10-10",
+   "area": "Vision",
+   "title": "Vision, analizador de PDF y formularios PSOT",
+   "text": "Cámara con detección de objetos, análisis de PDF que se publica en Files y biblioteca de 100 formularios PSOT.",
+   "image": null,
+   "kind": null
+  },
+  {
+   "date": "2026-10-10",
+   "area": "Interfaz",
+   "title": "Nueva bienvenida",
+   "text": "Una bienvenida a pantalla completa con ciudad pixel-art y un botón de entrada nuevo.",
+   "image": null,
+   "kind": null
+  },
+  {
+   "date": "2026-10-09",
+   "area": "Seguridad",
+   "title": "Política de uso y privacidad al entrar",
+   "text": "Hasta que aceptas la política, nada de la plataforma funciona; la aceptación queda registrada una vez.",
+   "image": "captura-consentimiento.png",
+   "kind": "captura"
+  },
+  {
+   "date": "2026-10-08",
+   "area": "Planes",
+   "title": "Pro con código verificado",
+   "text": "Los beneficios de pago se activan con un código de 6 dígitos verificado por el servidor.",
+   "image": null,
+   "kind": null
+  },
+  {
+   "date": "2026-10-07",
+   "area": "Seguridad",
+   "title": "Revisión segura de solicitudes y CSP",
+   "text": "Chat de revisión de solicitudes con ejecución aislada y refuerzo de la política de contenido y de los datos en ejecución.",
+   "image": null,
+   "kind": null
+  }
+ ]
+}

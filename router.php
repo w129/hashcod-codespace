@@ -295,6 +295,19 @@ $routedPages = [
     '/claw-ui' => 'openclaw-ui.php',
     '/privacy' => 'privacy.php',
 ];
+// Public documentation (static HTML built by scripts/build-docs.mjs into docs-site/). No platform period needed: it is public on purpose.
+if (preg_match('~^/docs(?:/([a-z0-9-]{1,60}))?/?$~', $uri, $docsMatch)) {
+    $docsPage = __DIR__ . '/docs-site/' . (($docsMatch[1] ?? '') === '' ? 'index' : $docsMatch[1]) . '.html';
+    if (!is_file($docsPage)) { require __DIR__ . '/not-found.php'; exit; }
+    header('Content-Type: text/html; charset=utf-8');
+    header('Cache-Control: public, max-age=300');
+    header("Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'");
+    header('X-Content-Type-Options: nosniff');
+    header('Referrer-Policy: strict-origin-when-cross-origin');
+    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'HEAD') readfile($docsPage);
+    exit;
+}
+
 if (isset($routedPages[$uri])) {
     $page = $routedPages[$uri];
     if (!in_array($page, ['privacy.php', 'admin-device-setup.php'], true)) {

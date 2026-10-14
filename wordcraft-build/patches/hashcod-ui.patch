@@ -155,6 +155,25 @@ index f6ccc77..2b96989 100644
  /// Whether the system has animation effects on, as the browser passes it on: off while the
  /// `prefers-reduced-motion: reduce` media query matches. `None` when the browser can't say. The
  /// query is made once and asked every frame; it follows the system's setting by itself.
+diff --git a/crates/engine/src/sample.rs b/crates/engine/src/sample.rs
+index 718765f..b2cdca0 100644
+--- a/crates/engine/src/sample.rs
++++ b/crates/engine/src/sample.rs
+@@ -123,13 +123,7 @@ pub fn sample_document() -> Document {
+     let _ = f.insert_object(0, InlineObject::Field { instr: "PAGE".into(), result: "1".into(), locked: false, code: false }, &CharProps::default());
+     let fid = d.add_part(PartKind::Footer, vec![para_block(f)]);
+     d.last_section.footers.default = Some(fid);
+-    let mut hd = styled("The Open Studio Handbook\t\tSpring edition", "Header");
+-    hd.props.borders = Some(Borders {
+-        bottom: Some(Border { style: BorderStyle::Single, width: 0.5, color: Some(Rgb(0xBF, 0xBF, 0xBF)), space: 4.0 }),
+-        ..Default::default()
+-    });
+-    let hid = d.add_part(PartKind::Header, vec![para_block(hd)]);
+-    d.last_section.headers.default = Some(hid);
++    // Hashcod: the sample has no page header (it only repeated the title and an edition label on every page).
+     d
+ }
+ 
 diff --git a/crates/ui-egui/src/backstage.rs b/crates/ui-egui/src/backstage.rs
 index 28dc72f..752c69f 100644
 --- a/crates/ui-egui/src/backstage.rs

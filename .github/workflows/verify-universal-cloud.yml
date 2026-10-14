@@ -305,6 +305,7 @@ jobs:
           python -m pip install pypdf==6.1.1
           node tests/test_ocr_pdf_unicode.mjs
           node tests/e2e/test_ocr_browser.js
+          node tests/e2e/test_wordcraft_browser.js
           node tests/e2e/test_platform_ts_tools.js
           npm ci --prefix local-agent --no-audit --no-fund
           node tests/e2e/test_local_agent_client.js

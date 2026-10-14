@@ -193,6 +193,13 @@ RUN cd /var/www/html/ocr-build \
     && test -s /var/www/html/apps/ocr/index.html && test -s /var/www/html/apps/ocr/assets/tesseract-*/core/tesseract-core-lstm.wasm.js && test -s /var/www/html/apps/ocr/assets/tesseract-*/lang/spa.traineddata.gz \
     && rm -rf /var/www/html/ocr-build/node_modules /root/.npm
 
+# WordCraft (Word-style word processor, Rust compiled to WebAssembly): the prebuilt files are committed in wordcraft-build/dist; publish them as static files in /apps/wordcraft
+# (Caddy serves *.js/*.wasm statically from there; the HTML goes through router.php) and inflate the engine so Caddy can compress it on the wire.
+RUN mkdir -p /var/www/html/apps/wordcraft \
+    && cp -r /var/www/html/wordcraft-build/dist/. /var/www/html/apps/wordcraft/ \
+    && gunzip /var/www/html/apps/wordcraft/assets/*.wasm.gz \
+    && test -s /var/www/html/apps/wordcraft/index.html && test -s /var/www/html/apps/wordcraft/assets/wordcraft_bg-*.wasm
+
 # Build the Animate UI / Motion TOTP dialog that protects File Vault objects.
 RUN cd /var/www/html/file-vault-totp-build \
     && npm install --no-fund --no-audit \

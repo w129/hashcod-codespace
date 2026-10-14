@@ -4,6 +4,14 @@
  "entries": [
   {
    "date": "2026-10-14",
+   "area": "Toolbook",
+   "title": "WordCraft: procesador de textos",
+   "text": "Nuevo círculo 10 del Toolbook: un procesador de textos con cinta de opciones, estilos, navegación por encabezados, control de cambios y archivos .docx. Funciona en tu navegador (WebAssembly) y tus documentos no salen de tu equipo.",
+   "image": "captura-wordcraft.png",
+   "kind": "captura"
+  },
+  {
+   "date": "2026-10-14",
    "area": "Seguridad",
    "title": "Control de gasto de IA",
    "text": "Las llamadas de IA pagadas con claves del servidor tienen cuota diaria por usuario (gratis y Pro), tope global e interruptor de emergencia. Las llamadas con tu propia cuenta no cuentan.",

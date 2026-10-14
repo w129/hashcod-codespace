@@ -9,6 +9,7 @@ import PiIcon from './PiIcon';
 import BashIcon from './BashIcon';
 import BuilderIcon from './BuilderIcon';
 import OcrIcon from './OcrIcon';
+import WordcraftIcon from './WordcraftIcon';
 import { warmBash } from './BashTool';
 import './toolbook-panel.css';
 
@@ -29,6 +30,7 @@ export const TOOLS = {
   '2-3': { label: 'Hashcod Bash', Icon: BashIcon, event: 'hashcod:bash-open', warm: warmBash },
   '2-4': { label: 'Constructor visual', Icon: BuilderIcon, event: 'hashcod:builder-open' },
   '3-1': { label: 'Escáner OCR', Icon: OcrIcon, event: 'hashcod:ocr-open' },
+  '3-2': { label: 'WordCraft', Icon: WordcraftIcon, event: 'hashcod:wordcraft-open' },
 };
 
 // Tools register the slots they occupy with `HashcodToolbook.setFilled(['1-1', ...])` (or by dispatching

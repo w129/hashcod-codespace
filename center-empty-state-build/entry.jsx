@@ -25,6 +25,7 @@ import PiTool from './PiTool';
 import BashTool from './BashTool';
 import BuilderTool from './BuilderTool';
 import OcrTool from './OcrTool';
+import WordcraftTool from './WordcraftTool';
 import StorageQuota from './StorageQuota';
 import TortoiseButton from './TortoiseButton';
 import SealIcon from './SealIcon';
@@ -1514,6 +1515,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
   const [bashOpen, setBashOpen] = useState(false);
   const [builderOpen, setBuilderOpen] = useState(false);
   const [ocrOpen, setOcrOpen] = useState(false);
+  const [wcOpen, setWcOpen] = useState(false);
   const inputRef = useRef(null);
   const reduce = useReducedMotion() ?? false;
 
@@ -1528,6 +1530,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
     const openBash = () => setBashOpen(true);
     const openBuilder = () => setBuilderOpen(true);
     const openOcr = () => setOcrOpen(true);
+    const openWc = () => setWcOpen(true);
     window.addEventListener("hashcod:notebook-open", openNotebook);
     window.addEventListener("hashcod:diagrams-open", openDiagrams);
     window.addEventListener("hashcod:backend-open", openBackend);
@@ -1537,7 +1540,8 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
     window.addEventListener("hashcod:bash-open", openBash);
     window.addEventListener("hashcod:builder-open", openBuilder);
     window.addEventListener("hashcod:ocr-open", openOcr);
-    return () => { window.removeEventListener("hashcod:ocr-open", openOcr); window.removeEventListener("hashcod:builder-open", openBuilder); window.removeEventListener("hashcod:bash-open", openBash); window.removeEventListener("hashcod:pi-open", openPi); window.removeEventListener("hashcod:pack-open", openPack); window.removeEventListener("hashcod:drawdb-open", openDrawdb); window.removeEventListener("hashcod:notebook-open", openNotebook); window.removeEventListener("hashcod:diagrams-open", openDiagrams); window.removeEventListener("hashcod:backend-open", openBackend); };
+    window.addEventListener("hashcod:wordcraft-open", openWc);
+    return () => { window.removeEventListener("hashcod:wordcraft-open", openWc); window.removeEventListener("hashcod:ocr-open", openOcr); window.removeEventListener("hashcod:builder-open", openBuilder); window.removeEventListener("hashcod:bash-open", openBash); window.removeEventListener("hashcod:pi-open", openPi); window.removeEventListener("hashcod:pack-open", openPack); window.removeEventListener("hashcod:drawdb-open", openDrawdb); window.removeEventListener("hashcod:notebook-open", openNotebook); window.removeEventListener("hashcod:diagrams-open", openDiagrams); window.removeEventListener("hashcod:backend-open", openBackend); };
   }, []);
 
   const refresh = async () => {
@@ -1946,6 +1950,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       {bashOpen && <BashTool onClose={() => setBashOpen(false)} />}
       {builderOpen && <BuilderTool onClose={() => setBuilderOpen(false)} />}
       {ocrOpen && <OcrTool onClose={() => setOcrOpen(false)} />}
+      {wcOpen && <WordcraftTool onClose={() => setWcOpen(false)} />}
       {packOpen && <PackTool files={files} loading={loadingFiles} onRefresh={refresh} onPublish={file => saveFiles([file])} onClose={() => setPackOpen(false)} />}
       {drawdbOpen && <DrawdbTool onPublish={file => saveFiles([file])} onClose={() => setDrawdbOpen(false)} />}
       {backendOpen && <BackendTool onClose={() => setBackendOpen(false)} />}
@@ -1975,6 +1980,7 @@ function CenterWorkspaceEmptyState() {
   const [freeBashOpen, setFreeBashOpen] = useState(false);
   const [freeBuilderOpen, setFreeBuilderOpen] = useState(false);
   const [freeOcrOpen, setFreeOcrOpen] = useState(false);
+  const [freeWcOpen, setFreeWcOpen] = useState(false);
   useEffect(() => {
     if (pro) return undefined;
     const open = () => setFreeDrawdbOpen(true);
@@ -1982,12 +1988,14 @@ function CenterWorkspaceEmptyState() {
     const openBash = () => setFreeBashOpen(true);
     const openBuilder = () => setFreeBuilderOpen(true);
     const openOcr = () => setFreeOcrOpen(true);
+    const openWc = () => setFreeWcOpen(true);
     window.addEventListener("hashcod:drawdb-open", open);
     window.addEventListener("hashcod:pi-open", openPi);
     window.addEventListener("hashcod:bash-open", openBash);
     window.addEventListener("hashcod:builder-open", openBuilder);
     window.addEventListener("hashcod:ocr-open", openOcr);
-    return () => { window.removeEventListener("hashcod:ocr-open", openOcr); window.removeEventListener("hashcod:builder-open", openBuilder); window.removeEventListener("hashcod:drawdb-open", open); window.removeEventListener("hashcod:pi-open", openPi); window.removeEventListener("hashcod:bash-open", openBash); };
+    window.addEventListener("hashcod:wordcraft-open", openWc);
+    return () => { window.removeEventListener("hashcod:wordcraft-open", openWc); window.removeEventListener("hashcod:ocr-open", openOcr); window.removeEventListener("hashcod:builder-open", openBuilder); window.removeEventListener("hashcod:drawdb-open", open); window.removeEventListener("hashcod:pi-open", openPi); window.removeEventListener("hashcod:bash-open", openBash); };
   }, [pro]);
   useEffect(() => {
     if (pro) return undefined;
@@ -2006,6 +2014,7 @@ function CenterWorkspaceEmptyState() {
       {!pro && freeBashOpen && <BashTool onClose={() => setFreeBashOpen(false)} />}
       {!pro && freeBuilderOpen && <BuilderTool onClose={() => setFreeBuilderOpen(false)} />}
       {!pro && freeOcrOpen && <OcrTool onClose={() => setFreeOcrOpen(false)} />}
+      {!pro && freeWcOpen && <WordcraftTool onClose={() => setFreeWcOpen(false)} />}
       <EmptyState
         className="hashcod-files-empty-state"
         label="VC"

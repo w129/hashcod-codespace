@@ -1,0 +1,6 @@
+.hwc-frame-shell{position:fixed;inset:0;z-index:2147483000;background:#e6e6e6;display:flex;flex-direction:column}
+.hwc-bar{flex:0 0 30px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 14px;background:#141413;color:#faf9f5;font:600 13px system-ui,sans-serif}
+.hwc-frame{flex:1 1 auto;width:100%;border:0;background:#e6e6e6}
+.hwc-frame-note{color:#3f3f3a;font:14px system-ui,sans-serif;margin:0;padding:24px;text-align:center}
+.hwc-frame-close{width:24px;height:24px;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#faf9f5;font:18px/1 system-ui,sans-serif;cursor:pointer}
+.hwc-frame-close:hover{background:rgba(255,255,255,.14)}

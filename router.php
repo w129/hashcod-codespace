@@ -203,6 +203,12 @@ if ($uri === '/apps/bash' || strpos($uri, '/apps/bash/') === 0) {
     if (bashAppServe($uri)) exit;
 }
 
+// WordCraft (Word-style word processor compiled to WebAssembly) app files, behind any active platform period (see wordcraft-app.php).
+if ($uri === '/apps/wordcraft' || strpos($uri, '/apps/wordcraft/') === 0) {
+    require_once __DIR__ . '/wordcraft-app.php';
+    if (wordcraftAppServe($uri)) exit;
+}
+
 // OCR scanner (Tesseract in the user's browser) app files, behind any active platform period (see ocr-app.php).
 if ($uri === '/apps/ocr' || strpos($uri, '/apps/ocr/') === 0) {
     require_once __DIR__ . '/ocr-app.php';

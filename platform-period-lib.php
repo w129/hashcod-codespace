@@ -27,10 +27,31 @@ function platformProActive(): bool {
     $data = platformPeriodData();
     return platformPeriodActive() && is_int($data['proExpiresAt'] ?? null) && $data['proExpiresAt'] > time();
 }
+/**
+ * The free month: every new session counts a trial window from its first entry (the server keeps it; `trialEndsAt` rides in the signed cookie and is
+ * never sent to the browser as a date). During it the tools behind `platformPeriodGuard(true)` (Toolbook tools, Files, workspace) are open; what is
+ * paid stays paid (`platformPaidGuard()`: tokenization, the PSOT certificate, AI review). The storage quota keeps applying in the cloud.
+ */
+function platformTrialActive(): bool {
+    $data = platformPeriodData();
+    return platformPeriodActive() && is_int($data['trialEndsAt'] ?? null) && $data['trialEndsAt'] > time();
+}
+/** Paid Pro or the free month: what the tool endpoints need. */
+function platformToolsActive(): bool { return platformProActive() || platformTrialActive(); }
+/** Strictly paid: the free month does not open these (first tokenization, PSOT certificate, AI review, skill chat). */
+function platformPaidGuard(): void {
+    policyConsentGuard();
+    if (platformPeriodActive() && platformProActive()) return;
+    http_response_code(403);
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store');
+    echo json_encode(['ok' => false, 'code' => platformPeriodActive() ? 'subscription_required' : (platformPeriodExpired() ? 'platform_period_expired' : 'platform_period_required'), 'error' => platformPeriodActive() ? 'Esta función requiere Hashcod Pro. Valida el código de tu pago.' : 'Inicia la sesión desde Entrar Gratis. Si ya entraste, recarga la plataforma.']);
+    exit;
+}
 function platformPeriodGuard(bool $requirePro = false): void {
     // Nothing in the platform works until the Use and Privacy Policy is accepted.
     policyConsentGuard();
-    if (platformPeriodActive() && (!$requirePro || platformProActive())) return;
+    if (platformPeriodActive() && (!$requirePro || platformToolsActive())) return;
     $expired = platformPeriodExpired();
     http_response_code(403);
     header('Content-Type: application/json; charset=utf-8');

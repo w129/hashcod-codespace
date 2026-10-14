@@ -1,8 +1,8 @@
 import { sql, json, fail, mac, equal, rate } from './core.ts';
-import { subscriptionStatus } from './subscription.ts';
+import { subscriptionStatus, trialStatus, startTrial } from './subscription.ts';
 
 const DAYS = [10, 20, 30, 60];
-export async function accessPeriod(action: string, body: any) {
+export async function accessPeriod(action: string, body: any, request?: Request) {
   if (!['status', 'accept', 'free'].includes(action)) fail(400, 'Unsupported access action.');
   if (!body || typeof body !== 'object' || Array.isArray(body)) fail(400, 'Invalid access request.');
   let token = typeof body.token === 'string' ? body.token : '';
@@ -54,6 +54,8 @@ export async function accessPeriod(action: string, body: any) {
     if (!rows[0]) fail(409, 'Your current period is still active.');
     row = rows[0];
   }
-  return json({ ok: true, token, reference: id, subscription: await subscriptionStatus(id), state: !row ? 'choose' : Number(row.expires_at) <= now ? 'expired' : 'active',
+  // The free month starts counting the first time a live session is seen (new entries and sessions that already existed).
+  if (row && Number(row.expires_at) > now) await startTrial(id, request);
+  return json({ ok: true, token, reference: id, subscription: { ...await subscriptionStatus(id), trial: await trialStatus(id) }, state: !row ? 'choose' : Number(row.expires_at) <= now ? 'expired' : 'active',
     days: row ? Number(row.days) : null, expiresAt: row ? Number(row.expires_at) : null, serverNow: now });
 }

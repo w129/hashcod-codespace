@@ -1964,8 +1964,11 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
 
 function CenterWorkspaceEmptyState() {
   const [pro, setPro] = useState(false);
+  const [trial, setTrial] = useState(false);
+  const tools = pro || trial;
   useEffect(() => {
-    const update = event => { const allowed = event.detail?.tier === 'pro' && event.detail.expiresAt > Date.now() / 1000; setPro(allowed); if (!allowed) { setHatchOpen(false); setTokenizationOpen(false); setReviewOpen(false); setSkillChatOpen(false); } };
+    // `pro` = paid Hashcod Pro; `trial` = the free month (the server counts it and never sends the date): it opens the tools, not what is paid.
+    const update = event => { const allowed = event.detail?.tier === 'pro' && event.detail.expiresAt > Date.now() / 1000; setPro(allowed); setTrial(!allowed && event.detail?.trial?.active === true); if (!allowed) { setHatchOpen(false); setTokenizationOpen(false); setReviewOpen(false); setSkillChatOpen(false); } };
     window.addEventListener('hashcod:subscription', update);
     return () => window.removeEventListener('hashcod:subscription', update);
   }, []);
@@ -1982,7 +1985,7 @@ function CenterWorkspaceEmptyState() {
   const [freeOcrOpen, setFreeOcrOpen] = useState(false);
   const [freeWcOpen, setFreeWcOpen] = useState(false);
   useEffect(() => {
-    if (pro) return undefined;
+    if (tools) return undefined;
     const open = () => setFreeDrawdbOpen(true);
     const openPi = () => setFreePiOpen(true);
     const openBash = () => setFreeBashOpen(true);
@@ -1996,32 +1999,32 @@ function CenterWorkspaceEmptyState() {
     window.addEventListener("hashcod:ocr-open", openOcr);
     window.addEventListener("hashcod:wordcraft-open", openWc);
     return () => { window.removeEventListener("hashcod:wordcraft-open", openWc); window.removeEventListener("hashcod:ocr-open", openOcr); window.removeEventListener("hashcod:builder-open", openBuilder); window.removeEventListener("hashcod:drawdb-open", open); window.removeEventListener("hashcod:pi-open", openPi); window.removeEventListener("hashcod:bash-open", openBash); };
-  }, [pro]);
+  }, [tools]);
   useEffect(() => {
-    if (pro) return undefined;
+    if (tools) return undefined;
     const needPro = () => window.dispatchEvent(new CustomEvent("hashcod:pro-required"));
     window.addEventListener("hashcod:notebook-open", needPro);
     window.addEventListener("hashcod:diagrams-open", needPro);
     window.addEventListener("hashcod:backend-open", needPro);
     window.addEventListener("hashcod:pack-open", needPro);
     return () => { window.removeEventListener("hashcod:pack-open", needPro); window.removeEventListener("hashcod:notebook-open", needPro); window.removeEventListener("hashcod:diagrams-open", needPro); window.removeEventListener("hashcod:backend-open", needPro); };
-  }, [pro]);
+  }, [tools]);
 
   return (
     <>
-      {!pro && freeDrawdbOpen && <DrawdbTool onClose={() => setFreeDrawdbOpen(false)} />}
-      {!pro && freePiOpen && <PiTool onClose={() => setFreePiOpen(false)} />}
-      {!pro && freeBashOpen && <BashTool onClose={() => setFreeBashOpen(false)} />}
-      {!pro && freeBuilderOpen && <BuilderTool onClose={() => setFreeBuilderOpen(false)} />}
-      {!pro && freeOcrOpen && <OcrTool onClose={() => setFreeOcrOpen(false)} />}
-      {!pro && freeWcOpen && <WordcraftTool onClose={() => setFreeWcOpen(false)} />}
+      {!tools && freeDrawdbOpen && <DrawdbTool onClose={() => setFreeDrawdbOpen(false)} />}
+      {!tools && freePiOpen && <PiTool onClose={() => setFreePiOpen(false)} />}
+      {!tools && freeBashOpen && <BashTool onClose={() => setFreeBashOpen(false)} />}
+      {!tools && freeBuilderOpen && <BuilderTool onClose={() => setFreeBuilderOpen(false)} />}
+      {!tools && freeOcrOpen && <OcrTool onClose={() => setFreeOcrOpen(false)} />}
+      {!tools && freeWcOpen && <WordcraftTool onClose={() => setFreeWcOpen(false)} />}
       <EmptyState
         className="hashcod-files-empty-state"
         label="VC"
         icon={<CcCardTitleIcon />}
         action={
           <div className="hashcod-workspace-files-content">
-            {pro ? <FileVault tokenizationOpen={tokenizationOpen} onCloseTokenization={() => setTokenizationOpen(false)} actions={<>
+            {tools ? <FileVault tokenizationOpen={tokenizationOpen} onCloseTokenization={() => setTokenizationOpen(false)} actions={<>
             <button
               id="d5CenterEmptyStateAction"
               className="hashcod-empty-state-action"

@@ -193,6 +193,17 @@ async function main() {
     assert.equal((await post({}, { ...headers, 'Sec-Fetch-Site': 'cross-site' })).status, 403);
     assert.equal((await post({}, { 'Content-Type': 'application/json' })).status, 403);
     assert.equal(upstreamCalls, callsBeforeRejection, 'cross-origin requests must never reach storage');
+    // The free month: the browser learns only that the tools are open (never the date); the signed cookie opens the tool routes but not the paid ones.
+    const trialEnd=Math.floor(Date.now()/1000)+20*86400;
+    period={...period,state:'active',expiresAt:Math.floor(Date.now()/1000)+864000,subscription:{tier:'free',plan:null,expiresAt:null,monthlyRequests:0,trial:{active:true,endsAt:trialEnd}}};
+    const trialRes=await fetch(periodUrl,{headers:{Cookie:cookie}}); const trialJson=await trialRes.json();
+    assert.deepEqual(trialJson.subscription.trial,{active:true},'the free month date never reaches the browser'); assert(!JSON.stringify(trialJson).includes(String(trialEnd)),'no trace of the trial end in the response');
+    const trialCookie=trialRes.headers.get('set-cookie').split(';')[0];
+    const toolRoute=await fetch(base+'/api/hashcod-shared-files?action=list',{headers:{Cookie:trialCookie}}); assert.notEqual(toolRoute.status,403,'the free month opens the tool routes');
+    const paidRoute=await fetch(base+'/api/hashcod-review',{headers:{Cookie:trialCookie}}); assert.equal(paidRoute.status,403,'the free month does not open paid AI review'); assert.equal((await paidRoute.json()).code,'subscription_required');
+    period={...period,subscription:{tier:'free',plan:null,expiresAt:null,monthlyRequests:0,trial:{active:false,endsAt:null}}};
+    const trialOver=await fetch(periodUrl,{headers:{Cookie:trialCookie}}); const overCookie=trialOver.headers.get('set-cookie').split(';')[0];
+    const closedRoute=await fetch(base+'/api/hashcod-shared-files?action=list',{headers:{Cookie:overCookie}}); assert.equal(closedRoute.status,403,'after the month the tool routes close again'); assert.equal((await closedRoute.json()).code,'subscription_required');
     period={...period,state:'expired',expiresAt:Math.floor(Date.now()/1000)-1};
     const expired=await fetch(periodUrl,{headers:{Cookie:cookie}});assert.equal((await expired.json()).state,'expired');
     cookie=expired.headers.get('set-cookie').split(';')[0];

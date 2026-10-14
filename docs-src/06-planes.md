@@ -26,5 +26,5 @@ slug: planes
 
 ## Preguntas habituales
 
-- **¿Puedo usar la plataforma sin pagar?** Sí, en modo gratuito, con las herramientas abiertas a todos.
+- **¿Puedo usar la plataforma sin pagar?** Sí. Tu primer mes tiene todas las herramientas abiertas (con el límite de almacenamiento) y después sigues en modo gratuito, con las herramientas abiertas a todos. La primera tokenización, el certificado PSOT y la revisión con IA requieren Hashcod Pro.
 - **¿Qué pasa si el código caduca?** Pide uno nuevo al asesor.

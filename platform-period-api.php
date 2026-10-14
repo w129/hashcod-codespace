@@ -41,7 +41,10 @@ if (!in_array($data['state'] ?? '', ['choose', 'active', 'expired'], true) || !i
 if ($method === 'POST' || !$forward['token'] || $data['state'] !== 'choose') mldsaCookie('hashcod_platform_period_v1', mldsaSeal([
     'kind' => 'platform-period-v1', 'host' => mldsaHost(), 'token' => $data['token'],
     'state' => $data['state'], 'days' => $data['days'], 'expiresAt' => $data['expiresAt'],
-    'proExpiresAt' => ($data['subscription']['tier'] ?? '') === 'pro' && is_int($data['subscription']['expiresAt'] ?? null) ? $data['subscription']['expiresAt'] : 0
+    'proExpiresAt' => ($data['subscription']['tier'] ?? '') === 'pro' && is_int($data['subscription']['expiresAt'] ?? null) ? $data['subscription']['expiresAt'] : 0,
+    'trialEndsAt' => !empty($data['subscription']['trial']['active']) && is_int($data['subscription']['trial']['endsAt'] ?? null) ? $data['subscription']['trial']['endsAt'] : 0
 ]), time() + 5 * 365 * 86400);
 unset($data['token']);
+// The free month is counted by the server and never shown: the browser only learns whether the tools are open, not when that ends.
+if (isset($data['subscription']) && is_array($data['subscription'])) $data['subscription']['trial'] = ['active' => !empty($data['subscription']['trial']['active'])];
 hcsJson($data);

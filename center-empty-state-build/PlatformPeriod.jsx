@@ -91,10 +91,11 @@ export default function PlatformPeriod() {
   }
 
   const pro = period.subscription?.tier === 'pro';
+  const trial = !pro && period.subscription?.trial?.active === true;      // the free month: shown as available tools, never as a countdown
   return <>
-    <div className="hpa-panel" data-state={pro ? 'pro' : 'free'}>
+    <div className="hpa-panel" data-state={pro ? 'pro' : trial ? 'trial' : 'free'}>
       <button type="button" className="hco-reopen hco-reopen--primary" onClick={() => { setError(''); setOpen(true); }}><PlansIcon />Ver planes de Hashcod Pro</button>
-      <p className="hpa-status" role="status"><span className="hpa-dot" aria-hidden="true" />{pro ? `Hashcod Pro activo · 25 solicitudes al mes · hasta ${new Date(period.subscription.expiresAt * 1000).toLocaleDateString()}` : 'Modo gratuito · Los beneficios Pro están bloqueados hasta validar tu código.'}</p>
+      <p className="hpa-status" role="status"><span className="hpa-dot" aria-hidden="true" />{pro ? `Hashcod Pro activo · 25 solicitudes al mes · hasta ${new Date(period.subscription.expiresAt * 1000).toLocaleDateString()}` : trial ? 'Herramientas disponibles · La primera tokenización, el certificado PSOT y la revisión con IA son de Hashcod Pro.' : 'Modo gratuito · Los beneficios Pro están bloqueados hasta validar tu código.'}</p>
       {!open && period.state === 'active' && <SubscriptionAdmin />}
     </div>
     {error && !open && <p className="hpa-error" role="alert">{error}</p>}

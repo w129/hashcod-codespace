@@ -32,3 +32,14 @@ Verification: `test_subscription_postgres.cjs` runs against isolated CI PostgreS
 
 When a customer uses up the cloud storage included in their plan, uploads are blocked and the Files window asks them to pay for more. In **Administrar pagos** (after the admin-key sign-in) the **Almacenamiento · token Biscuit** section takes the customer's reference, the amount paid (+10 MiB … +1 GiB) and the same "payment received" confirmation, and shows a Biscuit token to deliver over WhatsApp. It works once; when the customer redeems it, the window replaces it with a new one automatically. Details and security properties: `SHARED_CLOUD_STORAGE.md`.
 
+
+## Free month (trial)
+
+Every platform session gets a **free month of tools**, counted by the server from the first time it is seen alive (new entries and sessions that already existed). Nothing in the browser shows a date or a countdown: the status API sends only `subscription.trial = {active:true|false}` and the signed cookie carries `trialEndsAt` for the PHP guards.
+
+- **Opens:** everything behind `platformPeriodGuard(true)` (Toolbook tools, Files, shared state, workspace, file vault, sync). The cloud **storage quota keeps applying** (`HASHCOD_STORAGE_INCLUDED_BYTES`, 10 MiB by default), and the 25 requests/month belong to paid Pro only.
+- **Stays paid (`platformPaidGuard()` / `requirePro`):** first tokenization, the PSOT certificate, AI review and skill chat. After the month, or without it, the tool routes close again (HTTP 403 `subscription_required`) and the platform is in the free mode.
+- **Server:** `hashcod_shared.trials` (period id + start, written once) and `trial_starts` (HMAC of the caller's network, at most `HASHCOD_TRIAL_PER_NETWORK` = 5 trials per network per 30 days; PHP forwards the client address in `X-Forwarded-For`). `HASHCOD_TRIAL_DAYS` (default 30; `0` turns the trial off for everyone). The end is computed with the database clock.
+- **Limits worth knowing:** the trial belongs to the session, so clearing the browser's session starts a new one (the per-network cap slows that down, it does not forbid it); a shared network can hit the cap. The Edge function trusts the forwarded address only as far as any caller can set that header.
+- **Deploy:** apply `supabase/migrations/20261014120000_free_trial.sql`, deploy the `hashcod-shared-cloud` function, then publish PHP/frontend. Until the function is deployed the status API sends no `trial` and nothing changes for users.
+- **Verification:** `tests/e2e/test_free_trial_postgres.cjs` (isolated PostgreSQL: starts on first sight, 30 days, tools yes / paid no, server-clock expiry, per-network cap, concurrency, off switch), the PHP facade case in `tests/e2e/test_shared_cloud_proxy.js` (date never reaches the browser; tool routes open, AI review closed, closed again after the month) and the cookie checks in `tests/security/test-platform-period.php`.

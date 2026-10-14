@@ -6,7 +6,7 @@ import { tokenization } from './tokenization.ts';
 import { review } from './review.ts';
 import { editorIdentity } from './editor-identity.ts';
 import { activePeriod } from './tokenization.ts';
-import { subscription, requirePro } from './subscription.ts';
+import { subscription, requirePro, requireTools } from './subscription.ts';
 import { policyConsent } from './consent.ts';
 import { storageAdmin, storageUser } from './storage-quota.ts';
 import { builder } from './builder.ts';
@@ -26,7 +26,7 @@ Deno.serve(async (request: Request) => {
       const raw = await request.text(); if (new TextEncoder().encode(raw).length > 2097152) fail(413, 'Request too large.');
       try { body = JSON.parse(raw); } catch { fail(400, 'Invalid JSON.'); }
     }
-    if (['period.status', 'period.accept', 'period.free'].includes(action)) return await accessPeriod(action.slice(7), body);
+    if (['period.status', 'period.accept', 'period.free'].includes(action)) return await accessPeriod(action.slice(7), body, request);
     if (action.startsWith('subscription.')) {
       // Validate the signed identity even before first free entry.
       const status = await accessPeriod('status', body);
@@ -48,7 +48,7 @@ Deno.serve(async (request: Request) => {
     if (action === 'review.view' || action === 'review.comment') return await reviewPublic(action, body, request);      // no account: the review link is the credential
     if (action.startsWith('builder.')) return await builder(action.slice(8), await activePeriod((body as any).token), body, request);      // open to free and Pro periods; the storage quota limits it
     let owner = '';
-    if (action === 'state' || action === 'state.read' || (action.startsWith('files.') && action !== 'files.list')) { owner = await activePeriod((body as any).token); await requirePro(owner); }
+    if (action === 'state' || action === 'state.read' || (action.startsWith('files.') && action !== 'files.list')) { owner = await activePeriod((body as any).token); await requireTools(owner); }
     if (action === 'state' || action === 'state.read') return await sharedState(request, body, action === 'state.read');
     if (action.startsWith('files.')) return await files(action.slice(6), request, body, owner);
     fail(400, 'Unsupported action.');

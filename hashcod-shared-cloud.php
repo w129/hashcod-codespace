@@ -112,7 +112,7 @@ function hcsCall(string $action, ?array $body): array {
         CURLOPT_CONNECTTIMEOUT => 8,
         CURLOPT_TIMEOUT => 70,
         CURLOPT_CUSTOMREQUEST => $method,
-        CURLOPT_HTTPHEADER => ['Accept: application/json, application/octet-stream', 'X-Client-Route: hashcod-shared-cloud'],
+        CURLOPT_HTTPHEADER => ['Accept: application/json, application/octet-stream', 'X-Client-Route: hashcod-shared-cloud', 'X-Forwarded-For: ' . (function_exists('securityClientIp') ? (string)securityClientIp() : '')],
     ];
     if ($body !== null) {
         $encoded = json_encode($body, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);

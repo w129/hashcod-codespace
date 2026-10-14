@@ -12,7 +12,7 @@ Hasta que no marques la casilla *Acepto los términos de la Use and Privacy Poli
 
 ## 2. Modo gratuito
 
-Sin un código de Hashcod Pro, la plataforma está en **modo gratuito**: puedes explorar la interfaz y las herramientas abiertas a todos los periodos activos. Los beneficios de Pro (por ejemplo, *Toolbook*, *Files*, algunas herramientas y el certificado PSOT) quedan bloqueados hasta que valides tu código.
+Tu **primer mes** es de prueba: al entrar por primera vez se abren todas las herramientas (*Toolbook*, *Files* y el resto), siempre con el **límite de almacenamiento** de la nube. Pasado ese mes, o si nunca activas Pro, la plataforma vuelve al **modo gratuito**: las herramientas abiertas a todos los periodos activos siguen disponibles y los beneficios de Pro (por ejemplo, *Toolbook*, *Files* y algunas herramientas) quedan bloqueados hasta que valides tu código. La **primera tokenización**, el **certificado PSOT** y la **revisión con IA** son siempre de Hashcod Pro.
 
 ## 3. Hashcod Pro
 

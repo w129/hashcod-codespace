@@ -14,6 +14,8 @@ export function json(data){return data;}
 export async function mac(value){return 'fixture-'+value;}
 export function equal(a,b){return a===b;}
 export async function subscriptionStatus(){return {tier:'free',expiresAt:null,monthlyRequests:0};}
+export async function trialStatus(){return {active:false,endsAt:null};}
+export async function startTrial(){}
 export async function rate(key,limit){limits.push([key,limit]);}
 export async function sql(parts,...values){
  const query=parts.join('?');

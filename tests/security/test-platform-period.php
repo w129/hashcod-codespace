@@ -24,6 +24,13 @@ periodCheck(!platformProActive(), 'Free technical session granted Pro');
 periodCookie(['proExpiresAt'=>time()+3600]); periodCheck(platformProActive(), 'Server-signed paid term rejected');
 periodCookie(['proExpiresAt'=>time()-1]); periodCheck(!platformProActive(), 'Expired paid term allowed');
 periodCookie(['proExpiresAt'=>(string)(time()+3600)]); periodCheck(!platformProActive(), 'Malformed paid term allowed');
+// The free month: server-signed trial end opens the tools, never the paid features; expired or malformed ones open nothing.
+periodCookie(['trialEndsAt'=>time()+3600]); periodCheck(platformTrialActive() && platformToolsActive() && !platformProActive(), 'Free month must open tools without being paid Pro');
+periodCookie(['trialEndsAt'=>time()-1]); periodCheck(!platformTrialActive() && !platformToolsActive(), 'Expired free month allowed');
+periodCookie(['trialEndsAt'=>(string)(time()+3600)]); periodCheck(!platformTrialActive(), 'Malformed free month allowed');
+periodCookie(['state'=>'expired','trialEndsAt'=>time()+3600]); periodCheck(!platformTrialActive(), 'Free month outlived the technical session');
+periodCookie(['proExpiresAt'=>time()+3600]); periodCheck(platformToolsActive() && !platformTrialActive(), 'Paid Pro must open the tools');
+periodCookie();
 periodCookie();
 $html = mldsaGateHtml('/', true);
 periodCheck(str_contains($html, 'data-hashcod-period-days="10"'), 'Reload must restore days');

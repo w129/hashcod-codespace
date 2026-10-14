@@ -68,8 +68,8 @@ function layout(p, content, idx) {
   return `<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(p.title)} · Documentación de Hashcod Codespace</title><meta name="description" content="${esc(p.description || '')}">
-<link rel="stylesheet" href="/docs-site/docs.css?v=${CSSV}"><link rel="canonical" href="https://hashcodcodespace.dev${href(p)}"></head>
-<body><header class="top"><a class="home" href="/docs">Hashcod Codespace · Docs</a><span class="sp"></span><a href="/">Ir a la plataforma</a></header>
+<link rel="icon" href="/docs-site/img/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="/docs-site/docs.css?v=${CSSV}"><link rel="canonical" href="https://hashcodcodespace.dev${href(p)}"></head>
+<body><header class="top"><a class="home" href="/docs"><img class="logo" src="/docs-site/img/logo.svg" width="30" height="30" alt="Logo de Hashcod Codespace"><span>Hashcod Codespace · Docs</span></a><span class="sp"></span><a href="/">Ir a la plataforma</a></header>
 <div class="layout"><nav class="side" aria-label="Documentación">${nav}</nav><main>
 ${content}
 <div class="pn">${prev ? `<a href="${href(prev)}">← ${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a href="${href(next)}">${esc(next.title)} →</a>` : '<span></span>'}</div>

@@ -22,7 +22,8 @@ foreach ($a as $f) {
     check(!preg_match('/(src|href)="https?:\/\/[^"]+\.(js|css)"/i', $h), "$f: sin recursos externos");
     preg_match_all('/href="([^"]+)"/', $h, $mm);
     foreach ($mm[1] as $href) {
-        if (preg_match('~^(https?://|#|/privacy$|/$|/docs-site/docs\.css\?v=[a-f0-9]{8}$)~', $href)) continue;
+        if (preg_match('~^/docs-site/(docs\.css\?v=[a-f0-9]{8}|img/[A-Za-z0-9._-]+)$~', $href, $asset)) { check(is_file($root . preg_replace('/\?.*/', '', $href)), "$f: el recurso $href existe"); continue; }
+        if (preg_match('~^(https?://|#|/privacy$|/$)~', $href)) continue;
         $path = preg_replace('/#.*/', '', $href); $slug = $path === '/docs' ? 'index' : preg_replace('~^/docs/~', '', $path);
         check(in_array($slug, $slugs, true), "$f: el enlace $href lleva a una pagina que existe");
     }

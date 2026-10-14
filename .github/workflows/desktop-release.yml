@@ -20,6 +20,9 @@ jobs:
   # The Bash terminal's Linux image is built with Linux tools (apk, cpio); the Windows job below bundles the result.
   build-bash-image:
     runs-on: ubuntu-latest
+    outputs:
+      fallback_tag: ${{ steps.transfer.outputs.fallback_tag }}
+      fallback_sha256: ${{ steps.transfer.outputs.fallback_sha256 }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -30,11 +33,46 @@ jobs:
           sh bash-vm-build/build-image.sh "$RUNNER_TEMP/bash-image"
 
       - name: Upload the image
+        id: bash_artifact
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: bash-image
           path: ${{ runner.temp }}/bash-image
           retention-days: 3
+
+      # A private prerelease transports this run's exact image when Actions storage is full.
+      # It is never a permanent download and never touches older releases/artifacts.
+      - name: Transfer image through a temporary private prerelease
+        id: transfer
+        if: steps.bash_artifact.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SAME_REPOSITORY: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+        run: |
+          set -euo pipefail
+          if [ "$SAME_REPOSITORY" != 'true' ]; then
+            echo 'Fork builds cannot use the write-enabled release fallback.' >&2
+            exit 1
+          fi
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY" --jq '.private')" != 'true' ]; then
+            echo 'The temporary transfer requires a private repository.' >&2
+            exit 1
+          fi
+          tag="desktop-build-$GITHUB_RUN_ID"
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" >/dev/null 2>&1; then
+            echo 'This run tag already exists; refusing to overwrite it.' >&2
+            exit 1
+          fi
+          archive="$RUNNER_TEMP/hashcod-bash-image.zip"
+          (cd "$RUNNER_TEMP/bash-image" && zip -qr "$archive" .)
+          test -s "$archive"
+          digest=$(sha256sum "$archive" | cut -d ' ' -f 1)
+          marker="Temporary Bash transport for run $GITHUB_RUN_ID; source $GITHUB_SHA."
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "$tag" --notes "$marker"
+          echo "fallback_tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "fallback_sha256=$digest" >> "$GITHUB_OUTPUT"
+          gh release upload "$tag" "$archive" --repo "$GITHUB_REPOSITORY"
 
   build-windows:
     needs: build-bash-image
@@ -84,10 +122,28 @@ jobs:
           test -s ../../apps/drawdb/index.html
 
       - name: Download the Bash + bash-it image
+        if: needs.build-bash-image.outputs.fallback_tag == ''
         uses: actions/download-artifact@v4
         with:
           name: bash-image
           path: bash-image-out
+
+      - name: Download the temporary private image transfer
+        if: needs.build-bash-image.outputs.fallback_tag != ''
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRANSFER_TAG: ${{ needs.build-bash-image.outputs.fallback_tag }}
+          TRANSFER_SHA256: ${{ needs.build-bash-image.outputs.fallback_sha256 }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $expectedTag = "desktop-build-$env:GITHUB_RUN_ID"
+          if ($env:TRANSFER_TAG -ne $expectedTag -or $env:TRANSFER_SHA256 -notmatch '^[a-f0-9]{64}$') { throw 'Invalid temporary transfer reference.' }
+          gh release download $env:TRANSFER_TAG --repo $env:GITHUB_REPOSITORY --pattern hashcod-bash-image.zip --dir $env:RUNNER_TEMP
+          if ($LASTEXITCODE -ne 0) { throw 'Temporary Bash image download failed.' }
+          $archive = Join-Path $env:RUNNER_TEMP 'hashcod-bash-image.zip'
+          if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant() -ne $env:TRANSFER_SHA256) { throw 'Temporary Bash image checksum does not match the Linux build.' }
+          Expand-Archive -LiteralPath $archive -DestinationPath bash-image-out
 
       - name: Build Hashcod Bash (terminal in the browser) for the desktop package
         working-directory: bash-vm-build
@@ -433,6 +489,7 @@ jobs:
           Write-Host "Installer ready: $installer ($size bytes)"
 
       - name: Upload workflow artifact
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: Hashcod-Codespace-Windows
@@ -492,3 +549,26 @@ jobs:
           }
 
           Write-Host 'Stable desktop release published and verified.'
+
+
+  cleanup-image-transfer:
+    needs: [build-bash-image, build-windows]
+    if: always() && needs.build-bash-image.outputs.fallback_tag != ''
+    runs-on: ubuntu-latest
+    steps:
+      - name: Remove only this run's temporary release and tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRANSFER_TAG: ${{ needs.build-bash-image.outputs.fallback_tag }}
+        run: |
+          set -euo pipefail
+          tag="desktop-build-$GITHUB_RUN_ID"
+          test "$TRANSFER_TAG" = "$tag"
+          test "$(gh api "repos/$GITHUB_REPOSITORY" --jq '.private')" = 'true'
+          marker="Temporary Bash transport for run $GITHUB_RUN_ID; source $GITHUB_SHA."
+          body=$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json body --jq '.body')
+          if [ "$body" != "$marker" ]; then
+            echo 'Temporary release ownership marker differs; refusing deletion.' >&2
+            exit 1
+          fi
+          gh release delete "$tag" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag

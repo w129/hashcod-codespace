@@ -115,6 +115,7 @@ jobs:
 
       - name: Upload Iris visual evidence
         if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: iris-visual-qa-${{ github.sha }}
@@ -125,3 +126,4 @@ jobs:
             /tmp/hashcod-iris-php.log
           if-no-files-found: warn
           retention-days: 14
+

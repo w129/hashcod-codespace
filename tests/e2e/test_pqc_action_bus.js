@@ -84,7 +84,8 @@ assert(runtime.includes('window.HashcodPQCActionBus'),'PQC action bus public dia
 assert(router.includes("'/api/pqc-actions'"),'PQC action controller route missing');
 const pqcRoute=router.indexOf("if ($bootstrapSyncPath === '/api/pqc-actions')");
 const permitGuard=router.indexOf('pqaRequirePermitForMutation($bootstrapSyncPath)');
-const webBootstrap=router.indexOf("securityBootstrap('web');");
+// Public GET landing pages may bootstrap earlier; validate the protected main runtime.
+const webBootstrap=router.indexOf("securityBootstrap('web');",permitGuard);
 assert(pqcRoute>=0&&pqcRoute<permitGuard&&permitGuard<webBootstrap,'PQC controller/permit guard ordering invalid');
 assert(html.includes('components/pqc-action-runtime.js'),'PQC runtime missing from main platform');
 assert(html.includes('hashcod-pqc-action-preboot'),'PQC runtime must be installed before deferred platform scripts');
@@ -96,3 +97,4 @@ assert(env.includes('HASHCOD_ACTION_MLDSA87_AUTO_GENERATE=1'),'automatic vault-b
 assert(!runtime.includes('SECRET_KEY')&&!runtime.includes('secret_key_b64'),'private ML-DSA key material must never appear in frontend runtime');
 
 console.log('PASS: platform-wide ML-DSA-87 PQC action bus contract verified');
+

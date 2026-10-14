@@ -1,5 +1,92 @@
+diff --git a/apps/wordcraft-web/src/web.rs b/apps/wordcraft-web/src/web.rs
+index f6ccc77..4ff27cb 100644
+--- a/apps/wordcraft-web/src/web.rs
++++ b/apps/wordcraft-web/src/web.rs
+@@ -5,6 +5,7 @@ use std::cell::{Cell, RefCell};
+ use std::rc::Rc;
+ 
+ use wasm_bindgen::JsCast as _;
++use wasm_bindgen::JsValue;
+ use wordcraft_engine::Session;
+ use wordcraft_ui_egui::{Inbox, Services, WordApp};
+ 
+@@ -54,14 +55,25 @@ pub fn start() {
+                     // The browser's locale picks the new document's paper, the units and the
+                     // decimal separator (#838).
+                     let region = wordcraft_ui_egui::i18n::system_region();
+-                    let sample = query().contains("sample");
++                    // Hashcod: the document saved in the platform's cloud (if any) replaces the sample and the start screen.
++                    let saved = cloud_saved();
++                    let sample = query().contains("sample") && saved.is_none();
+                     let doc = if sample { wordcraft_engine::sample::sample_document() } else { wordcraft_engine::blank_document(&region) };
+                     let mut session = Session::new(doc);
+                     session.system_region = region;
+                     let mut app = WordApp::new(session, services(inbox.clone(), cc.egui_ctx.clone(), dirty, saves.clone()));
+                     app.autosave = false;
++                    let restored = saved.is_some();
++                    if let Some((name, bytes, state, autosave)) = saved {
++                        let mut files = inbox.lock().unwrap_or_else(|e| e.into_inner());
++                        files.push((name, bytes));
++                        files.push(("\u{1}hashcod-view".to_string(), state.into_bytes()));
++                        if autosave {
++                            files.push(("\u{1}hashcod-autosave".to_string(), Vec::new()));
++                        }
++                    }
+                     // No document to show: start on File › Home, as the desktop app does (#766).
+-                    if !sample {
++                    if !sample && !restored {
+                         app.start_screen();
+                     }
+                     Ok(Box::new(WebShell { app, inbox, saves }))
+@@ -229,12 +241,46 @@ fn services(inbox: Inbox, ctx: egui::Context, dirty: Rc<Cell<bool>>, saves: Rc<P
+         inbox: Some(inbox),
+         on_dirty: Some(Box::new(move |d| dirty.set(d))),
+         animations_enabled: Some(animations_enabled()),
++        cloud_save: cloud_hook(),
+         store_font: Some(Box::new(font_store::store)),
+         forget_font: Some(Box::new(font_store::forget)),
+         ..Default::default()
+     }
+ }
+ 
++/// Hashcod: the platform's cloud bridge, `window.__hashcodCraft` (set by the page's loader before the engine starts), or `None` outside the platform.
++fn cloud_bridge() -> Option<JsValue> {
++    let bridge = js_sys::Reflect::get(&web_sys::window()?.into(), &JsValue::from_str("__hashcodCraft")).ok()?;
++    (!bridge.is_undefined() && !bridge.is_null()).then_some(bridge)
++}
++
++/// The document saved in the cloud on an earlier visit: (file name, `.docx` bytes, view state JSON, AutoSave was on).
++fn cloud_saved() -> Option<(String, Vec<u8>, String, bool)> {
++    let saved = js_sys::Reflect::get(&cloud_bridge()?, &JsValue::from_str("saved")).ok()?;
++    if saved.is_undefined() || saved.is_null() {
++        return None;
++    }
++    let get = |key: &str| js_sys::Reflect::get(&saved, &JsValue::from_str(key)).ok();
++    let name = get("name")?.as_string()?;
++    let bytes = get("bytes")?.dyn_into::<js_sys::Uint8Array>().ok()?.to_vec();
++    let state = get("state").and_then(|v| v.as_string()).unwrap_or_default();
++    let autosave = get("autosave").and_then(|v| v.as_bool()).unwrap_or(false);
++    Some((name, bytes, state, autosave))
++}
++
++/// `Services::cloud_save`: hands (name, docx bytes or nothing, view state, AutoSave on) to `window.__hashcodCraft.save`, which sends them to the server.
++fn cloud_hook() -> Option<Box<dyn Fn(&str, Option<&[u8]>, &str, bool)>> {
++    let bridge = cloud_bridge()?;
++    let save = js_sys::Reflect::get(&bridge, &JsValue::from_str("save")).ok()?.dyn_into::<js_sys::Function>().ok()?;
++    Some(Box::new(move |name, bytes, state, autosave| {
++        let data = bytes.map_or(JsValue::NULL, |b| js_sys::Uint8Array::from(b).into());
++        let args = js_sys::Array::of4(&JsValue::from_str(name), &data, &JsValue::from_str(state), &JsValue::from_bool(autosave));
++        if let Err(e) = save.apply(&bridge, &args) {
++            log::error!("cloud save: {e:?}");
++        }
++    }))
++}
++
+ /// Whether the system has animation effects on, as the browser passes it on: off while the
+ /// `prefers-reduced-motion: reduce` media query matches. `None` when the browser can't say. The
+ /// query is made once and asked every frame; it follows the system's setting by itself.
 diff --git a/crates/ui-egui/src/canvas.rs b/crates/ui-egui/src/canvas.rs
-index 49860fe..4754309 100644
+index 49860fe..c60b4c1 100644
 --- a/crates/ui-egui/src/canvas.rs
 +++ b/crates/ui-egui/src/canvas.rs
 @@ -16,7 +16,7 @@ use crate::theme::{Tokens, regular, semibold};
@@ -11,7 +98,19 @@ index 49860fe..4754309 100644
  
  /// Drag-select auto-scroll (#688): the pointer within this many points of the viewport's edge
  /// starts scrolling, like Word.
-@@ -2059,11 +2059,17 @@ fn rulers(app: &mut WordApp, ui: &mut Ui, h: Rect, v: Rect, rects: &[Rect], layo
+@@ -235,6 +235,11 @@ fn press_count(last: Option<(f64, Pos2, u8)>, now: f64, at: Pos2, delay: f64, di
+ }
+ 
+ impl CanvasState {
++    /// Hashcod: scroll to `offset` on the next frame (restoring where the user left the document).
++    pub fn request_scroll(&mut self, offset: egui::Vec2) {
++        self.scroll_request = Some(offset);
++    }
++
+     /// True while a mouse drag-select is in progress (the mini toolbar waits for mouse-up).
+     pub fn drag_selecting(&self) -> bool {
+         self.dragging
+@@ -2059,11 +2064,17 @@ fn rulers(app: &mut WordApp, ui: &mut Ui, h: Rect, v: Rect, rects: &[Rect], layo
      // A distance along the reading direction (points from the page's start edge) and back.
      let sx = |d: f32| ruler_x(d, x0, scale, page.w, rtl);
      let s_at = |x: f32| ruler_d(x, x0, scale, page.w, rtl);
@@ -30,7 +129,7 @@ index 49860fe..4754309 100644
              }
              RulerMark::Tick(len) => {
                  hp.line_segment([pos2(x, bar.center().y - len / 2.0), pos2(x, bar.center().y + len / 2.0)], Stroke::new(1.0, t.ruler_tick));
-@@ -2169,9 +2175,13 @@ fn rulers(app: &mut WordApp, ui: &mut Ui, h: Rect, v: Rect, rects: &[Rect], layo
+@@ -2169,9 +2180,13 @@ fn rulers(app: &mut WordApp, ui: &mut Ui, h: Rect, v: Rect, rects: &[Rect], layo
          }
      }
      // Vertical.
@@ -46,7 +145,7 @@ index 49860fe..4754309 100644
      vp.rect_filled(vbar, 0.0, t.ruler_margin);
      let (te, be) = (y0 + page.body.y * scale, y0 + page.body.bottom() * scale);
      vp.rect_filled(Rect::from_min_max(pos2(vbar.min.x, te), pos2(vbar.max.x, be)), 0.0, t.ruler);
-@@ -2186,13 +2196,15 @@ fn rulers(app: &mut WordApp, ui: &mut Ui, h: Rect, v: Rect, rects: &[Rect], layo
+@@ -2186,13 +2201,15 @@ fn rulers(app: &mut WordApp, ui: &mut Ui, h: Rect, v: Rect, rects: &[Rect], layo
          if ypt > page.h.min(20_000.0) {
              break;
          }
@@ -66,7 +165,7 @@ index 49860fe..4754309 100644
          } else if ypt >= 0.0 && k % (div / 2) == 0 {
              let sy = y0 + ypt * scale;
 diff --git a/crates/ui-egui/src/chrome.rs b/crates/ui-egui/src/chrome.rs
-index 7e7483a..dcc6d43 100644
+index 7e7483a..3df6e0a 100644
 --- a/crates/ui-egui/src/chrome.rs
 +++ b/crates/ui-egui/src/chrome.rs
 @@ -197,6 +197,32 @@ const MAC_LIGHTS_LEFT: f32 = 10.0;
@@ -122,7 +221,22 @@ index 7e7483a..dcc6d43 100644
                  // AutoSave switch: greyed out, with the reason as its tooltip, when AutoSave can't
                  // cover the document (#196, #176); clicking it then offers Save As where that helps.
                  let block = app.autosave_block();
-@@ -254,6 +284,7 @@ pub fn title_bar(app: &mut WordApp, ui: &mut Ui) {
+@@ -237,9 +267,11 @@ pub fn title_bar(app: &mut WordApp, ui: &mut Ui) {
+                 ui.painter().rect(r, 8.0, fill, Stroke::new(1.0, stroke), egui::StrokeKind::Inside);
+                 let knob = if on { r.max.x - 8.0 } else { r.min.x + 8.0 };
+                 ui.painter().circle_filled(pos2(knob, r.center().y), 5.0, knob_fill);
+-                let tip = block
+-                    .as_ref()
+-                    .map_or_else(|| tl!("AutoSave saves every change to the file (needs a saved document)").to_string(), |b| b.reason());
++                let tip = if app.services.cloud_save.is_some() {
++                    "AutoSave: your document is saved in the Hashcod cloud while this is on, and reopens where you left it".to_string()
++                } else {
++                    block.as_ref().map_or_else(|| tl!("AutoSave saves every change to the file (needs a saved document)").to_string(), |b| b.reason())
++                };
+                 if resp.on_hover_text(tip).clicked() {
+                     match block {
+                         None => {
+@@ -254,6 +286,7 @@ pub fn title_bar(app: &mut WordApp, ui: &mut Ui) {
                  }
                  ui.add_space(8.0);
                  quick_access(ui, app);
@@ -130,7 +244,7 @@ index 7e7483a..dcc6d43 100644
                  qat_end = ui.min_rect().max.x;
                  ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                      // Account / community.
-@@ -263,7 +294,7 @@ pub fn title_bar(app: &mut WordApp, ui: &mut Ui) {
+@@ -263,7 +296,7 @@ pub fn title_bar(app: &mut WordApp, ui: &mut Ui) {
                      ui.painter().text(r.center(), Align2::CENTER_CENTER, initials, semibold(10.5), t.on_accent);
                      resp.on_hover_text(format!("{} — set your name in File › Options", app.session.author));
                      ui.add_space(8.0);
@@ -139,7 +253,7 @@ index 7e7483a..dcc6d43 100644
                          let (r, resp) = ui.allocate_exact_size(vec2(84.0, 22.0), Sense::click());
                          ui.painter().rect_filled(r, 11.0, if resp.hovered() { t.accent_text } else { t.accent });
                          icons::paint(
-@@ -280,7 +311,7 @@ pub fn title_bar(app: &mut WordApp, ui: &mut Ui) {
+@@ -280,7 +313,7 @@ pub fn title_bar(app: &mut WordApp, ui: &mut Ui) {
                          ui.add_space(8.0);
                      }
                      // Search ("Tell me").
@@ -148,7 +262,7 @@ index 7e7483a..dcc6d43 100644
                      ui.painter().rect(r, 6.0, if resp.hovered() { t.input } else { t.ribbon }, Stroke::new(1.0, t.border), egui::StrokeKind::Inside);
                      icons::paint(
                          ui.painter(),
-@@ -289,7 +320,7 @@ pub fn title_bar(app: &mut WordApp, ui: &mut Ui) {
+@@ -289,7 +322,7 @@ pub fn title_bar(app: &mut WordApp, ui: &mut Ui) {
                          t.text_dim,
                          t.accent,
                      );
@@ -157,3 +271,186 @@ index 7e7483a..dcc6d43 100644
                      let pfont = TypeRung::Control.regular();
                      let ptrack = TypeRung::Control.tracking();
                      paint_text(
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index af0385e..f5b7d8b 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -141,6 +141,10 @@ pub struct Services {
+     /// names), where the platform lists them, so a paste that finds nothing it can use says what
+     /// is there instead of "empty" (#833).
+     pub clipboard_formats: Option<Box<dyn Fn() -> Vec<String>>>,
++    /// Hashcod, web: keep the document being edited in the platform's database so it reopens where it was left. Called with (file name, the
++    /// `.docx` bytes or `None` for a view-only update, the view state as JSON, whether AutoSave is on). Only called while AutoSave is on (and
++    /// once when it is turned off). Its presence turns AutoSave from "not in the browser" into "saves to the cloud".
++    pub cloud_save: Option<Box<dyn Fn(&str, Option<&[u8]>, &str, bool)>>,
+     /// Web: keep a font the user added (stored file name, original bytes) for the next visit
+     /// (#582). Desktop fonts are stored by the font database itself, in the app's font folder.
+     pub store_font: Option<Box<dyn Fn(&str, &[u8])>>,
+@@ -425,6 +429,12 @@ pub struct WordApp {
+     pub autosave: bool,
+     pub word_count: (u64, usize),
+     last_autosave: f64,
++    /// Hashcod cloud AutoSave: save now whatever the debounce says (AutoSave was just turned on), the last view state sent and when,
++    /// and a scroll position still being applied (offset, frames left) after a document was restored.
++    cloud_force: bool,
++    cloud_view: String,
++    cloud_view_at: f64,
++    pending_scroll: Option<(egui::Vec2, u8)>,
+     /// The tab shown before the Equation tab came up (restored when editing ends).
+     pub(crate) equation_prev_tab: Option<String>,
+     /// SmartArt Text Pane: the item last focused (Promote, Demote and Add Shape act on it) and
+@@ -526,6 +536,10 @@ impl WordApp {
+             autosave: true,
+             word_count: (0, 0),
+             last_autosave: 0.0,
++            cloud_force: false,
++            cloud_view: String::new(),
++            cloud_view_at: 0.0,
++            pending_scroll: None,
+             equation_prev_tab: None,
+             smart_art_item: None,
+             smart_art_typing: None,
+@@ -1435,9 +1449,16 @@ impl WordApp {
+         self.drain_inbox();
+         self.watch_fonts(ctx);
+         self.autosave_tick(now_ms());
+-        if self.autosaves() && self.session.dirty {
++        if self.autosaves() && (self.session.dirty || self.cloud_force || (self.services.cloud_save.is_some() && self.view_state_json() != self.cloud_view)) {
+             ctx.request_repaint_after(std::time::Duration::from_millis(1000));
+         }
++        if let Some((offset, frames)) = self.pending_scroll.take() {
++            self.canvas.request_scroll(offset);
++            if frames > 1 && (self.canvas.scroll_offset - offset).length() > 1.0 {
++                self.pending_scroll = Some((offset, frames - 1));
++                ctx.request_repaint();
++            }
++        }
+         self.collect_screenshots(ctx);
+         self.issue_screenshots(ctx);
+         if !self.synthetic.is_empty() {
+@@ -1499,6 +1520,10 @@ impl WordApp {
+     /// user saved to in this session, in a format that keeps everything, and never in the browser
+     /// (a page can't write to the user's files; saving there is a download, #176).
+     pub fn autosave_block(&self) -> Option<AutoSaveBlock> {
++        // Hashcod: with the platform's cloud hook, AutoSave saves the document in the database; nothing blocks it.
++        if self.services.cloud_save.is_some() {
++            return None;
++        }
+         if self.services.download.is_some() {
+             return Some(AutoSaveBlock::Browser);
+         }
+@@ -1528,12 +1553,24 @@ impl WordApp {
+         }
+         self.autosave = on;
+         self.session.autosave = on;
++        if self.services.cloud_save.is_some() {
++            if on {
++                self.cloud_force = true;
++            } else if let Some(save) = &self.services.cloud_save {
++                // Tell the database AutoSave is off (the last saved copy stays).
++                save(&self.cloud_name(), None, &self.view_state_json(), false);
++            }
++        }
+         Ok(json!({"value": on}))
+     }
+ 
+     /// AutoSave: write a saved document a couple of seconds after the last change. A failure is
+     /// shown in the status bar and turns AutoSave off for the file until the user saves it again.
+     fn autosave_tick(&mut self, now: f64) {
++        if self.services.cloud_save.is_some() {
++            self.cloud_autosave(now);
++            return;
++        }
+         if self.autosaves() && self.session.dirty && now - self.last_autosave > 2500.0 && now - self.canvas.caret_visible_since > 1500.0 {
+             self.last_autosave = now;
+             if let Err(e) = self.session.run("file.save", &json!({})) {
+@@ -1544,6 +1581,72 @@ impl WordApp {
+         }
+     }
+ 
++    /// The file name the cloud copy is kept under (the document's title plus `.docx`).
++    fn cloud_name(&self) -> String {
++        let stem: String = self.title_stem().chars().filter(|c| !matches!(c, '/' | '\\' | ':' | '*' | '?' | '"' | '<' | '>' | '|') && !c.is_control()).take(80).collect();
++        format!("{}.docx", if stem.trim().is_empty() { "Document1" } else { stem.trim() })
++    }
++
++    /// Where the user is in the document: the selection and the scroll offset, as JSON.
++    fn view_state_json(&self) -> String {
++        json!({"sel": self.session.sel, "scroll": [self.canvas.scroll_offset.x, self.canvas.scroll_offset.y]}).to_string()
++    }
++
++    /// Put the user back where they were ([`Self::view_state_json`]); a selection that doesn't fit the document is ignored.
++    fn apply_view_state(&mut self, raw: &str) {
++        let Ok(v) = serde_json::from_str::<Value>(raw) else { return };
++        if let Some(sel) = v.get("sel").and_then(|s| serde_json::from_value::<wordcraft_engine::Selection>(s.clone()).ok()) {
++            let fits = |p: &wordcraft_engine::doc::Pos| self.session.doc.para_at(p).is_some_and(|para| p.off <= para.len());
++            if fits(&sel.anchor) && fits(&sel.focus) {
++                self.session.sel = sel;
++            }
++        }
++        if let Some([x, y]) = v.get("scroll").and_then(Value::as_array).map(|a| [a.first().and_then(Value::as_f64), a.get(1).and_then(Value::as_f64)]) .and_then(|[x, y]| Some([x?, y?])) {
++            // The first frames after opening may not have laid the document out yet: ask for the scroll a few times.
++            self.pending_scroll = Some((egui::vec2(x as f32, y as f32), 10));
++        }
++    }
++
++    /// Hashcod cloud AutoSave: while it is on, write the document to the platform's database a couple of seconds after the last change,
++    /// and send the view state (caret, scroll) a couple of seconds after it last moved.
++    fn cloud_autosave(&mut self, now: f64) {
++        if !self.autosave || !self.has_document() {
++            return;
++        }
++        let quiet = now - self.canvas.caret_visible_since > 1500.0;
++        let due = self.cloud_force || (self.session.dirty && now - self.last_autosave > 2500.0 && quiet);
++        if due {
++            self.last_autosave = now;
++            self.cloud_force = false;
++            let name = self.cloud_name();
++            match wordcraft_engine::io::save_bytes(&name, &self.session.doc) {
++                Ok(bytes) => {
++                    let view = self.view_state_json();
++                    if let Some(save) = &self.services.cloud_save {
++                        save(&name, Some(&bytes), &view, true);
++                    }
++                    self.cloud_view = view;
++                    self.cloud_view_at = now;
++                    self.session.dirty = false;
++                    self.status("Saved in the Hashcod cloud");
++                }
++                Err(e) => {
++                    log::warn!("cloud AutoSave failed: {e}");
++                    self.status(format!("AutoSave failed: {e}"));
++                }
++            }
++            return;
++        }
++        let view = self.view_state_json();
++        if view != self.cloud_view && now - self.cloud_view_at > 2500.0 && !self.session.dirty {
++            if let Some(save) = &self.services.cloud_save {
++                save(&self.cloud_name(), None, &view, true);
++            }
++            self.cloud_view = view;
++            self.cloud_view_at = now;
++        }
++    }
++
+     /// Inject synthetic input events from the control channel (one pointer event per frame).
+     pub fn raw_input_hook(&mut self, raw: &mut egui::RawInput) {
+         if self.synthetic.is_empty() {
+@@ -1656,6 +1759,16 @@ impl WordApp {
+         let Some(inbox) = self.services.inbox.clone() else { return };
+         let files = std::mem::take(&mut *inbox.lock().unwrap_or_else(|e| e.into_inner()));
+         for (name, bytes) in files {
++            // Hashcod: restoring the cloud copy sends the view state and the AutoSave switch after the document itself.
++            if name == "\u{1}hashcod-view" {
++                self.apply_view_state(&String::from_utf8_lossy(&bytes));
++                continue;
++            }
++            if name == "\u{1}hashcod-autosave" {
++                self.autosave = true;
++                self.session.autosave = true;
++                continue;
++            }
+             let lower = name.to_ascii_lowercase();
+             let img = [".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp", ".wmf", ".emf"].iter().any(|e| lower.ends_with(e));
+             // Any recipient file ends the pending picker request, so a later .txt drop opens normally.

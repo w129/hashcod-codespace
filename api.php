@@ -3507,6 +3507,7 @@ require_once __DIR__ . '/pdf-extract.php';
 require_once __DIR__ . '/forms-library.php';
 require_once __DIR__ . '/backend-runtime.php';
 require_once __DIR__ . '/drawdb-share.php';
+require_once __DIR__ . '/craft-api.php';
 require_once __DIR__ . '/pi-agent.php';
 require_once __DIR__ . '/hosted-workspace.php';
 require_once __DIR__ . '/constancia.php';
@@ -3538,6 +3539,9 @@ if (function_exists('backendRuntimeHandleApi') && backendRuntimeHandleApi($uri))
     exit;
 }
 if (function_exists('drawdbShareHandleApi') && drawdbShareHandleApi($uri)) {
+    exit;
+}
+if (function_exists('craftHandleApi') && craftHandleApi($uri)) {
     exit;
 }
 if (function_exists('piHandleApi') && piHandleApi($uri)) {

@@ -197,3 +197,13 @@ Ponytail (https://github.com/DietrichGebert/ponytail, MIT) está integrado como 
 - Comportamiento por defecto: el cambio más pequeño que resuelve la tarea completa; leer antes de escribir; nunca recortar validación en fronteras, manejo de errores, seguridad ni accesibilidad; lógica no trivial deja una prueba pequeña; cerrar cada respuesta con qué se omitió y qué riesgo existe.
 - Cambiar nivel: `/ponytail lite|full|ultra`. Desactivar: "stop ponytail" o "normal mode".
 - Precedencia: las secciones 1-11 de este archivo (seguridad, arquitectura, paridad virtual↔desktop, verificación) prevalecen sobre cualquier simplificación de Ponytail.
+
+## 13. Rutinas automáticas de backend (sin supervisión)
+
+Hay tareas programadas (Routines) que abren sesiones nuevas sin que el propietario esté presente. Reglas **obligatorias** para cualquier sesión que se identifique como rutina automática:
+
+1. **Solo backend.** Permitido: `*.php` de servidor, `config/**`, `scripts/**`, `tests/**`, documentación `*.md`. **Prohibido tocar el frontend**: `index.php`, `index.html`, `404.html`, `components/**`, `apps/**`, `*-build/**`, `third_party/**`, `icons8-library/**`, cualquier CSS/JS/HTML que se ejecute en el navegador, y también `Caddyfile`, `Dockerfile`, `docker-entrypoint.sh`.
+2. **Nunca empujar a `main`** ni a `claude/kind-cray-sl5jmm` (Railway despliega `main` a producción automáticamente). Trabajar en `claude/auto-backend-AAAAMMDD` y **no abrir Pull Requests** salvo orden expresa del propietario; él revisa y fusiona.
+3. Cada cambio lleva su prueba; ejecutar las suites relevantes y **revertir** lo que no pase. Sin dependencias nuevas, sin secretos, sin cambios destructivos ni refactors grandes.
+4. Ser frugal: como máximo 3 mejoras pequeñas por ejecución, parar al terminar. El propietario tiene cuota limitada.
+5. Cerrar con un informe corto (qué se cambió, qué se verificó, qué quedó pendiente) y dejar constancia en el mensaje final.

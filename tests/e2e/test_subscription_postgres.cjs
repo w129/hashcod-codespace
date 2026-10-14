@@ -22,6 +22,7 @@ function load(name){if(modules[name])return modules[name];const module={exports:
  create table hashcod_shared.tokenization_requests(id uuid default gen_random_uuid() primary key,period_id uuid,file_id text,file_name text,mime text,size bigint,price_usd_cents integer,phone text,email text,status text default 'pending',created_at timestamptz default now(),unique(period_id,file_id));
  create table hashcod_shared.files(id text primary key,name text,mime text,size bigint,price_usd_cents integer,code_hash text,status text);`);
  await sql.unsafe(fs.readFileSync('supabase/migrations/20261009005822_pro_subscription_access.sql','utf8'));
+ await sql.unsafe(fs.readFileSync('supabase/migrations/20261014135639_founder_price.sql','utf8'));
  const {subscription,subscriptionStatus,requirePro}=load('subscription.ts');
  const req=new Request('https://fixture.invalid',{method:'POST',headers:{'x-forwarded-for':'fixture-test'}});
  const issue=async(target=owner,plan='monthly')=>(await subscription('issue',admin,{adminTicket:'admin-fixture',reference:target,plan},req)).json();
@@ -67,3 +68,4 @@ function load(name){if(modules[name])return modules[name];const module={exports:
  const privateTables=await sql`select relname,relrowsecurity from pg_class where relname in ('subscriptions','subscription_codes')`;assert(privateTables.every(r=>r.relrowsecurity));
  console.log('Actual PostgreSQL: admin boundary, owner binding, HMAC-only storage, one use, expiry, replacement, concurrent redemption, paid terms, free/expired denial, persistent guessing limit, concurrent 25/month quota, retry and monthly reset OK');
  }finally{await sql.end();}})().catch(e=>{console.error(e.message);process.exitCode=1;});
+

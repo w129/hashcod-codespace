@@ -30,5 +30,21 @@ function aiSpendGuard(string $channel = 'ai', ?string $identity = null, ?bool $p
     if (l8CacheInc("aispend:$channel:$day:global", 1, 90000) > $global) return $deny('global', 'Se alcanzó el límite diario del asistente con IA. Vuelve mañana o conecta tu propia cuenta.');
     $id = $identity ?? aiSpendIdentity();
     if (l8CacheInc("aispend:$channel:$day:" . hash('sha256', $id), 1, 90000) > $user) return $deny('user', 'Alcanzaste tu límite diario del asistente con IA. Vuelve mañana o conecta tu propia cuenta.');
+    // Monthly included allowance is shared across channels and desktop/hosted replicas.
+    if ($pro) return aiSpendMonthlyGuard();
     return null;
 }
+
+function aiSpendMonthlyGuard(): ?array {
+    $deny=['code'=>'ai_quota','error'=>'No se pudo confirmar tu cuota de IA. Inténtalo de nuevo.','retry_after'=>60,'scope'=>'user'];
+    $data=function_exists('platformPeriodData')?platformPeriodData():null;
+    $token=is_array($data)&&is_string($data['token']??null)?$data['token']:'';
+    if($token==='')return $deny;
+    if(!function_exists('hcsCall')) {if(!defined('HCS_LIBRARY_ONLY'))define('HCS_LIBRARY_ONLY',true);require_once __DIR__.'/hashcod-shared-cloud.php';}
+    $response=hcsCall('subscription.consume_ai',['token'=>$token]);
+    $result=json_decode($response['raw'],true);
+    if(is_array($result)&&!empty($result['ok']))return null;
+    if($response['status']===429)$deny['error']='Alcanzaste tus 25 solicitudes de IA de este mes UTC. Conecta tu propia clave o espera al mes siguiente.';
+    return $deny;
+}
+

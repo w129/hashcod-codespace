@@ -7,6 +7,7 @@ import { review } from './review.ts';
 import { editorIdentity } from './editor-identity.ts';
 import { activePeriod } from './tokenization.ts';
 import { subscription, requirePro } from './subscription.ts';
+import { founder } from './founder.ts';
 import { policyConsent } from './consent.ts';
 import { storageAdmin, storageUser } from './storage-quota.ts';
 import { builder } from './builder.ts';
@@ -27,6 +28,10 @@ Deno.serve(async (request: Request) => {
       try { body = JSON.parse(raw); } catch { fail(400, 'Invalid JSON.'); }
     }
     if (['period.status', 'period.accept', 'period.free'].includes(action)) return await accessPeriod(action.slice(7), body);
+    if (action.startsWith('founder.')) {
+      const identity=await (await accessPeriod('status',body)).json();
+      return await founder(action.slice(8),identity.reference,body);
+    }
     if (action.startsWith('subscription.')) {
       // Validate the signed identity even before first free entry.
       const status = await accessPeriod('status', body);
@@ -56,3 +61,4 @@ Deno.serve(async (request: Request) => {
     return json({ ok: false, error: error.status ? error.message : 'Shared cloud is temporarily unavailable.', ...(error.code ? { code: error.code } : {}), ...(error.storage ? { storage: error.storage } : {}) }, error.status || 503);
   }
 });
+

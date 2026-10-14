@@ -3,6 +3,9 @@
 $root = dirname(__DIR__, 2); $n = 0;
 function check($ok, string $name): void { global $n; if (!$ok) throw new RuntimeException('FAIL: ' . $name); $n++; }
 putenv('L8_AI_ENV_DAILY_LIMIT=3'); putenv('L8_AI_ENV_DAILY_LIMIT_PRO=6'); putenv('L8_AI_ENV_GLOBAL_DAILY=10'); putenv('L8_AI_ENV_KILL');
+// Isolate the new central monthly allowance while testing the original daily guard.
+function platformPeriodData(): array { return ['token'=>'daily-limit-fixture']; }
+function hcsCall(string $action,array $body): array { if($action!=='subscription.consume_ai')throw new RuntimeException('Unexpected cloud action');return ['status'=>200,'raw'=>'{"ok":true}']; }
 require $root . '/ai-spend-guard.php';
 $day = 1900000000; $u = fn() => 'user-' . bin2hex(random_bytes(6)); $ch = 'ch' . bin2hex(random_bytes(3));
 
@@ -30,3 +33,4 @@ check(strpos($or, "aiSpendGuard('openrouter')") !== false && strpos($or, "'Retry
 check(strpos($ai, 'aiSpendGuard') < strpos($ai, 'aiChatCompleteOpenAI($meta'), 'ai-chat: el guardia corre ANTES de llamar al proveedor');
 check(strpos($or, "aiSpendGuard('openrouter')") < strpos($or, '$result = openrouterChatRequest('), 'openrouter-chat: el guardia corre ANTES de la llamada al proveedor');
 echo "OK ai-spend-guard: $n checks\n";
+

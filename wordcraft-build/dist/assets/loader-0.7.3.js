@@ -1,6 +1,6 @@
 // Starts WordCraft. First visit only: the 300 bundled typefaces (fonts/manifest.json, WOFF2, OFL/Apache) are copied into the same IndexedDB store
 // WordCraft already uses for fonts a user adds ("wordcraft" / "fonts"); the app installs them at start-up, so they appear in the font list.
-import init from './wordcraft-0.7.0.js';
+import init from './wordcraft-0.7.3.js';
 
 const SEED_KEY = '__hashcod_fonts_seed_v1';
 const note = (text) => { const el = document.getElementById('wordcraft_loading'); if (el) el.textContent = text; };
@@ -34,7 +34,7 @@ async function seedFonts() {
 }
 
 try { await seedFonts(); } catch (e) { console.warn('bundled fonts unavailable', e); }
-init({ module_or_path: new URL('./wordcraft_bg-0.7.0.wasm', import.meta.url) }).then(() => { document.getElementById('wordcraft_loading')?.remove(); }).catch((e) => {
+init({ module_or_path: new URL('./wordcraft_bg-0.7.3.wasm', import.meta.url) }).then(() => { document.getElementById('wordcraft_loading')?.remove(); }).catch((e) => {
   const el = document.getElementById('wordcraft_loading');
   if (el) { el.style.pointerEvents = 'auto'; el.textContent = 'WordCraft no pudo iniciar: se necesita un navegador con WebGPU o WebGL2.'; }
   console.error(e);

@@ -46,7 +46,7 @@ function pdfText(file) {
     await page.evaluate(() => window.addEventListener('hashcod:pro-required', () => window.markProRequired()));
     await page.click(slot); await page.waitForSelector('#d5WordcraftTool iframe');
     assert.equal(proRequired, false, 'a FREE period opens Hashcod Craft');
-    assert.equal(await page.getAttribute('#d5WordcraftTool .hwc-lockup', 'aria-label'), 'Hashcod Craft'); assert.equal(await page.locator('#d5WordcraftTool .hwc-lockup path').count(), 1, 'the bar carries the supplied lockup');
+    const fb = await page.locator('#d5WordcraftTool iframe').boundingBox(); assert(fb.y === 0 && fb.x === 0 && fb.width >= 1400, 'the editor fills the screen: no bar outside it'); assert.equal(await page.locator('#d5WordcraftTool .hwc-bar').count(), 0); assert.equal(await page.locator('#d5WordcraftTool .hwc-frame-close').count(), 1);
     const f = page.frameLocator('#d5WordcraftTool iframe');
     await f.locator('#wordcraft_canvas').waitFor({ timeout: 20000 });
     await page.waitForFunction(() => { const fr = document.querySelector('#d5WordcraftTool iframe'); return fr && !fr.contentDocument.getElementById('wordcraft_loading'); }, null, { timeout: 120000 });

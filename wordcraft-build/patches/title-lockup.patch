@@ -1,0 +1,92 @@
+diff --git a/crates/ui-egui/src/chrome.rs b/crates/ui-egui/src/chrome.rs
+index 7e7483a..dcc6d43 100644
+--- a/crates/ui-egui/src/chrome.rs
++++ b/crates/ui-egui/src/chrome.rs
+@@ -197,6 +197,32 @@ const MAC_LIGHTS_LEFT: f32 = 10.0;
+ /// from the top of the window.
+ pub const MAC_CONTENT_LEFT: f32 = MAC_LIGHTS_LEFT + 2.0 * MAC_LIGHT_PITCH + MAC_LIGHT + (MAC_TITLE_BAR - MAC_LIGHT) / 2.0;
+ 
++// Hashcod Craft: the lockup (icon + wordmark) is part of the title bar, drawn from an 8-bit alpha mask (730x96, the icon is the first 93 px).
++const LOCKUP_A8: &[u8] = include_bytes!("../assets/hashcod-lockup.a8");
++const LOCKUP_W: usize = 730;
++const LOCKUP_H: usize = 96;
++const LOCKUP_ICON_W: f32 = 95.0;
++
++fn lockup_texture(ctx: &egui::Context) -> egui::TextureHandle {
++    let id = egui::Id::new("hashcod_lockup_tex");
++    if let Some(h) = ctx.data(|d| d.get_temp::<egui::TextureHandle>(id)) {
++        return h;
++    }
++    let px: Vec<u8> = LOCKUP_A8.iter().flat_map(|&a| [255, 255, 255, a]).collect();
++    let h = ctx.load_texture("hashcod_lockup", egui::ColorImage::from_rgba_unmultiplied([LOCKUP_W, LOCKUP_H], &px), egui::TextureOptions::LINEAR);
++    ctx.data_mut(|d| d.insert_temp(id, h.clone()));
++    h
++}
++
++/// The Hashcod Craft lockup at the left end of the title bar (only its icon when the bar is narrow).
++fn lockup(ui: &mut Ui, color: egui::Color32, compact: bool) {
++    let h = 24.0;
++    let (uv_x, w_px) = if compact { (LOCKUP_ICON_W / LOCKUP_W as f32, LOCKUP_ICON_W) } else { (1.0, LOCKUP_W as f32) };
++    let (r, resp) = ui.allocate_exact_size(vec2(h * w_px / LOCKUP_H as f32, h), Sense::hover());
++    ui.painter().image(lockup_texture(ui.ctx()).id(), r, Rect::from_min_max(pos2(0.0, 0.0), pos2(uv_x, 1.0)), color);
++    resp.on_hover_text("Hashcod Craft");
++}
++
+ pub fn title_bar(app: &mut WordApp, ui: &mut Ui) {
+     let t = Tokens::get(ui.ctx());
+     // macOS: shorter, so the system's traffic lights are centred in it; the tallest controls
+@@ -206,7 +232,7 @@ pub fn title_bar(app: &mut WordApp, ui: &mut Ui) {
+     let control_h = if mac { 22.0 } else { 26.0 };
+     egui::Panel::top("title_bar")
+         .exact_size(if mac { MAC_TITLE_BAR } else { 38.0 })
+-        .frame(egui::Frame::NONE.fill(t.title_bar).inner_margin(egui::Margin { left, right: 10, top: 0, bottom: 0 }))
++        .frame(egui::Frame::NONE.fill(t.title_bar).inner_margin(egui::Margin { left, right: if cfg!(target_arch = "wasm32") { 54 } else { 10 }, top: 0, bottom: 0 }))
+         .show(ui, |ui| {
+             let full = ui.max_rect();
+             // Drag the window by the title bar (integrated title bar on macOS).
+@@ -222,6 +248,10 @@ pub fn title_bar(app: &mut WordApp, ui: &mut Ui) {
+             let mut right_start = full.max.x;
+             ui.horizontal_centered(|ui| {
+                 ui.spacing_mut().item_spacing = vec2(2.0, 0.0);
++                let narrow = full.width() < 640.0;
++                lockup(ui, t.text, full.width() < 900.0);
++                ui.add_space(14.0);
++                if !narrow {
+                 // AutoSave switch: greyed out, with the reason as its tooltip, when AutoSave can't
+                 // cover the document (#196, #176); clicking it then offers Save As where that helps.
+                 let block = app.autosave_block();
+@@ -254,6 +284,7 @@ pub fn title_bar(app: &mut WordApp, ui: &mut Ui) {
+                 }
+                 ui.add_space(8.0);
+                 quick_access(ui, app);
++                }
+                 qat_end = ui.min_rect().max.x;
+                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                     // Account / community.
+@@ -263,7 +294,7 @@ pub fn title_bar(app: &mut WordApp, ui: &mut Ui) {
+                     ui.painter().text(r.center(), Align2::CENTER_CENTER, initials, semibold(10.5), t.on_accent);
+                     resp.on_hover_text(format!("{} — set your name in File › Options", app.session.author));
+                     ui.add_space(8.0);
+-                    if app.ui.show_discord {
++                    if app.ui.show_discord && !narrow {
+                         let (r, resp) = ui.allocate_exact_size(vec2(84.0, 22.0), Sense::click());
+                         ui.painter().rect_filled(r, 11.0, if resp.hovered() { t.accent_text } else { t.accent });
+                         icons::paint(
+@@ -280,7 +311,7 @@ pub fn title_bar(app: &mut WordApp, ui: &mut Ui) {
+                         ui.add_space(8.0);
+                     }
+                     // Search ("Tell me").
+-                    let (r, resp) = ui.allocate_exact_size(vec2(260.0, control_h), Sense::click());
++                    let (r, resp) = ui.allocate_exact_size(vec2(if narrow { control_h } else { 260.0 }, control_h), Sense::click());
+                     ui.painter().rect(r, 6.0, if resp.hovered() { t.input } else { t.ribbon }, Stroke::new(1.0, t.border), egui::StrokeKind::Inside);
+                     icons::paint(
+                         ui.painter(),
+@@ -289,7 +320,7 @@ pub fn title_bar(app: &mut WordApp, ui: &mut Ui) {
+                         t.text_dim,
+                         t.accent,
+                     );
+-                    let ph = tl!("Search commands and help");
++                    let ph = if narrow { "" } else { tl!("Search commands and help") };
+                     let pfont = TypeRung::Control.regular();
+                     let ptrack = TypeRung::Control.tracking();
+                     paint_text(

@@ -194,10 +194,10 @@ RUN cd /var/www/html/ocr-build \
     && rm -rf /var/www/html/ocr-build/node_modules /root/.npm
 
 # WordCraft (Word-style word processor, Rust compiled to WebAssembly): the prebuilt files are committed in wordcraft-build/dist; publish them as static files in /apps/wordcraft
-# (Caddy serves *.js/*.wasm statically from there; the HTML goes through router.php) and inflate the engine so Caddy can compress it on the wire.
+# (Caddy serves *.js/*.wasm statically from there; the HTML goes through router.php) and keep both the inflated engine and its .gz: Caddy (precompressed gzip) sends the .gz as is instead of compressing ~53 MB on every request.
 RUN mkdir -p /var/www/html/apps/wordcraft \
     && cp -r /var/www/html/wordcraft-build/dist/. /var/www/html/apps/wordcraft/ \
-    && gunzip /var/www/html/apps/wordcraft/assets/*.wasm.gz \
+    && gunzip -k /var/www/html/apps/wordcraft/assets/*.wasm.gz \
     && test -s /var/www/html/apps/wordcraft/index.html && test -s /var/www/html/apps/wordcraft/assets/wordcraft_bg-*.wasm
 
 # Build the Animate UI / Motion TOTP dialog that protects File Vault objects.

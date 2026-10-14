@@ -5,6 +5,15 @@ import './wordcraft-tool.css';
 // Hashcod Craft = WordCraft (MIT OR Apache-2.0, ArtCraft Team): the Word-style word processor, compiled to WebAssembly and run in the user's browser. Served as static
 // files from /apps/wordcraft/ and shown full-screen under a slim platform bar. Documents stay in the browser; nothing typed there reaches the server.
 const APP = '/apps/wordcraft/?sample';
+// Pointing at the tool (hover / focus / touch) warms the browser cache with the engine (≈ 15 MB compressed), so opening it later starts sooner.
+// The URL must match the one in wordcraft-build/dist/assets/loader-*.js exactly.
+const ENGINE = '/apps/wordcraft/assets/wordcraft_bg-rel0704.wasm?v=0704';
+let warmed = false;
+export function warmWordcraft() {
+  if (warmed) return;
+  warmed = true;
+  fetch(ENGINE, { credentials: 'same-origin' }).then(response => response.arrayBuffer()).catch(() => { warmed = false; });
+}
 
 export default function WordcraftTool({ onClose }) {
   const [state, setState] = useState('loading');            // loading | ready | pro | blocked

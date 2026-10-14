@@ -256,6 +256,7 @@ http://:{$PORT:8000} {
 		header not @versioned Cache-Control "public, max-age=86400, stale-while-revalidate=604800"
 
 		file_server {
+			precompressed gzip
 			hide .git data_storage uploads supabase vendor node_modules review-backend sandbox-runner tools/review skill-chat
 		}
 	}

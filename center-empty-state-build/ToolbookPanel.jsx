@@ -11,6 +11,7 @@ import BuilderIcon from './BuilderIcon';
 import OcrIcon from './OcrIcon';
 import WordcraftIcon from './WordcraftIcon';
 import { warmBash } from './BashTool';
+import { warmWordcraft } from './WordcraftTool';
 import './toolbook-panel.css';
 
 // Page S1TB of the Toolbook design: a 4x4 matrix of empty circular slots with an inner ring.
@@ -30,7 +31,7 @@ export const TOOLS = {
   '2-3': { label: 'Hashcod Bash', Icon: BashIcon, event: 'hashcod:bash-open', warm: warmBash },
   '2-4': { label: 'Constructor visual', Icon: BuilderIcon, event: 'hashcod:builder-open' },
   '3-1': { label: 'Escáner OCR', Icon: OcrIcon, event: 'hashcod:ocr-open' },
-  '3-2': { label: 'Hashcod Craft', Icon: WordcraftIcon, event: 'hashcod:wordcraft-open' },
+  '3-2': { label: 'Hashcod Craft', Icon: WordcraftIcon, event: 'hashcod:wordcraft-open', warm: warmWordcraft },
 };
 
 // Tools register the slots they occupy with `HashcodToolbook.setFilled(['1-1', ...])` (or by dispatching

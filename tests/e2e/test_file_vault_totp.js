@@ -43,10 +43,11 @@ assert(css.includes('z-index:2147483647!important'), 'TOTP dialog must render ab
 assert(css.includes('.hfv-totp-dialog{position:relative;z-index:1'), 'TOTP dialog stacking context is missing');
 
 // Production build and runtime loading.
-assert(docker.includes('FROM golang:1.24-alpine AS file-vault-totp-builder'), 'Docker Go builder stage missing');
+assert(/^FROM (?:public\.ecr\.aws\/docker\/library\/)?golang:1\.24-alpine AS file-vault-totp-builder$/m.test(docker), 'Pinned Docker Go builder stage missing (Docker Hub or official ECR mirror)');
 assert(docker.includes('/out/hashcod-file-vault-totp'), 'TOTP helper binary build missing');
 assert(docker.includes('file-vault-totp-build'), 'Animate UI TOTP bundle build missing');
 assert(loader.includes('file-vault-totp.bundle.js?v=20261006-file-usd-value1'), 'TOTP runtime bundle is not loaded');
 assert(loader.includes('file-vault-totp.css?v=20261006-file-usd-value1'), 'TOTP stacking-fix CSS is not loaded');
 
 console.log('File Vault TOTP contract OK');
+

@@ -11,6 +11,26 @@ $bootstrapRequestUri = (string)($_SERVER['REQUEST_URI'] ?? '/');
 $bootstrapRawPath = parse_url($bootstrapRequestUri, PHP_URL_PATH);
 $bootstrapRawPath = is_string($bootstrapRawPath) ? $bootstrapRawPath : '/';
 $bootstrapSyncPath = preg_replace('#^/(?:l8|l8-codespace)(?=/|$)#i', '', $bootstrapRawPath);
+// Founder routes precede Pro/period guards and share the canonical desktop source.
+if ($bootstrapSyncPath === '/api/fundador') {
+    $_SERVER['REQUEST_URI']='/api/admin-device/status';
+    require __DIR__.'/founder-api.php'; exit;
+}
+if (in_array($bootstrapSyncPath,['/fundador','/fundador/','/fundador/admin','/fundador-admin.html','/fundador/acceso-admin'],true)) {
+    if (($_SERVER['REQUEST_METHOD']??'GET')!=='GET') {http_response_code(405);exit;}
+    securityBootstrap('web');
+    $page='fundador.html';
+    if (in_array($bootstrapSyncPath,['/fundador/admin','/fundador-admin.html'],true)) {
+        require_once __DIR__.'/founder-lib.php';
+        if(!founderAdminAuthorized()){header('Location: /fundador/acceso-admin',true,303);exit;}
+        $page='fundador-admin.html';
+    } elseif($bootstrapSyncPath==='/fundador/acceso-admin') $page='fundador-admin-login.html';
+    header('Content-Type: text/html; charset=utf-8');header('Cache-Control: no-store');
+    readfile(__DIR__.'/'.$page);exit;
+}
+if ($bootstrapSyncPath==='/' && ($_SERVER['REQUEST_METHOD']??'GET')==='GET' && ($_GET['utm_source']??null)==='instagram') {
+    header('Location: /fundador?utm_source=instagram',true,302);exit;
+}
 // Only certificate verification/revocation listing are public read-only routes.
 if (in_array($bootstrapSyncPath, ['/api/hashcod-review/verify', '/api/hashcod-review/revoked'], true)) {
     $_SERVER['HASHCOD_REVIEW_PUBLIC'] = basename($bootstrapSyncPath);
@@ -543,3 +563,4 @@ function l8_serve_static_asset(string $filePath, string $uri): void {
 // Rutas desconocidas → 404 real, conservando APIs, assets y rutas protegidas anteriores.
 require __DIR__ . '/not-found.php';
 exit;
+

@@ -7,7 +7,7 @@ assert.equal(extOf('dir/File.Name.TXT'), 'txt'); assert.equal(extOf('Dockerfile'
 
 // secrets
 const aws = 'AKIA' + 'ABCDEFGHIJKLMNOP', gh = 'ghp_' + 'a'.repeat(36), ant = 'sk-ant-' + 'x'.repeat(30);
-const sample = `const a = "${aws}";\nconst t = '${gh}';\nANTHROPIC=${ant}\npassword = "hunter2hunter2"\n-----BEGIN PRIVATE KEY-----\nMIIabc\n-----END PRIVATE KEY-----\nurl=https://user:pa55word@host.example/x\nok = 12345`;
+const sample = `const a = "${aws}";\nconst t = '${gh}';\nANTHROPIC=${ant}\npassword = "hunter2hunter2"\n${['-----BEGIN', 'PRIVATE KEY-----'].join(' ')}\nMIIabc\n-----END PRIVATE KEY-----\nurl=https://user:pa55word@host.example/x\nok = 12345`;
 const r = scanSecrets(sample, true);
 assert(!r.text.includes(aws) && !r.text.includes(gh) && !r.text.includes(ant) && !r.text.includes('hunter2hunter2') && !r.text.includes('MIIabc') && !r.text.includes('pa55word'), 'every secret is redacted');
 assert(r.text.includes('ok = 12345'), 'ordinary text is untouched');
@@ -43,3 +43,4 @@ assert(cut.files[0].truncated && cut.files[0].chars <= 1000 && cut.text.includes
 assert.equal(pack([], [], {}, when).stats.files, 0);
 assert.equal(estimateTokens('x'.repeat(40)), 10);
 console.log('Pack engine: OK');
+

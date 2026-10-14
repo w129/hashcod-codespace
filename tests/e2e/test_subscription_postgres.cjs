@@ -65,6 +65,20 @@ function load(name){if(modules[name])return modules[name];const module={exports:
    const denied=await modules.handler(new Request('https://fixture.invalid?action='+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:other+'.'+await mac('period|'+other),paid:true,subscription:{tier:'pro'}})}));
    assert.equal(denied.status,403,'Direct Edge '+action+' must deny expired/free entitlement');
  }
+ // Exercise the founder cap with the real eight-connection PostgreSQL pool.
+ const {founder}=load('founder.ts');
+ await founder('set_open',admin,{adminTicket:'admin-fixture',open:true});
+ const founderOwners=Array.from({length:50},()=>crypto.randomUUID());
+ for(const ref of founderOwners) await founder('register',ref,{utm_source:'ci-founders'});
+ const founderCodes=[];
+ for(const ref of founderOwners) founderCodes.push(await (await subscription('issue',admin,{adminTicket:'admin-fixture',reference:ref,plan:'monthly',offer:'registered'},req)).json());
+ const extra=crypto.randomUUID();await founder('register',extra,{utm_source:'ci-founders'});
+ await assert.rejects(subscription('issue',admin,{adminTicket:'admin-fixture',reference:extra,plan:'monthly',offer:'founder'},req),e=>e.status===409);
+ const grants=await Promise.all(founderCodes.map((code,i)=>redeem(code.code,founderOwners[i])));
+ assert.equal(grants.length,50);
+ assert.equal(Number((await sql`select count(*) as n from hashcod_shared.founder_grants`)[0].n),50,'Parallel connections may grant exactly50');
+ await founder('cancel',admin,{adminTicket:'admin-fixture',reference:founderOwners[0]});
+ const lost=await issue(founderOwners[0]);assert.equal(lost.priceUsdCents,2000,'Canceled founder cannot regain10');
  const privateTables=await sql`select relname,relrowsecurity from pg_class where relname in ('subscriptions','subscription_codes')`;assert(privateTables.every(r=>r.relrowsecurity));
  console.log('Actual PostgreSQL: admin boundary, owner binding, HMAC-only storage, one use, expiry, replacement, concurrent redemption, paid terms, free/expired denial, persistent guessing limit, concurrent 25/month quota, retry and monthly reset OK');
  }finally{await sql.end();}})().catch(e=>{console.error(e.message);process.exitCode=1;});

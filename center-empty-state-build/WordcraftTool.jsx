@@ -7,7 +7,7 @@ import './wordcraft-tool.css';
 const APP = '/apps/wordcraft/?sample';
 // Pointing at the tool (hover / focus / touch) warms the browser cache with the engine (≈ 15 MB compressed), so opening it later starts sooner.
 // The URL must match the one in wordcraft-build/dist/assets/loader-*.js exactly.
-const ENGINE = '/apps/wordcraft/assets/wordcraft_bg-rel0712.wasm?v=0712';
+const ENGINE = '/apps/wordcraft/assets/wordcraft_bg-rel0713.wasm?v=0713';
 let warmed = false;
 export function warmWordcraft() {
   if (warmed) return;

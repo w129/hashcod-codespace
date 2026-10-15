@@ -156,9 +156,18 @@ index f6ccc77..2b96989 100644
  /// `prefers-reduced-motion: reduce` media query matches. `None` when the browser can't say. The
  /// query is made once and asked every frame; it follows the system's setting by itself.
 diff --git a/crates/engine/src/sample.rs b/crates/engine/src/sample.rs
-index 718765f..b2cdca0 100644
+index 718765f..345e844 100644
 --- a/crates/engine/src/sample.rs
 +++ b/crates/engine/src/sample.rs
+@@ -112,7 +112,7 @@ pub fn sample_document() -> Document {
+     add(
+         &mut h,
+         "Visit the community board",
+-        CharProps { style: Some("Hyperlink".into()), link: Some("https://getartcraft.com/".into()), ..Default::default() },
++        CharProps { style: Some("Hyperlink".into()), link: Some("https://hashcodcodespace.dev/".into()), ..Default::default() },
+     );
+     add(&mut h, " for events.", CharProps::default());
+     b.push(Block::Para(h));
 @@ -123,13 +123,7 @@ pub fn sample_document() -> Document {
      let _ = f.insert_object(0, InlineObject::Field { instr: "PAGE".into(), result: "1".into(), locked: false, code: false }, &CharProps::default());
      let fid = d.add_part(PartKind::Footer, vec![para_block(f)]);
@@ -175,10 +184,20 @@ index 718765f..b2cdca0 100644
  }
  
 diff --git a/crates/ui-egui/src/backstage.rs b/crates/ui-egui/src/backstage.rs
-index 28dc72f..752c69f 100644
+index 28dc72f..63fd5cb 100644
 --- a/crates/ui-egui/src/backstage.rs
 +++ b/crates/ui-egui/src/backstage.rs
-@@ -309,6 +309,80 @@ fn open_page(app: &mut WordApp, ui: &mut Ui) {
+@@ -111,7 +111,8 @@ pub fn show(app: &mut WordApp, ui: &mut Ui) {
+                 }
+             }
+             ui.with_layout(egui::Layout::bottom_up(egui::Align::Min), |ui| {
+-                for (label, id) in [("About", "about"), ("Discord community", "discord")] {
++                // Hashcod: no link to another brand's community in the menu.
++                for (label, id) in [("About", "about")] {
+                     let (r, resp) = ui.allocate_exact_size(vec2(200.0, 32.0), Sense::click());
+                     resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, ui.is_enabled(), tl!(label)));
+                     if resp.hovered() {
+@@ -309,6 +310,80 @@ fn open_page(app: &mut WordApp, ui: &mut Ui) {
      }
      ui.add_space(18.0);
      open_list(app, ui);
@@ -339,7 +358,7 @@ index 49860fe..c60b4c1 100644
          } else if ypt >= 0.0 && k % (div / 2) == 0 {
              let sy = y0 + ypt * scale;
 diff --git a/crates/ui-egui/src/chrome.rs b/crates/ui-egui/src/chrome.rs
-index 7e7483a..3df6e0a 100644
+index 7e7483a..946b13c 100644
 --- a/crates/ui-egui/src/chrome.rs
 +++ b/crates/ui-egui/src/chrome.rs
 @@ -197,6 +197,32 @@ const MAC_LIGHTS_LEFT: f32 = 10.0;
@@ -445,8 +464,60 @@ index 7e7483a..3df6e0a 100644
                      let pfont = TypeRung::Control.regular();
                      let ptrack = TypeRung::Control.tracking();
                      paint_text(
+@@ -317,7 +350,7 @@ pub fn title_bar(app: &mut WordApp, ui: &mut Ui) {
+             // Centred title.
+             let title = if !app.has_document() {
+                 // No document open (#1129): the app's name alone.
+-                "WordCraft".to_string()
++                "Hashcod Craft".to_string()
+             } else {
+                 format!(
+                     "{} — {}",
+diff --git a/crates/ui-egui/src/dialogs.rs b/crates/ui-egui/src/dialogs.rs
+index 975ff90..86fbeda 100644
+--- a/crates/ui-egui/src/dialogs.rs
++++ b/crates/ui-egui/src/dialogs.rs
+@@ -1342,8 +1342,8 @@ pub fn show(app: &mut WordApp, ctx: &egui::Context) {
+         Dialog::Refs(d) => d.title(),
+         Dialog::Icons { .. } => "Icons",
+         Dialog::PasteSpecial { .. } => "Paste Special",
+-        Dialog::About { .. } => "About WordCraft",
+-        Dialog::SaveChanges { .. } => "WordCraft",
++        Dialog::About { .. } => "About Hashcod Craft",
++        Dialog::SaveChanges { .. } => "Hashcod Craft",
+         Dialog::RecipientList { .. } => "Recipient List",
+         Dialog::SelectTable { .. } => "Select Table",
+         Dialog::InsertMergeField { .. } => "Insert Merge Field",
+@@ -2324,22 +2324,15 @@ fn body(app: &mut WordApp, ui: &mut Ui, d: &mut Dialog) -> bool {
+                 1 => crate::credits::contributors_ui(ui),
+                 2 => crate::credits::models_ui(ui),
+                 _ => {
+-                    ui.label(egui::RichText::new(tl!("WordCraft")).font(semibold(22.0)));
++                    ui.label(egui::RichText::new("Hashcod Craft").font(semibold(22.0)));
+                     let build = option_env!("WORDCRAFT_BUILD_SHA").map(|s| s.get(..8).unwrap_or(s)).unwrap_or(tl!("development build"));
+                     ui.label(crate::i18n::fmt(tl!("Version {version} ({build})"), &[("version", env!("CARGO_PKG_VERSION")), ("build", build)]));
+-                    ui.label(tl!(
+-                        "A free, open-source word processor written from scratch in Rust.\nPart of the Crafting Apps from the ArtCraft team."
+-                    ));
++                    ui.label("The word processor of Hashcod Codespace.");
+                     ui.add_space(6.0);
+-                    ui.hyperlink_to(tl!("getartcraft.com/apps/wordcraft"), "https://getartcraft.com/apps/wordcraft");
+-                    ui.hyperlink_to(tl!("Join us on Discord: discord.gg/artcraft"), "https://discord.gg/artcraft");
+-                    ui.hyperlink_to(tl!("Source code: github.com/storytold/wordcraft"), "https://github.com/storytold/wordcraft");
++                    ui.hyperlink_to("hashcodcodespace.dev", "https://hashcodcodespace.dev/");
+                     ui.add_space(6.0);
+-                    ui.label(
+-                        egui::RichText::new(tl!("MIT OR Apache-2.0. Copyright (c) 2026 ArtCraft Team and the WordCraft contributors."))
+-                            .small()
+-                            .weak(),
+-                    );
++                    ui.label(egui::RichText::new("Built on open-source software (MIT OR Apache-2.0).").small().weak());
++                    ui.hyperlink_to("Open-source licences and notices", "/apps/wordcraft/LICENSES.txt");
+                 }
+             }
+             let (ok, cancel) = buttons(ui, tl!("Close"));
 diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
-index af0385e..921224e 100644
+index af0385e..51668ed 100644
 --- a/crates/ui-egui/src/lib.rs
 +++ b/crates/ui-egui/src/lib.rs
 @@ -86,6 +86,16 @@ use wordcraft_engine::Session;
@@ -481,6 +552,15 @@ index af0385e..921224e 100644
      /// Web: keep a font the user added (stored file name, original bytes) for the next visit
      /// (#582). Desktop fonts are stored by the font database itself, in the app's font folder.
      pub store_font: Option<Box<dyn Fn(&str, &[u8])>>,
+@@ -287,7 +305,7 @@ impl Default for UiState {
+             animations: theme::Animations::default(),
+             legacy_dark: None,
+             nav_tab: "headings".into(),
+-            show_discord: true,
++            show_discord: false,
+             author: String::new(),
+             window: None,
+             language: i18n::AUTO.into(),
 @@ -425,6 +443,15 @@ pub struct WordApp {
      pub autosave: bool,
      pub word_count: (u64, usize),
@@ -649,6 +729,18 @@ index af0385e..921224e 100644
      /// Inject synthetic input events from the control channel (one pointer event per frame).
      pub fn raw_input_hook(&mut self, raw: &mut egui::RawInput) {
          if self.synthetic.is_empty() {
+@@ -1611,9 +1738,9 @@ impl WordApp {
+             ctx.open_url(egui::OpenUrl::new_tab(url));
+         }
+         let title = if self.has_document() {
+-            format!("{}{} - WordCraft", self.title_stem(), if self.session.dirty { " •" } else { "" })
++            format!("{}{} - Hashcod Craft", self.title_stem(), if self.session.dirty { " •" } else { "" })
+         } else {
+-            "WordCraft".to_string()
++            "Hashcod Craft".to_string()
+         };
+         if title != self.sent_title {
+             ctx.send_viewport_cmd(egui::ViewportCommand::Title(title.clone()));
 @@ -1656,6 +1783,20 @@ impl WordApp {
          let Some(inbox) = self.services.inbox.clone() else { return };
          let files = std::mem::take(&mut *inbox.lock().unwrap_or_else(|e| e.into_inner()));
@@ -670,3 +762,25 @@ index af0385e..921224e 100644
              let lower = name.to_ascii_lowercase();
              let img = [".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp", ".wmf", ".emf"].iter().any(|e| lower.ends_with(e));
              // Any recipient file ends the pending picker request, so a later .txt drop opens normally.
+diff --git a/crates/ui-egui/src/options.rs b/crates/ui-egui/src/options.rs
+index da75c87..02b07c5 100644
+--- a/crates/ui-egui/src/options.rs
++++ b/crates/ui-egui/src/options.rs
+@@ -180,7 +180,7 @@ fn general(app: &mut WordApp, ui: &mut Ui) {
+     {
+         let _ = app.run("view.darkMode", json!({"value": dark_page}));
+     }
+-    ui.checkbox(&mut app.ui.show_discord, tl!("Show the community button in the title bar"));
++    // Hashcod: no community button (it pointed to another brand's Discord).
+     default_app_button(app, ui);
+     ui.add_space(8.0);
+     section(ui, "Start-up");
+@@ -308,7 +308,7 @@ fn save(app: &mut WordApp, ui: &mut Ui) {
+     // The browser can't write to the user's files, so AutoSave can't be turned on there (#176).
+     let browser = app.autosave_block() == Some(crate::AutoSaveBlock::Browser);
+     let mut autosave = app.autosave && !browser;
+-    let r = ui.add_enabled(!browser, egui::Checkbox::new(&mut autosave, tl!("AutoSave documents you have saved in WordCraft")));
++    let r = ui.add_enabled(!browser, egui::Checkbox::new(&mut autosave, "AutoSave documents you have saved in Hashcod Craft"));
+     if browser {
+         r.on_disabled_hover_text(crate::AutoSaveBlock::Browser.reason());
+     } else if r.changed() {

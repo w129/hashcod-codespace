@@ -156,19 +156,274 @@ index f6ccc77..2b96989 100644
  /// `prefers-reduced-motion: reduce` media query matches. `None` when the browser can't say. The
  /// query is made once and asked every frame; it follows the system's setting by itself.
 diff --git a/crates/engine/src/sample.rs b/crates/engine/src/sample.rs
-index 718765f..345e844 100644
+index 718765f..bd8c5f2 100644
 --- a/crates/engine/src/sample.rs
 +++ b/crates/engine/src/sample.rs
-@@ -112,7 +112,7 @@ pub fn sample_document() -> Document {
-     add(
-         &mut h,
-         "Visit the community board",
+@@ -25,97 +25,187 @@ fn italic() -> CharProps {
+     CharProps { italic: Some(true), ..Default::default() }
+ }
+ 
+-/// The showcase document: a short studio handbook with headings, lists, a table, a quote,
+-/// a footer with page numbers.
++/// Spanish text: marked as such so the spell checker (English and Polish only) does not flag every word.
++const ES: &str = "es-ES";
++fn para_es(text: &str) -> Paragraph {
++    Paragraph::with_text(text, CharProps { lang: Some(ES.into()), ..Default::default() })
++}
++fn styled_es(text: &str, style: &str) -> Paragraph {
++    para_es(text).styled(style)
++}
++fn add_es(p: &mut Paragraph, text: &str, mut props: CharProps) {
++    props.lang.get_or_insert_with(|| ES.into());
++    add(p, text, props);
++}
++
++/// The showcase document Hashcod Craft opens with (and File › New › "Manual de Hashcod Craft"): a short user manual written for this product,
++/// using what it explains — headings, lists, a table, a quote and a footer with page numbers.
+ pub fn sample_document() -> Document {
+     let mut d = Document::new();
+-    d.core.title = "The Open Studio Handbook".into();
+-    d.core.creator = "WordCraft".into();
++    d.core.title = "Manual de Hashcod Craft".into();
++    d.core.creator = "Hashcod Craft".into();
+     let mut b: Vec<Block> = Vec::new();
+-    b.push(Block::Para(styled("The Open Studio Handbook", "Title")));
+-    b.push(Block::Para(styled("How a small community of makers shares space, tools and time", "Subtitle")));
+-    let mut intro = para("Every Thursday evening the old print shop on Alder Street fills with people who make things. ");
+-    add(&mut intro, "Painters", bold());
+-    add(&mut intro, " set up by the north windows, ", CharProps::default());
+-    add(&mut intro, "letterpress", italic());
+-    add(
+-        &mut intro,
+-        " regulars claim the back room, and somebody always brings bread. This handbook collects what we have learned about running a shared studio: the routines that keep it pleasant, the tools we pool, and the small agreements that let thirty strangers become a crew.",
+-        CharProps::default(),
+-    );
+-    b.push(Block::Para(intro));
+-    b.push(Block::Para(styled("Why share a studio?", "Heading1")));
+-    b.push(Block::Para(para("Rent is the obvious reason, but it is not the best one. A shared room puts your work next to work you would never have seen otherwise. A ceramicist explains glaze chemistry to a comic artist; a photographer borrows a weaver's loom for a still life. The cross-talk is the point.")));
+-    let mut quote = styled("A studio is a place where unfinished things are welcome.", "Quote");
+-    quote.props.space_before = Some(12.0);
+-    b.push(Block::Para(quote));
+-    b.push(Block::Para(styled("What we agree on", "Heading2")));
+     let mut num = d.numbering.clone();
+     let bullets = num.add_list(ListKind::Bullet);
+-    let steps = num.add_list(ListKind::Numbered);
++    let mut numbered: Vec<_> = (0..6).map(|_| num.add_list(ListKind::Numbered)).collect();
+     d.numbering = num;
+-    for (lead, rest) in [
+-        ("Clean as you go. ", "Leave a table the way you would like to find it."),
+-        ("Label what is yours. ", "Unlabelled supplies on the commons shelf are fair game."),
+-        ("Ask before you borrow. ", "Even from the shelf, a quick note helps everyone keep track."),
+-        ("Quiet hours ", "run from 9 to 11 on weekday mornings."),
+-    ] {
++    let h1 = |t: &str| Block::Para(styled_es(t, "Heading1"));
++    let h2 = |t: &str| Block::Para(styled_es(t, "Heading2"));
++    let text = |t: &str| Block::Para(para_es(t));
++    let bullet = |lead: &str, rest: &str| {
+         let mut p = Paragraph::new().styled("ListParagraph");
+-        add(&mut p, lead, bold());
+-        add(&mut p, rest, CharProps::default());
++        add_es(&mut p, lead, bold());
++        add_es(&mut p, rest, CharProps::default());
+         p.props.numbering = Some(NumRef { num: bullets, level: 0 });
+-        b.push(Block::Para(p));
+-    }
+-    b.push(Block::Para(styled("Shared equipment", "Heading2")));
+-    b.push(Block::Para(para("The table below lists what the membership owns together and who keeps each item in working order.")));
+-    let rows = [
+-        ["Equipment", "Location", "Steward", "Booking"],
+-        ["Etching press", "Back room", "Mara O.", "Sign-up sheet"],
+-        ["Kiln (cone 10)", "Yard shed", "Theo P.", "48 h notice"],
+-        ["Large-format printer", "Office", "Ines R.", "Calendar"],
+-        ["Light table", "North windows", "Anyone", "First come"],
+-    ];
+-    let mut t = Table::new(rows.len(), 4, 468.0);
+-    t.props.style = Some("GridTable4AccentBlue".into());
+-    for (r, row) in rows.iter().enumerate() {
+-        for (c, txt) in row.iter().enumerate() {
+-            if let Some(cell) = t.rows.get_mut(r).and_then(|x| x.cells.get_mut(c)) {
+-                cell.blocks = vec![para_block(para(txt))];
++        Block::Para(p)
++    };
++    let steps = |list: u32, items: &[&str]| -> Vec<Block> {
++        items
++            .iter()
++            .map(|s| {
++                let mut p = para_es(s).styled("ListParagraph");
++                p.props.numbering = Some(NumRef { num: list, level: 0 });
++                Block::Para(p)
++            })
++            .collect()
++    };
++    let table = |rows: &[[&str; 2]], widths: f32| -> Block {
++        let mut t = Table::new(rows.len(), 2, widths);
++        t.props.style = Some("GridTable4AccentBlue".into());
++        for (r, row) in rows.iter().enumerate() {
++            for (c, txt) in row.iter().enumerate() {
++                if let Some(cell) = t.rows.get_mut(r).and_then(|x| x.cells.get_mut(c)) {
++                    cell.blocks = vec![para_block(para_es(txt))];
++                }
+             }
+         }
++        if let Some(r) = t.rows.first_mut() {
++            r.props.header = true;
++        }
++        // A row never breaks across two pages.
++        for r in t.rows.iter_mut() {
++            r.props.cant_split = true;
++        }
++        Block::Table(t)
++    };
++
++    b.push(Block::Para(styled_es("Manual de Hashcod Craft", "Title")));
++    b.push(Block::Para(styled_es("Cómo escribir, dar formato, revisar y guardar tus documentos", "Subtitle")));
++    let mut intro = para_es("Hashcod Craft es el ");
++    add_es(&mut intro, "procesador de textos", bold());
++    add_es(
++        &mut intro,
++        " de Hashcod Codespace. Funciona en tu navegador, abre y guarda archivos .docx y tiene la cinta de opciones, los estilos y las reglas que ya conoces. Este manual es un documento real: puedes editarlo, probar cada función sobre él y borrarlo cuando quieras.",
++        CharProps::default(),
++    );
++    b.push(Block::Para(intro));
++
++    b.push(h1("Empezar en un minuto"));
++    b.extend(steps(numbered.remove(0), &[
++        "Escribe directamente en la hoja. Pulsa Intro para un párrafo nuevo.",
++        "Elige un estilo en la pestaña Inicio (Título, Encabezado 1, Normal…) en lugar de cambiar tamaños a mano.",
++        "Activa el Autoguardado con el interruptor de arriba a la izquierda: tu documento se guarda en la nube de Hashcod y reaparece donde lo dejaste.",
++        "Cuando quieras una copia, usa Archivo › Guardar como o Exportar y elige el formato.",
++    ]));
++
++    b.push(h1("La interfaz"));
++    b.push(h2("La cinta de opciones"));
++    b.push(text("Las pestañas de arriba agrupan las herramientas. Esto es lo que encontrarás en cada una:"));
++    b.push(table(&[
++        ["Pestaña", "Para qué sirve"],
++        ["Archivo", "Nuevo, Abrir, Guardar, Exportar, Imprimir, Información y Opciones."],
++        ["Inicio", "Portapapeles, fuente, párrafo, estilos, buscar y reemplazar."],
++        ["Insertar", "Tablas, imágenes, formas, cuadros de texto, enlaces, saltos de página y números de página."],
++        ["Diseño y Disposición", "Temas, márgenes, orientación, tamaño de papel, columnas, sangrías y espaciado."],
++        ["Referencias", "Tabla de contenido, notas al pie, citas y bibliografía, leyendas e índices."],
++        ["Correspondencia", "Combinar correspondencia desde un CSV, sobres y etiquetas."],
++        ["Revisar", "Ortografía, sinónimos, recuento de palabras, comentarios y control de cambios."],
++        ["Vista", "Diseño de impresión, lectura, zoom, reglas, cuadrícula, panel de navegación y modo oscuro."],
++    ], 468.0));
++    b.push(h2("Reglas, vistas y navegación"));
++    for (l, r) in [
++        ("Reglas. ", "La horizontal y la vertical se pegan a la hoja y muestran las medidas del área de texto; arrastra los marcadores para cambiar sangrías y márgenes."),
++        ("Panel de navegación. ", "En Vista, muestra los encabezados del documento para saltar de uno a otro."),
++        ("Zoom y vistas. ", "Diseño de impresión, diseño web, borrador y lectura; una página o varias a la vez, y ancho de página."),
++        ("Buscar. ", "El cuadro «Search commands and help» de la barra de título encuentra cualquier comando por su nombre."),
++    ] {
++        b.push(bullet(l, r));
++    }
++
++    b.push(h1("Escribir y dar formato"));
++    b.push(h2("Texto y párrafos"));
++    b.push(text("Cambia la fuente, el tamaño, el color y el resaltado desde Inicio. Negrita, cursiva, subrayado, tachado, subíndice y superíndice funcionan como en cualquier procesador, y «Copiar formato» lleva el aspecto de un texto a otro."));
++    let mut quote = styled_es("Un buen documento se escribe una vez y se da formato con estilos.", "Quote");
++    quote.props.space_before = Some(12.0);
++    b.push(Block::Para(quote));
++    b.push(h2("Listas"));
++    b.push(text("Escribe «* » o «1. » al principio de una línea y se convierte en lista. También puedes usar los botones de viñetas, numeración y varios niveles de Inicio."));
++    b.push(h2("Estilos"));
++    b.push(text("La galería de estilos de Inicio tiene vista previa en vivo. Para cambiar el aspecto de todo un documento, modifica el estilo (clic derecho › Modificar) en lugar de cada párrafo; los títulos que uses alimentan la tabla de contenido y el panel de navegación."));
++    b.push(h2("Tablas e imágenes"));
++    for (l, r) in [
++        ("Tablas. ", "Insertar › Tabla elige filas y columnas con una cuadrícula; combina y divide celdas, aplica estilos con filas alternas, ordena y repite la fila de encabezado en cada página."),
++        ("Imágenes y formas. ", "Pega una imagen con Ctrl + V o insértala; cambia tamaño, recorte, brillo y contraste, y elige cómo se ajusta el texto a su alrededor."),
++        ("Páginas. ", "En Disposición cambias márgenes, orientación, tamaño, columnas y saltos; en Insertar, encabezados, pies, números de página y marca de agua."),
++    ] {
++        b.push(bullet(l, r));
+     }
+-    if let Some(r) = t.rows.first_mut() {
+-        r.props.header = true;
++
++    b.push(h1("Revisar y colaborar"));
++    for (l, r) in [
++        ("Ortografía y gramática. ", "El corrector funciona sin conexión para inglés y polaco; para otros idiomas no marca errores todavía."),
++        ("Comentarios. ", "Revisar › Nuevo comentario añade una nota al margen a lo que tengas seleccionado; se pueden responder y resolver."),
++        ("Control de cambios. ", "Actívalo en Revisar y cada edición queda marcada para aceptarla o rechazarla. «Comparar» muestra las diferencias entre dos versiones."),
++        ("Recuento y accesibilidad. ", "Revisar muestra palabras, caracteres y párrafos, y comprueba si el documento es accesible."),
++    ] {
++        b.push(bullet(l, r));
+     }
+-    b.push(Block::Table(t));
+-    b.push(Block::Para(styled("Opening the studio", "Heading2")));
+-    for s in [
+-        "Switch on the main breaker by the door.",
+-        "Open both skylights unless it is raining.",
+-        "Start the kettle. This step is not optional.",
+-        "Check the booking sheet for the kiln and press.",
++
++    b.push(h1("Guardar y abrir"));
++    b.push(h2("Autoguardado en la nube"));
++    b.extend(steps(numbered.remove(0), &[
++        "Enciende el interruptor «AutoSave» de la barra de título. Está apagado por defecto y solo guarda mientras esté encendido.",
++        "Escribe con normalidad: el documento se envía a la nube de Hashcod un instante después de cada cambio, junto con el punto donde estás (cursor y desplazamiento).",
++        "Cierra el editor y vuelve a entrar: el último documento se abre solo, justo donde lo dejaste.",
++        "Para abrir otro, ve a Archivo › Abrir › Hashcod cloud: allí están todos tus documentos y puedes borrarlos con la ×.",
++    ]));
++    b.push(text("Puedes guardar hasta 25 documentos de 25 MB cada uno (100 MB en total). Si apagas el Autoguardado, el documento se queda como estaba y no se vuelve a abrir por sí solo; sigue en la lista de Abrir."));
++    b.push(h2("Otro navegador o un equipo nuevo"));
++    b.push(text("Tus documentos pertenecen a tu sesión de la plataforma. En Archivo › Abrir › Hashcod cloud pulsa «Create recovery code» para obtener un código de 20 caracteres; en el otro navegador usa «Use a recovery code…» y tus documentos se copian allí. Guarda el código como una contraseña: quien lo tenga puede leer tus documentos."));
++    b.push(h2("Archivos"));
++    b.push(text("Abre y guarda .docx (compatible con Word). También importas y exportas .odt, .rtf, .html, .md, .txt y .tex, y exportas a PDF o a imágenes de página. Archivo › Guardar como descarga una copia a tu equipo cuando la quieras fuera de la nube."));
++
++    b.push(h1("Tipografías"));
++    b.push(text("Además de las fuentes básicas, Hashcod Craft incluye 300 tipografías de licencia libre (sans, serif y monoespaciadas): ábrelas en el cuadro de fuente de Inicio, ordenadas alfabéticamente y mostradas con su propio aspecto. La primera vez que abres el editor se preparan unos segundos; después ya están. Con «Agregar fuente…» puedes añadir tus propios archivos .ttf, .otf o .woff2."));
++
++    b.push(h1("Atajos útiles"));
++    b.push(table(&[
++        ["Atajo", "Acción"],
++        ["Ctrl + B / I / U", "Negrita, cursiva, subrayado."],
++        ["Ctrl + Z / Y", "Deshacer y rehacer."],
++        ["Ctrl + C / X / V", "Copiar, cortar y pegar (también imágenes)."],
++        ["Ctrl + F / H", "Buscar y reemplazar."],
++        ["Ctrl + A", "Seleccionar todo."],
++        ["Ctrl + S", "Guardar."],
++    ], 468.0));
++
++    b.push(h1("Límites y consejos"));
++    for (l, r) in [
++        ("Navegador. ", "Necesita WebGPU o WebGL2 (cualquier Chrome, Edge, Firefox o Safari reciente). Si no los tiene, el editor te lo dice al abrir."),
++        ("Memoria. ", "El espacio en la nube tiene un límite; si se llena, borra documentos viejos en Archivo › Abrir."),
++        ("Copias de seguridad. ", "El Autoguardado cuida lo que escribes, pero descarga una copia .docx de lo importante."),
++        ("Dudas. ", "Escribe lo que buscas en «Search commands and help» o consulta la documentación de la plataforma."),
+     ] {
+-        let mut p = para(s).styled("ListParagraph");
+-        p.props.numbering = Some(NumRef { num: steps, level: 0 });
+-        b.push(Block::Para(p));
++        b.push(bullet(l, r));
+     }
+-    b.push(Block::Para(styled("Membership", "Heading1")));
+-    let mut m = para("Membership is ");
+-    add(&mut m, "pay what you can", CharProps { bold: Some(true), color: Some(TextColor::Rgb(Rgb(0x15, 0x60, 0x82))), ..Default::default() });
+-    add(
+-        &mut m,
+-        ", reviewed every season. New members shadow a regular for their first two visits, and everyone takes one cleaning shift a month. If you have never made anything before, you are exactly who we hoped would show up.",
+-        CharProps::default(),
+-    );
+-    b.push(Block::Para(m));
+-    let mut h = para("Questions go to the front desk, or to the notice board by the sink. ");
+-    add(
+-        &mut h,
+-        "Visit the community board",
 -        CharProps { style: Some("Hyperlink".into()), link: Some("https://getartcraft.com/".into()), ..Default::default() },
-+        CharProps { style: Some("Hyperlink".into()), link: Some("https://hashcodcodespace.dev/".into()), ..Default::default() },
++    let mut end = para_es("¿Más ayuda? Visita ");
++    add_es(
++        &mut end,
++        "la documentación de Hashcod Codespace",
++        CharProps { style: Some("Hyperlink".into()), link: Some("https://hashcodcodespace.dev/docs".into()), ..Default::default() },
      );
-     add(&mut h, " for events.", CharProps::default());
-     b.push(Block::Para(h));
-@@ -123,13 +123,7 @@ pub fn sample_document() -> Document {
+-    add(&mut h, " for events.", CharProps::default());
+-    b.push(Block::Para(h));
++    add_es(&mut end, ".", CharProps::default());
++    b.push(Block::Para(end));
+     d.body = b.into_iter().map(std::sync::Arc::new).collect();
+     // Footer: centred page number.
+     let mut f = Paragraph::new().styled("Footer");
+@@ -123,13 +213,6 @@ pub fn sample_document() -> Document {
      let _ = f.insert_object(0, InlineObject::Field { instr: "PAGE".into(), result: "1".into(), locked: false, code: false }, &CharProps::default());
      let fid = d.add_part(PartKind::Footer, vec![para_block(f)]);
      d.last_section.footers.default = Some(fid);
@@ -179,12 +434,11 @@ index 718765f..345e844 100644
 -    });
 -    let hid = d.add_part(PartKind::Header, vec![para_block(hd)]);
 -    d.last_section.headers.default = Some(hid);
-+    // Hashcod: the sample has no page header (it only repeated the title and an edition label on every page).
      d
  }
  
 diff --git a/crates/ui-egui/src/backstage.rs b/crates/ui-egui/src/backstage.rs
-index 28dc72f..63fd5cb 100644
+index 28dc72f..74a4872 100644
 --- a/crates/ui-egui/src/backstage.rs
 +++ b/crates/ui-egui/src/backstage.rs
 @@ -111,7 +111,8 @@ pub fn show(app: &mut WordApp, ui: &mut Ui) {
@@ -197,6 +451,15 @@ index 28dc72f..63fd5cb 100644
                      let (r, resp) = ui.allocate_exact_size(vec2(200.0, 32.0), Sense::click());
                      resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, ui.is_enabled(), tl!(label)));
                      if resp.hovered() {
+@@ -200,7 +201,7 @@ fn template_tile(ui: &mut Ui, app: &mut WordApp, label: &str, template: &str) {
+ 
+ /// The built-in templates in gallery order: display label and the `file.new` template id.
+ const TEMPLATES: [(&str, &str); 5] =
+-    [("Blank document", "blank"), ("Studio handbook (sample)", "sample"), ("Letter", "letter"), ("Résumé", "resume"), ("Report", "report")];
++    [("Blank document", "blank"), ("Manual de Hashcod Craft", "sample"), ("Letter", "letter"), ("Résumé", "resume"), ("Report", "report")];
+ 
+ /// How many templates Home shows before "More templates" (the rest are on New).
+ const HOME_TEMPLATES: usize = 4;
 @@ -309,6 +310,80 @@ fn open_page(app: &mut WordApp, ui: &mut Ui) {
      }
      ui.add_space(18.0);

@@ -52,6 +52,8 @@ function pdfText(file) {
     await page.waitForFunction(() => { const fr = document.querySelector('#d5WordcraftTool iframe'); return fr && !fr.contentDocument.getElementById('wordcraft_loading'); }, null, { timeout: 120000 });
     await sleep(2500);
     const frame = page.frames().find(x => x.url().includes('/apps/wordcraft/'));
+    // A sandboxed popup inherits the sandbox and WhatsApp (api.whatsapp.com, COOP) answers ERR_BLOCKED_BY_RESPONSE: the frame must let popups escape it.
+    assert.match(await page.getAttribute('#d5WordcraftTool iframe', 'sandbox'), /allow-popups-to-escape-sandbox/, 'links opened from the editor leave its sandbox');
     const clip = async () => { const bx = await page.locator('#d5WordcraftTool iframe').boundingBox(); return page.screenshot({ clip: bx }); };
     const cv = await frame.locator('#wordcraft_canvas').boundingBox();
     const shot = process.env.HASHCOD_MRN_SHOTS;

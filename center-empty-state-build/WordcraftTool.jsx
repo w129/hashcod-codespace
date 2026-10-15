@@ -25,7 +25,7 @@ export default function WordcraftTool({ onClose }) {
     return () => { alive = false; document.body.style.overflow = previous; };
   }, []);
   return createPortal(<div id="d5WordcraftTool" className="hwc-frame-shell" role="dialog" aria-modal="true" aria-label="Hashcod Craft">
-    {state === 'ready' && <iframe className="hwc-frame" title="Hashcod Craft" src={APP} sandbox="allow-scripts allow-same-origin allow-downloads allow-modals allow-popups" allow="clipboard-read; clipboard-write" />}
+    {state === 'ready' && <iframe className="hwc-frame" title="Hashcod Craft" src={APP} sandbox="allow-scripts allow-same-origin allow-downloads allow-modals allow-popups allow-popups-to-escape-sandbox" allow="clipboard-read; clipboard-write" />}
     {state === 'loading' && <p className="hwc-frame-note" role="status">Cargando…</p>}
     {state === 'pro' && <p className="hwc-frame-note" role="alert">Inicia la sesión en la plataforma (Entrar Gratis) para usar Hashcod Craft.</p>}
     {state === 'blocked' && <p className="hwc-frame-note" role="alert">Hashcod Craft no está disponible en este servidor (falta compilarlo). Revisa el despliegue.</p>}

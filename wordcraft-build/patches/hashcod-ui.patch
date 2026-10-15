@@ -621,10 +621,10 @@ index 49860fe..c60b4c1 100644
          } else if ypt >= 0.0 && k % (div / 2) == 0 {
              let sy = y0 + ypt * scale;
 diff --git a/crates/ui-egui/src/chrome.rs b/crates/ui-egui/src/chrome.rs
-index 7e7483a..946b13c 100644
+index 7e7483a..00682fd 100644
 --- a/crates/ui-egui/src/chrome.rs
 +++ b/crates/ui-egui/src/chrome.rs
-@@ -197,6 +197,32 @@ const MAC_LIGHTS_LEFT: f32 = 10.0;
+@@ -197,6 +197,45 @@ const MAC_LIGHTS_LEFT: f32 = 10.0;
  /// from the top of the window.
  pub const MAC_CONTENT_LEFT: f32 = MAC_LIGHTS_LEFT + 2.0 * MAC_LIGHT_PITCH + MAC_LIGHT + (MAC_TITLE_BAR - MAC_LIGHT) / 2.0;
  
@@ -654,10 +654,23 @@ index 7e7483a..946b13c 100644
 +    resp.on_hover_text("Hashcod Craft");
 +}
 +
++const AVATAR_RGBA: &[u8] = include_bytes!("../assets/hashcod-avatar.rgba");
++const AVATAR_SIZE: usize = 192;
++
++fn avatar_texture(ctx: &egui::Context) -> egui::TextureHandle {
++    let id = egui::Id::new("hashcod_avatar_tex");
++    if let Some(h) = ctx.data(|d| d.get_temp::<egui::TextureHandle>(id)) {
++        return h;
++    }
++    let h = ctx.load_texture("hashcod_avatar", egui::ColorImage::from_rgba_unmultiplied([AVATAR_SIZE, AVATAR_SIZE], AVATAR_RGBA), egui::TextureOptions::LINEAR);
++    ctx.data_mut(|d| d.insert_temp(id, h.clone()));
++    h
++}
++
  pub fn title_bar(app: &mut WordApp, ui: &mut Ui) {
      let t = Tokens::get(ui.ctx());
      // macOS: shorter, so the system's traffic lights are centred in it; the tallest controls
-@@ -206,7 +232,7 @@ pub fn title_bar(app: &mut WordApp, ui: &mut Ui) {
+@@ -206,7 +245,7 @@ pub fn title_bar(app: &mut WordApp, ui: &mut Ui) {
      let control_h = if mac { 22.0 } else { 26.0 };
      egui::Panel::top("title_bar")
          .exact_size(if mac { MAC_TITLE_BAR } else { 38.0 })
@@ -666,7 +679,7 @@ index 7e7483a..946b13c 100644
          .show(ui, |ui| {
              let full = ui.max_rect();
              // Drag the window by the title bar (integrated title bar on macOS).
-@@ -222,6 +248,10 @@ pub fn title_bar(app: &mut WordApp, ui: &mut Ui) {
+@@ -222,6 +261,10 @@ pub fn title_bar(app: &mut WordApp, ui: &mut Ui) {
              let mut right_start = full.max.x;
              ui.horizontal_centered(|ui| {
                  ui.spacing_mut().item_spacing = vec2(2.0, 0.0);
@@ -677,7 +690,7 @@ index 7e7483a..946b13c 100644
                  // AutoSave switch: greyed out, with the reason as its tooltip, when AutoSave can't
                  // cover the document (#196, #176); clicking it then offers Save As where that helps.
                  let block = app.autosave_block();
-@@ -237,9 +267,11 @@ pub fn title_bar(app: &mut WordApp, ui: &mut Ui) {
+@@ -237,9 +280,11 @@ pub fn title_bar(app: &mut WordApp, ui: &mut Ui) {
                  ui.painter().rect(r, 8.0, fill, Stroke::new(1.0, stroke), egui::StrokeKind::Inside);
                  let knob = if on { r.max.x - 8.0 } else { r.min.x + 8.0 };
                  ui.painter().circle_filled(pos2(knob, r.center().y), 5.0, knob_fill);
@@ -692,7 +705,7 @@ index 7e7483a..946b13c 100644
                  if resp.on_hover_text(tip).clicked() {
                      match block {
                          None => {
-@@ -254,6 +286,7 @@ pub fn title_bar(app: &mut WordApp, ui: &mut Ui) {
+@@ -254,16 +299,18 @@ pub fn title_bar(app: &mut WordApp, ui: &mut Ui) {
                  }
                  ui.add_space(8.0);
                  quick_access(ui, app);
@@ -700,8 +713,14 @@ index 7e7483a..946b13c 100644
                  qat_end = ui.min_rect().max.x;
                  ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                      // Account / community.
-@@ -263,7 +296,7 @@ pub fn title_bar(app: &mut WordApp, ui: &mut Ui) {
-                     ui.painter().text(r.center(), Align2::CENTER_CENTER, initials, semibold(10.5), t.on_accent);
+                     let (r, resp) = ui.allocate_exact_size(vec2(control_h, control_h), Sense::click());
+-                    ui.painter().circle_filled(r.center(), control_h / 2.0 - 1.0, t.accent);
+-                    let initials: String = app.session.user_initials().chars().take(2).collect();
+-                    ui.painter().text(r.center(), Align2::CENTER_CENTER, initials, semibold(10.5), t.on_accent);
++                    // Hashcod: the account circle is white and carries the platform's happy panda (no initials, no blue).
++                    let d = control_h - 2.0;
++                    ui.painter().image(avatar_texture(ui.ctx()).id(), Rect::from_center_size(r.center(), vec2(d, d)), Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0)), egui::Color32::WHITE);
++                    ui.painter().circle_stroke(r.center(), d / 2.0, Stroke::new(1.0, t.border));
                      resp.on_hover_text(format!("{} — set your name in File › Options", app.session.author));
                      ui.add_space(8.0);
 -                    if app.ui.show_discord {
@@ -709,7 +728,7 @@ index 7e7483a..946b13c 100644
                          let (r, resp) = ui.allocate_exact_size(vec2(84.0, 22.0), Sense::click());
                          ui.painter().rect_filled(r, 11.0, if resp.hovered() { t.accent_text } else { t.accent });
                          icons::paint(
-@@ -280,7 +313,7 @@ pub fn title_bar(app: &mut WordApp, ui: &mut Ui) {
+@@ -280,7 +327,7 @@ pub fn title_bar(app: &mut WordApp, ui: &mut Ui) {
                          ui.add_space(8.0);
                      }
                      // Search ("Tell me").
@@ -718,7 +737,7 @@ index 7e7483a..946b13c 100644
                      ui.painter().rect(r, 6.0, if resp.hovered() { t.input } else { t.ribbon }, Stroke::new(1.0, t.border), egui::StrokeKind::Inside);
                      icons::paint(
                          ui.painter(),
-@@ -289,7 +322,7 @@ pub fn title_bar(app: &mut WordApp, ui: &mut Ui) {
+@@ -289,7 +336,7 @@ pub fn title_bar(app: &mut WordApp, ui: &mut Ui) {
                          t.text_dim,
                          t.accent,
                      );
@@ -727,7 +746,7 @@ index 7e7483a..946b13c 100644
                      let pfont = TypeRung::Control.regular();
                      let ptrack = TypeRung::Control.tracking();
                      paint_text(
-@@ -317,7 +350,7 @@ pub fn title_bar(app: &mut WordApp, ui: &mut Ui) {
+@@ -317,7 +364,7 @@ pub fn title_bar(app: &mut WordApp, ui: &mut Ui) {
              // Centred title.
              let title = if !app.has_document() {
                  // No document open (#1129): the app's name alone.

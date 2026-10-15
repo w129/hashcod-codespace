@@ -155,8 +155,28 @@ index f6ccc77..2b96989 100644
  /// Whether the system has animation effects on, as the browser passes it on: off while the
  /// `prefers-reduced-motion: reduce` media query matches. `None` when the browser can't say. The
  /// query is made once and asked every frame; it follows the system's setting by itself.
+diff --git a/apps/wordcraft-web/src/web/font_store.rs b/apps/wordcraft-web/src/web/font_store.rs
+index 3a77264..824aff1 100644
+--- a/apps/wordcraft-web/src/web/font_store.rs
++++ b/apps/wordcraft-web/src/web/font_store.rs
+@@ -104,6 +104,15 @@ pub fn load_all(ctx: egui::Context) {
+                 if let Err(e) = wordcraft_fonts::FontDb::global().install_font(&name, &bytes.to_vec()) {
+                     log::warn!("stored font {name} skipped: {e}");
+                 }
++                if i % 20 == 19 {
++                    // Hand the thread back to the browser now and then: with ~1300 bundled fonts the UI stays responsive.
++                    let _ = wasm_bindgen_futures::JsFuture::from(js_sys::Promise::new(&mut |resolve: js_sys::Function, _| {
++                        if let Some(w) = web_sys::window() {
++                            let _ = w.set_timeout_with_callback(&resolve);
++                        }
++                    }))
++                    .await;
++                }
+             }
+             Ok(())
+         }
 diff --git a/crates/engine/src/sample.rs b/crates/engine/src/sample.rs
-index 718765f..bd8c5f2 100644
+index 718765f..fdfefb0 100644
 --- a/crates/engine/src/sample.rs
 +++ b/crates/engine/src/sample.rs
 @@ -25,97 +25,187 @@ fn italic() -> CharProps {
@@ -371,7 +391,7 @@ index 718765f..bd8c5f2 100644
 +    b.push(text("Abre y guarda .docx (compatible con Word). También importas y exportas .odt, .rtf, .html, .md, .txt y .tex, y exportas a PDF o a imágenes de página. Archivo › Guardar como descarga una copia a tu equipo cuando la quieras fuera de la nube."));
 +
 +    b.push(h1("Tipografías"));
-+    b.push(text("Además de las fuentes básicas, Hashcod Craft incluye 300 tipografías de licencia libre (sans, serif y monoespaciadas): ábrelas en el cuadro de fuente de Inicio, ordenadas alfabéticamente y mostradas con su propio aspecto. La primera vez que abres el editor se preparan unos segundos; después ya están. Con «Agregar fuente…» puedes añadir tus propios archivos .ttf, .otf o .woff2."));
++    b.push(text("Además de las fuentes básicas, Hashcod Craft incluye 1300 tipografías de licencia libre (sans, serif, monoespaciadas, decorativas y manuscritas): ábrelas en el cuadro de fuente de Inicio, ordenadas alfabéticamente y mostradas con su propio aspecto. La primera vez que abres el editor se descargan una sola vez (unos 50 MB); después ya están. Con «Agregar fuente…» puedes añadir tus propios archivos .ttf, .otf o .woff2."));
 +
 +    b.push(h1("Atajos útiles"));
 +    b.push(table(&[
@@ -437,6 +457,19 @@ index 718765f..bd8c5f2 100644
      d
  }
  
+diff --git a/crates/fonts/src/fontdb/user.rs b/crates/fonts/src/fontdb/user.rs
+index ff9cee6..7e5617e 100644
+--- a/crates/fonts/src/fontdb/user.rs
++++ b/crates/fonts/src/fontdb/user.rs
+@@ -26,7 +26,7 @@ const MAX_DECODED_BYTES: usize = 128 << 20;
+ /// Most faces one file may add (collections, variable fonts' named instances).
+ const MAX_FACES_PER_FILE: usize = 256;
+ /// Most user fonts at once.
+-const MAX_USER_FONTS: usize = 1000;
++const MAX_USER_FONTS: usize = 4000;
+ /// File extensions [`FontDb::load_user_fonts`] reads (fonts are stored unwrapped).
+ const STORED_EXTS: &[&str] = &["ttf", "otf", "ttc", "otc"];
+ /// Extensions a font file the user picks or drops may have.
 diff --git a/crates/ui-egui/src/backstage.rs b/crates/ui-egui/src/backstage.rs
 index 28dc72f..56e2c7f 100644
 --- a/crates/ui-egui/src/backstage.rs

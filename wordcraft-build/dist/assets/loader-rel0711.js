@@ -1,10 +1,10 @@
 // Starts Hashcod Craft (WordCraft). The engine download and the first-visit font copy run at the same time; a real progress figure is shown.
 // First visit only: the 300 bundled typefaces (fonts/manifest.json, WOFF2, OFL/Apache) are copied into the same IndexedDB store WordCraft already
 // uses for fonts a user adds ("wordcraft" / "fonts"); the app installs them at start-up, so they appear in the font list.
-import init from './wordcraft-rel0710.js?v=0710';
+import init from './wordcraft-rel0711.js?v=0711';
 
-const WASM_URL = new URL('./wordcraft_bg-rel0710.wasm?v=0710', import.meta.url);
-const WASM_BYTES = 53813732;                     // size of the engine once decompressed (progress is counted on decoded bytes)
+const WASM_URL = new URL('./wordcraft_bg-rel0711.wasm?v=0711', import.meta.url);
+const WASM_BYTES = 53813323;                     // size of the engine once decompressed (progress is counted on decoded bytes)
 const SEED_KEY = '__hashcod_fonts_seed_v1';
 const note = (text) => { const el = document.getElementById('wordcraft_loading'); if (el) el.textContent = text; };
 const req = (r) => new Promise((ok, no) => { r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });

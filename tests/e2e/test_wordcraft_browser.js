@@ -36,7 +36,7 @@ function pdfText(file) {
 
     await page.goto(target, { waitUntil: 'domcontentloaded' });
     // --- the engine files: gzip on the wire, inflated for a client without gzip, protected by the platform period
-    const wasm = await fetch(target + 'apps/wordcraft/assets/wordcraft_bg-rel0710.wasm', { headers: { 'Accept-Encoding': 'identity' } });
+    const wasm = await fetch(target + 'apps/wordcraft/assets/wordcraft_bg-rel0711.wasm', { headers: { 'Accept-Encoding': 'identity' } });
     assert.equal(wasm.status, 403, 'no period cookie: no engine');
     // --- Toolbook circle 10 opens it in a FREE period
     const slot = '.htb-slot--tool[data-slot="3-2"]';

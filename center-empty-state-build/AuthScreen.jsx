@@ -27,7 +27,7 @@ function loadAdminEngine() {
   if (window.HashcodAdmin) return Promise.resolve();
   adminEngine ||= new Promise((resolve, reject) => {
     const script = document.createElement('script');
-    script.src = '/components/admin-device.js?v=20261016-key1';
+    script.src = '/components/admin-device.js?v=20261016-key2';
     script.onload = () => (window.HashcodAdmin ? resolve() : reject(new Error('El acceso de administrador no está disponible.')));
     script.onerror = () => { adminEngine = null; reject(new Error('No se pudo cargar el acceso de administrador. Recarga la página.')); };
     document.head.appendChild(script);
@@ -83,7 +83,7 @@ export default function AuthScreen({ providers, available = true, recovery = fal
   }, []);
   async function adminKey() {
     if (busy) return;
-    setBusy(true); setError(''); setNotice('Escribe la clave de administrador.');
+    setBusy(true); setError(''); setNotice('Firma el reto con tu clave de administrador.');
     try {
       await loadAdminEngine();
       const ok = await window.HashcodAdmin.keyEntry();

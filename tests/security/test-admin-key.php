@@ -1,44 +1,67 @@
 <?php
-// Administrator key entry: configuration sources, normalization, constant-time comparison and the per-IP lockout.
+// Administrator entry by ML-DSA-87 challenge-response: challenge binding and expiry, signature check with a test key pair, single use, lockout.
 require dirname(__DIR__, 2) . '/admin-device.php';
 $count = 0;
 function check($value, $name) { global $count; if (!$value) throw new RuntimeException('FAIL: ' . $name); $count++; }
-// a made-up key shaped like the real one (long base64); never the real administrator key
-$key = base64_encode(random_bytes(3000));
-$wrapped = chunk_split($key, 76, "\n");   // a key pasted with line breaks must still match
+function keypair(): array { $r = json_decode((string)shell_exec('python3 ' . escapeshellarg(dirname(__DIR__, 2) . '/scripts/mldsa87_access.py') . ' keygen-json'), true); check(($r['ok'] ?? false) === true, 'test key pair generated'); return $r; }
+function sign(string $secretB64, string $message): string {
+    $p = proc_open(['python3', dirname(__DIR__, 2) . '/scripts/mldsa87_access.py', 'sign-json'], [0=>['pipe','r'],1=>['pipe','w'],2=>['pipe','w']], $pp);
+    fwrite($pp[0], json_encode(['secret_key_b64' => $secretB64, 'message' => $message])); fclose($pp[0]);
+    $out = stream_get_contents($pp[1]); proc_close($p);
+    return json_decode($out, true)['signature_b64'];
+}
+putenv('L8_AUTH_PEPPER=' . str_repeat('p', 40));
+$ip = '38.196.115.73';
+$owner = keypair(); $other = keypair();
 
-putenv('HASHCOD_ADMIN_KEY_SHA256'); putenv('DILITHIUM5_ADMIN_SIGNATURE');
-check(!adminKeyAvailable(), 'no key configured -> entry unavailable');
-check(!adminKeyCheck($key), 'nothing configured: every key refused');
+putenv('HASHCOD_ADMIN_PUBKEY_B64');
+check(!adminKeyAvailable(), 'no public key configured -> entry unavailable');
+putenv('HASHCOD_ADMIN_PUBKEY_B64=' . base64_encode('short'));
+check(!adminKeyAvailable(), 'wrong-size public key ignored (fail closed)');
+putenv('HASHCOD_ADMIN_PUBKEY_B64=' . $owner['public_key_b64']);
+check(adminKeyAvailable(), 'valid public key -> available');
+putenv('HASHCOD_ADMIN_PUBKEY_B64=' . chunk_split($owner['public_key_b64'], 64, "\n"));
+check(adminKeyAvailable(), 'public key pasted with line breaks still works');
+putenv('HASHCOD_ADMIN_PUBKEY_B64=' . $owner['public_key_b64']);
 
-putenv('HASHCOD_ADMIN_KEY_SHA256=' . hash('sha256', $key));
-check(adminKeyAvailable(), 'hash configured -> available');
-check(adminKeyCheck($key), 'the right key is accepted');
-check(adminKeyCheck($wrapped) && adminKeyCheck("  $key \r\n"), 'whitespace and line breaks are ignored');
-check(!adminKeyCheck(substr($key, 0, -1) . 'x') && !adminKeyCheck($key . 'x'), 'a changed key is refused');
-check(!adminKeyCheck('') && !adminKeyCheck('short') && !adminKeyCheck(str_repeat('a', 23)), 'empty and short input refused');
-putenv('HASHCOD_ADMIN_KEY_SHA256=' . strtoupper(hash('sha256', $key)));
-check(adminKeyCheck($key), 'uppercase hex hash accepted');
-putenv('HASHCOD_ADMIN_KEY_SHA256=not-a-hash');
-check(!adminKeyAvailable(), 'malformed hash is ignored (fail closed)');
+$c = adminKeyIssueChallenge($ip);
+check(preg_match('/^HASHCOD-ADMIN-V1\|38\.196\.115\.73\|[0-9a-f]{32}\|\d+$/', $c['message']) === 1, 'challenge text has the documented shape');
+$other1 = adminKeyIssueChallenge($ip); check($other1['message'] !== $c['message'], 'every challenge is different');
 
-putenv('HASHCOD_ADMIN_KEY_SHA256');
-putenv('DILITHIUM5_ADMIN_SIGNATURE=' . $key);
-check(adminKeyAvailable() && adminKeyCheck($wrapped), 'legacy DILITHIUM5_ADMIN_SIGNATURE still works');
-putenv('DILITHIUM5_ADMIN_SIGNATURE=weak');
-check(!adminKeyAvailable(), 'a too-short legacy value never opens the door');
+// the right signature from the right network opens
+$sig = sign($owner['secret_key_b64'], $c['message']);
+check(adminKeyCheck($c['token'], $sig, $ip) === '', 'the owner signature of the challenge is accepted');
+check(adminKeyCheck($c['token'], $sig, $ip) === 'replay', 'the same challenge cannot be used twice (a copied signature is useless)');
+
+// every way to be wrong
+$c = adminKeyIssueChallenge($ip);
+check(adminKeyCheck($c['token'], sign($other['secret_key_b64'], $c['message']), $ip) === 'signature', 'a signature by another key is refused');
+$c = adminKeyIssueChallenge($ip);
+check(adminKeyCheck($c['token'], sign($owner['secret_key_b64'], $c['message'] . 'x'), $ip) === 'signature', 'a signature of different text is refused');
+$c = adminKeyIssueChallenge($ip);
+check(adminKeyCheck($c['token'], sign($owner['secret_key_b64'], $c['message']), '38.196.115.74') === 'challenge', 'the challenge is bound to the IP that asked for it');
+check(adminKeyCheck($c['token'] . 'x', 'AAAA', $ip) === 'challenge' && adminKeyCheck('', '', $ip) === 'challenge' && adminKeyCheck('a.b', '', $ip) === 'challenge', 'forged or empty tokens refused');
+$expired = adminKeyToken(['k' => 'admkey', 'ip' => $ip, 'n' => str_repeat('a', 32), 'exp' => time() - 1]);
+check(adminKeyCheck($expired, 'AAAA', $ip) === 'challenge', 'an expired challenge is refused');
+$wrongKind = adminKeyToken(['k' => 'other', 'ip' => $ip, 'n' => str_repeat('b', 32), 'exp' => time() + 60]);
+check(adminKeyCheck($wrongKind, 'AAAA', $ip) === 'challenge', 'a token of another kind is refused');
+$c = adminKeyIssueChallenge($ip);
+check(adminKeyCheck($c['token'], 'AAAA', $ip) === 'signature' && adminKeyCheck($c['token'], str_repeat('A', 6172), $ip) !== '', 'garbage signatures refused');
+putenv('HASHCOD_ADMIN_PUBKEY_B64'); $c = adminKeyIssueChallenge($ip);
+check(adminKeyCheck($c['token'], sign($owner['secret_key_b64'], $c['message']), $ip) === 'unconfigured', 'no public key configured -> nothing opens');
 
 // lockout: 5 misses in 15 minutes
 @mkdir(__DIR__ . '/../../data_storage/security', 0700, true);
-$ip = '198.51.100.' . random_int(1, 250); adminKeyRecord($ip, true);
-for ($i = 0; $i < 4; $i++) adminKeyRecord($ip, false);
-check(!adminKeyLocked($ip), 'four misses do not lock');
-adminKeyRecord($ip, false); check(adminKeyLocked($ip), 'five misses lock key entry');
-adminKeyRecord($ip, true); check(!adminKeyLocked($ip), 'a success clears the counter');
+$lip = '198.51.100.' . random_int(1, 250); adminKeyRecord($lip, true);
+for ($i = 0; $i < 4; $i++) adminKeyRecord($lip, false);
+check(!adminKeyLocked($lip), 'four misses do not lock');
+adminKeyRecord($lip, false); check(adminKeyLocked($lip), 'five misses lock the entry');
+adminKeyRecord($lip, true); check(!adminKeyLocked($lip), 'a success clears the counter');
 
-// the route is an entrance proof (reachable before a platform period) and has its own rate bucket
+// routes: entrance proofs (reachable before a platform period) with their own rate buckets
 $router = (string)file_get_contents(dirname(__DIR__, 2) . '/router.php');
-check(str_contains($router, "'/api/admin-device/key'"), 'key route exempt from the platform-period gate');
+check(str_contains($router, "'/api/admin-device/key-challenge', '/api/admin-device/key'"), 'key routes exempt from the platform-period gate');
 $sec = (string)file_get_contents(dirname(__DIR__, 2) . '/security.php');
-check(str_contains($sec, "\$adminRoute === 'key'"), 'key route has its own rate-limit bucket');
+check(str_contains($sec, "\$adminRoute === 'key-challenge'"), 'key routes have their own rate-limit bucket');
+foreach (glob(__DIR__ . '/../../data_storage/security/admin-key-nonces/*.used') ?: [] as $f) @unlink($f);
 echo "PASS: $count checks\n";

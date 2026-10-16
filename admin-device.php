@@ -373,20 +373,25 @@ function adminDeviceApi(string $path): void {
         adminGrantAccess();
     }
 
-    if ($path === '/api/admin-device/key') {
+    if ($path === '/api/admin-device/key-challenge' || $path === '/api/admin-device/key') {
         if (!adminKeyAvailable()) adminJson(404, ['ok'=>false, 'error'=>'Ruta no encontrada']);
         $ip = adminClientIp($_SERVER);
         if ($ip === '') adminJson(403, ['ok'=>false, 'error'=>'Red no autorizada.']);
         if (adminKeyLocked($ip)) adminJson(429, ['ok'=>false, 'error'=>'Demasiados intentos. Espera 15 minutos.']);
+        if ($path === '/api/admin-device/key-challenge') {
+            adminJson(200, ['ok'=>true] + adminKeyIssueChallenge($ip));
+        }
         if (($_SESSION['last_admin_key'] ?? 0) > time() - 1) adminJson(429, ['ok'=>false, 'error'=>'Espera un momento antes de reintentar.']);
         $_SESSION['last_admin_key'] = time();
         $raw = file_get_contents('php://input', false, null, 0, ADMIN_KEY_MAX_BYTES + 1);
-        if (!is_string($raw) || strlen($raw) > ADMIN_KEY_MAX_BYTES) adminJson(413, ['ok'=>false, 'error'=>'Clave demasiado larga.']);
+        if (!is_string($raw) || strlen($raw) > ADMIN_KEY_MAX_BYTES) adminJson(413, ['ok'=>false, 'error'=>'Respuesta demasiado larga.']);
         $input = json_decode($raw, true);
-        $key = is_array($input) && is_string($input['key'] ?? null) ? $input['key'] : '';
-        if (!adminKeyCheck($key)) {
+        $token = is_array($input) && is_string($input['token'] ?? null) ? $input['token'] : '';
+        $signature = is_array($input) && is_string($input['signature'] ?? null) ? $input['signature'] : '';
+        if (adminKeyCheck($token, $signature, $ip) !== '') {
             adminKeyRecord($ip, false);
-            adminJson(403, ['ok'=>false, 'error'=>'Clave incorrecta.']);
+            // One generic message: never say whether the challenge, the replay check or the signature failed.
+            adminJson(403, ['ok'=>false, 'error'=>'Firma no válida. Pide un reto nuevo e inténtalo otra vez.']);
         }
         adminKeyRecord($ip, true);
         unset($_SESSION['admin_until'], $_SESSION['admin_credential']);

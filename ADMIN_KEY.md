@@ -1,30 +1,31 @@
-# Entrada de administrador con clave
+# Entrada de administrador: reto-respuesta ML-DSA-87 (post-cuántica)
 
-Sustituye al método de voz (retirado; sigue en el historial de git, commit `07861e10`). Para entrar al administrador se escribe la **clave de administrador** (la firma Dilithium-5 de administración). Siempre detrás de la red autorizada (`38.196.115.0/24`).
+Sustituye a la clave fija (y antes a la voz). Para entrar se **firma un texto de un solo uso** con tu clave secreta ML-DSA-87 (FIPS 204, NIST Categoría 5). El servidor solo guarda tu **clave pública**: no hay ningún secreto en Railway ni nada reutilizable.
 
 ## Cómo se entra
-1. Estando en la red autorizada, en la pantalla de acceso aparece la pestaña **Admin** (icono de llave) a la derecha de "Crear cuenta". Fuera de esa red no aparece ni se anuncia.
-2. Se abre una ventana con un campo oculto: pegas la clave y pulsas **Entrar**. Espacios y saltos de línea se ignoran.
-3. Si es correcta, se abre la sesión de administrador de 10 minutos (la misma que daba la CodeKey). Después sigues iniciando sesión con tu cuenta.
-4. 5 claves incorrectas en 15 minutos bloquean la entrada por clave para esa IP. Un envío por segundo como máximo por sesión.
+1. En la red autorizada (`38.196.115.0/24`) aparece la pestaña **Admin** (llave) a la derecha de "Crear cuenta". Fuera de esa red no aparece.
+2. Se muestra un texto como `HASHCOD-ADMIN-V1|<tu IP>|<nonce>|<caducidad>`: atado a tu IP, vale 2 minutos y se acepta **una sola vez**.
+3. Lo firmas en tu equipo con tu clave secreta (nunca sale de ahí):
+   ```
+   python3 scripts/mldsa87_access.py sign --secret mi-clave-secreta.txt --challenge "HASHCOD-ADMIN-V1|..."
+   ```
+   (o con tu firmador local ML-DSA-87; la firma es el base64 de la firma del texto en UTF-8).
+4. Pegas la firma y pulsas **Entrar**: sesión de administrador de 10 minutos.
+5. Si falla, se emite un reto nuevo (el usado queda quemado). 5 fallos en 15 minutos bloquean esa IP.
 
-La CodeKey Jupyter (botón "Increase the HVV") sigue existiendo sin cambios como segunda vía.
-
-## Variables (Railway)
-| Variable | Uso |
-|---|---|
-| `HASHCOD_ADMIN_KEY_SHA256` | SHA-256 (hex, 64 caracteres) de la clave sin espacios. **Preferida**: el servidor no guarda la clave. |
-| `DILITHIUM5_ADMIN_SIGNATURE` | Variable heredada con la firma de administración. Se usa si la anterior no existe (mínimo 24 caracteres). |
-
-Sin ninguna de las dos, la entrada por clave no existe (no se ofrece y la ruta responde 404).
-
-Para calcular el hash en tu equipo, sin enviarlo a ningún sitio:
+## Preparar tu clave (una vez, en tu equipo)
 ```
-printf %s "LA_CLAVE" | tr -d '[:space:]' | sha256sum
+python3 scripts/mldsa87_access.py keygen-json
 ```
+Devuelve `public_key_b64` y `secret_key_b64`.
+- **Clave secreta** → guárdala en un archivo `mi-clave-secreta.txt` solo en tu equipo, cifrado/con copia de respaldo. Nunca en Railway, chats ni capturas.
+- **Clave pública** → en Railway, variable `HASHCOD_ADMIN_PUBKEY_B64` (no es secreta).
+
+Sin esa variable la entrada no existe (no se ofrece y las rutas responden 404). Las variables anteriores (`HASHCOD_ADMIN_KEY_SHA256`, `DILITHIUM5_ADMIN_SIGNATURE`) **ya no se usan para esta entrada**: bórralas cuando compruebes que funciona.
 
 ## Seguridad
-- La clave viaja una vez por HTTPS a `POST /api/admin-device/key`, se compara por hash en tiempo constante y no se registra.
-- **Una clave pegada en un chat se considera expuesta.** Cámbiala por una nueva en cuanto compruebes que funciona, y no la pegues en documentos, commits ni capturas.
-- Esta vía permite entrar a cualquiera que tenga la clave **y esté en la red autorizada**; antes la entrada exigía el archivo CodeKey. Es una decisión del dueño.
-- No cubre la edición de escritorio (puente loopback, sin cambios).
+- Atado a la red autorizada, al IP que pidió el reto, a su caducidad y a un solo uso (Redis compartido entre réplicas si hay `REDIS_URL`; si no, por instancia).
+- El servidor responde siempre el mismo mensaje al fallar (no dice si fue el reto, la repetición o la firma).
+- Quien robe tu clave secreta y esté en la red autorizada entra: guárdala cifrada. Si la pierdes o se filtra, se pone una clave pública nueva.
+- Sigue existiendo la CodeKey Jupyter ("Increase the HVV") como otra vía, sin cambios. La edición de escritorio (puente loopback) no cambia.
+- Siguiente paso recomendado: añadir una passkey (WebAuthn) para un modo híbrido clásico + post-cuántico.

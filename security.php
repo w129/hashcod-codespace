@@ -1161,9 +1161,9 @@ function securityBootstrap($mode = 'web') {
         } elseif ($adminRoute === 'verify') {
             $adminLimit = 20;
             $adminBucket = 'verify';
-        } elseif ($adminRoute === 'key') {
+        } elseif ($adminRoute === 'key' || $adminRoute === 'key-challenge') {
             $adminLimit = 20;
-            $adminBucket = 'key';
+            $adminBucket = $adminRoute === 'key' ? 'key' : 'key_challenge';
         } elseif ($adminRoute === 'authorize') {
             $adminLimit = 60;
             $adminBucket = 'authorize';

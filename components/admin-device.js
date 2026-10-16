@@ -124,8 +124,8 @@
         });
     }
 
-    // Administrator key entry: type the admin key and the server (authorized network + lockout) opens the session. The key is sent once over
-    // HTTPS to /api/admin-device/key and never stored by this page.
+    // Administrator entry by ML-DSA-87 challenge-response: the server shows a one-time text, the owner signs it with the secret key on their own
+    // computer and pastes the signature. Nothing reusable is typed, and the secret key never reaches this page.
     function keyStep() {
         return new Promise(function (resolve, reject) {
             const overlay = document.createElement('div');
@@ -136,37 +136,47 @@
             overlay.style.cssText = 'position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:rgba(20,20,19,.72);padding:16px';
             const form = document.createElement('form');
             form.noValidate = true;
-            form.style.cssText = 'background:#fff;color:#141413;border-radius:16px;max-width:420px;width:100%;padding:24px;font:15px/1.45 system-ui,sans-serif;box-sizing:border-box';
-            const title = document.createElement('h2'); title.id = 'hashcodAdminKeyTitle'; title.textContent = 'Clave de administrador'; title.style.cssText = 'margin:0 0 8px;font-size:20px';
-            const label = document.createElement('label'); label.htmlFor = 'hashcodAdminKeyInput'; label.textContent = 'Pega la clave para entrar:'; label.style.cssText = 'display:block;margin:0 0 8px';
-            const input = document.createElement('input');
-            input.id = 'hashcodAdminKeyInput'; input.type = 'password'; input.autocomplete = 'off'; input.spellcheck = false; input.autocapitalize = 'off';
-            input.style.cssText = 'width:100%;box-sizing:border-box;min-height:46px;padding:0 12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;margin:0 0 12px';
+            form.style.cssText = 'background:#fff;color:#141413;border-radius:16px;max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:24px;font:15px/1.45 system-ui,sans-serif;box-sizing:border-box';
+            const field = 'width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:10px;font:13px/1.4 ui-monospace,monospace;padding:10px 12px;margin:0 0 12px;';
+            const title = document.createElement('h2'); title.id = 'hashcodAdminKeyTitle'; title.textContent = 'Entrar como administrador'; title.style.cssText = 'margin:0 0 8px;font-size:20px';
+            const step1 = document.createElement('label'); step1.htmlFor = 'hashcodAdminChallenge'; step1.textContent = '1. Firma este texto con tu clave ML-DSA-87:'; step1.style.cssText = 'display:block;margin:0 0 6px';
+            const challenge = document.createElement('textarea'); challenge.id = 'hashcodAdminChallenge'; challenge.readOnly = true; challenge.rows = 3; challenge.style.cssText = field + 'background:#f1f5f9';
+            const copy = document.createElement('button'); copy.type = 'button'; copy.textContent = 'Copiar texto';
+            const step2 = document.createElement('label'); step2.htmlFor = 'hashcodAdminSignature'; step2.textContent = '2. Pega aquí la firma (base64):'; step2.style.cssText = 'display:block;margin:12px 0 6px';
+            const signature = document.createElement('textarea'); signature.id = 'hashcodAdminSignature'; signature.rows = 4; signature.spellcheck = false; signature.autocomplete = 'off'; signature.style.cssText = field;
             const msg = document.createElement('p'); msg.setAttribute('role', 'status'); msg.setAttribute('aria-live', 'polite'); msg.style.cssText = 'margin:0 0 12px;min-height:22px;color:#b91c1c';
-            const go = document.createElement('button'); go.type = 'submit'; go.textContent = 'Entrar';
+            const go = document.createElement('button'); go.type = 'submit'; go.textContent = 'Entrar'; go.disabled = true;
             const cancel = document.createElement('button'); cancel.type = 'button'; cancel.textContent = 'Cancelar';
-            [go, cancel].forEach(function (b) { b.style.cssText = 'min-height:46px;padding:0 18px;border-radius:10px;border:1px solid #141413;font-weight:600;cursor:pointer;margin-right:8px;' + (b === go ? 'background:#141413;color:#fff' : 'background:#fff;color:#141413'); });
-            form.append(title, label, input, msg, go, cancel);
+            [go, cancel, copy].forEach(function (b) { b.style.cssText = 'min-height:44px;padding:0 18px;border-radius:10px;border:1px solid #141413;font-weight:600;cursor:pointer;margin-right:8px;' + (b === go ? 'background:#141413;color:#fff' : 'background:#fff;color:#141413'); });
+            form.append(title, step1, challenge, copy, step2, signature, msg, go, cancel);
             overlay.appendChild(form);
             document.body.appendChild(overlay);
-            input.focus();
+            let token = '';
             const close = function () { overlay.remove(); };
+            async function newChallenge() {
+                go.disabled = true; challenge.value = '…';
+                const data = await request('key-challenge', {});
+                token = data.token; challenge.value = data.message; signature.value = ''; go.disabled = false; signature.focus();
+            }
+            copy.addEventListener('click', function () {
+                if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(challenge.value).then(function () { msg.style.color = '#166534'; msg.textContent = 'Texto copiado.'; }, function () { challenge.select(); });
+                else challenge.select();
+            });
             cancel.addEventListener('click', function () { close(); reject(new Error('Entrada de administrador cancelada.')); });
             form.addEventListener('submit', async function (event) {
                 event.preventDefault();
-                const key = input.value;
-                if (key.trim().length < 24) { msg.textContent = 'Pega la clave completa.'; return; }
+                msg.style.color = '#b91c1c';
+                if (signature.value.replace(/\s+/g, '').length < 100) { msg.textContent = 'Pega la firma completa.'; return; }
                 go.disabled = true; msg.textContent = '';
                 try {
-                    const result = await request('key', {key});
-                    input.value = '';
+                    const result = await request('key', {token, signature: signature.value});
                     close(); resolve(result);
                 } catch (error) {
-                    input.value = ''; go.disabled = false;
-                    msg.textContent = error.message || 'Clave incorrecta.';
-                    input.focus();
+                    msg.textContent = error.message || 'Firma no válida.';
+                    try { await newChallenge(); } catch (e) { close(); reject(e); }   // a used challenge is burned: always hand out a new one
                 }
             });
+            newChallenge().catch(function (e) { close(); reject(e); });
         });
     }
 
@@ -211,8 +221,8 @@
         const status = await request('status');
         document.documentElement.dataset.adminIp = status.ipAllowed ? 'allowed' : 'denied';
         if (!status.ipAllowed) throw new Error('Administración disponible únicamente desde la red autorizada.');
-        if (!status.keyEntry) throw new Error('La entrada por clave no está activada en este servidor.');
-        setStatus('Escribe la clave de administrador.');
+        if (!status.keyEntry) throw new Error('La entrada de administrador no está activada en este servidor.');
+        setStatus('Firma el reto con tu clave de administrador.');
         const result = await keyStep();
         setToolsState(true);
         setStatus('Clave verificada. Acceso administrativo habilitado.');

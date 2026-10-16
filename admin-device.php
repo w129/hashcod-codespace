@@ -360,6 +360,8 @@ function adminDeviceApi(string $path): void {
     $allowed = adminIpAllowed(adminClientIp($_SERVER));
 
     if ($path === '/api/admin-device/status' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') {
+        // Only the authorized network can ask for the voice engine to start: it loads while the login screen is still open.
+        if ($allowed && !$desktop && adminVoiceRequired()) adminVoiceWarm();
         adminJson(200, [
             'ok'=>true,
             'ipAllowed'=>$allowed,

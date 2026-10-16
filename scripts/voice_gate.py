@@ -131,7 +131,7 @@ def warm_up(encoder, asr):
 
 
 SOCKET = os.environ.get('HASHCOD_VOICE_SOCKET') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data_storage', 'security', 'voice.sock')
-IDLE_SECONDS = int(os.environ.get('HASHCOD_VOICE_IDLE', '300'))
+IDLE_SECONDS = int(os.environ.get('HASHCOD_VOICE_IDLE', '900'))
 
 
 def serve():

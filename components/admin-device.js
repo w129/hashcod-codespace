@@ -125,19 +125,47 @@
     }
 
     // Voice factor: the server hands out a random phrase; the owner records saying it and the server checks phrase + speaker.
-    function recordClip(ms) {
+    // Records until the owner has spoken and then stopped (about 0.7 s of silence), at most `maxMs`: the phrase takes ~3-4 s, not a fixed 7.
+    function recordClip(maxMs) {
         return new Promise(function (resolve, reject) {
             if (!navigator.mediaDevices || typeof MediaRecorder !== 'function') return reject(new Error('Este navegador no puede grabar audio.'));
             navigator.mediaDevices.getUserMedia({audio: {channelCount: 1, echoCancellation: false, noiseSuppression: false}}).then(function (stream) {
                 const chunks = [];
                 const recorder = new MediaRecorder(stream);
+                let audio = null, analyser = null, timer = 0, spoke = false, spokeAt = 0, quietSince = 0;
+                const startedAt = Date.now();
+                const finish = function () {
+                    window.clearInterval(timer);
+                    if (recorder.state !== 'inactive') recorder.stop();
+                };
                 recorder.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
                 recorder.onstop = function () {
                     stream.getTracks().forEach(function (t) { t.stop(); });
+                    if (audio && audio.state !== 'closed') audio.close().catch(function () {});
                     resolve(new Blob(chunks, {type: recorder.mimeType || 'audio/webm'}));
                 };
+                try {
+                    const Ctx = window.AudioContext || window.webkitAudioContext;
+                    audio = new Ctx();
+                    analyser = audio.createAnalyser();
+                    analyser.fftSize = 1024;
+                    audio.createMediaStreamSource(stream).connect(analyser);
+                } catch (e) { analyser = null; }   // no analyser: fall back to the fixed maximum
                 recorder.start();
-                window.setTimeout(function () { if (recorder.state !== 'inactive') recorder.stop(); }, ms);
+                const buffer = analyser ? new Float32Array(analyser.fftSize) : null;
+                timer = window.setInterval(function () {
+                    const now = Date.now();
+                    if (now - startedAt >= maxMs) return finish();
+                    if (!analyser) return;
+                    analyser.getFloatTimeDomainData(buffer);
+                    let sum = 0;
+                    for (let i = 0; i < buffer.length; i++) sum += buffer[i] * buffer[i];
+                    const loud = Math.sqrt(sum / buffer.length) > 0.015;
+                    if (loud) { if (!spoke) { spoke = true; spokeAt = now; } quietSince = 0; }
+                    else if (spoke && !quietSince) quietSince = now;
+                    // stop after the owner spoke for at least 1.5 s and then paused for ~0.7 s
+                    if (spoke && quietSince && now - quietSince >= 700 && quietSince - spokeAt >= 1500) finish();
+                }, 100);
             }).catch(function () { reject(new Error('Permite el micrófono para entrar como administrador.')); });
         });
     }
@@ -180,18 +208,12 @@
                 go.disabled = true; phrase.textContent = '…';
                 const challenge = await request('voice-challenge', {});
                 token = challenge.token; phrase.textContent = challenge.phrase;
-                // The recording button opens only when the voice engine is loaded, so the verdict after speaking takes under a second.
-                msg.textContent = 'Preparando el motor de voz…';
-                for (let i = 0; i < 60; i++) {
-                    const state = await request('voice-ready', {});
-                    if (state.ready) break;
-                    await new Promise(function (r) { window.setTimeout(r, 500); });
-                }
+                // No waiting for the engine: it loads while the owner records; the verdict follows right after speaking.
                 msg.textContent = '';
                 go.disabled = false;
             }
             go.addEventListener('click', async function () {
-                go.disabled = true; msg.textContent = 'Grabando… habla ahora (7 s).';
+                go.disabled = true; msg.textContent = 'Grabando… di la frase y haz una pausa.';
                 try {
                     const blob = await recordClip(7000);
                     msg.textContent = 'Comprobando tu voz…';

@@ -18,10 +18,10 @@ Fail-closed: con el flag activo, si falta la huella, el motor o ffmpeg, **nadie 
 ## Velocidad: menos de 1 s para el veredicto
 Medido con el servidor real (router PHP + motor real, grabaciones de 7 s con silencios): **0.77–0.87 s** desde que se envía el audio hasta la respuesta, también en el primer intento tras arrancar el motor en frío.
 - Al pedir la frase, PHP arranca en segundo plano `scripts/voice_gate.py serve` (socket unix privado 0600 en `data_storage/security/voice.sock`). El socket solo existe cuando los modelos ya cargaron y se calentaron, así que "conectable" = "listo".
-- La ventana de voz consulta `/api/admin-device/voice-ready` (cada 0.5 s) y **abre el botón Grabar solo cuando el motor está listo** (con el motor ya caliente es instantáneo; en frío son unos 5–9 s mientras lees la frase). Así el veredicto tras hablar nunca incluye la carga de modelos.
+- **Sin esperas muertas:** el motor se pre-calienta en cuanto la pantalla de acceso consulta el estado desde la red autorizada (solo esa red puede arrancarlo) y de nuevo al pedir la frase; el botón Grabar está disponible de inmediato y el motor termina de cargar mientras hablas. La grabación **termina sola** cuando haces una pausa de ~0.7 s después de hablar (máximo 7 s): una frase típica dura ~4–5 s en total, no 7. Si el motor aún no terminó de cargar al acabar de hablar, el servidor espera lo que falte (ruta `voice-ready` disponible para consultar el estado).
 - Trabajo por intento: ffmpeg recorta los silencios (~0.13 s), ECAPA sobre los primeros 3 s de voz con 1 hilo (~0.4 s) y Whisper `tiny` sin marcas de tiempo (~0.3 s). Whisper `tiny` puede fallar una palabra: un desafío de 5 palabras tolera una; la identidad la decide el hablante.
 - Con las grabaciones del dueño y los 3 s de ECAPA, la voz propia dio 0.56–0.61 (umbral 0.45) y las voces simuladas 0.08–0.18.
-- El trabajador se apaga solo tras 5 min sin uso (`HASHCOD_VOICE_IDLE`): la memoria (~0.7 GB) solo se usa alrededor de un inicio de sesión de administrador. Si el trabajador no estuviera, se usa el comando de un solo uso (~10 s) como respaldo.
+- El trabajador se apaga solo tras 15 min sin uso (`HASHCOD_VOICE_IDLE`, 900 s): la memoria (~0.7 GB) solo se usa alrededor de un inicio de sesión de administrador. Si el trabajador no estuviera, se usa el comando de un solo uso (~10 s) como respaldo.
 
 ## Variables
 | Variable | Uso |
@@ -32,7 +32,7 @@ Medido con el servidor real (router PHP + motor real, grabaciones de 7 s con sil
 | `HASHCOD_VOICE_THRESHOLD` | umbral del hablante (0.45) |
 | `HASHCOD_VOICE_WHISPER_MODEL` | `tiny` por defecto (más rápido; `base` es más preciso pero más lento) |
 | `HASHCOD_VOICE_MODELS` | carpeta de caché de modelos |
-| `HASHCOD_VOICE_SOCKET` / `HASHCOD_VOICE_IDLE` | socket del motor caliente / segundos de inactividad antes de apagarse (300) |
+| `HASHCOD_VOICE_SOCKET` / `HASHCOD_VOICE_IDLE` | socket del motor caliente / segundos de inactividad antes de apagarse (900) |
 
 ## Crear la huella (una vez, en tu equipo)
 ```

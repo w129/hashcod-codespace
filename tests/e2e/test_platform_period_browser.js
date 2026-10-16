@@ -5,10 +5,11 @@ const path = require('node:path');
 const { chromium } = require('playwright');
 const root = path.resolve(__dirname, '../..');
 async function run() {
-  let period, posts = [];
+  let period, posts = [], failGet = false;
   const server = http.createServer(async (req, res) => {
     const pathname = new URL(req.url, 'http://localhost').pathname;
     if (pathname === '/api/platform-period') {
+      if (failGet && req.method === 'GET') { res.statusCode = 503; res.setHeader('Content-Type', 'application/json'); res.end('{"ok":false,"error":"down"}'); return; }
       if (req.method === 'POST') {
         let raw = ''; for await (const part of req) raw += part;
         const body = JSON.parse(raw); posts.push(body); if (body.entry === 'pro') {
@@ -89,6 +90,9 @@ async function run() {
       assert.equal(posts.length, 2); assert(!(await page.locator('main').evaluate(n => n.inert)));
       await page.reload(); await page.locator('.hpa-panel').waitFor();
       await checkout.waitFor({ state: 'detached' });
+      // A failed background refresh must not put an error on the screen of someone already inside (it retries by itself).
+      failGet = true; await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); await page.waitForTimeout(600);
+      assert.equal(await page.locator('.hpa-error').count(), 0, 'no connection error for a user already inside'); failGet = false;
       await page.getByRole('button', { name: 'Ver planes de Hashcod Pro' }).click(); await checkout.waitFor();
       assert.equal(await page.locator('#hco-cedula').inputValue(), ''); assert.equal(await page.locator('#hco-otp').inputValue(), '');
       await page.keyboard.press('Escape'); await checkout.waitFor({ state: 'detached' }); assert.equal(posts.length, 2);

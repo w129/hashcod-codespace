@@ -14,7 +14,7 @@ export default function PlatformPeriod() {
   const [open, setOpen] = useState(() => !initial.hashcodPeriodExpiresAt || initial.hashcodPeriodExpired === '1');
   const [error, setError] = useState(''), [busy, setBusy] = useState(false);
   const queue = useRef(Promise.resolve()), mounted = useRef(true), controller = useRef(null), entering = useRef(false);
-  const current = useRef(period), entered = useRef(period.state === 'active');
+  const current = useRef(period), entered = useRef(period.state === 'active'), refreshFailed = useRef(false);
   const clock = useRef({ now: period.serverNow || 0, at: performance.now() });
 
   const request = useCallback(body => {
@@ -47,11 +47,16 @@ export default function PlatformPeriod() {
     const refresh = async () => {
       try {
         const data = await request();
+        if (refreshFailed.current) { refreshFailed.current = false; setError(''); }
         // Free entry keeps the same signed browser identity. The technical
         // session refresh never promotes a user to a paid subscription.
         if (entered.current && data?.state !== 'active') await request({ entry: 'free' });
         else if (!entered.current && data?.state === 'active') { entered.current = true; setOpen(false); }
-      } catch (_) { if (mounted.current) setError('No se pudo conectar con la plataforma. Intenta de nuevo.'); }
+      } catch (_) {
+        // Technical refresh (every minute, on tab focus): a user already inside keeps working and sees nothing; the next refresh retries.
+        // Only someone still at the entry gate is told, because there the failure blocks them.
+        if (mounted.current && !entered.current) { refreshFailed.current = true; setError('No se pudo conectar con la plataforma. Intenta de nuevo.'); }
+      }
     };
     refresh();
     const poll = setInterval(refresh, 60000);

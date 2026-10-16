@@ -89,7 +89,7 @@ def phrase_matches(expected, heard):
     for word in want:
         hit = None
         for i in range(at, len(got)):
-            if difflib.SequenceMatcher(None, word, got[i]).ratio() >= 0.8:
+            if difflib.SequenceMatcher(None, word, got[i]).ratio() >= 0.75:
                 hit = i
                 break
         if hit is None:

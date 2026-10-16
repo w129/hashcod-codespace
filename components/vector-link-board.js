@@ -34,7 +34,7 @@
         });
         if (!existing) {
             const script = document.createElement('script');
-            script.src = componentBase() + 'admin-device.js?v=20261016-voice4';
+            script.src = componentBase() + 'admin-device.js?v=20261016-key1';
             script.defer = true;
             script.dataset.vectorLinkBoardAdmin = 'true';
             document.head.appendChild(script);

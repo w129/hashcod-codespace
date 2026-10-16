@@ -107,7 +107,7 @@ function securityApplyHeaders() {
         header('X-Content-Type-Options: nosniff');
         header('X-Frame-Options: DENY');
         header('Referrer-Policy: strict-origin-when-cross-origin');
-        header('Permissions-Policy: camera=(self), microphone=(self), geolocation=(), payment=(), usb=()');      // camera and microphone only for this origin (OCR scanner camera; admin voice gate). Other origins stay blocked
+        header('Permissions-Policy: camera=(self), microphone=(), geolocation=(), payment=(), usb=()');      // the camera only for this origin (the OCR scanner's live camera); other origins and the microphone stay blocked
         header('Cross-Origin-Opener-Policy: same-origin');
         header('Cross-Origin-Resource-Policy: same-origin');
         header('X-DNS-Prefetch-Control: off');
@@ -1161,12 +1161,9 @@ function securityBootstrap($mode = 'web') {
         } elseif ($adminRoute === 'verify') {
             $adminLimit = 20;
             $adminBucket = 'verify';
-        } elseif ($adminRoute === 'voice-ready') {
-            $adminLimit = 120;   // the voice window polls this about twice a second while the engine loads
-            $adminBucket = 'voice_ready';
-        } elseif ($adminRoute === 'voice-challenge' || $adminRoute === 'voice-verify') {
+        } elseif ($adminRoute === 'key') {
             $adminLimit = 20;
-            $adminBucket = $adminRoute === 'voice-challenge' ? 'voice_challenge' : 'voice_verify';
+            $adminBucket = 'key';
         } elseif ($adminRoute === 'authorize') {
             $adminLimit = 60;
             $adminBucket = 'authorize';

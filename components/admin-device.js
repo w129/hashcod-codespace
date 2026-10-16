@@ -124,107 +124,49 @@
         });
     }
 
-    // Voice factor: the server hands out a random phrase; the owner records saying it and the server checks phrase + speaker.
-    // Records until the owner has spoken and then stopped (about 0.7 s of silence), at most `maxMs`: the phrase takes ~3-4 s, not a fixed 7.
-    function recordClip(maxMs) {
-        return new Promise(function (resolve, reject) {
-            if (!navigator.mediaDevices || typeof MediaRecorder !== 'function') return reject(new Error('Este navegador no puede grabar audio.'));
-            navigator.mediaDevices.getUserMedia({audio: {channelCount: 1, echoCancellation: false, noiseSuppression: false}}).then(function (stream) {
-                const chunks = [];
-                const recorder = new MediaRecorder(stream);
-                let audio = null, analyser = null, timer = 0, spoke = false, spokeAt = 0, quietSince = 0;
-                const startedAt = Date.now();
-                const finish = function () {
-                    window.clearInterval(timer);
-                    if (recorder.state !== 'inactive') recorder.stop();
-                };
-                recorder.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
-                recorder.onstop = function () {
-                    stream.getTracks().forEach(function (t) { t.stop(); });
-                    if (audio && audio.state !== 'closed') audio.close().catch(function () {});
-                    resolve(new Blob(chunks, {type: recorder.mimeType || 'audio/webm'}));
-                };
-                try {
-                    const Ctx = window.AudioContext || window.webkitAudioContext;
-                    audio = new Ctx();
-                    analyser = audio.createAnalyser();
-                    analyser.fftSize = 1024;
-                    audio.createMediaStreamSource(stream).connect(analyser);
-                } catch (e) { analyser = null; }   // no analyser: fall back to the fixed maximum
-                recorder.start();
-                const buffer = analyser ? new Float32Array(analyser.fftSize) : null;
-                timer = window.setInterval(function () {
-                    const now = Date.now();
-                    if (now - startedAt >= maxMs) return finish();
-                    if (!analyser) return;
-                    analyser.getFloatTimeDomainData(buffer);
-                    let sum = 0;
-                    for (let i = 0; i < buffer.length; i++) sum += buffer[i] * buffer[i];
-                    const loud = Math.sqrt(sum / buffer.length) > 0.015;
-                    if (loud) { if (!spoke) { spoke = true; spokeAt = now; } quietSince = 0; }
-                    else if (spoke && !quietSince) quietSince = now;
-                    // stop after the owner spoke for at least 1.5 s and then paused for ~0.7 s
-                    if (spoke && quietSince && now - quietSince >= 700 && quietSince - spokeAt >= 1500) finish();
-                }, 100);
-            }).catch(function () { reject(new Error('Permite el micrófono para entrar como administrador.')); });
-        });
-    }
-
-    async function postVoice(token, blob) {
-        const form = new FormData();
-        form.append('token', token);
-        form.append('audio', blob, 'voz.webm');
-        const response = await fetch(base + 'voice-verify', {method: 'POST', credentials: 'same-origin', cache: 'no-store', body: form});
-        const data = await response.json().catch(() => ({}));
-        if (!response.ok || !data.ok) throw new Error(data.error || 'Voz no reconocida.');
-        return data;
-    }
-
-    function voiceStep() {
+    // Administrator key entry: type the admin key and the server (authorized network + lockout) opens the session. The key is sent once over
+    // HTTPS to /api/admin-device/key and never stored by this page.
+    function keyStep() {
         return new Promise(function (resolve, reject) {
             const overlay = document.createElement('div');
-            overlay.id = 'hashcodAdminVoice';
+            overlay.id = 'hashcodAdminKey';
             overlay.setAttribute('role', 'dialog');
             overlay.setAttribute('aria-modal', 'true');
-            overlay.setAttribute('aria-label', 'Verificación de voz del administrador');
+            overlay.setAttribute('aria-labelledby', 'hashcodAdminKeyTitle');
             overlay.style.cssText = 'position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:rgba(20,20,19,.72);padding:16px';
-            const box = document.createElement('div');
-            box.style.cssText = 'background:#fff;color:#141413;border-radius:16px;max-width:420px;width:100%;padding:24px;font:15px/1.45 system-ui,sans-serif;box-sizing:border-box';
-            const title = document.createElement('h2'); title.textContent = 'Verificación de voz'; title.style.cssText = 'margin:0 0 8px;font-size:20px';
-            const hint = document.createElement('p'); hint.style.margin = '0 0 12px';
-            const phrase = document.createElement('p'); phrase.style.cssText = 'font-size:22px;font-weight:700;margin:0 0 16px;min-height:30px';
-            const msg = document.createElement('p'); msg.setAttribute('role', 'status'); msg.setAttribute('aria-live', 'polite'); msg.style.cssText = 'margin:0 0 12px;min-height:22px';
-            const go = document.createElement('button'); go.type = 'button'; go.textContent = 'Grabar mi voz';
+            const form = document.createElement('form');
+            form.noValidate = true;
+            form.style.cssText = 'background:#fff;color:#141413;border-radius:16px;max-width:420px;width:100%;padding:24px;font:15px/1.45 system-ui,sans-serif;box-sizing:border-box';
+            const title = document.createElement('h2'); title.id = 'hashcodAdminKeyTitle'; title.textContent = 'Clave de administrador'; title.style.cssText = 'margin:0 0 8px;font-size:20px';
+            const label = document.createElement('label'); label.htmlFor = 'hashcodAdminKeyInput'; label.textContent = 'Pega la clave para entrar:'; label.style.cssText = 'display:block;margin:0 0 8px';
+            const input = document.createElement('input');
+            input.id = 'hashcodAdminKeyInput'; input.type = 'password'; input.autocomplete = 'off'; input.spellcheck = false; input.autocapitalize = 'off';
+            input.style.cssText = 'width:100%;box-sizing:border-box;min-height:46px;padding:0 12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;margin:0 0 12px';
+            const msg = document.createElement('p'); msg.setAttribute('role', 'status'); msg.setAttribute('aria-live', 'polite'); msg.style.cssText = 'margin:0 0 12px;min-height:22px;color:#b91c1c';
+            const go = document.createElement('button'); go.type = 'submit'; go.textContent = 'Entrar';
             const cancel = document.createElement('button'); cancel.type = 'button'; cancel.textContent = 'Cancelar';
             [go, cancel].forEach(function (b) { b.style.cssText = 'min-height:46px;padding:0 18px;border-radius:10px;border:1px solid #141413;font-weight:600;cursor:pointer;margin-right:8px;' + (b === go ? 'background:#141413;color:#fff' : 'background:#fff;color:#141413'); });
-            hint.textContent = 'Pulsa grabar y di en voz alta, con tu voz normal, esta frase:';
-            box.append(title, hint, phrase, msg, go, cancel);
-            overlay.appendChild(box);
+            form.append(title, label, input, msg, go, cancel);
+            overlay.appendChild(form);
             document.body.appendChild(overlay);
-            let token = '';
+            input.focus();
             const close = function () { overlay.remove(); };
-            cancel.addEventListener('click', function () { close(); reject(new Error('Verificación de voz cancelada.')); });
-            async function newChallenge() {
-                go.disabled = true; phrase.textContent = '…';
-                const challenge = await request('voice-challenge', {});
-                token = challenge.token; phrase.textContent = challenge.phrase;
-                // No waiting for the engine: it loads while the owner records; the verdict follows right after speaking.
-                msg.textContent = '';
-                go.disabled = false;
-            }
-            go.addEventListener('click', async function () {
-                go.disabled = true; msg.textContent = 'Grabando… di la frase y haz una pausa.';
+            cancel.addEventListener('click', function () { close(); reject(new Error('Entrada de administrador cancelada.')); });
+            form.addEventListener('submit', async function (event) {
+                event.preventDefault();
+                const key = input.value;
+                if (key.trim().length < 24) { msg.textContent = 'Pega la clave completa.'; return; }
+                go.disabled = true; msg.textContent = '';
                 try {
-                    const blob = await recordClip(7000);
-                    msg.textContent = 'Comprobando tu voz…';
-                    const result = await postVoice(token, blob);
+                    const result = await request('key', {key});
+                    input.value = '';
                     close(); resolve(result);
                 } catch (error) {
-                    msg.textContent = error.message || 'Voz no reconocida.';
-                    try { await newChallenge(); } catch (e) { close(); reject(e); }
+                    input.value = ''; go.disabled = false;
+                    msg.textContent = error.message || 'Clave incorrecta.';
+                    input.focus();
                 }
             });
-            newChallenge().catch(function (e) { close(); reject(e); });
         });
     }
 
@@ -233,11 +175,7 @@
         if (!codeKeyFilenameAllowed(file.name)) throw new Error('El nombre del archivo CodeKey no coincide con el registrado.');
         if (file.size <= 0 || file.size > 131072) throw new Error('El archivo CodeKey tiene un tamaño no permitido.');
         const notebook = await file.text();
-        let result = await request('verify', {filename: file.name, notebook});
-        if (result.voiceRequired) {
-            setStatus('CodeKey verificada. Falta tu voz: di la frase que aparece.');
-            result = await voiceStep();
-        }
+        const result = await request('verify', {filename: file.name, notebook});
         setToolsState(true);
         setStatus('CodeKey verificada. Acceso administrativo habilitado.');
         clearTimeout(expiry);
@@ -268,16 +206,16 @@
         return verifyNotebook(file);
     }
 
-    // Voice-only entry (no CodeKey file): the server still requires the authorized network and a matching voice for a fresh random phrase.
-    async function authenticateByVoice() {
+    // Key entry (no CodeKey file): the server still requires the authorized network and the right key.
+    async function authenticateByKey() {
         const status = await request('status');
         document.documentElement.dataset.adminIp = status.ipAllowed ? 'allowed' : 'denied';
         if (!status.ipAllowed) throw new Error('Administración disponible únicamente desde la red autorizada.');
-        if (!status.voiceRequired) throw new Error('La entrada por voz no está activada en este servidor.');
-        setStatus('Di la frase que aparece para entrar.');
-        const result = await voiceStep();
+        if (!status.keyEntry) throw new Error('La entrada por clave no está activada en este servidor.');
+        setStatus('Escribe la clave de administrador.');
+        const result = await keyStep();
         setToolsState(true);
-        setStatus('Voz verificada. Acceso administrativo habilitado.');
+        setStatus('Clave verificada. Acceso administrativo habilitado.');
         clearTimeout(expiry);
         if (result.expiresIn > 0) expiry = setTimeout(closeTools, result.expiresIn * 1000);
         return true;
@@ -370,7 +308,7 @@
             return pending;
         },
         verifyNotebook,
-        voiceEntry: function () { return authenticateByVoice(); },
+        keyEntry: function () { return authenticateByKey(); },
         logout: async function () { try { await request('logout', {}); } finally { closeTools(); renderButtonState(false); } }
     });
 

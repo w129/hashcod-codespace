@@ -120,20 +120,6 @@ RUN /opt/l8-py/bin/pip install --no-cache-dir -r /tmp/requirements-streamlit.txt
     && ln -sf /opt/l8-py/bin/python /usr/local/bin/l8-python \
     && rm -f /tmp/requirements-streamlit.txt /tmp/requirements-tokenization.txt /tmp/requirements-constancia.txt
 
-# Admin voice gate engine (ADMIN_VOICE.md): Whisper + ECAPA-TDNN on CPU in its own venv. Optional and fail-safe: if this layer cannot build,
-# the image still builds and the voice gate (off by default) simply has no engine. Models are baked in so no request ever downloads them.
-# Cost: build time and image size only; memory (~0.9 GB for ~9 s) is used only while an administrator is actually signing in.
-ENV HASHCOD_VOICE_MODELS=/opt/l8-voice/models
-RUN ( apt-get update && apt-get install -y --no-install-recommends ffmpeg \
-    && rm -rf /var/lib/apt/lists/* \
-    && python3 -m venv /opt/l8-voice \
-    && /opt/l8-voice/bin/pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch torchaudio \
-    && /opt/l8-voice/bin/pip install --no-cache-dir openai-whisper speechbrain soundfile \
-    && /opt/l8-voice/bin/pip uninstall -y triton \
-    && /opt/l8-voice/bin/python -c "import whisper; whisper.load_model('tiny', download_root='/opt/l8-voice/models/whisper', device='cpu')" \
-    && /opt/l8-voice/bin/python -c "from speechbrain.inference.speaker import EncoderClassifier as E; E.from_hparams(source='speechbrain/spkrec-ecapa-voxceleb', savedir='/opt/l8-voice/models/ecapa', run_opts={'device':'cpu'})" \
-    && chown -R l8user:l8group /opt/l8-voice ) || echo "[l8] voice engine not installed (optional)"
-
 COPY . /var/www/html
 
 # Build the actual Rare UI React + Motion folder as a local browser bundle.

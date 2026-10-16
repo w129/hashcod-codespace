@@ -27,7 +27,7 @@ function loadAdminEngine() {
   if (window.HashcodAdmin) return Promise.resolve();
   adminEngine ||= new Promise((resolve, reject) => {
     const script = document.createElement('script');
-    script.src = '/components/admin-device.js?v=20261016-voice1';
+    script.src = '/components/admin-device.js?v=20261016-key1';
     script.onload = () => (window.HashcodAdmin ? resolve() : reject(new Error('El acceso de administrador no está disponible.')));
     script.onerror = () => { adminEngine = null; reject(new Error('No se pudo cargar el acceso de administrador. Recarga la página.')); };
     document.head.appendChild(script);
@@ -35,8 +35,8 @@ function loadAdminEngine() {
   return adminEngine;
 }
 
-function MicMark() {
-  return <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="2" width="6" height="12" rx="3" /><path d="M5 11a7 7 0 0014 0M12 18v4" /></svg>;
+function KeyMark() {
+  return <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="15" r="4" /><path d="M10.8 12.2L20 3M16 7l3 3M14 9l2 2" /></svg>;
 }
 
 function WhatsAppMark() {
@@ -74,20 +74,20 @@ export default function AuthScreen({ providers, available = true, recovery = fal
   const [error, setError] = useState(failed ? 'No se pudo iniciar sesión con GitHub. Comprueba que tu cuenta de GitHub tenga un correo principal verificado e intenta de nuevo.' : (available ? '' : 'El servicio de cuentas no responde. Intenta de nuevo en un momento.'));
   const [notice, setNotice] = useState(''), [code, setCode] = useState(''), [fresh, setFresh] = useState(null);
   const root = useRef(null), first = useRef(null);
-  // The administrator's voice door: only offered when the server requires the voice factor (HASHCOD_ADMIN_VOICE=1).
-  const [voiceDoor, setVoiceDoor] = useState(false);
+  // The administrator's key door: only offered on the authorized network, and only when a key is configured on the server.
+  const [keyDoor, setKeyDoor] = useState(false);
   useEffect(() => {
     let live = true;
-    fetch('/api/admin-device/status', { credentials: 'same-origin', cache: 'no-store' }).then(r => r.json()).then(d => { if (live && d?.voiceRequired === true) setVoiceDoor(true); }).catch(() => {});
+    fetch('/api/admin-device/status', { credentials: 'same-origin', cache: 'no-store' }).then(r => r.json()).then(d => { if (live && d?.keyEntry === true) setKeyDoor(true); }).catch(() => {});
     return () => { live = false; };
   }, []);
-  async function adminVoice() {
+  async function adminKey() {
     if (busy) return;
-    setBusy(true); setError(''); setNotice('Permite el micrófono y di la frase que aparece.');
+    setBusy(true); setError(''); setNotice('Escribe la clave de administrador.');
     try {
       await loadAdminEngine();
-      const ok = await window.HashcodAdmin.voiceEntry();
-      setNotice(ok ? 'Voz verificada. Administrador habilitado. Ahora inicia sesión.' : '');
+      const ok = await window.HashcodAdmin.keyEntry();
+      setNotice(ok ? 'Clave verificada. Administrador habilitado. Ahora inicia sesión.' : '');
     } catch (e) { setNotice(''); setError(e?.message || 'No se pudo verificar al administrador.'); }
     finally { setBusy(false); }
   }
@@ -156,7 +156,7 @@ export default function AuthScreen({ providers, available = true, recovery = fal
           {!recover && <div className="hau-tabs" role="group" aria-label="Modo de acceso">
             <button type="button" aria-pressed={!signup} onClick={() => pick('login')}>Iniciar sesión</button>
             <button type="button" aria-pressed={signup} onClick={() => pick('signup')}>Crear cuenta</button>
-            {voiceDoor && <button type="button" className="hau-tab-voice" onClick={adminVoice} disabled={busy} aria-label="Entrar como administrador con voz" title="Administrador · voz"><MicMark /><span>Voz</span></button>}
+            {keyDoor && <button type="button" className="hau-tab-key" onClick={adminKey} disabled={busy} aria-label="Entrar como administrador con clave" title="Administrador · clave"><KeyMark /><span>Admin</span></button>}
           </div>}
           {recover && <p className="hau-note">Pega la firma de recuperación que recibiste al crear tu cuenta y elige una contraseña nueva.</p>}
           {!recover && SOCIAL.filter(p => providers?.[p.id]).map(p => <a key={p.id} className="hau-social" data-provider={p.id} href={`/api/platform-auth?action=oauth&provider=${p.id}`}>{p.icon}Continuar con {p.label}</a>)}

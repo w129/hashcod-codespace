@@ -65,4 +65,7 @@ foreach ([['{"ok":true,"phraseOk":true,"speakerOk":true}', true], ['{"ok":true,"
 file_put_contents($stub, "#!/bin/sh\nexit 3\n"); check(adminVoiceCheck($wavFile, 'x') === null, 'engine failure is not a pass');
 putenv('HASHCOD_ADMIN_VOICEPRINT='); check(adminVoiceCheck($wavFile, 'x') === null, 'no voiceprint configured is not a pass');
 @unlink($stub); @unlink($wavFile); @unlink($junk); @unlink($src);
+// The voice routes are entrance proofs: they must be reachable before a platform period exists (the gate that said "Inicia la sesión desde Entrar Gratis").
+$router = (string)file_get_contents(dirname(__DIR__, 2) . '/router.php');
+check(str_contains($router, "'/api/admin-device/voice-challenge', '/api/admin-device/voice-verify'"), 'voice routes exempt from the platform-period gate');
 echo "PASS: $count checks\n";

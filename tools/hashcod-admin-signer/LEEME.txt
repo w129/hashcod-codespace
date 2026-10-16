@@ -1,0 +1,26 @@
+HASHCOD - FIRMADOR DE ADMINISTRADOR (ML-DSA-87, post-cuantico)
+================================================================
+
+Este programa corre SOLO en tu equipo. Tu clave secreta nunca sale de aqui.
+
+NECESITAS: Python 3 (python.org, marca "Add to PATH" al instalar).
+
+UNA SOLA VEZ
+  1. Doble clic en  1-instalar.bat        (instala la libreria pqcrypto)
+  2. Doble clic en  2-crear-claves.bat    (crea publica.txt y mi-clave-secreta.txt)
+  3. Abre publica.txt, copia TODO su contenido y crealo en Railway como la variable
+     HASHCOD_ADMIN_PUBKEY_B64  (servicio hashcod-codespace-1 > Variables). Espera el despliegue.
+  4. Haz una COPIA de mi-clave-secreta.txt en un USB. Nunca la pegues en chats, capturas ni Railway.
+
+CADA VEZ QUE QUIERAS ENTRAR AL ADMIN
+  1. Desde la red autorizada, abre la plataforma > pestana "Admin" (llave) > "Copiar texto".
+  2. Doble clic en  3-firmar.bat           (firma el texto copiado y deja la firma en el portapapeles)
+  3. Pega la firma en la ventana y pulsa Entrar. Tienes 2 minutos desde que sale el texto.
+
+SI ALGO FALLA
+  - "No encuentro mi-clave-secreta.txt": ejecuta primero 2-crear-claves.bat.
+  - "El portapapeles no tiene el texto del reto": pulsa "Copiar texto" en la plataforma y repite el paso 2.
+  - "Ese reto ya caduco": en la plataforma sale uno nuevo; copialo y firma otra vez.
+  - Si pierdes mi-clave-secreta.txt: se crean claves nuevas y se cambia la variable en Railway.
+
+El programa solo firma textos que empiecen por HASHCOD-ADMIN-V1|, asi que esta clave no se puede usar para firmar otra cosa.

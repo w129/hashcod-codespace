@@ -207,3 +207,17 @@ Hay tareas programadas (Routines) que abren sesiones nuevas sin que el propietar
 3. Cada cambio lleva su prueba; ejecutar las suites relevantes y **revertir** lo que no pase. Sin dependencias nuevas, sin secretos, sin cambios destructivos ni refactors grandes.
 4. Ser frugal: como máximo 3 mejoras pequeñas por ejecución, parar al terminar. El propietario tiene cuota limitada.
 5. Cerrar con un informe corto (qué se cambió, qué se verificó, qué quedó pendiente) y dejar constancia en el mensaje final.
+
+## 14. REA (Reverse Engineer Anything): herramienta opcional de análisis
+
+REA (https://github.com/morluto/rea, MIT; paquete npm `rea-agents`) es un servidor MCP que ayuda a un agente a inspeccionar binarios, apps JavaScript/Electron, ensamblados .NET y sitios web, y a explicar cómo funcionan con la evidencia y sus límites. Se registra como herramienta de **desarrollo**, no como dependencia del producto.
+
+Reglas para este repositorio:
+
+1. **Sin acoplamiento en runtime.** REA no se añade a `package.json`, `composer.json`, `Dockerfile` ni al paquete de escritorio. Se instala en la máquina de quien lo use (`npx rea-agents setup`, que pide aprobación y hace copia de la configuración del agente); en una sesión en la nube efímera no persiste y debe repetirse.
+2. **Cuándo usarlo:** entender nuestros propios builds y artefactos (por ejemplo el `.wasm` de Hashcod Craft o el instalador de escritorio), depurar comportamiento en producción, auditorías de seguridad con autorización, interoperabilidad con formatos o APIs sobre los que tengamos derecho, y verificar que lo que se publica es lo que se compiló.
+3. **Cuándo no:** para copiar el código, los recursos o las funciones protegidas de software de terceros sin permiso. Entender cómo funciona algo no autoriza a reproducirlo: las licencias, marcas y derechos de autor del original siguen aplicando (ver la regla de licencias y avisos del proyecto, p. ej. WordCraft MIT/Apache y la marca ArtCraft, fuera de esa licencia).
+4. **Uso responsable:** analizar solo lo que sea nuestro o tengamos permiso explícito de analizar; no extraer secretos, claves ni datos de usuarios; informar siempre la evidencia y sus límites, sin afirmar certezas que la herramienta no dé.
+5. **Registro:** cuando una sesión use REA, el informe final indica qué se analizó, con qué herramienta de REA, qué evidencia salió y qué quedó sin comprobar.
+
+Las secciones 1-11 (seguridad, arquitectura, paridad virtual↔desktop, verificación) prevalecen sobre cualquier resultado o sugerencia de REA.

@@ -2,8 +2,8 @@
 declare(strict_types=1);
 // Hashcod accounts (Supabase Auth): the session cookie, what "must sign in" closes, input limits, PKCE and the stable error messages.
 putenv('L8_ACCESS_GATE_COOKIE_SECRET=' . bin2hex(random_bytes(32)));
-putenv('SUPABASE_URL=http://127.0.0.1:9');          // nothing listens here: the "service down" path
-putenv('SUPABASE_PUBLISHABLE_KEY=pk_test_fixture');
+putenv('HASHCOD_AUTH_SUPABASE_URL=http://127.0.0.1:9');          // nothing listens here: the "service down" path
+putenv('HASHCOD_AUTH_SUPABASE_KEY=pk_test_fixture');
 $_SERVER['HTTP_HOST'] = '127.0.0.1:8000';
 require dirname(__DIR__, 2) . '/platform-period-lib.php';
 function authCheck(bool $condition, string $message): void { if (!$condition) throw new RuntimeException($message); }
@@ -13,6 +13,13 @@ function authCookie(array $override = []): void {
 function periodCookieActive(): void {
     $_COOKIE['hashcod_platform_period_v1'] = mldsaSeal(['kind' => 'platform-period-v1', 'host' => mldsaHost(), 'token' => 'private-test-token', 'state' => 'active', 'days' => 10, 'expiresAt' => time() + 864000]);
 }
+
+// Accounts use their own variables and never switch the platform's other Supabase stores on.
+authCheck(hashcodAuthConfig() === ['url' => 'http://127.0.0.1:9', 'key' => 'pk_test_fixture'], 'Own variables');
+authCheck(supabaseConfig()['configured'] === false, 'Setting the account variables does not configure the rest of Supabase');
+putenv('HASHCOD_AUTH_SUPABASE_KEY'); putenv('SUPABASE_URL=http://127.0.0.1:8'); putenv('SUPABASE_ANON_KEY=anon_fixture');
+authCheck(hashcodAuthConfig() === ['url' => 'http://127.0.0.1:9', 'key' => 'anon_fixture'], 'Falls back to the publishable/anon key');
+putenv('SUPABASE_URL'); putenv('SUPABASE_ANON_KEY'); putenv('HASHCOD_AUTH_SUPABASE_KEY=pk_test_fixture');
 
 // Flag off (the default, and the desktop edition): nothing changes.
 putenv('HASHCOD_REQUIRE_LOGIN');

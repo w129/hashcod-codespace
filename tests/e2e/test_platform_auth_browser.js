@@ -46,7 +46,7 @@ const stub = http.createServer(async (req, res) => {
 (async () => {
   await new Promise(r => stub.listen(0, '127.0.0.1', r));
   const stubUrl = 'http://127.0.0.1:' + stub.address().port;
-  const env = { ...process.env, L8_ACCESS_GATE_COOKIE_SECRET: secret, SUPABASE_URL: stubUrl, SUPABASE_PUBLISHABLE_KEY: 'pk_test_fixture', SUPABASE_SECRET_KEY: 'sk_test_fixture' };
+  const env = { ...process.env, L8_ACCESS_GATE_COOKIE_SECRET: secret, HASHCOD_AUTH_SUPABASE_URL: stubUrl, HASHCOD_AUTH_SUPABASE_KEY: 'pk_test_fixture', SUPABASE_URL: '', SUPABASE_PUBLISHABLE_KEY: '', SUPABASE_SECRET_KEY: '' };   // accounts on their own variables: the rest of the platform stays off Supabase, as in production
   const start = (port, extra) => spawn('php', ['-S', `127.0.0.1:${port}`, 'router.php'], { cwd: root, stdio: 'ignore', env: { ...env, ...extra } });
   const port = 41000 + Math.floor(Math.random() * 2000), offPort = port + 2000;
   const app = start(port, { HASHCOD_REQUIRE_LOGIN: '1' }), off = start(offPort, {});

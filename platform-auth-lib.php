@@ -9,13 +9,26 @@ declare(strict_types=1);
  * edition does not set the flag and behaves as before.
  */
 require_once __DIR__ . '/mldsa-access.php';
-require_once __DIR__ . '/supabase.php';
+require_once __DIR__ . '/supabase.php';   // envValue()
 
 const HASHCOD_AUTH_COOKIE = 'hashcod_auth_v1';
 const HASHCOD_AUTH_PKCE_COOKIE = 'hashcod_auth_pkce_v1';
 const HASHCOD_AUTH_TTL = 7 * 86400;
 /** Social providers the platform offers (each must also be switched on in Supabase › Authentication › Providers). */
 const HASHCOD_AUTH_PROVIDERS = ['github'];
+
+/**
+ * Which Supabase project holds the accounts. Its own variables come first (HASHCOD_AUTH_SUPABASE_URL / HASHCOD_AUTH_SUPABASE_KEY) so accounts can be
+ * switched on WITHOUT defining SUPABASE_URL: defining that one also moves the platform's other stores (access keys, editor state, durable objects) to
+ * Supabase, which production does not use today. The key is the publishable (anon) key, never the service-role key: GoTrue needs nothing more.
+ */
+function hashcodAuthConfig(): array {
+    if (!function_exists('secretGet')) require_once __DIR__ . '/secrets.php';
+    $get = static fn(string $name): string => trim((string)secretGet($name, envValue($name)));
+    $url = rtrim($get('HASHCOD_AUTH_SUPABASE_URL') ?: $get('SUPABASE_URL'), '/');
+    $key = $get('HASHCOD_AUTH_SUPABASE_KEY') ?: ($get('SUPABASE_PUBLISHABLE_KEY') ?: $get('SUPABASE_ANON_KEY'));
+    return ['url' => $url, 'key' => $key];
+}
 
 /** The flag alone decides: if it is on and Supabase is not reachable, entry stays closed (fail closed) and the UI says the account service is down. */
 function hashcodAuthRequired(): bool {
@@ -74,7 +87,7 @@ function hashcodAuthCallbackUrl(): string {
 }
 
 function hashcodAuthOAuthUrl(string $provider, string $challenge): ?string {
-    $cfg = supabaseConfig();
+    $cfg = hashcodAuthConfig();
     if ($cfg['url'] === '' || !in_array($provider, HASHCOD_AUTH_PROVIDERS, true)) return null;
     return $cfg['url'] . '/auth/v1/authorize?' . http_build_query([
         'provider' => $provider, 'redirect_to' => hashcodAuthCallbackUrl(), 'code_challenge' => $challenge, 'code_challenge_method' => 's256',
@@ -83,8 +96,8 @@ function hashcodAuthOAuthUrl(string $provider, string $challenge): ?string {
 
 /** One GoTrue call. Returns ['status' => int (0 = unreachable), 'data' => array|null]; raw upstream text never leaves this function. */
 function hashcodAuthRequest(string $method, string $path, ?array $body = null, int $timeout = 8): array {
-    $cfg = supabaseConfig();
-    $key = (string)$cfg['publishable_key'];
+    $cfg = hashcodAuthConfig();
+    $key = $cfg['key'];
     if ($cfg['url'] === '' || $key === '') return ['status' => 0, 'data' => null];
     $ch = curl_init($cfg['url'] . '/auth/v1' . $path);
     curl_setopt_array($ch, [
@@ -106,7 +119,7 @@ function hashcodAuthRequest(string $method, string $path, ?array $body = null, i
  * cannot make every page load wait on Supabase: PHP serves one request at a time here.
  */
 function hashcodAuthSettings(): array {
-    $key = 'hashcod_auth_settings_v1_' . substr(hash('sha256', (string)supabaseConfig()['url']), 0, 16);   // per project: a test or a changed project never reads another one's answer
+    $key = 'hashcod_auth_settings_v1_' . substr(hash('sha256', hashcodAuthConfig()['url']), 0, 16);   // per project: a test or a changed project never reads another one's answer
     $cached = function_exists('l8CacheGet') ? l8CacheGet($key) : null;
     if (is_array($cached)) return $cached;
     $r = hashcodAuthRequest('GET', '/settings', null, 3);

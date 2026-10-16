@@ -13,8 +13,8 @@ body { margin: 0; background: #f2f2f2; }
 .hadm-header { position: fixed; z-index: 30; inset: 0 0 auto 0; height: var(--hadm-head); display: flex; align-items: center; gap: 12px; padding: 0 16px; background: var(--hadm-card); border-bottom: 1px solid var(--hadm-line); }
 .hadm-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 0; border-radius: 10px; background: transparent; cursor: pointer; }
 .hadm-icon-btn:hover { background: #f4f4f4; }
-.hadm-brand { display: inline-flex; align-items: baseline; gap: 8px; color: var(--hadm-ink); text-decoration: none; }
-.hadm-brand b { font-size: 19px; font-weight: 700; letter-spacing: -.02em; }
+.hadm-brand { display: inline-flex; align-items: center; gap: 10px; min-width: 0; color: var(--hadm-ink); text-decoration: none; }
+.hadm-logo { display: block; width: auto; height: 34px; color: var(--hadm-brand); flex: none; }
 .hadm-brand span { padding: 1px 7px; border-radius: 6px; background: var(--hadm-brand); color: #fff; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
 .hadm-preview { display: none; margin-left: 8px; padding: 2px 10px; border: 1px dashed var(--hadm-line-2); border-radius: 999px; color: var(--hadm-ink-2); font-size: 12px; }
 .hadm-header-end { display: flex; align-items: center; gap: 10px; margin-left: auto; }
@@ -34,13 +34,14 @@ body { margin: 0; background: #f2f2f2; }
 .hadm-menu-group { margin: 18px 10px 6px; color: var(--hadm-ink-3); font-size: 11px; font-weight: 600; letter-spacing: .08em; }
 .hadm-menu-link { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 8px; padding: 10px; border: 0; border-radius: 10px; background: transparent; color: var(--hadm-ink); font-weight: 500; text-align: left; text-decoration: none; cursor: pointer; }
 .hadm-menu-link[aria-current="page"] { font-weight: 700; }
-.hadm-menu-label { display: inline-flex; align-items: center; gap: 10px; }
+.hadm-menu-label { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 10px; }
+.hadm-menu-label svg { flex: none; overflow: visible; }
 .hadm-menu a[aria-current="page"] .hadm-menu-label::after { content: ''; width: 6px; height: 6px; margin-left: 2px; border-radius: 999px; background: var(--hadm-brand); }
 .hadm-acc { border: 0; }
 .hadm-acc [data-slot="accordion-header"] { margin: 0; display: flex; }
 .hadm-acc [data-slot="accordion-trigger"] { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 8px; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; text-align: left; }
-.hadm-acc [data-slot="accordion-trigger"] svg:last-child { width: 16px; height: 16px; color: var(--hadm-ink-3); transition: transform .2s; }
-.hadm-acc [data-slot="accordion-trigger"][data-state="open"] svg:last-child { transform: rotate(180deg); }
+.hadm-acc [data-slot="accordion-trigger"] > svg:last-child { width: 16px; height: 16px; color: var(--hadm-ink-3); transition: transform .2s; }
+.hadm-acc [data-slot="accordion-trigger"][data-state="open"] > svg:last-child { transform: rotate(180deg); }
 .hadm-menu-link:hover { background: transparent; }
 .hadm-sub { margin: 0 0 6px; padding: 0 0 0 26px; list-style: none; border-left: 1px solid var(--hadm-line); margin-left: 18px; }
 .hadm-sub-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; color: var(--hadm-ink-3); font-size: 13px; }
@@ -108,6 +109,7 @@ body { margin: 0; background: #f2f2f2; }
 .hadm-sub-title { margin: 0; color: var(--hadm-ink-3); font-size: 12.5px; font-weight: 500; }
 .hadm-big { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 
+@media (max-width: 480px) { .hadm-logo { height: 28px; } .hadm-header { gap: 6px; padding: 0 10px; } .hadm-brand span { display: none; } }
 @media (min-width: 640px) {
   .hadm-main { padding-left: 24px; padding-right: 24px; }
   .hadm-two { grid-template-columns: 1fr 1fr; }

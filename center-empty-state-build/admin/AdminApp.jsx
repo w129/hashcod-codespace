@@ -4,6 +4,7 @@ import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '..
 import { Checkbox, CheckboxIndicator } from '../animate-ui/checkbox';
 import { Highlight, HighlightItem } from '../animate-ui/highlight';
 import { Progress, ProgressIndicator } from '../animate-ui/progress';
+import HashcodLogo from '../HashcodLogo';
 import { AreaSpark, CountryMap, MultiLine } from './charts';
 import { COUNTRIES, MENU, PERIODS, PROGRESS, SUMMARY, TRAFFIC, chartSeries } from './data';
 import './admin.css';
@@ -63,7 +64,7 @@ function Header({ onMenu }) {
   }
   return <header className="hadm-header">
     <button type="button" className="hadm-icon-btn hadm-menu-toggle" aria-label="Abrir o cerrar el menú" onClick={onMenu}><Icon d={ICON.menu} /></button>
-    <a className="hadm-brand" href="/hashcod-admin"><b>Hashcod</b><span>Admin</span></a>
+    <a className="hadm-brand" href="/hashcod-admin" aria-label="Hashcod Codespace · Administración"><HashcodLogo className="hadm-logo" /><span>Admin</span></a>
     <span className="hadm-preview" title="Las cifras son de ejemplo hasta definir las secciones reales">Vista previa · datos de ejemplo</span>
     <div className="hadm-header-end">
       <span className="hadm-user"><span className="hadm-avatar" aria-hidden="true">A</span><span className="hadm-user-name">Administrador</span></span>

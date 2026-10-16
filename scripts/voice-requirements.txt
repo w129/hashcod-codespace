@@ -1,0 +1,6 @@
+# Admin voice gate engine (optional; only needed when HASHCOD_ADMIN_VOICE=1). Install in its own venv, CPU build of torch:
+#   python3 -m venv /opt/l8-voice && /opt/l8-voice/bin/pip install --index-url https://download.pytorch.org/whl/cpu torch torchaudio
+#   /opt/l8-voice/bin/pip install -r scripts/voice-requirements.txt
+openai-whisper
+speechbrain
+soundfile

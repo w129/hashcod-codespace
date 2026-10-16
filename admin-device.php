@@ -4,6 +4,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/desktop-runtime.php';
 require_once __DIR__ . '/secrets.php';
 require_once __DIR__ . '/shared-state.php';
+require_once __DIR__ . '/admin-voice-lib.php';
 
 const ADMIN_DEVICE_RP = 'hashcodcodespace.dev';
 const ADMIN_DEVICE_ORIGIN = 'https://' . ADMIN_DEVICE_RP;
@@ -290,6 +291,67 @@ function adminVerifyCodeKeyNotebook(string $filename, string $rawNotebook): bool
     return hash_equals(ADMIN_COMBINED_FINGERPRINT, $combined);
 }
 
+function adminStageCookieName(): string {
+    return hashcodDesktopEnabled() ? 'hashcod_desktop_admin_stage1' : '__Host-hashcod_admin_stage1';
+}
+
+function adminStageFromRequest(): string {
+    return trim((string)($_COOKIE[adminStageCookieName()] ?? ''));
+}
+
+function adminSetStageCookie(string $value, int $ttl): void {
+    if (headers_sent()) return;
+    setcookie(adminStageCookieName(), $value, ['expires'=>$value === '' ? time() - 3600 : time() + $ttl, 'path'=>'/',
+        'secure'=>!hashcodDesktopEnabled(), 'httponly'=>true, 'samesite'=>'Strict']);
+}
+
+// Opens the administrative session and the signed ticket (the same grant the CodeKey alone gave before the voice gate).
+function adminGrantAccess(): never {
+    session_regenerate_id(true);
+    $_SESSION['admin_until'] = time() + 600;
+    $_SESSION['admin_network'] = ADMIN_DEVICE_NETWORK;
+    $_SESSION['admin_credential'] = adminCredentialDigest();
+
+    // Also issue a signed HttpOnly authorization ticket. This is deliberately
+    // stateless so authorization survives Render worker/process
+    // changes between /verify, /status and the protected table request.
+    $ticket = adminIssueTicket(adminClientIp($_SERVER), 600);
+    if ($ticket !== '') adminSetTicketCookie($ticket, 600);
+    adminSetStageCookie('', 0);
+
+    // Flush the filesystem session before the browser immediately performs
+    // the status/table follow-up request.
+    if (session_status() === PHP_SESSION_ACTIVE) session_write_close();
+
+    adminJson(200, [
+        'ok'=>true,
+        'authenticated'=>true,
+        'expiresIn'=>600,
+        'authMode'=>$ticket !== '' ? 'codekey-jupyter-ticket' : 'codekey-jupyter-session'
+    ]);
+}
+
+function adminVoiceVerifyUpload(array $stage, string $ip): never {
+    $token = adminVoiceOpen((string)($_POST['token'] ?? ''), 'challenge');
+    $file = $_FILES['audio'] ?? null;
+    if ($token === null || !hash_equals((string)$stage['n'], (string)($token['s'] ?? ''))) adminJson(403, ['ok'=>false, 'error'=>'El desafío de voz expiró. Pide uno nuevo.']);
+    if (!is_array($file) || ($file['error'] ?? 1) !== UPLOAD_ERR_OK || !is_uploaded_file((string)$file['tmp_name'])
+        || (int)$file['size'] < 4000 || (int)$file['size'] > ADMIN_VOICE_MAX_BYTES) adminJson(400, ['ok'=>false, 'error'=>'Grabación no válida.']);
+    $wav = adminVoiceToWav((string)$file['tmp_name']);
+    if ($wav === '') adminJson(400, ['ok'=>false, 'error'=>'No se pudo leer la grabación.']);
+    $result = adminVoiceCheck($wav, (string)$token['ph']);
+    @unlink($wav);
+    if ($result === null) adminJson(503, ['ok'=>false, 'error'=>'El motor de voz no está disponible.']);
+    if (!$result['ok']) {
+        adminVoiceRecord($ip, false);
+        // One generic message: never say whether the phrase or the voice failed.
+        adminJson(403, ['ok'=>false, 'error'=>'Voz no reconocida. Pide un nuevo desafío e inténtalo otra vez.']);
+    }
+    adminVoiceRecord($ip, true);
+    adminSession();
+    adminGrantAccess();
+}
+
 function adminDeviceApi(string $path): void {
     if (!str_starts_with($path, '/api/admin-device/')) return;
     if (!adminSameOrigin($_SERVER)) adminJson(403, ['ok'=>false, 'error'=>'Origen no autorizado']);
@@ -304,7 +366,8 @@ function adminDeviceApi(string $path): void {
             'detectedIp'=>adminClientIp($_SERVER),
             'authenticated'=>$desktop || ($allowed && adminAuthorized()),
             'desktop'=>$desktop,
-            'authMode'=>$desktop ? 'desktop-loopback-bridge' : 'codekey-jupyter'
+            'authMode'=>$desktop ? 'desktop-loopback-bridge' : 'codekey-jupyter',
+            'voiceRequired'=>!$desktop && adminVoiceRequired()
         ]);
     }
 
@@ -342,32 +405,33 @@ function adminDeviceApi(string $path): void {
             adminJson(403, ['ok'=>false, 'error'=>'CodeKey rechazada: CODEKEY1, JUPYTER1 o HASHCOD1 no coincide con el archivo registrado.']);
         }
 
-        session_regenerate_id(true);
-        $_SESSION['admin_until'] = time() + 600;
-        $_SESSION['admin_network'] = ADMIN_DEVICE_NETWORK;
-        $_SESSION['admin_credential'] = adminCredentialDigest();
+        if (adminVoiceRequired()) {
+            // Second factor: the CodeKey alone opens nothing. A short stage-1 cookie lets this browser ask for a voice challenge.
+            $stage = adminVoiceIssueStage(adminClientIp($_SERVER));
+            if ($stage === '') adminJson(503, ['ok'=>false, 'error'=>'Acceso por voz no disponible en este servidor.']);
+            adminSetStageCookie($stage, ADMIN_VOICE_STAGE_TTL);
+            adminJson(200, ['ok'=>true, 'authenticated'=>false, 'voiceRequired'=>true, 'expiresIn'=>ADMIN_VOICE_STAGE_TTL]);
+        }
+        adminGrantAccess();
+    }
 
-        // Also issue a signed HttpOnly authorization ticket. This is deliberately
-        // stateless so CodeKey authorization survives Render worker/process
-        // changes between /verify, /status and the protected table request.
-        $ticket = adminIssueTicket(adminClientIp($_SERVER), 600);
-        if ($ticket !== '') adminSetTicketCookie($ticket, 600);
-
-        // Flush the filesystem session before the browser immediately performs
-        // the status/table follow-up request.
-        if (session_status() === PHP_SESSION_ACTIVE) session_write_close();
-
-        adminJson(200, [
-            'ok'=>true,
-            'authenticated'=>true,
-            'expiresIn'=>600,
-            'authMode'=>$ticket !== '' ? 'codekey-jupyter-ticket' : 'codekey-jupyter-session'
-        ]);
+    if ($path === '/api/admin-device/voice-challenge' || $path === '/api/admin-device/voice-verify') {
+        if (!adminVoiceRequired()) adminJson(404, ['ok'=>false, 'error'=>'Ruta no encontrada']);
+        $ip = adminClientIp($_SERVER);
+        $stage = adminVoiceStageValid(adminStageFromRequest(), $ip);
+        if ($stage === null) adminJson(403, ['ok'=>false, 'error'=>'Verifica primero la CodeKey.']);
+        if (adminVoiceLocked($ip)) adminJson(429, ['ok'=>false, 'error'=>'Demasiados intentos de voz. Espera 15 minutos.']);
+        if ($path === '/api/admin-device/voice-challenge') {
+            if (adminVoiceVoiceprint() === '') adminJson(503, ['ok'=>false, 'error'=>'La huella de voz del administrador no está configurada.']);
+            adminJson(200, ['ok'=>true] + adminVoiceIssueChallenge($stage));
+        }
+        adminVoiceVerifyUpload($stage, $ip);
     }
 
     if ($path === '/api/admin-device/authorize') { adminRequire(); adminJson(200, ['ok'=>true]); }
     if ($path === '/api/admin-device/logout') {
         adminSetTicketCookie('', 0);
+        adminSetStageCookie('', 0);
         $_SESSION = [];
         session_destroy();
         adminJson(200, ['ok'=>true]);

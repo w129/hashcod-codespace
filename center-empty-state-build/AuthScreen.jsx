@@ -27,7 +27,7 @@ function loadAdminEngine() {
   if (window.HashcodAdmin) return Promise.resolve();
   adminEngine ||= new Promise((resolve, reject) => {
     const script = document.createElement('script');
-    script.src = '/components/admin-device.js?v=20261016-key2';
+    script.src = '/components/admin-device.js?v=20261016-key3';
     script.onload = () => (window.HashcodAdmin ? resolve() : reject(new Error('El acceso de administrador no está disponible.')));
     script.onerror = () => { adminEngine = null; reject(new Error('No se pudo cargar el acceso de administrador. Recarga la página.')); };
     document.head.appendChild(script);

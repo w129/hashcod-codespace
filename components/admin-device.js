@@ -133,7 +133,7 @@
             overlay.setAttribute('role', 'dialog');
             overlay.setAttribute('aria-modal', 'true');
             overlay.setAttribute('aria-labelledby', 'hashcodAdminKeyTitle');
-            overlay.style.cssText = 'position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:rgba(20,20,19,.72);padding:16px';
+            overlay.style.cssText = 'position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:rgba(20,20,19,.72);padding:16px';
             const form = document.createElement('form');
             form.noValidate = true;
             form.style.cssText = 'background:#fff;color:#141413;border-radius:16px;max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:24px;font:15px/1.45 system-ui,sans-serif;box-sizing:border-box';

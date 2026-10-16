@@ -314,15 +314,20 @@ const edge = http.createServer((req, res) => {
     assert.equal(await pp.locator('.hau-tab-key').count(), 0, 'key tab hidden while the server does not offer key entry');
     const vp = await (await newContext(390)).newPage();
     await vp.route('**/api/admin-device/status', route => route.fulfill({ json: { ok: true, ipAllowed: true, authenticated: false, keyEntry: true } }));
-    // the engine is NOT preloaded: the tab must fetch admin-device.js itself, as on the bare account screen
-    await vp.route('**/components/admin-device.js*', route => route.fulfill({ contentType: 'application/javascript', body: 'window.__adminCalls = []; window.HashcodAdmin = { keyEntry: async () => { window.__adminCalls.push("key"); return true; } };' }));
+    // the engine is NOT preloaded: the tab fetches the REAL admin-device.js itself, as on the bare account screen
+    const adminJs = fs.readFileSync(path.join(__dirname, '../../components/admin-device.js'), 'utf8');
+    await vp.route('**/components/admin-device.js*', route => route.fulfill({ contentType: 'application/javascript', body: adminJs }));
+    await vp.route('**/api/admin-device/key-challenge', route => route.fulfill({ json: { ok: true, message: 'HASHCOD-ADMIN-V1|38.196.115.4|' + '0'.repeat(32) + '|1900000000', token: 't', expiresIn: 120 } }));
     await vp.goto(target + '?p=1'); await vp.locator('#hashcodAuth').waitFor({ timeout: 20000 });
     const keyTab = vp.locator('.hau-tab-key'); await keyTab.waitFor();
     const [tabBox, signupBox] = await Promise.all([keyTab.boundingBox(), vp.locator('.hau-tabs button', { hasText: 'Crear cuenta' }).boundingBox()]);
     assert(tabBox.x >= signupBox.x + signupBox.width - 1 && Math.abs(tabBox.y - signupBox.y) < 4, 'key tab is to the right of Crear cuenta');
     await keyTab.click();
-    await vp.getByText('Clave verificada. Administrador habilitado').waitFor();
-    assert.deepEqual(await vp.evaluate(() => window.__adminCalls), ['key'], 'key tab runs the administrator key entry (no CodeKey file)');
+    // the challenge window must be VISIBLE on top of the full-screen account screen (it was hidden behind it once)
+    const challengeBox = vp.locator('#hashcodAdminChallenge'); await challengeBox.waitFor({ state: 'visible' });
+    await vp.waitForFunction(() => document.querySelector('#hashcodAdminChallenge').value.startsWith('HASHCOD-ADMIN-V1|'));
+    assert.equal(await vp.evaluate(() => { const r = document.querySelector('#hashcodAdminChallenge').getBoundingClientRect(); const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return !!top && !!top.closest('#hashcodAdminKey'); }), true, 'the admin window is on top of the account screen');
+    assert.equal(await vp.locator('#hashcodAdminSignature').isVisible(), true, 'the signature field is visible');
     const vw = await vp.locator('.hau').evaluate(n => [n.scrollWidth, n.clientWidth]); assert(vw[0] <= vw[1], 'no horizontal scroll with the key tab: ' + vw);
     // WhatsApp to DIKTATCART sits to the right of the submit button, in login and in sign-up
     for (const mode of ['login', 'signup']) {

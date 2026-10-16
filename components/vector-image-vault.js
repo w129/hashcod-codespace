@@ -31,7 +31,7 @@
         });
         if (!existing) {
             const script = document.createElement('script');
-            script.src = componentBase() + 'admin-device.js?v=20261016-key2';
+            script.src = componentBase() + 'admin-device.js?v=20261016-key3';
             script.defer = true;
             script.dataset.vectorImageVaultAdmin = 'true';
             document.head.appendChild(script);

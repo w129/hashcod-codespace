@@ -310,6 +310,15 @@ const edge = http.createServer((req, res) => {
     if (shots) await pp.screenshot({ path: path.join(shots, 'auth-390.png') });
     const widths = await pp.locator('.hau').evaluate(n => [n.scrollWidth, n.clientWidth, document.querySelector('.hau-backdrop').scrollWidth, document.querySelector('.hau-backdrop').clientWidth]);
     assert(widths[0] <= widths[1] && widths[2] <= widths[3], 'no horizontal scroll at 390px: ' + widths);
+    // WhatsApp to DIKTATCART sits to the right of the submit button, in login and in sign-up
+    for (const mode of ['login', 'signup']) {
+      if (mode === 'signup') await pp.locator('.hau-tabs button', { hasText: 'Crear cuenta' }).click();
+      const wa = pp.locator('.hau-wa'); await wa.waitFor();
+      assert.match(await wa.getAttribute('href'), /^https:\/\/wa\.me\/18294721257\?text=/, 'WhatsApp link goes to DIKTATCART (' + mode + ')');
+      assert.equal(await wa.getAttribute('target'), '_blank'); assert.match(await wa.getAttribute('rel'), /noopener/);
+      const [s, w] = await Promise.all([pp.locator('.hau-submit').boundingBox(), wa.boundingBox()]);
+      assert(w.x >= s.x + s.width - 1 && Math.abs(w.y - s.y) < 4, 'WhatsApp button is to the right of the submit button (' + mode + ')');
+    }
     await phone.close();
     const offSession = await (await fetch(`http://127.0.0.1:${offPort}/api/platform-auth?action=session`)).json();
     assert.deepEqual([offSession.required, offSession.signedIn], [false, false], 'flag off: no account needed');

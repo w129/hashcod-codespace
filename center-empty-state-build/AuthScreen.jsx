@@ -18,6 +18,13 @@ function GitHubMark() {
   return <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" /></svg>;
 }
 
+// DIKTATCART's WhatsApp (same number the rest of the platform uses). No account data is put in the message.
+const WHATSAPP_URL = 'https://wa.me/18294721257?text=' + encodeURIComponent('Hola DIKTATCART. Necesito ayuda con mi cuenta de Hashcod Codespace.');
+
+function WhatsAppMark() {
+  return <svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#fff" d="M4.868 43.303l2.694-9.835A18.9 18.9 0 015.027 23.98C5.032 13.514 13.548 5 24.014 5c5.079.002 9.845 1.979 13.43 5.566 3.584 3.588 5.558 8.356 5.556 13.428-.004 10.465-8.522 18.98-18.986 18.98h-.008a18.97 18.97 0 01-9.073-2.311z" /><path fill="#40c351" d="M35.176 12.832a15.67 15.67 0 00-11.157-4.626c-8.704 0-15.783 7.076-15.787 15.774a15.74 15.74 0 002.413 8.396l.376.597-1.595 5.821 5.973-1.566.577.342a15.75 15.75 0 008.032 2.199h.006c8.698 0 15.777-7.077 15.78-15.776a15.68 15.68 0 00-4.618-11.161z" /><path fill="#fff" fill-rule="evenodd" d="M19.268 16.045c-.355-.79-.729-.806-1.068-.82l-.91-.011a1.75 1.75 0 00-1.265.594c-.435.476-1.661 1.622-1.661 3.956s1.7 4.59 1.937 4.906c.237.316 3.282 5.259 8.104 7.161 4.007 1.58 4.823 1.266 5.693 1.187.87-.079 2.807-1.147 3.202-2.255.395-1.108.395-2.057.277-2.255-.119-.198-.435-.316-.91-.554-.474-.237-2.807-1.385-3.242-1.543-.435-.158-.751-.237-1.068.238-.316.474-1.225 1.543-1.502 1.859-.277.317-.553.357-1.028.119-.474-.238-2.002-.738-3.815-2.354-1.41-1.257-2.362-2.81-2.639-3.285-.277-.475-.03-.731.208-.968.213-.213.474-.554.712-.831.237-.277.316-.475.474-.791.158-.317.079-.594-.04-.831-.118-.238-1.04-2.584-1.463-3.53z" clip-rule="evenodd" /></svg>;
+}
+
 const SOCIAL = [{ id: 'github', label: 'GitHub', icon: <GitHubMark /> }];
 
 // The recovery signature (ML-DSA-87) is shown once, here, and never again: the server keeps only a hash of it.
@@ -130,7 +137,10 @@ export default function AuthScreen({ providers, available = true, recovery = fal
             <input id="hau-again" type={show ? 'text' : 'password'} autoComplete="new-password" maxLength={72} value={again} onChange={e => setAgain(e.target.value)} disabled={busy} /></div>}
           <p className="hau-status" role="status" aria-live="polite">{notice}</p>
           {error && <p className="hau-error" role="alert">{error}</p>}
-          <button className="hau-submit" type="submit" disabled={busy}>{busy ? 'Un momento…' : recover ? 'Cambiar contraseña' : signup ? 'Crear cuenta' : 'Entrar'}</button>
+          <div className="hau-actions">
+            <button className="hau-submit" type="submit" disabled={busy}>{busy ? 'Un momento…' : recover ? 'Cambiar contraseña' : signup ? 'Crear cuenta' : 'Entrar'}</button>
+            <a className="hau-wa" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="Escribir a DIKTATCART por WhatsApp" title="WhatsApp DIKTATCART"><WhatsAppMark /></a>
+          </div>
           {mode === 'login' && recovery && <button type="button" className="hau-link" onClick={() => pick('recover')}>¿Olvidaste tu contraseña?</button>}
           {recover && <button type="button" className="hau-link" onClick={() => pick('login')}>Volver a iniciar sesión</button>}
         </form>}

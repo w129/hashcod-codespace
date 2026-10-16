@@ -32,6 +32,11 @@ body.hau-open { overflow: hidden !important; }
 .hau-status:empty { display: none; }
 .hau-error { margin: 0; color: #b42318; font-size: 13px; overflow-wrap: anywhere; }
 .hau-submit { min-height: 50px; border: 0; border-radius: 10px; background: #141413; color: #fff !important; font-weight: 600; font-size: 15px; }
+.hau-actions { display: flex; gap: 10px; align-items: stretch; }
+.hau-actions .hau-submit { flex: 1 1 auto; min-width: 0; }
+.hau-wa { flex: 0 0 50px; width: 50px; min-height: 50px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid #d9d6cc; background: #fff; }
+.hau-wa:hover { background: #f1efe8; }
+.hau-wa:focus-visible { outline: 2px solid #40c351; outline-offset: 2px; }
 .hau-submit:hover:not(:disabled) { background: #000; }
 .hau-submit:disabled { opacity: .6; }
 @media (max-width: 760px) {

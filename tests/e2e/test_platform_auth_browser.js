@@ -314,7 +314,8 @@ const edge = http.createServer((req, res) => {
     assert.equal(await pp.locator('.hau-tab-voice').count(), 0, 'voice tab hidden while the voice factor is off');
     const vp = await (await newContext(390)).newPage();
     await vp.route('**/api/admin-device/status', route => route.fulfill({ json: { ok: true, ipAllowed: false, authenticated: false, voiceRequired: true } }));
-    await vp.addInitScript(() => { window.__adminCalls = []; window.HashcodAdmin = { require: async o => { window.__adminCalls.push(o); return true; } }; });
+    // the engine is NOT preloaded: the tab must fetch admin-device.js itself, as on the bare account screen
+    await vp.route('**/components/admin-device.js*', route => route.fulfill({ contentType: 'application/javascript', body: 'window.__adminCalls = []; window.HashcodAdmin = { require: async o => { window.__adminCalls.push(o); return true; } };' }));
     await vp.goto(target + '?p=1'); await vp.locator('#hashcodAuth').waitFor({ timeout: 20000 });
     const voiceTab = vp.locator('.hau-tab-voice'); await voiceTab.waitFor();
     const [tabBox, signupBox] = await Promise.all([voiceTab.boundingBox(), vp.locator('.hau-tabs button', { hasText: 'Crear cuenta' }).boundingBox()]);

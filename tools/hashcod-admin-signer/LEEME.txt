@@ -19,7 +19,8 @@ CADA VEZ QUE QUIERAS ENTRAR AL ADMIN
 
 SI ALGO FALLA
   - "No encuentro mi-clave-secreta.txt": ejecuta primero 2-crear-claves.bat.
-  - "El portapapeles no tiene el texto del reto": pulsa "Copiar texto" en la plataforma y repite el paso 2.
+  - "El portapapeles no tiene el texto del reto": el programa te pedira pegarlo a mano: selecciona el texto del reto en la ventana
+    Admin con el raton, copialo (Ctrl+C), pegalo en la ventana negra (clic derecho) y pulsa Enter.
   - "Ese reto ya caduco": en la plataforma sale uno nuevo; copialo y firma otra vez.
   - Si pierdes mi-clave-secreta.txt: se crean claves nuevas y se cambia la variable en Railway.
 

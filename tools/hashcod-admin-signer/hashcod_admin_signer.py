@@ -69,8 +69,15 @@ def sign(text=None):
     if not SECRET_FILE.exists():
         fail("No encuentro mi-clave-secreta.txt. Ejecuta primero 2-crear-claves.bat")
     challenge = (text if text is not None else read_clipboard()).strip()
+    if not challenge.startswith(PREFIX) and text is None:
+        print("El portapapeles no tiene el texto del reto (tiene " + str(len(challenge)) + " caracteres).")
+        print("En la plataforma pulsa 'Copiar texto'. Si no se copia, selecciona el texto del reto con el raton y copialo.")
+        try:
+            challenge = input("\nPega aqui el texto del reto (empieza por HASHCOD-ADMIN-V1|) y pulsa Enter: ").strip()
+        except EOFError:
+            challenge = ""
     if not challenge.startswith(PREFIX) or "\n" in challenge or len(challenge) > 200:
-        fail("El portapapeles no tiene el texto del reto. En la plataforma pulsa 'Copiar texto' y vuelve a ejecutar este programa.")
+        fail("Eso no es el texto del reto. Debe empezar por HASHCOD-ADMIN-V1| ; copialo de la ventana Admin de la plataforma.")
     parts = challenge.split("|")
     if len(parts) != 4 or not parts[3].isdigit():
         fail("El texto copiado no tiene el formato del reto de administrador.")

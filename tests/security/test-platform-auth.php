@@ -50,8 +50,10 @@ authCheck(hashcodAuthCallbackUrl() === 'http://127.0.0.1:8000/api/platform-auth?
 $_SERVER['HTTP_HOST'] = 'evil.example/..;x';
 authCheck(str_starts_with(hashcodAuthCallbackUrl(), 'http://localhost/'), 'A malformed Host never reaches the redirect URL');
 $_SERVER['HTTP_HOST'] = '127.0.0.1:8000';
-$google = hashcodAuthGoogleUrl($pkce['challenge']);
+$google = hashcodAuthOAuthUrl('google', $pkce['challenge']);
 parse_str((string)parse_url($google, PHP_URL_QUERY), $q);
+parse_str((string)parse_url(hashcodAuthOAuthUrl('discord', $pkce['challenge']), PHP_URL_QUERY), $qd);
+authCheck($qd['provider'] === 'discord' && hashcodAuthOAuthUrl('github', $pkce['challenge']) === null && hashcodAuthOAuthUrl('', 'x') === null, 'Only the listed providers get a URL');
 authCheck(str_starts_with($google, 'http://127.0.0.1:9/auth/v1/authorize?') && $q['provider'] === 'google' && $q['code_challenge'] === $pkce['challenge'] && $q['code_challenge_method'] === 's256' && $q['redirect_to'] === hashcodAuthCallbackUrl(), 'Google URL');
 
 // Service down: stable message, no upstream text.

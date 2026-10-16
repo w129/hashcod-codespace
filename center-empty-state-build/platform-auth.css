@@ -17,8 +17,8 @@ body.hau-open { overflow: hidden !important; }
 .hau-tabs { display: flex; padding: 4px; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 12px; gap: 4px; }
 .hau-tabs button { flex: 1; min-height: 44px; border: 0; border-radius: 9px; background: transparent; color: #64748b; font-weight: 500; }
 .hau-tabs button[aria-pressed="true"] { background: #fff; color: #0f172a; box-shadow: 0 1px 2px #0f172a14; }
-.hau-google { min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 10px; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; color: #0f172a; font-weight: 500; text-decoration: none; }
-.hau-google:hover { background: #f8fafc; }
+.hau-social { min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 10px; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; color: #0f172a; font-weight: 500; text-decoration: none; }
+.hau-social:hover { background: #f8fafc; }
 .hau-or { display: flex; align-items: center; gap: 12px; color: #64748b; font-size: 13px; }
 .hau-or::before, .hau-or::after { content: ''; flex: 1; height: 1px; background: #e2e8f0; }
 .hau-field { display: flex; flex-direction: column; gap: 6px; }
@@ -41,4 +41,4 @@ body.hau-open { overflow: hidden !important; }
   .hau-pitch p, .hau-brand small { display: none; }
   .hau-form { padding: 24px 20px 40px; align-items: flex-start; }
 }
-@media (prefers-reduced-motion: no-preference) { .hau-submit, .hau-tabs button, .hau-google { transition: background-color .15s ease; } }
+@media (prefers-reduced-motion: no-preference) { .hau-submit, .hau-tabs button, .hau-social { transition: background-color .15s ease; } }

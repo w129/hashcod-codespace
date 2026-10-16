@@ -14,6 +14,8 @@ require_once __DIR__ . '/supabase.php';
 const HASHCOD_AUTH_COOKIE = 'hashcod_auth_v1';
 const HASHCOD_AUTH_PKCE_COOKIE = 'hashcod_auth_pkce_v1';
 const HASHCOD_AUTH_TTL = 7 * 86400;
+/** Social providers the platform offers (each must also be switched on in Supabase › Authentication › Providers). */
+const HASHCOD_AUTH_PROVIDERS = ['google', 'discord'];
 
 /** The flag alone decides: if it is on and Supabase is not reachable, entry stays closed (fail closed) and the UI says the account service is down. */
 function hashcodAuthRequired(): bool {
@@ -71,11 +73,11 @@ function hashcodAuthCallbackUrl(): string {
     return mldsaScheme() . '://' . $host . '/api/platform-auth?action=callback';
 }
 
-function hashcodAuthGoogleUrl(string $challenge): ?string {
+function hashcodAuthOAuthUrl(string $provider, string $challenge): ?string {
     $cfg = supabaseConfig();
-    if ($cfg['url'] === '') return null;
+    if ($cfg['url'] === '' || !in_array($provider, HASHCOD_AUTH_PROVIDERS, true)) return null;
     return $cfg['url'] . '/auth/v1/authorize?' . http_build_query([
-        'provider' => 'google', 'redirect_to' => hashcodAuthCallbackUrl(), 'code_challenge' => $challenge, 'code_challenge_method' => 's256',
+        'provider' => $provider, 'redirect_to' => hashcodAuthCallbackUrl(), 'code_challenge' => $challenge, 'code_challenge_method' => 's256',
     ], '', '&', PHP_QUERY_RFC3986);
 }
 
@@ -109,7 +111,7 @@ function hashcodAuthSettings(): array {
     if (is_array($cached)) return $cached;
     $r = hashcodAuthRequest('GET', '/settings', null, 3);
     $ext = is_array($r['data']['external'] ?? null) ? $r['data']['external'] : [];
-    $out = ['reachable' => $r['status'] === 200, 'google' => ($ext['google'] ?? false) === true, 'email' => ($ext['email'] ?? true) !== false];
+    $out = ['reachable' => $r['status'] === 200, 'google' => ($ext['google'] ?? false) === true, 'discord' => ($ext['discord'] ?? false) === true, 'email' => ($ext['email'] ?? true) !== false];
     if (function_exists('l8CacheSet')) l8CacheSet($key, $out, $out['reachable'] ? 60 : 15);
     return $out;
 }

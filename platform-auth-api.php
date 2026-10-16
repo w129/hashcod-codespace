@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 /**
- * /api/platform-auth — Hashcod accounts (Supabase Auth). GET ?action=session|google|callback, POST {action: signup|login|logout}.
+ * /api/platform-auth — Hashcod accounts (Supabase Auth). GET ?action=session|oauth|callback, POST {action: signup|login|logout}.
  * Same-origin only, rate limited, answers with stable Spanish messages (see hashcodAuthError). Passwords go PHP → GoTrue over TLS and are never stored here.
  */
 define('HCS_LIBRARY_ONLY', true);
@@ -46,17 +46,19 @@ if ($method === 'GET' && $action === 'session') {
     $out = ['ok' => true, 'required' => hashcodAuthRequired(), 'signedIn' => $session !== null, 'email' => $session['email'] ?? null];
     if ($out['required'] && !$out['signedIn']) {
         $settings = hashcodAuthSettings();
-        $out['providers'] = ['google' => $settings['google'], 'email' => $settings['email']];
+        $out['providers'] = ['google' => $settings['google'], 'discord' => $settings['discord'], 'email' => $settings['email']];
         $out['available'] = $settings['reachable'];
     }
     hcsJson($out);
 }
 
-if ($method === 'GET' && $action === 'google') {
-    hashcodAuthLimit('auth-google', 20, 600);
+if ($method === 'GET' && $action === 'oauth') {
+    hashcodAuthLimit('auth-oauth', 20, 600);
+    $provider = (string)($_GET['provider'] ?? '');
+    if (!in_array($provider, HASHCOD_AUTH_PROVIDERS, true)) hcsJson(['ok' => false, 'error' => 'Método de acceso no válido.'], 400);
     $pkce = hashcodAuthPkce();
-    $url = hashcodAuthGoogleUrl($pkce['challenge']);
-    if ($url === null || !hashcodAuthSettings()['google']) hcsJson(['ok' => false, 'error' => 'El acceso con Google no está disponible ahora.'], 503);
+    $url = hashcodAuthOAuthUrl($provider, $pkce['challenge']);
+    if ($url === null || !hashcodAuthSettings()[$provider]) hcsJson(['ok' => false, 'error' => 'Ese método de acceso no está disponible ahora.'], 503);
     // Lax on purpose: Supabase brings the browser back from another site, and this cookie has to arrive with that visit. It lives 10 minutes and only on this path.
     setcookie(HASHCOD_AUTH_PKCE_COOKIE, mldsaSeal(['kind' => 'auth-pkce-v1', 'host' => mldsaHost(), 'v' => $pkce['verifier'], 'exp' => time() + 600]), [
         'expires' => time() + 600, 'path' => '/api/platform-auth', 'secure' => mldsaHttps(), 'httponly' => true, 'samesite' => 'Lax',

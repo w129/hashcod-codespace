@@ -1,24 +1,55 @@
-import React, { useEffect, useId, useState } from 'react';
+import React, { useCallback, useEffect, useId, useState } from 'react';
 import { LayoutGroup, motion, useReducedMotion } from 'motion/react';
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '../animate-ui/accordion-radix';
-import { Checkbox, CheckboxIndicator } from '../animate-ui/checkbox';
 import { Highlight, HighlightItem } from '../animate-ui/highlight';
 import { Progress, ProgressIndicator } from '../animate-ui/progress';
 import HashcodLogo from '../HashcodLogo';
-import { AreaSpark, CountryMap, MultiLine } from './charts';
-import { COUNTRIES, MENU, PERIODS, PROGRESS, SUMMARY, TRAFFIC, chartSeries } from './data';
+import { AreaSpark, MultiLine } from './charts';
 import './admin.css';
 
-// Administrator dashboard (layout after akveo/ngx-admin's e-commerce dashboard, MIT; see admin/UPSTREAM.md), built with Animate UI components
-// in the platform's black-and-white palette. All figures are EXAMPLE data until the owner defines the real admin sections.
+// Administrator dashboard (layout after akveo/ngx-admin's e-commerce dashboard, MIT; see admin/UPSTREAM.md), built with Animate UI components in the
+// platform's black-and-white palette. Every figure comes from GET /api/admin/user-stats (aggregates of the real accounts); nothing is invented here.
 
 const Icon = ({ d, size = 18 }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d={d} /></svg>;
 const ICON = {
   menu: 'M4 6h16M4 12h16M4 18h16', panel: 'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z', users: 'M19 21v-2a4 4 0 00-4-4H9a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z',
   bag: 'M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0', shield: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z', out: 'M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9',
-  up: 'M12 19V5M5 12l7-7 7 7', down: 'M12 5v14M19 12l-7 7-7-7', close: 'M18 6L6 18M6 6l12 12',
+  up: 'M12 19V5M5 12l7-7 7 7', down: 'M12 5v14M19 12l-7 7-7-7', flat: 'M5 12h14', refresh: 'M21 12a9 9 0 11-3-6.7M21 3v6h-6',
 };
 const GROUP_ICON = { usuarios: ICON.users, negocio: ICON.bag, seguridad: ICON.shield };
+const MENU = [
+  { id: 'panel', label: 'Panel', current: true },
+  { id: 'secciones', group: 'SECCIONES' },
+  { id: 'usuarios', label: 'Usuarios', children: ['Cuentas', 'Sesiones'] },
+  { id: 'negocio', label: 'Negocio', children: ['Suscripciones', 'Pedidos'] },
+  { id: 'seguridad', label: 'Seguridad', children: ['Entradas de administrador', 'Registro de actividad'] },
+];
+const PROVIDER_LABEL = { email: 'Correo y contraseña', github: 'GitHub', google: 'Google', discord: 'Discord' };
+
+const nf = new Intl.NumberFormat('es');
+const pct = (n, total) => (total > 0 ? Math.round((n / total) * 100) : 0);
+const dayLabel = date => new Date(`${date}T12:00:00`).toLocaleDateString('es', { weekday: 'short', day: 'numeric' });
+const shortDay = date => { const [, m, d] = date.split('-'); return `${Number(d)}/${Number(m)}`; };
+function change(now, before) {
+  if (before > 0) { const v = Math.round(((now - before) / before) * 100); return { dir: v > 0 ? 'up' : v < 0 ? 'down' : 'flat', text: `${v > 0 ? '+' : ''}${v}% vs. periodo anterior` }; }
+  return { dir: now > 0 ? 'up' : 'flat', text: 'sin periodo anterior para comparar' };
+}
+
+function useStats() {
+  const [state, setState] = useState({ status: 'loading', data: null, error: '' });
+  const load = useCallback(async () => {
+    setState(s => ({ ...s, status: s.data ? 'refreshing' : 'loading', error: '' }));
+    try {
+      const response = await fetch('/api/admin/user-stats', { credentials: 'same-origin', cache: 'no-store' });
+      const data = await response.json().catch(() => ({}));
+      if (response.status === 403) { window.location.assign('/'); return; }            // the admin session ended
+      if (!response.ok || !data.ok) throw new Error(data.error || 'No se pudieron leer las estadísticas.');
+      setState({ status: 'ok', data, error: '' });
+    } catch (e) { setState(s => ({ ...s, status: 'error', error: e?.message || 'No se pudieron leer las estadísticas.' })); }
+  }, []);
+  useEffect(() => { load(); }, [load]);
+  return [state, load];
+}
 
 function Card({ title, actions, className = '', children, ...rest }) {
   return <section className={`hadm-card ${className}`} {...rest}>
@@ -55,17 +86,21 @@ function Sidebar({ open, onClose }) {
   </>;
 }
 
-function Header({ onMenu }) {
+function Header({ onMenu, state, onRefresh }) {
   const [busy, setBusy] = useState(false);
   async function leave() {
     setBusy(true);
     try { await fetch('/api/admin-device/logout', { method: 'POST', credentials: 'same-origin', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: '{}' }); }
     finally { window.location.assign('/'); }
   }
+  const at = state.data ? new Date(state.data.generatedAt * 1000).toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' }) : '';
   return <header className="hadm-header">
     <button type="button" className="hadm-icon-btn hadm-menu-toggle" aria-label="Abrir o cerrar el menú" onClick={onMenu}><Icon d={ICON.menu} /></button>
     <a className="hadm-brand" href="/hashcod-admin" aria-label="Hashcod Codespace · Administración"><HashcodLogo className="hadm-logo" /><span>Admin</span></a>
-    <span className="hadm-preview" title="Las cifras son de ejemplo hasta definir las secciones reales">Vista previa · datos de ejemplo</span>
+    <span className="hadm-preview" data-live={state.status === 'ok' || state.status === 'refreshing'}>
+      {state.status === 'error' ? 'Sin datos' : state.data ? `Datos reales · actualizado ${at}` : 'Cargando…'}
+    </span>
+    <button type="button" className="hadm-icon-btn" aria-label="Actualizar estadísticas" title="Actualizar" onClick={onRefresh} disabled={state.status === 'loading' || state.status === 'refreshing'}><Icon d={ICON.refresh} size={16} /></button>
     <div className="hadm-header-end">
       <span className="hadm-user"><span className="hadm-avatar" aria-hidden="true">A</span><span className="hadm-user-name">Administrador</span></span>
       <button type="button" className="hadm-leave" onClick={leave} disabled={busy}><Icon d={ICON.out} size={16} />Salir</button>
@@ -73,99 +108,116 @@ function Header({ onMenu }) {
   </header>;
 }
 
-function StatCard({ title, value, id, data, note }) {
+function StatCard({ title, value, id, data, note, trend }) {
   return <Card className="hadm-stat" title={title}>
     <p className="hadm-stat-value">{value}</p>
-    <p className="hadm-note">{note}</p>
+    <p className="hadm-note">{trend && <span className={`hadm-trend hadm-trend--${trend}`}><Icon d={ICON[trend]} size={12} /></span>}{note}</p>
     <AreaSpark id={id} data={data} />
   </Card>;
 }
 
-function TrafficCard() {
-  const [period, setPeriod] = useState('week');
-  return <Card title="Tráfico" className="hadm-traffic" actions={<Select value={period} onChange={setPeriod} label="Periodo del tráfico" options={[['week', 'semana'], ['month', 'mes'], ['year', 'año']]} />}>
+function RecentCard({ daily }) {
+  const last = daily.slice(-8);
+  const rows = last.slice(1).map((d, i) => ({ ...d, before: last[i].new })).reverse();
+  return <Card title="Registros por día" className="hadm-traffic">
     <ul className="hadm-rows">
-      {TRAFFIC[period].map(([name, count, delta, dir]) => <li key={`${period}-${name}`}>
-        <span className="hadm-row-name">{name}</span><span className="hadm-row-count">{count.toLocaleString('es')}</span>
-        <span className={`hadm-delta hadm-delta--${dir}`}><Icon d={dir === 'up' ? ICON.up : ICON.down} size={13} />{delta}%</span>
-      </li>)}
+      {rows.map(d => { const dir = d.new > d.before ? 'up' : d.new < d.before ? 'down' : 'flat'; return <li key={d.date}>
+        <span className="hadm-row-name">{dayLabel(d.date)}</span><span className="hadm-row-count">{nf.format(d.new)}</span>
+        <span className={`hadm-delta hadm-delta--${dir}`}><Icon d={ICON[dir]} size={13} />{d.new - d.before > 0 ? '+' : ''}{d.new - d.before}</span>
+      </li>; })}
     </ul>
   </Card>;
 }
 
-function ChartsCard() {
+function ChartsCard({ stats }) {
   const reduce = useReducedMotion();
   const tabId = useId();
-  const [tab, setTab] = useState('orders'), [period, setPeriod] = useState('week');
-  const [on, setOn] = useState({ paid: true, canceled: true, all: true });
-  const series = chartSeries(tab, period).map(s => ({ ...s, on: on[s.id] }));
+  const [tab, setTab] = useState('new'), [days, setDays] = useState('30');
+  const window = stats.daily.slice(-Number(days));
+  const values = window.map(d => (tab === 'new' ? d.new : d.total));
+  const step = Math.max(1, Math.ceil(window.length / 7));
+  const labels = window.filter((_, i) => i % step === 0 || i === window.length - 1).map(d => shortDay(d.date));
+  const series = [{ id: 'main', color: '#141413', data: values.length > 1 ? values : [0, 0], area: true, on: true }];
+  const summary = [['Hoy', stats.new.today], ['7 días', stats.new.d7], ['30 días', stats.new.d30], ['Total', stats.total]];
   return <Card className="hadm-charts">
     <LayoutGroup id={tabId}>
       <div className="hadm-tabs" role="tablist">
-        {[['orders', 'Solicitudes'], ['profit', 'Ingresos']].map(([id, label]) => <button key={id} type="button" role="tab" aria-selected={tab === id} className="hadm-tab" onClick={() => setTab(id)}>
+        {[['new', 'Registros'], ['total', 'Total acumulado']].map(([id, label]) => <button key={id} type="button" role="tab" aria-selected={tab === id} className="hadm-tab" onClick={() => setTab(id)}>
           {label}{tab === id && <motion.span layoutId="hadm-tab-underline" className="hadm-tab-line" transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 36 }} />}
         </button>)}
       </div>
     </LayoutGroup>
     <div className="hadm-charts-body">
-      <ul className="hadm-summary">{SUMMARY[tab].map(([label, value]) => <li key={label}><span>{label}</span><b>{value}</b></li>)}</ul>
+      <ul className="hadm-summary">{summary.map(([label, value]) => <li key={label}><span>{label}</span><b>{nf.format(value)}</b></li>)}</ul>
       <div className="hadm-chart-tools">
-        <div className="hadm-legend" role="group" aria-label="Series visibles">
-          {series.map(s => <label key={s.id} className="hadm-legend-item">
-            <Checkbox checked={s.on} onCheckedChange={v => setOn(o => ({ ...o, [s.id]: v === true }))} className="hadm-check" style={{ '--hadm-series': s.color }} aria-label={s.label}>
-              <CheckboxIndicator className="hadm-check-mark" />
-            </Checkbox>{s.label}
-          </label>)}
-        </div>
-        <Select value={period} onChange={setPeriod} label="Periodo de la gráfica" options={[['week', 'semana'], ['month', 'mes'], ['year', 'año']]} />
+        <p className="hadm-note hadm-chart-title">{tab === 'new' ? 'Cuentas nuevas por día' : 'Cuentas registradas en total'}</p>
+        <Select value={days} onChange={setDays} label="Periodo de la gráfica" options={[['7', '7 días'], ['30', '30 días'], ['90', '90 días']]} />
       </div>
-      <MultiLine series={series} labels={PERIODS[period].labels} />
+      <MultiLine series={series} labels={labels} />
     </div>
   </Card>;
 }
 
-function CountryCard() {
-  return <Card title="Pedidos por país" className="hadm-country">
-    <div className="hadm-country-body">
-      <CountryMap />
-      <div className="hadm-country-list">
-        <h3>Estados Unidos</h3>
-        <ul>{COUNTRIES.map(c => <li key={c.name}><span>{c.name}</span><Progress value={c.value} className="hadm-bar" aria-label={`${c.name}: ${c.value}%`}><ProgressIndicator className="hadm-bar-fill" /></Progress></li>)}</ul>
-      </div>
+function MethodsCard({ stats }) {
+  const entries = Object.entries(stats.providers);
+  return <Card title="Cuentas por método de acceso" className="hadm-country">
+    <div className="hadm-country-list">
+      <h3>{nf.format(stats.total)} cuentas</h3>
+      {entries.length === 0 ? <p className="hadm-note">Todavía no hay cuentas registradas.</p>
+        : <ul>{entries.map(([name, n]) => <li key={name}><span className="hadm-method"><span>{PROVIDER_LABEL[name] || name}</span><b>{nf.format(n)} · {pct(n, stats.total)}%</b></span>
+            <Progress value={pct(n, stats.total)} className="hadm-bar" aria-label={`${PROVIDER_LABEL[name] || name}: ${pct(n, stats.total)}%`}><ProgressIndicator className="hadm-bar-fill" /></Progress></li>)}</ul>}
     </div>
   </Card>;
 }
 
-function ProgressCard() {
+function ProgressCard({ stats }) {
+  const items = [
+    ['Correo confirmado', stats.confirmed, 'del total de cuentas'],
+    ['Activas en 30 días', stats.active30, 'han iniciado sesión este mes'],
+    ['Activas en 7 días', stats.active7, 'han iniciado sesión esta semana'],
+    ['Suspendidas', stats.banned, 'con acceso bloqueado'],
+  ];
   return <Card className="hadm-progress-card">
-    {PROGRESS.map(p => <div key={p.title} className="hadm-progress">
-      <p className="hadm-sub-title">{p.title}</p>
-      <p className="hadm-big">{p.value}</p>
-      <Progress value={p.progress} className="hadm-bar hadm-bar--lg" aria-label={`${p.title}: ${p.progress}%`}><ProgressIndicator className="hadm-bar-fill" /></Progress>
-      <p className="hadm-note">{p.note}</p>
+    {items.map(([title, n, note]) => <div key={title} className="hadm-progress">
+      <p className="hadm-sub-title">{title}</p>
+      <p className="hadm-big">{nf.format(n)}</p>
+      <Progress value={pct(n, stats.total)} className="hadm-bar hadm-bar--lg" aria-label={`${title}: ${pct(n, stats.total)}%`}><ProgressIndicator className="hadm-bar-fill" /></Progress>
+      <p className="hadm-note">{pct(n, stats.total)}% {note}</p>
     </div>)}
   </Card>;
 }
 
+function Dashboard({ stats }) {
+  const last30 = stats.daily.slice(-30);
+  const w = change(stats.new.d7, stats.new.prev7), m = change(stats.new.d30, stats.new.prev30);
+  return <div className="hadm-grid">
+    {stats.truncated && <p className="hadm-warning" role="status">Se muestran solo las primeras 20.000 cuentas: las cifras pueden quedar por debajo del total real.</p>}
+    <div className="hadm-col hadm-col--a">
+      <div className="hadm-two">
+        <StatCard id="total" title="Usuarios registrados" value={nf.format(stats.total)} note={`+${nf.format(stats.new.d7)} esta semana`} trend={w.dir} data={last30.map(d => d.total)} />
+        <StatCard id="new30" title="Nuevos en 30 días" value={nf.format(stats.new.d30)} note={m.text} trend={m.dir} data={last30.map(d => d.new)} />
+      </div>
+      <RecentCard daily={stats.daily} />
+    </div>
+    <div className="hadm-col hadm-col--b"><ChartsCard stats={stats} /></div>
+    <div className="hadm-col hadm-col--c"><MethodsCard stats={stats} /></div>
+    <div className="hadm-col hadm-col--d"><ProgressCard stats={stats} /></div>
+  </div>;
+}
+
 export default function AdminApp() {
   const [menu, setMenu] = useState(false);
+  const [state, load] = useStats();
   useEffect(() => { const onKey = e => { if (e.key === 'Escape') setMenu(false); }; document.addEventListener('keydown', onKey); return () => document.removeEventListener('keydown', onKey); }, []);
   return <div className="hadm-app">
-    <Header onMenu={() => setMenu(v => !v)} />
+    <Header onMenu={() => setMenu(v => !v)} state={state} onRefresh={load} />
     <Sidebar open={menu} onClose={() => setMenu(false)} />
     <main className="hadm-main" id="hashcodAdminMain">
-      <div className="hadm-grid">
-        <div className="hadm-col hadm-col--a">
-          <div className="hadm-two">
-            <StatCard id="profit" title="Ingresos" value="572,900" note="+ 24% vs. semana pasada" data={[8, 14, 11, 19, 16, 24, 21, 30, 27, 34]} />
-            <StatCard id="requests" title="Solicitudes" value="41,895" note="+ 8% vs. semana pasada" data={[30, 26, 33, 24, 31, 22, 27, 18, 24, 20]} />
-          </div>
-          <TrafficCard />
-        </div>
-        <div className="hadm-col hadm-col--b"><ChartsCard /></div>
-        <div className="hadm-col hadm-col--c"><CountryCard /></div>
-        <div className="hadm-col hadm-col--d"><ProgressCard /></div>
-      </div>
+      {state.data ? <Dashboard stats={state.data} />
+        : <div className="hadm-grid"><Card className="hadm-state" title={state.status === 'error' ? 'No se pudieron cargar las estadísticas' : 'Cargando estadísticas…'}>
+            {state.status === 'error' ? <><p className="hadm-error-text" role="alert">{state.error}</p><button type="button" className="hadm-leave" onClick={load}>Reintentar</button></> : <p className="hadm-note">Leyendo las cuentas registradas.</p>}
+          </Card></div>}
+      {state.status === 'error' && state.data && <p className="hadm-warning" role="alert">No se pudo actualizar: {state.error}</p>}
     </main>
   </div>;
 }

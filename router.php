@@ -48,7 +48,7 @@ if ($bootstrapSyncPath === '/api/platform-subscription') {
     exit;
 }
 // Only entrance proofs and runtime security configuration may precede selection.
-$periodBootstrapRoute = in_array($bootstrapSyncPath, ['/api/code-access', '/api/mldsa-access', '/api/pqc-actions', '/api/admin-device/status', '/api/admin-device/key-challenge', '/api/admin-device/key', '/api/cloudflare/turnstile/config', '/api/hashcod-builder-review'], true)   // the builder's review link is its own credential: no platform period
+$periodBootstrapRoute = in_array($bootstrapSyncPath, ['/api/code-access', '/api/mldsa-access', '/api/pqc-actions', '/api/admin-device/status', '/api/admin-device/key-challenge', '/api/admin-device/key', '/api/admin/user-stats', '/api/cloudflare/turnstile/config', '/api/hashcod-builder-review'], true)   // the builder's review link is its own credential: no platform period
     // Public verification of printed constancias (QR / hcod verify) must work for anyone, without a platform period.
     || preg_match('~^/api/constancia/public/HC-\d{4}-\d{6}(?:\.cod)?$~', $bootstrapSyncPath) === 1
     || $bootstrapSyncPath === '/api/constancia/ledger-head'   // public ledger anchor: anyone can verify it without this server
@@ -255,6 +255,17 @@ if ($uri === '/.well-known/did.json' || preg_match('~^/verify/HC-\d{4}-\d{6}$~',
 require_once __DIR__ . '/admin-device.php';
 adminDeviceApi($uri);
 if (adminProtectedPath($uri)) adminRequire();
+
+// Real registration statistics for the administrator dashboard (aggregates only; adminRequire() above already demands the admin ticket).
+if ($uri === '/api/admin/user-stats' && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') {
+    require_once __DIR__ . '/admin-stats-lib.php';
+    $stats = adminUserStats();
+    http_response_code($stats['ok'] ? 200 : 503);
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store, private');
+    echo json_encode($stats, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    exit;
+}
 
 // Administrator dashboard: the page itself checks the admin ticket and redirects everyone else (see admin-dashboard.php).
 if ($uri === '/hashcod-admin' || $uri === '/hashcod-admin/') {

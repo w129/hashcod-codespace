@@ -36,6 +36,18 @@ else
   echo "[l8] python = MISSING"
 fi
 
+# Admin voice gate (ADMIN_VOICE.md): report only whether the pieces exist, never the voiceprint itself.
+if [ -x /opt/l8-voice/bin/python ] && ls -d /opt/l8-voice/lib/python3*/site-packages/whisper /opt/l8-voice/lib/python3*/site-packages/speechbrain /opt/l8-voice/models/ecapa >/dev/null 2>&1; then
+  echo "[l8] voice engine = ready (whisper + speechbrain)"
+else
+  echo "[l8] voice engine = MISSING"
+fi
+if command -v ffmpeg >/dev/null 2>&1; then echo "[l8] ffmpeg = present"; else echo "[l8] ffmpeg = MISSING"; fi
+for key in HASHCOD_ADMIN_VOICE HASHCOD_ADMIN_VOICEPRINT; do
+  eval "val=\${$key-}"
+  if [ -n "$val" ]; then echo "[l8] env $key = SET (len=${#val})"; else echo "[l8] env $key = MISSING"; fi
+done
+
 if [ -x /opt/l8-py/bin/streamlit ]; then
   echo "[l8] streamlit = $(/opt/l8-py/bin/streamlit --version 2>&1 | head -n1 || echo present)"
 else

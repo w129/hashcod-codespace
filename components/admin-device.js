@@ -166,7 +166,7 @@
                 token = data.token; challenge.value = data.message; signature.value = ''; go.disabled = false; signature.focus();
             }
             copy.addEventListener('click', function () {
-                if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(challenge.value).then(function () { msg.style.color = '#166534'; msg.textContent = 'Texto copiado.'; }, function () { challenge.select(); });
+                if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(challenge.value).then(function () { msg.style.color = '#141413'; msg.textContent = 'Texto copiado.'; }, function () { challenge.select(); });
                 else challenge.select();
             });
             cancel.addEventListener('click', function () { close(); reject(new Error('Entrada de administrador cancelada.')); });

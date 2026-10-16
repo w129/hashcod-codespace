@@ -68,7 +68,7 @@
 
     async function ensureAdminEngine() {
         if (window.HashcodAdmin && typeof window.HashcodAdmin.require === 'function') return true;
-        ensureScript('admin-device.js?v=20261016-key4', 'admin-device.js', 'hashcodAdminDeviceEngine');
+        ensureScript('admin-device.js?v=20261016-key5', 'admin-device.js', 'hashcodAdminDeviceEngine');
         return waitForCondition(function () {
             return Boolean(window.HashcodAdmin && typeof window.HashcodAdmin.require === 'function');
         }, 60, 100);

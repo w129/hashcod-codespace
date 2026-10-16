@@ -177,10 +177,11 @@ function adminTicketFromRequest(): string {
     return trim((string)($_COOKIE[$name] ?? ''));
 }
 
-function adminAuthorized(): bool {
+// Network + signed ticket (or the server session) — without the same-origin test, so a top-level page navigation can use it.
+function adminCredentialAuthorized(): bool {
     if (hashcodDesktopBridgeValid()) return true;
     $ip = adminClientIp($_SERVER);
-    if (!adminIpAllowed($ip) || !adminSameOrigin($_SERVER)) return false;
+    if (!adminIpAllowed($ip)) return false;
 
     $ticket = adminTicketFromRequest();
     if ($ticket !== '' && adminTicketValid($ticket, $ip)) return true;
@@ -189,6 +190,12 @@ function adminAuthorized(): bool {
     return ($_SESSION['admin_until'] ?? 0) > time()
         && ($_SESSION['admin_network'] ?? '') === ADMIN_DEVICE_NETWORK
         && hash_equals(adminCredentialDigest(), (string)($_SESSION['admin_credential'] ?? ''));
+}
+
+function adminAuthorized(): bool {
+    if (hashcodDesktopBridgeValid()) return true;
+    if (!adminIpAllowed(adminClientIp($_SERVER)) || !adminSameOrigin($_SERVER)) return false;
+    return adminCredentialAuthorized();
 }
 
 function adminRequire(): void {

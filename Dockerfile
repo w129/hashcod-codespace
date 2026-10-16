@@ -152,6 +152,8 @@ RUN cd /var/www/html/center-empty-state-build \
     && npm run build \
     && test -s /var/www/html/components/center-empty-state.bundle.js \
     && test -s /var/www/html/components/center-empty-state.bundle.css \
+    && test -s /var/www/html/components/admin-dashboard.bundle.js \
+    && test -s /var/www/html/components/admin-dashboard.bundle.css \
     && rm -rf /var/www/html/center-empty-state-build/node_modules /root/.npm
 
 # Build drawDB (AGPL-3.0, third_party/drawdb) to /apps/drawdb; its source stays in the image and is offered at /apps/drawdb/source.tar.gz.

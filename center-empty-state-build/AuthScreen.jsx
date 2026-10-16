@@ -31,7 +31,7 @@ function loadAdminEngine() {
   if (window.HashcodAdmin) return Promise.resolve();
   adminEngine ||= new Promise((resolve, reject) => {
     const script = document.createElement('script');
-    script.src = '/components/admin-device.js?v=20261016-key5';
+    script.src = '/components/admin-device.js?v=20261016-key6';
     script.onload = () => (window.HashcodAdmin ? resolve() : reject(new Error('El acceso de administrador no está disponible.')));
     script.onerror = () => { adminEngine = null; reject(new Error('No se pudo cargar el acceso de administrador. Recarga la página.')); };
     document.head.appendChild(script);
@@ -91,7 +91,7 @@ export default function AuthScreen({ providers, available = true, recovery = fal
     try {
       await loadAdminEngine();
       const ok = await window.HashcodAdmin.keyEntry();
-      setNotice(ok ? 'Clave verificada. Administrador habilitado. Ahora inicia sesión.' : '');
+      if (ok) { setNotice('Clave verificada. Abriendo la administración…'); window.location.assign('/hashcod-admin'); } else setNotice('');
     } catch (e) { setNotice(''); setError(e?.message || 'No se pudo verificar al administrador.'); }
     finally { setBusy(false); }
   }

@@ -29,3 +29,8 @@ Sin esa variable la entrada no existe (no se ofrece y las rutas responden 404). 
 - Quien robe tu clave secreta y esté en la red autorizada entra: guárdala cifrada. Si la pierdes o se filtra, se pone una clave pública nueva.
 - Sigue existiendo la CodeKey Jupyter ("Increase the HVV") como otra vía, sin cambios. La edición de escritorio (puente loopback) no cambia.
 - Siguiente paso recomendado: añadir una passkey (WebAuthn) para un modo híbrido clásico + post-cuántico.
+
+## La ventana
+La ventana de entrada es un componente React (`center-empty-state-build/AdminKeyDialog.jsx`) hecho con **React Bits** (`DecryptedText`, `ShinyText`: `center-empty-state-build/react-bits/`), **Animate UI** (`Progress` para la cuenta atrás del reto y `Accordion` para la ayuda: `center-empty-state-build/animate-ui/`) y los átomos de **Beautiful UI** que ya usa la tarjeta de recomendación (chip, pastilla, botones). Licencias: React Bits y Animate UI son MIT + Commons Clause y se usan como parte de la aplicación (ver sus `LICENSE.md` y `UPSTREAM.md`); no se redistribuyen como colección de componentes.
+- Cuenta atrás de 2:00 con barra que pasa a naranja en los últimos 20 s; al caducar pide un reto nuevo solo.
+- `components/admin-device.js` solo hace las llamadas de red y entrega a esa ventana `challenge()` y `submit()`. En páginas donde no está el bundle del centro, usa su propia ventana sencilla (misma lógica).

@@ -328,6 +328,8 @@ const edge = http.createServer((req, res) => {
     await vp.waitForFunction(() => document.querySelector('#hashcodAdminChallenge').value.startsWith('HASHCOD-ADMIN-V1|'));
     assert.equal(await vp.evaluate(() => { const r = document.querySelector('#hashcodAdminChallenge').getBoundingClientRect(); const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return !!top && !!top.closest('#hashcodAdminKey'); }), true, 'the admin window is on top of the account screen');
     assert.equal(await vp.locator('#hashcodAdminSignature').isVisible(), true, 'the signature field is visible');
+    await vp.waitForTimeout(900);
+    if (shots) await vp.screenshot({ path: path.join(shots, 'admin-dialog-390.png') });
     const vw = await vp.locator('.hau').evaluate(n => [n.scrollWidth, n.clientWidth]); assert(vw[0] <= vw[1], 'no horizontal scroll with the key tab: ' + vw);
     // WhatsApp to DIKTATCART sits to the right of the submit button, in login and in sign-up
     for (const mode of ['login', 'signup']) {

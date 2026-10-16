@@ -127,6 +127,13 @@
     // Administrator entry by ML-DSA-87 challenge-response: the server shows a one-time text, the owner signs it with the secret key on their own
     // computer and pastes the signature. Nothing reusable is typed, and the secret key never reaches this page.
     function keyStep() {
+        // The animated React window (center bundle) takes over when present; this file only provides the network calls.
+        if (typeof window.HashcodAdminKeyUI === 'function') {
+            return window.HashcodAdminKeyUI({
+                challenge: function () { return request('key-challenge', {}); },
+                submit: function (token, signature) { return request('key', {token, signature}); }
+            });
+        }
         return new Promise(function (resolve, reject) {
             const overlay = document.createElement('div');
             overlay.id = 'hashcodAdminKey';

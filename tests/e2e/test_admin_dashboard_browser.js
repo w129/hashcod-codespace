@@ -23,8 +23,9 @@ const now = Date.now(), DAY = 86400000;
 const users = Array.from({ length: 450 }, (_, i) => {
   const ageDays = i < 6 ? 0.1 : i < 40 ? 1 + (i % 6) : i < 120 ? 8 + (i % 20) : 40 + (i % 300);
   return { id: `00000000-0000-4000-8000-${String(i).padStart(12, '0')}`, email: `person${i}@example.com`, encrypted_password: '$2a$10$never-leave-the-server', created_at: new Date(now - (ageDays + i * 0.0005) * DAY).toISOString(), email_confirmed_at: i % 5 === 0 ? null : new Date(now - ageDays * DAY).toISOString(),
-    last_sign_in_at: i % 3 === 0 ? new Date(now - (i % 40) * DAY).toISOString() : null, banned_until: i === 7 ? new Date(now + 30 * DAY).toISOString() : null, app_metadata: { provider: i % 3 === 0 ? 'github' : 'email' } };
+    last_sign_in_at: i % 3 === 0 ? new Date(now - (i % 40) * DAY).toISOString() : null, banned_until: i === 7 ? new Date(now + 30 * DAY).toISOString() : null, app_metadata: { provider: i % 3 === 0 ? 'github' : 'email', ...(i < 8 ? { hashcod_logins: { n: 20 - i, t: Array.from({ length: Math.min(12, 20 - i) }, (_, k) => [Math.floor(now / 1000) - 600 * (k + 1) - i * 90, k % 4 === 3 ? 'g' : 'e']) } } : {}) } };
 });
+const recordedTotal = () => users.reduce((n, u) => n + (u.app_metadata.hashcod_logins?.n || 0), 0);   // earlier deletions may have removed accounts with history
 const figures = () => ({
   total: users.length, d7: users.filter(u => now - Date.parse(u.created_at) < 7 * DAY).length, d30: users.filter(u => now - Date.parse(u.created_at) < 30 * DAY).length,
   github: users.filter(u => u.app_metadata.provider === 'github').length, confirmed: users.filter(u => u.email_confirmed_at).length,
@@ -103,6 +104,14 @@ async function enter(port) {
     const times = listed.accounts.map(a => a.createdAt); assert.deepEqual(times, [...times].sort((a, b) => b - a), 'ordered newest to oldest');
     assert.deepEqual(Object.keys(listed.accounts[0]), ['id', 'email', 'provider', 'createdAt', 'lastSignIn', 'confirmed', 'banned']);
     assert(!JSON.stringify(listed).includes('never-leave-the-server') && !JSON.stringify(listed).includes('encrypted'), 'no password hash ever leaves the server');
+    // sessions: closed without the ticket, counts and dates from each account's own history, nothing else
+    assert.equal((await call(port, 'GET', '/api/admin/sessions', undefined, same)).status, 403, 'the sessions API is closed without the ticket');
+    const sess = JSON.parse((await call(port, 'GET', '/api/admin/sessions', undefined, { ...same, Cookie: cookie + '; ' + consentCookie })).text);
+    assert.equal(sess.ok, true); assert.equal(sess.summary.recorded, recordedTotal(), 'the exact counters are added up');
+    assert.equal(sess.accounts.find(a => a.email === 'person0@example.com').count, 20);
+    assert.equal(sess.accounts.find(a => a.email === 'person0@example.com').recent.length, 10, 'ten dates per account');
+    assert.equal(sess.accounts.find(a => a.email === 'person100@example.com').recorded, false, 'older accounts show only their last sign-in');
+    assert(!JSON.stringify(sess).includes('never-leave-the-server') && !JSON.stringify(sess).includes('00000000-0000-4000'), 'no hash or id in the sessions report');
     const victim = users[users.length - 1];
     const wrong = await call(port, 'POST', '/api/admin/account-delete', { id: victim.id, email: 'someone-else@example.com' }, withTicket);
     assert.equal(wrong.status, 409, 'a mismatching e-mail deletes nothing'); assert(users.some(u => u.id === victim.id));
@@ -197,6 +206,28 @@ async function enter(port) {
       assert.notEqual(await page.locator('.hadm-acct-email').first().textContent(), newestEmail, 'the deleted account left the list');
       assert.equal(users.some(u => u.email === newestEmail), false, 'and Supabase');
       if (width < 992) await page.getByRole('button', { name: 'Abrir o cerrar el menú' }).click();   // choosing a section closed the drawer
+      // Usuarios > Sesiones: summary, per-account counters with the Animate UI accordion, and the recent-activity feed
+      await page.locator('.hadm-sub-link', { hasText: 'Sesiones' }).click();
+      await page.getByRole('heading', { name: 'Sesiones', exact: true }).waitFor();
+      await page.locator('.hadm-sess-item').first().waitFor();
+      assert.equal(await page.locator('.hadm-sess-stat').count(), 3, label + ': three summary cards');
+      assert.match(await page.locator('.hadm-sess-stat').nth(2).textContent(), new RegExp(new Intl.NumberFormat('es').format(recordedTotal())), 'the recorded total is shown');
+      assert((await page.locator('.hadm-sess-count', { hasText: /entradas/ }).count()) >= 1, 'accounts with history show their number of entries');
+      assert((await page.locator('.hadm-sess-count', { hasText: /sin registro/ }).count()) >= 1, 'older accounts say they have no recorded entries');
+      const firstItem = page.locator('.hadm-sess-item', { has: page.locator('.hadm-sess-count', { hasText: /entradas/ }) }).first();
+      await firstItem.locator('[data-slot="accordion-trigger"]').click();
+      await firstItem.locator('.hadm-dates li').first().waitFor({ state: 'visible' });
+      assert.equal(await firstItem.locator('.hadm-dates li').count() >= 1, true, 'the accordion lists the dates of the entries');
+      await page.waitForTimeout(500);
+      if (shots) await page.screenshot({ path: path.join(shots, `admin-sesiones-${label}.png`) });
+      await page.getByRole('tab', { name: 'Actividad reciente' }).click();
+      await page.locator('.hadm-feed-list li').first().waitFor({ state: 'visible' });
+      assert.equal(await page.locator('.hadm-feed-day').first().textContent(), 'Hoy', 'the feed is grouped by day, newest first');
+      await page.getByPlaceholder('Buscar por correo').fill('person3@');
+      assert.equal(await page.locator('.hadm-feed-email', { hasText: 'person3@' }).count() >= 1 && await page.locator('.hadm-feed-email', { hasText: 'person4@' }).count() === 0, true, 'the search filters the feed');
+      const sessOverflow = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+      assert(sessOverflow[0] <= sessOverflow[1], label + ': no horizontal scroll in Sesiones ' + sessOverflow);
+      if (width < 992) await page.getByRole('button', { name: 'Abrir o cerrar el menú' }).click();
       await page.locator('.hadm-menu-link', { hasText: 'Panel' }).click();
       await page.getByRole('heading', { name: 'Usuarios registrados' }).waitFor();
       await page.waitForTimeout(600);

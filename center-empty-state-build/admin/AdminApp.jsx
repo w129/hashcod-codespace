@@ -5,6 +5,7 @@ import { Highlight, HighlightItem } from '../animate-ui/highlight';
 import { Progress, ProgressIndicator } from '../animate-ui/progress';
 import HashcodLogo from '../HashcodLogo';
 import AccountsView from './AccountsView';
+import SessionsView from './SessionsView';
 import { AreaSpark, MultiLine } from './charts';
 import './admin.css';
 
@@ -21,7 +22,7 @@ const GROUP_ICON = { usuarios: ICON.users, negocio: ICON.bag, seguridad: ICON.sh
 const MENU = [
   { id: 'panel', label: 'Panel', current: true },
   { id: 'secciones', group: 'SECCIONES' },
-  { id: 'usuarios', label: 'Usuarios', children: [{ label: 'Cuentas', view: 'cuentas' }, { label: 'Sesiones' }] },
+  { id: 'usuarios', label: 'Usuarios', children: [{ label: 'Cuentas', view: 'cuentas' }, { label: 'Sesiones', view: 'sesiones' }] },
   { id: 'negocio', label: 'Negocio', children: [{ label: 'Suscripciones' }, { label: 'Pedidos' }] },
   { id: 'seguridad', label: 'Seguridad', children: [{ label: 'Entradas de administrador' }, { label: 'Registro de actividad' }] },
 ];
@@ -210,7 +211,8 @@ function Dashboard({ stats }) {
   </div>;
 }
 
-const viewFromHash = () => (window.location.hash === '#cuentas' ? 'cuentas' : 'panel');
+const VIEWS = ['cuentas', 'sesiones'];
+const viewFromHash = () => { const v = window.location.hash.slice(1); return VIEWS.includes(v) ? v : 'panel'; };
 
 export default function AdminApp() {
   const [menu, setMenu] = useState(false);
@@ -224,6 +226,7 @@ export default function AdminApp() {
     <Sidebar open={menu} onClose={() => setMenu(false)} view={view} onView={setView} />
     <main className="hadm-main" id="hashcodAdminMain">
       {view === 'cuentas' ? <AccountsView />
+        : view === 'sesiones' ? <SessionsView />
         : state.data ? <Dashboard stats={state.data} />
         : <div className="hadm-grid"><Card className="hadm-state" title={state.status === 'error' ? 'No se pudieron cargar las estadísticas' : 'Cargando estadísticas…'}>
             {state.status === 'error' ? <><p className="hadm-error-text" role="alert">{state.error}</p><button type="button" className="hadm-leave" onClick={load}>Reintentar</button></> : <p className="hadm-note">Leyendo las cuentas registradas.</p>}

@@ -156,6 +156,8 @@ const edge = http.createServer((req, res) => {
     assert.equal(await page.locator('.hac').count(), 0, 'not signed in until the signature is kept');
     await goIn(dialog); await signedIn(page, 'ana@example.com');
     assert.equal(byEmail('ana@example.com').app_metadata.hashcod_recovery.v, 1, 'confirmed: the account keeps the hash');
+    const anaLogins = byEmail('ana@example.com').app_metadata.hashcod_logins;
+    assert.equal(anaLogins.n, 1, 'the sign-in is counted for the administrator\'s Sesiones view'); assert.equal(anaLogins.t.length, 1); assert.equal(anaLogins.t[0][1], 'e'); assert(Math.abs(anaLogins.t[0][0] - Date.now() / 1000) < 120, 'with its time');
     const cookie = (await context.cookies()).find(c => c.name === 'hashcod_auth_v1');
     assert(cookie && cookie.httpOnly && cookie.sameSite === 'Strict', 'signed HttpOnly SameSite=Strict cookie');
     assert(!(await page.evaluate(() => document.cookie)).includes('hashcod_auth_v1'), 'page scripts cannot read the session');
@@ -261,6 +263,7 @@ const edge = http.createServer((req, res) => {
     await page.waitForFunction(() => !document.getElementById('hashcodAuth') && /gabi@github\.example/.test(document.querySelector('.hpa-account')?.textContent || ''), null, { timeout: 20000 });
     assert.deepEqual(gotrue.providers, ['github']); assert.equal(gotrue.exchanges.length, 1, 'one code exchange'); assert.equal(gotrue.browserHits.length, 1);
     assert.equal(byEmail('gabi@github.example').app_metadata.hashcod_recovery, undefined, 'GitHub accounts have no password to recover');
+    assert.deepEqual([byEmail('gabi@github.example').app_metadata.hashcod_logins.n, byEmail('gabi@github.example').app_metadata.hashcod_logins.t[0][1]], [1, 'g'], 'a GitHub sign-in is counted with its method');
     assert.equal(new URL(page.url()).search, '', 'back on the platform with a clean URL');
     await page.locator('.hac').click(); await dialog.waitFor();
     // a callback that did not start here (no PKCE cookie) is refused and says so

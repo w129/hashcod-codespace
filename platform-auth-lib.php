@@ -76,6 +76,25 @@ function hashcodAuthStart(string $uid, string $email, array $user = []): void {
     hashcodAuthStartRaw($uid, $email, $f['ca'], $f['ep']);
 }
 
+/**
+ * Sign-in history for the administrator's Sesiones view. The account keeps a counter and its last 30 sign-ins (time + method) in `app_metadata`
+ * (writable only with the service key), so it needs no extra table and survives redeploys. Best effort: a slow or failing service never blocks a sign-in.
+ * Counting starts when this was deployed; Supabase only remembers the very last sign-in of older accounts.
+ */
+const HASHCOD_LOGIN_HISTORY_MAX = 30;
+
+function hashcodAuthRecordLogin(string $uid, string $method): void {
+    if (hashcodAuthAdminKey() === '' || !in_array($method, ['e', 'g'], true)) return;
+    $cur = hashcodAuthAdmin('GET', '/users/' . rawurlencode($uid), null, 3);
+    if ($cur['status'] !== 200 || !is_array($cur['data'])) return;
+    $meta = is_array($cur['data']['app_metadata'] ?? null) ? $cur['data']['app_metadata'] : [];
+    $old = is_array($meta['hashcod_logins'] ?? null) ? $meta['hashcod_logins'] : [];
+    $times = is_array($old['t'] ?? null) ? array_values(array_filter($old['t'], fn($e) => is_array($e) && is_int($e[0] ?? null) && in_array($e[1] ?? null, ['e', 'g'], true))) : [];
+    $times[] = [time(), $method];
+    $meta['hashcod_logins'] = ['n' => (is_int($old['n'] ?? null) ? $old['n'] : 0) + 1, 't' => array_slice($times, -HASHCOD_LOGIN_HISTORY_MAX)];
+    hashcodAuthAdmin('PUT', '/users/' . rawurlencode($uid), ['app_metadata' => $meta], 3);
+}
+
 /** A password account (not a GitHub-only one) that has no recovery signature yet. */
 function hashcodAuthNeedsRecovery(array $user): bool {
     $providers = is_array($user['app_metadata']['providers'] ?? null) ? $user['app_metadata']['providers'] : [];

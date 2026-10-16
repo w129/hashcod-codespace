@@ -86,6 +86,7 @@ if ($method === 'GET' && $action === 'callback') {
     $email = hashcodAuthEmail($r['data']['user']['email'] ?? null);
     if ($r['status'] !== 200 || !is_string($uid) || $email === null) hashcodAuthLanding('/?auth=failed');
     hashcodAuthStart($uid, $email, $r['data']['user']);
+    hashcodAuthRecordLogin($uid, 'g');
     hashcodAuthLanding('/');
 }
 
@@ -123,6 +124,7 @@ if ($action === 'confirm-recovery') {
     hashcodAuthPendingClear();
     if ($pending['mode'] === 'rotate') hcsJson(['ok' => true, 'signedIn' => false]);
     hashcodAuthStartRaw($pending['uid'], (string)$pending['email'], (int)$pending['ca'], (int)$pending['ep']);
+    hashcodAuthRecordLogin($pending['uid'], 'e');
     hcsJson(['ok' => true, 'signedIn' => true, 'email' => $pending['email']]);
 }
 
@@ -156,4 +158,5 @@ if (hashcodRecoveryReady() && hashcodAuthNeedsRecovery($user)) {
     hcsJson(['ok' => true, 'signedIn' => false, 'pending' => true, 'recoveryCode' => $prepared['code']]);
 }
 hashcodAuthStart($uid, $email, $user);
+hashcodAuthRecordLogin($uid, 'e');
 hcsJson(['ok' => true, 'signedIn' => true, 'email' => $email]);

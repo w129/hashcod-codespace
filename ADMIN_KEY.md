@@ -50,3 +50,11 @@ Menú **Usuarios › Cuentas** (`#cuentas`): todas las cuentas registradas en or
 - **Contraseñas: no se muestran, ni es posible.** Supabase guarda solo un hash bcrypt que nadie puede leer; la API no lo devuelve y la prueba comprueba que nunca sale del servidor.
 - **Eliminar (icono de papelera):** abre una ventana con casilla de confirmación (Animate UI) y envía `POST /api/admin/account-delete {id, email}`. El servidor vuelve a leer la cuenta y exige que el correo coincida (409 si no) antes de borrarla en Supabase; escribe una línea en `data_storage/security/admin-audit.log` (admin con IP en hash, id de la cuenta, correo enmascarado) e invalida la caché de estadísticas. No se puede deshacer.
 - **Entrar a la cuenta (icono de entrada):** el botón está en la lista pero **desactivado**: entrar como otra persona exige crear una sesión de plataforma para esa cuenta, un cambio en el núcleo del inicio de sesión que necesita la autorización expresa del dueño. Pendiente de esa decisión.
+
+## Usuarios › Sesiones
+Menú **Usuarios › Sesiones** (`#sesiones`): cuántas veces entró cada cuenta y cuándo.
+- **Resumen:** entradas de hoy, de los últimos 7 días (con las cuentas distintas) y registradas en total.
+- **Por cuenta:** la lista (más reciente arriba) con el número de entradas y una barra relativa a la cuenta que más entra; cada fila se despliega (Accordion de Animate UI) con las fechas de sus últimas 10 entradas y el método (correo o GitHub).
+- **Actividad reciente:** las últimas 100 entradas de todas las cuentas, agrupadas por día. Hay buscador por correo.
+- **De dónde sale:** cada inicio de sesión con credenciales (contraseña, GitHub, o el que cierra el alta/recuperación) lo anota `hashcodAuthRecordLogin()` en el propio usuario de Supabase (`app_metadata.hashcod_logins`: contador exacto + las últimas 30 entradas con hora y método). No hay tabla nueva y sobrevive a los despliegues. Es de mejor esfuerzo: si Supabase tarda o falla, el inicio de sesión no se bloquea (cuesta como mucho unos segundos más).
+- **Límites honestos:** el registro empieza cuando se despliega este cambio. De las cuentas anteriores Supabase solo recuerda la última entrada, y así se muestra («sin registro»). Se anota el inicio de sesión, no cada visita con la sesión ya abierta. API: `GET /api/admin/sessions` (`admin-sessions-lib.php`); no devuelve identificadores ni hashes.

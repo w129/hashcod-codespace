@@ -80,5 +80,6 @@ putenv('HASHCOD_VOICE_SOCKET');
 
 // The voice routes are entrance proofs: they must be reachable before a platform period exists (the gate that said "Inicia la sesión desde Entrar Gratis").
 $router = (string)file_get_contents(dirname(__DIR__, 2) . '/router.php');
-check(str_contains($router, "'/api/admin-device/voice-challenge', '/api/admin-device/voice-verify'"), 'voice routes exempt from the platform-period gate');
+check(str_contains($router, "'/api/admin-device/voice-challenge', '/api/admin-device/voice-verify', '/api/admin-device/voice-ready'"), 'voice routes exempt from the platform-period gate');
+check(adminVoiceReady() === false, 'no worker -> not ready');
 echo "PASS: $count checks\n";

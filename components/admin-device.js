@@ -179,7 +179,16 @@
             async function newChallenge() {
                 go.disabled = true; phrase.textContent = '…';
                 const challenge = await request('voice-challenge', {});
-                token = challenge.token; phrase.textContent = challenge.phrase; go.disabled = false;
+                token = challenge.token; phrase.textContent = challenge.phrase;
+                // The recording button opens only when the voice engine is loaded, so the verdict after speaking takes under a second.
+                msg.textContent = 'Preparando el motor de voz…';
+                for (let i = 0; i < 60; i++) {
+                    const state = await request('voice-ready', {});
+                    if (state.ready) break;
+                    await new Promise(function (r) { window.setTimeout(r, 500); });
+                }
+                msg.textContent = '';
+                go.disabled = false;
             }
             go.addEventListener('click', async function () {
                 go.disabled = true; msg.textContent = 'Grabando… habla ahora (7 s).';

@@ -1161,6 +1161,12 @@ function securityBootstrap($mode = 'web') {
         } elseif ($adminRoute === 'verify') {
             $adminLimit = 20;
             $adminBucket = 'verify';
+        } elseif ($adminRoute === 'voice-ready') {
+            $adminLimit = 120;   // the voice window polls this about twice a second while the engine loads
+            $adminBucket = 'voice_ready';
+        } elseif ($adminRoute === 'voice-challenge' || $adminRoute === 'voice-verify') {
+            $adminLimit = 20;
+            $adminBucket = $adminRoute === 'voice-challenge' ? 'voice_challenge' : 'voice_verify';
         } elseif ($adminRoute === 'authorize') {
             $adminLimit = 60;
             $adminBucket = 'authorize';

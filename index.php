@@ -62,7 +62,7 @@ if (!headers_sent()) {
 <html lang="es">
 <head>
     <style>html:not([data-admin-ip="allowed"]) #cryptoCardValidationLauncherBtn, html:not([data-admin-ip="allowed"]) #d5LauncherBtn { display:none !important; }</style>
-    <script defer src="/components/admin-device.js?v=20261016-voice2"></script>
+    <script defer src="/components/admin-device.js?v=20261016-voice3"></script>
     <script defer src="/components/neural-auto-tracker.js?v=20261014-1"></script>
     <link rel="stylesheet" href="<?php echo htmlspecialchars($L8_BASE, ENT_QUOTES, 'UTF-8'); ?>components/admin-hello-button.css?v=20260909-1">
     <script defer src="<?php echo htmlspecialchars($L8_BASE, ENT_QUOTES, 'UTF-8'); ?>components/admin-hello-button.js?v=20260912-1"></script>

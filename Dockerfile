@@ -130,7 +130,7 @@ RUN ( apt-get update && apt-get install -y --no-install-recommends ffmpeg \
     && /opt/l8-voice/bin/pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch torchaudio \
     && /opt/l8-voice/bin/pip install --no-cache-dir openai-whisper speechbrain soundfile \
     && /opt/l8-voice/bin/pip uninstall -y triton \
-    && /opt/l8-voice/bin/python -c "import whisper; whisper.load_model('base', download_root='/opt/l8-voice/models/whisper', device='cpu')" \
+    && /opt/l8-voice/bin/python -c "import whisper; whisper.load_model('tiny', download_root='/opt/l8-voice/models/whisper', device='cpu')" \
     && /opt/l8-voice/bin/python -c "from speechbrain.inference.speaker import EncoderClassifier as E; E.from_hparams(source='speechbrain/spkrec-ecapa-voxceleb', savedir='/opt/l8-voice/models/ecapa', run_opts={'device':'cpu'})" \
     && chown -R l8user:l8group /opt/l8-voice ) || echo "[l8] voice engine not installed (optional)"
 

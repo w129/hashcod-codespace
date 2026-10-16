@@ -48,7 +48,7 @@ if ($bootstrapSyncPath === '/api/platform-subscription') {
     exit;
 }
 // Only entrance proofs and runtime security configuration may precede selection.
-$periodBootstrapRoute = in_array($bootstrapSyncPath, ['/api/code-access', '/api/mldsa-access', '/api/pqc-actions', '/api/admin-device/status', '/api/admin-device/voice-challenge', '/api/admin-device/voice-verify', '/api/cloudflare/turnstile/config', '/api/hashcod-builder-review'], true)   // the builder's review link is its own credential: no platform period
+$periodBootstrapRoute = in_array($bootstrapSyncPath, ['/api/code-access', '/api/mldsa-access', '/api/pqc-actions', '/api/admin-device/status', '/api/admin-device/voice-challenge', '/api/admin-device/voice-verify', '/api/admin-device/voice-ready', '/api/cloudflare/turnstile/config', '/api/hashcod-builder-review'], true)   // the builder's review link is its own credential: no platform period
     // Public verification of printed constancias (QR / hcod verify) must work for anyone, without a platform period.
     || preg_match('~^/api/constancia/public/HC-\d{4}-\d{6}(?:\.cod)?$~', $bootstrapSyncPath) === 1
     || $bootstrapSyncPath === '/api/constancia/ledger-head'   // public ledger anchor: anyone can verify it without this server

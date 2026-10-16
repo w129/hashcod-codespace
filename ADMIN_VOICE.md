@@ -15,8 +15,13 @@
 
 Fail-closed: con el flag activo, si falta la huella, el motor o ffmpeg, **nadie entra** (no hay vuelta atrás a solo-CodeKey: con el flag activo la CodeKey sola ya no abre nada). Escritorio (puente loopback) no cambia.
 
-## Velocidad (motor caliente)
-Cargar Whisper + ECAPA tarda ~8 s; comprobar una grabación ya cargada tarda ~1.5–2 s. Para que no lo notes: al pedir la frase, PHP arranca en segundo plano `scripts/voice_gate.py serve` (socket unix privado `data_storage/security/voice.sock`, permisos 0600). Los modelos se cargan mientras lees la frase y grabas (7 s), y la comprobación responde en ~2 s. Medido por el servidor real (PHP router + motor real): 1.8 s por intento con el motor caliente. El trabajador se apaga solo tras 5 min sin uso (`HASHCOD_VOICE_IDLE`), así que la memoria (~0.9 GB) solo se usa alrededor de un inicio de sesión de administrador. Si el trabajador no estuviera, se usa el comando de un solo uso (~10 s) como respaldo.
+## Velocidad: menos de 1 s para el veredicto
+Medido con el servidor real (router PHP + motor real, grabaciones de 7 s con silencios): **0.77–0.87 s** desde que se envía el audio hasta la respuesta, también en el primer intento tras arrancar el motor en frío.
+- Al pedir la frase, PHP arranca en segundo plano `scripts/voice_gate.py serve` (socket unix privado 0600 en `data_storage/security/voice.sock`). El socket solo existe cuando los modelos ya cargaron y se calentaron, así que "conectable" = "listo".
+- La ventana de voz consulta `/api/admin-device/voice-ready` (cada 0.5 s) y **abre el botón Grabar solo cuando el motor está listo** (con el motor ya caliente es instantáneo; en frío son unos 5–9 s mientras lees la frase). Así el veredicto tras hablar nunca incluye la carga de modelos.
+- Trabajo por intento: ffmpeg recorta los silencios (~0.13 s), ECAPA sobre los primeros 3 s de voz con 1 hilo (~0.4 s) y Whisper `tiny` sin marcas de tiempo (~0.3 s). Whisper `tiny` puede fallar una palabra: un desafío de 5 palabras tolera una; la identidad la decide el hablante.
+- Con las grabaciones del dueño y los 3 s de ECAPA, la voz propia dio 0.56–0.61 (umbral 0.45) y las voces simuladas 0.08–0.18.
+- El trabajador se apaga solo tras 5 min sin uso (`HASHCOD_VOICE_IDLE`): la memoria (~0.7 GB) solo se usa alrededor de un inicio de sesión de administrador. Si el trabajador no estuviera, se usa el comando de un solo uso (~10 s) como respaldo.
 
 ## Variables
 | Variable | Uso |
@@ -25,7 +30,7 @@ Cargar Whisper + ECAPA tarda ~8 s; comprobar una grabación ya cargada tarda ~1.
 | `HASHCOD_ADMIN_VOICEPRINT` | huella (base64, 768 bytes). Dato biométrico: solo como variable secreta, nunca en el repositorio. Alternativa: `data_storage/security/admin-voiceprint.b64` |
 | `HASHCOD_VOICE_PYTHON` | Python con whisper+speechbrain (por defecto `/opt/l8-voice/bin/python`, luego `python3`) |
 | `HASHCOD_VOICE_THRESHOLD` | umbral del hablante (0.45) |
-| `HASHCOD_VOICE_WHISPER_MODEL` | `base` por defecto (`tiny` es más rápido/barato, `small` más preciso) |
+| `HASHCOD_VOICE_WHISPER_MODEL` | `tiny` por defecto (más rápido; `base` es más preciso pero más lento) |
 | `HASHCOD_VOICE_MODELS` | carpeta de caché de modelos |
 | `HASHCOD_VOICE_SOCKET` / `HASHCOD_VOICE_IDLE` | socket del motor caliente / segundos de inactividad antes de apagarse (300) |
 

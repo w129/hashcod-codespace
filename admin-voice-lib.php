@@ -104,16 +104,25 @@ function adminVoiceRecord(string $ip, bool $ok): void {
     @file_put_contents($file, json_encode(['miss' => $miss]), LOCK_EX);
 }
 
-// Convert whatever the browser recorded (webm/ogg/mp4) to a 16 kHz mono WAV capped at 10 s. Returns the wav path or ''.
-function adminVoiceToWav(string $tmpUpload): string {
+// Convert whatever the browser recorded (webm/ogg/mp4) to a 16 kHz mono WAV, at most 10 s, with the silence at both ends trimmed:
+// the checks then work on ~4 s of speech instead of the whole 7 s recording, which is what keeps the verdict under a second.
+function adminVoiceFfmpeg(string $tmpUpload, string $filter): string {
     $out = tempnam(sys_get_temp_dir(), 'hcv') . '.wav';
-    $cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-t', '10', '-i', $tmpUpload, '-ac', '1', '-ar', '16000', '-f', 'wav', $out];
+    $cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-t', '10', '-i', $tmpUpload, '-ac', '1', '-ar', '16000'];
+    if ($filter !== '') array_push($cmd, '-af', $filter);
+    array_push($cmd, '-f', 'wav', $out);
     $proc = @proc_open($cmd, [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
     if (!is_resource($proc)) return '';
     fclose($pipes[0]); stream_get_contents($pipes[1]); stream_get_contents($pipes[2]); fclose($pipes[1]); fclose($pipes[2]);
-    $ok = proc_close($proc) === 0 && is_file($out) && filesize($out) > 32000;
+    $ok = proc_close($proc) === 0 && is_file($out) && filesize($out) > 32000;   // at least 1 s
     if (!$ok) { @unlink($out); return ''; }
     return $out;
+}
+
+function adminVoiceToWav(string $tmpUpload): string {
+    $trim = 'silenceremove=start_periods=1:start_silence=0.15:start_threshold=-42dB,areverse,silenceremove=start_periods=1:start_silence=0.15:start_threshold=-42dB,areverse';
+    $wav = adminVoiceFfmpeg($tmpUpload, $trim);
+    return $wav !== '' ? $wav : adminVoiceFfmpeg($tmpUpload, '');   // a very quiet or very short clip: use it untrimmed
 }
 
 function adminVoiceSocket(): string {
@@ -134,6 +143,14 @@ function adminVoiceWarm(): void {
     $cmd = 'HASHCOD_VOICE_SOCKET=' . escapeshellarg($sock) . ' nohup ' . escapeshellarg(adminVoicePython()) . ' ' . escapeshellarg(__DIR__ . '/scripts/voice_gate.py') . ' serve >/dev/null 2>&1 &';
     $proc = @proc_open(['/bin/sh', '-c', $cmd], [0 => ['file', '/dev/null', 'r'], 1 => ['file', '/dev/null', 'w'], 2 => ['file', '/dev/null', 'w']], $pipes, __DIR__);
     if (is_resource($proc)) proc_close($proc);
+}
+
+// True when the warm worker has finished loading (its socket only exists after the models are loaded and warmed up).
+function adminVoiceReady(): bool {
+    $probe = @stream_socket_client('unix://' . adminVoiceSocket(), $errno, $err, 0.5);
+    if (!$probe) return false;
+    fclose($probe);
+    return true;
 }
 
 // Fast path: ask the warm worker (about 1-3 s). Returns the decoded reply or null when it is not reachable.

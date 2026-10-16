@@ -415,11 +415,15 @@ function adminDeviceApi(string $path): void {
         adminGrantAccess();
     }
 
-    if ($path === '/api/admin-device/voice-challenge' || $path === '/api/admin-device/voice-verify') {
+    if (in_array($path, ['/api/admin-device/voice-challenge', '/api/admin-device/voice-verify', '/api/admin-device/voice-ready'], true)) {
         if (!adminVoiceRequired()) adminJson(404, ['ok'=>false, 'error'=>'Ruta no encontrada']);
         $ip = adminClientIp($_SERVER);
         if ($ip === '') adminJson(403, ['ok'=>false, 'error'=>'Red no autorizada.']);
         if (adminVoiceLocked($ip)) adminJson(429, ['ok'=>false, 'error'=>'Demasiados intentos de voz. Espera 15 minutos.']);
+        if ($path === '/api/admin-device/voice-ready') {
+            if (!adminVoiceReady()) adminVoiceWarm();
+            adminJson(200, ['ok'=>true, 'ready'=>adminVoiceReady()]);
+        }
         if ($path === '/api/admin-device/voice-challenge') {
             if (adminVoiceVoiceprint() === '') adminJson(503, ['ok'=>false, 'error'=>'La huella de voz del administrador no está configurada.']);
             adminVoiceWarm();   // models load while the owner reads the phrase and records

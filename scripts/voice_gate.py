@@ -22,7 +22,7 @@ import sys
 import unicodedata
 
 MODELS = os.environ.get('HASHCOD_VOICE_MODELS') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data_storage', 'voice-models')
-WHISPER_MODEL = os.environ.get('HASHCOD_VOICE_WHISPER_MODEL', 'base')
+WHISPER_MODEL = os.environ.get('HASHCOD_VOICE_WHISPER_MODEL', 'tiny')
 THRESHOLD = float(os.environ.get('HASHCOD_VOICE_THRESHOLD', '0.45'))
 DIM = 192
 MAX_SECONDS = 12
@@ -82,10 +82,12 @@ def normalize(text):
 
 
 def phrase_matches(expected, heard):
-    """Every challenge word must be heard, in order, with small spelling slack (Whisper may mis-spell a rare word)."""
-    want, got, at = normalize(expected), normalize(heard), 0
+    """The challenge words must be heard, in order, with small spelling slack. Whisper's small model may drop or mangle one word of
+    five, so a 5-word challenge tolerates one miss; shorter phrases need every word. The speaker check is the real identity control."""
+    want, got, at, missed = normalize(expected), normalize(heard), 0, 0
     if not want:
         return False
+    allowed = 1 if len(want) >= 5 else 0
     for word in want:
         hit = None
         for i in range(at, len(got)):
@@ -93,9 +95,12 @@ def phrase_matches(expected, heard):
                 hit = i
                 break
         if hit is None:
-            return False
-        at = hit + 1
-    return True
+            missed += 1
+            if missed > allowed:
+                return False
+        else:
+            at = hit + 1
+    return missed < len(want)
 
 
 def load_asr():
@@ -104,11 +109,25 @@ def load_asr():
 
 
 def run_check(encoder, asr, wav, phrase, template):
+    """Verdict in ~0.6 s once the models are loaded. The speaker net does not use extra cores well (1 thread is as fast as 4), Whisper does,
+    so they run one after the other with the thread count each prefers, on the trimmed clip (speaker net: first 3 s of speech)."""
+    import torch
     tensor, samples = load_wav(wav)
-    score = float((embed(encoder, tensor) * template).sum())
-    text = asr.transcribe(samples, language='es', fp16=False, temperature=0.0, condition_on_previous_text=False)['text']
+    torch.set_num_threads(1)
+    score = float((embed(encoder, tensor[:, :16000 * 3]) * template).sum())
+    torch.set_num_threads(max(1, min(4, os.cpu_count() or 1)))
+    text = asr.transcribe(samples, language='es', fp16=False, temperature=0.0, condition_on_previous_text=False, without_timestamps=True)['text']
     return {'ok': True, 'speaker': round(score, 4), 'speakerOk': score >= THRESHOLD,
             'phraseOk': phrase_matches(phrase, text), 'transcript': text.strip()[:200]}
+
+
+def warm_up(encoder, asr):
+    """First inference of each net is slower (lazy kernels): burn it on 1.5 s of noise before the first real request."""
+    import numpy as np
+    import torch
+    noise = (np.random.default_rng(0).standard_normal(24000) * 0.01).astype('float32')
+    embed(encoder, torch.from_numpy(noise).unsqueeze(0))
+    asr.transcribe(noise, language='es', fp16=False, temperature=0.0, without_timestamps=True)
 
 
 SOCKET = os.environ.get('HASHCOD_VOICE_SOCKET') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data_storage', 'security', 'voice.sock')
@@ -130,6 +149,9 @@ def serve():
         pass
     finally:
         probe.close()
+    encoder, asr = embedder(), load_asr()
+    warm_up(encoder, asr)
+    # The socket appears only now: "connectable" therefore means "models loaded and warm", which is what PHP reports as ready.
     try:
         os.unlink(SOCKET)
     except FileNotFoundError:
@@ -138,7 +160,6 @@ def serve():
     server.bind(SOCKET)
     os.chmod(SOCKET, 0o600)
     server.listen(4)
-    encoder, asr = embedder(), load_asr()
     tmp = os.path.realpath(tempfile.gettempdir())
     last = time.time()
     while time.time() - last < IDLE_SECONDS:

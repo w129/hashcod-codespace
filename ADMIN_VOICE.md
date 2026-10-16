@@ -4,7 +4,7 @@ El acceso de administrador ahora tiene tres pasos: **red autorizada → CodeKey 
 
 ## Qué hace cada pieza
 - **Whisper** ([openai/whisper](https://github.com/openai/whisper), MIT) solo *transcribe*: comprueba que se dijo la frase aleatoria del desafío. No identifica personas.
-- **SpeechBrain ECAPA-TDNN** (Apache-2.0) compara el timbre de la grabación con la huella de voz del administrador (coseno; umbral `HASHCOD_VOICE_THRESHOLD`, 0.40 por defecto).
+- **SpeechBrain ECAPA-TDNN** (Apache-2.0) compara el timbre de la grabación con la huella de voz del administrador (coseno; umbral `HASHCOD_VOICE_THRESHOLD`, 0.45 por defecto).
 - Ambas condiciones deben cumplirse. Un solo mensaje genérico al fallar (no revela cuál falló).
 
 ## Flujo
@@ -21,7 +21,7 @@ Fail-closed: con el flag activo, si falta la huella, el motor o ffmpeg, **nadie 
 | `HASHCOD_ADMIN_VOICE=1` | exige la voz |
 | `HASHCOD_ADMIN_VOICEPRINT` | huella (base64, 768 bytes). Dato biométrico: solo como variable secreta, nunca en el repositorio. Alternativa: `data_storage/security/admin-voiceprint.b64` |
 | `HASHCOD_VOICE_PYTHON` | Python con whisper+speechbrain (por defecto `/opt/l8-voice/bin/python`, luego `python3`) |
-| `HASHCOD_VOICE_THRESHOLD` | umbral del hablante (0.40) |
+| `HASHCOD_VOICE_THRESHOLD` | umbral del hablante (0.45) |
 | `HASHCOD_VOICE_WHISPER_MODEL` | `base` por defecto (`tiny` es más rápido/barato, `small` más preciso) |
 | `HASHCOD_VOICE_MODELS` | carpeta de caché de modelos |
 
@@ -38,6 +38,6 @@ Pega ese valor en la variable `HASHCOD_ADMIN_VOICEPRINT`. Borra las grabaciones 
 ## Límites honestos
 - La voz **sola** no es segura: una voz clonada con IA o una grabación en vivo del propio dueño puede engañar a un verificador de hablante. Por eso va encima de la IP y la CodeKey, y la frase cambia cada vez (una grabación vieja no sirve).
 - El token de desafío es sin estado (funciona en las 2 réplicas) pero no es de un solo uso estricto dentro de sus 2 minutos.
-- El umbral 0.40 sale de pruebas con una sola muestra (4 s). Hay que calibrarlo con tus grabaciones reales: si te rechaza, baja a 0.35; si sospechas falsos positivos, sube.
+- Umbral 0.45: con 4 grabaciones reales del dueño (leave-one-out) la voz propia dio 0.59–0.70 y las voces simuladas (tono alterado) 0.06–0.28. Son pocas muestras y sin impostores reales: es una calibración inicial, no una garantía.
 - Coste: el motor necesita Python + torch CPU (~1 GB en disco) y ~1–2 s de CPU por intento en cada réplica. **No** está en el `Dockerfile` actual; añadirlo aumenta imagen y RAM en Railway. Hasta decidirlo, no actives el flag en producción (nadie podría entrar).
 - No probado de extremo a extremo por HTTP con la CodeKey real (su cuaderno es secreto); sí el motor real sobre un audio, y las piezas PHP/JS por separado.

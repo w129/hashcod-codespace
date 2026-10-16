@@ -23,7 +23,7 @@ import unicodedata
 
 MODELS = os.environ.get('HASHCOD_VOICE_MODELS') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data_storage', 'voice-models')
 WHISPER_MODEL = os.environ.get('HASHCOD_VOICE_WHISPER_MODEL', 'base')
-THRESHOLD = float(os.environ.get('HASHCOD_VOICE_THRESHOLD', '0.40'))
+THRESHOLD = float(os.environ.get('HASHCOD_VOICE_THRESHOLD', '0.45'))
 DIM = 192
 MAX_SECONDS = 12
 

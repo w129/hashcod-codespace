@@ -22,7 +22,7 @@ const SOCIAL = [{ id: 'github', label: 'GitHub', icon: <GitHubMark /> }];
 
 // The recovery signature (ML-DSA-87) is shown once, here, and never again: the server keeps only a hash of it.
 function RecoveryPanel({ code, title, intro, action, onDone }) {
-  const [saved, setSaved] = useState(false), [copied, setCopied] = useState(false);
+  const [saved, setSaved] = useState(false), [copied, setCopied] = useState(false), [busy, setBusy] = useState(false), [err, setErr] = useState('');
   const copy = async () => { try { await navigator.clipboard.writeText(code); setCopied(true); } catch { setCopied(false); } };
   const download = () => {
     const blob = new Blob([`Hashcod Codespace · firma de recuperación (ML-DSA-87)\nGenerada: ${new Date().toISOString()}\nGuárdala en un lugar seguro y no la compartas: quien la tenga puede cambiar tu contraseña.\n\n${code}\n`], { type: 'text/plain' });
@@ -36,7 +36,8 @@ function RecoveryPanel({ code, title, intro, action, onDone }) {
     <textarea id="hau-code" className="hau-code" readOnly rows={5} value={code} spellCheck={false} onFocus={e => e.target.select()} />
     <div className="hau-row"><button type="button" className="hau-ghost" onClick={copy}>{copied ? 'Copiada ✓' : 'Copiar'}</button><button type="button" className="hau-ghost" onClick={download}>Descargar .txt</button></div>
     <label className="hau-check"><input type="checkbox" checked={saved} onChange={e => setSaved(e.target.checked)} /> Ya la guardé en un lugar seguro</label>
-    <button className="hau-submit" type="button" disabled={!saved} onClick={onDone}>{action}</button>
+    {err && <p className="hau-error" role="alert">{err}</p>}
+    <button className="hau-submit" type="button" disabled={!saved || busy} onClick={async () => { setBusy(true); setErr(''); const problem = await onDone(); if (problem) { setErr(problem); setBusy(false); } }}>{busy ? 'Un momento…' : action}</button>
   </div>;
 }
 
@@ -66,6 +67,13 @@ export default function AuthScreen({ providers, available = true, recovery = fal
   };
   const pick = next => { if (!busy) { setMode(next); setError(''); setNotice(''); } };
   const goLogin = () => { setFresh(null); setMode('login'); setError(''); setNotice(''); };
+  // The signature counts (and the session starts) only once the person confirms they kept it; the server answers with the problem, if any.
+  async function confirmKept() {
+    const { ok, data } = await call({ action: 'confirm-recovery' });
+    if (!ok) return data?.error || 'No se pudo conectar con el servicio de cuentas. Intenta de nuevo.';
+    if (data.signedIn) { setNotice('Entrando…'); window.location.reload(); return ''; }
+    goLogin(); return '';
+  }
 
   async function submit(event) {
     event.preventDefault();
@@ -79,7 +87,7 @@ export default function AuthScreen({ providers, available = true, recovery = fal
     setBusy(true);
     const { ok, data } = recover ? await call({ action: 'recover', code, password }) : await call({ action: mode, email: mail, password });
     if (ok && recover) { setBusy(false); setPassword(''); setAgain(''); setCode(''); setFresh({ code: data.recoveryCode, kind: 'recovered', message: data.message }); return; }
-    if (ok && data.signedIn && data.recoveryCode) { setBusy(false); setFresh({ code: data.recoveryCode, kind: 'created' }); return; }
+    if (ok && data.recoveryCode) { setBusy(false); setFresh({ code: data.recoveryCode, kind: 'created' }); return; }
     if (ok && data.signedIn) { setNotice('Entrando…'); window.location.reload(); return; }
     setBusy(false);
     if (ok && data.confirm) { setMode('login'); setPassword(''); setAgain(''); return setNotice(data.message); }
@@ -97,9 +105,9 @@ export default function AuthScreen({ providers, available = true, recovery = fal
         <small>Tu cuenta se guarda de forma segura en Supabase.</small>
       </aside>
       <div className="hau-form">
-        {fresh?.kind === 'created' && <RecoveryPanel code={fresh.code} title="Guarda tu firma de recuperación" action="Entrar a Hashcod" onDone={() => { setNotice('Entrando…'); window.location.reload(); }}
-          intro="Es una firma criptográfica ML-DSA-87 única de tu cuenta. Es la única forma de recuperar tu contraseña si la olvidas y se muestra una sola vez: guárdala en un lugar seguro y no la compartas." />}
-        {fresh?.kind === 'recovered' && <RecoveryPanel code={fresh.code} title="Contraseña actualizada" action="Ir a iniciar sesión" onDone={goLogin}
+        {fresh?.kind === 'created' && <RecoveryPanel code={fresh.code} title="Guarda tu firma de recuperación" action="Entrar a Hashcod" onDone={confirmKept}
+          intro="Es una firma criptográfica ML-DSA-87 única de tu cuenta. Es la única forma de recuperar tu contraseña si la olvidas y se muestra una sola vez: guárdala en un lugar seguro y no la compartas. Tu cuenta la registra cuando confirmas que la guardaste." />}
+        {fresh?.kind === 'recovered' && <RecoveryPanel code={fresh.code} title="Contraseña actualizada" action="Ir a iniciar sesión" onDone={confirmKept}
           intro={fresh.message} />}
         {!fresh && <form className="hau-inner" onSubmit={submit} noValidate>
           <h1 id="hau-title">{recover ? 'Recupera tu contraseña' : signup ? 'Crea tu cuenta' : 'Inicia sesión'}</h1>

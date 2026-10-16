@@ -56,13 +56,30 @@ function hashcodAuthOk(): bool {
     return !hashcodAuthRequired() || hashcodAuthSession() !== null;
 }
 
-/** $user is the GoTrue user object: its creation date starts the free month and its `hashcod_epoch` lets a recovery end older sessions. */
-function hashcodAuthStart(string $uid, string $email, array $user = []): void {
-    $exp = time() + HASHCOD_AUTH_TTL;
+/** What a session remembers about the account: its creation date starts the free month and its `hashcod_epoch` lets a recovery end older sessions. */
+function hashcodAuthFields(array $user): array {
     $created = is_string($user['created_at'] ?? null) ? strtotime($user['created_at']) : false;
     $epoch = $user['app_metadata']['hashcod_epoch'] ?? 0;
-    mldsaCookie(HASHCOD_AUTH_COOKIE, mldsaSeal(['kind' => 'auth-v1', 'host' => mldsaHost(), 'uid' => $uid, 'email' => $email, 'exp' => $exp,
-        'ca' => $created !== false ? (int)$created : 0, 'ep' => is_int($epoch) ? $epoch : 0]), $exp);
+    return ['ca' => $created !== false ? (int)$created : 0, 'ep' => is_int($epoch) ? $epoch : 0];
+}
+
+function hashcodAuthStartRaw(string $uid, string $email, int $ca, int $ep): void {
+    $exp = time() + HASHCOD_AUTH_TTL;
+    mldsaCookie(HASHCOD_AUTH_COOKIE, mldsaSeal(['kind' => 'auth-v1', 'host' => mldsaHost(), 'uid' => $uid, 'email' => $email, 'exp' => $exp, 'ca' => $ca, 'ep' => $ep]), $exp);
+    // The account was just checked by the login itself: record the "yes" for this session.
+    if (function_exists('l8CacheSet') && hashcodAuthAdminKey() !== '') l8CacheSet(hashcodAuthLiveKey($uid, $ep), ['ok' => true], hashcodAuthRevalidateSeconds());
+}
+
+/** $user is the GoTrue user object. */
+function hashcodAuthStart(string $uid, string $email, array $user = []): void {
+    $f = hashcodAuthFields($user);
+    hashcodAuthStartRaw($uid, $email, $f['ca'], $f['ep']);
+}
+
+/** A password account (not a GitHub-only one) that has no recovery signature yet. */
+function hashcodAuthNeedsRecovery(array $user): bool {
+    $providers = is_array($user['app_metadata']['providers'] ?? null) ? $user['app_metadata']['providers'] : [];
+    return in_array('email', $providers, true) && !isset($user['app_metadata']['hashcod_recovery']);
 }
 
 function hashcodAuthEnd(): void {
@@ -186,18 +203,26 @@ function hashcodAuthRevalidateSeconds(): int {
     return $v >= 1 && $v <= 3600 ? $v : 600;
 }
 
+function hashcodAuthLiveKey(string $uid, int $ep): string {
+    return 'hashcod_auth_live_v2_' . hash('sha256', $uid . '|' . $ep);
+}
+
 function hashcodAuthStillValid(array $session): bool {
     if (!hashcodAuthRequired() || hashcodAuthAdminKey() === '') return true;
-    $key = 'hashcod_auth_live_v1_' . hash('sha256', $session['uid']);
+    $key = hashcodAuthLiveKey($session['uid'], $session['ep']);   // per session epoch: a new session after a recovery never reads the old answer
     $known = function_exists('l8CacheGet') ? l8CacheGet($key) : null;
-    if (is_array($known)) return ($known['ep'] ?? null) === $session['ep'] && ($known['ok'] ?? false) === true;
+    if (is_array($known)) return ($known['ok'] ?? false) === true;
     $r = hashcodAuthAdmin('GET', '/users/' . rawurlencode($session['uid']), null, 3);
     if ($r['status'] === 0 || $r['status'] >= 500) return true;
     $user = $r['data'];
     $ok = $r['status'] === 200 && is_array($user) && empty($user['banned_until']) && empty($user['deleted_at']);
     $epoch = is_array($user) && is_int($user['app_metadata']['hashcod_epoch'] ?? null) ? $user['app_metadata']['hashcod_epoch'] : 0;
-    if (function_exists('l8CacheSet')) l8CacheSet($key, ['ok' => $ok, 'ep' => $epoch], hashcodAuthRevalidateSeconds());
-    return $ok && $epoch === $session['ep'];
+    $ok = $ok && $epoch === $session['ep'];
+    // A password account that never kept its recovery signature signs in again: the login is where it is shown (and kept) once.
+    if ($ok && hashcodRecoveryReady() && hashcodAuthNeedsRecovery($user)) $ok = false;
+    // A "no" is remembered only a few seconds, so a fresh sign-in (which records its own "yes") is never held back by the answer for the old session.
+    if (function_exists('l8CacheSet')) l8CacheSet($key, ['ok' => $ok], $ok ? hashcodAuthRevalidateSeconds() : min(5, hashcodAuthRevalidateSeconds()));
+    return $ok;
 }
 
 /** The free month belongs to the account: it counts from the account's creation, so clearing cookies or signing in elsewhere never restarts it. */
@@ -219,18 +244,20 @@ function hashcodRecoveryMessage(string $uid, string $nonce, int $issued): string
 
 /** Recovery needs the service key and the platform's ML-DSA-87 key pair (the same one the PQC actions use). */
 function hashcodRecoveryReady(): bool {
-    static $ready = null;
-    if ($ready !== null) return $ready;
-    if (hashcodAuthAdminKey() === '') return $ready = false;
+    static $ready = [];
+    $key = hashcodAuthAdminKey();
+    if (isset($ready[$key])) return $ready[$key];
+    if ($key === '') return $ready[$key] = false;
     require_once __DIR__ . '/pqc-actions-lib.php';
-    return $ready = pqaPublicKeyB64() !== '';
+    return $ready[$key] = pqaPublicKeyB64() !== '';
 }
 
 /**
- * Signs (uid, fresh random nonce, time) with the platform key and stores only the nonce, the time and the SHA-256 of the signature in the account's
- * app_metadata (writable by the service key only). Every account, and every rotation, gets a different signature. Returns the code to show ONCE.
+ * Signs (uid, fresh random nonce, time) with the platform key. Nothing is stored yet: the code is shown once, and only when the person confirms they kept it
+ * (hashcodRecoveryCommit) does the account keep the nonce, the time and the SHA-256 of the signature (app_metadata is writable by the service key only).
+ * Every account, and every rotation, gets a different signature.
  */
-function hashcodRecoveryIssue(string $uid): ?string {
+function hashcodRecoveryPrepare(string $uid): ?array {
     if (!hashcodRecoveryReady()) return null;
     $nonce = hashcodAuthB64u(random_bytes(24));
     $issued = time();
@@ -238,9 +265,35 @@ function hashcodRecoveryIssue(string $uid): ?string {
     if (!is_array($signed)) return null;
     $sig = (string)$signed['signature_b64'];
     $raw = base64_decode($sig, true);
-    if (!is_string($raw)) return null;
-    $w = hashcodAuthPatchMeta($uid, ['hashcod_recovery' => ['v' => 1, 'nonce' => $nonce, 'issued' => $issued, 'sig_sha256' => hash('sha256', $raw)]]);
-    return $w['status'] === 200 ? HASHCOD_RECOVERY_PREFIX . $uid . '.' . $sig : null;
+    if (!is_string($raw) || strlen($raw) !== 4627) return null;
+    return ['code' => HASHCOD_RECOVERY_PREFIX . $uid . '.' . $sig, 'record' => ['v' => 1, 'nonce' => $nonce, 'issued' => $issued, 'sig_sha256' => hash('sha256', $raw)]];
+}
+
+function hashcodRecoveryCommit(string $uid, array $record): bool {
+    return hashcodAuthPatchMeta($uid, ['hashcod_recovery' => $record])['status'] === 200;
+}
+
+const HASHCOD_AUTH_PENDING_COOKIE = 'hashcod_auth_pending_v1';
+
+/** The step between "the code was shown" and "the person confirmed they kept it": a signed cookie, 15 minutes, only for /api/platform-auth. */
+function hashcodAuthPendingSet(string $mode, string $uid, string $email, array $fields, array $record): void {
+    $exp = time() + 900;
+    setcookie(HASHCOD_AUTH_PENDING_COOKIE, mldsaSeal(['kind' => 'auth-pending-v1', 'host' => mldsaHost(), 'mode' => $mode, 'uid' => $uid, 'email' => $email,
+        'ca' => $fields['ca'], 'ep' => $fields['ep'], 'record' => $record, 'exp' => $exp]), ['expires' => $exp, 'path' => '/api/platform-auth', 'secure' => mldsaHttps(), 'httponly' => true, 'samesite' => 'Strict']);
+}
+
+function hashcodAuthPendingGet(): ?array {
+    $d = mldsaOpen((string)($_COOKIE[HASHCOD_AUTH_PENDING_COOKIE] ?? ''));
+    if (!is_array($d) || ($d['kind'] ?? '') !== 'auth-pending-v1' || !hash_equals((string)($d['host'] ?? ''), mldsaHost())) return null;
+    if (!is_int($d['exp'] ?? null) || $d['exp'] <= time() || !in_array($d['mode'] ?? '', ['session', 'rotate'], true)) return null;
+    if (!is_string($d['uid'] ?? null) || preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/D', $d['uid']) !== 1) return null;
+    $r = $d['record'] ?? null;
+    if (!is_array($r) || ($r['v'] ?? null) !== 1 || !is_string($r['nonce'] ?? null) || !is_int($r['issued'] ?? null) || !is_string($r['sig_sha256'] ?? null)) return null;
+    return $d + ['ca' => 0, 'ep' => 0];
+}
+
+function hashcodAuthPendingClear(): void {
+    setcookie(HASHCOD_AUTH_PENDING_COOKIE, '', ['expires' => time() - 3600, 'path' => '/api/platform-auth', 'secure' => mldsaHttps(), 'httponly' => true, 'samesite' => 'Strict']);
 }
 
 /** HC-REC1.<uid>.<signature>, whitespace and line breaks tolerated. */
@@ -266,12 +319,11 @@ function hashcodRecoveryCheck(array $parsed): ?array {
     return is_array($ok) ? $user : null;
 }
 
-/** New password + rotation (the used code stops working) + a new epoch (older sessions end within ten minutes, when each instance next checks the account). Returns the new code, or null. */
-function hashcodRecoveryRedeem(array $parsed, array $user, string $password): ?string {
+/** New password + a new epoch (older sessions end within ten minutes, when each instance next checks the account). Returns the NEW code, prepared and not yet kept: the used one dies when this one is confirmed. */
+function hashcodRecoveryRedeem(array $parsed, array $user, string $password): ?array {
     $uid = $parsed['uid'];
     $r = hashcodAuthPatchMeta($uid, ['hashcod_epoch' => time()], ['password' => $password]);
-    if ($r['status'] !== 200) return null;
-    return hashcodRecoveryIssue($uid);
+    return $r['status'] === 200 ? hashcodRecoveryPrepare($uid) : null;
 }
 
 /** Stable Spanish messages; never the upstream text, codes or ids. */

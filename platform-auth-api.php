@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 /**
- * /api/platform-auth — Hashcod accounts (Supabase Auth). GET ?action=session|oauth|callback, POST {action: signup|login|logout|recover}.
+ * /api/platform-auth — Hashcod accounts (Supabase Auth). GET ?action=session|oauth|callback, POST {action: signup|login|logout|recover|confirm-recovery}.
  * Same-origin only, rate limited, answers with stable Spanish messages (see hashcodAuthError). Passwords go PHP → GoTrue over TLS and are never stored here.
  */
 define('HCS_LIBRARY_ONLY', true);
@@ -109,7 +109,21 @@ if ($action === 'recover') {
     if ($user === null) hcsJson(['ok' => false, 'error' => $invalid], 400);   // same answer for "no such account", "wrong code" and "already used"
     $fresh = hashcodRecoveryRedeem($parsed, $user, $body['password']);
     if ($fresh === null) hcsJson(['ok' => false, 'error' => 'No se pudo actualizar la contraseña. Intenta de nuevo.'], 503);
-    hcsJson(['ok' => true, 'recoveryCode' => $fresh, 'message' => 'Contraseña actualizada. Guarda tu nueva firma de recuperación: la anterior dejó de funcionar.']);
+    // The new signature replaces the used one only when the person confirms they kept it (confirm-recovery); until then the old one still works.
+    hashcodAuthPendingSet('rotate', $parsed['uid'], '', ['ca' => 0, 'ep' => 0], $fresh['record']);
+    hcsJson(['ok' => true, 'recoveryCode' => $fresh['code'], 'pending' => true, 'message' => 'Contraseña actualizada. Guarda tu nueva firma de recuperación: cuando confirmes que la guardaste, la anterior deja de funcionar.']);
+}
+
+if ($action === 'confirm-recovery') {
+    policyConsentGuard();
+    hashcodAuthLimit('auth-confirm', 20, 600);
+    $pending = hashcodAuthPendingGet();
+    if ($pending === null) hcsJson(['ok' => false, 'error' => 'La confirmación caducó. Inicia sesión de nuevo para ver tu firma.'], 400);
+    if (!hashcodRecoveryCommit($pending['uid'], $pending['record'])) hcsJson(['ok' => false, 'error' => 'No se pudo guardar tu firma de recuperación. Intenta de nuevo.'], 503);
+    hashcodAuthPendingClear();
+    if ($pending['mode'] === 'rotate') hcsJson(['ok' => true, 'signedIn' => false]);
+    hashcodAuthStartRaw($pending['uid'], (string)$pending['email'], (int)$pending['ca'], (int)$pending['ep']);
+    hcsJson(['ok' => true, 'signedIn' => true, 'email' => $pending['email']]);
 }
 
 if ($action !== 'signup' && $action !== 'login') hcsJson(['ok' => false, 'error' => 'Acción no válida.'], 400);
@@ -132,12 +146,14 @@ $hasSession = is_string($r['data']['access_token'] ?? null) && $r['data']['acces
 $uid = is_array($user) ? ($user['id'] ?? null) : null;
 if (!is_string($uid) || ($action === 'login' && !$hasSession)) hcsJson(['ok' => false, 'error' => 'El servicio de cuentas no respondió como se esperaba. Intenta de nuevo.'], 503);
 if (!$hasSession) hcsJson(['ok' => true, 'confirm' => true, 'message' => 'Te enviamos un correo para confirmar tu cuenta. Ábrelo y luego inicia sesión.']);
-hashcodAuthStart($uid, $email, $user);
-// A password account without a recovery signature gets one now (shown once): at sign-up, or at the first login when the project asked for e-mail confirmation.
-$out = ['ok' => true, 'signedIn' => true, 'email' => $email];
-$providers = is_array($user['app_metadata']['providers'] ?? null) ? $user['app_metadata']['providers'] : [];
-if (!isset($user['app_metadata']['hashcod_recovery']) && in_array('email', $providers, true)) {
-    $code = hashcodRecoveryIssue($uid);
-    if ($code !== null) $out['recoveryCode'] = $code;
+// A password account without a recovery signature is given one now (shown once): at sign-up, or at the first login when the project asked for e-mail
+// confirmation, or when an older account signs in again. The session starts only when the person confirms they kept it (confirm-recovery), so closing the
+// tab before saving it never leaves an account whose only code was lost.
+if (hashcodRecoveryReady() && hashcodAuthNeedsRecovery($user)) {
+    $prepared = hashcodRecoveryPrepare($uid);
+    if ($prepared === null) hcsJson(['ok' => false, 'error' => 'No se pudo generar tu firma de recuperación. Intenta de nuevo.'], 503);
+    hashcodAuthPendingSet('session', $uid, $email, hashcodAuthFields($user), $prepared['record']);
+    hcsJson(['ok' => true, 'signedIn' => false, 'pending' => true, 'recoveryCode' => $prepared['code']]);
 }
-hcsJson($out);
+hashcodAuthStart($uid, $email, $user);
+hcsJson(['ok' => true, 'signedIn' => true, 'email' => $email]);

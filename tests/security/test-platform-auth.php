@@ -103,6 +103,22 @@ foreach ([null, '', 'HC-REC1.', 'HC-REC1.not-a-uuid.' . $sigA, HASHCOD_RECOVERY_
 authCheck(!hashcodRecoveryReady(), 'Without the service key recovery is off');
 putenv('HASHCOD_AUTH_SUPABASE_SERVICE_KEY=sk_test_fixture');
 authCheck(hashcodAuthAdminKey() === 'sk_test_fixture', 'Service key from its own variable');
+authCheck(hashcodRecoveryReady(), 'With the key and the ML-DSA-87 pair, recovery is on');
+$p1 = hashcodRecoveryPrepare($uidA); $p2 = hashcodRecoveryPrepare($uidA); $pB = hashcodRecoveryPrepare($uidB);
+authCheck(count(array_unique([$p1['code'], $p2['code'], $pB['code']])) === 3, 'Prepared codes differ per account and per call');
+$pp = hashcodRecoveryParse($p1['code']);
+authCheck($pp['uid'] === $uidA && hash('sha256', $pp['raw']) === $p1['record']['sig_sha256'] && $p1['record']['v'] === 1, 'The record kept for the code is its hash');
+authCheck($verify(hashcodRecoveryMessage($uidA, $p1['record']['nonce'], $p1['record']['issued']), $pp['sig']), 'The prepared code verifies against its own record');
+authCheck(hashcodAuthNeedsRecovery(['app_metadata' => ['providers' => ['email']]]) && !hashcodAuthNeedsRecovery(['app_metadata' => ['providers' => ['github']]]) && !hashcodAuthNeedsRecovery(['app_metadata' => ['providers' => ['email'], 'hashcod_recovery' => ['v' => 1]]]), 'Only password accounts without a signature need one');
+// the step between "shown" and "kept": a signed cookie that expires and only accepts a well-formed record
+$_COOKIE[HASHCOD_AUTH_PENDING_COOKIE] = mldsaSeal(['kind' => 'auth-pending-v1', 'host' => mldsaHost(), 'mode' => 'session', 'uid' => $uidA, 'email' => 'a@b.co', 'ca' => 5, 'ep' => 0, 'record' => $p1['record'], 'exp' => time() + 60]);
+authCheck(hashcodAuthPendingGet()['uid'] === $uidA, 'A pending confirmation is read back');
+foreach ([['exp' => time() - 1], ['mode' => 'other'], ['host' => 'otro.example'], ['uid' => 'x'], ['record' => ['v' => 2]], ['kind' => 'auth-v1']] as $bad) {
+    $_COOKIE[HASHCOD_AUTH_PENDING_COOKIE] = mldsaSeal(array_merge(['kind' => 'auth-pending-v1', 'host' => mldsaHost(), 'mode' => 'session', 'uid' => $uidA, 'email' => 'a@b.co', 'ca' => 5, 'ep' => 0, 'record' => $p1['record'], 'exp' => time() + 60], $bad));
+    authCheck(hashcodAuthPendingGet() === null, 'Rejected pending ' . json_encode(array_keys($bad)));
+}
+unset($_COOKIE[HASHCOD_AUTH_PENDING_COOKIE]);
+authCheck(hashcodAuthLiveKey($uidA, 0) !== hashcodAuthLiveKey($uidA, 1) && hashcodAuthLiveKey($uidA, 0) !== hashcodAuthLiveKey($uidB, 0), 'The re-check answer is kept per account and per session epoch');
 
 // Sessions the platform can end: with the service key but an unreachable service nobody is locked out; the free month counts from the account's creation.
 authCookie(['ca' => time() - 5 * 86400, 'ep' => 0]);

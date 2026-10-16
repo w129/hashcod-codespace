@@ -25,6 +25,8 @@ const pub = u => ({ id: u.id, email: u.email, created_at: u.created_at, app_meta
 const session = u => ({ access_token: 'at.' + crypto.randomBytes(8).toString('hex'), refresh_token: 'rt', user: pub(u) });
 addUser('ana@example.com', 'correcta123', 3);       // a three-day-old account
 addUser('vieja@example.com', 'correcta123', 45);    // older than the free month
+addUser('legacy@example.com', 'correcta123', 10);   // an older password account that never kept a recovery signature
+addUser('forzada@example.com', 'correcta123', 10);  // the same, but already signed in when the platform starts asking for it
 const stub = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x'); let raw = ''; for await (const p of req) raw += p;
   const send = (status, body) => { res.writeHead(status, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(body)); };
@@ -113,6 +115,8 @@ const edge = http.createServer((req, res) => {
       assert(code.startsWith('HC-REC1.' + expectedUser.id + '.'), 'the code belongs to the account: ' + code.slice(0, 60));
       assert.equal(Buffer.from(code.split('.')[2], 'base64').length, 4627, 'an ML-DSA-87 signature (4627 bytes)');
       assert(!JSON.stringify(expectedUser.app_metadata).includes(code.split('.')[2]), 'the platform keeps a hash of the signature, never the signature');
+      assert.equal(expectedUser.app_metadata.hashcod_recovery, undefined, 'nothing is kept until the person confirms they saved it');
+      assert.equal((await (await page.context().request.get(target + 'api/platform-auth?action=session')).json()).signedIn, false, 'and there is no session yet');
       if (shots && !fs.existsSync(path.join(shots, 'recovery-1280.png'))) await page.screenshot({ path: path.join(shots, 'recovery-1280.png') });
       return code;
     };
@@ -151,6 +155,7 @@ const edge = http.createServer((req, res) => {
     const anaCode = await takeCode(page, dialog, 'ana@example.com');
     assert.equal(await page.locator('.hac').count(), 0, 'not signed in until the signature is kept');
     await goIn(dialog); await signedIn(page, 'ana@example.com');
+    assert.equal(byEmail('ana@example.com').app_metadata.hashcod_recovery.v, 1, 'confirmed: the account keeps the hash');
     const cookie = (await context.cookies()).find(c => c.name === 'hashcod_auth_v1');
     assert(cookie && cookie.httpOnly && cookie.sameSite === 'Strict', 'signed HttpOnly SameSite=Strict cookie');
     assert(!(await page.evaluate(() => document.cookie)).includes('hashcod_auth_v1'), 'page scripts cannot read the session');
@@ -203,11 +208,14 @@ const edge = http.createServer((req, res) => {
     await rcode.fill(nuevoCode); await od.locator('#hau-again').fill('otra-distinta1'); await od.getByRole('button', { name: 'Cambiar contraseña' }).click(); await oerr.filter({ hasText: 'no coinciden' }).waitFor();
     assert.equal(byEmail('nuevo@example.com').password, 'claveSegura9', 'nothing changed yet');
     await od.locator('#hau-again').fill('nuevaClave77'); await od.getByRole('button', { name: 'Cambiar contraseña' }).click();
+    const oldHash = byEmail('nuevo@example.com').app_metadata.hashcod_recovery.sig_sha256;
     const nuevoCode2 = await od.locator('#hau-code').inputValue();
+    assert.equal(byEmail('nuevo@example.com').app_metadata.hashcod_recovery.sig_sha256, oldHash, 'until the new signature is confirmed the old one still counts');
     assert(nuevoCode2.startsWith('HC-REC1.' + byEmail('nuevo@example.com').id + '.') && nuevoCode2 !== nuevoCode, 'the used signature is replaced by a new one');
     assert.equal(byEmail('nuevo@example.com').password, 'nuevaClave77', 'the password changed through the admin API');
     assert(byEmail('nuevo@example.com').app_metadata.hashcod_epoch > 0, 'older sessions are marked as ended');
     await od.getByRole('checkbox').check(); await od.getByRole('button', { name: 'Ir a iniciar sesión' }).click();
+    await od.locator('#hau-email').waitFor(); assert.notEqual(byEmail('nuevo@example.com').app_metadata.hashcod_recovery.sig_sha256, oldHash, 'confirmed: the new signature replaced the old one');
     await od.locator('#hau-email').fill('nuevo@example.com'); await od.locator('#hau-password').fill('claveSegura9'); await od.getByRole('button', { name: 'Entrar', exact: true }).click();
     await od.locator('.hau-error').filter({ hasText: 'Correo o contraseña incorrectos.' }).waitFor();
     await od.locator('#hau-password').fill('nuevaClave77'); await od.getByRole('button', { name: 'Entrar', exact: true }).click(); await signedIn(op, 'nuevo@example.com');
@@ -221,6 +229,32 @@ const edge = http.createServer((req, res) => {
     assert.equal(byEmail('nuevo@example.com').password, 'nuevaClave77');
     if (shots) { await op.reload(); await op.screenshot({ path: path.join(shots, 'signed-in-other.png') }); }
     await other.close();
+
+    // --- 6b. an older password account: it sees its signature at login, and closing the tab before keeping it loses nothing
+    const lg = await newContext(); const lp = await lg.newPage(); await lp.goto(target);
+    const ld = lp.locator('#hashcodAuth'); await ld.waitFor({ timeout: 20000 });
+    await ld.locator('#hau-email').fill('legacy@example.com'); await ld.locator('#hau-password').fill('correcta123'); await ld.getByRole('button', { name: 'Entrar', exact: true }).click();
+    const legacyFirst = await takeCode(lp, ld, 'legacy@example.com');
+    await lp.reload(); await ld.waitFor();   // closed before confirming
+    assert.equal(byEmail('legacy@example.com').app_metadata.hashcod_recovery, undefined, 'nothing was kept');
+    await ld.locator('#hau-email').fill('legacy@example.com'); await ld.locator('#hau-password').fill('correcta123'); await ld.getByRole('button', { name: 'Entrar', exact: true }).click();
+    const legacySecond = await takeCode(lp, ld, 'legacy@example.com'); assert.notEqual(legacySecond, legacyFirst, 'a new signature each time until one is kept');
+    await goIn(ld); await signedIn(lp, 'legacy@example.com');
+    assert.equal(byEmail('legacy@example.com').app_metadata.hashcod_recovery.v, 1);
+    const stolen = await post(lg, 'api/platform-auth', { action: 'confirm-recovery' }); assert.equal(stolen.status(), 400, 'the confirmation cannot be replayed once used');
+    await lg.close();
+    // a session that was open before the platform asked for signatures ends and asks for the login again
+    const forced = byEmail('forzada@example.com');
+    const fc = await newContext(1280, true);
+    await fc.addCookies([{ name: 'hashcod_auth_v1', value: seal({ kind: 'auth-v1', host, uid: forced.id, email: forced.email, exp: Math.floor(Date.now() / 1000) + 3600, ca: Math.floor(Date.parse(forced.created_at) / 1000), ep: 0 }), url: target, httpOnly: true, sameSite: 'Strict' }]);
+    assert.equal(await status(fc, WASM), 403, 'an account without a signature is signed out and must log in again');
+    const fs2 = await (await fc.request.get(target + 'api/platform-auth?action=session')).json(); assert.equal(fs2.signedIn, false);
+    const fpage = await fc.newPage(); await fpage.goto(target); const fd = fpage.locator('#hashcodAuth'); await fd.waitFor({ timeout: 20000 });
+    await fd.locator('#hau-email').fill('forzada@example.com'); await fd.locator('#hau-password').fill('correcta123'); await fd.getByRole('button', { name: 'Entrar', exact: true }).click();
+    await takeCode(fpage, fd, 'forzada@example.com'); await goIn(fd); await signedIn(fpage, 'forzada@example.com');
+    assert.equal(await status(fc, WASM), 200, 'with its signature kept, it is back in');
+    await sleep(1500); assert.equal(await status(fc, WASM), 200, 'and stays in after the next re-check');
+    await fc.close();
 
     // --- 7. GitHub with PKCE (an account without password: no recovery signature)
     await dialog.locator('.hau-social[data-provider="github"]').click();
@@ -249,7 +283,9 @@ const edge = http.createServer((req, res) => {
     assert.equal(await status(c1, WASM), 200);
     const c2 = await newContext(1280, false);
     const vieja = await post(c2, 'api/platform-auth', { action: 'login', email: 'vieja@example.com', password: 'correcta123' });
-    assert.equal(vieja.status(), 200); assert((await vieja.json()).recoveryCode, 'first login of the old account: its signature');
+    assert.equal(vieja.status(), 200); const viejaJson = await vieja.json(); assert(viejaJson.recoveryCode && viejaJson.signedIn === false && viejaJson.pending, 'first login of the old account: its signature, no session yet');
+    assert.equal((await post(c2, 'api/platform-period', { entry: 'free' })).status(), 401, 'no session until the signature is confirmed');
+    assert.equal((await (await post(c2, 'api/platform-auth', { action: 'confirm-recovery' })).json()).signedIn, true);
     const free2 = await (await post(c2, 'api/platform-period', { entry: 'free' })).json();
     assert.equal(free2.subscription.trial.active, false, 'an account older than the month has no free month left, even if the anonymous session had one');
     assert((await cookieOf(c2, 'hashcod_platform_period_v1')).trialEndsAt < Date.now() / 1000);

@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 /**
- * Hashcod accounts on Supabase Auth (GoTrue): e-mail + password and Google sign-in.
+ * Hashcod accounts on Supabase Auth (GoTrue): e-mail + password and GitHub sign-in.
  *
  * The browser never talks to Supabase: PHP calls GoTrue with the publishable key, and what the browser keeps is one signed, HttpOnly cookie
  * (`hashcod_auth_v1`: user id, e-mail, expiry). With HASHCOD_REQUIRE_LOGIN=1 `platformPeriodActive()` needs that cookie, so every guard that
@@ -15,7 +15,7 @@ const HASHCOD_AUTH_COOKIE = 'hashcod_auth_v1';
 const HASHCOD_AUTH_PKCE_COOKIE = 'hashcod_auth_pkce_v1';
 const HASHCOD_AUTH_TTL = 7 * 86400;
 /** Social providers the platform offers (each must also be switched on in Supabase › Authentication › Providers). */
-const HASHCOD_AUTH_PROVIDERS = ['google', 'discord'];
+const HASHCOD_AUTH_PROVIDERS = ['github'];
 
 /** The flag alone decides: if it is on and Supabase is not reachable, entry stays closed (fail closed) and the UI says the account service is down. */
 function hashcodAuthRequired(): bool {
@@ -66,7 +66,7 @@ function hashcodAuthPkce(): array {
     return ['verifier' => $verifier, 'challenge' => hashcodAuthB64u(hash('sha256', $verifier, true))];
 }
 
-/** The URL Supabase sends the user back to after Google; it must be listed under Authentication › URL Configuration. */
+/** The URL Supabase sends the user back to after GitHub; it must be listed under Authentication › URL Configuration. */
 function hashcodAuthCallbackUrl(): string {
     $host = mldsaHost();
     if (preg_match('/^[a-z0-9.-]+(:[0-9]{1,5})?$/D', $host) !== 1) $host = 'localhost';
@@ -111,7 +111,7 @@ function hashcodAuthSettings(): array {
     if (is_array($cached)) return $cached;
     $r = hashcodAuthRequest('GET', '/settings', null, 3);
     $ext = is_array($r['data']['external'] ?? null) ? $r['data']['external'] : [];
-    $out = ['reachable' => $r['status'] === 200, 'google' => ($ext['google'] ?? false) === true, 'discord' => ($ext['discord'] ?? false) === true, 'email' => ($ext['email'] ?? true) !== false];
+    $out = ['reachable' => $r['status'] === 200, 'github' => ($ext['github'] ?? false) === true, 'email' => ($ext['email'] ?? true) !== false];
     if (function_exists('l8CacheSet')) l8CacheSet($key, $out, $out['reachable'] ? 60 : 15);
     return $out;
 }

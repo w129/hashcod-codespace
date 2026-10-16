@@ -41,7 +41,7 @@ foreach (['', 'sin-arroba', 'a@b', 'a b@c.co', str_repeat('a', 250) . '@b.co', [
 authCheck(hashcodAuthPasswordOk(str_repeat('a', 8)) && hashcodAuthPasswordOk(str_repeat('a', 72)), 'Password 8..72');
 authCheck(!hashcodAuthPasswordOk(str_repeat('a', 7)) && !hashcodAuthPasswordOk(str_repeat('a', 73)) && !hashcodAuthPasswordOk(str_repeat('ñ', 37)) && !hashcodAuthPasswordOk(['a']) && !hashcodAuthPasswordOk(null), 'Password limits are in bytes');
 
-// PKCE and the Google URL.
+// PKCE and the GitHub URL.
 $pkce = hashcodAuthPkce();
 authCheck(strlen($pkce['verifier']) >= 43 && preg_match('/^[A-Za-z0-9_-]+$/D', $pkce['verifier']) === 1, 'Verifier shape');
 authCheck($pkce['challenge'] === rtrim(strtr(base64_encode(hash('sha256', $pkce['verifier'], true)), '+/', '-_'), '='), 'Challenge is S256 of the verifier');
@@ -50,11 +50,10 @@ authCheck(hashcodAuthCallbackUrl() === 'http://127.0.0.1:8000/api/platform-auth?
 $_SERVER['HTTP_HOST'] = 'evil.example/..;x';
 authCheck(str_starts_with(hashcodAuthCallbackUrl(), 'http://localhost/'), 'A malformed Host never reaches the redirect URL');
 $_SERVER['HTTP_HOST'] = '127.0.0.1:8000';
-$google = hashcodAuthOAuthUrl('google', $pkce['challenge']);
-parse_str((string)parse_url($google, PHP_URL_QUERY), $q);
-parse_str((string)parse_url(hashcodAuthOAuthUrl('discord', $pkce['challenge']), PHP_URL_QUERY), $qd);
-authCheck($qd['provider'] === 'discord' && hashcodAuthOAuthUrl('github', $pkce['challenge']) === null && hashcodAuthOAuthUrl('', 'x') === null, 'Only the listed providers get a URL');
-authCheck(str_starts_with($google, 'http://127.0.0.1:9/auth/v1/authorize?') && $q['provider'] === 'google' && $q['code_challenge'] === $pkce['challenge'] && $q['code_challenge_method'] === 's256' && $q['redirect_to'] === hashcodAuthCallbackUrl(), 'Google URL');
+$gh = hashcodAuthOAuthUrl('github', $pkce['challenge']);
+parse_str((string)parse_url($gh, PHP_URL_QUERY), $q);
+foreach (['google', 'discord', 'twitter', '', 'GitHub'] as $other) authCheck(hashcodAuthOAuthUrl($other, $pkce['challenge']) === null, 'Only the listed provider gets a URL: ' . $other);
+authCheck(str_starts_with($gh, 'http://127.0.0.1:9/auth/v1/authorize?') && $q['provider'] === 'github' && $q['code_challenge'] === $pkce['challenge'] && $q['code_challenge_method'] === 's256' && $q['redirect_to'] === hashcodAuthCallbackUrl(), 'GitHub URL');
 
 // Service down: stable message, no upstream text.
 $down = hashcodAuthRequest('POST', '/token?grant_type=password', ['email' => 'a@b.co', 'password' => 'x']);

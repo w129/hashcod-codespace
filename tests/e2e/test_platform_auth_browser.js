@@ -1,7 +1,7 @@
 'use strict';
 // Hashcod accounts end to end: the real PHP router (HASHCOD_REQUIRE_LOGIN=1) in front of a stand-in for Supabase Auth (GoTrue), driven in Chromium.
 // Covers: the account screen blocks visitors (also the server: guarded endpoints answer 403), sign-up, login, wrong password, e-mail confirmation mode,
-// Google (PKCE: the verifier PHP keeps is what the exchange proves), logout, the HttpOnly cookie, same-origin checks, rate limit, and the flag off (desktop).
+// GitHub (PKCE: the verifier PHP keeps is what the exchange proves), logout, the HttpOnly cookie, same-origin checks, rate limit, and the flag off (desktop).
 const assert = require('node:assert/strict');
 const http = require('node:http'), crypto = require('node:crypto'), fs = require('node:fs'), path = require('node:path');
 const { chromium } = require('playwright');
@@ -20,7 +20,7 @@ const stub = http.createServer(async (req, res) => {
   const send = (status, body) => { res.writeHead(status, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(body)); };
   if (url.pathname !== '/auth/v1/authorize' && req.headers.apikey !== 'pk_test_fixture') return send(401, { error_code: 'no_authorization' });   // authorize is what the browser itself opens
   const body = raw ? JSON.parse(raw) : {};
-  if (url.pathname === '/auth/v1/settings') return send(200, { external: { google: true, discord: true, email: true } });
+  if (url.pathname === '/auth/v1/settings') return send(200, { external: { github: true, google: true, email: true } });
   if (url.pathname === '/auth/v1/signup') {
     gotrue.signups++;
     if (body.email === 'dup@example.com') return send(422, { error_code: 'user_already_exists', msg: 'User already registered' });
@@ -32,9 +32,9 @@ const stub = http.createServer(async (req, res) => {
   if (url.pathname === '/auth/v1/token' && url.searchParams.get('grant_type') === 'pkce') {
     gotrue.exchanges.push(body);
     const challenge = gotrue.challenges.get(body.auth_code);
-    return challenge && b64u(crypto.createHash('sha256').update(String(body.code_verifier)).digest()) === challenge ? send(200, session('gabi@discord.example')) : send(400, { error_code: 'bad_code_verifier' });
+    return challenge && b64u(crypto.createHash('sha256').update(String(body.code_verifier)).digest()) === challenge ? send(200, session('gabi@github.example')) : send(400, { error_code: 'bad_code_verifier' });
   }
-  if (url.pathname === '/auth/v1/authorize') {   // what Google would do: send the browser back with a one-time code
+  if (url.pathname === '/auth/v1/authorize') {   // what GitHub would do: send the browser back with a one-time code
     gotrue.browserHits.push(url.pathname);
     gotrue.providers.push(url.searchParams.get('provider')); assert.equal(url.searchParams.get('code_challenge_method'), 's256');
     const code = 'code' + crypto.randomBytes(6).toString('hex'); gotrue.challenges.set(code, url.searchParams.get('code_challenge'));
@@ -80,12 +80,11 @@ const stub = http.createServer(async (req, res) => {
     const dialog = page.locator('#hashcodAuth'); await dialog.waitFor({ timeout: 20000 });
     assert(await page.locator('main').evaluate(n => n.inert), 'the platform is inert behind the account screen');
     assert.equal(await page.locator('#hashcodEntryCheckout').count(), 0, 'no plan screen before the account');
-    assert.equal(await dialog.locator('.hau-social[data-provider="google"]').isVisible(), true, 'Google is offered (the project has it on)');
-    assert.equal(await dialog.locator('.hau-social[data-provider="discord"]').isVisible(), true, 'Discord is offered (the project has it on)');
-    assert(await dialog.locator('.hau-social[data-provider="discord"] img').evaluate(i => i.complete && i.naturalWidth > 0), 'the Discord icon loads from our own assets');
+    assert.equal(await dialog.locator('.hau-social[data-provider="github"]').isVisible(), true, 'GitHub is offered (the project has it on)');
+    assert.equal(await dialog.locator('.hau-social').count(), 1, 'only GitHub: Google is on in the stand-in but is not offered');
     assert.equal(await status(context, 'apps/wordcraft/assets/wordcraft_bg-rel0713.wasm'), 403, 'server: an active period without an account does not open the editor');
     const sess = await (await context.request.get(target + 'api/platform-auth?action=session')).json();
-    assert.deepEqual([sess.required, sess.signedIn, sess.providers.google, sess.providers.discord], [true, false, true, true]);
+    assert.deepEqual([sess.required, sess.signedIn, sess.providers.github, 'google' in sess.providers], [true, false, true, false]);
     if (shots) { fs.mkdirSync(shots, { recursive: true }); await page.screenshot({ path: path.join(shots, 'auth-1280.png') }); }
 
     // --- 2. client-side checks, wrong password, and what the server answers
@@ -131,10 +130,10 @@ const stub = http.createServer(async (req, res) => {
     await page.waitForFunction(() => !document.getElementById('hashcodAuth') && /nuevo@example\.com/.test(document.querySelector('.hpa-account')?.textContent || ''), null, { timeout: 20000 });
     await page.getByRole('button', { name: 'Cerrar sesión' }).click(); await dialog.waitFor();
 
-    // --- 6. Discord and Google with PKCE
-    await dialog.locator('.hau-social[data-provider="discord"]').click();
-    await page.waitForFunction(() => !document.getElementById('hashcodAuth') && /gabi@discord\.example/.test(document.querySelector('.hpa-account')?.textContent || ''), null, { timeout: 20000 });
-    assert.deepEqual(gotrue.providers, ['discord']); assert.equal(gotrue.exchanges.length, 1, 'one code exchange'); assert.equal(gotrue.browserHits.length, 1);
+    // --- 6. GitHub with PKCE
+    await dialog.locator('.hau-social[data-provider="github"]').click();
+    await page.waitForFunction(() => !document.getElementById('hashcodAuth') && /gabi@github\.example/.test(document.querySelector('.hpa-account')?.textContent || ''), null, { timeout: 20000 });
+    assert.deepEqual(gotrue.providers, ['github']); assert.equal(gotrue.exchanges.length, 1, 'one code exchange'); assert.equal(gotrue.browserHits.length, 1);
     assert.equal(new URL(page.url()).search, '', 'back on the platform with a clean URL');
     await page.getByRole('button', { name: 'Cerrar sesión' }).click(); await dialog.waitFor();
     // a callback that did not start here (no PKCE cookie) is refused and says so
@@ -142,7 +141,8 @@ const stub = http.createServer(async (req, res) => {
     await page.goto(target + 'api/platform-auth?action=callback&code=codeforjado1234'); await page.waitForURL(/auth=failed/);
     await page.locator('#hashcodAuth .hau-error').filter({ hasText: 'No se pudo iniciar sesión' }).waitFor();
     // a provider that is not on the list never reaches Supabase
-    assert.equal((await context.request.get(target + 'api/platform-auth?action=oauth&provider=github', { maxRedirects: 0 })).status(), 400);
+    assert.equal((await context.request.get(target + 'api/platform-auth?action=oauth&provider=twitter', { maxRedirects: 0 })).status(), 400);
+    assert.equal((await context.request.get(target + 'api/platform-auth?action=oauth&provider=google', { maxRedirects: 0 })).status(), 400, 'Google is not offered');
     assert.equal((await context.request.get(target + 'api/platform-auth?action=oauth', { maxRedirects: 0 })).status(), 400);
     assert.equal(gotrue.exchanges.length, 1, 'no exchange without the verifier');
 

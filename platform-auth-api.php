@@ -46,7 +46,7 @@ if ($method === 'GET' && $action === 'session') {
     $out = ['ok' => true, 'required' => hashcodAuthRequired(), 'signedIn' => $session !== null, 'email' => $session['email'] ?? null];
     if ($out['required'] && !$out['signedIn']) {
         $settings = hashcodAuthSettings();
-        $out['providers'] = ['google' => $settings['google'], 'discord' => $settings['discord'], 'email' => $settings['email']];
+        $out['providers'] = ['github' => $settings['github'], 'email' => $settings['email']];
         $out['available'] = $settings['reachable'];
     }
     hcsJson($out);

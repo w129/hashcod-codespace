@@ -11,6 +11,7 @@ import { policyConsent } from './consent.ts';
 import { storageAdmin, storageUser } from './storage-quota.ts';
 import { builder } from './builder.ts';
 import { reviewPublic } from './builder-review.ts';
+import { gatewayAllowed } from './gateway.ts';
 
 // Shared file metadata is public; reads/deletions require the uploader code.
 // Tokenization contacts use a separate private ledger and signed admin sessions.
@@ -19,6 +20,8 @@ Deno.serve(async (request: Request) => {
     if (!['GET', 'POST'].includes(request.method)) fail(405, 'Method not allowed.');
     const action = new URL(request.url).searchParams.get('action') || 'health';
     if (action === 'health') { await sql`select 1`; return json({ ok: true }); }
+    // Only the platform's PHP may call the rest (X-Forwarded-For, the period and the trial caps are trusted from it); see gateway.ts.
+    if (!gatewayAllowed(request.headers.get('x-hashcod-gateway'), (globalThis as any).Deno?.env?.get('HASHCOD_GATEWAY_SECRET'))) fail(403, 'Forbidden.');
     if (request.method === 'POST') await rate('request|' + await mac(request.headers.get('x-forwarded-for') || 'unknown'), 90);
     let body = {};
     if (request.method === 'POST') {

@@ -5,7 +5,12 @@ putenv('L8_ACCESS_GATE_COOKIE_SECRET=' . bin2hex(random_bytes(32)));
 putenv('HASHCOD_AUTH_SUPABASE_URL=http://127.0.0.1:9');          // nothing listens here: the "service down" path
 putenv('HASHCOD_AUTH_SUPABASE_KEY=pk_test_fixture');
 $_SERVER['HTTP_HOST'] = '127.0.0.1:8000';
+$keys = json_decode((string)shell_exec('python3 ' . escapeshellarg(dirname(__DIR__, 2) . '/scripts/mldsa87_access.py') . ' keygen-json'), true);
+if (!is_array($keys) || empty($keys['ok'])) { echo "SKIP: pqcrypto is not installed\n"; exit(0); }   // the recovery signature needs the same ML-DSA-87 module the PQC actions use
+putenv('HASHCOD_ACTION_MLDSA87_PUBLIC_KEY_B64=' . $keys['public_key_b64']);
+putenv('HASHCOD_ACTION_MLDSA87_SECRET_KEY_B64=' . $keys['secret_key_b64']);
 require dirname(__DIR__, 2) . '/platform-period-lib.php';
+require dirname(__DIR__, 2) . '/pqc-actions-lib.php';
 function authCheck(bool $condition, string $message): void { if (!$condition) throw new RuntimeException($message); }
 function authCookie(array $override = []): void {
     $_COOKIE[HASHCOD_AUTH_COOKIE] = mldsaSeal(array_merge(['kind' => 'auth-v1', 'host' => mldsaHost(), 'uid' => '11111111-2222-4333-8444-555555555555', 'email' => 'a@b.co', 'exp' => time() + 600], $override));
@@ -78,4 +83,37 @@ foreach ($map as [$r, $action, $status, $text]) {
     [$s, $m] = hashcodAuthError($r, $action);
     authCheck($s === $status && str_contains($m, $text) && !str_contains($m, 'RAW') && !str_contains($m, 'already registered'), 'Error mapping ' . json_encode($r));
 }
+
+// Recovery signature: ML-DSA-87 over (account, random nonce, time). Each account and each rotation is different; only the right message verifies.
+$uidA = '11111111-2222-4333-8444-555555555555'; $uidB = '99999999-2222-4333-8444-555555555555';
+$msgA = hashcodRecoveryMessage($uidA, hashcodAuthB64u(random_bytes(24)), 1760000000);
+$msgA2 = hashcodRecoveryMessage($uidA, hashcodAuthB64u(random_bytes(24)), 1760000000);
+$msgB = hashcodRecoveryMessage($uidB, hashcodAuthB64u(random_bytes(24)), 1760000000);
+$sigA = pqaSignMessage($msgA)['signature_b64']; $sigA2 = pqaSignMessage($msgA2)['signature_b64']; $sigB = pqaSignMessage($msgB)['signature_b64'];
+authCheck(strlen(base64_decode($sigA)) === 4627, 'ML-DSA-87 signatures are 4627 bytes');
+authCheck(count(array_unique([$sigA, $sigA2, $sigB])) === 3, 'Different per account and per rotation');
+$verify = fn($msg, $sig) => is_array(pqaRunCrypto('verify-json', ['public_key_b64' => pqaPublicKeyB64(), 'challenge' => $msg, 'signature_b64' => $sig]));
+authCheck($verify($msgA, $sigA) && !$verify($msgB, $sigA) && !$verify($msgA2, $sigA), 'Only the signed message verifies (another account or an older nonce does not)');
+$flipped = base64_encode(substr(base64_decode($sigA), 0, 100) . chr(ord(base64_decode($sigA)[100]) ^ 1) . substr(base64_decode($sigA), 101));
+authCheck(!$verify($msgA, $flipped), 'A tampered signature does not verify');
+$code = HASHCOD_RECOVERY_PREFIX . $uidA . '.' . $sigA;
+$p = hashcodRecoveryParse("  " . chunk_split($code, 76, "\n") . " ");
+authCheck($p !== null && $p['uid'] === $uidA && $p['sig'] === $sigA && strlen($p['raw']) === 4627, 'Parsing tolerates whitespace and line breaks');
+foreach ([null, '', 'HC-REC1.', 'HC-REC1.not-a-uuid.' . $sigA, HASHCOD_RECOVERY_PREFIX . $uidA . '.' . substr($sigA, 0, 200), 'XX-REC1.' . $uidA . '.' . $sigA, str_repeat('a', 7000), ['x']] as $bad) authCheck(hashcodRecoveryParse($bad) === null, 'Rejected code ' . json_encode(is_string($bad) ? substr($bad, 0, 30) : $bad));
+authCheck(!hashcodRecoveryReady(), 'Without the service key recovery is off');
+putenv('HASHCOD_AUTH_SUPABASE_SERVICE_KEY=sk_test_fixture');
+authCheck(hashcodAuthAdminKey() === 'sk_test_fixture', 'Service key from its own variable');
+
+// Sessions the platform can end: with the service key but an unreachable service nobody is locked out; the free month counts from the account's creation.
+authCookie(['ca' => time() - 5 * 86400, 'ep' => 0]);
+authCheck(hashcodAuthSession() !== null, 'Fail open: an unreachable service does not end sessions');
+authCheck(hashcodAuthTrialEnds() === time() - 5 * 86400 + 30 * 86400, 'The free month ends 30 days after the account was created');
+authCookie(['ca' => time() - 40 * 86400]);
+authCheck(hashcodAuthTrialEnds() < time(), 'An account older than the free month has no trial left');
+authCookie(['ca' => 0]);
+authCheck(hashcodAuthTrialEnds() === null, 'No creation date: the anonymous month applies');
+putenv('HASHCOD_TRIAL_DAYS=0'); authCookie(['ca' => time() - 60]);
+authCheck(hashcodAuthTrialEnds() === time() - 60, 'HASHCOD_TRIAL_DAYS=0 turns the month off');
+putenv('HASHCOD_TRIAL_DAYS'); putenv('HASHCOD_REQUIRE_LOGIN'); authCookie(['ca' => time()]);
+authCheck(hashcodAuthTrialEnds() === null, 'Flag off: no account-bound month');
 echo "OK platform auth\n";

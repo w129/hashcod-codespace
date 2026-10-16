@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 /**
- * /api/platform-auth — Hashcod accounts (Supabase Auth). GET ?action=session|oauth|callback, POST {action: signup|login|logout}.
+ * /api/platform-auth — Hashcod accounts (Supabase Auth). GET ?action=session|oauth|callback, POST {action: signup|login|logout|recover}.
  * Same-origin only, rate limited, answers with stable Spanish messages (see hashcodAuthError). Passwords go PHP → GoTrue over TLS and are never stored here.
  */
 define('HCS_LIBRARY_ONLY', true);
@@ -13,11 +13,12 @@ $method = strtoupper((string)($_SERVER['REQUEST_METHOD'] ?? 'GET'));
 if (!in_array($method, ['GET', 'POST'], true)) hcsJson(['ok' => false, 'error' => 'Method not allowed.'], 405);
 if (($method === 'POST' || isset($_SERVER['HTTP_ORIGIN'])) && !mldsaOriginAllowed()) hcsJson(['ok' => false, 'error' => 'Same-origin request required.'], 403);
 if ($method === 'POST' && isset($_SERVER['HTTP_SEC_FETCH_SITE']) && $_SERVER['HTTP_SEC_FETCH_SITE'] === 'cross-site') hcsJson(['ok' => false, 'error' => 'Same-origin request required.'], 403);
-if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 2048) hcsJson(['ok' => false, 'error' => 'Request too large.'], 413);
+// Only the recovery signature (about 6.2 KB as text) needs more than a couple of KB; everything else is held to 2 KB below.
+if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 8192) hcsJson(['ok' => false, 'error' => 'Request too large.'], 413);
 securityBootstrap('api');
 
-function hashcodAuthLimit(string $bucket, int $limit, int $window): void {
-    $r = securityRateAllowSliding($bucket, $limit, $window);
+function hashcodAuthLimit(string $bucket, int $limit, int $window, ?string $key = null): void {
+    $r = securityRateAllowSliding($bucket, $limit, $window, $key);
     if (empty($r['allowed'])) {
         header('Retry-After: ' . (int)($r['retry_after'] ?? $window));
         hcsJson(['ok' => false, 'error' => 'Demasiados intentos. Espera unos minutos e intenta de nuevo.'], 429);
@@ -39,6 +40,7 @@ $body = [];
 if ($method === 'POST') {
     $body = hcsBody();
     $action = is_string($body['action'] ?? null) ? $body['action'] : '';
+    if ($action !== 'recover' && (int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 2048) hcsJson(['ok' => false, 'error' => 'Request too large.'], 413);
 }
 
 if ($method === 'GET' && $action === 'session') {
@@ -48,6 +50,7 @@ if ($method === 'GET' && $action === 'session') {
         $settings = hashcodAuthSettings();
         $out['providers'] = ['github' => $settings['github'], 'email' => $settings['email']];
         $out['available'] = $settings['reachable'];
+        $out['recovery'] = hashcodRecoveryReady();
     }
     hcsJson($out);
 }
@@ -82,7 +85,7 @@ if ($method === 'GET' && $action === 'callback') {
     $uid = $r['data']['user']['id'] ?? null;
     $email = hashcodAuthEmail($r['data']['user']['email'] ?? null);
     if ($r['status'] !== 200 || !is_string($uid) || $email === null) hashcodAuthLanding('/?auth=failed');
-    hashcodAuthStart($uid, $email);
+    hashcodAuthStart($uid, $email, $r['data']['user']);
     hashcodAuthLanding('/');
 }
 
@@ -91,6 +94,22 @@ if ($method !== 'POST') hcsJson(['ok' => false, 'error' => 'Acción no válida.'
 if ($action === 'logout') {
     hashcodAuthEnd();
     hcsJson(['ok' => true]);
+}
+
+if ($action === 'recover') {
+    policyConsentGuard();
+    hashcodAuthLimit('auth-recover', 6, 600);
+    if (!hashcodRecoveryReady()) hcsJson(['ok' => false, 'error' => 'La recuperación no está disponible ahora.'], 503);
+    if (!hashcodAuthPasswordOk($body['password'] ?? null)) hcsJson(['ok' => false, 'error' => 'La contraseña nueva debe tener entre 8 y 72 caracteres.'], 400);
+    $invalid = 'La firma de recuperación no es válida o ya se usó. Si la perdiste, escribe al soporte.';
+    $parsed = hashcodRecoveryParse($body['code'] ?? null);
+    if ($parsed === null) hcsJson(['ok' => false, 'error' => $invalid], 400);
+    hashcodAuthLimit('auth-recover-account', 5, 3600, 'acct-' . substr(hash('sha256', $parsed['uid']), 0, 24));
+    $user = hashcodRecoveryCheck($parsed);
+    if ($user === null) hcsJson(['ok' => false, 'error' => $invalid], 400);   // same answer for "no such account", "wrong code" and "already used"
+    $fresh = hashcodRecoveryRedeem($parsed, $user, $body['password']);
+    if ($fresh === null) hcsJson(['ok' => false, 'error' => 'No se pudo actualizar la contraseña. Intenta de nuevo.'], 503);
+    hcsJson(['ok' => true, 'recoveryCode' => $fresh, 'message' => 'Contraseña actualizada. Guarda tu nueva firma de recuperación: la anterior dejó de funcionar.']);
 }
 
 if ($action !== 'signup' && $action !== 'login') hcsJson(['ok' => false, 'error' => 'Acción no válida.'], 400);
@@ -113,5 +132,12 @@ $hasSession = is_string($r['data']['access_token'] ?? null) && $r['data']['acces
 $uid = is_array($user) ? ($user['id'] ?? null) : null;
 if (!is_string($uid) || ($action === 'login' && !$hasSession)) hcsJson(['ok' => false, 'error' => 'El servicio de cuentas no respondió como se esperaba. Intenta de nuevo.'], 503);
 if (!$hasSession) hcsJson(['ok' => true, 'confirm' => true, 'message' => 'Te enviamos un correo para confirmar tu cuenta. Ábrelo y luego inicia sesión.']);
-hashcodAuthStart($uid, $email);
-hcsJson(['ok' => true, 'signedIn' => true, 'email' => $email]);
+hashcodAuthStart($uid, $email, $user);
+// A password account without a recovery signature gets one now (shown once): at sign-up, or at the first login when the project asked for e-mail confirmation.
+$out = ['ok' => true, 'signedIn' => true, 'email' => $email];
+$providers = is_array($user['app_metadata']['providers'] ?? null) ? $user['app_metadata']['providers'] : [];
+if (!isset($user['app_metadata']['hashcod_recovery']) && in_array('email', $providers, true)) {
+    $code = hashcodRecoveryIssue($uid);
+    if ($code !== null) $out['recoveryCode'] = $code;
+}
+hcsJson($out);

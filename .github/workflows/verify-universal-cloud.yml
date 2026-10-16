@@ -29,6 +29,7 @@ on:
       - tests/e2e/test_platform_period_browser.js
       - supabase/functions/hashcod-shared-cloud/**
       - supabase/migrations/**
+      - tests/security/test-supabase-rls.cjs
       - components/universal-cloud-persistence.js
       - components/product-image-cloud-sync.js
       - components/workspace-image-vault-sync.js
@@ -184,6 +185,7 @@ jobs:
           php -l platform-subscription-api.php
           php tests/security/test-platform-period.php
           php tests/security/test-platform-auth.php
+          node tests/security/test-supabase-rls.cjs
 
       - name: Set up Requests backend
         uses: actions/setup-python@v5

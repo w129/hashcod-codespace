@@ -7,6 +7,10 @@ declare(strict_types=1);
  * (`hashcod_auth_v1`: user id, e-mail, expiry). With HASHCOD_REQUIRE_LOGIN=1 `platformPeriodActive()` needs that cookie, so every guard that
  * already depends on the platform period (tools, files, editor assets) is closed to anyone without an account. Cloud-only for now: the desktop
  * edition does not set the flag and behaves as before.
+ *
+ * With a service key (HASHCOD_AUTH_SUPABASE_SERVICE_KEY, used only here, only server side) the account also gets: a recovery signature (ML-DSA-87, unique per
+ * account, rotated when used), sessions the platform can revoke, and a free month counted from the account's creation. Without it those three are off and
+ * everything else works.
  */
 require_once __DIR__ . '/mldsa-access.php';
 require_once __DIR__ . '/supabase.php';   // envValue()
@@ -42,7 +46,9 @@ function hashcodAuthSession(): ?array {
     if (!is_array($d) || ($d['kind'] ?? '') !== 'auth-v1' || !hash_equals((string)($d['host'] ?? ''), mldsaHost())) return null;
     if (!is_int($d['exp'] ?? null) || $d['exp'] <= time()) return null;
     if (!is_string($d['uid'] ?? null) || preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/D', $d['uid']) !== 1) return null;
-    return ['uid' => $d['uid'], 'email' => is_string($d['email'] ?? null) ? $d['email'] : '', 'exp' => $d['exp']];
+    $session = ['uid' => $d['uid'], 'email' => is_string($d['email'] ?? null) ? $d['email'] : '', 'exp' => $d['exp'],
+        'ca' => is_int($d['ca'] ?? null) ? $d['ca'] : 0, 'ep' => is_int($d['ep'] ?? null) ? $d['ep'] : 0];
+    return hashcodAuthStillValid($session) ? $session : null;
 }
 
 /** True when no account is needed, or the visitor has one. */
@@ -50,9 +56,13 @@ function hashcodAuthOk(): bool {
     return !hashcodAuthRequired() || hashcodAuthSession() !== null;
 }
 
-function hashcodAuthStart(string $uid, string $email): void {
+/** $user is the GoTrue user object: its creation date starts the free month and its `hashcod_epoch` lets a recovery end older sessions. */
+function hashcodAuthStart(string $uid, string $email, array $user = []): void {
     $exp = time() + HASHCOD_AUTH_TTL;
-    mldsaCookie(HASHCOD_AUTH_COOKIE, mldsaSeal(['kind' => 'auth-v1', 'host' => mldsaHost(), 'uid' => $uid, 'email' => $email, 'exp' => $exp]), $exp);
+    $created = is_string($user['created_at'] ?? null) ? strtotime($user['created_at']) : false;
+    $epoch = $user['app_metadata']['hashcod_epoch'] ?? 0;
+    mldsaCookie(HASHCOD_AUTH_COOKIE, mldsaSeal(['kind' => 'auth-v1', 'host' => mldsaHost(), 'uid' => $uid, 'email' => $email, 'exp' => $exp,
+        'ca' => $created !== false ? (int)$created : 0, 'ep' => is_int($epoch) ? $epoch : 0]), $exp);
 }
 
 function hashcodAuthEnd(): void {
@@ -127,6 +137,141 @@ function hashcodAuthSettings(): array {
     $out = ['reachable' => $r['status'] === 200, 'github' => ($ext['github'] ?? false) === true, 'email' => ($ext['email'] ?? true) !== false];
     if (function_exists('l8CacheSet')) l8CacheSet($key, $out, $out['reachable'] ? 60 : 15);
     return $out;
+}
+
+/** Writes `app_metadata` keys without trusting how GoTrue merges: read the current object, change only $patch, send it back (also $extra, e.g. a new password). */
+function hashcodAuthPatchMeta(string $uid, array $patch, array $extra = []): array {
+    $cur = hashcodAuthAdmin('GET', '/users/' . rawurlencode($uid));
+    if ($cur['status'] !== 200 || !is_array($cur['data'])) return ['status' => $cur['status'] ?: 502, 'data' => null];
+    $meta = is_array($cur['data']['app_metadata'] ?? null) ? $cur['data']['app_metadata'] : [];
+    return hashcodAuthAdmin('PUT', '/users/' . rawurlencode($uid), ['app_metadata' => array_merge($meta, $patch)] + $extra);
+}
+
+/** The service key lives in Railway only and is used by this file alone; without it recovery, revocation and the account-bound month are off. */
+function hashcodAuthAdminKey(): string {
+    if (!function_exists('secretGet')) require_once __DIR__ . '/secrets.php';
+    foreach (['HASHCOD_AUTH_SUPABASE_SERVICE_KEY', 'SUPABASE_SECRET_KEY', 'SUPABASE_SERVICE_ROLE_KEY'] as $name) {
+        $v = trim((string)secretGet($name, envValue($name)));
+        if ($v !== '') return $v;
+    }
+    return '';
+}
+
+/** GoTrue admin call (service key). Same return shape as hashcodAuthRequest. */
+function hashcodAuthAdmin(string $method, string $path, ?array $body = null, int $timeout = 5): array {
+    $cfg = hashcodAuthConfig();
+    $key = hashcodAuthAdminKey();
+    if ($cfg['url'] === '' || $key === '') return ['status' => 0, 'data' => null];
+    $ch = curl_init($cfg['url'] . '/auth/v1/admin' . $path);
+    curl_setopt_array($ch, [
+        CURLOPT_CUSTOMREQUEST => $method, CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => false,
+        CURLOPT_CONNECTTIMEOUT => 3, CURLOPT_TIMEOUT => $timeout, CURLOPT_MAXFILESIZE => 1048576,
+        CURLOPT_HTTPHEADER => ['apikey: ' . $key, 'Authorization: Bearer ' . $key, 'Content-Type: application/json', 'Accept: application/json'],
+    ]);
+    if ($body !== null) curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($body, JSON_UNESCAPED_SLASHES));
+    $raw = curl_exec($ch);
+    $status = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+    curl_close($ch);
+    if ($raw === false) return ['status' => 0, 'data' => null];
+    $data = json_decode((string)$raw, true);
+    return ['status' => $status, 'data' => is_array($data) ? $data : null];
+}
+
+/**
+ * Sessions the platform can end: every ten minutes (per instance) a live session is checked against the account. A deleted or banned account, or one
+ * whose epoch moved (a recovery), stops being valid; a service that does not answer never locks anyone out.
+ */
+function hashcodAuthRevalidateSeconds(): int {
+    $v = (int)envValue('HASHCOD_AUTH_REVALIDATE_SECONDS', '600');
+    return $v >= 1 && $v <= 3600 ? $v : 600;
+}
+
+function hashcodAuthStillValid(array $session): bool {
+    if (!hashcodAuthRequired() || hashcodAuthAdminKey() === '') return true;
+    $key = 'hashcod_auth_live_v1_' . hash('sha256', $session['uid']);
+    $known = function_exists('l8CacheGet') ? l8CacheGet($key) : null;
+    if (is_array($known)) return ($known['ep'] ?? null) === $session['ep'] && ($known['ok'] ?? false) === true;
+    $r = hashcodAuthAdmin('GET', '/users/' . rawurlencode($session['uid']), null, 3);
+    if ($r['status'] === 0 || $r['status'] >= 500) return true;
+    $user = $r['data'];
+    $ok = $r['status'] === 200 && is_array($user) && empty($user['banned_until']) && empty($user['deleted_at']);
+    $epoch = is_array($user) && is_int($user['app_metadata']['hashcod_epoch'] ?? null) ? $user['app_metadata']['hashcod_epoch'] : 0;
+    if (function_exists('l8CacheSet')) l8CacheSet($key, ['ok' => $ok, 'ep' => $epoch], hashcodAuthRevalidateSeconds());
+    return $ok && $epoch === $session['ep'];
+}
+
+/** The free month belongs to the account: it counts from the account's creation, so clearing cookies or signing in elsewhere never restarts it. */
+function hashcodAuthTrialEnds(?array $session = null): ?int {
+    $session ??= hashcodAuthSession();
+    if (!hashcodAuthRequired() || $session === null || $session['ca'] <= 0) return null;
+    $days = (int)envValue('HASHCOD_TRIAL_DAYS', '30');
+    if ($days < 0 || $days > 365) $days = 30;
+    return $session['ca'] + $days * 86400;
+}
+
+// ---- Recovery signature (ML-DSA-87, FIPS 204)
+
+const HASHCOD_RECOVERY_PREFIX = 'HC-REC1.';
+
+function hashcodRecoveryMessage(string $uid, string $nonce, int $issued): string {
+    return 'hashcod|account-recovery|v1|' . $uid . '|' . $nonce . '|' . $issued;
+}
+
+/** Recovery needs the service key and the platform's ML-DSA-87 key pair (the same one the PQC actions use). */
+function hashcodRecoveryReady(): bool {
+    static $ready = null;
+    if ($ready !== null) return $ready;
+    if (hashcodAuthAdminKey() === '') return $ready = false;
+    require_once __DIR__ . '/pqc-actions-lib.php';
+    return $ready = pqaPublicKeyB64() !== '';
+}
+
+/**
+ * Signs (uid, fresh random nonce, time) with the platform key and stores only the nonce, the time and the SHA-256 of the signature in the account's
+ * app_metadata (writable by the service key only). Every account, and every rotation, gets a different signature. Returns the code to show ONCE.
+ */
+function hashcodRecoveryIssue(string $uid): ?string {
+    if (!hashcodRecoveryReady()) return null;
+    $nonce = hashcodAuthB64u(random_bytes(24));
+    $issued = time();
+    $signed = pqaSignMessage(hashcodRecoveryMessage($uid, $nonce, $issued));
+    if (!is_array($signed)) return null;
+    $sig = (string)$signed['signature_b64'];
+    $raw = base64_decode($sig, true);
+    if (!is_string($raw)) return null;
+    $w = hashcodAuthPatchMeta($uid, ['hashcod_recovery' => ['v' => 1, 'nonce' => $nonce, 'issued' => $issued, 'sig_sha256' => hash('sha256', $raw)]]);
+    return $w['status'] === 200 ? HASHCOD_RECOVERY_PREFIX . $uid . '.' . $sig : null;
+}
+
+/** HC-REC1.<uid>.<signature>, whitespace and line breaks tolerated. */
+function hashcodRecoveryParse($code): ?array {
+    if (!is_string($code)) return null;
+    $code = preg_replace('/\s+/', '', $code) ?? '';
+    if (!str_starts_with($code, HASHCOD_RECOVERY_PREFIX) || strlen($code) > 6400) return null;
+    $parts = explode('.', substr($code, strlen(HASHCOD_RECOVERY_PREFIX)), 2);
+    if (count($parts) !== 2 || preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/D', $parts[0]) !== 1) return null;
+    $raw = base64_decode($parts[1], true);
+    return is_string($raw) && strlen($raw) === 4627 ? ['uid' => $parts[0], 'sig' => $parts[1], 'raw' => $raw] : null;
+}
+
+/** The user object when the code is this account's current one: same signature hash AND a valid ML-DSA-87 signature over its message. */
+function hashcodRecoveryCheck(array $parsed): ?array {
+    if (!hashcodRecoveryReady()) return null;
+    $r = hashcodAuthAdmin('GET', '/users/' . rawurlencode($parsed['uid']));
+    $user = $r['data'];
+    $rec = is_array($user) ? ($user['app_metadata']['hashcod_recovery'] ?? null) : null;
+    if ($r['status'] !== 200 || !is_array($rec) || ($rec['v'] ?? null) !== 1 || !is_string($rec['nonce'] ?? null) || !is_int($rec['issued'] ?? null) || !is_string($rec['sig_sha256'] ?? null)) return null;
+    if (!hash_equals($rec['sig_sha256'], hash('sha256', $parsed['raw']))) return null;
+    $ok = pqaRunCrypto('verify-json', ['public_key_b64' => pqaPublicKeyB64(), 'challenge' => hashcodRecoveryMessage($parsed['uid'], $rec['nonce'], $rec['issued']), 'signature_b64' => $parsed['sig']]);
+    return is_array($ok) ? $user : null;
+}
+
+/** New password + rotation (the used code stops working) + a new epoch (older sessions end within ten minutes, when each instance next checks the account). Returns the new code, or null. */
+function hashcodRecoveryRedeem(array $parsed, array $user, string $password): ?string {
+    $uid = $parsed['uid'];
+    $r = hashcodAuthPatchMeta($uid, ['hashcod_epoch' => time()], ['password' => $password]);
+    if ($r['status'] !== 200) return null;
+    return hashcodRecoveryIssue($uid);
 }
 
 /** Stable Spanish messages; never the upstream text, codes or ids. */

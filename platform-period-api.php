@@ -38,12 +38,17 @@ if (!is_array($data)) hcsJson(['ok' => false, 'error' => 'No se pudo verificar e
 if (empty($data['ok'])) hcsJson(['ok' => false, 'error' => $data['error'] ?? 'No se pudo verificar el plazo.'], $response['status']);
 if (!in_array($data['state'] ?? '', ['choose', 'active', 'expired'], true) || !is_string($data['token'] ?? null) || !preg_match('/^[a-f0-9-]{36}\.[a-f0-9]{64}$/D', $data['token'])
     || !is_int($data['serverNow'] ?? null) || ($data['state'] !== 'choose' && (!in_array($data['days'] ?? null, [10, 20, 30, 60], true) || !is_int($data['expiresAt'] ?? null)))) hcsJson(['ok' => false, 'error' => 'No se pudo verificar el plazo.'], 503);
+// With accounts required the free month is the account's (counted from its creation), not the anonymous session's: the same end on every device.
+$accountTrialEnds = hashcodAuthTrialEnds();
+if ($accountTrialEnds !== null && isset($data['subscription']) && is_array($data['subscription'])) {
+    $data['subscription']['trial'] = ['active' => $accountTrialEnds > time(), 'endsAt' => $accountTrialEnds];
+}
 // A delayed 'choose' status must not overwrite an accepted cookie in another tab.
 if ($method === 'POST' || !$forward['token'] || $data['state'] !== 'choose') mldsaCookie('hashcod_platform_period_v1', mldsaSeal([
     'kind' => 'platform-period-v1', 'host' => mldsaHost(), 'token' => $data['token'],
     'state' => $data['state'], 'days' => $data['days'], 'expiresAt' => $data['expiresAt'],
     'proExpiresAt' => ($data['subscription']['tier'] ?? '') === 'pro' && is_int($data['subscription']['expiresAt'] ?? null) ? $data['subscription']['expiresAt'] : 0,
-    'trialEndsAt' => !empty($data['subscription']['trial']['active']) && is_int($data['subscription']['trial']['endsAt'] ?? null) ? $data['subscription']['trial']['endsAt'] : 0
+    'trialEndsAt' => $accountTrialEnds !== null ? max(0, $accountTrialEnds) : (!empty($data['subscription']['trial']['active']) && is_int($data['subscription']['trial']['endsAt'] ?? null) ? $data['subscription']['trial']['endsAt'] : 0)
 ]), time() + 5 * 365 * 86400);
 unset($data['token']);
 // The free month is counted by the server and never shown: the browser only learns whether the tools are open, not when that ends.

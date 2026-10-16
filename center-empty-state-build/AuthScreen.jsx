@@ -20,15 +20,35 @@ function GitHubMark() {
 
 const SOCIAL = [{ id: 'github', label: 'GitHub', icon: <GitHubMark /> }];
 
-export default function AuthScreen({ providers, available = true }) {
+// The recovery signature (ML-DSA-87) is shown once, here, and never again: the server keeps only a hash of it.
+function RecoveryPanel({ code, title, intro, action, onDone }) {
+  const [saved, setSaved] = useState(false), [copied, setCopied] = useState(false);
+  const copy = async () => { try { await navigator.clipboard.writeText(code); setCopied(true); } catch { setCopied(false); } };
+  const download = () => {
+    const blob = new Blob([`Hashcod Codespace · firma de recuperación (ML-DSA-87)\nGenerada: ${new Date().toISOString()}\nGuárdala en un lugar seguro y no la compartas: quien la tenga puede cambiar tu contraseña.\n\n${code}\n`], { type: 'text/plain' });
+    const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: 'hashcod-firma-recuperacion.txt' });
+    document.body.appendChild(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  };
+  return <div className="hau-inner">
+    <h1 id="hau-title">{title}</h1>
+    <p className="hau-note">{intro}</p>
+    <label className="hau-sr" htmlFor="hau-code">Firma de recuperación</label>
+    <textarea id="hau-code" className="hau-code" readOnly rows={5} value={code} spellCheck={false} onFocus={e => e.target.select()} />
+    <div className="hau-row"><button type="button" className="hau-ghost" onClick={copy}>{copied ? 'Copiada ✓' : 'Copiar'}</button><button type="button" className="hau-ghost" onClick={download}>Descargar .txt</button></div>
+    <label className="hau-check"><input type="checkbox" checked={saved} onChange={e => setSaved(e.target.checked)} /> Ya la guardé en un lugar seguro</label>
+    <button className="hau-submit" type="button" disabled={!saved} onClick={onDone}>{action}</button>
+  </div>;
+}
+
+export default function AuthScreen({ providers, available = true, recovery = false }) {
   const failed = new URLSearchParams(window.location.search).get('auth') === 'failed';
   const [mode, setMode] = useState('login');
   const [email, setEmail] = useState(''), [password, setPassword] = useState(''), [again, setAgain] = useState('');
   const [show, setShow] = useState(false), [busy, setBusy] = useState(false);
   const [error, setError] = useState(failed ? 'No se pudo iniciar sesión con GitHub. Comprueba que tu cuenta de GitHub tenga un correo principal verificado e intenta de nuevo.' : (available ? '' : 'El servicio de cuentas no responde. Intenta de nuevo en un momento.'));
-  const [notice, setNotice] = useState('');
+  const [notice, setNotice] = useState(''), [code, setCode] = useState(''), [fresh, setFresh] = useState(null);
   const root = useRef(null), first = useRef(null);
-  const signup = mode === 'signup';
+  const signup = mode === 'signup', recover = mode === 'recover';
 
   useLayoutEffect(() => {
     const oldFocus = document.activeElement;
@@ -45,17 +65,21 @@ export default function AuthScreen({ providers, available = true }) {
     else if (!event.shiftKey && document.activeElement === nodes.at(-1)) { event.preventDefault(); nodes[0]?.focus(); }
   };
   const pick = next => { if (!busy) { setMode(next); setError(''); setNotice(''); } };
+  const goLogin = () => { setFresh(null); setMode('login'); setError(''); setNotice(''); };
 
   async function submit(event) {
     event.preventDefault();
     if (busy) return;
     setError(''); setNotice('');
     const mail = email.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) return setError('Escribe un correo válido.');
+    if (!recover && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) return setError('Escribe un correo válido.');
+    if (recover && code.replace(/\s+/g, '').length < 100) return setError('Pega tu firma de recuperación completa.');
     if (password.length < 8 || password.length > 72) return setError('La contraseña debe tener entre 8 y 72 caracteres.');
-    if (signup && password !== again) return setError('Las contraseñas no coinciden.');
+    if ((signup || recover) && password !== again) return setError('Las contraseñas no coinciden.');
     setBusy(true);
-    const { ok, data } = await call({ action: mode, email: mail, password });
+    const { ok, data } = recover ? await call({ action: 'recover', code, password }) : await call({ action: mode, email: mail, password });
+    if (ok && recover) { setBusy(false); setPassword(''); setAgain(''); setCode(''); setFresh({ code: data.recoveryCode, kind: 'recovered', message: data.message }); return; }
+    if (ok && data.signedIn && data.recoveryCode) { setBusy(false); setFresh({ code: data.recoveryCode, kind: 'created' }); return; }
     if (ok && data.signedIn) { setNotice('Entrando…'); window.location.reload(); return; }
     setBusy(false);
     if (ok && data.confirm) { setMode('login'); setPassword(''); setAgain(''); return setNotice(data.message); }
@@ -73,25 +97,35 @@ export default function AuthScreen({ providers, available = true }) {
         <small>Tu cuenta se guarda de forma segura en Supabase.</small>
       </aside>
       <div className="hau-form">
-        <form className="hau-inner" onSubmit={submit} noValidate>
-          <h1 id="hau-title">{signup ? 'Crea tu cuenta' : 'Inicia sesión'}</h1>
-          <div className="hau-tabs" role="group" aria-label="Modo de acceso">
+        {fresh?.kind === 'created' && <RecoveryPanel code={fresh.code} title="Guarda tu firma de recuperación" action="Entrar a Hashcod" onDone={() => { setNotice('Entrando…'); window.location.reload(); }}
+          intro="Es una firma criptográfica ML-DSA-87 única de tu cuenta. Es la única forma de recuperar tu contraseña si la olvidas y se muestra una sola vez: guárdala en un lugar seguro y no la compartas." />}
+        {fresh?.kind === 'recovered' && <RecoveryPanel code={fresh.code} title="Contraseña actualizada" action="Ir a iniciar sesión" onDone={goLogin}
+          intro={fresh.message} />}
+        {!fresh && <form className="hau-inner" onSubmit={submit} noValidate>
+          <h1 id="hau-title">{recover ? 'Recupera tu contraseña' : signup ? 'Crea tu cuenta' : 'Inicia sesión'}</h1>
+          {!recover && <div className="hau-tabs" role="group" aria-label="Modo de acceso">
             <button type="button" aria-pressed={!signup} onClick={() => pick('login')}>Iniciar sesión</button>
             <button type="button" aria-pressed={signup} onClick={() => pick('signup')}>Crear cuenta</button>
-          </div>
-          {SOCIAL.filter(p => providers?.[p.id]).map(p => <a key={p.id} className="hau-social" data-provider={p.id} href={`/api/platform-auth?action=oauth&provider=${p.id}`}>{p.icon}Continuar con {p.label}</a>)}
-          {SOCIAL.some(p => providers?.[p.id]) && <div className="hau-or" role="separator"><span>o con tu correo</span></div>}
-          <div className="hau-field"><label htmlFor="hau-email">Correo</label>
-            <input ref={first} id="hau-email" type="email" inputMode="email" autoComplete="email" maxLength={254} value={email} onChange={e => setEmail(e.target.value)} disabled={busy} placeholder="tu@correo.com" /></div>
-          <div className="hau-field"><label htmlFor="hau-password">Contraseña</label>
+          </div>}
+          {recover && <p className="hau-note">Pega la firma de recuperación que recibiste al crear tu cuenta y elige una contraseña nueva.</p>}
+          {!recover && SOCIAL.filter(p => providers?.[p.id]).map(p => <a key={p.id} className="hau-social" data-provider={p.id} href={`/api/platform-auth?action=oauth&provider=${p.id}`}>{p.icon}Continuar con {p.label}</a>)}
+          {!recover && SOCIAL.some(p => providers?.[p.id]) && <div className="hau-or" role="separator"><span>o con tu correo</span></div>}
+          {recover
+            ? <div className="hau-field"><label htmlFor="hau-recovery">Firma de recuperación</label>
+              <textarea ref={first} id="hau-recovery" className="hau-code" rows={4} spellCheck={false} autoComplete="off" value={code} onChange={e => setCode(e.target.value)} disabled={busy} placeholder="HC-REC1.…" /></div>
+            : <div className="hau-field"><label htmlFor="hau-email">Correo</label>
+              <input ref={first} id="hau-email" type="email" inputMode="email" autoComplete="email" maxLength={254} value={email} onChange={e => setEmail(e.target.value)} disabled={busy} placeholder="tu@correo.com" /></div>}
+          <div className="hau-field"><label htmlFor="hau-password">{recover ? 'Contraseña nueva' : 'Contraseña'}</label>
             <div className="hau-pw"><input id="hau-password" type={show ? 'text' : 'password'} autoComplete={signup ? 'new-password' : 'current-password'} maxLength={72} value={password} onChange={e => setPassword(e.target.value)} disabled={busy} placeholder={signup ? 'Mínimo 8 caracteres' : 'Tu contraseña'} />
               <button type="button" onClick={() => setShow(v => !v)} aria-pressed={show} aria-label={show ? 'Ocultar contraseña' : 'Mostrar contraseña'}>{show ? 'Ocultar' : 'Ver'}</button></div></div>
-          {signup && <div className="hau-field"><label htmlFor="hau-again">Repite la contraseña</label>
+          {(signup || recover) && <div className="hau-field"><label htmlFor="hau-again">Repite la contraseña</label>
             <input id="hau-again" type={show ? 'text' : 'password'} autoComplete="new-password" maxLength={72} value={again} onChange={e => setAgain(e.target.value)} disabled={busy} /></div>}
           <p className="hau-status" role="status" aria-live="polite">{notice}</p>
           {error && <p className="hau-error" role="alert">{error}</p>}
-          <button className="hau-submit" type="submit" disabled={busy}>{busy ? 'Un momento…' : signup ? 'Crear cuenta' : 'Entrar'}</button>
-        </form>
+          <button className="hau-submit" type="submit" disabled={busy}>{busy ? 'Un momento…' : recover ? 'Cambiar contraseña' : signup ? 'Crear cuenta' : 'Entrar'}</button>
+          {mode === 'login' && recovery && <button type="button" className="hau-link" onClick={() => pick('recover')}>¿Olvidaste tu contraseña?</button>}
+          {recover && <button type="button" className="hau-link" onClick={() => pick('login')}>Volver a iniciar sesión</button>}
+        </form>}
       </div>
     </section>
   </div>, document.body);

@@ -1,7 +1,16 @@
 #!/usr/bin/env python3
 import argparse, base64, json, sys
 from pathlib import Path
-from pqcrypto.sign.ml_dsa_87 import PUBLIC_KEY_SIZE, SECRET_KEY_SIZE, SIGNATURE_SIZE, generate_keypair, sign, verify
+from pqcrypto.sign import ml_dsa_87 as _mldsa
+
+# pqcrypto 1.x names the key generator `keygen` and `verify` returns None (raising on a bad signature); 0.x called it `generate_keypair`. Both work here.
+PUBLIC_KEY_SIZE, SECRET_KEY_SIZE, SIGNATURE_SIZE = _mldsa.PUBLIC_KEY_SIZE, _mldsa.SECRET_KEY_SIZE, _mldsa.SIGNATURE_SIZE
+generate_keypair = getattr(_mldsa, "generate_keypair", None) or _mldsa.keygen
+sign = _mldsa.sign
+
+def verify(pk, msg, sig):
+    if _mldsa.verify(pk, msg, sig) is False:
+        raise ValueError("bad signature")
 
 def b64d(s, n):
     b=base64.b64decode(str(s).strip(), validate=True)

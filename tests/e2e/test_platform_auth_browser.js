@@ -1,7 +1,8 @@
 'use strict';
-// Hashcod accounts end to end: the real PHP router (HASHCOD_REQUIRE_LOGIN=1) in front of a stand-in for Supabase Auth (GoTrue), driven in Chromium.
-// Covers: the account screen blocks visitors (also the server: guarded endpoints answer 403), sign-up, login, wrong password, e-mail confirmation mode,
-// GitHub (PKCE: the verifier PHP keeps is what the exchange proves), logout, the HttpOnly cookie, same-origin checks, rate limit, and the flag off (desktop).
+// Hashcod accounts end to end: the real PHP router (HASHCOD_REQUIRE_LOGIN=1) in front of stand-ins for Supabase Auth (GoTrue, with its admin API) and for the
+// platform's edge function, driven in Chromium. Covers: the account screen blocks visitors (also the server), the always-visible sign-out button, sign-up,
+// login, wrong password, e-mail confirmation mode, GitHub (PKCE), the recovery signature (ML-DSA-87: unique per account, shown once, rotated when used),
+// revoked sessions (recovery, banned account), the free month counted from the account's creation, HttpOnly, origin, rate limit, 390 px, and the flag off.
 const assert = require('node:assert/strict');
 const http = require('node:http'), crypto = require('node:crypto'), fs = require('node:fs'), path = require('node:path');
 const { chromium } = require('playwright');
@@ -10,29 +11,48 @@ const root = path.resolve(__dirname, '../..');
 const secret = crypto.randomBytes(32).toString('hex');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const b64u = b => b.toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const day = 86400;
 
-// ---- the Supabase Auth stand-in
-const gotrue = { providers: [], challenges: new Map(), exchanges: [], browserHits: [], confirmMode: false, signups: 0 };
-const user = email => ({ id: crypto.randomUUID(), email });
-const session = email => ({ access_token: 'at.' + crypto.randomBytes(8).toString('hex'), refresh_token: 'rt', user: user(email) });
+// ---- the Supabase Auth stand-in (public API with the publishable key, admin API with the service key)
+const gotrue = { providers: [], challenges: new Map(), exchanges: [], browserHits: [], confirmMode: false, adminCalls: 0 };
+const users = new Map();
+const addUser = (email, password, ageDays = 0, meta = { provider: 'email', providers: ['email'] }) => {
+  const u = { id: crypto.randomUUID(), email, password, created_at: new Date(Date.now() - ageDays * day * 1000).toISOString(), app_metadata: { ...meta }, banned_until: null };
+  users.set(u.id, u); return u;
+};
+const byEmail = e => [...users.values()].find(u => u.email === e);
+const pub = u => ({ id: u.id, email: u.email, created_at: u.created_at, app_metadata: u.app_metadata, banned_until: u.banned_until });
+const session = u => ({ access_token: 'at.' + crypto.randomBytes(8).toString('hex'), refresh_token: 'rt', user: pub(u) });
+addUser('ana@example.com', 'correcta123', 3);       // a three-day-old account
+addUser('vieja@example.com', 'correcta123', 45);    // older than the free month
 const stub = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x'); let raw = ''; for await (const p of req) raw += p;
   const send = (status, body) => { res.writeHead(status, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(body)); };
+  const admin = url.pathname.match(/^\/auth\/v1\/admin\/users\/([0-9a-f-]{36})$/);
+  if (admin) {
+    gotrue.adminCalls++;
+    if (req.headers.apikey !== 'sk_test_fixture' || req.headers.authorization !== 'Bearer sk_test_fixture') return send(401, { error_code: 'no_authorization' });
+    const u = users.get(admin[1]); if (!u) return send(404, { error_code: 'user_not_found' });
+    if (req.method === 'PUT') { const b = JSON.parse(raw); if (b.password) u.password = b.password; if (b.app_metadata) Object.assign(u.app_metadata, b.app_metadata); }
+    return send(200, pub(u));
+  }
   if (url.pathname !== '/auth/v1/authorize' && req.headers.apikey !== 'pk_test_fixture') return send(401, { error_code: 'no_authorization' });   // authorize is what the browser itself opens
   const body = raw ? JSON.parse(raw) : {};
   if (url.pathname === '/auth/v1/settings') return send(200, { external: { github: true, google: true, email: true } });
   if (url.pathname === '/auth/v1/signup') {
-    gotrue.signups++;
     if (body.email === 'dup@example.com') return send(422, { error_code: 'user_already_exists', msg: 'User already registered' });
-    return send(200, gotrue.confirmMode ? user(body.email) : session(body.email));
+    const u = addUser(body.email, body.password);
+    return send(200, gotrue.confirmMode ? pub(u) : session(u));
   }
   if (url.pathname === '/auth/v1/token' && url.searchParams.get('grant_type') === 'password') {
-    return body.email === 'ana@example.com' && body.password === 'correcta123' ? send(200, session(body.email)) : send(400, { error_code: 'invalid_credentials', msg: 'Invalid login credentials' });
+    const u = byEmail(body.email);
+    return u && u.password === body.password ? send(200, session(u)) : send(400, { error_code: 'invalid_credentials', msg: 'Invalid login credentials' });
   }
   if (url.pathname === '/auth/v1/token' && url.searchParams.get('grant_type') === 'pkce') {
     gotrue.exchanges.push(body);
     const challenge = gotrue.challenges.get(body.auth_code);
-    return challenge && b64u(crypto.createHash('sha256').update(String(body.code_verifier)).digest()) === challenge ? send(200, session('gabi@github.example')) : send(400, { error_code: 'bad_code_verifier' });
+    return challenge && b64u(crypto.createHash('sha256').update(String(body.code_verifier)).digest()) === challenge
+      ? send(200, session(byEmail('gabi@github.example') || addUser('gabi@github.example', null, 1, { provider: 'github', providers: ['github'] }))) : send(400, { error_code: 'bad_code_verifier' });
   }
   if (url.pathname === '/auth/v1/authorize') {   // what GitHub would do: send the browser back with a one-time code
     gotrue.browserHits.push(url.pathname);
@@ -42,35 +62,61 @@ const stub = http.createServer(async (req, res) => {
   }
   send(404, {});
 });
+// ---- the platform's edge function: an anonymous session that says it has a trial (the account's own month must override it)
+const edge = http.createServer((req, res) => {
+  const now = Math.floor(Date.now() / 1000);
+  res.writeHead(200, { 'Content-Type': 'application/json' });
+  res.end(JSON.stringify({ ok: true, state: 'active', days: 10, expiresAt: now + 10 * day, serverNow: now, token: crypto.randomUUID() + '.' + crypto.randomBytes(32).toString('hex'),
+    reference: crypto.randomUUID(), subscription: { tier: 'free', trial: { active: true, endsAt: now + 29 * day } } }));
+});
 
 (async () => {
-  await new Promise(r => stub.listen(0, '127.0.0.1', r));
+  await new Promise(r => stub.listen(0, '127.0.0.1', r)); await new Promise(r => edge.listen(0, '127.0.0.1', r));
   const stubUrl = 'http://127.0.0.1:' + stub.address().port;
-  const env = { ...process.env, L8_ACCESS_GATE_COOKIE_SECRET: secret, HASHCOD_AUTH_SUPABASE_URL: stubUrl, HASHCOD_AUTH_SUPABASE_KEY: 'pk_test_fixture', SUPABASE_URL: '', SUPABASE_PUBLISHABLE_KEY: '', SUPABASE_SECRET_KEY: '' };   // accounts on their own variables: the rest of the platform stays off Supabase, as in production
+  const keys = JSON.parse(execFileSync('python3', ['scripts/mldsa87_access.py', 'keygen-json'], { cwd: root, encoding: 'utf8' }));
+  const env = { ...process.env, L8_ACCESS_GATE_COOKIE_SECRET: secret, HASHCOD_AUTH_SUPABASE_URL: stubUrl, HASHCOD_AUTH_SUPABASE_KEY: 'pk_test_fixture', HASHCOD_AUTH_SUPABASE_SERVICE_KEY: 'sk_test_fixture',
+    HASHCOD_AUTH_REVALIDATE_SECONDS: '1', HASHCOD_SHARED_CLOUD_URL: 'http://127.0.0.1:' + edge.address().port, HASHCOD_ACTION_MLDSA87_PUBLIC_KEY_B64: keys.public_key_b64, HASHCOD_ACTION_MLDSA87_SECRET_KEY_B64: keys.secret_key_b64,
+    SUPABASE_URL: '', SUPABASE_PUBLISHABLE_KEY: '', SUPABASE_SECRET_KEY: '' };   // accounts on their own variables: the rest of the platform stays off Supabase, as in production
   const start = (port, extra) => spawn('php', ['-S', `127.0.0.1:${port}`, 'router.php'], { cwd: root, stdio: 'ignore', env: { ...env, ...extra } });
   const port = 41000 + Math.floor(Math.random() * 2000), offPort = port + 2000;
   const app = start(port, { HASHCOD_REQUIRE_LOGIN: '1' }), off = start(offPort, {});
   const seal = o => execFileSync('php', ['-r', "require 'mldsa-access.php'; echo mldsaSeal(json_decode($argv[1],true));", JSON.stringify(o)], { cwd: root, encoding: 'utf8', env }).trim();
-  const target = `http://127.0.0.1:${port}/`, host = `127.0.0.1:${port}`;
+  const target = `http://127.0.0.1:${port}/`, host = `127.0.0.1:${port}`, origin = target.replace(/\/$/, '');
   for (let i = 0; i < 60; i++) { try { if ((await fetch(target + 'robots.txt')).ok && (await fetch(`http://127.0.0.1:${offPort}/robots.txt`)).ok) break; } catch {} await sleep(150); }
   let browser;
   try {
     browser = await chromium.launch({ headless: true });
     const exp = Math.floor(Date.now() / 1000) + 86400;
-    const newContext = async (width = 1280) => {
+    const newContext = async (width = 1280, withPeriod = true) => {
       // A different client address per run (and per context): the rate limiter keeps its counters on disk between runs, and the router trusts X-Forwarded-For from loopback.
       const ip = '10.' + [1, 2, 3].map(() => crypto.randomInt(1, 250)).join('.');
       const context = await browser.newContext({ viewport: { width, height: 820 }, locale: 'es-ES', reducedMotion: 'reduce', extraHTTPHeaders: { 'X-Forwarded-For': ip } });
       await context.addCookies([
-        { name: 'hashcod_platform_period_v1', value: seal({ kind: 'platform-period-v1', host, state: 'active', days: 10, expiresAt: exp, token: 't' }), url: target, httpOnly: true, sameSite: 'Strict' },
+        ...(withPeriod ? [{ name: 'hashcod_platform_period_v1', value: seal({ kind: 'platform-period-v1', host, state: 'active', days: 10, expiresAt: exp, token: 't' }), url: target, httpOnly: true, sameSite: 'Strict' }] : []),
         { name: 'hashcod_policy_consent_v1', value: seal({ kind: 'policy-consent-v1', host, version: '2026.09.18-2', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) }), url: target, httpOnly: true, sameSite: 'Strict' },
       ]);
       await context.route('**/api/platform-period', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, state: 'active', days: 10, expiresAt: exp, serverNow: Math.floor(Date.now() / 1000), subscription: { tier: 'free' } }) }));
       await context.route('**/api/hashcod-shared-*', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, files: [], state: {}, text: '', updatedAt: 0 }) }));
       return context;
     };
+    const WASM = 'apps/wordcraft/assets/wordcraft_bg-rel0713.wasm';
     const status = async (context, p) => (await context.request.get(target + p, { headers: { 'Accept-Encoding': 'identity' }, maxRedirects: 0, timeout: 20000 }).catch(e => ({ status: () => 'err ' + e.message }))).status();
+    const post = (context, p, data) => context.request.post(target + p, { data, headers: { Origin: origin } });
+    const cookieOf = async (context, name) => JSON.parse(Buffer.from(((await context.cookies()).find(c => c.name === name)).value.split('.')[0], 'base64url').toString());
     const shots = process.env.HASHCOD_AUTH_SHOTS;
+    const signedIn = (page, mail) => page.waitForFunction(m => !document.getElementById('hashcodAuth') && new RegExp(m).test(document.querySelector('.hpa-account')?.textContent || ''), mail.replace('.', '\\.'), { timeout: 20000 });
+    // the recovery signature is shown once, after creating the account or at the first login; keep it, tick "saved" and go in
+    const takeCode = async (page, dialog, mail) => {
+      const box = dialog.locator('#hau-code'); await box.waitFor({ timeout: 15000 });
+      const expectedUser = byEmail(mail);
+      const code = await box.inputValue();
+      assert(code.startsWith('HC-REC1.' + expectedUser.id + '.'), 'the code belongs to the account: ' + code.slice(0, 60));
+      assert.equal(Buffer.from(code.split('.')[2], 'base64').length, 4627, 'an ML-DSA-87 signature (4627 bytes)');
+      assert(!JSON.stringify(expectedUser.app_metadata).includes(code.split('.')[2]), 'the platform keeps a hash of the signature, never the signature');
+      if (shots && !fs.existsSync(path.join(shots, 'recovery-1280.png'))) await page.screenshot({ path: path.join(shots, 'recovery-1280.png') });
+      return code;
+    };
+    const goIn = async (dialog) => { await dialog.getByRole('button', { name: /Entrar a Hashcod/ }).waitFor(); await dialog.getByRole('checkbox').check(); await dialog.getByRole('button', { name: /Entrar a Hashcod/ }).click(); };
 
     // --- 1. a visitor without an account: the screen is there, and the server agrees
     const context = await newContext();
@@ -80,11 +126,13 @@ const stub = http.createServer(async (req, res) => {
     const dialog = page.locator('#hashcodAuth'); await dialog.waitFor({ timeout: 20000 });
     assert(await page.locator('main').evaluate(n => n.inert), 'the platform is inert behind the account screen');
     assert.equal(await page.locator('#hashcodEntryCheckout').count(), 0, 'no plan screen before the account');
+    assert.equal(await page.locator('.hac').count(), 0, 'no sign-out button without an account');
     assert.equal(await dialog.locator('.hau-social[data-provider="github"]').isVisible(), true, 'GitHub is offered (the project has it on)');
     assert.equal(await dialog.locator('.hau-social').count(), 1, 'only GitHub: Google is on in the stand-in but is not offered');
-    assert.equal(await status(context, 'apps/wordcraft/assets/wordcraft_bg-rel0713.wasm'), 403, 'server: an active period without an account does not open the editor');
+    assert.equal(await status(context, WASM), 403, 'server: an active period without an account does not open the editor');
     const sess = await (await context.request.get(target + 'api/platform-auth?action=session')).json();
-    assert.deepEqual([sess.required, sess.signedIn, sess.providers.github, 'google' in sess.providers], [true, false, true, false]);
+    assert.deepEqual([sess.required, sess.signedIn, sess.providers.github, 'google' in sess.providers, sess.recovery], [true, false, true, false, true]);
+    assert.equal(await dialog.getByRole('button', { name: '¿Olvidaste tu contraseña?' }).count(), 1, 'recovery is offered');
     if (shots) { fs.mkdirSync(shots, { recursive: true }); await page.screenshot({ path: path.join(shots, 'auth-1280.png') }); }
 
     // --- 2. client-side checks, wrong password, and what the server answers
@@ -98,22 +146,31 @@ const stub = http.createServer(async (req, res) => {
     await error.filter({ hasText: 'Correo o contraseña incorrectos.' }).waitFor();
     assert.doesNotMatch(await error.textContent(), /Invalid login|credentials/i, 'the upstream text never reaches the page');
 
-    // --- 3. login: the session is an HttpOnly cookie, the page reloads inside, the server opens up
+    // --- 3. login: first login of an account without a recovery signature shows it once; the session is an HttpOnly cookie
     await pw.fill('correcta123'); await dialog.getByRole('button', { name: 'Entrar', exact: true }).click();
-    await page.waitForFunction(() => !document.getElementById('hashcodAuth') && !!document.querySelector('.hpa-account'), null, { timeout: 20000 });
-    assert.match(await page.locator('.hpa-account').textContent(), /ana@example\.com/);
+    const anaCode = await takeCode(page, dialog, 'ana@example.com');
+    assert.equal(await page.locator('.hac').count(), 0, 'not signed in until the signature is kept');
+    await goIn(dialog); await signedIn(page, 'ana@example.com');
     const cookie = (await context.cookies()).find(c => c.name === 'hashcod_auth_v1');
     assert(cookie && cookie.httpOnly && cookie.sameSite === 'Strict', 'signed HttpOnly SameSite=Strict cookie');
     assert(!(await page.evaluate(() => document.cookie)).includes('hashcod_auth_v1'), 'page scripts cannot read the session');
-    assert.equal(await status(context, 'apps/wordcraft/assets/wordcraft_bg-rel0713.wasm'), 200, 'server: an account + active period opens the editor');
+    assert.equal(await status(context, WASM), 200, 'server: an account + active period opens the editor');
     assert(!(await page.evaluate(() => JSON.stringify([localStorage, sessionStorage]))).includes('ana@example.com'), 'nothing about the account in web storage');
+    const hac = page.locator('.hac'); await hac.waitFor();
+    const box = await hac.boundingBox(); assert(box.x >= 0 && box.y > 0 && box.y + box.height <= 820, 'the sign-out button is on screen');
+    assert.match(await hac.getAttribute('aria-label'), /ana@example\.com/);
+    if (shots) await page.screenshot({ path: path.join(shots, 'signed-in-1280.png') });
 
-    // --- 4. logout brings the screen back
-    await page.getByRole('button', { name: 'Cerrar sesión' }).click();
-    await dialog.waitFor();
-    assert.equal(await status(context, 'apps/wordcraft/assets/wordcraft_bg-rel0713.wasm'), 403, 'server: closed again after logout');
+    // --- 4. the always-visible button signs out
+    await hac.click(); await dialog.waitFor();
+    assert.equal(await status(context, WASM), 403, 'server: closed again after logout');
+    assert.equal(await page.locator('.hac').count(), 0);
+    assert.equal(byEmail('ana@example.com').app_metadata.hashcod_recovery.v, 1, 'the recovery record is in the account (hash only)');
+    assert.equal(await (await post(context, 'api/platform-auth', { action: 'login', email: 'ana@example.com', password: 'correcta123' })).json().then(j => j.recoveryCode), undefined, 'an account that already has one is not given another');
+    await post(context, 'api/platform-auth', { action: 'logout' });   // that API login signed this browser in again
 
     // --- 5. sign-up: mismatch, duplicate (no hint about who has an account), e-mail confirmation mode, then a project without confirmation
+    await page.reload(); await dialog.waitFor();
     await dialog.getByRole('button', { name: 'Crear cuenta', exact: true }).first().click();
     const again = dialog.locator('#hau-again'); await again.waitFor();
     await email.fill('nuevo@example.com'); await pw.fill('claveSegura9'); await again.fill('otraClave99');
@@ -127,38 +184,92 @@ const stub = http.createServer(async (req, res) => {
     await dialog.getByRole('button', { name: 'Crear cuenta', exact: true }).first().click();
     await email.fill('nuevo@example.com'); await pw.fill('claveSegura9'); await again.fill('claveSegura9');
     await dialog.getByRole('button', { name: 'Crear cuenta', exact: true }).last().click();
-    await page.waitForFunction(() => !document.getElementById('hashcodAuth') && /nuevo@example\.com/.test(document.querySelector('.hpa-account')?.textContent || ''), null, { timeout: 20000 });
-    await page.getByRole('button', { name: 'Cerrar sesión' }).click(); await dialog.waitFor();
+    const nuevoCode = await takeCode(page, dialog, 'nuevo@example.com');
+    assert.notEqual(nuevoCode, anaCode, 'a different signature for every account'); assert.notEqual(nuevoCode.split('.')[2], anaCode.split('.')[2]);
+    await goIn(dialog); await signedIn(page, 'nuevo@example.com');
 
-    // --- 6. GitHub with PKCE
+    // --- 6. recovery from another browser with the signature: wrong code, right code, rotation, the old password and the old code are dead, the old session ends
+    const other = await newContext(); const op = await other.newPage(); await op.goto(target);
+    const od = op.locator('#hashcodAuth'); await od.waitFor({ timeout: 20000 });
+    await od.getByRole('button', { name: '¿Olvidaste tu contraseña?' }).click();
+    const rcode = od.locator('#hau-recovery'), oerr = od.locator('.hau-error');
+    const flipped = nuevoCode.slice(0, 200) + (nuevoCode[200] === 'A' ? 'B' : 'A') + nuevoCode.slice(201);
+    await rcode.fill(flipped); await od.locator('#hau-password').fill('nuevaClave77'); await od.locator('#hau-again').fill('nuevaClave77');
+    await od.getByRole('button', { name: 'Cambiar contraseña' }).click(); await oerr.filter({ hasText: 'no es válida o ya se usó' }).waitFor();
+    await rcode.fill(HC(byEmail('nuevo@example.com').id, 'x')); await od.getByRole('button', { name: 'Cambiar contraseña' }).click(); await oerr.filter({ hasText: 'completa' }).waitFor();
+    const junk = await post(context, 'api/platform-auth', { action: 'recover', code: HC(byEmail('nuevo@example.com').id, 'x'.repeat(6172)), password: 'nuevaClave77' });
+    assert.equal(junk.status(), 400, 'a malformed signature is refused by the server too');
+    function HC(id, sig) { return 'HC-REC1.' + id + '.' + sig; }
+    await rcode.fill(nuevoCode); await od.locator('#hau-again').fill('otra-distinta1'); await od.getByRole('button', { name: 'Cambiar contraseña' }).click(); await oerr.filter({ hasText: 'no coinciden' }).waitFor();
+    assert.equal(byEmail('nuevo@example.com').password, 'claveSegura9', 'nothing changed yet');
+    await od.locator('#hau-again').fill('nuevaClave77'); await od.getByRole('button', { name: 'Cambiar contraseña' }).click();
+    const nuevoCode2 = await od.locator('#hau-code').inputValue();
+    assert(nuevoCode2.startsWith('HC-REC1.' + byEmail('nuevo@example.com').id + '.') && nuevoCode2 !== nuevoCode, 'the used signature is replaced by a new one');
+    assert.equal(byEmail('nuevo@example.com').password, 'nuevaClave77', 'the password changed through the admin API');
+    assert(byEmail('nuevo@example.com').app_metadata.hashcod_epoch > 0, 'older sessions are marked as ended');
+    await od.getByRole('checkbox').check(); await od.getByRole('button', { name: 'Ir a iniciar sesión' }).click();
+    await od.locator('#hau-email').fill('nuevo@example.com'); await od.locator('#hau-password').fill('claveSegura9'); await od.getByRole('button', { name: 'Entrar', exact: true }).click();
+    await od.locator('.hau-error').filter({ hasText: 'Correo o contraseña incorrectos.' }).waitFor();
+    await od.locator('#hau-password').fill('nuevaClave77'); await od.getByRole('button', { name: 'Entrar', exact: true }).click(); await signedIn(op, 'nuevo@example.com');
+    // the first browser still had a session from before the recovery: it ends (the platform re-checks the account every second here, every ten minutes by default)
+    await sleep(2200);
+    assert.equal(await status(context, WASM), 403, 'server: the session from before the recovery is revoked');
+    await page.reload(); await dialog.waitFor();
+    assert.equal(await status(other, WASM), 200, 'the new session works');
+    const reuse = await post(other, 'api/platform-auth', { action: 'recover', code: nuevoCode, password: 'otraClave888' });
+    assert.equal(reuse.status(), 400); assert.match((await reuse.json()).error, /no es válida o ya se usó/, 'the used signature is dead');
+    assert.equal(byEmail('nuevo@example.com').password, 'nuevaClave77');
+    if (shots) { await op.reload(); await op.screenshot({ path: path.join(shots, 'signed-in-other.png') }); }
+    await other.close();
+
+    // --- 7. GitHub with PKCE (an account without password: no recovery signature)
     await dialog.locator('.hau-social[data-provider="github"]').click();
     await page.waitForFunction(() => !document.getElementById('hashcodAuth') && /gabi@github\.example/.test(document.querySelector('.hpa-account')?.textContent || ''), null, { timeout: 20000 });
     assert.deepEqual(gotrue.providers, ['github']); assert.equal(gotrue.exchanges.length, 1, 'one code exchange'); assert.equal(gotrue.browserHits.length, 1);
+    assert.equal(byEmail('gabi@github.example').app_metadata.hashcod_recovery, undefined, 'GitHub accounts have no password to recover');
     assert.equal(new URL(page.url()).search, '', 'back on the platform with a clean URL');
-    await page.getByRole('button', { name: 'Cerrar sesión' }).click(); await dialog.waitFor();
+    await page.locator('.hac').click(); await dialog.waitFor();
     // a callback that did not start here (no PKCE cookie) is refused and says so
     await context.clearCookies({ name: 'hashcod_auth_pkce_v1' });
     await page.goto(target + 'api/platform-auth?action=callback&code=codeforjado1234'); await page.waitForURL(/auth=failed/);
     await page.locator('#hashcodAuth .hau-error').filter({ hasText: 'No se pudo iniciar sesión' }).waitFor();
-    // a provider that is not on the list never reaches Supabase
     assert.equal((await context.request.get(target + 'api/platform-auth?action=oauth&provider=twitter', { maxRedirects: 0 })).status(), 400);
     assert.equal((await context.request.get(target + 'api/platform-auth?action=oauth&provider=google', { maxRedirects: 0 })).status(), 400, 'Google is not offered');
     assert.equal((await context.request.get(target + 'api/platform-auth?action=oauth', { maxRedirects: 0 })).status(), 400);
     assert.equal(gotrue.exchanges.length, 1, 'no exchange without the verifier');
 
-    // --- 7. same-origin only, rate limit, third parties
-    const login = origin => context.request.post(target + 'api/platform-auth', { data: { action: 'login', email: 'ana@example.com', password: 'correcta123' }, headers: { Origin: origin } });
-    assert.equal((await login(target.replace(/\/$/, ''))).status(), 200, 'the same request from our own origin works (control)');
+    // --- 8. the free month belongs to the account (counted from its creation), whatever the anonymous session says
+    const c1 = await newContext(1280, false);
+    assert.equal((await post(c1, 'api/platform-auth', { action: 'login', email: 'ana@example.com', password: 'correcta123' })).status(), 200);
+    const free1 = await (await post(c1, 'api/platform-period', { entry: 'free' })).json();
+    assert.equal(free1.subscription.trial.active, true); assert.deepEqual(Object.keys(free1.subscription.trial), ['active'], 'the browser is never told a date');
+    const ends1 = (await cookieOf(c1, 'hashcod_platform_period_v1')).trialEndsAt;
+    const ana = byEmail('ana@example.com'), created = Math.floor(Date.parse(ana.created_at) / 1000);
+    assert.equal(ends1, created + 30 * day, 'ana: 30 days from her account, not the 29 the anonymous session claims');
+    assert.equal(await status(c1, WASM), 200);
+    const c2 = await newContext(1280, false);
+    const vieja = await post(c2, 'api/platform-auth', { action: 'login', email: 'vieja@example.com', password: 'correcta123' });
+    assert.equal(vieja.status(), 200); assert((await vieja.json()).recoveryCode, 'first login of the old account: its signature');
+    const free2 = await (await post(c2, 'api/platform-period', { entry: 'free' })).json();
+    assert.equal(free2.subscription.trial.active, false, 'an account older than the month has no free month left, even if the anonymous session had one');
+    assert((await cookieOf(c2, 'hashcod_platform_period_v1')).trialEndsAt < Date.now() / 1000);
+    // a banned account stops being valid on the next re-check
+    ana.banned_until = new Date(Date.now() + day * 1000).toISOString(); await sleep(2200);
+    assert.equal(await status(c1, WASM), 403, 'server: a banned account is out');
+    ana.banned_until = null; await c1.close(); await c2.close();
+
+    // --- 9. same-origin only, rate limit, third parties
+    const login = o => context.request.post(target + 'api/platform-auth', { data: { action: 'login', email: 'ana@example.com', password: 'correcta123' }, headers: { Origin: o } });
+    assert.equal((await login(origin)).status(), 200, 'the same request from our own origin works (control)');
     assert.equal((await login('https://evil.example')).status(), 403, 'a foreign Origin is refused');
     assert.equal((await context.request.post(target + 'api/platform-auth', { data: { action: 'login', email: 'ana@example.com', password: 'correcta123' } })).status(), 403, 'no Origin and no same-origin fetch metadata: refused');
-    assert.equal(gotrue.browserHits.length, 1);
     const direct = [...hosts].filter(h => h !== host);
-    assert.deepEqual(direct, [new URL(stubUrl).host], 'the browser only ever visited the platform and (for Google) the identity provider');
-    let limited = 0; for (let i = 0; i < 20; i++) { const r = await context.request.post(target + 'api/platform-auth', { data: { action: 'login', email: 'x' }, headers: { Origin: target.replace(/\/$/, '') } }); if (r.status() === 429) limited++; }
+    assert.deepEqual(direct, [new URL(stubUrl).host], 'the browser only ever visited the platform and (for GitHub) the identity provider');
+    let limited = 0; for (let i = 0; i < 20; i++) { const r = await context.request.post(target + 'api/platform-auth', { data: { action: 'login', email: 'x' }, headers: { Origin: origin } }); if (r.status() === 429) limited++; }
     assert(limited > 0, 'login attempts are rate limited');
 
-    // --- 8. phone width, and the flag off (the desktop edition / a project not asking for accounts)
-    const phone = await newContext(390); const pp = await phone.newPage(); await pp.goto(target.replace('127.0.0.1', '127.0.0.1') + '?p=1');
+    // --- 10. phone width, and the flag off (the desktop edition / a project not asking for accounts)
+    const phone = await newContext(390); const pp = await phone.newPage(); await pp.goto(target + '?p=1');
     await pp.locator('#hashcodAuth').waitFor({ timeout: 20000 });
     if (shots) await pp.screenshot({ path: path.join(shots, 'auth-390.png') });
     const widths = await pp.locator('.hau').evaluate(n => [n.scrollWidth, n.clientWidth, document.querySelector('.hau-backdrop').scrollWidth, document.querySelector('.hau-backdrop').clientWidth]);
@@ -168,5 +279,5 @@ const stub = http.createServer(async (req, res) => {
     assert.deepEqual([offSession.required, offSession.signedIn], [false, false], 'flag off: no account needed');
     assert.deepEqual(errors, [], 'no page errors: ' + errors.join(' | '));
     console.log('OK platform auth browser');
-  } finally { await browser?.close(); app.kill(); off.kill(); stub.close(); }
+  } finally { await browser?.close(); app.kill(); off.kill(); stub.close(); edge.close(); }
 })().catch(e => { console.error(e); process.exit(1); });

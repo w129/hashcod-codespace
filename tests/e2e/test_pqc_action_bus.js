@@ -12,7 +12,7 @@ const env=fs.readFileSync('.env.example','utf8');
 new Function(runtime);
 
 // ML-DSA-87 signing primitives.
-assert(cryptoPy.includes('generate_keypair, sign, verify'),'ML-DSA key generation/sign/verify imports missing');
+assert(cryptoPy.includes('from pqcrypto.sign import ml_dsa_87') && /generate_keypair = getattr\(_mldsa, "generate_keypair", None\) or _mldsa\.keygen/.test(cryptoPy) && cryptoPy.includes('sign = _mldsa.sign') && cryptoPy.includes('def verify(pk, msg, sig):'),'ML-DSA key generation/sign/verify imports missing (pqcrypto 0.x and 1.x names)');
 assert(cryptoPy.includes('def cmd_keygen_json'),'ML-DSA JSON key generation command missing');
 assert(cryptoPy.includes('def cmd_sign_json'),'ML-DSA JSON signing command missing');
 assert(cryptoPy.includes('"signature_bytes":len(sig)'),'ML-DSA signature size reporting missing');

@@ -3,6 +3,7 @@ import EntryCheckout from './EntryCheckout';
 import { PlansIcon } from './ProIcons';
 import SubscriptionAdmin from './SubscriptionAdmin';
 import AuthScreen from './AuthScreen';
+import AccountButton from './AccountButton';
 import { usePolicyAccepted } from './policy-consent';
 import './platform-period.css';
 
@@ -97,11 +98,11 @@ export default function PlatformPeriod() {
   }
 
   // Hashcod accounts: with HASHCOD_REQUIRE_LOGIN the server closes everything for visitors without one, and this is what they see first.
-  const [auth, setAuth] = useState({ loaded: false, need: false, required: false, email: '', providers: null, available: true });
+  const [auth, setAuth] = useState({ loaded: false, need: false, required: false, email: '', providers: null, available: true, recovery: false });
   useEffect(() => {
     let live = true;
     fetch('/api/platform-auth?action=session', { credentials: 'same-origin', cache: 'no-store' }).then(r => r.json()).then(d => {
-      if (live && d?.ok) setAuth({ loaded: true, need: !!d.required && !d.signedIn, required: !!d.required, email: d.email || '', providers: d.providers || null, available: d.available !== false });
+      if (live && d?.ok) setAuth({ loaded: true, need: !!d.required && !d.signedIn, required: !!d.required, email: d.email || '', providers: d.providers || null, available: d.available !== false, recovery: d.recovery === true });
       else if (live) setAuth(a => ({ ...a, loaded: true }));
     }).catch(() => { if (live) setAuth(a => ({ ...a, loaded: true })); });
     return () => { live = false; };
@@ -117,11 +118,12 @@ export default function PlatformPeriod() {
     <div className="hpa-panel" data-state={pro ? 'pro' : trial ? 'trial' : 'free'}>
       <button type="button" className="hco-reopen hco-reopen--primary" onClick={() => { setError(''); setOpen(true); }}><PlansIcon />Ver planes de Hashcod Pro</button>
       <p className="hpa-status" role="status"><span className="hpa-dot" aria-hidden="true" />{pro ? `Hashcod Pro activo · 25 solicitudes al mes · hasta ${new Date(period.subscription.expiresAt * 1000).toLocaleDateString()}` : trial ? 'Herramientas disponibles · La primera tokenización, el certificado PSOT y la revisión con IA son de Hashcod Pro.' : 'Modo gratuito · Los beneficios Pro están bloqueados hasta validar tu código.'}</p>
-      {auth.required && auth.email && <p className="hpa-account">Cuenta: {auth.email} · <button type="button" onClick={signOut}>Cerrar sesión</button></p>}
+      {auth.required && auth.email && <p className="hpa-account">Cuenta: {auth.email}</p>}
       {!open && period.state === 'active' && !auth.need && <SubscriptionAdmin />}
     </div>
     {error && !open && <p className="hpa-error" role="alert">{error}</p>}
-    {auth.need && accepted && <AuthScreen providers={auth.providers} available={auth.available} />}
+    {auth.required && auth.email && !auth.need && <AccountButton email={auth.email} onSignOut={signOut} />}
+    {auth.need && accepted && <AuthScreen providers={auth.providers} available={auth.available} recovery={auth.recovery} />}
     {open && accepted && auth.loaded && !auth.need && <EntryCheckout onEnter={enter} onVerify={verify} reference={period.reference || ''} busy={busy} error={error} />}
   </>;
 }

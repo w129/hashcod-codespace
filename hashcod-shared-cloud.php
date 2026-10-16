@@ -26,6 +26,12 @@ function hcsEdgeUrl(): string {
     return rtrim($value, '/');
 }
 
+/** Shared secret the edge function expects from this server (see supabase/functions/hashcod-shared-cloud/gateway.ts); empty = not configured. */
+function hcsGatewaySecret(): string {
+    $v = getenv('HASHCOD_EDGE_GATEWAY_SECRET');
+    return is_string($v) ? trim($v) : '';
+}
+
 function hcsBody(): array {
     $length = (int)($_SERVER['CONTENT_LENGTH'] ?? 0);
     if ($length > HCS_MAX_BODY) hcsJson(['ok' => false, 'error' => 'Request too large.'], 413);
@@ -114,6 +120,7 @@ function hcsCall(string $action, ?array $body): array {
         CURLOPT_CUSTOMREQUEST => $method,
         CURLOPT_HTTPHEADER => ['Accept: application/json, application/octet-stream', 'X-Client-Route: hashcod-shared-cloud', 'X-Forwarded-For: ' . (function_exists('securityClientIp') ? (string)securityClientIp() : '')],
     ];
+    if (hcsGatewaySecret() !== '') $options[CURLOPT_HTTPHEADER][] = 'X-Hashcod-Gateway: ' . hcsGatewaySecret();
     if ($body !== null) {
         $encoded = json_encode($body, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         if (!is_string($encoded)) hcsJson(['ok' => false, 'error' => 'Invalid request.'], 400);

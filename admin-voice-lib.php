@@ -116,21 +116,57 @@ function adminVoiceToWav(string $tmpUpload): string {
     return $out;
 }
 
+function adminVoiceSocket(): string {
+    $configured = trim((string)getenv('HASHCOD_VOICE_SOCKET'));
+    return $configured !== '' ? $configured : __DIR__ . '/data_storage/security/voice.sock';
+}
+
+// Start the warm engine in the background (idempotent) so Whisper + ECAPA are loaded while the owner reads the phrase and records.
+function adminVoiceWarm(): void {
+    $sock = adminVoiceSocket();
+    $probe = @stream_socket_client('unix://' . $sock, $errno, $err, 0.5);
+    if ($probe) { fclose($probe); return; }
+    $marker = $sock . '.starting';
+    if (is_file($marker) && filemtime($marker) > time() - 90) return;   // already launching
+    $dir = dirname($sock);
+    if (!is_dir($dir)) @mkdir($dir, 0700, true);
+    @touch($marker);
+    $cmd = 'HASHCOD_VOICE_SOCKET=' . escapeshellarg($sock) . ' nohup ' . escapeshellarg(adminVoicePython()) . ' ' . escapeshellarg(__DIR__ . '/scripts/voice_gate.py') . ' serve >/dev/null 2>&1 &';
+    $proc = @proc_open(['/bin/sh', '-c', $cmd], [0 => ['file', '/dev/null', 'r'], 1 => ['file', '/dev/null', 'w'], 2 => ['file', '/dev/null', 'w']], $pipes, __DIR__);
+    if (is_resource($proc)) proc_close($proc);
+}
+
+// Fast path: ask the warm worker (about 1-3 s). Returns the decoded reply or null when it is not reachable.
+function adminVoiceCheckWarm(string $wav, string $phrase, string $voiceprint): ?array {
+    $client = @stream_socket_client('unix://' . adminVoiceSocket(), $errno, $err, 1.0);
+    if (!$client) return null;
+    stream_set_timeout($client, 60);
+    fwrite($client, json_encode(['wav' => $wav, 'phrase' => $phrase, 'voiceprint' => $voiceprint]) . "\n");
+    $line = fgets($client, 65536);
+    fclose($client);
+    $r = is_string($line) ? json_decode(trim($line), true) : null;
+    return is_array($r) && !empty($r['ok']) ? $r : null;
+}
+
 // Returns ['ok'=>bool, 'phraseOk'=>bool, 'speakerOk'=>bool] or null when the voice engine itself is unavailable.
 function adminVoiceCheck(string $wav, string $phrase): ?array {
     $voiceprint = adminVoiceVoiceprint();
     if ($voiceprint === '') return null;
-    $cmd = [adminVoicePython(), __DIR__ . '/scripts/voice_gate.py', 'check', $wav];
-    $proc = @proc_open($cmd, [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, __DIR__);
-    if (!is_resource($proc)) return null;
-    fwrite($pipes[0], (string)json_encode(['voiceprint' => $voiceprint, 'phrase' => $phrase]));
-    fclose($pipes[0]);
-    $out = (string)stream_get_contents($pipes[1]);
-    stream_get_contents($pipes[2]);
-    fclose($pipes[1]); fclose($pipes[2]);
-    $code = proc_close($proc);
-    $r = json_decode(trim($out), true);
-    if ($code !== 0 || !is_array($r) || empty($r['ok'])) return null;
+    $r = adminVoiceCheckWarm($wav, $phrase, $voiceprint);
+    if ($r === null) {
+        // Cold path (worker not up yet): the one-shot command loads the models itself, slower but correct.
+        $cmd = [adminVoicePython(), __DIR__ . '/scripts/voice_gate.py', 'check', $wav];
+        $proc = @proc_open($cmd, [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, __DIR__);
+        if (!is_resource($proc)) return null;
+        fwrite($pipes[0], (string)json_encode(['voiceprint' => $voiceprint, 'phrase' => $phrase]));
+        fclose($pipes[0]);
+        $out = (string)stream_get_contents($pipes[1]);
+        stream_get_contents($pipes[2]);
+        fclose($pipes[1]); fclose($pipes[2]);
+        $code = proc_close($proc);
+        $r = json_decode(trim($out), true);
+        if ($code !== 0 || !is_array($r) || empty($r['ok'])) return null;
+    }
     $phraseOk = ($r['phraseOk'] ?? false) === true;
     $speakerOk = ($r['speakerOk'] ?? false) === true;
     return ['ok' => $phraseOk && $speakerOk, 'phraseOk' => $phraseOk, 'speakerOk' => $speakerOk];

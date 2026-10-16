@@ -15,6 +15,9 @@
 
 Fail-closed: con el flag activo, si falta la huella, el motor o ffmpeg, **nadie entra** (no hay vuelta atrás a solo-CodeKey: con el flag activo la CodeKey sola ya no abre nada). Escritorio (puente loopback) no cambia.
 
+## Velocidad (motor caliente)
+Cargar Whisper + ECAPA tarda ~8 s; comprobar una grabación ya cargada tarda ~1.5–2 s. Para que no lo notes: al pedir la frase, PHP arranca en segundo plano `scripts/voice_gate.py serve` (socket unix privado `data_storage/security/voice.sock`, permisos 0600). Los modelos se cargan mientras lees la frase y grabas (7 s), y la comprobación responde en ~2 s. Medido por el servidor real (PHP router + motor real): 1.8 s por intento con el motor caliente. El trabajador se apaga solo tras 5 min sin uso (`HASHCOD_VOICE_IDLE`), así que la memoria (~0.9 GB) solo se usa alrededor de un inicio de sesión de administrador. Si el trabajador no estuviera, se usa el comando de un solo uso (~10 s) como respaldo.
+
 ## Variables
 | Variable | Uso |
 |---|---|
@@ -24,6 +27,7 @@ Fail-closed: con el flag activo, si falta la huella, el motor o ffmpeg, **nadie 
 | `HASHCOD_VOICE_THRESHOLD` | umbral del hablante (0.45) |
 | `HASHCOD_VOICE_WHISPER_MODEL` | `base` por defecto (`tiny` es más rápido/barato, `small` más preciso) |
 | `HASHCOD_VOICE_MODELS` | carpeta de caché de modelos |
+| `HASHCOD_VOICE_SOCKET` / `HASHCOD_VOICE_IDLE` | socket del motor caliente / segundos de inactividad antes de apagarse (300) |
 
 ## Crear la huella (una vez, en tu equipo)
 ```

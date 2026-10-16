@@ -65,6 +65,19 @@ foreach ([['{"ok":true,"phraseOk":true,"speakerOk":true}', true], ['{"ok":true,"
 file_put_contents($stub, "#!/bin/sh\nexit 3\n"); check(adminVoiceCheck($wavFile, 'x') === null, 'engine failure is not a pass');
 putenv('HASHCOD_ADMIN_VOICEPRINT='); check(adminVoiceCheck($wavFile, 'x') === null, 'no voiceprint configured is not a pass');
 @unlink($stub); @unlink($wavFile); @unlink($junk); @unlink($src);
+// warm worker contract: reachable worker answers (fast path); no worker means null so the cold one-shot path is used
+$sock = sys_get_temp_dir() . '/hcv-test-' . bin2hex(random_bytes(4)) . '.sock';
+putenv('HASHCOD_VOICE_SOCKET=' . $sock);
+check(adminVoiceCheckWarm('/tmp/x.wav', 'a b', $vp) === null, 'no worker -> null (cold path)');
+$srv = tempnam(sys_get_temp_dir(), 'hcsrv');
+file_put_contents($srv, "import socket,sys,json\ns=socket.socket(socket.AF_UNIX);s.bind(sys.argv[1]);s.listen(1)\nc,_=s.accept();raw=c.recv(65536)\nreq=json.loads(raw)\nc.sendall((json.dumps({'ok':True,'phraseOk':req['phrase']=='a b','speakerOk':True})+'\\n').encode())\n");
+$p = proc_open(['python3', $srv, $sock], [0=>['file','/dev/null','r'],1=>['file','/dev/null','w'],2=>['file','/dev/null','w']], $pp);
+for ($i = 0; $i < 50 && !file_exists($sock); $i++) usleep(100000);
+$warm = adminVoiceCheckWarm('/tmp/x.wav', 'a b', $vp);
+check($warm !== null && $warm['phraseOk'] === true && $warm['speakerOk'] === true, 'warm worker verdict is used');
+proc_terminate($p); proc_close($p); @unlink($srv); @unlink($sock);
+putenv('HASHCOD_VOICE_SOCKET');
+
 // The voice routes are entrance proofs: they must be reachable before a platform period exists (the gate that said "Inicia la sesión desde Entrar Gratis").
 $router = (string)file_get_contents(dirname(__DIR__, 2) . '/router.php');
 check(str_contains($router, "'/api/admin-device/voice-challenge', '/api/admin-device/voice-verify'"), 'voice routes exempt from the platform-period gate');

@@ -422,6 +422,7 @@ function adminDeviceApi(string $path): void {
         if (adminVoiceLocked($ip)) adminJson(429, ['ok'=>false, 'error'=>'Demasiados intentos de voz. Espera 15 minutos.']);
         if ($path === '/api/admin-device/voice-challenge') {
             if (adminVoiceVoiceprint() === '') adminJson(503, ['ok'=>false, 'error'=>'La huella de voz del administrador no está configurada.']);
+            adminVoiceWarm();   // models load while the owner reads the phrase and records
             adminJson(200, ['ok'=>true] + adminVoiceIssueChallenge($ip));
         }
         adminVoiceVerifyUpload($ip);

@@ -98,7 +98,92 @@ def phrase_matches(expected, heard):
     return True
 
 
+def load_asr():
+    import whisper
+    return whisper.load_model(WHISPER_MODEL, download_root=os.path.join(MODELS, 'whisper'), device='cpu')
+
+
+def run_check(encoder, asr, wav, phrase, template):
+    tensor, samples = load_wav(wav)
+    score = float((embed(encoder, tensor) * template).sum())
+    text = asr.transcribe(samples, language='es', fp16=False, temperature=0.0, condition_on_previous_text=False)['text']
+    return {'ok': True, 'speaker': round(score, 4), 'speakerOk': score >= THRESHOLD,
+            'phraseOk': phrase_matches(phrase, text), 'transcript': text.strip()[:200]}
+
+
+SOCKET = os.environ.get('HASHCOD_VOICE_SOCKET') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data_storage', 'security', 'voice.sock')
+IDLE_SECONDS = int(os.environ.get('HASHCOD_VOICE_IDLE', '300'))
+
+
+def serve():
+    """Warm worker: loads both models once and answers `check` requests over a private unix socket until idle for IDLE_SECONDS.
+    PHP starts it when a voice challenge is issued, so the models load while the owner is reading the phrase and recording.
+    Nothing stays resident when nobody is signing in (the process exits), so it costs memory only around an admin sign-in."""
+    import socket
+    import tempfile
+    import time
+    probe = socket.socket(socket.AF_UNIX)
+    try:
+        probe.connect(SOCKET)
+        return                      # another worker is already alive
+    except OSError:
+        pass
+    finally:
+        probe.close()
+    try:
+        os.unlink(SOCKET)
+    except FileNotFoundError:
+        pass
+    server = socket.socket(socket.AF_UNIX)
+    server.bind(SOCKET)
+    os.chmod(SOCKET, 0o600)
+    server.listen(4)
+    encoder, asr = embedder(), load_asr()
+    tmp = os.path.realpath(tempfile.gettempdir())
+    last = time.time()
+    while time.time() - last < IDLE_SECONDS:
+        server.settimeout(5)
+        try:
+            conn, _ = server.accept()
+        except socket.timeout:
+            continue
+        last = time.time()
+        with conn:
+            conn.settimeout(10)        # reading the request: a client that sends nothing must not hold the (serial) worker
+            try:
+                raw = b''
+                while not raw.endswith(b'\n') and len(raw) < 16384:
+                    chunk = conn.recv(4096)
+                    if not chunk:
+                        break
+                    raw += chunk
+                if not raw.strip():
+                    continue            # a bare connect/close (PHP's liveness probe)
+                req = json.loads(raw)
+                wav = os.path.realpath(str(req.get('wav', '')))
+                if os.path.dirname(wav) != tmp or not os.path.basename(wav).startswith('hcv'):
+                    raise ValueError('wav path not allowed')
+                conn.settimeout(120)   # the check itself may take a few seconds
+                out = run_check(encoder, asr, wav, str(req.get('phrase', '')), unpack(str(req.get('voiceprint', ''))))
+            except SystemExit:
+                out = {'ok': False, 'error': 'audio rejected'}
+            except Exception as exc:  # the worker must survive a bad request
+                out = {'ok': False, 'error': type(exc).__name__}
+            try:
+                conn.sendall((json.dumps(out) + '\n').encode())
+            except OSError:
+                pass                    # the client gave up; the worker must keep serving
+        last = time.time()
+    server.close()
+    try:
+        os.unlink(SOCKET)
+    except FileNotFoundError:
+        pass
+
+
 def main():
+    if len(sys.argv) >= 2 and sys.argv[1] == 'serve':
+        return serve()
     if len(sys.argv) < 3:
         fail('usage')
     command, paths = sys.argv[1], sys.argv[2:]
@@ -110,14 +195,8 @@ def main():
         return
     if command == 'check':
         payload = json.loads(sys.stdin.read() or '{}')
-        phrase, template = str(payload.get('phrase', '')), unpack(str(payload.get('voiceprint', '')))
-        tensor, samples = load_wav(paths[0])
-        score = float((embed(embedder(), tensor) * template).sum())
-        import whisper
-        asr = whisper.load_model(WHISPER_MODEL, download_root=os.path.join(MODELS, 'whisper'), device='cpu')
-        text = asr.transcribe(samples, language='es', fp16=False, temperature=0.0, condition_on_previous_text=False)['text']
-        print(json.dumps({'ok': True, 'speaker': round(score, 4), 'speakerOk': score >= THRESHOLD,
-                          'phraseOk': phrase_matches(phrase, text), 'transcript': text.strip()[:200]}))
+        template = unpack(str(payload.get('voiceprint', '')))
+        print(json.dumps(run_check(embedder(), load_asr(), paths[0], str(payload.get('phrase', '')), template)))
         return
     fail('unknown command')
 

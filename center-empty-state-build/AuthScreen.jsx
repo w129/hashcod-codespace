@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import HashcodLogo from './HashcodLogo';
 import './platform-auth.css';
@@ -20,6 +20,10 @@ function GitHubMark() {
 
 // DIKTATCART's WhatsApp (same number the rest of the platform uses). No account data is put in the message.
 const WHATSAPP_URL = 'https://wa.me/18294721257?text=' + encodeURIComponent('Hola DIKTATCART. Necesito ayuda con mi cuenta de Hashcod Codespace.');
+
+function MicMark() {
+  return <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="2" width="6" height="12" rx="3" /><path d="M5 11a7 7 0 0014 0M12 18v4" /></svg>;
+}
 
 function WhatsAppMark() {
   return <svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#fff" d="M4.868 43.303l2.694-9.835A18.9 18.9 0 015.027 23.98C5.032 13.514 13.548 5 24.014 5c5.079.002 9.845 1.979 13.43 5.566 3.584 3.588 5.558 8.356 5.556 13.428-.004 10.465-8.522 18.98-18.986 18.98h-.008a18.97 18.97 0 01-9.073-2.311z" /><path fill="#40c351" d="M35.176 12.832a15.67 15.67 0 00-11.157-4.626c-8.704 0-15.783 7.076-15.787 15.774a15.74 15.74 0 002.413 8.396l.376.597-1.595 5.821 5.973-1.566.577.342a15.75 15.75 0 008.032 2.199h.006c8.698 0 15.777-7.077 15.78-15.776a15.68 15.68 0 00-4.618-11.161z" /><path fill="#fff" fill-rule="evenodd" d="M19.268 16.045c-.355-.79-.729-.806-1.068-.82l-.91-.011a1.75 1.75 0 00-1.265.594c-.435.476-1.661 1.622-1.661 3.956s1.7 4.59 1.937 4.906c.237.316 3.282 5.259 8.104 7.161 4.007 1.58 4.823 1.266 5.693 1.187.87-.079 2.807-1.147 3.202-2.255.395-1.108.395-2.057.277-2.255-.119-.198-.435-.316-.91-.554-.474-.237-2.807-1.385-3.242-1.543-.435-.158-.751-.237-1.068.238-.316.474-1.225 1.543-1.502 1.859-.277.317-.553.357-1.028.119-.474-.238-2.002-.738-3.815-2.354-1.41-1.257-2.362-2.81-2.639-3.285-.277-.475-.03-.731.208-.968.213-.213.474-.554.712-.831.237-.277.316-.475.474-.791.158-.317.079-.594-.04-.831-.118-.238-1.04-2.584-1.463-3.53z" clip-rule="evenodd" /></svg>;
@@ -56,6 +60,23 @@ export default function AuthScreen({ providers, available = true, recovery = fal
   const [error, setError] = useState(failed ? 'No se pudo iniciar sesión con GitHub. Comprueba que tu cuenta de GitHub tenga un correo principal verificado e intenta de nuevo.' : (available ? '' : 'El servicio de cuentas no responde. Intenta de nuevo en un momento.'));
   const [notice, setNotice] = useState(''), [code, setCode] = useState(''), [fresh, setFresh] = useState(null);
   const root = useRef(null), first = useRef(null);
+  // The administrator's voice door: only offered when the server requires the voice factor (HASHCOD_ADMIN_VOICE=1).
+  const [voiceDoor, setVoiceDoor] = useState(false);
+  useEffect(() => {
+    let live = true;
+    fetch('/api/admin-device/status', { credentials: 'same-origin', cache: 'no-store' }).then(r => r.json()).then(d => { if (live && d?.voiceRequired === true) setVoiceDoor(true); }).catch(() => {});
+    return () => { live = false; };
+  }, []);
+  async function adminVoice() {
+    if (busy) return;
+    if (!window.HashcodAdmin) { setError('El acceso de administrador no está disponible. Recarga la página.'); return; }
+    setBusy(true); setError(''); setNotice('Elige la CodeKey y luego di la frase que aparece.');
+    try {
+      const ok = await window.HashcodAdmin.require({ force: true, throwOnError: true });
+      setNotice(ok ? 'Administrador verificado por CodeKey y voz. Ahora inicia sesión.' : '');
+    } catch (e) { setNotice(''); setError(e?.message || 'No se pudo verificar al administrador.'); }
+    finally { setBusy(false); }
+  }
   const signup = mode === 'signup', recover = mode === 'recover';
 
   useLayoutEffect(() => {
@@ -121,6 +142,7 @@ export default function AuthScreen({ providers, available = true, recovery = fal
           {!recover && <div className="hau-tabs" role="group" aria-label="Modo de acceso">
             <button type="button" aria-pressed={!signup} onClick={() => pick('login')}>Iniciar sesión</button>
             <button type="button" aria-pressed={signup} onClick={() => pick('signup')}>Crear cuenta</button>
+            {voiceDoor && <button type="button" className="hau-tab-voice" onClick={adminVoice} disabled={busy} aria-label="Entrar como administrador con voz" title="Administrador · voz"><MicMark /><span>Voz</span></button>}
           </div>}
           {recover && <p className="hau-note">Pega la firma de recuperación que recibiste al crear tu cuenta y elige una contraseña nueva.</p>}
           {!recover && SOCIAL.filter(p => providers?.[p.id]).map(p => <a key={p.id} className="hau-social" data-provider={p.id} href={`/api/platform-auth?action=oauth&provider=${p.id}`}>{p.icon}Continuar con {p.label}</a>)}

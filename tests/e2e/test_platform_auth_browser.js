@@ -310,6 +310,19 @@ const edge = http.createServer((req, res) => {
     if (shots) await pp.screenshot({ path: path.join(shots, 'auth-390.png') });
     const widths = await pp.locator('.hau').evaluate(n => [n.scrollWidth, n.clientWidth, document.querySelector('.hau-backdrop').scrollWidth, document.querySelector('.hau-backdrop').clientWidth]);
     assert(widths[0] <= widths[1] && widths[2] <= widths[3], 'no horizontal scroll at 390px: ' + widths);
+    // The administrator's voice door: hidden unless the server requires voice, then a tab to the right of "Crear cuenta"
+    assert.equal(await pp.locator('.hau-tab-voice').count(), 0, 'voice tab hidden while the voice factor is off');
+    const vp = await (await newContext(390)).newPage();
+    await vp.route('**/api/admin-device/status', route => route.fulfill({ json: { ok: true, ipAllowed: false, authenticated: false, voiceRequired: true } }));
+    await vp.addInitScript(() => { window.__adminCalls = []; window.HashcodAdmin = { require: async o => { window.__adminCalls.push(o); return true; } }; });
+    await vp.goto(target + '?p=1'); await vp.locator('#hashcodAuth').waitFor({ timeout: 20000 });
+    const voiceTab = vp.locator('.hau-tab-voice'); await voiceTab.waitFor();
+    const [tabBox, signupBox] = await Promise.all([voiceTab.boundingBox(), vp.locator('.hau-tabs button', { hasText: 'Crear cuenta' }).boundingBox()]);
+    assert(tabBox.x >= signupBox.x + signupBox.width - 1 && Math.abs(tabBox.y - signupBox.y) < 4, 'voice tab is to the right of Crear cuenta');
+    await voiceTab.click();
+    await vp.getByText('Administrador verificado por CodeKey y voz').waitFor();
+    assert.deepEqual(await vp.evaluate(() => window.__adminCalls), [{ force: true, throwOnError: true }], 'voice tab runs the admin CodeKey + voice flow');
+    const vw = await vp.locator('.hau').evaluate(n => [n.scrollWidth, n.clientWidth]); assert(vw[0] <= vw[1], 'no horizontal scroll with the voice tab: ' + vw);
     // WhatsApp to DIKTATCART sits to the right of the submit button, in login and in sign-up
     for (const mode of ['login', 'signup']) {
       if (mode === 'signup') await pp.locator('.hau-tabs button', { hasText: 'Crear cuenta' }).click();

@@ -22,15 +22,23 @@ const ip = '38.196.115.4', SERVICE_KEY = 'svc-test-key-' + 'k'.repeat(20);
 const now = Date.now(), DAY = 86400000;
 const users = Array.from({ length: 450 }, (_, i) => {
   const ageDays = i < 6 ? 0.1 : i < 40 ? 1 + (i % 6) : i < 120 ? 8 + (i % 20) : 40 + (i % 300);
-  return { id: `uid-${i}`, email: `person${i}@example.com`, created_at: new Date(now - ageDays * DAY).toISOString(), email_confirmed_at: i % 5 === 0 ? null : new Date(now - ageDays * DAY).toISOString(),
+  return { id: `00000000-0000-4000-8000-${String(i).padStart(12, '0')}`, email: `person${i}@example.com`, encrypted_password: '$2a$10$never-leave-the-server', created_at: new Date(now - (ageDays + i * 0.0005) * DAY).toISOString(), email_confirmed_at: i % 5 === 0 ? null : new Date(now - ageDays * DAY).toISOString(),
     last_sign_in_at: i % 3 === 0 ? new Date(now - (i % 40) * DAY).toISOString() : null, banned_until: i === 7 ? new Date(now + 30 * DAY).toISOString() : null, app_metadata: { provider: i % 3 === 0 ? 'github' : 'email' } };
 });
-const expected = {
+const figures = () => ({
   total: users.length, d7: users.filter(u => now - Date.parse(u.created_at) < 7 * DAY).length, d30: users.filter(u => now - Date.parse(u.created_at) < 30 * DAY).length,
   github: users.filter(u => u.app_metadata.provider === 'github').length, confirmed: users.filter(u => u.email_confirmed_at).length,
-};
+});
+const expected = figures();   // refreshed after every deletion
 const stub = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
+  const one = url.pathname.match(/^\/auth\/v1\/admin\/users\/([0-9a-f-]{36})$/);
+  if (one && req.headers.apikey === SERVICE_KEY) {
+    const at = users.findIndex(u => u.id === one[1]);
+    if (at < 0) { res.writeHead(404); return res.end('{}'); }
+    if (req.method === 'DELETE') { users.splice(at, 1); res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end('{}'); }
+    res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify(users[at]));
+  }
   if (url.pathname !== '/auth/v1/admin/users' || req.headers.apikey !== SERVICE_KEY || req.headers.authorization !== 'Bearer ' + SERVICE_KEY) { res.writeHead(401); return res.end('{}'); }
   const page = Number(url.searchParams.get('page')), per = Number(url.searchParams.get('per_page'));
   res.writeHead(200, { 'Content-Type': 'application/json' });
@@ -85,6 +93,26 @@ async function enter(port) {
     assert(!api.text.includes('@example.com') && !api.text.includes('uid-'), 'no e-mail or id in the response');
     assert.match(api.headers['cache-control'] || '', /no-store/);
 
+    // accounts: closed without the ticket, newest first, only the intended fields, delete guarded by the e-mail
+    const withTicket = { ...same, Cookie: cookie + '; ' + consentCookie, 'Content-Type': 'application/json', Origin: 'https://hashcodcodespace.dev' };
+    assert.equal((await call(port, 'GET', '/api/admin/accounts', undefined, same)).status, 403, 'the accounts API is closed without the ticket');
+    assert.equal((await call(port, 'POST', '/api/admin/account-delete', { id: users[0].id, email: users[0].email }, { ...net, Cookie: consentCookie })).status, 403, 'deleting is closed without the ticket');
+    const listed = JSON.parse((await call(port, 'GET', '/api/admin/accounts', undefined, { ...same, Cookie: cookie + '; ' + consentCookie })).text);
+    assert.equal(listed.ok, true); assert.equal(listed.total, expected.total);
+    assert.equal(listed.accounts[0].email, 'person0@example.com', 'the newest account comes first (stack order)');
+    const times = listed.accounts.map(a => a.createdAt); assert.deepEqual(times, [...times].sort((a, b) => b - a), 'ordered newest to oldest');
+    assert.deepEqual(Object.keys(listed.accounts[0]), ['id', 'email', 'provider', 'createdAt', 'lastSignIn', 'confirmed', 'banned']);
+    assert(!JSON.stringify(listed).includes('never-leave-the-server') && !JSON.stringify(listed).includes('encrypted'), 'no password hash ever leaves the server');
+    const victim = users[users.length - 1];
+    const wrong = await call(port, 'POST', '/api/admin/account-delete', { id: victim.id, email: 'someone-else@example.com' }, withTicket);
+    assert.equal(wrong.status, 409, 'a mismatching e-mail deletes nothing'); assert(users.some(u => u.id === victim.id));
+    assert.equal((await call(port, 'POST', '/api/admin/account-delete', { id: 'not-a-uuid', email: 'x@y.z' }, withTicket)).status, 400, 'malformed ids are refused');
+    const gone = await call(port, 'POST', '/api/admin/account-delete', { id: victim.id, email: victim.email.toUpperCase() }, withTicket);
+    assert.equal(gone.status, 200, 'the confirmed account is deleted: ' + gone.text); assert(!users.some(u => u.id === victim.id), 'and gone from Supabase');
+    const audit = fs.readFileSync(path.join(root, 'data_storage/security/admin-audit.log'), 'utf8').trim().split('\n').pop();
+    assert(audit.includes('account-delete') && audit.includes(victim.id) && !audit.includes(victim.email), 'the deletion is audited with a masked e-mail');
+    Object.assign(expected, figures());
+
     const browser = await chromium.launch({ headless: true });
     const problems = [];
     for (const [label, width, height, upstream, upstreamCookie] of [['desktop', 1440, 900, port, cookie], ['phone', 390, 844, port, cookie], ['down', 1280, 800, downPort, downCookie]]) {
@@ -97,8 +125,10 @@ async function enter(port) {
         const r = await call(upstream, 'GET', '/hashcod-admin', undefined, { 'X-L8-Render-CF-IP': ip, Cookie: upstreamCookie });
         await route.fulfill({ status: r.status, headers: { 'content-type': r.headers['content-type'], 'content-security-policy': r.headers['content-security-policy'], 'cache-control': r.headers['cache-control'] }, body: r.text });
       });
-      await page.route('**/api/admin/user-stats', async route => {
-        const r = await call(upstream, 'GET', '/api/admin/user-stats', undefined, { ...same, Cookie: upstreamCookie + '; ' + consentCookie });
+      await page.route('**/api/admin/**', async route => {
+        const req = route.request(), u = new URL(req.url());
+        const body = req.method() === 'POST' ? JSON.parse(req.postData() || '{}') : undefined;
+        const r = await call(upstream, req.method(), u.pathname, body, { ...same, Cookie: upstreamCookie + '; ' + consentCookie, 'Content-Type': 'application/json', ...(body ? { Origin: 'https://hashcodcodespace.dev' } : {}) });
         await route.fulfill({ status: r.status, headers: { 'content-type': 'application/json' }, body: r.text });
       });
       await page.goto(`http://127.0.0.1:${port}/hashcod-admin`);
@@ -137,6 +167,38 @@ async function enter(port) {
       }
       await page.getByRole('button', { name: /Usuarios/ }).click();
       await page.locator('.hadm-sub-item').first().waitFor({ state: 'visible' });
+
+      // Usuarios > Cuentas: the list in stack order with the two icon buttons; deleting goes through the Animate UI checkbox confirmation
+      await page.locator('.hadm-sub-link', { hasText: 'Cuentas' }).click();
+      await page.getByRole('heading', { name: 'Cuentas', exact: true }).waitFor();
+      await page.locator('[data-testid="account-row"]').first().waitFor();
+      assert.equal(await page.locator('[data-testid="account-row"]').count(), 50, 'the list shows 50 accounts at a time');
+      const newestEmail = [...users].sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))[0].email;   // earlier scenarios may already have deleted the first one
+      assert.equal(await page.locator('.hadm-acct-email').first().textContent(), newestEmail, label + ': newest account on top');
+      assert.match(await page.locator('.hadm-password-note').textContent(), /contraseñas no se pueden mostrar/, 'passwords are explained, not shown');
+      assert.equal(await page.getByText('never-leave-the-server').count(), 0);
+      await page.waitForTimeout(500);
+      if (shots) await page.screenshot({ path: path.join(shots, `admin-cuentas-${label}.png`) });
+      const first = page.locator('[data-testid="account-row"]').first();
+      assert.equal(await first.getByRole('button', { name: /Entrar a la cuenta/ }).isDisabled(), true, 'the enter button waits for the owner\'s authorization');
+      await page.getByPlaceholder('Buscar por correo').fill('person17@');
+      assert.equal(await page.locator('[data-testid="account-row"]').count(), 1, 'search by e-mail'); await page.getByPlaceholder('Buscar por correo').fill('');
+      const total = expected.total;
+      await page.locator('[data-testid="account-row"]').first().getByRole('button', { name: /Eliminar la cuenta/ }).click();
+      const danger = page.getByRole('button', { name: 'Eliminar cuenta', exact: true });
+      await danger.waitFor();
+      assert.equal(await danger.isDisabled(), true, 'deleting stays disabled until the checkbox is ticked');
+      await page.getByRole('checkbox', { name: 'Entiendo que no se puede deshacer' }).click();
+      assert.equal(await danger.isDisabled(), false);
+      await danger.click();
+      await page.getByText('Cuenta eliminada: ' + newestEmail).waitFor({ timeout: 10000 });
+      Object.assign(expected, figures());
+      await page.waitForFunction(t => document.querySelector('.hadm-accounts-head .hadm-note')?.textContent.includes(t), new Intl.NumberFormat('es').format(expected.total));
+      assert.notEqual(await page.locator('.hadm-acct-email').first().textContent(), newestEmail, 'the deleted account left the list');
+      assert.equal(users.some(u => u.email === newestEmail), false, 'and Supabase');
+      if (width < 992) await page.getByRole('button', { name: 'Abrir o cerrar el menú' }).click();   // choosing a section closed the drawer
+      await page.locator('.hadm-menu-link', { hasText: 'Panel' }).click();
+      await page.getByRole('heading', { name: 'Usuarios registrados' }).waitFor();
       await page.waitForTimeout(600);
       if (shots) await page.screenshot({ path: path.join(shots, `admin-${label}.png`), fullPage: label === 'desktop' });
       await ctx.close();

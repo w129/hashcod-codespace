@@ -44,3 +44,9 @@ Al terminar la ventana del reto, el navegador abre `/hashcod-admin`: un panel co
 - **Menú:** Usuarios, Negocio y Seguridad aparecen como "pronto" hasta definir su contenido.
 - **Compilación:** `npm run build` en `center-empty-state-build` genera `components/admin-dashboard.bundle.{js,css}` (no se versionan); el Dockerfile comprueba que existan.
 - **Móvil:** el menú lateral pasa a un cajón; sin scroll horizontal a 390 px.
+
+## Usuarios › Cuentas
+Menú **Usuarios › Cuentas** (`#cuentas`): todas las cuentas registradas en orden de pila (la más reciente arriba), con correo, método de acceso, estado (confirmada, suspendida), fecha de creación y último acceso; buscador por correo y «Mostrar más» de 50 en 50. Datos: `GET /api/admin/accounts` (`admin-accounts-lib.php`, mismas puertas que el resto del admin).
+- **Contraseñas: no se muestran, ni es posible.** Supabase guarda solo un hash bcrypt que nadie puede leer; la API no lo devuelve y la prueba comprueba que nunca sale del servidor.
+- **Eliminar (icono de papelera):** abre una ventana con casilla de confirmación (Animate UI) y envía `POST /api/admin/account-delete {id, email}`. El servidor vuelve a leer la cuenta y exige que el correo coincida (409 si no) antes de borrarla en Supabase; escribe una línea en `data_storage/security/admin-audit.log` (admin con IP en hash, id de la cuenta, correo enmascarado) e invalida la caché de estadísticas. No se puede deshacer.
+- **Entrar a la cuenta (icono de entrada):** el botón está en la lista pero **desactivado**: entrar como otra persona exige crear una sesión de plataforma para esa cuenta, un cambio en el núcleo del inicio de sesión que necesita la autorización expresa del dueño. Pendiente de esa decisión.

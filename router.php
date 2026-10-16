@@ -48,7 +48,7 @@ if ($bootstrapSyncPath === '/api/platform-subscription') {
     exit;
 }
 // Only entrance proofs and runtime security configuration may precede selection.
-$periodBootstrapRoute = in_array($bootstrapSyncPath, ['/api/code-access', '/api/mldsa-access', '/api/pqc-actions', '/api/admin-device/status', '/api/admin-device/key-challenge', '/api/admin-device/key', '/api/admin/user-stats', '/api/cloudflare/turnstile/config', '/api/hashcod-builder-review'], true)   // the builder's review link is its own credential: no platform period
+$periodBootstrapRoute = in_array($bootstrapSyncPath, ['/api/code-access', '/api/mldsa-access', '/api/pqc-actions', '/api/admin-device/status', '/api/admin-device/key-challenge', '/api/admin-device/key', '/api/admin/user-stats', '/api/admin/accounts', '/api/admin/account-delete', '/api/cloudflare/turnstile/config', '/api/hashcod-builder-review'], true)   // the builder's review link is its own credential: no platform period
     // Public verification of printed constancias (QR / hcod verify) must work for anyone, without a platform period.
     || preg_match('~^/api/constancia/public/HC-\d{4}-\d{6}(?:\.cod)?$~', $bootstrapSyncPath) === 1
     || $bootstrapSyncPath === '/api/constancia/ledger-head'   // public ledger anchor: anyone can verify it without this server
@@ -255,6 +255,31 @@ if ($uri === '/.well-known/did.json' || preg_match('~^/verify/HC-\d{4}-\d{6}$~',
 require_once __DIR__ . '/admin-device.php';
 adminDeviceApi($uri);
 if (adminProtectedPath($uri)) adminRequire();
+
+// Administrator accounts: list (newest first) and delete. adminRequire() above already demands the admin ticket; entering an account is NOT implemented here.
+if (in_array($uri, ['/api/admin/accounts', '/api/admin/account-delete'], true)) {
+    require_once __DIR__ . '/admin-accounts-lib.php';
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store, private');
+    $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+    if ($uri === '/api/admin/accounts' && $method === 'GET') {
+        $out = adminAccountsList();
+        http_response_code($out['ok'] ? 200 : 503);
+        echo json_encode($out, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        exit;
+    }
+    if ($uri === '/api/admin/account-delete' && $method === 'POST') {
+        $raw = file_get_contents('php://input', false, null, 0, 4097);
+        $in = is_string($raw) && strlen($raw) <= 4096 ? json_decode($raw, true) : null;
+        $out = is_array($in) ? adminAccountsDelete((string)($in['id'] ?? ''), (string)($in['email'] ?? '')) : ['ok' => false, 'status' => 400, 'error' => 'Solicitud no válida.'];
+        http_response_code($out['status']);
+        echo json_encode(['ok' => $out['ok']] + ($out['ok'] ? [] : ['error' => $out['error']]), JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    http_response_code(405);
+    echo json_encode(['ok' => false, 'error' => 'Método no permitido']);
+    exit;
+}
 
 // Real registration statistics for the administrator dashboard (aggregates only; adminRequire() above already demands the admin ticket).
 if ($uri === '/api/admin/user-stats' && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') {

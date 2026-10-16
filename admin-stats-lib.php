@@ -103,9 +103,13 @@ function adminStatsFetchUsers(): ?array {
     return [$users, true];
 }
 
-function adminUserStats(): array {
+function adminStatsCacheKey(): string {
     require_once __DIR__ . '/platform-auth-lib.php';
-    $key = 'admin_user_stats_v1_' . substr(hash('sha256', hashcodAuthConfig()['url']), 0, 12);   // one cache entry per Supabase project
+    return 'admin_user_stats_v1_' . substr(hash('sha256', hashcodAuthConfig()['url']), 0, 12);   // one cache entry per Supabase project
+}
+
+function adminUserStats(): array {
+    $key = adminStatsCacheKey();
     $cached = function_exists('l8CacheGet') ? l8CacheGet($key) : null;
     if (is_array($cached) && ($cached['ok'] ?? false) === true) return $cached;
     $fetched = adminStatsFetchUsers();

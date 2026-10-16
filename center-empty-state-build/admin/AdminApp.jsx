@@ -4,6 +4,7 @@ import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '..
 import { Highlight, HighlightItem } from '../animate-ui/highlight';
 import { Progress, ProgressIndicator } from '../animate-ui/progress';
 import HashcodLogo from '../HashcodLogo';
+import AccountsView from './AccountsView';
 import { AreaSpark, MultiLine } from './charts';
 import './admin.css';
 
@@ -20,9 +21,9 @@ const GROUP_ICON = { usuarios: ICON.users, negocio: ICON.bag, seguridad: ICON.sh
 const MENU = [
   { id: 'panel', label: 'Panel', current: true },
   { id: 'secciones', group: 'SECCIONES' },
-  { id: 'usuarios', label: 'Usuarios', children: ['Cuentas', 'Sesiones'] },
-  { id: 'negocio', label: 'Negocio', children: ['Suscripciones', 'Pedidos'] },
-  { id: 'seguridad', label: 'Seguridad', children: ['Entradas de administrador', 'Registro de actividad'] },
+  { id: 'usuarios', label: 'Usuarios', children: [{ label: 'Cuentas', view: 'cuentas' }, { label: 'Sesiones' }] },
+  { id: 'negocio', label: 'Negocio', children: [{ label: 'Suscripciones' }, { label: 'Pedidos' }] },
+  { id: 'seguridad', label: 'Seguridad', children: [{ label: 'Entradas de administrador' }, { label: 'Registro de actividad' }] },
 ];
 const PROVIDER_LABEL = { email: 'Correo y contraseña', github: 'GitHub', google: 'Google', discord: 'Discord' };
 
@@ -62,7 +63,7 @@ function Select({ value, onChange, options, label }) {
   return <select className="hadm-select" value={value} aria-label={label} onChange={e => onChange(e.target.value)}>{options.map(([v, t]) => <option key={v} value={v}>{t}</option>)}</select>;
 }
 
-function Sidebar({ open, onClose }) {
+function Sidebar({ open, onClose, view, onView }) {
   return <>
     {open && <button type="button" className="hadm-scrim" aria-label="Cerrar menú" onClick={onClose} />}
     <aside className="hadm-sidebar" data-open={open} aria-label="Menú de administración">
@@ -71,22 +72,24 @@ function Sidebar({ open, onClose }) {
           {MENU.map(item => item.group
             ? <p key={item.id} className="hadm-menu-group">{item.group}</p>
             : item.children
-              ? <Accordion key={item.id} type="single" collapsible>
+              ? <Accordion key={item.id} type="single" collapsible defaultValue={item.children.some(c => c.view === view) ? item.id : undefined}>
                   <AccordionItem value={item.id} className="hadm-acc">
                     <HighlightItem value={item.id}><div><AccordionTrigger className="hadm-menu-link"><span className="hadm-menu-label"><Icon d={GROUP_ICON[item.id]} />{item.label}</span></AccordionTrigger></div></HighlightItem>
                     <AccordionContent>
-                      <ul className="hadm-sub">{item.children.map(child => <li key={child}><span className="hadm-sub-item" aria-disabled="true">{child}<em>pronto</em></span></li>)}</ul>
+                      <ul className="hadm-sub">{item.children.map(child => <li key={child.label}>{child.view
+                        ? <button type="button" className="hadm-sub-item hadm-sub-link" aria-current={view === child.view ? 'page' : undefined} onClick={() => onView(child.view)}>{child.label}</button>
+                        : <span className="hadm-sub-item" aria-disabled="true">{child.label}<em>pronto</em></span>}</li>)}</ul>
                     </AccordionContent>
                   </AccordionItem>
                 </Accordion>
-              : <HighlightItem key={item.id} value={item.id}><a href="/hashcod-admin" className="hadm-menu-link" aria-current={item.current ? 'page' : undefined}><span className="hadm-menu-label"><Icon d={ICON.panel} />{item.label}</span></a></HighlightItem>)}
+              : <HighlightItem key={item.id} value={item.id}><a href="/hashcod-admin" className="hadm-menu-link" aria-current={item.current && view === 'panel' ? 'page' : undefined} onClick={e => { e.preventDefault(); onView('panel'); }}><span className="hadm-menu-label"><Icon d={ICON.panel} />{item.label}</span></a></HighlightItem>)}
         </Highlight>
       </nav>
     </aside>
   </>;
 }
 
-function Header({ onMenu, state, onRefresh }) {
+function Header({ onMenu, state, onRefresh, view }) {
   const [busy, setBusy] = useState(false);
   async function leave() {
     setBusy(true);
@@ -97,10 +100,12 @@ function Header({ onMenu, state, onRefresh }) {
   return <header className="hadm-header">
     <button type="button" className="hadm-icon-btn hadm-menu-toggle" aria-label="Abrir o cerrar el menú" onClick={onMenu}><Icon d={ICON.menu} /></button>
     <a className="hadm-brand" href="/hashcod-admin" aria-label="Hashcod Codespace · Administración"><HashcodLogo className="hadm-logo" /><span>Admin</span></a>
-    <span className="hadm-preview" data-live={state.status === 'ok' || state.status === 'refreshing'}>
-      {state.status === 'error' ? 'Sin datos' : state.data ? `Datos reales · actualizado ${at}` : 'Cargando…'}
-    </span>
-    <button type="button" className="hadm-icon-btn" aria-label="Actualizar estadísticas" title="Actualizar" onClick={onRefresh} disabled={state.status === 'loading' || state.status === 'refreshing'}><Icon d={ICON.refresh} size={16} /></button>
+    {view === 'panel' && <>
+      <span className="hadm-preview" data-live={state.status === 'ok' || state.status === 'refreshing'}>
+        {state.status === 'error' ? 'Sin datos' : state.data ? `Datos reales · actualizado ${at}` : 'Cargando…'}
+      </span>
+      <button type="button" className="hadm-icon-btn" aria-label="Actualizar estadísticas" title="Actualizar" onClick={onRefresh} disabled={state.status === 'loading' || state.status === 'refreshing'}><Icon d={ICON.refresh} size={16} /></button>
+    </>}
     <div className="hadm-header-end">
       <span className="hadm-user"><span className="hadm-avatar" aria-hidden="true">A</span><span className="hadm-user-name">Administrador</span></span>
       <button type="button" className="hadm-leave" onClick={leave} disabled={busy}><Icon d={ICON.out} size={16} />Salir</button>
@@ -205,15 +210,21 @@ function Dashboard({ stats }) {
   </div>;
 }
 
+const viewFromHash = () => (window.location.hash === '#cuentas' ? 'cuentas' : 'panel');
+
 export default function AdminApp() {
   const [menu, setMenu] = useState(false);
+  const [view, setViewState] = useState(viewFromHash);
   const [state, load] = useStats();
+  const setView = next => { window.history.replaceState(null, '', next === 'panel' ? window.location.pathname : `#${next}`); setViewState(next); setMenu(false); };
+  useEffect(() => { const onHash = () => setViewState(viewFromHash()); window.addEventListener('hashchange', onHash); return () => window.removeEventListener('hashchange', onHash); }, []);
   useEffect(() => { const onKey = e => { if (e.key === 'Escape') setMenu(false); }; document.addEventListener('keydown', onKey); return () => document.removeEventListener('keydown', onKey); }, []);
   return <div className="hadm-app">
-    <Header onMenu={() => setMenu(v => !v)} state={state} onRefresh={load} />
-    <Sidebar open={menu} onClose={() => setMenu(false)} />
+    <Header onMenu={() => setMenu(v => !v)} state={state} onRefresh={load} view={view} />
+    <Sidebar open={menu} onClose={() => setMenu(false)} view={view} onView={setView} />
     <main className="hadm-main" id="hashcodAdminMain">
-      {state.data ? <Dashboard stats={state.data} />
+      {view === 'cuentas' ? <AccountsView />
+        : state.data ? <Dashboard stats={state.data} />
         : <div className="hadm-grid"><Card className="hadm-state" title={state.status === 'error' ? 'No se pudieron cargar las estadísticas' : 'Cargando estadísticas…'}>
             {state.status === 'error' ? <><p className="hadm-error-text" role="alert">{state.error}</p><button type="button" className="hadm-leave" onClick={load}>Reintentar</button></> : <p className="hadm-note">Leyendo las cuentas registradas.</p>}
           </Card></div>}

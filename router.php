@@ -30,6 +30,12 @@ if ($bootstrapSyncPath === '/api/policy-consent') {
     require __DIR__ . '/policy-consent-api.php';
     exit;
 }
+if ($bootstrapSyncPath === '/api/platform-auth') {
+    // Accounts (Supabase Auth): reachable before any period or account exists; the API applies its own tighter limits.
+    $_SERVER['REQUEST_URI'] = '/api/admin-device/status';
+    require __DIR__ . '/platform-auth-api.php';
+    exit;
+}
 if ($bootstrapSyncPath === '/api/platform-period') {
     // Use the existing non-interactive polling bucket; keep IP/threat controls.
     $_SERVER['REQUEST_URI'] = '/api/admin-device/status';

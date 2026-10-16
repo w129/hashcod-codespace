@@ -2,6 +2,7 @@
 declare(strict_types=1);
 require_once __DIR__ . '/mldsa-access.php';
 require_once __DIR__ . '/policy-consent-lib.php';
+require_once __DIR__ . '/platform-auth-lib.php';
 
 function platformPeriodData(): ?array {
     $raw = (string)($_COOKIE['hashcod_platform_period_v1'] ?? '');
@@ -17,6 +18,8 @@ function platformPeriodExpired(): bool {
         || (!empty($data['expiresAt']) && (int)$data['expiresAt'] <= time()));
 }
 function platformPeriodActive(): bool {
+    // With HASHCOD_REQUIRE_LOGIN=1 nothing counts as "inside" without a signed-in account, so every guard built on this closes too.
+    if (!hashcodAuthOk()) return false;
     $data = platformPeriodData();
     return is_array($data) && ($data['state'] ?? '') === 'active'
         && in_array($data['days'] ?? null, [10, 20, 30, 60], true)

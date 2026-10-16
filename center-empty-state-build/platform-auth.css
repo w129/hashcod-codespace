@@ -1,0 +1,44 @@
+.hau-backdrop, .hau, .hau * { box-sizing: border-box; }
+body.hau-open { overflow: hidden !important; }
+.hau-backdrop { position: fixed; inset: 0; z-index: 2147483647; overflow: auto; background: #fff; overscroll-behavior: contain; }
+.hau { display: flex; flex-wrap: wrap; min-height: 100dvh; width: 100%; color: #0f172a; background: #fff; font: 14px/1.5 'IBM Plex Sans', system-ui, sans-serif; }
+.hau button, .hau input, .hau a { font: inherit; }
+.hau button { cursor: pointer; color: inherit; }
+.hau button:disabled { cursor: wait; }
+.hau button:focus-visible, .hau a:focus-visible, .hau input:focus-visible { outline: 2px solid #141413; outline-offset: 2px; }
+.hau-brand { flex: 1 1 420px; min-width: 0; padding: 48px 56px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; background: #141413; color: #fff; }
+.hau-logo { display: block; width: min(360px, 100%); height: auto; color: #fff; }
+.hau-pitch h2 { margin: 0 0 12px; font-size: 30px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
+.hau-pitch p { margin: 0; max-width: 420px; color: #cbd5e1; font-size: 16px; }
+.hau-brand small { color: #94a3b8; font-size: 13px; }
+.hau-form { flex: 1 1 480px; min-width: 0; padding: 48px 56px; display: flex; align-items: center; justify-content: center; }
+.hau-inner { width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 18px; }
+.hau-inner h1 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -.01em; }
+.hau-tabs { display: flex; padding: 4px; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 12px; gap: 4px; }
+.hau-tabs button { flex: 1; min-height: 44px; border: 0; border-radius: 9px; background: transparent; color: #64748b; font-weight: 500; }
+.hau-tabs button[aria-pressed="true"] { background: #fff; color: #0f172a; box-shadow: 0 1px 2px #0f172a14; }
+.hau-google { min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 10px; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; color: #0f172a; font-weight: 500; text-decoration: none; }
+.hau-google:hover { background: #f8fafc; }
+.hau-or { display: flex; align-items: center; gap: 12px; color: #64748b; font-size: 13px; }
+.hau-or::before, .hau-or::after { content: ''; flex: 1; height: 1px; background: #e2e8f0; }
+.hau-field { display: flex; flex-direction: column; gap: 6px; }
+.hau-field label { font-size: 13px; font-weight: 500; color: #334155; }
+.hau-field input { width: 100%; min-height: 48px; padding: 0 14px; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 15px; }
+.hau-field input::placeholder { color: #94a3b8; }
+.hau-pw { position: relative; }
+.hau-pw input { padding-right: 76px; }
+.hau-pw button { position: absolute; top: 4px; right: 4px; min-height: 40px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: #475569; font-size: 13px; }
+.hau-status { margin: 0; min-height: 0; color: #166534; font-size: 13px; }
+.hau-status:empty { display: none; }
+.hau-error { margin: 0; color: #b42318; font-size: 13px; overflow-wrap: anywhere; }
+.hau-submit { min-height: 50px; border: 0; border-radius: 10px; background: #141413; color: #fff !important; font-weight: 600; font-size: 15px; }
+.hau-submit:hover:not(:disabled) { background: #000; }
+.hau-submit:disabled { opacity: .6; }
+@media (max-width: 760px) {
+  .hau-brand { flex-basis: auto; padding: 24px 20px; gap: 16px; justify-content: flex-start; }
+  .hau-logo { width: min(220px, 70%); }
+  .hau-pitch h2 { font-size: 20px; margin-bottom: 6px; }
+  .hau-pitch p, .hau-brand small { display: none; }
+  .hau-form { padding: 24px 20px 40px; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: no-preference) { .hau-submit, .hau-tabs button, .hau-google { transition: background-color .15s ease; } }

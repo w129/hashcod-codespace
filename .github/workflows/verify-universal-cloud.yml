@@ -20,6 +20,9 @@ on:
       - tests/security/test*tokenization*
       - platform-period-api.php
       - platform-period-lib.php
+      - platform-auth-api.php
+      - platform-auth-lib.php
+      - tests/security/test-platform-auth.php
       - tests/security/test-platform-period.php
       - tests/e2e/test_checkout_access.cjs
       - tests/e2e/test_platform_period.js
@@ -89,6 +92,9 @@ on:
       - tests/security/test*tokenization*
       - platform-period-api.php
       - platform-period-lib.php
+      - platform-auth-api.php
+      - platform-auth-lib.php
+      - tests/security/test-platform-auth.php
       - tests/security/test-platform-period.php
       - tests/e2e/test_checkout_access.cjs
       - tests/e2e/test_platform_period.js
@@ -173,8 +179,11 @@ jobs:
           php -l hashcod-shared-cloud.php
           php -l platform-period-api.php
           php -l platform-period-lib.php
+          php -l platform-auth-api.php
+          php -l platform-auth-lib.php
           php -l platform-subscription-api.php
           php tests/security/test-platform-period.php
+          php tests/security/test-platform-auth.php
 
       - name: Set up Requests backend
         uses: actions/setup-python@v5

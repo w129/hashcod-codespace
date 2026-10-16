@@ -14,6 +14,7 @@ if ($method === 'POST') policyConsentGuard();
 $stored = platformPeriodData();
 $body = $method === 'POST' ? hcsBody() : [];
 $freeEntry = $method === 'POST' && ($body['entry'] ?? null) === 'free';
+if ($method === 'POST' && !hashcodAuthOk()) hcsJson(['ok' => false, 'code' => 'auth_required', 'error' => 'Inicia sesión para entrar.'], 401);
 $redeem = $method === 'POST' && ($body['entry'] ?? null) === 'pro';
 // Identity is always taken from the signed HttpOnly cookie, never the body.
 $forward = ['token' => is_array($stored) ? (string)($stored['token'] ?? '') : ''];

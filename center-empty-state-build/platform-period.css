@@ -12,3 +12,5 @@ html:has(body[data-hashcod-entry-intro="1"] .hashcod-workspace-recommendation) {
   body[data-hashcod-entry-intro="1"] .entry-empty-state-mount { flex-direction: column; gap: 16px; }
   .hashcod-workspace-recommendation { position: static; padding-bottom: 0; transform: none; }
 }
+.hpa-account { margin: 4px 16px 0; font: 12px/1.5 Inter, system-ui, sans-serif; color: #64748b; overflow-wrap: anywhere; }
+.hpa-account button { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }

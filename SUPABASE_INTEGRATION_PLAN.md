@@ -14,6 +14,17 @@ Estado: **plan, nada implementado**. Pedido del propietario: Auth (acceso obliga
 - Medir tiempos y fallos actuales (circuit breaker, errores 5xx) para comparar después.
 - Entregable: informe corto + correcciones de lo urgente. Riesgo: bajo.
 
+## Estado de la Fase 1 (implementada, desactivada por defecto)
+Decisiones del propietario: plan gratuito de Supabase para Auth; correo + contraseña y Google; los usuarios del modo gratis ven la pantalla de cuenta para registrarse; escritorio fuera de esta fase.
+Hecho: API `/api/platform-auth` (signup, login, logout, session, Google con PKCE), cookie de sesión firmada HttpOnly, pantalla de cuenta con el logo de la plataforma, exigencia en el servidor (`platformPeriodActive()`), migración de perfiles, pruebas (ver `WEB_DESKTOP_PARITY.md`).
+**Pasos que hace el propietario, en este orden (la variable va al final):**
+1. Supabase › Authentication › Providers › Email: activo. Decide «Confirm email»: con la opción activa el SMTP por defecto de Supabase envía muy pocos correos por hora (usa tu propio SMTP) y la cuenta no entra hasta confirmar; desactivada, entra al registrarse.
+2. Supabase › Authentication › Providers › Google: activar con el Client ID y el Client Secret de Google Cloud (cliente OAuth tipo «Web»); en Google añade como URI de redireccionamiento `https://<tu-proyecto>.supabase.co/auth/v1/callback`.
+3. Supabase › Authentication › URL Configuration: Site URL `https://hashcodcodespace.dev` y, en Redirect URLs, `https://hashcodcodespace.dev/api/platform-auth?action=callback` (y cualquier otro dominio con el que se entre).
+4. Aplicar la migración `supabase/migrations/20261016120000_account_profiles.sql`.
+5. Railway: confirmar `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY` (o `SUPABASE_ANON_KEY`) y que `L8_ACCESS_GATE_COOKIE_SECRET` es estable; **al final** crear `HASHCOD_REQUIRE_LOGIN=1`. Con la variable activa y Supabase Auth sin configurar, la entrada queda cerrada (falla cerrada) y la pantalla avisa de que el servicio de cuentas no responde. Para volver atrás basta quitar la variable.
+**Límites conocidos:** sin recuperación de contraseña propia (se restablece desde el panel de Supabase por ahora); la sesión dura 7 días fijos y una cuenta bloqueada o borrada deja de entrar al caducar la cookie; el mes gratis sigue contado por sesión anónima, aún no por cuenta; sin Turnstile en el registro (solo límite de intentos); escritorio sin cambios.
+
 ## Fase 1 — Supabase Auth: iniciar sesión antes de entrar
 Objetivo: nadie entra a la plataforma sin cuenta; la cuenta vive en Supabase.
 - **Diseño:** el navegador pide el acceso a un endpoint PHP propio (nunca guarda secretos); PHP valida el JWT de Supabase en el servidor (clave pública/JWKS), fija una cookie de sesión sellada HttpOnly y la compuerta existente pasa a exigirla. La interfaz solo muestra, el servidor decide.

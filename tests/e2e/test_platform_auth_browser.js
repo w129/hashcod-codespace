@@ -315,14 +315,14 @@ const edge = http.createServer((req, res) => {
     const vp = await (await newContext(390)).newPage();
     await vp.route('**/api/admin-device/status', route => route.fulfill({ json: { ok: true, ipAllowed: false, authenticated: false, voiceRequired: true } }));
     // the engine is NOT preloaded: the tab must fetch admin-device.js itself, as on the bare account screen
-    await vp.route('**/components/admin-device.js*', route => route.fulfill({ contentType: 'application/javascript', body: 'window.__adminCalls = []; window.HashcodAdmin = { require: async o => { window.__adminCalls.push(o); return true; } };' }));
+    await vp.route('**/components/admin-device.js*', route => route.fulfill({ contentType: 'application/javascript', body: 'window.__adminCalls = []; window.HashcodAdmin = { voiceEntry: async () => { window.__adminCalls.push(\"voice\"); return true; } };' }));
     await vp.goto(target + '?p=1'); await vp.locator('#hashcodAuth').waitFor({ timeout: 20000 });
     const voiceTab = vp.locator('.hau-tab-voice'); await voiceTab.waitFor();
     const [tabBox, signupBox] = await Promise.all([voiceTab.boundingBox(), vp.locator('.hau-tabs button', { hasText: 'Crear cuenta' }).boundingBox()]);
     assert(tabBox.x >= signupBox.x + signupBox.width - 1 && Math.abs(tabBox.y - signupBox.y) < 4, 'voice tab is to the right of Crear cuenta');
     await voiceTab.click();
-    await vp.getByText('Administrador verificado por CodeKey y voz').waitFor();
-    assert.deepEqual(await vp.evaluate(() => window.__adminCalls), [{ force: true, throwOnError: true }], 'voice tab runs the admin CodeKey + voice flow');
+    await vp.getByText('Voz verificada. Administrador habilitado').waitFor();
+    assert.deepEqual(await vp.evaluate(() => window.__adminCalls), ['voice'], 'voice tab runs the voice-only admin entry (no CodeKey file)');
     const vw = await vp.locator('.hau').evaluate(n => [n.scrollWidth, n.clientWidth]); assert(vw[0] <= vw[1], 'no horizontal scroll with the voice tab: ' + vw);
     // WhatsApp to DIKTATCART sits to the right of the submit button, in login and in sign-up
     for (const mode of ['login', 'signup']) {

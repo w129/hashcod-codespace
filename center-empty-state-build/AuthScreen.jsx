@@ -83,11 +83,11 @@ export default function AuthScreen({ providers, available = true, recovery = fal
   }, []);
   async function adminVoice() {
     if (busy) return;
-    setBusy(true); setError(''); setNotice('Elige la CodeKey y luego di la frase que aparece.');
+    setBusy(true); setError(''); setNotice('Permite el micrófono y di la frase que aparece.');
     try {
       await loadAdminEngine();
-      const ok = await window.HashcodAdmin.require({ force: true, throwOnError: true });
-      setNotice(ok ? 'Administrador verificado por CodeKey y voz. Ahora inicia sesión.' : '');
+      const ok = await window.HashcodAdmin.voiceEntry();
+      setNotice(ok ? 'Voz verificada. Administrador habilitado. Ahora inicia sesión.' : '');
     } catch (e) { setNotice(''); setError(e?.message || 'No se pudo verificar al administrador.'); }
     finally { setBusy(false); }
   }

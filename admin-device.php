@@ -331,10 +331,10 @@ function adminGrantAccess(): never {
     ]);
 }
 
-function adminVoiceVerifyUpload(array $stage, string $ip): never {
+function adminVoiceVerifyUpload(string $ip): never {
     $token = adminVoiceOpen((string)($_POST['token'] ?? ''), 'challenge');
     $file = $_FILES['audio'] ?? null;
-    if ($token === null || !hash_equals((string)$stage['n'], (string)($token['s'] ?? ''))) adminJson(403, ['ok'=>false, 'error'=>'El desafío de voz expiró. Pide uno nuevo.']);
+    if ($token === null || !hash_equals($ip, (string)($token['ip'] ?? ''))) adminJson(403, ['ok'=>false, 'error'=>'El desafío de voz expiró. Pide uno nuevo.']);
     if (!is_array($file) || ($file['error'] ?? 1) !== UPLOAD_ERR_OK || !is_uploaded_file((string)$file['tmp_name'])
         || (int)$file['size'] < 4000 || (int)$file['size'] > ADMIN_VOICE_MAX_BYTES) adminJson(400, ['ok'=>false, 'error'=>'Grabación no válida.']);
     $wav = adminVoiceToWav((string)$file['tmp_name']);
@@ -418,14 +418,13 @@ function adminDeviceApi(string $path): void {
     if ($path === '/api/admin-device/voice-challenge' || $path === '/api/admin-device/voice-verify') {
         if (!adminVoiceRequired()) adminJson(404, ['ok'=>false, 'error'=>'Ruta no encontrada']);
         $ip = adminClientIp($_SERVER);
-        $stage = adminVoiceStageValid(adminStageFromRequest(), $ip);
-        if ($stage === null) adminJson(403, ['ok'=>false, 'error'=>'Verifica primero la CodeKey.']);
+        if ($ip === '') adminJson(403, ['ok'=>false, 'error'=>'Red no autorizada.']);
         if (adminVoiceLocked($ip)) adminJson(429, ['ok'=>false, 'error'=>'Demasiados intentos de voz. Espera 15 minutos.']);
         if ($path === '/api/admin-device/voice-challenge') {
             if (adminVoiceVoiceprint() === '') adminJson(503, ['ok'=>false, 'error'=>'La huella de voz del administrador no está configurada.']);
-            adminJson(200, ['ok'=>true] + adminVoiceIssueChallenge($stage));
+            adminJson(200, ['ok'=>true] + adminVoiceIssueChallenge($ip));
         }
-        adminVoiceVerifyUpload($stage, $ip);
+        adminVoiceVerifyUpload($ip);
     }
 
     if ($path === '/api/admin-device/authorize') { adminRequire(); adminJson(200, ['ok'=>true]); }

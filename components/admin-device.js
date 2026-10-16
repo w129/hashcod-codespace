@@ -182,9 +182,9 @@
                 token = challenge.token; phrase.textContent = challenge.phrase; go.disabled = false;
             }
             go.addEventListener('click', async function () {
-                go.disabled = true; msg.textContent = 'Grabando… habla ahora (5 s).';
+                go.disabled = true; msg.textContent = 'Grabando… habla ahora (7 s).';
                 try {
-                    const blob = await recordClip(5000);
+                    const blob = await recordClip(7000);
                     msg.textContent = 'Comprobando tu voz…';
                     const result = await postVoice(token, blob);
                     close(); resolve(result);
@@ -235,6 +235,21 @@
 
         setStatus('Verificando CODEKEY1 + JUPYTER1 + HASHCOD1…');
         return verifyNotebook(file);
+    }
+
+    // Voice-only entry (no CodeKey file): the server still requires the authorized network and a matching voice for a fresh random phrase.
+    async function authenticateByVoice() {
+        const status = await request('status');
+        document.documentElement.dataset.adminIp = status.ipAllowed ? 'allowed' : 'denied';
+        if (!status.ipAllowed) throw new Error('Administración disponible únicamente desde la red autorizada.');
+        if (!status.voiceRequired) throw new Error('La entrada por voz no está activada en este servidor.');
+        setStatus('Di la frase que aparece para entrar.');
+        const result = await voiceStep();
+        setToolsState(true);
+        setStatus('Voz verificada. Acceso administrativo habilitado.');
+        clearTimeout(expiry);
+        if (result.expiresIn > 0) expiry = setTimeout(closeTools, result.expiresIn * 1000);
+        return true;
     }
 
     function renderButtonState(authenticated) {
@@ -324,6 +339,7 @@
             return pending;
         },
         verifyNotebook,
+        voiceEntry: function () { return authenticateByVoice(); },
         logout: async function () { try { await request('logout', {}); } finally { closeTools(); renderButtonState(false); } }
     });
 

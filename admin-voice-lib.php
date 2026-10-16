@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-// Admin voice gate (second factor after the CodeKey). Stateless signed tickets so it works on every replica:
-//   stage-1 ticket  (cookie)  = "this browser already passed the CodeKey", 5 minutes, bound to the client IP
-//   challenge token (body)    = a random Spanish phrase the owner must say now, 2 minutes, bound to the stage-1 nonce
+// Admin voice gate. The owner's voice is the entry (no file needed), always behind the authorized network. Stateless signed tokens work on every replica:
+//   challenge token (body)    = a random Spanish phrase the owner must say now, 2 minutes, bound to the client IP
+//   stage-1 ticket  (cookie)  = legacy CodeKey step; the CodeKey path still asks for the voice afterwards
 // The audio is checked by scripts/voice_gate.py: Whisper confirms the phrase, an ECAPA-TDNN voiceprint confirms the speaker.
 // The voiceprint (HASHCOD_ADMIN_VOICEPRINT or data_storage/security/admin-voiceprint.b64) is biometric data: never commit it.
 
@@ -66,16 +66,18 @@ function adminVoiceStageValid(string $ticket, string $ip): ?array {
 function adminVoicePhrase(): string {
     $pool = ADMIN_VOICE_WORDS;
     $picked = [];
-    while (count($picked) < 4) {
+    while (count($picked) < 5) {
         $word = $pool[random_int(0, count($pool) - 1)];
         if (!in_array($word, $picked, true)) $picked[] = $word;
     }
     return implode(' ', $picked);
 }
 
-function adminVoiceIssueChallenge(array $stage): array {
+// Voice is the door by itself (the owner's decision): the challenge is bound to the client IP and expires in 2 minutes.
+// The network restriction (38.196.115.0/24) stays in front of it in adminDeviceApi().
+function adminVoiceIssueChallenge(string $ip): array {
     $phrase = adminVoicePhrase();
-    $token = adminVoiceSign(['k' => 'challenge', 's' => (string)$stage['n'], 'ph' => $phrase, 'exp' => time() + ADMIN_VOICE_CHALLENGE_TTL]);
+    $token = adminVoiceSign(['k' => 'challenge', 'ip' => $ip, 'ph' => $phrase, 'n' => bin2hex(random_bytes(8)), 'exp' => time() + ADMIN_VOICE_CHALLENGE_TTL]);
     return ['phrase' => $phrase, 'token' => $token, 'expiresIn' => ADMIN_VOICE_CHALLENGE_TTL];
 }
 

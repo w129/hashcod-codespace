@@ -22,11 +22,11 @@ check(adminVoiceStageValid($expired, $ip) === null, 'expired stage-1 rejected');
 $wrongKind = adminVoiceSign(['k'=>'challenge','ip'=>$ip,'cred'=>adminCredentialDigest(),'n'=>'x','exp'=>time()+60]);
 check(adminVoiceStageValid($wrongKind, $ip) === null, 'a challenge token cannot be used as stage-1');
 
-$data = adminVoiceStageValid($stage, $ip);
-$c = adminVoiceIssueChallenge($data);
-check(count(explode(' ', $c['phrase'])) === 4 && count(array_unique(explode(' ', $c['phrase']))) === 4, 'challenge is four distinct words');
+$c = adminVoiceIssueChallenge($ip);
+check(count(explode(' ', $c['phrase'])) === 5 && count(array_unique(explode(' ', $c['phrase']))) === 5, 'challenge is five distinct words');
 $open = adminVoiceOpen($c['token'], 'challenge');
-check($open !== null && $open['s'] === $data['n'] && $open['ph'] === $c['phrase'], 'challenge bound to stage-1 nonce and phrase');
+check($open !== null && $open['ip'] === $ip && $open['ph'] === $c['phrase'], 'challenge bound to the client IP and phrase');
+check(adminVoiceOpen(adminVoiceSign(['k'=>'challenge','ip'=>$ip,'ph'=>'a','exp'=>time()-1]), 'challenge') === null, 'expired challenge rejected');
 check(adminVoiceOpen($c['token'], 'stage1') === null, 'a stage-1 check refuses a challenge token');
 $phrases = []; for ($i = 0; $i < 20; $i++) $phrases[adminVoicePhrase()] = 1;
 check(count($phrases) > 15, 'challenge phrases are not repeated');

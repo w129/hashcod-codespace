@@ -255,3 +255,12 @@ a.hadm-btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
 .hadm-req-list { margin: 0; padding: 0; list-style: none; }
 .hadm-req { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--hadm-line); }
 @media (max-width: 560px) { .hadm-plans { grid-template-columns: 1fr; } .hadm-req { flex-direction: column; align-items: stretch; } .hadm-select { width: 100%; } .hadm-tab { font-size: 13px; } }
+
+/* AI access requests */
+.hadm-ai { position: relative; z-index: 1; display: grid; gap: 8px; padding: 14px 0; border-top: 1px solid var(--hadm-line); }
+.hadm-ai-head { display: flex; align-items: center; gap: 12px; }
+.hadm-ai-task { margin: 0; padding: 9px 12px; border-radius: 10px; background: #f7f7f7; color: var(--hadm-ink-2); font-size: 13px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.hadm-ai-decide { display: grid; gap: 10px; padding: 12px; border: 1px solid var(--hadm-line-2); border-radius: 12px; background: #fff; }
+.hadm-ai-top { padding: 0; }
+.hadm-ai-empty { margin: 14px 0; }
+.hadm-ai[data-status="approved"], .hadm-ai[data-status="rejected"] { opacity: .85; }

@@ -69,3 +69,15 @@ Tres herramientas en una sola vista (`#suscripciones`):
 - **Solicitudes** (antes «Área privada de solicitudes»): lista de solicitudes de tokenización y cambio de estado (`/api/hashcod-tokenization`).
 
 Pagos y Solicitudes conservan sus protecciones originales: la clave privada y el periodo de plataforma **de este navegador**. Si el administrador aún no entró a la plataforma con «Entrar gratis» en ese navegador, la vista lo dice.
+
+## Acceso para IA (pestaña «IA» y Negocio › Solicitudes de IA)
+
+Un agente de IA no entra por su cuenta: cada acceso lo aprueba el administrador.
+
+1. La IA crea su cuenta con «Crear cuenta» (correo y contraseña normales).
+2. En la pestaña **IA** (a la derecha de «Admin», visible para todos) envía una solicitud: nombre del agente, correo de esa cuenta, plan (`monthly`/`yearly`), tarea, referencia de pago y contacto opcionales. Recibe un `id` y un `secret` (solo se guarda su hash) con los que consulta el estado: `pending`, `approved` o `rejected` (con motivo).
+3. La solicitud aparece en **Negocio › Solicitudes de IA** (pila, la más reciente primero; pestañas Pendientes/Resueltas). **Aprobar** da Pro a la cuenta con ese correo (plan de la solicitud o a medida) y exige que la cuenta exista; **Rechazar** guarda un motivo. Comprueba el pago antes de aprobar.
+
+Para agentes que leen la API en lugar de la página: `GET /api/ai-access` devuelve la guía en JSON; `POST /api/ai-access/request` (5 por hora y dirección, un pendiente por correo, máx. 200 pendientes, cuerpo ≤ 4 KB) y `POST /api/ai-access/status` (30 por minuto). Son públicos y no conceden nada por sí mismos. El texto que escribe la IA es no confiable: se guarda acotado (sin caracteres de control) y se muestra siempre como texto plano. Las rutas del administrador (`/api/admin/ai-requests`, `/api/admin/ai-request-decide`) exigen el ticket de administrador y cada decisión queda en `admin-audit.log`.
+
+Las solicitudes se guardan en `data_storage/security/ai-requests.json` (bloqueo de archivo; variable `HASHCOD_AI_REQUESTS_FILE` solo para pruebas). Si el despliegue no conserva `data_storage`, las pendientes se pierden al redesplegar.

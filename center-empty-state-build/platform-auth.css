@@ -60,5 +60,16 @@ body.hau-open { overflow: hidden !important; }
 .hac:hover { background: #000; }
 .hac:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 @media (max-width: 520px) { .hac span { display: none; } .hac { padding: 0 10px; } }
-.hau-tabs .hau-tab-key { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 12px; }
-.hau-tabs .hau-tab-key:disabled { opacity: .6; }
+.hau-tabs .hau-tab-key, .hau-tabs .hau-tab-ai { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 12px; }
+.hau-tabs .hau-tab-key:disabled, .hau-tabs .hau-tab-ai:disabled { opacity: .6; }
+.hau-tabs .hau-tab-ai[aria-pressed="true"] { background: #fff; color: #0f172a; box-shadow: 0 1px 2px #0f172a14; }
+.hau-ai-steps { margin: 0; padding: 12px 14px 12px 32px; border: 1px solid #e2e8f0; border-radius: 10px; background: #f8fafc; color: #334155; font-size: 13px; }
+.hau-ai-steps li + li { margin-top: 4px; }
+.hau-ai-form { display: flex; flex-direction: column; gap: 12px; }
+.hau-select { width: 100%; min-height: 48px; padding: 0 12px; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 15px; }
+.hau-ai-send { width: 100%; margin-top: 12px; }
+.hau-ai-sent { display: flex; flex-direction: column; gap: 10px; }
+.hau-ai-kv { margin: 0; display: grid; gap: 4px; font-size: 12px; color: #475569; }
+.hau-ai-kv code { padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; color: #0f172a; font: 12px/1.4 'IBM Plex Mono', ui-monospace, monospace; word-break: break-all; }
+.hau-ai-sent .hau-status { color: #0f172a; font-weight: 500; }
+.hau-ai-sent .hau-status:empty { display: none; }

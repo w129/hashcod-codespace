@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import AiAccessPanel from './AiAccessPanel';
 import { createPortal } from 'react-dom';
 import HashcodLogo from './HashcodLogo';
 import { openAdminKeyDialog } from './AdminKeyDialog';
@@ -37,6 +38,10 @@ function loadAdminEngine() {
     document.head.appendChild(script);
   });
   return adminEngine;
+}
+
+function BotMark() {
+  return <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="8" width="16" height="11" rx="3" /><path d="M12 4v4M9 13h.01M15 13h.01M9 16h6" /></svg>;
 }
 
 function KeyMark() {
@@ -95,7 +100,7 @@ export default function AuthScreen({ providers, available = true, recovery = fal
     } catch (e) { setNotice(''); setError(e?.message || 'No se pudo verificar al administrador.'); }
     finally { setBusy(false); }
   }
-  const signup = mode === 'signup', recover = mode === 'recover';
+  const signup = mode === 'signup', recover = mode === 'recover', ai = mode === 'ai';
 
   useLayoutEffect(() => {
     const oldFocus = document.activeElement;
@@ -140,6 +145,13 @@ export default function AuthScreen({ providers, available = true, recovery = fal
     setError(data?.error || 'No se pudo conectar con el servicio de cuentas. Intenta de nuevo.');
   }
 
+  const tabs = <div className="hau-tabs" role="group" aria-label="Modo de acceso">
+            <button type="button" aria-pressed={!signup && !ai} onClick={() => pick('login')}>Iniciar sesión</button>
+            <button type="button" aria-pressed={signup} onClick={() => pick('signup')}>Crear cuenta</button>
+            {keyDoor && <button type="button" className="hau-tab-key" onClick={adminKey} disabled={busy} aria-label="Entrar como administrador con clave" title="Administrador · clave"><KeyMark /><span>Admin</span></button>}
+            <button type="button" className="hau-tab-ai" aria-pressed={ai} onClick={() => pick('ai')} disabled={busy}><BotMark /><span>IA</span></button>
+      </div>;
+
   return createPortal(<div id="hashcodAuth" className="hau-backdrop">
     <section ref={root} className="hau" role="dialog" aria-modal="true" aria-labelledby="hau-title" onKeyDown={keyDown}>
       <aside className="hau-brand">
@@ -155,13 +167,10 @@ export default function AuthScreen({ providers, available = true, recovery = fal
           intro="Es una firma criptográfica ML-DSA-87 única de tu cuenta. Es la única forma de recuperar tu contraseña si la olvidas y se muestra una sola vez: guárdala en un lugar seguro y no la compartas. Tu cuenta la registra cuando confirmas que la guardaste." />}
         {fresh?.kind === 'recovered' && <RecoveryPanel code={fresh.code} title="Contraseña actualizada" action="Ir a iniciar sesión" onDone={confirmKept}
           intro={fresh.message} />}
-        {!fresh && <form className="hau-inner" onSubmit={submit} noValidate>
+        {!fresh && ai && <AiAccessPanel tabs={tabs} />}
+        {!fresh && !ai && <form className="hau-inner" onSubmit={submit} noValidate>
           <h1 id="hau-title">{recover ? 'Recupera tu contraseña' : signup ? 'Crea tu cuenta' : 'Inicia sesión'}</h1>
-          {!recover && <div className="hau-tabs" role="group" aria-label="Modo de acceso">
-            <button type="button" aria-pressed={!signup} onClick={() => pick('login')}>Iniciar sesión</button>
-            <button type="button" aria-pressed={signup} onClick={() => pick('signup')}>Crear cuenta</button>
-            {keyDoor && <button type="button" className="hau-tab-key" onClick={adminKey} disabled={busy} aria-label="Entrar como administrador con clave" title="Administrador · clave"><KeyMark /><span>Admin</span></button>}
-          </div>}
+          {!recover && tabs}
           {recover && <p className="hau-note">Pega la firma de recuperación que recibiste al crear tu cuenta y elige una contraseña nueva.</p>}
           {!recover && SOCIAL.filter(p => providers?.[p.id]).map(p => <a key={p.id} className="hau-social" data-provider={p.id} href={`/api/platform-auth?action=oauth&provider=${p.id}`}>{p.icon}Continuar con {p.label}</a>)}
           {!recover && SOCIAL.some(p => providers?.[p.id]) && <div className="hau-or" role="separator"><span>o con tu correo</span></div>}

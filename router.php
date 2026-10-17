@@ -48,7 +48,7 @@ if ($bootstrapSyncPath === '/api/platform-subscription') {
     exit;
 }
 // Only entrance proofs and runtime security configuration may precede selection.
-$periodBootstrapRoute = in_array($bootstrapSyncPath, ['/api/code-access', '/api/mldsa-access', '/api/pqc-actions', '/api/admin-device/status', '/api/admin-device/key-challenge', '/api/admin-device/key', '/api/admin/user-stats', '/api/admin/accounts', '/api/admin/account-delete', '/api/admin/sessions', '/api/admin/pro-grant', '/api/admin/pro-revoke', '/api/cloudflare/turnstile/config', '/api/hashcod-builder-review'], true)   // the builder's review link is its own credential: no platform period
+$periodBootstrapRoute = in_array($bootstrapSyncPath, ['/api/code-access', '/api/mldsa-access', '/api/pqc-actions', '/api/admin-device/status', '/api/admin-device/key-challenge', '/api/admin-device/key', '/api/admin/user-stats', '/api/admin/accounts', '/api/admin/account-delete', '/api/admin/sessions', '/api/admin/pro-grant', '/api/admin/pro-revoke', '/api/admin/ai-requests', '/api/admin/ai-request-decide', '/api/ai-access', '/api/ai-access/request', '/api/ai-access/status', '/api/cloudflare/turnstile/config', '/api/hashcod-builder-review'], true)   // the builder's review link is its own credential: no platform period
     // Public verification of printed constancias (QR / hcod verify) must work for anyone, without a platform period.
     || preg_match('~^/api/constancia/public/HC-\d{4}-\d{6}(?:\.cod)?$~', $bootstrapSyncPath) === 1
     || $bootstrapSyncPath === '/api/constancia/ledger-head'   // public ledger anchor: anyone can verify it without this server
@@ -252,6 +252,35 @@ if ($uri === '/.well-known/did.json' || preg_match('~^/verify/HC-\d{4}-\d{6}$~',
     exit;
 }
 
+// AI access requests (public, rate limited, grants nothing: the administrator approves from the admin page). See ai-access-lib.php.
+if (in_array($uri, ['/api/ai-access', '/api/ai-access/request', '/api/ai-access/status'], true)) {
+    require_once __DIR__ . '/ai-access-lib.php';
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store');
+    $aiMethod = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+    $aiReply = static function (array $body, int $status = 200): void { http_response_code($status); echo json_encode($body, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); exit; };
+    if ($uri === '/api/ai-access') {
+        if ($aiMethod !== 'GET') $aiReply(['ok' => false, 'error' => 'Método no permitido'], 405);
+        $aiReply(['ok' => true] + aiAccessGuide(rtrim((string)envValue('PUBLIC_BASE_URL', 'https://hashcodcodespace.dev'), '/')));
+    }
+    if ($aiMethod !== 'POST') $aiReply(['ok' => false, 'error' => 'Método no permitido'], 405);
+    $aiRate = $uri === '/api/ai-access/request' ? securityRateAllowSliding('ai_access_request', 5, 3600) : securityRateAllowSliding('ai_access_status', 30, 60);
+    if (empty($aiRate['allowed'])) { header('Retry-After: ' . (int)($aiRate['retry_after'] ?? 60)); $aiReply(['ok' => false, 'code' => 'rate_limited', 'error' => 'Demasiados intentos. Espera un poco.'], 429); }
+    $aiRaw = file_get_contents('php://input', false, null, 0, 4097);
+    $aiIn = is_string($aiRaw) && strlen($aiRaw) <= 4096 ? json_decode($aiRaw, true) : null;
+    if (!is_array($aiIn)) $aiReply(['ok' => false, 'error' => 'Envía un JSON válido de hasta 4 KB.'], 400);
+    if ($uri === '/api/ai-access/request') {
+        [$aiFields, $aiError] = aiAccessValidate($aiIn);
+        if ($aiFields === null) $aiReply(['ok' => false, 'error' => $aiError], 400);
+        $aiOut = aiAccessSubmit($aiFields, time());
+        if (!$aiOut['ok']) $aiReply(['ok' => false, 'error' => $aiOut['error']], $aiOut['status']);
+        $aiReply(['ok' => true, 'id' => $aiOut['id'], 'secret' => $aiOut['secret'], 'status' => 'pending', 'next' => 'Guarda id y secret. Consulta POST /api/ai-access/status con ellos; el administrador debe aprobar tu acceso.']);
+    }
+    $aiStatus = aiAccessStatus(is_string($aiIn['id'] ?? null) ? $aiIn['id'] : '', is_string($aiIn['secret'] ?? null) ? $aiIn['secret'] : '');
+    if ($aiStatus === null) $aiReply(['ok' => false, 'error' => 'Solicitud no encontrada.'], 404);
+    $aiReply(['ok' => true] + $aiStatus);
+}
+
 require_once __DIR__ . '/admin-device.php';
 adminDeviceApi($uri);
 if (adminProtectedPath($uri)) adminRequire();
@@ -272,6 +301,26 @@ if (in_array($uri, ['/api/admin/accounts', '/api/admin/account-delete'], true)) 
         $raw = file_get_contents('php://input', false, null, 0, 4097);
         $in = is_string($raw) && strlen($raw) <= 4096 ? json_decode($raw, true) : null;
         $out = is_array($in) ? adminAccountsDelete((string)($in['id'] ?? ''), (string)($in['email'] ?? '')) : ['ok' => false, 'status' => 400, 'error' => 'Solicitud no válida.'];
+        http_response_code($out['status']);
+        echo json_encode(['ok' => $out['ok']] + ($out['ok'] ? [] : ['error' => $out['error']]), JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    http_response_code(405);
+    echo json_encode(['ok' => false, 'error' => 'Método no permitido']);
+    exit;
+}
+
+// AI access requests for the administrator: list (newest first) and approve / reject. adminRequire() above already demands the admin ticket.
+if (in_array($uri, ['/api/admin/ai-requests', '/api/admin/ai-request-decide'], true)) {
+    require_once __DIR__ . '/admin-ai-lib.php';
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store, private');
+    $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+    if ($uri === '/api/admin/ai-requests' && $method === 'GET') { echo json_encode(aiAccessList(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); exit; }
+    if ($uri === '/api/admin/ai-request-decide' && $method === 'POST') {
+        $raw = file_get_contents('php://input', false, null, 0, 4097);
+        $in = is_string($raw) && strlen($raw) <= 4096 ? json_decode($raw, true) : null;
+        $out = is_array($in) ? adminAiDecide((string)($in['id'] ?? ''), (string)($in['decision'] ?? ''), $in['plan'] ?? null, $in['days'] ?? null, $in['note'] ?? '') : ['ok' => false, 'status' => 400, 'error' => 'Solicitud no válida.'];
         http_response_code($out['status']);
         echo json_encode(['ok' => $out['ok']] + ($out['ok'] ? [] : ['error' => $out['error']]), JSON_UNESCAPED_UNICODE);
         exit;

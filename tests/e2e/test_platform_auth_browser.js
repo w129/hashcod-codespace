@@ -325,6 +325,28 @@ const edge = http.createServer((req, res) => {
     const keyTab = vp.locator('.hau-tab-key'); await keyTab.waitFor();
     const [tabBox, signupBox] = await Promise.all([keyTab.boundingBox(), vp.locator('.hau-tabs button', { hasText: 'Crear cuenta' }).boundingBox()]);
     assert(tabBox.x >= signupBox.x + signupBox.width - 1 && Math.abs(tabBox.y - signupBox.y) < 4, 'key tab is to the right of Crear cuenta');
+    // The AI tab: always offered, to the right of Admin; it sends a request (the administrator approves) and shows id + secret and the status
+    assert.equal(await pp.locator('.hau-tab-ai').count(), 1, 'the AI tab is offered to everyone');
+    const aiTab = vp.locator('.hau-tab-ai'), aiBox = await aiTab.boundingBox();
+    assert(aiBox.x >= tabBox.x + tabBox.width - 1 && Math.abs(aiBox.y - tabBox.y) < 4, 'the AI tab is to the right of Admin');
+    const aiSent = [];
+    await vp.route('**/api/ai-access/request', route => { aiSent.push(JSON.parse(route.request().postData())); route.fulfill({ json: { ok: true, id: 'a'.repeat(16), secret: 'b'.repeat(48), status: 'pending' } }); });
+    await vp.route('**/api/ai-access/status', route => route.fulfill({ json: { ok: true, status: 'approved', email: 'ia@example.com', note: '' } }));
+    await aiTab.click();
+    await vp.locator('[data-hashcod-ai-access]').waitFor();
+    assert.equal(await vp.locator('.hau-ai-steps li').count(), 3, 'the panel lists the steps for an agent');
+    assert.equal(await vp.locator('[data-hashcod-ai-access] a[href="/api/ai-access"]').count(), 1, 'and links the machine-readable guide');
+    await vp.locator('[data-ai-field="agent"]').fill('Agente de prueba'); await vp.locator('[data-ai-field="email"]').fill('ia@example.com');
+    await vp.locator('[data-ai-field="task"]').fill('Escribir un informe'); await vp.locator('[data-ai-field="plan"]').selectOption('yearly');
+    await vp.getByRole('button', { name: 'Solicitar acceso' }).click();
+    await vp.locator('[data-ai-result="secret"]').waitFor();
+    assert.deepEqual(aiSent[0], { agent: 'Agente de prueba', email: 'ia@example.com', plan: 'yearly', reference: '', contact: '', task: 'Escribir un informe' }, 'the request carries exactly the form fields');
+    assert.equal(await vp.locator('[data-ai-result="secret"]').textContent(), 'b'.repeat(48));
+    await vp.getByRole('button', { name: 'Consultar estado' }).click();
+    await vp.locator('[data-ai-result="status"][data-status="approved"]').waitFor();
+    if (shots) await vp.screenshot({ path: path.join(shots, 'auth-ia-390.png') });
+    const aw = await vp.locator('.hau').evaluate(n => [n.scrollWidth, n.clientWidth]); assert(aw[0] <= aw[1], 'no horizontal scroll in the AI panel: ' + aw);
+    await vp.locator('.hau-tabs button', { hasText: 'Iniciar sesión' }).click(); await vp.locator('#hau-email').waitFor();
     await keyTab.click();
     // the challenge window must be VISIBLE on top of the full-screen account screen (it was hidden behind it once)
     const challengeBox = vp.locator('#hashcodAdminChallenge'); await challengeBox.waitFor({ state: 'visible' });

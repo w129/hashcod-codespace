@@ -55,11 +55,13 @@ const call = (port, method, route, body, headers) => new Promise((resolve, rejec
   });
   req.on('error', reject); if (data) req.write(data); req.end();
 });
+const runBlock = 1 + Math.floor(Math.random() * 250), runIp = n => `203.0.${runBlock}.${n}`;   // fresh public addresses per run: the hourly request limit is kept on disk
 const net = { Host: 'hashcodcodespace.dev', Origin: 'https://hashcodcodespace.dev', 'X-L8-Render-CF-IP': ip, 'Content-Type': 'application/json' };
 const same = { Host: 'hashcodcodespace.dev', 'Sec-Fetch-Site': 'same-origin', 'X-L8-Render-CF-IP': ip };
 
+const aiFile = path.join(require('node:os').tmpdir(), 'hashcod-ai-requests-' + process.pid + '.json');
 function startPhp(port, extra) {
-  const env = { ...process.env, HASHCOD_ADMIN_PUBKEY_B64: owner.public_key_b64, L8_AUTH_PEPPER: 'p'.repeat(40), RENDER: 'true', L8_ACCESS_GATE_COOKIE_SECRET: SECRET, ...extra };
+  const env = { ...process.env, HASHCOD_ADMIN_PUBKEY_B64: owner.public_key_b64, L8_AUTH_PEPPER: 'p'.repeat(40), RENDER: 'true', L8_ACCESS_GATE_COOKIE_SECRET: SECRET, HASHCOD_AI_REQUESTS_FILE: aiFile, ...extra };
   delete env.SUPABASE_URL; delete env.SUPABASE_SECRET_KEY;
   return spawn('php', ['-S', `127.0.0.1:${port}`, 'router.php'], { cwd: root, env, stdio: 'ignore' });
 }
@@ -123,12 +125,20 @@ async function enter(port) {
     assert(audit.includes('account-delete') && audit.includes(victim.id) && !audit.includes(victim.email), 'the deletion is audited with a masked e-mail');
     Object.assign(expected, figures());
 
+    const guide = JSON.parse((await call(port, 'GET', '/api/ai-access', undefined, { Host: 'hashcodcodespace.dev', 'X-Forwarded-For': runIp(50) })).text);
+    assert(guide.ok && guide.steps.length === 4, 'the machine-readable guide is public');
+    assert.equal((await call(port, 'GET', '/api/admin/ai-requests', undefined, { ...same, 'X-L8-Render-CF-IP': '203.0.113.50' })).status, 403, 'the admin list is closed without the admin ticket');
+    assert.equal((await call(port, 'POST', '/api/admin/ai-request-decide', { id: 'x', decision: 'approve' }, { ...net, 'X-L8-Render-CF-IP': '203.0.113.50' })).status, 403, 'and so is the decision');
+    let last = 0;
+    for (let i = 0; i < 7; i++) last = (await call(port, 'POST', '/api/ai-access/request', { spam: i }, { Host: 'hashcodcodespace.dev', 'X-Forwarded-For': runIp(99), 'Content-Type': 'application/json' })).status;
+    assert.equal(last, 429, 'the public endpoint is rate limited per address');
+
     const browser = await chromium.launch({ headless: true });
     const problems = [];
     for (const [label, width, height, upstream, upstreamCookie] of [['desktop', 1440, 900, port, cookie], ['phone', 390, 844, port, cookie], ['down', 1280, 800, downPort, downCookie]]) {
       const ctx = await browser.newContext({ viewport: { width, height } });
       const page = await ctx.newPage();
-      page.on('console', m => { if (m.type() === 'error' && !(label === 'down' && /503/.test(m.text())) && !/status of 403/.test(m.text())) problems.push(label + ': ' + m.text()); });   // 403s come from the refused-key check in Suscripciones, which is meant to fail
+      page.on('console', m => { if (m.type() === 'error' && !(label === 'down' && /503/.test(m.text())) && !/status of (403|409)/.test(m.text())) problems.push(label + ': ' + m.text()); });   // 403s come from the refused-key check in Suscripciones, which is meant to fail
       page.on('pageerror', e => problems.push(label + ' pageerror: ' + e.message));
       // Chromium refuses __Host- cookies on plain http: the document and the stats call are forwarded server-side WITH the admin ticket, headers (CSP) intact
       await page.route('**/hashcod-admin', async route => {
@@ -253,7 +263,7 @@ async function enter(port) {
       await proRow.getByRole('button', { name: 'Confirmar' }).click();
       await page.getByText('Pro quitado a person21@example.com').waitFor({ timeout: 10000 });
       assert.equal(users.find(u => u.email === 'person21@example.com').app_metadata.hashcod_pro, undefined, 'the grant is removed');
-      await page.waitForFunction(() => document.querySelectorAll('[data-testid="pro-row"]').length === 0, null, { timeout: 10000 });   // the list reloads after the notice
+      await page.waitForFunction(() => ![...document.querySelectorAll('[data-testid="pro-row"]')].some(n => n.textContent.includes('person21@')), null, { timeout: 10000 });   // the list reloads after the notice
       for (const tab of ['Pagos', 'Solicitudes']) {
         await page.getByRole('tab', { name: tab }).click();
         await page.getByLabel('Clave del área privada').fill('wrong-key');
@@ -263,6 +273,48 @@ async function enter(port) {
       }
       const subOverflow = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
       assert(subOverflow[0] <= subOverflow[1], label + ': no horizontal scroll in Suscripciones ' + subOverflow);
+      // Negocio > Solicitudes de IA: requests sent through the public endpoint, approved (Pro to the account), refused for a missing account, rejected with a reason
+      const n = label === 'desktop' ? 0 : 4;
+      const pub = { Host: 'hashcodcodespace.dev', 'X-Forwarded-For': runIp(10 + n), 'Content-Type': 'application/json' };
+      const ask = async (agent, email) => JSON.parse((await call(port, 'POST', '/api/ai-access/request', { agent, email, task: 'Hacer <b>cosas</b> con el editor', plan: 'monthly', reference: 'PAGO-' + email.slice(0, 8) }, pub)).text);
+      const okMail = `person${22 + n}@example.com`, noMail = `nobody${n}@example.com`, noMail2 = `person${24 + n}@example.com`;
+      const a1 = await ask('Agente <i>uno</i>', okMail), a2 = await ask('Agente dos', noMail), a3 = await ask('Agente tres', noMail2);
+      assert(a1.ok && a2.ok && a3.ok && a1.secret.length === 48, 'the public endpoint accepts requests: ' + JSON.stringify(a1));
+      assert.equal(JSON.parse((await call(port, 'POST', '/api/ai-access/request', { agent: 'Agente <i>uno</i>', email: okMail, task: 'x', plan: 'monthly' }, pub)).text).ok, false, 'one pending request per e-mail');
+      const askStatus = async a => JSON.parse((await call(port, 'POST', '/api/ai-access/status', { id: a.id, secret: a.secret }, pub)).text);
+      assert.equal((await askStatus(a1)).status, 'pending', 'the agent sees its request as pending');
+      if (width < 992) await page.getByRole('button', { name: 'Abrir o cerrar el menú' }).click();
+      await page.locator('.hadm-sub-link', { hasText: 'Solicitudes de IA' }).click();
+      await page.getByRole('heading', { name: 'Solicitudes de IA' }).waitFor();
+      await page.locator('[data-testid="ai-request"]').first().waitFor();
+      assert.equal(await page.locator('[data-testid="ai-request"]').count(), n ? 4 : 3, 'the pending requests are in the stack (the account-less one from the first pass stays pending)');
+      assert.equal(await page.locator('.hadm-ai-task b, .hadm-acct-email i').count(), 0, 'the agent\'s text is shown as plain text, never as markup');
+      assert.match(await page.locator('[data-testid="ai-request"]', { hasText: okMail }).locator('.hadm-ai-task').textContent(), /<b>cosas<\/b>/);
+      const card = mail => page.locator('[data-testid="ai-request"]', { hasText: mail });
+      if (shots) await page.screenshot({ path: path.join(shots, `admin-solicitudes-ia-${label}.png`) });
+      await card(noMail).getByRole('button', { name: 'Aprobar', exact: true }).click();
+      await card(noMail).getByRole('button', { name: 'Confirmar aprobación' }).click();
+      await card(noMail).getByRole('alert').waitFor();
+      assert.match(await card(noMail).getByRole('alert').textContent(), /Todavía no existe una cuenta/, 'a request without an account is not approved');
+      assert.equal((await askStatus(a2)).status, 'pending', 'and stays pending');
+      await card(okMail).getByRole('button', { name: 'Aprobar', exact: true }).click();
+      await card(okMail).getByRole('button', { name: 'Confirmar aprobación' }).click();
+      await page.getByText(`Aprobada: ${okMail} ya tiene Pro.`).waitFor({ timeout: 10000 });
+      const approved = users.find(u => u.email === okMail).app_metadata.hashcod_pro;
+      assert(approved && approved.plan === 'monthly' && Math.abs(approved.until - (Date.now() / 1000 + 30 * 86400)) < 120, 'approving gives Pro to the account with that e-mail');
+      assert.equal((await askStatus(a1)).status, 'approved', 'the agent sees the approval');
+      await card(noMail2).getByRole('button', { name: 'Rechazar' }).click();
+      await card(noMail2).getByLabel(/Motivo/).fill('Pago no recibido');
+      await card(noMail2).getByRole('button', { name: 'Confirmar rechazo' }).click();
+      await page.getByText(`Rechazada: ${noMail2}.`).waitFor({ timeout: 10000 });
+      const refused = await askStatus(a3);
+      assert(refused.status === 'rejected' && refused.note === 'Pago no recibido', 'the agent sees the rejection and its reason');
+      assert.equal(users.find(u => u.email === noMail2)?.app_metadata.hashcod_pro, undefined, 'a rejected request grants nothing');
+      await page.getByRole('tab', { name: 'Resueltas' }).click();
+      await page.locator('[data-testid="ai-request"]').nth(1).waitFor();
+      assert.equal(await page.locator('[data-testid="ai-request"]').count(), 2 + n / 2, 'resolved requests move to their own tab');
+      const aiOverflow = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+      assert(aiOverflow[0] <= aiOverflow[1], label + ': no horizontal scroll in Solicitudes de IA ' + aiOverflow);
       if (width < 992) await page.getByRole('button', { name: 'Abrir o cerrar el menú' }).click();
       await page.locator('.hadm-menu-link', { hasText: 'Panel' }).click();
       await page.getByRole('heading', { name: 'Usuarios registrados' }).waitFor();
@@ -274,4 +326,4 @@ async function enter(port) {
     await browser.close();
     console.log('OK admin dashboard (real statistics)');
   } finally { live.kill(); down.kill(); stub.close(); }
-})().catch(e => { console.error(e); process.exitCode = 1; }).finally(() => { fs.rmSync(path.join(root, 'data_storage/security/admin-key-nonces'), { recursive: true, force: true }); setTimeout(() => process.exit(), 200); });
+})().catch(e => { console.error(e); process.exitCode = 1; }).finally(() => { fs.rmSync(path.join(root, 'data_storage/security/admin-key-nonces'), { recursive: true, force: true }); fs.rmSync(aiFile, { force: true }); setTimeout(() => process.exit(), 200); });

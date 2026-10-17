@@ -12,7 +12,10 @@ body.hco-open { overflow: hidden !important; }
 .hco-brand { display: flex; flex: 1 1 auto; min-width: 0; align-items: center; color: #141413; }
 .hco-brand-logo { display: block; width: min(420px, 100%); height: auto; }
 .hco-pricing { display: flex; flex-direction: column; gap: 8px; }
-.hco-pricing > span { font: 12px/1.5 'IBM Plex Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: #64748b; }
+.hco-pricing-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.hco-pricing-head > span { font: 12px/1.5 'IBM Plex Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: #64748b; }
+.hco-railway { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 10px; border: 1px solid #e2e8f0; border-radius: 999px; background: #fff; color: #334155 !important; font-size: 12px; font-weight: 600; text-decoration: none; transition: background-color .15s, border-color .15s; }
+.hco-railway:hover { background: #f8fafc; border-color: #cbd5e1; }
 .hco-pricing > div { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .hco-pricing strong { font: 600 44px/1.2 'IBM Plex Mono', monospace; letter-spacing: -.03em; }
 .hco-pricing div span { font-size: 15px; color: #64748b; }

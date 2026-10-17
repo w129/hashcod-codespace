@@ -141,3 +141,13 @@ Lo imprescindible, en orden:
 
 ### Precios (hipótesis, sin datos de mercado)
 Red vacía suelta 0-5 US$ (regalo para atraer); plantilla con propósito 5-15 US$; paquete 20-35 US$ (aquí cabe 34 US$); o incluido en Pro. Medir con preventa antes de fijar.
+
+## Afiliado de Railway (fuera del proyecto HIN, pero decidido en esta conversación)
+
+Investigado el 17-oct-2026: Netflix, Postman, Claude y ChatGPT **no tienen** programa de afiliados o referidos abierto hoy que permita comisión por traer clientes; ninguno ofrece una forma de verificar desde un tercero si alguien está suscrito. Se descartó cualquier mecanismo donde el usuario escriba su contraseña de otro servicio dentro de Hashcod (va contra AGENTS.md §4 y los términos de esos servicios): ni cuentas compartidas ni un "navegador integrado" que capture su sesión de inicio.
+
+**Railway sí tiene programa abierto, sin aprobación:** 15 % de comisión sobre lo que gaste el referido en sus primeros 12 meses; el referido recibe US$20 en créditos al registrarse. Sin webhook ni API pública para confirmar automáticamente un registro (comprobado); el panel de afiliados ("Earnings") es la única fuente.
+
+**Implementado:** botón "Railway" (icono oficial de la marca, simpleicons.org) junto al precio en la ventana de pago (`EntryCheckout.jsx`), enlazando a `https://railway.com?referralCode=SvfQ6F` en pestaña nueva. No cambia el precio ni la cuenta; no hay beneficio automático en Hashcod todavía (Railway no lo permite). Probado: `tests/e2e/test_platform_period_browser.js` (enlace, `target=_blank`, `rel=noopener`, el total sigue en US$20 en las tres anchuras).
+
+**Pendiente (decisión del propietario):** si se quiere dar un beneficio en Hashcod a quien se registre con el código, solo puede verificarse a mano (el usuario envía una captura de su panel de Railway con el código, un administrador la revisa), igual que los pagos por WhatsApp. No implementado todavía.

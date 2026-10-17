@@ -55,6 +55,11 @@ async function run() {
       assert.equal(await checkout.locator('.hco-totals > div').last().textContent(), 'Total a pagar hoyUS$20.00');
       assert.doesNotMatch(await checkout.locator('.hco-summary').textContent(), /US\$2,000|RD\$500/);
       assert.equal(new URL(await pay.getAttribute('href')).pathname, '/18294721257');
+      // Railway referral link next to the price: opens in a new tab, never changes the plan amount or account.
+      const railway = checkout.locator('.hco-railway');
+      assert.equal(await railway.getAttribute('href'), 'https://railway.com?referralCode=SvfQ6F');
+      assert.equal(await railway.getAttribute('target'), '_blank'); assert.match(await railway.getAttribute('rel'), /noopener/);
+      assert.equal(await checkout.locator('.hco-totals > div').last().textContent(), 'Total a pagar hoyUS$20.00');
       await checkout.getByRole('button', { name: 'Anual · −20%' }).click();
       await checkout.getByRole('group', { name: 'Comprobante fiscal' }).getByRole('button', { name: 'Sí', exact: true }).click();
       assert.match(await message(), /Plan: Anual\nPeríodo: 1 año/); assert.match(await message(), /Total: US\$192\.00/);

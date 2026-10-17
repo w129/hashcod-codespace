@@ -6,6 +6,10 @@ import CheckoutFaq from './CheckoutFaq';
 import HashcodLogo from './HashcodLogo';
 import './entry-checkout.css';
 
+// Hashcod's own Railway referral link (program: railway.com/affiliate-program). Opening it never changes this order's price or account: it only
+// may earn Hashcod a commission if the visitor signs up on Railway through it. No signal comes back from Railway, so nothing here is granted automatically.
+const RAILWAY_REFERRAL_URL = 'https://railway.com?referralCode=SvfQ6F';
+
 function Brand() {
   return <div className="hco-brand"><HashcodLogo className="hco-brand-logo" /></div>;
 }
@@ -14,6 +18,10 @@ function WhatsappIcon() {
 }
 function DominicanFlag() {
   return <svg width="24" height="16" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#fff" /><rect width="10" height="6.5" fill="#002D62" /><rect x="14" width="10" height="6.5" fill="#CE1126" /><rect y="9.5" width="10" height="6.5" fill="#CE1126" /><rect x="14" y="9.5" width="10" height="6.5" fill="#002D62" /></svg>;
+}
+// Official Railway mark (simpleicons.org); the referral link earns Hashcod a commission but never changes the price or the account above it.
+function RailwayIcon() {
+  return <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M.113 10.27A13.026 13.026 0 000 11.48h18.23c-.064-.125-.15-.237-.235-.347-3.117-4.027-4.793-3.677-7.19-3.78-.8-.034-1.34-.048-4.524-.048-1.704 0-3.555.005-5.358.01-.234.63-.459 1.24-.567 1.737h9.342v1.216H.113v.002zm18.26 2.426H.009c.02.326.05.645.094.961h16.955c.754 0 1.179-.429 1.315-.96zm-17.318 4.28s2.81 6.902 10.93 7.024c4.855 0 9.027-2.883 10.92-7.024H1.056zM11.988 0C7.5 0 3.593 2.466 1.531 6.108l4.75-.005v-.002c3.71 0 3.849.016 4.573.047l.448.016c1.563.052 3.485.22 4.996 1.364.82.621 2.007 1.99 2.712 2.965.654.902.842 1.94.396 2.934-.408.914-1.289 1.458-2.353 1.458H.391s.099.42.249.886h22.748A12.026 12.026 0 0024 12.005C24 5.377 18.621 0 11.988 0z" /></svg>;
 }
 
 export default function EntryCheckout({ onEnter, onVerify, reference = '', busy = false, error = '' }) {
@@ -52,7 +60,12 @@ export default function EntryCheckout({ onEnter, onVerify, reference = '', busy 
         <div className="hco-header"><button ref={back} type="button" aria-label="Volver" className="hco-back" onClick={onEnter} disabled={busy}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
         </button><Brand /></div>
-        <div className="hco-pricing"><span>Suscribirse a Hashcod Pro</span><div><strong>{formatUsd(yearly ? PLAN_PRICES.yearly : PLAN_PRICES.monthly)}</strong><span>{yearly ? 'por año' : 'por mes'}</span></div><p className="hco-first-payment">Incluye primera tokenización y certificado PSOT</p></div>
+        <div className="hco-pricing">
+          <div className="hco-pricing-head"><span>Suscribirse a Hashcod Pro</span>
+            <a className="hco-railway" href={RAILWAY_REFERRAL_URL} target="_blank" rel="noopener noreferrer" aria-label="Hospeda tu proyecto en Railway (enlace de Hashcod)" title="Hospeda tu proyecto en Railway"><RailwayIcon /><span>Railway</span></a>
+          </div>
+          <div><strong>{formatUsd(yearly ? PLAN_PRICES.yearly : PLAN_PRICES.monthly)}</strong><span>{yearly ? 'por año' : 'por mes'}</span></div><p className="hco-first-payment">Incluye primera tokenización y certificado PSOT</p>
+        </div>
         <div className="hco-billing" role="group" aria-label="Facturación">
           <button type="button" aria-pressed={!yearly} onClick={() => setYearly(false)}>Mensual</button>
           <button type="button" aria-pressed={yearly} onClick={() => setYearly(true)}>Anual · −20%</button>

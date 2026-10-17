@@ -1,12 +1,10 @@
-# Hoja de ruta de desarrollo (planes acordados)
+# Hoja de ruta de HIN: la mini red neuronal
 
-Esto es lo que se planeó y **todavía no está construido**, más lo pendiente del propietario. Lo ya construido se documenta en su propio archivo (`ADMIN_KEY.md`, `NEURAL_NET.md`, …). Última actualización: 2026-10-17.
+Solo el proyecto de las mini redes neuronales: lo planeado y todavía **no construido**. Lo ya construido está en `NEURAL_NET.md`. Última actualización: 2026-10-17.
 
-Reglas que valen para todo lo de aquí: las secciones 1-11 de `AGENTS.md` (seguridad, arquitectura, paridad virtual↔escritorio, verificación) prevalecen; cada cambio lleva su prueba; nada se da por desplegado sin observarlo.
+Reglas: las secciones 1-11 de `AGENTS.md` (seguridad, arquitectura, paridad virtual↔escritorio, verificación) prevalecen; cada cambio lleva su prueba; nada se da por desplegado sin observarlo.
 
----
-
-## 1. Mini red neuronal «Hashcod Integral Net»
+## Mini red neuronal HIN (Hashcod Integral Net)
 
 ### 1.1 Estado actual (verificado el 2026-10-17)
 - 9 nodos (N0–N8), 16 aristas, 8 regiones; `p = σ(b + Σ v_k·tanh(z_k))`, con `z_k` la integral de línea (trapecio) de `w·x` sobre el borde de la cara. Equivale a `z = C·(w ⊙ x)` con `C` (8×9) fija y dispersa que sale de la geometría.
@@ -61,40 +59,3 @@ La mini red neuronal se llama **HIN** (Hashcod Integral Net). El nombre completo
 - **Propuesta de forma canónica** (sin espacios, apta para archivos y rutas; el nombre de pantalla puede llevar espacios y puntos medios): `HIN-N<nodos>-F<caras>-<perfil>-v<versión>`. Ejemplos: `HIN-N9-F8-base-v1` (la actual), `HIN-N10-F9-prog-v1`.
 - Solo cualidades **estructurales y verificables** van en el nombre: nodos (`N`), aristas/caras (`E`/`F`, se pueden calcular y comprobar con Euler), perfil, versión. Un número de **calidad** (p. ej. acierto o AUC) **no** va en el nombre: es una afirmación que cambia con los datos y vendería una promesa. Va en los metadatos firmados del `.hcnet` con cómo se midió (conjunto de prueba, tamaño, fecha).
 - El nombre se **deriva** del contenido del paquete y se valida al cargarlo (si el nombre dice N10 y el grafo tiene otro número de nodos, se rechaza).
-
----
-
-## 2. Acceso de agentes de IA
-
-Construido: pestaña «IA» en el login, Negocio › Solicitudes de IA, aprobación del administrador que da Pro (`ADMIN_KEY.md`). Pendiente:
-- **Cobro automático** con webhook firmado del proveedor de pago (verifica firma, importe y cuenta; escribe `hashcod_pro`). Elegir proveedor (Stripe, PayPal u otro).
-- **Credencial de agente** (solo su hash en servidor, vencimiento, límites de uso, revocable desde el admin) como alternativa a contraseña.
-- **Puerta obligatoria:** hoy el mes gratis sigue abierto a cualquier cuenta; la aprobación da Pro pero no es requisito de entrada. Opción: que las cuentas marcadas como IA no usen la plataforma hasta ser aprobadas.
-- Guardar solicitudes de IA y auditoría en Supabase en lugar de `data_storage` (si Railway no conserva el disco se pierden al redesplegar).
-- Pagos de agentes sin humano (tarjeta virtual con límite o protocolo HTTP 402/x402): más adelante.
-
-## 3. Admin: pendientes
-
-- **Negocio › Suscripciones:** el desbloqueo de almacenamiento (`storage_inspect/storage_issue`) estaba en el botón «Administrar pagos» de usuarios y no se pasó a la pestaña Pagos del admin; hoy no es accesible. «Pedidos» se sustituyó por «Solicitudes de IA».
-- **Seguridad:** secciones «Entradas de administrador» y «Registro de actividad» (hoy «pronto»); visor del registro de auditoría.
-- **Más funciones de Suscripciones** que el propietario indicará.
-- **«Entrar a la cuenta»** (suplantar cuenta de usuario): botón desactivado; necesita autorización expresa del propietario y revisión de seguridad antes de implementarlo.
-- Código sin uso: `SubscriptionAdmin.jsx` ya no se muestra a los usuarios; se conserva porque `test_storage_unlock_ui.js` lo carga.
-
-## 4. Otros productos (el marketplace está en 1.7)
-
-- **TV / IPTV:** descartado. El repositorio IPTV-CN/IPTV tiene unos 61 canales abandonados desde 2022 y apunta a servidores internos de un operador, sin permiso de retransmisión. Si se retoma: reproductor «sala de estar» con HLS.js y un catálogo propio de canales con permiso.
-
-## 5. Acciones del propietario (no las puede hacer el agente)
-
-1. Generar claves ML-DSA-87 con la herramienta de firma (`tools/hashcod-admin-signer/`) y poner `HASHCOD_ADMIN_PUBKEY_B64` en Railway.
-2. Borrar variables obsoletas de Railway: `HASHCOD_ADMIN_VOICE`, `HASHCOD_ADMIN_VOICEPRINT`, `HASHCOD_ADMIN_KEY_SHA256`, `DILITHIUM5_ADMIN_SIGNATURE`, si existen.
-3. Rotar la clave estática que se pegó en el chat (se considera expuesta).
-4. Comprobar el despliegue en Railway de lo último y probar la entrada real de administrador.
-5. Para Pro por cuenta: `HASHCOD_REQUIRE_LOGIN=1` y la clave de servicio de Supabase en Railway.
-6. Opcional: `HASHCOD_NEURAL_WEBHOOK_SECRET` (Railway) y `NEURAL_WEBHOOK_SECRET` (GitHub Actions, el mismo valor).
-7. Decidir: autorización de «Entrar a la cuenta»; 9 o 10 nodos; enfoques de la red por usuario; proveedor de pagos.
-
-## 6. Notas de evaluación (para no contradecirse)
-
-Dos notas separadas, siempre las dos: **ingeniería y seguridad ≈ 9/10** (el 9,5 anterior medía solo esto; se baja medio punto por lo no observado en producción) y **operación y negocio ≈ 6/10** (cobro manual, datos en archivos, configuración pendiente). Una sola nota honesta hoy: ≈ 8/10.

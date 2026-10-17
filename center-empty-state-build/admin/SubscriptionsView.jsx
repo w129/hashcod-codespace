@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from 
 import { motion, useReducedMotion } from 'motion/react';
 import { Checkbox, CheckboxIndicator } from '../animate-ui/checkbox';
 import { Highlight, HighlightItem } from '../animate-ui/highlight';
-import { activationMessage, parseOrderMessage } from '../checkout-data';
+import { activationMessage, AFFILIATE_PARTNERS, parseOrderMessage } from '../checkout-data';
 
 // Negocio > Suscripciones. Three tools in one place:
 //  - Pro por cuenta: give or take away Hashcod Pro on existing accounts (POST /api/admin/pro-grant, /api/admin/pro-revoke; the list is /api/admin/accounts).
@@ -167,7 +167,7 @@ function PaymentsTab({ authorized, setAuthorized }) {
     {!authorized ? <KeyGate onAuthorized={() => setAuthorized(true)} busy={busy} setBusy={setBusy} /> : <form className="hadm-form" onSubmit={issue}>
       <label className="hadm-field"><span>Pedido del cliente (WhatsApp)</span><textarea rows={4} maxLength={4000} autoComplete="off" value={pasted} onChange={e => readOrder(e.target.value)} placeholder="Hola, quiero suscribirme a Hashcod Pro…" /></label>
       {pasted && <p className="hadm-note" role="status">{detected.reference ? `Referencia detectada: ${detected.reference.slice(0, 8)}…${detected.reference.slice(-4)}${detected.plan ? ` · Plan ${detected.plan === 'yearly' ? 'anual' : 'mensual'}` : ''}` : 'No se encontró la referencia en el mensaje; escríbela abajo.'}</p>}
-      {pasted && detected.railwayDiscount && <p className="hadm-note hadm-inline" role="alert">Pide el descuento por Railway: compruébalo en tu panel de referidos (railway.com, pestaña Earnings) antes de confirmar el pago.</p>}
+      {pasted && detected.partners?.length > 0 && <p className="hadm-note hadm-inline" role="alert">Pide descuento por {AFFILIATE_PARTNERS.filter(p => detected.partners.includes(p.key)).map(p => p.label).join(' y ')}: compruébalo en su panel de afiliados antes de confirmar el pago.</p>}
       <label className="hadm-field"><span>Referencia</span><input autoComplete="off" maxLength={36} value={reference} onChange={e => setReference(e.target.value)} required /></label>
       <label className="hadm-field"><span>Plan pagado</span><select value={plan} onChange={e => setPlan(e.target.value)}><option value="monthly">Mensual · US$20</option><option value="yearly">Anual · US$192</option></select></label>
       <label className="hadm-confirm"><Checkbox checked={confirmed} onCheckedChange={v => setConfirmed(v === true)} className="hadm-check" aria-label="He comprobado que este pago fue recibido"><CheckboxIndicator className="hadm-check-mark" /></Checkbox>He comprobado que este pago fue recibido.</label>

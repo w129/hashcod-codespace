@@ -55,21 +55,26 @@ async function run() {
       assert.equal(await checkout.locator('.hco-totals > div').last().textContent(), 'Total a pagar hoyUS$20.00');
       assert.doesNotMatch(await checkout.locator('.hco-summary').textContent(), /US\$2,000|RD\$500/);
       assert.equal(new URL(await pay.getAttribute('href')).pathname, '/18294721257');
-      // Railway referral link next to the price: opens in a new tab, never changes the plan amount or account.
-      const railway = checkout.locator('.hco-railway');
+      // Affiliate referral links next to the price (Railway, ElevenLabs): open in a new tab, never change the plan amount or account.
+      const railway = checkout.locator('.hco-railway[href^="https://railway.com"]'), elevenlabs = checkout.locator('.hco-railway[href^="https://try.elevenlabs.io"]');
       assert.equal(await railway.getAttribute('href'), 'https://railway.com?referralCode=SvfQ6F');
       assert.equal(await railway.getAttribute('target'), '_blank'); assert.match(await railway.getAttribute('rel'), /noopener/);
+      assert.equal(await elevenlabs.getAttribute('href'), 'https://try.elevenlabs.io/cfilfob3rwnw');
       assert.equal(await checkout.locator('.hco-totals > div').last().textContent(), 'Total a pagar hoyUS$20.00');
-      // Railway 15% discount: only a request until an advisor verifies it; the checkbox updates the price and the WhatsApp message.
+      // 15% discount per partner, stacking: only a request until an advisor verifies it; the checkboxes update the price and the WhatsApp message.
       await checkout.getByRole('checkbox', { name: /Ya me suscribí a Railway/ }).check();
       assert.equal(await checkout.locator('.hco-pricing strong').textContent(), 'US$17.00');
       assert.equal(await checkout.locator('.hco-price-was').textContent(), 'US$20.00');
       assert.equal(await checkout.locator('.hco-totals > div').last().textContent(), 'Total a pagar hoyUS$17.00');
       assert.match(await message(), /Descuento Railway \(15%\): solicitado, pendiente de verificar/); assert.match(await message(), /Total: US\$17\.00/);
       assert.equal(await pay.textContent(), 'Pagar US$17.00 por WhatsApp');
+      await checkout.getByRole('checkbox', { name: /Ya me suscribí a ElevenLabs/ }).check();
+      assert.equal(await checkout.locator('.hco-pricing strong').textContent(), 'US$14.00', 'both 15% discounts stack to 30%');
+      assert.match(await message(), /Descuento Railway/); assert.match(await message(), /Descuento ElevenLabs/); assert.match(await message(), /Total: US\$14\.00/);
+      await checkout.getByRole('checkbox', { name: /Ya me suscribí a ElevenLabs/ }).uncheck();
       await checkout.getByRole('checkbox', { name: /Ya me suscribí a Railway/ }).uncheck();
       assert.equal(await checkout.locator('.hco-totals > div').last().textContent(), 'Total a pagar hoyUS$20.00');
-      assert.doesNotMatch(await message(), /Descuento Railway/);
+      assert.doesNotMatch(await message(), /Descuento/);
       await checkout.getByRole('button', { name: 'Anual · −20%' }).click();
       await checkout.getByRole('group', { name: 'Comprobante fiscal' }).getByRole('button', { name: 'Sí', exact: true }).click();
       assert.match(await message(), /Plan: Anual\nPeríodo: 1 año/); assert.match(await message(), /Total: US\$192\.00/);

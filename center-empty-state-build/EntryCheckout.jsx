@@ -1,14 +1,10 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { checkoutOrder, formatCedula, formatUsd, PLAN_PRICES, RAILWAY_DISCOUNT } from './checkout-data';
+import { AFFILIATE_PARTNERS, checkoutOrder, formatCedula, formatUsd, PLAN_PRICES } from './checkout-data';
 import CodecPreview from './CodecPreview';
 import CheckoutFaq from './CheckoutFaq';
 import HashcodLogo from './HashcodLogo';
 import './entry-checkout.css';
-
-// Hashcod's own Railway referral link (program: railway.com/affiliate-program). Opening it never changes this order's price or account: it only
-// may earn Hashcod a commission if the visitor signs up on Railway through it. No signal comes back from Railway, so nothing here is granted automatically.
-const RAILWAY_REFERRAL_URL = 'https://railway.com?referralCode=SvfQ6F';
 
 function Brand() {
   return <div className="hco-brand"><HashcodLogo className="hco-brand-logo" /></div>;
@@ -23,13 +19,22 @@ function DominicanFlag() {
 function RailwayIcon() {
   return <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M.113 10.27A13.026 13.026 0 000 11.48h18.23c-.064-.125-.15-.237-.235-.347-3.117-4.027-4.793-3.677-7.19-3.78-.8-.034-1.34-.048-4.524-.048-1.704 0-3.555.005-5.358.01-.234.63-.459 1.24-.567 1.737h9.342v1.216H.113v.002zm18.26 2.426H.009c.02.326.05.645.094.961h16.955c.754 0 1.179-.429 1.315-.96zm-17.318 4.28s2.81 6.902 10.93 7.024c4.855 0 9.027-2.883 10.92-7.024H1.056zM11.988 0C7.5 0 3.593 2.466 1.531 6.108l4.75-.005v-.002c3.71 0 3.849.016 4.573.047l.448.016c1.563.052 3.485.22 4.996 1.364.82.621 2.007 1.99 2.712 2.965.654.902.842 1.94.396 2.934-.408.914-1.289 1.458-2.353 1.458H.391s.099.42.249.886h22.748A12.026 12.026 0 0024 12.005C24 5.377 18.621 0 11.988 0z" /></svg>;
 }
+// Official ElevenLabs wordmark (logo the owner supplied). It already spells the name, so the button shows no separate text label next to it.
+// Same rule as Railway: the link only may earn a commission; it never changes the price or the account above it.
+function ElevenLabsIcon() {
+  return <svg viewBox="0 0 694 90" fill="currentColor" aria-hidden="true" focusable="false"><path d="M248.261 22.1901H230.466L251.968 88.5124H271.123L292.625 22.1901H274.83L261.365 72.1488L248.261 22.1901Z" /><path d="M0 0H18.413V88.5124H0V0Z" /><path d="M36.5788 0H54.9917V88.5124H36.5788V0Z" /><path d="M73.1551 0H127.652V14.7521H91.568V35.8264H125.181V50.5785H91.568V73.7603H127.652V88.5124H73.1551V0Z" /><path d="M138.896 0H156.32V88.5124H138.896V0Z" /><path d="M166.824 55.2893C166.824 31.1157 178.811 20.7025 197.471 20.7025C216.131 20.7025 226.759 30.9917 226.759 55.5372V59.5041H184.001C184.619 73.8843 188.944 78.719 197.224 78.719C203.773 78.719 207.851 74.876 208.593 68.1818H226.017C224.905 82.8099 212.795 90 197.224 90C177.452 90 166.824 79.4628 166.824 55.2893ZM209.582 47.9752C208.717 35.8264 204.515 31.8595 197.224 31.8595C189.933 31.8595 185.36 35.9504 184.125 47.9752H209.582Z" /><path d="M295.962 55.2893C295.962 31.1157 307.949 20.7025 326.609 20.7025C345.269 20.7025 355.897 30.9917 355.897 55.5372V59.5041H313.139C313.757 73.8843 318.082 78.719 326.362 78.719C332.911 78.719 336.989 74.876 337.731 68.1818H355.155C354.043 82.8099 341.932 90 326.362 90C306.589 90 295.962 79.4628 295.962 55.2893ZM338.719 47.9752C337.854 35.8264 333.653 31.8595 326.362 31.8595C319.071 31.8595 314.498 35.9504 313.263 47.9752H338.719Z" /><path d="M438.443 0H456.856V73.7603H491.457V88.5124H438.443V0Z" /><path fillRule="evenodd" clipRule="evenodd" d="M495.783 55.2893C495.783 30 507.399 20.7025 522.352 20.7025C529.766 20.7025 536.563 24.9174 539.282 29.3802V22.1901H557.077V88.5124H539.776V80.7025C537.181 85.9091 529.89 90 521.857 90C506.04 90 495.783 79.8347 495.783 55.2893ZM526.924 33.719C535.574 33.719 540.27 40.2893 540.27 55.2893C540.27 70.2893 535.574 76.9835 526.924 76.9835C518.274 76.9835 513.331 70.2893 513.331 55.2893C513.331 40.2893 518.274 33.719 526.924 33.719Z" /><path fillRule="evenodd" clipRule="evenodd" d="M587.847 80.7025V88.5124H570.547V0H587.971V29.3802C590.937 24.7934 597.857 20.7025 605.272 20.7025C619.854 20.7025 631.47 30 631.47 55.2893C631.47 80.5785 620.101 90 604.901 90C596.869 90 590.319 85.9091 587.847 80.7025ZM600.329 33.843C608.979 33.843 613.922 40.2893 613.922 55.2893C613.922 70.2893 608.979 76.9835 600.329 76.9835C591.678 76.9835 586.982 70.2893 586.982 55.2893C586.982 40.2893 591.678 33.843 600.329 33.843Z" /><path d="M638.638 68.8017H656.062C656.309 75.7438 660.016 79.0909 666.566 79.0909C673.115 79.0909 676.823 76.1157 676.823 70.9091C676.823 66.1983 673.981 64.4628 667.802 62.9752L662.488 61.6116C647.412 57.7686 639.873 53.6777 639.873 41.157C639.873 28.6364 651.49 20.7025 666.319 20.7025C681.148 20.7025 692.394 26.5289 692.888 40.2893H675.463C675.093 34.2149 671.385 31.6116 666.072 31.6116C660.758 31.6116 657.05 34.2149 657.05 39.1736C657.05 43.7603 660.016 45.4959 665.207 46.7355L670.644 48.0992C684.979 51.6942 694 55.2893 694 68.6777C694 82.0661 682.137 90 666.072 90C648.647 90 639.008 83.4297 638.638 68.8017Z" /><path d="M384.072 49.4628C384.072 39.0496 389.015 33.3471 396.677 33.3471C402.979 33.3471 406.563 37.314 406.563 45.8678V88.5124H423.987V43.1405C423.987 27.7686 415.337 20.7025 402.732 20.7025C394.205 20.7025 387.162 25.0413 384.072 30.7438V22.1901H366.401V88.5124H384.072V49.4628Z" /></svg>;
+}
+const PARTNER_ICON = { railway: RailwayIcon, elevenlabs: ElevenLabsIcon };
+const PARTNER_WORDMARK = { elevenlabs: true };   // true: the icon already spells the name, so the button shows no separate text label
 
 export default function EntryCheckout({ onEnter, onVerify, reference = '', busy = false, error = '' }) {
   const [yearly, setYearly] = useState(false), [rd, setRd] = useState(true);
-  const [cedula, setCedula] = useState(''), [fiscal, setFiscal] = useState(false), [railway, setRailway] = useState(false);
+  const [cedula, setCedula] = useState(''), [fiscal, setFiscal] = useState(false), [partners, setPartners] = useState([]);
   const [otp, setOtp] = useState(''), [otpMessage, setOtpMessage] = useState('');
   const root = useRef(null), back = useRef(null), identity = useRef(null);
-  const order = checkoutOrder({ yearly, rd, cedula, fiscal, reference, railway });
+  const order = checkoutOrder({ yearly, rd, cedula, fiscal, reference, partners });
+  const togglePartner = key => setPartners(ps => ps.includes(key) ? ps.filter(k => k !== key) : [...ps, key]);
+  const discounted = order.partners.length > 0;
   async function verify() {
     setOtpMessage('');
     try { await onVerify(otp); setOtp(''); }
@@ -62,13 +67,13 @@ export default function EntryCheckout({ onEnter, onVerify, reference = '', busy 
         </button><Brand /></div>
         <div className="hco-pricing">
           <div className="hco-pricing-head"><span>Suscribirse a Hashcod Pro</span>
-            <a className="hco-railway" href={RAILWAY_REFERRAL_URL} target="_blank" rel="noopener noreferrer" aria-label="Hospeda tu proyecto en Railway (enlace de Hashcod)" title="Hospeda tu proyecto en Railway"><RailwayIcon /><span>Railway</span></a>
+            <div className="hco-partner-links">{AFFILIATE_PARTNERS.map(p => { const Icon = PARTNER_ICON[p.key]; return <a key={p.key} className="hco-railway" href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`${p.label} (enlace de Hashcod)`} title={p.label}><Icon />{!PARTNER_WORDMARK[p.key] && <span>{p.label}</span>}</a>; })}</div>
           </div>
-          <div>{railway && <s className="hco-price-was">{order.planAmount}</s>}<strong>{order.amount}</strong><span>{yearly ? 'por año' : 'por mes'}</span></div>
+          <div>{discounted && <s className="hco-price-was">{order.planAmount}</s>}<strong>{order.amount}</strong><span>{yearly ? 'por año' : 'por mes'}</span></div>
           <p className="hco-first-payment">Incluye primera tokenización y certificado PSOT</p>
-          <label className="hco-railway-discount"><input type="checkbox" checked={railway} onChange={e => setRailway(e.target.checked)} />
-            Ya me suscribí a Railway con este enlace (−{RAILWAY_DISCOUNT * 100}%)</label>
-          {railway && <p className="hco-railway-note">El asesor comprueba tu registro en el panel de Railway antes de confirmar el precio con descuento.</p>}
+          {AFFILIATE_PARTNERS.map(p => <label key={p.key} className="hco-railway-discount"><input type="checkbox" checked={partners.includes(p.key)} onChange={() => togglePartner(p.key)} />
+            Ya me suscribí a {p.label} con este enlace (−{p.discount * 100}%)</label>)}
+          {discounted && <p className="hco-railway-note">El asesor comprueba tu registro en el panel correspondiente antes de confirmar el precio con descuento.</p>}
         </div>
         <div className="hco-billing" role="group" aria-label="Facturación">
           <button type="button" aria-pressed={!yearly} onClick={() => setYearly(false)}>Mensual</button>
@@ -77,7 +82,7 @@ export default function EntryCheckout({ onEnter, onVerify, reference = '', busy 
         <div className="hco-totals"><div><span><strong>Hashcod Pro</strong><small>Acceso completo a la plataforma, IA y almacenamiento en la nube</small></span><span>{order.planAmount}</span></div>
           <div><span><strong>Primera tokenización</strong><small>Incluida en Hashcod Pro</small></span><span>Incluida</span></div>
           <div className="hco-totals-note"><span><strong>Certificado PSOT</strong><small>Comprobante de registro incluido en Hashcod Pro</small></span><span>Incluido</span></div>
-          {railway && <div><span><strong>Descuento Railway</strong><small>El asesor lo confirma antes de emitir el código</small></span><span>−{RAILWAY_DISCOUNT * 100}%</span></div>}
+          {AFFILIATE_PARTNERS.filter(p => partners.includes(p.key)).map(p => <div key={p.key}><span><strong>Descuento {p.label}</strong><small>El asesor lo confirma antes de emitir el código</small></span><span>−{p.discount * 100}%</span></div>)}
           <div><strong>Total a pagar hoy</strong><strong>{order.amount}</strong></div></div>
         <div className="hco-benefits"><strong>Qué incluye</strong><ul><li>Acceso a la Toolbook</li><li>Permiso de IA y Prueba Sellada de Objeto y Tiempo (PSOT)</li><li>Uso de las Herramientas</li><li>+20 solicitudes /mes <small>(25 solicitudes al mes)</small></li></ul></div>
         <CodecPreview />

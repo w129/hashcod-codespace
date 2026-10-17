@@ -61,7 +61,7 @@ La mini red neuronal se llama **HIN** (Hashcod Integral Net). El nombre completo
 - La red actual tiene 9 nodos: `HIN 9mrn 1Ymrn` si se toma como `1Ymrn` la velocidad base actual (tasa de aprendizaje inicial 0,6).
 - **Rango definitivo de `mrn`: 3 a 13 nodos** (decidido el 17-oct-2026). Razón: la red calcula integrales sobre las **caras** del grafo y una cara necesita un ciclo de al menos 3 nodos; con 1 o 2 no habría regiones. Con `n` nodos un grafo plano triangulado tiene `3n−6` aristas y `2n−5` caras interiores: n=3 → 1 cara, n=9 → 13, n=13 → 21 caras. La red actual (9 nodos, 8 caras) cabe.
 - **Tamaño máximo:** como mucho `n + F + 1` parámetros: 13 nodos → 13 + 21 + 1 = 35 (menos las entradas que no se usen). El máximo de la red es 13 nodos; **el constructor de 1.6 queda limitado a 13** (antes se había propuesto 64).
-- **Pendiente de confirmar:** qué es «velocidad» (`Ymrn`, 0,1 a 2): se propone **multiplicador de la tasa de aprendizaje** (0,1× a 2× la base) o, si es solo visual, la velocidad de la animación del visor.
+- **Velocidad (`Ymrn`, 0,1 a 2):** autorizado el 17-oct-2026 como **multiplicador de la tasa de aprendizaje** (0,1× a 2× la base); ver las decisiones autorizadas en 1.9.
 - Solo cualidades **de diseño y verificables** van en el nombre: nodos (`mrn`) y velocidad (`Ymrn`). Un número de **calidad** (p. ej. acierto o AUC) **no** va en el nombre: es una afirmación que cambia con los datos y vendería una promesa. Va en los metadatos firmados del `.hcnet` con cómo se midió (conjunto de prueba, tamaño, fecha).
 - El nombre se **deriva** del contenido del paquete y se valida al cargarlo (si el nombre dice 10mrn pero el grafo tiene otro número de nodos, se rechaza).
 
@@ -86,3 +86,12 @@ Ideas, de la más simple a la más ambiciosa:
 7. **Cota de estabilidad:** como las entradas están en [0,1] y los pesos acotados, se puede calcular una tasa máxima segura y usarla como techo.
 
 Recomendación: empezar con 1 y 2 (simple, verificable, sin cambiar el comportamiento actual); dejar 3 y 4 para después, con pruebas en simulación y con datos reales.
+
+#### Decisiones autorizadas por el propietario (2026-10-17)
+1. **Rango de `Ymrn`: 0,1 a 2**, con **1 por defecto** (el comportamiento actual de la red).
+2. **Bandas** (así se presentan al usuario): **0,1 a 0,5 «lento y estable»**, **1 a 1,5 «rápido»**, valores cercanos a 2 **«agresivo»**.
+3. **`Y` = multiplicador de la tasa de aprendizaje** (`lr_efectiva = Y × lr_base(pasos)`), acotado en el servidor.
+4. **Orden de trabajo:** empezar con las ideas 1 y 2 de esta sección (multiplicador acotado y «velocidad efectiva» mostrada y animada en el visor); dejar momento con fricción, `Y` automático, velocidad por región y cota de estabilidad para después, con pruebas en simulación y con datos reales.
+5. Se mantiene el rango de nodos `mrn` de 3 a 13 y el formato `HIN <mrn>mrn <Y>Ymrn`.
+
+Nota: la lectura de «esta estrategia y esta» se tomó como las recomendaciones sobre `Ymrn` (rango y bandas, y el orden de trabajo 1-2). Si «esta» era otra cosa, corregir aquí.

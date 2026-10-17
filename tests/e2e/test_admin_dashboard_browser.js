@@ -322,6 +322,10 @@ async function enter(port) {
       await page.getByRole('heading', { name: 'Red neuronal', exact: true }).waitFor();
       await page.locator('hashcod-neural-viewer svg').waitFor({ timeout: 10000 });
       assert.equal(await page.locator('.hadm-sess-stat').count(), 3, label + ': three counter cards (steps, clean, dropped sessions)');
+      // /api/neural/estado must load without a platform period (the admin session never opens one via "Entrar Gratis"): the state cards must
+      // show real numbers, not the loading dash, and no "no se pudo leer" error — regression check for the platform-period guard above.
+      await page.waitForFunction(() => ![...document.querySelectorAll('.hadm-sess-stat .hadm-stat-value')].some(n => n.textContent.trim() === '—'), null, { timeout: 10000 });
+      assert.equal(await page.getByText('No se pudo leer el estado').count(), 0, label + ': /api/neural/estado must not require a platform period for the admin');
       assert.equal(await page.locator('[data-testid="neural-health-alert"]').count(), 0, 'no false health alert on a fresh, untrained network');
       const neuralOverflow = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
       assert(neuralOverflow[0] <= neuralOverflow[1], label + ': no horizontal scroll in Red neuronal ' + neuralOverflow);

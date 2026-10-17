@@ -117,3 +117,27 @@ Lectura: el rango de expresión solo limita cuando `Y` es bajo (con `Y ≤ 0,25`
 
 #### Estado (2026-10-17): el constructor básico ya existe
 Autorizado por el propietario el diseño de `Ymrn` (aprende + expresa). Construido: `hin-lib.php` (nombre, topología de 3 a 13 nodos, matemática, `Y`, paquete y validación), `scripts/hin-build.php`, `tests/security/test-hin.php` y el paquete de ejemplo `packages/hin/HIN-6mrn-1Ymrn.hin.json` (documentado en `NEURAL_NET.md`). Sin firma ML-DSA-87, sin interfaz y sin cargarlo en la plataforma todavía. Siguiente: Fase 0 (visor en el admin) y que el visor dibuje cualquier paquete HIN.
+
+## Fecha de lanzamiento anunciada: 16 de diciembre de 2026
+El propietario anunció en las redes de la plataforma que la **venta de mini redes neuronales estará disponible el 16-dic-2026** (60 días desde el 17-oct-2026). Es un compromiso público: lo que se prometa en los anuncios debe estar construido y probado para esa fecha, o el alcance se recorta, no la honestidad.
+
+### Alcance mínimo para vender ese día (propuesta, pendiente de OK)
+Lo imprescindible, en orden:
+1. **Catálogo corto y real:** 2-3 productos definidos (red vacía de muestra gratuita, plantilla con perfil y guía, paquete). Decidir contenido y precios con una preventa pequeña (ver «Precios» más abajo).
+2. **Entrega del archivo:** el comprador recibe su `.hin.json` válido (`hinValidate`) tras el pago, y puede comprobarlo.
+3. **Cobro:** la vía manual (WhatsApp + confirmación del administrador + código/entrega) sirve para las primeras ventas con volumen bajo; el cobro automático con webhook firmado queda como siguiente paso, no como requisito del día 1 si se asume el trabajo manual.
+4. **Ficha honesta:** qué mide, cómo se entrena y límites; sin promesas de predicción ni de mejora de resultados.
+5. **Términos y privacidad** para compradores (qué se vende, licencia de uso, reembolsos, qué datos se usan).
+6. **Algo que ver y usar:** el visor de la red (Fase 0) y, mejor, el entrenamiento con los datos del propio comprador, que es donde está el valor.
+7. **Firma ML-DSA-87** del paquete si se quiere que sea verificable (puede esperar si no hay tiempo).
+
+### Calendario de referencia (hacia atrás desde el 16-dic)
+- **hasta 31-oct:** Fase 0 (visor en el admin) y visor de paquetes HIN; decidir catálogo y perfiles.
+- **noviembre, 1.ª quincena:** entrenamiento con datos propios del usuario (red por usuario, con consentimiento y borrado); perfiles de entradas.
+- **noviembre, 2.ª quincena:** entrega de archivos y vista del comprador; términos y privacidad; preventa con 5-10 personas para fijar precios.
+- **1-12 dic:** pruebas de punta a punta, ficha y textos, revisión de seguridad, ensayo de compra completa con una cuenta de prueba.
+- **13-15 dic:** congelar alcance, desplegar, comprobar en producción.
+- **16 dic:** apertura de ventas. Si algo crítico no está listo, **abrir con alcance reducido y decirlo**.
+
+### Precios (hipótesis, sin datos de mercado)
+Red vacía suelta 0-5 US$ (regalo para atraer); plantilla con propósito 5-15 US$; paquete 20-35 US$ (aquí cabe 34 US$); o incluido en Pro. Medir con preventa antes de fijar.

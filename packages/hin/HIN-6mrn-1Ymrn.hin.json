@@ -1,0 +1,251 @@
+{
+    "format": "hin-1",
+    "name": "HIN 6mrn 1Ymrn",
+    "file": "HIN-6mrn-1Ymrn",
+    "mrn": 6,
+    "Ymrn": 1,
+    "band": "rápido",
+    "capacity": {
+        "learns": 1,
+        "expresses": 5,
+        "nodes": 6,
+        "edges": 12,
+        "regions": 7,
+        "params_total": 14,
+        "params_used": 13
+    },
+    "topology": {
+        "nodes": [
+            {
+                "id": 0,
+                "x": 200,
+                "y": 20,
+                "code": "N0",
+                "label": "Errores"
+            },
+            {
+                "id": 1,
+                "x": 40,
+                "y": 260,
+                "code": "N1",
+                "label": "Latencia"
+            },
+            {
+                "id": 2,
+                "x": 360,
+                "y": 260,
+                "code": "N2",
+                "label": "Editor"
+            },
+            {
+                "id": 3,
+                "x": 200,
+                "y": 180,
+                "code": "N3",
+                "label": "Ejecuciones"
+            },
+            {
+                "id": 4,
+                "x": 146.7,
+                "y": 153.3,
+                "code": "N4",
+                "label": "Despliegue"
+            },
+            {
+                "id": 5,
+                "x": 200,
+                "y": 233.3,
+                "code": "N5",
+                "label": "Cierre"
+            }
+        ],
+        "edges": [
+            [
+                0,
+                1
+            ],
+            [
+                0,
+                2
+            ],
+            [
+                1,
+                2
+            ],
+            [
+                0,
+                3
+            ],
+            [
+                1,
+                3
+            ],
+            [
+                2,
+                3
+            ],
+            [
+                0,
+                4
+            ],
+            [
+                1,
+                4
+            ],
+            [
+                3,
+                4
+            ],
+            [
+                1,
+                5
+            ],
+            [
+                2,
+                5
+            ],
+            [
+                3,
+                5
+            ]
+        ],
+        "regions": [
+            {
+                "key": "R1",
+                "cycle": [
+                    0,
+                    1,
+                    4
+                ],
+                "cx": 128.9,
+                "cy": 144.4
+            },
+            {
+                "key": "R2",
+                "cycle": [
+                    1,
+                    2,
+                    5
+                ],
+                "cx": 200,
+                "cy": 251.1
+            },
+            {
+                "key": "R3",
+                "cycle": [
+                    2,
+                    0,
+                    3
+                ],
+                "cx": 253.3,
+                "cy": 153.3
+            },
+            {
+                "key": "R4",
+                "cycle": [
+                    1,
+                    3,
+                    4
+                ],
+                "cx": 128.9,
+                "cy": 197.8
+            },
+            {
+                "key": "R5",
+                "cycle": [
+                    3,
+                    0,
+                    4
+                ],
+                "cx": 182.2,
+                "cy": 117.8
+            },
+            {
+                "key": "R6",
+                "cycle": [
+                    2,
+                    3,
+                    5
+                ],
+                "cx": 253.3,
+                "cy": 224.4
+            },
+            {
+                "key": "R7",
+                "cycle": [
+                    3,
+                    1,
+                    5
+                ],
+                "cx": 146.7,
+                "cy": 224.4
+            }
+        ]
+    },
+    "inputs": [
+        {
+            "key": "errores",
+            "label": "Errores",
+            "kind": "ln01",
+            "cap": 50
+        },
+        {
+            "key": "latencia_ms",
+            "label": "Latencia",
+            "kind": "div",
+            "cap": 5000
+        },
+        {
+            "key": "acciones",
+            "label": "Editor",
+            "kind": "ln01",
+            "cap": 2000
+        },
+        {
+            "key": "ejecuciones",
+            "label": "Ejecuciones",
+            "kind": "ln01",
+            "cap": 50
+        },
+        {
+            "key": "minutos_desde_deploy",
+            "label": "Despliegue",
+            "kind": "recency",
+            "cap": 60
+        }
+    ],
+    "params": {
+        "w": [
+            1.331749,
+            0.907305,
+            0.059204,
+            -1.057924,
+            2.227274,
+            1
+        ],
+        "v": [
+            -1.628534,
+            -0.024733,
+            -0.303243,
+            -1.129834,
+            -1.520196,
+            0.374111,
+            -0.083709
+        ],
+        "b": 0.842861
+    },
+    "training": {
+        "source": "sintético: sesiones inventadas de scripts/neural-sim.php, no datos reales",
+        "sessions": 1500,
+        "seed": 1,
+        "eval_synthetic": {
+            "test_sessions": 600,
+            "loss_before": 0.7625,
+            "loss_after": 0.5662,
+            "auc_before": 0.349,
+            "auc_after": 0.743
+        },
+        "steps": 1500
+    },
+    "signature": null
+}

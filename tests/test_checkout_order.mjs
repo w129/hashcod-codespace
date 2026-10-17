@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { AFFILIATE_PARTNERS, checkoutOrder, parseOrderMessage, partnerDiscount } from '../center-empty-state-build/checkout-data.js';
-const RAILWAY = AFFILIATE_PARTNERS.find(p => p.key === 'railway'), MONDAY = AFFILIATE_PARTNERS.find(p => p.key === 'monday'), ELEVENLABS = AFFILIATE_PARTNERS.find(p => p.key === 'elevenlabs');
+const RAILWAY = AFFILIATE_PARTNERS.find(p => p.key === 'railway'), MONDAY = AFFILIATE_PARTNERS.find(p => p.key === 'monday'), ELEVENLABS = AFFILIATE_PARTNERS.find(p => p.key === 'elevenlabs'), HIGGSFIELD = AFFILIATE_PARTNERS.find(p => p.key === 'higgsfield');
 const ELEVENLABS_PRO = ELEVENLABS.plans.find(p => p.key === 'pro');
 
 const reference = '11111111-1111-4111-8111-111111111111';
@@ -72,6 +72,16 @@ for (const [yearly, expected] of [[false, 20], [true, 192]]) {
   // All three at once: 15% + 15% + 20% (Pro) = 50%, no cap involved, matches the sum exactly.
   const three = checkoutOrder({ reference, rd: false, partners: { railway: true, monday: true, elevenlabs: 'pro' } });
   assert.equal(three.total, 10, '15% + 15% + 20% = 50%, the plain sum with no cap');
+
+  // Higgsfield: flat 10% (Bronze tier, the owner's confirmed starting rate), same shape as Railway/monday.com, stacks with the others.
+  const higgsfield = checkoutOrder({ reference, rd: false, partners: { higgsfield: true } });
+  assert.equal(higgsfield.total, 20 * (1 - HIGGSFIELD.discount));
+  assert.equal(higgsfield.amount, 'US$18.00');
+  assert.match(new URL(higgsfield.href).searchParams.get('text'), /Descuento Higgsfield AI \(10%\): solicitado, pendiente de verificar en el panel de afiliados de Higgsfield AI/);
+  assert.deepEqual(parseOrderMessage(new URL(higgsfield.href).searchParams.get('text')).partners, { higgsfield: true });
+  // All four at once: 15% + 15% + 20% + 10% = 60%, no cap.
+  const four = checkoutOrder({ reference, rd: false, partners: { railway: true, monday: true, elevenlabs: 'pro', higgsfield: true } });
+  assert.equal(four.total, 8, '15% + 15% + 20% + 10% = 60%, the plain sum with no cap');
 }
 for (const cedula of ['', '0011234567']) {
   const order = checkoutOrder({ cedula });

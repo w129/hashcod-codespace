@@ -35,6 +35,9 @@ export const AFFILIATE_PARTNERS = Object.freeze([
       { key: 'business', label: 'Business · US$990/mes', discount: 0.40 },
       { key: 'enterprise', label: 'Enterprise', discount: 0.40 },
     ]) },
+  // Flat at 10%: the owner's Higgsfield affiliate panel confirms Bronze tier (the starting tier). It rises with cumulative referral revenue
+  // (Silver 12% at $2,500+, Gold 15% at $5,000+, Platinum 20% at $25,000+, Diamond 25% at $100,000+); update this once a higher tier is reached.
+  { key: 'higgsfield', label: 'Higgsfield AI', discount: 0.10, url: 'https://higgsfield.ai?fpr=emil-enmanuel-16e9e8', verifyWhere: 'el panel de afiliados de Higgsfield AI' },
 ]);
 
 /** The partner's own rate: `discount` for a flat partner, or the matching plan's `discount` for a tiered one (0 / not found if no plan or unknown). */

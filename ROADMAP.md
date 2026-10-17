@@ -54,6 +54,14 @@ Reglas que valen para todo lo de aquí: las secciones 1-11 de `AGENTS.md` (segur
 - Requisitos que no son de la red: cobro automático y pagos a vendedores con proveedor de pagos, impuestos y términos para vendedores, propiedad intelectual, moderación de fichas y reseñas, soporte y reembolsos.
 - Paquetes de terceros: solo datos, tamaño acotado, firmados y revisados; sin datos privados dentro.
 
+### 1.8 Nombre y nomenclatura: HIN
+La mini red neuronal se llama **HIN** (Hashcod Integral Net). El nombre completo de cada red lleva sus cualidades, p. ej. propuesta del propietario: `HIN N10 0.8mrn 2Ymrn`.
+
+- **Pendiente de confirmar** qué significan `0.8` y `2Y` (no se asumen). `mrn` = «mini red neuronal». `N10` se interpreta como **10 nodos** (N0–N9), lo que resolvería la decisión de 9 o 10 nodos de 1.3: confirmar. La red actual sería `N9`.
+- **Propuesta de forma canónica** (sin espacios, apta para archivos y rutas; el nombre de pantalla puede llevar espacios y puntos medios): `HIN-N<nodos>-F<caras>-<perfil>-v<versión>`. Ejemplos: `HIN-N9-F8-base-v1` (la actual), `HIN-N10-F9-prog-v1`.
+- Solo cualidades **estructurales y verificables** van en el nombre: nodos (`N`), aristas/caras (`E`/`F`, se pueden calcular y comprobar con Euler), perfil, versión. Un número de **calidad** (p. ej. acierto o AUC) **no** va en el nombre: es una afirmación que cambia con los datos y vendería una promesa. Va en los metadatos firmados del `.hcnet` con cómo se midió (conjunto de prueba, tamaño, fecha).
+- El nombre se **deriva** del contenido del paquete y se valida al cargarlo (si el nombre dice N10 y el grafo tiene otro número de nodos, se rechaza).
+
 ---
 
 ## 2. Acceso de agentes de IA

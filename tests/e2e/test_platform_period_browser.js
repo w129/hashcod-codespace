@@ -77,7 +77,7 @@ async function run() {
       assert.equal(await checkout.locator('.hco-pricing strong').textContent(), 'US$13.00', '15% Railway + 20% ElevenLabs Pro stack to 35%');
       assert.match(await message(), /Descuento Railway/); assert.match(await message(), /Descuento ElevenLabs Pro/); assert.match(await message(), /Total: US\$13\.00/);
       await checkout.getByRole('checkbox', { name: /Ya me suscribí a monday\.com/ }).check();
-      assert.equal(await checkout.locator('.hco-pricing strong').textContent(), 'US$10.00', '15% Railway + 15% monday.com + 20% ElevenLabs Pro cap exactly at 50%');
+      assert.equal(await checkout.locator('.hco-pricing strong').textContent(), 'US$10.00', '15% Railway + 15% monday.com + 20% ElevenLabs Pro = 50%, no cap');
       assert.match(await message(), /Descuento monday\.com/);
       await checkout.getByRole('checkbox', { name: /Ya me suscribí a monday\.com/ }).uncheck();
       await checkout.locator('#hco-plan-elevenlabs').selectOption('');

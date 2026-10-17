@@ -14,7 +14,8 @@ export function formatUsd(value, decimals = 0) {
 
 // A visitor who already subscribed to one of these through Hashcod's referral link may ask for the discount here; it is only a REQUEST, written into
 // the WhatsApp message for the advisor to verify in that programme's own dashboard (none of them offers an API to confirm a signup automatically)
-// before issuing the code. Discounts from more than one partner add up, capped at MAX_PARTNER_DISCOUNT so stacking never gives the plan away.
+// before issuing the code. Discounts from more than one partner add up with no cap: each partner's commission comes from the referred person's own
+// spending on that partner's platform, independent of what Hashcod charges here, so stacking never costs Hashcod more than the partners already pay it.
 // A partner is either flat (`discount`, one checkbox) or tiered (`plans`, a dropdown): the discount then depends on which plan the visitor is on,
 // because the commission Hashcod earns from that partner scales with it too. ElevenLabs tiers below are sized against third-party-reported prices
 // (not confirmed on elevenlabs.io) and its 22%/12-month commission: Free $0 (no paid plan, no commission), Starter $6, Creator $22, Pro $99,
@@ -35,7 +36,6 @@ export const AFFILIATE_PARTNERS = Object.freeze([
       { key: 'enterprise', label: 'Enterprise', discount: 0.40 },
     ]) },
 ]);
-export const MAX_PARTNER_DISCOUNT = 0.5;
 
 /** The partner's own rate: `discount` for a flat partner, or the matching plan's `discount` for a tiered one (0 / not found if no plan or unknown). */
 export function partnerDiscount(partner, value) {
@@ -55,7 +55,7 @@ export function checkoutOrder({ yearly = false, rd = true, cedula = '', fiscal =
   const identity = formatCedula(cedula);
   const plan = yearly ? PLAN_PRICES.yearly : PLAN_PRICES.monthly;
   const active = AFFILIATE_PARTNERS.filter(p => partners[p.key] && partnerDiscount(p, partners[p.key]) > 0);
-  const discountRate = Math.min(MAX_PARTNER_DISCOUNT, active.reduce((sum, p) => sum + partnerDiscount(p, partners[p.key]), 0));
+  const discountRate = active.reduce((sum, p) => sum + partnerDiscount(p, partners[p.key]), 0);
   const total = discountRate > 0 ? Math.round(plan * (1 - discountRate) * 100) / 100 : plan;
   const planAmount = formatUsd(plan, 2), amount = formatUsd(total, 2);
   const valid = !rd || identity.replace(/\D/g, '').length === 11;

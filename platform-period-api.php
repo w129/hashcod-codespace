@@ -3,6 +3,7 @@ declare(strict_types=1);
 define('HCS_LIBRARY_ONLY', true);
 require_once __DIR__ . '/hashcod-shared-cloud.php';
 require_once __DIR__ . '/platform-period-lib.php';
+require_once __DIR__ . '/account-pro-lib.php';
 
 $method = strtoupper((string)($_SERVER['REQUEST_METHOD'] ?? 'GET'));
 if (!in_array($method, ['GET', 'POST'], true)) hcsJson(['ok' => false, 'error' => 'Method not allowed.'], 405);
@@ -42,6 +43,15 @@ if (!in_array($data['state'] ?? '', ['choose', 'active', 'expired'], true) || !i
 $accountTrialEnds = hashcodAuthTrialEnds();
 if ($accountTrialEnds !== null && isset($data['subscription']) && is_array($data['subscription'])) {
     $data['subscription']['trial'] = ['active' => $accountTrialEnds > time(), 'endsAt' => $accountTrialEnds];
+}
+// Pro granted by an administrator to this account: Pro on every device, whatever the browser's payment reference says.
+$authSession = hashcodAuthRequired() ? hashcodAuthSession() : null;
+$accountPro = $authSession !== null ? accountProEnds($authSession['uid']) : null;
+if ($accountPro !== null) {
+    if (!isset($data['subscription']) || !is_array($data['subscription'])) $data['subscription'] = [];
+    $edgeEnds = ($data['subscription']['tier'] ?? '') === 'pro' && is_int($data['subscription']['expiresAt'] ?? null) ? $data['subscription']['expiresAt'] : 0;
+    $data['subscription']['tier'] = 'pro';
+    $data['subscription']['expiresAt'] = max($edgeEnds, $accountPro);
 }
 // A delayed 'choose' status must not overwrite an accepted cookie in another tab.
 if ($method === 'POST' || !$forward['token'] || $data['state'] !== 'choose') mldsaCookie('hashcod_platform_period_v1', mldsaSeal([

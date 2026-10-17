@@ -37,6 +37,7 @@ const stub = http.createServer((req, res) => {
   if (one && req.headers.apikey === SERVICE_KEY) {
     const at = users.findIndex(u => u.id === one[1]);
     if (at < 0) { res.writeHead(404); return res.end('{}'); }
+    if (req.method === 'PUT') { let b = ''; req.on('data', c => { b += c; }); req.on('end', () => { users[at].app_metadata = JSON.parse(b).app_metadata; res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(users[at])); }); return; }
     if (req.method === 'DELETE') { users.splice(at, 1); res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end('{}'); }
     res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify(users[at]));
   }
@@ -102,7 +103,7 @@ async function enter(port) {
     assert.equal(listed.ok, true); assert.equal(listed.total, expected.total);
     assert.equal(listed.accounts[0].email, 'person0@example.com', 'the newest account comes first (stack order)');
     const times = listed.accounts.map(a => a.createdAt); assert.deepEqual(times, [...times].sort((a, b) => b - a), 'ordered newest to oldest');
-    assert.deepEqual(Object.keys(listed.accounts[0]), ['id', 'email', 'provider', 'createdAt', 'lastSignIn', 'confirmed', 'banned']);
+    assert.deepEqual(Object.keys(listed.accounts[0]), ['id', 'email', 'provider', 'createdAt', 'lastSignIn', 'confirmed', 'banned', 'pro']);
     assert(!JSON.stringify(listed).includes('never-leave-the-server') && !JSON.stringify(listed).includes('encrypted'), 'no password hash ever leaves the server');
     // sessions: closed without the ticket, counts and dates from each account's own history, nothing else
     assert.equal((await call(port, 'GET', '/api/admin/sessions', undefined, same)).status, 403, 'the sessions API is closed without the ticket');
@@ -127,7 +128,7 @@ async function enter(port) {
     for (const [label, width, height, upstream, upstreamCookie] of [['desktop', 1440, 900, port, cookie], ['phone', 390, 844, port, cookie], ['down', 1280, 800, downPort, downCookie]]) {
       const ctx = await browser.newContext({ viewport: { width, height } });
       const page = await ctx.newPage();
-      page.on('console', m => { if (m.type() === 'error' && !(label === 'down' && /503/.test(m.text()))) problems.push(label + ': ' + m.text()); });
+      page.on('console', m => { if (m.type() === 'error' && !(label === 'down' && /503/.test(m.text())) && !/status of 403/.test(m.text())) problems.push(label + ': ' + m.text()); });   // 403s come from the refused-key check in Suscripciones, which is meant to fail
       page.on('pageerror', e => problems.push(label + ' pageerror: ' + e.message));
       // Chromium refuses __Host- cookies on plain http: the document and the stats call are forwarded server-side WITH the admin ticket, headers (CSP) intact
       await page.route('**/hashcod-admin', async route => {
@@ -227,6 +228,41 @@ async function enter(port) {
       assert.equal(await page.locator('.hadm-feed-email', { hasText: 'person3@' }).count() >= 1 && await page.locator('.hadm-feed-email', { hasText: 'person4@' }).count() === 0, true, 'the search filters the feed');
       const sessOverflow = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
       assert(sessOverflow[0] <= sessOverflow[1], label + ': no horizontal scroll in Sesiones ' + sessOverflow);
+      // Negocio > Suscripciones: assign Pro to an existing account, see it listed, take it away; payments and requests keep their key gate
+      if (width < 992) await page.getByRole('button', { name: 'Abrir o cerrar el menú' }).click();
+      await page.getByRole('button', { name: /Negocio/ }).click();
+      await page.locator('.hadm-sub-link', { hasText: 'Suscripciones' }).click();
+      await page.getByRole('heading', { name: 'Asignar Pro a una cuenta' }).waitFor();
+      const assign = page.getByRole('button', { name: 'Asignar Pro', exact: true });
+      assert.equal(await assign.isDisabled(), true, 'assigning needs an account first');
+      await page.getByPlaceholder('Escribe al menos 2 letras del correo').fill('person21@');
+      await page.locator('.hadm-pick button', { hasText: 'person21@example.com' }).click();
+      await page.locator('.hadm-plan', { hasText: 'A medida' }).click();
+      await page.getByLabel('Días (1 a 3650)').fill('0');
+      assert.equal(await assign.isDisabled(), true, 'custom days must be 1 to 3650');
+      await page.getByLabel('Días (1 a 3650)').fill('45');
+      await assign.click();
+      await page.getByText('Pro asignado a person21@example.com').waitFor({ timeout: 10000 });
+      const granted = users.find(u => u.email === 'person21@example.com').app_metadata.hashcod_pro;
+      assert(granted && Math.abs(granted.until - (Date.now() / 1000 + 45 * 86400)) < 120 && granted.plan === 'custom', 'the grant is saved in the account (' + JSON.stringify(granted) + ')');
+      assert.equal(users.find(u => u.email === 'person21@example.com').app_metadata.provider, 'github', 'the rest of app_metadata is kept');
+      const proRow = page.locator('[data-testid="pro-row"]', { hasText: 'person21@example.com' });
+      await proRow.waitFor();
+      if (shots) await page.screenshot({ path: path.join(shots, `admin-suscripciones-${label}.png`) });
+      await proRow.getByRole('button', { name: /Quitar Pro/ }).click();
+      await proRow.getByRole('button', { name: 'Confirmar' }).click();
+      await page.getByText('Pro quitado a person21@example.com').waitFor({ timeout: 10000 });
+      assert.equal(users.find(u => u.email === 'person21@example.com').app_metadata.hashcod_pro, undefined, 'the grant is removed');
+      await page.waitForFunction(() => document.querySelectorAll('[data-testid="pro-row"]').length === 0, null, { timeout: 10000 });   // the list reloads after the notice
+      for (const tab of ['Pagos', 'Solicitudes']) {
+        await page.getByRole('tab', { name: tab }).click();
+        await page.getByLabel('Clave del área privada').fill('wrong-key');
+        await page.getByRole('button', { name: 'Validar acceso' }).click();
+        await page.locator('.hadm-sub-card [role="alert"]').waitFor({ timeout: 10000 });
+        assert((await page.locator('.hadm-sub-card [role="alert"]').textContent()).length > 5, tab + ': a refused key shows a message');
+      }
+      const subOverflow = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+      assert(subOverflow[0] <= subOverflow[1], label + ': no horizontal scroll in Suscripciones ' + subOverflow);
       if (width < 992) await page.getByRole('button', { name: 'Abrir o cerrar el menú' }).click();
       await page.locator('.hadm-menu-link', { hasText: 'Panel' }).click();
       await page.getByRole('heading', { name: 'Usuarios registrados' }).waitFor();

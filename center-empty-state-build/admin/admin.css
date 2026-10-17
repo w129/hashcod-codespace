@@ -221,3 +221,37 @@ body { margin: 0; background: #f2f2f2; }
 .hadm-sess .hadm-password-note { margin-top: 12px; }
 @media (min-width: 640px) { .hadm-sess-summary { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 560px) { .hadm-sess-count { width: 84px; } .hadm-pad-sm, .hadm-dates { margin-left: 0; } .hadm-sess-item [data-slot="accordion-trigger"] { padding-left: 12px; padding-right: 12px; } .hadm-sess-row .hadm-acct-avatar { display: none; } }
+
+/* subscriptions view */
+.hadm-sub-view { width: 100%; max-width: 860px; }
+.hadm-tabs--page { grid-template-columns: repeat(3, 1fr); margin-bottom: 16px; background: #fff; border: 1px solid var(--hadm-line); border-radius: 14px; overflow: hidden; }
+.hadm-sub-stack { display: grid; gap: 16px; }
+.hadm-sub-card { padding: 18px; }
+.hadm-sub-card h2 { margin: 0 0 2px; font-size: 16px; }
+.hadm-sub-card > .hadm-note { margin: 0 0 12px; }
+.hadm-form { display: grid; gap: 12px; }
+.hadm-field { display: grid; gap: 5px; font-size: 13px; font-weight: 500; color: var(--hadm-ink-2); }
+.hadm-field input, .hadm-field select, .hadm-field textarea, .hadm-select { width: 100%; min-height: 42px; padding: 8px 12px; border: 1px solid var(--hadm-line-2); border-radius: 10px; background: #fff; color: var(--hadm-ink); font: inherit; }
+.hadm-field input:focus-visible, .hadm-field select:focus-visible, .hadm-field textarea:focus-visible, .hadm-select:focus-visible { outline: 2px solid var(--hadm-brand); outline-offset: 1px; }
+.hadm-select { width: auto; min-width: 150px; flex: none; }
+.hadm-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.hadm-inline { margin: 10px 0 0; }
+.hadm-pick { margin: -4px 0 0; padding: 4px; list-style: none; border: 1px solid var(--hadm-line-2); border-radius: 10px; }
+.hadm-pick button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; padding: 6px 10px; border: 0; border-radius: 8px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.hadm-pick button:hover, .hadm-pick button:focus-visible { background: #f1f1f1; }
+.hadm-plans { display: grid; gap: 8px; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 0; border: 0; }
+.hadm-plans legend { margin-bottom: 6px; padding: 0; font-size: 13px; font-weight: 500; color: var(--hadm-ink-2); }
+.hadm-plan { position: relative; display: grid; gap: 1px; padding: 10px 12px; border: 1px solid var(--hadm-line-2); border-radius: 12px; background: #fff; cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; }
+.hadm-plan input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.hadm-plan small { color: var(--hadm-ink-3); font-size: 11.5px; }
+.hadm-plan[data-on="true"] { background: var(--hadm-brand); border-color: var(--hadm-brand); color: #fff; }
+.hadm-plan[data-on="true"] small { color: #d4d4d4; }
+.hadm-plan:focus-within { outline: 2px solid var(--hadm-brand); outline-offset: 2px; }
+.hadm-acct--flush { padding-left: 0; padding-right: 0; }
+.hadm-code { display: grid; gap: 8px; margin-top: 14px; padding: 14px; border: 1px solid var(--hadm-line-2); border-radius: 12px; background: #fafafa; }
+.hadm-code-value { font: 700 30px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .18em; }
+a.hadm-btn { text-decoration: none; color: inherit; }
+a.hadm-btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
+.hadm-req-list { margin: 0; padding: 0; list-style: none; }
+.hadm-req { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--hadm-line); }
+@media (max-width: 560px) { .hadm-plans { grid-template-columns: 1fr; } .hadm-req { flex-direction: column; align-items: stretch; } .hadm-select { width: 100%; } .hadm-tab { font-size: 13px; } }

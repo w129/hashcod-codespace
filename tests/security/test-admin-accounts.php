@@ -20,7 +20,7 @@ check($rows[0]['provider'] === 'github' && $rows[1]['provider'] === 'email', 'pr
 check($rows[1]['banned'] === true && $rows[0]['banned'] === false, 'a ban in the future is shown');
 check($rows[2]['confirmed'] === true && $rows[0]['confirmed'] === false, 'confirmation shown');
 check($rows[0]['lastSignIn'] === $now - 30 && $rows[1]['lastSignIn'] === null, 'last sign-in');
-check(array_keys($rows[0]) === ['id', 'email', 'provider', 'createdAt', 'lastSignIn', 'confirmed', 'banned'], 'only the intended fields');
+check(array_keys($rows[0]) === ['id', 'email', 'provider', 'createdAt', 'lastSignIn', 'confirmed', 'banned', 'pro'], 'only the intended fields');
 $text = json_encode($rows);
 check(!str_contains($text, 'secret') && !str_contains($text, 'encrypted') && !str_contains($text, 'private'), 'no password hash or metadata leaks');
 check(adminAccountsValidId($id(7)) && !adminAccountsValidId('x') && !adminAccountsValidId(null) && !adminAccountsValidId($id(7) . 'x') && !adminAccountsValidId('ABCDEFAB-0000-4000-8000-000000000007'), 'ids must be lowercase uuids');

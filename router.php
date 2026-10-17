@@ -48,7 +48,7 @@ if ($bootstrapSyncPath === '/api/platform-subscription') {
     exit;
 }
 // Only entrance proofs and runtime security configuration may precede selection.
-$periodBootstrapRoute = in_array($bootstrapSyncPath, ['/api/code-access', '/api/mldsa-access', '/api/pqc-actions', '/api/admin-device/status', '/api/admin-device/key-challenge', '/api/admin-device/key', '/api/admin/user-stats', '/api/admin/accounts', '/api/admin/account-delete', '/api/admin/sessions', '/api/cloudflare/turnstile/config', '/api/hashcod-builder-review'], true)   // the builder's review link is its own credential: no platform period
+$periodBootstrapRoute = in_array($bootstrapSyncPath, ['/api/code-access', '/api/mldsa-access', '/api/pqc-actions', '/api/admin-device/status', '/api/admin-device/key-challenge', '/api/admin-device/key', '/api/admin/user-stats', '/api/admin/accounts', '/api/admin/account-delete', '/api/admin/sessions', '/api/admin/pro-grant', '/api/admin/pro-revoke', '/api/cloudflare/turnstile/config', '/api/hashcod-builder-review'], true)   // the builder's review link is its own credential: no platform period
     // Public verification of printed constancias (QR / hcod verify) must work for anyone, without a platform period.
     || preg_match('~^/api/constancia/public/HC-\d{4}-\d{6}(?:\.cod)?$~', $bootstrapSyncPath) === 1
     || $bootstrapSyncPath === '/api/constancia/ledger-head'   // public ledger anchor: anyone can verify it without this server
@@ -278,6 +278,21 @@ if (in_array($uri, ['/api/admin/accounts', '/api/admin/account-delete'], true)) 
     }
     http_response_code(405);
     echo json_encode(['ok' => false, 'error' => 'Método no permitido']);
+    exit;
+}
+
+// Pro on existing accounts: assign (plan/duration) or revoke. adminRequire() above already demands the admin ticket.
+if (in_array($uri, ['/api/admin/pro-grant', '/api/admin/pro-revoke'], true) && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+    require_once __DIR__ . '/admin-pro-lib.php';
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store, private');
+    $raw = file_get_contents('php://input', false, null, 0, 4097);
+    $in = is_string($raw) && strlen($raw) <= 4096 ? json_decode($raw, true) : null;
+    if (!is_array($in)) $out = ['ok' => false, 'status' => 400, 'error' => 'Solicitud no válida.'];
+    elseif ($uri === '/api/admin/pro-grant') $out = adminProGrant((string)($in['id'] ?? ''), (string)($in['email'] ?? ''), $in['plan'] ?? null, $in['days'] ?? null);
+    else $out = adminProRevoke((string)($in['id'] ?? ''), (string)($in['email'] ?? ''));
+    http_response_code($out['status']);
+    echo json_encode(['ok' => $out['ok']] + ($out['ok'] ? (isset($out['pro']) ? ['pro' => $out['pro']] : []) : ['error' => $out['error']]), JSON_UNESCAPED_UNICODE);
     exit;
 }
 

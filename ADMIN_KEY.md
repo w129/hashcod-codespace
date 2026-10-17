@@ -58,3 +58,14 @@ Menú **Usuarios › Sesiones** (`#sesiones`): cuántas veces entró cada cuenta
 - **Actividad reciente:** las últimas 100 entradas de todas las cuentas, agrupadas por día. Hay buscador por correo.
 - **De dónde sale:** cada inicio de sesión con credenciales (contraseña, GitHub, o el que cierra el alta/recuperación) lo anota `hashcodAuthRecordLogin()` en el propio usuario de Supabase (`app_metadata.hashcod_logins`: contador exacto + las últimas 30 entradas con hora y método). No hay tabla nueva y sobrevive a los despliegues. Es de mejor esfuerzo: si Supabase tarda o falla, el inicio de sesión no se bloquea (cuesta como mucho unos segundos más).
 - **Límites honestos:** el registro empieza cuando se despliega este cambio. De las cuentas anteriores Supabase solo recuerda la última entrada, y así se muestra («sin registro»). Se anota el inicio de sesión, no cada visita con la sesión ya abierta. API: `GET /api/admin/sessions` (`admin-sessions-lib.php`); no devuelve identificadores ni hashes.
+
+## Negocio › Suscripciones
+
+Tres herramientas en una sola vista (`#suscripciones`):
+
+- **Pro por cuenta.** Se busca una cuenta por correo y se le asigna *Mensual* (30 días), *Anual* (365) o *A medida* (1–3650 días); si ya tenía Pro, el tiempo nuevo se suma al que le quedaba. Se puede quitar con confirmación. Rutas: `POST /api/admin/pro-grant` y `/api/admin/pro-revoke` (ticket de administrador; el correo debe coincidir con el id de la cuenta; cada cambio queda en `data_storage/security/admin-audit.log` con el correo enmascarado). La lista sale de `GET /api/admin/accounts` (campo `pro`).
+- **Dónde se guarda y cómo se aplica.** En `app_metadata.hashcod_pro = {until, plan, by, at}` de la cuenta en Supabase (el usuario no puede escribir `app_metadata`). `platform-period-api.php` lo lee con la clave de servicio (`account-pro-lib.php`, caché de 60 s por instancia) y eleva la suscripción de esa sesión a Pro hasta `until`, en cualquier dispositivo; el cookie del periodo se reescribe en la siguiente carga, así que quitarlo tarda como máximo ese tiempo más una recarga. Requiere `HASHCOD_REQUIRE_LOGIN=1` y la clave de servicio de Supabase (sin ellas no se concede nada).
+- **Pagos** (antes «Administrar pagos»): pegar el pedido de WhatsApp, confirmar el pago recibido y emitir el código de 6 dígitos (`/api/platform-subscription`, con la clave privada de solicitudes).
+- **Solicitudes** (antes «Área privada de solicitudes»): lista de solicitudes de tokenización y cambio de estado (`/api/hashcod-tokenization`).
+
+Pagos y Solicitudes conservan sus protecciones originales: la clave privada y el periodo de plataforma **de este navegador**. Si el administrador aún no entró a la plataforma con «Entrar gratis» en ese navegador, la vista lo dice.

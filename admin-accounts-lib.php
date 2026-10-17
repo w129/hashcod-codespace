@@ -6,6 +6,7 @@ declare(strict_types=1);
 // Every change is written to an append-only audit log (admin address hashed, account id, masked e-mail).
 
 require_once __DIR__ . '/admin-stats-lib.php';
+require_once __DIR__ . '/account-pro-lib.php';
 
 const ADMIN_ACCOUNTS_LIST_MAX = 2000;
 
@@ -41,6 +42,7 @@ function adminAccountsFromUsers(array $users, int $now): array {
             'lastSignIn' => adminStatsTime($u['last_sign_in_at'] ?? null),
             'confirmed' => !empty($u['email_confirmed_at']) || !empty($u['confirmed_at']),
             'banned' => $until !== null && $until > $now,
+            'pro' => accountProFromUser($u, $now),
         ];
     }
     usort($rows, fn($a, $b) => $b['createdAt'] <=> $a['createdAt']);

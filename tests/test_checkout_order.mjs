@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { AFFILIATE_PARTNERS, checkoutOrder, MAX_PARTNER_DISCOUNT, parseOrderMessage, partnerDiscount } from '../center-empty-state-build/checkout-data.js';
-const RAILWAY = AFFILIATE_PARTNERS.find(p => p.key === 'railway'), ELEVENLABS = AFFILIATE_PARTNERS.find(p => p.key === 'elevenlabs');
+const RAILWAY = AFFILIATE_PARTNERS.find(p => p.key === 'railway'), MONDAY = AFFILIATE_PARTNERS.find(p => p.key === 'monday'), ELEVENLABS = AFFILIATE_PARTNERS.find(p => p.key === 'elevenlabs');
 const ELEVENLABS_PRO = ELEVENLABS.plans.find(p => p.key === 'pro');
 
 const reference = '11111111-1111-4111-8111-111111111111';
@@ -60,6 +60,16 @@ for (const [yearly, expected] of [[false, 20], [true, 192]]) {
   // Railway + ElevenLabs Business would be 55%: the safety cap keeps it at 50%.
   const capped = checkoutOrder({ reference, rd: false, partners: { railway: true, elevenlabs: 'business' } });
   assert.equal(capped.total, 20 * (1 - MAX_PARTNER_DISCOUNT));
+
+  // monday.com: flat 15%, same shape as Railway, stacks with the others.
+  const monday = checkoutOrder({ reference, rd: false, partners: { monday: true } });
+  assert.equal(monday.total, 20 * (1 - MONDAY.discount));
+  assert.equal(monday.amount, 'US$17.00');
+  assert.match(new URL(monday.href).searchParams.get('text'), /Descuento monday\.com \(15%\): solicitado, pendiente de verificar en el panel de afiliados de monday\.com/);
+  assert.deepEqual(parseOrderMessage(new URL(monday.href).searchParams.get('text')).partners, { monday: true });
+  // All three at once: 15% + 15% + 20% (Pro) = 50%, exactly at the cap, with no rounding surprise.
+  const three = checkoutOrder({ reference, rd: false, partners: { railway: true, monday: true, elevenlabs: 'pro' } });
+  assert.equal(three.total, 10, 'exactly at MAX_PARTNER_DISCOUNT, no surprise from the cap');
 }
 for (const cedula of ['', '0011234567']) {
   const order = checkoutOrder({ cedula });

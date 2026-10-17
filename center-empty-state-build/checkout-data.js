@@ -21,6 +21,9 @@ export function formatUsd(value, decimals = 0) {
 // Scale $299, Business $990, Enterprise custom (treated like Business). Review these once real commission data comes in.
 export const AFFILIATE_PARTNERS = Object.freeze([
   { key: 'railway', label: 'Railway', discount: 0.15, url: 'https://railway.com?referralCode=SvfQ6F', verifyWhere: 'el panel de referidos de Railway (Earnings)' },
+  // monday.com's own page advertises "up to 100%" of the first year, but that is its top volume tier, not a new affiliate's starting rate; 15%
+  // matches Railway's baseline until the real tier is known.
+  { key: 'monday', label: 'monday.com', discount: 0.15, url: 'https://try.monday.com/fjk6p10uhecr', verifyWhere: 'el panel de afiliados de monday.com' },
   { key: 'elevenlabs', label: 'ElevenLabs', url: 'https://try.elevenlabs.io/cfilfob3rwnw', verifyWhere: 'el panel de afiliados de ElevenLabs (PartnerStack)',
     plans: Object.freeze([
       { key: 'free', label: 'Free', discount: 0 },

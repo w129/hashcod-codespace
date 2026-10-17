@@ -55,10 +55,11 @@ async function run() {
       assert.equal(await checkout.locator('.hco-totals > div').last().textContent(), 'Total a pagar hoyUS$20.00');
       assert.doesNotMatch(await checkout.locator('.hco-summary').textContent(), /US\$2,000|RD\$500/);
       assert.equal(new URL(await pay.getAttribute('href')).pathname, '/18294721257');
-      // Affiliate referral links next to the price (Railway, ElevenLabs): open in a new tab, never change the plan amount or account.
-      const railway = checkout.locator('.hco-railway[href^="https://railway.com"]'), elevenlabs = checkout.locator('.hco-railway[href^="https://try.elevenlabs.io"]');
+      // Affiliate referral links next to the price (Railway, monday.com, ElevenLabs): open in a new tab, never change the plan amount or account.
+      const railway = checkout.locator('.hco-railway[href^="https://railway.com"]'), monday = checkout.locator('.hco-railway[href^="https://try.monday.com"]'), elevenlabs = checkout.locator('.hco-railway[href^="https://try.elevenlabs.io"]');
       assert.equal(await railway.getAttribute('href'), 'https://railway.com?referralCode=SvfQ6F');
       assert.equal(await railway.getAttribute('target'), '_blank'); assert.match(await railway.getAttribute('rel'), /noopener/);
+      assert.equal(await monday.getAttribute('href'), 'https://try.monday.com/fjk6p10uhecr');
       assert.equal(await elevenlabs.getAttribute('href'), 'https://try.elevenlabs.io/cfilfob3rwnw');
       assert.equal(await checkout.locator('.hco-totals > div').last().textContent(), 'Total a pagar hoyUS$20.00');
       // 15% discount per partner, stacking: only a request until an advisor verifies it; the checkboxes update the price and the WhatsApp message.
@@ -75,6 +76,10 @@ async function run() {
       await checkout.locator('#hco-plan-elevenlabs').selectOption('pro');
       assert.equal(await checkout.locator('.hco-pricing strong').textContent(), 'US$13.00', '15% Railway + 20% ElevenLabs Pro stack to 35%');
       assert.match(await message(), /Descuento Railway/); assert.match(await message(), /Descuento ElevenLabs Pro/); assert.match(await message(), /Total: US\$13\.00/);
+      await checkout.getByRole('checkbox', { name: /Ya me suscribí a monday\.com/ }).check();
+      assert.equal(await checkout.locator('.hco-pricing strong').textContent(), 'US$10.00', '15% Railway + 15% monday.com + 20% ElevenLabs Pro cap exactly at 50%');
+      assert.match(await message(), /Descuento monday\.com/);
+      await checkout.getByRole('checkbox', { name: /Ya me suscribí a monday\.com/ }).uncheck();
       await checkout.locator('#hco-plan-elevenlabs').selectOption('');
       await checkout.getByRole('checkbox', { name: /Ya me suscribí a Railway/ }).uncheck();
       assert.equal(await checkout.locator('.hco-totals > div').last().textContent(), 'Total a pagar hoyUS$20.00');

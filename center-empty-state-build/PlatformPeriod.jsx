@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import EntryCheckout from './EntryCheckout';
 import { PlansIcon } from './ProIcons';
-import SubscriptionAdmin from './SubscriptionAdmin';
 import AuthScreen from './AuthScreen';
 import AccountButton from './AccountButton';
 import { usePolicyAccepted } from './policy-consent';
@@ -119,7 +118,6 @@ export default function PlatformPeriod() {
       <button type="button" className="hco-reopen hco-reopen--primary" onClick={() => { setError(''); setOpen(true); }}><PlansIcon />Ver planes de Hashcod Pro</button>
       <p className="hpa-status" role="status"><span className="hpa-dot" aria-hidden="true" />{pro ? `Hashcod Pro activo · 25 solicitudes al mes · hasta ${new Date(period.subscription.expiresAt * 1000).toLocaleDateString()}` : trial ? 'Herramientas disponibles · La primera tokenización, el certificado PSOT y la revisión con IA son de Hashcod Pro.' : 'Modo gratuito · Los beneficios Pro están bloqueados hasta validar tu código.'}</p>
       {auth.required && auth.email && <p className="hpa-account">Cuenta: {auth.email}</p>}
-      {!open && period.state === 'active' && !auth.need && <SubscriptionAdmin />}
     </div>
     {error && !open && <p className="hpa-error" role="alert">{error}</p>}
     {auth.required && auth.email && !auth.need && <AccountButton email={auth.email} onSignOut={signOut} />}

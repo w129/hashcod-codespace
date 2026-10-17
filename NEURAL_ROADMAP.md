@@ -10,7 +10,8 @@ Reglas: las secciones 1-11 de `AGENTS.md` (seguridad, arquitectura, paridad virt
 - 9 nodos (N0–N8), 16 aristas, 8 regiones; `p = σ(b + Σ v_k·tanh(z_k))`, con `z_k` la integral de línea (trapecio) de `w·x` sobre el borde de la cara. Equivale a `z = C·(w ⊙ x)` con `C` (8×9) fija y dispersa que sale de la geometría.
 - 18 parámetros, **17 útiles**: `N8` entra siempre con 0, su peso nunca recibe gradiente.
 - Aprende en línea de las sesiones de la plataforma (global, una sola red). `test-neural-net.php`: 69 comprobaciones OK (71 con PostgreSQL).
-- Sin datos reales comprobados, sin pantalla (el visor `<hashcod-neural-viewer>` existe pero no está montado) y el webhook de GitHub solo funciona si `HASHCOD_NEURAL_WEBHOOK_SECRET` está en Railway.
+- **Pestaña `mrn` del editor de texto (Hashcod Craft)**, ya existente (`wordcraft-build/patches`, `crates/ui-egui/src/mrn.rs`; documentada en `WEB_DESKTOP_PARITY.md`): grupos *Start learning*, *Intermediary process* y *Order* (WhatsApp). Su memoria es solo RAM (texto tecleado, ≤ 20 000 caracteres, nunca guardada ni subida) y **todavía no entrena nada**; no está conectada a esta red HIN. Es el sitio natural donde el usuario vería y manejaría su propia red.
+- Sin datos reales comprobados, sin pantalla de administración (el visor `<hashcod-neural-viewer>` existe pero no está montado) y el webhook de GitHub solo funciona si `HASHCOD_NEURAL_WEBHOOK_SECRET` está en Railway.
 
 ### 1.2 Fase 0 · Ver la red (primero)
 - Montar el visor en el admin: **Seguridad › Red neuronal** (diseño Animate UI, blanco y negro): grafo con las 8 regiones, probabilidad actual, pesos, contadores y evolución.
@@ -55,7 +56,8 @@ Reglas: las secciones 1-11 de `AGENTS.md` (seguridad, arquitectura, paridad virt
 ### 1.8 Nombre y nomenclatura: HIN
 La mini red neuronal se llama **HIN** (Hashcod Integral Net). El nombre completo de cada red lleva sus cualidades, p. ej. propuesta del propietario: `HIN N10 0.8mrn 2Ymrn`.
 
-- **Pendiente de confirmar** qué significan `0.8` y `2Y` (no se asumen). `mrn` = «mini red neuronal». `N10` se interpreta como **10 nodos** (N0–N9), lo que resolvería la decisión de 9 o 10 nodos de 1.3: confirmar. La red actual sería `N9`.
+- **Cualidades de calidad (definidas por el propietario):** el 15-oct-2026 dijo que `mrn` va de 1 a 10 y es **cuántos nodos tiene la red**, y que `Ymrn` va de 0,1 a 2 y es **la velocidad de movimiento de las neuronas**. El 17-oct-2026 lo recordó como «0,1–2 para `mrn` y 0–1 para `Ymrn`». **Las dos versiones no coinciden: pendiente de confirmar cuál vale** (y por tanto qué significan `0.8` y `2Y` en `HIN N10 0.8mrn 2Ymrn`). No se asume ninguna hasta entonces.
+- `mrn` = «mini red neuronal». `N10` se interpreta como **10 nodos** (N0–N9), lo que resolvería la decisión de 9 o 10 nodos de 1.3: confirmar. La red actual sería `N9`.
 - **Propuesta de forma canónica** (sin espacios, apta para archivos y rutas; el nombre de pantalla puede llevar espacios y puntos medios): `HIN-N<nodos>-F<caras>-<perfil>-v<versión>`. Ejemplos: `HIN-N9-F8-base-v1` (la actual), `HIN-N10-F9-prog-v1`.
 - Solo cualidades **estructurales y verificables** van en el nombre: nodos (`N`), aristas/caras (`E`/`F`, se pueden calcular y comprobar con Euler), perfil, versión. Un número de **calidad** (p. ej. acierto o AUC) **no** va en el nombre: es una afirmación que cambia con los datos y vendería una promesa. Va en los metadatos firmados del `.hcnet` con cómo se midió (conjunto de prueba, tamaño, fecha).
 - El nombre se **deriva** del contenido del paquete y se valida al cargarlo (si el nombre dice N10 y el grafo tiene otro número de nodos, se rechaza).

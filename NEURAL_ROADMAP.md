@@ -64,3 +64,25 @@ La mini red neuronal se llama **HIN** (Hashcod Integral Net). El nombre completo
 - **Pendiente de confirmar:** qué es «velocidad» (`Ymrn`, 0,1 a 2): se propone **multiplicador de la tasa de aprendizaje** (0,1× a 2× la base) o, si es solo visual, la velocidad de la animación del visor.
 - Solo cualidades **de diseño y verificables** van en el nombre: nodos (`mrn`) y velocidad (`Ymrn`). Un número de **calidad** (p. ej. acierto o AUC) **no** va en el nombre: es una afirmación que cambia con los datos y vendería una promesa. Va en los metadatos firmados del `.hcnet` con cómo se midió (conjunto de prueba, tamaño, fecha).
 - El nombre se **deriva** del contenido del paquete y se valida al cargarlo (si el nombre dice 10mrn pero el grafo tiene otro número de nodos, se rechaza).
+
+### 1.9 Cómo mejorar `Ymrn` (velocidad)
+Medido el 2026-10-17 en el mundo sintético de `scripts/neural-sim.php` (1500 sesiones, 5 semillas; pérdida de prueba, menor = mejor; base «clase mayoritaria» ≈ 0,63; el oráculo que conoce la regla tiene AUC ≈ 0,76). `Y` = multiplicador de la tasa de aprendizaje:
+
+| regla | Y=0,1 | Y=0,5 | Y=1 | Y=1,5 | Y=2 |
+|---|---|---|---|---|---|
+| SGD (la actual) | 0,618 | 0,578 | 0,550 | 0,544 | 0,542 |
+| SGD con momento | 0,597 | 0,558 | 0,561 | 0,568 | 0,574 |
+| Adam | 0,596 | 0,553 | 0,561 | 0,570 | 0,580 |
+
+Lectura honesta: con SGD, subir `Y` ayuda hasta ≈ 1–2 y luego se aplana; con momento o Adam el mejor valor es ≈ 0,5 y empeoran al subir (inestables). Las diferencias son pequeñas, con pocas semillas y en un mundo inventado: orientan, no demuestran nada sobre datos reales. El script del experimento no está en el repositorio.
+
+Ideas, de la más simple a la más ambiciosa:
+1. **Definir `Y` como multiplicador de la tasa** (`lr_efectiva = Y × lr_base(pasos)`), con `Y = 1` igual a hoy. Acotado a 0,1–2 en el servidor, nunca desde el navegador.
+2. **Mostrar la «velocidad efectiva»** (cuánto se mueven los pesos por paso, `‖Δw‖`) y usarla para animar el visor: la velocidad que se ve es la real.
+3. **Momento con fricción** (cada neurona como una partícula con velocidad; `Y` escala la fuerza): encaja con «velocidad de movimiento de las neuronas». Con pocas sesiones converge más rápido; su rango estable de `Y` es menor, así que habría que normalizar `Y` por regla.
+4. **`Y` automático:** subir si la pérdida baja de forma sostenida y bajar si oscila; el valor actual se muestra en el nombre.
+5. **Velocidad por región** (`Y_k`) o normalización por parámetro (tipo Adam).
+6. **Seguridad:** más velocidad = más fácil envenenar la red con datos falsos. Mantener los límites actuales (10 pasos de entrenamiento por IP y hora, pesos acotados a ±5) y limitar `Y` en redes con pocas sesiones.
+7. **Cota de estabilidad:** como las entradas están en [0,1] y los pesos acotados, se puede calcular una tasa máxima segura y usarla como techo.
+
+Recomendación: empezar con 1 y 2 (simple, verificable, sin cambiar el comportamiento actual); dejar 3 y 4 para después, con pruebas en simulación y con datos reales.

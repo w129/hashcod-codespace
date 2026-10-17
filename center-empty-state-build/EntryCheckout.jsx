@@ -1,6 +1,6 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { checkoutOrder, formatCedula, formatUsd, PLAN_PRICES } from './checkout-data';
+import { checkoutOrder, formatCedula, formatUsd, PLAN_PRICES, RAILWAY_DISCOUNT } from './checkout-data';
 import CodecPreview from './CodecPreview';
 import CheckoutFaq from './CheckoutFaq';
 import HashcodLogo from './HashcodLogo';
@@ -26,10 +26,10 @@ function RailwayIcon() {
 
 export default function EntryCheckout({ onEnter, onVerify, reference = '', busy = false, error = '' }) {
   const [yearly, setYearly] = useState(false), [rd, setRd] = useState(true);
-  const [cedula, setCedula] = useState(''), [fiscal, setFiscal] = useState(false);
+  const [cedula, setCedula] = useState(''), [fiscal, setFiscal] = useState(false), [railway, setRailway] = useState(false);
   const [otp, setOtp] = useState(''), [otpMessage, setOtpMessage] = useState('');
   const root = useRef(null), back = useRef(null), identity = useRef(null);
-  const order = checkoutOrder({ yearly, rd, cedula, fiscal, reference });
+  const order = checkoutOrder({ yearly, rd, cedula, fiscal, reference, railway });
   async function verify() {
     setOtpMessage('');
     try { await onVerify(otp); setOtp(''); }
@@ -64,7 +64,11 @@ export default function EntryCheckout({ onEnter, onVerify, reference = '', busy 
           <div className="hco-pricing-head"><span>Suscribirse a Hashcod Pro</span>
             <a className="hco-railway" href={RAILWAY_REFERRAL_URL} target="_blank" rel="noopener noreferrer" aria-label="Hospeda tu proyecto en Railway (enlace de Hashcod)" title="Hospeda tu proyecto en Railway"><RailwayIcon /><span>Railway</span></a>
           </div>
-          <div><strong>{formatUsd(yearly ? PLAN_PRICES.yearly : PLAN_PRICES.monthly)}</strong><span>{yearly ? 'por año' : 'por mes'}</span></div><p className="hco-first-payment">Incluye primera tokenización y certificado PSOT</p>
+          <div>{railway && <s className="hco-price-was">{order.planAmount}</s>}<strong>{order.amount}</strong><span>{yearly ? 'por año' : 'por mes'}</span></div>
+          <p className="hco-first-payment">Incluye primera tokenización y certificado PSOT</p>
+          <label className="hco-railway-discount"><input type="checkbox" checked={railway} onChange={e => setRailway(e.target.checked)} />
+            Ya me suscribí a Railway con este enlace (−{RAILWAY_DISCOUNT * 100}%)</label>
+          {railway && <p className="hco-railway-note">El asesor comprueba tu registro en el panel de Railway antes de confirmar el precio con descuento.</p>}
         </div>
         <div className="hco-billing" role="group" aria-label="Facturación">
           <button type="button" aria-pressed={!yearly} onClick={() => setYearly(false)}>Mensual</button>
@@ -73,6 +77,7 @@ export default function EntryCheckout({ onEnter, onVerify, reference = '', busy 
         <div className="hco-totals"><div><span><strong>Hashcod Pro</strong><small>Acceso completo a la plataforma, IA y almacenamiento en la nube</small></span><span>{order.planAmount}</span></div>
           <div><span><strong>Primera tokenización</strong><small>Incluida en Hashcod Pro</small></span><span>Incluida</span></div>
           <div className="hco-totals-note"><span><strong>Certificado PSOT</strong><small>Comprobante de registro incluido en Hashcod Pro</small></span><span>Incluido</span></div>
+          {railway && <div><span><strong>Descuento Railway</strong><small>El asesor lo confirma antes de emitir el código</small></span><span>−{RAILWAY_DISCOUNT * 100}%</span></div>}
           <div><strong>Total a pagar hoy</strong><strong>{order.amount}</strong></div></div>
         <div className="hco-benefits"><strong>Qué incluye</strong><ul><li>Acceso a la Toolbook</li><li>Permiso de IA y Prueba Sellada de Objeto y Tiempo (PSOT)</li><li>Uso de las Herramientas</li><li>+20 solicitudes /mes <small>(25 solicitudes al mes)</small></li></ul></div>
         <CodecPreview />

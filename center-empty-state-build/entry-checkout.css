@@ -27,6 +27,8 @@ body.hco-open { overflow: hidden !important; }
 .hco-price-was { color: #94a3b8; font: 500 20px/1.2 'IBM Plex Mono', monospace; text-decoration-color: #94a3b8; }
 .hco-railway-discount { display: flex; align-items: center; gap: 8px; margin-top: 2px; font-size: 13px; color: #334155; cursor: pointer; }
 .hco-railway-discount input { width: 16px; height: 16px; accent-color: #141413; }
+.hco-railway-plan { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 2px; font-size: 13px; color: #334155; }
+.hco-railway-plan select { min-height: 32px; padding: 0 8px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: #0f172a; font: inherit; }
 .hco-railway-note { margin: 0; font-size: 12.5px; color: #64748b; }
 .hco-billing { display: flex; align-self: flex-start; padding: 4px; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 12px; gap: 4px; }
 .hco-billing button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 9px; background: transparent; color: #64748b; font-weight: 500; }

@@ -1,6 +1,6 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AFFILIATE_PARTNERS, checkoutOrder, formatCedula, formatUsd, PLAN_PRICES } from './checkout-data';
+import { AFFILIATE_PARTNERS, checkoutOrder, formatCedula, formatUsd, partnerDiscount, PLAN_PRICES } from './checkout-data';
 import CodecPreview from './CodecPreview';
 import CheckoutFaq from './CheckoutFaq';
 import HashcodLogo from './HashcodLogo';
@@ -29,12 +29,12 @@ const PARTNER_WORDMARK = { elevenlabs: true };   // true: the icon already spell
 
 export default function EntryCheckout({ onEnter, onVerify, reference = '', busy = false, error = '' }) {
   const [yearly, setYearly] = useState(false), [rd, setRd] = useState(true);
-  const [cedula, setCedula] = useState(''), [fiscal, setFiscal] = useState(false), [partners, setPartners] = useState([]);
+  const [cedula, setCedula] = useState(''), [fiscal, setFiscal] = useState(false), [partners, setPartners] = useState({});
   const [otp, setOtp] = useState(''), [otpMessage, setOtpMessage] = useState('');
   const root = useRef(null), back = useRef(null), identity = useRef(null);
   const order = checkoutOrder({ yearly, rd, cedula, fiscal, reference, partners });
-  const togglePartner = key => setPartners(ps => ps.includes(key) ? ps.filter(k => k !== key) : [...ps, key]);
-  const discounted = order.partners.length > 0;
+  const setPartner = (key, value) => setPartners(ps => ({ ...ps, [key]: value }));
+  const discounted = Object.keys(order.partners).length > 0;
   async function verify() {
     setOtpMessage('');
     try { await onVerify(otp); setOtp(''); }
@@ -71,8 +71,14 @@ export default function EntryCheckout({ onEnter, onVerify, reference = '', busy 
           </div>
           <div>{discounted && <s className="hco-price-was">{order.planAmount}</s>}<strong>{order.amount}</strong><span>{yearly ? 'por año' : 'por mes'}</span></div>
           <p className="hco-first-payment">Incluye primera tokenización y certificado PSOT</p>
-          {AFFILIATE_PARTNERS.map(p => <label key={p.key} className="hco-railway-discount"><input type="checkbox" checked={partners.includes(p.key)} onChange={() => togglePartner(p.key)} />
-            Ya me suscribí a {p.label} con este enlace (−{p.discount * 100}%)</label>)}
+          {AFFILIATE_PARTNERS.map(p => p.plans
+            ? <div key={p.key} className="hco-railway-plan"><label htmlFor={`hco-plan-${p.key}`}>Ya me suscribí a {p.label}: ¿con qué plan?</label>
+                <select id={`hco-plan-${p.key}`} value={partners[p.key] || ''} onChange={e => setPartner(p.key, e.target.value || undefined)}>
+                  <option value="">No me he suscrito</option>
+                  {p.plans.map(pl => <option key={pl.key} value={pl.key}>{pl.label} (−{pl.discount * 100}%)</option>)}
+                </select></div>
+            : <label key={p.key} className="hco-railway-discount"><input type="checkbox" checked={!!partners[p.key]} onChange={e => setPartner(p.key, e.target.checked || undefined)} />
+                Ya me suscribí a {p.label} con este enlace (−{p.discount * 100}%)</label>)}
           {discounted && <p className="hco-railway-note">El asesor comprueba tu registro en el panel correspondiente antes de confirmar el precio con descuento.</p>}
         </div>
         <div className="hco-billing" role="group" aria-label="Facturación">
@@ -82,7 +88,7 @@ export default function EntryCheckout({ onEnter, onVerify, reference = '', busy 
         <div className="hco-totals"><div><span><strong>Hashcod Pro</strong><small>Acceso completo a la plataforma, IA y almacenamiento en la nube</small></span><span>{order.planAmount}</span></div>
           <div><span><strong>Primera tokenización</strong><small>Incluida en Hashcod Pro</small></span><span>Incluida</span></div>
           <div className="hco-totals-note"><span><strong>Certificado PSOT</strong><small>Comprobante de registro incluido en Hashcod Pro</small></span><span>Incluido</span></div>
-          {AFFILIATE_PARTNERS.filter(p => partners.includes(p.key)).map(p => <div key={p.key}><span><strong>Descuento {p.label}</strong><small>El asesor lo confirma antes de emitir el código</small></span><span>−{p.discount * 100}%</span></div>)}
+          {AFFILIATE_PARTNERS.filter(p => order.partners[p.key]).map(p => <div key={p.key}><span><strong>Descuento {p.label}</strong><small>El asesor lo confirma antes de emitir el código</small></span><span>−{partnerDiscount(p, order.partners[p.key]) * 100}%</span></div>)}
           <div><strong>Total a pagar hoy</strong><strong>{order.amount}</strong></div></div>
         <div className="hco-benefits"><strong>Qué incluye</strong><ul><li>Acceso a la Toolbook</li><li>Permiso de IA y Prueba Sellada de Objeto y Tiempo (PSOT)</li><li>Uso de las Herramientas</li><li>+20 solicitudes /mes <small>(25 solicitudes al mes)</small></li></ul></div>
         <CodecPreview />

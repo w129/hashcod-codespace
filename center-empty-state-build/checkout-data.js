@@ -15,17 +15,44 @@ export function formatUsd(value, decimals = 0) {
 // A visitor who already subscribed to one of these through Hashcod's referral link may ask for the discount here; it is only a REQUEST, written into
 // the WhatsApp message for the advisor to verify in that programme's own dashboard (none of them offers an API to confirm a signup automatically)
 // before issuing the code. Discounts from more than one partner add up, capped at MAX_PARTNER_DISCOUNT so stacking never gives the plan away.
+// A partner is either flat (`discount`, one checkbox) or tiered (`plans`, a dropdown): the discount then depends on which plan the visitor is on,
+// because the commission Hashcod earns from that partner scales with it too. ElevenLabs tiers below are sized against third-party-reported prices
+// (not confirmed on elevenlabs.io) and its 22%/12-month commission: Free $0 (no paid plan, no commission), Starter $6, Creator $22, Pro $99,
+// Scale $299, Business $990, Enterprise custom (treated like Business). Review these once real commission data comes in.
 export const AFFILIATE_PARTNERS = Object.freeze([
   { key: 'railway', label: 'Railway', discount: 0.15, url: 'https://railway.com?referralCode=SvfQ6F', verifyWhere: 'el panel de referidos de Railway (Earnings)' },
-  { key: 'elevenlabs', label: 'ElevenLabs', discount: 0.15, url: 'https://try.elevenlabs.io/cfilfob3rwnw', verifyWhere: 'el panel de afiliados de ElevenLabs (PartnerStack)' },
+  { key: 'elevenlabs', label: 'ElevenLabs', url: 'https://try.elevenlabs.io/cfilfob3rwnw', verifyWhere: 'el panel de afiliados de ElevenLabs (PartnerStack)',
+    plans: Object.freeze([
+      { key: 'free', label: 'Free', discount: 0 },
+      { key: 'starter', label: 'Starter · US$6/mes', discount: 0.05 },
+      { key: 'creator', label: 'Creator · US$22/mes', discount: 0.10 },
+      { key: 'pro', label: 'Pro · US$99/mes', discount: 0.20 },
+      { key: 'scale', label: 'Scale · US$299/mes', discount: 0.30 },
+      { key: 'business', label: 'Business · US$990/mes', discount: 0.40 },
+      { key: 'enterprise', label: 'Enterprise', discount: 0.40 },
+    ]) },
 ]);
 export const MAX_PARTNER_DISCOUNT = 0.5;
 
-export function checkoutOrder({ yearly = false, rd = true, cedula = '', fiscal = false, reference = '', partners = [] } = {}) {
+/** The partner's own rate: `discount` for a flat partner, or the matching plan's `discount` for a tiered one (0 / not found if no plan or unknown). */
+export function partnerDiscount(partner, value) {
+  if (!partner.plans) return value ? partner.discount : 0;
+  const plan = partner.plans.find(p => p.key === value);
+  return plan ? plan.discount : 0;
+}
+function partnerLine(partner, value) {
+  const plan = partner.plans ? partner.plans.find(p => p.key === value) : null;
+  const rate = partnerDiscount(partner, value);
+  const what = partner.plans ? `${partner.label} ${plan ? plan.label : value}` : partner.label;
+  return `Descuento ${what} (${rate * 100}%): solicitado, pendiente de verificar en ${partner.verifyWhere}`;
+}
+
+/** @param partners {Object} partner key -> true (flat partner) or a plan key (tiered partner), e.g. {railway: true, elevenlabs: 'creator'}. */
+export function checkoutOrder({ yearly = false, rd = true, cedula = '', fiscal = false, reference = '', partners = {} } = {}) {
   const identity = formatCedula(cedula);
   const plan = yearly ? PLAN_PRICES.yearly : PLAN_PRICES.monthly;
-  const active = AFFILIATE_PARTNERS.filter(p => partners.includes(p.key));
-  const discountRate = Math.min(MAX_PARTNER_DISCOUNT, active.reduce((sum, p) => sum + p.discount, 0));
+  const active = AFFILIATE_PARTNERS.filter(p => partners[p.key] && partnerDiscount(p, partners[p.key]) > 0);
+  const discountRate = Math.min(MAX_PARTNER_DISCOUNT, active.reduce((sum, p) => sum + partnerDiscount(p, partners[p.key]), 0));
   const total = discountRate > 0 ? Math.round(plan * (1 - discountRate) * 100) / 100 : plan;
   const planAmount = formatUsd(plan, 2), amount = formatUsd(total, 2);
   const valid = !rd || identity.replace(/\D/g, '').length === 11;
@@ -36,7 +63,7 @@ export function checkoutOrder({ yearly = false, rd = true, cedula = '', fiscal =
     ...(yearly ? ['Descuento anual: 20%'] : []),
     `Suscripción: ${planAmount}`,
     'Primera tokenización: incluida',
-    ...active.map(p => `Descuento ${p.label} (${p.discount * 100}%): solicitado, pendiente de verificar en ${p.verifyWhere}`),
+    ...active.map(p => partnerLine(p, partners[p.key])),
     `Total: ${amount}`,
     'Certificado PSOT: incluido',
     `País de facturación: ${rd ? 'República Dominicana' : 'Otro país'}`,
@@ -44,7 +71,7 @@ export function checkoutOrder({ yearly = false, rd = true, cedula = '', fiscal =
     `Comprobante fiscal: ${fiscal ? 'Sí' : 'No'}`,
     ...(reference ? [`Referencia de activación: ${reference}`] : []),
   ].join('\n');
-  return { amount, planAmount, total, valid, partners: active.map(p => p.key), href: valid ? `https://wa.me/18294721257?text=${encodeURIComponent(message)}` : undefined };
+  return { amount, planAmount, total, valid, partners: Object.fromEntries(active.map(p => [p.key, partners[p.key]])), href: valid ? `https://wa.me/18294721257?text=${encodeURIComponent(message)}` : undefined };
 }
 
 const REFERENCE = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
@@ -55,10 +82,18 @@ export function parseOrderMessage(text) {
   const labeled = source.match(/Referencia de activaci[oó]n:\s*(\S+)/i);
   const found = (labeled && labeled[1].match(REFERENCE)) || source.match(REFERENCE);
   const plan = source.match(/Plan:\s*(Anual|Mensual)/i);
+  const partners = {};
+  for (const p of AFFILIATE_PARTNERS) {
+    const m = source.match(new RegExp(`Descuento ${p.label}(?:\\s+(.+?))?\\s*\\(\\d`, 'i'));
+    if (!m) continue;
+    if (!p.plans) { partners[p.key] = true; continue; }
+    const found = p.plans.find(pl => pl.label.toLowerCase() === (m[1] || '').trim().toLowerCase());
+    if (found) partners[p.key] = found.key;
+  }
   return {
     reference: found ? found[0].toLowerCase() : '',
     plan: plan ? (plan[1].toLowerCase() === 'anual' ? 'yearly' : 'monthly') : '',
-    partners: AFFILIATE_PARTNERS.filter(p => new RegExp(`Descuento ${p.label}\\b`, 'i').test(source)).map(p => p.key),
+    partners,
   };
 }
 

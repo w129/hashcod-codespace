@@ -68,10 +68,14 @@ async function run() {
       assert.equal(await checkout.locator('.hco-totals > div').last().textContent(), 'Total a pagar hoyUS$17.00');
       assert.match(await message(), /Descuento Railway \(15%\): solicitado, pendiente de verificar/); assert.match(await message(), /Total: US\$17\.00/);
       assert.equal(await pay.textContent(), 'Pagar US$17.00 por WhatsApp');
-      await checkout.getByRole('checkbox', { name: /Ya me suscribí a ElevenLabs/ }).check();
-      assert.equal(await checkout.locator('.hco-pricing strong').textContent(), 'US$14.00', 'both 15% discounts stack to 30%');
-      assert.match(await message(), /Descuento Railway/); assert.match(await message(), /Descuento ElevenLabs/); assert.match(await message(), /Total: US\$14\.00/);
-      await checkout.getByRole('checkbox', { name: /Ya me suscribí a ElevenLabs/ }).uncheck();
+      // ElevenLabs is a dropdown of plans (its commission scales with what the referral pays): Free gives 0%, Pro gives 20%.
+      await checkout.locator('#hco-plan-elevenlabs').selectOption('free');
+      assert.equal(await checkout.locator('.hco-pricing strong').textContent(), 'US$17.00', 'the Free plan carries no discount');
+      assert.doesNotMatch(await message(), /Descuento ElevenLabs/);
+      await checkout.locator('#hco-plan-elevenlabs').selectOption('pro');
+      assert.equal(await checkout.locator('.hco-pricing strong').textContent(), 'US$13.00', '15% Railway + 20% ElevenLabs Pro stack to 35%');
+      assert.match(await message(), /Descuento Railway/); assert.match(await message(), /Descuento ElevenLabs Pro/); assert.match(await message(), /Total: US\$13\.00/);
+      await checkout.locator('#hco-plan-elevenlabs').selectOption('');
       await checkout.getByRole('checkbox', { name: /Ya me suscribí a Railway/ }).uncheck();
       assert.equal(await checkout.locator('.hco-totals > div').last().textContent(), 'Total a pagar hoyUS$20.00');
       assert.doesNotMatch(await message(), /Descuento/);

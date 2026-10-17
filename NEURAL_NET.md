@@ -35,7 +35,7 @@ Sin esto, la red aprende igualmente de las sesiones; solo no sabrá de los despl
 ## Qué se probó
 `tests/security/test-neural-net.php` (71 comprobaciones; con PostgreSQL incluye 8 réplicas entrenando a la vez), `tests/e2e/test_neural_front.js` (Chromium: contadores sin contenido, cierre, 403, Do Not Track, geometría 9/16/8, datos hostiles como texto) y `php scripts/neural-sim.php [sesiones] [semilla]`.
 
-**Simulación (mundo sintético que inventé; la red no conoce la regla):** con 100 sesiones AUC ≈ 0.66–0.68; con 1000, 0.71–0.74; con 5000, 0.72–0.76 (el oráculo que conoce la regla tiene ≈ 0.76). Sirve para demostrar que el mecanismo de aprendizaje funciona, **no** que en tu plataforma real vaya a predecir bien: eso depende de datos reales.
+**Simulación (mundo sintético que inventé; la red no conoce la regla):** con 100 sesiones AUC ≈ 0.66–0.68; con 1000, 0.71–0.74; con 5000, 0.72–0.76 (la arqueba (el predictor que conoce la regla exacta del simulador) tiene ≈ 0.76). Sirve para demostrar que el mecanismo de aprendizaje funciona, **no** que en tu plataforma real vaya a predecir bien: eso depende de datos reales.
 
 ## Privacidad y límites honestos
 - El navegador manda solo contadores (nunca qué teclas, texto, URLs ni identificadores) y un id de sesión aleatorio; se respeta Do Not Track y el opt-out `localStorage.hashcod_neural_optout="1"`. Las sesiones del servidor caducan a las 24 h. Aun así, conviene declararlo en la política de privacidad.

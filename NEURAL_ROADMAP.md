@@ -66,7 +66,7 @@ La mini red neuronal se llama **HIN** (Hashcod Integral Net). El nombre completo
 - El nombre se **deriva** del contenido del paquete y se valida al cargarlo (si el nombre dice 10mrn pero el grafo tiene otro número de nodos, se rechaza).
 
 ### 1.9 Cómo mejorar `Ymrn` (velocidad)
-Medido el 2026-10-17 en el mundo sintético de `scripts/neural-sim.php` (1500 sesiones, 5 semillas; pérdida de prueba, menor = mejor; base «clase mayoritaria» ≈ 0,63; el oráculo que conoce la regla tiene AUC ≈ 0,76). `Y` = multiplicador de la tasa de aprendizaje:
+Medido el 2026-10-17 en el mundo sintético de `scripts/neural-sim.php` (1500 sesiones, 5 semillas; pérdida de prueba, menor = mejor; base «clase mayoritaria» ≈ 0,63; la arqueba (el predictor que conoce la regla exacta del simulador) tiene AUC ≈ 0,76). `Y` = multiplicador de la tasa de aprendizaje:
 
 | regla | Y=0,1 | Y=0,5 | Y=1 | Y=1,5 | Y=2 |
 |---|---|---|---|---|---|

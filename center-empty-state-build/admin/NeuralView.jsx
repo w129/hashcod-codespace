@@ -10,6 +10,35 @@ const RECENT_DEPLOY_MINUTES = 60;       // "right after a deploy" window
 const nf4 = n => (typeof n === 'number' ? n.toFixed(4) : '—');
 const when = seconds => (seconds ? new Date(seconds * 1000).toLocaleString('es', { dateStyle: 'medium', timeStyle: 'short' }) : '—');
 
+// Same node labels as components/neural-topology-viewer.js (kept in one place there; duplicated here only as display strings, never as logic).
+const NODE_LABELS = ['N0 (Repo)', 'N1 (Periodo)', 'N2 (Duración)', 'N3 (Editor)', 'N4 (Ejecuciones)', 'N5 (Deploy)', 'N6 (Errores)', 'N7 (Latencia)', 'N8 (Cierre)'];
+
+/**
+ * "Inspector card": the same visual/JSON shape as a browser element-inspector card (version, brand, cards[] with a colored tag/classes/size
+ * block), but describing the live HIN network instead of a DOM element. Reusable once the Fase 5 catalog (NEURAL_ROADMAP.md) has packages to show.
+ */
+function neuralInspectorCard(data) {
+  const steps = data?.pasos_entrenados, weights = data?.pesos_nodos || [];
+  return {
+    version: '1.0', brand: 'hashcod',
+    cards: [{
+      id: 'hin-produccion', type: 'neural-net-inspector', icon: 'neural-net',
+      network: { name: 'HIN 9mrn 1Ymrn', nodes: NODE_LABELS, regions: Object.keys(data?.evaluacion_actual?.desglose_secuencia_grupos || {}) },
+      size: { steps: typeof steps === 'number' ? steps : null, params: weights.length, unit: 'pasos' },
+      style: { nameColor: '#881280', nodeColor: '#1A1AA6', sizeColor: '#5F6368', background: '#FFFFFF', radius: 6, shadow: '0 2px 8px rgba(0,0,0,0.2)' },
+    }],
+  };
+}
+
+function InspectorCard({ card }) {
+  const { network, size, style } = card;
+  return <div className="hadm-neural-inspector" style={{ background: style.background, borderRadius: style.radius, boxShadow: style.shadow }}>
+    <p style={{ color: style.nameColor }}>{network.name}</p>
+    <p style={{ color: style.nodeColor }}>{network.nodes.join('.')}</p>
+    <p style={{ color: style.sizeColor }}>{size.steps ?? '—'} {size.unit} · {size.params} parámetros · {network.regions.length} regiones</p>
+  </div>;
+}
+
 function useNeuralStatus() {
   const [state, setState] = useState({ status: 'loading', data: null, error: '' });
   const load = useCallback(async () => {
@@ -40,6 +69,10 @@ export default function NeuralView() {
     <section className="hadm-card hadm-sub-card" aria-labelledby="hadm-neural-title">
       <h2 id="hadm-neural-title">Red neuronal</h2>
       <p className="hadm-note">Topología HIN en vivo: pesos, integrales por región y predicción actual. Fuente: GET /api/neural/estado (pública, solo contadores).</p>
+      {data && <>
+        <InspectorCard card={neuralInspectorCard(data).cards[0]} />
+        <details className="hadm-neural-json"><summary>Ver JSON</summary><pre>{JSON.stringify(neuralInspectorCard(data), null, 2)}</pre></details>
+      </>}
       <hashcod-neural-viewer></hashcod-neural-viewer>
     </section>
     <div className="hadm-sess-summary">

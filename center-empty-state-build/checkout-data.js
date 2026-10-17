@@ -12,9 +12,9 @@ export function formatUsd(value, decimals = 0) {
   return 'US$' + Number(value).toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
 }
 
-// A visitor who already subscribed to Railway through Hashcod's referral link may ask for 5% off here; it is only a request, written into the
+// A visitor who already subscribed to Railway through Hashcod's referral link may ask for 15% off here; it is only a request, written into the
 // WhatsApp message for the advisor to verify in the Railway referrals panel (there is no API to confirm it automatically) before issuing the code.
-export const RAILWAY_DISCOUNT = 0.05;
+export const RAILWAY_DISCOUNT = 0.15;
 
 export function checkoutOrder({ yearly = false, rd = true, cedula = '', fiscal = false, reference = '', railway = false } = {}) {
   const identity = formatCedula(cedula);

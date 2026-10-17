@@ -60,13 +60,13 @@ async function run() {
       assert.equal(await railway.getAttribute('href'), 'https://railway.com?referralCode=SvfQ6F');
       assert.equal(await railway.getAttribute('target'), '_blank'); assert.match(await railway.getAttribute('rel'), /noopener/);
       assert.equal(await checkout.locator('.hco-totals > div').last().textContent(), 'Total a pagar hoyUS$20.00');
-      // Railway 5% discount: only a request until an advisor verifies it; the checkbox updates the price and the WhatsApp message.
+      // Railway 15% discount: only a request until an advisor verifies it; the checkbox updates the price and the WhatsApp message.
       await checkout.getByRole('checkbox', { name: /Ya me suscribí a Railway/ }).check();
-      assert.equal(await checkout.locator('.hco-pricing strong').textContent(), 'US$19.00');
+      assert.equal(await checkout.locator('.hco-pricing strong').textContent(), 'US$17.00');
       assert.equal(await checkout.locator('.hco-price-was').textContent(), 'US$20.00');
-      assert.equal(await checkout.locator('.hco-totals > div').last().textContent(), 'Total a pagar hoyUS$19.00');
-      assert.match(await message(), /Descuento Railway \(5%\): solicitado, pendiente de verificar/); assert.match(await message(), /Total: US\$19\.00/);
-      assert.equal(await pay.textContent(), 'Pagar US$19.00 por WhatsApp');
+      assert.equal(await checkout.locator('.hco-totals > div').last().textContent(), 'Total a pagar hoyUS$17.00');
+      assert.match(await message(), /Descuento Railway \(15%\): solicitado, pendiente de verificar/); assert.match(await message(), /Total: US\$17\.00/);
+      assert.equal(await pay.textContent(), 'Pagar US$17.00 por WhatsApp');
       await checkout.getByRole('checkbox', { name: /Ya me suscribí a Railway/ }).uncheck();
       assert.equal(await checkout.locator('.hco-totals > div').last().textContent(), 'Total a pagar hoyUS$20.00');
       assert.doesNotMatch(await message(), /Descuento Railway/);

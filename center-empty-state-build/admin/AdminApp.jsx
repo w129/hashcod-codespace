@@ -8,6 +8,7 @@ import AccountsView from './AccountsView';
 import SessionsView from './SessionsView';
 import SubscriptionsView from './SubscriptionsView';
 import AiRequestsView from './AiRequestsView';
+import NeuralView from './NeuralView';
 import { AreaSpark, MultiLine } from './charts';
 import './admin.css';
 
@@ -26,7 +27,7 @@ const MENU = [
   { id: 'secciones', group: 'SECCIONES' },
   { id: 'usuarios', label: 'Usuarios', children: [{ label: 'Cuentas', view: 'cuentas' }, { label: 'Sesiones', view: 'sesiones' }] },
   { id: 'negocio', label: 'Negocio', children: [{ label: 'Suscripciones', view: 'suscripciones' }, { label: 'Solicitudes de IA', view: 'solicitudes-ia' }] },
-  { id: 'seguridad', label: 'Seguridad', children: [{ label: 'Entradas de administrador' }, { label: 'Registro de actividad' }] },
+  { id: 'seguridad', label: 'Seguridad', children: [{ label: 'Entradas de administrador' }, { label: 'Registro de actividad' }, { label: 'Red neuronal', view: 'red-neuronal' }] },
 ];
 const PROVIDER_LABEL = { email: 'Correo y contraseña', github: 'GitHub', google: 'Google', discord: 'Discord' };
 
@@ -231,6 +232,7 @@ export default function AdminApp() {
         : view === 'sesiones' ? <SessionsView />
         : view === 'suscripciones' ? <SubscriptionsView />
         : view === 'solicitudes-ia' ? <AiRequestsView />
+        : view === 'red-neuronal' ? <NeuralView />
         : state.data ? <Dashboard stats={state.data} />
         : <div className="hadm-grid"><Card className="hadm-state" title={state.status === 'error' ? 'No se pudieron cargar las estadísticas' : 'Cargando estadísticas…'}>
             {state.status === 'error' ? <><p className="hadm-error-text" role="alert">{state.error}</p><button type="button" className="hadm-leave" onClick={load}>Reintentar</button></> : <p className="hadm-note">Leyendo las cuentas registradas.</p>}

@@ -30,7 +30,9 @@ Una red de 9 nodos, 16 aristas y 8 regiones (las 8 caras interiores de un grafo 
 Sin esto, la red aprende igualmente de las sesiones; solo no sabrá de los despliegues (N0 y N5 valdrán 0).
 
 ## Visor
-`components/neural-topology-viewer.js` define `<hashcod-neural-viewer>` (SVG, solo `textContent`, sin HTML de la API). Para mostrarlo en cualquier panel: cargar el script y añadir `<hashcod-neural-viewer></hashcod-neural-viewer>`. No lo he montado en la interfaz principal: dime dónde lo quieres.
+`components/neural-topology-viewer.js` define `<hashcod-neural-viewer>` (SVG, solo `textContent`, sin HTML de la API). Para mostrarlo en cualquier panel: cargar el script y añadir `<hashcod-neural-viewer></hashcod-neural-viewer>`.
+
+**Montado en el admin (17-oct-2026, Fase 0 de `NEURAL_ROADMAP.md`):** Seguridad › Red neuronal (`center-empty-state-build/admin/NeuralView.jsx`), cargado vía `/hashcod-admin` (script añadido en `admin-dashboard.php`). Lee `GET /api/neural/estado` (pública, exenta del guard del periodo de plataforma) cada 10 s; muestra el grafo, contadores (pasos, sesiones limpias/caídas, pérdida media, predicción global) y una alerta de salud si la predicción global cae bajo 0,35 dentro de los 60 minutos de un despliegue. Probado en `tests/e2e/test_admin_dashboard_browser.js` (las tres anchuras, sin errores de consola).
 
 ## Qué se probó
 `tests/security/test-neural-net.php` (71 comprobaciones; con PostgreSQL incluye 8 réplicas entrenando a la vez), `tests/e2e/test_neural_front.js` (Chromium: contadores sin contenido, cierre, 403, Do Not Track, geometría 9/16/8, datos hostiles como texto) y `php scripts/neural-sim.php [sesiones] [semilla]`.

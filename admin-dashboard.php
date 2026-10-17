@@ -33,6 +33,7 @@ header("Content-Security-Policy: default-src 'none'; script-src 'self'; style-sr
 <body>
   <div id="hashcodAdminRoot"></div>
   <noscript>Esta página necesita JavaScript.</noscript>
+  <script src="/components/neural-topology-viewer.js?v=<?= htmlspecialchars($version('neural-topology-viewer.js'), ENT_QUOTES) ?>"></script>
   <script src="/components/admin-dashboard.bundle.js?v=<?= htmlspecialchars($version('admin-dashboard.bundle.js'), ENT_QUOTES) ?>"></script>
 </body>
 </html>

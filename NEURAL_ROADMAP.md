@@ -11,12 +11,13 @@ Reglas: las secciones 1-11 de `AGENTS.md` (seguridad, arquitectura, paridad virt
 - 18 parámetros, **17 útiles**: `N8` entra siempre con 0, su peso nunca recibe gradiente.
 - Aprende en línea de las sesiones de la plataforma (global, una sola red). `test-neural-net.php`: 69 comprobaciones OK (71 con PostgreSQL).
 - **Pestaña `mrn` del editor de texto (Hashcod Craft)**, ya existente (`wordcraft-build/patches`, `crates/ui-egui/src/mrn.rs`; documentada en `WEB_DESKTOP_PARITY.md`): grupos *Start learning*, *Intermediary process* y *Order* (WhatsApp). Su memoria es solo RAM (texto tecleado, ≤ 20 000 caracteres, nunca guardada ni subida) y **todavía no entrena nada**; no está conectada a esta red HIN. Es el sitio natural donde el usuario vería y manejaría su propia red.
-- Sin datos reales comprobados, sin pantalla de administración (el visor `<hashcod-neural-viewer>` existe pero no está montado) y el webhook de GitHub solo funciona si `HASHCOD_NEURAL_WEBHOOK_SECRET` está en Railway.
+- Sin datos reales comprobados y el webhook de GitHub solo funciona si `HASHCOD_NEURAL_WEBHOOK_SECRET` está en Railway.
 
-### 1.2 Fase 0 · Ver la red (primero)
-- Montar el visor en el admin: **Seguridad › Red neuronal** (diseño Animate UI, blanco y negro): grafo con las 8 regiones, probabilidad actual, pesos, contadores y evolución.
-- Alerta de salud si la probabilidad de sesión limpia cae bajo un umbral tras un despliegue.
-- Ruta de estado para el admin que no dependa del periodo de plataforma.
+### 1.2 Fase 0 · Ver la red (primero) — **hecho el 17-oct-2026**
+- ~~Montar el visor en el admin: **Seguridad › Red neuronal**~~ Montado (`admin/NeuralView.jsx`): grafo, pesos, contadores y predicción actual; ver `NEURAL_NET.md`. Estilo de las tarjetas existentes del admin (blanco y negro), sin rehacer el visor con Animate UI por ahora — eso queda pendiente si se quiere más adelante.
+- ~~Alerta de salud si la probabilidad de sesión limpia cae bajo un umbral tras un despliegue.~~ Hecho: aviso si la predicción global < 0,35 dentro de los 60 min de un despliegue.
+- ~~Ruta de estado para el admin que no dependa del periodo de plataforma.~~ Ya lo estaba (`router.php` exime `/api/neural/estado`); solo se corrigió un comentario desactualizado en `hashcod-neural.php`.
+- **Pendiente de Fase 0:** la gráfica de evolución en el tiempo (el visor actual solo muestra el estado actual, no histórico).
 
 ### 1.3 Fase 1 · Una red por usuario (mismo grafo, otro propósito)
 - Un estado por cuenta (17 pesos útiles) guardado con el id de cuenta. El modelo global es el **punto de partida** de cada persona; después aprende solo de ella. Con pocas sesiones la interfaz debe decir «aún aprendiendo».

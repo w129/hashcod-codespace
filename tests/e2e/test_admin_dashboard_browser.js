@@ -315,6 +315,16 @@ async function enter(port) {
       assert.equal(await page.locator('[data-testid="ai-request"]').count(), 2 + n / 2, 'resolved requests move to their own tab');
       const aiOverflow = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
       assert(aiOverflow[0] <= aiOverflow[1], label + ': no horizontal scroll in Solicitudes de IA ' + aiOverflow);
+      // Seguridad > Red neuronal: the public viewer (HIN topology) mounts and the status counters render, with no console errors.
+      if (width < 992) await page.getByRole('button', { name: 'Abrir o cerrar el menú' }).click();
+      await page.getByRole('button', { name: /Seguridad/ }).click();
+      await page.locator('.hadm-sub-link', { hasText: 'Red neuronal' }).click();
+      await page.getByRole('heading', { name: 'Red neuronal', exact: true }).waitFor();
+      await page.locator('hashcod-neural-viewer svg').waitFor({ timeout: 10000 });
+      assert.equal(await page.locator('.hadm-sess-stat').count(), 3, label + ': three counter cards (steps, clean, dropped sessions)');
+      assert.equal(await page.locator('[data-testid="neural-health-alert"]').count(), 0, 'no false health alert on a fresh, untrained network');
+      const neuralOverflow = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+      assert(neuralOverflow[0] <= neuralOverflow[1], label + ': no horizontal scroll in Red neuronal ' + neuralOverflow);
       if (width < 992) await page.getByRole('button', { name: 'Abrir o cerrar el menú' }).click();
       await page.locator('.hadm-menu-link', { hasText: 'Panel' }).click();
       await page.getByRole('heading', { name: 'Usuarios registrados' }).waitFor();

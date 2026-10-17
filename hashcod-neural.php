@@ -1,7 +1,7 @@
 <?php
 /**
  * Routes of the mini neural network (see neural-net.php):
- *   GET  /api/neural/estado    weights + current evaluation (needs an active platform period like the rest of /api)
+ *   GET  /api/neural/estado    weights + current evaluation (public, exempt from the platform-period guard — see router.php)
  *   POST /api/neural/sesion    session pulses from the browser (hb / bye, optional prev = a session that never closed)
  *   POST /api/neural/webhook   GitHub activity, signed (HMAC-SHA256 over "<timestamp>.<body>" with HASHCOD_NEURAL_WEBHOOK_SECRET); disabled without that secret
  */

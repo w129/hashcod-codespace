@@ -39,7 +39,7 @@ Reglas: las secciones 1-11 de `AGENTS.md` (seguridad, arquitectura, paridad virt
 - **Formato:** archivo firmado con ML-DSA-87 (como el acceso de administrador) con topología, esquema de entradas, pesos opcionales, versión, autor y licencia. Se verifica la firma antes de cargar. Es **solo datos**: el motor es fijo, un paquete no ejecuta código.
 - **Especificación abierta** con **vectores de prueba** (entradas fijas → salidas esperadas) para que todas las implementaciones coincidan.
 - **Implementaciones intercambiables sin dependencias:** PHP (la actual), JavaScript/WASM (navegador y escritorio de Windows), Python (investigación).
-- Validación estricta al cargar: tamaño máximo (p. ej. 64 nodos), topología plana, comprobación de Euler.
+- Validación estricta al cargar: tamaño máximo (13 nodos), topología plana, comprobación de Euler.
 
 ### 1.6 Fase 4 · Constructor visual de redes con `n` nodos
 - En el admin y luego para usuarios: dibujar un grafo plano (o generarlo), detectar caras, comprobar V−E+F = 2, asignar nodos a variables y exportar `.hcnet`.
@@ -56,10 +56,11 @@ Reglas: las secciones 1-11 de `AGENTS.md` (seguridad, arquitectura, paridad virt
 ### 1.8 Nombre y nomenclatura: HIN
 La mini red neuronal se llama **HIN** (Hashcod Integral Net). El nombre completo de cada red lleva sus cualidades, p. ej. `HIN 2mrn 0.9Ymrn`.
 
-- **Cualidades confirmadas por el propietario (17-oct-2026):** `mrn` va de **1 a 10** y es **cuántos nodos tiene la red**; `Ymrn` va de **0,1 a 2** y es **la velocidad de movimiento de las neuronas**.
+- **Cualidades confirmadas por el propietario (17-oct-2026):** `mrn` va de **1 a 10** y es **cuántos nodos tiene la red** (el 17-oct-2026 el rango pasó a **3 a 13**, ver abajo); `Ymrn` va de **0,1 a 2** y es **la velocidad de movimiento de las neuronas**.
 - **Formato elegido por el propietario (17-oct-2026): `HIN <mrn>mrn <Y>Ymrn`**, p. ej. `HIN 2mrn 0.9Ymrn` (sin el token `N`: los nodos ya van en `mrn`). Forma para archivos y rutas, sin espacios: `HIN-2mrn-0.9Ymrn`. Perfil, versión, aristas y caras **no** van en el nombre: están en los metadatos firmados del paquete (aristas y caras se calculan del grafo).
 - La red actual tiene 9 nodos: `HIN 9mrn 1Ymrn` si se toma como `1Ymrn` la velocidad base actual (tasa de aprendizaje inicial 0,6).
-- **Dato matemático:** la red calcula integrales sobre las **caras** del grafo, y una cara necesita un ciclo de al menos 3 nodos. Con 1 o 2 nodos no hay ninguna región y la red degenera en una regresión logística sin integrales (`p = σ(b + Σ w·x)`). Con `n ≥ 3` nodos un grafo plano triangulado tiene `2n−5` caras interiores (n=3 → 1 cara). Propuesta: aceptar `mrn` de 3 a 10 como redes HIN de integrales, y decidir qué se hace con 1 y 2 (rechazar, o modo sin regiones etiquetado aparte). **Pendiente de decidir.**
-- **Pendiente de confirmar:** (1) ¿10 es el máximo de toda red? Choca con el constructor de redes con `n` nodos de 1.6 (propuesto hasta 64); si 10 es el máximo, el constructor se simplifica. (2) Qué es «velocidad»: se propone **multiplicador de la tasa de aprendizaje** (0,1× a 2× la base) o, si es solo visual, la velocidad de la animación del visor.
+- **Rango definitivo de `mrn`: 3 a 13 nodos** (decidido el 17-oct-2026). Razón: la red calcula integrales sobre las **caras** del grafo y una cara necesita un ciclo de al menos 3 nodos; con 1 o 2 no habría regiones. Con `n` nodos un grafo plano triangulado tiene `3n−6` aristas y `2n−5` caras interiores: n=3 → 1 cara, n=9 → 13, n=13 → 21 caras. La red actual (9 nodos, 8 caras) cabe.
+- **Tamaño máximo:** como mucho `n + F + 1` parámetros: 13 nodos → 13 + 21 + 1 = 35 (menos las entradas que no se usen). El máximo de la red es 13 nodos; **el constructor de 1.6 queda limitado a 13** (antes se había propuesto 64).
+- **Pendiente de confirmar:** qué es «velocidad» (`Ymrn`, 0,1 a 2): se propone **multiplicador de la tasa de aprendizaje** (0,1× a 2× la base) o, si es solo visual, la velocidad de la animación del visor.
 - Solo cualidades **de diseño y verificables** van en el nombre: nodos (`mrn`) y velocidad (`Ymrn`). Un número de **calidad** (p. ej. acierto o AUC) **no** va en el nombre: es una afirmación que cambia con los datos y vendería una promesa. Va en los metadatos firmados del `.hcnet` con cómo se midió (conjunto de prueba, tamaño, fecha).
 - El nombre se **deriva** del contenido del paquete y se valida al cargarlo (si el nombre dice 10mrn pero el grafo tiene otro número de nodos, se rechaza).

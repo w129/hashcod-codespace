@@ -90,8 +90,27 @@ Recomendación: empezar con 1 y 2 (simple, verificable, sin cambiar el comportam
 #### Decisiones autorizadas por el propietario (2026-10-17)
 1. **Rango de `Ymrn`: 0,1 a 2**, con **1 por defecto** (el comportamiento actual de la red).
 2. **Bandas** (así se presentan al usuario): **0,1 a 0,5 «lento y estable»**, **1 a 1,5 «rápido»**, valores cercanos a 2 **«agresivo»**.
-3. **`Y` = multiplicador de la tasa de aprendizaje** (`lr_efectiva = Y × lr_base(pasos)`), acotado en el servidor.
+3. **`Y` = multiplicador de la tasa de aprendizaje** (`lr_efectiva = Y × lr_base(pasos)`), acotado en el servidor. *Ampliado por la aclaración del propietario del 17-oct-2026 (abajo): `Ymrn` mide la capacidad de aprender **y de expresar**.*
 4. **Orden de trabajo:** empezar con las ideas 1 y 2 de esta sección (multiplicador acotado y «velocidad efectiva» mostrada y animada en el visor); dejar momento con fricción, `Y` automático, velocidad por región y cota de estabilidad para después, con pruebas en simulación y con datos reales.
 5. Se mantiene el rango de nodos `mrn` de 3 a 13 y el formato `HIN <mrn>mrn <Y>Ymrn`.
 
 Nota: la lectura de «esta estrategia y esta» se tomó como las recomendaciones sobre `Ymrn` (rango y bandas, y el orden de trabajo 1-2). Si «esta» era otra cosa, corregir aquí.
+
+#### Aclaración del propietario: qué mide `Ymrn` (2026-10-17)
+`Ymrn` mide **la capacidad que tiene la mini red neuronal para aprender y para expresar**. Son dos cosas, así que hay que darle a «expresar» un significado matemático propio:
+
+- **Aprender** = rapidez con que cambian los pesos: multiplicador de la tasa de aprendizaje (`lr × Y`).
+- **Expresar** = cuán extrema puede ser la red al responder: el **rango permitido de los pesos** (hoy ±5; propuesta ±5·Y) y con él lo cerca de 0 o de 1 que puede llegar su probabilidad.
+- **Por qué no una «ganancia» en la activación** (`tanh(Y·z)`): en esta arquitectura `z` es lineal en las entradas, así que `tanh(Y·z) = tanh(z(Y·x))`: es equivalente a escalar las entradas y acaba comportándose como un segundo multiplicador de velocidad, no como expresión. Medido: da prácticamente lo mismo que subir la tasa.
+
+Medido el 2026-10-17 (mundo sintético de `neural-sim.php`, 1500 sesiones, 8 semillas; pérdida / AUC; base ≈ 0,63; arqueba AUC ≈ 0,76):
+
+| variante | Y=0,1 | Y=0,25 | Y=0,5 | Y=1 | Y=1,5 | Y=2 |
+|---|---|---|---|---|---|---|
+| A · solo aprende (`lr×Y`) | 0,622 / 0,708 | 0,605 / 0,723 | 0,582 / 0,740 | 0,557 / 0,760 | 0,556 / 0,758 | 0,558 / 0,756 |
+| D · aprende + rango ±5·Y | 0,630 / 0,687 | 0,605 / 0,723 | 0,582 / 0,740 | 0,557 / 0,760 | 0,556 / 0,758 | 0,558 / 0,756 |
+| E · solo rango ±5·Y | 0,630 / 0,711 | 0,584 / 0,737 | 0,557 / 0,759 | 0,557 / 0,760 | 0,557 / 0,760 | 0,557 / 0,760 |
+
+Lectura: el rango de expresión solo limita cuando `Y` es bajo (con `Y ≤ 0,25` los pesos topados en ±1,25 o menos ya no alcanzan la regla que se debe aprender); desde `Y = 0,5` el tope deja de actuar y no hay mejora al subirlo, porque este mundo inventado no necesita pesos mayores. Con `Y` alto «expresar» no añade nada medible aquí, y a la vez un rango mayor permite probabilidades más extremas (más seguridad en la respuesta, pero también más facilidad para el envenenamiento y la sobreconfianza). Son datos inventados con pocas semillas: orientan, no prueban nada sobre datos reales.
+
+**Propuesta de implementación (pendiente del OK del propietario):** un solo control `Y` que mueve dos cosas acopladas: `lr_efectiva = Y × lr_base(pasos)` y `rango_pesos = ±5·Y`, con un techo de seguridad para el rango cuando `Y > 1` (p. ej. no pasar de ±7,5) hasta tener datos reales. La «capacidad total» que se enseña al usuario sería la combinación de las dos (aprende / expresa), no un solo número oculto.

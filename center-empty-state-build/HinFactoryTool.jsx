@@ -178,7 +178,8 @@ function CardBody({ mrn, Y, steps, status, regions }) {
 }
 const MODEL_FORMATS = [
   { id: 'tfjs', label: 'TensorFlow.js', hint: 'model.json + weights.bin (.zip) para navegador o Node' },
-  { id: 'torch', label: 'PyTorch', hint: 'módulo nn.Module (.py) + pesos (.zip), sin dependencia de torch en el servidor' },
+  { id: 'torch', label: 'PyTorch (.pt)', hint: 'TorchScript autocontenido: torch.jit.load("archivo.pt") sin código aparte' },
+  { id: 'torch-src', label: 'PyTorch (fuente)', hint: 'módulo nn.Module legible (.py) + pesos (.zip), sin necesitar torch en el servidor' },
   { id: 'onnx', label: 'ONNX', hint: 'grafo estándar .onnx, interoperable entre frameworks' },
   { id: 'tflite', label: 'TensorFlow Lite', hint: 'FlatBuffer .tflite para móviles y TinyML' },
 ];

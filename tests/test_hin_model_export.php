@@ -49,21 +49,38 @@ foreach ([3, 5, 9, 13] as $mrn) {
         echo "  [SKIP] tfjs mrn=$mrn: numeric cross-check (no node + @tensorflow/tfjs on this machine)\n";
     }
 
-    // --- PyTorch ---
+    // --- PyTorch: real TorchScript .pt (what the "PyTorch" button/format=torch now ships) ---
+    try {
+        $ptBytes = hinExportTorchScript($mrn, $y);
+        check(strlen($ptBytes) > 50, "torch .pt mrn=$mrn: produces a non-trivial file");
+        if ($pyHasTorch) {
+            file_put_contents("$dir/model_$mrn.pt", $ptBytes);
+            $script = "import torch\nmodel=torch.jit.load('$dir/model_$mrn.pt')\nmodel.eval()\nx=torch.tensor([" . json_encode($x) . "],dtype=torch.float32)\nwith torch.no_grad():\n    p=model(x)\nprint(p.item())\n";
+            file_put_contents("$dir/verify_pt_$mrn.py", $script);
+            $out = trim((string)shell_exec('python3 ' . escapeshellarg("$dir/verify_pt_$mrn.py") . ' 2>/dev/null'));
+            check(is_numeric($out) && abs((float)$out - $phpP) < 1e-5, "torch .pt mrn=$mrn: torch.jit.load() alone (no class code) matches hinForward() (got=$out)");
+        } else {
+            echo "  [SKIP] torch .pt mrn=$mrn: numeric cross-check (no torch installed on this machine)\n";
+        }
+    } catch (Throwable $e) {
+        check(false, "torch .pt mrn=$mrn: export failed (" . $e->getMessage() . ') -- is `torch` installed for python3/opt-l8-hin-py?');
+    }
+
+    // --- PyTorch (inspectable source): .py module + weights.json, format=torch-src ---
     $torch = hinExportTorch($mrn, $y, $meta);
     file_put_contents("$dir/hin_model_$mrn.py", $torch['moduleSource']);
     exec('python3 -m py_compile ' . escapeshellarg("$dir/hin_model_$mrn.py") . ' 2>&1', $pyOut, $pyStatus);
-    check($pyStatus === 0, "torch mrn=$mrn: exported .py module is valid Python");
+    check($pyStatus === 0, "torch-src mrn=$mrn: exported .py module is valid Python");
     $weights = json_decode($torch['weightsJson'], true);
-    check(is_array($weights) && $weights['hin_regions.weight']['shape'] === [count($topo['regions']), $mrn], "torch mrn=$mrn: weights.json shapes match nn.Linear convention (out,in)");
+    check(is_array($weights) && $weights['hin_regions.weight']['shape'] === [count($topo['regions']), $mrn], "torch-src mrn=$mrn: weights.json shapes match nn.Linear convention (out,in)");
     if ($pyHasTorch) {
         file_put_contents("$dir/weights_$mrn.json", $torch['weightsJson']);
         $script = "import json,torch,importlib.util\nspec=importlib.util.spec_from_file_location('m','$dir/hin_model_$mrn.py')\nmod=importlib.util.module_from_spec(spec)\nspec.loader.exec_module(mod)\nmodel=getattr(mod,'HIN{$mrn}mrn')()\nweights=json.load(open('$dir/weights_$mrn.json'))\nmodel.load_state_dict({k:torch.tensor(v['data'],dtype=torch.float32) for k,v in weights.items()})\nmodel.eval()\nx=torch.tensor([" . json_encode($x) . "],dtype=torch.float32)\nwith torch.no_grad():\n    p=model(x)\nprint(p.item())\n";
         file_put_contents("$dir/verify_$mrn.py", $script);
         $out = trim((string)shell_exec('python3 ' . escapeshellarg("$dir/verify_$mrn.py") . ' 2>&1'));
-        check(is_numeric($out) && abs((float)$out - $phpP) < 1e-5, "torch mrn=$mrn: real PyTorch output matches hinForward() (got=$out)");
+        check(is_numeric($out) && abs((float)$out - $phpP) < 1e-5, "torch-src mrn=$mrn: real PyTorch output matches hinForward() (got=$out)");
     } else {
-        echo "  [SKIP] torch mrn=$mrn: numeric cross-check (no torch installed on this machine)\n";
+        echo "  [SKIP] torch-src mrn=$mrn: numeric cross-check (no torch installed on this machine)\n";
     }
 
     // --- ONNX ---

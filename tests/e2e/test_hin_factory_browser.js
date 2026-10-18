@@ -124,12 +124,14 @@ const target=process.env.HASHCOD_FIRST_SCREEN_URL||'http://127.0.0.1:8097/';
   assert(cText.includes('#define HIN_REGIONS 5'),'exported header encodes 2*mrn-5 regions');
   assert(/#include <math\.h>/.test(cText)&&!/\bmalloc\s*\(|\bfree\s*\(|<stdio\.h>/.test(cText),'exported header is malloc-free and dependency-free (embedded-safe)');
 
-  // ML framework exports: TensorFlow.js / PyTorch (zipped) and ONNX / TensorFlow Lite (single binary).
+  // ML framework exports: TensorFlow.js (zipped), PyTorch (.pt TorchScript + an inspectable .py/.zip
+  // source variant), and ONNX / TensorFlow Lite (single binary).
   const modelButtons=await page.$$('.hhf-export-model-btn');
-  assert.equal(modelButtons.length,4,'all four model-export buttons are present (tfjs, pytorch, onnx, tflite)');
+  assert.equal(modelButtons.length,5,'all five model-export buttons are present (tfjs, pytorch .pt, pytorch source, onnx, tflite)');
   const modelExpectations=[
     {label:'TensorFlow.js',ext:/\.zip$/},
-    {label:'PyTorch',ext:/\.zip$/},
+    {label:'PyTorch (.pt)',ext:/\.pt$/},
+    {label:'PyTorch (fuente)',ext:/\.zip$/},
     {label:'ONNX',ext:/\.onnx$/},
     {label:'TensorFlow Lite',ext:/\.tflite$/},
   ];

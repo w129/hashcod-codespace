@@ -2,17 +2,49 @@
 declare(strict_types=1);
 
 /**
- * Exports a HIN network for PyTorch: a real torch.nn.Module class definition (the exact two-layer
- * architecture from hin-export-lib.php) plus its weights as plain JSON -- loaded by the user with their
- * own PyTorch install via model.load_state_dict({k: torch.tensor(v) for k, v in weights.items()}).
- *
- * Deliberately NOT a pickled .pt/.pth file: torch.save()'s format is tied to the torch version that wrote
- * it, so a .pt pickled by whatever torch happens to be on this server could fail to load for a user on a
- * different torch version. Plain JSON weights + the .py module source is both "real PyTorch" (the module
- * class is actual nn.Module code, not a reimplementation) and future-proof, and needs no torch installed
- * server-side at all.
+ * Exports a HIN network for PyTorch, two ways:
+ *   - hinExportTorchScript(): a real, self-contained TorchScript .pt (scripts/hin_export_torch.py, via
+ *     the real `torch` library in /opt/l8-hin-py) -- `torch.jit.load("model.pt")` alone reproduces the
+ *     exact module and weights, no separate class definition needed. This is what the "PyTorch" export
+ *     button/API now ships.
+ *   - hinExportTorch(): a torch.nn.Module class definition (.py, the exact architecture from
+ *     hin-export-lib.php) plus its weights as plain JSON, needing no torch installed server-side at all
+ *     and no pickle-version concerns -- kept for anyone who wants an inspectable, non-binary artifact.
  */
 require_once __DIR__ . '/hin-export-lib.php';
+
+function hinTorchExportPython(): string {
+    // requirements-hin-export.txt (torch) installs into its own venv, separate from /opt/l8-py's
+    // numpy<2 pin (requirements-streamlit.txt) -- see the Dockerfile for why.
+    return is_executable('/opt/l8-hin-py/bin/python') ? '/opt/l8-hin-py/bin/python' : 'python3';
+}
+
+/** @return string raw .pt (TorchScript) bytes */
+function hinExportTorchScript(int $mrn, float $y): string {
+    [$topo, $state] = hinExportPrepare($mrn, $y);
+    $lf = hinLinearForm($topo, $state);
+
+    $req = (string)json_encode(['n' => $lf['n'], 'regions' => $lf['regions'], 'A' => $lf['A'], 'v' => $lf['v'], 'b' => $lf['b']], JSON_UNESCAPED_SLASHES);
+
+    $cmd = [hinTorchExportPython(), __DIR__ . '/scripts/hin_export_torch.py'];
+    $proc = @proc_open($cmd, [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, __DIR__);
+    if (!is_resource($proc)) throw new RuntimeException('hin_torch_spawn_failed');
+    fwrite($pipes[0], $req);
+    fclose($pipes[0]);
+    $out = (string)stream_get_contents($pipes[1]);
+    stream_get_contents($pipes[2]);
+    fclose($pipes[1]);
+    fclose($pipes[2]);
+    @proc_close($proc);
+
+    $result = json_decode(trim($out), true);
+    if (!is_array($result) || empty($result['ok']) || !is_string($result['pt_b64'] ?? null)) {
+        throw new RuntimeException('hin_torch_export_failed');
+    }
+    $bytes = base64_decode($result['pt_b64'], true);
+    if (!is_string($bytes) || $bytes === '') throw new RuntimeException('hin_torch_decode_failed');
+    return $bytes;
+}
 
 /** @return array{moduleSource: string, weightsJson: string} */
 function hinExportTorch(int $mrn, float $y, array $meta = []): array {

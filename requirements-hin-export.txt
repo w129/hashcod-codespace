@@ -1,7 +1,10 @@
 # Installed into its own venv (/opt/l8-hin-py), isolated from /opt/l8-py's numpy<2 pin
-# (requirements-streamlit.txt): onnx>=1.20 needs numpy>=2. Used only to GENERATE .onnx/.tflite
-# files for HIN network exports (hin-onnx-export.php, hin-tflite-export.php) -- never the full
-# TensorFlow/PyTorch toolchain, which this app never runs server-side.
+# (requirements-streamlit.txt): onnx/torch need numpy>=2. Used only to GENERATE .onnx/.tflite/.pt
+# files for HIN network exports (hin-onnx-export.php, hin-tflite-export.php, hin-torch-export.php)
+# -- this app never trains or runs these frameworks server-side, only serializes weights computed
+# by hin-lib.php's own maths.
 onnx==1.23.2
 flatbuffers==25.12.19
 tflite==2.18.0
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.14.1+cpu

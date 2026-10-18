@@ -1,10 +1,10 @@
 <?php
 /**
- * GET /api/hin/export-model?format={tfjs|torch|onnx|tflite}&mrn=N&Ymrn=Y&steps=S&status=ST
+ * GET /api/hin/export-model?format={tfjs|torch|torch-src|onnx|tflite}&mrn=N&Ymrn=Y&steps=S&status=ST
  * Streams a HIN network in a standard ML framework format. Read-only, no server-side state changes --
- * same idiom as hin-c-export-api.php, just dispatching to the four format-specific exporters.
- *   tfjs/torch -> a .zip (two files: config/weights, or module source + weights json)
- *   onnx/tflite -> the single binary file directly
+ * same idiom as hin-c-export-api.php, just dispatching to the format-specific exporters.
+ *   torch/onnx/tflite -> the single binary file directly (.pt / .onnx / .tflite)
+ *   tfjs/torch-src -> a .zip (model.json+weights.bin, or the inspectable .py module + weights.json)
  * Runs behind the normal platform-period guard like the rest of /api/* (router.php).
  */
 require_once __DIR__ . '/hin-export-lib.php';
@@ -14,7 +14,7 @@ require_once __DIR__ . '/hin-onnx-export.php';
 require_once __DIR__ . '/hin-tflite-export.php';
 if (!defined('HIN_MODEL_EXPORT_TEST')) require_once __DIR__ . '/security.php';
 
-const HIN_MODEL_EXPORT_FORMATS = ['tfjs', 'torch', 'onnx', 'tflite'];
+const HIN_MODEL_EXPORT_FORMATS = ['tfjs', 'torch', 'torch-src', 'onnx', 'tflite'];
 
 /** Zips $files (['published/name' => bytes]) into a string, using a temp file (ZipArchive needs a real path). */
 function hinModelExportZip(array $files): string {
@@ -57,9 +57,11 @@ function hinModelExportHandle(array $req, callable $rate): array {
                 $zip = hinModelExportZip(['model.json' => $out['modelJson'], 'weights.bin' => $out['weightsBin']]);
                 return [200, 'application/zip', $zip, $base . '-tfjs.zip'];
             case 'torch':
+                return [200, 'application/octet-stream', hinExportTorchScript($mrn, $y), $base . '.pt'];
+            case 'torch-src':
                 $out = hinExportTorch($mrn, $y, ['steps' => $steps, 'status' => $status]);
                 $zip = hinModelExportZip(['hin_model.py' => $out['moduleSource'], 'weights.json' => $out['weightsJson']]);
-                return [200, 'application/zip', $zip, $base . '-pytorch.zip'];
+                return [200, 'application/zip', $zip, $base . '-pytorch-src.zip'];
             case 'onnx':
                 return [200, 'application/octet-stream', hinExportOnnx($mrn, $y), $base . '.onnx'];
             case 'tflite':

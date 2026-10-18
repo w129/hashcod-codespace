@@ -9,15 +9,23 @@ import { Progress, ProgressIndicator } from '../animate-ui/progress';
 
 const WINDOW_SECONDS_FALLBACK = 300;
 
+// The countdown must track the SERVER's clock, not just the browser's: the admin's device clock can be
+// off, and (the actual bug this was built to fix) a backgrounded tab throttles/pauses setInterval, so a
+// countdown driven purely by a client-side ticker can sit there showing "still valid" long after the
+// window has really rotated server-side -- the admin then hands out a code that's already dead. clockOffset
+// (serverNow - client Date.now() at fetch time) corrects for both: "now" is always derived from it, never
+// assumed to equal the browser's own clock.
 function useGateCode() {
-  const [state, setState] = useState({ status: 'loading', code: null, expiresAt: 0, windowSeconds: WINDOW_SECONDS_FALLBACK, error: '' });
+  const [state, setState] = useState({ status: 'loading', code: null, expiresAt: 0, windowSeconds: WINDOW_SECONDS_FALLBACK, clockOffset: 0, error: '' });
   const load = useCallback(async () => {
     try {
+      const fetchedAt = Date.now();
       const response = await fetch('/api/admin/factory-gate', { credentials: 'same-origin', cache: 'no-store' });
       const data = await response.json().catch(() => ({}));
       if (response.status === 403) { window.location.assign('/'); return; }
       if (!response.ok || !data.ok) throw new Error(data.error || 'No se pudo leer el código.');
-      setState({ status: 'ok', code: data.code, expiresAt: data.expiresAt, windowSeconds: data.windowSeconds || WINDOW_SECONDS_FALLBACK, error: '' });
+      const clockOffset = typeof data.serverNow === 'number' ? data.serverNow - Math.floor(fetchedAt / 1000) : 0;
+      setState({ status: 'ok', code: data.code, expiresAt: data.expiresAt, windowSeconds: data.windowSeconds || WINDOW_SECONDS_FALLBACK, clockOffset, error: '' });
     } catch (e) {
       setState(s => ({ ...s, status: 'error', error: e?.message || 'No se pudo leer el código.' }));
     }
@@ -42,15 +50,28 @@ function CopyButton({ text }) {
 export default function FactoryGateView() {
   const reduce = useReducedMotion();
   const [state, load] = useGateCode();
-  const [now, setNow] = useState(() => Math.floor(Date.now() / 1000));
+  const clockOffset = state.clockOffset || 0;
+  const [now, setNow] = useState(() => Math.floor(Date.now() / 1000) + clockOffset);
 
-  // A 1s ticker drives the countdown; when it reaches the server-reported expiry, refetch the real code
-  // for the new window instead of guessing one client-side (the code is a signature fingerprint, not
-  // derivable without the platform's private key).
+  // A 1s ticker drives the countdown while the tab is in the foreground; when it reaches the (clock-
+  // corrected) server expiry, refetch the real code for the new window instead of guessing one client-side
+  // (the code is a signature fingerprint, not derivable without the platform's private key).
   useEffect(() => {
-    const id = setInterval(() => setNow(Math.floor(Date.now() / 1000)), 1000);
+    const id = setInterval(() => setNow(Math.floor(Date.now() / 1000) + clockOffset), 1000);
     return () => clearInterval(id);
-  }, []);
+  }, [clockOffset]);
+
+  // The actual bug this fixes: setInterval is throttled or fully paused while the tab is backgrounded (the
+  // admin switches away to paste the code elsewhere), so the ticker above can't be trusted to have noticed
+  // the window rotating. Recompute "now" the instant the tab is foregrounded again, so a stale/expired code
+  // is caught and refreshed immediately instead of only on the next lucky 1s tick.
+  useEffect(() => {
+    const onForeground = () => { if (document.visibilityState !== 'hidden') setNow(Math.floor(Date.now() / 1000) + clockOffset); };
+    document.addEventListener('visibilitychange', onForeground);
+    window.addEventListener('focus', onForeground);
+    return () => { document.removeEventListener('visibilitychange', onForeground); window.removeEventListener('focus', onForeground); };
+  }, [clockOffset]);
+
   useEffect(() => {
     if (state.status === 'ok' && now >= state.expiresAt) load();
   }, [now, state.status, state.expiresAt, load]);

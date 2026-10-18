@@ -395,7 +395,7 @@ if ($uri === '/api/admin/factory-gate' && ($_SERVER['REQUEST_METHOD'] ?? 'GET') 
     $record = hinGateCurrent();
     header('Content-Type: application/json; charset=utf-8');
     header('Cache-Control: no-store, private');
-    echo json_encode(['ok' => true, 'code' => $record['code'], 'expiresAt' => $record['expiresAt'], 'windowSeconds' => HIN_GATE_WINDOW_SECONDS], JSON_UNESCAPED_UNICODE);
+    echo json_encode(['ok' => true, 'code' => $record['code'], 'expiresAt' => $record['expiresAt'], 'windowSeconds' => HIN_GATE_WINDOW_SECONDS, 'serverNow' => time()], JSON_UNESCAPED_UNICODE);
     exit;
 }
 

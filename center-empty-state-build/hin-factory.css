@@ -4,6 +4,11 @@
 .hhf { display: flex; flex-direction: column; min-height: 0; }
 .hhf-note { margin: 0; padding: 10px 20px 0; color: var(--htk-muted, #858585); font-size: 12px; }
 .hhf-canvas-wrap { flex: 1 1 auto; min-height: 0; padding: 16px 20px 20px; overflow: auto; margin-top: 10px !important; }
+/* The wrap also carries the shared .hfc class (request-flowchart.css) purely to inherit its
+   --hfc-* color variables; .hfc also sets display:flex, which would make the canvas a flex item
+   that SHRINKS (flex-shrink:1) to fit the visible area instead of overflowing for the wrap to
+   scroll. Cancel that layout, keep only the custom properties. */
+.hhf-canvas-wrap.hfc { display: block; gap: 0; width: 100%; margin-top: 10px !important; }
 /* .hfc-canvas (request-flowchart.css) caps itself at 68vh with overflow:hidden; here the WRAP
    scrolls instead, so the canvas must render at its full content height and never clip. */
 .hhf-canvas { max-height: none; overflow: visible; cursor: grab; touch-action: none; }

@@ -327,12 +327,6 @@ async function enter(port) {
       await page.waitForFunction(() => ![...document.querySelectorAll('.hadm-sess-stat .hadm-stat-value')].some(n => n.textContent.trim() === '—'), null, { timeout: 10000 });
       assert.equal(await page.getByText('No se pudo leer el estado').count(), 0, label + ': /api/neural/estado must not require a platform period for the admin');
       assert.equal(await page.locator('[data-testid="neural-health-alert"]').count(), 0, 'no false health alert on a fresh, untrained network');
-      // Inspector-style card (HIN name/nodes/regions) with its own JSON shown via a <details> toggle.
-      assert.match(await page.locator('.hadm-neural-inspector').textContent(), /HIN 9mrn 1Ymrn/, label + ': the inspector card names the network');
-      await page.locator('.hadm-neural-json summary').click();
-      const neuralJson = JSON.parse(await page.locator('.hadm-neural-json pre').textContent());
-      assert.equal(neuralJson.brand, 'hashcod'); assert.equal(neuralJson.cards[0].network.name, 'HIN 9mrn 1Ymrn');
-      assert.equal(neuralJson.cards[0].network.regions.length, 8, 'eight regions, same as the topology');
       const neuralOverflow = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
       assert(neuralOverflow[0] <= neuralOverflow[1], label + ': no horizontal scroll in Red neuronal ' + neuralOverflow);
       if (width < 992) await page.getByRole('button', { name: 'Abrir o cerrar el menú' }).click();

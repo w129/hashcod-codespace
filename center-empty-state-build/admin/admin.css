@@ -229,11 +229,6 @@ body { margin: 0; background: #f2f2f2; }
 .hadm-sub-card { padding: 18px; }
 .hadm-sub-card h2 { margin: 0 0 2px; font-size: 16px; }
 .hadm-sub-card > .hadm-note { margin: 0 0 12px; }
-.hadm-neural-inspector { width: min(100%, 630px); height: 700px; border: 1px solid var(--hadm-line); padding: 16px 18px; margin: 0 0 10px; display: flex; flex-direction: column; justify-content: center; gap: 10px; font: 12.5px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-.hadm-neural-inspector p { margin: 0; overflow-wrap: anywhere; }
-.hadm-neural-json { margin: 0 0 14px; font-size: 12px; }
-.hadm-neural-json summary { cursor: pointer; color: var(--hadm-ink-3); }
-.hadm-neural-json pre { margin: 8px 0 0; padding: 10px 12px; background: #f6f7f8; border: 1px solid var(--hadm-line); border-radius: 8px; overflow-x: auto; font: 11.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .hadm-form { display: grid; gap: 12px; }
 .hadm-field { display: grid; gap: 5px; font-size: 13px; font-weight: 500; color: var(--hadm-ink-2); }
 .hadm-field input, .hadm-field select, .hadm-field textarea, .hadm-select { width: 100%; min-height: 42px; padding: 8px 12px; border: 1px solid var(--hadm-line-2); border-radius: 10px; background: #fff; color: var(--hadm-ink); font: inherit; }

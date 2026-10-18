@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const {execFileSync}=require('node:child_process');
 const path=require('node:path');
-const {readFile,stat}=require('node:fs/promises');
+const {readFile}=require('node:fs/promises');
 
 const target=process.env.HASHCOD_FIRST_SCREEN_URL||'http://127.0.0.1:8097/';
 
@@ -76,11 +76,18 @@ const target=process.env.HASHCOD_FIRST_SCREEN_URL||'http://127.0.0.1:8097/';
   assert(await page.$('svg.hhf-card-logo, .hhf-card-logo svg'),'card shows the real Hashcod logo mark');
 
   await page.click(stepCard('Publicar'));
-  const [download]=await Promise.all([
-    page.waitForEvent('download',{timeout:10000}),
-    page.click('.hhf-download-json'),
+
+  // The single export: one signed .zip (card.svg + hin-package.json) replacing the old separate
+  // .hin.json / C header / TensorFlow.js / PyTorch / ONNX / TensorFlow Lite buttons.
+  const [pkgDownload]=await Promise.all([
+    page.waitForEvent('download',{timeout:15000}),
+    page.click('.hhf-export-package-btn'),
   ]);
-  assert.match(download.suggestedFilename(),/^HIN-5mrn-.*\.hin\.json$/,'download filename encodes the live network parameters');
+  assert.match(pkgDownload.suggestedFilename(),/^HIN-5mrn-.*-package\.zip$/,'package export filename encodes the live network parameters');
+  const pkgPath=await pkgDownload.path();
+  const pkgBuf=await readFile(pkgPath);
+  assert(pkgBuf.length>100,'package zip is a non-trivial file');
+  assert.equal(pkgBuf.slice(0,2).toString('latin1'),'PK','downloaded file is a real zip (PK signature)');
 
   // Real ML-DSA-87 (Dilithium-5) signing: sign the card, then download it as a standalone SVG with an
   // embedded QR whose target (activate-card) re-verifies the signature and activates the card server-side.
@@ -111,18 +118,6 @@ const target=process.env.HASHCOD_FIRST_SCREEN_URL||'http://127.0.0.1:8097/';
   assert.equal(activation.body.ok,true,'scanning the QR target activates the card');
   assert.equal(activation.body.status,'active','the card is marked active after the scan');
   assert.equal(activation.body.network.mrn,5,'the activated network matches the signed mrn');
-
-  // C/C++ export for microcontrollers/embedded/IoT: a self-contained, malloc-free C99 header.
-  const [cDownload]=await Promise.all([
-    page.waitForEvent('download',{timeout:10000}),
-    page.click('.hhf-export-c-btn'),
-  ]);
-  assert.match(cDownload.suggestedFilename(),/^HIN-5mrn-.*\.h$/,'C export downloads as a .h header with the live network parameters');
-  const cPath=await cDownload.path();
-  const cText=await readFile(cPath,'utf8');
-  assert(cText.includes('#define HIN_N 5'),'exported header encodes the live mrn');
-  assert(cText.includes('#define HIN_REGIONS 5'),'exported header encodes 2*mrn-5 regions');
-  assert(/#include <math\.h>/.test(cText)&&!/\bmalloc\s*\(|\bfree\s*\(|<stdio\.h>/.test(cText),'exported header is malloc-free and dependency-free (embedded-safe)');
 
   // OBD / OBS learning-technique selector (Entrenar step): real server-side SGD training then real
   // second-order pruning, not a client-side simulation. Confirm the segmented control, the conditional
@@ -161,30 +156,6 @@ const target=process.env.HASHCOD_FIRST_SCREEN_URL||'http://127.0.0.1:8097/';
   // Switching technique/mrn/steps invalidates a stale result until the next real train+prune call.
   await page.click('.hhf-seg-btn:has-text("OBD")');
   await page.waitForSelector('.hhf-obs-result',{state:'detached',timeout:5000});
-
-  // ML framework exports: TensorFlow.js (zipped), PyTorch (.pt TorchScript + an inspectable .py/.zip
-  // source variant), and ONNX / TensorFlow Lite (single binary).
-  const modelButtons=await page.$$('.hhf-export-model-btn');
-  assert.equal(modelButtons.length,5,'all five model-export buttons are present (tfjs, pytorch .pt, pytorch source, onnx, tflite)');
-  const modelExpectations=[
-    {label:'TensorFlow.js',ext:/\.zip$/},
-    {label:'PyTorch (.pt)',ext:/\.pt$/},
-    {label:'PyTorch (fuente)',ext:/\.zip$/},
-    {label:'ONNX',ext:/\.onnx$/},
-    {label:'TensorFlow Lite',ext:/\.tflite$/},
-  ];
-  for(const {label,ext} of modelExpectations){
-    const [dl]=await Promise.all([
-      page.waitForEvent('download',{timeout:15000}),
-      page.click(`.hhf-export-model-btn:has-text("${label}")`),
-    ]);
-    const name=dl.suggestedFilename();
-    assert.match(name,/^HIN-5mrn-/,`${label} export filename encodes the live mrn`);
-    assert.match(name,ext,`${label} export downloads with the expected extension`);
-    const p=await dl.path();
-    const size=(await stat(p)).size;
-    assert(size>50,`${label} export is a non-trivial file (${size} bytes)`);
-  }
 
   await page.click('.htk-icon-button[aria-label="Cerrar"]');
   await page.waitForSelector('#d5HinFactoryTool',{state:'detached',timeout:5000});

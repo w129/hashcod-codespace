@@ -154,14 +154,9 @@ if (preg_match('~^/api/hin/(?:sign-card|activate-card)$~', (string)$bootstrapSyn
     require __DIR__ . '/hin-card-api.php';
     exit;
 }
-// Export a HIN network as a self-contained C header for microcontrollers/embedded/IoT targets.
-if ($bootstrapSyncPath === '/api/hin/export-c') {
-    require __DIR__ . '/hin-c-export-api.php';
-    exit;
-}
-// Export a HIN network for TensorFlow.js, PyTorch, ONNX or TensorFlow Lite.
-if ($bootstrapSyncPath === '/api/hin/export-model') {
-    require __DIR__ . '/hin-model-export-api.php';
+// Export a HIN network as a single signed .zip (card.svg + hin-package.json).
+if ($bootstrapSyncPath === '/api/hin/export-package') {
+    require __DIR__ . '/hin-package-api.php';
     exit;
 }
 // Train a HIN network on its demo dataset, optionally pruning with Optimal Brain Damage / Optimal Brain Surgeon.

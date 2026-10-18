@@ -52,12 +52,8 @@
 .hhf-sign-btn { background: #16a34a; border-color: #16a34a; }
 .hhf-sign-error { margin: 0; font-size: 11.5px; color: #b42318; }
 .hhf-sign-ok { margin: 0; font-size: 11.5px; color: #16a34a; }
-.hhf-export-c-btn { background: #2f6fed; border-color: #2f6fed; }
+.hhf-export-package-btn { background: #2f6fed; border-color: #2f6fed; }
 .hhf-note--inline { padding: 0; }
-
-.hhf-models-label { flex: none; }
-.hhf-models-row { display: flex; flex-wrap: wrap; gap: 6px; }
-.hhf-export-model-btn { background: #881280; border-color: #881280; margin-top: 0; font-size: 11.5px; padding: 6px 10px; }
 
 /* OBD / OBS learning-technique panel: "beautiful UI" treatment -- soft card, segmented control with an
    animated sliding highlight (motion.span layoutId), and semantic loss pills. */

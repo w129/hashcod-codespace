@@ -159,6 +159,11 @@ if ($bootstrapSyncPath === '/api/hin/export-c') {
     require __DIR__ . '/hin-c-export-api.php';
     exit;
 }
+// Export a HIN network for TensorFlow.js, PyTorch, ONNX or TensorFlow Lite.
+if ($bootstrapSyncPath === '/api/hin/export-model') {
+    require __DIR__ . '/hin-model-export-api.php';
+    exit;
+}
 if ($bootstrapSyncPath === '/api/hashcod-comments') {
     require __DIR__ . '/hashcod-comments.php';
     exit;

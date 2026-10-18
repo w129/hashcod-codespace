@@ -176,7 +176,14 @@ function CardBody({ mrn, Y, steps, status, regions }) {
     </div>
   </div>;
 }
-function PublishBody({ mrn, Y, steps, status, regions, nodeIds, onDownload, signing, signResult, signError, onSignCard, onDownloadSignedSvg, onExportC }) {
+const MODEL_FORMATS = [
+  { id: 'tfjs', label: 'TensorFlow.js', hint: 'model.json + weights.bin (.zip) para navegador o Node' },
+  { id: 'torch', label: 'PyTorch', hint: 'módulo nn.Module (.py) + pesos (.zip), sin dependencia de torch en el servidor' },
+  { id: 'onnx', label: 'ONNX', hint: 'grafo estándar .onnx, interoperable entre frameworks' },
+  { id: 'tflite', label: 'TensorFlow Lite', hint: 'FlatBuffer .tflite para móviles y TinyML' },
+];
+
+function PublishBody({ mrn, Y, steps, status, regions, nodeIds, onDownload, signing, signResult, signError, onSignCard, onDownloadSignedSvg, onExportC, onExportModel }) {
   return <div className="hhf-body">
     <p className="hhf-mono hhf-small"><span className="hhf-k">{'{'}</span></p>
     <p className="hhf-mono hhf-small hhf-indent"><span className="hhf-k">"name"</span>: <span className="hhf-str">"HIN {mrn}mrn {Y.toFixed(1)}Ymrn"</span>,</p>
@@ -199,6 +206,16 @@ function PublishBody({ mrn, Y, steps, status, regions, nodeIds, onDownload, sign
         <ChipIcon /> Exportar a C (IoT / microcontroladores)
       </button>
       <p className="hhf-note hhf-note--inline">Header C99 autocontenido, sin malloc ni dependencias (AVR, ARM Cortex-M, ESP8266/ESP32).</p>
+    </div>
+    <div className="hhf-sign">
+      <span className="hhf-label hhf-models-label">Exportar como modelo</span>
+      <div className="hhf-models-row">
+        {MODEL_FORMATS.map(f => (
+          <button key={f.id} data-ui type="button" className="hhf-download hhf-export-model-btn" title={f.hint} onClick={() => onExportModel(f.id)}>
+            <ChipIcon /> {f.label}
+          </button>
+        ))}
+      </div>
     </div>
   </div>;
 }
@@ -315,7 +332,7 @@ function FactoryCanvas({ state }) {
     train: <TrainBody steps={state.steps} setSteps={state.setSteps} status={state.status} setStatus={state.setStatus} />,
     card: <CardBody mrn={state.mrn} Y={state.Y} steps={state.steps} status={state.status} regions={state.regions} />,
     publish: <PublishBody mrn={state.mrn} Y={state.Y} steps={state.steps} status={state.status} regions={state.regions} nodeIds={state.nodeIds} onDownload={state.onDownload}
-      signing={state.signing} signResult={state.signResult} signError={state.signError} onSignCard={state.onSignCard} onDownloadSignedSvg={state.onDownloadSignedSvg} onExportC={state.onExportC} />,
+      signing={state.signing} signResult={state.signResult} signError={state.signError} onSignCard={state.onSignCard} onDownloadSignedSvg={state.onDownloadSignedSvg} onExportC={state.onExportC} onExportModel={state.onExportModel} />,
   };
 
   return <div ref={canvasRef} className={`hfc-canvas hhf-canvas${panning ? ' is-panning' : ''}`} style={{ height: canvasH }}
@@ -420,8 +437,18 @@ export default function HinFactoryTool({ onClose }) {
     document.body.appendChild(a); a.click(); a.remove();
   };
 
+  // Same reduced two-layer form (hin-export-lib.php) the server uses for every format: TensorFlow.js
+  // and PyTorch are built as plain JSON/JS (no server-side TF/torch needed), ONNX and TensorFlow Lite
+  // go through the real `onnx`/`flatbuffers`+`tflite` libraries via a Python bridge (scripts/).
+  const onExportModel = format => {
+    const params = new URLSearchParams({ format, mrn: String(mrn), Ymrn: Y.toFixed(1), steps: String(steps), status });
+    const a = document.createElement('a');
+    a.href = `/api/hin/export-model?${params.toString()}`;
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+
   const state = { mrn, setMrn, Y, setY, steps, setSteps, status, setStatus, regions, nodeIds, onDownload,
-    signing, signResult, signError, onSignCard, onDownloadSignedSvg, onExportC };
+    signing, signResult, signError, onSignCard, onDownloadSignedSvg, onExportC, onExportModel };
 
   return createPortal(<div className="htk-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
     <motion.section id="d5HinFactoryTool" className="htk-shell htk-shell--wide hhf" role="dialog" aria-modal="true" aria-labelledby="hhf-title"

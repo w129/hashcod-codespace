@@ -1,0 +1,7 @@
+# Installed into its own venv (/opt/l8-hin-py), isolated from /opt/l8-py's numpy<2 pin
+# (requirements-streamlit.txt): onnx>=1.20 needs numpy>=2. Used only to GENERATE .onnx/.tflite
+# files for HIN network exports (hin-onnx-export.php, hin-tflite-export.php) -- never the full
+# TensorFlow/PyTorch toolchain, which this app never runs server-side.
+onnx==1.23.2
+flatbuffers==25.12.19
+tflite==2.18.0

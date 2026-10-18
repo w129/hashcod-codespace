@@ -47,6 +47,9 @@ RUN apt-get update && apt-get install -y \
     && python3 -m venv /opt/l8-py \
     && /opt/l8-py/bin/pip install --no-cache-dir --upgrade pip \
     && chown -R l8user:l8group /opt/l8-py \
+    && python3 -m venv /opt/l8-hin-py \
+    && /opt/l8-hin-py/bin/pip install --no-cache-dir --upgrade pip \
+    && chown -R l8user:l8group /opt/l8-hin-py \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=file-vault-totp-builder /out/hashcod-file-vault-totp /usr/local/bin/hashcod-file-vault-totp
@@ -119,6 +122,11 @@ RUN /opt/l8-py/bin/pip install --no-cache-dir -r /tmp/requirements-streamlit.txt
     && ln -sf /opt/l8-py/bin/streamlit /usr/local/bin/streamlit \
     && ln -sf /opt/l8-py/bin/python /usr/local/bin/l8-python \
     && rm -f /tmp/requirements-streamlit.txt /tmp/requirements-tokenization.txt /tmp/requirements-constancia.txt
+
+# Separate venv so onnx's numpy>=2 requirement never collides with /opt/l8-py's numpy<2 pin above.
+COPY requirements-hin-export.txt /tmp/requirements-hin-export.txt
+RUN /opt/l8-hin-py/bin/pip install --no-cache-dir -r /tmp/requirements-hin-export.txt \
+    && rm -f /tmp/requirements-hin-export.txt
 
 COPY . /var/www/html
 

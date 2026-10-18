@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const {execFileSync}=require('node:child_process');
 const path=require('node:path');
-const {readFile}=require('node:fs/promises');
+const {readFile,stat}=require('node:fs/promises');
 
 const target=process.env.HASHCOD_FIRST_SCREEN_URL||'http://127.0.0.1:8097/';
 
@@ -123,6 +123,28 @@ const target=process.env.HASHCOD_FIRST_SCREEN_URL||'http://127.0.0.1:8097/';
   assert(cText.includes('#define HIN_N 5'),'exported header encodes the live mrn');
   assert(cText.includes('#define HIN_REGIONS 5'),'exported header encodes 2*mrn-5 regions');
   assert(/#include <math\.h>/.test(cText)&&!/\bmalloc\s*\(|\bfree\s*\(|<stdio\.h>/.test(cText),'exported header is malloc-free and dependency-free (embedded-safe)');
+
+  // ML framework exports: TensorFlow.js / PyTorch (zipped) and ONNX / TensorFlow Lite (single binary).
+  const modelButtons=await page.$$('.hhf-export-model-btn');
+  assert.equal(modelButtons.length,4,'all four model-export buttons are present (tfjs, pytorch, onnx, tflite)');
+  const modelExpectations=[
+    {label:'TensorFlow.js',ext:/\.zip$/},
+    {label:'PyTorch',ext:/\.zip$/},
+    {label:'ONNX',ext:/\.onnx$/},
+    {label:'TensorFlow Lite',ext:/\.tflite$/},
+  ];
+  for(const {label,ext} of modelExpectations){
+    const [dl]=await Promise.all([
+      page.waitForEvent('download',{timeout:15000}),
+      page.click(`.hhf-export-model-btn:has-text("${label}")`),
+    ]);
+    const name=dl.suggestedFilename();
+    assert.match(name,/^HIN-5mrn-/,`${label} export filename encodes the live mrn`);
+    assert.match(name,ext,`${label} export downloads with the expected extension`);
+    const p=await dl.path();
+    const size=(await stat(p)).size;
+    assert(size>50,`${label} export is a non-trivial file (${size} bytes)`);
+  }
 
   await page.click('.htk-icon-button[aria-label="Cerrar"]');
   await page.waitForSelector('#d5HinFactoryTool',{state:'detached',timeout:5000});

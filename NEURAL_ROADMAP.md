@@ -14,9 +14,31 @@ Reglas: las secciones 1-11 de `AGENTS.md` (seguridad, arquitectura, paridad virt
 - Sin datos reales comprobados, sin pantalla de administración (el visor `<hashcod-neural-viewer>` existe pero no está montado) y el webhook de GitHub solo funciona si `HASHCOD_NEURAL_WEBHOOK_SECRET` está en Railway.
 
 ### 1.2 Fase 0 · Ver la red (primero)
-- Montar el visor en el admin: **Seguridad › Red neuronal** (diseño Animate UI, blanco y negro): grafo con las 8 regiones, probabilidad actual, pesos, contadores y evolución.
-- Alerta de salud si la probabilidad de sesión limpia cae bajo un umbral tras un despliegue.
-- Ruta de estado para el admin que no dependa del periodo de plataforma.
+
+**Solo planeación, nada construido (decidido el 18-oct-2026):** esta fase se ideó, se llegó a montar un prototipo en el admin (`Seguridad › Red neuronal`, commits `ffe75c93`/`7f9f683d`/`2682a630`) y el propietario pidió revertirlo (`fb79b0e7`/`246f1d03`/`aa250abf`) — **nunca debe vivir en el admin mientras esto siga en fase de diseño**; ahí solo se planea, no se desarrolla. Construir de verdad requiere una decisión explícita de pasar a desarrollo.
+
+**Decisiones de diseño ya tomadas (18-oct-2026), pendientes de construir cuando se autorice:**
+- ~~Grafo SVG de las 8 regiones (`<hashcod-neural-viewer>`)~~ **descartado**: no se necesita visualización de grafo. En su lugar, la red se presenta como una **tarjeta** (ver abajo).
+- **Formato tarjeta "inspector"**: tarjeta de tamaño fijo ~630×700px, fondo blanco, bordes redondeados (radius 6), sombra suave, texto monoespaciado, con tres líneas de color (nombre de la red en un color, lista/resumen de nodos en otro, tamaño/parámetros en gris) — inspirada en el estilo de las tarjetas de inspector de elementos del navegador (tag/classes/size con colores distintos), pero con datos de la red en vez de datos de un elemento DOM.
+- **JSON propio de la tarjeta** (la red representada como datos, no solo descrita): estructura general —
+  ```json
+  {
+    "version": "1.0",
+    "brand": "hashcod",
+    "cards": [{
+      "id": "hin-produccion",
+      "type": "neural-net-inspector",
+      "icon": "neural-net",
+      "network": { "name": "HIN 9mrn 1Ymrn", "nodes": ["N0 (Repo)", "..."], "regions": ["I1_Superior_Izq", "..."] },
+      "size": { "steps": 0, "params": 9, "unit": "pasos" },
+      "style": { "nameColor": "#881280", "nodeColor": "#1A1AA6", "sizeColor": "#5F6368", "background": "#FFFFFF", "radius": 6, "shadow": "0 2px 8px rgba(0,0,0,0.2)" }
+    }]
+  }
+  ```
+  Implementación de referencia (revertida, pero conservada como ejemplo de código ya probado): función `neuralInspectorCard()` + componente `InspectorCard`, ambos en el commit `2682a630` (consultar el diff en git history, no en el árbol actual).
+- Alerta de salud si la probabilidad de sesión limpia cae bajo un umbral tras un despliegue: sigue siendo buena idea, pendiente de construir junto con la tarjeta.
+- Ruta de estado para el admin que no dependa del periodo de plataforma (`/api/neural/estado` eximida del guard, ver `router.php`): este punto **sí seguía siendo un bug real e independiente del admin** (la ruta estaba más restringida de lo que debía para cualquier lector sin periodo de plataforma activo), pero se revirtió junto con todo lo demás porque el pedido fue revertir el conjunto completo. Si se retoma el desarrollo, re-aplicar esa exención es trivial (un `in_array` en `router.php`) y sigue siendo correcta.
+- Dónde debe vivir la tarjeta cuando se construya: **a decidir** — el propietario dijo explícitamente "nunca en el admin"; posibles lugares reales: la pestaña `mrn` de Hashcod Craft (ya existe y es "el sitio natural donde el usuario vería y manejaría su propia red", ver 1.1), o un panel nuevo fuera del admin. Confirmar antes de construir.
 
 ### 1.3 Fase 1 · Una red por usuario (mismo grafo, otro propósito)
 - Un estado por cuenta (17 pesos útiles) guardado con el id de cuenta. El modelo global es el **punto de partida** de cada persona; después aprende solo de ella. Con pocas sesiones la interfaz debe decir «aún aprendiendo».

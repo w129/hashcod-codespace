@@ -117,7 +117,9 @@ function FactoryCanvas({ state }) {
   const [heights, setHeights] = useState(EST_H);
   const [active, setActive] = useState(null);
   const [offsets, setOffsets] = useState({});
+  const [panning, setPanning] = useState(false);
   const drag = useRef(null);
+  const pan = useRef(null);
 
   useLayoutEffect(() => {
     const canvas = canvasRef.current;
@@ -193,6 +195,26 @@ function FactoryCanvas({ state }) {
   const wasDragged = () => drag.current?.moved === true;
   const lit = edge => active === edge.from || active === edge.to;
 
+  // Panning: drag the empty canvas background (not a node) to scroll the wrap sideways/down,
+  // so content past the visible viewport is reachable with the mouse, not just the scrollbar.
+  const onCanvasPointerDown = event => {
+    if (event.target !== event.currentTarget) return;
+    const wrap = canvasRef.current?.closest('.hhf-canvas-wrap');
+    if (!wrap) return;
+    pan.current = { startX: event.clientX, startY: event.clientY, scrollLeft: wrap.scrollLeft, scrollTop: wrap.scrollTop };
+    event.currentTarget.setPointerCapture(event.pointerId);
+    setPanning(true);
+  };
+  const onCanvasPointerMove = event => {
+    const p = pan.current;
+    if (!p) return;
+    const wrap = canvasRef.current?.closest('.hhf-canvas-wrap');
+    if (!wrap) return;
+    wrap.scrollLeft = p.scrollLeft - (event.clientX - p.startX);
+    wrap.scrollTop = p.scrollTop - (event.clientY - p.startY);
+  };
+  const onCanvasPointerUp = () => { pan.current = null; setPanning(false); };
+
   const BODIES = {
     config: <ConfigBody mrn={state.mrn} setMrn={state.setMrn} Y={state.Y} setY={state.setY} />,
     build: <BuildBody mrn={state.mrn} Y={state.Y} regions={state.regions} />,
@@ -201,7 +223,8 @@ function FactoryCanvas({ state }) {
     publish: <PublishBody mrn={state.mrn} Y={state.Y} steps={state.steps} status={state.status} regions={state.regions} nodeIds={state.nodeIds} onDownload={state.onDownload} />,
   };
 
-  return <div ref={canvasRef} className="hfc-canvas hhf-canvas" style={{ height: canvasH }}>
+  return <div ref={canvasRef} className={`hfc-canvas hhf-canvas${panning ? ' is-panning' : ''}`} style={{ height: canvasH }}
+    onPointerDown={onCanvasPointerDown} onPointerMove={onCanvasPointerMove} onPointerUp={onCanvasPointerUp}>
     <svg width={cw} height={canvasH} className="hfc-edges" aria-hidden="true">
       {edges.map(edge => <path key={`${edge.from}-${edge.to}`} d={bezier(edge)} fill="none" stroke={lit(edge) ? 'var(--hfc-accent)' : 'var(--hfc-line-strong)'} strokeWidth="1.25" className="hfc-edge" />)}
     </svg>
@@ -262,7 +285,7 @@ export default function HinFactoryTool({ onClose }) {
           <div><span className="htk-eyebrow">Hashcod · HIN</span><h2 id="hhf-title">Fábrica de mini redes neuronales</h2></div></div>
         <button className="htk-icon-button" type="button" aria-label="Cerrar" onClick={onClose}>×</button>
       </header>
-      <p className="hhf-note">Arrastra las tarjetas para reordenarlas; todo corre en tu navegador y el paquete final se descarga a tu equipo (nada se sube al servidor).</p>
+      <p className="hhf-note">Arrastra una tarjeta para moverla, o el fondo para desplazar la vista; todo corre en tu navegador y el paquete final se descarga a tu equipo (nada se sube al servidor).</p>
       <div className="hhf-canvas-wrap hfc"><FactoryCanvas state={state} /></div>
     </motion.section>
   </div>, document.body);

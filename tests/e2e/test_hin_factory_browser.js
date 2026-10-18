@@ -46,6 +46,17 @@ const target=process.env.HASHCOD_FIRST_SCREEN_URL||'http://127.0.0.1:8097/';
 
   const stepCard=label=>`.hfc-node:has(.hfc-pill:has-text("${label}")) .hhf-stepcard`;
 
+  // Dragging the empty canvas background (not a node) must pan the view, so content below the
+  // fold (e.g. the later steps) is reachable with the mouse, not only via the scrollbar.
+  const wrapBox=await page.$eval('.hhf-canvas-wrap',el=>{const r=el.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+16};});
+  await page.mouse.move(wrapBox.x,wrapBox.y);
+  await page.mouse.down();
+  await page.mouse.move(wrapBox.x,wrapBox.y-300,{steps:10});
+  await page.mouse.up();
+  const scrolled=await page.$eval('.hhf-canvas-wrap',el=>el.scrollTop);
+  assert(scrolled>0,'dragging the canvas background must pan (scroll) the view');
+  await page.$eval('.hhf-canvas-wrap',el=>{el.scrollTop=0;el.scrollLeft=0;});
+
   // Default state: mrn=9 -> 2*9-5=13 regions, shown in the Generar step body.
   await page.click(stepCard('Generar'));
   assert((await page.textContent('.hhf')).includes('13 regiones'),'default mrn=9 must render 13 regions (2*mrn-5)');

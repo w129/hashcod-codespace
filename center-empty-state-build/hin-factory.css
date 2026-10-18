@@ -4,7 +4,10 @@
 .hhf { display: flex; flex-direction: column; min-height: 0; }
 .hhf-note { margin: 0; padding: 10px 20px 0; color: var(--htk-muted, #858585); font-size: 12px; }
 .hhf-canvas-wrap { flex: 1 1 auto; min-height: 0; padding: 16px 20px 20px; overflow: auto; margin-top: 10px !important; }
-.hhf-canvas { max-height: 68vh; }
+/* .hfc-canvas (request-flowchart.css) caps itself at 68vh with overflow:hidden; here the WRAP
+   scrolls instead, so the canvas must render at its full content height and never clip. */
+.hhf-canvas { max-height: none; overflow: visible; cursor: grab; touch-action: none; }
+.hhf-canvas.is-panning { cursor: grabbing; }
 
 .hhf-stepcard { cursor: grab; }
 .hhf-stepcard.is-active { box-shadow: 0 0 0 1.5px var(--hfc-accent), 0 2px 10px rgba(0,0,0,.045); }

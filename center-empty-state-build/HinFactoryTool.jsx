@@ -59,6 +59,11 @@ function DownloadIcon() {
 function SignIcon() {
   return <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3Z" /><path d="m14 7 3 3" /></svg>;
 }
+function ChipIcon() {
+  return <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="6" y="6" width="12" height="12" rx="1.5" /><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+  </svg>;
+}
 
 const xmlEscape = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -171,7 +176,7 @@ function CardBody({ mrn, Y, steps, status, regions }) {
     </div>
   </div>;
 }
-function PublishBody({ mrn, Y, steps, status, regions, nodeIds, onDownload, signing, signResult, signError, onSignCard, onDownloadSignedSvg }) {
+function PublishBody({ mrn, Y, steps, status, regions, nodeIds, onDownload, signing, signResult, signError, onSignCard, onDownloadSignedSvg, onExportC }) {
   return <div className="hhf-body">
     <p className="hhf-mono hhf-small"><span className="hhf-k">{'{'}</span></p>
     <p className="hhf-mono hhf-small hhf-indent"><span className="hhf-k">"name"</span>: <span className="hhf-str">"HIN {mrn}mrn {Y.toFixed(1)}Ymrn"</span>,</p>
@@ -188,6 +193,12 @@ function PublishBody({ mrn, Y, steps, status, regions, nodeIds, onDownload, sign
         <p className="hhf-sign-ok">Firmada · id {signResult.id.slice(0, 12)}… · lista para activarse al escanear el QR.</p>
         <button data-ui type="button" className="hhf-download hhf-download-signed" onClick={onDownloadSignedSvg}><DownloadIcon /> Descargar tarjeta firmada (SVG + QR)</button>
       </>}
+    </div>
+    <div className="hhf-sign">
+      <button data-ui type="button" className="hhf-download hhf-export-c-btn" onClick={onExportC}>
+        <ChipIcon /> Exportar a C (IoT / microcontroladores)
+      </button>
+      <p className="hhf-note hhf-note--inline">Header C99 autocontenido, sin malloc ni dependencias (AVR, ARM Cortex-M, ESP8266/ESP32).</p>
     </div>
   </div>;
 }
@@ -304,7 +315,7 @@ function FactoryCanvas({ state }) {
     train: <TrainBody steps={state.steps} setSteps={state.setSteps} status={state.status} setStatus={state.setStatus} />,
     card: <CardBody mrn={state.mrn} Y={state.Y} steps={state.steps} status={state.status} regions={state.regions} />,
     publish: <PublishBody mrn={state.mrn} Y={state.Y} steps={state.steps} status={state.status} regions={state.regions} nodeIds={state.nodeIds} onDownload={state.onDownload}
-      signing={state.signing} signResult={state.signResult} signError={state.signError} onSignCard={state.onSignCard} onDownloadSignedSvg={state.onDownloadSignedSvg} />,
+      signing={state.signing} signResult={state.signResult} signError={state.signError} onSignCard={state.onSignCard} onDownloadSignedSvg={state.onDownloadSignedSvg} onExportC={state.onExportC} />,
   };
 
   return <div ref={canvasRef} className={`hfc-canvas hhf-canvas${panning ? ' is-panning' : ''}`} style={{ height: canvasH }}
@@ -400,8 +411,17 @@ export default function HinFactoryTool({ onClose }) {
     }
   };
 
+  // The server builds the C from hin-lib.php's real topology/forward-pass maths (the same source the
+  // JSON/card downloads already read from), so this never risks drifting from a second, re-implemented copy.
+  const onExportC = () => {
+    const params = new URLSearchParams({ mrn: String(mrn), Ymrn: Y.toFixed(1), steps: String(steps), status });
+    const a = document.createElement('a');
+    a.href = `/api/hin/export-c?${params.toString()}`;
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+
   const state = { mrn, setMrn, Y, setY, steps, setSteps, status, setStatus, regions, nodeIds, onDownload,
-    signing, signResult, signError, onSignCard, onDownloadSignedSvg };
+    signing, signResult, signError, onSignCard, onDownloadSignedSvg, onExportC };
 
   return createPortal(<div className="htk-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
     <motion.section id="d5HinFactoryTool" className="htk-shell htk-shell--wide hhf" role="dialog" aria-modal="true" aria-labelledby="hhf-title"

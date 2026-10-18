@@ -112,6 +112,18 @@ const target=process.env.HASHCOD_FIRST_SCREEN_URL||'http://127.0.0.1:8097/';
   assert.equal(activation.body.status,'active','the card is marked active after the scan');
   assert.equal(activation.body.network.mrn,5,'the activated network matches the signed mrn');
 
+  // C/C++ export for microcontrollers/embedded/IoT: a self-contained, malloc-free C99 header.
+  const [cDownload]=await Promise.all([
+    page.waitForEvent('download',{timeout:10000}),
+    page.click('.hhf-export-c-btn'),
+  ]);
+  assert.match(cDownload.suggestedFilename(),/^HIN-5mrn-.*\.h$/,'C export downloads as a .h header with the live network parameters');
+  const cPath=await cDownload.path();
+  const cText=await readFile(cPath,'utf8');
+  assert(cText.includes('#define HIN_N 5'),'exported header encodes the live mrn');
+  assert(cText.includes('#define HIN_REGIONS 5'),'exported header encodes 2*mrn-5 regions');
+  assert(/#include <math\.h>/.test(cText)&&!/\bmalloc\s*\(|\bfree\s*\(|<stdio\.h>/.test(cText),'exported header is malloc-free and dependency-free (embedded-safe)');
+
   await page.click('.htk-icon-button[aria-label="Cerrar"]');
   await page.waitForSelector('#d5HinFactoryTool',{state:'detached',timeout:5000});
 

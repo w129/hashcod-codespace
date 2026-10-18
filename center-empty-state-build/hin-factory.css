@@ -52,5 +52,7 @@
 .hhf-sign-btn { background: #16a34a; border-color: #16a34a; }
 .hhf-sign-error { margin: 0; font-size: 11.5px; color: #b42318; }
 .hhf-sign-ok { margin: 0; font-size: 11.5px; color: #16a34a; }
+.hhf-export-c-btn { background: #2f6fed; border-color: #2f6fed; }
+.hhf-note--inline { padding: 0; }
 
 @media (max-width: 640px) { .hhf-card { width: 100%; } }

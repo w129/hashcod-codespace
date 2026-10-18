@@ -154,6 +154,11 @@ if (preg_match('~^/api/hin/(?:sign-card|activate-card)$~', (string)$bootstrapSyn
     require __DIR__ . '/hin-card-api.php';
     exit;
 }
+// Export a HIN network as a self-contained C header for microcontrollers/embedded/IoT targets.
+if ($bootstrapSyncPath === '/api/hin/export-c') {
+    require __DIR__ . '/hin-c-export-api.php';
+    exit;
+}
 if ($bootstrapSyncPath === '/api/hashcod-comments') {
     require __DIR__ . '/hashcod-comments.php';
     exit;

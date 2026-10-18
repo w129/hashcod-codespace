@@ -501,7 +501,7 @@ function FactoryGate({ onClose, onUnlocked, reduce }) {
       <AnimatePresence mode="wait">
         {!unlocked ? (
           <motion.div key="locked" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
-            <motion.div className="hhf-gate-icon" animate={reduce ? {} : { boxShadow: ['0 0 0 0 rgba(47,111,237,.35)', '0 0 0 10px rgba(47,111,237,0)'] }} transition={{ duration: 2, repeat: Infinity, ease: 'easeOut' }}>
+            <motion.div className="hhf-gate-icon" animate={reduce ? {} : { boxShadow: ['0 0 0 0 rgba(15,23,42,.28)', '0 0 0 10px rgba(15,23,42,0)'] }} transition={{ duration: 2, repeat: Infinity, ease: 'easeOut' }}>
               <ShieldLockIcon />
             </motion.div>
             <h2 id="hhf-gate-title" className="hhf-gate-title">Fábrica bloqueada</h2>

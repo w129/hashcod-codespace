@@ -115,51 +115,51 @@
 
 @media (max-width: 640px) { .hhf-card { width: 100%; } }
 
-/* ── entry gate: dark "spectrum" lock card with an animated glow ring, independent of .hfc's vars since
-   it renders standalone (before the factory canvas exists). */
+/* ── entry gate: same light, black-accent palette as the rest of the platform (.hfc/.htk-shell: white
+   surface, near-black accent #141413, slate ink, light borders), independent of .hfc's vars since it
+   renders standalone (before the factory canvas exists). */
 .hhf-gate {
   position: relative; width: min(380px, 100%); padding: 34px 28px 28px; border-radius: 20px;
-  background: radial-gradient(120% 140% at 50% -10%, #1f2430 0%, #0b0d12 58%, #07080b 100%);
-  box-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 24px 60px rgba(0,0,0,.45);
-  color: #e7e9ee; text-align: center; font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  background: #ffffff; border: 1px solid #e2e8f0;
+  box-shadow: 0 0 0 1px rgba(15,23,42,.04), 0 24px 60px rgba(15,23,42,.18);
+  color: #0f172a; text-align: center; font-family: 'IBM Plex Sans', system-ui, sans-serif;
   overflow: hidden;
 }
 .hhf-gate-glow {
   position: absolute; inset: -40% -40% auto -40%; height: 220px; pointer-events: none;
-  background: radial-gradient(closest-side, rgba(99,126,255,.35), rgba(99,126,255,0) 70%);
-  filter: blur(6px);
+  background: radial-gradient(closest-side, rgba(20,20,19,.06), rgba(20,20,19,0) 70%);
 }
 .hhf-gate-close {
-  position: absolute; top: 10px; right: 10px; color: #9aa3b8;
+  position: absolute; top: 10px; right: 10px; color: #94a3b8;
 }
-.hhf-gate-close:hover { color: #e7e9ee; }
+.hhf-gate-close:hover { color: #0f172a; }
 .hhf-gate-icon {
   position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center;
   width: 58px; height: 58px; margin-bottom: 14px; border-radius: 16px;
-  background: linear-gradient(160deg, #2f6fed 0%, #7c3aed 100%); color: #fff;
-  box-shadow: 0 8px 24px rgba(47,111,237,.35);
+  background: #141413; color: #fff;
+  box-shadow: 0 8px 24px rgba(15,23,42,.2);
 }
-.hhf-gate-title { position: relative; z-index: 1; margin: 0 0 8px; font-size: 18px; font-weight: 700; letter-spacing: -.01em; color: #fff; }
-.hhf-gate-sub { position: relative; z-index: 1; margin: 0 0 20px; font-size: 12.5px; line-height: 1.55; color: #a7adc0; }
-.hhf-gate-sub strong { color: #d7dcf0; font-weight: 600; }
+.hhf-gate-title { position: relative; z-index: 1; margin: 0 0 8px; font-size: 18px; font-weight: 700; letter-spacing: -.01em; color: #0f172a; }
+.hhf-gate-sub { position: relative; z-index: 1; margin: 0 0 20px; font-size: 12.5px; line-height: 1.55; color: #64748b; }
+.hhf-gate-sub strong { color: #0f172a; font-weight: 600; }
 .hhf-gate-input {
   position: relative; z-index: 1; width: 100%; padding: 13px 10px; border-radius: 12px;
-  border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.05); color: #fff;
+  border: 1px solid #e2e8f0; background: #f8fafc; color: #0f172a;
   font: 700 22px/1 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .18em; text-align: center;
   text-transform: uppercase; outline: none; transition: border-color .15s, box-shadow .15s, background .15s;
 }
-.hhf-gate-input::placeholder { color: #565c70; letter-spacing: .18em; }
-.hhf-gate-input:focus { border-color: #637eff; background: rgba(99,126,255,.08); box-shadow: 0 0 0 3px rgba(99,126,255,.22); }
+.hhf-gate-input::placeholder { color: #cbd5e1; letter-spacing: .18em; }
+.hhf-gate-input:focus { border-color: #141413; background: #fff; box-shadow: 0 0 0 3px rgba(15,23,42,.08); }
 .hhf-gate-input:disabled { opacity: .6; }
-.hhf-gate-error { position: relative; z-index: 1; margin: 10px 0 0; font-size: 11.5px; color: #ff8585; overflow: hidden; }
+.hhf-gate-error { position: relative; z-index: 1; margin: 10px 0 0; font-size: 11.5px; color: #b42318; overflow: hidden; }
 .hhf-gate-submit {
-  position: relative; z-index: 1; width: 100%; margin-top: 16px; padding: 12px; border: none; border-radius: 12px;
-  background: linear-gradient(135deg, #2f6fed, #7c3aed); color: #fff; font: 700 13px/1 system-ui, sans-serif;
-  letter-spacing: .01em; cursor: pointer; box-shadow: 0 10px 24px rgba(47,111,237,.3);
+  position: relative; z-index: 1; width: 100%; margin-top: 16px; padding: 12px; border: 1px solid #141413; border-radius: 12px;
+  background: #141413; color: #fff; font: 700 13px/1 system-ui, sans-serif;
+  letter-spacing: .01em; cursor: pointer; box-shadow: 0 10px 24px rgba(15,23,42,.14);
   transition: filter .15s, transform .15s;
 }
-.hhf-gate-submit:hover:not(:disabled) { filter: brightness(1.08); }
+.hhf-gate-submit:hover:not(:disabled) { filter: brightness(1.3); }
 .hhf-gate-submit:active:not(:disabled) { transform: translateY(1px); }
-.hhf-gate-submit:disabled { opacity: .4; cursor: default; box-shadow: none; }
+.hhf-gate-submit:disabled { opacity: .35; cursor: default; box-shadow: none; }
 .hhf-gate-ok { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 24px 0; }
-.hhf-gate-ok p { margin: 0; font: 700 14px/1 system-ui, sans-serif; color: #7ee0a0; letter-spacing: .02em; }
+.hhf-gate-ok p { margin: 0; font: 700 14px/1 system-ui, sans-serif; color: #16a34a; letter-spacing: .02em; }

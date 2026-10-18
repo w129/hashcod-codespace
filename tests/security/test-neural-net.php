@@ -138,7 +138,7 @@ if (is_string($pg) && $pg !== '' && extension_loaded('pdo_pgsql')) {
 
 // 11. wiring and isolation
 $router = file_get_contents($root . '/router.php');
-check(strpos($router, "\$bootstrapSyncPath === '/api/neural/webhook'") !== false && strpos($router, "\$bootstrapSyncPath === '/api/neural/estado'") !== false && strpos($router, "'/api/hashcod-review', '/api/hashcod-comments', '/api/neural/sesion'") !== false && strpos($router, 'hashcod-neural.php') !== false, 'router: webhook y estado sin periodo en absoluto (el admin los lee sin "Entrar Gratis"); sesion exige periodo pero no Pro');
+check(strpos($router, "'/api/neural/webhook'") !== false && strpos($router, "'/api/neural/sesion', '/api/neural/estado'") !== false && strpos($router, 'hashcod-neural.php') !== false, 'router: ruta, webhook sin periodo (firmado) y sesion/estado sin exigir Pro');
 foreach (['abuse-gate.php', 'abuse-gate-nn.php', 'security.php', 'threat-intel.php'] as $f) check(stripos(file_get_contents($root . '/' . $f), 'neural-net.php') === false && strpos(file_get_contents($root . '/' . $f), 'neuralForward') === false, "aislamiento: $f no lee la mini red (datos del navegador no deciden seguridad)");
 $trk = file_get_contents($root . '/components/neural-auto-tracker.js');
 check(strpos($trk, 'doNotTrack') !== false && strpos($trk, 'hashcod_neural_optout') !== false && strpos($trk, 'temporary_session_expiry') === false, 'tracker: respeta Do Not Track y opt-out; no lee claves de sessionStorage inexistentes');

@@ -52,12 +52,11 @@ $periodBootstrapRoute = in_array($bootstrapSyncPath, ['/api/code-access', '/api/
     // Public verification of printed constancias (QR / hcod verify) must work for anyone, without a platform period.
     || preg_match('~^/api/constancia/public/HC-\d{4}-\d{6}(?:\.cod)?$~', $bootstrapSyncPath) === 1
     || $bootstrapSyncPath === '/api/constancia/ledger-head'   // public ledger anchor: anyone can verify it without this server
-    || $bootstrapSyncPath === '/api/neural/webhook'   // GitHub activity for the mini neural net: not a user; authenticated by its own HMAC signature
-    || $bootstrapSyncPath === '/api/neural/estado';   // Read-only aggregate status (weights/counters, no account data); the admin dashboard reads it without a platform period of its own.
+    || $bootstrapSyncPath === '/api/neural/webhook';   // GitHub activity for the mini neural net: not a user; authenticated by its own HMAC signature
 if (!$periodBootstrapRoute && preg_match('~^/(?:api/|hashcod-(?:workspace|file-vault|sync\.php)|toolbox-secure\.php)~', $bootstrapSyncPath)) {
     require_once __DIR__ . '/platform-period-lib.php';
     // drawDB (AGPL-3.0), its share backend and the agent workspace (the user pays their own provider) are open to every active platform period, free or Pro.
-    platformPeriodGuard(!in_array($bootstrapSyncPath, ['/api/hashcod-tokenization', '/hashcod-tokenization.php', '/api/hashcod-review', '/api/hashcod-comments', '/api/neural/sesion'], true) && !in_array($bootstrapSyncPath, ['/api/hashcod-builder', '/api/hashcod-shared-storage', '/api/hashcod-craft'], true) && strpos($bootstrapSyncPath, '/api/drawdb-share/') !== 0 && strpos($bootstrapSyncPath, '/api/pi-agent/') !== 0);
+    platformPeriodGuard(!in_array($bootstrapSyncPath, ['/api/hashcod-tokenization', '/hashcod-tokenization.php', '/api/hashcod-review', '/api/hashcod-comments', '/api/neural/sesion', '/api/neural/estado'], true) && !in_array($bootstrapSyncPath, ['/api/hashcod-builder', '/api/hashcod-shared-storage', '/api/hashcod-craft'], true) && strpos($bootstrapSyncPath, '/api/drawdb-share/') !== 0 && strpos($bootstrapSyncPath, '/api/pi-agent/') !== 0);
 }
 // The policy is a public HTML page, including old .php bookmarks. Normalize
 // only these exact aliases before the generic PHP-file denial. The full web

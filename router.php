@@ -164,6 +164,12 @@ if ($bootstrapSyncPath === '/api/hin/train') {
     require __DIR__ . '/hin-train-api.php';
     exit;
 }
+// Entry gate for the HIN Factory: checks a human-typed code against the rotating ML-DSA-87-derived
+// code for the current 5-minute window (generated/displayed to the administrator at /api/admin/factory-gate).
+if ($bootstrapSyncPath === '/api/hin/gate-check') {
+    require __DIR__ . '/hin-gate-api.php';
+    exit;
+}
 if ($bootstrapSyncPath === '/api/hashcod-comments') {
     require __DIR__ . '/hashcod-comments.php';
     exit;
@@ -379,6 +385,17 @@ if ($uri === '/api/admin/user-stats' && ($_SERVER['REQUEST_METHOD'] ?? 'GET') ==
     header('Content-Type: application/json; charset=utf-8');
     header('Cache-Control: no-store, private');
     echo json_encode($stats, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    exit;
+}
+
+// The HIN Factory's current entry-gate code (rotates every 5 minutes, ML-DSA-87-derived; hin-factory-gate-lib.php).
+// adminRequire() above already demands the admin ticket.
+if ($uri === '/api/admin/factory-gate' && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') {
+    require_once __DIR__ . '/hin-factory-gate-lib.php';
+    $record = hinGateCurrent();
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store, private');
+    echo json_encode(['ok' => true, 'code' => $record['code'], 'expiresAt' => $record['expiresAt'], 'windowSeconds' => HIN_GATE_WINDOW_SECONDS], JSON_UNESCAPED_UNICODE);
     exit;
 }
 

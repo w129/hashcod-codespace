@@ -69,6 +69,12 @@ function PackageIcon() {
     <path d="m21 8-9-5-9 5 9 5 9-5Z" /><path d="M3 8v8l9 5 9-5V8" /><path d="M12 13v8" />
   </svg>;
 }
+function ShieldLockIcon({ size = 28 }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M12 21.5s7.5-3.7 7.5-9.5V5.3L12 2.5 4.5 5.3V12c0 5.8 7.5 9.5 7.5 9.5Z" />
+    <rect x="9" y="11.3" width="6" height="4.7" rx="1" /><path d="M10.3 11.3V9.8a1.7 1.7 0 0 1 3.4 0v1.5" />
+  </svg>;
+}
 function PruneIcon() {
   return <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M12 2v6M12 16v6M4.93 4.93l4.24 4.24M14.83 14.83l4.24 4.24M2 12h6M16 12h6M4.93 19.07l4.24-4.24M14.83 9.17l4.24-4.24" />
@@ -433,8 +439,99 @@ function FactoryCanvas({ state }) {
   </div>;
 }
 
+/* ── entry gate: blocks the Factory behind a rotating post-quantum-derived code ──
+ * The admin "Seguridad" view (GET /api/admin/factory-gate) signs the current 5-minute window with the
+ * platform's own ML-DSA-87 key and shows the resulting code; whoever opens the Factory must type that
+ * same code here (POST /api/hin/gate-check) before the tool itself ever renders. Nothing about the real
+ * code is ever sent to this screen -- the server only ever answers true/false. */
+const HHF_GATE_SESSION_KEY = 'hhf-gate-unlocked-v1';
+const hhfGateUnlockedThisSession = () => { try { return sessionStorage.getItem(HHF_GATE_SESSION_KEY) === '1'; } catch { return false; } };
+const hhfGateMarkUnlocked = () => { try { sessionStorage.setItem(HHF_GATE_SESSION_KEY, '1'); } catch { /* best-effort */ } };
+
+function FactoryGate({ onClose, onUnlocked, reduce }) {
+  const [code, setCode] = useState('');
+  const [checking, setChecking] = useState(false);
+  const [error, setError] = useState(null);
+  const [shakeKey, setShakeKey] = useState(0);
+  const inputRef = useRef(null);
+  const [unlocked, setUnlocked] = useState(false);
+
+  useEffect(() => { inputRef.current?.focus(); }, []);
+
+  const digits = code.replace(/[^A-Z0-9]/g, '');
+  const onChange = event => {
+    const raw = event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+    setCode(raw.length > 4 ? raw.slice(0, 4) + '-' + raw.slice(4) : raw);
+    if (error) setError(null);
+  };
+
+  const onSubmit = async () => {
+    if (digits.length !== 8 || checking) return;
+    setChecking(true); setError(null);
+    try {
+      const res = await fetch('/api/hin/gate-check', {
+        method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: digits }),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data) throw new Error();
+      if (data.ok) {
+        hhfGateMarkUnlocked();
+        setUnlocked(true);
+        setTimeout(onUnlocked, 450); // let the "Verificado" checkmark show briefly before swapping to the tool
+      } else {
+        setError('Código incorrecto o vencido. Pide el código vigente en Admin → Seguridad.');
+        setShakeKey(k => k + 1);
+      }
+    } catch {
+      setError('No se pudo verificar el código (error de red).');
+      setShakeKey(k => k + 1);
+    } finally {
+      setChecking(false);
+    }
+  };
+  const onKeyDown = event => { if (event.key === 'Enter') onSubmit(); };
+
+  return <div className="htk-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
+    <motion.section className="hhf-gate" role="dialog" aria-modal="true" aria-labelledby="hhf-gate-title"
+      initial={reduce ? { opacity: 0 } : { opacity: 0, y: 16, scale: .96 }} animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ duration: reduce ? 0 : .35, ease: [0.16, 1, 0.3, 1] }}>
+      <div className="hhf-gate-glow" aria-hidden="true" />
+      <button type="button" className="htk-icon-button hhf-gate-close" aria-label="Cerrar" onClick={onClose}>×</button>
+      <AnimatePresence mode="wait">
+        {!unlocked ? (
+          <motion.div key="locked" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
+            <motion.div className="hhf-gate-icon" animate={reduce ? {} : { boxShadow: ['0 0 0 0 rgba(47,111,237,.35)', '0 0 0 10px rgba(47,111,237,0)'] }} transition={{ duration: 2, repeat: Infinity, ease: 'easeOut' }}>
+              <ShieldLockIcon />
+            </motion.div>
+            <h2 id="hhf-gate-title" className="hhf-gate-title">Fábrica bloqueada</h2>
+            <p className="hhf-gate-sub">Introduce el código de verificación post-cuántica (ML-DSA-87) vigente. Se genera en <strong>Admin → Seguridad</strong> y rota cada 5 minutos.</p>
+            <motion.div key={shakeKey} animate={shakeKey ? { x: [0, -9, 9, -7, 7, -4, 4, 0] } : {}} transition={{ duration: 0.45 }}>
+              <input ref={inputRef} data-ui className="hhf-gate-input" value={code} onChange={onChange} onKeyDown={onKeyDown}
+                placeholder="XXXX-XXXX" maxLength={9} autoComplete="off" spellCheck="false" inputMode="text"
+                aria-label="Código de verificación post-cuántica" disabled={checking} />
+            </motion.div>
+            <AnimatePresence>
+              {error && <motion.p initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="hhf-gate-error">{error}</motion.p>}
+            </AnimatePresence>
+            <button data-ui type="button" className="hhf-gate-submit" onClick={onSubmit} disabled={checking || digits.length !== 8}>
+              {checking ? 'Verificando…' : 'Desbloquear'}
+            </button>
+          </motion.div>
+        ) : (
+          <motion.div key="unlocked" className="hhf-gate-ok" initial={{ opacity: 0, scale: .8 }} animate={{ opacity: 1, scale: 1 }} transition={{ type: 'spring', stiffness: 420, damping: 24 }}>
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+            <p>Verificado</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.section>
+  </div>;
+}
+
 export default function HinFactoryTool({ onClose }) {
   const reduce = useReducedMotion() ?? false;
+  const [gateUnlocked, setGateUnlocked] = useState(hhfGateUnlockedThisSession);
   const [mrn, setMrn] = useState(9);
   const [Y, setY] = useState(1);
   const [steps, setSteps] = useState(128);
@@ -559,6 +656,10 @@ export default function HinFactoryTool({ onClose }) {
     signing, signResult, signError, onSignCard, onDownloadSignedSvg,
     exportingPackage, exportPackageError, onExportPackage,
     technique, setTechnique, sparsity, setSparsity, training, trainResult, trainError, onTrainPrune };
+
+  if (!gateUnlocked) {
+    return createPortal(<FactoryGate onClose={onClose} onUnlocked={() => setGateUnlocked(true)} reduce={reduce} />, document.body);
+  }
 
   return createPortal(<div className="htk-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
     <motion.section id="d5HinFactoryTool" className="htk-shell htk-shell--wide hhf" role="dialog" aria-modal="true" aria-labelledby="hhf-title"

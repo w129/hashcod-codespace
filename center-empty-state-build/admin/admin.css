@@ -264,3 +264,12 @@ a.hadm-btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
 .hadm-ai-top { padding: 0; }
 .hadm-ai-empty { margin: 14px 0; }
 .hadm-ai[data-status="approved"], .hadm-ai[data-status="rejected"] { opacity: .85; }
+
+/* Seguridad > Entrada de la Fábrica HIN */
+.hfgv-code-wrap { display: flex; align-items: center; gap: 12px; margin: 4px 0 16px; }
+.hfgv-code { padding: 14px 18px; border-radius: 12px; background: var(--hadm-brand); color: #fff; font: 700 26px/1 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .14em; }
+.hfgv-copy { min-height: 36px; }
+.hfgv-countdown { display: flex; flex-direction: column; gap: 6px; }
+.hfgv-bar { width: 100%; }
+.hfgv-countdown-text { font: 600 11.5px/1 'IBM Plex Mono', ui-monospace, monospace; color: var(--hadm-ink-3); }
+.hfgv-algo { margin-top: 14px; }

@@ -43,7 +43,25 @@ const target=process.env.HASHCOD_FIRST_SCREEN_URL||'http://127.0.0.1:8097/';
   assert(pos.hinLeft>=pos.pdfRight,'HIN factory button must sit to the right of the PDF-extract button');
 
   await page.click('#d5HinFactoryTrigger');
+
+  // Entry gate (hin-factory-gate-lib.php): the Factory must stay locked behind a rotating code derived
+  // from a real ML-DSA-87 signature until the correct one is typed in -- no #d5HinFactoryTool before that.
+  await page.waitForSelector('.hhf-gate',{timeout:10000});
+  assert(await page.$('#d5HinFactoryTool')===null,'the Factory tool is NOT rendered while the gate is locked');
+
+  await page.fill('.hhf-gate-input','0000-0000');
+  await page.click('.hhf-gate-submit');
+  await page.waitForSelector('.hhf-gate-error',{timeout:10000});
+  assert(await page.$('#d5HinFactoryTool')===null,'a wrong code does not unlock the Factory');
+
+  const realCode=execFileSync(process.env.PHP_BIN||'php',['-r',"require 'hin-factory-gate-lib.php'; echo hinGateCurrent()['code'];"],{cwd:path.resolve(__dirname,'../..'),encoding:'utf8'}).trim();
+  await page.fill('.hhf-gate-input',realCode.replace('-',''));
+  await page.click('.hhf-gate-submit');
+  // The success checkmark (.hhf-gate-ok) is a ~450ms transient animation state between the correct code
+  // being accepted and the gate unmounting in favor of the real tool -- too narrow a window to assert on
+  // reliably in a browser test, so only the stable end state (the tool itself appearing) is checked here.
   await page.waitForSelector('#d5HinFactoryTool',{timeout:10000});
+  assert(await page.$('.hhf-gate')===null,'the gate is gone once the Factory tool is showing');
 
   const stepCard=label=>`.hfc-node:has(.hfc-pill:has-text("${label}")) .hhf-stepcard`;
 

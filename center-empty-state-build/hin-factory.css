@@ -45,6 +45,12 @@
 
 .hhf-download { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; margin-top: 4px; padding: 7px 12px; border: 1px solid var(--hfc-ink); border-radius: 8px; background: var(--hfc-accent); color: #fff; font: 600 12px/1 system-ui, sans-serif; cursor: pointer; }
 .hhf-download:hover { filter: brightness(1.1); }
+.hhf-download:disabled { opacity: .55; cursor: default; filter: none; }
 .hhf-handle { flex: none; color: var(--hfc-ink-3); cursor: grab; opacity: .7; }
+
+.hhf-sign { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--hfc-line); }
+.hhf-sign-btn { background: #16a34a; border-color: #16a34a; }
+.hhf-sign-error { margin: 0; font-size: 11.5px; color: #b42318; }
+.hhf-sign-ok { margin: 0; font-size: 11.5px; color: #16a34a; }
 
 @media (max-width: 640px) { .hhf-card { width: 100%; } }

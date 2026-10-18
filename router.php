@@ -149,6 +149,11 @@ if (preg_match('~^/api/neural/(?:estado|sesion|webhook)$~', (string)$bootstrapSy
     require __DIR__ . '/hashcod-neural.php';
     exit;
 }
+// HIN card crypto: sign a card package with ML-DSA-87 (Dilithium-5) and let a QR scan re-verify + activate it.
+if (preg_match('~^/api/hin/(?:sign-card|activate-card)$~', (string)$bootstrapSyncPath) === 1) {
+    require __DIR__ . '/hin-card-api.php';
+    exit;
+}
 if ($bootstrapSyncPath === '/api/hashcod-comments') {
     require __DIR__ . '/hashcod-comments.php';
     exit;

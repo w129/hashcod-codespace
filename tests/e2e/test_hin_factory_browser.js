@@ -4,6 +4,7 @@ const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const {execFileSync}=require('node:child_process');
 const path=require('node:path');
+const {readFile}=require('node:fs/promises');
 
 const target=process.env.HASHCOD_FIRST_SCREEN_URL||'http://127.0.0.1:8097/';
 
@@ -77,9 +78,39 @@ const target=process.env.HASHCOD_FIRST_SCREEN_URL||'http://127.0.0.1:8097/';
   await page.click(stepCard('Publicar'));
   const [download]=await Promise.all([
     page.waitForEvent('download',{timeout:10000}),
-    page.click('.hhf-download'),
+    page.click('.hhf-download-json'),
   ]);
   assert.match(download.suggestedFilename(),/^HIN-5mrn-.*\.hin\.json$/,'download filename encodes the live network parameters');
+
+  // Real ML-DSA-87 (Dilithium-5) signing: sign the card, then download it as a standalone SVG with an
+  // embedded QR whose target (activate-card) re-verifies the signature and activates the card server-side.
+  await page.click('.hhf-sign-btn');
+  await page.waitForSelector('.hhf-sign-ok',{timeout:20000});
+  const [signedDownload]=await Promise.all([
+    page.waitForEvent('download',{timeout:10000}),
+    page.click('.hhf-download-signed'),
+  ]);
+  assert.match(signedDownload.suggestedFilename(),/^HIN-5mrn-.*-signed\.svg$/,'signed card downloads as SVG with the live network parameters');
+  const signedPath=await signedDownload.path();
+  const svgText=await readFile(signedPath,'utf8');
+  assert(svgText.includes('<svg'),'downloaded file is a real SVG document');
+  assert(svgText.includes('ML-DSA-87'),'card discloses the signing algorithm (ML-DSA-87 / Dilithium-5)');
+  assert(/<rect[^>]*fill="#000000"/.test(svgText),'card embeds a real QR code (black modules), not a placeholder');
+  const activateUrlMatch=svgText.match(/HIN \d+mrn/);
+  assert(activateUrlMatch,'card shows the HIN name derived from the signed package');
+
+  // Scanning the QR means a GET on its target URL (the card's SVG carries the full id, not a truncated
+  // one); drive that request directly and confirm the platform re-verifies and activates the card.
+  const fullIdMatch=svgText.match(/id ([a-f0-9]{24})/);
+  assert(fullIdMatch,'the downloaded card carries its full signed id');
+  const activation=await page.evaluate(async id=>{
+    const res=await fetch(`/api/hin/activate-card?id=${id}`,{credentials:'same-origin'});
+    return {status:res.status,body:await res.json()};
+  },fullIdMatch[1]);
+  assert.equal(activation.status,200,'activate-card accepts the real signed card');
+  assert.equal(activation.body.ok,true,'scanning the QR target activates the card');
+  assert.equal(activation.body.status,'active','the card is marked active after the scan');
+  assert.equal(activation.body.network.mrn,5,'the activated network matches the signed mrn');
 
   await page.click('.htk-icon-button[aria-label="Cerrar"]');
   await page.waitForSelector('#d5HinFactoryTool',{state:'detached',timeout:5000});

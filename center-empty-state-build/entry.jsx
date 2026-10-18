@@ -13,6 +13,8 @@ import RequestFlowchart from "./RequestFlowchart";
 import PolicyConsent from "./PolicyConsent";
 import TokenizationTool, { TokenizationIcon } from "./TokenizationTool";
 import PdfExtractTool, { PdfExtractIcon } from './PdfExtractTool';
+import HinFactoryTool from './HinFactoryTool';
+import HinFactoryIcon from './HinFactoryIcon';
 import NotebookTool from './NotebookTool';
 import FormsTool from './FormsTool';
 import FormsIcon from './FormsIcon';
@@ -1516,6 +1518,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
   const [builderOpen, setBuilderOpen] = useState(false);
   const [ocrOpen, setOcrOpen] = useState(false);
   const [wcOpen, setWcOpen] = useState(false);
+  const [hinFactoryOpen, setHinFactoryOpen] = useState(false);
   const inputRef = useRef(null);
   const reduce = useReducedMotion() ?? false;
 
@@ -1912,6 +1915,18 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       >
         <PdfExtractIcon />
       </button>
+      <button
+        id="d5HinFactoryTrigger"
+        className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger"
+        type="button"
+        aria-label="Fábrica de mini redes neuronales"
+        aria-haspopup="dialog"
+        aria-expanded={hinFactoryOpen ? "true" : "false"}
+        title="Fábrica de mini redes neuronales (HIN)"
+        onClick={() => setHinFactoryOpen(true)}
+      >
+        <HinFactoryIcon />
+      </button>
       </div>
       <div className="hashcod-empty-state-actions-row hashcod-forms-row">
       <button
@@ -1957,6 +1972,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       {formsOpen && <FormsTool onClose={() => setFormsOpen(false)} />}
       {sealOpen && <SealTool onClose={() => setSealOpen(false)} />}
       {pdfToolOpen && <PdfExtractTool onPublish={file => saveFiles([file])} onClose={() => setPdfToolOpen(false)} />}
+      {hinFactoryOpen && <HinFactoryTool onClose={() => setHinFactoryOpen(false)} />}
       {tokenizationOpen && <TokenizationTool files={files} loading={loadingFiles} onRefresh={refresh} onClose={onCloseTokenization} />}
     </>
   );

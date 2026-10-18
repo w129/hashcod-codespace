@@ -1,0 +1,42 @@
+/* HIN Factory: node bodies + the visual card preview, on top of the shared .hfc canvas (request-flowchart.css)
+   and the shared .htk-shell modal (tokenization.css). Region math follows NEURAL_ROADMAP.md 1.8 (Fase 0-5). */
+.hhf, .hhf * { box-sizing: border-box; }
+.hhf { display: flex; flex-direction: column; min-height: 0; }
+.hhf-note { margin: 0; padding: 10px 20px 0; color: var(--htk-muted, #858585); font-size: 12px; }
+.hhf-canvas-wrap { flex: 1 1 auto; min-height: 0; padding: 16px 20px 20px; overflow: auto; margin-top: 10px !important; }
+.hhf-canvas { max-height: 68vh; }
+
+.hhf-stepcard { cursor: grab; }
+.hhf-stepcard.is-active { box-shadow: 0 0 0 1.5px var(--hfc-accent), 0 2px 10px rgba(0,0,0,.045); }
+
+.hhf-body { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; font-family: 'IBM Plex Sans', system-ui, sans-serif; }
+.hhf-row { display: flex; align-items: center; gap: 6px; }
+.hhf-label { flex: 1; font-size: 12.5px; color: var(--hfc-ink-2); }
+.hhf-val { font: 600 12px/1 'IBM Plex Mono', ui-monospace, monospace; color: var(--hfc-ink); }
+.hhf-body input[type="range"] { width: 100%; accent-color: var(--hfc-accent); cursor: pointer; }
+.hhf-field { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--hfc-ink-2); }
+.hhf-field input, .hhf-field select { padding: 6px 8px; border: 1px solid var(--hfc-line); border-radius: 7px; font: 500 13px/1.3 inherit; color: var(--hfc-ink); background: var(--hfc-surface); }
+
+.hhf-mono { margin: 0; font: 11.5px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.hhf-mono.hhf-small { font-size: 11px; }
+.hhf-indent { padding-left: 14px; }
+.hhf-mt { margin-top: 6px; }
+.hhf-c { color: #9aa0ab; font-style: italic; }
+.hhf-k { color: #2f6fed; }
+.hhf-call { color: #2f6fed; }
+.hhf-str { color: #c2693f; }
+.hhf-num { color: #0e8a6d; }
+
+/* the visual card itself, same design as the artifact prototype */
+.hhf-cardwrap { padding: 14px; display: flex; justify-content: center; }
+.hhf-card { position: relative; width: 320px; border: 1px solid var(--hfc-line); border-radius: 16px; background: var(--hfc-surface); box-shadow: var(--hfc-shadow-raised); padding: 16px 18px; font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.hhf-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.hhf-card-logo { height: 18px; width: auto; color: var(--hfc-ink); }
+.hhf-card-badge { font: 700 10px/1 system-ui, sans-serif; letter-spacing: .04em; padding: 4px 8px; border-radius: 999px; background: var(--hfc-field); color: var(--hfc-ink); }
+.hhf-card-code { font-size: 11px; line-height: 1.75; }
+
+.hhf-download { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; margin-top: 4px; padding: 7px 12px; border: 1px solid var(--hfc-ink); border-radius: 8px; background: var(--hfc-accent); color: #fff; font: 600 12px/1 system-ui, sans-serif; cursor: pointer; }
+.hhf-download:hover { filter: brightness(1.1); }
+.hhf-handle { flex: none; color: var(--hfc-ink-3); cursor: grab; opacity: .7; }
+
+@media (max-width: 640px) { .hhf-card { width: 100%; } }

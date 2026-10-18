@@ -1,0 +1,79 @@
+'use strict';
+
+const assert=require('node:assert/strict');
+const {chromium}=require('playwright');
+const {execFileSync}=require('node:child_process');
+const path=require('node:path');
+
+const target=process.env.HASHCOD_FIRST_SCREEN_URL||'http://127.0.0.1:8097/';
+
+(async()=>{
+  const browser=await chromium.launch({headless:true});
+  const page=await browser.newPage({viewport:{width:1440,height:900}});
+  const localUrl=new URL(target);
+  if(['127.0.0.1','localhost'].includes(localUrl.hostname)){
+    const expiry=Math.floor(Date.now()/1000)+86400;
+    const payload={kind:'platform-period-v1',host:localUrl.host,state:'active',subscription:{tier:'pro',expiresAt:Math.floor(Date.now()/1000)+864000},days:10,expiresAt:expiry,proExpiresAt:expiry,token:'hin-factory-test-period'};
+    const cookie=execFileSync(process.env.PHP_BIN||'php',['-r',"require 'mldsa-access.php'; echo mldsaSeal(json_decode($argv[1],true));",JSON.stringify(payload)],{cwd:path.resolve(__dirname,'../..'),encoding:'utf8'}).trim();
+    await page.context().addCookies([{name:'hashcod_platform_period_v1',value:cookie,url:localUrl.origin,httpOnly:true,sameSite:'Strict'}]);
+    const consentPayload={kind:'policy-consent-v1',host:localUrl.host,version:'2026.09.18-2',receipt:'0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f',acceptedAt:Math.floor(Date.now()/1000)};
+    const consentCookie=execFileSync(process.env.PHP_BIN||'php',['-r',"require 'mldsa-access.php'; echo mldsaSeal(json_decode($argv[1],true));",JSON.stringify(consentPayload)],{cwd:path.resolve(__dirname,'../..'),encoding:'utf8'}).trim();
+    await page.context().addCookies([{name:'hashcod_policy_consent_v1',value:consentCookie,url:localUrl.origin,httpOnly:true,sameSite:'Strict'}]);
+    await page.route('**/api/platform-period',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,state:'active',subscription:{tier:'pro',expiresAt:Math.floor(Date.now()/1000)+864000},days:10,expiresAt:expiry,serverNow:Math.floor(Date.now()/1000)})}));
+    await page.route('**/api/hashcod-shared-*',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,files:[],state:{},text:'',updatedAt:0})}));
+  }
+  const componentErrors=[];
+  page.on('pageerror',error=>componentErrors.push('pageerror: '+error.message));
+  page.on('console',msg=>{
+    if(msg.type()==='error'&&/hin|hhf|hfc|react|referenceerror|typeerror/i.test(msg.text())){
+      componentErrors.push('console.error: '+msg.text());
+    }
+  });
+
+  await page.goto(target,{waitUntil:'domcontentloaded'});
+  await page.waitForSelector('#d5PdfExtractTrigger',{timeout:20000});
+  await page.waitForSelector('#d5HinFactoryTrigger',{timeout:20000});
+
+  const pos=await page.evaluate(()=>{
+    const pdf=document.getElementById('d5PdfExtractTrigger').getBoundingClientRect();
+    const hin=document.getElementById('d5HinFactoryTrigger').getBoundingClientRect();
+    return {pdfRight:pdf.right,hinLeft:hin.left};
+  });
+  assert(pos.hinLeft>=pos.pdfRight,'HIN factory button must sit to the right of the PDF-extract button');
+
+  await page.click('#d5HinFactoryTrigger');
+  await page.waitForSelector('#d5HinFactoryTool',{timeout:10000});
+
+  const stepCard=label=>`.hfc-node:has(.hfc-pill:has-text("${label}")) .hhf-stepcard`;
+
+  // Default state: mrn=9 -> 2*9-5=13 regions, shown in the Generar step body.
+  await page.click(stepCard('Generar'));
+  assert((await page.textContent('.hhf')).includes('13 regiones'),'default mrn=9 must render 13 regions (2*mrn-5)');
+
+  // Drive the mrn slider down to 5 (regions should become 2*5-5=5) and confirm the card/JSON react live.
+  // Real key presses (not a scripted .value set) so React's controlled-input onChange actually fires.
+  const mrnSlider=page.locator(`${stepCard('Configurar')} input[type=range]`).first();
+  await mrnSlider.focus();
+  for(let i=0;i<4;i++)await mrnSlider.press('ArrowLeft');
+  await page.click(stepCard('Generar'));
+  assert((await page.textContent('.hhf')).includes('5 regiones'),'mrn=5 must update the region count live (2*mrn-5)');
+
+  await page.click(stepCard('Tarjeta'));
+  const cardText=await page.textContent('.hhf-card');
+  assert(cardText.includes('HIN 5mrn'),'card preview reflects the live mrn value');
+  assert(await page.$('svg.hhf-card-logo, .hhf-card-logo svg'),'card shows the real Hashcod logo mark');
+
+  await page.click(stepCard('Publicar'));
+  const [download]=await Promise.all([
+    page.waitForEvent('download',{timeout:10000}),
+    page.click('.hhf-download'),
+  ]);
+  assert.match(download.suggestedFilename(),/^HIN-5mrn-.*\.hin\.json$/,'download filename encodes the live network parameters');
+
+  await page.click('.htk-icon-button[aria-label="Cerrar"]');
+  await page.waitForSelector('#d5HinFactoryTool',{state:'detached',timeout:5000});
+
+  assert.equal(componentErrors.length,0,'no console/page errors: '+componentErrors.join(' | '));
+  console.log('HIN factory tool: OK');
+  await browser.close();
+})().catch(e=>{console.error(e);process.exit(1)});

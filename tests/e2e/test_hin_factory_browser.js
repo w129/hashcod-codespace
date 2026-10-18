@@ -124,6 +124,44 @@ const target=process.env.HASHCOD_FIRST_SCREEN_URL||'http://127.0.0.1:8097/';
   assert(cText.includes('#define HIN_REGIONS 5'),'exported header encodes 2*mrn-5 regions');
   assert(/#include <math\.h>/.test(cText)&&!/\bmalloc\s*\(|\bfree\s*\(|<stdio\.h>/.test(cText),'exported header is malloc-free and dependency-free (embedded-safe)');
 
+  // OBD / OBS learning-technique selector (Entrenar step): real server-side SGD training then real
+  // second-order pruning, not a client-side simulation. Confirm the segmented control, the conditional
+  // sparsity slider, and the results panel all reflect genuine before/after loss values.
+  await page.click(stepCard('Entrenar'));
+  await page.waitForSelector('.hhf-obs-panel',{timeout:5000});
+  assert(await page.$('.hhf-obs-sparsity')===null,'sparsity slider is hidden while technique=Ninguna');
+
+  await page.click('.hhf-seg-btn:has-text("OBS")');
+  await page.waitForSelector('.hhf-obs-sparsity',{timeout:5000});
+  assert(await page.locator('.hhf-seg-btn:has-text("OBS")').evaluate(el=>el.classList.contains('is-active')),'OBS segment becomes active on click');
+
+  const [trainStatus,trainBody]=await Promise.all([
+    page.waitForResponse(r=>r.url().includes('/api/hin/train')&&r.request().method()==='POST').then(r=>[r.status(),r]),
+    page.click('.hhf-train-btn'),
+  ]).then(([[status,r]])=>Promise.all([status,r.json()]));
+  assert.equal(trainStatus,200,'POST /api/hin/train succeeds for the live network');
+  assert.equal(trainBody.ok,true,'train+prune API reports success');
+  assert.equal(trainBody.technique,'obs','API echoes the selected technique (OBS)');
+  assert(trainBody.removedCount>0,'OBS actually removed parameters at the chosen sparsity');
+
+  await page.waitForSelector('.hhf-obs-result',{timeout:15000});
+  const uiResult=await page.evaluate(()=>({
+    statNum:document.querySelector('.hhf-obs-stat-num')?.textContent,
+    pillVals:Array.from(document.querySelectorAll('.hhf-loss-pill-val')).map(e=>e.textContent),
+    removedText:document.querySelector('.hhf-obs-removed')?.textContent||'',
+  }));
+  assert.equal(Number(uiResult.statNum),trainBody.paramCount-trainBody.removedCount,'displayed active-parameter count matches the API response');
+  assert.equal(uiResult.pillVals.length,3,'three loss pills are shown (inicial / entrenada / podada) once pruning ran');
+  assert.equal(uiResult.pillVals[0],trainBody.lossBefore.toFixed(3),'displayed initial loss matches the real API value');
+  assert.equal(uiResult.pillVals[1],trainBody.lossTrained.toFixed(3),'displayed trained loss matches the real API value');
+  assert.equal(uiResult.pillVals[2],trainBody.lossPruned.toFixed(3),'displayed pruned loss matches the real API value');
+  assert(uiResult.removedText.includes('OBS'),'removed-parameter line names the technique used');
+  for(const label of trainBody.removedLabels) assert(uiResult.removedText.includes(label),`removed-parameter line lists ${label}`);
+
+  // Switching technique/mrn/steps invalidates a stale result until the next real train+prune call.
+  await page.click('.hhf-seg-btn:has-text("OBD")');
+  await page.waitForSelector('.hhf-obs-result',{state:'detached',timeout:5000});
+
   // ML framework exports: TensorFlow.js (zipped), PyTorch (.pt TorchScript + an inspectable .py/.zip
   // source variant), and ONNX / TensorFlow Lite (single binary).
   const modelButtons=await page.$$('.hhf-export-model-btn');

@@ -164,6 +164,11 @@ if ($bootstrapSyncPath === '/api/hin/export-model') {
     require __DIR__ . '/hin-model-export-api.php';
     exit;
 }
+// Train a HIN network on its demo dataset, optionally pruning with Optimal Brain Damage / Optimal Brain Surgeon.
+if ($bootstrapSyncPath === '/api/hin/train') {
+    require __DIR__ . '/hin-train-api.php';
+    exit;
+}
 if ($bootstrapSyncPath === '/api/hashcod-comments') {
     require __DIR__ . '/hashcod-comments.php';
     exit;

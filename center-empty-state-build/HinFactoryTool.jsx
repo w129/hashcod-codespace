@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion, useReducedMotion, AnimatePresence } from 'motion/react';
 import HashcodLogo from './HashcodLogo';
 import { LOGO_PATH, LOGO_HEIGHT } from './hashcod-logo-path';
 import './tokenization.css';
@@ -100,6 +100,16 @@ function TensorFlowIcon() {
     <polygon fill="#ffb300" points="29,19.732 29,27.365 36,31.407 36,23.775" />
   </svg>;
 }
+function PruneIcon() {
+  return <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M12 2v6M12 16v6M4.93 4.93l4.24 4.24M14.83 14.83l4.24 4.24M2 12h6M16 12h6M4.93 19.07l4.24-4.24M14.83 9.17l4.24-4.24" />
+  </svg>;
+}
+function TrendIcon({ down }) {
+  return <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {down ? <path d="m18 6-8.5 8.5L6 11M6 6v9h9" /> : <path d="m6 18 8.5-8.5L18 13M18 18V9H9" />}
+  </svg>;
+}
 
 const xmlEscape = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -185,7 +195,35 @@ function BuildBody({ mrn, Y, regions }) {
     <p className="hhf-mono"><span className="hhf-k">HIN</span> {mrn}mrn {Y.toFixed(1)}Ymrn <span className="hhf-c">→ {regions} regiones</span></p>
   </div>;
 }
-function TrainBody({ steps, setSteps, status, setStatus }) {
+const PRUNE_TECHNIQUES = [
+  { id: 'none', label: 'Ninguna' },
+  { id: 'obd', label: 'OBD' },
+  { id: 'obs', label: 'OBS' },
+];
+
+function TechniqueSegment({ value, onChange }) {
+  return <div className="hhf-seg" data-ui role="radiogroup" aria-label="Técnica de aprendizaje">
+    {PRUNE_TECHNIQUES.map(o => {
+      const active = value === o.id;
+      return <button key={o.id} type="button" data-ui role="radio" aria-checked={active} className={`hhf-seg-btn${active ? ' is-active' : ''}`} onClick={() => onChange(o.id)}>
+        {active && <motion.span className="hhf-seg-highlight" layoutId="hhf-seg-highlight" transition={{ type: 'spring', stiffness: 500, damping: 34 }} />}
+        <span className="hhf-seg-label">{o.label}</span>
+      </button>;
+    })}
+  </div>;
+}
+
+function LossPill({ label, value, tone }) {
+  return <div className={`hhf-loss-pill${tone ? ` hhf-loss-pill--${tone}` : ''}`}>
+    <span className="hhf-loss-pill-label">{label}</span>
+    <span className="hhf-loss-pill-val">{value.toFixed(3)}</span>
+  </div>;
+}
+
+function TrainBody({ steps, setSteps, status, setStatus, technique, setTechnique, sparsity, setSparsity, training, trainResult, trainError, onTrainPrune }) {
+  const pruned = technique !== 'none';
+  const trainedTone = trainResult && trainResult.lossTrained < trainResult.lossBefore ? 'good' : 'warn';
+  const prunedWorse = trainResult && trainResult.removedCount > 0 && trainResult.lossPruned > trainResult.lossTrained * 1.08;
   return <div className="hhf-body" data-ui>
     <label className="hhf-field"><span>Pasos entrenados</span><input data-ui type="number" min="0" value={steps} onChange={e => setSteps(Math.max(0, Number(e.target.value) || 0))} /></label>
     <label className="hhf-field"><span>Estado</span>
@@ -195,6 +233,50 @@ function TrainBody({ steps, setSteps, status, setStatus }) {
         <option value="sin entrenar">sin entrenar</option>
       </select>
     </label>
+
+    <div className="hhf-obs-panel">
+      <div className="hhf-obs-head">
+        <span className="hhf-obs-title">Técnica de aprendizaje</span>
+        <span className="hhf-obs-sub">poda de segundo orden sobre el Hessiano real</span>
+      </div>
+      <TechniqueSegment value={technique} onChange={setTechnique} />
+      <AnimatePresence initial={false}>
+        {pruned && (
+          <motion.label className="hhf-field hhf-obs-sparsity" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.18 }}>
+            <span>Dispersión objetivo · {Math.round(sparsity * 100)}%</span>
+            <input data-ui type="range" min="0.05" max="0.7" step="0.05" value={sparsity} onChange={e => setSparsity(Number(e.target.value))} />
+          </motion.label>
+        )}
+      </AnimatePresence>
+
+      <button data-ui type="button" className="hhf-download hhf-train-btn" onClick={onTrainPrune} disabled={training}>
+        <PruneIcon /> {training ? 'Entrenando…' : pruned ? `Entrenar y podar (${technique.toUpperCase()})` : 'Entrenar'}
+      </button>
+      {trainError && <p className="hhf-sign-error">{trainError}</p>}
+
+      <AnimatePresence>
+        {trainResult && (
+          <motion.div className="hhf-obs-result" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
+            <div className="hhf-obs-stat">
+              <span className="hhf-obs-stat-num">{trainResult.paramCount - trainResult.removedCount}</span>
+              <span className="hhf-obs-stat-label">de {trainResult.paramCount} parámetros activos{trainResult.removedCount > 0 ? ` · ${Math.round(trainResult.sparsity * 100)}% podado` : ''}</span>
+            </div>
+            <div className="hhf-loss-row">
+              <LossPill label="inicial" value={trainResult.lossBefore} />
+              <span className="hhf-loss-arrow"><TrendIcon down /></span>
+              <LossPill label="entrenada" value={trainResult.lossTrained} tone={trainedTone} />
+              {trainResult.removedCount > 0 && <>
+                <span className="hhf-loss-arrow"><TrendIcon down={!prunedWorse} /></span>
+                <LossPill label="podada" value={trainResult.lossPruned} tone={prunedWorse ? 'warn' : 'good'} />
+              </>}
+            </div>
+            {trainResult.removedLabels?.length > 0 && (
+              <p className="hhf-obs-removed">Removidos ({trainResult.technique.toUpperCase()}): {trainResult.removedLabels.join(', ')}</p>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   </div>;
 }
 function CardBody({ mrn, Y, steps, status, regions }) {
@@ -366,7 +448,9 @@ function FactoryCanvas({ state }) {
   const BODIES = {
     config: <ConfigBody mrn={state.mrn} setMrn={state.setMrn} Y={state.Y} setY={state.setY} />,
     build: <BuildBody mrn={state.mrn} Y={state.Y} regions={state.regions} />,
-    train: <TrainBody steps={state.steps} setSteps={state.setSteps} status={state.status} setStatus={state.setStatus} />,
+    train: <TrainBody steps={state.steps} setSteps={state.setSteps} status={state.status} setStatus={state.setStatus}
+      technique={state.technique} setTechnique={state.setTechnique} sparsity={state.sparsity} setSparsity={state.setSparsity}
+      training={state.training} trainResult={state.trainResult} trainError={state.trainError} onTrainPrune={state.onTrainPrune} />,
     card: <CardBody mrn={state.mrn} Y={state.Y} steps={state.steps} status={state.status} regions={state.regions} />,
     publish: <PublishBody mrn={state.mrn} Y={state.Y} steps={state.steps} status={state.status} regions={state.regions} nodeIds={state.nodeIds} onDownload={state.onDownload}
       signing={state.signing} signResult={state.signResult} signError={state.signError} onSignCard={state.onSignCard} onDownloadSignedSvg={state.onDownloadSignedSvg} onExportC={state.onExportC} onExportModel={state.onExportModel} />,
@@ -401,6 +485,11 @@ export default function HinFactoryTool({ onClose }) {
   const [signing, setSigning] = useState(false);
   const [signResult, setSignResult] = useState(null);
   const [signError, setSignError] = useState(null);
+  const [technique, setTechnique] = useState('none');
+  const [sparsity, setSparsity] = useState(0.3);
+  const [training, setTraining] = useState(false);
+  const [trainResult, setTrainResult] = useState(null);
+  const [trainError, setTrainError] = useState(null);
   const regions = regionsFor(mrn);
   const nodeIds = nodeIdsFor(mrn);
 
@@ -415,6 +504,9 @@ export default function HinFactoryTool({ onClose }) {
   // A signature only covers the exact mrn/Y/steps/status it was made for; once any of those change the
   // card shown is no longer the one that was signed, so the old signature can't be offered for download.
   useEffect(() => { setSignResult(null); setSignError(null); }, [mrn, Y, steps, status]);
+
+  // A training/pruning result only describes the exact mrn/steps/technique/sparsity it ran with.
+  useEffect(() => { setTrainResult(null); setTrainError(null); }, [mrn, Y, steps, technique, sparsity]);
 
   const onDownload = () => {
     const pkg = {
@@ -484,8 +576,30 @@ export default function HinFactoryTool({ onClose }) {
     document.body.appendChild(a); a.click(); a.remove();
   };
 
+  // Real SGD training (hinStep(), hin-lib.php) on a small deterministic demo dataset, then -- if a
+  // technique is selected -- real second-order pruning (Optimal Brain Damage / Optimal Brain Surgeon,
+  // hin-prune-lib.php) at the chosen sparsity. Nothing is simulated client-side: the server runs the
+  // actual training loop and Hessian maths and reports the real before/after loss.
+  const onTrainPrune = async () => {
+    setTraining(true); setTrainError(null);
+    try {
+      const res = await fetch('/api/hin/train', {
+        method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mrn, Ymrn: Y, steps, technique, sparsity }),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.ok) throw new Error(data?.error || 'train_failed');
+      setTrainResult(data);
+    } catch (err) {
+      setTrainError('No se pudo entrenar/podar la red (' + (err?.message || 'error desconocido') + ').');
+    } finally {
+      setTraining(false);
+    }
+  };
+
   const state = { mrn, setMrn, Y, setY, steps, setSteps, status, setStatus, regions, nodeIds, onDownload,
-    signing, signResult, signError, onSignCard, onDownloadSignedSvg, onExportC, onExportModel };
+    signing, signResult, signError, onSignCard, onDownloadSignedSvg, onExportC, onExportModel,
+    technique, setTechnique, sparsity, setSparsity, training, trainResult, trainError, onTrainPrune };
 
   return createPortal(<div className="htk-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
     <motion.section id="d5HinFactoryTool" className="htk-shell htk-shell--wide hhf" role="dialog" aria-modal="true" aria-labelledby="hhf-title"

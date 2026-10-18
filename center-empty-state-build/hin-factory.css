@@ -59,4 +59,60 @@
 .hhf-models-row { display: flex; flex-wrap: wrap; gap: 6px; }
 .hhf-export-model-btn { background: #881280; border-color: #881280; margin-top: 0; font-size: 11.5px; padding: 6px 10px; }
 
+/* OBD / OBS learning-technique panel: "beautiful UI" treatment -- soft card, segmented control with an
+   animated sliding highlight (motion.span layoutId), and semantic loss pills. */
+.hhf-obs-panel {
+  display: flex; flex-direction: column; gap: 10px; margin-top: 10px; padding: 12px 13px 13px;
+  border: 1px solid var(--hfc-line); border-radius: 14px; background: var(--hfc-field, #f7f8fa);
+  box-shadow: 0 1px 2px rgba(16,24,40,.04), inset 0 1px 0 rgba(255,255,255,.4);
+}
+.hhf-obs-head { display: flex; flex-direction: column; gap: 1px; }
+.hhf-obs-title { font: 650 12.5px/1.3 system-ui, sans-serif; color: var(--hfc-ink); letter-spacing: -.005em; }
+.hhf-obs-sub { font-size: 11px; color: var(--hfc-ink-3, #9aa0ab); }
+
+.hhf-seg {
+  position: relative; display: flex; gap: 2px; padding: 3px; border-radius: 10px;
+  background: var(--hfc-surface); border: 1px solid var(--hfc-line);
+}
+.hhf-seg-btn {
+  position: relative; flex: 1; display: flex; align-items: center; justify-content: center;
+  padding: 6px 8px; border: none; border-radius: 8px; background: transparent; cursor: pointer;
+  font: 600 12px/1 system-ui, sans-serif; color: var(--hfc-ink-2); transition: color .15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.hhf-seg-btn.is-active { color: #fff; }
+.hhf-seg-highlight {
+  position: absolute; inset: 0; z-index: 0; border-radius: 8px; background: var(--hfc-accent);
+  box-shadow: 0 1px 4px rgba(16,24,40,.18);
+}
+.hhf-seg-label { position: relative; z-index: 1; }
+
+.hhf-obs-sparsity { overflow: hidden; }
+.hhf-obs-sparsity input[type="range"] { margin-top: 2px; }
+
+.hhf-train-btn { width: 100%; justify-content: center; align-self: stretch; margin-top: 2px; }
+
+.hhf-obs-result {
+  display: flex; flex-direction: column; gap: 8px; padding-top: 10px; margin-top: 2px;
+  border-top: 1px dashed var(--hfc-line);
+}
+.hhf-obs-stat { display: flex; align-items: baseline; gap: 6px; }
+.hhf-obs-stat-num { font: 700 18px/1 'IBM Plex Mono', ui-monospace, monospace; color: var(--hfc-ink); }
+.hhf-obs-stat-label { font-size: 11.5px; color: var(--hfc-ink-2); }
+
+.hhf-loss-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.hhf-loss-pill {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 5px 9px;
+  border-radius: 9px; background: var(--hfc-surface); border: 1px solid var(--hfc-line); min-width: 62px;
+}
+.hhf-loss-pill-label { font: 600 9.5px/1 system-ui, sans-serif; letter-spacing: .03em; text-transform: uppercase; color: var(--hfc-ink-3, #9aa0ab); }
+.hhf-loss-pill-val { font: 700 13px/1.3 'IBM Plex Mono', ui-monospace, monospace; color: var(--hfc-ink); }
+.hhf-loss-pill--good { border-color: rgba(22,163,74,.35); background: rgba(22,163,74,.08); }
+.hhf-loss-pill--good .hhf-loss-pill-val { color: #16a34a; }
+.hhf-loss-pill--warn { border-color: rgba(180,35,24,.3); background: rgba(180,35,24,.06); }
+.hhf-loss-pill--warn .hhf-loss-pill-val { color: #b42318; }
+.hhf-loss-arrow { flex: none; color: var(--hfc-ink-3, #9aa0ab); display: inline-flex; }
+
+.hhf-obs-removed { margin: 0; font: 11px/1.5 'IBM Plex Mono', ui-monospace, monospace; color: var(--hfc-ink-2); word-break: break-word; }
+
 @media (max-width: 640px) { .hhf-card { width: 100%; } }

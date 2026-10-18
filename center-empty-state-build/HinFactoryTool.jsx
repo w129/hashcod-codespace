@@ -263,7 +263,7 @@ function CardBody({ mrn, Y, steps, status, regions }) {
     </div>
   </div>;
 }
-function PublishBody({ mrn, Y, steps, status, regions, nodeIds, signing, signResult, signError, onSignCard, onDownloadSignedSvg, exportingPackage, exportPackageError, onExportPackage }) {
+function PublishBody({ mrn, Y, steps, status, regions, nodeIds, signing, signResult, signError, onSignCard, onDownloadSignedSvg, exportingPackage, exportPackageError, onExportPackage, hasTrainedState }) {
   return <div className="hhf-body">
     <p className="hhf-mono hhf-small"><span className="hhf-k">{'{'}</span></p>
     <p className="hhf-mono hhf-small hhf-indent"><span className="hhf-k">"name"</span>: <span className="hhf-str">"HIN {mrn}mrn {Y.toFixed(1)}Ymrn"</span>,</p>
@@ -275,6 +275,11 @@ function PublishBody({ mrn, Y, steps, status, regions, nodeIds, signing, signRes
         <PackageIcon /> {exportingPackage ? 'Generando paquete…' : 'Exportar paquete (.zip)'}
       </button>
       <p className="hhf-note hhf-note--inline">Un solo .zip firmado (ML-DSA-87): card.svg + hin-package.json con header, manifiesto, grafo/IR, metadatos de tensores, pesos, cuantización, requisitos de runtime, firma y hash de integridad.</p>
+      <p className={`hhf-note hhf-note--inline ${hasTrainedState ? 'hhf-note--good' : 'hhf-note--warn'}`}>
+        {hasTrainedState
+          ? 'Incluye los pesos realmente entrenados/podados del paso Entrenar.'
+          : 'Sin entrenar: pesos de fábrica (w=1, v=0.1 por región, b=0) — esa configuración nunca puede dar p < 0.5. Entrena la red primero (paso Entrenar) para exportar una red que realmente clasifique.'}
+      </p>
       {exportPackageError && <p className="hhf-sign-error">{exportPackageError}</p>}
     </div>
     <div className="hhf-sign">
@@ -405,7 +410,7 @@ function FactoryCanvas({ state }) {
     card: <CardBody mrn={state.mrn} Y={state.Y} steps={state.steps} status={state.status} regions={state.regions} />,
     publish: <PublishBody mrn={state.mrn} Y={state.Y} steps={state.steps} status={state.status} regions={state.regions} nodeIds={state.nodeIds}
       signing={state.signing} signResult={state.signResult} signError={state.signError} onSignCard={state.onSignCard} onDownloadSignedSvg={state.onDownloadSignedSvg}
-      exportingPackage={state.exportingPackage} exportPackageError={state.exportPackageError} onExportPackage={state.onExportPackage} />,
+      exportingPackage={state.exportingPackage} exportPackageError={state.exportPackageError} onExportPackage={state.onExportPackage} hasTrainedState={!!state.trainResult?.state} />,
   };
 
   return <div ref={canvasRef} className={`hfc-canvas hhf-canvas${panning ? ' is-panning' : ''}`} style={{ height: canvasH }}
@@ -499,11 +504,19 @@ export default function HinFactoryTool({ onClose }) {
   // The one export this tool offers: a single signed .zip (card.svg + hin-package.json, hin-package-lib.php)
   // built server-side from hin-lib.php's real topology/forward-pass maths -- replaces the old separate
   // .hin.json / C header / TensorFlow.js / PyTorch / ONNX / TensorFlow Lite buttons with one file.
+  //
+  // When the Entrenar step's trainResult still matches the live mrn/Y/steps (the reset effect below clears
+  // it the moment any of those change), its REAL trained/pruned state is sent along so the package ships
+  // actual trained weights instead of the untrained default (w=1, v=0.1/region, b=0) -- that default makes
+  // every region's tanh() and every v non-negative, so logit >= 0 and p >= 0.5 for ANY non-negative input:
+  // an untrained export could never classify anything as "negative".
   const onExportPackage = async () => {
     setExportingPackage(true); setExportPackageError(null);
     try {
-      const params = new URLSearchParams({ mrn: String(mrn), Ymrn: Y.toFixed(1), steps: String(steps), status });
-      const res = await fetch(`/api/hin/export-package?${params.toString()}`, { credentials: 'same-origin' });
+      const res = await fetch('/api/hin/export-package', {
+        method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mrn, Ymrn: Y, steps, status, state: trainResult?.state ?? undefined }),
+      });
       if (!res.ok) {
         const data = await res.json().catch(() => null);
         throw new Error(data?.error || 'export_failed');

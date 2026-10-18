@@ -152,6 +152,23 @@ const target=process.env.HASHCOD_FIRST_SCREEN_URL||'http://127.0.0.1:8097/';
   assert.equal(uiResult.pillVals[2],trainBody.lossPruned.toFixed(3),'displayed pruned loss matches the real API value');
   assert(uiResult.removedText.includes('OBS'),'removed-parameter line names the technique used');
   for(const label of trainBody.removedLabels) assert(uiResult.removedText.includes(label),`removed-parameter line lists ${label}`);
+  assert(trainBody.state&&Array.isArray(trainBody.state.v)&&trainBody.state.v.length===trainBody.regions,'train API returns the real post-training/pruning state (w, v, b), not just loss numbers');
+
+  // Exporting the package now (after training) must carry those REAL trained weights through, not the
+  // untrained default -- confirming the fix for the "package always ships w=1/v=0.1/b=0, which can never
+  // output p<0.5" bug: the Publicar step's export now sends trainResult.state in the POST body.
+  await page.click(stepCard('Publicar'));
+  const [pkgReq,pkgDownload2]=await Promise.all([
+    page.waitForRequest(r=>r.url().includes('/api/hin/export-package')&&r.method()==='POST'),
+    page.waitForEvent('download',{timeout:15000}),
+    page.click('.hhf-export-package-btn'),
+  ]);
+  const pkgReqBody=JSON.parse(pkgReq.postData());
+  assert(pkgReqBody.state&&Array.isArray(pkgReqBody.state.v),'the export-package request carries the trained state in its body');
+  assert.deepEqual(pkgReqBody.state.v,trainBody.state.v,'the exported state.v matches exactly what training/pruning produced');
+  const pkgPath2=await pkgDownload2.path();
+  const pkgBuf2=await readFile(pkgPath2);
+  assert.equal(pkgBuf2.slice(0,2).toString('latin1'),'PK','the trained-state package export is also a real zip');
 
   // Switching technique/mrn/steps invalidates a stale result until the next real train+prune call.
   await page.click('.hhf-seg-btn:has-text("OBD")');

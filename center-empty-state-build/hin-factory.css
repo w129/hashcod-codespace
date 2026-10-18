@@ -54,6 +54,8 @@
 .hhf-sign-ok { margin: 0; font-size: 11.5px; color: #16a34a; }
 .hhf-export-package-btn { background: #2f6fed; border-color: #2f6fed; }
 .hhf-note--inline { padding: 0; }
+.hhf-note--good { color: #16a34a; }
+.hhf-note--warn { color: #b45309; }
 
 /* OBD / OBS learning-technique panel: "beautiful UI" treatment -- soft card, segmented control with an
    animated sliding highlight (motion.span layoutId), and semantic loss pills. */

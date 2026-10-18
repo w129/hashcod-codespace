@@ -61,6 +61,22 @@ function hinPackageCanonical(array $pkg): string {
     return (string)json_encode($p, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
 }
 
+/** Validates an externally-supplied state (e.g. the real trained/pruned weights from /api/hin/train) has
+ *  exactly the shape hinDefaultState($mrn, $regions) would: w has $mrn entries, v has $regions, b is a
+ *  finite number, every value within the network's allowed range (hinClip($y)). Never trusts shape/range
+ *  blindly -- a malformed state here would otherwise corrupt a SIGNED package. */
+function hinPackageStateOk($state, int $mrn, int $regions, float $y): bool {
+    if (!is_array($state)) return false;
+    $w = $state['w'] ?? null; $v = $state['v'] ?? null; $b = $state['b'] ?? null;
+    if (!is_array($w) || count($w) !== $mrn || !is_array($v) || count($v) !== $regions) return false;
+    if (!is_numeric($b) || !is_finite((float)$b)) return false;
+    $clip = hinClip($y) + 1e-3;
+    foreach (array_merge(array_values($w), array_values($v), [$b]) as $p) {
+        if (!is_numeric($p) || !is_finite((float)$p) || abs((float)$p) > $clip) return false;
+    }
+    return true;
+}
+
 /**
  * Builds the signed nine-section package (in the required order: header, manifest, neural_graph,
  * tensor_metadata, weights, quantization, runtime_requirements, signature, integrity_hash) plus the card
@@ -68,20 +84,34 @@ function hinPackageCanonical(array $pkg): string {
  * this is a pure export -- the signature is still a real ML-DSA-87 signature over the exact package bytes,
  * just not stored/scannable.
  *
+ * $state, when given, carries the REAL trained/pruned parameters from /api/hin/train (hinTrainHandle's
+ * response); without it the package ships hinDefaultState()'s freshly-initialized (untrained) parameters,
+ * same as before. This matters: the untrained default (w=1, v=0.1 per region, b=0) makes every region's
+ * tanh() non-negative and every v non-negative, so logit >= 0 and p >= 0.5 for ANY non-negative input --
+ * an untrained export can never classify anything as "negative". Train first (the Entrenar step) and that
+ * trained state flows into the export instead.
+ *
  * @return array{zip: string, filename: string}
  */
-function hinPackageBuild(int $mrn, float $y, int $steps, string $status): array {
+function hinPackageBuild(int $mrn, float $y, int $steps, string $status, $state = null): array {
     if (!hinRangesOk($mrn, $y)) throw new InvalidArgumentException('hin_out_of_range');
     if ($steps < 0 || $steps > 10_000_000) throw new InvalidArgumentException('hin_steps_out_of_range');
     $status = hinExportSafeStatus($status);
 
-    [$topo, $state] = hinExportPrepare($mrn, $y);
+    $topo = hinPrepare(hinTopologyBuild($mrn));
+    $regions = count($topo['regions']);
+    if ($state !== null) {
+        if (!hinPackageStateOk($state, $mrn, $regions, $y)) throw new InvalidArgumentException('hin_package_state_invalid');
+        $trained = true;
+    } else {
+        $state = hinDefaultState($mrn, $regions);
+        $trained = false;
+    }
     $lf = hinLinearForm($topo, $state);
-    $n = $lf['n']; $regions = $lf['regions'];
+    $n = $lf['n'];
     $name = hinName($mrn, $y); $file = hinFileName($mrn, $y);
 
-    $Aflat = [];
-    foreach ($lf['A'] as $row) foreach ($row as $val) $Aflat[] = round($val, 6);
+    $w = array_map(fn($x) => round((float)$x, 6), $state['w']);
     $v = array_map(fn($x) => round($x, 6), $lf['v']);
 
     $nodes = array_map(fn($nd) => ['id' => $nd['id'], 'x' => $nd['x'], 'y' => $nd['y'], 'label' => $nd['label']], $topo['nodes']);
@@ -102,16 +132,19 @@ function hinPackageBuild(int $mrn, float $y, int $steps, string $status): array 
         'manifest' => [
             'files' => ['card.svg', 'hin-package.json'],
             'mrn' => $mrn, 'Ymrn' => $y, 'regions' => $regions, 'steps' => $steps, 'status' => $status,
-            'params_total' => $n + $regions + 1,
+            'trained' => $trained, 'params_total' => $n + $regions + 1,
         ],
         'neural_graph' => [
             'description' => 'Planar-graph HIN reduced to two dense layers (see hin-export-lib.php): ' .
+                'A[k][i] = sum over this region\'s edges (a,b,weight) where i in {a,b} of 0.5*weight*w[i] ' .
+                '(w and each edge\'s weight are both in weights/neural_graph below -- A is NOT stored, ' .
+                'rebuild it once from them instead of carrying a redundant dense copy); then ' .
                 'z = A @ x, s = tanh(z), logit = b + v . s, p = sigmoid(logit).',
             'nodes' => $nodes,
             'edges' => $edges,
             'regions' => $regionsOut,
             'ops' => [
-                ['op' => 'matmul', 'name' => 'region_reduce', 'input' => 'x', 'weight' => 'A', 'output' => 'z', 'output_shape' => [$regions]],
+                ['op' => 'reduce_region', 'name' => 'region_reduce', 'input' => 'x', 'weight' => 'w', 'note' => 'folds node weights + edge geometry into A (see description above), then A @ x', 'output' => 'z', 'output_shape' => [$regions]],
                 ['op' => 'tanh', 'input' => 'z', 'output' => 's'],
                 ['op' => 'matmul_add_bias', 'input' => 's', 'weight' => 'v', 'bias' => 'b', 'output' => 'logit'],
                 ['op' => 'sigmoid', 'input' => 'logit', 'output' => 'p'],
@@ -119,14 +152,16 @@ function hinPackageBuild(int $mrn, float $y, int $steps, string $status): array 
         ],
         'tensor_metadata' => [
             'input' => ['name' => 'x', 'shape' => [$n], 'dtype' => 'float32', 'range' => [0, 1]],
-            'A' => ['name' => 'A', 'shape' => [$regions, $n], 'dtype' => 'float32', 'role' => 'node->region reduction weight (folds node weights and edge geometry)'],
+            'w' => ['name' => 'w', 'shape' => [$n], 'dtype' => 'float32', 'role' => 'per-node weight (A is derived from this + topology, see neural_graph)'],
+            'A' => ['name' => 'A', 'shape' => [$regions, $n], 'dtype' => 'float32', 'role' => 'node->region reduction weight', 'stored' => false],
             'v' => ['name' => 'v', 'shape' => [$regions], 'dtype' => 'float32', 'role' => 'region->output weight'],
             'b' => ['name' => 'b', 'shape' => [1], 'dtype' => 'float32', 'role' => 'output bias'],
             'output' => ['name' => 'p', 'shape' => [1], 'dtype' => 'float32', 'range' => [0, 1]],
         ],
         'weights' => [
             'dtype' => 'float32',
-            'A' => $Aflat, // row-major [regions][n], flattened
+            'trained' => $trained,
+            'w' => $w, // per-node; A (shape [regions,n]) is derived from this + neural_graph, not stored (dedup)
             'v' => $v,
             'b' => round((float)$lf['b'], 6),
         ],

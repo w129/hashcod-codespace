@@ -51,6 +51,10 @@ function hinTrainHandle(array $req, callable $rate): array {
         'paramCount' => $r['paramCount'], 'technique' => $r['technique'], 'steps' => $r['steps'],
         'lossBefore' => $r['lossBefore'], 'lossTrained' => $r['lossTrained'], 'lossPruned' => $r['lossPruned'],
         'removedCount' => $r['removedCount'], 'removedLabels' => $r['removedLabels'], 'sparsity' => $r['sparsity'],
+        // The real trained (and, if pruned, post-compensation) parameters -- not just the loss numbers --
+        // so a caller can actually USE this network afterward (e.g. /api/hin/export-package), instead of
+        // only reporting how training went and discarding the result.
+        'state' => ['w' => $r['state']['w'], 'v' => $r['state']['v'], 'b' => $r['state']['b']],
     ]];
 }
 

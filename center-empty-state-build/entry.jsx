@@ -17,6 +17,7 @@ import HinFactoryTool from './HinFactoryTool';
 import HinFactoryIcon from './HinFactoryIcon';
 import AnalysisLibrary from './AnalysisLibrary';
 import AnalysisIcon from './AnalysisIcon';
+import WebMCPStatus from './WebMCPStatus';
 import NotebookTool from './NotebookTool';
 import FormsTool from './FormsTool';
 import FormsIcon from './FormsIcon';
@@ -2092,6 +2093,7 @@ function CenterWorkspaceEmptyState() {
       />
       {reviewOpen && <ReviewChat onClose={() => setReviewOpen(false)} />}
       {skillChatOpen && <SkillChat onClose={() => setSkillChatOpen(false)} />}
+      <WebMCPStatus />
     </>
   );
 }
@@ -2106,7 +2108,7 @@ function mountCenterEmptyState() {
 
   window.HashcodCenterEmptyState = Object.freeze({
     mounted: true,
-    version: "20261019-analysis-library1",
+    version: "20261019-webmcp1",
   });
 
   return true;

@@ -11,6 +11,7 @@ function entryAssetIsMutable(string $path): bool {
         '/components/monaco-editor.worker.js',
         '/components/center-empty-state.bundle.js',
         '/components/center-empty-state.bundle.css',
+        '/components/hashcod-webmcp.js',
         '/components/first-screen-branched-menu.bundle.js',
         '/components/first-screen-branched-menu.bundle.css',
         '/components/react-bits-rotating-text.js',

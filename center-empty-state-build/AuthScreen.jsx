@@ -67,7 +67,7 @@ function RecoveryPanel({ code, title, intro, action, onDone }) {
     <h1 id="hau-title">{title}</h1>
     <p className="hau-note">{intro}</p>
     <label className="hau-sr" htmlFor="hau-code">Firma de recuperación</label>
-    <textarea id="hau-code" className="hau-code" readOnly rows={5} value={code} spellCheck={false} onFocus={e => e.target.select()} />
+    <textarea id="hau-code" data-webmcp-sensitive className="hau-code" readOnly rows={5} value={code} spellCheck={false} onFocus={e => e.target.select()} />
     <div className="hau-row"><button type="button" className="hau-ghost" onClick={copy}>{copied ? 'Copiada ✓' : 'Copiar'}</button><button type="button" className="hau-ghost" onClick={download}>Descargar .txt</button></div>
     <label className="hau-check"><input type="checkbox" checked={saved} onChange={e => setSaved(e.target.checked)} /> Ya la guardé en un lugar seguro</label>
     {err && <p className="hau-error" role="alert">{err}</p>}
@@ -176,14 +176,14 @@ export default function AuthScreen({ providers, available = true, recovery = fal
           {!recover && SOCIAL.some(p => providers?.[p.id]) && <div className="hau-or" role="separator"><span>o con tu correo</span></div>}
           {recover
             ? <div className="hau-field"><label htmlFor="hau-recovery">Firma de recuperación</label>
-              <textarea ref={first} id="hau-recovery" className="hau-code" rows={4} spellCheck={false} autoComplete="off" value={code} onChange={e => setCode(e.target.value)} disabled={busy} placeholder="HC-REC1.…" /></div>
+              <textarea ref={first} id="hau-recovery" data-webmcp-sensitive className="hau-code" rows={4} spellCheck={false} autoComplete="off" value={code} onChange={e => setCode(e.target.value)} disabled={busy} placeholder="HC-REC1.…" /></div>
             : <div className="hau-field"><label htmlFor="hau-email">Correo</label>
               <input ref={first} id="hau-email" type="email" inputMode="email" autoComplete="email" maxLength={254} value={email} onChange={e => setEmail(e.target.value)} disabled={busy} placeholder="tu@correo.com" /></div>}
           <div className="hau-field"><label htmlFor="hau-password">{recover ? 'Contraseña nueva' : 'Contraseña'}</label>
-            <div className="hau-pw"><input id="hau-password" type={show ? 'text' : 'password'} autoComplete={signup ? 'new-password' : 'current-password'} maxLength={72} value={password} onChange={e => setPassword(e.target.value)} disabled={busy} placeholder={signup ? 'Mínimo 8 caracteres' : 'Tu contraseña'} />
+            <div className="hau-pw"><input id="hau-password" data-webmcp-sensitive type={show ? 'text' : 'password'} autoComplete={signup ? 'new-password' : 'current-password'} maxLength={72} value={password} onChange={e => setPassword(e.target.value)} disabled={busy} placeholder={signup ? 'Mínimo 8 caracteres' : 'Tu contraseña'} />
               <button type="button" onClick={() => setShow(v => !v)} aria-pressed={show} aria-label={show ? 'Ocultar contraseña' : 'Mostrar contraseña'}>{show ? 'Ocultar' : 'Ver'}</button></div></div>
           {(signup || recover) && <div className="hau-field"><label htmlFor="hau-again">Repite la contraseña</label>
-            <input id="hau-again" type={show ? 'text' : 'password'} autoComplete="new-password" maxLength={72} value={again} onChange={e => setAgain(e.target.value)} disabled={busy} /></div>}
+            <input id="hau-again" data-webmcp-sensitive type={show ? 'text' : 'password'} autoComplete="new-password" maxLength={72} value={again} onChange={e => setAgain(e.target.value)} disabled={busy} /></div>}
           <p className="hau-status" role="status" aria-live="polite">{notice}</p>
           {error && <p className="hau-error" role="alert">{error}</p>}
           <div className="hau-actions">

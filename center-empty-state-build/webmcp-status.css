@@ -1,0 +1,21 @@
+.hwm-status{position:fixed;right:16px;bottom:16px;z-index:2147483647;pointer-events:auto;font:12px/1.5 Inter,system-ui,sans-serif;color:#35352f;box-sizing:border-box}
+.hwm-status *{box-sizing:border-box}
+.hwm-status summary{display:flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:9px 13px;border:1px solid #dfddd5;border-radius:999px;background:#fffffff2;box-shadow:0 2px 9px #24241f0d;cursor:pointer;list-style:none}
+.hwm-status summary::-webkit-details-marker{display:none}
+.hwm-status summary:focus-visible,.hwm-status button:focus-visible,.hwm-status a:focus-visible{outline:2px solid #616452;outline-offset:4px}
+.hwm-status summary i{width:6px;height:6px;border-radius:50%;background:#aaa69b}
+.hwm-status summary i[data-active=true]{background:#4f865b}
+.hwm-status>section{position:absolute;right:0;bottom:49px;width:min(345px,calc(100vw - 32px));max-height:calc(100dvh - 90px);overflow-y:auto;border:1px solid #e5e3db;border-radius:16px;background:#fff;padding:20px;box-shadow:0 12px 48px #26271f26;overscroll-behavior:contain}
+.hwm-status header{display:flex;align-items:center;gap:9px;font-size:14px}
+.hwm-status p{font-size:12px;line-height:1.7;color:#868174;margin:12px 0}
+.hwm-status dl{padding:10px 12px;margin:14px 0;background:#f8f7f3;border:1px solid #ece9e0;border-radius:10px}
+.hwm-status dl>div{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:6px 0}
+.hwm-status dt{font-size:10px;color:#7a766c;flex-shrink:0}
+.hwm-status dd{font-size:10px;margin:0;text-align:right}
+.hwm-status code{font:10px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+.hwm-status a{font-size:11px;color:#4b6650;text-underline-offset:3px}
+.hwm-status button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:1px solid #dedbd1;border-radius:999px;background:#f5f3ed;color:#555346;font:500 11px/1.4 Inter,system-ui,sans-serif;padding:10px 13px;cursor:pointer;margin-top:16px}
+.hwm-status button:disabled{opacity:.5;cursor:default}
+.hwm-status .hwm-last{border-top:1px solid #efede6;padding-top:12px;font-size:10px}
+.hwm-status .hwm-error{color:#8a6e36;font-size:10px}
+@media(max-width:600px){.hwm-status{bottom:12px;right:12px}.hwm-status summary{padding:8px 11px;font-size:11px}.hwm-status>section{width:calc(100vw - 24px)}}

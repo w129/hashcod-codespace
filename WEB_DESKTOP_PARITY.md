@@ -1,5 +1,11 @@
 # Hashcod Codespace — Virtual / Desktop Parity Policy
 
+### Parity note: WebMCP and the visual MCP companion
+
+- `components/hashcod-webmcp.js`, the shared `mldsa-access.php` entry and `center-empty-state-build/WebMCPStatus.jsx` run from the same source in hosted and loopback editions. Feature detection reports native support honestly; the visual companion works without native WebMCP.
+- `mcp/hashcod-agent` is an optional external client, not a platform backend service or a bundled Chromium installation. It can target the desktop runtime's exact loopback origin through `HASHCOD_PLATFORM_ORIGIN`. It uses the existing account/period/API paths and the same UI controls, without a privileged bypass. Its source is denied by both Caddy and PHP static serving.
+- The bridge and companion are tested with real Chromium over loopback. The packaged Windows/Electron installer and a real signed-in production AI account remain separate smoke tests. See `WEBMCP.md` and `mcp/hashcod-agent/README.md` for setup and limits.
+
 ### Parity note: analysis library (first stage)
 
 - `center-empty-state-build/AnalysisLibrary.jsx`, `AnalysisIcon.jsx`, `analysis-store.js`, `analysis-library.css` and the shared `components/center-empty-state.bundle.js|css` provide the same interface in hosted and local editions. No external service or new route is required.

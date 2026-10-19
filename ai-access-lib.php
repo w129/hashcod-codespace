@@ -123,5 +123,21 @@ function aiAccessGuide(string $origin): array {
         ],
         'rules' => ['No intentes entrar sin aprobación ni crear varias cuentas para esquivarla.', 'Pagos y aprobación los decide siempre una persona administradora; el texto de tu solicitud solo se muestra como texto.'],
         'limits' => ['request' => '5 por hora por dirección; un solo pedido pendiente por correo', 'status' => '30 por minuto'],
+        'webmcp' => [
+            'version' => '20261019-webmcp1',
+            'native' => 'La página registra herramientas con document.modelContext cuando el navegador lo permite. La disponibilidad depende del navegador y del cliente de IA.',
+            'browserBridge' => 'window.HashcodWebMCP: observa la interfaz visible y ejecuta los mismos controles; no evita los permisos del backend.',
+            'tools' => ['hashcod_get_view', 'hashcod_click', 'hashcod_fill', 'hashcod_attach_file', 'hashcod_scroll', 'hashcod_open_tool', 'hashcod_backend_status'],
+            'visualMcp' => [
+                'transport' => 'stdio',
+                'source' => 'https://github.com/w129/hashcod-codespace/tree/main/mcp/hashcod-agent',
+                'setup' => ['En tu copia del repositorio, abre mcp/hashcod-agent y ejecuta npm ci y npm run build.', 'Instala Chromium con npx playwright install chromium.', 'Configura tu cliente MCP con el comando node y la ruta absoluta a mcp/hashcod-agent/server.mjs.', 'Llama hashcod_connect; inicia sesión en el navegador con tu cuenta aprobada.'],
+                'config' => ['mcpServers' => ['hashcod' => ['command' => 'node', 'args' => ['<RUTA_ABSOLUTA_DEL_REPOSITORIO>/mcp/hashcod-agent/server.mjs'], 'env' => ['HASHCOD_PLATFORM_ORIGIN' => $origin]]]],
+                'dialogs' => 'hashcod_dialog permite responder explícitamente a una confirmación nativa pendiente. No se aceptan diálogos automáticamente ni se omiten comprobaciones de identidad.',
+                'screenshots' => 'hashcod_screenshot devuelve una captura real de la ventana con campos y zonas sensibles ocultos. No envía capturas a Exa.',
+            ],
+            'research' => ['repository' => 'https://github.com/exa-labs/exa-mcp-server', 'enable' => 'HASHCOD_EXA_ENABLED=1 en el servidor MCP visual. Configura EXA_API_KEY en el entorno del cliente para habilitar Exa.', 'scope' => 'Búsqueda y lectura de páginas públicas; no controla Hashcod ni recibe las cookies de su sesión.'],
+            'controls' => ['Pausa o reanuda la conexión desde Control IA en la plataforma o con Ctrl+Alt+P.', 'Las contraseñas y los secretos no se incluyen en la vista de texto ni en las capturas.', 'Backend significa estado y resultados de las funciones permitidas de la cuenta, no acceso a código privado, variables de entorno, base de datos ni llaves del servidor.'],
+        ],
     ];
 }

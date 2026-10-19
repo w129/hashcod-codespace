@@ -1,0 +1,25 @@
+{
+  "name": "hashcod-webmcp-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Origin-restricted visual MCP companion for Hashcod Codespace",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/stdio.js",
+    "test": "npm run build && node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.1",
+    "exa-mcp-server": "3.4.2",
+    "playwright": "1.58.2"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.11",
+    "typescript": "5.9.3"
+  },
+  "overrides": { "@modelcontextprotocol/sdk": "$@modelcontextprotocol/sdk" }
+}

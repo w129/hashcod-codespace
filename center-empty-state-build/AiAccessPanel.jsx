@@ -47,10 +47,15 @@ export default function AiAccessPanel({ tabs }) {
     {tabs}
     <ol className="hau-ai-steps" aria-label="Pasos para un agente de IA">{STEPS.map(text => <li key={text}>{text}</li>)}</ol>
     <p className="hau-note">Guía legible por máquinas: <a href="/api/ai-access" target="_blank" rel="noopener noreferrer">/api/ai-access</a></p>
+    <div className="hau-ai-steps" aria-label="Conexión WebMCP">
+      <strong>Interfaz y herramientas para IA</strong>
+      <p>WebMCP permite observar la interfaz y usar sus controles. El servidor MCP visual del repositorio añade capturas de pantalla; Exa aporta búsqueda web.</p>
+      <p>Después de iniciar sesión, se mantienen los permisos y comprobaciones de tu cuenta. Puedes detener la conexión desde «Control IA».</p>
+    </div>
     {sent ? <div className="hau-ai-sent" role="status">
       <p className="hau-note"><b>Solicitud enviada.</b> Guarda estos datos: el secreto no se puede recuperar.</p>
       <p className="hau-ai-kv"><span>id</span><code data-ai-result="id">{sent.id}</code></p>
-      <p className="hau-ai-kv"><span>secreto</span><code data-ai-result="secret">{sent.secret}</code></p>
+      <p className="hau-ai-kv" data-webmcp-private><span>secreto</span><code data-ai-result="secret">{sent.secret}</code></p>
       <p className="hau-status" data-ai-result="status" data-status={state?.status}>{STATUS_TEXT[state?.status]}{state?.note ? ` Motivo: ${state.note}` : ''}</p>
       {error && <p className="hau-error" role="alert">{error}</p>}
       <button type="button" className="hau-submit" onClick={check} disabled={busy}>{busy ? 'Consultando…' : 'Consultar estado'}</button>

@@ -38,6 +38,11 @@ export const AFFILIATE_PARTNERS = Object.freeze([
   // Flat at 10%: the owner's Higgsfield affiliate panel confirms Bronze tier (the starting tier). It rises with cumulative referral revenue
   // (Silver 12% at $2,500+, Gold 15% at $5,000+, Platinum 20% at $25,000+, Diamond 25% at $100,000+); update this once a higher tier is reached.
   { key: 'higgsfield', label: 'Higgsfield AI', discount: 0.10, url: 'https://higgsfield.ai?fpr=emil-enmanuel-16e9e8', verifyWhere: 'el panel de afiliados de Higgsfield AI' },
+  // discount: 0 on purpose -- just the referral link (click-through commission on NordVPN's own site), no
+  // discount offered to the Hashcod customer here. checkoutOrder()'s `active` filter already requires
+  // discount > 0, so this never affects price/message; EntryCheckout.jsx also skips rendering its
+  // "already subscribed" checkbox for a 0% partner, since there would be nothing to check.
+  { key: 'nordvpn', label: 'NordVPN', discount: 0, url: 'https://go.nordvpn.net/aff_c?offer_id=15&aff_id=158920&url_id=902', verifyWhere: 'el panel de afiliados de NordVPN' },
 ]);
 
 /** The partner's own rate: `discount` for a flat partner, or the matching plan's `discount` for a tiered one (0 / not found if no plan or unknown). */

@@ -1,5 +1,10 @@
 # Hashcod Codespace — Virtual / Desktop Parity Policy
 
+### Parity note: paged tool icon preview
+
+- `ToolIconPager.jsx` and `tool-icon-pager.css` in `center-empty-state-build/` extend the shared Files toolbar with three numbered SVG previews and an exit/entry transition. The current Files, PDF, HIN and Analysis actions remain available; the new icons have no tool actions assigned yet. The existing account/plan gates are unchanged.
+- The compiled entry is shared by hosted and loopback editions. Chromium checks include the production mobile stylesheet, page bounds, keyboard, rapid selection, reduced motion and the existing analysis action. The packaged Windows installer remains a separate smoke test.
+
 ### Parity note: login help FAQ
 
 - `AuthScreen.jsx`, `AuthFaq.jsx`, `platform-auth.css` and `auth-faq.css` in `center-empty-state-build/` share the same compiled entry in hosted and loopback editions. The four Spanish questions use the installed Radix accordion and Lucide SVGs; no endpoint, account behavior or storage changes are required.

@@ -17,6 +17,7 @@ import HinFactoryTool from './HinFactoryTool';
 import HinFactoryIcon from './HinFactoryIcon';
 import AnalysisLibrary from './AnalysisLibrary';
 import AnalysisIcon from './AnalysisIcon';
+import ToolIconPager from './ToolIconPager';
 import WebMCPStatus from './WebMCPStatus';
 import NotebookTool from './NotebookTool';
 import FormsTool from './FormsTool';
@@ -1893,8 +1894,10 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
   return (
     <>
       {FILE_VAULT_SHARED && <StorageQuota active={open} />}
-      <div className="hashcod-empty-state-actions-row">
+      <div className="hashcod-empty-state-actions-row hashcod-paged-actions-row">
       {actions}
+      <ToolIconPager />
+      <div className="hashcod-paged-actions-row__tools">
       <button
         id="d5FileVaultTrigger"
         className="hashcod-file-vault-trigger"
@@ -1943,6 +1946,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       >
         <AnalysisIcon />
       </button>
+      </div>
       </div>
       <div className="hashcod-empty-state-actions-row hashcod-forms-row">
       <button

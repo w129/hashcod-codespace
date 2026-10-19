@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import './tool-icon-pager.css';
+import MagpieIcon from './MagpieIcon';
 
 const tools = [
   {
-    name: 'Documento',
-    path: 'M 6 2 C 4.9 2 4 2.9 4 4 L 4 20 C 4 21.1 4.9 22 6 22 L 18 22 C 19.1 22 20 21.1 20 20 L 20 8 L 14 2 L 6 2 z M 6 4 L 13.171875 4 L 18 8.828125 L 18 20 L 6 20 L 6 4 z M 11 9 L 11 12 L 8 12 L 8 14 L 11 14 L 11 17 L 13 17 L 13 14 L 16 14 L 16 12 L 13 12 L 13 9 L 11 9 z',
+    name: 'Magpie',
   },
   {
     name: 'Mapa',
@@ -31,10 +31,11 @@ function Arrow({ next = false }) {
   );
 }
 
-export default function ToolIconPager() {
+export default function ToolIconPager({ onOpenMagpie, magpieOpen = false }) {
   const [{ page, direction }, setSelection] = useState({ page: 1, direction: 1 });
   const reduce = useReducedMotion();
   const tool = tools[page - 1];
+  const label = page === 1 ? 'Abrir Magpie' : `${tool.name} · Herramienta pendiente`;
 
   function selectPage(next) {
     setSelection(current => {
@@ -66,15 +67,19 @@ export default function ToolIconPager() {
           </li>
         </ul>
       </nav>
-      <div className="hashcod-tool-pager__preview" title={`${tool.name} · Herramienta pendiente`}>
+      <div className="hashcod-tool-pager__preview" title={label}>
         <AnimatePresence mode="wait" initial={false} custom={direction}>
           <motion.button
             key={page}
             type="button"
-            disabled
+            id={page === 1 ? 'd5MagpieTrigger' : undefined}
+            disabled={page !== 1}
+            onClick={page === 1 ? onOpenMagpie : undefined}
+            aria-haspopup={page === 1 ? 'dialog' : undefined}
+            aria-expanded={page === 1 ? magpieOpen : undefined}
             data-tool-page={page}
             className="hashcod-tool-pager__icon"
-            aria-label={`${tool.name} · Herramienta pendiente`}
+            aria-label={label}
             custom={direction}
             variants={iconMotion}
             initial={reduce ? false : 'enter'}
@@ -82,11 +87,11 @@ export default function ToolIconPager() {
             exit={reduce ? {} : 'exit'}
             transition={reduce ? { duration: 0 } : { duration: 0.16, ease: 'easeOut' }}
           >
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d={tool.path} /></svg>
+            <>{page === 1 ? <MagpieIcon /> : <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d={tool.path} /></svg>}</>
           </motion.button>
         </AnimatePresence>
       </div>
-      <span className="hashcod-tool-pager__status" role="status">{tool.name} · Herramienta pendiente</span>
+      <span className="hashcod-tool-pager__status" role="status">{page === 1 ? 'Magpie' : `${tool.name} · Herramienta pendiente`}</span>
     </div>
   );
 }

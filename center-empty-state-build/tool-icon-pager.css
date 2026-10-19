@@ -92,6 +92,9 @@
   opacity: 1;
   cursor: default;
 }
+.hashcod-tool-pager__icon:not(:disabled) { cursor: pointer; }
+.hashcod-tool-pager__icon:not(:disabled):hover { background: #f5f5f5; }
+.hashcod-tool-pager__icon:focus-visible { outline: 2px solid #0a0a0a; outline-offset: -4px; border-radius: 13px; }
 .hashcod-tool-pager__icon svg { display: block; }
 .hashcod-tool-pager__status {
   position: absolute;

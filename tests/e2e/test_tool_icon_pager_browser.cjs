@@ -53,7 +53,12 @@ async function main() {
       assert.equal(await svg.count(), 1);
       assert.equal(await svg.evaluate(node => node.namespaceURI), 'http://www.w3.org/2000/svg');
       assert.notEqual(await svg.locator('path').evaluate(node => getComputedStyle(node).fill), 'none', 'Supplied icons use their filled vector paths');
-      assert.equal(await preview(index).isDisabled(), true, 'Future tools have no live action');
+      assert.equal(await preview(index).isDisabled(), index !== 1, 'Magpie is enabled; future tools have no live action');
+      if (index === 1) {
+        assert.equal(await preview(index).getAttribute('id'), 'd5MagpieTrigger');
+        assert.equal(await preview(index).getAttribute('aria-label'), 'Abrir Magpie');
+        assert.equal(await svg.getAttribute('viewBox'), '0 0 44 44', 'Uses the original Magpie icon');
+      }
     }
     await pager.getByRole('button', { name: 'Siguiente', exact: true }).click();
     await preview(2).waitFor();

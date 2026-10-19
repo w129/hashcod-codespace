@@ -11,6 +11,17 @@ $bootstrapRequestUri = (string)($_SERVER['REQUEST_URI'] ?? '/');
 $bootstrapRawPath = parse_url($bootstrapRequestUri, PHP_URL_PATH);
 $bootstrapRawPath = is_string($bootstrapRawPath) ? $bootstrapRawPath : '/';
 $bootstrapSyncPath = preg_replace('#^/(?:l8|l8-codespace)(?=/|$)#i', '', $bootstrapRawPath);
+// Magpie's opaque frame uses short-lived capabilities instead of Hashcod cookies.
+// Its controller applies its own sandbox/CORS headers; the issuer uses normal Pro/account guards.
+if ($bootstrapSyncPath === '/api/magpie' || strpos($bootstrapSyncPath, '/apps/magpie/') === 0) {
+    require_once __DIR__ . '/magpie-app.php';
+    if ($bootstrapSyncPath === '/api/magpie') magpieApiServe();
+    else {
+        $magpieQuery = parse_url($bootstrapRequestUri, PHP_URL_QUERY);
+        magpieAppServe($bootstrapSyncPath . (is_string($magpieQuery) && $magpieQuery !== '' ? '?' . $magpieQuery : ''));
+    }
+    exit;
+}
 // Only certificate verification/revocation listing are public read-only routes.
 if (in_array($bootstrapSyncPath, ['/api/hashcod-review/verify', '/api/hashcod-review/revoked'], true)) {
     $_SERVER['HASHCOD_REVIEW_PUBLIC'] = basename($bootstrapSyncPath);

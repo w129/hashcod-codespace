@@ -14,7 +14,7 @@
   const CONTROL = 'button, a[href], input:not([type="hidden"]), textarea, select, [role="button"], [role="tab"], [role="checkbox"], [contenteditable="true"]';
   const TOOL_IDS = Object.freeze({
     files: 'd5FileVaultTrigger', pdf: 'd5PdfExtractTrigger', hin: 'd5HinFactoryTrigger',
-    analysis: 'd5AnalysisLibraryTrigger', forms: 'd5FormsTrigger', seal: 'd5SealTrigger',
+    analysis: 'd5AnalysisLibraryTrigger', magpie: 'd5MagpieTrigger', forms: 'd5FormsTrigger', seal: 'd5SealTrigger',
   });
   const empty = { type: 'object', properties: {}, additionalProperties: false };
   const descriptors = Object.freeze([

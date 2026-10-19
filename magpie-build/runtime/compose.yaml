@@ -1,0 +1,18 @@
+services:
+  magpie:
+    build: .
+    restart: unless-stopped
+    environment:
+      MAGPIE_WEB_KEY: ${MAGPIE_WEB_KEY:?Define MAGPIE_WEB_KEY in your private environment}
+    volumes:
+      - magpie-data:/config
+    ports:
+      - 127.0.0.1:3430:3430
+      - 127.0.0.1:3425:3425
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    mem_limit: 1g
+    cpus: 1
+volumes:
+  magpie-data:

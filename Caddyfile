@@ -49,6 +49,26 @@ http://:{$PORT:8000} {
 		header Cache-Control "no-store"
 		respond "Not Found" 404
 	}
+	@privateMagpie path /magpie-build /magpie-build/*
+	handle @privateMagpie {
+		header Cache-Control "no-store"
+		respond "Not Found" 404
+	}
+
+	# Capability URLs, including .js/.css assets, must always reach PHP.
+	@magpie path /api/magpie /apps/magpie/* /l8/apps/magpie/* /l8-codespace/apps/magpie/*
+	handle @magpie {
+		reverse_proxy 127.0.0.1:8001 {
+			header_up X-L8-Railway-Proto {http.request.header.X-Forwarded-Proto}
+			header_up X-L8-Railway-Real-Ip {http.request.header.X-Real-IP}
+			header_up -X-L8-Railway-Request-Id
+			header_up X-L8-Railway-Request-Id {http.request.header.X-Railway-Request-Id}
+			transport http {
+				dial_timeout 3s
+				response_header_timeout 60s
+			}
+		}
+	}
 
 	@dangerousInternal {
 		path /api/bash /api/bash/* /api/catalyst /api/catalyst/* /api/storage /api/storage/* /api/django /api/django/*

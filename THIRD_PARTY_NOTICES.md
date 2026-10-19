@@ -193,3 +193,16 @@ Hashcod Codespace includes PNG icons from Icons8 (iOS Filled style) for interfac
 
 ## WordCraft (Toolbook circle 10)
 Hashcod Codespace serves **WordCraft** (https://github.com/storytold/wordcraft, v0.7.0, Copyright (c) 2026 ArtCraft Team and the WordCraft contributors), a Word-style word processor written in Rust and compiled to WebAssembly, at `/apps/wordcraft/`. Licensed MIT OR Apache-2.0 (`wordcraft-build/dist/LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE`, which lists its third-party components). The ArtCraft name, wordmark and logos are trademarks of the ArtCraft Team and are not covered by that license: the build served here ships none of them. Built from upstream with `wordcraft-build/build.sh` plus one small modification (`wordcraft-build/patches/hashcod-ui.patch`: the Hashcod Craft lockup in the title bar, with the right end of the title bar kept free for the platform's close button; permitted by MIT/Apache-2.0); the prebuilt files are committed in `wordcraft-build/dist/` so the hosted platform and the desktop edition serve identical files.
+
+## Magpie
+
+The first tool-pager button includes Magpie's original SVG icon. The integration displays the connected personal server's original Magpie web UI; the independent Docker recipe builds its original Go backend.
+
+- Project: Magpie
+- Source: https://github.com/yetone/magpie
+- Reference revision: `822f2b30427a4fac55d265335e3be326b486e279`
+- Copyright (c) 2026 yetone
+- License: MIT; preserved in `third_party/magpie/LICENSE`.
+- Icon source: `internal/gui/assets/icons/magpie.svg` at that revision.
+
+See `MAGPIE.md` for transport adaptations and browser limitations.

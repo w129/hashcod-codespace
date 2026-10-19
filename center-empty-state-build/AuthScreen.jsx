@@ -2,6 +2,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import AiAccessPanel from './AiAccessPanel';
 import { createPortal } from 'react-dom';
 import HashcodLogo from './HashcodLogo';
+import AuthFaq from './AuthFaq';
 import { openAdminKeyDialog } from './AdminKeyDialog';
 import './platform-auth.css';
 
@@ -155,11 +156,14 @@ export default function AuthScreen({ providers, available = true, recovery = fal
   return createPortal(<div id="hashcodAuth" className="hau-backdrop">
     <section ref={root} className="hau" role="dialog" aria-modal="true" aria-labelledby="hau-title" onKeyDown={keyDown}>
       <aside className="hau-brand">
-        <HashcodLogo className="hau-logo" />
-        <div className="hau-pitch">
-          <h2>Tu espacio de trabajo, en tu cuenta</h2>
-          <p>Inicia sesión para usar el editor de texto, la terminal, los diagramas y todas las herramientas de Hashcod Codespace.</p>
+        <div className="hau-brand-intro">
+          <HashcodLogo className="hau-logo" />
+          <div className="hau-pitch">
+            <h2>Tu espacio de trabajo, en tu cuenta</h2>
+            <p>Inicia sesión para usar el editor de texto, la terminal, los diagramas y todas las herramientas de Hashcod Codespace.</p>
+          </div>
         </div>
+        <AuthFaq />
         <small>Tu cuenta se guarda de forma segura en Supabase.</small>
       </aside>
       <div className="hau-form">

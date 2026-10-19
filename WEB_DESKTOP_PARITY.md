@@ -1,5 +1,10 @@
 # Hashcod Codespace — Virtual / Desktop Parity Policy
 
+### Parity note: login help FAQ
+
+- `AuthScreen.jsx`, `AuthFaq.jsx`, `platform-auth.css` and `auth-faq.css` in `center-empty-state-build/` share the same compiled entry in hosted and loopback editions. The four Spanish questions use the installed Radix accordion and Lucide SVGs; no endpoint, account behavior or storage changes are required.
+- The real bundle is checked in Chromium over loopback for keyboard interaction, responsive layout, retained login fields and absence of auth/consent submissions. A packaged Windows installer smoke test remains separate from this browser check.
+
 ### Parity note: WebMCP and the visual MCP companion
 
 - `components/hashcod-webmcp.js`, the shared `mldsa-access.php` entry and `center-empty-state-build/WebMCPStatus.jsx` run from the same source in hosted and loopback editions. Feature detection reports native support honestly; the visual companion works without native WebMCP.

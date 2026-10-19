@@ -11,6 +11,7 @@ async function main() {
   const { HashcodBrowser } = await import(pathToFileURL(path.join(root, 'mcp/hashcod-agent/dist/browser.js')));
   const expiresAt = Math.floor(Date.now() / 1000) + 86400;
   let periodCalls = 0;
+  let consentPosts = 0;
   const server = http.createServer((request, response) => {
     const url = new URL(request.url, 'http://localhost');
     if (url.pathname.startsWith('/components/')) {
@@ -20,6 +21,7 @@ async function main() {
       response.end(fs.readFileSync(path.join(root, 'components', name))); return;
     }
     if (url.pathname.startsWith('/api/')) {
+      if (url.pathname === '/api/policy-consent' && request.method === 'POST') consentPosts++;
       response.setHeader('Content-Type', 'application/json');
       if (url.pathname === '/api/platform-period') periodCalls++;
       response.end(JSON.stringify(url.pathname === '/api/platform-period'
@@ -30,8 +32,8 @@ async function main() {
     }
     response.setHeader('Content-Type', 'text/html; charset=utf-8');
     response.end(`<!doctype html><html lang="es"><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hashcod fixture</title><link rel="stylesheet" href="/components/center-empty-state.bundle.css"></head>
-      <body data-hashcod-entry-intro="1" data-hashcod-policy-consent="1" data-hashcod-period-expires-at="${expiresAt}" data-hashcod-period-days="1" data-hashcod-period-now="${Math.floor(Date.now() / 1000)}">
-      <div id="d5CenterEmptyStateMount"></div><script src="/components/hashcod-webmcp.js" defer></script><script src="/components/center-empty-state.bundle.js" defer></script></body></html>`);
+      <body data-hashcod-entry-intro="1" ${url.searchParams.get('policy') === '0' ? '' : 'data-hashcod-policy-consent="1"'} data-hashcod-period-expires-at="${expiresAt}" data-hashcod-period-days="1" data-hashcod-period-now="${Math.floor(Date.now() / 1000)}">
+      <div id="d5CenterEmptyStateMount"></div><footer id="d5PreviewPolicyFooter"><div id="d5PolicyConsentMount"></div></footer><script src="/components/hashcod-webmcp.js" defer></script><script src="/components/center-empty-state.bundle.js" defer></script></body></html>`);
   });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const origin = `http://127.0.0.1:${server.address().port}`;
@@ -86,8 +88,21 @@ async function main() {
     assert.equal((await call('hashcod_get_view')).error, 'paused', 'manual pointer stop works above an open modal');
     await page.locator('.hwm-status button').click();
     assert.equal((await call('hashcod_get_view')).ok, true);
+    // The initial policy lock must keep the manual stop available without accepting policy or unlocking tools.
+    await page.goto(origin + '/?policy=0');
+    await page.waitForFunction(() => document.body.classList.contains('hpc-locked') && document.getElementById('d5CenterEmptyStateMount').inert);
+    assert.equal(await page.locator('.hwm-status').evaluate(node => node.inert), false);
+    await page.locator('.hwm-status summary').click();
+    await page.locator('.hwm-status button').click();
+    assert.equal((await call('hashcod_get_view')).error, 'paused');
+    await assert.rejects(driver.screenshot());
+    await page.locator('.hwm-status button').click();
+    assert.equal((await call('hashcod_open_tool', { tool: 'analysis' })).ok, false, 'Policy lock still blocks workspace actions');
+    assert.equal(await page.locator('#d5CenterEmptyStateMount').evaluate(node => node.inert), true);
+    assert.equal(await page.locator('body').getAttribute('data-hashcod-policy-consent'), null);
+    assert.equal(consentPosts, 0, 'Connection controls never accept the policy');
     assert.deepEqual(failures, []);
-    console.log('PASS: actual Hashcod entry, visual adapter, bridge, React form creation, persistence confirmation, safe backend data, screenshot, manual pause and resume inside a modal.');
+    console.log('PASS: actual Hashcod entry, visual adapter, bridge, React form creation, safe backend data, screenshot, manual pause inside a modal and before consent, policy lock preserved.');
   } finally {
     await driver.close();
     await new Promise(resolve => server.close(resolve));

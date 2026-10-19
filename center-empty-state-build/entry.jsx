@@ -15,6 +15,8 @@ import TokenizationTool, { TokenizationIcon } from "./TokenizationTool";
 import PdfExtractTool, { PdfExtractIcon } from './PdfExtractTool';
 import HinFactoryTool from './HinFactoryTool';
 import HinFactoryIcon from './HinFactoryIcon';
+import AnalysisLibrary from './AnalysisLibrary';
+import AnalysisIcon from './AnalysisIcon';
 import NotebookTool from './NotebookTool';
 import FormsTool from './FormsTool';
 import FormsIcon from './FormsIcon';
@@ -1519,6 +1521,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
   const [ocrOpen, setOcrOpen] = useState(false);
   const [wcOpen, setWcOpen] = useState(false);
   const [hinFactoryOpen, setHinFactoryOpen] = useState(false);
+  const [analysisLibraryOpen, setAnalysisLibraryOpen] = useState(false);
   const inputRef = useRef(null);
   const reduce = useReducedMotion() ?? false;
 
@@ -1927,6 +1930,18 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       >
         <HinFactoryIcon />
       </button>
+      <button
+        id="d5AnalysisLibraryTrigger"
+        className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger"
+        type="button"
+        aria-label="Biblioteca de análisis"
+        aria-haspopup="dialog"
+        aria-expanded={analysisLibraryOpen ? "true" : "false"}
+        title="Biblioteca de análisis"
+        onClick={() => setAnalysisLibraryOpen(true)}
+      >
+        <AnalysisIcon />
+      </button>
       </div>
       <div className="hashcod-empty-state-actions-row hashcod-forms-row">
       <button
@@ -1973,6 +1988,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       {sealOpen && <SealTool onClose={() => setSealOpen(false)} />}
       {pdfToolOpen && <PdfExtractTool onPublish={file => saveFiles([file])} onClose={() => setPdfToolOpen(false)} />}
       {hinFactoryOpen && <HinFactoryTool onClose={() => setHinFactoryOpen(false)} />}
+      {analysisLibraryOpen && <AnalysisLibrary onClose={() => setAnalysisLibraryOpen(false)} />}
       {tokenizationOpen && <TokenizationTool files={files} loading={loadingFiles} onRefresh={refresh} onClose={onCloseTokenization} />}
     </>
   );
@@ -2090,7 +2106,7 @@ function mountCenterEmptyState() {
 
   window.HashcodCenterEmptyState = Object.freeze({
     mounted: true,
-    version: "20261009-pro-access1",
+    version: "20261019-analysis-library1",
   });
 
   return true;

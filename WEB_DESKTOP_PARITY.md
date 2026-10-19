@@ -1,5 +1,11 @@
 # Hashcod Codespace — Virtual / Desktop Parity Policy
 
+### Parity note: analysis library (first stage)
+
+- `center-empty-state-build/AnalysisLibrary.jsx`, `AnalysisIcon.jsx`, `analysis-store.js`, `analysis-library.css` and the shared `components/center-empty-state.bundle.js|css` provide the same interface in hosted and local editions. No external service or new route is required.
+- Cards persist in the current browser/origin's IndexedDB. The UI explicitly labels device-local storage. Web and desktop origins have separate collections; cloud/account synchronization and the analysis engine are outside this first stage. See `ANALYSIS_LIBRARY.md`.
+- `tests/test_analysis_store.cjs` checks validation and transaction completion; `tests/e2e/test_analysis_library_browser.cjs` exercises the real bundle and IndexedDB over `127.0.0.1`, including mobile and keyboard dialogs. A Windows/Electron installer smoke test is still pending. Existing desktop CI continues to package the canonical tracked runtime sources and bundles.
+
 ## Product invariant
 
 The hosted Hashcod Codespace platform and the downloadable Windows desktop application are two distributions of the same product.

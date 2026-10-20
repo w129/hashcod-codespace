@@ -1,11 +1,12 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Dialog } from 'radix-ui';
-import { ExternalLink, LoaderCircle, Plug, RefreshCw, Unplug, X } from 'lucide-react';
+import { ExternalLink, LoaderCircle, Plug, RefreshCw, Sparkles, Unplug, UsersRound, X } from 'lucide-react';
 import MagpieIcon from './MagpieIcon';
 import { usePolicyAccepted } from './policy-consent';
 import './magpie-tool.css';
 
 const SESSION_INTERVAL = 5 * 60 * 1000;
+const LIBRARY_TIMEOUT = 15000;
 const FRAME_PREFIX = /^\/apps\/magpie\/[A-Za-z0-9_-]+\/$/;
 
 export default function MagpieTool({ onClose }) {
@@ -17,6 +18,8 @@ export default function MagpieTool({ onClose }) {
   const requests = useRef(new Set());
   const sessionPending = useRef(false);
   const connectionVersion = useRef(0);
+  const navigation = useRef(null);
+  const navigationSequence = useRef(0);
   const close = useRef(onClose);
   close.current = onClose;
   const [loading, setLoading] = useState(true);
@@ -27,6 +30,43 @@ export default function MagpieTool({ onClose }) {
   const [src, setSrc] = useState('');
   const [frameLoaded, setFrameLoaded] = useState(false);
   const [error, setError] = useState('');
+  const [activeSection, setActiveSection] = useState(null);
+  const [pendingSection, setPendingSection] = useState(null);
+  const [navigationError, setNavigationError] = useState(null);
+  const [theme, setTheme] = useState('light');
+
+  function cancelNavigation() {
+    clearTimeout(navigation.current?.timer);
+    navigation.current = null;
+    setPendingSection(null);
+  }
+
+  function resetLibrary() {
+    cancelNavigation();
+    setActiveSection(null);
+    setNavigationError(null);
+    setTheme('light');
+  }
+
+  function armNavigationTimeout(pending) {
+    pending.timer = setTimeout(() => {
+      if (!alive.current || navigation.current !== pending || pending.phase !== 'loading') return;
+      navigation.current = null;
+      setPendingSection(null);
+      setNavigationError({ section: pending.section, message: 'Magpie tardó demasiado en abrir la biblioteca. Inténtalo de nuevo.' });
+    }, LIBRARY_TIMEOUT);
+  }
+
+  function openLibrary(section) {
+    if (!frameLoaded || busy || navigation.current || !frame.current?.contentWindow) return;
+    const requestId = `library-${Date.now().toString(36)}-${++navigationSequence.current}`;
+    const pending = { section, requestId, phase: 'loading', timer: null };
+    navigation.current = pending;
+    armNavigationTimeout(pending);
+    setNavigationError(null);
+    setPendingSection(section);
+    frame.current.contentWindow.postMessage({ type: 'hashcod-magpie-library-open', section, requestId }, '*');
+  }
 
   async function api(body) {
     const controller = new AbortController();
@@ -59,6 +99,7 @@ export default function MagpieTool({ onClose }) {
     setConfigured(true);
     setUrl(data.url || '');
     if (reload) {
+      resetLibrary();
       setFrameLoaded(false);
       if (frame.current) delete frame.current.dataset.loaded;
     }
@@ -99,8 +140,30 @@ export default function MagpieTool({ onClose }) {
     void load();
     function childMessage(event) {
       if (event.source !== frame.current?.contentWindow) return;
-      if (event.data?.type === 'hashcod-magpie-close') close.current();
+      const data = event.data;
+      if (data?.type === 'hashcod-magpie-library-pending') {
+        const pending = navigation.current;
+        if (!pending || data.requestId !== pending.requestId || data.section !== pending.section || !['confirmation', 'loading'].includes(data.phase) || pending.phase === data.phase) return;
+        clearTimeout(pending.timer);
+        pending.timer = null;
+        pending.phase = data.phase;
+        if (data.phase === 'loading') armNavigationTimeout(pending);
+      }
+      if (data?.type === 'hashcod-magpie-library-result') {
+        const pending = navigation.current;
+        if (!pending || data.requestId !== pending.requestId || data.section !== pending.section || typeof data.ok !== 'boolean') return;
+        cancelNavigation();
+        if (data.cancelled === true) return;
+        if (data.ok) { setActiveSection(data.section); setNavigationError(null); }
+        else setNavigationError({ section: data.section, message: typeof data.error === 'string' && data.error.length <= 240 ? data.error : 'No se pudo abrir la biblioteca de Magpie. Inténtalo de nuevo.' });
+      }
+      if (data?.type === 'hashcod-magpie-library-state' && (data.section === null || data.section === 'roles' || data.section === 'skills')) setActiveSection(data.section);
+      if (data?.type === 'hashcod-magpie-theme' && (data.theme === 'light' || data.theme === 'dark')) setTheme(data.theme);
+      if (data?.type === 'hashcod-magpie-close') close.current();
       if (event.data?.type === 'hashcod-magpie-ready') {
+        cancelNavigation();
+        setActiveSection(null);
+        setNavigationError(null);
         frame.current.dataset.loaded = 'true';
         setFrameLoaded(true);
       }
@@ -108,6 +171,8 @@ export default function MagpieTool({ onClose }) {
     window.addEventListener('message', childMessage);
     return () => {
       alive.current = false;
+      clearTimeout(navigation.current?.timer);
+      navigation.current = null;
       for (const controller of requests.current) controller.abort();
       window.removeEventListener('message', childMessage);
     };
@@ -138,6 +203,7 @@ export default function MagpieTool({ onClose }) {
     }
     const webKey = key;
     connectionVersion.current++;
+    resetLibrary();
     setKey(''); setBusy(true); setError('');
     try { receiveSession(await api({ action: 'connect', url: origin, key: webKey })); }
     catch (reason) { if (alive.current) setError(reason.message); }
@@ -147,6 +213,7 @@ export default function MagpieTool({ onClose }) {
   async function disconnect() {
     if (busy) return;
     connectionVersion.current++;
+    resetLibrary();
     setBusy(true); setError('');
     try {
       await api({ action: 'disconnect' });
@@ -158,18 +225,24 @@ export default function MagpieTool({ onClose }) {
   return <Dialog.Root open onOpenChange={open => { if (!open) onClose(); }}>
     <Dialog.Portal>
       <Dialog.Overlay className="hmg-overlay" />
-      <Dialog.Content className={`hmg-shell${src ? ' hmg-shell--connected' : ''}`}
+      <Dialog.Content data-magpie-theme={theme} className={`hmg-shell${src ? ' hmg-shell--connected' : ''}`}
         onPointerDownOutside={event => event.preventDefault()}
         onCloseAutoFocus={event => { event.preventDefault(); requestAnimationFrame(() => (opener.current?.isConnected ? opener.current : document.getElementById('d5MagpieTrigger'))?.focus()); }}>
         <header className="hmg-header">
           <div className="hmg-brand"><MagpieIcon width={26} height={26} /><div><Dialog.Title>Magpie</Dialog.Title><span>Interfaz original</span></div></div>
           <div className="hmg-header-actions">
+            {src && <nav className="hmg-library-nav" aria-label="Biblioteca de Magpie" aria-busy={pendingSection !== null}>
+              {[['roles', 'Roles', UsersRound], ['skills', 'Skills', Sparkles]].map(([section, label, Icon]) => <button key={section} type="button" className="hmg-library-button" aria-pressed={activeSection === section} disabled={!frameLoaded || busy || pendingSection !== null} onClick={() => openLibrary(section)} title={section === 'roles' ? 'Roles · Subagents de Magpie' : 'Skills de Magpie'}>
+                {pendingSection === section ? <LoaderCircle className="hmg-spin" size={15} /> : <Icon size={15} />}<span>{label}</span>
+              </button>)}
+            </nav>}
             {src && <button type="button" className="hmg-icon-button" aria-label="Desconectar Magpie" title="Desconectar Magpie" disabled={busy} onClick={() => void disconnect()}><Unplug size={17} /></button>}
             <Dialog.Close className="hmg-icon-button" aria-label="Cerrar Magpie"><X size={19} /></Dialog.Close>
           </div>
         </header>
         <Dialog.Description className="hmg-sr-only">Magpie conecta los modelos y agentes de tu instancia personal. Los cambios se guardan en esa instancia.</Dialog.Description>
         {error && <div className="hmg-error" role="alert"><span>{error}</span><button type="button" disabled={busy || loading} onClick={() => void (src ? renewSession(!frameLoaded) : load())}><RefreshCw size={14} />Reintentar</button></div>}
+        {navigationError && <div className="hmg-error" role="alert"><span>{navigationError.message}</span><button type="button" disabled={busy || !frameLoaded || pendingSection !== null} onClick={() => openLibrary(navigationError.section)}><RefreshCw size={14} />Reintentar</button></div>}
         {src ? <div className="hmg-frame-wrap">
           {!frameLoaded && <div className="hmg-loading" role="status"><LoaderCircle className="hmg-spin" size={22} />Abriendo Magpie…</div>}
           <iframe ref={frame} src={src} title="Magpie original" className="hmg-frame"

@@ -173,9 +173,10 @@ function magpieAppServe(string $uri): void {
         }
         if (!$plugin && $m[2] === '/' && stripos($contentType, 'text/html') !== false && $response['status'] === 200) {
             $bridge = file_get_contents(__DIR__ . '/magpie-build/bridge.js');
-            if (!is_string($bridge)) throw new RuntimeException('Magpie bridge unavailable');
+            $library = file_get_contents(__DIR__ . '/magpie-build/library.js');
+            if (!is_string($bridge) || !is_string($library)) throw new RuntimeException('Magpie bridge unavailable');
             $config = json_encode(['prefix' => $prefix, 'origin' => magpiePlatformOrigin(), 'upstream' => $ticket['url']], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
-            $inject = '<script>window.HASHCOD_MAGPIE=' . $config . ';</script><script>' . str_ireplace('</script', '<\/script', $bridge) . '</script><base href="' . htmlspecialchars($prefix, ENT_QUOTES, 'UTF-8') . '">';
+            $inject = '<script>window.HASHCOD_MAGPIE=' . $config . ';</script><script>' . str_ireplace('</script', '<\/script', $library . "\n" . $bridge) . '</script><base href="' . htmlspecialchars($prefix, ENT_QUOTES, 'UTF-8') . '">';
             $html = preg_replace_callback('/<head\b[^>]*>/i', static fn(array $m): string => $m[0] . $inject, $html, 1, $count);
             if ($count !== 1 || !is_string($html)) throw new RuntimeException('Magpie document unavailable');
         }

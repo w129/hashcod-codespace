@@ -21,6 +21,14 @@ In Hashcod, select page **1**, press the Magpie icon, enter the HTTPS origin and
 
 Magpie's gateway is a separate port (3425). Access from your agents follows upstream's named gateway-key and remote-server instructions: https://usemagpie.ai/docs/remote. The Hashcod display connection does not publish the gateway or install agents on the visitor's computer.
 
+## Roles and skills
+
+After connecting, **Roles** and **Skills** in the window header open the corresponding tabs of the original Magpie Library. Roles are named **Subagents** inside Magpie: create a name, description and prompt, choose supported agents, and select any installed skills in the native editor. Skills use Magpie's original discovery/import flow from a repository or a folder on the instance's machine. A server folder is not a folder on the browser visitor's computer.
+
+The first explicit Library action enables Magpie's Library built-in if it is off and leaves gateway-only mode if necessary, using its targeted settings APIs. Simply connecting does not change those preferences. Native editors, confirmations, validation and backend writes remain Magpie's; no definitions are stored in Hashcod browser storage. The header follows the instance's theme and active Library tab. Unsupported instances show an error with a navigation retry.
+
+Agent assignment requires the agent to be installed/detected on the instance. Magpie writes each agent's supported format; role-specific skill bindings currently apply to Claude Code, while other agents use their own supported/global skill behavior. These controls do not install a CLI on the visitor's device or add unsupported agent capabilities. Same-page navigation asks with Magpie's discard confirmation before closing an open Library editor.
+
 ## Security and persistence
 
 - Connection setup and renewal require the existing policy, account and Pro gates. On the local desktop, the existing signed active period is the fallback identity when account login is disabled. No alternative account service or authorization path is introduced.
@@ -42,7 +50,7 @@ Magpie's web mode itself does not provide native menu-bar/tray integration, fold
 
 - PHP tests exercise public-address validation, URL/path boundaries, encrypted connection/capability tampering, account separation and expiry.
 - UI browser tests cover the first-button icon/action, connection form, failure/retry, opaque iframe, session renewal without reloading, disconnect, keyboard/focus and mobile widths.
-- The optional original-runtime test uses a locally compiled binary from the pinned source and real original assets/backend. It verifies embedded navigation and a saved setting; it never calls paid models or supplies real account/provider credentials.
+- The optional original-runtime test uses a locally compiled binary from the pinned source and real original assets/backend. It verifies embedded navigation, settings, native role editing and skill import/assignment with isolated fixture files; it never calls paid models or supplies real account/provider credentials.
 - Existing tool-pager, WebMCP, analysis and login tests remain regression checks.
 
 Deployments must not report a fully configured Magpie installation until a personal server has been connected successfully. The public platform can expose the connector without any user's Magpie key.

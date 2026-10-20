@@ -42,3 +42,26 @@
   .hmg-error { padding: 10px 13px; flex-wrap: wrap; }
 }
 @media(prefers-reduced-motion:reduce) { .hmg-spin { animation: none; } }
+
+/* The connected chrome follows the original Magpie light/dark palette. */
+.hmg-shell--connected { --hmg-bg: #fafaf9; --hmg-ink: #292524; --hmg-muted: #78716c; --hmg-line: #e7e5e4; --hmg-hover: #f0eeec; --hmg-active: #e7e5e4; border-color: var(--hmg-line); background: var(--hmg-bg); color: var(--hmg-ink); }
+.hmg-shell--connected[data-magpie-theme="dark"] { --hmg-bg: #1c1917; --hmg-ink: #e7e5e4; --hmg-muted: #a8a29e; --hmg-line: #44403c; --hmg-hover: #292524; --hmg-active: #44403c; }
+.hmg-shell--connected .hmg-header { min-height: 54px; background: var(--hmg-bg); border-color: var(--hmg-line); }
+.hmg-shell--connected .hmg-brand span { color: var(--hmg-muted); }
+.hmg-shell--connected .hmg-icon-button { border-color: var(--hmg-line); background: transparent; color: var(--hmg-ink); }
+.hmg-shell--connected .hmg-icon-button:hover { background: var(--hmg-hover); }
+.hmg-shell--connected button:focus-visible { outline-color: var(--hmg-ink); }
+.hmg-library-nav { display: flex; align-items: center; gap: 3px; padding: 3px; border: 1px solid var(--hmg-line); border-radius: 9px; }
+.hmg-library-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 30px; padding: 5px 9px; border: 0; border-radius: 6px; background: transparent; color: var(--hmg-muted); font: inherit; font-size: 12px; font-weight: 550; cursor: pointer; }
+.hmg-library-button:hover { background: var(--hmg-hover); color: var(--hmg-ink); }
+.hmg-library-button[aria-pressed="true"] { background: var(--hmg-active); color: var(--hmg-ink); }
+@media(max-width:600px) {
+  .hmg-shell--connected .hmg-header { gap: 6px; padding: 8px; }
+  .hmg-shell--connected .hmg-brand { gap: 5px; }
+  .hmg-shell--connected .hmg-brand > svg { width: 22px; height: 22px; }
+  .hmg-shell--connected .hmg-brand h2 { font-size: 14px; }
+  .hmg-shell--connected .hmg-brand span { display: none; }
+  .hmg-shell--connected .hmg-header-actions { gap: 4px; }
+  .hmg-shell--connected .hmg-icon-button { width: 28px; height: 32px; }
+  .hmg-library-button { gap: 4px; padding: 4px 5px; font-size: 11px; }
+}

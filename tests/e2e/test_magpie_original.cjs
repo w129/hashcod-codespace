@@ -68,6 +68,7 @@ async function main() {
     fs.writeFileSync(path.join(temporary, 'magpie-lib.php'), originalLib.replace('function magpieResolve(', 'function productionMagpieResolve(').replace('CURLOPT_RESOLVE =>', `CURLOPT_CONNECT_TO => ['magpie.test:443:127.0.0.1:${tlsPort}'], CURLOPT_RESOLVE =>`) + '\n// TEST ONLY: retain production curl verification, pin fixture DNS to its local TLS listener.\nfunction magpieResolve(string $origin): string { if ($origin !== "https://magpie.test") throw new RuntimeException("fixture host required"); return "127.0.0.1"; }\n');
     fs.mkdirSync(path.join(temporary, 'magpie-build'));
     fs.copyFileSync(path.join(root, 'magpie-build/bridge.js'), path.join(temporary, 'magpie-build/bridge.js'));
+    fs.copyFileSync(path.join(root, 'magpie-build/library.js'), path.join(temporary, 'magpie-build/library.js'));
     fs.writeFileSync(path.join(temporary, 'security.php'), `<?php
 function mldsaAccessSecret(): string { return '${secret}'; }
 function mldsaScheme(): string { return 'http'; }
@@ -88,14 +89,27 @@ $uri=$_SERVER['REQUEST_URI'];
 if(str_starts_with($uri,'/api/magpie')) { magpieApiServe(); return; }
 if(str_starts_with($uri,'/apps/magpie/')) { magpieAppServe($uri); return; }
 header('Content-Type:text/html');
-?><!doctype html><html><head><title>Real Magpie integration fixture</title></head><body><h1 id="platform-private">Hashcod parent fixture</h1><iframe id="original" title="Original Magpie" sandbox="allow-scripts allow-forms allow-modals allow-downloads allow-popups allow-popups-to-escape-sandbox" style="width:1300px;height:850px;border:0" referrerpolicy="no-referrer"></iframe><script>
-window.magpieReady=false;addEventListener('message',event=>{if(event.source===document.getElementById('original').contentWindow&&event.data?.type==='hashcod-magpie-ready')window.magpieReady=true});
+?><!doctype html><html><head><title>Real Magpie integration fixture</title></head><body><h1 id="platform-private">Hashcod parent fixture</h1><button id="roles">Roles</button><button id="skills">Skills</button><iframe id="original" title="Original Magpie" sandbox="allow-scripts allow-forms allow-modals allow-downloads allow-popups allow-popups-to-escape-sandbox" style="width:1300px;height:850px;border:0" referrerpolicy="no-referrer"></iframe><script>
+window.magpieReady=false;window.libraryResult=null;let request=0;
+for(const section of ['roles','skills'])document.getElementById(section).onclick=()=>{window.libraryResult=null;document.getElementById('original').contentWindow.postMessage({type:'hashcod-magpie-library-open',section,requestId:'fixture-'+(++request)},'*')};
+addEventListener('message',event=>{if(event.source!==document.getElementById('original').contentWindow)return;if(event.data?.type==='hashcod-magpie-ready')window.magpieReady=true;if(event.data?.type==='hashcod-magpie-library-result')window.libraryResult=event.data});
 </script></body></html>`);
     const webPort = await freePort();
     const gatewayPort = await freePort();
     const phpPort = await freePort();
     const home = path.join(temporary, 'home'); fs.mkdirSync(home);
-    const env = { PATH: '/usr/bin:/bin', HOME: home, XDG_CONFIG_HOME: path.join(home, 'config'), XDG_DATA_HOME: path.join(home, 'data'), XDG_CACHE_HOME: path.join(home, 'cache'), TMPDIR: temporary, LANG: 'C.UTF-8', DO_NOT_TRACK: '1', MAGPIE_WEB_KEY: key, MAGPIE_ADDR: `127.0.0.1:${gatewayPort}` };
+    fs.mkdirSync(path.join(home, '.claude'));
+    fs.writeFileSync(path.join(home, '.claude/settings.json'), '{}');
+    // The original Library excludes configs whose CLI has been uninstalled.
+    // A version-only fixture marks Claude installed without contacting a model.
+    const agentBin = path.join(temporary, 'bin'); fs.mkdirSync(agentBin);
+    fs.writeFileSync(path.join(agentBin, 'claude'), '#!/bin/sh\n[ "$1" = "--version" ] && printf "2.1.0 (fixture)\\n"\nexit 0\n', { mode: 0o755 });
+    const skillSource = path.join(temporary, 'skills-source');
+    const skillFolder = path.join(skillSource, 'hashcod-fixture-skill');
+    fs.mkdirSync(skillFolder, { recursive: true });
+    const skillText = '---\nname: hashcod-fixture-skill\ndescription: Review fixture code without running commands.\n---\n\nRead the diff and report concrete bugs.\n';
+    fs.writeFileSync(path.join(skillFolder, 'SKILL.md'), skillText);
+    const env = { PATH: agentBin + ':/usr/bin:/bin', HOME: home, XDG_CONFIG_HOME: path.join(home, 'config'), XDG_DATA_HOME: path.join(home, 'data'), XDG_CACHE_HOME: path.join(home, 'cache'), TMPDIR: temporary, LANG: 'C.UTF-8', DO_NOT_TRACK: '1', MAGPIE_WEB_KEY: key, MAGPIE_ADDR: `127.0.0.1:${gatewayPort}` };
     go = children(spawn(binary, ['serve', `--web=127.0.0.1:${webPort}`], { env, stdio: ['ignore', 'pipe', 'pipe'] }));
     await waitFor(`http://127.0.0.1:${webPort}/`, go);
     progress('original process ready');
@@ -128,12 +142,12 @@ window.magpieReady=false;addEventListener('message',event=>{if(event.source===do
     await waitFor(origin, phpServer);
     progress('PHP process ready');
     browser = await chromium.launch({ headless: true, executablePath: chromiumPath, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
-    const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, userAgent });
+    const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, userAgent, locale: 'en-US' });
     context.setDefaultTimeout(15000);
     context.setDefaultNavigationTimeout(20000);
     await context.addCookies([{ name: 'fixture_account', value: 'a', url: origin }, { name: 'hashcod_never_forward', value: 'private-platform-fixture', url: origin }]);
     const page = await context.newPage();
-    const pageErrors = []; page.on('pageerror', error => pageErrors.push(error.message));
+    const pageErrors = []; page.on('pageerror', error => { pageErrors.push(error.message); progress('original UI script error: ' + error.message); });
     await page.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
     await page.goto(origin);
     progress('parent loaded');
@@ -169,6 +183,104 @@ window.magpieReady=false;addEventListener('message',event=>{if(event.source===do
     assert.equal((await result.json()).settings.theme, 'dark', 'Original UI persists theme through original backend POST');
     progress('theme persisted');
     assert.ok(received.some(value => value.path === '/api/settings' && value.method === 'POST'));
+    // Explicit library intent also works for a server configured as a gateway
+    // with Library disabled. Use the original backend for every data mutation.
+    await frame.evaluate(async () => {
+      await api('plugins/builtin', { id: 'library', on: false });
+      await api('settings/gateway-mode', { mode: 'on' });
+    });
+    await frame.goto(frame.url());
+    await frame.waitForFunction(() => document.querySelector('#nav button[data-view="library"]')?.hidden === true);
+    async function openLibrary(section) {
+      await page.locator('#' + section).click();
+      await page.waitForFunction(section => window.libraryResult?.section === section, section);
+      assert.equal((await page.evaluate(() => window.libraryResult)).ok, true, 'Original ' + section + ' tab opens through the bounded parent message');
+    }
+    async function libraryState() {
+      const response = await context.request.get(origin + connected.src + 'api/library');
+      assert.equal(response.status(), 200);
+      return response.json();
+    }
+    await openLibrary('roles');
+    await frame.locator('.nav-sub[data-view="library"] button[aria-selected="true"]').filter({ hasText: 'Subagents' }).waitFor();
+    const enabledSettings = await (await context.request.get(origin + connected.src + 'api/settings')).json();
+    assert.equal(enabledSettings.gatewayMode, 'off');
+    assert.equal(enabledSettings.builtins.find(item => item.id === 'library').on, true);
+    await frame.getByRole('button', { name: /^＋ Add (?:a )?subagent$/ }).click();
+    const roleEditor = frame.locator('#modal .lib-subagentedit');
+    await roleEditor.waitFor();
+    await roleEditor.locator('input').first().fill('hashcod-reviewer');
+    await roleEditor.locator('.lib-subagentdescin').fill('Reviews fixture changes and reports concrete bugs.');
+    await roleEditor.locator('.lib-subagentprompt').fill('Read the change carefully.\nReport reproducible bugs only.');
+    const roleAgents = roleEditor.locator('.lib-ag[data-agent]');
+    for (const chip of await roleAgents.all()) {
+      const wanted = await chip.getAttribute('data-agent') === 'claude';
+      if ((await chip.getAttribute('aria-pressed') === 'true') !== wanted) await chip.click();
+    }
+    await roleEditor.locator('.bar button.primary').click();
+    await roleEditor.waitFor({ state: 'detached' });
+    const roleFile = path.join(home, '.claude/agents/hashcod-reviewer.md');
+    assert.ok(fs.readFileSync(roleFile, 'utf8').includes('Report reproducible bugs only.'), 'Creating a native role writes the real Claude agent file');
+    assert.deepEqual((await libraryState()).subagents.find(item => item.name === 'hashcod-reviewer').agents, ['claude']);
+    progress('native role created');
+
+    await frame.locator('#view-library .lib-subagent').filter({ has: frame.locator('.name', { hasText: /^hashcod-reviewer$/ }) }).click();
+    await roleEditor.locator('.lib-subagentprompt').fill('Unsaved fixture prompt');
+    await page.locator('#skills').click();
+    const discardDialog = frame.locator('dialog.action-confirm');
+    await discardDialog.getByRole('button', { name: 'Cancel', exact: true }).click();
+    await page.waitForFunction(() => window.libraryResult?.cancelled === true);
+    assert.equal(await roleEditor.locator('.lib-subagentprompt').inputValue(), 'Unsaved fixture prompt', 'Cancelling native navigation keeps the unsaved role editor intact');
+    await roleEditor.locator('.lib-subagentprompt').fill('Read the change carefully.\nReport reproducible bugs only.');
+    await roleEditor.getByRole('button', { name: 'Cancel', exact: true }).click();
+    await roleEditor.waitFor({ state: 'detached' });
+
+    await openLibrary('skills');
+    await frame.locator('#view-library input[data-lib="source"]').fill(skillSource);
+    await frame.getByRole('button', { name: 'Find skills', exact: true }).click();
+    const install = frame.locator('#view-library .lib-probefoot');
+    await install.waitFor();
+    for (const chip of await install.locator('.lib-ag[data-agent]').all()) {
+      const wanted = await chip.getAttribute('data-agent') === 'claude';
+      if ((await chip.getAttribute('aria-pressed') === 'true') !== wanted) await chip.click();
+    }
+    await install.locator('button.primary').click();
+    await install.waitFor({ state: 'detached' });
+    await frame.locator('#view-library .lib-skill .name').filter({ hasText: /^hashcod-fixture-skill$/ }).waitFor();
+    const installedSkill = (await libraryState()).skills.find(item => item.name === 'hashcod-fixture-skill');
+    assert.deepEqual(installedSkill.agents, ['claude']);
+    assert.equal(fs.readFileSync(path.join(home, '.claude/skills/hashcod-fixture-skill/SKILL.md'), 'utf8'), skillText, 'Native import links the real server-side skill into the selected agent');
+    progress('native skill imported');
+
+    await openLibrary('roles');
+    await frame.locator('#view-library .lib-subagent').filter({ has: frame.locator('.name', { hasText: /^hashcod-reviewer$/ }) }).click();
+    await roleEditor.waitFor();
+    await roleEditor.locator('.lib-subagentdescin').fill('Reviews changes using the assigned fixture skill.');
+    await roleEditor.locator('.lib-subagentskills').click();
+    await frame.locator('.proto-menu .pm-item').filter({ hasText: /^hashcod-fixture-skill$/ }).click();
+    await roleEditor.locator('.ehead b').click();
+    await roleEditor.locator('.bar button.primary').click();
+    await roleEditor.waitFor({ state: 'detached' });
+    assert.ok(fs.readFileSync(roleFile, 'utf8').includes('skills: ["hashcod-fixture-skill"]'), 'Editing a native role persists the real skill binding');
+    await frame.goto(frame.url());
+    await openLibrary('roles');
+    const persistedRole = (await libraryState()).subagents.find(item => item.name === 'hashcod-reviewer');
+    assert.equal(persistedRole.description, 'Reviews changes using the assigned fixture skill.');
+    assert.deepEqual(persistedRole.skills, ['hashcod-fixture-skill'], 'Role and skill survive a full original UI reload');
+    if (process.env.MAGPIE_SCREENSHOTS) {
+      fs.mkdirSync(process.env.MAGPIE_SCREENSHOTS, { recursive: true });
+      await page.screenshot({ path: path.join(process.env.MAGPIE_SCREENSHOTS, 'magpie-original-roles.png') });
+      await openLibrary('skills');
+      await page.screenshot({ path: path.join(process.env.MAGPIE_SCREENSHOTS, 'magpie-original-skills.png') });
+      await openLibrary('roles');
+    }
+    await frame.locator('#view-library .lib-subagent').filter({ has: frame.locator('.name', { hasText: /^hashcod-reviewer$/ }) }).click();
+    await roleEditor.locator('.bar button.danger').click();
+    await frame.locator('dialog.action-confirm button.danger-fill').click();
+    await roleEditor.waitFor({ state: 'detached' });
+    assert.equal(fs.existsSync(roleFile), false, 'Removing the native role removes the file Magpie owns');
+    assert.equal((await libraryState()).subagents.some(item => item.name === 'hashcod-reviewer'), false);
+    progress('native role CRUD, skill assignment and reload persistence complete');
     const query = await frame.evaluate(async () => { const response=await fetch('/fixture-query?view=usage&last=1',{signal:AbortSignal.timeout(10000)});return {body:await response.json(),reading:response.headers.get('X-Magpie-Reading')}; });
     assert.deepEqual(query, { body: { query: 'view=usage&last=1', ok: true }, reading: 'fixture-reading' }, 'Opaque CORS exposes query data and original custom response headers');
     await frame.locator('#nav button[data-plugin-page][data-view="plugin-fixture"]').click();
@@ -232,7 +344,7 @@ window.magpieReady=false;addEventListener('message',event=>{if(event.source===do
     assert.equal(received.some(value => value.cookie.includes('fixture_account') || value.cookie.includes('hashcod_')), false, 'No Hashcod cookie reaches Magpie');
     assert.equal(pageErrors.length, 0, `No original UI script errors: ${pageErrors.join('; ')}`);
     if (process.env.MAGPIE_SCREENSHOTS) { fs.mkdirSync(process.env.MAGPIE_SCREENSHOTS, { recursive: true }); await page.screenshot({ path: path.join(process.env.MAGPIE_SCREENSHOTS, 'magpie-original-connected.png') }); }
-    console.log('PASS: real original Magpie login/state/UI/navigation/settings persistence through production PHP+cURL+verified TLS, opaque CORS/query/header bridge, session renewal without reload, wrong-key recovery, account and CSRF isolation, tampered/expired capabilities, no cookie forwarding and malicious top-level plugin CSP regression.');
+    console.log('PASS: real original Magpie login/state/UI/navigation/settings persistence, explicit Library enablement, native role create/edit/remove, skill import/agent assignment, unsaved editor cancellation and disk persistence after reload through production PHP+cURL+verified TLS; opaque bridge, session renewal, account/CSRF isolation and malicious plugin CSP regression.');
   } catch (error) {
     // Fixture output can contain only this suite\'s generated credentials. Avoid
     // printing process output because upstream startup prints the web login URL.

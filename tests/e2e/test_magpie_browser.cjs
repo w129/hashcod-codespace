@@ -47,7 +47,7 @@ async function main() {
       response.setHeader('Content-Type', 'text/html');
       return response.end(`<!doctype html><html><body><h1>Original UI fixture</h1><button id="inside">Control original</button><script>
         window.fixtureLoads=1;window.parentIsolated=false;try{parent.document.body}catch(e){window.parentIsolated=e.name==='SecurityError'}
-        addEventListener('message',function(e){if(e.source===parent&&e.data.type==='hashcod-magpie-session')window.lastPrefix=e.data.prefix});
+        addEventListener('message',function(e){if(e.source===parent&&e.data.type==='hashcod-magpie-session')window.lastPrefix=e.data.prefix;if(e.source===parent&&e.data.type==='hashcod-magpie-library-open'){window.libraryRequests??=[];window.libraryRequests.push(e.data)}});
         addEventListener('keydown',function(e){if(e.key==='Escape')parent.postMessage({type:'hashcod-magpie-close'},'*')});
         parent.postMessage({type:'hashcod-magpie-ready'},'*');
         </script></body></html>`);
@@ -61,6 +61,25 @@ async function main() {
     const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
     const errors = []; page.on('pageerror', error => errors.push(error.message));
     await page.addInitScript(() => {
+      const timeout = window.setTimeout;
+      const clear = window.clearTimeout;
+      const libraryTimers = new Map();
+      let libraryClock = 0;
+      let libraryTimerId = 0;
+      window.setTimeout = (callback, ms, ...args) => {
+        if (ms !== 15000) return timeout(callback, ms, ...args);
+        window.fixtureLibraryTimeout = callback;
+        const id = --libraryTimerId;
+        libraryTimers.set(id, { due: libraryClock + ms, callback });
+        return id;
+      };
+      window.clearTimeout = id => libraryTimers.has(id) ? libraryTimers.delete(id) : clear(id);
+      window.fixtureAdvanceLibraryClock = ms => {
+        libraryClock += ms;
+        for (const [id, timer] of libraryTimers) {
+          if (timer.due <= libraryClock) { libraryTimers.delete(id); timer.callback(); }
+        }
+      };
       const interval = window.setInterval;
       window.setInterval = (callback, ms, ...args) => { if (ms === 300000) window.fixtureRenewMagpie = callback; return interval(callback, ms, ...args); };
     });
@@ -106,6 +125,78 @@ async function main() {
     await page.waitForFunction(() => !document.querySelector('.hmg-loading'));
     const child = page.frames().find(value => value.url().includes('/apps/magpie/'));
     assert.equal(await child.evaluate(() => window.parentIsolated), true, 'Child cannot read the Hashcod page');
+    const roles = dialog.getByRole('button', { name: 'Roles', exact: true });
+    const skills = dialog.getByRole('button', { name: 'Skills', exact: true });
+    const nativeState = data => child.evaluate(data => parent.postMessage(data, '*'), data);
+    const libraryRequest = () => child.evaluate(() => window.libraryRequests.at(-1));
+    const acknowledge = async (extras = {}) => nativeState({ type: 'hashcod-magpie-library-result', ...(await libraryRequest()), type: 'hashcod-magpie-library-result', ok: true, ...extras });
+    const accountRequestsBeforeLibrary = requests.length;
+    await roles.click();
+    await child.waitForFunction(() => window.libraryRequests?.length === 1);
+    assert.equal(await roles.isDisabled(), true);
+    assert.equal(await skills.isDisabled(), true);
+    const firstLibraryRequest = await libraryRequest();
+    assert.equal(firstLibraryRequest.section, 'roles');
+    assert.match(firstLibraryRequest.requestId, /^[a-z0-9-]{1,100}$/);
+    await page.evaluate(data => window.postMessage(data, '*'), { ...firstLibraryRequest, type: 'hashcod-magpie-library-result', ok: true });
+    assert.equal(await roles.isDisabled(), true, 'Ignore a result from another window');
+    await acknowledge({ requestId: 'wrong-id' });
+    await acknowledge({ section: 'skills' });
+    assert.equal(await roles.isDisabled(), true, 'Ignore wrong request ID or section');
+    await acknowledge();
+    await page.waitForFunction(() => document.querySelector('.hmg-library-button[aria-pressed="true"]')?.textContent === 'Roles');
+    await skills.focus(); await page.keyboard.press('Enter');
+    await child.waitForFunction(() => window.libraryRequests?.length === 2);
+    await acknowledge({ ok: false, cancelled: true });
+    await page.waitForFunction(() => !document.querySelector('.hmg-library-button:disabled'));
+    assert.equal(await roles.getAttribute('aria-pressed'), 'true', 'Cancel preserves the previous native section');
+    assert.equal(await dialog.getByRole('alert').count(), 0, 'Unsaved-change cancellation is silent');
+    await skills.click();
+    await child.waitForFunction(() => window.libraryRequests?.length === 3);
+    await acknowledge({ ok: false, error: 'No se pudo abrir la biblioteca.' });
+    await dialog.getByRole('alert').getByText('No se pudo abrir la biblioteca.', { exact: true }).waitFor();
+    await dialog.getByRole('alert').getByRole('button', { name: 'Reintentar' }).click();
+    await child.waitForFunction(() => window.libraryRequests?.length === 4);
+    await acknowledge();
+    await page.waitForFunction(() => document.querySelector('.hmg-library-button[aria-pressed="true"]')?.textContent === 'Skills');
+    await roles.click();
+    await child.waitForFunction(() => window.libraryRequests?.length === 5);
+    const timedOutRequest = await libraryRequest();
+    const pendingPhase = phase => ({ ...timedOutRequest, type: 'hashcod-magpie-library-pending', phase });
+    await nativeState(pendingPhase('confirmation'));
+    await page.evaluate(() => window.fixtureAdvanceLibraryClock(30000));
+    assert.equal(await roles.isDisabled(), true, 'Native confirmation keeps navigation pending');
+    assert.equal(await dialog.getByRole('alert').count(), 0, 'User may consider a native confirmation for longer than the loading timeout');
+    await nativeState({ ...pendingPhase('loading'), requestId: 'stale-request' });
+    await nativeState({ ...pendingPhase('loading'), section: 'skills' });
+    await nativeState(pendingPhase('invalid-phase'));
+    await page.evaluate(data => window.postMessage(data, '*'), pendingPhase('loading'));
+    await page.evaluate(() => window.fixtureAdvanceLibraryClock(30000));
+    assert.equal(await roles.isDisabled(), true, 'Wrong source, ID, section or phase cannot resume the timeout');
+    assert.equal(await dialog.getByRole('alert').count(), 0);
+    await nativeState(pendingPhase('loading'));
+    await page.evaluate(() => window.fixtureAdvanceLibraryClock(14999));
+    assert.equal(await roles.isDisabled(), true, 'Resumed loading receives a fresh bounded deadline');
+    await page.evaluate(() => window.fixtureAdvanceLibraryClock(1));
+    await dialog.getByRole('alert').getByText(/tardó demasiado en abrir/).waitFor();
+    await dialog.getByRole('alert').getByRole('button', { name: 'Reintentar' }).click();
+    await child.waitForFunction(() => window.libraryRequests?.length === 6);
+    await nativeState({ ...timedOutRequest, type: 'hashcod-magpie-library-result', ok: true });
+    assert.equal(await roles.isDisabled(), true, 'Late result cannot satisfy a newer request');
+    await acknowledge();
+    await page.waitForFunction(() => !document.querySelector('.hmg-library-button:disabled'));
+    await nativeState({ type: 'hashcod-magpie-library-state', section: 'skills' });
+    await page.waitForFunction(() => document.querySelector('.hmg-library-button[aria-pressed="true"]')?.textContent === 'Skills');
+    await nativeState({ type: 'hashcod-magpie-library-state', section: 'invalid' });
+    assert.equal(await skills.getAttribute('aria-pressed'), 'true');
+    await nativeState({ type: 'hashcod-magpie-library-state', section: null });
+    await page.waitForFunction(() => !document.querySelector('.hmg-library-button[aria-pressed="true"]'));
+    await nativeState({ type: 'hashcod-magpie-theme', theme: 'dark' });
+    await page.waitForFunction(() => document.querySelector('.hmg-shell').dataset.magpieTheme === 'dark');
+    await nativeState({ type: 'hashcod-magpie-theme', theme: 'bad-theme' });
+    assert.equal(await dialog.getAttribute('data-magpie-theme'), 'dark');
+    assert.equal(requests.length, accountRequestsBeforeLibrary, 'Library navigation makes no account/session requests');
+
     await page.evaluate(() => window.postMessage({ type: 'hashcod-magpie-close' }, '*'));
     assert.equal(await dialog.count(), 1, 'Ignore close messages from any other window');
     const initialSrc = await iframe.getAttribute('src');
@@ -124,6 +215,8 @@ async function main() {
       const box = await dialog.boundingBox();
       assert.ok(box.x >= 0 && box.x + box.width <= width + 1, `Connected window fits at ${width}px`);
       assert.ok((await iframe.boundingBox()).height > 200);
+      const header = dialog.locator('.hmg-header');
+      assert.equal(await header.evaluate(element => element.scrollWidth <= element.clientWidth + 1), true, `Library controls fit at ${width}px`);
       if (screenshots && width === 390) { fs.mkdirSync(screenshots, { recursive: true }); await page.screenshot({ path: path.join(screenshots, 'magpie-connected-mobile.png') }); }
     }
     await child.getByRole('button', { name: 'Control original' }).focus();
@@ -133,6 +226,11 @@ async function main() {
     assert.equal(await trigger.evaluate(node => node === document.activeElement), true, 'Restore opener focus after iframe Escape');
     await trigger.click(); await iframe.waitFor();
     assert.equal(requests.at(-1).body.action, 'session', 'Stored connections open without a browser copy of the key');
+    await page.waitForFunction(() => !document.querySelector('.hmg-loading'));
+    assert.equal(await roles.getAttribute('aria-pressed'), 'false', 'Reopening clears the previous section');
+    assert.equal(await dialog.getAttribute('data-magpie-theme'), 'light');
+    await roles.click();
+    assert.equal(await skills.isDisabled(), true);
     holdSession = true;
     const sessionArrived = new Promise(resolve => { sessionObserved = resolve; });
     await page.evaluate(() => window.fixtureRenewMagpie());
@@ -154,7 +252,7 @@ async function main() {
     await page.evaluate(() => { document.body.dataset.hashcodPolicyConsent = '0'; window.dispatchEvent(new CustomEvent('hashcod:policy-consent')); });
     await dialog.waitFor({ state: 'detached' });
     assert.deepEqual(errors, []);
-    console.log('PASS: first Magpie action/icon, setup validation, endpoint errors, secret clearing, mobile layout, original opaque iframe, source-checked close/readiness, renewal without reload, restore focus, reconnect and disconnect.');
+    console.log('PASS: first Magpie action/icon, setup validation, endpoint errors, secret clearing, mobile layout, original opaque iframe, source-checked close/readiness and Roles/Skills navigation with cancel/error/retry/timeout/state/theme, renewal without reload, restore focus, reconnect and disconnect.');
   } finally {
     releaseSession?.();
     await browser.close();

@@ -86,6 +86,7 @@ async function main() {
       assert(bounds.x >= -1 && bounds.x + bounds.width <= width + 1, `${width}: career fits viewport ${JSON.stringify(bounds)}`);
       const flow = await page.locator('.hfc').boundingBox();
       assert(bounds.y >= flow.y + flow.height, `${width}: career remains below process`);
+      assert(Math.abs(bounds.x - flow.x) <= 1 && Math.abs(bounds.width - flow.width) <= 1, `${width}: career aligns with the request panel and stays in its column`);
       for (const control of await career.locator('button,input').all()) {
         const box = await control.boundingBox();
         assert(box.x >= -1 && box.x + box.width <= width + 1, `${width}: controls fit viewport`);
@@ -95,6 +96,10 @@ async function main() {
       if (screenshotDir && [390, 1440].includes(width)) {
         fs.mkdirSync(screenshotDir, { recursive: true });
         await career.screenshot({ path: path.join(screenshotDir, `career-${width}.png`), animations: 'disabled' });
+        if (width === 1440) {
+          await page.locator('.hfc').scrollIntoViewIfNeeded();
+          await page.screenshot({ path: path.join(screenshotDir, 'career-workspace-context.png'), animations: 'disabled' });
+        }
       }
       await location.click();
       const menu = await page.getByRole('listbox').boundingBox();

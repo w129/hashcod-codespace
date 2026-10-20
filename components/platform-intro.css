@@ -98,6 +98,9 @@
   }
   .hpi .hpi-integration-column { display: contents; }
 }
+@media (max-height: 520px) and (max-width: 767px) {
+  .hpi .hpi-integrations { --hpi-card-size: clamp(32px, 10vh, 44px); }
+}
 @media (max-height: 520px) and (min-aspect-ratio: 1/1) {
   .hpi .hpi-integrations {
     --hpi-card-size: clamp(24px, min(9vh, 9vw), 48px);

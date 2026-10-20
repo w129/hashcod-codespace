@@ -6,7 +6,7 @@ const http = require('node:http');
 const { chromium } = require('playwright');
 const root = path.resolve(__dirname, '../..');
 const logo = process.env.HASHCOD_INTRO_LOGO || path.join(root, 'assets/intro/hashcod-logo.webp');
-const names = ['Cal.com', 'Cloudflare', 'Notion', 'Stripe', 'Dropbox', 'Slack', 'Figma', 'Zoom', 'Vercel', 'Asana', 'Google Meet', 'Paper', 'Firebase', 'Shopify', 'Railway', 'LinkedIn', 'Twitter'];
+const names = ['Cal.com', 'Claude', 'Cloudflare', 'Notion', 'OpenAI', 'Stripe', 'Dropbox', 'Slack', 'Figma', 'Zoom', 'Vercel', 'Asana', 'Google Meet', 'Paper', 'Firebase', 'Shopify', 'Railway', 'LinkedIn', 'Gemini', 'Twitter', 'Grok'];
 
 async function main() {
   assert.ok(fs.existsSync(logo), 'Set HASHCOD_INTRO_LOGO to the existing white platform logo');
@@ -46,7 +46,7 @@ async function main() {
   try {
     await page.goto(origin);
     assert.equal(await page.locator('#hashcodPlatformIntro').count(), 0, 'Automation still skips the welcome unless explicitly forced');
-    for (const [width, height] of [[320, 568], [320, 480], [390, 844], [768, 1024], [1440, 900], [1920, 1080], [568, 320], [768, 520], [844, 390], [1280, 400]]) {
+    for (const [width, height] of [[320, 568], [320, 480], [320, 400], [390, 844], [768, 1024], [1440, 900], [1920, 1080], [568, 320], [768, 520], [844, 390], [1280, 400]]) {
       await page.setViewportSize({ width, height });
       await page.goto(origin + '/?intro=1');
       await page.waitForSelector('.hpi-integration-card');
@@ -100,9 +100,10 @@ async function main() {
     assert(logoInk.opaque > 100 && logoInk.black / logoInk.opaque > .99, 'Rendered logo ink is black');
     assert.equal(logoInk.cornerAlpha, 0, 'The logo retains its transparent background');
     const palettes = await page.locator('[data-hpi-app]').evaluateAll(cards => Object.fromEntries(cards.map(card => [card.dataset.hpiApp,
-      [...card.querySelectorAll('svg [fill], svg stop')].map(node => node.localName === 'stop' ? getComputedStyle(node).stopColor : getComputedStyle(node).fill),
+      [...card.querySelectorAll('svg[fill], svg [fill], svg stop')].map(node => node.localName === 'stop' ? getComputedStyle(node).stopColor : getComputedStyle(node).fill),
     ])));
     const expected = {
+      'Claude': ['#D97757'], 'Gemini': ['#3186FF', '#08B962', '#F94543', '#FABC12'],
       'Cloudflare': ['#F4811F', '#FAAD3F'], 'Stripe': ['#533afd'], 'Dropbox': ['#0061FE', '#F7F5F2'],
       'Slack': ['#36c5f0', '#2eb67d', '#ecb22e', '#e01e5a'],
       'Figma': ['#0ACF83', '#A259FF', '#F24E1E', '#FF7262', '#1ABCFE'],
@@ -115,13 +116,23 @@ async function main() {
       const rgb = 'rgb(' + [1, 3, 5].map(index => parseInt(hex.slice(index, index + 2), 16)).join(', ') + ')';
       assert(palettes[brand].includes(rgb), brand + ': original supplied color ' + hex + ' is rendered');
     }
-    for (const brand of ['Cal.com', 'Notion', 'Vercel', 'Railway']) assert(palettes[brand].includes('rgb(0, 0, 0)'), brand + ': monochrome mark stays readable on white');
+    for (const brand of ['Cal.com', 'Notion', 'Vercel', 'Railway', 'OpenAI', 'Grok']) assert(palettes[brand].includes('rgb(0, 0, 0)'), brand + ': monochrome mark stays readable on white');
     assert(palettes.Zoom.includes('rgb(255, 255, 255)'), 'Zoom keeps its original white letter on blue');
     assert.equal(await page.locator('[data-hpi-app="Zoom"] linearGradient stop').count(), 9, 'The original Zoom gradient is retained');
     assert(await page.locator('[data-hpi-app="Zoom"] svg').evaluate(svg => {
       const reference = svg.querySelector('path[fill^="url("]')?.getAttribute('fill')?.match(/^url\(#([^)]+)\)$/)?.[1];
       return reference && svg.contains(document.getElementById(reference));
     }), 'The restored gradient resolves to its scoped SVG definition');
+    assert.equal(await page.locator('[data-hpi-app="Gemini"] linearGradient').count(), 3, 'Gemini keeps its multicolor gradients');
+    assert(await page.locator('.hpi-integrations').evaluate(field => {
+      const ids = [...field.querySelectorAll('[id]')].map(node => node.id);
+      const refs = [...field.querySelectorAll('[fill^="url("]')];
+      return new Set(ids).size === ids.length && refs.every(node => {
+        const id = node.getAttribute('fill').match(/^url\(#([^)]+)\)$/)?.[1];
+        return id && node.closest('svg').contains(document.getElementById(id));
+      });
+    }), 'All brand gradients have unique local definitions');
+    assert(requests.every(url => url.startsWith(origin + '/')), 'Brand cards load entirely from the local runtime');
     const movement = await page.locator('.hpi-integration-motion').first().evaluate(node => getComputedStyle(node).transform);
     await page.waitForTimeout(350);
     assert.notEqual(await page.locator('.hpi-integration-motion').first().evaluate(node => getComputedStyle(node).transform), movement, 'The decorative cards keep moving after their entrance');

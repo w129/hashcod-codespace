@@ -87,8 +87,8 @@ async function waitFor(page,predicate,arg,options){
   // The original SVG cards animate on black, without a GPU/WebGL dependency.
   await page.goto(target + '?intro=1', { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('.hpi-integration-card');
-  assert.equal(await page.locator('.hpi-integration-card').count(), 17);
-  assert.equal(await page.locator('.hpi-integration-card svg').count(), 17);
+  assert.equal(await page.locator('.hpi-integration-card').count(), 21);
+  assert.equal(await page.locator('.hpi-integration-card svg').count(), 21);
   assert.equal(await page.locator('#hashcodPlatformIntro canvas').count(), 0);
   await page.waitForTimeout(1600);
   const firstTransform = await page.$eval('.hpi-integration-motion', el => getComputedStyle(el).transform);

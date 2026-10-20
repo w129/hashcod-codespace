@@ -87,14 +87,28 @@ async function main() {
         await page.screenshot({ path: path.join(process.env.HASHCOD_INTRO_SCREENSHOTS, `intro-${width}x${height}.png`) });
       }
     }
-    const colors = await page.locator('.hpi-integrations svg [fill], .hpi-integrations svg [stroke], .hpi-integrations svg stop').evaluateAll(nodes => nodes.flatMap(node => {
-      const style = getComputedStyle(node); return [style.fill, style.stroke, style.stopColor].filter(color => color.startsWith('rgb'));
-    }));
-    assert(colors.length > 20);
-    for (const color of colors) {
-      const channels = color.match(/[\d.]+/g).slice(0, 3).map(Number);
-      assert.equal(Math.max(...channels) - Math.min(...channels), 0, color + ': every mark uses monochrome colors');
+    const palettes = await page.locator('[data-hpi-app]').evaluateAll(cards => Object.fromEntries(cards.map(card => [card.dataset.hpiApp,
+      [...card.querySelectorAll('svg [fill], svg stop')].map(node => node.localName === 'stop' ? getComputedStyle(node).stopColor : getComputedStyle(node).fill),
+    ])));
+    const expected = {
+      'Cloudflare': ['#F4811F', '#FAAD3F'], 'Stripe': ['#533afd'], 'Dropbox': ['#0061FE', '#F7F5F2'],
+      'Slack': ['#36c5f0', '#2eb67d', '#ecb22e', '#e01e5a'],
+      'Figma': ['#0ACF83', '#A259FF', '#F24E1E', '#FF7262', '#1ABCFE'],
+      'Zoom': ['#0845BF', '#0B5CFF', '#4F90EE'], 'Asana': ['#F06A6A'],
+      'Google Meet': ['#00832D', '#0066DA', '#E94235', '#2684FC', '#00AC47', '#FFBA00'],
+      'Paper': ['#81ADEC'], 'Firebase': ['#FF9100', '#FFC400', '#DD2C00'],
+      'Shopify': ['#95BF46', '#5E8E3E', '#FFFFFF'], 'LinkedIn': ['#0A66C2'], 'Twitter': ['#55acee'],
+    };
+    for (const [brand, colors] of Object.entries(expected)) for (const hex of colors) {
+      const rgb = 'rgb(' + [1, 3, 5].map(index => parseInt(hex.slice(index, index + 2), 16)).join(', ') + ')';
+      assert(palettes[brand].includes(rgb), brand + ': original supplied color ' + hex + ' is rendered');
     }
+    for (const brand of ['Cal.com', 'Notion', 'Vercel', 'Railway']) assert(palettes[brand].includes('rgb(255, 255, 255)'), brand + ': monochrome mark stays readable on black');
+    assert.equal(await page.locator('[data-hpi-app="Zoom"] linearGradient stop').count(), 9, 'The original Zoom gradient is retained');
+    assert(await page.locator('[data-hpi-app="Zoom"] svg').evaluate(svg => {
+      const reference = svg.querySelector('path[fill^="url("]')?.getAttribute('fill')?.match(/^url\(#([^)]+)\)$/)?.[1];
+      return reference && svg.contains(document.getElementById(reference));
+    }), 'The restored gradient resolves to its scoped SVG definition');
     const movement = await page.locator('.hpi-integration-motion').first().evaluate(node => getComputedStyle(node).transform);
     await page.waitForTimeout(350);
     assert.notEqual(await page.locator('.hpi-integration-motion').first().evaluate(node => getComputedStyle(node).transform), movement, 'The decorative cards keep moving after their entrance');
@@ -136,7 +150,7 @@ async function main() {
     await page.waitForSelector('#hashcodPlatformIntro', { state: 'detached' });
     assert.equal(await page.locator('#platform').evaluate(node => node.inert), false, 'A missing decorative module never blocks entry');
     assert.deepEqual(errors, []);
-    console.log('PASS: original intro shell/white logo/entry, 17 monochrome SVG cards, responsive bounds, animation/reduced motion, visibility pause, policy/inert preservation, keyboard exit and missing-module fallback.');
+    console.log('PASS: original intro shell/white Hashcod logo/entry, 17 SVG cards with original brand colors and scoped gradient, responsive bounds, animation/reduced motion, visibility pause, policy/inert preservation, keyboard exit and missing-module fallback.');
   } finally {
     await browser.close();
     server.closeAllConnections();

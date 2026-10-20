@@ -171,3 +171,9 @@ The objective is simple: **a user downloading the latest Hashcod Codespace deskt
 
 ### Parity note: Tortoise button (Machina Speculatrix)
 - **What it is:** a button to the right of the constancias tool (`#d5TortoiseTrigger`, supplied ghost-head icon: both shapes use currentColor so it stays readable while the face goes black → white) whose face is the battery of a Grey Walter «tortoise» (`center-empty-state-build/tortoise-machine.js`, `TortoiseButton.jsx`, `To
+
+### Parity note: Career 4 below the request process
+
+- `center-empty-state-build/Career4.jsx` and `career4.css` render immediately below `RequestFlowchart` in the shared workspace. The block preserves the owner-provided Watermelon Career 4 example: its English heading, description, five sample jobs, metadata, grouped selectors, search and rows. Its wider section stays centered without changing the request diagram or existing panels.
+- Location and job-type filters combine with case-insensitive title search and A–Z/Z–A sorting. Existing Radix Select supplies keyboard navigation and focus restoration. Each sample Apply button shows the supplied `Applying: …` alert; it does not submit an application. The footer clears filters, sort and search and returns to the complete list. No new dependencies, provider connections, persistence or backend endpoints are needed.
+- Both editions build the same `entry.jsx` and scoped stylesheet into `components/center-empty-state.bundle.js|css`; entry content hashes refresh both assets. `tests/e2e/test_career4_browser.cjs` exercises the actual full bundle through a local loopback fixture. Native Windows installer rebuilding and its smoke test remain pending the existing GitHub Actions build failure.

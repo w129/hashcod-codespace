@@ -206,3 +206,7 @@ The first tool-pager button includes Magpie's original SVG icon. The integration
 - Icon source: `internal/gui/assets/icons/magpie.svg` at that revision.
 
 See `MAGPIE.md` for transport adaptations and browser limitations.
+
+## Watermelon UI — Career 4
+
+The workspace career section adapts the Career 4 source supplied by the owner and its live preview at https://ui.watermelon.sh/block/career-4. It retains the example copy, job metadata and list/filter design. The implementation uses scoped CSS and the existing React, Radix Select and Lucide packages, with no new runtime dependency or external service. Sample Apply actions retain the provided confirmation alert; the footer restores the full list.

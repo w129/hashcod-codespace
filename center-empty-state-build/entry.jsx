@@ -10,6 +10,7 @@ import FilePreview from "./FilePreview";
 import PlatformPeriod from "./PlatformPeriod";
 import ToolbookPanel from "./ToolbookPanel";
 import RequestFlowchart from "./RequestFlowchart";
+import Career4 from "./Career4";
 import PolicyConsent from "./PolicyConsent";
 import TokenizationTool, { TokenizationIcon } from "./TokenizationTool";
 import PdfExtractTool, { PdfExtractIcon } from './PdfExtractTool';
@@ -2092,6 +2093,7 @@ function CenterWorkspaceEmptyState() {
         <PlatformPeriod />
         <ToolbookPanel />
         <RequestFlowchart />
+        <Career4 />
       </div>
 
       <HatchCodeEditor
@@ -2141,3 +2143,4 @@ if (document.readyState === "loading") {
 } else {
   mountEntry();
 }
+

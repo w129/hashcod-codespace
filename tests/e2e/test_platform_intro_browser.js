@@ -72,17 +72,18 @@ async function waitFor(page,predicate,arg,options){
   await page.waitForTimeout(700);
   const trapped = await page.evaluate(() => { const b = document.querySelector('#hashcodPlatformIntro').getBoundingClientRect(); return [b.left, b.top, b.width, b.height, innerWidth, innerHeight, document.querySelector('#hashcodPlatformIntro').parentElement.tagName]; });
   assert.deepEqual(trapped, [0, 0, 1920, 930, 1920, 930, 'HTML'], 'the welcome still fills the window when <body> is transformed');
-  // The logo is white on a transparent background (no plate): corners clear, ink white.
+  // The original transparent logo is rendered black by its scoped CSS filter.
   await page.goto(target + '?intro=1', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => document.querySelector('.hpi-logo')?.complete);
   const logoPx = await page.evaluate(() => { const i = document.querySelector('.hpi-logo'), c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight;
-    const x = c.getContext('2d'); x.drawImage(i, 0, 0); const px = (a, b) => x.getImageData(a, b, 1, 1).data[3];
-    let solid = 0, white = 0; const d = x.getImageData(0, 0, c.width, c.height).data; for (let k = 0; k < d.length; k += 4) if (d[k + 3] > 240) { solid += 1; if (d[k] > 250 && d[k + 1] > 250 && d[k + 2] > 250) white += 1; }
-    return { corners: [px(0, 0), px(c.width - 1, 0), px(0, c.height - 1), px(c.width - 1, c.height - 1)], solid: solid / (d.length / 4), white: solid ? white / solid : 0 }; });
+    const x = c.getContext('2d'); x.filter = getComputedStyle(i).filter; x.drawImage(i, 0, 0); const px = (a, b) => x.getImageData(a, b, 1, 1).data[3];
+    let solid = 0, black = 0; const d = x.getImageData(0, 0, c.width, c.height).data; for (let k = 0; k < d.length; k += 4) if (d[k + 3] > 240) { solid += 1; if (d[k] < 5 && d[k + 1] < 5 && d[k + 2] < 5) black += 1; }
+    return { corners: [px(0, 0), px(c.width - 1, 0), px(0, c.height - 1), px(c.width - 1, c.height - 1)], solid: solid / (d.length / 4), black: solid ? black / solid : 0 }; });
   assert.deepEqual(logoPx.corners, [0, 0, 0, 0], 'logo corners are transparent');
-  assert(logoPx.solid > 0.05 && logoPx.solid < 0.5 && logoPx.white > 0.99, 'logo ink is opaque and white');
-  // Button icon is white like the logo.
-  assert.equal(await page.$eval('#hashcodPlatformIntroEnter', b => getComputedStyle(b).color), 'rgb(255, 255, 255)', 'button icon is white');
+  assert(logoPx.solid > 0.05 && logoPx.solid < 0.5 && logoPx.black > 0.99, 'logo ink is opaque and black');
+  assert.equal(await page.$eval('#hashcodPlatformIntro', b => getComputedStyle(b).backgroundColor), 'rgb(255, 255, 255)', 'welcome background is white');
+  assert.equal(await page.$eval('#hashcodPlatformIntroEnter', b => getComputedStyle(b).backgroundColor), 'rgb(0, 0, 0)', 'button background is black');
+  assert.equal(await page.$eval('#hashcodPlatformIntroEnter', b => getComputedStyle(b).color), 'rgb(255, 255, 255)', 'button arrow contrasts with black');
   // The original SVG cards animate on black, without a GPU/WebGL dependency.
   await page.goto(target + '?intro=1', { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('.hpi-integration-card');

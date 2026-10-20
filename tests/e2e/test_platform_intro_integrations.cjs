@@ -56,8 +56,8 @@ async function main() {
         const welcome = document.getElementById('hashcodPlatformIntro');
         return {
           root: rect(welcome), stage: rect(welcome.querySelector('.hpi-stage')),
-          logo: { ...rect(welcome.querySelector('.hpi-logo')), loaded: welcome.querySelector('.hpi-logo').naturalWidth > 0 },
-          button: rect(document.getElementById('hashcodPlatformIntroEnter')),
+          logo: { ...rect(welcome.querySelector('.hpi-logo')), loaded: welcome.querySelector('.hpi-logo').naturalWidth > 0, filter: getComputedStyle(welcome.querySelector('.hpi-logo')).filter },
+          button: { ...rect(document.getElementById('hashcodPlatformIntroEnter')), background: getComputedStyle(document.getElementById('hashcodPlatformIntroEnter')).backgroundColor, ink: getComputedStyle(document.getElementById('hashcodPlatformIntroEnter')).color },
           cards: [...welcome.querySelectorAll('[data-hpi-app]')].map(node => ({ name: node.dataset.hpiApp, ...rect(node), svg: node.querySelectorAll('svg').length })),
           background: getComputedStyle(welcome).backgroundColor, overflow: document.documentElement.scrollWidth > innerWidth,
           focused: document.activeElement.id, hidden: welcome.querySelector('.hpi-integrations').getAttribute('aria-hidden'),
@@ -65,7 +65,10 @@ async function main() {
         };
       });
       assert.deepEqual(measurements.cards.map(card => card.name), names);
-      assert.equal(measurements.background, 'rgb(0, 0, 0)');
+      assert.equal(measurements.background, 'rgb(255, 255, 255)');
+      assert.equal(measurements.logo.filter, 'brightness(0)', 'The original transparent logo is rendered black');
+      assert.equal(measurements.button.background, 'rgb(0, 0, 0)', 'The continue button is black');
+      assert.equal(measurements.button.ink, 'rgb(255, 255, 255)', 'Its arrow stays visible against the black button');
       assert.equal(measurements.hidden, 'true', 'Decorative service marks stay out of the accessibility tree');
       assert.equal(measurements.focused, 'hashcodPlatformIntroEnter');
       assert.equal(measurements.overflow, false);
@@ -87,6 +90,15 @@ async function main() {
         await page.screenshot({ path: path.join(process.env.HASHCOD_INTRO_SCREENSHOTS, `intro-${width}x${height}.png`) });
       }
     }
+    const logoInk = await page.locator('.hpi-logo').evaluate(image => {
+      const canvas = document.createElement('canvas'); canvas.width = image.naturalWidth; canvas.height = image.naturalHeight;
+      const context = canvas.getContext('2d'); context.filter = getComputedStyle(image).filter; context.drawImage(image, 0, 0);
+      const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+      let opaque = 0, black = 0; for (let i = 0; i < pixels.length; i += 4) if (pixels[i + 3] > 240) { opaque++; if (pixels[i] < 5 && pixels[i + 1] < 5 && pixels[i + 2] < 5) black++; }
+      return { opaque, black, cornerAlpha: pixels[3] };
+    });
+    assert(logoInk.opaque > 100 && logoInk.black / logoInk.opaque > .99, 'Rendered logo ink is black');
+    assert.equal(logoInk.cornerAlpha, 0, 'The logo retains its transparent background');
     const palettes = await page.locator('[data-hpi-app]').evaluateAll(cards => Object.fromEntries(cards.map(card => [card.dataset.hpiApp,
       [...card.querySelectorAll('svg [fill], svg stop')].map(node => node.localName === 'stop' ? getComputedStyle(node).stopColor : getComputedStyle(node).fill),
     ])));
@@ -103,7 +115,8 @@ async function main() {
       const rgb = 'rgb(' + [1, 3, 5].map(index => parseInt(hex.slice(index, index + 2), 16)).join(', ') + ')';
       assert(palettes[brand].includes(rgb), brand + ': original supplied color ' + hex + ' is rendered');
     }
-    for (const brand of ['Cal.com', 'Notion', 'Vercel', 'Railway']) assert(palettes[brand].includes('rgb(255, 255, 255)'), brand + ': monochrome mark stays readable on black');
+    for (const brand of ['Cal.com', 'Notion', 'Vercel', 'Railway']) assert(palettes[brand].includes('rgb(0, 0, 0)'), brand + ': monochrome mark stays readable on white');
+    assert(palettes.Zoom.includes('rgb(255, 255, 255)'), 'Zoom keeps its original white letter on blue');
     assert.equal(await page.locator('[data-hpi-app="Zoom"] linearGradient stop').count(), 9, 'The original Zoom gradient is retained');
     assert(await page.locator('[data-hpi-app="Zoom"] svg').evaluate(svg => {
       const reference = svg.querySelector('path[fill^="url("]')?.getAttribute('fill')?.match(/^url\(#([^)]+)\)$/)?.[1];
@@ -150,7 +163,7 @@ async function main() {
     await page.waitForSelector('#hashcodPlatformIntro', { state: 'detached' });
     assert.equal(await page.locator('#platform').evaluate(node => node.inert), false, 'A missing decorative module never blocks entry');
     assert.deepEqual(errors, []);
-    console.log('PASS: original intro shell/white Hashcod logo/entry, 17 SVG cards with original brand colors and scoped gradient, responsive bounds, animation/reduced motion, visibility pause, policy/inert preservation, keyboard exit and missing-module fallback.');
+    console.log('PASS: white welcome, black Hashcod logo/button, original brand colors and Zoom gradient, responsive bounds, unchanged animation, visibility cleanup, policy locks, keyboard entry and missing-module fallback.');
   } finally {
     await browser.close();
     server.closeAllConnections();

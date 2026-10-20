@@ -17,7 +17,7 @@ async function waitFor(page,predicate,arg,options){
 
 
 (async()=>{
-  const browser=await chromium.launch({headless:true});
+  const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH&&{executablePath:process.env.CHROMIUM_PATH})});
   const page=await browser.newPage({viewport:{width:1440,height:900}});
   // Ordinary UI checks run after a legitimate local server-issued period.
   // Dedicated period/security suites test selection, renewal and forged cookies.
@@ -44,11 +44,11 @@ async function waitFor(page,predicate,arg,options){
   for (const [vw, vh] of [[1440, 900], [1920, 1080], [2560, 1080], [390, 844], [1280, 400]]) {
     await page.setViewportSize({ width: vw, height: vh });
     await page.goto(target + '?intro=1', { waitUntil: 'domcontentloaded' });
-    await page.waitForSelector('#hashcodPlatformIntro .hpi-terrain', { state: 'attached' });
+    await page.waitForSelector('#hashcodPlatformIntro .hpi-stage', { state: 'attached' });
     await page.waitForTimeout(700); // entrance animation
     const m = await page.evaluate(() => {
       const r = el => { const b = document.querySelector(el).getBoundingClientRect(); return { l: b.left, t: b.top, w: b.width, h: b.height, r: b.right, b: b.bottom }; };
-      return { vw: innerWidth, vh: innerHeight, root: r('#hashcodPlatformIntro'), img: r('.hpi-terrain'), btn: r('#hashcodPlatformIntroEnter'),
+      return { vw: innerWidth, vh: innerHeight, root: r('#hashcodPlatformIntro'), img: r('.hpi-stage'), btn: r('#hashcodPlatformIntroEnter'),
         z: getComputedStyle(document.querySelector('#hashcodPlatformIntro')).zIndex, over: getComputedStyle(document.documentElement).overflow,
         focused: document.activeElement && document.activeElement.id };
     });
@@ -67,7 +67,7 @@ async function waitFor(page,predicate,arg,options){
   // A transform / filter / contain on <body> must not shrink the welcome (the overlay lives under <html>, not inside <body>).
   await page.setViewportSize({ width: 1920, height: 930 });
   await page.goto(target + '?intro=1', { waitUntil: 'domcontentloaded' });
-  await page.waitForSelector('#hashcodPlatformIntro .hpi-terrain', { state: 'attached' });
+  await page.waitForSelector('#hashcodPlatformIntro .hpi-stage', { state: 'attached' });
   await page.evaluate(() => { const st = document.body.style; st.setProperty('transform', 'scale(.9375)'); st.setProperty('transform-origin', '0 0'); st.setProperty('filter', 'saturate(1)'); st.setProperty('contain', 'paint'); st.setProperty('width', '1800px'); st.setProperty('height', '900px'); });   // CSSOM: inline <style> is blocked by the page CSP
   await page.waitForTimeout(700);
   const trapped = await page.evaluate(() => { const b = document.querySelector('#hashcodPlatformIntro').getBoundingClientRect(); return [b.left, b.top, b.width, b.height, innerWidth, innerHeight, document.querySelector('#hashcodPlatformIntro').parentElement.tagName]; });
@@ -83,15 +83,20 @@ async function waitFor(page,predicate,arg,options){
   assert(logoPx.solid > 0.05 && logoPx.solid < 0.5 && logoPx.white > 0.99, 'logo ink is opaque and white');
   // Button icon is white like the logo.
   assert.equal(await page.$eval('#hashcodPlatformIntroEnter', b => getComputedStyle(b).color), 'rgb(255, 255, 255)', 'button icon is white');
-  // Wire Terrain runs: frames advance and white wireframe pixels are drawn on black.
+  // The original SVG cards animate on black, without a GPU/WebGL dependency.
   await page.goto(target + '?intro=1', { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => window.HashcodPlatformIntroTerrain && window.HashcodPlatformIntroTerrain.frames > 20, null, { timeout: 20000 });
-  const shot = await page.locator('.hpi-terrain').screenshot();
-  assert(shot.length > 5000, 'the terrain draws visible wireframe lines');
-  // It keeps flying even when the system asks for reduced motion (the welcome is meant to be animated).
+  await page.waitForSelector('.hpi-integration-card');
+  assert.equal(await page.locator('.hpi-integration-card').count(), 17);
+  assert.equal(await page.locator('.hpi-integration-card svg').count(), 17);
+  assert.equal(await page.locator('#hashcodPlatformIntro canvas').count(), 0);
+  await page.waitForTimeout(1600);
+  const firstTransform = await page.$eval('.hpi-integration-motion', el => getComputedStyle(el).transform);
+  await page.waitForTimeout(350);
+  assert.notEqual(await page.$eval('.hpi-integration-motion', el => getComputedStyle(el).transform), firstTransform, 'the cards float after entering');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(target + '?intro=1', { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => window.HashcodPlatformIntroTerrain && window.HashcodPlatformIntroTerrain.frames > 20, null, { timeout: 20000 });
+  await page.waitForSelector('.hpi-integration-card');
+  assert.equal(await page.locator('.hpi-integration-card, .hpi-integration-motion').evaluateAll(nodes => nodes.every(el => getComputedStyle(el).animationName === 'none')), true, 'reduced motion keeps a static SVG composition');
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   // A first-time visitor has not accepted the policy yet: that lock must not make the welcome itself inert (the button
   // used to be dead), and it must still be in force once the welcome lifts.

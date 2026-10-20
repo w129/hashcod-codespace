@@ -20,10 +20,6 @@
   root.setAttribute('aria-label', 'Bienvenida a Hashcod');
   var stage = doc.createElement('div');
   stage.className = 'hpi-stage';
-  var canvas = doc.createElement('canvas');
-  canvas.className = 'hpi-terrain';
-  canvas.setAttribute('role', 'img');
-  canvas.setAttribute('aria-label', 'Animación de vuelo sobre un valle de montañas en líneas blancas sobre fondo negro.');
   var button = doc.createElement('button');
   button.id = 'hashcodPlatformIntroEnter';
   button.className = 'hpi-enter';
@@ -35,7 +31,7 @@
   logo.src = base + 'assets/intro/hashcod-logo.webp?v=20261011-9';
   logo.width = 778; logo.height = 154; logo.decoding = 'async';
   logo.alt = 'Hashcod Codespace · PSOT · Registro de comprobación';
-  stage.appendChild(canvas); root.appendChild(stage); root.appendChild(logo); root.appendChild(button);
+  root.appendChild(stage); root.appendChild(logo); root.appendChild(button);
   // Child of <html>, not of <body>: a transform, filter or contain on <body> (or an ancestor) would otherwise become the containing block of
   // this fixed overlay and shrink it to the body's box, leaving a strip of the platform visible beside and below the welcome.
   doc.documentElement.appendChild(root);
@@ -56,13 +52,13 @@
   var focus = function () { try { button.focus({ preventScroll: true }); } catch (e) { button.focus(); } };
   focus();
 
-  // Live background: Wire Terrain (WebGL). If WebGL or the script is unavailable the black welcome stays.
-  var terrain = null;
+  // Decorative monochrome cards. Entry remains available if the animation cannot load.
+  var animation = null;
   var engine = doc.createElement('script');
-  engine.src = base + 'components/platform-intro-terrain.js?v=20261011-9';
+  engine.src = base + 'components/platform-intro-integrations.js?v=20261020-1';
   engine.async = true;
   engine.onload = function () {
-    if (root.parentNode && window.HashcodPlatformIntroTerrain && !leaving) terrain = window.HashcodPlatformIntroTerrain.start({ root: root, canvas: canvas });
+    if (root.parentNode && window.HashcodPlatformIntroIntegrations && !leaving) animation = window.HashcodPlatformIntroIntegrations.start({ root: root, stage: stage });
   };
   doc.head.appendChild(engine);
 
@@ -74,7 +70,7 @@
     var finish = function () {
       if (!root.parentNode) return;
       watcher.disconnect();
-      if (terrain) terrain.stop();
+      if (animation) animation.stop();
       root.parentNode.removeChild(root);
       // Release only what this welcome held. While the policy is still unaccepted the platform must stay locked
       // (everything but the consent footer), and policy-consent.js releases those nodes once it is accepted.

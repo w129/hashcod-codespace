@@ -89,9 +89,10 @@ The exception must identify:
 
 ### Parity note: full-screen welcome (platform intro)
 
-- `components/platform-intro.js|css`, `components/platform-intro-terrain.js` (Originkit Wire Terrain, WebGL) and `assets/intro/hashcod-logo.webp` are loaded by `mldsaGateHtml()` for every edition, so the Windows desktop shows the same welcome before the platform.
-- The background is the Wire Terrain flight animation (white wireframe on black); the white logo sits top-left and the enter button bottom-right. It always animates, even with `prefers-reduced-motion`; without WebGL the plain black welcome remains.
+- `components/platform-intro.js|css`, `components/platform-intro-integrations.js` and `assets/intro/hashcod-logo.webp` are shared by both editions through `mldsaGateHtml()`. The entry asset content hashes refresh the changed loader and stylesheet automatically.
+- The background now uses the supplied 17 vector integration cards in white on black, with a staggered entrance and gentle floating motion. The existing white logo and enter button retain their original assets, styles and actions. Desktop shows the seven-column composition; phones wrap the cards, with a compact composition in short viewports. Reduced motion keeps a static composition; hidden pages pause the animation. No WebGL or external service connections are needed, and a failed decorative script leaves the enter button available.
 - Automated browsers (`navigator.webdriver`) skip it so end-to-end suites keep exercising the platform; `?intro=1` forces it (see `tests/e2e/test_platform_intro_browser.js`).
+- `tests/e2e/test_platform_intro_integrations.cjs` serves the actual intro assets in a local browser fixture to check layout, SVG colors, animation, fallback, cleanup, entry and policy-lock preservation. The native Windows installer still requires rebuilding and its smoke test; its pre-existing GitHub Actions build is blocked before build steps run.
 
 ### Parity note: Cuaderno de IA (Toolbook 1-1)
 

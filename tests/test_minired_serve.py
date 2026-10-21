@@ -1,4 +1,5 @@
 import importlib.util
+from concurrent.futures import ThreadPoolExecutor
 import os
 from pathlib import Path
 import tempfile
@@ -10,6 +11,15 @@ serve = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(serve)
 
 class PrivateKeyTests(unittest.TestCase):
+    def test_concurrent_initializers_share_complete_key(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'key'
+            with patch.dict(os.environ, {'HASHCOD_MINIRED_INTERNAL_KEY_FILE': str(path), 'HASHCOD_MINIRED_INTERNAL_KEY': ''}):
+                with ThreadPoolExecutor(max_workers=12) as pool:
+                    keys = list(pool.map(lambda _: serve.internal_key(), range(50)))
+                self.assertEqual(len(set(keys)), 1)
+                self.assertEqual(len(keys[0]), 64)
+
     def test_created_private_and_reused(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / 'key'

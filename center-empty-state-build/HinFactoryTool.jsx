@@ -2,6 +2,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, useReducedMotion, AnimatePresence } from 'motion/react';
 import HashcodLogo from './HashcodLogo';
+import MiniredCloud from './MiniredCloud';
 import { LOGO_PATH, LOGO_HEIGHT } from './hashcod-logo-path';
 import './tokenization.css';
 import './request-flowchart.css';
@@ -532,6 +533,7 @@ function FactoryGate({ onClose, onUnlocked, reduce }) {
 export default function HinFactoryTool({ onClose }) {
   const reduce = useReducedMotion() ?? false;
   const [gateUnlocked, setGateUnlocked] = useState(hhfGateUnlockedThisSession);
+  const [factoryTab, setFactoryTab] = useState('design');
   const [mrn, setMrn] = useState(9);
   const [Y, setY] = useState(1);
   const [steps, setSteps] = useState(128);
@@ -669,8 +671,20 @@ export default function HinFactoryTool({ onClose }) {
           <div><span className="htk-eyebrow">Hashcod · HIN</span><h2 id="hhf-title">Fábrica de mini redes neuronales</h2></div></div>
         <button className="htk-icon-button" type="button" aria-label="Cerrar" onClick={onClose}>×</button>
       </header>
-      <p className="hhf-note">Arrastra una tarjeta para moverla, o el fondo para desplazar la vista; todo corre en tu navegador y el paquete final se descarga a tu equipo (nada se sube al servidor).</p>
-      <div className="hhf-canvas-wrap hfc"><FactoryCanvas state={state} /></div>
+      <div className="hhf-tabs" role="tablist" aria-label="Entorno de fábrica" onKeyDown={event => {
+        if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
+          event.preventDefault();
+          const next = event.key === 'Home' ? 'design' : event.key === 'End' ? 'cloud' : factoryTab === 'design' ? 'cloud' : 'design';
+          setFactoryTab(next); document.getElementById(`hhf-${next}-tab`)?.focus();
+        }
+      }}>
+        <button id="hhf-design-tab" type="button" role="tab" aria-selected={factoryTab === 'design'} aria-controls="hhf-design-panel" tabIndex={factoryTab === 'design' ? 0 : -1} onClick={() => setFactoryTab('design')}>Diseñar HIN</button>
+        <button id="hhf-cloud-tab" type="button" role="tab" aria-selected={factoryTab === 'cloud'} aria-controls="hhf-cloud-panel" tabIndex={factoryTab === 'cloud' ? 0 : -1} onClick={() => setFactoryTab('cloud')}>Minired en la nube</button>
+      </div>
+      <p className="hhf-note" hidden={factoryTab !== 'design'}>Arrastra una tarjeta para moverla, o el fondo para desplazar la vista; todo corre en tu navegador y el paquete final se descarga a tu equipo (nada se sube al servidor).</p>
+      <div id="hhf-design-panel" role="tabpanel" aria-labelledby="hhf-design-tab" className="hhf-canvas-wrap hfc" style={factoryTab !== 'design' ? { display: 'none' } : undefined}><FactoryCanvas state={state} /></div>
+      {factoryTab === 'cloud' && <MiniredCloud />}
     </motion.section>
   </div>, document.body);
 }
+

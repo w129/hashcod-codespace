@@ -5,6 +5,7 @@ from pathlib import Path
 import secrets
 import stat
 import sys
+import tempfile
 import time
 import urllib.request
 
@@ -17,13 +18,20 @@ def internal_key():
         Path(__file__).resolve().parent.parent / 'data_storage/security/minired-internal.key')
     path = Path(filename)
     path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-    try:
-        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
-    except FileExistsError:
-        pass
-    else:
-        with os.fdopen(fd, 'w', encoding='ascii') as stream:
-            stream.write(secrets.token_hex(32))
+    # Publish only complete bytes: startup probe and worker may initialize concurrently.
+    if not path.exists():
+        fd, temporary = tempfile.mkstemp(prefix='.minired-key-', dir=path.parent)
+        try:
+            with os.fdopen(fd, 'w', encoding='ascii') as stream:
+                stream.write(secrets.token_hex(32))
+                stream.flush()
+                os.fsync(stream.fileno())
+            try:
+                os.link(temporary, path)
+            except FileExistsError:
+                pass
+        finally:
+            os.unlink(temporary)
     fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
     with os.fdopen(fd, 'r', encoding='ascii') as stream:
         info = os.fstat(stream.fileno())
@@ -33,7 +41,7 @@ def internal_key():
 
 
 def validate_key(value):
-    if not 32 <= len(value) <= 256 or not value.isascii() or any(c.isspace() for c in value):
+    if not 32 <= len(value) <= 256 or any(c not in 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-' for c in value):
         raise ValueError('Private runtime key is invalid')
     return value
 

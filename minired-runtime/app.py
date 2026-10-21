@@ -1,0 +1,195 @@
+"""Loopback-only API called by Hashcod's authenticated PHP boundary."""
+
+import asyncio
+import base64
+import binascii
+from contextlib import asynccontextmanager, closing
+import hmac
+import uuid
+
+from fastapi import FastAPI, Query, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, model_validator
+from starlette.exceptions import HTTPException
+import yaml
+
+from engine import MAX_EXPORT_BYTES, MAX_MODEL_BYTES, MiniredError, Runtime
+from store import Store
+
+
+def error_response(code, message, status):
+    return JSONResponse({"ok": False, "code": code, "error": message}, status_code=status)
+
+
+class PrivateBoundary:
+    def __init__(self, app, key_provider):
+        self.app, self.key_provider = app, key_provider
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            return await self.app(scope, receive, send)
+        headers = scope.get("headers", [])
+        keys = [v for k, v in headers if k.lower() == b"x-hashcod-minired-key"]
+        owners = [v for k, v in headers if k.lower() == b"x-hashcod-minired-owner"]
+        expected = self.key_provider()
+        if len(keys) != 1 or not expected or not hmac.compare_digest(keys[0], expected.encode("ascii")):
+            return await error_response("unauthorized", "Acceso privado no autorizado.", 401)(scope, receive, send)
+        try:
+            if len(owners) != 1:
+                raise ValueError()
+            owner = str(uuid.UUID(owners[0].decode("ascii")))
+        except (ValueError, UnicodeError):
+            return await error_response("invalid_owner", "Falta una cuenta válida.", 401)(scope, receive, send)
+        scope.setdefault("state", {})["owner"] = owner
+        maximum = 12 * 1024 * 1024 if scope["path"] == "/internal/minired/package" else 768 * 1024
+        lengths = [value for key, value in headers if key.lower() == b"content-length"]
+        try:
+            if len(lengths) > 1 or (lengths and (int(lengths[0]) < 0 or int(lengths[0]) > maximum)):
+                raise ValueError()
+        except ValueError:
+            return await error_response("request_too_large", "La petición supera el tamaño permitido.", 413)(scope, receive, send)
+        body = bytearray()
+        try:
+            async with asyncio.timeout(20):
+                while True:
+                    event = await receive()
+                    if event["type"] == "http.disconnect":
+                        return
+                    body.extend(event.get("body", b""))
+                    if len(body) > maximum:
+                        return await error_response("request_too_large", "La petición supera el tamaño permitido.", 413)(scope, receive, send)
+                    if not event.get("more_body", False):
+                        break
+        except TimeoutError:
+            return await error_response("request_timeout", "La petición tardó demasiado.", 408)(scope, receive, send)
+        delivered = False
+
+        async def bounded_receive():
+            nonlocal delivered
+            if not delivered:
+                delivered = True
+                return {"type": "http.request", "body": bytes(body), "more_body": False}
+            return await receive()
+
+        await self.app(scope, bounded_receive, send)
+
+
+class Payload(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class Package(Payload):
+    model_base64: StrictStr = Field(min_length=4, max_length=4 * ((MAX_MODEL_BYTES + 2) // 3))
+    metadata: dict
+
+
+class Skills(Payload):
+    skills_usuario: list[StrictStr] | None = None
+    skills: list[StrictStr] | None = None
+
+    @model_validator(mode="after")
+    def one_skills_field(self):
+        if (self.skills_usuario is None) == (self.skills is None):
+            raise ValueError("Se requiere exactamente un campo de skills.")
+        return self
+
+    def values(self):
+        return self.skills_usuario if self.skills_usuario is not None else self.skills
+
+
+class Feedback(Payload):
+    prediction_id: uuid.UUID | None = None
+    skills_usuario: list[StrictStr] | None = None
+    rol_correcto: StrictStr = Field(min_length=1, max_length=200)
+
+    @model_validator(mode="after")
+    def one_source(self):
+        if (self.prediction_id is None) == (self.skills_usuario is None):
+            raise ValueError("Usa una predicción o un perfil de skills.")
+        return self
+
+
+def export_page(store, owner, after, limit):
+    rows = []
+    header = {"schema_version": 1, "source": "hashcod-minired-feedback", "observations": rows}
+    size = len(yaml.safe_dump({**header, "observations": []}, allow_unicode=True).encode("utf-8"))
+    has_more = False
+    with closing(store.observations(owner, after, limit)) as observations:
+        for observation in observations:
+            addition = len(yaml.safe_dump([observation], allow_unicode=True, sort_keys=False).encode("utf-8"))
+            if len(rows) >= limit or size + addition > MAX_EXPORT_BYTES - 128:
+                has_more = True
+                if not rows:
+                    raise MiniredError("observation_too_large", "La observación supera el tamaño de exportación permitido.", 413)
+                break
+            rows.append(observation)
+            size += addition
+    text = yaml.safe_dump(header, allow_unicode=True, sort_keys=False)
+    if len(text.encode("utf-8")) > MAX_EXPORT_BYTES:
+        raise MiniredError("export_too_large", "La página de exportación supera el límite permitido.", 413)
+    return {"ok": True, "yaml": text, "observations": rows, "next_cursor": rows[-1]["id"] if rows else after, "has_more": has_more, "count": len(rows)}
+
+
+def create_app(store=None, key=None):
+    @asynccontextmanager
+    async def lifespan(application):
+        try:
+            from serve import internal_key
+            application.state.key = key if key is not None else internal_key()
+            selected_store = store if store is not None else Store()
+            selected_store.ensure_schema()
+            application.state.runtime = Runtime(selected_store)
+        except Exception:
+            # Never put a psycopg connection error/DSN into a lifespan traceback.
+            raise RuntimeError("No se pudo iniciar el servicio privado de mini redes.") from None
+        yield
+
+    application = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
+    application.state.key = ""
+    application.add_middleware(PrivateBoundary, key_provider=lambda: application.state.key)
+
+    @application.exception_handler(MiniredError)
+    async def minired_error(request, exc):
+        return error_response(exc.code, exc.message, exc.status)
+
+    @application.exception_handler(RequestValidationError)
+    async def invalid_request(request, exc):
+        return error_response("invalid_request", "La petición no tiene el formato requerido.", 422)
+
+    @application.exception_handler(HTTPException)
+    async def http_error(request, exc):
+        return error_response("not_found" if exc.status_code == 404 else "invalid_request", "Ruta o petición no disponible.", exc.status_code)
+
+    @application.exception_handler(Exception)
+    async def unavailable(request, exc):
+        return error_response("service_unavailable", "El servicio de mini redes no está disponible temporalmente.", 503)
+
+    @application.get("/internal/minired/status")
+    def status(request: Request):
+        return request.app.state.runtime.status(request.state.owner)
+
+    @application.post("/internal/minired/package")
+    def package(data: Package, request: Request):
+        try:
+            model = base64.b64decode(data.model_base64, validate=True)
+        except (ValueError, binascii.Error):
+            raise MiniredError("invalid_model", "El paquete ONNX no está codificado correctamente.") from None
+        return request.app.state.runtime.publish(request.state.owner, model, data.metadata)
+
+    @application.post("/internal/minired/predict")
+    def predict(data: Skills, request: Request):
+        return request.app.state.runtime.predict(request.state.owner, data.values())
+
+    @application.post("/internal/minired/feedback")
+    def feedback(data: Feedback, request: Request):
+        return request.app.state.runtime.feedback(request.state.owner, str(data.prediction_id) if data.prediction_id else None, data.skills_usuario, data.rol_correcto)
+
+    @application.get("/internal/minired/export")
+    def export(request: Request, after: int = Query(0, ge=0, le=9223372036854775807), limit: int = Query(100, ge=1, le=500)):
+        return export_page(request.app.state.runtime.store, request.state.owner, after, limit)
+
+    return application
+
+
+app = create_app()

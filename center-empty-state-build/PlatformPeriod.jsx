@@ -31,7 +31,7 @@ export default function PlatformPeriod() {
       if (mounted.current) {
         current.current = data; clock.current = { now: data.serverNow, at: performance.now() };
         setPeriod(data); if (body) setError('');
-        window.dispatchEvent(new CustomEvent('hashcod:subscription', { detail: data.subscription || { tier: 'free' } }));
+        window.dispatchEvent(new CustomEvent('hashcod:subscription', { detail: { ...(data.subscription || { tier: 'free' }), serverNow: data.serverNow } }));
         if (data.state === 'active') {
           delete document.body.dataset.hashcodPeriodRequired;
           if (body) window.dispatchEvent(new CustomEvent('hashcod:platform-period-granted'));
@@ -125,3 +125,4 @@ export default function PlatformPeriod() {
     {open && accepted && auth.loaded && !auth.need && <EntryCheckout onEnter={enter} onVerify={verify} reference={period.reference || ''} busy={busy} error={error} />}
   </>;
 }
+

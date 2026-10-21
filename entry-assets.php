@@ -6,6 +6,14 @@ function entryAssetIsMutable(string $path): bool {
         '/components/mldsa-access-gate.js',
         '/components/mldsa-access-gate.css',
         '/components/mldsa-access-gate-loader.js',
+        '/components/universal-cloud-persistence.js',
+        '/components/workspace-media-bootstrap.js',
+        '/components/file-vault-commit-recovery.js',
+        '/components/file-vault-totp.bundle.js',
+        '/components/file-vault-totp.css',
+        '/components/file-vault-fast-upload-v5.js',
+        '/components/product-image-cloud-sync.js',
+        '/components/workspace-image-vault-sync.js',
         '/components/code-access.bundle.js',
         '/components/code-access.bundle.css',
         '/components/monaco-editor.worker.js',
@@ -35,3 +43,4 @@ function entryAssetUrl(string $base, string $asset): string {
     }
     return htmlspecialchars($url, ENT_QUOTES, 'UTF-8');
 }
+

@@ -2009,7 +2009,8 @@ function CenterWorkspaceEmptyState() {
   const tools = pro || trial;
   useEffect(() => {
     // `pro` = paid Hashcod Pro; `trial` = the free month (the server counts it and never sends the date): it opens the tools, not what is paid.
-    const update = event => { const allowed = event.detail?.tier === 'pro' && event.detail.expiresAt > Date.now() / 1000; setPro(allowed); setTrial(!allowed && event.detail?.trial?.active === true); if (!allowed) { setHatchOpen(false); setTokenizationOpen(false); setReviewOpen(false); setSkillChatOpen(false); } };
+    // Match the API's clock so a device with the wrong date keeps the same tools.
+    const update = event => { const allowed = event.detail?.tier === 'pro' && Number.isFinite(event.detail.serverNow) && event.detail.expiresAt > event.detail.serverNow; setPro(allowed); setTrial(!allowed && event.detail?.trial?.active === true); if (!allowed) { setHatchOpen(false); setTokenizationOpen(false); setReviewOpen(false); setSkillChatOpen(false); } };
     window.addEventListener('hashcod:subscription', update);
     return () => window.removeEventListener('hashcod:subscription', update);
   }, []);
@@ -2143,4 +2144,5 @@ if (document.readyState === "loading") {
 } else {
   mountEntry();
 }
+
 

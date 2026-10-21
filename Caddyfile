@@ -166,7 +166,7 @@ http://:{$PORT:8000} {
 
 	# Always send current bytes for mutable entry files, including conditional
 	# requests from clients that cached an earlier release.
-	@entryValidators path /components/hashcod-webmcp.js /components/mldsa-access-gate.js /components/mldsa-access-gate-core.js /components/mldsa-access-gate.css /components/mldsa-access-gate-loader.js /components/code-access.bundle.js /components/code-access.bundle.css /components/monaco-editor.worker.js /components/center-empty-state.bundle.js /components/center-empty-state.bundle.css /components/first-screen-branched-menu.bundle.js /components/first-screen-branched-menu.bundle.css /components/react-bits-rotating-text.js /components/react-bits-rotating-text.css
+	@entryValidators path /components/hashcod-webmcp.js /components/mldsa-access-gate.js /components/mldsa-access-gate-core.js /components/mldsa-access-gate.css /components/mldsa-access-gate-loader.js /components/code-access.bundle.js /components/code-access.bundle.css /components/monaco-editor.worker.js /components/center-empty-state.bundle.js /components/center-empty-state.bundle.css /components/first-screen-branched-menu.bundle.js /components/first-screen-branched-menu.bundle.css /components/react-bits-rotating-text.js /components/react-bits-rotating-text.css /components/universal-cloud-persistence.js /components/workspace-media-bootstrap.js /components/file-vault-commit-recovery.js /components/file-vault-totp.bundle.js /components/file-vault-totp.css /components/file-vault-fast-upload-v5.js /components/product-image-cloud-sync.js /components/workspace-image-vault-sync.js
 	request_header @entryValidators -If-None-Match
 	request_header @entryValidators -If-Modified-Since
 
@@ -249,7 +249,7 @@ http://:{$PORT:8000} {
 	}
 
 	# Mutable entry bundles: never freeze a manual version label in a browser/CDN.
-	@entryRuntime path /components/hashcod-webmcp.js /components/mldsa-access-gate-loader.js /components/code-access.bundle.js /components/code-access.bundle.css /components/monaco-editor.worker.js /components/center-empty-state.bundle.js /components/center-empty-state.bundle.css /components/first-screen-branched-menu.bundle.js /components/first-screen-branched-menu.bundle.css /components/react-bits-rotating-text.js /components/react-bits-rotating-text.css
+	@entryRuntime path /components/hashcod-webmcp.js /components/mldsa-access-gate-loader.js /components/code-access.bundle.js /components/code-access.bundle.css /components/monaco-editor.worker.js /components/center-empty-state.bundle.js /components/center-empty-state.bundle.css /components/first-screen-branched-menu.bundle.js /components/first-screen-branched-menu.bundle.css /components/react-bits-rotating-text.js /components/react-bits-rotating-text.css /components/universal-cloud-persistence.js /components/workspace-media-bootstrap.js /components/file-vault-commit-recovery.js /components/file-vault-totp.bundle.js /components/file-vault-totp.css /components/file-vault-fast-upload-v5.js /components/product-image-cloud-sync.js /components/workspace-image-vault-sync.js
 	handle @entryRuntime {
 		root * /var/www/html
 		encode zstd gzip
@@ -279,7 +279,7 @@ http://:{$PORT:8000} {
 			path_regexp hashed -[a-zA-Z0-9_-]{6,}\.(js|css|wasm|svg|png|woff2?)$
 		}
 		header @versioned Cache-Control "public, max-age=31536000, immutable"
-		header not @versioned Cache-Control "public, max-age=86400, stale-while-revalidate=604800"
+		header ?Cache-Control "public, max-age=86400, stale-while-revalidate=604800"
 
 		file_server {
 			precompressed gzip
@@ -315,3 +315,4 @@ http://:{$PORT:8000} {
 		}
 	}
 }
+

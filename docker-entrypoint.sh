@@ -132,8 +132,29 @@ if [ "${HASHCOD_SKIP_PHP_ROUTER:-0}" != "1" ] && [ -f /var/www/html/router.php ]
   fi
 fi
 
+if [ -n "${HASHCOD_MINIRED_DATABASE_URL:-}" ]; then
+  touch /tmp/l8-minired.log
+  chmod 666 /tmp/l8-minired.log
+  (
+    while true; do
+      if [ "$(id -u)" = "0" ]; then
+        gosu l8user /opt/l8-minired-py/bin/python /var/www/html/minired-runtime/serve.py
+      else
+        /opt/l8-minired-py/bin/python /var/www/html/minired-runtime/serve.py
+      fi
+      sleep 2
+    done
+  ) >/tmp/l8-minired.log 2>&1 &
+  if [ "$(id -u)" = "0" ]; then
+    gosu l8user /opt/l8-minired-py/bin/python /var/www/html/minired-runtime/serve.py --check
+  else
+    /opt/l8-minired-py/bin/python /var/www/html/minired-runtime/serve.py --check
+  fi
+fi
+
 if [ "$(id -u)" = "0" ]; then
   exec gosu l8user "$@"
 else
   exec "$@"
 fi
+

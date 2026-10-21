@@ -44,7 +44,7 @@ http://:{$PORT:8000} {
 	}
 
 	# Bloqueo de herramientas internas peligrosas en producción pública.
-	@privateMcp path /mcp /mcp/*
+	@privateMcp path /mcp /mcp/* /minired-runtime /minired-runtime/* /internal/minired /internal/minired/*
 	handle @privateMcp {
 		header Cache-Control "no-store"
 		respond "Not Found" 404
@@ -268,7 +268,7 @@ http://:{$PORT:8000} {
 		not path /supabase/*
 		not path /vendor/*
 		not path /node_modules/*
-		not path /review-backend/* /sandbox-runner/* /tools/review/* /skill-chat/*
+		not path /review-backend/* /sandbox-runner/* /tools/review/* /skill-chat/* /minired-runtime/*
 	}
 	handle @static {
 		root * /var/www/html
@@ -283,7 +283,7 @@ http://:{$PORT:8000} {
 
 		file_server {
 			precompressed gzip
-			hide .git data_storage uploads supabase vendor node_modules review-backend sandbox-runner tools/review skill-chat mcp
+			hide .git data_storage uploads supabase vendor node_modules review-backend sandbox-runner tools/review skill-chat mcp minired-runtime
 		}
 	}
 
@@ -315,4 +315,5 @@ http://:{$PORT:8000} {
 		}
 	}
 }
+
 

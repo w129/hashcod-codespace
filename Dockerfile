@@ -128,6 +128,13 @@ COPY requirements-hin-export.txt /tmp/requirements-hin-export.txt
 RUN /opt/l8-hin-py/bin/pip install --no-cache-dir -r /tmp/requirements-hin-export.txt \
     && rm -f /tmp/requirements-hin-export.txt
 
+# Keep inference dependencies isolated from the HIN export frameworks.
+COPY minired-runtime/requirements.txt /tmp/requirements-minired.txt
+RUN python3 -m venv /opt/l8-minired-py \
+    && /opt/l8-minired-py/bin/pip install --no-cache-dir -r /tmp/requirements-minired.txt \
+    && chown -R l8user:l8group /opt/l8-minired-py \
+    && rm -f /tmp/requirements-minired.txt
+
 COPY . /var/www/html
 
 # Build the actual Rare UI React + Motion folder as a local browser bundle.
@@ -239,3 +246,4 @@ EXPOSE 8080
 
 ENTRYPOINT ["docker-entrypoint.sh"]
 CMD ["caddy", "run", "--config", "/var/www/html/Caddyfile", "--adapter", "caddyfile"]
+

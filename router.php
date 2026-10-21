@@ -11,6 +11,12 @@ $bootstrapRequestUri = (string)($_SERVER['REQUEST_URI'] ?? '/');
 $bootstrapRawPath = parse_url($bootstrapRequestUri, PHP_URL_PATH);
 $bootstrapRawPath = is_string($bootstrapRawPath) ? $bootstrapRawPath : '/';
 $bootstrapSyncPath = preg_replace('#^/(?:l8|l8-codespace)(?=/|$)#i', '', $bootstrapRawPath);
+// The receiver owns both scoped local-client tokens and normal account/plan/policy checks.
+if (in_array($bootstrapSyncPath, ['/api/minired/status', '/api/minired/package', '/api/minired/connection', '/api/minired/feedback', '/api/predecir-rol', '/api/exportar-yaml-aprendido', '/api/desplegar', '/api/v1/predict'], true)) {
+    require_once __DIR__ . '/minired-api.php';
+    miniredApiServe($bootstrapSyncPath);
+    exit;
+}
 // Magpie's opaque frame uses short-lived capabilities instead of Hashcod cookies.
 // Its controller applies its own sandbox/CORS headers; the issuer uses normal Pro/account guards.
 if ($bootstrapSyncPath === '/api/magpie' || strpos($bootstrapSyncPath, '/apps/magpie/') === 0) {
@@ -709,3 +715,4 @@ function l8_serve_static_asset(string $filePath, string $uri): void {
 // Rutas desconocidas → 404 real, conservando APIs, assets y rutas protegidas anteriores.
 require __DIR__ . '/not-found.php';
 exit;
+

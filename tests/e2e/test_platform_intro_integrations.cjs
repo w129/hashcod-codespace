@@ -6,7 +6,7 @@ const http = require('node:http');
 const { chromium } = require('playwright');
 const root = path.resolve(__dirname, '../..');
 const logo = process.env.HASHCOD_INTRO_LOGO || path.join(root, 'assets/intro/hashcod-logo.webp');
-const names = ['Cal.com', 'Claude', 'Cloudflare', 'Notion', 'OpenAI', 'Stripe', 'Dropbox', 'Slack', 'Figma', 'Zoom', 'Vercel', 'Asana', 'Google Meet', 'Paper', 'Firebase', 'Shopify', 'Railway', 'LinkedIn', 'Gemini', 'Twitter', 'Grok'];
+const names = ['Cal.com', 'Claude', 'GitHub', 'Cloudflare', 'Notion', 'OpenAI', 'Docker', 'Stripe', 'Dropbox', 'Slack', 'Supabase', 'Hugging Face', 'Figma', 'Zoom', 'Vercel', 'Asana', 'Google Meet', 'Paper', 'Firebase', 'Shopify', 'DeepSeek', 'Mistral AI', 'Railway', 'LinkedIn', 'Gemini', 'Perplexity', 'Twitter', 'Grok', 'Meta'];
 
 async function main() {
   assert.ok(fs.existsSync(logo), 'Set HASHCOD_INTRO_LOGO to the existing white platform logo');
@@ -50,7 +50,7 @@ async function main() {
       await page.setViewportSize({ width, height });
       await page.goto(origin + '/?intro=1');
       await page.waitForSelector('.hpi-integration-card');
-      await page.waitForTimeout(1600);
+      await page.waitForTimeout(2200);
       const measurements = await page.evaluate(() => {
         const rect = node => { const b = node.getBoundingClientRect(); return { x: b.x, y: b.y, right: b.right, bottom: b.bottom, width: b.width, height: b.height }; };
         const welcome = document.getElementById('hashcodPlatformIntro');
@@ -100,9 +100,12 @@ async function main() {
     assert(logoInk.opaque > 100 && logoInk.black / logoInk.opaque > .99, 'Rendered logo ink is black');
     assert.equal(logoInk.cornerAlpha, 0, 'The logo retains its transparent background');
     const palettes = await page.locator('[data-hpi-app]').evaluateAll(cards => Object.fromEntries(cards.map(card => [card.dataset.hpiApp,
-      [...card.querySelectorAll('svg[fill], svg [fill], svg stop')].map(node => node.localName === 'stop' ? getComputedStyle(node).stopColor : getComputedStyle(node).fill),
+      [...card.querySelectorAll('svg[fill], svg[stroke], svg [fill], svg [stroke], svg stop')].flatMap(node => node.localName === 'stop' ? [getComputedStyle(node).stopColor] : [getComputedStyle(node).fill, getComputedStyle(node).stroke]),
     ])));
     const expected = {
+      'Docker': ['#019BC6'], 'Supabase': ['#3ECF8E', '#249361'],
+      'Hugging Face': ['#FF9D0B', '#FFD21E', '#FF323D', '#3A3B45'], 'DeepSeek': ['#4D6BFE'],
+      'Mistral AI': ['#FFD700', '#FFAF00', '#FF8205', '#FA500F', '#E10500'], 'Perplexity': ['#22B8CD'], 'Meta': ['#0082FB'],
       'Claude': ['#D97757'], 'Gemini': ['#3186FF', '#08B962', '#F94543', '#FABC12'],
       'Cloudflare': ['#F4811F', '#FAAD3F'], 'Stripe': ['#533afd'], 'Dropbox': ['#0061FE', '#F7F5F2'],
       'Slack': ['#36c5f0', '#2eb67d', '#ecb22e', '#e01e5a'],
@@ -116,7 +119,7 @@ async function main() {
       const rgb = 'rgb(' + [1, 3, 5].map(index => parseInt(hex.slice(index, index + 2), 16)).join(', ') + ')';
       assert(palettes[brand].includes(rgb), brand + ': original supplied color ' + hex + ' is rendered');
     }
-    for (const brand of ['Cal.com', 'Notion', 'Vercel', 'Railway', 'OpenAI', 'Grok']) assert(palettes[brand].includes('rgb(0, 0, 0)'), brand + ': monochrome mark stays readable on white');
+    for (const brand of ['Cal.com', 'Notion', 'Vercel', 'Railway', 'OpenAI', 'Grok', 'GitHub']) assert(palettes[brand].includes('rgb(0, 0, 0)'), brand + ': monochrome mark stays readable on white');
     assert(palettes.Zoom.includes('rgb(255, 255, 255)'), 'Zoom keeps its original white letter on blue');
     assert.equal(await page.locator('[data-hpi-app="Zoom"] linearGradient stop').count(), 9, 'The original Zoom gradient is retained');
     assert(await page.locator('[data-hpi-app="Zoom"] svg').evaluate(svg => {
@@ -124,6 +127,8 @@ async function main() {
       return reference && svg.contains(document.getElementById(reference));
     }), 'The restored gradient resolves to its scoped SVG definition');
     assert.equal(await page.locator('[data-hpi-app="Gemini"] linearGradient').count(), 3, 'Gemini keeps its multicolor gradients');
+    assert.equal(await page.locator('[data-hpi-app="Meta"] linearGradient').count(), 13, 'Meta keeps its original gradients');
+    assert.equal(await page.locator('[data-hpi-app="Supabase"] linearGradient').count(), 2, 'Supabase keeps its original gradients');
     assert(await page.locator('.hpi-integrations').evaluate(field => {
       const ids = [...field.querySelectorAll('[id]')].map(node => node.id);
       const refs = [...field.querySelectorAll('[fill^="url("]')];

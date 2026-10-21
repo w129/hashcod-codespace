@@ -55,7 +55,7 @@
   // Decorative brand cards. Entry remains available if the animation cannot load.
   var animation = null;
   var engine = doc.createElement('script');
-  engine.src = base + 'components/platform-intro-integrations.js?v=20261020-3';
+  engine.src = base + 'components/platform-intro-integrations.js?v=20261020-4';
   engine.async = true;
   engine.onload = function () {
     if (root.parentNode && window.HashcodPlatformIntroIntegrations && !leaving) animation = window.HashcodPlatformIntroIntegrations.start({ root: root, stage: stage });

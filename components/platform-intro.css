@@ -87,7 +87,7 @@
 }
 @media (max-width: 767px) {
   .hpi .hpi-integrations {
-    --hpi-card-size: clamp(48px, 14.5vw, 72px);
+    --hpi-card-size: clamp(32px, min(13vw, 8vh), 64px);
     --hpi-card-gap: clamp(10px, 2.6vw, 16px);
     inset: max(96px, 15vh) 24px max(96px, 14vh);
     align-content: center;
@@ -99,7 +99,7 @@
   .hpi .hpi-integration-column { display: contents; }
 }
 @media (max-height: 520px) and (max-width: 767px) {
-  .hpi .hpi-integrations { --hpi-card-size: clamp(32px, 10vh, 44px); }
+  .hpi .hpi-integrations { --hpi-card-size: clamp(28px, 8vh, 40px); --hpi-card-gap: clamp(6px, 2vw, 10px); }
 }
 @media (max-height: 520px) and (min-aspect-ratio: 1/1) {
   .hpi .hpi-integrations {

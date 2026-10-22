@@ -7,7 +7,10 @@ COPY tools/file-vault-totp/main.go ./
 RUN go mod tidy \
     && CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/hashcod-file-vault-totp .
 
-FROM public.ecr.aws/docker/library/php:8.1-cli
+# Pinned to the exact patched release for CVE-2026-109618 / CVE-2026-109619 (unauthenticated RCE via
+# OOM-corruption / stale-global-state handling, fixed in PHP 8.5.12 / 8.4.27 / 8.3.36 / 8.2.35; php.net
+# security advisory, 2026-10-21). 8.1 itself reached end-of-life in Nov 2024 and was never a fixed target.
+FROM public.ecr.aws/docker/library/php:8.3.36-cli
 
 # Sistema + GitHub CLI + Python/Streamlit + Caddy (proxy websockets /st/*)
 RUN apt-get update && apt-get install -y \

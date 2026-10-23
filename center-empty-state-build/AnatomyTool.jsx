@@ -3,6 +3,8 @@ import { createPortal } from 'react-dom';
 import { motion, useReducedMotion } from 'motion/react';
 import AnatomyIcon from './AnatomyIcon';
 import { buildRackFigure, moduleTone } from './anatomy-renderer';
+import { OBJECTS } from './anatomy-objects/index.js';
+import { springController } from './anatomy-objects/mechanism.js';
 import './tokenization.css';
 import './anatomy-tool.css';
 
@@ -83,6 +85,37 @@ function GalleryViewer({ figure, onClose }) {
     <div className="an-viewer-head"><h3>{figure.title}</h3><button type="button" className="htk-icon-button" aria-label="Cerrar figura" onClick={onClose}>×</button></div>
     <p className="an-viewer-hint">{figure.hint}</p>
     {error ? <p className="htk-error" role="alert">{error}</p> : <div className="an-viewer-stage" ref={containerRef} />}
+  </div>;
+}
+
+// One of the 20 original objects (center-empty-state-build/anatomy-objects/): built directly with the real
+// kit (no fetch, no CSP concerns — it's ordinary bundled JS), mounted here and driven by the shared
+// press/slide spring controller so the mechanism is genuinely interactive, not a canned animation.
+function ObjectViewer({ object, onClose }) {
+  const containerRef = useRef(null);
+  const [readoutText, setReadoutText] = useState('');
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return undefined;
+    const built = object.build();
+    const stage = document.createElement('div');
+    stage.className = 'iso';
+    stage.dataset.theme = 'light';
+    stage.innerHTML = built.svg;
+    container.replaceChildren(stage);
+    const controller = springController({
+      container: stage, mode: object.mode,
+      onUpdate: value => { built.applyState(stage, value); if (built.readout) setReadoutText(built.readout(value)); },
+    });
+    return () => { controller.destroy(); container.replaceChildren(); };
+  }, [object.slug]);
+
+  return <div className="an-viewer" role="dialog" aria-modal="true" aria-label={object.title}>
+    <div className="an-viewer-head"><h3>{object.title}</h3><button type="button" className="htk-icon-button" aria-label="Cerrar figura" onClick={onClose}>×</button></div>
+    <p className="an-viewer-hint">{object.hint}</p>
+    <div className="an-viewer-stage" ref={containerRef} tabIndex={0} />
+    {readoutText && <p className="an-readout" role="status">{readoutText}</p>}
   </div>;
 }
 
@@ -196,11 +229,13 @@ export default function AnatomyTool({ onClose }) {
         <button type="button" role="tab" aria-selected={tab === 'generator'} onClick={() => setTab('generator')}>Generador</button>
       </div>
       {tab === 'gallery' && <div className="an-body">
-        <p className="an-source">7 figuras isométricas del proyecto <a href="https://github.com/wheresryan22/anatomy" target="_blank" rel="noreferrer">wheresryan22/anatomy</a> (MIT), funcionando con su propio código.</p>
+        <p className="an-source">7 figuras isométricas del proyecto <a href="https://github.com/wheresryan22/anatomy" target="_blank" rel="noreferrer">wheresryan22/anatomy</a> (MIT), funcionando con su propio código, y 20 objetos propios con el mismo kit.</p>
         <ul className="an-gallery" role="list">
-          {GALLERY.map(figure => <li key={figure.slug}><button type="button" className="an-card" onClick={() => setViewer(figure)}><AnatomyIcon /><span className="an-card-title">{figure.title}</span><span className="an-card-hint">{figure.hint}</span></button></li>)}
+          {GALLERY.map(figure => <li key={figure.slug}><button type="button" className="an-card" onClick={() => setViewer({ kind: 'vendored', ...figure })}><AnatomyIcon /><span className="an-card-title">{figure.title}</span><span className="an-card-hint">{figure.hint}</span></button></li>)}
+          {OBJECTS.map(object => <li key={object.slug}><button type="button" className="an-card" onClick={() => setViewer({ kind: 'object', ...object })}><AnatomyIcon /><span className="an-card-title">{object.title}</span><span className="an-card-hint">{object.hint}</span></button></li>)}
         </ul>
-        {viewer && <GalleryViewer figure={viewer} onClose={() => setViewer(null)} />}
+        {viewer?.kind === 'vendored' && <GalleryViewer figure={viewer} onClose={() => setViewer(null)} />}
+        {viewer?.kind === 'object' && <ObjectViewer object={viewer} onClose={() => setViewer(null)} />}
       </div>}
       {tab === 'generator' && <div className="an-body">
         {configured === null ? <p className="htk-muted">Consultando tu clave…</p> : <Generator configured={configured} onConfigured={setConfigured} />}

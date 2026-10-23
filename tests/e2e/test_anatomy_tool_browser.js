@@ -47,7 +47,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await page.waitForSelector('#d5AnatomyTool');
 
     // Gallery tab: real cards, real static assets (no mocking) served by router.php.
-    assert.equal(await page.locator('.an-card').count(), 7, 'all 7 gallery figures listed');
+    assert.equal(await page.locator('.an-card').count(), 27, '7 vendored figures + 20 original objects listed');
     await page.click('.an-card:has-text("Indicador de cuadrante")');
     await page.waitForSelector('.an-viewer-stage svg.iso-svg', { timeout: 10000 });
     assert(await page.locator('.an-viewer-stage [data-readout]').count() > 0, 'the real dial-indicator figure (with its live readout element) rendered from committed assets');
@@ -58,6 +58,32 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     assert.notEqual(shadeFill, 'rgb(0, 0, 0)', `gallery figure must be shaded, not a black silhouette (CSS failed to load), got fill=${shadeFill}`);
     await page.click('.an-viewer-head button[aria-label="Cerrar figura"]');
     assert.equal(await page.locator('.an-viewer').count(), 0, 'closing the figure removes its DOM (so a second example can mount cleanly)');
+
+    // Original objects (center-empty-state-build/anatomy-objects/): no fetch, built directly from the kit and
+    // driven by the shared press/slide spring controller (mechanism.js) — a real interactive mechanism, not a
+    // canned animation. One press object (Engrapadora) and one slide object (Lámpara de mesa).
+    await page.click('.an-card:has-text("Engrapadora")');
+    await page.waitForSelector('.an-viewer-stage svg.iso-svg', { timeout: 10000 });
+    assert.equal((await page.locator('.an-readout').textContent()).trim(), 'En reposo', 'press object starts at rest');
+    let stageBox = await page.locator('.an-viewer-stage').boundingBox();
+    await page.mouse.move(stageBox.x + stageBox.width / 2, stageBox.y + stageBox.height / 2);
+    await page.mouse.down();
+    await page.waitForFunction(() => document.querySelector('.an-readout')?.textContent.trim() === 'Grapa expulsada', { timeout: 3000 });
+    await page.mouse.up();
+    await page.click('.an-viewer-head button[aria-label="Cerrar figura"]');
+
+    await page.click('.an-card:has-text("Lámpara de mesa")');
+    await page.waitForSelector('.an-viewer-stage svg.iso-svg', { timeout: 10000 });
+    assert.equal((await page.locator('.an-readout').textContent()).trim(), 'Brillo 0%', 'slide object starts at 0');
+    const lampStage = await page.locator('.an-viewer-stage .iso').boundingBox();
+    await page.mouse.move(lampStage.x + 5, lampStage.y + lampStage.height / 2);
+    await page.mouse.move(lampStage.x + lampStage.width - 5, lampStage.y + lampStage.height / 2, { steps: 15 });
+    await page.waitForFunction(() => {
+      const m = document.querySelector('.an-readout')?.textContent.match(/Brillo (\d+)%/);
+      return m && Number(m[1]) > 80;
+    }, { timeout: 3000 });
+    await page.click('.an-viewer-head button[aria-label="Cerrar figura"]');
+    assert.equal(await page.locator('.an-viewer').count(), 0, 'closing an original object removes its DOM too');
 
     // Generator tab: key form first, then prompt -> mocked scene -> rendered figure with working hover.
     await page.click('.an-tabs button:has-text("Generador")');

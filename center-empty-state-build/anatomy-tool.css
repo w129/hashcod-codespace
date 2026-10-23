@@ -146,6 +146,9 @@
 .an-figure .an-hint, .an-figure .an-readout { margin: 2px 0; font-size: 12px; color: #666; }
 .an-figure .an-readout { min-height: 1.4em; font-weight: 600; color: #171717; }
 
+.am-moving, .am-accessory { transform-box: fill-box; }
+.an-viewer-stage[tabindex] { cursor: pointer; outline: none; touch-action: none; }
+.an-viewer-stage[tabindex]:focus-visible { box-shadow: 0 0 0 2px #171717; border-radius: 10px; }
 .anatomy-module { cursor: pointer; transition: transform .15s ease; transform-box: fill-box; transform-origin: center; }
 .anatomy-module:hover, .anatomy-module:focus-visible { transform: translateY(-3px); }
 .anatomy-module-label { font: 600 7px ui-sans-serif, system-ui, sans-serif; fill: var(--anatomy-strong, #18181a); pointer-events: none; }

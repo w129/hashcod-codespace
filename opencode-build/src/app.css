@@ -1,0 +1,63 @@
+/* Dark theme built from anomalyco/opencode's own public design tokens (packages/ui/src/styles/tokens/*.css,
+   dark-mode block) and its lander screenshot: near-black background, monospace throughout, blue "Build" agent
+   accent. Original CSS for this platform — no files copied from the opencode repository. */
+:root {
+  --oc-bg: #0a0a0a; --oc-bg-layer: #141414; --oc-bg-layer-2: #1c1c1c;
+  --oc-border: rgba(255, 255, 255, 0.1); --oc-border-strong: rgba(255, 255, 255, 0.18);
+  --oc-text: #e3e3e3; --oc-text-muted: #8a8a8a; --oc-text-faint: #5c5c5c;
+  --oc-accent: #3b5cf6; --oc-accent-light: #a2bcff; --oc-danger: #f1484f; --oc-success: #49c970;
+  --oc-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--oc-bg);color:var(--oc-text);font:13px/1.55 var(--oc-mono)}
+#oc-root{display:flex;flex-direction:column;height:100%}
+
+.oc-header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--oc-border);flex:none}
+.oc-header .title{color:var(--oc-text);font-weight:600}
+.oc-header .title::before{content:'# ';color:var(--oc-text-faint)}
+.oc-header .stats{color:var(--oc-text-muted);font-size:12px;display:flex;gap:14px}
+
+#messages{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:860px}
+.msg--user{border-left:2px solid var(--oc-accent-light);padding-left:10px;color:var(--oc-text)}
+.msg--assistant{color:var(--oc-text);white-space:pre-wrap}
+.msg--tool{color:var(--oc-text-muted)}
+.tool-line{display:flex;gap:8px;align-items:baseline;font-size:12.5px}
+.tool-glyph{color:var(--oc-accent-light);width:14px;text-align:center;flex:none}
+.tool-name{color:var(--oc-text)}
+.tool-arg{color:var(--oc-text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tool-line--error .tool-name,.tool-line--error .tool-arg{color:var(--oc-danger)}
+.err{color:var(--oc-danger)}
+
+#status{flex:none;padding:4px 16px;color:var(--oc-text-muted);font-size:12px}
+#status::before{content:'~ '}
+#status[hidden]{display:none}
+
+.oc-composer{flex:none;border-top:1px solid var(--oc-border);padding:10px 16px;display:flex;flex-direction:column;gap:6px}
+.oc-composer-row{display:flex;gap:8px;align-items:flex-end}
+#composer{flex:1;resize:none;min-height:40px;max-height:160px;background:var(--oc-bg-layer);border:1px solid var(--oc-border);border-radius:8px;color:var(--oc-text);font:13px/1.5 var(--oc-mono);padding:8px 10px}
+#composer:focus{outline:none;border-color:var(--oc-accent)}
+#send{background:var(--oc-accent);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:13px var(--oc-mono);cursor:pointer}
+#send:disabled{opacity:.5;cursor:default}
+.oc-agent-row{display:flex;gap:10px;align-items:center;color:var(--oc-text-muted);font-size:11.5px}
+.oc-agent-badge{color:var(--oc-accent-light);font-weight:600}
+
+.oc-footer{flex:none;display:flex;justify-content:space-between;padding:6px 16px;color:var(--oc-text-faint);font-size:11px;border-top:1px solid var(--oc-border)}
+.oc-footer kbd{color:var(--oc-text-muted)}
+
+#boot{position:absolute;inset:0;background:var(--oc-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:5;color:var(--oc-text-muted);font-size:12.5px}
+#boot[hidden]{display:none}
+.oc-bar{width:220px;height:3px;background:var(--oc-bg-layer-2);border-radius:2px;overflow:hidden}
+#boot-bar{height:100%;width:0;background:var(--oc-accent);transition:width .2s}
+
+#key{position:absolute;inset:0;background:var(--oc-bg);display:flex;align-items:center;justify-content:center;z-index:6}
+#key[hidden]{display:none}
+#key-form{width:360px;display:flex;flex-direction:column;gap:10px;background:var(--oc-bg-layer);border:1px solid var(--oc-border);border-radius:10px;padding:20px}
+#key-form p{color:var(--oc-text-muted);font-size:12px;margin:0 0 4px}
+#key-form label{font-size:11.5px;color:var(--oc-text-muted)}
+#key-form input,#key-form select{background:var(--oc-bg-layer-2);border:1px solid var(--oc-border);border-radius:6px;color:var(--oc-text);font:13px var(--oc-mono);padding:7px 9px}
+#key-form .consent{display:flex;gap:6px;align-items:flex-start;font-size:11.5px;color:var(--oc-text-muted)}
+#key-go{background:var(--oc-accent);color:#fff;border:0;border-radius:8px;padding:9px;font:13px var(--oc-mono);cursor:pointer}
+#key-error{color:var(--oc-danger);font-size:12px;margin:0}
+#key-error[hidden]{display:none}

@@ -32,7 +32,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const slot = '.htb-slot--tool[data-slot="1-4"]';
     await page.waitForSelector(slot, { timeout: 20000 });
     assert.equal(await page.getAttribute(slot, 'aria-label'), 'Abrir drawDB', 'Toolbook slot 1-4 (fourth circle) is drawDB');
-    assert.equal(await page.locator('.htb-slot--tool').count(), 11, 'eleven Toolbook tools');
+    assert.equal(await page.locator('.htb-slot--tool').count(), 12, 'twelve Toolbook tools');
     await page.click(slot);
     await page.waitForSelector('#d5DrawdbTool iframe.hdd-frame', { timeout: 20000 });
     const frame = page.frameLocator('iframe.hdd-frame');

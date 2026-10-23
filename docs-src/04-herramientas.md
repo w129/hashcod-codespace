@@ -86,6 +86,10 @@ Una biblioteca de **100 formularios rellenables** de Hashcod, con buscador y vis
 
 Herramienta basada en **wheresryan22/anatomy** (MIT). La pestaña **Galería** muestra 7 de las figuras isométricas del proyecto (un indicador de cuadrante, un pulsador, una computadora de escritorio, un gabinete arcade, el motor Raptor 2, un tanque de ondas y un dial de combinación), funcionando con su propio código original: desármalas, arrástralas o escribe en ellas según cada figura. La misma galería incluye **20 objetos cotidianos propios** (engrapadora, timbre, cámara, lámpara de mesa, persiana, cajonera y otros) construidos con la misma matemática de proyección y sombreado isométrico, cada uno con un mecanismo real de presión o deslizamiento que respondes con el cursor. La pestaña **Generador** le pide a una IA (tu propia clave, compartida con Cuaderno de IA y Diagramas) que describa una figura nueva a partir de tu idea; el modelo solo elige etiquetas, colores y conexiones dentro de un formato fijo, y la plataforma la dibuja con la misma geometría isométrica real del proyecto, con lectura al pasar el cursor por cada módulo.
 
+## OpenCode
+
+Un agente de ingeniería de software con el diseño real de **anomalyco/opencode**: cabecera de sesión, líneas de herramienta con `*` y `→`, y un modo **Build** en azul. Conecta tu propia clave de API (la misma que Cuaderno de IA, Diagramas, Anatomy o Espacio de agentes) y pide lo que necesites en lenguaje natural; el agente llama a sus propias herramientas (`bash`, `read`, `write`, `edit`, `list`, `glob`, `grep`) para explorarlo, cambiarlo y comprobarlo. Esas herramientas corren en la **misma máquina Linux dentro de tu pestaña** que usa Hashcod Bash (reutiliza su misma imagen ya descargada): ningún comando ni archivo llega a la plataforma. Disponible para cualquier periodo activo, gratis o Pro.
+
 ## Analizador de PDF
 
 Extrae el contenido de un PDF y puede publicar el resultado en **Files**.

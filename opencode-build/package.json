@@ -1,0 +1,9 @@
+{
+  "name": "hashcod-opencode-build",
+  "private": true,
+  "type": "module",
+  "description": "Chat agent de OpenCode (dark UI + agentic loop) que ejecuta sus herramientas en la máquina Linux del navegador (reutiliza la imagen de bash-vm-build).",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": { "v86": "0.5.471" },
+  "devDependencies": { "esbuild": "0.25.5" }
+}

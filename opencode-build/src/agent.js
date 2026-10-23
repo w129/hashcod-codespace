@@ -1,0 +1,39 @@
+// The agent loop: one turn at a time against /api/pi-agent/chat (pi-agent.php, the exact same relay used by
+// Espacio de agentes — the user's own BYOK key, shared sealed cookie, no server-side shell/file/network tool).
+// Message shape matches pi-agent.php's piCleanMessages() exactly: user{content} | assistant{text, toolCalls[]} | tool{results[]}.
+
+const SYSTEM_PROMPT = `Eres un agente de ingeniería de software que trabaja dentro de una máquina Linux real (Bash 5), aislada en el navegador del usuario, con un workspace en /workspace. Usa las herramientas (bash, read, write, edit, list, glob, grep) para cumplir lo que te pidan: explora antes de escribir, haz el cambio más pequeño que resuelva la tarea, y verifica el resultado (ejecuta lo que hayas creado o corregido) antes de darlo por terminado. Responde en español, de forma breve y concreta.`;
+
+export function makeAgent({ tools, onStatus, onToolCall, onToolResult, onText, chat = defaultChat }) {
+  let messages = [];
+
+  async function send(userText) {
+    messages.push({ role: 'user', content: userText });
+    for (let round = 0; round < 24; round++) {
+      onStatus?.(round === 0 ? 'Pensando…' : 'Continuando…');
+      const turn = await chat({ system: SYSTEM_PROMPT, messages, tools: tools.definitions, maxTokens: 4096 });
+      if (turn.text) onText?.(turn.text);
+      messages.push({ role: 'assistant', text: turn.text || '', toolCalls: turn.toolCalls || [] });
+      if (turn.stop !== 'tool' || !turn.toolCalls?.length) { onStatus?.(null); return turn; }
+      const results = [];
+      for (const call of turn.toolCalls) {
+        onToolCall?.(call);
+        const result = await tools.call(call.name, call.input);
+        onToolResult?.(call, result);
+        results.push({ id: call.id, name: call.name, content: result.content, isError: !!result.isError });
+      }
+      messages.push({ role: 'tool', results });
+    }
+    onStatus?.(null);
+    throw new Error('Se alcanzó el límite de pasos del agente (24) en este turno.');
+  }
+
+  return { send, get messages() { return messages; } };
+}
+
+async function defaultChat(body) {
+  const response = await fetch('/api/pi-agent/chat', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }, body: JSON.stringify(body) });
+  const data = await response.json().catch(() => null);
+  if (!data?.ok) { const err = new Error(data?.error || `Error del servidor (${response.status}).`); err.code = data?.code; throw err; }
+  return data;
+}

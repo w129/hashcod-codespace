@@ -277,6 +277,12 @@ if ($uri === '/apps/pi' || strpos($uri, '/apps/pi/') === 0) {
     if (piAppServe($uri)) exit;
 }
 
+// OpenCode (dark chat UI + agent loop in a browser VM, Toolbook slot 3-4) app files, behind any active platform period (see opencode-app.php).
+if ($uri === '/apps/opencode' || strpos($uri, '/apps/opencode/') === 0) {
+    require_once __DIR__ . '/opencode-app.php';
+    if (opencodeAppServe($uri)) exit;
+}
+
 // drawDB (AGPL-3.0) app files and its source offer, behind the Pro-period guard (see drawdb-app.php).
 if ($uri === '/apps/drawdb' || strpos($uri, '/apps/drawdb/') === 0) {
     require_once __DIR__ . '/drawdb-app.php';

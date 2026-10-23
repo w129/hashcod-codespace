@@ -11,6 +11,7 @@ import BuilderIcon from './BuilderIcon';
 import OcrIcon from './OcrIcon';
 import WordcraftIcon from './WordcraftIcon';
 import AnatomyIcon from './AnatomyIcon';
+import OpenCodeIcon from './OpenCodeIcon';
 import { warmBash } from './BashTool';
 import { warmWordcraft } from './WordcraftTool';
 import './toolbook-panel.css';
@@ -34,6 +35,7 @@ export const TOOLS = {
   '3-1': { label: 'Escáner OCR', Icon: OcrIcon, event: 'hashcod:ocr-open' },
   '3-2': { label: 'Hashcod Craft', Icon: WordcraftIcon, event: 'hashcod:wordcraft-open', warm: warmWordcraft },
   '3-3': { label: 'Anatomy', Icon: AnatomyIcon, event: 'hashcod:anatomy-open' },
+  '3-4': { label: 'OpenCode', Icon: OpenCodeIcon, event: 'hashcod:opencode-open', warm: warmBash },
 };
 
 // Tools register the slots they occupy with `HashcodToolbook.setFilled(['1-1', ...])` (or by dispatching

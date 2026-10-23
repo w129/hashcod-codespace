@@ -200,6 +200,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certifi
     && test -s /var/www/html/apps/bash/index.html \
     && rm -rf /var/www/html/bash-vm-build/node_modules /tmp/bash-image /root/.npm
 
+# Build OpenCode (dark chat UI + agent loop, Toolbook slot 3-4) to /apps/opencode; it reuses the Hashcod Bash boot image built
+# above at runtime (fetches /apps/bash/manifest.json), so it ships no VM image of its own. Source offer at /apps/opencode/source.tar.gz.
+RUN cd /var/www/html/opencode-build \
+    && npm ci --no-fund --no-audit --ignore-scripts \
+    && OPENCODE_BASE=/apps/opencode/ node build.mjs /var/www/html/apps/opencode \
+    && test -s /var/www/html/apps/opencode/index.html \
+    && rm -rf /var/www/html/opencode-build/node_modules /root/.npm
+
 # Build the Espacio de agentes (PI-Desktop look, LGPL-3.0 styles vendored unmodified) to /apps/pi; source offer at /apps/pi/source.tar.gz.
 RUN cd /var/www/html/pi-workspace-build \
     && npm ci --no-fund --no-audit --ignore-scripts \

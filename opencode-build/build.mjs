@@ -1,0 +1,79 @@
+// Builds the OpenCode app to ../apps/opencode/ (served by opencode-app.php at /apps/opencode/).
+//   usage: node build.mjs [outDir]
+import { build } from 'esbuild';
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { builtinModules } from 'node:module';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const out = path.resolve(here, process.argv[2] || '../apps/opencode');
+const base = process.env.OPENCODE_BASE || '/apps/opencode/';
+
+fs.rmSync(out, { recursive: true, force: true });
+fs.mkdirSync(path.join(out, 'assets'), { recursive: true });
+
+await build({
+  entryPoints: [path.join(here, 'src/main.js')], bundle: true, minify: true, format: 'iife', target: 'es2022', outfile: path.join(out, 'assets/app.js'),
+  loader: { '.css': 'css' }, logLevel: 'warning', platform: 'browser', external: [...builtinModules, ...builtinModules.map(m => `node:${m}`)],
+});
+
+const hashed = name => { const file = path.join(out, 'assets', name), data = fs.readFileSync(file), stem = name.replace(/\.[^.]+$/, ''), ext = name.replace(/^.*(\.[^.]+)$/, '$1'); const next = `${stem}-${crypto.createHash('sha1').update(data).digest('hex').slice(0, 10)}${ext}`; fs.renameSync(file, path.join(out, 'assets', next)); return next; };
+const cssName = hashed('app.css'), jsName = hashed('app.js');
+
+fs.writeFileSync(path.join(out, 'index.html'), `<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>OpenCode</title>
+  <link rel="stylesheet" href="${base}assets/${cssName}" />
+</head>
+<body>
+<div id="oc-root">
+  <header class="oc-header">
+    <span class="title">OpenCode</span>
+    <span class="stats" id="hdr-tokens"><span>0 tokens</span><span>0% context</span><span>($0.00)</span></span>
+  </header>
+  <div id="messages"></div>
+  <p id="status" hidden></p>
+  <div class="oc-composer">
+    <div class="oc-composer-row">
+      <textarea id="composer" placeholder="Pide algo al agente…" disabled rows="1"></textarea>
+      <button id="send" type="button" disabled>Enviar</button>
+    </div>
+    <div class="oc-agent-row"><span class="oc-agent-badge">Build</span><span>·</span><span>tu propio proveedor (BYOK)</span></div>
+  </div>
+  <footer class="oc-footer"><span><kbd>esc</kbd> cerrar</span><span><kbd>enter</kbd> enviar · <kbd>shift+enter</kbd> nueva línea</span></footer>
+  <div id="boot" hidden>
+    <p id="boot-text">Preparando tu máquina Linux…</p>
+    <div class="oc-bar"><div id="boot-bar"></div></div>
+    <small>Reutiliza la misma imagen de Hashcod Bash (unos 25 MB, en caché tras la primera vez).</small>
+  </div>
+  <div id="key">
+    <form id="key-form">
+      <p>Conecta tu clave de API (la misma que usas en Cuaderno de IA, Diagramas o Espacio de agentes) para que el agente piense y llame a sus herramientas.</p>
+      <label for="key-provider">Proveedor</label>
+      <select id="key-provider">
+        <option value="anthropic">Anthropic</option>
+        <option value="openai">OpenAI</option>
+        <option value="openrouter">OpenRouter (cientos de modelos)</option>
+      </select>
+      <label for="key-model">Modelo</label>
+      <input id="key-model" value="claude-sonnet-5-5" />
+      <label for="key-value">Clave de API</label>
+      <input id="key-value" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…" />
+      <label class="consent"><input id="key-consent" type="checkbox" /> Autorizo enviar mis solicitudes a este proveedor con mi clave.</label>
+      <p id="key-error" role="alert" hidden></p>
+      <button id="key-go" type="submit">Conectar</button>
+    </form>
+  </div>
+</div>
+<script src="${base}assets/${jsName}"></script>
+</body>
+</html>
+`);
+// the Toolbook warms the browser cache with Hashcod Bash's own manifest for this tool (same image, see src/vm.js)
+console.log('opencode built to', out);

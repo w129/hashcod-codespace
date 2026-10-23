@@ -37,3 +37,4 @@
 .htb-slot--tool:active { transform:scale(.97); }
 .htb-slot--tool:focus-visible { outline:2px solid #278b56; outline-offset:3px; }
 .htb-slot--tool .htb-ring svg { width:62%; height:62%; display:block; }
+.htb-slot--tool .htb-ring img { width:62%; height:62%; display:block; border-radius:22%; object-fit:contain; }

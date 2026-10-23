@@ -7,6 +7,11 @@ COPY tools/file-vault-totp/main.go ./
 RUN go mod tidy \
     && CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/hashcod-file-vault-totp .
 
+# caddyserver.com itself is unreachable from the build network (download times out with 0 bytes
+# received); the official image on the same AWS ECR mirror as above is reachable, so copy the
+# binary from there instead of curling it.
+FROM public.ecr.aws/docker/library/caddy:2-alpine AS caddy-builder
+
 # Pinned to the exact patched release for CVE-2026-109618 / CVE-2026-109619 (unauthenticated RCE via
 # OOM-corruption / stale-global-state handling, fixed in PHP 8.5.12 / 8.4.27 / 8.3.36 / 8.2.35; php.net
 # security advisory, 2026-10-21). 8.1 itself reached end-of-life in Nov 2024 and was never a fixed target.
@@ -47,9 +52,6 @@ RUN apt-get update && apt-get install -y \
       https://bun.sh/install | bash \
     && ln -sf /root/.bun/bin/bun /usr/local/bin/bun \
     && ln -sf /root/.bun/bin/bunx /usr/local/bin/bunx \
-    && curl -fsSL --connect-timeout 10 --max-time 90 --retry 5 --retry-all-errors --retry-connrefused --retry-delay 3 \
-      "https://caddyserver.com/api/download?os=linux&arch=amd64" -o /usr/local/bin/caddy \
-    && chmod +x /usr/local/bin/caddy \
     && python3 -m venv /opt/l8-py \
     && /opt/l8-py/bin/pip install --no-cache-dir --upgrade pip \
     && chown -R l8user:l8group /opt/l8-py \
@@ -60,6 +62,8 @@ RUN apt-get update && apt-get install -y \
 
 COPY --from=file-vault-totp-builder /out/hashcod-file-vault-totp /usr/local/bin/hashcod-file-vault-totp
 RUN chmod 0755 /usr/local/bin/hashcod-file-vault-totp
+COPY --from=caddy-builder /usr/bin/caddy /usr/local/bin/caddy
+RUN chmod +x /usr/local/bin/caddy
 
 # Node.js + agent-browser (control de páginas Google)
 # https://github.com/vercel-labs/agent-browser

@@ -25,8 +25,12 @@ const stackVmUrl = `${base}assets/${stackVmName}`;
 
 // The data-structure VM: github.com/emirpasic/gods/v2 (BSD-2-Clause) compiled with GOOS=js GOARCH=wasm
 // (gods-vm/build.sh); gods.wasm and its vendored Go runtime glue (wasm_exec.js) are committed alongside
-// main.go, same reason as stack-vm's vm.wasm. wasm_exec.js is loaded as a plain <script> (it sets a global
-// `Go`, not an ES module) so it runs before app.js needs it.
+// main.go, same reason as stack-vm's vm.wasm. wasm_exec.js is fetched and evaluated LAZILY by godsvm.js
+// (never as an eager <script> tag): it polyfills globalThis.process, which trips a dormant
+// `typeof process !== 'undefined'` Node-detection branch inside v86 (bash-vm-build's emulator, bundled into
+// this same app.js) that calls `global.setImmediate` — undefined in a browser. Loading it only once the
+// agent actually calls ds_eval, after v86 has long since finished checking `process` at its own module
+// init, sidesteps that clash entirely instead of monkey-patching v86.
 const godsVmBytes = fs.readFileSync(path.join(here, 'gods-vm/gods.wasm'));
 const godsVmHash = crypto.createHash('sha1').update(godsVmBytes).digest('hex').slice(0, 10);
 const godsVmName = `gods-${godsVmHash}.wasm`;
@@ -36,11 +40,12 @@ const wasmExecBytes = fs.readFileSync(path.join(here, 'gods-vm/wasm_exec.js'));
 const wasmExecHash = crypto.createHash('sha1').update(wasmExecBytes).digest('hex').slice(0, 10);
 const wasmExecName = `wasm_exec-${wasmExecHash}.js`;
 fs.writeFileSync(path.join(out, 'assets', wasmExecName), wasmExecBytes);
+const wasmExecUrl = `${base}assets/${wasmExecName}`;
 
 await build({
   entryPoints: [path.join(here, 'src/main.js')], bundle: true, minify: true, format: 'iife', target: 'es2022', outfile: path.join(out, 'assets/app.js'),
   loader: { '.css': 'css' }, logLevel: 'warning', platform: 'browser', external: [...builtinModules, ...builtinModules.map(m => `node:${m}`)],
-  define: { __STACKVM_WASM_URL__: JSON.stringify(stackVmUrl), __GODSVM_WASM_URL__: JSON.stringify(godsVmUrl) },
+  define: { __STACKVM_WASM_URL__: JSON.stringify(stackVmUrl), __GODSVM_WASM_URL__: JSON.stringify(godsVmUrl), __WASM_EXEC_JS_URL__: JSON.stringify(wasmExecUrl) },
 });
 
 const hashed = name => { const file = path.join(out, 'assets', name), data = fs.readFileSync(file), stem = name.replace(/\.[^.]+$/, ''), ext = name.replace(/^.*(\.[^.]+)$/, '$1'); const next = `${stem}-${crypto.createHash('sha1').update(data).digest('hex').slice(0, 10)}${ext}`; fs.renameSync(file, path.join(out, 'assets', next)); return next; };
@@ -121,7 +126,6 @@ fs.writeFileSync(path.join(out, 'index.html'), `<!doctype html>
     </div>
   </div>
 </div>
-<script src="${base}assets/${wasmExecName}"></script>
 <script src="${base}assets/${jsName}"></script>
 </body>
 </html>

@@ -20,6 +20,12 @@ require_once __DIR__ . '/drawdb-app.php';
 
 const OPENCODE_APP_PREFIX = '/apps/opencode/';
 const OPENCODE_APP_SOURCE = ['opencode-build', 'bash-vm-build/src/vm.js'];
+// The one deliberate exception to this app's same-origin-only network policy: the free default model
+// (Hermes 3 Llama 3.2 3B via @mlc-ai/web-llm, opencode-build/src/webllm.js) runs entirely in the browser but
+// its weight shards come from Hugging Face and its compiled WebGPU kernel from web-llm's own GitHub release
+// — both read-only public model downloads, never served by this platform. Everything else (BYOK chat relay,
+// the VM's own tool execution) stays same-origin as before.
+const OPENCODE_WEBLLM_CONNECT = 'https://huggingface.co https://*.huggingface.co https://*.hf.co https://raw.githubusercontent.com';
 
 function opencodeAppSendSource(): bool {
     $root = __DIR__;
@@ -74,7 +80,7 @@ function opencodeAppServe(string $uri): bool {
         return true;
     }
     $file = $rel === '' ? realpath($root . '/index.html') : realpath($root . '/' . $rel);
-    if ($file !== false && is_file($file) && strpos($file, $root . DIRECTORY_SEPARATOR) === 0) { drawdbSendFile($file, OPENCODE_APP_PREFIX . ($rel === '' ? 'index.html' : $rel)); return true; }
+    if ($file !== false && is_file($file) && strpos($file, $root . DIRECTORY_SEPARATOR) === 0) { drawdbSendFile($file, OPENCODE_APP_PREFIX . ($rel === '' ? 'index.html' : $rel), "'self' data: blob:", '', '', OPENCODE_WEBLLM_CONNECT); return true; }
     http_response_code(404); header('Content-Type: text/plain; charset=utf-8'); echo "No encontrado\n";
     return true;
 }

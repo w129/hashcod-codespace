@@ -19,6 +19,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const browser = await chromium.launch({ headless: true });
   try {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    // This test is specifically about the BYOK relay path (see test_opencode_webllm_browser.js for the free
+    // local-model path); force navigator.gpu off so an unconfigured key always lands on the key form,
+    // regardless of whether this sandbox happens to report WebGPU support.
+    await context.addInitScript(() => Object.defineProperty(navigator, 'gpu', { get: () => undefined }));
     const exp = Math.floor(Date.now() / 1000) + 86400, host = `127.0.0.1:${appPort}`;
     await context.addCookies([
       { name: 'hashcod_platform_period_v1', value: seal({ kind: 'platform-period-v1', host, state: 'active', days: 10, expiresAt: exp, token: 't' }), url: target, httpOnly: true, sameSite: 'Strict' },

@@ -44,17 +44,22 @@ fs.writeFileSync(path.join(out, 'index.html'), `<!doctype html>
       <textarea id="composer" placeholder="Pide algo al agente…" disabled rows="1"></textarea>
       <button id="send" type="button" disabled>Enviar</button>
     </div>
-    <div class="oc-agent-row"><span class="oc-agent-badge">Build</span><span>·</span><span>tu propio proveedor (BYOK)</span></div>
+    <div class="oc-agent-row"><span class="oc-agent-badge" id="mode-badge">Build</span><span>·</span><button id="mode-switch" type="button" class="oc-mode-link"></button></div>
   </div>
   <footer class="oc-footer"><span><kbd>esc</kbd> cerrar</span><span><kbd>enter</kbd> enviar · <kbd>shift+enter</kbd> nueva línea</span></footer>
   <div id="boot" hidden>
     <p id="boot-text">Preparando tu máquina Linux…</p>
     <div class="oc-bar"><div id="boot-bar"></div></div>
     <small>Reutiliza la misma imagen de Hashcod Bash (unos 25 MB, en caché tras la primera vez).</small>
+    <p id="model-text" hidden></p>
+    <div class="oc-bar" id="model-bar-wrap" hidden><div id="model-bar"></div></div>
+    <small id="model-note" hidden>Modelo de IA local y gratis (Hermes 3, ~2,3 GB la primera vez; luego queda en caché). Más lento y limitado que una clave de API real.</small>
+    <button id="model-use-key" type="button" class="oc-mode-link" hidden>Usar mi clave de API en su lugar</button>
   </div>
   <div id="key" hidden>
     <form id="key-form">
-      <p>Conecta tu clave de API (la misma que usas en Cuaderno de IA, Diagramas o Espacio de agentes) para que el agente piense y llame a sus herramientas.</p>
+      <p id="key-intro">Conecta tu clave de API (la misma que usas en Cuaderno de IA, Diagramas o Espacio de agentes) para que el agente piense y llame a sus herramientas.</p>
+      <button id="key-use-local" type="button" class="oc-mode-link" hidden>← Usar el modelo local gratis en su lugar</button>
       <label for="key-provider">Proveedor</label>
       <select id="key-provider">
         <option value="anthropic">Anthropic</option>

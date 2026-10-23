@@ -42,6 +42,9 @@ body{background:var(--oc-bg);color:var(--oc-text);font:13px/1.55 var(--oc-mono)}
 #send:disabled{opacity:.5;cursor:default}
 .oc-agent-row{display:flex;gap:10px;align-items:center;color:var(--oc-text-muted);font-size:11.5px}
 .oc-agent-badge{color:var(--oc-accent-light);font-weight:600}
+.oc-mode-link{background:none;border:0;color:var(--oc-text-muted);font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+.oc-mode-link:hover{color:var(--oc-text)}
+.oc-mode-link[hidden]{display:none}
 
 .oc-footer{flex:none;display:flex;justify-content:space-between;padding:6px 16px;color:var(--oc-text-faint);font-size:11px;border-top:1px solid var(--oc-border)}
 .oc-footer kbd{color:var(--oc-text-muted)}
@@ -49,7 +52,9 @@ body{background:var(--oc-bg);color:var(--oc-text);font:13px/1.55 var(--oc-mono)}
 #boot{position:absolute;inset:0;background:var(--oc-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:5;color:var(--oc-text-muted);font-size:12.5px}
 #boot[hidden]{display:none}
 .oc-bar{width:220px;height:3px;background:var(--oc-bg-layer-2);border-radius:2px;overflow:hidden}
-#boot-bar{height:100%;width:0;background:var(--oc-accent);transition:width .2s}
+#boot-bar,#model-bar{height:100%;width:0;background:var(--oc-accent);transition:width .2s}
+#model-text[hidden],#model-bar-wrap[hidden],#model-note[hidden]{display:none}
+#model-note{max-width:260px;text-align:center}
 
 #key{position:absolute;inset:0;background:var(--oc-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:6}
 #key[hidden]{display:none}

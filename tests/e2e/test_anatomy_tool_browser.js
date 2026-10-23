@@ -51,6 +51,11 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await page.click('.an-card:has-text("Indicador de cuadrante")');
     await page.waitForSelector('.an-viewer-stage svg.iso-svg', { timeout: 10000 });
     assert(await page.locator('.an-viewer-stage [data-readout]').count() > 0, 'the real dial-indicator figure (with its live readout element) rendered from committed assets');
+    // Regression check: the CSP has no 'unsafe-inline' for style-src, so a runtime-injected <style> tag is
+    // silently dropped and every shaded path falls back to black fill. The stylesheet must load as a real
+    // same-origin <link> (or bundled CSS) for the figure to be shaded instead of a solid black silhouette.
+    const shadeFill = await page.locator('.an-viewer-stage .iso-shade').first().evaluate(el => getComputedStyle(el).fill);
+    assert.notEqual(shadeFill, 'rgb(0, 0, 0)', `gallery figure must be shaded, not a black silhouette (CSS failed to load), got fill=${shadeFill}`);
     await page.click('.an-viewer-head button[aria-label="Cerrar figura"]');
     assert.equal(await page.locator('.an-viewer').count(), 0, 'closing the figure removes its DOM (so a second example can mount cleanly)');
 
@@ -68,6 +73,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await page.waitForSelector('.an-figure svg');
     assert.equal(generateCalls.length, 1, 'the prompt reached /api/anatomy/generate');
     assert.equal(await page.locator('.an-figure .anatomy-module').count(), 3, 'all 3 scene modules drawn with real isometric geometry');
+    const generatedFill = await page.locator('.an-figure .iso-shade').first().evaluate(el => getComputedStyle(el).fill);
+    assert.notEqual(generatedFill, 'rgb(0, 0, 0)', `generated figure must be shaded with its module color, got fill=${generatedFill}`);
     await page.hover('.an-figure .anatomy-module[data-index="1"]');
     await page.waitForSelector('.an-readout:has-text("Cubeta: 42/100 tokens")');
 

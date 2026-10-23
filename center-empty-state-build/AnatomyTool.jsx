@@ -46,18 +46,37 @@ function GalleryViewer({ figure, onClose }) {
     let cancelled = false;
     const container = containerRef.current;
     setError('');
-    Promise.all(['css', 'svg'].map(ext => fetch(`${ASSET_BASE}${figure.slug}.${ext}`, { credentials: 'same-origin' }).then(r => { if (!r.ok) throw new Error(ext); return r.text(); })))
-      .then(([css, svg]) => {
+    // The platform's CSP has no 'unsafe-inline' for style-src: a runtime-injected <style> tag (no nonce) is
+    // silently dropped by the browser, which is exactly what left every figure unshaded (plain black fills).
+    // A <link rel="stylesheet"> to the same-origin .css file is a normal 'self' resource, so it isn't affected.
+    fetch(`${ASSET_BASE}${figure.slug}.svg`, { credentials: 'same-origin' }).then(r => { if (!r.ok) throw new Error('svg'); return r.text(); })
+      .then(svg => new Promise((resolve, reject) => {
         if (cancelled || !container) return;
-        container.innerHTML = `<style>${css}</style><div class="iso" data-theme="light">${svg}</div>`;
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = `${ASSET_BASE}${figure.slug}.css`;
+        // The original page always has its <style> in <head>, parsed before <body> runs any script, so sizes
+        // read via getBoundingClientRect() inside these scripts (e.g. to size a WebGL canvas) are already
+        // correct. Wait for the stylesheet to actually apply before mounting the SVG and running its script,
+        // or those reads happen against pre-CSS (zero/garbage) layout.
+        link.onload = resolve;
+        link.onerror = () => reject(new Error('css'));
+        container.replaceChildren(link);
+      }).then(() => {
+        if (cancelled || !container) return;
+        const stage = document.createElement('div');
+        stage.className = 'iso';
+        stage.dataset.theme = 'light';
+        stage.innerHTML = svg;
+        container.appendChild(stage);
         const script = document.createElement('script');
         script.type = 'module';
         // Cache-bust so reopening the same figure re-executes its top-level setup (modules are cached by URL).
         script.src = `${ASSET_BASE}${figure.slug}.js?open=${Date.now()}`;
         container.appendChild(script);
-      })
+      }))
       .catch(() => { if (!cancelled) setError('No se pudo cargar esta figura. Inténtalo de nuevo.'); });
-    return () => { cancelled = true; if (container) container.innerHTML = ''; };
+    return () => { cancelled = true; if (container) container.replaceChildren(); };
   }, [figure.slug]);
 
   return <div className="an-viewer" role="dialog" aria-modal="true" aria-label={figure.title}>
@@ -131,7 +150,7 @@ function Generator({ configured, onConfigured }) {
     </form>
     {error && <p className="htk-error" role="alert">{error}</p>}
     {figure && <figure className="an-figure">
-      <div className="an-figure-stage" dangerouslySetInnerHTML={{ __html: figure.svg }}
+      <div className="an-figure-stage iso" data-theme="light" dangerouslySetInnerHTML={{ __html: figure.svg }}
         onMouseOver={event => { const g = event.target.closest('.anatomy-module'); if (g) setActive(Number(g.dataset.index)); }}
         onMouseLeave={() => setActive(null)} />
       <figcaption>

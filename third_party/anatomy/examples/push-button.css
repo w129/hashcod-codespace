@@ -111,3 +111,17 @@ html{color-scheme:dark}
 body[data-theme="light"]{color-scheme:light}
 body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:14px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 .iso-page{width:min(650px,100% - 32px);margin:64px auto 96px}
+
+
+/* extra inline style migrated out of push-button.svg (was CSP-blocked as an inline <style> tag) */
+
+.pb-glass{fill:var(--anatomy-paper);fill-opacity:.55;stroke:var(--anatomy-hi);stroke-width:var(--anatomy-weight);vector-effect:non-scaling-stroke;transition:fill .25s var(--anatomy-ease)}
+.pb-glow{opacity:var(--pb-on,0);pointer-events:none;mix-blend-mode:var(--pb-blend,screen)}
+.pb-stop-0{stop-color:var(--pb-glow-0)}.pb-stop-1{stop-color:var(--pb-glow-1)}.pb-stop-2{stop-color:var(--pb-glow-2)}
+.iso{--pb-glow-0:#ffd98a;--pb-glow-1:#ffb84a55;--pb-glow-2:#ff9d2a00;--pb-hot:#ffd98a}
+.iso[data-theme="light"]{--pb-glow-0:#ffcf6a;--pb-glow-1:#ffb84a40;--pb-glow-2:#ff9d2a00;--pb-hot:#e08a12;--pb-blend:multiply}
+.pb-filament{transition:stroke .15s}
+.iso-stage[data-on] .pb-filament{stroke:var(--pb-hot);stroke-width:1.2}
+.iso-stage[data-on] .pb-glass{fill:var(--pb-glow-0);fill-opacity:.35}
+.iso-stage[data-on] .pb-wire .iso-line{stroke:var(--anatomy-lit)}
+.iso-stage{cursor:pointer;touch-action:manipulation}

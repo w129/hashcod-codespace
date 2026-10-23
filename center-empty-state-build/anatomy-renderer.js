@@ -83,6 +83,9 @@ export function buildRackFigure(scene) {
     layout.push({ index: i, label: String(m.label || ''), readout: String(m.readout || ''), cx: center[0], cy: center[1] });
   });
 
-  const svg = k.figureSvg({ width: WIDTH, height: HEIGHT, label: scene.title || 'Figura generada', body: parts.join(''), standalone: 'light', className: 'anatomy-generated' });
+  // standalone:false — no embedded <style> (the platform's CSP has no 'unsafe-inline' for style-src, so a
+  // runtime-injected inline stylesheet is silently dropped). The real ISO_CSS rules are bundled for real into
+  // anatomy-tool.css instead; the caller wraps this SVG in a `.iso` / data-theme="light" element for them to apply.
+  const svg = k.figureSvg({ width: WIDTH, height: HEIGHT, label: scene.title || 'Figura generada', body: parts.join(''), standalone: false, className: 'anatomy-generated' });
   return { svg, layout };
 }

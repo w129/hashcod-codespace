@@ -51,7 +51,7 @@ body{background:var(--oc-bg);color:var(--oc-text);font:13px/1.55 var(--oc-mono)}
 .oc-bar{width:220px;height:3px;background:var(--oc-bg-layer-2);border-radius:2px;overflow:hidden}
 #boot-bar{height:100%;width:0;background:var(--oc-accent);transition:width .2s}
 
-#key{position:absolute;inset:0;background:var(--oc-bg);display:flex;align-items:center;justify-content:center;z-index:6}
+#key{position:absolute;inset:0;background:var(--oc-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:6}
 #key[hidden]{display:none}
 #key-form{width:360px;display:flex;flex-direction:column;gap:10px;background:var(--oc-bg-layer);border:1px solid var(--oc-border);border-radius:10px;padding:20px}
 #key-form p{color:var(--oc-text-muted);font-size:12px;margin:0 0 4px}
@@ -61,6 +61,8 @@ body{background:var(--oc-bg);color:var(--oc-text);font:13px/1.55 var(--oc-mono)}
 #key-go{background:var(--oc-accent);color:#fff;border:0;border-radius:8px;padding:9px;font:13px var(--oc-mono);cursor:pointer}
 #key-error{color:var(--oc-danger);font-size:12px;margin:0}
 #key-error[hidden]{display:none}
+.oc-mcp-hint{margin:14px 20px 0;max-width:320px;color:var(--oc-text-faint);font-size:11px;line-height:1.5;text-align:center}
+.oc-mcp-hint a{color:var(--oc-text-muted)}
 
 .oc-mem-btn{background:none;border:0;cursor:pointer;font-size:14px;line-height:1;padding:2px 4px;border-radius:4px}
 .oc-mem-btn:hover{background:var(--oc-bg-layer-2)}

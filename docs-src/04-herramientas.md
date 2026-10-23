@@ -90,6 +90,10 @@ Herramienta basada en **wheresryan22/anatomy** (MIT). La pestaña **Galería** m
 
 Un agente de ingeniería de software con el diseño real de **anomalyco/opencode**: cabecera de sesión, líneas de herramienta con `*` y `→`, y un modo **Build** en azul. Conecta tu propia clave de API (la misma que Cuaderno de IA, Diagramas, Anatomy o Espacio de agentes) y pide lo que necesites en lenguaje natural; el agente llama a sus propias herramientas (`bash`, `read`, `write`, `edit`, `list`, `glob`, `grep`) para explorarlo, cambiarlo y comprobarlo. Esas herramientas corren en la **misma máquina Linux dentro de tu pestaña** que usa Hashcod Bash (reutiliza su misma imagen ya descargada): ningún comando ni archivo llega a la plataforma. Disponible para cualquier periodo activo, gratis o Pro.
 
+Tiene **memoria persistente** (botón 🧠 de la cabecera): el agente guarda notas entre sesiones con su herramienta `remember`, y tú puedes verlas o editarlas a mano. Los **skills** son procedimientos propios que guardas una vez (nombre, descripción y pasos) y el agente reutiliza con `use_skill` cuando se los pides.
+
+¿Prefieres usar el chat de IA que ya tienes (Claude Desktop, Cursor…) en vez de pegar una clave? Puedes conectarlo sin clave por **MCP**: corre en tu equipo el servidor local [`mcp/hashcod-agent`](https://github.com/w129/hashcod-codespace/tree/main/mcp/hashcod-agent) (el mismo que usa cualquier agente de IA para manejar la plataforma) y pídele que abra OpenCode y escriba en su chat. No se monta ningún servidor nuevo en la plataforma: todo pasa por tu propio navegador.
+
 ## Analizador de PDF
 
 Extrae el contenido de un PDF y puede publicar el resultado en **Files**.

@@ -69,6 +69,7 @@ fs.writeFileSync(path.join(out, 'index.html'), `<!doctype html>
       <p id="key-error" role="alert" hidden></p>
       <button id="key-go" type="submit">Conectar</button>
     </form>
+    <p class="oc-mcp-hint">¿Prefieres usar el chat de IA que ya tienes (Claude Desktop, Cursor…) en vez de pegar una clave aquí? Conéctalo por MCP, sin clave: ejecuta el servidor local de <a href="https://github.com/w129/hashcod-codespace/tree/main/mcp/hashcod-agent" target="_blank" rel="noopener">mcp/hashcod-agent</a> y pídele que abra OpenCode y escriba en su chat. Corre en tu equipo; no expone nada nuevo a internet.</p>
   </div>
   <div id="mem" hidden>
     <div class="oc-mem-panel" role="dialog" aria-modal="true" aria-label="Memoria y Skills">

@@ -52,7 +52,7 @@ fs.writeFileSync(path.join(out, 'index.html'), `<!doctype html>
     <div class="oc-bar"><div id="boot-bar"></div></div>
     <small>Reutiliza la misma imagen de Hashcod Bash (unos 25 MB, en caché tras la primera vez).</small>
   </div>
-  <div id="key">
+  <div id="key" hidden>
     <form id="key-form">
       <p>Conecta tu clave de API (la misma que usas en Cuaderno de IA, Diagramas o Espacio de agentes) para que el agente piense y llame a sus herramientas.</p>
       <label for="key-provider">Proveedor</label>

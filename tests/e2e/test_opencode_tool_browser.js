@@ -69,9 +69,11 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     assert.equal(keyCalls.length, 1, 'the key was validated through the shared pi-agent endpoint');
     assert.equal(keyCalls[0].provider, 'anthropic');
 
-    // Real VM boot (same image as Hashcod Bash: heavy, same generous timeout as its own test).
-    await f.locator('#boot').waitFor({ state: 'hidden', timeout: 240000 });
-    await f.locator('#composer:not([disabled])').waitFor({ timeout: 10000 });
+    // Real VM boot (same image as Hashcod Bash: heavy, same generous timeout as its own test). Waited for
+    // directly on the composer, not on "#boot hidden" — that element starts hidden by its own HTML `hidden`
+    // attribute before any JS runs, so waiting for "hidden" right after load can resolve on that initial
+    // state instead of the real boot finishing.
+    await f.locator('#composer:not([disabled])').waitFor({ timeout: 240000 });
 
     // One real round trip: the agent calls the REAL bash tool, which runs inside the REAL VM; the tool-call
     // line renders in the UI and the model's final text is shown after the VM actually executed the command.
@@ -112,8 +114,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await page.click(slot);
     await page.waitForSelector('#d5OpenCodeTool iframe');
     const f2 = page.frameLocator('#d5OpenCodeTool iframe');
-    await f2.locator('#boot').waitFor({ state: 'hidden', timeout: 240000 });
-    await f2.locator('#composer:not([disabled])').waitFor({ timeout: 10000 });
+    await f2.locator('#composer:not([disabled])').waitFor({ timeout: 240000 });
     await f2.locator('#mem-open').click();
     await f2.locator('#mem-text').waitFor();
     assert.match(await f2.locator('#mem-text').inputValue(), /prefiere respuestas breves/, 'the memory note survives closing and reopening the tool');

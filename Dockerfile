@@ -32,7 +32,8 @@ RUN apt-get update && apt-get install -y \
     util-linux \
     && groupadd -g 10001 l8group \
     && useradd -u 10001 -g l8group -m -d /home/l8user -s /bin/bash l8user \
-    && curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg \
+    && curl -fsSL --connect-timeout 10 --max-time 90 --retry 5 --retry-all-errors --retry-connrefused --retry-delay 3 \
+      https://cli.github.com/packages/githubcli-archive-keyring.gpg \
       | dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg \
     && chmod go+r /usr/share/keyrings/githubcli-archive-keyring.gpg \
     && echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" \
@@ -42,10 +43,12 @@ RUN apt-get update && apt-get install -y \
     && docker-php-ext-install opcache zip curl pdo_pgsql \
     && pecl install apcu \
     && docker-php-ext-enable apcu \
-    && curl -fsSL https://bun.sh/install | bash \
+    && curl -fsSL --connect-timeout 10 --max-time 90 --retry 5 --retry-all-errors --retry-connrefused --retry-delay 3 \
+      https://bun.sh/install | bash \
     && ln -sf /root/.bun/bin/bun /usr/local/bin/bun \
     && ln -sf /root/.bun/bin/bunx /usr/local/bin/bunx \
-    && curl -fsSL "https://caddyserver.com/api/download?os=linux&arch=amd64" -o /usr/local/bin/caddy \
+    && curl -fsSL --connect-timeout 10 --max-time 90 --retry 5 --retry-all-errors --retry-connrefused --retry-delay 3 \
+      "https://caddyserver.com/api/download?os=linux&arch=amd64" -o /usr/local/bin/caddy \
     && chmod +x /usr/local/bin/caddy \
     && python3 -m venv /opt/l8-py \
     && /opt/l8-py/bin/pip install --no-cache-dir --upgrade pip \
@@ -60,7 +63,8 @@ RUN chmod 0755 /usr/local/bin/hashcod-file-vault-totp
 
 # Node.js + agent-browser (control de páginas Google)
 # https://github.com/vercel-labs/agent-browser
-RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
+RUN curl -fsSL --connect-timeout 10 --max-time 90 --retry 5 --retry-all-errors --retry-connrefused --retry-delay 3 \
+      https://deb.nodesource.com/setup_22.x | bash - \
     && apt-get update && apt-get install -y --no-install-recommends nodejs \
     && mkdir -p /opt/agent-browser \
     && cd /opt/agent-browser && npm install agent-browser@^0.34.0 --no-fund --no-audit \

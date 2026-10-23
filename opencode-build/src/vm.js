@@ -55,6 +55,7 @@ export async function startVm(assets, { onOutput, onProgress, memoryMb = 256 } =
   emu.add_listener('serial0-output-byte', byte => { pending.push(byte); if (!scheduled) { scheduled = true; setTimeout(() => { scheduled = false; const chunk = Uint8Array.from(pending); pending = []; onOutput(chunk); }, 8); } });
   await new Promise(resolve => emu.add_listener('emulator-ready', resolve));
   const api = makeApi(emu, snapKey);
+  api.fromSnapshot = !!initial;
   if (initial) emu.serial0_send('\n');
   return api;
 }

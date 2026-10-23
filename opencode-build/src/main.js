@@ -39,6 +39,7 @@ async function boot() {
     });
     executor.bind(vm);
     await executor.run('mkdir -p /workspace && cd /workspace');
+    if (!vm.fromSnapshot) vm.makeSnapshot(); // same quick-start trick as Hashcod Bash: next open restores instead of booting Linux again (fire-and-forget, never blocks opening)
     el.boot.hidden = true;
     return { vm, executor };
   } catch (e) {

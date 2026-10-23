@@ -65,8 +65,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     assert.equal(frame.access, 'same-origin', 'webmcp can read into it (no browser-handoff needed)');
 
     // The VM needs to finish booting (same as a human user) before the composer is enabled.
+    // Same generous VM-boot budget as test_opencode_tool_browser.js / test_bash_vm_browser.js (this sandbox's
+    // boot time is genuinely variable, not just on the direct path).
     let composer = null;
-    for (let i = 0; i < 80; i++) {
+    for (let i = 0; i < 240; i++) {
       view = await exec('hashcod_get_view');
       composer = view.controls.find(c => c.frame === 'OpenCode' && /Pide algo al agente/.test(c.label || ''));
       if (composer && !composer.disabled) break;

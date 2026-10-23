@@ -9,6 +9,14 @@
   var doc = document, body = doc.body;
   if (!body || doc.getElementById('hashcodPlatformIntro')) return;
 
+  // Once dismissed, remember it for the rest of this browser tab's session (sessionStorage, not a cookie:
+  // a fresh visit later still gets the welcome). Without this, the browser's back/forward cache (bfcache)
+  // can restore this page exactly as it looked before the "Entrar" click — overlay undismissed, from the
+  // top — making it look like the welcome "goes back to the start" every time the user navigates back.
+  var SEEN_KEY = 'hashcodPlatformIntroSeen';
+  try { if (!forced && sessionStorage.getItem(SEEN_KEY) === '1') return; } catch (e) { /* storage blocked: always show it */ }
+  function markSeen() { try { sessionStorage.setItem(SEEN_KEY, '1'); } catch (e) { /* ignore */ } }
+
   var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><g transform="scale(10.66667)"><path fill="currentColor" d="M12,2c-5.185,0 -9.448,3.947 -9.95,9h6.95v-3l4,4l-4,4v-3h-6.95c0.502,5.053 4.764,9 9.95,9c5.523,0 10,-4.477 10,-10c0,-5.523 -4.477,-10 -10,-10z"/></g></svg>';
   var current = doc.currentScript, base = current && current.src ? current.src.replace(/components\/platform-intro\.js.*$/, '') : '/';
 
@@ -66,6 +74,7 @@
   function enter() {
     if (leaving) return;
     leaving = true;
+    markSeen();
     root.classList.add('is-leaving');
     var finish = function () {
       if (!root.parentNode) return;

@@ -14,9 +14,19 @@ const base = process.env.OPENCODE_BASE || '/apps/opencode/';
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(path.join(out, 'assets'), { recursive: true });
 
+// The stack-machine (Forth-like) VM: a tiny freestanding C program compiled straight to WebAssembly
+// (stack-vm/build.sh, no emscripten); vm.wasm is committed alongside vm.c (same vendoring pattern as
+// bash-vm-build's BIOS binaries) since the platform's own Docker build has no C toolchain.
+const stackVmBytes = fs.readFileSync(path.join(here, 'stack-vm/vm.wasm'));
+const stackVmHash = crypto.createHash('sha1').update(stackVmBytes).digest('hex').slice(0, 10);
+const stackVmName = `vm-${stackVmHash}.wasm`;
+fs.writeFileSync(path.join(out, 'assets', stackVmName), stackVmBytes);
+const stackVmUrl = `${base}assets/${stackVmName}`;
+
 await build({
   entryPoints: [path.join(here, 'src/main.js')], bundle: true, minify: true, format: 'iife', target: 'es2022', outfile: path.join(out, 'assets/app.js'),
   loader: { '.css': 'css' }, logLevel: 'warning', platform: 'browser', external: [...builtinModules, ...builtinModules.map(m => `node:${m}`)],
+  define: { __STACKVM_WASM_URL__: JSON.stringify(stackVmUrl) },
 });
 
 const hashed = name => { const file = path.join(out, 'assets', name), data = fs.readFileSync(file), stem = name.replace(/\.[^.]+$/, ''), ext = name.replace(/^.*(\.[^.]+)$/, '$1'); const next = `${stem}-${crypto.createHash('sha1').update(data).digest('hex').slice(0, 10)}${ext}`; fs.renameSync(file, path.join(out, 'assets', next)); return next; };

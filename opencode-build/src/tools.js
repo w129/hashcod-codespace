@@ -2,7 +2,10 @@
 // (vm.js + exec.js) instead of a real OS process: same tool names/shape the agent loop expects, same effect
 // on the user's own sandboxed filesystem (/workspace inside the v86 Linux VM), nothing reaches this server.
 // `remember`/`list_skills`/`use_skill` are the agent-facing side of storage.js's Memory + Skills (see there).
+// `stack_eval` runs the Forth-like stack machine (stack-vm/vm.c, a real C program compiled to WebAssembly) —
+// a separate, instant, no-VM-roundtrip engine for arithmetic/logic, alongside (not instead of) real bash.
 import * as storage from './storage.js';
+import { stackEval } from './stackvm.js';
 
 const WORKDIR = '/workspace';
 const resolvePath = p => (!p ? WORKDIR : p.startsWith('/') ? p : `${WORKDIR}/${p}`);
@@ -71,7 +74,13 @@ export function makeTools(executor, vm) {
     return { content: `Procedimiento del skill "${skill.name}":\n${skill.body}` };
   }
 
-  const handlers = { bash, read, write, edit, list, glob, grep, remember, list_skills, use_skill };
+  async function stack_eval({ program }) {
+    if (!program || !String(program).trim()) return { content: 'Falta el programa.', isError: true };
+    const output = await stackEval(program);
+    return { content: output || '(sin salida; usa "." o ".s" para imprimir)' };
+  }
+
+  const handlers = { bash, read, write, edit, list, glob, grep, remember, list_skills, use_skill, stack_eval };
 
   const definitions = [
     { name: 'bash', description: 'Ejecuta un comando de shell real dentro de la máquina Linux del navegador (Bash 5). Usa rutas bajo /workspace.', parameters: { type: 'object', properties: { command: { type: 'string' }, timeout: { type: 'number', description: 'ms, máx 120000' } }, required: ['command'] } },
@@ -84,6 +93,7 @@ export function makeTools(executor, vm) {
     { name: 'remember', description: 'Guarda una nota corta en tu memoria persistente (sobrevive a esta sesión y aparece en las futuras). Úsalo cuando el usuario te corrija algo o te pida que recuerdes una preferencia.', parameters: { type: 'object', properties: { note: { type: 'string' } }, required: ['note'] } },
     { name: 'list_skills', description: 'Lista los skills (formas de trabajar guardadas) que el usuario ya definió.', parameters: { type: 'object', properties: {}, required: [] } },
     { name: 'use_skill', description: 'Trae el procedimiento completo de un skill guardado por su nombre exacto.', parameters: { type: 'object', properties: { name: { type: 'string' } }, required: ['name'] } },
+    { name: 'stack_eval', description: 'Ejecuta un programa en la máquina de pilas estilo Forth (motor en C compilado a WebAssembly, separado de bash e instantáneo: sin arrancar ni esperar la VM). Útil para cálculos y lógica rápidos. Palabras: enteros; + - * / mod; dup drop swap over rot; = < > <>; . .s emit cr space; if ... else ... then; : nombre ... ; para definir palabras nuevas; ( comentario ) y \\ comentario de línea.', parameters: { type: 'object', properties: { program: { type: 'string' } }, required: ['program'] } },
   ];
 
   return { definitions, async call(name, input) { const fn = handlers[name]; if (!fn) return { content: `Herramienta desconocida: ${name}`, isError: true }; try { return await fn(input || {}); } catch (e) { return { content: String(e?.message || e), isError: true }; } } };

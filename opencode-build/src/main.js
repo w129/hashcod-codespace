@@ -2,6 +2,7 @@ import { startVm, bashAssets } from './vm.js';
 import { makeExecutor } from './exec.js';
 import { makeTools } from './tools.js';
 import { makeAgent } from './agent.js';
+import * as storage from './storage.js';
 import './app.css';
 
 const $ = sel => document.querySelector(sel);
@@ -106,4 +107,44 @@ async function sendCurrent() {
   finally { el.send.disabled = false; el.composer.focus(); }
 }
 
+// Memory + Skills panel (storage.js): a plain settings dialog over whatever screen is showing (key form, boot, or chat).
+function wireMemoryPanel() {
+  const panel = $('#mem'), openBtn = $('#mem-open'), closeBtn = $('#mem-close');
+  const tabs = document.querySelectorAll('.oc-mem-tab');
+  const memText = $('#mem-text'), memSave = $('#mem-save'), memClear = $('#mem-clear');
+  const skillList = $('#skill-list'), skillForm = $('#skill-form'), skillName = $('#skill-name'), skillDesc = $('#skill-desc'), skillBody = $('#skill-body');
+  if (!panel || !openBtn) return;
+
+  async function refreshMemory() { memText.value = await storage.getMemory(); }
+  async function refreshSkills() {
+    const skills = await storage.listSkills();
+    skillList.innerHTML = skills.length ? '' : '<li class="oc-mem-hint">(sin skills guardados)</li>';
+    for (const s of skills) {
+      const li = document.createElement('li');
+      li.innerHTML = `<span><b>${esc(s.name)}</b> — ${esc(s.description)}</span>`;
+      const del = document.createElement('button');
+      del.type = 'button'; del.textContent = 'Borrar'; del.addEventListener('click', async () => { await storage.deleteSkill(s.id); refreshSkills(); });
+      li.appendChild(del);
+      skillList.appendChild(li);
+    }
+  }
+
+  openBtn.addEventListener('click', async () => { panel.hidden = false; await refreshMemory(); await refreshSkills(); });
+  closeBtn?.addEventListener('click', () => { panel.hidden = true; });
+  tabs.forEach(tab => tab.addEventListener('click', () => {
+    tabs.forEach(t => t.setAttribute('aria-pressed', String(t === tab)));
+    $('#mem-tab-memory').hidden = tab.dataset.tab !== 'memory';
+    $('#mem-tab-skills').hidden = tab.dataset.tab !== 'skills';
+  }));
+  memSave?.addEventListener('click', async () => { await storage.setMemory(memText.value); });
+  memClear?.addEventListener('click', async () => { if (confirm('¿Borrar toda la memoria guardada?')) { await storage.setMemory(''); memText.value = ''; } });
+  skillForm?.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!skillName.value.trim()) return;
+    try { await storage.saveSkill({ name: skillName.value, description: skillDesc.value, body: skillBody.value }); skillForm.reset(); await refreshSkills(); }
+    catch (e) { alert(e?.message || String(e)); }
+  });
+}
+
+wireMemoryPanel();
 main();

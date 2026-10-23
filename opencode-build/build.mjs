@@ -35,7 +35,7 @@ fs.writeFileSync(path.join(out, 'index.html'), `<!doctype html>
 <div id="oc-root">
   <header class="oc-header">
     <span class="title">OpenCode</span>
-    <span class="stats" id="hdr-tokens"><span>0 tokens</span><span>0% context</span><span>($0.00)</span></span>
+    <span class="stats" id="hdr-tokens"><span>0 tokens</span><span>0% context</span><span>($0.00)</span><button id="mem-open" type="button" class="oc-mem-btn" title="Memoria y Skills">🧠</button></span>
   </header>
   <div id="messages"></div>
   <p id="status" hidden></p>
@@ -69,6 +69,26 @@ fs.writeFileSync(path.join(out, 'index.html'), `<!doctype html>
       <p id="key-error" role="alert" hidden></p>
       <button id="key-go" type="submit">Conectar</button>
     </form>
+  </div>
+  <div id="mem" hidden>
+    <div class="oc-mem-panel" role="dialog" aria-modal="true" aria-label="Memoria y Skills">
+      <header><div class="oc-mem-tabs"><button type="button" class="oc-mem-tab" data-tab="memory" aria-pressed="true">Memoria</button><button type="button" class="oc-mem-tab" data-tab="skills" aria-pressed="false">Skills</button></div><button id="mem-close" type="button" aria-label="Cerrar">×</button></header>
+      <section id="mem-tab-memory" class="oc-mem-section">
+        <p class="oc-mem-hint">Lo que el agente recuerda entre sesiones (lo edita él con la herramienta "remember", o tú aquí).</p>
+        <textarea id="mem-text" rows="10" placeholder="(vacío)"></textarea>
+        <div class="oc-mem-actions"><button id="mem-save" type="button">Guardar</button><button id="mem-clear" type="button" class="oc-mem-danger">Borrar memoria</button></div>
+      </section>
+      <section id="mem-tab-skills" class="oc-mem-section" hidden>
+        <p class="oc-mem-hint">Formas de trabajar guardadas; el agente las usa con "use_skill" cuando las menciones.</p>
+        <ul id="skill-list"></ul>
+        <form id="skill-form">
+          <input id="skill-name" placeholder="Nombre (ej. revisar-pr)" maxlength="60" />
+          <input id="skill-desc" placeholder="Descripción corta" maxlength="160" />
+          <textarea id="skill-body" rows="4" placeholder="Procedimiento completo…"></textarea>
+          <button type="submit">Guardar skill</button>
+        </form>
+      </section>
+    </div>
   </div>
 </div>
 <script src="${base}assets/${jsName}"></script>

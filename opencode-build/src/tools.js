@@ -1,6 +1,8 @@
 // OpenCode's real tool set (https://github.com/anomalyco/opencode), re-implemented here against the browser VM
 // (vm.js + exec.js) instead of a real OS process: same tool names/shape the agent loop expects, same effect
 // on the user's own sandboxed filesystem (/workspace inside the v86 Linux VM), nothing reaches this server.
+// `remember`/`list_skills`/`use_skill` are the agent-facing side of storage.js's Memory + Skills (see there).
+import * as storage from './storage.js';
 
 const WORKDIR = '/workspace';
 const resolvePath = p => (!p ? WORKDIR : p.startsWith('/') ? p : `${WORKDIR}/${p}`);
@@ -51,7 +53,25 @@ export function makeTools(executor, vm) {
     return { content: stdout || '(sin coincidencias)', isError: exitCode !== 1 && exitCode !== 0 };
   }
 
-  const handlers = { bash, read, write, edit, list, glob, grep };
+  async function remember({ note }) {
+    if (!note || !String(note).trim()) return { content: 'Falta qué recordar.', isError: true };
+    const memory = await storage.appendMemory(String(note).trim());
+    return { content: `Guardado en la memoria persistente.\n\nMemoria actual:\n${memory}` };
+  }
+
+  async function list_skills() {
+    const skills = await storage.listSkills();
+    if (!skills.length) return { content: 'No hay skills guardados todavía.' };
+    return { content: skills.map(s => `- ${s.name}: ${s.description}`).join('\n') };
+  }
+
+  async function use_skill({ name }) {
+    const skill = await storage.findSkill(name);
+    if (!skill) return { content: `No existe un skill llamado "${name}".`, isError: true };
+    return { content: `Procedimiento del skill "${skill.name}":\n${skill.body}` };
+  }
+
+  const handlers = { bash, read, write, edit, list, glob, grep, remember, list_skills, use_skill };
 
   const definitions = [
     { name: 'bash', description: 'Ejecuta un comando de shell real dentro de la máquina Linux del navegador (Bash 5). Usa rutas bajo /workspace.', parameters: { type: 'object', properties: { command: { type: 'string' }, timeout: { type: 'number', description: 'ms, máx 120000' } }, required: ['command'] } },
@@ -61,6 +81,9 @@ export function makeTools(executor, vm) {
     { name: 'list', description: 'Lista archivos y carpetas (2 niveles) bajo una ruta del workspace.', parameters: { type: 'object', properties: { path: { type: 'string' } }, required: [] } },
     { name: 'glob', description: 'Busca archivos cuyo nombre coincide con un patrón glob.', parameters: { type: 'object', properties: { pattern: { type: 'string' }, path: { type: 'string' } }, required: ['pattern'] } },
     { name: 'grep', description: 'Busca una expresión regular en los archivos del workspace.', parameters: { type: 'object', properties: { pattern: { type: 'string' }, path: { type: 'string' }, glob: { type: 'string', description: 'filtro de nombre de archivo, ej. "*.js"' } }, required: ['pattern'] } },
+    { name: 'remember', description: 'Guarda una nota corta en tu memoria persistente (sobrevive a esta sesión y aparece en las futuras). Úsalo cuando el usuario te corrija algo o te pida que recuerdes una preferencia.', parameters: { type: 'object', properties: { note: { type: 'string' } }, required: ['note'] } },
+    { name: 'list_skills', description: 'Lista los skills (formas de trabajar guardadas) que el usuario ya definió.', parameters: { type: 'object', properties: {}, required: [] } },
+    { name: 'use_skill', description: 'Trae el procedimiento completo de un skill guardado por su nombre exacto.', parameters: { type: 'object', properties: { name: { type: 'string' } }, required: ['name'] } },
   ];
 
   return { definitions, async call(name, input) { const fn = handlers[name]; if (!fn) return { content: `Herramienta desconocida: ${name}`, isError: true }; try { return await fn(input || {}); } catch (e) { return { content: String(e?.message || e), isError: true }; } } };

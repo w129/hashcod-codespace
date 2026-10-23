@@ -33,14 +33,19 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const keyCalls = [], chatCalls = [];
     await page.route('**/api/pi-agent/status', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, configured }) }));
     await page.route('**/api/pi-agent/key', route => { keyCalls.push(route.request().postDataJSON()); configured = true; route.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, provider: 'anthropic', model: 'claude-sonnet-5-5', expiresAt: Math.floor(Date.now() / 1000) + 1800 }) }); });
-    // One scripted agent turn: a bash tool call, then a final text answer (classic two-round tool loop).
+    // Scripted agent turns: (1) a bash tool call then a final text answer, (2) a remember + use_skill tool
+    // call then a final text answer — see the "Memory + Skills" section below.
     await page.route('**/api/pi-agent/chat', route => {
       const body = route.request().postDataJSON();
       chatCalls.push(body);
       if (chatCalls.length === 1) {
         route.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, text: '', toolCalls: [{ id: 'call_1', name: 'bash', input: { command: 'echo hola-opencode > /workspace/nota.txt; cat /workspace/nota.txt' } }], stop: 'tool', usage: { input: 10, output: 5 } }) });
-      } else {
+      } else if (chatCalls.length === 2) {
         route.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, text: 'Listo: escribí hola-opencode en /workspace/nota.txt.', toolCalls: [], stop: 'end', usage: { input: 20, output: 10 } }) });
+      } else if (chatCalls.length === 3) {
+        route.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, text: '', toolCalls: [{ id: 'call_2', name: 'remember', input: { note: 'prefiere respuestas breves' } }, { id: 'call_3', name: 'use_skill', input: { name: 'saludo' } }], stop: 'tool', usage: { input: 10, output: 5 } }) });
+      } else {
+        route.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, text: 'Anotado y saludo aplicado.', toolCalls: [], stop: 'end', usage: { input: 10, output: 5 } }) });
       }
     });
 
@@ -79,6 +84,41 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     assert.equal(secondTurnResults.role, 'tool');
     assert.match(secondTurnResults.results[0].content, /hola-opencode/, 'the tool result sent back to the model carries the REAL VM output, not a canned string');
     assert.equal(secondTurnResults.results[0].isError, false);
+
+    // Memory + Skills (storage.js, inspired by two Cindy — github.com/makecindy/cindy — ideas, folded into
+    // the system prompt): add a skill through the UI, then have the agent call its own "remember" and
+    // "use_skill" tools and verify BOTH mid-conversation system-prompt updates and cross-reopen persistence.
+    await f.locator('#mem-open').click();
+    await f.locator('.oc-mem-tab[data-tab="skills"]').click();
+    await f.locator('#skill-name').fill('saludo');
+    await f.locator('#skill-desc').fill('cómo saludar');
+    await f.locator('#skill-body').fill('Saluda siempre con un emoji de sol.');
+    await f.locator('#skill-form button[type=submit]').click();
+    await f.locator('#skill-list li:has-text("saludo")').waitFor({ timeout: 5000 });
+    await f.locator('#mem-close').click();
+
+    await f.locator('#composer').fill('recuerda que prefiero respuestas breves y usa el skill saludo');
+    await f.locator('#send').click();
+    await f.locator('.tool-line:has-text("remember")').waitFor({ timeout: 15000 });
+    await f.locator('.tool-line:has-text("use_skill")').waitFor({ timeout: 10000 });
+    await f.locator('.msg--assistant:has-text("Anotado y saludo aplicado")').waitFor({ timeout: 15000 });
+    assert.equal(chatCalls.length, 4, 'four model turns in total across the two sends');
+    assert.match(chatCalls[2].system, /saludo: cómo saludar/, 'the skill added through the UI reached the system prompt of the round that used it');
+    assert.match(chatCalls[3].system, /prefiere respuestas breves/, 'the memory note the agent itself just saved is already in the VERY NEXT round\'s system prompt, mid-conversation');
+
+    // Persistence across a full close/reopen: both the note (from the agent) and the skill (from the UI) survive in this browser's IndexedDB.
+    await page.click('#d5OpenCodeTool .hoc-frame-close');
+    await page.waitForSelector('#d5OpenCodeTool', { state: 'detached' });
+    await page.click(slot);
+    await page.waitForSelector('#d5OpenCodeTool iframe');
+    const f2 = page.frameLocator('#d5OpenCodeTool iframe');
+    await f2.locator('#boot').waitFor({ state: 'hidden', timeout: 240000 });
+    await f2.locator('#composer:not([disabled])').waitFor({ timeout: 10000 });
+    await f2.locator('#mem-open').click();
+    await f2.locator('#mem-text').waitFor();
+    assert.match(await f2.locator('#mem-text').inputValue(), /prefiere respuestas breves/, 'the memory note survives closing and reopening the tool');
+    await f2.locator('.oc-mem-tab[data-tab="skills"]').click();
+    await f2.locator('#skill-list li:has-text("saludo")').waitFor({ timeout: 5000 });
 
     // closing: the frame holds focus (composer), so the close button is used (same as the Hashcod Bash test) rather than Escape.
     await page.click('#d5OpenCodeTool .hoc-frame-close');

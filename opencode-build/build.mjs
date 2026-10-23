@@ -53,7 +53,7 @@ fs.writeFileSync(path.join(out, 'index.html'), `<!doctype html>
     <small>Reutiliza la misma imagen de Hashcod Bash (unos 25 MB, en caché tras la primera vez).</small>
     <p id="model-text" hidden></p>
     <div class="oc-bar" id="model-bar-wrap" hidden><div id="model-bar"></div></div>
-    <small id="model-note" hidden>Modelo de IA local y gratis (Hermes 3, ~2,3 GB la primera vez; luego queda en caché). Más lento y limitado que una clave de API real.</small>
+    <small id="model-note" hidden>Modelo de IA local y gratis (Hermes 2 Pro, ~4 GB la primera vez; luego queda en caché). Más lento y limitado que una clave de API real.</small>
     <button id="model-use-key" type="button" class="oc-mode-link" hidden>Usar mi clave de API en su lugar</button>
   </div>
   <div id="key" hidden>

@@ -1,13 +1,19 @@
-// Free default engine: a small open-weight model (Hermes-3-Llama-3.2-3B, fine-tuned for function/tool
-// calling) running ENTIRELY in the user's browser via WebGPU (@mlc-ai/web-llm, Apache-2.0) — no account, no
-// API key, no cost to the platform or the user. Weaker than a frontier model at real coding tasks; the key
-// form (BYOK, a real provider) stays available as the upgrade path, exactly as the user chose.
+// Free default engine: a small open-weight model (Hermes 2 Pro Mistral 7B) running ENTIRELY in the user's
+// browser via WebGPU (@mlc-ai/web-llm, Apache-2.0) — no account, no API key, no cost to the platform or the
+// user. Weaker than a frontier model at real coding tasks; the key form (BYOK, a real provider) stays
+// available as the upgrade path, exactly as the user chose.
+//
+// web-llm only accepts the `tools` parameter (needed for bash/read/write/...) from a short, hard-coded list
+// of models it has specifically validated for function calling (SUPPORTED_MODELS below, from web-llm's own
+// chat.ts) — every smaller Llama/Qwen instruct build fails at the FIRST request with "not supported for
+// ChatCompletionRequest.tools", not at load time, so this picks the smallest model on THAT list rather than
+// the smallest model overall.
 //
 // The one deliberate exception to this app's same-origin-only network policy: the model's weight shards
 // come from Hugging Face and its compiled WebGPU kernel from the web-llm project's own GitHub releases —
 // both read-only downloads of public model files, never anything the platform serves itself. See
 // opencode-app.php's CSP for the exact allow-listed hosts.
-const MODEL_ID = 'Hermes-3-Llama-3.2-3B-q4f16_1-MLC';
+const MODEL_ID = 'Hermes-2-Pro-Mistral-7B-q4f16_1-MLC';
 
 let enginePromise = null;
 

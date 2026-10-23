@@ -3513,6 +3513,7 @@ require_once __DIR__ . '/hosted-workspace.php';
 require_once __DIR__ . '/constancia.php';
 require_once __DIR__ . '/diagram-design.php';
 require_once __DIR__ . '/notebook-ai.php';
+require_once __DIR__ . '/anatomy-ai.php';
 require_once __DIR__ . '/ai-chat.php';
 require_once __DIR__ . '/opencrypt-gen.php';
 require_once __DIR__ . '/durable-objects.php';
@@ -3557,6 +3558,9 @@ if (function_exists('ddHandleApi') && ddHandleApi($uri)) {
     exit;
 }
 if (function_exists('nbaiHandleApi') && nbaiHandleApi($uri)) {
+    exit;
+}
+if (function_exists('anatomyHandleApi') && anatomyHandleApi($uri)) {
     exit;
 }
 if (function_exists('aiChatHandleApi') && aiChatHandleApi($uri)) {

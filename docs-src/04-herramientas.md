@@ -82,6 +82,10 @@ Cámara con detección de objetos, tabla de registro y grabación.
 
 Una biblioteca de **100 formularios rellenables** de Hashcod, con buscador y vista previa. Están agrupados por categorías: *Cuenta de usuario* (2), *Identidad y llaves* (10), *Consentimientos y políticas* (12), *Autoría y declaraciones* (12), *Modelos, datasets y prompts* (18), *Bitácora y trazabilidad* (12), *Licencias y cesiones* (12), *Verificación y disputas* (12) y *Privacidad, seguridad y auditoría* (10). Se ven en pantalla tal como son y se **descargan en PDF**.
 
+## Anatomy
+
+Herramienta basada en **wheresryan22/anatomy** (MIT). La pestaña **Galería** muestra 7 de las figuras isométricas del proyecto (un indicador de cuadrante, un pulsador, una computadora de escritorio, un gabinete arcade, el motor Raptor 2, un tanque de ondas y un dial de combinación), funcionando con su propio código original: desármalas, arrástralas o escribe en ellas según cada figura. La pestaña **Generador** le pide a una IA (tu propia clave, compartida con Cuaderno de IA y Diagramas) que describa una figura nueva a partir de tu idea; el modelo solo elige etiquetas, colores y conexiones dentro de un formato fijo, y la plataforma la dibuja con la misma geometría isométrica real del proyecto, con lectura al pasar el cursor por cada módulo.
+
 ## Analizador de PDF
 
 Extrae el contenido de un PDF y puede publicar el resultado en **Files**.

@@ -4,8 +4,11 @@
 // `remember`/`list_skills`/`use_skill` are the agent-facing side of storage.js's Memory + Skills (see there).
 // `stack_eval` runs the Forth-like stack machine (stack-vm/vm.c, a real C program compiled to WebAssembly) —
 // a separate, instant, no-VM-roundtrip engine for arithmetic/logic, alongside (not instead of) real bash.
+// `ds_eval` runs gods-vm/main.go — the REAL github.com/emirpasic/gods/v2 stack/queue/list/set/map/heap
+// types, compiled with GOOS=js GOARCH=wasm — for anything better modeled as a named structure than a stack.
 import * as storage from './storage.js';
 import { stackEval } from './stackvm.js';
+import { dsEval } from './godsvm.js';
 
 const WORKDIR = '/workspace';
 const resolvePath = p => (!p ? WORKDIR : p.startsWith('/') ? p : `${WORKDIR}/${p}`);
@@ -80,7 +83,13 @@ export function makeTools(executor, vm) {
     return { content: output || '(sin salida; usa "." o ".s" para imprimir)' };
   }
 
-  const handlers = { bash, read, write, edit, list, glob, grep, remember, list_skills, use_skill, stack_eval };
+  async function ds_eval({ script }) {
+    if (!script || !String(script).trim()) return { content: 'Falta el script.', isError: true };
+    const output = await dsEval(script);
+    return { content: output || '(sin salida)' };
+  }
+
+  const handlers = { bash, read, write, edit, list, glob, grep, remember, list_skills, use_skill, stack_eval, ds_eval };
 
   const definitions = [
     { name: 'bash', description: 'Ejecuta un comando de shell real dentro de la máquina Linux del navegador (Bash 5). Usa rutas bajo /workspace.', parameters: { type: 'object', properties: { command: { type: 'string' }, timeout: { type: 'number', description: 'ms, máx 120000' } }, required: ['command'] } },
@@ -94,6 +103,7 @@ export function makeTools(executor, vm) {
     { name: 'list_skills', description: 'Lista los skills (formas de trabajar guardadas) que el usuario ya definió.', parameters: { type: 'object', properties: {}, required: [] } },
     { name: 'use_skill', description: 'Trae el procedimiento completo de un skill guardado por su nombre exacto.', parameters: { type: 'object', properties: { name: { type: 'string' } }, required: ['name'] } },
     { name: 'stack_eval', description: 'Ejecuta un programa en la máquina de pilas estilo Forth (motor en C compilado a WebAssembly, separado de bash e instantáneo: sin arrancar ni esperar la VM). Útil para cálculos y lógica rápidos. Palabras: enteros; + - * / mod; dup drop swap over rot; = < > <>; . .s emit cr space; if ... else ... then; : nombre ... ; para definir palabras nuevas; ( comentario ) y \\ comentario de línea.', parameters: { type: 'object', properties: { program: { type: 'string' } }, required: ['program'] } },
+    { name: 'ds_eval', description: 'Ejecuta un script sobre estructuras de datos reales de la librería Go emirpasic/gods (pila, cola, lista, conjunto, mapa, montículo binario), compilada a WebAssembly. Instantáneo, separado de bash. Un comando por línea: "stack push <v>" / "stack pop" / "stack peek"; "queue enqueue <v>" / "queue dequeue" / "queue peek"; "list add <v>" / "list get <i>" / "list remove <i>" / "list contains <v>"; "set add <v>" / "set remove <v>" / "set contains <v>"; "map put <k> <v>" / "map get <k>" / "map remove <k>"; "heap push <entero>" / "heap pop" / "heap peek" (min-heap); "values <stack|queue|list|set|map|heap>" imprime toda la estructura. Líneas vacías o con # son comentarios.', parameters: { type: 'object', properties: { script: { type: 'string' } }, required: ['script'] } },
   ];
 
   return { definitions, async call(name, input) { const fn = handlers[name]; if (!fn) return { content: `Herramienta desconocida: ${name}`, isError: true }; try { return await fn(input || {}); } catch (e) { return { content: String(e?.message || e), isError: true }; } } };

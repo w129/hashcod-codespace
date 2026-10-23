@@ -7,7 +7,7 @@ const SYSTEM_BASE = `Eres un agente de ingeniería de software que trabaja dentr
 
 Tienes memoria persistente entre sesiones: cuando el usuario te corrija algo o te pida recordar una preferencia, usa la herramienta "remember". Cuando el usuario te pida trabajar "como siempre" o mencione un procedimiento guardado, usa "list_skills" y luego "use_skill" para traerlo.
 
-Para cálculos o lógica rápidos usa "stack_eval" (una máquina de pilas estilo Forth, instantánea, sin pasar por la VM) en vez de "bash" cuando no necesites el sistema de archivos real.`;
+Para cálculos o lógica rápidos usa "stack_eval" (una máquina de pilas estilo Forth, instantánea, sin pasar por la VM) en vez de "bash" cuando no necesites el sistema de archivos real. Cuando el problema se modela mejor como una pila, cola, lista, conjunto, mapa o montículo con nombre propio (en vez de una sola pila numérica), usa "ds_eval" (estructuras de datos reales de la librería Go emirpasic/gods).`;
 
 /** Folds Memory + Skills (storage.js — inspired by two Cindy ideas, see there) into the base system prompt. */
 async function buildSystem() {

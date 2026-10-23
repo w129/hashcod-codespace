@@ -52,8 +52,8 @@ async function bootVm() {
 }
 
 function toolLine(call) {
-  const glyph = call.name === 'read' ? '→' : call.name === 'stack_eval' ? 'Σ' : '*';
-  const arg = call.input?.command || call.input?.path || call.input?.pattern || call.input?.program || '';
+  const glyph = call.name === 'read' ? '→' : call.name === 'stack_eval' ? 'Σ' : call.name === 'ds_eval' ? '▦' : '*';
+  const arg = call.input?.command || call.input?.path || call.input?.pattern || call.input?.program || call.input?.script || '';
   return `<div class="tool-line"><span class="tool-glyph">${glyph}</span><span class="tool-name">${esc(call.name)}</span>${arg ? `<span class="tool-arg">${esc(String(arg).slice(0, 120))}</span>` : ''}</div>`;
 }
 

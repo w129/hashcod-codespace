@@ -84,4 +84,17 @@ $temporary = tempnam(sys_get_temp_dir(), 'minired-api-'); file_put_contents($tem
 try { miniredReject(fn() => miniredReadUpload(['error' => UPLOAD_ERR_OK, 'size' => 5, 'tmp_name' => $temporary], 100), 'invalid_upload', 'production rejects forged non-upload temp file'); }
 finally { unlink($temporary); }
 miniredReject(fn() => miniredHandle(['path' => '/api/minired/status', 'method' => 'POST'], $bearer, $deps), 'method_not_allowed', 'method bound to route');
+
+$rolesSkills = ['roles' => [['nombre' => 'Arquitecto Cloud', 'comportamiento_a' => 0.8, 'skills' => ['python', 'docker']], ['nombre' => 'Analista', 'skills' => ['sql']]]];
+$train = $request('/api/minired/entrenar-mrn-a01', ['roles_skills' => $rolesSkills, 'epocas' => 300, 'owner' => 'attacker']);
+miniredReject(fn() => miniredHandle($train, $cookie, $deps), 'factory_code_required', 'training requires the factory gate in cookie mode');
+miniredHandle(array_replace($train, ['body' => array_replace($train['body'], ['factory_code' => 'ABCDEF12'])]), $cookie, $deps);
+miniredCheck(end($calls) === ['train_mrn_a01', ['roles_skills' => $rolesSkills, 'epocas' => 300], $uid], 'training payload forwarded without client-chosen owner');
+miniredHandle($train, $bearer, $deps);
+miniredCheck(end($calls) === ['train_mrn_a01', ['roles_skills' => $rolesSkills, 'epocas' => 300], $uid], 'native bearer client can train without the cookie gate');
+foreach ([['epocas' => 9], ['epocas' => 601], ['epocas' => 'x']] as $patch) {
+    miniredReject(fn() => miniredHandle(array_replace($train, ['body' => array_replace($train['body'], $patch)]), $bearer, $deps), 'invalid_epochs', 'epocas bounded to 10-600');
+}
+miniredReject(fn() => miniredHandle(array_replace($train, ['body' => array_replace($train['body'], ['roles_skills' => 'not-an-object'])]), $bearer, $deps), 'invalid_roles_skills', 'roles_skills must be an object');
+miniredReject(fn() => miniredHandle(array_replace($train, ['body' => array_replace($train['body'], ['roles_skills' => ['roles' => [['nombre' => str_repeat('x', 600_000)]]]])]), $bearer, $deps), 'invalid_roles_skills', 'oversized roles_skills rejected before reaching the engine');
 echo "Minired public API checks passed ($checks).\n";

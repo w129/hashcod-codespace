@@ -19,6 +19,7 @@ function miniredRoute(string $path): ?array {
         '/api/minired/feedback' => ['POST', 'feedback'],
         '/api/exportar-yaml-aprendido' => ['GET', 'export'],
         '/api/minired/connection' => ['POST', 'connection'],
+        '/api/minired/entrenar-mrn-a01' => ['POST', 'train_mrn_a01'],
     ];
     return $routes[$path] ?? null;
 }
@@ -27,6 +28,13 @@ function miniredText($value, int $characters): bool {
     if (!is_string($value) || trim($value) === '' || strlen($value) > $characters * 4
         || preg_match('//u', $value) !== 1 || preg_match('/\p{C}/u', $value)) return false;
     return preg_match_all('/./us', trim($value)) <= $characters;
+}
+
+function miniredRolesSkills($value): array {
+    if (!is_array($value)) miniredFail(422, 'invalid_roles_skills', 'roles_skills debe ser un objeto JSON.');
+    $encoded = json_encode($value, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    if (!is_string($encoded) || strlen($encoded) > 512 * 1024) miniredFail(422, 'invalid_roles_skills', 'roles_skills supera el tamaño permitido.');
+    return $value;
 }
 
 function miniredSkills($input): array {
@@ -58,7 +66,7 @@ function miniredHandle(array $request, array $identity, array $dependencies): ar
     if ($operation === 'connection' && $identity['mode'] !== 'cookie') miniredFail(403, 'cookie_session_required', 'Conecta el software desde una sesión de la plataforma.');
     $body = $request['body'] ?? [];
     if (!is_array($body) || array_is_list($body) && $body !== []) miniredFail(400, 'invalid_json', 'Envía un objeto JSON válido.');
-    if (($operation === 'connection' || $operation === 'package') && $identity['mode'] === 'cookie') {
+    if (in_array($operation, ['connection', 'package', 'train_mrn_a01'], true) && $identity['mode'] === 'cookie') {
         $code = $body['factory_code'] ?? '';
         if (!is_string($code) || preg_match('/^[0-9a-fA-F]{8}$/D', $code) !== 1 || !($dependencies['gate'])($code)) miniredFail(403, 'factory_code_required', 'Introduce el código vigente de la fábrica.');
     }
@@ -101,6 +109,11 @@ function miniredHandle(array $request, array $identity, array $dependencies): ar
         $limit = miniredInteger($query['limit'] ?? 100, 1, 500);
         if ($after === null || $limit === null) miniredFail(422, 'invalid_cursor', 'Usa after entero no negativo y limit entre 1 y 500.');
         $payload = ['after' => $after, 'limit' => $limit];
+    } elseif ($operation === 'train_mrn_a01') {
+        $rolesSkills = miniredRolesSkills($body['roles_skills'] ?? null);
+        $epochs = miniredInteger($body['epocas'] ?? 400, 10, 600);
+        if ($epochs === null) miniredFail(422, 'invalid_epochs', 'epocas debe ser un entero entre 10 y 600.');
+        $payload = ['roles_skills' => $rolesSkills, 'epocas' => $epochs];
     }
     $result = ($dependencies['proxy'])($operation, $payload, $identity['uid']);
     $status = $result['status'] ?? 0;
@@ -116,7 +129,7 @@ function miniredHandle(array $request, array $identity, array $dependencies): ar
 
 /** Fixed private peer: caller input can never select its URL or authentication headers. */
 function miniredPrivateProxy(string $operation, ?array $payload, string $owner): array {
-    if (!in_array($operation, ['status', 'package', 'predict', 'feedback', 'export'], true) || !miniredUid($owner) || !function_exists('curl_init')) return ['status' => 0];
+    if (!in_array($operation, ['status', 'package', 'predict', 'feedback', 'export', 'train_mrn_a01'], true) || !miniredUid($owner) || !function_exists('curl_init')) return ['status' => 0];
     $key = trim((string)getenv('HASHCOD_MINIRED_INTERNAL_KEY'));
     if ($key === '') {
         $file = (string)getenv('HASHCOD_MINIRED_INTERNAL_KEY_FILE');
@@ -182,7 +195,7 @@ function miniredApiServe(string $bootstrapSyncPath = ''): void {
         $route = miniredRoute($path);
         if ($route[0] !== $method) { header('Allow: ' . $route[0]); miniredFail(405, 'method_not_allowed', 'Método no permitido.'); }
         $ip = securityClientIp();
-        $ipRate = securityRateAllowSliding('minired_ip_' . $route[1], $route[1] === 'package' ? 10 : 120, 60, $ip);
+        $ipRate = securityRateAllowSliding('minired_ip_' . $route[1], in_array($route[1], ['package', 'train_mrn_a01'], true) ? 10 : 120, 60, $ip);
         if (!$ipRate['allowed']) miniredFail(429, 'rate_limited', 'Demasiadas solicitudes. Espera un minuto.');
         $origin = miniredExpectedOrigin($_SERVER);
         if ($origin === null) miniredFail(403, 'origin_rejected', 'El origen de la solicitud no es válido.');
@@ -199,7 +212,7 @@ function miniredApiServe(string $bootstrapSyncPath = ''): void {
             $identity = ['uid' => $session['uid'], 'mode' => 'cookie', 'session' => $session, 'period' => platformPeriodData(),
                 'host' => mldsaHost(), 'origin' => $origin, 'policy' => POLICY_CONSENT_VERSION];
         }
-        $ownerRate = securityRateAllowSliding('minired_owner_' . $route[1], $route[1] === 'package' ? 8 : 100, 60, 'owner:' . $identity['uid']);
+        $ownerRate = securityRateAllowSliding('minired_owner_' . $route[1], in_array($route[1], ['package', 'train_mrn_a01'], true) ? 8 : 100, 60, 'owner:' . $identity['uid']);
         if (!$ownerRate['allowed']) miniredFail(429, 'rate_limited', 'Demasiadas solicitudes para esta cuenta. Espera un minuto.');
         $contentLength = $_SERVER['CONTENT_LENGTH'] ?? '0';
         $maximum = $route[1] === 'package' ? 10 * 1024 * 1024 : 2 * 1024 * 1024;

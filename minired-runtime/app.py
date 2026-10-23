@@ -15,6 +15,7 @@ from starlette.exceptions import HTTPException
 import yaml
 
 from engine import MAX_EXPORT_BYTES, MAX_MODEL_BYTES, MiniredError, Runtime
+from mrn_a01 import MAX_EPOCHS, build_mrn_a01
 from store import Store
 
 
@@ -42,7 +43,12 @@ class PrivateBoundary:
         except (ValueError, UnicodeError):
             return await error_response("invalid_owner", "Falta una cuenta válida.", 401)(scope, receive, send)
         scope.setdefault("state", {})["owner"] = owner
-        maximum = 12 * 1024 * 1024 if scope["path"] == "/internal/minired/package" else 768 * 1024
+        if scope["path"] == "/internal/minired/package":
+            maximum = 12 * 1024 * 1024
+        elif scope["path"] == "/internal/minired/mrn-a01/entrenar":
+            maximum = 2 * 1024 * 1024
+        else:
+            maximum = 768 * 1024
         lengths = [value for key, value in headers if key.lower() == b"content-length"]
         try:
             if len(lengths) > 1 or (lengths and (int(lengths[0]) < 0 or int(lengths[0]) > maximum)):
@@ -96,6 +102,11 @@ class Skills(Payload):
 
     def values(self):
         return self.skills_usuario if self.skills_usuario is not None else self.skills
+
+
+class MrnA01Training(Payload):
+    roles_skills: dict
+    epocas: int = Field(400, ge=10, le=MAX_EPOCHS)
 
 
 class Feedback(Payload):
@@ -180,6 +191,12 @@ def create_app(store=None, key=None):
     @application.post("/internal/minired/predict")
     def predict(data: Skills, request: Request):
         return request.app.state.runtime.predict(request.state.owner, data.values())
+
+    @application.post("/internal/minired/mrn-a01/entrenar")
+    def entrenar_mrn_a01(data: MrnA01Training, request: Request):
+        onnx_bytes, metadata, audit, history = build_mrn_a01(data.roles_skills, epochs=data.epocas)
+        result = request.app.state.runtime.publish(request.state.owner, onnx_bytes, metadata)
+        return {**result, "auditoria_dedicacion": audit, "historial_entrenamiento": history}
 
     @application.post("/internal/minired/feedback")
     def feedback(data: Feedback, request: Request):

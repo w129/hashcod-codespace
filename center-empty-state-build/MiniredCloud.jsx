@@ -1,11 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { stringify } from 'yaml';
-import { Cloud, Upload, ArrowUpRight, Check, Download, Link, RefreshCw } from 'lucide-react';
+import { Cloud, Upload, ArrowUpRight, Check, Download, Link, RefreshCw, Brain, Plus, Trash2 } from 'lucide-react';
 import './minired-cloud.css';
 
 const splitSkills = value => [...new Set(value.split(/[,;\n]/).map(skill => skill.trim()).filter(Boolean))];
 const normalizeCode = value => value.toUpperCase().replace(/[^A-F0-9]/g, '').slice(0, 8);
 const jsonPost = body => ({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+const emptyRole = () => ({ nombre: '', comportamiento_a: 0.7, skills: '' });
 
 async function request(path, options = {}, signal) {
   let response;
@@ -33,6 +34,8 @@ export default function MiniredCloud() {
   const [connection, setConnection] = useState(null);
   const [busy, setBusy] = useState({});
   const [messages, setMessages] = useState({});
+  const [trainRoles, setTrainRoles] = useState([emptyRole(), emptyRole()]);
+  const [trainResult, setTrainResult] = useState(null);
   const alive = useRef(true);
   const controllers = useRef(new Set());
 
@@ -135,6 +138,27 @@ export default function MiniredCloud() {
     catch { setMessages(previous => ({ ...previous, connection: { error: true, text: 'No se pudo copiar. Selecciona el token y cópialo manualmente.' } })); }
   }
 
+  function updateTrainRole(index, field, value) {
+    setTrainRoles(previous => previous.map((role, i) => (i === index ? { ...role, [field]: value } : role)));
+  }
+  function addTrainRole() { setTrainRoles(previous => [...previous, emptyRole()]); }
+  function removeTrainRole(index) { setTrainRoles(previous => previous.filter((_, i) => i !== index)); }
+  const trainRolesValid = trainRoles.length >= 2 && trainRoles.every(role => role.nombre.trim() && splitSkills(role.skills).length > 0);
+
+  function train(event) {
+    event.preventDefault(); if (!trainRolesValid || busy.train) return;
+    const roles = trainRoles.map(role => ({
+      nombre: role.nombre.trim(), comportamiento_a: Number(role.comportamiento_a),
+      skills: splitSkills(role.skills),
+    }));
+    run('train', async signal => {
+      const data = await request('/api/minired/entrenar-mrn-a01', jsonPost({ roles_skills: { roles }, epocas: 400 }), signal);
+      if (!alive.current) return;
+      setModel(data); setTrainResult(data); setStatusError('');
+      setMessages(previous => ({ ...previous, train: { text: 'Minired mrn A-01 entrenada y publicada. Ya está activa.' } }));
+    });
+  }
+
   return <div className="mnc" id="hhf-cloud-panel" role="tabpanel" aria-labelledby="hhf-cloud-tab">
     <div className="mnc-intro"><div><span className="mnc-eyebrow">OBLIVIOUS ↔ HASHCOD</span><h3>Tu minired, en la nube.</h3><p>Publica desde tu equipo, consulta roles en vivo y devuelve lo aprendido a tu editor local.</p></div><Cloud size={34} aria-hidden="true" /></div>
     <section className="mnc-status" aria-label="Estado del modelo">
@@ -144,6 +168,19 @@ export default function MiniredCloud() {
     </section>
     <Message error>{statusError}</Message>{notice('status')}
     <div className="mnc-grid">
+      <section className="mnc-card mnc-card--wide"><span className="mnc-step">00 / FABRICAR</span><h4><Brain size={18} />Entrena una mrn A-01</h4><p>Define roles y sus skills. La fábrica entrena la topología receptora (4 fases de entrada, 21 de transporte) con backprop real y publica el paquete ONNX directamente, sin pasar por Oblivious.</p>
+        <form onSubmit={train}>
+          {trainRoles.map((role, index) => <div className="mnc-role-row" key={index}>
+            <input placeholder="Nombre del rol" value={role.nombre} onChange={event => updateTrainRole(index, 'nombre', event.target.value)} maxLength={200} />
+            <input type="number" min={0} max={1} step={0.05} value={role.comportamiento_a} onChange={event => updateTrainRole(index, 'comportamiento_a', event.target.value)} title="comportamiento_a" />
+            <input placeholder="skills: python, docker, aws" value={role.skills} onChange={event => updateTrainRole(index, 'skills', event.target.value)} />
+            <button type="button" className="mnc-icon" aria-label="Eliminar rol" disabled={trainRoles.length <= 2} onClick={() => removeTrainRole(index)}><Trash2 size={14} /></button>
+          </div>)}
+          <button type="button" className="mnc-button mnc-button--secondary" onClick={addTrainRole}><Plus size={15} />Añadir rol</button>
+          <button className="mnc-button" disabled={!trainRolesValid || busy.train}>{busy.train ? 'Entrenando 4+21 fases…' : 'Entrenar y publicar'}<Brain size={15} /></button>
+        </form>{notice('train')}
+        {trainResult?.auditoria_dedicacion && <div className="mnc-audit"><span>DEDICACIÓN DE LAS 21 FASES DE TRANSPORTE</span>{trainResult.auditoria_dedicacion.fases_transporte.map(fase => <div className="mnc-audit-row" key={fase.fase}><span>{String(fase.fase).padStart(2, '0')}. {fase.origen} → {fase.destino}{fase.receptor ? ' ★' : ''}</span><div className="mnc-audit-bar"><div style={{ width: `${(fase.dedicacion * 100).toFixed(1)}%` }} /></div><b>{(fase.dedicacion * 100).toFixed(1)}%</b></div>)}</div>}
+      </section>
       <section className="mnc-card"><span className="mnc-step">01 / CONECTAR</span><h4><Link size={18} />Conecta tu software local</h4><p>Usa el código vigente de <strong>Admin → Seguridad</strong>. El token dura 15 minutos y solo permanece en esta ventana.</p>
         <form onSubmit={connect}><label className="mnc-label" htmlFor="mnc-code">Código de fábrica</label><input id="mnc-code" value={code.length > 4 ? `${code.slice(0, 4)}-${code.slice(4)}` : code} onChange={event => setCode(normalizeCode(event.target.value))} autoComplete="off" spellCheck={false} placeholder="ABCD-1234" />
           <button className="mnc-button" disabled={!validCode || busy.connection}>{busy.connection ? 'Conectando…' : 'Generar conexión temporal'}<ArrowUpRight size={15} /></button></form>

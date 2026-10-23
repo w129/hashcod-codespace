@@ -41,6 +41,14 @@ async function main() {
         break;
       case '/api/predecir-rol': data = { ok: true, prediction_id: 'p1', version: descriptor.version, rol_recomendado: 'Arquitecto Cloud', afinidad: .92, porcentaje_afinidad: 92, skills_reconocidas: ['python', 'docker'], skills_desconocidas: ['desconocida'], scores: [{ rol: 'Arquitecto Cloud', afinidad: .92 }] }; break;
       case '/api/minired/feedback': data = { ok: true, observation_id: 2 }; break;
+      case '/api/minired/entrenar-mrn-a01':
+        descriptor = { ...descriptor, version: 'version-trained', roles: ['Arquitecto Cloud', 'Analista'] };
+        data = {
+          ...descriptor,
+          auditoria_dedicacion: { fases_transporte: [{ fase: 1, origen: 'N_IZQ_SUP', destino: 'R_SUP', dedicacion: 0.734, receptor: true }] },
+          historial_entrenamiento: [{ epoca: 400, perdida: 0.02, precision: 1 }],
+        };
+        break;
       case '/api/minired/connection': { const now = Math.floor(Date.now() / 1000); data = { ok: true, token: 'ephemeral-test-token', expires_at: new Date((now + 900) * 1000).toISOString(), server_now: now, expires_in: 900, base_url: 'https://hashcod.test' }; break; }
       case '/api/exportar-yaml-aprendido': {
         const after = Number(url.searchParams.get('after'));
@@ -107,6 +115,19 @@ async function main() {
     failStatus = true; await page.getByRole('button', { name: 'Actualizar estado' }).click();
     await page.getByRole('alert').filter({ hasText: 'temporalmente' }).waitFor();
     assert.equal(await page.getByText('version-2', { exact: true }).count(), 1);
+    const roleRows = page.locator('.mnc-role-row');
+    await roleRows.nth(0).locator('input[placeholder="Nombre del rol"]').fill('Arquitecto Cloud');
+    await roleRows.nth(0).locator('input[placeholder^="skills"]').fill('python, docker, aws');
+    await roleRows.nth(1).locator('input[placeholder="Nombre del rol"]').fill('Analista');
+    await roleRows.nth(1).locator('input[placeholder^="skills"]').fill('sql, python');
+    await page.getByRole('button', { name: 'Entrenar y publicar', exact: true }).click();
+    await page.getByText('entrenada y publicada', { exact: false }).waitFor();
+    const trained = JSON.parse(requests.find(request => request.path === '/api/minired/entrenar-mrn-a01').body);
+    assert.deepEqual(trained.roles_skills.roles.map(role => role.nombre), ['Arquitecto Cloud', 'Analista']);
+    assert.deepEqual(trained.roles_skills.roles[0].skills, ['python', 'docker', 'aws']);
+    assert.equal(trained.epocas, 400);
+    await page.getByText('N_IZQ_SUP → R_SUP', { exact: false }).waitFor();
+    assert.match(await page.locator('.mnc-audit').innerText(), /73\.4%/);
     await page.setViewportSize({ width: 390, height: 844 });
     assert.equal(await page.locator('.mnc').evaluate(element => element.scrollWidth <= element.clientWidth + 1), true, 'Mobile cloud panel has no horizontal overflow');
     await designTab.click(); await page.getByRole('tab', { name: 'Minired en la nube' }).click();
@@ -115,7 +136,7 @@ async function main() {
     assert.equal(await page.evaluate(() => document.body.style.overflow), '', 'Closing modal restores body scrolling');
     assert.deepEqual(errors, []);
     assert.equal(requests.some(request => request.query.includes('ephemeral-test-token')), false);
-    console.log('PASS: actual gated factory tabs; atomic upload success/failure; inference; correction/profile feedback; complete single-document YAML and cursor errors; clock-skew-safe memory-only token; keyboard, Escape, and mobile layout.');
+    console.log('PASS: actual gated factory tabs; atomic upload success/failure; inference; correction/profile feedback; mrn A-01 training+publish and dedication audit; complete single-document YAML and cursor errors; clock-skew-safe memory-only token; keyboard, Escape, and mobile layout.');
   } finally { if (browser) await browser.close(); await new Promise(resolve => server.close(resolve)); fs.rmSync(temporary, { recursive: true, force: true }); }
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

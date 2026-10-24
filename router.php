@@ -71,6 +71,14 @@ if ($bootstrapSyncPath === '/api/platform-visits') {
     require __DIR__ . '/platform-visits-api.php';
     exit;
 }
+if ($bootstrapSyncPath === '/api/platform-raas') {
+    // RaaS pay-per-click pricing (EntryCheckout's RaaS tab, the activity graph's breakdown): reads the
+    // same visitor cookie platform-visits issues, reachable before any period exists so the running
+    // total is visible even while deciding whether to pay.
+    $_SERVER['REQUEST_URI'] = '/api/admin-device/status';
+    require __DIR__ . '/platform-raas-api.php';
+    exit;
+}
 // Only entrance proofs and runtime security configuration may precede selection.
 $periodBootstrapRoute = in_array($bootstrapSyncPath, ['/api/code-access', '/api/mldsa-access', '/api/pqc-actions', '/api/admin-device/status', '/api/admin-device/key-challenge', '/api/admin-device/key', '/api/admin/user-stats', '/api/admin/accounts', '/api/admin/account-delete', '/api/admin/sessions', '/api/admin/pro-grant', '/api/admin/pro-revoke', '/api/admin/ai-requests', '/api/admin/ai-request-decide', '/api/admin/factory-gate', '/api/ai-access', '/api/ai-access/request', '/api/ai-access/status', '/api/cloudflare/turnstile/config', '/api/hashcod-builder-review'], true)   // the builder's review link is its own credential: no platform period
     // Public verification of printed constancias (QR / hcod verify) must work for anyone, without a platform period.

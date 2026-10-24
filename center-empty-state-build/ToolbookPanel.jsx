@@ -22,6 +22,17 @@ const SLOTS = Array.from({ length: 16 }, (_, i) => `${Math.floor(i / 4) + 1}-${(
 
 export const TOOLBOOK_EVENT = 'hashcod:toolbook-slots';
 
+// RaaS pay-per-use: US$0.67 per real Toolbook action, recorded only when the click actually opens a
+// tool (the caller passes `toolsActive`) — a click that only shows the "Pro required" prompt never
+// counts. Fire-and-forget: a failed request just means that one click isn't billed, nothing breaks.
+function recordBillableClick(button) {
+  fetch('/api/platform-raas', {
+    method: 'POST', credentials: 'same-origin', cache: 'no-store',
+    headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+    body: JSON.stringify({ button }),
+  }).catch(() => { /* this click's cost is simply not recorded */ });
+}
+
 // Tools built into the Toolbook: they fill their slot themselves and open on click through `event`.
 export const TOOLS = {
   '1-1': { label: 'Cuaderno de IA', Icon: NotebookIcon, event: 'hashcod:notebook-open' },
@@ -65,7 +76,7 @@ function Bracket({ corner }) {
   return <span className={`htb-bracket htb-bracket--${corner}`} aria-hidden="true" />;
 }
 
-export default function ToolbookPanel() {
+export default function ToolbookPanel({ toolsActive = false }) {
   const external = useToolbookFilled();
   const filled = SLOTS.filter(id => TOOLS[id] || external.includes(id));
   const percent = Math.round((filled.length / SLOTS.length) * 100);
@@ -91,7 +102,7 @@ export default function ToolbookPanel() {
             return <li key={id}>{tool
               ? <button type="button" className="htb-slot htb-slot--tool" data-slot={id} data-filled={state} aria-label={`Abrir ${tool.label}`} title={tool.label}
                 onPointerEnter={tool.warm} onFocus={tool.warm} onTouchStart={tool.warm}
-                onClick={() => window.dispatchEvent(new CustomEvent(tool.event))}><span className="htb-ring"><tool.Icon /></span></button>
+                onClick={() => { if (toolsActive) recordBillableClick(id); window.dispatchEvent(new CustomEvent(tool.event)); }}><span className="htb-ring"><tool.Icon /></span></button>
               : <span className="htb-slot" data-slot={id} data-filled={state}><span className="htb-ring" /></span>}</li>;
           })}
         </ul>

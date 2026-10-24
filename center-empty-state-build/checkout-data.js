@@ -8,6 +8,11 @@ export function formatCedula(value) {
 // Yearly is twelve months with the existing 20% annual discount. No separate fees apply.
 export const PLAN_PRICES = Object.freeze({ monthly: 20, yearly: 192 });
 
+// RaaS: pay per real Toolbook action instead of a fixed monthly/yearly price. US$0.67 per billable
+// click, counted server-side (platform-raas-lib.php) only when the click actually opened a tool —
+// mirrored here only for display; the real count always comes from the server.
+export const RAAS_RATE = 0.67;
+
 export function formatUsd(value, decimals = 0) {
   return 'US$' + Number(value).toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
 }
@@ -58,16 +63,32 @@ function partnerLine(partner, value) {
   return `Descuento ${what} (${rate * 100}%): solicitado, pendiente de verificar en ${partner.verifyWhere}`;
 }
 
-/** @param partners {Object} partner key -> true (flat partner) or a plan key (tiered partner), e.g. {railway: true, elevenlabs: 'creator'}. */
-export function checkoutOrder({ yearly = false, rd = true, cedula = '', fiscal = false, reference = '', partners = {} } = {}) {
+/**
+ * @param partners {Object} partner key -> true (flat partner) or a plan key (tiered partner), e.g. {railway: true, elevenlabs: 'creator'}.
+ * @param raas {Object|null} the server's current-month RaaS summary ({month, rate, items, totalClicks, totalUsd}) when the RaaS tab is
+ *   selected, or null otherwise. RaaS is usage billing, not a subscription: affiliate discounts don't apply to it.
+ */
+export function checkoutOrder({ yearly = false, raas = null, rd = true, cedula = '', fiscal = false, reference = '', partners = {} } = {}) {
   const identity = formatCedula(cedula);
-  const plan = yearly ? PLAN_PRICES.yearly : PLAN_PRICES.monthly;
-  const active = AFFILIATE_PARTNERS.filter(p => partners[p.key] && partnerDiscount(p, partners[p.key]) > 0);
+  const plan = raas ? raas.totalUsd : (yearly ? PLAN_PRICES.yearly : PLAN_PRICES.monthly);
+  const active = raas ? [] : AFFILIATE_PARTNERS.filter(p => partners[p.key] && partnerDiscount(p, partners[p.key]) > 0);
   const discountRate = active.reduce((sum, p) => sum + partnerDiscount(p, partners[p.key]), 0);
   const total = discountRate > 0 ? Math.round(plan * (1 - discountRate) * 100) / 100 : plan;
   const planAmount = formatUsd(plan, 2), amount = formatUsd(total, 2);
-  const valid = !rd || identity.replace(/\D/g, '').length === 11;
-  const message = [
+  const identityOk = !rd || identity.replace(/\D/g, '').length === 11;
+  const valid = raas ? identityOk && raas.totalClicks > 0 : identityOk;
+  const message = raas ? [
+    'Hola, quiero pagar mi consumo de Hashcod RaaS (pago por uso).',
+    `Mes: ${raas.month}`,
+    `Tarifa: ${formatUsd(raas.rate, 2)} por acción`,
+    ...raas.items.map(i => `${i.label}: ${i.count} × ${formatUsd(raas.rate, 2)} = ${formatUsd(i.usd, 2)}`),
+    `Total de acciones: ${raas.totalClicks}`,
+    `Total: ${amount}`,
+    `País de facturación: ${rd ? 'República Dominicana' : 'Otro país'}`,
+    ...(rd && identity ? [`Cédula: ${identity}`] : []),
+    `Comprobante fiscal: ${fiscal ? 'Sí' : 'No'}`,
+    ...(reference ? [`Referencia de activación: ${reference}`] : []),
+  ].join('\n') : [
     'Hola, quiero suscribirme a Hashcod Pro.',
     `Plan: ${yearly ? 'Anual' : 'Mensual'}`,
     `Período: ${yearly ? '1 año' : '1 mes'}`,
@@ -82,7 +103,12 @@ export function checkoutOrder({ yearly = false, rd = true, cedula = '', fiscal =
     `Comprobante fiscal: ${fiscal ? 'Sí' : 'No'}`,
     ...(reference ? [`Referencia de activación: ${reference}`] : []),
   ].join('\n');
-  return { amount, planAmount, total, valid, partners: Object.fromEntries(active.map(p => [p.key, partners[p.key]])), href: valid ? `https://wa.me/18294721257?text=${encodeURIComponent(message)}` : undefined };
+  return {
+    amount, planAmount, total, valid,
+    partners: Object.fromEntries(active.map(p => [p.key, partners[p.key]])),
+    raasItems: raas ? raas.items : [],
+    href: valid ? `https://wa.me/18294721257?text=${encodeURIComponent(message)}` : undefined,
+  };
 }
 
 const REFERENCE = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;

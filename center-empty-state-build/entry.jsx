@@ -2130,7 +2130,7 @@ function CenterWorkspaceEmptyState() {
 
       <div className="hashcod-workspace-recommendation">
         <PlatformPeriod />
-        <ToolbookPanel />
+        <ToolbookPanel toolsActive={tools} />
         <RequestFlowchart />
         <Career4 />
       </div>

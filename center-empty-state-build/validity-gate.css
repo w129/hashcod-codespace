@@ -16,10 +16,6 @@
 
 .hvg-stage .sbi-root {
   line-height: 1.15;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+  font-family: Inter, 'IBM Plex Sans', ui-sans-serif, sans-serif;
   font-size: clamp(28px, 6vw, 72px) !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hvg-stage .sbi-root span { transition: none !important; }
 }

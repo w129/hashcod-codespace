@@ -54,7 +54,7 @@ async function withinViewport(page, selector) {
       assert.equal(await page.locator('#d5PreviewPolicyFooter a').count(), 1, 'the policy must be linked once, inside the checkbox label');
       assert.equal(await page.locator('#d5PreviewPolicyFooter').evaluate(n => n.innerText.replace(/\s+/g, ' ').trim().startsWith('Acepto los términos de la Use and Privacy Policy')), true, 'only the checkbox row remains');
       assert.equal(await page.locator('main').evaluate(n => n.inert), true, 'the platform must be inert before acceptance');
-      assert.equal(await page.getByRole('button', { name: 'Open Hatch' }).click({ timeout: 1500 }).then(() => false, () => true), true, 'nothing may be clicked before acceptance');
+      assert.equal(await page.getByRole('button', { name: 'Hashcod Command' }).click({ timeout: 1500 }).then(() => false, () => true), true, 'nothing may be clicked before acceptance');
       await withinViewport(page, '#d5PreviewPolicyFooter');
       await page.locator('#hpc-consent').click();
       await page.waitForFunction(() => document.body.dataset.hashcodPolicyConsent === '1');

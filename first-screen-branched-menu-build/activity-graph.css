@@ -86,3 +86,32 @@
 .v-activity-raas-total strong {
   font-size: 14px;
 }
+
+.v-invite-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid #0a0a0a;
+  border-radius: 10px;
+  background: #0a0a0a;
+  color: #fff;
+  font: 500 13px/1 inherit;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.v-invite-button:hover:not(:disabled) { background: #262626; }
+.v-invite-button:disabled { opacity: 0.6; cursor: wait; }
+
+.v-invite-status {
+  margin: 0;
+  font-size: 11px;
+  color: #166534;
+}
+
+.v-invite-status[data-error] {
+  color: #b91c1c;
+}

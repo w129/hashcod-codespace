@@ -5,6 +5,7 @@ import BranchedMenu from './BranchedMenu';
 import { ActivityGraph } from './ActivityGraph';
 import { recordPlatformVisit } from './lib/platform-visits';
 import { fetchRaasSummary } from './lib/platform-raas';
+import { fetchSubscriptionStatus } from './lib/platform-subscription';
 import './activity-graph.css';
 
 const FaqIcon = (
@@ -77,9 +78,30 @@ const DocumentsIcon = (
   </svg>
 );
 
+// Next to "Inicio": "Prueba" while the free trial month is active, "Suscripción" once Hashcod Pro is
+// paid, nothing otherwise (free mode with neither). Reads the same /api/platform-period the checkout
+// itself polls, independently — this is a different bundle, not shared state.
+function SubscriptionBadge() {
+  const [status, setStatus] = React.useState(null);
+  React.useEffect(() => {
+    let live = true;
+    const read = () => fetchSubscriptionStatus().then(s => { if (live && s) setStatus(s); });
+    read();
+    const poll = setInterval(read, 60000);
+    return () => { live = false; clearInterval(poll); };
+  }, []);
+  if (!status || (!status.pro && !status.trial)) return null;
+  return (
+    <span className={`bm-badge bm-badge--${status.pro ? 'subscription' : 'trial'}`}>
+      {status.pro ? 'Suscripción' : 'Prueba'}
+    </span>
+  );
+}
+
 const items = [
   {
     label: 'Inicio',
+    badge: <SubscriptionBadge />,
     children: [
       { value: 'faq', label: 'FAQ', icon: FaqIcon },
       { value: 'card', label: 'Card', icon: CardIcon },

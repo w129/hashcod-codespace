@@ -238,7 +238,12 @@ function build(){
     if(k)pad.appendChild(k);else{var s=doc.createElement('span');s.className='hkm-gap';s.setAttribute('aria-hidden','true');pad.appendChild(s);}
   });
   caption=doc.createElement('p');caption.className='hkm-cap';caption.setAttribute('role','status');caption.textContent='F2: activar mouse';
-  root.appendChild(top);root.appendChild(pad);root.appendChild(caption);
+  var cloud=doc.createElement('button');
+  cloud.type='button';cloud.id='hashcodCloudLauncher';cloud.className='hkm-cloud';
+  cloud.setAttribute('aria-label','Abrir Hashcod Cloud');cloud.title='Hashcod Cloud';
+  cloud.innerHTML='<svg viewBox="0 0 255 255" aria-hidden="true" focusable="false"><path d="M209.052,90.358c-10.854-35.799-43.671-60.366-81.553-60.366c-18.328,0-35.641,5.671-50.303,16.438c-5.288-1.066-10.679-1.605-16.072-1.605c-19.712,0-38.369,7.349-53.955,21.252l9.984,11.193c1.202-1.072,2.425-2.079,3.657-3.053c12.078-9.544,25.614-14.393,40.313-14.393c5.398,0,10.793,0.663,16.035,1.97l3.603,0.899l2.899-2.321c12.567-10.062,27.727-15.38,43.838-15.38c32.671,0,60.771,22.171,68.333,53.916l1.27,5.331l5.465,0.41c20.99,1.571,37.433,19.307,37.433,40.375c0,22.334-18.17,40.504-40.504,40.504h-24.058v-44.701h8.762v-15H70.8v15h8.762v44.701H64.306C37.118,185.528,15,163.409,15,136.221c0-28.633,21.122-52.823,46.124-52.823c14.289,0,27.556,7.14,35.487,19.1l12.5-8.291c-10.718-16.16-28.657-25.809-47.987-25.809c-10.664,0-20.914,3.087-29.985,8.858c-4.906,3.12-9.474,7.014-13.563,11.656C6.242,101.781,0,118.582,0,136.221c0,35.459,28.848,64.308,64.306,64.308h15.256v24.479h95.877v-24.479h24.058c30.605,0,55.504-24.899,55.504-55.504C255,117.972,235.214,94.929,209.052,90.358z M160.439,210.008H94.562v-69.071h65.877V210.008z M82.255,107.712l-12.488,8.311c-1.945-2.924-5.177-4.67-8.643-4.67c-3.467,0-6.699,1.746-8.645,4.67l-12.488-8.311c4.734-7.113,12.634-11.359,21.133-11.359C69.622,96.353,77.521,100.599,82.255,107.712z M148.633,159.617h-42.266v-12h42.266V159.617z M148.633,180.489h-42.266v-12h42.266V180.489z M148.633,201.36h-42.266v-12h42.266V201.36z"></path></svg><span>Hashcod Cloud</span>';
+  cloud.addEventListener('click',function(){win.dispatchEvent(new CustomEvent('hashcod:cloud-open'));});
+  root.appendChild(top);root.appendChild(pad);root.appendChild(caption);root.appendChild(cloud);
   cell=doc.createElement('div');cell.className='hkm-cell';cell.hidden=true;cell.setAttribute('aria-hidden','true');
   cursor=doc.createElement('div');cursor.className='hkm-cursor';cursor.hidden=true;cursor.setAttribute('aria-hidden','true');cursor.appendChild(makeCursor());
   doc.body.appendChild(root);doc.body.appendChild(cell);doc.body.appendChild(cursor);

@@ -3,7 +3,7 @@
   "attribution": "Icons by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See LICENSE-ICONS8.md",
   "style": "color",
-  "count": 7984,
+  "count": 7986,
   "icons": [
     {
       "id": "alphabet/0-c",
@@ -9796,6 +9796,18 @@
         "512": "/icons8-library/color/512/business/to-do.png"
       },
       "source": "https://icons8.com/icons/set/to-do--style-color"
+    },
+    {
+      "id": "business/total-sales",
+      "area": "business",
+      "name": "total-sales",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/business/total-sales.png",
+        "96": "/icons8-library/color/96/business/total-sales.png",
+        "512": "/icons8-library/color/512/business/total-sales.png"
+      },
+      "source": "https://icons8.com/icons/set/total-sales--style-color"
     },
     {
       "id": "business/trademark",
@@ -81820,6 +81832,18 @@
         "512": "/icons8-library/color/512/time-and-date/minus-1day.png"
       },
       "source": "https://icons8.com/icons/set/minus-1day--style-color"
+    },
+    {
+      "id": "time-and-date/minus-1hour",
+      "area": "time-and-date",
+      "name": "minus-1hour",
+      "style": "color",
+      "sizes": {
+        "48": "/icons8-library/color/48/time-and-date/minus-1hour.png",
+        "96": "/icons8-library/color/96/time-and-date/minus-1hour.png",
+        "512": "/icons8-library/color/512/time-and-date/minus-1hour.png"
+      },
+      "source": "https://icons8.com/icons/set/minus-1hour--style-color"
     },
     {
       "id": "time-and-date/minus-1month",

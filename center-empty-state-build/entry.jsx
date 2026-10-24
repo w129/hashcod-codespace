@@ -43,6 +43,8 @@ import ReviewChat from './ReviewChat';
 import { ReviewIcon } from './ReviewIcons';
 import SkillChat from './SkillChat';
 import SkillEditorIcon from './skill-chat/SkillEditorIcon';
+import { CodeBlockCommand } from './CodeBlockCommand';
+import { convertNpmCommand } from './lib/convert-npm-command';
 
 const HATCH_STORAGE_KEY = "hashcod:hatch-code:v1";
 const JAVA_HATCH_STORAGE_KEY = "hashcod:hatch-java-code:v1";
@@ -889,6 +891,13 @@ function HatchCodeEditor({ open, onClose }) {
           >
             ×
           </button>
+
+          <div id="d5HatchCommandBar" className="hatch-command-bar">
+            <CodeBlockCommand
+              {...convertNpmCommand("npx shadcn@latest add button")}
+              show={["shadcn", "pnpm", "npm", "yarn", "bun"]}
+            />
+          </div>
 
           <div id="d5HatchCodeGrid" className="hatch-code-grid-scroll">
             <CodePane

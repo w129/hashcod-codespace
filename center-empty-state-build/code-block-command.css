@@ -1,0 +1,91 @@
+/* jalco-ui CodeBlockCommand (MIT, ui.justinlevine.me) — Tailwind utility classes from the original .tsx
+   translated into real CSS rules (this project has no Tailwind build step), colors matched to Hatch's own
+   light theme (hatch-code-shell: #ffffff / #111827 / rgba(15,23,42,.10) borders) so it reads as native here. */
+.cbc-root {
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.cbc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow-x: auto;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(15, 23, 42, 0.03);
+}
+
+.cbc-tabs { display: flex; }
+
+.cbc-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #6b7280;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.cbc-tab:hover { color: #111827; }
+
+.cbc-tab[aria-selected="true"] {
+  border-bottom-color: #111827;
+  color: #111827;
+}
+
+.cbc-copy-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: #6b7280;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.cbc-copy-btn:hover { color: #111827; }
+
+.cbc-copy-icon { width: 14px; height: 14px; }
+
+.cbc-icon {
+  display: inline-flex;
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.cbc-icon svg { width: 100%; height: 100%; }
+
+.cbc-icon--muted {
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+
+.cbc-body {
+  overflow-x: auto;
+  padding: 10px 16px;
+}
+
+.cbc-pre { margin: 0; }
+
+.cbc-code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 13px;
+}
+
+.cbc-code--themed { color: #111827; }
+
+.cbc-prompt { color: #9ca3af; }

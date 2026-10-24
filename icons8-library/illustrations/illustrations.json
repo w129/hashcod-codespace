@@ -3,7 +3,7 @@
   "attribution": "Illustrations by Icons8 (https://icons8.com)",
   "license": "Icons8 license (https://icons8.com/license). Not owned by DIKTATCART/Hashcod; no rights granted; use outside the platform at your own risk. See ../../LICENSE-ICONS8.md",
   "style": "notion-line-art",
-  "count": 672,
+  "count": 683,
   "illustrations": [
     {
       "id": "advertising-campaign-megaphone-promoting-discount-percentage-and-online-purchase-button",
@@ -122,6 +122,10 @@
       "svg": "/icons8-library/illustrations/notion-line-art/bee-flying-above-simple-flowers-doodle.svg"
     },
     {
+      "id": "beverage-can-aluminum-container-with-open-tab-and-stylized-swirl",
+      "svg": "/icons8-library/illustrations/notion-line-art/beverage-can-aluminum-container-with-open-tab-and-stylized-swirl.svg"
+    },
+    {
       "id": "biology-research-petri-dish-experiment-with-pipette-and-molecule-icon",
       "svg": "/icons8-library/illustrations/notion-line-art/biology-research-petri-dish-experiment-with-pipette-and-molecule-icon.svg"
     },
@@ -132,6 +136,10 @@
     {
       "id": "black-horizontal-movement-lines-decoration-with-rounded-ends",
       "svg": "/icons8-library/illustrations/notion-line-art/black-horizontal-movement-lines-decoration-with-rounded-ends.svg"
+    },
+    {
+      "id": "black-swirl-line-for-decoration",
+      "svg": "/icons8-library/illustrations/notion-line-art/black-swirl-line-for-decoration.svg"
     },
     {
       "id": "blank-office-pages-with-paperclip-for-document-organization",
@@ -610,6 +618,10 @@
       "svg": "/icons8-library/illustrations/notion-line-art/cup-takeaway-coffee-container-minimal-silhouette-with-blank-label.svg"
     },
     {
+      "id": "curling-black-dashed-line-for-decor",
+      "svg": "/icons8-library/illustrations/notion-line-art/curling-black-dashed-line-for-decor.svg"
+    },
+    {
       "id": "customer-feedback-character-with-thumbs-up-and-five-stars-above",
       "svg": "/icons8-library/illustrations/notion-line-art/customer-feedback-character-with-thumbs-up-and-five-stars-above.svg"
     },
@@ -650,6 +662,10 @@
       "svg": "/icons8-library/illustrations/notion-line-art/deadline-tracker-calendar-emphasizing-key-events-using-bold-cross-marks.svg"
     },
     {
+      "id": "decorative-exclamation-accent-lines-with-bold-angular-geometric-shape",
+      "svg": "/icons8-library/illustrations/notion-line-art/decorative-exclamation-accent-lines-with-bold-angular-geometric-shape.svg"
+    },
+    {
       "id": "delivery-hand-truck-carrying-boxes-with-location-pin-route-path",
       "svg": "/icons8-library/illustrations/notion-line-art/delivery-hand-truck-carrying-boxes-with-location-pin-route-path.svg"
     },
@@ -660,6 +676,10 @@
     {
       "id": "diamond-spark-icon-with-four-pointed-tails",
       "svg": "/icons8-library/illustrations/notion-line-art/diamond-spark-icon-with-four-pointed-tails.svg"
+    },
+    {
+      "id": "discount-label-as-black-percent-sign",
+      "svg": "/icons8-library/illustrations/notion-line-art/discount-label-as-black-percent-sign.svg"
     },
     {
       "id": "discount-percent-icon-with-thick-line-and-two-circles",
@@ -1398,6 +1418,10 @@
       "svg": "/icons8-library/illustrations/notion-line-art/money-stacked-coin-columns-representing-savings-budget-and-financial-planning.svg"
     },
     {
+      "id": "moon-round-disk-with-irregular-craters-minimal-celestial-body",
+      "svg": "/icons8-library/illustrations/notion-line-art/moon-round-disk-with-irregular-craters-minimal-celestial-body.svg"
+    },
+    {
       "id": "mother-walking-with-rolling-suitcase-and-happy-child-riding-luggage",
       "svg": "/icons8-library/illustrations/notion-line-art/mother-walking-with-rolling-suitcase-and-happy-child-riding-luggage.svg"
     },
@@ -1730,6 +1754,14 @@
       "svg": "/icons8-library/illustrations/notion-line-art/play-block-with-people-faces-and-star-on-top.svg"
     },
     {
+      "id": "play-button-symbol-for-online-video-player-user-interface",
+      "svg": "/icons8-library/illustrations/notion-line-art/play-button-symbol-for-online-video-player-user-interface.svg"
+    },
+    {
+      "id": "play-button-video-player-interface-with-progress-bar-control-symbol",
+      "svg": "/icons8-library/illustrations/notion-line-art/play-button-video-player-interface-with-progress-bar-control-symbol.svg"
+    },
+    {
       "id": "playful-character-skipping-forward-with-swinging-arms-and-cheerful-expression",
       "svg": "/icons8-library/illustrations/notion-line-art/playful-character-skipping-forward-with-swinging-arms-and-cheerful-expression.svg"
     },
@@ -1832,6 +1864,10 @@
     {
       "id": "question-mark-icon-emphasizing-confusion-doubt-and-uncertainty-in-decisions",
       "svg": "/icons8-library/illustrations/notion-line-art/question-mark-icon-emphasizing-confusion-doubt-and-uncertainty-in-decisions.svg"
+    },
+    {
+      "id": "question-mark-inside-circular-speech-bubble-symbolizing-confusion-and-inquiry",
+      "svg": "/icons8-library/illustrations/notion-line-art/question-mark-inside-circular-speech-bubble-symbolizing-confusion-and-inquiry.svg"
     },
     {
       "id": "question-mark-near-page-symbolizing-questions-about-important-notes",
@@ -2594,12 +2630,20 @@
       "svg": "/icons8-library/illustrations/notion-line-art/warm-gloves-clothing-accessory-for-cold-weather.svg"
     },
     {
+      "id": "warning-exclamation-mark-icon-emphasizing-attention-and-important-notice",
+      "svg": "/icons8-library/illustrations/notion-line-art/warning-exclamation-mark-icon-emphasizing-attention-and-important-notice.svg"
+    },
+    {
       "id": "web-browser-internet-globe-sign-indicating-online-worldwide-access",
       "svg": "/icons8-library/illustrations/notion-line-art/web-browser-internet-globe-sign-indicating-online-worldwide-access.svg"
     },
     {
       "id": "web-browser-navigation-globe-with-arrow-cursor-and-search-symbol",
       "svg": "/icons8-library/illustrations/notion-line-art/web-browser-navigation-globe-with-arrow-cursor-and-search-symbol.svg"
+    },
+    {
+      "id": "website-layout-wireframe-with-cursor-and-content-editing-panels",
+      "svg": "/icons8-library/illustrations/notion-line-art/website-layout-wireframe-with-cursor-and-content-editing-panels.svg"
     },
     {
       "id": "white-travel-suitcase-silhouette-with-black-outline",

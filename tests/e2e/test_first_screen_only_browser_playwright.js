@@ -741,7 +741,7 @@ async function waitFor(page,predicate,arg,options){
     assert.equal(centerPosition.launcherIconCount,1,'there must be only one Hatch launcher icon');
     assert.equal(centerPosition.iconViewBox,'0 0 48 48','retained launcher icon must preserve its supplied viewBox');
     assert.equal(centerPosition.iconWidth,'30px','launcher icon must keep the adapted 30px size');
-    assert.equal(centerPosition.button,'Open Hatch','Open Hatch action label changed');
+    assert.equal(centerPosition.button,'Hashcod Command','Open Hatch action label changed');
     assert.equal(centerPosition.expandingGroupCount,1,'there must be exactly one ExpandingButtonGroup beside Open Hatch');
     assert.equal(centerPosition.expandingItemCount,3,'ExpandingButtonGroup must expose the three temporary action slots');
     assert(centerPosition.expandingLeft>centerPosition.actionRight,'ExpandingButtonGroup must remain to the right of Open Hatch');

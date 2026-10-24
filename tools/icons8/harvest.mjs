@@ -5,7 +5,7 @@
 // (el mismo índice que usa el MCP), pagina los resultados y guarda una línea
 // "<categoria> <commonName>" por icono, sin repetidos.
 //
-// Uso: node harvest.mjs salida.txt [--style ios_filled] [--skip logos,cinema]
+// Uso: node harvest.mjs salida.txt [--style ios_filled] [--skip logos,cinema] [--concurrency 6]
 import { readFileSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -20,6 +20,9 @@ const skip = new Set(opt("--skip", "logos,cinema,characters,free-icons").split("
 const SAFE = /^[a-z0-9][a-z0-9-]*$/;
 const PAGE = 100;
 const MAX_PAGES = 10;
+// Términos buscados a la vez (1..12). Los resultados se mezclan en orden de término,
+// así que la lista sale igual que en serie, solo más rápido.
+const TERMS_AT_ONCE = Math.min(12, Math.max(1, Number(opt("--concurrency", 6)) || 6));
 if (!out) throw new Error("Uso: node harvest.mjs salida.txt");
 
 const cats = JSON.parse(readFileSync(join(HERE, "categories.json"), "utf8"));
@@ -42,20 +45,31 @@ for (const cat of cats) {
   if (skip.has(cat.code)) continue;
   const terms = [cat.name, ...cat.subs.filter((s) => !/celebrit/i.test(s))];
   let added = 0;
-  for (const term of terms) {
-    for (let p = 0; p < MAX_PAGES; p++) {
-      const data = await search(term, p * PAGE);
-      const icons = data.icons || [];
-      for (const ic of icons) {
-        const name = ic.commonName;
-        if (!SAFE.test(name || "") || seen.has(name) || ic.isExplicit) continue;
-        if (!String(ic.category || "").toLowerCase().includes(cat.name.toLowerCase())) continue;
-        seen.set(name, cat.code);
-        added++;
+  // Varios términos en paralelo; cada uno guarda sus nombres aparte.
+  const found = terms.map(() => []);
+  let next = 0;
+  await Promise.all(Array.from({ length: TERMS_AT_ONCE }, async () => {
+    while (next < terms.length) {
+      const i = next++;
+      for (let p = 0; p < MAX_PAGES; p++) {
+        const data = await search(terms[i], p * PAGE);
+        const icons = data.icons || [];
+        for (const ic of icons) {
+          const name = ic.commonName;
+          if (!SAFE.test(name || "") || ic.isExplicit) continue;
+          if (!String(ic.category || "").toLowerCase().includes(cat.name.toLowerCase())) continue;
+          found[i].push(name);
+        }
+        if (icons.length < PAGE) break;
+        await sleep(250);
       }
-      if (icons.length < PAGE) break;
-      await sleep(250);
     }
+  }));
+  // Mezcla en orden de término: el resultado no depende de quién terminó antes.
+  for (const names of found) for (const name of names) {
+    if (seen.has(name)) continue;
+    seen.set(name, cat.code);
+    added++;
   }
   console.log(`${cat.code}: +${added} (total ${seen.size})`);
 }

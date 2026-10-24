@@ -90,12 +90,10 @@ function SubscriptionBadge() {
     const poll = setInterval(read, 60000);
     return () => { live = false; clearInterval(poll); };
   }, []);
-  if (!status || (!status.pro && !status.trial)) return null;
-  return (
-    <span className={`bm-badge bm-badge--${status.pro ? 'subscription' : 'trial'}`}>
-      {status.pro ? 'Suscripción' : 'Prueba'}
-    </span>
-  );
+  if (!status || (!status.pro && !status.trial && !status.guest)) return null;
+  const variant = status.pro ? 'subscription' : status.guest ? 'guest' : 'trial';
+  const text = status.pro ? 'Suscripción' : status.guest ? 'Invitado' : 'Prueba';
+  return <span className={`bm-badge bm-badge--${variant}`}>{text}</span>;
 }
 
 const items = [
@@ -371,6 +369,69 @@ function PlatformActivity() {
   );
 }
 
+// Ticket icon (owner-supplied SVG, inlined). Tapping it is the only way to create an invite: only shown
+// to a real, paid Hashcod Pro account (checked both here and, authoritatively, server-side). Creates a
+// one-time link; the friend who opens it gets their own 5-day guest window, never this account's login
+// or RaaS quota.
+const InviteIcon = (
+  <svg viewBox="0 0 512 512" width="18" height="18" aria-hidden="true" focusable="false">
+    <path fill="currentColor" d="M466.089,139.805c-25.928,25.928-67.966,25.928-93.895,0c-25.929-25.928-25.928-67.967,0-93.895L326.284,0L0,326.284
+      l45.911,45.911c25.928-25.928,67.967-25.928,93.895,0c25.928,25.928,25.928,67.967,0,93.895l45.91,45.91L512,185.716
+      L466.089,139.805z M255.519,182.946l-21.298-21.298l21.213-21.213l21.298,21.298L255.519,182.946z M298.115,225.543
+      l-21.299-21.298l21.213-21.213l21.299,21.298L298.115,225.543z M340.711,268.14l-21.298-21.299l21.213-21.213l21.298,21.299
+      L340.711,268.14z" />
+  </svg>
+);
+
+function InviteSection() {
+  const [pro, setPro] = React.useState(false);
+  const [status, setStatus] = React.useState('idle'); // idle | busy | done | error
+  const [message, setMessage] = React.useState('');
+
+  React.useEffect(() => {
+    let live = true;
+    fetchSubscriptionStatus().then(s => { if (live && s) setPro(s.pro); });
+    return () => { live = false; };
+  }, []);
+
+  async function invite() {
+    if (status === 'busy') return;
+    setStatus('busy'); setMessage('');
+    try {
+      const response = await fetch('/api/platform-invite', {
+        method: 'POST', credentials: 'same-origin', cache: 'no-store',
+        headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+        body: JSON.stringify({ action: 'create' }),
+      });
+      const data = await response.json();
+      if (!response.ok || !data?.ok || !data.code) throw new Error(data?.error || 'No se pudo crear la invitación.');
+      const link = `${location.origin}${location.pathname}?invite=${data.code}`;
+      try { await navigator.clipboard.writeText(link); setMessage('Enlace copiado · válido por 5 días'); }
+      catch { setMessage(link); }
+      setStatus('done');
+      window.setTimeout(() => setStatus('idle'), 4000);
+    } catch (e) {
+      setMessage(e.message || 'No se pudo crear la invitación.');
+      setStatus('error');
+    }
+  }
+
+  if (!pro) return null;
+  return (
+    <section id="d5FirstScreenInvite" className="v-calendar-example v-invite-example" aria-label="Invitar a un amigo">
+      <div className="v-calendar-example__intro">
+        <span className="v-calendar-example__eyebrow">Invitar</span>
+        <p aria-live="polite">Comparte 5 días de acceso propio con un amigo o hermano, sin compartir tu cuenta.</p>
+      </div>
+      <button type="button" className="v-invite-button" onClick={invite} disabled={status === 'busy'} aria-label="Crear enlace de invitación de 5 días">
+        {InviteIcon}
+        <span>{status === 'busy' ? 'Creando…' : 'Invitar (5 días)'}</span>
+      </button>
+      {message && <p className="v-invite-status" role="status" data-error={status === 'error' ? '' : undefined}>{message}</p>}
+    </section>
+  );
+}
+
 function FirstScreenMenuStack() {
   const [compact, setCompact] = React.useState(() => window.matchMedia('(max-width: 1179px)').matches);
   React.useEffect(() => {
@@ -402,6 +463,7 @@ function FirstScreenMenuStack() {
       />
       <CalendarExample />
       <PlatformActivity />
+      <InviteSection />
     </div>
   );
 }
@@ -422,8 +484,32 @@ function mountBranchedMenu() {
   return true;
 }
 
+// A friend/sibling opening an invite link (?invite=CODE): redeems it once, strips the code from the
+// URL either way (so refreshing or sharing the bar never re-sends it), and reloads on success so every
+// part of the app — tools gating, the badge — picks up the new 5-day guest cookie from a clean request.
+async function redeemInviteFromUrl() {
+  const url = new URL(window.location.href);
+  const code = url.searchParams.get('invite');
+  if (!code) return;
+  url.searchParams.delete('invite');
+  const cleanUrl = url.pathname + url.search + url.hash;
+  try {
+    const response = await fetch('/api/platform-invite', {
+      method: 'POST', credentials: 'same-origin', cache: 'no-store',
+      headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+      body: JSON.stringify({ action: 'redeem', code }),
+    });
+    const data = await response.json().catch(() => null);
+    history.replaceState(history.state, '', cleanUrl);
+    if (response.ok && data?.ok) window.location.reload();
+  } catch {
+    history.replaceState(history.state, '', cleanUrl);
+  }
+}
+
 function mountFirstScreenReactIslands() {
   mountBranchedMenu();
+  redeemInviteFromUrl();
 }
 
 if (document.readyState === 'loading') {

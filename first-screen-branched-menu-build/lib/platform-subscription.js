@@ -15,8 +15,9 @@ export async function fetchSubscriptionStatus() {
     const sub = data.subscription || {};
     const now = Number.isFinite(data.serverNow) ? data.serverNow : Date.now() / 1000;
     const pro = sub.tier === 'pro' && Number.isFinite(sub.expiresAt) && sub.expiresAt > now;
-    const trial = !pro && sub.trial?.active === true;
-    return { pro, trial };
+    const guest = !pro && sub.guest?.active === true;
+    const trial = !pro && !guest && sub.trial?.active === true;
+    return { pro, trial, guest };
   } catch {
     return null;
   }

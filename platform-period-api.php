@@ -63,4 +63,8 @@ if ($method === 'POST' || !$forward['token'] || $data['state'] !== 'choose') mld
 unset($data['token']);
 // The free month is counted by the server and never shown: the browser only learns whether the tools are open, not when that ends.
 if (isset($data['subscription']) && is_array($data['subscription'])) $data['subscription']['trial'] = ['active' => !empty($data['subscription']['trial']['active'])];
+// An invited guest's 5-day window (platform-invite-lib.php): its own signed cookie, not part of the
+// edge function's subscription record, so it's layered on here, the same way trial already is above.
+if (!isset($data['subscription']) || !is_array($data['subscription'])) $data['subscription'] = [];
+$data['subscription']['guest'] = ['active' => guestActive()];
 hcsJson($data);

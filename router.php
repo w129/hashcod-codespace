@@ -79,6 +79,13 @@ if ($bootstrapSyncPath === '/api/platform-raas') {
     require __DIR__ . '/platform-raas-api.php';
     exit;
 }
+if ($bootstrapSyncPath === '/api/platform-invite') {
+    // Creating an invite needs Hashcod Pro (checked inside); redeeming one must work for a brand-new,
+    // anonymous visitor who has no period yet, so this is reachable before the generic guard too.
+    $_SERVER['REQUEST_URI'] = '/api/admin-device/status';
+    require __DIR__ . '/platform-invite-api.php';
+    exit;
+}
 // Only entrance proofs and runtime security configuration may precede selection.
 $periodBootstrapRoute = in_array($bootstrapSyncPath, ['/api/code-access', '/api/mldsa-access', '/api/pqc-actions', '/api/admin-device/status', '/api/admin-device/key-challenge', '/api/admin-device/key', '/api/admin/user-stats', '/api/admin/accounts', '/api/admin/account-delete', '/api/admin/sessions', '/api/admin/pro-grant', '/api/admin/pro-revoke', '/api/admin/ai-requests', '/api/admin/ai-request-decide', '/api/admin/factory-gate', '/api/ai-access', '/api/ai-access/request', '/api/ai-access/status', '/api/cloudflare/turnstile/config', '/api/hashcod-builder-review'], true)   // the builder's review link is its own credential: no platform period
     // Public verification of printed constancias (QR / hcod verify) must work for anyone, without a platform period.

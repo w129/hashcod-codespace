@@ -3,6 +3,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/mldsa-access.php';
 require_once __DIR__ . '/policy-consent-lib.php';
 require_once __DIR__ . '/platform-auth-lib.php';
+require_once __DIR__ . '/platform-invite-lib.php';
 
 function platformPeriodData(): ?array {
     $raw = (string)($_COOKIE['hashcod_platform_period_v1'] ?? '');
@@ -20,6 +21,9 @@ function platformPeriodExpired(): bool {
 function platformPeriodActive(): bool {
     // With HASHCOD_REQUIRE_LOGIN=1 nothing counts as "inside" without a signed-in account, so every guard built on this closes too.
     if (!hashcodAuthOk()) return false;
+    // An invited guest's 5-day window (platform-invite-lib.php) is its own access on its own browser,
+    // never the owner's period/subscription — it only needs to satisfy this outer "inside" check.
+    if (guestActive()) return true;
     $data = platformPeriodData();
     return is_array($data) && ($data['state'] ?? '') === 'active'
         && in_array($data['days'] ?? null, [10, 20, 30, 60], true)
@@ -39,8 +43,8 @@ function platformTrialActive(): bool {
     $data = platformPeriodData();
     return platformPeriodActive() && is_int($data['trialEndsAt'] ?? null) && $data['trialEndsAt'] > time();
 }
-/** Paid Pro or the free month: what the tool endpoints need. */
-function platformToolsActive(): bool { return platformProActive() || platformTrialActive(); }
+/** Paid Pro, the free month, or an invited guest's 5-day window: what the tool endpoints need. */
+function platformToolsActive(): bool { return platformProActive() || platformTrialActive() || guestActive(); }
 /** Strictly paid: the free month does not open these (first tokenization, PSOT certificate, AI review, skill chat). */
 function platformPaidGuard(): void {
     policyConsentGuard();

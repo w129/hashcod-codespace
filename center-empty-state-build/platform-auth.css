@@ -61,7 +61,7 @@ body.hau-open { overflow: hidden !important; }
 .hau-check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: #334155; }
 .hau-check input { width: 18px; height: 18px; margin-top: 2px; accent-color: #141413; }
 .hau-link { align-self: center; padding: 6px; border: 0; background: none; color: #475569 !important; font-size: 13px; text-decoration: underline; }
-.hac { position: fixed; left: 16px; bottom: 16px; z-index: 2147483000; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px 0 10px; border: 1px solid #ffffff26; border-radius: 999px; background: #141413ee; color: #fff; font: 500 13px/1 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer; box-shadow: 0 4px 16px #0006; }
+.hac { position: fixed; right: 150px; bottom: 16px; z-index: 2147483000; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px 0 10px; border: 1px solid #ffffff26; border-radius: 999px; background: #141413ee; color: #fff; font: 500 13px/1 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer; box-shadow: 0 4px 16px #0006; }
 .hac:hover { background: #000; }
 .hac:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 @media (max-width: 520px) { .hac span { display: none; } .hac { padding: 0 10px; } }

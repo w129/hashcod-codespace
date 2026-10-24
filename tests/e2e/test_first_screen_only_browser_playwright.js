@@ -735,7 +735,7 @@ async function waitFor(page,predicate,arg,options){
         javaLauncherExists:Boolean(document.getElementById('d5JavaHatchAction'))
       };
     });
-    assert(Math.abs(centerPosition.centerX-centerPosition.viewportCenterX)<=3,'center EmptyState must stay centered in the viewport');
+    assert(Math.abs(centerPosition.centerX-(centerPosition.viewportCenterX+80))<=3,'center EmptyState must stay centered in the canvas to the right of the fixed sidebar, clear of the keyboard-mouse widget');
     assert.equal(centerPosition.headingCount,0,'center layout must not render a title');
     assert.equal(centerPosition.paragraphCount,0,'center layout must not render a subtitle');
     assert.equal(centerPosition.launcherIconCount,1,'there must be only one Hatch launcher icon');

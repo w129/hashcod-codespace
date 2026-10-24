@@ -12,6 +12,7 @@
 //   node fetch.mjs --resvg                  # solo regenera los SVG de los PNG ya bajados
 //   node fetch.mjs lista.txt --style color --raster  # estilos a color: PNG 48/96/512, sin SVG
 //     (trazar a SVG pierde los colores; el SVG original de Icons8 no es público)
+//   node fetch.mjs lista.txt --concurrency 16        # descargas simultáneas (1..24; 12 con --raster, 6 sin él)
 // Si se corta, vuelve a ejecutarlo: salta los iconos que ya tienen PNG y SVG.
 //
 // El <nombre-icons8> es el commonName de la búsqueda (MCP search_icons o icons8.com).
@@ -36,11 +37,22 @@ const style = styleIdx >= 0 ? args[styleIdx + 1] : "ios-filled";
 const resvg = args.includes("--resvg");
 // --raster: estilos a color. Sin trazado (potrace es monocromo) y con un PNG grande de 512 px.
 const raster = args.includes("--raster");
-const SIZES = raster ? [48, 96, 512] : [48, 96];
+// --sizes 48,96: tamaños PNG a descargar (por defecto 48/96, y 512 también con --raster).
+const sizesIdx = args.indexOf("--sizes");
+const SIZES = sizesIdx >= 0
+  ? args[sizesIdx + 1].split(",").map(Number).filter((n) => Number.isInteger(n) && n > 0 && n <= 1600)
+  : (raster ? [48, 96, 512] : [48, 96]);
+// El índice del manifiesto se recorre desde la carpeta 96, así que ese tamaño es obligatorio.
+if (!SIZES.includes(96)) throw new Error("--sizes debe incluir 96: p. ej. --sizes 48,96");
 // Cada estilo tiene su índice; ios-filled conserva icons.json por compatibilidad.
 const MANIFEST = style === "ios-filled" ? "icons.json" : `icons-${style}.json`;
-const listFile = args.find((a, i) => !a.startsWith("--") && !["--style", "--out"].includes(args[i - 1]));
+const listFile = args.find((a, i) => !a.startsWith("--") && !["--style", "--out", "--concurrency", "--sizes"].includes(args[i - 1]));
 if (!NAME.test(style)) throw new Error(`Estilo inválido: ${style}`);
+// Descargas simultáneas. Los estilos --raster solo descargan, así que aguantan más;
+// los trazados gastan CPU en potrace. Acotado a 1..24 para no saturar el CDN de Icons8.
+const concIdx = args.indexOf("--concurrency");
+const CONCURRENCY = Math.min(24, Math.max(1,
+  concIdx >= 0 ? Number(args[concIdx + 1]) || 0 : (raster ? 12 : 6)));
 
 const base = join(OUT, style);
 const url = (size, name) => `https://img.icons8.com/${style}/${size}/${name}.png`;
@@ -136,8 +148,6 @@ if (resvg) {
     if (!NAME.test(area) || !ICON.test(name || "")) { failures.push(`línea inválida: ${line}`); continue; }
     jobs.push([area, name]);
   }
-  // 4 descargas a la vez: rápido sin saturar el CDN de Icons8.
-  const CONCURRENCY = 4;
   let next = 0;
   await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
     while (next < jobs.length) {

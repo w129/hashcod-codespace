@@ -94,7 +94,8 @@ async function processIcon(area, name, failures) {
   const traceSrc = raster ? null : await download(TRACE_SIZE, name);
   if (!raster && !traceSrc) { failures.push(`${area} ${name}`); return false; }
   for (const size of SIZES) {
-    const png = await download(size, name);
+    // El PNG de 1600 px ya se bajó para trazar: se reutiliza en vez de pedirlo otra vez.
+    const png = size === TRACE_SIZE && traceSrc ? traceSrc : await download(size, name);
     if (!png) { failures.push(`${area} ${name} (${size}px)`); return false; }
     mkdirSync(join(base, String(size), area), { recursive: true });
     writeFileSync(join(base, String(size), area, `${name}.png`), png);

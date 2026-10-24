@@ -21,6 +21,7 @@ import AnalysisIcon from './AnalysisIcon';
 import ToolIconPager from './ToolIconPager';
 import MagpieTool from './MagpieTool';
 import WebMCPStatus from './WebMCPStatus';
+import SessionAlert from './SessionAlert';
 import NotebookTool from './NotebookTool';
 import FormsTool from './FormsTool';
 import FormsIcon from './FormsIcon';
@@ -2142,6 +2143,7 @@ function CenterWorkspaceEmptyState() {
       {reviewOpen && <ReviewChat onClose={() => setReviewOpen(false)} />}
       {skillChatOpen && <SkillChat onClose={() => setSkillChatOpen(false)} />}
       <WebMCPStatus />
+      <SessionAlert />
     </>
   );
 }

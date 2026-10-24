@@ -8,6 +8,7 @@ define('HCS_LIBRARY_ONLY', true);
 require_once __DIR__ . '/hashcod-shared-cloud.php';
 require_once __DIR__ . '/platform-auth-lib.php';
 require_once __DIR__ . '/policy-consent-lib.php';
+require_once __DIR__ . '/platform-session-alert-lib.php';
 
 $method = strtoupper((string)($_SERVER['REQUEST_METHOD'] ?? 'GET'));
 if (!in_array($method, ['GET', 'POST'], true)) hcsJson(['ok' => false, 'error' => 'Method not allowed.'], 405);
@@ -46,6 +47,9 @@ if ($method === 'POST') {
 if ($method === 'GET' && $action === 'session') {
     $session = hashcodAuthSession();
     $out = ['ok' => true, 'required' => hashcodAuthRequired(), 'signedIn' => $session !== null, 'email' => $session['email'] ?? null];
+    // "Se accedió a tu cuenta desde otra ventana": each signed-in window remembers the newest login
+    // time it has already seen (its own sessionStorage) and compares it against this on every poll.
+    if ($session !== null) $out['lastLoginAt'] = sessionAlertLatest($session['uid']);
     if ($out['required'] && !$out['signedIn']) {
         $settings = hashcodAuthSettings();
         $out['providers'] = ['github' => $settings['github'], 'email' => $settings['email']];
@@ -87,6 +91,7 @@ if ($method === 'GET' && $action === 'callback') {
     if ($r['status'] !== 200 || !is_string($uid) || $email === null) hashcodAuthLanding('/?auth=failed');
     hashcodAuthStart($uid, $email, $r['data']['user']);
     hashcodAuthRecordLogin($uid, 'g');
+    sessionAlertNote($uid);
     hashcodAuthLanding('/');
 }
 
@@ -125,6 +130,7 @@ if ($action === 'confirm-recovery') {
     if ($pending['mode'] === 'rotate') hcsJson(['ok' => true, 'signedIn' => false]);
     hashcodAuthStartRaw($pending['uid'], (string)$pending['email'], (int)$pending['ca'], (int)$pending['ep']);
     hashcodAuthRecordLogin($pending['uid'], 'e');
+    sessionAlertNote($pending['uid']);
     hcsJson(['ok' => true, 'signedIn' => true, 'email' => $pending['email']]);
 }
 
@@ -159,4 +165,5 @@ if (hashcodRecoveryReady() && hashcodAuthNeedsRecovery($user)) {
 }
 hashcodAuthStart($uid, $email, $user);
 hashcodAuthRecordLogin($uid, 'e');
+sessionAlertNote($uid);
 hcsJson(['ok' => true, 'signedIn' => true, 'email' => $email]);

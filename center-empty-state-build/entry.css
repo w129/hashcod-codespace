@@ -126,6 +126,14 @@ body[data-hashcod-entry-intro="1"] .entry-empty-state-mount {
   background: #ffffff;
 }
 
+.hatch-command-bar-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  margin-right: auto;
+}
+
 .hatch-command-bar-icon {
   display: inline-flex;
   align-items: center;
@@ -133,7 +141,6 @@ body[data-hashcod-entry-intro="1"] .entry-empty-state-mount {
   flex: none;
   width: 28px;
   height: 28px;
-  margin-right: auto;
 }
 
 .hatch-command-bar-icon svg {

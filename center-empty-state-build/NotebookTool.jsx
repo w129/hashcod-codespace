@@ -13,8 +13,18 @@ import './pdf-extract.css';
 import './notebook.css';
 
 // Cuaderno de IA (Toolbook 1-1). Ideas adapted from Open Notebook (MIT): chat grounded on chosen sources
-// with citations, one-click transformations, notes, and a user-chosen model. The API key is sent once to
-// /api/notebook-ai/key, which keeps it sealed in an HttpOnly cookie; this component never stores or re-reads it.
+// with citations, one-click transformations, notes, and a server-configured model. No self-service API
+// key entry anymore: a visitor contacts DIKTATCART on WhatsApp first and gets set up from there.
+const NOTEBOOK_AI_WHATSAPP_URL = 'https://wa.me/18294721257?text=' + encodeURIComponent('Hola DIKTATCART. Quiero empezar a usar el Cuaderno de IA de Hashcod Codespace.');
+function WhatsAppMark() {
+  return (
+    <svg className="hnb-whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path fill="#eceff1" d="m20.52 3.449c-2.28-2.204-5.28-3.449-8.475-3.449-9.17 0-14.928 9.935-10.349 17.838l-1.696 6.162 6.335-1.652c2.76 1.491 5.021 1.359 5.716 1.447 10.633 0 15.926-12.864 8.454-20.307z" />
+      <path fill="#4caf50" d="m12.067 21.751-.006-.001h-.016c-3.182 0-5.215-1.507-5.415-1.594l-3.75.975 1.005-3.645-.239-.375c-.99-1.576-1.516-3.391-1.516-5.26 0-8.793 10.745-13.19 16.963-6.975 6.203 6.15 1.848 16.875-7.026 16.875z" />
+      <path fill="#fafafa" d="m17.507 14.307-.009.075c-.301-.15-1.767-.867-2.04-.966-.613-.227-.44-.036-1.617 1.312-.175.195-.349.21-.646.075-.3-.15-1.263-.465-2.403-1.485-.888-.795-1.484-1.77-1.66-2.07-.293-.506.32-.578.878-1.634.1-.21.049-.375-.025-.524-.075-.15-.672-1.62-.922-2.206-.24-.584-.487-.51-.672-.51-.576-.05-.997-.042-1.368.344-1.614 1.774-1.207 3.604.174 5.55 2.714 3.552 4.16 4.206 6.804 5.114.714.227 1.365.195 1.88.121.574-.091 1.767-.721 2.016-1.426.255-.705.255-1.29.18-1.425-.074-.135-.27-.21-.57-.345z" />
+    </svg>
+  );
+}
 const MAX_SOURCES = 8;
 const MAX_SOURCE_CHARS = 60000;
 const MAX_TOTAL_CHARS = 150000;
@@ -76,10 +86,6 @@ async function api(path, options = {}) {
 
 export default function NotebookTool({ files, loading, onRefresh, onPublish, onClose }) {
   const [status, setStatus] = useState(null);
-  const [provider, setProvider] = useState('anthropic');
-  const [model, setModel] = useState(PROVIDERS.anthropic.model);
-  const [apiKey, setApiKey] = useState('');
-  const [consent, setConsent] = useState(false);
   const [open, setOpen] = useState(['ai']);
   const [sources, setSources] = useState({});
   const [messages, setMessages] = useState([]);
@@ -114,31 +120,6 @@ export default function NotebookTool({ files, loading, onRefresh, onPublish, onC
   const minutes = status?.expiresAt ? Math.max(0, Math.round((status.expiresAt * 1000 - now) / 60000)) : 0;
   const canAsk = configured && ready.length > 0 && !busy;
 
-  const pickProvider = next => { setProvider(next); setModel(PROVIDERS[next].model); };
-
-  async function saveKey(event) {
-    event.preventDefault();
-    if (busy || !apiKey.trim() || !consent) return;
-    const key = apiKey.trim();
-    setApiKey(''); // the key leaves component state as soon as it is submitted
-    setBusy(true); setError(''); setNotice('');
-    try {
-      const data = await api('key', { method: 'POST', body: JSON.stringify({ provider, model: model.trim(), apiKey: key, consent: true }) });
-      if (!alive.current) return;
-      setStatus({ ok: true, configured: true, provider: data.provider, model: data.model, expiresAt: data.expiresAt });
-      setConsent(false); setOpen(['sources']); setNotice('Clave validada y guardada de forma segura por 30 minutos.');
-    } catch (reason) { if (alive.current) setError(reason.message); }
-    finally { if (alive.current) setBusy(false); }
-  }
-
-  async function forgetKey() {
-    setBusy(true); setError(''); setNotice('');
-    try {
-      await api('key', { method: 'DELETE' });
-      if (alive.current) { setStatus({ configured: false }); setOpen(['ai']); setNotice('Clave eliminada.'); }
-    } catch (reason) { if (alive.current) setError(reason.message); }
-    finally { if (alive.current) setBusy(false); }
-  }
 
   async function toggleSource(file, checked) {
     if (!checked) { setSources(current => { const next = { ...current }; delete next[file.id]; return next; }); return; }
@@ -211,19 +192,10 @@ export default function NotebookTool({ files, loading, onRefresh, onPublish, onC
           <AccordionItem value="ai">
             <AccordionTrigger showArrow>Modelo de IA<span className="hpx-meta">{configured ? `${PROVIDERS[status.provider]?.label.split(' ')[0] || status.provider} · ${status.model} · ${minutes} min` : 'Sin conectar'}</span></AccordionTrigger>
             <AccordionContent keepRendered={false}>
-              <form className="hnb-form" onSubmit={saveKey} autoComplete="off">
-                <label>Proveedor<select value={provider} disabled={busy} onChange={event => pickProvider(event.target.value)}>
-                  {Object.entries(PROVIDERS).map(([id, p]) => <option key={id} value={id}>{p.label}</option>)}</select></label>
-                <label>Modelo<input list="hnb-models" value={model} maxLength={100} disabled={busy} spellCheck={false} onChange={event => setModel(event.target.value)} />
-                  <datalist id="hnb-models">{PROVIDERS[provider].models.map(m => <option key={m} value={m} />)}</datalist></label>
-                <label>Clave de API<input type="password" autoComplete="off" spellCheck={false} maxLength={400} placeholder={PROVIDERS[provider].hint} value={apiKey} disabled={busy} onChange={event => setApiKey(event.target.value)} /></label>
-                <label className="hpx-check hnb-consent"><Checkbox checked={consent} onCheckedChange={value => setConsent(value === true)} disabled={busy} aria-label="Consentimiento" />
-                  <span>Autorizo enviar el texto de las fuentes que elija al proveedor seleccionado. La clave se cifra y se guarda 30 minutos en este navegador; no se muestra de nuevo. Las llamadas consumen mi cuota. <a href="/privacy#dpa-ia" target="_blank" rel="noopener noreferrer">Uso y privacidad</a>.</span></label>
-                <div className="hnb-actions">
-                  <button type="submit" className="htk-button htk-button--primary" disabled={busy || !apiKey.trim() || !consent || !model.trim()}>{busy ? 'Validando…' : 'Validar y guardar clave'}</button>
-                  {configured && <button type="button" className="htk-button" disabled={busy} onClick={forgetKey}>Eliminar clave</button>}
-                </div>
-              </form>
+              <a className="hnb-whatsapp" href={NOTEBOOK_AI_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                <span className="hnb-whatsapp-text">Contact us to get started</span>
+                <WhatsAppMark />
+              </a>
             </AccordionContent>
           </AccordionItem>
           <AccordionItem value="sources">
@@ -247,7 +219,7 @@ export default function NotebookTool({ files, loading, onRefresh, onPublish, onC
           {TRANSFORMS.map(t => <button key={t.id} type="button" className="htk-button" disabled={!canAsk} onClick={() => ask({ mode: 'transform', transform: t.id }, t.label)}>{t.label}</button>)}
         </div>
         <div className="hnb-chat" role="log" aria-live="polite" aria-label="Conversación">
-          {!messages.length && <p className="htk-muted hnb-empty">{configured ? (ready.length ? 'Pregunta algo sobre tus fuentes o usa una transformación.' : 'Elige al menos una fuente de Files.') : 'Conecta tu clave de API para empezar.'}</p>}
+          {!messages.length && <p className="htk-muted hnb-empty">{configured ? (ready.length ? 'Pregunta algo sobre tus fuentes o usa una transformación.' : 'Elige al menos una fuente de Files.') : 'Contáctanos por WhatsApp para empezar.'}</p>}
           {messages.map((message, index) => message.role === 'user'
             ? <div key={index} className="hnb-msg hnb-msg--user">{message.content}</div>
             : <div key={index} className="hnb-msg hnb-msg--ai">

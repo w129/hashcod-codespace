@@ -9,6 +9,25 @@
 .hnb-form .hnb-consent [data-slot=checkbox] { margin-top: 2px; }
 .hnb-consent a { color: #202020; text-decoration: underline; text-underline-offset: 2px; }
 .hnb-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.hnb-whatsapp {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  background: #fafafa;
+  color: #202020;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+.hnb-whatsapp:hover { background: #f0f0f0; }
+.hnb-whatsapp-text {
+  font: 500 13px/1.4 'IBM Plex Mono', ui-monospace, monospace;
+  letter-spacing: 0.01em;
+}
+.hnb-whatsapp-icon { width: 26px; height: 26px; flex: none; }
 .hnb-sources { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 4px; max-height: 190px; overflow-y: auto; }
 .hnb-sources li { padding: 6px 0; border-bottom: 1px solid #f1f1f1; }
 .hnb-sources .hpx-check { align-items: flex-start; width: 100%; }

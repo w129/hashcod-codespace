@@ -33,11 +33,10 @@ async function waitFor(page,predicate,arg,options){
     await page.route('**/api/platform-period',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,state:'active',subscription:{tier:'pro',expiresAt:Math.floor(Date.now()/1000)+864000},days:10,expiresAt:expiry,serverNow:Math.floor(Date.now()/1000)})}));
     await page.route('**/api/hashcod-shared-*',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,files:[],state:{},text:'',updatedAt:0})}));
   }
-  const KEY = 'sk-ant-test-' + 'x'.repeat(32), calls = { key: [], chat: [] };
+  const calls = { chat: [] };
   await page.route('**/api/notebook-ai/**', route => {
-    const url = route.request().url(), method = route.request().method(), json = body => route.fulfill({ contentType: 'application/json', body: JSON.stringify(body) });
-    if (url.endsWith('/status')) return json({ ok: true, configured: false });
-    if (url.endsWith('/key') && method === 'POST') { calls.key.push(route.request().postDataJSON()); return json({ ok: true, provider: 'anthropic', model: 'claude-sonnet-5-5', expiresAt: Math.floor(Date.now() / 1000) + 1800 }); }
+    const url = route.request().url(), json = body => route.fulfill({ contentType: 'application/json', body: JSON.stringify(body) });
+    if (url.endsWith('/status')) return json({ ok: true, configured: true, provider: 'anthropic', model: 'claude-sonnet-5-5', expiresAt: Math.floor(Date.now() / 1000) + 1800 });
     if (url.endsWith('/chat')) { const body = route.request().postDataJSON(); calls.chat.push(body); return json({ ok: true, answer: '**Resultado** basado en la fuente [1]', sources: body.sources.map(s => s.title), expiresAt: Math.floor(Date.now() / 1000) + 1800 }); }
     return json({ ok: false, error: 'x' });
   });
@@ -51,15 +50,15 @@ async function waitFor(page,predicate,arg,options){
   await page.click('.htb-slot--tool');
   await page.waitForSelector('#d5NotebookTool');
   const sendDisabled = () => page.$eval('#d5NotebookTool .hnb-ask button', b => b.disabled);
-  assert.equal(await sendDisabled(), true, 'cannot ask before connecting a key');
-  // 1. API key: needs consent, is sent once and never shown again.
-  await page.fill('#d5NotebookTool input[type=password]', KEY);
-  assert.equal(await page.$eval('#d5NotebookTool .hnb-form button[type=submit]', b => b.disabled), true, 'consent is required');
-  await page.click('#d5NotebookTool [aria-label=Consentimiento]');
-  await page.click('#d5NotebookTool .hnb-form button[type=submit]');
-  await page.waitForSelector('#d5NotebookTool .htk-notice');
-  assert.equal(calls.key.length, 1); assert.equal(calls.key[0].apiKey, KEY); assert.equal(calls.key[0].consent, true);
-  assert.equal(await page.evaluate(k => document.documentElement.innerHTML.includes(k) || [...document.querySelectorAll('input')].some(i => i.value.includes(k)), KEY), false, 'the key is gone from the page after saving');
+  assert.equal(await sendDisabled(), true, 'cannot ask before choosing a source, even when configured');
+  // 1. No self-service key entry: a WhatsApp CTA replaces the old key form.
+  const whatsapp = await page.$('#d5NotebookTool a.hnb-whatsapp');
+  assert(whatsapp, 'WhatsApp contact CTA is shown instead of an API key form');
+  assert.equal(await page.$eval('#d5NotebookTool .hnb-whatsapp-text', el => el.textContent), 'Contact us to get started');
+  assert.equal(await page.getAttribute('#d5NotebookTool a.hnb-whatsapp', 'href'), 'https://wa.me/18294721257?text=' + encodeURIComponent('Hola DIKTATCART. Quiero empezar a usar el Cuaderno de IA de Hashcod Codespace.'));
+  assert.equal(await page.getAttribute('#d5NotebookTool a.hnb-whatsapp', 'target'), '_blank');
+  assert(await page.$('#d5NotebookTool a.hnb-whatsapp svg.hnb-whatsapp-icon'), 'WhatsApp icon renders next to the text');
+  assert.equal(await page.evaluate(() => document.querySelector('#d5NotebookTool input[type=password]')), null, 'the old API key input is gone');
   // 2. Sources come from Files and need their code (preview stub).
   await page.waitForSelector('#d5NotebookTool .hnb-sources');
   await page.click('#d5NotebookTool [aria-label="Usar notas.txt"]');

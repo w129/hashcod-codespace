@@ -143,6 +143,12 @@ body[data-hashcod-entry-intro="1"] .entry-empty-state-mount {
   height: 28px;
 }
 
+.hatch-command-bar-icon--badge {
+  background: #000000;
+  border-radius: 6px;
+  padding: 4px;
+}
+
 .hatch-command-bar-icon svg {
   width: 100%;
   height: 100%;

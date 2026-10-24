@@ -22,6 +22,7 @@ import ToolIconPager from './ToolIconPager';
 import MagpieTool from './MagpieTool';
 import WebMCPStatus from './WebMCPStatus';
 import SessionAlert from './SessionAlert';
+import HashcodCloudTool from './HashcodCloudTool';
 import NotebookTool from './NotebookTool';
 import FormsTool from './FormsTool';
 import FormsIcon from './FormsIcon';
@@ -2057,6 +2058,13 @@ function CenterWorkspaceEmptyState() {
   const [freeDrawdbOpen, setFreeDrawdbOpen] = useState(false);
   const [freePiOpen, setFreePiOpen] = useState(false);
   const [freeBashOpen, setFreeBashOpen] = useState(false);
+  // Hashcod Cloud: free for everyone to open (see HashcodCloudTool.jsx) — never gated by `tools`.
+  const [cloudOpen, setCloudOpen] = useState(false);
+  useEffect(() => {
+    const open = () => setCloudOpen(true);
+    window.addEventListener('hashcod:cloud-open', open);
+    return () => window.removeEventListener('hashcod:cloud-open', open);
+  }, []);
   const [freeBuilderOpen, setFreeBuilderOpen] = useState(false);
   const [freeOcrOpen, setFreeOcrOpen] = useState(false);
   const [freeWcOpen, setFreeWcOpen] = useState(false);
@@ -2144,6 +2152,7 @@ function CenterWorkspaceEmptyState() {
       {skillChatOpen && <SkillChat onClose={() => setSkillChatOpen(false)} />}
       <WebMCPStatus />
       <SessionAlert />
+      {cloudOpen && <HashcodCloudTool onClose={() => setCloudOpen(false)} />}
     </>
   );
 }

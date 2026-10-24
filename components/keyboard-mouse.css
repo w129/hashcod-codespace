@@ -32,18 +32,15 @@
 #hashcodKeyMouse[data-active="false"] .hkm-row5,#hashcodKeyMouse[data-active="false"] .hkm-pad{opacity:.62}
 #hashcodKeyMouse .hkm-cap{margin:9px 0 0;text-align:center;color:#111;opacity:.82;letter-spacing:.01em}
 #hashcodKeyMouse .hkm-cloud{
-  display:flex;align-items:center;justify-content:center;gap:6px;
-  width:100%;margin:12px 0 0;padding:8px 6px;
+  display:flex;align-items:center;justify-content:center;
+  width:34px;height:34px;margin:12px auto 0;padding:0;
   border:1.6px solid #111;border-radius:8px;background:#fff;color:#111;
-  font:600 10.5px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.01em;
   cursor:pointer;transition:background-color .15s ease,transform .15s ease;
 }
 #hashcodKeyMouse .hkm-cloud:hover{background:#f5f5f5}
 #hashcodKeyMouse .hkm-cloud:active{transform:scale(.96)}
 #hashcodKeyMouse .hkm-cloud:focus-visible{outline:2px solid #111;outline-offset:2px}
-#hashcodKeyMouse .hkm-cloud svg{width:15px;height:15px;flex:none;fill:#111}
-#hashcodKeyMouse .hkm-cloud span{white-space:nowrap}
-@media(max-width:420px){#hashcodKeyMouse .hkm-cloud span{display:none}}
+#hashcodKeyMouse .hkm-cloud svg{width:17px;height:17px;flex:none;fill:#111}
 .hkm-cell{
   position:fixed;left:0;top:0;width:40px;height:40px;box-sizing:border-box;pointer-events:none;z-index:2147483645;
   border:1.5px dashed #111;background:rgba(17,17,17,.07);transform:translate3d(var(--x,0px),var(--y,0px),0);

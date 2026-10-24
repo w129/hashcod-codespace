@@ -1,0 +1,25 @@
+.hvg-root {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  padding: 32px;
+}
+
+.hvg-stage {
+  max-width: min(980px, 92vw);
+  text-align: center;
+}
+
+.hvg-stage .sbi-root {
+  line-height: 1.15;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+  font-size: clamp(28px, 6vw, 72px) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hvg-stage .sbi-root span { transition: none !important; }
+}

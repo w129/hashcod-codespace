@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import EntryCheckout from './EntryCheckout';
 import { PlansIcon } from './ProIcons';
 import AuthScreen from './AuthScreen';
+import ValidityGate from './ValidityGate';
 import AccountButton from './AccountButton';
 import { usePolicyAccepted } from './policy-consent';
 import './platform-period.css';
@@ -106,6 +107,12 @@ export default function PlatformPeriod() {
     }).catch(() => { if (live) setAuth(a => ({ ...a, loaded: true })); });
     return () => { live = false; };
   }, []);
+  // Between the welcome overlay and the create-account screen: shown once per tab (sessionStorage,
+  // same pattern as the platform intro), so re-renders of this component never replay it.
+  const VALIDITY_SEEN_KEY = 'hashcodValidityGateSeen';
+  const [validitySeen, setValiditySeen] = useState(() => { try { return sessionStorage.getItem(VALIDITY_SEEN_KEY) === '1'; } catch (_) { return false; } });
+  function passValidity() { try { sessionStorage.setItem(VALIDITY_SEEN_KEY, '1'); } catch (_) { /* ignore */ } setValiditySeen(true); }
+
   async function signOut() {
     try { await fetch('/api/platform-auth', { method: 'POST', credentials: 'same-origin', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'logout' }) }); } catch (_) { /* the cookie simply stays until it expires */ }
     window.location.reload();
@@ -121,7 +128,8 @@ export default function PlatformPeriod() {
     </div>
     {error && !open && <p className="hpa-error" role="alert">{error}</p>}
     {auth.required && auth.email && !auth.need && <AccountButton email={auth.email} onSignOut={signOut} />}
-    {auth.need && accepted && <AuthScreen providers={auth.providers} available={auth.available} recovery={auth.recovery} />}
+    {auth.need && accepted && !validitySeen && <ValidityGate onDone={passValidity} />}
+    {auth.need && accepted && validitySeen && <AuthScreen providers={auth.providers} available={auth.available} recovery={auth.recovery} />}
     {open && accepted && auth.loaded && !auth.need && <EntryCheckout onEnter={enter} onVerify={verify} reference={period.reference || ''} busy={busy} error={error} />}
   </>;
 }

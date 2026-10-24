@@ -1,0 +1,37 @@
+.ag-root { font-family: inherit; }
+.ag-root--fit { width: 100%; }
+.ag-root--scroll { overflow-x: auto; }
+
+.ag-stack { display: flex; flex-direction: column; gap: 8px; }
+.ag-canvas { position: relative; }
+
+.ag-month-label,
+.ag-day-label {
+  position: absolute;
+  font-size: 10px;
+  line-height: 1;
+  color: #6b7280;
+}
+
+.ag-weeks { position: absolute; display: flex; }
+.ag-week { display: flex; flex-direction: column; }
+
+.ag-cell { transition: background-color 0.15s ease; }
+
+/* Hashcod's black intensity scale (the original jalco-ui demo uses GitHub-style green). */
+.ag-l0 { background: rgba(15, 23, 42, 0.08); }
+.ag-l1 { background: rgba(10, 10, 10, 0.35); }
+.ag-l2 { background: rgba(10, 10, 10, 0.55); }
+.ag-l3 { background: rgba(10, 10, 10, 0.78); }
+.ag-l4 { background: #0a0a0a; }
+
+.ag-legend {
+  display: flex;
+  align-items: center;
+  align-self: flex-end;
+  gap: 6px;
+  font-size: 10px;
+  color: #6b7280;
+}
+
+.ag-legend-swatch { flex: none; }

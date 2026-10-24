@@ -2,6 +2,9 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { Rocket01Icon, Settings02Icon } from '@hugeicons/core-free-icons';
 import BranchedMenu from './BranchedMenu';
+import { ActivityGraph } from './ActivityGraph';
+import { recordPlatformVisit } from './lib/platform-visits';
+import './activity-graph.css';
 
 const FaqIcon = (
   <svg
@@ -309,6 +312,29 @@ function CalendarExample() {
   );
 }
 
+// Below the calendar, permanently: no close button, no dismiss state, no condition that hides it.
+// Every mount of this screen is a real entry into the platform, so it records one immediately and
+// shows the visitor's own real history — never placeholder or sample data.
+function PlatformActivity() {
+  const [entries, setEntries] = React.useState([]);
+
+  React.useEffect(() => {
+    let live = true;
+    recordPlatformVisit().then(data => { if (live && data) setEntries(data); });
+    return () => { live = false; };
+  }, []);
+
+  return (
+    <section id="d5FirstScreenActivity" className="v-calendar-example v-activity-example" aria-label="Actividad en la plataforma">
+      <div className="v-calendar-example__intro">
+        <span className="v-calendar-example__eyebrow">Actividad</span>
+        <p aria-live="polite">Cada entrada a Hashcod Codespace queda registrada aquí.</p>
+      </div>
+      <ActivityGraph data={entries} weeks={14} />
+    </section>
+  );
+}
+
 function FirstScreenMenuStack() {
   const [compact, setCompact] = React.useState(() => window.matchMedia('(max-width: 1179px)').matches);
   React.useEffect(() => {
@@ -339,6 +365,7 @@ function FirstScreenMenuStack() {
         foldDuration={300}
       />
       <CalendarExample />
+      <PlatformActivity />
     </div>
   );
 }

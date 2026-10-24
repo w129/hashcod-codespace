@@ -149,19 +149,22 @@ export default function BranchedMenu({
         const bodyH = kids ? PAD * 2 + kids.length * rowHeight : 0;
         return (
           <div key={item.value ?? item.label} className="branched-menu__section" data-open={isOpen ? '' : undefined}>
-            <button
-              ref={el => {
-                heads.current[i] = el;
-              }}
-              type="button"
-              className="branched-menu__head"
-              aria-expanded={kids ? isOpen : undefined}
-              aria-current={leafActive ? 'true' : undefined}
-              data-active={leafActive ? '' : undefined}
-              onClick={() => (kids ? toggle(i) : select(leafValue, item))}
-            >
-              {item.label}
-            </button>
+            <div className="branched-menu__head-row">
+              <button
+                ref={el => {
+                  heads.current[i] = el;
+                }}
+                type="button"
+                className="branched-menu__head"
+                aria-expanded={kids ? isOpen : undefined}
+                aria-current={leafActive ? 'true' : undefined}
+                data-active={leafActive ? '' : undefined}
+                onClick={() => (kids ? toggle(i) : select(leafValue, item))}
+              >
+                {item.label}
+              </button>
+              {item.badge}
+            </div>
             {kids ? (
               <div className="branched-menu__body">
                 <div className="branched-menu__fold">

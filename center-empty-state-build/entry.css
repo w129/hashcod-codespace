@@ -63,6 +63,14 @@ body[data-hashcod-entry-intro="1"] .entry-empty-state-mount {
   opacity: 0.64;
 }
 
+@media (min-width: 1180px) {
+  /* Re-center on the canvas to the right of the fixed sidebar (≈320px) and clear
+     of the keyboard-mouse widget on the right (≈160px), instead of the full viewport. */
+  body[data-hashcod-entry-intro="1"] .entry-empty-state-stage {
+    left: calc(50% + 80px);
+  }
+}
+
 @media (max-width: 1179px) {
   body[data-hashcod-entry-intro="1"] .entry-empty-state-stage {
     top: 72%;

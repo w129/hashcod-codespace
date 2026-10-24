@@ -3,6 +3,15 @@
   max-width: calc(100vw - 48px);
   flex: 0 0 auto;
   flex-wrap: wrap;
+  justify-content: center;
+}
+
+@media (min-width: 1180px) {
+  /* Keep the row within the re-centered canvas (sidebar on the left, keyboard-mouse
+     widget on the right) so it wraps instead of colliding with either. */
+  .hashcod-empty-state-actions-row.hashcod-paged-actions-row {
+    max-width: calc(100vw - 480px);
+  }
 }
 
 .hashcod-tool-pager {

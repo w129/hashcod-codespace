@@ -1,6 +1,6 @@
-import React, { useLayoutEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AFFILIATE_PARTNERS, checkoutOrder, formatCedula, formatUsd, partnerDiscount, PLAN_PRICES } from './checkout-data';
+import { AFFILIATE_PARTNERS, checkoutOrder, formatCedula, formatUsd, partnerDiscount, PLAN_PRICES, RAAS_RATE } from './checkout-data';
 import CodecPreview from './CodecPreview';
 import CheckoutFaq from './CheckoutFaq';
 import HashcodLogo from './HashcodLogo';
@@ -50,13 +50,24 @@ const PARTNER_ICON = { railway: RailwayIcon, monday: MondayIcon, elevenlabs: Ele
 const PARTNER_WORDMARK = { monday: true, elevenlabs: true, nordvpn: true };   // true: the icon already spells the name, so the button shows no separate text label
 
 export default function EntryCheckout({ onEnter, onVerify, reference = '', busy = false, error = '' }) {
-  const [yearly, setYearly] = useState(false), [rd, setRd] = useState(true);
+  // 'monthly' | 'yearly' | 'raas' (pay per real Toolbook action, US$0.67 each — see checkout-data.js).
+  const [plan, setPlan] = useState('monthly'), [rd, setRd] = useState(true);
   const [cedula, setCedula] = useState(''), [fiscal, setFiscal] = useState(false), [partners, setPartners] = useState({});
   const [otp, setOtp] = useState(''), [otpMessage, setOtpMessage] = useState('');
+  const [raas, setRaas] = useState(null);
+  const yearly = plan === 'yearly', isRaas = plan === 'raas';
   const root = useRef(null), back = useRef(null), identity = useRef(null);
-  const order = checkoutOrder({ yearly, rd, cedula, fiscal, reference, partners });
+  useEffect(() => {
+    let live = true;
+    const read = () => fetch('/api/platform-raas', { method: 'GET', credentials: 'same-origin', cache: 'no-store', headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+      .then(r => r.json()).then(d => { if (live && d?.ok) setRaas(d); }).catch(() => {});
+    read();
+    const poll = setInterval(read, 30000);
+    return () => { live = false; clearInterval(poll); };
+  }, []);
+  const order = checkoutOrder({ yearly, raas: isRaas ? (raas || { month: '', rate: RAAS_RATE, items: [], totalClicks: 0, totalUsd: 0 }) : null, rd, cedula, fiscal, reference, partners });
   const setPartner = (key, value) => setPartners(ps => ({ ...ps, [key]: value }));
-  const discounted = Object.keys(order.partners).length > 0;
+  const discounted = !isRaas && Object.keys(order.partners).length > 0;
   async function verify() {
     setOtpMessage('');
     try { await onVerify(otp); setOtp(''); }
@@ -91,9 +102,11 @@ export default function EntryCheckout({ onEnter, onVerify, reference = '', busy 
           <div className="hco-pricing-head"><span>Suscribirse a Hashcod Pro</span>
             <div className="hco-partner-links">{AFFILIATE_PARTNERS.map(p => { const Icon = PARTNER_ICON[p.key]; return <a key={p.key} className="hco-railway" href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`${p.label} (enlace de Hashcod)`} title={p.label}><Icon />{!PARTNER_WORDMARK[p.key] && <span>{p.label}</span>}</a>; })}</div>
           </div>
-          <div>{discounted && <s className="hco-price-was">{order.planAmount}</s>}<strong>{order.amount}</strong><span>{yearly ? 'por año' : 'por mes'}</span></div>
-          <p className="hco-first-payment">Incluye primera tokenización y certificado PSOT</p>
-          {AFFILIATE_PARTNERS.filter(p => p.plans || p.discount > 0).map(p => p.plans
+          <div>{discounted && <s className="hco-price-was">{order.planAmount}</s>}<strong>{order.amount}</strong><span>{isRaas ? `US$${RAAS_RATE.toFixed(2)} / acción` : yearly ? 'por año' : 'por mes'}</span></div>
+          {isRaas
+            ? <p className="hco-first-payment">{raas ? `${raas.totalClicks} acción${raas.totalClicks === 1 ? '' : 'es'} de herramientas este mes (${raas.month})` : 'Cargando tu consumo de este mes…'}</p>
+            : <p className="hco-first-payment">Incluye primera tokenización y certificado PSOT</p>}
+          {!isRaas && AFFILIATE_PARTNERS.filter(p => p.plans || p.discount > 0).map(p => p.plans
             ? <div key={p.key} className="hco-railway-plan"><label htmlFor={`hco-plan-${p.key}`}>Ya me suscribí a {p.label}: ¿con qué plan?</label>
                 <select id={`hco-plan-${p.key}`} value={partners[p.key] || ''} onChange={e => setPartner(p.key, e.target.value || undefined)}>
                   <option value="">No me he suscrito</option>
@@ -104,15 +117,25 @@ export default function EntryCheckout({ onEnter, onVerify, reference = '', busy 
           {discounted && <p className="hco-railway-note">El asesor comprueba tu registro en el panel correspondiente antes de confirmar el precio con descuento.</p>}
         </div>
         <div className="hco-billing" role="group" aria-label="Facturación">
-          <button type="button" aria-pressed={!yearly} onClick={() => setYearly(false)}>Mensual</button>
-          <button type="button" aria-pressed={yearly} onClick={() => setYearly(true)}>Anual · −20%</button>
+          <button type="button" aria-pressed={plan === 'monthly'} onClick={() => setPlan('monthly')}>Mensual</button>
+          <button type="button" aria-pressed={plan === 'yearly'} onClick={() => setPlan('yearly')}>Anual · −20%</button>
+          <button type="button" aria-pressed={isRaas} onClick={() => setPlan('raas')}>RaaS · por uso</button>
         </div>
-        <div className="hco-totals"><div><span><strong>Hashcod Pro</strong><small>Acceso completo a la plataforma, IA y almacenamiento en la nube</small></span><span>{order.planAmount}</span></div>
-          <div><span><strong>Primera tokenización</strong><small>Incluida en Hashcod Pro</small></span><span>Incluida</span></div>
-          <div className="hco-totals-note"><span><strong>Certificado PSOT</strong><small>Comprobante de registro incluido en Hashcod Pro</small></span><span>Incluido</span></div>
-          {AFFILIATE_PARTNERS.filter(p => order.partners[p.key]).map(p => <div key={p.key}><span><strong>Descuento {p.label}</strong><small>El asesor lo confirma antes de emitir el código</small></span><span>−{partnerDiscount(p, order.partners[p.key]) * 100}%</span></div>)}
-          <div><strong>Total a pagar hoy</strong><strong>{order.amount}</strong></div></div>
-        <div className="hco-benefits"><strong>Qué incluye</strong><ul><li>Acceso a la Toolbook</li><li>Permiso de IA y Prueba Sellada de Objeto y Tiempo (PSOT)</li><li>Uso de las Herramientas</li><li>+20 solicitudes /mes <small>(25 solicitudes al mes)</small></li></ul></div>
+        {isRaas
+          ? <div className="hco-totals">
+              {order.raasItems.length === 0
+                ? <div><span><strong>Sin acciones registradas este mes</strong><small>El total sube a medida que usas herramientas del Toolbook</small></span><span>{formatUsd(0, 2)}</span></div>
+                : order.raasItems.map(item => <div key={item.key}><span><strong>{item.label}</strong><small>{item.count} × US${RAAS_RATE.toFixed(2)}</small></span><span>{formatUsd(item.usd, 2)}</span></div>)}
+              <div><strong>Total a pagar este mes</strong><strong>{order.amount}</strong></div>
+            </div>
+          : <div className="hco-totals"><div><span><strong>Hashcod Pro</strong><small>Acceso completo a la plataforma, IA y almacenamiento en la nube</small></span><span>{order.planAmount}</span></div>
+              <div><span><strong>Primera tokenización</strong><small>Incluida en Hashcod Pro</small></span><span>Incluida</span></div>
+              <div className="hco-totals-note"><span><strong>Certificado PSOT</strong><small>Comprobante de registro incluido en Hashcod Pro</small></span><span>Incluido</span></div>
+              {AFFILIATE_PARTNERS.filter(p => order.partners[p.key]).map(p => <div key={p.key}><span><strong>Descuento {p.label}</strong><small>El asesor lo confirma antes de emitir el código</small></span><span>−{partnerDiscount(p, order.partners[p.key]) * 100}%</span></div>)}
+              <div><strong>Total a pagar hoy</strong><strong>{order.amount}</strong></div></div>}
+        {isRaas
+          ? <div className="hco-benefits"><strong>Cómo funciona</strong><ul><li>US${RAAS_RATE.toFixed(2)} por cada acción real de herramienta (abrir Cuaderno de IA, Diagramas, Backend, etc.)</li><li>Se acumula durante el mes; nada de navegación o clics de interfaz se cuenta</li><li>Al cerrar el mes, pides el total acumulado por WhatsApp como cualquier otro plan</li></ul></div>
+          : <div className="hco-benefits"><strong>Qué incluye</strong><ul><li>Acceso a la Toolbook</li><li>Permiso de IA y Prueba Sellada de Objeto y Tiempo (PSOT)</li><li>Uso de las Herramientas</li><li>+20 solicitudes /mes <small>(25 solicitudes al mes)</small></li></ul></div>}
         <CodecPreview />
         <CheckoutFaq />
         <div className="hco-summary-footer"><span>Cancela cuando quieras</span><span aria-hidden="true">·</span><span>Confirmación directa por WhatsApp</span></div>

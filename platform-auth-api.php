@@ -9,6 +9,7 @@ require_once __DIR__ . '/hashcod-shared-cloud.php';
 require_once __DIR__ . '/platform-auth-lib.php';
 require_once __DIR__ . '/policy-consent-lib.php';
 require_once __DIR__ . '/platform-session-alert-lib.php';
+require_once __DIR__ . '/cloudflare-turnstile.php';
 
 $method = strtoupper((string)($_SERVER['REQUEST_METHOD'] ?? 'GET'));
 if (!in_array($method, ['GET', 'POST'], true)) hcsJson(['ok' => false, 'error' => 'Method not allowed.'], 405);
@@ -55,6 +56,7 @@ if ($method === 'GET' && $action === 'session') {
         $out['providers'] = ['github' => $settings['github'], 'email' => $settings['email']];
         $out['available'] = $settings['reachable'];
         $out['recovery'] = hashcodRecoveryReady();
+        $out['turnstile'] = ['enabled' => cfTurnstileIsEnabled(), 'siteKey' => cfTurnstileGetSiteKey()];
     }
     hcsJson($out);
 }
@@ -140,6 +142,19 @@ hashcodAuthLimit('auth-' . $action, $action === 'signup' ? 8 : 15, 600);
 $email = hashcodAuthEmail($body['email'] ?? null);
 if ($email === null) hcsJson(['ok' => false, 'error' => 'Escribe un correo válido.'], 400);
 if (!hashcodAuthPasswordOk($body['password'] ?? null)) hcsJson(['ok' => false, 'error' => 'La contraseña debe tener entre 8 y 72 caracteres.'], 400);
+
+if (cfTurnstileIsEnabled()) {
+    $cfToken = (string)($body['turnstileToken'] ?? $body['cf_turnstile_response'] ?? '');
+    if ($cfToken === '') hcsJson(['ok' => false, 'error' => 'Completa la verificación de Cloudflare antes de continuar.'], 403);
+    $cfResult = cfTurnstileVerify($cfToken);
+    if (empty($cfResult['ok'])) {
+        $codes = $cfResult['error_codes'] ?? [];
+        $message = in_array('timeout-or-duplicate', $codes, true)
+            ? 'La verificación de Cloudflare expiró o ya se usó. Vuelve a marcar la casilla.'
+            : 'No se pudo confirmar la verificación de Cloudflare. Vuelve a marcar la casilla e intenta de nuevo.';
+        hcsJson(['ok' => false, 'error' => $message, 'turnstileFailed' => true], 403);
+    }
+}
 
 $r = $action === 'signup'
     ? hashcodAuthRequest('POST', '/signup', ['email' => $email, 'password' => $body['password']])

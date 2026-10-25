@@ -27,6 +27,22 @@ window.HashcodAdminKeyUI = openAdminKeyDialog;
 // DIKTATCART's WhatsApp (same number the rest of the platform uses). No account data is put in the message.
 const WHATSAPP_URL = 'https://wa.me/18294721257?text=' + encodeURIComponent('Hola DIKTATCART. Necesito ayuda con mi cuenta de Hashcod Codespace.');
 
+// Cloudflare Turnstile: loaded on demand, same pattern as the admin engine below. Cloudflare serves its
+// own script (not self-hosted), so this is the one exception to same-origin assets on this screen.
+let turnstileEngine = null;
+function loadTurnstileEngine() {
+  if (window.turnstile) return Promise.resolve();
+  turnstileEngine ||= new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+    script.async = true; script.defer = true;
+    script.onload = () => (window.turnstile ? resolve() : reject(new Error('No se pudo cargar Cloudflare.')));
+    script.onerror = () => { turnstileEngine = null; reject(new Error('No se pudo cargar la verificación de Cloudflare. Recarga la página.')); };
+    document.head.appendChild(script);
+  });
+  return turnstileEngine;
+}
+
 // This screen can be the first thing on the page, before the admin engine has been loaded: load it on demand (same origin, same file the app uses).
 let adminEngine = null;
 function loadAdminEngine() {
@@ -76,7 +92,7 @@ function RecoveryPanel({ code, title, intro, action, onDone }) {
   </div>;
 }
 
-export default function AuthScreen({ providers, available = true, recovery = false }) {
+export default function AuthScreen({ providers, available = true, recovery = false, turnstile = null }) {
   const failed = new URLSearchParams(window.location.search).get('auth') === 'failed';
   const [mode, setMode] = useState('login');
   const [email, setEmail] = useState(''), [password, setPassword] = useState(''), [again, setAgain] = useState('');
@@ -84,6 +100,31 @@ export default function AuthScreen({ providers, available = true, recovery = fal
   const [error, setError] = useState(failed ? 'No se pudo iniciar sesión con GitHub. Comprueba que tu cuenta de GitHub tenga un correo principal verificado e intenta de nuevo.' : (available ? '' : 'El servicio de cuentas no responde. Intenta de nuevo en un momento.'));
   const [notice, setNotice] = useState(''), [code, setCode] = useState(''), [fresh, setFresh] = useState(null);
   const root = useRef(null), first = useRef(null);
+  // Cloudflare Turnstile: required to enter, shown under the submit button. Only for the e-mail/password
+  // login and signup forms, not the recovery flow (which never creates a new session on its own) or GitHub.
+  const turnstileRequired = turnstile?.enabled === true && !!turnstile?.siteKey;
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const [turnstileStatus, setTurnstileStatus] = useState(turnstileRequired ? 'loading' : 'off');
+  const turnstileHost = useRef(null), turnstileWidget = useRef(null);
+  useEffect(() => {
+    if (!turnstileRequired || mode === 'ai') return;
+    let live = true;
+    loadTurnstileEngine().then(() => {
+      if (!live || !turnstileHost.current || turnstileWidget.current !== null) return;
+      turnstileWidget.current = window.turnstile.render(turnstileHost.current, {
+        sitekey: turnstile.siteKey,
+        callback: token => { if (live) { setTurnstileToken(token); setTurnstileStatus('ready'); } },
+        'error-callback': () => { if (live) { setTurnstileToken(''); setTurnstileStatus('error'); } },
+        'expired-callback': () => { if (live) { setTurnstileToken(''); setTurnstileStatus('expired'); } },
+      });
+      if (live) setTurnstileStatus(s => (s === 'loading' ? 'pending' : s));
+    }).catch(e => { if (live) setTurnstileStatus('error'); if (live) setError(e?.message || 'No se pudo cargar la verificación de Cloudflare.'); });
+    return () => { live = false; };
+  }, [turnstileRequired, mode]);
+  function resetTurnstile() {
+    setTurnstileToken('');
+    try { if (turnstileWidget.current !== null) window.turnstile?.reset(turnstileWidget.current); } catch { /* widget will just stay as-is */ }
+  }
   // The administrator's key door: only offered on the authorized network, and only when a key is configured on the server.
   const [keyDoor, setKeyDoor] = useState(false);
   useEffect(() => {
@@ -136,13 +177,15 @@ export default function AuthScreen({ providers, available = true, recovery = fal
     if (recover && code.replace(/\s+/g, '').length < 100) return setError('Pega tu firma de recuperación completa.');
     if (password.length < 8 || password.length > 72) return setError('La contraseña debe tener entre 8 y 72 caracteres.');
     if ((signup || recover) && password !== again) return setError('Las contraseñas no coinciden.');
+    if (!recover && turnstileRequired && !turnstileToken) return setError('Completa la verificación de Cloudflare antes de continuar.');
     setBusy(true);
-    const { ok, data } = recover ? await call({ action: 'recover', code, password }) : await call({ action: mode, email: mail, password });
+    const { ok, data } = recover ? await call({ action: 'recover', code, password }) : await call({ action: mode, email: mail, password, turnstileToken });
     if (ok && recover) { setBusy(false); setPassword(''); setAgain(''); setCode(''); setFresh({ code: data.recoveryCode, kind: 'recovered', message: data.message }); return; }
     if (ok && data.recoveryCode) { setBusy(false); setFresh({ code: data.recoveryCode, kind: 'created' }); return; }
     if (ok && data.signedIn) { setNotice('Entrando…'); window.location.reload(); return; }
     setBusy(false);
     if (ok && data.confirm) { setMode('login'); setPassword(''); setAgain(''); return setNotice(data.message); }
+    if (!recover) resetTurnstile();   // Cloudflare tokens are single-use: get a fresh one for the retry.
     setError(data?.error || 'No se pudo conectar con el servicio de cuentas. Intenta de nuevo.');
   }
 
@@ -191,9 +234,15 @@ export default function AuthScreen({ providers, available = true, recovery = fal
           <p className="hau-status" role="status" aria-live="polite">{notice}</p>
           {error && <p className="hau-error" role="alert">{error}</p>}
           <div className="hau-actions">
-            <button className="hau-submit" type="submit" disabled={busy}>{busy ? 'Un momento…' : recover ? 'Cambiar contraseña' : signup ? 'Crear cuenta' : 'Entrar'}</button>
+            <button className="hau-submit" type="submit" disabled={busy || (!recover && turnstileRequired && !turnstileToken)}>{busy ? 'Un momento…' : recover ? 'Cambiar contraseña' : signup ? 'Crear cuenta' : 'Entrar'}</button>
             <a className="hau-wa" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="Escribir a DIKTATCART por WhatsApp" title="WhatsApp DIKTATCART"><WhatsAppMark /></a>
           </div>
+          {!recover && turnstileRequired && <div className="hau-turnstile">
+            <div ref={turnstileHost} className="hau-turnstile-widget" />
+            {turnstileStatus === 'loading' && <p className="hau-turnstile-hint">Cargando la verificación de seguridad…</p>}
+            {turnstileStatus === 'error' && <p className="hau-turnstile-hint hau-turnstile-hint--error">No se pudo cargar la verificación. Recarga la página.</p>}
+            {turnstileStatus === 'expired' && <p className="hau-turnstile-hint hau-turnstile-hint--error">La verificación expiró, vuelve a marcarla.</p>}
+          </div>}
           {mode === 'login' && recovery && <button type="button" className="hau-link" onClick={() => pick('recover')}>¿Olvidaste tu contraseña?</button>}
           {recover && <button type="button" className="hau-link" onClick={() => pick('login')}>Volver a iniciar sesión</button>}
         </form>}

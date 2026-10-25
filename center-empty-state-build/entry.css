@@ -324,6 +324,36 @@ body[data-hashcod-entry-intro="1"] .entry-empty-state-mount {
   flex: 0 0 auto;
 }
 
+.hatch-code-share {
+  width: 28px;
+  height: 28px;
+  display: inline-grid;
+  place-items: center;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #64748b;
+  padding: 0;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+.hatch-code-share:hover {
+  background: #eef2f7;
+  color: #0f172a;
+}
+
+.hatch-code-share:active {
+  transform: scale(0.97);
+}
+
+.hatch-code-share svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+  stroke: none;
+}
+
 .hatch-code-download {
   width: 28px;
   height: 28px;
@@ -379,6 +409,7 @@ body[data-hashcod-entry-intro="1"] .entry-empty-state-mount {
 }
 
 .hatch-code-copy:focus-visible,
+.hatch-code-share:focus-visible,
 .hatch-code-download:focus-visible,
 .hatch-code-link-toggle:focus-visible,
 .hatch-code-python-run:focus-visible,

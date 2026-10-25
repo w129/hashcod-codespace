@@ -86,6 +86,13 @@ if ($bootstrapSyncPath === '/api/platform-invite') {
     require __DIR__ . '/platform-invite-api.php';
     exit;
 }
+if ($bootstrapSyncPath === '/api/hatch-share') {
+    // Creating a share needs Hashcod Pro, checked inside via platformPaidGuard(); reachable before the
+    // generic period guard so the API's own guard produces the real error message.
+    $_SERVER['REQUEST_URI'] = '/api/admin-device/status';
+    require __DIR__ . '/hatch-share-api.php';
+    exit;
+}
 if ($bootstrapSyncPath === '/api/hashcod-cloud') {
     // Hashcod Cloud: browsing/opening the tool is free (reachable before any period exists); only
     // ?action=upload requires real Hashcod Pro, checked inside via platformPaidGuard().
@@ -745,6 +752,21 @@ function l8_serve_static_asset(string $filePath, string $uri): void {
 
     readfile($filePath);
     exit;
+}
+
+// Hatch Command shared tablets: a public, read-only page at /<slug>, no account needed. Checked last
+// so it never shadows any real route, API, or static asset above — only reached once nothing else matched.
+if (preg_match('~^/([a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?)/?$~', $uri, $shareMatch) === 1) {
+    require_once __DIR__ . '/hatch-share-lib.php';
+    $hatchShare = hatchShareGet($shareMatch[1]);
+    if ($hatchShare !== null) {
+        require __DIR__ . '/hatch-share-page.php';
+        header('Content-Type: text/html; charset=utf-8');
+        header('Cache-Control: no-store');
+        header('Content-Security-Policy: default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'; frame-ancestors \'none\'');
+        echo hatchSharePageHtml($hatchShare);
+        exit;
+    }
 }
 
 // Rutas desconocidas → 404 real, conservando APIs, assets y rutas protegidas anteriores.

@@ -48,6 +48,7 @@ import SkillEditorIcon from './skill-chat/SkillEditorIcon';
 import { CodeBlockCommand } from './CodeBlockCommand';
 import { convertNpmCommand } from './lib/convert-npm-command';
 import ExtraLanguageTablets from './ExtraLanguageTablets';
+import HatchShareDialog, { SparkleMark } from './HatchShareDialog';
 import EXTRA_LANGUAGE_TABLETS from './hatch-extra-languages-data';
 import { Separator } from './animate-ui/separator-radix';
 import { ComponentIcon } from 'lucide-react';
@@ -648,6 +649,7 @@ function CodePane({
   const copyTimerRef = useRef(null);
   const [copied, setCopied] = useState(false);
   const [showPreview, setShowPreview] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
   const highlighted = useMemo(() => tokenize(code), [code, tokenize]);
 
   useEffect(() => {
@@ -725,6 +727,15 @@ function CodePane({
         <div className="hatch-code-header-actions">
           {beforeCopyAction}
           <button
+            className="hatch-code-share"
+            type="button"
+            aria-label={`Share ${filename}`}
+            title={`Share ${filename}`}
+            onClick={() => setShareOpen(true)}
+          >
+            <SparkleMark />
+          </button>
+          <button
             className="hatch-code-download"
             type="button"
             aria-label={`Download ${filename}`}
@@ -793,6 +804,16 @@ function CodePane({
           </>
         )}
       </div>
+      {shareOpen && (
+        <HatchShareDialog
+          code={code}
+          filename={filename}
+          label={filename}
+          lang={paneKey}
+          icon={null}
+          onClose={() => setShareOpen(false)}
+        />
+      )}
     </section>
   );
 }

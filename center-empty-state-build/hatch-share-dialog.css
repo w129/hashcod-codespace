@@ -223,18 +223,13 @@
   cursor: pointer;
 }
 
-.hsd-code {
-  margin: 0;
+.hsd-diff {
   flex: 1 1 auto;
-  overflow: auto;
-  padding: 14px 16px;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  border-radius: 10px;
-  background: #f8fafc;
-  color: #24292f;
-  tab-size: 2;
-  white-space: pre;
-  font: 500 12.5px/1.58 "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  min-height: 0;
+}
+
+.hsd-diff .hdv-body {
+  max-height: none;
 }
 
 @media (max-width: 640px) {

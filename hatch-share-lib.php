@@ -25,13 +25,14 @@ function hatchShareDir(): string {
 function hatchShareFile(string $slug): string { return hatchShareDir() . '/' . $slug . '.json'; }
 
 /**
- * @param array $payload {code, lang, filename, label, ownerUid, createdAt}
+ * @param array $payload {code, oldCode, lang, filename, label, ownerUid, createdAt}
  * @return 'created'|'taken'|'invalid'|'error'
  */
 function hatchShareCreate(string $slug, array $payload): string {
     if (!hatchShareSlugValid($slug)) return 'invalid';
     $code = (string)($payload['code'] ?? '');
     if ($code === '' || strlen($code) > HATCH_SHARE_MAX_CODE_BYTES) return 'invalid';
+    if (strlen((string)($payload['oldCode'] ?? '')) > HATCH_SHARE_MAX_CODE_BYTES) return 'invalid';
     if (strlen((string)($payload['filename'] ?? '')) > HATCH_SHARE_MAX_FILENAME) return 'invalid';
     if (strlen((string)($payload['label'] ?? '')) > HATCH_SHARE_MAX_LABEL) return 'invalid';
 

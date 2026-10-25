@@ -1,0 +1,40 @@
+/* Extra language tablets: same hatch-code-pane/header/editor-wrap chrome as the editable panes above
+   (entry.css), just the grid flow continuing past the first 6 hand-placed cells and a couple of
+   tablet-only bits (icon sizing for fetched PNGs, the typing cursor). */
+
+.hatch-code-grid-scroll > .hatch-code-pane--extra:nth-child(n + 7) {
+  border-top: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+.hatch-code-grid-scroll > .hatch-code-pane--extra:nth-child(n + 7):nth-child(even) {
+  border-left: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+.hatch-code-extra-icon {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  display: block;
+  object-fit: contain;
+}
+
+.hatch-code-extra-cursor {
+  display: inline-block;
+  width: 7px;
+  height: 1.1em;
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  background: #24292f;
+  animation: hatchExtraCursorBlink 1s step-end infinite;
+}
+
+@keyframes hatchExtraCursorBlink {
+  0%, 50% { opacity: 1; }
+  50.01%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hatch-code-extra-cursor {
+    animation: none;
+  }
+}

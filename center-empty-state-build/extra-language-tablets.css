@@ -18,23 +18,3 @@
   object-fit: contain;
 }
 
-.hatch-code-extra-cursor {
-  display: inline-block;
-  width: 7px;
-  height: 1.1em;
-  margin-left: 1px;
-  vertical-align: text-bottom;
-  background: #24292f;
-  animation: hatchExtraCursorBlink 1s step-end infinite;
-}
-
-@keyframes hatchExtraCursorBlink {
-  0%, 50% { opacity: 1; }
-  50.01%, 100% { opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hatch-code-extra-cursor {
-    animation: none;
-  }
-}

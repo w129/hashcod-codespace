@@ -49,6 +49,7 @@ import { CodeBlockCommand } from './CodeBlockCommand';
 import { convertNpmCommand } from './lib/convert-npm-command';
 import ExtraLanguageTablets from './ExtraLanguageTablets';
 import HatchShareDialog, { SparkleMark } from './HatchShareDialog';
+import { registerPane, unregisterPane } from './hatch-pane-registry';
 import EXTRA_LANGUAGE_TABLETS from './hatch-extra-languages-data';
 import { Separator } from './animate-ui/separator-radix';
 import { ComponentIcon } from 'lucide-react';
@@ -654,6 +655,11 @@ function CodePane({
   const highlighted = useMemo(() => tokenize(code), [code, tokenize]);
 
   useEffect(() => {
+    registerPane({ id: paneKey, label: filename, filename, lang: paneKey, code, originalCode: originalCode ?? code, group: 'core' });
+  }, [paneKey, filename, code, originalCode]);
+  useEffect(() => () => unregisterPane(paneKey), [paneKey]);
+
+  useEffect(() => {
     if (!autoFocus) return undefined;
     const timer = window.setTimeout(() => {
       textareaRef.current?.focus({ preventScroll: true });
@@ -806,15 +812,7 @@ function CodePane({
         )}
       </div>
       {shareOpen && (
-        <HatchShareDialog
-          code={code}
-          oldCode={originalCode ?? code}
-          filename={filename}
-          label={filename}
-          lang={paneKey}
-          icon={null}
-          onClose={() => setShareOpen(false)}
-        />
+        <HatchShareDialog openId={paneKey} onClose={() => setShareOpen(false)} />
       )}
     </section>
   );

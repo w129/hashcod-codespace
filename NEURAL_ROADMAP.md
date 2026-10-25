@@ -1,8 +1,43 @@
 # Hoja de ruta de HIN: la mini red neuronal
 
-Solo el proyecto de las mini redes neuronales: lo planeado y todavía **no construido**. Lo ya construido está en `NEURAL_NET.md`. Última actualización: 2026-10-17.
+Solo el proyecto de las mini redes neuronales: lo planeado y todavía **no construido**. Lo ya construido está en `NEURAL_NET.md`. Última actualización: 2026-10-25.
 
 Reglas: las secciones 1-11 de `AGENTS.md` (seguridad, arquitectura, paridad virtual↔escritorio, verificación) prevalecen; cada cambio lleva su prueba; nada se da por desplegado sin observarlo.
+
+## 0. Mapa de continuidad (añadido 2026-10-25): los tres sistemas de "miniredes neuronales" y cómo seguir con Hashcod Craft
+
+Esta sección existe porque hay **tres** cosas distintas en el repositorio que se llaman "mini red neuronal", y antes de tocar nada hay que saber cuál es cuál y qué tan conectadas están (hoy: nada conectadas entre sí, salvo el nombre). Es el punto de entrada para retomar el trabajo sin tener que releer todo el historial de commits.
+
+### 0.1 Los tres sistemas
+
+| # | Nombre | Qué es | Dónde vive | Estado |
+|---|---|---|---|---|
+| 1 | **HIN** (Hashcod Integral Net) | La red de producción de 9 nodos que predice si una sesión de la plataforma va a terminar limpia; y la librería genérica `hin-lib.php` para redes HIN de 3 a 13 nodos (paquetes `.hin.json`). | `hashcod-neural.php`, `hin-lib.php`, `config/neural-topology.json`, `components/neural-topology-viewer.js`, `components/neural-auto-tracker.js`, `scripts/hin-build.php`, `packages/hin/`. Documentada en `NEURAL_NET.md`; su propio plan de fases está en las secciones 1.1-1.9 de este archivo. | En producción (la red de 9 nodos), con tests (`tests/security/test-neural-net.php`, `tests/security/test-hin.php`). El visor de admin fue revertido (ver 1.2): **nunca vive en el admin mientras siga en diseño**. |
+| 2 | **mrn A-01** ("Miniredes Neuronales Receptoras") | Una topología concreta (9 nodos fijos, 4 aristas de entrada, 21 de transporte, receptores `R_SUP`/`R_INF`) entrenable y exportable a ONNX desde la **Fábrica de miniredes**, para conectarse con el editor local Oblivious. | `minired-runtime/mrn_a01.py` (entrenamiento + export ONNX), `minired-runtime/engine.py` (runtime que sirve el modelo), `minired-runtime/app.py` (`POST /internal/minired/mrn-a01/entrenar`), `minired-api.php` (`POST /api/minired/entrenar-mrn-a01`, más `/api/desplegar`, `/api/predecir-rol`, `/api/minired/feedback`), `center-empty-state-build/MiniredCloud.jsx` (pestaña "00/FABRICAR" de la fábrica), `tests/test_mrn_a01.py`. Documentada en `MINIRED_CLOUD.md`. | Construido y probado (entrenamiento real en NumPy puro, validación ONNX estricta, endpoint interno + ruta pública). Es un sistema servidor con PostgreSQL (`HASHCOD_MINIRED_DATABASE_URL`), independiente de Hashcod Craft. |
+| 3 | **Pestaña `mrn` de Hashcod Craft** | El grupo de la cinta de opciones (ribbon) del editor de texto, a la izquierda de Ayuda: *Start learning* (memoria temporal en RAM, texto tecleado, ≤20 000 caracteres, nunca guardada ni subida), *Intermediary process* (ventana que muestra el estado/contador de esa memoria) y *Order neural network* (botón que abre WhatsApp al número de DIKTATCART con solo el conteo de caracteres/palabras, nunca el texto). | Ver inventario completo en 0.2. | **Solo interfaz.** No entrena nada, no guarda nada, no llama a ningún endpoint del servidor. El botón de WhatsApp es hoy un lead comercial manual ("quiero pedir mi mini red"), no una integración técnica. |
+
+**La relación entre los tres, hoy:** ninguna. La pestaña `mrn` de Hashcod Craft (#3) es pura UI de cara al usuario final del editor; la fábrica mrn A-01 (#2) es un sistema de backend para que el propio Hashcod (u Oblivious) entrene y publique modelos; HIN (#1) es la red de salud de sesión de la plataforma. `NEURAL_ROADMAP.md` §1.1 ya señala esto explícitamente: la pestaña "todavía no entrena nada; no está conectada a esta red HIN" — y tampoco está conectada a la fábrica A-01. Conectar la pestaña del editor con uno de los dos sistemas de backend (lo más probable: con la fábrica, ya que el botón pide literalmente "mi mini red neuronal") es el trabajo pendiente más concreto para continuar.
+
+### 0.2 Inventario completo de archivos de la pestaña `mrn` de Hashcod Craft
+
+Hashcod Craft es el motor WordCraft (Rust/egui, compilado a WebAssembly) parcheado para añadir esta pestaña. El árbol fuente del motor **no vive en este repositorio** (se compila aparte y el resultado se trae como parche + binarios ya compilados); lo que sí vive aquí es todo lo necesario para reconstruir y mantener el parche:
+
+- **El parche en sí:** `wordcraft-build/patches/hashcod-ui.patch` — diff unificado contra el motor, incluye:
+  - `crates/ui-egui/src/mrn.rs` (nuevo archivo): toda la lógica de la pestaña — struct `Mrn` (buffer de texto, flag `learning`, contador de caracteres), `tab()` (dibuja los tres botones grandes), `show()` (la ventana "Intermediary process"), `order_url()` (arma el mensaje de WhatsApp con el conteo, nunca el texto), `paint_icon()` (dibuja los 3 iconos desde los `.rgba` empaquetados).
+  - Cambios en `crates/ui-egui/src/lib.rs` (o el archivo principal del shell de la UI): registro de la pestaña `"mrn"` en la lista de pestañas de la cinta (`["File", "Home", ..., "mrn", "Help"]`), el texto de ayuda/tooltip en español, los comandos `ui.mrnLearning` / `ui.mrnBox` / `ui.mrnOrder` que el JS del host puede invocar, y el campo `app.mrn: mrn::Mrn` en el estado de la app.
+- **Los iconos:** `wordcraft-build/patches/mrn-icons/{start-learning,intermediary-process,whatsapp}.svg` (fuente vectorial) rasterizados a `wordcraft-build/patches/hashcod-mrn-{learn,box,wa}.rgba` (lo que el parche empaqueta con `include_bytes!`).
+- **El build:** `wordcraft-build/build.sh` aplica el parche sobre el motor y compila a `wordcraft-build/dist/` (wasm + JS + CSS, motor `rel0713`), que es lo que de verdad se sirve.
+- **El embebido en la plataforma:** `center-empty-state-build/WordcraftTool.jsx` (abre el iframe sandbox desde el Toolbook, slot 3-2 — ver `sandbox="allow-popups-to-escape-sandbox ..."`, necesario para que el botón de WhatsApp no choque con el COOP de `api.whatsapp.com`), `center-empty-state-build/WordcraftIcon.jsx` (el icono de la herramienta), `craft-api.php` (guarda/recupera los `.docx` del editor — **no tiene nada de mrn**, es solo persistencia de documentos).
+- **La prueba end-to-end:** `tests/e2e/test_mrn_browser.js` — abre la pestaña, confirma que con *Start learning* apagado no se guarda nada, lo enciende, escribe, confirma el contador, abre el botón de WhatsApp y confirma que el mensaje solo lleva el conteo (nunca el texto tecleado) y va al número correcto (`/18294721257`).
+- **Documentación relacionada:** `WEB_DESKTOP_PARITY.md` (paridad virtual↔escritorio — confirmar que sigue mencionando esta pestaña al tocarla), este archivo (`NEURAL_ROADMAP.md` §1.1).
+
+### 0.3 Qué falta para seguir (concreto, en orden)
+
+1. **Decidir con el propietario** a qué sistema conecta la pestaña: ¿a la fábrica mrn A-01 (`minired-api.php`, ya tiene `POST /api/minired/entrenar-mrn-a01`) para que "Order neural network" inicie de verdad un entrenamiento con lo que el usuario escribió como ejemplo, en vez de (o además de) mandar el pedido por WhatsApp? ¿O queda el flujo manual (WhatsApp → DIKTATCART entrega el paquete a mano) hasta después del lanzamiento del 16-dic-2026? Esto **no está decidido en el repositorio tal como está** — es la primera pregunta a resolver antes de escribir código nuevo.
+2. Si se conecta a la fábrica: la pestaña tendría que dejar de ser "memoria solo en RAM, nunca sube nada" (como está documentada y probada hoy) — eso es un cambio de privacidad declarado que necesita su propia decisión explícita y su propio aviso en política de privacidad, no solo un cambio de código.
+3. Si se mantiene manual: lo que falta es del lado de negocio (plantillas de respuesta de WhatsApp, precios — ver §1.10 de este archivo sobre el alcance mínimo del 16-dic-2026), no de ingeniería.
+4. Cualquiera de los dos caminos reutiliza intacto lo ya construido en mrn A-01 (§0.1 #2): entrenamiento real, validación ONNX, endpoint interno — no hay que rehacer esa parte.
+5. Mantener la regla de `AGENTS.md` §11 (paridad virtual↔escritorio): cualquier cambio a la pestaña de Hashcod Craft tiene que seguir funcionando igual en el motor que empaqueta `local-app/desktop`.
 
 ## Mini red neuronal HIN (Hashcod Integral Net)
 

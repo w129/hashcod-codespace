@@ -347,6 +347,16 @@ function PythonRunIcon() {
   );
 }
 
+function DownloadIcon() {
+  return (
+    <svg viewBox="0 0 512 512" aria-hidden="true">
+      <path d="m344.284 0h-248.284c-33.084 0-60 26.916-60 60v392c0 33.084 26.916 60 60 60h320c33.084 0 60-26.916 60-60v-320.284zm11.716 68.284 51.716 51.716h-31.716c-11.028 0-20-8.972-20-20zm60 403.716h-320c-11.028 0-20-8.972-20-20v-392c0-11.028 8.972-20 20-20h220v60c0 33.084 26.916 60 60 60h60v292c0 11.028-8.972 20-20 20z" />
+      <path d="m350.142 270.142-28.284-28.284-45.858 45.858v-131.716h-40v131.716l-45.858-45.858-28.284 28.284 94.142 94.142z" />
+      <path d="m156 396h200v40h-200z" />
+    </svg>
+  );
+}
+
 function CopyIcon({ checked }) {
   if (checked) {
     return (
@@ -696,6 +706,15 @@ function CodePane({
     copyTimerRef.current = window.setTimeout(() => setCopied(false), 1400);
   };
 
+  const downloadCode = () => {
+    const blob = new Blob([code], { type: "text/plain" });
+    const link = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: filename });
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  };
+
   return (
     <section className="hatch-code-pane" data-code-pane={paneKey}>
       <div className="hatch-code-header">
@@ -705,6 +724,15 @@ function CodePane({
         </div>
         <div className="hatch-code-header-actions">
           {beforeCopyAction}
+          <button
+            className="hatch-code-download"
+            type="button"
+            aria-label={`Download ${filename}`}
+            title={`Download ${filename}`}
+            onClick={downloadCode}
+          >
+            <DownloadIcon />
+          </button>
           <button
             id={copyId}
             className="hatch-code-copy"

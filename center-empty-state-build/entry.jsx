@@ -50,6 +50,8 @@ import { convertNpmCommand } from './lib/convert-npm-command';
 import ExtraLanguageTablets from './ExtraLanguageTablets';
 import HatchShareDialog, { SparkleMark } from './HatchShareDialog';
 import { registerPane, unregisterPane } from './hatch-pane-registry';
+import { pushRunCommand, getRunCommand, getRunToken, subscribeRun } from './hatch-run-bus';
+import { buildRunCommand } from './hatch-run-command';
 import EXTRA_LANGUAGE_TABLETS from './hatch-extra-languages-data';
 import { Separator } from './animate-ui/separator-radix';
 import { ComponentIcon } from 'lucide-react';
@@ -371,6 +373,15 @@ function CopyIcon({ checked }) {
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <rect x="8" y="8" width="10" height="10" rx="2" />
       <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
+    </svg>
+  );
+}
+
+function RunIcon() {
+  return (
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <rect x="2" y="2" width="28" height="28" rx="7" fill="none" stroke="currentColor" strokeWidth="2" />
+      <path d="M12.5 10.5v11l9-5.5z" fill="currentColor" stroke="none" />
     </svg>
   );
 }
@@ -724,6 +735,10 @@ function CodePane({
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   };
 
+  const runCode = () => {
+    pushRunCommand({ command: buildRunCommand({ lang: paneKey, filename, code }), label: filename });
+  };
+
   return (
     <section className="hatch-code-pane" data-code-pane={paneKey}>
       <div className="hatch-code-header">
@@ -733,6 +748,15 @@ function CodePane({
         </div>
         <div className="hatch-code-header-actions">
           {beforeCopyAction}
+          <button
+            className="hatch-code-run"
+            type="button"
+            aria-label={`Run ${filename}`}
+            title={`Run ${filename}`}
+            onClick={runCode}
+          >
+            <RunIcon />
+          </button>
           <button
             className="hatch-code-share"
             type="button"
@@ -849,6 +873,13 @@ function HatchCodeEditor({ open, onClose }) {
   const [pythonRunning, setPythonRunning] = useState(false);
   const [pythonOutput, setPythonOutput] = useState([]);
   const pythonRunRef = useRef(null);
+
+  const [runEntry, setRunEntry] = useState(() => getRunCommand());
+  const [runToken, setRunToken] = useState(() => getRunToken());
+  useEffect(() => subscribeRun(() => {
+    setRunEntry(getRunCommand());
+    setRunToken(getRunToken());
+  }), []);
 
   const htmlPreviewSource = useMemo(
     () => (cssLinkedToHtml ? attachCssToHtml(htmlCode, cssCode) : htmlCode),
@@ -976,7 +1007,11 @@ function HatchCodeEditor({ open, onClose }) {
             </span>
             <CodeBlockCommand
               {...convertNpmCommand("npx shadcn@latest add button")}
-              show={["shadcn", "pnpm", "npm", "yarn", "bun"]}
+              run={runEntry?.command}
+              icons={{ run: <span className="cbc-icon" aria-hidden="true"><RunIcon /></span> }}
+              show={runEntry ? ["run", "shadcn", "pnpm", "npm", "yarn", "bun"] : ["shadcn", "pnpm", "npm", "yarn", "bun"]}
+              forceActive="run"
+              forceActiveToken={runToken}
             />
           </div>
 

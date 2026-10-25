@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { tokenizeToParts } from './hatch-language-syntax';
 import HatchShareDialog, { SparkleMark } from './HatchShareDialog';
+import { registerPane, unregisterPane } from './hatch-pane-registry';
 import './extra-language-tablets.css';
 
 // Extra language tablets for the Hatch Command code grid: same editable mechanics as the
@@ -49,6 +50,11 @@ function ExtraCodeTablet({ id, lang, label, filename, icon, code: initialCode })
   const [copied, setCopied] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
   const parts = useMemo(() => tokenizeToParts(code, lang), [code, lang]);
+
+  useEffect(() => {
+    registerPane({ id, label, filename, lang, code, originalCode: initialCode, group: 'languages' });
+  }, [id, label, filename, lang, code, initialCode]);
+  useEffect(() => () => unregisterPane(id), [id]);
 
   useEffect(() => () => { if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current); }, []);
 
@@ -158,15 +164,7 @@ function ExtraCodeTablet({ id, lang, label, filename, icon, code: initialCode })
         />
       </div>
       {shareOpen && (
-        <HatchShareDialog
-          code={code}
-          oldCode={initialCode}
-          filename={filename}
-          label={label}
-          lang={lang}
-          icon={icon}
-          onClose={() => setShareOpen(false)}
-        />
+        <HatchShareDialog openId={id} onClose={() => setShareOpen(false)} />
       )}
     </section>
   );

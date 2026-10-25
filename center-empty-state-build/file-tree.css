@@ -1,0 +1,89 @@
+.hft-tree {
+  display: flex;
+  flex-direction: column;
+  padding: 2px 6px;
+  font: 500 13px/1.35 Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #0a0a0a;
+}
+
+.hft-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 28px;
+  padding-right: 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #0a0a0a;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.hft-row:hover {
+  background: rgba(10, 10, 10, 0.06);
+}
+
+.hft-row.is-selected {
+  background: #0a0a0a;
+  color: #fff;
+}
+
+.hft-row:focus-visible {
+  outline: 2px solid rgba(10, 10, 10, 0.4);
+  outline-offset: -2px;
+}
+
+.hft-chevron {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: #6b7280;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 120ms ease;
+}
+
+.hft-chevron.is-open {
+  transform: rotate(90deg);
+}
+
+.hft-icon {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  fill: #0a0a0a;
+}
+
+.hft-icon--file {
+  fill: none;
+  stroke: #0a0a0a;
+}
+
+.hft-row.is-selected .hft-icon {
+  fill: #fff;
+}
+
+.hft-row.is-selected .hft-icon--file {
+  stroke: #fff;
+}
+
+.hft-row.is-selected .hft-chevron {
+  stroke: #fff;
+}
+
+.hft-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hft-children {
+  display: flex;
+  flex-direction: column;
+}

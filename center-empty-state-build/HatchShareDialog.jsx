@@ -1,12 +1,15 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { DiffViewer } from './DiffViewer';
+import FileTree from './FileTree';
+import { getPanes, subscribePanes } from './hatch-pane-registry';
 import './hatch-share-dialog.css';
 
-// The "AppShell"-style share window for a single Hatch Command tablet: a sidebar card with an editable
-// name, the code shown read-only in the page content area, and a link button at the top that creates a
-// public, no-account-needed snapshot page at /<name>. Creating a link needs Hashcod Pro (enforced by the
-// server; this dialog only reflects that).
+// The "AppShell"-style share window: a real FileTree in the sidebar (every Hatch Command pane, grouped
+// into Core/Languages — not just the one tablet whose Share button was clicked), the selected file's
+// diff shown in "page content", and a link button that creates a public, no-account-needed snapshot
+// page at /<name>. Creating a link needs Hashcod Pro (enforced by the server; this dialog only reflects
+// that).
 
 function SparkleMark() {
   return (
@@ -30,7 +33,7 @@ function CheckMark() {
 }
 
 function slugify(value) {
-  return value
+  return (value || '')
     .toLowerCase()
     .normalize('NFKD').replace(/[̀-ͯ]/g, '')
     .replace(/[^a-z0-9]+/g, '-')
@@ -50,8 +53,24 @@ async function callShareApi(body) {
   return { ok: response.ok && data.ok === true, status: response.status, data };
 }
 
-export default function HatchShareDialog({ code, oldCode, filename, label, lang, icon, onClose }) {
-  const [name, setName] = useState(() => slugify(label || filename || 'code'));
+function buildTree(panes) {
+  const core = panes.filter((p) => p.group === 'core');
+  const languages = panes.filter((p) => p.group === 'languages');
+  const tree = [];
+  if (core.length) tree.push({ name: 'Core', children: core.map((p) => ({ name: p.filename, id: p.id })) });
+  if (languages.length) tree.push({ name: 'Languages', children: languages.map((p) => ({ name: p.filename, id: p.id })) });
+  return tree;
+}
+
+export default function HatchShareDialog({ openId, onClose }) {
+  const [panes, setPanes] = useState(() => getPanes());
+  useEffect(() => subscribePanes(() => setPanes(getPanes())), []);
+  const tree = useMemo(() => buildTree(panes), [panes]);
+
+  const [selectedId, setSelectedId] = useState(openId);
+  const selected = panes.find((p) => p.id === selectedId) ?? panes.find((p) => p.id === openId) ?? panes[0] ?? null;
+
+  const [name, setName] = useState(() => slugify(selected?.label || selected?.filename));
   const [status, setStatus] = useState('idle'); // idle | creating | created | taken | error
   const [error, setError] = useState('');
   const [shareUrl, setShareUrl] = useState('');
@@ -67,12 +86,24 @@ export default function HatchShareDialog({ code, oldCode, filename, label, lang,
 
   useEffect(() => () => { if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current); }, []);
 
+  function selectPane(id) {
+    if (id === selectedId) return;
+    setSelectedId(id);
+    setStatus('idle'); setError(''); setShareUrl('');
+    const pane = panes.find((p) => p.id === id);
+    setName(slugify(pane?.label || pane?.filename));
+  }
+
   async function createLink() {
+    if (!selected) return;
     const slug = slugify(name);
     if (slug !== name) setName(slug);
     setStatus('creating');
     setError('');
-    const { ok, status: httpStatus, data } = await callShareApi({ action: 'create', slug, code, oldCode, lang, filename, label });
+    const { ok, status: httpStatus, data } = await callShareApi({
+      action: 'create', slug, code: selected.code, oldCode: selected.originalCode,
+      lang: selected.lang, filename: selected.filename, label: selected.label,
+    });
     if (ok) {
       setShareUrl(data.url || '');
       setStatus('created');
@@ -106,32 +137,28 @@ export default function HatchShareDialog({ code, oldCode, filename, label, lang,
         <aside className="hsd-sidebar">
           <div className="hsd-sidebar-head">Sidebar</div>
           <div className="hsd-sidebar-content">
-            <div className="hsd-card" aria-current="true">
-              {/^https?:\/\//.test(icon)
-                ? <img className="hsd-card-icon" src={icon} alt="" aria-hidden="true" />
-                : icon
-                  ? <span className="hsd-card-icon" aria-hidden="true" dangerouslySetInnerHTML={{ __html: icon }} />
-                  : <span className="hsd-card-icon hsd-card-icon--mark" aria-hidden="true"><SparkleMark /></span>}
-              <input
-                className="hsd-card-name"
-                value={name}
-                onChange={(event) => { setName(event.target.value); if (status !== 'idle' && status !== 'creating') setStatus('idle'); }}
-                onBlur={(event) => setName(slugify(event.target.value))}
-                maxLength={40}
-                aria-label="Nombre del enlace compartido"
-                placeholder="nombre-del-enlace"
-              />
-            </div>
+            {tree.length > 0
+              ? <FileTree tree={tree} selectedId={selectedId} onSelect={selectPane} defaultExpandedDepth={1} />
+              : <p className="hsd-sidebar-empty">Sin tablillas</p>}
           </div>
         </aside>
         <div className="hsd-content">
           <header className="hsd-content-header">
-            <span className="hsd-content-title">AppShellHeader</span>
+            <span className="hsd-name-icon" aria-hidden="true"><SparkleMark /></span>
+            <input
+              className="hsd-content-name"
+              value={name}
+              onChange={(event) => { setName(event.target.value); if (status !== 'idle' && status !== 'creating') setStatus('idle'); }}
+              onBlur={(event) => setName(slugify(event.target.value))}
+              maxLength={40}
+              aria-label="Nombre del enlace compartido"
+              placeholder="nombre-del-enlace"
+            />
             <button
               type="button"
               className={`hsd-link-button${status === 'created' ? ' is-done' : ''}`}
               onClick={status === 'created' ? copyLink : createLink}
-              disabled={status === 'creating'}
+              disabled={status === 'creating' || !selected}
               aria-label={status === 'created' ? (copied ? 'Enlace copiado' : 'Copiar enlace') : 'Crear enlace para compartir'}
               title={status === 'created' ? 'Copiar enlace' : 'Crear enlace para compartir'}
             >
@@ -149,7 +176,9 @@ export default function HatchShareDialog({ code, oldCode, filename, label, lang,
                 <button type="button" className="hsd-result-copy" onClick={copyLink}>{copied ? 'Copiado' : 'Copiar'}</button>
               </div>
             )}
-            <DiffViewer oldCode={oldCode ?? code} newCode={code} oldTitle={filename} newTitle={filename} className="hsd-diff" />
+            {selected && (
+              <DiffViewer oldCode={selected.originalCode} newCode={selected.code} oldTitle={selected.filename} newTitle={selected.filename} className="hsd-diff" />
+            )}
           </div>
         </div>
       </section>

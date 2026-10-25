@@ -76,6 +76,8 @@
 
 .cbc-body {
   overflow-x: auto;
+  overflow-y: auto;
+  max-height: 120px;
   padding: 10px 16px;
 }
 

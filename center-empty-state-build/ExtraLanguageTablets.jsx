@@ -2,73 +2,60 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { tokenizeToParts } from './hatch-language-syntax';
 import './extra-language-tablets.css';
 
-// Read-only, animated-typing code tablets, one per extra programming language — same chrome and
-// hatch-token-* coloring classes as the editable CodePane grid above, no textarea/editing state.
+// Extra language tablets for the Hatch Command code grid: same editable mechanics as the
+// React/JavaScript/CSS/Java/HTML/Python panes above (textarea + highlighted overlay, Tab inserts two
+// spaces, scroll stays in sync, Copy button) — just driven by hatch-extra-languages-data.js instead of
+// per-language hand-written state, and using the lightweight tokenizer config instead of 6 bespoke ones.
 
 function CopyIcon({ checked }) {
-  return checked ? (
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
-  ) : (
-    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" /></svg>
+  if (checked) {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m5 12 4 4L19 6" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="8" y="8" width="10" height="10" rx="2" />
+      <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
+    </svg>
   );
 }
 
-function renderParts(parts, maxChars) {
-  const nodes = [];
-  let used = 0;
+function renderParts(parts) {
   let key = 0;
-  for (const part of parts) {
-    if (used >= maxChars) break;
-    const remain = maxChars - used;
-    const text = part.text.length > remain ? part.text.slice(0, remain) : part.text;
-    used += text.length;
-    nodes.push(part.cls ? <span className={part.cls} key={key++}>{text}</span> : <React.Fragment key={key++}>{text}</React.Fragment>);
-  }
-  return nodes;
+  return parts.map((part) => (part.cls
+    ? <span className={part.cls} key={key++}>{part.text}</span>
+    : <React.Fragment key={key++}>{part.text}</React.Fragment>));
 }
 
-function ExtraCodeTablet({ id, lang, label, filename, icon, code, index }) {
-  const hostRef = useRef(null);
-  const [started, setStarted] = useState(false);
-  const [visible, setVisible] = useState(0);
-  const [copied, setCopied] = useState(false);
+function ExtraCodeTablet({ id, lang, label, filename, icon, code: initialCode }) {
+  const [code, setCode] = useState(initialCode);
+  const textareaRef = useRef(null);
+  const highlightRef = useRef(null);
   const copyTimerRef = useRef(null);
+  const [copied, setCopied] = useState(false);
   const parts = useMemo(() => tokenizeToParts(code, lang), [code, lang]);
-  const total = code.length;
-
-  useEffect(() => {
-    const node = hostRef.current;
-    if (!node) return undefined;
-    const io = new IntersectionObserver((entries) => {
-      if (entries[0]?.isIntersecting) { setStarted(true); io.disconnect(); }
-    }, { threshold: 0.2 });
-    io.observe(node);
-    return () => io.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!started || total === 0) return undefined;
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { setVisible(total); return undefined; }
-    const delay = Math.min(index * 90, 900);
-    const duration = Math.max(900, Math.min(2400, total * 9));
-    let raf = 0;
-    let startTime;
-    const timer = window.setTimeout(() => {
-      const step = (ts) => {
-        if (startTime === undefined) startTime = ts;
-        const elapsed = ts - startTime;
-        const next = Math.min(total, Math.round((elapsed / duration) * total));
-        setVisible(next);
-        if (next < total) raf = window.requestAnimationFrame(step);
-      };
-      raf = window.requestAnimationFrame(step);
-    }, delay);
-    return () => { window.clearTimeout(timer); if (raf) window.cancelAnimationFrame(raf); };
-  }, [started, total, index]);
 
   useEffect(() => () => { if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current); }, []);
 
-  const done = visible >= total;
+  const handleEditorKeyDown = (event) => {
+    if (event.key !== 'Tab') return;
+    event.preventDefault();
+    const node = event.currentTarget;
+    const start = node.selectionStart;
+    const end = node.selectionEnd;
+    const next = code.slice(0, start) + '  ' + code.slice(end);
+    setCode(next);
+    requestAnimationFrame(() => { node.selectionStart = node.selectionEnd = start + 2; });
+  };
+
+  const syncScroll = (event) => {
+    if (!highlightRef.current) return;
+    highlightRef.current.scrollTop = event.currentTarget.scrollTop;
+    highlightRef.current.scrollLeft = event.currentTarget.scrollLeft;
+  };
 
   const copyCode = async () => {
     let ok = false;
@@ -93,7 +80,7 @@ function ExtraCodeTablet({ id, lang, label, filename, icon, code, index }) {
   };
 
   return (
-    <section ref={hostRef} className="hatch-code-pane hatch-code-pane--extra" data-code-pane={id}>
+    <section className="hatch-code-pane hatch-code-pane--extra" data-code-pane={id}>
       <div className="hatch-code-header">
         <div className="hatch-code-file">
           {/^https?:\/\//.test(icon)
@@ -115,17 +102,26 @@ function ExtraCodeTablet({ id, lang, label, filename, icon, code, index }) {
         </div>
       </div>
       <div className="hatch-code-editor-wrap">
-        <pre className="hatch-code-highlight" aria-label={`${label} example code`}>
-          <code>
-            {renderParts(parts, started ? visible : 0)}
-            {started && !done && <span className="hatch-code-extra-cursor" aria-hidden="true" />}
-          </code>
+        <pre ref={highlightRef} className="hatch-code-highlight" aria-hidden="true">
+          <code>{renderParts(parts)}</code>
         </pre>
+        <textarea
+          ref={textareaRef}
+          className="hatch-code-input"
+          value={code}
+          onChange={(event) => setCode(event.target.value)}
+          onKeyDown={handleEditorKeyDown}
+          onScroll={syncScroll}
+          spellCheck="false"
+          autoCapitalize="off"
+          autoCorrect="off"
+          aria-label={`Editable ${label} code`}
+        />
       </div>
     </section>
   );
 }
 
 export default function ExtraLanguageTablets({ tablets }) {
-  return <>{tablets.map((tablet, index) => <ExtraCodeTablet key={tablet.id} index={index} {...tablet} />)}</>;
+  return <>{tablets.map((tablet) => <ExtraCodeTablet key={tablet.id} {...tablet} />)}</>;
 }

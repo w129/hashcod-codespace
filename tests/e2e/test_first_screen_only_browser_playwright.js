@@ -869,7 +869,7 @@ async function waitFor(page,predicate,arg,options){
     assert(hatchState.gridScrollHeight>hatchState.gridClientHeight,'Hatch content must scroll instead of shrinking blocks');
     assert(Math.abs(hatchState.gridRight-hatchState.editorRight)<=3,'Hatch scrollbar must sit on the right edge');
     assert(hatchState.blur.includes('blur(24px)'),'Hatch must blur the platform behind it');
-    assert.equal(hatchState.panes.length,6,'shared Hatch must contain React, JavaScript, CSS, Java, HTML and Python panes');
+    assert.equal(hatchState.panes.length,38,'shared Hatch must contain React, JavaScript, CSS, Java, HTML, Python and the extra language tablets');
     for(const pane of hatchState.panes){
       assert(Math.abs((pane.bottom-pane.top)-372)<=2,`${pane.key} pane must keep the same 372px height`);
     }

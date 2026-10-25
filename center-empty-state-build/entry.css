@@ -1,3 +1,11 @@
+.hau-separator { flex: none; background: #0a0a0a; border: 0; }
+.hau-separator--horizontal { width: 100%; height: 1px; }
+.hau-separator--vertical { width: 1px; height: 100%; }
+.hashcod-workspace-divider { width: 100%; max-width: 384px; margin: 20px auto 0; display: flex; align-items: center; gap: 8px; }
+.hashcod-workspace-divider__line { flex: 1 1 auto; height: 1px; background: #0a0a0a; border: 0; }
+.hashcod-workspace-divider__mark { flex: none; display: grid; place-items: center; color: #0a0a0a; }
+.hashcod-workspace-divider__icon { width: 16px; height: 16px; }
+
 body[data-hashcod-entry-intro="1"] .entry-empty-state-stage {
   position: absolute;
   left: 50%;

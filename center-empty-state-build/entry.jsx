@@ -47,6 +47,8 @@ import SkillChat from './SkillChat';
 import SkillEditorIcon from './skill-chat/SkillEditorIcon';
 import { CodeBlockCommand } from './CodeBlockCommand';
 import { convertNpmCommand } from './lib/convert-npm-command';
+import { Separator } from './animate-ui/separator-radix';
+import { ComponentIcon } from 'lucide-react';
 
 const HATCH_STORAGE_KEY = "hashcod:hatch-code:v1";
 const JAVA_HATCH_STORAGE_KEY = "hashcod:hatch-java-code:v1";
@@ -1380,6 +1382,17 @@ function fileVaultFormatSize(bytes) {
   return value + " B";
 }
 
+// A thin black rule with a centered glyph, below everything the workspace column has.
+function WorkspaceDivider() {
+  return (
+    <div className="hashcod-workspace-divider">
+      <Separator className="hashcod-workspace-divider__line" />
+      <span className="hashcod-workspace-divider__mark"><ComponentIcon className="hashcod-workspace-divider__icon" /></span>
+      <Separator className="hashcod-workspace-divider__line" />
+    </div>
+  );
+}
+
 function FileVaultPageIcon({ file, size = 40 }) {
   const ext = fileVaultExt(file?.name);
   return (
@@ -2157,6 +2170,7 @@ function CenterWorkspaceEmptyState() {
         <ToolbookPanel toolsActive={tools} />
         <RequestFlowchart />
         <Career4 />
+        <WorkspaceDivider />
       </div>
 
       <HatchCodeEditor

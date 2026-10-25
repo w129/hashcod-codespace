@@ -857,16 +857,17 @@ index 975ff90..86fbeda 100644
              }
              let (ok, cancel) = buttons(ui, tl!("Close"));
 diff --git a/crates/ui-egui/src/icons.rs b/crates/ui-egui/src/icons.rs
-index 87ae0eb..053e8b5 100644
+index 87ae0eb..ff27a1c 100644
 --- a/crates/ui-egui/src/icons.rs
 +++ b/crates/ui-egui/src/icons.rs
-@@ -80,6 +80,9 @@ pub fn paint(p: &Painter, r: Rect, name: &str, c: Color32, accent: Color32) {
+@@ -80,6 +80,10 @@ pub fn paint(p: &Painter, r: Rect, name: &str, c: Color32, accent: Color32) {
      let green = Color32::from_rgb(0x2E, 0x8B, 0x57);
      let orange = Color32::from_rgb(0xE0, 0x7B, 0x1F);
      match name {
 +        "mrn_learn" => return crate::mrn::paint_icon(p, r, 0, c, a),
 +        "mrn_box" => return crate::mrn::paint_icon(p, r, 1, c, a),
 +        "mrn_wa" => return crate::mrn::paint_icon(p, r, 2, c, a),
++        "mrn_export" => return crate::mrn::paint_icon(p, r, 3, c, a),
          // Clipboard
          "paste" => {
              pen.rect(4.0, 3.5, 14.0, 17.0, c);
@@ -891,18 +892,19 @@ index cde1ffd..efac5db 100644
                  }
              }
 diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
-index af0385e..d0ea30b 100644
+index af0385e..3537c58 100644
 --- a/crates/ui-egui/src/lib.rs
 +++ b/crates/ui-egui/src/lib.rs
-@@ -58,6 +58,7 @@ pub mod ink;
+@@ -58,6 +58,8 @@ pub mod ink;
  pub mod keys;
  pub mod keytips;
  pub mod mini_toolbar;
 +pub mod mrn;
++mod mrn_export;
  pub mod objects;
  pub mod options;
  pub mod panes;
-@@ -86,6 +87,16 @@ use wordcraft_engine::Session;
+@@ -86,6 +88,16 @@ use wordcraft_engine::Session;
  pub use control::ControlRequest;
  pub use file_dialogs::{FileDialogAnswer, FileDialogRequest, open_filters};
  
@@ -919,7 +921,7 @@ index af0385e..d0ea30b 100644
  /// Platform services injected by the host (file dialogs, file I/O).
  #[derive(Default)]
  pub struct Services {
-@@ -141,6 +152,14 @@ pub struct Services {
+@@ -141,6 +153,14 @@ pub struct Services {
      /// names), where the platform lists them, so a paste that finds nothing it can use says what
      /// is there instead of "empty" (#833).
      pub clipboard_formats: Option<Box<dyn Fn() -> Vec<String>>>,
@@ -934,7 +936,7 @@ index af0385e..d0ea30b 100644
      /// Web: keep a font the user added (stored file name, original bytes) for the next visit
      /// (#582). Desktop fonts are stored by the font database itself, in the app's font folder.
      pub store_font: Option<Box<dyn Fn(&str, &[u8])>>,
-@@ -287,7 +306,7 @@ impl Default for UiState {
+@@ -287,7 +307,7 @@ impl Default for UiState {
              animations: theme::Animations::default(),
              legacy_dark: None,
              nav_tab: "headings".into(),
@@ -943,7 +945,7 @@ index af0385e..d0ea30b 100644
              author: String::new(),
              window: None,
              language: i18n::AUTO.into(),
-@@ -359,6 +378,8 @@ pub struct WordApp {
+@@ -359,6 +379,8 @@ pub struct WordApp {
      pub printing: printing::State,
      print_feedback_seen: Option<printing::Feedback>,
      pub canvas: canvas::CanvasState,
@@ -952,7 +954,7 @@ index af0385e..d0ea30b 100644
      /// Content control frames, check boxes and lists on the page.
      pub controls: content_controls::ControlUi,
      pub dialog: Option<dialogs::Dialog>,
-@@ -425,6 +446,15 @@ pub struct WordApp {
+@@ -425,6 +447,15 @@ pub struct WordApp {
      pub autosave: bool,
      pub word_count: (u64, usize),
      last_autosave: f64,
@@ -968,7 +970,7 @@ index af0385e..d0ea30b 100644
      /// The tab shown before the Equation tab came up (restored when editing ends).
      pub(crate) equation_prev_tab: Option<String>,
      /// SmartArt Text Pane: the item last focused (Promote, Demote and Add Shape act on it) and
-@@ -492,6 +522,7 @@ impl WordApp {
+@@ -492,6 +523,7 @@ impl WordApp {
              printing: Default::default(),
              print_feedback_seen: None,
              canvas: canvas::CanvasState::default(),
@@ -976,7 +978,7 @@ index af0385e..d0ea30b 100644
              controls: Default::default(),
              dialog: None,
              colors: None,
-@@ -526,6 +557,12 @@ impl WordApp {
+@@ -526,6 +558,12 @@ impl WordApp {
              autosave: true,
              word_count: (0, 0),
              last_autosave: 0.0,
@@ -989,7 +991,7 @@ index af0385e..d0ea30b 100644
              equation_prev_tab: None,
              smart_art_item: None,
              smart_art_typing: None,
-@@ -753,6 +790,7 @@ impl WordApp {
+@@ -753,6 +791,7 @@ impl WordApp {
          // "Save changes?" and AutoSave's go-ahead were both about the old one.
          if self.session.document_id() != document {
              self.autosave_path = None;
@@ -997,7 +999,7 @@ index af0385e..d0ea30b 100644
              if matches!(self.dialog, Some(dialogs::Dialog::SaveChanges { .. })) {
                  self.dialog = None;
              }
-@@ -1175,6 +1213,19 @@ impl WordApp {
+@@ -1175,6 +1214,32 @@ impl WordApp {
                  self.canvas.open_url = Some("https://discord.gg/artcraft".into());
                  json!({})
              }
@@ -1014,10 +1016,23 @@ index af0385e..d0ea30b 100644
 +                self.canvas.open_url = Some(mrn::order_url(&self.mrn));
 +                json!({})
 +            }
++            "ui.mrnExport" => {
++                match mrn::export(&self.mrn, self.services.download.as_deref()) {
++                    Ok(name) => {
++                        let msg = if i18n::current().code().starts_with("es") { format!("Descargado {name}") } else { format!("Downloaded {name}") };
++                        self.status(msg);
++                        json!({"ok": true, "name": name})
++                    }
++                    Err(e) => {
++                        self.status(e.clone());
++                        json!({"ok": false, "error": e})
++                    }
++                }
++            }
              "ui.caretAnimation" => {
                  // File › Options › Advanced › Animation: `value` true or false turns the caret's
                  // glide and fading blink on or off; no value reads it.
-@@ -1435,9 +1486,16 @@ impl WordApp {
+@@ -1435,9 +1500,16 @@ impl WordApp {
          self.drain_inbox();
          self.watch_fonts(ctx);
          self.autosave_tick(now_ms());
@@ -1035,7 +1050,7 @@ index af0385e..d0ea30b 100644
          self.collect_screenshots(ctx);
          self.issue_screenshots(ctx);
          if !self.synthetic.is_empty() {
-@@ -1499,6 +1557,10 @@ impl WordApp {
+@@ -1499,6 +1571,10 @@ impl WordApp {
      /// user saved to in this session, in a format that keeps everything, and never in the browser
      /// (a page can't write to the user's files; saving there is a download, #176).
      pub fn autosave_block(&self) -> Option<AutoSaveBlock> {
@@ -1046,7 +1061,7 @@ index af0385e..d0ea30b 100644
          if self.services.download.is_some() {
              return Some(AutoSaveBlock::Browser);
          }
-@@ -1528,12 +1590,26 @@ impl WordApp {
+@@ -1528,12 +1604,26 @@ impl WordApp {
          }
          self.autosave = on;
          self.session.autosave = on;
@@ -1073,7 +1088,7 @@ index af0385e..d0ea30b 100644
          if self.autosaves() && self.session.dirty && now - self.last_autosave > 2500.0 && now - self.canvas.caret_visible_since > 1500.0 {
              self.last_autosave = now;
              if let Err(e) = self.session.run("file.save", &json!({})) {
-@@ -1544,6 +1620,74 @@ impl WordApp {
+@@ -1544,6 +1634,74 @@ impl WordApp {
          }
      }
  
@@ -1148,7 +1163,7 @@ index af0385e..d0ea30b 100644
      /// Inject synthetic input events from the control channel (one pointer event per frame).
      pub fn raw_input_hook(&mut self, raw: &mut egui::RawInput) {
          if self.synthetic.is_empty() {
-@@ -1604,6 +1748,7 @@ impl WordApp {
+@@ -1604,6 +1762,7 @@ impl WordApp {
          colors::show(self, &ctx);
          zotero::show_alert(self, &ctx);
          read_aloud::show(self, &ctx);
@@ -1156,7 +1171,7 @@ index af0385e..d0ea30b 100644
          crate::keytips::show(self, &ctx, ui);
          keys::global_shortcuts(self, &ctx);
          self.refocus_after_chrome_click(&ctx);
-@@ -1611,9 +1756,9 @@ impl WordApp {
+@@ -1611,9 +1770,9 @@ impl WordApp {
              ctx.open_url(egui::OpenUrl::new_tab(url));
          }
          let title = if self.has_document() {
@@ -1168,7 +1183,7 @@ index af0385e..d0ea30b 100644
          };
          if title != self.sent_title {
              ctx.send_viewport_cmd(egui::ViewportCommand::Title(title.clone()));
-@@ -1656,6 +1801,20 @@ impl WordApp {
+@@ -1656,6 +1815,20 @@ impl WordApp {
          let Some(inbox) = self.services.inbox.clone() else { return };
          let files = std::mem::take(&mut *inbox.lock().unwrap_or_else(|e| e.into_inner()));
          for (name, bytes) in files {
@@ -1191,10 +1206,10 @@ index af0385e..d0ea30b 100644
              // Any recipient file ends the pending picker request, so a later .txt drop opens normally.
 diff --git a/crates/ui-egui/src/mrn.rs b/crates/ui-egui/src/mrn.rs
 new file mode 100644
-index 0000000..56ed38d
+index 0000000..8744396
 --- /dev/null
 +++ b/crates/ui-egui/src/mrn.rs
-@@ -0,0 +1,269 @@
+@@ -0,0 +1,289 @@
 +//! Hashcod Craft's `mrn` tab (mini red neuronal): "Start learning" keeps what the user types in a
 +//! temporary memory (the "Intermediary process" box) and the WhatsApp button places the order for a
 +//! mini neural network with DIKTATCART. Opt-in per session (off at start), memory only: nothing is
@@ -1213,6 +1228,7 @@ index 0000000..56ed38d
 +const LEARN: &[u8] = include_bytes!("../assets/hashcod-mrn-learn.rgba");
 +const BOX: &[u8] = include_bytes!("../assets/hashcod-mrn-box.rgba");
 +const WA: &[u8] = include_bytes!("../assets/hashcod-mrn-wa.rgba");
++const EXPORT_ICON: &[u8] = include_bytes!("../assets/hashcod-mrn-export.rgba");
 +
 +#[derive(Default)]
 +pub struct Mrn {
@@ -1256,6 +1272,11 @@ index 0000000..56ed38d
 +    pub fn chars(&self) -> usize {
 +        self.chars
 +    }
++    /// A read-only copy of the memory, for export training only (the export never leaves the
++    /// browser; nothing here reaches a server).
++    pub(crate) fn export_text(&self) -> String {
++        self.buf.clone()
++    }
 +}
 +
 +fn es() -> bool {
@@ -1274,7 +1295,8 @@ index 0000000..56ed38d
 +    let bytes = match which {
 +        0 => LEARN,
 +        1 => BOX,
-+        _ => WA,
++        2 => WA,
++        _ => EXPORT_ICON,
 +    };
 +    let h = ctx.load_texture("hashcod_mrn", egui::ColorImage::from_rgba_unmultiplied([SIZE, SIZE], bytes), egui::TextureOptions::LINEAR);
 +    ctx.data_mut(|d| d.insert_temp(id, h.clone()));
@@ -1331,7 +1353,20 @@ index 0000000..56ed38d
 +    });
 +    group(ui, "Order", None, app, |ui, app| {
 +        big(ui, app, "mrn_wa", "Order neural\nnetwork", "ui.mrnOrder", serde_json::json!({}), false);
++        big(ui, app, "mrn_export", "Export recorded\nneural network", "ui.mrnExport", serde_json::json!({}), false);
 +    });
++}
++
++/// Trains a small model from the recorded memory and hands the finished `.zip`
++/// (`metadata.json` + `minired.onnx`) to the host's download service. The training and the file
++/// itself never leave this tab: `download` only receives the already-built zip bytes.
++pub fn export(m: &Mrn, download: Option<&dyn Fn(&str, &[u8]) -> Result<(), String>>) -> Result<String, String> {
++    let built = crate::mrn_export::build(m)?;
++    let name = "hashcod-minired.zip";
++    match download {
++        Some(f) => f(name, &built.zip).map(|_| name.to_string()),
++        None => Err(tr("No se puede descargar en este modo del editor.", "Downloads aren't available in this editor mode.").to_string()),
++    }
 +}
 +
 +/// A small card beside the box button: counts, a capacity bar and a live spectrum of the memory.
@@ -1462,6 +1497,538 @@ index 0000000..56ed38d
 +        assert!(u.starts_with("https://wa.me/18294721257?text=Hola%20DIKTATCART"));
 +        assert!(!u.contains("secreto") && !u.contains("confidencial"));
 +        assert!(u.contains("20%20caracteres"));
++    }
++}
+diff --git a/crates/ui-egui/src/mrn_export.rs b/crates/ui-egui/src/mrn_export.rs
+new file mode 100644
+index 0000000..7f5e5b1
+--- /dev/null
++++ b/crates/ui-egui/src/mrn_export.rs
+@@ -0,0 +1,526 @@
++//! Export for the `mrn` tab: turns the "Start learning" temporary memory into a small, real,
++//! character-transition ("bigram") model — trained right here in the browser, from the recorded
++//! text, with nothing sent anywhere — and packages it as a downloadable `.zip` holding
++//! `metadata.json` and `minired.onnx`. The graph (one `Gemm` + one `Softmax`) and the metadata
++//! schema (`skills_map`/`roles_map`/`output_type`) match what `minired-runtime/engine.py`'s
++//! validator and the miniredes Fábrica expect, so the same zip downloaded here can also be
++//! uploaded there if the person chooses to. No ONNX or ZIP crate is pulled in: both formats are
++//! small, fixed and well documented, so they are written by hand with plain `Vec<u8>` — the same
++//! choice `minired-runtime/mrn_a01.py` made for its own export, to stay inside a known-safe,
++//! validator-friendly operator set.
++
++use std::collections::HashMap;
++
++use crate::mrn::Mrn;
++
++const MIN_CHARS: usize = 2;
++const MAX_VOCAB: usize = 40;
++const OTHER_LABEL: &str = "\u{25A1}OTHER";
++const OPSET_VERSION: i64 = 17;
++const IR_VERSION: i64 = 9;
++
++fn es() -> bool {
++    crate::i18n::current().code().starts_with("es")
++}
++
++pub fn tr_pub(es_: &str, en: &str) -> String {
++    if es() { es_.to_string() } else { en.to_string() }
++}
++
++pub struct Export {
++    pub zip: Vec<u8>,
++    #[cfg(test)]
++    pub metadata_json: Vec<u8>,
++    #[cfg(test)]
++    pub onnx: Vec<u8>,
++}
++
++/// Builds the zip from the memory's current contents. `Err` only when there is nothing to learn
++/// from yet (fewer than two characters recorded).
++pub fn build(m: &Mrn) -> Result<Export, String> {
++    let text = m.export_text();
++    if text.chars().count() < MIN_CHARS {
++        return Err(tr_pub(
++            "Activa «Start learning» y escribe algo antes de exportar.",
++            "Turn on “Start learning” and type something before exporting.",
++        ));
++    }
++    let (vocab, weights) = train_bigram(&text);
++    let onnx = build_onnx(vocab.len(), &weights);
++    let metadata = build_metadata(&vocab, &onnx, m.chars(), m.words);
++    let metadata_json = serde_json::to_vec_pretty(&metadata).map_err(|e| e.to_string())?;
++    let zip = build_zip(&[("metadata.json", &metadata_json), ("minired.onnx", &onnx)]);
++    Ok(Export {
++        zip,
++        #[cfg(test)]
++        metadata_json,
++        #[cfg(test)]
++        onnx,
++    })
++}
++
++/// Trains a character-level bigram (`P(next char | current char)`) from the recorded text with
++/// add-one (Laplace) smoothing, returns its vocabulary (capped to `MAX_VOCAB`; the least frequent
++/// characters collapse into one "OTHER" bucket) and the `V×V` matrix of **log**-probabilities — the
++/// exact numbers a `Gemm` into a `Softmax` needs to reproduce those probabilities at inference time.
++fn train_bigram(text: &str) -> (Vec<String>, Vec<f32>) {
++    // Case-folded: the Fábrica's `skill_name()` casefolds every `skills_map` key too, so keeping
++    // "A" and "a" as separate vocabulary slots would collide into the same name and be rejected as
++    // a duplicate once uploaded there. Folding here keeps the two systems' idea of a "skill" the same.
++    let text: String = text.to_lowercase();
++    let mut freq: HashMap<char, usize> = HashMap::new();
++    for c in text.chars() {
++        *freq.entry(c).or_insert(0) += 1;
++    }
++    let mut by_freq: Vec<(char, usize)> = freq.into_iter().collect();
++    by_freq.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
++    let overflow = by_freq.len() > MAX_VOCAB;
++    let keep = if overflow { MAX_VOCAB - 1 } else { by_freq.len() };
++    let mut kept: Vec<char> = by_freq.into_iter().take(keep).map(|(c, _)| c).collect();
++    kept.sort_unstable();
++    let index: HashMap<char, usize> = kept.iter().enumerate().map(|(i, c)| (*c, i)).collect();
++    let v = kept.len() + if overflow { 1 } else { 0 };
++    let other_index = v.saturating_sub(1);
++    let idx_of = |c: char| -> usize { *index.get(&c).unwrap_or(&other_index) };
++
++    let mut counts = vec![1.0f32; v * v]; // Laplace smoothing: every transition starts at count 1.
++    let chars: Vec<char> = text.chars().collect();
++    for w in chars.windows(2) {
++        counts[idx_of(w[0]) * v + idx_of(w[1])] += 1.0;
++    }
++    let mut weights = vec![0.0f32; v * v];
++    for i in 0..v {
++        let row_sum: f32 = counts[i * v..i * v + v].iter().sum();
++        for j in 0..v {
++            weights[i * v + j] = (counts[i * v + j] / row_sum).ln();
++        }
++    }
++    let mut vocab: Vec<String> = kept.iter().map(|c| safe_label(*c)).collect();
++    if overflow {
++        vocab.push(OTHER_LABEL.to_string());
++    }
++    (vocab, weights)
++}
++
++/// `metadata.json`'s `skills_map`/`roles_map` keys go through the Fábrica's own `label()` (trims,
++/// then rejects anything that becomes empty or contains a Unicode control/format character) — so a
++/// bare space, tab or newline can't be used as a key directly. Give those (and any other such
++/// character) a readable stand-in instead; every other character is kept as itself.
++fn safe_label(c: char) -> String {
++    match c {
++        ' ' => "␠ SPACE".to_string(),
++        '\t' => "␉ TAB".to_string(),
++        '\n' => "␊ NEWLINE".to_string(),
++        '\r' => "␍ CR".to_string(),
++        c if c.is_control() || c.is_whitespace() => format!("U+{:04X}", c as u32),
++        c => c.to_string(),
++    }
++}
++
++fn build_metadata(vocab: &[String], onnx: &[u8], chars: usize, words: usize) -> serde_json::Value {
++    let skills_map: serde_json::Map<String, serde_json::Value> =
++        vocab.iter().enumerate().map(|(i, s)| (s.clone(), serde_json::Value::from(i))).collect();
++    let roles_map: serde_json::Map<String, serde_json::Value> =
++        vocab.iter().enumerate().map(|(i, s)| (i.to_string(), serde_json::Value::from(s.clone()))).collect();
++    serde_json::json!({
++        "version": "1.0",
++        "type": "hin-bigram-char",
++        "brand": "hashcod",
++        "source": "hashcod-craft-mrn-tab",
++        "created_ms": crate::now_ms(),
++        "skills_map": skills_map,
++        "roles_map": roles_map,
++        "output_type": "probabilities",
++        "vector_system": { "onnx_sha256": sha256_hex(onnx) },
++        "stats": { "chars_recorded": chars, "words_recorded": words, "vocab_size": vocab.len() },
++        "note_es": "Modelo de transición de caracteres (bigrama) entrenado en el navegador a partir de la memoria temporal de «Start learning». El texto nunca salió de este equipo.",
++        "note_en": "A character-transition (bigram) model trained in the browser from the “Start learning” temporary memory. The text never left this device.",
++    })
++}
++
++// --- Minimal SHA-256 (FIPS 180-4), used only to fingerprint the exported .onnx in metadata.json. ---
++fn sha256_hex(data: &[u8]) -> String {
++    const K: [u32; 64] = [
++        0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3,
++        0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
++        0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13,
++        0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
++        0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208,
++        0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
++    ];
++    let mut h: [u32; 8] =
++        [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
++    let mut msg = data.to_vec();
++    let bit_len = (data.len() as u64) * 8;
++    msg.push(0x80);
++    while msg.len() % 64 != 56 {
++        msg.push(0);
++    }
++    msg.extend_from_slice(&bit_len.to_be_bytes());
++    for chunk in msg.chunks(64) {
++        let mut w = [0u32; 64];
++        for i in 0..16 {
++            w[i] = u32::from_be_bytes([chunk[i * 4], chunk[i * 4 + 1], chunk[i * 4 + 2], chunk[i * 4 + 3]]);
++        }
++        for i in 16..64 {
++            let s0 = w[i - 15].rotate_right(7) ^ w[i - 15].rotate_right(18) ^ (w[i - 15] >> 3);
++            let s1 = w[i - 2].rotate_right(17) ^ w[i - 2].rotate_right(19) ^ (w[i - 2] >> 10);
++            w[i] = w[i - 16].wrapping_add(s0).wrapping_add(w[i - 7]).wrapping_add(s1);
++        }
++        let (mut a, mut b, mut c, mut d, mut e, mut f, mut g, mut hh) = (h[0], h[1], h[2], h[3], h[4], h[5], h[6], h[7]);
++        for i in 0..64 {
++            let s1 = e.rotate_right(6) ^ e.rotate_right(11) ^ e.rotate_right(25);
++            let ch = (e & f) ^ ((!e) & g);
++            let t1 = hh.wrapping_add(s1).wrapping_add(ch).wrapping_add(K[i]).wrapping_add(w[i]);
++            let s0 = a.rotate_right(2) ^ a.rotate_right(13) ^ a.rotate_right(22);
++            let maj = (a & b) ^ (a & c) ^ (b & c);
++            let t2 = s0.wrapping_add(maj);
++            hh = g;
++            g = f;
++            f = e;
++            e = d.wrapping_add(t1);
++            d = c;
++            c = b;
++            b = a;
++            a = t1.wrapping_add(t2);
++        }
++        h[0] = h[0].wrapping_add(a);
++        h[1] = h[1].wrapping_add(b);
++        h[2] = h[2].wrapping_add(c);
++        h[3] = h[3].wrapping_add(d);
++        h[4] = h[4].wrapping_add(e);
++        h[5] = h[5].wrapping_add(f);
++        h[6] = h[6].wrapping_add(g);
++        h[7] = h[7].wrapping_add(hh);
++    }
++    h.iter().map(|v| format!("{v:08x}")).collect()
++}
++
++// --- Minimal protobuf (proto3) wire-format writer: only what this module's fixed ONNX graph needs. ---
++mod pb {
++    pub fn varint(buf: &mut Vec<u8>, mut v: u64) {
++        loop {
++            let b = (v & 0x7f) as u8;
++            v >>= 7;
++            if v == 0 {
++                buf.push(b);
++                break;
++            }
++            buf.push(b | 0x80);
++        }
++    }
++    fn tag(buf: &mut Vec<u8>, field: u32, wire: u32) {
++        varint(buf, ((field as u64) << 3) | wire as u64);
++    }
++    pub fn bytes(buf: &mut Vec<u8>, field: u32, data: &[u8]) {
++        tag(buf, field, 2);
++        varint(buf, data.len() as u64);
++        buf.extend_from_slice(data);
++    }
++    pub fn string(buf: &mut Vec<u8>, field: u32, s: &str) {
++        bytes(buf, field, s.as_bytes());
++    }
++    pub fn message(buf: &mut Vec<u8>, field: u32, msg: &[u8]) {
++        bytes(buf, field, msg);
++    }
++    pub fn int(buf: &mut Vec<u8>, field: u32, v: i64) {
++        tag(buf, field, 0);
++        varint(buf, v as u64);
++    }
++}
++
++fn tensor_proto(name: &str, dims: &[i64], data: &[f32]) -> Vec<u8> {
++    let mut m = Vec::new();
++    for d in dims {
++        pb::int(&mut m, 1, *d); // dims (repeated int64)
++    }
++    pb::int(&mut m, 2, 1); // data_type = FLOAT
++    pb::string(&mut m, 8, name);
++    let mut raw = Vec::with_capacity(data.len() * 4);
++    for v in data {
++        raw.extend_from_slice(&v.to_le_bytes());
++    }
++    pb::bytes(&mut m, 9, &raw); // raw_data
++    m
++}
++
++fn value_info(name: &str, dims: &[i64]) -> Vec<u8> {
++    let mut shape = Vec::new();
++    for d in dims {
++        let mut dim = Vec::new();
++        pb::int(&mut dim, 1, *d); // Dimension.dim_value
++        pb::message(&mut shape, 1, &dim); // TensorShapeProto.dim (repeated)
++    }
++    let mut tensor_type = Vec::new();
++    pb::int(&mut tensor_type, 1, 1); // elem_type = FLOAT
++    pb::message(&mut tensor_type, 2, &shape);
++    let mut ty = Vec::new();
++    pb::message(&mut ty, 1, &tensor_type); // TypeProto.tensor_type
++    let mut vi = Vec::new();
++    pb::string(&mut vi, 1, name);
++    pb::message(&mut vi, 2, &ty);
++    vi
++}
++
++fn node(inputs: &[&str], outputs: &[&str], name: &str, op_type: &str, attrs: &[Vec<u8>]) -> Vec<u8> {
++    let mut n = Vec::new();
++    for i in inputs {
++        pb::string(&mut n, 1, i);
++    }
++    for o in outputs {
++        pb::string(&mut n, 2, o);
++    }
++    pb::string(&mut n, 3, name);
++    pb::string(&mut n, 4, op_type);
++    for a in attrs {
++        pb::message(&mut n, 5, a);
++    }
++    n
++}
++
++fn attr_int(name: &str, v: i64) -> Vec<u8> {
++    let mut a = Vec::new();
++    pb::string(&mut a, 1, name);
++    pb::int(&mut a, 3, v); // AttributeProto.i
++    pb::int(&mut a, 20, 2); // AttributeProto.type = INT
++    a
++}
++
++/// A single `Gemm` (the trained `V×V` transition matrix as its weight input) feeding a `Softmax`:
++/// the smallest graph that reproduces the trained probabilities and stays inside
++/// `minired-runtime/engine.py`'s dense-mini-network operator whitelist, with the single
++/// `[1, V]` input/output its validator requires for a `skills_map`/`roles_map` pair of size `V`.
++fn build_onnx(vocab_len: usize, weights: &[f32]) -> Vec<u8> {
++    let v = vocab_len as i64;
++    let gemm = node(&["input", "W"], &["logits"], "transition", "Gemm", &[]);
++    let softmax = node(&["logits"], &["output"], "softmax", "Softmax", &[attr_int("axis", 1)]);
++    let w = tensor_proto("W", &[v, v], weights);
++
++    let mut graph = Vec::new();
++    pb::message(&mut graph, 1, &gemm); // node
++    pb::message(&mut graph, 1, &softmax); // node
++    pb::string(&mut graph, 2, "hashcod-mrn-bigram"); // name
++    pb::message(&mut graph, 5, &w); // initializer
++    pb::message(&mut graph, 11, &value_info("input", &[1, v])); // input
++    pb::message(&mut graph, 12, &value_info("output", &[1, v])); // output
++
++    let mut opset = Vec::new();
++    pb::int(&mut opset, 2, OPSET_VERSION); // OperatorSetIdProto.version (domain "" by default)
++
++    let mut model = Vec::new();
++    pb::int(&mut model, 1, IR_VERSION); // ir_version
++    pb::message(&mut model, 8, &opset); // opset_import
++    pb::string(&mut model, 2, "hashcod-craft-mrn"); // producer_name
++    pb::message(&mut model, 7, &graph); // graph
++    model
++}
++
++// --- Minimal ZIP writer (STORED, no compression — both files are already small): local file
++// headers + central directory + end-of-central-directory record, per the standard ZIP format. ---
++fn crc32(data: &[u8]) -> u32 {
++    let mut crc = 0xFFFF_FFFFu32;
++    for &b in data {
++        crc ^= b as u32;
++        for _ in 0..8 {
++            let mask = (crc & 1).wrapping_neg();
++            crc = (crc >> 1) ^ (0xEDB8_8320 & mask);
++        }
++    }
++    !crc
++}
++
++fn build_zip(entries: &[(&str, &[u8])]) -> Vec<u8> {
++    let mut out = Vec::new();
++    let mut offsets = Vec::with_capacity(entries.len());
++    for (name, data) in entries {
++        offsets.push(out.len() as u32);
++        let crc = crc32(data);
++        out.extend_from_slice(&0x0403_4b50u32.to_le_bytes()); // local file header signature
++        out.extend_from_slice(&20u16.to_le_bytes()); // version needed
++        out.extend_from_slice(&0u16.to_le_bytes()); // flags
++        out.extend_from_slice(&0u16.to_le_bytes()); // method = stored
++        out.extend_from_slice(&0u16.to_le_bytes()); // mod time
++        out.extend_from_slice(&0u16.to_le_bytes()); // mod date
++        out.extend_from_slice(&crc.to_le_bytes());
++        out.extend_from_slice(&(data.len() as u32).to_le_bytes()); // compressed size
++        out.extend_from_slice(&(data.len() as u32).to_le_bytes()); // uncompressed size
++        out.extend_from_slice(&(name.len() as u16).to_le_bytes());
++        out.extend_from_slice(&0u16.to_le_bytes()); // extra field length
++        out.extend_from_slice(name.as_bytes());
++        out.extend_from_slice(data);
++    }
++    let mut central = Vec::new();
++    for (i, (name, data)) in entries.iter().enumerate() {
++        let crc = crc32(data);
++        central.extend_from_slice(&0x0201_4b50u32.to_le_bytes()); // central directory signature
++        central.extend_from_slice(&20u16.to_le_bytes()); // version made by
++        central.extend_from_slice(&20u16.to_le_bytes()); // version needed
++        central.extend_from_slice(&0u16.to_le_bytes()); // flags
++        central.extend_from_slice(&0u16.to_le_bytes()); // method
++        central.extend_from_slice(&0u16.to_le_bytes()); // time
++        central.extend_from_slice(&0u16.to_le_bytes()); // date
++        central.extend_from_slice(&crc.to_le_bytes());
++        central.extend_from_slice(&(data.len() as u32).to_le_bytes());
++        central.extend_from_slice(&(data.len() as u32).to_le_bytes());
++        central.extend_from_slice(&(name.len() as u16).to_le_bytes());
++        central.extend_from_slice(&0u16.to_le_bytes()); // extra length
++        central.extend_from_slice(&0u16.to_le_bytes()); // comment length
++        central.extend_from_slice(&0u16.to_le_bytes()); // disk number start
++        central.extend_from_slice(&0u16.to_le_bytes()); // internal attrs
++        central.extend_from_slice(&0u32.to_le_bytes()); // external attrs
++        central.extend_from_slice(&offsets[i].to_le_bytes());
++        central.extend_from_slice(name.as_bytes());
++    }
++    let central_start = out.len() as u32;
++    let central_len = central.len() as u32;
++    out.extend_from_slice(&central);
++    out.extend_from_slice(&0x0605_4b50u32.to_le_bytes()); // end of central directory signature
++    out.extend_from_slice(&0u16.to_le_bytes()); // this disk
++    out.extend_from_slice(&0u16.to_le_bytes()); // disk with central dir start
++    out.extend_from_slice(&(entries.len() as u16).to_le_bytes());
++    out.extend_from_slice(&(entries.len() as u16).to_le_bytes());
++    out.extend_from_slice(&central_len.to_le_bytes());
++    out.extend_from_slice(&central_start.to_le_bytes());
++    out.extend_from_slice(&0u16.to_le_bytes()); // comment length
++    out
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use std::io::Write;
++
++    #[test]
++    fn needs_at_least_two_characters() {
++        let m = Mrn::default();
++        assert!(build(&m).is_err());
++    }
++
++    #[test]
++    fn trains_a_real_probability_distribution_per_row() {
++        let (vocab, weights) = train_bigram("ababababab");
++        assert_eq!(vocab, vec!["a".to_string(), "b".to_string()]);
++        let v = vocab.len();
++        for i in 0..v {
++            let sum: f32 = weights[i * v..i * v + v].iter().map(|w| w.exp()).sum();
++            assert!((sum - 1.0).abs() < 1e-5, "row {i} doesn't sum to 1: {sum}");
++        }
++    }
++
++    #[test]
++    fn overflow_vocab_gets_an_other_bucket() {
++        let text: String = (0..60).map(|i| char::from_u32(0x61 + i).unwrap_or('z')).collect();
++        let (vocab, weights) = train_bigram(&text);
++        assert_eq!(vocab.len(), MAX_VOCAB);
++        assert_eq!(vocab.last().unwrap(), OTHER_LABEL);
++        let v = vocab.len();
++        assert_eq!(weights.len(), v * v);
++    }
++
++    /// Writes a real export to disk and asks the actual `minired-runtime` Python stack (the one the
++    /// Fábrica runs) to validate it: `onnx.checker.check_model`, `engine.py`'s own
++    /// `validate_metadata`/`_validate_graph` (byte-identical to what a real upload would run), and
++    /// an `onnxruntime` inference that the Softmax output is a real probability distribution.
++    #[test]
++    fn exported_pair_passes_the_real_fabrica_validator() {
++        // Only runs when pointed at a hashcod-codespace checkout (`minired-runtime/engine.py` is
++        // the Fábrica's own Python validator, in a sibling repository, not part of this one):
++        // `HASHCOD_MINIRED_RUNTIME_DIR=/path/to/hashcod-codespace/minired-runtime cargo test ...`.
++        // `wordcraft-build/build.sh` only runs `cargo build`, never `cargo test`, so this never
++        // gates the real build; it is a verification tool for whoever maintains this patch.
++        let Ok(minired_dir) = std::env::var("HASHCOD_MINIRED_RUNTIME_DIR") else {
++            eprintln!("skipped: set HASHCOD_MINIRED_RUNTIME_DIR to validate against the real engine.py");
++            return;
++        };
++        if !std::path::Path::new(&minired_dir).join("engine.py").is_file() {
++            eprintln!("skipped: {minired_dir}/engine.py not found");
++            return;
++        }
++        let mut m = Mrn::default();
++        m.learning = true;
++        m.feed("the quick brown fox jumps over the lazy dog. the dog barks.", 1.0);
++        let export = build(&m).expect("export");
++
++        let dir = std::env::temp_dir().join(format!("hashcod-mrn-export-test-{}", std::process::id()));
++        std::fs::create_dir_all(&dir).unwrap();
++        let onnx_path = dir.join("minired.onnx");
++        let meta_path = dir.join("metadata.json");
++        std::fs::write(&onnx_path, &export.onnx).unwrap();
++        std::fs::write(&meta_path, &export.metadata_json).unwrap();
++
++        let script = format!(
++            r#"
++import json, sys
++sys.path.insert(0, {minired_dir:?})
++import onnx, onnxruntime as ort
++import numpy as np
++import engine
++
++model = onnx.load({onnx_path:?})
++onnx.checker.check_model(model)
++
++metadata = json.load(open({meta_path:?}))
++encoded, skills, roles, output_type, checksum = engine.validate_metadata(metadata)
++assert output_type == "probabilities"
++engine._validate_graph(model, len(skills), len(roles))
++
++sess = ort.InferenceSession(open({onnx_path:?}, "rb").read())
++input_name = sess.get_inputs()[0].name
++x = np.zeros((1, len(skills)), dtype=np.float32)
++x[0, 0] = 1.0
++(y,) = sess.run(None, {{input_name: x}})
++assert y.shape == (1, len(roles)), y.shape
++assert abs(float(y.sum()) - 1.0) < 1e-4, float(y.sum())
++assert (y >= 0).all() and (y <= 1).all()
++print("OK")
++"#,
++            minired_dir = minired_dir,
++            onnx_path = onnx_path.to_string_lossy(),
++            meta_path = meta_path.to_string_lossy(),
++        );
++        let script_path = dir.join("validate.py");
++        std::fs::File::create(&script_path).unwrap().write_all(script.as_bytes()).unwrap();
++        let out = std::process::Command::new("python3").arg(&script_path).output().expect("run python3");
++        std::fs::remove_dir_all(&dir).ok();
++        assert!(
++            out.status.success() && String::from_utf8_lossy(&out.stdout).trim() == "OK",
++            "stdout: {}\nstderr: {}",
++            String::from_utf8_lossy(&out.stdout),
++            String::from_utf8_lossy(&out.stderr)
++        );
++    }
++
++    #[test]
++    fn zip_opens_with_the_two_expected_files() {
++        let mut m = Mrn::default();
++        m.learning = true;
++        m.feed("hola mundo, esto es una prueba de exportacion", 1.0);
++        let export = build(&m).expect("export");
++
++        let dir = std::env::temp_dir().join(format!("hashcod-mrn-zip-test-{}", std::process::id()));
++        std::fs::create_dir_all(&dir).unwrap();
++        let zip_path = dir.join("export.zip");
++        std::fs::write(&zip_path, &export.zip).unwrap();
++        let script = format!(
++            r#"
++import zipfile
++z = zipfile.ZipFile({zip_path:?})
++names = sorted(z.namelist())
++assert names == ["metadata.json", "minired.onnx"], names
++assert z.testzip() is None
++print("OK")
++"#,
++            zip_path = zip_path.to_string_lossy(),
++        );
++        let script_path = dir.join("check_zip.py");
++        std::fs::File::create(&script_path).unwrap().write_all(script.as_bytes()).unwrap();
++        let out = std::process::Command::new("python3").arg(&script_path).output().expect("run python3");
++        std::fs::remove_dir_all(&dir).ok();
++        assert!(
++            out.status.success() && String::from_utf8_lossy(&out.stdout).trim() == "OK",
++            "stdout: {}\nstderr: {}",
++            String::from_utf8_lossy(&out.stdout),
++            String::from_utf8_lossy(&out.stderr)
++        );
 +    }
 +}
 diff --git a/crates/ui-egui/src/options.rs b/crates/ui-egui/src/options.rs

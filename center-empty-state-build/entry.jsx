@@ -47,6 +47,8 @@ import SkillChat from './SkillChat';
 import SkillEditorIcon from './skill-chat/SkillEditorIcon';
 import { CodeBlockCommand } from './CodeBlockCommand';
 import { convertNpmCommand } from './lib/convert-npm-command';
+import ExtraLanguageTablets from './ExtraLanguageTablets';
+import EXTRA_LANGUAGE_TABLETS from './hatch-extra-languages-data';
 import { Separator } from './animate-ui/separator-radix';
 import { ComponentIcon } from 'lucide-react';
 
@@ -1041,6 +1043,7 @@ function HatchCodeEditor({ open, onClose }) {
                 />
               }
             />
+            <ExtraLanguageTablets tablets={EXTRA_LANGUAGE_TABLETS} />
           </div>
         </motion.div>
       </motion.div>

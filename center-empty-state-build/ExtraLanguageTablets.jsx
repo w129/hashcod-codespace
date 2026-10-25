@@ -118,7 +118,7 @@ function ExtraCodeTablet({ id, lang, label, filename, icon, code: initialCode })
   };
 
   const runCode = () => {
-    pushRunCommand({ command: buildRunCommand({ lang, filename, code }), label: filename });
+    pushRunCommand({ commands: buildRunCommand({ lang, filename, code }), label: filename });
   };
 
   return (

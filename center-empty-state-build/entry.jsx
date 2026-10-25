@@ -736,7 +736,7 @@ function CodePane({
   };
 
   const runCode = () => {
-    pushRunCommand({ command: buildRunCommand({ lang: paneKey, filename, code }), label: filename });
+    pushRunCommand({ commands: buildRunCommand({ lang: paneKey, filename, code }), label: filename });
   };
 
   return (
@@ -1007,7 +1007,13 @@ function HatchCodeEditor({ open, onClose }) {
             </span>
             <CodeBlockCommand
               {...convertNpmCommand("npx shadcn@latest add button")}
-              run={runEntry?.command}
+              {...(runEntry ? {
+                run: runEntry.commands.npm,
+                npm: runEntry.commands.npm,
+                pnpm: runEntry.commands.pnpm,
+                yarn: runEntry.commands.yarn,
+                bun: runEntry.commands.bun,
+              } : {})}
               icons={{ run: <span className="cbc-icon" aria-hidden="true"><RunIcon /></span> }}
               show={runEntry ? ["run", "shadcn", "pnpm", "npm", "yarn", "bun"] : ["shadcn", "pnpm", "npm", "yarn", "bun"]}
               forceActive="run"

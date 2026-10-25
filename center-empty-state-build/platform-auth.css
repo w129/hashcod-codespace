@@ -41,6 +41,10 @@ body.hau-open { overflow: hidden !important; }
 .hau-wa:focus-visible { outline: 2px solid #40c351; outline-offset: 2px; }
 .hau-submit:hover:not(:disabled) { background: #000; }
 .hau-submit:disabled { opacity: .6; }
+.hau-turnstile { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.hau-turnstile-widget { min-height: 65px; }
+.hau-turnstile-hint { margin: 0; color: #475569; font-size: 12px; text-align: center; }
+.hau-turnstile-hint--error { color: #b42318; }
 @media (max-width: 760px) {
   .hau { flex-direction: column; }
   .hau-brand { flex: 0 0 auto; padding: 24px 20px; gap: 24px; }

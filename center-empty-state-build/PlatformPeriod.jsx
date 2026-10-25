@@ -98,11 +98,11 @@ export default function PlatformPeriod() {
   }
 
   // Hashcod accounts: with HASHCOD_REQUIRE_LOGIN the server closes everything for visitors without one, and this is what they see first.
-  const [auth, setAuth] = useState({ loaded: false, need: false, required: false, email: '', providers: null, available: true, recovery: false });
+  const [auth, setAuth] = useState({ loaded: false, need: false, required: false, email: '', providers: null, available: true, recovery: false, turnstile: null });
   useEffect(() => {
     let live = true;
     fetch('/api/platform-auth?action=session', { credentials: 'same-origin', cache: 'no-store' }).then(r => r.json()).then(d => {
-      if (live && d?.ok) setAuth({ loaded: true, need: !!d.required && !d.signedIn, required: !!d.required, email: d.email || '', providers: d.providers || null, available: d.available !== false, recovery: d.recovery === true });
+      if (live && d?.ok) setAuth({ loaded: true, need: !!d.required && !d.signedIn, required: !!d.required, email: d.email || '', providers: d.providers || null, available: d.available !== false, recovery: d.recovery === true, turnstile: d.turnstile || null });
       else if (live) setAuth(a => ({ ...a, loaded: true }));
     }).catch(() => { if (live) setAuth(a => ({ ...a, loaded: true })); });
     return () => { live = false; };
@@ -129,7 +129,7 @@ export default function PlatformPeriod() {
     {error && !open && <p className="hpa-error" role="alert">{error}</p>}
     {auth.required && auth.email && !auth.need && <AccountButton email={auth.email} onSignOut={signOut} />}
     {auth.need && accepted && !validitySeen && <ValidityGate onDone={passValidity} />}
-    {auth.need && accepted && validitySeen && <AuthScreen providers={auth.providers} available={auth.available} recovery={auth.recovery} />}
+    {auth.need && accepted && validitySeen && <AuthScreen providers={auth.providers} available={auth.available} recovery={auth.recovery} turnstile={auth.turnstile} />}
     {open && accepted && auth.loaded && !auth.need && <EntryCheckout onEnter={enter} onVerify={verify} reference={period.reference || ''} busy={busy} error={error} />}
   </>;
 }

@@ -160,6 +160,7 @@ function ExtraCodeTablet({ id, lang, label, filename, icon, code: initialCode })
       {shareOpen && (
         <HatchShareDialog
           code={code}
+          oldCode={initialCode}
           filename={filename}
           label={label}
           lang={lang}

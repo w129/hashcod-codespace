@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { DiffViewer } from './DiffViewer';
 import './hatch-share-dialog.css';
 
 // The "AppShell"-style share window for a single Hatch Command tablet: a sidebar card with an editable
@@ -49,7 +50,7 @@ async function callShareApi(body) {
   return { ok: response.ok && data.ok === true, status: response.status, data };
 }
 
-export default function HatchShareDialog({ code, filename, label, lang, icon, onClose }) {
+export default function HatchShareDialog({ code, oldCode, filename, label, lang, icon, onClose }) {
   const [name, setName] = useState(() => slugify(label || filename || 'code'));
   const [status, setStatus] = useState('idle'); // idle | creating | created | taken | error
   const [error, setError] = useState('');
@@ -71,7 +72,7 @@ export default function HatchShareDialog({ code, filename, label, lang, icon, on
     if (slug !== name) setName(slug);
     setStatus('creating');
     setError('');
-    const { ok, status: httpStatus, data } = await callShareApi({ action: 'create', slug, code, lang, filename, label });
+    const { ok, status: httpStatus, data } = await callShareApi({ action: 'create', slug, code, oldCode, lang, filename, label });
     if (ok) {
       setShareUrl(data.url || '');
       setStatus('created');
@@ -148,7 +149,7 @@ export default function HatchShareDialog({ code, filename, label, lang, icon, on
                 <button type="button" className="hsd-result-copy" onClick={copyLink}>{copied ? 'Copiado' : 'Copiar'}</button>
               </div>
             )}
-            <pre className="hsd-code" aria-label={`${label || filename} code`}><code>{code}</code></pre>
+            <DiffViewer oldCode={oldCode ?? code} newCode={code} oldTitle={filename} newTitle={filename} className="hsd-diff" />
           </div>
         </div>
       </section>

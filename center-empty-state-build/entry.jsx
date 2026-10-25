@@ -632,6 +632,7 @@ function CodePane({
   filename,
   icon,
   code,
+  originalCode,
   setCode,
   tokenize,
   inputLabel,
@@ -807,6 +808,7 @@ function CodePane({
       {shareOpen && (
         <HatchShareDialog
           code={code}
+          oldCode={originalCode ?? code}
           filename={filename}
           label={filename}
           lang={paneKey}
@@ -988,6 +990,7 @@ function HatchCodeEditor({ open, onClose }) {
               filename="my-component.tsx"
               icon={<ReactIcon />}
               code={tsxCode}
+              originalCode={DEFAULT_HATCH_CODE}
               setCode={setTsxCode}
               tokenize={tokenizeTsx}
               inputLabel="Editable TSX code"
@@ -1001,6 +1004,7 @@ function HatchCodeEditor({ open, onClose }) {
               filename="script.js"
               icon={<JavaScriptIcon />}
               code={javascriptCode}
+              originalCode={DEFAULT_JAVASCRIPT_HATCH_CODE}
               setCode={setJavaScriptCode}
               tokenize={tokenizeJavaScript}
               inputLabel="Editable JavaScript code"
@@ -1013,6 +1017,7 @@ function HatchCodeEditor({ open, onClose }) {
               filename="styles.css"
               icon={<CssIcon />}
               code={cssCode}
+              originalCode={DEFAULT_CSS_HATCH_CODE}
               setCode={setCssCode}
               tokenize={tokenizeCss}
               inputLabel="Editable CSS code"
@@ -1038,6 +1043,7 @@ function HatchCodeEditor({ open, onClose }) {
               filename="Main.java"
               icon={<JavaIcon />}
               code={javaCode}
+              originalCode={DEFAULT_JAVA_HATCH_CODE}
               setCode={setJavaCode}
               tokenize={tokenizeJava}
               inputLabel="Editable Java code"
@@ -1050,6 +1056,7 @@ function HatchCodeEditor({ open, onClose }) {
               filename="index.html"
               icon={<HtmlIcon />}
               code={htmlCode}
+              originalCode={DEFAULT_HTML_HATCH_CODE}
               setCode={setHtmlCode}
               tokenize={tokenizeHtml}
               inputLabel="Editable HTML code"
@@ -1066,6 +1073,7 @@ function HatchCodeEditor({ open, onClose }) {
               filename="main.py"
               icon={<PythonIcon />}
               code={pythonCode}
+              originalCode={DEFAULT_PYTHON_HATCH_CODE}
               setCode={setPythonCode}
               tokenize={tokenizePython}
               inputLabel="Editable Python code"

@@ -35,6 +35,7 @@ if (empty($rate['allowed'])) hcsJson(['ok' => false, 'error' => 'Demasiados inte
 $body = hcsBody();
 $slug = is_string($body['slug'] ?? null) ? strtolower(trim($body['slug'])) : '';
 $code = is_string($body['code'] ?? null) ? $body['code'] : '';
+$oldCode = is_string($body['oldCode'] ?? null) ? $body['oldCode'] : $code;
 $lang = is_string($body['lang'] ?? null) ? substr($body['lang'], 0, 40) : '';
 $filename = is_string($body['filename'] ?? null) ? substr($body['filename'], 0, HATCH_SHARE_MAX_FILENAME) : '';
 $label = is_string($body['label'] ?? null) ? substr($body['label'], 0, HATCH_SHARE_MAX_LABEL) : '';
@@ -42,11 +43,13 @@ $label = is_string($body['label'] ?? null) ? substr($body['label'], 0, HATCH_SHA
 if (!hatchShareSlugValid($slug)) hcsJson(['ok' => false, 'error' => 'El nombre solo puede tener letras minúsculas, números y guiones (2 a 40 caracteres).'], 400);
 if ($code === '') hcsJson(['ok' => false, 'error' => 'No hay código para compartir.'], 400);
 if (strlen($code) > HATCH_SHARE_MAX_CODE_BYTES) hcsJson(['ok' => false, 'error' => 'El código es demasiado largo para compartir.'], 400);
+if (strlen($oldCode) > HATCH_SHARE_MAX_CODE_BYTES) hcsJson(['ok' => false, 'error' => 'El código es demasiado largo para compartir.'], 400);
 
 $ownerToken = (string)(platformPeriodData()['token'] ?? '');
 $ownerId = $ownerToken !== '' ? hash('sha256', $ownerToken) : null;
 $result = hatchShareCreate($slug, [
     'code' => $code,
+    'oldCode' => $oldCode,
     'lang' => $lang,
     'filename' => $filename !== '' ? $filename : 'code.txt',
     'label' => $label !== '' ? $label : $slug,

@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { tokenizeToParts } from './hatch-language-syntax';
 import HatchShareDialog, { SparkleMark } from './HatchShareDialog';
 import { registerPane, unregisterPane } from './hatch-pane-registry';
+import { pushRunCommand } from './hatch-run-bus';
+import { buildRunCommand } from './hatch-run-command';
 import './extra-language-tablets.css';
 
 // Extra language tablets for the Hatch Command code grid: same editable mechanics as the
@@ -31,6 +33,15 @@ function CopyIcon({ checked }) {
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <rect x="8" y="8" width="10" height="10" rx="2" />
       <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
+    </svg>
+  );
+}
+
+function RunIcon() {
+  return (
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <rect x="2" y="2" width="28" height="28" rx="7" fill="none" stroke="currentColor" strokeWidth="2" />
+      <path d="M12.5 10.5v11l9-5.5z" fill="currentColor" stroke="none" />
     </svg>
   );
 }
@@ -106,6 +117,10 @@ function ExtraCodeTablet({ id, lang, label, filename, icon, code: initialCode })
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   };
 
+  const runCode = () => {
+    pushRunCommand({ command: buildRunCommand({ lang, filename, code }), label: filename });
+  };
+
   return (
     <section className="hatch-code-pane hatch-code-pane--extra" data-code-pane={id}>
       <div className="hatch-code-header">
@@ -116,6 +131,15 @@ function ExtraCodeTablet({ id, lang, label, filename, icon, code: initialCode })
           <span>{filename}</span>
         </div>
         <div className="hatch-code-header-actions">
+          <button
+            className="hatch-code-run"
+            type="button"
+            aria-label={`Run ${filename}`}
+            title={`Run ${filename}`}
+            onClick={runCode}
+          >
+            <RunIcon />
+          </button>
           <button
             className="hatch-code-share"
             type="button"

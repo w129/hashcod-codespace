@@ -2,18 +2,25 @@
 // (pnpm/npm/yarn/bun), not just a single generic command, so switching tabs in the top CodeBlockCommand
 // widget stays genuinely executable in every format shown there, same as the "run" tab itself.
 //
-// Each command writes the pane's current code to its filename via a quoted heredoc (so the command
-// carries the exact code, edits included, not a placeholder) then invokes the right
-// interpreter/compiler/build step. For languages whose run step really is an `npx <pkg>`-style
-// invocation (tsx, stylelint, http-server, marked, graphql-schema-linter) each manager gets its own
-// idiomatic equivalent (`pnpm dlx`, `yarn dlx`, `bunx --bun`). For everything else (compilers,
-// interpreters with no package-manager story) all four tabs show the same runnable command — still
-// correct and copyable from whichever tab is open.
-const HEREDOC_MARKER = 'HASHCOD_RUN_EOF';
+// Each command writes the pane's current code to its filename then invokes the right
+// interpreter/compiler/build step. The write step is a single base64-decode line (not a multi-line
+// heredoc dump of the whole file) so the command block stays one short line regardless of how long the
+// pane's code is — a multi-line dump used to grow the fixed-height command bar tall enough to push the
+// code tablets grid out of view. For languages whose run step really is an `npx <pkg>`-style invocation
+// (tsx, stylelint, http-server, marked, graphql-schema-linter) each manager gets its own idiomatic
+// equivalent (`pnpm dlx`, `yarn dlx`, `bunx --bun`). For everything else (compilers, interpreters with no
+// package-manager story) all four tabs show the same runnable command, still correct and copyable from
+// whichever tab is open.
+function toBase64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let binary = '';
+  bytes.forEach((byte) => { binary += String.fromCharCode(byte); });
+  return btoa(binary);
+}
 
-function heredoc(filename, code) {
+function writeLine(filename, code) {
   const body = code.endsWith('\n') ? code : `${code}\n`;
-  return `cat > ${filename} << '${HEREDOC_MARKER}'\n${body}${HEREDOC_MARKER}`;
+  return `printf '%s' '${toBase64(body)}' | base64 -d > ${filename}`;
 }
 
 function stripExt(filename) {
@@ -75,14 +82,14 @@ const RUNNERS = {
 };
 
 export function buildRunCommand({ lang, filename, code }) {
-  const head = heredoc(filename, code);
+  const write = writeLine(filename, code);
   const runner = RUNNERS[lang];
   const result = runner ? runner(filename) : { plain: `cat ${filename}` };
   const variants = result.npx ? npxVariants(result.npx) : plainVariants(result.plain);
   return {
-    npm: `${head}\n${variants.npm}`,
-    pnpm: `${head}\n${variants.pnpm}`,
-    yarn: `${head}\n${variants.yarn}`,
-    bun: `${head}\n${variants.bun}`,
+    npm: `${write} && ${variants.npm}`,
+    pnpm: `${write} && ${variants.pnpm}`,
+    yarn: `${write} && ${variants.yarn}`,
+    bun: `${write} && ${variants.bun}`,
   };
 }

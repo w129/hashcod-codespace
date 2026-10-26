@@ -4,7 +4,7 @@
 
 <h1 align="center">Hashcod Codespace</h1>
 
-<p align="center"><strong>Validamos lo que creas y te damos algo que nadie más tiene.</strong></p>
+<p align="center"><strong>We validate what you create and provide you with something no one else has.</strong></p>
 
 <p align="center">
   <a href="https://hashcodcodespace.dev">Sitio web</a> ·

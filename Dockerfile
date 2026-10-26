@@ -169,7 +169,7 @@ ENV MARKDOWN_PYTHON_BIN=/opt/markdown-python/bin/python
 ENV MARKDOWN_MDL_SCRIPT=/var/www/html/tools/markdown-edit/ruby/mdl-launch.rb
 ENV MARKDOWN_RUBY_BIN=/usr/bin/ruby
 ENV MARKDOWN_PRESENTERM_BIN=/var/www/html/tools/markdown-edit/bin/presenterm
-RUN gosu l8user python3 tools/markdown-edit/test_native.py \
+RUN gosu l8user /opt/markdown-python/bin/python tools/markdown-edit/test_native.py \
     && gosu l8user php tests/e2e/test_markdown_tools_native.php
 
 # Build the actual Rare UI React + Motion folder as a local browser bundle.

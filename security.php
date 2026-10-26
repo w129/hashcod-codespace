@@ -701,6 +701,8 @@ function securityIsDeniedPath($uri) {
 function securityIsAllowedStatic($uri) {
     $uri = '/' . ltrim((string)$uri, '/');
     if ($uri === '/' || $uri === '') return false;
+    // PGlite bundles are public runtime assets; do not allow arbitrary .data/.gz files.
+    if (in_array($uri, ['/components/markdown/pglite.data', '/components/markdown/vector.tar.gz'], true)) return true;
     if (!preg_match('/\.(svg|png|jpe?g|gif|webp|ico|css|js|mjs|wasm|woff2?|ttf|map)$/i', $uri)) {
         return false;
     }
@@ -1243,4 +1245,5 @@ function securityAdminAuthorized() {
     // browser history, reverse-proxy logs, analytics, referrers and screenshots.
     return $hdr !== '' && hash_equals($secret, (string)$hdr);
 }
+
 

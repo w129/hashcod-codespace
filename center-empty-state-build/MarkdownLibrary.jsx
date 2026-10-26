@@ -9,7 +9,7 @@ const LIMIT = 1024 * 1024;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const EMPTY = { id: undefined, title: '', content: '', updatedAt: undefined };
 function bytes(value) {
-  if (!Number.isFinite(value)) return 'No disponible';
+  if (!Number.isFinite(value)) return 'Sin estimación';
   if (value >= 1024 ** 3) return `${(value / 1024 ** 3).toFixed(2)} GB`;
   if (value >= 1024 ** 2) return `${(value / 1024 ** 2).toFixed(1)} MB`;
   if (value >= 1024) return `${(value / 1024).toFixed(1)} KB`;
@@ -33,6 +33,7 @@ export default function MarkdownLibrary({ onClose }) {
   const [busy, setBusy] = useState(false);
   const [searching, setSearching] = useState(false);
   const [quota, setQuota] = useState(null);
+  const [quotaMessage, setQuotaMessage] = useState('Consultando espacio del navegador…');
   const [persistent, setPersistent] = useState(false);
   const [stats, setStats] = useState({ count: 0, documentBytes: 0 });
   const [confirmation, setConfirmation] = useState(null);
@@ -42,10 +43,19 @@ export default function MarkdownLibrary({ onClose }) {
   const busyRef = useRef(busy); busyRef.current = busy;
   const titleRef = useRef(null);
   const refreshQuota = useCallback(async () => {
-    try {
-      if (navigator.storage?.estimate) setQuota(await navigator.storage.estimate());
-      if (navigator.storage?.persisted) setPersistent(await navigator.storage.persisted());
-    } catch { if (alive.current) setQuota(null); }
+    const [estimate, persistence] = await Promise.allSettled([
+      Promise.resolve().then(() => navigator.storage?.estimate?.()),
+      Promise.resolve().then(() => navigator.storage?.persisted?.()),
+    ]);
+    if (!alive.current) return;
+    const value = estimate.status === 'fulfilled' ? estimate.value : null;
+    if (Number.isFinite(value?.quota) && value.quota > 0 && Number.isFinite(value?.usage)) {
+      setQuota(value); setQuotaMessage('');
+    } else {
+      setQuota(null);
+      setQuotaMessage(!window.isSecureContext ? 'Abre la plataforma con HTTPS para acceder al almacenamiento del navegador.' : !navigator.storage?.estimate ? 'Este navegador no informa su cuota. El guardado local puede seguir disponible.' : 'El navegador no permitió consultar su cuota. Revisa los permisos de datos del sitio y vuelve a consultar.');
+    }
+    if (persistence.status === 'fulfilled' && typeof persistence.value === 'boolean') setPersistent(persistence.value);
   }, []);
   const refresh = useCallback(async (search = '') => {
     if (!store.current) return;
@@ -69,6 +79,7 @@ export default function MarkdownLibrary({ onClose }) {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     panel.current?.focus();
+    refreshQuota();
     (async () => {
       try {
         const id = await checkSession();
@@ -92,12 +103,14 @@ export default function MarkdownLibrary({ onClose }) {
         if (alive.current) { setReady(false); setRows([]); if (cause.code === 'ACCOUNT_CHANGED') { setDraft(EMPTY); setSaved(EMPTY); } setError(cause.message || 'La sesión terminó. Vuelve a iniciar sesión.'); }
       }
     };
-    const interval = setInterval(verifyAccount, 30000);
+    const refreshStorage = () => { if (document.visibilityState !== 'hidden') refreshQuota(); };
+    const interval = setInterval(() => { verifyAccount(); refreshStorage(); }, 30000);
     window.addEventListener('focus', verifyAccount);
+    window.addEventListener('focus', refreshStorage);
     const beforeUnload = event => { if (dirtyRef.current) { event.preventDefault(); event.returnValue = ''; } };
     window.addEventListener('beforeunload', beforeUnload);
     return () => {
-      alive.current = false; clearInterval(interval); window.removeEventListener('focus', verifyAccount); window.removeEventListener('beforeunload', beforeUnload);
+      alive.current = false; clearInterval(interval); window.removeEventListener('focus', verifyAccount); window.removeEventListener('focus', refreshStorage); window.removeEventListener('beforeunload', beforeUnload);
       const connection = store.current; store.current = null; connection?.close();
       document.body.style.overflow = previousOverflow;
       if (previous instanceof HTMLElement && previous.isConnected) previous.focus();
@@ -180,7 +193,7 @@ export default function MarkdownLibrary({ onClose }) {
       <div className="hmd-layout"><aside className="hmd-sidebar"><div className="hmd-sidebar-actions"><button type="button" className="hmd-primary" disabled={!ready || busy} onClick={newDocument}><Plus size={16} />Nuevo documento</button><button type="button" className="hmd-icon-button" title="Importar Markdown" aria-label="Importar Markdown" disabled={!ready || busy} onClick={() => fileInput.current?.click()}><Upload size={17} /></button><input hidden ref={fileInput} type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" onChange={event => { importFile(event.target.files?.[0]); event.target.value = ''; }} /></div>
         <label className="hmd-search"><Search size={16} /><input type="search" aria-label="Buscar documentos" placeholder="Buscar por contenido…" value={query} maxLength={500} disabled={!ready} onChange={event => setQuery(event.target.value)} /></label><p className="hmd-search-hint">Similitud vectorial de palabras · hasta 100 resultados.</p>
         <div className="hmd-list-heading"><span>DOCUMENTOS</span><span>{stats.count}</span></div><div className="hmd-document-list" aria-label="Documentos guardados" aria-busy={searching}>{!ready && !error ? <p className="hmd-empty">Preparando tu biblioteca local…</p> : ready && rows.length === 0 ? <div className="hmd-empty"><FileText size={26} /><p>{query ? 'No hay coincidencias. Prueba otras palabras.' : 'Tu próxima idea empieza aquí.'}</p><small>{query ? '' : 'Crea un documento o importa un archivo Markdown.'}</small></div> : rows.map(row => <button type="button" key={row.id} className={`hmd-document ${draft.id === row.id ? 'is-active' : ''}`} aria-current={draft.id === row.id ? 'true' : undefined} disabled={busy} onClick={() => select(row.id)}><FileText size={17} /><span><strong>{row.title}</strong><small>{bytes(row.byteSize)} · {new Date(row.updatedAt).toLocaleDateString('es')}</small></span></button>)}</div>
-        <div className="hmd-storage"><div className="hmd-storage-title"><HardDrive size={16} /><strong>Espacio de este navegador</strong></div><div className="hmd-storage-values"><span>Disponible estimado</span><strong>{bytes(available)}</strong></div>{quota?.quota > 0 && <div className="hmd-meter" role="meter" aria-label="Almacenamiento del sitio" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(usedPercent)}><span style={{ width: `${usedPercent}%` }} /></div>}<p>{quota ? `${bytes(quota.usage)} usados de ${bytes(quota.quota)} para todo este sitio.` : 'La cuota depende del navegador y del espacio del equipo.'}</p><p>Documentos de tu cuenta: {bytes(stats.documentBytes)}. La base de datos ocupa espacio adicional.</p><button type="button" className="hmd-text-button" onClick={protect} disabled={!ready}><ShieldCheck size={14} />{persistent ? 'Almacenamiento persistente' : 'Proteger almacenamiento'}</button></div>
+        <div className="hmd-storage"><div className="hmd-storage-title"><HardDrive size={16} /><strong>Espacio de este navegador</strong></div><div className="hmd-storage-values"><span>Disponible estimado</span><strong>{bytes(available)}</strong></div>{quota?.quota > 0 && <div className="hmd-meter" role="meter" aria-label="Almacenamiento del sitio" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(usedPercent)}><span style={{ width: `${usedPercent}%` }} /></div>}<p>{quota ? `${bytes(quota.usage)} usados de ${bytes(quota.quota)} para todo este sitio.` : quotaMessage}</p><p>Documentos de tu cuenta: {bytes(stats.documentBytes)}. La base de datos ocupa espacio adicional.</p><button type="button" className="hmd-text-button" onClick={protect} disabled={!navigator.storage?.persist}><ShieldCheck size={14} />{persistent ? 'Almacenamiento persistente' : 'Proteger almacenamiento'}</button><button type="button" className="hmd-text-button" onClick={refreshQuota}>Actualizar espacio</button></div>
       </aside><main className={`hmd-workspace hmd-view-${view}`}>
         <div className="hmd-toolbar"><div className="hmd-tabs" role="group" aria-label="Vista del editor">{[['edit', 'Editor'], ['split', 'Dividida'], ['preview', 'Vista previa']].map(([id, label]) => <button type="button" key={id} aria-pressed={view === id} onClick={() => setView(id)}>{label}</button>)}</div><span className="hmd-draft-status">{dirty ? 'Cambios sin guardar' : draft.id ? 'Guardado' : 'Nuevo documento'}</span><button type="button" className="hmd-primary" disabled={!ready || busy} onClick={save}><Save size={15} />{busy ? 'Procesando…' : 'Guardar'}</button></div>
         {error && <div className="hmd-message is-error" role="alert">{error}</div>}{notice && <div className="hmd-message" role="status"><Check size={15} />{notice}</div>}

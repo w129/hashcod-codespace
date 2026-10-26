@@ -105,6 +105,17 @@ async function main() {
     assert.equal(mutations, 0, 'Documents remain local; no server mutation');
     assert.equal(remote.some(item => item.includes('tracker.png')), false);
     assert.deepEqual(errors, []);
+    const blocked = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+    await blocked.addInitScript(() => { Object.defineProperty(StorageManager.prototype, 'persisted', { configurable: true, value: () => Promise.reject(new Error('Persistence status denied')) }); });
+    await blocked.route('**/components/markdown/pglite.data*', route => route.fulfill({ status: 404, body: 'Not found' }));
+    const blockedPage = await blocked.newPage(); await blockedPage.goto(url);
+    await blockedPage.getByRole('button', { name: 'Página 2', exact: true }).click();
+    await blockedPage.getByRole('button', { name: 'Abrir Biblioteca Markdown', exact: true }).click();
+    await blockedPage.waitForFunction(() => /[0-9]/.test(document.querySelector('.hmd-storage-values strong')?.textContent || ''));
+    assert.equal(await blockedPage.getByRole('button', { name: 'Proteger almacenamiento', exact: true }).isEnabled(), true, 'Browser storage permission is independent of database readiness');
+    await blockedPage.getByRole('button', { name: 'Actualizar espacio', exact: true }).click();
+    await blockedPage.waitForFunction(() => /[0-9]/.test(document.querySelector('.hmd-storage-values strong')?.textContent || ''));
+    await blocked.close();
     console.log('PASS local browser persistence, real worker/pgvector search, multi-tab conflict protection, account isolation, CSP, Markdown safety, export, dirty guard, responsive layout, no server document writes.');
   } finally { await browser.close(); await new Promise(resolve => server.close(resolve)); }
 }

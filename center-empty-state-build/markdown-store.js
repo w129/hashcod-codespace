@@ -123,7 +123,7 @@ export async function openMarkdownStore(ownerId) {
   if (!UUID.test(ownerId || '')) throw failure('INVALID', 'Inicia sesión para abrir tu biblioteca local.');
   if (!globalThis.indexedDB || !globalThis.Worker || !globalThis.navigator?.locks || !globalThis.BroadcastChannel) throw failure('STORAGE', 'Este navegador no admite la biblioteca local. Usa una versión actual de Chrome, Edge, Firefox o Safari.');
   const name = `hashcod-markdown-v1-${ownerId.toLowerCase()}`;
-  const worker = new Worker('/components/markdown/markdown-worker.js?v=1', { type: 'module', name: 'hashcod-markdown' });
+  const worker = new Worker('/components/markdown/markdown-worker.js?v=2', { type: 'module', name: 'hashcod-markdown' });
   const client = new PGliteWorker(worker, { dataDir: `idb://${name}`, id: name });
   let timer;
   let onError;

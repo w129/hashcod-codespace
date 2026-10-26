@@ -3,7 +3,7 @@ import { worker } from '@electric-sql/pglite/worker';
 
 const assets = '/components/markdown/';
 async function resource(name) {
-  const response = await fetch(`${assets}${name}?v=1`, { credentials: 'same-origin' });
+  const response = await fetch(`${assets}${name}?v=2`, { credentials: 'same-origin' });
   if (!response.ok) throw new Error('No se pudo cargar el motor local de Markdown.');
   return response;
 }
@@ -25,7 +25,7 @@ worker({
         vector: {
           name: 'vector',
           async setup(_pg, emscriptenOpts) {
-            return { emscriptenOpts, bundlePath: new URL(`${assets}vector.tar.gz?v=1`, self.location.origin) };
+            return { emscriptenOpts, bundlePath: new URL(`${assets}vector.tar.gz?v=2`, self.location.origin) };
           },
         },
       },

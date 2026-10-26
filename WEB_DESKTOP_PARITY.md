@@ -5,6 +5,7 @@
 - Toolbar page 2 now opens `MarkdownLibrary` with the supplied database/cloud SVG. Shared `entry.jsx` builds the same UI for hosted and loopback distributions.
 - `npm run build` also runs `build-markdown-assets.cjs`: it bundles the local PGlite worker and stages pinned WASM/data/vector assets plus licenses under `components/markdown/`. Docker and the Windows release workflow already run this canonical build before staging the site; no separate desktop implementation or cloud database is introduced.
 - Documents live in account-partitioned IndexedDB in each browser/profile/origin. Hosted and loopback editions do not share browser storage automatically; `.md` import/export moves documents deliberately.
+- Caddy and PHP explicitly allow the two PGlite data/vector runtime bundles; the same exact paths work on hosted and desktop loopback servers. Browser quota detection runs independently of model/database initialization and persistence permission checks.
 - Verified through the compiled production bundle on Chromium at `127.0.0.1`: persistence, real worker/pgvector queries, multiple tabs, account isolation, strict CSP and responsive UI. Native Windows installer execution remains unverified in this session.
 
 

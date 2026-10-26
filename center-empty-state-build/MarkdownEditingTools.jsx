@@ -33,6 +33,7 @@ function presentationFrame(html) {
   const nonce = document.querySelector('script[nonce]')?.nonce || document.querySelector('style[nonce]')?.nonce || '';
   const validNonce = /^[A-Za-z0-9+/_-]{16,256}$/.test(nonce) ? nonce : '';
   const deck = new DOMParser().parseFromString(html, 'text/html');
+  deck.querySelectorAll('script[src],base').forEach(node => node.remove());
   if (validNonce) deck.querySelectorAll('script,style').forEach(node => node.setAttribute('nonce', validNonce));
   const policy = deck.createElement('meta'); policy.httpEquiv = 'Content-Security-Policy';
   const inline = validNonce ? `'nonce-${validNonce}'` : "'unsafe-inline'";
@@ -45,12 +46,12 @@ export default function MarkdownEditingTools({ content, title, documentKey, disa
   const [expanded, setExpanded] = useState(false), [working, setWorking] = useState(''), [error, setError] = useState('');
   const [result, setResult] = useState(null), [upload, setUpload] = useState(null), [showPresentation, setShowPresentation] = useState(false);
   const [counts, setCounts] = useState({ undo: 0, redo: 0 });
-  const history = useRef({ values: [content], index: 0 }), controller = useRef(null), fileInput = useRef(null), mounted = useRef(true);
+  const history = useRef({ key: documentKey, values: [content], index: 0 }), controller = useRef(null), fileInput = useRef(null), mounted = useRef(true);
   const latest = useRef(null); latest.current = { content, title, documentKey, disabled };
   useEffect(() => { mounted.current = true; return () => { mounted.current = false; controller.current?.abort(); }; }, []);
   useEffect(() => {
     controller.current?.abort(); controller.current = null; setWorking(''); setError(''); setResult(null); setUpload(null); setShowPresentation(false);
-    history.current = { values: [latest.current.content], index: 0 }; setCounts({ undo: 0, redo: 0 });
+    history.current = { key: documentKey, values: [latest.current.content], index: 0 }; setCounts({ undo: 0, redo: 0 });
   }, [documentKey]);
   useEffect(() => {
     const state = history.current;
@@ -62,7 +63,7 @@ export default function MarkdownEditingTools({ content, title, documentKey, disa
     setCounts({ undo: state.index, redo: state.values.length - 1 - state.index });
   }, [content]);
   function restore(redo = false) {
-    if (latest.current.disabled) return;
+    if (latest.current.disabled || history.current.key !== latest.current.documentKey) return;
     const state = history.current, index = state.index + (redo ? 1 : -1);
     if (index < 0 || index >= state.values.length) return;
     state.index = index; onChange(state.values[index]); setCounts({ undo: index, redo: state.values.length - 1 - index }); onRevealEditor?.();
@@ -129,8 +130,8 @@ export default function MarkdownEditingTools({ content, title, documentKey, disa
   const filename = (title || 'presentacion').replace(/[^\p{L}\p{N}\-_ ]/gu, '').trim().slice(0, 100) || 'presentacion';
   return <div className="hmdt-root">
     <div className="hmdt-format" role="toolbar" aria-label="Formato Markdown">
-      <button type="button" title="Deshacer (Ctrl+Z)" aria-label="Deshacer" disabled={disabled || !counts.undo} onClick={() => restore()}><Undo2 size={15} /></button>
-      <button type="button" title="Rehacer (Ctrl+Mayús+Z)" aria-label="Rehacer" disabled={disabled || !counts.redo} onClick={() => restore(true)}><Redo2 size={15} /></button><span className="hmdt-divider" />
+      <button type="button" title="Deshacer (Ctrl+Z)" aria-label="Deshacer" disabled={disabled || history.current.key !== documentKey || !counts.undo} onClick={() => restore()}><Undo2 size={15} /></button>
+      <button type="button" title="Rehacer (Ctrl+Mayús+Z)" aria-label="Rehacer" disabled={disabled || history.current.key !== documentKey || !counts.redo} onClick={() => restore(true)}><Redo2 size={15} /></button><span className="hmdt-divider" />
       {FORMATS.map(([command, label, Icon]) => <button type="button" key={command} title={label} aria-label={label} disabled={disabled} onMouseDown={event => event.preventDefault()} onClick={() => format(command)}><Icon size={15} /></button>)}
       <button type="button" className="hmdt-tools-toggle" aria-expanded={expanded} aria-controls="hmdt-panel" onClick={() => setExpanded(value => !value)}><Wand2 size={15} /><span>Herramientas</span><ChevronDown size={13} /></button>
     </div>
@@ -141,7 +142,7 @@ export default function MarkdownEditingTools({ content, title, documentKey, disa
       <p className="hmdt-hint">Presentaciones: separa diapositivas con una línea --- entre bloques. Sin imágenes externas, inclusiones ni ejecución de código. La conversión no realiza OCR.</p>
       {working && <div className="hmdt-status" role="status">Procesando… <button type="button" onClick={() => controller.current?.abort()}>Cancelar</button></div>}
       {error && <p className="hmdt-error" role="alert">{error}</p>}
-      {result && <div className="hmdt-result">
+      {result && result.snapshot.documentKey === documentKey && <div className="hmdt-result">
         {result.action === 'lint' && <><p role="status">{issues.length ? `${issues.length} observaciones de estilo.` : 'No se encontraron problemas de estilo.'}</p>{!unchanged && <p className="hmdt-hint">El documento cambió desde la revisión. Vuelve a revisarlo para actualizar las líneas.</p>}</>}
         {(result.action === 'lint' || result.action === 'lint-fix') && issues.length > 0 && <ul className="hmdt-issues">{issues.slice(0, 300).map((issue, index) => <li key={index}><button type="button" disabled={disabled || !unchanged || !Number.isInteger(issue.line) || issue.line < 1} onClick={() => onGoToLine(issue.line)}><span>Línea {Number.isInteger(issue.line) ? issue.line : '?'}</span><strong>{String(issue.rule || 'Markdown').slice(0, 30)}</strong><span>{String(issue.message || '').slice(0, 300)}</span></button></li>)}</ul>}
         {(result.action === 'convert' || result.action === 'lint-fix') && <><div className="hmdt-result-head"><strong>{result.action === 'convert' ? 'Documento convertido' : 'Correcciones preparadas'}</strong><button type="button" disabled={disabled || (result.action === 'lint-fix' && !unchanged)} onClick={() => result.action === 'convert' ? onImport(result.markdown, (result.filename || 'Documento convertido').replace(/\.[^.]+$/, '').slice(0, 120)) : onReplace(result.markdown, result.snapshot)}>Aplicar al editor</button></div>{result.action === 'lint-fix' && !unchanged && <p className="hmdt-hint">El documento cambió. Prepara las correcciones de nuevo para conservar tus ediciones.</p>}<textarea className="hmdt-output" aria-label="Resultado Markdown" value={result.markdown} readOnly /><p className="hmdt-hint">Aplicar modifica el borrador. Revisa el resultado antes de guardarlo.</p></>}

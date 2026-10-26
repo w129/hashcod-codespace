@@ -33,3 +33,16 @@ Las listas estáticas de Caddy y PHP permiten específicamente `/components/mark
 - `node tests/security/test_markdown_asset_routes.cjs`: PHP y Caddy reales sirven los dos recursos del motor; los archivos de datos/archivo ajenos siguen bloqueados. `PHP_PATH` y `CADDY_PATH` seleccionan ejecutables instalados.
 
 No se ha ejecutado el instalador Windows nativo en esta sesión. Revertir el commit restaura la barra anterior y deja las bases IndexedDB existentes intactas.
+
+
+## Herramientas de edición
+
+La barra de formato ofrece negrita, cursiva, encabezados, listas, citas, enlaces, código y tablas con selección de texto y deshacer/rehacer. «Herramientas» añade revisión de estilo con línea y regla, preparación de correcciones, conversión de documentos y presentaciones HTML. Las correcciones se aplican explícitamente a un borrador y no sobrescriben una versión editada después; el usuario pulsa Guardar para conservarla localmente.
+
+El coordinador Go invoca los motores originales: markdownlint `mdl` 0.18.1 (Ruby), Microsoft MarkItDown 0.1.9 (Python) y Presenterm 0.16.1 (Rust, exportación HTML sin terminal). No se presentan implementaciones imitadas como si fueran los proyectos originales. Solo las acciones explícitas envían una copia temporal al servidor, con sesión, plan y origen verificados. No hay proveedor de IA ni nuevas claves.
+
+Conversión: PDF con texto, DOCX, PPTX, XLSX, HTML, CSV y TXT, hasta 8 MiB por archivo y 1 MiB de salida. No se realizan OCR, audio, descarga de URL, plugins ni conversiones de nube. Los documentos Office con relaciones externas, incluso hipervínculos, se rechazan; se necesita una copia sin esas relaciones. Presentaciones: separadores `---`, hasta 200 diapositivas y 5 MiB de HTML, sin YAML, imágenes, inclusiones, HTML arbitrario, renderizadores ni ejecución de código. La vista previa usa iframe opaco y el nonce del documento para permitir únicamente el script y estilos del motor bajo la CSP existente; no se debilita la política global.
+
+Rutas nativas bajo `tools/markdown-edit/` bloqueadas por Caddy y PHP. La API `/api/markdown-tools` usa argv fijo, entrada JSON, límites de tiempo/salida, procesos sin credenciales heredadas y carpetas temporales privadas que se eliminan. El motor Linux limita también el tamaño de archivos al exportar; Windows usa supervisión de salida. Las dependencias y licencias se conservan en el directorio de herramientas.
+
+Pruebas adicionales: `tools/markdown-edit/test_native.py` (los motores y siete formatos reales), `tests/e2e/test_markdown_tools_native.php` (fachada PHP con los motores reales), `tests/security/test_markdown_tools_api.cjs`, `tests/e2e/test_markdown_editing_browser.cjs` (bundle completo, motores nativos, nonce CSP, protección contra respuestas antiguas, guardado local y móvil). El flujo Windows compila Go y empaqueta Ruby, el convertidor y Presenterm desde las mismas fuentes y ejecuta pruebas antes de armar el instalador. La ejecución nativa del instalador Windows no se verificó en esta sesión.

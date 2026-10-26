@@ -12,6 +12,13 @@ RUN go mod tidy \
 # binary from there instead of curling it.
 FROM public.ecr.aws/docker/library/caddy:2-alpine AS caddy-builder
 
+FROM public.ecr.aws/docker/library/golang:1.24-alpine AS markdown-tools-builder
+WORKDIR /src
+COPY tools/markdown-edit/go/go.mod tools/markdown-edit/go/go.sum ./
+RUN go mod download
+COPY tools/markdown-edit/go/ ./
+RUN CGO_ENABLED=0 go build -buildvcs=false -trimpath -ldflags="-s -w" -o /out/hashcod-markdown .
+
 # Pinned to the exact patched release for CVE-2026-109618 / CVE-2026-109619 (unauthenticated RCE via
 # OOM-corruption / stale-global-state handling, fixed in PHP 8.5.12 / 8.4.27 / 8.3.36 / 8.2.35; php.net
 # security advisory, 2026-10-21). 8.1 itself reached end-of-life in Nov 2024 and was never a fixed target.
@@ -32,6 +39,8 @@ RUN apt-get update && apt-get install -y \
     python3 \
     python3-pip \
     python3-venv \
+    ruby \
+    ruby-dev \
     gosu \
     bubblewrap \
     util-linux \
@@ -147,6 +156,18 @@ RUN python3 -m venv /opt/l8-minired-py \
     && rm -f /tmp/requirements-minired.txt
 
 COPY . /var/www/html
+
+# Go coordinates the original Ruby, Python and Rust tools on temporary documents.
+COPY --from=markdown-tools-builder /out/hashcod-markdown /var/www/html/tools/markdown-edit/bin/hashcod-markdown
+RUN python3 -m venv /opt/markdown-python \
+    && /opt/markdown-python/bin/pip install --no-cache-dir -r tools/markdown-edit/python/requirements.txt -c tools/markdown-edit/python/constraints.txt \
+    && gem install bundler -v 2.6.9 --no-document \
+    && BUNDLE_GEMFILE=/var/www/html/tools/markdown-edit/ruby/Gemfile BUNDLE_PATH=/opt/markdown-ruby bundle install \
+    && python3 tools/markdown-edit/install_presenterm.py \
+    && chmod 0755 tools/markdown-edit/bin/hashcod-markdown
+ENV MARKDOWN_PYTHON_BIN=/opt/markdown-python/bin/python
+ENV MARKDOWN_MDL_SCRIPT=/var/www/html/tools/markdown-edit/ruby/mdl-launch.rb
+ENV MARKDOWN_RUBY_BIN=/usr/bin/ruby
 
 # Build the actual Rare UI React + Motion folder as a local browser bundle.
 RUN cd /var/www/html/rare-folder-build \
@@ -265,4 +286,5 @@ EXPOSE 8080
 
 ENTRYPOINT ["docker-entrypoint.sh"]
 CMD ["caddy", "run", "--config", "/var/www/html/Caddyfile", "--adapter", "caddyfile"]
+
 

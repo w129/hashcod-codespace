@@ -51,7 +51,7 @@ function markdownToolsPayload(array $body, ?array $file = null): array {
     if ($uploadError === UPLOAD_ERR_INI_SIZE || $uploadError === UPLOAD_ERR_FORM_SIZE) throw markdownToolsFailure('SIZE', 413);
     if ($uploadError !== UPLOAD_ERR_OK || !is_string($file['tmp_name'] ?? null) || !is_uploaded_file($file['tmp_name'])) throw markdownToolsFailure('INVALID');
     $filename = $file['name'] ?? null;
-    if (!is_string($filename) || strlen($filename) > 255 || preg_match('/[\x00-\x1f\\\\\/:]/', $filename)) throw markdownToolsFailure('FORMAT');
+    if (!is_string($filename) || strlen($filename) > 255 || preg_match('//u', $filename) !== 1 || preg_match('/[\x00-\x1f\\\\\/:]/', $filename)) throw markdownToolsFailure('FORMAT');
     $extension = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
     if (!in_array($extension, ['pdf', 'docx', 'pptx', 'xlsx', 'html', 'htm', 'csv', 'txt'], true)) throw markdownToolsFailure('FORMAT');
     $size = filesize($file['tmp_name']);

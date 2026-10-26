@@ -159,11 +159,17 @@ export default function MarkdownLibrary({ onClose }) {
     if (dirtyRef.current) setConfirmation({ text: 'Tienes cambios sin guardar. ¿Quieres descartarlos?', action });
     else action();
   }
+  function focusBoundary(last = false) {
+    const scope = confirmation ? panel.current?.querySelector('.hmd-confirm') : panel.current;
+    if (!scope) return;
+    const controls = [...scope.querySelectorAll('button:not([disabled]), input:not([disabled]), textarea:not([disabled]), iframe, a[href], [tabindex="0"]')].filter(el => !el.classList.contains('hmd-focus-guard') && el.getClientRects().length);
+    (last ? controls[controls.length - 1] : controls[0])?.focus();
+  }
   function handleKey(event) {
     if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); if (confirmation) setConfirmation(null); else request(onClose); }
     if (event.key === 'Tab') {
       const scope = confirmation ? panel.current.querySelector('.hmd-confirm') : panel.current;
-      const focusable = [...scope.querySelectorAll('button:not([disabled]), input:not([disabled]), textarea:not([disabled]), a[href], [tabindex="0"]')].filter(el => el.getClientRects().length);
+      const focusable = [...scope.querySelectorAll('button:not([disabled]), input:not([disabled]), textarea:not([disabled]), iframe, a[href], [tabindex="0"]')].filter(el => !el.classList.contains('hmd-focus-guard') && el.getClientRects().length);
       const first = focusable[0], last = focusable[focusable.length - 1];
       if (event.shiftKey && (document.activeElement === first || document.activeElement === panel.current)) { event.preventDefault(); last?.focus(); }
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
@@ -216,6 +222,7 @@ export default function MarkdownLibrary({ onClose }) {
   const usedPercent = quota?.quota > 0 ? Math.min(100, quota.usage / quota.quota * 100) : 0;
   return createPortal(<div className="hmd-backdrop" onKeyDown={handleKey}>
     <section className="hmd-shell" role="dialog" aria-modal="true" aria-labelledby="hmd-title" tabIndex={-1} ref={panel}>
+      <span tabIndex={0} className="hmd-focus-guard" onFocus={() => focusBoundary(true)} />
       <header className="hmd-header"><div className="hmd-brand"><span className="hmd-brand-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.5 22C4.294 22 2 20.537 2 19.786v-2.327C3.535 18.413 5.835 19 8.5 19c.216 0 .426-.01.637-.018A8.5 8.5 0 0 1 9 17.5c0-.173.016-.342.026-.512q-.258.01-.526.012C4.532 17 2 15.52 2 14.5v-2.041C3.535 13.413 5.835 14 8.5 14c.441 0 .867-.022 1.286-.053a8.5 8.5 0 0 1 1.48-2.211C10.452 11.9 9.525 12 8.5 12 4.532 12 2 10.52 2 9.5V7.459C3.535 8.413 5.835 9 8.5 9s4.965-.588 6.5-1.541v1.916a8.5 8.5 0 0 1 2-.35V4.5C17 1.935 13.346 0 8.5 0S0 1.935 0 4.5v15.286C0 22.553 4.276 24 8.5 24a17.7 17.7 0 0 0 3.209-.29 8.5 8.5 0 0 1-1.471-1.808c-.541.058-1.111.098-1.739.098Zm0-20C12.468 2 15 3.48 15 4.5S12.468 7 8.5 7 2 5.52 2 4.5 4.532 2 8.5 2m9 9a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13m2.5 9h-5.5a1.5 1.5 0 0 1 0-3q.013 0 .025.003c-.008-.084-.025-.166-.025-.253a2.742 2.742 0 0 1 5.387-.739c.038-.002.074-.011.113-.011a2 2 0 1 1 0 4" /></svg></span><div><span className="hmd-eyebrow">TU CONOCIMIENTO · EN ESTE NAVEGADOR</span><h2 id="hmd-title">Biblioteca Markdown</h2></div></div><button type="button" className="hmd-icon-button" aria-label="Cerrar biblioteca" onClick={() => request(onClose)} disabled={busy}><X size={20} /></button></header>
       <div className="hmd-layout"><aside className="hmd-sidebar"><div className="hmd-sidebar-actions"><button type="button" className="hmd-primary" disabled={!ready || busy} onClick={newDocument}><Plus size={16} />Nuevo documento</button><button type="button" className="hmd-icon-button" title="Importar Markdown" aria-label="Importar Markdown" disabled={!ready || busy} onClick={() => fileInput.current?.click()}><Upload size={17} /></button><input hidden ref={fileInput} type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" onChange={event => { importFile(event.target.files?.[0]); event.target.value = ''; }} /></div>
         <label className="hmd-search"><Search size={16} /><input type="search" aria-label="Buscar documentos" placeholder="Buscar por contenido…" value={query} maxLength={500} disabled={!ready} onChange={event => setQuery(event.target.value)} /></label><p className="hmd-search-hint">Similitud vectorial de palabras · hasta 100 resultados.</p>
@@ -230,6 +237,7 @@ export default function MarkdownLibrary({ onClose }) {
         <footer className="hmd-footer"><span>{bytes(new TextEncoder().encode(draft.content).length)} / 1 MB por documento</span><span>Guardado local · Sin sincronización entre navegadores</span></footer>
       </main></div>
       <div className="hmd-local-note">Tus documentos pertenecen a esta cuenta en este navegador y perfil. Borrar los datos del sitio puede eliminarlos. Exporta una copia para moverlos a otro equipo.</div>
+      <span tabIndex={0} className="hmd-focus-guard" onFocus={() => focusBoundary()} />
       {confirmation && <div className="hmd-confirm" role="alertdialog" aria-modal="true" aria-labelledby="hmd-confirm-title"><div><h3 id="hmd-confirm-title">{confirmation.text}</h3><div><button type="button" onClick={() => setConfirmation(null)}>Cancelar</button><button type="button" className="hmd-primary" onClick={() => { const action = confirmation.action; setConfirmation(null); action(); }}>Confirmar</button></div></div></div>}
     </section></div>, document.body);
 }

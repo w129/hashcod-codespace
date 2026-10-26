@@ -4,6 +4,10 @@ import (
 	"bytes"
 	"encoding/json"
 	"errors"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 )
@@ -64,6 +68,30 @@ func TestSecretEnvironment(t *testing.T) {
 	for _, item := range childEnv(t.TempDir(), "/usr/bin/program") {
 		if strings.HasPrefix(item, "SECRET_KEY=") || strings.HasPrefix(item, "HTTP_PROXY=") {
 			t.Fatal("leaked environment")
+		}
+	}
+}
+
+func TestPresentationOutputFileBound(t *testing.T) {
+	python, err := exec.LookPath("python3")
+	if err != nil {
+		t.Skip("Python interpreter not installed")
+	}
+	directory := t.TempDir()
+	output := filepath.Join(directory, "slides.html")
+	restore, err := limitPresentationFileSize()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer restore()
+	_, _, err = run(python, []string{"-c", "import sys,time;open(sys.argv[1],'wb').write(b'x'*(8*1024*1024));time.sleep(5)", output}, nil, directory, 8192, output)
+	var expected *toolError
+	if !errors.As(err, &expected) || expected.code != "SIZE" {
+		t.Fatal(err)
+	}
+	if runtime.GOOS == "linux" {
+		if info, e := os.Stat(output); e != nil || info.Size() > maxHTML {
+			t.Fatal("native file size limit failed")
 		}
 	}
 }

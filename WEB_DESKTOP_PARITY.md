@@ -1,5 +1,12 @@
 # Hashcod Codespace — Virtual / Desktop Parity Policy
 
+### Native Markdown editing tools
+
+- Shared `MarkdownEditingTools` and library integration build into the same hosted/loopback bundle. `markdown-tools-api.php` and `tools/markdown-edit/` are canonical runtime sources. Docker builds Go and installs pinned original Ruby mdl, Python MarkItDown and Rust Presenterm; Windows runs `build-desktop.ps1`, packages the same engines, and checks Go and the PHP bridge before staging the installer.
+- Processing copies are temporary and opt-in; document storage remains account-partitioned browser IndexedDB. No server sync or cloud AI key is introduced. Both distributions enforce the same authentication, plan, origin and input guards.
+- Verified Linux/loopback Chromium workflows and actual engines, Go Windows cross-compilation and Windows Python dependency resolution. Native Windows installer execution remains pending.
+
+
 ### Parity note: local Markdown library
 
 - Toolbar page 2 now opens `MarkdownLibrary` with the supplied database/cloud SVG. Shared `entry.jsx` builds the same UI for hosted and loopback distributions.
@@ -186,4 +193,5 @@ The objective is simple: **a user downloading the latest Hashcod Codespace deskt
 - `center-empty-state-build/Career4.jsx` and `career4.css` render immediately below `RequestFlowchart` in the shared workspace. The block preserves the owner-provided Watermelon Career 4 example: its English heading, description, five sample jobs, metadata, grouped selectors, search and rows. Its compact bordered card follows the same width and alignment as the request diagram, keeping the side navigation and other tools unobstructed. The header, filter grid, rows and footer use the platform’s smaller type and spacing.
 - Location and job-type filters combine with case-insensitive title search and A–Z/Z–A sorting. Existing Radix Select supplies keyboard navigation and focus restoration. Each sample Apply button shows the supplied `Applying: …` alert; it does not submit an application. The footer clears filters, sort and search and returns to the complete list. No new dependencies, provider connections, persistence or backend endpoints are needed.
 - Both editions build the same `entry.jsx` and scoped stylesheet into `components/center-empty-state.bundle.js|css`; entry content hashes refresh both assets. `tests/e2e/test_career4_browser.cjs` exercises the actual full bundle through a local loopback fixture. Native Windows installer rebuilding and its smoke test remain pending the existing GitHub Actions build failure.
+
 

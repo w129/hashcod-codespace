@@ -179,6 +179,15 @@ jobs:
           python tests/security/test_tokenization_worker.py
           if ($LASTEXITCODE -ne 0) { throw 'Packaged Requests backend regression failed.' }
 
+      - name: Set up Markdown lint Ruby runtime
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+
+      - name: Build native Markdown tools for desktop
+        shell: pwsh
+        run: ./tools/markdown-edit/build-desktop.ps1
+
       - name: Set up portable PHP runtime
         uses: shivammathur/setup-php@v2
         with:
@@ -186,6 +195,12 @@ jobs:
           extensions: curl, fileinfo, mbstring, openssl, zip, gd, intl, sodium, pdo_sqlite, sqlite3
           ini-values: memory_limit=512M, max_execution_time=120, upload_max_filesize=100M, post_max_size=100M
           coverage: none
+
+      - name: Verify desktop Markdown native bridge
+        shell: pwsh
+        run: |
+          php tests/e2e/test_markdown_tools_native.php
+          if ($LASTEXITCODE -ne 0) { throw 'Desktop PHP Markdown native bridge failed.' }
 
       - name: Prepare desktop payload
         shell: pwsh
@@ -492,3 +507,4 @@ jobs:
           }
 
           Write-Host 'Stable desktop release published and verified.'
+

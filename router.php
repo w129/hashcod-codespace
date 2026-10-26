@@ -217,6 +217,10 @@ if ($bootstrapSyncPath === '/api/hin/train') {
     require __DIR__ . '/hin-train-api.php';
     exit;
 }
+if ($bootstrapSyncPath === '/api/markdown-tools') {
+    require __DIR__ . '/markdown-tools-api.php';
+    exit;
+}
 // Entry gate for the HIN Factory: checks a human-typed code against the rotating ML-DSA-87-derived
 // code for the current 5-minute window (generated/displayed to the administrator at /api/admin/factory-gate).
 if ($bootstrapSyncPath === '/api/hin/gate-check') {
@@ -772,4 +776,5 @@ if (preg_match('~^/([a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?)/?$~', $uri, $shareMatc
 // Rutas desconocidas → 404 real, conservando APIs, assets y rutas protegidas anteriores.
 require __DIR__ . '/not-found.php';
 exit;
+
 

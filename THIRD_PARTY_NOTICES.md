@@ -210,3 +210,11 @@ See `MAGPIE.md` for transport adaptations and browser limitations.
 ## Watermelon UI — Career 4
 
 The workspace career section adapts the Career 4 source supplied by the owner and its live preview at https://ui.watermelon.sh/block/career-4. It retains the example copy, job metadata and list/filter design. The implementation uses scoped CSS and the existing React, Radix Select and Lucide packages, with no new runtime dependency or external service. Sample Apply actions retain the provided confirmation alert; the footer restores the full list.
+
+
+## Markdown editing tools
+
+- markdownlint / mdl 0.18.1, https://github.com/markdownlint/markdownlint — MIT; original notice in `tools/markdown-edit/ruby/MARKDOWNLINT-LICENSE`.
+- Microsoft MarkItDown 0.1.9, https://github.com/microsoft/markitdown — MIT; notice in `tools/markdown-edit/python/MARKITDOWN-LICENSE`. Python dependencies are pinned and their licenses/metadata copied into the Windows payload.
+- Presenterm 0.16.1, https://github.com/mfontanini/presenterm — BSD-2-Clause; notice in `tools/markdown-edit/rust/PRESENTERM-LICENSE`. Official Rust release archives are SHA256-verified before installation.
+- Goldmark 1.8.6, https://github.com/yuin/goldmark — MIT; notice in `tools/markdown-edit/go/GOLDMARK-LICENSE`. Used by the Go coordinator for presentation input policy.

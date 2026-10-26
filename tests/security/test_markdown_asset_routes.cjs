@@ -32,7 +32,7 @@ async function main() {
     const guard = source.match(/^function securityIsAllowedStatic\([^\n]*\n[\s\S]*?^\}/m)?.[0];
     assert.match(guard, /^function securityIsAllowedStatic\(/);
     const allowed = ['/components/markdown/pglite.data', '/components/markdown/vector.tar.gz'];
-    const denied = ['/components/markdown/other.data', '/components/markdown/other.tar.gz', '/components/pglite.data', '/private/backup.gz', '/data_storage/pglite.data', '/components/markdown/pglite.data/extra'];
+    const denied = ['/tools/markdown-edit/runtime/test.js', '/tools/markdown-edit/runtime/test.css', '/components/markdown/other.data', '/components/markdown/other.tar.gz', '/components/pglite.data', '/private/backup.gz', '/data_storage/pglite.data', '/components/markdown/pglite.data/extra'];
     const check = path.join(directory, 'check.php');
     await fs.writeFile(check, '<?php\n' + guard + '\nforeach (json_decode($argv[1], true) as $uri) echo json_encode([$uri, securityIsAllowedStatic($uri)]) . "\\n";');
     const decisions = execFileSync(php, [check, JSON.stringify([...allowed, ...denied])], { encoding: 'utf8' }).trim().split('\n').map(line => JSON.parse(line));
@@ -74,3 +74,4 @@ async function main() {
   }
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });
+

@@ -1,4 +1,21 @@
-# l8 codespace — plataforma servidor HTML nativo (PHP)
+<div align="center">
+  <img src="favicon.svg" alt="Hashcod Codespace" width="88" height="88" />
+</div>
+
+<h1 align="center">Hashcod Codespace</h1>
+
+<p align="center"><strong>Validamos lo que creas y te damos algo que nadie más tiene.</strong></p>
+
+<p align="center">
+  <a href="https://hashcodcodespace.dev">Sitio web</a> ·
+  <a href="docs-site/index.html">Documentación</a> ·
+  <a href="SECURITY.md">Seguridad</a> ·
+  <a href="LICENSE.md">Licencia</a>
+</p>
+
+<p align="center">
+  <img src="assets/readme-banner.webp" alt="Hashcod Codespace" width="100%" />
+</p>
 
 Servidor web nativo con **PHP 8.1**, HTML/CSS/JS en página completa (view-source real) y enrutador PHP. **No es una app Vite/React SPA**: la primera respuesta de `/` es HTML generado/servido por PHP.
 

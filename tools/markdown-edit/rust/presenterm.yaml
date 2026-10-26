@@ -1,0 +1,21 @@
+defaults:
+  theme: light
+  image_protocol: ascii-blocks
+  validate_overflows: never
+options:
+  implicit_slide_ends: false
+  end_slide_shorthand: true
+  strict_front_matter_parsing: true
+  auto_render_languages: []
+  h1_slide_titles: true
+snippet:
+  exec:
+    enable: false
+  exec_replace:
+    enable: false
+  validate: false
+export:
+  dimensions:
+    columns: 120
+    rows: 40
+  pauses: ignore

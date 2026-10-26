@@ -13,7 +13,19 @@ body.hau-open { overflow: hidden !important; }
 .hau-pitch h2 { margin: 0 0 12px; font-size: 30px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
 .hau-pitch p { margin: 0; max-width: 420px; color: #cbd5e1; font-size: 16px; }
 .hau-brand small { margin-top: auto; padding-top: 12px; color: #94a3b8; font-size: 13px; }
-.hau-form { flex: 1 1 480px; min-width: 0; padding: 48px 56px; display: flex; align-items: center; justify-content: center; }
+.hau-form { position: relative; overflow: hidden; flex: 1 1 480px; min-width: 0; padding: 48px 56px; display: flex; align-items: center; justify-content: center; }
+.hau-form::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("/assets/hashcod-skyline-bg.svg?v=20261026-skyline1");
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: 130% auto;
+  opacity: 0.07;
+  pointer-events: none;
+}
+.hau-form > * { position: relative; z-index: 1; }
 .hau-inner { width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 18px; }
 .hau-inner h1 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -.01em; }
 .hau-tabs { display: flex; padding: 4px; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 12px; gap: 4px; }

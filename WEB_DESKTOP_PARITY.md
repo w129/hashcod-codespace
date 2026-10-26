@@ -1,10 +1,18 @@
 # Hashcod Codespace — Virtual / Desktop Parity Policy
 
+### Parity note: local Markdown library
+
+- Toolbar page 2 now opens `MarkdownLibrary` with the supplied database/cloud SVG. Shared `entry.jsx` builds the same UI for hosted and loopback distributions.
+- `npm run build` also runs `build-markdown-assets.cjs`: it bundles the local PGlite worker and stages pinned WASM/data/vector assets plus licenses under `components/markdown/`. Docker and the Windows release workflow already run this canonical build before staging the site; no separate desktop implementation or cloud database is introduced.
+- Documents live in account-partitioned IndexedDB in each browser/profile/origin. Hosted and loopback editions do not share browser storage automatically; `.md` import/export moves documents deliberately.
+- Verified through the compiled production bundle on Chromium at `127.0.0.1`: persistence, real worker/pgvector queries, multiple tabs, account isolation, strict CSP and responsive UI. Native Windows installer execution remains unverified in this session.
+
+
 ### Parity note: paged tool icon preview
 
 - Magpie's connected header now includes Roles and Skills shortcuts to the instance's original Library. The shared PHP controller injects the same private `magpie-build/library.js` adapter in hosted and loopback builds. Original definitions and agent configuration remain on the personal instance; the desktop package does not bundle or launch Magpie. Loopback transport is covered by the real-runtime browser fixture; the rebuilt Windows installer still needs its native smoke test.
 
-- `ToolIconPager.jsx` and `tool-icon-pager.css` in `center-empty-state-build/` extend the shared Files toolbar with three numbered SVG previews and an exit/entry transition. The current Files, PDF, HIN and Analysis actions remain available. Page 1 now opens the personal Magpie connection; pages 2 and 3 remain previews. The existing account/plan gates are unchanged.
+- `ToolIconPager.jsx` and `tool-icon-pager.css` in `center-empty-state-build/` extend the shared Files toolbar with three numbered SVG previews and an exit/entry transition. The current Files, PDF, HIN and Analysis actions remain available. Page 1 opens the personal Magpie connection; page 2 opens the local Markdown library and page 3 remains a preview. The existing account/plan gates are unchanged.
 - The compiled entry is shared by hosted and loopback editions. Chromium checks include the production mobile stylesheet, page bounds, keyboard, rapid selection, reduced motion and the existing analysis action. The packaged Windows installer remains a separate smoke test.
 
 ### Parity note: login help FAQ
@@ -177,3 +185,4 @@ The objective is simple: **a user downloading the latest Hashcod Codespace deskt
 - `center-empty-state-build/Career4.jsx` and `career4.css` render immediately below `RequestFlowchart` in the shared workspace. The block preserves the owner-provided Watermelon Career 4 example: its English heading, description, five sample jobs, metadata, grouped selectors, search and rows. Its compact bordered card follows the same width and alignment as the request diagram, keeping the side navigation and other tools unobstructed. The header, filter grid, rows and footer use the platform’s smaller type and spacing.
 - Location and job-type filters combine with case-insensitive title search and A–Z/Z–A sorting. Existing Radix Select supplies keyboard navigation and focus restoration. Each sample Apply button shows the supplied `Applying: …` alert; it does not submit an application. The footer clears filters, sort and search and returns to the complete list. No new dependencies, provider connections, persistence or backend endpoints are needed.
 - Both editions build the same `entry.jsx` and scoped stylesheet into `components/center-empty-state.bundle.js|css`; entry content hashes refresh both assets. `tests/e2e/test_career4_browser.cjs` exercises the actual full bundle through a local loopback fixture. Native Windows installer rebuilding and its smoke test remain pending the existing GitHub Actions build failure.
+

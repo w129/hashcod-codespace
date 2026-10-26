@@ -1,9 +1,13 @@
 {
   "private": true,
   "scripts": {
-    "build": "esbuild entry.jsx --bundle --minify --format=iife --target=es2020 --jsx=automatic --outfile=../components/center-empty-state.bundle.js --define:process.env.NODE_ENV='\"production\"' && esbuild admin-entry.jsx --bundle --minify --format=iife --target=es2020 --jsx=automatic --outfile=../components/admin-dashboard.bundle.js --define:process.env.NODE_ENV='\"production\"' && esbuild pdf-engine.js --bundle --minify --format=iife --target=es2022 --outfile=../components/file-vault-pdf.bundle.js && node build-pdf-assets.cjs"
+    "build": "esbuild entry.jsx --bundle --minify --format=iife --target=es2020 --jsx=automatic --outfile=../components/center-empty-state.bundle.js --define:process.env.NODE_ENV='\"production\"' && esbuild admin-entry.jsx --bundle --minify --format=iife --target=es2020 --jsx=automatic --outfile=../components/admin-dashboard.bundle.js --define:process.env.NODE_ENV='\"production\"' && esbuild pdf-engine.js --bundle --minify --format=iife --target=es2022 --outfile=../components/file-vault-pdf.bundle.js && node build-pdf-assets.cjs && node build-markdown-assets.cjs"
   },
   "dependencies": {
+    "@electric-sql/pglite": "0.5.11",
+    "@electric-sql/pglite-pgvector": "0.0.12",
+    "@paradedb/drizzle-paradedb": "0.7.1",
+    "drizzle-orm": "1.0.0-rc.4",
     "lucide-react": "1.52.0",
     "motion": "^12.40.0",
     "pdfjs-dist": "6.4.299",
@@ -13,6 +17,7 @@
     "react-markdown": "10.1.0",
     "remark-gfm": "4.0.1",
     "shiki": "4.5.0",
+    "streamdown": "2.7.1",
     "yaml": "2.9.1"
   },
   "devDependencies": {

@@ -19,6 +19,7 @@ import HinFactoryIcon from './HinFactoryIcon';
 import AnalysisLibrary from './AnalysisLibrary';
 import AnalysisIcon from './AnalysisIcon';
 import ToolIconPager from './ToolIconPager';
+import MarkdownLibrary from './MarkdownLibrary';
 import MagpieTool from './MagpieTool';
 import WebMCPStatus from './WebMCPStatus';
 import SessionAlert from './SessionAlert';
@@ -1680,6 +1681,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
   const [hinFactoryOpen, setHinFactoryOpen] = useState(false);
   const [analysisLibraryOpen, setAnalysisLibraryOpen] = useState(false);
   const [magpieOpen, setMagpieOpen] = useState(false);
+  const [markdownOpen, setMarkdownOpen] = useState(false);
   const inputRef = useRef(null);
   const reduce = useReducedMotion() ?? false;
 
@@ -2056,7 +2058,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       {FILE_VAULT_SHARED && <StorageQuota active={open} />}
       <div className="hashcod-empty-state-actions-row hashcod-paged-actions-row">
       {actions}
-      <ToolIconPager onOpenMagpie={() => setMagpieOpen(true)} magpieOpen={magpieOpen} />
+      <ToolIconPager onOpenMagpie={() => setMagpieOpen(true)} magpieOpen={magpieOpen} onOpenMarkdown={() => setMarkdownOpen(true)} markdownOpen={markdownOpen} />
       <div className="hashcod-paged-actions-row__tools">
       <button
         id="d5FileVaultTrigger"
@@ -2157,6 +2159,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       {hinFactoryOpen && <HinFactoryTool onClose={() => setHinFactoryOpen(false)} />}
       {analysisLibraryOpen && <AnalysisLibrary onClose={() => setAnalysisLibraryOpen(false)} />}
       {magpieOpen && <MagpieTool onClose={() => setMagpieOpen(false)} />}
+      {markdownOpen && <MarkdownLibrary onClose={() => setMarkdownOpen(false)} />}
       {tokenizationOpen && <TokenizationTool files={files} loading={loadingFiles} onRefresh={refresh} onClose={onCloseTokenization} />}
     </>
   );

@@ -53,7 +53,7 @@ async function main() {
       assert.equal(await svg.count(), 1);
       assert.equal(await svg.evaluate(node => node.namespaceURI), 'http://www.w3.org/2000/svg');
       assert.notEqual(await svg.locator('path').evaluate(node => getComputedStyle(node).fill), 'none', 'Supplied icons use their filled vector paths');
-      assert.equal(await preview(index).isDisabled(), index !== 1, 'Magpie is enabled; future tools have no live action');
+      assert.equal(await preview(index).isDisabled(), index === 3, 'Magpie and Markdown are enabled; page 3 remains pending');
       if (index === 1) {
         assert.equal(await preview(index).getAttribute('id'), 'd5MagpieTrigger');
         assert.equal(await preview(index).getAttribute('aria-label'), 'Abrir Magpie');
@@ -92,7 +92,8 @@ async function main() {
     assert.equal(await number(3).getAttribute('aria-current'), 'page');
     assert.equal(mutations, 0, 'Paging never submits a request or activates a tool');
     assert.deepEqual(errors, []);
-    console.log('PASS: three SVG pages, previous/next bounds, active page, keyboard, rapid selection, filled vectors, inert future tools, existing analysis action, production mobile CSS, responsive widths and reduced motion.');
+    console.log('PASS: three SVG pages, previous/next bounds, active page, keyboard, rapid selection, filled vectors, pending third tool, existing analysis action, production mobile CSS, responsive widths and reduced motion.');
   } finally { await browser.close(); await new Promise(resolve => server.close(resolve)); }
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });
+

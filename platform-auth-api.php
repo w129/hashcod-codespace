@@ -47,7 +47,7 @@ if ($method === 'POST') {
 
 if ($method === 'GET' && $action === 'session') {
     $session = hashcodAuthSession();
-    $out = ['ok' => true, 'required' => hashcodAuthRequired(), 'signedIn' => $session !== null, 'email' => $session['email'] ?? null];
+    $out = ['ok' => true, 'required' => hashcodAuthRequired(), 'signedIn' => $session !== null, 'email' => $session['email'] ?? null, 'userId' => $session['uid'] ?? null];
     // "Se accedió a tu cuenta desde otra ventana": each signed-in window remembers the newest login
     // time it has already seen (its own sessionStorage) and compares it against this on every poll.
     if ($session !== null) $out['lastLoginAt'] = sessionAlertLatest($session['uid']);
@@ -182,3 +182,4 @@ hashcodAuthStart($uid, $email, $user);
 hashcodAuthRecordLogin($uid, 'e');
 sessionAlertNote($uid);
 hcsJson(['ok' => true, 'signedIn' => true, 'email' => $email]);
+

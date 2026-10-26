@@ -8,8 +8,8 @@ const tools = [
     name: 'Magpie',
   },
   {
-    name: 'Mapa',
-    path: 'M 8.96875 2.9355469 L 3.6289062 5.0703125 C 3.2489062 5.2223125 3 5.5890469 3 5.9980469 L 3 19.998047 C 3 20.705047 3.7140937 21.190734 4.3710938 20.927734 L 10 18.767578 L 10 17.277344 L 10 5.3867188 L 14 6.7207031 L 14 14.998047 L 16 14.998047 L 16 6.6777344 L 19 5.4765625 L 19 13.998047 L 21 13.998047 L 21 3.9980469 C 21 3.2910469 20.285906 2.8073125 19.628906 3.0703125 L 14.96875 4.9355469 L 8.96875 2.9355469 z M 8 5.4765625 L 8 17.320312 L 5 18.521484 L 5 6.6757812 L 8 5.4765625 z M 19 16 L 19 18 L 21.521484 18 L 19 24 L 21.128906 24 L 23.919922 17.478516 L 24 17.205078 L 24 16 L 19 16 z M 14 16.998047 L 14 18.998047 L 12 18.998047 L 12 20.998047 L 14 20.998047 L 14 22.998047 L 16 22.998047 L 16 20.998047 L 18 20.998047 L 18 18.998047 L 16 18.998047 L 16 16.998047 L 14 16.998047 z',
+    name: 'Biblioteca Markdown',
+    path: 'M8.5 22C4.294 22 2 20.537 2 19.786v-2.327C3.535 18.413 5.835 19 8.5 19c.216 0 .426-.01.637-.018A8.5 8.5 0 0 1 9 17.5c0-.173.016-.342.026-.512q-.258.01-.526.012C4.532 17 2 15.52 2 14.5v-2.041C3.535 13.413 5.835 14 8.5 14c.441 0 .867-.022 1.286-.053a8.5 8.5 0 0 1 1.48-2.211C10.452 11.9 9.525 12 8.5 12 4.532 12 2 10.52 2 9.5V7.459C3.535 8.413 5.835 9 8.5 9s4.965-.588 6.5-1.541v1.916a8.5 8.5 0 0 1 2-.35V4.5C17 1.935 13.346 0 8.5 0S0 1.935 0 4.5v15.286C0 22.553 4.276 24 8.5 24a17.7 17.7 0 0 0 3.209-.29 8.5 8.5 0 0 1-1.471-1.808c-.541.058-1.111.098-1.739.098Zm0-20C12.468 2 15 3.48 15 4.5S12.468 7 8.5 7 2 5.52 2 4.5 4.532 2 8.5 2m9 9a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13m2.5 9h-5.5a1.5 1.5 0 0 1 0-3q.013 0 .025.003c-.008-.084-.025-.166-.025-.253a2.742 2.742 0 0 1 5.387-.739c.038-.002.074-.011.113-.011a2 2 0 1 1 0 4',
   },
   {
     name: 'Nube',
@@ -31,11 +31,11 @@ function Arrow({ next = false }) {
   );
 }
 
-export default function ToolIconPager({ onOpenMagpie, magpieOpen = false }) {
+export default function ToolIconPager({ onOpenMagpie, magpieOpen = false, onOpenMarkdown, markdownOpen = false }) {
   const [{ page, direction }, setSelection] = useState({ page: 1, direction: 1 });
   const reduce = useReducedMotion();
   const tool = tools[page - 1];
-  const label = page === 1 ? 'Abrir Magpie' : `${tool.name} · Herramienta pendiente`;
+  const label = page === 1 ? 'Abrir Magpie' : page === 2 ? 'Abrir Biblioteca Markdown' : `${tool.name} · Herramienta pendiente`;
 
   function selectPage(next) {
     setSelection(current => {
@@ -72,11 +72,11 @@ export default function ToolIconPager({ onOpenMagpie, magpieOpen = false }) {
           <motion.button
             key={page}
             type="button"
-            id={page === 1 ? 'd5MagpieTrigger' : undefined}
-            disabled={page !== 1}
-            onClick={page === 1 ? onOpenMagpie : undefined}
-            aria-haspopup={page === 1 ? 'dialog' : undefined}
-            aria-expanded={page === 1 ? magpieOpen : undefined}
+            id={page === 1 ? 'd5MagpieTrigger' : page === 2 ? 'd5MarkdownTrigger' : undefined}
+            disabled={page === 3}
+            onClick={page === 1 ? onOpenMagpie : page === 2 ? onOpenMarkdown : undefined}
+            aria-haspopup={page !== 3 ? 'dialog' : undefined}
+            aria-expanded={page === 1 ? magpieOpen : page === 2 ? markdownOpen : undefined}
             data-tool-page={page}
             className="hashcod-tool-pager__icon"
             aria-label={label}
@@ -91,7 +91,7 @@ export default function ToolIconPager({ onOpenMagpie, magpieOpen = false }) {
           </motion.button>
         </AnimatePresence>
       </div>
-      <span className="hashcod-tool-pager__status" role="status">{page === 1 ? 'Magpie' : `${tool.name} · Herramienta pendiente`}</span>
+      <span className="hashcod-tool-pager__status" role="status">{page !== 3 ? tool.name : `${tool.name} · Herramienta pendiente`}</span>
     </div>
   );
 }

@@ -5,7 +5,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #ffffff;
+  background-color: #ffffff;
+  background-image: url("/assets/hashcod-skyline-bg-faint.svg?v=20261026-skyline1");
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: min(1800px, 100%) auto;
   padding: 32px;
 }
 

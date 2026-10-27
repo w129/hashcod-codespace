@@ -4,6 +4,7 @@ import { Check, Download, FileText, HardDrive, Plus, Save, Search, ShieldCheck, 
 import { Markdown } from './control-ui/markdown.jsx';
 import { openMarkdownStore } from './markdown-store.js';
 import MarkdownEditingTools from './MarkdownEditingTools';
+import YuqueImport from './YuqueImport';
 import './MarkdownLibrary.css';
 
 const LIMIT = 1024 * 1024;
@@ -178,13 +179,22 @@ export default function MarkdownLibrary({ onClose }) {
   }
   async function withStore(action) {
     if (!store.current || busyRef.current) return;
-    setBusy(true); setError(''); setNotice('');
-    try { await checkSession(); await action(store.current); }
+    busyRef.current = true; setBusy(true); setError(''); setNotice('');
+    try { await checkSession(); await action(store.current); return true; }
     catch (cause) {
       if (['SESSION', 'ACCOUNT_CHANGED'].includes(cause.code)) { const connection = store.current; store.current = null; await connection?.close(); if (alive.current) { setReady(false); setRows([]); if (cause.code === 'ACCOUNT_CHANGED') { replaceDocument(EMPTY); } } }
       if (alive.current) setError(cause.message || 'No se pudo completar la operación. Tus cambios siguen en el editor.');
+      return false;
     }
-    finally { if (alive.current) setBusy(false); }
+    finally { busyRef.current = false; if (alive.current) setBusy(false); }
+  }
+  function importYuque(documents) {
+    return withStore(async connection => {
+      const result = await connection.importDocuments(documents);
+      if (!alive.current) return;
+      await refresh(query); await refreshQuota();
+      setNotice(`${result.count} documentos importados en este navegador. Tu borrador se conservó.`);
+    });
   }
   function save() {
     if (!draft.title.trim()) { setError('Escribe un título para guardar el documento.'); titleRef.current?.focus(); return; }
@@ -232,6 +242,7 @@ export default function MarkdownLibrary({ onClose }) {
         <div className="hmd-toolbar"><div className="hmd-tabs" role="group" aria-label="Vista del editor">{[['edit', 'Editor'], ['split', 'Dividida'], ['preview', 'Vista previa']].map(([id, label]) => <button type="button" key={id} aria-pressed={view === id} onClick={() => setView(id)}>{label}</button>)}</div><span className="hmd-draft-status">{dirty ? 'Cambios sin guardar' : draft.id ? 'Guardado' : 'Nuevo documento'}</span><button type="button" className="hmd-primary" disabled={!ready || busy} onClick={save}><Save size={15} />{busy ? 'Procesando…' : 'Guardar'}</button></div>
         {error && <div className="hmd-message is-error" role="alert">{error}</div>}{notice && <div className="hmd-message" role="status"><Check size={15} />{notice}</div>}
         <div className="hmd-title-row"><input ref={titleRef} aria-label="Título del documento" placeholder="Título del documento" value={draft.title} maxLength={120} disabled={!ready || busy} onChange={event => setDraft(value => ({ ...value, title: event.target.value }))} /><div className="hmd-document-actions"><button type="button" className="hmd-icon-button" aria-label="Exportar documento Markdown" title="Exportar Markdown" disabled={!draft.content} onClick={() => download(draft.content, `${(draft.title || 'documento').replace(/[^\p{L}\p{N}\-_ ]/gu, '').trim().slice(0, 100) || 'documento'}.md`)}><Download size={17} /></button><button type="button" className="hmd-icon-button" aria-label="Eliminar documento" title="Eliminar documento" disabled={!ready || busy || !draft.id} onClick={remove}><Trash2 size={17} /></button></div></div>
+        <YuqueImport ready={ready} disabled={!ready || busy} onImport={importYuque} />
         <MarkdownEditingTools content={draft.content} title={draft.title} documentKey={documentEpoch} disabled={!ready || busy} editorRef={editorRef} onChange={editContent} onReplace={applyCorrections} onImport={importConverted} onGoToLine={goToLine} onRevealEditor={() => setView(value => value === 'preview' ? 'edit' : value)} />
         <div className="hmd-editor-grid"><div className="hmd-source"><div className="hmd-pane-label">MARKDOWN</div><textarea ref={editorRef} aria-label="Contenido Markdown" spellCheck={false} placeholder={'# Escribe tu primera idea\n\nGuarda notas, documentación y listas.\n\n- [ ] Un nuevo comienzo'} value={draft.content} disabled={!ready || busy} onChange={event => editContent(event.target.value)} /></div><div className="hmd-preview"><div className="hmd-pane-label">VISTA PREVIA</div><div className="hmd-preview-content">{draft.content ? <Markdown content={draft.content} /> : <div className="hmd-preview-empty"><FileText size={32} /><h3>Una página en blanco,<br />muchas posibilidades.</h3><p>Escribe en Markdown y mira el resultado aquí.</p></div>}</div></div></div>
         <footer className="hmd-footer"><span>{bytes(new TextEncoder().encode(draft.content).length)} / 1 MB por documento</span><span>Guardado local · Sin sincronización entre navegadores</span></footer>

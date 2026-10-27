@@ -39,6 +39,17 @@ function validId(id) {
   if (!UUID.test(id || '')) throw failure('INVALID', 'El documento no es válido.');
 }
 
+function documentValues(title, content) {
+  if (typeof title !== 'string' || !title.trim() || title.trim().length > MAX_TITLE_LENGTH || title.includes('\0')) throw failure('INVALID', `Escribe un título de hasta ${MAX_TITLE_LENGTH} caracteres.`);
+  if (typeof content !== 'string' || content.includes('\0') || utf8Bytes(content) > MAX_MARKDOWN_BYTES) throw failure('INVALID', 'Cada documento admite hasta 1 MiB de texto Markdown.');
+  const cleanTitle = title.trim();
+  return { title: cleanTitle, content, byteSize: utf8Bytes(cleanTitle) + utf8Bytes(content) };
+}
+
+function documentEmbedding(title, content) {
+  return markdownVector(`${title} ${title} ${content}`) || [1, ...Array(VECTOR_DIMENSIONS - 1).fill(0)];
+}
+
 export async function createMarkdownStore(client) {
   await client.exec(`CREATE EXTENSION IF NOT EXISTS vector;
     CREATE TABLE IF NOT EXISTS markdown_documents (
@@ -75,11 +86,8 @@ export async function createMarkdownStore(client) {
     },
     save({ id, title, content, expectedUpdatedAt } = {}) {
       return run(async () => {
-        if (typeof title !== 'string' || !title.trim() || title.trim().length > MAX_TITLE_LENGTH || title.includes('\0')) throw failure('INVALID', `Escribe un título de hasta ${MAX_TITLE_LENGTH} caracteres.`);
-        if (typeof content !== 'string' || content.includes('\0') || utf8Bytes(content) > MAX_MARKDOWN_BYTES) throw failure('INVALID', 'Cada documento admite hasta 1 MiB de texto Markdown.');
-        const cleanTitle = title.trim();
-        const byteSize = utf8Bytes(cleanTitle) + utf8Bytes(content);
-        const embedding = markdownVector(`${cleanTitle} ${cleanTitle} ${content}`) || [1, ...Array(VECTOR_DIMENSIONS - 1).fill(0)];
+        const { title: cleanTitle, byteSize } = documentValues(title, content);
+        const embedding = documentEmbedding(cleanTitle, content);
         let row;
         if (id) {
           validId(id);
@@ -96,6 +104,19 @@ export async function createMarkdownStore(client) {
         // A successful save means the IndexedDB filesystem flush also completed.
         await client.syncToFs();
         return rowValue(row);
+      });
+    },
+    importDocuments(items) {
+      return run(async () => {
+        if (!Array.isArray(items) || items.length < 1 || items.length > 200) throw failure('INVALID', 'Importa entre 1 y 200 documentos por lote.');
+        const values = items.map(item => documentValues(item?.title, item?.content));
+        if (values.reduce((total, item) => total + item.byteSize, 0) > 16 * MAX_MARKDOWN_BYTES) throw failure('INVALID', 'El lote admite hasta 16 MiB de texto Markdown y títulos.');
+        const updated = Date.now();
+        const inserts = values.map(item => ({ ...item, id: crypto.randomUUID(), updated, embedding: documentEmbedding(item.title, item.content) }));
+        // New IDs preserve existing documents; one transaction prevents partially imported batches.
+        await db.transaction(async transaction => { await transaction.insert(documents).values(inserts); });
+        await client.syncToFs();
+        return { count: inserts.length, ids: inserts.map(item => item.id) };
       });
     },
     remove(id) {

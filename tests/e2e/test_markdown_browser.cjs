@@ -44,7 +44,7 @@ async function main() {
     await page.getByRole('textbox', { name: 'Contenido Markdown', exact: true }).fill('# Despliegue\n\n**Docker** y python\n\n| Entorno | Estado |\n| --- | --- |\n| prod | listo |\n\n```diff\n-old\n+new\n```\n\n<script>window.markdownXss=1</script>\n\n[malicioso](javascript:alert(1))\n\n![secreto](https://example.com/tracker.png)');
     await page.getByRole('button', { name: 'Guardar', exact: true }).click();
     await page.getByText('Documento guardado en este navegador.', { exact: true }).waitFor();
-    assert.equal(await page.locator('.hmd-preview table').count(), 1);
+    assert.equal(await page.locator('.hmd-preview table:not(.hmdc-diff)').count(), 1);
     assert.equal(await page.locator('.hmd-preview a[href^="javascript:"]').count(), 0);
     assert.equal(await page.evaluate(() => window.markdownXss), undefined);
     assert.equal(await page.locator('.hmd-preview img').count(), 0);
@@ -120,3 +120,4 @@ async function main() {
   } finally { await browser.close(); await new Promise(resolve => server.close(resolve)); }
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });
+

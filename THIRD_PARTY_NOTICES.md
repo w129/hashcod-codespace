@@ -229,3 +229,12 @@ The workspace career section adapts the Career 4 source supplied by the owner an
 
 - Original plugin: https://github.com/tailwindlabs/tailwindcss-typography, `@tailwindcss/typography@0.5.20`, MIT. Its license is preserved in `center-empty-state-build/control-ui/TAILWIND-TYPOGRAPHY-LICENSE`. Tailwind CSS 3.4.19 compiles its editor-scoped output at build time.
 - Font files: 1000 unmodified WOFF2 Latin families from the original `@fontsource/*` npm packages. `center-empty-state-build/markdown-fonts.json` records each family, exact package version, SHA256 and license checksum. Individual copyright/license texts accompany the binaries in the split archive under `tools/markdown-fonts/` and are distributed with the generated assets. The UI offers the complete license notices as a download. Individual font licenses govern redistribution; these fonts are not licensed by the typography plugin.
+
+## Markdown highlighting and diff references
+
+- Prism React Renderer 2.4.1 (MIT): https://github.com/FormidableLabs/prism-react-renderer. Original Prism namespace and Highlight renderer are used; license in `center-empty-state-build/highlighting/PRISM-REACT-RENDERER-LICENSE`.
+- PrismJS 1.30.0 (MIT): original extra grammars and notice in `center-empty-state-build/highlighting/`; copied grammars receive the local Prism namespace instead of a browser global.
+- Rainbow 2.1.7 (Apache-2.0), https://github.com/ccampbell/rainbow: original core/utilities and selected language patterns adapted to scoped modules. License and exact revision/adaptations are preserved in `highlighting/UPSTREAM.md` (under center-empty-state-build) and `highlighting/RAINBOW-LICENSE`. DOM scanning and HTML insertion are not used.
+- git-split-diffs (MIT), https://github.com/banga/git-split-diffs: browser adaptation of unified-hunk alignment; original terminal/Git/ANSI execution is not bundled. See `center-empty-state-build/control-ui/HIGHLIGHTING-UPSTREAM.md` and its GIT-SPLIT-DIFFS-LICENSE.
+- Kapeli/HighlightedWebView: https://github.com/Kapeli/HighlightedWebView. Browser search/position indicators are adapted conceptually; Objective-C WebView code is not embedded. Original permission and revision in `center-empty-state-build/control-ui/HIGHLIGHTED-WEBVIEW-NOTICE.md`.
+

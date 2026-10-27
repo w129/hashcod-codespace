@@ -6,6 +6,9 @@ import { openMarkdownStore } from './markdown-store.js';
 import MarkdownEditingTools from './MarkdownEditingTools';
 import YuqueImport from './YuqueImport';
 import MarkdownFontPicker from './MarkdownFontPicker';
+import MarkdownHighlightTools from './MarkdownHighlightTools';
+import HighlightedMarkdownEditor from './HighlightedMarkdownEditor';
+import MarkdownPreviewFind from './MarkdownPreviewFind';
 import { DEFAULT_MARKDOWN_FONT, MARKDOWN_FONT_SIZES } from './markdown-font-loader.js';
 import './MarkdownLibrary.css';
 import './markdown-typography.css';
@@ -44,6 +47,7 @@ export default function MarkdownLibrary({ onClose }) {
   const [confirmation, setConfirmation] = useState(null);
   const [documentEpoch, setDocumentEpoch] = useState(0);
   const [typography, setTypography] = useState({ family: DEFAULT_MARKDOWN_FONT, scale: 'base' });
+  const [highlight, setHighlight] = useState({ language: 'markdown', query: '', caseSensitive: false, activeIndex: 0 });
   const store = useRef(null), owner = useRef(null), panel = useRef(null), fileInput = useRef(null), alive = useRef(true), searchSequence = useRef(0);
   const dirty = draft.title !== saved.title || draft.content !== saved.content;
   const dirtyRef = useRef(dirty); dirtyRef.current = dirty;
@@ -69,7 +73,7 @@ export default function MarkdownLibrary({ onClose }) {
   }
   function goToLine(line) {
     if (!Number.isInteger(line) || line < 1) return;
-    const current = draftRef.current.content; let start = 0;
+    const current = draftRef.current.content.replace(/\r\n?/g, '\n'); let start = 0;
     for (let i = 1; i < line; i++) { const next = current.indexOf('\n', start); if (next < 0) { start = current.length; break; } start = next + 1; }
     let end = current.indexOf('\n', start); if (end < 0) end = current.length;
     setView('edit'); requestAnimationFrame(() => { const editor = editorRef.current; editor?.focus(); editor?.setSelectionRange(start, end); if (editor) editor.scrollTop = Math.max(0, (line - 3) * 20); });
@@ -250,7 +254,8 @@ export default function MarkdownLibrary({ onClose }) {
         <YuqueImport ready={ready} disabled={!ready || busy} onImport={importYuque} />
         <MarkdownFontPicker disabled={!ready || busy} ownerId={ready ? owner.current : null} onChange={setTypography} />
         <MarkdownEditingTools content={draft.content} title={draft.title} documentKey={documentEpoch} disabled={!ready || busy} editorRef={editorRef} onChange={editContent} onReplace={applyCorrections} onImport={importConverted} onGoToLine={goToLine} onRevealEditor={() => setView(value => value === 'preview' ? 'edit' : value)} />
-        <div className="hmd-editor-grid"><div className="hmd-source"><div className="hmd-pane-label">MARKDOWN</div><textarea ref={editorRef} style={{ fontFamily: typography.family, fontSize: MARKDOWN_FONT_SIZES[typography.scale] }} aria-label="Contenido Markdown" spellCheck={false} placeholder={'# Escribe tu primera idea\n\nGuarda notas, documentación y listas.\n\n- [ ] Un nuevo comienzo'} value={draft.content} disabled={!ready || busy} onChange={event => editContent(event.target.value)} /></div><div className="hmd-preview"><div className="hmd-pane-label">VISTA PREVIA</div><div className={`hmd-preview-content hmd-prose hmd-prose-neutral hmd-prose-${typography.scale}`} style={{ fontFamily: typography.family }}>{draft.content ? <Markdown content={draft.content} /> : <div className="hmd-preview-empty"><FileText size={32} /><h3>Una página en blanco,<br />muchas posibilidades.</h3><p>Escribe en Markdown y mira el resultado aquí.</p></div>}</div></div></div>
+        <MarkdownHighlightTools content={draft.content} documentKey={documentEpoch} disabled={!ready || busy} editorRef={editorRef} onChange={setHighlight} onRevealEditor={() => setView(value => value === 'preview' ? 'edit' : value)} />
+        <div className="hmd-editor-grid"><div className="hmd-source"><div className="hmd-pane-label">MARKDOWN</div><HighlightedMarkdownEditor editorRef={editorRef} style={{ fontFamily: typography.family, fontSize: MARKDOWN_FONT_SIZES[typography.scale] }} settings={highlight} documentKey={documentEpoch} placeholder={'# Escribe tu primera idea\n\nGuarda notas, documentación y listas.\n\n- [ ] Un nuevo comienzo'} value={draft.content} disabled={!ready || busy} onChange={event => editContent(event.target.value)} /></div><div className="hmd-preview"><div className="hmd-pane-label">VISTA PREVIA</div><MarkdownPreviewFind query={highlight.query} caseSensitive={highlight.caseSensitive} content={draft.content} className={`hmd-preview-content hmd-prose hmd-prose-neutral hmd-prose-${typography.scale}`} style={{ fontFamily: typography.family }}>{draft.content ? <Markdown content={draft.content} /> : <div className="hmd-preview-empty"><FileText size={32} /><h3>Una página en blanco,<br />muchas posibilidades.</h3><p>Escribe en Markdown y mira el resultado aquí.</p></div>}</MarkdownPreviewFind></div></div>
         <footer className="hmd-footer"><span>{bytes(new TextEncoder().encode(draft.content).length)} / 1 MB por documento</span><span>Guardado local · Sin sincronización entre navegadores</span></footer>
       </main></div>
       <div className="hmd-local-note">Tus documentos pertenecen a esta cuenta en este navegador y perfil. Borrar los datos del sitio puede eliminarlos. Exporta una copia para moverlos a otro equipo.</div>

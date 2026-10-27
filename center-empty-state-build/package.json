@@ -1,7 +1,7 @@
 {
   "private": true,
   "scripts": {
-    "build": "node ../scripts/build-markdown-fonts.cjs && node build-typography.cjs && esbuild entry.jsx --bundle --minify --format=iife --target=es2020 --jsx=automatic --outfile=../components/center-empty-state.bundle.js --define:process.env.NODE_ENV='\"production\"' --external:/assets/* && esbuild admin-entry.jsx --bundle --minify --format=iife --target=es2020 --jsx=automatic --outfile=../components/admin-dashboard.bundle.js --define:process.env.NODE_ENV='\"production\"' --external:/assets/* && esbuild pdf-engine.js --bundle --minify --format=iife --target=es2022 --outfile=../components/file-vault-pdf.bundle.js && node build-pdf-assets.cjs && node build-markdown-assets.cjs"
+    "build": "node ../scripts/build-markdown-fonts.cjs && node build-typography.cjs && esbuild entry.jsx --bundle --minify --format=iife --target=es2020 --jsx=automatic --outfile=../components/center-empty-state.bundle.js --define:process.env.NODE_ENV='\"production\"' --external:/assets/* && esbuild admin-entry.jsx --bundle --minify --format=iife --target=es2020 --jsx=automatic --outfile=../components/admin-dashboard.bundle.js --define:process.env.NODE_ENV='\"production\"' --external:/assets/* && esbuild pdf-engine.js --bundle --minify --format=iife --target=es2022 --outfile=../components/file-vault-pdf.bundle.js && node build-pdf-assets.cjs && node build-markdown-assets.cjs && node build-highlighting.cjs"
   },
   "dependencies": {
     "@electric-sql/pglite": "0.5.11",
@@ -11,6 +11,8 @@
     "lucide-react": "1.52.0",
     "motion": "^12.40.0",
     "pdfjs-dist": "6.4.299",
+    "prism-react-renderer": "2.4.1",
+    "prismjs": "1.30.0",
     "radix-ui": "1.7.0",
     "react": "19.2.4",
     "react-dom": "19.2.4",

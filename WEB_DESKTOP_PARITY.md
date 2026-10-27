@@ -201,3 +201,8 @@ The shared Markdown library accepts folders and Markdown files produced by atian
 ### Parity note: 1000 local Markdown fonts
 
 Both editions build the same Markdown font picker, FontFace loader and scoped Tailwind Typography CSS. The committed font archive parts are reconstructed and extracted offline by `scripts/build-markdown-fonts.cjs` using Python3 and SHA256-checked before bundling; the broad desktop payload staging includes all generated WOFF2 and license files. No native font installation, cloud font service, document schema or separate desktop implementation is required. Font preferences are per-account/per-origin browser settings, not part of Markdown exports. Loopback Chromium tests cover all1000 fonts; native Windows/Electron installer execution remains unverified.
+
+### Parity note: permanent Markdown highlighting
+
+The shared runtime source now includes the always-on editable source overlay, local bounded highlighting Worker, Prism preview, Rainbow fallback languages, manual marks, literal find and browser diff view. The existing package build appends `build-highlighting.cjs`, and both Docker and Windows build the same assets into components/markdown. It adds no server endpoint, native runtime, schema or API token. Kapeli's macOS WebView code is a visual search reference, not a bundled Windows/macOS dependency. Browser tests cover the real full bundle on loopback, actual Inter font metrics and the Worker; native Windows/Electron installer execution remains unverified.
+

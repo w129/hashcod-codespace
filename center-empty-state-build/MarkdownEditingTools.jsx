@@ -1,11 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Bold, CheckCheck, ChevronDown, Code, Download, FileUp, Heading2, Italic, Link, List, ListOrdered, Presentation, Quote, Redo2, Table, Undo2, Wand2 } from 'lucide-react';
+import { Bold, CheckCheck, ChevronDown, Code, Download, FileUp, Heading2, Highlighter, Italic, Link, List, ListOrdered, Presentation, Quote, Redo2, Table, Undo2, Wand2 } from 'lucide-react';
 import './MarkdownEditingTools.css';
 
 const MAX_TEXT = 1024 * 1024;
 const MAX_UPLOAD = 8 * MAX_TEXT;
 const size = value => new TextEncoder().encode(value).length;
-const FORMATS = [['bold', 'Negrita', Bold], ['italic', 'Cursiva', Italic], ['heading', 'Encabezado', Heading2], ['list', 'Lista', List], ['ordered', 'Lista numerada', ListOrdered], ['quote', 'Cita', Quote], ['link', 'Enlace', Link], ['code', 'Código', Code], ['table', 'Tabla', Table]];
+const FORMATS = [['bold', 'Negrita', Bold], ['italic', 'Cursiva', Italic], ['mark', 'Resaltar texto', Highlighter], ['heading', 'Encabezado', Heading2], ['list', 'Lista', List], ['ordered', 'Lista numerada', ListOrdered], ['quote', 'Cita', Quote], ['link', 'Enlace', Link], ['code', 'Código', Code], ['table', 'Tabla', Table]];
 const TEMPLATE = '# Mi presentación\n\nUna idea para compartir.\n\n---\n\n# Segunda diapositiva\n\n- Un punto importante\n- Un siguiente paso\n';
 
 function formatted(content, start, end, command) {
@@ -19,7 +19,8 @@ function formatted(content, start, end, command) {
   } else if (command === 'table') selected = '\n| Columna | Detalle |\n| --- | --- |\n| Dato | Descripción |\n';
   else if (command === 'link') { before = '['; selected ||= 'Texto del enlace'; after = '](https://ejemplo.com)'; }
   else if (command === 'code') { const block = selected.includes('\n'); before = block ? '```text\n' : '`'; after = block ? '\n```' : '`'; selected ||= 'código'; }
-  else { before = command === 'bold' ? '**' : '*'; after = before; selected ||= 'texto'; }
+  else if (command === 'mark') { if (selected.includes('\n')) selected = selected.split('\n').map(line => line.trim() ? `==${line}==` : line).join('\n'); else { before = '=='; after = '=='; selected ||= 'texto'; } }
+  else { before = command === 'bold' ? '**' : command === 'mark' ? '==' : '*'; after = before; selected ||= 'texto'; }
   const insert = `${before}${selected}${after}`;
   return { content: content.slice(0, start) + insert + content.slice(end), start: start + before.length, end: start + before.length + selected.length };
 }
@@ -72,7 +73,8 @@ export default function MarkdownEditingTools({ content, title, documentKey, disa
   function format(command) {
     if (latest.current.disabled) return;
     const editor = editorRef.current;
-    const next = formatted(latest.current.content, editor?.selectionStart ?? content.length, editor?.selectionEnd ?? content.length, command);
+    const source = latest.current.content.replace(/\r\n?/g, '\n');
+    const next = formatted(source, editor?.selectionStart ?? source.length, editor?.selectionEnd ?? source.length, command);
     if (size(next.content) > MAX_TEXT) { setError('El documento admite hasta 1 MB.'); return; }
     onChange(next.content); onRevealEditor?.();
     requestAnimationFrame(() => { const current = editorRef.current; current?.focus(); current?.setSelectionRange(next.start, next.end); });

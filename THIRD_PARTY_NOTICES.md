@@ -225,3 +225,7 @@ The workspace career section adapts the Career 4 source supplied by the owner an
 - Copyright (c) 2022 TZ | 天猪; MIT.
 - The integrated guide invokes the original exporter on the user's computer. Hashcod's importer independently reads its Markdown/frontmatter output; no upstream executable or source is bundled into the web runtime. Its MIT notice is retained in `third_party/yuque-exporter/LICENSE` for attribution.
 
+## Tailwind CSS Typography and Fontsource fonts
+
+- Original plugin: https://github.com/tailwindlabs/tailwindcss-typography, `@tailwindcss/typography@0.5.20`, MIT. Its license is preserved in `center-empty-state-build/control-ui/TAILWIND-TYPOGRAPHY-LICENSE`. Tailwind CSS 3.4.19 compiles its editor-scoped output at build time.
+- Font files: 1000 unmodified WOFF2 Latin families from the original `@fontsource/*` npm packages. `center-empty-state-build/markdown-fonts.json` records each family, exact package version, SHA256 and license checksum. Individual copyright/license texts accompany the binaries in the split archive under `tools/markdown-fonts/` and are distributed with the generated assets. The UI offers the complete license notices as a download. Individual font licenses govern redistribution; these fonts are not licensed by the typography plugin.

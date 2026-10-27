@@ -1,0 +1,46 @@
+{
+  "sha256": "dc96b1a9f3946b503ecff1a3e4425d6078b33e1cb206459e00a400ce8c1d2cb0",
+  "size": 36985770,
+  "parts": [
+    {
+      "name": "fonts.zip.part01",
+      "size": 5242880,
+      "sha256": "01bdb4af578293f2632e188f25dd8d04adfcbaa813022186fe06d23b063b7982"
+    },
+    {
+      "name": "fonts.zip.part02",
+      "size": 5242880,
+      "sha256": "af89907b476e0e70e3d1cab43c1ec2ef0b5a5366f4538e1028185d55914c7729"
+    },
+    {
+      "name": "fonts.zip.part03",
+      "size": 5242880,
+      "sha256": "00b068c6a1e8636b4251710e3e84255eb57eb44ded41e6177aa746bfb0e183c8"
+    },
+    {
+      "name": "fonts.zip.part04",
+      "size": 5242880,
+      "sha256": "a326ab35d588edece1215a318a9980bd7a59a8a1a4eacbde08e4c0c7b3ffe965"
+    },
+    {
+      "name": "fonts.zip.part05",
+      "size": 5242880,
+      "sha256": "1720d2f87acca632b99d7a80f93af5ee447ecfacff3d4315d67e62ae26c0ee72"
+    },
+    {
+      "name": "fonts.zip.part06",
+      "size": 5242880,
+      "sha256": "a91da8a883910cbd24a547fe6168b87b68f21b00e6b49180eaaf1ac6163e4910"
+    },
+    {
+      "name": "fonts.zip.part07",
+      "size": 5242880,
+      "sha256": "2eeb7933a33cb197c18f20adcad06ca7c33107567add280b94c34fce9c7169f4"
+    },
+    {
+      "name": "fonts.zip.part08",
+      "size": 285610,
+      "sha256": "0a9c1a8da897462843073b88e10cb6d4df7d3059633e58c591059834bf7930d3"
+    }
+  ]
+}

@@ -5,7 +5,10 @@ import { Markdown } from './control-ui/markdown.jsx';
 import { openMarkdownStore } from './markdown-store.js';
 import MarkdownEditingTools from './MarkdownEditingTools';
 import YuqueImport from './YuqueImport';
+import MarkdownFontPicker from './MarkdownFontPicker';
+import { DEFAULT_MARKDOWN_FONT, MARKDOWN_FONT_SIZES } from './markdown-font-loader.js';
 import './MarkdownLibrary.css';
+import './markdown-typography.css';
 
 const LIMIT = 1024 * 1024;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -40,6 +43,7 @@ export default function MarkdownLibrary({ onClose }) {
   const [stats, setStats] = useState({ count: 0, documentBytes: 0 });
   const [confirmation, setConfirmation] = useState(null);
   const [documentEpoch, setDocumentEpoch] = useState(0);
+  const [typography, setTypography] = useState({ family: DEFAULT_MARKDOWN_FONT, scale: 'base' });
   const store = useRef(null), owner = useRef(null), panel = useRef(null), fileInput = useRef(null), alive = useRef(true), searchSequence = useRef(0);
   const dirty = draft.title !== saved.title || draft.content !== saved.content;
   const dirtyRef = useRef(dirty); dirtyRef.current = dirty;
@@ -244,8 +248,9 @@ export default function MarkdownLibrary({ onClose }) {
         {error && <div className="hmd-message is-error" role="alert">{error}</div>}{notice && <div className="hmd-message" role="status"><Check size={15} />{notice}</div>}
         <div className="hmd-title-row"><input ref={titleRef} aria-label="Título del documento" placeholder="Título del documento" value={draft.title} maxLength={120} disabled={!ready || busy} onChange={event => setDraft(value => ({ ...value, title: event.target.value }))} /><div className="hmd-document-actions"><button type="button" className="hmd-icon-button" aria-label="Exportar documento Markdown" title="Exportar Markdown" disabled={!draft.content} onClick={() => download(draft.content, `${(draft.title || 'documento').replace(/[^\p{L}\p{N}\-_ ]/gu, '').trim().slice(0, 100) || 'documento'}.md`)}><Download size={17} /></button><button type="button" className="hmd-icon-button" aria-label="Eliminar documento" title="Eliminar documento" disabled={!ready || busy || !draft.id} onClick={remove}><Trash2 size={17} /></button></div></div>
         <YuqueImport ready={ready} disabled={!ready || busy} onImport={importYuque} />
+        <MarkdownFontPicker disabled={!ready || busy} ownerId={ready ? owner.current : null} onChange={setTypography} />
         <MarkdownEditingTools content={draft.content} title={draft.title} documentKey={documentEpoch} disabled={!ready || busy} editorRef={editorRef} onChange={editContent} onReplace={applyCorrections} onImport={importConverted} onGoToLine={goToLine} onRevealEditor={() => setView(value => value === 'preview' ? 'edit' : value)} />
-        <div className="hmd-editor-grid"><div className="hmd-source"><div className="hmd-pane-label">MARKDOWN</div><textarea ref={editorRef} aria-label="Contenido Markdown" spellCheck={false} placeholder={'# Escribe tu primera idea\n\nGuarda notas, documentación y listas.\n\n- [ ] Un nuevo comienzo'} value={draft.content} disabled={!ready || busy} onChange={event => editContent(event.target.value)} /></div><div className="hmd-preview"><div className="hmd-pane-label">VISTA PREVIA</div><div className="hmd-preview-content">{draft.content ? <Markdown content={draft.content} /> : <div className="hmd-preview-empty"><FileText size={32} /><h3>Una página en blanco,<br />muchas posibilidades.</h3><p>Escribe en Markdown y mira el resultado aquí.</p></div>}</div></div></div>
+        <div className="hmd-editor-grid"><div className="hmd-source"><div className="hmd-pane-label">MARKDOWN</div><textarea ref={editorRef} style={{ fontFamily: typography.family, fontSize: MARKDOWN_FONT_SIZES[typography.scale] }} aria-label="Contenido Markdown" spellCheck={false} placeholder={'# Escribe tu primera idea\n\nGuarda notas, documentación y listas.\n\n- [ ] Un nuevo comienzo'} value={draft.content} disabled={!ready || busy} onChange={event => editContent(event.target.value)} /></div><div className="hmd-preview"><div className="hmd-pane-label">VISTA PREVIA</div><div className={`hmd-preview-content hmd-prose hmd-prose-neutral hmd-prose-${typography.scale}`} style={{ fontFamily: typography.family }}>{draft.content ? <Markdown content={draft.content} /> : <div className="hmd-preview-empty"><FileText size={32} /><h3>Una página en blanco,<br />muchas posibilidades.</h3><p>Escribe en Markdown y mira el resultado aquí.</p></div>}</div></div></div>
         <footer className="hmd-footer"><span>{bytes(new TextEncoder().encode(draft.content).length)} / 1 MB por documento</span><span>Guardado local · Sin sincronización entre navegadores</span></footer>
       </main></div>
       <div className="hmd-local-note">Tus documentos pertenecen a esta cuenta en este navegador y perfil. Borrar los datos del sitio puede eliminarlos. Exporta una copia para moverlos a otro equipo.</div>

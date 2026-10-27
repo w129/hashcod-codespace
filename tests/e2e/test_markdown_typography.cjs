@@ -1,0 +1,25 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { execFileSync } = require('node:child_process');
+const build = path.resolve(__dirname, '../../center-empty-state-build');
+execFileSync(process.execPath, ['build-typography.cjs'], { cwd: build });
+const postcss = require(path.join(build, 'node_modules/postcss'));
+const stylesheet = fs.readFileSync(path.join(build, 'markdown-typography.css'), 'utf8');
+const root = postcss.parse(stylesheet);
+let selectors = 0;
+root.walkRules(rule => {
+  assert(rule.selector.startsWith('.hmd-shell .hmd-preview-content.hmd-prose'), `unscoped selector: ${rule.selector}`);
+  selectors++;
+});
+assert(selectors > 100);
+for (const size of ['sm', 'lg', 'xl', '2xl']) assert(stylesheet.includes(`.hmd-prose-${size}`), size);
+assert(stylesheet.includes('.hmd-prose-neutral'));
+assert(stylesheet.includes(':where(h1)'));
+assert(stylesheet.includes(':where(ul)'));
+assert(stylesheet.includes(':where(table)'));
+assert(stylesheet.includes('max-width: none'));
+assert(stylesheet.includes('font-size:inherit;line-height:inherit;color:inherit'));
+assert(!stylesheet.includes('box-sizing: border-box'));
+assert.equal(fs.readFileSync(path.join(build, 'control-ui/TAILWIND-TYPOGRAPHY-LICENSE'), 'utf8'), fs.readFileSync(path.join(build, 'node_modules/@tailwindcss/typography/LICENSE'), 'utf8'));
+console.log('PASS: original Tailwind Typography output, editor-only scope, type scales, no preflight and preserved license');

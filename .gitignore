@@ -73,3 +73,9 @@ third_party/drawdb/dist/
 
 /platform-src/node_modules/
 /local-agent/node_modules/
+
+# Generated locally from the committed Markdown font archive parts.
+/components/markdown/fonts/
+/components/markdown/font-licenses.css
+/tools/markdown-fonts/fonts.zip
+

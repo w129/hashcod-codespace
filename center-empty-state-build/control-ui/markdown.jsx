@@ -7,6 +7,9 @@ import React from 'react';
 import { Streamdown, defaultRemarkPlugins, defaultRehypePlugins } from 'streamdown';
 import MarkdownCodeHighlight, { MarkdownHighlightBudget } from '../MarkdownCodeHighlight.jsx';
 import remarkMark from '../remark-mark.js';
+import remarkMath from 'remark-math';
+import { remarkBoundedMath } from '../math-safe.js';
+import { MathFormula, MathLiteral } from '../MarkdownMath.jsx';
 
 function safeHref(value) {
   if (typeof value !== 'string') return undefined;
@@ -15,14 +18,17 @@ function safeHref(value) {
     return ['http:', 'https:', 'mailto:'].includes(url.protocol) ? url.href : undefined;
   } catch { return undefined; }
 }
-function MarkdownCode({ className, children, 'data-block': block }) {
+function MarkdownCode({ className, children, 'data-block': block, 'data-math-kind': mathKind }) {
   const lang = /language-([\w-]+)/.exec(className || '')?.[1];
   const value = String(children ?? '');
+  if ((mathKind === 'display' || mathKind === 'inline') && lang === `math-${mathKind}`) return <MathFormula value={value} displayMode={mathKind === 'display'} />;
+  if (mathKind === 'literal' && lang === 'math-literal') return <MathLiteral value={value} />;
   if (!block && !lang && !value.includes('\n')) return <code>{children}</code>;
   return <MarkdownCodeHighlight code={value} language={lang} />;
 }
-const remarkPlugins = [...Object.values(defaultRemarkPlugins), remarkMark];
-const rehypePlugins = Object.values(defaultRehypePlugins).map(plugin => plugin === defaultRehypePlugins.sanitize ? [plugin[0], { ...plugin[1], tagNames: [...plugin[1].tagNames, 'mark'] }] : plugin);
+const remarkPlugins = [...Object.values(defaultRemarkPlugins), [remarkMath, { singleDollarTextMath: true }], remarkBoundedMath, remarkMark];
+const largeDocumentRemarkPlugins = [...Object.values(defaultRemarkPlugins), remarkMark];
+const rehypePlugins = Object.values(defaultRehypePlugins).filter(plugin => plugin !== defaultRehypePlugins.raw).map(plugin => plugin === defaultRehypePlugins.sanitize ? [plugin[0], { ...plugin[1], tagNames: [...plugin[1].tagNames, 'mark'], attributes: { ...plugin[1].attributes, code: [...(plugin[1].attributes?.code || []), ['dataMathKind', 'inline', 'display', 'literal']] } }] : plugin);
 const singleMarkdownBlock = content => [content];
 function denseManualMarks(content) {
   if (typeof content !== 'string') return false;
@@ -40,5 +46,5 @@ const markdownComponents = {
 };
 export function Markdown({ content, mode = 'static', className = '', ...props }) {
   const bounded = typeof content === 'string' && content.length <= 128 * 1024 && new TextEncoder().encode(content).length <= 128 * 1024;
-  return <div data-control-ui="markdown" data-control-family="markdown" data-slot="root" className={`hmd-markdown ${className}`} {...props}><MarkdownHighlightBudget.Provider value={bounded}><div data-control-ui="markdown" data-slot="flow"><Streamdown mode={mode} parseIncompleteMarkdown={mode === 'streaming'} controls={false} components={markdownComponents} remarkPlugins={remarkPlugins} rehypePlugins={rehypePlugins} parseMarkdownIntoBlocksFn={denseManualMarks(content) ? singleMarkdownBlock : undefined} skipHtml className="cui-markdown-streamdown">{content}</Streamdown></div></MarkdownHighlightBudget.Provider></div>;
+  return <div data-control-ui="markdown" data-control-family="markdown" data-slot="root" className={`hmd-markdown ${className}`} {...props}><MarkdownHighlightBudget.Provider value={bounded}><div data-control-ui="markdown" data-slot="flow">{!bounded && content?.includes('$') && <p className="hmdm-doc-limit" role="status">Fórmulas sin componer en documento extenso (más de 128 KB). El LaTeX se conserva.</p>}<Streamdown mode={mode} parseIncompleteMarkdown={mode === 'streaming'} controls={false} components={markdownComponents} remarkPlugins={bounded ? remarkPlugins : largeDocumentRemarkPlugins} rehypePlugins={rehypePlugins} parseMarkdownIntoBlocksFn={denseManualMarks(content) || content?.includes('$') ? singleMarkdownBlock : undefined} skipHtml className="cui-markdown-streamdown">{content}</Streamdown></div></MarkdownHighlightBudget.Provider></div>;
 }

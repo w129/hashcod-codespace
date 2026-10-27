@@ -206,3 +206,7 @@ Both editions build the same Markdown font picker, FontFace loader and scoped Ta
 
 The shared runtime source now includes the always-on editable source overlay, local bounded highlighting Worker, Prism preview, Rainbow fallback languages, manual marks, literal find and browser diff view. The existing package build appends `build-highlighting.cjs`, and both Docker and Windows build the same assets into components/markdown. It adds no server endpoint, native runtime, schema or API token. Kapeli's macOS WebView code is a visual search reference, not a bundled Windows/macOS dependency. Browser tests cover the real full bundle on loopback, actual Inter font metrics and the Worker; native Windows/Electron installer execution remains unverified.
 
+### Parity note: formulas and 2000 mathematical characters
+
+The canonical Markdown runtime includes local KaTeX formulas, an exactly-2000 Unicode symbol catalog with the unmodified STIX Two Math font, WIRIS open-source MathML annotation exchange and a bounded Formula.js calculator Worker. The original proprietary MathType editor/service is not bundled or contacted. Shared builds verify the committed symbol font, copy pinned KaTeX fonts, and compile the calculator Worker; desktop's broad payload staging includes the generated assets. No new endpoint, key, database or native library is required. Real Chromium tests on loopback cover insertion, fonts, XML roundtrip, calculation, persistence and mobile. Native Windows/Electron installer execution remains unverified.
+

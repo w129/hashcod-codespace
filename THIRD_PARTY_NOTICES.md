@@ -238,3 +238,10 @@ The workspace career section adapts the Career 4 source supplied by the owner an
 - git-split-diffs (MIT), https://github.com/banga/git-split-diffs: browser adaptation of unified-hunk alignment; original terminal/Git/ANSI execution is not bundled. See `center-empty-state-build/control-ui/HIGHLIGHTING-UPSTREAM.md` and its GIT-SPLIT-DIFFS-LICENSE.
 - Kapeli/HighlightedWebView: https://github.com/Kapeli/HighlightedWebView. Browser search/position indicators are adapted conceptually; Objective-C WebView code is not embedded. Original permission and revision in `center-empty-state-build/control-ui/HIGHLIGHTED-WEBVIEW-NOTICE.md`.
 
+## Mathematical formulas and symbols
+
+- WIRIS html-integrations, MIT, https://github.com/wiris/html-integrations. The original MathML addAnnotation/removeSemantics/isEmpty algorithms are scoped in `wiris-mathml.js`; exact source revision and adaptations are documented in `center-empty-state-build/math-licenses/UPSTREAM.md`, with its WIRIS-LICENSE. MathType's proprietary editor, handwriting and remote services are not included.
+- Formula.js 4.6.1, MIT, https://github.com/formulajs/formulajs. Original functions execute in the local calculator Worker; the license, including third-party notices, is preserved in `center-empty-state-build/math-licenses/FORMULAJS-LICENSE`.
+- KaTeX 0.19.1 and remark-math 6.0.0, MIT: local formula rendering and Markdown parsing. KaTeX fonts/notice are copied from the pinned npm package by build-math-assets.cjs; notices reside in `math-licenses`.
+- STIX Two Math, original @fontsource/stix-two-math 5.3.0, OFL-1.1. The unmodified WOFF2 and license are in `components/markdown/math-fonts/`; its full notice is also embedded in math-symbols.css. Manifest `math-symbol-fonts.json` records the font and license hashes. The exactly-2000-character catalog derives from Unicode 17 Math data and conventional Greek notation, with assigned names from Python Unicode data. The pinned generation script verifies source tarball SHA512; no font family or binary was modified.
+

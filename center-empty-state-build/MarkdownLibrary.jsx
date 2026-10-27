@@ -7,6 +7,7 @@ import MarkdownEditingTools from './MarkdownEditingTools';
 import YuqueImport from './YuqueImport';
 import MarkdownFontPicker from './MarkdownFontPicker';
 import MarkdownHighlightTools from './MarkdownHighlightTools';
+import MarkdownMathTools from './MarkdownMathTools';
 import HighlightedMarkdownEditor from './HighlightedMarkdownEditor';
 import MarkdownPreviewFind from './MarkdownPreviewFind';
 import { DEFAULT_MARKDOWN_FONT, MARKDOWN_FONT_SIZES } from './markdown-font-loader.js';
@@ -61,6 +62,16 @@ export default function MarkdownLibrary({ onClose }) {
   function editContent(content) {
     if (typeof content !== 'string' || new TextEncoder().encode(content).length > LIMIT) { setError('El documento admite hasta 1 MB. Exporta o divide el contenido.'); return; }
     setDraft(value => ({ ...value, content }));
+  }
+  function insertMathText(text) {
+    if (!ready || busyRef.current || typeof text !== 'string') return false;
+    const source = draftRef.current.content.replace(/\r\n?/g, '\n');
+    const editor = editorRef.current, start = editor?.selectionStart ?? source.length, end = editor?.selectionEnd ?? source.length;
+    const next = source.slice(0, start) + text + source.slice(end);
+    if (new TextEncoder().encode(next).length > LIMIT) { setError('El documento admite hasta 1 MB.'); return false; }
+    editContent(next); setView(value => value === 'preview' ? 'edit' : value);
+    requestAnimationFrame(() => { editorRef.current?.focus(); editorRef.current?.setSelectionRange(start + text.length, start + text.length); });
+    return true;
   }
   function applyCorrections(content, snapshot) {
     const current = draftRef.current;
@@ -253,9 +264,10 @@ export default function MarkdownLibrary({ onClose }) {
         <div className="hmd-title-row"><input ref={titleRef} aria-label="Título del documento" placeholder="Título del documento" value={draft.title} maxLength={120} disabled={!ready || busy} onChange={event => setDraft(value => ({ ...value, title: event.target.value }))} /><div className="hmd-document-actions"><button type="button" className="hmd-icon-button" aria-label="Exportar documento Markdown" title="Exportar Markdown" disabled={!draft.content} onClick={() => download(draft.content, `${(draft.title || 'documento').replace(/[^\p{L}\p{N}\-_ ]/gu, '').trim().slice(0, 100) || 'documento'}.md`)}><Download size={17} /></button><button type="button" className="hmd-icon-button" aria-label="Eliminar documento" title="Eliminar documento" disabled={!ready || busy || !draft.id} onClick={remove}><Trash2 size={17} /></button></div></div>
         <YuqueImport ready={ready} disabled={!ready || busy} onImport={importYuque} />
         <MarkdownFontPicker disabled={!ready || busy} ownerId={ready ? owner.current : null} onChange={setTypography} />
+        <MarkdownMathTools disabled={!ready || busy} ready={ready} documentKey={documentEpoch} onInsert={insertMathText} />
         <MarkdownEditingTools content={draft.content} title={draft.title} documentKey={documentEpoch} disabled={!ready || busy} editorRef={editorRef} onChange={editContent} onReplace={applyCorrections} onImport={importConverted} onGoToLine={goToLine} onRevealEditor={() => setView(value => value === 'preview' ? 'edit' : value)} />
         <MarkdownHighlightTools content={draft.content} documentKey={documentEpoch} disabled={!ready || busy} editorRef={editorRef} onChange={setHighlight} onRevealEditor={() => setView(value => value === 'preview' ? 'edit' : value)} />
-        <div className="hmd-editor-grid"><div className="hmd-source"><div className="hmd-pane-label">MARKDOWN</div><HighlightedMarkdownEditor editorRef={editorRef} style={{ fontFamily: typography.family, fontSize: MARKDOWN_FONT_SIZES[typography.scale] }} settings={highlight} documentKey={documentEpoch} placeholder={'# Escribe tu primera idea\n\nGuarda notas, documentación y listas.\n\n- [ ] Un nuevo comienzo'} value={draft.content} disabled={!ready || busy} onChange={event => editContent(event.target.value)} /></div><div className="hmd-preview"><div className="hmd-pane-label">VISTA PREVIA</div><MarkdownPreviewFind query={highlight.query} caseSensitive={highlight.caseSensitive} content={draft.content} className={`hmd-preview-content hmd-prose hmd-prose-neutral hmd-prose-${typography.scale}`} style={{ fontFamily: typography.family }}>{draft.content ? <Markdown content={draft.content} /> : <div className="hmd-preview-empty"><FileText size={32} /><h3>Una página en blanco,<br />muchas posibilidades.</h3><p>Escribe en Markdown y mira el resultado aquí.</p></div>}</MarkdownPreviewFind></div></div>
+        <div className="hmd-editor-grid"><div className="hmd-source"><div className="hmd-pane-label">MARKDOWN</div><HighlightedMarkdownEditor editorRef={editorRef} style={{ fontFamily: `${typography.family}, "HashcodMathSymbols"`, fontSize: MARKDOWN_FONT_SIZES[typography.scale] }} settings={highlight} documentKey={documentEpoch} placeholder={'# Escribe tu primera idea\n\nGuarda notas, documentación y listas.\n\n- [ ] Un nuevo comienzo'} value={draft.content} disabled={!ready || busy} onChange={event => editContent(event.target.value)} /></div><div className="hmd-preview"><div className="hmd-pane-label">VISTA PREVIA</div><MarkdownPreviewFind query={highlight.query} caseSensitive={highlight.caseSensitive} content={draft.content} className={`hmd-preview-content hmd-prose hmd-prose-neutral hmd-prose-${typography.scale}`} style={{ fontFamily: `${typography.family}, "HashcodMathSymbols"` }}>{draft.content ? <Markdown content={draft.content} /> : <div className="hmd-preview-empty"><FileText size={32} /><h3>Una página en blanco,<br />muchas posibilidades.</h3><p>Escribe en Markdown y mira el resultado aquí.</p></div>}</MarkdownPreviewFind></div></div>
         <footer className="hmd-footer"><span>{bytes(new TextEncoder().encode(draft.content).length)} / 1 MB por documento</span><span>Guardado local · Sin sincronización entre navegadores</span></footer>
       </main></div>
       <div className="hmd-local-note">Tus documentos pertenecen a esta cuenta en este navegador y perfil. Borrar los datos del sitio puede eliminarlos. Exporta una copia para moverlos a otro equipo.</div>

@@ -1,0 +1,17 @@
+{
+  "family": "STIX Two Math",
+  "cssFamily": "HashcodMathSymbols",
+  "package": "@fontsource/stix-two-math",
+  "version": "5.3.0",
+  "url": "/components/markdown/math-fonts/stix-two-math.woff2",
+  "size": 403344,
+  "sha256": "8b2a6834cfe1f4e0f3724ffa59fe92000013fc5a4c41e6a3f438006c26c60f0d",
+  "license": "OFL-1.1",
+  "licenseFile": "/components/markdown/math-fonts/STIX-TWO-MATH-LICENSE.txt",
+  "licenseSha256": "0c8b99c034064cbb3c8ad9ba4531b89e179645b93d612da3e8be1cc52b393e58",
+  "unicodeVersion": "17.0.0",
+  "unicodePackage": "@unicode/unicode-17.0.0@2.1.0",
+  "namedByUnicodeVersion": "15.0.0",
+  "glyphCount": 4605,
+  "catalogCount": 2000
+}

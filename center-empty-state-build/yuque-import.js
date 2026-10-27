@@ -77,6 +77,8 @@ export async function prepareYuqueImport(files) {
     if (meta.title && /[\u0000-\u001f\u007f]/.test(meta.title.replace(/[\r\n\t]/g, ' '))) invalid(`El título de «${path}» contiene caracteres no válidos.`);
     const fallback = path.split('/').pop().replace(/\.(md|markdown)$/i, '');
     const title = (meta.title?.trim().replace(/\s+/g, ' ') || fallback).slice(0, 120);
+    actualTotal += new TextEncoder().encode(title).length;
+    if (actualTotal > MAX_BATCH) invalid('La importación admite hasta 16 MB de Markdown y títulos por lote.');
     documents.push({ path, title, content, sourceUrl: meta.sourceUrl || '' });
   }
   return { documents, skipped, warnings };

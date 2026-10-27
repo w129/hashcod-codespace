@@ -39,6 +39,10 @@ async function main() {
   await rejects([file('large.md', 'x', MiB + 1)], /1 MB/);
   await rejects([file('fake.md', 'x'.repeat(MiB + 1), 1)], /UTF-8/);
   await rejects(Array.from({ length: 17 }, (_, i) => file(`${i}.md`, 'x', MiB)), /16 MB/);
+  // File bytes alone fit 16 MiB; titles count towards the same store quota.
+  await rejects(Array.from({ length: 16 }, (_, i) => file(`${i}.md`, 'x'.repeat(MiB))), /UTF-8|16 MB/);
+  const previousTitleBytes = 15 * Buffer.byteLength('00');
+  await rejects(Array.from({ length: 16 }, (_, i) => file(`${String(i).padStart(2, '0')}.md`, 'x'.repeat(i === 15 ? MiB - previousTitleBytes : MiB))), /16 MB de Markdown y títulos/);
   await rejects(Array.from({ length: 201 }, (_, i) => file(`${i}.md`)), /200/);
   await rejects(Array.from({ length: 5001 }, (_, i) => file(`${i}.txt`)), /5000/);
   await rejects([file('.hidden.md'), file('assets/image.png', 'x')], /No se encontraron/);

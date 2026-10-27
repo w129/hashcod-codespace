@@ -218,3 +218,10 @@ The workspace career section adapts the Career 4 source supplied by the owner an
 - Microsoft MarkItDown 0.1.9, https://github.com/microsoft/markitdown — MIT; notice in `tools/markdown-edit/python/MARKITDOWN-LICENSE`. Python dependencies are pinned and their licenses/metadata copied into the Windows payload.
 - Presenterm 0.16.1, https://github.com/mfontanini/presenterm — BSD-2-Clause; notice in `tools/markdown-edit/rust/PRESENTERM-LICENSE`. Official Rust release archives are SHA256-verified before installation.
 - Goldmark 1.8.6, https://github.com/yuin/goldmark — MIT; notice in `tools/markdown-edit/go/GOLDMARK-LICENSE`. Used by the Go coordinator for presentation input policy.
+
+## Yuque exporter — local export compatibility
+
+- Upstream: https://github.com/atian25/yuque-exporter (npm `yuque-exporter` 1.0.1).
+- Copyright (c) 2022 TZ | 天猪; MIT.
+- The integrated guide invokes the original exporter on the user's computer. Hashcod's importer independently reads its Markdown/frontmatter output; no upstream executable or source is bundled into the web runtime. Its MIT notice is retained in `third_party/yuque-exporter/LICENSE` for attribution.
+

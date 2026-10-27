@@ -90,7 +90,7 @@ async function main() {
     await page.getByRole('button', { name: 'Importar 1 documentos', exact: true }).click();
     await page.getByRole('alert').filter({ hasText: 'Inicia sesión' }).waitFor();
     assert.equal(await page.locator('.hmdy-documents').count(), 0, 'expired session clears pending documents');
-    owner = firstOwner; await page.reload(); await open(page);
+    owner = firstOwner; await page.setViewportSize({ width: 1440, height: 1000 }); await page.reload(); await open(page);
     assert.equal(await page.locator('.hmd-document').count(), 3, 'expired session prevented import');
     assert.equal(mutations, 0); assert.deepEqual(remote, []); assert.deepEqual(errors, []);
     console.log('PASS: Yuque directory/file import, explicit selection, draft protection, persistence, XSS, session expiry, mobile and no network document writes');

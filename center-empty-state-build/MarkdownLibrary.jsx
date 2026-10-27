@@ -192,8 +192,9 @@ export default function MarkdownLibrary({ onClose }) {
     return withStore(async connection => {
       const result = await connection.importDocuments(documents);
       if (!alive.current) return;
-      await refresh(query); await refreshQuota();
       setNotice(`${result.count} documentos importados en este navegador. Tu borrador se conservó.`);
+      try { await refresh(query); await refreshQuota(); }
+      catch { if (alive.current) setError('Los documentos se importaron, pero no se pudo actualizar la lista. Cierra y vuelve a abrir la biblioteca.'); }
     });
   }
   function save() {

@@ -92,6 +92,10 @@ body.hau-open { overflow: hidden !important; }
 .hau-keydrop-check { color: #16a34a; font-weight: 700; }
 .hau-keydrop-clear { margin-left: auto; border: 0; background: none; color: #ef4444; font-size: 12px; text-decoration: underline; }
 .hau-keydrop-hint { margin: 0; color: #94a3b8; font-size: 12px; }
+.hau-dni { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid #141413; border-radius: 10px; background: #f8fafc; }
+.hau-dni-label { font-size: 12px; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: .03em; }
+.hau-dni-value { flex: 1 1 auto; font: 600 17px/1.2 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .02em; color: #0f172a; }
+.hau-dni .hau-ghost { flex: 0 0 auto; min-height: 36px; padding: 0 14px; }
 .hac { position: fixed; right: 150px; bottom: 16px; z-index: 2147483000; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px 0 10px; border: 1px solid #ffffff26; border-radius: 999px; background: #141413ee; color: #fff; font: 500 13px/1 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer; box-shadow: 0 4px 16px #0006; }
 .hac:hover { background: #000; }
 .hac:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }

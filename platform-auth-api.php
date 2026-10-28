@@ -149,8 +149,6 @@ if ($action === 'pq-invite') {
 if ($action === 'pq-signup') {
     policyConsentGuard();
     hashcodAuthLimit('auth-pq-signup', 8, 600);
-    $email = hashcodAuthEmail($body['email'] ?? null);
-    if ($email === null) hcsJson(['ok' => false, 'error' => 'Escribe un correo válido.'], 400);
     if (!is_array($body['invitation'] ?? null)) hcsJson(['ok' => false, 'error' => 'Sube el archivo de invitación.'], 400);
     if (cfTurnstileIsEnabled()) {
         $cfToken = (string)($body['turnstileToken'] ?? $body['cf_turnstile_response'] ?? '');
@@ -158,15 +156,16 @@ if ($action === 'pq-signup') {
         $cfResult = cfTurnstileVerify($cfToken);
         if (empty($cfResult['ok'])) hcsJson(['ok' => false, 'error' => 'No se pudo confirmar la verificación de Cloudflare. Vuelve a marcar la casilla e intenta de nuevo.', 'turnstileFailed' => true], 403);
     }
-    if (pqAccountsEmailExists($email)) hcsJson(['ok' => false, 'error' => 'Ya existe una cuenta con ese correo.'], 400);
     $consumed = pqAccountsConsumeInvitation($body['invitation']);
     if (!$consumed['ok']) hcsJson(['ok' => false, 'error' => $consumed['error']], 400);
-    $created = pqAccountsCreate($email);
+    $created = pqAccountsCreate();
     if (!$created['ok']) hcsJson(['ok' => false, 'error' => $created['error']], 503);
-    hashcodAuthStart($created['uid'], $created['email'], $created['user'] ?? []);
+    // The DNI (not a real e-mail) is what the rest of the app shows as "the account": it goes in the
+    // same cookie slot hashcodAuthStart has always used for the e-mail.
+    hashcodAuthStart($created['uid'], $created['dni'], $created['user'] ?? []);
     hashcodAuthRecordLogin($created['uid'], 'e');
     sessionAlertNote($created['uid']);
-    hcsJson(['ok' => true, 'signedIn' => true, 'email' => $created['email'], 'publicFile' => $created['public_file'], 'privateFile' => $created['private_file']]);
+    hcsJson(['ok' => true, 'signedIn' => true, 'dni' => $created['dni'], 'publicFile' => $created['public_file'], 'privateFile' => $created['private_file']]);
 }
 
 if ($action === 'pq-login') {
@@ -174,10 +173,10 @@ if ($action === 'pq-login') {
     if (!is_array($body['privateKey'] ?? null)) hcsJson(['ok' => false, 'error' => 'Sube tu archivo de clave privada.'], 400);
     $result = pqAccountsLogin($body['privateKey']);
     if (!$result['ok']) hcsJson(['ok' => false, 'error' => $result['error']], 400);
-    hashcodAuthStart($result['uid'], $result['email'], $result['user'] ?? []);
+    hashcodAuthStart($result['uid'], $result['dni'], $result['user'] ?? []);
     hashcodAuthRecordLogin($result['uid'], 'e');
     sessionAlertNote($result['uid']);
-    hcsJson(['ok' => true, 'signedIn' => true, 'email' => $result['email']]);
+    hcsJson(['ok' => true, 'signedIn' => true, 'dni' => $result['dni']]);
 }
 
 if ($action !== 'signup' && $action !== 'login') hcsJson(['ok' => false, 'error' => 'Acción no válida.'], 400);

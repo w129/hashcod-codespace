@@ -1,0 +1,9 @@
+# concord:mcp-start
+[mcp_servers.concord]
+command = "concord-mcp"
+args = []
+enabled = true
+
+[mcp_servers.concord.env]
+CONCORD_REPO_ROOT = "/home/user/hashcod-codespace"
+# concord:mcp-end

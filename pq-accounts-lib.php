@@ -179,6 +179,15 @@ function pqAccountsBucket(): string {
     return getenv('HASHCOD_PQ_ACCOUNTS_BUCKET') ?: 'hashcod-pq-accounts';
 }
 
+/** Short, loggable description of a failed supabaseRequest() result. */
+function pqAccountsDescribeFailure(?array $res): string {
+    if ($res === null) return 'sin respuesta';
+    $status = $res['status'] ?? 0;
+    $err = $res['error'] ?? null;
+    $errText = is_string($err) ? $err : (is_array($err) ? json_encode($err, JSON_UNESCAPED_SLASHES) : 'desconocido');
+    return "HTTP $status: $errText";
+}
+
 function pqAccountsEnsureBucket(): bool {
     static $ensured = null;
     if ($ensured !== null) return $ensured;
@@ -188,7 +197,9 @@ function pqAccountsEnsureBucket(): bool {
     $create = supabaseRequest('storage/v1/bucket', ['method' => 'POST', 'use_secret' => true, 'body' => [
         'id' => $bucket, 'name' => $bucket, 'public' => false, 'file_size_limit' => 1048576,
     ]]);
-    return $ensured = !empty($create['ok']) || ($create['status'] ?? 0) === 409;
+    $ok = !empty($create['ok']) || ($create['status'] ?? 0) === 409;
+    if (!$ok) error_log('pq-accounts: ensure bucket "' . $bucket . '" failed — ' . pqAccountsDescribeFailure($create));
+    return $ensured = $ok;
 }
 
 /** Returns false on a real storage failure (network, Supabase down, bucket missing) — never silently pretend a write landed. */
@@ -201,7 +212,27 @@ function pqAccountsAtomicWrite(string $path, string $json): bool {
     if (empty($res['ok']) && in_array(($res['status'] ?? 0), [400, 409], true)) {
         $res = supabaseRequest('storage/v1/object/' . rawurlencode($bucket) . '/' . $objectPath, ['method' => 'PUT'] + $opts);
     }
+    if (empty($res['ok'])) error_log('pq-accounts: write "' . $objectPath . '" failed — ' . pqAccountsDescribeFailure($res));
     return !empty($res['ok']);
+}
+
+/**
+ * Admin-only diagnostic for the "No se pudo generar la invitación" error: tells the admin panel exactly
+ * which step failed instead of leaving it to a guess. Safe to show — this path is already adminRequire()-gated.
+ * Returns '' when storage is reachable and working.
+ */
+function pqAccountsStorageDiagnose(): string {
+    $cfg = supabaseConfig();
+    if (!$cfg['configured']) return 'Supabase no está configurado en el servidor (falta SUPABASE_URL o las llaves de API).';
+    if ($cfg['secret_key'] === '') return 'Falta la llave de servicio de Supabase (SUPABASE_SECRET_KEY / SUPABASE_SERVICE_ROLE_KEY) en el servidor: la llave pública no alcanza para crear el bucket de almacenamiento.';
+    $bucket = pqAccountsBucket();
+    $get = supabaseRequest('storage/v1/bucket/' . rawurlencode($bucket), ['method' => 'GET', 'use_secret' => true]);
+    if (!empty($get['ok'])) return '';
+    $create = supabaseRequest('storage/v1/bucket', ['method' => 'POST', 'use_secret' => true, 'body' => [
+        'id' => $bucket, 'name' => $bucket, 'public' => false, 'file_size_limit' => 1048576,
+    ]]);
+    if (!empty($create['ok']) || ($create['status'] ?? 0) === 409) return '';
+    return 'No se pudo preparar el bucket "' . $bucket . '" de Supabase Storage — ' . pqAccountsDescribeFailure($create);
 }
 
 function pqAccountsReadJson(string $path): ?array {

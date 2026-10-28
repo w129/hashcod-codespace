@@ -4,6 +4,7 @@ import { createPortal } from 'react-dom';
 import HashcodLogo from './HashcodLogo';
 import AuthFaq from './AuthFaq';
 import { openAdminKeyDialog } from './AdminKeyDialog';
+import { KeyFileDrop, TwoKeyFilesPanel } from './PqKeyUpload';
 import './platform-auth.css';
 
 // Hashcod accounts (Supabase Auth through /api/platform-auth): e-mail + password, and GitHub. The server answers with the messages shown here;
@@ -97,6 +98,11 @@ export default function AuthScreen({ providers, available = true, recovery = fal
   const [mode, setMode] = useState('login');
   const [email, setEmail] = useState(''), [password, setPassword] = useState(''), [again, setAgain] = useState('');
   const [show, setShow] = useState(false), [busy, setBusy] = useState(false);
+  // Sign-up no longer takes a password: it takes a DIKTATCART invitation file. Logging in can use either
+  // the usual e-mail+password, or the account's own private-key file handed over at sign-up.
+  const [loginMethod, setLoginMethod] = useState('password');
+  const [invitation, setInvitation] = useState(null), [invitationName, setInvitationName] = useState(''), [invitationError, setInvitationError] = useState('');
+  const [privateKey, setPrivateKey] = useState(null), [privateKeyName, setPrivateKeyName] = useState(''), [privateKeyError, setPrivateKeyError] = useState('');
   const [error, setError] = useState(failed ? 'No se pudo iniciar sesión con GitHub. Comprueba que tu cuenta de GitHub tenga un correo principal verificado e intenta de nuevo.' : (available ? '' : 'El servicio de cuentas no responde. Intenta de nuevo en un momento.'));
   const [notice, setNotice] = useState(''), [code, setCode] = useState(''), [fresh, setFresh] = useState(null);
   const root = useRef(null), first = useRef(null);
@@ -107,7 +113,7 @@ export default function AuthScreen({ providers, available = true, recovery = fal
   const [turnstileStatus, setTurnstileStatus] = useState(turnstileRequired ? 'loading' : 'off');
   const turnstileHost = useRef(null), turnstileWidget = useRef(null);
   useEffect(() => {
-    if (!turnstileRequired || mode === 'ai') return;
+    if (!turnstileRequired || mode === 'ai' || loginMethod === 'key') return;
     let live = true;
     loadTurnstileEngine().then(() => {
       if (!live || !turnstileHost.current || turnstileWidget.current !== null) return;
@@ -120,7 +126,7 @@ export default function AuthScreen({ providers, available = true, recovery = fal
       if (live) setTurnstileStatus(s => (s === 'loading' ? 'pending' : s));
     }).catch(e => { if (live) setTurnstileStatus('error'); if (live) setError(e?.message || 'No se pudo cargar la verificación de Cloudflare.'); });
     return () => { live = false; };
-  }, [turnstileRequired, mode]);
+  }, [turnstileRequired, mode, loginMethod]);
   function resetTurnstile() {
     setTurnstileToken('');
     try { if (turnstileWidget.current !== null) window.turnstile?.reset(turnstileWidget.current); } catch { /* widget will just stay as-is */ }
@@ -143,6 +149,7 @@ export default function AuthScreen({ providers, available = true, recovery = fal
     finally { setBusy(false); }
   }
   const signup = mode === 'signup', recover = mode === 'recover', ai = mode === 'ai';
+  const useKey = mode === 'login' && loginMethod === 'key';
 
   useLayoutEffect(() => {
     const oldFocus = document.activeElement;
@@ -158,7 +165,12 @@ export default function AuthScreen({ providers, available = true, recovery = fal
     if (event.shiftKey && document.activeElement === nodes[0]) { event.preventDefault(); nodes.at(-1)?.focus(); }
     else if (!event.shiftKey && document.activeElement === nodes.at(-1)) { event.preventDefault(); nodes[0]?.focus(); }
   };
-  const pick = next => { if (!busy) { setMode(next); setError(''); setNotice(''); } };
+  const pick = next => {
+    if (busy) return;
+    setMode(next); setError(''); setNotice(''); setLoginMethod('password');
+    setInvitation(null); setInvitationName(''); setInvitationError('');
+    setPrivateKey(null); setPrivateKeyName(''); setPrivateKeyError('');
+  };
   const goLogin = () => { setFresh(null); setMode('login'); setError(''); setNotice(''); };
   // The signature counts (and the session starts) only once the person confirms they kept it; the server answers with the problem, if any.
   async function confirmKept() {
@@ -172,11 +184,38 @@ export default function AuthScreen({ providers, available = true, recovery = fal
     event.preventDefault();
     if (busy) return;
     setError(''); setNotice('');
+
+    // Logging in with the account's own private-key file: no e-mail, no password, just the upload.
+    if (useKey) {
+      if (!privateKey) return setError('Sube tu archivo de clave privada.');
+      setBusy(true);
+      const { ok, data } = await call({ action: 'pq-login', privateKey });
+      setBusy(false);
+      if (ok && data.signedIn) { setNotice('Entrando…'); window.location.reload(); return; }
+      setError(data?.error || 'No se pudo conectar con el servicio de cuentas. Intenta de nuevo.');
+      return;
+    }
+
     const mail = email.trim();
     if (!recover && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) return setError('Escribe un correo válido.');
     if (recover && code.replace(/\s+/g, '').length < 100) return setError('Pega tu firma de recuperación completa.');
+
+    // Creating an account with a DIKTATCART invitation file instead of a password: the server mints the
+    // account's own key pair and hands back both files once, right here.
+    if (signup) {
+      if (!invitation) return setError('Sube el archivo de invitación.');
+      if (turnstileRequired && !turnstileToken) return setError('Completa la verificación de Cloudflare antes de continuar.');
+      setBusy(true);
+      const { ok, data } = await call({ action: 'pq-signup', email: mail, invitation, turnstileToken });
+      setBusy(false);
+      if (ok && data.signedIn && data.publicFile && data.privateFile) { setFresh({ kind: 'pq-created', publicFile: data.publicFile, privateFile: data.privateFile }); return; }
+      resetTurnstile();
+      setError(data?.error || 'No se pudo conectar con el servicio de cuentas. Intenta de nuevo.');
+      return;
+    }
+
     if (password.length < 8 || password.length > 72) return setError('La contraseña debe tener entre 8 y 72 caracteres.');
-    if ((signup || recover) && password !== again) return setError('Las contraseñas no coinciden.');
+    if (recover && password !== again) return setError('Las contraseñas no coinciden.');
     if (!recover && turnstileRequired && !turnstileToken) return setError('Completa la verificación de Cloudflare antes de continuar.');
     setBusy(true);
     const { ok, data } = recover ? await call({ action: 'recover', code, password }) : await call({ action: mode, email: mail, password, turnstileToken });
@@ -184,7 +223,6 @@ export default function AuthScreen({ providers, available = true, recovery = fal
     if (ok && data.recoveryCode) { setBusy(false); setFresh({ code: data.recoveryCode, kind: 'created' }); return; }
     if (ok && data.signedIn) { setNotice('Entrando…'); window.location.reload(); return; }
     setBusy(false);
-    if (ok && data.confirm) { setMode('login'); setPassword(''); setAgain(''); return setNotice(data.message); }
     if (!recover) resetTurnstile();   // Cloudflare tokens are single-use: get a fresh one for the retry.
     setError(data?.error || 'No se pudo conectar con el servicio de cuentas. Intenta de nuevo.');
   }
@@ -214,36 +252,44 @@ export default function AuthScreen({ providers, available = true, recovery = fal
           intro="Es una firma criptográfica ML-DSA-87 única de tu cuenta. Es la única forma de recuperar tu contraseña si la olvidas y se muestra una sola vez: guárdala en un lugar seguro y no la compartas. Tu cuenta la registra cuando confirmas que la guardaste." />}
         {fresh?.kind === 'recovered' && <RecoveryPanel code={fresh.code} title="Contraseña actualizada" action="Ir a iniciar sesión" onDone={confirmKept}
           intro={fresh.message} />}
+        {fresh?.kind === 'pq-created' && <TwoKeyFilesPanel publicFile={fresh.publicFile} privateFile={fresh.privateFile} onContinue={() => { setNotice('Entrando…'); window.location.reload(); }} />}
         {!fresh && ai && <AiAccessPanel tabs={tabs} />}
         {!fresh && !ai && <form className="hau-inner" onSubmit={submit} noValidate>
           <h1 id="hau-title">{recover ? 'Recupera tu contraseña' : signup ? 'Crea tu cuenta' : 'Inicia sesión'}</h1>
           {!recover && tabs}
           {recover && <p className="hau-note">Pega la firma de recuperación que recibiste al crear tu cuenta y elige una contraseña nueva.</p>}
-          {!recover && SOCIAL.filter(p => providers?.[p.id]).map(p => <a key={p.id} className="hau-social" data-provider={p.id} href={`/api/platform-auth?action=oauth&provider=${p.id}`}>{p.icon}Continuar con {p.label}</a>)}
-          {!recover && SOCIAL.some(p => providers?.[p.id]) && <div className="hau-or" role="separator"><span>o con tu correo</span></div>}
-          {recover
-            ? <div className="hau-field"><label htmlFor="hau-recovery">Firma de recuperación</label>
-              <textarea ref={first} id="hau-recovery" data-webmcp-sensitive className="hau-code" rows={4} spellCheck={false} autoComplete="off" value={code} onChange={e => setCode(e.target.value)} disabled={busy} placeholder="HC-REC1.…" /></div>
-            : <div className="hau-field"><label htmlFor="hau-email">Correo</label>
-              <input ref={first} id="hau-email" type="email" inputMode="email" autoComplete="email" maxLength={254} value={email} onChange={e => setEmail(e.target.value)} disabled={busy} placeholder="tu@correo.com" /></div>}
-          <div className="hau-field"><label htmlFor="hau-password">{recover ? 'Contraseña nueva' : 'Contraseña'}</label>
-            <div className="hau-pw"><input id="hau-password" data-webmcp-sensitive type={show ? 'text' : 'password'} autoComplete={signup ? 'new-password' : 'current-password'} maxLength={72} value={password} onChange={e => setPassword(e.target.value)} disabled={busy} placeholder={signup ? 'Mínimo 8 caracteres' : 'Tu contraseña'} />
-              <button type="button" onClick={() => setShow(v => !v)} aria-pressed={show} aria-label={show ? 'Ocultar contraseña' : 'Mostrar contraseña'}>{show ? 'Ocultar' : 'Ver'}</button></div></div>
-          {(signup || recover) && <div className="hau-field"><label htmlFor="hau-again">Repite la contraseña</label>
+          {!recover && !useKey && SOCIAL.filter(p => providers?.[p.id]).map(p => <a key={p.id} className="hau-social" data-provider={p.id} href={`/api/platform-auth?action=oauth&provider=${p.id}`}>{p.icon}Continuar con {p.label}</a>)}
+          {!recover && !useKey && SOCIAL.some(p => providers?.[p.id]) && <div className="hau-or" role="separator"><span>o con tu correo</span></div>}
+          {mode === 'login' && <div className="hau-method-tabs" role="group" aria-label="Forma de acceso">
+            <button type="button" aria-pressed={loginMethod === 'password'} onClick={() => { if (!busy) { setLoginMethod('password'); setPrivateKey(null); setPrivateKeyName(''); setPrivateKeyError(''); setError(''); } }}>Correo y contraseña</button>
+            <button type="button" aria-pressed={loginMethod === 'key'} onClick={() => { if (!busy) { turnstileWidget.current = null; setLoginMethod('key'); setError(''); } }}>Clave privada</button>
+          </div>}
+          {signup && <KeyFileDrop label="Invitación de DIKTATCART" hint="El archivo .json que te entregó DIKTATCART para crear tu cuenta." file={invitationName} error={invitationError} disabled={busy}
+            onFile={(parsed, name, problem) => { setInvitation(parsed); setInvitationName(name); setInvitationError(problem); }} />}
+          {useKey && <KeyFileDrop label="Tu clave privada" hint="El archivo .json que descargaste cuando creaste tu cuenta." file={privateKeyName} error={privateKeyError} disabled={busy}
+            onFile={(parsed, name, problem) => { setPrivateKey(parsed); setPrivateKeyName(name); setPrivateKeyError(problem); }} />}
+          {recover && <div className="hau-field"><label htmlFor="hau-recovery">Firma de recuperación</label>
+            <textarea ref={first} id="hau-recovery" data-webmcp-sensitive className="hau-code" rows={4} spellCheck={false} autoComplete="off" value={code} onChange={e => setCode(e.target.value)} disabled={busy} placeholder="HC-REC1.…" /></div>}
+          {!recover && !useKey && <div className="hau-field"><label htmlFor="hau-email">Correo</label>
+            <input ref={first} id="hau-email" type="email" inputMode="email" autoComplete="email" maxLength={254} value={email} onChange={e => setEmail(e.target.value)} disabled={busy} placeholder="tu@correo.com" /></div>}
+          {!signup && !useKey && <div className="hau-field"><label htmlFor="hau-password">{recover ? 'Contraseña nueva' : 'Contraseña'}</label>
+            <div className="hau-pw"><input id="hau-password" data-webmcp-sensitive type={show ? 'text' : 'password'} autoComplete={recover ? 'new-password' : 'current-password'} maxLength={72} value={password} onChange={e => setPassword(e.target.value)} disabled={busy} placeholder={recover ? 'Mínimo 8 caracteres' : 'Tu contraseña'} />
+              <button type="button" onClick={() => setShow(v => !v)} aria-pressed={show} aria-label={show ? 'Ocultar contraseña' : 'Mostrar contraseña'}>{show ? 'Ocultar' : 'Ver'}</button></div></div>}
+          {recover && <div className="hau-field"><label htmlFor="hau-again">Repite la contraseña</label>
             <input id="hau-again" data-webmcp-sensitive type={show ? 'text' : 'password'} autoComplete="new-password" maxLength={72} value={again} onChange={e => setAgain(e.target.value)} disabled={busy} /></div>}
           <p className="hau-status" role="status" aria-live="polite">{notice}</p>
           {error && <p className="hau-error" role="alert">{error}</p>}
           <div className="hau-actions">
-            <button className="hau-submit" type="submit" disabled={busy || (!recover && turnstileRequired && !turnstileToken)}>{busy ? 'Un momento…' : recover ? 'Cambiar contraseña' : signup ? 'Crear cuenta' : 'Entrar'}</button>
+            <button className="hau-submit" type="submit" disabled={busy || (!recover && !useKey && turnstileRequired && !turnstileToken)}>{busy ? 'Un momento…' : recover ? 'Cambiar contraseña' : signup ? 'Crear cuenta' : 'Entrar'}</button>
             <a className="hau-wa" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="Escribir a DIKTATCART por WhatsApp" title="WhatsApp DIKTATCART"><WhatsAppMark /></a>
           </div>
-          {!recover && turnstileRequired && <div className="hau-turnstile">
+          {!recover && !useKey && turnstileRequired && <div className="hau-turnstile">
             <div ref={turnstileHost} className="hau-turnstile-widget" />
             {turnstileStatus === 'loading' && <p className="hau-turnstile-hint">Cargando la verificación de seguridad…</p>}
             {turnstileStatus === 'error' && <p className="hau-turnstile-hint hau-turnstile-hint--error">No se pudo cargar la verificación. Recarga la página.</p>}
             {turnstileStatus === 'expired' && <p className="hau-turnstile-hint hau-turnstile-hint--error">La verificación expiró, vuelve a marcarla.</p>}
           </div>}
-          {mode === 'login' && recovery && <button type="button" className="hau-link" onClick={() => pick('recover')}>¿Olvidaste tu contraseña?</button>}
+          {mode === 'login' && !useKey && recovery && <button type="button" className="hau-link" onClick={() => pick('recover')}>¿Olvidaste tu contraseña?</button>}
           {recover && <button type="button" className="hau-link" onClick={() => pick('login')}>Volver a iniciar sesión</button>}
         </form>}
       </div>

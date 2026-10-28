@@ -10,6 +10,8 @@ require_once __DIR__ . '/platform-auth-lib.php';
 require_once __DIR__ . '/policy-consent-lib.php';
 require_once __DIR__ . '/platform-session-alert-lib.php';
 require_once __DIR__ . '/cloudflare-turnstile.php';
+require_once __DIR__ . '/pq-accounts-lib.php';
+require_once __DIR__ . '/admin-device.php';
 
 $method = strtoupper((string)($_SERVER['REQUEST_METHOD'] ?? 'GET'));
 if (!in_array($method, ['GET', 'POST'], true)) hcsJson(['ok' => false, 'error' => 'Method not allowed.'], 405);
@@ -42,7 +44,7 @@ $body = [];
 if ($method === 'POST') {
     $body = hcsBody();
     $action = is_string($body['action'] ?? null) ? $body['action'] : '';
-    if ($action !== 'recover' && (int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 2048) hcsJson(['ok' => false, 'error' => 'Request too large.'], 413);
+    if (!in_array($action, ['recover', 'pq-signup', 'pq-login'], true) && (int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 2048) hcsJson(['ok' => false, 'error' => 'Request too large.'], 413);
 }
 
 if ($method === 'GET' && $action === 'session') {
@@ -134,6 +136,48 @@ if ($action === 'confirm-recovery') {
     hashcodAuthRecordLogin($pending['uid'], 'e');
     sessionAlertNote($pending['uid']);
     hcsJson(['ok' => true, 'signedIn' => true, 'email' => $pending['email']]);
+}
+
+if ($action === 'pq-invite') {
+    adminRequire();
+    hashcodAuthLimit('auth-pq-invite', 30, 600);
+    $invitation = pqAccountsIssueInvitation();
+    if ($invitation === null) hcsJson(['ok' => false, 'error' => 'No se pudo generar la invitación. Intenta de nuevo.'], 503);
+    hcsJson(['ok' => true, 'invitation' => $invitation]);
+}
+
+if ($action === 'pq-signup') {
+    policyConsentGuard();
+    hashcodAuthLimit('auth-pq-signup', 8, 600);
+    $email = hashcodAuthEmail($body['email'] ?? null);
+    if ($email === null) hcsJson(['ok' => false, 'error' => 'Escribe un correo válido.'], 400);
+    if (!is_array($body['invitation'] ?? null)) hcsJson(['ok' => false, 'error' => 'Sube el archivo de invitación.'], 400);
+    if (cfTurnstileIsEnabled()) {
+        $cfToken = (string)($body['turnstileToken'] ?? $body['cf_turnstile_response'] ?? '');
+        if ($cfToken === '') hcsJson(['ok' => false, 'error' => 'Completa la verificación de Cloudflare antes de continuar.'], 403);
+        $cfResult = cfTurnstileVerify($cfToken);
+        if (empty($cfResult['ok'])) hcsJson(['ok' => false, 'error' => 'No se pudo confirmar la verificación de Cloudflare. Vuelve a marcar la casilla e intenta de nuevo.', 'turnstileFailed' => true], 403);
+    }
+    if (pqAccountsEmailExists($email)) hcsJson(['ok' => false, 'error' => 'Ya existe una cuenta con ese correo.'], 400);
+    $consumed = pqAccountsConsumeInvitation($body['invitation']);
+    if (!$consumed['ok']) hcsJson(['ok' => false, 'error' => $consumed['error']], 400);
+    $created = pqAccountsCreate($email);
+    if (!$created['ok']) hcsJson(['ok' => false, 'error' => $created['error']], 503);
+    hashcodAuthStart($created['uid'], $created['email'], $created['user'] ?? []);
+    hashcodAuthRecordLogin($created['uid'], 'e');
+    sessionAlertNote($created['uid']);
+    hcsJson(['ok' => true, 'signedIn' => true, 'email' => $created['email'], 'publicFile' => $created['public_file'], 'privateFile' => $created['private_file']]);
+}
+
+if ($action === 'pq-login') {
+    hashcodAuthLimit('auth-pq-login', 15, 600);
+    if (!is_array($body['privateKey'] ?? null)) hcsJson(['ok' => false, 'error' => 'Sube tu archivo de clave privada.'], 400);
+    $result = pqAccountsLogin($body['privateKey']);
+    if (!$result['ok']) hcsJson(['ok' => false, 'error' => $result['error']], 400);
+    hashcodAuthStart($result['uid'], $result['email'], $result['user'] ?? []);
+    hashcodAuthRecordLogin($result['uid'], 'e');
+    sessionAlertNote($result['uid']);
+    hcsJson(['ok' => true, 'signedIn' => true, 'email' => $result['email']]);
 }
 
 if ($action !== 'signup' && $action !== 'login') hcsJson(['ok' => false, 'error' => 'Acción no válida.'], 400);

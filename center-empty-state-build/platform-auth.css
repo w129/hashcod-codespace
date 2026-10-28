@@ -77,6 +77,21 @@ body.hau-open { overflow: hidden !important; }
 .hau-check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: #334155; }
 .hau-check input { width: 18px; height: 18px; margin-top: 2px; accent-color: #141413; }
 .hau-link { align-self: center; padding: 6px; border: 0; background: none; color: #475569 !important; font-size: 13px; text-decoration: underline; }
+.hau-method-tabs { display: flex; gap: 6px; }
+.hau-method-tabs button { flex: 1; min-height: 38px; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; font-size: 13px; font-weight: 500; color: #475569; }
+.hau-method-tabs button[aria-pressed="true"] { background: #141413; border-color: #141413; color: #fff; }
+.hau-keydrop { border: 1px solid #cbd5e1; border-radius: 10px; overflow: hidden; background: #fff; }
+.hau-keydrop-head { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 48px; padding: 0 14px; background: #f8fafc; border: 0; font-size: 14px; font-weight: 500; color: #334155; text-align: left; }
+.hau-keydrop-chevron { display: inline-block; transition: transform .15s ease; color: #94a3b8; }
+.hau-keydrop-label { flex: 1 1 auto; }
+.hau-keydrop-filename { font-size: 12px; color: #16a34a; font-weight: 400; }
+.hau-keydrop-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.hau-keydrop-zone { display: flex; align-items: center; gap: 8px; justify-content: center; min-height: 72px; padding: 12px; border: 1.5px dashed #cbd5e1; border-radius: 10px; color: #64748b; font-size: 13px; text-align: center; cursor: pointer; }
+.hau-keydrop-zone--over { border-color: #141413; background: #f8fafc; }
+.hau-keydrop-zone--filled { border-style: solid; border-color: #16a34a; color: #0f172a; }
+.hau-keydrop-check { color: #16a34a; font-weight: 700; }
+.hau-keydrop-clear { margin-left: auto; border: 0; background: none; color: #ef4444; font-size: 12px; text-decoration: underline; }
+.hau-keydrop-hint { margin: 0; color: #94a3b8; font-size: 12px; }
 .hac { position: fixed; right: 150px; bottom: 16px; z-index: 2147483000; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px 0 10px; border: 1px solid #ffffff26; border-radius: 999px; background: #141413ee; color: #fff; font: 500 13px/1 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer; box-shadow: 0 4px 16px #0006; }
 .hac:hover { background: #000; }
 .hac:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }

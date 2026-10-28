@@ -127,9 +127,29 @@ export default function AuthScreen({ providers, available = true, recovery = fal
     }).catch(e => { if (live) setTurnstileStatus('error'); if (live) setError(e?.message || 'No se pudo cargar la verificación de Cloudflare.'); });
     return () => { live = false; };
   }, [turnstileRequired, mode, loginMethod]);
+  // Safety net: if the widget's own callback is ever missed (a re-render mid-flight, a timing edge case),
+  // this notices Cloudflare already succeeded and un-sticks the submit button instead of leaving it
+  // disabled forever even though the widget itself shows success.
+  useEffect(() => {
+    if (!turnstileRequired || turnstileToken) return;
+    const id = setInterval(() => {
+      try {
+        const live = turnstileWidget.current !== null ? window.turnstile?.getResponse(turnstileWidget.current) : '';
+        if (live) { setTurnstileToken(live); setTurnstileStatus('ready'); }
+      } catch { /* widget not ready yet */ }
+    }, 700);
+    return () => clearInterval(id);
+  }, [turnstileRequired, turnstileToken]);
   function resetTurnstile() {
     setTurnstileToken('');
     try { if (turnstileWidget.current !== null) window.turnstile?.reset(turnstileWidget.current); } catch { /* widget will just stay as-is */ }
+  }
+  // The widget's own callback can lag or get missed across a re-render (its visible "success" state is
+  // Cloudflare's own UI, not React's), so read the live answer straight from the widget as a fallback
+  // instead of trusting only the React state that mirrors it.
+  function currentTurnstileToken() {
+    if (turnstileToken) return turnstileToken;
+    try { return turnstileWidget.current !== null ? (window.turnstile?.getResponse(turnstileWidget.current) || '') : ''; } catch { return ''; }
   }
   // The administrator's key door: only offered on the authorized network, and only when a key is configured on the server.
   const [keyDoor, setKeyDoor] = useState(false);
@@ -200,9 +220,10 @@ export default function AuthScreen({ providers, available = true, recovery = fal
     // the account's own hybrid key pair and its DNI, and hands back both key files once, right here.
     if (signup) {
       if (!invitation) return setError('Sube el archivo de invitación.');
-      if (turnstileRequired && !turnstileToken) return setError('Completa la verificación de Cloudflare antes de continuar.');
+      const signupToken = currentTurnstileToken();
+      if (turnstileRequired && !signupToken) return setError('Completa la verificación de Cloudflare antes de continuar.');
       setBusy(true);
-      const { ok, data } = await call({ action: 'pq-signup', invitation, turnstileToken });
+      const { ok, data } = await call({ action: 'pq-signup', invitation, turnstileToken: signupToken });
       setBusy(false);
       if (ok && data.signedIn && data.publicFile && data.privateFile) { setFresh({ kind: 'pq-created', dni: data.dni, publicFile: data.publicFile, privateFile: data.privateFile }); return; }
       resetTurnstile();
@@ -216,9 +237,10 @@ export default function AuthScreen({ providers, available = true, recovery = fal
 
     if (password.length < 8 || password.length > 72) return setError('La contraseña debe tener entre 8 y 72 caracteres.');
     if (recover && password !== again) return setError('Las contraseñas no coinciden.');
-    if (!recover && turnstileRequired && !turnstileToken) return setError('Completa la verificación de Cloudflare antes de continuar.');
+    const loginToken = currentTurnstileToken();
+    if (!recover && turnstileRequired && !loginToken) return setError('Completa la verificación de Cloudflare antes de continuar.');
     setBusy(true);
-    const { ok, data } = recover ? await call({ action: 'recover', code, password }) : await call({ action: mode, email: mail, password, turnstileToken });
+    const { ok, data } = recover ? await call({ action: 'recover', code, password }) : await call({ action: mode, email: mail, password, turnstileToken: loginToken });
     if (ok && recover) { setBusy(false); setPassword(''); setAgain(''); setCode(''); setFresh({ code: data.recoveryCode, kind: 'recovered', message: data.message }); return; }
     if (ok && data.recoveryCode) { setBusy(false); setFresh({ code: data.recoveryCode, kind: 'created' }); return; }
     if (ok && data.signedIn) { setNotice('Entrando…'); window.location.reload(); return; }

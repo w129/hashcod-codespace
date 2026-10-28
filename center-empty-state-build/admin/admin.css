@@ -222,6 +222,12 @@ body { margin: 0; background: #f2f2f2; }
 @media (min-width: 640px) { .hadm-sess-summary { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 560px) { .hadm-sess-count { width: 84px; } .hadm-pad-sm, .hadm-dates { margin-left: 0; } .hadm-sess-item [data-slot="accordion-trigger"] { padding-left: 12px; padding-right: 12px; } .hadm-sess-row .hadm-acct-avatar { display: none; } }
 
+/* invitations view */
+.hadm-invite-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
+.hadm-invite-list li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--hadm-line); border-radius: 10px; font-size: 13px; }
+.hadm-invite-list code { flex: 1 1 auto; color: var(--hadm-ink-2); font: 12px/1.2 ui-monospace, monospace; }
+.hadm-invite-list span { color: var(--hadm-ink-3); font-size: 12px; }
+
 /* subscriptions view */
 .hadm-sub-view { width: 100%; max-width: 860px; }
 .hadm-tabs--page { grid-template-columns: repeat(3, 1fr); margin-bottom: 16px; background: #fff; border: 1px solid var(--hadm-line); border-radius: 14px; overflow: hidden; }

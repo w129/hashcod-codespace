@@ -6,6 +6,7 @@ import { Progress, ProgressIndicator } from '../animate-ui/progress';
 import HashcodLogo from '../HashcodLogo';
 import AccountsView from './AccountsView';
 import SessionsView from './SessionsView';
+import InvitationsView from './InvitationsView';
 import SubscriptionsView from './SubscriptionsView';
 import AiRequestsView from './AiRequestsView';
 import FactoryGateView from './FactoryGateView';
@@ -25,7 +26,7 @@ const GROUP_ICON = { usuarios: ICON.users, negocio: ICON.bag, seguridad: ICON.sh
 const MENU = [
   { id: 'panel', label: 'Panel', current: true },
   { id: 'secciones', group: 'SECCIONES' },
-  { id: 'usuarios', label: 'Usuarios', children: [{ label: 'Cuentas', view: 'cuentas' }, { label: 'Sesiones', view: 'sesiones' }] },
+  { id: 'usuarios', label: 'Usuarios', children: [{ label: 'Cuentas', view: 'cuentas' }, { label: 'Sesiones', view: 'sesiones' }, { label: 'Invitaciones', view: 'invitaciones' }] },
   { id: 'negocio', label: 'Negocio', children: [{ label: 'Suscripciones', view: 'suscripciones' }, { label: 'Solicitudes de IA', view: 'solicitudes-ia' }] },
   { id: 'seguridad', label: 'Seguridad', children: [{ label: 'Entrada de la Fábrica HIN', view: 'fabrica-hin' }, { label: 'Entradas de administrador' }, { label: 'Registro de actividad' }] },
 ];
@@ -230,6 +231,7 @@ export default function AdminApp() {
     <main className="hadm-main" id="hashcodAdminMain">
       {view === 'cuentas' ? <AccountsView />
         : view === 'sesiones' ? <SessionsView />
+        : view === 'invitaciones' ? <InvitationsView />
         : view === 'suscripciones' ? <SubscriptionsView />
         : view === 'solicitudes-ia' ? <AiRequestsView />
         : view === 'fabrica-hin' ? <FactoryGateView />

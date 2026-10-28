@@ -155,7 +155,9 @@ function pqAccountsKeyEnvelope(string $type, string $publicB64Field, string $raw
 }
 
 /** Admin action: mint a fresh key pair, discard the secret half, register the public half as a pending,
- * single-use invitation, and hand back the JSON file to give the invitee out of band. */
+ * single-use invitation, and hand back the JSON file to give the invitee out of band. The file is the
+ * ordinary `hashcod_pq_key` public-key envelope (type "public_key", same shape DIKTATCART already hands
+ * out) — what makes it an invitation is only that its fingerprint is registered here as pending. */
 function pqAccountsIssueInvitation(): ?array {
     $kp = pqAccountsKeygen();
     if ($kp === null) return null;
@@ -165,7 +167,9 @@ function pqAccountsIssueInvitation(): ?array {
     pqAccountsAtomicWrite(pqAccountsInvitationPath($fp), (string)json_encode([
         'status' => 'pending', 'issued_at' => time(),
     ], JSON_UNESCAPED_SLASHES));
-    return pqAccountsKeyEnvelope('invitation', 'public_key', $raw);
+    return pqAccountsKeyEnvelope('public_key', 'public_key', $raw, [
+        'note' => 'Invitación de un solo uso entregada por DIKTATCART para crear una cuenta en Hashcod Codespace. Entrégala solo a la persona invitada.',
+    ]);
 }
 
 /**
@@ -173,7 +177,7 @@ function pqAccountsIssueInvitation(): ?array {
  * and atomically marks it used. Returns ['ok'=>true] or ['ok'=>false,'error'=>...].
  */
 function pqAccountsConsumeInvitation($invitationJson): array {
-    $raw = pqAccountsValidateEnvelope($invitationJson, 'public_key', 'invitation');
+    $raw = pqAccountsValidateEnvelope($invitationJson, 'public_key', 'public_key');
     if ($raw === null || strlen($raw) !== PQ_ACCOUNTS_PUBLIC_KEY_BYTES) {
         return ['ok' => false, 'error' => 'El archivo de invitación no es válido.'];
     }

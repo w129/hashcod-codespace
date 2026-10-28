@@ -196,23 +196,23 @@ export default function AuthScreen({ providers, available = true, recovery = fal
       return;
     }
 
-    const mail = email.trim();
-    if (!recover && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) return setError('Escribe un correo válido.');
-    if (recover && code.replace(/\s+/g, '').length < 100) return setError('Pega tu firma de recuperación completa.');
-
-    // Creating an account with a DIKTATCART invitation file instead of a password: the server mints the
-    // account's own key pair and hands back both files once, right here.
+    // Creating an account with a DIKTATCART invitation file instead of e-mail+password: the server mints
+    // the account's own hybrid key pair and its DNI, and hands back both key files once, right here.
     if (signup) {
       if (!invitation) return setError('Sube el archivo de invitación.');
       if (turnstileRequired && !turnstileToken) return setError('Completa la verificación de Cloudflare antes de continuar.');
       setBusy(true);
-      const { ok, data } = await call({ action: 'pq-signup', email: mail, invitation, turnstileToken });
+      const { ok, data } = await call({ action: 'pq-signup', invitation, turnstileToken });
       setBusy(false);
-      if (ok && data.signedIn && data.publicFile && data.privateFile) { setFresh({ kind: 'pq-created', publicFile: data.publicFile, privateFile: data.privateFile }); return; }
+      if (ok && data.signedIn && data.publicFile && data.privateFile) { setFresh({ kind: 'pq-created', dni: data.dni, publicFile: data.publicFile, privateFile: data.privateFile }); return; }
       resetTurnstile();
       setError(data?.error || 'No se pudo conectar con el servicio de cuentas. Intenta de nuevo.');
       return;
     }
+
+    const mail = email.trim();
+    if (!recover && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) return setError('Escribe un correo válido.');
+    if (recover && code.replace(/\s+/g, '').length < 100) return setError('Pega tu firma de recuperación completa.');
 
     if (password.length < 8 || password.length > 72) return setError('La contraseña debe tener entre 8 y 72 caracteres.');
     if (recover && password !== again) return setError('Las contraseñas no coinciden.');
@@ -252,7 +252,7 @@ export default function AuthScreen({ providers, available = true, recovery = fal
           intro="Es una firma criptográfica ML-DSA-87 única de tu cuenta. Es la única forma de recuperar tu contraseña si la olvidas y se muestra una sola vez: guárdala en un lugar seguro y no la compartas. Tu cuenta la registra cuando confirmas que la guardaste." />}
         {fresh?.kind === 'recovered' && <RecoveryPanel code={fresh.code} title="Contraseña actualizada" action="Ir a iniciar sesión" onDone={confirmKept}
           intro={fresh.message} />}
-        {fresh?.kind === 'pq-created' && <TwoKeyFilesPanel publicFile={fresh.publicFile} privateFile={fresh.privateFile} onContinue={() => { setNotice('Entrando…'); window.location.reload(); }} />}
+        {fresh?.kind === 'pq-created' && <TwoKeyFilesPanel dni={fresh.dni} publicFile={fresh.publicFile} privateFile={fresh.privateFile} onContinue={() => { setNotice('Entrando…'); window.location.reload(); }} />}
         {!fresh && ai && <AiAccessPanel tabs={tabs} />}
         {!fresh && !ai && <form className="hau-inner" onSubmit={submit} noValidate>
           <h1 id="hau-title">{recover ? 'Recupera tu contraseña' : signup ? 'Crea tu cuenta' : 'Inicia sesión'}</h1>
@@ -270,7 +270,7 @@ export default function AuthScreen({ providers, available = true, recovery = fal
             onFile={(parsed, name, problem) => { setPrivateKey(parsed); setPrivateKeyName(name); setPrivateKeyError(problem); }} />}
           {recover && <div className="hau-field"><label htmlFor="hau-recovery">Firma de recuperación</label>
             <textarea ref={first} id="hau-recovery" data-webmcp-sensitive className="hau-code" rows={4} spellCheck={false} autoComplete="off" value={code} onChange={e => setCode(e.target.value)} disabled={busy} placeholder="HC-REC1.…" /></div>}
-          {!recover && !useKey && <div className="hau-field"><label htmlFor="hau-email">Correo</label>
+          {!recover && !useKey && !signup && <div className="hau-field"><label htmlFor="hau-email">Correo</label>
             <input ref={first} id="hau-email" type="email" inputMode="email" autoComplete="email" maxLength={254} value={email} onChange={e => setEmail(e.target.value)} disabled={busy} placeholder="tu@correo.com" /></div>}
           {!signup && !useKey && <div className="hau-field"><label htmlFor="hau-password">{recover ? 'Contraseña nueva' : 'Contraseña'}</label>
             <div className="hau-pw"><input id="hau-password" data-webmcp-sensitive type={show ? 'text' : 'password'} autoComplete={recover ? 'new-password' : 'current-password'} maxLength={72} value={password} onChange={e => setPassword(e.target.value)} disabled={busy} placeholder={recover ? 'Mínimo 8 caracteres' : 'Tu contraseña'} />

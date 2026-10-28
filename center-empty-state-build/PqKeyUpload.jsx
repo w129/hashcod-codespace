@@ -53,10 +53,13 @@ export function KeyFileDrop({ label, hint, file, error, disabled, onFile }) {
   </div>;
 }
 
-// Shown once, right after sign-up: the account's own key pair. Losing the private-key file means losing
-// access to the account for good (the server never stores it), so continuing is gated on a confirmation.
-export function TwoKeyFilesPanel({ publicFile, privateFile, onContinue }) {
+// Shown once, right after sign-up: the account's own DNI and hybrid key pair. Losing the private-key
+// file means losing access to the account for good (the server never stores it), so continuing is gated
+// on a confirmation. The DNI is the account's identifier from here on — there is no e-mail to remember.
+export function TwoKeyFilesPanel({ dni, publicFile, privateFile, onContinue }) {
   const [saved, setSaved] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const copyDni = async () => { try { await navigator.clipboard.writeText(dni || ''); setCopied(true); } catch { setCopied(false); } };
   const download = (data, filename) => {
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
     const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: filename });
@@ -64,8 +67,13 @@ export function TwoKeyFilesPanel({ publicFile, privateFile, onContinue }) {
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   };
   return <div className="hau-inner">
-    <h1 id="hau-title">Guarda tus dos llaves</h1>
-    <p className="hau-note">Tu cuenta quedó protegida con una firma Dilithium5 (ML-DSA-87). Descarga los dos archivos: la llave privada es la única forma de iniciar sesión después y no se puede recuperar si la pierdes.</p>
+    <h1 id="hau-title">Tu cuenta y tus dos llaves</h1>
+    {dni && <div className="hau-dni">
+      <span className="hau-dni-label">Tu DNI</span>
+      <span className="hau-dni-value">{dni}</span>
+      <button type="button" className="hau-ghost" onClick={copyDni}>{copied ? 'Copiado ✓' : 'Copiar'}</button>
+    </div>}
+    <p className="hau-note">Tu DNI es el identificador de tu cuenta (reemplaza al correo): se deriva de tu propio par de llaves híbrido ML-DSA-87 + Ed448. Descarga los dos archivos: la llave privada es la única forma de iniciar sesión después y no se puede recuperar si la pierdes.</p>
     <div className="hau-row">
       <button type="button" className="hau-ghost" onClick={() => download(publicFile, 'hashcod-clave-publica.json')}>Descargar clave pública</button>
       <button type="button" className="hau-ghost" onClick={() => download(privateFile, 'hashcod-clave-privada.json')}>Descargar clave privada</button>

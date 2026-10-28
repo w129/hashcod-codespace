@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "concord": {
+      "command": "concord-mcp",
+      "env": {
+        "CONCORD_REPO_ROOT": "/home/user/hashcod-codespace",
+        "CONCORD_AGENT_KIND": "copilot-cli"
+      }
+    }
+  }
+}

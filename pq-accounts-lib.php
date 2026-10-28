@@ -26,6 +26,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/mldsa-access.php';
 require_once __DIR__ . '/secrets.php';
 require_once __DIR__ . '/platform-auth-lib.php';
+require_once __DIR__ . '/supabase.php';
 
 const PQ_ACCOUNTS_ISSUER = 'HASHCOD';
 
@@ -165,34 +166,61 @@ function pqAccountsValidateHybridEnvelope($json, string $field, string $expected
     return ['ml_dsa_87' => $mldsa, 'ed448' => $ed448, 'dni' => $dni];
 }
 
-function pqAccountsDataDir(): string {
-    $dir = (getenv('HASHCOD_PQ_ACCOUNTS_DIR') ?: __DIR__ . '/data_storage/pq-accounts');
-    foreach (['', '/invitations', '/accounts'] as $sub) {
-        $p = $dir . $sub;
-        if (!is_dir($p)) @mkdir($p, 0700, true);
-    }
-    return $dir;
+/**
+ * Durable, shared storage: a dedicated Supabase Storage bucket, never the local disk. A Railway
+ * container's local filesystem is per-instance and can be wiped by any redeploy or restart — an
+ * admin-issued invitation or a newly created account living only on disk would silently vanish the
+ * moment the container churns, long before anyone got to use it. Reached through the same service-role
+ * credential as the rest of pq-accounts. This is its own bucket (not the shared `l8-storage` one some
+ * other features use) because that one's allowed_mime_types is locked to image/png — JSON would be
+ * rejected — and ensureBucket() only checks a bucket exists, it never fixes up its mime-type policy.
+ */
+function pqAccountsBucket(): string {
+    return getenv('HASHCOD_PQ_ACCOUNTS_BUCKET') ?: 'hashcod-pq-accounts';
 }
 
-function pqAccountsAtomicWrite(string $path, string $json): void {
-    $tmp = $path . '.' . bin2hex(random_bytes(4)) . '.tmp';
-    file_put_contents($tmp, $json, LOCK_EX);
-    @chmod($tmp, 0600);
-    rename($tmp, $path);
+function pqAccountsEnsureBucket(): bool {
+    static $ensured = null;
+    if ($ensured !== null) return $ensured;
+    $bucket = pqAccountsBucket();
+    $get = supabaseRequest('storage/v1/bucket/' . rawurlencode($bucket), ['method' => 'GET', 'use_secret' => true]);
+    if (!empty($get['ok'])) return $ensured = true;
+    $create = supabaseRequest('storage/v1/bucket', ['method' => 'POST', 'use_secret' => true, 'body' => [
+        'id' => $bucket, 'name' => $bucket, 'public' => false, 'file_size_limit' => 1048576,
+    ]]);
+    return $ensured = !empty($create['ok']) || ($create['status'] ?? 0) === 409;
+}
+
+/** Returns false on a real storage failure (network, Supabase down, bucket missing) — never silently pretend a write landed. */
+function pqAccountsAtomicWrite(string $path, string $json): bool {
+    if (!pqAccountsEnsureBucket()) return false;
+    $bucket = pqAccountsBucket();
+    $objectPath = ltrim(str_replace('\\', '/', $path), '/');
+    $opts = ['method' => 'POST', 'use_secret' => true, 'content_type' => 'application/json', 'headers' => ['x-upsert: true'], 'body' => $json, 'timeout' => 15];
+    $res = supabaseRequest('storage/v1/object/' . rawurlencode($bucket) . '/' . $objectPath, $opts);
+    if (empty($res['ok']) && in_array(($res['status'] ?? 0), [400, 409], true)) {
+        $res = supabaseRequest('storage/v1/object/' . rawurlencode($bucket) . '/' . $objectPath, ['method' => 'PUT'] + $opts);
+    }
+    return !empty($res['ok']);
 }
 
 function pqAccountsReadJson(string $path): ?array {
-    if (!is_readable($path)) return null;
-    $d = json_decode((string)file_get_contents($path), true);
+    $bucket = pqAccountsBucket();
+    $objectPath = ltrim(str_replace('\\', '/', $path), '/');
+    $res = supabaseRequest('storage/v1/object/' . rawurlencode($bucket) . '/' . $objectPath, [
+        'method' => 'GET', 'use_secret' => true, 'content_type' => '', 'raw_response' => true, 'timeout' => 15,
+    ]);
+    if (empty($res['ok']) || $res['raw'] === null || $res['raw'] === '') return null;
+    $d = json_decode((string)$res['raw'], true);
     return is_array($d) ? $d : null;
 }
 
 function pqAccountsInvitationPath(string $fingerprintSha256): string {
-    return pqAccountsDataDir() . '/invitations/' . $fingerprintSha256 . '.json';
+    return 'invitations/' . $fingerprintSha256 . '.json';
 }
-/** $dni is the canonical 11-digit (core + Luhn check digit) form — safe to use as a filename as-is. */
+/** $dni is the canonical 11-digit (core + Luhn check digit) form — safe to use as an object key as-is. */
 function pqAccountsAccountPath(string $dni): string {
-    return pqAccountsDataDir() . '/accounts/' . $dni . '.json';
+    return 'accounts/' . $dni . '.json';
 }
 
 function pqAccountsNowIso(): string {
@@ -278,9 +306,10 @@ function pqAccountsIssueInvitation(): ?array {
     $raw = base64_decode($kp['public_key_b64'], true);
     if (!is_string($raw) || strlen($raw) !== PQ_ACCOUNTS_PUBLIC_KEY_BYTES) return null;
     $fp = pqAccountsFingerprints($raw)['sha256'];
-    pqAccountsAtomicWrite(pqAccountsInvitationPath($fp), (string)json_encode([
+    $registered = pqAccountsAtomicWrite(pqAccountsInvitationPath($fp), (string)json_encode([
         'status' => 'pending', 'issued_at' => time(),
     ], JSON_UNESCAPED_SLASHES));
+    if (!$registered) return null;
     return ['hashcod_pq_key' => array_merge((pqAccountsKeyEnvelopeNode($raw)), [
         'note' => 'Invitación de un solo uso entregada por DIKTATCART para crear una cuenta en Hashcod Codespace. Entrégala solo a la persona invitada.',
     ])];
@@ -289,7 +318,7 @@ function pqAccountsIssueInvitation(): ?array {
 const PQ_ACCOUNTS_INVITATION_ROTATE_SECONDS = 600;
 
 function pqAccountsCurrentInvitationPath(): string {
-    return pqAccountsDataDir() . '/current-invitation.json';
+    return 'current-invitation.json';
 }
 
 /**
@@ -320,11 +349,12 @@ function pqAccountsCurrentInvitation(): ?array {
     $fresh = pqAccountsIssueInvitation();
     if ($fresh === null) return null;
     $now = time();
-    pqAccountsAtomicWrite(pqAccountsCurrentInvitationPath(), (string)json_encode([
+    $pointed = pqAccountsAtomicWrite(pqAccountsCurrentInvitationPath(), (string)json_encode([
         'fingerprint_sha256' => $fresh['hashcod_pq_key']['fingerprints']['sha256'],
         'public_key_b64' => $fresh['hashcod_pq_key']['public_key'],
         'issued_at' => $now,
     ], JSON_UNESCAPED_SLASHES));
+    if (!$pointed) return null;
     return ['invitation' => $fresh, 'issuedAt' => $now, 'expiresAt' => $now + PQ_ACCOUNTS_INVITATION_ROTATE_SECONDS];
 }
 
@@ -363,7 +393,9 @@ function pqAccountsConsumeInvitation($invitationJson): array {
     // Claim it: re-check right before writing to close the race between two simultaneous signups.
     $record['status'] = 'used';
     $record['used_at'] = time();
-    pqAccountsAtomicWrite($path, (string)json_encode($record, JSON_UNESCAPED_SLASHES));
+    if (!pqAccountsAtomicWrite($path, (string)json_encode($record, JSON_UNESCAPED_SLASHES))) {
+        return ['ok' => false, 'error' => 'No se pudo registrar la invitación. Intenta de nuevo.'];
+    }
     return ['ok' => true];
 }
 
@@ -407,7 +439,9 @@ function pqAccountsCreate(): array {
         'mldsa_public_key_b64' => $mldsaKp['public_key_b64'], 'ed448_public_key_b64' => $ed448Kp['public_key_b64'],
         'encrypted_password' => secretsEncrypt($password), 'created_at' => time(),
     ];
-    pqAccountsAtomicWrite(pqAccountsAccountPath($dni), (string)json_encode($record, JSON_UNESCAPED_SLASHES));
+    if (!pqAccountsAtomicWrite(pqAccountsAccountPath($dni), (string)json_encode($record, JSON_UNESCAPED_SLASHES))) {
+        return ['ok' => false, 'error' => 'No se pudo guardar tu cuenta. Intenta de nuevo.'];
+    }
 
     $mldsaSecret = base64_decode($mldsaKp['secret_key_b64'], true);
     $ed448Secret = base64_decode($ed448Kp['secret_key_b64'], true);

@@ -144,7 +144,11 @@ if ($action === 'pq-invite') {
     // mostly rereads the current one rather than minting a new one, so the limit is generous.
     hashcodAuthLimit('auth-pq-invite', 600, 600);
     $current = pqAccountsCurrentInvitation();
-    if ($current === null) hcsJson(['ok' => false, 'error' => 'No se pudo generar la invitación. Intenta de nuevo.'], 503);
+    if ($current === null) {
+        $detail = pqAccountsStorageDiagnose();
+        $message = 'No se pudo generar la invitación. Intenta de nuevo.' . ($detail !== '' ? ' — ' . $detail : '');
+        hcsJson(['ok' => false, 'error' => $message], 503);
+    }
     hcsJson(['ok' => true, 'invitation' => $current['invitation'], 'issuedAt' => $current['issuedAt'], 'expiresAt' => $current['expiresAt']]);
 }
 

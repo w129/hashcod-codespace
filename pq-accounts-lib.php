@@ -286,6 +286,48 @@ function pqAccountsIssueInvitation(): ?array {
     ])];
 }
 
+const PQ_ACCOUNTS_INVITATION_ROTATE_SECONDS = 600;
+
+function pqAccountsCurrentInvitationPath(): string {
+    return pqAccountsDataDir() . '/current-invitation.json';
+}
+
+/**
+ * The admin panel's live, auto-rotating invitation: the same `pqAccountsIssueInvitation()` single-use
+ * file, but the panel never has to click a button for one — it just asks for "the current one" on a
+ * timer. Returns the same invitation, with the same issued_at, until either it gets used (a sign-up
+ * consumes it — checked fresh on every call, so a used one is replaced immediately, not just after the
+ * 10 minutes run out) or 10 minutes pass since it was issued, whichever comes first; either way the next
+ * call mints a fresh one. Returns ['invitation'=>..., 'issuedAt'=>int, 'expiresAt'=>int], or null.
+ */
+function pqAccountsCurrentInvitation(): ?array {
+    $pointer = pqAccountsReadJson(pqAccountsCurrentInvitationPath());
+    $fp = is_array($pointer) ? ($pointer['fingerprint_sha256'] ?? null) : null;
+    $issuedAt = is_array($pointer) ? ($pointer['issued_at'] ?? null) : null;
+    $rawB64 = is_array($pointer) ? ($pointer['public_key_b64'] ?? null) : null;
+    if (is_string($fp) && is_int($issuedAt) && is_string($rawB64) && (time() - $issuedAt) < PQ_ACCOUNTS_INVITATION_ROTATE_SECONDS) {
+        $record = pqAccountsReadJson(pqAccountsInvitationPath($fp));
+        $raw = (is_array($record) && ($record['status'] ?? '') === 'pending') ? pqAccountsDecodeKeyField($rawB64, PQ_ACCOUNTS_PUBLIC_KEY_BYTES) : null;
+        if ($raw !== null) {
+            return [
+                'invitation' => ['hashcod_pq_key' => array_merge(pqAccountsKeyEnvelopeNode($raw), [
+                    'note' => 'Invitación de un solo uso entregada por DIKTATCART para crear una cuenta en Hashcod Codespace. Entrégala solo a la persona invitada.',
+                ])],
+                'issuedAt' => $issuedAt, 'expiresAt' => $issuedAt + PQ_ACCOUNTS_INVITATION_ROTATE_SECONDS,
+            ];
+        }
+    }
+    $fresh = pqAccountsIssueInvitation();
+    if ($fresh === null) return null;
+    $now = time();
+    pqAccountsAtomicWrite(pqAccountsCurrentInvitationPath(), (string)json_encode([
+        'fingerprint_sha256' => $fresh['hashcod_pq_key']['fingerprints']['sha256'],
+        'public_key_b64' => $fresh['hashcod_pq_key']['public_key'],
+        'issued_at' => $now,
+    ], JSON_UNESCAPED_SLASHES));
+    return ['invitation' => $fresh, 'issuedAt' => $now, 'expiresAt' => $now + PQ_ACCOUNTS_INVITATION_ROTATE_SECONDS];
+}
+
 /** The single-key envelope body (shared by invitations and generic public-key display). */
 function pqAccountsKeyEnvelopeNode(string $rawBytes): array {
     return [

@@ -1,0 +1,3 @@
+{$OPEN_DESIGN_DOMAIN} {
+    reverse_proxy open-design:7456
+}

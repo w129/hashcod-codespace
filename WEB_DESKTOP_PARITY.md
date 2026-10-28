@@ -210,3 +210,8 @@ The shared runtime source now includes the always-on editable source overlay, lo
 
 The canonical Markdown runtime includes local KaTeX formulas, an exactly-2000 Unicode symbol catalog with the unmodified STIX Two Math font, WIRIS open-source MathML annotation exchange and a bounded Formula.js calculator Worker. The original proprietary MathType editor/service is not bundled or contacted. Shared builds verify the committed symbol font, copy pinned KaTeX fonts, and compile the calculator Worker; desktop's broad payload staging includes the generated assets. No new endpoint, key, database or native library is required. Real Chromium tests on loopback cover insertion, fonts, XML roundtrip, calculation, persistence and mobile. Native Windows/Electron installer execution remains unverified.
 
+
+# OpenDesign — Toolbook circle 13
+
+The canonical OpenDesign connector (`OpenDesignTool.jsx`, `open-design-{app,lib}.php`, scoped wrapper routes and original SVG) is shared by hosted and loopback builds. Both connect to a personal public HTTPS instance; the original Node24 privileged daemon is not installed in the shared Hashcod container or silently bundled in Windows. A running personal instance is required. Browser API/crypto/UI checks cover the connector; a native Windows installer and real remote AI generation are separate checks. See `OPEN_DESIGN.md`.
+

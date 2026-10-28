@@ -245,3 +245,8 @@ The workspace career section adapts the Career 4 source supplied by the owner an
 - KaTeX 0.19.1 and remark-math 6.0.0, MIT: local formula rendering and Markdown parsing. KaTeX fonts/notice are copied from the pinned npm package by build-math-assets.cjs; notices reside in `math-licenses`.
 - STIX Two Math, original @fontsource/stix-two-math 5.3.0, OFL-1.1. The unmodified WOFF2 and license are in `components/markdown/math-fonts/`; its full notice is also embedded in math-symbols.css. Manifest `math-symbol-fonts.json` records the font and license hashes. The exactly-2000-character catalog derives from Unicode 17 Math data and conventional Greek notation, with assigned names from Python Unicode data. The pinned generation script verifies source tarball SHA512; no font family or binary was modified.
 
+
+# OpenDesign integration
+
+**OpenDesign** — https://github.com/nexu-io/open-design, Apache-2.0, reviewed original revision `c6bb5a8b8190e17b7e9c546c731814ffe10d4f67` (0.25.1). Original `apps/web/public/brand-icon.svg` is retained unchanged in `components/open-design/icon.svg`; `OpenDesignIcon.jsx` preserves its SVG path/viewBox and original inherited `currentColor` behavior. Full license: `components/open-design/LICENSE.txt` and `open-design-build/LICENSE`. The original application runs on a separate user-owned instance; Hashcod's connector does not replace its interface or backend. `open-design-build/` contains installation helpers and provenance; the build uses immutable upstream source. Upstream skills/templates retain their own licenses. No root NOTICE file exists at the reviewed revision. No affiliation, paid credits or hosted service is implied.
+

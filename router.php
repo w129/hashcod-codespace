@@ -18,6 +18,13 @@ if (in_array($bootstrapSyncPath, ['/api/minired/status', '/api/minired/package',
     exit;
 }
 // Magpie's opaque frame uses short-lived capabilities instead of Hashcod cookies.
+// The original OpenDesign runs on each user's separate instance origin.
+if ($bootstrapSyncPath === '/api/open-design' || $bootstrapSyncPath === '/apps/open-design/' || $bootstrapSyncPath === '/apps/open-design') {
+    require_once __DIR__ . '/open-design-app.php';
+    if ($bootstrapSyncPath === '/api/open-design') openDesignApiServe();
+    else openDesignAppServe();
+    exit;
+}
 // Its controller applies its own sandbox/CORS headers; the issuer uses normal Pro/account guards.
 if ($bootstrapSyncPath === '/api/magpie' || strpos($bootstrapSyncPath, '/apps/magpie/') === 0) {
     require_once __DIR__ . '/magpie-app.php';
@@ -776,5 +783,6 @@ if (preg_match('~^/([a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?)/?$~', $uri, $shareMatc
 // Rutas desconocidas → 404 real, conservando APIs, assets y rutas protegidas anteriores.
 require __DIR__ . '/not-found.php';
 exit;
+
 
 

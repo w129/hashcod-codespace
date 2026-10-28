@@ -24,6 +24,7 @@ function raasButtons(): array {
         '1-1' => 'Cuaderno de IA', '1-2' => 'Diagramas', '1-3' => 'Backend', '1-4' => 'drawDB',
         '2-1' => 'Empaquetador', '2-2' => 'Espacio de agentes', '2-3' => 'Hashcod Bash', '2-4' => 'Constructor visual',
         '3-1' => 'Escáner OCR', '3-2' => 'Hashcod Craft', '3-3' => 'Anatomy', '3-4' => 'OpenCode',
+        '4-1' => 'OpenDesign',
     ];
 }
 
@@ -150,3 +151,4 @@ function raasRead(string $visitorId): array {
     }
     return raasFileRead($visitorId);
 }
+

@@ -1,0 +1,46 @@
+# Hashcod deployment helper. Original app source is pinned and unmodified.
+# Daemon storage follows upstream AGENTS.md -> Daemon data directory contract.
+name: hashcod-open-design-personal
+services:
+  open-design:
+    build:
+      context: https://github.com/nexu-io/open-design.git#c6bb5a8b8190e17b7e9c546c731814ffe10d4f67
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      OD_BIND_HOST: 0.0.0.0
+      OD_PORT: 7456
+      OD_WEB_PORT: 7456
+      OD_API_TOKEN: ${OD_API_TOKEN:?Generate a private token before starting}
+      OD_ALLOWED_ORIGINS: https://${OPEN_DESIGN_DOMAIN:?Set your personal instance domain}
+      NODE_OPTIONS: --max-old-space-size=384
+    expose:
+      - '7456'
+    volumes:
+      - open_design_data:/app/.od
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 768m
+    pids_limit: 256
+  https:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      OPEN_DESIGN_DOMAIN: ${OPEN_DESIGN_DOMAIN:?Set your personal instance domain}
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - open-design
+volumes:
+  open_design_data:
+  caddy_data:
+  caddy_config:

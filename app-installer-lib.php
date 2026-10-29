@@ -1,0 +1,25 @@
+<?php
+declare(strict_types=1);
+/**
+ * Registry of this platform's own Android apps, distributed as installable APKs. Scanning the QR
+ * in the "Instalador APK" Toolbook tool (or opening /instalador-apk directly on the phone) shows
+ * this list; each entry's "Descargar" button downloads the committed APK via
+ * /instalador-apk/descargar. Add a new tool here once its APK is built and committed (see
+ * twindesk-android/dist/ for the pattern) — nothing else needs its own install page or route.
+ */
+const APP_INSTALLER_APPS = [
+    [
+        'id' => 'twindesk',
+        'name' => 'TwinDesk',
+        'description' => 'Conecta tu teléfono a Hashcod Codespace: ves y controlás su pantalla desde la plataforma.',
+        'apkPath' => __DIR__ . '/twindesk-android/dist/twindesk-debug.apk',
+        'filename' => 'TwinDesk.apk',
+    ],
+];
+
+function appInstallerFind(string $id): ?array {
+    foreach (APP_INSTALLER_APPS as $app) {
+        if ($app['id'] === $id) return $app;
+    }
+    return null;
+}

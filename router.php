@@ -577,6 +577,17 @@ if (preg_match('~^/twindesk/pair/([A-Za-z0-9_-]{1,64})/?$~', $uri, $twindeskMatc
     exit;
 }
 
+// Instalador APK: public listing of this platform's own Android apps (app-installer-lib.php) and
+// their download links. Public for the same reason as the TwinDesk pairing page above.
+if ($uri === '/instalador-apk' || $uri === '/instalador-apk/') {
+    require __DIR__ . '/app-installer-page.php';
+    exit;
+}
+if ($uri === '/instalador-apk/descargar') {
+    require __DIR__ . '/app-installer-download.php';
+    exit;
+}
+
 if (isset($routedPages[$uri])) {
     $page = $routedPages[$uri];
     if (!in_array($page, ['privacy.php', 'admin-device-setup.php'], true)) {

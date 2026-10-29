@@ -14,6 +14,7 @@ import AnatomyIcon from './AnatomyIcon';
 import OpenCodeIcon from './OpenCodeIcon';
 import OpenDesignIcon from './OpenDesignIcon';
 import TwinDeskIcon from './TwinDeskIcon';
+import AppInstallerIcon from './AppInstallerIcon';
 import { warmBash } from './BashTool';
 import { warmWordcraft } from './WordcraftTool';
 import './toolbook-panel.css';
@@ -51,6 +52,7 @@ export const TOOLS = {
   '3-4': { label: 'OpenCode', Icon: OpenCodeIcon, event: 'hashcod:opencode-open', warm: warmBash },
   '4-1': { label: 'OpenDesign', Icon: OpenDesignIcon, event: 'hashcod:open-design-open' },
   '4-2': { label: 'TwinDesk', Icon: TwinDeskIcon, event: 'hashcod:twindesk-open' },
+  '4-3': { label: 'Instalador APK', Icon: AppInstallerIcon, event: 'hashcod:app-installer-open' },
 };
 
 // Tools register the slots they occupy with `HashcodToolbook.setFilled(['1-1', ...])` (or by dispatching

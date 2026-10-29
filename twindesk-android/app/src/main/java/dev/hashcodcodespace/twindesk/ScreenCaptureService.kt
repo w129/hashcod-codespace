@@ -39,11 +39,11 @@ import kotlin.math.max
  * claimed the active pairing code, and relays that browser's remote-tap messages (received on the
  * peer connection's data channel) to TwinDeskAccessibilityService. One service instance = one call.
  *
- * NOT YET VERIFIED BY A REAL BUILD: this cloud session has no Android SDK, so this file has not been
- * compiled or run on a device. The shape of every WebRTC call here matches the documented
- * org.webrtc Android API (PeerConnectionFactory → VideoSource/ScreenCapturerAndroid →
- * PeerConnection.addTrack, SdpObserver callbacks, DataChannel.Observer), but treat the first real
- * build as the actual test of this class, not this comment.
+ * Compiles against io.github.webrtc-sdk:android:144.7559.15 (see app/build.gradle.kts); a real
+ * device still hasn't completed a live call through it, so treat that as the actual test of this
+ * class, not this comment. If the signaling relay's offer/answer round-trip reaches this class but
+ * no connection forms, the likely culprits are STUN-only ICE (no TURN relay — see README) or the
+ * screen/phone being on networks that can't reach each other directly.
  */
 class ScreenCaptureService : Service() {
 

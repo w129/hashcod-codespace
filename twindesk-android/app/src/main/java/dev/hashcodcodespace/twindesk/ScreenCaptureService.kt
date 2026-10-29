@@ -8,7 +8,6 @@ import android.app.Service
 import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.media.projection.MediaProjection
-import android.media.projection.MediaProjectionManager
 import android.os.Build
 import android.os.IBinder
 import android.util.Log
@@ -70,7 +69,6 @@ class ScreenCaptureService : Service() {
     private lateinit var eglBase: EglBase
     private var peerConnectionFactory: PeerConnectionFactory? = null
     private var peerConnection: PeerConnection? = null
-    private var mediaProjection: MediaProjection? = null
     private var capturer: ScreenCapturerAndroid? = null
     private var surfaceTextureHelper: SurfaceTextureHelper? = null
     private var dataChannel: DataChannel? = null
@@ -118,7 +116,32 @@ class ScreenCaptureService : Service() {
         }
     }
 
+    /** Surfaces a failure in the persistent notification — the only UI this service has once MainActivity is gone. */
+    private fun updateNotification(text: String) {
+        val notification: Notification = NotificationCompat.Builder(this, NOTIFICATION_CHANNEL_ID)
+            .setContentTitle("TwinDesk")
+            .setContentText(text)
+            .setSmallIcon(android.R.drawable.ic_menu_share)
+            .setOngoing(false)
+            .build()
+        getSystemService(NotificationManager::class.java).notify(NOTIFICATION_ID, notification)
+    }
+
     private fun startCall(resultCode: Int, resultData: Intent, pairCode: String, deviceToken: String, baseUrl: String) {
+        try {
+            startCallUnsafe(resultCode, resultData, pairCode, deviceToken, baseUrl)
+        } catch (e: Throwable) {
+            // Whatever broke here (a bad WebRTC call, a MediaProjection edge case, ...) must not
+            // crash this process: it also hosts TwinDeskAccessibilityService, and an unhandled
+            // crash here is exactly what makes Android report that service as "not working
+            // correctly" even though its own code never ran. Fail this call instead.
+            Log.e(TAG, "startCall failed", e)
+            updateNotification("TwinDesk: no se pudo conectar (${e.message ?: e::class.simpleName})")
+            stopCall()
+        }
+    }
+
+    private fun startCallUnsafe(resultCode: Int, resultData: Intent, pairCode: String, deviceToken: String, baseUrl: String) {
         running = true
         val client = SignalingClient(baseUrl)
         signaling = client
@@ -133,10 +156,9 @@ class ScreenCaptureService : Service() {
             .createPeerConnectionFactory()
         peerConnectionFactory = factory
 
-        val projectionManager = getSystemService(MediaProjectionManager::class.java)
-        val projection = projectionManager.getMediaProjection(resultCode, resultData)
-        mediaProjection = projection
-
+        // ScreenCapturerAndroid obtains its own MediaProjection from resultData internally; getting
+        // a second one from the same grant here was redundant and, on Android 14+'s stricter
+        // MediaProjection lifecycle rules, a plausible source of instability. Let the capturer own it.
         val videoSource = factory.createVideoSource(/* isScreencast = */ true)
         val screenCapturer = ScreenCapturerAndroid(resultData, object : MediaProjection.Callback() {
             override fun onStop() { Log.i(TAG, "Screen capture stopped by the system."); stopCall() }
@@ -286,7 +308,8 @@ class ScreenCaptureService : Service() {
         try { capturer?.stopCapture() } catch (e: Exception) { /* already gone */ }
         try { capturer?.dispose() } catch (e: Exception) { /* already gone */ }
         try { surfaceTextureHelper?.dispose() } catch (e: Exception) { /* already gone */ }
-        try { mediaProjection?.stop() } catch (e: Exception) { /* already gone */ }
+        // capturer.stopCapture()/dispose() above already tear down the MediaProjection it obtained
+        // internally from resultData — this class no longer holds a second one of its own.
         try { peerConnectionFactory?.dispose() } catch (e: Exception) { /* already gone */ }
         if (::eglBase.isInitialized) try { eglBase.release() } catch (e: Exception) { /* already gone */ }
         executor.shutdownNow()

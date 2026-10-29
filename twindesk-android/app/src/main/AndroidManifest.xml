@@ -41,7 +41,7 @@
             </intent-filter>
         </activity>
 
-        <!-- Screen-sharing / input-relay service. Declared, not yet implemented — see README. -->
+        <!-- Dispatches remote taps the browser sends over the WebRTC data channel. -->
         <service
             android:name=".TwinDeskAccessibilityService"
             android:exported="true"
@@ -53,6 +53,15 @@
                 android:name="android.accessibilityservice"
                 android:resource="@xml/accessibility_service_config" />
         </service>
+
+        <!-- Foreground service: captures the screen (MediaProjection) and runs the WebRTC call
+             while it is connected. Must be started only right after the screen-capture permission
+             dialog (MainActivity's screenCaptureLauncher) returns RESULT_OK, per Android's rules for
+             starting a mediaProjection-type foreground service. -->
+        <service
+            android:name=".ScreenCaptureService"
+            android:exported="false"
+            android:foregroundServiceType="mediaProjection" />
 
     </application>
 </manifest>

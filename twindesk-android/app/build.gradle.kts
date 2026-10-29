@@ -34,4 +34,8 @@ dependencies {
     implementation("androidx.core:core-ktx:1.15.0")
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("com.google.android.material:material:1.12.0")
+    // Community-maintained libwebrtc Android build (Google stopped publishing official builds to
+    // Maven). Verify this is still the current version before building — unverified in this
+    // session, no Android SDK/network access to check Maven Central: see README.
+    implementation("io.github.webrtc-sdk:android:125.6422.07.1")
 }

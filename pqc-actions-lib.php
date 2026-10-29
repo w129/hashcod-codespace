@@ -752,6 +752,10 @@ function pqaRequirePermitForMutation(string $requestPath): void {
     $method = strtoupper((string)($_SERVER['REQUEST_METHOD'] ?? 'GET'));
     if (!in_array($method, ['POST', 'PUT', 'PATCH', 'DELETE'], true)) return;
     if ($requestPath === '/api/pqc-actions') return;
+    // The Android companion app's POST calls (claim/signal) have no browser JS runtime to sign a
+    // permit with — twindesk-api.php applies its own auth per action (session, pairing code/device
+    // token) instead. See router.php's $periodBootstrapRoute for the matching exemption.
+    if ($requestPath === '/api/twindesk') return;
 
     $permit = trim((string)($_SERVER['HTTP_X_HASHCOD_PQC_PERMIT'] ?? ''));
     if ($permit === '' || !pqaValidatePermitToken($permit, $requestPath, $method, true)) {

@@ -48,6 +48,7 @@ export default function TwinDeskTool({ onClose }) {
   const [call_, setCall] = useState({ status: 'idle', error: '' }); // idle | negotiating | live | ended
   const [now, setNow] = useState(Date.now());
   const [qrSrc, setQrSrc] = useState('');
+  const [debugStatus, setDebugStatus] = useState(''); // temporary: shows the raw status poll result
   const alive = useRef(true);
   const videoRef = useRef(null);
   const pcRef = useRef(null), dcRef = useRef(null);
@@ -158,9 +159,10 @@ export default function TwinDeskTool({ onClose }) {
       try {
         const data = await call('/api/twindesk?action=status&code=' + encodeURIComponent(pair.code));
         if (!alive.current) return;
+        setDebugStatus(`poll ${new Date().toLocaleTimeString()}: ${JSON.stringify(data)}`);
         if (data.status === 'connected') { clearInterval(statusPollTimer.current); setPair(s => ({ ...s, status: 'connected' })); startCall(pair.code); }
         else if (data.status === 'expired') issue();
-      } catch { /* a missed poll just tries again next tick */ }
+      } catch (e) { if (alive.current) setDebugStatus(`poll ${new Date().toLocaleTimeString()}: ERROR ${e?.message || e}`); }
     }, POLL_MS);
     return () => { clearInterval(tick); clearInterval(statusPollTimer.current); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -199,6 +201,7 @@ export default function TwinDeskTool({ onClose }) {
           {qrSrc ? <img className="htd-qr" src={qrSrc} alt="Código QR para emparejar tu teléfono" width="220" height="220" /> : <div className="htd-qr htd-qr--placeholder" aria-hidden="true" />}
           <p className="htd-code">{pair.code}</p>
           <p className="htk-muted">Escaneá este código con la cámara de tu teléfono. Cambia en {mmss(remaining)} si no se usa.</p>
+          {debugStatus && <p className="htk-muted" style={{ fontSize: 11, opacity: .6, marginTop: 10 }}>{debugStatus}</p>}
         </div>}
         {(pair.status === 'connected' || call_.status !== 'idle') && <div className="htd-call">
           <video ref={videoRef} className="htd-video" autoPlay playsInline onClick={sendTap} style={{ display: call_.status === 'live' ? 'block' : 'none' }} />

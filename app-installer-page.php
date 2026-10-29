@@ -44,7 +44,7 @@ header("Content-Security-Policy: default-src 'none'; img-src 'self'; style-src '
 <body>
   <div class="card">
     <div class="mark" aria-hidden="true">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 1.5A2.5 2.5 0 0 0 4.5 4v16A2.5 2.5 0 0 0 7 22.5h10a2.5 2.5 0 0 0 2.5-2.5v-6.75a.75.75 0 0 0-1.5 0V18H6V5h11v1.75a.75.75 0 0 0 1.5 0V4A2.5 2.5 0 0 0 17 1.5H7Zm2.5 18a1 1 0 0 1 1-1h3a1 1 0 1 1 0 2h-3a1 1 0 0 1-1-1ZM17.25 2a.75.75 0 0 1 .75.75v4.19l1.22-1.22a.75.75 0 1 1 1.06 1.06l-2.5 2.5a.75.75 0 0 1-1.06 0l-2.5-2.5a.75.75 0 1 1 1.06-1.06l1.22 1.22V2.75a.75.75 0 0 1 .75-.75Z"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M15 7V0H5a3 3 0 0 0-3 3v21h20V7zm-1.594 12.417c-.388.388-.897.581-1.406.581s-1.019-.193-1.406-.581l-3.299-3.299 1.414-1.414L11 16.995v-5.997h2v6.008l2.291-2.302 1.414 1.414zM21.414 5H17V.586z"/></svg>
     </div>
     <h1>Apps de Hashcod Codespace</h1>
     <p class="lead">Instalá estas apps en tu teléfono. Android puede pedirte permitir "instalar apps desconocidas" la primera vez.</p>

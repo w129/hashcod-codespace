@@ -35,7 +35,9 @@ dependencies {
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("com.google.android.material:material:1.12.0")
     // Community-maintained libwebrtc Android build (Google stopped publishing official builds to
-    // Maven). Confirmed to exist on Maven Central as of this build (maven-metadata.xml checked
-    // directly); re-check for a newer release before relying on this version long-term.
-    implementation("io.github.webrtc-sdk:android:150.7871.04")
+    // Maven). 150.7871.04 is the latest release but was repeatedly 429'd by Maven Central's CDN
+    // (an under-cached, rarely-requested artifact path, not a real outage — confirmed by other
+    // versions of the same package responding normally at the same moment); 144.7559.15 responded
+    // reliably and is current enough. Bump back to latest once that settles.
+    implementation("io.github.webrtc-sdk:android:144.7559.15")
 }

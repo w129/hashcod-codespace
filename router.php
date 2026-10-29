@@ -348,6 +348,31 @@ if ($uri === '/.well-known/did.json' || preg_match('~^/verify/HC-\d{4}-\d{6}$~',
     exit;
 }
 
+// Android App Links verification for the TwinDesk companion app: lets a tap on the pairing link
+// (re-scanning the QR, or the "Abrir en la app" button on twindesk-pair-page.php) open the
+// installed app directly instead of the browser landing page. The fingerprint must match whatever
+// APK twindesk-download.php actually serves (see that file's header comment).
+if ($uri === '/.well-known/assetlinks.json') {
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: public, max-age=3600');
+    header('X-Content-Type-Options: nosniff');
+    echo json_encode([[
+        'relation' => ['delegate_permission/common.handle_all_urls'],
+        'target' => [
+            'namespace' => 'android_app',
+            'package_name' => 'dev.hashcodcodespace.twindesk',
+            'sha256_cert_fingerprints' => ['CA:70:62:60:6A:4C:2A:96:80:F5:E2:50:81:89:EA:4F:3B:3D:4E:DE:4F:A3:C4:D0:E2:1F:E9:1E:1F:6D:2D:10'],
+        ],
+    ]], JSON_PRETTY_PRINT);
+    exit;
+}
+
+// TwinDesk companion APK (committed in twindesk-android/dist/, no server build step).
+if ($uri === '/twindesk/app.apk') {
+    require __DIR__ . '/twindesk-download.php';
+    exit;
+}
+
 // AI access requests (public, rate limited, grants nothing: the administrator approves from the admin page). See ai-access-lib.php.
 if (in_array($uri, ['/api/ai-access', '/api/ai-access/request', '/api/ai-access/status'], true)) {
     require_once __DIR__ . '/ai-access-lib.php';

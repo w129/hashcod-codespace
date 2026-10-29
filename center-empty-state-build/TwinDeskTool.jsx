@@ -201,6 +201,11 @@ export default function TwinDeskTool({ onClose }) {
           {qrSrc ? <img className="htd-qr" src={qrSrc} alt="Código QR para emparejar tu teléfono" width="220" height="220" /> : <div className="htd-qr htd-qr--placeholder" aria-hidden="true" />}
           <p className="htd-code">{pair.code}</p>
           <p className="htk-muted">Escaneá este código con la cámara de tu teléfono. Cambia en {mmss(remaining)} si no se usa.</p>
+          <button type="button" className="htd-regen" onClick={issue} aria-label="Generar un código nuevo" title="Generar un código nuevo">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <path d="M16.941 7.059 19 5v4.8a1.2 1.2 0 0 1-1.2 1.2H13l1.823-1.823A4 4 0 0 0 12 8c-1.859 0-3.411 1.28-3.858 3H5.08C5.568 7.613 8.481 5 12 5c1.869 0 3.639.759 4.941 2.059M24 3.5V24H0V3.5C0 1.57 1.57 0 3.5 0h17C22.43 0 24 1.57 24 3.5m-3 0a.5.5 0 0 0-.5-.5h-17a.5.5 0 0 0-.5.5V21h18zM12 16a4 4 0 0 1-2.823-1.177L11 13H6.2A1.2 1.2 0 0 0 5 14.2V19l2.059-2.059A7 7 0 0 0 12 19c3.519 0 6.432-2.613 6.92-6h-3.062c-.447 1.72-1.999 3-3.858 3" />
+            </svg>
+          </button>
           {debugStatus && <p className="htk-muted" style={{ fontSize: 11, opacity: .6, marginTop: 10 }}>{debugStatus}</p>}
         </div>}
         {(pair.status === 'connected' || call_.status !== 'idle') && <div className="htd-call">

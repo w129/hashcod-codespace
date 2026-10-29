@@ -6,18 +6,23 @@ import TwinDeskIcon from './TwinDeskIcon';
 import './tokenization.css';
 import './twindesk-tool.css';
 
-// TwinDesk: connect a phone to this account by scanning a QR code. Today the QR takes the phone to a
-// plain landing page (twindesk-pair-page.php) — the Android companion app (twindesk-android/) that will
-// claim the code and let the platform actually drive the phone is still being built; this panel sets up
-// the account-side pairing infrastructure it will use, and is honest about what works right now.
-const POLL_MS = 4000;
+// TwinDesk: connect a phone to this account by scanning a QR code, then see and control its screen
+// from here over WebRTC. The server (twindesk-api.php) only ever relays the one-time SDP/ICE
+// handshake — once connected, video and input both travel peer-to-peer (or fail to, without a TURN
+// relay, on a restrictive NAT: see twindesk-android/README.md). The Android app
+// (twindesk-android/) that produces the video track and acts on input is still partly scaffolding;
+// this panel is the real, working receiving end it connects to.
+const POLL_MS = 3000;
+const SIGNAL_POLL_MS = 1000;
+const ICE_SERVERS = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }];
 
-async function call(url) {
-  const response = await fetch(url, { credentials: 'same-origin', cache: 'no-store' });
+async function call(url, options) {
+  const response = await fetch(url, { credentials: 'same-origin', cache: 'no-store', ...options });
   const data = await response.json().catch(() => ({}));
   if (!response.ok || !data.ok) throw new Error(data.error || 'No se pudo conectar con la plataforma.');
   return data;
 }
+const postJson = (url, body) => call(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 
 function mmss(seconds) {
   const s = Math.max(0, Math.round(seconds));
@@ -26,19 +31,36 @@ function mmss(seconds) {
 
 export default function TwinDeskTool({ onClose }) {
   const reduce = useReducedMotion();
-  const [state, setState] = useState({ status: 'loading', code: '', pairUrl: '', expiresAt: 0, error: '' });
+  const [pair, setPair] = useState({ status: 'loading', code: '', pairUrl: '', expiresAt: 0, error: '' });
+  const [call_, setCall] = useState({ status: 'idle', error: '' }); // idle | negotiating | live | ended
   const [now, setNow] = useState(Date.now());
   const [qrSrc, setQrSrc] = useState('');
-  const pollTimer = useRef(null), alive = useRef(true);
+  const alive = useRef(true);
+  const videoRef = useRef(null);
+  const pcRef = useRef(null), dcRef = useRef(null);
+  const sinceRef = useRef(0);
+  const signalPollTimer = useRef(null);
+  const statusPollTimer = useRef(null);
 
   const issue = useCallback(async () => {
-    setState(s => ({ ...s, status: 'loading', error: '' }));
+    teardownCall();
+    setCall({ status: 'idle', error: '' });
+    setPair(s => ({ ...s, status: 'loading', error: '' }));
     try {
       const data = await call('/api/twindesk?action=issue');
       if (!alive.current) return;
-      setState({ status: 'ready', code: data.code, pairUrl: data.pairUrl, expiresAt: Date.now() + (data.expiresIn || 300) * 1000, error: '' });
-    } catch (e) { if (alive.current) setState(s => ({ ...s, status: 'error', error: e?.message || 'No se pudo generar el código.' })); }
+      setPair({ status: 'ready', code: data.code, pairUrl: data.pairUrl, expiresAt: Date.now() + (data.expiresIn || 300) * 1000, error: '' });
+    } catch (e) { if (alive.current) setPair(s => ({ ...s, status: 'error', error: e?.message || 'No se pudo generar el código.' })); }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  function teardownCall() {
+    clearInterval(signalPollTimer.current);
+    try { dcRef.current?.close(); } catch { /* already closed */ }
+    try { pcRef.current?.close(); } catch { /* already closed */ }
+    dcRef.current = null; pcRef.current = null; sinceRef.current = 0;
+    if (videoRef.current) videoRef.current.srcObject = null;
+  }
 
   useEffect(() => {
     alive.current = true;
@@ -47,61 +69,131 @@ export default function TwinDeskTool({ onClose }) {
     document.body.style.overflow = 'hidden';
     const onKey = event => { if (event.key === 'Escape') onClose(); };
     window.addEventListener('keydown', onKey);
-    return () => { alive.current = false; document.body.style.overflow = previous; window.removeEventListener('keydown', onKey); };
+    return () => {
+      alive.current = false;
+      document.body.style.overflow = previous;
+      window.removeEventListener('keydown', onKey);
+      clearInterval(statusPollTimer.current);
+      teardownCall();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [issue, onClose]);
 
   // QR image (drawn client-side; the code never needs to round-trip through an image server).
   useEffect(() => {
-    if (state.status !== 'ready' || !state.pairUrl) { setQrSrc(''); return; }
+    if (pair.status !== 'ready' || !pair.pairUrl) { setQrSrc(''); return; }
     let live = true;
-    QRCode.toDataURL(state.pairUrl, { width: 220, margin: 1, color: { dark: '#141413', light: '#ffffff' } })
+    QRCode.toDataURL(pair.pairUrl, { width: 220, margin: 1, color: { dark: '#141413', light: '#ffffff' } })
       .then(url => { if (live) setQrSrc(url); }).catch(() => { if (live) setQrSrc(''); });
     return () => { live = false; };
-  }, [state.status, state.pairUrl]);
+  }, [pair.status, pair.pairUrl]);
 
-  // Countdown + status poll while a code is active; re-issue automatically once it expires.
-  useEffect(() => {
-    if (state.status !== 'ready') return undefined;
-    const tick = setInterval(() => setNow(Date.now()), 1000);
-    pollTimer.current = setInterval(async () => {
-      if (Date.now() >= state.expiresAt) { issue(); return; }
+  // Start the WebRTC handshake as soon as a phone claims the code.
+  const startCall = useCallback(code => {
+    setCall({ status: 'negotiating', error: '' });
+    const pc = new RTCPeerConnection({ iceServers: ICE_SERVERS });
+    pcRef.current = pc;
+    pc.addTransceiver('video', { direction: 'recvonly' });
+    const dc = pc.createDataChannel('twindesk-input');
+    dcRef.current = dc;
+    dc.onopen = () => { if (alive.current) setCall(s => ({ ...s, status: 'live' })); };
+    dc.onclose = () => { if (alive.current) setCall(s => (s.status === 'ended' ? s : { ...s, status: 'negotiating' })); };
+    pc.ontrack = event => { if (videoRef.current) videoRef.current.srcObject = event.streams[0]; };
+    pc.onicecandidate = event => {
+      if (event.candidate) postJson('/api/twindesk?action=signal', { action: 'signal', code, message: { type: 'ice', candidate: event.candidate.toJSON() } }).catch(() => {});
+    };
+    pc.onconnectionstatechange = () => {
+      if (!alive.current) return;
+      if (pc.connectionState === 'failed' || pc.connectionState === 'closed') setCall(s => ({ ...s, status: 'ended', error: s.error || 'Se perdió la conexión con el teléfono.' }));
+    };
+
+    (async () => {
       try {
-        const data = await call('/api/twindesk?action=status&code=' + encodeURIComponent(state.code));
+        const offer = await pc.createOffer();
+        await pc.setLocalDescription(offer);
+        await postJson('/api/twindesk?action=signal', { action: 'signal', code, message: { type: 'offer', sdp: offer.sdp } });
+      } catch (e) { if (alive.current) setCall({ status: 'ended', error: e?.message || 'No se pudo iniciar la conexión.' }); return; }
+
+      sinceRef.current = 0;
+      signalPollTimer.current = setInterval(async () => {
+        try {
+          const data = await call(`/api/twindesk?action=signal-poll&code=${encodeURIComponent(code)}&since=${sinceRef.current}`);
+          for (const item of data.items || []) {
+            sinceRef.current = Math.max(sinceRef.current, item.seq);
+            const message = item.message || {};
+            if (message.type === 'answer' && pc.signalingState !== 'stable') {
+              await pc.setRemoteDescription({ type: 'answer', sdp: message.sdp });
+            } else if (message.type === 'ice' && message.candidate) {
+              try { await pc.addIceCandidate(message.candidate); } catch { /* a stray late candidate is harmless to drop */ }
+            }
+          }
+        } catch { /* a missed poll just tries again next tick */ }
+      }, SIGNAL_POLL_MS);
+    })();
+  }, []);
+
+  // Poll pairing status while showing the QR; once a phone claims it, stop and start the WebRTC call.
+  useEffect(() => {
+    if (pair.status !== 'ready') return undefined;
+    const tick = setInterval(() => setNow(Date.now()), 1000);
+    statusPollTimer.current = setInterval(async () => {
+      if (Date.now() >= pair.expiresAt) { issue(); return; }
+      try {
+        const data = await call('/api/twindesk?action=status&code=' + encodeURIComponent(pair.code));
         if (!alive.current) return;
-        if (data.status === 'connected') setState(s => ({ ...s, status: 'connected' }));
+        if (data.status === 'connected') { clearInterval(statusPollTimer.current); setPair(s => ({ ...s, status: 'connected' })); startCall(pair.code); }
         else if (data.status === 'expired') issue();
       } catch { /* a missed poll just tries again next tick */ }
     }, POLL_MS);
-    return () => { clearInterval(tick); clearInterval(pollTimer.current); };
-  }, [state.status, state.expiresAt, state.code, issue]);
+    return () => { clearInterval(tick); clearInterval(statusPollTimer.current); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pair.status, pair.expiresAt, pair.code, issue, startCall]);
 
-  const remaining = state.status === 'ready' ? (state.expiresAt - now) / 1000 : 0;
+  // Forward a click/tap on the video as a normalized remote tap (0–1 of the phone's own screen size).
+  function sendTap(event) {
+    const dc = dcRef.current;
+    if (!dc || dc.readyState !== 'open' || !videoRef.current) return;
+    const rect = videoRef.current.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width;
+    const y = (event.clientY - rect.top) / rect.height;
+    if (x < 0 || x > 1 || y < 0 || y > 1) return;
+    dc.send(JSON.stringify({ type: 'tap', x, y }));
+  }
+
+  const remaining = pair.status === 'ready' ? (pair.expiresAt - now) / 1000 : 0;
 
   return createPortal(<div className="htk-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
-    <motion.section className="htk-shell htd" role="dialog" aria-modal="true" aria-labelledby="htd-title"
+    <motion.section className="htk-shell htk-shell--wide htd" role="dialog" aria-modal="true" aria-labelledby="htd-title"
       initial={reduce ? { opacity: 0 } : { opacity: 0, y: 10, scale: .985 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: reduce ? 0 : .2 }}>
       <header className="htk-header">
         <div className="htk-title-group"><span className="htk-mark"><TwinDeskIcon /></span>
-          <div><span className="htk-eyebrow">Hashcod · TwinDesk</span><h2 id="htd-title">Conectar tu teléfono</h2></div></div>
+          <div><span className="htk-eyebrow">Hashcod · TwinDesk</span><h2 id="htd-title">
+            {pair.status === 'connected' || call_.status !== 'idle' ? 'Tu teléfono' : 'Conectar tu teléfono'}
+          </h2></div></div>
         <button className="htk-icon-button" type="button" aria-label="Cerrar" onClick={onClose}>×</button>
       </header>
       <div className="htd-stage">
-        {state.status === 'loading' && <p className="htk-muted htd-note" role="status">Generando código…</p>}
-        {state.status === 'error' && <>
-          <p className="htk-error htd-note" role="alert">{state.error}</p>
+        {pair.status === 'loading' && <p className="htk-muted htd-note" role="status">Generando código…</p>}
+        {pair.status === 'error' && <>
+          <p className="htk-error htd-note" role="alert">{pair.error}</p>
           <button type="button" className="htk-button" onClick={issue}>Reintentar</button>
         </>}
-        {state.status === 'ready' && <div className="htd-pair">
+        {pair.status === 'ready' && <div className="htd-pair">
           {qrSrc ? <img className="htd-qr" src={qrSrc} alt="Código QR para emparejar tu teléfono" width="220" height="220" /> : <div className="htd-qr htd-qr--placeholder" aria-hidden="true" />}
-          <p className="htd-code">{state.code}</p>
+          <p className="htd-code">{pair.code}</p>
           <p className="htk-muted">Escaneá este código con la cámara de tu teléfono. Cambia en {mmss(remaining)} si no se usa.</p>
         </div>}
-        {state.status === 'connected' && <div className="htd-pair">
-          <p className="htd-connected" role="status">✓ Teléfono conectado</p>
+        {(pair.status === 'connected' || call_.status !== 'idle') && <div className="htd-call">
+          <video ref={videoRef} className="htd-video" autoPlay playsInline onClick={sendTap} style={{ display: call_.status === 'live' ? 'block' : 'none' }} />
+          {call_.status === 'negotiating' && <p className="htk-muted htd-note" role="status">Conectando con el teléfono…</p>}
+          {call_.status === 'ended' && <>
+            <p className="htk-error htd-note" role="alert">{call_.error || 'La conexión terminó.'}</p>
+            <button type="button" className="htk-button" onClick={issue}>Generar un código nuevo</button>
+          </>}
         </div>}
       </div>
       <footer className="htk-footer"><span className="htk-muted">
-        Basado en el proyecto <a href="https://github.com/InukaAsith/TwinDesk" target="_blank" rel="noopener noreferrer">TwinDesk</a> (GPL-3.0). La app para Android que recibe el control remoto desde la plataforma todavía está en construcción — por ahora, escanear te lleva a una página que explica el estado y no te deja con un enlace roto.
+        Basado en el proyecto <a href="https://github.com/InukaAsith/TwinDesk" target="_blank" rel="noopener noreferrer">TwinDesk</a> (GPL-3.0). Video e interacción viajan directo entre tu navegador y tu teléfono (WebRTC); la plataforma solo presenta la conexión inicial. Sin un servidor TURN, puede no conectar en redes muy restrictivas.
       </span></footer>
     </motion.section>
   </div>, document.body);

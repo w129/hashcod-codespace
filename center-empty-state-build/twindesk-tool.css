@@ -1,9 +1,9 @@
-/* TwinDesk tool: the pairing QR panel fills the shared .htk-shell. */
-.htd { width: min(420px, 100%); }
-.htd-stage { flex: 1 1 auto; min-height: 220px; display: flex; align-items: center; justify-content: center; padding: 28px 24px; }
+/* TwinDesk tool: the pairing QR / live call panel fills the shared .htk-shell. */
+.htd-stage { flex: 1 1 auto; min-height: 320px; display: flex; align-items: center; justify-content: center; padding: 28px 24px; background: #f4f4f5; }
 .htd-note { text-align: center; }
 .htd-pair { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
 .htd-qr { border-radius: 12px; border: 1px solid var(--htk-line); background: #fff; }
 .htd-qr--placeholder { width: 220px; height: 220px; background: #f4f4f5; }
 .htd-code { margin: 0; font: 600 14px/1.2 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .02em; color: #202020; word-break: break-all; }
-.htd-connected { margin: 0; font-size: 16px; font-weight: 600; color: #166534; }
+.htd-call { width: 100%; height: 100%; min-height: 320px; display: flex; align-items: center; justify-content: center; }
+.htd-video { max-width: 100%; max-height: min(70vh, 720px); border-radius: 8px; background: #000; cursor: crosshair; }

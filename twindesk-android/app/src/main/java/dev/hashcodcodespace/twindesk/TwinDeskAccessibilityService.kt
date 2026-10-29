@@ -6,13 +6,27 @@ import android.graphics.Path
 import android.view.accessibility.AccessibilityEvent
 
 /**
- * Where remote input (taps, swipes, key events the platform sends once a session is live) will be
- * injected via dispatchGesture()/performGlobalAction(), and where app/window state Hashcod
- * Codespace shows in its UI will be read from onAccessibilityEvent(). Neither is implemented yet —
- * this only satisfies the service declaration so the permission flow in MainActivity has something
- * real to point at. See the README for the signaling/transport this still needs.
+ * Injects the taps ScreenCaptureService receives over the WebRTC data channel (already scaled to
+ * this device's capture resolution) via dispatchGesture(). Android only ever runs one instance of
+ * an enabled AccessibilityService, so the companion `instance` reference is the standard way other
+ * classes reach it — it is null whenever the person has not turned the service on in
+ * Settings > Accessibility (see MainActivity), and callers must check for that.
  */
 class TwinDeskAccessibilityService : AccessibilityService() {
+
+    companion object {
+        @Volatile var instance: TwinDeskAccessibilityService? = null
+    }
+
+    override fun onServiceConnected() {
+        super.onServiceConnected()
+        instance = this
+    }
+
+    override fun onDestroy() {
+        if (instance === this) instance = null
+        super.onDestroy()
+    }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         // TODO: forward relevant window/content changes to the platform over the active session.
@@ -22,11 +36,11 @@ class TwinDeskAccessibilityService : AccessibilityService() {
         // TODO: tear down any in-progress remote-control session.
     }
 
-    /** Example of the gesture-injection shape a future remote tap/swipe handler will use. */
-    private fun tap(x: Float, y: Float) {
+    /** A single tap at device pixel coordinates (x, y). */
+    fun remoteTap(x: Float, y: Float) {
         val path = Path().apply { moveTo(x, y) }
         val gesture = GestureDescription.Builder()
-            .addStroke(GestureDescription.StrokeDescription(path, 0, 50))
+            .addStroke(GestureDescription.StrokeDescription(path, 0, 60))
             .build()
         dispatchGesture(gesture, null, null)
     }

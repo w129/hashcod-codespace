@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Intent
 import android.media.projection.MediaProjectionManager
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.text.TextUtils
@@ -13,35 +14,56 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import android.os.Build.VERSION.SDK_INT
 
 /**
- * Skeleton screen: shows what's needed to connect this phone to Hashcod Codespace and lets the
- * person grant the two permissions Android requires (Accessibility, screen capture) — each only
- * ever through Android's own system dialogs, never silently. Capturing/encoding the screen,
- * injecting input through TwinDeskAccessibilityService, and talking to the platform's pairing API
- * (POST /api/twindesk, see twindesk-lib.php) are not implemented yet; this is the foundation they
- * plug into. See the project README for the full remaining-work list.
+ * Lets the person grant the two permissions Android requires — Accessibility, screen capture —
+ * each only ever through Android's own system dialogs, then claims the pairing code and starts
+ * ScreenCaptureService, which does the actual WebRTC call. See the README for what in that service
+ * is still unverified (no Android SDK in the session this was written in).
  */
 class MainActivity : AppCompatActivity() {
 
     private lateinit var statusText: TextView
     private var pairingCode: String? = null
+    private var baseUrl: String = "https://hashcodcodespace.dev"
 
     private val screenCaptureLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        if (result.resultCode == Activity.RESULT_OK && result.data != null) {
-            // TODO: hand (result.resultCode, result.data) to a MediaProjection-backed capture
-            // service (foreground service, FOREGROUND_SERVICE_MEDIA_PROJECTION) that encodes the
-            // feed and streams it to the platform over the signaling channel the pairing code opens.
-            statusText.text = "Permiso de pantalla concedido. (Captura y transmisión: pendiente de implementar.)"
-        } else {
-            statusText.text = "No se concedió el permiso de pantalla."
+        val code = pairingCode
+        if (result.resultCode != Activity.RESULT_OK || result.data == null || code == null) {
+            statusText.text = if (code == null) "Abrí esta app desde el enlace de emparejamiento de la plataforma primero." else "No se concedió el permiso de pantalla."
+            return@registerForActivityResult
         }
+        statusText.text = "Conectando…"
+        val resultCode = result.resultCode
+        val resultData = result.data!!
+        Thread {
+            try {
+                val claim = SignalingClient(baseUrl).claim(code, deviceLabel())
+                runOnUiThread { statusText.text = "Conectado. Transmitiendo pantalla…" }
+                val intent = Intent(this, ScreenCaptureService::class.java).apply {
+                    putExtra(ScreenCaptureService.EXTRA_RESULT_CODE, resultCode)
+                    putExtra(ScreenCaptureService.EXTRA_RESULT_DATA, resultData)
+                    putExtra(ScreenCaptureService.EXTRA_PAIR_CODE, code)
+                    putExtra(ScreenCaptureService.EXTRA_DEVICE_TOKEN, claim.deviceToken)
+                    putExtra(ScreenCaptureService.EXTRA_BASE_URL, baseUrl)
+                }
+                if (SDK_INT >= Build.VERSION_CODES.O) startForegroundService(intent) else startService(intent)
+            } catch (e: SignalingException) {
+                runOnUiThread { statusText.text = "No se pudo conectar: ${e.message}" }
+            } catch (e: Exception) {
+                runOnUiThread { statusText.text = "No se pudo conectar. Probá de nuevo." }
+            }
+        }.start()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        pairingCode = intent?.data?.let(::pairingCodeFromUri)
+        intent?.data?.let { uri ->
+            pairingCode = pairingCodeFromUri(uri)
+            uri.scheme?.let { scheme -> uri.host?.let { host -> baseUrl = "$scheme://$host" } }
+        }
 
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -60,7 +82,7 @@ class MainActivity : AppCompatActivity() {
             setOnClickListener { startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
         }
         val screenButton = Button(this).apply {
-            text = "2. Compartir pantalla"
+            text = "2. Compartir pantalla y conectar"
             setOnClickListener {
                 val manager = getSystemService(MediaProjectionManager::class.java)
                 screenCaptureLauncher.launch(manager.createScreenCaptureIntent())
@@ -77,7 +99,7 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         if (isAccessibilityServiceEnabled()) {
-            statusText.text = "Accesibilidad habilitada. Falta compartir pantalla y la conexión real con la plataforma."
+            statusText.text = "Accesibilidad habilitada. Tocá «Compartir pantalla y conectar» para terminar."
         }
     }
 
@@ -92,4 +114,6 @@ class MainActivity : AppCompatActivity() {
         val i = segments.indexOf("pair")
         return if (i >= 0 && i + 1 < segments.size) segments[i + 1] else null
     }
+
+    private fun deviceLabel(): String = "${Build.MANUFACTURER} ${Build.MODEL}".trim()
 }

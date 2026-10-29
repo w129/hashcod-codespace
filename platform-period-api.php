@@ -53,6 +53,15 @@ if ($accountPro !== null) {
     $data['subscription']['tier'] = 'pro';
     $data['subscription']['expiresAt'] = max($edgeEnds, $accountPro);
 }
+// Once someone has ever picked a window ('active' or 'expired' both carry days/expiresAt; only a
+// first-time 'choose' has neither), pin their period open for good instead of re-expiring it: no
+// one should see "Inicia la sesión desde Entrar Gratis" again after their first entry. This never
+// touches Pro (proExpiresAt/subscription below) or the free-trial window (trialEndsAt) — those stay
+// on their own real clocks.
+if (($data['state'] ?? '') !== 'choose') {
+    $data['state'] = 'active';
+    $data['expiresAt'] = time() + 20 * 365 * 86400;
+}
 // A delayed 'choose' status must not overwrite an accepted cookie in another tab.
 if ($method === 'POST' || !$forward['token'] || $data['state'] !== 'choose') mldsaCookie('hashcod_platform_period_v1', mldsaSeal([
     'kind' => 'platform-period-v1', 'host' => mldsaHost(), 'token' => $data['token'],

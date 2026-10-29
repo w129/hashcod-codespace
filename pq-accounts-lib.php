@@ -170,16 +170,50 @@ function pqAccountsValidateHybridEnvelope($json, string $field, string $expected
  * Durable, shared storage: a dedicated Supabase Storage bucket, never the local disk. A Railway
  * container's local filesystem is per-instance and can be wiped by any redeploy or restart — an
  * admin-issued invitation or a newly created account living only on disk would silently vanish the
- * moment the container churns, long before anyone got to use it. Reached through the same service-role
- * credential as the rest of pq-accounts. This is its own bucket (not the shared `l8-storage` one some
- * other features use) because that one's allowed_mime_types is locked to image/png — JSON would be
- * rejected — and ensureBucket() only checks a bucket exists, it never fixes up its mime-type policy.
+ * moment the container churns, long before anyone got to use it.
+ *
+ * Reached against the SAME Supabase project Auth already uses (hashcodAuthConfig()'s
+ * HASHCOD_AUTH_SUPABASE_URL, with the service-role key hashcodAuthAdminKey() already resolves for
+ * hashcodAuthAdmin()) — never supabase.php's supabaseConfig()/supabaseRequest(). This deployment
+ * deliberately leaves the generic SUPABASE_URL unset (see hashcodAuthConfig()'s own comment: setting it
+ * would also move other, unrelated features onto Supabase), so going through supabase.php here would
+ * always find "Supabase not configured" even though Auth's own project is right there and working.
+ *
+ * This is its own bucket (not the shared `l8-storage` one some other features use against the *other*
+ * project) because that one's allowed_mime_types is locked to image/png — JSON would be rejected.
  */
 function pqAccountsBucket(): string {
     return getenv('HASHCOD_PQ_ACCOUNTS_BUCKET') ?: 'hashcod-pq-accounts';
 }
 
-/** Short, loggable description of a failed supabaseRequest() result. */
+/** One call against Auth's own Supabase project's REST API, service-role authenticated. */
+function pqAccountsSupabaseRequest(string $method, string $path, $body = null, string $contentType = 'application/json', bool $rawResponse = false, array $extraHeaders = [], int $timeout = 15): array {
+    $url = hashcodAuthConfig()['url'];
+    $key = hashcodAuthAdminKey();
+    if ($url === '') return ['ok' => false, 'status' => 0, 'error' => 'missing_auth_project_url', 'raw' => null, 'body' => null];
+    if ($key === '') return ['ok' => false, 'status' => 0, 'error' => 'missing_service_role_key', 'raw' => null, 'body' => null];
+    $headers = array_merge(['apikey: ' . $key, 'Authorization: Bearer ' . $key], $contentType !== '' ? ['Content-Type: ' . $contentType] : [], $extraHeaders);
+    $ch = curl_init($url . '/' . ltrim($path, '/'));
+    curl_setopt_array($ch, [
+        CURLOPT_CUSTOMREQUEST => $method, CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => false,
+        CURLOPT_CONNECTTIMEOUT => 3, CURLOPT_TIMEOUT => $timeout, CURLOPT_HTTPHEADER => $headers,
+    ]);
+    if ($body !== null) curl_setopt($ch, CURLOPT_POSTFIELDS, is_string($body) ? $body : json_encode($body, JSON_UNESCAPED_SLASHES));
+    $raw = curl_exec($ch);
+    $status = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+    $curlError = curl_error($ch);
+    curl_close($ch);
+    if ($raw === false) return ['ok' => false, 'status' => 0, 'error' => $curlError ?: 'curl_error', 'raw' => null, 'body' => null];
+    $decoded = $rawResponse ? null : json_decode((string)$raw, true);
+    $ok = $status >= 200 && $status < 300;
+    return [
+        'ok' => $ok, 'status' => $status,
+        'error' => $ok ? null : (is_array($decoded) ? ($decoded['message'] ?? $decoded['error'] ?? $raw) : $raw),
+        'raw' => $raw, 'body' => $decoded,
+    ];
+}
+
+/** Short, loggable description of a failed pqAccountsSupabaseRequest() result. */
 function pqAccountsDescribeFailure(?array $res): string {
     if ($res === null) return 'sin respuesta';
     $status = $res['status'] ?? 0;
@@ -192,11 +226,11 @@ function pqAccountsEnsureBucket(): bool {
     static $ensured = null;
     if ($ensured !== null) return $ensured;
     $bucket = pqAccountsBucket();
-    $get = supabaseRequest('storage/v1/bucket/' . rawurlencode($bucket), ['method' => 'GET', 'use_secret' => true]);
+    $get = pqAccountsSupabaseRequest('GET', 'storage/v1/bucket/' . rawurlencode($bucket));
     if (!empty($get['ok'])) return $ensured = true;
-    $create = supabaseRequest('storage/v1/bucket', ['method' => 'POST', 'use_secret' => true, 'body' => [
+    $create = pqAccountsSupabaseRequest('POST', 'storage/v1/bucket', [
         'id' => $bucket, 'name' => $bucket, 'public' => false, 'file_size_limit' => 1048576,
-    ]]);
+    ]);
     $ok = !empty($create['ok']) || ($create['status'] ?? 0) === 409;
     if (!$ok) error_log('pq-accounts: ensure bucket "' . $bucket . '" failed — ' . pqAccountsDescribeFailure($create));
     return $ensured = $ok;
@@ -207,10 +241,10 @@ function pqAccountsAtomicWrite(string $path, string $json): bool {
     if (!pqAccountsEnsureBucket()) return false;
     $bucket = pqAccountsBucket();
     $objectPath = ltrim(str_replace('\\', '/', $path), '/');
-    $opts = ['method' => 'POST', 'use_secret' => true, 'content_type' => 'application/json', 'headers' => ['x-upsert: true'], 'body' => $json, 'timeout' => 15];
-    $res = supabaseRequest('storage/v1/object/' . rawurlencode($bucket) . '/' . $objectPath, $opts);
+    $objectUrl = 'storage/v1/object/' . rawurlencode($bucket) . '/' . $objectPath;
+    $res = pqAccountsSupabaseRequest('POST', $objectUrl, $json, 'application/json', false, ['x-upsert: true']);
     if (empty($res['ok']) && in_array(($res['status'] ?? 0), [400, 409], true)) {
-        $res = supabaseRequest('storage/v1/object/' . rawurlencode($bucket) . '/' . $objectPath, ['method' => 'PUT'] + $opts);
+        $res = pqAccountsSupabaseRequest('PUT', $objectUrl, $json, 'application/json', false, ['x-upsert: true']);
     }
     if (empty($res['ok'])) error_log('pq-accounts: write "' . $objectPath . '" failed — ' . pqAccountsDescribeFailure($res));
     return !empty($res['ok']);
@@ -222,15 +256,14 @@ function pqAccountsAtomicWrite(string $path, string $json): bool {
  * Returns '' when storage is reachable and working.
  */
 function pqAccountsStorageDiagnose(): string {
-    $cfg = supabaseConfig();
-    if (!$cfg['configured']) return 'Supabase no está configurado en el servidor (falta SUPABASE_URL o las llaves de API).';
-    if ($cfg['secret_key'] === '') return 'Falta la llave de servicio de Supabase (SUPABASE_SECRET_KEY / SUPABASE_SERVICE_ROLE_KEY) en el servidor: la llave pública no alcanza para crear el bucket de almacenamiento.';
+    if (hashcodAuthConfig()['url'] === '') return 'Falta configurar HASHCOD_AUTH_SUPABASE_URL (o SUPABASE_URL) en el servidor.';
+    if (hashcodAuthAdminKey() === '') return 'Falta la llave de servicio (HASHCOD_AUTH_SUPABASE_SERVICE_KEY) en el servidor: la llave pública de Auth no alcanza para crear el bucket de almacenamiento.';
     $bucket = pqAccountsBucket();
-    $get = supabaseRequest('storage/v1/bucket/' . rawurlencode($bucket), ['method' => 'GET', 'use_secret' => true]);
+    $get = pqAccountsSupabaseRequest('GET', 'storage/v1/bucket/' . rawurlencode($bucket));
     if (!empty($get['ok'])) return '';
-    $create = supabaseRequest('storage/v1/bucket', ['method' => 'POST', 'use_secret' => true, 'body' => [
+    $create = pqAccountsSupabaseRequest('POST', 'storage/v1/bucket', [
         'id' => $bucket, 'name' => $bucket, 'public' => false, 'file_size_limit' => 1048576,
-    ]]);
+    ]);
     if (!empty($create['ok']) || ($create['status'] ?? 0) === 409) return '';
     return 'No se pudo preparar el bucket "' . $bucket . '" de Supabase Storage — ' . pqAccountsDescribeFailure($create);
 }
@@ -238,9 +271,7 @@ function pqAccountsStorageDiagnose(): string {
 function pqAccountsReadJson(string $path): ?array {
     $bucket = pqAccountsBucket();
     $objectPath = ltrim(str_replace('\\', '/', $path), '/');
-    $res = supabaseRequest('storage/v1/object/' . rawurlencode($bucket) . '/' . $objectPath, [
-        'method' => 'GET', 'use_secret' => true, 'content_type' => '', 'raw_response' => true, 'timeout' => 15,
-    ]);
+    $res = pqAccountsSupabaseRequest('GET', 'storage/v1/object/' . rawurlencode($bucket) . '/' . $objectPath, null, '', true);
     if (empty($res['ok']) || $res['raw'] === null || $res['raw'] === '') return null;
     $d = json_decode((string)$res['raw'], true);
     return is_array($d) ? $d : null;

@@ -211,7 +211,6 @@ See `MAGPIE.md` for transport adaptations and browser limitations.
 
 The workspace career section adapts the Career 4 source supplied by the owner and its live preview at https://ui.watermelon.sh/block/career-4. It retains the example copy, job metadata and list/filter design. The implementation uses scoped CSS and the existing React, Radix Select and Lucide packages, with no new runtime dependency or external service. Sample Apply actions retain the provided confirmation alert; the footer restores the full list.
 
-
 ## Markdown editing tools
 
 - markdownlint / mdl 0.18.1, https://github.com/markdownlint/markdownlint — MIT; original notice in `tools/markdown-edit/ruby/MARKDOWNLINT-LICENSE`.
@@ -250,3 +249,5 @@ The workspace career section adapts the Career 4 source supplied by the owner an
 
 **OpenDesign** — https://github.com/nexu-io/open-design, Apache-2.0, reviewed original revision `c6bb5a8b8190e17b7e9c546c731814ffe10d4f67` (0.25.1). Original `apps/web/public/brand-icon.svg` is retained unchanged in `components/open-design/icon.svg`; `OpenDesignIcon.jsx` preserves its SVG path/viewBox and original inherited `currentColor` behavior. Full license: `components/open-design/LICENSE.txt` and `open-design-build/LICENSE`. The original application runs on a separate user-owned instance; Hashcod's connector does not replace its interface or backend. `open-design-build/` contains installation helpers and provenance; the build uses immutable upstream source. Upstream skills/templates retain their own licenses. No root NOTICE file exists at the reviewed revision. No affiliation, paid credits or hosted service is implied.
 
+## TwinDesk (Toolbook slot 4-2)
+- **TwinDesk** (GNU GPL-3.0, https://github.com/InukaAsith/TwinDesk): the idea of pairing a phone to a computer for remote screen/input control comes from TwinDesk; `TwinDeskTool.jsx`/`TwinDeskIcon.jsx`, `twindesk-lib.php`/`twindesk-api.php`/`twindesk-pair-page.php` and the `twindesk-android/` Kotlin project skeleton are an original implementation against this platform's own pairing protocol and Android APIs — no TwinDesk code is copied or vendored, so the GPL does not apply to any of it. The icon used for this tool was supplied by the platform owner, not taken from TwinDesk's own assets.

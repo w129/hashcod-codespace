@@ -32,6 +32,7 @@ import DiagramTool from './DiagramTool';
 import AnatomyTool from './AnatomyTool';
 import OpenCodeTool from './OpenCodeTool';
 import OpenDesignTool from './OpenDesignTool';
+import TwinDeskTool from './TwinDeskTool';
 import BackendTool from './BackendTool';
 import DrawdbTool from './DrawdbTool';
 import PackTool from './PackTool';
@@ -1672,6 +1673,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
   const [anatomyOpen, setAnatomyOpen] = useState(false);
   const [openDesignOpen, setOpenDesignOpen] = useState(false);
   const [opencodeOpen, setOpencodeOpen] = useState(false);
+  const [twindeskOpen, setTwindeskOpen] = useState(false);
   const [backendOpen, setBackendOpen] = useState(false);
   const [drawdbOpen, setDrawdbOpen] = useState(false);
   const [packOpen, setPackOpen] = useState(false);
@@ -1702,6 +1704,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
     const openOcr = () => setOcrOpen(true);
     const openWc = () => setWcOpen(true);
     const openOpencode = () => setOpencodeOpen(true);
+    const openTwindesk = () => setTwindeskOpen(true);
     window.addEventListener("hashcod:notebook-open", openNotebook);
     window.addEventListener("hashcod:diagrams-open", openDiagrams);
     window.addEventListener("hashcod:anatomy-open", openAnatomy);
@@ -1715,7 +1718,8 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
     window.addEventListener("hashcod:ocr-open", openOcr);
     window.addEventListener("hashcod:wordcraft-open", openWc);
     window.addEventListener("hashcod:opencode-open", openOpencode);
-    return () => { window.removeEventListener("hashcod:open-design-open", openDesign); window.removeEventListener("hashcod:opencode-open", openOpencode); window.removeEventListener("hashcod:wordcraft-open", openWc); window.removeEventListener("hashcod:ocr-open", openOcr); window.removeEventListener("hashcod:builder-open", openBuilder); window.removeEventListener("hashcod:bash-open", openBash); window.removeEventListener("hashcod:pi-open", openPi); window.removeEventListener("hashcod:pack-open", openPack); window.removeEventListener("hashcod:drawdb-open", openDrawdb); window.removeEventListener("hashcod:notebook-open", openNotebook); window.removeEventListener("hashcod:diagrams-open", openDiagrams); window.removeEventListener("hashcod:anatomy-open", openAnatomy); window.removeEventListener("hashcod:backend-open", openBackend); };
+    window.addEventListener("hashcod:twindesk-open", openTwindesk);
+    return () => { window.removeEventListener("hashcod:twindesk-open", openTwindesk); window.removeEventListener("hashcod:open-design-open", openDesign); window.removeEventListener("hashcod:opencode-open", openOpencode); window.removeEventListener("hashcod:wordcraft-open", openWc); window.removeEventListener("hashcod:ocr-open", openOcr); window.removeEventListener("hashcod:builder-open", openBuilder); window.removeEventListener("hashcod:bash-open", openBash); window.removeEventListener("hashcod:pi-open", openPi); window.removeEventListener("hashcod:pack-open", openPack); window.removeEventListener("hashcod:drawdb-open", openDrawdb); window.removeEventListener("hashcod:notebook-open", openNotebook); window.removeEventListener("hashcod:diagrams-open", openDiagrams); window.removeEventListener("hashcod:anatomy-open", openAnatomy); window.removeEventListener("hashcod:backend-open", openBackend); };
   }, []);
 
   const refresh = async () => {
@@ -2150,6 +2154,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       {anatomyOpen && <AnatomyTool onClose={() => setAnatomyOpen(false)} />}
       {openDesignOpen && <OpenDesignTool onClose={() => setOpenDesignOpen(false)} />}
       {opencodeOpen && <OpenCodeTool onClose={() => setOpencodeOpen(false)} />}
+      {twindeskOpen && <TwinDeskTool onClose={() => setTwindeskOpen(false)} />}
       {piOpen && <PiTool onClose={() => setPiOpen(false)} />}
       {bashOpen && <BashTool onClose={() => setBashOpen(false)} />}
       {builderOpen && <BuilderTool onClose={() => setBuilderOpen(false)} />}
@@ -2228,7 +2233,8 @@ function CenterWorkspaceEmptyState() {
     window.addEventListener("hashcod:open-design-open", needPro);
     window.addEventListener("hashcod:backend-open", needPro);
     window.addEventListener("hashcod:pack-open", needPro);
-    return () => { window.removeEventListener("hashcod:open-design-open", needPro); window.removeEventListener("hashcod:pack-open", needPro); window.removeEventListener("hashcod:notebook-open", needPro); window.removeEventListener("hashcod:diagrams-open", needPro); window.removeEventListener("hashcod:anatomy-open", needPro); window.removeEventListener("hashcod:backend-open", needPro); };
+    window.addEventListener("hashcod:twindesk-open", needPro);
+    return () => { window.removeEventListener("hashcod:twindesk-open", needPro); window.removeEventListener("hashcod:open-design-open", needPro); window.removeEventListener("hashcod:pack-open", needPro); window.removeEventListener("hashcod:notebook-open", needPro); window.removeEventListener("hashcod:diagrams-open", needPro); window.removeEventListener("hashcod:anatomy-open", needPro); window.removeEventListener("hashcod:backend-open", needPro); };
   }, [tools]);
 
   return (

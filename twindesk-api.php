@@ -37,7 +37,7 @@ if ($action === 'issue' || $action === 'status') {
     $uid = (string)$session['uid'];
 
     if ($action === 'issue') {
-        $r = securityRateAllowSliding('twindesk-issue', 20, 600, $uid);
+        $r = securityRateAllowSliding('twindesk-issue', 120, 600, $uid);
         if (empty($r['allowed'])) hcsJson(['ok' => false, 'error' => 'Demasiados intentos. Espera unos minutos.'], 429);
         $origin = (mldsaHttps() ? 'https://' : 'http://') . mldsaHost();
         hcsJson(['ok' => true] + twindeskIssuePairing($uid, $origin));

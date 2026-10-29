@@ -9,6 +9,13 @@ declare(strict_types=1);
  */
 const APP_INSTALLER_APPS = [
     [
+        'id' => 'hashcod-command',
+        'name' => 'Hashcod Command',
+        'description' => 'La herramienta Hatch (editor de código) de la plataforma, en una app para tu teléfono.',
+        'apkPath' => __DIR__ . '/hashcod-command-android/dist/hashcod-command-debug.apk',
+        'filename' => 'HashcodCommand.apk',
+    ],
+    [
         'id' => 'twindesk',
         'name' => 'TwinDesk',
         'description' => 'Conecta tu teléfono a Hashcod Codespace: ves y controlás su pantalla desde la plataforma.',

@@ -365,6 +365,17 @@ function DownloadIcon() {
   );
 }
 
+// Shown instead of DownloadIcon only inside the Hashcod Command Android app (hashcod-command-android/),
+// whose MainActivity.kt exposes window.HashcodCommandApp.downloadCode(filename, code) — a plain
+// WebView blob <a download> click does nothing without a native bridge like that one.
+function AppDownloadIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M13 13h2.559L12.4 16.583a1.18 1.18 0 0 1-1.8 0L7.441 13H10V9h3zm11 1.295C24 18.544 20.544 22 16.295 22H5.318C2.385 22 0 19.4 0 16.204c0-1.646.787-3.287 2.065-4.417A9 9 0 0 1 2 10.75C2 5.925 5.925 2 10.75 2c3.366 0 6.439 1.967 7.883 4.968C21.787 7.974 24 10.936 24 14.295m-3 0c0-2.216-1.581-4.147-3.76-4.594l-.815-.167-.29-.781A5.77 5.77 0 0 0 10.75 5 5.757 5.757 0 0 0 5 10.75c0 .431.055.881.164 1.337l.253 1.062-.933.566C3.596 14.255 3 15.255 3 16.203c0 1.542 1.04 2.796 2.318 2.796h10.977A4.71 4.71 0 0 0 21 14.294Z" />
+    </svg>
+  );
+}
+
 function CopyIcon({ checked }) {
   if (checked) {
     return (
@@ -730,7 +741,12 @@ function CodePane({
     copyTimerRef.current = window.setTimeout(() => setCopied(false), 1400);
   };
 
+  // The Hashcod Command Android app injects this bridge (see hashcod-command-android/MainActivity.kt);
+  // its WebView can't complete a blob <a download> click on its own.
+  const inHashcodCommandApp = typeof window !== "undefined" && typeof window.HashcodCommandApp?.downloadCode === "function";
+
   const downloadCode = () => {
+    if (inHashcodCommandApp) { window.HashcodCommandApp.downloadCode(filename, code); return; }
     const blob = new Blob([code], { type: "text/plain" });
     const link = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: filename });
     document.body.appendChild(link);
@@ -777,7 +793,7 @@ function CodePane({
             title={`Download ${filename}`}
             onClick={downloadCode}
           >
-            <DownloadIcon />
+            {inHashcodCommandApp ? <AppDownloadIcon /> : <DownloadIcon />}
           </button>
           <button
             id={copyId}
@@ -2193,6 +2209,15 @@ function CenterWorkspaceEmptyState() {
   }, []);
   const requirePaid = action => { if (pro) action(); else window.dispatchEvent(new CustomEvent('hashcod:pro-required')); };
   const [hatchOpen, setHatchOpen] = useState(false);
+  // The Hashcod Command Android app (hashcod-command-android/) loads this same page with
+  // ?hatch=1 so it opens straight into the Hatch tool instead of landing on the empty workspace.
+  // Waits for `pro` (real subscription status, loaded async) before acting — a non-Pro account
+  // just sees the normal "Activá Hashcod Pro" prompt the rest of this page already renders.
+  useEffect(() => {
+    if (typeof window === 'undefined' || !pro) return;
+    if (new URLSearchParams(window.location.search).get('hatch') !== '1') return;
+    setHatchOpen(true);
+  }, [pro]);
   const [tokenizationOpen, setTokenizationOpen] = useState(false);
   const [reviewOpen, setReviewOpen] = useState(false);
   const [skillChatOpen, setSkillChatOpen] = useState(false);

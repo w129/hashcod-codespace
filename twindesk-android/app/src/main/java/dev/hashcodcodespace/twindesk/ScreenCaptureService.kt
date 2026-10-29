@@ -75,6 +75,10 @@ class ScreenCaptureService : Service() {
     private var signaling: SignalingClient? = null
     private var since = 0L
     @Volatile private var running = false
+    // Set by stopCall() before it interrupts the executor thread, so the InterruptedException that
+    // naturally follows (from Thread.sleep in the polling loops) doesn't overwrite the real reason
+    // with a misleading "InterruptedException" notification.
+    @Volatile private var stopReason: String? = null
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -136,8 +140,11 @@ class ScreenCaptureService : Service() {
             // crash here is exactly what makes Android report that service as "not working
             // correctly" even though its own code never ran. Fail this call instead.
             Log.e(TAG, "startCall failed", e)
-            updateNotification("TwinDesk: no se pudo conectar (${e.message ?: e::class.simpleName})")
-            stopCall()
+            // stopReason already set means this exception is just the expected side effect of an
+            // intentional stopCall() (it interrupts this thread's Thread.sleep) — that call already
+            // posted the real reason; don't clobber it with the interrupt's own generic message.
+            if (stopReason == null) updateNotification("TwinDesk: no se pudo conectar (${e.message ?: e::class.simpleName})")
+            stopCall(null)
         }
     }
 
@@ -161,7 +168,7 @@ class ScreenCaptureService : Service() {
         // MediaProjection lifecycle rules, a plausible source of instability. Let the capturer own it.
         val videoSource = factory.createVideoSource(/* isScreencast = */ true)
         val screenCapturer = ScreenCapturerAndroid(resultData, object : MediaProjection.Callback() {
-            override fun onStop() { Log.i(TAG, "Screen capture stopped by the system."); stopCall() }
+            override fun onStop() { stopCall("TwinDesk: el sistema detuvo la grabación de pantalla.") }
         })
         capturer = screenCapturer
         val helper = SurfaceTextureHelper.create("TwinDeskCapture", eglBase.eglBaseContext)
@@ -204,7 +211,8 @@ class ScreenCaptureService : Service() {
             }
             override fun onConnectionChange(newState: PeerConnection.PeerConnectionState) {
                 Log.i(TAG, "Connection state: $newState")
-                if (newState == PeerConnection.PeerConnectionState.FAILED || newState == PeerConnection.PeerConnectionState.CLOSED) stopCall()
+                if (newState == PeerConnection.PeerConnectionState.FAILED) stopCall("TwinDesk: la conexión con el navegador falló (sin ruta directa — puede faltar un servidor TURN).")
+                else if (newState == PeerConnection.PeerConnectionState.CLOSED) stopCall("TwinDesk: la conexión con el navegador se cerró.")
             }
             override fun onIceConnectionChange(newState: PeerConnection.IceConnectionState) {}
             override fun onStandardizedIceConnectionChange(newState: PeerConnection.IceConnectionState) {}
@@ -215,7 +223,7 @@ class ScreenCaptureService : Service() {
             override fun onRemoveStream(stream: MediaStream) {}
             override fun onRenegotiationNeeded() {}
             override fun onAddTrack(receiver: RtpReceiver, mediaStreams: Array<out MediaStream>) {}
-        }) ?: run { Log.e(TAG, "createPeerConnection returned null"); stopCall(); return }
+        }) ?: run { stopCall("TwinDesk: no se pudo crear la conexión WebRTC."); return }
         peerConnection = pc
 
         pc.addTrack(videoTrack, listOf("twindesk-stream"))
@@ -296,7 +304,9 @@ class ScreenCaptureService : Service() {
         } catch (e: Exception) { Log.w(TAG, "Bad remote message: $raw", e) }
     }
 
-    private fun stopCall() {
+    /** [reason] is shown in the notification when given; null means "already reported" or "normal teardown". */
+    private fun stopCall(reason: String?) {
+        if (reason != null) { stopReason = reason; updateNotification(reason) }
         running = false
         stopSelf()
     }

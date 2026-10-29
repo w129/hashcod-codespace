@@ -5,9 +5,10 @@ declare(strict_types=1);
  * platform-period/account gate) since the phone scanning it has no Hashcod session of its own yet —
  * the code itself is what ties this visit back to an account, and it reveals nothing about that account.
  *
- * The Android companion app does not exist yet (see twindesk-android/): today this page is honest about
- * that — it does not offer a download that would 404, and a future release only has to add the "Abrir
- * en la app" / download links here without changing the QR, the pairing code, or this route.
+ * The Android companion app (see twindesk-android/) is built and committed at
+ * twindesk-android/dist/twindesk-debug.apk, served at /twindesk/app.apk (twindesk-download.php).
+ * Re-opening this same URL once the app is installed hands off to it directly via Android App
+ * Links (see /.well-known/assetlinks.json in router.php) instead of staying in the browser.
  */
 define('HCS_LIBRARY_ONLY', true);
 require_once __DIR__ . '/hashcod-shared-cloud.php';
@@ -42,6 +43,15 @@ header("Content-Security-Policy: default-src 'none'; img-src 'self'; style-src '
   .pill { display: inline-block; margin-top: 8px; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; }
   .pill--ok { background: #dcfce7; color: #166534; }
   .pill--bad { background: #fee2e2; color: #991b1b; }
+  .btn { display: block; margin-top: 14px; padding: 12px 16px; border-radius: 10px; font-size: 14px; font-weight: 600;
+    text-decoration: none; }
+  .btn--primary { background: #141413; color: #fff; }
+  .btn--ghost { background: #f1f5f9; color: #171717; margin-top: 8px; }
+  .steps { counter-reset: step; text-align: left; margin: 14px 0 0; padding: 0; list-style: none; font-size: 13px; color: #475569; }
+  .steps li { margin-bottom: 6px; padding-left: 20px; position: relative; }
+  .steps li::before { content: counter(step); counter-increment: step; position: absolute; left: 0; top: 0;
+    width: 15px; height: 15px; border-radius: 50%; background: #e2e8f0; color: #334155; font-size: 10px;
+    font-weight: 700; display: grid; place-items: center; }
 </style>
 </head>
 <body>
@@ -51,8 +61,15 @@ header("Content-Security-Policy: default-src 'none'; img-src 'self'; style-src '
     </div>
     <?php if ($valid): ?>
       <h1>Conectar este teléfono</h1>
-      <p>Este código es válido. La app de TwinDesk para Android todavía está en construcción — cuando esté lista, abrí este mismo enlace (o escaneá el código de nuevo) desde el teléfono y la instalación se completa sola, pidiéndote solo los permisos que Android exige.</p>
-      <span class="pill pill--ok">Código activo</span>
+      <p>Este código es válido. Instalá la app de TwinDesk y seguí estos pasos:</p>
+      <ol class="steps">
+        <li>Descargá e instalá la app (Android puede pedirte permitir "instalar apps desconocidas" la primera vez).</li>
+        <li>Abrila y tocá «Habilitar control desde Hashcod Codespace» (Accesibilidad).</li>
+        <li>Volvé a la app y tocá «Compartir pantalla y conectar» — vas a ver tu pantalla en la plataforma.</li>
+      </ol>
+      <a class="btn btn--primary" href="/twindesk/app.apk">Descargar la app (Android)</a>
+      <a class="btn btn--ghost" href="<?= htmlspecialchars('https://hashcodcodespace.dev/twindesk/pair/' . $code, ENT_QUOTES) ?>">Ya la instalé: abrir en la app</a>
+      <span class="pill pill--ok" style="margin-top:14px;">Código activo</span>
     <?php else: ?>
       <h1>Código vencido</h1>
       <p>Este código de emparejamiento ya no es válido (duran unos minutos). Volvé a la pestaña «TwinDesk» en Hashcod Codespace y generá uno nuevo.</p>

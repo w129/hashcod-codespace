@@ -210,3 +210,6 @@ See `MAGPIE.md` for transport adaptations and browser limitations.
 ## Watermelon UI — Career 4
 
 The workspace career section adapts the Career 4 source supplied by the owner and its live preview at https://ui.watermelon.sh/block/career-4. It retains the example copy, job metadata and list/filter design. The implementation uses scoped CSS and the existing React, Radix Select and Lucide packages, with no new runtime dependency or external service. Sample Apply actions retain the provided confirmation alert; the footer restores the full list.
+
+## TwinDesk (Toolbook slot 4-1)
+- **TwinDesk** (GNU GPL-3.0, https://github.com/InukaAsith/TwinDesk): the idea of pairing a phone to a computer for remote screen/input control comes from TwinDesk; `TwinDeskTool.jsx`/`TwinDeskIcon.jsx`, `twindesk-lib.php`/`twindesk-api.php`/`twindesk-pair-page.php` and the `twindesk-android/` Kotlin project skeleton are an original implementation against this platform's own pairing protocol and Android APIs — no TwinDesk code is copied or vendored, so the GPL does not apply to any of it. The icon used for this tool was supplied by the platform owner, not taken from TwinDesk's own assets.

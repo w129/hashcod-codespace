@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">TwinDesk</string>
+    <string name="accessibility_service_description">Permite que Hashcod Codespace vea y controle la pantalla de este teléfono una vez que lo emparejás desde la plataforma.</string>
+</resources>

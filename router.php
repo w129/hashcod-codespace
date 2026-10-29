@@ -239,6 +239,11 @@ if ($bootstrapSyncPath === '/api/device-usage') {
     require __DIR__ . '/device-usage.php';
     exit;
 }
+// TwinDesk pairing (issue/status): signed-in accounts only, checked inside the controller.
+if ($bootstrapSyncPath === '/api/twindesk') {
+    require __DIR__ . '/twindesk-api.php';
+    exit;
+}
 
 // Old public landing bookmarks must reach the same rendered document in
 // desktop/PHP as Railway. Normalize only these exact aliases; all other PHP
@@ -525,6 +530,14 @@ if (preg_match('~^/docs(?:/([a-z0-9-]{1,60}))?/?$~', $uri, $docsMatch)) {
     header('X-Content-Type-Options: nosniff');
     header('Referrer-Policy: strict-origin-when-cross-origin');
     if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'HEAD') readfile($docsPage);
+    exit;
+}
+
+// TwinDesk pairing landing page: what the QR code points to on the phone. Public (no platform-period
+// gate) on purpose — a visitor who got here from someone else's QR without the code just sees "expired".
+if (preg_match('~^/twindesk/pair/([A-Za-z0-9_-]{1,64})/?$~', $uri, $twindeskMatch)) {
+    $_SERVER['TWINDESK_PAIR_CODE'] = $twindeskMatch[1];
+    require __DIR__ . '/twindesk-pair-page.php';
     exit;
 }
 

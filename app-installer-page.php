@@ -44,7 +44,7 @@ header("Content-Security-Policy: default-src 'none'; img-src 'self'; style-src '
 <body>
   <div class="card">
     <div class="mark" aria-hidden="true">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M15 7V0H5a3 3 0 0 0-3 3v21h20V7zm-1.594 12.417c-.388.388-.897.581-1.406.581s-1.019-.193-1.406-.581l-3.299-3.299 1.414-1.414L11 16.995v-5.997h2v6.008l2.291-2.302 1.414 1.414zM21.414 5H17V.586z"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M14 7.015V.474a7 7 0 0 1 2.465 1.59l3.484 3.486a6.95 6.95 0 0 1 1.591 2.464H15c-.552 0-1-.449-1-1Zm7.976 3H15c-1.654 0-3-1.346-3-3V.038c-.161-.011-.322-.024-.485-.024H7a5.007 5.007 0 0 0-5 5.001v14c0 2.757 2.243 5 5 5h10c2.757 0 5-2.243 5-5V10.5c0-.163-.013-.324-.024-.485m-6.269 8.506-1.613 1.614c-.577.577-1.336.866-2.094.866s-1.517-.289-2.094-.866l-1.613-1.614a.999.999 0 1 1 1.414-1.414L11 18.4v-4.398a1 1 0 1 1 2 0V18.4l1.293-1.293a.999.999 0 1 1 1.414 1.414"/></svg>
     </div>
     <h1>Apps de Hashcod Codespace</h1>
     <p class="lead">Instalá estas apps en tu teléfono. Android puede pedirte permitir "instalar apps desconocidas" la primera vez.</p>

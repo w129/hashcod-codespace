@@ -15,6 +15,19 @@ import './twindesk-tool.css';
 const POLL_MS = 3000;
 const SIGNAL_POLL_MS = 1000;
 const ICE_SERVERS = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }];
+// Reopening the Toolbook panel used to call action=issue on every mount, silently handing out a
+// brand-new code even while the one already on screen (and maybe mid-install on someone's phone)
+// was still perfectly valid — the phone would then claim a code this tab had already abandoned.
+// Cache the active code per-tab so reopening the panel resumes it instead of orphaning it.
+const PAIR_CACHE_KEY = 'hashcod-twindesk-pair-v1';
+function readCachedPair() {
+  try {
+    const data = JSON.parse(sessionStorage.getItem(PAIR_CACHE_KEY) || 'null');
+    if (!data || typeof data.code !== 'string' || typeof data.expiresAt !== 'number' || data.expiresAt <= Date.now()) return null;
+    return data;
+  } catch { return null; }
+}
+function writeCachedPair(data) { try { sessionStorage.setItem(PAIR_CACHE_KEY, JSON.stringify(data)); } catch { /* storage unavailable */ } }
 
 async function call(url, options) {
   const response = await fetch(url, { credentials: 'same-origin', cache: 'no-store', ...options });
@@ -49,7 +62,9 @@ export default function TwinDeskTool({ onClose }) {
     try {
       const data = await call('/api/twindesk?action=issue');
       if (!alive.current) return;
-      setPair({ status: 'ready', code: data.code, pairUrl: data.pairUrl, expiresAt: Date.now() + (data.expiresIn || 300) * 1000, error: '' });
+      const next = { code: data.code, pairUrl: data.pairUrl, expiresAt: Date.now() + (data.expiresIn || 300) * 1000 };
+      writeCachedPair(next);
+      setPair({ status: 'ready', ...next, error: '' });
     } catch (e) { if (alive.current) setPair(s => ({ ...s, status: 'error', error: e?.message || 'No se pudo generar el código.' })); }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -64,7 +79,9 @@ export default function TwinDeskTool({ onClose }) {
 
   useEffect(() => {
     alive.current = true;
-    issue();
+    const cached = readCachedPair();
+    if (cached) setPair({ status: 'ready', ...cached, error: '' });
+    else issue();
     const previous = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const onKey = event => { if (event.key === 'Escape') onClose(); };

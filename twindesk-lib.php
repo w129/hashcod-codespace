@@ -18,7 +18,9 @@ declare(strict_types=1);
  */
 require_once __DIR__ . '/shared-state.php';
 
-const TWINDESK_PAIR_TTL = 300;            // a code must be claimed within 5 minutes
+const TWINDESK_PAIR_TTL = 1200;           // a code must be claimed within 20 minutes — real headroom for a
+                                           // first-time Android install (Play Protect, restricted settings,
+                                           // Accessibility) before the browser silently moves on to a new code
 const TWINDESK_SESSION_TTL = 1800;        // a claimed session idles out after 30 minutes of no signaling
 const TWINDESK_PAIR_CODE_BYTES = 16;
 const TWINDESK_DEVICE_TOKEN_BYTES = 24;

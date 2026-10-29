@@ -44,7 +44,7 @@ class MainActivity : AppCompatActivity() {
         private const val KEY_CODE = "code"
         private const val KEY_BASE_URL = "base_url"
         private const val KEY_SAVED_AT = "saved_at"
-        private const val TWINDESK_PAIR_TTL_MS = 300_000L
+        private const val TWINDESK_PAIR_TTL_MS = 1_200_000L
     }
 
     private val screenCaptureLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->

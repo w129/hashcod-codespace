@@ -1,45 +1,66 @@
 # Hashcod Command for Android
 
-A thin WebView wrapper around `https://hashcodcodespace.dev/?hatch=1` — the first entry in
-`app-installer-lib.php`'s registry, distributed via the "Instalador APK" Toolbook tool. It opens
-straight into the "Hashcod Command" tool (Hatch: the multi-language code editor with its 38 panes).
+Full native rebuild of the "Hashcod Command" tool (Hatch: 38 code panes — 6 core editors +
+32 extra-language tablets) as a standalone Android app, registered in `app-installer-lib.php`'s
+Instalador APK listing. This replaces an earlier WebView-wrapper version of the same app.
 
-## Status: builds and installs; confirmed serving real APK bytes through the install page
+## Status: builds; all 38 panes present; not yet run on a real device
 
-`assembleDebug` succeeds and the committed APK (`dist/hashcod-command-debug.apk`) is served at
-`/instalador-apk/descargar?app=hashcod-command`. Not yet confirmed on a physical device — no
-emulator or phone has opened it in this cloud sandbox.
+`assembleDebug` succeeds, `HatchPanes.ALL` holds all 38 panes (verified by count), and the
+committed APK (`dist/hashcod-command-debug.apk`) is served at
+`/instalador-apk/descargar?app=hashcod-command`. No physical device or emulator has opened it in
+this cloud sandbox — that's the real test still outstanding.
 
-## Why a WebView instead of a native rebuild
+## Architecture
 
-Hatch is a large, actively-changing React component (38 code panes, a Python runtime, a shared
-diff/run-command bus). Rebuilding that natively would mean maintaining two copies of the same
-feature forever. Loading the real page instead means every button works exactly as it does in a
-browser, automatically, with zero duplicated logic — the only thing a WebView can't do on its own
-is a true file save, which is the one piece this app actually implements.
+- **Data**: `HatchPanes.kt` and `LangSyntax.kt` are generated from the web platform's own source
+  (`center-empty-state-build/entry.jsx`'s `DEFAULT_*_HATCH_CODE` constants,
+  `hatch-extra-languages-data.js`, `hatch-language-syntax.js`) — same 38 panes, same starting
+  code, same filenames, same per-language comment/string/keyword/type rules.
+- **Highlighting** (`SyntaxHighlighter.kt`): one data-driven regex tokenizer built from each
+  language's `LangSyntax` config (comments, strings, keywords, types, numbers), applied as
+  `ForegroundColorSpan`s on every text change — the same approach as the web's
+  `hatch-language-syntax.js`/`tokenizeToParts`, not 38 hand-written grammars. Not pixel-identical
+  to the web's colors, but a real, working highlighter for every pane.
+- **Run** (`HatchRunCommand.kt`): generated from `hatch-run-command.js` — the same runnable shell
+  command per language (write the code to its filename, then the right interpreter/compiler). The
+  web shows it in 4 package-manager tabs; here it's the one representative command in a dialog
+  with a copy button.
+- **Share**: `HatchShareClient.kt` calls the real `/api/hatch-share` endpoint (same contract as
+  `HatchShareDialog.jsx`) — needs Hashcod Pro, exactly like the web version.
+- **Download**: `DownloadHelper.kt` writes a pane's code to `MediaStore.Downloads` (API 29+, no
+  runtime permission needed), with the user-supplied cloud-download icon on its button.
+- **Copy**: `ClipboardManager`, same as every other Android app.
 
-## The one real native piece: downloading a pane's code to the phone
+## The one WebView in this app: login
 
-A WebView's blob `<a download>` click (what `CodePane.downloadCode()` in `entry.jsx` normally
-does) silently does nothing without a `DownloadListener` and scoped-storage code on the Android
-side — so `MainActivity.kt` injects `window.HashcodCommandApp.downloadCode(filename, code)` as a
-JS bridge, and `CodePane` detects its presence (`inHashcodCommandApp` in `entry.jsx`) to swap in
-that bridge call (and the user-supplied cloud-download icon) in place of the normal blob download.
-The bridge writes to `MediaStore.Downloads` (API 29+, no runtime permission needed) and shows a
-Toast with the saved filename.
+Real account login needs Cloudflare Turnstile, which only works inside a browser context — there
+is no clean way to produce a valid token from pure native code without embedding Cloudflare's own
+SDK (a whole separate integration). `LoginActivity` loads the platform's real homepage in a
+WebView, lets the existing, already-correct login flow run completely unmodified (Turnstile
+renders fine, same as any browser), and polls `/api/platform-auth?action=session` from inside the
+page until it reports a signed-in session. At that point it imports the cookies the WebView
+captured into a native `java.net.CookieManager` (`NetworkClient.importWebViewCookies()`) and hands
+off to the fully-native `MainActivity` — nothing past login touches a WebView again.
 
-## Everything else
+### Why a native `Origin` header, not spoofed `Sec-Fetch-Site`
 
-Cookies, `localStorage`/`sessionStorage`, and JS are all enabled in the WebView, so signing in,
-staying signed in, and every other Hatch button (Run, Share, Copy, the plain browser-style
-Download for the normal web/desktop experience) work unmodified — because they're the exact same
-code path as the website.
+router.php's API guards (`mldsaOriginAllowed()`) accept either a same-origin `Origin` header or a
+browser-set `Sec-Fetch-Site: same-origin`/`same-site`. The latter is a "forbidden" header real
+browsers refuse to let script set — spoofing it from native code would mean deliberately defeating
+a security control rather than working within it. `NetworkClient` instead sets
+`Origin: https://hashcodcodespace.dev` on every request, which is an ordinary header any HTTP
+client is free to set and is exactly what a legitimate same-origin request (browser or this
+first-party app) presents.
 
 ## What's still missing
 
-- **No real-device test.** Build success only; no confirmation the WebView actually renders Hatch
-  correctly, that cookies persist across app restarts, or that the download bridge produces a
-  usable file on a real phone's Downloads app.
-- **No offline/error-state polish beyond a basic "reintentar" button.**
-- **Release signing.** Debug-signed, same as `twindesk-android/` — fine for sideloading via the
-  Instalador APK link, not for a Play Store release.
+- **No real-device test.** Build success and a pane count only.
+- **Pro-gating UX is minimal.** A non-Pro account sees a plain "needs Hashcod Pro" screen with a
+  retry button, not the richer upsell the web version shows.
+- **Highlighting is a generic engine, not per-language grammars** — functional, not
+  feature-for-feature identical to a real syntax-aware editor (no bracket matching, no
+  autocomplete, no language server).
+- **The share dialog has no diff viewer** (the web version's `DiffViewer` showing old vs. new
+  code) — just the create/copy-link flow, which is the share feature's actual function.
+- **Release signing.** Debug-signed, same as `twindesk-android/`.

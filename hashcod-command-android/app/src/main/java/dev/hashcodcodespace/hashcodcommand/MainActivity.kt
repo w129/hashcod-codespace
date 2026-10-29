@@ -1,164 +1,187 @@
 package dev.hashcodcodespace.hashcodcommand
 
-import android.annotation.SuppressLint
-import android.content.ContentValues
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
-import android.provider.MediaStore
-import android.view.ViewGroup
-import android.webkit.CookieManager
-import android.webkit.JavascriptInterface
-import android.webkit.WebResourceError
-import android.webkit.WebResourceRequest
-import android.webkit.WebSettings
-import android.webkit.WebView
-import android.webkit.WebViewClient
 import android.widget.Button
+import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
-import androidx.activity.OnBackPressedCallback
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import java.io.OutputStream
-import java.net.URLConnection
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import java.util.concurrent.Executors
 
 /**
- * Loads the real Hashcod Codespace platform (hashcodcodespace.dev) in a WebView, deep-linked
- * straight into the "Hashcod Command" (Hatch) tool. Every button in it already works because it's
- * the same JS running in a browser — the one thing a plain WebView can't do on its own is a real
- * file save (a blob/<a download> click silently does nothing without a DownloadListener and
- * scoped-storage code), so this exposes `HashcodCommandApp.downloadCode(filename, code)` as a JS
- * bridge; CodePane in entry.jsx detects its presence and swaps its download button to use it.
+ * All 38 Hatch panes, fully native (no WebView here — see LoginActivity for the one screen that
+ * needs one, and hashcod-command-android/README.md for why). Requires a signed-in, Hashcod Pro
+ * account, same as the web version's requirePaid() gate on the "Hashcod Command" button.
  */
 class MainActivity : AppCompatActivity() {
 
-    companion object {
-        private const val START_URL = "https://hashcodcodespace.dev/?hatch=1"
-        private const val HOST = "hashcodcodespace.dev"
-    }
+    private val executor = Executors.newSingleThreadExecutor()
+    private val liveCode = mutableMapOf<String, String>()
+    private lateinit var content: FrameLayout
 
-    private lateinit var webView: WebView
-    private lateinit var errorView: LinearLayout
-    private lateinit var progressBar: ProgressBar
-
-    inner class DownloadBridge {
-        @JavascriptInterface
-        fun downloadCode(filename: String, code: String) {
-            val savedName = saveToDownloads(filename, code)
-            runOnUiThread {
-                val message = if (savedName != null) "Guardado en Descargas: $savedName" else "No se pudo guardar el archivo."
-                Toast.makeText(this@MainActivity, message, Toast.LENGTH_LONG).show()
-            }
-        }
-    }
-
-    @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        NetworkClient.install()
+        NetworkClient.importWebViewCookies()
 
-        val root = FrameLayout(this)
+        content = FrameLayout(this)
+        setContentView(content)
+        showLoading()
 
-        webView = WebView(this).apply {
-            layoutParams = FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
-            settings.javaScriptEnabled = true
-            settings.domStorageEnabled = true
-            settings.cacheMode = WebSettings.LOAD_DEFAULT
-            settings.mediaPlaybackRequiresUserGesture = false
-            addJavascriptInterface(DownloadBridge(), "HashcodCommandApp")
-            webViewClient = object : WebViewClient() {
-                override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
-                    val uri = request.url
-                    if (uri.host == HOST) return false
-                    // External links (docs, GitHub, etc.) open in the system browser instead of
-                    // navigating this app away from the platform.
-                    try { startActivity(Intent(Intent.ACTION_VIEW, uri)) } catch (_: Exception) { /* no handler, ignore */ }
-                    return true
-                }
-                override fun onPageFinished(view: WebView, url: String?) {
-                    progressBar.visibility = android.view.View.GONE
-                }
-                override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
-                    if (!request.isForMainFrame) return
-                    progressBar.visibility = android.view.View.GONE
-                    webView.visibility = android.view.View.GONE
-                    errorView.visibility = android.view.View.VISIBLE
-                }
-            }
+        if (!NetworkClient.hasSessionCookie()) {
+            goToLogin()
+            return
         }
+        checkAccess()
+    }
 
-        val cookieManager = CookieManager.getInstance()
-        cookieManager.setAcceptCookie(true)
-        cookieManager.setAcceptThirdPartyCookies(webView, true)
+    private fun checkAccess() {
+        executor.execute {
+            val session = NetworkClient.get("/api/platform-auth?action=session")
+            if (!session.optBoolean("signedIn", false)) {
+                runOnUiThread { goToLogin() }
+                return@execute
+            }
+            val period = NetworkClient.get("/api/platform-period")
+            val tier = period.optJSONObject("subscription")?.optString("tier", "")
+            val isPro = tier == "pro"
+            runOnUiThread { if (isPro) showPanes() else showNeedsPro() }
+        }
+    }
 
-        errorView = LinearLayout(this).apply {
-            layoutParams = FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
+    private fun goToLogin() {
+        startActivity(Intent(this, LoginActivity::class.java))
+        finish()
+    }
+
+    private fun showLoading() {
+        content.removeAllViews()
+        content.addView(ProgressBar(this).apply {
+            layoutParams = FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT, android.view.Gravity.CENTER)
+        })
+    }
+
+    private fun showNeedsPro() {
+        content.removeAllViews()
+        val box = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = android.view.Gravity.CENTER
-            visibility = android.view.View.GONE
             setPadding(64, 64, 64, 64)
-            addView(TextView(this@MainActivity).apply {
-                text = "No se pudo conectar con Hashcod Codespace. Revisá tu conexión."
-                textSize = 15f
-                gravity = android.view.Gravity.CENTER
-            })
-            addView(Button(this@MainActivity).apply {
-                text = "Reintentar"
-                setOnClickListener { reload() }
-            })
+            layoutParams = FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT)
         }
+        box.addView(TextView(this).apply {
+            text = "Hashcod Command necesita Hashcod Pro activo en tu cuenta."
+            textSize = 15f
+            gravity = android.view.Gravity.CENTER
+        })
+        box.addView(Button(this).apply {
+            text = "Activar / Reintentar"
+            setOnClickListener { showLoading(); checkAccess() }
+        })
+        content.addView(box)
+    }
 
-        progressBar = ProgressBar(this).apply {
-            layoutParams = FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, android.view.Gravity.CENTER)
+    private fun showPanes() {
+        content.removeAllViews()
+        val recycler = RecyclerView(this).apply {
+            layoutManager = LinearLayoutManager(this@MainActivity)
+            layoutParams = FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT)
+            adapter = PaneAdapter(
+                context = this@MainActivity,
+                liveCode = liveCode,
+                onRun = ::handleRun,
+                onShare = ::handleShare,
+                onDownload = ::handleDownload,
+                onCopy = ::handleCopy,
+            )
         }
+        content.addView(recycler)
+    }
 
-        root.addView(webView)
-        root.addView(errorView)
-        root.addView(progressBar)
-        setContentView(root)
+    private fun handleRun(spec: HatchPaneSpec, code: String) {
+        val command = buildRunCommand(spec.lang, spec.filename)
+        AlertDialog.Builder(this)
+            .setTitle("Ejecutar ${spec.filename}")
+            .setMessage(command)
+            .setPositiveButton("Copiar comando") { _, _ -> copyToClipboard(command); toast("Comando copiado") }
+            .setNegativeButton("Cerrar", null)
+            .show()
+    }
 
-        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
-            override fun handleOnBackPressed() {
-                if (webView.canGoBack()) webView.goBack() else {
-                    isEnabled = false
-                    onBackPressedDispatcher.onBackPressed()
+    private fun handleShare(spec: HatchPaneSpec, code: String) {
+        val input = EditText(this).apply { setText(slugify(spec.label)) }
+        val padded = FrameLayout(this).apply {
+            setPadding(48, 24, 48, 0)
+            addView(input)
+        }
+        val dialog = AlertDialog.Builder(this)
+            .setTitle("Compartir ${spec.filename}")
+            .setView(padded)
+            .setPositiveButton("Crear enlace", null)
+            .setNegativeButton("Cancelar", null)
+            .create()
+        dialog.setOnShowListener {
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+                val slug = slugify(input.text.toString())
+                dialog.getButton(AlertDialog.BUTTON_POSITIVE).isEnabled = false
+                executor.execute {
+                    val result = HatchShareClient.create(slug, code, spec.code, spec.lang, spec.filename, spec.label)
+                    runOnUiThread {
+                        dialog.getButton(AlertDialog.BUTTON_POSITIVE).isEnabled = true
+                        if (result.ok && result.url != null) {
+                            dialog.dismiss()
+                            showShareLink(result.url)
+                        } else {
+                            if (result.code == "subscription_required") toast("Compartir requiere Hashcod Pro.")
+                            else toast(result.error ?: "No se pudo crear el enlace.")
+                        }
+                    }
                 }
             }
-        })
-
-        reload()
+        }
+        dialog.show()
     }
 
-    private fun reload() {
-        errorView.visibility = android.view.View.GONE
-        webView.visibility = android.view.View.VISIBLE
-        progressBar.visibility = android.view.View.VISIBLE
-        webView.loadUrl(START_URL)
+    private fun showShareLink(url: String) {
+        AlertDialog.Builder(this)
+            .setTitle("Enlace creado")
+            .setMessage(url)
+            .setPositiveButton("Copiar") { _, _ -> copyToClipboard(url); toast("Enlace copiado") }
+            .setNegativeButton("Cerrar", null)
+            .show()
     }
 
-    /** Writes [code] to Downloads via MediaStore (scoped storage, no runtime permission needed on API 29+). */
-    private fun saveToDownloads(filename: String, code: String): String? {
-        val safeName = filename.ifBlank { "hatch-code.txt" }
-        val mime = URLConnection.guessContentTypeFromName(safeName) ?: "text/plain"
-        val values = ContentValues().apply {
-            put(MediaStore.Downloads.DISPLAY_NAME, safeName)
-            put(MediaStore.Downloads.MIME_TYPE, mime)
-            put(MediaStore.Downloads.IS_PENDING, 1)
+    private fun handleDownload(spec: HatchPaneSpec, code: String) {
+        executor.execute {
+            val saved = DownloadHelper.saveToDownloads(contentResolver, spec.filename, code)
+            runOnUiThread { toast(if (saved != null) "Guardado en Descargas: $saved" else "No se pudo guardar el archivo.") }
         }
-        val resolver = contentResolver
-        val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values) ?: return null
-        return try {
-            val stream: OutputStream? = resolver.openOutputStream(uri)
-            stream?.use { it.write(code.toByteArray(Charsets.UTF_8)) }
-            values.clear()
-            values.put(MediaStore.Downloads.IS_PENDING, 0)
-            resolver.update(uri, values, null, null)
-            safeName
-        } catch (e: Exception) {
-            resolver.delete(uri, null, null)
-            null
-        }
+    }
+
+    private fun handleCopy(code: String) {
+        copyToClipboard(code)
+        toast("Copiado")
+    }
+
+    private fun copyToClipboard(text: String) {
+        val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+        clipboard.setPrimaryClip(ClipData.newPlainText("hatch-code", text))
+    }
+
+    private fun toast(message: String) = Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+
+    private fun slugify(value: String): String {
+        val lower = value.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-')
+        return (if (lower.isEmpty()) "code" else lower).take(40)
     }
 }

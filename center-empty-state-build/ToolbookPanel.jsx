@@ -16,13 +16,15 @@ import OpenDesignIcon from './OpenDesignIcon';
 import TwinDeskIcon from './TwinDeskIcon';
 import AppInstallerIcon from './AppInstallerIcon';
 import DesignSystemIcon from './DesignSystemIcon';
+import OpenFilmIcon from './OpenFilmIcon';
 import { warmBash } from './BashTool';
 import { warmWordcraft } from './WordcraftTool';
 import './toolbook-panel.css';
 
-// Page S1TB of the Toolbook design: a 4x4 matrix of empty circular slots with an inner ring.
+// Page S1TB of the Toolbook design: a 4-wide matrix of empty circular slots with an inner ring,
+// growing extra rows as more tools are built.
 // The Toolbook starts empty and grows with the tools built for the project.
-const SLOTS = Array.from({ length: 16 }, (_, i) => `${Math.floor(i / 4) + 1}-${(i % 4) + 1}`);
+const SLOTS = Array.from({ length: 20 }, (_, i) => `${Math.floor(i / 4) + 1}-${(i % 4) + 1}`);
 
 export const TOOLBOOK_EVENT = 'hashcod:toolbook-slots';
 
@@ -55,6 +57,7 @@ export const TOOLS = {
   '4-2': { label: 'TwinDesk', Icon: TwinDeskIcon, event: 'hashcod:twindesk-open' },
   '4-3': { label: 'Instalador APK', Icon: AppInstallerIcon, event: 'hashcod:app-installer-open' },
   '4-4': { label: 'Sistema de Diseño', Icon: DesignSystemIcon, event: 'hashcod:design-system-open' },
+  '5-1': { label: 'OpenFilm Studio', Icon: OpenFilmIcon, event: 'hashcod:openfilm-open' },
 };
 
 // Tools register the slots they occupy with `HashcodToolbook.setFilled(['1-1', ...])` (or by dispatching

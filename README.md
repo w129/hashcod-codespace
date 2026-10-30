@@ -19,18 +19,19 @@
 
 Servidor web nativo con **PHP 8.1**, HTML/CSS/JS en página completa (view-source real) y enrutador PHP. **No es una app Vite/React SPA**: la primera respuesta de `/` es HTML generado/servido por PHP.
 
-## Despliegue en Render
+## Despliegue en Railway
 
-1. Cuenta en [render.com](https://render.com).
-2. **New + → Web Service** y conecta este repo.
-3. Usa el `Dockerfile` / `render.yaml` (CMD: `php -S 0.0.0.0:8000 router.php`).
-4. Configura las variables de `.env.example` (Supabase, etc.).
+Railway despliega automáticamente cada push a `main`, construyendo el `Dockerfile` (PHP + Caddy; `docker-entrypoint.sh` detecta `RAILWAY_ENVIRONMENT_ID` y usa `railway-router.php`).
 
-> Si el servicio está suspendido en Render, reactívalo: sin PHP en vivo las rutas `/api/*` y páginas como `/gateway` no pueden funcionar solo con GitHub Pages.
+1. En Railway, el servicio está conectado a este repo y sigue la rama `main`.
+2. Configura las variables de `.env.example` (Supabase, `REDIS_URL` del plugin Redis, etc.).
+3. El disco del contenedor es efímero: para conservar `data_storage/` entre despliegues, adjunta un **Railway Volume** desde la UI (el `Dockerfile` no declara `VOLUME` porque Railway lo rechaza).
+
+> `render.yaml` es de la etapa anterior en Render y ya no se usa para producción.
 
 ## Persistencia con Supabase
 
-El disco de Render es efímero. La plataforma usa **Supabase Storage** como fuente de verdad para repos, archivos, sesión de UI y gateway. Opcional: `supabase/schema.sql` (incluye **RLS** deny-all para anon/authenticated; el backend usa service role).
+El disco del contenedor en Railway es efímero (salvo que se adjunte un Volume). La plataforma usa **Supabase Storage** como fuente de verdad para repos, archivos, sesión de UI y gateway. Opcional: `supabase/schema.sql` (incluye **RLS** deny-all para anon/authenticated; el backend usa service role).
 
 ## Seguridad (backend)
 

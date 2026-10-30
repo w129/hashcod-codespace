@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "description": "La «ley» de la puerta de entrada. No hay cuentas: cada visitante es solo su IP. Cada regla suma o resta puntos según el comportamiento reciente de esa IP; el total decide: dejar pasar, verificar o sacar la IP. Ver ABUSE_GATE.md.",
+  "description": "La «ley» de la puerta de entrada. No hay cuentas: cada visitante es solo su IP. Cada regla suma o resta puntos según el comportamiento reciente de esa IP; el total decide: dejar pasar, verificar o sacar la IP. Ver docs/ABUSE_GATE.md.",
   "thresholds": {
     "challenge": 40,
     "block": 85

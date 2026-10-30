@@ -205,7 +205,7 @@ The first tool-pager button includes Magpie's original SVG icon. The integration
 - License: MIT; preserved in `third_party/magpie/LICENSE`.
 - Icon source: `internal/gui/assets/icons/magpie.svg` at that revision.
 
-See `MAGPIE.md` for transport adaptations and browser limitations.
+See `docs/MAGPIE.md` for transport adaptations and browser limitations.
 
 ## Watermelon UI — Career 4
 

@@ -12,7 +12,7 @@
    "evidence": [
     {
      "type": "doc",
-     "ref": "ABUSE_GATE.md"
+     "ref": "docs/ABUSE_GATE.md"
     }
    ]
   },
@@ -33,7 +33,7 @@
     },
     {
      "type": "doc",
-     "ref": "ABUSE_GATE.md"
+     "ref": "docs/ABUSE_GATE.md"
     },
     {
      "type": "function",
@@ -63,11 +63,11 @@
    "domain": "Planificar y Organizar",
    "name": "Definir procesos, organización y relaciones de TI",
    "status": "partial",
-   "control": "Roles y RACI de la fase en COBIT_GATE.md; proyecto de un solo propietario, sin separación de funciones real.",
+   "control": "Roles y RACI de la fase en docs/COBIT_GATE.md; proyecto de un solo propietario, sin separación de funciones real.",
    "evidence": [
     {
      "type": "doc",
-     "ref": "COBIT_GATE.md"
+     "ref": "docs/COBIT_GATE.md"
     }
    ]
   },
@@ -92,7 +92,7 @@
     },
     {
      "type": "doc",
-     "ref": "ABUSE_GATE.md"
+     "ref": "docs/ABUSE_GATE.md"
     }
    ]
   },
@@ -101,11 +101,11 @@
    "domain": "Planificar y Organizar",
    "name": "Gestionar los recursos humanos de TI",
    "status": "partial",
-   "control": "Runbook con roles, lista de formación del operador y simulacros (GATE_RUNBOOK.md); la formación aún no se ha impartido a nadie más que al propietario.",
+   "control": "Runbook con roles, lista de formación del operador y simulacros (docs/GATE_RUNBOOK.md); la formación aún no se ha impartido a nadie más que al propietario.",
    "evidence": [
     {
      "type": "doc",
-     "ref": "GATE_RUNBOOK.md"
+     "ref": "docs/GATE_RUNBOOK.md"
     }
    ]
   },
@@ -143,7 +143,7 @@
     },
     {
      "type": "doc",
-     "ref": "ABUSE_GATE.md"
+     "ref": "docs/ABUSE_GATE.md"
     },
     {
      "type": "rule",
@@ -176,7 +176,7 @@
    "evidence": [
     {
      "type": "doc",
-     "ref": "ABUSE_GATE.md"
+     "ref": "docs/ABUSE_GATE.md"
     }
    ]
   },
@@ -185,11 +185,11 @@
    "domain": "Adquirir e Implementar",
    "name": "Identificar soluciones automatizadas",
    "status": "partial",
-   "control": "Necesidad y alternativas razonadas en ABUSE_GATE.md; sin análisis de requisitos formal.",
+   "control": "Necesidad y alternativas razonadas en docs/ABUSE_GATE.md; sin análisis de requisitos formal.",
    "evidence": [
     {
      "type": "doc",
-     "ref": "ABUSE_GATE.md"
+     "ref": "docs/ABUSE_GATE.md"
     }
    ]
   },
@@ -240,7 +240,7 @@
     },
     {
      "type": "doc",
-     "ref": "ABUSE_GATE.md"
+     "ref": "docs/ABUSE_GATE.md"
     }
    ]
   },
@@ -627,7 +627,7 @@
    "domain": "Monitorizar y Evaluar",
    "name": "Monitorizar y evaluar el control interno",
    "status": "implemented",
-   "control": "Las pruebas verifican los controles y este mapeo se verifica automáticamente. Dossier de auditoría externa preparado (GATE_AUDIT_BRIEF.md); la auditoría en sí no se ha realizado.",
+   "control": "Las pruebas verifican los controles y este mapeo se verifica automáticamente. Dossier de auditoría externa preparado (docs/GATE_AUDIT_BRIEF.md); la auditoría en sí no se ha realizado.",
    "evidence": [
     {
      "type": "test",
@@ -639,7 +639,7 @@
     },
     {
      "type": "doc",
-     "ref": "GATE_AUDIT_BRIEF.md"
+     "ref": "docs/GATE_AUDIT_BRIEF.md"
     }
    ]
   },
@@ -656,11 +656,11 @@
     },
     {
      "type": "doc",
-     "ref": "ABUSE_GATE.md"
+     "ref": "docs/ABUSE_GATE.md"
     },
     {
      "type": "doc",
-     "ref": "GATE_AUDIT_BRIEF.md"
+     "ref": "docs/GATE_AUDIT_BRIEF.md"
     }
    ]
   },
@@ -673,7 +673,7 @@
    "evidence": [
     {
      "type": "doc",
-     "ref": "COBIT_GATE.md"
+     "ref": "docs/COBIT_GATE.md"
     },
     {
      "type": "function",

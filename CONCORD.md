@@ -1,6 +1,6 @@
 # Concord — coordinación entre agentes de código en este repositorio
 
-Varios agentes de IA (Claude Code, Codex, Cursor, Gemini CLI, Grok Build, GitHub Copilot CLI, Devin, Antigravity, Goose) pueden trabajar a la vez en `hashcod-codespace` sin pisarse: reclaman archivos antes de editar, se avisan si hay solapamiento y se pasan tareas con evidencia, todo a través de MCP. Es **herramienta de desarrollo para este repositorio**, no una función de la plataforma Hashcod Codespace en sí (eso es `mcp/hashcod-agent` + `components/hashcod-webmcp.js`, documentado en `WEBMCP.md`).
+Varios agentes de IA (Claude Code, Codex, Cursor, Gemini CLI, Grok Build, GitHub Copilot CLI, Devin, Antigravity, Goose) pueden trabajar a la vez en `hashcod-codespace` sin pisarse: reclaman archivos antes de editar, se avisan si hay solapamiento y se pasan tareas con evidencia, todo a través de MCP. Es **herramienta de desarrollo para este repositorio**, no una función de la plataforma Hashcod Codespace en sí (eso es `mcp/hashcod-agent` + `components/hashcod-webmcp.js`, documentado en `docs/WEBMCP.md`).
 
 Viene de [Concord MCP](https://github.com/Get-Concord-AI/concord-mcp) (MIT), `@concord-ai/concord-mcp` en npm.
 

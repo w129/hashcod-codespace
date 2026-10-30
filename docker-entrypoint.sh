@@ -86,7 +86,7 @@ if [ "${HASHCOD_SKIP_PHP_ROUTER:-0}" != "1" ] && [ -f /var/www/html/router.php ]
   fi
 
   # Opcional (por defecto desactivado): L8_PHP_WORKERS=2..16 arranca el servidor PHP con varios procesos
-  # (PHP_CLI_SERVER_WORKERS). Medido en local: ~2.6x más peticiones/s con 4 procesos. Ver SCALING.md.
+  # (PHP_CLI_SERVER_WORKERS). Medido en local: ~2.6x más peticiones/s con 4 procesos. Ver docs/SCALING.md.
   php_workers="${L8_PHP_WORKERS:-}"
   case "$php_workers" in ''|*[!0-9]*) php_workers="" ;; esac
   if [ -n "$php_workers" ] && [ "$php_workers" -ge 2 ] && [ "$php_workers" -le 16 ]; then

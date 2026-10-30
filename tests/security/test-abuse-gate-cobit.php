@@ -11,7 +11,7 @@ check(gateCobitVerify() === [], 'mapa completo y evidencia real: ' . implode('; 
 $c = gateCobitSummary(); check(array_sum($c) === 34, 'resumen suma 34');
 foreach (['PO' => 10, 'AI' => 7, 'DS' => 13, 'ME' => 4] as $d => $cnt) check(count(array_filter($map['processes'], fn($p) => strpos($p['id'], $d) === 0)) === $cnt, "dominio $d tiene $cnt");
 foreach ($map['processes'] as $p) if (in_array($p['status'], ['gap', 'not_applicable'], true)) check(strlen($p['control']) > 20, "{$p['id']}: motivo explicado");
-$doc = file_get_contents($root . '/COBIT_GATE.md'); check(strpos($doc, '34 procesos') !== false, 'documento explica los 34 procesos');
+$doc = file_get_contents($root . '/docs/COBIT_GATE.md'); check(strpos($doc, '34 procesos') !== false, 'documento explica los 34 procesos');
 
 // every decision reason carries its COBIT processes
 $ip = '8.55.44.33'; gateRecord('honeypot', $ip, '/.env'); putenv('L8_ABUSE_GATE=enforce');

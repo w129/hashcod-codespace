@@ -4,12 +4,13 @@ Full native rebuild of the "Hashcod Command" tool (Hatch: 38 code panes — 6 co
 32 extra-language tablets) as a standalone Android app, registered in `app-installer-lib.php`'s
 Instalador APK listing. This replaces an earlier WebView-wrapper version of the same app.
 
-## Status: builds; all 38 panes present; not yet run on a real device
+## Status: 0.2.0 web-matching redesign in source; APK in `dist/` must be rebuilt
 
-`assembleDebug` succeeds, `HatchPanes.ALL` holds all 38 panes (verified by count), and the
-committed APK (`dist/hashcod-command-debug.apk`) is served at
-`/instalador-apk/descargar?app=hashcod-command`. No physical device or emulator has opened it in
-this cloud sandbox — that's the real test still outstanding.
+The 0.2.0 sources restyle the app to the web Hatch design (below). They have **not** been compiled
+yet: the session that wrote them had no Android SDK. `dist/hashcod-command-debug.apk` is still the
+0.1.0 build, served at `/instalador-apk/descargar?app=hashcod-command`, until someone runs
+`gradle assembleDebug` and copies `app/build/outputs/apk/debug/app-debug.apk` over it. No physical
+device or emulator has opened either version yet.
 
 The app opens straight into the 38-pane list — no sign-in screen on launch. Editing, highlighting,
 Run, Download and Copy are all local and never touch the network. Only Share calls the real API
@@ -17,21 +18,38 @@ and needs a session; without one it just shows that endpoint's own error ("Inici
 instead of gating the whole app on startup. `LoginActivity` still exists for whenever that's
 needed — nothing currently triggers it automatically.
 
+## Design: same as the web Hatch editor
+
+The app is the web's `#d5HatchCodeEditor` full-screen, built natively (`HatchTheme.kt` holds the
+tokens copied from `center-empty-state-build/entry.css` and `code-block-command.css`):
+
+- **Command bar** on top: the same 8 brand marks (Next.js, Cloudflare, GitHub, JavaScript, Java,
+  Bash, CSS, Docker) and the CodeBlockCommand box — `shadcn / pnpm / npm / yarn / bun` tabs, Copy, and
+  a `$ command` body (`CommandBox.kt`). A pane's Run button adds the `run` tab and jumps to it,
+  exactly like the web's `forceActive="run"`.
+- **2-column pane grid** (`PaneAdapter.kt`), same order as the web (tsx | java, javascript | html,
+  css | python, then the 32 extras), 372dp cells split by 1px `rgba(15,23,42,.10)` rules.
+- **Pane header**: 46dp `#f8fafc` bar, 17dp language mark, filename in `#334155`, slate 28dp
+  Run / Share / Download / Copy buttons with the `#eef2f7` pressed pill; Copy turns into a check
+  for 1.4s. Under 620dp the header goes compact (10sp filename, icon-only Copy) — the web's own
+  breakpoint.
+- **Editor**: white, monospace with 1.58 line height, `.hatch-token-*` colors. The 6 core panes use
+  the web's exact tokenizers (`tokenizeTsx`, `tokenizeJava`, …); the extras use the LangSyntax table.
+- **Icons** in `res/drawable-nodpi/hatch_*.png` are rendered from the live web editor (inline SVGs
+  and the Icons8 marks), so they are pixel-for-pixel the platform's.
+
 ## Architecture
 
 - **Data**: `HatchPanes.kt` and `LangSyntax.kt` are generated from the web platform's own source
   (`center-empty-state-build/entry.jsx`'s `DEFAULT_*_HATCH_CODE` constants,
   `hatch-extra-languages-data.js`, `hatch-language-syntax.js`) — same 38 panes, same starting
   code, same filenames, same per-language comment/string/keyword/type rules.
-- **Highlighting** (`SyntaxHighlighter.kt`): one data-driven regex tokenizer built from each
-  language's `LangSyntax` config (comments, strings, keywords, types, numbers), applied as
-  `ForegroundColorSpan`s on every text change — the same approach as the web's
-  `hatch-language-syntax.js`/`tokenizeToParts`, not 38 hand-written grammars. Not pixel-identical
-  to the web's colors, but a real, working highlighter for every pane.
+- **Highlighting** (`SyntaxHighlighter.kt`): the web's own regexes for the 6 core panes, and one
+  data-driven tokenizer built from each extra language's `LangSyntax` config — the same approach
+  as the web's `hatch-language-syntax.js`. Same `.hatch-token-*` colors as the web.
 - **Run** (`HatchRunCommand.kt`): generated from `hatch-run-command.js` — the same runnable shell
-  command per language (write the code to its filename, then the right interpreter/compiler). The
-  web shows it in 4 package-manager tabs; here it's the one representative command in a dialog
-  with a copy button.
+  command per language. It lands in the command box's `run` tab, as on the web; the web also fills
+  the npm/pnpm/yarn/bun tabs with per-manager variants, the app keeps one representative command.
 - **Share**: `HatchShareClient.kt` calls the real `/api/hatch-share` endpoint (same contract as
   `HatchShareDialog.jsx`) — needs Hashcod Pro, exactly like the web version.
 - **Download**: `DownloadHelper.kt` writes a pane's code to `MediaStore.Downloads` (API 29+, no

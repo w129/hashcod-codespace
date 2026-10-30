@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Lets this app change stream/communication-device volumes it owns no audio session for. -->
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <!-- Needed to read Bluetooth output device names on API 31+ (BLUETOOTH_CONNECT replaced the
+         old BLUETOOTH permission for this on API 31+; harmless no-op below that). -->
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.EarTrumpet">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Android's real equivalent of EarTrumpet's per-app volume: it has no public API to set
+             an arbitrary app's audio-session gain (that needs Windows' Core Audio Session API,
+             which Android doesn't expose to third-party apps without root). What it DOES expose
+             is MediaSessionManager, which lists other apps' active MediaSessions and can call
+             their own relative-volume control when they support it — reading that list requires
+             this app to be a notification-listener component, which the user grants once from
+             Settings (EarTrumpetNotificationAccess is that component). See MainActivity's "Por
+             app" section and the project README for the full explanation. -->
+        <service
+            android:name=".EarTrumpetNotificationListener"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+    </application>
+</manifest>

@@ -93,6 +93,13 @@ if ($bootstrapSyncPath === '/api/platform-invite') {
     require __DIR__ . '/platform-invite-api.php';
     exit;
 }
+if ($bootstrapSyncPath === '/api/hashcod-send') {
+    // Hashcod Send (Toolbook slot 5-2): checks Toolbook access itself (platformPeriodGuard(true)) so the
+    // error the tool shows is its own; uploads, owner actions and code lookups are rate limited inside.
+    $_SERVER['REQUEST_URI'] = '/api/admin-device/status';
+    require __DIR__ . '/hashcod-send-api.php';
+    exit;
+}
 if ($bootstrapSyncPath === '/api/hatch-share') {
     // Creating a share needs Hashcod Pro, checked inside via platformPaidGuard(); reachable before the
     // generic period guard so the API's own guard produces the real error message.

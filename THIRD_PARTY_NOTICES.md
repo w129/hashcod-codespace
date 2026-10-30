@@ -251,3 +251,8 @@ The workspace career section adapts the Career 4 source supplied by the owner an
 
 ## TwinDesk (Toolbook slot 4-2)
 - **TwinDesk** (GNU GPL-3.0, https://github.com/InukaAsith/TwinDesk): the idea of pairing a phone to a computer for remote screen/input control comes from TwinDesk; `TwinDeskTool.jsx`/`TwinDeskIcon.jsx`, `twindesk-lib.php`/`twindesk-api.php`/`twindesk-pair-page.php` and the `twindesk-android/` Kotlin project skeleton are an original implementation against this platform's own pairing protocol and Android APIs — no TwinDesk code is copied or vendored, so the GPL does not apply to any of it. The icon used for this tool was supplied by the platform owner, not taken from TwinDesk's own assets.
+
+## Enviar archivos / Hashcod Send (Toolbook slot 5-2)
+- **Watermelon UI** (MIT, Copyright (c) 2026 Watermelon Platform Contributors, https://github.com/WatermelonCorp/watermelon-platform): the upload card with progress (`alert-7`), copy-to-check button (`button-34`), link field with attached copy (`button-15`) and joined segmented code (`split-to-edit`) are re-expressed as plain React + CSS in `HashcodSendTool.jsx` / `hashcod-send-tool.css` (the originals are Tailwind/base-ui; no source file is vendored). MIT permission notice applies to those adapted patterns.
+- **Hallmark** (MIT, Together AI, https://github.com/Nutlope/hallmark): its "Floor" rules (tokens for every colour, no `transition: all`, instant focus-visible, reduced-motion fallback, no eyebrows or middle-dot meta strings, phone layout) guided the tool's UI; no Hallmark file is included.
+- The folder-with-arrow icon (`HashcodSendIcon.jsx`) was supplied by the platform owner.

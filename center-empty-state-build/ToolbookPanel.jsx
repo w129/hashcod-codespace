@@ -17,6 +17,7 @@ import TwinDeskIcon from './TwinDeskIcon';
 import AppInstallerIcon from './AppInstallerIcon';
 import DesignSystemIcon from './DesignSystemIcon';
 import OpenFilmIcon from './OpenFilmIcon';
+import HashcodSendIcon from './HashcodSendIcon';
 import { warmBash } from './BashTool';
 import { warmWordcraft } from './WordcraftTool';
 import './toolbook-panel.css';
@@ -58,6 +59,7 @@ export const TOOLS = {
   '4-3': { label: 'Instalador APK', Icon: AppInstallerIcon, event: 'hashcod:app-installer-open' },
   '4-4': { label: 'Sistema de Diseño', Icon: DesignSystemIcon, event: 'hashcod:design-system-open' },
   '5-1': { label: 'OpenFilm Studio', Icon: OpenFilmIcon, event: 'hashcod:openfilm-open' },
+  '5-2': { label: 'Enviar archivos', Icon: HashcodSendIcon, event: 'hashcod:send-open' },
 };
 
 // Tools register the slots they occupy with `HashcodToolbook.setFilled(['1-1', ...])` (or by dispatching

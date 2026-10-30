@@ -22,6 +22,13 @@ const APP_INSTALLER_APPS = [
         'apkPath' => __DIR__ . '/twindesk-android/dist/twindesk-debug.apk',
         'filename' => 'TwinDesk.apk',
     ],
+    [
+        'id' => 'eartrumpet',
+        'name' => 'EarTrumpet',
+        'description' => 'Mezclador de volumen para Android: streams del sistema, volumen por app y salidas de audio.',
+        'apkPath' => __DIR__ . '/eartrumpet-android/dist/eartrumpet-debug.apk',
+        'filename' => 'EarTrumpet.apk',
+    ],
 ];
 
 function appInstallerFind(string $id): ?array {

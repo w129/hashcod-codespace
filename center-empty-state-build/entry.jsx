@@ -36,6 +36,7 @@ import TwinDeskTool from './TwinDeskTool';
 import AppInstallerTool from './AppInstallerTool';
 import DesignSystemTool from './DesignSystemTool';
 import OpenFilmTool from './OpenFilmTool';
+import HashcodSendTool, { SEND_LINK_PARAM } from './HashcodSendTool';
 import BackendTool from './BackendTool';
 import DrawdbTool from './DrawdbTool';
 import PackTool from './PackTool';
@@ -1680,6 +1681,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
   const [appInstallerOpen, setAppInstallerOpen] = useState(false);
   const [designSystemOpen, setDesignSystemOpen] = useState(false);
   const [openFilmOpen, setOpenFilmOpen] = useState(false);
+  const [sendOpen, setSendOpen] = useState(null); // null = closed, else { code } ('' when opened from the Toolbook)
   const [backendOpen, setBackendOpen] = useState(false);
   const [drawdbOpen, setDrawdbOpen] = useState(false);
   const [packOpen, setPackOpen] = useState(false);
@@ -1732,6 +1734,22 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
     window.addEventListener("hashcod:design-system-open", openDesignSystem);
     window.addEventListener("hashcod:openfilm-open", openOpenFilm);
     return () => { window.removeEventListener("hashcod:openfilm-open", openOpenFilm); window.removeEventListener("hashcod:design-system-open", openDesignSystem); window.removeEventListener("hashcod:app-installer-open", openAppInstaller); window.removeEventListener("hashcod:twindesk-open", openTwindesk); window.removeEventListener("hashcod:open-design-open", openDesign); window.removeEventListener("hashcod:opencode-open", openOpencode); window.removeEventListener("hashcod:wordcraft-open", openWc); window.removeEventListener("hashcod:ocr-open", openOcr); window.removeEventListener("hashcod:builder-open", openBuilder); window.removeEventListener("hashcod:bash-open", openBash); window.removeEventListener("hashcod:pi-open", openPi); window.removeEventListener("hashcod:pack-open", openPack); window.removeEventListener("hashcod:drawdb-open", openDrawdb); window.removeEventListener("hashcod:notebook-open", openNotebook); window.removeEventListener("hashcod:diagrams-open", openDiagrams); window.removeEventListener("hashcod:anatomy-open", openAnatomy); window.removeEventListener("hashcod:backend-open", openBackend); };
+  }, []);
+
+  // Hashcod Send (Toolbook slot 5-2): opened from the Toolbook, or from a shared link /#hashcod-send=CODE
+  // (the sender's QR), which opens straight into Recibir with that code filled in.
+  useEffect(() => {
+    const openSend = event => setSendOpen({ code: typeof event.detail?.code === "string" ? event.detail.code : "" });
+    const fromHash = () => {
+      const match = new RegExp(`^#${SEND_LINK_PARAM}=([A-Za-z0-9-]{6,7})$`).exec(window.location.hash);
+      if (!match) return;
+      setSendOpen({ code: match[1] });
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    };
+    window.addEventListener("hashcod:send-open", openSend);
+    window.addEventListener("hashchange", fromHash);
+    fromHash();
+    return () => { window.removeEventListener("hashcod:send-open", openSend); window.removeEventListener("hashchange", fromHash); };
   }, []);
 
   const refresh = async () => {
@@ -2170,6 +2188,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       {appInstallerOpen && <AppInstallerTool onClose={() => setAppInstallerOpen(false)} />}
       {designSystemOpen && <DesignSystemTool onClose={() => setDesignSystemOpen(false)} />}
       {openFilmOpen && <OpenFilmTool onClose={() => setOpenFilmOpen(false)} />}
+      {sendOpen && <HashcodSendTool key={sendOpen.code} initialCode={sendOpen.code} onClose={() => setSendOpen(null)} />}
       {piOpen && <PiTool onClose={() => setPiOpen(false)} />}
       {bashOpen && <BashTool onClose={() => setBashOpen(false)} />}
       {builderOpen && <BuilderTool onClose={() => setBuilderOpen(false)} />}

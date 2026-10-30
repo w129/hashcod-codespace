@@ -45,6 +45,7 @@ En la raíz del repo solo quedan los documentos que GitHub y los agentes buscan 
 - [MARKDOWN_LIBRARY.md](MARKDOWN_LIBRARY.md) — Biblioteca Markdown local
 - [ANALYSIS_LIBRARY.md](ANALYSIS_LIBRARY.md) — Biblioteca de análisis
 - [MAGPIE.md](MAGPIE.md) — Magpie
+- [HASHCOD_SEND.md](HASHCOD_SEND.md) — Enviar archivos entre dispositivos (círculo 18)
 - [OPEN_DESIGN.md](OPEN_DESIGN.md) — OpenDesign (círculo 13)
 - [skill-chat.md](skill-chat.md) — Editor de roles y skills
 - [RECOMMENDATION_CARD.md](RECOMMENDATION_CARD.md) — Tarjeta de recomendación

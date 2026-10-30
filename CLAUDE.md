@@ -69,3 +69,11 @@ This repo's agents should install and draw on **Matt Pocock's "Skills For Real E
 domain modeling, codebase-design and architecture review) for engineering and design-quality work,
 alongside whatever this harness already provides. If the plugin isn't enabled yet, install it from
 the plugin catalog (search "Skills For Real Engineers" / "mattpocock").
+
+## Deploy: always land finished work on `main`
+
+Render (and Railway) deploy from `main`. Standing instruction from the owner: when a change is
+finished and its checks pass, commit it on the session branch, then merge it into `main` with
+`git merge --no-ff` (message `Merge: <what changed>`, the repo's convention) and push `main` — don't
+stop at the feature branch or wait to be asked again. If `main` moved, merge it in first and rerun the
+affected checks; never force-push `main`.

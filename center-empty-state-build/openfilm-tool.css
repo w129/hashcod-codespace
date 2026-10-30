@@ -1,0 +1,70 @@
+/* OpenFilm Studio: project list, two-pane editor (files/chat sidebar + stage/timeline). */
+.ofm { width: min(1200px, 100%); height: min(820px, calc(100dvh - 40px)); }
+.ofm-header-actions { display: flex; align-items: center; gap: 6px; }
+
+.ofm-projects { flex: 1 1 auto; min-height: 0; padding: 20px 24px; }
+.ofm-new-row { display: flex; gap: 8px; margin-bottom: 16px; }
+.ofm-new-row input { flex: 1 1 auto; min-height: 36px; border: 1px solid var(--htk-line); border-radius: 8px; padding: 6px 10px; }
+.ofm-project-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.ofm-project-row { display: flex; align-items: center; gap: 8px; }
+.ofm-project-open { flex: 1 1 auto; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 12px; border: 1px solid transparent; border-radius: 9px; background: transparent; text-align: left; cursor: pointer; }
+.ofm-project-open:hover { background: #fafafa; border-color: var(--htk-line); }
+
+.ofm-editor { flex: 1 1 auto; min-height: 0; display: flex; }
+.ofm-side { width: 320px; flex: none; display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--htk-line); }
+.ofm-side-tabs { display: flex; flex: none; border-bottom: 1px solid var(--htk-line); }
+.ofm-tab { flex: 1 1 0; padding: 10px; border: 0; background: transparent; color: var(--htk-muted); font-size: 12.5px; font-weight: 500; cursor: pointer; }
+.ofm-tab--active { color: #202020; box-shadow: inset 0 -2px 0 #278b56; }
+.ofm-side-body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; padding: 12px; gap: 8px; }
+
+.ofm-file-list { list-style: none; margin: 0; padding: 0; max-height: 150px; overflow-y: auto; }
+.ofm-file { display: block; width: 100%; padding: 6px 8px; border: 0; border-radius: 6px; background: transparent; text-align: left; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+.ofm-file:hover:not(:disabled) { background: #fafafa; }
+.ofm-file--active { background: #eef8f1; color: #278b56; font-weight: 500; }
+.ofm-file:disabled { color: var(--htk-muted); cursor: default; }
+.ofm-side-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ofm-upload-label { cursor: pointer; }
+.ofm-code { flex: 1 1 auto; min-height: 160px; width: 100%; border: 1px solid var(--htk-line); border-radius: 8px; padding: 10px; font: 12px/1.5 ui-monospace, monospace; resize: vertical; }
+
+.ofm-key-form { display: flex; flex-direction: column; gap: 4px; }
+.ofm-field { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; font-size: 12px; font-weight: 500; }
+.ofm-field select, .ofm-field input { min-height: 34px; border: 1px solid var(--htk-line); border-radius: 7px; padding: 4px 8px; font-weight: 400; }
+.ofm-consent { display: flex; align-items: flex-start; gap: 6px; margin-top: 10px; font-size: 11.5px; color: var(--htk-muted); }
+
+.ofm-chat { flex: 1 1 auto; min-height: 0; }
+.ofm-chat-log { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+.ofm-msg { margin: 0; padding: 8px 10px; border-radius: 8px; font-size: 12.5px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ofm-msg--user { background: #f2f2f2; align-self: flex-end; }
+.ofm-msg--assistant { background: #eef8f1; }
+.ofm-msg--tool { color: var(--htk-muted); font-family: ui-monospace, monospace; font-size: 11px; }
+.ofm-msg--tool-result { color: #278b56; font-family: ui-monospace, monospace; font-size: 11px; }
+.ofm-msg--tool-error, .ofm-msg--error { color: #b42318; font-family: ui-monospace, monospace; font-size: 11px; }
+.ofm-msg--status { color: var(--htk-muted); font-style: italic; }
+.ofm-chat-input { display: flex; gap: 8px; align-items: flex-end; flex: none; }
+.ofm-chat-input textarea { flex: 1 1 auto; border: 1px solid var(--htk-line); border-radius: 8px; padding: 8px; font: inherit; resize: none; }
+
+.ofm-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; padding: 16px; gap: 10px; background: #f4f4f5; }
+.ofm-stage-wrap { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.ofm-stage { position: relative; overflow: hidden; background: #000; border-radius: 10px; box-shadow: 0 4px 20px #00000022; }
+.ofm-stage-inner { position: relative; transform-origin: top left; overflow: hidden; }
+.ofm-stage-inner iframe, .ofm-stage-inner video, .ofm-stage-inner img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.ofm-stage-empty { position: absolute; inset: 0; display: grid; place-items: center; color: #777; font-size: 32px; }
+
+.ofm-transport { flex: none; display: flex; align-items: center; gap: 10px; }
+.ofm-time { font: 12px ui-monospace, monospace; color: var(--htk-muted); min-width: 92px; }
+.ofm-scrubber { flex: 1 1 auto; }
+
+.ofm-timeline { flex: none; max-height: 150px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+.ofm-track { display: flex; align-items: center; gap: 8px; }
+.ofm-track-label { flex: none; width: 56px; font-size: 11px; color: var(--htk-muted); }
+.ofm-track-lane { position: relative; flex: 1 1 auto; height: 28px; background: #fff; border: 1px solid var(--htk-line); border-radius: 6px; }
+.ofm-clip { position: absolute; top: 2px; bottom: 2px; border: 0; border-radius: 4px; padding: 0 6px; font-size: 10.5px; color: #fff; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+.ofm-clip--page { background: #278b56; }
+.ofm-clip--video { background: #3565ad; }
+.ofm-clip--audio { background: #b17c24; }
+.ofm-clip--image { background: #8250df; }
+
+@media (max-width: 760px) {
+  .ofm-editor { flex-direction: column; }
+  .ofm-side { width: auto; max-height: 45%; border-right: 0; border-bottom: 1px solid var(--htk-line); }
+}

@@ -3,21 +3,27 @@ import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import QRCode from 'qrcode';
 import HashcodSendIcon from './HashcodSendIcon';
+import { Progress } from './animate-ui/progress-radix';
+import { API, MAX_FILES, MAX_FILE, MAX_TOTAL, UploadAborted, uploadPackage, deletePackage, filesFromDrop, filesFromInput } from './hashcod-send/upload.js';
+import CodeViewer from './hashcod-send/CodeViewer.jsx';
+import PdfViewer from './hashcod-send/PdfViewer.jsx';
+import { CodeViewIcon, PdfViewIcon } from './hashcod-send/icons.jsx';
 import './tokenization.css';
 import './hashcod-send-tool.css';
 
 // Hashcod Send (Toolbook circle 18): send files from one device to another through the platform.
 // The sender uploads a package and gets a code like K7Q-4MP; on any other device inside the platform,
-// typing that code (or opening the link / scanning the QR) shows the package's files with previews.
-// Backend: /api/hashcod-send (hashcod-send-api.php). Packages expire after 24 hours.
-// UI patterns adapted from Watermelon UI (MIT): upload alert with progress (alert-7), copy → check
-// (button-34), link field with attached copy (button-15) and the joined segmented code (split-to-edit).
-const API = '/api/hashcod-send';
+// typing that code (or opening the link / scanning the QR) shows the package's files: image tiles,
+// inline video/audio, a code viewer for source/data files and a PDF viewer.
+// Backend: /api/hashcod-send (hashcod-send-api.php). Large files travel as resumable 8 MiB chunks
+// (hashcod-send/upload.js). Packages expire after 24 hours.
+// UI patterns: Watermelon UI (MIT) upload alert with progress (alert-7), copy → check (button-34), link
+// field with attached copy (button-15), joined segmented code (split-to-edit); Animate UI Progress;
+// assistant-ui's received-attachments layout (image tiles with a name/size swatch, document rows);
+// Control UI's Prism code highlighting in the code viewer.
 const CODE_LEN = 6;
 const ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
-const MAX_FILES = 20;
-const MAX_FILE = 50 * 1048576;
-const MAX_TOTAL = 200 * 1048576;
+const PREVIEW_IMAGE_LIMIT = 60;
 const RECENT_KEY = 'hashcod-send-recent-v1';
 export const SEND_LINK_PARAM = 'hashcod-send';
 
@@ -55,8 +61,17 @@ function deviceLabel() {
   return 'Navegador';
 }
 
-function fileUrl(code, index, inline) {
-  return `${API}?action=file&code=${encodeURIComponent(code)}&index=${index}&disposition=${inline ? 'inline' : 'attachment'}`;
+// mode: 'inline' (browser-rendered preview), 'text' (code viewer source) or 'attachment' (download).
+function fileUrl(code, index, mode) {
+  const disposition = mode === true ? 'inline' : mode === false ? 'attachment' : mode;
+  return `${API}?action=file&code=${encodeURIComponent(code)}&index=${index}&disposition=${disposition}`;
+}
+
+function formatDuration(seconds) {
+  if (!Number.isFinite(seconds) || seconds <= 0) return '';
+  if (seconds < 60) return `${Math.ceil(seconds)} s`;
+  const m = Math.floor(seconds / 60);
+  return m < 60 ? `${m} min ${Math.round(seconds % 60)} s` : `${Math.floor(m / 60)} h ${m % 60} min`;
 }
 
 function shareLink(code) {
@@ -73,34 +88,6 @@ async function api(url, options) {
     throw error;
   }
   return data;
-}
-const postJson = body => api(API, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }, body: JSON.stringify(body) });
-
-// XHR (not fetch) so the upload reports real progress.
-function uploadOne({ code, ownerToken, index, file, onProgress, signal }) {
-  return new Promise((resolve, reject) => {
-    const xhr = new XMLHttpRequest();
-    const form = new FormData();
-    form.append('action', 'upload');
-    form.append('code', code);
-    form.append('ownerToken', ownerToken);
-    form.append('index', String(index));
-    form.append('file', file, file.name);
-    xhr.open('POST', API);
-    xhr.withCredentials = true;
-    xhr.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
-    xhr.upload.onprogress = event => { if (event.lengthComputable) onProgress(event.loaded); };
-    xhr.onload = () => {
-      let data = {};
-      try { data = JSON.parse(xhr.responseText); } catch { /* not JSON */ }
-      if (xhr.status >= 200 && xhr.status < 300 && data.ok) resolve(data);
-      else reject(new Error(data.error || `La subida de «${file.name}» falló.`));
-    };
-    xhr.onerror = () => reject(new Error('Se cortó la conexión durante la subida.'));
-    xhr.onabort = () => reject(Object.assign(new Error('Envío cancelado.'), { aborted: true }));
-    signal.current = xhr;
-    xhr.send(form);
-  });
 }
 
 function readRecent() {
@@ -157,9 +144,7 @@ function CodeDisplay({ code }) {
 }
 
 function ProgressBar({ value, label }) {
-  return <div className="hsd-progress" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(value)}>
-    <span style={{ transform: `scaleX(${Math.max(0, Math.min(1, value / 100))})` }} />
-  </div>;
+  return <Progress value={Math.max(0, Math.min(100, value))} aria-label={label} className="hsd-anim-progress" />;
 }
 
 // ---- send ------------------------------------------------------------------------------------------
@@ -168,125 +153,149 @@ function SendPanel({ onShowCode }) {
   const [files, setFiles] = useState([]);
   const [note, setNote] = useState('');
   const [dragging, setDragging] = useState(false);
-  const [phase, setPhase] = useState('pick'); // pick | uploading | error
+  const [phase, setPhase] = useState('pick'); // pick | uploading
   const [error, setError] = useState('');
-  const [progress, setProgress] = useState({ loaded: 0, total: 0, current: 0 });
-  const inputRef = useRef(null);
-  const xhrRef = useRef(null);
-  const packageRef = useRef(null);
-  const cancelled = useRef(false);
+  const [progress, setProgress] = useState({ sent: 0, total: 0, index: 0, retrying: false, rate: 0 });
+  const controllerRef = useRef(null);
+  const samples = useRef([]);
 
   const filesRef = useRef(files);
   filesRef.current = files;
   useEffect(() => () => filesRef.current.forEach(f => f.previewUrl && URL.revokeObjectURL(f.previewUrl)), []);
 
   const total = files.reduce((sum, f) => sum + f.file.size, 0);
+  const folders = new Set(files.map(f => f.path.split('/')[0]).filter(Boolean)).size;
 
-  const addFiles = useCallback(list => {
+  const addItems = useCallback(items => {
     const next = [...filesRef.current];
     const rejected = [];
-    for (const file of Array.from(list || [])) {
-      if (next.length >= MAX_FILES) { rejected.push(`máximo ${MAX_FILES} archivos`); break; }
-      if (file.size > MAX_FILE) { rejected.push(`«${file.name}» supera 50 MB`); continue; }
-      if (next.some(f => f.file.name === file.name && f.file.size === file.size && f.file.lastModified === file.lastModified)) continue;
-      if (next.reduce((sum, f) => sum + f.file.size, 0) + file.size > MAX_TOTAL) { rejected.push(`«${file.name}» haría pasar el paquete de 200 MB`); continue; }
-      next.push({ id: `${file.name}-${file.size}-${file.lastModified}-${Math.random().toString(36).slice(2, 7)}`, file, previewUrl: file.type.startsWith('image/') ? URL.createObjectURL(file) : '' });
+    let size = next.reduce((sum, f) => sum + f.file.size, 0);
+    let previews = next.filter(f => f.previewUrl).length;
+    for (const { file, path } of items) {
+      if (next.length >= MAX_FILES) { rejected.push(`máximo ${MAX_FILES} archivos por paquete`); break; }
+      if (file.size > MAX_FILE) { rejected.push(`«${file.name}» supera 2 GB`); continue; }
+      if (next.some(f => f.file.name === file.name && f.path === path && f.file.size === file.size && f.file.lastModified === file.lastModified)) continue;
+      if (size + file.size > MAX_TOTAL) { rejected.push(`«${file.name}» haría pasar el paquete de 5 GB`); continue; }
+      size += file.size;
+      const preview = file.type.startsWith('image/') && previews < PREVIEW_IMAGE_LIMIT;
+      if (preview) previews += 1;
+      next.push({ id: `${path}/${file.name}-${file.size}-${file.lastModified}-${Math.random().toString(36).slice(2, 7)}`, file, path: path || '', previewUrl: preview ? URL.createObjectURL(file) : '' });
     }
-    setError(rejected.length ? `No se agregó: ${rejected.join(', ')}.` : '');
+    setError(rejected.length ? `No se agregó: ${[...new Set(rejected)].slice(0, 4).join(', ')}.` : '');
     setFiles(next);
   }, []);
 
   // Paste files straight into the panel (screenshots, copied files).
   useEffect(() => {
     if (phase !== 'pick') return undefined;
-    const onPaste = event => { if (event.clipboardData?.files?.length) { event.preventDefault(); addFiles(event.clipboardData.files); } };
+    const onPaste = event => { if (event.clipboardData?.files?.length) { event.preventDefault(); addItems(filesFromInput(event.clipboardData.files)); } };
     window.addEventListener('paste', onPaste);
     return () => window.removeEventListener('paste', onPaste);
-  }, [phase, addFiles]);
+  }, [phase, addItems]);
 
   const removeFile = id => setFiles(current => {
     const gone = current.find(f => f.id === id);
     if (gone?.previewUrl) URL.revokeObjectURL(gone.previewUrl);
     return current.filter(f => f.id !== id);
   });
+  const clearAll = () => { files.forEach(f => f.previewUrl && URL.revokeObjectURL(f.previewUrl)); setFiles([]); setError(''); };
 
   async function send() {
     if (!files.length) return;
-    setError(''); setPhase('uploading'); cancelled.current = false;
-    setProgress({ loaded: 0, total, current: 0 });
+    const controller = {};
+    controllerRef.current = controller;
+    samples.current = [];
+    setError(''); setPhase('uploading');
+    setProgress({ sent: 0, total, index: 0, retrying: false, rate: 0 });
     try {
-      const created = await postJson({ action: 'create', note, device: deviceLabel(), files: files.map(f => ({ name: f.file.name, size: f.file.size, type: f.file.type })) });
-      packageRef.current = created;
-      let done = 0;
-      for (let i = 0; i < files.length; i += 1) {
-        if (cancelled.current) throw Object.assign(new Error('Envío cancelado.'), { aborted: true });
-        setProgress(p => ({ ...p, current: i }));
-        await uploadOne({ code: created.code, ownerToken: created.ownerToken, index: i, file: files[i].file, signal: xhrRef, onProgress: loaded => setProgress(p => ({ ...p, loaded: done + loaded })) });
-        done += files[i].file.size;
-        setProgress(p => ({ ...p, loaded: done }));
-      }
-      const finished = await postJson({ action: 'finish', code: created.code, ownerToken: created.ownerToken });
-      const entry = { code: created.code, ownerToken: created.ownerToken, expiresAt: created.expiresAt, count: files.length, totalBytes: total, names: files.slice(0, 3).map(f => f.file.name) };
+      const result = await uploadPackage({
+        items: files.map(f => ({ file: f.file, path: f.path })), note, device: deviceLabel(), controller,
+        onProgress: ({ sent, index, retrying }) => {
+          const now = performance.now();
+          const list = samples.current;
+          list.push([now, sent]);
+          while (list.length > 2 && now - list[0][0] > 6000) list.shift();
+          const [t0, s0] = list[0];
+          const rate = now - t0 > 500 ? ((sent - s0) / (now - t0)) * 1000 : 0;
+          setProgress({ sent, total, index, retrying, rate });
+        },
+      });
+      const entry = { code: result.code, ownerToken: result.ownerToken, expiresAt: result.expiresAt, count: files.length, totalBytes: total, names: files.slice(0, 3).map(f => f.file.name) };
       writeRecent([entry, ...readRecent().filter(r => r.code !== entry.code)]);
       files.forEach(f => f.previewUrl && URL.revokeObjectURL(f.previewUrl));
-      setFiles([]); setNote(''); setPhase('pick'); packageRef.current = null;
-      onShowCode({ ...entry, package: finished.package });
+      setFiles([]); setNote(''); setPhase('pick');
+      onShowCode({ ...entry, package: result.package });
     } catch (e) {
-      const pkg = packageRef.current;
-      if (pkg) postJson({ action: 'delete', code: pkg.code, ownerToken: pkg.ownerToken }).catch(() => {});
-      packageRef.current = null;
-      setPhase(e?.aborted ? 'pick' : 'error');
-      setError(e?.aborted ? '' : (e?.message || 'No se pudo enviar el paquete.'));
+      if (controller.created) deletePackage(controller.created.code, controller.created.ownerToken).catch(() => {});
+      setPhase('pick');
+      setError(e instanceof UploadAborted || e?.aborted ? '' : (e?.message || 'No se pudo enviar el paquete.'));
+    } finally {
+      controllerRef.current = null;
     }
   }
 
-  function cancel() {
-    cancelled.current = true;
-    try { xhrRef.current?.abort(); } catch { /* already finished */ }
-  }
-
-  const percent = progress.total ? (progress.loaded / progress.total) * 100 : 0;
+  const percent = progress.total ? (progress.sent / progress.total) * 100 : (phase === 'uploading' ? 100 : 0);
 
   if (phase === 'uploading') {
-    const current = files[progress.current]?.file.name || '';
+    const current = files[progress.index];
+    const remaining = progress.rate > 0 ? (progress.total - progress.sent) / progress.rate : 0;
     return <div className="hsd-pane">
       <div className="hsd-upload" role="status" aria-live="polite">
         <span className="hsd-upload-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5M5 15v3.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V15" /></svg></span>
         <div className="hsd-upload-body">
-          <p className="hsd-upload-title">Subiendo {files.length === 1 ? `«${current}»` : `${files.length} archivos`}</p>
-          <p className="hsd-upload-sub">{files.length > 1 ? `Archivo ${progress.current + 1} de ${files.length}: ${current}` : 'Espera mientras se sube tu archivo.'}</p>
+          <p className="hsd-upload-title">Subiendo {files.length === 1 ? `«${current?.file.name || ''}»` : `${files.length} archivos`}</p>
+          <p className="hsd-upload-sub">{progress.retrying
+            ? 'Se cortó la conexión. Reintentando desde donde quedó…'
+            : files.length > 1 ? `Archivo ${progress.index + 1} de ${files.length}: ${current?.path ? current.path + '/' : ''}${current?.file.name || ''}` : 'Los archivos grandes se envían por partes y se reanudan si se corta la conexión.'}</p>
           <ProgressBar value={percent} label="Progreso del envío" />
-          <div className="hsd-upload-meta"><span>{formatBytes(progress.loaded)} de {formatBytes(progress.total)}</span><span>{Math.round(percent)} %</span></div>
-          <div className="hsd-upload-actions"><button type="button" className="hsd-ghost" onClick={cancel}>Cancelar</button></div>
+          <div className="hsd-upload-meta">
+            <span>{formatBytes(progress.sent)} de {formatBytes(progress.total)}</span>
+            <span>{progress.rate > 0 ? `${formatBytes(progress.rate)}/s${remaining > 1 ? `, faltan ${formatDuration(remaining)}` : ''}` : `${Math.round(percent)} %`}</span>
+          </div>
+          <div className="hsd-upload-actions"><button type="button" className="hsd-ghost" onClick={() => controllerRef.current?.abort?.()}>Cancelar</button></div>
         </div>
       </div>
     </div>;
   }
 
   return <div className="hsd-pane">
-    <label className="hsd-drop" data-dragging={dragging} data-compact={files.length > 0}
+    <div className="hsd-drop" data-dragging={dragging} data-compact={files.length > 0}
       onDragEnter={e => { e.preventDefault(); setDragging(true); }} onDragOver={e => { e.preventDefault(); setDragging(true); }}
       onDragLeave={e => { if (!e.currentTarget.contains(e.relatedTarget)) setDragging(false); }}
-      onDrop={e => { e.preventDefault(); setDragging(false); addFiles(e.dataTransfer.files); }}>
-      <input ref={inputRef} type="file" multiple className="htk-sr-only" onChange={e => { addFiles(e.target.files); e.target.value = ''; }} />
+      onDrop={async e => { e.preventDefault(); setDragging(false); addItems(await filesFromDrop(e.dataTransfer)); }}>
       <span className="hsd-drop-icon" aria-hidden="true"><HashcodSendIcon /></span>
-      <span className="hsd-drop-title">{files.length ? 'Agregar más archivos' : 'Arrastra archivos aquí o toca para elegirlos'}</span>
-      {!files.length && <span className="hsd-drop-sub">Hasta {MAX_FILES} archivos, 50 MB cada uno y 200 MB por paquete. También puedes pegarlos.</span>}
-    </label>
+      <span className="hsd-drop-text">
+        <span className="hsd-drop-title">{files.length ? 'Agregar más' : 'Arrastra archivos o carpetas aquí'}</span>
+        {!files.length && <span className="hsd-drop-sub">Cualquier tipo de archivo: hasta {MAX_FILES} por paquete, 2 GB cada uno y 5 GB en total. También puedes pegarlos.</span>}
+      </span>
+      <span className="hsd-drop-buttons">
+        <label className="htk-button hsd-pick">
+          <input type="file" multiple className="htk-sr-only" onChange={e => { addItems(filesFromInput(e.target.files)); e.target.value = ''; }} />
+          Elegir archivos
+        </label>
+        <label className="htk-button hsd-pick">
+          <input type="file" multiple webkitdirectory="" directory="" className="htk-sr-only" onChange={e => { addItems(filesFromInput(e.target.files)); e.target.value = ''; }} />
+          Elegir carpeta
+        </label>
+      </span>
+    </div>
 
     {files.length > 0 && <>
       <ul className="hsd-list" aria-label="Archivos del paquete">
         <AnimatePresence initial={false}>
-          {files.map(f => <motion.li key={f.id} layout initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: .16 }} className="hsd-row">
+          {files.map(f => <motion.li key={f.id} layout={files.length <= 40} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: .16 }} className="hsd-row">
             {f.previewUrl ? <img className="hsd-thumb" src={f.previewUrl} alt="" /> : <FileMark name={f.file.name} type={f.file.type} />}
-            <span className="hsd-row-text"><span className="hsd-row-name">{f.file.name}</span><span className="hsd-row-size">{formatBytes(f.file.size)}</span></span>
+            <span className="hsd-row-text"><span className="hsd-row-name">{f.file.name}</span><span className="hsd-row-size">{f.path ? `${f.path}, ` : ''}{formatBytes(f.file.size)}</span></span>
             <button type="button" className="hsd-icon-btn" onClick={() => removeFile(f.id)} aria-label={`Quitar ${f.file.name}`}>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
             </button>
           </motion.li>)}
         </AnimatePresence>
       </ul>
-      <div className="hsd-summary"><span>{files.length} {files.length === 1 ? 'archivo' : 'archivos'}</span><span>{formatBytes(total)} de 200 MB</span></div>
+      <div className="hsd-summary">
+        <span>{files.length} {files.length === 1 ? 'archivo' : 'archivos'}{folders ? ` en ${folders} ${folders === 1 ? 'carpeta' : 'carpetas'}` : ''}</span>
+        <span>{formatBytes(total)} de 5 GB<button type="button" className="hsd-link-btn" onClick={clearAll}>Quitar todo</button></span>
+      </div>
       <label className="hsd-field"><span>Mensaje para quien recibe (opcional)</span>
         <input type="text" value={note} maxLength={280} onChange={e => setNote(e.target.value)} placeholder="Por ejemplo: fotos del viaje" />
       </label>
@@ -330,7 +339,7 @@ function SentCard({ entry, onBack }) {
 
   async function remove() {
     setDeleting(true);
-    try { await postJson({ action: 'delete', code: entry.code, ownerToken: entry.ownerToken }); } catch { /* already gone */ }
+    try { await deletePackage(entry.code, entry.ownerToken); } catch { /* already gone */ }
     writeRecent(readRecent().filter(r => r.code !== entry.code));
     onBack();
   }
@@ -403,29 +412,22 @@ function CodeInput({ value, onChange, onSubmit, disabled }) {
   </div>;
 }
 
+// Inline media preview inside the package view (images, video, audio). Code and PDF files open in
+// their own full-height viewers instead.
 function Preview({ code, file, onClose }) {
-  const src = fileUrl(code, file.index, true);
-  const [text, setText] = useState(null);
+  const src = fileUrl(code, file.index, 'inline');
   const ref = useRef(null);
   const reduce = useReducedMotion();
   useEffect(() => { ref.current?.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' }); }, [file.index, reduce]);
-  useEffect(() => {
-    if (file.type !== 'text/plain') return undefined;
-    let live = true;
-    fetch(src, { credentials: 'same-origin' }).then(r => r.text()).then(t => { if (live) setText(t.slice(0, 200000)); }).catch(() => { if (live) setText(''); });
-    return () => { live = false; };
-  }, [src, file.type]);
   let body;
-  if (file.type.startsWith('image/')) body = <img className="hsd-preview-media" src={src} alt={file.name} />;
-  else if (file.type.startsWith('video/')) body = <video className="hsd-preview-media" src={src} controls playsInline />;
-  else if (file.type.startsWith('audio/')) body = <audio className="hsd-preview-audio" src={src} controls />;
-  else if (file.type === 'application/pdf') body = <iframe className="hsd-preview-frame" src={src} title={file.name} />;
-  else body = text === null ? <p className="hsd-muted">Cargando…</p> : <pre className="hsd-preview-text">{text || 'Archivo vacío.'}</pre>;
+  if (file.viewer === 'image') body = <img className="hsd-preview-media" src={src} alt={file.name} />;
+  else if (file.viewer === 'video') body = <video className="hsd-preview-media" src={src} controls playsInline />;
+  else body = <audio className="hsd-preview-audio" src={src} controls />;
   return <div ref={ref} className="hsd-preview" role="region" aria-label={`Vista previa de ${file.name}`}>
     <div className="hsd-preview-bar">
       <span className="hsd-row-name">{file.name}</span>
       <div className="hsd-preview-actions">
-        <a className="htk-button" href={fileUrl(code, file.index, false)} download={file.name}>Descargar</a>
+        <a className="htk-button" href={fileUrl(code, file.index, 'attachment')} download={file.name}>Descargar</a>
         <button type="button" className="htk-button" onClick={onClose}>Cerrar vista previa</button>
       </div>
     </div>
@@ -433,22 +435,46 @@ function Preview({ code, file, onClose }) {
   </div>;
 }
 
+function ViewerButton({ file, onOpen }) {
+  if (file.viewer === 'code') return <button type="button" className="hsd-view-btn" disabled={!file.uploaded} onClick={() => onOpen(file)} aria-label={`Ver código de ${file.name}`} title="Ver código">
+    <CodeViewIcon /><span>Ver código</span>
+  </button>;
+  if (file.viewer === 'pdf') return <button type="button" className="hsd-view-btn hsd-view-btn--pdf" disabled={!file.uploaded} onClick={() => onOpen(file)} aria-label={`Ver PDF ${file.name}`} title="Ver PDF">
+    <PdfViewIcon /><span>Ver PDF</span>
+  </button>;
+  if (file.viewer === 'video' || file.viewer === 'audio') return <button type="button" className="hsd-view-btn" disabled={!file.uploaded} onClick={() => onOpen(file)} aria-label={`Reproducir ${file.name}`} title="Reproducir">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z" /></svg><span>Reproducir</span>
+  </button>;
+  return null;
+}
+
 function ReceivePanel({ initialCode }) {
   const [code, setCode] = useState(cleanCode(initialCode));
   const [state, setState] = useState({ status: 'idle', error: '', pkg: null });
   const [preview, setPreview] = useState(null);
+  const [viewer, setViewer] = useState(null);
   const now = useNow(30000);
   const openedCode = state.pkg?.code;
+  const openFile = useCallback(file => {
+    if (file.viewer === 'code' || file.viewer === 'pdf') setViewer(file);
+    else setPreview(file);
+  }, []);
 
-  const open = useCallback(async (value = code) => {
+  const shownCode = useRef('');
+  // silent: the background refresh while the sender is still uploading (no loading state, no reset).
+  const open = useCallback(async (value = code, silent = false) => {
     const clean = cleanCode(value);
     if (clean.length !== CODE_LEN) { setState({ status: 'error', error: `El código tiene ${CODE_LEN} caracteres.`, pkg: null }); return; }
-    setState(s => ({ ...s, status: 'loading', error: '' }));
-    setPreview(null);
+    if (!silent) setState(s => ({ ...s, status: 'loading', error: '' }));
     try {
       const data = await api(`${API}?action=open&code=${clean}`);
+      if (shownCode.current !== data.package.code) { setPreview(null); setViewer(null); }
+      shownCode.current = data.package.code;
       setState({ status: 'ready', error: '', pkg: data.package });
     } catch (e) {
+      if (silent && e?.status !== 404) return;
+      shownCode.current = '';
+      setPreview(null); setViewer(null);
       setState({ status: 'error', error: e?.message || 'No se pudo abrir el paquete.', pkg: null });
     }
   }, [code]);
@@ -459,13 +485,16 @@ function ReceivePanel({ initialCode }) {
   // While the sender is still uploading, refresh until the package is ready.
   useEffect(() => {
     if (state.pkg?.status !== 'uploading') return undefined;
-    const id = setInterval(() => { open(state.pkg.code); }, 3000);
+    const id = setInterval(() => { open(state.pkg.code, true); }, 3000);
     return () => clearInterval(id);
   }, [state.pkg, open]);
 
   const pkg = state.pkg;
   const ready = pkg?.status === 'ready';
   const uploadedCount = pkg ? pkg.files.filter(f => f.uploaded).length : 0;
+  const receivedBytes = pkg ? pkg.files.reduce((sum, f) => sum + (f.received || 0), 0) : 0;
+  const images = pkg ? pkg.files.filter(f => f.viewer === 'image') : [];
+  const others = pkg ? pkg.files.filter(f => f.viewer !== 'image') : [];
 
   async function downloadAll() {
     for (const file of pkg.files) {
@@ -496,30 +525,39 @@ function ReceivePanel({ initialCode }) {
       </header>
       {pkg.note && <blockquote className="hsd-note">{pkg.note}</blockquote>}
       {!ready && <div className="hsd-waiting" role="status">
-        <p>Quien envía todavía está subiendo los archivos ({uploadedCount} de {pkg.files.length}). Esta vista se actualiza sola.</p>
-        <ProgressBar value={(uploadedCount / Math.max(1, pkg.files.length)) * 100} label="Archivos disponibles" />
+        <p>Quien envía todavía está subiendo: {uploadedCount} de {pkg.files.length} archivos listos, {formatBytes(receivedBytes)} de {formatBytes(pkg.totalBytes)}. Esta vista se actualiza sola.</p>
+        <ProgressBar value={(receivedBytes / Math.max(1, pkg.totalBytes)) * 100} label="Paquete disponible" />
       </div>}
-      <ul className="hsd-grid" aria-label="Archivos recibidos">
-        {pkg.files.map(file => <li key={file.index} className="hsd-card" data-ready={file.uploaded}>
-          <button type="button" className="hsd-card-visual" disabled={!file.uploaded || !file.previewable} onClick={() => setPreview(file)} aria-label={file.previewable ? `Ver ${file.name}` : file.name}>
-            {file.uploaded && file.type.startsWith('image/') && file.previewable
-              ? <img src={fileUrl(pkg.code, file.index, true)} alt="" loading="lazy" />
-              : <FileMark name={file.name} type={file.type} />}
+      {images.length > 0 && <ul className="hsd-tiles" aria-label="Imágenes recibidas">
+        {images.map(file => <li key={file.index} className="hsd-tile" data-ready={file.uploaded}>
+          <button type="button" className="hsd-tile-btn" disabled={!file.uploaded} onClick={() => openFile(file)} aria-label={`Ver ${file.name}`}>
+            {file.uploaded ? <img src={fileUrl(pkg.code, file.index, 'inline')} alt="" loading="lazy" /> : <span className="hsd-tile-wait" aria-hidden="true" />}
           </button>
-          <div className="hsd-card-body">
-            <span className="hsd-row-name" title={file.name}>{file.name}</span>
-            <span className="hsd-row-size">{file.uploaded ? formatBytes(file.size) : 'Subiendo…'}</span>
-          </div>
-          <div className="hsd-card-actions">
-            {file.previewable && <button type="button" className="hsd-ghost" disabled={!file.uploaded} onClick={() => setPreview(file)}>Ver</button>}
-            {file.uploaded
-              ? <a className="hsd-ghost hsd-ghost--accent" href={fileUrl(pkg.code, file.index, false)} download={file.name}>Descargar</a>
-              : <span className="hsd-ghost" aria-disabled="true">Descargar</span>}
-          </div>
+          <span className="hsd-tile-swatch"><span className="hsd-row-name" title={file.name}>{file.name}</span><span className="hsd-row-size">{file.uploaded ? formatBytes(file.size) : 'Subiendo…'}</span></span>
+          {file.uploaded && <a className="hsd-tile-dl" href={fileUrl(pkg.code, file.index, 'attachment')} download={file.name} aria-label={`Descargar ${file.name}`}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" /></svg>
+          </a>}
         </li>)}
-      </ul>
+      </ul>}
+      {others.length > 0 && <ul className="hsd-docs" aria-label="Archivos recibidos">
+        {others.map(file => <li key={file.index} className="hsd-doc" data-ready={file.uploaded}>
+          <FileMark name={file.name} type={file.type} />
+          <span className="hsd-row-text">
+            <span className="hsd-row-name" title={file.name}>{file.name}</span>
+            <span className="hsd-row-size">{file.path ? `${file.path}, ` : ''}{file.uploaded ? formatBytes(file.size) : `Subiendo… ${formatBytes(file.received || 0)} de ${formatBytes(file.size)}`}</span>
+          </span>
+          <span className="hsd-doc-actions">
+            <ViewerButton file={file} onOpen={openFile} />
+            {file.uploaded
+              ? <a className="hsd-ghost hsd-ghost--accent" href={fileUrl(pkg.code, file.index, 'attachment')} download={file.name} aria-label={`Descargar ${file.name}`}>Descargar</a>
+              : <span className="hsd-ghost" aria-disabled="true">Descargar</span>}
+          </span>
+        </li>)}
+      </ul>}
       {preview && <Preview code={pkg.code} file={preview} onClose={() => setPreview(null)} />}
     </section>}
+    {pkg && viewer?.viewer === 'code' && <CodeViewer file={viewer} src={fileUrl(pkg.code, viewer.index, 'text')} downloadHref={fileUrl(pkg.code, viewer.index, 'attachment')} onClose={() => setViewer(null)} />}
+    {pkg && viewer?.viewer === 'pdf' && <PdfViewer file={viewer} src={fileUrl(pkg.code, viewer.index, 'inline')} downloadHref={fileUrl(pkg.code, viewer.index, 'attachment')} onClose={() => setViewer(null)} />}
 
     {!pkg && state.status !== 'error' && <p className="hsd-muted hsd-hint">El código aparece en el dispositivo que envía, debajo del QR. Mayúsculas y guion son opcionales.</p>}
   </div>;

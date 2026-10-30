@@ -1,0 +1,99 @@
+/* Hashcod Send viewers (code + PDF): a full-height sheet above the tool, same tokens as .hsd. */
+.hsv-backdrop {
+  --hsv-ink: #202020;
+  --hsv-ink-soft: #4a4a4a;
+  --hsv-muted: #858585;
+  --hsv-line: #ededed;
+  --hsv-line-strong: #dcdcdc;
+  --hsv-wash: #fafafa;
+  --hsv-accent: #278b56;
+  --hsv-match: #fff4c2;
+  --hsv-match-current: #ffe08a;
+  --hsv-gutter: #a3a3a3;
+  --hsv-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  position: fixed; inset: 0; z-index: 2147483645; display: grid; place-items: center; padding: 20px;
+  background: #1414141f; backdrop-filter: blur(4px);
+  font: 400 13px/1.5 Inter, system-ui, sans-serif; color: var(--hsv-ink);
+}
+.hsv-backdrop *, .hsv-backdrop *::before, .hsv-backdrop *::after { box-sizing: border-box; }
+.hsv { display: flex; flex-direction: column; width: min(1120px, 100%); height: min(860px, calc(100dvh - 40px)); overflow: hidden; border: 1px solid #e5e5e5; border-radius: 16px; background: #fff; box-shadow: 0 24px 64px #0000001f, 0 2px 6px #0000000d; }
+.hsv-head { flex: none; display: flex; align-items: center; gap: 12px; padding: 14px 16px 14px 18px; border-bottom: 1px solid var(--hsv-line); }
+.hsv-mark { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border: 1px solid #e6e6e6; border-radius: 9px; background: var(--hsv-wash); }
+.hsv-mark svg { width: 18px; height: 18px; }
+.hsv-titles { min-width: 0; flex: 1; }
+.hsv-title { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 600; letter-spacing: -.015em; }
+.hsv-subtitle { margin: 1px 0 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--hsv-muted); font-size: 12px; }
+.hsv-actions { display: flex; align-items: center; gap: 6px; flex: none; }
+.hsv-backdrop button, .hsv-backdrop input { font: inherit; }
+.hsv-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: 0 11px; border: 1px solid var(--hsv-line-strong); border-radius: 7px; background: #fff; color: var(--hsv-ink); font-size: 12px; font-weight: 500; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color 100ms, border-color 100ms; }
+.hsv-btn[aria-pressed="true"] { border-color: var(--hsv-ink); background: var(--hsv-ink); color: #fff; }
+.hsv-btn--primary { border-color: var(--hsv-ink); background: var(--hsv-ink); color: #fff; }
+@media (hover: hover) {
+  .hsv-btn:not([aria-pressed="true"]):not(.hsv-btn--primary):hover:not(:disabled) { background: var(--hsv-wash); }
+  .hsv-btn--primary:hover:not(:disabled), .hsv-btn[aria-pressed="true"]:hover:not(:disabled) { background: #383838; }
+}
+.hsv-btn:disabled, .hsv-icon:disabled { opacity: .45; cursor: default; }
+.hsv-icon { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--hsv-line-strong); border-radius: 7px; background: #fff; color: var(--hsv-ink); cursor: pointer; }
+@media (hover: hover) { .hsv-icon:hover:not(:disabled) { background: var(--hsv-wash); } }
+.hsv-icon svg, .hsv-close svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.hsv-close { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border: 0; border-radius: 8px; background: transparent; color: #737373; cursor: pointer; }
+.hsv-close:hover { background: var(--hsv-wash); color: var(--hsv-ink); }
+.hsv-backdrop :focus-visible { outline: 2px solid var(--hsv-accent); outline-offset: 2px; }
+.hsv-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.hsv-state { display: flex; align-items: center; justify-content: center; gap: 10px; flex: 1; padding: 40px 20px; color: var(--hsv-muted); text-align: center; }
+.hsv-spinner { width: 16px; height: 16px; border: 2px solid var(--hsv-line-strong); border-top-color: var(--hsv-ink); border-radius: 50%; animation: hsv-spin .8s linear infinite; }
+@keyframes hsv-spin { to { transform: rotate(360deg); } }
+
+/* Code viewer */
+.hcv-toolbar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 16px; border-bottom: 1px solid var(--hsv-line); background: var(--hsv-wash); }
+.hcv-search { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1 1 260px; max-width: 420px; padding: 0 10px; border: 1px solid var(--hsv-line-strong); border-radius: 8px; background: #fff; }
+.hcv-search:focus-within { border-color: var(--hsv-accent); box-shadow: 0 0 0 3px #278b5626; }
+.hcv-search svg { width: 15px; height: 15px; flex: none; fill: none; stroke: var(--hsv-muted); stroke-width: 1.9; stroke-linecap: round; }
+.hcv-search input { flex: 1; min-width: 0; min-height: 32px; border: 0; outline: none; background: transparent; color: var(--hsv-ink); }
+.hsv-backdrop .hcv-search input:focus-visible { outline: none; }
+.hcv-search input::-webkit-search-cancel-button { filter: grayscale(1); opacity: .6; cursor: pointer; }
+.hcv-count { flex: none; color: var(--hsv-muted); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.hcv-toggles { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.hcv-badge { display: inline-flex; align-items: center; min-height: 24px; padding: 0 9px; border-radius: 999px; font-size: 11.5px; font-weight: 500; }
+.hcv-badge[data-ok="true"] { background: #edf8f1; color: #278b56; }
+.hcv-badge[data-ok="false"] { background: #fff3f1; color: #b42318; }
+.hcv-scroll { flex: 1; min-height: 0; overflow: auto; background: #fff; }
+.hcv-note { margin: 0; padding: 8px 16px; border-bottom: 1px solid var(--hsv-line); background: #fffbeb; color: #8a6116; font-size: 12px; }
+.hcv-pre { margin: 0; padding: 10px 0 24px; font: 12.5px/1.65 var(--hsv-mono); tab-size: 2; color: #24292f; }
+.hcv-pre code { font: inherit; display: block; min-width: max-content; }
+.hcv-scroll[data-wrap="true"] .hcv-pre code { min-width: 0; }
+.hcv-line { display: flex; padding-right: 20px; }
+.hcv-line[data-match] { background: var(--hsv-match); }
+.hcv-line[data-current] { background: var(--hsv-match-current); }
+.hcv-num { position: sticky; left: 0; flex: none; width: 4.5em; padding: 0 14px 0 8px; background: inherit; color: var(--hsv-gutter); text-align: right; user-select: none; font-variant-numeric: tabular-nums; }
+.hcv-line:not([data-match]) .hcv-num { background: #fff; }
+.hcv-code { flex: 1; white-space: pre; }
+.hcv-scroll[data-wrap="true"] .hcv-code { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* PDF viewer */
+.hpv-toolbar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 16px; border-bottom: 1px solid var(--hsv-line); background: var(--hsv-wash); }
+.hpv-group { display: flex; align-items: center; gap: 6px; }
+.hpv-page { display: flex; align-items: center; gap: 6px; color: var(--hsv-ink-soft); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.hpv-page input { width: 52px; min-height: 32px; padding: 0 6px; border: 1px solid var(--hsv-line-strong); border-radius: 7px; background: #fff; color: var(--hsv-ink); text-align: center; }
+.hpv-zoom { min-width: 64px; font-variant-numeric: tabular-nums; }
+.hpv-stage { position: relative; flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; align-items: center; padding: 16px; background: #f1f1f2; }
+.hpv-canvas { display: block; margin: 0 auto; border-radius: 4px; background: #fff; box-shadow: 0 1px 3px #0000001f, 0 8px 24px #00000014; }
+.hpv-busy { position: sticky; bottom: 8px; margin-top: 8px; padding: 4px 10px; border-radius: 999px; background: #202020d9; color: #fff; font-size: 11.5px; }
+
+@media (max-width: 640px) {
+  .hsv-backdrop { padding: 0; }
+  .hsv { width: 100%; height: 100dvh; border-radius: 0; border: 0; }
+  .hsv-head { flex-wrap: wrap; padding: 12px; }
+  .hsv-actions { order: 3; width: 100%; }
+  .hsv-actions > * { flex: 1; }
+  .hsv-btn, .hsv-icon, .hsv-close, .hpv-page input, .hcv-search input { min-height: 44px; }
+  .hsv-icon, .hsv-close { width: 44px; height: 44px; }
+  .hcv-toolbar, .hpv-toolbar { padding: 8px 12px; }
+  .hcv-search { max-width: none; }
+  .hcv-pre { font-size: 12px; }
+  .hpv-stage { padding: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hsv-spinner { animation-duration: 2.4s; }
+  .hsv-btn, .hsv-icon { transition: none; }
+}

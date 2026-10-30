@@ -5,13 +5,19 @@ code. Same Toolbook access rules as every other tool (Pro, free month or invited
 
 ## How it works
 
-1. **Enviar**: drop/pick/paste up to 20 files (50 MB each, 200 MB per package) and an optional message.
-   The browser creates a package, uploads each file with real progress, then closes it. The sender gets
-   a code like `K7Q-4MP`, a link `https://<host>/#hashcod-send=K7Q4MP` and a QR of that link.
+1. **Enviar**: drop/pick/paste files **or whole folders** of any type — up to 200 files, 2 GB each, 5 GB
+   per package — and an optional message. Files travel as resumable chunks (below) with real progress,
+   speed and time left; a dropped connection resumes from the last confirmed byte. The sender gets a
+   code like `K7Q-4MP`, a link `https://<host>/#hashcod-send=K7Q4MP` and a QR of that link.
 2. **Recibir**: on any other device inside the platform, open circle 18 → Recibir and type the code
    (case and dash optional), or open the link/QR, which opens straight into Recibir with the code filled.
-   Images, video, audio, PDF and plain text preview inline; everything downloads with its original name
-   and exact bytes (`X-Content-SHA256` header).
+   Images show as tiles; everything else as rows with its folder path. **Source/data files** (JSON, JS/TS,
+   Python, YAML, SQL, Markdown, shell, … up to 5 MB) get the *Ver código* button (owner-supplied
+   `escaneo-qr` icon) that opens the **code viewer**: Prism highlighting (the platform's Control UI
+   setup), line numbers, search with match count, wrap toggle, JSON validation + *Formatear*, copy and
+   download. **PDFs** get the *Ver PDF* button (owner-supplied `archivo-pdf` icon) that opens the **PDF
+   viewer** on the platform's PDF.js engine: page navigation/jump, zoom, ←/→ keys. Video/audio play
+   inline with HTTP Range seeking. Everything downloads with its original name and exact bytes.
 3. The sender sees the download count, can delete the package early, and keeps a "last 24 hours" list
    (codes + owner tokens in that browser's `localStorage` only). Packages expire after 24 hours.
 
@@ -22,14 +28,19 @@ code. Same Toolbook access rules as every other tool (Pro, free month or invited
 | Action | Who | What |
 | --- | --- | --- |
 | `create` (POST JSON) | sender | declares files; returns `code`, `ownerToken` (only its SHA-256 is stored) |
-| `upload` (POST multipart) | sender | one file per call into its declared slot; size must match |
+| `chunk` (POST multipart) | sender | one chunk: `index`, byte `offset`, bytes; answers `received` (409 + resume point if ahead) |
 | `finish` / `delete` (POST JSON) | sender | close the package / remove it and its blobs |
 | `status` (GET) | sender | package + download count |
 | `open` (GET) | receiver | public view of the package (never the owner hash) |
-| `file` (GET) | receiver | the bytes; `disposition=inline` only for safe preview types |
+| `file` (GET) | receiver | streamed bytes; `inline` only for safe preview types (with `Range`), `text` for the code viewer (text/plain), else attachment |
 
 - **Codes**: 6 characters from `23456789ABCDEFGHJKMNPQRSTUVWXYZ` (~10⁹ values). Lookups are limited per
   client (60 / 10 min) and wrong codes harder (15 / 10 min).
+- **Chunks** (tus-style, https://tus.io/protocols/resumable-upload): 8 MiB, lowered automatically to fit
+  `upload_max_filesize`/`post_max_size` (a default php.ini gets 2 MiB); the size is stored per package.
+  The server accepts only the next expected offset or a re-send of one it has; the client retries
+  transient failures with backoff (1–30 s) and waits for `online`. Each chunk is its own stored object,
+  so no object exceeds Supabase's per-object limit, and downloads stream part by part.
 - **Storage**: package metadata in shared state (Redis) with its own TTL, else a local file whose expiry
   is enforced on read. Blobs in the private Supabase Storage bucket when `SUPABASE_URL` + secret key are
   set (object paths are hashes, never the code), else `data_storage/hashcod-send/`. With several
@@ -40,7 +51,12 @@ code. Same Toolbook access rules as every other tool (Pro, free month or invited
 
 ## Tests
 
-- `node tests/e2e/test_hashcod_send_browser.cjs` — real PHP router + Chromium: desktop sends 3 files,
-  a separate phone-sized browser opens the link, previews image and text, downloads exact bytes, tries
-  a wrong code; the sender sees the download and deletes the package.
-- `php tests/test_hashcod_send.php` — code format/normalisation, limits, owner token, expiry.
+- `node tests/e2e/test_hashcod_send_browser.cjs` — real PHP router (production upload limits) +
+  Chromium: desktop sends 7 files incl. a folder and a 20 MB file in 3 chunks while one chunk is
+  dropped (resumes, no restart); a separate phone-sized browser opens the link, opens JSON and Python in
+  the code viewer (highlighting, format, search, Escape), the PDF in the PDF viewer (text drawn, page 2),
+  checks a Range request across parts, previews the image and downloads exact bytes; wrong code; delete.
+  Needs the PDF.js assets built (`npm run build` in center-empty-state-build, or its pdf steps).
+- `php tests/test_hashcod_send.php` — codes, limits, folder paths, chunk rules (alignment, ahead-of-offset
+  refusal with resume point, idempotent re-send, exact remainder), multi-part reads and ranges, viewers,
+  expiry and delete. Passes with any php.ini upload limit.

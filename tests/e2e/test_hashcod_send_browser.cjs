@@ -1,8 +1,11 @@
 'use strict';
 // Hashcod Send (Toolbook circle 18) end to end against the real PHP router: a desktop browser opens
-// slot 5-2, uploads a package (image + text + PDF-less binary), gets a code; a separate phone-sized
-// browser (its own cookies, like a second device) opens the share link, sees the files, previews the
-// image and the text, and downloads the exact bytes. Also: wrong code, delete by the owner.
+// slot 5-2 and sends a package — an image, a text file, JSON + Python (code viewer), a real 2-page PDF
+// (PDF viewer), a whole folder, and a 20 MB binary that travels as 3 resumable chunks while the network
+// drops one chunk mid-way. A separate phone-sized browser (its own cookies, like a second device) opens
+// the share link, opens the code viewer and PDF viewer through their icon buttons, previews the image
+// and downloads exact bytes. Also: wrong code, delete by the owner. Needs the PDF.js assets
+// (center-empty-state-build: node build-pdf-assets.cjs + the pdf-engine esbuild step of `npm run build`).
 // Run: node tests/e2e/test_hashcod_send_browser.cjs   (HASHCOD_SEND_SHOTS=<dir> saves screenshots)
 const assert = require('node:assert/strict');
 const { spawn, execFileSync } = require('node:child_process');
@@ -29,6 +32,25 @@ function makePng(width, height) {
   return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', header), chunk('IDAT', zlib.deflateSync(Buffer.from(rows))), chunk('IEND', Buffer.alloc(0))]);
 }
 
+// A real, minimal PDF with one line of text per page (offsets computed, so PDF.js parses it cleanly).
+function makePdf(pages) {
+  const objects = ['<< /Type /Catalog /Pages 2 0 R >>', null, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>'];
+  const kids = [];
+  pages.forEach(text => {
+    const content = `BT /F1 24 Tf 72 720 Td (${text}) Tj ET`;
+    objects.push(`<< /Length ${content.length} >>\nstream\n${content}\nendstream`);
+    objects.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents ${objects.length} 0 R >>`);
+    kids.push(`${objects.length} 0 R`);
+  });
+  objects[1] = `<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${kids.length} >>`;
+  let out = '%PDF-1.4\n';
+  const offsets = objects.map((body, i) => { const at = Buffer.byteLength(out); out += `${i + 1} 0 obj\n${body}\nendobj\n`; return at; });
+  const xref = Buffer.byteLength(out);
+  out += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n${offsets.map(o => `${String(o).padStart(10, '0')} 00000 n \n`).join('')}`;
+  out += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
+  return Buffer.from(out, 'latin1');
+}
+
 function seal(payload) {
   return execFileSync(process.env.PHP_BIN || 'php', ['-r', "require 'mldsa-access.php'; echo mldsaSeal(json_decode($argv[1],true));", JSON.stringify(payload)], { cwd: root, encoding: 'utf8' }).trim();
 }
@@ -50,7 +72,8 @@ async function insidePlatform(browser, options) {
 }
 
 (async () => {
-  const server = spawn(process.env.PHP_BIN || 'php', ['-S', `127.0.0.1:${port}`, 'router.php'], { cwd: root, stdio: 'ignore' });
+  // Same upload limits as production (Dockerfile: 100M), so packages use the full 8 MiB chunks.
+  const server = spawn(process.env.PHP_BIN || 'php', ['-d', 'upload_max_filesize=100M', '-d', 'post_max_size=100M', '-S', `127.0.0.1:${port}`, 'router.php'], { cwd: root, stdio: 'ignore' });
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'hashcod-send-'));
   let browser;
   try {
@@ -59,9 +82,15 @@ async function insidePlatform(browser, options) {
     const files = {
       'paisaje.png': png,
       'notas del viaje.txt': Buffer.from('Hola desde el escritorio.\nSegunda línea con acentos: ñandú.\n'),
-      'datos.bin': crypto.randomBytes(300 * 1024),
+      'config.json': Buffer.from('{"nombre":"Hashcod","version":2,"herramientas":["send","code"],"activo":true}'),
+      'informe.pdf': makePdf(['Informe Hashcod pagina uno', 'Segunda pagina del informe']),
+      'grande.bin': crypto.randomBytes(20 * 1048576 + 4321),
     };
     for (const [name, data] of Object.entries(files)) fs.writeFileSync(path.join(temp, name), data);
+    const folder = path.join(temp, 'proyecto');
+    fs.mkdirSync(path.join(folder, 'src'), { recursive: true });
+    fs.writeFileSync(path.join(folder, 'src', 'main.py'), 'def saludo(nombre):\n    return f"Hola {nombre}"\n\nprint(saludo("Hashcod"))\n');
+    fs.writeFileSync(path.join(folder, 'README.md'), '# Proyecto\n');
 
     browser = await chromium.launch();
     const desk = await insidePlatform(browser, { viewport: { width: 1280, height: 860 } });
@@ -77,14 +106,31 @@ async function insidePlatform(browser, options) {
     assert.equal(await dialog.getByRole('button', { name: 'Enviar y obtener código' }).isDisabled(), true, 'empty state: send disabled');
     if (shots) await desk.page.screenshot({ path: path.join(shots, '1-send-empty.png') });
 
-    await dialog.locator('input[type=file]').setInputFiles(Object.keys(files).map(n => path.join(temp, n)));
-    await dialog.getByLabel('Mensaje para quien recibe (opcional)').fill('Fotos y notas');
-    assert.equal(await dialog.locator('.hsd-row').count(), 3);
+    await dialog.locator('input[type=file]:not([webkitdirectory])').setInputFiles(Object.keys(files).map(n => path.join(temp, n)));
+    await dialog.locator('input[type=file][webkitdirectory]').setInputFiles(folder);
+    await dialog.getByLabel('Mensaje para quien recibe (opcional)').fill('Fotos, código y el informe');
+    assert.equal(await dialog.locator('.hsd-row').count(), 7, '5 files + 2 from the folder');
+    assert.match(await dialog.locator('.hsd-summary').textContent(), /7 archivos en 1 carpeta/);
     if (shots) await desk.page.screenshot({ path: path.join(shots, '2-send-selected.png') });
+
+    // Drop the connection on the 2nd chunk of grande.bin once: the uploader must resume, not restart.
+    let chunkCalls = 0, dropped = false;
+    await desk.page.route('**/api/hashcod-send', async route => {
+      const body = (route.request().postDataBuffer() || Buffer.alloc(0)).subarray(0, 2048).toString('latin1');
+      if (route.request().method() === 'POST' && body.includes('name="action"\r\n\r\nchunk')) {
+        chunkCalls += 1;
+        if (!dropped && body.includes(`name="offset"\r\n\r\n${8 * 1048576}\r\n`)) { dropped = true; return route.abort('connectionreset'); }
+      }
+      return route.continue();
+    });
     await dialog.getByRole('button', { name: 'Enviar y obtener código' }).click();
+    await dialog.getByText('Reintentando desde donde quedó').waitFor({ timeout: 20000 });
+    if (shots) await desk.page.screenshot({ path: path.join(shots, '2b-send-retrying.png') });
 
     const codeEl = dialog.locator('.hsd-sent .hsd-code');
-    await codeEl.waitFor({ timeout: 30000 });
+    await codeEl.waitFor({ timeout: 90000 });
+    assert.ok(dropped, 'a chunk was dropped');
+    assert.equal(chunkCalls, 6 + 3 + 1, '6 one-chunk files + 3 chunks for grande.bin, plus the one dropped attempt re-sent');
     const code = (await codeEl.getAttribute('aria-label')).replace(/^Código /, '').replace(/\s+/g, '');
     assert.match(code, /^[2-9A-HJ-NP-Z]{6}$/, 'six-character code');
     const link = await dialog.locator('.hsd-link-text').textContent();
@@ -97,21 +143,67 @@ async function insidePlatform(browser, options) {
     const recv = phone.page.getByRole('dialog', { name: 'Enviar archivos' });
     await recv.waitFor({ timeout: 30000 });
     await recv.getByRole('heading', { name: `Paquete ${code.slice(0, 3)}-${code.slice(3)}` }).waitFor({ timeout: 15000 });
-    assert.equal(await recv.locator('.hsd-card').count(), 3);
-    assert.equal(await recv.locator('.hsd-note').textContent(), 'Fotos y notas');
-    if (shots) await phone.page.screenshot({ path: path.join(shots, '4-receive-phone.png'), fullPage: false });
+    assert.equal(await recv.locator('.hsd-tile').count(), 1, 'the image is a tile');
+    assert.equal(await recv.locator('.hsd-doc').count(), 6, 'everything else is a document row');
+    assert.equal(await recv.locator('.hsd-note').textContent(), 'Fotos, código y el informe');
+    assert.match(await recv.locator('.hsd-doc').filter({ hasText: 'main.py' }).textContent(), /proyecto\/src/, 'folder path shown');
+    if (shots) await phone.page.screenshot({ path: path.join(shots, '4-receive-phone.png') });
+    if (shots) { await recv.locator('.hsd-docs').evaluate(el => el.scrollIntoView({ block: 'start' })); await phone.page.screenshot({ path: path.join(shots, '4b-receive-docs.png') }); }
 
-    await recv.getByRole('button', { name: 'Ver', exact: true }).nth(1).click();
-    await recv.locator('.hsd-preview-text').waitFor();
-    assert.match(await recv.locator('.hsd-preview-text').textContent(), /ñandú/);
-    await recv.getByRole('button', { name: 'Cerrar vista previa' }).click();
+    // Code viewer through the supplied icon button.
+    const codeButton = recv.getByRole('button', { name: 'Ver código de config.json' });
+    assert.equal(await codeButton.locator('svg path').getAttribute('d'), fs.readFileSync(path.join(root, 'center-empty-state-build/hashcod-send/icons.jsx'), 'utf8').match(/CodeViewIcon[\s\S]*?<path d="([^"]+)"/)[1]);
+    await codeButton.click();
+    const codeViewer = phone.page.getByRole('dialog', { name: 'Visor de código: config.json' });
+    await codeViewer.waitFor();
+    await codeViewer.getByText('JSON válido').waitFor();
+    await codeViewer.getByRole('button', { name: 'Formatear' }).click();
+    assert.ok(await codeViewer.locator('.hcv-line').count() >= 8, 'formatted JSON spans several lines');
+    assert.ok(await codeViewer.locator('.hcv-code span[class*="token"]').count() > 5, 'JSON is syntax-highlighted');
+    await codeViewer.getByLabel('Buscar en el archivo').fill('send');
+    await codeViewer.getByText('1 de 1').waitFor();
+    if (shots) await phone.page.screenshot({ path: path.join(shots, '6-code-viewer.png') });
+    await phone.page.keyboard.press('Escape');
+    await codeViewer.waitFor({ state: 'detached' });
+    assert.equal(await recv.isVisible(), true, 'Escape closes only the viewer');
 
-    const card = recv.locator('.hsd-card').filter({ hasText: 'datos.bin' });
-    const [download] = await Promise.all([phone.page.waitForEvent('download'), card.getByRole('link', { name: 'Descargar' }).click()]);
+    await recv.getByRole('button', { name: 'Ver código de main.py' }).click();
+    const pyViewer = phone.page.getByRole('dialog', { name: 'Visor de código: main.py' });
+    await pyViewer.getByText('Python', { exact: false }).first().waitFor();
+    assert.match(await pyViewer.locator('.hcv-pre').textContent(), /def saludo/);
+    await pyViewer.getByRole('button', { name: 'Cerrar visor' }).click();
+
+    // PDF viewer through the supplied icon button.
+    const pdfButton = recv.getByRole('button', { name: 'Ver PDF informe.pdf' });
+    assert.equal(await pdfButton.locator('svg path').getAttribute('d'), fs.readFileSync(path.join(root, 'center-empty-state-build/hashcod-send/icons.jsx'), 'utf8').match(/PdfViewIcon[\s\S]*?<path d="([^"]+)"/)[1]);
+    await pdfButton.click();
+    const pdfViewer = phone.page.getByRole('dialog', { name: 'Visor de PDF: informe.pdf' });
+    await pdfViewer.getByText('2 páginas').waitFor({ timeout: 30000 });
+    await pdfViewer.locator('canvas:not([hidden])').waitFor();
+    await phone.page.waitForFunction(() => !document.querySelector('.hpv-busy'));
+    const inked = await pdfViewer.locator('canvas').evaluate(c => { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] < 128) n++; return n; });
+    assert.ok(inked > 100, 'page 1 text is drawn');
+    if (shots) await phone.page.screenshot({ path: path.join(shots, '7-pdf-viewer.png') });
+    await pdfViewer.getByRole('button', { name: 'Página siguiente' }).click();
+    await phone.page.waitForFunction(() => document.querySelector('[aria-label="Ir a la página"]')?.value === '2', null, { timeout: 5000 });
+    await phone.page.waitForFunction(() => !document.querySelector('.hpv-busy'));
+    if (shots) await phone.page.screenshot({ path: path.join(shots, '7b-pdf-page2.png') });
+    await pdfViewer.getByRole('button', { name: 'Cerrar visor' }).click();
+
+    // Exact bytes for the chunked 20 MB file.
+    const row = recv.locator('.hsd-doc').filter({ hasText: 'grande.bin' });
+    const [download] = await Promise.all([phone.page.waitForEvent('download'), row.getByRole('link', { name: 'Descargar grande.bin' }).click()]);
     const saved = path.join(temp, 'descargado.bin');
     await download.saveAs(saved);
-    assert.equal(download.suggestedFilename(), 'datos.bin');
-    assert.ok(fs.readFileSync(saved).equals(files['datos.bin']), 'downloaded bytes are identical');
+    assert.equal(download.suggestedFilename(), 'grande.bin');
+    assert.ok(fs.readFileSync(saved).equals(files['grande.bin']), 'the 3-chunk file downloads byte for byte');
+
+    // Range request across a part boundary (video seeking path).
+    const ranged = await phone.page.evaluate(async c => {
+      const r = await fetch(`/api/hashcod-send?action=file&code=${c}&index=0&disposition=inline`, { headers: { Range: 'bytes=10-19' } });
+      return { status: r.status, range: r.headers.get('content-range'), len: (await r.arrayBuffer()).byteLength };
+    }, code);
+    assert.equal(ranged.status, 206); assert.equal(ranged.len, 10); assert.match(ranged.range, /^bytes 10-19\/\d+$/);
 
     await recv.getByRole('button', { name: 'Ver paisaje.png' }).click();
     await recv.locator('.hsd-preview img').waitFor();
@@ -136,7 +228,7 @@ async function insidePlatform(browser, options) {
 
     assert.deepEqual(desk.errors, [], 'no page errors on the sender');
     assert.deepEqual(phone.errors, [], 'no page errors on the receiver');
-    console.log(`OK hashcod-send browser: code ${code}, 3 files, preview, exact download, wrong code, delete`);
+    console.log(`OK hashcod-send browser: code ${code}, 7 files incl. folder, 20 MB in resumable chunks with a dropped chunk, code viewer, PDF viewer, range, exact download, wrong code, delete`);
   } finally {
     await browser?.close();
     server.kill();

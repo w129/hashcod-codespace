@@ -5,13 +5,13 @@ declare(strict_types=1);
  *
  * Sender (needs the ownerToken returned by create):
  *   POST {action:create, files:[{name,size,type}], note?, device?}  -> {code, ownerToken, expiresAt}
- *   POST multipart action=upload, code, ownerToken, index, file      -> {uploaded}
+ *   POST multipart action=chunk, code, ownerToken, index, offset, chunk -> {received}  (tus-style, 8 MiB)
  *   POST {action:finish, code, ownerToken}                          -> {package}
  *   POST {action:delete, code, ownerToken}
- *   GET  ?action=status&code=&ownerToken=                           -> {package, downloads}
+ *   GET  ?action=status&code=&ownerToken=                           -> {package (received per file), downloads}
  * Receiver (any device inside the platform with Toolbook access):
  *   GET  ?action=open&code=XXX-XXX                                  -> {package}
- *   GET  ?action=file&code=&index=&disposition=inline|attachment    -> the bytes
+ *   GET  ?action=file&code=&index=&disposition=inline|text|attachment -> the bytes (Range on inline)
  * Every caller needs Toolbook access (platformPeriodGuard(true)), like every other Toolbook tool.
  */
 define('HCS_LIBRARY_ONLY', true);
@@ -47,22 +47,24 @@ if ($action === 'create') {
     $files = is_array($body['files'] ?? null) ? $body['files'] : [];
     $result = hsendCreate($files, (string)($body['note'] ?? ''), (string)($body['device'] ?? ''));
     if (!$result['ok']) hcsJson($result, 400);
-    hcsJson(['ok' => true, 'code' => hsendFormatCode($result['code']), 'ownerToken' => $result['ownerToken'], 'expiresAt' => $result['expiresAt']]);
+    hcsJson(['ok' => true, 'code' => hsendFormatCode($result['code']), 'ownerToken' => $result['ownerToken'], 'expiresAt' => $result['expiresAt'], 'chunkSize' => $result['chunkSize']]);
 }
 
-if ($action === 'upload') {
-    if (!$isMultipart) hcsJson(['ok' => false, 'error' => 'Envía el archivo como formulario.'], 400);
+if ($action === 'chunk') {
+    // One tus-style chunk: multipart fields code, ownerToken, index, offset + the bytes as "chunk".
+    if (!$isMultipart) hcsJson(['ok' => false, 'error' => 'Envía el trozo como formulario.'], 400);
     $code = hsendNormalizeCode($input('code'));
     $meta = hsendOwnedOrFail($code, $input('ownerToken'));
-    $rate = securityRateAllowSliding('hashcod_send_upload', 120, 600);
+    // 5 GB = 640 chunks of 8 MiB (more when php.ini forces smaller chunks): generous, still bounded.
+    $rate = securityRateAllowSliding('hashcod_send_chunk', 6000, 600);
     if (empty($rate['allowed'])) hcsJson(['ok' => false, 'error' => 'Demasiadas subidas. Espera unos minutos.'], 429);
-    $file = $_FILES['file'] ?? null;
-    if (!is_array($file) || (int)($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) hcsJson(['ok' => false, 'error' => 'La subida no llegó completa.'], 400);
+    $file = $_FILES['chunk'] ?? null;
+    if (!is_array($file) || (int)($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) hcsJson(['ok' => false, 'error' => 'El trozo no llegó completo.'], 400);
     $tmp = (string)($file['tmp_name'] ?? '');
-    if ($tmp === '' || !is_uploaded_file($tmp)) hcsJson(['ok' => false, 'error' => 'La subida no llegó completa.'], 400);
-    $stored = hsendStoreFile($code, $meta, (int)$input('index'), $tmp, (int)($file['size'] ?? -1));
-    if (!$stored['ok']) hcsJson($stored, 400);
-    hcsJson(['ok' => true, 'uploaded' => (int)$input('index')]);
+    if ($tmp === '' || !is_uploaded_file($tmp)) hcsJson(['ok' => false, 'error' => 'El trozo no llegó completo.'], 400);
+    $stored = hsendStoreChunk($code, $meta, (int)$input('index'), (int)$input('offset'), $tmp, (int)($file['size'] ?? -1));
+    if (!$stored['ok']) hcsJson($stored, ($stored['code'] ?? '') === 'offset_mismatch' ? 409 : 400);
+    hcsJson(['ok' => true, 'index' => (int)$input('index'), 'received' => $stored['received']]);
 }
 
 if ($action === 'finish') {
@@ -90,7 +92,7 @@ if ($action === 'status') {
 
 if ($action === 'open' || $action === 'file') {
     // Lookups are the brute-force surface: cap them per client, and cap misses harder.
-    $rate = securityRateAllowSliding('hashcod_send_lookup', $action === 'file' ? 600 : 60, 600);
+    $rate = securityRateAllowSliding('hashcod_send_lookup', $action === 'file' ? 1500 : 60, 600);
     if (empty($rate['allowed'])) hcsJson(['ok' => false, 'error' => 'Demasiados intentos. Espera unos minutos.'], 429);
     $code = hsendNormalizeCode($input('code'));
     $meta = $code !== '' ? hsendMetaRead($code) : null;
@@ -104,26 +106,46 @@ if ($action === 'open' || $action === 'file') {
     $index = (int)$input('index');
     $entry = $meta['files'][$index] ?? null;
     if (!is_array($entry) || empty($entry['uploaded'])) hcsJson(['ok' => false, 'error' => 'Ese archivo todavía no está disponible.'], 404);
-    $data = hsendReadFile($code, $meta, $index);
-    if ($data === null) hcsJson(['ok' => false, 'error' => 'No se pudo leer el archivo.'], 502);
-    $inline = $input('disposition') === 'inline' && in_array($entry['type'], HSEND_INLINE_TYPES, true);
-    if (!$inline) {
+    $disposition = $input('disposition');
+    $viewer = hsendViewer($entry);
+    // inline: browser-renderable preview types only. text: the code viewer's source, always text/plain.
+    $mode = $disposition === 'inline' && in_array($entry['type'], HSEND_INLINE_TYPES, true) ? 'inline'
+        : ($disposition === 'text' && $viewer === 'code' ? 'text' : 'attachment');
+    $size = (int)$entry['size'];
+    $start = 0;
+    $end = $size - 1;
+    $partial = false;
+    $range = (string)($_SERVER['HTTP_RANGE'] ?? '');
+    if ($mode === 'inline' && $size > 0 && preg_match('/^bytes=(\d*)-(\d*)$/', $range, $m) && ($m[1] !== '' || $m[2] !== '')) {
+        if ($m[1] === '') { $start = max(0, $size - (int)$m[2]); }
+        else { $start = (int)$m[1]; if ($m[2] !== '') $end = min($end, (int)$m[2]); }
+        if ($start > $end || $start >= $size) {
+            header('Content-Range: bytes */' . $size);
+            hcsJson(['ok' => false, 'error' => 'Rango no válido.'], 416);
+        }
+        $partial = true;
+    }
+    if ($mode === 'attachment') {
         $meta['downloads'] = (int)($meta['downloads'] ?? 0) + 1;
         hsendMetaWrite($code, $meta);
     }
     $name = (string)$entry['name'];
     $ascii = preg_replace('/[^A-Za-z0-9._ -]+/', '_', $name) ?: 'archivo';
-    header('Content-Type: ' . ($inline ? $entry['type'] : 'application/octet-stream'));
-    header('Content-Length: ' . strlen($data));
-    header('Content-Disposition: ' . ($inline ? 'inline' : 'attachment') . '; filename="' . $ascii . '"; filename*=UTF-8\'\'' . rawurlencode($name));
+    http_response_code($partial ? 206 : 200);
+    header('Content-Type: ' . ($mode === 'inline' ? $entry['type'] : ($mode === 'text' ? 'text/plain; charset=utf-8' : 'application/octet-stream')));
+    header('Content-Length: ' . max(0, $end - $start + 1));
+    header('Accept-Ranges: ' . ($mode === 'inline' ? 'bytes' : 'none'));
+    if ($partial) header('Content-Range: bytes ' . $start . '-' . $end . '/' . $size);
+    header('Content-Disposition: ' . ($mode === 'attachment' ? 'attachment' : 'inline') . '; filename="' . $ascii . '"; filename*=UTF-8\'\'' . rawurlencode($name));
     header('Cache-Control: private, no-store');
     header('X-Content-Type-Options: nosniff');
     // Chrome's PDF viewer refuses to render under a sandbox CSP; every other type gets one.
     if ($entry['type'] !== 'application/pdf') header("Content-Security-Policy: sandbox; default-src 'none'; img-src 'self'; media-src 'self'; style-src 'unsafe-inline'");
     header('X-Frame-Options: SAMEORIGIN');
     header('Cross-Origin-Resource-Policy: same-origin');
-    if (!empty($entry['sha256'])) header('X-Content-SHA256: ' . $entry['sha256']);
-    echo $data;
+    while (ob_get_level() > 0) ob_end_flush();
+    $ok = true;
+    hsendStream($code, $meta, $index, $start, $end, function (string $bytes): void { echo $bytes; flush(); }, $ok);
     exit;
 }
 

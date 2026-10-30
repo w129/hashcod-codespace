@@ -3,14 +3,9 @@ package dev.hashcodcodespace.hashcodcommand
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
-import android.content.Intent
 import android.os.Bundle
-import android.widget.Button
 import android.widget.EditText
 import android.widget.FrameLayout
-import android.widget.LinearLayout
-import android.widget.ProgressBar
-import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -20,8 +15,11 @@ import java.util.concurrent.Executors
 
 /**
  * All 38 Hatch panes, fully native (no WebView here — see LoginActivity for the one screen that
- * needs one, and hashcod-command-android/README.md for why). Requires a signed-in, Hashcod Pro
- * account, same as the web version's requirePaid() gate on the "Hashcod Command" button.
+ * needs one, and hashcod-command-android/README.md for why). Opens straight into the pane list —
+ * no sign-in required: editing, highlighting, Run and Download are all local and need no account.
+ * Only Share calls the real API (/api/hatch-share, which needs a signed-in Hashcod Pro account);
+ * without a session it just surfaces that endpoint's own error instead of gating the whole app.
+ * LoginActivity (NetworkClient.importWebViewCookies) still exists for whenever Share needs it.
  */
 class MainActivity : AppCompatActivity() {
 
@@ -36,59 +34,7 @@ class MainActivity : AppCompatActivity() {
 
         content = FrameLayout(this)
         setContentView(content)
-        showLoading()
-
-        if (!NetworkClient.hasSessionCookie()) {
-            goToLogin()
-            return
-        }
-        checkAccess()
-    }
-
-    private fun checkAccess() {
-        executor.execute {
-            val session = NetworkClient.get("/api/platform-auth?action=session")
-            if (!session.optBoolean("signedIn", false)) {
-                runOnUiThread { goToLogin() }
-                return@execute
-            }
-            val period = NetworkClient.get("/api/platform-period")
-            val tier = period.optJSONObject("subscription")?.optString("tier", "")
-            val isPro = tier == "pro"
-            runOnUiThread { if (isPro) showPanes() else showNeedsPro() }
-        }
-    }
-
-    private fun goToLogin() {
-        startActivity(Intent(this, LoginActivity::class.java))
-        finish()
-    }
-
-    private fun showLoading() {
-        content.removeAllViews()
-        content.addView(ProgressBar(this).apply {
-            layoutParams = FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT, android.view.Gravity.CENTER)
-        })
-    }
-
-    private fun showNeedsPro() {
-        content.removeAllViews()
-        val box = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            gravity = android.view.Gravity.CENTER
-            setPadding(64, 64, 64, 64)
-            layoutParams = FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT)
-        }
-        box.addView(TextView(this).apply {
-            text = "Hashcod Command necesita Hashcod Pro activo en tu cuenta."
-            textSize = 15f
-            gravity = android.view.Gravity.CENTER
-        })
-        box.addView(Button(this).apply {
-            text = "Activar / Reintentar"
-            setOnClickListener { showLoading(); checkAccess() }
-        })
-        content.addView(box)
+        showPanes()
     }
 
     private fun showPanes() {

@@ -11,6 +11,12 @@ committed APK (`dist/hashcod-command-debug.apk`) is served at
 `/instalador-apk/descargar?app=hashcod-command`. No physical device or emulator has opened it in
 this cloud sandbox — that's the real test still outstanding.
 
+The app opens straight into the 38-pane list — no sign-in screen on launch. Editing, highlighting,
+Run, Download and Copy are all local and never touch the network. Only Share calls the real API
+and needs a session; without one it just shows that endpoint's own error ("Inicia sesión...")
+instead of gating the whole app on startup. `LoginActivity` still exists for whenever that's
+needed — nothing currently triggers it automatically.
+
 ## Architecture
 
 - **Data**: `HatchPanes.kt` and `LangSyntax.kt` are generated from the web platform's own source

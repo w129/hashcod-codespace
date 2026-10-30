@@ -72,7 +72,7 @@ the plugin catalog (search "Skills For Real Engineers" / "mattpocock").
 
 ## Deploy: always land finished work on `main`
 
-Render (and Railway) deploy from `main`. Standing instruction from the owner: when a change is
+Production runs on **Railway**, which deploys every push to `main` (Dockerfile build; Render is no longer used). Standing instruction from the owner: when a change is
 finished and its checks pass, commit it on the session branch, then merge it into `main` with
 `git merge --no-ff` (message `Merge: <what changed>`, the repo's convention) and push `main` — don't
 stop at the feature branch or wait to be asked again. If `main` moved, merge it in first and rerun the

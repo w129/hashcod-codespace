@@ -1,0 +1,84 @@
+/* Hashcod Design Tokens — original palette/scale, structured the way a mature design system
+   (semantic roles with an "emphasis" solid tier and a "muted" tinted tier, a 4px spacing base, a
+   rem typography scale) is organized, but with our own brand colors and values — never another
+   product's actual CSS. Consumed by DesignSystemTool.jsx and free to use platform-wide. */
+:root {
+  /* Foreground */
+  --hc-fg-default: #242424;
+  --hc-fg-muted: #6b6b6b;
+  --hc-fg-disabled: #a3a3a3;
+  --hc-fg-onEmphasis: #ffffff;
+
+  /* Background */
+  --hc-bg-default: #ffffff;
+  --hc-bg-muted: #f7f7f7;
+  --hc-bg-inset: #f4f4f5;
+  --hc-bg-emphasis: #1a1a1a;
+
+  /* Border */
+  --hc-border-default: #e5e5e5;
+  --hc-border-muted: #ededed;
+  --hc-border-emphasis: #a3a3a3;
+
+  /* Accent — brand green */
+  --hc-accent: #278b56;
+  --hc-accent-hover: #1f7347;
+  --hc-accent-active: #195d39;
+  --hc-accent-muted: #eef8f1;
+
+  /* Semantic roles: each gets an emphasis (solid) tier and a muted (tinted) tier */
+  --hc-success: #278b56;
+  --hc-success-muted: #eef8f1;
+  --hc-danger: #b42318;
+  --hc-danger-muted: #fff3f1;
+  --hc-warning: #b17c24;
+  --hc-warning-muted: #fff7e9;
+
+  /* Spacing — 4px base, doubling after the third step */
+  --hc-space-1: 4px;
+  --hc-space-2: 8px;
+  --hc-space-3: 16px;
+  --hc-space-4: 24px;
+  --hc-space-5: 32px;
+  --hc-space-6: 40px;
+
+  /* Typography */
+  --hc-font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --hc-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --hc-text-xs: .75rem;
+  --hc-text-sm: .875rem;
+  --hc-text-md: 1rem;
+  --hc-text-lg: 1.25rem;
+  --hc-text-xl: 2rem;
+  --hc-text-2xl: 2.5rem;
+  --hc-weight-normal: 400;
+  --hc-weight-medium: 500;
+  --hc-weight-semibold: 600;
+  --hc-leading-tight: 1.25;
+  --hc-leading-normal: 1.5;
+  --hc-leading-relaxed: 1.625;
+
+  /* Radius */
+  --hc-radius-sm: 7px;
+  --hc-radius-md: 9px;
+  --hc-radius-lg: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --hc-fg-default: #e8e8e8;
+    --hc-fg-muted: #9b9b9b;
+    --hc-fg-disabled: #5e5e5e;
+    --hc-bg-default: #141414;
+    --hc-bg-muted: #1b1b1b;
+    --hc-bg-inset: #1a1a1a;
+    --hc-bg-emphasis: #f2f2f2;
+    --hc-border-default: #2e2e2e;
+    --hc-border-muted: #262626;
+    --hc-border-emphasis: #4a4a4a;
+    --hc-accent-muted: #163826;
+    --hc-success-muted: #163826;
+    --hc-danger-muted: #2a1515;
+    --hc-warning-muted: #2a2210;
+  }
+}

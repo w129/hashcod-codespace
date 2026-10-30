@@ -186,7 +186,7 @@ Rules for every future development:
 7. Preserve the desktop packaging parity verification in `.github/workflows/desktop-release.yml`; it exists to detect tracked web/runtime files that were omitted or changed while staging the local installer.
 8. For relevant changes, test both the hosted execution path and the local `127.0.0.1`/Electron path, or explicitly state which local test is still pending.
 
-See `WEB_DESKTOP_PARITY.md` for the repository-wide release policy and acceptance checklist. This parity rule is a standing requirement for human contributors and AI coding agents unless the repository owner explicitly authorizes a documented exception.
+See `docs/WEB_DESKTOP_PARITY.md` for the repository-wide release policy and acceptance checklist. This parity rule is a standing requirement for human contributors and AI coding agents unless the repository owner explicitly authorizes a documented exception.
 
 ## 12. Ponytail: rol y skills activos por defecto
 

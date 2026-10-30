@@ -6,7 +6,7 @@ console.log('====================================================');
 console.log('VICTORY AUDITOR INDEPENDENT VERIFICATION TEST SUITE');
 console.log('====================================================\n');
 
-const indexPath = path.join(__dirname, 'index.php');
+const indexPath = path.join(__dirname, '../../index.php');
 assert(fs.existsSync(indexPath), 'index.php must exist');
 const content = fs.readFileSync(indexPath, 'utf8');
 

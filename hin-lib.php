@@ -7,7 +7,7 @@ declare(strict_types=1);
  *     learn   = learning-rate multiplier          lr = Y * lr_base(steps)
  *     express = range the weights may reach       |parameter| <= 5 * Y, never above 7.5
  * Same maths as neural-net.php (region integrals over the inner faces of a planar graph, tanh, then a sigmoid), for any size. A network is DATA
- * (topology, input schema, weights): loading one never runs anything, and the evaluator below is fixed. See NEURAL_ROADMAP.md.
+ * (topology, input schema, weights): loading one never runs anything, and the evaluator below is fixed. See docs/NEURAL_ROADMAP.md.
  */
 
 const HIN_MIN_N = 3;

@@ -6,7 +6,7 @@
  * building/signing/verification, RFC 3161 client (openssl ts), the hash-chained ledger and the deterministic
  * visual seal. constancia.php wraps these in the API; bin/hcod uses constanciaVerifyPackage().
  *
- * Configuration (env / secrets, see CONSTANCIA.md):
+ * Configuration (env / secrets, see docs/CONSTANCIA.md):
  *   HASHCOD_SEAL_DOMAIN             default hashcodcodespace.dev  (did:web:<domain>, verification URLs)
  *   HASHCOD_SEAL_KEY_ID             default key-2026-01
  *   HASHCOD_SEAL_ED25519_SEED_B64   32-byte Ed25519 seed (base64). The signing key never leaves the server process.

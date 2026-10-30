@@ -853,7 +853,7 @@ runTest('Tier 1', 'F7: Security Monitor', '7.5: Remediation guidance generator f
 
 // --- FEATURE 8: MASTER INTERFACE CONTRACTS & LAYOUT COMPLIANCE ---
 runTest('Tier 1', 'F8: System Contracts', '8.1: PROJECT.md interface contract definitions verified', () => {
-    const projectMdPath = path.resolve(__dirname, '../../PROJECT.md');
+    const projectMdPath = path.resolve(__dirname, '../../docs/PROJECT.md');
     assert(fs.existsSync(projectMdPath), 'PROJECT.md must exist');
     const projectMd = fs.readFileSync(projectMdPath, 'utf8');
 
@@ -865,7 +865,7 @@ runTest('Tier 1', 'F8: System Contracts', '8.1: PROJECT.md interface contract de
 });
 
 runTest('Tier 1', 'F8: System Contracts', '8.2: TEST_INFRA.md coverage thresholds verified', () => {
-    const testInfraPath = path.resolve(__dirname, '../../TEST_INFRA.md');
+    const testInfraPath = path.resolve(__dirname, '../../docs/TEST_INFRA.md');
     assert(fs.existsSync(testInfraPath), 'TEST_INFRA.md must exist');
     const testInfra = fs.readFileSync(testInfraPath, 'utf8');
 

@@ -1,7 +1,7 @@
 <?php
 /**
  * Visual site builder (builder-build/): drag-and-drop page editor served at /apps/builder/. Sites are stored in the platform database through
- * /api/hashcod-builder and count against the shared storage quota (see SHARED_CLOUD_STORAGE.md).
+ * /api/hashcod-builder and count against the shared storage quota (see docs/SHARED_CLOUD_STORAGE.md).
  *
  *   GET /apps/builder/...             the built app (apps/builder/, produced by builder-build/build.mjs)
  *   GET /apps/builder/source.tar.gz   Corresponding Source of the served build: builder-build/ and the shared document model

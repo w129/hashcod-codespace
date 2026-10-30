@@ -72,6 +72,23 @@ clone http://anongit.freedesktop.org/git/libreoffice/core.git
 
 LibreOffice (MPL-2.0) queda en `data_storage/repos/libreoffice-core`. El mirror anongit a veces rechaza shallow clone; la plataforma usa el mirror `https://github.com/LibreOffice/core.git` (mismo código) y registra también el remote FreeDesktop.
 
+## Estructura del repositorio
+
+Los puntos de entrada PHP (`router.php`, `index.php`, `api.php` y los `*-lib.php` / `*-api.php`) viven en la raíz porque el enrutador y el `Dockerfile` los cargan por ruta directa.
+
+| Carpeta | Contenido |
+| --- | --- |
+| `docs/` | Documentación técnica interna — empieza por [docs/README.md](docs/README.md) |
+| `docs-src/` → `docs-site/` | Documentación pública (`/docs`), compilada con `scripts/build-docs.mjs` |
+| `components/`, `assets/` | Front-end compartido (JS/CSS) e imágenes, iconos y fuentes |
+| `*-build/` | Fuentes de cada herramienta del Toolbook que se compilan a bundles |
+| `tools/`, `toolkit/`, `engines/` | Binarios y motores auxiliares (Go, Python, etc.) |
+| `config/` | Reglas y mapeos (puerta de entrada, COBIT) |
+| `scripts/` | Scripts de build, mantenimiento y migración; `scripts/dev/` para utilidades locales |
+| `tests/` | Pruebas PHP/Node; `tests/e2e/` para suites end-to-end |
+| `supabase/` | Esquema y migraciones |
+| `third_party/` | Código de terceros vendorizado |
+
 ## Licencia, Propiedad Intelectual & Peligro de Desarrollo Externo
 
 * **Estado de Licencia**: **PROPRIETARY / NO LICENSE (Sin Licencia de Código Abierto)**.

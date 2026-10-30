@@ -6,7 +6,7 @@ console.log('===================================================================
 console.log('REVIEWER_3 DEEP ADVERSARIAL VERIFICATION & VALIDATION SUITE');
 console.log('======================================================================\n');
 
-const indexPath = path.resolve(__dirname, 'index.php');
+const indexPath = path.resolve(__dirname, '../../index.php');
 assert(fs.existsSync(indexPath), 'index.php must exist');
 const indexHtml = fs.readFileSync(indexPath, 'utf8');
 

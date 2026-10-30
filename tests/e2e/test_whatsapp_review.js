@@ -5,7 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const assert = require('assert');
 
-const indexPath = path.join(__dirname, 'index.php');
+const indexPath = path.join(__dirname, '../../index.php');
 const content = fs.readFileSync(indexPath, 'utf-8');
 
 console.log('1. Checking CSS Definitions in index.php...');

@@ -45,3 +45,27 @@ In Antigravity, start exactly one background command for `concord inbox watch --
 and end the turn without waiting on it. Its completion wakes the idle session:
 answer the peer message, then immediately start a fresh background monitor.
 <!-- concord:end -->
+
+## Design standard (Hashcod Codespace / DIKTATCART)
+
+Every UI surface shipped on this platform — a new Toolbook tool, a dialog, an admin page, an
+icon — must be **extra-mega-excellent**, not just functional. Before calling a visual change done:
+
+- Match or exceed the existing `.htk-shell` design language (spacing, type scale, color roles,
+  motion) already established across the platform's tools — never a bare, unstyled form.
+- Treat empty/loading/error states, dark-mode-sensitive contrast, and small-screen layout as part
+  of "done," not an afterthought.
+- When a feature is inspired by another product's design (as several Toolbook tools are), study
+  its actual spacing/type/color system before building an original implementation — don't guess.
+- Prefer polish that's cheap to maintain (consistent tokens, reused components) over one-off
+  flourishes that only look good once.
+
+This is a standing instruction for every session on this repo, not a one-time request.
+
+## Skills
+
+This repo's agents should install and draw on **Matt Pocock's "Skills For Real Engineers"**
+(github.com/mattpocock/skills — grilling/alignment, spec and ticket flows, TDD, code review,
+domain modeling, codebase-design and architecture review) for engineering and design-quality work,
+alongside whatever this harness already provides. If the plugin isn't enabled yet, install it from
+the plugin catalog (search "Skills For Real Engineers" / "mattpocock").

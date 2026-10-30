@@ -1,3 +1,15 @@
 <resources>
-    <style name="Theme.HashcodCommand" parent="Theme.Material3.DayNight.NoActionBar" />
+    <!-- Light, like the web Hatch shell (#ffffff / #111827); the app draws edge to edge under white bars. -->
+    <style name="Theme.HashcodCommand" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">#111827</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSurface">#FFFFFF</item>
+        <item name="colorOnSurface">#111827</item>
+        <item name="android:colorBackground">#FFFFFF</item>
+        <item name="android:windowBackground">@android:color/white</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
 </resources>

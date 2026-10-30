@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { motion, useReducedMotion } from 'motion/react';
 import OpenFilmIcon from './OpenFilmIcon';
 import * as storage from './openfilm/storage';
-import { parseFilm, filmRoughDuration, STAGE_WIDTH, STAGE_HEIGHT } from './openfilm/filmModel';
+import { parseFilm, filmRoughDuration, clipSpan, clipPlayback, STAGE_WIDTH, STAGE_HEIGHT } from './openfilm/filmModel';
 import { makeTools } from './openfilm/tools';
 import { makeAgent } from './openfilm/agent';
 import './tokenization.css';
@@ -225,17 +225,16 @@ export default function OpenFilmTool({ onClose }) {
   // Drive every active clip to the current t: pages via frame(t), media via currentTime.
   useEffect(() => {
     parsed.tracks.forEach(track => track.clips.forEach(clip => {
-      const local = t - clip.at;
-      const active = local >= 0 && local < (durations[clip.id] ?? 4) / (clip.speed || 1) + 0.001;
+      const { active, localTime } = clipPlayback(clip, t, durations);
       if (clip.kind === 'page') {
         const frame = iframeRefs.current[clip.id]?.contentWindow?.film;
-        if (active && typeof frame?.frame === 'function') { try { frame.frame(Math.max(0, local) * (clip.speed || 1)); } catch { /* page's own draw error */ } }
+        if (active && typeof frame?.frame === 'function') { try { frame.frame(localTime); } catch { /* page's own draw error */ } }
         return;
       }
       const el = mediaRefs.current[clip.id];
       if (!el) return;
       if (!active) { if (!el.paused) el.pause(); return; }
-      const target = clip.trimStart + Math.max(0, local) * (clip.speed || 1);
+      const target = clip.trimStart + localTime;
       if (Math.abs(el.currentTime - target) > 0.12) el.currentTime = target;
       el.volume = Math.min(1, Math.max(0, clip.volume ?? 1));
       if (playing && el.paused) el.play().catch(() => {});
@@ -387,8 +386,7 @@ export default function OpenFilmTool({ onClose }) {
             <div className="ofm-stage-inner" style={{ width: STAGE_WIDTH, height: STAGE_HEIGHT, transform: `scale(${scale})` }}>
               {parsed.styleText && <style dangerouslySetInnerHTML={{ __html: parsed.styleText }} />}
               {parsed.tracks.map(track => track.clips.map(clip => {
-                const active = t - clip.at >= 0 && t - clip.at < (durations[clip.id] ?? 4) / (clip.speed || 1) + 0.001;
-                if (!active) return null;
+                if (!clipPlayback(clip, t, durations).active) return null;
                 const common = { key: clip.id, className: clip.className, ref: el => { if (el) el.style.cssText = clip.style; } };
                 if (clip.kind === 'page') {
                   const srcDoc = pageSources[clip.src];
@@ -417,7 +415,7 @@ export default function OpenFilmTool({ onClose }) {
             <span className="ofm-track-label">Pista {i + 1}</span>
             <div className="ofm-track-lane">
               {track.clips.map(clip => {
-                const span = (durations[clip.id] ?? 4) / (clip.speed || 1);
+                const span = clipSpan(clip, durations);
                 return <button key={clip.id} type="button" className={`ofm-clip ofm-clip--${clip.kind}`}
                   style={{ left: `${(clip.at / duration) * 100}%`, width: `${Math.max(1, (span / duration) * 100)}%` }}
                   title={clip.src} onClick={() => { setPlaying(false); setT(clip.at); }}>{clip.src}</button>;

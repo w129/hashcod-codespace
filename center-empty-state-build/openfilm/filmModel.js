@@ -53,3 +53,24 @@ export function filmRoughDuration(tracks) {
   tracks.forEach(track => track.clips.forEach(clip => { end = Math.max(end, clipRoughEnd(clip)); }));
   return Math.max(end, 1);
 }
+
+const UNKNOWN_SPAN_GUESS = 4; // same default used before any real media/page duration resolves
+
+/** A clip's effective length on the timeline: its real resolved duration (from `durations`, keyed
+ * by clip id — filled in as video/audio metadata loads or a page reports `window.film.duration`),
+ * divided by its playback speed. Falls back to a guess before that resolves. This is the single
+ * place that formula lives — the Stage's active-clip filter, its per-frame sync effect, and the
+ * timeline's clip bars all call it instead of each repeating `(durations[id] ?? 4) / speed`. */
+export function clipSpan(clip, durations) {
+  return (durations[clip.id] ?? UNKNOWN_SPAN_GUESS) / (clip.speed || 1);
+}
+
+/** Whether `clip` is on-screen at timeline time `t`, and if so, its own local time (what to pass
+ * to a page's `frame()`, or seek a <video>/<audio> to, after accounting for `at`, trim and speed).
+ * The Stage (what to render), the sync effect (what to drive) and the timeline (how wide a bar) all
+ * ask this one function instead of three slightly-different copies of the same arithmetic. */
+export function clipPlayback(clip, t, durations) {
+  const local = t - clip.at;
+  const active = local >= 0 && local < clipSpan(clip, durations) + 0.001;
+  return { active, localTime: Math.max(0, local) * (clip.speed || 1) };
+}

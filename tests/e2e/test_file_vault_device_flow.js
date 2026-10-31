@@ -16,8 +16,10 @@ async function scenario(origin) {
     w.matchMedia = () => ({ matches: true, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} });
     w.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} };
     const ISSUED = 'HC-7KQ4M-P2XRT-9HCVA';
-    w.fetch = async (url) => {
+    let contactSent = null;
+    w.fetch = async (url, options = {}) => {
       requests.push(url);
+      if (String(url).includes('/api/hashcod-file-code') && String(options.body || '').includes('"contact"')) { contactSent = JSON.parse(options.body); return new Response('{"ok":true}', { status: 200 }); }
       // The platform generates the file code; only the cloud itself is down in this scenario.
       if (String(url).includes('/api/hashcod-file-code')) return new Response(JSON.stringify({ ok: true, code: ISSUED }), { status: 200 });
       return new Response(JSON.stringify({ ok: false, error: 'Cloud storage is unavailable.' }), { status: 503 });
@@ -46,8 +48,16 @@ async function scenario(origin) {
     assert.equal(w.document.querySelector('#hfvGeneratedCode').textContent, ISSUED, 'the upload uses the platform-generated code');
     assert.equal(w.document.querySelector('#hfvTotpCode'), null, 'the uploader does not type a code');
     assert.equal(w.document.querySelector('.hfv-value-toggle, #hfvUsdValue'), null, 'the upload dialog no longer offers a USD value');
+    // The uploader's contact details (admin-only) are asked before the upload.
+    for (const [id, value] of [['hfvContact-name', 'Ana Pérez'], ['hfvContact-email', 'ana@example.com'], ['hfvContact-phone', '+1 809 555 1234']]) {
+      const field = w.document.getElementById(id);
+      Object.getOwnPropertyDescriptor(w.HTMLInputElement.prototype, 'value').set.call(field, value);
+      field.dispatchEvent(new w.Event('input', { bubbles: true }));
+    }
+    await pause();
     w.document.querySelector('form.hfv-totp-dialog').dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
     await until(() => meta);
+    assert.deepEqual(contactSent, { action: 'contact', code: ISSUED, name: 'Ana Pérez', email: 'ana@example.com', phone: '+1 809 555 1234' }, 'contact sent with the issued code');
     assert.equal(meta.cloud, false);
     assert.equal(meta.priceUsdCents, null, 'uploads no longer carry a USD value');
     assert.equal(meta.accessProtection, 'local-code');

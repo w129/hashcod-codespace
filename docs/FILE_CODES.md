@@ -41,3 +41,21 @@ downloading or deleting one asks for its code. Files that were saved only on a d
 stay on that device; upload them again to put them in the cloud.
 
 Tests: `node tests/e2e/test_shared_cloud_relay.cjs`, `php tests/security/test-csp-origins.php`.
+
+## Datos de contacto de quien sube (solo administrador) — 2026-10-31
+
+El diálogo de subida («Your code for this file») pide ahora **nombre, correo y teléfono** antes de subir. Son
+obligatorios y solo los ve el administrador: Negocio › Revisar solicitudes y Negocio › Solicitudes de
+tokenización › Archivos subidos muestran, en cada documento, quién lo subió (con enlaces `mailto:`/`tel:` y
+búsqueda por nombre, correo o teléfono). Nunca se devuelven a una cuenta ni a quien abre el archivo.
+
+- `POST /api/hashcod-file-code {action:"contact", code, name, email, phone}` (mismo acceso que `issue`): el
+  código debe haberlo emitido la plataforma. Se guardan **cifrados (AES-256-GCM)** bajo el HMAC del código.
+- Cuando una ruta de subida vincula el código al archivo (`hfcConsume`), los datos pasan a ese archivo
+  (`hucAttach`) y ya no se pueden reemplazar.
+- Almacenamiento: PostgreSQL compartido (`HASHCOD_STATE_DATABASE_URL`) si está configurado, si no Redis
+  (10 años), si no archivos locales en `data_storage/security/uploader-contacts/`. **En Railway conviene tener
+  `HASHCOD_STATE_DATABASE_URL` (o Redis)** para que los datos sobrevivan a cada despliegue.
+- Archivos subidos antes de este cambio aparecen como «Sin datos de contacto».
+- Código: `hashcod-uploader-contact-lib.php`. Pruebas: `php tests/test_uploader_contact.php`,
+  `node tests/e2e/test_uploader_contact_browser.cjs`.

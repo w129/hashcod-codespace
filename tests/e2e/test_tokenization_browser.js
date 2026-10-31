@@ -11,7 +11,7 @@ const { chromium } = require('playwright');
     const url=route.request().url();
     if(url==='https://app.test/')return route.fulfill({contentType:'text/html',body:`<body data-hashcod-period-days="10" data-hashcod-period-expires-at="${now+864000}" data-hashcod-period-now="${now}"><main><div id="d5CenterEmptyStateMount"></div></main><footer></footer></body>`});
     if(url.includes('platform-period'))return route.fulfill({json:{ok:true,state:'active',subscription:{tier:'pro',expiresAt:Math.floor(Date.now()/1000)+864000},days:10,expiresAt:now+864000,serverNow:now}});
-    if(url.includes('/api/admin/uploaded-files'))return route.fulfill({json:{ok:true,canOpen:true,files:[{id:'fv_browser123',name:'Contrato de prueba.pdf',type:'application/pdf',size:1200,uploadedAt:new Date().toISOString(),viewer:'pdf'},{id:'fv_browser456',name:'datos.json',type:'application/json',size:820,uploadedAt:new Date().toISOString(),viewer:'code'}]}});
+    if(url.includes('/api/admin/uploaded-files'))return route.fulfill({json:{ok:true,canOpen:true,files:[{id:'fv_browser123',name:'Contrato de prueba.pdf',type:'application/pdf',size:1200,uploadedAt:new Date().toISOString(),viewer:'pdf',uploader:{name:'Ana Pérez',email:'ana@example.com',phone:'+1 809 555 1234',at:now}},{id:'fv_browser456',name:'datos.json',type:'application/json',size:820,uploadedAt:new Date().toISOString(),viewer:'code'}]}});
     if(url.includes('action=list'))return route.fulfill({json:{ok:true,files:[file]}});
     if(url.includes('hashcod-tokenization')) {
      const body=route.request().postDataJSON();
@@ -45,6 +45,10 @@ const { chromium } = require('playwright');
    // Not locked: the requests open by themselves (server-side area key) and the uploaded files are listed.
    await page.locator('.htk-records-table').waitFor();await page.locator('.hadm-tok-docs').getByText('datos.json').waitFor();
    assert.equal(await page.locator('#htk-admin-key').count(),0,'no key screen');
+   // Who uploaded each file (asked in the upload dialog) reaches only this admin list.
+   await page.locator('.hadm-tok-docs .hadm-doc-who').getByText('ana@example.com').waitFor();
+   assert.equal(await page.locator('.hadm-tok-docs a[href="tel:+18095551234"]').count(),1);
+   await page.locator('.hadm-tok-docs .hadm-doc-who--none').first().waitFor();
    assert.equal(await page.locator('.htk-backdrop').count(),0,'inline in the dashboard, not a modal');
    assert.equal(await page.getByRole('button',{name:'Cerrar tokenización'}).count(),0);
    const state=page.locator('.htk-status-select');

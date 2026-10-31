@@ -12,11 +12,14 @@ declare(strict_types=1);
  *    HASHCOD_SHARED_CLOUD_SERVICE_KEY, or an existing service key (HASHCOD_AUTH_SUPABASE_SERVICE_KEY /
  *    SUPABASE_SECRET_KEY / SUPABASE_SERVICE_ROLE_KEY) whose configured URL is that same project. A key of
  *    another project is never sent there.
+ * Each document also carries the uploader's name, email and phone (asked in the upload dialog, stored
+ * encrypted — hashcod-uploader-contact-lib.php); they are only ever returned here.
  * Every admin read is logged (error_log) with the file id and the mode.
  */
 if (!defined('HCS_LIBRARY_ONLY')) define('HCS_LIBRARY_ONLY', true);
 require_once __DIR__ . '/hashcod-shared-cloud.php';
 require_once __DIR__ . '/secrets.php';
+require_once __DIR__ . '/hashcod-uploader-contact-lib.php';
 
 const ADMIN_FILES_BUCKET = 'hashcod-shared-cloud';
 const ADMIN_FILES_MAX_BYTES = 52428800;          // the edge function's per-file limit
@@ -71,6 +74,7 @@ function adminFilesList(): array {
         $files[] = [
             'id' => $f['id'], 'name' => (string)($f['name'] ?? 'archivo'), 'type' => (string)($f['type'] ?? 'application/octet-stream'),
             'size' => (int)($f['size'] ?? 0), 'uploadedAt' => (string)($f['uploadedAt'] ?? ''), 'viewer' => adminFilesViewer($f),
+            'uploader' => hucForFile($f['id']),
         ];
     }
     return ['ok' => true, 'status' => 200, 'files' => $files, 'canOpen' => $storage['key'] !== '', 'storageNote' => $storage['key'] === '' ? $storage['reason'] : ''];

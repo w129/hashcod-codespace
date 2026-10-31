@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { saveLocalFile, readLocalFile, deleteLocalFile } from "./local-vault.js";
 
-const VERSION = "20261006-file-usd-value1";
+const VERSION = "20261031-platform-file-code1";
 const ENDPOINT = typeof document !== "undefined" && document.body?.dataset?.hashcodSharedWorkspace === "1"
   ? "/api/hashcod-shared-files"
   : "/api/hashcod-file-vault";
@@ -16,6 +16,36 @@ let actionBusy = false;
 
 function normalizeCode(value) {
   return String(value ?? "").slice(0, 128);
+}
+
+// Platform-generated file codes (hashcod-file-code-lib.php): HC-XXXXX-XXXXX-XXXXX, never repeated.
+const CODE_ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
+export function canonicalPlatformCode(value) {
+  const chars = String(value ?? "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (!chars.startsWith("HC") || chars.length !== 17) return "";
+  const body = chars.slice(2);
+  if ([...body].some((c) => !CODE_ALPHABET.includes(c))) return "";
+  return `HC-${body.slice(0, 5)}-${body.slice(5, 10)}-${body.slice(10)}`;
+}
+
+async function issuePlatformCode() {
+  const response = await fetch("/api/hashcod-file-code", {
+    method: "POST", credentials: "same-origin", cache: "no-store",
+    headers: { "Content-Type": "application/json", "X-Requested-With": "XMLHttpRequest" },
+    body: JSON.stringify({ action: "issue" }),
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || !data.ok || !canonicalPlatformCode(data.code)) throw new Error(data.error || "Could not generate a file code. Try again.");
+  return data.code;
+}
+
+// Copy icon supplied by the platform owner (dupdo.svg), kept as its original single path.
+function CopyCodeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M15 20H5a5.006 5.006 0 0 1-5-5V5a5.006 5.006 0 0 1 5-5h10a5.006 5.006 0 0 1 5 5v10a5.006 5.006 0 0 1-5 5M5 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V5a3 3 0 0 0-3-3zm19 17V6a1 1 0 0 0-2 0v13a3 3 0 0 1-3 3H6a1 1 0 0 0 0 2h13a5.006 5.006 0 0 0 5-5" />
+    </svg>
+  );
 }
 
 function requestTotpDialog(options) {
@@ -41,13 +71,43 @@ function TotpDialogHost() {
   const [request, setRequest] = useState(null);
   const [code, setCode] = useState("");
   const [error, setError] = useState("");
+  const [issued, setIssued] = useState({ status: "idle", code: "" }); // idle | loading | ready | error
+  const [copied, setCopied] = useState(false);
   const codeRef = useRef(null);
   const dialogRef = useRef(null);
+  const issueSeq = useRef(0);
+  const copiedTimer = useRef(0);
+
+  const issue = async () => {
+    const seq = ++issueSeq.current;
+    setIssued({ status: "loading", code: "" });
+    setCopied(false);
+    try {
+      const next = await issuePlatformCode();
+      if (seq === issueSeq.current) { setIssued({ status: "ready", code: next }); setError(""); }
+    } catch (failure) {
+      if (seq === issueSeq.current) { setIssued({ status: "error", code: "" }); setError(failure.message); }
+    }
+  };
 
   const begin = (entry) => {
     setRequest(entry);
     setError(String(entry.options?.error || ""));
     setCode("");
+    setCopied(false);
+    if (entry.options?.mode === "setup") issue();
+    else { issueSeq.current += 1; setIssued({ status: "idle", code: "" }); }
+  };
+
+  const copyIssued = async () => {
+    if (issued.status !== "ready") return;
+    try { await navigator.clipboard.writeText(issued.code); } catch {
+      const area = Object.assign(document.createElement("textarea"), { value: issued.code });
+      document.body.appendChild(area); area.select(); document.execCommand("copy"); area.remove();
+    }
+    setCopied(true);
+    clearTimeout(copiedTimer.current);
+    copiedTimer.current = setTimeout(() => setCopied(false), 1800);
   };
 
   useEffect(() => {
@@ -106,10 +166,16 @@ function TotpDialogHost() {
   const submit = (event) => {
     event?.preventDefault?.();
     if (notice) return;
-    if (!code.trim()) { setError("Enter the code you want to use for this file."); return; }
+    if (setup) {
+      if (issued.status !== "ready") { setError(issued.status === "error" ? error : "Generating this file’s code…"); return; }
+      // Uploads no longer carry a USD value (the coin field was removed from this dialog).
+      finish({ code: issued.code, priceUsdCents: null });
+      return;
+    }
+    if (!code.trim()) { setError("Enter the file code."); return; }
     if (legacyTotp && !/^\d{6}$/.test(code)) { setError("Enter the current 6-digit authenticator code for this older file."); return; }
-    // Uploads no longer carry a USD value (the coin field was removed from this dialog).
-    finish(setup ? { code, priceUsdCents: null } : { code });
+    // Platform codes open whatever their case/spacing; older hand-chosen codes stay exact.
+    finish({ code: canonicalPlatformCode(code) || code });
   };
 
   return (
@@ -154,30 +220,49 @@ function TotpDialogHost() {
             <div className="hfv-totp-heading">
               <span>{setup ? "File code protection" : "Uploader file code"}</span>
               <h2 id="hfvTotpTitle">
-                {setup ? "Choose a code for this file" : notice ? (purpose === "delete" ? "Deletion unavailable" : purpose === "preview" ? "Preview unavailable" : "Download unavailable") : purpose === "delete" ? "Verify before delete" : purpose === "preview" ? "Verify before preview" : "Verify before download"}
+                {setup ? "Your code for this file" : notice ? (purpose === "delete" ? "Deletion unavailable" : purpose === "preview" ? "Preview unavailable" : "Download unavailable") : purpose === "delete" ? "Verify before delete" : purpose === "preview" ? "Verify before preview" : "Verify before download"}
               </h2>
               <p title={fileName}>{fileName}</p>
-              <small id="hfvTotpDescription">{setup ? "Keep this code. You will need the same code to preview, download or delete this file." : legacyTotp ? "This older file uses the uploader’s current authenticator code." : "Enter the exact code chosen by the person who uploaded this file."}</small>
+              <small id="hfvTotpDescription">{setup ? "Generated by the platform: unique, never reused for another file. Copy it and keep it — you need it to open, download or delete this file." : legacyTotp ? "This older file uses the uploader’s current authenticator code." : "Enter the exact code chosen by the person who uploaded this file."}</small>
             </div>
 
-            {!notice ? <div className="hfv-totp-code-block">
-              <label htmlFor="hfvTotpCode">{legacyTotp ? "Current authenticator code" : setup ? "Choose your file code" : "File access code"}</label>
+            {setup ? <div className="hfv-gen-block">
+              <span className="hfv-gen-label" id="hfvGeneratedLabel">File code</span>
+              <div className="hfv-gen-row" data-state={issued.status}>
+                <output id="hfvGeneratedCode" className="hfv-gen-code" aria-labelledby="hfvGeneratedLabel" aria-live="polite" aria-busy={issued.status === "loading"}>
+                  {issued.status === "ready" ? issued.code : issued.status === "error" ? "Not generated" : <span className="hfv-gen-skeleton" aria-label="Generating code" />}
+                </output>
+                <button type="button" className="hfv-gen-copy" data-copied={copied ? "true" : "false"} onClick={copyIssued} disabled={issued.status !== "ready"} aria-label={copied ? "Code copied" : "Copy file code"} title={copied ? "Copied" : "Copy code"}>
+                  <span className="hfv-gen-copy-icons" aria-hidden="true">
+                    <CopyCodeIcon />
+                    <svg className="hfv-gen-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7" /></svg>
+                  </span>
+                  <span>{copied ? "Copied" : "Copy"}</span>
+                </button>
+              </div>
+              {issued.status === "error"
+                ? <button type="button" className="hfv-gen-retry" onClick={issue}>Generate a code</button>
+                : <small>Same code, every time you open this file · letters and numbers only</small>}
+            </div> : null}
+
+            {!notice && !setup ? <div className="hfv-totp-code-block">
+              <label htmlFor="hfvTotpCode">{legacyTotp ? "Current authenticator code" : "File access code"}</label>
               <input
                 id="hfvTotpCode"
                 ref={codeRef}
                 value={code}
                 onChange={(event) => setCode(normalizeCode(event.target.value))}
                 type="password"
-                autoComplete={setup ? "new-password" : "current-password"}
+                autoComplete="current-password"
                 maxLength={legacyTotp ? 6 : 128}
-                placeholder={setup ? "Enter any code" : "Enter the uploader’s code"}
+                placeholder="Paste the file code"
                 aria-label={legacyTotp ? "Current authenticator code" : "File access code"}
               />
-              <small>{legacyTotp ? "6 digits · from the uploader’s authenticator" : "Letters, numbers or symbols · this code stays the same"}</small>
+              <small>{legacyTotp ? "6 digits · from the uploader’s authenticator" : "The HC-… code shown when the file was uploaded"}</small>
             </div> : null}
 
             <div className="hfv-totp-error" data-visible={error ? "true" : "false"} aria-live="polite">
-              {error || "Protected with the uploader’s chosen file code."}
+              {error || (setup ? "Protected with a code the platform generated for this file." : "Protected with the file’s code.")}
             </div>
 
             <div className="hfv-totp-actions">

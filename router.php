@@ -93,6 +93,12 @@ if ($bootstrapSyncPath === '/api/platform-invite') {
     require __DIR__ . '/platform-invite-api.php';
     exit;
 }
+if ($bootstrapSyncPath === '/api/hashcod-file-code') {
+    // Platform-generated file codes for Files uploads; checks Files access itself.
+    $_SERVER['REQUEST_URI'] = '/api/admin-device/status';
+    require __DIR__ . '/hashcod-file-code-api.php';
+    exit;
+}
 if ($bootstrapSyncPath === '/api/hashcod-send') {
     // Hashcod Send (Toolbook slot 5-2): checks Toolbook access itself (platformPeriodGuard(true)) so the
     // error the tool shows is its own; uploads, owner actions and code lookups are rate limited inside.

@@ -37,6 +37,7 @@ En la raíz del repo solo quedan los documentos que GitHub y los agentes buscan 
 - [PLATFORM_ACCESS_PERIOD.md](PLATFORM_ACCESS_PERIOD.md) — Checkout, sesión gratuita y Hashcod Pro
 - [ENTRY_ACCESS_AND_COUPONS.md](ENTRY_ACCESS_AND_COUPONS.md) — Acceso de entrada y cupones
 - [POLICY_CONSENT.md](POLICY_CONSENT.md) — Aceptación de políticas de uso y privacidad
+- [FILE_CODES.md](FILE_CODES.md) — Códigos de archivo generados por la plataforma (únicos)
 - [FILE_VAULT_VALUE.md](FILE_VAULT_VALUE.md) — Valor de archivos en USD
 - [TOKENIZATION.md](TOKENIZATION.md) — Solicitudes de tokenización de archivos
 

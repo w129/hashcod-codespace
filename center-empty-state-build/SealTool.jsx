@@ -11,14 +11,17 @@ import './tokenization.css';
 import './pdf-extract.css';
 import './seal-tool.css';
 
-// Constancia de integridad de activos de IA: the operator fills the form, the browser hashes the asset locally
-// (the file is never uploaded) and the server signs, time-stamps (RFC 3161), registers and renders the PDF + .cod.
-// Opening the tool needs an authorized signature (pasted or from a .txt file), checked server side.
+// Constancia de integridad de activos de IA. Two modes:
+//  - Accounts (default, from the platform): free — no signature. "Mis constancias": only the approved (vigente)
+//    constancias the administrator destined to this account, with PDF/.cod and the public verification link.
+//  - Admin (`admin`, inline in the admin dashboard > Negocio > Constancias): sealing and fabrication. The operator
+//    fills the form plus the destination account, the browser hashes the asset locally (the file is never uploaded)
+//    and the server signs, time-stamps (RFC 3161), registers, renders the PDF + .cod and assigns it to that account.
 const API = '/api/constancia';
 const HOLDER_TYPES = { persona_fisica: 'Persona física', persona_juridica: 'Persona jurídica' };
-const EMPTY = { holderType: 'persona_fisica', holderName: '', taxId: '', holderDid: '', assetName: '', assetType: 'model', version: '', description: '', aiUse: 'none', visibility: 'public', license: '', declaration: false };
+const EMPTY = { ownerEmail: '', holderType: 'persona_fisica', holderName: '', taxId: '', holderDid: '', assetName: '', assetType: 'model', version: '', description: '', aiUse: 'none', visibility: 'public', license: '', declaration: false };
 const FIELD_ERRORS = {
-  holderName: 'Indica el nombre o la razón social.', assetName: 'Indica el nombre del activo.', version: 'Indica la versión.', declaration: 'Debes aceptar la declaración de autoría.',
+  ownerEmail: 'Escribe el correo de la cuenta destinataria.', holderName: 'Indica el nombre o la razón social.', assetName: 'Indica el nombre del activo.', version: 'Indica la versión.', declaration: 'Debes aceptar la declaración de autoría.',
   asset: 'Selecciona el archivo del activo.', taxId: 'Cédula/RNC no válido.', holderDid: 'DID no válido (did:web:… o did:key:…).', assetType: 'Tipo no válido.', aiUse: 'Elige el uso de IA.',
 };
 const GENERATED = ['Número de constancia', 'Hash del activo o raíz Merkle', 'ID de la credencial (urn:uuid)', 'Hora oficial de la TSA (RFC 3161) y hora AST', 'DID del emisor e ID de la llave', 'Firma Ed25519 (eddsa-jcs-2022)', 'Token RFC 3161', 'Huella de la constancia',
@@ -26,7 +29,7 @@ const GENERATED = ['Número de constancia', 'Hash del activo o raíz Merkle', 'I
 
 const size = n => (n < 1048576 ? `${(n / 1024).toFixed(1)} KB` : n < 1073741824 ? `${(n / 1048576).toFixed(1)} MB` : `${(n / 1073741824).toFixed(2)} GB`);
 const MISSING = {
-  gate: 'las firmas autorizadas (HASHCOD_SEAL_ACCESS_SIGNATURE_SHA256)', issuer: 'la llave del emisor (HASHCOD_SEAL_ED25519_SEED_B64)', tsa: 'la autoridad de sello de tiempo (HASHCOD_TSA_URL)',
+  issuer: 'la llave del emisor (HASHCOD_SEAL_ED25519_SEED_B64)', tsa: 'la autoridad de sello de tiempo (HASHCOD_TSA_URL)',
   storage: 'las extensiones PHP pdo_sqlite y zip', crypto: 'la extensión PHP sodium', openssl: 'el comando openssl (sello de tiempo RFC 3161)', render: 'Python con reportlab, pypdf y Pillow (generación del PDF)',
 };
 
@@ -67,10 +70,86 @@ function Field({ label, error, children, hint, wide }) {
   return <label className={`hst-field${wide ? ' hst-field--wide' : ''}`}><span>{label}</span>{children}{hint && <small>{hint}</small>}{error && <em role="alert">{error}</em>}</label>;
 }
 
-export default function SealTool({ onClose }) {
+const dateText = value => { const d = value ? new Date(String(value).replace(' ', 'T')) : null; return d && !isNaN(d) ? d.toLocaleString('es', { dateStyle: 'medium', timeStyle: 'short' }) : (value || ''); };
+
+/** Accounts: the approved constancias destined to the signed-in account. No signature, nothing to fabricate. */
+function MyConstancias({ onClose }) {
+  const [state, setState] = useState({ status: 'loading', items: [], error: '' });
+  const [pdf, setPdf] = useState(null);           // { number, blob }
+  const [opening, setOpening] = useState('');
+  const dialog = useRef(null), alive = useRef(true);
+  const reduce = useReducedMotion();
+  const load = useCallback(async () => {
+    setState(s => ({ ...s, status: s.items.length ? 'refreshing' : 'loading', error: '' }));
+    const { status, data } = await api('/mine').catch(() => ({ status: 0, data: {} }));
+    if (!alive.current) return;
+    if (status === 401) { setState({ status: 'signin', items: [], error: data.error || '' }); return; }
+    if (!data.ok) { setState(s => ({ ...s, status: 'error', error: data.error || 'No se pudieron leer tus constancias.' })); return; }
+    setState({ status: 'ok', items: data.items, error: '' });
+  }, []);
+  useEffect(() => { alive.current = true; load(); return () => { alive.current = false; }; }, [load]);
+  useEffect(() => {
+    const previous = document.body.style.overflow; document.body.style.overflow = 'hidden';
+    const onKey = event => { if (event.key === 'Escape') { if (pdf) setPdf(null); else onClose(); } };
+    window.addEventListener('keydown', onKey);
+    return () => { document.body.style.overflow = previous; window.removeEventListener('keydown', onKey); };
+  }, [onClose, pdf]);
+  useEffect(() => { dialog.current?.querySelector('[data-autofocus]')?.focus(); }, [state.status, pdf]);
+  const file = (number, ext) => `${API}/mine/file/${number}.${ext}`;
+  const preview = async number => {
+    setOpening(number);
+    try { const response = await fetch(file(number, 'pdf') + '?inline=1', { credentials: 'same-origin' }); if (response.ok && alive.current) setPdf({ number, blob: await response.blob() }); }
+    catch { /* the download link still works */ }
+    if (alive.current) setOpening('');
+  };
+  return createPortal(<div className="htk-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
+    <motion.section ref={dialog} id="d5SealTool" className="htk-shell htk-shell--wide hpx hst" role="dialog" aria-modal="true" aria-labelledby="hst-title"
+      initial={reduce ? { opacity: 0 } : { opacity: 0, y: 10, scale: .985 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: reduce ? 0 : .2 }}>
+      <header className="htk-header">
+        <div className="htk-title-group"><span className="htk-mark"><SealIcon /></span>
+          <div><span className="htk-eyebrow">Hashcod · PSOT</span><h2 id="hst-title">{pdf ? `Constancia ${pdf.number}` : 'Mis constancias'}</h2></div></div>
+        <button className="htk-icon-button" type="button" aria-label="Cerrar" onClick={onClose}>×</button>
+      </header>
+      {pdf ? <div className="hst-body">
+        <div className="hst-actions hst-actions--start"><button type="button" className="htk-button" data-autofocus onClick={() => setPdf(null)}>← Volver a mis constancias</button>
+          <a className="htk-button htk-button--primary" href={file(pdf.number, 'pdf')} download>Descargar PDF</a></div>
+        <div className="hst-sheet"><PdfPreview blob={pdf.blob} /></div>
+      </div> : <div className="hst-body" aria-busy={state.status === 'loading'}>
+        <p className="htk-muted">Constancias de integridad aprobadas para tu cuenta. Cada una es una credencial firmada con sello de tiempo, verificable por cualquiera con su enlace o con <code>hcod verify</code>.</p>
+        {state.status === 'loading' && <ul className="hst-list hst-list--skeleton" aria-hidden="true">{[0, 1].map(i => <li key={i}><span /><span /></li>)}</ul>}
+        {state.status === 'signin' && <div className="hst-empty"><b>Inicia sesión con tu cuenta</b><p className="htk-muted">{state.error || 'Tus constancias se muestran cuando entras con la cuenta a la que fueron destinadas.'}</p></div>}
+        {state.status === 'error' && <p className="htk-error" role="alert">{state.error} <button type="button" className="htk-button" onClick={load}>Reintentar</button></p>}
+        {['ok', 'refreshing'].includes(state.status) && state.items.length === 0 && <div className="hst-empty"><b>Aún no tienes constancias aprobadas</b>
+          <p className="htk-muted">Cuando el administrador emita una constancia para tu cuenta, aparecerá aquí lista para descargar y verificar.</p></div>}
+        {state.items.length > 0 && <ul className="hst-list hst-mine" aria-label="Mis constancias">
+          {state.items.map((item, i) => <motion.li key={item.number} initial={reduce ? false : { opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduce ? 0 : Math.min(i, 8) * .03 }}>
+            <div className="hst-mine-main"><b>{item.number}</b> <span className="hst-badge">Aprobada</span>
+              <span className="hst-mine-asset">{item.asset_name} · v{item.version}</span>
+              <small>{item.holder_name} · sellada {dateText(item.tsa_gen_time)}</small></div>
+            <div className="hst-actions">
+              <button type="button" className="htk-button" data-autofocus={i === 0 ? true : undefined} disabled={opening === item.number} onClick={() => preview(item.number)}>{opening === item.number ? 'Abriendo…' : 'Ver'}</button>
+              <a className="htk-button" href={file(item.number, 'pdf')} download>PDF</a>
+              <a className="htk-button" href={file(item.number, 'cod')} download>.cod</a>
+              <a className="htk-button" href={item.verifyUrl.replace(/^https:\/\/[^/]+/, '')} target="_blank" rel="noreferrer">Verificar ↗</a>
+            </div>
+          </motion.li>)}
+        </ul>}
+      </div>}
+      <footer className="htk-footer"><span className="htk-muted">Credencial W3C firmada (Ed25519) con sello de tiempo RFC 3161. Verificable en línea y con <code>hcod verify</code>.</span></footer>
+    </motion.section>
+  </div>, document.body);
+}
+
+export default function SealTool({ onClose, admin = false }) {
+  if (!admin) return <MyConstancias onClose={onClose} />;
+  return <SealAdmin />;
+}
+
+/** Admin dashboard only: sealing and fabrication, destined to an account. Rendered inline (no modal). */
+function SealAdmin() {
   const [info, setInfo] = useState(null);
-  const [unlocked, setUnlocked] = useState(false);
-  const [signature, setSignature] = useState('');
+  const [accounts, setAccounts] = useState([]);
+  const [assigning, setAssigning] = useState({ number: '', email: '', error: '' });
   const [tab, setTab] = useState('issue');
   const [form, setForm] = useState(EMPTY);
   const [files, setFiles] = useState([]);              // [{ name, path, size, sha512 }]
@@ -89,32 +168,16 @@ export default function SealTool({ onClose }) {
 
   useEffect(() => () => { alive.current = false; }, []);
   useEffect(() => {
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => { document.body.style.overflow = previous; };
-  }, []);
-  useEffect(() => { dialog.current?.querySelector('[data-autofocus]')?.focus(); }, [unlocked, info]);
-  useEffect(() => {
-    api('/status').then(({ data }) => { if (alive.current && data.ok) { setInfo(data); setUnlocked(!!data.unlocked); } else if (alive.current) setError('No se pudo consultar el estado de la herramienta.'); });
+    api('/status').then(({ status, data }) => { if (alive.current && data.ok) setInfo(data); else if (alive.current) setError(status === 403 ? 'Esta sección es solo para el administrador.' : 'No se pudo consultar el estado de la herramienta.'); })
+      .catch(() => alive.current && setError('No se pudo consultar el estado de la herramienta.'));
+    // Accounts to destine a constancia to (suggestions; the server checks the e-mail again).
+    fetch('/api/admin/accounts', { credentials: 'same-origin', cache: 'no-store' }).then(r => r.json()).then(data => { if (alive.current && data.ok) setAccounts(data.accounts.map(a => a.email).filter(Boolean)); }).catch(() => {});
   }, []);
 
   const missing = info ? Object.entries(info.configured).filter(([, ok]) => !ok).map(([key]) => MISSING[key]) : [];
   const set = (key, value) => { setForm(current => ({ ...current, [key]: value })); setErrors(current => ({ ...current, [key]: undefined })); };
   const root = useMemo(() => (files.length > 1 ? merkleRoot(files.map(f => ({ path: f.path, sha512: f.sha512 }))) : files[0]?.sha512 || ''), [files]);
 
-  const unlock = async text => {
-    setBusy(true); setError('');
-    const { status, data } = await api('/unlock', { method: 'POST', json: { signature: text } });
-    if (!alive.current) return;
-    setBusy(false);
-    if (data.ok) { setUnlocked(true); setSignature(''); return; }
-    setError(status === 429 ? 'Demasiados intentos. Espera unos minutos.' : status === 503 ? 'La herramienta no tiene firmas autorizadas configuradas.' : 'La firma no es válida.');
-  };
-  const readSignatureFile = async file => {
-    if (!file) return;
-    if (file.size > 40000) { setError('El archivo de firma es demasiado grande.'); return; }
-    unlock(await file.text());
-  };
 
   const addFiles = useCallback(async list => {
     const picked = [...list];
@@ -143,6 +206,7 @@ export default function SealTool({ onClose }) {
   const submit = async event => {
     event.preventDefault();
     const local = {};
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.ownerEmail.trim())) local.ownerEmail = FIELD_ERRORS.ownerEmail;
     if (form.holderName.trim().length < 2) local.holderName = FIELD_ERRORS.holderName;
     if (!form.assetName.trim()) local.assetName = FIELD_ERRORS.assetName;
     if (!form.version.trim()) local.version = FIELD_ERRORS.version;
@@ -156,8 +220,8 @@ export default function SealTool({ onClose }) {
     if (!alive.current) return;
     setBusy(false);
     if (data.ok) { setIssuedFiles(files); setResult(data); loadPdf(data.number); return; }
-    if (status === 401) { setUnlocked(false); setError('La sesión de firma expiró. Introduce la firma otra vez.'); return; }
-    if (data.fields) setErrors(Object.fromEntries(Object.keys(data.fields).map(key => [key, FIELD_ERRORS[key] || 'Revisa este campo.'])));
+    if (status === 403) { setError('Tu sesión de administrador terminó. Vuelve a entrar al panel.'); return; }
+    if (data.fields) setErrors(Object.fromEntries(Object.entries(data.fields).map(([key, value]) => [key, typeof value === 'string' && value ? value : FIELD_ERRORS[key] || 'Revisa este campo.'])));
     setError(data.error || 'No se pudo emitir la constancia.');
   };
 
@@ -178,11 +242,21 @@ export default function SealTool({ onClose }) {
   const loadList = useCallback(async (retries = 2) => {
     const { status, data } = await api('/list');
     if (!alive.current) return;
-    if (status === 401) { setUnlocked(false); return; }
+    if (status === 403) { setError('Tu sesión de administrador terminó. Vuelve a entrar al panel.'); return; }
     if (status === 429 && retries > 0) { setTimeout(() => alive.current && loadList(retries - 1), 6000); return; } // platform rate limit: try again shortly
     if (data.ok) setItems(data.items);
   }, []);
-  useEffect(() => { if (unlocked && tab === 'list') loadList(); }, [unlocked, tab, loadList]);
+  useEffect(() => { if (tab === 'list') loadList(); }, [tab, loadList]);
+  const assign = async event => {
+    event.preventDefault();
+    const { number, email } = assigning;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) { setAssigning(a => ({ ...a, error: FIELD_ERRORS.ownerEmail })); return; }
+    const { data } = await api('/assign', { method: 'POST', json: { number, ownerEmail: email.trim() } });
+    if (!alive.current) return;
+    if (!data.ok) { setAssigning(a => ({ ...a, error: data.error || 'No se pudo asignar.' })); return; }
+    setAssigning({ number: '', email: '', error: '' });
+    setItems(current => current.map(item => item.number === number ? { ...item, owner_email: data.ownerEmail } : item));
+  };
   const revoke = async number => {
     const reason = window.prompt(`Motivo de la revocación de ${number}:`);
     if (!reason) return;
@@ -192,38 +266,19 @@ export default function SealTool({ onClose }) {
     loadList();
   };
 
-  const stop = hashing || busy;
-  useEffect(() => {
-    const onKey = event => { if (event.key === 'Escape' && !stop) onClose(); };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [stop, onClose]);
-  return createPortal(<div className="htk-backdrop" onMouseDown={event => { if (event.target === event.currentTarget && !stop) onClose(); }}>
-    <motion.section ref={dialog} id="d5SealTool" className="htk-shell htk-shell--wide hpx hst" role="dialog" aria-modal="true" aria-labelledby="hst-title"
+  return <motion.section ref={dialog} id="d5SealTool" className="htk-shell htk-shell--wide htk-shell--inline hpx hst hst--admin" aria-labelledby="hst-title"
       initial={reduce ? { opacity: 0 } : { opacity: 0, y: 10, scale: .985 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: reduce ? 0 : .2 }}
       >
       <header className="htk-header">
         <div className="htk-title-group"><span className="htk-mark"><SealIcon /></span>
-          <div><span className="htk-eyebrow">Hashcod · PSOT</span><h2 id="hst-title">Constancia de integridad de activos</h2></div></div>
-        <button className="htk-icon-button" type="button" aria-label="Cerrar" disabled={stop} onClick={onClose}>×</button>
+          <div><span className="htk-eyebrow">Hashcod · PSOT · Solo administrador</span><h2 id="hst-title">Sellado y fabricación de constancias</h2></div></div>
       </header>
       {error && <p className="htk-error" role="alert">{error}</p>}
 
       {!info && !error && <p className="htk-muted hst-pad" role="status">Cargando…</p>}
 
-      {info && !unlocked && <div className="hst-body hst-gate">
-        <h3>Introduce tu firma</h3>
-        <p className="htk-muted">Para entrar en esta herramienta pega tu firma o súbela en un archivo de texto. Se comprueba en el servidor y no se guarda.</p>
-        {missing.length > 0 && <p className="htk-notice" role="status">Falta configurar en el servidor: {missing.join('; ')}.</p>}
-        <textarea data-autofocus className="hst-signature" rows={5} spellCheck={false} autoComplete="off" placeholder="Pega aquí la firma (base64)" aria-label="Firma"
-          value={signature} onChange={event => setSignature(event.target.value)} />
-        <div className="hst-actions">
-          <label className="htk-button hst-file">Subir archivo .txt<input type="file" accept=".txt,text/plain" disabled={busy} onChange={event => { readSignatureFile(event.target.files?.[0]); event.target.value = ''; }} /></label>
-          <button type="button" className="htk-button htk-button--primary" disabled={busy || signature.trim().length < 64} onClick={() => unlock(signature)}>{busy ? 'Comprobando…' : 'Entrar'}</button>
-        </div>
-      </div>}
 
-      {info && unlocked && <>
+      {info && <>
         <div className="hst-tabs" role="tablist" aria-label="Constancias">
           <button type="button" role="tab" aria-selected={tab === 'issue'} onClick={() => setTab('issue')}>Emitir constancia</button>
           <button type="button" role="tab" aria-selected={tab === 'list'} onClick={() => setTab('list')}>Emitidas</button>
@@ -232,9 +287,15 @@ export default function SealTool({ onClose }) {
         {tab === 'issue' && !result && <form className="hst-body" onSubmit={submit} noValidate>
           {missing.length > 0 && <p className="htk-notice" role="status">El servidor aún no puede emitir: falta {missing.join('; ')}.</p>}
           <fieldset className="hst-grid" disabled={busy || !!hashing}>
+            <legend>Cuenta destinataria</legend>
+            <Field label="Correo de la cuenta *" error={errors.ownerEmail} hint="La constancia aparecerá aprobada solo en «Mis constancias» de esa cuenta." wide>
+              <input data-autofocus type="email" list="hst-accounts" autoComplete="off" maxLength={254} placeholder="cliente@empresa.com" value={form.ownerEmail} onChange={e => set('ownerEmail', e.target.value)} />
+              <datalist id="hst-accounts">{accounts.slice(0, 500).map(email => <option key={email} value={email} />)}</datalist></Field>
+          </fieldset>
+          <fieldset className="hst-grid" disabled={busy || !!hashing}>
             <legend>Titular</legend>
             <Field label="Tipo de titular"><select value={form.holderType} onChange={e => set('holderType', e.target.value)}>{Object.entries(HOLDER_TYPES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></Field>
-            <Field label="Nombre o razón social *" error={errors.holderName}><input data-autofocus maxLength={200} value={form.holderName} onChange={e => set('holderName', e.target.value)} /></Field>
+            <Field label="Nombre o razón social *" error={errors.holderName}><input maxLength={200} value={form.holderName} onChange={e => set('holderName', e.target.value)} /></Field>
             <Field label="Cédula / RNC" error={errors.taxId} hint="Se guarda cifrada en la base de datos. No se imprime en la constancia."><input maxLength={20} inputMode="numeric" autoComplete="off" value={form.taxId} onChange={e => set('taxId', e.target.value)} /></Field>
             <Field label="DID del titular (opcional)" error={errors.holderDid} hint="did:web para empresas, did:key para personas."><input maxLength={200} placeholder="did:web:empresa.do" value={form.holderDid} onChange={e => set('holderDid', e.target.value)} /></Field>
           </fieldset>
@@ -284,7 +345,7 @@ export default function SealTool({ onClose }) {
         </form>}
 
         {tab === 'issue' && result && <div className="hst-body">
-          <p className="htk-notice" role="status">Constancia <b>{result.number}</b> emitida y marcada como vigente.</p>
+          <p className="htk-notice" role="status">Constancia <b>{result.number}</b> emitida, vigente y destinada a <b>{result.ownerEmail}</b>: ya aparece en «Mis constancias» de esa cuenta.</p>
           <dl className="hst-result">
             <dt>Sello temporal (UTC)</dt><dd>{result.genTimeUtc}</dd><dt>Hora AST</dt><dd>{result.genTimeAst}</dd>
             <dt>{result.merkleRoot ? 'Raíz Merkle' : 'Hash del activo'}</dt><dd className="hst-mono">{result.digest}</dd>
@@ -304,8 +365,14 @@ export default function SealTool({ onClose }) {
         {tab === 'list' && <div className="hst-body">
           {items.length === 0 ? <p className="htk-muted" role="status">Aún no hay constancias emitidas.</p> : <ul className="hst-list">
             {items.map(item => <li key={item.number}>
-              <div><b>{item.number}</b> <span className={`hst-badge hst-badge--${item.status}`}>{item.status}</span><br />{item.asset_name} · v{item.version} · {item.holder_name}<br /><small>{item.tsa_gen_time} · {item.visibility === 'public' ? 'pública' : 'privada'}</small></div>
-              <div className="hst-actions"><button type="button" className="htk-button" onClick={() => download(item.number)('pdf')}>PDF</button>
+              <div><b>{item.number}</b> <span className={`hst-badge hst-badge--${item.status}`}>{item.status}</span><br />{item.asset_name} · v{item.version} · {item.holder_name}<br /><small>{item.tsa_gen_time} · {item.visibility === 'public' ? 'pública' : 'privada'}</small>
+                <span className={`hst-owner${item.owner_email ? '' : ' hst-owner--none'}`}>{item.owner_email ? <>Cuenta: <b>{item.owner_email}</b></> : 'Sin cuenta asignada'}</span>
+                {assigning.number === item.number && <form className="hst-assign" onSubmit={assign} noValidate>
+                  <input type="email" list="hst-accounts" autoFocus aria-label={`Cuenta para ${item.number}`} placeholder="correo de la cuenta" value={assigning.email} onChange={e => setAssigning(a => ({ ...a, email: e.target.value, error: '' }))} />
+                  <button type="submit" className="htk-button htk-button--primary">Guardar</button><button type="button" className="htk-button" onClick={() => setAssigning({ number: '', email: '', error: '' })}>Cancelar</button>
+                  {assigning.error && <em role="alert">{assigning.error}</em>}</form>}</div>
+              <div className="hst-actions"><button type="button" className="htk-button" onClick={() => setAssigning({ number: item.number, email: item.owner_email || '', error: '' })}>{item.owner_email ? 'Cambiar cuenta' : 'Asignar cuenta'}</button>
+                <button type="button" className="htk-button" onClick={() => download(item.number)('pdf')}>PDF</button>
                 <button type="button" className="htk-button" onClick={() => download(item.number)('cod')}>.cod</button>
                 {item.status === 'vigente' && <button type="button" className="htk-button" onClick={() => revoke(item.number)}>Revocar</button>}</div>
             </li>)}
@@ -313,6 +380,5 @@ export default function SealTool({ onClose }) {
         </div>}
       </>}
       <footer className="htk-footer"><span className="htk-muted">Credencial W3C firmada (Ed25519) con sello de tiempo RFC 3161. Verificable en línea y con <code>hcod verify</code>.</span></footer>
-    </motion.section>
-  </div>, document.body);
+    </motion.section>;
 }

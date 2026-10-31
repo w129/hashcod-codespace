@@ -125,6 +125,8 @@ $periodBootstrapRoute = in_array($bootstrapSyncPath, ['/api/code-access', '/api/
     // Public verification of printed constancias (QR / hcod verify) must work for anyone, without a platform period.
     || preg_match('~^/api/constancia/public/HC-\d{4}-\d{6}(?:\.cod)?$~', $bootstrapSyncPath) === 1
     || $bootstrapSyncPath === '/api/constancia/ledger-head'   // public ledger anchor: anyone can verify it without this server
+    // Constancias: accounts see their own (signed-in account) and everything else is admin-only; constancia.php checks both itself.
+    || str_starts_with($bootstrapSyncPath, '/api/constancia/')
     || $bootstrapSyncPath === '/api/neural/webhook';   // GitHub activity for the mini neural net: not a user; authenticated by its own HMAC signature
 if (!$periodBootstrapRoute && preg_match('~^/(?:api/|hashcod-(?:workspace|file-vault|sync\.php)|toolbox-secure\.php)~', $bootstrapSyncPath)) {
     require_once __DIR__ . '/platform-period-lib.php';

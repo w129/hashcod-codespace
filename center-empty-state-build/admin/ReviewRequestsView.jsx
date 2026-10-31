@@ -57,14 +57,14 @@ function MediaViewer({ file, onClose }) {
   </ViewerShell>;
 }
 
-export default function ReviewRequestsView() {
+/** The documents users upload to Files, openable without the code. Shared by Revisar solicitudes and Tokenización. */
+export function UploadedDocuments({ title = 'Revisar solicitudes', titleId = 'hadm-docs-title', mark = <ReviewIcon />, extraAction = null, className = '' }) {
   const reduce = useReducedMotion();
   const searchId = useId();
   const [state, load] = useDocuments();
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('all');
   const [open, setOpen] = useState(null);
-  const [chat, setChat] = useState(false);
   const files = state.data?.files || [];
   const canOpen = state.data?.canOpen !== false;
   const counts = useMemo(() => files.reduce((acc, f) => { acc[group(f)] = (acc[group(f)] || 0) + 1; return acc; }, {}), [files]);
@@ -73,20 +73,19 @@ export default function ReviewRequestsView() {
     return files.filter(f => (filter === 'all' || group(f) === filter) && (!q || f.name.toLowerCase().includes(q)));
   }, [files, filter, query]);
 
-  return <div className="hadm-grid">
-    <section className="hadm-card hadm-docs" aria-labelledby="hadm-docs-title">
+  return <section className={`hadm-card hadm-docs ${className}`} aria-labelledby={titleId}>
       <header className="hadm-card-head hadm-docs-head">
         <div className="hadm-docs-titles">
-          <span className="hadm-review-mark" aria-hidden="true"><ReviewIcon /></span>
+          <span className="hadm-review-mark" aria-hidden="true">{mark}</span>
           <div>
-            <h2 id="hadm-docs-title">Revisar solicitudes</h2>
+            <h2 id={titleId}>{title}</h2>
             <p className="hadm-note">{state.data ? `${files.length.toLocaleString('es')} ${files.length === 1 ? 'documento subido' : 'documentos subidos'} por los usuarios, los más recientes primero` : 'Leyendo los documentos subidos…'}</p>
           </div>
         </div>
         <div className="hadm-accounts-tools">
           <label className="hadm-search" htmlFor={searchId}><SearchIcon /><input id={searchId} type="search" aria-label="Buscar por nombre" placeholder="Buscar por nombre" value={query} autoComplete="off" onChange={e => setQuery(e.target.value)} /></label>
           <button type="button" className="hadm-icon-btn" aria-label="Actualizar documentos" title="Actualizar" onClick={load} disabled={state.status === 'loading' || state.status === 'refreshing'}><RefreshIcon /></button>
-          <button type="button" className="hadm-btn hadm-docs-ai" onClick={() => setChat(true)}><ReviewIcon />Revisión con IA</button>
+          {extraAction}
         </div>
       </header>
 
@@ -124,11 +123,17 @@ export default function ReviewRequestsView() {
           </span>
         </motion.li>)}
       </ul>}
-    </section>
 
     {open?.viewer === 'pdf' && <PdfViewer file={open} src={fileUrl(open.id, 'inline')} downloadHref={fileUrl(open.id, 'attachment')} onClose={() => setOpen(null)} />}
     {open?.viewer === 'code' && <CodeViewer file={open} src={fileUrl(open.id, 'text')} downloadHref={fileUrl(open.id, 'attachment')} onClose={() => setOpen(null)} />}
     {open && ['image', 'video', 'audio'].includes(open.viewer) && <MediaViewer file={open} onClose={() => setOpen(null)} />}
+  </section>;
+}
+
+export default function ReviewRequestsView() {
+  const [chat, setChat] = useState(false);
+  return <div className="hadm-grid">
+    <UploadedDocuments extraAction={<button type="button" className="hadm-btn hadm-docs-ai" onClick={() => setChat(true)}><ReviewIcon />Revisión con IA</button>} />
     {chat && <ReviewChat onClose={() => setChat(false)} />}
   </div>;
 }

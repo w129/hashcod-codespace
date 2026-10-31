@@ -11,6 +11,7 @@ async function scenario(origin) {
  w.fetch=async(url,options={})=>{
   if(url==='/api/platform-period')return Response.json({ok:true,state:'active',subscription:{tier:'pro',expiresAt:now+864000},days:10,expiresAt:now+864000,serverNow:now});
   if(url.includes('?action=list'))return Response.json({ok:true,files:[file]});
+  if(url==='/api/admin/uploaded-files')return Response.json({ok:true,canOpen:true,files:[{id:'fv_testfile123',name:'informe-subido.pdf',type:'application/pdf',size:4,uploadedAt:new Date().toISOString(),viewer:'pdf'}]});
   if(!options.body)return Response.json({ok:false,error:'Not in this test.'},{status:404});
   const body=JSON.parse(options.body);calls.push(body);
   assert.equal(options.credentials,'same-origin');assert.equal(options.headers['X-Requested-With'],'XMLHttpRequest');
@@ -18,6 +19,7 @@ async function scenario(origin) {
    saves++;if(failSave)return Response.json({ok:false,error:'No se pudo guardar.'},{status:503});
    assert.equal(body.code,'chosen-code');assert.equal(body.email,'fixture@example.test');assert.equal(body.phone,'+1 809 555 1234');return Response.json({ok:true,request:{id:'abcdef12-fixture',status:'pending'}});
   }
+  if(body.action==='open')return Response.json({ok:true,open:false,code:'area_key_missing',reason:'Agrega la clave del área en Railway.'});
   if(body.action==='auth'){if(body.key!=='test-admin-key')return Response.json({ok:false,error:'Clave incorrecta.'},{status:403});loggedIn=true;return Response.json({ok:true,expiresAt:now+900});}
   if(body.action==='logout'){loggedIn=false;return Response.json({ok:true});}
   if(body.action==='list'){assert(loggedIn,'Private list fetched without key');return Response.json({ok:true,hasMore:false,requests:[{...file,id:'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',status,fileId:file.id,mime:file.type,phone:'+1 809 555 1234',email:'fixture@example.test',createdAt:new Date().toISOString(),fileAvailable:true}]});}
@@ -44,7 +46,11 @@ async function scenario(origin) {
   // The area lives only in the admin dashboard: Negocio > Solicitudes de tokenización, inline (no modal, no inert page).
   w.history.replaceState(null,'','#solicitudes-tokenizacion');const adminRoot=w.document.createElement('div');adminRoot.id='hashcodAdminRoot';w.document.body.append(adminRoot);
   w.eval(fs.readFileSync(path.resolve(__dirname,'../../components/admin-dashboard.bundle.js'),'utf8'));
-  await until(()=>w.document.querySelector('.hadm-tokenization #htk-admin-key'));assert(!w.document.querySelector('.htk-backdrop'));assert(!w.document.querySelector('[aria-label="Cerrar tokenización"]'));await set('htk-admin-key','wrong');submit();await until(()=>w.document.querySelector('.htk-error'));
+  // Not locked: the uploaded files are listed right away; without the area key in Railway the requests table explains it.
+  await until(()=>w.document.querySelector('.hadm-tok-docs')?.textContent.includes('informe-subido.pdf'));
+  await until(()=>button('Usar la clave una vez'));assert(!w.document.querySelector('#htk-admin-key'),'no key screen in the way');assert(w.document.querySelector('.hadm-tokenization').textContent.includes('Railway'));
+  assert(!w.document.querySelector('.htk-backdrop'));assert(!w.document.querySelector('[aria-label="Cerrar tokenización"]'));
+  button('Usar la clave una vez').click();await until(()=>w.document.querySelector('#htk-admin-key'));await set('htk-admin-key','wrong');submit();await until(()=>w.document.querySelector('.htk-error'));
   assert.equal(calls.filter(c=>c.action==='list').length,0);await set('htk-admin-key','test-admin-key');submit();await until(()=>w.document.querySelector('.htk-records-table'));
   assert(w.document.querySelector('.htk-records-table').textContent.includes('fixture@example.test'));assert(!w.document.querySelector('#d5TokenizationTool img'));assert(!w.document.querySelector('#htk-admin-key'));
   const change=async value=>{const input=w.document.querySelector('.htk-status-select');input.value=value;input.dispatchEvent(new w.Event('change',{bubbles:true}));await wait();await until(()=>!w.document.querySelector('.htk-status-select').disabled);};
@@ -53,8 +59,7 @@ async function scenario(origin) {
   for(const value of ['in_progress','delayed','awaiting_payment','completed']){await change(value);assert.equal(w.document.querySelector('.htk-status-select').value,value);}
   button('Actualizar').click();await wait();await until(()=>!button('Actualizar').disabled);assert.equal(w.document.querySelector('.htk-status-select').value,'completed');
   failUpdate=true;await change('pending');assert.equal(w.document.querySelector('.htk-status-select').value,'completed');assert(w.document.querySelector('.htk-error'));failUpdate=false;
-  button('Cerrar sesión').click();await until(()=>w.document.querySelector('#htk-admin-key'));assert(!w.document.querySelector('#d5TokenizationTool').textContent.includes('fixture@example.test'));
-  console.log(`Tokenization UI ${origin}: account file selection, contacts, failures, duplicate guard, XSS and focus; admin-only private key area, states and logout OK`);
+  console.log(`Tokenization UI ${origin}: account file selection, contacts, failures, duplicate guard, XSS and focus; admin-only area open without lock, uploaded files listed, key fallback and states OK`);
  } finally {dom.window.close();}
 }
 (async()=>{await scenario('https://hashcodcodespace.dev');await scenario('http://127.0.0.1:8000')})().catch(e=>{console.error(e);process.exitCode=1});

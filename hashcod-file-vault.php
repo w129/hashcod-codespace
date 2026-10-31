@@ -8,6 +8,7 @@ require_once __DIR__ . '/auth.php';
 require_once __DIR__ . '/security.php';
 require_once __DIR__ . '/hashcod-workspace-access.php';
 require_once __DIR__ . '/hashcod-file-vault-access-code.php';
+require_once __DIR__ . '/hashcod-file-code-lib.php';
 require_once __DIR__ . '/hashcod-file-vault-value.php';
 
 securityBootstrap('api');
@@ -396,10 +397,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $action === 'download') {
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && $action === 'upload') {
     hfvRequireSameOriginAction();
     $id = hfvSafeId((string)($_POST['id'] ?? ''));
-    $accessCode = (string)($_POST['access_code'] ?? '');
-    if (!hfvAccessCodeInputValid($accessCode)) {
-        hfvJson(400, ['ok' => false, 'error' => 'Choose a file code with 1 to 128 characters.']);
-    }
+    // Only a code the platform generated, bound to this file now (hashcod-file-code-lib.php).
+    $accessCode = hfcNormalize((string)($_POST['access_code'] ?? ''));
+    $codeState = hfcConsume($accessCode, $id);
+    if ($codeState !== 'ok') hfvJson($codeState === 'storage' ? 503 : 400, ['ok' => false, 'code' => 'file_code_' . $codeState, 'error' => hfcRefusal($codeState)]);
     try { $priceUsdCents = hfvUsdCents($_POST['priceUsdCents'] ?? null); }
     catch (InvalidArgumentException $error) { hfvJson(400, ['ok' => false, 'error' => $error->getMessage()]); }
     $codeHash = hfvAccessCodeHash($accessCode, $id, mldsaAccessSecret());

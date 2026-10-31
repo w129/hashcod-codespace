@@ -23,6 +23,7 @@ require_once __DIR__ . '/auth.php';
 require_once __DIR__ . '/security.php';
 require_once __DIR__ . '/hashcod-workspace-access.php';
 require_once __DIR__ . '/hashcod-file-vault-access-code.php';
+require_once __DIR__ . '/hashcod-file-code-lib.php';
 require_once __DIR__ . '/hashcod-file-vault-value.php';
 
 // The router admits only this deliberate JSON controller before the generic
@@ -383,8 +384,10 @@ if ($action === 'prepare') {
         hfvuJson(413, ['ok' => false, 'error' => 'Cloud files must be 95 MB or smaller.']);
     }
 
-    $accessCode = (string)($body['access_code'] ?? '');
-    if (!hfvAccessCodeInputValid($accessCode)) hfvuJson(400, ['ok' => false, 'error' => 'Choose a file code with 1 to 128 characters.']);
+    // Only a code the platform generated, bound to this file now (hashcod-file-code-lib.php).
+    $accessCode = hfcNormalize((string)($body['access_code'] ?? ''));
+    $codeState = hfcConsume($accessCode, $id);
+    if ($codeState !== 'ok') hfvuJson($codeState === 'storage' ? 503 : 400, ['ok' => false, 'code' => 'file_code_' . $codeState, 'error' => hfcRefusal($codeState)]);
     $codeHash = hfvAccessCodeHash($accessCode, $id, hfvuSecret());
 
     $account = hfvuAccount();

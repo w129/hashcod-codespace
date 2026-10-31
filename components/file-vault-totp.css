@@ -3,3 +3,30 @@
 .hfv-totp-heading small{color:#71717a;font-size:10px;line-height:1.5}.hfv-totp-dialog[data-mode=notice] .hfv-totp-actions{grid-template-columns:1fr}
 
 .hfv-totp-dialog{box-sizing:border-box;max-width:100%;max-height:calc(100dvh - 36px);overflow-y:auto}.hfv-value-setup{display:grid;gap:10px}.hfv-value-toggle{display:flex;align-items:center;gap:9px;width:100%;min-height:44px;padding:10px 12px;border:1px solid #d4d4d8;border-radius:10px;background:#fafafa;color:#171717;text-align:left;font:600 12px/1.4 Inter,system-ui,sans-serif;cursor:pointer}.hfv-value-toggle svg{width:21px;height:21px;flex:none}.hfv-value-toggle small{margin-left:auto;color:#737373;font-size:10px}.hfv-value-toggle[aria-expanded=true]{border-color:#171717;background:#fff}.hfv-value-toggle:focus-visible,.hfv-value-input:focus-within{outline:2px solid #171717;outline-offset:2px}.hfv-value-panel{display:grid;gap:7px}.hfv-value-panel label{font-size:11px;font-weight:600}.hfv-value-input{display:flex;align-items:center;gap:8px;padding:0 12px;border:1px solid #d4d4d8;border-radius:10px;background:#fafafa;min-height:44px;font-size:12px}.hfv-value-input input{min-width:0;width:100%;height:44px;border:0;outline:0;background:transparent;color:#111;font:600 18px/1.4 ui-monospace,monospace}.hfv-value-input>span:last-child{font-size:10px;color:#737373}.hfv-value-panel>small{font-size:10px;line-height:1.5;color:#737373}
+
+/* Platform-generated file code (setup mode): read-only code + copy button with the owner's dupdo icon. */
+.hfv-gen-block{display:grid;gap:8px}
+.hfv-gen-label{color:#52525b;font-size:10px;font-weight:700}
+.hfv-gen-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch;border:1px solid #d4d4d8;border-radius:12px;background:#fafafa;overflow:hidden}
+.hfv-gen-row[data-state=ready]{border-color:#0a0a0a;background:#fff}
+.hfv-gen-row[data-state=error]{border-color:#fecaca;background:#fef2f2}
+.hfv-gen-code{display:flex;align-items:center;justify-content:center;min-height:58px;padding:0 12px;font:700 19px/1 ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;letter-spacing:.06em;color:#111;user-select:all;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hfv-gen-row[data-state=error] .hfv-gen-code{color:#991b1b;font-size:12px;letter-spacing:0}
+.hfv-gen-skeleton{display:block;width:78%;height:16px;border-radius:6px;background:linear-gradient(100deg,#ececec 30%,#f7f7f7 50%,#ececec 70%);background-size:200% 100%;animation:hfv-gen-shimmer 1.2s linear infinite}
+@keyframes hfv-gen-shimmer{to{background-position:-200% 0}}
+.hfv-gen-copy{display:inline-flex;align-items:center;gap:7px;min-width:96px;justify-content:center;padding:0 14px;border:0;border-left:1px solid #e4e4e7;background:#0a0a0a;color:#fff;font:750 11px/1 Inter,"Segoe UI",Arial,sans-serif;cursor:pointer;transition:background-color 120ms}
+.hfv-gen-copy:hover:not(:disabled){background:#27272a}
+.hfv-gen-copy:disabled{background:#e4e4e7;color:#a1a1aa;cursor:default}
+.hfv-gen-copy[data-copied=true],.hfv-gen-copy[data-copied=true]:hover:not(:disabled){background:#15803d}
+.hfv-gen-copy:focus-visible{outline:2px solid #0a0a0a;outline-offset:-4px;box-shadow:inset 0 0 0 4px #fff}
+.hfv-gen-copy-icons{position:relative;width:16px;height:16px;flex:none}
+.hfv-gen-copy-icons svg{position:absolute;inset:0;width:16px;height:16px;transition:transform 160ms ease-out,opacity 160ms ease-out}
+.hfv-gen-copy-icons svg:first-child{fill:currentColor}
+.hfv-gen-check{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transform:scale(0);opacity:0}
+.hfv-gen-copy[data-copied=true] .hfv-gen-check{transform:scale(1);opacity:1}
+.hfv-gen-copy[data-copied=true] .hfv-gen-copy-icons svg:first-child{transform:scale(0);opacity:0}
+.hfv-gen-block small{color:#a1a1aa;font-size:9px;line-height:1.4}
+.hfv-gen-retry{justify-self:start;padding:6px 10px;border:1px solid #d4d4d8;border-radius:9px;background:#fff;color:#111;font-size:10px;font-weight:700;cursor:pointer}
+.hfv-totp-primary:disabled{opacity:.45;cursor:default}
+@media(max-width:520px){.hfv-gen-code{font-size:15px;min-height:52px;letter-spacing:.03em}.hfv-gen-copy{min-width:84px;padding:0 10px}}
+@media(prefers-reduced-motion:reduce){.hfv-gen-skeleton{animation:none}.hfv-gen-copy,.hfv-gen-copy-icons svg{transition:none}}

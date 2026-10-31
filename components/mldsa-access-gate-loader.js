@@ -7,8 +7,8 @@ var VERSION='20261007-security1';
 var UNIVERSAL_PERSISTENCE='/components/universal-cloud-persistence.js?v=20261021-runtime-cache1';
 var WORKSPACE_MEDIA='/components/workspace-media-bootstrap.js?v=20261021-runtime-cache1';
 var FILE_VAULT_RECOVERY='/components/file-vault-commit-recovery.js?v=20261021-runtime-cache1';
-var FILE_VAULT_TOTP='/components/file-vault-totp.bundle.js?v=20261021-runtime-cache1';
-var FILE_VAULT_TOTP_CSS='/components/file-vault-totp.css?v=20261021-runtime-cache1';
+var FILE_VAULT_TOTP='/components/file-vault-totp.bundle.js?v=20261031-platform-code1';
+var FILE_VAULT_TOTP_CSS='/components/file-vault-totp.css?v=20261031-platform-code1';
 var FILE_VAULT_FAST='/components/file-vault-fast-upload-v5.js?v=20261021-runtime-cache1';
 
 function hideLegacyGate(){

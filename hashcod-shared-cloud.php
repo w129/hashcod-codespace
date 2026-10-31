@@ -103,6 +103,15 @@ function hcsAction(string $route, string $method, array $body, array $query): ar
     if (!in_array($action, $allowed, true)) hcsJson(['ok' => false, 'error' => 'Unsupported action.'], 400);
     if ($method === 'GET' && $action !== 'list') hcsJson(['ok' => false, 'error' => 'Method not allowed.'], 405);
     if ($method !== 'GET' && $method !== 'POST') hcsJson(['ok' => false, 'error' => 'Method not allowed.'], 405);
+    if ($action === 'prepare') {
+        // Files uploads: only a platform-generated code, bound to this file id now (hashcod-file-code-lib.php).
+        require_once __DIR__ . '/hashcod-file-code-lib.php';
+        $fileId = is_string($body['id'] ?? null) ? $body['id'] : '';
+        $code = hfcNormalize(is_string($body['access_code'] ?? null) ? $body['access_code'] : '');
+        $codeState = hfcConsume($code, $fileId);
+        if ($codeState !== 'ok') hcsJson(['ok' => false, 'code' => 'file_code_' . $codeState, 'error' => hfcRefusal($codeState)], $codeState === 'storage' ? 503 : 400);
+        $body['access_code'] = $code;
+    }
     return ['files.' . $action, $method === 'POST' ? $body : null];
 }
 

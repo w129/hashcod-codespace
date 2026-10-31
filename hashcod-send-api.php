@@ -7,6 +7,7 @@ declare(strict_types=1);
  *   POST {action:create, files:[{name,size,type}], note?, device?}  -> {code, ownerToken, expiresAt}
  *   POST multipart action=chunk, code, ownerToken, index, offset, chunk -> {received}  (tus-style, 8 MiB)
  *   POST {action:finish, code, ownerToken}                          -> {package}
+ *   POST {action:note, code, ownerToken, note, baseRevision}         -> {note, noteRevision, noteUpdatedAt} (409 if stale)
  *   POST {action:delete, code, ownerToken}
  *   GET  ?action=status&code=&ownerToken=                           -> {package (received per file), downloads}
  * Receiver (any device inside the platform with Toolbook access):
@@ -73,6 +74,19 @@ if ($action === 'finish') {
     $done = hsendFinish($code, $meta);
     if (!$done['ok']) hcsJson($done, 400);
     hcsJson(['ok' => true, 'package' => hsendPublicView($code, $done['meta'])]);
+}
+
+if ($action === 'note') {
+    // Add or edit the package note after (or during) the upload. Sender only; revision-checked.
+    if ($method !== 'POST') hcsJson(['ok' => false, 'error' => 'Method not allowed.'], 405);
+    $code = hsendNormalizeCode($input('code'));
+    $meta = hsendOwnedOrFail($code, $input('ownerToken'));
+    $rate = securityRateAllowSliding('hashcod_send_note', 60, 600);
+    if (empty($rate['allowed'])) hcsJson(['ok' => false, 'error' => 'Demasiados guardados seguidos. Espera un momento.'], 429);
+    $saved = hsendSetNote($code, $meta, (string)($body['note'] ?? ''), (int)($body['baseRevision'] ?? -1));
+    if (!$saved['ok']) hcsJson($saved, ($saved['code'] ?? '') === 'stale_note' ? 409 : 400);
+    $view = hsendPublicView($code, $saved['meta']);
+    hcsJson(['ok' => true, 'note' => $view['note'], 'noteRevision' => $view['noteRevision'], 'noteUpdatedAt' => $view['noteUpdatedAt']]);
 }
 
 if ($action === 'delete') {

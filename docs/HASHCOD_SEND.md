@@ -39,6 +39,7 @@ code. Same Toolbook access rules as every other tool (Pro, free month or invited
 | `create` (POST JSON) | sender | declares files; returns `code`, `ownerToken` (only its SHA-256 is stored) |
 | `chunk` (POST multipart) | sender | one chunk: `index`, byte `offset`, bytes; answers `received` (409 + resume point if ahead) |
 | `finish` / `delete` (POST JSON) | sender | close the package / remove it and its blobs |
+| `note` (POST JSON) | sender | `note`, `baseRevision` → new `noteRevision`/`noteUpdatedAt`; 409 `stale_note` with the current note |
 | `status` (GET) | sender | package + download count |
 | `open` (GET) | receiver | public view of the package (never the owner hash) |
 | `file` (GET) | receiver | streamed bytes; `inline` only for safe preview types (with `Range`), `text` for the code viewer (text/plain), else attachment |

@@ -41,6 +41,10 @@ if ($public!=='') {
 }
 platformPeriodGuard();
 securityBootstrap('api');
+// Request review is an administrator tool (admin dashboard > Negocio > Revisar solicitudes), not a button
+// on every account: only an authorized admin session may list, start, chat, finalize or revoke.
+require_once __DIR__ . '/admin-device.php';
+if (!adminCredentialAuthorized()) hcsJson(['ok'=>false,'code'=>'admin_required','error'=>'La revisión de solicitudes es solo para el administrador.'],403);
 $token=(string)(platformPeriodData()['token']??'');
 if (($_SERVER['REQUEST_METHOD']??'')==='GET') {
     if (($_GET['admin']??'')==='1' && tokenizationAdminTicket()!=='') hcsJson(['ok'=>true,'csrf'=>reviewCsrf($token)]);

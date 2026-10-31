@@ -47,8 +47,6 @@ import WordcraftTool from './WordcraftTool';
 import StorageQuota from './StorageQuota';
 import TortoiseButton from './TortoiseButton';
 import SealIcon from './SealIcon';
-import ReviewChat from './ReviewChat';
-import { ReviewIcon } from './ReviewIcons';
 import SkillChat from './SkillChat';
 import SkillEditorIcon from './skill-chat/SkillEditorIcon';
 import { CodeBlockCommand } from './CodeBlockCommand';
@@ -1189,12 +1187,7 @@ const EXPANDING_BUTTON_ITEMS = Object.freeze([
     label: "Tokenización",
     icon: <TokenizationIcon />,
   },
-  {
-    id: "slot-2",
-    domId: "d5ExpandingAction2",
-    label: "Revisar solicitudes",
-    icon: <ReviewIcon />,
-  },
+  // "Revisar solicitudes" (slot-2) moved to the admin dashboard (Negocio > Revisar solicitudes).
   {
     id: "slot-3",
     domId: "d5ExpandingAction3",
@@ -2214,14 +2207,13 @@ function CenterWorkspaceEmptyState() {
   useEffect(() => {
     // `pro` = paid Hashcod Pro; `trial` = the free month (the server counts it and never sends the date): it opens the tools, not what is paid.
     // Match the API's clock so a device with the wrong date keeps the same tools.
-    const update = event => { const allowed = event.detail?.tier === 'pro' && Number.isFinite(event.detail.serverNow) && event.detail.expiresAt > event.detail.serverNow; setPro(allowed); setTrial(!allowed && event.detail?.trial?.active === true); if (!allowed) { setHatchOpen(false); setTokenizationOpen(false); setReviewOpen(false); setSkillChatOpen(false); } };
+    const update = event => { const allowed = event.detail?.tier === 'pro' && Number.isFinite(event.detail.serverNow) && event.detail.expiresAt > event.detail.serverNow; setPro(allowed); setTrial(!allowed && event.detail?.trial?.active === true); if (!allowed) { setHatchOpen(false); setTokenizationOpen(false); setSkillChatOpen(false); } };
     window.addEventListener('hashcod:subscription', update);
     return () => window.removeEventListener('hashcod:subscription', update);
   }, []);
   const requirePaid = action => { if (pro) action(); else window.dispatchEvent(new CustomEvent('hashcod:pro-required')); };
   const [hatchOpen, setHatchOpen] = useState(false);
   const [tokenizationOpen, setTokenizationOpen] = useState(false);
-  const [reviewOpen, setReviewOpen] = useState(false);
   const [skillChatOpen, setSkillChatOpen] = useState(false);
   // drawDB is AGPL software and is not a paid benefit: without Pro (where the Files tools below are not mounted) it opens from here.
   const [freeDrawdbOpen, setFreeDrawdbOpen] = useState(false);
@@ -2306,7 +2298,7 @@ function CenterWorkspaceEmptyState() {
               items={EXPANDING_BUTTON_ITEMS}
               label="Additional Hatch actions"
               defaultExpanded="slot-1"
-              onAction={id => requirePaid(() => { if (id === "slot-1") setTokenizationOpen(true); if (id === "slot-2") setReviewOpen(true); if (id === "slot-3") setSkillChatOpen(true); })}
+              onAction={id => requirePaid(() => { if (id === "slot-1") setTokenizationOpen(true); if (id === "slot-3") setSkillChatOpen(true); })}
             />
 
             </>} /> : <div className="hco-free-note"><p>Toolbook, Files, herramientas y PSOT son beneficios de Hashcod Pro.</p><button type="button" className="hco-reopen" onClick={() => requirePaid(() => {})}>Activar beneficios Pro</button></div>}
@@ -2326,7 +2318,6 @@ function CenterWorkspaceEmptyState() {
         open={hatchOpen}
         onClose={() => setHatchOpen(false)}
       />
-      {reviewOpen && <ReviewChat onClose={() => setReviewOpen(false)} />}
       {skillChatOpen && <SkillChat onClose={() => setSkillChatOpen(false)} />}
       <WebMCPStatus />
       <SessionAlert />

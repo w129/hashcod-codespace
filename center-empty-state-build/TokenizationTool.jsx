@@ -15,10 +15,11 @@ function bytes(size) { return size < 1048576 ? `${(size / 1024).toFixed(1)} KB` 
 
 // Two modes. Accounts (default): pick a cloud file and send a tokenization request — nothing else; the private
 // requests area is not reachable from an account. Admin (`admin`): rendered inline in the admin dashboard
-// (Negocio > Solicitudes de tokenización), it opens the key-gated requests area; the server also refuses
+// (Negocio > Solicitudes de tokenización), it opens the requests area by itself — the server unlocks it with the
+// area key kept in Railway (action `open`), so the administrator never types it; the server also refuses
 // auth/list/update to anyone without the administrator credential (hashcod-tokenization.php).
 export default function TokenizationTool({ files = [], loading = false, onRefresh, onClose, admin = false }) {
-  const [view, setView] = useState(admin ? 'auth' : 'files'), [selected, setSelected] = useState(null);
+  const [view, setView] = useState(admin ? 'opening' : 'files'), [closedReason, setClosedReason] = useState(''), [selected, setSelected] = useState(null);
   const [phone, setPhone] = useState(''), [email, setEmail] = useState(''), [code, setCode] = useState(''), [key, setKey] = useState('');
   const [rows, setRows] = useState([]), [offset, setOffset] = useState(0), [more, setMore] = useState(false), [search, setSearch] = useState('');
   const [busy, setBusy] = useState(false), [error, setError] = useState(''), [notice, setNotice] = useState('');
@@ -45,7 +46,7 @@ export default function TokenizationTool({ files = [], loading = false, onRefres
         headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }, body: JSON.stringify(body) });
       const data = await response.json();
       if (!response.ok || !data.ok) {
-        if (['list', 'update'].includes(body.action) && response.status === 403 && alive.current) { setRows([]); setView('auth'); }
+        if (['list', 'update'].includes(body.action) && response.status === 403 && alive.current) { setRows([]); if (admin) { setTimeout(() => openArea(), 0); } else setView('auth'); }
         throw new Error(data.error || 'No se pudo completar la operación.');
       }
       return data;
@@ -62,6 +63,17 @@ export default function TokenizationTool({ files = [], loading = false, onRefres
     if (!alive.current) return;
     setRows(data.requests); setMore(data.hasMore); setOffset(next); setView('requests');
   }
+  async function openArea() {
+    await run(async () => {
+      const data = await request({ action: 'open' });
+      if (!alive.current) return;
+      if (!data.open) { setClosedReason(data.reason || ''); setView('closed'); return; }
+      clearTimeout(expiry.current);
+      if (data.expiresAt) expiry.current = setTimeout(() => openArea(), Math.max(1000, data.expiresAt * 1000 - Date.now() - 15000));
+      await page(offset);
+    });
+  }
+  useEffect(() => { if (admin) openArea(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   async function changeStatus(row, status) {
     if (status === row.status) return;
     await run(async () => {
@@ -92,7 +104,7 @@ export default function TokenizationTool({ files = [], loading = false, onRefres
         else if (!event.shiftKey && document.activeElement === nodes.at(-1)) { event.preventDefault(); nodes[0]?.focus(); }
       }}>
       <header className="htk-header"><div className="htk-title-group"><span className="htk-mark"><TokenizationIcon /></span><div><span className="htk-eyebrow">Hashcod · Tokenización</span>
-        <h2 id="htk-title">{view === 'requests' ? 'Solicitudes' : view === 'auth' ? 'Área privada de solicitudes' : view === 'contact' ? 'Enviar solicitud' : 'Solicitar tokenización'}</h2></div></div>
+        <h2 id="htk-title">{view === 'requests' || view === 'opening' || view === 'closed' ? 'Solicitudes de tokenización' : view === 'auth' ? 'Área privada de solicitudes' : view === 'contact' ? 'Enviar solicitud' : 'Solicitar tokenización'}</h2></div></div>
         {!admin && <button className="htk-icon-button" type="button" aria-label="Cerrar tokenización" disabled={busy} onClick={onClose}>×</button>}</header>
       {error && <p className="htk-error" role="alert">{error}</p>}
       {notice && ['files', 'requests'].includes(view) && <p className="htk-notice" role="status">{notice}</p>}
@@ -123,13 +135,18 @@ export default function TokenizationTool({ files = [], loading = false, onRefres
         <footer className="htk-footer"><button className="htk-button" type="button" disabled={busy} onClick={() => { reset(); setView('files'); }}>Volver</button>
           <button className="htk-button htk-button--accent" type="submit" disabled={busy}>{busy ? <LoadingState label="Enviando" /> : <><SendIcon /> Enviar solicitud</>}</button></footer>
       </form>}
+      {admin && view === 'opening' && <div className="htk-form-body htk-opening"><LoadingState label="Abriendo las solicitudes" /></div>}
+      {admin && view === 'closed' && <><div className="htk-form-body"><span className="htk-pill">Abierta para el administrador</span>
+        <p className="htk-muted">{closedReason || 'No se pudieron leer las solicitudes ahora.'} Los archivos subidos se ven abajo sin código.</p></div>
+        <footer className="htk-footer"><button className="htk-button" type="button" disabled={busy} onClick={() => { reset(); setView('auth'); }}>Usar la clave una vez</button>
+          <button className="htk-button htk-button--primary" type="button" disabled={busy} onClick={openArea}>{busy ? 'Abriendo…' : 'Reintentar'}</button></footer></>}
       {admin && view === 'auth' && <form onSubmit={event => { event.preventDefault(); run(async () => {
         const data = await request({ action: 'auth', key }); if (!alive.current) return; setKey('');
-        clearTimeout(expiry.current); expiry.current = setTimeout(() => { setRows([]); setView('auth'); setError('Tu sesión privada terminó. Introduce la clave de nuevo.'); }, Math.max(0, data.expiresAt * 1000 - Date.now()));
+        clearTimeout(expiry.current); expiry.current = setTimeout(() => { setRows([]); openArea(); }, Math.max(0, data.expiresAt * 1000 - Date.now()));
         await page(0);
-      }); }}><div className="htk-form-body"><span className="htk-pill">Solo administrador</span><p className="htk-muted">Introduce la clave para consultar los archivos enviados y sus datos de contacto. Esta área solo existe en el panel de administración.</p>
+      }); }}><div className="htk-form-body"><span className="htk-pill">Solo administrador</span><p className="htk-muted">Mientras Railway no tenga la clave del área, puedes escribirla aquí para ver el correo, el teléfono y el estado de cada solicitud.</p>
           <label htmlFor="htk-admin-key">Clave del área de solicitudes</label><input data-autofocus id="htk-admin-key" type="password" autoComplete="off" maxLength={8192} required value={key} disabled={busy} onChange={event => setKey(event.target.value)} /></div>
-          <footer className="htk-footer htk-footer--end"><button className="htk-button htk-button--primary" type="submit" disabled={busy}>{busy ? 'Verificando…' : 'Ver solicitudes'}</button></footer></form>}
+          <footer className="htk-footer"><button className="htk-button" type="button" disabled={busy} onClick={() => { reset(); setView('closed'); }}>Volver</button><button className="htk-button htk-button--primary" type="submit" disabled={busy}>{busy ? 'Verificando…' : 'Ver solicitudes'}</button></footer></form>}
       {admin && view === 'requests' && <><div className="htk-card-bar"><input className="htk-search" aria-label="Buscar en esta página" placeholder="Buscar archivo, correo o teléfono…" value={search} onChange={e => setSearch(e.target.value)} />
         <button type="button" className="htk-button" disabled={busy} onClick={() => run(() => page(offset))}>Actualizar</button></div>
         <div className="htk-scroll htk-records-scroll"><table className="htk-records-table"><thead><tr>{['Archivo', 'Correo', 'Teléfono', 'Fecha', 'Estado'].map(label => <th key={label}>{label}</th>)}</tr></thead><tbody data-sound-silent>
@@ -137,7 +154,7 @@ export default function TokenizationTool({ files = [], loading = false, onRefres
             <td data-label="Correo">{row.email}</td><td data-label="Teléfono">{row.phone}</td><td data-label="Fecha">{new Date(row.createdAt).toLocaleString('es-DO')}</td><td data-label="Estado"><select className={`htk-status-select htk-status-select--${row.status || 'pending'}`} aria-label={`Estado de solicitud ${row.id.slice(0, 8)}: ${row.name}`} disabled={busy} value={row.status || 'pending'} onChange={event => changeStatus(row, event.target.value)}>{Object.entries(REQUEST_STATES).map(([value, label]) => <option key={value} value={value} disabled={['under_review','certified','rejected'].includes(value)}>{label}</option>)}</select>{row.certificateId&&<a href={'/api/hashcod-review/verify?id='+encodeURIComponent(row.certificateId)} target="_blank" rel="noopener noreferrer">Ver certificado</a>}{row.certificateId&&<button type="button" disabled={busy} onClick={()=>{setRevokeId(row.id);setRevokeReason('');}}>Revocar certificado</button>}{revokeId===row.id&&row.certificateId&&<div><input aria-label="Motivo de revocación" value={revokeReason} maxLength={500} onChange={e=>setRevokeReason(e.target.value)}/><button type="button" disabled={busy||!revokeReason.trim()} onClick={()=>revokeCertificate(row)}>Guardar revocación</button></div>}</td></tr>)}
         </tbody></table>{!visible.length && <p className="htk-empty">{rows.length ? 'No hay coincidencias en esta página.' : 'Todavía no hay solicitudes.'}</p>}</div>
         <footer className="htk-footer"><span className="htk-muted">{rows.length} registros · página {offset / 50 + 1}</span><span className="htk-footer-actions"><button className="htk-button" type="button" disabled={busy || !offset} onClick={() => run(() => page(offset - 50))}>Anterior</button><button className="htk-button" type="button" disabled={busy || !more} onClick={() => run(() => page(offset + 50))}>Siguiente</button>
-          <button className="htk-button" type="button" disabled={busy} onClick={() => run(async () => { await request({ action: 'logout' }); setRows([]); clearTimeout(expiry.current); setView('auth'); })}>Cerrar sesión</button></span></footer></>}
+</span></footer></>}
     </motion.section>;
   if (admin) return shell;
   return createPortal(<div className="htk-backdrop" onMouseDown={event => { if (event.target === event.currentTarget && !busy) onClose(); }}>{shell}</div>, document.body);

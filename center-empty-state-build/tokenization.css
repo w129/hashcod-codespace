@@ -75,3 +75,4 @@
 .htk-shell--inline { width: 100%; max-height: none; box-shadow: 0 1px 2px #00000008; }
 .htk-shell--inline.htk-shell--wide { width: 100%; }
 .htk-shell--inline .htk-records-scroll { max-height: min(70dvh, 760px); }
+.htk-opening { display: grid; place-items: center; min-height: 120px; }

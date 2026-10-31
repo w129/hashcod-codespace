@@ -11,9 +11,11 @@ const { chromium } = require('playwright');
     const url=route.request().url();
     if(url==='https://app.test/')return route.fulfill({contentType:'text/html',body:`<body data-hashcod-period-days="10" data-hashcod-period-expires-at="${now+864000}" data-hashcod-period-now="${now}"><main><div id="d5CenterEmptyStateMount"></div></main><footer></footer></body>`});
     if(url.includes('platform-period'))return route.fulfill({json:{ok:true,state:'active',subscription:{tier:'pro',expiresAt:Math.floor(Date.now()/1000)+864000},days:10,expiresAt:now+864000,serverNow:now}});
+    if(url.includes('/api/admin/uploaded-files'))return route.fulfill({json:{ok:true,canOpen:true,files:[{id:'fv_browser123',name:'Contrato de prueba.pdf',type:'application/pdf',size:1200,uploadedAt:new Date().toISOString(),viewer:'pdf'},{id:'fv_browser456',name:'datos.json',type:'application/json',size:820,uploadedAt:new Date().toISOString(),viewer:'code'}]}});
     if(url.includes('action=list'))return route.fulfill({json:{ok:true,files:[file]}});
     if(url.includes('hashcod-tokenization')) {
      const body=route.request().postDataJSON();
+     if(body.action==='open')return route.fulfill({json:{ok:true,open:true,expiresAt:now+900}});
      if(body.action==='logout')return route.fulfill({json:{ok:true}});
      if(body.action==='auth')return route.fulfill({json:{ok:true,expiresAt:now+900}});
      if(body.action==='update'){assert.equal(body.expectedStatus,status);status=body.status;return route.fulfill({json:{ok:true,request:{id:body.id,status}}});}
@@ -40,12 +42,12 @@ const { chromium } = require('playwright');
    await page.goto('https://app.test/admin#solicitudes-tokenizacion');
    await page.addStyleTag({path:path.resolve(__dirname,'../../components/admin-dashboard.bundle.css')});
    await page.addScriptTag({path:path.resolve(__dirname,'../../components/admin-dashboard.bundle.js')});
-   await page.locator('#htk-admin-key').waitFor();
+   // Not locked: the requests open by themselves (server-side area key) and the uploaded files are listed.
+   await page.locator('.htk-records-table').waitFor();await page.locator('.hadm-tok-docs').getByText('datos.json').waitFor();
+   assert.equal(await page.locator('#htk-admin-key').count(),0,'no key screen');
    assert.equal(await page.locator('.htk-backdrop').count(),0,'inline in the dashboard, not a modal');
    assert.equal(await page.getByRole('button',{name:'Cerrar tokenización'}).count(),0);
-   if(out)await page.screenshot({path:path.join(out,`tokenization-admin-auth-${width}.png`)});
-   await page.locator('#htk-admin-key').fill('fixture-key');await page.getByRole('button',{name:'Ver solicitudes',exact:true}).click();await page.locator('.htk-records-table').waitFor();
-   const state=page.getByRole('combobox');
+   const state=page.locator('.htk-status-select');
    for(const value of ['in_progress','delayed','awaiting_payment','completed']) {
     await state.selectOption(value);await page.getByRole('status').filter({hasText:'Estado guardado:'}).waitFor();
     assert.equal(await state.inputValue(),value);
@@ -57,7 +59,7 @@ const { chromium } = require('playwright');
    assert(await page.locator('.htk-records-table').textContent().then(s=>s.includes('fixture@example.test')));
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Page overflows horizontally');
    assert(await page.locator('.htk-scroll').evaluate(n=>n.scrollWidth<=n.clientWidth),'Records overflow horizontally');
-   await page.getByRole('button',{name:'Cerrar sesión',exact:true}).click();await page.locator('#htk-admin-key').waitFor();
+   if(out)await page.screenshot({path:path.join(out,`tokenization-admin-${width}.png`),fullPage:true});
    console.log(`Tokenization Chromium ${width}px: account submission without requests area; admin-only inline requests area, states, no horizontal overflow OK`);await context.close();
   }
  } finally {await browser.close();}

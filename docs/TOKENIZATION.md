@@ -8,6 +8,13 @@
 > `logout` sin la credencial de administrador (`adminCredentialAuthorized()`), además de la clave del área.
 > `submit` sigue exigiendo el período de la plataforma y Pro. Pruebas: `test_tokenization_proxy.js`,
 > `test_tokenization_ui.js`, `test_tokenization_browser.js`.
+>
+> **Sin bloqueo para el administrador.** La vista ya no pide clave: al abrirla llama a `action: open`, y el
+> servidor desbloquea el área con la clave guardada en Railway, **`HASHCOD_TOKENIZATION_AREA_KEY`** (la misma
+> «Clave del área de solicitudes»); el ticket queda en la cookie HttpOnly y se renueva solo. Debajo aparece
+> **Archivos subidos**: los documentos que los usuarios suben a Files, que el administrador abre sin código
+> (mismo listado que Revisar solicitudes). Si esa variable falta, los archivos se ven igual y la tabla de
+> solicitudes explica qué agregar; queda un botón «Usar la clave una vez» como respaldo.
 
 The first toolbar action opens a file table using the supplied Beautiful UI
 DiffTable layout. Sending a request asks for phone, email and the original file

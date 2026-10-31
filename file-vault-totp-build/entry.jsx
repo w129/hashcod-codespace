@@ -28,6 +28,31 @@ export function canonicalPlatformCode(value) {
   return `HC-${body.slice(0, 5)}-${body.slice(5, 10)}-${body.slice(10)}`;
 }
 
+// The uploader's contact details — asked here before every upload and shown ONLY to the platform administrator
+// (hashcod-uploader-contact-lib.php). Kept for this tab in sessionStorage so a second upload is one click.
+const CONTACT_KEY = "hashcod.uploader-contact.v1";
+function readSavedContact() {
+  try { const v = JSON.parse(sessionStorage.getItem(CONTACT_KEY) || "null"); if (v && typeof v === "object") return { name: String(v.name || ""), email: String(v.email || ""), phone: String(v.phone || "") }; } catch {}
+  return { name: "", email: "", phone: "" };
+}
+function contactProblem(c) {
+  if (c.name.trim().length < 2) return ["name", "Enter your name."];
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email.trim())) return ["email", "Enter a valid email."];
+  const digits = c.phone.replace(/\D/g, "");
+  if (!/^\+?[0-9 ().-]{7,32}$/.test(c.phone.trim()) || digits.length < 7 || digits.length > 15) return ["phone", "Enter a valid phone number, with country code if you can."];
+  return null;
+}
+async function saveUploaderContact(code, contact) {
+  const response = await fetch("/api/hashcod-file-code", {
+    method: "POST", credentials: "same-origin", cache: "no-store",
+    headers: { "Content-Type": "application/json", "X-Requested-With": "XMLHttpRequest" },
+    body: JSON.stringify({ action: "contact", code, name: contact.name.trim(), email: contact.email.trim(), phone: contact.phone.trim() }),
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || !data.ok) { const failure = new Error(data.error || "Could not save your details. Try again."); failure.field = data.code === "contact_invalid" ? "contact" : ""; throw failure; }
+  try { sessionStorage.setItem(CONTACT_KEY, JSON.stringify({ name: contact.name.trim(), email: contact.email.trim(), phone: contact.phone.trim() })); } catch {}
+}
+
 async function issuePlatformCode() {
   const response = await fetch("/api/hashcod-file-code", {
     method: "POST", credentials: "same-origin", cache: "no-store",
@@ -73,7 +98,11 @@ function TotpDialogHost() {
   const [error, setError] = useState("");
   const [issued, setIssued] = useState({ status: "idle", code: "" }); // idle | loading | ready | error
   const [copied, setCopied] = useState(false);
+  const [contact, setContact] = useState(readSavedContact);
+  const [badField, setBadField] = useState("");
+  const [saving, setSaving] = useState(false);
   const codeRef = useRef(null);
+  const nameRef = useRef(null);
   const dialogRef = useRef(null);
   const issueSeq = useRef(0);
   const copiedTimer = useRef(0);
@@ -95,7 +124,9 @@ function TotpDialogHost() {
     setError(String(entry.options?.error || ""));
     setCode("");
     setCopied(false);
-    if (entry.options?.mode === "setup") issue();
+    setBadField("");
+    setSaving(false);
+    if (entry.options?.mode === "setup") { setContact(readSavedContact()); issue(); }
     else { issueSeq.current += 1; setIssued({ status: "idle", code: "" }); }
   };
 
@@ -121,7 +152,7 @@ function TotpDialogHost() {
   useEffect(() => {
     if (!request) return;
     const previousFocus = document.activeElement;
-    const timer = window.setTimeout(() => (codeRef.current || dialogRef.current)?.focus(), 90);
+    const timer = window.setTimeout(() => (codeRef.current || (nameRef.current && !nameRef.current.value ? nameRef.current : null) || dialogRef.current)?.focus(), 90);
     const onKey = (event) => {
       if (event.key === "Escape") {
         event.preventDefault();
@@ -168,8 +199,15 @@ function TotpDialogHost() {
     if (notice) return;
     if (setup) {
       if (issued.status !== "ready") { setError(issued.status === "error" ? error : "Generating this file’s code…"); return; }
-      // Uploads no longer carry a USD value (the coin field was removed from this dialog).
-      finish({ code: issued.code, priceUsdCents: null });
+      if (saving) return;
+      const problem = contactProblem(contact);
+      if (problem) { setBadField(problem[0]); setError(problem[1]); dialogRef.current?.querySelector(`#hfvContact-${problem[0]}`)?.focus(); return; }
+      setBadField(""); setError(""); setSaving(true);
+      const issuedCode = issued.code;
+      saveUploaderContact(issuedCode, contact)
+        // Uploads no longer carry a USD value (the coin field was removed from this dialog).
+        .then(() => finish({ code: issuedCode, priceUsdCents: null }))
+        .catch((failure) => { setSaving(false); setError(failure.message); if (failure.field) setBadField("contact"); });
       return;
     }
     if (!code.trim()) { setError("Enter the file code."); return; }
@@ -215,6 +253,7 @@ function TotpDialogHost() {
                 : { type: "spring", stiffness: 390, damping: 31, mass: 0.72 }
             }
             onSubmit={submit}
+            noValidate
           >
             <div className="hfv-totp-icon"><LockIcon /></div>
             <div className="hfv-totp-heading">
@@ -245,6 +284,27 @@ function TotpDialogHost() {
                 : <small>Same code, every time you open this file · letters and numbers only</small>}
             </div> : null}
 
+            {setup ? <fieldset className="hfv-contact" disabled={saving} aria-describedby="hfvContactNote">
+              <legend>Your contact details</legend>
+              {[
+                ["name", "Name", "text", "name", "Your full name", 80, nameRef],
+                ["email", "Email", "email", "email", "you@email.com", 254, null],
+                ["phone", "Phone", "tel", "tel", "+1 809 555 1234", 32, null],
+              ].map(([field, label, type, auto, placeholder, max, ref]) => (
+                <label key={field} className="hfv-contact-field" htmlFor={`hfvContact-${field}`} data-invalid={badField === field || badField === "contact" ? "true" : "false"}>
+                  <span>{label}</span>
+                  <input id={`hfvContact-${field}`} ref={ref} type={type} autoComplete={auto} inputMode={field === "phone" ? "tel" : undefined}
+                    placeholder={placeholder} maxLength={max} required value={contact[field]}
+                    aria-invalid={badField === field || badField === "contact" ? "true" : "false"}
+                    onChange={(event) => { const value = event.target.value; setContact((c) => ({ ...c, [field]: value })); if (badField) { setBadField(""); setError(""); } }} />
+                </label>
+              ))}
+              <small id="hfvContactNote" className="hfv-contact-note">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="10" width="13" height="10" rx="2.4" /><path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10" /></svg>
+                Only the platform administrator sees these details. Encrypted, never shown to anyone opening this file.
+              </small>
+            </fieldset> : null}
+
             {!notice && !setup ? <div className="hfv-totp-code-block">
               <label htmlFor="hfvTotpCode">{legacyTotp ? "Current authenticator code" : "File access code"}</label>
               <input
@@ -272,7 +332,7 @@ function TotpDialogHost() {
                 className="hfv-totp-primary"
                 whileTap={reduce ? undefined : { scale: 0.97 }}
               >
-                {setup ? "Protect & upload" : purpose === "delete" ? "Verify & delete" : purpose === "preview" ? "Verify & open" : "Verify & download"}
+                {setup ? (saving ? "Saving…" : "Protect & upload") : purpose === "delete" ? "Verify & delete" : purpose === "preview" ? "Verify & open" : "Verify & download"}
               </motion.button> : null}
             </div>
           </motion.form>

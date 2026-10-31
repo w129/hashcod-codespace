@@ -17,6 +17,7 @@ declare(strict_types=1);
  * files created with fopen('x') (atomic on one instance) under data_storage/security/file-codes/.
  */
 require_once __DIR__ . '/shared-state.php';
+require_once __DIR__ . '/mldsa-access.php';   // one secret for the code registry and uploader contacts, whatever loaded first
 
 const HFC_ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
 const HFC_GROUPS = 3;
@@ -101,6 +102,13 @@ function hfcIssue(): string {
  * never used), 'taken' (already protects another file) or 'storage'.
  */
 function hfcConsume(string $code, string $fileId): string {
+    $result = hfcBind($code, $fileId);
+    // The uploader's contact details (asked in the upload dialog, admin-only) follow the code to its file.
+    if ($result === 'ok' && ($normalized = hfcNormalize($code)) !== '') hucAttach(hfcKey($normalized), $fileId);
+    return $result;
+}
+
+function hfcBind(string $code, string $fileId): string {
     $code = hfcNormalize($code);
     if ($code === '' || $fileId === '') return 'not_issued';
     $key = hfcKey($code);
@@ -123,3 +131,5 @@ function hfcRefusal(string $result): string {
         default => 'Usa el código que genera la plataforma para este archivo.',
     };
 }
+
+require_once __DIR__ . '/hashcod-uploader-contact-lib.php';

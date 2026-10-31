@@ -70,3 +70,8 @@
 .htk-status-select:focus-visible { outline: 2px solid #278b56; outline-offset: 2px; }
 .htk-status-select:disabled { opacity: .65; cursor: wait; }
 @media (max-width: 600px) { .htk-status-select { min-height: 44px; max-width: 210px; font-size: 13px !important; } }
+/* Admin dashboard: the requests area sits inline in the page (no backdrop, no modal), full width of the view. */
+.htk-footer--end { justify-content: flex-end; }
+.htk-shell--inline { width: 100%; max-height: none; box-shadow: 0 1px 2px #00000008; }
+.htk-shell--inline.htk-shell--wide { width: 100%; }
+.htk-shell--inline .htk-records-scroll { max-height: min(70dvh, 760px); }

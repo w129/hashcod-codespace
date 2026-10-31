@@ -322,3 +322,8 @@ a.hadm-btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
   .hadm-app .hadm-doc-open, .hadm-app .hadm-doc-dl, .hadm-app .hadm-docs-filter { min-height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) { .hadm-doc--skeleton span { animation: none; } }
+/* Negocio > Solicitudes de tokenización: the shared TokenizationTool rendered inline (admin mode). */
+.hadm-tokenization > .htk-shell { grid-column: 1 / -1; }
+.hadm-tokenization > .htk-shell:not(.htk-shell--wide) { max-width: 640px; }
+.hadm-app .hadm-tokenization .htk-button { color: #303030; }
+.hadm-app .hadm-tokenization .htk-button--primary, .hadm-app .hadm-tokenization .htk-button--accent { color: #fff; }

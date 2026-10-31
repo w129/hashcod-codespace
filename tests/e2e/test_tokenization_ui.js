@@ -11,6 +11,7 @@ async function scenario(origin) {
  w.fetch=async(url,options={})=>{
   if(url==='/api/platform-period')return Response.json({ok:true,state:'active',subscription:{tier:'pro',expiresAt:now+864000},days:10,expiresAt:now+864000,serverNow:now});
   if(url.includes('?action=list'))return Response.json({ok:true,files:[file]});
+  if(!options.body)return Response.json({ok:false,error:'Not in this test.'},{status:404});
   const body=JSON.parse(options.body);calls.push(body);
   assert.equal(options.credentials,'same-origin');assert.equal(options.headers['X-Requested-With'],'XMLHttpRequest');
   if(body.action==='submit') {
@@ -25,7 +26,7 @@ async function scenario(origin) {
  };
  const set=async(id,value)=>{const input=w.document.getElementById(id);Object.getOwnPropertyDescriptor(w.HTMLInputElement.prototype,'value').set.call(input,value);input.dispatchEvent(new w.Event('input',{bubbles:true}));await wait();};
  const submit=()=>w.document.querySelector('#d5TokenizationTool form').dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
- const button=text=>Array.from(w.document.querySelectorAll('#d5TokenizationTool button')).find(n=>n.textContent.trim()===text);
+ const button=text=>Array.from(w.document.querySelectorAll('#d5TokenizationTool button, .hadm-tokenization button')).find(n=>n.textContent.trim()===text);
  try {
   w.eval(fs.readFileSync(path.resolve(__dirname,'../../components/center-empty-state.bundle.js'),'utf8'));
   await until(()=>w.document.querySelector('#d5ExpandingAction1'));
@@ -36,7 +37,14 @@ async function scenario(origin) {
   await set('htk-phone','+1 809 555 1234');await set('htk-email','fixture@example.test');await set('htk-code','chosen-code');submit();submit();
   await until(()=>w.document.querySelector('.htk-error'));assert.equal(saves,1,'Double submission was not prevented');assert(w.document.querySelector('#htk-code'),'Failure discarded form');
   failSave=false;submit();await until(()=>w.document.querySelector('.htk-notice'));assert(w.document.querySelector('.htk-send').disabled);assert(!w.document.querySelector('#htk-code'));
-  button('Área de solicitudes ↗').click();await until(()=>w.document.querySelector('#htk-admin-key'));await set('htk-admin-key','wrong');submit();await until(()=>w.document.querySelector('.htk-error'));
+  // Accounts only send requests: no way into the private requests area from the platform.
+  assert(!Array.from(w.document.querySelectorAll('#d5TokenizationTool button')).some(n=>n.textContent.includes('Área de solicitudes')),'requests area offered to an account');
+  assert(!w.document.querySelector('#htk-admin-key'));
+  w.document.querySelector('[aria-label="Cerrar tokenización"]').click();await until(()=>!w.document.querySelector('#d5TokenizationTool'));assert.equal(w.document.querySelector('main').inert,undefined);
+  // The area lives only in the admin dashboard: Negocio > Solicitudes de tokenización, inline (no modal, no inert page).
+  w.history.replaceState(null,'','#solicitudes-tokenizacion');const adminRoot=w.document.createElement('div');adminRoot.id='hashcodAdminRoot';w.document.body.append(adminRoot);
+  w.eval(fs.readFileSync(path.resolve(__dirname,'../../components/admin-dashboard.bundle.js'),'utf8'));
+  await until(()=>w.document.querySelector('.hadm-tokenization #htk-admin-key'));assert(!w.document.querySelector('.htk-backdrop'));assert(!w.document.querySelector('[aria-label="Cerrar tokenización"]'));await set('htk-admin-key','wrong');submit();await until(()=>w.document.querySelector('.htk-error'));
   assert.equal(calls.filter(c=>c.action==='list').length,0);await set('htk-admin-key','test-admin-key');submit();await until(()=>w.document.querySelector('.htk-records-table'));
   assert(w.document.querySelector('.htk-records-table').textContent.includes('fixture@example.test'));assert(!w.document.querySelector('#d5TokenizationTool img'));assert(!w.document.querySelector('#htk-admin-key'));
   const change=async value=>{const input=w.document.querySelector('.htk-status-select');input.value=value;input.dispatchEvent(new w.Event('change',{bubbles:true}));await wait();await until(()=>!w.document.querySelector('.htk-status-select').disabled);};
@@ -45,9 +53,8 @@ async function scenario(origin) {
   for(const value of ['in_progress','delayed','awaiting_payment','completed']){await change(value);assert.equal(w.document.querySelector('.htk-status-select').value,value);}
   button('Actualizar').click();await wait();await until(()=>!button('Actualizar').disabled);assert.equal(w.document.querySelector('.htk-status-select').value,'completed');
   failUpdate=true;await change('pending');assert.equal(w.document.querySelector('.htk-status-select').value,'completed');assert(w.document.querySelector('.htk-error'));failUpdate=false;
-  button('Cerrar sesión').click();await until(()=>w.document.querySelector('.htk-files-table'));assert(!w.document.querySelector('#d5TokenizationTool').textContent.includes('fixture@example.test'));
-  w.document.querySelector('[aria-label="Cerrar tokenización"]').click();await until(()=>!w.document.querySelector('#d5TokenizationTool'));assert.equal(w.document.querySelector('main').inert,undefined);
-  console.log(`Tokenization UI ${origin}: file selection, contacts, failures, duplicate guard, private key, logout, XSS and focus OK`);
+  button('Cerrar sesión').click();await until(()=>w.document.querySelector('#htk-admin-key'));assert(!w.document.querySelector('#d5TokenizationTool').textContent.includes('fixture@example.test'));
+  console.log(`Tokenization UI ${origin}: account file selection, contacts, failures, duplicate guard, XSS and focus; admin-only private key area, states and logout OK`);
  } finally {dom.window.close();}
 }
 (async()=>{await scenario('https://hashcodcodespace.dev');await scenario('http://127.0.0.1:8000')})().catch(e=>{console.error(e);process.exitCode=1});

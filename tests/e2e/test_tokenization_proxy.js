@@ -13,11 +13,14 @@ const root=path.resolve(__dirname,'../..'),phpBin=process.env.PHP_BIN||'php';
   else {res.statusCode=400;res.end('{"ok":false}');}
  });await new Promise(r=>upstream.listen(0,'127.0.0.1',r));
  const reservation=http.createServer();await new Promise(r=>reservation.listen(0,'127.0.0.1',r));const port=reservation.address().port;await new Promise(r=>reservation.close(r));
- const env={...process.env,APP_ENV:'test',L8_ACCESS_GATE_COOKIE_SECRET:'only-a-test-cookie-secret-'.repeat(3),HASHCOD_TOKENIZATION_ALLOW_TEST_HTTP:'1',HASHCOD_SHARED_CLOUD_URL:`http://127.0.0.1:${upstream.address().port}/functions/v1/hashcod-shared-cloud`};
+ const env={...process.env,APP_ENV:'test',L8_ACCESS_GATE_COOKIE_SECRET:'only-a-test-cookie-secret-'.repeat(3),HASHCOD_TOKENIZATION_ALLOW_TEST_HTTP:'1',RENDER:'true',L8_AUTH_PEPPER:'p'.repeat(40),HASHCOD_SHARED_CLOUD_URL:`http://127.0.0.1:${upstream.address().port}/functions/v1/hashcod-shared-cloud`};
  const base=`http://127.0.0.1:${port}`;
  const script='$_SERVER["HTTP_HOST"]='+JSON.stringify('127.0.0.1:'+port)+';require "platform-period-lib.php";echo mldsaSeal(["kind"=>"platform-period-v1","host"=>mldsaHost(),"state"=>"active","days"=>10,"expiresAt"=>time()+86400,"proExpiresAt"=>time()+86400,"token"=>"server-period-token"]);';
  const consentScript='$_SERVER["HTTP_HOST"]='+JSON.stringify('127.0.0.1:'+port)+';require "policy-consent-lib.php";echo mldsaSeal(["kind"=>"policy-consent-v1","host"=>mldsaHost(),"version"=>POLICY_CONSENT_VERSION,"receipt"=>"0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f","acceptedAt"=>time()]);';
  let cookie='hashcod_platform_period_v1='+execFileSync(phpBin,['-r',script],{cwd:root,env,encoding:'utf8'}).trim()+'; hashcod_policy_consent_v1='+execFileSync(phpBin,['-r',consentScript],{cwd:root,env,encoding:'utf8'}).trim();
+ // The requests area exists only in the admin dashboard: auth/list/update/logout need the administrator credential.
+ const adminIp='38.196.115.4',adminCookie='__Host-hashcod_admin_ticket='+execFileSync(phpBin,['-r','require "admin-device.php";echo adminIssueTicket('+JSON.stringify(adminIp)+');'],{cwd:root,env,encoding:'utf8'}).trim();
+ const admin={'X-L8-Render-CF-IP':adminIp};
  const php=spawn(phpBin,['-S','127.0.0.1:'+port,'-t',root,path.join(root,'router.php')],{cwd:root,env,stdio:'ignore'});
  const post=(body,extra={})=>fetch(base+'/api/hashcod-tokenization',{method:'POST',headers:{Origin:base,'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest',Cookie:cookie,...extra},body:JSON.stringify(body)});
  try {
@@ -27,11 +30,15 @@ const root=path.resolve(__dirname,'../..'),phpBin=process.env.PHP_BIN||'php';
   assert.equal((await post({action:'list',adminTicket:'spoofed'})).status,403);assert.equal(calls.length,0);
   assert.equal((await post({action:'update',id:'fixture',status:'completed',adminTicket:'spoofed'})).status,403);assert.equal(calls.length,0);
   const submit=await post({action:'submit',token:'spoofed',id:'fv_testfile123',code:'chosen-code',phone:'+1 809 555 1234',email:'fixture@example.test'});assert.equal(submit.status,200);assert((await submit.json()).ok);
-  const auth=await post({action:'auth',key:'test-admin-key'});assert.equal(auth.status,200);assert(!(await auth.text()).includes(adminTicket));const setCookie=auth.headers.get('set-cookie');assert.match(setCookie,/HttpOnly/);assert.match(setCookie,/SameSite=Strict/);cookie+='; '+setCookie.split(';')[0];
-  assert.equal((await post({action:'list',adminTicket:'spoofed',token:'spoofed'})).status,200);
-  assert.equal((await post({action:'update',id:'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',status:'completed',expectedStatus:'pending',adminTicket:'spoofed',token:'spoofed',phone:'must-not-forward'})).status,200);
-  assert.equal((await post({action:'logout'})).status,200);
-  assert.equal((await fetch(base+'/hashcod-tokenization.php',{method:'POST',headers:{Origin:base,'X-Requested-With':'XMLHttpRequest','Content-Type':'application/json'},body:'{}'})).status,403);
+  for(const action of ['auth','list','update','logout']){const r=await post({action,key:'test-admin-key'});assert.equal(r.status,403,'an account without the admin credential cannot open the requests area: '+action);assert.equal((await r.json()).code,'admin_required');}
+  assert.equal((await post({action:'auth',key:'test-admin-key'},{Cookie:cookie+'; '+adminCookie})).status,403,'the admin ticket alone, from another network, is not enough');
+  assert.equal(calls.length,1,'refused admin actions never reached the worker');
+  cookie+='; '+adminCookie;
+  const auth=await post({action:'auth',key:'test-admin-key'},admin);assert.equal(auth.status,200);assert(!(await auth.text()).includes(adminTicket));const setCookie=auth.headers.get('set-cookie');assert.match(setCookie,/HttpOnly/);assert.match(setCookie,/SameSite=Strict/);cookie+='; '+setCookie.split(';')[0];
+  assert.equal((await post({action:'list',adminTicket:'spoofed',token:'spoofed'})).status,403,'the area cookie without the admin network is refused');assert.equal((await post({action:'list',adminTicket:'spoofed',token:'spoofed'},admin)).status,200);
+  assert.equal((await post({action:'update',id:'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',status:'completed',expectedStatus:'pending',adminTicket:'spoofed',token:'spoofed',phone:'must-not-forward'},admin)).status,200);
+  assert.equal((await post({action:'logout'},admin)).status,200);
+  assert.equal((await fetch(base+'/hashcod-tokenization.php',{method:'POST',headers:{Origin:base,'X-Requested-With':'XMLHttpRequest','Content-Type':'application/json'},body:'{"action":"submit"}'})).status,403);
   console.log('Tokenization facade: actual Requests process, period, CSRF, private cookie and browser identity/ticket spoof protection OK');
  } finally {php.kill();await new Promise(r=>upstream.close(r));}
 })().catch(e=>{console.error(e);process.exitCode=1});

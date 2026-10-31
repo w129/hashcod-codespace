@@ -1,5 +1,14 @@
 # Revisión privada de solicitudes
 
+> **Las solicitudes son los documentos subidos (2026-10-31).** Negocio › Revisar solicitudes lista los
+> documentos que los usuarios suben a Files (`GET /api/admin/uploaded-files`) y el administrador los abre sin
+> código: visor de PDF, de código/JSON, imagen, audio y video, o descarga (`GET /api/admin/uploaded-file?id=&mode=inline|text|attachment`).
+> Ambas rutas están detrás de `adminRequire()`; las cuentas siguen necesitando el código de cada archivo.
+> El servidor lee el archivo de Supabase Storage con una llave de servicio **del mismo proyecto de Files**
+> (`HASHCOD_SHARED_CLOUD_SERVICE_KEY`, o `HASHCOD_AUTH_SUPABASE_SERVICE_KEY` si `HASHCOD_AUTH_SUPABASE_URL` es ese
+> proyecto); nunca envía una llave de otro proyecto. Cada lectura queda en el log (`[admin-files]`).
+> Pruebas: `php tests/test_admin_files.php`.
+>
 > **Solo administrador (2026-10-31).** La revisión ya no es un botón en cada cuenta: vive en el panel de
 > administración, **Negocio › Revisar solicitudes** (`center-empty-state-build/admin/ReviewRequestsView.jsx`),
 > que abre el mismo chat. `/api/hashcod-review` exige además una sesión de administrador autorizada

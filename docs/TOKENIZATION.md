@@ -15,6 +15,14 @@
 > **Archivos subidos**: los documentos que los usuarios suben a Files, que el administrador abre sin código
 > (mismo listado que Revisar solicitudes). Si esa variable falta, los archivos se ven igual y la tabla de
 > solicitudes explica qué agregar; queda un botón «Usar la clave una vez» como respaldo.
+>
+> **Sin «Inicia la sesión» en el admin.** El panel no tiene período de plataforma (no es una cuenta), y el
+> servicio de solicitudes solo responde a un período vivo. Para las acciones del administrador el servidor usa
+> su **propio período técnico** (`tokenizationServicePeriodToken()` en `tokenization-lib.php`): lo crea y lo
+> renueva con `period.free`, igual que «Entrar Gratis», lo guarda en PostgreSQL/Redis/archivo privado y nunca lo
+> envía al navegador. La ruta ya no pasa por `platformPeriodGuard` en el router; el controlador exige el período
+> solo a `submit` (cuentas) y la credencial de administrador al resto. Si algo falla, la vista muestra un estado
+> tranquilo con «Reintentar» (nunca se queda en «Abriendo las solicitudes»).
 
 The first toolbar action opens a file table using the supplied Beautiful UI
 DiffTable layout. Sending a request asks for phone, email and the original file

@@ -2,10 +2,13 @@ const assert=require('node:assert/strict'),http=require('node:http'),path=requir
 const {spawn,execFileSync}=require('node:child_process');
 const root=path.resolve(__dirname,'../..'),phpBin=process.env.PHP_BIN||'php';
 (async()=>{
- let calls=[],adminTicket='private-test-ticket';
+ let periodCalls=0,calls=[],adminTicket='private-test-ticket';
  const upstream=http.createServer(async(req,res)=>{
   const chunks=[];for await(const chunk of req)chunks.push(chunk);const body=JSON.parse(Buffer.concat(chunks));calls.push(body);
-  const action=new URL(req.url,'http://localhost').searchParams.get('action');assert.equal(body.token,'server-period-token');
+  const action=new URL(req.url,'http://localhost').searchParams.get('action');
+  if(action==='period.free'){periodCalls++;res.end(JSON.stringify({ok:true,token:'admin-service-period',state:'active',expiresAt:Math.floor(Date.now()/1000)+864000}));return;}
+  // Accounts send their own period; the admin's actions use the server's technical period, never the browser's.
+  assert.equal(body.token,action==='tokenization.submit'?'server-period-token':'admin-service-period');
   if(action==='tokenization.auth'){assert.equal(body.key,'test-admin-key');res.end(JSON.stringify({ok:true,adminTicket,expiresAt:Math.floor(Date.now()/1000)+900}));}
   else if(action==='tokenization.list'){assert.equal(body.adminTicket,adminTicket);res.end('{"ok":true,"requests":[],"hasMore":false}');}
   else if(action==='tokenization.update'){assert.equal(body.adminTicket,adminTicket);assert.equal(body.id,'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa');assert.equal(body.status,'completed');assert.equal(body.expectedStatus,'pending');assert(!('phone' in body));res.end(JSON.stringify({ok:true,request:{id:body.id,status:body.status}}));}
@@ -44,6 +47,9 @@ const root=path.resolve(__dirname,'../..'),phpBin=process.env.PHP_BIN||'php';
   const opened=await post({action:'open'},{...admin,Cookie:bare});const openedText=await opened.text();
   assert.equal(opened.status,200);assert.equal(JSON.parse(openedText).open,true);assert(!openedText.includes(adminTicket),'ticket never reaches the browser');
   assert.equal(calls.at(-1).key,'test-admin-key','the server used its own area key');assert.match(opened.headers.get('set-cookie')||'',/hashcod_tokenization_admin_v1=.*HttpOnly/);
+  // The admin dashboard has no platform period: still no "Inicia la sesión" — the server's own period is used.
+  const noPeriod2=await post({action:'open'},{...admin,Cookie:adminCookie});assert.equal(noPeriod2.status,200,'admin without a platform period is not asked to sign in');assert.equal((await noPeriod2.json()).open,true);
+  assert.equal(periodCalls,1,'one technical period, created once and reused');
   const reopened=await post({action:'open'},{...admin,Cookie:bare+'; '+opened.headers.get('set-cookie').split(';')[0]});assert.equal((await reopened.json()).open,true);assert.equal(calls.at(-1).key,'test-admin-key');
   assert.equal((await fetch(base+'/hashcod-tokenization.php',{method:'POST',headers:{Origin:base,'X-Requested-With':'XMLHttpRequest','Content-Type':'application/json'},body:'{"action":"submit"}'})).status,403);
   console.log('Tokenization facade: actual Requests process, period, CSRF, private cookie and browser identity/ticket spoof protection OK');

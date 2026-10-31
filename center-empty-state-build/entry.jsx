@@ -1,4 +1,3 @@
-import { FileValueBadge } from "./FileValue.jsx";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { createRoot } from "react-dom/client";
@@ -2052,7 +2051,6 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
                         {file.cloud ? "Cloud" : "Device"}
                         {file.cloud && file.local ? " + device" : ""}
                       </span>
-                      <FileValueBadge cents={file.priceUsdCents} />
                     </div>
                     <div className="hfv-file-actions">
                       <button

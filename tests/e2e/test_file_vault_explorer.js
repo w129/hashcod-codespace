@@ -56,11 +56,11 @@ async function scenario(origin, shared = false) {
     const meta = await w.HashcodFileVaultTotp.saveLocal(new File(['<script>window.PWNED=true</script>'], 'example.html', { type: 'text/html' }), 'fv_local_preview_12345', 'my-code');
     evaluate('center-empty-state.bundle.js');
     await until(() => w.document.querySelectorAll('#d5FilesExplorer [data-hfv-preview-id]').length === 2);
-    assert.match(w.document.querySelector(`[data-hfv-preview-id="${cloud.id}"]`).textContent, /\$12.50 USD/);
-    assert(!w.document.querySelector(`[data-hfv-preview-id="${meta.id}"] .hfv-file-value`), 'older unpriced files must not be shown as free');
+    assert.doesNotMatch(w.document.querySelector(`[data-hfv-preview-id="${cloud.id}"]`).textContent, /USD/, 'a stored USD value is never shown in Files');
+    assert.equal(w.document.querySelectorAll('#d5FilesExplorer .hfv-file-value').length, 0, 'no value badges in Files');
     w.document.querySelector('#d5FileVaultTrigger').click();
     await until(() => w.document.querySelector('#d5FileVaultList'));
-    assert.match(w.document.querySelector(`[data-hfv-file-id="${cloud.id}"] .hfv-file-value`).textContent, /\$12.50 USD/);
+    assert.equal(w.document.querySelector(`[data-hfv-file-id="${cloud.id}"] .hfv-file-value`), null, 'no value badge in File vault');
     w.document.querySelector('[aria-label="Close storage"]').click();
     await until(() => !w.document.getElementById('d5FileVault'));
     assert(!w.document.getElementById('d5FileVault'), 'files must be visible before opening upload vault');

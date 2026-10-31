@@ -15,7 +15,13 @@ async function scenario(origin) {
     w.TextEncoder = TextEncoder; w.Blob = Blob; w.File = File; w.indexedDB = indexedDB;
     w.matchMedia = () => ({ matches: true, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} });
     w.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} };
-    w.fetch = async (url) => { requests.push(url); return new Response(JSON.stringify({ ok: false, error: 'Cloud storage is unavailable.' }), { status: 503 }); };
+    const ISSUED = 'HC-7KQ4M-P2XRT-9HCVA';
+    w.fetch = async (url) => {
+      requests.push(url);
+      // The platform generates the file code; only the cloud itself is down in this scenario.
+      if (String(url).includes('/api/hashcod-file-code')) return new Response(JSON.stringify({ ok: true, code: ISSUED }), { status: 200 });
+      return new Response(JSON.stringify({ ok: false, error: 'Cloud storage is unavailable.' }), { status: 503 });
+    };
     w.URL.createObjectURL = blob => { saved.push(blob); return 'blob:verified'; };
     w.URL.revokeObjectURL = () => {};
     w.HTMLAnchorElement.prototype.click = function () {};
@@ -36,9 +42,11 @@ async function scenario(origin) {
       await pause();
       w.document.querySelector('form.hfv-totp-dialog').dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
     }
-    await until(() => w.document.querySelector('#hfvTotpCode'));
+    await until(() => /^HC-/.test(w.document.querySelector('#hfvGeneratedCode')?.textContent || ''));
+    assert.equal(w.document.querySelector('#hfvGeneratedCode').textContent, ISSUED, 'the upload uses the platform-generated code');
+    assert.equal(w.document.querySelector('#hfvTotpCode'), null, 'the uploader does not type a code');
     assert.equal(w.document.querySelector('.hfv-value-toggle, #hfvUsdValue'), null, 'the upload dialog no longer offers a USD value');
-    await enter('MiCodigo-Verde! 2026');
+    w.document.querySelector('form.hfv-totp-dialog').dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
     await until(() => meta);
     assert.equal(meta.cloud, false);
     assert.equal(meta.priceUsdCents, null, 'uploads no longer carry a USD value');
@@ -53,14 +61,14 @@ async function scenario(origin) {
     await enter('wrong');
     await until(() => w.document.querySelector('.hfv-totp-error')?.textContent.includes('exact code'));
     assert.equal(saved.length, 0, 'wrong code must not release any bytes');
-    await enter('MiCodigo-Verde! 2026');
+    await enter(ISSUED.toLowerCase().replace(/-/g, ' '));   // platform codes open in any case/spacing
     await until(() => saved.length === 1);
     assert.equal(await saved[0].text(), await file.text());
     await until(() => !w.document.querySelector('form.hfv-totp-dialog'));
     row.querySelector('[title="Delete"]').click();
     await enter('wrong');
     await until(() => w.document.querySelector('.hfv-totp-error')?.textContent.includes('exact code'));
-    await enter('MiCodigo-Verde! 2026');
+    await enter(ISSUED);
     await until(() => new Promise(resolve => {
       const open = indexedDB.open('hashcod_file_vault_v1', 1);
       open.onsuccess = () => {

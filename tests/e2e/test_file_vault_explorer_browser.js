@@ -124,7 +124,8 @@ async function main() {
     for (const viewport of [{ width: 320, height: 700 }, { width: 1440, height: 900 }]) {
       await page.setViewportSize(viewport);
       await page.evaluate(() => { void window.HashcodFileVaultTotp.requestSetup('priced-document.pdf'); });
-      await page.locator('#hfvTotpCode').waitFor();
+      await page.locator('#hfvGeneratedCode').waitFor();
+      assert.equal(await page.locator('#hfvTotpCode').count(), 0, 'the uploader does not type a code');
       assert.equal(await page.locator('.hfv-value-toggle, #hfvUsdValue').count(), 0, 'the upload dialog no longer offers a USD value');
       const dialog = await page.locator('.hfv-totp-dialog').boundingBox();
       assert(dialog.x >= 0 && dialog.x + dialog.width <= viewport.width + 1 && dialog.y >= 0 && dialog.y + dialog.height <= viewport.height + 1, 'upload setup must fit phone and desktop: ' + JSON.stringify({ viewport, dialog }));

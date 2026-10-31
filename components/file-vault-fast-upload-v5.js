@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 
-var VERSION='20261006-file-usd-value1';
+var VERSION='20261031-cloud-relay1';
 var FAST_ENDPOINT=(document.body&&document.body.dataset.hashcodSharedWorkspace==='1')?'/api/hashcod-shared-upload':'/hashcod-file-vault-fast-upload.php';
 var RETRY_DELAYS=[0,500,1400,3000];
 var uiBusy=false;
@@ -128,6 +128,32 @@ async function uploadWithRetry(url,file,onProgress){
   }
   throw lastError||new Error('Direct upload failed.');
 }
+// When the browser cannot reach the signed Storage URL directly (network or CSP), the platform relays
+// the same bytes to the same signed URL (hashcod-shared-cloud.php hcsRelayUpload), so the file still
+// reaches the cloud instead of being kept only on this device.
+function relayPut(url,file,onProgress){
+  return new Promise(function(resolve,reject){
+    var xhr=new XMLHttpRequest();
+    nativeOpen.call(xhr,'POST',FAST_ENDPOINT+'?action=relay',true);
+    xhr.withCredentials=true;
+    xhr.setRequestHeader('X-Requested-With','XMLHttpRequest');
+    xhr.setRequestHeader('Content-Type','application/octet-stream');
+    xhr.setRequestHeader('X-Upload-Url',url);
+    xhr.setRequestHeader('X-Upload-Type',String(file&&file.type||'application/octet-stream'));
+    xhr.upload.onprogress=function(event){
+      if(event.lengthComputable&&typeof onProgress==='function')onProgress(event.loaded,event.total);
+    };
+    xhr.timeout=300000;
+    xhr.onerror=function(){var e=new Error('The platform could not relay the file.');e.status=0;reject(e);};
+    xhr.ontimeout=function(){var e=new Error('Relaying the file timed out.');e.status=408;reject(e);};
+    xhr.onload=function(){
+      var payload={};try{payload=JSON.parse(xhr.responseText||'{}');}catch(_){}
+      if(xhr.status>=200&&xhr.status<300&&payload.ok){if(typeof onProgress==='function')onProgress(file.size||1,file.size||1);resolve(true);return;}
+      var e=new Error(payload.error||'Cloud transfer could not be completed.');e.status=xhr.status;reject(e);
+    };
+    nativeSend.call(xhr,file);
+  });
+}
 async function completeUpload(ticket){
   var response=await boundedFetch(FAST_ENDPOINT+'?action=complete',{
     method:'POST',
@@ -156,7 +182,12 @@ async function performDirectUpload(file,id,code,onProgress,onPhase,priceUsdCents
   };
 
   if(typeof onPhase==='function')onPhase('Uploading browser → Supabase Storage');
-  await uploadWithRetry(prepared.uploadUrl,file,progress);
+  try{await uploadWithRetry(prepared.uploadUrl,file,progress);}
+  catch(error){
+    if(Number(error&&error.status||0)!==0||FAST_ENDPOINT!=='/api/hashcod-shared-upload')throw error;
+    if(typeof onPhase==='function')onPhase('Uploading through the platform → cloud');
+    await relayPut(prepared.uploadUrl,file,progress);
+  }
 
   if(typeof onPhase==='function')onPhase('Finalizing cloud index');
   return await completeUpload(prepared.ticket);
@@ -387,7 +418,7 @@ window.HashcodFileVaultFastUpload=Object.freeze({
   transport:'supabase-signed-direct',
   strategy:'aws-style-direct-object-transfer',
   endpoint:FAST_ENDPOINT,
-  phpProxyBytes:false,
+  phpProxyBytes:'relay-on-direct-failure',
   localBlocking:false,
   legacyPhpFallback:false,
   capturePhase:'window+document',

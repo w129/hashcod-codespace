@@ -9,7 +9,7 @@ var WORKSPACE_MEDIA='/components/workspace-media-bootstrap.js?v=20261021-runtime
 var FILE_VAULT_RECOVERY='/components/file-vault-commit-recovery.js?v=20261021-runtime-cache1';
 var FILE_VAULT_TOTP='/components/file-vault-totp.bundle.js?v=20261031-platform-code1';
 var FILE_VAULT_TOTP_CSS='/components/file-vault-totp.css?v=20261031-platform-code1';
-var FILE_VAULT_FAST='/components/file-vault-fast-upload-v5.js?v=20261021-runtime-cache1';
+var FILE_VAULT_FAST='/components/file-vault-fast-upload-v5.js?v=20261031-cloud-relay1';
 
 function hideLegacyGate(){
   var root=document.getElementById('d5CodeAccessMount');

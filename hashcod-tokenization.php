@@ -3,8 +3,10 @@ declare(strict_types=1);
 define('HCS_LIBRARY_ONLY', true);
 require_once __DIR__ . '/hashcod-shared-cloud.php';
 require_once __DIR__ . '/tokenization-lib.php';
-platformPeriodGuard();
+require_once __DIR__ . '/admin-device.php';
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') hcsJson(['ok' => false, 'error' => 'Method not allowed.'], 405);
+// Accounts may only *send* a request. The private requests area (auth/list/update/logout) exists only in
+// the admin dashboard, so it needs the administrator credential in addition to the area key (checked below).
 if (!mldsaOriginAllowed() || ($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '') === 'cross-site'
     || strcasecmp((string)($_SERVER['HTTP_X_REQUESTED_WITH'] ?? ''), 'XMLHttpRequest') !== 0) hcsJson(['ok' => false, 'error' => 'Same-origin request required.'], 403);
 securityBootstrap('api');
@@ -15,6 +17,8 @@ $body = json_decode($raw, true);
 if (!is_array($body)) hcsJson(['ok' => false, 'error' => 'Invalid JSON.'], 400);
 $action = $body['action'] ?? '';
 if (!in_array($action, ['submit', 'auth', 'list', 'update', 'logout'], true)) hcsJson(['ok' => false, 'error' => 'Unsupported action.'], 400);
+if ($action === 'submit') platformPeriodGuard();
+elseif (!adminCredentialAuthorized()) hcsJson(['ok' => false, 'code' => 'admin_required', 'error' => 'El área de solicitudes solo está disponible en el panel de administración.'], 403);
 $rate = securityRateAllowSliding('tokenization_' . $action, $action === 'auth' ? 6 : 60, 60);
 if (empty($rate['allowed'])) hcsJson(['ok' => false, 'error' => 'Demasiados intentos. Espera un minuto.'], 429);
 if ($action === 'logout') {

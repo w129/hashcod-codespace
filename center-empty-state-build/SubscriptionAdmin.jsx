@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { activationMessage, parseOrderMessage } from './checkout-data';
-import TokenizationTool from './TokenizationTool';
-import { PaymentsIcon, RequestsIcon } from './ProIcons';
+import { PaymentsIcon } from './ProIcons';
 import StorageUnlockAdmin from './StorageUnlockAdmin';
 
 export default function SubscriptionAdmin() {
@@ -9,7 +8,6 @@ export default function SubscriptionAdmin() {
   const [key, setKey] = useState(''), [reference, setReference] = useState(''), [plan, setPlan] = useState('monthly');
   const [confirmed, setConfirmed] = useState(false), [busy, setBusy] = useState(false), [message, setMessage] = useState('');
   const [result, setResult] = useState(null);
-  const [requestsOpen, setRequestsOpen] = useState(false);
   const [pasted, setPasted] = useState(''), [copied, setCopied] = useState(false), [now, setNow] = useState(Date.now());
   useEffect(() => {
     if (!result) return undefined;
@@ -43,8 +41,6 @@ export default function SubscriptionAdmin() {
     finally { setKey(''); setBusy(false); }
   }
   return <div className="hco-admin"><button type="button" className="hco-reopen" onClick={() => { setOpen(!open); setKey(''); setResult(null); setMessage(''); }}><PaymentsIcon />Administrar pagos</button>
-    <button type="button" className="hco-reopen" onClick={() => setRequestsOpen(true)}><RequestsIcon />Área privada de solicitudes</button>
-    {requestsOpen && <TokenizationTool initialView="auth" files={[]} loading={false} onRefresh={() => {}} onClose={() => setRequestsOpen(false)} />}
     {open && <form onSubmit={submit} className="hco-admin-form">
       <strong>Confirmación administrativa del pago</strong>
       {!authorized ? <><label htmlFor="hco-admin-key">Clave del área privada de solicitudes</label><input id="hco-admin-key" type="password" autoComplete="off" maxLength={8192} value={key} onChange={e => setKey(e.target.value)} required /></> : <>

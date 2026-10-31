@@ -1,5 +1,14 @@
 # File tokenization requests
 
+> **Área de solicitudes solo en el admin (2026-10-31).** Las cuentas ya no ven el botón «Área de solicitudes ↗»:
+> desde Files solo **envían** la solicitud de tokenización. El área privada (clave, contactos, estados,
+> certificados) vive únicamente en el panel de administración, **Negocio › Solicitudes de tokenización**
+> (`center-empty-state-build/admin/TokenizationRequestsView.jsx`, que monta `TokenizationTool admin` en línea).
+> En el servidor, `/api/hashcod-tokenization` responde 403 `admin_required` a `auth`, `list`, `update` y
+> `logout` sin la credencial de administrador (`adminCredentialAuthorized()`), además de la clave del área.
+> `submit` sigue exigiendo el período de la plataforma y Pro. Pruebas: `test_tokenization_proxy.js`,
+> `test_tokenization_ui.js`, `test_tokenization_browser.js`.
+
 The first toolbar action opens a file table using the supplied Beautiful UI
 DiffTable layout. Sending a request asks for phone, email and the original file
 code. The private RecordsTable-style queue requires its administrator key.

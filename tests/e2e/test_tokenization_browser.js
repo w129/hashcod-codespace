@@ -14,6 +14,7 @@ const { chromium } = require('playwright');
     if(url.includes('action=list'))return route.fulfill({json:{ok:true,files:[file]}});
     if(url.includes('hashcod-tokenization')) {
      const body=route.request().postDataJSON();
+     if(body.action==='logout')return route.fulfill({json:{ok:true}});
      if(body.action==='auth')return route.fulfill({json:{ok:true,expiresAt:now+900}});
      if(body.action==='update'){assert.equal(body.expectedStatus,status);status=body.status;return route.fulfill({json:{ok:true,request:{id:body.id,status}}});}
      if(body.action==='list')return route.fulfill({json:{ok:true,hasMore:false,requests:[{...file,id:'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',status,name:'Contrato de prueba.pdf',mime:'application/pdf',phone:'+1 809 555 1234',email:'fixture@example.test',createdAt:new Date().toISOString(),fileAvailable:true}]}});
@@ -29,7 +30,21 @@ const { chromium } = require('playwright');
    const out=process.env.HASHCOD_TOKENIZATION_SCREENSHOT_DIR;
    if(out){fs.mkdirSync(out,{recursive:true});await page.screenshot({path:path.join(out,`tokenization-form-${width}.png`)});}
    await page.getByRole('button',{name:'Enviar solicitud',exact:true}).click();await page.locator('.htk-notice').waitFor();
-   await page.getByRole('button',{name:'Área de solicitudes ↗'}).click();await page.locator('#htk-admin-key').fill('fixture-key');await page.getByRole('button',{name:'Ver solicitudes',exact:true}).click();await page.locator('.htk-records-table').waitFor();
+   // Accounts only send requests: the private requests area is not reachable from the platform any more.
+   assert.equal(await page.getByRole('button',{name:/Área de solicitudes/}).count(),0,'no requests-area button in an account');
+   assert.equal(await page.locator('#htk-admin-key').count(),0);
+   await page.getByRole('button',{name:'Cerrar tokenización'}).click();await page.locator('#d5TokenizationTool').waitFor({state:'detached'});
+   assert.equal(await page.locator('main').evaluate(n=>n.inert),false);
+   // The admin dashboard (Negocio > Solicitudes de tokenización) is where the area lives, inline in the page.
+   await page.route('https://app.test/admin',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><html lang="es"><body><div id="hashcodAdminRoot"></div></body></html>'}));
+   await page.goto('https://app.test/admin#solicitudes-tokenizacion');
+   await page.addStyleTag({path:path.resolve(__dirname,'../../components/admin-dashboard.bundle.css')});
+   await page.addScriptTag({path:path.resolve(__dirname,'../../components/admin-dashboard.bundle.js')});
+   await page.locator('#htk-admin-key').waitFor();
+   assert.equal(await page.locator('.htk-backdrop').count(),0,'inline in the dashboard, not a modal');
+   assert.equal(await page.getByRole('button',{name:'Cerrar tokenización'}).count(),0);
+   if(out)await page.screenshot({path:path.join(out,`tokenization-admin-auth-${width}.png`)});
+   await page.locator('#htk-admin-key').fill('fixture-key');await page.getByRole('button',{name:'Ver solicitudes',exact:true}).click();await page.locator('.htk-records-table').waitFor();
    const state=page.getByRole('combobox');
    for(const value of ['in_progress','delayed','awaiting_payment','completed']) {
     await state.selectOption(value);await page.getByRole('status').filter({hasText:'Estado guardado:'}).waitFor();
@@ -42,9 +57,8 @@ const { chromium } = require('playwright');
    assert(await page.locator('.htk-records-table').textContent().then(s=>s.includes('fixture@example.test')));
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Page overflows horizontally');
    assert(await page.locator('.htk-scroll').evaluate(n=>n.scrollWidth<=n.clientWidth),'Records overflow horizontally');
-   await page.getByRole('button',{name:'Cerrar tokenización'}).click();await page.locator('#d5TokenizationTool').waitFor({state:'detached'});
-   assert.equal(await page.locator('main').evaluate(n=>n.inert),false);
-   console.log(`Tokenization Chromium ${width}px: contact form, submission, private records, focus and no horizontal overflow OK`);await context.close();
+   await page.getByRole('button',{name:'Cerrar sesión',exact:true}).click();await page.locator('#htk-admin-key').waitFor();
+   console.log(`Tokenization Chromium ${width}px: account submission without requests area; admin-only inline requests area, states, no horizontal overflow OK`);await context.close();
   }
  } finally {await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});

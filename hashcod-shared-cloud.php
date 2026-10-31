@@ -9,7 +9,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/security.php';
 
 const HCS_MAX_BODY = 2097152;
-const HCS_EDGE_DEFAULT = 'https://azzzmfwoqcbvsfjvmqyz.supabase.co/functions/v1/hashcod-shared-cloud';
+const HCS_EDGE_DEFAULT = HASHCOD_SHARED_CLOUD_EDGE_DEFAULT;
 
 function hcsJson(array $payload, int $status = 200): void {
     http_response_code($status);
@@ -148,6 +148,50 @@ function hcsCall(string $action, ?array $body): array {
     return ['status' => $status, 'type' => $type, 'raw' => (string)$raw];
 }
 
+/**
+ * Files upload relay. Normally the browser PUTs the file straight to the signed Supabase upload URL that
+ * files.prepare returned. When that direct connection fails (a network that blocks *.supabase.co, an old
+ * page whose CSP did not list the project, a flaky route), fast-upload sends the same bytes here and this
+ * server PUTs them to the same signed URL — so the file still lands in the cloud instead of only on the
+ * device. Only signed *upload* URLs of the Files edge function's own project are accepted (no SSRF), the
+ * body is streamed (never held in memory) and capped at the Files limit.
+ */
+const HCS_RELAY_MAX_BYTES = 95 * 1048576;
+function hcsRelayUpload(): void {
+    $target = (string)($_SERVER['HTTP_X_UPLOAD_URL'] ?? '');
+    $edge = parse_url(hcsEdgeUrl());
+    $origin = is_array($edge) && ($edge['scheme'] ?? '') === 'https' && !empty($edge['host']) ? 'https://' . strtolower($edge['host']) : '';
+    $prefix = $origin . '/storage/v1/object/upload/sign/';
+    if ($origin === '' || !str_starts_with($target, $prefix) || preg_match('~[\s\\\\]|\.\.|%2e%2e~i', $target) || strlen($target) > 4096) {
+        hcsJson(['ok' => false, 'error' => 'Invalid upload target.'], 400);
+    }
+    $length = (int)($_SERVER['CONTENT_LENGTH'] ?? -1);
+    if ($length < 0) hcsJson(['ok' => false, 'error' => 'Content-Length required.'], 411);
+    if ($length > HCS_RELAY_MAX_BYTES) hcsJson(['ok' => false, 'error' => 'Cloud files must be 95 MB or smaller.'], 413);
+    if (function_exists('securityRateAllowSliding')) {
+        $rate = securityRateAllowSliding('hashcod_shared_relay', 60, 600);
+        if (empty($rate['allowed'])) hcsJson(['ok' => false, 'error' => 'Too many uploads. Wait a few minutes.'], 429);
+    }
+    if (!function_exists('curl_init')) hcsJson(['ok' => false, 'error' => 'Shared cloud is unavailable.'], 503);
+    $in = fopen('php://input', 'rb');
+    $type = (string)($_SERVER['HTTP_X_UPLOAD_TYPE'] ?? 'application/octet-stream');
+    if (!preg_match('~^[a-z0-9.+-]+/[a-z0-9.+-]+$~i', $type)) $type = 'application/octet-stream';
+    $ch = curl_init($target);
+    curl_setopt_array($ch, [
+        CURLOPT_PUT => true, CURLOPT_INFILE => $in, CURLOPT_INFILESIZE => $length,
+        CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => false,
+        CURLOPT_CONNECTTIMEOUT => 10, CURLOPT_TIMEOUT => 300,
+        CURLOPT_HTTPHEADER => ['Content-Type: ' . $type, 'x-upsert: true'],
+    ]);
+    $raw = curl_exec($ch);
+    $status = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    if (is_resource($in)) fclose($in);
+    if ($raw === false || $status === 0) hcsJson(['ok' => false, 'error' => 'Cloud storage could not be reached.'], 503);
+    if ($status < 200 || $status >= 300) hcsJson(['ok' => false, 'error' => 'Cloud storage refused the file.', 'storageStatus' => $status], $status >= 500 ? 503 : 502);
+    hcsJson(['ok' => true, 'relayed' => true]);
+}
+
 function hcsForwardResponse(array $response, bool $fileDownload = false): void {
     $type = strtolower((string)$response['type']);
     $status = (int)$response['status'];
@@ -206,6 +250,7 @@ function hashcodSharedCloudHandle(): void {
         }
     }
     $query = $_GET;
+    if ($route === '/api/hashcod-shared-upload' && $method === 'POST' && ($query['action'] ?? '') === 'relay') hcsRelayUpload();
     $body = $method === 'POST' ? hcsBody() : [];
     [$action, $forwardBody, $textKey] = array_pad(hcsAction($route, $method, $body, $query), 3, null);
     if ($method === 'POST' && function_exists('securityRateAllowSliding')) {

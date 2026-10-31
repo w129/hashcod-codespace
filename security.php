@@ -72,15 +72,28 @@ function securityCspOrigin(string $url): string {
     return 'https://' . $host . ($port === 443 ? '' : ':' . $port);
 }
 
+/** The Supabase Edge Function behind Files (hashcod-shared-cloud.php): its project issues the signed upload URLs. */
+const HASHCOD_SHARED_CLOUD_EDGE_DEFAULT = 'https://azzzmfwoqcbvsfjvmqyz.supabase.co/functions/v1/hashcod-shared-cloud';
+function securitySharedCloudEdgeUrl(): string {
+    $value = getenv('HASHCOD_SHARED_CLOUD_URL');
+    return rtrim(is_string($value) && trim($value) !== '' ? trim($value) : HASHCOD_SHARED_CLOUD_EDGE_DEFAULT, '/');
+}
+
 function securityCspProviderOrigins(): array {
-    $origin = securityCspOrigin((string)secretGet('SUPABASE_URL', ''));
-    if ($origin === '') return [];
-    $origins = [$origin];
-    // Signed direct uploads use Supabase's project-specific storage origin.
-    if (preg_match('#^https://([a-z0-9-]+)\.supabase\.co$#', $origin, $match)) {
-        $origins[] = 'https://' . $match[1] . '.storage.supabase.co';
+    // SUPABASE_URL (platform storage) and the Files edge function's project, which signs the direct
+    // uploads the browser PUTs to. Without the latter, a deploy that never set SUPABASE_URL (Railway)
+    // blocked every Files upload in the browser and silently fell back to "saved on this device".
+    $origins = [];
+    foreach ([(string)secretGet('SUPABASE_URL', ''), securitySharedCloudEdgeUrl()] as $url) {
+        $origin = securityCspOrigin($url);
+        if ($origin === '') continue;
+        $origins[] = $origin;
+        // Signed direct uploads use Supabase's project-specific storage origin.
+        if (preg_match('#^https://([a-z0-9-]+)\.supabase\.co$#', $origin, $match)) {
+            $origins[] = 'https://' . $match[1] . '.storage.supabase.co';
+        }
     }
-    return $origins;
+    return array_values(array_unique($origins));
 }
 
 function securityCspConnectSources(): string {

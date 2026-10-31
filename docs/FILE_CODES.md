@@ -21,3 +21,23 @@ types one. Every code is different, forever.
 
 Tests: `php tests/test_hashcod_file_code.php` (format, 3 000 distinct codes, registry refusal, issued-only,
 retry, reuse refused, stale issuance).
+
+## Uploads reach the cloud (2026-10-31)
+
+Files uploads were landing as "Saved with code protection on this device. Cloud sync is unavailable."
+because the browser PUTs the bytes straight to a signed `*.supabase.co` URL and the page CSP only listed
+Supabase when `SUPABASE_URL` was set — Railway never set it, so the browser blocked the PUT and the
+uploader fell back to the device. Two fixes:
+
+- `security.php` now always allows the Files edge function's project (`HASHCOD_SHARED_CLOUD_URL`, or the
+  built-in default) and its `*.storage.supabase.co` origin in `connect-src`.
+- If the direct PUT still fails at the network level, `file-vault-fast-upload-v5.js` sends the same bytes
+  to `POST /api/hashcod-shared-upload?action=relay` and the server streams them to the same signed URL
+  (`hcsRelayUpload`: only signed upload URLs of that project, no traversal, ≤ 95 MB, session required).
+  Only if the relay is also unreachable does the file stay on the device.
+
+The cloud list is shared: every device inside the platform sees the uploaded files, and opening,
+downloading or deleting one asks for its code. Files that were saved only on a device before this fix
+stay on that device; upload them again to put them in the cloud.
+
+Tests: `node tests/e2e/test_shared_cloud_relay.cjs`, `php tests/security/test-csp-origins.php`.

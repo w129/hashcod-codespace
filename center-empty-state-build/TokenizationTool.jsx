@@ -25,7 +25,7 @@ export default function TokenizationTool({ files = [], loading = false, onRefres
   const [busy, setBusy] = useState(false), [error, setError] = useState(''), [notice, setNotice] = useState('');
   const [submitted, setSubmitted] = useState(new Set());
   const [revokeId,setRevokeId]=useState(''),[revokeReason,setRevokeReason]=useState('');
-  const dialog = useRef(null), pending = useRef(false), controller = useRef(null), alive = useRef(true), expiry = useRef(null);
+  const dialog = useRef(null), lastOpen = useRef(0), pending = useRef(false), controller = useRef(null), alive = useRef(true), expiry = useRef(null);
   const reduce = useReducedMotion();
   useEffect(() => () => { alive.current = false; controller.current?.abort(); clearTimeout(expiry.current); }, []);
   useLayoutEffect(() => {
@@ -46,7 +46,7 @@ export default function TokenizationTool({ files = [], loading = false, onRefres
         headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }, body: JSON.stringify(body) });
       const data = await response.json();
       if (!response.ok || !data.ok) {
-        if (['list', 'update'].includes(body.action) && response.status === 403 && alive.current) { setRows([]); if (admin) { setTimeout(() => openArea(), 0); } else setView('auth'); }
+        if (['list', 'update'].includes(body.action) && response.status === 403 && alive.current) { setRows([]); if (admin) { if (Date.now() - lastOpen.current > 30000) setTimeout(() => openArea(), 0); else setView('closed'); } else setView('auth'); }
         throw new Error(data.error || 'No se pudo completar la operación.');
       }
       return data;
@@ -63,15 +63,22 @@ export default function TokenizationTool({ files = [], loading = false, onRefres
     if (!alive.current) return;
     setRows(data.requests); setMore(data.hasMore); setOffset(next); setView('requests');
   }
+  // Admin only. Never leaves the view spinning and never shows a session error: on any failure it lands on the
+  // calm "closed" state (uploaded files stay visible below) with a retry.
   async function openArea() {
-    await run(async () => {
+    if (pending.current) return;
+    lastOpen.current = Date.now();
+    pending.current = true; setBusy(true); setError(''); setNotice('');
+    try {
       const data = await request({ action: 'open' });
       if (!alive.current) return;
       if (!data.open) { setClosedReason(data.reason || ''); setView('closed'); return; }
       clearTimeout(expiry.current);
       if (data.expiresAt) expiry.current = setTimeout(() => openArea(), Math.max(1000, data.expiresAt * 1000 - Date.now() - 15000));
       await page(offset);
-    });
+    } catch (reason) {
+      if (alive.current) { setClosedReason(reason.name === 'AbortError' ? 'La conexión tardó demasiado.' : 'No se pudieron leer las solicitudes ahora.'); setView('closed'); }
+    } finally { pending.current = false; if (alive.current) setBusy(false); }
   }
   useEffect(() => { if (admin) openArea(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   async function changeStatus(row, status) {

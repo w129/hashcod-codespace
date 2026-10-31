@@ -5,6 +5,7 @@ require_once __DIR__ . '/hashcod-shared-cloud.php';
 require_once __DIR__ . '/tokenization-lib.php';
 require_once __DIR__ . '/admin-device.php';
 require_once __DIR__ . '/secrets.php';
+require_once __DIR__ . '/shared-kv.php';
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') hcsJson(['ok' => false, 'error' => 'Method not allowed.'], 405);
 // Accounts may only *send* a request. The private requests area (auth/list/update/logout) exists only in
 // the admin dashboard, so it needs the administrator credential in addition to the area key (checked below).
@@ -26,13 +27,27 @@ if ($action === 'logout') {
     mldsaCookie('hashcod_tokenization_admin_v1', '', time() - 3600);
     hcsJson(['ok' => true]);
 }
-// Never accept platform identity or administrative tickets from browser JSON.
-$forward = ['token' => (string)(platformPeriodData()['token'] ?? '')];
+// Never accept platform identity or administrative tickets from browser JSON. Accounts send their own period;
+// the administrator (no platform period in the dashboard) uses the server's technical period instead.
+if ($action === 'submit') $forward = ['token' => (string)(platformPeriodData()['token'] ?? '')];
+else {
+    $serviceToken = tokenizationServicePeriodToken();
+    if ($serviceToken === '') hcsJson($action === 'open'
+        ? ['ok' => true, 'open' => false, 'code' => 'service_unavailable', 'reason' => 'El servicio de solicitudes no respondió ahora.']
+        : ['ok' => false, 'error' => 'El servicio de solicitudes no respondió ahora. Intenta de nuevo.'], $action === 'open' ? 200 : 503);
+    $forward = ['token' => $serviceToken];
+}
+$servicePeriod = hash('sha256', $forward['token']);
+/** The area cookie's edge ticket, only if it was issued for the period used now (else ''). */
+$currentTicket = static function () use ($servicePeriod): string {
+    $data = mldsaOpen((string)($_COOKIE['hashcod_tokenization_admin_v1'] ?? ''));
+    return is_array($data) && hash_equals($servicePeriod, (string)($data['period'] ?? '')) ? tokenizationAdminTicket() : '';
+};
 /** Seals the edge's admin ticket into the HttpOnly area cookie; false if the edge answer is malformed. */
-$sealTicket = static function (array $data): bool {
+$sealTicket = static function (array $data) use ($servicePeriod): bool {
     if (!is_string($data['adminTicket'] ?? null) || strlen($data['adminTicket']) > 4096
         || !is_int($data['expiresAt'] ?? null) || $data['expiresAt'] <= time() || $data['expiresAt'] > time() + 1000) return false;
-    mldsaCookie('hashcod_tokenization_admin_v1', mldsaSeal(['kind' => 'tokenization-admin-v1', 'host' => mldsaHost(), 'ticket' => $data['adminTicket'], 'expiresAt' => $data['expiresAt']]), $data['expiresAt']);
+    mldsaCookie('hashcod_tokenization_admin_v1', mldsaSeal(['kind' => 'tokenization-admin-v1', 'host' => mldsaHost(), 'period' => $servicePeriod, 'ticket' => $data['adminTicket'], 'expiresAt' => $data['expiresAt']]), $data['expiresAt']);
     return true;
 };
 if ($action === 'open') {
@@ -40,7 +55,7 @@ if ($action === 'open') {
     // in Railway (HASHCOD_TOKENIZATION_AREA_KEY). Without that variable the panel still shows the uploaded
     // files; only the contact data of the requests waits for the key.
     $ticket = mldsaOpen((string)($_COOKIE['hashcod_tokenization_admin_v1'] ?? ''));
-    if (tokenizationAdminTicket() !== '') hcsJson(['ok' => true, 'open' => true, 'expiresAt' => (int)($ticket['expiresAt'] ?? 0)]);
+    if ($currentTicket() !== '') hcsJson(['ok' => true, 'open' => true, 'expiresAt' => (int)($ticket['expiresAt'] ?? 0)]);
     $areaKey = trim((string)secretGet('HASHCOD_TOKENIZATION_AREA_KEY', function_exists('envValue') ? envValue('HASHCOD_TOKENIZATION_AREA_KEY') : (getenv('HASHCOD_TOKENIZATION_AREA_KEY') ?: '')));
     if ($areaKey === '') hcsJson(['ok' => true, 'open' => false, 'code' => 'area_key_missing',
         'reason' => 'Para mostrar aquí también el correo, el teléfono y el estado de cada solicitud sin pedir clave, agrega HASHCOD_TOKENIZATION_AREA_KEY (la clave del área) en Railway.']);
@@ -55,7 +70,7 @@ if ($action === 'submit') {
 } elseif ($action === 'auth') {
     $forward['key'] = is_string($body['key'] ?? null) ? $body['key'] : '';
 } else {
-    $forward['adminTicket'] = tokenizationAdminTicket();
+    $forward['adminTicket'] = $currentTicket();
     if ($forward['adminTicket'] === '') hcsJson(['ok' => false, 'error' => 'Introduce la clave para ver las solicitudes.'], 403);
     if ($action === 'update') {
         foreach (['id', 'status', 'expectedStatus'] as $name) $forward[$name] = is_string($body[$name] ?? null) ? $body[$name] : '';

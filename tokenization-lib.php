@@ -42,3 +42,55 @@ function tokenizationWorker(string $action, array $body): array {
         || !is_array($result['data'] ?? null) || !is_bool($result['data']['ok'] ?? null)) return $fallback;
     return $result;
 }
+
+/**
+ * The administrator's requests area talks to the Files edge function, which only answers callers with a live
+ * access period. The admin dashboard has no platform period of its own (it is not an account), so the server
+ * keeps one technical period for it — created and renewed with the same `period.free` call as "Entrar Gratis",
+ * never sent to the browser. Stored in the shared KV (PostgreSQL) / Redis when configured, else a private file.
+ */
+function tokenizationServicePeriodStore(?array $value = null): ?array {
+    $ns = 'tok-admin-period'; $key = 'v1';
+    $file = __DIR__ . '/data_storage/security/tokenization-admin-period.json';
+    if ($value !== null) {
+        $json = (string)json_encode($value);
+        try {
+            if (function_exists('sharedKvEnabled') && sharedKvEnabled()) { sharedKvPut($ns, $key, $json); return $value; }
+        } catch (Throwable $e) { /* fall through to the next store */ }
+        if (sharedStateConfigured() && sharedStateSetEx($ns, $key, $json, 90 * 86400) === true) return $value;
+        if (!is_dir(dirname($file))) @mkdir(dirname($file), 0700, true);
+        @file_put_contents($file, $json, LOCK_EX);
+        return $value;
+    }
+    $raw = null;
+    try { if (function_exists('sharedKvEnabled') && sharedKvEnabled()) $raw = sharedKvGet($ns, $key); } catch (Throwable $e) { $raw = null; }
+    if ($raw === null && sharedStateConfigured()) $raw = sharedStateGet($ns, $key);
+    if ($raw === null && is_file($file)) $raw = (string)@file_get_contents($file);
+    $data = is_string($raw) ? json_decode($raw, true) : null;
+    return is_array($data) && is_string($data['token'] ?? null) ? $data : null;
+}
+
+/** A live period token for the admin's requests area ('' if the edge cannot give one right now). */
+function tokenizationServicePeriodToken(): string {
+    $saved = tokenizationServicePeriodStore();
+    if ($saved && (int)($saved['expiresAt'] ?? 0) > time() + 3600) return $saved['token'];
+    if (!function_exists('curl_init')) return '';
+    // period.free with the saved token renews that same technical session once it expired; '' starts one.
+    $ch = curl_init(hcsEdgeUrl() . '?action=period.free');
+    $headers = ['Accept: application/json', 'Content-Type: application/json', 'X-Client-Route: hashcod-tokenization-admin'];
+    if (hcsGatewaySecret() !== '') $headers[] = 'X-Hashcod-Gateway: ' . hcsGatewaySecret();
+    curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => json_encode(['token' => $saved['token'] ?? '']), CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_FOLLOWLOCATION => false, CURLOPT_CONNECTTIMEOUT => 8, CURLOPT_TIMEOUT => 20, CURLOPT_HTTPHEADER => $headers]);
+    $raw = curl_exec($ch);
+    $status = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    $data = is_string($raw) ? json_decode($raw, true) : null;
+    if ($status !== 200 || !is_array($data) || empty($data['ok']) || !is_string($data['token'] ?? null) || ($data['state'] ?? '') !== 'active') {
+        // A saved token the edge no longer accepts: forget it, so the next call starts a fresh session.
+        if ($status === 403 && $saved) tokenizationServicePeriodStore(['token' => '', 'expiresAt' => 0]);
+        error_log('[tokenization-admin] service period unavailable (HTTP ' . $status . ')');
+        return '';
+    }
+    tokenizationServicePeriodStore(['token' => $data['token'], 'expiresAt' => (int)($data['expiresAt'] ?? 0)]);
+    return $data['token'];
+}

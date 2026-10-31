@@ -48,7 +48,7 @@ async function scenario(origin) {
   w.eval(fs.readFileSync(path.resolve(__dirname,'../../components/admin-dashboard.bundle.js'),'utf8'));
   // Not locked: the uploaded files are listed right away; without the area key in Railway the requests table explains it.
   await until(()=>w.document.querySelector('.hadm-tok-docs')?.textContent.includes('informe-subido.pdf'));
-  await until(()=>button('Usar la clave una vez'));assert(!w.document.querySelector('#htk-admin-key'),'no key screen in the way');assert(w.document.querySelector('.hadm-tokenization').textContent.includes('Railway'));
+  await until(()=>button('Usar la clave una vez'));assert(!w.document.querySelector('#htk-admin-key'),'no key screen in the way');assert(!w.document.querySelector('.hadm-tokenization .htk-error'),'no sign-in error in the admin');assert(w.document.querySelector('.hadm-tokenization').textContent.includes('Railway'));
   assert(!w.document.querySelector('.htk-backdrop'));assert(!w.document.querySelector('[aria-label="Cerrar tokenización"]'));
   button('Usar la clave una vez').click();await until(()=>w.document.querySelector('#htk-admin-key'));await set('htk-admin-key','wrong');submit();await until(()=>w.document.querySelector('.htk-error'));
   assert.equal(calls.filter(c=>c.action==='list').length,0);await set('htk-admin-key','test-admin-key');submit();await until(()=>w.document.querySelector('.htk-records-table'));

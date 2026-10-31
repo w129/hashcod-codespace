@@ -10,7 +10,6 @@ RFC 3161, libro de solo-anexión, PDF con el paquete `.cod` incrustado, página 
 |---|---|---|
 | `HASHCOD_SEAL_ED25519_SEED_B64` | sí | Semilla Ed25519 (32 bytes, base64) del emisor. Se genera con `php scripts/seal-keygen.php` y **solo** vive aquí. |
 | `HASHCOD_SEAL_KEY_ID` | no (`key-2026-01`) | ID de la llave: `did:web:<dominio>#<id>`. Cámbialo al rotar. |
-| `HASHCOD_SEAL_ACCESS_SIGNATURE_SHA256` | sí | SHA-256 (hex) de cada firma autorizada a entrar en la herramienta, separadas por coma. `php scripts/seal-signature-hash.php < firma.txt` |
 | `HASHCOD_SEAL_DOMAIN` | no (`hashcodcodespace.dev`) | Dominio del DID (`did:web`), del QR y de `/.well-known/did.json`. Si no se define, se toma el host público HTTPS desde el que se sirve la plataforma (no IP/localhost) y se fija en `data_storage/constancia/domain.txt` la primera vez, para que el DID no cambie. Un `did:web` solo resuelve si su dominio es el host HTTPS real: la herramienta avisa si no coincide con el sitio. |
 | `HASHCOD_TSA_URL` / `HASHCOD_TSA2_URL` | no | TSA RFC 3161 principal (DigiCert) y segundo anclaje independiente (Sectigo, `off` lo desactiva). Solo se envía el SHA-512 de la credencial firmada. |
 | `HASHCOD_TSA_CA_FILE` | no | CA para verificar la cadena del TSA (por defecto el bundle del sistema). |
@@ -20,13 +19,24 @@ RFC 3161, libro de solo-anexión, PDF con el paquete `.cod` incrustado, página 
 **Volume de Railway** en `/var/www/html/data_storage` (o apunta `HASHCOD_SEAL_DB` a un volumen). Sin volumen, un redeploy reinicia
 la numeración y pierde el historial. La cédula/RNC se cifra con `L8_DATA_ENCRYPTION_KEY` (conserva esa clave: sin ella no se puede descifrar).
 
-La herramienta se niega a emitir (con un aviso claro) mientras falte la llave, la firma autorizada, el TSA o algún componente del servidor.
+La herramienta se niega a emitir (con un aviso claro) mientras falte la llave, el TSA o algún componente del servidor.
 
-## Entrar en la herramienta
-Hay que pegar la firma o subirla en un `.txt`. El servidor normaliza el texto, calcula el SHA-256 de los bytes y lo compara (tiempo
-constante) con `HASHCOD_SEAL_ACCESS_SIGNATURE_SHA256`; la firma nunca se guarda ni se registra. Si es correcta emite una cookie sellada
-(HttpOnly, SameSite=Strict, 30 min). 8 fallos por IP en 10 minutos bloquean los intentos. Esto es una lista de firmas autorizadas, **no**
-una verificación criptográfica de la firma (el servidor no conoce su llave pública ni el mensaje firmado).
+## Quién usa qué (2026-10-31)
+
+* **Cuentas (libre, sin firma):** el botón de constancias de la plataforma abre **Mis constancias**: solo las constancias
+  **aprobadas (vigentes)** que el administrador destinó a esa cuenta, con vista del PDF, descarga del PDF y del `.cod`, y el enlace
+  público de verificación. Nada que fabricar. `GET /api/constancia/mine` y `GET /api/constancia/mine/file/{N}.pdf|.cod` exigen la
+  sesión de la cuenta (`hashcod_auth_v1`); otra cuenta recibe 404. Una constancia revocada deja de aparecer.
+* **Administrador (sellado y fabricación):** solo en el panel, **Negocio › Constancias (PSOT)**. Ya no se pide firma: `status`, `seal`,
+  `list`, `file`, `revoke` y `assign` exigen la credencial de administrador (`adminCredentialAuthorized()`); cualquier otra persona
+  recibe 403 `admin_required`. El formulario pide la **cuenta destinataria** (correo, con sugerencias de las cuentas existentes): el
+  servidor la comprueba **antes** de firmar (si el servicio de cuentas responde y no existe, no se gasta número) y la guarda en
+  `constancia_owners` (número → correo + id de la cuenta). En *Emitidas* se ve la cuenta de cada constancia y se puede **cambiar**
+  (`POST /api/constancia/assign {number, ownerEmail}`).
+* Las rutas `/api/constancia/*` ya no pasan por el período de la plataforma en el router: el controlador hace sus propias
+  comprobaciones (cuenta o administrador). Las públicas (`public/…`, `ledger-head`, `/verify/…`, `did.json`) no cambian.
+* `HASHCOD_SEAL_ACCESS_SIGNATURE_SHA256` ya no se usa.
+* Pruebas: `node tests/e2e/test_constancia_http.js`, `node tests/e2e/test_seal_tool_browser.js`.
 
 ## Qué hace al emitir (el orden importa)
 1. Valida los campos (el archivo del activo **nunca se sube**: el navegador calcula SHA-512, o un árbol Merkle si hay varios archivos).

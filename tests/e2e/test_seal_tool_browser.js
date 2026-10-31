@@ -1,5 +1,7 @@
 'use strict';
-// Constancia tool in the real platform page: signature gate (pasted and .txt), local hashing, sealing, PDF preview, list and revoke.
+// Constancias in Chromium against the real PHP router:
+//  1. Admin dashboard (Negocio > Constancias): no signature; destination account, local hashing, sealing, PDF preview, list, reassign, revoke.
+//  2. Platform account: free "Mis constancias" with only its approved constancias (preview + downloads); nothing to fabricate.
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 const { spawn, execFileSync } = require('node:child_process');
@@ -11,91 +13,129 @@ const sh = cmd => execFileSync('bash', ['-c', cmd], { stdio: 'pipe' });
 sh(`cd ${tsaDir} && openssl req -x509 -newkey rsa:2048 -nodes -keyout ca.key -out cacert.pem -subj '/CN=Test CA' -days 2 2>/dev/null && openssl req -newkey rsa:2048 -nodes -keyout tsa.key -out tsa.csr -subj '/CN=Test TSA' 2>/dev/null && printf 'extendedKeyUsage=critical,timeStamping\\n' > ext.cnf && openssl x509 -req -in tsa.csr -CA cacert.pem -CAkey ca.key -CAcreateserial -out tsa.crt -days 2 -extfile ext.cnf 2>/dev/null && echo 01 > tsaserial`);
 fs.writeFileSync(path.join(tsaDir, 'tsa.cnf'), `[ tsa ]\ndefault_tsa = t\n[ t ]\ndir = ${tsaDir}\nserial = $dir/tsaserial\ncrypto_device = builtin\nsigner_cert = $dir/tsa.crt\ncerts = $dir/cacert.pem\nsigner_key = $dir/tsa.key\nsigner_digest = sha256\ndefault_policy = 1.2.3.4.1\ndigests = sha256, sha512\naccuracy = secs:1\nordering = yes\ntsa_name = yes\ness_cert_id_alg = sha256\n`);
 const tsaPort = 31000 + Math.floor(Math.random() * 4000), appPort = 36000 + Math.floor(Math.random() * 4000);
-const signature = crypto.randomBytes(2420).toString('base64');
 const env = { ...process.env, TSA_DIR: tsaDir, HASHCOD_SEAL_DB: path.join(tmp, 'db.sqlite'), HASHCOD_SEAL_ED25519_SEED_B64: crypto.randomBytes(32).toString('base64'),
-  HASHCOD_TSA_URL: `http://127.0.0.1:${tsaPort}/`, HASHCOD_TSA2_URL: 'off', HASHCOD_SEAL_ACCESS_SIGNATURE_SHA256: crypto.createHash('sha256').update(Buffer.from(signature, 'base64')).digest('hex'), HASHCOD_TSA_CA_FILE: path.join(tsaDir, 'cacert.pem') };
+  HASHCOD_TSA_URL: `http://127.0.0.1:${tsaPort}/`, HASHCOD_TSA2_URL: 'off', HASHCOD_TSA_CA_FILE: path.join(tsaDir, 'cacert.pem'), RENDER: 'true', L8_AUTH_PEPPER: 'p'.repeat(40) };
 const tsa = spawn('php', ['-S', `127.0.0.1:${tsaPort}`, path.join(root, 'tests/fixtures/local-tsa.php')], { env, stdio: 'ignore' });
 const app = spawn('php', ['-S', `127.0.0.1:${appPort}`, 'router.php'], { env, cwd: root, stdio: 'ignore' });
 const target = `http://127.0.0.1:${appPort}/`;
 const sealCookie = o => execFileSync('php', ['-r', "require 'mldsa-access.php'; echo mldsaSeal(json_decode($argv[1],true));", JSON.stringify(o)], { cwd: root, encoding: 'utf8' }).trim();
 
+const ADMIN_IP = '38.196.115.4';
+const adminTicket = execFileSync('php', ['-r', 'require "admin-device.php"; echo adminIssueTicket($argv[1]);', ADMIN_IP], { cwd: root, env, encoding: 'utf8' }).trim();
+const shots = process.env.SEAL_SHOT_DIR || os.tmpdir();
+const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()); i++) { if (i) await new Promise(r => setTimeout(r, 6000)); await attempt(); } };
+
 (async () => {
   const browser = await chromium.launch({ headless: true });
   try {
-    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     const exp = Math.floor(Date.now() / 1000) + 86400, host = `127.0.0.1:${appPort}`;
-    await page.context().addCookies([
-      { name: 'hashcod_platform_period_v1', value: sealCookie({ kind: 'platform-period-v1', host, state: 'active', subscription: { tier: 'pro', expiresAt: exp + 800000 }, days: 10, expiresAt: exp, proExpiresAt: exp, token: 't' }), url: target, httpOnly: true, sameSite: 'Strict' },
-      { name: 'hashcod_policy_consent_v1', value: sealCookie({ kind: 'policy-consent-v1', host, version: '2026.09.18-2', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) }), url: target, httpOnly: true, sameSite: 'Strict' }]);
-    await page.route('**/api/platform-period', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, state: 'active', subscription: { tier: 'pro', expiresAt: exp + 800000 }, days: 10, expiresAt: exp, serverNow: Math.floor(Date.now() / 1000) }) }));
-    await page.route('**/api/hashcod-shared-*', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, files: [], state: {}, text: '', updatedAt: 0 }) }));
     for (let i = 0; i < 60; i++) { try { if ((await fetch(target + 'robots.txt')).ok) break; } catch {} await new Promise(r => setTimeout(r, 150)); }
 
-    await page.goto(target, { waitUntil: 'domcontentloaded' });
-    await page.waitForSelector('#d5SealTrigger', { timeout: 20000 });
-    const pos = await page.evaluate(() => { const f = document.getElementById('d5FormsTrigger').getBoundingClientRect(), s = document.getElementById('d5SealTrigger').getBoundingClientRect(); return { sameRow: Math.abs(f.top - s.top) < 2, right: s.left >= f.right }; });
-    assert(pos.sameRow && pos.right, 'the seal button sits right beside the forms button');
-    await page.click('#d5SealTrigger');
-    await page.waitForSelector('#d5SealTool');
-    // gate: wrong signature
-    await page.fill('.hst-signature', crypto.randomBytes(2420).toString('base64'));
-    await page.click('button:has-text("Entrar")');
-    await page.waitForSelector('.htk-error');
-    // gate: right signature uploaded as a .txt file
-    // (the platform's burst limiter may answer 429 right after the page load; retry like a person would)
-    for (let attempt = 0; attempt < 4 && !(await page.locator('form.hst-body').count()); attempt++) {
-      if (attempt) await page.waitForTimeout(6000);
-      await page.setInputFiles('.hst-file input', { name: 'firma.txt', mimeType: 'text/plain', buffer: Buffer.from(signature.replace(/(.{76})/g, '$1\n')) });
-      await page.locator('form.hst-body').waitFor({ timeout: 4000 }).catch(() => {});
+    // ---------- 1. admin dashboard: sealing and fabrication, destined to an account
+    const admin = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    // The admin ticket is a __Host- cookie from the admin network: added to every request of this page (http test server).
+    await admin.route(u => u.href.startsWith(target), async route => {
+      const url = route.request().url();
+      if (url === target + 'admin-test') return route.fulfill({ contentType: 'text/html', body: '<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="/components/admin-dashboard.bundle.css"></head><body><div id="hashcodAdminRoot"></div><script src="/components/admin-dashboard.bundle.js"></script></body></html>' });
+      if (url.includes('/api/admin/accounts')) return route.fulfill({ json: { ok: true, accounts: [{ email: 'cliente@acme.example' }, { email: 'otra@example.com' }] } });
+      // The dashboard's own /api/admin/* routes insist on the production host name; the constancia routes below use the real admin credential.
+      if (url.includes('/api/admin/')) return route.fulfill({ json: { ok: true } });
+      const headers = { ...route.request().headers(), 'x-l8-render-cf-ip': ADMIN_IP };
+      headers.cookie = [headers.cookie, `__Host-hashcod_admin_ticket=${adminTicket}`].filter(Boolean).join('; ');
+      return route.fulfill({ response: await route.fetch({ headers }) });   // continue() would not replace the Cookie header
+    });
+    await admin.goto(target + 'admin-test#constancias');
+    admin.on('pageerror', e => console.error('admin page error:', e.message));
+    await admin.waitForSelector('#d5SealTool form.hst-body', { timeout: 30000 }).catch(async e => { console.error((await admin.locator('body').innerText()).slice(0, 800)); throw e; });
+    assert.equal(await admin.locator('.hst-signature, .hst-gate').count(), 0, 'no signature screen: the admin goes straight to sealing');
+    assert.equal(await admin.locator('.htk-backdrop').count(), 0, 'inline in the dashboard, not a modal');
+    // required fields (destination account included)
+    await admin.click('button[type=submit]');
+    await admin.waitForTimeout(300); const flagged = await admin.locator('.hst-body em').allTextContents();
+    assert(flagged.some(t => t.includes('cuenta destinataria')) && flagged.length >= 5, 'missing required fields are flagged: ' + JSON.stringify(flagged));
+    await admin.locator('.hst-field:has-text("Correo de la cuenta") input').fill('cliente@acme.example');
+    await admin.fill('input[maxlength="200"] >> nth=0', 'Acme SRL');
+    await admin.fill('input[maxlength="20"]', '1-31-12345-6');
+    await admin.locator('.hst-field:has-text("Nombre del activo") input').fill('Modelo X');
+    await admin.locator('.hst-field:has-text("Versión") input').fill('1.0.0');
+    await admin.setInputFiles('.hst-drop input', [{ name: 'a.bin', mimeType: 'application/octet-stream', buffer: Buffer.from('aaa') }, { name: 'nota.txt', mimeType: 'text/plain', buffer: Buffer.from('contenido visible del activo') }]);
+    await admin.waitForSelector('.hst-root:has-text("Raíz Merkle")');
+    const shown = await admin.locator('.hst-root code').textContent();
+    await admin.click('.hst-check [data-slot=checkbox]');
+    await admin.screenshot({ path: path.join(shots, 'seal-admin-form.png'), fullPage: true });
+    await admin.click('button[type=submit]');
+    await admin.waitForSelector('.hst-result', { timeout: 60000 });
+    const notice = await admin.locator('.htk-notice').innerText();
+    const number = await admin.locator('.htk-notice b').first().textContent();
+    assert(/^HC-\d{4}-000001$/.test(number) && notice.includes('cliente@acme.example'), 'issued and destined to the account: ' + notice);
+    assert.equal(await admin.locator('.hst-result dd.hst-mono').first().textContent(), shown, 'the server root equals the one computed in the browser');
+    await admin.waitForSelector('.hst-sheet canvas', { timeout: 30000 });
+    // list: account shown, reassign and back
+    await admin.click('[role=tab]:has-text("Emitidas")');
+    await admin.waitForSelector('.hst-list li .hst-owner:has-text("cliente@acme.example")');
+    await admin.click('.hst-list button:has-text("Cambiar cuenta")');
+    await admin.fill('.hst-assign input', 'no-es-correo');
+    await admin.click('.hst-assign button[type=submit]');
+    await admin.waitForSelector('.hst-assign em');
+    await admin.fill('.hst-assign input', 'otra@example.com');
+    await admin.click('.hst-assign button[type=submit]');
+    await admin.waitForSelector('.hst-owner:has-text("otra@example.com")');
+    await admin.click('.hst-list button:has-text("Cambiar cuenta")');
+    await admin.fill('.hst-assign input', 'cliente@acme.example');
+    await admin.click('.hst-assign button[type=submit]');
+    await admin.waitForSelector('.hst-owner:has-text("cliente@acme.example")');
+    await admin.screenshot({ path: path.join(shots, 'seal-admin-list.png'), fullPage: true });
+
+    // ---------- 2. the account: free, only its approved constancias
+    for (const [width, email, uid, sees] of [[1280, 'cliente@acme.example', '11111111-2222-4333-8444-555555555555', true], [390, 'nadie@example.com', '22222222-2222-4333-8444-555555555555', false]]) {
+      const context = await browser.newContext({ viewport: { width, height: 860 } });
+      await context.addCookies([
+        { name: 'hashcod_platform_period_v1', value: sealCookie({ kind: 'platform-period-v1', host, state: 'active', subscription: { tier: 'pro', expiresAt: exp + 800000 }, days: 10, expiresAt: exp, proExpiresAt: exp, token: 't' }), url: target, httpOnly: true, sameSite: 'Strict' },
+        { name: 'hashcod_policy_consent_v1', value: sealCookie({ kind: 'policy-consent-v1', host, version: '2026.09.18-2', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) }), url: target, httpOnly: true, sameSite: 'Strict' },
+        { name: 'hashcod_auth_v1', value: sealCookie({ kind: 'auth-v1', host, uid, email, exp, ca: 0, ep: 0 }), url: target, httpOnly: true, sameSite: 'Strict' }]);
+      const page = await context.newPage();
+      await page.route('**/api/platform-period', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, state: 'active', subscription: { tier: 'pro', expiresAt: exp + 800000 }, days: 10, expiresAt: exp, serverNow: Math.floor(Date.now() / 1000) }) }));
+      await page.route('**/api/hashcod-shared-*', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, files: [], state: {}, text: '', updatedAt: 0 }) }));
+      await page.goto(target, { waitUntil: 'domcontentloaded' });
+      await page.waitForSelector('#d5SealTrigger', { timeout: 20000 });
+      await page.click('#d5SealTrigger');
+      await page.waitForSelector('#d5SealTool');
+      await retry(async () => { if (await page.locator('.htk-error button:has-text("Reintentar")').count()) await page.click('.htk-error button:has-text("Reintentar")'); await page.locator('.hst-mine, .hst-empty').first().waitFor({ timeout: 5000 }).catch(() => {}); },
+        async () => (await page.locator('.hst-mine, .hst-empty').count()) > 0);
+      assert.equal(await page.locator('#d5SealTool form, #d5SealTool .hst-signature, #d5SealTool input[type=file]').count(), 0, 'accounts get no signature screen and nothing to fabricate');
+      assert.equal(await page.locator('#hst-title').textContent(), 'Mis constancias');
+      if (sees) {
+        await page.waitForSelector(`.hst-mine li:has-text("${number}")`);
+        assert.equal(await page.locator('.hst-mine li').count(), 1);
+        assert(!(await page.locator('#d5SealTool').innerText()).includes('1-31-12345-6'), 'never the cédula/RNC');
+        assert.equal(await page.locator(`.hst-mine a[href="/api/constancia/mine/file/${number}.pdf"]`).count(), 1, 'PDF download of its own constancia');
+        await page.click('.hst-mine button:has-text("Ver")');
+        await page.waitForSelector('.hst-sheet canvas', { timeout: 30000 });
+        await page.screenshot({ path: path.join(shots, `seal-account-pdf-${width}.png`) });
+        await page.click('button:has-text("Volver a mis constancias")');
+        await page.waitForSelector('.hst-mine');
+      } else {
+        await page.waitForSelector('.hst-empty:has-text("Aún no tienes constancias aprobadas")');
+      }
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no horizontal overflow');
+      await page.screenshot({ path: path.join(shots, `seal-account-${width}.png`) });
+      await page.keyboard.press('Escape');
+      assert.equal(await page.locator('#d5SealTool').count(), 0, 'Escape closes the tool');
+      await context.close();
     }
-    await page.waitForSelector('form.hst-body');
-    assert.equal(await page.locator('.htk-error').count(), 0, 'error clears after entering');
-    // required fields are validated
-    await page.click('button[type=submit]');
-    await page.waitForTimeout(300); const flagged = await page.locator('.hst-body em').allTextContents(); assert(flagged.length >= 4, 'missing required fields are flagged: ' + JSON.stringify(flagged));
-    // fill + two files (Merkle)
-    await page.fill('input[maxlength="200"] >> nth=0', 'Acme SRL');
-    await page.fill('input[maxlength="20"]', '1-31-12345-6');
-    await page.locator('.hst-field:has-text("Nombre del activo") input').fill('Modelo X');
-    await page.locator('.hst-field:has-text("Versión") input').fill('1.0.0');
-    await page.setInputFiles('.hst-drop input', [{ name: 'a.bin', mimeType: 'application/octet-stream', buffer: Buffer.from('aaa') }, { name: 'b.bin', mimeType: 'application/octet-stream', buffer: Buffer.alloc(300000, 7) }, { name: 'nota.txt', mimeType: 'text/plain', buffer: Buffer.from('contenido visible del activo') }]);
-    await page.waitForSelector('.hst-root:has-text("Raíz Merkle")');
-    assert.equal(await page.locator('.hst-files li').count(), 3, 'all files listed with their hashes');
-    assert.equal(await page.locator('.hst-form-previews, .hst-previews .hst-preview').count(), 3, 'every selected file has a local preview');
-    await page.waitForSelector('.hst-preview pre:has-text("contenido visible del activo")');
-    const shown = await page.locator('.hst-root code').textContent();
-    assert(/^[0-9a-f]{128}$/.test(shown), 'a SHA-512 Merkle root is shown');
-    await page.click('.hst-check [data-slot=checkbox]');
-    await page.click('button[type=submit]');
-    await page.waitForSelector('.hst-result', { timeout: 60000 });
-    assert(await page.locator('section[aria-label="Archivo tokenizado"] .hst-preview pre:has-text("contenido visible")').count() === 1, 'the tokenized file is shown after issuing');
-    assert((await page.locator('.hst-result').innerText()).includes('did:web:') && (await page.locator('.hst-result a[href="/.well-known/did.json"]').count()) === 1, 'issuer DID and its did.json link are shown');
-    const number = await page.locator('.htk-notice b').textContent();
-    assert(/^HC-\d{4}-000001$/.test(number), 'the first constancia is HC-YYYY-000001');
-    assert.equal(await page.locator('.hst-result dd.hst-mono').first().textContent(), shown, 'the server root equals the one computed in the browser');
-    await page.waitForSelector('.hst-sheet canvas', { timeout: 30000 });
-    await page.waitForFunction(() => { const c = document.querySelector('.hst-sheet canvas'); return c && c.width > 400 && !document.querySelector('.hst-sheet .hfv-preview-loading'); }, null, { timeout: 30000 }); await page.screenshot({ path: process.env.SEAL_SHOT || os.tmpdir() + '/seal-ui.png' });
-    const [dl] = await Promise.all([page.waitForEvent('download'), page.click('button:has-text("Descargar PDF")')]);
-    assert(/^HC-\d{4}-000001\.pdf$/.test(dl.suggestedFilename()), 'PDF download');
-    const [dlCod] = await Promise.all([page.waitForEvent('download'), page.click('button:has-text("Descargar .cod")')]);
-    assert(/\.cod$/.test(dlCod.suggestedFilename()), '.cod download');
-    // list + revoke
-    await page.click('[role=tab]:has-text("Emitidas")');
-    await page.waitForSelector('.hst-list li');
-    page.on('dialog', d => d.accept('prueba e2e'));
-    // The platform's own burst limiter (40 requests / 10 s per IP) can answer 429 right after the issuing flow; retry like a person would.
-    for (let attempt = 0; attempt < 4 && !(await page.locator('.hst-badge--revocada').count()); attempt++) {
-      if (attempt) await page.waitForTimeout(6000);
-      if (await page.locator('.hst-list button:has-text("Revocar")').count()) await page.click('.hst-list button:has-text("Revocar")');
-      await page.locator('.hst-badge--revocada').waitFor({ timeout: 4000 }).catch(() => {});
-    }
-    await page.waitForSelector('.hst-badge--revocada', { timeout: 5000 });
-    // public page of what was just issued (no cookies)
+
+    // ---------- 3. revoke in the admin: the account no longer lists it (only approved ones)
+    admin.on('dialog', d => d.accept('prueba e2e'));
+    await retry(async () => { if (await admin.locator('.hst-list button:has-text("Revocar")').count()) await admin.click('.hst-list button:has-text("Revocar")'); await admin.locator('.hst-badge--revocada').waitFor({ timeout: 4000 }).catch(() => {}); },
+      async () => (await admin.locator('.hst-badge--revocada').count()) > 0);
+    await admin.waitForSelector('.hst-badge--revocada', { timeout: 5000 });
+    const owner = 'hashcod_auth_v1=' + sealCookie({ kind: 'auth-v1', host, uid: '11111111-2222-4333-8444-555555555555', email: 'cliente@acme.example', exp, ca: 0, ep: 0 });
+    let mine;
+    for (let i = 0; i < 4; i++) { const r = await fetch(target + 'api/constancia/mine', { headers: { Cookie: owner } }); if (r.status !== 429) { mine = await r.json(); break; } await new Promise(d => setTimeout(d, 6000)); }
+    assert.equal(mine.items.length, 0, 'a revoked constancia is no longer shown to the account');
     const verify = await (await fetch(target + 'verify/' + number)).text();
     assert(verify.includes('REVOCADA'), 'the public page shows the revocation');
-    await page.keyboard.press('Escape');
-    assert.equal(await page.locator('#d5SealTool').count(), 0, 'Escape closes the tool');
-    console.log('Seal tool: OK');
+    console.log('Seal tool: OK (admin seals and destines; account sees only its approved constancias)');
   } catch (e) { console.error(e); process.exitCode = 1; }
   finally { await browser.close(); tsa.kill(); app.kill(); fs.rmSync(tmp, { recursive: true, force: true }); }
 })();

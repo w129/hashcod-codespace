@@ -2,13 +2,16 @@
 /**
  * Constancia tool API and public verification surfaces.
  *
- *   Tool (Pro period via the /api guard + signature gate cookie):
- *     GET  /api/constancia/status          configuration + whether the tool is unlocked
- *     POST /api/constancia/unlock          {signature}   -> sets the gate cookie
- *     POST /api/constancia/seal            JSON fields (see constanciaValidateInput); the asset only arrives as hex digests
- *     GET  /api/constancia/list            issued constancias (never the cédula/RNC)
+ *   Accounts (signed-in account; no signature, no period):
+ *     GET  /api/constancia/mine            the approved (vigente) constancias the administrator assigned to this account
+ *     GET  /api/constancia/mine/file/{N}.pdf|.cod   only for a constancia of this account
+ *   Administrator only (admin dashboard > Negocio > Constancias; adminCredentialAuthorized()):
+ *     GET  /api/constancia/status          configuration
+ *     POST /api/constancia/seal            JSON fields (see constanciaValidateInput) + ownerEmail; the asset only arrives as hex digests
+ *     GET  /api/constancia/list            issued constancias with their account (never the cédula/RNC)
  *     GET  /api/constancia/file/{N}.pdf|.cod
  *     POST /api/constancia/revoke          {number, reason}
+ *     POST /api/constancia/assign          {number, ownerEmail}  (re)assigns a constancia to an account
  *   Public (no Pro period, no gate; router.php lets these through):
  *     GET  /api/constancia/public/{N}      verification result as JSON ( ?h=<32 hex> compares the QR fingerprint )
  *     GET  /api/constancia/public/{N}.cod  the .cod package (public constancias only)
@@ -17,8 +20,6 @@
 require_once __DIR__ . '/constancia-lib.php';
 if (!function_exists('mldsaSeal')) require_once __DIR__ . '/mldsa-access.php';
 
-const CONSTANCIA_GATE_COOKIE = 'hashcod_seal_access_v1';
-const CONSTANCIA_GATE_TTL = 1800;
 
 function constanciaJson(array $payload, int $code = 200): void {
     http_response_code($code);
@@ -31,23 +32,68 @@ function constanciaJson(array $payload, int $code = 200): void {
     if (!empty($GLOBALS['HASHCOD_AFTER']) && function_exists('hashcodFinishResponse')) hashcodFinishResponse();
 }
 
-function constanciaGateOpen(): bool {
-    $d = mldsaOpen((string)($_COOKIE[CONSTANCIA_GATE_COOKIE] ?? ''));
-    return is_array($d) && ($d['kind'] ?? '') === 'seal-access-v1' && (int)($d['exp'] ?? 0) > time()
-        && hash_equals((string)($d['host'] ?? ''), mldsaHost()) && hash_equals((string)($d['ua'] ?? ''), mldsaUa());
-}
-
-function constanciaClientHash(): string {
-    $ip = function_exists('securityClientIp') ? (string)securityClientIp() : (string)($_SERVER['REMOTE_ADDR'] ?? '');
-    return hash('sha256', 'seal-unlock|' . $ip);
-}
-
 function constanciaBody(int $max = 2097152): ?array {
     if (!str_starts_with(strtolower((string)($_SERVER['CONTENT_TYPE'] ?? '')), 'application/json')) return null; // forces a CORS preflight cross-origin
     $raw = file_get_contents('php://input', false, null, 0, $max + 1);
     if (!is_string($raw) || strlen($raw) > $max) return null;
     $data = json_decode($raw, true);
     return is_array($data) ? $data : null;
+}
+
+/* ---------- account ownership (which account a constancia belongs to; set by the administrator) ---------- */
+
+function constanciaOwnersEnsure(PDO $pdo): void {
+    static $done = false;
+    if ($done) return;
+    $pdo->exec('CREATE TABLE IF NOT EXISTS constancia_owners (number TEXT PRIMARY KEY, owner_email TEXT NOT NULL, owner_uid TEXT, assigned_at BIGINT NOT NULL)');
+    $done = true;
+}
+
+/** The platform account for an e-mail: ['email','uid'|null] or an error string. Unknown accounts are refused when the account service answers. */
+function constanciaResolveAccount(string $email): array|string {
+    $email = strtolower(trim($email));
+    if ($email === '' || strlen($email) > 254 || !filter_var($email, FILTER_VALIDATE_EMAIL)) return 'Escribe el correo de la cuenta destinataria.';
+    $uid = null;
+    if (is_file(__DIR__ . '/admin-stats-lib.php')) {
+        require_once __DIR__ . '/admin-stats-lib.php';
+        $fetched = function_exists('adminStatsFetchUsers') ? adminStatsFetchUsers() : null;
+        if ($fetched !== null) {
+            foreach ($fetched[0] as $user) {
+                if (strtolower(trim((string)($user['email'] ?? ''))) === $email) { $uid = (string)($user['id'] ?? ''); break; }
+            }
+            if (!$uid) return 'No hay ninguna cuenta con el correo ' . $email . '.';
+        }
+    }
+    return ['email' => $email, 'uid' => $uid ?: null];
+}
+
+function constanciaAssignOwner(PDO $pdo, string $number, array $account): void {
+    constanciaOwnersEnsure($pdo);
+    $pdo->prepare('INSERT INTO constancia_owners (number, owner_email, owner_uid, assigned_at) VALUES (?,?,?,?)
+        ON CONFLICT (number) DO UPDATE SET owner_email = excluded.owner_email, owner_uid = excluded.owner_uid, assigned_at = excluded.assigned_at')
+        ->execute([$number, $account['email'], $account['uid'], time()]);
+}
+
+/** Approved constancias of the signed-in account (by account id, or by its e-mail when assigned before the id was known). */
+function constanciaForAccount(PDO $pdo, string $uid, string $email, ?string $number = null): array {
+    constanciaOwnersEnsure($pdo);
+    $sql = 'SELECT c.number, c.holder_name, c.asset_name, c.asset_type, c.version, c.visibility, c.status, c.tsa_gen_time, c.fingerprint, o.assigned_at
+        FROM constancias c JOIN constancia_owners o ON o.number = c.number
+        WHERE c.status = \'vigente\' AND (o.owner_uid = ? OR (o.owner_uid IS NULL AND o.owner_email = ?))' . ($number !== null ? ' AND c.number = ?' : '') . ' ORDER BY o.assigned_at DESC LIMIT 200';
+    $st = $pdo->prepare($sql);
+    $st->execute($number !== null ? [$uid, strtolower($email), $number] : [$uid, strtolower($email)]);
+    return $st->fetchAll();
+}
+
+function constanciaSendFile(array $row, string $ext): void {
+    try { $bytes = $ext === 'pdf' ? constanciaStoredPdf($row) : (string)$row['cod']; }
+    catch (Throwable) { constanciaJson(['ok' => false, 'error' => 'No se pudo generar el PDF.'], 500); return; }
+    header('Content-Type: ' . ($ext === 'pdf' ? 'application/pdf' : 'application/octet-stream'));
+    header('Content-Disposition: ' . (isset($_GET['inline']) && $ext === 'pdf' ? 'inline' : 'attachment') . '; filename="' . $row['number'] . '.' . $ext . '"');
+    header('Content-Length: ' . strlen($bytes));
+    header('Cache-Control: private, no-store');
+    header('X-Content-Type-Options: nosniff');
+    echo $bytes;
 }
 
 function constanciaRowByNumber(PDO $pdo, string $number): ?array {
@@ -121,40 +167,58 @@ function constanciaHandleApi($uri): bool {
         return true;
     }
 
-    // ----- tool
+    // ----- account: free for any signed-in account (no signature); only the approved constancias assigned to it
+    if ($path === 'mine' || str_starts_with($path, 'mine/')) {
+        if ($method !== 'GET') { constanciaJson(['ok' => false, 'error' => 'Método no permitido'], 405); return true; }
+        require_once __DIR__ . '/platform-auth-lib.php';
+        $session = hashcodAuthSession();
+        if ($session === null) { constanciaJson(['ok' => false, 'code' => 'signin_required', 'error' => 'Inicia sesión con tu cuenta para ver tus constancias.'], 401); return true; }
+        $pdo = constanciaDb();
+        if ($path === 'mine') {
+            $items = array_map(static fn(array $row): array => $row + ['verifyUrl' => constanciaVerifyUrl($row['number'], $row['fingerprint'])],
+                constanciaForAccount($pdo, (string)$session['uid'], (string)$session['email']));
+            constanciaJson(['ok' => true, 'items' => $items]);
+            return true;
+        }
+        if (preg_match('#^mine/file/(HC-\d{4}-\d{6})\.(pdf|cod)$#', $path, $m) && constanciaForAccount($pdo, (string)$session['uid'], (string)$session['email'], $m[1])) {
+            constanciaSendFile(constanciaRowByNumber($pdo, $m[1]), $m[2]);
+            return true;
+        }
+        constanciaJson(['ok' => false, 'error' => 'Constancia no encontrada'], 404);
+        return true;
+    }
+
+    // ----- everything else (sealing, fabrication, list, revoke, assign) exists only in the admin dashboard
+    require_once __DIR__ . '/admin-device.php';
+    if (!adminCredentialAuthorized()) { constanciaJson(['ok' => false, 'code' => 'admin_required', 'error' => 'El sellado de constancias solo está disponible en el panel de administración.'], 403); return true; }
+
     if ($path === 'status' && $method === 'GET') {
-        constanciaJson(['ok' => true, 'unlocked' => constanciaGateOpen(),
-            'configured' => ['gate' => count(constanciaAllowedSignatureHashes()) > 0, 'issuer' => constanciaIssuerKeypair() !== null, 'tsa' => constanciaTsaUrl() !== ''] + constanciaCapabilities(),
+        constanciaJson(['ok' => true, 'unlocked' => true,
+            'configured' => ['issuer' => constanciaIssuerKeypair() !== null, 'tsa' => constanciaTsaUrl() !== ''] + constanciaCapabilities(),
             'issuerDid' => constanciaIssuerDid(), 'domain' => constanciaDomain(), 'mirror' => constanciaMirrorReady(), 'autoKey' => !constanciaEnvSeedConfigured(), 'didUrl' => 'https://' . constanciaDomain() . '/.well-known/did.json', 'didHostMatches' => strtolower((string)preg_replace('/:\d+$/', '', (string)($_SERVER['HTTP_HOST'] ?? ''))) === constanciaDomain(), 'keyId' => constanciaKeyId(), 'declaration' => CONSTANCIA_DECLARATION, 'template' => CONSTANCIA_TEMPLATE_VERSION,
             'assetTypes' => CONSTANCIA_ASSET_TYPES, 'aiUse' => CONSTANCIA_AI_USE]);
         return true;
     }
-    if ($path === 'unlock' && $method === 'POST') {
-        $pdo = constanciaDb();
-        $pdo->prepare('DELETE FROM unlock_attempts WHERE at < ?')->execute([time() - 600]);
-        $st = $pdo->prepare('SELECT COUNT(*) FROM unlock_attempts WHERE ip_hash = ?');
-        $st->execute([constanciaClientHash()]);
-        if ((int)$st->fetchColumn() >= 8) { constanciaJson(['ok' => false, 'error' => 'Demasiados intentos. Espera unos minutos.', 'code' => 'rate_limited'], 429); return true; }
+    if ($path === 'assign' && $method === 'POST') {
         $body = constanciaBody(65536);
-        if ($body === null) { constanciaJson(['ok' => false, 'error' => 'Solicitud no válida.'], 400); return true; }
-        if (!count(constanciaAllowedSignatureHashes())) { constanciaJson(['ok' => false, 'error' => 'La herramienta no tiene firmas autorizadas configuradas.', 'code' => 'gate_not_configured'], 503); return true; }
-        if (!constanciaSignatureAllowed((string)($body['signature'] ?? ''))) {
-            $pdo->prepare('INSERT INTO unlock_attempts (ip_hash, at) VALUES (?,?)')->execute([constanciaClientHash(), time()]);
-            constanciaJson(['ok' => false, 'error' => 'La firma no es válida.', 'code' => 'bad_signature'], 403);
-            return true;
-        }
-        $exp = time() + CONSTANCIA_GATE_TTL;
-        mldsaCookie(CONSTANCIA_GATE_COOKIE, mldsaSeal(['kind' => 'seal-access-v1', 'exp' => $exp, 'host' => mldsaHost(), 'ua' => mldsaUa(), 'sid' => bin2hex(random_bytes(8))]), $exp);
-        constanciaJson(['ok' => true, 'expiresAt' => $exp]);
+        $number = (string)($body['number'] ?? '');
+        if ($body === null || !preg_match('/^HC-\d{4}-\d{6}$/', $number)) { constanciaJson(['ok' => false, 'error' => 'Constancia no válida.'], 422); return true; }
+        $pdo = constanciaDb();
+        if (!constanciaRowByNumber($pdo, $number)) { constanciaJson(['ok' => false, 'error' => 'Constancia no encontrada'], 404); return true; }
+        $account = constanciaResolveAccount((string)($body['ownerEmail'] ?? ''));
+        if (is_string($account)) { constanciaJson(['ok' => false, 'code' => 'owner_invalid', 'error' => $account], 422); return true; }
+        constanciaAssignOwner($pdo, $number, $account);
+        error_log('[constancia] ' . $number . ' assigned to account ' . ($account['uid'] ?? 'email-only'));
+        constanciaJson(['ok' => true, 'number' => $number, 'ownerEmail' => $account['email'], 'ownerLinked' => $account['uid'] !== null]);
         return true;
     }
-
-    // everything below needs the gate
-    if (!constanciaGateOpen()) { constanciaJson(['ok' => false, 'error' => 'Introduce la firma para usar esta herramienta.', 'code' => 'locked'], 401); return true; }
-
     if ($path === 'seal' && $method === 'POST') {
         $body = constanciaBody();
         if ($body === null) { constanciaJson(['ok' => false, 'error' => 'Solicitud no válida.'], 400); return true; }
+        // The account the constancia is destined to: checked before anything is signed, so a typo spends no number.
+        $owner = constanciaResolveAccount((string)($body['ownerEmail'] ?? ''));
+        if (is_string($owner)) { constanciaJson(['ok' => false, 'error' => 'Revisa los campos marcados.', 'code' => 'invalid', 'fields' => ['ownerEmail' => $owner]], 422); return true; }
+        unset($body['ownerEmail']);
         try {
             $result = constanciaSeal($body);
         } catch (InvalidArgumentException $e) {
@@ -172,29 +236,25 @@ function constanciaHandleApi($uri): bool {
             constanciaJson(['ok' => false, 'error' => 'No se pudo emitir la constancia.', 'code' => 'internal'], 500);
             return true;
         }
+        constanciaAssignOwner(constanciaDb(), $result['number'], $owner);
         $row = constanciaRowByNumber(constanciaDb(), $result['number']);
         $pdfReady = false;
         try { constanciaStoredPdf($row); $pdfReady = true; } catch (Throwable) { /* the PDF can be regenerated on download */ }
         constanciaJson(['ok' => true, 'number' => $result['number'], 'fingerprint' => $result['fingerprint'], 'digest' => $result['digest'], 'merkleRoot' => $result['merkleRoot'], 'genTimeUtc' => gmdate('Y-m-d H:i:s', strtotime($result['genTime'])) . ' UTC', 'genTimeAst' => constanciaAstTime($result['genTime']),
-            'verifyUrl' => constanciaVerifyUrl($result['number']), 'pdfReady' => $pdfReady], 201);
+            'verifyUrl' => constanciaVerifyUrl($result['number']), 'pdfReady' => $pdfReady, 'ownerEmail' => $owner['email']], 201);
         return true;
     }
     if ($path === 'list' && $method === 'GET') {
-        $rows = constanciaDb()->query('SELECT number, holder_name, asset_name, asset_type, version, visibility, status, tsa_gen_time, revoked_at FROM constancias ORDER BY seq DESC, year DESC LIMIT 200')->fetchAll();
+        $pdo = constanciaDb();
+        constanciaOwnersEnsure($pdo);
+        $rows = $pdo->query('SELECT c.number, c.holder_name, c.asset_name, c.asset_type, c.version, c.visibility, c.status, c.tsa_gen_time, c.revoked_at, o.owner_email FROM constancias c LEFT JOIN constancia_owners o ON o.number = c.number ORDER BY c.year DESC, c.seq DESC LIMIT 200')->fetchAll();
         constanciaJson(['ok' => true, 'items' => $rows]);
         return true;
     }
     if (preg_match('#^file/(HC-\d{4}-\d{6})\.(pdf|cod)$#', $path, $m) && $method === 'GET') {
         $row = constanciaRowByNumber(constanciaDb(), $m[1]);
         if (!$row) { constanciaJson(['ok' => false, 'error' => 'Constancia no encontrada'], 404); return true; }
-        try { $bytes = $m[2] === 'pdf' ? constanciaStoredPdf($row) : (string)$row['cod']; }
-        catch (Throwable) { constanciaJson(['ok' => false, 'error' => 'No se pudo generar el PDF.'], 500); return true; }
-        header('Content-Type: ' . ($m[2] === 'pdf' ? 'application/pdf' : 'application/octet-stream'));
-        header('Content-Disposition: ' . (isset($_GET['inline']) && $m[2] === 'pdf' ? 'inline' : 'attachment') . '; filename="' . $row['number'] . '.' . $m[2] . '"');
-        header('Content-Length: ' . strlen($bytes));
-        header('Cache-Control: private, no-store');
-        header('X-Content-Type-Options: nosniff');
-        echo $bytes;
+        constanciaSendFile($row, $m[2]);
         return true;
     }
     if ($path === 'revoke' && $method === 'POST') {

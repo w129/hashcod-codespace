@@ -43,3 +43,28 @@
 .hst-preview > p { margin: 0; padding: 14px 10px; }
 .hst-preview figcaption { padding: 8px 10px; font-size: 12px; border-top: 1px solid #ededed; overflow-wrap: anywhere; }
 .hst-h { margin: 12px 0 8px; font-size: 14px; }
+/* Accounts: "Mis constancias" (approved only) */
+.hst-mine li { align-items: center; }
+.hst-mine-main { display: grid; gap: 2px; min-width: 0; }
+.hst-mine-main > b { font-size: 13.5px; letter-spacing: -.01em; }
+.hst-mine-main .hst-badge { justify-self: start; }
+.hst-mine-asset { font-weight: 500; overflow-wrap: anywhere; }
+.hst-mine-main small { color: #858585; font-size: 11.5px; }
+.hst-actions--start { justify-content: flex-start; }
+.hst-empty { display: grid; gap: 4px; place-items: center; padding: 36px 16px; border: 1px dashed #e2e2e2; border-radius: 12px; text-align: center; }
+.hst-empty b { font-size: 14px; }
+.hst-empty p { margin: 0; max-width: 46ch; }
+.hst-list--skeleton li { height: 64px; background: linear-gradient(90deg, #f5f5f5, #fafafa, #f5f5f5); background-size: 200% 100%; animation: hst-shimmer 1.2s linear infinite; border-color: #f0f0f0; }
+.hst-list--skeleton li span { display: none; }
+@keyframes hst-shimmer { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .hst-list--skeleton li { animation: none; } }
+/* Admin: destination account */
+.hst-owner { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; padding: 2px 8px; border-radius: 999px; background: #f2f6ff; color: #2a4a8a; font-size: 11.5px; overflow-wrap: anywhere; }
+.hst-owner--none { background: #fff6e8; color: #9a6418; }
+.hst-assign { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+.hst-assign input { min-width: 0; flex: 1 1 220px; min-height: 34px; padding: 6px 10px; border: 1px solid #e5e5e5; border-radius: 8px; background: #fafafa; font: inherit; }
+.hst-assign input:focus-visible { outline: 2px solid #278b56; outline-offset: 1px; }
+.hst-assign em { flex-basis: 100%; color: #b3261e; font-style: normal; font-size: 12px; }
+.hst--admin { max-height: none; }
+@media (max-width: 600px) { .hst-mine .hst-actions { width: 100%; } .hst-mine .hst-actions > * { flex: 1 1 auto; } }
+.hst a.htk-button { display: inline-flex; align-items: center; text-decoration: none; color: #303030; } .hst a.htk-button--primary { color: #fff; }

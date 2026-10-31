@@ -1,6 +1,12 @@
 # Revisión privada de solicitudes
 
-El segundo botón de Hatch abre el chat con el SVG proporcionado y la tarjeta de conversación de 288px. El usuario selecciona una solicitud de su sesión, acepta el procesamiento por Anthropic, fija un presupuesto y aporta su API key. La validación GET del modelo no genera una respuesta de IA. WhatsApp enlaza con DIKTATCART después de verificar un certificado válido.
+> **Solo administrador (2026-10-31).** La revisión ya no es un botón en cada cuenta: vive en el panel de
+> administración, **Negocio › Revisar solicitudes** (`center-empty-state-build/admin/ReviewRequestsView.jsx`),
+> que abre el mismo chat. `/api/hashcod-review` exige además una sesión de administrador autorizada
+> (`adminCredentialAuthorized()`, la misma del panel) para listar, iniciar, conversar, dictaminar y revocar;
+> una cuenta normal recibe 403 `admin_required`. Los endpoints públicos `verify` y `revoked` no cambian.
+
+El chat se abre desde el panel de administración con el SVG proporcionado y la tarjeta de conversación de 288px. El usuario selecciona una solicitud de su sesión, acepta el procesamiento por Anthropic, fija un presupuesto y aporta su API key. La validación GET del modelo no genera una respuesta de IA. WhatsApp enlaza con DIKTATCART después de verificar un certificado válido.
 
 ## Autorización y persistencia
 

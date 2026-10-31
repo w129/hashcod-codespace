@@ -278,3 +278,16 @@ a.hadm-btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
 .hfgv-bar { width: 100%; }
 .hfgv-countdown-text { font: 600 11.5px/1 'IBM Plex Mono', ui-monospace, monospace; color: var(--hadm-ink-3); }
 .hfgv-algo { margin-top: 14px; }
+
+/* Negocio > Revisar solicitudes */
+.hadm-review { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 16px; max-width: 760px; }
+.hadm-review-head { display: flex; align-items: flex-start; gap: 14px; }
+.hadm-review-mark { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 12px; background: var(--hadm-brand); color: #fff; }
+.hadm-review-mark svg { width: 26px; height: 26px; }
+.hadm-review-title { margin: 0 0 4px; font-size: 17px; font-weight: 600; letter-spacing: -.02em; color: var(--hadm-ink); }
+.hadm-review-points { margin: 0; padding: 0 0 0 18px; display: grid; gap: 6px; color: var(--hadm-ink-2); font-size: 13px; }
+.hadm-card.hadm-review .hadm-review-open { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px 0 12px; border: 1px solid var(--hadm-brand); border-radius: 10px; background: var(--hadm-brand); color: #fff !important; font: inherit; font-weight: 600; cursor: pointer; }
+.hadm-card.hadm-review .hadm-review-open:hover { background: #2c2c2a; }
+.hadm-card.hadm-review .hadm-review-open:focus-visible { outline: 2px solid var(--hadm-brand); outline-offset: 2px; }
+.hadm-card.hadm-review .hadm-review-open svg { fill: currentColor; color: #fff;  width: 20px; height: 20px; }
+@media (max-width: 600px) { .hadm-review-open { align-self: stretch; justify-content: center; min-height: 44px; } }

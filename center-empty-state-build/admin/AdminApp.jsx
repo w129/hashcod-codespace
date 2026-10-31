@@ -9,6 +9,7 @@ import SessionsView from './SessionsView';
 import InvitationsView from './InvitationsView';
 import SubscriptionsView from './SubscriptionsView';
 import AiRequestsView from './AiRequestsView';
+import ReviewRequestsView from './ReviewRequestsView';
 import FactoryGateView from './FactoryGateView';
 import { AreaSpark, MultiLine } from './charts';
 import './admin.css';
@@ -27,7 +28,7 @@ const MENU = [
   { id: 'panel', label: 'Panel', current: true },
   { id: 'secciones', group: 'SECCIONES' },
   { id: 'usuarios', label: 'Usuarios', children: [{ label: 'Cuentas', view: 'cuentas' }, { label: 'Sesiones', view: 'sesiones' }, { label: 'Invitaciones', view: 'invitaciones' }] },
-  { id: 'negocio', label: 'Negocio', children: [{ label: 'Suscripciones', view: 'suscripciones' }, { label: 'Solicitudes de IA', view: 'solicitudes-ia' }] },
+  { id: 'negocio', label: 'Negocio', children: [{ label: 'Suscripciones', view: 'suscripciones' }, { label: 'Solicitudes de IA', view: 'solicitudes-ia' }, { label: 'Revisar solicitudes', view: 'revisar-solicitudes' }] },
   { id: 'seguridad', label: 'Seguridad', children: [{ label: 'Entrada de la Fábrica HIN', view: 'fabrica-hin' }, { label: 'Entradas de administrador' }, { label: 'Registro de actividad' }] },
 ];
 const PROVIDER_LABEL = { email: 'Correo y contraseña', github: 'GitHub', google: 'Google', discord: 'Discord' };
@@ -215,7 +216,7 @@ function Dashboard({ stats }) {
   </div>;
 }
 
-const VIEWS = ['cuentas', 'sesiones', 'suscripciones', 'solicitudes-ia', 'fabrica-hin'];
+const VIEWS = ['cuentas', 'sesiones', 'invitaciones', 'suscripciones', 'solicitudes-ia', 'revisar-solicitudes', 'fabrica-hin'];
 const viewFromHash = () => { const v = window.location.hash.slice(1); return VIEWS.includes(v) ? v : 'panel'; };
 
 export default function AdminApp() {
@@ -234,6 +235,7 @@ export default function AdminApp() {
         : view === 'invitaciones' ? <InvitationsView />
         : view === 'suscripciones' ? <SubscriptionsView />
         : view === 'solicitudes-ia' ? <AiRequestsView />
+        : view === 'revisar-solicitudes' ? <ReviewRequestsView />
         : view === 'fabrica-hin' ? <FactoryGateView />
         : state.data ? <Dashboard stats={state.data} />
         : <div className="hadm-grid"><Card className="hadm-state" title={state.status === 'error' ? 'No se pudieron cargar las estadísticas' : 'Cargando estadísticas…'}>

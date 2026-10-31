@@ -79,6 +79,21 @@ hsendDelete($mc, $mm);
 check(!is_file(hsendPartFile($mc, 0, 0)) && !is_file(hsendPartFile($mc, 0, 2)), 'delete removes every part');
 foreach ([$c0, $c1, $c2] as $f) @unlink($f);
 
+// Package note: editable after upload, revision-checked, cleaned.
+$n = hsendCreate([['name' => 'n.txt', 'size' => 0]], 'Hola', '');
+$nc = $n['code']; $nm = hsendMetaRead($nc);
+check(hsendPublicView($nc, $nm)['noteRevision'] === 1, 'a message given at creation is note revision 1');
+$set = hsendSetNote($nc, $nm, "# Título\r\n\r\nLínea con **negrita**\x07\n\n\n\n\nfin", 1);
+check($set['ok'] && $set['meta']['note'] === "# Título\n\nLínea con **negrita**\n\n\nfin", 'note keeps Markdown and line breaks, drops control chars and extra blank lines');
+check($set['meta']['noteRevision'] === 2 && $set['meta']['noteUpdatedAt'] > 0, 'revision and timestamp advance');
+$stale = hsendSetNote($nc, $set['meta'], 'otra', 1);
+check(!$stale['ok'] && $stale['code'] === 'stale_note' && $stale['noteRevision'] === 2, 'a stale revision is refused with the current note');
+check(!hsendSetNote($nc, $set['meta'], str_repeat('x', HSEND_MAX_NOTE + 500), 2)['ok'], 'an oversized note is refused');
+$fin = hsendFinish($nc, $set['meta']);
+check($fin['ok'] && hsendSetNote($nc, $fin['meta'], '', 2)['ok'], 'the note can be edited (even cleared) after the package is ready');
+check(hsendPublicView($nc, hsendMetaRead($nc))['note'] === '' && hsendPublicView($nc, hsendMetaRead($nc))['noteRevision'] === 3, 'cleared note is still a new revision');
+hsendDelete($nc);
+
 // Expiry and delete
 $expired = hsendMetaRead($c); $expired['expiresAt'] = time() - 1;
 file_put_contents(hsendMetaFile($c), json_encode($expired));

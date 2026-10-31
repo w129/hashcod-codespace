@@ -18,7 +18,16 @@ code. Same Toolbook access rules as every other tool (Pro, free month or invited
    download. **PDFs** get the *Ver PDF* button (owner-supplied `archivo-pdf` icon) that opens the **PDF
    viewer** on the platform's PDF.js engine: page navigation/jump, zoom, ←/→ keys. Video/audio play
    inline with HTTP Range seeking. Everything downloads with its original name and exact bytes.
-3. The sender sees the download count, can delete the package early, and keeps a "last 24 hours" list
+3. **Package note** (owner-supplied `editar` icon): after (or during) the upload the sender taps
+   *Agregar nota* / *Editar nota* and writes a Markdown note (up to 4 000 characters) in an animated note
+   card: *Escribir* / *Vista previa* tabs (Animate UI Highlight pill), a formatting toolbar (bold, italic,
+   heading, list, task, link, code; Ctrl+B / Ctrl+I, Ctrl+Enter saves), a character counter that turns
+   into a ring near the limit, a saving → saved morph and an unsaved-changes guard. The receiver sees a
+   preview card and *Ver nota* with a green dot while there is a revision they have not read; the package
+   view refreshes every 12 s, so edits arrive live. Notes render through the platform's Control UI
+   Markdown (Streamdown: raw HTML dropped, only http/https/mailto links, external images blocked).
+   Saves are revision-checked: a stale tab gets 409 plus the current note instead of overwriting it.
+4. The sender sees the download count, can delete the package early, and keeps a "last 24 hours" list
    (codes + owner tokens in that browser's `localStorage` only). Packages expire after 24 hours.
 
 ## Backend

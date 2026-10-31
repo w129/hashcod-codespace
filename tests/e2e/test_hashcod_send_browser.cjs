@@ -137,6 +137,25 @@ async function insidePlatform(browser, options) {
     assert.equal(link, `${origin}/#hashcod-send=${code}`);
     if (shots) await desk.page.screenshot({ path: path.join(shots, '3-send-code.png') });
 
+    // Package note: the sender edits it after the upload (the creation message is revision 1).
+    const noteIconD = fs.readFileSync(path.join(root, 'center-empty-state-build/hashcod-send/icons.jsx'), 'utf8').match(/NoteIcon[\s\S]*?<path d="([^"]+)"/)[1];
+    const editNote = dialog.getByRole('button', { name: 'Editar nota' });
+    assert.equal(await editNote.locator('svg path').first().getAttribute('d'), noteIconD, 'note button uses the supplied editar icon');
+    await editNote.click();
+    const editor = desk.page.getByRole('dialog', { name: 'Editar la nota del paquete' });
+    await editor.waitFor();
+    assert.equal(await editor.getByLabel('Texto de la nota').inputValue(), 'Fotos, código y el informe');
+    await editor.getByLabel('Texto de la nota').fill('## Para revisar\n\n- Las fotos están en **paisaje.png**\n- [ ] Abrir el informe');
+    await editor.getByRole('button', { name: 'Vista previa' }).click();
+    await editor.locator('.hsn-rendered h2').filter({ hasText: 'Para revisar' }).waitFor();
+    assert.equal(await editor.locator('.hsn-rendered strong').textContent(), 'paisaje.png', 'Markdown renders in the preview');
+    if (shots) await desk.page.screenshot({ path: path.join(shots, '3b-note-editor.png') });
+    await editor.getByRole('button', { name: 'Guardar cambios' }).click();
+    await editor.getByRole('button', { name: 'Guardada' }).waitFor();
+    await editor.getByRole('button', { name: 'Cerrar nota' }).click();
+    await editor.waitFor({ state: 'detached' });
+    await dialog.locator('.hsn-preview').filter({ hasText: 'Para revisar' }).waitFor();
+
     // Second device: phone-sized, its own cookies.
     const phone = await insidePlatform(browser, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2, acceptDownloads: true });
     await phone.page.goto(link, { waitUntil: 'domcontentloaded' });
@@ -145,10 +164,32 @@ async function insidePlatform(browser, options) {
     await recv.getByRole('heading', { name: `Paquete ${code.slice(0, 3)}-${code.slice(3)}` }).waitFor({ timeout: 15000 });
     assert.equal(await recv.locator('.hsd-tile').count(), 1, 'the image is a tile');
     assert.equal(await recv.locator('.hsd-doc').count(), 6, 'everything else is a document row');
-    assert.equal(await recv.locator('.hsd-note').textContent(), 'Fotos, código y el informe');
+    assert.match(await recv.locator('.hsn-preview').textContent(), /Para revisar/, 'the edited note, not the creation message, is what arrives');
     assert.match(await recv.locator('.hsd-doc').filter({ hasText: 'main.py' }).textContent(), /proyecto\/src/, 'folder path shown');
     if (shots) await phone.page.screenshot({ path: path.join(shots, '4-receive-phone.png') });
     if (shots) { await recv.locator('.hsd-docs').evaluate(el => el.scrollIntoView({ block: 'start' })); await phone.page.screenshot({ path: path.join(shots, '4b-receive-docs.png') }); }
+
+    // The receiver reads the note: preview card, "Ver nota" with the new-note dot, rendered Markdown.
+    await recv.locator('.hsn-preview').filter({ hasText: 'Para revisar' }).waitFor();
+    const readNote = recv.getByRole('button', { name: 'Ver nota (nota nueva)' });
+    assert.equal(await readNote.locator('svg path').first().getAttribute('d'), noteIconD);
+    await readNote.click();
+    const reader = phone.page.getByRole('dialog', { name: 'Nota del paquete' });
+    await reader.locator('h2', { hasText: 'Para revisar' }).waitFor();
+    assert.equal(await reader.locator('input[type=checkbox]').count(), 1, 'task list item rendered');
+    if (shots) await phone.page.screenshot({ path: path.join(shots, '4c-note-reader.png') });
+    await reader.getByRole('button', { name: 'Listo' }).click();
+    await recv.getByRole('button', { name: 'Ver nota', exact: true }).waitFor();
+
+    // A later edit by the sender reaches the open package without reloading.
+    await dialog.getByRole('button', { name: 'Editar nota' }).click();
+    await editor.getByLabel('Texto de la nota').fill('Actualizado: usa la carpeta proyecto.');
+    await editor.getByRole('button', { name: 'Guardar cambios' }).click();
+    await editor.getByRole('button', { name: 'Guardada' }).waitFor();
+    await editor.page().keyboard.press('Escape');
+    await editor.waitFor({ state: 'detached' });
+    await recv.locator('.hsn-preview').filter({ hasText: 'Actualizado: usa la carpeta proyecto.' }).waitFor({ timeout: 20000 });
+    await recv.getByRole('button', { name: 'Ver nota (nota nueva)' }).waitFor();
 
     // Code viewer through the supplied icon button.
     const codeButton = recv.getByRole('button', { name: 'Ver código de config.json' });
@@ -228,7 +269,7 @@ async function insidePlatform(browser, options) {
 
     assert.deepEqual(desk.errors, [], 'no page errors on the sender');
     assert.deepEqual(phone.errors, [], 'no page errors on the receiver');
-    console.log(`OK hashcod-send browser: code ${code}, 7 files incl. folder, 20 MB in resumable chunks with a dropped chunk, code viewer, PDF viewer, range, exact download, wrong code, delete`);
+    console.log(`OK hashcod-send browser: code ${code}, note edited after upload + live on the receiver, 7 files incl. folder, 20 MB in resumable chunks with a dropped chunk, code viewer, PDF viewer, range, exact download, wrong code, delete`);
   } finally {
     await browser?.close();
     server.kill();

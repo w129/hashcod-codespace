@@ -32,7 +32,7 @@ const HSEND_MAX_TOTAL_BYTES = 5 * 1073741824;      // 5 GiB per package
 const HSEND_CHUNK = 8 * 1048576;                   // preferred chunk / stored part size (8 MiB), see hsendChunkSize()
 const HSEND_MAX_NAME = 180;
 const HSEND_MAX_PATH = 240;
-const HSEND_MAX_NOTE = 280;
+const HSEND_MAX_NOTE = 4000;                       // package note (Markdown), editable by the sender after upload
 const HSEND_CODE_VIEW_MAX = 5 * 1048576;           // the code viewer opens files up to 5 MiB
 const HSEND_ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
 const HSEND_CODE_LEN = 6;
@@ -191,7 +191,9 @@ function hsendCreate(array $files, string $note, string $device): array {
         'createdAt' => $now,
         'expiresAt' => $now + HSEND_TTL,
         'ownerHash' => hash('sha256', $ownerToken),
-        'note' => mb_substr(trim(preg_replace('/[\x00-\x1F\x7F]+/u', ' ', $note) ?? ''), 0, HSEND_MAX_NOTE),
+        'note' => hsendCleanNote($note),
+        'noteRevision' => trim($note) === '' ? 0 : 1,
+        'noteUpdatedAt' => trim($note) === '' ? 0 : $now,
         'device' => mb_substr(trim(preg_replace('/[\x00-\x1F\x7F]+/u', ' ', $device) ?? ''), 0, 60),
         'storage' => hsendCloudBlobs() ? 'cloud' : 'local',
         'chunkSize' => hsendChunkSize(),
@@ -285,6 +287,26 @@ function hsendSweepLocal(): void {
     }
 }
 
+/**
+ * Sets the package note (sender only, any time before expiry — also after the upload finished).
+ * Optimistic concurrency: $baseRevision must equal the stored revision, so two tabs editing the same
+ * note never silently overwrite each other; a stale save gets the current note back instead.
+ * Returns ['ok'=>true,'meta'=>...] or ['ok'=>false,'error'=>...,'code'=>'stale_note','note'=>...,'noteRevision'=>int].
+ */
+function hsendSetNote(string $code, array $meta, string $note, int $baseRevision): array {
+    $current = (int)($meta['noteRevision'] ?? ((string)($meta['note'] ?? '') === '' ? 0 : 1));
+    if ($baseRevision !== $current) {
+        return ['ok' => false, 'code' => 'stale_note', 'error' => 'La nota cambió en otra pestaña. Revisa la versión actual antes de guardar.',
+            'note' => (string)($meta['note'] ?? ''), 'noteRevision' => $current];
+    }
+    if (mb_strlen($note) > HSEND_MAX_NOTE + 200) return ['ok' => false, 'error' => 'La nota supera ' . HSEND_MAX_NOTE . ' caracteres.'];
+    $meta['note'] = hsendCleanNote($note);
+    $meta['noteRevision'] = $current + 1;
+    $meta['noteUpdatedAt'] = time();
+    if (!hsendMetaWrite($code, $meta)) return ['ok' => false, 'error' => 'No se pudo guardar la nota.'];
+    return ['ok' => true, 'meta' => $meta];
+}
+
 // ---- reading ---------------------------------------------------------------------------------------
 
 /** Bytes of one stored part (v2), or of the whole file for packages created before chunking (v1). */
@@ -352,7 +374,9 @@ function hsendPublicView(string $code, array $meta): array {
         'status' => $meta['status'],
         'createdAt' => $meta['createdAt'],
         'expiresAt' => $meta['expiresAt'],
-        'note' => $meta['note'],
+        'note' => (string)($meta['note'] ?? ''),
+        'noteRevision' => (int)($meta['noteRevision'] ?? ((string)($meta['note'] ?? '') === '' ? 0 : 1)),
+        'noteUpdatedAt' => (int)($meta['noteUpdatedAt'] ?? ((string)($meta['note'] ?? '') === '' ? 0 : $meta['createdAt'])),
         'device' => $meta['device'],
         'totalBytes' => $meta['totalBytes'],
         'files' => array_map(fn($f) => [
@@ -380,6 +404,15 @@ function hsendCleanPath(string $path): string {
         if ($segment !== '' && $segment !== '..' && $segment !== '.') $segments[] = $segment;
     }
     return mb_substr(implode('/', $segments), 0, HSEND_MAX_PATH);
+}
+
+/** A note keeps its line breaks and tabs; other control characters go, runs of blank lines and the length are capped. */
+function hsendCleanNote(string $note): string {
+    if (!mb_check_encoding($note, 'UTF-8')) return '';
+    $note = str_replace(["\r\n", "\r"], "\n", $note);
+    $note = preg_replace('/[\x00-\x08\x0B-\x1F\x7F]+/u', '', $note) ?? '';
+    $note = preg_replace("/\n{4,}/", "\n\n\n", $note) ?? '';
+    return mb_substr(trim($note), 0, HSEND_MAX_NOTE);
 }
 
 function hsendCleanType(string $type): string {

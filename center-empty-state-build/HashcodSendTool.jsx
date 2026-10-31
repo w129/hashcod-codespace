@@ -8,6 +8,7 @@ import { API, MAX_FILES, MAX_FILE, MAX_TOTAL, UploadAborted, uploadPackage, dele
 import CodeViewer from './hashcod-send/CodeViewer.jsx';
 import PdfViewer from './hashcod-send/PdfViewer.jsx';
 import { CodeViewIcon, PdfViewIcon } from './hashcod-send/icons.jsx';
+import { NoteButton, NotePreview, NoteEditor, NoteReader, noteSeen } from './hashcod-send/notes.jsx';
 import './tokenization.css';
 import './hashcod-send-tool.css';
 
@@ -311,9 +312,17 @@ function SendPanel({ onShowCode }) {
   </div>;
 }
 
+function noteOf(pkg) {
+  return { note: pkg?.note || '', revision: pkg?.noteRevision || 0, updatedAt: pkg?.noteUpdatedAt || 0 };
+}
+
 function SentCard({ entry, onBack }) {
   const [qr, setQr] = useState('');
   const [status, setStatus] = useState({ downloads: 0, gone: false });
+  const [note, setNote] = useState(() => noteOf(entry.package));
+  const [editingNote, setEditingNote] = useState(false);
+  const editingRef = useRef(false);
+  editingRef.current = editingNote;
   const [deleting, setDeleting] = useState(false);
   const now = useNow(30000);
   const link = shareLink(entry.code);
@@ -329,7 +338,10 @@ function SentCard({ entry, onBack }) {
     const poll = async () => {
       try {
         const data = await api(`${API}?action=status&code=${encodeURIComponent(entry.code)}&ownerToken=${encodeURIComponent(entry.ownerToken)}`);
-        if (live) setStatus({ downloads: data.downloads || 0, gone: !!data.gone });
+        if (!live) return;
+        setStatus({ downloads: data.downloads || 0, gone: !!data.gone });
+        // Another tab may have edited the note; never overwrite it under an open editor.
+        if (data.package && !editingRef.current) setNote(noteOf(data.package));
       } catch { /* next poll retries */ }
     };
     poll();
@@ -364,6 +376,14 @@ function SentCard({ entry, onBack }) {
         <figcaption>Escanéalo con el teléfono</figcaption>
       </figure>
     </div>
+    <div className="hsd-note-row">
+      {note.note
+        ? <NotePreview note={note.note} updatedAt={note.updatedAt} onOpen={() => setEditingNote(true)} />
+        : <p className="hsd-muted hsd-note-empty">Agrega una nota con instrucciones o contexto. Quien reciba el paquete la verá, y puedes cambiarla después.</p>}
+      <NoteButton label={note.note ? 'Editar nota' : 'Agregar nota'} onClick={() => setEditingNote(true)} />
+    </div>
+    {editingNote && <NoteEditor entry={entry} initialNote={note.note} initialRevision={note.revision}
+      onSaved={data => setNote({ note: data.note, revision: data.noteRevision, updatedAt: data.noteUpdatedAt })} onClose={() => setEditingNote(false)} />}
     <div className="hsd-stats">
       <div><strong>{entry.count}</strong><span>{entry.count === 1 ? 'archivo' : 'archivos'}</span></div>
       <div><strong>{formatBytes(entry.totalBytes)}</strong><span>en total</span></div>
@@ -453,6 +473,8 @@ function ReceivePanel({ initialCode }) {
   const [state, setState] = useState({ status: 'idle', error: '', pkg: null });
   const [preview, setPreview] = useState(null);
   const [viewer, setViewer] = useState(null);
+  const [readingNote, setReadingNote] = useState(false);
+  const [seenNote, setSeenNote] = useState(0);
   const now = useNow(30000);
   const openedCode = state.pkg?.code;
   const openFile = useCallback(file => {
@@ -468,13 +490,13 @@ function ReceivePanel({ initialCode }) {
     if (!silent) setState(s => ({ ...s, status: 'loading', error: '' }));
     try {
       const data = await api(`${API}?action=open&code=${clean}`);
-      if (shownCode.current !== data.package.code) { setPreview(null); setViewer(null); }
+      if (shownCode.current !== data.package.code) { setPreview(null); setViewer(null); setReadingNote(false); setSeenNote(noteSeen(data.package.code)); }
       shownCode.current = data.package.code;
       setState({ status: 'ready', error: '', pkg: data.package });
     } catch (e) {
       if (silent && e?.status !== 404) return;
       shownCode.current = '';
-      setPreview(null); setViewer(null);
+      setPreview(null); setViewer(null); setReadingNote(false);
       setState({ status: 'error', error: e?.message || 'No se pudo abrir el paquete.', pkg: null });
     }
   }, [code]);
@@ -482,12 +504,15 @@ function ReceivePanel({ initialCode }) {
   useEffect(() => { if (cleanCode(initialCode).length === CODE_LEN) open(initialCode); // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // While the sender is still uploading, refresh until the package is ready.
+  // Refresh in the background: every 3 s while the sender is still uploading, every 12 s afterwards so a
+  // note the sender adds or edits shows up without reopening the package.
+  const pkgCode = state.pkg?.code;
+  const pkgUploading = state.pkg?.status === 'uploading';
   useEffect(() => {
-    if (state.pkg?.status !== 'uploading') return undefined;
-    const id = setInterval(() => { open(state.pkg.code, true); }, 3000);
+    if (!pkgCode) return undefined;
+    const id = setInterval(() => { if (!document.hidden) open(pkgCode, true); }, pkgUploading ? 3000 : 12000);
     return () => clearInterval(id);
-  }, [state.pkg, open]);
+  }, [pkgCode, pkgUploading, open]);
 
   const pkg = state.pkg;
   const ready = pkg?.status === 'ready';
@@ -521,9 +546,12 @@ function ReceivePanel({ initialCode }) {
           <h3 id="hsd-package-title">Paquete {openedCode}</h3>
           <p className="hsd-muted">{pkg.files.length} {pkg.files.length === 1 ? 'archivo' : 'archivos'}, {formatBytes(pkg.totalBytes)}{pkg.device ? `, enviado desde ${pkg.device}` : ''}. Vence en {timeLeft(pkg.expiresAt, now)}.</p>
         </div>
-        {ready && pkg.files.length > 1 && <button type="button" className="htk-button" onClick={downloadAll}>Descargar todo</button>}
+        <div className="hsd-package-actions">
+          {(pkg.note || pkg.noteRevision > 0) && <NoteButton label="Ver nota" fresh={pkg.noteRevision > seenNote} onClick={() => setReadingNote(true)} />}
+          {ready && pkg.files.length > 1 && <button type="button" className="htk-button" onClick={downloadAll}>Descargar todo</button>}
+        </div>
       </header>
-      {pkg.note && <blockquote className="hsd-note">{pkg.note}</blockquote>}
+      {pkg.note && <NotePreview note={pkg.note} updatedAt={pkg.noteUpdatedAt} onOpen={() => setReadingNote(true)} />}
       {!ready && <div className="hsd-waiting" role="status">
         <p>Quien envía todavía está subiendo: {uploadedCount} de {pkg.files.length} archivos listos, {formatBytes(receivedBytes)} de {formatBytes(pkg.totalBytes)}. Esta vista se actualiza sola.</p>
         <ProgressBar value={(receivedBytes / Math.max(1, pkg.totalBytes)) * 100} label="Paquete disponible" />
@@ -556,6 +584,8 @@ function ReceivePanel({ initialCode }) {
       </ul>}
       {preview && <Preview code={pkg.code} file={preview} onClose={() => setPreview(null)} />}
     </section>}
+    {pkg && readingNote && <NoteReader code={pkg.code} note={pkg.note || ''} updatedAt={pkg.noteUpdatedAt} revision={pkg.noteRevision}
+      onClose={() => { setReadingNote(false); setSeenNote(pkg.noteRevision); }} />}
     {pkg && viewer?.viewer === 'code' && <CodeViewer file={viewer} src={fileUrl(pkg.code, viewer.index, 'text')} downloadHref={fileUrl(pkg.code, viewer.index, 'attachment')} onClose={() => setViewer(null)} />}
     {pkg && viewer?.viewer === 'pdf' && <PdfViewer file={viewer} src={fileUrl(pkg.code, viewer.index, 'inline')} downloadHref={fileUrl(pkg.code, viewer.index, 'attachment')} onClose={() => setViewer(null)} />}
 

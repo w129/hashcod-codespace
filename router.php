@@ -11,6 +11,11 @@ $bootstrapRequestUri = (string)($_SERVER['REQUEST_URI'] ?? '/');
 $bootstrapRawPath = parse_url($bootstrapRequestUri, PHP_URL_PATH);
 $bootstrapRawPath = is_string($bootstrapRawPath) ? $bootstrapRawPath : '/';
 $bootstrapSyncPath = preg_replace('#^/(?:l8|l8-codespace)(?=/|$)#i', '', $bootstrapRawPath);
+// VPN gate: nobody uses the platform through a VPN, proxy or Tor (vpn-gate-lib.php). Runs before every route; the
+// administrator, public verification surfaces and static assets are exempt. /api/vpn-gate answers blocked visitors too.
+require_once __DIR__ . '/vpn-gate-lib.php';
+if ($bootstrapSyncPath === '/api/vpn-gate') vpnGateStatusApi();
+if (($vpnGateBlock = vpnGateBlocks($bootstrapSyncPath)) !== null) vpnGateRespond($vpnGateBlock, $bootstrapSyncPath);
 // The receiver owns both scoped local-client tokens and normal account/plan/policy checks.
 if (in_array($bootstrapSyncPath, ['/api/minired/status', '/api/minired/package', '/api/minired/connection', '/api/minired/feedback', '/api/predecir-rol', '/api/exportar-yaml-aprendido', '/api/desplegar', '/api/v1/predict'], true)) {
     require_once __DIR__ . '/minired-api.php';

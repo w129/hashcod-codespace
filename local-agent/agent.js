@@ -56,10 +56,18 @@ if (args.includes('--server-only')) {
   return;
 }
 
-// The terminal server needs the npm dependencies; --server-only above runs with plain Node.
-const { createLocalTerminalServer, DEFAULT_PORT } = require('./terminal-server');
-const server = createLocalTerminalServer({ allowedOrigins: [origin], approve, cwd: opt('--cwd', os.homedir()), log: (m) => console.log('[agent] ' + m) });
-server.listen(Number(opt('--port', DEFAULT_PORT))).then((port) => {
+// The local terminal needs the npm dependencies (npm install). Without them the server link above keeps working:
+// the agent says so instead of crashing.
+let terminal = null;
+try { terminal = require('./terminal-server'); }
+catch (e) {
+  if (e.code !== 'MODULE_NOT_FOUND') throw e;
+  console.log('[agent] Terminal local desactivada: falta ejecutar «npm install» en esta carpeta. El servidor de Hashcod sigue funcionando.');
+}
+const { createLocalTerminalServer, DEFAULT_PORT } = terminal || {};
+if (!terminal) linked.then((p) => { if (!p) console.log('Este equipo no está vinculado a ningún servidor. Usa: node agent.js --connect HCN-XXXX-XXXX --server-only'); });
+const server = terminal ? createLocalTerminalServer({ allowedOrigins: [origin], approve, cwd: opt('--cwd', os.homedir()), log: (m) => console.log('[agent] ' + m) }) : null;
+server?.listen(Number(opt('--port', DEFAULT_PORT))).then((port) => {
   console.log(`Hashcod local agent escuchando solo en 127.0.0.1:${port}\nSitio permitido: ${origin}\nCtrl+C para cerrar.`);
 }).catch((e) => { console.error('No se pudo iniciar: ' + e.message); process.exit(1); });
-for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => { presence?.stop(); server.close().then(() => process.exit(0)); });   // ends every shell (and its children) before exiting
+for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => { presence?.stop(); (server ? server.close() : Promise.resolve()).then(() => process.exit(0)); });   // ends every shell (and its children) before exiting

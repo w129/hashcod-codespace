@@ -168,7 +168,7 @@ export default function NodesTool({ onClose }) {
     load();
   };
 
-  const command = pairing ? `node agent.js --connect ${pairing.code}${PLATFORM !== 'https://hashcodcodespace.dev' ? ` --origin ${PLATFORM}` : ''}` : '';
+  const command = pairing ? `node agent.js --connect ${pairing.code} --server-only${PLATFORM !== 'https://hashcodcodespace.dev' ? ` --origin ${PLATFORM}` : ''}` : '';
   const left = pairing ? Math.max(0, Math.round(pairing.expiresAt - Date.now() / 1000)) : 0;
   const canAdd = data.status === 'ok' && data.servers.length < data.max;
 

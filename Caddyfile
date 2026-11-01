@@ -264,6 +264,8 @@ http://:{$PORT:8000} {
 		path *.css *.js *.mjs *.svg *.png *.jpg *.jpeg *.gif *.webp *.ico *.woff *.woff2 *.wasm *.ttf *.map *.webmanifest /components/markdown/pglite.data /components/markdown/vector.tar.gz
 		not path /data_storage/*
 		not path /uploads/*
+		# Hashcod server installers serve the agent's .js files through PHP (hashcod-nodes-install.php).
+		not path /servidor/*
 		not path /.git/*
 		not path /supabase/*
 		not path /vendor/*

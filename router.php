@@ -15,6 +15,8 @@ $bootstrapSyncPath = preg_replace('#^/(?:l8|l8-codespace)(?=/|$)#i', '', $bootst
 // administrator, public verification surfaces and static assets are exempt. /api/vpn-gate answers blocked visitors too.
 require_once __DIR__ . '/vpn-gate-lib.php';
 if ($bootstrapSyncPath === '/api/vpn-gate') vpnGateStatusApi();
+// Hashcod server installers (public; they only carry the platform address and a one-time pairing code).
+if (str_starts_with($bootstrapSyncPath, '/servidor/')) { require_once __DIR__ . '/hashcod-nodes-install.php'; hnodesInstallServe($bootstrapSyncPath); }
 if (($vpnGateBlock = vpnGateBlocks($bootstrapSyncPath)) !== null) vpnGateRespond($vpnGateBlock, $bootstrapSyncPath);
 // Users' servers live on sibling subdomains (s<number>.hashcodcodespace.dev, docs/SERVERS.md). Browsers treat those as the
 // SAME SITE, so they would send the platform's SameSite=Strict cookies with requests a user's server makes to our API.

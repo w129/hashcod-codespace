@@ -168,6 +168,9 @@ export default function NodesTool({ onClose }) {
     load();
   };
 
+  const [osTab, setOsTab] = useState(() => (/Windows/i.test(navigator.userAgent) ? 'windows' : /Mac|Linux|X11/i.test(navigator.userAgent) ? 'unix' : 'windows'));
+  const winLine = pairing ? `irm "${PLATFORM}/servidor/instalar.ps1?code=${pairing.code}" | iex` : '';
+  const unixLine = pairing ? `curl -fsSL "${PLATFORM}/servidor/instalar.sh?code=${pairing.code}" | sh` : '';
   const command = pairing ? `node agent.js --connect ${pairing.code} --server-only${PLATFORM !== 'https://hashcodcodespace.dev' ? ` --origin ${PLATFORM}` : ''}` : '';
   const left = pairing ? Math.max(0, Math.round(pairing.expiresAt - Date.now() / 1000)) : 0;
   const canAdd = data.status === 'ok' && data.servers.length < data.max;
@@ -197,11 +200,28 @@ export default function NodesTool({ onClose }) {
 
         {pairing && <section className="hnd-pair" aria-labelledby="hnd-pair-title">
           <h3 id="hnd-pair-title">Conecta tu equipo</h3>
-          <ol>
-            <li>En el equipo que quieres conectar, abre una terminal en la carpeta del <b>agente local de Hashcod</b> (Node.js 18 o superior).</li>
-            <li>Ejecuta este comando y acepta cuando te pregunte:</li>
-          </ol>
-          <div className="hnd-command"><code data-autofocus tabIndex={0}>{command}</code><CopyButton text={command} label="Copiar comando" /></div>
+          <div className="hnd-os" role="tablist" aria-label="Sistema del equipo">
+            {[['windows', 'Windows'], ['unix', 'Mac / Linux'], ['manual', 'Manual']].map(([id, label]) =>
+              <button key={id} type="button" role="tab" aria-selected={osTab === id} className="hnd-os-tab" onClick={() => setOsTab(id)}>{label}</button>)}
+          </div>
+          {osTab === 'windows' && <div className="hnd-install" role="tabpanel" aria-label="Windows">
+            <ol>
+              <li>Descarga el instalador y ábrelo con doble clic. Si Windows avisa, pulsa <b>Más información → Ejecutar de todas formas</b>.</li>
+              <li>Escribe <b>s</b> cuando te pregunte si conectas este equipo. Instala lo que falte (Node.js portátil y cloudflared), sin permisos de administrador, y deja el servidor arrancando solo con Windows.</li>
+            </ol>
+            <a data-autofocus className="htk-button htk-button--primary hnd-download" href={`/servidor/instalar.cmd?code=${encodeURIComponent(pairing.code)}`} download="Instalar-servidor-Hashcod.cmd">Descargar instalador</a>
+            <p className="htk-muted">O pega esto en <b>PowerShell</b>:</p>
+            <div className="hnd-command"><code tabIndex={0}>{winLine}</code><CopyButton text={winLine} label="Copiar comando de PowerShell" /></div>
+          </div>}
+          {osTab === 'unix' && <div className="hnd-install" role="tabpanel" aria-label="Mac / Linux">
+            <p className="hnd-lead">Abre la <b>Terminal</b> y pega esto:</p>
+            <div className="hnd-command"><code data-autofocus tabIndex={0}>{unixLine}</code><CopyButton text={unixLine} label="Copiar comando de la terminal" /></div>
+            <p className="htk-muted">Escribe <b>s</b> cuando te pregunte. Instala lo que falte y deja el servidor arrancando solo al iniciar sesión.</p>
+          </div>}
+          {osTab === 'manual' && <div className="hnd-install" role="tabpanel" aria-label="Manual">
+            <p className="hnd-lead">En la carpeta <b>local-agent</b> del repositorio de Hashcod (Node.js 18 o superior), ejecuta:</p>
+            <div className="hnd-command"><code data-autofocus tabIndex={0}>{command}</code><CopyButton text={command} label="Copiar comando" /></div>
+          </div>}
           <div className="hnd-code-row"><span>Código</span><b className="hnd-code">{pairing.code}</b><CopyButton text={pairing.code} label="Copiar código" /></div>
           <p className="hnd-wait" role="status"><span className="hnd-spinner" aria-hidden="true" />Esperando a tu equipo… el código caduca en {Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}.</p>
           <p className="htk-muted">El agente te pregunta en tu equipo antes de conectarse. La plataforma verá su nombre, sistema y si está en línea; no puede ejecutar nada en él.</p>

@@ -21,7 +21,7 @@ const HNODES_NS = 'hnodes';
 const HNODES_PAIR_TTL = 600;
 const HNODES_ONLINE_SECONDS = 90;
 const HNODES_HEARTBEAT_SECONDS = 30;
-const HNODES_MAX_PER_ACCOUNT = 5;
+const HNODES_MAX_PER_ACCOUNT = 5;   // legacy name; the plans below decide (hnodesPlanConfig)
 const HNODES_ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
 const HNODES_MAX_BEAT_BYTES = 50000000000;          // a single heartbeat cannot report more than 50 GB
 const HNODES_REPORT_REASONS = ['phishing' => 'Suplantación o robo de datos', 'malware' => 'Virus o software malicioso', 'scam' => 'Estafa o fraude',
@@ -108,11 +108,56 @@ function hnodesValidId(string $id): bool { return (bool)preg_match('/^n[a-z0-9]{
 /* ---------- traffic quota (monthly, per server; enforced at Cloudflare's edge) ---------- */
 
 function hnodesMonth(): string { return gmdate('Ym'); }
-function hnodesDefaultQuotaGb(): int {
-    $v = (int)(function_exists('hncfEnv') ? hncfEnv('HASHCOD_NODES_MONTHLY_GB') : (getenv('HASHCOD_NODES_MONTHLY_GB') ?: 0));
-    return $v > 0 ? min($v, 100000) : 5;
+function hnodesEnvInt(string $name, int $default, int $min = 0, int $max = 100000): int {
+    $raw = function_exists('hncfEnv') ? hncfEnv($name) : trim((string)(getenv($name) ?: ''));
+    return $raw !== '' && ctype_digit($raw) ? max($min, min((int)$raw, $max)) : $default;
 }
-function hnodesQuotaBytes(array $node): int { $gb = (int)($node['quota_gb'] ?? 0); return ($gb > 0 ? $gb : hnodesDefaultQuotaGb()) * 1000000000; }
+
+/* ---------- plans: Gratis / Pro (Pro = paid subscription or Pro granted to the account by the administrator) ---------- */
+
+/** ['servers'=>int, 'gb'=>int, 'public'=>bool, 'pro'=>bool] — every figure can be changed from Railway. */
+function hnodesPlanConfig(bool $pro): array {
+    return $pro
+        ? ['pro' => true, 'servers' => hnodesEnvInt('HASHCOD_NODES_PRO_SERVERS', 5, 1, 1000), 'gb' => hnodesEnvInt('HASHCOD_NODES_PRO_GB', 20, 1), 'public' => true]
+        : ['pro' => false, 'servers' => hnodesEnvInt('HASHCOD_NODES_FREE_SERVERS', 1, 0, 1000),
+           'gb' => hnodesEnvInt('HASHCOD_NODES_FREE_GB', hnodesEnvInt('HASHCOD_NODES_MONTHLY_GB', 1, 1), 1), 'public' => hnodesEnvInt('HASHCOD_NODES_FREE_PUBLIC', 0, 0, 1) === 1];
+}
+/** Until when the owner is Pro: the latest the platform saw on any of their devices, or Pro granted to the account. */
+function hnodesProUntil(string $uid, int $stored): int {
+    static $accounts = [];   // one lookup per account per request (the admin list asks for every server)
+    if (!array_key_exists($uid, $accounts)) {
+        $accounts[$uid] = 0;
+        if (is_file(__DIR__ . '/account-pro-lib.php')) {
+            require_once __DIR__ . '/account-pro-lib.php';
+            try { $accounts[$uid] = function_exists('accountProEnds') ? (int)(accountProEnds($uid) ?? 0) : 0; } catch (Throwable $e) { $accounts[$uid] = 0; }
+        }
+    }
+    return max($stored, $accounts[$uid]);
+}
+/** The plan that applies to this server now, and where it stands in it (oldest servers keep their place). */
+function hnodesPlanFor(array $node): array {
+    $plan = hnodesPlanConfig(hnodesProUntil((string)$node['owner_uid'], (int)($node['owner_pro_until'] ?? 0)) > time());
+    $mine = hnodesForOwner((string)$node['owner_uid']);
+    usort($mine, static fn($a, $b) => (int)$a['number'] <=> (int)$b['number']);
+    $rank = array_search($node['id'], array_column($mine, 'id'), true);
+    $plan['overPlan'] = $rank !== false && $rank >= $plan['servers'];
+    $plan['effectiveVisibility'] = ($node['visibility'] ?? 'private') === 'public' && $plan['public'] ? 'public' : 'private';
+    return $plan;
+}
+/** The session's Pro (paid subscription on this device, or the account's), recorded on the owner's servers (only ever raised). */
+function hnodesRecordOwnerPro(string $uid, int $sessionProUntil): int {
+    $mine = hnodesForOwner($uid);
+    // The latest Pro seen for this account: this session, the account grant, or what another device already recorded.
+    $until = hnodesProUntil($uid, max([$sessionProUntil, ...array_map(static fn($n) => (int)($n['owner_pro_until'] ?? 0), $mine)]));
+    foreach ($mine as $n) {
+        if ((int)($n['owner_pro_until'] ?? 0) >= $until) continue;
+        hnodesUpdate('node:' . $n['id'], static function (?array $x) use ($until) { if (!$x) return null; $x['owner_pro_until'] = max((int)($x['owner_pro_until'] ?? 0), $until); return $x; });
+    }
+    return $until;
+}
+
+function hnodesDefaultQuotaGb(): int { return hnodesPlanConfig(false)['gb']; }
+function hnodesQuotaBytes(array $node): int { $gb = (int)($node['quota_gb'] ?? 0); return ($gb > 0 ? $gb : hnodesPlanFor($node)['gb']) * 1000000000; }
 function hnodesUsageBytes(string $id): int { return (int)(hnodesGet('usage:' . $id . ':' . hnodesMonth())['bytes'] ?? 0); }
 function hnodesOverQuota(array $node): bool { return hnodesUsageBytes($node['id']) >= hnodesQuotaBytes($node); }
 function hnodesAddUsage(string $id, int $bytes): void {
@@ -132,6 +177,7 @@ function hnodesView(array $node, bool $admin = false): array {
         'lastSeen' => $at ?: null, 'createdAt' => (int)$node['created_at'],
         'os' => (string)(($seen['os'] ?? '') ?: ($node['os'] ?? '')), 'agent' => (string)(($seen['agent'] ?? '') ?: ($node['agent'] ?? '')),
         'port' => (int)($node['port'] ?? 0), 'visibility' => $node['visibility'] ?? 'private',
+        'plan' => (static function (array $p): array { return ['pro' => $p['pro'], 'overPlan' => $p['overPlan'], 'effectiveVisibility' => $p['effectiveVisibility'], 'servers' => $p['servers'], 'gb' => $p['gb'], 'public' => $p['public']]; })(hnodesPlanFor($node)),
         'address' => hncfReady() ? 'https://' . hncfHostname($node) : null,
         'publishing' => hncfReady(),
         'tunnel' => (string)($seen['tunnel'] ?? ''), 'appUp' => isset($seen['appUp']) ? (bool)$seen['appUp'] : null,
@@ -156,7 +202,7 @@ function hnodesForOwner(string $uid): array { return array_values(array_filter(h
 function hnodesSyncTunnel(string $id): ?array {
     $node = hnodesGet('node:' . $id);
     if (!$node || !hncfReady()) return $node;
-    $node['_over_quota'] = hnodesOverQuota($node);   // transient: decides the edge ingress, never stored
+    $node['_over_quota'] = hnodesOverQuota($node) || hnodesPlanFor($node)['overPlan'];   // transient: decides the edge ingress, never stored
     $synced = hncfSync($node);
     unset($node['_over_quota'], $synced['_over_quota']);
     $fields = ['tunnel_id', 'dns_id', 'tunnel_config', 'access_key', 'tunnel_error'];
@@ -173,10 +219,18 @@ function hnodesSyncTunnel(string $id): ?array {
 /* ---------- account actions ---------- */
 
 /** A one-time pairing code for this account (10 minutes). */
-function hnodesPairStart(string $uid, string $email): array {
-    if (count(hnodesForOwner($uid)) >= HNODES_MAX_PER_ACCOUNT) return ['ok' => false, 'status' => 409, 'error' => 'Ya tienes ' . HNODES_MAX_PER_ACCOUNT . ' servidores conectados. Elimina uno para conectar otro.'];
+function hnodesPlanLimitError(array $plan): array {
+    $n = $plan['servers'];
+    return $plan['pro']
+        ? ['ok' => false, 'status' => 409, 'code' => 'plan_limit', 'error' => "Tu plan Pro permite $n servidores. Elimina uno para conectar otro."]
+        : ['ok' => false, 'status' => 409, 'code' => 'plan_limit', 'error' => 'El plan Gratis permite ' . $n . ' servidor' . ($n === 1 ? '' : 'es') . '. Pásate a Pro para tener hasta ' . hnodesPlanConfig(true)['servers'] . '.'];
+}
+
+function hnodesPairStart(string $uid, string $email, int $proUntil = 0): array {
+    $plan = hnodesPlanConfig($proUntil > time());
+    if (count(hnodesForOwner($uid)) >= $plan['servers']) return hnodesPlanLimitError($plan);
     $code = 'HCN-' . hnodesDraw(4) . '-' . hnodesDraw(4);
-    hnodesPut(hnodesCodeKey($code), ['uid' => $uid, 'email' => strtolower($email), 'at' => time()], HNODES_PAIR_TTL);
+    hnodesPut(hnodesCodeKey($code), ['uid' => $uid, 'email' => strtolower($email), 'at' => time(), 'pro_until' => $proUntil], HNODES_PAIR_TTL);
     return ['ok' => true, 'status' => 200, 'code' => $code, 'expiresAt' => time() + HNODES_PAIR_TTL];
 }
 
@@ -197,14 +251,16 @@ function hnodesOwnerAction(string $uid, string $id, string $action, array $in): 
             if (!is_int($port) || $port < 0 || $port > 65535) { $error = 'port'; return $n; }
             $vis = $in['visibility'] ?? $n['visibility'];
             if (!in_array($vis, ['private', 'public'], true)) { $error = 'visibility'; return $n; }
+            if ($vis === 'public' && $n['visibility'] !== 'public' && !hnodesPlanFor($n)['public']) { $error = 'plan_public'; return $n; }
             $n['port'] = $port; $n['visibility'] = $vis;
         } else { $error = 'action'; return $n; }
         $n['updated_at'] = time();
         return $n;
     });
     $messages = ['not_found' => [404, 'Ese servidor no existe en tu cuenta.'], 'suspended' => [409, 'El administrador suspendió este servidor.'],
-        'port' => [400, 'El puerto debe ser un número entre 1 y 65535 (0 = sin elegir).'], 'visibility' => [400, 'Visibilidad no válida.'], 'action' => [400, 'Acción no válida.']];
-    if ($error !== '') return ['ok' => false, 'status' => $messages[$error][0], 'error' => $messages[$error][1]];
+        'port' => [400, 'El puerto debe ser un número entre 1 y 65535 (0 = sin elegir).'], 'visibility' => [400, 'Visibilidad no válida.'], 'action' => [400, 'Acción no válida.'],
+        'plan_public' => [409, 'Publicar para cualquiera es de Hashcod Pro. Con el plan Gratis tu servidor es privado (solo tú).']];
+    if ($error !== '') return ['ok' => false, 'status' => $messages[$error][0], 'error' => $messages[$error][1]] + (str_starts_with($error, 'plan_') ? ['code' => $error] : []);
     if ($action === 'delete') { hnodesDel('seen:' . $id); if ($before) hncfRemove($before); error_log('[hnodes] owner deleted ' . $id); return ['ok' => true, 'status' => 200, 'deleted' => true]; }
     return ['ok' => true, 'status' => 200, 'server' => hnodesView(hnodesSyncTunnel($id) ?? $result)];
 }
@@ -216,7 +272,9 @@ function hnodesOpenLink(string $uid, string $id): array {
     if (!hncfReady()) return ['ok' => false, 'status' => 409, 'error' => 'La publicación https aún no está activa en la plataforma.'];
     if ($node['status'] !== 'active') return ['ok' => false, 'status' => 409, 'error' => $node['status'] === 'suspended' ? 'El administrador suspendió este servidor.' : 'Reanuda el servidor para abrirlo.'];
     $node = hnodesSyncTunnel($id) ?? $node;
-    $url = $node['visibility'] === 'public' ? 'https://' . hncfHostname($node) . '/' : hncfEntryUrl($node, $uid);
+    $plan = hnodesPlanFor($node);
+    if ($plan['overPlan']) return ['ok' => false, 'status' => 409, 'code' => 'plan_limit', 'error' => 'Este servidor está fuera de tu plan: pásate a Pro o elimina otro servidor.'];
+    $url = $plan['effectiveVisibility'] === 'public' ? 'https://' . hncfHostname($node) . '/' : hncfEntryUrl($node, $uid);
     return $url === '' ? ['ok' => false, 'status' => 503, 'error' => 'El servidor aún se está preparando. Intenta en unos segundos.'] : ['ok' => true, 'status' => 200, 'url' => $url];
 }
 
@@ -228,7 +286,8 @@ function hnodesClaim(array $in): array {
     $pair = null;
     hnodesUpdate(hnodesCodeKey($code), function (?array $p) use (&$pair) { $pair = $p; return null; });   // single use, atomically
     if (!$pair || (int)($pair['at'] ?? 0) < time() - HNODES_PAIR_TTL) return ['ok' => false, 'status' => 404, 'error' => 'El código no existe o caducó. Genera otro en «Mis servidores».'];
-    if (count(hnodesForOwner($pair['uid'])) >= HNODES_MAX_PER_ACCOUNT) return ['ok' => false, 'status' => 409, 'error' => 'La cuenta ya tiene el máximo de servidores.'];
+    $proUntil = hnodesProUntil($pair['uid'], (int)($pair['pro_until'] ?? 0));
+    if (count(hnodesForOwner($pair['uid'])) >= hnodesPlanConfig($proUntil > time())['servers']) return hnodesPlanLimitError(hnodesPlanConfig($proUntil > time()));
     $number = (int)(hnodesUpdate('counter', static fn(?array $c) => ['n' => (int)($c['n'] ?? 0) + 1])['n']);
     do { $id = 'n' . strtolower(hnodesDraw(10)); } while (hnodesGet('node:' . $id));
     $secret = bin2hex(random_bytes(32));
@@ -236,7 +295,7 @@ function hnodesClaim(array $in): array {
     $node = [
         'id' => $id, 'number' => $number, 'owner_uid' => $pair['uid'], 'owner_email' => $pair['email'],
         'name' => hnodesCleanName((string)($in['name'] ?? '')), 'os' => mb_substr((string)($in['os'] ?? ''), 0, 60), 'agent' => mb_substr((string)($in['agent'] ?? ''), 0, 20),
-        'port' => is_int($port) && $port >= 0 && $port <= 65535 ? $port : 0, 'visibility' => 'private', 'status' => 'active',
+        'port' => is_int($port) && $port >= 0 && $port <= 65535 ? $port : 0, 'visibility' => 'private', 'status' => 'active', 'owner_pro_until' => $proUntil,
         'secret_hash' => hash('sha256', $secret), 'created_at' => time(), 'updated_at' => time(),
     ];
     hnodesPut('node:' . $id, $node);
@@ -264,16 +323,17 @@ function hnodesHeartbeat(array $node, array $in): array {
         'appUp' => is_bool($in['appUp'] ?? null) ? $in['appUp'] : null];
     if ($node['status'] !== 'suspended') hnodesPut('seen:' . $node['id'], $seen);
     return ['ok' => true, 'status' => 200, 'state' => $node['status'], 'number' => (int)$node['number'], 'name' => $node['name'],
-        'port' => (int)$node['port'], 'visibility' => $node['visibility'], 'heartbeatSeconds' => HNODES_HEARTBEAT_SECONDS,
-        'message' => $node['status'] === 'suspended' ? 'El administrador suspendió este servidor.' : ($node['status'] === 'paused' ? 'Pausado desde tu cuenta.' : (hnodesOverQuota($node) ? 'Llegaste al límite de tráfico de este mes.' : '')),
+        'port' => (int)$node['port'], 'visibility' => hnodesPlanFor($node)['effectiveVisibility'], 'heartbeatSeconds' => HNODES_HEARTBEAT_SECONDS,
+        'message' => $node['status'] === 'suspended' ? 'El administrador suspendió este servidor.' : ($node['status'] === 'paused' ? 'Pausado desde tu cuenta.' : (hnodesOverQuota($node) ? 'Llegaste al límite de tráfico de este mes.' : (hnodesPlanFor($node)['overPlan'] ? 'Este servidor está fuera de tu plan: pásate a Pro o elimina otro servidor.' : ''))),
         'publish' => hnodesPublishPlan($node, $in)];
 }
 
 /** What the agent needs to publish: hostname, the gateway's access key and the cloudflared token (only when asked). */
 function hnodesPublishPlan(array $node, array $in): array {
     if (!hncfReady() || empty($node['tunnel_id']) || !empty($node['tunnel_error'])) return ['enabled' => false];
-    $run = $node['status'] === 'active' && (int)$node['port'] > 0 && !hnodesOverQuota($node);
-    $plan = ['enabled' => true, 'run' => $run, 'hostname' => hncfHostname($node), 'visibility' => $node['visibility'], 'port' => (int)$node['port'],
+    $tier = hnodesPlanFor($node);
+    $run = $node['status'] === 'active' && (int)$node['port'] > 0 && !hnodesOverQuota($node) && !$tier['overPlan'];
+    $plan = ['enabled' => true, 'run' => $run, 'hostname' => hncfHostname($node), 'visibility' => $tier['effectiveVisibility'], 'port' => (int)$node['port'],
         'number' => (int)$node['number'], 'reportUrl' => 'https://' . hncfDomain() . '/denunciar?s=' . (int)$node['number']];
     if (empty($in['hasKey']) || ($in['keyId'] ?? '') !== substr(hash('sha256', (string)$node['access_key']), 0, 12)) {
         $plan['accessKey'] = $node['access_key']; $plan['keyId'] = substr(hash('sha256', (string)$node['access_key']), 0, 12);
@@ -291,7 +351,7 @@ function hnodesAdminList(): array {
         'suspended' => count(array_filter($servers, static fn($s) => $s['status'] === 'suspended')),
         'overQuota' => count(array_filter($servers, static fn($s) => $s['usage']['over'])),
         'openReports' => count(array_filter(hnodesReports(), static fn($r) => $r['status'] === 'open'))],
-        'defaultQuotaGb' => hnodesDefaultQuotaGb()];
+        'defaultQuotaGb' => hnodesDefaultQuotaGb(), 'plans' => ['free' => hnodesPlanConfig(false), 'pro' => hnodesPlanConfig(true)]];
 }
 
 function hnodesAdminAction(string $id, string $action, string $reason, array $in = []): array {

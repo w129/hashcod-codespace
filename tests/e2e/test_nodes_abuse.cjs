@@ -23,7 +23,7 @@ const origin = `http://127.0.0.1:${port}`, host = `127.0.0.1:${port}`;
 const ACCOUNT = 'a'.repeat(32), ZONE = 'b'.repeat(32), CF_TOKEN = 'cf-test-token', ADMIN_IP = '38.196.115.4';
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'hnodes-abuse-'));
 const shots = process.env.HASHCOD_NODES_SCREENSHOT_DIR;
-const env = { ...process.env, APP_ENV: 'test', HASHCOD_STATE_DATABASE_URL: 'off', RENDER: 'true', L8_AUTH_PEPPER: 'p'.repeat(40), HASHCOD_NODES_MONTHLY_GB: '1',
+const env = { ...process.env, APP_ENV: 'test', HASHCOD_NODES_FREE_SERVERS: '5', HASHCOD_NODES_FREE_PUBLIC: '1', HASHCOD_STATE_DATABASE_URL: 'off', RENDER: 'true', L8_AUTH_PEPPER: 'p'.repeat(40), HASHCOD_NODES_MONTHLY_GB: '1',
   CLOUDFLARE_API_TOKEN: CF_TOKEN, CLOUDFLARE_ACCOUNT_ID: ACCOUNT, CLOUDFLARE_ZONE_ID: ZONE, HASHCOD_CLOUDFLARE_API_BASE: `http://127.0.0.1:${cfPort}` };
 const php = (code, ...args) => execFileSync('php', ['-r', code, ...args], { cwd: root, env, encoding: 'utf8' }).trim();
 const seal = o => php("require 'mldsa-access.php'; echo mldsaSeal(json_decode($argv[1],true));", JSON.stringify(o));

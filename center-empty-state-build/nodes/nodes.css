@@ -50,6 +50,7 @@
 @media (prefers-reduced-motion: reduce) { .hnd-spinner, .hnd-list--skeleton li { animation: none; } }
 .hnd-address { font: 600 12.5px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #171717; overflow-wrap: anywhere; }
 .hnd-publish { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 0; padding: 7px 10px; border-radius: 8px; background: #f7f7f7; color: #525252; font-size: 12.5px; }
+.hnd-publish > span { flex: 1; min-width: 0; }
 .hnd-publish i { width: 7px; height: 7px; border-radius: 50%; background: #a3a3a3; flex: none; }
 .hnd-publish[data-tone="good"] { background: #eef8f1; color: #1d7a46; } .hnd-publish[data-tone="good"] i { background: #16a34a; }
 .hnd-publish[data-tone="warn"] { background: #fff7e9; color: #8a5a12; } .hnd-publish[data-tone="warn"] i { background: #c58423; }
@@ -70,3 +71,16 @@
 .hnd-usage-bar i { display: block; height: 100%; border-radius: inherit; background: #171717; transition: width .3s ease; }
 .hnd-usage[data-over="true"] .hnd-usage-bar i { background: #b3261e; }
 @media (prefers-reduced-motion: reduce) { .hnd-usage-bar i { transition: none; } }
+
+/* Plan strip (Gratis / Pro) */
+.hnd-plan { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; padding: 12px 14px; border: 1px solid #ececec; border-radius: 12px; background: #fafafa; }
+.hnd-plan[data-pro="true"] { background: linear-gradient(135deg, #f7f5ff, #fafafa); border-color: #e4defc; }
+.hnd-plan-main { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.hnd-plan-main b { display: block; font-size: 13.5px; } .hnd-plan-main small { display: block; color: #6b6b6b; font-size: 12px; }
+.hnd-plan-badge { flex: none; padding: 3px 9px; border-radius: 999px; background: #171717; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.hnd-plan[data-pro="false"] .hnd-plan-badge { background: #ececec; color: #404040; }
+.hnd-plan[data-pro="true"] .hnd-plan-badge { background: #5b3fd6; }
+.hnd-plan-up { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.hnd-plan-up small { color: #5b3fd6; font-size: 12px; font-weight: 500; }
+.hnd-error { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 560px) { .hnd-plan-up { width: 100%; } .hnd-plan-up .htk-button { width: 100%; } }

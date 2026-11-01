@@ -53,8 +53,15 @@ try {
     $session = hashcodAuthSession();
     if ($session === null) hcsJson(['ok' => false, 'code' => 'signin_required', 'error' => 'Inicia sesión con tu cuenta para conectar tus servidores.'], 401);
     $uid = (string)$session['uid'];
+    // Pro on this device (paid subscription in the period cookie) or on the account: recorded on the owner's servers so
+    // the agents (which have no browser session) get the right plan.
+    require_once __DIR__ . '/platform-period-lib.php';
+    $sessionPro = platformProActive() ? (int)(platformPeriodData()['proExpiresAt'] ?? 0) : 0;
+    $proUntil = hnodesRecordOwnerPro($uid, $sessionPro);
     if ($method === 'GET') {
-        hcsJson(['ok' => true, 'servers' => array_map('hnodesView', hnodesForOwner($uid)), 'max' => HNODES_MAX_PER_ACCOUNT, 'heartbeatSeconds' => HNODES_HEARTBEAT_SECONDS]);
+        $plan = hnodesPlanConfig($proUntil > time());
+        hcsJson(['ok' => true, 'servers' => array_map('hnodesView', hnodesForOwner($uid)), 'max' => $plan['servers'], 'plan' => $plan,
+            'plans' => ['free' => hnodesPlanConfig(false), 'pro' => hnodesPlanConfig(true)], 'heartbeatSeconds' => HNODES_HEARTBEAT_SECONDS]);
     }
     if ($method !== 'POST') hcsJson(['ok' => false, 'error' => 'Method not allowed.'], 405);
     if (!mldsaOriginAllowed() || strcasecmp((string)($_SERVER['HTTP_X_REQUESTED_WITH'] ?? ''), 'XMLHttpRequest') !== 0) hcsJson(['ok' => false, 'error' => 'Same-origin request required.'], 403);
@@ -62,7 +69,7 @@ try {
     if (empty($rate['allowed'])) hcsJson(['ok' => false, 'error' => 'Demasiadas acciones seguidas. Espera un momento.'], 429);
     $body = hcsBody();
     $action = (string)($body['action'] ?? '');
-    if ($action === 'pair-start') $reply(hnodesPairStart($uid, (string)$session['email']));
+    if ($action === 'pair-start') $reply(hnodesPairStart($uid, (string)$session['email'], $proUntil));
     if ($action === 'open') $reply(hnodesOpenLink($uid, (string)($body['id'] ?? '')));
     $reply(hnodesOwnerAction($uid, (string)($body['id'] ?? ''), $action, $body));
 } catch (RuntimeException $e) {

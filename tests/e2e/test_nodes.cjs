@@ -83,7 +83,7 @@ const agent = (args, configFile) => new Promise((resolve) => {
     let mine = await json(await get('/api/nodes', A));
     assert.equal(mine.servers.length, 1); const s = mine.servers[0];
     assert.deepEqual([s.number, s.name, s.online, s.status, s.visibility], [1, 'PC de Ana', true, 'active', 'private']);
-    assert(s.os && s.os !== '' && s.agent === '0.1.0', 'the machine reported its OS and agent version: ' + JSON.stringify(s));
+    assert(s.os && s.os !== '' && s.agent === require(path.join(root, 'local-agent/package.json')).version, 'the machine reported its OS and agent version: ' + JSON.stringify(s));
     assert(!JSON.stringify(mine).includes(saved.token.split('.')[1]) && !('secret_hash' in s), 'the secret never comes back');
     assert.equal((await json(await get('/api/nodes', B))).servers.length, 0);
     assert.equal((await json(await post('/api/nodes', { action: 'delete', id: s.id }, B))).status, 404, 'not your server');
@@ -124,7 +124,7 @@ const agent = (args, configFile) => new Promise((resolve) => {
       assert.match(await page.locator('.hnd-card .hnd-pill').first().textContent(), /En línea/);
       await page.click('button:has-text("Conectar un equipo")');
       const shown = (await page.locator('.hnd-code').textContent()).trim();
-      assert.match(shown, /^HCN-/); assert.match(await page.locator('.hnd-command code').textContent(), new RegExp(`--connect ${shown}`));
+      assert.match(shown, /^HCN-/); assert.match(await page.locator('.hnd-command code').first().textContent(), new RegExp(shown));   // the installer line for this OS carries the code
       if (shots) { fs.mkdirSync(shots, { recursive: true }); await page.screenshot({ path: path.join(shots, `nodes-pair-${width}.png`) }); }
       // The machine claims the code (as the agent would) → the dialog notices and lists it.
       const claimed = await json(await post('/api/nodes/agent', { action: 'claim', code: shown, name: `Servidor ${width}`, os: 'Linux 6 (x64)', agent: '0.1.0' }, null, { 'X-Forwarded-For': `198.51.100.${width % 250}` }));

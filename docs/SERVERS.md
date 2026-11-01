@@ -66,3 +66,24 @@ Plataforma ─────────────┘ API de Cloudflare: crea el
 
 Límites: 1 000 túneles por cuenta de Cloudflare; el plan Free no es para servir mucho video ni descargas enormes.
 Prueba: `node tests/e2e/test_nodes_publish.cjs` (API de Cloudflare simulada + cloudflared simulado + agente y app reales).
+
+## Instalador de un clic
+
+«Conectar un equipo» muestra el instalador según el sistema (pestañas Windows · Mac/Linux · Manual):
+- **Windows:** botón **Descargar instalador** → `Instalar-servidor-Hashcod.cmd` (doble clic) o, en PowerShell,
+  `irm "https://hashcodcodespace.dev/servidor/instalar.ps1?code=HCN-…" | iex`. Sin permisos de administrador.
+- **Mac/Linux:** `curl -fsSL "https://hashcodcodespace.dev/servidor/instalar.sh?code=HCN-…" | sh`.
+
+El instalador: Node.js portátil si falta (verifica su SHA-256 con `SHASUMS256.txt`), `cloudflared` (de las versiones
+oficiales de Cloudflare en GitHub), el agente servido por la propia plataforma (`/servidor/agente/*`, solo los archivos del
+modo servidor), vincula el equipo **preguntando antes** y lo deja **arrancando solo** y en segundo plano: acceso directo
+oculto en Inicio (Windows), LaunchAgent (Mac), servicio de usuario de systemd o `@reboot` en crontab (Linux). Registro en
+`agente.log` (rota a 1 MB). Volver a ejecutarlo **actualiza** el agente sin crear otro servidor. El código va incrustado
+en el script (10 min, un uso); un código malformado se descarta, nunca se inserta.
+
+Desinstalar: `irm "https://hashcodcodespace.dev/servidor/desinstalar.ps1" | iex` (Windows) o
+`curl -fsSL "https://hashcodcodespace.dev/servidor/desinstalar.sh" | sh` (Mac/Linux): detiene el agente, quita el
+arranque automático, borra el token y la carpeta. El servidor se elimina de la cuenta en «Mis servidores».
+
+Código: `hashcod-nodes-install.php`, `local-agent/install/`. Prueba: `node tests/e2e/test_nodes_install.cjs` (instalación
+real con `curl | sh` en Linux). El script de Windows no se pudo ejecutar en el entorno de pruebas: se valida en un equipo.

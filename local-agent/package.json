@@ -1,6 +1,6 @@
 {
   "name": "hashcod-local-agent",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Opt-in local terminal agent: lets hashcodcodespace.dev open a real shell on the user's own machine. The hosted platform never depends on it.",
   "license": "UNLICENSED",

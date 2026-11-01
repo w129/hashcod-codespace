@@ -55,3 +55,11 @@
 .hnd-publish[data-tone="warn"] { background: #fff7e9; color: #8a5a12; } .hnd-publish[data-tone="warn"] i { background: #c58423; }
 .hnd-publish[data-tone="bad"] { background: #fdeceb; color: #9f1d17; } .hnd-publish[data-tone="bad"] i { background: #b3261e; }
 .hnd-publish a { color: inherit; font-weight: 600; }
+.hnd-os { display: inline-flex; gap: 2px; padding: 3px; border-radius: 10px; background: #f2f2f2; justify-self: start; }
+.hnd-os-tab { min-height: 32px; padding: 4px 12px; border: 0; border-radius: 8px; background: transparent; color: #525252; font: 500 12.5px/1 Inter, system-ui, sans-serif; cursor: pointer; }
+.hnd-os-tab[aria-selected="true"] { background: #fff; color: #171717; box-shadow: 0 1px 3px #0000001a; }
+.hnd-os-tab:focus-visible { outline: 2px solid #278b56; outline-offset: 1px; }
+.hnd-install { display: grid; gap: 10px; }
+.hnd .hnd-download { justify-self: start; text-decoration: none; min-height: 40px; padding: 8px 16px; }
+@media (max-width: 600px) { .hnd .hnd-download { justify-self: stretch; } }
+.hnd-lead { margin: 0; color: #404040; font-size: 13px; }

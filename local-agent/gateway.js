@@ -80,7 +80,7 @@ function createGateway({ getState, port = GATEWAY_PORT, log = () => {} }) {
     for (const [k, v] of Object.entries(req.headers)) if (!HOP.has(k.toLowerCase())) headers[k] = v;
     headers.cookie = withoutOurCookie(req.headers.cookie); if (!headers.cookie) delete headers.cookie;
     headers['x-forwarded-proto'] = 'https'; headers['x-forwarded-host'] = state.hostname || '';
-    const upstream = http.request({ host: '127.0.0.1', port: state.port, method: req.method, path: req.url, headers }, (ur) => {
+    const upstream = http.request({ host: state.appHost || '127.0.0.1', port: state.port, method: req.method, path: req.url, headers }, (ur) => {
       const out = { ...ur.headers };
       for (const h of Object.keys(out)) if (HOP.has(h.toLowerCase())) delete out[h];
       if (out['set-cookie']) out['set-cookie'] = safeSetCookies(out['set-cookie']);
@@ -95,7 +95,7 @@ function createGateway({ getState, port = GATEWAY_PORT, log = () => {} }) {
   server.on('upgrade', (req, socket, head) => {
     const state = getState();
     if (!state || !state.port || !allowed(req, state)) { socket.end('HTTP/1.1 401 Unauthorized\r\nConnection: close\r\n\r\n'); return; }
-    const app = net.connect(state.port, '127.0.0.1', () => {
+    const app = net.connect(state.port, state.appHost || '127.0.0.1', () => {
       const lines = [`${req.method} ${req.url} HTTP/1.1`];
       for (let i = 0; i < req.rawHeaders.length; i += 2) {
         const k = req.rawHeaders[i];

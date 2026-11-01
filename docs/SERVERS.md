@@ -1,4 +1,4 @@
-# Servidores de Hashcod (fase 1: registro y presencia)
+# Servidores de Hashcod (fase 1: registro y presencia · fase 2: publicación https)
 
 Los usuarios conectan **sus propios equipos** a Hashcod con el agente local; el administrador los ve y los gestiona.
 La fase 2 dará a cada servidor su dirección **https://s<número>.hashcodcodespace.dev** con Cloudflare Tunnel (gratis).
@@ -33,3 +33,36 @@ servidor y su presencia.
 PostgreSQL compartido (`HASHCOD_STATE_DATABASE_URL`, espacio `hnodes`) o, sin él, `data_storage/nodes/`.
 Código: `hashcod-nodes-lib.php`, `hashcod-nodes-api.php`, `local-agent/node-link.js`, `center-empty-state-build/nodes/`,
 `center-empty-state-build/admin/NodesView.jsx`. Prueba: `node tests/e2e/test_nodes.cjs` (agente real + ambas interfaces).
+
+## Fase 2 — publicación en https://s<número>.hashcodcodespace.dev (Cloudflare Tunnel, gratis)
+
+```
+Visitante ──https──► Cloudflare ──túnel──► agente (puerta de enlace 127.0.0.1:47616) ──► app del usuario (su puerto)
+                        ▲
+Plataforma ─────────────┘ API de Cloudflare: crea el túnel, el CNAME s<n> y la ruta; nunca pasa tráfico por Railway
+```
+
+- **Plataforma** (`hashcod-nodes-cloudflare-lib.php`): por servidor crea un túnel con configuración remota, el registro
+  `CNAME s<n> → <túnel>.cfargotunnel.com` (con proxy) y la ruta hacia la puerta de enlace. Pausar o suspender cambia
+  la ruta a **503 en el borde de Cloudflare** (efecto inmediato aunque el agente siga encendido). Eliminar borra DNS y
+  túnel. Se sincroniza al vincular, en cada acción y en cada señal (sin llamar a la API si nada cambió).
+- **Agente** (`gateway.js`, `tunnel.js`): recibe en su señal el token del conector y la llave de acceso (guardados en
+  `~/.hashcod/server.json`, 0600), abre la puerta de enlace y ejecuta `cloudflared` con el token por variable de entorno
+  (nunca en la línea de comandos), reiniciándolo si cae. Si falta `cloudflared`, lo avisa a la cuenta.
+- **Privado (por defecto):** solo el dueño, con **Abrir ↗** en «Mis servidores» → enlace de un solo uso (2 min, firmado
+  HMAC con la llave del servidor) → cookie propia `__Host-hashcod_srv` (12 h) del subdominio. **Público:** cualquiera.
+- **Protección de la plataforma:** la puerta de enlace quita el atributo `Domain` de las cookies de la app (no puede
+  escribir cookies para `hashcodcodespace.dev`) y nunca le pasa su propia cookie; y el router rechaza **toda** llamada a
+  `/api/*` que venga de un subdominio (`Sec-Fetch-Site: same-site` u Origin hermano: `sibling_origin`).
+- **Estados en la tarjeta:** Publicado · Falta cloudflared (con enlace de instalación) · Tu app no responde en el puerto X ·
+  Tu equipo está desconectado · Elige el puerto · Pausado/Suspendido · Publicación aún no activa en la plataforma.
+
+### Configuración (una vez)
+1. DNS de `hashcodcodespace.dev` en Cloudflare (plan Free). El registro principal hacia Railway queda en **DNS only**.
+2. Token de API (Cuenta › **Cloudflare Tunnel › Edit**; Zona › **DNS › Edit** solo en `hashcodcodespace.dev`).
+3. Variables en Railway: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_ZONE_ID`
+   (opcional `HASHCOD_NODES_DOMAIN`). Sin ellas todo sigue funcionando y la tarjeta dice que la publicación no está activa.
+4. Cada usuario instala `cloudflared` en su equipo (gratis).
+
+Límites: 1 000 túneles por cuenta de Cloudflare; el plan Free no es para servir mucho video ni descargas enormes.
+Prueba: `node tests/e2e/test_nodes_publish.cjs` (API de Cloudflare simulada + cloudflared simulado + agente y app reales).

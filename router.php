@@ -16,6 +16,21 @@ $bootstrapSyncPath = preg_replace('#^/(?:l8|l8-codespace)(?=/|$)#i', '', $bootst
 require_once __DIR__ . '/vpn-gate-lib.php';
 if ($bootstrapSyncPath === '/api/vpn-gate') vpnGateStatusApi();
 if (($vpnGateBlock = vpnGateBlocks($bootstrapSyncPath)) !== null) vpnGateRespond($vpnGateBlock, $bootstrapSyncPath);
+// Users' servers live on sibling subdomains (s<number>.hashcodcodespace.dev, docs/SERVERS.md). Browsers treat those as the
+// SAME SITE, so they would send the platform's SameSite=Strict cookies with requests a user's server makes to our API.
+// The platform never calls its own API from a subdomain: refuse any such request outright.
+if (str_starts_with($bootstrapSyncPath, '/api/')) {
+    $siblingOrigin = strtolower((string)($_SERVER['HTTP_ORIGIN'] ?? ''));
+    $siblingHost = $siblingOrigin !== '' ? (string)parse_url($siblingOrigin, PHP_URL_HOST) : '';
+    $ownHost = strtolower((string)preg_replace('/:\d+$/', '', (string)($_SERVER['HTTP_HOST'] ?? '')));
+    if (($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '') === 'same-site' || ($siblingHost !== '' && $siblingHost !== $ownHost && str_ends_with($siblingHost, '.' . $ownHost))) {
+        http_response_code(403);
+        header('Content-Type: application/json; charset=utf-8');
+        header('Cache-Control: no-store');
+        echo '{"ok":false,"code":"sibling_origin","error":"La API de la plataforma no acepta peticiones desde los servidores de usuarios."}';
+        exit;
+    }
+}
 // The receiver owns both scoped local-client tokens and normal account/plan/policy checks.
 if (in_array($bootstrapSyncPath, ['/api/minired/status', '/api/minired/package', '/api/minired/connection', '/api/minired/feedback', '/api/predecir-rol', '/api/exportar-yaml-aprendido', '/api/desplegar', '/api/v1/predict'], true)) {
     require_once __DIR__ . '/minired-api.php';

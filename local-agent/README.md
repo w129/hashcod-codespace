@@ -53,3 +53,10 @@ La plataforma ve el nombre del equipo, su sistema, la versión del agente y si e
 en él** a través de este vínculo. El token se guarda en `~/.hashcod/server.json` (0600) y solo se envía a esa
 plataforma. Si el administrador suspende el servidor, el agente lo indica; si lo eliminan, olvida el token. Ver
 `docs/SERVERS.md`.
+
+### Publicar tu app (fase 2)
+
+Instala [`cloudflared`](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/) y elige en
+«Mis servidores» el **puerto** de tu app. El agente abre una puerta de enlace en `127.0.0.1:47616` y conecta el túnel; tu
+app queda en `https://s<número>.hashcodcodespace.dev` (privada: solo tú con **Abrir ↗**; pública: cualquiera). El token del
+túnel va a `cloudflared` por variable de entorno y se guarda en `~/.hashcod/server.json` (0600).

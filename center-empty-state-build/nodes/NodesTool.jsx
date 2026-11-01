@@ -34,6 +34,21 @@ function stateOf(server) {
   return server.online ? ['online', 'En línea'] : ['offline', 'Desconectado'];
 }
 
+const CLOUDFLARED = 'https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/';
+/** Where publishing stands: [tone, text, help link?]. */
+function publishState(server) {
+  if (!server.publishing) return ['muted', 'La publicación https aún no está activa en la plataforma.'];
+  if (server.status === 'suspended') return ['bad', 'No publicado: servidor suspendido.'];
+  if (server.status === 'paused') return ['muted', 'No publicado: servidor pausado.'];
+  if (!server.port) return ['warn', 'Elige el puerto de tu app para publicarla.'];
+  if (!server.tunnelReady) return ['muted', 'Preparando la dirección…'];
+  if (!server.online) return ['warn', 'Tu equipo está desconectado: enciende el agente.'];
+  if (server.tunnel === 'missing') return ['warn', 'Falta cloudflared en tu equipo.', CLOUDFLARED];
+  if (server.appUp === false) return ['warn', `Tu app no responde en el puerto ${server.port}.`];
+  if (server.tunnel === 'running') return ['good', 'Publicado.'];
+  return ['muted', 'Conectando el túnel…'];
+}
+
 function CopyButton({ text, label }) {
   const [done, setDone] = useState(false);
   const copy = async () => {
@@ -45,7 +60,7 @@ function CopyButton({ text, label }) {
   return <button type="button" className="htk-button hnd-copy" onClick={copy} aria-label={done ? 'Copiado' : label}>{done ? 'Copiado' : 'Copiar'}</button>;
 }
 
-function ServerCard({ server, onAction, busy }) {
+function ServerCard({ server, onAction, onOpen, busy }) {
   const [state, label] = stateOf(server);
   const [port, setPort] = useState(String(server.port || ''));
   const [confirming, setConfirming] = useState(false);
@@ -62,8 +77,9 @@ function ServerCard({ server, onAction, busy }) {
     {state === 'suspended' && <p className="hnd-alert" role="status">El administrador suspendió este servidor{server.suspendedReason ? `: ${server.suspendedReason}` : '.'} Escríbele si crees que es un error.</p>}
     <dl className="hnd-facts">
       <div><dt>Última señal</dt><dd>{ago(server.lastSeen)}</dd></div>
-      <div><dt>Dirección https</dt><dd className="hnd-soon">Próximamente: s{server.number}.hashcodcodespace.dev</dd></div>
+      <div><dt>Dirección https</dt><dd>{server.address ? <span className="hnd-address">{server.address.replace(/^https:\/\//, '')}</span> : <span className="hnd-soon">Pronto: s{server.number}.hashcodcodespace.dev</span>}</dd></div>
     </dl>
+    {(() => { const [tone, text, help] = publishState(server); return <p className="hnd-publish" data-tone={tone} role="status"><i aria-hidden="true" />{text}{help && <> <a href={help} target="_blank" rel="noreferrer">Cómo instalarlo ↗</a></>}</p>; })()}
     <div className="hnd-settings">
       <label className="hnd-field"><span>Puerto local a publicar</span>
         <input inputMode="numeric" placeholder="p. ej. 3000" value={port} maxLength={5} disabled={busy || state === 'suspended'} aria-invalid={!portValid}
@@ -75,6 +91,8 @@ function ServerCard({ server, onAction, busy }) {
       {!portValid && <em role="alert">Escribe un puerto entre 1 y 65535.</em>}
     </div>
     <div className="hnd-card-actions">
+      {server.address && server.status === 'active' && <button type="button" className="htk-button htk-button--primary" disabled={busy} onClick={() => onOpen(server)}>Abrir ↗</button>}
+      {server.address && server.visibility === 'public' && <CopyButton text={server.address} label="Copiar enlace" />}
       {state !== 'suspended' && (server.status === 'paused'
         ? <button type="button" className="htk-button" disabled={busy} onClick={() => onAction(server, 'resume')}>Reanudar</button>
         : <button type="button" className="htk-button" disabled={busy} onClick={() => onAction(server, 'pause')}>Pausar</button>)}
@@ -133,6 +151,13 @@ export default function NodesTool({ onClose }) {
     if (!d.ok) { setError(d.error || 'No se pudo generar el código.'); return; }
     setPairing({ code: d.code, expiresAt: d.expiresAt, known: new Set(data.servers.map(s => s.id)) });
   };
+  const open = async (server) => {
+    const tab = window.open('about:blank', '_blank');   // opened in the click so popup blockers allow it
+    setError('');
+    const { data: d } = await api('POST', { action: 'open', id: server.id }).catch(() => ({ data: {} }));
+    if (!d.ok) { tab?.close(); setError(d.error || 'No se pudo abrir el servidor.'); return; }
+    if (tab) { tab.opener = null; tab.location.replace(d.url); } else window.location.assign(d.url);
+  };
   const act = async (server, action, extra = {}) => {
     setBusy(true); setError(''); setNotice('');
     const { data: d } = await api('POST', { action, id: server.id, ...extra }).catch(() => ({ data: {} }));
@@ -186,10 +211,10 @@ export default function NodesTool({ onClose }) {
         {data.status === 'ok' && !pairing && data.servers.length === 0 && <div className="hnd-empty">
           <span className="hnd-empty-mark" aria-hidden="true"><ServerIcon /></span>
           <b>Aún no tienes servidores</b>
-          <p className="htk-muted">Conecta tu propio equipo a Hashcod. Pronto tendrá su dirección https (s123.hashcodcodespace.dev) para publicar tus apps.</p>
+          <p className="htk-muted">Conecta tu propio equipo a Hashcod y publica tus apps con su propia dirección https (s123.hashcodcodespace.dev).</p>
         </div>}
 
-        {data.servers.length > 0 && <ul className="hnd-list" aria-label="Tus servidores">{data.servers.map(server => <ServerCard key={server.id} server={server} onAction={act} busy={busy} />)}</ul>}
+        {data.servers.length > 0 && <ul className="hnd-list" aria-label="Tus servidores">{data.servers.map(server => <ServerCard key={server.id} server={server} onAction={act} onOpen={open} busy={busy} />)}</ul>}
       </div>
       <footer className="htk-footer">
         <span className="htk-muted">{data.status === 'ok' ? `${data.servers.length} de ${data.max} servidores` : ''}</span>

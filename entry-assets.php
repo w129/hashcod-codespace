@@ -28,6 +28,7 @@ function entryAssetIsMutable(string $path): bool {
         '/components/page-mascot-walker.css',
         '/components/platform-intro.js',
         '/components/platform-intro.css',
+        '/components/vpn-gate.js',
     ], true);
 }
 

@@ -1,0 +1,200 @@
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { motion, useReducedMotion } from 'motion/react';
+import ServerIcon from './ServerIcon';
+import '../tokenization.css';
+import './nodes.css';
+
+// Mis servidores (Toolbook 5-3). The signed-in account links its own machines with the local agent and manages them.
+// Phase 1: registration and presence. Each server's https address (s<number>.hashcodcodespace.dev) comes in phase 2.
+const API = '/api/nodes';
+const PLATFORM = typeof window !== 'undefined' ? window.location.origin : 'https://hashcodcodespace.dev';
+
+async function api(method, body) {
+  const response = await fetch(API, {
+    method, credentials: 'same-origin', cache: 'no-store',
+    headers: body ? { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' } : {},
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const data = await response.json().catch(() => ({}));
+  return { status: response.status, data };
+}
+
+const ago = ts => {
+  if (!ts) return 'nunca';
+  const s = Math.max(0, Math.round(Date.now() / 1000 - ts));
+  if (s < 60) return 'hace unos segundos';
+  if (s < 3600) return `hace ${Math.round(s / 60)} min`;
+  if (s < 86400) return `hace ${Math.round(s / 3600)} h`;
+  return new Date(ts * 1000).toLocaleDateString('es', { dateStyle: 'medium' });
+};
+function stateOf(server) {
+  if (server.status === 'suspended') return ['suspended', 'Suspendido por el administrador'];
+  if (server.status === 'paused') return ['paused', 'Pausado'];
+  return server.online ? ['online', 'En línea'] : ['offline', 'Desconectado'];
+}
+
+function CopyButton({ text, label }) {
+  const [done, setDone] = useState(false);
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(text); } catch {
+      const area = Object.assign(document.createElement('textarea'), { value: text }); document.body.appendChild(area); area.select(); document.execCommand('copy'); area.remove();
+    }
+    setDone(true); setTimeout(() => setDone(false), 1600);
+  };
+  return <button type="button" className="htk-button hnd-copy" onClick={copy} aria-label={done ? 'Copiado' : label}>{done ? 'Copiado' : 'Copiar'}</button>;
+}
+
+function ServerCard({ server, onAction, busy }) {
+  const [state, label] = stateOf(server);
+  const [port, setPort] = useState(String(server.port || ''));
+  const [confirming, setConfirming] = useState(false);
+  useEffect(() => { setPort(String(server.port || '')); }, [server.port]);
+  const portValue = port.trim() === '' ? 0 : Number(port);
+  const portValid = Number.isInteger(portValue) && portValue >= 0 && portValue <= 65535;
+  const dirty = portValid && (portValue !== server.port);
+  return <li className="hnd-card" data-state={state}>
+    <div className="hnd-card-head">
+      <span className="hnd-card-mark" aria-hidden="true"><ServerIcon /></span>
+      <div className="hnd-card-title"><b>{server.name}</b><small>Servidor #{server.number} · {server.os || 'Sistema desconocido'}{server.agent ? ` · agente ${server.agent}` : ''}</small></div>
+      <span className="hnd-pill" data-state={state}><i aria-hidden="true" />{label}</span>
+    </div>
+    {state === 'suspended' && <p className="hnd-alert" role="status">El administrador suspendió este servidor{server.suspendedReason ? `: ${server.suspendedReason}` : '.'} Escríbele si crees que es un error.</p>}
+    <dl className="hnd-facts">
+      <div><dt>Última señal</dt><dd>{ago(server.lastSeen)}</dd></div>
+      <div><dt>Dirección https</dt><dd className="hnd-soon">Próximamente: s{server.number}.hashcodcodespace.dev</dd></div>
+    </dl>
+    <div className="hnd-settings">
+      <label className="hnd-field"><span>Puerto local a publicar</span>
+        <input inputMode="numeric" placeholder="p. ej. 3000" value={port} maxLength={5} disabled={busy || state === 'suspended'} aria-invalid={!portValid}
+          onChange={e => setPort(e.target.value.replace(/[^0-9]/g, ''))} /></label>
+      <label className="hnd-field"><span>Visibilidad</span>
+        <select value={server.visibility} disabled={busy || state === 'suspended'} onChange={e => onAction(server, 'settings', { port: server.port, visibility: e.target.value })}>
+          <option value="private">Privado (solo tú)</option><option value="public">Público (cualquiera con el enlace)</option></select></label>
+      {dirty && <button type="button" className="htk-button htk-button--primary" disabled={busy} onClick={() => onAction(server, 'settings', { port: portValue, visibility: server.visibility })}>Guardar puerto</button>}
+      {!portValid && <em role="alert">Escribe un puerto entre 1 y 65535.</em>}
+    </div>
+    <div className="hnd-card-actions">
+      {state !== 'suspended' && (server.status === 'paused'
+        ? <button type="button" className="htk-button" disabled={busy} onClick={() => onAction(server, 'resume')}>Reanudar</button>
+        : <button type="button" className="htk-button" disabled={busy} onClick={() => onAction(server, 'pause')}>Pausar</button>)}
+      {confirming
+        ? <span className="hnd-confirm">¿Eliminar #{server.number}? <button type="button" className="htk-button hnd-danger" disabled={busy} onClick={() => onAction(server, 'delete')}>Sí, eliminar</button><button type="button" className="htk-button" onClick={() => setConfirming(false)}>No</button></span>
+        : <button type="button" className="htk-button" disabled={busy} onClick={() => setConfirming(true)}>Eliminar</button>}
+    </div>
+  </li>;
+}
+
+export default function NodesTool({ onClose }) {
+  const reduce = useReducedMotion();
+  const [data, setData] = useState({ status: 'loading', servers: [], max: 5, error: '' });
+  const [pairing, setPairing] = useState(null);     // { code, expiresAt, known: Set }
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState('');
+  const [error, setError] = useState('');
+  const dialog = useRef(null), alive = useRef(true);
+
+  const load = useCallback(async () => {
+    const { status, data: d } = await api('GET').catch(() => ({ status: 0, data: {} }));
+    if (!alive.current) return null;
+    if (status === 401) { setData({ status: 'signin', servers: [], max: 5, error: d.error || '' }); return null; }
+    if (!d.ok) { setData(s => ({ ...s, status: s.servers.length ? 'ok' : 'error', error: d.error || 'No se pudieron leer tus servidores.' })); return null; }
+    setData({ status: 'ok', servers: d.servers, max: d.max, error: '' });
+    return d.servers;
+  }, []);
+
+  useLayoutEffect(() => {
+    const previousFocus = document.activeElement;
+    const targets = Array.from(document.querySelectorAll('body > main, body > footer'));
+    const states = targets.map(n => n.inert), overflow = document.body.style.overflow;
+    targets.forEach(n => { n.inert = true; }); document.body.style.overflow = 'hidden';
+    return () => { targets.forEach((n, i) => { n.inert = states[i]; }); document.body.style.overflow = overflow; previousFocus?.focus?.(); };
+  }, []);
+  useEffect(() => { load(); const id = setInterval(load, 15000); return () => { alive.current = false; clearInterval(id); }; }, [load]);
+  useEffect(() => { dialog.current?.querySelector('[data-autofocus]')?.focus(); }, [data.status, pairing?.code]);
+
+  // While a code is shown, look for the new server every 3 s; the code expires after 10 minutes.
+  useEffect(() => {
+    if (!pairing) return undefined;
+    const id = setInterval(async () => {
+      if (Date.now() / 1000 > pairing.expiresAt) { setPairing(null); setError('El código caducó. Genera otro.'); return; }
+      const servers = await load();
+      const fresh = servers?.find(s => !pairing.known.has(s.id));
+      if (fresh) { setPairing(null); setNotice(`¡Listo! «${fresh.name}» quedó conectado como servidor #${fresh.number}.`); }
+    }, 3000);
+    return () => clearInterval(id);
+  }, [pairing, load]);
+
+  const startPairing = async () => {
+    setBusy(true); setError(''); setNotice('');
+    const { data: d } = await api('POST', { action: 'pair-start' }).catch(() => ({ data: {} }));
+    if (!alive.current) return;
+    setBusy(false);
+    if (!d.ok) { setError(d.error || 'No se pudo generar el código.'); return; }
+    setPairing({ code: d.code, expiresAt: d.expiresAt, known: new Set(data.servers.map(s => s.id)) });
+  };
+  const act = async (server, action, extra = {}) => {
+    setBusy(true); setError(''); setNotice('');
+    const { data: d } = await api('POST', { action, id: server.id, ...extra }).catch(() => ({ data: {} }));
+    if (!alive.current) return;
+    setBusy(false);
+    if (!d.ok) { setError(d.error || 'No se pudo completar la acción.'); return; }
+    setNotice(action === 'delete' ? `Servidor #${server.number} eliminado. Su agente se desconectará solo.` : action === 'pause' ? `Servidor #${server.number} pausado.` : action === 'resume' ? `Servidor #${server.number} reanudado.` : 'Cambios guardados.');
+    load();
+  };
+
+  const command = pairing ? `node agent.js --connect ${pairing.code}${PLATFORM !== 'https://hashcodcodespace.dev' ? ` --origin ${PLATFORM}` : ''}` : '';
+  const left = pairing ? Math.max(0, Math.round(pairing.expiresAt - Date.now() / 1000)) : 0;
+  const canAdd = data.status === 'ok' && data.servers.length < data.max;
+
+  return createPortal(<div className="htk-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
+    <motion.section ref={dialog} id="d5NodesTool" className="htk-shell htk-shell--wide hnd" role="dialog" aria-modal="true" aria-labelledby="hnd-title"
+      initial={reduce ? { opacity: 0 } : { opacity: 0, y: 10, scale: .985 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: reduce ? 0 : .2 }}
+      onKeyDown={event => {
+        if (event.key === 'Escape') { event.preventDefault(); onClose(); }
+        if (event.key !== 'Tab') return;
+        const nodes = Array.from(dialog.current.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled])'));
+        if (!nodes.length) return;
+        if (event.shiftKey && document.activeElement === nodes[0]) { event.preventDefault(); nodes.at(-1).focus(); }
+        else if (!event.shiftKey && document.activeElement === nodes.at(-1)) { event.preventDefault(); nodes[0].focus(); }
+      }}>
+      <header className="htk-header">
+        <div className="htk-title-group"><span className="htk-mark"><ServerIcon /></span>
+          <div><span className="htk-eyebrow">Hashcod · Servidores</span><h2 id="hnd-title">Mis servidores</h2></div></div>
+        <button className="htk-icon-button" type="button" aria-label="Cerrar servidores" onClick={onClose}>×</button>
+      </header>
+      {error && <p className="htk-error" role="alert">{error}</p>}
+      {notice && <p className="htk-notice" role="status">{notice}</p>}
+      <div className="hnd-body">
+        {data.status === 'loading' && <ul className="hnd-list hnd-list--skeleton" aria-hidden="true"><li /><li /></ul>}
+        {data.status === 'signin' && <div className="hnd-empty"><b>Inicia sesión con tu cuenta</b><p className="htk-muted">Tus servidores se vinculan a tu cuenta de Hashcod.</p></div>}
+        {data.status === 'error' && <div className="hnd-empty"><b>No se pudieron leer tus servidores</b><p className="htk-muted">{data.error}</p><button type="button" className="htk-button" onClick={load}>Reintentar</button></div>}
+
+        {pairing && <section className="hnd-pair" aria-labelledby="hnd-pair-title">
+          <h3 id="hnd-pair-title">Conecta tu equipo</h3>
+          <ol>
+            <li>En el equipo que quieres conectar, abre una terminal en la carpeta del <b>agente local de Hashcod</b> (Node.js 18 o superior).</li>
+            <li>Ejecuta este comando y acepta cuando te pregunte:</li>
+          </ol>
+          <div className="hnd-command"><code data-autofocus tabIndex={0}>{command}</code><CopyButton text={command} label="Copiar comando" /></div>
+          <div className="hnd-code-row"><span>Código</span><b className="hnd-code">{pairing.code}</b><CopyButton text={pairing.code} label="Copiar código" /></div>
+          <p className="hnd-wait" role="status"><span className="hnd-spinner" aria-hidden="true" />Esperando a tu equipo… el código caduca en {Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}.</p>
+          <p className="htk-muted">El agente te pregunta en tu equipo antes de conectarse. La plataforma verá su nombre, sistema y si está en línea; no puede ejecutar nada en él.</p>
+          <button type="button" className="htk-button" onClick={() => setPairing(null)}>Cancelar</button>
+        </section>}
+
+        {data.status === 'ok' && !pairing && data.servers.length === 0 && <div className="hnd-empty">
+          <span className="hnd-empty-mark" aria-hidden="true"><ServerIcon /></span>
+          <b>Aún no tienes servidores</b>
+          <p className="htk-muted">Conecta tu propio equipo a Hashcod. Pronto tendrá su dirección https (s123.hashcodcodespace.dev) para publicar tus apps.</p>
+        </div>}
+
+        {data.servers.length > 0 && <ul className="hnd-list" aria-label="Tus servidores">{data.servers.map(server => <ServerCard key={server.id} server={server} onAction={act} busy={busy} />)}</ul>}
+      </div>
+      <footer className="htk-footer">
+        <span className="htk-muted">{data.status === 'ok' ? `${data.servers.length} de ${data.max} servidores` : ''}</span>
+        {!pairing && data.status === 'ok' && <button type="button" data-autofocus className="htk-button htk-button--primary" disabled={busy || !canAdd} title={canAdd ? '' : 'Llegaste al máximo de servidores'} onClick={startPairing}>{busy ? 'Generando…' : 'Conectar un equipo'}</button>}
+      </footer>
+    </motion.section>
+  </div>, document.body);
+}

@@ -40,3 +40,16 @@ Agente → cliente: `{type:"ready", backend:"pty"|"pipe"}`, `{type:"output", dat
 - **Permiso de red local del navegador (hallazgo real):** Chromium bloquea que una página pública llame a `127.0.0.1` hasta que el usuario acepte el aviso «acceso a la red local» (Local Network Access). En modo sin pantalla se deniega solo; el cliente lo trata como «agente no detectado» y el Bash del navegador sigue funcionando. El iframe del Bash declara `allow="local-network-access"`. Probado en Chromium 141; **Firefox, Safari y Edge no están verificados** (Safari suele bloquear `ws://` desde páginas https).
 - El token del navegador vive solo en memoria de la página: cada apertura del Bash vuelve a pedir aprobación en el agente (más seguro, algo más incómodo).
 - El shell corre con **los permisos del usuario** en su propio equipo; la interfaz debe dejarlo claro antes de aprobar.
+
+## Servidor de Hashcod (vincular este equipo a tu cuenta)
+
+```bash
+node agent.js --connect HCN-XXXX-XXXX     # código de «Mis servidores»; pregunta aquí antes de vincular
+node agent.js --server-only               # solo avisar que está en línea (no necesita npm install)
+node agent.js --forget-server             # desvincular este equipo
+```
+
+La plataforma ve el nombre del equipo, su sistema, la versión del agente y si está en línea. **No puede ejecutar nada
+en él** a través de este vínculo. El token se guarda en `~/.hashcod/server.json` (0600) y solo se envía a esa
+plataforma. Si el administrador suspende el servidor, el agente lo indica; si lo eliminan, olvida el token. Ver
+`docs/SERVERS.md`.

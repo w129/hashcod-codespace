@@ -351,3 +351,7 @@ a.hadm-btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
 .hadm-nodes-message { margin: 0 18px; }
 .hadm-node-address { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; color: var(--hadm-ink); }
 .hadm-tag--live { background: #eef8f1 !important; color: #1d7a46 !important; }
+.hadm-tag--over { background: #fdeceb !important; color: #b3261e !important; }
+.hadm-report-details { display: block; margin-top: 6px; padding: 8px 10px; border-radius: 8px; background: #fafafa; border: 1px solid var(--hadm-line); font-size: 13px; color: var(--hadm-ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+.hadm-report-url { display: block; margin-top: 4px; font-size: 12px; color: var(--hadm-ink-2); overflow-wrap: anywhere; }
+.hadm-report-url span { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }

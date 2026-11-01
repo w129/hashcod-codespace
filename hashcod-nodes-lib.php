@@ -23,6 +23,9 @@ const HNODES_ONLINE_SECONDS = 90;
 const HNODES_HEARTBEAT_SECONDS = 30;
 const HNODES_MAX_PER_ACCOUNT = 5;
 const HNODES_ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
+const HNODES_MAX_BEAT_BYTES = 50000000000;          // a single heartbeat cannot report more than 50 GB
+const HNODES_REPORT_REASONS = ['phishing' => 'Suplantación o robo de datos', 'malware' => 'Virus o software malicioso', 'scam' => 'Estafa o fraude',
+    'illegal' => 'Contenido ilegal', 'copyright' => 'Derechos de autor', 'spam' => 'Spam', 'other' => 'Otro motivo'];
 
 /* ---------- storage (shared KV, or files with a lock) ---------- */
 
@@ -102,6 +105,23 @@ function hnodesCleanName(string $name): string {
 }
 function hnodesValidId(string $id): bool { return (bool)preg_match('/^n[a-z0-9]{10}$/', $id); }
 
+/* ---------- traffic quota (monthly, per server; enforced at Cloudflare's edge) ---------- */
+
+function hnodesMonth(): string { return gmdate('Ym'); }
+function hnodesDefaultQuotaGb(): int {
+    $v = (int)(function_exists('hncfEnv') ? hncfEnv('HASHCOD_NODES_MONTHLY_GB') : (getenv('HASHCOD_NODES_MONTHLY_GB') ?: 0));
+    return $v > 0 ? min($v, 100000) : 5;
+}
+function hnodesQuotaBytes(array $node): int { $gb = (int)($node['quota_gb'] ?? 0); return ($gb > 0 ? $gb : hnodesDefaultQuotaGb()) * 1000000000; }
+function hnodesUsageBytes(string $id): int { return (int)(hnodesGet('usage:' . $id . ':' . hnodesMonth())['bytes'] ?? 0); }
+function hnodesOverQuota(array $node): bool { return hnodesUsageBytes($node['id']) >= hnodesQuotaBytes($node); }
+function hnodesAddUsage(string $id, int $bytes): void {
+    if ($bytes <= 0) return;
+    $bytes = min($bytes, HNODES_MAX_BEAT_BYTES);
+    hnodesUpdate('usage:' . $id . ':' . hnodesMonth(), static fn(?array $u) => ['bytes' => (int)($u['bytes'] ?? 0) + $bytes, 'updated_at' => time()]);
+}
+function hnodesNextMonth(): int { return gmmktime(0, 0, 0, (int)gmdate('n') + 1, 1, (int)gmdate('Y')); }
+
 /** Public view of a server (never the secret). */
 function hnodesView(array $node, bool $admin = false): array {
     $seen = hnodesGet('seen:' . $node['id']) ?? [];
@@ -117,6 +137,7 @@ function hnodesView(array $node, bool $admin = false): array {
         'tunnel' => (string)($seen['tunnel'] ?? ''), 'appUp' => isset($seen['appUp']) ? (bool)$seen['appUp'] : null,
         'tunnelReady' => !empty($node['tunnel_id']) && empty($node['tunnel_error']),
         'suspendedReason' => $node['status'] === 'suspended' ? (string)($node['suspended_reason'] ?? '') : '',
+        'usage' => ['bytes' => hnodesUsageBytes($node['id']), 'limit' => hnodesQuotaBytes($node), 'over' => hnodesOverQuota($node), 'resetsAt' => hnodesNextMonth(), 'customGb' => (int)($node['quota_gb'] ?? 0)],
     ];
     if ($admin) $view += ['ownerEmail' => (string)$node['owner_email'], 'ownerUid' => (string)$node['owner_uid']];
     return $view;
@@ -135,7 +156,9 @@ function hnodesForOwner(string $uid): array { return array_values(array_filter(h
 function hnodesSyncTunnel(string $id): ?array {
     $node = hnodesGet('node:' . $id);
     if (!$node || !hncfReady()) return $node;
+    $node['_over_quota'] = hnodesOverQuota($node);   // transient: decides the edge ingress, never stored
     $synced = hncfSync($node);
+    unset($node['_over_quota'], $synced['_over_quota']);
     $fields = ['tunnel_id', 'dns_id', 'tunnel_config', 'access_key', 'tunnel_error'];
     $changed = false;
     foreach ($fields as $f) if (($synced[$f] ?? null) !== ($node[$f] ?? null)) $changed = true;
@@ -231,6 +254,8 @@ function hnodesAuth(string $header): ?array {
 }
 
 function hnodesHeartbeat(array $node, array $in): array {
+    // Traffic the gateway served since the last accepted heartbeat (counted before the sync, so the edge cuts in time).
+    if (is_int($in['bytes'] ?? null) && $node['status'] !== 'suspended') hnodesAddUsage($node['id'], $in['bytes']);
     $node = hnodesSyncTunnel($node['id']) ?? $node;   // no API call when Cloudflare already matches
     // An answer without OS/agent keeps what the machine reported before.
     $seen = ['at' => time(), 'os' => mb_substr((string)($in['os'] ?? '') ?: (string)($node['os'] ?? ''), 0, 60), 'agent' => mb_substr((string)($in['agent'] ?? '') ?: (string)($node['agent'] ?? ''), 0, 20),
@@ -240,15 +265,16 @@ function hnodesHeartbeat(array $node, array $in): array {
     if ($node['status'] !== 'suspended') hnodesPut('seen:' . $node['id'], $seen);
     return ['ok' => true, 'status' => 200, 'state' => $node['status'], 'number' => (int)$node['number'], 'name' => $node['name'],
         'port' => (int)$node['port'], 'visibility' => $node['visibility'], 'heartbeatSeconds' => HNODES_HEARTBEAT_SECONDS,
-        'message' => $node['status'] === 'suspended' ? 'El administrador suspendió este servidor.' : ($node['status'] === 'paused' ? 'Pausado desde tu cuenta.' : ''),
+        'message' => $node['status'] === 'suspended' ? 'El administrador suspendió este servidor.' : ($node['status'] === 'paused' ? 'Pausado desde tu cuenta.' : (hnodesOverQuota($node) ? 'Llegaste al límite de tráfico de este mes.' : '')),
         'publish' => hnodesPublishPlan($node, $in)];
 }
 
 /** What the agent needs to publish: hostname, the gateway's access key and the cloudflared token (only when asked). */
 function hnodesPublishPlan(array $node, array $in): array {
     if (!hncfReady() || empty($node['tunnel_id']) || !empty($node['tunnel_error'])) return ['enabled' => false];
-    $run = $node['status'] === 'active' && (int)$node['port'] > 0;
-    $plan = ['enabled' => true, 'run' => $run, 'hostname' => hncfHostname($node), 'visibility' => $node['visibility'], 'port' => (int)$node['port']];
+    $run = $node['status'] === 'active' && (int)$node['port'] > 0 && !hnodesOverQuota($node);
+    $plan = ['enabled' => true, 'run' => $run, 'hostname' => hncfHostname($node), 'visibility' => $node['visibility'], 'port' => (int)$node['port'],
+        'number' => (int)$node['number'], 'reportUrl' => 'https://' . hncfDomain() . '/denunciar?s=' . (int)$node['number']];
     if (empty($in['hasKey']) || ($in['keyId'] ?? '') !== substr(hash('sha256', (string)$node['access_key']), 0, 12)) {
         $plan['accessKey'] = $node['access_key']; $plan['keyId'] = substr(hash('sha256', (string)$node['access_key']), 0, 12);
     }
@@ -262,11 +288,23 @@ function hnodesAdminList(): array {
     $servers = array_map(static fn($n) => hnodesView($n, true), hnodesAll());
     return ['ok' => true, 'status' => 200, 'servers' => $servers, 'totals' => [
         'all' => count($servers), 'online' => count(array_filter($servers, static fn($s) => $s['online'])),
-        'suspended' => count(array_filter($servers, static fn($s) => $s['status'] === 'suspended'))]];
+        'suspended' => count(array_filter($servers, static fn($s) => $s['status'] === 'suspended')),
+        'overQuota' => count(array_filter($servers, static fn($s) => $s['usage']['over'])),
+        'openReports' => count(array_filter(hnodesReports(), static fn($r) => $r['status'] === 'open'))],
+        'defaultQuotaGb' => hnodesDefaultQuotaGb()];
 }
 
-function hnodesAdminAction(string $id, string $action, string $reason): array {
+function hnodesAdminAction(string $id, string $action, string $reason, array $in = []): array {
     if (!hnodesValidId($id)) return ['ok' => false, 'status' => 400, 'error' => 'Servidor no válido.'];
+    if ($action === 'quota' || $action === 'reset-usage') {
+        $gb = $in['gb'] ?? 0;
+        if ($action === 'quota' && (!is_int($gb) || $gb < 0 || $gb > 100000)) return ['ok' => false, 'status' => 400, 'error' => 'El límite debe estar entre 0 (el de siempre) y 100000 GB.'];
+        $found = hnodesUpdate('node:' . $id, static function (?array $n) use ($action, $gb) { if (!$n) return null; if ($action === 'quota') $n['quota_gb'] = $gb; $n['updated_at'] = time(); return $n; });
+        if (!$found) return ['ok' => false, 'status' => 404, 'error' => 'Ese servidor ya no existe.'];
+        if ($action === 'reset-usage') hnodesDel('usage:' . $id . ':' . hnodesMonth());
+        error_log('[hnodes] admin ' . $action . ' ' . $id);
+        return ['ok' => true, 'status' => 200, 'server' => hnodesView(hnodesSyncTunnel($id) ?? $found, true)];
+    }
     if (!in_array($action, ['suspend', 'resume', 'delete'], true)) return ['ok' => false, 'status' => 400, 'error' => 'Acción no válida.'];
     $found = false; $before = null;
     $result = hnodesUpdate('node:' . $id, function (?array $n) use ($action, $reason, &$found, &$before) {
@@ -282,4 +320,72 @@ function hnodesAdminAction(string $id, string $action, string $reason): array {
     error_log('[hnodes] admin ' . $action . ' ' . $id);
     if ($action === 'delete') { hnodesDel('seen:' . $id); if ($before) hncfRemove($before); return ['ok' => true, 'status' => 200, 'deleted' => true]; }
     return ['ok' => true, 'status' => 200, 'server' => hnodesView(hnodesSyncTunnel($id) ?? $result, true)];
+}
+
+
+/* ---------- abuse reports (public form at /denunciar; handled in the admin dashboard) ---------- */
+
+/** The server a report names: "s12.hashcodcodespace.dev", "https://s12…/x", "#12" or "12". */
+function hnodesFindByReference(string $ref): ?array {
+    $ref = strtolower(trim($ref));
+    if (preg_match('#^(?:https?://)?s(\d{1,7})\.' . preg_quote(hncfDomain(), '#') . '(?:[:/?\#]|$)#', $ref, $m) || preg_match('/^#?(\d{1,7})$/', $ref, $m)) {
+        foreach (hnodesAll() as $n) if ((int)$n['number'] === (int)$m[1]) return $n;
+    }
+    return null;
+}
+
+function hnodesReport(array $in): array {
+    $node = hnodesFindByReference((string)($in['server'] ?? ''));
+    if (!$node) return ['ok' => false, 'status' => 404, 'error' => 'No encontramos ese servidor. Escribe su dirección, por ejemplo s12.' . hncfDomain() . '.'];
+    $reason = (string)($in['reason'] ?? '');
+    if (!isset(HNODES_REPORT_REASONS[$reason])) return ['ok' => false, 'status' => 400, 'error' => 'Elige el motivo de la denuncia.'];
+    $details = trim(preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u', '', (string)($in['details'] ?? '')) ?? '');
+    if (mb_strlen($details) < 10 || mb_strlen($details) > 2000) return ['ok' => false, 'status' => 400, 'error' => 'Cuéntanos qué pasa (entre 10 y 2000 caracteres).'];
+    $contact = strtolower(trim((string)($in['contact'] ?? '')));
+    if ($contact !== '' && (strlen($contact) > 254 || !filter_var($contact, FILTER_VALIDATE_EMAIL))) return ['ok' => false, 'status' => 400, 'error' => 'El correo de contacto no es válido (o déjalo vacío).'];
+    $url = mb_substr(trim((string)($in['url'] ?? '')), 0, 500);
+    $id = 'r' . strtolower(hnodesDraw(12));
+    hnodesPut('report:' . $id, ['id' => $id, 'node_id' => $node['id'], 'number' => (int)$node['number'], 'reason' => $reason, 'details' => $details,
+        'url' => $url, 'contact' => $contact, 'status' => 'open', 'created_at' => time(), 'created_us' => (int)(microtime(true) * 1000000)]);
+    error_log('[hnodes] abuse report ' . $id . ' about server #' . (int)$node['number'] . ' (' . $reason . ')');
+    return ['ok' => true, 'status' => 200, 'id' => $id];
+}
+
+/** @return array[] newest first */
+function hnodesReports(): array {
+    $out = [];
+    foreach (hnodesKeys('report:') as $key) { $r = hnodesGet($key); if ($r) $out[] = $r; }
+    // Newest first; microseconds keep two reports from the same second in order.
+    usort($out, static fn($a, $b) => ($b['created_us'] ?? $b['created_at'] * 1000000) <=> ($a['created_us'] ?? $a['created_at'] * 1000000));
+    return $out;
+}
+
+function hnodesAdminReports(): array {
+    $nodes = []; foreach (hnodesAll() as $n) $nodes[$n['id']] = $n;
+    $list = array_map(static function (array $r) use ($nodes) {
+        $n = $nodes[$r['node_id']] ?? null;
+        return ['id' => $r['id'], 'number' => $r['number'], 'reason' => $r['reason'], 'reasonLabel' => HNODES_REPORT_REASONS[$r['reason']] ?? $r['reason'],
+            'details' => $r['details'], 'url' => $r['url'], 'contact' => $r['contact'], 'status' => $r['status'], 'createdAt' => $r['created_at'],
+            'resolution' => $r['resolution'] ?? '', 'server' => $n ? ['id' => $n['id'], 'name' => $n['name'], 'ownerEmail' => $n['owner_email'], 'status' => $n['status'],
+            'address' => hncfReady() ? 'https://' . hncfHostname($n) : null] : null];
+    }, hnodesReports());
+    return ['ok' => true, 'status' => 200, 'reports' => $list, 'reasons' => HNODES_REPORT_REASONS];
+}
+
+/** resolve: suspend the server (with the reason) and close; dismiss: close without action. */
+function hnodesAdminReportAction(string $rid, string $action, string $note): array {
+    if (!preg_match('/^r[a-z0-9]{12}$/', $rid) || !in_array($action, ['suspend', 'dismiss'], true)) return ['ok' => false, 'status' => 400, 'error' => 'Solicitud no válida.'];
+    $report = hnodesGet('report:' . $rid);
+    if (!$report) return ['ok' => false, 'status' => 404, 'error' => 'Esa denuncia ya no existe.'];
+    if ($action === 'suspend') {
+        $reason = 'Denuncia: ' . (HNODES_REPORT_REASONS[$report['reason']] ?? $report['reason']) . ($note !== '' ? ' — ' . mb_substr($note, 0, 150) : '');
+        $out = hnodesAdminAction($report['node_id'], 'suspend', $reason);
+        if (!$out['ok'] && $out['status'] !== 404) return $out;
+    }
+    hnodesUpdate('report:' . $rid, static function (?array $r) use ($action, $note) {
+        if (!$r) return null;
+        $r['status'] = $action === 'suspend' ? 'actioned' : 'dismissed'; $r['resolution'] = mb_substr($note, 0, 300); $r['resolved_at'] = time();
+        return $r;
+    });
+    return ['ok' => true, 'status' => 200];
 }

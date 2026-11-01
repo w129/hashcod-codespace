@@ -87,3 +87,27 @@ arranque automático, borra el token y la carpeta. El servidor se elimina de la 
 
 Código: `hashcod-nodes-install.php`, `local-agent/install/`. Prueba: `node tests/e2e/test_nodes_install.cjs` (instalación
 real con `curl | sh` en Linux). El script de Windows no se pudo ejecutar en el entorno de pruebas: se valida en un equipo.
+
+## Límites de tráfico y denuncias
+
+**Tráfico mensual por servidor** — 5 GB por defecto (`HASHCOD_NODES_MONTHLY_GB` en Railway); el admin puede poner
+un límite propio a un servidor (**Límite**, 0 = el de siempre) o **Reiniciar consumo** del mes. La puerta de enlace
+cuenta los bytes servidos (peticiones, respuestas y WebSockets) y el agente los informa en cada señal (a los 10 s si hay
+tráfico pendiente; si el informe falla, los conserva). Al llegar al límite la plataforma cambia la ruta del túnel a
+**503 en Cloudflare** y el agente deja de publicar hasta el mes siguiente (UTC). La tarjeta del usuario muestra
+«Tráfico este mes» con su barra; el admin ve el consumo de cada servidor y el filtro «Límite alcanzado».
+Límite conocido: el consumo lo informa el agente; quien modifique su agente podría informar menos. Para eso están las
+denuncias y la suspensión en el borde.
+
+**Peticiones por visitante** — la puerta de enlace limita a 600 por minuto y por IP de visitante (`CF-Connecting-IP`;
+`HASHCOD_GATEWAY_RATE` en el equipo). Al pasarlo responde 429 con una página clara.
+
+**Denuncias** — página pública **/denunciar** (`?s=12` rellena el servidor): dirección, motivo, página concreta,
+detalles y correo opcional; 5 denuncias por hora y por IP; exenta del bloqueo de VPN. Cada página de la puerta de enlace
+(privado, app caída, límite…) enlaza a ella y todas las respuestas llevan `X-Hashcod-Report`. En el admin,
+**Infraestructura › Denuncias**: abiertas / con suspensión / descartadas; **Suspender servidor** (motivo «Denuncia: …»
+que ve el dueño; 503 en el borde al instante) o **Descartar**. API: `POST /api/nodes/report`,
+`GET /api/admin/node-reports`, `POST /api/admin/node-report {id, action: suspend|dismiss, note}`,
+`POST /api/admin/node {id, action: quota, gb} | {id, action: reset-usage}`.
+
+Prueba: `node tests/e2e/test_nodes_abuse.cjs` (agente y app reales, Cloudflare simulado, Chromium).

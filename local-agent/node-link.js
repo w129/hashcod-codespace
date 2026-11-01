@@ -70,7 +70,7 @@ async function appHost(port) {
 function createPublisher(config, { file = CONFIG, log = () => {}, gatewayPort = Number(process.env.HASHCOD_GATEWAY_PORT) || GATEWAY_PORT } = {}) {
   let plan = { enabled: false }, gateway = null, lastMissingRetry = Date.now(), host = '127.0.0.1';
   const tunnel = createTunnel({ log });
-  const state = () => (plan.enabled && plan.run ? { hostname: plan.hostname, visibility: plan.visibility, port: plan.port, appHost: host, accessKey: config.accessKey } : null);
+  const state = () => (plan.enabled && plan.run ? { hostname: plan.hostname, visibility: plan.visibility, port: plan.port, appHost: host, accessKey: config.accessKey, reportUrl: plan.reportUrl || '' } : null);
   const save = () => writeConfig(config, file);
   return {
     async status() {
@@ -79,6 +79,10 @@ function createPublisher(config, { file = CONFIG, log = () => {}, gatewayPort = 
       if (found) host = found;
       return { tunnel: tunnel.state, hasToken: !!config.tunnelToken, hasKey: !!config.accessKey, keyId: config.keyId || '', appUp: plan.port ? !!found : null };
     },
+    /** Traffic since the last accepted heartbeat; given back if the platform did not take it. */
+    takeBytes() { return gateway ? gateway.takeBytes() : 0; },
+    get pendingBytes() { return gateway ? gateway.pendingBytes : 0; },
+    giveBack(b) { if (gateway && b > 0) gateway.giveBack(b); },
     async apply(next) {
       if (!next || !next.enabled) { plan = { enabled: false }; tunnel.stop(); return; }
       let dirty = false;
@@ -111,8 +115,9 @@ function heartbeat(config, { log = () => {}, onState = () => {}, file = CONFIG }
   const say = (key, text) => { if (key !== last) { last = key; log(text); } };
   const tick = () => new Promise(resolve => {
     const info = machineInfo();
-    let sent = null;
-    publisher.status().then(pub => { sent = pub; return call(config.platform, { action: 'heartbeat', os: info.os, agent: info.agent, uptime: Math.round((Date.now() - started) / 1000), ...pub }, config.token); }).then(async ({ status, data }) => {
+    let sent = null, bytes = 0;
+    publisher.status().then(pub => { sent = pub; bytes = publisher.takeBytes(); return call(config.platform, { action: 'heartbeat', os: info.os, agent: info.agent, uptime: Math.round((Date.now() - started) / 1000), bytes, ...pub }, config.token); }).then(async ({ status, data }) => {
+      if (status !== 200) publisher.giveBack(bytes);
       if (status === 401) { publisher.stop(); forgetConfig(file); say('gone', 'Este equipo fue eliminado de tu cuenta de Hashcod. Vuelve a conectarlo con un código nuevo.'); onState({ state: 'gone' }); resolve('gone'); return; }
       if (status !== 200 || !data.ok) { say('err' + status, `La plataforma no aceptó la señal (${status}). Se reintentará.`); resolve(60); return; }
       await publisher.apply(data.publish).catch(() => {});
@@ -124,8 +129,9 @@ function heartbeat(config, { log = () => {}, onState = () => {}, file = CONFIG }
       await new Promise(done => setTimeout(done, 1500));
       const now = await publisher.status().catch(() => sent);
       const moved = sent && (now.tunnel !== sent.tunnel || now.appUp !== sent.appUp || now.hasToken !== sent.hasToken);
-      resolve(data.state === 'suspended' ? 300 : moved ? 3 : Math.max(10, Number(data.heartbeatSeconds) || 30));
-    }).catch(() => { say('net', 'Sin conexión con la plataforma. Se reintentará.'); resolve(60); });
+      // Traffic waiting to be counted: report it within 10 s so the monthly limit is enforced on time.
+      resolve(data.state === 'suspended' ? 300 : moved ? 3 : publisher.pendingBytes > 0 ? 10 : Math.max(10, Number(data.heartbeatSeconds) || 30));
+    }).catch(() => { publisher.giveBack(bytes); say('net', 'Sin conexión con la plataforma. Se reintentará.'); resolve(60); });
   });
   const done = new Promise(resolve => {
     const loop = async () => { if (stopped) return resolve('stopped'); const next = await tick(); if (next === 'gone') return resolve('gone'); if (!stopped) timer = setTimeout(loop, next * 1000); else resolve('stopped'); };

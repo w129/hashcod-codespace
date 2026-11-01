@@ -1,11 +1,12 @@
 import React, { useCallback, useEffect, useId, useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import ServerIcon from '../nodes/ServerIcon';
+import { gbText } from '../nodes/NodesTool';
 
 // Infraestructura > Servidores: every server users linked with the local agent (phase 1: registration and presence).
 // The administrator sees owner, state and last signal and can suspend, resume or delete a server. Nothing here runs
 // anything on the users' machines. GET /api/admin/nodes, POST /api/admin/node (behind adminRequire()).
-const FILTERS = [['all', 'Todos'], ['online', 'En línea'], ['offline', 'Desconectados'], ['paused', 'Pausados'], ['suspended', 'Suspendidos']];
+const FILTERS = [['all', 'Todos'], ['online', 'En línea'], ['offline', 'Desconectados'], ['paused', 'Pausados'], ['suspended', 'Suspendidos'], ['over', 'Límite alcanzado']];
 const stateOf = s => (s.status === 'suspended' ? 'suspended' : s.status === 'paused' ? 'paused' : s.online ? 'online' : 'offline');
 const LABEL = { online: 'En línea', offline: 'Desconectado', paused: 'Pausado', suspended: 'Suspendido' };
 const ago = ts => {
@@ -22,7 +23,7 @@ export default function NodesView() {
   const [state, setState] = useState({ status: 'loading', servers: [], totals: null, error: '' });
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('all');
-  const [pending, setPending] = useState({ id: '', action: '', reason: '' });
+  const [pending, setPending] = useState({ id: '', action: '', reason: '', gb: '' });
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
 
@@ -32,14 +33,14 @@ export default function NodesView() {
       if (response.status === 403) { window.location.assign('/'); return; }
       const data = await response.json();
       if (!response.ok || !data.ok) throw new Error(data.error || 'No se pudieron leer los servidores.');
-      setState({ status: 'ok', servers: data.servers, totals: data.totals, error: '' });
+      setState({ status: 'ok', servers: data.servers, totals: data.totals, defaultQuotaGb: data.defaultQuotaGb, error: '' });
     } catch (e) { setState(s => ({ ...s, status: s.servers.length ? 'ok' : 'error', error: e.message })); }
   }, []);
   useEffect(() => { load(); const id = setInterval(load, 15000); return () => clearInterval(id); }, [load]);
 
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return state.servers.filter(s => (filter === 'all' || stateOf(s) === filter)
+    return state.servers.filter(s => (filter === 'all' || (filter === 'over' ? s.usage?.over : stateOf(s) === filter))
       && (!q || [s.name, s.ownerEmail, `#${s.number}`, String(s.number), s.os].some(v => v && String(v).toLowerCase().includes(q))));
   }, [state.servers, filter, query]);
 
@@ -47,11 +48,13 @@ export default function NodesView() {
     const { id, action, reason } = pending;
     setBusy(true); setMessage('');
     try {
-      const response = await fetch('/api/admin/node', { method: 'POST', credentials: 'same-origin', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, action, reason }) });
+      const gb = pending.gb === '' ? 0 : Number(pending.gb);
+      if (action === 'quota' && (!Number.isInteger(gb) || gb < 0 || gb > 100000)) throw new Error('Escribe un número entero de GB (0 = el límite de siempre).');
+      const response = await fetch('/api/admin/node', { method: 'POST', credentials: 'same-origin', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, action, reason, gb }) });
       const data = await response.json().catch(() => ({}));
       if (!response.ok || !data.ok) throw new Error(data.error || 'No se pudo completar la acción.');
-      setMessage(action === 'delete' ? 'Servidor eliminado. Su agente se desconectará en la próxima señal.' : action === 'suspend' ? 'Servidor suspendido.' : 'Servidor reactivado.');
-      setPending({ id: '', action: '', reason: '' });
+      setMessage({ delete: 'Servidor eliminado. Su agente se desconectará en la próxima señal.', suspend: 'Servidor suspendido.', resume: 'Servidor reactivado.', quota: 'Límite de tráfico guardado.', 'reset-usage': 'Consumo del mes reiniciado: el servidor vuelve a publicarse.' }[action]);
+      setPending({ id: '', action: '', reason: '', gb: '' });
       await load();
     } catch (e) { setMessage(e.message); }
     setBusy(false);
@@ -64,7 +67,7 @@ export default function NodesView() {
         <div className="hadm-docs-titles">
           <span className="hadm-review-mark" aria-hidden="true"><ServerIcon className="hadm-nodes-icon" /></span>
           <div><h2 id="hadm-nodes-title">Servidores</h2>
-            <p className="hadm-note">{t ? `${t.all} conectados a Hashcod · ${t.online} en línea · ${t.suspended} suspendidos` : 'Leyendo los servidores…'}</p></div>
+            <p className="hadm-note">{t ? `${t.all} conectados a Hashcod · ${t.online} en línea · ${t.suspended} suspendidos · ${t.overQuota} con el límite alcanzado · límite ${state.defaultQuotaGb} GB/mes` : 'Leyendo los servidores…'}</p></div>
         </div>
         <div className="hadm-accounts-tools">
           <label className="hadm-search" htmlFor={searchId}><SearchIcon /><input id={searchId} type="search" aria-label="Buscar servidor o dueño" placeholder="Buscar servidor o dueño" value={query} autoComplete="off" onChange={e => setQuery(e.target.value)} /></label>
@@ -88,20 +91,23 @@ export default function NodesView() {
           <span className="hadm-doc-mark hadm-node-num" aria-hidden="true">#{s.number}</span>
           <span className="hadm-acct-main">
             <span className="hadm-acct-email" title={s.name}>{s.name} <span className="hadm-node-pill" data-state={st}><i aria-hidden="true" />{LABEL[st]}</span></span>
-            <span className="hadm-acct-meta"><span>{s.ownerEmail}</span><span>{s.os || 'sistema desconocido'}</span><span>última señal {ago(s.lastSeen)}</span>{s.address ? <span className="hadm-node-address">{s.address.replace(/^https:\/\//, '')}</span> : null}{s.port ? <span className="hadm-tag">puerto {s.port}</span> : null}{s.tunnel === 'running' && s.online ? <span className="hadm-tag hadm-tag--live">publicado</span> : s.tunnel === 'missing' ? <span className="hadm-tag">sin cloudflared</span> : null}<span className="hadm-tag">{s.visibility === 'public' ? 'público' : 'privado'}</span></span>
+            <span className="hadm-acct-meta"><span>{s.ownerEmail}</span><span>{s.os || 'sistema desconocido'}</span><span>última señal {ago(s.lastSeen)}</span>{s.address ? <span className="hadm-node-address">{s.address.replace(/^https:\/\//, '')}</span> : null}{s.port ? <span className="hadm-tag">puerto {s.port}</span> : null}{s.tunnel === 'running' && s.online ? <span className="hadm-tag hadm-tag--live">publicado</span> : s.tunnel === 'missing' ? <span className="hadm-tag">sin cloudflared</span> : null}<span className="hadm-tag">{s.visibility === 'public' ? 'público' : 'privado'}</span>{s.usage ? <span className={`hadm-tag ${s.usage.over ? 'hadm-tag--over' : ''}`}>{gbText(s.usage.bytes)} / {gbText(s.usage.limit)}{s.usage.customGb ? ' (propio)' : ''}</span> : null}</span>
             {st === 'suspended' && s.suspendedReason && <span className="hadm-node-reason">Motivo: {s.suspendedReason}</span>}
             {pending.id === s.id && <span className="hadm-node-confirm" role="group" aria-label="Confirmar acción">
+              {pending.action === 'quota' && <input aria-label="Límite mensual en GB" inputMode="numeric" placeholder={`GB al mes (0 = ${state.defaultQuotaGb} GB, el de siempre)`} value={pending.gb} onChange={e => setPending(p => ({ ...p, gb: e.target.value.replace(/[^0-9]/g, '') }))} />}
               {pending.action === 'suspend' && <input aria-label="Motivo de la suspensión (opcional)" placeholder="Motivo (opcional, lo verá el usuario)" maxLength={200} value={pending.reason} onChange={e => setPending(p => ({ ...p, reason: e.target.value }))} />}
-              <span>{pending.action === 'delete' ? `¿Eliminar el servidor #${s.number}? El usuario tendrá que volver a conectarlo.` : pending.action === 'suspend' ? `¿Suspender el servidor #${s.number}?` : `¿Reactivar el servidor #${s.number}?`}</span>
-              <button type="button" className={`hadm-btn ${pending.action === 'resume' ? '' : 'hadm-node-danger'}`} disabled={busy} onClick={run}>{busy ? 'Aplicando…' : 'Confirmar'}</button>
-              <button type="button" className="hadm-btn" disabled={busy} onClick={() => setPending({ id: '', action: '', reason: '' })}>Cancelar</button>
+              <span>{{ delete: `¿Eliminar el servidor #${s.number}? El usuario tendrá que volver a conectarlo.`, suspend: `¿Suspender el servidor #${s.number}?`, resume: `¿Reactivar el servidor #${s.number}?`, quota: `Límite de tráfico del #${s.number}:`, 'reset-usage': `¿Reiniciar el consumo de este mes del #${s.number}?` }[pending.action]}</span>
+              <button type="button" className={`hadm-btn ${['resume', 'quota', 'reset-usage'].includes(pending.action) ? '' : 'hadm-node-danger'}`} disabled={busy} onClick={run}>{busy ? 'Aplicando…' : 'Confirmar'}</button>
+              <button type="button" className="hadm-btn" disabled={busy} onClick={() => setPending({ id: '', action: '', reason: '', gb: '' })}>Cancelar</button>
             </span>}
           </span>
           <span className="hadm-acct-actions">
             {st === 'suspended'
-              ? <button type="button" className="hadm-btn" onClick={() => setPending({ id: s.id, action: 'resume', reason: '' })}>Reactivar</button>
-              : <button type="button" className="hadm-btn" onClick={() => setPending({ id: s.id, action: 'suspend', reason: '' })}>Suspender</button>}
-            <button type="button" className="hadm-btn" onClick={() => setPending({ id: s.id, action: 'delete', reason: '' })}>Eliminar</button>
+              ? <button type="button" className="hadm-btn" onClick={() => setPending({ id: s.id, action: 'resume', reason: '', gb: '' })}>Reactivar</button>
+              : <button type="button" className="hadm-btn" onClick={() => setPending({ id: s.id, action: 'suspend', reason: '', gb: '' })}>Suspender</button>}
+            <button type="button" className="hadm-btn" onClick={() => setPending({ id: s.id, action: 'quota', reason: '', gb: s.usage?.customGb ? String(s.usage.customGb) : '' })}>Límite</button>
+            {s.usage?.bytes > 0 && <button type="button" className="hadm-btn" onClick={() => setPending({ id: s.id, action: 'reset-usage', reason: '', gb: '' })}>Reiniciar consumo</button>}
+            <button type="button" className="hadm-btn" onClick={() => setPending({ id: s.id, action: 'delete', reason: '', gb: '' })}>Eliminar</button>
           </span>
         </motion.li>; })}
       </ul>}

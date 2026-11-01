@@ -55,7 +55,7 @@ function hncfOk(array $r): bool { return $r['status'] >= 200 && $r['status'] < 3
 /** The ingress the tunnel should have for this server's state. */
 function hncfIngress(array $node): array {
     $host = hncfHostname($node);
-    $live = $node['status'] === 'active';
+    $live = $node['status'] === 'active' && empty($node['_over_quota']);   // over the monthly traffic limit: 503 at the edge
     return ['config' => ['ingress' => [
         $live ? ['hostname' => $host, 'service' => HNCF_GATEWAY, 'originRequest' => ['httpHostHeader' => $host]] : ['hostname' => $host, 'service' => 'http_status:503'],
         ['service' => 'http_status:404'],

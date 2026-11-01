@@ -63,3 +63,10 @@
 .hnd .hnd-download { justify-self: start; text-decoration: none; min-height: 40px; padding: 8px 16px; }
 @media (max-width: 600px) { .hnd .hnd-download { justify-self: stretch; } }
 .hnd-lead { margin: 0; color: #404040; font-size: 13px; }
+.hnd-usage { display: grid; gap: 6px; }
+.hnd-usage-row { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: #858585; }
+.hnd-usage-row b { color: #171717; font-weight: 600; }
+.hnd-usage-bar { height: 6px; border-radius: 999px; background: #efefef; overflow: hidden; }
+.hnd-usage-bar i { display: block; height: 100%; border-radius: inherit; background: #171717; transition: width .3s ease; }
+.hnd-usage[data-over="true"] .hnd-usage-bar i { background: #b3261e; }
+@media (prefers-reduced-motion: reduce) { .hnd-usage-bar i { transition: none; } }

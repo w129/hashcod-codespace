@@ -34,12 +34,15 @@ function stateOf(server) {
   return server.online ? ['online', 'En línea'] : ['offline', 'Desconectado'];
 }
 
+export const gbText = b => { const g = b / 1e9; return g >= 10 ? `${Math.round(g)} GB` : g >= 0.01 ? `${g.toFixed(2).replace(/\.?0+$/, '')} GB` : `${Math.round(b / 1e6)} MB`; };
+const dayText = ts => new Date(ts * 1000).toLocaleDateString('es', { day: 'numeric', month: 'long' });
 const CLOUDFLARED = 'https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/';
 /** Where publishing stands: [tone, text, help link?]. */
 function publishState(server) {
   if (!server.publishing) return ['muted', 'La publicación https aún no está activa en la plataforma.'];
   if (server.status === 'suspended') return ['bad', 'No publicado: servidor suspendido.'];
   if (server.status === 'paused') return ['muted', 'No publicado: servidor pausado.'];
+  if (server.usage?.over) return ['bad', `Llegaste al límite de tráfico de este mes (${gbText(server.usage.limit)}). Vuelve a publicarse el ${dayText(server.usage.resetsAt)}.`];
   if (!server.port) return ['warn', 'Elige el puerto de tu app para publicarla.'];
   if (!server.tunnelReady) return ['muted', 'Preparando la dirección…'];
   if (!server.online) return ['warn', 'Tu equipo está desconectado: enciende el agente.'];
@@ -79,6 +82,11 @@ function ServerCard({ server, onAction, onOpen, busy }) {
       <div><dt>Última señal</dt><dd>{ago(server.lastSeen)}</dd></div>
       <div><dt>Dirección https</dt><dd>{server.address ? <span className="hnd-address">{server.address.replace(/^https:\/\//, '')}</span> : <span className="hnd-soon">Pronto: s{server.number}.hashcodcodespace.dev</span>}</dd></div>
     </dl>
+    {server.usage && <div className="hnd-usage" data-over={server.usage.over ? 'true' : 'false'}>
+      <div className="hnd-usage-row"><span>Tráfico este mes</span><b>{gbText(server.usage.bytes)} de {gbText(server.usage.limit)}</b></div>
+      <div className="hnd-usage-bar" role="progressbar" aria-label="Tráfico usado este mes" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.min(100, Math.round(server.usage.bytes * 100 / Math.max(1, server.usage.limit)))}>
+        <i style={{ width: `${Math.min(100, server.usage.bytes * 100 / Math.max(1, server.usage.limit))}%` }} /></div>
+    </div>}
     {(() => { const [tone, text, help] = publishState(server); return <p className="hnd-publish" data-tone={tone} role="status"><i aria-hidden="true" />{text}{help && <> <a href={help} target="_blank" rel="noreferrer">Cómo instalarlo ↗</a></>}</p>; })()}
     <div className="hnd-settings">
       <label className="hnd-field"><span>Puerto local a publicar</span>

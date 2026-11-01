@@ -41,7 +41,7 @@ function vpnGateExemptPath(string $path): bool {
     foreach (['/components/', '/assets/', '/.well-known/', '/verify/', '/api/constancia/public/', '/api/admin', '/admin', '/apps/', '/servidor/'] as $prefix) {
         if (str_starts_with($path, $prefix)) return true;
     }
-    return in_array($path, ['/api/vpn-gate', '/api/nodes/agent', '/api/constancia/ledger-head', '/api/hashcod-review/verify', '/api/hashcod-review/revoked',
+    return in_array($path, ['/api/vpn-gate', '/api/nodes/agent', '/api/nodes/report', '/denunciar', '/api/constancia/ledger-head', '/api/hashcod-review/verify', '/api/hashcod-review/revoked',
         '/api/neural/webhook', '/robots.txt', '/favicon.ico', '/sitemap.xml'], true);
 }
 
@@ -166,7 +166,7 @@ function vpnGateCss(): string {
         . '.vg-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:13px;background:var(--accent);color:var(--accent-ink)}.vg-icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}'
         . '.vg-eyebrow{display:block;margin-top:18px;color:var(--muted);font:700 10px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}'
         . 'h1{margin:6px 0 8px;font-size:23px;line-height:1.15;letter-spacing:-.025em}p{margin:0 0 12px}.vg-steps{margin:4px 0 18px;padding-left:20px;color:var(--muted)}.vg-steps li{margin:4px 0}'
-        . '.vg-btn{width:100%;min-height:46px;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font:650 14px/1 inherit;font-family:inherit;cursor:pointer;transition:transform .1s,opacity .15s}'
+        . '.vg-btn{width:100%;min-height:46px;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font:650 14px/1 system-ui,sans-serif;font-family:inherit;cursor:pointer;transition:transform .1s,opacity .15s}'
         . '.vg-btn:hover{opacity:.9}.vg-btn:active{transform:scale(.98)}.vg-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.vg-btn[disabled]{opacity:.6;cursor:progress}'
         . '.vg-status{min-height:20px;margin:10px 0 0;color:var(--warn);font-size:13px}.vg-note{margin:8px 0 0;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}'
         . '@media (prefers-reduced-motion:reduce){.vg-btn{transition:none}}';

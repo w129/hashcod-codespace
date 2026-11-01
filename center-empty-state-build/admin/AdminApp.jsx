@@ -13,6 +13,7 @@ import ReviewRequestsView from './ReviewRequestsView';
 import TokenizationRequestsView from './TokenizationRequestsView';
 import ConstanciasView from './ConstanciasView';
 import NodesView from './NodesView';
+import NodeReportsView from './NodeReportsView';
 import FactoryGateView from './FactoryGateView';
 import { AreaSpark, MultiLine } from './charts';
 import './admin.css';
@@ -32,7 +33,7 @@ const MENU = [
   { id: 'secciones', group: 'SECCIONES' },
   { id: 'usuarios', label: 'Usuarios', children: [{ label: 'Cuentas', view: 'cuentas' }, { label: 'Sesiones', view: 'sesiones' }, { label: 'Invitaciones', view: 'invitaciones' }] },
   { id: 'negocio', label: 'Negocio', children: [{ label: 'Suscripciones', view: 'suscripciones' }, { label: 'Solicitudes de IA', view: 'solicitudes-ia' }, { label: 'Revisar solicitudes', view: 'revisar-solicitudes' }, { label: 'Solicitudes de tokenización', view: 'solicitudes-tokenizacion' }, { label: 'Constancias (PSOT)', view: 'constancias' }] },
-  { id: 'infraestructura', label: 'Infraestructura', children: [{ label: 'Servidores', view: 'servidores' }] },
+  { id: 'infraestructura', label: 'Infraestructura', children: [{ label: 'Servidores', view: 'servidores' }, { label: 'Denuncias', view: 'denuncias' }] },
   { id: 'seguridad', label: 'Seguridad', children: [{ label: 'Entrada de la Fábrica HIN', view: 'fabrica-hin' }, { label: 'Entradas de administrador' }, { label: 'Registro de actividad' }] },
 ];
 const PROVIDER_LABEL = { email: 'Correo y contraseña', github: 'GitHub', google: 'Google', discord: 'Discord' };
@@ -220,7 +221,7 @@ function Dashboard({ stats }) {
   </div>;
 }
 
-const VIEWS = ['cuentas', 'sesiones', 'invitaciones', 'suscripciones', 'solicitudes-ia', 'revisar-solicitudes', 'solicitudes-tokenizacion', 'constancias', 'servidores', 'fabrica-hin'];
+const VIEWS = ['cuentas', 'sesiones', 'invitaciones', 'suscripciones', 'solicitudes-ia', 'revisar-solicitudes', 'solicitudes-tokenizacion', 'constancias', 'servidores', 'denuncias', 'fabrica-hin'];
 const viewFromHash = () => { const v = window.location.hash.slice(1); return VIEWS.includes(v) ? v : 'panel'; };
 
 export default function AdminApp() {
@@ -243,6 +244,7 @@ export default function AdminApp() {
         : view === 'solicitudes-tokenizacion' ? <TokenizationRequestsView />
         : view === 'constancias' ? <ConstanciasView />
         : view === 'servidores' ? <NodesView />
+        : view === 'denuncias' ? <NodeReportsView />
         : view === 'fabrica-hin' ? <FactoryGateView />
         : state.data ? <Dashboard stats={state.data} />
         : <div className="hadm-grid"><Card className="hadm-state" title={state.status === 'error' ? 'No se pudieron cargar las estadísticas' : 'Cargando estadísticas…'}>

@@ -2,6 +2,7 @@
 declare(strict_types=1);
 /**
  * /api/nodes        — the signed-in account's servers. GET list; POST {action: pair-start | open | rename | pause | resume | settings | delete, id, …}
+ * /api/nodes/report — public abuse report (POST {server, reason, details, url?, contact?}) from /denunciar
  * /api/nodes/agent  — the local agent on the user's machine. POST {action: claim, code, name, os, agent, port}
  *                     or (Authorization: Bearer <id>.<secret>) {action: heartbeat, os, agent, uptime}
  * Administrator routes (/api/admin/nodes, /api/admin/node) live in router.php behind adminRequire().
@@ -9,12 +10,22 @@ declare(strict_types=1);
 define('HCS_LIBRARY_ONLY', true);
 require_once __DIR__ . '/hashcod-shared-cloud.php';
 require_once __DIR__ . '/hashcod-nodes-lib.php';
+if (!function_exists('mldsaOriginAllowed')) require_once __DIR__ . '/mldsa-access.php';   // same-origin checks (report form, account actions)
 
 $path = (string)($_SERVER['HASHCOD_NODES_PATH'] ?? '/api/nodes');
 $method = strtoupper((string)($_SERVER['REQUEST_METHOD'] ?? 'GET'));
 $reply = static function (array $out): void { $status = (int)($out['status'] ?? 200); unset($out['status']); hcsJson($out, $status); };
 
 try {
+    if ($path === '/api/nodes/report') {
+        // Public abuse reports from /denunciar (no session needed; same-origin form, rate limited per IP).
+        if ($method !== 'POST') hcsJson(['ok' => false, 'error' => 'Method not allowed.'], 405);
+        securityBootstrap('api');
+        if (!mldsaOriginAllowed() || strcasecmp((string)($_SERVER['HTTP_X_REQUESTED_WITH'] ?? ''), 'XMLHttpRequest') !== 0) hcsJson(['ok' => false, 'error' => 'Same-origin request required.'], 403);
+        $rate = securityRateAllowSliding('hnodes_report', 5, 3600);
+        if (empty($rate['allowed'])) hcsJson(['ok' => false, 'error' => 'Ya enviaste varias denuncias. Espera un rato antes de enviar otra.'], 429);
+        $reply(hnodesReport(hcsBody()));
+    }
     if ($path === '/api/nodes/agent') {
         // Machine to machine: no cookies, no browser. Authenticated by the pairing code (claim) or the server token.
         if ($method !== 'POST') hcsJson(['ok' => false, 'error' => 'Method not allowed.'], 405);

@@ -49,12 +49,18 @@ async function claim(platform, code, { name, port } = {}, file = CONFIG) {
   return config;
 }
 
-function appUp(port) {
+function reachable(host, port) {
   return new Promise((resolve) => {
-    if (!port) return resolve(null);
-    const s = net.connect({ host: '127.0.0.1', port, timeout: 1000 }, () => { s.destroy(); resolve(true); });
+    const s = net.connect({ host, port, timeout: 1000 }, () => { s.destroy(); resolve(true); });
     s.on('error', () => resolve(false)); s.on('timeout', () => { s.destroy(); resolve(false); });
   });
+}
+/** Which loopback address the app answers on: many dev servers (Vite, Next…) listen on localhost = ::1 only. */
+async function appHost(port) {
+  if (!port) return null;
+  if (await reachable('127.0.0.1', port)) return '127.0.0.1';
+  if (await reachable('::1', port)) return '::1';
+  return '';
 }
 
 /**
@@ -62,14 +68,16 @@ function appUp(port) {
  * run; the gateway (127.0.0.1:47616) faces the tunnel; cloudflared runs with the platform-issued token.
  */
 function createPublisher(config, { file = CONFIG, log = () => {}, gatewayPort = Number(process.env.HASHCOD_GATEWAY_PORT) || GATEWAY_PORT } = {}) {
-  let plan = { enabled: false }, gateway = null, lastMissingRetry = Date.now();
+  let plan = { enabled: false }, gateway = null, lastMissingRetry = Date.now(), host = '127.0.0.1';
   const tunnel = createTunnel({ log });
-  const state = () => (plan.enabled && plan.run ? { hostname: plan.hostname, visibility: plan.visibility, port: plan.port, accessKey: config.accessKey } : null);
+  const state = () => (plan.enabled && plan.run ? { hostname: plan.hostname, visibility: plan.visibility, port: plan.port, appHost: host, accessKey: config.accessKey } : null);
   const save = () => writeConfig(config, file);
   return {
     async status() {
       if (tunnel.state === 'missing' && Date.now() - lastMissingRetry > 300000) { lastMissingRetry = Date.now(); tunnel.retryMissing(); }
-      return { tunnel: tunnel.state, hasToken: !!config.tunnelToken, hasKey: !!config.accessKey, keyId: config.keyId || '', appUp: plan.port ? await appUp(plan.port) : null };
+      const found = plan.port ? await appHost(plan.port) : null;
+      if (found) host = found;
+      return { tunnel: tunnel.state, hasToken: !!config.tunnelToken, hasKey: !!config.accessKey, keyId: config.keyId || '', appUp: plan.port ? !!found : null };
     },
     async apply(next) {
       if (!next || !next.enabled) { plan = { enabled: false }; tunnel.stop(); return; }

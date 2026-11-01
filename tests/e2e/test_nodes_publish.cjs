@@ -144,6 +144,18 @@ const gw = (p, headers = {}, method = 'GET') => new Promise((resolve, reject) =>
     await post('/api/nodes', { action: 'settings', id: s.id, port: appPort, visibility: 'public' }, A);
     await agent.stopAndWait(); agent = runAgent([]); await agent.waitFor(/público/);
     assert.equal((await gw('/')).status, 200, 'public server open to anyone');
+    // Apps that listen on localhost = ::1 only (Vite, Next…) are found too.
+    const v6 = http.createServer((q, rs) => rs.end('hola por ipv6'));
+    await new Promise((res2, rej2) => v6.once('error', rej2).listen(appPort + 1, '::1', res2)).catch(() => null);
+    if (v6.listening) {
+      await post('/api/nodes', { action: 'settings', id: s.id, port: appPort + 1, visibility: 'public' }, A);
+      await agent.stopAndWait(); agent = runAgent([]); await agent.waitFor(/público/);
+      for (let i = 0; i < 40 && (r = await gw('/')).body !== 'hola por ipv6'; i++) await sleep(250);
+      assert.equal(r.body, 'hola por ipv6', 'an app on ::1 is reached');
+      v6.close();
+      await post('/api/nodes', { action: 'settings', id: s.id, port: appPort, visibility: 'public' }, A);
+      await agent.stopAndWait(); agent = runAgent([]); await agent.waitFor(/público/);
+    }
     await new Promise(rs => app.close(rs));
     r = await gw('/'); assert.equal(r.status, 503, 'not 502: Cloudflare would hide the page'); assert.match(r.body, new RegExp(`puerto ${appPort}`));
 

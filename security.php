@@ -97,7 +97,7 @@ function securityCspProviderOrigins(): array {
 }
 
 function securityCspConnectSources(): string {
-    $sources = ["'self'", 'https://challenges.cloudflare.com', 'https://cdn.jsdelivr.net', 'https://api.github.com', 'https://celestrak.org', 'https://earthquake.usgs.gov', 'https://api.wheretheiss.at', 'https://nominatim.openstreetmap.org', 'https://api.spacexdata.com'];
+    $sources = ["'self'", 'https://challenges.cloudflare.com', 'https://cdn.jsdelivr.net', 'https://api.github.com', 'https://celestrak.org', 'https://earthquake.usgs.gov', 'https://api.wheretheiss.at', 'https://nominatim.openstreetmap.org', 'https://api.spacexdata.com', 'https://tiles.openfreemap.org'];   // OpenFreeMap: the Ubicación map (style, vector tiles, glyphs, sprites)
     $providers = securityCspProviderOrigins();
     $sources[] = 'wss://hashcod-skill-chat-production.up.railway.app';
     $sources = array_merge($sources, $providers);
@@ -120,7 +120,7 @@ function securityApplyHeaders() {
         header('X-Content-Type-Options: nosniff');
         header('X-Frame-Options: DENY');
         header('Referrer-Policy: strict-origin-when-cross-origin');
-        header('Permissions-Policy: camera=(self), microphone=(), geolocation=(), payment=(), usb=()');      // the camera only for this origin (the OCR scanner's live camera); other origins and the microphone stay blocked
+        header('Permissions-Policy: camera=(self), microphone=(), geolocation=(self), payment=(), usb=()');      // camera (OCR scanner) and geolocation (Ubicación en tiempo real) only for this origin; other origins and the microphone stay blocked
         header('Cross-Origin-Opener-Policy: same-origin');
         header('Cross-Origin-Resource-Policy: same-origin');
         header('X-DNS-Prefetch-Control: off');
@@ -135,7 +135,7 @@ function securityApplyHeaders() {
             "frame-ancestors 'none'; " .
             "object-src 'none'; " .
             "form-action 'self'; " .
-            "img-src 'self' data: blob: https://avatars.githubusercontent.com https://images.unsplash.com https://img.icons8.com " . implode(' ', securityCspProviderOrigins()) . "; " .
+            "img-src 'self' data: blob: https://avatars.githubusercontent.com https://images.unsplash.com https://img.icons8.com https://tiles.openfreemap.org " . implode(' ', securityCspProviderOrigins()) . "; " .
             "font-src 'self' data: https://fonts.gstatic.com; " .
             "style-src 'self' 'nonce-" . securityCspNonce() . "' https://fonts.googleapis.com; " .
             "style-src-attr 'unsafe-inline'; " .

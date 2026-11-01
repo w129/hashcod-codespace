@@ -1,0 +1,40 @@
+/* Ubicación en tiempo real (Aleph map view) — same .htk-shell language as the other platform tools. */
+.hloc { --hloc-ink: #171717; --hloc-line: #ededed; --hloc-muted: #858585; }
+.hloc-mark { color: var(--hloc-ink); }
+.hloc-aleph-icon { width: 22px; height: 22px; display: block; }
+.hashcod-expanding-button-group__icon svg.hloc-aleph-icon { width: 14px; height: 14px; stroke: none; fill: none; }
+.hloc-stage { position: relative; flex: none; height: clamp(260px, 46vh, 420px); background: #f2f3f0; border-bottom: 1px solid var(--hloc-line); overflow: hidden; }
+.hloc-stage > .hloc-map { position: absolute; inset: 0; width: 100%; height: 100%; }   /* beats .maplibregl-map { position: relative } */
+.hloc-map[hidden] { display: none; }
+.hloc-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.hloc-veil { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 24px; text-align: center; background: rgba(250, 250, 249, .82); backdrop-filter: blur(2px); color: #404040; font-size: 13px; }
+.hloc-veil--flash { background: rgba(255, 255, 255, .7); }
+.hloc-spinner { width: 26px; height: 26px; border-radius: 50%; border: 2.5px solid #d4d4d4; border-top-color: var(--hloc-ink); animation: hloc-spin .8s linear infinite; }
+@keyframes hloc-spin { to { transform: rotate(360deg); } }
+.hloc-live { position: absolute; left: 12px; top: 12px; z-index: 2; display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.94); border: 1px solid #e5e5e5; box-shadow: 0 2px 10px rgba(0,0,0,.08); color: var(--hloc-ink); font: 600 11.5px/1 Inter, system-ui, sans-serif; }
+.hloc-live i { width: 7px; height: 7px; border-radius: 50%; background: #16a34a; box-shadow: 0 0 0 0 rgba(22,163,74,.5); animation: hloc-beat 1.6s ease-out infinite; }
+@keyframes hloc-beat { 70% { box-shadow: 0 0 0 7px rgba(22,163,74,0); } 100% { box-shadow: 0 0 0 0 rgba(22,163,74,0); } }
+.hloc-readout { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border-bottom: 1px solid var(--hloc-line); }
+.hloc-readout > div { padding: 10px 16px; border-right: 1px solid var(--hloc-line); min-width: 0; }
+.hloc-readout > div:last-child { border-right: 0; }
+.hloc-readout dt { color: var(--hloc-muted); font-size: 11px; }
+.hloc-readout dd { margin: 2px 0 0; font: 600 13px/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--hloc-ink); overflow-wrap: anywhere; }
+.hloc-readout dd.hloc-good { color: #15803d; }
+.hloc-address { margin: 0; padding: 10px 16px 0; color: #404040; font-size: 12.5px; overflow-wrap: anywhere; }
+.hloc-status { margin: 0; padding: 10px 16px; min-height: 38px; color: #525252; font-size: 12.5px; }
+.hloc-foot { flex: 1 1 260px; }
+.hloc-problem { display: grid; justify-items: center; gap: 8px; padding: 36px 24px 28px; text-align: center; }
+.hloc-problem__icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: #f5f5f4; color: var(--hloc-ink); }
+.hloc-problem__icon .hloc-aleph-icon { width: 28px; height: 28px; }
+.hloc-problem h3 { margin: 6px 0 0; font-size: 16px; letter-spacing: -.02em; }
+.hloc-problem p { margin: 0; max-width: 48ch; }
+.hloc-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px; }
+.hloc a.htk-button { text-decoration: none; }
+@media (max-width: 600px) {
+  .hloc-stage { height: clamp(220px, 40vh, 320px); }
+  .hloc-readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hloc-readout > div:nth-child(2) { border-right: 0; }
+  .hloc-readout > div:nth-child(-n+2) { border-bottom: 1px solid var(--hloc-line); }
+  .hloc .htk-footer-actions { width: 100%; } .hloc .htk-footer-actions > * { flex: 1 1 auto; }
+}
+@media (prefers-reduced-motion: reduce) { .hloc-spinner, .hloc-live i { animation: none; } }

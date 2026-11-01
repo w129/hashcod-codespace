@@ -743,7 +743,7 @@ async function waitFor(page,predicate,arg,options){
     assert.equal(centerPosition.iconWidth,'30px','launcher icon must keep the adapted 30px size');
     assert.equal(centerPosition.button,'Hashcod Command','Open Hatch action label changed');
     assert.equal(centerPosition.expandingGroupCount,1,'there must be exactly one ExpandingButtonGroup beside Open Hatch');
-    assert.equal(centerPosition.expandingItemCount,2,'ExpandingButtonGroup exposes Tokenización and the skill editor (request review moved to the admin dashboard)');
+    assert.equal(centerPosition.expandingItemCount,3,'ExpandingButtonGroup exposes Tokenización, Ubicación (Aleph) and the skill editor (request review moved to the admin dashboard)');
     assert(centerPosition.expandingLeft>centerPosition.actionRight,'ExpandingButtonGroup must remain to the right of Open Hatch');
     assert.equal(centerPosition.vaultTriggerCount,1,'there must be exactly one FileVault trigger');
     assert(centerPosition.vaultLeft>=centerPosition.expandingRight,'FileVault must remain to the right of ExpandingButtonGroup');

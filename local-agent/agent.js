@@ -1,10 +1,13 @@
 #!/usr/bin/env node
 'use strict';
 // node agent.js [--origin https://hashcodcodespace.dev] [--port 47615] [--cwd <folder>]
+//               [--connect HCN-XXXX-XXXX] [--name "Mi PC"] [--forget-server] [--server-only] [--yes]
 // Starts the local terminal agent on 127.0.0.1 only. Each new site must be approved here, on this machine.
+// --connect links this machine to your Hashcod account as a server (asked here first); afterwards the agent reports
+// that it is online every 30 s. The platform cannot run anything on this machine through that link.
 const readline = require('node:readline');
 const os = require('node:os');
-const { createLocalTerminalServer, DEFAULT_PORT } = require('./terminal-server');
+const link = require('./node-link');
 
 const args = process.argv.slice(2);
 const opt = (n, d) => { const i = args.indexOf(n); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
@@ -19,8 +22,44 @@ async function approve(requestOrigin) {
   return /^(s|si|sí|y|yes)$/i.test(answer.trim());
 }
 
+async function confirm(question) {
+  if (args.includes('--yes')) return true;
+  if (!process.stdin.isTTY) return false;
+  const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+  const answer = await new Promise((r) => rl.question(question, r));
+  rl.close();
+  return /^(s|si|sí|y|yes)$/i.test(answer.trim());
+}
+
+async function serverLink() {
+  if (args.includes('--forget-server')) { console.log(link.forgetConfig() ? 'Este equipo dejó de estar vinculado (se borró ' + link.CONFIG + ').' : 'Este equipo no estaba vinculado.'); }
+  const code = opt('--connect', '');
+  if (code) {
+    const info = link.machineInfo();
+    const ok = await confirm(`\n¿Conectar ESTE equipo («${opt('--name', info.name)}», ${info.os}) como servidor de tu cuenta en ${origin}?\n` +
+      'La plataforma verá su nombre, sistema y si está en línea. No podrá ejecutar nada aquí. [s/N] ');
+    if (!ok) { console.log('Vinculación cancelada.'); process.exit(1); }
+    try { const c = await link.claim(origin, code, { name: opt('--name', '') }); console.log(`Vinculado: servidor #${c.number} «${c.name}». Token guardado en ${link.CONFIG}.`); }
+    catch (e) { console.error('No se pudo vincular: ' + e.message); process.exit(1); }
+  }
+  const config = link.readConfig();
+  if (!config) { if (args.includes('--server-only')) { console.error('Este equipo no está vinculado. Usa --connect HCN-XXXX-XXXX.'); process.exit(1); } return null; }
+  if (config.platform !== origin) { console.log(`Aviso: este equipo está vinculado a ${config.platform}, no a ${origin}.`); }
+  return link.heartbeat(config, { log: (m) => console.log('[servidor] ' + m) });
+}
+
+let presence = null;
+const linked = serverLink().then((p) => { presence = p; return p; });
+if (args.includes('--server-only')) {
+  linked.then((p) => p && p.done.then(() => process.exit(0)));
+  for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => { presence?.stop(); process.exit(0); });
+  return;
+}
+
+// The terminal server needs the npm dependencies; --server-only above runs with plain Node.
+const { createLocalTerminalServer, DEFAULT_PORT } = require('./terminal-server');
 const server = createLocalTerminalServer({ allowedOrigins: [origin], approve, cwd: opt('--cwd', os.homedir()), log: (m) => console.log('[agent] ' + m) });
 server.listen(Number(opt('--port', DEFAULT_PORT))).then((port) => {
   console.log(`Hashcod local agent escuchando solo en 127.0.0.1:${port}\nSitio permitido: ${origin}\nCtrl+C para cerrar.`);
 }).catch((e) => { console.error('No se pudo iniciar: ' + e.message); process.exit(1); });
-for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => server.close().then(() => process.exit(0)));   // ends every shell (and its children) before exiting
+for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => { presence?.stop(); server.close().then(() => process.exit(0)); });   // ends every shell (and its children) before exiting

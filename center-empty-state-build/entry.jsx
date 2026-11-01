@@ -13,6 +13,7 @@ import Career4 from "./Career4";
 import PolicyConsent from "./PolicyConsent";
 import TokenizationTool, { TokenizationIcon } from "./TokenizationTool";
 import LocationTool from "./location/LocationTool";
+import NodesTool from "./nodes/NodesTool";
 import AlephIcon from "./location/AlephIcon";
 import PdfExtractTool, { PdfExtractIcon } from './PdfExtractTool';
 import HinFactoryTool from './HinFactoryTool';
@@ -1682,6 +1683,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
   const [appInstallerOpen, setAppInstallerOpen] = useState(false);
   const [designSystemOpen, setDesignSystemOpen] = useState(false);
   const [openFilmOpen, setOpenFilmOpen] = useState(false);
+  const [nodesOpen, setNodesOpen] = useState(false);
   const [sendOpen, setSendOpen] = useState(null); // null = closed, else { code } ('' when opened from the Toolbook)
   const [backendOpen, setBackendOpen] = useState(false);
   const [drawdbOpen, setDrawdbOpen] = useState(false);
@@ -1749,9 +1751,11 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       history.replaceState(null, "", window.location.pathname + window.location.search);
     };
     window.addEventListener("hashcod:send-open", openSend);
+    const openNodes = () => setNodesOpen(true);
+    window.addEventListener("hashcod:nodes-open", openNodes);
     window.addEventListener("hashchange", fromHash);
     fromHash();
-    return () => { window.removeEventListener("hashcod:send-open", openSend); window.removeEventListener("hashchange", fromHash); };
+    return () => { window.removeEventListener("hashcod:send-open", openSend); window.removeEventListener("hashcod:nodes-open", openNodes); window.removeEventListener("hashchange", fromHash); };
   }, []);
 
   const refresh = async () => {
@@ -2206,6 +2210,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       {appInstallerOpen && <AppInstallerTool onClose={() => setAppInstallerOpen(false)} />}
       {designSystemOpen && <DesignSystemTool onClose={() => setDesignSystemOpen(false)} />}
       {openFilmOpen && <OpenFilmTool onClose={() => setOpenFilmOpen(false)} />}
+      {nodesOpen && <NodesTool onClose={() => setNodesOpen(false)} />}
       {sendOpen && <HashcodSendTool key={sendOpen.code} initialCode={sendOpen.code} onClose={() => setSendOpen(null)} />}
       {piOpen && <PiTool onClose={() => setPiOpen(false)} />}
       {bashOpen && <BashTool onClose={() => setBashOpen(false)} />}

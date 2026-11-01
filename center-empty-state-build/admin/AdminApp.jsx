@@ -12,6 +12,7 @@ import AiRequestsView from './AiRequestsView';
 import ReviewRequestsView from './ReviewRequestsView';
 import TokenizationRequestsView from './TokenizationRequestsView';
 import ConstanciasView from './ConstanciasView';
+import NodesView from './NodesView';
 import FactoryGateView from './FactoryGateView';
 import { AreaSpark, MultiLine } from './charts';
 import './admin.css';
@@ -25,12 +26,13 @@ const ICON = {
   bag: 'M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0', shield: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z', out: 'M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9',
   up: 'M12 19V5M5 12l7-7 7 7', down: 'M12 5v14M19 12l-7 7-7-7', flat: 'M5 12h14', refresh: 'M21 12a9 9 0 11-3-6.7M21 3v6h-6',
 };
-const GROUP_ICON = { usuarios: ICON.users, negocio: ICON.bag, seguridad: ICON.shield };
+const GROUP_ICON = { usuarios: ICON.users, negocio: ICON.bag, infraestructura: 'M3.5 4h17v6.5h-17zM3.5 13.5h17V20h-17zM7.5 7.25h.01M7.5 16.75h.01', seguridad: ICON.shield };
 const MENU = [
   { id: 'panel', label: 'Panel', current: true },
   { id: 'secciones', group: 'SECCIONES' },
   { id: 'usuarios', label: 'Usuarios', children: [{ label: 'Cuentas', view: 'cuentas' }, { label: 'Sesiones', view: 'sesiones' }, { label: 'Invitaciones', view: 'invitaciones' }] },
   { id: 'negocio', label: 'Negocio', children: [{ label: 'Suscripciones', view: 'suscripciones' }, { label: 'Solicitudes de IA', view: 'solicitudes-ia' }, { label: 'Revisar solicitudes', view: 'revisar-solicitudes' }, { label: 'Solicitudes de tokenización', view: 'solicitudes-tokenizacion' }, { label: 'Constancias (PSOT)', view: 'constancias' }] },
+  { id: 'infraestructura', label: 'Infraestructura', children: [{ label: 'Servidores', view: 'servidores' }] },
   { id: 'seguridad', label: 'Seguridad', children: [{ label: 'Entrada de la Fábrica HIN', view: 'fabrica-hin' }, { label: 'Entradas de administrador' }, { label: 'Registro de actividad' }] },
 ];
 const PROVIDER_LABEL = { email: 'Correo y contraseña', github: 'GitHub', google: 'Google', discord: 'Discord' };
@@ -218,7 +220,7 @@ function Dashboard({ stats }) {
   </div>;
 }
 
-const VIEWS = ['cuentas', 'sesiones', 'invitaciones', 'suscripciones', 'solicitudes-ia', 'revisar-solicitudes', 'solicitudes-tokenizacion', 'constancias', 'fabrica-hin'];
+const VIEWS = ['cuentas', 'sesiones', 'invitaciones', 'suscripciones', 'solicitudes-ia', 'revisar-solicitudes', 'solicitudes-tokenizacion', 'constancias', 'servidores', 'fabrica-hin'];
 const viewFromHash = () => { const v = window.location.hash.slice(1); return VIEWS.includes(v) ? v : 'panel'; };
 
 export default function AdminApp() {
@@ -240,6 +242,7 @@ export default function AdminApp() {
         : view === 'revisar-solicitudes' ? <ReviewRequestsView />
         : view === 'solicitudes-tokenizacion' ? <TokenizationRequestsView />
         : view === 'constancias' ? <ConstanciasView />
+        : view === 'servidores' ? <NodesView />
         : view === 'fabrica-hin' ? <FactoryGateView />
         : state.data ? <Dashboard stats={state.data} />
         : <div className="hadm-grid"><Card className="hadm-state" title={state.status === 'error' ? 'No se pudieron cargar las estadísticas' : 'Cargando estadísticas…'}>

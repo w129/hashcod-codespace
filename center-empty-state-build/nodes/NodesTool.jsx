@@ -42,13 +42,16 @@ function publishState(server) {
   if (!server.publishing) return ['muted', 'La publicación https aún no está activa en la plataforma.'];
   if (server.status === 'suspended') return ['bad', 'No publicado: servidor suspendido.'];
   if (server.status === 'paused') return ['muted', 'No publicado: servidor pausado.'];
+  if (server.plan?.overPlan) return ['bad', `Fuera de tu plan: el plan ${server.plan.pro ? 'Pro' : 'Gratis'} incluye ${server.plan.servers} servidor${server.plan.servers === 1 ? '' : 'es'}. Pásate a Pro o elimina otro para volver a publicarlo.`];
   if (server.usage?.over) return ['bad', `Llegaste al límite de tráfico de este mes (${gbText(server.usage.limit)}). Vuelve a publicarse el ${dayText(server.usage.resetsAt)}.`];
   if (!server.port) return ['warn', 'Elige el puerto de tu app para publicarla.'];
   if (!server.tunnelReady) return ['muted', 'Preparando la dirección…'];
   if (!server.online) return ['warn', 'Tu equipo está desconectado: enciende el agente.'];
   if (server.tunnel === 'missing') return ['warn', 'Falta cloudflared en tu equipo.', CLOUDFLARED];
   if (server.appUp === false) return ['warn', `Tu app no responde en el puerto ${server.port}.`];
-  if (server.tunnel === 'running') return ['good', 'Publicado.'];
+  if (server.tunnel === 'running') return server.visibility === 'public' && server.plan?.effectiveVisibility === 'private'
+    ? ['warn', 'Publicado en privado: el acceso público es de Hashcod Pro. Solo tú puedes abrirlo.']
+    : ['good', 'Publicado.'];
   return ['muted', 'Conectando el túnel…'];
 }
 
@@ -63,7 +66,7 @@ function CopyButton({ text, label }) {
   return <button type="button" className="htk-button hnd-copy" onClick={copy} aria-label={done ? 'Copiado' : label}>{done ? 'Copiado' : 'Copiar'}</button>;
 }
 
-function ServerCard({ server, onAction, onOpen, busy }) {
+function ServerCard({ server, onAction, onOpen, busy, canPublic }) {
   const [state, label] = stateOf(server);
   const [port, setPort] = useState(String(server.port || ''));
   const [confirming, setConfirming] = useState(false);
@@ -87,20 +90,20 @@ function ServerCard({ server, onAction, onOpen, busy }) {
       <div className="hnd-usage-bar" role="progressbar" aria-label="Tráfico usado este mes" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.min(100, Math.round(server.usage.bytes * 100 / Math.max(1, server.usage.limit)))}>
         <i style={{ width: `${Math.min(100, server.usage.bytes * 100 / Math.max(1, server.usage.limit))}%` }} /></div>
     </div>}
-    {(() => { const [tone, text, help] = publishState(server); return <p className="hnd-publish" data-tone={tone} role="status"><i aria-hidden="true" />{text}{help && <> <a href={help} target="_blank" rel="noreferrer">Cómo instalarlo ↗</a></>}</p>; })()}
+    {(() => { const [tone, text, help] = publishState(server); return <p className="hnd-publish" data-tone={tone} role="status"><i aria-hidden="true" /><span>{text}{help && <> <a href={help} target="_blank" rel="noreferrer">Cómo instalarlo ↗</a></>}</span></p>; })()}
     <div className="hnd-settings">
       <label className="hnd-field"><span>Puerto local a publicar</span>
         <input inputMode="numeric" placeholder="p. ej. 3000" value={port} maxLength={5} disabled={busy || state === 'suspended'} aria-invalid={!portValid}
           onChange={e => setPort(e.target.value.replace(/[^0-9]/g, ''))} /></label>
       <label className="hnd-field"><span>Visibilidad</span>
         <select value={server.visibility} disabled={busy || state === 'suspended'} onChange={e => onAction(server, 'settings', { port: server.port, visibility: e.target.value })}>
-          <option value="private">Privado (solo tú)</option><option value="public">Público (cualquiera con el enlace)</option></select></label>
+          <option value="private">Privado (solo tú)</option><option value="public" disabled={!canPublic && server.visibility !== 'public'}>Público (cualquiera con el enlace){canPublic ? '' : ' · Pro'}</option></select></label>
       {dirty && <button type="button" className="htk-button htk-button--primary" disabled={busy} onClick={() => onAction(server, 'settings', { port: portValue, visibility: server.visibility })}>Guardar puerto</button>}
       {!portValid && <em role="alert">Escribe un puerto entre 1 y 65535.</em>}
     </div>
     <div className="hnd-card-actions">
-      {server.address && server.status === 'active' && <button type="button" className="htk-button htk-button--primary" disabled={busy} onClick={() => onOpen(server)}>Abrir ↗</button>}
-      {server.address && server.visibility === 'public' && <CopyButton text={server.address} label="Copiar enlace" />}
+      {server.address && server.status === 'active' && !server.plan?.overPlan && <button type="button" className="htk-button htk-button--primary" disabled={busy} onClick={() => onOpen(server)}>Abrir ↗</button>}
+      {server.address && (server.plan?.effectiveVisibility ?? server.visibility) === 'public' && <CopyButton text={server.address} label="Copiar enlace" />}
       {state !== 'suspended' && (server.status === 'paused'
         ? <button type="button" className="htk-button" disabled={busy} onClick={() => onAction(server, 'resume')}>Reanudar</button>
         : <button type="button" className="htk-button" disabled={busy} onClick={() => onAction(server, 'pause')}>Pausar</button>)}
@@ -111,9 +114,26 @@ function ServerCard({ server, onAction, onOpen, busy }) {
   </li>;
 }
 
+/** The account's plan: what it includes and, on Gratis, the way to Pro. */
+function PlanStrip({ plan, plans, used, onUpgrade }) {
+  const unit = n => `${n} servidor${n === 1 ? '' : 'es'}`;
+  const facts = p => [unit(p.servers), p.public ? 'públicos o privados' : 'solo privados', `${p.gb} GB/mes cada uno`];
+  return <section className="hnd-plan" data-pro={plan.pro ? 'true' : 'false'} aria-label="Tu plan">
+    <div className="hnd-plan-main">
+      <span className="hnd-plan-badge">{plan.pro ? 'Pro' : 'Gratis'}</span>
+      <div><b>Plan {plan.pro ? 'Pro' : 'Gratis'}</b><small>{facts(plan).join(' · ')} · {used > plan.servers ? `${used} conectados, ${used - plan.servers} fuera del plan` : `usas ${used} de ${plan.servers}`}</small></div>
+    </div>
+    {!plan.pro && plans?.pro && <div className="hnd-plan-up">
+      <small>Con Pro: {facts(plans.pro).join(' · ')}</small>
+      <button type="button" className="htk-button htk-button--primary" onClick={onUpgrade}>Pasar a Pro</button>
+    </div>}
+  </section>;
+}
+
 export default function NodesTool({ onClose }) {
   const reduce = useReducedMotion();
-  const [data, setData] = useState({ status: 'loading', servers: [], max: 5, error: '' });
+  const [data, setData] = useState({ status: 'loading', servers: [], max: 5, plan: null, plans: null, error: '' });
+  const [upsell, setUpsell] = useState(false);
   const [pairing, setPairing] = useState(null);     // { code, expiresAt, known: Set }
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState('');
@@ -123,9 +143,9 @@ export default function NodesTool({ onClose }) {
   const load = useCallback(async () => {
     const { status, data: d } = await api('GET').catch(() => ({ status: 0, data: {} }));
     if (!alive.current) return null;
-    if (status === 401) { setData({ status: 'signin', servers: [], max: 5, error: d.error || '' }); return null; }
+    if (status === 401) { setData({ status: 'signin', servers: [], max: 5, plan: null, plans: null, error: d.error || '' }); return null; }
     if (!d.ok) { setData(s => ({ ...s, status: s.servers.length ? 'ok' : 'error', error: d.error || 'No se pudieron leer tus servidores.' })); return null; }
-    setData({ status: 'ok', servers: d.servers, max: d.max, error: '' });
+    setData({ status: 'ok', servers: d.servers, max: d.max, plan: d.plan || null, plans: d.plans || null, error: '' });
     return d.servers;
   }, []);
 
@@ -152,26 +172,26 @@ export default function NodesTool({ onClose }) {
   }, [pairing, load]);
 
   const startPairing = async () => {
-    setBusy(true); setError(''); setNotice('');
+    setBusy(true); setError(''); setNotice(''); setUpsell(false);
     const { data: d } = await api('POST', { action: 'pair-start' }).catch(() => ({ data: {} }));
     if (!alive.current) return;
     setBusy(false);
-    if (!d.ok) { setError(d.error || 'No se pudo generar el código.'); return; }
+    if (!d.ok) { setError(d.error || 'No se pudo generar el código.'); setUpsell(d.code === 'plan_limit'); return; }
     setPairing({ code: d.code, expiresAt: d.expiresAt, known: new Set(data.servers.map(s => s.id)) });
   };
   const open = async (server) => {
     const tab = window.open('about:blank', '_blank');   // opened in the click so popup blockers allow it
-    setError('');
+    setError(''); setUpsell(false);
     const { data: d } = await api('POST', { action: 'open', id: server.id }).catch(() => ({ data: {} }));
-    if (!d.ok) { tab?.close(); setError(d.error || 'No se pudo abrir el servidor.'); return; }
+    if (!d.ok) { tab?.close(); setError(d.error || 'No se pudo abrir el servidor.'); setUpsell(d.code === 'plan_limit'); return; }
     if (tab) { tab.opener = null; tab.location.replace(d.url); } else window.location.assign(d.url);
   };
   const act = async (server, action, extra = {}) => {
-    setBusy(true); setError(''); setNotice('');
+    setBusy(true); setError(''); setNotice(''); setUpsell(false);
     const { data: d } = await api('POST', { action, id: server.id, ...extra }).catch(() => ({ data: {} }));
     if (!alive.current) return;
     setBusy(false);
-    if (!d.ok) { setError(d.error || 'No se pudo completar la acción.'); return; }
+    if (!d.ok) { setError(d.error || 'No se pudo completar la acción.'); setUpsell(d.code === 'plan_limit' || d.code === 'plan_public'); return; }
     setNotice(action === 'delete' ? `Servidor #${server.number} eliminado. Su agente se desconectará solo.` : action === 'pause' ? `Servidor #${server.number} pausado.` : action === 'resume' ? `Servidor #${server.number} reanudado.` : 'Cambios guardados.');
     load();
   };
@@ -182,6 +202,9 @@ export default function NodesTool({ onClose }) {
   const command = pairing ? `node agent.js --connect ${pairing.code} --server-only${PLATFORM !== 'https://hashcodcodespace.dev' ? ` --origin ${PLATFORM}` : ''}` : '';
   const left = pairing ? Math.max(0, Math.round(pairing.expiresAt - Date.now() / 1000)) : 0;
   const canAdd = data.status === 'ok' && data.servers.length < data.max;
+  const isPro = !!data.plan?.pro;
+  // Checkout lives in the platform's Pro dialog: close this one and ask for it.
+  const upgrade = () => { onClose(); setTimeout(() => window.dispatchEvent(new CustomEvent('hashcod:pro-required', { detail: { source: 'servers' } })), 0); };
 
   return createPortal(<div className="htk-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
     <motion.section ref={dialog} id="d5NodesTool" className="htk-shell htk-shell--wide hnd" role="dialog" aria-modal="true" aria-labelledby="hnd-title"
@@ -199,9 +222,10 @@ export default function NodesTool({ onClose }) {
           <div><span className="htk-eyebrow">Hashcod · Servidores</span><h2 id="hnd-title">Mis servidores</h2></div></div>
         <button className="htk-icon-button" type="button" aria-label="Cerrar servidores" onClick={onClose}>×</button>
       </header>
-      {error && <p className="htk-error" role="alert">{error}</p>}
+      {error && <p className="htk-error hnd-error" role="alert"><span>{error}</span>{upsell && !isPro && <button type="button" className="htk-button htk-button--primary" onClick={upgrade}>Pasar a Pro</button>}</p>}
       {notice && <p className="htk-notice" role="status">{notice}</p>}
       <div className="hnd-body">
+        {data.status === 'ok' && data.plan && <PlanStrip plan={data.plan} plans={data.plans} used={data.servers.length} onUpgrade={upgrade} />}
         {data.status === 'loading' && <ul className="hnd-list hnd-list--skeleton" aria-hidden="true"><li /><li /></ul>}
         {data.status === 'signin' && <div className="hnd-empty"><b>Inicia sesión con tu cuenta</b><p className="htk-muted">Tus servidores se vinculan a tu cuenta de Hashcod.</p></div>}
         {data.status === 'error' && <div className="hnd-empty"><b>No se pudieron leer tus servidores</b><p className="htk-muted">{data.error}</p><button type="button" className="htk-button" onClick={load}>Reintentar</button></div>}
@@ -242,11 +266,11 @@ export default function NodesTool({ onClose }) {
           <p className="htk-muted">Conecta tu propio equipo a Hashcod y publica tus apps con su propia dirección https (s123.hashcodcodespace.dev).</p>
         </div>}
 
-        {data.servers.length > 0 && <ul className="hnd-list" aria-label="Tus servidores">{data.servers.map(server => <ServerCard key={server.id} server={server} onAction={act} onOpen={open} busy={busy} />)}</ul>}
+        {data.servers.length > 0 && <ul className="hnd-list" aria-label="Tus servidores">{data.servers.map(server => <ServerCard key={server.id} server={server} onAction={act} onOpen={open} busy={busy} canPublic={data.plan ? !!data.plan.public : true} />)}</ul>}
       </div>
       <footer className="htk-footer">
-        <span className="htk-muted">{data.status === 'ok' ? `${data.servers.length} de ${data.max} servidores` : ''}</span>
-        {!pairing && data.status === 'ok' && <button type="button" data-autofocus className="htk-button htk-button--primary" disabled={busy || !canAdd} title={canAdd ? '' : 'Llegaste al máximo de servidores'} onClick={startPairing}>{busy ? 'Generando…' : 'Conectar un equipo'}</button>}
+        <span className="htk-muted">{data.status === 'ok' ? (data.servers.length > data.max ? `${data.servers.length} servidores · tu plan incluye ${data.max}` : `${data.servers.length} de ${data.max} servidores`) : ''}</span>
+        {!pairing && data.status === 'ok' && <button type="button" data-autofocus className="htk-button htk-button--primary" disabled={busy || !canAdd} title={canAdd ? '' : 'Llegaste al máximo de servidores de tu plan'} onClick={startPairing}>{busy ? 'Generando…' : 'Conectar un equipo'}</button>}
       </footer>
     </motion.section>
   </div>, document.body);

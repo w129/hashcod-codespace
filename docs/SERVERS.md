@@ -90,7 +90,7 @@ real con `curl | sh` en Linux). El script de Windows no se pudo ejecutar en el e
 
 ## Límites de tráfico y denuncias
 
-**Tráfico mensual por servidor** — 5 GB por defecto (`HASHCOD_NODES_MONTHLY_GB` en Railway); el admin puede poner
+**Tráfico mensual por servidor** — el del plan (Gratis 1 GB, Pro 20 GB; ver «Planes»); el admin puede poner
 un límite propio a un servidor (**Límite**, 0 = el de siempre) o **Reiniciar consumo** del mes. La puerta de enlace
 cuenta los bytes servidos (peticiones, respuestas y WebSockets) y el agente los informa en cada señal (a los 10 s si hay
 tráfico pendiente; si el informe falla, los conserva). Al llegar al límite la plataforma cambia la ruta del túnel a
@@ -111,3 +111,28 @@ que ve el dueño; 503 en el borde al instante) o **Descartar**. API: `POST /api/
 `POST /api/admin/node {id, action: quota, gb} | {id, action: reset-usage}`.
 
 Prueba: `node tests/e2e/test_nodes_abuse.cjs` (agente y app reales, Cloudflare simulado, Chromium).
+
+## Planes: Gratis y Pro
+
+| | Gratis | Pro |
+|---|---|---|
+| Servidores por cuenta | 1 | hasta 5 |
+| Visibilidad | solo privado (enlace de entrada del dueño) | privado o público |
+| Tráfico por servidor | 1 GB/mes | 20 GB/mes |
+
+- **Pro** = suscripción pagada (cookie del periodo con `proExpiresAt`) o Pro concedido a la cuenta desde el admin
+  (`accountProEnds`). El mes de prueba cuenta como Gratis.
+- El Pro que ve la plataforma se **anota en los servidores del dueño** (`owner_pro_until`, solo sube): así el agente,
+  que no tiene sesión de navegador, recibe el mismo plan, y los demás dispositivos de la cuenta también.
+- **Si el Pro vence no se borra nada**: los servidores más antiguos conservan su lugar; los que pasan del plan
+  quedan *fuera de plan* (la orilla de Cloudflare responde 503, el agente deja de publicar, «Abrir» se oculta) y lo
+  público se trata como privado. La elección «público» se guarda para cuando vuelva Pro. Al eliminar uno, el siguiente
+  entra en el plan.
+- La API responde `409` con `code: plan_limit` (más servidores de los del plan, o abrir uno fuera de plan) o
+  `code: plan_public` (publicar para cualquiera sin Pro); «Mis servidores» ofrece **Pasar a Pro**, que cierra el
+  diálogo y abre el checkout de la plataforma (`hashcod:pro-required`).
+- Un límite propio puesto por el admin (`Límite`) sigue mandando sobre el del plan.
+- Ajustables con variables de Railway (opcionales): `HASHCOD_NODES_FREE_SERVERS`, `HASHCOD_NODES_FREE_GB`
+  (antes `HASHCOD_NODES_MONTHLY_GB`, que sigue valiendo), `HASHCOD_NODES_FREE_PUBLIC` (1 = Gratis puede publicar),
+  `HASHCOD_NODES_PRO_SERVERS`, `HASHCOD_NODES_PRO_GB`.
+- Prueba: `node tests/e2e/test_nodes_plans.cjs`.

@@ -16,7 +16,7 @@ const root = path.resolve(__dirname, '../..');
 const port = 9500 + Math.floor(Math.random() * 300);
 const origin = `http://127.0.0.1:${port}`, host = `127.0.0.1:${port}`;
 const ADMIN_IP = '38.196.115.4';
-const env = { ...process.env, HASHCOD_STATE_DATABASE_URL: 'off', RENDER: 'true', L8_AUTH_PEPPER: 'p'.repeat(40) };
+const env = { ...process.env, HASHCOD_NODES_FREE_SERVERS: '5', HASHCOD_NODES_FREE_PUBLIC: '1', HASHCOD_STATE_DATABASE_URL: 'off', RENDER: 'true', L8_AUTH_PEPPER: 'p'.repeat(40) };
 const php = (code, ...args) => execFileSync('php', ['-r', code, ...args], { cwd: root, env, encoding: 'utf8' }).trim();
 const seal = o => php("require 'mldsa-access.php'; echo mldsaSeal(json_decode($argv[1],true));", JSON.stringify(o));
 const exp = Math.floor(Date.now() / 1000) + 3600;

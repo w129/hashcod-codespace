@@ -5,7 +5,7 @@
   "description": "Opt-in local terminal agent: lets hashcodcodespace.dev open a real shell on the user's own machine. The hosted platform never depends on it.",
   "license": "UNLICENSED",
   "bin": { "hashcod-local-agent": "agent.js" },
-  "scripts": { "start": "node agent.js", "check": "node --check terminal-server.js && node --check node-link.js && node --check agent.js" },
+  "scripts": { "start": "node agent.js", "check": "node --check terminal-server.js && node --check gateway.js && node --check tunnel.js && node --check node-link.js && node --check agent.js" },
   "engines": { "node": ">=18" },
   "dependencies": { "ws": "8.22.0" },
   "optionalDependencies": { "node-pty": "1.1.0" }

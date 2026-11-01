@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 /**
- * /api/nodes        — the signed-in account's servers. GET list; POST {action: pair-start | rename | pause | resume | settings | delete, id, …}
+ * /api/nodes        — the signed-in account's servers. GET list; POST {action: pair-start | open | rename | pause | resume | settings | delete, id, …}
  * /api/nodes/agent  — the local agent on the user's machine. POST {action: claim, code, name, os, agent, port}
  *                     or (Authorization: Bearer <id>.<secret>) {action: heartbeat, os, agent, uptime}
  * Administrator routes (/api/admin/nodes, /api/admin/node) live in router.php behind adminRequire().
@@ -52,6 +52,7 @@ try {
     $body = hcsBody();
     $action = (string)($body['action'] ?? '');
     if ($action === 'pair-start') $reply(hnodesPairStart($uid, (string)$session['email']));
+    if ($action === 'open') $reply(hnodesOpenLink($uid, (string)($body['id'] ?? '')));
     $reply(hnodesOwnerAction($uid, (string)($body['id'] ?? ''), $action, $body));
 } catch (RuntimeException $e) {
     error_log('[hnodes] ' . $e->getMessage());

@@ -5,6 +5,9 @@
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
+const net = require('node:net');
+const { createGateway, GATEWAY_PORT } = require('./gateway');
+const { createTunnel } = require('./tunnel');
 
 const AGENT_VERSION = require('./package.json').version;
 const CONFIG = process.env.HASHCOD_SERVER_CONFIG || path.join(os.homedir(), '.hashcod', 'server.json');
@@ -46,28 +49,81 @@ async function claim(platform, code, { name, port } = {}, file = CONFIG) {
   return config;
 }
 
+function appUp(port) {
+  return new Promise((resolve) => {
+    if (!port) return resolve(null);
+    const s = net.connect({ host: '127.0.0.1', port, timeout: 1000 }, () => { s.destroy(); resolve(true); });
+    s.on('error', () => resolve(false)); s.on('timeout', () => { s.destroy(); resolve(false); });
+  });
+}
+
+/**
+ * Phase 2: publishes this server at https://s<number>.<domain>. The platform's plan (from each heartbeat) says whether to
+ * run; the gateway (127.0.0.1:47616) faces the tunnel; cloudflared runs with the platform-issued token.
+ */
+function createPublisher(config, { file = CONFIG, log = () => {}, gatewayPort = Number(process.env.HASHCOD_GATEWAY_PORT) || GATEWAY_PORT } = {}) {
+  let plan = { enabled: false }, gateway = null, lastMissingRetry = Date.now();
+  const tunnel = createTunnel({ log });
+  const state = () => (plan.enabled && plan.run ? { hostname: plan.hostname, visibility: plan.visibility, port: plan.port, accessKey: config.accessKey } : null);
+  const save = () => writeConfig(config, file);
+  return {
+    async status() {
+      if (tunnel.state === 'missing' && Date.now() - lastMissingRetry > 300000) { lastMissingRetry = Date.now(); tunnel.retryMissing(); }
+      return { tunnel: tunnel.state, hasToken: !!config.tunnelToken, hasKey: !!config.accessKey, keyId: config.keyId || '', appUp: plan.port ? await appUp(plan.port) : null };
+    },
+    async apply(next) {
+      if (!next || !next.enabled) { plan = { enabled: false }; tunnel.stop(); return; }
+      let dirty = false;
+      if (next.accessKey) { config.accessKey = next.accessKey; config.keyId = next.keyId; dirty = true; }
+      if (next.tunnelToken) { config.tunnelToken = next.tunnelToken; dirty = true; }
+      if (dirty) save();
+      const was = plan;
+      plan = next;
+      if (next.hostname !== was.hostname || next.visibility !== was.visibility || next.port !== was.port) {
+        if (next.run) log(`Publicado en https://${next.hostname} (${next.visibility === 'public' ? 'público' : 'privado'}) → puerto ${next.port} de este equipo.`);
+      }
+      if (!next.run || !config.tunnelToken) { tunnel.stop(); return; }
+      if (!gateway) {
+        gateway = createGateway({ getState: state, port: gatewayPort, log });
+        try { await gateway.listen(); } catch (e) { log(`No se pudo abrir la puerta de enlace en 127.0.0.1:${gatewayPort} (${e.code || e.message}).`); gateway = null; return; }
+      }
+      if (tunnel.failures >= 3) { config.tunnelToken = ''; save(); tunnel.stop(); return; }   // the platform hands a fresh token on the next beat
+      tunnel.run(config.tunnelToken);
+    },
+    stop() { tunnel.stop(); gateway?.close(); gateway = null; },
+    get gatewayPort() { return gatewayPort; },
+  };
+}
+
 /** Reports presence until stopped. onState({state, message}) on every answer; resolves when the server is gone. */
 function heartbeat(config, { log = () => {}, onState = () => {}, file = CONFIG } = {}) {
   let timer = null, stopped = false, last = '';
   const started = Date.now();
+  const publisher = createPublisher(config, { file, log });
   const say = (key, text) => { if (key !== last) { last = key; log(text); } };
   const tick = () => new Promise(resolve => {
     const info = machineInfo();
-    call(config.platform, { action: 'heartbeat', os: info.os, agent: info.agent, uptime: Math.round((Date.now() - started) / 1000) }, config.token).then(({ status, data }) => {
-      if (status === 401) { forgetConfig(file); say('gone', 'Este equipo fue eliminado de tu cuenta de Hashcod. Vuelve a conectarlo con un código nuevo.'); onState({ state: 'gone' }); resolve('gone'); return; }
+    let sent = null;
+    publisher.status().then(pub => { sent = pub; return call(config.platform, { action: 'heartbeat', os: info.os, agent: info.agent, uptime: Math.round((Date.now() - started) / 1000), ...pub }, config.token); }).then(async ({ status, data }) => {
+      if (status === 401) { publisher.stop(); forgetConfig(file); say('gone', 'Este equipo fue eliminado de tu cuenta de Hashcod. Vuelve a conectarlo con un código nuevo.'); onState({ state: 'gone' }); resolve('gone'); return; }
       if (status !== 200 || !data.ok) { say('err' + status, `La plataforma no aceptó la señal (${status}). Se reintentará.`); resolve(60); return; }
-      onState({ state: data.state, message: data.message });
+      await publisher.apply(data.publish).catch(() => {});
+      onState({ state: data.state, message: data.message, publish: data.publish });
       if (data.state === 'suspended') say('suspended', 'Servidor #' + data.number + ' suspendido por el administrador. ' + (data.message || ''));
       else if (data.state === 'paused') say('paused', 'Servidor #' + data.number + ' pausado desde tu cuenta.');
       else say('active', `Servidor #${data.number} «${data.name}» en línea en ${config.platform}.`);
-      resolve(data.state === 'suspended' ? 300 : Math.max(10, Number(data.heartbeatSeconds) || 30));
+      // Publishing just changed (tunnel connecting, app up/down): tell the platform soon instead of in 30 s.
+      await new Promise(done => setTimeout(done, 1500));
+      const now = await publisher.status().catch(() => sent);
+      const moved = sent && (now.tunnel !== sent.tunnel || now.appUp !== sent.appUp || now.hasToken !== sent.hasToken);
+      resolve(data.state === 'suspended' ? 300 : moved ? 3 : Math.max(10, Number(data.heartbeatSeconds) || 30));
     }).catch(() => { say('net', 'Sin conexión con la plataforma. Se reintentará.'); resolve(60); });
   });
   const done = new Promise(resolve => {
     const loop = async () => { if (stopped) return resolve('stopped'); const next = await tick(); if (next === 'gone') return resolve('gone'); if (!stopped) timer = setTimeout(loop, next * 1000); else resolve('stopped'); };
     loop();
   });
-  return { done, stop() { stopped = true; clearTimeout(timer); } };
+  return { done, publisher, stop() { stopped = true; clearTimeout(timer); publisher.stop(); } };
 }
 
-module.exports = { CONFIG, validPlatform, machineInfo, readConfig, writeConfig, forgetConfig, claim, heartbeat };
+module.exports = { CONFIG, validPlatform, machineInfo, readConfig, writeConfig, forgetConfig, claim, heartbeat, createPublisher };

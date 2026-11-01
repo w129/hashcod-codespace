@@ -71,7 +71,7 @@ export default function NodesView() {
           <button type="button" className="hadm-icon-btn" aria-label="Actualizar servidores" title="Actualizar" onClick={load}><RefreshIcon /></button>
         </div>
       </header>
-      <p className="hadm-password-note">Los usuarios conectan sus propios equipos con el agente local. Aquí ves cada uno y puedes suspenderlo o eliminarlo; la plataforma no ejecuta nada en esos equipos. La dirección https de cada servidor llega en la fase 2.</p>
+      <p className="hadm-password-note">Los usuarios conectan sus propios equipos con el agente local. Aquí ves cada uno y puedes suspenderlo o eliminarlo; la plataforma no ejecuta nada en esos equipos. Cada servidor se publica en su propio subdominio https (s + número) con Cloudflare Tunnel; al suspenderlo, su dirección deja de responder al instante.</p>
       <div className="hadm-docs-filters" role="group" aria-label="Filtrar por estado">
         {FILTERS.map(([id, label]) => <button key={id} type="button" className="hadm-docs-filter" aria-pressed={filter === id} onClick={() => setFilter(id)}>{label}</button>)}
       </div>
@@ -88,7 +88,7 @@ export default function NodesView() {
           <span className="hadm-doc-mark hadm-node-num" aria-hidden="true">#{s.number}</span>
           <span className="hadm-acct-main">
             <span className="hadm-acct-email" title={s.name}>{s.name} <span className="hadm-node-pill" data-state={st}><i aria-hidden="true" />{LABEL[st]}</span></span>
-            <span className="hadm-acct-meta"><span>{s.ownerEmail}</span><span>{s.os || 'sistema desconocido'}</span><span>última señal {ago(s.lastSeen)}</span>{s.port ? <span className="hadm-tag">puerto {s.port}</span> : null}<span className="hadm-tag">{s.visibility === 'public' ? 'público' : 'privado'}</span></span>
+            <span className="hadm-acct-meta"><span>{s.ownerEmail}</span><span>{s.os || 'sistema desconocido'}</span><span>última señal {ago(s.lastSeen)}</span>{s.address ? <span className="hadm-node-address">{s.address.replace(/^https:\/\//, '')}</span> : null}{s.port ? <span className="hadm-tag">puerto {s.port}</span> : null}{s.tunnel === 'running' && s.online ? <span className="hadm-tag hadm-tag--live">publicado</span> : s.tunnel === 'missing' ? <span className="hadm-tag">sin cloudflared</span> : null}<span className="hadm-tag">{s.visibility === 'public' ? 'público' : 'privado'}</span></span>
             {st === 'suspended' && s.suspendedReason && <span className="hadm-node-reason">Motivo: {s.suspendedReason}</span>}
             {pending.id === s.id && <span className="hadm-node-confirm" role="group" aria-label="Confirmar acción">
               {pending.action === 'suspend' && <input aria-label="Motivo de la suspensión (opcional)" placeholder="Motivo (opcional, lo verá el usuario)" maxLength={200} value={pending.reason} onChange={e => setPending(p => ({ ...p, reason: e.target.value }))} />}

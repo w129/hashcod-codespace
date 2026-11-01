@@ -15,6 +15,7 @@ declare(strict_types=1);
  * data_storage/nodes/ (single instance).
  */
 require_once __DIR__ . '/shared-kv.php';
+require_once __DIR__ . '/hashcod-nodes-cloudflare-lib.php';
 
 const HNODES_NS = 'hnodes';
 const HNODES_PAIR_TTL = 600;
@@ -111,7 +112,10 @@ function hnodesView(array $node, bool $admin = false): array {
         'lastSeen' => $at ?: null, 'createdAt' => (int)$node['created_at'],
         'os' => (string)(($seen['os'] ?? '') ?: ($node['os'] ?? '')), 'agent' => (string)(($seen['agent'] ?? '') ?: ($node['agent'] ?? '')),
         'port' => (int)($node['port'] ?? 0), 'visibility' => $node['visibility'] ?? 'private',
-        'address' => null,   // phase 2: https://s<number>.hashcodcodespace.dev
+        'address' => hncfReady() ? 'https://' . hncfHostname($node) : null,
+        'publishing' => hncfReady(),
+        'tunnel' => (string)($seen['tunnel'] ?? ''), 'appUp' => isset($seen['appUp']) ? (bool)$seen['appUp'] : null,
+        'tunnelReady' => !empty($node['tunnel_id']) && empty($node['tunnel_error']),
         'suspendedReason' => $node['status'] === 'suspended' ? (string)($node['suspended_reason'] ?? '') : '',
     ];
     if ($admin) $view += ['ownerEmail' => (string)$node['owner_email'], 'ownerUid' => (string)$node['owner_uid']];
@@ -127,6 +131,22 @@ function hnodesAll(): array {
 }
 function hnodesForOwner(string $uid): array { return array_values(array_filter(hnodesAll(), static fn($n) => hash_equals((string)$n['owner_uid'], $uid))); }
 
+/** Brings Cloudflare in step with the stored server and saves the tunnel fields. Network happens outside any lock. */
+function hnodesSyncTunnel(string $id): ?array {
+    $node = hnodesGet('node:' . $id);
+    if (!$node || !hncfReady()) return $node;
+    $synced = hncfSync($node);
+    $fields = ['tunnel_id', 'dns_id', 'tunnel_config', 'access_key', 'tunnel_error'];
+    $changed = false;
+    foreach ($fields as $f) if (($synced[$f] ?? null) !== ($node[$f] ?? null)) $changed = true;
+    if (!$changed) return $node;
+    return hnodesUpdate('node:' . $id, static function (?array $n) use ($synced, $fields) {
+        if (!$n) return null;
+        foreach ($fields as $f) { if (array_key_exists($f, $synced)) $n[$f] = $synced[$f]; else unset($n[$f]); }
+        return $n;
+    });
+}
+
 /* ---------- account actions ---------- */
 
 /** A one-time pairing code for this account (10 minutes). */
@@ -140,9 +160,10 @@ function hnodesPairStart(string $uid, string $email): array {
 /** Owner actions: rename, pause, resume, settings (port/visibility), delete. Suspended servers stay suspended. */
 function hnodesOwnerAction(string $uid, string $id, string $action, array $in): array {
     if (!hnodesValidId($id)) return ['ok' => false, 'status' => 400, 'error' => 'Servidor no válido.'];
-    $error = '';
-    $result = hnodesUpdate('node:' . $id, function (?array $n) use ($uid, $action, $in, &$error) {
+    $error = ''; $before = null;
+    $result = hnodesUpdate('node:' . $id, function (?array $n) use ($uid, $action, $in, &$error, &$before) {
         if (!$n || !hash_equals((string)$n['owner_uid'], $uid)) { $error = 'not_found'; return $n; }
+        $before = $n;
         if ($action === 'delete') return null;
         if ($n['status'] === 'suspended' && in_array($action, ['pause', 'resume'], true)) { $error = 'suspended'; return $n; }
         if ($action === 'pause') $n['status'] = 'paused';
@@ -161,8 +182,19 @@ function hnodesOwnerAction(string $uid, string $id, string $action, array $in): 
     $messages = ['not_found' => [404, 'Ese servidor no existe en tu cuenta.'], 'suspended' => [409, 'El administrador suspendió este servidor.'],
         'port' => [400, 'El puerto debe ser un número entre 1 y 65535 (0 = sin elegir).'], 'visibility' => [400, 'Visibilidad no válida.'], 'action' => [400, 'Acción no válida.']];
     if ($error !== '') return ['ok' => false, 'status' => $messages[$error][0], 'error' => $messages[$error][1]];
-    if ($action === 'delete') { hnodesDel('seen:' . $id); error_log('[hnodes] owner deleted ' . $id); return ['ok' => true, 'status' => 200, 'deleted' => true]; }
-    return ['ok' => true, 'status' => 200, 'server' => hnodesView($result)];
+    if ($action === 'delete') { hnodesDel('seen:' . $id); if ($before) hncfRemove($before); error_log('[hnodes] owner deleted ' . $id); return ['ok' => true, 'status' => 200, 'deleted' => true]; }
+    return ['ok' => true, 'status' => 200, 'server' => hnodesView(hnodesSyncTunnel($id) ?? $result)];
+}
+
+/** The owner's way in: the public address, or a 2-minute entry link the gateway verifies for a private server. */
+function hnodesOpenLink(string $uid, string $id): array {
+    $node = hnodesValidId($id) ? hnodesGet('node:' . $id) : null;
+    if (!$node || !hash_equals((string)$node['owner_uid'], $uid)) return ['ok' => false, 'status' => 404, 'error' => 'Ese servidor no existe en tu cuenta.'];
+    if (!hncfReady()) return ['ok' => false, 'status' => 409, 'error' => 'La publicación https aún no está activa en la plataforma.'];
+    if ($node['status'] !== 'active') return ['ok' => false, 'status' => 409, 'error' => $node['status'] === 'suspended' ? 'El administrador suspendió este servidor.' : 'Reanuda el servidor para abrirlo.'];
+    $node = hnodesSyncTunnel($id) ?? $node;
+    $url = $node['visibility'] === 'public' ? 'https://' . hncfHostname($node) . '/' : hncfEntryUrl($node, $uid);
+    return $url === '' ? ['ok' => false, 'status' => 503, 'error' => 'El servidor aún se está preparando. Intenta en unos segundos.'] : ['ok' => true, 'status' => 200, 'url' => $url];
 }
 
 /* ---------- agent (the user's machine) ---------- */
@@ -187,6 +219,7 @@ function hnodesClaim(array $in): array {
     hnodesPut('node:' . $id, $node);
     hnodesPut('seen:' . $id, ['at' => time(), 'os' => $node['os'], 'agent' => $node['agent']]);
     error_log('[hnodes] server #' . $number . ' (' . $id . ') linked to an account');
+    hnodesSyncTunnel($id);
     return ['ok' => true, 'status' => 200, 'id' => $id, 'number' => $number, 'token' => $id . '.' . $secret, 'name' => $node['name'], 'heartbeatSeconds' => HNODES_HEARTBEAT_SECONDS];
 }
 
@@ -198,13 +231,29 @@ function hnodesAuth(string $header): ?array {
 }
 
 function hnodesHeartbeat(array $node, array $in): array {
+    $node = hnodesSyncTunnel($node['id']) ?? $node;   // no API call when Cloudflare already matches
     // An answer without OS/agent keeps what the machine reported before.
     $seen = ['at' => time(), 'os' => mb_substr((string)($in['os'] ?? '') ?: (string)($node['os'] ?? ''), 0, 60), 'agent' => mb_substr((string)($in['agent'] ?? '') ?: (string)($node['agent'] ?? ''), 0, 20),
-        'uptime' => is_int($in['uptime'] ?? null) ? max(0, $in['uptime']) : 0];
+        'uptime' => is_int($in['uptime'] ?? null) ? max(0, $in['uptime']) : 0,
+        'tunnel' => in_array($in['tunnel'] ?? '', ['running', 'starting', 'stopped', 'missing', 'error'], true) ? $in['tunnel'] : '',
+        'appUp' => is_bool($in['appUp'] ?? null) ? $in['appUp'] : null];
     if ($node['status'] !== 'suspended') hnodesPut('seen:' . $node['id'], $seen);
     return ['ok' => true, 'status' => 200, 'state' => $node['status'], 'number' => (int)$node['number'], 'name' => $node['name'],
         'port' => (int)$node['port'], 'visibility' => $node['visibility'], 'heartbeatSeconds' => HNODES_HEARTBEAT_SECONDS,
-        'message' => $node['status'] === 'suspended' ? 'El administrador suspendió este servidor.' : ($node['status'] === 'paused' ? 'Pausado desde tu cuenta.' : '')];
+        'message' => $node['status'] === 'suspended' ? 'El administrador suspendió este servidor.' : ($node['status'] === 'paused' ? 'Pausado desde tu cuenta.' : ''),
+        'publish' => hnodesPublishPlan($node, $in)];
+}
+
+/** What the agent needs to publish: hostname, the gateway's access key and the cloudflared token (only when asked). */
+function hnodesPublishPlan(array $node, array $in): array {
+    if (!hncfReady() || empty($node['tunnel_id']) || !empty($node['tunnel_error'])) return ['enabled' => false];
+    $run = $node['status'] === 'active' && (int)$node['port'] > 0;
+    $plan = ['enabled' => true, 'run' => $run, 'hostname' => hncfHostname($node), 'visibility' => $node['visibility'], 'port' => (int)$node['port']];
+    if (empty($in['hasKey']) || ($in['keyId'] ?? '') !== substr(hash('sha256', (string)$node['access_key']), 0, 12)) {
+        $plan['accessKey'] = $node['access_key']; $plan['keyId'] = substr(hash('sha256', (string)$node['access_key']), 0, 12);
+    }
+    if ($run && empty($in['hasToken'])) $plan['tunnelToken'] = hncfConnectorToken($node);
+    return $plan;
 }
 
 /* ---------- administrator ---------- */
@@ -219,10 +268,10 @@ function hnodesAdminList(): array {
 function hnodesAdminAction(string $id, string $action, string $reason): array {
     if (!hnodesValidId($id)) return ['ok' => false, 'status' => 400, 'error' => 'Servidor no válido.'];
     if (!in_array($action, ['suspend', 'resume', 'delete'], true)) return ['ok' => false, 'status' => 400, 'error' => 'Acción no válida.'];
-    $found = false;
-    $result = hnodesUpdate('node:' . $id, function (?array $n) use ($action, $reason, &$found) {
+    $found = false; $before = null;
+    $result = hnodesUpdate('node:' . $id, function (?array $n) use ($action, $reason, &$found, &$before) {
         if (!$n) return null;
-        $found = true;
+        $found = true; $before = $n;
         if ($action === 'delete') return null;
         $n['status'] = $action === 'suspend' ? 'suspended' : 'active';
         $n['suspended_reason'] = $action === 'suspend' ? mb_substr(trim($reason), 0, 200) : '';
@@ -231,6 +280,6 @@ function hnodesAdminAction(string $id, string $action, string $reason): array {
     });
     if (!$found) return ['ok' => false, 'status' => 404, 'error' => 'Ese servidor ya no existe.'];
     error_log('[hnodes] admin ' . $action . ' ' . $id);
-    if ($action === 'delete') { hnodesDel('seen:' . $id); return ['ok' => true, 'status' => 200, 'deleted' => true]; }
-    return ['ok' => true, 'status' => 200, 'server' => hnodesView($result, true)];
+    if ($action === 'delete') { hnodesDel('seen:' . $id); if ($before) hncfRemove($before); return ['ok' => true, 'status' => 200, 'deleted' => true]; }
+    return ['ok' => true, 'status' => 200, 'server' => hnodesView(hnodesSyncTunnel($id) ?? $result, true)];
 }

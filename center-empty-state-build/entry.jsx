@@ -12,6 +12,8 @@ import RequestFlowchart from "./RequestFlowchart";
 import Career4 from "./Career4";
 import PolicyConsent from "./PolicyConsent";
 import TokenizationTool, { TokenizationIcon } from "./TokenizationTool";
+import LocationTool from "./location/LocationTool";
+import AlephIcon from "./location/AlephIcon";
 import PdfExtractTool, { PdfExtractIcon } from './PdfExtractTool';
 import HinFactoryTool from './HinFactoryTool';
 import HinFactoryIcon from './HinFactoryIcon';
@@ -1187,6 +1189,13 @@ const EXPANDING_BUTTON_ITEMS = Object.freeze([
     label: "Tokenización",
     icon: <TokenizationIcon />,
   },
+  {
+    // Ubicación en tiempo real (Aleph map view): captures the live position and hands the image to Files for its code.
+    id: "slot-4",
+    domId: "d5ExpandingAction4",
+    label: "Ubicación",
+    icon: <AlephIcon />,
+  },
   // "Revisar solicitudes" (slot-2) moved to the admin dashboard (Negocio > Revisar solicitudes).
   {
     id: "slot-3",
@@ -1687,6 +1696,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
   const [magpieOpen, setMagpieOpen] = useState(false);
   const [markdownOpen, setMarkdownOpen] = useState(false);
   const inputRef = useRef(null);
+  const latestUpload = useRef(null);
   const reduce = useReducedMotion() ?? false;
 
   // The Toolbook slot 1-1 asks to open the Cuaderno de IA, which works on the files listed here.
@@ -1848,6 +1858,23 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
     }
     return stored > 0;
   };
+  latestUpload.current = { saveFiles, uploading };
+
+  // Other tools hand a ready file to Files (e.g. the location capture): the normal upload flow runs — platform code,
+  // uploader contact, cloud upload. The sender learns synchronously whether Files took it.
+  useEffect(() => {
+    const onUpload = (event) => {
+      const detail = event.detail || {};
+      const current = latestUpload.current;
+      if (!(detail.file instanceof File) || !current) return;
+      if (current.uploading) { detail.reason = "Files está subiendo otro archivo. Espera a que termine y vuelve a intentarlo."; return; }
+      detail.accepted = true;
+      document.getElementById("d5FileVault")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      void current.saveFiles([detail.file]);
+    };
+    window.addEventListener("hashcod:files-upload", onUpload);
+    return () => window.removeEventListener("hashcod:files-upload", onUpload);
+  }, []);
 
   const previewFile = async (file) => {
     if (previewBusy) return;
@@ -2214,6 +2241,7 @@ function CenterWorkspaceEmptyState() {
   const requirePaid = action => { if (pro) action(); else window.dispatchEvent(new CustomEvent('hashcod:pro-required')); };
   const [hatchOpen, setHatchOpen] = useState(false);
   const [tokenizationOpen, setTokenizationOpen] = useState(false);
+  const [locationOpen, setLocationOpen] = useState(false);
   const [skillChatOpen, setSkillChatOpen] = useState(false);
   // drawDB is AGPL software and is not a paid benefit: without Pro (where the Files tools below are not mounted) it opens from here.
   const [freeDrawdbOpen, setFreeDrawdbOpen] = useState(false);
@@ -2298,7 +2326,7 @@ function CenterWorkspaceEmptyState() {
               items={EXPANDING_BUTTON_ITEMS}
               label="Additional Hatch actions"
               defaultExpanded="slot-1"
-              onAction={id => requirePaid(() => { if (id === "slot-1") setTokenizationOpen(true); if (id === "slot-3") setSkillChatOpen(true); })}
+              onAction={id => requirePaid(() => { if (id === "slot-1") setTokenizationOpen(true); if (id === "slot-4") setLocationOpen(true); if (id === "slot-3") setSkillChatOpen(true); })}
             />
 
             </>} /> : <div className="hco-free-note"><p>Toolbook, Files, herramientas y PSOT son beneficios de Hashcod Pro.</p><button type="button" className="hco-reopen" onClick={() => requirePaid(() => {})}>Activar beneficios Pro</button></div>}
@@ -2319,6 +2347,7 @@ function CenterWorkspaceEmptyState() {
         onClose={() => setHatchOpen(false)}
       />
       {skillChatOpen && <SkillChat onClose={() => setSkillChatOpen(false)} />}
+      {locationOpen && <LocationTool onClose={() => setLocationOpen(false)} />}
       <WebMCPStatus />
       <SessionAlert />
       {cloudOpen && <HashcodCloudTool onClose={() => setCloudOpen(false)} />}

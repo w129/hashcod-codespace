@@ -1,7 +1,7 @@
 {
   "private": true,
   "scripts": {
-    "build": "node ../scripts/build-markdown-fonts.cjs && node build-typography.cjs && node ../scripts/build-math-symbols.cjs && node build-math-assets.cjs && esbuild entry.jsx --bundle --minify --format=iife --target=es2020 --jsx=automatic --outfile=../components/center-empty-state.bundle.js --define:process.env.NODE_ENV='\"production\"' --external:/assets/* --external:/components/markdown/* && esbuild admin-entry.jsx --bundle --minify --format=iife --target=es2020 --jsx=automatic --outfile=../components/admin-dashboard.bundle.js --define:process.env.NODE_ENV='\"production\"' --external:/assets/* --external:/components/markdown/* && esbuild pdf-engine.js --bundle --minify --format=iife --target=es2022 --outfile=../components/file-vault-pdf.bundle.js && node build-pdf-assets.cjs && node build-markdown-assets.cjs && node build-highlighting.cjs && node build-formula-worker.cjs"
+    "build": "node ../scripts/build-markdown-fonts.cjs && node build-typography.cjs && node ../scripts/build-math-symbols.cjs && node build-math-assets.cjs && esbuild entry.jsx --bundle --minify --format=iife --target=es2020 --jsx=automatic --outfile=../components/center-empty-state.bundle.js --define:process.env.NODE_ENV='\"production\"' --external:/assets/* --external:/components/markdown/* && esbuild admin-entry.jsx --bundle --minify --format=iife --target=es2020 --jsx=automatic --outfile=../components/admin-dashboard.bundle.js --define:process.env.NODE_ENV='\"production\"' --external:/assets/* --external:/components/markdown/* && esbuild location/map-engine.js --bundle --minify --format=iife --target=es2020 --outfile=../components/hashcod-location-map.bundle.js --define:process.env.NODE_ENV='\"production\"' && esbuild pdf-engine.js --bundle --minify --format=iife --target=es2022 --outfile=../components/file-vault-pdf.bundle.js && node build-pdf-assets.cjs && node build-markdown-assets.cjs && node build-highlighting.cjs && node build-formula-worker.cjs"
   },
   "dependencies": {
     "@electric-sql/pglite": "0.5.11",
@@ -11,6 +11,7 @@
     "drizzle-orm": "1.0.0-rc.4",
     "katex": "0.19.1",
     "lucide-react": "1.52.0",
+    "maplibre-gl": "5.24.0",
     "motion": "^12.40.0",
     "pdfjs-dist": "6.4.299",
     "prism-react-renderer": "2.4.1",

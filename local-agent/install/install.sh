@@ -83,9 +83,7 @@ cat > "$DIR/iniciar.sh" <<EOF
 #!/bin/sh
 # Starts the Hashcod server agent (written by the installer).
 export HASHCOD_CLOUDFLARED="$CF"
-LOG="$DIR/agente.log"
-if [ -f "\$LOG" ] && [ "\$(wc -c < "\$LOG")" -gt 1048576 ]; then mv -f "\$LOG" "\$LOG.old"; fi
-exec "$NODE" "$DIR/agent/agent.js" --origin "$PLATFORM" --server-only >> "\$LOG" 2>&1
+exec "$NODE" "$DIR/agent/agent.js" --origin "$PLATFORM" --server-only --log "$DIR/agente.log"
 EOF
 chmod +x "$DIR/iniciar.sh"
 

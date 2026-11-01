@@ -109,8 +109,7 @@ function Install-HashcodServer {
     '# Starts the Hashcod server agent (written by the installer).',
     "`$env:HASHCOD_CLOUDFLARED = '$($Cf -replace "'", "''")'",
     "`$log = '$($log -replace "'", "''")'",
-    'if ((Test-Path $log) -and ((Get-Item $log).Length -gt 1MB)) { Move-Item $log "$log.old" -Force }',
-    "& '$($Node -replace "'", "''")' '$($agentJs -replace "'", "''")' --origin '$Platform' --server-only *>> `$log"
+    "& '$($Node -replace "'", "''")' '$($agentJs -replace "'", "''")' --origin '$Platform' --server-only --log `$log"
   )
   Set-Content -Path $runner -Value $lines -Encoding UTF8
   $psExe = Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe'
@@ -132,7 +131,7 @@ function Install-HashcodServer {
   Write-Host 'Listo. Tu servidor de Hashcod esta en marcha en segundo plano.' -ForegroundColor Green
   Write-Host 'Abre «Mis servidores» en la plataforma, elige el puerto de tu app y publicala.'
   Write-Host "Registro del agente: $log"
-  if (Test-Path $log) { Write-Host ''; Get-Content $log -Tail 4 }
+  if (Test-Path $log) { Write-Host ''; Get-Content $log -Tail 4 -Encoding UTF8 }
 }
 
 try { Install-HashcodServer }

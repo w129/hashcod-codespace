@@ -1,17 +1,26 @@
 #!/usr/bin/env node
 'use strict';
 // node agent.js [--origin https://hashcodcodespace.dev] [--port 47615] [--cwd <folder>]
-//               [--connect HCN-XXXX-XXXX] [--name "Mi PC"] [--forget-server] [--server-only] [--link-only] [--yes]
+//               [--connect HCN-XXXX-XXXX] [--name "Mi PC"] [--forget-server] [--server-only] [--link-only] [--yes] [--log FILE]
 // Starts the local terminal agent on 127.0.0.1 only. Each new site must be approved here, on this machine.
 // --connect links this machine to your Hashcod account as a server (asked here first); afterwards the agent reports
 // that it is online every 30 s. The platform cannot run anything on this machine through that link.
 const readline = require('node:readline');
 const os = require('node:os');
 const link = require('./node-link');
+const fs = require('node:fs');
+const util = require('node:util');
 
 const args = process.argv.slice(2);
 const opt = (n, d) => { const i = args.indexOf(n); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
 const origin = opt('--origin', 'https://hashcodcodespace.dev');
+// --log FILE: the agent writes its own log in UTF-8 (shell redirection on Windows PowerShell 5 garbles accents).
+const logFile = opt('--log', '');
+if (logFile) {
+  try { if (fs.statSync(logFile).size > 1048576) fs.renameSync(logFile, logFile + '.old'); } catch { /* no log yet */ }
+  const write = (...parts) => { try { fs.appendFileSync(logFile, `${new Date().toISOString()} ${util.format(...parts)}\n`, 'utf8'); } catch { /* disk full: keep running */ } };
+  console.log = write; console.error = write;
+}
 if (!/^https:\/\/[a-z0-9.-]+$/i.test(origin) && !/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(origin)) { console.error('--origin must be an https origin (or loopback for development)'); process.exit(2); }
 
 async function approve(requestOrigin) {

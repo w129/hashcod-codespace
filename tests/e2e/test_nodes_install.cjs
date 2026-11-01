@@ -44,6 +44,11 @@ const agentRunning = () => { try { execSync(`pgrep -f "${DIR}/agent/[a]gent.js"`
     for (const f of ['agent.js', 'node-link.js', 'gateway.js', 'tunnel.js', 'package.json']) assert((await fetch(`${origin}/servidor/agente/${f}`)).ok, f);
     for (const bad of ['terminal-server.js', '..%2Fsecrets.php', 'install/install.sh']) assert.equal((await fetch(`${origin}/servidor/agente/${bad}`)).status, 404, 'not served: ' + bad);
 
+    // In production Caddy serves *.js itself; /servidor/* must reach PHP or the agent files 404 (as they once did).
+    const caddy = fs.readFileSync(path.join(root, 'Caddyfile'), 'utf8');
+    const staticBlock = caddy.slice(caddy.indexOf('@static {'), caddy.indexOf('handle @static'));
+    assert.match(staticBlock, /not path \/servidor\/\*/, 'Caddy must not serve /servidor/* as static files');
+
     // The real install: curl … | sh
     const out = sh(`curl -fsSL "${origin}/servidor/instalar.sh?code=${code}" | sh`);
     assert.match(out, /Vinculado: servidor #\d+/); assert.match(out, /¡Listo!/);

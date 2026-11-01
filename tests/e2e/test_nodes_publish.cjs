@@ -145,7 +145,7 @@ const gw = (p, headers = {}, method = 'GET') => new Promise((resolve, reject) =>
     await agent.stopAndWait(); agent = runAgent([]); await agent.waitFor(/público/);
     assert.equal((await gw('/')).status, 200, 'public server open to anyone');
     await new Promise(rs => app.close(rs));
-    r = await gw('/'); assert.equal(r.status, 502); assert.match(r.body, new RegExp(`puerto ${appPort}`));
+    r = await gw('/'); assert.equal(r.status, 503, 'not 502: Cloudflare would hide the page'); assert.match(r.body, new RegExp(`puerto ${appPort}`));
 
     // Suspension: the edge answers 503 even if the agent keeps running; the agent stops cloudflared.
     const ADMIN_IP = '38.196.115.4', ticket = php('require "admin-device.php"; echo adminIssueTicket($argv[1]);', ADMIN_IP);
@@ -170,7 +170,7 @@ const gw = (p, headers = {}, method = 'GET') => new Promise((resolve, reject) =>
     assert((await post('/api/nodes', { action: 'delete', id: s.id }, A)).ok);
     const [dnsId] = cf.dns.keys();
     assert(cf.deleted.includes(`/zones/${ZONE}/dns_records/${dnsId}`) && cf.deleted.includes(`/accounts/${ACCOUNT}/cfd_tunnel/${tunnelId}`), JSON.stringify(cf.deleted));
-    console.log('OK hashcod servers phase 2: tunnel + DNS + ingress, agent gateway + cloudflared, private entry links, cookie isolation, WebSocket, public, 502, suspend at the edge, missing cloudflared, delete cleanup, sibling-origin guard');
+    console.log('OK hashcod servers phase 2: tunnel + DNS + ingress, agent gateway + cloudflared, private entry links, cookie isolation, WebSocket, public, app-down page (503), suspend at the edge, missing cloudflared, delete cleanup, sibling-origin guard');
   } finally {
     if (agent) await agent.stopAndWait().catch(() => {});
     server.kill(); cfServer.close(); app.close();

@@ -87,7 +87,8 @@ function createGateway({ getState, port = GATEWAY_PORT, log = () => {} }) {
       res.writeHead(ur.statusCode || 502, out);
       ur.pipe(res);
     });
-    upstream.on('error', () => { if (!res.headersSent) page(res, 502, 'La app no responde', `La app de este servidor no responde en el puerto ${state.port} del equipo. Revisa que esté en marcha.`); else res.destroy(); });
+    // 503, not 502: Cloudflare replaces an origin's 502/504 with its own generic page, hiding this explanation.
+    upstream.on('error', () => { if (!res.headersSent) page(res, 503, 'La app no responde', `La app de este servidor no responde en el puerto ${state.port} del equipo. Revisa que esté en marcha.`); else res.destroy(); });
     req.pipe(upstream);
   });
 

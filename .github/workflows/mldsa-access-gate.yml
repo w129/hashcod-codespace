@@ -173,20 +173,23 @@ jobs:
           grep -q 'id="d5FirstBranchedMenuMount"' /tmp/hashcod-home.html
           grep -q 'data-react-bits-component="BranchedMenu"' /tmp/hashcod-home.html
           grep -q 'id="d5PreviewPolicyFooter"' /tmp/hashcod-home.html
-          grep -q 'id="d5PreviewPolicyMount"' /tmp/hashcod-home.html
-          grep -q 'data-hashcod-component="PreviewLinkCard"' /tmp/hashcod-home.html
+          # The policy preview line was replaced by the consent checkbox (see test_mldsa_access_gate.js).
+          ! grep -q 'id="d5PreviewPolicyMount"' /tmp/hashcod-home.html
+          grep -q 'id="d5PolicyConsentMount"' /tmp/hashcod-home.html
+          grep -q 'data-hashcod-component="PolicyConsent"' /tmp/hashcod-home.html
           ! grep -q 'id="d5CodeAccessMount"' /tmp/hashcod-home.html
           ! grep -q 'data-hashcod-component="CodeAccessGate"' /tmp/hashcod-home.html
           grep -q 'data-hashcod-code-access-required="0"' /tmp/hashcod-home.html
           ! grep -q 'code-access.bundle.css?v=20261007-access-brand2' /tmp/hashcod-home.html
           ! grep -q 'code-access.bundle.js?v=20261007-access-brand2' /tmp/hashcod-home.html
-          grep -q 'first-screen-branched-menu.bundle.css?v=20261007-entry-fixes1' /tmp/hashcod-home.html
-          grep -q 'first-screen-branched-menu.bundle.js?v=20261007-entry-fixes1' /tmp/hashcod-home.html
+          # Bundles load with a cache-busting version (any date-tag; the exact value changes with each release).
+          grep -qE 'first-screen-branched-menu\.bundle\.css\?v=[0-9]{8}-[a-z0-9-]+' /tmp/hashcod-home.html
+          grep -qE 'first-screen-branched-menu\.bundle\.js\?v=[0-9]{8}-[a-z0-9-]+' /tmp/hashcod-home.html
           grep -q 'id="d5CenterEmptyStateStage"' /tmp/hashcod-home.html
           grep -q 'id="d5CenterEmptyStateMount"' /tmp/hashcod-home.html
           grep -q 'data-hashcod-component="EmptyState"' /tmp/hashcod-home.html
-          grep -q 'center-empty-state.bundle.css?v=20261013-pro-bundle20' /tmp/hashcod-home.html
-          grep -q 'center-empty-state.bundle.js?v=20261013-pro-bundle20' /tmp/hashcod-home.html
+          grep -qE 'center-empty-state\.bundle\.css\?v=[0-9]{8}-[a-z0-9-]+' /tmp/hashcod-home.html
+          grep -qE 'center-empty-state\.bundle\.js\?v=[0-9]{8}-[a-z0-9-]+' /tmp/hashcod-home.html
           ! grep -q 'class="access-card entry-access-card"' /tmp/hashcod-home.html
           ! grep -q 'id="d5VerifyText">Entrar</span>' /tmp/hashcod-home.html
           ! grep -q 'id="d5EntryStatCard"' /tmp/hashcod-home.html
@@ -244,12 +247,13 @@ jobs:
           php laragon-local-entry.php >/tmp/hashcod-laragon.html
           grep -q 'id="d5FirstBranchedMenuMount"' /tmp/hashcod-laragon.html
           grep -q 'id="d5PreviewPolicyFooter"' /tmp/hashcod-laragon.html
-          grep -q 'id="d5PreviewPolicyMount"' /tmp/hashcod-laragon.html
+          ! grep -q 'id="d5PreviewPolicyMount"' /tmp/hashcod-laragon.html
+          grep -q 'id="d5PolicyConsentMount"' /tmp/hashcod-laragon.html
           ! grep -q 'id="d5CodeAccessMount"' /tmp/hashcod-laragon.html
           ! grep -q 'code-access.bundle.js?v=20261007-access-brand2' /tmp/hashcod-laragon.html
-          grep -q 'first-screen-branched-menu.bundle.js?v=20261007-entry-fixes1' /tmp/hashcod-laragon.html
+          grep -qE 'first-screen-branched-menu\.bundle\.js\?v=[0-9]{8}-[a-z0-9-]+' /tmp/hashcod-laragon.html
           grep -q 'id="d5CenterEmptyStateMount"' /tmp/hashcod-laragon.html
-          grep -q 'center-empty-state.bundle.js?v=20261013-pro-bundle20' /tmp/hashcod-laragon.html
+          grep -qE 'center-empty-state\.bundle\.js\?v=[0-9]{8}-[a-z0-9-]+' /tmp/hashcod-laragon.html
           ! grep -q 'class="access-card entry-access-card"' /tmp/hashcod-laragon.html
           ! grep -q 'platform-entry-hold.js' /tmp/hashcod-laragon.html
           ! grep -q 'toolbook-page-blank.js' /tmp/hashcod-laragon.html

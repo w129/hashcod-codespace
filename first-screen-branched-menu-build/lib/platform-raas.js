@@ -10,7 +10,8 @@ export async function fetchRaasSummary() {
       headers: { 'X-Requested-With': 'XMLHttpRequest' },
     });
     const data = await response.json();
-    if (!response.ok || !data?.ok) return null;
+    // Only a well-formed summary reaches the UI: a missing list or total must not break the first screen.
+    if (!response.ok || !data?.ok || !Array.isArray(data.items) || !Number.isFinite(data.rate) || !Number.isFinite(data.totalUsd)) return null;
     return data;
   } catch {
     return null;

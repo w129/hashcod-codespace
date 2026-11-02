@@ -83,8 +83,8 @@ assert(!gate.includes('id="d5SavedChatDemo"'),'Saved Messages card must be remov
 assert(!gate.includes('Saved Messages</h3>'),'Saved Messages title must be removed');
 
 
-assert(gate.includes('components/first-screen-branched-menu.bundle.css?v=20261007-entry-fixes1'),'BranchedMenu CSS bundle must load');
-assert(gate.includes('components/first-screen-branched-menu.bundle.js?v=20261007-entry-fixes1'),'BranchedMenu JS bundle must load');
+assert(/components\/first-screen-branched-menu\.bundle\.css\?v=[0-9]{8}-[a-z0-9-]+/.test(gate),'BranchedMenu CSS bundle must load (with a cache-busting version)');
+assert(/components\/first-screen-branched-menu\.bundle\.js\?v=[0-9]{8}-[a-z0-9-]+/.test(gate),'BranchedMenu JS bundle must load (with a cache-busting version)');
 assert(!gate.includes('components/code-access.bundle.'),'retired numeric gate assets must not load');
 assert(!gate.includes('id="d5CodeAccessMount"'),'retired credential mount must not render');
 assert(!gate.includes('class="code-access-boot-window"'),'retired gate must have no boot flash');
@@ -106,8 +106,8 @@ assert(css.includes('top:8px'),'desktop BranchedMenu must be lifted toward the t
 assert(gate.includes('id="d5CenterEmptyStateStage"'),'center EmptyState stage missing');
 assert(gate.includes('id="d5CenterEmptyStateMount"'),'center EmptyState mount missing');
 assert(gate.includes('data-hashcod-component="EmptyState"'),'center EmptyState component marker missing');
-assert(gate.includes('components/center-empty-state.bundle.css?v=20261016-auth15'),'center EmptyState CSS bundle must load');
-assert(gate.includes('components/center-empty-state.bundle.js?v=20261016-auth15'),'shared Files explorer JS bundle must load');
+assert(/components\/center\-empty\-state\.bundle\.css\?v=[0-9]{8}-[a-z0-9-]+/.test(gate),'center EmptyState CSS bundle must load');
+assert(/components\/center\-empty\-state\.bundle\.js\?v=[0-9]{8}-[a-z0-9-]+/.test(gate),'shared Files explorer JS bundle must load');
 assert(centerEmptyState.includes('AnimatePresence'),'EmptyState AnimatePresence behavior missing');
 assert(centerEmptyState.includes('ResizeObserver'),'EmptyState dynamic height observer missing');
 assert(centerEmptyState.includes('useReducedMotion'),'EmptyState reduced-motion support missing');
@@ -145,9 +145,10 @@ assert(centerEmptyStateEntry.includes('id="d5CenterEmptyStateAction"'),'single O
 assert(centerEmptyStateEntry.includes('onClick={() => requirePaid(() => setHatchOpen(true))}'),'Open Hatch must require Pro before opening the shared Hatch dialog');
 assert(centerEmptyStateEntry.includes('function ExpandingButtonGroup'),'ExpandingButtonGroup implementation missing');
 assert(centerEmptyStateEntry.includes('data-hashcod-expanding-group="true"'),'ExpandingButtonGroup runtime marker missing');
-assert(centerEmptyStateEntry.includes('className="hashcod-empty-state-actions-row"'),'Open Hatch and ExpandingButtonGroup row missing');
+assert(/className="hashcod-empty-state-actions-row[ "]/.test(centerEmptyStateEntry),'Open Hatch and ExpandingButtonGroup row missing');
 assert(centerEmptyStateEntry.includes('domId: "d5ExpandingAction1"'),'ExpandingButtonGroup first placeholder slot missing');
-assert(centerEmptyStateEntry.includes('domId: "d5ExpandingAction2"'),'ExpandingButtonGroup second placeholder slot missing');
+assert(!centerEmptyStateEntry.includes('domId: "d5ExpandingAction2"'),'request review (slot 2) lives only in the admin dashboard, not in every account');
+assert(centerEmptyStateEntry.includes('domId: "d5ExpandingAction4"'),'live location slot (beside Tokenización) missing');
 assert(centerEmptyStateEntry.includes('domId: "d5ExpandingAction3"'),'ExpandingButtonGroup third placeholder slot missing');
 assert(centerEmptyStateEntryCss.includes('.hashcod-expanding-button-group'),'ExpandingButtonGroup CSS missing');
 assert(centerEmptyStateEntry.includes('const FILE_VAULT_DB_NAME = "hashcod_file_vault_v1"'),'File vault IndexedDB namespace missing');
@@ -369,8 +370,8 @@ assert(!gate.includes('animate-ui-global-cursor.css'),'custom cursor stylesheet 
 assert(!gate.includes('animate-ui-global-cursor.js'),'custom cursor runtime must not load');
 
 // FAQ must escape the page layout and cover the entire viewport.
-assert(gate.includes('components/mldsa-access-gate.css?v=20261013-grid1'),'FAQ modal CSS cache-bust missing');
-assert(gate.includes('components/mldsa-access-gate.js?v=20261007-entry-fixes1'),'restored shared-cloud runtime JS cache-bust missing');
+assert(/components\/mldsa\-access\-gate\.css\?v=[0-9]{8}-[a-z0-9-]+/.test(gate),'FAQ modal CSS cache-bust missing');
+assert(/components\/mldsa\-access\-gate\.js\?v=[0-9]{8}-[a-z0-9-]+/.test(gate),'restored shared-cloud runtime JS cache-bust missing');
 assert(gate.includes('id="d5FaqModalBackdrop"'),'FAQ modal backdrop markup missing');
 assert(gate.includes('id="d5FaqCard"'),'FAQ modal card markup missing');
 assert(js.includes('function ensureFaqModalPortal()'),'FAQ body portal helper missing');
@@ -412,5 +413,5 @@ assert(js.includes("document.getElementById('d5ScratchCardDemo')"),'Documents mu
 
 console.log('✓ First screen uses FAQ, Card, Workspace, Text Card and Documents modal actions');
 
-assert(gate.includes('components/first-screen-mobile.css?v=20261006-no-horizontal-scroll1'),'mobile layout stylesheet must load after component styles');
+assert(/components\/first\-screen\-mobile\.css\?v=[0-9]{8}-[a-z0-9-]+/.test(gate),'mobile layout stylesheet must load after component styles');
 

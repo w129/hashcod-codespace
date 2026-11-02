@@ -38,7 +38,7 @@ const settle = ms => new Promise(resolve => setTimeout(resolve, ms));
     if (pathname.startsWith('/api/')) { res.writeHead(503, { 'Content-Type': 'application/json' }); res.end('{"ok":false,"error":"Cloud unavailable"}'); return; }
     const file = path.resolve(root, '.' + pathname);
     if ((!/^\/(components|mascots)\//.test(pathname) && pathname !== '/hashcod_icon_exact.svg') || !file.startsWith(root + path.sep) || !/\.(js|css|svg|png|webp)$/.test(file) || !fs.existsSync(file)) { res.writeHead(404); res.end(); return; }
-    const type = { '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png' }[path.extname(file)];
+    const type = { '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png' }[path.extname(file)];
     res.setHeader('Content-Type', type); fs.createReadStream(file).pipe(res);
   });
 
@@ -80,7 +80,7 @@ const settle = ms => new Promise(resolve => setTimeout(resolve, ms));
     assert(second.x >= 0 && second.y >= 0 && second.x <= 1280 && second.y <= 800, 'it stays inside the viewport');
 
     // 2. Backend work started by a click: it walks to the control, reports the request and celebrates.
-    await page.evaluate(() => { const b = document.createElement('button'); b.id = 'probe'; b.textContent = 'Probar backend'; b.style.cssText = 'position:fixed;left:820px;top:640px;z-index:5'; b.addEventListener('click', () => window.__probe = fetch('/api/slow').then(r => r.status)); document.body.appendChild(b); });
+    await page.evaluate(() => { const b = document.createElement('button'); b.id = 'probe'; b.textContent = 'Probar backend'; b.style.cssText = 'position:fixed;left:820px;top:640px;z-index:2147483000'; b.addEventListener('click', () => window.__probe = fetch('/api/slow').then(r => r.status)); document.body.appendChild(b); });
     await page.locator('#probe').click();
     await page.waitForFunction(() => /backend · GET \/api\/slow/.test(document.querySelector('.hashcod-walker-chip').textContent), null, { timeout: 4000 });
     assert.equal(await page.locator('#hashcodPageMascotDock').getAttribute('data-walker-mode'), 'backend');

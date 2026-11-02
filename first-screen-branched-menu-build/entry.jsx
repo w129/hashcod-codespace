@@ -432,6 +432,14 @@ function InviteSection() {
   );
 }
 
+/** Keeps one failing panel (calendar, activity, invite) from emptying the whole first-screen menu. */
+class PanelBoundary extends React.Component {
+  constructor(props) { super(props); this.state = { failed: false }; }
+  static getDerivedStateFromError() { return { failed: true }; }
+  componentDidCatch(error) { try { console.warn('[first-screen] panel failed:', error?.message || error); } catch { /* ignore */ } }
+  render() { return this.state.failed ? null : this.props.children; }
+}
+
 function FirstScreenMenuStack() {
   const [compact, setCompact] = React.useState(() => window.matchMedia('(max-width: 1179px)').matches);
   React.useEffect(() => {
@@ -461,9 +469,9 @@ function FirstScreenMenuStack() {
         drawDuration={400}
         foldDuration={300}
       />
-      <CalendarExample />
-      <PlatformActivity />
-      <InviteSection />
+      <PanelBoundary><CalendarExample /></PanelBoundary>
+      <PanelBoundary><PlatformActivity /></PanelBoundary>
+      <PanelBoundary><InviteSection /></PanelBoundary>
     </div>
   );
 }

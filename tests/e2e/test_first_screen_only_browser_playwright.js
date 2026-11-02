@@ -652,6 +652,8 @@ async function waitFor(page,predicate,arg,options){
     await page.waitForSelector('#d5DocumentsHubShell',{state:'visible',timeout:5000});
     await page.waitForSelector('#d5DocumentsHubBackdrop',{state:'visible',timeout:5000});
 
+    // The hub moves focus to its close control on the next animation frame.
+    await page.waitForFunction(()=>document.activeElement?.id==='d5DocumentsHubClose',null,{timeout:2000}).catch(()=>{});
     const documentsState=await page.evaluate(()=>{
       const shell=document.getElementById('d5DocumentsHubShell');
       const backdrop=document.getElementById('d5DocumentsHubBackdrop');

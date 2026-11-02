@@ -311,6 +311,8 @@ export default function AuthScreen({ providers, available = true, recovery = fal
             {turnstileStatus === 'error' && <p className="hau-turnstile-hint hau-turnstile-hint--error">No se pudo cargar la verificación. Recarga la página.</p>}
             {turnstileStatus === 'expired' && <p className="hau-turnstile-hint hau-turnstile-hint--error">La verificación expiró, vuelve a marcarla.</p>}
           </div>}
+          {/* Approved wording (ISO trademark guidance): no ISO logo, no claim of certification. */}
+          <p className="hau-isms"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z" /><path d="m9 12 2 2 4-4" /></svg><span>Estamos implementando un Sistema de Gestión de la Seguridad de la Información basado en la norma ISO/IEC 27001:2022.</span></p>
           {mode === 'login' && !useKey && recovery && <button type="button" className="hau-link" onClick={() => pick('recover')}>¿Olvidaste tu contraseña?</button>}
           {recover && <button type="button" className="hau-link" onClick={() => pick('login')}>Volver a iniciar sesión</button>}
         </form>}

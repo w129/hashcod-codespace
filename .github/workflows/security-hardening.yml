@@ -85,7 +85,11 @@ jobs:
           python-version: '3.12'
 
       - name: Install constancia renderer dependencies (same pins as the production image)
-        run: pip install --no-cache-dir -r requirements-constancia.txt
+        run: |
+          pip install --no-cache-dir -r requirements-constancia.txt
+          # pdfinfo / pdftotext / pdfdetach: the tests read the rendered PDF (pages, texts, embedded .cod).
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils
 
       - name: Verify constancias on PostgreSQL (concurrent writers, append-only triggers, SQLite migration)
         env:

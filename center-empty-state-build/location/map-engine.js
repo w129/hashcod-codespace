@@ -1,7 +1,8 @@
 // Location map engine (separate bundle, loaded on demand by LocationTool): the map view of Aleph
 // (github.com/Belluxx/Aleph, MIT) — MapLibre GL with the OpenFreeMap "positron" basemap (© OpenStreetMap
 // contributors, ODbL). Exposes window.HashcodLocationMap.create(container) → { setPosition, capture, destroy }.
-import maplibregl from 'maplibre-gl';
+import * as maplibregl from 'maplibre-gl';
+import { MAP_WORKER_URL } from './map-worker-url.js';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './map-engine.css';
 
@@ -17,6 +18,11 @@ function circle(lng, lat, meters, steps = 64) {
 }
 
 function zoomFor(accuracy) { return accuracy <= 25 ? 17 : accuracy <= 80 ? 16 : accuracy <= 300 ? 15 : accuracy <= 1500 ? 13 : 11; }
+
+// MapLibre 6 runs its tiles in a module worker it finds next to its own file (import.meta.url), which an IIFE bundle
+// does not have: the build copies the worker to /components and the engine points MapLibre at it (same origin, so
+// CSP worker-src 'self' allows it).
+maplibregl.setWorkerUrl(MAP_WORKER_URL);
 
 async function create(container, { onError } = {}) {
   // Same trimming as Aleph's dashboard: keep the clean positron style, drop icon symbols.

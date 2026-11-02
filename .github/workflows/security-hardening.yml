@@ -32,6 +32,9 @@ jobs:
           node --check scripts/check_secrets.js
           node scripts/check_secrets.js
 
+      - name: Audit npm dependencies that reach production and check shipped assets
+        run: node scripts/check_dependencies.cjs
+
       - name: Set up PHP
         uses: shivammathur/setup-php@v2
         with:

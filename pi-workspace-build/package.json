@@ -8,7 +8,7 @@
     "build": "node build.mjs"
   },
   "dependencies": {
-    "i18next": "^25.0.0",
+    "i18next": "^26.5.12",
     "lucide-react": "^1.55.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",

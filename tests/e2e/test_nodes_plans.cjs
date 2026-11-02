@@ -136,6 +136,10 @@ const heartbeat = token => post('/api/nodes/agent', { action: 'heartbeat', tunne
     assert.deepEqual([admin.plans.free.servers, admin.plans.pro.servers], [1, 5]);
     assert(admin.servers.every(s => s.plan && s.plan.pro === false));
 
+    // One server whose machine went quiet an hour ago: its card offers start / repair / log help.
+    php("require 'hashcod-nodes-lib.php'; $k='seen:'.$argv[1]; $x=hnodesGet($k); $x['at']=time()-3600; $x['os']='Windows 11 (x64)'; hnodesPut($k,$x);", byNumber[4].id);
+    assert.equal((await list()).servers.find(s => s.id === byNumber[4].id).online, false);
+
     // ---- Browser: account UI (Gratis with servers outside the plan) at desktop and phone width, then the admin.
     browser = await chromium.launch();
     for (const width of [1280, 390]) {
@@ -160,6 +164,21 @@ const heartbeat = token => post('/api/nodes/agent', { action: 'heartbeat', tunne
       assert(await page.locator('footer button:has-text("Conectar un equipo")').isDisabled(), 'no more servers on Gratis');
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no horizontal overflow');
       if (shots) { fs.mkdirSync(shots, { recursive: true }); await page.screenshot({ path: path.join(shots, `plans-account-${width}.png`) }); }
+      const quiet = page.locator('.hnd-card', { hasText: `Servidor #${byNumber[4].number}` });
+      const help = quiet.locator('details.hnd-offline');
+      assert.equal(await help.getAttribute('open'), '', 'silent for an hour: the help starts open');
+      assert.equal(await page.locator('details.hnd-offline').count(), 1, 'only the offline server has it');
+      assert.equal(await help.locator('.hnd-os-tab[aria-selected="true"]').textContent(), 'Windows', 'tab follows the server OS');
+      assert.match(await help.locator('code').first().textContent(), /LOCALAPPDATA\\Hashcod\\servidor\\iniciar\.ps1/);
+      assert.equal(await help.locator('a.hnd-download').getAttribute('href'), '/servidor/instalar.cmd?repair=1');
+      await help.locator('.hnd-os-tab', { hasText: 'Mac / Linux' }).click();
+      assert.equal(await help.locator('code').first().textContent(), 'nohup ~/.hashcod/servidor/iniciar.sh >/dev/null 2>&1 &');
+      assert.match(await help.locator('code').nth(1).textContent(), /\/servidor\/instalar\.sh" \| sh$/);
+      await help.scrollIntoViewIfNeeded();
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'offline help fits');
+      if (shots) await help.screenshot({ path: path.join(shots, `offline-help-${width}.png`) });
+      await help.locator('summary').click();
+      assert.equal(await help.getAttribute('open'), null, 'folds');
       await page.evaluate(() => { window.__asked = false; window.addEventListener('hashcod:pro-required', () => { window.__asked = true; }, { once: true }); });
       await page.locator('.hnd-plan-up button:has-text("Pasar a Pro")').click();
       await page.waitForFunction(() => window.__asked === true, null, { timeout: 5000 });

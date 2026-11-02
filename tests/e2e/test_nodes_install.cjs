@@ -41,6 +41,12 @@ const agentRunning = () => { try { execSync(`pgrep -f "${DIR}/agent/[a]gent.js"`
     r = await fetch(`${origin}/servidor/instalar.cmd?code=${code}`); text = await r.text();
     assert.match(r.headers.get('content-disposition'), /attachment; filename="Instalar-servidor-Hashcod\.cmd"/);
     assert(text.includes('\r\n') && text.includes(`irm '${origin}/servidor/instalar.ps1?code=${code}' | iex`), 'double-click file');
+    // «Reparar» on an offline server's card: the same installer with no code, under its own name.
+    r = await fetch(`${origin}/servidor/instalar.cmd?repair=1`); text = await r.text();
+    assert.match(r.headers.get('content-disposition'), /filename="Reparar-servidor-Hashcod\.cmd"/);
+    assert(text.includes(`irm '${origin}/servidor/instalar.ps1' | iex`) && /Reparando/.test(text), 'repair file has no code');
+    r = await fetch(`${origin}/servidor/instalar.cmd?repair=1&code=${code}`);
+    assert.match(r.headers.get('content-disposition'), /Instalar-servidor-Hashcod/, 'with a code it is an install');
     for (const f of ['agent.js', 'node-link.js', 'gateway.js', 'tunnel.js', 'package.json']) assert((await fetch(`${origin}/servidor/agente/${f}`)).ok, f);
     for (const bad of ['terminal-server.js', '..%2Fsecrets.php', 'install/install.sh']) assert.equal((await fetch(`${origin}/servidor/agente/${bad}`)).status, 404, 'not served: ' + bad);
 
@@ -68,6 +74,14 @@ const agentRunning = () => { try { execSync(`pgrep -f "${DIR}/agent/[a]gent.js"`
     for (let i = 0; i < 40 && !agentRunning(); i++) await sleep(250);
     assert(agentRunning(), 'restarted after the update');
     assert.equal((await mine()).length, 1, 'no second server');
+
+    // The card's «arráncalo ahora» command (Mac / Linux) brings a stopped agent back online.
+    sh(`pkill -f "${DIR}/agent/[a]gent.js" || true`);
+    for (let i = 0; i < 40 && agentRunning(); i++) await sleep(250);
+    assert(!agentRunning(), 'agent stopped');
+    sh('nohup ~/.hashcod/servidor/iniciar.sh >/dev/null 2>&1 &');
+    for (let i = 0; i < 40 && !agentRunning(); i++) await sleep(250);
+    assert(agentRunning(), 'started again with the card command');
 
     // Uninstall.
     const gone = sh(`curl -fsSL "${origin}/servidor/desinstalar.sh" | sh`);

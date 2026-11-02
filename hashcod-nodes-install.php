@@ -53,11 +53,13 @@ function hnodesInstallServe(string $path): bool {
         case '/servidor/desinstalar.sh': hniSend(hniTemplate('uninstall.sh', ''), 'text/plain; charset=utf-8');
         case '/servidor/instalar.cmd':
             $url = hniOrigin() . '/servidor/instalar.ps1' . ($code !== '' ? '?code=' . $code : '');
-            $cmd = "@echo off\r\nchcp 65001 >nul\r\ntitle Instalador del servidor Hashcod\r\n"
-                . "echo Instalando el servidor de Hashcod en este equipo...\r\n"
+            // ?repair=1: the same installer with no code — on a linked machine it updates the agent and starts it again.
+            $repair = ($_GET['repair'] ?? '') === '1' && $code === '';
+            $cmd = "@echo off\r\nchcp 65001 >nul\r\ntitle " . ($repair ? 'Reparar' : 'Instalador del') . " servidor Hashcod\r\n"
+                . "echo " . ($repair ? 'Reparando' : 'Instalando') . " el servidor de Hashcod en este equipo...\r\n"
                 . "powershell -NoProfile -ExecutionPolicy Bypass -Command \"irm '" . $url . "' | iex\"\r\n"
                 . "echo.\r\npause\r\n";
-            hniSend($cmd, 'application/octet-stream', 'Instalar-servidor-Hashcod.cmd');
+            hniSend($cmd, 'application/octet-stream', $repair ? 'Reparar-servidor-Hashcod.cmd' : 'Instalar-servidor-Hashcod.cmd');
     }
     if (preg_match('#^/servidor/agente/([a-z.-]+)$#', $path, $m) && in_array($m[1], HNI_AGENT_FILES, true)) {
         hniSend((string)file_get_contents(__DIR__ . '/local-agent/' . $m[1]), str_ends_with($m[1], '.json') ? 'application/json; charset=utf-8' : 'text/javascript; charset=utf-8');

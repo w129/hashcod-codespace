@@ -136,3 +136,18 @@ Prueba: `node tests/e2e/test_nodes_abuse.cjs` (agente y app reales, Cloudflare s
   (antes `HASHCOD_NODES_MONTHLY_GB`, que sigue valiendo), `HASHCOD_NODES_FREE_PUBLIC` (1 = Gratis puede publicar),
   `HASHCOD_NODES_PRO_SERVERS`, `HASHCOD_NODES_PRO_GB`.
 - Prueba: `node tests/e2e/test_nodes_plans.cjs`.
+
+## Servidor desconectado: arrancar, reparar o volver a vincular
+
+Cuando un servidor activo deja de dar señal, su tarjeta en «Mis servidores» muestra **«Tu equipo no responde»**
+(plegado si lleva menos de 10 minutos callado, abierto si lleva más). La pestaña sigue el sistema del servidor:
+
+1. Encender el equipo y entrar a la sesión (el agente arranca solo).
+2. Arrancarlo ahora: Windows `…\Hashcod\servidor\iniciar.ps1` oculto; Mac/Linux `nohup ~/.hashcod/servidor/iniciar.sh &`.
+3. Repararlo: el instalador **sin código** (`/servidor/instalar.cmd?repair=1` descarga «Reparar-servidor-Hashcod.cmd»,
+   o `instalar.ps1` / `instalar.sh`). En un equipo ya vinculado actualiza el agente y su arranque automático y lo vuelve
+   a arrancar, sin crear otro servidor.
+4. Ver el registro (`agente.log`).
+
+Si el reparador dice que falta el código, el equipo perdió su vínculo: eliminar el servidor y «Conectar un equipo».
+La plataforma solo muestra instrucciones; nunca ejecuta nada en el equipo del usuario.

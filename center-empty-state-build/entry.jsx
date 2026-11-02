@@ -8,6 +8,8 @@ import FilesExplorer from "./FilesExplorer";
 import FilePreview from "./FilePreview";
 import PlatformPeriod from "./PlatformPeriod";
 import ToolbookPanel from "./ToolbookPanel";
+import HashcodCommandPane from './HashcodCommandPane';
+import { commandNavigationTarget } from './hashcod-command';
 import RequestFlowchart from "./RequestFlowchart";
 import Career4 from "./Career4";
 import PolicyConsent from "./PolicyConsent";
@@ -946,6 +948,18 @@ function HatchCodeEditor({ open, onClose }) {
 
   if (!open || typeof document === "undefined") return null;
 
+  const navigateCommand = action => {
+    const target = commandNavigationTarget(action);
+    if (!target) throw new Error('Esta herramienta no está disponible.');
+    const button = target.slot ? document.querySelector(`button[data-slot="${target.slot}"]`) : null;
+    if (target.slot && (!(button instanceof HTMLButtonElement) || button.disabled)) throw new Error('Abre el Toolbook antes de ejecutar este comando.');
+    onClose();
+    requestAnimationFrame(() => {
+      if (target.slot) { if (button.isConnected) button.click(); }
+      else window.dispatchEvent(new CustomEvent(target.event));
+    });
+  };
+
   return createPortal(
     <AnimatePresence>
       <motion.div
@@ -1029,6 +1043,7 @@ function HatchCodeEditor({ open, onClose }) {
           </div>
 
           <div id="d5HatchCodeGrid" className="hatch-code-grid-scroll">
+            <HashcodCommandPane onNavigate={navigateCommand} />
             <CodePane
               paneKey="tsx"
               inputId="d5HatchCodeInput"
@@ -1040,7 +1055,6 @@ function HatchCodeEditor({ open, onClose }) {
               setCode={setTsxCode}
               tokenize={tokenizeTsx}
               inputLabel="Editable TSX code"
-              autoFocus
             />
 
             <CodePane
@@ -1716,6 +1730,10 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
     const openOcr = () => setOcrOpen(true);
     const openWc = () => setWcOpen(true);
     const openOpencode = () => setOpencodeOpen(true);
+    const openFactory = () => setHinFactoryOpen(true);
+    const openMarkdown = () => setMarkdownOpen(true);
+    window.addEventListener("hashcod:factory-open", openFactory);
+    window.addEventListener("hashcod:markdown-open", openMarkdown);
     const openTwindesk = () => setTwindeskOpen(true);
     const openAppInstaller = () => setAppInstallerOpen(true);
     const openDesignSystem = () => setDesignSystemOpen(true);
@@ -1737,7 +1755,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
     window.addEventListener("hashcod:app-installer-open", openAppInstaller);
     window.addEventListener("hashcod:design-system-open", openDesignSystem);
     window.addEventListener("hashcod:openfilm-open", openOpenFilm);
-    return () => { window.removeEventListener("hashcod:openfilm-open", openOpenFilm); window.removeEventListener("hashcod:design-system-open", openDesignSystem); window.removeEventListener("hashcod:app-installer-open", openAppInstaller); window.removeEventListener("hashcod:twindesk-open", openTwindesk); window.removeEventListener("hashcod:open-design-open", openDesign); window.removeEventListener("hashcod:opencode-open", openOpencode); window.removeEventListener("hashcod:wordcraft-open", openWc); window.removeEventListener("hashcod:ocr-open", openOcr); window.removeEventListener("hashcod:builder-open", openBuilder); window.removeEventListener("hashcod:bash-open", openBash); window.removeEventListener("hashcod:pi-open", openPi); window.removeEventListener("hashcod:pack-open", openPack); window.removeEventListener("hashcod:drawdb-open", openDrawdb); window.removeEventListener("hashcod:notebook-open", openNotebook); window.removeEventListener("hashcod:diagrams-open", openDiagrams); window.removeEventListener("hashcod:anatomy-open", openAnatomy); window.removeEventListener("hashcod:backend-open", openBackend); };
+    return () => { window.removeEventListener("hashcod:factory-open", openFactory); window.removeEventListener("hashcod:markdown-open", openMarkdown); window.removeEventListener("hashcod:openfilm-open", openOpenFilm); window.removeEventListener("hashcod:design-system-open", openDesignSystem); window.removeEventListener("hashcod:app-installer-open", openAppInstaller); window.removeEventListener("hashcod:twindesk-open", openTwindesk); window.removeEventListener("hashcod:open-design-open", openDesign); window.removeEventListener("hashcod:opencode-open", openOpencode); window.removeEventListener("hashcod:wordcraft-open", openWc); window.removeEventListener("hashcod:ocr-open", openOcr); window.removeEventListener("hashcod:builder-open", openBuilder); window.removeEventListener("hashcod:bash-open", openBash); window.removeEventListener("hashcod:pi-open", openPi); window.removeEventListener("hashcod:pack-open", openPack); window.removeEventListener("hashcod:drawdb-open", openDrawdb); window.removeEventListener("hashcod:notebook-open", openNotebook); window.removeEventListener("hashcod:diagrams-open", openDiagrams); window.removeEventListener("hashcod:anatomy-open", openAnatomy); window.removeEventListener("hashcod:backend-open", openBackend); };
   }, []);
 
   // Hashcod Send (Toolbook slot 5-2): opened from the Toolbook, or from a shared link /#hashcod-send=CODE
@@ -2284,6 +2302,8 @@ function CenterWorkspaceEmptyState() {
   useEffect(() => {
     if (tools) return undefined;
     const needPro = () => window.dispatchEvent(new CustomEvent("hashcod:pro-required"));
+    window.addEventListener("hashcod:factory-open", needPro);
+    window.addEventListener("hashcod:markdown-open", needPro);
     window.addEventListener("hashcod:notebook-open", needPro);
     window.addEventListener("hashcod:diagrams-open", needPro);
     window.addEventListener("hashcod:anatomy-open", needPro);
@@ -2294,7 +2314,7 @@ function CenterWorkspaceEmptyState() {
     window.addEventListener("hashcod:app-installer-open", needPro);
     window.addEventListener("hashcod:design-system-open", needPro);
     window.addEventListener("hashcod:openfilm-open", needPro);
-    return () => { window.removeEventListener("hashcod:openfilm-open", needPro); window.removeEventListener("hashcod:design-system-open", needPro); window.removeEventListener("hashcod:app-installer-open", needPro); window.removeEventListener("hashcod:twindesk-open", needPro); window.removeEventListener("hashcod:open-design-open", needPro); window.removeEventListener("hashcod:pack-open", needPro); window.removeEventListener("hashcod:notebook-open", needPro); window.removeEventListener("hashcod:diagrams-open", needPro); window.removeEventListener("hashcod:anatomy-open", needPro); window.removeEventListener("hashcod:backend-open", needPro); };
+    return () => { window.removeEventListener("hashcod:factory-open", needPro); window.removeEventListener("hashcod:markdown-open", needPro); window.removeEventListener("hashcod:openfilm-open", needPro); window.removeEventListener("hashcod:design-system-open", needPro); window.removeEventListener("hashcod:app-installer-open", needPro); window.removeEventListener("hashcod:twindesk-open", needPro); window.removeEventListener("hashcod:open-design-open", needPro); window.removeEventListener("hashcod:pack-open", needPro); window.removeEventListener("hashcod:notebook-open", needPro); window.removeEventListener("hashcod:diagrams-open", needPro); window.removeEventListener("hashcod:anatomy-open", needPro); window.removeEventListener("hashcod:backend-open", needPro); };
   }, [tools]);
 
   return (

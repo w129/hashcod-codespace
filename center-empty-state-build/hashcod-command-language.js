@@ -1,0 +1,84 @@
+// A bounded Hashcod DSL: parsed data, never JavaScript or shell source.
+export const COMMANDS = Object.freeze([
+  ['help', 'hashcod ayuda', 'Muestra los comandos disponibles.'],
+  ['open', 'hashcod abrir "herramienta"', 'Abre una herramienta con los permisos de tu sesión.'],
+  ['status', 'hashcod estado minired', 'Consulta el modelo activo en tu fábrica.'],
+  ['predict', 'hashcod predecir rol con ["python", "docker"]', 'Consulta el rol recomendado por tu modelo ONNX.'],
+  ['search', 'hashcod buscar markdown "consulta"', 'Busca documentos de tu cuenta en este navegador.'],
+].map(([id, syntax, description]) => Object.freeze({ id, syntax, description })));
+export const TOOL_TARGETS = Object.freeze([
+  ['cuaderno', 'Cuaderno de IA', 'notebook', '1-1'], ['diagramas', 'Diagramas', 'diagrams', '1-2'],
+  ['backend', 'Backend', 'backend', '1-3'], ['drawdb', 'drawDB', 'drawdb', '1-4'],
+  ['empaquetador', 'Empaquetador', 'pack', '2-1'], ['agentes', 'Espacio de agentes', 'pi', '2-2'],
+  ['bash', 'Hashcod Bash', 'bash', '2-3'], ['constructor', 'Constructor visual', 'builder', '2-4'],
+  ['ocr', 'Escáner OCR', 'ocr', '3-1'], ['craft', 'Hashcod Craft', 'wordcraft', '3-2'],
+  ['anatomy', 'Anatomy', 'anatomy', '3-3'], ['opencode', 'OpenCode', 'opencode', '3-4'],
+  ['opendesign', 'OpenDesign', 'open-design', '4-1'], ['twindesk', 'TwinDesk', 'twindesk', '4-2'],
+  ['apk', 'Instalador APK', 'app-installer', '4-3'], ['diseno', 'Sistema de Diseño', 'design-system', '4-4'],
+  ['openfilm', 'OpenFilm Studio', 'openfilm', '5-1'], ['enviar', 'Enviar archivos', 'send', '5-2'],
+  ['servidores', 'Mis servidores', 'nodes', '5-3'],
+  ['fabrica', 'Fábrica de miniredes', 'factory', null], ['markdown', 'Biblioteca Markdown', 'markdown', null],
+].map(([id, label, name, slot]) => Object.freeze({ id, label, event: `hashcod:${name}-open`, slot })));
+export const COMMAND_EXAMPLES = Object.freeze(['hashcod ayuda', 'hashcod abrir "fabrica"', 'hashcod estado minired', 'hashcod predecir rol con ["python", "docker"]', 'hashcod buscar markdown "infraestructura"']);
+const normal = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function fail(message) { throw new Error(message); }
+function text(value, limit, label) {
+  if (typeof value !== 'string' || !value.trim() || value.length > limit || /\p{C}/u.test(value)) fail(`${label}: escribe texto de entre 1 y ${limit} caracteres, sin caracteres de control.`);
+  return value.trim();
+}
+function tokenize(source) {
+  const tokens = []; let i = 0;
+  while (i < source.length) {
+    if (/\s/.test(source[i])) { i++; continue; }
+    const start = i;
+    if (source[i] === '[') {
+      let value; try { value = JSON.parse(source.slice(i)); } catch { fail('La lista de skills debe ser JSON válido: ["python", "docker"].'); }
+      tokens.push({ kind: 'array', value }); break;
+    }
+    if (source[i] === '"') {
+      i++; while (i < source.length && source[i] !== '"') { if (source[i] === '\\') i++; i++; }
+      if (i >= source.length) fail('Falta cerrar una comilla doble.');
+      i++; let value; try { value = JSON.parse(source.slice(start, i)); } catch { fail('El texto entre comillas no es válido. Usa escapes JSON.'); }
+      tokens.push({ kind: 'text', value });
+    } else {
+      while (i < source.length && !/\s/.test(source[i])) i++;
+      const value = source.slice(start, i);
+      if (!/^[a-záéíóúüñ-]+$/i.test(value)) fail('Símbolo no permitido. Escribe hashcod ayuda.');
+      tokens.push({ kind: 'word', value: normal(value) });
+    }
+    if (tokens.length > 6) fail('Introduce un solo comando por ejecución.');
+  }
+  return tokens;
+}
+export function parseHashcodCommand(input) {
+  if (typeof input !== 'string' || input.length > 2048 || /[\r\n\u0000-\u0008\u000b-\u001f\u007f]/.test(input)) fail('Introduce un comando de hasta 2048 caracteres, sin saltos de línea.');
+  const source = input.trim(), tokens = tokenize(source);
+  const words = (...values) => values.every((word, i) => tokens[i]?.kind === 'word' && tokens[i].value === word);
+  const make = (id, args) => Object.freeze({ schema: 'hashcod.command.v1', source, id, args: Object.freeze(args) });
+  if (!words('hashcod')) fail('Los comandos empiezan por hashcod. Escribe hashcod ayuda.');
+  if (words('hashcod', 'ayuda') && tokens.length === 2) return make('help', {});
+  if (words('hashcod', 'abrir') && tokens.length === 3 && ['word', 'text'].includes(tokens[2].kind)) {
+    const name = text(tokens[2].value, 100, 'Herramienta');
+    const tool = TOOL_TARGETS.find(item => normal(item.id) === normal(name) || normal(item.label) === normal(name));
+    if (!tool) fail('Herramienta desconocida. Consulta sus nombres con hashcod ayuda.');
+    return make('open', { target: tool.id });
+  }
+  if (words('hashcod', 'estado', 'minired') && tokens.length === 3) return make('status', {});
+  if (words('hashcod', 'predecir', 'rol', 'con') && tokens.length === 5 && tokens[4].kind === 'array') {
+    const values = tokens[4].value;
+    if (!Array.isArray(values) || !values.length || values.length > 64) fail('Introduce entre 1 y 64 skills.');
+    return make('predict', { skills: Object.freeze([...new Set(values.map(value => text(value, 160, 'Skill')))]) });
+  }
+  if (words('hashcod', 'buscar', 'markdown') && tokens.length === 4 && tokens[3].kind === 'text') return make('search', { query: text(tokens[3].value, 500, 'Búsqueda') });
+  fail('Sintaxis no válida. Escribe hashcod ayuda o elige un ejemplo.');
+}
+export function completeHashcodCommand(input) {
+  if (typeof input !== 'string' || input.length > 2048 || /[\r\n\u0000]/.test(input)) return [];
+  const prefix = normal(input.trimStart());
+  if (prefix.startsWith('hashcod abrir')) {
+    const tail = prefix.slice(13).trim().replace(/^"/, '').replace(/"$/, '');
+    return TOOL_TARGETS.filter(tool => normal(tool.id).startsWith(tail) || normal(tool.label).startsWith(tail)).map(tool => ({ label: `hashcod abrir "${tool.id}"`, value: `hashcod abrir "${tool.id}"`, description: `Abrir ${tool.label}` }));
+  }
+  return COMMANDS.map((item, i) => ({ label: item.syntax, value: COMMAND_EXAMPLES[i], description: item.description })).filter(item => normal(item.value).startsWith(prefix));
+}
+export function commandNavigationTarget(action) { return TOOL_TARGETS.find(tool => tool.event === action?.event && tool.slot === action?.detail?.slot) || null; }

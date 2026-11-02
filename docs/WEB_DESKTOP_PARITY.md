@@ -215,3 +215,9 @@ The canonical Markdown runtime includes local KaTeX formulas, an exactly-2000 Un
 
 The canonical OpenDesign connector (`OpenDesignTool.jsx`, `open-design-{app,lib}.php`, scoped wrapper routes and original SVG) is shared by hosted and loopback builds. Both connect to a personal public HTTPS instance; the original Node24 privileged daemon is not installed in the shared Hashcod container or silently bundled in Windows. A running personal instance is required. Browser API/crypto/UI checks cover the connector; a native Windows installer and real remote AI generation are separate checks. See `OPEN_DESIGN.md`.
 
+
+
+### Hashcod Command language
+
+The canonical Hatch/Hashcod Command editor now includes a bounded browser DSL with autocomplete, validation, explicit execution/cancellation and memory-only history. Fixed commands open existing tools, read minired status, predict roles through the existing account-authorized API, and search the existing account-partitioned browser Markdown database. The same React modules and worker assets are packaged on hosted and loopback builds; no new server, secret, model, schema migration or MPS/Java runtime is installed. `openMarkdownStore` accepts an optional AbortSignal for startup without changing existing callers. Native Windows installer execution and live production ONNX inference remain separate verification steps. See `docs/HASHCOD_COMMAND.md`.
+

@@ -140,7 +140,8 @@ export async function createMarkdownStore(client) {
   };
 }
 
-export async function openMarkdownStore(ownerId) {
+export async function openMarkdownStore(ownerId, { signal } = {}) {
+  if (signal?.aborted) throw new DOMException('Consulta cancelada.', 'AbortError');
   if (!UUID.test(ownerId || '')) throw failure('INVALID', 'Inicia sesión para abrir tu biblioteca local.');
   if (!globalThis.indexedDB || !globalThis.Worker || !globalThis.navigator?.locks || !globalThis.BroadcastChannel) throw failure('STORAGE', 'Este navegador no admite la biblioteca local. Usa una versión actual de Chrome, Edge, Firefox o Safari.');
   const name = `hashcod-markdown-v1-${ownerId.toLowerCase()}`;
@@ -148,19 +149,27 @@ export async function openMarkdownStore(ownerId) {
   const client = new PGliteWorker(worker, { dataDir: `idb://${name}`, id: name });
   let timer;
   let onError;
+  let onAbort;
   try {
     const failed = new Promise((_, reject) => {
       onError = () => reject(failure('STORAGE', 'No se pudo cargar la biblioteca local. Comprueba la conexión y vuelve a abrirla.'));
       worker.addEventListener('error', onError);
       timer = setTimeout(onError, 60000);
     });
-    await Promise.race([client.waitReady, failed]);
-    return await createMarkdownStore(client);
+    const cancelled = new Promise((_, reject) => {
+      onAbort = () => reject(new DOMException('Consulta cancelada.', 'AbortError'));
+      signal?.addEventListener('abort', onAbort, { once: true });
+      if (signal?.aborted) onAbort();
+    });
+    const initialized = (async () => { await client.waitReady; return createMarkdownStore(client); })();
+    return await Promise.race([initialized, failed, cancelled]);
   } catch (error) {
     worker.terminate();
+    if (signal?.aborted) throw new DOMException('Consulta cancelada.', 'AbortError');
     throw storageFailure(error);
   } finally {
     clearTimeout(timer);
     worker.removeEventListener('error', onError);
+    signal?.removeEventListener('abort', onAbort);
   }
 }

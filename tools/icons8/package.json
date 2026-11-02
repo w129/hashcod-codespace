@@ -2,6 +2,13 @@
   "name": "hashcod-icons8-fetch",
   "private": true,
   "type": "module",
-  "scripts": { "fetch": "node fetch.mjs" },
-  "dependencies": { "potrace": "2.1.8" }
+  "scripts": {
+    "fetch": "node fetch.mjs"
+  },
+  "dependencies": {
+    "potrace": "2.1.8"
+  },
+  "overrides": {
+    "phin": "^3.7.1"
+  }
 }

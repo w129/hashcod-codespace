@@ -55,6 +55,7 @@ components/file-vault-pdf/
 components/file-vault-pdf.bundle.js
 components/hashcod-location-map.bundle.js
 components/hashcod-location-map.bundle.css
+components/hashcod-location-map-worker.js
 
 # Generated standalone Requests backend for the Windows payload.
 tools/tokenization/hashcod-tokenization.exe

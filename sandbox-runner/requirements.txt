@@ -1,5 +1,5 @@
-cryptography==46.0.3
-bandit==1.8.6
-semgrep==1.133.0
-setuptools==80.9.0
+cryptography==50.0.2
+bandit==1.9.4
+semgrep==1.183.0
+setuptools==84.2.1
 wasmtime==49.0.0

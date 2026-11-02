@@ -63,7 +63,7 @@ ninguno queda alto.
 | 1 | Activar *secret scanning* y *push protection* en GitHub; mover los secretos a un gestor con copia offline de la clave maestra | R-01 | 5.17, 8.12, 8.24 | Dirección | 2026-11-15 | Pendiente |
 | 2 | Cerrar INC-2026-001: revisar el registro de auditoría de Cloudflare | R-01 | 5.26, 5.27 | Dirección | 2026-11-09 | Pendiente |
 | 3 | Registro de auditoría de acciones del admin, con vista en el panel | R-02, R-11 | 8.15, 5.3, 5.28 | Desarrollo | 2026-11-30 | Pendiente |
-| 4 | Dependabot + `npm audit` en CI; plazos de parcheo | R-04, R-17 | 8.8, 5.21 | Desarrollo | 2026-11-30 | Pendiente |
+| 4 | Dependabot + `npm audit` en CI; plazos de parcheo | R-04, R-17 | 8.8, 5.21 | Desarrollo | 2026-11-30 | **Hecho 2026-11-02**: `.github/dependabot.yml`, `scripts/check_dependencies.cjs` en `security-hardening.yml`; ver §4 |
 | 5 | CI obligatorio antes del despliegue y `main` protegida; prueba de archivos versionados | R-06 | 8.32, 8.4, 8.25 | Desarrollo | 2026-11-30 | Pendiente |
 | 6 | 2FA (TOTP) para cuentas de usuario | R-03 | 8.5, 5.17 | Desarrollo | 2026-12-31 | Pendiente |
 | 7 | Alertas al admin: denuncias nuevas, picos de bloqueos, intentos fallidos de admin | R-08, R-09 | 8.16, 5.25 | Desarrollo | 2026-12-31 | Pendiente |
@@ -77,7 +77,23 @@ ninguno queda alto.
 El estado de cada acción se actualiza en esta tabla; cada acción cerrada debe dejar evidencia (commit, captura o
 registro).
 
-## 4. Aceptación del riesgo residual
+## 4. Revisión de dependencias del 2026-11-02 (R-04)
+
+Corregido: MapLibre GL 5.24 → 6.16 (XSS crítico, mapa de ubicación), KaTeX anidado → 0.19.1, `postcss-selector-parser`
+→ 6.1.5, TipTap 2 → 3.32 (editor de documentos, atributos `__proto__`), Vite 5 → 8 en los tres editores, zod → 4.6.7
+(agente MCP), `js-yaml` → 4.3.2, `phin` → 3.7.1, pypdf 6.17 → 6.21.4 (constancias), cryptography → 50.0.2,
+requests → 2.34.2, certifi → 2026.10.23, soupsieve → 2.9.0, bandit → 1.9.4, semgrep → 1.183.0, setuptools → 84.2.1.
+Resultado: **0 vulnerabilidades conocidas en las dependencias npm que llegan a producción**; la CI falla si aparece
+una de severidad moderada o mayor.
+
+Residual aceptado (no llega a producción o no tiene corrección publicada):
+
+| Dónde | Qué | Por qué se acepta | Revisar |
+|---|---|---|---|
+| `third_party/drawdb` (dev) | 12 moderadas en ESLint 8 (`minimatch` < 11) | Solo el linter; no forma parte de la compilación publicada. No hay versión 3.x corregida. | Al actualizar drawDB |
+| `sandbox-runner` | `mcp` 1.29.0 y `opentelemetry-api` 1.37 fijados por semgrep 1.183.0 (última versión) | El worker corre sin red, sin privilegios y sin servidor MCP; semgrep se usa solo como analizador. | Cuando semgrep publique una versión con dependencias corregidas (Dependabot lo avisará) |
+
+## 5. Aceptación del riesgo residual
 
 La Dirección acepta los riesgos R-07, R-16 y R-18 en su nivel actual y el riesgo residual del resto una vez
 aplicado el plan, y se compromete a revisarlo en la próxima revisión por la Dirección.

@@ -79,6 +79,14 @@ jobs:
       - name: Verify isolated execution policy
         run: php tests/security/test-execution-security.php
 
+      - name: Set up Python for the constancia PDF renderer
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install constancia renderer dependencies (same pins as the production image)
+        run: pip install --no-cache-dir -r requirements-constancia.txt
+
       - name: Verify constancias on PostgreSQL (concurrent writers, append-only triggers, SQLite migration)
         env:
           CONSTANCIA_TEST_PG: postgres://postgres:postgres@127.0.0.1:5432/postgres

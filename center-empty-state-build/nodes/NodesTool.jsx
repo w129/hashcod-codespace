@@ -66,6 +66,51 @@ function CopyButton({ text, label }) {
   return <button type="button" className="htk-button hnd-copy" onClick={copy} aria-label={done ? 'Copiado' : label}>{done ? 'Copiado' : 'Copiar'}</button>;
 }
 
+/**
+ * A linked machine that stopped answering: how to start the agent again, repair it (the installer without a code
+ * updates the agent and its autostart on an already-linked machine), read its log, or link it again.
+ */
+const OFFLINE_STEPS = {
+  windows: {
+    start: `Start-Process powershell -WindowStyle Hidden -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File',"$env:LOCALAPPDATA\\Hashcod\\servidor\\iniciar.ps1"`,
+    repair: `irm "${PLATFORM}/servidor/instalar.ps1" | iex`,
+    log: `Get-Content "$env:LOCALAPPDATA\\Hashcod\\servidor\\agente.log" -Tail 20 -Encoding UTF8`,
+    shell: 'PowerShell',
+  },
+  unix: {
+    start: 'nohup ~/.hashcod/servidor/iniciar.sh >/dev/null 2>&1 &',
+    repair: `curl -fsSL "${PLATFORM}/servidor/instalar.sh" | sh`,
+    log: 'tail -n 20 ~/.hashcod/servidor/agente.log',
+    shell: 'Terminal',
+  },
+};
+function OfflineHelp({ server }) {
+  const [os, setOs] = useState(() => (/windows/i.test(server.os || '') ? 'windows' : /linux|darwin|mac/i.test(server.os || '') ? 'unix' : (/Windows/i.test(navigator.userAgent) ? 'windows' : 'unix')));
+  const steps = OFFLINE_STEPS[os];
+  // Opened when the machine has been silent a while (a quick reboot stays folded).
+  const long = !server.lastSeen || Date.now() / 1000 - server.lastSeen > 600;
+  return <details className="hnd-offline" open={long || undefined}>
+    <summary><span className="hnd-offline-mark" aria-hidden="true">!</span><span><b>Tu equipo no responde</b><small>Arranca o repara el agente de Hashcod en ese equipo.</small></span></summary>
+    <div className="hnd-offline-body">
+      <div className="hnd-os" role="tablist" aria-label={`Sistema del servidor #${server.number}`}>
+        {[['windows', 'Windows'], ['unix', 'Mac / Linux']].map(([id, label]) =>
+          <button key={id} type="button" role="tab" aria-selected={os === id} className="hnd-os-tab" onClick={() => setOs(id)}>{label}</button>)}
+      </div>
+      <ol className="hnd-offline-steps">
+        <li><b>Enciende el equipo y entra a tu sesión.</b> El agente arranca solo; en unos segundos este servidor vuelve a «En línea».</li>
+        <li><b>¿Sigue desconectado? Arráncalo ahora</b> pegando esto en la {steps.shell} de ese equipo:
+          <div className="hnd-command"><code tabIndex={0}>{steps.start}</code><CopyButton text={steps.start} label="Copiar comando para arrancar" /></div></li>
+        <li><b>¿Tampoco? Repáralo.</b> Vuelve a instalar el agente y su arranque automático; no hace falta código ni se crea otro servidor.
+          {os === 'windows' && <a className="htk-button htk-button--primary hnd-download" href="/servidor/instalar.cmd?repair=1" download="Reparar-servidor-Hashcod.cmd">Descargar reparador</a>}
+          <div className="hnd-command"><code tabIndex={0}>{steps.repair}</code><CopyButton text={steps.repair} label="Copiar comando para reparar" /></div></li>
+        <li><b>Mira qué pasó</b> en el registro del agente:
+          <div className="hnd-command"><code tabIndex={0}>{steps.log}</code><CopyButton text={steps.log} label="Copiar comando del registro" /></div></li>
+      </ol>
+      <p className="htk-muted">Si el reparador dice que <b>falta el código</b>, ese equipo perdió su vínculo: elimina este servidor y pulsa «Conectar un equipo». Si cambiaste de equipo, haz lo mismo desde el nuevo.</p>
+    </div>
+  </details>;
+}
+
 function ServerCard({ server, onAction, onOpen, busy, canPublic }) {
   const [state, label] = stateOf(server);
   const [port, setPort] = useState(String(server.port || ''));
@@ -90,6 +135,7 @@ function ServerCard({ server, onAction, onOpen, busy, canPublic }) {
       <div className="hnd-usage-bar" role="progressbar" aria-label="Tráfico usado este mes" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.min(100, Math.round(server.usage.bytes * 100 / Math.max(1, server.usage.limit)))}>
         <i style={{ width: `${Math.min(100, server.usage.bytes * 100 / Math.max(1, server.usage.limit))}%` }} /></div>
     </div>}
+    {state === 'offline' && <OfflineHelp server={server} />}
     {(() => { const [tone, text, help] = publishState(server); return <p className="hnd-publish" data-tone={tone} role="status"><i aria-hidden="true" /><span>{text}{help && <> <a href={help} target="_blank" rel="noreferrer">Cómo instalarlo ↗</a></>}</span></p>; })()}
     <div className="hnd-settings">
       <label className="hnd-field"><span>Puerto local a publicar</span>

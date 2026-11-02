@@ -57,6 +57,8 @@ body.hau-open { overflow: hidden !important; }
 .hau-turnstile-widget { min-height: 65px; }
 .hau-turnstile-hint { margin: 0; color: #475569; font-size: 12px; text-align: center; }
 .hau-turnstile-hint--error { color: #b42318; }
+.hau-isms { display: flex; align-items: flex-start; justify-content: center; gap: 7px; max-width: 420px; margin: 0 auto; padding: 8px 12px; border: 1px solid #e2e8f0; border-radius: 10px; background: #ffffffd9; color: #475569; font-size: 12px; line-height: 1.45; text-align: left; }
+.hau-isms svg { flex: none; margin-top: 1px; color: #278b56; }
 @media (max-width: 760px) {
   .hau { flex-direction: column; }
   .hau-brand { flex: 0 0 auto; padding: 24px 20px; gap: 24px; }

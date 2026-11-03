@@ -1,9 +1,11 @@
+import { MODERN_LANGUAGES } from './hatch-modern-languages.js';
 // Draft-code routing, not a compiler: ambiguous syntax always requires an explicit editor choice.
 export const CONDAT_MAX_CODE_BYTES = 64 * 1024;
 export const CONDAT_MAX_SOURCE_LENGTH = CONDAT_MAX_CODE_BYTES + 1024;
 export const CONDAT_LANGUAGES = Object.freeze([
   ['tsx', 'TSX / TypeScript / JSX'], ['javascript', 'JavaScript'], ['java', 'Java'],
   ['css', 'CSS'], ['html', 'HTML'], ['python', 'Python'],
+  ...MODERN_LANGUAGES.map(({ id, label }) => [id, label]),
 ].map(([id, label]) => Object.freeze({ id, label })));
 
 function fail(message) { throw new Error(message); }
@@ -11,8 +13,18 @@ function choices(ids) { return Object.freeze(CONDAT_LANGUAGES.filter(item => ids
 function result(code, language, ids, reason) { return Object.freeze({ code, language, candidates: choices(ids), reason }); }
 
 // Keep newlines/positions but hide comments, quoted strings, templates and likely JS regex literals.
-export function structuralCode(code) {
+export function structuralCode(code, { splitFragments = false } = {}) {
   const out = code.split(''); let i = 0, lineStart = 0;
+  const dialectAt = start => {
+    let at = start; while (at < code.length && /\s/.test(code[at])) at++;
+    let redAt = at + 3, moduleAt = at + 6;
+    while (redAt < code.length && /\s/.test(code[redAt])) redAt++;
+    while (moduleAt < code.length && /\s/.test(code[moduleAt])) moduleAt++;
+    return { red: code.startsWith('Red', at) && code[redAt] === '[', austral: code.startsWith('module', at) && moduleAt > at + 6 && code.startsWith('body', moduleAt) };
+  };
+  let dialect = dialectAt(0);
+  const hasNimCommentEnd = code.includes(']#');
+
   const blank = (start, end) => {
     for (let n = start; n < end; n++) {
       if (out[n] === '\n' || out[n] === '\r') lineStart = n + 1;
@@ -22,6 +34,31 @@ export function structuralCode(code) {
   while (i < code.length) {
     if (code[i] === '\n' || code[i] === '\r') { lineStart = ++i; continue; }
     const start = i;
+    if (splitFragments && code[i] === ';' && /^[ \t]*$/.test(code.slice(lineStart, i))) {
+      let end = i + 1; while (end < code.length && /[ \t\r]/.test(code[end])) end++;
+      if (end === code.length || code[end] === '\n') { dialect = dialectAt(end); i++; continue; }
+    }
+    if (hasNimCommentEnd && code.startsWith('#[', i)) {
+      let depth = 1; i += 2;
+      while (i < code.length && depth) {
+        if (hasNimCommentEnd && code.startsWith('#[', i)) { depth++; i += 2; }
+        else if (code.startsWith(']#', i)) { depth--; i += 2; }
+        else i++;
+      }
+      blank(start, i); continue;
+    }
+    if (dialect.red && code[i] === '{') {
+      let depth = 1; i++;
+      while (i < code.length && depth) {
+        if (code[i] === '^') { i = Math.min(code.length, i + 2); continue; }
+        if (code[i] === '{') depth++; else if (code[i] === '}') depth--;
+        i++;
+      }
+      blank(start, i); continue;
+    }
+    if (dialect.red && code[i] === ';' || dialect.austral && code.startsWith('--', i)) {
+      const end = code.indexOf('\n', i); i = end < 0 ? code.length : end; blank(start, i); continue;
+    }
     if (code.startsWith('<!--', i)) {
       const end = code.indexOf('-->', i + 4); i = end < 0 ? code.length : end + 3; blank(start, i); continue;
     }
@@ -42,11 +79,11 @@ export function structuralCode(code) {
       if (!cssId && !cssColor) { i = lineEnd; blank(start, i); continue; }
     }
     const quote = code[i];
-    if (quote === '"' || quote === "'" || quote === '`') {
+    if (quote === '"' || !dialect.red && (quote === "'" || quote === '`')) {
       const triple = quote !== '`' && code.slice(i, i + 3) === quote.repeat(3), delimiter = triple ? quote.repeat(3) : quote;
       i += delimiter.length;
       while (i < code.length) {
-        if (code[i] === '\\') { i += 2; continue; }
+        if (code[i] === (dialect.red ? '^' : '\\')) { i = Math.min(code.length, i + 2); continue; }
         if (code.startsWith(delimiter, i)) { i += delimiter.length; break; }
         i++;
       }
@@ -110,6 +147,7 @@ function parameterEvidence(clean) {
 function detect(code) {
   const clean = structuralCode(code).trim(), ids = CONDAT_LANGUAGES.map(item => item.id);
   const parameters = parameterEvidence(clean);
+  const modern = MODERN_LANGUAGES.filter(item => item.detect.test(clean) && (!item.requires || item.requires.test(clean))).map(item => item.id);
   const python = /^(?:[ \t]*)(?:(?:async\s+)?def\s+\w+\s*\([^\r\n]*\)\s*(?:->[^:\r\n]+)?\s*:|class\s+\w+(?:\([^\r\n]*\))?\s*:|from\s+[\w.]+\s+import\b|(?:for|async\s+for)\s+\w+\s+in\s+[^\r\n]+:|if\s+__name__\s*==[^\r\n]*:)/m.test(clean)
     || /^[ \t]*import[ \t]+[\w.]+(?:[ \t]+as[ \t]+\w+)?[ \t]*$/m.test(clean)
     || /^#![^\r\n]*\bpython(?:[\d.]*)\b/.test(code);
@@ -124,8 +162,9 @@ function detect(code) {
     ['PHP', /<\?php\b/],
     ['SQL', /^[ \t]*(?:SELECT\b[^;\r\n]*\bFROM\b|CREATE\s+TABLE\b|INSERT\s+INTO\b|UPDATE\s+\w+\s+SET\b)/im],
   ].find(([language, pattern]) => pattern.test(clean) || language === 'Go' && parameters.goReceiver || language === 'C / C++' && parameters.cMain);
-  if (unsupported && !python) fail(`Se reconoció sintaxis de ${unsupported[0]}, pero Hashcod Command todavía no tiene un bloque para ese lenguaje. No se modificó ningún editor.`);
-  if (/^#![^\r\n]*\b(?:ba|z|k)?sh\b/.test(code) || /^[ \t]*(?:echo\s+|set\s+-[a-zA-Z]+\b|export\s+[A-Za-z_]\w*=)/m.test(clean)) {
+  if (unsupported && !python && !modern.length) fail(`Se reconoció sintaxis de ${unsupported[0]}, pero Hashcod Command todavía no tiene un bloque para ese lenguaje. No se modificó ningún editor.`);
+  if (!modern.length && !/^#!/.test(code) && /^[ \t]*echo[ \t]+/m.test(clean)) return result(code, null, ['nim'], 'echo puede pertenecer a Nim o a Shell. Confirma Nim solo si ese es el lenguaje de tu código.');
+  if (!modern.length && (/^#![^\r\n]*\b(?:ba|z|k)?sh\b/.test(code) || /^[ \t]*(?:echo\s+|set\s+-[a-zA-Z]+\b|export\s+[A-Za-z_]\w*=)/m.test(clean))) {
     fail('Se reconoció sintaxis de Bash / Shell, pero Hashcod Command todavía no tiene un bloque para ese lenguaje. No se modificó ningún editor.');
   }
 
@@ -152,10 +191,15 @@ function detect(code) {
   }
   css ||= /^[ \t]*@(?:media|supports|keyframes|font-face|import|tailwind|layer|container)\b/m.test(clean);
 
-  const matches = [];
-  if (python) matches.push('python'); if (java) matches.push('java');
-  if (jsx || typescript) matches.push('tsx'); else if (javascript) matches.push('javascript');
-  if (css && !javascript && !typescript && !java) matches.push('css');
+  const matches = [...modern];
+  // Mojo shares Python's function syntax; distinctive var/alias evidence belongs to Mojo.
+  if (python && !modern.some(id => ['mojo', 'crystal'].includes(id))) {
+    matches.push('python');
+    if (!modern.length && /^[ \t]*def[ \t]+main\(\)[ \t]*:/m.test(clean)) matches.push('mojo');
+  }
+  if (java) matches.push('java');
+  if (!modern.length) { if (jsx || typescript) matches.push('tsx'); else if (javascript) matches.push('javascript'); }
+  if (!modern.length && css && !javascript && !typescript && !java) matches.push('css');
   if (matches.length === 1) return result(code, matches[0], matches, `Sintaxis de ${CONDAT_LANGUAGES.find(item => item.id === matches[0]).label} reconocida. La detección es orientativa; el código no se ejecuta.`);
   if (matches.length > 1) return result(code, null, matches, 'Hay señales de varios lenguajes. Elige el bloque de destino antes de importar.');
   if (markup) return result(code, null, ['html', 'tsx'], 'Un fragmento de etiquetas puede ser HTML o JSX. Elige el bloque de destino.');
@@ -172,4 +216,5 @@ export function parseConDat(source) {
   if (/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(code)) fail('El bloque contiene caracteres de control no admitidos.');
   return detect(code);
 }
+
 

@@ -53,8 +53,10 @@ function renderParts(parts) {
     : <React.Fragment key={key++}>{part.text}</React.Fragment>));
 }
 
-function ExtraCodeTablet({ id, lang, label, filename, icon, code: initialCode }) {
-  const [code, setCode] = useState(initialCode);
+function ExtraCodeTablet({ id, lang, label, filename, icon, badge, docs, note, run, code: initialCode, value, onChange, ready = true }) {
+  const [draft, setDraft] = useState(initialCode);
+  const code = value === undefined ? draft : value;
+  const setCode = onChange || setDraft;
   const textareaRef = useRef(null);
   const highlightRef = useRef(null);
   const copyTimerRef = useRef(null);
@@ -122,10 +124,10 @@ function ExtraCodeTablet({ id, lang, label, filename, icon, code: initialCode })
   };
 
   return (
-    <section className="hatch-code-pane hatch-code-pane--extra" data-code-pane={id}>
+    <section className={`hatch-code-pane hatch-code-pane--extra${docs ? ' hatch-code-pane--modern' : ''}`} data-code-pane={id}>
       <div className="hatch-code-header">
         <div className="hatch-code-file">
-          {/^https?:\/\//.test(icon)
+          {badge ? <span className="hatch-language-badge" title={label} aria-hidden="true">{badge}</span> : /^https?:\/\//.test(icon)
             ? <img className="hatch-code-extra-icon" src={icon} alt="" aria-hidden="true" loading="lazy" />
             : <span className="hatch-code-extra-icon" aria-hidden="true" dangerouslySetInnerHTML={{ __html: icon }} />}
           <span>{filename}</span>
@@ -135,7 +137,8 @@ function ExtraCodeTablet({ id, lang, label, filename, icon, code: initialCode })
             className="hatch-code-run"
             type="button"
             aria-label={`Run ${filename}`}
-            title={`Run ${filename}`}
+            title={run === null ? note : docs ? `Preparar comando local para ${label}` : `Run ${filename}`}
+            disabled={!ready || run === null}
             onClick={runCode}
           >
             <RunIcon />
@@ -170,12 +173,16 @@ function ExtraCodeTablet({ id, lang, label, filename, icon, code: initialCode })
           </button>
         </div>
       </div>
+      {docs && <p className="hatch-language-note">{label} · {note || 'Requiere el compilador local.'} <a href={docs} target="_blank" rel="noopener noreferrer">Documentación</a></p>}
       <div className="hatch-code-editor-wrap">
         <pre ref={highlightRef} className="hatch-code-highlight" aria-hidden="true">
           <code>{renderParts(parts)}</code>
         </pre>
         <textarea
           ref={textareaRef}
+          id={docs ? `hatch-modern-${id}` : undefined}
+          disabled={!ready}
+          maxLength={docs ? 65536 : undefined}
           className="hatch-code-input"
           value={code}
           onChange={(event) => setCode(event.target.value)}
@@ -194,6 +201,7 @@ function ExtraCodeTablet({ id, lang, label, filename, icon, code: initialCode })
   );
 }
 
-export default function ExtraLanguageTablets({ tablets }) {
-  return <>{tablets.map((tablet) => <ExtraCodeTablet key={tablet.id} {...tablet} />)}</>;
+export default function ExtraLanguageTablets({ tablets, drafts, epochs, activeLanguages }) {
+  return <>{tablets.filter(item => !activeLanguages || activeLanguages.includes(item.id)).map(tablet => <ExtraCodeTablet key={`${tablet.id}-${epochs?.[tablet.id] || 0}`} {...tablet} value={tablet.docs ? drafts?.values[tablet.id] : undefined} onChange={tablet.docs && drafts ? value => drafts.set(tablet.id, value) : undefined} ready={!tablet.docs || drafts?.ready !== false} />)}</>;
 }
+

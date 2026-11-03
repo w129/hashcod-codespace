@@ -1,6 +1,8 @@
+import { MODERN_LANGUAGES } from './hatch-modern-languages.js';
 // Extra language tablets for the Hashcod Command code grid — real Icons8 icons (fetched via the
 // Icons8 MCP tools, get_icon_png_url) and real, short, syntactically correct example code per language.
 export default [
+  ...MODERN_LANGUAGES,
   {
     id: 'rust',
     lang: 'rust',
@@ -558,3 +560,4 @@ end Main;
 `,
   },
 ];
+

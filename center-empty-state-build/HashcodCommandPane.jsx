@@ -5,7 +5,7 @@ import './hashcod-command.css';
 
 const text = (value, max = 1000) => String(value ?? '').slice(0, max);
 
-export default function HashcodCommandPane({ onNavigate, onCodeImport }) {
+export default function HashcodCommandPane({ onNavigate, onCodeImport, draftNotice }) {
   const id = useId(), input = useRef(null), alive = useRef(false), running = useRef(null), nextId = useRef(0);
   const owner = useRef(undefined), identitySequence = useRef(0), identityRequests = useRef(new Set());
   const [source, setSource] = useState(''), [busy, setBusy] = useState(false), [suggesting, setSuggesting] = useState(false);
@@ -121,6 +121,7 @@ export default function HashcodCommandPane({ onNavigate, onCodeImport }) {
   return <section className="hcc-pane" data-code-pane="hashcod" aria-labelledby={`${id}-title`}>
     <header className="hcc-header"><div><Terminal size={16} aria-hidden="true" /><h2 id={`${id}-title`}>Hashcod Command</h2><span className="hcc-badge">Lenguaje propio</span></div><button type="button" className="hcc-clear" disabled={!history.length || busy} onClick={() => setHistory([])} aria-label="Limpiar historial de comandos"><Trash2 size={15} /></button></header>
     <div className="hcc-body">
+      {draftNotice && <p className="hatch-modern-notice" role="status">{draftNotice}</p>}
       {identityNotice && <p className="hcc-identity" role="status">{identityNotice}</p>}
       <form className="hcc-form" onSubmit={execute}>
         <label htmlFor={`${id}-input`} className="hcc-input-label">Escribe un comando de Hashcod</label>
@@ -139,4 +140,5 @@ export default function HashcodCommandPane({ onNavigate, onCodeImport }) {
     </div>
   </section>;
 }
+
 

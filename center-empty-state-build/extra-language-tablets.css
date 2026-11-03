@@ -18,3 +18,12 @@
   object-fit: contain;
 }
 
+
+
+.hatch-language-badge { display: inline-grid; place-items: center; min-width: 24px; height: 22px; padding: 0 3px; border: 1px solid #cbd5e1; border-radius: 5px; font: 700 10px/1 ui-monospace, monospace; color: #111827; background: #fff; }
+.hatch-language-note, .hatch-modern-notice { margin: 0; padding: 7px 12px; font: 11px/1.5 system-ui, sans-serif; color: #64748b; overflow-wrap: anywhere; }
+.hatch-modern-notice { padding: 0 0 8px; }
+.hatch-language-note a { color: inherit; text-decoration: underline; }
+.hatch-code-run:disabled { opacity: .4; cursor: not-allowed; }
+
+.hatch-code-pane--modern { grid-template-rows: 46px auto minmax(0, 1fr); }

@@ -45,6 +45,7 @@ export default function useConDatImport({ open, editors, onApplied }) {
     const items = values.map(value => {
       const language = CONDAT_LANGUAGES.find(item => item.id === value?.language);
       if (!language || typeof value.code !== 'string' || !value.code.trim() || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value.code) || !bindings.current[language.id]) throw new Error('El código o el bloque de destino no son válidos.');
+      if (bindings.current[language.id].ready === false) throw new Error('Espera a que se carguen los borradores de los nuevos lenguajes.');
       bytes += new TextEncoder().encode(value.code).length;
       return { language: language.id, label: language.label, code: value.code, previous: bindings.current[language.id].value };
     });
@@ -64,3 +65,4 @@ export default function useConDatImport({ open, editors, onApplied }) {
   }
   return { importCode, epochs, activeLanguages, showAll: () => setActiveLanguages(null), confirmation, confirm: () => settle(true), cancel: () => settle(false) };
 }
+

@@ -1,3 +1,5 @@
+import { MODERN_LANGUAGES } from './hatch-modern-languages.js';
+import useModernLanguageDrafts from './useModernLanguageDrafts';
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { createRoot } from "react-dom/client";
@@ -886,9 +888,11 @@ function HatchCodeEditor({ open, onClose }) {
   const [pythonRunning, setPythonRunning] = useState(false);
   const [pythonOutput, setPythonOutput] = useState([]);
   const pythonRunRef = useRef(null);
+  const modernDrafts = useModernLanguageDrafts(open);
   const codeImport = useConDatImport({
     open,
     editors: {
+      ...Object.fromEntries(MODERN_LANGUAGES.map(item => [item.id, { value: modernDrafts.values[item.id], set: value => modernDrafts.set(item.id, value), ready: modernDrafts.ready, original: item.code, inputId: `hatch-modern-${item.id}` }])),
       tsx: { value: tsxCode, set: setTsxCode, original: DEFAULT_HATCH_CODE, inputId: 'd5HatchCodeInput' },
       javascript: { value: javascriptCode, set: setJavaScriptCode, original: DEFAULT_JAVASCRIPT_HATCH_CODE, inputId: 'd5JavaScriptHatchCodeInput' },
       java: { value: javaCode, set: setJavaCode, original: DEFAULT_JAVA_HATCH_CODE, inputId: 'd5JavaHatchCodeInput' },
@@ -1061,7 +1065,7 @@ function HatchCodeEditor({ open, onClose }) {
           </div>
 
           <div id="d5HatchCodeGrid" className={`hatch-code-grid-scroll${codeImport.activeLanguages ? ' hatch-code-grid--minired' : ''}`}>
-            <HashcodCommandPane onNavigate={navigateCommand} onCodeImport={codeImport.importCode} />
+            <HashcodCommandPane onNavigate={navigateCommand} onCodeImport={codeImport.importCode} draftNotice={modernDrafts.ready ? modernDrafts.notice : 'Cargando borradores de lenguajes…'} />
             {codeImport.activeLanguages && <div className="hcc-minired-workspace" role="status"><span><strong>Entorno de minired</strong> · {codeImport.activeLanguages.join(' · ')}<small>Bloques preparados. El entrenamiento y la exportación ONNX se realizan en tu software local.</small></span><button type="button" onClick={codeImport.showAll}>Mostrar todos los bloques</button></div>}
             {(!codeImport.activeLanguages || codeImport.activeLanguages.includes('tsx')) && <>
             <CodePane
@@ -1197,7 +1201,7 @@ function HatchCodeEditor({ open, onClose }) {
               }
             />
             </>}
-            {!codeImport.activeLanguages && <ExtraLanguageTablets tablets={EXTRA_LANGUAGE_TABLETS} />}
+            <ExtraLanguageTablets tablets={EXTRA_LANGUAGE_TABLETS} drafts={modernDrafts} epochs={codeImport.epochs} activeLanguages={codeImport.activeLanguages} />
           </div>
           {codeImport.confirmation && <ConDatConfirmation data={codeImport.confirmation} onConfirm={codeImport.confirm} onCancel={codeImport.cancel} />}
         </motion.div>
@@ -2450,6 +2454,7 @@ if (document.readyState === "loading") {
 } else {
   mountEntry();
 }
+
 
 
 

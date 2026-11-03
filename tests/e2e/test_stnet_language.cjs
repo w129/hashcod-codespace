@@ -21,11 +21,12 @@ const esbuild = require(path.join(root, 'center-empty-state-build/node_modules/e
   assert.equal(parse('st-net (x = 1)').args.items[0].language, null);
   assert.equal(parse('st-net (const a = 1;\n;\nbody { color: red; }\n)').args.items.length, 2);
   for (const bad of ['st-net ()', 'st-net (\n;\nconst x = 1;)', 'st-net (const x = 1;\n;\n)', 'st-net (const x = 1;\n;\nconst y = 2;)', 'st-net (fn main() {})', 'st-net (const x = 1;) extra', 'st-net (const x = "' + 'x'.repeat(65536) + '";)', 'st-net (\0)']) assert.throws(() => parse(bad), bad.slice(0, 80));
-  assert.throws(() => parse('st-net (' + Array(7).fill('x = 1').join('\n;\n') + ')'));
+  assert.throws(() => parse('st-net (' + Array(27).fill('x = 1').join('\n;\n') + ')'));
   assert.equal(complete('st-net (').length, 0);
   assert.ok(complete('st-').some(item => item.value.startsWith('st-net (')));
   assert.equal(parse(COMMAND_EXAMPLES.at(-1)).args.items.length, 2);
   const start = performance.now(); parse('st-net (const x = "' + 'x'.repeat(65000) + '";)');
   assert.ok(performance.now() - start < 250, 'near-limit parse must remain responsive');
-  console.log('st-net grammar passed: exact CRLF/multiline source, statement separators, quoted/comment/regex semicolons, six-block bound, ambiguity, unsupported/duplicate targets, limits and completion.');
+  console.log('st-net grammar passed: exact CRLF/multiline source, statement separators, quoted/comment/regex semicolons, 26-block bound, ambiguity, unsupported/duplicate targets, limits and completion.');
 })().catch(error => { console.error(error); process.exitCode = 1; });
+

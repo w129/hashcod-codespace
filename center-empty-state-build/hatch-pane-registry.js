@@ -1,7 +1,4 @@
-// Every Hatch Command code pane (the 6 core editors + the 32 extra language tablets) is mounted at once
-// while Hatch is open — they just scroll off-screen, never unmount. Each one registers its live state
-// here on every change, so the share dialog's FileTree can show and switch between all 38 for real,
-// not just the one tablet whose Share button was clicked.
+// Mounted code panes register their live source for the shared file tree, including filtered batches.
 const panes = new Map();
 const listeners = new Set();
 
@@ -29,3 +26,4 @@ export function subscribePanes(fn) {
   listeners.add(fn);
   return () => listeners.delete(fn);
 }
+

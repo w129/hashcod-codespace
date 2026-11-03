@@ -245,3 +245,8 @@ Hosted and loopback runtimes use the shared subscription snapshot and server-ren
 ### Three-day guest ticket
 
 The login ticket, guest account helper, bounded auth session and shared Pro status use the canonical root runtime/frontend. The existing desktop workflow copies the PHP helper and rebuilds the frontend. `GuestTicketIcon.jsx` inlines the exact Icons8 repository geometry because desktop deliberately excludes the full `icons8-library` catalogue. No separate desktop fork or runtime dependency is needed. When account login is enabled, guest entry requires the existing server-side Auth configuration/connectivity and otherwise reports an unavailable-service error; an offline desktop with login disabled retains its current flow. See `GUEST_ACCESS.md` for boundaries and verification. Native Windows installer execution remains unverified in this session.
+
+
+### Twenty additional Hashcod Command languages
+
+The twenty new editor profiles, scoped draft hook, routing/tokenizer changes and rebuilt bundle are canonical frontend sources. The desktop workflow already rebuilds and copies them. Badges use text/CSS and need no omitted icon catalogue. Browser editing/copy/download and per-account local drafts work on loopback; generated run commands target Bash/WSL with separately installed compiler toolchains. Carbon is editor/export-only. Full browser fixtures exercise loopback origin, mobile layout and persistence/failure paths; native Windows installer/compiler execution remains unverified. See `HASHCOD_COMMAND_MODERN_LANGUAGES.md`.

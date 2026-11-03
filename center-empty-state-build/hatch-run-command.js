@@ -1,3 +1,4 @@
+import { MODERN_LANGUAGES } from './hatch-modern-languages.js';
 // Builds real, runnable shell commands for a Hatch Command pane — one per package-manager tab
 // (pnpm/npm/yarn/bun), not just a single generic command, so switching tabs in the top CodeBlockCommand
 // widget stays genuinely executable in every format shown there, same as the "run" tab itself.
@@ -82,9 +83,12 @@ const RUNNERS = {
 };
 
 export function buildRunCommand({ lang, filename, code }) {
+  const modern = MODERN_LANGUAGES.find(item => item.id === lang);
+  if (modern && filename !== modern.filename) throw new Error('El nombre de archivo no corresponde al bloque de lenguaje.');
+  if (modern && !modern.run) throw new Error('Este lenguaje tiene edición y exportación; consulta su compilador experimental en la documentación.');
   const write = writeLine(filename, code);
   const runner = RUNNERS[lang];
-  const result = runner ? runner(filename) : { plain: `cat ${filename}` };
+  const result = modern ? { plain: modern.run } : runner ? runner(filename) : { plain: `cat ${filename}` };
   const variants = result.npx ? npxVariants(result.npx) : plainVariants(result.plain);
   return {
     npm: `${write} && ${variants.npm}`,
@@ -93,3 +97,4 @@ export function buildRunCommand({ lang, filename, code }) {
     bun: `${write} && ${variants.bun}`,
   };
 }
+

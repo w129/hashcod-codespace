@@ -1,6 +1,8 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 (async()=>{
-  const source=fs.readFileSync(path.resolve(__dirname,'../../center-empty-state-build/condat-language.js'),'utf8');
+  const esbuild=require(path.resolve(__dirname,'../../center-empty-state-build/node_modules/esbuild'));
+  const build=await esbuild.build({entryPoints:[path.resolve(__dirname,'../../center-empty-state-build/condat-language.js')],bundle:true,write:false,format:'esm',platform:'neutral'});
+  const source=build.outputFiles[0].text;
   const {parseConDat:parse,CONDAT_MAX_CODE_BYTES:MAX,CONDAT_LANGUAGES}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
   const route=(code,expected)=>{const result=parse('con.dat {'+code+'}');assert.equal(result.code,code,'preserve exact source');assert.equal(result.language,expected,code.slice(0,120));assert.ok(Object.isFrozen(result));return result;};
   route('\nconst state = { nested: { value: "}" } };\nconsole.log(state);\n','javascript');
@@ -29,7 +31,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
   route('/* const x = 1; */\n.card:hover { border-color: blue; }','css');
   route('<!doctype html>\n<html><head><title>Hi</title></head><body><script>const x={a:1};</script></body></html>','html');
   const fragment=route('<div>Hello</div>',null);assert.deepEqual(fragment.candidates.map(x=>x.id),['tsx','html']);
-  for(const code of ['x = 1','print("hello")','{"key": "value"}','// comment only','hello']){const r=route(code,null);assert.equal(r.candidates.length,6);}
+  for(const code of ['x = 1','print("hello")','{"key": "value"}','// comment only','hello']){const r=route(code,null);assert.equal(r.candidates.length,26);}
   const raw='\r\n  def run():\r\n\treturn {"brace": "}", "url": "https://example.com"}\r\n';route(raw,'python');
   assert.equal(parse('  CON.DAT {const x=1;}\r\n ').code,'const x=1;');
   for(const code of ['fn main() { println!("hi"); }','package main\nfunc main() {}','#include <stdio.h>\nint main(){printf("hi");}','using System; class Main { static void Main(){ Console.WriteLine("hi"); } }','<?php echo "hi"; ?>','SELECT * FROM users;','#!/bin/bash\necho "hi"'])assert.throws(()=>parse('con.dat {'+code+'}'),/todavía no tiene un bloque/);
@@ -37,10 +39,11 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
   const atLimit=' '.repeat(MAX-1)+'x';assert.equal(parse('con.dat {'+atLimit+'}').code.length,MAX);
   assert.throws(()=>parse('con.dat {'+'a'.repeat(MAX+1)+'}'),/64 KiB/);
   assert.throws(()=>parse('con.dat {'+'😀'.repeat(MAX/4+1)+'}'),/64 KiB/);
-  assert.equal(CONDAT_LANGUAGES.length,6);
+  assert.equal(CONDAT_LANGUAGES.length,26);
   const started=performance.now();
   for(const code of ['#'+'a'.repeat(MAX-1),'x\n'+' '.repeat(MAX-3)+'y','x\n'+'\n'.repeat(MAX-3)+'y',': #aaa; '.repeat(8000),'<>'.repeat(MAX/2),...['function x(','class x int x(','func (','int main('].map(part=>part.repeat(Math.floor(MAX/part.length)))])parse('con.dat {'+code+'}');
   const elapsed=performance.now()-started;assert.ok(elapsed<500,`bounded worst-case detection took ${elapsed.toFixed(1)}ms`);
   console.log(`Near-limit pathological detection: ${elapsed.toFixed(1)}ms total.`);
-  console.log('con.dat detection passed: six editors, exact nested/string/CRLF preservation, comments/regex/docstring masking, ambiguity, unsupported languages and size bounds.');
+  console.log('con.dat detection passed: 26 routing targets, exact nested/string/CRLF preservation, comments/regex/docstring masking, ambiguity, unsupported languages and size bounds.');
 })().catch(error=>{console.error(error);process.exitCode=1;});
+

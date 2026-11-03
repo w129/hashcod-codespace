@@ -1,3 +1,4 @@
+import { MODERN_LANGUAGES } from './hatch-modern-languages.js';
 // Lightweight per-language tokenizer config for the extra language tablets. Not a full grammar (that would
 // mean shipping ~40 TextMate grammars, multiplying the Hatch bundle several times over) — just enough
 // comment/string/keyword rules per language to color real code meaningfully, reusing the same
@@ -56,6 +57,7 @@ export const LANG_SYNTAX = {
   elm: { line: '--', block: ['{-', '-}'], strings: ['"'], keywords: ['module', 'import', 'let', 'in', 'if', 'then', 'else', 'case', 'of', 'type'], types: ['Int', 'String', 'Bool'] },
   cobol: { line: '*', block: null, strings: ["'"], keywords: ['IDENTIFICATION', 'DIVISION', 'PROGRAM-ID', 'PROCEDURE', 'DISPLAY', 'MOVE', 'IF', 'ELSE', 'END-IF', 'PERFORM', 'STOP', 'RUN'], types: [] },
   coffee: { line: '#', block: null, strings: ['"', "'"], keywords: ['class', 'if', 'else', 'unless', 'for', 'while', 'return', 'true', 'false', 'null'], types: [] },
+  ...Object.fromEntries(MODERN_LANGUAGES.map(item => [item.id, item.syntax])),
 };
 
 const DEFAULT_SYNTAX = { line: '//', block: ['/*', '*/'], strings: ['"', "'"], keywords: [], types: [] };
@@ -103,3 +105,4 @@ export function tokenizeToParts(code, langId) {
   if (last < code.length) parts.push({ text: code.slice(last), cls: null });
   return parts;
 }
+

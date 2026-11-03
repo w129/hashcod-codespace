@@ -1,0 +1,28 @@
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const root = path.resolve(__dirname, '../..');
+const esbuild = require(path.join(root, 'center-empty-state-build/node_modules/esbuild'));
+(async () => {
+  const build = await esbuild.build({ entryPoints:[path.join(root,'center-empty-state-build/nabyscape/core.js')], bundle:true, write:false, format:'esm', platform:'neutral' });
+  const core = await import('data:text/javascript;base64,'+Buffer.from(build.outputFiles[0].contents).toString('base64'));
+  const now = 100000;
+  const timer = core.startCountdown(60,'Enfoque',now);
+  assert.equal(core.remaining(timer,now+15000),45);
+  const paused=core.pauseCountdown(timer,now+15000);assert.equal(core.remaining(paused,now+600000),45);
+  const resumed=core.resumeCountdown(paused,now+600000);assert.equal(core.remaining(resumed,now+620000),25);assert.equal(core.remaining(resumed,now+900000),0);
+  const watch=core.toggleStopwatch(core.emptyStopwatch(),now);assert.equal(core.elapsed(watch,now+12345),12.345);
+  const stopped=core.toggleStopwatch(watch,now+12345);assert.equal(core.elapsed(stopped,now+100000),12.345);
+  assert.equal(core.formatTime(3601.1),'1:00:02');assert.equal(core.formatTime(12.9,false),'00:12');
+  const lines=core.parseLrc('[offset:+100]\n[00:00.00]Primera\n[00:01.20][00:03.40]Segunda\n[00:05.00]\n[00:08.00](Instrumental)\n[00:09.00]Final\n[00:99]Invalid');
+  assert.equal(lines.length,6);assert.equal(lines[1].at,1.3);assert.equal(core.vocalIndex(lines,.01),-1);assert.equal(core.vocalIndex(lines,4),2);assert.equal(core.vocalIndex(lines,5.2),-1);assert.equal(core.vocalIndex(lines,8.5),-1);assert.equal(core.vocalIndex(lines,9.5),5);
+  const shortGap=core.parseLrc('[00:00]Sigue\n[00:02]\n[00:02.50]Voz');assert.equal(core.vocalIndex(shortGap,2.2),0);
+  assert.throws(()=>core.parseLrc('x'.repeat(core.MAX_LRC_BYTES+1)));
+  assert.equal(core.cleanLink('https://example.com/a?utm_source=x&fbclid=a&keep=1'),'https://example.com/a?keep=1');assert.throws(()=>core.cleanLink('javascript:alert(1)'));assert.throws(()=>core.cleanLink('https://user:pass@example.com'));
+  const store=new Map(),storage={getItem:key=>store.get(key),setItem:(key,value)=>store.set(key,value)};
+  const first=core.loadState('owner-a',storage);storage.setItem(first.key,JSON.stringify({...first.state,note:'Privado'}));assert.equal(core.loadState('owner-a',storage).state.note,'Privado');assert.equal(core.loadState('owner-b',storage).state.note,'');
+  storage.setItem(first.key,'{bad');assert.ok(core.loadState('owner-a',storage).error);
+  const descriptor=Object.getOwnPropertyDescriptor(globalThis,'localStorage');Object.defineProperty(globalThis,'localStorage',{configurable:true,get(){throw new Error('blocked')}});assert.ok(core.loadState('owner-c').error);if(descriptor)Object.defineProperty(globalThis,'localStorage',descriptor);else delete globalThis.localStorage;
+  const sanitized=core.normalizeState({note:'x'.repeat(60000),tasks:[{id:'ok',text:'hello',done:true},null],volume:99,x:-4,stopwatch:{elapsed:Infinity}});assert.equal(sanitized.note.length,50000);assert.equal(sanitized.tasks.length,1);assert.equal(sanitized.volume,1);assert.equal(sanitized.x,0);assert.equal(sanitized.stopwatch.running,false);
+  assert.ok(!/NaN|Infinity/.test(core.islandPath(308,48)));
+  console.log('NabyScape core passed: countdown pause/resume/sleep, stopwatch, LRC sync/offset/blank breaks/limits, clean links, account-scoped storage, malformed state and bounds.');
+})().catch(error=>{console.error(error);process.exitCode=1;});

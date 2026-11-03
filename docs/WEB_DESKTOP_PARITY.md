@@ -231,3 +231,7 @@ The canonical Command source and generated frontend bundle include `con.dat { co
 
 The shared Command runtime now includes `st-net (...)` batch code routing, with standalone-line semicolon separators, per-fragment language resolution, one overwrite confirmation and a temporary active-pane filter. Desktop packaging consumes these canonical frontend modules and the generated bundle through its existing source-copy workflow. Full Chromium integration uses local loopback HTTP; native Windows installer execution remains unverified. This prepares source panes and does not train or export a minired model.
 
+
+### NabyScape browser island
+
+The same canonical React island, ported timer/LRC logic, MIT notice and original local logo are included in hosted and loopback desktop payloads through the existing broad source/asset copy. It is a browser adaptation, including inside Electron; the original .NET/WPF NabyScape executable and Windows system-media/credential/hardware integrations are not installed or emulated. Actual full-bundle Chromium tests cover playback, workspace coexistence, account changes, auth/consent gates and mobile layout. A native Windows installer run remains unverified. See `docs/NABYSCAPE.md`.

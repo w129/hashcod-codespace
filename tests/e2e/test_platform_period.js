@@ -6,14 +6,14 @@ const wait = () => new Promise(r => setTimeout(r, 20));
 async function until(check) { for (let i = 0; i < 200; i++) { if (check()) return; await wait(); } throw Error('Checkout UI timeout'); }
 async function scenario(origin, offline = false, active = false) {
   const dom = new JSDOM('<body data-hashcod-policy-consent="1"><main><div id="d5CenterEmptyStateMount"></div></main><footer></footer></body>', { url: origin, runScripts: 'dangerously', pretendToBeVisual: true });
-  const w = dom.window; w.scrollTo = () => {}; w.matchMedia = () => ({ matches: true, addEventListener() {}, removeEventListener() {} });
+  const w = dom.window; w.TextEncoder = TextEncoder; w.TextDecoder = TextDecoder; w.scrollTo = () => {}; w.matchMedia = () => ({ matches: true, addEventListener() {}, removeEventListener() {} });
   w.ResizeObserver = class { observe() {} disconnect() {} unobserve() {} };
-  let refresh, failFree = !offline, server = { ok: true, state: 'choose', serverNow: 1000 }, calls = [];
+  let refresh, failFree = !offline, server = { ok: true, state: 'choose', serverNow: 1000, subscription: { tier: 'free', trial: { active: false } } }, calls = [];
   const nativeInterval = w.setInterval.bind(w);
   w.setInterval = (f, ms, ...args) => { if (ms === 60000) refresh = f; return nativeInterval(f, ms, ...args); };
   if (active) {
     Object.assign(w.document.body.dataset, { hashcodPeriodDays: '20', hashcodPeriodExpiresAt: '9999999999', hashcodPeriodNow: '1000' });
-    server = { ok: true, state: 'active', days: 20, expiresAt: 9999999999, serverNow: 1000 };
+    server = { ok: true, state: 'active', days: 20, expiresAt: 9999999999, serverNow: 1000, subscription: { tier: 'free', trial: { active: false } } };
   }
   w.fetch = async (url, options = {}) => {
     if (url !== '/api/platform-period') return new Response('{"ok":true,"files":[]}');
@@ -22,7 +22,7 @@ async function scenario(origin, offline = false, active = false) {
     if (body) {
       assert.deepEqual(body, { entry: 'free' }, 'Checkout must not send prices, identity numbers, codes or durations');
       if (failFree) return new Response('{"ok":false,"error":"Server unavailable"}', { status: 503 });
-      server = { ok: true, state: 'active', days: 10, expiresAt: 9999999999, serverNow: 1000 };
+      server = { ok: true, state: 'active', days: 10, expiresAt: 9999999999, serverNow: 1000, subscription: { tier: 'free', trial: { active: false } } };
     }
     return new Response(JSON.stringify(server));
   };
@@ -61,3 +61,4 @@ async function scenario(origin, offline = false, active = false) {
   await scenario('http://127.0.0.1:8000', true);
   await scenario('http://127.0.0.1:8000', true, true);
 })().catch(e => { console.error(e); process.exitCode = 1; });
+

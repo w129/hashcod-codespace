@@ -28,15 +28,22 @@ function accountProCacheKey(string $uid): string {
     return 'hashcod_account_pro_v1_' . hash('sha256', $uid . '|' . hashcodAuthConfig()['url']);
 }
 
-/** Pro end (unix) for the signed-in account, or null. Cached briefly per instance; a service that does not answer grants nothing. */
-function accountProEnds(string $uid): ?int {
-    if (hashcodAuthAdminKey() === '') return null;
+/** Distinguish a confirmed absent grant from a temporary verification failure. */
+function accountProLookup(string $uid, bool $fresh = false): array {
+    // Admin grants are an optional feature; without an admin credential there is no grant source to query.
+    if (hashcodAuthAdminKey() === '') return ['verified' => true, 'until' => null];
     $key = accountProCacheKey($uid);
-    $known = function_exists('l8CacheGet') ? l8CacheGet($key) : null;
-    if (is_array($known)) return is_int($known['until'] ?? null) && $known['until'] > time() ? $known['until'] : null;
+    $known = !$fresh && function_exists('l8CacheGet') ? l8CacheGet($key) : null;
+    if (is_array($known) && is_int($known['until'] ?? null)) return ['verified' => true, 'until' => $known['until'] > time() ? $known['until'] : null];
     $r = hashcodAuthAdmin('GET', '/users/' . rawurlencode($uid), null, 3);
-    if ($r['status'] !== 200 || !is_array($r['data'])) return null;
+    if ($r['status'] === 404) return ['verified' => true, 'until' => null];
+    if ($r['status'] !== 200 || !is_array($r['data']) || !is_string($r['data']['id'] ?? null) || !hash_equals($uid, $r['data']['id'])) return ['verified' => false, 'until' => null];
     $pro = accountProFromUser($r['data'], time());
     if (function_exists('l8CacheSet')) l8CacheSet($key, ['until' => $pro['until'] ?? 0], ACCOUNT_PRO_CACHE_SECONDS);
-    return $pro['until'] ?? null;
+    return ['verified' => true, 'until' => $pro['until'] ?? null];
+}
+
+/** Existing authorization callers still fail closed on unavailable verification. */
+function accountProEnds(string $uid): ?int {
+    return accountProLookup($uid)['until'];
 }

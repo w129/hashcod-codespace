@@ -6,15 +6,18 @@ import ValidityGate from './ValidityGate';
 import AccountButton from './AccountButton';
 import { usePolicyAccepted } from './policy-consent';
 import './platform-period.css';
+import { publishSubscription, useSubscriptionAccess, validateSubscription } from './subscription-state';
 
 export default function PlatformPeriod() {
   const accepted = usePolicyAccepted();
+  const access = useSubscriptionAccess();
   const initial = document.body.dataset;
   const [period, setPeriod] = useState(() => initial.hashcodPeriodExpiresAt && initial.hashcodPeriodExpired !== '1'
     ? { state: 'active', days: Number(initial.hashcodPeriodDays), expiresAt: Number(initial.hashcodPeriodExpiresAt), serverNow: Number(initial.hashcodPeriodNow) }
     : { state: 'loading' });
   const [open, setOpen] = useState(() => !initial.hashcodPeriodExpiresAt || initial.hashcodPeriodExpired === '1');
   const [error, setError] = useState(''), [busy, setBusy] = useState(false);
+  const refreshing = useRef(null);
   const queue = useRef(Promise.resolve()), mounted = useRef(true), controller = useRef(null), entering = useRef(false);
   const current = useRef(period), entered = useRef(period.state === 'active'), refreshFailed = useRef(false);
   const clock = useRef({ now: period.serverNow || 0, at: performance.now() });
@@ -24,15 +27,21 @@ export default function PlatformPeriod() {
       if (!mounted.current) return;
       controller.current = new AbortController();
       const timeout = setTimeout(() => controller.current?.abort(), 35000);
-      let response;
+      let response, data;
       try { response = await fetch('/api/platform-period', { method: body ? 'POST' : 'GET', credentials: 'same-origin', cache: 'no-store',
-        signal: controller.current.signal, headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined }); } finally { clearTimeout(timeout); }
-      const data = await response.json();
+        signal: controller.current.signal, headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined }); data = await response.json(); } finally { clearTimeout(timeout); }
       if (!response.ok || !data.ok) throw new Error(data.error || 'No se pudo conectar con la plataforma. Intenta de nuevo.');
+      if (!['choose', 'active', 'expired'].includes(data.state)) throw new Error('No se pudo verificar el acceso.');
+      const subscription = validateSubscription({ ...data.subscription, serverNow: data.serverNow });
+      if (body?.entry === 'pro' && !(subscription.tier === 'pro' && subscription.expiresAt > subscription.serverNow)) throw new Error('No se pudo activar Hashcod Pro.');
+      if (body?.entry === 'free' && data.state !== 'active') throw new Error('No se pudo iniciar la sesión gratuita.');
+      // A technical GET that needs renewal is intermediate, not an entitlement revocation.
+      if (!body && entered.current && data.state !== 'active') return data;
       if (mounted.current) {
+        publishSubscription(subscription);
         current.current = data; clock.current = { now: data.serverNow, at: performance.now() };
         setPeriod(data); if (body) setError('');
-        window.dispatchEvent(new CustomEvent('hashcod:subscription', { detail: { ...(data.subscription || { tier: 'free' }), serverNow: data.serverNow } }));
+        window.dispatchEvent(new CustomEvent('hashcod:subscription', { detail: subscription }));
         if (data.state === 'active') {
           delete document.body.dataset.hashcodPeriodRequired;
           if (body) window.dispatchEvent(new CustomEvent('hashcod:platform-period-granted'));
@@ -46,7 +55,9 @@ export default function PlatformPeriod() {
 
   useEffect(() => {
     mounted.current = true;
-    const refresh = async () => {
+    const refresh = () => {
+      if (refreshing.current) return refreshing.current;
+      const task = (async () => {
       try {
         const data = await request();
         if (refreshFailed.current) { refreshFailed.current = false; setError(''); }
@@ -59,12 +70,17 @@ export default function PlatformPeriod() {
         // Only someone still at the entry gate is told, because there the failure blocks them.
         if (mounted.current && !entered.current) { refreshFailed.current = true; setError('No se pudo conectar con la plataforma. Intenta de nuevo.'); }
       }
+      })();
+      refreshing.current = task;
+      task.finally(() => { if (refreshing.current === task) refreshing.current = null; });
+      return task;
     };
     refresh();
     const poll = setInterval(refresh, 60000);
     const visible = () => { if (!document.hidden) refresh(); };
     document.addEventListener('visibilitychange', visible);
-    return () => { mounted.current = false; controller.current?.abort(); clearInterval(poll); document.removeEventListener('visibilitychange', visible); };
+    window.addEventListener('hashcod:subscription-refresh', refresh);
+    return () => { mounted.current = false; controller.current?.abort(); clearInterval(poll); document.removeEventListener('visibilitychange', visible); window.removeEventListener('hashcod:subscription-refresh', refresh); };
   }, [request]);
 
   useEffect(() => {
@@ -118,12 +134,12 @@ export default function PlatformPeriod() {
     window.location.reload();
   }
 
-  const pro = period.subscription?.tier === 'pro';
-  const trial = !pro && period.subscription?.trial?.active === true;      // the free month: shown as available tools, never as a countdown
+  const pro = access.pro;
+  const trial = access.trial;      // the free month: shown as available tools, never as a countdown
   return <>
-    <div className="hpa-panel" data-state={pro ? 'pro' : trial ? 'trial' : 'free'}>
+    <div className="hpa-panel" data-state={access.pending ? 'loading' : pro ? 'pro' : trial ? 'trial' : 'free'}>
       <button type="button" className="hco-reopen hco-reopen--primary" onClick={() => { setError(''); setOpen(true); }}><PlansIcon />Ver planes de Hashcod Pro</button>
-      <p className="hpa-status" role="status"><span className="hpa-dot" aria-hidden="true" />{pro ? `Hashcod Pro activo · 25 solicitudes al mes · hasta ${new Date(period.subscription.expiresAt * 1000).toLocaleDateString()}` : trial ? 'Herramientas disponibles · La primera tokenización, el certificado PSOT y la revisión con IA son de Hashcod Pro.' : 'Modo gratuito · Los beneficios Pro están bloqueados hasta validar tu código.'}</p>
+      <p className="hpa-status" role="status"><span className="hpa-dot" aria-hidden="true" />{access.pending ? 'Comprobando tu suscripción…' : pro ? `Hashcod Pro activo · 25 solicitudes al mes · hasta ${new Date(access.expiresAt * 1000).toLocaleDateString()}` : trial ? 'Herramientas disponibles · La primera tokenización, el certificado PSOT y la revisión con IA son de Hashcod Pro.' : 'Modo gratuito · Los beneficios Pro están bloqueados hasta validar tu código.'}</p>
       {auth.required && auth.email && <p className="hpa-account">Cuenta: {auth.email}</p>}
     </div>
     {error && !open && <p className="hpa-error" role="alert">{error}</p>}
@@ -133,4 +149,5 @@ export default function PlatformPeriod() {
     {open && accepted && auth.loaded && !auth.need && <EntryCheckout onEnter={enter} onVerify={verify} reference={period.reference || ''} busy={busy} error={error} />}
   </>;
 }
+
 

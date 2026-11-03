@@ -334,7 +334,7 @@ function mldsaGateHtml(string $base='/', bool $entryIntro=false): string {
       $period = platformPeriodData();
       if (platformPeriodExpired()) $bodyAttr .= ' data-hashcod-period-expired="1"';
       elseif (platformPeriodActive()) {
-        $bodyAttr .= ' data-hashcod-period-days="'.(int)$period['days'].'" data-hashcod-period-expires-at="'.(int)$period['expiresAt'].'" data-hashcod-period-now="'.time().'" data-hashcod-pro-expires-at="'.(platformProActive() ? (int)$period['proExpiresAt'] : 0).'"';
+        $bodyAttr .= ' data-hashcod-period-days="'.(int)$period['days'].'" data-hashcod-period-expires-at="'.(int)$period['expiresAt'].'" data-hashcod-period-now="'.time().'" data-hashcod-pro-expires-at="'.(platformProActive() ? (int)$period['proExpiresAt'] : 0).'" data-hashcod-trial-active="'.(platformTrialActive() ? '1' : '0').'"';
       } else $bodyAttr .= ' data-hashcod-period-required="1"';
     }
     // Legacy regression marker only; this text is not rendered in the UI:
@@ -546,4 +546,5 @@ function mldsaGateHtml(string $base='/', bool $entryIntro=false): string {
       .($entryIntro?'<footer id="d5PreviewPolicyFooter" class="preview-policy-footer" aria-label="Aceptación de la Use and Privacy Policy"><div id="d5PolicyConsentMount" class="policy-consent-mount" data-hashcod-component="PolicyConsent"></div></footer>':'')
       .'<script src="'.$webmcpJs.'" defer data-hashcod-webmcp="true"></script><script src="'.$uiSoundsJs.'" defer data-hashcod-ui-sounds="true"></script><script src="'.$pqcJs.'" defer></script><script src="'.$mascotJs.'" defer></script><script src="'.$walkerJs.'" defer></script><script src="'.$keyMouseJs.'" defer></script><script src="'.$js.'" defer></script><script src="'.$promptStudioJs.'" defer></script><script src="'.$rotatingTextJs.'" defer></script>'.($entryIntro?'<script src="'.$branchedMenuJs.'" defer></script><script src="'.$centerEmptyStateJs.'" defer></script><script src="'.$entryBootstrapJs.'" defer data-hashcod-entry-bootstrap="true"></script>':'').'</body></html>';
 }
+
 

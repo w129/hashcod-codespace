@@ -39,6 +39,9 @@ if (!is_array($data)) hcsJson(['ok' => false, 'error' => 'No se pudo verificar e
 if (empty($data['ok'])) hcsJson(['ok' => false, 'error' => $data['error'] ?? 'No se pudo verificar el plazo.'], $response['status']);
 if (!in_array($data['state'] ?? '', ['choose', 'active', 'expired'], true) || !is_string($data['token'] ?? null) || !preg_match('/^[a-f0-9-]{36}\.[a-f0-9]{64}$/D', $data['token'])
     || !is_int($data['serverNow'] ?? null) || ($data['state'] !== 'choose' && (!in_array($data['days'] ?? null, [10, 20, 30, 60], true) || !is_int($data['expiresAt'] ?? null)))) hcsJson(['ok' => false, 'error' => 'No se pudo verificar el plazo.'], 503);
+// Missing/malformed entitlement data is not a confirmed free subscription.
+if (!is_array($data['subscription'] ?? null) || !in_array($data['subscription']['tier'] ?? '', ['pro', 'free'], true)
+    || (($data['subscription']['tier'] ?? '') === 'pro' && !is_int($data['subscription']['expiresAt'] ?? null))) hcsJson(['ok' => false, 'code' => 'subscription_unavailable', 'error' => 'No se pudo verificar la suscripción. Intenta de nuevo.'], 503);
 // With accounts required the free month is the account's (counted from its creation), not the anonymous session's: the same end on every device.
 $accountTrialEnds = hashcodAuthTrialEnds();
 if ($accountTrialEnds !== null && isset($data['subscription']) && is_array($data['subscription'])) {
@@ -46,7 +49,16 @@ if ($accountTrialEnds !== null && isset($data['subscription']) && is_array($data
 }
 // Pro granted by an administrator to this account: Pro on every device, whatever the browser's payment reference says.
 $authSession = hashcodAuthRequired() ? hashcodAuthSession() : null;
-$accountPro = $authSession !== null ? accountProEnds($authSession['uid']) : null;
+$accountGrant = $authSession !== null ? accountProLookup($authSession['uid']) : ['verified' => true, 'until' => null];
+$edgeProActive = ($data['subscription']['tier'] ?? '') === 'pro' && is_int($data['subscription']['expiresAt'] ?? null) && $data['subscription']['expiresAt'] > $data['serverNow'];
+// A negative cache on another instance may predate the signed active grant. Confirm a potential
+// downgrade against the account service before clearing that grant; genuine revocations still win.
+if ($authSession !== null && $accountGrant['verified'] && $accountGrant['until'] === null && !$edgeProActive
+    && is_int($stored['proExpiresAt'] ?? null) && $stored['proExpiresAt'] > time()) $accountGrant = accountProLookup($authSession['uid'], true);
+// An unavailable account service is not a confirmed cancellation. Do not overwrite the signed
+// entitlement cookie or publish a misleading free state; paid endpoint guards remain unchanged.
+if (!$accountGrant['verified'] && !$edgeProActive) hcsJson(['ok' => false, 'code' => 'subscription_unavailable', 'error' => 'No se pudo verificar la suscripción. Intenta de nuevo.'], 503);
+$accountPro = $accountGrant['until'];
 if ($accountPro !== null) {
     if (!isset($data['subscription']) || !is_array($data['subscription'])) $data['subscription'] = [];
     $edgeEnds = ($data['subscription']['tier'] ?? '') === 'pro' && is_int($data['subscription']['expiresAt'] ?? null) ? $data['subscription']['expiresAt'] : 0;
@@ -77,3 +89,4 @@ if (isset($data['subscription']) && is_array($data['subscription'])) $data['subs
 if (!isset($data['subscription']) || !is_array($data['subscription'])) $data['subscription'] = [];
 $data['subscription']['guest'] = ['active' => guestActive()];
 hcsJson($data);
+

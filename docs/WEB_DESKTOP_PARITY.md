@@ -235,3 +235,7 @@ The shared Command runtime now includes `st-net (...)` batch code routing, with 
 ### NabyScape browser island
 
 The same canonical React island, ported timer/LRC logic, MIT notice and original local logo are included in hosted and loopback desktop payloads through the existing broad source/asset copy. It is a browser adaptation, including inside Electron; the original .NET/WPF NabyScape executable and Windows system-media/credential/hardware integrations are not installed or emulated. Actual full-bundle Chromium tests cover playback, workspace coexistence, account changes, auth/consent gates and mobile layout. A native Windows installer run remains unverified. See `docs/NABYSCAPE.md`.
+
+### Stable subscription startup
+
+Hosted and loopback runtimes use the shared subscription snapshot and server-rendered Pro/trial bootstrap. Unknown verification no longer becomes a free-role cookie or transient free layout; technical renewal is applied once complete and burst refreshes are coalesced. PHP status/provider boundaries and browser refresh/expiry/revocation tests use the same canonical source. No native installer execution or production database mutation was used. See `docs/SUBSCRIPTION_STABILITY.md`.

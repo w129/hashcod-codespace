@@ -7,6 +7,7 @@ import "./entry.css";
 import FilesExplorer from "./FilesExplorer";
 import FilePreview from "./FilePreview";
 import PlatformPeriod from "./PlatformPeriod";
+import { useSubscriptionAccess } from "./subscription-state";
 import ToolbookPanel from "./ToolbookPanel";
 import HashcodCommandPane from './HashcodCommandPane';
 import useConDatImport from './useConDatImport';
@@ -2288,16 +2289,11 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
 }
 
 function CenterWorkspaceEmptyState() {
-  const [pro, setPro] = useState(false);
-  const [trial, setTrial] = useState(false);
+  const { pro, trial, pending: subscriptionPending } = useSubscriptionAccess();
   const tools = pro || trial;
   useEffect(() => {
-    // `pro` = paid Hashcod Pro; `trial` = the free month (the server counts it and never sends the date): it opens the tools, not what is paid.
-    // Match the API's clock so a device with the wrong date keeps the same tools.
-    const update = event => { const allowed = event.detail?.tier === 'pro' && Number.isFinite(event.detail.serverNow) && event.detail.expiresAt > event.detail.serverNow; setPro(allowed); setTrial(!allowed && event.detail?.trial?.active === true); if (!allowed) { setHatchOpen(false); setTokenizationOpen(false); setSkillChatOpen(false); } };
-    window.addEventListener('hashcod:subscription', update);
-    return () => window.removeEventListener('hashcod:subscription', update);
-  }, []);
+    if (!subscriptionPending && !pro) { setHatchOpen(false); setTokenizationOpen(false); setSkillChatOpen(false); }
+  }, [pro, subscriptionPending]);
   const requirePaid = action => { if (pro) action(); else window.dispatchEvent(new CustomEvent('hashcod:pro-required')); };
   const [hatchOpen, setHatchOpen] = useState(false);
   const [tokenizationOpen, setTokenizationOpen] = useState(false);
@@ -2391,7 +2387,7 @@ function CenterWorkspaceEmptyState() {
               onAction={id => requirePaid(() => { if (id === "slot-1") setTokenizationOpen(true); if (id === "slot-4") setLocationOpen(true); if (id === "slot-3") setSkillChatOpen(true); })}
             />
 
-            </>} /> : <div className="hco-free-note"><p>Toolbook, Files, herramientas y PSOT son beneficios de Hashcod Pro.</p><button type="button" className="hco-reopen" onClick={() => requirePaid(() => {})}>Activar beneficios Pro</button></div>}
+            </>} /> : subscriptionPending ? <div className="hco-free-note" role="status"><p>Comprobando tu suscripción…</p></div> : <div className="hco-free-note"><p>Toolbook, Files, herramientas y PSOT son beneficios de Hashcod Pro.</p><button type="button" className="hco-reopen" onClick={() => requirePaid(() => {})}>Activar beneficios Pro</button></div>}
           </div>
         }
       />

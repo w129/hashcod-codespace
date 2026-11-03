@@ -1,6 +1,6 @@
 # NabyScape floating island
 
-The platform includes a top-centered NabyScape browser adaptation, pinned to BillyNabil/nabyscape `7efdbdbe1b1672e8a2fd14366b07ce150530f418`, under MIT. Original copyright/license and the C# source references for the ported algorithms are retained in `third_party/nabyscape/`; the upstream logo is retained locally for provenance. The visible header uses the official Hashcod platform icon (`/favicon.svg`), **Hashcod** in bold and Codespace at normal weight; dark-theme accents are white. See that directory's README for precise provenance.
+The platform includes a top-centered NabyScape browser adaptation, pinned to BillyNabil/nabyscape `7efdbdbe1b1672e8a2fd14366b07ce150530f418`, under MIT. Original copyright/license and the C# source references for the ported algorithms are retained in `third_party/nabyscape/`; the upstream logo is retained locally for provenance. The visible header uses the official Hashcod platform icon geometry from `/favicon.svg`, drawn as a transparent vector (white on the dark theme, contrasting black on the light theme), **Hashcod** in bold and Codespace at normal weight; dark-theme accents are white. See that directory's README for precise provenance.
 
 ## User behavior
 

@@ -55,11 +55,12 @@ async function main() {
     assert.equal(await island.locator('.hni-wordmark').innerText(), 'Hashcod Codespace');
     assert.ok(await island.locator('.hni-wordmark').evaluate(el => Number(getComputedStyle(el).fontWeight) > Number(getComputedStyle(el.querySelector('span')).fontWeight)));
     assert.ok(['#fff','#ffffff'].includes(await island.evaluate(el => getComputedStyle(el).getPropertyValue('--hni-accent').trim())));
-    await page.waitForFunction(()=>document.querySelector('.hni-mark')?.complete && document.querySelector('.hni-mark')?.naturalWidth > 0);
+    assert.equal(await island.locator('.hni-mark rect').count(), 0);
+    assert.equal(await island.locator('.hni-mark path').first().evaluate(el=>getComputedStyle(el).stroke), 'rgb(255, 255, 255)');
     assert.equal(await page.evaluate(() => document.body.style.overflow), '');
     assert.equal(await page.locator('main').evaluate(el => el.inert), false);
     assert.equal(await island.getAttribute('aria-modal'), null);
-    assert.equal(await island.locator('.hni-mark').getAttribute('src'), '/favicon.svg');
+    assert.equal(await island.locator('.hni-mark').getAttribute('viewBox'), '0 0 512 512');
     await tab('Notas').click();
     const note = 'Entrenar y exportar minired.onnx. <img src=x onerror=alert(1)>';
     await island.getByLabel('Nota de NabyScape').fill(note);
@@ -67,7 +68,7 @@ async function main() {
     await island.getByRole('checkbox', { name: 'Exportar modelo', exact: true }).check();
     assert.equal(await island.locator('.hni-done').innerText(), 'Exportar modelo');
     assert.equal(await island.locator('textarea').inputValue(), note);
-    assert.equal(await island.locator('img').count(), 1);
+    assert.equal(await island.locator('img').count(), 0);
     const downloadPromise = page.waitForEvent('download'); await island.getByRole('button', { name: 'Descargar notas y tareas', exact: true }).click();
     const download = await downloadPromise; assert.equal(download.suggestedFilename(), 'notas-nabyscape.md');
     assert.ok(fs.readFileSync(await download.path(), 'utf8').includes('- [x] Exportar modelo'));

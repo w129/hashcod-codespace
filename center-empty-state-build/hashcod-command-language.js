@@ -1,10 +1,13 @@
 // A bounded Hashcod DSL: parsed data, never JavaScript or shell source.
+import { parseConDat } from './condat-language.js';
+export const MAX_COMMAND_SOURCE_LENGTH = 70000;
 export const COMMANDS = Object.freeze([
   ['help', 'hashcod ayuda', 'Muestra los comandos disponibles.'],
   ['open', 'hashcod abrir "herramienta"', 'Abre una herramienta con los permisos de tu sesión.'],
   ['status', 'hashcod estado minired', 'Consulta el modelo activo en tu fábrica.'],
   ['predict', 'hashcod predecir rol con ["python", "docker"]', 'Consulta el rol recomendado por tu modelo ONNX.'],
   ['search', 'hashcod buscar markdown "consulta"', 'Busca documentos de tu cuenta en este navegador.'],
+  ['import', 'con.dat { código }', 'Detecta el lenguaje y envía el código a su editor, sin ejecutarlo.'],
 ].map(([id, syntax, description]) => Object.freeze({ id, syntax, description })));
 export const TOOL_TARGETS = Object.freeze([
   ['cuaderno', 'Cuaderno de IA', 'notebook', '1-1'], ['diagramas', 'Diagramas', 'diagrams', '1-2'],
@@ -19,7 +22,7 @@ export const TOOL_TARGETS = Object.freeze([
   ['servidores', 'Mis servidores', 'nodes', '5-3'],
   ['fabrica', 'Fábrica de miniredes', 'factory', null], ['markdown', 'Biblioteca Markdown', 'markdown', null],
 ].map(([id, label, name, slot]) => Object.freeze({ id, label, event: `hashcod:${name}-open`, slot })));
-export const COMMAND_EXAMPLES = Object.freeze(['hashcod ayuda', 'hashcod abrir "fabrica"', 'hashcod estado minired', 'hashcod predecir rol con ["python", "docker"]', 'hashcod buscar markdown "infraestructura"']);
+export const COMMAND_EXAMPLES = Object.freeze(['hashcod ayuda', 'hashcod abrir "fabrica"', 'hashcod estado minired', 'hashcod predecir rol con ["python", "docker"]', 'hashcod buscar markdown "infraestructura"', 'con.dat { const saludo = "Hola"; }']);
 const normal = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function fail(message) { throw new Error(message); }
 function text(value, limit, label) {
@@ -51,6 +54,12 @@ function tokenize(source) {
   return tokens;
 }
 export function parseHashcodCommand(input) {
+  if (typeof input === 'string' && /^\s*con\.dat\b/i.test(input)) {
+    if (input.length > MAX_COMMAND_SOURCE_LENGTH) fail('con.dat admite hasta 64 KiB de código.');
+    const data = parseConDat(input);
+    const candidates = Object.freeze(data.candidates.map(item => Object.freeze({ id: item.id, label: item.label })));
+    return Object.freeze({ schema: 'hashcod.command.v1', source: input, id: 'import', args: Object.freeze({ ...data, candidates }) });
+  }
   if (typeof input !== 'string' || input.length > 2048 || /[\r\n\u0000-\u0008\u000b-\u001f\u007f]/.test(input)) fail('Introduce un comando de hasta 2048 caracteres, sin saltos de línea.');
   const source = input.trim(), tokens = tokenize(source);
   const words = (...values) => values.every((word, i) => tokens[i]?.kind === 'word' && tokens[i].value === word);
@@ -75,6 +84,7 @@ export function parseHashcodCommand(input) {
 export function completeHashcodCommand(input) {
   if (typeof input !== 'string' || input.length > 2048 || /[\r\n\u0000]/.test(input)) return [];
   const prefix = normal(input.trimStart());
+  if (/^con\.dat\s*\{/.test(prefix)) return [];
   if (prefix.startsWith('hashcod abrir')) {
     const tail = prefix.slice(13).trim().replace(/^"/, '').replace(/"$/, '');
     return TOOL_TARGETS.filter(tool => normal(tool.id).startsWith(tail) || normal(tool.label).startsWith(tail)).map(tool => ({ label: `hashcod abrir "${tool.id}"`, value: `hashcod abrir "${tool.id}"`, description: `Abrir ${tool.label}` }));

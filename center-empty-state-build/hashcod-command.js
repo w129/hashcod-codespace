@@ -1,6 +1,6 @@
 import { parseHashcodCommand, COMMANDS, TOOL_TARGETS } from './hashcod-command-language.js';
 import { openMarkdownStore } from './markdown-store.js';
-export { parseHashcodCommand, completeHashcodCommand, COMMANDS, COMMAND_EXAMPLES, commandNavigationTarget } from './hashcod-command-language.js';
+export { parseHashcodCommand, completeHashcodCommand, COMMANDS, COMMAND_EXAMPLES, commandNavigationTarget, MAX_COMMAND_SOURCE_LENGTH } from './hashcod-command-language.js';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const LIMIT = 160 * 1024;
 const abort = signal => { if (signal?.aborted) throw new DOMException('Consulta cancelada.', 'AbortError'); };
@@ -58,10 +58,16 @@ async function verifyOwner(owner, signal) {
   if (await readHashcodCommandOwner({ signal }) !== owner) throw Object.assign(new Error('La cuenta cambió. Vuelve a ejecutar el comando con tu sesión actual.'), { code: 'ACCOUNT_CHANGED' });
   abort(signal);
 }
-export async function executeHashcodCommand(input, { signal } = {}) {
+export async function executeHashcodCommand(input, { signal, language } = {}) {
   abort(signal);
   // An AI-generated AST is untrusted. Only reparsed source selects a fixed operation.
   const command = parseHashcodCommand(typeof input === 'string' ? input : input?.source);
+  if (command.id === 'import') {
+    const selected = language || command.args.language;
+    if (!selected || !command.args.candidates.some(item => item.id === selected)) throw new Error('La sintaxis es ambigua. Elige el lenguaje del bloque antes de enviar el código.');
+    const target = command.args.candidates.find(item => item.id === selected);
+    return { title: `Código para ${target.label}`, lines: ['Se enviará al bloque de código correspondiente.'], editorImport: { language: selected, code: command.args.code } };
+  }
   if (command.id === 'help') return { title: 'Comandos de Hashcod', lines: [...COMMANDS.map(item => `${item.syntax} — ${item.description}`), `Herramientas: ${TOOL_TARGETS.map(tool => tool.id).join(', ')}.`, 'Crear redes, asignar roles y ejecutar flujos no son comandos disponibles todavía.'] };
   if (command.id === 'open') {
     const tool = TOOL_TARGETS.find(item => item.id === command.args.target);

@@ -221,3 +221,8 @@ The canonical OpenDesign connector (`OpenDesignTool.jsx`, `open-design-{app,lib}
 
 The canonical Hatch/Hashcod Command editor now includes a bounded browser DSL with autocomplete, validation, explicit execution/cancellation and memory-only history. Fixed commands open existing tools, read minired status, predict roles through the existing account-authorized API, and search the existing account-partitioned browser Markdown database. The same React modules and worker assets are packaged on hosted and loopback builds; no new server, secret, model, schema migration or MPS/Java runtime is installed. `openMarkdownStore` accepts an optional AbortSignal for startup without changing existing callers. Native Windows installer execution and live production ONNX inference remain separate verification steps. See `docs/HASHCOD_COMMAND.md`.
 
+
+
+### con.dat editor import
+
+The canonical Command source and generated frontend bundle include `con.dat { code }` routing to the same six browser code panes. Desktop payload copying already includes these modules. Detection, ambiguity selection, overwrite confirmation and preview reset use the shared frontend; no platform-specific backend or native command executor was added. Chromium integration is verified; native Windows installer execution remains unverified.

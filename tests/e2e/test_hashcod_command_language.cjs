@@ -1,6 +1,8 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 (async()=>{
-  const code=fs.readFileSync(path.resolve(__dirname,'../../center-empty-state-build/hashcod-command-language.js'),'utf8');
+  const esbuild=require(path.resolve(__dirname,'../../center-empty-state-build/node_modules/esbuild'));
+  const built=await esbuild.build({entryPoints:[path.resolve(__dirname,'../../center-empty-state-build/hashcod-command-language.js')],bundle:true,write:false,format:'esm',platform:'neutral'});
+  const code=built.outputFiles[0].text;
   const {parseHashcodCommand:parse,completeHashcodCommand:complete,commandNavigationTarget:target,COMMAND_EXAMPLES,TOOL_TARGETS}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
   for(const example of COMMAND_EXAMPLES){const ast=parse(example);assert.equal(ast.schema,'hashcod.command.v1');assert.ok(Object.isFrozen(ast));assert.ok(Object.isFrozen(ast.args));}
   assert.equal(parse(' HASHCOD AYUDA ').id,'help');
@@ -19,3 +21,4 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
   for(const tool of TOOL_TARGETS.filter(x=>x.slot))assert.ok(tools.includes(`'${tool.slot}':`)&&tools.includes(`event: '${tool.event}'`),'current Toolbook target '+tool.id);
   console.log('Hashcod grammar passed: bounds, JSON, Unicode controls, immutable AST, Toolbook targets and completion.');
 })().catch(e=>{console.error(e);process.exitCode=1;});
+

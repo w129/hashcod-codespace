@@ -9,6 +9,8 @@ import FilePreview from "./FilePreview";
 import PlatformPeriod from "./PlatformPeriod";
 import ToolbookPanel from "./ToolbookPanel";
 import HashcodCommandPane from './HashcodCommandPane';
+import useConDatImport from './useConDatImport';
+import ConDatConfirmation from './ConDatConfirmation';
 import { commandNavigationTarget } from './hashcod-command';
 import RequestFlowchart from "./RequestFlowchart";
 import Career4 from "./Career4";
@@ -882,6 +884,20 @@ function HatchCodeEditor({ open, onClose }) {
   const [pythonRunning, setPythonRunning] = useState(false);
   const [pythonOutput, setPythonOutput] = useState([]);
   const pythonRunRef = useRef(null);
+  const codeImport = useConDatImport({
+    open,
+    editors: {
+      tsx: { value: tsxCode, set: setTsxCode, original: DEFAULT_HATCH_CODE, inputId: 'd5HatchCodeInput' },
+      javascript: { value: javascriptCode, set: setJavaScriptCode, original: DEFAULT_JAVASCRIPT_HATCH_CODE, inputId: 'd5JavaScriptHatchCodeInput' },
+      java: { value: javaCode, set: setJavaCode, original: DEFAULT_JAVA_HATCH_CODE, inputId: 'd5JavaHatchCodeInput' },
+      html: { value: htmlCode, set: setHtmlCode, original: DEFAULT_HTML_HATCH_CODE, inputId: 'd5HtmlHatchCodeInput' },
+      css: { value: cssCode, set: setCssCode, original: DEFAULT_CSS_HATCH_CODE, inputId: 'd5CssHatchCodeInput' },
+      python: { value: pythonCode, set: setPythonCode, original: DEFAULT_PYTHON_HATCH_CODE, inputId: 'd5PythonHatchCodeInput' },
+    },
+    onApplied: language => {
+      if (language === 'python') { pythonRunRef.current?.cancel(); pythonRunRef.current = null; setPythonRunning(false); setPythonTerminalOpen(false); setPythonOutput([]); }
+    },
+  });
 
   const [runEntry, setRunEntry] = useState(() => getRunCommand());
   const [runToken, setRunToken] = useState(() => getRunToken());
@@ -1043,8 +1059,9 @@ function HatchCodeEditor({ open, onClose }) {
           </div>
 
           <div id="d5HatchCodeGrid" className="hatch-code-grid-scroll">
-            <HashcodCommandPane onNavigate={navigateCommand} />
+            <HashcodCommandPane onNavigate={navigateCommand} onCodeImport={codeImport.importCode} />
             <CodePane
+              key={`tsx-${codeImport.epochs.tsx || 0}`}
               paneKey="tsx"
               inputId="d5HatchCodeInput"
               copyId="d5HatchCopy"
@@ -1058,6 +1075,7 @@ function HatchCodeEditor({ open, onClose }) {
             />
 
             <CodePane
+              key={`javascript-${codeImport.epochs.javascript || 0}`}
               paneKey="javascript"
               inputId="d5JavaScriptHatchCodeInput"
               copyId="d5JavaScriptHatchCopy"
@@ -1071,6 +1089,7 @@ function HatchCodeEditor({ open, onClose }) {
             />
 
             <CodePane
+              key={`css-${codeImport.epochs.css || 0}`}
               paneKey="css"
               inputId="d5CssHatchCodeInput"
               copyId="d5CssHatchCopy"
@@ -1097,6 +1116,7 @@ function HatchCodeEditor({ open, onClose }) {
             />
 
             <CodePane
+              key={`java-${codeImport.epochs.java || 0}`}
               paneKey="java"
               inputId="d5JavaHatchCodeInput"
               copyId="d5JavaHatchCopy"
@@ -1110,6 +1130,7 @@ function HatchCodeEditor({ open, onClose }) {
             />
 
             <CodePane
+              key={`html-${codeImport.epochs.html || 0}`}
               paneKey="html"
               inputId="d5HtmlHatchCodeInput"
               copyId="d5HtmlHatchCopy"
@@ -1127,6 +1148,7 @@ function HatchCodeEditor({ open, onClose }) {
             />
 
             <CodePane
+              key={`python-${codeImport.epochs.python || 0}`}
               paneKey="python"
               inputId="d5PythonHatchCodeInput"
               copyId="d5PythonHatchCopy"
@@ -1162,6 +1184,7 @@ function HatchCodeEditor({ open, onClose }) {
             />
             <ExtraLanguageTablets tablets={EXTRA_LANGUAGE_TABLETS} />
           </div>
+          {codeImport.confirmation && <ConDatConfirmation data={codeImport.confirmation} onConfirm={codeImport.confirm} onCancel={codeImport.cancel} />}
         </motion.div>
       </motion.div>
     </AnimatePresence>,

@@ -1,6 +1,6 @@
 # NabyScape floating island
 
-The platform includes a top-centered NabyScape browser adaptation, pinned to BillyNabil/nabyscape `7efdbdbe1b1672e8a2fd14366b07ce150530f418`, under MIT. Original copyright/license and the C# source references for the ported algorithms are retained in `third_party/nabyscape/`; the original logo is included locally. See that directory's README for precise provenance.
+The platform includes a top-centered NabyScape browser adaptation, pinned to BillyNabil/nabyscape `7efdbdbe1b1672e8a2fd14366b07ce150530f418`, under MIT. Original copyright/license and the C# source references for the ported algorithms are retained in `third_party/nabyscape/`; the upstream logo is retained locally for provenance. The visible header uses the official Hashcod platform icon (`/favicon.svg`), **Hashcod** in bold and Codespace at normal weight; dark-theme accents are white. See that directory's README for precise provenance.
 
 ## User behavior
 
@@ -11,7 +11,7 @@ The compact island expands on click and remains visible while users work in the 
 - Focus/timer/stopwatch: separate saved sessions; absolute deadlines recover through hidden tabs, sleep and reload. Completion reports in the island, without blocking alerts or automatically starting another session. A browser wall-clock anchor replaces the Windows-specific steady uptime source for stopwatch recovery.
 - Notes/tasks: local per-account storage, Markdown export, task completion/removal. No notes are sent to a server. The limits are 50,000 note characters and 100 tasks of up to 500 characters. Local storage can be cleared or denied by the browser; failures are reported and in-memory editing remains available. Cross-tab edits use the browser's last saved snapshot and are not a collaborative editor.
 - Utilities: calendar/clock, explicit tracking-parameter cleanup and copy, and Screen Wake Lock where supported. Wake lock is requested only on the user's explicit click, released on unmount and when the browser revokes it, and depends on the visible tab.
-- Settings: original black/green theme or light theme, position reset, existing Control IA connector, upstream app link and explicit two-step local-data reset. The IA connector does not add a new chat model or obtain additional privileges.
+- Settings: black/white theme or light theme, position reset, existing Control IA connector, upstream app link and explicit two-step local-data reset. The IA connector does not add a new chat model or obtain additional privileges.
 
 ## Access and resources
 

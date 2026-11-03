@@ -11,8 +11,9 @@ export default function HashcodCommandPane({ onNavigate, onCodeImport }) {
   const [source, setSource] = useState(''), [busy, setBusy] = useState(false), [suggesting, setSuggesting] = useState(false);
   const [selected, setSelected] = useState(0), [history, setHistory] = useState([]), [cursor, setCursor] = useState(-1);
   const [identityNotice, setIdentityNotice] = useState('');
+  const [importLanguages, setImportLanguages] = useState({});
   const [importLanguage, setImportLanguage] = useState(''), [inputError, setInputError] = useState('');
-  const blockMode = /^\s*con\.dat\b/i.test(source);
+  const blockMode = /^\s*(?:con\.dat|st-net)\b/i.test(source);
   const parsed = useMemo(() => {
     if (!source.trim()) return { ast: null, error: '' };
     try { return { ast: parseHashcodCommand(source), error: '' }; }
@@ -23,12 +24,15 @@ export default function HashcodCommandPane({ onNavigate, onCodeImport }) {
   const active = Math.min(selected, Math.max(0, suggestions.length - 1));
   const definition = parsed.ast && COMMANDS.find(command => command.id === parsed.ast.id);
   const importArgs = parsed.ast?.id === 'import' ? parsed.ast.args : null;
+  const batchArgs = parsed.ast?.id === 'stnet' ? parsed.ast.args : null;
+  const batchTargets = batchArgs?.items.map((item, index) => importLanguages[index] || item.language);
+  const batchReady = !batchArgs || batchArgs.items.every((item, index) => item.candidates.some(candidate => candidate.id === batchTargets[index])) && new Set(batchTargets).size === batchTargets.length;
   const requiresLanguage = Boolean(importArgs && !importArgs.language);
-  const canExecute = Boolean(parsed.ast && !inputError && (!requiresLanguage || importArgs.candidates.some(item => item.id === importLanguage)));
+  const canExecute = Boolean(parsed.ast && !inputError && batchReady && (!requiresLanguage || importArgs.candidates.some(item => item.id === importLanguage)));
 
   function discardIdentity(message) {
     running.current?.controller.abort(); running.current = null;
-    setBusy(false); setHistory([]); setSource(''); setCursor(-1); setSuggesting(false); setImportLanguage(''); setInputError(''); setIdentityNotice(message);
+    setBusy(false); setHistory([]); setSource(''); setCursor(-1); setSuggesting(false); setImportLanguage(''); setImportLanguages({}); setInputError(''); setIdentityNotice(message);
   }
 
   async function verifyIdentity() {
@@ -59,7 +63,7 @@ export default function HashcodCommandPane({ onNavigate, onCodeImport }) {
 
   function change(value, suggest = true) {
     if (value.length > MAX_COMMAND_SOURCE_LENGTH) { setInputError('El código supera el límite permitido. No se pegó ni se recortó el contenido.'); return; }
-    setSource(value); setInputError(''); setImportLanguage(''); setSelected(0); setSuggesting(suggest); setCursor(-1);
+    setSource(value); setInputError(''); setImportLanguage(''); setImportLanguages({}); setSelected(0); setSuggesting(suggest); setCursor(-1);
   }
   function paste(event) {
     const value = event.clipboardData?.getData('text/plain');
@@ -74,9 +78,9 @@ export default function HashcodCommandPane({ onNavigate, onCodeImport }) {
     event?.preventDefault(); if (!canExecute || running.current) return;
     const request = { id: ++nextId.current, controller: new AbortController() }; running.current = request;
     setBusy(true); setSuggesting(false); setCursor(-1); setIdentityNotice('');
-    setHistory(current => [{ id: request.id, command: source.trim(), display: importArgs ? `con.dat { … } · ${importArgs.code.length} caracteres` : source.trim(), state: 'running', title: 'Ejecutando…', lines: [] }, ...current].slice(0, 20));
+    setHistory(current => [{ id: request.id, command: source.trim(), display: batchArgs ? `st-net ( … ) · ${batchArgs.items.length} fragmentos` : importArgs ? `con.dat { … } · ${importArgs.code.length} caracteres` : source.trim(), state: 'running', title: 'Ejecutando…', lines: [] }, ...current].slice(0, 20));
     try {
-      const result = await executeHashcodCommand(parsed.ast, { signal: request.controller.signal, ...(importLanguage ? { language: importLanguage } : {}) });
+      const result = await executeHashcodCommand(parsed.ast, { signal: request.controller.signal, languages: importLanguages, ...(importLanguage ? { language: importLanguage } : {}) });
       if (!alive.current || running.current !== request || request.controller.signal.aborted) return;
       if (result.ownerId && owner.current !== undefined && result.ownerId !== owner.current) {
         discardIdentity('La sesión cambió. Vuelve a ejecutar la consulta.'); void verifyIdentity(); return;
@@ -120,17 +124,19 @@ export default function HashcodCommandPane({ onNavigate, onCodeImport }) {
       {identityNotice && <p className="hcc-identity" role="status">{identityNotice}</p>}
       <form className="hcc-form" onSubmit={execute}>
         <label htmlFor={`${id}-input`} className="hcc-input-label">Escribe un comando de Hashcod</label>
-        <div className={`hcc-command-row${blockMode ? ' hcc-command-row--code' : ''}`}><div className="hcc-input-wrap"><ChevronRight size={17} aria-hidden="true" /><textarea ref={input} id={`${id}-input`} value={source} onChange={event => change(event.target.value)} onPaste={paste} onFocus={() => setSuggesting(true)} onBlur={() => setSuggesting(false)} onKeyDown={keyboard} maxLength={MAX_COMMAND_SOURCE_LENGTH} rows={blockMode ? 5 : 1} placeholder="hashcod ayuda o con.dat { código }" disabled={busy} autoFocus autoComplete="off" autoCapitalize="off" spellCheck={false} role="combobox" aria-autocomplete="list" aria-expanded={optionsOpen} aria-controls={optionsOpen ? `${id}-options` : undefined} aria-activedescendant={optionsOpen ? `${id}-option-${active}` : undefined} aria-describedby={`${id}-validation ${id}-keyboard`} aria-invalid={Boolean(inputError || source.trim() && parsed.error)} />
+        <div className={`hcc-command-row${blockMode ? ' hcc-command-row--code' : ''}`}><div className="hcc-input-wrap"><ChevronRight size={17} aria-hidden="true" /><textarea ref={input} id={`${id}-input`} value={source} onChange={event => change(event.target.value)} onPaste={paste} onFocus={() => setSuggesting(true)} onBlur={() => setSuggesting(false)} onKeyDown={keyboard} maxLength={MAX_COMMAND_SOURCE_LENGTH} rows={blockMode ? 5 : 1} placeholder="hashcod ayuda, con.dat { código } o st-net (...)" disabled={busy} autoFocus autoComplete="off" autoCapitalize="off" spellCheck={false} role="combobox" aria-autocomplete="list" aria-expanded={optionsOpen} aria-controls={optionsOpen ? `${id}-options` : undefined} aria-activedescendant={optionsOpen ? `${id}-option-${active}` : undefined} aria-describedby={`${id}-validation ${id}-keyboard`} aria-invalid={Boolean(inputError || source.trim() && parsed.error)} />
           {optionsOpen && <ul id={`${id}-options`} role="listbox" className="hcc-suggestions" aria-label="Comandos sugeridos">{suggestions.map((option, index) => <li key={option.value} role="presentation"><button type="button" role="option" id={`${id}-option-${index}`} aria-selected={index === active} tabIndex={-1} onMouseDown={event => event.preventDefault()} onClick={() => choose(option)}><span>{option.label}</span><small>{option.description}</small></button></li>)}</ul>}
         </div>{busy ? <button type="button" className="hcc-run hcc-cancel" onClick={cancel}><Square size={13} />Cancelar</button> : <button type="submit" className="hcc-run" disabled={!canExecute}><Play size={13} />Ejecutar</button>}</div>
-        <div id={`${id}-validation`} className={`hcc-validation${inputError ? ' is-error' : parsed.ast ? ' is-valid' : source.trim() ? ' is-error' : ''}`} role="status">{inputError ? <span>{inputError}</span> : parsed.ast ? <><Check size={12} /><span>{importArgs?.reason || definition?.description || 'Comando válido.'}</span></> : <span>{parsed.error || 'Abre herramientas o consulta datos con los permisos de tu sesión.'}</span>}</div>
+        <div id={`${id}-validation`} className={`hcc-validation${inputError ? ' is-error' : parsed.ast ? ' is-valid' : source.trim() ? ' is-error' : ''}`} role="status">{inputError ? <span>{inputError}</span> : parsed.ast ? <><Check size={12} /><span>{batchArgs?.reason || importArgs?.reason || definition?.description || 'Comando válido.'}</span></> : <span>{parsed.error || 'Abre herramientas o consulta datos con los permisos de tu sesión.'}</span>}</div>
         {importArgs && <div className="hcc-import-target">{requiresLanguage ? <><label htmlFor={`${id}-language`}>Elige el bloque de destino</label><select id={`${id}-language`} value={importLanguage} onChange={event => setImportLanguage(event.target.value)} disabled={busy}><option value="">Selecciona un lenguaje…</option>{importArgs.candidates.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}</select></> : <span>Bloque de destino: <strong>{importArgs.candidates.find(item => item.id === importArgs.language)?.label || importArgs.language}</strong></span>}<small>{importArgs.code.length} caracteres · Se copia al editor; no se ejecuta.</small></div>}
-        {parsed.ast && Object.keys(parsed.ast.args).length > 0 && <details className="hcc-plan"><summary>{importArgs ? 'Vista previa del código' : 'Ver parámetros validados'}</summary><pre>{importArgs ? importArgs.code.slice(0, 700) + (importArgs.code.length > 700 ? '\n… Vista previa limitada; se enviará el código completo.' : '') : JSON.stringify(parsed.ast.args, null, 2)}</pre></details>}
-        <p id={`${id}-keyboard`} className="hcc-keyboard"><CornerDownLeft size={11} />{blockMode ? 'Enter añade una línea · Ctrl/⌘ + Enter envía al bloque' : 'Tab o Enter completa · Ctrl/⌘ + Enter ejecuta · ↑/↓ recupera historial'}</p>
+        {batchArgs && <div className="hcc-stnet-targets" aria-label="Fragmentos de la minired">{batchArgs.items.map((item, index) => <div className="hcc-import-target" key={index}><strong>Fragmento {index + 1}</strong>{!item.language ? <><label htmlFor={`${id}-language-${index}`}>Lenguaje del fragmento {index + 1}</label><select id={`${id}-language-${index}`} value={importLanguages[index] || ''} onChange={event => setImportLanguages(current => ({ ...current, [index]: event.target.value }))} disabled={busy}><option value="">Selecciona un lenguaje…</option>{item.candidates.map(candidate => <option key={candidate.id} value={candidate.id}>{candidate.label}</option>)}</select></> : <span>Bloque: {item.candidates.find(candidate => candidate.id === item.language)?.label}</span>}<small>{item.code.length} caracteres · No se ejecuta</small></div>)}{batchTargets.filter(Boolean).length !== new Set(batchTargets.filter(Boolean)).size && <p className="hcc-validation is-error">Usa un único fragmento por lenguaje.</p>}</div>}
+        {parsed.ast && Object.keys(parsed.ast.args).length > 0 && <details className="hcc-plan"><summary>{importArgs || batchArgs ? 'Vista previa del código' : 'Ver parámetros validados'}</summary><pre>{batchArgs ? batchArgs.items.map((item, index) => `Fragmento ${index + 1}\n${item.code.slice(0, 700)}${item.code.length > 700 ? '\n… Vista parcial' : ''}`).join('\n\n') : importArgs ? importArgs.code.slice(0, 700) + (importArgs.code.length > 700 ? '\n… Vista previa limitada; se enviará el código completo.' : '') : JSON.stringify(parsed.ast.args, null, 2)}</pre></details>}
+        <p id={`${id}-keyboard`} className="hcc-keyboard"><CornerDownLeft size={11} />{blockMode ? 'Enter añade una línea · Ctrl/⌘ + Enter prepara los bloques · st-net: separa con ; en una línea independiente' : 'Tab o Enter completa · Ctrl/⌘ + Enter ejecuta · ↑/↓ recupera historial'}</p>
       </form>
-      <div className="hcc-examples" aria-label="Ejemplos de comandos">{COMMAND_EXAMPLES.slice(0, 6).map(example => <button type="button" key={example} disabled={busy} onClick={() => { change(example, false); input.current?.focus(); }}>{/^\s*con\.dat\b/i.test(example) ? 'con.dat { código }' : example}</button>)}</div>
+      <div className="hcc-examples" aria-label="Ejemplos de comandos">{COMMAND_EXAMPLES.map(example => <button type="button" key={example} disabled={busy} onClick={() => { change(example, false); input.current?.focus(); }}>{/^\s*con\.dat\b/i.test(example) ? 'con.dat { código }' : /^\s*st-net\b/i.test(example) ? 'st-net ( código ; código )' : example}</button>)}</div>
       <div className="hcc-results" role="log" aria-label="Resultados de comandos" aria-live="polite" aria-relevant="additions text">{!history.length && <p className="hcc-empty">El historial permanece solo en esta ventana. Los resultados aparecen al ejecutar un comando.</p>}{history.map(record => <article className={`hcc-record hcc-record--${record.state}`} key={record.id}><div className="hcc-record-command"><code>{record.display || record.command}</code>{record.state === 'running' ? <LoaderCircle className="hcc-spin" size={13} aria-label="En ejecución" /> : record.state === 'done' ? <Check size={13} aria-label="Completado" /> : null}</div><strong>{record.title}</strong>{record.lines.length > 0 && <pre>{record.lines.join('\n')}</pre>}</article>)}</div>
       <details className="hcc-reference"><summary>Comandos disponibles</summary><ul>{COMMANDS.map(command => <li key={command.id}><code>{command.syntax}</code><span>{command.description}</span></li>)}</ul></details>
     </div>
   </section>;
 }
+

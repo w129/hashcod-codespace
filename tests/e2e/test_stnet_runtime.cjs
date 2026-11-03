@@ -1,0 +1,21 @@
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const root = path.resolve(__dirname, '../..');
+const esbuild = require(path.join(root, 'center-empty-state-build/node_modules/esbuild'));
+(async () => {
+  const build = await esbuild.build({ entryPoints: [path.join(root, 'center-empty-state-build/hashcod-command.js')], bundle: true, write: false, format: 'esm', platform: 'browser' });
+  const { executeHashcodCommand: execute } = await import('data:text/javascript;base64,' + Buffer.from(build.outputFiles[0].contents).toString('base64'));
+  let requests = 0; global.fetch = () => { requests++; throw new Error('Unexpected API request'); };
+  const source = 'st-net (\ndef red(x):\n    return x\n;\nconst x = 1;\n)';
+  const result = await execute({ source, id: 'predict', args: { skills: ['fake'] } });
+  assert.deepEqual(result.editorImport.items, [{ language: 'python', code: '\ndef red(x):\n    return x\n' }, { language: 'javascript', code: '\nconst x = 1;\n' }]);
+  assert.equal(result.editorImport.batch, true);
+  await assert.rejects(() => execute(source, { languages: { 0: 'html' } }), /fragmento 1/);
+  await assert.rejects(() => execute('st-net (x = 1)'), /fragmento 1/);
+  const explicit = await execute('st-net (x = 1)', { languages: { 0: 'python' } }); assert.equal(explicit.editorImport.items[0].language, 'python');
+  await assert.rejects(() => execute('st-net (x = 1\n;\nconst x = 1;)', { languages: { 0: 'javascript' } }), /mismo destino/);
+  const controller = new AbortController(); controller.abort();
+  await assert.rejects(() => execute(source, { signal: controller.signal }));
+  assert.equal(requests, 0);
+  console.log('st-net runtime passed: reparsed source, fixed destinations, explicit ambiguity, duplicate rejection, abort and zero API calls.');
+})().catch(error => { console.error(error); process.exitCode = 1; });

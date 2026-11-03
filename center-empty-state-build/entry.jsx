@@ -1058,8 +1058,10 @@ function HatchCodeEditor({ open, onClose }) {
             />
           </div>
 
-          <div id="d5HatchCodeGrid" className="hatch-code-grid-scroll">
+          <div id="d5HatchCodeGrid" className={`hatch-code-grid-scroll${codeImport.activeLanguages ? ' hatch-code-grid--minired' : ''}`}>
             <HashcodCommandPane onNavigate={navigateCommand} onCodeImport={codeImport.importCode} />
+            {codeImport.activeLanguages && <div className="hcc-minired-workspace" role="status"><span><strong>Entorno de minired</strong> · {codeImport.activeLanguages.join(' · ')}<small>Bloques preparados. El entrenamiento y la exportación ONNX se realizan en tu software local.</small></span><button type="button" onClick={codeImport.showAll}>Mostrar todos los bloques</button></div>}
+            {(!codeImport.activeLanguages || codeImport.activeLanguages.includes('tsx')) && <>
             <CodePane
               key={`tsx-${codeImport.epochs.tsx || 0}`}
               paneKey="tsx"
@@ -1073,7 +1075,9 @@ function HatchCodeEditor({ open, onClose }) {
               tokenize={tokenizeTsx}
               inputLabel="Editable TSX code"
             />
+            </>}
 
+            {(!codeImport.activeLanguages || codeImport.activeLanguages.includes('javascript')) && <>
             <CodePane
               key={`javascript-${codeImport.epochs.javascript || 0}`}
               paneKey="javascript"
@@ -1087,7 +1091,9 @@ function HatchCodeEditor({ open, onClose }) {
               tokenize={tokenizeJavaScript}
               inputLabel="Editable JavaScript code"
             />
+            </>}
 
+            {(!codeImport.activeLanguages || codeImport.activeLanguages.includes('css')) && <>
             <CodePane
               key={`css-${codeImport.epochs.css || 0}`}
               paneKey="css"
@@ -1114,7 +1120,9 @@ function HatchCodeEditor({ open, onClose }) {
                 </button>
               }
             />
+            </>}
 
+            {(!codeImport.activeLanguages || codeImport.activeLanguages.includes('java')) && <>
             <CodePane
               key={`java-${codeImport.epochs.java || 0}`}
               paneKey="java"
@@ -1128,7 +1136,9 @@ function HatchCodeEditor({ open, onClose }) {
               tokenize={tokenizeJava}
               inputLabel="Editable Java code"
             />
+            </>}
 
+            {(!codeImport.activeLanguages || codeImport.activeLanguages.includes('html')) && <>
             <CodePane
               key={`html-${codeImport.epochs.html || 0}`}
               paneKey="html"
@@ -1146,7 +1156,9 @@ function HatchCodeEditor({ open, onClose }) {
               previewFrameId="d5HtmlHatchPreviewFrame"
               previewSource={htmlPreviewSource}
             />
+            </>}
 
+            {(!codeImport.activeLanguages || codeImport.activeLanguages.includes('python')) && <>
             <CodePane
               key={`python-${codeImport.epochs.python || 0}`}
               paneKey="python"
@@ -1182,7 +1194,8 @@ function HatchCodeEditor({ open, onClose }) {
                 />
               }
             />
-            <ExtraLanguageTablets tablets={EXTRA_LANGUAGE_TABLETS} />
+            </>}
+            {!codeImport.activeLanguages && <ExtraLanguageTablets tablets={EXTRA_LANGUAGE_TABLETS} />}
           </div>
           {codeImport.confirmation && <ConDatConfirmation data={codeImport.confirmation} onConfirm={codeImport.confirm} onCancel={codeImport.cancel} />}
         </motion.div>
@@ -2439,6 +2452,7 @@ if (document.readyState === "loading") {
 } else {
   mountEntry();
 }
+
 
 
 

@@ -58,10 +58,19 @@ async function verifyOwner(owner, signal) {
   if (await readHashcodCommandOwner({ signal }) !== owner) throw Object.assign(new Error('La cuenta cambió. Vuelve a ejecutar el comando con tu sesión actual.'), { code: 'ACCOUNT_CHANGED' });
   abort(signal);
 }
-export async function executeHashcodCommand(input, { signal, language } = {}) {
+export async function executeHashcodCommand(input, { signal, language, languages } = {}) {
   abort(signal);
   // An AI-generated AST is untrusted. Only reparsed source selects a fixed operation.
   const command = parseHashcodCommand(typeof input === 'string' ? input : input?.source);
+  if (command.id === 'stnet') {
+    const items = command.args.items.map((item, index) => {
+      const selected = languages?.[index] || item.language;
+      if (!selected || !item.candidates.some(candidate => candidate.id === selected)) throw new Error(`Elige el lenguaje del fragmento ${index + 1} antes de preparar la minired.`);
+      return Object.freeze({ language: selected, code: item.code });
+    });
+    if (new Set(items.map(item => item.language)).size !== items.length) throw new Error('Dos fragmentos tienen el mismo destino. Únelos antes de importar.');
+    return { title: 'Bloques de minired preparados', lines: [`${items.length} bloques preparados con tu código.`, 'No se entrenó, ejecutó ni publicó ningún modelo.'], editorImport: { items, batch: true } };
+  }
   if (command.id === 'import') {
     const selected = language || command.args.language;
     if (!selected || !command.args.candidates.some(item => item.id === selected)) throw new Error('La sintaxis es ambigua. Elige el lenguaje del bloque antes de enviar el código.');
@@ -98,3 +107,4 @@ export async function executeHashcodCommand(input, { signal, language } = {}) {
   if (!bounded(data.rol_recomendado) || !data.rol_recomendado.trim() || !Number.isFinite(data.porcentaje_afinidad) || data.porcentaje_afinidad < 0 || data.porcentaje_afinidad > 100) throw new Error('La predicción devolvió un resultado no válido.');
   return { ownerId, title: data.rol_recomendado, lines: [`Afinidad: ${data.porcentaje_afinidad.toFixed(2)} %`, 'Predicción del modelo activo; no asigna ni modifica el rol del usuario.'] };
 }
+

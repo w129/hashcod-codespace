@@ -66,3 +66,27 @@ Detection is heuristic, not compilation. Ambiguous snippets require an explicit 
 Implementation: `condat-language.js` parses/detects; the normal runtime reparses source and validates the fixed destination; `useConDatImport.js` applies confirmed writes, and `ConDatConfirmation.jsx` presents the replacement dialog. Browser import history keeps at most 20 bounded sources while mounted. The light theme is retained.
 
 Verification: `test_condat_language.cjs` covers syntax, literal preservation, limits, ambiguity, unsupported syntax and pathological input cost. `test_condat_browser.cjs` uses the real parser/runtime/Pane with an explicit parent callback fixture. `test_condat_integration.cjs` exercises the compiled whole workspace and actual six editor states, overwrite cancellation/confirmation, HTML/CSS preview reset, persistence/reload and mobile. These checks do not execute a Windows installer or validate every possible programming syntax.
+
+
+## Minired code workspace with st-net
+
+```text
+st-net (
+import numpy as np
+
+def red(x):
+    return np.maximum(x, 0)
+;
+const skills = ["python", "docker"];
+)
+```
+
+`st-net (...)` prepares the existing language panes for the code supplied by the user. Place the separator `;` **on its own line** between fragments. Ordinary statement semicolons on code lines remain in that fragment. Semicolons inside strings, template literals, regex literals, docstrings and comments are preserved. A standalone semicolon outside those literals/comments is reserved as the fragment delimiter; move ordinary empty statements onto a code line if needed. This explicit convention avoids guessing where one program ends and another begins.
+
+Each fragment is detected using the same bounded heuristic as `con.dat`. Ambiguous fragments each get a destination selector. Use at most six fragments, one per supported language, and at most 64 KiB UTF-8 for the complete inner source (66,560 UTF-16 units for the complete command). Duplicate destinations, empty fragments and recognized unsupported languages are rejected before any editor changes. Source within each fragment is retained, including whitespace around its separator.
+
+Execution validates every fragment first and prepares the selected panes together. Existing customized drafts trigger one confirmation for the entire batch. Cancel, abort or a draft modified while confirming leaves the batch unapplied. On success, only the corresponding code panes are shown in the minired workspace; **Mostrar todos los bloques** restores the other panes and their existing drafts. Closing the workspace also resets this temporary filter. HTML/CSS preview and Python run safeguards from `con.dat` apply to batches too.
+
+This command organizes source code; it does not infer a complete neural architecture, install Python dependencies, train a model, produce `minired.onnx` / `metadata.json`, or upload artifacts to the factory. Training and ONNX export remain part of the user's local minired software; the existing factory receives that package. No API or backend endpoint is added.
+
+Verification: `test_stnet_language.cjs` covers parsing, literal/source preservation, separator conventions, limits, duplicate destinations and suggestions. `test_stnet_runtime.cjs` checks source reparsing, fixed destinations, cancellation and absence of network calls. `test_stnet_integration.cjs` runs the compiled full workspace in Chromium against explicit identity/plan fixtures and checks real editor routing, the active-pane filter, show-all, batch confirmation/cancel/stale-draft guard, HTML/CSS preview reset, ambiguous destination choices, persistence after reload, mobile and absence of API writes. Existing `con.dat` grammar/UI/full-workspace and ordinary Hashcod grammar tests remain regression checks. Native Windows installer execution and live model training are not verified by these tests.

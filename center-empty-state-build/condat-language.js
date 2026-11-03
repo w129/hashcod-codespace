@@ -11,7 +11,7 @@ function choices(ids) { return Object.freeze(CONDAT_LANGUAGES.filter(item => ids
 function result(code, language, ids, reason) { return Object.freeze({ code, language, candidates: choices(ids), reason }); }
 
 // Keep newlines/positions but hide comments, quoted strings, templates and likely JS regex literals.
-function structuralCode(code) {
+export function structuralCode(code) {
   const out = code.split(''); let i = 0, lineStart = 0;
   const blank = (start, end) => {
     for (let n = start; n < end; n++) {
@@ -172,3 +172,4 @@ export function parseConDat(source) {
   if (/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(code)) fail('El bloque contiene caracteres de control no admitidos.');
   return detect(code);
 }
+

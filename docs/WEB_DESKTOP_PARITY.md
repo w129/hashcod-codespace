@@ -226,3 +226,8 @@ The canonical Hatch/Hashcod Command editor now includes a bounded browser DSL wi
 ### con.dat editor import
 
 The canonical Command source and generated frontend bundle include `con.dat { code }` routing to the same six browser code panes. Desktop payload copying already includes these modules. Detection, ambiguity selection, overwrite confirmation and preview reset use the shared frontend; no platform-specific backend or native command executor was added. Chromium integration is verified; native Windows installer execution remains unverified.
+
+### st-net code workspace
+
+The shared Command runtime now includes `st-net (...)` batch code routing, with standalone-line semicolon separators, per-fragment language resolution, one overwrite confirmation and a temporary active-pane filter. Desktop packaging consumes these canonical frontend modules and the generated bundle through its existing source-copy workflow. Full Chromium integration uses local loopback HTTP; native Windows installer execution remains unverified. This prepares source panes and does not train or export a minired model.
+

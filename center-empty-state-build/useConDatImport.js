@@ -5,15 +5,21 @@ export default function useConDatImport({ open, editors, onApplied }) {
   const bindings = useRef(editors), applied = useRef(onApplied), pending = useRef(null);
   bindings.current = editors; applied.current = onApplied;
   const [confirmation, setConfirmation] = useState(null), [epochs, setEpochs] = useState({});
+  const [activeLanguages, setActiveLanguages] = useState(null);
 
-  function apply(data) {
-    const editor = bindings.current[data.language];
-    editor.set(data.code);
-    // Remount HTML in source mode before new HTML or linked CSS can reach a live preview.
-    setEpochs(current => ({ ...current, [data.language]: (current[data.language] || 0) + 1, ...(data.language === 'css' ? { html: (current.html || 0) + 1 } : {}) }));
-    applied.current?.(data.language);
+  function apply(task) {
+    // React batches all setters: validate every destination before any write.
+    for (const item of task.items) bindings.current[item.language].set(item.code);
+    setEpochs(current => {
+      const next = { ...current }, changed = new Set(task.items.map(item => item.language));
+      if (changed.has('css')) changed.add('html');
+      for (const language of changed) next[language] = (current[language] || 0) + 1;
+      return next;
+    });
+    setActiveLanguages(task.batch ? task.items.map(item => item.language) : null);
+    for (const item of task.items) applied.current?.(item.language);
     requestAnimationFrame(() => {
-      const node = document.getElementById(editor.inputId);
+      const editor = bindings.current[task.items[0].language], node = document.getElementById(editor.inputId);
       node?.focus({ preventScroll: true }); node?.scrollIntoView({ block: 'nearest' });
     });
   }
@@ -23,27 +29,38 @@ export default function useConDatImport({ open, editors, onApplied }) {
     pending.current = null; task.signal?.removeEventListener('abort', task.onAbort);
     if (notify) setConfirmation(null);
     if (!accept || task.signal?.aborted) { task.resolve(false); return; }
-    if (bindings.current[task.language].value !== task.previous) { task.reject(new Error('El bloque cambió mientras confirmabas. Vuelve a importar el código.')); return; }
+    if (task.items.some(item => bindings.current[item.language].value !== item.previous)) {
+      task.reject(new Error('Un bloque cambió mientras confirmabas. Vuelve a importar el código.')); return;
+    }
     apply(task); task.resolve(true);
   }
 
-  useEffect(() => { if (!open) settle(false); }, [open]);
+  useEffect(() => { if (!open) { settle(false); setActiveLanguages(null); } }, [open]);
   useEffect(() => () => settle(false, false), []);
 
   function importCode(data, { signal } = {}) {
-    const language = CONDAT_LANGUAGES.find(item => item.id === data?.language);
-    if (!language || typeof data.code !== 'string' || !data.code.trim() || data.code.includes('\0') || new TextEncoder().encode(data.code).length > CONDAT_MAX_CODE_BYTES || !bindings.current[language.id]) throw new Error('El código o el bloque de destino no son válidos.');
+    const values = data?.batch === true ? data.items : [data];
+    if (!Array.isArray(values) || !values.length || values.length > CONDAT_LANGUAGES.length) throw new Error('El lote de código no es válido.');
+    let bytes = 0;
+    const items = values.map(value => {
+      const language = CONDAT_LANGUAGES.find(item => item.id === value?.language);
+      if (!language || typeof value.code !== 'string' || !value.code.trim() || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value.code) || !bindings.current[language.id]) throw new Error('El código o el bloque de destino no son válidos.');
+      bytes += new TextEncoder().encode(value.code).length;
+      return { language: language.id, label: language.label, code: value.code, previous: bindings.current[language.id].value };
+    });
+    if (bytes > CONDAT_MAX_CODE_BYTES || new Set(items.map(item => item.language)).size !== items.length) throw new Error('Usa hasta 64 KiB en total y un fragmento por lenguaje.');
     if (signal?.aborted || !open) return Promise.resolve(false);
     settle(false);
-    const editor = bindings.current[language.id];
-    if (!editor.value.trim() || editor.value === editor.original || editor.value === data.code) { apply(data); return Promise.resolve(true); }
+    const taskData = { items, batch: data?.batch === true };
+    const drafts = items.filter(item => item.previous.trim() && item.previous !== bindings.current[item.language].original && item.previous !== item.code);
+    if (!drafts.length) { apply(taskData); return Promise.resolve(true); }
     return new Promise((resolve, reject) => {
-      const task = { language: language.id, label: language.label, code: data.code, previous: editor.value, signal, resolve, reject, onAbort: () => settle(false) };
+      const task = { ...taskData, signal, resolve, reject, onAbort: () => settle(false) };
       pending.current = task;
       signal?.addEventListener('abort', task.onAbort, { once: true });
       if (signal?.aborted) settle(false);
-      else setConfirmation({ label: language.label, code: data.code });
+      else setConfirmation({ label: drafts.map(item => item.label).join(', '), batch: task.batch, count: drafts.length, code: items.map(item => task.batch ? `--- ${item.label} ---\n${item.code}` : item.code).join('\n\n') });
     });
   }
-  return { importCode, epochs, confirmation, confirm: () => settle(true), cancel: () => settle(false) };
+  return { importCode, epochs, activeLanguages, showAll: () => setActiveLanguages(null), confirmation, confirm: () => settle(true), cancel: () => settle(false) };
 }

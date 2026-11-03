@@ -3,6 +3,7 @@ import AiAccessPanel from './AiAccessPanel';
 import { createPortal } from 'react-dom';
 import HashcodLogo from './HashcodLogo';
 import AuthFaq from './AuthFaq';
+import GuestTicketIcon from './GuestTicketIcon';
 import { openAdminKeyDialog } from './AdminKeyDialog';
 import { KeyFileDrop, TwoKeyFilesPanel } from './PqKeyUpload';
 import './platform-auth.css';
@@ -113,7 +114,7 @@ export default function AuthScreen({ providers, available = true, recovery = fal
   const [turnstileStatus, setTurnstileStatus] = useState(turnstileRequired ? 'loading' : 'off');
   const turnstileHost = useRef(null), turnstileWidget = useRef(null);
   useEffect(() => {
-    if (!turnstileRequired || mode === 'ai' || loginMethod === 'key') return;
+    if (!turnstileRequired || mode === 'ai') return;
     let live = true;
     loadTurnstileEngine().then(() => {
       if (!live || !turnstileHost.current || turnstileWidget.current !== null) return;
@@ -125,7 +126,11 @@ export default function AuthScreen({ providers, available = true, recovery = fal
       });
       if (live) setTurnstileStatus(s => (s === 'loading' ? 'pending' : s));
     }).catch(e => { if (live) setTurnstileStatus('error'); if (live) setError(e?.message || 'No se pudo cargar la verificación de Cloudflare.'); });
-    return () => { live = false; };
+    return () => {
+      live = false;
+      if (turnstileWidget.current !== null) { try { window.turnstile?.remove(turnstileWidget.current); } catch { /* provider already removed it */ } turnstileWidget.current = null; }
+      setTurnstileToken('');
+    };
   }, [turnstileRequired, mode, loginMethod]);
   // Safety net: if the widget's own callback is ever missed (a re-render mid-flight, a timing edge case),
   // this notices Cloudflare already succeeded and un-sticks the submit button instead of leaving it
@@ -198,6 +203,17 @@ export default function AuthScreen({ providers, available = true, recovery = fal
     if (!ok) return data?.error || 'No se pudo conectar con el servicio de cuentas. Intenta de nuevo.';
     if (data.signedIn) { setNotice('Entrando…'); window.location.reload(); return ''; }
     goLogin(); return '';
+  }
+
+  async function enterGuest() {
+    if (busy) return;
+    const token = currentTurnstileToken();
+    if (turnstileRequired && !token) return setError('Completa la verificación de Cloudflare antes de entrar como invitado.');
+    setBusy(true); setError(''); setNotice('Abriendo tu acceso de invitado…');
+    const { ok, data } = await call({ action: 'guest', turnstileToken: token });
+    if (ok && data.signedIn && data.guest?.active) { window.location.reload(); return; }
+    setBusy(false); setNotice(''); resetTurnstile();
+    setError(data?.error || 'No se pudo iniciar el acceso de invitado. Intenta de nuevo.');
   }
 
   async function submit(event) {
@@ -284,7 +300,7 @@ export default function AuthScreen({ providers, available = true, recovery = fal
           {!recover && !useKey && SOCIAL.some(p => providers?.[p.id]) && <div className="hau-or" role="separator"><span>o con tu correo</span></div>}
           {mode === 'login' && <div className="hau-method-tabs" role="group" aria-label="Forma de acceso">
             <button type="button" aria-pressed={loginMethod === 'password'} onClick={() => { if (!busy) { setLoginMethod('password'); setPrivateKey(null); setPrivateKeyName(''); setPrivateKeyError(''); setError(''); } }}>Correo y contraseña</button>
-            <button type="button" aria-pressed={loginMethod === 'key'} onClick={() => { if (!busy) { turnstileWidget.current = null; setLoginMethod('key'); setError(''); } }}>Clave privada</button>
+            <button type="button" aria-pressed={loginMethod === 'key'} onClick={() => { if (!busy) { setLoginMethod('key'); setError(''); } }}>Clave privada</button>
           </div>}
           {signup && <KeyFileDrop label="Invitación de DIKTATCART" hint="El archivo .json que te entregó DIKTATCART para crear tu cuenta." file={invitationName} error={invitationError} disabled={busy}
             onFile={(parsed, name, problem) => { setInvitation(parsed); setInvitationName(name); setInvitationError(problem); }} />}
@@ -304,8 +320,12 @@ export default function AuthScreen({ providers, available = true, recovery = fal
           <div className="hau-actions">
             <button className="hau-submit" type="submit" disabled={busy || (!recover && !useKey && turnstileRequired && !turnstileToken)}>{busy ? 'Un momento…' : recover ? 'Cambiar contraseña' : signup ? 'Crear cuenta' : 'Entrar'}</button>
             <a className="hau-wa" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="Escribir a DIKTATCART por WhatsApp" title="WhatsApp DIKTATCART"><WhatsAppMark /></a>
+            {mode === 'login' && <button type="button" className="hau-guest" onClick={enterGuest} disabled={busy} aria-label="Entrar como invitado · Pro por 3 días" title="Entrar como invitado · Pro por 3 días">
+              <GuestTicketIcon />
+            </button>}
           </div>
-          {!recover && !useKey && turnstileRequired && <div className="hau-turnstile">
+          {mode === 'login' && <p className="hau-guest-note">El ticket abre tu acceso de invitado con Hashcod Pro por 3 días. Conserva este navegador para volver a entrar.</p>}
+          {!recover && (!useKey || mode === 'login') && turnstileRequired && <div className="hau-turnstile">
             <div ref={turnstileHost} className="hau-turnstile-widget" />
             {turnstileStatus === 'loading' && <p className="hau-turnstile-hint">Cargando la verificación de seguridad…</p>}
             {turnstileStatus === 'error' && <p className="hau-turnstile-hint hau-turnstile-hint--error">No se pudo cargar la verificación. Recarga la página.</p>}
@@ -320,3 +340,4 @@ export default function AuthScreen({ providers, available = true, recovery = fal
     </section>
   </div>, document.body);
 }
+

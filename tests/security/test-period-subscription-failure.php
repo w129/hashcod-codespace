@@ -10,7 +10,7 @@ function hashcodAuthAdminKey(): string { return 'fixture-only'; }
 function hashcodAuthConfig(): array { return ['url'=>'https://fixture.invalid']; }
 function hashcodAuthAdmin(string $method,string $path,?array $body=null,int $timeout=5): array {
  if (in_array(getenv('SCENARIO'),['outage','edge'],true)) return ['status'=>503,'data'=>null];
- return ['status'=>200,'data'=>['id'=>'12345678-1234-4234-8234-123456789abc','app_metadata'=>in_array(getenv('SCENARIO'),['grant','stale'],true)?['hashcod_pro'=>['until'=>time()+3600]]:[]]];
+ return ['status'=>200,'data'=>['id'=>'12345678-1234-4234-8234-123456789abc','app_metadata'=>in_array(getenv('SCENARIO'),['grant','stale','guest'],true)?['hashcod_pro'=>['until'=>time()+3600]]:[]]];
 }
 PHPSTUB);
 file_put_contents($temp . '/platform-period-lib.php', <<<'PHPSTUB'
@@ -19,7 +19,7 @@ require_once __DIR__.'/platform-auth-lib.php';
 function platformPeriodData(): array { return ['token'=>'12345678-1234-4234-8234-123456789abc.'.str_repeat('a',64), 'proExpiresAt'=>getenv('SCENARIO')==='stale'?time()+3600:0]; }
 function hashcodAuthOk(): bool { return true; }
 function hashcodAuthRequired(): bool { return true; }
-function hashcodAuthSession(): array { return ['uid'=>'12345678-1234-4234-8234-123456789abc']; }
+function hashcodAuthSession(): array { return ['uid'=>'12345678-1234-4234-8234-123456789abc', 'guestUntil'=>getenv('SCENARIO')==='guest'?time()+600:0]; }
 function hashcodAuthTrialEnds() { return null; }
 function guestActive(): bool { return false; }
 function policyConsentGuard(): void {}
@@ -40,7 +40,7 @@ function mldsaSeal(array $data): string { return 'fixture-signed-cookie'; }
 function mldsaCookie(string $key,string $value,int $expires): void { $GLOBALS['cookieWrites']=($GLOBALS['cookieWrites']??0)+1; }
 PHPSTUB);
 try {
- foreach (['outage','free','grant','edge','malformed','stale'] as $scenario) {
+ foreach (['outage','free','grant','edge','malformed','stale','guest'] as $scenario) {
   putenv('SCENARIO='.$scenario);
   $result=shell_exec(escapeshellarg(PHP_BINARY).' '.escapeshellarg($temp.'/platform-period-api.php'));
   $data=json_decode((string)$result,true,512,JSON_THROW_ON_ERROR);
@@ -49,7 +49,9 @@ try {
   } else {
    if ($data['status']!==200 || $data['cookieWrites']!==1) throw new RuntimeException('Confirmed snapshot should update its cookie');
    if ($data['data']['subscription']['tier']!==($scenario==='free'?'free':'pro')) throw new RuntimeException('Wrong confirmed tier');
+   if($scenario==='guest' && ($data['data']['subscription']['expiresAt']>time()+600 || $data['data']['subscription']['trial']['active']!==false)) throw new RuntimeException('Guest cannot extend its deadline or get a free month');
   }
  }
  echo "PASS actual period API: unavailable/malformed verification returns 503 before cookie writes; confirmed free, account Pro and independent edge Pro remain correct.\n";
 } finally { foreach(glob($temp.'/*') as $file) unlink($file);rmdir($temp);putenv('SCENARIO'); }
+

@@ -7,6 +7,7 @@ declare(strict_types=1);
 define('HCS_LIBRARY_ONLY', true);
 require_once __DIR__ . '/hashcod-shared-cloud.php';
 require_once __DIR__ . '/platform-auth-lib.php';
+require_once __DIR__ . '/guest-account-lib.php';
 require_once __DIR__ . '/policy-consent-lib.php';
 require_once __DIR__ . '/platform-session-alert-lib.php';
 require_once __DIR__ . '/cloudflare-turnstile.php';
@@ -52,6 +53,8 @@ if ($method === 'GET' && $action === 'session') {
     $out = ['ok' => true, 'required' => hashcodAuthRequired(), 'signedIn' => $session !== null, 'email' => $session['email'] ?? null, 'userId' => $session['uid'] ?? null];
     // "Se accedió a tu cuenta desde otra ventana": each signed-in window remembers the newest login
     // time it has already seen (its own sessionStorage) and compares it against this on every poll.
+    $out['guest'] = ['active' => ($session['guestUntil'] ?? 0) > time(), 'expiresAt' => $session['guestUntil'] ?? 0];
+    $out['serverNow'] = time();
     if ($session !== null) $out['lastLoginAt'] = sessionAlertLatest($session['uid']);
     if ($out['required'] && !$out['signedIn']) {
         $settings = hashcodAuthSettings();
@@ -101,7 +104,21 @@ if ($method === 'GET' && $action === 'callback') {
 
 if ($method !== 'POST') hcsJson(['ok' => false, 'error' => 'Acción no válida.'], 400);
 
+if ($action === 'guest') {
+    policyConsentGuard();
+    hashcodAuthLimit('auth-guest', 20, 600);
+    if (cfTurnstileIsEnabled()) {
+        $token = is_string($body['turnstileToken'] ?? null) ? $body['turnstileToken'] : '';
+        if ($token === '' || empty(cfTurnstileVerify($token)['ok'])) hcsJson(['ok' => false, 'error' => 'Completa la verificación de Cloudflare antes de entrar como invitado.', 'turnstileFailed' => true], 403);
+    }
+    $guest = guestAccountEnter();
+    $status = $guest['status'] ?? 200;
+    unset($guest['status']);
+    hcsJson($guest, $status);
+}
+
 if ($action === 'logout') {
+    if ((hashcodAuthSession()['guestUntil'] ?? 0) > 0) mldsaCookie('hashcod_platform_period_v1', '', time() - 3600);
     hashcodAuthEnd();
     hcsJson(['ok' => true]);
 }
@@ -231,4 +248,5 @@ hashcodAuthStart($uid, $email, $user);
 hashcodAuthRecordLogin($uid, 'e');
 sessionAlertNote($uid);
 hcsJson(['ok' => true, 'signedIn' => true, 'email' => $email]);
+
 

@@ -239,3 +239,9 @@ The same canonical React island, ported timer/LRC logic, MIT notice and original
 ### Stable subscription startup
 
 Hosted and loopback runtimes use the shared subscription snapshot and server-rendered Pro/trial bootstrap. Unknown verification no longer becomes a free-role cookie or transient free layout; technical renewal is applied once complete and burst refreshes are coalesced. PHP status/provider boundaries and browser refresh/expiry/revocation tests use the same canonical source. No native installer execution or production database mutation was used. See `docs/SUBSCRIPTION_STABILITY.md`.
+
+
+
+### Three-day guest ticket
+
+The login ticket, guest account helper, bounded auth session and shared Pro status use the canonical root runtime/frontend. The existing desktop workflow copies the PHP helper and rebuilds the frontend. `GuestTicketIcon.jsx` inlines the exact Icons8 repository geometry because desktop deliberately excludes the full `icons8-library` catalogue. No separate desktop fork or runtime dependency is needed. When account login is enabled, guest entry requires the existing server-side Auth configuration/connectivity and otherwise reports an unavailable-service error; an offline desktop with login disabled retains its current flow. See `GUEST_ACCESS.md` for boundaries and verification. Native Windows installer execution remains unverified in this session.

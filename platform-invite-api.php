@@ -22,7 +22,7 @@ if (empty($rate['allowed'])) hcsJson(['ok' => false, 'error' => 'Demasiados inte
 
 if ($action === 'create') {
     policyConsentGuard();
-    if (!platformPeriodActive() || !platformProActive()) {
+    if ((hashcodAuthSession()['guestUntil'] ?? 0) > 0 || !platformPeriodActive() || !platformProActive()) {
         hcsJson(['ok' => false, 'error' => 'Solo las cuentas con Hashcod Pro activo pueden invitar.'], 403);
     }
     $owner = (string)(platformPeriodData()['token'] ?? '');
@@ -36,3 +36,4 @@ $code = is_string($body['code'] ?? null) ? $body['code'] : '';
 if (!inviteRedeem($code)) hcsJson(['ok' => false, 'error' => 'Esta invitación no es válida o ya fue usada.'], 410);
 $guest = guestGrant();
 hcsJson(['ok' => true, 'guest' => $guest]);
+

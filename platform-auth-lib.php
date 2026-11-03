@@ -47,7 +47,8 @@ function hashcodAuthSession(): ?array {
     if (!is_int($d['exp'] ?? null) || $d['exp'] <= time()) return null;
     if (!is_string($d['uid'] ?? null) || preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/D', $d['uid']) !== 1) return null;
     $session = ['uid' => $d['uid'], 'email' => is_string($d['email'] ?? null) ? $d['email'] : '', 'exp' => $d['exp'],
-        'ca' => is_int($d['ca'] ?? null) ? $d['ca'] : 0, 'ep' => is_int($d['ep'] ?? null) ? $d['ep'] : 0];
+        'ca' => is_int($d['ca'] ?? null) ? $d['ca'] : 0, 'ep' => is_int($d['ep'] ?? null) ? $d['ep'] : 0, 'guestUntil' => is_int($d['guestUntil'] ?? null) ? $d['guestUntil'] : 0];
+    if ($session['guestUntil'] > 0 && ($session['guestUntil'] <= time() || $session['exp'] > $session['guestUntil'])) return null;
     return hashcodAuthStillValid($session) ? $session : null;
 }
 
@@ -56,16 +57,24 @@ function hashcodAuthOk(): bool {
     return !hashcodAuthRequired() || hashcodAuthSession() !== null;
 }
 
+/** Trusted admin metadata; the original 72-hour window is never extended by a login. */
+function hashcodAuthGuestUntil(array $user): int {
+    $guest = $user['app_metadata']['hashcod_guest'] ?? null;
+    if (!is_array($guest) || !is_int($guest['issuedAt'] ?? null) || !is_int($guest['until'] ?? null)
+        || $guest['until'] !== $guest['issuedAt'] + 3 * 86400) return 0;
+    return $guest['until'];
+}
+
 /** What a session remembers about the account: its creation date starts the free month and its `hashcod_epoch` lets a recovery end older sessions. */
 function hashcodAuthFields(array $user): array {
     $created = is_string($user['created_at'] ?? null) ? strtotime($user['created_at']) : false;
     $epoch = $user['app_metadata']['hashcod_epoch'] ?? 0;
-    return ['ca' => $created !== false ? (int)$created : 0, 'ep' => is_int($epoch) ? $epoch : 0];
+    return ['ca' => isset($user['app_metadata']['hashcod_guest']) ? 0 : ($created !== false ? (int)$created : 0), 'ep' => is_int($epoch) ? $epoch : 0, 'guestUntil' => hashcodAuthGuestUntil($user)];
 }
 
-function hashcodAuthStartRaw(string $uid, string $email, int $ca, int $ep): void {
-    $exp = time() + HASHCOD_AUTH_TTL;
-    mldsaCookie(HASHCOD_AUTH_COOKIE, mldsaSeal(['kind' => 'auth-v1', 'host' => mldsaHost(), 'uid' => $uid, 'email' => $email, 'exp' => $exp, 'ca' => $ca, 'ep' => $ep]), $exp);
+function hashcodAuthStartRaw(string $uid, string $email, int $ca, int $ep, int $guestUntil = 0): void {
+    $exp = $guestUntil > 0 ? min(time() + HASHCOD_AUTH_TTL, $guestUntil) : time() + HASHCOD_AUTH_TTL;
+    mldsaCookie(HASHCOD_AUTH_COOKIE, mldsaSeal(['kind' => 'auth-v1', 'host' => mldsaHost(), 'uid' => $uid, 'email' => $email, 'exp' => $exp, 'ca' => $ca, 'ep' => $ep, 'guestUntil' => $guestUntil]), $exp);
     // The account was just checked by the login itself: record the "yes" for this session.
     if (function_exists('l8CacheSet') && hashcodAuthAdminKey() !== '') l8CacheSet(hashcodAuthLiveKey($uid, $ep), ['ok' => true], hashcodAuthRevalidateSeconds());
 }
@@ -73,7 +82,7 @@ function hashcodAuthStartRaw(string $uid, string $email, int $ca, int $ep): void
 /** $user is the GoTrue user object. */
 function hashcodAuthStart(string $uid, string $email, array $user = []): void {
     $f = hashcodAuthFields($user);
-    hashcodAuthStartRaw($uid, $email, $f['ca'], $f['ep']);
+    hashcodAuthStartRaw($uid, $email, $f['ca'], $f['ep'], $f['guestUntil']);
 }
 
 /**
@@ -97,6 +106,7 @@ function hashcodAuthRecordLogin(string $uid, string $method): void {
 
 /** A password account (not a GitHub-only one) that has no recovery signature yet. */
 function hashcodAuthNeedsRecovery(array $user): bool {
+    if (isset($user['app_metadata']['hashcod_guest'])) return false;
     $providers = is_array($user['app_metadata']['providers'] ?? null) ? $user['app_metadata']['providers'] : [];
     return in_array('email', $providers, true) && !isset($user['app_metadata']['hashcod_recovery']);
 }
@@ -238,6 +248,7 @@ function hashcodAuthStillValid(array $session): bool {
     $epoch = is_array($user) && is_int($user['app_metadata']['hashcod_epoch'] ?? null) ? $user['app_metadata']['hashcod_epoch'] : 0;
     $ok = $ok && $epoch === $session['ep'];
     // A password account that never kept its recovery signature signs in again: the login is where it is shown (and kept) once.
+    if ($ok && ($session['guestUntil'] ?? 0) > 0) $ok = hashcodAuthGuestUntil($user) === $session['guestUntil'] && $session['guestUntil'] > time();
     if ($ok && hashcodRecoveryReady() && hashcodAuthNeedsRecovery($user)) $ok = false;
     // A "no" is remembered only a few seconds, so a fresh sign-in (which records its own "yes") is never held back by the answer for the old session.
     if (function_exists('l8CacheSet')) l8CacheSet($key, ['ok' => $ok], $ok ? hashcodAuthRevalidateSeconds() : min(5, hashcodAuthRevalidateSeconds()));
@@ -357,3 +368,4 @@ function hashcodAuthError(array $r, string $action): array {
     if ($action === 'signup') return [400, 'No se pudo crear la cuenta. Si ya tienes una, inicia sesión.'];
     return [401, 'Correo o contraseña incorrectos.'];
 }
+

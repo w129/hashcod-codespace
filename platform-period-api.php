@@ -48,7 +48,7 @@ if ($accountTrialEnds !== null && isset($data['subscription']) && is_array($data
     $data['subscription']['trial'] = ['active' => $accountTrialEnds > time(), 'endsAt' => $accountTrialEnds];
 }
 // Pro granted by an administrator to this account: Pro on every device, whatever the browser's payment reference says.
-$authSession = hashcodAuthRequired() ? hashcodAuthSession() : null;
+$authSession = hashcodAuthSession();
 $accountGrant = $authSession !== null ? accountProLookup($authSession['uid']) : ['verified' => true, 'until' => null];
 $edgeProActive = ($data['subscription']['tier'] ?? '') === 'pro' && is_int($data['subscription']['expiresAt'] ?? null) && $data['subscription']['expiresAt'] > $data['serverNow'];
 // A negative cache on another instance may predate the signed active grant. Confirm a potential
@@ -64,6 +64,12 @@ if ($accountPro !== null) {
     $edgeEnds = ($data['subscription']['tier'] ?? '') === 'pro' && is_int($data['subscription']['expiresAt'] ?? null) ? $data['subscription']['expiresAt'] : 0;
     $data['subscription']['tier'] = 'pro';
     $data['subscription']['expiresAt'] = max($edgeEnds, $accountPro);
+}
+// Guest Pro is a real account grant, bounded by the original 72-hour pass even if a browser
+// still holds an unrelated period cookie. It never becomes the account's usual free month.
+if (($authSession['guestUntil'] ?? 0) > 0) {
+    $data['subscription']['expiresAt'] = min((int)($data['subscription']['expiresAt'] ?? 0), $authSession['guestUntil']);
+    $data['subscription']['trial'] = ['active' => false];
 }
 // Once someone has ever picked a window ('active' or 'expired' both carry days/expiresAt; only a
 // first-time 'choose' has neither), pin their period open for good instead of re-expiring it: no
@@ -89,4 +95,5 @@ if (isset($data['subscription']) && is_array($data['subscription'])) $data['subs
 if (!isset($data['subscription']) || !is_array($data['subscription'])) $data['subscription'] = [];
 $data['subscription']['guest'] = ['active' => guestActive()];
 hcsJson($data);
+
 

@@ -118,11 +118,23 @@ export default function PlatformPeriod() {
   useEffect(() => {
     let live = true;
     fetch('/api/platform-auth?action=session', { credentials: 'same-origin', cache: 'no-store' }).then(r => r.json()).then(d => {
-      if (live && d?.ok) setAuth({ loaded: true, need: !!d.required && !d.signedIn, required: !!d.required, email: d.email || '', providers: d.providers || null, available: d.available !== false, recovery: d.recovery === true, turnstile: d.turnstile || null });
+      if (live && d?.ok) setAuth({ loaded: true, need: !!d.required && !d.signedIn, required: !!d.required, email: d.email || '', guest: d.guest?.active === true, guestUntil: d.guest?.expiresAt || 0, serverNow: d.serverNow || 0, providers: d.providers || null, available: d.available !== false, recovery: d.recovery === true, turnstile: d.turnstile || null });
       else if (live) setAuth(a => ({ ...a, loaded: true }));
     }).catch(() => { if (live) setAuth(a => ({ ...a, loaded: true })); });
     return () => { live = false; };
   }, []);
+  useEffect(() => {
+    if (auth.loaded && auth.guest && period.state !== 'loading' && !entered.current) enter();
+  }, [auth.loaded, auth.guest, period.state]);
+  useEffect(() => {
+    if (!auth.guest || !auth.guestUntil || !auth.serverNow) return;
+    const at = performance.now();
+    const remaining = () => (auth.guestUntil - auth.serverNow) * 1000 - (performance.now() - at);
+    const expire = () => { if (remaining() <= 0) window.location.reload(); };
+    const timer = setTimeout(expire, Math.max(0, Math.min(remaining(), 2147483647)));
+    document.addEventListener('visibilitychange', expire);
+    return () => { clearTimeout(timer); document.removeEventListener('visibilitychange', expire); };
+  }, [auth.guest, auth.guestUntil, auth.serverNow]);
   // Between the welcome overlay and the create-account screen: shown once per tab (sessionStorage,
   // same pattern as the platform intro), so re-renders of this component never replay it.
   const VALIDITY_SEEN_KEY = 'hashcodValidityGateSeen';
@@ -138,16 +150,19 @@ export default function PlatformPeriod() {
   const trial = access.trial;      // the free month: shown as available tools, never as a countdown
   return <>
     <div className="hpa-panel" data-state={access.pending ? 'loading' : pro ? 'pro' : trial ? 'trial' : 'free'}>
-      <button type="button" className="hco-reopen hco-reopen--primary" onClick={() => { setError(''); setOpen(true); }}><PlansIcon />Ver planes de Hashcod Pro</button>
-      <p className="hpa-status" role="status"><span className="hpa-dot" aria-hidden="true" />{access.pending ? 'Comprobando tu suscripción…' : pro ? `Hashcod Pro activo · 25 solicitudes al mes · hasta ${new Date(access.expiresAt * 1000).toLocaleDateString()}` : trial ? 'Herramientas disponibles · La primera tokenización, el certificado PSOT y la revisión con IA son de Hashcod Pro.' : 'Modo gratuito · Los beneficios Pro están bloqueados hasta validar tu código.'}</p>
-      {auth.required && auth.email && <p className="hpa-account">Cuenta: {auth.email}</p>}
+      {auth.guest && <div className="hco-reopen hco-reopen--primary" role="note"><PlansIcon />Pase de invitado · Pro por 3 días</div>}
+      {!auth.guest && <button type="button" className="hco-reopen hco-reopen--primary" onClick={() => { setError(''); setOpen(true); }}><PlansIcon />Ver planes de Hashcod Pro</button>}
+      <p className="hpa-status" role="status"><span className="hpa-dot" aria-hidden="true" />{auth.guest ? `Invitado · ${access.pending ? 'Comprobando Hashcod Pro…' : pro ? 'Hashcod Pro activo' : 'Hashcod Pro no disponible'} · hasta ${new Date(auth.guestUntil * 1000).toLocaleString()}` : access.pending ? 'Comprobando tu suscripción…' : pro ? `Hashcod Pro activo · 25 solicitudes al mes · hasta ${new Date(access.expiresAt * 1000).toLocaleDateString()}` : trial ? 'Herramientas disponibles · La primera tokenización, el certificado PSOT y la revisión con IA son de Hashcod Pro.' : 'Modo gratuito · Los beneficios Pro están bloqueados hasta validar tu código.'}</p>
+      {auth.required && auth.email && <p className="hpa-account">{auth.guest ? 'Invitado · Acceso de 3 días' : `Cuenta: ${auth.email}`} </p>}
     </div>
     {error && !open && <p className="hpa-error" role="alert">{error}</p>}
-    {auth.required && auth.email && !auth.need && <AccountButton email={auth.email} onSignOut={signOut} />}
+    {auth.required && auth.email && !auth.need && <AccountButton email={auth.email} guest={auth.guest} onSignOut={signOut} />}
     {auth.need && accepted && !validitySeen && <ValidityGate onDone={passValidity} />}
     {auth.need && accepted && validitySeen && <AuthScreen providers={auth.providers} available={auth.available} recovery={auth.recovery} turnstile={auth.turnstile} />}
-    {open && accepted && auth.loaded && !auth.need && <EntryCheckout onEnter={enter} onVerify={verify} reference={period.reference || ''} busy={busy} error={error} />}
+    {open && accepted && auth.loaded && !auth.need && auth.guest && period.state !== 'active' && <div className="hpa-guest-opening" role="status">{error || 'Abriendo tu acceso de invitado…'}{error && <button type="button" onClick={enter} disabled={busy}>Reintentar</button>}</div>}
+    {open && accepted && auth.loaded && !auth.need && !auth.guest && <EntryCheckout onEnter={enter} onVerify={verify} reference={period.reference || ''} busy={busy} error={error} />}
   </>;
 }
+
 
 

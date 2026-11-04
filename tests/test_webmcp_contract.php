@@ -21,7 +21,9 @@ check(entryAssetIsMutable('/components/hashcod-webmcp.js'), 'Bridge must partici
 $guide = aiAccessGuide('https://hashcodcodespace.dev');
 check(count($guide['steps']) === 4, 'Existing approval steps must remain available');
 check(in_array('hashcod_attach_file', $guide['webmcp']['tools'], true), 'Attachment contract missing');
-check(count($guide['webmcp']['tools']) === 7, 'Expected seven in-page tool contracts');
+check(count($guide['webmcp']['tools']) === 11, 'Expected eleven in-page tool contracts');
+foreach (['inspect', 'prepare', 'execute', 'cancel'] as $action) check(in_array('hashcod_command_' . $action, $guide['webmcp']['tools'], true), 'Missing Command tool: ' . $action);
+check(isset($guide['webmcp']['commandWorkspace']['guards']), 'Command guard guidance missing');
 $config = $guide['webmcp']['visualMcp']['config']['mcpServers']['hashcod'];
 check($config['command'] === 'node', 'MCP client must use a local stdio command');
 check($config['env']['HASHCOD_PLATFORM_ORIGIN'] === 'https://hashcodcodespace.dev', 'MCP client must stay bound to the platform origin');
@@ -32,3 +34,4 @@ check(str_contains($caddy, '@entryRuntime path /components/hashcod-webmcp.js'), 
 $entry = (string)file_get_contents($root . '/mldsa-access.php');
 check(str_contains($entry, 'data-hashcod-webmcp="true"'), 'Shared entry must load WebMCP in both editions');
 echo "PASS: approval guide, MCP setup, private server source, browser bridge and cache boundaries.\n";
+

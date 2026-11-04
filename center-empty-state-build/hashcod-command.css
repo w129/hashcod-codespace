@@ -15,3 +15,21 @@
 .hcc-stnet-targets{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:10px 0}.hcc-stnet-targets>.hcc-import-target{margin:0;flex-direction:column;align-items:stretch;padding:10px;border:1px solid #e4e4e7;border-radius:10px;background:#fafafa}.hcc-minired-workspace{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fafafa;border-bottom:1px solid #d4d4d8;color:#18181b;padding:14px 20px;font:12px/1.5 Inter,ui-sans-serif,system-ui,sans-serif}.hcc-minired-workspace small{display:block;color:#52525b;margin-top:3px}.hcc-minired-workspace button{border:1px solid #d4d4d8;background:#fff;color:#18181b;padding:8px 12px;border-radius:8px;cursor:pointer;flex-shrink:0}.hcc-minired-workspace button:focus-visible{outline:2px solid #18181b;outline-offset:3px}.hatch-code-grid--minired>.hatch-code-pane{grid-column:auto!important;grid-row:auto!important}@media(max-width:640px){.hcc-minired-workspace{align-items:flex-start;flex-direction:column}.hcc-stnet-targets{grid-template-columns:minmax(0,1fr)}}
 
 .hatch-code-grid--minired{grid-template-rows:372px min-content}
+
+
+.hcc-workspace { margin: 12px 0 16px; border: 1px solid #e5e5e5; border-radius: 12px; background: #fafafa; color: #262626; }
+.hcc-workspace > summary { display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 12px; font-size: 12px; font-weight: 600; flex-wrap: wrap; }
+.hcc-workspace > summary span { margin-left: auto; font-size: 11px; color: #737373; font-weight: 400; }
+.hcc-workspace-body { padding: 0 12px 12px; }
+.hcc-workspace-search { display: flex; align-items: center; gap: 8px; padding: 9px 10px; background: #fff; border: 1px solid #e5e5e5; border-radius: 8px; }
+.hcc-workspace-search input { width: 100%; min-width: 0; border: 0; outline: none; color: #171717; background: transparent; font: inherit; font-size: 12px; }
+.hcc-workspace-list { max-height: 200px; overflow-y: auto; margin: 8px 0 12px; }
+.hcc-workspace-list button { width: 100%; padding: 9px 4px; border: 0; border-bottom: 1px solid #ededed; background: transparent; text-align: left; color: #262626; display: flex; justify-content: space-between; gap: 8px; cursor: pointer; }
+.hcc-workspace-list button:hover { background: #f0f0f0; }
+.hcc-workspace-list button span { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.hcc-workspace-list strong { font-size: 12px; }
+.hcc-workspace-list code, .hcc-workspace-list small { font-size: 10px; color: #737373; overflow-wrap: anywhere; }
+.hcc-workspace-access { display: flex; gap: 8px; align-items: flex-start; font-size: 11px; line-height: 1.5; }
+.hcc-workspace-access input { accent-color: #171717; margin-top: 2px; }
+.hcc-workspace-body > p { font-size: 10px; color: #737373; line-height: 1.6; margin: 8px 0 0; }
+.hcc-workspace :is(button,input,summary):focus-visible { outline: 2px solid #171717; outline-offset: 2px; }

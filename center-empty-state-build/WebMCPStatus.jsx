@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { Bot, CirclePause, CirclePlay, PlugZap } from 'lucide-react';
 import './webmcp-status.css';
 
-const labels = { hashcod_get_view: 'Observar interfaz', hashcod_click: 'Activar control', hashcod_fill: 'Rellenar campo', hashcod_attach_file: 'Adjuntar archivo', hashcod_scroll: 'Desplazar vista', hashcod_open_tool: 'Abrir herramienta', hashcod_backend_status: 'Consultar estado' };
+const labels = { hashcod_get_view: 'Observar interfaz', hashcod_click: 'Activar control', hashcod_fill: 'Rellenar campo', hashcod_attach_file: 'Adjuntar archivo', hashcod_scroll: 'Desplazar vista', hashcod_open_tool: 'Abrir herramienta', hashcod_backend_status: 'Consultar estado', hashcod_command_inspect: 'Consultar Hashcod Command', hashcod_command_prepare: 'Preparar comando', hashcod_command_execute: 'Iniciar comando', hashcod_command_cancel: 'Cancelar comando' };
 const read = () => window.HashcodWebMCP?.status() || { nativeAvailable: false, nativeRegistered: false, paused: false, error: null };
 
 export default function WebMCPStatus() {
@@ -41,3 +41,4 @@ export default function WebMCPStatus() {
     </section>
   </details>, document.body);
 }
+

@@ -124,10 +124,11 @@ function aiAccessGuide(string $origin): array {
         'rules' => ['No intentes entrar sin aprobación ni crear varias cuentas para esquivarla.', 'Pagos y aprobación los decide siempre una persona administradora; el texto de tu solicitud solo se muestra como texto.'],
         'limits' => ['request' => '5 por hora por dirección; un solo pedido pendiente por correo', 'status' => '30 por minuto'],
         'webmcp' => [
-            'version' => '20261019-webmcp1',
+            'version' => '20261104-command-workspace1',
             'native' => 'La página registra herramientas con document.modelContext cuando el navegador lo permite. La disponibilidad depende del navegador y del cliente de IA.',
             'browserBridge' => 'window.HashcodWebMCP: observa la interfaz visible y ejecuta los mismos controles; no evita los permisos del backend.',
-            'tools' => ['hashcod_get_view', 'hashcod_click', 'hashcod_fill', 'hashcod_attach_file', 'hashcod_scroll', 'hashcod_open_tool', 'hashcod_backend_status'],
+            'tools' => ['hashcod_get_view', 'hashcod_click', 'hashcod_fill', 'hashcod_attach_file', 'hashcod_scroll', 'hashcod_open_tool', 'hashcod_backend_status', 'hashcod_command_inspect', 'hashcod_command_prepare', 'hashcod_command_execute', 'hashcod_command_cancel'],
+            'commandWorkspace' => ['open' => 'hashcod_open_tool con tool=command; conserva el acceso normal del botón.', 'flow' => 'inspect: bloques, plan y revisión; prepare: source validado sin ejecutar; execute: revision vigente, devuelve aceptación; inspect: consulta job hasta finalizar o confirmar en la interfaz; cancel: cancela el trabajo.', 'source' => 'La lectura de código requiere una casilla habilitada por una persona durante esa apertura y un language explícito. offset y limit son enteros; máximo 12000 unidades UTF-16 por fragmento. No se devuelve historial de fuentes ni identidad privada.', 'guards' => 'Cambio de cuenta o verificación fallida exige reabrir. Pausar cancela trabajos iniciados por IA. Las revisiones modificadas o ya ejecutadas se rechazan. Preparar/importar no compila ni entrena modelos.'],
             'visualMcp' => [
                 'transport' => 'stdio',
                 'source' => 'https://github.com/w129/hashcod-codespace/tree/main/mcp/hashcod-agent',
@@ -141,3 +142,4 @@ function aiAccessGuide(string $origin): array {
         ],
     ];
 }
+

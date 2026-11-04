@@ -250,3 +250,11 @@ The login ticket, guest account helper, bounded auth session and shared Pro stat
 ### Twenty additional Hashcod Command languages
 
 The twenty new editor profiles, scoped draft hook, routing/tokenizer changes and rebuilt bundle are canonical frontend sources. The desktop workflow already rebuilds and copies them. Badges use text/CSS and need no omitted icon catalogue. Browser editing/copy/download and per-account local drafts work on loopback; generated run commands target Bash/WSL with separately installed compiler toolchains. Carbon is editor/export-only. Full browser fixtures exercise loopback origin, mobile layout and persistence/failure paths; native Windows installer/compiler execution remains unverified. See `HASHCOD_COMMAND_MODERN_LANGUAGES.md`.
+
+
+## 2026-11-04 — Hashcod Command workspace and typed AI tools
+
+- Shared canonical React source adds a searchable block catalogue, workspace summary commands and four typed Command tools to the existing WebMCP page bridge and stdio companion. Generated `components/center-empty-state.bundle.js` and `.css` are rebuilt together; no existing editor or icon catalogue is removed.
+- The code-read switch is human-only, default-off and scoped to this opening/account. Command jobs retain UI confirmation and cancellation. Model inference and all backend requests use the existing same-origin session paths; no secrets or new server endpoints are added.
+- All source is packaged through the existing desktop release workflow; no manual Electron fork or cloud-only runtime is introduced. The separate `mcp/hashcod-agent` client still needs installation/configuration on the machine that operates the browser, with `HASHCOD_PLATFORM_ORIGIN=http://127.0.0.1:PORT` for desktop.
+- Verification uses Chromium against loopback HTTP fixtures, the production bundle, prior Command/con.dat/st-net/modern-language suites and stdio MCP tests. Native Windows installer/Electron and production-account login are not exercised in this environment. Existing Windows release workflow remains responsible for refreshing `desktop-latest` from main.

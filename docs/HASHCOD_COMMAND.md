@@ -1,5 +1,18 @@
 # Hashcod Command language
 
+## Workspace and agent tools (4 November 2026)
+
+The light interface includes **Espacio de trabajo**, a searchable catalogue of mounted code blocks with modified state, filename and line count. Clicking a row focuses its real editor without altering source. It distinguishes loading drafts, editor-only Carbon and the 26 import destinations from the 58 editing panes.
+
+- `hashcod bloques` lists mounted blocks and their `con.dat` / `st-net` support.
+- `hashcod diagnostico` reports draft counts and size. It summarizes the workspace; it is not a compiler or syntax linter.
+
+The typed tools `hashcod_command_inspect`, `hashcod_command_prepare`, `hashcod_command_execute` and `hashcod_command_cancel` use the existing page WebMCP and stdio companion. See `WEBMCP.md` for their flow. Preparing supports the existing 70,000-character envelope and preserves the parser's 64 KiB code limit; ordinary single-line commands retain their existing bound. Invalid input is never truncated into another valid command.
+
+Execution uses the same React handler, history, server permissions and atomic overwrite confirmation as the human UI. Accepted jobs run asynchronously so the client can inspect/cancel/answer an existing confirmation. A revision includes source and language selections, expires on edits/reopening and can be executed once. Identity, pause and modal scope are rechecked after asynchronous verification. Source reads require a human-only, per-opening checkbox and an explicit bounded block request. Metadata omits source and account identifiers.
+
+Validation: `node tests/e2e/test_command_workspace.cjs`, `node tests/e2e/test_command_agent_browser.cjs`, existing Command/con.dat/st-net/modern-language suites and `cd mcp/hashcod-agent && npm test`. Real Chromium tests use fixture HTTP identity/model APIs. They do not mutate production accounts or run native language toolchains. Production JS/CSS are rebuilt from the shared canonical source. External-client login, a production ONNX model and the Windows installer need their own environment checks.
+
 Hashcod Command includes a small domain-specific language in the first pane of its existing code editor. TSX, JavaScript, CSS, Java, HTML and Python panes remain available below it. Existing access rules for the Command button remain unchanged.
 
 ## Commands
@@ -90,3 +103,4 @@ Execution validates every fragment first and prepares the selected panes togethe
 This command organizes source code; it does not infer a complete neural architecture, install Python dependencies, train a model, produce `minired.onnx` / `metadata.json`, or upload artifacts to the factory. Training and ONNX export remain part of the user's local minired software; the existing factory receives that package. No API or backend endpoint is added.
 
 Verification: `test_stnet_language.cjs` covers parsing, literal/source preservation, separator conventions, limits, duplicate destinations and suggestions. `test_stnet_runtime.cjs` checks source reparsing, fixed destinations, cancellation and absence of network calls. `test_stnet_integration.cjs` runs the compiled full workspace in Chromium against explicit identity/plan fixtures and checks real editor routing, the active-pane filter, show-all, batch confirmation/cancel/stale-draft guard, HTML/CSS preview reset, ambiguous destination choices, persistence after reload, mobile and absence of API writes. Existing `con.dat` grammar/UI/full-workspace and ordinary Hashcod grammar tests remain regression checks. Native Windows installer execution and live model training are not verified by these tests.
+

@@ -37,7 +37,7 @@ async function main() {
   const call=(name,args={})=>page.evaluate(([name,args])=>window.HashcodWebMCP.execute(name,args),[name,args]);
   assert.equal(await page.evaluate(()=>Object.isFrozen(window.HashcodWebMCP)),true);
   const initial=await page.evaluate(()=>window.HashcodWebMCP.status());assert.equal(initial.nativeAvailable,false);assert.equal(initial.nativeRegistered,false);
-  const tools=await page.evaluate(()=>window.HashcodWebMCP.listTools());assert.equal(tools.length,7);assert.ok(tools.every(t=>!t.execute&&t.annotations.untrustedContentHint));
+  const tools=await page.evaluate(()=>window.HashcodWebMCP.listTools());assert.equal(tools.length,11);assert.ok(tools.every(t=>!t.execute&&t.annotations.untrustedContentHint));
   let view=await call('hashcod_get_view');const encoded=JSON.stringify(view);
   for(const secret of ['TOP-SECRET','HC-REC1','123456','FRAME-SECRET'])assert.ok(!encoded.includes(secret),`snapshot redacts ${secret}`);
   assert.ok(view.controls.every(c=>!Object.hasOwn(c,'value')));assert.ok(!view.controls.some(c=>/Private action|Resume agent/.test(c.label)));
@@ -77,21 +77,22 @@ async function main() {
   await page.evaluate(()=>window.HashcodWebMCP.setPaused(true));for(const tool of tools)assert.equal((await call(tool.name)).error,'paused');
   const metadata=await page.evaluate(()=>window.HashcodWebMCP.status());assert.equal(metadata.paused,true);assert.ok(!JSON.stringify(metadata).includes('AGENT-OWN'));assert.ok(metadata.privacySelectors.includes('[data-webmcp-sensitive]'));
   assert.deepEqual(errors,[]);
-  // Current document API is preferred; abort removes all seven registrations on pause.
+  // Current document API is preferred; abort removes all eleven registrations on pause.
   const native=await browser.newContext();await native.addInitScript(()=>{
     window.registrations=[];window.nativeAborts=0;
     Object.defineProperty(document,'modelContext',{value:{registerTool(tool,options){window.registrations.push(tool);options.signal.addEventListener('abort',()=>window.nativeAborts++);}}});
     Object.defineProperty(navigator,'modelContext',{value:{registerTool(){throw new Error('legacy must not win')}}});
   });
   const np=await native.newPage();await np.goto(origin);await np.waitForFunction(()=>window.HashcodWebMCP?.status().nativeRegistered);
-  assert.equal(await np.evaluate(()=>window.registrations.length),7);assert.equal(await np.evaluate(()=>window.HashcodWebMCP.status().nativeSource),'document');
-  await np.evaluate(()=>window.HashcodWebMCP.setPaused(true));assert.equal(await np.evaluate(()=>window.nativeAborts),7);
+  assert.equal(await np.evaluate(()=>window.registrations.length),11);assert.equal(await np.evaluate(()=>window.HashcodWebMCP.status().nativeSource),'document');
+  await np.evaluate(()=>window.HashcodWebMCP.setPaused(true));assert.equal(await np.evaluate(()=>window.nativeAborts),11);
   assert.equal(await np.evaluate(async()=> (await window.registrations[0].execute({})).error),'native_registration_inactive');
-  await np.evaluate(()=>window.HashcodWebMCP.setPaused(false));await np.waitForFunction(()=>window.HashcodWebMCP.status().nativeRegistered);assert.equal(await np.evaluate(()=>window.registrations.length),14);
+  await np.evaluate(()=>window.HashcodWebMCP.setPaused(false));await np.waitForFunction(()=>window.HashcodWebMCP.status().nativeRegistered);assert.equal(await np.evaluate(()=>window.registrations.length),22);
   const broken=await browser.newContext();await broken.addInitScript(()=>Object.defineProperty(document,'modelContext',{value:{registerTool(){throw new Error('SECRET-REGISTRATION')}}}));
   const bp=await broken.newPage();await bp.goto(origin);await bp.waitForFunction(()=>window.HashcodWebMCP?.status().error);
   assert.equal(await bp.evaluate(()=>window.HashcodWebMCP.status().error),'native_registration_unavailable');assert.equal(await bp.evaluate(async()=>(await window.HashcodWebMCP.execute('hashcod_get_view',{})).ok),true);
-  console.log('PASS: seven UI tools, redacted snapshots, same-origin frames, cross-origin handoff, input/change, file attachment, stale refs, modal gates, status allowlist, pause, native API lifecycle/failure, unsupported fallback.');
+  console.log('PASS: eleven registered UI tools, redacted snapshots, same-origin frames, cross-origin handoff, input/change, file attachment, stale refs, modal gates, status allowlist, pause, native API lifecycle/failure, unsupported fallback.');
  } finally {await browser?.close();await new Promise(resolve=>server.close(resolve));}
 }
 main().catch(error=>{console.error(error);process.exitCode=1});
+

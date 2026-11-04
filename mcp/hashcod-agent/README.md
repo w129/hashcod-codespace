@@ -79,3 +79,10 @@ CHROMIUM_PATH=/ruta/a/chromium npm test
 La segunda opción ejecuta además una prueba MCP completa con Chromium real, un origen local, delegación al puente, capturas privadas y pausa. La primera marca esa prueba como omitida si no se proporciona Chromium. El puente real de la aplicación tiene pruebas separadas en el repositorio.
 
 No se implementa aquí acceso directo a bases de datos, archivos privados, secretos ni automatización de credenciales. Las capacidades futuras deben añadirse a herramientas explícitas del puente y conservar autorización del servidor.
+
+
+### Hashcod Command workspace
+
+The companion also exposes `hashcod_command_inspect`, `hashcod_command_prepare`, `hashcod_command_execute` and `hashcod_command_cancel`. Open it with `hashcod_open_tool({"tool":"command"})`, prepare a bounded `source`, then execute the returned `revision` once. Inspect the asynchronous `job` for its actual outcome; an accepted import may still await the normal UI overwrite confirmation. No code is compiled or trained by these tools.
+
+Inspect returns block metadata by default. A single `language` plus integer `offset`/`limit` requests at most 12,000 UTF-16 units, only if a person enabled source reading for this opening. The tool cannot enable that switch. Account changes, failed identity verification, pause and other modals block access. See `docs/WEBMCP.md` for the complete flow and limitations. Update/rebuild this local companion to expose the new tools in existing MCP clients.

@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, rm, readFile } from 'node:fs/promises';
+import { runInNewContext } from 'node:vm';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,6 +12,19 @@ import { platformOrigin, cdpEndpoint } from '../dist/browser.js';
 import { HASHCOD_TOOLS, validateArgs } from '../dist/stdio.js';
 
 const base = dirname(dirname(fileURLToPath(import.meta.url)));
+
+test('Command page and stdio tool schemas stay identical', async () => {
+  const window = { dispatchEvent() {} };
+  runInNewContext(await readFile(join(base, '../../components/hashcod-webmcp.js'), 'utf8'), {
+    window, document: {}, navigator: {}, structuredClone,
+    CustomEvent: class { constructor(type, options) { this.type = type; this.detail = options?.detail; } },
+  });
+  const schema = input => JSON.parse(JSON.stringify({ ...input, required: input.required || [] }));
+  for (const tool of window.HashcodWebMCP.listTools().filter(tool => tool.name.startsWith('hashcod_command_'))) {
+    assert.deepEqual(schema(HASHCOD_TOOLS.find(item => item.name === tool.name).inputSchema), schema(tool.inputSchema));
+  }
+  assert.deepEqual(Array.from(window.HashcodWebMCP.listTools().find(tool => tool.name === 'hashcod_open_tool').inputSchema.properties.tool.enum).sort(), HASHCOD_TOOLS.find(tool => tool.name === 'hashcod_open_tool').inputSchema.properties.tool.enum.slice().sort());
+});
 
 test('origin and CDP configuration restrict credentials, paths and remote CDP', () => {
   assert.equal(platformOrigin(), 'https://hashcodcodespace.dev');
@@ -24,8 +38,12 @@ test('origin and CDP configuration restrict credentials, paths and remote CDP', 
 });
 
 test('tool boundaries reject arbitrary URLs, selectors, code and invalid inputs', () => {
-  assert.equal(HASHCOD_TOOLS.length, 10);
+  assert.equal(HASHCOD_TOOLS.length, 14);
   assert.deepEqual(validateArgs('hashcod_click', { ref: 'hc-1' }), { ref: 'hc-1' });
+  assert.deepEqual(validateArgs('hashcod_command_inspect', { language: 'zig', offset: 0, limit: 12000 }), { language: 'zig', offset: 0, limit: 12000 });
+  assert.equal(validateArgs('hashcod_command_prepare', { source: 'x'.repeat(70000) }).source.length, 70000);
+  assert.equal(validateArgs('hashcod_open_tool', { tool: 'command' }).tool, 'command');
+  assert.equal(validateArgs('hashcod_open_tool', { tool: 'magpie' }).tool, 'magpie');
   assert.deepEqual(validateArgs('hashcod_scroll', { direction: 'down', amount: 2000, ref: 'hc-child' }), { direction: 'down', amount: 2000, ref: 'hc-child' });
   for (const [name, args] of [
     ['hashcod_get_view', { url: 'https://example.test' }],
@@ -38,6 +56,14 @@ test('tool boundaries reject arbitrary URLs, selectors, code and invalid inputs'
     ['hashcod_scroll', { direction: 'up', amount: 0 }],
     ['hashcod_scroll', { direction: 'down', ref: 'x'.repeat(81) }],
     ['hashcod_open_tool', { tool: 'arbitrary-command' }],
+    ['hashcod_command_inspect', { language: '../private' }],
+    ['hashcod_command_inspect', { language: 'zig', offset: 0.5 }],
+    ['hashcod_command_inspect', { language: 'zig', limit: 12001 }],
+    ['hashcod_command_inspect', { offset: 0 }],
+    ['hashcod_command_prepare', { source: 'x'.repeat(70001) }],
+    ['hashcod_command_prepare', { source: '' }],
+    ['hashcod_command_execute', { revision: '' }],
+    ['hashcod_command_execute', { revision: 'fresh', source: 'hashcod ayuda' }],
     ['hashcod_dialog', { action: 'automatic' }],
     ['hashcod_dialog', { action: 'accept', promptText: 'x'.repeat(16001) }],
     ['hashcod_dialog', { action: 'accept', defaultValue: 'do-not-read' }],
@@ -64,7 +90,7 @@ test('optional pinned Exa process supplies its real search/fetch schemas without
   try {
     await client.connect(transport);
     const tools = (await client.listTools()).tools;
-    assert.equal(tools.length, 12);
+    assert.equal(tools.length, 16);
     assert.deepEqual(tools.filter(tool => tool.name.startsWith('exa_')).map(tool => tool.name).sort(), ['exa_web_fetch_exa', 'exa_web_search_exa']);
     assert.ok(tools.find(tool => tool.name === 'exa_web_search_exa').inputSchema.properties.query);
   } finally {
@@ -210,3 +236,4 @@ test('stdio client interacts with real Chromium, private pixels stay masked and 
     await rm(profile, { recursive: true, force: true });
   }
 });
+

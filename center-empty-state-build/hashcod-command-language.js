@@ -10,6 +10,8 @@ export const COMMANDS = Object.freeze([
   ['search', 'hashcod buscar markdown "consulta"', 'Busca documentos de tu cuenta en este navegador.'],
   ['import', 'con.dat { código }', 'Detecta el lenguaje y envía el código a su editor, sin ejecutarlo.'],
   ['stnet', 'st-net ( código\n;\notro código )', 'Prepara los bloques de código de una minired sin ejecutarlos.'],
+  ['blocks', 'hashcod bloques', 'Lista los bloques abiertos y sus destinos de importación.'],
+  ['diagnostics', 'hashcod diagnostico', 'Resume los borradores del espacio de trabajo sin ejecutar código.'],
 ].map(([id, syntax, description]) => Object.freeze({ id, syntax, description })));
 export const TOOL_TARGETS = Object.freeze([
   ['cuaderno', 'Cuaderno de IA', 'notebook', '1-1'], ['diagramas', 'Diagramas', 'diagrams', '1-2'],
@@ -24,7 +26,7 @@ export const TOOL_TARGETS = Object.freeze([
   ['servidores', 'Mis servidores', 'nodes', '5-3'],
   ['fabrica', 'Fábrica de miniredes', 'factory', null], ['markdown', 'Biblioteca Markdown', 'markdown', null],
 ].map(([id, label, name, slot]) => Object.freeze({ id, label, event: `hashcod:${name}-open`, slot })));
-export const COMMAND_EXAMPLES = Object.freeze(['hashcod ayuda', 'hashcod abrir "fabrica"', 'hashcod estado minired', 'hashcod predecir rol con ["python", "docker"]', 'hashcod buscar markdown "infraestructura"', 'con.dat { const saludo = "Hola"; }', 'st-net (\nimport numpy as np\n\ndef red(x):\n    return np.maximum(x, 0)\n;\nconst skills = ["python", "docker"];\n)']);
+export const COMMAND_EXAMPLES = Object.freeze(['hashcod ayuda', 'hashcod abrir "fabrica"', 'hashcod estado minired', 'hashcod predecir rol con ["python", "docker"]', 'hashcod buscar markdown "infraestructura"', 'con.dat { const saludo = "Hola"; }', 'st-net (\nimport numpy as np\n\ndef red(x):\n    return np.maximum(x, 0)\n;\nconst skills = ["python", "docker"];\n)', 'hashcod bloques', 'hashcod diagnostico']);
 const normal = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function fail(message) { throw new Error(message); }
 function text(value, limit, label) {
@@ -71,6 +73,8 @@ export function parseHashcodCommand(input) {
   const make = (id, args) => Object.freeze({ schema: 'hashcod.command.v1', source, id, args: Object.freeze(args) });
   if (!words('hashcod')) fail('Los comandos empiezan por hashcod. Escribe hashcod ayuda.');
   if (words('hashcod', 'ayuda') && tokens.length === 2) return make('help', {});
+  if (words('hashcod', 'bloques') && tokens.length === 2) return make('blocks', {});
+  if (words('hashcod', 'diagnostico') && tokens.length === 2) return make('diagnostics', {});
   if (words('hashcod', 'abrir') && tokens.length === 3 && ['word', 'text'].includes(tokens[2].kind)) {
     const name = text(tokens[2].value, 100, 'Herramienta');
     const tool = TOOL_TARGETS.find(item => normal(item.id) === normal(name) || normal(item.label) === normal(name));
@@ -97,4 +101,5 @@ export function completeHashcodCommand(input) {
   return COMMANDS.map((item, i) => ({ label: item.syntax, value: COMMAND_EXAMPLES[i], description: item.description })).filter(item => normal(item.value).startsWith(prefix));
 }
 export function commandNavigationTarget(action) { return TOOL_TARGETS.find(tool => tool.event === action?.event && tool.slot === action?.detail?.slot) || null; }
+
 

@@ -43,7 +43,7 @@ async function main() {
   try {
     const connected = await driver.connect();
     assert.equal(connected.connected, true);
-    assert.equal(connected.tools.length, 7);
+    assert.equal(connected.tools.length, 11);
     const page = driver.page; // Test-only inspection; never exported as a model tool.
     const failures = []; page.on('pageerror', error => failures.push(error.message));
     await page.locator('#d5AnalysisLibraryTrigger').waitFor();
@@ -110,3 +110,4 @@ async function main() {
   }
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });
+

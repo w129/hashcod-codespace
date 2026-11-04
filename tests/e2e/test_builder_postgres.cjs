@@ -35,7 +35,7 @@ const rejects = (promise, status, code) => assert.rejects(promise, e => { const 
       create table hashcod_shared.access_periods(id uuid primary key, days integer, expires_at bigint);
       create table hashcod_shared.subscriptions(period_id uuid primary key, plan text, expires_at timestamptz);
       create table hashcod_shared.files(id text primary key, name text, mime text, size bigint, object_path text, price_usd_cents integer, code_hash text, status text, created_at timestamptz default now());`);
-    for (const m of ['20261012120000_storage_quota_unlock.sql', '20261012150000_builder_sites.sql']) await sql.unsafe(fs.readFileSync(path.join(__dirname, '../../supabase/migrations/' + m), 'utf8'));
+    for (const m of ['20261012120000_storage_quota_unlock.sql', '20261012150000_builder_sites.sql', '20261014120000_free_trial.sql']) await sql.unsafe(fs.readFileSync(path.join(__dirname, '../../supabase/migrations/' + m), 'utf8'));
     const { builder } = load('builder.ts'), quota = load('storage-quota.ts'), { files } = load('files.ts'), M = load('builder-model.ts');
     const req = new Request('https://fixture.invalid', { method: 'POST', headers: { 'x-forwarded-for': 'fixture-test' } });
     const call = (owner, action, body = {}) => builder(action, owner, body, req).then(r => r.json());

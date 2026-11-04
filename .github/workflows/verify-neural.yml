@@ -47,6 +47,6 @@ jobs:
           php tests/security/test-neural-net.php
       - name: Front end in Chromium (tracker + viewer)
         run: |
-          npm install --no-save --no-audit --no-fund playwright@1.55.0
+          npm install --no-save --no-audit --no-fund playwright@1.64.1
           npx playwright install --with-deps chromium
           node tests/e2e/test_neural_front.js

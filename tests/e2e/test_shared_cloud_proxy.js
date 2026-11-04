@@ -9,7 +9,7 @@ async function main() {
   const jsonFile = Buffer.from('{ "preserve": true, "unicode": "ñ" }\r\n');
   const textFile = Buffer.from('[this is plain text, not JSON]\n');
   let upstreamCalls = 0;
-  let period = { ok: true, token: '12345678-1234-1234-1234-123456789abc.' + 'a'.repeat(64), state: 'choose', days: null, expiresAt: null, serverNow: Math.floor(Date.now()/1000) };
+  let period = { ok: true, token: '12345678-1234-1234-1234-123456789abc.' + 'a'.repeat(64), state: 'choose', days: null, expiresAt: null, serverNow: Math.floor(Date.now()/1000), subscription: { tier: 'free' } };   // the real ledger always reports the subscription
   const upstream = http.createServer(async (req, res) => {
     upstreamCalls++;
     const chunks = [];
@@ -154,7 +154,10 @@ async function main() {
     assert.equal((await storagePost({ action: 'unlock', biscuit: 'B'.repeat(60) }, { ...headers, Origin: 'https://other.example' })).status, 403);
     assert.equal((await storagePost({ action: 'unlock', biscuit: 'C'.repeat(60) })).status, 403);
     const unlocked = await storagePost({ action: 'unlock', biscuit: 'B'.repeat(60) }); assert.equal(unlocked.status, 200); assert.equal((await unlocked.json()).locked, false);
-    const quotaRefusal = await fetch(base + '/api/hashcod-shared-upload?action=prepare', { method: 'POST', headers: { ...headers, Cookie: cookie }, body: JSON.stringify({ id: 'fv_quota12345', access_code: 'c', name: 'a.bin', size: 1 }) });
+    // Uploads need a platform-issued file code (hashcod-file-code-lib.php); the quota is checked after it binds.
+    const issued = await fetch(base + '/api/hashcod-file-code', { method: 'POST', headers: { ...headers, Cookie: cookie }, body: JSON.stringify({ action: 'issue' }) });
+    assert.equal(issued.status, 200, 'a file code is issued for the upload'); const fileCode = (await issued.json()).code; assert.match(String(fileCode), /^HC/);
+    const quotaRefusal = await fetch(base + '/api/hashcod-shared-upload?action=prepare', { method: 'POST', headers: { ...headers, Cookie: cookie }, body: JSON.stringify({ id: 'fv_quota12345', access_code: fileCode, name: 'a.bin', size: 1 }) });
     assert.equal(quotaRefusal.status, 402); const refusal = await quotaRefusal.json(); assert.equal(refusal.code, 'storage_quota'); assert.equal(refusal.storage.allowed, 10485760);
     // visual builder: validated before it leaves PHP, forwarded fields only, 402 passes through
     const builderUrl = base + '/api/hashcod-builder', builderPost = (b, h = headers) => fetch(builderUrl, { method: 'POST', headers: { ...h, Cookie: cookie }, body: JSON.stringify(b) });
@@ -200,18 +203,20 @@ async function main() {
     assert.deepEqual(trialJson.subscription.trial,{active:true},'the free month date never reaches the browser'); assert(!JSON.stringify(trialJson).includes(String(trialEnd)),'no trace of the trial end in the response');
     const trialCookie=trialRes.headers.get('set-cookie').split(';')[0];
     const toolRoute=await fetch(base+'/api/hashcod-shared-files?action=list',{headers:{Cookie:trialCookie}}); assert.notEqual(toolRoute.status,403,'the free month opens the tool routes');
-    const paidRoute=await fetch(base+'/api/hashcod-review',{headers:{Cookie:trialCookie}}); assert.equal(paidRoute.status,403,'the free month does not open paid AI review'); assert.equal((await paidRoute.json()).code,'subscription_required');
+    const paidRoute=await fetch(base+'/api/hashcod-review',{headers:{Cookie:trialCookie}}); assert.equal(paidRoute.status,403,'the free month does not open AI review'); assert.equal((await paidRoute.json()).code,'admin_required','AI request review lives only in the admin dashboard');
     period={...period,subscription:{tier:'free',plan:null,expiresAt:null,monthlyRequests:0,trial:{active:false,endsAt:null}}};
     const trialOver=await fetch(periodUrl,{headers:{Cookie:trialCookie}}); const overCookie=trialOver.headers.get('set-cookie').split(';')[0];
     const closedRoute=await fetch(base+'/api/hashcod-shared-files?action=list',{headers:{Cookie:overCookie}}); assert.equal(closedRoute.status,403,'after the month the tool routes close again'); assert.equal((await closedRoute.json()).code,'subscription_required');
     period={...period,state:'expired',expiresAt:Math.floor(Date.now()/1000)-1};
-    const expired=await fetch(periodUrl,{headers:{Cookie:cookie}});assert.equal((await expired.json()).state,'expired');
+    // Once entered, the platform period never lapses back to "expired" (platform-period-api.php): the visitor is never
+    // sent back to "Entrar Gratis". Paid tools stay closed by the subscription, not by the period.
+    const expired=await fetch(periodUrl,{headers:{Cookie:cookie}});assert.equal((await expired.json()).state,'active','an entered period is pinned active');
     cookie=expired.headers.get('set-cookie').split(';')[0];
     const beforeBlocked=upstreamCalls;
     for(const route of ['/api/hashcod-shared-files?action=list','/api/hashcod-shared-state','/api/hashcod-file-vault?action=list','/hashcod-file-vault-fast-upload.php']) {
-      const denied=await fetch(base+route,{headers:{Cookie:cookie}});assert.equal(denied.status,403);assert.equal((await denied.json()).code,'platform_period_expired');
+      const denied=await fetch(base+route,{headers:{Cookie:cookie}});assert.equal(denied.status,403);assert.equal((await denied.json()).code,'subscription_required','without Pro or the free month the tools stay closed');
     }
-    assert.equal(upstreamCalls,beforeBlocked,'expired workspace actions reached upstream');
+    assert.equal(upstreamCalls,beforeBlocked,'closed workspace actions reached upstream');
     assert.equal((await periodPost({days:30,code:'incorrect'})).status,403);
     const renewed=await periodPost({days:30,code:'test-renewal-key'});assert.equal(renewed.status,200);assert.equal((await renewed.json()).state,'active');
     const oldToken = period.token;
@@ -221,7 +226,7 @@ async function main() {
     assert.equal(free.status,200); const result=await free.json();
     assert.equal(result.days,10); assert.equal(result.state,'active'); assert.equal(period.token,oldToken);
     assert(!JSON.stringify(result).includes(period.token),'Free identity must remain HttpOnly');
-    console.log('Period PHP facade: HttpOnly identity, free-entry bounds/CSRF/privacy, expired API guards and legacy renewal OK');
+    console.log('Period PHP facade: HttpOnly identity, free-entry bounds/CSRF/privacy, pinned period with subscription guards and legacy renewal OK');
     console.log('Shared PHP facade: exact JSON/text bytes, wrong-code errors and same-origin enforcement OK');
     console.log('Storage quota PHP facade: status, validated Biscuit redemption and 402 pass-through OK');
   } finally {

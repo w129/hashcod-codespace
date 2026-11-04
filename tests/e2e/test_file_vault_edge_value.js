@@ -7,7 +7,7 @@ const root = path.resolve(__dirname, '../../supabase/functions/hashcod-shared-cl
 function moduleFor(name, core) {
   const module = { exports: {} };
   const source = esbuild.transformSync(fs.readFileSync(path.join(root, name), 'utf8'), { loader: 'ts', format: 'cjs' }).code;
-  vm.runInNewContext(source, { module, exports: module.exports, require: p => p === './core.ts' ? core : moduleFor('file-value.ts', core), Request, Response, URL, Date, console });
+  vm.runInNewContext(source, { module, exports: module.exports, require: p => p === './core.ts' ? core : p === './storage-quota.ts' ? { assertStorageRoom: async () => {} } /* quota: test_storage_quota_postgres.cjs */ : moduleFor('file-value.ts', core), Request, Response, URL, Date, console });
   return module.exports;
 }
 (async () => {
@@ -33,6 +33,7 @@ function moduleFor(name, core) {
       return [...rows.values()].filter(r => r.status === 'ready');
     },
   };
+  core.sql.begin = async fn => fn(core.sql);   // prepare reserves the row inside a transaction
   const { files } = moduleFor('files.ts', core);
   const request = new Request('https://app.invalid', { method: 'POST' });
   const body = { id: 'fv_value_edge123', name: 'file.any', type: 'application/octet-stream', size: 4, access_code: 'chosen-code', priceUsdCents: 1250 };

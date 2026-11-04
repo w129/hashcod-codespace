@@ -19,7 +19,7 @@ assert(recovery.includes("window.addEventListener('focus',recoverPending)"), 'fo
 assert(recovery.includes("hashcod:file-vault-cloud-committed"), 'cloud-commit event missing');
 assert(recovery.includes("#d5FileVault .hfv-list-head button"), 'File Vault refresh trigger missing');
 
-assert(loader.includes("file-vault-commit-recovery.js?v=20261005-file-vault-commit-recovery1"), 'loader does not include commit recovery');
+assert(/file\-vault\-commit\-recovery\.js\?v=[0-9]{8}-[a-z0-9-]+/.test(loader), 'loader does not include commit recovery');
 assert(loader.indexOf('recovery.addEventListener') < loader.indexOf('document.head.appendChild(recovery)'), 'recovery load handler must be attached before insertion');
 assert(loader.includes('appendFileVaultFast'), 'fast transport continuation missing');
 

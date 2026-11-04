@@ -11,10 +11,10 @@ const core={sql,fail,mac,equal:(a,b)=>a===b,json:(v,status=200)=>Response.json(v
  openTicket:async t=>{if(t!=='admin-fixture')fail(403,'Admin required');return {kind:'tokenization-admin',period:admin,revision:'fixture'};},fileId:v=>v,code:v=>v};
 const modules={};
 function load(name){if(modules[name])return modules[name];const module={exports:{}};const source=esbuild.transformSync(fs.readFileSync('supabase/functions/hashcod-shared-cloud/'+name,'utf8'),{loader:'ts',format:'cjs'}).code;
- vm.runInNewContext(source,{module,exports:module.exports,require:p=>p==='./core.ts'?core:load(p.replace('./','')),crypto:crypto.webcrypto,TextEncoder,Uint32Array,Uint8Array,Response,Request,URL,Date,console,Deno:{serve:fn=>{modules.handler=fn;}}});return modules[name]=module.exports;}
+ vm.runInNewContext(source,{module,exports:module.exports,require:p=>p==='./core.ts'?core:load(p.replace('./','')),crypto:crypto.webcrypto,TextEncoder,TextDecoder,Uint32Array,Uint8Array,Response,Request,URL,Date,console,Deno:{serve:fn=>{modules.handler=fn;}}});return modules[name]=module.exports;}
 (async()=>{try{
  await sql.unsafe(`create schema hashcod_shared;
- create role anon; create role authenticated;
+ do $$ begin if not exists (select from pg_roles where rolname='anon') then create role anon; end if; if not exists (select from pg_roles where rolname='authenticated') then create role authenticated; end if; end $$;
  create table hashcod_shared.rate_limits(key text primary key,started timestamptz,attempts integer);
  create table hashcod_shared.access_periods(id uuid primary key,days integer,expires_at bigint);
  create table hashcod_shared.tokenization_config(id integer primary key,revision text);
@@ -22,6 +22,7 @@ function load(name){if(modules[name])return modules[name];const module={exports:
  create table hashcod_shared.tokenization_requests(id uuid default gen_random_uuid() primary key,period_id uuid,file_id text,file_name text,mime text,size bigint,price_usd_cents integer,phone text,email text,status text default 'pending',created_at timestamptz default now(),unique(period_id,file_id));
  create table hashcod_shared.files(id text primary key,name text,mime text,size bigint,price_usd_cents integer,code_hash text,status text);`);
  await sql.unsafe(fs.readFileSync('supabase/migrations/20261009005822_pro_subscription_access.sql','utf8'));
+ await sql.unsafe(fs.readFileSync('supabase/migrations/20261014120000_free_trial.sql','utf8'));   // the free month: entitlement checks read it
  const {subscription,subscriptionStatus,requirePro}=load('subscription.ts');
  const req=new Request('https://fixture.invalid',{method:'POST',headers:{'x-forwarded-for':'fixture-test'}});
  const issue=async(target=owner,plan='monthly')=>(await subscription('issue',admin,{adminTicket:'admin-fixture',reference:target,plan},req)).json();

@@ -6,7 +6,7 @@ const postgres = require('postgres');
 if (!process.env.HASHCOD_TEST_POSTGRES_URL) throw Error('Isolated test database URL required');
 const sql = postgres(process.env.HASHCOD_TEST_POSTGRES_URL, { max: 1, prepare: false });
 (async () => { try {
-  await sql.unsafe(`create role anon; create role authenticated; create role service_role;
+  await sql.unsafe(`do $$ begin if not exists (select from pg_roles where rolname='anon') then create role anon; end if; if not exists (select from pg_roles where rolname='authenticated') then create role authenticated; end if; end $$; create role service_role;
     create table public.l8_app_states(id int); create table public.l8_chat_messages(id int);
     grant all on public.l8_app_states, public.l8_chat_messages to anon, authenticated, service_role;`);
   const migration = fs.readFileSync('supabase/migrations/20261016130000_revoke_public_api_grants.sql', 'utf8');

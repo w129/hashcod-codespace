@@ -7,7 +7,7 @@ import useCommandAgent from './useCommandAgent';
 
 const text = (value, max = 1000) => String(value ?? '').slice(0, max);
 
-export default function HashcodCommandPane({ onNavigate, onCodeImport, draftNotice }) {
+export default function HashcodCommandPane({ onNavigate, onCodeImport, onWorkspaceRestore, draftNotice }) {
   const id = useId(), input = useRef(null), alive = useRef(false), running = useRef(null), nextId = useRef(0);
   const owner = useRef(undefined), identitySequence = useRef(0), identityRequests = useRef(new Set());
   const [source, setSource] = useState(''), [busy, setBusy] = useState(false), [suggesting, setSuggesting] = useState(false);
@@ -139,7 +139,7 @@ export default function HashcodCommandPane({ onNavigate, onCodeImport, draftNoti
         {parsed.ast && Object.keys(parsed.ast.args).length > 0 && <details className="hcc-plan"><summary>{importArgs || batchArgs ? 'Vista previa del código' : 'Ver parámetros validados'}</summary><pre>{batchArgs ? batchArgs.items.map((item, index) => `Fragmento ${index + 1}\n${item.code.slice(0, 700)}${item.code.length > 700 ? '\n… Vista parcial' : ''}`).join('\n\n') : importArgs ? importArgs.code.slice(0, 700) + (importArgs.code.length > 700 ? '\n… Vista previa limitada; se enviará el código completo.' : '') : JSON.stringify(parsed.ast.args, null, 2)}</pre></details>}
         <p id={`${id}-keyboard`} className="hcc-keyboard"><CornerDownLeft size={11} />{blockMode ? 'Enter añade una línea · Ctrl/⌘ + Enter prepara los bloques · st-net: separa con ; en una línea independiente' : 'Tab o Enter completa · Ctrl/⌘ + Enter ejecuta · ↑/↓ recupera historial'}</p>
       </form>
-      <CommandWorkspacePanel codeAccess={codeAccess} onCodeAccess={setCodeAccess} />
+      <CommandWorkspacePanel codeAccess={codeAccess} onCodeAccess={setCodeAccess} onRestore={onWorkspaceRestore} commandBusy={busy} />
       <div className="hcc-examples" aria-label="Ejemplos de comandos">{COMMAND_EXAMPLES.map(example => <button type="button" key={example} disabled={busy} onClick={() => { change(example, false); input.current?.focus(); }}>{/^\s*con\.dat\b/i.test(example) ? 'con.dat { código }' : /^\s*st-net\b/i.test(example) ? 'st-net ( código ; código )' : example}</button>)}</div>
       <div className="hcc-results" role="log" aria-label="Resultados de comandos" aria-live="polite" aria-relevant="additions text">{!history.length && <p className="hcc-empty">El historial permanece solo en esta ventana. Los resultados aparecen al ejecutar un comando.</p>}{history.map(record => <article className={`hcc-record hcc-record--${record.state}`} key={record.id}><div className="hcc-record-command"><code>{record.display || record.command}</code>{record.state === 'running' ? <LoaderCircle className="hcc-spin" size={13} aria-label="En ejecución" /> : record.state === 'done' ? <Check size={13} aria-label="Completado" /> : null}</div><strong>{record.title}</strong>{record.lines.length > 0 && <pre>{record.lines.join('\n')}</pre>}</article>)}</div>
       <details className="hcc-reference"><summary>Comandos disponibles</summary><ul>{COMMANDS.map(command => <li key={command.id}><code>{command.syntax}</code><span>{command.description}</span></li>)}</ul></details>

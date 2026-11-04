@@ -1,38 +1,79 @@
 import { useEffect, useRef, useState } from 'react';
 import { CONDAT_LANGUAGES, CONDAT_MAX_CODE_BYTES } from './condat-language.js';
+import { getPane } from './hatch-pane-registry.js';
+import { parseWorkspaceArchive } from './workspace-archive.js';
 
 export default function useConDatImport({ open, editors, onApplied }) {
   const bindings = useRef(editors), applied = useRef(onApplied), pending = useRef(null);
   bindings.current = editors; applied.current = onApplied;
   const [confirmation, setConfirmation] = useState(null), [epochs, setEpochs] = useState({});
   const [activeLanguages, setActiveLanguages] = useState(null);
+  function editorFor(language, workspace = false) {
+    if (bindings.current[language]) return bindings.current[language];
+    const pane = workspace && getPane(language);
+    return pane && { value: pane.code, set: pane.setCode, original: pane.originalCode, ready: pane.ready, legacyHandle: pane.setCode };
+  }
 
   function apply(task) {
     // React batches all setters: validate every destination before any write.
-    for (const item of task.items) bindings.current[item.language].set(item.code);
+    for (const item of task.items) editorFor(item.language, task.workspace).set(item.code);
     setEpochs(current => {
       const next = { ...current }, changed = new Set(task.items.map(item => item.language));
       if (changed.has('css')) changed.add('html');
       for (const language of changed) next[language] = (current[language] || 0) + 1;
       return next;
     });
-    setActiveLanguages(task.batch ? task.items.map(item => item.language) : null);
+    setActiveLanguages(task.workspace ? null : task.batch ? task.items.map(item => item.language) : null);
     for (const item of task.items) applied.current?.(item.language);
     requestAnimationFrame(() => {
-      const editor = bindings.current[task.items[0].language], node = document.getElementById(editor.inputId);
+      const editor = editorFor(task.items[0].language, task.workspace), node = editor?.inputId ? document.getElementById(editor.inputId) : [...document.querySelectorAll('[data-code-pane]')].find(pane => pane.dataset.codePane === task.items[0].language)?.querySelector('textarea');
       node?.focus({ preventScroll: true }); node?.scrollIntoView({ block: 'nearest' });
     });
   }
 
   function settle(accept, notify = true) {
     const task = pending.current; if (!task) return;
+    if (accept && task.verify) {
+      if (task.verifying) return;
+      task.verifying = true; setConfirmation(current => current && { ...current, verifying: true });
+      Promise.resolve().then(() => task.verify()).then(() => {
+        if (pending.current !== task || task.signal?.aborted) return;
+        task.verify = null; settle(true);
+      }).catch(error => {
+        if (pending.current !== task) return;
+        pending.current = null; task.signal?.removeEventListener('abort', task.onAbort);
+        setConfirmation(null); task.reject(error);
+      });
+      return;
+    }
     pending.current = null; task.signal?.removeEventListener('abort', task.onAbort);
     if (notify) setConfirmation(null);
     if (!accept || task.signal?.aborted) { task.resolve(false); return; }
-    if (task.items.some(item => bindings.current[item.language].value !== item.previous)) {
+    if (task.items.some(item => {
+      const editor = editorFor(item.language, task.workspace);
+      return !editor || editor.ready === false || typeof editor.set !== 'function' || editor.value !== item.previous || item.legacyHandle && item.legacyHandle !== editor.legacyHandle;
+    })) {
       task.reject(new Error('Un bloque cambió mientras confirmabas. Vuelve a importar el código.')); return;
     }
     apply(task); task.resolve(true);
+  }
+  function restoreWorkspace(source, { signal, verify } = {}) {
+    const archive = parseWorkspaceArchive(source);
+    if (typeof verify !== 'function') throw new Error('No se pudo verificar la sesión de restauración.');
+    const items = archive.blocks.map(block => {
+      const editor = editorFor(block.id, true);
+      if (!editor || typeof editor.set !== 'function' || editor.ready === false) throw new Error('Muestra todos los bloques y espera a que terminen de cargar antes de restaurar.');
+      return { language: block.id, label: block.filename, code: block.code, previous: editor.value, legacyHandle: editor.legacyHandle };
+    });
+    if (signal?.aborted || !open) return Promise.resolve(false);
+    settle(false);
+    return new Promise((resolve, reject) => {
+      const task = { items, workspace: true, signal, verify, resolve, reject, onAbort: () => settle(false) };
+      pending.current = task; signal?.addEventListener('abort', task.onAbort, { once: true });
+      if (signal?.aborted) settle(false);
+      else setConfirmation({ archive: true, label: 'la copia del espacio de trabajo', count: items.length, changed: items.filter(item => item.previous !== item.code).length,
+        code: items.map(item => `--- ${item.label} ---\n${item.code}`).join('\n\n') });
+    });
   }
 
   useEffect(() => { if (!open) { settle(false); setActiveLanguages(null); } }, [open]);
@@ -63,6 +104,7 @@ export default function useConDatImport({ open, editors, onApplied }) {
       else setConfirmation({ label: drafts.map(item => item.label).join(', '), batch: task.batch, count: drafts.length, code: items.map(item => task.batch ? `--- ${item.label} ---\n${item.code}` : item.code).join('\n\n') });
     });
   }
-  return { importCode, epochs, activeLanguages, showAll: () => setActiveLanguages(null), confirmation, confirm: () => settle(true), cancel: () => settle(false) };
+  return { importCode, restoreWorkspace, epochs, activeLanguages, showAll: () => setActiveLanguages(null), confirmation, confirm: () => settle(true), cancel: () => settle(false) };
 }
+
 

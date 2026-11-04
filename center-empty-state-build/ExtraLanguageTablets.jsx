@@ -65,8 +65,8 @@ function ExtraCodeTablet({ id, lang, label, filename, icon, badge, docs, note, r
   const parts = useMemo(() => tokenizeToParts(code, lang), [code, lang]);
 
   useEffect(() => {
-    registerPane({ id, label, filename, lang, code, originalCode: initialCode, group: 'languages', ready });
-  }, [id, label, filename, lang, code, initialCode, ready]);
+    registerPane({ id, label, filename, lang, code, originalCode: initialCode, group: 'languages', ready, setCode });
+  }, [id, label, filename, lang, code, initialCode, ready, setCode]);
   useEffect(() => () => unregisterPane(id), [id]);
 
   useEffect(() => () => { if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current); }, []);
@@ -202,7 +202,7 @@ function ExtraCodeTablet({ id, lang, label, filename, icon, badge, docs, note, r
 }
 
 export default function ExtraLanguageTablets({ tablets, drafts, epochs, activeLanguages }) {
-  return <>{tablets.filter(item => !activeLanguages || activeLanguages.includes(item.id)).map(tablet => <ExtraCodeTablet key={`${tablet.id}-${epochs?.[tablet.id] || 0}`} {...tablet} value={tablet.docs ? drafts?.values[tablet.id] : undefined} onChange={tablet.docs && drafts ? value => drafts.set(tablet.id, value) : undefined} ready={!tablet.docs || drafts?.ready !== false} />)}</>;
+  return <>{tablets.filter(item => !activeLanguages || activeLanguages.includes(item.id)).map(tablet => <ExtraCodeTablet key={`${tablet.id}-${tablet.docs ? epochs?.[tablet.id] || 0 : 0}`} {...tablet} value={tablet.docs ? drafts?.values[tablet.id] : undefined} onChange={tablet.docs && drafts ? value => drafts.set(tablet.id, value) : undefined} ready={!tablet.docs || drafts?.ready !== false} />)}</>;
 }
 
 

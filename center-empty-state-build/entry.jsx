@@ -1065,7 +1065,7 @@ function HatchCodeEditor({ open, onClose }) {
           </div>
 
           <div id="d5HatchCodeGrid" className={`hatch-code-grid-scroll${codeImport.activeLanguages ? ' hatch-code-grid--minired' : ''}`}>
-            <HashcodCommandPane onNavigate={navigateCommand} onCodeImport={codeImport.importCode} draftNotice={modernDrafts.ready ? modernDrafts.notice : 'Cargando borradores de lenguajes…'} />
+            <HashcodCommandPane onNavigate={navigateCommand} onCodeImport={codeImport.importCode} onWorkspaceRestore={codeImport.restoreWorkspace} draftNotice={modernDrafts.ready ? modernDrafts.notice : 'Cargando borradores de lenguajes…'} />
             {codeImport.activeLanguages && <div className="hcc-minired-workspace" role="status"><span><strong>Entorno de minired</strong> · {codeImport.activeLanguages.join(' · ')}<small>Bloques preparados. El entrenamiento y la exportación ONNX se realizan en tu software local.</small></span><button type="button" onClick={codeImport.showAll}>Mostrar todos los bloques</button></div>}
             {(!codeImport.activeLanguages || codeImport.activeLanguages.includes('tsx')) && <>
             <CodePane
@@ -2454,6 +2454,7 @@ if (document.readyState === "loading") {
 } else {
   mountEntry();
 }
+
 
 
 

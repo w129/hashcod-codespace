@@ -202,7 +202,10 @@ function ExtraCodeTablet({ id, lang, label, filename, icon, badge, docs, note, r
 }
 
 export default function ExtraLanguageTablets({ tablets, drafts, epochs, activeLanguages }) {
-  return <>{tablets.filter(item => !activeLanguages || activeLanguages.includes(item.id)).map(tablet => <ExtraCodeTablet key={`${tablet.id}-${tablet.docs ? epochs?.[tablet.id] || 0 : 0}`} {...tablet} value={tablet.docs ? drafts?.values[tablet.id] : undefined} onChange={tablet.docs && drafts ? value => drafts.set(tablet.id, value) : undefined} ready={!tablet.docs || drafts?.ready !== false} />)}</>;
+  // Keep legacy drafts above filtered children: hiding a pane must not reset its source.
+  const [legacy, setLegacy] = useState(() => Object.fromEntries(tablets.filter(item => !item.docs).map(item => [item.id, item.code])));
+  const legacySetters = useMemo(() => Object.fromEntries(tablets.filter(item => !item.docs).map(item => [item.id, code => setLegacy(current => ({ ...current, [item.id]: code }))])), [tablets]);
+  return <>{tablets.filter(item => !activeLanguages || activeLanguages.includes(item.id)).map(tablet => <ExtraCodeTablet key={`${tablet.id}-${tablet.docs ? epochs?.[tablet.id] || 0 : 0}`} {...tablet} value={tablet.docs ? drafts?.values[tablet.id] : legacy[tablet.id]} onChange={tablet.docs && drafts ? value => drafts.set(tablet.id, value) : legacySetters[tablet.id]} ready={!tablet.docs || drafts?.ready !== false} />)}</>;
 }
 
 

@@ -182,7 +182,7 @@ export const packageSchema = z.discriminatedUnion("kind", [
       tools: z.array(identifier).max(128),
       skills: z.array(packageName).max(128),
       variables: z
-        .record(z.string().max(4096))
+        .record(z.string(), z.string().max(4096))
         .refine((v) => Object.keys(v).length <= 128),
     })
     .strict(),

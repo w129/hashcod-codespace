@@ -22,13 +22,13 @@ async function run() {
     }
     if (pathname.startsWith('/api/')) { res.setHeader('Content-Type', 'application/json'); res.end('{"ok":true,"files":[]}'); return; }
     if (pathname === '/') {
-      res.setHeader('Content-Type', 'text/html');
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
       res.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; frame-src 'none'; connect-src 'self'");
       res.end('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/components/center-empty-state.bundle.css"></head><body><main><div id="d5CenterEmptyStateMount"></div></main><footer></footer><script src="/components/center-empty-state.bundle.js"></script></body></html>'); return;
     }
     const file = path.resolve(root, '.' + pathname);
     if (!pathname.startsWith('/components/') || !file.startsWith(root + path.sep) || !fs.existsSync(file) || !['.js', '.css'].includes(path.extname(file))) { res.writeHead(404); res.end(); return; }
-    res.setHeader('Content-Type', file.endsWith('.css') ? 'text/css' : 'text/javascript'); fs.createReadStream(file).pipe(res);
+    res.setHeader('Content-Type', file.endsWith('.css') ? 'text/css; charset=utf-8' : 'text/javascript; charset=utf-8'); fs.createReadStream(file).pipe(res);
   });
   await new Promise(r => server.listen(0, '127.0.0.1', r));
   let browser;

@@ -138,7 +138,7 @@ export function importPackage(name: string, content: string): Package {
         model: z.string().optional(),
         tools: z.array(z.string()).optional(),
         skills: z.array(z.string()).optional(),
-        variables: z.record(z.string()).optional(),
+        variables: z.record(z.string(), z.string()).optional(),
         instructions: z.string().optional(),
       })
       .strict()

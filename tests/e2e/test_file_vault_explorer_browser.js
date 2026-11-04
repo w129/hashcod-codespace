@@ -18,11 +18,11 @@ function samplePdf() {
 }
 
 async function main() {
-  let period = {ok:true,state:'choose',days:null,expiresAt:null,serverNow:Math.floor(Date.now()/1000)};
+  let period = {ok:true,state:'choose',days:null,expiresAt:null,serverNow:Math.floor(Date.now()/1000),subscription:{tier:'free'}};   // the real ledger always reports the subscription
   const server = http.createServer(async (request, response) => {
     const pathname = new URL(request.url, 'http://localhost').pathname;
     if (pathname === '/') {
-      response.setHeader('Content-Type', 'text/html');
+      response.setHeader('Content-Type', 'text/html; charset=utf-8');
       // Same protection boundaries as production, including no document frames.
       response.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; frame-src 'self'; connect-src 'self'");
       response.end('<html><head><link rel="stylesheet" href="/components/center-empty-state.bundle.css"><link rel="stylesheet" href="/components/file-vault-totp.css"><link rel="stylesheet" href="/components/first-screen-mobile.css"></head><body data-hashcod-entry-intro="1" style="margin:0;background:#f7f7f7"><main><div class="entry-empty-state-stage"><div class="entry-empty-state-mount" id="d5CenterEmptyStateMount"></div></div></main><script src="/components/file-vault-totp.bundle.js"></script><script src="/components/center-empty-state.bundle.js"></script></body></html>');
@@ -41,7 +41,7 @@ async function main() {
     }
     const absolute = path.resolve(root, '.' + pathname);
     if (!pathname.startsWith('/components/') || !absolute.startsWith(root + path.sep) || !fs.existsSync(absolute) || fs.statSync(absolute).isDirectory()) { response.writeHead(404); response.end(); return; }
-    response.setHeader('Content-Type', pathname.endsWith('.css') ? 'text/css' : pathname.endsWith('.js') ? 'text/javascript' : pathname.endsWith('.wasm') ? 'application/wasm' : 'application/octet-stream');
+    response.setHeader('Content-Type', pathname.endsWith('.css') ? 'text/css; charset=utf-8' : pathname.endsWith('.js') ? 'text/javascript; charset=utf-8' : pathname.endsWith('.wasm') ? 'application/wasm' : 'application/octet-stream');
     fs.createReadStream(absolute).pipe(response);
   });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -62,7 +62,7 @@ async function main() {
     await page.evaluate(async pdf => {
       for (const [id, name, type, data] of [
         ['fv_browser_pdf_12345', 'report.pdf', 'application/pdf', pdf],
-        ['fv_browser_html_12345', 'example.html', 'text/html', '<script>window.PWNED=true</script>'],
+        ['fv_browser_html_12345', 'example.html', 'text/html; charset=utf-8', '<script>window.PWNED=true</script>'],
         ['fv_browser_text_12345', 'notes.txt', 'text/plain', 'Protected notes'],
       ]) await window.HashcodFileVaultTotp.saveLocal(new File([data], name, { type }), id, 'same-file-code', 1250);
       window.dispatchEvent(new CustomEvent('hashcod:file-vault-saved'));
@@ -81,8 +81,10 @@ async function main() {
     await page.locator('#d5FilesExplorer .hfv-loading-state').waitFor();
     for (const viewport of [{ width: 1440, height: 900 }, { width: 320, height: 700 }, { width: 390, height: 844 }, { width: 700, height: 500 }]) {
       await page.setViewportSize(viewport);
+      // More tools sit above Files now (Hashcod Command, the forms row): on short screens the visitor scrolls to it.
+      await page.locator('#d5FilesExplorer').scrollIntoViewIfNeeded();
       const tree = await page.locator('#d5FilesExplorer').boundingBox();
-      const actions = await page.locator('.hashcod-empty-state-actions-row').boundingBox();
+      const actions = await page.locator('.hashcod-empty-state-actions-row').last().boundingBox();   // paged tools row, then the forms row
       assert(tree.y >= actions.y + actions.height, 'Files must appear below icons');
       assert(tree.x >= 0 && tree.x + tree.width <= viewport.width + 1 && tree.y + tree.height <= viewport.height + 1, 'Files must remain visible without viewport overflow: ' + JSON.stringify({ viewport, tree }));
       assert(tree.width <= 500 && tree.height <= 350, 'Files must keep its bounded dimensions: ' + JSON.stringify({ viewport, tree }));

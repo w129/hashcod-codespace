@@ -775,7 +775,7 @@ function execute(
         throw new Error("Argumentos JSON inválidos");
       }
       rejectDangerous(data);
-      const input = z.record(z.unknown()).parse(data);
+      const input = z.record(z.string(), z.unknown()).parse(data);
       const lang =
         (m[2] as "coffee" | "dart" | undefined) ??
         (ctx.activeFile?.endsWith(".dart") ? "dart" : "coffee");

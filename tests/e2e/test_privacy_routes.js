@@ -36,8 +36,9 @@ async function check(router, railway) {
   await new Promise(resolve => reservation.listen(0, '127.0.0.1', resolve));
   const port = reservation.address().port;
   await new Promise(resolve => reservation.close(resolve));
+  // A simulated Railway also carries the vault master key: real Railway always has it (the entrypoint refuses to start without).
   const server = spawn(process.env.PHP_BIN || 'php', ['-S', `127.0.0.1:${port}`, '-t', root, router], {
-    cwd: root, env: { ...process.env, RAILWAY_ENVIRONMENT_ID: railway ? 'privacy-test' : '', L8_CODE_ACCESS_REQUIRED: '0' },
+    cwd: root, env: { ...process.env, RAILWAY_ENVIRONMENT_ID: railway ? 'privacy-test' : '', ...(railway ? { L8_VAULT_MASTER_KEY: 'privacy-test-vault-master-key-0123456789abcdef' } : {}), L8_CODE_ACCESS_REQUIRED: '0' },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   let logs = '', startupError;

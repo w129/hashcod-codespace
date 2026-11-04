@@ -22,7 +22,7 @@ async function layout(page, width) {
   const result = await page.evaluate(width => {
     const box = selector => { const r = document.querySelector(selector).getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top + scrollY, bottom: r.bottom + scrollY }; };
     return {
-      calendar: box('#d5FirstScreenCalendar'), actions: box('.hashcod-empty-state-actions-row'), files: box('#d5FilesExplorer'), recommendation: box('.hpa-panel'), footer: box('#d5PreviewPolicyFooter'),
+      calendar: box('#d5FirstScreenCalendar'), firstScreenStack: box('.first-screen-menu-stack'), actions: box('.hashcod-empty-state-actions-row'), files: box('#d5FilesExplorer'), recommendation: box('.hpa-panel'), footer: box('#d5PreviewPolicyFooter'),
       stagePosition: getComputedStyle(document.querySelector('.entry-empty-state-stage')).position,
       footerPosition: getComputedStyle(document.querySelector('#d5PreviewPolicyFooter')).position,
       documentWidth: document.documentElement.scrollWidth,
@@ -38,7 +38,8 @@ async function layout(page, width) {
   assert.equal(result.stagePosition, 'static', 'phone actions must participate in normal document flow');
   assert.equal(result.footerPosition, 'static', 'phone footer must not cover content');
   assert(result.actions.top >= result.calendar.bottom + 8, 'actions must follow the complete calendar without overlap');
-  assert(result.actions.top <= result.calendar.bottom + 120, 'hidden desktop wrappers must not leave a large gap: ' + JSON.stringify(result));
+  // Below the calendar the first screen also stacks Activity (and Invite for Pro); the gap is measured from the last panel.
+  assert(result.actions.top <= result.firstScreenStack.bottom + 120, 'hidden desktop wrappers must not leave a large gap: ' + JSON.stringify(result));
   assert(result.files.top >= result.actions.bottom + 8, 'Files must follow the action buttons');
   assert(result.recommendation.top >= result.files.bottom + 8, 'recommendation must follow Files');
   assert(result.footer.top >= result.recommendation.bottom + 8, 'privacy control must follow the recommendation: ' + JSON.stringify(result));

@@ -7,8 +7,8 @@ const {chromium} = require('playwright');
 const root = path.resolve(__dirname, '../..');
 (async () => {
   const server = http.createServer((req,res) => {
-    if (req.url === '/native.js') { res.setHeader('Content-Type','text/javascript'); return res.end(fs.readFileSync(path.join(root,'components/csp-native-handlers.js'))); }
-    if (req.url === '/bindings.js') { res.setHeader('Content-Type','text/javascript'); return res.end(fs.readFileSync(path.join(root,'components/csp-event-bindings.js'))); }
+    if (req.url === '/native.js') { res.setHeader('Content-Type','text/javascript; charset=utf-8'); return res.end(fs.readFileSync(path.join(root,'components/csp-native-handlers.js'))); }
+    if (req.url === '/bindings.js') { res.setHeader('Content-Type','text/javascript; charset=utf-8'); return res.end(fs.readFileSync(path.join(root,'components/csp-event-bindings.js'))); }
     res.setHeader('Content-Security-Policy', "default-src 'none'; script-src 'self' 'nonce-test' 'wasm-unsafe-eval'; script-src-attr 'none'; style-src 'nonce-test'; connect-src 'self'; img-src 'self';");
     res.end(`<style nonce="test">#button{color:rgb(1,2,3)}</style><button id="button" data-hc-click="test">Run</button><script nonce="test" src="/bindings.js"></script><script nonce="test">window.calls=[];window.evalBlocked=false;try{eval('window.evalExecuted=true')}catch(e){window.evalBlocked=true;}window.wasmReady=WebAssembly.compile(new Uint8Array([0,97,115,109,1,0,0,0])).then(()=>true); window.openPrivacyPolicyModal=()=>{window.privacyOpened=true;}; HashcodCspEvents.register({test:function(event,args){ calls.push({id:this.id,arg:args[0]}); return false; }});</script><script nonce="test" src="/native.js"></script>`);
   });

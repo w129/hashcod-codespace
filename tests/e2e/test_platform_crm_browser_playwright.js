@@ -11,7 +11,7 @@ const root = path.resolve(__dirname, '../..');
 const server = http.createServer((req, res) => {
   const pathname = new URL(req.url, 'http://localhost').pathname;
   if (pathname === '/components/platform-crm.js' || pathname === '/components/platform-crm.css') {
-    res.setHeader('Content-Type', pathname.endsWith('.js') ? 'text/javascript' : 'text/css');
+    res.setHeader('Content-Type', pathname.endsWith('.js') ? 'text/javascript; charset=utf-8' : 'text/css; charset=utf-8');
     return res.end(fs.readFileSync(path.join(root, pathname.slice(1))));
   }
   if (pathname === '/hashcod-sync.php') {
@@ -20,7 +20,7 @@ const server = http.createServer((req, res) => {
   }
   if (pathname !== '/') { res.writeHead(404); return res.end(); }
   const nonce = crypto.randomBytes(18).toString('base64');
-  res.setHeader('Content-Type', 'text/html');
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Content-Security-Policy', `default-src 'none'; script-src 'self' 'nonce-${nonce}'; script-src-attr 'none'; style-src 'self' 'nonce-${nonce}'; style-src-attr 'unsafe-inline'; connect-src 'self'; img-src 'self'; base-uri 'none';`);
   res.end(`<!doctype html><html><head><link rel="stylesheet" href="/components/platform-crm.css"><script nonce="${nonce}">window.cspViolations=[];document.addEventListener('securitypolicyviolation',e=>window.cspViolations.push(e.violatedDirective));</script><script nonce="${nonce}" defer src="/components/platform-crm.js"></script></head><body><div class="top-bar-right"></div>${Array.from({length:64},(_,i)=>`<div class="tb-slot" data-slot="${i+1}"></div>`).join('')}</body></html>`);
 });

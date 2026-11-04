@@ -15,10 +15,10 @@ const esbuild = require(path.join(root, 'center-empty-state-build/node_modules/e
     server = http.createServer((request, response) => {
       const url = new URL(request.url, 'http://localhost');
       if (request.method === 'POST') posts++;
-      if (url.pathname === '/ui.js' || url.pathname === '/ui.css') { response.writeHead(200, { 'Content-Type': url.pathname.endsWith('.js') ? 'text/javascript' : 'text/css' }); return response.end(fs.readFileSync(path.join(temp, url.pathname.slice(1)))); }
+      if (url.pathname === '/ui.js' || url.pathname === '/ui.css') { response.writeHead(200, { 'Content-Type': url.pathname.endsWith('.js') ? 'text/javascript; charset=utf-8' : 'text/css; charset=utf-8' }); return response.end(fs.readFileSync(path.join(temp, url.pathname.slice(1)))); }
       if (url.pathname === '/api/platform-auth') { response.writeHead(200, { 'Content-Type': 'application/json' }); return response.end(JSON.stringify({ ok: true, signedIn: true, userId: '12345678-1234-4234-8234-123456789abc' })); }
       if (url.pathname.startsWith('/api/')) { response.writeHead(500, { 'Content-Type': 'application/json' }); return response.end('{"ok":false}'); }
-      response.writeHead(200, { 'Content-Type': 'text/html', 'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'" });
+      response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'" });
       response.end('<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><div id="root"></div><link rel="stylesheet" href="/ui.css"><script src="/ui.js"></script>');
     });
     await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));

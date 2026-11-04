@@ -32,10 +32,10 @@ const esbuild = require(path.join(root, 'center-empty-state-build/node_modules/e
           else respond(answer);
         });
       } else if (req.url.startsWith('/apps/open-design/')) {
-        res.writeHead(200, { 'Content-Type': 'text/html' }); res.end('<!doctype html><title>Trusted wrapper fixture</title><p>Wrapper fixture</p>');
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); res.end('<!doctype html><title>Trusted wrapper fixture</title><p>Wrapper fixture</p>');
       } else if (req.url === '/ui.js' || req.url === '/ui.css') {
-        res.writeHead(200, { 'Content-Type': req.url.endsWith('.js') ? 'text/javascript' : 'text/css' }); res.end(fs.readFileSync(req.url.endsWith('.js') ? output : output.replace(/\.js$/, '.css')));
-      } else { res.writeHead(200, { 'Content-Type': 'text/html' }); res.end('<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><div id="root"></div><link rel="stylesheet" href="/ui.css"><script src="/ui.js"></script>'); }
+        res.writeHead(200, { 'Content-Type': req.url.endsWith('.js') ? 'text/javascript; charset=utf-8' : 'text/css; charset=utf-8' }); res.end(fs.readFileSync(req.url.endsWith('.js') ? output : output.replace(/\.js$/, '.css')));
+      } else { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); res.end('<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><div id="root"></div><link rel="stylesheet" href="/ui.css"><script src="/ui.js"></script>'); }
     });
     await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
     browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, headless: true, args: ['--no-sandbox'] });

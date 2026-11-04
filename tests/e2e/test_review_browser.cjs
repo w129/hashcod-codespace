@@ -6,8 +6,10 @@ const owned='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',sid='bbbbbbbb-bbbb-4bbb-8bbb-
 const checks=['sandbox','tests','sast','secrets','deps'].map(kind=>({kind,tool:'Fixture',tool_version:'1',status:'complete',passed:true,scope:'Prueba del flujo visual.'}));
 (async()=>{
  const server=http.createServer((req,res)=>{
-  if(req.url.startsWith('/components/')){const file=path.join(root,req.url);res.setHeader('Content-Type',req.url.endsWith('.css')?'text/css':'text/javascript');return res.end(fs.readFileSync(file));}
-  const now=Math.floor(Date.now()/1000);res.setHeader('Content-Type','text/html');res.end(`<html lang="es"><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/components/center-empty-state.bundle.css"></head><body data-hashcod-period-days="10" data-hashcod-period-expires-at="${now+864000}" data-hashcod-period-now="${now}"><main><div id="d5CenterEmptyStateMount"></div></main><footer></footer><script src="/components/center-empty-state.bundle.js"></script></body></html>`);
+  // The review chat lives in the admin dashboard (Negocio > Revisar solicitudes), opened from its "Revisión con IA" button.
+  if(req.url.startsWith('/admin')){res.setHeader('Content-Type','text/html; charset=utf-8');return res.end('<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/components/admin-dashboard.bundle.css"></head><body><div id="hashcodAdminRoot"></div><script src="/components/admin-dashboard.bundle.js"></script></body></html>');}
+  if(req.url.startsWith('/components/')){const file=path.join(root,req.url);res.setHeader('Content-Type',req.url.endsWith('.css')?'text/css; charset=utf-8':'text/javascript; charset=utf-8');return res.end(fs.readFileSync(file));}
+  const now=Math.floor(Date.now()/1000);res.setHeader('Content-Type','text/html; charset=utf-8');res.end(`<html lang="es"><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/components/center-empty-state.bundle.css"></head><body data-hashcod-period-days="10" data-hashcod-period-expires-at="${now+864000}" data-hashcod-period-now="${now}"><main><div id="d5CenterEmptyStateMount"></div></main><footer></footer><script src="/components/center-empty-state.bundle.js"></script></body></html>`);
  });await new Promise(r=>server.listen(0,'127.0.0.1',r));const base=`http://127.0.0.1:${server.address().port}`;
  const browser=await chromium.launch({headless:true});
  try{
@@ -18,6 +20,8 @@ const checks=['sandbox','tests','sast','secrets','deps'].map(kind=>({kind,tool:'
     const request=route.request(),url=new URL(request.url());let data;
     if(url.pathname==='/api/platform-period')data={ok:true,state:'active',subscription:{tier:'pro',expiresAt:Math.floor(Date.now()/1000)+864000,monthlyRequests:25},days:10,expiresAt:Math.floor(Date.now()/1000)+864000,serverNow:Math.floor(Date.now()/1000)};
     else if(url.pathname.includes('hashcod-shared'))data={ok:true,files:[]};
+    else if(url.pathname==='/api/admin/uploaded-files')data={ok:true,files:[]};
+    else if(url.pathname.startsWith('/api/admin/'))data={ok:true};
     else if(url.pathname==='/api/hashcod-review/verify')data={ok:true,valid:!revoked};
     else if(request.method()==='GET')data={ok:true,csrf:'fixture-csrf',requests:[{id:owned,name:'<img onerror=alert(1)>.py',size:48,status:'pending',available:true}],config:{models:[{id:'claude-sonnet-5-5',inputUsdPerMillion:2,outputUsdPerMillion:10}],scope:'Archivo único en WASI.'}};
     else{
@@ -29,9 +33,9 @@ const checks=['sandbox','tests','sast','secrets','deps'].map(kind=>({kind,tool:'
     }
     await route.fulfill({json:data});
    });
-   await page.goto(base);
-   await page.locator('.hpa-panel').waitFor();
-   await page.locator('#d5ExpandingAction2').click();const dialog=page.locator('#d5ReviewChat');await dialog.waitFor();
+   await page.goto(base+'/admin#revisar-solicitudes');
+   const opener=page.getByRole('button',{name:'Revisión con IA'});await opener.waitFor();
+   await opener.click();const dialog=page.locator('#d5ReviewChat');await dialog.waitFor();
    await page.getByLabel('API key de Anthropic').fill('sk-ant-synthetic-fixture-key-1234567890');await page.locator('.hrc-consent input').check();
    await page.getByRole('button',{name:'Validar clave y comenzar'}).click();await page.getByRole('alert').waitFor();assert.equal(await page.getByLabel('API key de Anthropic').inputValue(),'');assert.equal(await page.locator('.hrc-whatsapp').count(),0);
    keyRejected=false;await page.getByLabel('API key de Anthropic').fill('sk-ant-synthetic-fixture-key-1234567890');await page.getByRole('button',{name:'Validar clave y comenzar'}).click();await page.locator('.hrc-review-card').waitFor();assert.equal(await dialog.locator('img').count(),0);
@@ -43,7 +47,7 @@ const checks=['sandbox','tests','sast','secrets','deps'].map(kind=>({kind,tool:'
    if(process.env.REVIEW_SCREENSHOT_DIR){fs.mkdirSync(process.env.REVIEW_SCREENSHOT_DIR,{recursive:true});await page.screenshot({path:path.join(process.env.REVIEW_SCREENSHOT_DIR,`review-${viewport.width}.png`)});}
    await page.getByRole('button',{name:'Nueva revisión'}).click();await page.getByLabel('API key de Anthropic').waitFor();result='needs_human';
    await page.getByLabel('API key de Anthropic').fill('sk-ant-synthetic-fixture-key-1234567890');await page.locator('.hrc-consent input').check();await page.getByRole('button',{name:'Validar clave y comenzar'}).click();await page.locator('.hrc-review-card').waitFor();await page.getByRole('button',{name:'Solicitar dictamen final'}).click();await page.getByText('Se requiere revisión humana',{exact:true}).waitFor();assert.equal(await page.locator('.hrc-whatsapp').count(),0);
-   await page.getByRole('button',{name:'Cerrar revisión'}).click();await dialog.waitFor({state:'detached'});assert.equal(await page.locator('#d5ExpandingAction2').evaluate(n=>document.activeElement===n),true);
+   await page.getByRole('button',{name:'Cerrar revisión'}).click();await dialog.waitFor({state:'detached'});assert.equal(await opener.evaluate(n=>document.activeElement===n),true,'focus returns to the button that opened the review');
    await page.close();console.log(`Review browser ${viewport.width}x${viewport.height}: key failure, clearing, consent, chat, verified-only WhatsApp, human review, XSS, focus and layout OK`);
   }
  }finally{await browser.close();server.close();}

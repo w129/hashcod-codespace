@@ -39,6 +39,23 @@ function audit(dir, omitDev) {
   return { counts: v, names: Object.entries(data.vulnerabilities || {}).map(([n, x]) => `${x.severity} ${n}`) };
 }
 
+/** pnpm workspaces (skill-chat): production dependencies only, same moderate-or-worse bar. */
+function pnpmWorkspaces(dir, out = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name), rel = path.relative(root, full);
+    if (entry.isDirectory()) { if (!SKIP.test(rel + '/') && !entry.name.startsWith('.')) pnpmWorkspaces(full, out); }
+    else if (entry.name === 'pnpm-lock.yaml') out.push(path.dirname(full));
+  }
+  return out;
+}
+function pnpmAudit(dir) {
+  let raw;
+  try { raw = execFileSync('pnpm', ['audit', '--prod', '--json'], { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }); }
+  catch (e) { if (e.code === 'ENOENT') return null; raw = e.stdout; }
+  const data = JSON.parse(raw || '{}');
+  return Object.values(data.advisories || {}).filter(a => ['moderate', 'high', 'critical'].includes(a.severity)).map(a => `${a.severity} ${a.module_name}`);
+}
+
 let failed = false;
 for (const file of REQUIRED_ASSETS) {
   if (!fs.existsSync(path.join(root, file))) { console.error(`✗ missing shipped asset: ${file}`); failed = true; }
@@ -50,6 +67,13 @@ for (const dir of lockfiles(root).sort()) {
   if (blocking) { console.error(`✗ ${name}: production dependencies with known vulnerabilities → ${prod.names.join(', ')}`); failed = true; }
   else if (all.counts.total) console.log(`• ${name}: production clean; dev-only findings (not shipped): ${all.names.join(', ')}`);
   else console.log(`✓ ${name}`);
+}
+for (const dir of pnpmWorkspaces(root).sort()) {
+  const name = path.relative(root, dir);
+  const found = pnpmAudit(dir);
+  if (found === null) console.log(`• ${name}: pnpm not installed here, skipped (verify-skill-chat.yml audits it)`);
+  else if (found.length) { console.error(`✗ ${name}: production dependencies with known vulnerabilities → ${[...new Set(found)].join(', ')}`); failed = true; }
+  else console.log(`✓ ${name} (pnpm)`);
 }
 if (failed) { console.error('\nFix: npm audit fix in that folder, or pin a patched version with "overrides" and rerun the tests.'); process.exit(1); }
 console.log('\nOK dependencies: no moderate/high/critical vulnerability reaches production; shipped assets present.');

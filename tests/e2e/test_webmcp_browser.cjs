@@ -21,7 +21,7 @@ const fixture = `<!doctype html><html><head><title>Hashcod fixture</title><style
 async function main() {
  const paths = [];
  const server = http.createServer((req,res)=>{
-  paths.push(req.url);res.setHeader('Content-Type',req.url.startsWith('/api/')?'application/json':req.url==='/bridge.js'?'text/javascript':'text/html');
+  paths.push(req.url);res.setHeader('Content-Type',req.url.startsWith('/api/')?'application/json':req.url==='/bridge.js'?'text/javascript; charset=utf-8':'text/html; charset=utf-8');
   if(req.url==='/bridge.js')return res.end(script);
   if(req.url.startsWith('/api/platform-auth'))return res.end(JSON.stringify({ok:true,required:true,signedIn:true,email:'private@hashcod.test',recoveryCode:'SECRET-BACKEND'}));
   if(req.url==='/api/platform-period')return res.end(JSON.stringify({ok:true,state:'active',expiresAt:1234,subscription:{tier:'pro',expiresAt:1234},internal:'SECRET-INTERNAL'}));

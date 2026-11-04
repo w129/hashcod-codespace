@@ -14,8 +14,8 @@ const html = '<!doctype html><meta name="viewport" content="width=device-width,i
 
 async function run() {
   const server = http.createServer((req, res) => {
-    if (req.url.startsWith('/platform/components/ui-interaction-sounds.js')) { res.setHeader('Content-Type', 'text/javascript'); res.end(script); return; }
-    res.setHeader('Content-Type', 'text/html'); res.end(html);
+    if (req.url.startsWith('/platform/components/ui-interaction-sounds.js')) { res.setHeader('Content-Type', 'text/javascript; charset=utf-8'); res.end(script); return; }
+    res.setHeader('Content-Type', 'text/html; charset=utf-8'); res.end(html);
   });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   let browser;

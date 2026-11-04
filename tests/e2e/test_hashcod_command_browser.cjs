@@ -16,7 +16,7 @@ const owners = ['12345678-1234-4234-8234-123456789abc', '87654321-4321-4321-8321
     await esbuild.build({ stdin: { contents: `import React from 'react';import{createRoot}from'react-dom/client';import Pane from './HashcodCommandPane';import './entry.css';createRoot(document.getElementById('root')).render(<div className="hatch-code-shell hatch-code-shell-dual" style={{height:'740px',maxHeight:'96vh',width:'96vw'}}><div className="hatch-code-grid-scroll"><Pane onNavigate={action=>window.lastNavigation=action}/><section className="hatch-code-pane" data-code-pane="tsx"><textarea aria-label="Original TSX editor" defaultValue="const original = true;"/></section><section className="hatch-code-pane" data-code-pane="java">Java</section></div></div>);`, resolveDir: path.join(root, 'center-empty-state-build'), loader: 'jsx' }, bundle: true, outfile: path.join(temp,'ui.js'), jsx: 'automatic', define: { 'process.env.NODE_ENV': '"production"' }, external: ['/assets/*','/components/markdown/*'] });
     server = http.createServer((req, res) => {
       const url = new URL(req.url, 'http://localhost');
-      if (url.pathname === '/ui.js' || url.pathname === '/ui.css') { res.writeHead(200,{'Content-Type':url.pathname.endsWith('.js')?'text/javascript':'text/css'});return res.end(fs.readFileSync(path.join(temp,url.pathname.slice(1)))); }
+      if (url.pathname === '/ui.js' || url.pathname === '/ui.css') { res.writeHead(200,{'Content-Type':url.pathname.endsWith('.js')?'text/javascript; charset=utf-8':'text/css; charset=utf-8'});return res.end(fs.readFileSync(path.join(temp,url.pathname.slice(1)))); }
       if (url.pathname === '/api/platform-auth') { res.writeHead(200,{'Content-Type':'application/json'});return res.end(JSON.stringify({ok:true,signedIn:Boolean(owner),userId:owner})); }
       if (url.pathname === '/api/minired/status') {
         calls.push({path:url.pathname,method:req.method,headers:req.headers});
@@ -31,7 +31,7 @@ const owners = ['12345678-1234-4234-8234-123456789abc', '87654321-4321-4321-8321
           if(mode==='delayed')setTimeout(respond,900);else respond();
         });return;
       }
-      res.writeHead(200,{'Content-Type':'text/html'});res.end('<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><div id="root"></div><link rel="stylesheet" href="/ui.css"><script src="/ui.js"></script>');
+      res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end('<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><div id="root"></div><link rel="stylesheet" href="/ui.css"><script src="/ui.js"></script>');
     });
     await new Promise(r=>server.listen(0,'127.0.0.1',r));
     browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,headless:true,args:['--no-sandbox']});

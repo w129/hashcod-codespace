@@ -13,12 +13,12 @@ const first='12345678-1234-4234-8234-123456789abc',second='22345678-1234-4234-82
         authReads++;if(flip&&authReads>1)owner=second;
         res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});return res.end(JSON.stringify({ok:true,signedIn:!!owner,userId:owner}));
       }
-      if(u.pathname==='/harness.js'){res.writeHead(200,{'Content-Type':'text/javascript'});return fs.createReadStream(path.join(temp,'harness.js')).pipe(res);}
+      if(u.pathname==='/harness.js'){res.writeHead(200,{'Content-Type':'text/javascript; charset=utf-8'});return fs.createReadStream(path.join(temp,'harness.js')).pipe(res);}
       if(u.pathname.startsWith('/components/')){
         const file=path.join(root,u.pathname);if(!file.startsWith(path.join(root,'components/'))||!fs.existsSync(file))return res.writeHead(404).end();
-        res.setHeader('Content-Type',file.endsWith('.js')?'text/javascript':file.endsWith('.wasm')?'application/wasm':'application/octet-stream');return fs.createReadStream(file).pipe(res);
+        res.setHeader('Content-Type',file.endsWith('.js')?'text/javascript; charset=utf-8':file.endsWith('.wasm')?'application/wasm':'application/octet-stream');return fs.createReadStream(file).pipe(res);
       }
-      res.writeHead(200,{'Content-Type':'text/html','Content-Security-Policy':"default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; object-src 'none'"});res.end('<!doctype html><script src="/harness.js"></script>');
+      res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; object-src 'none'"});res.end('<!doctype html><script src="/harness.js"></script>');
     });await new Promise(r=>server.listen(0,'127.0.0.1',r));
     browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,headless:true,args:['--no-sandbox']});const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(`http://127.0.0.1:${server.address().port}`);
     const cancelled=await page.evaluate(async()=>{

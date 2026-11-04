@@ -26,9 +26,11 @@ const VPN_GATE_TTL_BLOCKED = 3600;
 const VPN_GATE_TTL_CLEAN = 21600;
 
 function vpnGateEnv(string $name): string {
-    $v = function_exists('secretGet') ? (string)secretGet($name, '') : '';
-    if ($v === '') $v = (string)(getenv($name) ?: '');
-    return trim($v);
+    // Environment first (Railway variables); the vault only when the variable is not set. A vault that cannot open
+    // must not take every page down with the gate: the setting then reads as unset.
+    $v = trim((string)(getenv($name) ?: ''));
+    if ($v !== '' || !function_exists('secretGet')) return $v;
+    try { return trim((string)secretGet($name, '')); } catch (Throwable $e) { error_log('[vpn-gate] cannot read ' . $name . ' from the vault: ' . $e->getMessage()); return ''; }
 }
 
 function vpnGateEnabled(): bool {
@@ -112,7 +114,7 @@ function vpnGateProxycheck(string $ip): ?array {
 
 /** The gate decision for this request: null = let it through, else the verdict that blocks it. */
 function vpnGateBlocks(string $path): ?array {
-    if (!vpnGateEnabled() || vpnGateExemptPath($path)) return null;
+    if (vpnGateExemptPath($path) || !vpnGateEnabled()) return null;   // exempt paths never read any setting
     $ip = securityClientIp();
     if (vpnGateIpExempt($ip)) return null;
     $verdict = vpnGateVerdict($ip);

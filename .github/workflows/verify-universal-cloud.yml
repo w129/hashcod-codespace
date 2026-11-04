@@ -322,6 +322,7 @@ jobs:
           node tests/e2e/test_craft_cloud_browser.js
           node tests/e2e/test_platform_ts_tools.js
           npm ci --prefix local-agent --no-audit --no-fund
+          npm ci --prefix bash-vm-build --no-audit --no-fund --ignore-scripts   # the client test bundles bash-vm-build/src/local-agent.js with its esbuild
           node tests/e2e/test_local_agent_client.js
           sudo apt-get install -y --no-install-recommends xvfb fonts-dejavu-core fonts-wqy-zenhei
           npm install --prefix "$RUNNER_TEMP/hashcod-electron" --no-fund --no-audit electron@37.6.0 playwright@1.64.1

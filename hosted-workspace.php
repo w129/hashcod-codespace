@@ -107,9 +107,26 @@ function hwAvailable(): array {
     return $cached;
 }
 
+/**
+ * Tasks (processes and threads) this user already runs. RLIMIT_NPROC counts every task of the real user, not only the
+ * sandbox's, so the limit given to prlimit is "already running + the sandbox's own allowance". A fixed value either
+ * blocked the sandbox from starting at all (bwrap: "Creating new namespace failed") when the server's own threads
+ * were above it, or let the sandbox use whatever the server left unused.
+ */
+function hwUserTasks(): int {
+    $uid = function_exists('posix_getuid') ? posix_getuid() : -1;
+    $tasks = 0;
+    foreach (glob('/proc/[0-9]*/status', GLOB_NOSORT) ?: [] as $file) {
+        $status = @file_get_contents($file);
+        if ($status === false || !preg_match('/^Uid:\s+(\d+)/m', $status, $u) || (int)$u[1] !== $uid) continue;
+        $tasks += preg_match('/^Threads:\s+(\d+)/m', $status, $t) ? max(1, (int)$t[1]) : 1;
+    }
+    return $tasks;
+}
+
 function hwSandboxArgv(string $workspace, string $command, array $limits): array {
     $argv = ['/usr/bin/timeout', '--signal=TERM', '--kill-after=2s', (string)(int)$limits['timeout'] . 's',
-        '/usr/bin/prlimit', '--as=' . (int)$limits['memory'], '--cpu=' . (int)$limits['timeout'], '--nproc=' . (int)$limits['processes'],
+        '/usr/bin/prlimit', '--as=' . (int)$limits['memory'], '--cpu=' . (int)$limits['timeout'], '--nproc=' . (hwUserTasks() + (int)$limits['processes']),
         '--fsize=' . (int)$limits['fsize'], '--nofile=' . (int)$limits['nofile'], '--core=0', '--',
         '/usr/bin/bwrap', '--unshare-all', '--die-with-parent', '--new-session', '--cap-drop', 'ALL',
         '--clearenv', '--setenv', 'PATH', '/usr/local/bin:/usr/bin:/bin', '--setenv', 'HOME', '/workspace', '--setenv', 'LANG', 'C.UTF-8',

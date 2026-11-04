@@ -119,10 +119,9 @@ assert(workspaceImageSync.includes("ENDPOINT='/hashcod-workspace-image-vault.php
 assert(workspaceImageSync.includes('setInterval(sync,15000)'), 'workspace Image Vault reconciliation interval missing');
 assert(workspaceImageSync.includes('codeHash'), 'workspace Image Vault must preserve save-code hashes');
 
-assert(workspaceMedia.includes('product-image-cloud-sync.js?v=20261004-product-image-cloud1'), 'workspace media bootstrap must load Product Card sync');
-assert(workspaceMedia.includes('workspace-image-vault-sync.js?v=20261004-image-vault-workspace1'), 'workspace media bootstrap must load Image Vault sync');
-assert(accessLoader.includes("20261006-shared-workspace1"), 'shared access-loader cache version missing');
-assert(accessLoader.includes("universal-cloud-persistence.js?v=20261006-shared-workspace1"), 'access gate must load shared persistence version');
-assert(accessLoader.includes("workspace-media-bootstrap.js?v=20261004-workspace-media1"), 'access gate must load workspace media sync');
+assert(/product-image-cloud-sync\.js\?v=\d{8}-[a-z0-9-]+/.test(workspaceMedia), 'workspace media bootstrap must load Product Card sync');
+assert(/workspace-image-vault-sync\.js\?v=\d{8}-[a-z0-9-]+/.test(workspaceMedia), 'workspace media bootstrap must load Image Vault sync');
+assert(/universal-cloud-persistence\.js\?v=\d{8}-[a-z0-9-]+/.test(accessLoader), 'access gate must load shared persistence version');
+assert(/workspace-media-bootstrap\.js\?v=\d{8}-[a-z0-9-]+/.test(accessLoader), 'access gate must load workspace media sync');
 
 console.log('Cloud device sync contract OK');

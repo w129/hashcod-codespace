@@ -41,7 +41,8 @@ const call = async (p, opts = {}, withPro = true, withGate = true) => {
   return r;
 };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1-31-12345-6', holderDid: 'did:web:acme.example', assetName: 'Modelo X', assetType: 'model', version: '1.0.0', description: 'Pruebas', aiUse: 'assisted', visibility: 'public', license: 'MIT', declaration: true, ownerEmail: 'Cliente@Acme.example', digest: crypto.createHash('sha512').update('asset').digest('hex') };
+const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1-31-12345-6', holderDid: 'did:web:acme.example', assetName: 'Modelo X', assetType: 'model', version: '1.0.0', description: 'Pruebas', aiUse: 'assisted', visibility: 'public', license: 'MIT', declaration: true, ownerEmail: 'Cliente@Acme.example', digest: crypto.createHash('sha512').update('asset').digest('hex'),
+  aiProvenance: { generator: 'Modelo <de> prueba', promptSha512: crypto.createHash('sha512').update('Escribe un poema').digest('hex'), humanContribution: 'Edición final' } };
 
 (async () => {
   try {
@@ -91,6 +92,8 @@ const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1
     assert(r.ok && bad.includes('hashcodcodespace.dev') && bad.includes('NO coincide') && /default-src 'none'/.test(r.headers.get('content-security-policy')), 'verify page shows the domain and warns on a tampered QR, under a strict CSP');
     r = await call(`/verify/${sealed.number}?h=${sealed.fingerprint.slice(0, 32)}`, {}, false, false); const page = await r.text();
     assert(page.includes('vigente') && page.includes('Acme SRL') && page.includes('<svg') && page.includes('id="cv-drop"') && page.includes(`hcod verify ${sealed.number}`), 'verify page: state, holder, seal, drop zone and CLI hint');
+    assert(page.includes('Procedencia de IA') && page.includes('Modelo &lt;de&gt; prueba') && page.includes(`data-prompt="${form.aiProvenance.promptSha512}"`) && page.includes('id="cv-prompt-text"'), 'verify page shows the signed AI provenance, escaped, with the prompt check');
+    assert.equal(pub.aiProvenance?.promptDigest?.value, form.aiProvenance.promptSha512, 'public JSON carries the AI provenance');
     assert((await call('/verify/HC-2026-999999', {}, false, false)).status === 404, 'unknown constancia: 404');
     r = await call('/.well-known/did.json', {}, false, false); const did = await r.json();
     assert(r.ok && did.id === 'did:web:hashcodcodespace.dev' && did.assertionMethod.length === 1 && r.headers.get('access-control-allow-origin') === '*', 'did.json is public');

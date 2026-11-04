@@ -108,3 +108,15 @@ Copia libro (con sus posiciones y hashes originales), certificados, contadores y
 **Imagen:** `Dockerfile` instala `libpq-dev` y `pdo_pgsql`. **No pude construir la imagen en este entorno**: si el build de Railway falla en esa línea, quita `pdo_pgsql`/`libpq-dev` y la plataforma sigue funcionando con SQLite.
 
 Pruebas: `CONSTANCIA_TEST_PG=postgres://... php tests/test_constancia_postgres.php` (borra el esquema `public` de esa base: usa una desechable). Las tres suites de constancias (`test_constancia.php`, `test_constancia_store.php`, `test_constancia_ledger_anchor.php`) también corren contra PostgreSQL con esa misma variable. Verificado con PostgreSQL 16.
+
+## Procedencia de IA (2026-11-04)
+
+Cuando el uso de IA es **Asistido** o **Generado**, el formulario del administrador muestra un bloque opcional
+*Procedencia de IA*: **modelo o herramienta** (≤120), **aporte humano** (≤500) y el **prompt**. El prompt nunca se
+envía: el navegador calcula su SHA-512 (UTF-8, saltos de línea LF) y solo esa huella viaja. Todo va en
+`credentialSubject.declaration.aiProvenance` (`generator`, `promptDigest {alg, value}`, `humanContribution`), dentro de
+la credencial firmada: cambiar el modelo declarado rompe la firma. Con uso «Ninguno» se ignora.
+
+La página pública `/verify/…` (solo constancias públicas) muestra la procedencia y deja pegar el prompt para comprobarlo
+en el navegador; `GET /api/constancia/public/{N}` devuelve `aiUse` y `aiProvenance`. Constancias antiguas: sin cambios.
+Pruebas: `php tests/test_constancia.php`, `node tests/e2e/test_constancia_http.js`, `node tests/e2e/test_seal_tool_browser.js`.

@@ -129,6 +129,10 @@ function constanciaPublicView(array $row, ?string $h = null): array {
     if ($public) {
         $view['holder'] = $row['holder_name']; $view['asset'] = ['name' => $row['asset_name'], 'type' => CONSTANCIA_ASSET_TYPES[$row['asset_type']] ?? $row['asset_type'], 'version' => $row['version'], 'digest' => $row['digest'],
             'merkleRoot' => $row['merkle_root'], 'files' => $row['manifest_json'] ? json_decode($row['manifest_json'], true) : null];
+        // AI provenance is read from the signed credential itself (the checks above cover it), never from a separate column.
+        $credential = json_decode((string)$row['credential_json'], true);
+        $view['aiUse'] = CONSTANCIA_AI_USE[$row['ai_use']] ?? $row['ai_use'];
+        $view['aiProvenance'] = $credential['credentialSubject']['declaration']['aiProvenance'] ?? null;
     }
     return $view;
 }
@@ -313,7 +317,7 @@ function constanciaServePublic(string $uri): void {
     constanciaPageHeaders('text/html; charset=utf-8');
     $number = substr($uri, strlen('/verify/'));
     $row = preg_match('/^HC-\d{4}-\d{6}$/', $number) ? constanciaRowByNumber(constanciaDb(), $number) : null;
-    $head = '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Verificación de constancia</title><link rel="stylesheet" href="/components/constancia-verify.css?v=1"></head><body><main class="cv">';
+    $head = '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Verificación de constancia</title><link rel="stylesheet" href="/components/constancia-verify.css?v=2"></head><body><main class="cv">';
     if (!$row) {
         http_response_code(404);
         echo $head . '<p class="cv-domain" data-domain="' . $e(constanciaDomain()) . '">' . $e(constanciaDomain()) . '</p><h1>Constancia no encontrada</h1><p>No existe una constancia con ese número en este dominio.</p></main></body></html>';
@@ -333,12 +337,20 @@ function constanciaServePublic(string $uri): void {
     $out .= '<h2>Huella de la constancia</h2><p class="mono">' . $e($view['fingerprint']) . '</p></div><div class="cv-seal"><div id="cv-seal">' . $view['sealSvg'] . '</div><small>Sello visual generado desde el registro: compáralo con el impreso.</small></div></section>';
     if ($view['visibility'] === 'public') {
         $a = $view['asset'];
-        $out .= '<section id="cv-asset" data-digest="' . $e($a['digest']) . '" data-files="' . $e(json_encode(array_column($a['files'] ?? [], 'sha512'))) . '"><h2>Activo</h2><dl><dt>Titular</dt><dd>' . $e($view['holder']) . '</dd><dt>Activo</dt><dd>' . $e($a['name']) . ' · ' . $e($a['type']) . ' · v' . $e($a['version']) . '</dd><dt>' . ($a['merkleRoot'] ? 'Raíz Merkle (SHA-512)' : 'Hash del activo (SHA-512)') . '</dt><dd class="mono">' . $e($a['digest']) . '</dd></dl>';
+        $out .= '<section id="cv-asset" data-digest="' . $e($a['digest']) . '" data-files="' . $e(json_encode(array_column($a['files'] ?? [], 'sha512'))) . '"><h2>Activo</h2><dl><dt>Titular</dt><dd>' . $e($view['holder']) . '</dd><dt>Activo</dt><dd>' . $e($a['name']) . ' · ' . $e($a['type']) . ' · v' . $e($a['version']) . '</dd><dt>' . ($a['merkleRoot'] ? 'Raíz Merkle (SHA-512)' : 'Hash del activo (SHA-512)') . '</dt><dd class="mono">' . $e($a['digest']) . '</dd><dt>Uso de IA</dt><dd>' . $e($view['aiUse']) . '</dd></dl>';
+        if ($p = $view['aiProvenance']) {
+            $out .= '<div class="cv-ai" id="cv-ai"' . (isset($p['promptDigest']['value']) ? ' data-prompt="' . $e($p['promptDigest']['value']) . '"' : '') . '><h2>Procedencia de IA</h2><p><small>Declarada por el titular y firmada dentro de la constancia: no se puede cambiar después de emitida.</small></p><dl>';
+            if (isset($p['generator'])) $out .= '<dt>Modelo o herramienta</dt><dd>' . $e($p['generator']) . '</dd>';
+            if (isset($p['humanContribution'])) $out .= '<dt>Aporte humano</dt><dd>' . $e($p['humanContribution']) . '</dd>';
+            if (isset($p['promptDigest']['value'])) $out .= '<dt>Huella del prompt (SHA-512)</dt><dd class="mono">' . $e($p['promptDigest']['value']) . '</dd></dl><label class="cv-prompt">¿Tienes el prompt? Pégalo para comprobarlo (no sale de tu navegador):<textarea id="cv-prompt-text" rows="3"></textarea></label><p id="cv-prompt-result" role="status"></p>';
+            else $out .= '</dl>';
+            $out .= '</div>';
+        }
         $out .= '<div class="cv-drop" id="cv-drop" tabindex="0"><p>Arrastra aquí el archivo del activo (o pulsa para elegirlo): su SHA-512 se calcula en tu navegador y no se sube.</p><input type="file" id="cv-file"><p id="cv-result" role="status"></p></div></section>';
         $out .= '<p><a href="/api/constancia/public/' . $e($view['number']) . '.cod">Descargar paquete .cod</a></p>';
     } else {
         $out .= '<p class="cv-private">Constancia privada: solo se muestran estado, sello y comprobaciones.</p>';
     }
-    $out .= '<p class="cv-cli">Desde la terminal: <code>hcod verify ' . $e($view['number']) . '</code></p></main><script src="/components/sha512-stream.js?v=1"></script><script src="/components/constancia-verify.js?v=1"></script></body></html>';
+    $out .= '<p class="cv-cli">Desde la terminal: <code>hcod verify ' . $e($view['number']) . '</code></p></main><script src="/components/sha512-stream.js?v=1"></script><script src="/components/constancia-verify.js?v=2"></script></body></html>';
     echo $out;
 }

@@ -77,6 +77,21 @@ putenv("HASHCOD_TSA_URL=http://127.0.0.1:$port/");
 $r3 = constanciaSeal($valid);
 check(str_ends_with($r3['number'], '000003'), 'a failed attempt does not burn a number');
 
+// --- AI provenance: optional, validated, signed inside the credential, ignored when no AI was used
+$promptHash = hash('sha512', "Dibuja un faro\nal atardecer");
+[$pc, $pe] = constanciaValidateInput(['aiUse' => 'generated', 'aiProvenance' => ['generator' => '  Modelo de imagen v3 ', 'promptSha512' => strtoupper($promptHash), 'humanContribution' => 'Selección y retoque']] + $valid);
+check(!$pe && $pc['aiProvenance'] === ['generator' => 'Modelo de imagen v3', 'promptDigest' => ['alg' => 'SHA-512', 'value' => $promptHash], 'humanContribution' => 'Selección y retoque'], 'AI provenance is cleaned (prompt digest lowercased)');
+[, $pe] = constanciaValidateInput(['aiUse' => 'generated', 'aiProvenance' => ['promptSha512' => 'abc', 'generator' => str_repeat('x', 121)]] + $valid);
+check(isset($pe['aiPrompt'], $pe['aiGenerator']), 'a malformed prompt digest and an over-long generator are refused');
+[$pc] = constanciaValidateInput(['aiUse' => 'none', 'aiProvenance' => ['generator' => 'X']] + $valid);
+check($pc['aiProvenance'] === null, 'no AI provenance is recorded when no AI was used');
+$rAi = constanciaSeal(['aiUse' => 'generated', 'aiProvenance' => ['generator' => 'Modelo de imagen v3', 'promptSha512' => $promptHash]] + $valid);
+$aiFiles = constanciaReadCod(constanciaRowOut(constanciaDb(), constanciaDb()->query("SELECT cod FROM constancias WHERE number='{$rAi['number']}'")->fetch())['cod']);
+$aiCred = json_decode($aiFiles['credential.json'], true);
+check(($aiCred['credentialSubject']['declaration']['aiProvenance']['promptDigest']['value'] ?? '') === $promptHash && constanciaVerifyPackage($aiFiles, constanciaDidDocument(), "$tsaDir/cacert.pem")['ok'], 'AI provenance is signed into the credential and the package verifies');
+$aiCred['credentialSubject']['declaration']['aiProvenance']['generator'] = 'Otro modelo'; $aiFiles['credential.json'] = constanciaJcs($aiCred);
+check(!constanciaVerifyPackage($aiFiles, constanciaDidDocument(), "$tsaDir/cacert.pem")['ok'], 'changing the declared model breaks the signature');
+
 $pdo = constanciaDb();
 $row = constanciaRowOut($pdo, $pdo->query("SELECT * FROM constancias WHERE number='{$r1['number']}'")->fetch());
 check($row['holder_tax_id_enc'] !== null && !str_contains((string)$row['credential_json'], '1-31-12345-6') && !str_contains((string)$row['holder_tax_id_enc'], '1-31-12345-6'), 'cédula/RNC is stored encrypted and never inside the credential');
@@ -127,7 +142,7 @@ if ($vera && is_executable($vera)) { [$vc, $vo] = constanciaRun([$vera, '--flavo
 else echo "  [SKIP] veraPDF (set VERAPDF=/path/to/verapdf)\n";
 
 // --- ledger
-check(constanciaLedgerCheck($pdo) === null && (int)$pdo->query('SELECT COUNT(*) FROM ledger')->fetchColumn() === 3, 'ledger chain is intact (3 entries)');
+check(constanciaLedgerCheck($pdo) === null && (int)$pdo->query('SELECT COUNT(*) FROM ledger')->fetchColumn() === 4, 'ledger chain is intact (4 entries)');
 try { $pdo->exec("UPDATE ledger SET entry_json='{}' WHERE seq=1"); check(false, 'ledger rows cannot be edited'); } catch (PDOException) { check(true, 'ledger rows cannot be edited'); }
 try { $pdo->exec('DELETE FROM ledger WHERE seq=1'); check(false, 'ledger rows cannot be deleted'); } catch (PDOException) { check(true, 'ledger rows cannot be deleted'); }
 $pdo->exec(constanciaIsPg($pdo) ? 'ALTER TABLE ledger DISABLE TRIGGER ledger_no_change' : 'DROP TRIGGER ledger_no_update'); $pdo->exec("UPDATE ledger SET entry_json='{\"event\":\"x\"}' WHERE seq=1");

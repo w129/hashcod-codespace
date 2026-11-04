@@ -6,7 +6,7 @@ import { Progress } from './animate-ui/progress-radix';
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from './animate-ui/accordion-radix';
 import { PdfPreview } from './FilePreview';
 import SealIcon from './SealIcon';
-import { merkleRoot, sha512File } from './seal-hash';
+import { merkleRoot, sha512File, sha512Text } from './seal-hash';
 import './tokenization.css';
 import './pdf-extract.css';
 import './seal-tool.css';
@@ -19,10 +19,11 @@ import './seal-tool.css';
 //    and the server signs, time-stamps (RFC 3161), registers, renders the PDF + .cod and assigns it to that account.
 const API = '/api/constancia';
 const HOLDER_TYPES = { persona_fisica: 'Persona física', persona_juridica: 'Persona jurídica' };
-const EMPTY = { ownerEmail: '', holderType: 'persona_fisica', holderName: '', taxId: '', holderDid: '', assetName: '', assetType: 'model', version: '', description: '', aiUse: 'none', visibility: 'public', license: '', declaration: false };
+const EMPTY = { ownerEmail: '', holderType: 'persona_fisica', holderName: '', taxId: '', holderDid: '', assetName: '', assetType: 'model', version: '', description: '', aiUse: 'none', visibility: 'public', license: '', declaration: false, aiGenerator: '', aiPrompt: '', aiHuman: '' };
 const FIELD_ERRORS = {
   ownerEmail: 'Escribe el correo de la cuenta destinataria.', holderName: 'Indica el nombre o la razón social.', assetName: 'Indica el nombre del activo.', version: 'Indica la versión.', declaration: 'Debes aceptar la declaración de autoría.',
   asset: 'Selecciona el archivo del activo.', taxId: 'Cédula/RNC no válido.', holderDid: 'DID no válido (did:web:… o did:key:…).', assetType: 'Tipo no válido.', aiUse: 'Elige el uso de IA.',
+  aiGenerator: 'Máximo 120 caracteres.', aiHuman: 'Máximo 500 caracteres.', aiPrompt: 'No se pudo calcular la huella del prompt.',
 };
 const GENERATED = ['Número de constancia', 'Hash del activo o raíz Merkle', 'ID de la credencial (urn:uuid)', 'Hora oficial de la TSA (RFC 3161) y hora AST', 'DID del emisor e ID de la llave', 'Firma Ed25519 (eddsa-jcs-2022)', 'Token RFC 3161', 'Huella de la constancia',
   'URL de verificación y QR', 'Semilla del sello visual', 'Versión de la plantilla'];
@@ -215,7 +216,11 @@ function SealAdmin() {
     setErrors(local);
     if (Object.keys(local).length) return;
     setBusy(true); setError(''); setResult(null);
-    const payload = { ...form, ...(files.length > 1 ? { manifest: files.map(f => ({ path: f.path, sha512: f.sha512 })) } : { digest: files[0].sha512 }) };
+    const { aiGenerator, aiPrompt, aiHuman, ...fields } = form;
+    // The prompt is hashed here (UTF-8, LF line endings): only its SHA-512 travels and is signed into the constancia.
+    const promptText = aiPrompt.replace(/\r\n?/g, '\n');
+    const aiProvenance = form.aiUse === 'none' ? undefined : { generator: aiGenerator.trim(), humanContribution: aiHuman.trim(), promptSha512: promptText ? sha512Text(promptText) : '' };
+    const payload = { ...fields, aiProvenance, ...(files.length > 1 ? { manifest: files.map(f => ({ path: f.path, sha512: f.sha512 })) } : { digest: files[0].sha512 }) };
     const { status, data } = await api('/seal', { method: 'POST', json: payload });
     if (!alive.current) return;
     setBusy(false);
@@ -328,6 +333,12 @@ function SealAdmin() {
           <fieldset className="hst-grid" disabled={busy || !!hashing}>
             <legend>Declaración</legend>
             <Field label="Uso de IA en la creación"><select value={form.aiUse} onChange={e => set('aiUse', e.target.value)}>{Object.entries(info.aiUse).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></Field>
+            {form.aiUse !== 'none' && <div className="hst-ai hst-field--wide" role="group" aria-label="Procedencia de IA">
+              <p className="hst-ai__lead"><b>Procedencia de IA (opcional)</b><small>Va firmada dentro de la constancia y se muestra en la página pública si es pública. El prompt no se envía: solo su huella SHA-512, calculada aquí.</small></p>
+              <Field label="Modelo o herramienta" error={errors.aiGenerator}><input maxLength={120} placeholder="p. ej. modelo de lenguaje, generador de imágenes" value={form.aiGenerator} onChange={e => set('aiGenerator', e.target.value)} /></Field>
+              <Field label="Aporte humano" error={errors.aiHuman}><input maxLength={500} placeholder="p. ej. edición, selección, composición final" value={form.aiHuman} onChange={e => set('aiHuman', e.target.value)} /></Field>
+              <Field label="Prompt (se guarda solo su huella)" error={errors.aiPrompt} hint={form.aiPrompt ? `SHA-512 ${sha512Text(form.aiPrompt.replace(/\r\n?/g, '\n')).slice(0, 32)}…` : 'Quien tenga el prompt podrá comprobarlo en la página de verificación.'} wide><textarea rows={3} value={form.aiPrompt} onChange={e => set('aiPrompt', e.target.value)} /></Field>
+            </div>}
             <Field label="Visibilidad en la página de verificación"><select value={form.visibility} onChange={e => set('visibility', e.target.value)}><option value="public">Pública</option><option value="private">Privada</option></select></Field>
             <label className="hst-check hst-field--wide"><Checkbox checked={form.declaration} onCheckedChange={value => set('declaration', value === true)} aria-label="Declaración de autoría" />
               <span><b>Declaración de autoría *</b><br />{info.declaration}</span></label>

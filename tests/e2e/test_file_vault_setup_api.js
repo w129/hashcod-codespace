@@ -19,6 +19,21 @@ function mldsaHost(){return $_SERVER['HTTP_HOST']??'fixture';}
 function mldsaOpen($raw){if($raw==='isolated-consent-cookie')return ['kind'=>'policy-consent-v1','host'=>mldsaHost(),'version'=>'2026.09.18-2','receipt'=>'0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f','acceptedAt'=>time()];return ['kind'=>'platform-period-v1','host'=>mldsaHost(),'token'=>'fixture-active-token','state'=>'active','days'=>10,'expiresAt'=>time()+864000,'proExpiresAt'=>isset($_GET['free'])?null:time()+86400];}
 `);
     fs.writeFileSync(path.join(fixture, 'auth.php'), '<?php');
+    // Account sign-in, guest invites and platform file codes have their own tests; here the visitor is signed in,
+    // is not a guest, and the access code is checked by hashcod-file-vault-access-code.php alone.
+    fs.writeFileSync(path.join(fixture, 'platform-auth-lib.php'), `<?php
+function hashcodAuthOk(): bool { return true; }
+function hashcodAuthRequired(): bool { return false; }
+function hashcodAuthSession(): ?array { return null; }
+`);
+    fs.writeFileSync(path.join(fixture, 'platform-invite-lib.php'), `<?php
+function guestActive(): bool { return false; }
+`);
+    fs.writeFileSync(path.join(fixture, 'hashcod-file-code-lib.php'), `<?php
+function hfcNormalize(string $raw): string { return trim($raw); }
+function hfcConsume(string $code, string $fileId): string { return $code === '' ? 'not_issued' : 'ok'; }   // like the real registry: no code, nothing issued
+function hfcRefusal(string $result): string { return 'File code refused: ' . $result; }
+`);
     fs.writeFileSync(path.join(fixture, 'hashcod-workspace-access.php'), '<?php');
     fs.writeFileSync(path.join(fixture, 'supabase.php'), `<?php
 function supabaseConfig() { return ['configured' => false]; }

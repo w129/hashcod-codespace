@@ -57,6 +57,8 @@ async function ready(port) {
     .split('$base =')[0].replace('dirname(__DIR__, 2)', JSON.stringify(root));
   fs.writeFileSync(path.join(temporary, 'router.php'), functions + `
 function securityRateDir() { return __DIR__; }
+// Without Redis the IP bans stay in local files (security.php checks for shared state first).
+if (!function_exists('sharedStateConfigured')) { function sharedStateConfigured(): bool { return false; } }
 securityIpBan(60, 'proxy-fixture-shared-loopback', '127.0.0.1');
 securityIpBan(60, 'proxy-fixture-abusive-visitor', '198.51.100.99');
 $upload = hfvuSameOrigin();

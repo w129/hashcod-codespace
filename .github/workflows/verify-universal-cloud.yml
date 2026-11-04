@@ -315,7 +315,7 @@ jobs:
           node tests/e2e/test_builder_ui.cjs
           npm ci --prefix ocr-build --no-fund --no-audit --ignore-scripts
           (cd ocr-build && OCR_BASE=/apps/ocr/ node build.mjs)
-          python -m pip install pypdf==6.1.1
+          python -m pip install pypdf==6.1.1 pillow==11.3.0
           node tests/test_ocr_pdf_unicode.mjs
           node tests/e2e/test_ocr_browser.js
           node tests/e2e/test_wordcraft_browser.js

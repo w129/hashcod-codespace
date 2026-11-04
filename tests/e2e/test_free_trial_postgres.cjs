@@ -11,12 +11,12 @@ const core={sql,fail,mac,equal:(a,b)=>a===b,json:(v,status=200)=>Response.json(v
 const env={};   // what Deno.env.get answers
 const modules={};
 function load(name){if(modules[name])return modules[name];const module={exports:{}};const source=esbuild.transformSync(fs.readFileSync('supabase/functions/hashcod-shared-cloud/'+name,'utf8'),{loader:'ts',format:'cjs'}).code;
- vm.runInNewContext(source,{module,exports:module.exports,require:p=>p==='./core.ts'?core:load(p.replace('./','')),crypto:crypto.webcrypto,TextEncoder,Uint32Array,Uint8Array,Response,Request,URL,Date,console,globalThis:{Deno:{env:{get:k=>env[k]}}},Deno:{serve:()=>{},env:{get:k=>env[k]}}});return modules[name]=module.exports;}
+ vm.runInNewContext(source,{module,exports:module.exports,require:p=>p==='./core.ts'?core:load(p.replace('./','')),crypto:crypto.webcrypto,TextEncoder,TextDecoder,Uint32Array,Uint8Array,Response,Request,URL,Date,console,globalThis:{Deno:{env:{get:k=>env[k]}}},Deno:{serve:()=>{},env:{get:k=>env[k]}}});return modules[name]=module.exports;}
 const req=ip=>new Request('https://fixture.invalid',{method:'POST',headers:{'x-forwarded-for':ip}});
 const uuid=()=>crypto.randomUUID();
 
 (async()=>{try{
- await sql.unsafe(`create schema hashcod_shared; create role anon; create role authenticated;
+ await sql.unsafe(`create schema hashcod_shared; do $$ begin if not exists (select from pg_roles where rolname='anon') then create role anon; end if; if not exists (select from pg_roles where rolname='authenticated') then create role authenticated; end if; end $$;
   create table hashcod_shared.rate_limits(key text primary key,started timestamptz,attempts integer);
   create table hashcod_shared.access_periods(id uuid primary key,days integer,expires_at bigint);
   create table hashcod_shared.tokenization_requests(id uuid default gen_random_uuid() primary key,period_id uuid,created_at timestamptz default now());`);

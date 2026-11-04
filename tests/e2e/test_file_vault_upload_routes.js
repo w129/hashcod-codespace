@@ -13,6 +13,21 @@ try {
   fs.copyFileSync(path.join(root, 'router.php'), path.join(fixture, 'router.php'));
   fs.copyFileSync(path.join(root, 'platform-period-lib.php'), path.join(fixture, 'platform-period-lib.php'));
   fs.copyFileSync(path.join(root, 'policy-consent-lib.php'), path.join(fixture, 'policy-consent-lib.php'));
+  // router.php runs the VPN gate first; this fixture isolates the upload routes, so the gate never blocks here.
+  fs.writeFileSync(path.join(fixture, 'vpn-gate-lib.php'), `<?php
+function vpnGateStatusApi(): void { exit; }
+function vpnGateBlocks(string $path): ?array { return null; }
+function vpnGateRespond(array $verdict, string $path): void { exit; }
+`);
+  // Account sign-in and guest invites are tested elsewhere: here the visitor is signed in and is not a guest.
+  fs.writeFileSync(path.join(fixture, 'platform-auth-lib.php'), `<?php
+function hashcodAuthOk(): bool { return true; }
+function hashcodAuthRequired(): bool { return false; }
+function hashcodAuthSession(): ?array { return null; }
+`);
+  fs.writeFileSync(path.join(fixture, 'platform-invite-lib.php'), `<?php
+function guestActive(): bool { return false; }
+`);
   fs.writeFileSync(path.join(fixture, 'mldsa-access.php'), `<?php
 $_COOKIE['hashcod_platform_period_v1']='isolated-test-cookie';
 $_COOKIE['hashcod_policy_consent_v1']='isolated-consent-cookie';
@@ -53,6 +68,12 @@ echo json_encode(['controller' => 'fast-upload', 'uri' => $_SERVER['REQUEST_URI'
     fs.copyFileSync(path.join(root, file), path.join(fixture, file));
   }
   fs.writeFileSync(path.join(fixture, 'auth.php'), '<?php');
+  // Platform file codes have their own tests (test_file_code*.cjs); here every code binds.
+  fs.writeFileSync(path.join(fixture, 'hashcod-file-code-lib.php'), `<?php
+function hfcNormalize(string $raw): string { return strtoupper(trim($raw)); }
+function hfcConsume(string $code, string $fileId): string { return 'ok'; }
+function hfcRefusal(string $result): string { return 'refused: ' . $result; }
+`);
   fs.writeFileSync(path.join(fixture, 'supabase.php'), '<?php');
   fs.writeFileSync(path.join(fixture, 'hashcod-workspace-access.php'), '<?php');
   fs.writeFileSync(path.join(fixture, 'security.php'), `<?php

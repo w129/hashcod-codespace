@@ -150,7 +150,7 @@ jobs:
 
       - name: Install Playwright for first-screen verification
         run: |
-          npm install --no-save --package-lock=false playwright@1.55.0
+          npm install --no-save --package-lock=false playwright@1.64.1
           npx playwright install --with-deps chromium
 
       - name: Verify CSP listener migration in Chromium

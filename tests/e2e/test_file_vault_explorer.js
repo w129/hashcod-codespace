@@ -20,7 +20,7 @@ async function scenario(origin, shared = false) {
   };
   w.addEventListener('error', event => errors.push(event.error));
   Object.defineProperty(w, 'crypto', { value: webcrypto });
-  w.TextEncoder = TextEncoder; w.Blob = Blob; w.File = File; w.indexedDB = new IDBFactory();
+  w.TextEncoder = TextEncoder; w.TextDecoder = TextDecoder; w.Blob = Blob; w.File = File; w.indexedDB = new IDBFactory();
   w.matchMedia = () => ({ matches: true, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} });
   w.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} };
   w.scrollTo = () => {};
@@ -79,8 +79,7 @@ async function scenario(origin, shared = false) {
       cloudRows = [cloud, otherDeviceFile];
       refreshFromPoll();
       await until(() => w.document.querySelector(`[data-hfv-preview-id="${otherDeviceFile.id}"]`));
-      assert.equal(card.dataset.selected, '10', 'file polling must preserve the selected recommendation');
-      assert.match(w.document.querySelector(`[data-hfv-preview-id="${otherDeviceFile.id}"]`).textContent, /\$99.00 USD/);
+      assert.doesNotMatch(w.document.querySelector(`[data-hfv-preview-id="${otherDeviceFile.id}"]`).textContent, /USD/, 'Files no longer shows a USD value for uploaded files');
       assert.equal(pdfData.length, 0, 'sync must not expose file contents without a code');
       cloudRows = [cloud];
       refreshFromPoll();

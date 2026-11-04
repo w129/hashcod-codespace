@@ -6,7 +6,7 @@ const postgres = require('postgres');
 if (!process.env.HASHCOD_TEST_POSTGRES_URL) throw Error('Isolated test database URL required');
 const sql = postgres(process.env.HASHCOD_TEST_POSTGRES_URL, { max: 2, prepare: false });
 (async () => { try {
-  await sql.unsafe(`create schema hashcod_shared; create role anon; create role authenticated; create schema auth;
+  await sql.unsafe(`create schema hashcod_shared; do $$ begin if not exists (select from pg_roles where rolname='anon') then create role anon; end if; if not exists (select from pg_roles where rolname='authenticated') then create role authenticated; end if; end $$; create schema auth;
     create table auth.users(id uuid primary key default gen_random_uuid(), email text, raw_app_meta_data jsonb default '{}'::jsonb);`);
   await sql`insert into auth.users(email) values ('antes@example.com')`;
   await sql.unsafe(fs.readFileSync('supabase/migrations/20261016120000_account_profiles.sql', 'utf8'));

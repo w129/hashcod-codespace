@@ -4,6 +4,7 @@ const wait = () => new Promise(resolve => setTimeout(resolve, 20));
 async function until(check) { for (let n = 0; n < 150; n++) { if (check()) return; await wait(); } throw Error('Tokenization UI timeout'); }
 async function scenario(origin) {
  const dom = new JSDOM('<body><main><div id="d5CenterEmptyStateMount"></div></main><footer></footer></body>', { url:origin, runScripts:'dangerously', pretendToBeVisual:true });
+ dom.window.TextEncoder = TextEncoder; dom.window.TextDecoder = TextDecoder;   // browsers have them; jsdom does not
  const w=dom.window;w.scrollTo=()=>{};w.matchMedia=()=>({matches:true,addEventListener(){},removeEventListener(){}});w.ResizeObserver=class{observe(){}unobserve(){}disconnect(){}};
  const now=Math.floor(Date.now()/1000);Object.assign(w.document.body.dataset,{hashcodPeriodDays:'10',hashcodPeriodExpiresAt:String(now+864000),hashcodPeriodNow:String(now)});
  const file={id:'fv_testfile123',name:'<img src=x onerror=alert(1)>.pdf',size:4,type:'application/pdf',totpProtected:true,priceUsdCents:1234};

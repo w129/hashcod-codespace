@@ -11,6 +11,7 @@ async function until(check) {
 }
 async function scenario(origin) {
   const dom = new JSDOM('<body data-hashcod-shared-workspace="1"><div id="d5CenterEmptyStateMount"></div></body>', { url: origin, runScripts: 'dangerously', pretendToBeVisual: true });
+  dom.window.TextEncoder = TextEncoder; dom.window.TextDecoder = TextDecoder;   // browsers have them; jsdom does not
   const w = dom.window, errors = [], timers = new Set();
   w.addEventListener('error', event => errors.push(event.error));
   w.indexedDB = new IDBFactory();
@@ -23,6 +24,8 @@ async function scenario(origin) {
   let release;
   w.fetch = url => {
     if (url === '/api/platform-period') return Promise.resolve(Response.json({ok:true,state:'active',days:10,expiresAt:9999999999,serverNow:Math.floor(Date.now()/1000),subscription:{tier:'pro',expiresAt:9999999999}}));
+    // The platform checks the account session first; answer it as the real API does for a signed-in account.
+    if (String(url).startsWith('/api/platform-auth?action=session')) return Promise.resolve(Response.json({ ok: true, required: false, signedIn: true, email: 'files@example.com', userId: 'u-files', guest: { active: false, expiresAt: 0 }, serverNow: Math.floor(Date.now() / 1000) }));
     assert.equal(url, '/api/hashcod-shared-files?action=list');
     return new Promise(resolve => { release = resolve; });
   };

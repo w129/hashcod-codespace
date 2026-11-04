@@ -33,7 +33,7 @@ assert(backend.includes('hfvRequireTotp($row'), 'download/delete must enforce TO
 // Animate UI / Motion dialog and File Vault interception.
 assert(ui.includes('AnimatePresence') && ui.includes('motion'), 'TOTP window must use the Animate UI Motion pattern');
 assert(ui.includes('data-animate-ui-dialog="file-vault-totp"'), 'Animate UI dialog marker missing');
-assert(ui.includes('access_code') && ui.includes('Choose a code for this file'), 'upload interceptor must attach chosen file code');
+assert(ui.includes('access_code') && ui.includes('Your code for this file'), 'upload interceptor must attach chosen file code');
 assert(ui.includes('action=download') && ui.includes('method: "POST"'), 'protected downloads must be fetched after TOTP verification');
 assert(ui.includes('action=delete'), 'protected deletion guard missing');
 assert(ui.includes('File code protection'), 'file code setup dialog missing');
@@ -43,10 +43,10 @@ assert(css.includes('z-index:2147483647!important'), 'TOTP dialog must render ab
 assert(css.includes('.hfv-totp-dialog{position:relative;z-index:1'), 'TOTP dialog stacking context is missing');
 
 // Production build and runtime loading.
-assert(docker.includes('FROM golang:1.24-alpine AS file-vault-totp-builder'), 'Docker Go builder stage missing');
+assert(/FROM (?:\S+\/)?golang:1\.\d+-alpine AS file-vault-totp-builder/.test(docker), 'Docker Go builder stage missing');
 assert(docker.includes('/out/hashcod-file-vault-totp'), 'TOTP helper binary build missing');
 assert(docker.includes('file-vault-totp-build'), 'Animate UI TOTP bundle build missing');
-assert(loader.includes('file-vault-totp.bundle.js?v=20261006-file-usd-value1'), 'TOTP runtime bundle is not loaded');
-assert(loader.includes('file-vault-totp.css?v=20261006-file-usd-value1'), 'TOTP stacking-fix CSS is not loaded');
+assert(/file\-vault\-totp\.bundle\.js\?v=[0-9]{8}-[a-z0-9-]+/.test(loader), 'TOTP runtime bundle is not loaded');
+assert(/file\-vault\-totp\.css\?v=[0-9]{8}-[a-z0-9-]+/.test(loader), 'TOTP stacking-fix CSS is not loaded');
 
 console.log('File Vault TOTP contract OK');

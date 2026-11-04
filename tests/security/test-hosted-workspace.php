@@ -73,7 +73,10 @@ check(($r['error'] ?? '') === 'limit_output' && strlen($r['stdout']) <= 20000, '
 $r = $sh('A', 'python3 -c "x = bytearray(2*1024*1024*1024)" 2>&1 || perl -e \'$x = "a" x (2*1024*1024*1024)\' 2>&1; echo status=$?', ['memory' => 268435456]);
 check(!str_contains($r['stdout'], 'status=0'), 'a 2 GB allocation fails under the memory limit');
 $r = $sh('A', 'n=0; for i in $(seq 1 300); do sleep 30 & n=$((n+1)); done 2>/dev/null; sleep 1; echo started=$(jobs -p | wc -l)', ['timeout' => 4, 'processes' => 40]);
-check($r['ok'] || ($r['error'] ?? '') === 'limit_time', 'a fork storm does not hang the host');
+// RLIMIT_NPROC counts every process of the same user, not only the sandbox's: when it fails, show what came back
+// and how many processes this user already had, so a CI failure explains itself.
+$userProcs = (int)trim((string)shell_exec('ps -u ' . (int)posix_geteuid() . ' -o pid= 2>/dev/null | wc -l'));
+check($r['ok'] || ($r['error'] ?? '') === 'limit_time', 'a fork storm does not hang the host — got ' . json_encode(['ok' => $r['ok'] ?? null, 'error' => $r['error'] ?? null, 'exit' => $r['exit_code'] ?? null, 'stdout' => substr((string)($r['stdout'] ?? ''), 0, 200), 'stderr' => substr((string)($r['stderr'] ?? ''), 0, 300), 'userProcesses' => $userProcs]));
 usleep(1500000); check((int)trim((string)shell_exec('pgrep -c -u 65534 sleep')) === 0, 'no process survives the sandbox (nothing left running after the run)');
 $r = $sh('A', 'dd if=/dev/zero of=big bs=1M count=100 2>&1; echo rc=$?');
 check(str_contains($r['stdout'], 'File size limit') || str_contains($r['stdout'], 'rc=1') || !is_file(hwAccountDir('A') . '/big') || filesize(hwAccountDir('A') . '/big') <= 16777216 + 1048576, 'a single file cannot exceed the file size limit');

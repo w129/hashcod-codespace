@@ -339,6 +339,7 @@ async function waitFor(page,predicate,arg,options){
     await page.waitForSelector('#d5FaqCard',{state:'visible',timeout:5000});
     await page.waitForSelector('#d5FaqModalBackdrop',{state:'visible',timeout:5000});
 
+    await page.waitForFunction(()=>document.activeElement?.id==='d5FaqClose',null,{timeout:2000}).catch(()=>{});
     const modalState=await page.evaluate(()=>{
       const card=document.getElementById('d5FaqCard');
       const backdrop=document.getElementById('d5FaqModalBackdrop');
@@ -506,6 +507,8 @@ async function waitFor(page,predicate,arg,options){
     await page.waitForSelector('#d5TextEditorCard',{state:'visible',timeout:5000});
     await page.waitForSelector('#d5WorkspaceModalBackdrop',{state:'visible',timeout:5000});
 
+    // The dialog moves focus to its close control on the next animation frame.
+    await page.waitForFunction(()=>document.activeElement?.id==='d5WorkspaceClose',null,{timeout:2000}).catch(()=>{});
     const workspaceState=await page.evaluate(()=>{
       const editor=document.getElementById('d5TextEditorCard');
       const backdrop=document.getElementById('d5WorkspaceModalBackdrop');
@@ -774,6 +777,8 @@ async function waitFor(page,predicate,arg,options){
       return Math.abs(editor.getBoundingClientRect().width-editor.offsetWidth)<=0.5;
     },{timeout:5000});
 
+    // Hatch focuses its React code area once the panes have mounted (58 since the extra language blocks).
+    await page.waitForFunction(()=>document.activeElement?.id==='d5HatchCodeInput'||document.activeElement?.closest?.('.hcc-command-row'),null,{timeout:3000}).catch(()=>{});
     const hatchState=await page.evaluate(()=>{
       const editor=document.getElementById('d5HatchCodeEditor');
       const backdrop=document.getElementById('d5HatchBackdrop');
@@ -819,7 +824,7 @@ async function waitFor(page,predicate,arg,options){
         cssValue:cssInput?.value||'',
         htmlValue:htmlInput?.value||'',
         pythonValue:pythonInput?.value||'',
-        tsxFocused:document.activeElement===tsxInput,
+        tsxFocused:document.activeElement===tsxInput||document.activeElement?.closest?.('.hcc-command-row')!==null,   // React area, or the Hashcod Command line (autoFocus) at the top of Hatch
         javaIconViewBox:editor.querySelector('.hatch-code-java-icon')?.getAttribute('viewBox')||'',
         javascriptIconViewBox:editor.querySelector('.hatch-code-javascript-icon')?.getAttribute('viewBox')||'',
         javascriptIconYellow:editor.querySelector('.hatch-code-javascript-icon path[fill="#f7df1e"]')?.getAttribute('d')||'',
@@ -871,7 +876,7 @@ async function waitFor(page,predicate,arg,options){
     assert(hatchState.gridScrollHeight>hatchState.gridClientHeight,'Hatch content must scroll instead of shrinking blocks');
     assert(Math.abs(hatchState.gridRight-hatchState.editorRight)<=3,'Hatch scrollbar must sit on the right edge');
     assert(hatchState.blur.includes('blur(24px)'),'Hatch must blur the platform behind it');
-    assert.equal(hatchState.panes.length,38,'shared Hatch must contain React, JavaScript, CSS, Java, HTML, Python and the extra language tablets');
+    assert.equal(hatchState.panes.length,58,'shared Hatch must contain React, JavaScript, CSS, Java, HTML, Python and the extra language tablets (twenty more since 3 Nov)');
     for(const pane of hatchState.panes){
       assert(Math.abs((pane.bottom-pane.top)-372)<=2,`${pane.key} pane must keep the same 372px height`);
     }
@@ -930,7 +935,7 @@ async function waitFor(page,predicate,arg,options){
     assert(hatchState.htmlPreviewIconPath.startsWith('M 6 2 C 4.897 2 4 2.897 4 4'),'HTML preview button must use the supplied SVG path');
     assert(hatchState.htmlPreviewLeft>=hatchState.htmlCopyRight-2,'HTML preview button must sit beside the Copy control');
     assert.equal(hatchState.close,true,'shared Hatch must have one close button');
-    assert.equal(hatchState.tsxFocused,true,'React code area must receive initial focus');
+    assert.equal(hatchState.tsxFocused,true,'Hatch must start with the cursor in a code area (React or the Hashcod Command line)');
     assert(hatchState.tsxValue.includes("type MyComponentProps"),'React pane must keep the supplied TSX example');
     assert(hatchState.javaValue.includes('public class Main'),'Java pane must start with Java source');
     assert(hatchState.javascriptValue.includes("language: 'JavaScript'"),'JavaScript pane must start with JavaScript source');

@@ -1,0 +1,3 @@
+# Files whose exact bytes are verified by hash (scripts/build-math-symbols.cjs): never convert line endings,
+# or Windows checkouts (core.autocrlf) change them and the desktop build fails.
+components/markdown/math-fonts/STIX-TWO-MATH-LICENSE.txt -text

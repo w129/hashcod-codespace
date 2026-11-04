@@ -110,10 +110,11 @@ jobs:
           # bytes, including old bookmarks and conditional browser requests.
           python3 tests/e2e/test_entry_asset_freshness.py http://127.0.0.1:18000
 
-          # File Vault must reject use before mandatory period confirmation.
+          # File Vault must reject use before the mandatory confirmations: the policy consent gate answers
+          # first (policy_consent_required), then the platform period (platform_period_required).
           # These checks require no provider credentials or uploaded user files.
           vault_status="$(curl --silent --show-error --max-time 15 -o /tmp/hashcod-vault.json -w '%{http_code}' http://127.0.0.1:18000/hashcod-file-vault-fast-upload.php)"
-          if [ "$vault_status" != "403" ] || ! grep -q '"platform_period_required"' /tmp/hashcod-vault.json; then
+          if [ "$vault_status" != "403" ] || ! grep -qE '"(policy_consent|platform_period)_required"' /tmp/hashcod-vault.json; then
             echo "File Vault upload controller did not enforce mandatory selection: $vault_status"
             exit 1
           fi

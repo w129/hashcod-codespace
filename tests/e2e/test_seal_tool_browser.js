@@ -62,6 +62,16 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
     await admin.waitForSelector('.hst-root:has-text("Raíz Merkle")');
     const shown = await admin.locator('.hst-root code').textContent();
     await admin.click('.hst-check [data-slot=checkbox]');
+    // AI provenance appears only when AI was used; the prompt is hashed in the browser and only its SHA-512 is sent
+    assert.equal(await admin.locator('.hst-ai').count(), 0, 'no AI provenance fields while "Ninguno" is selected');
+    await admin.locator('.hst-field:has-text("Uso de IA") select').selectOption('generated');
+    await admin.locator('.hst-ai .hst-field:has-text("Modelo o herramienta") input').fill('Generador de prueba 2');
+    await admin.locator('.hst-ai .hst-field:has-text("Aporte humano") input').fill('Selección y edición');
+    const PROMPT = 'Un faro al atardecer,\nestilo acuarela';
+    let sealBody = null;
+    admin.on('request', req => { if (req.url().endsWith('/api/constancia/seal')) sealBody = req.postData(); });
+    await admin.locator('.hst-ai textarea').fill(PROMPT);
+    await admin.waitForSelector(`.hst-ai small:has-text("${crypto.createHash('sha512').update(PROMPT).digest('hex').slice(0, 32)}")`);
     await admin.screenshot({ path: path.join(shots, 'seal-admin-form.png'), fullPage: true });
     await admin.click('button[type=submit]');
     await admin.waitForSelector('.hst-result', { timeout: 60000 });
@@ -70,6 +80,18 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
     assert(/^HC-\d{4}-000001$/.test(number) && notice.includes('cliente@acme.example'), 'issued and destined to the account: ' + notice);
     assert.equal(await admin.locator('.hst-result dd.hst-mono').first().textContent(), shown, 'the server root equals the one computed in the browser');
     await admin.waitForSelector('.hst-sheet canvas', { timeout: 30000 });
+    assert(sealBody && !sealBody.includes('faro al atardecer') && sealBody.includes(crypto.createHash('sha512').update(PROMPT).digest('hex')), 'only the prompt fingerprint leaves the browser');
+    // public verification page: the signed provenance and the in-browser prompt check
+    const aiPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await aiPage.goto(`${target}verify/${number}`);
+    assert((await aiPage.locator('#cv-ai').innerText()).includes('Generador de prueba 2'), 'verify page shows the declared model');
+    await aiPage.fill('#cv-prompt-text', 'otro prompt');
+    await aiPage.waitForSelector('#cv-prompt-result.bad');
+    await aiPage.fill('#cv-prompt-text', PROMPT);
+    await aiPage.waitForSelector('#cv-prompt-result.ok');
+    assert.equal(await aiPage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, 'no horizontal scroll at phone width');
+    await aiPage.screenshot({ path: path.join(shots, 'seal-verify-ai.png'), fullPage: true });
+    await aiPage.close();
     // list: account shown, reassign and back
     await admin.click('[role=tab]:has-text("Emitidas")');
     await admin.waitForSelector('.hst-list li .hst-owner:has-text("cliente@acme.example")');

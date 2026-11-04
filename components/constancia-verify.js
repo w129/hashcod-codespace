@@ -41,3 +41,23 @@
   zone.addEventListener('dragleave', function () { zone.classList.remove('over'); });
   zone.addEventListener('drop', function (e) { e.preventDefault(); zone.classList.remove('over'); choose(e.dataTransfer.files && e.dataTransfer.files[0]); });
 })();
+
+/* AI provenance: the visitor pastes the prompt and its SHA-512 (UTF-8, line endings as LF) is compared with the
+   signed prompt fingerprint. The text never leaves the browser. */
+(function () {
+  'use strict';
+  var box = document.getElementById('cv-ai'), text = document.getElementById('cv-prompt-text'), out = document.getElementById('cv-prompt-result');
+  if (!box || !text || !out || !window.HashcodSha512 || typeof TextEncoder === 'undefined') return;
+  var expected = box.getAttribute('data-prompt') || '', timer = 0;
+  text.addEventListener('input', function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      var value = text.value.replace(/\r\n?/g, '\n');
+      if (!value) { out.textContent = ''; out.className = ''; return; }
+      var hex = window.HashcodSha512.create().update(new TextEncoder().encode(value)).hex();
+      var ok = hex === expected;
+      out.textContent = ok ? 'Coincide: es el prompt registrado.' : 'No coincide con el prompt registrado (' + hex.slice(0, 16) + '…).';
+      out.className = ok ? 'ok' : 'bad';
+    }, 150);
+  });
+})();

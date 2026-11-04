@@ -5,6 +5,9 @@ const WHOLE_FILE_LIMIT = 64 * 1024 * 1024; // up to this size WebCrypto (hardwar
 const CHUNK = 4 * 1024 * 1024;
 const utf8 = new TextEncoder();
 
+// SHA-512 of a text (UTF-8). Used for the AI-provenance prompt fingerprint; the text itself is never sent.
+export const sha512Text = text => sha512.hex(utf8.encode(text));
+
 export async function sha512File(file, onProgress = () => {}) {
   if (file.size <= WHOLE_FILE_LIMIT && globalThis.crypto?.subtle) {
     const digest = new Uint8Array(await crypto.subtle.digest('SHA-512', await file.arrayBuffer()));

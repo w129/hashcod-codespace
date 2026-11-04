@@ -544,6 +544,8 @@ function constanciaValidateInput(array $in): array {
     $c['visibility'] = (string)($in['visibility'] ?? '');
     if (!in_array($c['visibility'], ['public', 'private'], true)) $e['visibility'] = 'invalid';
     if (($in['declaration'] ?? false) !== true) $e['declaration'] = 'required';
+    [$c['aiProvenance'], $provErrors] = constanciaValidateAiProvenance($in['aiProvenance'] ?? null, $c['aiUse']);
+    $e += $provErrors;
 
     $c['manifest'] = null; $c['digest'] = ''; $c['merkleRoot'] = null;
     $manifest = $in['manifest'] ?? null;
@@ -560,6 +562,25 @@ function constanciaValidateInput(array $in): array {
         if (!constanciaIsHex($digest, 128)) $e['asset'] = 'invalid_digest'; else $c['digest'] = $digest;
     }
     return [$c, $e];
+}
+
+/**
+ * Optional AI provenance for assisted/generated assets: which model or tool produced it, the SHA-512 of the prompt
+ * (hashed in the browser: the prompt itself never reaches the server, the author can later prove it by revealing it)
+ * and what the human contributed. It goes inside the signed credential, so it cannot be changed after sealing.
+ * Returns [clean provenance or null, errors keyed by field].
+ */
+function constanciaValidateAiProvenance($raw, string $aiUse): array {
+    if (!is_array($raw) || $aiUse === 'none') return [null, []];
+    $clean = fn($v, int $max) => mb_substr(trim(preg_replace('/[\x00-\x1f\x7f]/u', ' ', (string)$v) ?? ''), 0, $max + 1);
+    $out = []; $e = [];
+    $generator = $clean($raw['generator'] ?? '', 120);
+    if (mb_strlen($generator) > 120) $e['aiGenerator'] = 'too_long'; elseif ($generator !== '') $out['generator'] = $generator;
+    $prompt = strtolower(trim((string)($raw['promptSha512'] ?? '')));
+    if ($prompt !== '' && !constanciaIsHex($prompt, 128)) $e['aiPrompt'] = 'invalid_digest'; elseif ($prompt !== '') $out['promptDigest'] = ['alg' => 'SHA-512', 'value' => $prompt];
+    $human = $clean($raw['humanContribution'] ?? '', 500);
+    if (mb_strlen($human) > 500) $e['aiHuman'] = 'too_long'; elseif ($human !== '') $out['humanContribution'] = $human;
+    return [$out ?: null, $e];
 }
 
 /** Seals one asset. Everything happens inside one write transaction, so a failure never burns a number. */
@@ -586,6 +607,7 @@ function constanciaSeal(array $in): array {
         if ($c['description'] !== '') $asset['description'] = $c['description'];
         $subject = ['constancia' => $number, 'holder' => $holder, 'asset' => $asset,
             'declaration' => ['authorship' => true, 'aiUse' => $c['aiUse'], 'text' => CONSTANCIA_DECLARATION], 'visibility' => $c['visibility']];
+        if ($c['aiProvenance']) $subject['declaration']['aiProvenance'] = $c['aiProvenance'];
         if ($c['license'] !== '') $subject['license'] = $c['license'];
         $document = ['@context' => ['https://www.w3.org/ns/credentials/v2'], 'id' => 'urn:uuid:' . constanciaUuid4(),
             'type' => ['VerifiableCredential', 'HashcodAssetCredential'], 'issuer' => constanciaIssuerDid(),

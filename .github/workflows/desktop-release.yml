@@ -453,7 +453,7 @@ jobs:
           name: Hashcod-Codespace-Windows
           path: local-app/desktop/dist/Hashcod-Codespace-Setup.exe
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 3   # every push builds one; releases are published separately (next step)
 
       - name: Publish stable desktop download
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'

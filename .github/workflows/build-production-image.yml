@@ -26,6 +26,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Free runner disk space
+        # The image is large and the smoke test installs more inside the running container; the runner died mid-smoke
+        # without logs. Remove preinstalled toolchains this build never uses and show the space left.
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/local/share/boost || true
+          sudo docker image prune --all --force >/dev/null || true
+          df -h /
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
@@ -54,6 +63,7 @@ jobs:
       - name: Smoke-test complete web stack
         run: |
           set -euo pipefail
+          df -h / && docker system df
           docker run -d --name hashcod-production-smoke \
             -e PORT=8000 \
             -p 18000:8000 \

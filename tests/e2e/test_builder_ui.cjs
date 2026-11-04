@@ -190,10 +190,14 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     assert.match(await live.locator('.b-pop:not([hidden])').innerText(), /Primer punto/); await live.locator('body').click({ position: { x: 5, y: 5 } }); assert.equal(await live.locator('.b-pop:not([hidden])').count(), 0, 'pop-over closes on outside click');
     await live.locator('.b-nav button').first().waitFor(); assert.equal(await live.locator('.b-nav button').count(), 2, 'carousel buttons');
     assert((await live.locator('iframe[src^="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ"]').count()) === 1 && (await live.locator('iframe[src="https://example.com/widget?a=1&b=2"]').count()) === 1, 'real embeds are loaded in the test mode');
+    // The counter animates once, the first time it scrolls into view (which may happen during the scrolls below on a
+    // slow runner): record every value it shows from now on instead of sampling afterwards.
+    await live.locator('[data-b="counter"]').first().evaluate(el => { const seen = new Set([el.textContent]); el.ownerDocument.defaultView.__counterSeen = seen; new MutationObserver(() => seen.add(el.textContent)).observe(el, { childList: true, characterData: true, subtree: true }); });
     await live.locator('iframe[src^="https://www.youtube-nocookie.com"]').scrollIntoViewIfNeeded(); await live.locator('iframe[src^="https://example.com"]').scrollIntoViewIfNeeded(); await sleep(800);
     const counter = live.locator('[data-b="counter"]').first(); await counter.scrollIntoViewIfNeeded();
-    const seen = new Set(); for (let i = 0; i < 12; i++) { seen.add(await counter.innerText()); await sleep(150); }
-    assert(seen.size >= 2 && (await counter.innerText()) === '1.250', 'counter animates and ends on the written value: ' + [...seen].join(','));
+    await live.locator('[data-b="counter"]').first().evaluate(el => new Promise(resolve => { const end = Date.now() + 4000; (function wait() { if (el.textContent.trim() === '1.250' && el.ownerDocument.defaultView.__counterSeen.size >= 2 || Date.now() > end) resolve(); else setTimeout(wait, 50); })(); }));
+    const seen = await live.locator('[data-b="counter"]').first().evaluate(el => [...el.ownerDocument.defaultView.__counterSeen]);
+    assert(seen.length >= 2 && (await counter.innerText()) === '1.250', 'counter animates and ends on the written value: ' + seen.join(','));
     await f.locator('button', { hasText: 'Probar' }).click();
     await f.frameLocator('iframe.hbd-frame').locator('h1').first().waitFor();
     // --- per-breakpoint style: mobile font size of the selected h1

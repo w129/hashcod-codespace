@@ -344,7 +344,9 @@ jobs:
       - name: Upload first-screen phone evidence
         if: always()
         uses: actions/upload-artifact@v4
+        continue-on-error: true   # evidence only: a full artifact quota must not fail the checks
         with:
+          retention-days: 3
           name: first-screen-mobile
           path: ${{ runner.temp }}/hashcod-mobile-evidence/
           if-no-files-found: ignore
@@ -352,7 +354,9 @@ jobs:
       - name: Upload protected Files visual evidence
         if: always()
         uses: actions/upload-artifact@v4
+        continue-on-error: true   # evidence only: a full artifact quota must not fail the checks
         with:
+          retention-days: 3
           name: protected-files-preview
           path: ${{ runner.temp }}/hashcod-files-evidence/
           if-no-files-found: ignore
@@ -366,7 +370,9 @@ jobs:
       - name: Upload tokenization visual evidence
         if: always()
         uses: actions/upload-artifact@v4
+        continue-on-error: true   # evidence only: a full artifact quota must not fail the checks
         with:
+          retention-days: 3
           name: hashcod-tokenization-evidence
           path: ${{ runner.temp }}/hashcod-tokenization-evidence
           if-no-files-found: ignore

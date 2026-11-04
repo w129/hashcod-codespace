@@ -294,7 +294,9 @@ jobs:
       - name: Upload log on failure
         if: failure()
         uses: actions/upload-artifact@v4
+        continue-on-error: true   # evidence only: a full artifact quota must not fail the checks
         with:
+          retention-days: 3
           name: mldsa-direct-entry-log
           path: |
             /tmp/mldsa-direct-entry.log

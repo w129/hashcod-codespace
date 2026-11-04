@@ -124,4 +124,4 @@ jobs:
             artifacts/iris-visual-qa/*.log
             /tmp/hashcod-iris-php.log
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 5

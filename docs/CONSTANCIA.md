@@ -335,3 +335,51 @@ Código: `components/constancia-manifest.js` (el núcleo sin DOM también se pru
 **Caché de PDF.** El nombre del PDF en caché incluye la huella de la constancia
 (`HC-….v2.<16 hex>.pdf`), así que, si la base de datos se recrea y un número se reutiliza, nunca se entrega el PDF de
 otra constancia con el mismo número.
+
+## Página pública `/constancias`
+
+`https://<dominio>/constancias` explica a creadores y empresas qué es tokenizar lo creado con IA en Hashcod (cómo
+funciona en 4 pasos, qué se recibe, para quién, límites) y enlaza todas las herramientas públicas. Muestra cifras en
+vivo sin datos personales (emitidas, con procedencia de IA, confirmadas en Bitcoin), CSP estricta, modo oscuro y está en
+`sitemap.xml` junto a `/verificar-manifiesto`, `/verificar-lote`, `/transparencia` e `/integraciones`. El botón
+«Solicitar una constancia» lleva a `https://<dominio>/#constancias`, que abre «Mis constancias» en la plataforma.
+
+## Solicitudes por lote y «Novedades» (cuentas)
+
+- **Lote con procedencia por archivo.** En «Mis constancias › Solicitar una constancia» la cuenta puede arrastrar hasta
+  **200 archivos** (aviso claro si pasa del límite, resumen del lote, vista previa local y «Vaciar lote»). Cada archivo
+  puede llevar su modelo o herramienta, su aporte humano y la huella de su prompt; solo viajan huellas. El administrador
+  ve esa procedencia antes de emitir y se firma tal cual (las huellas de prompt por archivo se conservan al emitir).
+  El cuerpo de la solicitud admite hasta 1 MB.
+- **Novedades.** Cuando el administrador emite o rechaza una solicitud, la cuenta ve al entrar un aviso con cada cambio
+  (número HC-… y «Ver constancia», o el motivo del rechazo). «Marcar como visto» se guarda en el servidor
+  (`POST /api/constancia/mine/requests/seen`, mismo origen), así que no reaparece en otro dispositivo.
+- **Punto en el botón del sello.** Si hay novedades sin ver, el botón del sello muestra un punto y su nombre accesible
+  dice cuántas. Solo se consulta con sesión iniciada (`GET /api/constancia/mine/requests/unseen`, un número, caché
+  privada de 60 s con `Vary: Cookie`) y se apaga al instante al marcar como visto.
+
+## Resumen del administrador: cola de solicitudes y CSV
+
+- **Solicitudes de las cuentas:** pendientes, la más antigua sin revisar (ámbar a partir de 48 h), tiempo medio hasta
+  emitir (90 días), emitidas y rechazadas este mes, y un gráfico de solicitudes recibidas por semana (8 semanas) con
+  vista de tabla.
+- **Exportar CSV** en cada gráfico (constancias por mes, verificaciones por día con una columna por tipo, solicitudes por
+  semana): se genera en el navegador, con `;`, BOM UTF-8 y CRLF para Excel en español y la fecha UTC en el nombre.
+
+## Accesibilidad
+
+`tests/e2e/test_constancia_a11y.js` audita, en claro y oscuro, las páginas públicas (`/constancias`, `/verify/HC-…`,
+`/verificar-lote`, `/verificar-manifiesto`, `/transparencia`, `/integraciones`), las herramientas de la cuenta («Mis
+constancias» con novedades, «Solicitar una constancia») y las pestañas del administrador: contraste WCAG AA, nombres
+accesibles, un solo `h1` y sin saltos de encabezado, `lang` y título, todo alcanzable con Tab y foco visible. Correcciones
+que trajo: campos de archivo ocultos fuera del orden de tabulación y con nombre, anillo de foco en las zonas de arrastre,
+nombre para el código de la insignia y, en todas las herramientas `.htk-shell`, el gris secundario `#858585` → `#6e6e6e`
+(3,7:1 → 5,1:1).
+
+## Revisión de seguridad (2026-11-05, tarde)
+
+Revisado lo añadido hoy: CSRF (las escrituras de cuenta exigen mismo origen y sesión), autorización por cuenta, que las
+respuestas públicas no lleven datos del titular, cabeceras de caché (solo las respuestas públicas son cacheables en
+público; `constanciaJson` respeta la política que fija cada ruta) y límites. Corregido: neutralización de fórmulas en los
+dos CSV (`= + - @`, tabulador y retorno de carro; `tests/test_csv_injection.js`), `Vary: Cookie` en el contador privado,
+límite de 60 MB para el archivo que lee `/verificar-manifiesto` y cuerpo de 1 MB para lotes con procedencia por archivo.

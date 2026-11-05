@@ -1,6 +1,6 @@
 {
   "name": "hashcod-constancia",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Verifica constancias Hashcod (W3C VC eddsa-jcs-2022) y la firma de sus webhooks. Sin dependencias.",
   "main": "index.js",
   "types": "index.d.ts",

@@ -92,6 +92,8 @@ const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1
     let own = await asAccount(OWNER, `/api/constancia/mine/file/${sealed.number}.pdf`);
     assert(own.ok && Buffer.from(await own.arrayBuffer()).subarray(0, 5).toString() === '%PDF-', 'the owner downloads the PDF');
     assert.equal((await asAccount(OTHER, `/api/constancia/mine/file/${sealed.number}.pdf`)).status, 404, 'another account cannot download it');
+    own = await asAccount(OWNER, `/api/constancia/mine/file/${sealed.number}.content-credential.json`);
+    assert(own.ok && /private/.test(own.headers.get('cache-control')) && (await own.json()).type.includes('HashcodContentCredential'), 'the owner downloads the content credential');
     // files
     r = await call(`/api/constancia/file/${sealed.number}.pdf`); const pdf = Buffer.from(await r.arrayBuffer());
     assert(r.ok && pdf.subarray(0, 5).toString() === '%PDF-' && /application\/pdf/.test(r.headers.get('content-type')), 'PDF downloads');
@@ -153,6 +155,20 @@ const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1
     assert(r.ok && did.id === 'did:web:hashcodcodespace.dev' && did.assertionMethod.length === 1 && r.headers.get('access-control-allow-origin') === '*', 'did.json is public');
     const sdkCheck = require(path.join(root, 'sdk/js')).verifyCredential(ldDoc, did);
     assert(sdkCheck.ok && sdkCheck.fingerprint === sealed.fingerprint, 'the published SDK verifies the issued constancia against did.json');
+    // content credential (sidecar manifest, C2PA-inspired): signed by the issuer, deterministic, binds file + AI provenance + constancia
+    r = await call(`/api/constancia/public/${sealed.number}.content-credential.json`, {}, false, false);
+    const ccBytes = Buffer.from(await r.arrayBuffer()), cc = JSON.parse(ccBytes.toString('utf8'));
+    assert(r.ok && /application\/vc\+ld\+json/.test(r.headers.get('content-type')) && r.headers.get('access-control-allow-origin') === '*' && /filename="HC-\d{4}-\d{6}\.content-credential\.json"/.test(r.headers.get('content-disposition')), 'content credential download headers');
+    const ccCheck = require(path.join(root, 'sdk/js')).verifyCredential(cc, did);
+    assert(ccCheck.ok && ccCheck.fingerprint === crypto.createHash('sha512').update(ccBytes).digest('hex'), 'the SDK verifies the content credential (canonical bytes)');
+    const ccs = cc.credentialSubject;
+    assert(ccs.content.digest.value === form.digest && ccs.constancia.number === sealed.number && ccs.constancia.fingerprint === sealed.fingerprint && ccs.constancia.verifyUrl.includes('/verify/' + sealed.number), 'it binds the file digest to the constancia');
+    assert(ccs.content.digitalSourceType === 'https://hashcodcodespace.dev/vocab/digital-source-type#compositeWithTrainedAlgorithmicMedia' && !ccBytes.toString('utf8').includes('http://') && ccs.actions[0].action === 'c2pa.created' && ccs.actions[0].softwareAgent === 'Modelo <de> prueba' && ccs.content.aiProvenance.promptDigest.value === form.aiProvenance.promptSha512, 'IPTC source type, created action and the signed AI provenance');
+    assert(!ccBytes.toString('utf8').includes('Acme SRL') && !ccBytes.toString('utf8').includes('1-31-12345-6'), 'no holder data');
+    assert(ccBytes.equals(Buffer.from(await (await call(`/api/constancia/public/${sealed.number}.content-credential.json`, {}, false, false)).arrayBuffer())), 'byte-identical on every download');
+    assert(page.includes(`/api/constancia/public/${sealed.number}.content-credential.json`), 'the verify page offers it');
+    const vocab = await (await call('/vocab/digital-source-type', {}, false, false)).json();
+    assert(vocab.terms.some(t => t.id === ccs.content.digitalSourceType), 'the https source-type URL resolves on the platform');
     assert((await call(`/api/constancia/file/${sealed.number}.pdf`, {}, false, false)).status !== 200, 'tool files are not public');
     // CLI (after a pause: the checks above use most of the 40-requests-per-10-s API burst allowed per IP)
     await sleep(10500);
@@ -175,6 +191,11 @@ const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1
     assert(batchPage.includes('Por archivo del lote') && batchPage.includes(`data-sha512="${fileHash('dos')}"`) && batchPage.includes(`data-prompt="${fileHash('prompt dos')}"`) && batchPage.includes('Generador &lt;B&gt;'), 'verify page lists the per-file provenance, tied to each file hash, escaped');
     const batchPub = await (await call(`/api/constancia/public/${batch.number}`, {}, false, false)).json();
     assert.deepEqual(batchPub.aiProvenanceFiles.map(f => f.path), ['img/dos.png', 'img/uno.png'], 'public JSON carries the per-file provenance sorted by path');
+    const batchCc = await (await call(`/api/constancia/public/${batch.number}.content-credential.json`, {}, false, false)).json();
+    const ccFiles = batchCc.credentialSubject.content.files;
+    assert(require(path.join(root, 'sdk/js')).verifyCredential(batchCc, did).ok && batchCc.credentialSubject.content.merkleRoot === batch.merkleRoot, 'batch content credential: signed, with the Merkle root');
+    assert(ccFiles.length === 2 && ccFiles.find(f => f.path === 'img/dos.png').digest.value === fileHash('dos') && ccFiles.find(f => f.path === 'img/dos.png').aiProvenance.generator === 'Generador <B>' && ccFiles.find(f => f.path === 'img/uno.png').aiProvenance.humanContribution === 'Recorte', 'one entry per file, each with its own signed provenance');
+    await sleep(10500);   // the hcod CLI below does not retry 429: stay under the per-IP API burst limit
     fs.writeFileSync(path.join(tmp, 'prompt-dos.txt'), 'prompt dos');
     const batchCli = execFileSync('php', ['bin/hcod', 'verify', batch.number, '--base', base, '--ca', path.join(tsaDir, 'cacert.pem'), '--prompt', path.join(tmp, 'prompt-dos.txt')], { cwd: root, encoding: 'utf8' });
     assert(batchCli.includes('(file img/dos.png)') && batchCli.includes('AI provenance per file of the batch') && batchCli.includes('model/tool:          Generador <B>'), 'hcod verify finds which file of the batch the prompt belongs to');
@@ -196,6 +217,7 @@ const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1
     const privPage = await (await call(`/verify/${priv.number}`, {}, false, false)).text();
     assert.equal((await call(`/api/constancia/public/${priv.number}.jsonld`, {}, false, false)).status, 403, 'a private constancia has no public JSON-LD');
     assert.equal((await call(`/api/constancia/public/${priv.number}.ots`, {}, false, false)).status, 403, 'nor a public .ots');
+    assert.equal((await call(`/api/constancia/public/${priv.number}.content-credential.json`, {}, false, false)).status, 403, 'nor a public content credential');
     assert(!privPage.includes('.jsonld'), 'and its page offers no download');
     const privBadge = await (await call(`/badge/${priv.number}.svg`, {}, false, false)).text();
     assert(privBadge.includes(`${priv.number} · vigente`) && !privBadge.includes('Acme') && !privBadge.includes('Modelo X'), 'a private constancia badge has no holder or asset data');
@@ -262,7 +284,7 @@ const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1
     assert.equal((await fetch(base + '/api/constancia/mine/requests', { method: 'POST', headers: { Cookie: OWNER_PRO, Origin: 'https://evil.example', 'Content-Type': 'application/json' }, body: JSON.stringify(reqForm) })).status, 403, 'cross-site POST refused');
     r = await askAs(OWNER_PRO, { ...reqForm, holderName: '', digest: 'zz' });
     const badReq = await r.json();
-    assert(r.status === 422 && badReq.fields.holderName && badReq.fields.asset, 'the same validation as the issuing form');
+    assert(r.status === 422 && badReq.fields?.holderName && badReq.fields?.asset, 'the same validation as the issuing form: ' + r.status + ' ' + JSON.stringify(badReq));
     r = await askAs(OWNER_PRO, { ...reqForm, admin: true, status: 'issued' }); const sent = await r.json();
     assert(r.status === 201 && sent.request.status === 'pending', 'request stored as pending (extra fields ignored)');
     const mineReqs = await (await askAs(OWNER_PRO)).json();

@@ -18,6 +18,7 @@
  *     GET  /api/constancia/public/{N}.cod  the .cod package (public constancias only)
  *     GET  /api/constancia/public/{N}.jsonld  the signed W3C credential, byte-identical (public constancias only)
  *     GET  /api/constancia/public/{N}.ots     its OpenTimestamps proof (public constancias only)
+ *     GET  /api/constancia/public/{N}.content-credential.json  signed sidecar content credential (C2PA-inspired; public only)
  *     GET  /api/constancia/public/transparency  signed ledger head, anchor history and counts (also /transparencia)
  *     POST /api/constancia/public/verify-batch  up to 50 numbers (optionally with the file SHA-512) verified at once (CORS)
  *     GET  /verify/{N}                     verification page;  GET /.well-known/did.json   issuer DID document
@@ -248,10 +249,15 @@ function constanciaHandleApi($uri): bool {
         header('Cache-Control: public, max-age=60');
         constanciaJson(constanciaTransparencyData(constanciaDb())); return true;
     }
-    if (preg_match('#^public/(HC-\d{4}-\d{6})(\.cod|\.jsonld|\.ots)?$#', $path, $m)) {
+    if (preg_match('#^public/(HC-\d{4}-\d{6})(\.cod|\.jsonld|\.ots|\.content-credential\.json)?$#', $path, $m)) {
         if ($method !== 'GET') { constanciaJson(['ok' => false, 'error' => 'Método no permitido'], 405); return true; }
         $row = constanciaRowByNumber(constanciaDb(), $m[1]);
         if (!$row) { constanciaJson(['ok' => false, 'error' => 'Constancia no encontrada'], 404); return true; }
+        if (($m[2] ?? '') === '.content-credential.json') {
+            if ($row['visibility'] !== 'public') { constanciaJson(['ok' => false, 'error' => 'Constancia privada'], 403); return true; }
+            require_once __DIR__ . '/constancia-content-credential.php';
+            constanciaContentCredentialSend($row, true); return true;
+        }
         if (($m[2] ?? '') === '.ots') {
             if ($row['visibility'] !== 'public') { constanciaJson(['ok' => false, 'error' => 'Constancia privada'], 403); return true; }
             require_once __DIR__ . '/constancia-ots.php';
@@ -336,6 +342,11 @@ function constanciaHandleApi($uri): bool {
             require_once __DIR__ . '/constancia-ots.php';
             $proof = constanciaOtsProof($pdo, $m[1]);
             if ($proof) constanciaOtsSend($proof); else constanciaJson(['ok' => false, 'error' => 'El anclaje en Bitcoin aún no está disponible.'], 404);
+            return true;
+        }
+        if (preg_match('#^mine/file/(HC-\d{4}-\d{6})\.content-credential\.json$#', $path, $m) && constanciaForAccount($pdo, (string)$session['uid'], (string)$session['email'], $m[1])) {
+            require_once __DIR__ . '/constancia-content-credential.php';
+            constanciaContentCredentialSend(constanciaRowByNumber($pdo, $m[1]), false);
             return true;
         }
         if (preg_match('#^mine/file/(HC-\d{4}-\d{6})\.(pdf|cod|jsonld)$#', $path, $m) && constanciaForAccount($pdo, (string)$session['uid'], (string)$session['email'], $m[1])) {
@@ -645,7 +656,8 @@ function constanciaServePublic(string $uri): void {
         require_once __DIR__ . '/constancia-ots.php';
         $ots = constanciaOtsProof(constanciaDb(), $view['number']);
         $out .= '<p class="cv-downloads"><a class="cv-download" href="/api/constancia/public/' . $n . '.jsonld" download>Descargar procedencia (JSON-LD firmado)</a><a class="cv-download cv-download--ghost" href="/api/constancia/public/' . $n . '.cod" download>Descargar paquete .cod</a>'
-            . ($ots ? '<a class="cv-download cv-download--ghost" href="/api/constancia/public/' . $n . '.ots" download>Anclaje en Bitcoin (.ots)</a>' : '') . '</p>';
+            . ($ots ? '<a class="cv-download cv-download--ghost" href="/api/constancia/public/' . $n . '.ots" download>Anclaje en Bitcoin (.ots)</a>' : '')
+            . '<a class="cv-download cv-download--ghost" href="/api/constancia/public/' . $n . '.content-credential.json" download>Credencial de contenido (manifiesto)</a></p>';
         if ($ots) {
             $height = $ots['status'] === 'complete' && $ots['bitcoin_height'] !== null ? (int)$ots['bitcoin_height'] : null;
             $out .= '<p class="cv-ots' . ($height !== null ? ' cv-ots--done' : '') . '" id="cv-ots">' . ($height !== null

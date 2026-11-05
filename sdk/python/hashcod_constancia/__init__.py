@@ -15,7 +15,7 @@ import urllib.request
 from ._ed25519 import verify as _ed25519_verify
 
 __all__ = ['jcs', 'fingerprint', 'verify_credential', 'verify_webhook', 'verify_constancia', 'public_key_from_multikey']
-__version__ = '1.0.0'
+__version__ = '1.0.1'
 
 _ALPHABET = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz'
 
@@ -110,8 +110,8 @@ def verify_constancia(number: str, base: str = 'https://hashcodcodespace.dev', t
     if not re.fullmatch(r'HC-\d{4}-\d{6}', str(number)):
         raise ValueError('número de constancia no válido (HC-AAAA-NNNNNN)')
     root = base.rstrip('/')
-    if not (root.startswith('https://') or re.fullmatch(r'http://(127\.0\.0\.1|localhost)(:\d+)?', root)):
-        raise ValueError('base debe ser https://')
+    if not re.fullmatch(r'https://[^/]+', root):
+        raise ValueError('base debe ser https://<dominio>')
 
     def get(path):
         req = urllib.request.Request(root + path, headers={'User-Agent': 'hashcod-constancia-python/' + __version__})

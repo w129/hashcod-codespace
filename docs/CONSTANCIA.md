@@ -297,3 +297,21 @@ construidos a partir del código del repositorio y de forma determinista:
 
 Pruebas: `node tests/test_constancia_sdk.js` (firma con el código de la plataforma y verifica con ambos SDK, incluida la
 manipulación) y `tests/e2e/test_integrations_page.js` (instala las descargas con npm y pip).
+
+## Credencial de contenido (manifiesto lateral, inspirado en C2PA)
+
+`GET https://<dominio>/api/constancia/public/{N}.content-credential.json` (constancias públicas; el titular la descarga
+también desde «Mis constancias» › Manifiesto) entrega una credencial W3C `HashcodContentCredential` firmada con la
+misma clave del emisor (`eddsa-jcs-2022`). Enlaza:
+
+- **el contenido**: SHA-512 del archivo, o de cada archivo del lote, con su raíz Merkle;
+- **cómo se hizo**: tipo de origen digital con los términos de IPTC que usa C2PA (`digitalCreation`,
+  `compositeWithTrainedAlgorithmicMedia`, `trainedAlgorithmicMedia`), publicados en
+  `https://<dominio>/vocab/digital-source-type`; una acción `c2pa.created` con su fecha y herramienta; y la
+  procedencia de IA firmada, por archivo si la hay;
+- **la constancia**: número, huella y enlaces `https://` de verificación y del JSON-LD.
+
+No contiene datos del titular. Se deriva solo del paquete `.cod` y se firma con `proof.created` igual a la fecha de la
+constancia, así que cada descarga es idéntica byte a byte. Todas las URL son `https://` y derivan del dominio de la
+plataforma. Se verifica con el SDK como cualquier credencial (`verifyCredential` / `--file … --did did.json`).
+Todavía no se incrusta en el binario (JUMBF); viaja junto al archivo.

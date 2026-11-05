@@ -210,7 +210,7 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
     assert.equal(await monthBars.count(), 12, 'twelve months');
     await monthBars.last().hover();
     await admin.waitForSelector('.hss-tip:has-text("1")');
-    await admin.click('#hss-days-t >> xpath=ancestor::figure >> .hss-toggle');
+    await admin.click('#hss-days-t >> xpath=ancestor::figure >> .hss-toggle[aria-pressed]');
     await admin.waitForSelector('.hss-table td');
     assert((await admin.locator('.hss-section').innerText()).includes('Aún no hay solicitudes'), 'the request queue section starts with a calm empty state');
     // CSV export (built in the browser): Excel in Spanish — «;», UTF-8 BOM, CRLF, UTC date in the file name

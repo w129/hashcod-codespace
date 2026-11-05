@@ -84,4 +84,4 @@ Orden recomendado: (1) `REDIS_URL` + `L8_PHP_WORKERS` en una sola instancia; (2)
 
 ## Monitoreo
 
-`.github/workflows/uptime.yml` comprueba `https://hashcodcodespace.dev/healthz` y `/` cada 10 minutos (200 en menos de 8 s, 3 intentos); si falla, GitHub avisa al dueño del repo. `keepalive.yml` ahora apunta a Railway (dominio y origen `*.up.railway.app`) y también falla si alguno no responde 200.
+`.github/workflows/uptime.yml` comprueba `https://hashcodcodespace.dev/healthz` y `/` cada 3 horas (200 en menos de 8 s, 3 intentos); si falla, GitHub avisa al dueño del repo. Antes corría cada 10 minutos junto con `keepalive.yml` (ahora solo manual): eso eran ~8.600 min/mes y agotaba los 2.000 min/mes gratis de Actions de un repo privado, bloqueando todo el CI. Para vigilar cada pocos minutos a coste cero, usar un monitor externo gratuito (p. ej. UptimeRobot o Better Stack, plan gratis) sobre `/healthz`. Las pruebas pesadas (imagen de producción, Windows, macOS) corren por cambios de Docker, por etiqueta `v*`, semanal/mensualmente o a mano.

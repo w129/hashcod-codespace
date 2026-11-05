@@ -1,13 +1,10 @@
 name: Verify native local clients
 
 on:
+  # macOS cuenta 10x y Windows 2x en los minutos de Actions: a mano y una vez al mes, no en cada push.
   workflow_dispatch:
-  push:
-    branches:
-      - main
-  pull_request:
-    branches:
-      - main
+  schedule:
+    - cron: '41 6 1 * *'
 
 permissions:
   contents: read

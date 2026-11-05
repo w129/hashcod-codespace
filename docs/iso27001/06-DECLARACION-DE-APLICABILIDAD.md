@@ -109,7 +109,7 @@ Estados: **Implementado** (funciona y hay evidencia) · **Parcial** (existe; fal
 | 8.13 Respaldo de información | Sí | Riesgos R-05 | Parcial | Procedimiento escrito. Falta respaldo automático verificable y **prueba de restauración registrada**. |
 | 8.14 Redundancia | Sí | Riesgos R-07 | Parcial | Respaldo en archivo si cae la BD compartida. Falta evaluar región única en Railway. |
 | 8.15 Registro de eventos (logs) | Sí | Riesgos R-02, R-11 | Parcial | `error_log` en acciones sensibles. Falta **registro de auditoría del admin** inalterable y su retención. |
-| 8.16 Actividades de monitoreo | Sí | Riesgos R-08, R-09 | Parcial | Uptime cada 10 min (`.github/workflows/uptime.yml`), métricas de la puerta. Falta alertar ante eventos de seguridad. |
+| 8.16 Actividades de monitoreo | Sí | Riesgos R-08, R-09 | Parcial | Uptime cada 3 h (`.github/workflows/uptime.yml`, dentro de los minutos gratis de Actions; monitor externo gratuito recomendado para intervalos cortos), métricas de la puerta. Falta alertar ante eventos de seguridad. |
 | 8.17 Sincronización de relojes | Sí | Riesgos R-02 | Implementado | Relojes de los proveedores (NTP) + `atomic-time.php`. |
 | 8.18 Programas utilitarios privilegiados | Sí | Riesgos R-18 | Implementado | `execution-security.php`: gramática cerrada, Bubblewrap, sin red, límites de CPU/memoria. |
 | 8.19 Instalación de software en producción | Sí | Riesgos R-06, R-18 | Implementado | Solo vía imagen Docker desde `main`; «no se instala código remoto desde una petición web». |

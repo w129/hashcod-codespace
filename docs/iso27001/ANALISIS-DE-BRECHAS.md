@@ -168,7 +168,7 @@ guardar sus informes SOC 2 / ISO 27001 como evidencia). Lo propio es la laptop d
 | 8.13 Respaldo de información | 🟡 | Procedimiento escrito. Falta respaldo automático verificable y **prueba de restauración registrada**. |
 | 8.14 Redundancia | 🟡 | Respaldo en archivo si cae la BD compartida. Falta evaluar región única en Railway. |
 | 8.15 Registro de eventos (logs) | 🟡 | `error_log` en acciones sensibles. Falta **registro de auditoría del admin** inalterable y su retención. |
-| 8.16 Actividades de monitoreo | 🟡 | Uptime cada 10 min (`.github/workflows/uptime.yml`), métricas de la puerta. Falta alertar ante eventos de seguridad. |
+| 8.16 Actividades de monitoreo | 🟡 | Uptime cada 3 h (`.github/workflows/uptime.yml`, dentro de los minutos gratis de Actions; monitor externo gratuito recomendado para intervalos cortos), métricas de la puerta. Falta alertar ante eventos de seguridad. |
 | 8.17 Sincronización de relojes | ✅ | Relojes de los proveedores (NTP) + `atomic-time.php`. |
 | 8.18 Programas utilitarios privilegiados | ✅ | `execution-security.php`: gramática cerrada, Bubblewrap, sin red, límites de CPU/memoria. |
 | 8.19 Instalación de software en producción | ✅ | Solo vía imagen Docker desde `main`; «no se instala código remoto desde una petición web». |

@@ -1,9 +1,11 @@
 name: uptime-hashcodcodespace-dev
-# Comprueba la producción actual cada 10 min. Si falla, GitHub avisa por correo al dueño del repo (workflow fallido).
-# (keepalive.yml toca robots/sitemap/raíz en el dominio y en el origen Railway; este mide /healthz y la latencia.)
+# Comprueba la producción actual cada 3 h. Si falla, GitHub avisa por correo al dueño del repo (workflow fallido).
+# Antes corría cada 10 min junto con keepalive.yml: 288 ejecuciones/día (~8.600 min/mes, cada una se cobra como
+# 1 min mínimo) agotaban los 2.000 min/mes gratis de un repo privado y bloqueaban todo el CI. Para vigilancia
+# cada pocos minutos sin coste, usar un monitor externo gratuito sobre /healthz (ver docs/SCALING.md).
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '17 */3 * * *'
   workflow_dispatch:
 permissions:
   contents: read

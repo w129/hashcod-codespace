@@ -12,6 +12,8 @@ const { chromium } = require('playwright');
     const url=route.request().url();
     if(url==='https://app.test/')return route.fulfill({contentType:'text/html',body:`<body data-hashcod-period-days="10" data-hashcod-period-expires-at="${now+864000}" data-hashcod-period-now="${now}"><main><div id="d5CenterEmptyStateMount"></div></main><footer></footer></body>`});
     if(url.includes('platform-period'))return route.fulfill({json:{ok:true,state:'active',subscription:{tier:'pro',expiresAt:Math.floor(Date.now()/1000)+864000},days:10,expiresAt:now+864000,serverNow:now}});
+    if(url.includes('/api/constancia/status'))return route.fulfill({json:{ok:true,configured:true,didHostMatches:true,issuerDid:'did:web:app.test',didUrl:'https://app.test/.well-known/did.json',keyId:'key-1',template:'t1',autoKey:true,mirror:false,
+      assetTypes:{model:'Modelo',output:'Output'},aiUse:{none:'Ninguno',assisted:'Asistido',generated:'Generado'},declaration:'Declaro que soy el autor.'}});
     if(url.includes('/api/admin/uploaded-files'))return route.fulfill({json:{ok:true,canOpen:true,files:[{id:'fv_browser123',name:'Contrato de prueba.pdf',type:'application/pdf',size:1200,uploadedAt:new Date().toISOString(),viewer:'pdf',uploader:{name:'Ana Pérez',email:'ana@example.com',phone:'+1 809 555 1234',at:now}},{id:'fv_browser456',name:'datos.json',type:'application/json',size:820,uploadedAt:new Date().toISOString(),viewer:'code'}]}});
     if(url.includes('action=list'))return route.fulfill({json:{ok:true,files:[file]}});
     if(url.includes('hashcod-tokenization')) {
@@ -74,6 +76,22 @@ const { chromium } = require('playwright');
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Page overflows horizontally');
    assert(await page.locator('.htk-scroll').evaluate(n=>n.scrollWidth<=n.clientWidth),'Records overflow horizontally');
    if(out)await page.screenshot({path:path.join(out,`tokenization-admin-${width}.png`),fullPage:true});
+   // «Emitir constancia» opens Negocio > Constancias with the request's data and AI provenance already filled in.
+   await page.getByRole('button',{name:'Emitir constancia'}).click();
+   await page.locator('.hst-prefill').waitFor();
+   assert.equal(new URL(page.url()).hash,'#constancias');
+   assert.equal(await page.locator('.hst-field:has-text("Nombre del activo") input').inputValue(),'Contrato de prueba.pdf');
+   assert.equal(await page.locator('.hst-field:has-text("Correo de la cuenta") input').inputValue(),'fixture@example.test');
+   assert.equal(await page.locator('.hst-field:has-text("Uso de IA") select').inputValue(),'generated');
+   assert.equal(await page.locator('.hst-ai .hst-field:has-text("Modelo o herramienta") input').inputValue(),'Modelo de prueba');
+   await page.locator('.hst-ai__digest code').filter({hasText:PROMPT_HASH.slice(0,48)}).waitFor();
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Constancia form overflows horizontally');
+   if(out)await page.screenshot({path:path.join(out,`tokenization-to-seal-${width}.png`),fullPage:true});
+   // the hand-off is used once: coming back to the view starts with an empty form
+   await page.evaluate(()=>{location.hash='solicitudes-tokenizacion';});await page.locator('.htk-records-table').waitFor();
+   await page.evaluate(()=>{location.hash='constancias';});await page.locator('.hst-field:has-text("Nombre del activo") input').waitFor();
+   assert.equal(await page.locator('.hst-field:has-text("Nombre del activo") input').inputValue(),'');
+   assert.equal(await page.locator('.hst-prefill').count(),0);
    console.log(`Tokenization Chromium ${width}px: account submission without requests area; admin-only inline requests area, states, no horizontal overflow OK`);await context.close();
   }
  } finally {await browser.close();}

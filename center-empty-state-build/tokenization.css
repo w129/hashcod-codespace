@@ -84,3 +84,6 @@
 .htk-form-body select:focus-visible, .htk-form-body textarea:focus-visible { outline: none; border-color: #202020; box-shadow: 0 0 0 3px rgba(32, 32, 32, .1); }
 .htk-ai small { margin-top: 6px; }
 .htk-ai-line { overflow-wrap: anywhere; color: #5b4bb7 !important; }
+.htk-seal-link { display: block; margin-top: 6px; padding: 0; border: 0; background: none; color: #202020; font: inherit; font-size: 12px; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.htk-seal-link:hover { color: #000; } .htk-seal-link:focus-visible { outline: 2px solid #202020; outline-offset: 2px; border-radius: 3px; }
+.htk-seal-link:disabled { opacity: .5; cursor: default; }

@@ -125,3 +125,9 @@ redesplegar la función (`npx supabase functions deploy hashcod-shared-cloud --p
 Si la función llega antes que la migración, la solicitud se guarda igual, sin la procedencia (savepoint + reintento
 ante `42703`); la lista lee la columna con `to_jsonb(r)->'ai_provenance'`, que da `null` si aún no existe.
 Pruebas: `test_tokenization_edge.js`, `test_tokenization_proxy.js`, `test_tokenization_ui.js`, `test_tokenization_browser.js`.
+
+**De la solicitud a la constancia (2026-11-05):** cada solicitud del panel tiene **«Emitir constancia»**. Abre
+Negocio › Constancias (PSOT) con el nombre del archivo, el correo de contacto como cuenta destinataria, el uso de IA, el
+modelo, el aporte y la **huella del prompt** ya cargados (el texto del prompt nunca existió en el servidor: se firma la
+huella tal cual, o el admin la quita). El administrador elige el archivo para el hash, revisa el titular y emite. El
+traspaso vive solo en memoria y se usa una vez (`center-empty-state-build/seal-prefill.js`).

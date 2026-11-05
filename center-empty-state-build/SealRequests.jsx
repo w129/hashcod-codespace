@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { merkleRoot, sha512File, sha512Text } from './seal-hash';
+import FilePreview from './SealFilePreview';
 
 // Self-service constancia requests.
 //  - SealSelfRequest: an account (Hashcod Pro) picks its file(s) — hashed HERE, never uploaded — and the details;
@@ -9,7 +10,8 @@ const ASSET_TYPES = { model: 'Modelo', weights: 'Pesos', dataset: 'Dataset', pro
 const AI_USE = { none: 'Sin IA', assisted: 'Asistido por IA', generated: 'Generado con IA' };
 const HOLDER = { persona_fisica: 'Persona física', persona_juridica: 'Persona jurídica' };
 const FIELD_TEXT = { holderName: 'Indica tu nombre o razón social.', assetName: 'Indica el nombre de la obra.', version: 'Indica la versión.', declaration: 'Debes aceptar la declaración.',
-  asset: 'Elige el archivo.', aiGenerator: 'Máximo 120 caracteres.', aiHuman: 'Máximo 500 caracteres.' };
+  asset: 'Elige el archivo.', aiGenerator: 'Máximo 120 caracteres.', aiHuman: 'Máximo 500 caracteres.', aiFiles: 'Revisa la procedencia por archivo.' };
+const MAX_FILES = 200;   // same limit as the server (constanciaRequestCreate)
 const STATE_CLASS = { pending: 'pending', issued: 'delivered', rejected: 'failed' };
 const size = n => (n < 1048576 ? `${(n / 1024).toFixed(1)} KB` : `${(n / 1048576).toFixed(1)} MB`);
 const when = s => new Date(s * 1000).toLocaleString('es', { dateStyle: 'medium', timeStyle: 'short' });
@@ -25,16 +27,18 @@ export function SealSelfRequest({ onCancel, onSent }) {
   const [form, setForm] = useState({ holderType: 'persona_fisica', holderName: '', assetName: '', assetType: 'output', version: '1', description: '', license: '',
     aiUse: 'generated', aiGenerator: '', aiHuman: '', aiPrompt: '', visibility: 'public', declaration: false });
   const [files, setFiles] = useState([]), [hashing, setHashing] = useState(null), [errors, setErrors] = useState({}), [error, setError] = useState(''), [busy, setBusy] = useState(false);
+  const [aiFiles, setAiFiles] = useState({}), [dragging, setDragging] = useState(false), [notice, setNotice] = useState('');
   const alive = useRef(true);
   useEffect(() => () => { alive.current = false; }, []);
   const set = (key, value) => { setForm(f => ({ ...f, [key]: value })); setErrors(e => ({ ...e, [key]: undefined })); };
   const addFiles = async list => {
-    const picked = Array.from(list || []).slice(0, 200);
+    const all = Array.from(list || []), room = Math.max(0, MAX_FILES - files.length), picked = all.slice(0, room);
+    setNotice(all.length > room ? (room ? `Un lote admite hasta ${MAX_FILES} archivos: se añadieron ${room} de ${all.length}.` : `El lote ya tiene ${MAX_FILES} archivos, el máximo por solicitud.`) : '');
     if (!picked.length) return;
     const total = picked.reduce((a, f) => a + f.size, 0); let base = 0; const added = [];
     for (const file of picked) {
       const sha = await sha512File(file, bytes => alive.current && setHashing({ done: base + bytes, total }));
-      base += file.size; added.push({ path: file.webkitRelativePath || file.name, size: file.size, sha512: sha });
+      base += file.size; added.push({ path: file.webkitRelativePath || file.name, size: file.size, sha512: sha, file });
     }
     if (!alive.current) return;
     setHashing(null); setFiles(current => [...current.filter(f => !added.some(a => a.path === f.path)), ...added]); setErrors(e => ({ ...e, asset: undefined }));
@@ -53,7 +57,13 @@ export function SealSelfRequest({ onCancel, onSent }) {
     setErrors(local); if (Object.keys(local).length) return;
     const prompt = form.aiPrompt.replace(/\r\n?/g, '\n');
     const { aiGenerator, aiHuman, aiPrompt, ...fields } = form;
+    // Batch of AI creations: provenance per file, only for files still in the batch and with something declared.
+    const aiProvenanceFiles = form.aiUse === 'none' || files.length < 2 ? [] : files.map(f => {
+      const entry = aiFiles[f.path] || {}, text = (entry.prompt || '').replace(/\r\n?/g, '\n');
+      return { path: f.path, generator: (entry.generator || '').trim(), humanContribution: (entry.human || '').trim(), promptSha512: text ? sha512Text(text) : '' };
+    }).filter(e => e.generator || e.humanContribution || e.promptSha512);
     const body = { ...fields, aiProvenance: form.aiUse === 'none' ? undefined : { generator: aiGenerator.trim(), humanContribution: aiHuman.trim(), promptSha512: prompt ? sha512Text(prompt) : '' },
+      ...(aiProvenanceFiles.length ? { aiProvenanceFiles } : {}),
       ...(files.length > 1 ? { manifest: files.map(f => ({ path: f.path, sha512: f.sha512 })) } : { digest: files[0].sha512 }) };
     setBusy(true); setError('');
     const { status, data } = await call('/mine/requests', { method: 'POST', body: JSON.stringify(body) });
@@ -68,12 +78,19 @@ export function SealSelfRequest({ onCancel, onSent }) {
   return <form className="hst-body hst-self" onSubmit={submit} noValidate>
     <p className="htk-muted">Envía tu obra para que el administrador emita su constancia. <b>Tu archivo no se sube</b>: su huella SHA-512 se calcula aquí y la constancia se emite sobre ella.</p>
     <fieldset className="hst-grid" disabled={busy || !!hashing}><legend>Archivo(s)</legend>
-      <label className="hst-drop hst-field--wide"><input type="file" multiple onChange={e => { addFiles(e.target.files); e.target.value = ''; }} />
-        <strong>Elige el archivo de tu obra</strong><small>Varios archivos forman un lote (árbol Merkle).</small></label>
+      <div className={`hst-drop hst-field--wide${dragging ? ' hst-drop--over' : ''}`} onDragOver={e => { e.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)}
+        onDrop={e => { e.preventDefault(); setDragging(false); addFiles(e.dataTransfer.files); }}>
+        <label><input type="file" multiple onChange={e => { addFiles(e.target.files); e.target.value = ''; }} />
+          <strong>{files.length ? 'Añade más archivos al lote' : 'Elige o arrastra el archivo de tu obra'}</strong>
+          <small>Un archivo, o un lote de hasta {MAX_FILES} (árbol Merkle) con procedencia de IA por archivo. La huella se calcula aquí: nada se sube.</small></label></div>
       {hashing && <p className="hst-field--wide htk-muted" role="status">Calculando huella… {size(hashing.done)} de {size(hashing.total)}</p>}
+      {notice && <p className="hst-field--wide htk-notice htk-notice--warn" role="status">{notice}</p>}
       {errors.asset && <em className="hst-field--wide" role="alert">{errors.asset}</em>}
+      {files.length > 1 && <p className="hst-batch hst-field--wide" role="status"><b>Lote de {files.length} archivos</b><span>{size(files.reduce((a, f) => a + f.size, 0))} en total · {MAX_FILES - files.length} más permitidos</span>
+        <button type="button" className="htk-button" onClick={() => { setFiles([]); setAiFiles({}); setNotice(''); }}>Vaciar lote</button></p>}
       {files.length > 0 && <ul className="hst-files hst-field--wide">{files.map(f => <li key={f.path}><span>{f.path}</span><small>{size(f.size)}</small><code>{f.sha512.slice(0, 20)}…</code>
         <button type="button" aria-label={`Quitar ${f.path}`} onClick={() => setFiles(c => c.filter(x => x.path !== f.path))}>×</button></li>)}</ul>}
+      {files.length > 0 && <div className="hst-previews hst-field--wide" aria-label="Vista previa del lote">{files.slice(0, 4).map(f => <FilePreview key={f.path} entry={f} />)}{files.length > 4 && <small className="htk-muted">+ {files.length - 4} archivo(s) más en la lista.</small>}</div>}
       {root && <p className="hst-root hst-field--wide"><b>{files.length > 1 ? 'Raíz Merkle (SHA-512)' : 'Huella SHA-512'}</b><code>{root}</code></p>}
     </fieldset>
     <fieldset className="hst-grid" disabled={busy}><legend>Obra y titular</legend>
@@ -93,6 +110,18 @@ export function SealSelfRequest({ onCancel, onSent }) {
         {field('Tu aporte', 'aiHuman', <input maxLength={500} value={form.aiHuman} onChange={e => set('aiHuman', e.target.value)} />)}
         <label className="hst-field hst-field--wide"><span>Prompt (solo se guarda su huella)</span><textarea rows={2} value={form.aiPrompt} onChange={e => set('aiPrompt', e.target.value)} />
           <small>{form.aiPrompt ? `SHA-512 ${sha512Text(form.aiPrompt.replace(/\r\n?/g, '\n')).slice(0, 24)}…` : 'El texto no sale de tu equipo.'}</small></label>
+        {files.length > 1 && <details className="hst-ai__files hst-field--wide" open={files.length <= 6}>
+          <summary>Procedencia por archivo del lote <small>({files.filter(f => { const v = aiFiles[f.path] || {}; return v.generator || v.human || v.prompt; }).length} de {files.length} con datos · lo de arriba vale para el resto)</small></summary>
+          {errors.aiFiles && <em role="alert">{errors.aiFiles}</em>}
+          <ul>{files.map(f => {
+            const entry = aiFiles[f.path] || {};
+            const put = (key, value) => { setAiFiles(all => ({ ...all, [f.path]: { ...entry, [key]: value } })); setErrors(e => ({ ...e, aiFiles: undefined })); };
+            return <li key={f.path}><b title={f.path}>{f.path}</b>
+              <input aria-label={`Modelo o herramienta de ${f.path}`} maxLength={120} placeholder="Modelo o herramienta" value={entry.generator || ''} onChange={e => put('generator', e.target.value)} />
+              <input aria-label={`Aporte humano en ${f.path}`} maxLength={500} placeholder="Tu aporte" value={entry.human || ''} onChange={e => put('human', e.target.value)} />
+              <textarea aria-label={`Prompt de ${f.path}`} rows={1} placeholder="Prompt (solo se guarda su huella)" value={entry.prompt || ''} onChange={e => put('prompt', e.target.value)} /></li>;
+          })}</ul>
+        </details>}
       </>}
       <label className="hst-check hst-field--wide"><input type="checkbox" checked={form.declaration} onChange={e => set('declaration', e.target.checked)} />
         <span><b>Declaro que soy el autor o titular legítimo</b> de esta obra y que la información es veraz.</span></label>

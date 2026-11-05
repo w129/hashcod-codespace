@@ -5,6 +5,7 @@ import { Checkbox } from './animate-ui/checkbox-radix';
 import { Progress } from './animate-ui/progress-radix';
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from './animate-ui/accordion-radix';
 import { PdfPreview } from './FilePreview';
+import FilePreview from './SealFilePreview';
 import SealIcon from './SealIcon';
 import { merkleRoot, sha512File, sha512Text } from './seal-hash';
 import { takeSealPrefill } from './seal-prefill';
@@ -42,33 +43,6 @@ async function api(path, options) {
   const response = await fetch(API + path, { credentials: 'same-origin', ...options, headers: { ...(options?.json ? { 'Content-Type': 'application/json' } : {}), ...options?.headers }, body: options?.json ? JSON.stringify(options.json) : options?.body });
   const data = await response.json().catch(() => ({}));
   return { status: response.status, data };
-}
-
-// Local preview of a tokenized file. Built from the in-memory File only: nothing is uploaded, and html/svg documents are never opened as blob pages.
-const PREVIEWABLE = /^(image\/(png|jpe?g|gif|webp|avif|bmp)|application\/pdf|audio\/|video\/)/;
-const TEXTUAL = /^(text\/(plain|markdown|csv)|application\/json)$|\.(txt|md|csv|json|log|ya?ml|toml)$/i;
-function FilePreview({ entry }) {
-  const { file } = entry;
-  const [url, setUrl] = useState('');
-  const [text, setText] = useState('');
-  useEffect(() => {
-    if (!file) return undefined;
-    let made = '', live = true;
-    if (PREVIEWABLE.test(file.type)) { made = URL.createObjectURL(file); setUrl(made); }
-    if (TEXTUAL.test(file.type) || TEXTUAL.test(file.name)) file.slice(0, 4096).text().then(value => { if (live) setText(value); }).catch(() => {});
-    return () => { live = false; if (made) URL.revokeObjectURL(made); };
-  }, [file]);
-  if (!file) return null;
-  const kind = file.type;
-  return <figure className="hst-preview">
-    {url && kind.startsWith('image/') && <img src={url} alt={`Vista del archivo ${entry.path}`} />}
-    {url && kind.startsWith('video/') && <video src={url} controls preload="metadata" />}
-    {url && kind.startsWith('audio/') && <audio src={url} controls preload="metadata" />}
-    {text && <pre tabIndex={0}>{text}{file.size > 4096 ? '\n…' : ''}</pre>}
-    {!url && !text && <p className="htk-muted">Sin vista previa para este tipo de archivo ({kind || 'desconocido'}). El hash identifica su contenido.</p>}
-    <figcaption><b>{entry.path}</b> · {size(entry.size)}{kind ? ` · ${kind}` : ''}<br /><code>SHA-512 {entry.sha512.slice(0, 32)}…</code>
-      {url && (kind === 'application/pdf' || kind.startsWith('image/')) && <> · <a href={url} target="_blank" rel="noreferrer">Abrir</a></>}</figcaption>
-  </figure>;
 }
 
 function Field({ label, error, children, hint, wide }) {
@@ -265,7 +239,7 @@ function SealAdmin() {
       const entry = aiFiles[f.path] || {}, text = (entry.prompt || '').replace(/\r\n?/g, '\n');
       return { path: f.path, generator: (entry.generator || '').trim(), humanContribution: (entry.human || '').trim(), promptSha512: text ? sha512Text(text) : '' };
     }).filter(e => e.generator || e.humanContribution || e.promptSha512);
-    const asset = !files.length && remote ? { ...(remote.manifest ? { manifest: remote.manifest } : { digest: remote.digest }), ...(remote.aiProvenanceFiles ? { aiProvenanceFiles: remote.aiProvenanceFiles } : {}) }
+    const asset = !files.length && remote ? { ...(remote.manifest ? { manifest: remote.manifest } : { digest: remote.digest }), ...(remote.aiProvenanceFiles ? { aiProvenanceFiles: remote.aiProvenanceFiles.map(({ promptDigest, ...f }) => f) } : {}) }
       : files.length > 1 ? { manifest: files.map(f => ({ path: f.path, sha512: f.sha512 })) } : { digest: files[0].sha512 };
     const payload = { ...fields, aiProvenance, ...(aiProvenanceFiles?.length ? { aiProvenanceFiles } : {}), ...asset };
     const { status, data } = await api('/seal', { method: 'POST', json: payload });
@@ -304,7 +278,9 @@ function SealAdmin() {
       aiUse: p.aiUse || 'none', aiGenerator: p.aiProvenance?.generator || '', aiHuman: p.aiProvenance?.humanContribution || '',
       aiPromptSha512: p.aiProvenance?.promptDigest?.value || '', visibility: p.visibility || 'public' });
     setFiles([]); setErrors({}); setError(''); setResult(null);
-    setRemote({ digest: p.digest, manifest: p.manifest || null, aiProvenanceFiles: p.aiProvenanceFiles || null });
+    // stored provenance carries promptDigest {alg, value}; the issuing input takes promptSha512 (else the prompt digests would be lost)
+    const perFile = Array.isArray(p.aiProvenanceFiles) ? p.aiProvenanceFiles.map(f => ({ path: f.path, generator: f.generator || '', humanContribution: f.humanContribution || '', promptSha512: f.promptDigest?.value || f.promptSha512 || '', promptDigest: f.promptDigest })) : null;
+    setRemote({ digest: p.digest, manifest: p.manifest || null, aiProvenanceFiles: perFile });
     setPrefill({ sealRequestId: request.id, assetName: p.assetName || '', ownerEmail: request.ownerEmail, fromAccount: true });
     setTab('issue');
   };
@@ -415,6 +391,10 @@ function SealAdmin() {
             {root && <p className="hst-root hst-field--wide"><b>{files.length > 1 ? 'Raíz Merkle (SHA-512)' : 'Hash del activo (SHA-512)'}</b><code>{root}</code></p>}
             {!files.length && remote && <p className="hst-root hst-root--remote hst-field--wide" role="status"><b>{remote.manifest ? `Raíz Merkle enviada por la cuenta (${remote.manifest.length} archivos)` : 'Huella SHA-512 enviada por la cuenta'}</b>
               <code>{remote.digest}</code><small>El archivo nunca se subió. Si eliges aquí el archivo, se usará su huella en lugar de esta.</small></p>}
+            {!files.length && remote?.aiProvenanceFiles?.length > 0 && <div className="hst-remote-ai hst-field--wide" role="group" aria-label="Procedencia por archivo enviada por la cuenta">
+              <b>Procedencia por archivo enviada por la cuenta ({remote.aiProvenanceFiles.length} de {remote.manifest?.length || 0})</b>
+              <ul>{remote.aiProvenanceFiles.map(f => <li key={f.path}><span title={f.path}>{f.path}</span><small>{[f.generator, f.humanContribution, f.promptDigest?.value && `prompt ${f.promptDigest.value.slice(0, 12)}…`].filter(Boolean).join(' · ')}</small></li>)}</ul>
+              <small>Se firmará tal cual dentro de la constancia.</small></div>}
           </fieldset>
           <fieldset className="hst-grid" disabled={busy || !!hashing}>
             <legend>Declaración</legend>

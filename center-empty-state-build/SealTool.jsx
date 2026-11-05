@@ -10,6 +10,7 @@ import { merkleRoot, sha512File, sha512Text } from './seal-hash';
 import { takeSealPrefill } from './seal-prefill';
 import SealIntegrations from './SealIntegrations';
 import SealSummary from './SealSummary';
+import { SealRequestsQueue, SealSelfRequest, MyRequestsList } from './SealRequests';
 import './tokenization.css';
 import './pdf-extract.css';
 import './seal-tool.css';
@@ -79,6 +80,8 @@ const dateText = value => { const d = value ? new Date(String(value).replace(' '
 /** Accounts: the approved constancias destined to the signed-in account. No signature, nothing to fabricate. */
 function MyConstancias({ onClose }) {
   const [state, setState] = useState({ status: 'loading', items: [], error: '' });
+  const [asking, setAsking] = useState(false);     // self-service request form
+  const [requestsTick, setRequestsTick] = useState(0);
   const [pdf, setPdf] = useState(null);           // { number, blob }
   const [opening, setOpening] = useState('');
   const [copied, setCopied] = useState('');        // `${number}:${what}` for a short confirmation
@@ -116,15 +119,18 @@ function MyConstancias({ onClose }) {
       initial={reduce ? { opacity: 0 } : { opacity: 0, y: 10, scale: .985 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: reduce ? 0 : .2 }}>
       <header className="htk-header">
         <div className="htk-title-group"><span className="htk-mark"><SealIcon /></span>
-          <div><span className="htk-eyebrow">Hashcod · PSOT</span><h2 id="hst-title">{pdf ? `Constancia ${pdf.number}` : 'Mis constancias'}</h2></div></div>
+          <div><span className="htk-eyebrow">Hashcod · PSOT</span><h2 id="hst-title">{pdf ? `Constancia ${pdf.number}` : asking ? 'Solicitar una constancia' : 'Mis constancias'}</h2></div></div>
         <button className="htk-icon-button" type="button" aria-label="Cerrar" onClick={onClose}>×</button>
       </header>
       {pdf ? <div className="hst-body">
         <div className="hst-actions hst-actions--start"><button type="button" className="htk-button" data-autofocus onClick={() => setPdf(null)}>← Volver a mis constancias</button>
           <a className="htk-button htk-button--primary" href={file(pdf.number, 'pdf')} download>Descargar PDF</a></div>
         <div className="hst-sheet"><PdfPreview blob={pdf.blob} /></div>
-      </div> : <div className="hst-body" aria-busy={state.status === 'loading'}>
+      </div> : asking ? <SealSelfRequest onCancel={() => setAsking(false)} onSent={() => { setAsking(false); setRequestsTick(t => t + 1); }} />
+      : <div className="hst-body" aria-busy={state.status === 'loading'}>
         <p className="htk-muted">Constancias de integridad aprobadas para tu cuenta. Cada una es una credencial firmada con sello de tiempo, verificable por cualquiera con su enlace o con <code>hcod verify</code>.</p>
+        {state.status !== 'signin' && <div className="hst-actions hst-actions--start"><button type="button" className="htk-button htk-button--primary" onClick={() => setAsking(true)}>Solicitar una constancia</button>
+          <small className="htk-muted">Tu archivo no se sube: se calcula su huella aquí y el administrador emite la constancia sobre ella.</small></div>}
         {state.status === 'loading' && <ul className="hst-list hst-list--skeleton" aria-hidden="true">{[0, 1].map(i => <li key={i}><span /><span /></li>)}</ul>}
         {state.status === 'signin' && <div className="hst-empty"><b>Inicia sesión con tu cuenta</b><p className="htk-muted">{state.error || 'Tus constancias se muestran cuando entras con la cuenta a la que fueron destinadas.'}</p></div>}
         {state.status === 'error' && <p className="htk-error" role="alert">{state.error} <button type="button" className="htk-button" onClick={load}>Reintentar</button></p>}
@@ -160,6 +166,7 @@ function MyConstancias({ onClose }) {
             </details>}
           </motion.li>)}
         </ul>}
+        {state.status !== 'signin' && <MyRequestsList tick={requestsTick} />}
       </div>}
       <footer className="htk-footer"><span className="htk-muted">Credencial W3C firmada (Ed25519) con sello de tiempo RFC 3161. Verificable en línea y con <code>hcod verify</code>.</span></footer>
     </motion.section>
@@ -178,7 +185,8 @@ function SealAdmin() {
   const [assigning, setAssigning] = useState({ number: '', email: '', error: '' });
   const [tab, setTab] = useState('issue');
   // A tokenization request can open this form with its file name, contact and AI provenance already filled in.
-  const [prefill] = useState(takeSealPrefill);
+  const [prefill, setPrefill] = useState(takeSealPrefill);
+  const [remote, setRemote] = useState(null);         // hash sent by an account's self-service request (no file here)
   const [form, setForm] = useState(() => !prefill ? EMPTY : { ...EMPTY, ownerEmail: prefill.ownerEmail || '', assetName: prefill.assetName || '', assetType: 'output',
     aiUse: ['assisted', 'generated'].includes(prefill.aiUse) ? prefill.aiUse : 'none', aiGenerator: prefill.generator || '', aiHuman: prefill.humanContribution || '',
     aiPromptSha512: /^[a-f0-9]{128}$/.test(prefill.promptSha512 || '') ? prefill.promptSha512 : '' });
@@ -242,7 +250,7 @@ function SealAdmin() {
     if (!form.assetName.trim()) local.assetName = FIELD_ERRORS.assetName;
     if (!form.version.trim()) local.version = FIELD_ERRORS.version;
     if (!form.declaration) local.declaration = FIELD_ERRORS.declaration;
-    if (!files.length) local.asset = FIELD_ERRORS.asset;
+    if (!files.length && !remote) local.asset = FIELD_ERRORS.asset;
     setErrors(local);
     if (Object.keys(local).length) return;
     setBusy(true); setError(''); setResult(null);
@@ -255,11 +263,13 @@ function SealAdmin() {
       const entry = aiFiles[f.path] || {}, text = (entry.prompt || '').replace(/\r\n?/g, '\n');
       return { path: f.path, generator: (entry.generator || '').trim(), humanContribution: (entry.human || '').trim(), promptSha512: text ? sha512Text(text) : '' };
     }).filter(e => e.generator || e.humanContribution || e.promptSha512);
-    const payload = { ...fields, aiProvenance, ...(aiProvenanceFiles?.length ? { aiProvenanceFiles } : {}), ...(files.length > 1 ? { manifest: files.map(f => ({ path: f.path, sha512: f.sha512 })) } : { digest: files[0].sha512 }) };
+    const asset = !files.length && remote ? { ...(remote.manifest ? { manifest: remote.manifest } : { digest: remote.digest }), ...(remote.aiProvenanceFiles ? { aiProvenanceFiles: remote.aiProvenanceFiles } : {}) }
+      : files.length > 1 ? { manifest: files.map(f => ({ path: f.path, sha512: f.sha512 })) } : { digest: files[0].sha512 };
+    const payload = { ...fields, aiProvenance, ...(aiProvenanceFiles?.length ? { aiProvenanceFiles } : {}), ...asset };
     const { status, data } = await api('/seal', { method: 'POST', json: payload });
     if (!alive.current) return;
     setBusy(false);
-    if (data.ok) { setIssuedFiles(files); setResult(data); loadPdf(data.number); if (prefill?.requestId) linkToRequest(prefill.requestId, data.number); return; }
+    if (data.ok) { setIssuedFiles(files); setResult(data); loadPdf(data.number); if (prefill?.requestId) linkToRequest(prefill.requestId, data.number); if (prefill?.sealRequestId) markRequestIssued(prefill.sealRequestId, data.number); return; }
     if (status === 403) { setError('Tu sesión de administrador terminó. Vuelve a entrar al panel.'); return; }
     if (data.fields) setErrors(Object.fromEntries(Object.entries(data.fields).map(([key, value]) => [key, typeof value === 'string' && value ? value : FIELD_ERRORS[key] || 'Revisa este campo.'])));
     setError(data.error || 'No se pudo emitir la constancia.');
@@ -279,6 +289,24 @@ function SealAdmin() {
     } catch { if (alive.current) setLinkNote({ ok: false, text: 'La constancia se emitió, pero no se pudo vincular a la solicitud (sin conexión).' }); }
   }
 
+  // Issued from an account's self-service request: close it in the queue (the server checks the constancia commits to its hash).
+  async function markRequestIssued(id, number) {
+    const { data } = await api('/requests', { method: 'POST', json: { action: 'issued', id, number } });
+    if (alive.current) setLinkNote(data.ok ? { ok: true, text: 'Solicitud de la cuenta marcada como emitida: la verá en «Mis constancias».' } : { ok: false, text: `La constancia se emitió, pero la solicitud no se cerró: ${data.error || 'inténtalo desde Solicitudes'}.` });
+  }
+  // «Emitir» from the queue: fill the form with what the account sent; the constancia is issued over its hash.
+  const issueRequest = request => {
+    const p = request.payload || {};
+    setForm({ ...EMPTY, ownerEmail: request.ownerEmail, holderType: p.holderType || 'persona_fisica', holderName: p.holderName || '', holderDid: p.holderDid || '',
+      assetName: p.assetName || '', assetType: p.assetType || 'output', version: p.version || '', description: p.description || '', license: p.license || '',
+      aiUse: p.aiUse || 'none', aiGenerator: p.aiProvenance?.generator || '', aiHuman: p.aiProvenance?.humanContribution || '',
+      aiPromptSha512: p.aiProvenance?.promptDigest?.value || '', visibility: p.visibility || 'public' });
+    setFiles([]); setErrors({}); setError(''); setResult(null);
+    setRemote({ digest: p.digest, manifest: p.manifest || null, aiProvenanceFiles: p.aiProvenanceFiles || null });
+    setPrefill({ sealRequestId: request.id, assetName: p.assetName || '', ownerEmail: request.ownerEmail, fromAccount: true });
+    setTab('issue');
+  };
+
   async function loadPdf(number) {
     setPdf(null);
     try {
@@ -291,7 +319,7 @@ function SealAdmin() {
     link.href = `${API}/file/${number}.${ext}`; link.download = '';
     document.body.appendChild(link); link.click(); link.remove();
   };
-  const reset = () => { setLinkNote(null); setIssuedFiles([]); setResult(null); setPdf(null); setForm(EMPTY); setFiles([]); setErrors({}); setError(''); };
+  const reset = () => { setLinkNote(null); setRemote(null); setPrefill(null); setIssuedFiles([]); setResult(null); setPdf(null); setForm(EMPTY); setFiles([]); setErrors({}); setError(''); };
 
   const loadList = useCallback(async (retries = 2) => {
     const { status, data } = await api('/list');
@@ -336,6 +364,7 @@ function SealAdmin() {
         <div className="hst-tabs" role="tablist" aria-label="Constancias">
           <button type="button" role="tab" aria-selected={tab === 'issue'} onClick={() => setTab('issue')}>Emitir constancia</button>
           <button type="button" role="tab" aria-selected={tab === 'list'} onClick={() => setTab('list')}>Emitidas</button>
+          <button type="button" role="tab" aria-selected={tab === 'requests'} onClick={() => setTab('requests')}>Solicitudes</button>
           <button type="button" role="tab" aria-selected={tab === 'integrations'} onClick={() => setTab('integrations')}>Integraciones</button>
           <button type="button" role="tab" aria-selected={tab === 'summary'} onClick={() => setTab('summary')}>Resumen</button>
         </div>
@@ -348,7 +377,8 @@ function SealAdmin() {
               <input data-autofocus type="email" list="hst-accounts" autoComplete="off" maxLength={254} placeholder="cliente@empresa.com" value={form.ownerEmail} onChange={e => set('ownerEmail', e.target.value)} />
               <datalist id="hst-accounts">{accounts.slice(0, 500).map(email => <option key={email} value={email} />)}</datalist></Field>
           </fieldset>
-          {prefill && form.assetName === prefill.assetName && <p className="htk-notice hst-prefill" role="status">Datos traídos de la solicitud de tokenización <b>{prefill.requestId?.slice(0, 8)}</b> ({prefill.assetName}). Elige el archivo para calcular su hash y revisa el titular antes de emitir.</p>}
+          {prefill && !prefill.fromAccount && form.assetName === prefill.assetName && <p className="htk-notice hst-prefill" role="status">Datos traídos de la solicitud de tokenización <b>{prefill.requestId?.slice(0, 8)}</b> ({prefill.assetName}). Elige el archivo para calcular su hash y revisa el titular antes de emitir.</p>}
+          {prefill?.fromAccount && <p className="htk-notice hst-prefill" role="status">Solicitud de la cuenta <b>{prefill.ownerEmail}</b> ({prefill.assetName}). Revisa los datos: la constancia se emitirá sobre la huella que envió la cuenta.</p>}
           <fieldset className="hst-grid" disabled={busy || !!hashing}>
             <legend>Titular</legend>
             <Field label="Tipo de titular"><select value={form.holderType} onChange={e => set('holderType', e.target.value)}>{Object.entries(HOLDER_TYPES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></Field>
@@ -381,6 +411,8 @@ function SealAdmin() {
             </ul>}
             {files.length > 0 && <div className="hst-previews hst-field--wide" aria-label="Archivos seleccionados">{files.slice(0, 6).map(f => <FilePreview key={f.path} entry={f} />)}{files.length > 6 && <small className="htk-muted">+ {files.length - 6} archivo(s) más en la lista.</small>}</div>}
             {root && <p className="hst-root hst-field--wide"><b>{files.length > 1 ? 'Raíz Merkle (SHA-512)' : 'Hash del activo (SHA-512)'}</b><code>{root}</code></p>}
+            {!files.length && remote && <p className="hst-root hst-root--remote hst-field--wide" role="status"><b>{remote.manifest ? `Raíz Merkle enviada por la cuenta (${remote.manifest.length} archivos)` : 'Huella SHA-512 enviada por la cuenta'}</b>
+              <code>{remote.digest}</code><small>El archivo nunca se subió. Si eliges aquí el archivo, se usará su huella en lugar de esta.</small></p>}
           </fieldset>
           <fieldset className="hst-grid" disabled={busy || !!hashing}>
             <legend>Declaración</legend>
@@ -440,6 +472,7 @@ function SealAdmin() {
           <div className="hst-sheet">{pdf ? <PdfPreview blob={pdf} /> : <p className="htk-muted" role="status">Preparando la vista previa…</p>}</div>
         </div>}
 
+        {tab === 'requests' && <SealRequestsQueue onIssue={issueRequest} />}
         {tab === 'integrations' && <SealIntegrations />}
         {tab === 'summary' && <SealSummary />}
         {tab === 'list' && <div className="hst-body">

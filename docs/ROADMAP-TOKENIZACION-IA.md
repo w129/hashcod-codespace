@@ -36,8 +36,8 @@ de lo que ya existe.
 
 | Prioridad | Propuesta | Impacto | Esfuerzo | Riesgo |
 |---|---|---|---|---|
-| **1** | **Anclaje en Bitcoin con OpenTimestamps** para cada constancia (gratis, sin cripto propia) | Muy alto: prueba pública e independiente de la fecha, verificable con `ots verify` | Medio | Los calendarios tardan horas en confirmar; hay que «actualizar» la prueba |
-| 2 | **Solicitud de constancia de autoservicio** desde «Mis constancias» con pago (Pro) y revisión del admin | Alto: el creador no depende de un mensaje | Medio | Abuso → mantener revisión humana |
+| **1** | **Anclaje en Bitcoin con OpenTimestamps** para cada constancia (gratis, sin cripto propia) — **hecho** | Muy alto: prueba pública e independiente de la fecha, verificable con `ots verify` | Medio | Los calendarios tardan horas en confirmar; hay que «actualizar» la prueba |
+| 2 | **Solicitud de constancia de autoservicio** desde «Mis constancias» con pago (Pro) y revisión del admin — **hecho** | Alto: el creador no depende de un mensaje | Medio | Abuso → mantener revisión humana |
 | 3 | **Credenciales de contenido (C2PA)** incrustadas en imágenes/PDF emitidos | Alto para medios y agencias | Alto | Formato complejo; empezar por un manifiesto lateral |
 | 4 | **Claves de API por integrador** con cuotas propias para la API por lotes | Medio-alto para empresas | Bajo-medio | Gestión de secretos |
 | 5 | **Registro público de transparencia** (cabeza del libro firmada y publicada a diario) | Medio | Bajo | Ninguno relevante |

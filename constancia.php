@@ -5,6 +5,7 @@
  *   Accounts (signed-in account; no signature, no period):
  *     GET  /api/constancia/mine            the approved (vigente) constancias the administrator assigned to this account
  *     GET  /api/constancia/mine/file/{N}.pdf|.cod|.jsonld   only for a constancia of this account
+ *     GET|POST /api/constancia/mine/requests   self-service requests (POST needs Hashcod Pro; the file hash is computed in the browser)
  *   Administrator only (admin dashboard > Negocio > Constancias; adminCredentialAuthorized()):
  *     GET  /api/constancia/status          configuration
  *     POST /api/constancia/seal            JSON fields (see constanciaValidateInput) + ownerEmail; the asset only arrives as hex digests
@@ -265,11 +266,30 @@ function constanciaHandleApi($uri): bool {
 
     // ----- account: free for any signed-in account (no signature); only the approved constancias assigned to it
     if ($path === 'mine' || str_starts_with($path, 'mine/')) {
-        if ($method !== 'GET') { constanciaJson(['ok' => false, 'error' => 'Método no permitido'], 405); return true; }
+        if ($method !== 'GET' && !($path === 'mine/requests' && $method === 'POST')) { constanciaJson(['ok' => false, 'error' => 'Método no permitido'], 405); return true; }
         require_once __DIR__ . '/platform-auth-lib.php';
         $session = hashcodAuthSession();
         if ($session === null) { constanciaJson(['ok' => false, 'code' => 'signin_required', 'error' => 'Inicia sesión con tu cuenta para ver tus constancias.'], 401); return true; }
         $pdo = constanciaDb();
+        // Self-service requests: the account sends the file hash (computed in its browser) and the details; admin issues.
+        if ($path === 'mine/requests') {
+            require_once __DIR__ . '/constancia-requests.php';
+            if ($method === 'GET') { constanciaJson(['ok' => true, 'requests' => constanciaRequestsForAccount($pdo, (string)$session['uid']), 'limits' => ['pending' => CONSTANCIA_REQUEST_MAX_PENDING, 'month' => CONSTANCIA_REQUEST_MAX_MONTH]]); return true; }
+            if (!mldsaOriginAllowed() || ($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '') === 'cross-site') { constanciaJson(['ok' => false, 'error' => 'Same-origin request required.'], 403); return true; }
+            require_once __DIR__ . '/platform-period-lib.php';
+            platformPaidGuard();   // Hashcod Pro (exits with 403 JSON otherwise)
+            if (function_exists('securityRateAllowSliding') && empty(securityRateAllowSliding('constancia_request_' . substr(hash('sha256', (string)$session['uid']), 0, 16), 10, 3600)['allowed'])) {
+                constanciaJson(['ok' => false, 'error' => 'Demasiadas solicitudes. Inténtalo más tarde.'], 429); return true;
+            }
+            $body = constanciaBody(262144);
+            if ($body === null) { constanciaJson(['ok' => false, 'error' => 'JSON no válido.'], 400); return true; }
+            try { constanciaJson(['ok' => true, 'request' => constanciaRequestCreate($pdo, (string)$session['uid'], (string)$session['email'], $body)], 201); }
+            catch (InvalidArgumentException $e) {
+                $fields = json_decode($e->getMessage(), true);
+                constanciaJson(is_array($fields) ? ['ok' => false, 'error' => 'Revisa los campos marcados.', 'fields' => $fields] : ['ok' => false, 'error' => $e->getMessage()], 422);
+            }
+            return true;
+        }
         if ($path === 'mine') {
             // The owner's own constancias: links, the badge snippet and the signed AI provenance (also for private ones).
             require_once __DIR__ . '/constancia-ots.php';
@@ -305,6 +325,19 @@ function constanciaHandleApi($uri): bool {
     // ----- everything else (sealing, fabrication, list, revoke, assign) exists only in the admin dashboard
     require_once __DIR__ . '/admin-device.php';
     if (!adminCredentialAuthorized()) { constanciaJson(['ok' => false, 'code' => 'admin_required', 'error' => 'El sellado de constancias solo está disponible en el panel de administración.'], 403); return true; }
+
+    // Self-service constancia requests from accounts: queue, issue (after sealing) or reject — admin only.
+    if ($path === 'requests') {
+        require_once __DIR__ . '/constancia-requests.php';
+        $pdo = constanciaDb();
+        if ($method === 'GET') { constanciaJson(['ok' => true, 'requests' => constanciaRequestsQueue($pdo)]); return true; }
+        if ($method !== 'POST') { constanciaJson(['ok' => false, 'error' => 'Método no permitido'], 405); return true; }
+        $body = constanciaBody(8192) ?? [];
+        $action = (string)($body['action'] ?? '');
+        try { constanciaJson(['ok' => true, 'request' => constanciaRequestResolve($pdo, (string)($body['id'] ?? ''), $action, (string)($action === 'issued' ? ($body['number'] ?? '') : ($body['reason'] ?? '')))]); }
+        catch (InvalidArgumentException $e) { constanciaJson(['ok' => false, 'error' => $e->getMessage()], 422); }
+        return true;
+    }
 
     if ($path === 'summary' && $method === 'GET') {
         require_once __DIR__ . '/constancia-metrics.php';

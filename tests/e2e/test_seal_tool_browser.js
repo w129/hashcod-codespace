@@ -242,6 +242,7 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
         await page.click('button:has-text("Volver a mis constancias")');
         await page.waitForSelector('.hst-mine');
         // the creator's own shortcuts: signed JSON-LD, verification link, badge snippet, AI provenance
+        await page.waitForTimeout(11000);   // the steps above use most of the per-IP API burst (40 requests / 10 s)
         await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: target.replace(/\/$/, '') });
         const [ld] = await Promise.all([page.waitForEvent('download'), page.click('.hst-mine a:has-text("JSON-LD")')]);
         const ldDoc = JSON.parse(fs.readFileSync(await ld.path(), 'utf8'));
@@ -261,6 +262,22 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
         assert.equal(await page.evaluate(() => { const s = document.querySelector('#d5SealTool'); return s.scrollWidth <= s.clientWidth + 1; }), true, 'shortcuts fit a phone');
         await page.screenshot({ path: path.join(shots, 'seal-account-shortcuts-390.png'), fullPage: true });
         await page.setViewportSize({ width, height: 860 });
+        // self-service: the creator requests a new constancia; the file is hashed in the browser and never uploaded
+        let requestBody = null;
+        page.on('request', req => { if (req.url().endsWith('/api/constancia/mine/requests') && req.method() === 'POST') requestBody = req.postData(); });
+        await page.click('button:has-text("Solicitar una constancia")');
+        await page.waitForSelector('#hst-title:has-text("Solicitar una constancia")');
+        await page.setInputFiles('.hst-self .hst-drop input', { name: 'retrato-ia.png', mimeType: 'image/png', buffer: Buffer.from('pixeles del retrato generado') });
+        await page.waitForSelector('.hst-self .hst-root code');
+        assert.equal(await page.locator('.hst-self .hst-field:has-text("Nombre de la obra") input').inputValue(), 'retrato-ia', 'the work name is taken from the file');
+        await page.fill('.hst-self .hst-field:has-text("Nombre o razón social") input', 'Ana Creadora');
+        await page.fill('.hst-self .hst-field:has-text("Modelo o herramienta") input', 'Generador Y');
+        await page.check('.hst-self .hst-check input');
+        await page.screenshot({ path: path.join(shots, `seal-self-request-${width}.png`), fullPage: true });
+        await page.click('.hst-self button[type=submit]');
+        await page.waitForSelector('.hst-myreq li:has-text("retrato-ia")');
+        assert(requestBody && !requestBody.includes('pixeles') && requestBody.includes(crypto.createHash('sha512').update('pixeles del retrato generado').digest('hex')), 'only the file hash is sent');
+        assert((await page.locator('.hst-myreq li').first().innerText()).includes('Pendiente'), 'the request is listed as pending');
       } else {
         await page.waitForSelector('.hst-empty:has-text("Aún no tienes constancias aprobadas")');
       }
@@ -282,6 +299,21 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
     assert.equal(mine.items.length, 0, 'a revoked constancia is no longer shown to the account');
     const verify = await (await fetch(target + 'verify/' + number)).text();
     assert(verify.includes('REVOCADA'), 'the public page shows the revocation');
+
+    // ---------- 4. the admin issues the account's self-service request from the queue (over its hash, no file)
+    await admin.click('[role=tab]:has-text("Solicitudes")');
+    await admin.waitForSelector('.hst-queue li:has-text("retrato-ia")');
+    await admin.click('.hst-queue li:has-text("retrato-ia") button:has-text("Emitir")');
+    await admin.waitForSelector('.hst-root--remote');
+    assert.equal(await admin.locator('.hst-field:has-text("Nombre del activo") input').inputValue(), 'retrato-ia');
+    assert.equal(await admin.locator('.hst-field:has-text("Correo de la cuenta") input').inputValue(), 'cliente@acme.example');
+    assert.equal(await admin.locator('.hst-ai .hst-field:has-text("Modelo o herramienta") input').inputValue(), 'Generador Y');
+    await admin.click('.hst-check [data-slot=checkbox]');
+    await admin.click('button[type=submit]:has-text("Emitir constancia")');
+    await admin.waitForSelector('[data-link="ok"]:has-text("marcada como emitida")', { timeout: 60000 });
+    await admin.screenshot({ path: path.join(shots, 'seal-admin-from-request.png'), fullPage: true });
+    const reqs = await (await fetch(target + 'api/constancia/mine/requests', { headers: { Cookie: owner } })).json();
+    assert(reqs.requests.some(r => r.assetName === 'retrato-ia' && r.status === 'issued' && /^HC-\d{4}-\d{6}$/.test(r.number)), 'the account sees its request issued with the constancia number');
     console.log('Seal tool: OK (admin seals and destines; account sees only its approved constancias)');
   } catch (e) { console.error(e); process.exitCode = 1; }
   finally { await browser.close(); tsa.kill(); app.kill(); fs.rmSync(tmp, { recursive: true, force: true }); }

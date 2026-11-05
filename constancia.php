@@ -168,13 +168,24 @@ function constanciaVerifyBatch(string $method): void {
     header_remove('Vary');
     header('Access-Control-Allow-Origin: *');
     header('Access-Control-Allow-Methods: POST, OPTIONS');
-    header('Access-Control-Allow-Headers: Content-Type');
+    header('Access-Control-Allow-Headers: Content-Type, Authorization');
     header('Access-Control-Max-Age: 600');
     if ($method === 'OPTIONS') { http_response_code(204); return; }
     if ($method !== 'POST') { constanciaJson(['ok' => false, 'error' => 'Método no permitido'], 405); return; }
-    if (function_exists('securityRateAllowSliding') && empty(securityRateAllowSliding('constancia_verify_batch', 10, 60)['allowed'])) {
+    // Integrators with an API key get its own quota; everybody else the anonymous per-IP one.
+    require_once __DIR__ . '/constancia-apikeys.php';
+    $apiKey = constanciaApiKeyFromRequest(constanciaDb());
+    $limited = function_exists('securityRateAllowSliding');
+    if ($apiKey === false) {
+        if ($limited && empty(securityRateAllowSliding('constancia_verify_batch_badkey', 10, 60)['allowed'])) { header('Retry-After: 60'); constanciaJson(['ok' => false, 'error' => 'Demasiados intentos.'], 429); return; }
+        header('WWW-Authenticate: Bearer');
+        constanciaJson(['ok' => false, 'error' => 'Clave de API no válida o revocada.'], 401); return;
+    }
+    $quota = $apiKey ? (int)$apiKey['per_minute'] : 10;
+    header('X-RateLimit-Limit: ' . $quota);
+    if ($limited && empty(($apiKey ? securityRateAllowSliding('constancia_verify_batch_key', $quota, 60, 'apikey-' . $apiKey['id']) : securityRateAllowSliding('constancia_verify_batch', 10, 60))['allowed'])) {
         header('Retry-After: 60');
-        constanciaJson(['ok' => false, 'error' => 'Demasiadas verificaciones. Espera un minuto.'], 429); return;
+        constanciaJson(['ok' => false, 'error' => $apiKey ? 'Has superado la cuota por minuto de tu clave.' : 'Demasiadas verificaciones. Espera un minuto (o usa una clave de API).'], 429); return;
     }
     $body = constanciaBody(65536);
     $items = is_array($body) ? ($body['items'] ?? null) : null;
@@ -183,6 +194,7 @@ function constanciaVerifyBatch(string $method): void {
     }
     require_once __DIR__ . '/constancia-metrics.php';
     constanciaCountHit('batch_api', count($items));
+    if ($apiKey) constanciaApiKeyRecord(constanciaDb(), (string)$apiKey['id'], count($items));
     $pdo = constanciaDb(); $results = []; $rowsSeen = [];
     foreach ($items as $item) {
         $number = is_string($item) ? $item : (is_array($item) ? (string)($item['number'] ?? '') : '');
@@ -346,6 +358,20 @@ function constanciaHandleApi($uri): bool {
     if ($path === 'summary' && $method === 'GET') {
         require_once __DIR__ . '/constancia-metrics.php';
         constanciaJson(constanciaMetricsSummary(constanciaDb())); return true;
+    }
+
+    // Integrator API keys for verify-batch — admin only. The key is returned once at creation.
+    if ($path === 'apikeys') {
+        require_once __DIR__ . '/constancia-apikeys.php';
+        $pdo = constanciaDb();
+        if ($method === 'GET') { constanciaJson(['ok' => true, 'keys' => constanciaApiKeyList($pdo), 'limits' => ['min' => CONSTANCIA_APIKEY_MIN_RATE, 'max' => CONSTANCIA_APIKEY_MAX_RATE, 'anonymous' => 10]]); return true; }
+        if ($method !== 'POST') { constanciaJson(['ok' => false, 'error' => 'Método no permitido'], 405); return true; }
+        $body = constanciaBody(4096) ?? [];
+        try {
+            if (($body['action'] ?? '') === 'create') { [$rec, $key] = constanciaApiKeyCreate($pdo, (string)($body['name'] ?? ''), (int)($body['perMinute'] ?? 0)); constanciaJson(['ok' => true, 'key' => $rec, 'secret' => $key], 201); return true; }
+            if (($body['action'] ?? '') === 'revoke') { constanciaJson(['ok' => constanciaApiKeyRevoke($pdo, (string)($body['id'] ?? ''))]); return true; }
+        } catch (InvalidArgumentException $e) { constanciaJson(['ok' => false, 'error' => $e->getMessage()], 422); return true; }
+        constanciaJson(['ok' => false, 'error' => 'Acción desconocida.'], 400); return true;
     }
 
     // Integrations: signed webhooks (constancia.issued / constancia.revoked) — admin only.

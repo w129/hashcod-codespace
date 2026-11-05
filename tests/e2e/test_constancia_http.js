@@ -222,6 +222,34 @@ const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1
     assert.equal((await fetch(base + '/api/constancia/public/verify-batch')).status, 405, 'GET is not allowed');
     receiver.close();
 
+    // integrator API keys for verify-batch: created once by the admin (shown once), own quota, usage counted, revocable
+    await sleep(10500);
+    assert.equal((await call('/api/constancia/apikeys', {}, true, false)).status, 403, 'API keys are admin-only');
+    r = await call('/api/constancia/apikeys', { method: 'POST', json: { action: 'create', name: 'Banco Ejemplo', perMinute: 5 } });
+    assert.equal(r.status, 422, 'quota below the minimum refused');
+    r = await call('/api/constancia/apikeys', { method: 'POST', json: { action: 'create', name: 'Banco Ejemplo', perMinute: 12 } });
+    const created2 = await r.json();
+    assert(r.status === 201 && /^hck_[a-f0-9]{48}$/.test(created2.secret), 'key created and shown once');
+    const apiKey = created2.secret;
+    // rawFetch: this check must SEE the 429 (the global fetch wrapper above retries 429s on purpose)
+    const keyed = (items, key = apiKey) => rawFetch(base + '/api/constancia/public/verify-batch', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key }, body: JSON.stringify({ items }) });
+    r = await keyed([batch.number, sealed.number]);
+    assert(r.ok && r.headers.get('x-ratelimit-limit') === '12' && (await r.json()).count === 2, 'a keyed batch uses the key quota');
+    assert.equal((await keyed([batch.number], 'hck_' + '0'.repeat(48))).status, 401, 'an unknown key is refused (no silent fallback)');
+    // sliding window: the exact cut depends on where the minute boundary falls, so expect it between the quota and twice it
+    let keyStatuses = [];
+    for (let i = 0; i < 24 && !keyStatuses.includes(429); i++) keyStatuses.push((await keyed([batch.number])).status);
+    const allowedByKey = keyStatuses.indexOf(429);
+    assert(allowedByKey >= 10 && keyStatuses.slice(0, allowedByKey).every(x => x === 200), 'the key has its own per-minute quota: ' + keyStatuses.join(','));
+    // and, without a key, the same client is still limited by the anonymous quota (10/min) in that minute
+    const anon = []; for (let i = 0; i < 12 && !anon.includes(429); i++) anon.push((await rawFetch(base + '/api/constancia/public/verify-batch', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: [batch.number] }) })).status);
+    assert(anon.includes(429), 'anonymous requests keep the lower quota: ' + anon.join(','));
+    const keys = (await (await call('/api/constancia/apikeys')).json()).keys;
+    const mineKey = keys.find(k => k.id === created2.key.id);
+    assert(mineKey && mineKey.requestsToday >= 11 && mineKey.items30 >= 12 && !JSON.stringify(keys).includes(apiKey), 'daily usage is counted and the key is never listed: ' + JSON.stringify(mineKey));
+    r = await call('/api/constancia/apikeys', { method: 'POST', json: { action: 'revoke', id: created2.key.id } });
+    assert((await r.json()).ok && (await keyed([batch.number])).status === 401, 'a revoked key stops working');
+
     // self-service requests: an account (Pro) sends the hash + details; the admin issues or rejects from the queue
     await sleep(10500);   // stay under the per-IP API burst limit (40 requests / 10 s)
     const OWNER_PRO = `${OWNER}; hashcod_platform_period_v1=${proCookie}; hashcod_policy_consent_v1=${consent}`;

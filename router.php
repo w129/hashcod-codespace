@@ -324,7 +324,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS' && parse_url((string)$_SERVER['REQU
     header_remove('Access-Control-Allow-Credentials');
     header('Access-Control-Allow-Origin: *');
     header('Access-Control-Allow-Methods: POST, OPTIONS');
-    header('Access-Control-Allow-Headers: Content-Type');
+    header('Access-Control-Allow-Headers: Content-Type, Authorization');
     header('Access-Control-Max-Age: 600');
     http_response_code(204);
     exit;

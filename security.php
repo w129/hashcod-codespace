@@ -1227,6 +1227,12 @@ function securityBootstrap($mode = 'web') {
         return;
     }
 
+    // Batch verification with an integrator API key: the endpoint applies the key's own per-minute quota (and a strict
+    // per-IP limit to invalid keys), so the shared per-IP API budget must not cap a paying integrator.
+    if ($uri === '/api/constancia/public/verify-batch' && preg_match('/^Bearer\s+hck_[a-f0-9]{48}$/D', trim((string)($_SERVER['HTTP_AUTHORIZATION'] ?? '')))) {
+        return;
+    }
+
     // Rate limit adaptativo para API con desafío Turnstile
     if ($mode === 'api' || strpos($uri, '/api/') === 0) {
         $resGlobal = securityRateAllowSliding('api_global', 120, 60);

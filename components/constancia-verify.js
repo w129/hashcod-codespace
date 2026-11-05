@@ -70,3 +70,16 @@
     }, 150);
   });
 })();
+
+/* "Muéstralo en tu web": copy the badge snippet. */
+(function () {
+  'use strict';
+  var area = document.getElementById('cv-embed-code'), button = document.getElementById('cv-embed-copy');
+  if (!area || !button) return;
+  button.addEventListener('click', function () {
+    var done = function (ok) { button.textContent = ok ? 'Copiado' : 'Selecciona y copia'; setTimeout(function () { button.textContent = 'Copiar código'; }, 1800); };
+    area.select();
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(area.value).then(function () { done(true); }, function () { done(false); });
+    else done(false);
+  });
+})();

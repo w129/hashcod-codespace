@@ -106,8 +106,20 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
     assert.match(download.suggestedFilename(), /^HC-\d{4}-\d{6}\.credential\.jsonld$/);
     const ldText = fs.readFileSync(await download.path(), 'utf8');
     assert(JSON.parse(ldText).proof && ldText.includes('Generador de prueba 2'), 'the downloaded JSON-LD carries the proof and the AI provenance');
-    await aiPage.click('.cv-offline summary');
-    await aiPage.locator('.cv-offline ol li').nth(5).waitFor();
+    // «Muéstralo en tu web»: preview, copy, and the badge really loads when embedded on ANOTHER origin
+    await aiPage.click('.cv-embed summary');
+    await aiPage.waitForFunction(() => { const img = document.querySelector('.cv-embed-preview img'); return img && img.complete && img.naturalWidth > 100; });
+    const snippet = await aiPage.locator('#cv-embed-code').inputValue();
+    assert(snippet.includes(`/verify/${number}`) && snippet.includes(`/badge/${number}.svg`), 'the snippet links the verification and the badge');
+    const foreign = await browser.newPage();
+    // a real page on another origin (localhost vs 127.0.0.1, both loopback so Chromium's local-network rules allow it)
+    await foreign.goto(target.replace('127.0.0.1', 'localhost') + 'robots.txt');
+    await foreign.evaluate(src => { const img = document.createElement('img'); img.id = 'b'; img.src = src; document.body.appendChild(img); }, `${target}badge/${number}.svg`);
+    await foreign.waitForFunction(() => { const img = document.getElementById('b'); return img.complete && img.naturalWidth > 100; }, null, { timeout: 10000 });
+    await foreign.close();
+    await aiPage.screenshot({ path: path.join(shots, 'seal-verify-embed.png'), fullPage: true });
+    await aiPage.click('.cv-offline:not(.cv-embed) summary');
+    await aiPage.locator('.cv-offline:not(.cv-embed) ol li').nth(5).waitFor();
     if (process.env.SEAL_SHOT_DIR) await aiPage.screenshot({ path: path.join(shots, 'seal-verify-offline.png'), fullPage: true });
     assert.equal(await aiPage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, 'no horizontal scroll at phone width');
     await aiPage.screenshot({ path: path.join(shots, 'seal-verify-ai.png'), fullPage: true });

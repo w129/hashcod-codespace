@@ -183,3 +183,9 @@ Cuerpo: `{id, event, createdAt, data:{number, status, fingerprint, genTimeUtc, v
   abrir la pestaña y con `php scripts/constancia-webhooks-deliver.php` (apto para cron). Máx. 20 webhooks.
 - Verificación en el receptor (Node): `crypto.createHmac('sha256', secreto).update(ts + '.' + cuerpo).digest('hex')`.
 - Pruebas: `php tests/test_constancia_webhooks.php`, `node tests/e2e/test_constancia_http.js`, `node tests/e2e/test_seal_tool_browser.js`.
+
+**Guía pública `/integraciones` (2026-11-05):** documentación para desarrolladores con ejemplos copiables: API por
+lotes (petición y respuesta), JSON-LD firmado (descarga y huella), formato de los webhooks y verificación de la
+firma en Node.js (Express), Python (Flask) y PHP, y `hcod verify`. Misma CSP estricta que `/verify`; enlazada desde
+`/verify/…` y `/verificar-lote`. La prueba `tests/e2e/test_integrations_page.js` ejecuta el ejemplo PHP publicado
+como receptor real (acepta firma válida; rechaza cuerpo modificado y marca de tiempo vieja).

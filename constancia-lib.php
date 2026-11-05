@@ -671,6 +671,8 @@ function constanciaSeal(array $in): array {
     }
     constanciaAnchorLater();          // sign + time-stamp the new ledger head (public anchor), also after the response
     constanciaMirrorLater($number);   // off-container copy after the response; stays queued for retry if the mirror is unreachable
+    require_once __DIR__ . '/constancia-webhooks.php';
+    constanciaWebhookNotify('constancia.issued', $number);   // signed webhooks for integrators, after the response
     return ['number' => $number, 'fingerprint' => $fingerprint, 'genTime' => $stamp['genTime'], 'digest' => $c['digest'], 'merkleRoot' => $c['merkleRoot']];
 }
 

@@ -2,7 +2,7 @@
 // End-to-end over HTTP: admin-only sealing, account assignment, the account's own constancias, files, public verification page/API, did.json and the hcod CLI.
 const assert = require('node:assert/strict');
 const { spawn, execFileSync } = require('node:child_process');
-const fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto');
+const fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto'), http = require('node:http');
 const root = path.resolve(__dirname, '../..');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cst-http-'));
 const tsaDir = path.join(tmp, 'tsa'); fs.mkdirSync(tsaDir);
@@ -11,7 +11,8 @@ sh(`cd ${tsaDir} && openssl req -x509 -newkey rsa:2048 -nodes -keyout ca.key -ou
 fs.writeFileSync(path.join(tsaDir, 'tsa.cnf'), `[ tsa ]\ndefault_tsa = t\n[ t ]\ndir = ${tsaDir}\nserial = $dir/tsaserial\ncrypto_device = builtin\nsigner_cert = $dir/tsa.crt\ncerts = $dir/cacert.pem\nsigner_key = $dir/tsa.key\nsigner_digest = sha256\ndefault_policy = 1.2.3.4.1\ndigests = sha256, sha512\naccuracy = secs:1\nordering = yes\ntsa_name = yes\ness_cert_id_alg = sha256\n`);
 const tsaPort = 21000 + Math.floor(Math.random() * 5000), appPort = 27000 + Math.floor(Math.random() * 5000);
 const env = { ...process.env, TSA_DIR: tsaDir, HASHCOD_SEAL_DB: path.join(tmp, 'db.sqlite'), HASHCOD_SEAL_ED25519_SEED_B64: crypto.randomBytes(32).toString('base64'),
-  HASHCOD_TSA_URL: `http://127.0.0.1:${tsaPort}/`, HASHCOD_TSA2_URL: 'off', HASHCOD_SEAL_DOMAIN: 'hashcodcodespace.dev', HASHCOD_TSA_CA_FILE: path.join(tsaDir, 'cacert.pem'), RENDER: 'true', L8_AUTH_PEPPER: 'p'.repeat(40) };
+  HASHCOD_TSA_URL: `http://127.0.0.1:${tsaPort}/`, HASHCOD_TSA2_URL: 'off', HASHCOD_SEAL_DOMAIN: 'hashcodcodespace.dev', HASHCOD_TSA_CA_FILE: path.join(tsaDir, 'cacert.pem'), RENDER: 'true', L8_AUTH_PEPPER: 'p'.repeat(40),
+  APP_ENV: 'test', HASHCOD_WEBHOOK_ALLOW_TEST_HTTP: '1', L8_DATA_ENCRYPTION_KEY: crypto.randomBytes(32).toString('hex') };
 const tsa = spawn('php', ['-S', `127.0.0.1:${tsaPort}`, path.join(root, 'tests/fixtures/local-tsa.php')], { env, stdio: 'ignore' });
 const app = spawn('php', ['-S', `127.0.0.1:${appPort}`, 'router.php'], { env, cwd: root, stdio: 'ignore' });
 const base = `http://127.0.0.1:${appPort}`;
@@ -54,6 +55,23 @@ const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1
     r = await call('/api/constancia/seal', { method: 'POST', json: form, headers: { 'X-L8-Render-CF-IP': '192.0.2.9' } }); assert.equal(r.status, 403, 'the admin ticket from another network is refused');
     r = await call('/api/constancia/status', {}, false); const st = await r.json();
     assert(r.ok && st.ok && st.configured.issuer && st.configured.tsa, 'the admin opens the tool without a platform period or signature: ' + r.status + JSON.stringify(st));
+    // integrations: signed webhooks, registered by the admin; a local receiver records what arrives
+    const hooks = [];
+    const receiver = http.createServer((req, res) => { let b = ''; req.on('data', c => b += c); req.on('end', () => { hooks.push({ headers: req.headers, body: b }); res.end('ok'); }); });
+    await new Promise(r2 => receiver.listen(0, '127.0.0.1', r2));
+    const hookUrl = `http://127.0.0.1:${receiver.address().port}/hashcod`;
+    assert.equal((await call('/api/constancia/webhooks', {}, true, false)).status, 403, 'webhooks are admin-only');
+    r = await call('/api/constancia/webhooks', { method: 'POST', json: { action: 'create', url: 'https://10.0.0.8/hook', events: ['constancia.issued'] } });
+    assert.equal(r.status, 422, 'an internal address is refused');
+    r = await call('/api/constancia/webhooks', { method: 'POST', json: { action: 'create', url: hookUrl, events: ['constancia.issued', 'constancia.revoked'] } });
+    const created = await r.json();
+    assert(r.status === 201 && /^whsec_[a-f0-9]{48}$/.test(created.secret), 'webhook created, secret shown once');
+    const whSecret = created.secret;
+    const signed = h => h.headers['x-hashcod-signature'] === 'sha256=' + crypto.createHmac('sha256', whSecret).update(h.headers['x-hashcod-timestamp'] + '.' + h.body).digest('hex');
+    r = await call('/api/constancia/webhooks', { method: 'POST', json: { action: 'test', id: created.webhook.id } });
+    assert((await r.json()).result.delivered === 1 && hooks.at(-1).headers['x-hashcod-event'] === 'ping' && signed(hooks.at(-1)), 'test ping delivered and signed');
+    const listed = await (await call('/api/constancia/webhooks')).json();
+    assert(listed.webhooks.length === 1 && !JSON.stringify(listed).includes(whSecret) && listed.webhooks[0].deliveries[0].state === 'delivered', 'the list shows deliveries, never the secret');
     // seal
     r = await call('/api/constancia/seal', { method: 'POST', json: { ...form, holderName: '' } }); assert.equal(r.status, 422, 'invalid fields are rejected');
     r = await call('/api/constancia/seal', { method: 'POST', json: { ...form, ownerEmail: 'no-es-correo' } }); const noOwner = await r.json();
@@ -133,6 +151,11 @@ const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1
     assert(failed, 'hcod verify exits 1 when the asset does not match');
     // revoke
     r = await call('/api/constancia/revoke', { method: 'POST', json: { number: sealed.number, reason: 'prueba' } }); assert(r.ok, 'revocation accepted');
+    for (let i = 0; i < 40 && !hooks.some(h => h.headers['x-hashcod-event'] === 'constancia.revoked'); i++) await sleep(100);
+    const issuedHook = hooks.find(h => h.headers['x-hashcod-event'] === 'constancia.issued' && h.body.includes(sealed.number));
+    const revokedHook = hooks.find(h => h.headers['x-hashcod-event'] === 'constancia.revoked');
+    assert(issuedHook && signed(issuedHook) && JSON.parse(issuedHook.body).data.verifyUrl.endsWith('/verify/' + sealed.number) && !issuedHook.body.includes('Acme SRL'), 'constancia.issued delivered, signed, without holder data');
+    assert(revokedHook && signed(revokedHook) && JSON.parse(revokedHook.body).data.status === 'revocada', 'constancia.revoked delivered and signed');
     r = await call(`/api/constancia/public/${sealed.number}`, {}, false, false); const rev = await r.json(); assert(rev.status === 'revocada' && rev.ledgerIntact, 'public status turns revocada and the ledger stays intact');
     assert.equal((await (await asAccount(OWNER, '/api/constancia/mine')).json()).items.length, 0, 'accounts only see approved (vigente) constancias');
     assert((await (await call(`/verify/${sealed.number}`, {}, false, false)).text()).includes('REVOCADA'), 'verify page says REVOCADA');
@@ -159,6 +182,7 @@ const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1
     assert.equal((await batchCall([])).status, 400, 'empty batch refused');
     assert.equal((await batchCall(Array(51).fill(batch.number))).status, 400, 'more than 50 refused');
     assert.equal((await fetch(base + '/api/constancia/public/verify-batch')).status, 405, 'GET is not allowed');
+    receiver.close();
     console.log('Constancia HTTP: OK');
   } catch (e) { console.error(e); process.exitCode = 1; }
   finally { tsa.kill(); app.kill(); fs.rmSync(tmp, { recursive: true, force: true }); }

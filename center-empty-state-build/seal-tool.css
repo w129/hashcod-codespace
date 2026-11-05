@@ -83,3 +83,22 @@
 .hst-ai__digest { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; margin: 0; padding: 8px 10px; border: 1px solid #e5e5e5; border-radius: 8px; background: #fafafa; font-size: 12px; }
 .hst-ai__digest code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #5b5b5b; }
 @media (max-width: 640px) { .hst-ai__digest { grid-template-columns: 1fr; } }
+/* Integraciones (webhooks) */
+.hst-integrations { display: grid; gap: 14px; }
+.hst-integrations > p code, .hst-event code { font-size: 11px; color: #5b5b5b; }
+.hst-events { display: grid; gap: 6px; } .hst-events > span { font-size: 12px; font-weight: 500; }
+.hst-event { display: flex; align-items: center; gap: 8px; font-size: 13px; } .hst-event input { width: 16px; height: 16px; accent-color: #141413; }
+.hst-secret { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: center; padding: 12px 14px; border: 1px solid #f0d27a; border-radius: 10px; background: #fff8e1; }
+.hst-secret b, .hst-secret span { grid-column: 1 / -1; font-size: 13px; } .hst-secret span { color: #8a5a00; font-size: 12px; }
+.hst-secret code { overflow-wrap: anywhere; font-size: 12px; padding: 6px 8px; border-radius: 6px; background: #fff; border: 1px solid #f0d27a; }
+.hst-empty { padding: 18px; border: 1px dashed #e0e0e0; border-radius: 10px; text-align: center; }
+.hst-hooks { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.hst-hooks > li { display: grid; gap: 6px; padding: 12px 14px; border: 1px solid #ededed; border-radius: 12px; }
+.hst-hook-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.hst-hook-url { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; font-weight: 600; }
+.hst-deliveries { width: 100%; border-collapse: collapse; font-size: 12px; }
+.hst-deliveries th { text-align: left; padding: 6px 8px; color: #858585; font-weight: 500; border-bottom: 1px solid #ededed; }
+.hst-deliveries td { padding: 6px 8px; border-bottom: 1px solid #f3f3f3; overflow-wrap: anywhere; }
+.hst-badge--delivered { background: #edf8f1; color: #278b56; } .hst-badge--pending { background: #fff6e0; color: #8a5a00; }
+.hst-badge--failed { background: #fdecea; color: #b3261e; } .hst-badge--cancelled { background: #f3f3f3; color: #6b6b66; }
+@media (max-width: 640px) { .hst-deliveries th:nth-child(3), .hst-deliveries td:nth-child(3) { display: none; } }

@@ -315,3 +315,9 @@ No contiene datos del titular. Se deriva solo del paquete `.cod` y se firma con 
 constancia, así que cada descarga es idéntica byte a byte. Todas las URL son `https://` y derivan del dominio de la
 plataforma. Se verifica con el SDK como cualquier credencial (`verifyCredential` / `--file … --did did.json`).
 Todavía no se incrusta en el binario (JUMBF); viaja junto al archivo.
+
+**Dentro del PDF/A.** Desde el renderizador `v2`, el PDF de la constancia lleva dos archivos asociados (`/AF`): el
+paquete `HC-….cod` (`AFRelationship /Data`) y `HC-….content-credential.json` (`/Supplement`, `application/json`),
+idéntico byte a byte a la descarga pública. Se extraen con `pdfdetach -saveall constancia.pdf` o desde el panel de
+adjuntos del lector, y el manifiesto se verifica con el SDK. Los PDF ya generados por el renderizador anterior se
+conservan en disco; las descargas nuevas se generan con la versión `v2`.

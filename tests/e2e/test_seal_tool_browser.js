@@ -391,6 +391,9 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
       assert(news.includes('serie-ia') && news.includes('retrato-ia') && news.includes(`Emitida como ${batchNumber}`) && news.includes('2 constancias emitidas'), 'the news say what was issued, with the numbers');
       assert.equal(await np.locator(`.hst-update a[href="/verify/${batchNumber}"]`).count(), 1, 'each issued item links its verification');
       assert.equal(await np.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'no horizontal overflow on the phone');
+      await np.locator('.hst-updates').scrollIntoViewIfNeeded();
+      await np.locator('.hst-updates').screenshot({ path: path.join(shots, 'seal-account-novedades-card-390.png') });
+      assert((await np.locator('.hst-updates').boundingBox()).height > 120, 'the card has its full height (it must not shrink in the scrolling column)');
       await np.screenshot({ path: path.join(shots, 'seal-account-novedades-390.png'), fullPage: true });
       await np.click('.hst-updates button:has-text("Marcar como visto")');
       await np.locator('.hst-updates').waitFor({ state: 'detached' });

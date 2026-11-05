@@ -103,6 +103,11 @@ const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1
     const cli = execFileSync('php', ['bin/hcod', 'verify', sealed.number, '--base', base, '--ca', path.join(tsaDir, 'cacert.pem'), '--asset', path.join(tmp, 'asset.bin')], { cwd: root, encoding: 'utf8' });
     assert(cli.includes('all checks passed') && (cli.match(/ ✓ /g) || []).length === 5 && cli.includes('el archivo coincide'), 'hcod verify passes the five checks and the asset file');
     fs.writeFileSync(path.join(tmp, 'other.bin'), 'different');
+    fs.writeFileSync(path.join(tmp, 'prompt.txt'), 'Escribe un poema'); fs.writeFileSync(path.join(tmp, 'wrong-prompt.txt'), 'Otro prompt');
+    const withPrompt = execFileSync('php', ['bin/hcod', 'verify', sealed.number, '--base', base, '--ca', path.join(tsaDir, 'cacert.pem'), '--prompt', path.join(tmp, 'prompt.txt')], { cwd: root, encoding: 'utf8' });
+    assert(withPrompt.includes('✓ Prompt matches') && withPrompt.includes('model/tool:          Modelo <de> prueba') && withPrompt.includes('human contribution:  Edición final'), 'hcod verify prints the signed AI provenance and checks the prompt');
+    let promptFailed = false; try { execFileSync('php', ['bin/hcod', 'verify', sealed.number, '--base', base, '--prompt', path.join(tmp, 'wrong-prompt.txt')], { cwd: root, stdio: 'pipe' }); } catch (e) { promptFailed = e.status === 1; }
+    assert(promptFailed, 'hcod verify exits 1 when the prompt does not match');
     let failed = false; try { execFileSync('php', ['bin/hcod', 'verify', sealed.number, '--base', base, '--asset', path.join(tmp, 'other.bin')], { cwd: root, stdio: 'pipe' }); } catch (e) { failed = e.status === 1; }
     assert(failed, 'hcod verify exits 1 when the asset does not match');
     // revoke

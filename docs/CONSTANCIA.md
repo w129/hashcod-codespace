@@ -120,3 +120,9 @@ la credencial firmada: cambiar el modelo declarado rompe la firma. Con uso «Nin
 La página pública `/verify/…` (solo constancias públicas) muestra la procedencia y deja pegar el prompt para comprobarlo
 en el navegador; `GET /api/constancia/public/{N}` devuelve `aiUse` y `aiProvenance`. Constancias antiguas: sin cambios.
 Pruebas: `php tests/test_constancia.php`, `node tests/e2e/test_constancia_http.js`, `node tests/e2e/test_seal_tool_browser.js`.
+
+**CLI y PDF (2026-11-05):** `hcod verify HC-… --prompt prompt.txt` compara el archivo (UTF-8, CRLF→LF) con la huella
+firmada del prompt y lo cuenta como comprobación (salida 1 si no coincide); `hcod verify` imprime siempre la procedencia
+de IA si existe. El anexo del PDF muestra «Uso de IA · modelo», el aporte humano y la huella del prompt; los textos
+libres largos (aporte humano, descripción) se recortan a una línea con «… (ver en línea)» para no invadir el QR ni el
+sello: el texto completo sigue firmado en la credencial y visible en `/verify/…`.

@@ -49,3 +49,12 @@ export function aiProvenance(body: any) {
   if (prompt) out.promptDigest = { alg: 'SHA-512', value: prompt };
   return out;
 }
+
+/** Request id + constancia number for the admin-only link action. */
+export function constanciaLink(body: any) {
+  if (typeof body.id !== 'string' || !/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(body.id))
+    throw Object.assign(new Error('Solicitud incorrecta.'), { status: 400 });
+  if (typeof body.constancia !== 'string' || !/^HC-\d{4}-\d{6}$/.test(body.constancia))
+    throw Object.assign(new Error('Número de constancia incorrecto.'), { status: 400 });
+  return { id: body.id, constancia: body.constancia };
+}

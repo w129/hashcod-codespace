@@ -1,5 +1,5 @@
 import { sql, json, fail, mac, equal, rate, code, fileId, ticket, openTicket } from './core.ts';
-import { contact, adminKey, statusUpdate, aiProvenance } from './tokenization-validation.ts';
+import { contact, adminKey, statusUpdate, aiProvenance, constanciaLink } from './tokenization-validation.ts';
 import { requirePro } from './subscription.ts';
 
 export async function activePeriod(value: unknown) {
@@ -60,14 +60,14 @@ export async function tokenization(action: string, request: Request, body: any) 
   if (action === 'mine') {
     // The caller's own requests only (scoped by the signed period); no contact data, file code or admin fields.
     await rate('tokenization-mine|' + period, 120);
-    const rows = await sql`select r.id, r.file_name, r.status, r.created_at, r.updated_at,
+    const rows = await sql`select r.id, r.file_name, r.status, r.created_at, r.updated_at, to_jsonb(r)->>'constancia_number' as constancia_number,
       (select c.id from hashcod_shared.certificates c where c.request_id=r.id and c.revoked_at is null order by c.created_at desc limit 1) as certificate_id
       from hashcod_shared.tokenization_requests r where r.period_id = ${period}
       order by r.created_at desc, r.id desc limit 25`;
     const used = await sql`select count(*)::integer as total from hashcod_shared.tokenization_requests
       where period_id=${period} and created_at >= date_trunc('month',now() at time zone 'UTC') at time zone 'UTC'`;
     return json({ ok: true, quota: { used: Number(used[0].total), limit: 25 },
-      requests: rows.map(row => ({ id: row.id, name: row.file_name, status: row.status, createdAt: row.created_at, updatedAt: row.updated_at, certificateId: row.certificate_id ?? null })) });
+      requests: rows.map(row => ({ id: row.id, name: row.file_name, status: row.status, createdAt: row.created_at, updatedAt: row.updated_at, certificateId: row.certificate_id ?? null, constanciaNumber: row.constancia_number ?? null })) });
   }
   if (action === 'auth') {
     await rate('tokenization-auth|' + period, 6);
@@ -79,9 +79,24 @@ export async function tokenization(action: string, request: Request, body: any) 
     const expires = Date.now() + 15 * 60 * 1000;
     return json({ ok: true, expiresAt: Math.floor(expires / 1000), adminTicket: await ticket({ kind: 'tokenization-admin', period, revision: settings.revision, expires }) });
   }
-  if (action === 'list' || action === 'update') {
+  if (action === 'list' || action === 'update' || action === 'link') {
     const auth = await openTicket(body.adminTicket), settings = await config();
     if (auth.kind !== 'tokenization-admin' || auth.period !== period || auth.revision !== settings.revision) fail(403, 'Introduce la clave para ver las solicitudes.');
+    if (action === 'link') {
+      // The PHP facade has already checked that this constancia exists and is vigente in the issuer's register.
+      await rate('tokenization-update|' + period, 60);
+      const link = constanciaLink(body);
+      let rows;
+      try {
+        rows = await sql`update hashcod_shared.tokenization_requests set constancia_number = ${link.constancia}, updated_at = now()
+          where id = ${link.id} returning id, constancia_number, updated_at`;
+      } catch (error) {
+        if ((error as { code?: string })?.code === '42703') fail(503, 'Falta aplicar la migración 20261105130000 para vincular constancias.');
+        throw error;
+      }
+      if (!rows[0]) fail(409, 'La solicitud ya no está disponible. Actualiza la lista.');
+      return json({ ok: true, request: { id: rows[0].id, constanciaNumber: rows[0].constancia_number, updatedAt: rows[0].updated_at } });
+    }
     if (action === 'update') {
       await rate('tokenization-update|' + period, 60);
       const change = statusUpdate(body);
@@ -93,13 +108,13 @@ export async function tokenization(action: string, request: Request, body: any) 
     await rate('tokenization-list|' + period, 90);
     const offset = Number.isInteger(body.offset) && body.offset >= 0 && body.offset <= 100000 ? body.offset : 0;
     const rows = await sql`select r.id, r.file_id, r.file_name, r.mime, r.size, r.price_usd_cents, r.phone, r.email, r.status, r.created_at,
-      to_jsonb(r)->'ai_provenance' as ai_provenance,
+      to_jsonb(r)->'ai_provenance' as ai_provenance, to_jsonb(r)->>'constancia_number' as constancia_number,
       coalesce(f.status = 'ready', false) as file_available,
       (select c.id from hashcod_shared.certificates c where c.request_id=r.id and c.revoked_at is null order by c.created_at desc limit 1) as certificate_id
       from hashcod_shared.tokenization_requests r left join hashcod_shared.files f on f.id = r.file_id
       order by r.created_at desc, r.id desc limit 51 offset ${offset}`;
     return json({ ok: true, hasMore: rows.length > 50, requests: rows.slice(0, 50).map(row => ({ id: row.id, fileId: row.file_id, name: row.file_name, mime: row.mime,
-      size: Number(row.size), priceUsdCents: row.price_usd_cents == null ? null : Number(row.price_usd_cents), phone: row.phone, email: row.email, status: row.status, createdAt: row.created_at, fileAvailable: row.file_available, certificateId:row.certificate_id, aiProvenance: row.ai_provenance ?? null })) });
+      size: Number(row.size), priceUsdCents: row.price_usd_cents == null ? null : Number(row.price_usd_cents), phone: row.phone, email: row.email, status: row.status, createdAt: row.created_at, fileAvailable: row.file_available, certificateId:row.certificate_id, aiProvenance: row.ai_provenance ?? null, constanciaNumber: row.constancia_number ?? null })) });
   }
   fail(400, 'Unsupported action.');
 }

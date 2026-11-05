@@ -164,6 +164,7 @@ function SealAdmin() {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState(null);
+  const [linkNote, setLinkNote] = useState(null);       // { ok, text } after linking the constancia to its request
   const [issuedFiles, setIssuedFiles] = useState([]);   // the files that were tokenized, kept in memory only (never uploaded)
   const [pdf, setPdf] = useState(null);
   const [items, setItems] = useState([]);
@@ -234,11 +235,25 @@ function SealAdmin() {
     const { status, data } = await api('/seal', { method: 'POST', json: payload });
     if (!alive.current) return;
     setBusy(false);
-    if (data.ok) { setIssuedFiles(files); setResult(data); loadPdf(data.number); return; }
+    if (data.ok) { setIssuedFiles(files); setResult(data); loadPdf(data.number); if (prefill?.requestId) linkToRequest(prefill.requestId, data.number); return; }
     if (status === 403) { setError('Tu sesión de administrador terminó. Vuelve a entrar al panel.'); return; }
     if (data.fields) setErrors(Object.fromEntries(Object.entries(data.fields).map(([key, value]) => [key, typeof value === 'string' && value ? value : FIELD_ERRORS[key] || 'Revisa este campo.'])));
     setError(data.error || 'No se pudo emitir la constancia.');
   };
+
+  // Issued from a tokenization request: record the constancia number on that request (admin-only action; the
+  // server checks the constancia exists and is vigente) so the account sees «Constancia HC-… · Verificar».
+  async function linkToRequest(id, number) {
+    setLinkNote(null);
+    try {
+      const response = await fetch('/api/hashcod-tokenization', { method: 'POST', credentials: 'same-origin', cache: 'no-store',
+        headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }, body: JSON.stringify({ action: 'link', id, constancia: number }) });
+      const data = await response.json().catch(() => ({}));
+      if (!alive.current) return;
+      setLinkNote(data.ok ? { ok: true, text: `Vinculada a la solicitud ${id.slice(0, 8)}: la cuenta la verá en «Proceso de tus solicitudes».` }
+        : { ok: false, text: `La constancia se emitió, pero no se pudo vincular a la solicitud: ${data.error || 'inténtalo de nuevo desde la lista'}.` });
+    } catch { if (alive.current) setLinkNote({ ok: false, text: 'La constancia se emitió, pero no se pudo vincular a la solicitud (sin conexión).' }); }
+  }
 
   async function loadPdf(number) {
     setPdf(null);
@@ -252,7 +267,7 @@ function SealAdmin() {
     link.href = `${API}/file/${number}.${ext}`; link.download = '';
     document.body.appendChild(link); link.click(); link.remove();
   };
-  const reset = () => { setIssuedFiles([]); setResult(null); setPdf(null); setForm(EMPTY); setFiles([]); setErrors({}); setError(''); };
+  const reset = () => { setLinkNote(null); setIssuedFiles([]); setResult(null); setPdf(null); setForm(EMPTY); setFiles([]); setErrors({}); setError(''); };
 
   const loadList = useCallback(async (retries = 2) => {
     const { status, data } = await api('/list');
@@ -382,6 +397,7 @@ function SealAdmin() {
 
         {tab === 'issue' && result && <div className="hst-body">
           <p className="htk-notice" role="status">Constancia <b>{result.number}</b> emitida, vigente y destinada a <b>{result.ownerEmail}</b>: ya aparece en «Mis constancias» de esa cuenta.</p>
+          {linkNote && <p className={`htk-notice${linkNote.ok ? '' : ' htk-notice--warn'}`} role="status" data-link={linkNote.ok ? 'ok' : 'failed'}>{linkNote.text}</p>}
           <dl className="hst-result">
             <dt>Sello temporal (UTC)</dt><dd>{result.genTimeUtc}</dd><dt>Hora AST</dt><dd>{result.genTimeAst}</dd>
             <dt>{result.merkleRoot ? 'Raíz Merkle' : 'Hash del activo'}</dt><dd className="hst-mono">{result.digest}</dd>

@@ -87,3 +87,6 @@
 .htk-seal-link { display: block; margin-top: 6px; padding: 0; border: 0; background: none; color: #202020; font: inherit; font-size: 12px; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .htk-seal-link:hover { color: #000; } .htk-seal-link:focus-visible { outline: 2px solid #202020; outline-offset: 2px; border-radius: 3px; }
 .htk-seal-link:disabled { opacity: .5; cursor: default; }
+.htk-notice--warn { color: #8a5a00; background: #fff6e0; }
+.htk-seal-done { display: block; margin-top: 4px; color: #1d7a46; font-size: 12px; font-weight: 600; text-decoration: none; }
+.htk-seal-done:hover { text-decoration: underline; } .htk-seal-done:focus-visible { outline: 2px solid #1d7a46; outline-offset: 2px; border-radius: 3px; }

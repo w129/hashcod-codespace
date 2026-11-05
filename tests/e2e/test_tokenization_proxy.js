@@ -2,7 +2,7 @@ const assert=require('node:assert/strict'),http=require('node:http'),path=requir
 const {spawn,execFileSync}=require('node:child_process');
 const root=path.resolve(__dirname,'../..'),phpBin=process.env.PHP_BIN||'php';
 (async()=>{
- let periodCalls=0,calls=[],adminTicket='private-test-ticket';const submitBodies=[];
+ let periodCalls=0,calls=[],adminTicket='private-test-ticket';const submitBodies=[],linkBodies=[];
  const upstream=http.createServer(async(req,res)=>{
   const chunks=[];for await(const chunk of req)chunks.push(chunk);const body=JSON.parse(Buffer.concat(chunks));calls.push(body);
   const action=new URL(req.url,'http://localhost').searchParams.get('action');
@@ -12,11 +12,16 @@ const root=path.resolve(__dirname,'../..'),phpBin=process.env.PHP_BIN||'php';
   if(action==='tokenization.auth'){assert.equal(body.key,'test-admin-key');res.end(JSON.stringify({ok:true,adminTicket,expiresAt:Math.floor(Date.now()/1000)+900}));}
   else if(action==='tokenization.list'){assert.equal(body.adminTicket,adminTicket);res.end('{"ok":true,"requests":[],"hasMore":false}');}
   else if(action==='tokenization.update'){assert.equal(body.adminTicket,adminTicket);assert.equal(body.id,'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa');assert.equal(body.status,'completed');assert.equal(body.expectedStatus,'pending');assert(!('phone' in body));res.end(JSON.stringify({ok:true,request:{id:body.id,status:body.status}}));}
+  else if(action==='tokenization.link'){assert.equal(body.adminTicket,adminTicket);linkBodies.push(body);res.end(JSON.stringify({ok:true,request:{id:body.id,constanciaNumber:body.constancia}}));}
   else if(action==='tokenization.submit'){assert.equal(body.code,'chosen-code');submitBodies.push(body);res.end('{"ok":true,"request":{"id":"fixture","status":"pending"}}');}
   else {res.statusCode=400;res.end('{"ok":false}');}
  });await new Promise(r=>upstream.listen(0,'127.0.0.1',r));
  const reservation=http.createServer();await new Promise(r=>reservation.listen(0,'127.0.0.1',r));const port=reservation.address().port;await new Promise(r=>reservation.close(r));
  const env={...process.env,APP_ENV:'test',L8_ACCESS_GATE_COOKIE_SECRET:'only-a-test-cookie-secret-'.repeat(3),HASHCOD_TOKENIZATION_ALLOW_TEST_HTTP:'1',RENDER:'true',L8_AUTH_PEPPER:'p'.repeat(40),HASHCOD_TOKENIZATION_AREA_KEY:'test-admin-key',HASHCOD_SHARED_CLOUD_URL:`http://127.0.0.1:${upstream.address().port}/functions/v1/hashcod-shared-cloud`};
+ // A private constancia register for the link action: one vigente and one revoked constancia.
+ const sealDb=path.join(require('node:os').tmpdir(),`tok-link-${process.pid}.sqlite`);env.HASHCOD_SEAL_DB=sealDb;
+ const row=(n,status)=>`$p->prepare('INSERT INTO constancias (number,year,seq,credential_id,holder_type,holder_name,asset_name,asset_type,version,ai_use,visibility,digest,credential_json,fingerprint,tsa_reply,tsa_gen_time,anchors_json,seal_seed,template_version,ledger_hash,cod,status,created_at) VALUES (?,2026,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')->execute(['${n}',${n.slice(-2)*1},'urn:x','persona_fisica','Ana','a.pdf','output','1','generated','public','00','{}','00','x','2026-11-05T00:00:00Z','[]','00','t','00','x','${status}',time()]);`;
+ execFileSync(phpBin,['-r','require "constancia-lib.php";$p=constanciaDb();'+row('HC-2026-000042','vigente')+row('HC-2026-000043','revocada')],{cwd:root,env});
  const base=`http://127.0.0.1:${port}`;
  const script='$_SERVER["HTTP_HOST"]='+JSON.stringify('127.0.0.1:'+port)+';require "platform-period-lib.php";echo mldsaSeal(["kind"=>"platform-period-v1","host"=>mldsaHost(),"state"=>"active","days"=>10,"expiresAt"=>time()+86400,"proExpiresAt"=>time()+86400,"token"=>"server-period-token"]);';
  const consentScript='$_SERVER["HTTP_HOST"]='+JSON.stringify('127.0.0.1:'+port)+';require "policy-consent-lib.php";echo mldsaSeal(["kind"=>"policy-consent-v1","host"=>mldsaHost(),"version"=>POLICY_CONSENT_VERSION,"receipt"=>"0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f","acceptedAt"=>time()]);';
@@ -45,6 +50,16 @@ const root=path.resolve(__dirname,'../..'),phpBin=process.env.PHP_BIN||'php';
   const auth=await post({action:'auth',key:'test-admin-key'},admin);assert.equal(auth.status,200);assert(!(await auth.text()).includes(adminTicket));const setCookie=auth.headers.get('set-cookie');assert.match(setCookie,/HttpOnly/);assert.match(setCookie,/SameSite=Strict/);cookie+='; '+setCookie.split(';')[0];
   assert.equal((await post({action:'list',adminTicket:'spoofed',token:'spoofed'})).status,403,'the area cookie without the admin network is refused');assert.equal((await post({action:'list',adminTicket:'spoofed',token:'spoofed'},admin)).status,200);
   assert.equal((await post({action:'update',id:'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',status:'completed',expectedStatus:'pending',adminTicket:'spoofed',token:'spoofed',phone:'must-not-forward'},admin)).status,200);
+  // link: admin only, and only constancias that exist and are vigente in this issuer's register reach the Edge
+  const link={action:'link',id:'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'};
+  assert.equal((await post({...link,constancia:'HC-2026-000042'})).status,403,'link without the admin network is refused');
+  assert.equal((await post({...link,constancia:'HC-2026-999999'},admin)).status,404,'an unknown constancia is not linked');
+  assert.equal((await post({...link,constancia:'HC-2026-000043'},admin)).status,404,'a revoked constancia is not linked');
+  assert.equal((await post({...link,constancia:'<script>'},admin)).status,400);
+  assert.equal(linkBodies.length,0,'refused links never reached the Edge');
+  const linked=await post({...link,constancia:'HC-2026-000042'},admin);assert.equal(linked.status,200);
+  assert.deepEqual([linkBodies[0].id,linkBodies[0].constancia],['aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa','HC-2026-000042']);
+  calls.length-=1; // the forwarded link is not part of the call counts checked below
   assert.equal((await post({action:'logout'},admin)).status,200);
   // Nothing to type for the administrator: `open` unlocks the area with HASHCOD_TOKENIZATION_AREA_KEY from the server env.
   const bare=cookie.replace(/; hashcod_tokenization_admin_v1=[^;]*/,'');

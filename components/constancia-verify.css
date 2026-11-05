@@ -22,7 +22,8 @@ h2 { margin: 22px 0 8px; font-size: 13px; text-transform: uppercase; letter-spac
 .mono { font: 12px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; overflow-wrap: anywhere; }
 dl { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 6px 14px; } dt { margin-top: 8px; color: var(--muted); font-size: 12px; } dd { margin: 0 0 8px; overflow-wrap: anywhere; }
 .cv-drop { margin-top: 12px; padding: 18px; border: 2px dashed var(--line-strong); border-radius: 12px; background: var(--surface); text-align: center; cursor: pointer; }
-.cv-drop.over, .cv-drop:focus-visible { border-color: var(--ink); outline: none; } .cv-drop input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.cv-drop.over { border-color: var(--ink); }
+.cv-drop:focus-visible { border-color: var(--ink); outline: 2px solid var(--ink); outline-offset: 2px; } .cv-drop input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 #cv-result.ok { color: var(--ok); font-weight: 600; } #cv-result.bad { color: var(--bad); font-weight: 600; }
 .cv-private, .cv-cli { color: var(--muted); } code { background: var(--code-bg); color: var(--ink); padding: 2px 6px; border-radius: 6px; }
 @media (max-width: 600px) { .cv-grid { grid-template-columns: 1fr; } }

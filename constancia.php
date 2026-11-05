@@ -621,11 +621,11 @@ function constanciaServePublic(string $uri): void {
         require_once __DIR__ . '/constancia-metrics.php';
         constanciaCountHit('manifest_page');
         // Public content-credential check: the PDF or .json is read and verified in the browser, nothing is uploaded.
-        echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Comprobar credencial de contenido</title><link rel="stylesheet" href="/components/constancia-verify.css?v=16"></head><body><main class="cv cvm">'
+        echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Comprobar credencial de contenido</title><link rel="stylesheet" href="/components/constancia-verify.css?v=17"></head><body><main class="cv cvm">'
             . '<p class="cv-domain">Dominio verificado: <strong>' . $e(constanciaDomain()) . '</strong> <small>(comprueba que la barra de direcciones muestre este dominio)</small></p>'
             . '<h1>Comprobar una credencial de contenido</h1><p class="cv-lead">Arrastra el <b>PDF de una constancia</b> o su archivo <code>.content-credential.json</code>. La firma se verifica en tu navegador con la clave pública del emisor y verás cómo se creó el contenido —por una persona, asistido o generado por IA— y a qué constancia pertenece. <b>No se sube nada.</b></p>'
-            . '<div class="cv-drop cvm-drop" id="cvm-drop" tabindex="0" role="button" aria-label="Elegir el PDF de la constancia o el manifiesto"><p><b>1 · PDF de la constancia o manifiesto</b><br><small>.pdf o .content-credential.json</small></p><p class="cvm-picked" aria-live="polite"></p><input type="file" id="cvm-file" accept=".pdf,.json,application/pdf,application/json"></div>'
-            . '<div class="cv-drop cvm-drop cvm-drop--optional" id="cvm-orig-drop" tabindex="0" role="button" aria-label="Elegir el archivo original (opcional)"><p><b>2 · Archivo original</b> <small>(opcional)</small><br><small>Su SHA-512 se calcula aquí para comprobar que es el mismo que el de la credencial.</small></p><p class="cvm-picked" aria-live="polite"></p><input type="file" id="cvm-orig"></div>'
+            . '<div class="cv-drop cvm-drop" id="cvm-drop" tabindex="0" role="button" aria-label="Elegir el PDF de la constancia o el manifiesto"><p><b>1 · PDF de la constancia o manifiesto</b><br><small>.pdf o .content-credential.json</small></p><p class="cvm-picked" aria-live="polite"></p><input type="file" id="cvm-file" tabindex="-1" aria-label="PDF de la constancia o manifiesto" accept=".pdf,.json,application/pdf,application/json"></div>'
+            . '<div class="cv-drop cvm-drop cvm-drop--optional" id="cvm-orig-drop" tabindex="0" role="button" aria-label="Elegir el archivo original (opcional)"><p><b>2 · Archivo original</b> <small>(opcional)</small><br><small>Su SHA-512 se calcula aquí para comprobar que es el mismo que el de la credencial.</small></p><p class="cvm-picked" aria-live="polite"></p><input type="file" id="cvm-orig" tabindex="-1" aria-label="Archivo original (opcional)"></div>'
             . '<p id="cvm-status" class="cv-state cvm-hidden" role="status"></p><div id="cvm-result"></div>'
             . '<p class="cv-cli">Desde código: <a href="/integraciones#sdk">SDK para Node.js y Python</a> · <a href="/verificar-lote">Verificar lote</a> · <a href="/transparencia">Transparencia</a></p>'
             . '</main><script src="/components/sha512-stream.js?v=1"></script><script src="/components/constancia-manifest.js?v=4"></script></body></html>';
@@ -635,10 +635,10 @@ function constanciaServePublic(string $uri): void {
         require_once __DIR__ . '/constancia-metrics.php';
         constanciaCountHit('batch_page');
         // Public batch check: files are hashed in the browser (never uploaded) and checked with verify-batch.
-        echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verificar lote de constancias</title><link rel="stylesheet" href="/components/constancia-verify.css?v=16"></head><body><main class="cv cv-batch">'
+        echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verificar lote de constancias</title><link rel="stylesheet" href="/components/constancia-verify.css?v=17"></head><body><main class="cv cv-batch">'
             . '<p class="cv-domain">Dominio verificado: <strong>' . $e(constanciaDomain()) . '</strong> <small>(comprueba que la barra de direcciones muestre este dominio)</small></p>'
             . '<h1>Verificar un lote de constancias</h1><p class="cv-lead">Arrastra los archivos y escribe el número de constancia de cada uno, o pega solo números. Los archivos <b>no se suben</b>: su SHA-512 se calcula en tu navegador.</p>'
-            . '<div class="cv-drop" id="cvb-drop" tabindex="0" role="button" aria-label="Elegir archivos"><p><b>Elige o arrastra archivos</b><br><small>Si el nombre del archivo contiene el número (HC-AAAA-NNNNNN), se rellena solo.</small></p><input type="file" id="cvb-files" multiple></div>'
+            . '<div class="cv-drop" id="cvb-drop" tabindex="0" role="button" aria-label="Elegir archivos"><p><b>Elige o arrastra archivos</b><br><small>Si el nombre del archivo contiene el número (HC-AAAA-NNNNNN), se rellena solo.</small></p><input type="file" id="cvb-files" tabindex="-1" aria-label="Archivos que quieres verificar" multiple></div>'
             . '<label class="cv-prompt" for="cvb-numbers">Números de constancia (uno por línea o separados por comas)<textarea id="cvb-numbers" rows="3" placeholder="HC-2026-000001"></textarea></label>'
             . '<div id="cvb-list" class="cvb-list" aria-live="polite"></div>'
             . '<p class="cv-downloads"><button type="button" class="cv-download" id="cvb-run" disabled>Verificar</button><button type="button" class="cv-download cv-download--ghost" id="cvb-csv" disabled>Exportar CSV</button><button type="button" class="cv-download cv-download--ghost" id="cvb-clear">Vaciar</button></p>'
@@ -649,7 +649,7 @@ function constanciaServePublic(string $uri): void {
     }
     $number = substr($uri, strlen('/verify/'));
     $row = preg_match('/^HC-\d{4}-\d{6}$/', $number) ? constanciaRowByNumber(constanciaDb(), $number) : null;
-    $head = '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Verificación de constancia</title><link rel="stylesheet" href="/components/constancia-verify.css?v=16"></head><body><main class="cv">';
+    $head = '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Verificación de constancia</title><link rel="stylesheet" href="/components/constancia-verify.css?v=17"></head><body><main class="cv">';
     if (!$row) {
         http_response_code(404);
         echo $head . '<p class="cv-domain" data-domain="' . $e(constanciaDomain()) . '">' . $e(constanciaDomain()) . '</p><h1>Constancia no encontrada</h1><p>No existe una constancia con ese número en este dominio.</p></main></body></html>';
@@ -699,7 +699,7 @@ function constanciaServePublic(string $uri): void {
             if ($hasPrompt) $out .= '<label class="cv-prompt">¿Tienes el prompt? Pégalo para comprobarlo (no sale de tu navegador):<textarea id="cv-prompt-text" rows="3"></textarea></label><p id="cv-prompt-result" role="status"></p>';
             $out .= '</div>';
         }
-        $out .= '<div class="cv-drop" id="cv-drop" tabindex="0"><p>Arrastra aquí el archivo del activo (o pulsa para elegirlo): su SHA-512 se calcula en tu navegador y no se sube.</p><input type="file" id="cv-file"><p id="cv-result" role="status"></p></div></section>';
+        $out .= '<div class="cv-drop" id="cv-drop" tabindex="0" role="button" aria-label="Elegir el archivo del activo para comprobar su huella"><p>Arrastra aquí el archivo del activo (o pulsa para elegirlo): su SHA-512 se calcula en tu navegador y no se sube.</p><input type="file" id="cv-file" tabindex="-1" aria-label="Archivo del activo"></div><p id="cv-result" role="status"></p></section>';
         $n = $e($view['number']); $domain = $e($view['domain']);
         require_once __DIR__ . '/constancia-ots.php';
         $ots = constanciaOtsProof(constanciaDb(), $view['number']);
@@ -729,7 +729,7 @@ function constanciaServePublic(string $uri): void {
     $snippet = '<a href="' . constanciaVerifyUrl($view['number']) . '" target="_blank" rel="noopener"><img src="' . $badgeUrl . '" alt="Constancia ' . $view['number'] . ' verificable en Hashcod" height="20"></a>';
     $out .= '<details class="cv-offline cv-embed"><summary>Muéstralo en tu web</summary><p>Pega este código en tu página: la insignia muestra el estado actual (vigente o revocada) y enlaza a esta verificación. No incluye datos del titular.</p>'
         . '<p class="cv-embed-preview"><img src="/badge/' . $e($view['number']) . '.svg" alt="Vista previa de la insignia" height="20"></p>'
-        . '<textarea id="cv-embed-code" rows="3" readonly>' . $e($snippet) . '</textarea><button type="button" class="cv-download cv-download--ghost" id="cv-embed-copy">Copiar código</button></details>';
+        . '<textarea id="cv-embed-code" rows="3" readonly aria-label="Código HTML de la insignia para tu web">' . $e($snippet) . '</textarea><button type="button" class="cv-download cv-download--ghost" id="cv-embed-copy">Copiar código</button></details>';
     $out .= '<p class="cv-cli">Desde la terminal: <code>hcod verify ' . $e($view['number']) . '</code> · <a href="/verificar-lote">Verificar varias a la vez</a> · <a href="/integraciones">Integrar en tus sistemas</a> · <a href="/transparencia">Transparencia</a></p></main><script src="/components/sha512-stream.js?v=1"></script><script src="/components/constancia-verify.js?v=4"></script></body></html>';
     echo $out;
 }

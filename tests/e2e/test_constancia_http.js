@@ -185,6 +185,9 @@ const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1
     await assert.rejects(manifestCore.readManifest(new Uint8Array(Buffer.from('{"hola":1}'))), /no es una credencial de contenido/, 'other JSON is refused with a clear message');
     const rfcPk = Buffer.from('d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a', 'hex'), rfcSig = Buffer.from('e5564300c360ac729086e2cc806e828a84877f1eb8e5d974d873e065224901555fb8821590a33bacc61e39701cf9b46bd25bf5f0595bbe24655141438e7a100b', 'hex');
     assert(await manifestCore.ed25519Fallback(new Uint8Array(rfcPk), new Uint8Array(0), new Uint8Array(rfcSig)) && !(await manifestCore.ed25519Fallback(new Uint8Array(rfcPk), new Uint8Array([1]), new Uint8Array(rfcSig))), 'the BigInt Ed25519 fallback passes the RFC 8032 vector');
+    r = await call('/constancias', {}, false, false); const landing = await r.text();
+    assert(r.ok && /default-src 'none'/.test(r.headers.get('content-security-policy')) && landing.includes('Tokeniza lo que creas con IA') && landing.includes('href="/#constancias"') && landing.includes('href="/verificar-manifiesto"'), 'public landing /constancias');
+    assert(!landing.includes('Acme') && !landing.includes('cliente@') && !landing.includes('http://') && landing.includes('<link rel="canonical" href="https://hashcodcodespace.dev/constancias">'), 'landing: no holder data, https only');
     r = await call('/verificar-manifiesto', {}, false, false); const mPage = await r.text();
     assert(r.ok && /default-src 'none'/.test(r.headers.get('content-security-policy')) && mPage.includes('id="cvm-drop"') && mPage.includes('/components/constancia-manifest.js') && !mPage.includes('http://'), 'the checker page: strict CSP, https only');
     assert(page.includes(`/api/constancia/public/${sealed.number}.content-credential.json`), 'the verify page offers it');

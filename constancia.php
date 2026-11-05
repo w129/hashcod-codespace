@@ -590,11 +590,18 @@ function constanciaServePublic(string $uri): void {
         echo constanciaIntegrationsPage(constanciaDomain());
         return;
     }
+    if ($uri === '/constancias') {
+        require_once __DIR__ . '/constancia-home-page.php';
+        header('Cache-Control: public, max-age=300');
+        try { $counts = constanciaHomeCounts(constanciaDb()); } catch (Throwable) { $counts = ['total' => 0, 'vigentes' => 0, 'ai' => 0, 'bitcoin' => 0]; }
+        echo constanciaHomePage(constanciaDomain(), $counts);
+        return;
+    }
     if ($uri === '/verificar-manifiesto') {
         require_once __DIR__ . '/constancia-metrics.php';
         constanciaCountHit('manifest_page');
         // Public content-credential check: the PDF or .json is read and verified in the browser, nothing is uploaded.
-        echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Comprobar credencial de contenido</title><link rel="stylesheet" href="/components/constancia-verify.css?v=15"></head><body><main class="cv cvm">'
+        echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Comprobar credencial de contenido</title><link rel="stylesheet" href="/components/constancia-verify.css?v=16"></head><body><main class="cv cvm">'
             . '<p class="cv-domain">Dominio verificado: <strong>' . $e(constanciaDomain()) . '</strong> <small>(comprueba que la barra de direcciones muestre este dominio)</small></p>'
             . '<h1>Comprobar una credencial de contenido</h1><p class="cv-lead">Arrastra el <b>PDF de una constancia</b> o su archivo <code>.content-credential.json</code>. La firma se verifica en tu navegador con la clave pública del emisor y verás cómo se creó el contenido —por una persona, asistido o generado por IA— y a qué constancia pertenece. <b>No se sube nada.</b></p>'
             . '<div class="cv-drop cvm-drop" id="cvm-drop" tabindex="0" role="button" aria-label="Elegir el PDF de la constancia o el manifiesto"><p><b>1 · PDF de la constancia o manifiesto</b><br><small>.pdf o .content-credential.json</small></p><p class="cvm-picked" aria-live="polite"></p><input type="file" id="cvm-file" accept=".pdf,.json,application/pdf,application/json"></div>'
@@ -608,7 +615,7 @@ function constanciaServePublic(string $uri): void {
         require_once __DIR__ . '/constancia-metrics.php';
         constanciaCountHit('batch_page');
         // Public batch check: files are hashed in the browser (never uploaded) and checked with verify-batch.
-        echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verificar lote de constancias</title><link rel="stylesheet" href="/components/constancia-verify.css?v=15"></head><body><main class="cv cv-batch">'
+        echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verificar lote de constancias</title><link rel="stylesheet" href="/components/constancia-verify.css?v=16"></head><body><main class="cv cv-batch">'
             . '<p class="cv-domain">Dominio verificado: <strong>' . $e(constanciaDomain()) . '</strong> <small>(comprueba que la barra de direcciones muestre este dominio)</small></p>'
             . '<h1>Verificar un lote de constancias</h1><p class="cv-lead">Arrastra los archivos y escribe el número de constancia de cada uno, o pega solo números. Los archivos <b>no se suben</b>: su SHA-512 se calcula en tu navegador.</p>'
             . '<div class="cv-drop" id="cvb-drop" tabindex="0" role="button" aria-label="Elegir archivos"><p><b>Elige o arrastra archivos</b><br><small>Si el nombre del archivo contiene el número (HC-AAAA-NNNNNN), se rellena solo.</small></p><input type="file" id="cvb-files" multiple></div>'
@@ -622,7 +629,7 @@ function constanciaServePublic(string $uri): void {
     }
     $number = substr($uri, strlen('/verify/'));
     $row = preg_match('/^HC-\d{4}-\d{6}$/', $number) ? constanciaRowByNumber(constanciaDb(), $number) : null;
-    $head = '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Verificación de constancia</title><link rel="stylesheet" href="/components/constancia-verify.css?v=15"></head><body><main class="cv">';
+    $head = '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Verificación de constancia</title><link rel="stylesheet" href="/components/constancia-verify.css?v=16"></head><body><main class="cv">';
     if (!$row) {
         http_response_code(404);
         echo $head . '<p class="cv-domain" data-domain="' . $e(constanciaDomain()) . '">' . $e(constanciaDomain()) . '</p><h1>Constancia no encontrada</h1><p>No existe una constancia con ese número en este dominio.</p></main></body></html>';

@@ -9,7 +9,7 @@ revisión por la Dirección (9.1, 9.3).
 | O-2 | Acceso de administración siempre fuerte | Acciones del admin hechas con credencial de hardware y registradas | 100 % | Registro de auditoría del admin | Trimestral | Dirección |
 | O-3 | Vulnerabilidades parcheadas a tiempo | Críticas parcheadas en ≤ 7 días; altas en ≤ 30 días | 100 % / 90 % | Alertas de Dependabot y fechas de cierre | Trimestral | Desarrollo |
 | O-4 | Respaldos que de verdad se restauran | Pruebas de restauración exitosas y registradas | 1 por trimestre | Registro de pruebas | Trimestral | Dirección |
-| O-5 | Plataforma disponible | Disponibilidad medida por el uptime de GitHub Actions | ≥ 99,5 % mensual | `.github/workflows/uptime.yml` | Mensual | Dirección |
+| O-5 | Plataforma disponible | Disponibilidad medida por el uptime de GitHub Actions (cada 3 h) y, si se activa, un monitor externo gratuito | ≥ 99,5 % mensual | `.github/workflows/uptime.yml` | Mensual | Dirección |
 | O-6 | Denuncias atendidas rápido | Denuncias de abuso resueltas (suspender o descartar) en ≤ 48 h | ≥ 95 % | Vista Denuncias del admin | Mensual | Dirección |
 | O-7 | Cada cambio pasa por las pruebas | Despliegues a producción con CI verde | 100 % | GitHub Actions + historial de despliegues de Railway | Trimestral | Desarrollo |
 | O-8 | Plan de tratamiento cumplido | Acciones de SGSI-05 §3 cerradas en su fecha | ≥ 80 % | Tabla de SGSI-05 | Trimestral | Dirección |

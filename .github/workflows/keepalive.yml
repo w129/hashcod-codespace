@@ -1,8 +1,7 @@
 name: keepalive-railway
 on:
-  schedule:
-    # Cada 10 min (GitHub puede retrasar crons en repos free)
-    - cron: '*/10 * * * *'
+  # Antes cada 10 min: junto con uptime.yml agotaba los minutos gratis de Actions. Railway no duerme el servicio
+  # y uptime.yml ya vigila la producción, así que este queda solo para lanzarlo a mano.
   workflow_dispatch:
 permissions:
   contents: read

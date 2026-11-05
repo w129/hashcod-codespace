@@ -1,13 +1,13 @@
 name: Build Hashcod Codespace Desktop
 
 on:
+  # El instalador de Windows (2x en minutos de Actions) se construye al publicar una versión (etiqueta v*) o a mano.
   workflow_dispatch:
+  schedule:
+    - cron: '29 7 * * 1'   # weekly refresh of the stable installer
   push:
-    branches:
-      - main
-  pull_request:
-    branches:
-      - main
+    tags:
+      - 'v*'
 
 permissions:
   contents: write
@@ -456,7 +456,8 @@ jobs:
           retention-days: 3   # every push builds one; releases are published separately (next step)
 
       - name: Publish stable desktop download
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        # A version tag, the weekly build or a manual run from main refresh the stable download (not every push: Actions minutes).
+        if: startsWith(github.ref, 'refs/tags/v') || ((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main')
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}

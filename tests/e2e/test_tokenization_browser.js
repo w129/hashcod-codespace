@@ -1,4 +1,5 @@
-const assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path');
+const assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
+const PROMPT = 'Un contrato claro para alquilar un local', PROMPT_HASH = crypto.createHash('sha512').update(PROMPT).digest('hex');
 const { chromium } = require('playwright');
 (async()=>{
  const browser=await chromium.launch({headless:true});
@@ -6,7 +7,7 @@ const { chromium } = require('playwright');
   for(const width of [1280,390]) {
    const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'}),page=await context.newPage();
    const now=Math.floor(Date.now()/1000),file={id:'fv_browser123',name:'Contrato de prueba.pdf',size:1200,type:'application/pdf',priceUsdCents:1250};
-   let status='pending';
+   let status='pending',submitBody=null;
    await page.route('https://app.test/**',async route=>{
     const url=route.request().url();
     if(url==='https://app.test/')return route.fulfill({contentType:'text/html',body:`<body data-hashcod-period-days="10" data-hashcod-period-expires-at="${now+864000}" data-hashcod-period-now="${now}"><main><div id="d5CenterEmptyStateMount"></div></main><footer></footer></body>`});
@@ -19,7 +20,8 @@ const { chromium } = require('playwright');
      if(body.action==='logout')return route.fulfill({json:{ok:true}});
      if(body.action==='auth')return route.fulfill({json:{ok:true,expiresAt:now+900}});
      if(body.action==='update'){assert.equal(body.expectedStatus,status);status=body.status;return route.fulfill({json:{ok:true,request:{id:body.id,status}}});}
-     if(body.action==='list')return route.fulfill({json:{ok:true,hasMore:false,requests:[{...file,id:'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',status,name:'Contrato de prueba.pdf',mime:'application/pdf',phone:'+1 809 555 1234',email:'fixture@example.test',createdAt:new Date().toISOString(),fileAvailable:true}]}});
+     if(body.action==='list')return route.fulfill({json:{ok:true,hasMore:false,requests:[{...file,aiProvenance:{aiUse:'generated',generator:'Modelo de prueba',promptDigest:{alg:'SHA-512',value:PROMPT_HASH}},id:'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',status,name:'Contrato de prueba.pdf',mime:'application/pdf',phone:'+1 809 555 1234',email:'fixture@example.test',createdAt:new Date().toISOString(),fileAvailable:true}]}});
+     if(body.action==='submit')submitBody=body;
      return route.fulfill({json:{ok:true,request:{id:'fixture-request',status:'pending'}}});
     }
     return route.fulfill({json:{ok:true}});
@@ -31,7 +33,14 @@ const { chromium } = require('playwright');
    await page.locator('.htk-send').click();await page.locator('#htk-phone').fill('+1 809 555 1234');await page.locator('#htk-email').fill('fixture@example.test');await page.locator('#htk-code').fill('chosen-code');
    const out=process.env.HASHCOD_TOKENIZATION_SCREENSHOT_DIR;
    if(out){fs.mkdirSync(out,{recursive:true});await page.screenshot({path:path.join(out,`tokenization-form-${width}.png`)});}
+   // Optional AI provenance: the prompt is hashed in the browser, only its SHA-512 is sent with the request.
+   await page.locator('.htk-ai summary').click();await page.locator('#htk-ai-use').selectOption('generated');
+   await page.locator('#htk-ai-generator').fill('Modelo de prueba');await page.locator('#htk-ai-prompt').fill(PROMPT);
+   await page.locator('.htk-ai small').filter({hasText:PROMPT_HASH.slice(0,24)}).waitFor();
+   if(out)await page.screenshot({path:path.join(out,`tokenization-form-ai-${width}.png`),fullPage:true});
    await page.getByRole('button',{name:'Enviar solicitud',exact:true}).click();await page.locator('.htk-notice').waitFor();
+   assert.deepEqual(submitBody.aiProvenance,{aiUse:'generated',generator:'Modelo de prueba',humanContribution:'',promptSha512:PROMPT_HASH},'provenance travels with the request');
+   assert(!JSON.stringify(submitBody).includes('alquilar'),'the prompt text never leaves the browser');
    // Accounts only send requests: the private requests area is not reachable from the platform any more.
    assert.equal(await page.getByRole('button',{name:/Área de solicitudes/}).count(),0,'no requests-area button in an account');
    assert.equal(await page.locator('#htk-admin-key').count(),0);
@@ -61,6 +70,7 @@ const { chromium } = require('playwright');
    if(out)await page.screenshot({path:path.join(out,`tokenization-requests-${width}.png`)});
    assert.equal(await page.locator('.htk-records-table td').first().evaluate(n=>getComputedStyle(n).fontSize),'13px');
    assert(await page.locator('.htk-records-table').textContent().then(s=>s.includes('fixture@example.test')));
+   await page.locator('.htk-ai-line').filter({hasText:'IA: Generado con IA · Modelo de prueba · prompt '+PROMPT_HASH.slice(0,12)}).waitFor();
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Page overflows horizontally');
    assert(await page.locator('.htk-scroll').evaluate(n=>n.scrollWidth<=n.clientWidth),'Records overflow horizontally');
    if(out)await page.screenshot({path:path.join(out,`tokenization-admin-${width}.png`),fullPage:true});

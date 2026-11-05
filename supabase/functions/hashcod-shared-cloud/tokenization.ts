@@ -1,5 +1,5 @@
 import { sql, json, fail, mac, equal, rate, code, fileId, ticket, openTicket } from './core.ts';
-import { contact, adminKey, statusUpdate } from './tokenization-validation.ts';
+import { contact, adminKey, statusUpdate, aiProvenance } from './tokenization-validation.ts';
 import { requirePro } from './subscription.ts';
 
 export async function activePeriod(value: unknown) {
@@ -20,7 +20,7 @@ export async function tokenization(action: string, request: Request, body: any) 
   const period = await activePeriod(body.token);
   if (action === 'submit') {
     await requirePro(period);
-    const id = fileId(body.id), supplied = code(body.code), details = contact(body);
+    const id = fileId(body.id), supplied = code(body.code), details = contact(body), provenance = aiProvenance(body);
     await rate('tokenization-submit|' + period, 10);
     await rate('tokenization-file|' + id, 8);
     const rows = await sql`select id, name, mime, size, price_usd_cents, code_hash from hashcod_shared.files where id = ${id} and status = 'ready'`;
@@ -36,6 +36,19 @@ export async function tokenization(action: string, request: Request, body: any) 
       const used = await tx`select count(*)::integer as total from hashcod_shared.tokenization_requests
         where period_id=${period} and created_at >= date_trunc('month',now() at time zone 'UTC') at time zone 'UTC'`;
       if (Number(used[0].total)>=25) fail(429, 'Has alcanzado las 25 solicitudes de este mes.');
+      if (provenance) {
+        // The ai_provenance column arrives with migration 20261105120000; until it is applied the request is still
+        // saved (without provenance) instead of failing. A savepoint keeps the transaction usable after the error.
+        try {
+          return await tx.savepoint(sp => sp`insert into hashcod_shared.tokenization_requests
+          (period_id, file_id, file_name, mime, size, price_usd_cents, phone, email, ai_provenance)
+          values (${period}, ${id}, ${file.name}, ${file.mime}, ${file.size}, ${file.price_usd_cents}, ${details.phone}, ${details.email}, ${sql.json(provenance)})
+          on conflict (period_id, file_id) do nothing returning id, status, created_at`);
+        } catch (error) {
+          if ((error as { code?: string })?.code !== '42703') throw error;
+          console.warn('tokenization: ai_provenance column missing, request saved without it');
+        }
+      }
       return await tx`insert into hashcod_shared.tokenization_requests
       (period_id, file_id, file_name, mime, size, price_usd_cents, phone, email)
       values (${period}, ${id}, ${file.name}, ${file.mime}, ${file.size}, ${file.price_usd_cents}, ${details.phone}, ${details.email})
@@ -80,12 +93,13 @@ export async function tokenization(action: string, request: Request, body: any) 
     await rate('tokenization-list|' + period, 90);
     const offset = Number.isInteger(body.offset) && body.offset >= 0 && body.offset <= 100000 ? body.offset : 0;
     const rows = await sql`select r.id, r.file_id, r.file_name, r.mime, r.size, r.price_usd_cents, r.phone, r.email, r.status, r.created_at,
+      to_jsonb(r)->'ai_provenance' as ai_provenance,
       coalesce(f.status = 'ready', false) as file_available,
       (select c.id from hashcod_shared.certificates c where c.request_id=r.id and c.revoked_at is null order by c.created_at desc limit 1) as certificate_id
       from hashcod_shared.tokenization_requests r left join hashcod_shared.files f on f.id = r.file_id
       order by r.created_at desc, r.id desc limit 51 offset ${offset}`;
     return json({ ok: true, hasMore: rows.length > 50, requests: rows.slice(0, 50).map(row => ({ id: row.id, fileId: row.file_id, name: row.file_name, mime: row.mime,
-      size: Number(row.size), priceUsdCents: row.price_usd_cents == null ? null : Number(row.price_usd_cents), phone: row.phone, email: row.email, status: row.status, createdAt: row.created_at, fileAvailable: row.file_available, certificateId:row.certificate_id })) });
+      size: Number(row.size), priceUsdCents: row.price_usd_cents == null ? null : Number(row.price_usd_cents), phone: row.phone, email: row.email, status: row.status, createdAt: row.created_at, fileAvailable: row.file_available, certificateId:row.certificate_id, aiProvenance: row.ai_provenance ?? null })) });
   }
   fail(400, 'Unsupported action.');
 }

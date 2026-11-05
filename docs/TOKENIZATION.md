@@ -109,3 +109,19 @@ relevant DPA version. Keep provider locations and stated safeguards consistent
 with the active infrastructure when updating it. The common PHP source is
 packaged for desktop, and policy-route checks run against both web routers and
 the Windows PHP runtime.
+
+## Procedencia de IA en la solicitud (2026-11-05)
+
+Al enviar la solicitud desde Files, la persona puede abrir **«¿Se creó con IA?»** (opcional) y declarar el uso
+(asistido/generado), el modelo o herramienta, su aporte y el prompt. **El prompt no sale del navegador**: solo viaja su
+SHA-512. PHP reenvía únicamente las claves conocidas (`aiUse`, `generator`, `humanContribution`, `promptSha512`, ≤ 2 KB)
+y la función Edge las valida otra vez (`aiProvenance()` en `tokenization-validation.ts`) antes de guardarlas en
+`tokenization_requests.ai_provenance` (jsonb, ≤ 2048 bytes, RLS sin cambios). El panel del admin las muestra bajo el
+archivo («IA: Generado con IA · modelo · prompt …»), listas para emitir la constancia con procedencia; la vista
+`mine` de la cuenta no cambia.
+
+**Despliegue (orden libre):** aplicar `supabase/migrations/20261105120000_tokenization_ai_provenance.sql` y
+redesplegar la función (`npx supabase functions deploy hashcod-shared-cloud --project-ref azzzmfwoqcbvsfjvmqyz --no-verify-jwt`).
+Si la función llega antes que la migración, la solicitud se guarda igual, sin la procedencia (savepoint + reintento
+ante `42703`); la lista lee la columna con `to_jsonb(r)->'ai_provenance'`, que da `null` si aún no existe.
+Pruebas: `test_tokenization_edge.js`, `test_tokenization_proxy.js`, `test_tokenization_ui.js`, `test_tokenization_browser.js`.

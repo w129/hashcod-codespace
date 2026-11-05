@@ -4,7 +4,7 @@ const esbuild = require('../../center-empty-state-build/node_modules/esbuild');
 const root = path.resolve(__dirname, '../../supabase/functions/hashcod-shared-cloud');
 const period = '12345678-1234-1234-1234-123456789abc';
 const mac = async value => crypto.createHmac('sha256', 'only-a-test-secret').update(value).digest('hex');
-let active = true, revision = 'test-revision', saved = null, inserts = 0; const mineQueries = [];
+let active = true, revision = 'test-revision', saved = null, inserts = 0, provenanceColumn = true; const mineQueries = [];
 const key = 'only-a-test-administrator-key';
 const core = {
   fail: (status, message) => { throw Object.assign(Error(message), { status }); }, json: data => Response.json(data),
@@ -25,6 +25,11 @@ const core = {
       if (!saved || saved.id !== values[1] || saved.status !== values[2]) return [];
       saved = { ...saved, status: values[0], updated_at: new Date().toISOString() }; return [saved];
     }
+    if (query.startsWith('insert') && query.includes('ai_provenance')) {
+      if (!provenanceColumn) throw Object.assign(new Error('column "ai_provenance" does not exist'), { code: '42703' });
+      if (saved) return [];
+      inserts++; saved = {id:'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',file_id:values[1],file_name:values[2],mime:values[3],size:values[4],price_usd_cents:values[5],phone:values[6],email:values[7],ai_provenance:values[8].json,status:'pending',created_at:'2026-10-07T00:00:00Z',file_available:true}; return [saved];
+    }
     if (query.startsWith('insert')) {
       if (saved) return [];
       inserts++; saved = {id:'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',file_id:values[1],file_name:values[2],mime:values[3],size:values[4],price_usd_cents:values[5],phone:values[6],email:values[7],status:'pending',created_at:'2026-10-07T00:00:00Z',file_available:true}; return [saved];
@@ -32,7 +37,7 @@ const core = {
     return saved ? [saved] : [];
   }
 };
-core.sql.begin=fn=>fn(core.sql);
+core.sql.begin=fn=>fn(core.sql); core.sql.savepoint=fn=>fn(core.sql); core.sql.json=value=>({json:value});
 function load(name) {
   const module = { exports: {} };
   const source = esbuild.transformSync(fs.readFileSync(path.join(root,name),'utf8'), {loader:'ts',format:'cjs'}).code;
@@ -76,5 +81,22 @@ function load(name) {
  revision='rotated';await assert.rejects(tokenization('list',request,{token,adminTicket:auth.adminTicket}),e=>e.status===403);
  await assert.rejects(tokenization('update',request,change),e=>e.status===403);
  active=false;await assert.rejects(tokenization('list',request,{token,adminTicket:auth.adminTicket}),e=>e.status===403);
- console.log('Tokenization Edge: period, code, contacts, canonical metadata, idempotency, private list, expiry and rotation OK');
+ // AI provenance with the request: validated, stored privately, shown in the admin list; tolerant of a missing column
+ revision='test-revision';active=true;saved=null;inserts=0;
+ const prompt=crypto.createHash('sha512').update('un prompt').digest('hex');
+ const declared={aiUse:'generated',generator:' Modelo X ',promptSha512:prompt.toUpperCase(),humanContribution:'Edición'};
+ for(const invalid of [{aiUse:'robot'},{aiUse:'generated',promptSha512:'abc'},{aiUse:'generated',generator:'x'.repeat(121)},[]]) await assert.rejects(tokenization('submit',request,{...body,aiProvenance:invalid}),e=>e.status===400);
+ assert.equal(inserts,0,'invalid provenance stores nothing');
+ provenanceColumn=false;await tokenization('submit',request,{...body,aiProvenance:declared});
+ assert.equal(inserts,1,'without the migration the request is still saved');assert.equal(saved.ai_provenance,undefined);
+ provenanceColumn=true;saved=null;
+ await tokenization('submit',request,{...body,aiProvenance:declared});
+ assert.deepEqual(JSON.parse(JSON.stringify(saved.ai_provenance)),{aiUse:'generated',generator:'Modelo X',humanContribution:'Edición',promptDigest:{alg:'SHA-512',value:prompt}},'provenance is cleaned before storing');
+ saved=null;await tokenization('submit',request,{...body,aiProvenance:{aiUse:'none',generator:'ignored'}});assert.equal(saved.ai_provenance,undefined,'no AI used: nothing extra stored');
+ saved={...saved,ai_provenance:{aiUse:'assisted',generator:'Modelo X'}};
+ const auth2=await(await tokenization('auth',request,{token,key})).json();
+ const listed=await(await tokenization('list',request,{token,adminTicket:auth2.adminTicket})).json();
+ assert.deepEqual(JSON.parse(JSON.stringify(listed.requests[0].aiProvenance)),{aiUse:'assisted',generator:'Modelo X'},'the admin list returns the declared provenance');
+ const mineAi=JSON.stringify(await(await tokenization('mine',request,{token})).json());assert(!mineAi.includes('Modelo X'),'the own-request view stays minimal');
+ console.log('Tokenization Edge: period, code, contacts, canonical metadata, idempotency, private list, expiry, rotation and AI provenance OK');
 })().catch(e=>{console.error(e);process.exitCode=1});

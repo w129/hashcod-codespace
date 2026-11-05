@@ -41,7 +41,7 @@ de lo que ya existe.
 | 3 | **Credenciales de contenido (C2PA)** incrustadas en imágenes/PDF emitidos | Alto para medios y agencias | Alto | Formato complejo; empezar por un manifiesto lateral |
 | 4 | **Claves de API por integrador** con cuotas propias para la API por lotes — **hecho** | Medio-alto para empresas | Bajo-medio | Gestión de secretos |
 | 5 | **Registro público de transparencia** (cabeza del libro firmada y publicada a diario) — **hecho** (`/transparencia`) | Medio | Bajo | Ninguno relevante |
-| 6 | **SDK mínimo** (npm/pip) que verifique JSON-LD + firma de webhooks | Medio | Medio | Mantenimiento |
+| 6 | **SDK mínimo** (npm/pip) que verifique JSON-LD + firma de webhooks — **hecho** (`sdk/`, descarga en `/sdk/…`) | Medio | Medio | Mantenimiento |
 
 Riesgos generales: la llave del emisor vive en el servidor (no HSM); el CI de GitHub está limitado a los minutos
 gratis (ya reducido); la cola de webhooks depende del volumen persistente.

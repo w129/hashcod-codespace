@@ -151,6 +151,8 @@ const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1
     assert((await call('/verify/HC-2026-999999', {}, false, false)).status === 404, 'unknown constancia: 404');
     r = await call('/.well-known/did.json', {}, false, false); const did = await r.json();
     assert(r.ok && did.id === 'did:web:hashcodcodespace.dev' && did.assertionMethod.length === 1 && r.headers.get('access-control-allow-origin') === '*', 'did.json is public');
+    const sdkCheck = require(path.join(root, 'sdk/js')).verifyCredential(ldDoc, did);
+    assert(sdkCheck.ok && sdkCheck.fingerprint === sealed.fingerprint, 'the published SDK verifies the issued constancia against did.json');
     assert((await call(`/api/constancia/file/${sealed.number}.pdf`, {}, false, false)).status !== 200, 'tool files are not public');
     // CLI (after a pause: the checks above use most of the 40-requests-per-10-s API burst allowed per IP)
     await sleep(10500);

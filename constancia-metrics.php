@@ -6,7 +6,7 @@ declare(strict_types=1);
  */
 require_once __DIR__ . '/constancia-lib.php';
 
-const CONSTANCIA_HIT_KINDS = ['verify_page' => 'Página /verify', 'batch_page' => 'Página Verificar lote', 'batch_api' => 'API por lotes (constancias)'];
+const CONSTANCIA_HIT_KINDS = ['verify_page' => 'Página /verify', 'batch_page' => 'Página Verificar lote', 'batch_api' => 'API por lotes (constancias)', 'manifest_page' => 'Página Comprobar credencial de contenido'];
 
 function constanciaHitsSchema(PDO $pdo): void {
     static $done = [];

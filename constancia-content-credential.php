@@ -137,7 +137,7 @@ function constanciaContentCredentialBlock(array $view): string {
         . '<li><span>Contenido</span><div><b>' . ($files ? $files . ' archivos (lote)' : '1 archivo') . '</b><small>' . ($files ? 'Cada uno con su SHA-512 y la raíz Merkle.' : 'Identificado por su SHA-512.') . ' Sin datos del titular.</small></div></li>'
         . '</ol>'
         . '<p class="cv-cc-actions"><a class="cv-download" href="/api/constancia/public/' . $n . '.content-credential.json" download>Descargar manifiesto</a>'
-        . '<small>Compruébalo sin esta plataforma: <code>hashcod-constancia --file ' . $n . '.content-credential.json --did did.json</code> · <a href="/integraciones#sdk">SDK</a></small></p>'
+        . '<small>Compruébalo sin esta plataforma: <code>hashcod-constancia --file ' . $n . '.content-credential.json --did did.json</code> · <a href="/integraciones#sdk">SDK</a> · <a href="/verificar-manifiesto">Comprobar en el navegador</a></small></p>'
         . '<p class="cv-cc-pdf"><b>También va dentro del PDF de la constancia</b>, como adjunto <code>' . $n . '.content-credential.json</code> junto al paquete <code>' . $n . '.cod</code>: quien solo tenga el PDF lo extrae con <code>pdfdetach -saveall</code> (o el panel de adjuntos de su lector) y lo verifica igual.</p>'
         . '</section>';
 }

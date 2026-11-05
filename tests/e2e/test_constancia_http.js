@@ -175,6 +175,18 @@ const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1
     assert(fromPdf.equals(ccBytes), 'the embedded manifest is byte-identical to the download');
     assert(require(path.join(root, 'sdk/js')).verifyCredential(JSON.parse(fromPdf.toString('utf8')), did).ok, 'and verifies with the SDK after extracting it from the PDF');
     assert(page.includes('También va dentro del PDF de la constancia') && page.includes('pdfdetach'), 'the verify page says the manifest is inside the PDF');
+    // the in-browser checker (/verificar-manifiesto) core, run under Node: finds the manifest inside the PDF and verifies it
+    const manifestCore = require(path.join(root, 'components/constancia-manifest.js'));
+    const readPdf = await manifestCore.readManifest(new Uint8Array(fs.readFileSync(path.join(tmp, 'c.pdf'))));
+    assert(readPdf.from === 'pdf' && manifestCore.jcs(readPdf.credential) === ccBytes.toString('utf8'), 'the browser checker extracts the exact manifest from the PDF');
+    assert((await manifestCore.verifyCredential(readPdf.credential, did)).ok, 'and verifies its signature against did.json');
+    const forged = JSON.parse(ccBytes.toString('utf8')); forged.credentialSubject.content.digitalSourceType = forged.credentialSubject.content.digitalSourceType.replace('compositeWithTrainedAlgorithmicMedia', 'digitalCreation');
+    assert.equal((await manifestCore.verifyCredential(forged, did)).reason, 'signature_mismatch', 'a manifest edited to hide the AI use fails');
+    await assert.rejects(manifestCore.readManifest(new Uint8Array(Buffer.from('{"hola":1}'))), /no es una credencial de contenido/, 'other JSON is refused with a clear message');
+    const rfcPk = Buffer.from('d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a', 'hex'), rfcSig = Buffer.from('e5564300c360ac729086e2cc806e828a84877f1eb8e5d974d873e065224901555fb8821590a33bacc61e39701cf9b46bd25bf5f0595bbe24655141438e7a100b', 'hex');
+    assert(await manifestCore.ed25519Fallback(new Uint8Array(rfcPk), new Uint8Array(0), new Uint8Array(rfcSig)) && !(await manifestCore.ed25519Fallback(new Uint8Array(rfcPk), new Uint8Array([1]), new Uint8Array(rfcSig))), 'the BigInt Ed25519 fallback passes the RFC 8032 vector');
+    r = await call('/verificar-manifiesto', {}, false, false); const mPage = await r.text();
+    assert(r.ok && /default-src 'none'/.test(r.headers.get('content-security-policy')) && mPage.includes('id="cvm-drop"') && mPage.includes('/components/constancia-manifest.js') && !mPage.includes('http://'), 'the checker page: strict CSP, https only');
     assert(page.includes(`/api/constancia/public/${sealed.number}.content-credential.json`), 'the verify page offers it');
     assert(page.includes('id="cv-cc"') && page.includes('Asistido por IA') && page.includes('Modelo &lt;de&gt; prueba') && page.includes('href="https://hashcodcodespace.dev/vocab/digital-source-type#compositeWithTrainedAlgorithmicMedia"') && !page.includes('http://cv.iptc'), 'the verify page explains the content credential in Spanish, https only');
     const vocab = await (await call('/vocab/digital-source-type', {}, false, false)).json();

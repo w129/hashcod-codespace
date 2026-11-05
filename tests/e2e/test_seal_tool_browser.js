@@ -356,6 +356,39 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
       if (scheme === 'dark') await cp.screenshot({ path: path.join(shots, `verify-${width}-dark.png`), fullPage: true });
       await cp.close();
     }
+    // /verificar-manifiesto: drop the constancia PDF (manifest extracted in the browser), then the original file
+    const pdfRes = await fetch(`${target}api/constancia/file/${number}.pdf`, { headers: { Cookie: `__Host-hashcod_admin_ticket=${adminTicket}`, 'X-L8-Render-CF-IP': ADMIN_IP } });
+    const constanciaPdf = Buffer.from(await pdfRes.arrayBuffer());
+    assert(pdfRes.ok && constanciaPdf.subarray(0, 5).toString() === '%PDF-', 'the admin downloads the constancia PDF');
+    const manifestJson = JSON.parse(Buffer.from(await (await fetch(`${target}api/constancia/public/${number}.content-credential.json`)).arrayBuffer()).toString('utf8'));
+    for (const [width, scheme] of [[390, 'dark'], [1280, 'light']]) {
+      const mp = await browser.newPage({ viewport: { width, height: 900 }, colorScheme: scheme });
+      const pageErrors = []; mp.on('pageerror', e => pageErrors.push(e.message));
+      await mp.goto(target + 'verificar-manifiesto');
+      await mp.locator('.cvm-empty').waitFor();
+      if (scheme === 'dark') await mp.screenshot({ path: path.join(shots, `manifiesto-${width}-${scheme}-vacio.png`), fullPage: true });
+      await mp.setInputFiles('#cvm-file', { name: `${number}.pdf`, mimeType: 'application/pdf', buffer: constanciaPdf });
+      await mp.locator('#cvm-status.ok').waitFor({ timeout: 20000 });
+      const card = await mp.locator('#cvm-card').innerText();
+      assert(card.includes('Generador de prueba 2') && card.includes(number) && (await mp.locator('#cvm-result').innerText()).includes('Leída del PDF'), 'the manifest is read from the PDF and explained');
+      assert.equal(await mp.locator('#cvm-result .cv-checks li.ok').count(), 3, 'signature, issuer and constancia state pass; the original file is still optional');
+      await mp.setInputFiles('#cvm-orig', { name: 'nota.txt', mimeType: 'text/plain', buffer: Buffer.from('contenido visible del activo') });
+      await mp.waitForFunction(() => document.getElementById('cvm-status').textContent.includes('el archivo coincide'));
+      assert.equal(await mp.locator('#cvm-result .cv-checks li.ok').count(), 4, 'the original file matches its SHA-512 in the manifest');
+      if (width === 390) await mp.screenshot({ path: path.join(shots, `manifiesto-${width}-${scheme}.png`), fullPage: true });
+      await mp.setInputFiles('#cvm-orig', { name: 'otro.txt', mimeType: 'text/plain', buffer: Buffer.from('otro contenido') });
+      await mp.waitForFunction(() => document.getElementById('cvm-status').textContent.includes('NO es el de esta credencial'));
+      const forged = JSON.parse(JSON.stringify(manifestJson)); forged.credentialSubject.actions[0].softwareAgent = 'Otro modelo';
+      await mp.setInputFiles('#cvm-file', { name: 'falso.content-credential.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(forged)) });
+      await mp.waitForFunction(() => document.getElementById('cvm-status').textContent.includes('NO es válida'));
+      await mp.setInputFiles('#cvm-file', { name: 'otro.json', mimeType: 'application/json', buffer: Buffer.from('{"a":1}') });
+      await mp.waitForFunction(() => document.getElementById('cvm-status').textContent.includes('no es una credencial de contenido'));
+      assert.equal(await mp.locator('.cvm-empty').count(), 1, 'an unusable file brings back the empty state with the error above');
+      if (width === 390) await mp.screenshot({ path: path.join(shots, `manifiesto-${width}-${scheme}-error.png`), fullPage: true });
+      assert.equal(await mp.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, `no horizontal scroll at ${width}px`);
+      assert.deepEqual(pageErrors, []);
+      await mp.close();
+    }
     console.log('Seal tool: OK (admin seals and destines; account sees only its approved constancias)');
   } catch (e) { console.error(e); process.exitCode = 1; }
   finally { await browser.close(); tsa.kill(); app.kill(); fs.rmSync(tmp, { recursive: true, force: true }); }

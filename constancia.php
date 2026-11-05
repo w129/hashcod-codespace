@@ -518,8 +518,10 @@ const CONSTANCIA_PDF_RENDER_VERSION = 'v2';
 function constanciaStoredPdf(array $row): string {
     $dir = constanciaDataDir() . '/pdf';
     if (!is_dir($dir)) @mkdir($dir, 0700, true);
-    // .v2: since the content credential is embedded; PDFs cached by the previous renderer stay on disk untouched
-    $file = $dir . '/' . $row['number'] . '.' . CONSTANCIA_PDF_RENDER_VERSION . '.pdf';
+    // .v2: since the content credential is embedded; PDFs cached by the previous renderer stay on disk untouched.
+    // The fingerprint is part of the name: if the database is ever recreated and a number is reused, a PDF cached for
+    // the earlier constancia with that number is never served for the new one.
+    $file = $dir . '/' . $row['number'] . '.' . CONSTANCIA_PDF_RENDER_VERSION . '.' . substr((string)$row['fingerprint'], 0, 16) . '.pdf';
     if (is_file($file)) return (string)file_get_contents($file);
     $pdf = constanciaRenderPdf($row);
     file_put_contents($file, $pdf, LOCK_EX);

@@ -94,6 +94,14 @@ const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1
     assert(page.includes('vigente') && page.includes('Acme SRL') && page.includes('<svg') && page.includes('id="cv-drop"') && page.includes(`hcod verify ${sealed.number}`), 'verify page: state, holder, seal, drop zone and CLI hint');
     assert(page.includes('Procedencia de IA') && page.includes('Modelo &lt;de&gt; prueba') && page.includes(`data-prompt="${form.aiProvenance.promptSha512}"`) && page.includes('id="cv-prompt-text"'), 'verify page shows the signed AI provenance, escaped, with the prompt check');
     assert.equal(pub.aiProvenance?.promptDigest?.value, form.aiProvenance.promptSha512, 'public JSON carries the AI provenance');
+    // portable provenance: the signed credential, byte-identical (its SHA-512 is the constancia fingerprint)
+    r = await call(`/api/constancia/public/${sealed.number}.jsonld`, {}, false, false);
+    const ld = Buffer.from(await r.arrayBuffer());
+    assert(r.ok && /application\/vc\+ld\+json/.test(r.headers.get('content-type')) && /attachment; filename="HC-\d{4}-\d{6}\.credential\.jsonld"/.test(r.headers.get('content-disposition')), 'JSON-LD download headers');
+    assert.equal(crypto.createHash('sha512').update(ld).digest('hex'), sealed.fingerprint, 'the JSON-LD is exactly the signed credential');
+    const ldDoc = JSON.parse(ld.toString('utf8'));
+    assert(ldDoc['@context'] && ldDoc.proof?.cryptosuite === 'eddsa-jcs-2022' && ldDoc.credentialSubject.declaration.aiProvenance.generator === 'Modelo <de> prueba', 'it carries context, proof and AI provenance');
+    assert(page.includes(`/api/constancia/public/${sealed.number}.jsonld`) && page.includes('Cómo verificarlo sin esta plataforma') && page.includes('/.well-known/did.json'), 'verify page offers the download and the offline steps');
     assert((await call('/verify/HC-2026-999999', {}, false, false)).status === 404, 'unknown constancia: 404');
     r = await call('/.well-known/did.json', {}, false, false); const did = await r.json();
     assert(r.ok && did.id === 'did:web:hashcodcodespace.dev' && did.assertionMethod.length === 1 && r.headers.get('access-control-allow-origin') === '*', 'did.json is public');
@@ -131,6 +139,8 @@ const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1
     // private visibility hides holder and asset
     r = await call('/api/constancia/seal', { method: 'POST', json: { ...form, visibility: 'private' } }); const priv = await r.json();
     const privPage = await (await call(`/verify/${priv.number}`, {}, false, false)).text();
+    assert.equal((await call(`/api/constancia/public/${priv.number}.jsonld`, {}, false, false)).status, 403, 'a private constancia has no public JSON-LD');
+    assert(!privPage.includes('.jsonld'), 'and its page offers no download');
     assert(!privPage.includes('Acme SRL') && !privPage.includes('Modelo X') && privPage.includes('Constancia privada'), 'private constancias hide holder and asset');
     assert((await call(`/api/constancia/public/${priv.number}.cod`, {}, false, false)).status === 403, 'private .cod is not public');
     console.log('Constancia HTTP: OK');

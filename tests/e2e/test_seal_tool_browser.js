@@ -100,6 +100,14 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
     await aiPage.waitForSelector('#cv-prompt-result.ok:has-text("nota.txt")');
     await aiPage.setInputFiles('#cv-file', { name: 'nota.txt', mimeType: 'text/plain', buffer: Buffer.from('contenido visible del activo') });
     await aiPage.waitForSelector('.cv-ai-file.match[data-path="nota.txt"]');
+    // portable provenance download and the offline verification steps
+    const [download] = await Promise.all([aiPage.waitForEvent('download'), aiPage.click('a.cv-download:not(.cv-download--ghost)')]);
+    assert.match(download.suggestedFilename(), /^HC-\d{4}-\d{6}\.credential\.jsonld$/);
+    const ldText = fs.readFileSync(await download.path(), 'utf8');
+    assert(JSON.parse(ldText).proof && ldText.includes('Generador de prueba 2'), 'the downloaded JSON-LD carries the proof and the AI provenance');
+    await aiPage.click('.cv-offline summary');
+    await aiPage.locator('.cv-offline ol li').nth(5).waitFor();
+    if (process.env.SEAL_SHOT_DIR) await aiPage.screenshot({ path: path.join(shots, 'seal-verify-offline.png'), fullPage: true });
     assert.equal(await aiPage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, 'no horizontal scroll at phone width');
     await aiPage.screenshot({ path: path.join(shots, 'seal-verify-ai.png'), fullPage: true });
     await aiPage.close();

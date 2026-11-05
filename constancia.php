@@ -15,6 +15,7 @@
  *   Public (no Pro period, no gate; router.php lets these through):
  *     GET  /api/constancia/public/{N}      verification result as JSON ( ?h=<32 hex> compares the QR fingerprint )
  *     GET  /api/constancia/public/{N}.cod  the .cod package (public constancias only)
+ *     GET  /api/constancia/public/{N}.jsonld  the signed W3C credential, byte-identical (public constancias only)
  *     GET  /verify/{N}                     verification page;  GET /.well-known/did.json   issuer DID document
  */
 require_once __DIR__ . '/constancia-lib.php';
@@ -154,10 +155,25 @@ function constanciaHandleApi($uri): bool {
         constanciaJson(['ok' => true] + $anchor);
         return true;
     }
-    if (preg_match('#^public/(HC-\d{4}-\d{6})(\.cod)?$#', $path, $m)) {
+    if (preg_match('#^public/(HC-\d{4}-\d{6})(\.cod|\.jsonld)?$#', $path, $m)) {
         if ($method !== 'GET') { constanciaJson(['ok' => false, 'error' => 'Método no permitido'], 405); return true; }
         $row = constanciaRowByNumber(constanciaDb(), $m[1]);
         if (!$row) { constanciaJson(['ok' => false, 'error' => 'Constancia no encontrada'], 404); return true; }
+        if (($m[2] ?? '') === '.jsonld') {
+            // Portable provenance: the signed credential exactly as signed (JCS bytes from the .cod), so anyone can
+            // check the eddsa-jcs-2022 proof against the issuer's did.json without this platform.
+            if ($row['visibility'] !== 'public') { constanciaJson(['ok' => false, 'error' => 'Constancia privada'], 403); return true; }
+            $files = constanciaReadCod((string)$row['cod']) ?? [];
+            $credential = (string)($files['credential.json'] ?? '');
+            if ($credential === '') { constanciaJson(['ok' => false, 'error' => 'Paquete incompleto'], 500); return true; }
+            header('Content-Type: application/vc+ld+json; charset=utf-8');
+            header('Content-Disposition: attachment; filename="' . $row['number'] . '.credential.jsonld"');
+            header('Content-Length: ' . strlen($credential));
+            header('Access-Control-Allow-Origin: *');
+            header('X-Content-Type-Options: nosniff');
+            echo $credential;
+            return true;
+        }
         if (!empty($m[2])) {
             if ($row['visibility'] !== 'public') { constanciaJson(['ok' => false, 'error' => 'Constancia privada'], 403); return true; }
             header('Content-Type: application/octet-stream');
@@ -318,7 +334,7 @@ function constanciaServePublic(string $uri): void {
     constanciaPageHeaders('text/html; charset=utf-8');
     $number = substr($uri, strlen('/verify/'));
     $row = preg_match('/^HC-\d{4}-\d{6}$/', $number) ? constanciaRowByNumber(constanciaDb(), $number) : null;
-    $head = '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Verificación de constancia</title><link rel="stylesheet" href="/components/constancia-verify.css?v=3"></head><body><main class="cv">';
+    $head = '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Verificación de constancia</title><link rel="stylesheet" href="/components/constancia-verify.css?v=4"></head><body><main class="cv">';
     if (!$row) {
         http_response_code(404);
         echo $head . '<p class="cv-domain" data-domain="' . $e(constanciaDomain()) . '">' . $e(constanciaDomain()) . '</p><h1>Constancia no encontrada</h1><p>No existe una constancia con ese número en este dominio.</p></main></body></html>';
@@ -367,7 +383,16 @@ function constanciaServePublic(string $uri): void {
             $out .= '</div>';
         }
         $out .= '<div class="cv-drop" id="cv-drop" tabindex="0"><p>Arrastra aquí el archivo del activo (o pulsa para elegirlo): su SHA-512 se calcula en tu navegador y no se sube.</p><input type="file" id="cv-file"><p id="cv-result" role="status"></p></div></section>';
-        $out .= '<p><a href="/api/constancia/public/' . $e($view['number']) . '.cod">Descargar paquete .cod</a></p>';
+        $n = $e($view['number']); $domain = $e($view['domain']);
+        $out .= '<p class="cv-downloads"><a class="cv-download" href="/api/constancia/public/' . $n . '.jsonld" download>Descargar procedencia (JSON-LD firmado)</a><a class="cv-download cv-download--ghost" href="/api/constancia/public/' . $n . '.cod" download>Descargar paquete .cod</a></p>';
+        $out .= '<details class="cv-offline"><summary>Cómo verificarlo sin esta plataforma</summary><ol>'
+            . '<li><b>Guarda la prueba.</b> El JSON-LD es la credencial W3C tal como se firmó (incluye la procedencia de IA); el <code>.cod</code> añade el sello de tiempo RFC 3161 y el libro.</li>'
+            . '<li><b>Clave del emisor.</b> Descarga <code>https://' . $domain . '/.well-known/did.json</code> (guárdalo: es la clave pública que firma).</li>'
+            . '<li><b>Firma.</b> Quita <code>proof</code>, canonicaliza con JCS (RFC 8785) y verifica la firma Ed25519 <code>eddsa-jcs-2022</code> (W3C Data Integrity) con la clave de <code>proof.verificationMethod</code>. Cualquier biblioteca de credenciales verificables lo hace.</li>'
+            . '<li><b>Archivo.</b> Calcula el SHA-512 del archivo y compáralo con <code>credentialSubject.asset.digest.value</code> (o con su hoja del manifiesto Merkle).</li>'
+            . '<li><b>Hora.</b> Dentro del <code>.cod</code>: <code>openssl ts -verify -in timestamp.tsr -digest &lt;huella&gt; -CAfile &lt;CA de la TSA&gt;</code>, donde la huella es el SHA-512 de la credencial firmada canonicalizada.</li>'
+            . '<li><b>Todo en un paso:</b> <code>hcod verify ' . $n . ' --cod ' . $n . '.cod --asset archivo --prompt prompt.txt</code> (código de salida 0 solo si todo pasa).</li>'
+            . '</ol></details>';
     } else {
         $out .= '<p class="cv-private">Constancia privada: solo se muestran estado, sello y comprobaciones.</p>';
     }

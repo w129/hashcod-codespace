@@ -138,3 +138,11 @@ ordenado por ruta; solo rutas del manifiesto; las entradas vacías se descartan;
 - `hcod verify --prompt` acepta también el prompt de cualquier archivo del lote e indica cuál; imprime la lista.
 - PDF: una línea de resumen («N archivos con procedencia propia firmada (ver en línea)»); con muchas filas el número
   y el comando CLI comparten fila para que el texto no invada el QR ni el sello.
+
+## Procedencia portable (2026-11-05)
+
+`GET /api/constancia/public/{N}.jsonld` (solo constancias públicas) entrega la **credencial W3C firmada, byte a byte**
+(`credential.json` del `.cod`, ya en JCS): su SHA-512 es la huella de la constancia y lleva `@context`, `proof`
+(`eddsa-jcs-2022`) y la procedencia de IA. `Content-Type: application/vc+ld+json`, CORS abierto. La página `/verify/…`
+ofrece «Descargar procedencia (JSON-LD firmado)» y «Descargar paquete .cod», y un desplegable **«Cómo verificarlo sin
+esta plataforma»** (did.json, firma JCS/Ed25519, SHA-512 del archivo, `openssl ts -verify`, `hcod verify --cod`).

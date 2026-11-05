@@ -10,8 +10,8 @@ const fmt = n => Number(n || 0).toLocaleString('es');
 const monthLabel = key => { const [y, m] = key.split('-'); return `${MONTHS[Number(m) - 1]} ${y.slice(2)}`; };
 const dayLabel = key => { const [, m, d] = key.split('-'); return `${Number(d)} ${MONTHS[Number(m) - 1]}`; };
 
-// durations in plain Spanish: «36 h», «2,5 días»
-const duration = sec => { if (sec == null) return '—'; const h = sec / 3600; return h < 48 ? `${h < 10 ? h.toLocaleString('es', { maximumFractionDigits: 1 }) : Math.round(h)} h` : `${(h / 24).toLocaleString('es', { maximumFractionDigits: 1 })} días`; };
+// durations in plain Spanish: «< 1 min», «25 min», «36 h», «2,5 días»
+const duration = sec => { if (sec == null) return '—'; if (sec < 60) return '< 1 min'; if (sec < 3600) return `${Math.round(sec / 60)} min`; const h = sec / 3600; return h < 48 ? `${h < 10 ? h.toLocaleString('es', { maximumFractionDigits: 1 }) : Math.round(h)} h` : `${(h / 24).toLocaleString('es', { maximumFractionDigits: 1 })} días`; };
 
 function niceMax(v) { if (v <= 4) return 4; const p = 10 ** Math.floor(Math.log10(v)); const n = v / p; return (n <= 2 ? 2 : n <= 5 ? 5 : 10) * p; }
 

@@ -411,9 +411,14 @@ function constanciaServePublic(string $uri): void {
     }
     $e = fn($v) => htmlspecialchars((string)$v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     constanciaPageHeaders('text/html; charset=utf-8');
+    if ($uri === '/integraciones') {
+        require_once __DIR__ . '/constancia-docs-page.php';
+        echo constanciaIntegrationsPage(constanciaDomain());
+        return;
+    }
     if ($uri === '/verificar-lote') {
         // Public batch check: files are hashed in the browser (never uploaded) and checked with verify-batch.
-        echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verificar lote de constancias</title><link rel="stylesheet" href="/components/constancia-verify.css?v=6"></head><body><main class="cv cv-batch">'
+        echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verificar lote de constancias</title><link rel="stylesheet" href="/components/constancia-verify.css?v=8"></head><body><main class="cv cv-batch">'
             . '<p class="cv-domain">Dominio verificado: <strong>' . $e(constanciaDomain()) . '</strong> <small>(comprueba que la barra de direcciones muestre este dominio)</small></p>'
             . '<h1>Verificar un lote de constancias</h1><p class="cv-lead">Arrastra los archivos y escribe el número de constancia de cada uno, o pega solo números. Los archivos <b>no se suben</b>: su SHA-512 se calcula en tu navegador.</p>'
             . '<div class="cv-drop" id="cvb-drop" tabindex="0" role="button" aria-label="Elegir archivos"><p><b>Elige o arrastra archivos</b><br><small>Si el nombre del archivo contiene el número (HC-AAAA-NNNNNN), se rellena solo.</small></p><input type="file" id="cvb-files" multiple></div>'
@@ -421,13 +426,13 @@ function constanciaServePublic(string $uri): void {
             . '<div id="cvb-list" class="cvb-list" aria-live="polite"></div>'
             . '<p class="cv-downloads"><button type="button" class="cv-download" id="cvb-run" disabled>Verificar</button><button type="button" class="cv-download cv-download--ghost" id="cvb-csv" disabled>Exportar CSV</button><button type="button" class="cv-download cv-download--ghost" id="cvb-clear">Vaciar</button></p>'
             . '<p id="cvb-status" class="cvb-status" role="status"></p><div id="cvb-results"></div>'
-            . '<p class="cv-cli">Para sistemas: <code>POST /api/constancia/public/verify-batch</code> (hasta 50 por consulta).</p>'
+            . '<p class="cv-cli">Para sistemas: <code>POST /api/constancia/public/verify-batch</code> (hasta 50 por consulta) · <a href="/integraciones">Guía de integración</a></p>'
             . '</main><script src="/components/sha512-stream.js?v=1"></script><script src="/components/constancia-batch.js?v=2"></script></body></html>';
         return;
     }
     $number = substr($uri, strlen('/verify/'));
     $row = preg_match('/^HC-\d{4}-\d{6}$/', $number) ? constanciaRowByNumber(constanciaDb(), $number) : null;
-    $head = '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Verificación de constancia</title><link rel="stylesheet" href="/components/constancia-verify.css?v=6"></head><body><main class="cv">';
+    $head = '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Verificación de constancia</title><link rel="stylesheet" href="/components/constancia-verify.css?v=8"></head><body><main class="cv">';
     if (!$row) {
         http_response_code(404);
         echo $head . '<p class="cv-domain" data-domain="' . $e(constanciaDomain()) . '">' . $e(constanciaDomain()) . '</p><h1>Constancia no encontrada</h1><p>No existe una constancia con ese número en este dominio.</p></main></body></html>';
@@ -489,6 +494,6 @@ function constanciaServePublic(string $uri): void {
     } else {
         $out .= '<p class="cv-private">Constancia privada: solo se muestran estado, sello y comprobaciones.</p>';
     }
-    $out .= '<p class="cv-cli">Desde la terminal: <code>hcod verify ' . $e($view['number']) . '</code> · <a href="/verificar-lote">Verificar varias a la vez</a></p></main><script src="/components/sha512-stream.js?v=1"></script><script src="/components/constancia-verify.js?v=3"></script></body></html>';
+    $out .= '<p class="cv-cli">Desde la terminal: <code>hcod verify ' . $e($view['number']) . '</code> · <a href="/verificar-lote">Verificar varias a la vez</a> · <a href="/integraciones">Integrar en tus sistemas</a></p></main><script src="/components/sha512-stream.js?v=1"></script><script src="/components/constancia-verify.js?v=3"></script></body></html>';
     echo $out;
 }

@@ -394,7 +394,7 @@ if ($uri === '/apps/drawdb' || strpos($uri, '/apps/drawdb/') === 0) {
 }
 
 // Constancia verification page and issuer DID document: public by design (QR codes and did:web resolvers).
-if ($uri === '/.well-known/did.json' || $uri === '/verificar-lote' || preg_match('~^/verify/HC-\d{4}-\d{6}$~', $uri) === 1) {
+if ($uri === '/.well-known/did.json' || $uri === '/verificar-lote' || $uri === '/integraciones' || preg_match('~^/verify/HC-\d{4}-\d{6}$~', $uri) === 1) {
     require __DIR__ . '/constancia.php';
     constanciaServePublic($uri);
     exit;

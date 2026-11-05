@@ -378,6 +378,7 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
     assert.equal(await tp.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, 'transparency fits a phone');
     await tp.screenshot({ path: path.join(shots, 'transparencia-390.png'), fullPage: true });
     await tp.close();
+    await new Promise(d => setTimeout(d, 10500));   // stay under the per-IP API burst limit (40 requests / 10 s)
     // «Credencial de contenido» on /verify: phone in dark mode and desktop in light mode
     for (const [width, scheme] of [[390, 'dark'], [1280, 'light']]) {
       const cp = await browser.newPage({ viewport: { width, height: 900 }, colorScheme: scheme, acceptDownloads: true });
@@ -394,6 +395,7 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
       else assert(colors.body === 'rgb(246, 246, 243)' && colors.cc === 'rgb(255, 255, 255)', 'light tokens apply: ' + JSON.stringify(colors));
       const [dl] = await Promise.all([cp.waitForEvent('download'), cp.click('#cv-cc a.cv-download')]);
       assert.equal(dl.suggestedFilename(), `${number}.content-credential.json`);
+      assert.equal(await dl.failure(), null, 'the manifest download completes');
       assert(JSON.parse(fs.readFileSync(await dl.path(), 'utf8')).type.includes('HashcodContentCredential'), 'the manifest downloads from the card');
       assert.equal(await cp.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, `no horizontal scroll at ${width}px`);
       assert.deepEqual(pageErrors, []);

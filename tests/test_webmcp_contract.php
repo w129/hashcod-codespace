@@ -18,6 +18,10 @@ check(!securityIsAllowedStatic('/mcp/hashcod-agent/dist/stdio.js'), 'PHP static 
 check(!securityIsAllowedStatic('/mcp/hashcod-agent/server.mjs'), 'PHP static fallback must not serve the stdio launcher');
 check(securityIsAllowedStatic('/components/hashcod-webmcp.js'), 'Public browser bridge must load without account material');
 check(entryAssetIsMutable('/components/hashcod-webmcp.js'), 'Bridge must participate in content-based cache invalidation');
+foreach (['js', 'css'] as $extension) {
+    check(securityIsAllowedStatic('/components/hashcod-agent-cursor.' . $extension), 'Cursor public asset missing');
+    check(entryAssetIsMutable('/components/hashcod-agent-cursor.' . $extension), 'Cursor asset hash missing');
+}
 $guide = aiAccessGuide('https://hashcodcodespace.dev');
 check(count($guide['steps']) === 4, 'Existing approval steps must remain available');
 check(in_array('hashcod_attach_file', $guide['webmcp']['tools'], true), 'Attachment contract missing');
@@ -33,5 +37,9 @@ check(strpos($caddy, 'handle @privateMcp') < strpos($caddy, 'handle @static'), '
 check(str_contains($caddy, '@entryRuntime path /components/hashcod-webmcp.js'), 'Hosted bridge cache handler missing');
 $entry = (string)file_get_contents($root . '/mldsa-access.php');
 check(str_contains($entry, 'data-hashcod-webmcp="true"'), 'Shared entry must load WebMCP in both editions');
+check(str_contains($entry, 'data-hashcod-agent-cursor="true"'), 'Shared entry cursor missing');
+check(strpos($entry, 'data-hashcod-agent-cursor="true"') < strpos($entry, 'data-hashcod-webmcp="true"'), 'Cursor must load before bridge');
+foreach (['js', 'css'] as $extension) check(str_contains($caddy, '/components/hashcod-agent-cursor.' . $extension), 'Cursor cache boundary missing');
 echo "PASS: approval guide, MCP setup, private server source, browser bridge and cache boundaries.\n";
+
 

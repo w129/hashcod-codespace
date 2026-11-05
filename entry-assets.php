@@ -20,6 +20,8 @@ function entryAssetIsMutable(string $path): bool {
         '/components/center-empty-state.bundle.js',
         '/components/center-empty-state.bundle.css',
         '/components/hashcod-webmcp.js',
+        '/components/hashcod-agent-cursor.js',
+        '/components/hashcod-agent-cursor.css',
         '/components/first-screen-branched-menu.bundle.js',
         '/components/first-screen-branched-menu.bundle.css',
         '/components/react-bits-rotating-text.js',
@@ -44,4 +46,5 @@ function entryAssetUrl(string $base, string $asset): string {
     }
     return htmlspecialchars($url, ENT_QUOTES, 'UTF-8');
 }
+
 

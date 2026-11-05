@@ -29,7 +29,7 @@ let owner = owners[0], authDelay = 0, authFail = false, writes = 0, authCalls = 
       return res.end(JSON.stringify(url.pathname === '/api/platform-period' ? {ok:true,state:'active',expiresAt:until,serverNow:Math.floor(Date.now()/1000),subscription:{tier:'pro',expiresAt:until}} : {ok:true,files:[],requests:[]}));
     }
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    res.end(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/components/center-empty-state.bundle.css"><body data-hashcod-entry-intro="1" data-hashcod-policy-consent="1" data-hashcod-period-now="${Math.floor(Date.now()/1000)}" data-hashcod-period-expires-at="${until}" data-hashcod-pro-expires-at="${until}"><div id="d5CenterEmptyStateMount"></div><script src="/components/hashcod-webmcp.js"></script><script src="/components/center-empty-state.bundle.js"></script></body>`);
+    res.end(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/components/center-empty-state.bundle.css"><body data-hashcod-entry-intro="1" data-hashcod-policy-consent="1" data-hashcod-period-now="${Math.floor(Date.now()/1000)}" data-hashcod-period-expires-at="${until}" data-hashcod-pro-expires-at="${until}"><div id="d5CenterEmptyStateMount"></div><link rel="stylesheet" href="/components/hashcod-agent-cursor.css"><script src="/components/hashcod-agent-cursor.js"></script><script src="/components/hashcod-webmcp.js"></script><script src="/components/center-empty-state.bundle.js"></script></body>`);
   });
   await new Promise(resolve => server.listen(0,'127.0.0.1',resolve));
   const browser = await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox','--disable-dev-shm-usage']});
@@ -133,3 +133,4 @@ let owner = owners[0], authDelay = 0, authFail = false, writes = 0, authCalls = 
     console.log('PASS Command agent: 58 blocks/26 import targets, human-only source access, chunks, >16K source, plans, stale revisions, async jobs, overwrite cancel/apply, pause, identity races/outage, reopen and mobile.');
   } finally { await browser.close(); await new Promise(resolve=>server.close(resolve)); }
 })().catch(error=>{console.error(error);process.exitCode=1;});
+

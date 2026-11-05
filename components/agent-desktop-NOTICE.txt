@@ -1,0 +1,14 @@
+Hashcod in-platform agent cursor
+
+Adapted from https://github.com/vercel-labs/agent-desktop
+Upstream commit: 2b0a7334fc111730454b726e6800aa41cdafc093
+Licensed under Apache License 2.0; full text in agent-desktop-LICENSE.txt.
+
+Sources: crates/core/src/cursor_overlay/{style,layout,timing,label_pill,
+motion_profile,hand_path}.rs and crates/windows/src/system/cursor_overlay/geometry.rs.
+
+Modifications: browser DOM/SVG/CSS rendering, deterministic minimum-jerk path
+without seeded tremor, viewport coordinates and iframe conversion, reduced-motion
+support, no native OS input, generic Spanish labels, abortable WebMCP integration.
+Only the portable visual and motion portions are adapted; the native CLI is not
+installed or exposed by this integration. Upstream has no root NOTICE file.

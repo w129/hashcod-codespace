@@ -1,18 +1,16 @@
 'use strict';
 // /integraciones: public developer guide. Strict CSP, issuer domain filled in, copy buttons, phone and desktop
 // layout, and the published PHP webhook example really verifies signatures (run as a live receiver).
-// Everything is served over HTTPS (local TLS front with a throwaway certificate): the SDK installs from https:// URLs.
+// Everything is HTTPS end to end: a local HTTPS server (throwaway certificate) runs PHP through php-cgi, with no HTTP
+// server anywhere; the SDK installs from https:// URLs and the webhook receiver is reached over HTTPS too.
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
-const { spawn } = require('node:child_process');
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto');
 const root = path.resolve(__dirname, '../..');
-const { trustedTls, httpsFront } = require('./lib/https-front');
+const { trustedTls, httpsPhp } = require('./lib/https-front');
 const tls = trustedTls();   // re-runs this test once with the local test CA trusted (Node, Python, npm, pip)
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cvd-'));
-const appPort = 33000 + Math.floor(Math.random() * 3000), hookPort = appPort + 3001;
 const env = { ...process.env, HASHCOD_SEAL_DB: path.join(tmp, 'db.sqlite'), HASHCOD_SEAL_DOMAIN: 'hashcodcodespace.dev', RENDER: 'true', L8_AUTH_PEPPER: 'p'.repeat(40) };
-const app = spawn('php', ['-S', `127.0.0.1:${appPort}`, 'router.php'], { env, cwd: root, stdio: 'ignore' });
 let target = '', hookUrl = '';
 // npm and pip honour HTTPS_PROXY; the local test servers are reached directly
 // npm and pip must run asynchronously: the HTTPS front lives in this process and a *Sync call would freeze it
@@ -23,10 +21,11 @@ const decode = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot
 
 (async () => {
   const browser = await chromium.launch({ headless: true });
-  let hook; const fronts = [];
+  const servers = [];
   try {
-    fronts.push(await httpsFront(appPort, tls), await httpsFront(hookPort, tls));
-    [target, hookUrl] = fronts.map(f => f.url);
+    // the platform over HTTPS, PHP run through php-cgi (no HTTP server at all)
+    servers.push(await httpsPhp({ script: path.join(root, 'router.php'), cwd: root, env, tls }));
+    target = servers[0].url;
     for (let i = 0; i < 60; i++) { try { if ((await fetch(target + '/robots.txt')).ok) break; } catch {} await sleep(150); }
     const r = await fetch(target + '/integraciones');
     const html = await r.text();
@@ -61,8 +60,8 @@ const decode = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot
     const php = decode(html.match(/<pre data-lang="php"><code>([\s\S]*?)<\/code><\/pre>/)[1]);
     fs.writeFileSync(path.join(tmp, 'receiver.php'), php);
     const secret = 'whsec_' + crypto.randomBytes(24).toString('hex');
-    hook = spawn('php', ['-S', `127.0.0.1:${hookPort}`, path.join(tmp, 'receiver.php')], { env: { ...process.env, HASHCOD_WEBHOOK_SECRET: secret }, stdio: 'ignore' });
-    await sleep(600);
+    servers.push(await httpsPhp({ script: path.join(tmp, 'receiver.php'), cwd: tmp, env: { HASHCOD_WEBHOOK_SECRET: secret }, tls }));
+    hookUrl = servers[1].url;
     const send = (body, ts, sig) => fetch(`${hookUrl}/`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Hashcod-Timestamp': String(ts), 'X-Hashcod-Signature': sig }, body });
     const body = JSON.stringify({ id: 'd1', event: 'constancia.issued', data: { number: 'HC-2026-000001', nota: 'título' } }), now = Math.floor(Date.now() / 1000);
     const sign = (ts, b) => 'sha256=' + crypto.createHmac('sha256', secret).update(ts + '.' + b).digest('hex');
@@ -91,5 +90,5 @@ const decode = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot
     assert((await (await fetch(target + '/verificar-lote')).text()).includes('href="/integraciones"'), '/verificar-lote links the guide');
     console.log('Integrations guide: CSP, domain, copy buttons, phone and desktop, live PHP receiver OK');
   } catch (e) { console.error(e); process.exitCode = 1; }
-  finally { await browser.close(); fronts.forEach(f => f.close()); app.kill(); hook?.kill(); fs.rmSync(tmp, { recursive: true, force: true }); }
+  finally { await browser.close(); servers.forEach(s => s.close()); fs.rmSync(tmp, { recursive: true, force: true }); }
 })();

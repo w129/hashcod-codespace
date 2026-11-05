@@ -321,3 +321,17 @@ paquete `HC-….cod` (`AFRelationship /Data`) y `HC-….content-credential.json`
 idéntico byte a byte a la descarga pública. Se extraen con `pdfdetach -saveall constancia.pdf` o desde el panel de
 adjuntos del lector, y el manifiesto se verifica con el SDK. Los PDF ya generados por el renderizador anterior se
 conservan en disco; las descargas nuevas se generan con la versión `v2`.
+
+## Comprobar una credencial de contenido en el navegador (`/verificar-manifiesto`)
+
+`https://<dominio>/verificar-manifiesto` acepta el **PDF de una constancia** (extrae en el navegador el adjunto
+`HC-….content-credential.json`, sin o con FlateDecode) o el propio `.content-credential.json`. Verifica la firma
+`eddsa-jcs-2022` con `/.well-known/did.json` (Ed25519 por WebCrypto; si el navegador no lo tiene, una implementación
+propia de RFC 8032 con BigInt), que el emisor sea este dominio y el estado actual de la constancia (vigente/revocada;
+si no se puede consultar, lo dice en lugar de darla por válida). Con el archivo original opcional, su SHA-512 se calcula
+en el navegador y se compara con el del manifiesto (o con el de cada archivo del lote). No se sube nada; CSP estricta.
+Código: `components/constancia-manifest.js` (el núcleo sin DOM también se prueba en Node).
+
+**Caché de PDF.** El nombre del PDF en caché incluye la huella de la constancia
+(`HC-….v2.<16 hex>.pdf`), así que, si la base de datos se recrea y un número se reutiliza, nunca se entrega el PDF de
+otra constancia con el mismo número.

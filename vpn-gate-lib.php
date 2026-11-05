@@ -43,7 +43,7 @@ function vpnGateExemptPath(string $path): bool {
     foreach (['/components/', '/assets/', '/.well-known/', '/verify/', '/badge/', '/sdk/', '/vocab/', '/api/constancia/public/', '/api/admin', '/admin', '/apps/', '/servidor/'] as $prefix) {
         if (str_starts_with($path, $prefix)) return true;
     }
-    return in_array($path, ['/api/vpn-gate', '/api/nodes/agent', '/api/nodes/report', '/denunciar', '/api/constancia/ledger-head', '/transparencia', '/integraciones', '/verificar-lote', '/api/hashcod-review/verify', '/api/hashcod-review/revoked',
+    return in_array($path, ['/api/vpn-gate', '/api/nodes/agent', '/api/nodes/report', '/denunciar', '/api/constancia/ledger-head', '/transparencia', '/integraciones', '/verificar-lote', '/verificar-manifiesto', '/api/hashcod-review/verify', '/api/hashcod-review/revoked',
         '/api/neural/webhook', '/robots.txt', '/favicon.ico', '/sitemap.xml'], true);
 }
 

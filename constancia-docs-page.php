@@ -8,8 +8,10 @@ declare(strict_types=1);
 function constanciaIntegrationsPage(string $domain): string {
     $e = fn($v) => htmlspecialchars((string)$v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     $base = 'https://' . $domain;
-    $code = function (string $lang, string $label, string $text) use ($e, $base): string {
-        $text = str_replace('{BASE}', $base, $text);
+    require_once __DIR__ . '/constancia-sdk.php';
+    $sdk = constanciaSdkVersions();
+    $code = function (string $lang, string $label, string $text) use ($e, $base, $sdk): string {
+        $text = str_replace(['{BASE}', '{JSV}', '{PYV}'], [$base, $sdk['js'], $sdk['py']], $text);
         return '<figure class="cvd-code"><figcaption><span>' . $e($label) . '</span><button type="button" class="cvd-copy" data-copy>Copiar</button></figcaption>'
             . '<pre data-lang="' . $e($lang) . '"><code>' . $e($text) . '</code></pre></figure>';
     };
@@ -119,7 +121,36 @@ php bin/hcod verify HC-2026-000001 --cod HC-2026-000001.cod --asset contrato.pdf
 # Código de salida 0 solo si todo pasa: úsalo en scripts y pipelines de CI.
 TXT;
 
-    $nav = '<nav class="cvd-nav" aria-label="Contenido"><a href="#lote">API por lotes</a><a href="#jsonld">JSON-LD firmado</a><a href="#webhooks">Webhooks</a><a href="#cli">hcod verify</a></nav>';
+    $sdkNode = <<<'TXT'
+npm install {BASE}/sdk/hashcod-constancia-{JSV}.tgz
+
+// Node.js ≥ 18, sin dependencias (dentro de una función async)
+const { verifyConstancia, verifyWebhook } = require('hashcod-constancia');
+
+const r = await verifyConstancia('HC-2026-000001', { base: '{BASE}' });
+console.log(r.ok, r.fingerprint);          // firma eddsa-jcs-2022 + bytes canónicos
+
+// En tu receptor de webhooks (cuerpo crudo):
+verifyWebhook({ secret: process.env.HASHCOD_WEBHOOK_SECRET, body: req.body,
+  timestamp: req.get('X-Hashcod-Timestamp'), signature: req.get('X-Hashcod-Signature') });
+TXT;
+    $sdkPython = <<<'TXT'
+pip install {BASE}/sdk/hashcod_constancia-{PYV}-py3-none-any.whl
+
+# Python ≥ 3.8, solo biblioteca estándar (Ed25519 incluido)
+import os
+from hashcod_constancia import verify_constancia, verify_webhook
+
+r = verify_constancia('HC-2026-000001', base='{BASE}')
+print(r['ok'], r['fingerprint'])
+
+ok = verify_webhook(os.environ['HASHCOD_WEBHOOK_SECRET'], request.get_data(),
+                    request.headers.get('X-Hashcod-Timestamp'), request.headers.get('X-Hashcod-Signature'))
+
+# Terminal: hashcod-constancia HC-2026-000001   (código de salida 0 si es válida)
+TXT;
+
+    $nav = '<nav class="cvd-nav" aria-label="Contenido"><a href="#lote">API por lotes</a><a href="#jsonld">JSON-LD firmado</a><a href="#webhooks">Webhooks</a><a href="#sdk">SDK</a><a href="#cli">hcod verify</a></nav>';
     return '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         . '<title>Integraciones · Constancias Hashcod</title><link rel="stylesheet" href="/components/constancia-verify.css?v=12"></head><body><main class="cv cvd">'
         . '<p class="cv-domain">Dominio verificado: <strong>' . $e($domain) . '</strong> <small>(las URL de esta guía usan este dominio)</small></p>'
@@ -136,7 +167,10 @@ TXT;
         . $code('http', 'Formato del aviso', $payload)
         . '<p>Verifica <b>siempre</b> la firma con el cuerpo crudo, compara en tiempo constante, rechaza marcas de tiempo de más de 5 minutos y descarta <code>X-Hashcod-Delivery</code> repetidos.</p>'
         . $code('javascript', 'Node.js', $node) . $code('python', 'Python', $python) . $code('php', 'PHP', $php) . '</section>'
-        . '<section id="cli"><h2>4 · hcod verify</h2>' . $code('bash', 'Terminal', $hcod) . '</section>'
+        . '<section id="sdk"><h2>4 · SDK para Node.js y Python</h2><p>Dos paquetes mínimos <b>sin dependencias</b>, servidos desde este dominio: verifican la firma de la credencial con la clave de <code>did.json</code>, que los bytes descargados sean exactamente los firmados, y la firma de los webhooks. No envían nada a la plataforma salvo las dos descargas públicas.</p>'
+        . $code('javascript', 'SDK · Node.js', $sdkNode) . $code('python', 'SDK · Python', $sdkPython)
+        . '<p>Descarga directa: <a href="/sdk/hashcod-constancia-' . $e($sdk['js']) . '.tgz">npm (.tgz)</a> · <a href="/sdk/hashcod_constancia-' . $e($sdk['py']) . '-py3-none-any.whl">Python (.whl)</a> · <a href="/sdk/hashcod-constancia.js">módulo de un archivo (.js)</a>.</p></section>'
+        . '<section id="cli"><h2>5 · hcod verify</h2>' . $code('bash', 'Terminal', $hcod) . '</section>'
         . '<p class="cv-cli"><a href="/verificar-lote">Verificar lote</a> · <a href="/.well-known/did.json">did.json del emisor</a></p>'
         . '</main><script src="/components/constancia-docs.js?v=1"></script></body></html>';
 }

@@ -1,0 +1,13 @@
+{
+  "name": "hashcod-constancia",
+  "version": "1.0.0",
+  "description": "Verifica constancias Hashcod (W3C VC eddsa-jcs-2022) y la firma de sus webhooks. Sin dependencias.",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "bin": { "hashcod-constancia": "cli.js" },
+  "files": ["index.js", "index.d.ts", "cli.js", "README.md"],
+  "engines": { "node": ">=18" },
+  "keywords": ["hashcod", "constancia", "verifiable-credentials", "eddsa-jcs-2022", "webhook", "ai-provenance"],
+  "homepage": "https://hashcodcodespace.dev/integraciones",
+  "license": "MIT"
+}

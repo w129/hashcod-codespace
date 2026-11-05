@@ -283,3 +283,17 @@ publican la cabeza firmada y sellada del libro de solo-anexión, sus comprobacio
 sellos RFC 3161), la verificación en vivo de la cadena, el historial de las últimas 60 anclas y los recuentos
 (emitidas, revocadas, ancladas y confirmadas en Bitcoin). No contiene datos de titulares, archivos ni cuentas.
 Cualquiera puede guardar la cabeza cada día y comprobar que el historial solo crece (mismo hash para cada ancla anterior).
+
+## SDK de verificación (Node.js y Python)
+
+`sdk/js` y `sdk/python` (ver `sdk/README.md`) verifican sin la plataforma la firma `eddsa-jcs-2022` de la credencial
+con la clave de `did.json`, que los bytes descargados sean los canónicos y la firma de los webhooks. No tienen
+dependencias (Python incluye su propio Ed25519 de solo verificación, RFC 8032). La plataforma los sirve desde su dominio,
+construidos a partir del código del repositorio y de forma determinista:
+
+- `https://<dominio>/sdk/hashcod-constancia-<v>.tgz` (`npm install <url>`)
+- `https://<dominio>/sdk/hashcod_constancia-<v>-py3-none-any.whl` (`pip install <url>`)
+- `https://<dominio>/sdk/hashcod-constancia.js` (módulo de un solo archivo)
+
+Pruebas: `node tests/test_constancia_sdk.js` (firma con el código de la plataforma y verifica con ambos SDK, incluida la
+manipulación) y `tests/e2e/test_integrations_page.js` (instala las descargas con npm y pip).

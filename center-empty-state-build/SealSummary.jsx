@@ -15,7 +15,8 @@ const duration = sec => { if (sec == null) return '—'; if (sec < 60) return '<
 
 // CSV for Excel in Spanish: «;» separator, CRLF, UTF-8 BOM (so accents survive), fields quoted when needed.
 // Built and downloaded in the browser: nothing is uploaded.
-const csvField = v => { const t = String(v ?? ''); return /[;"\r\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
+// numbers stay numbers; any text that starts like a formula (= + - @ tab CR) is neutralized with a leading quote (OWASP)
+const csvField = v => { if (typeof v === 'number') return String(v); let t = String(v ?? ''); if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; return /[;"\r\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
 export function toCsv(head, rows) { return '\uFEFF' + [head, ...rows].map(r => r.map(csvField).join(';')).join('\r\n') + '\r\n'; }
 function downloadCsv(file, text) {
   const url = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));

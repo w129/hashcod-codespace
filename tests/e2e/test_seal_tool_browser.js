@@ -484,6 +484,11 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
       const pageErrors = []; mp.on('pageerror', e => pageErrors.push(e.message));
       await mp.goto(target + 'verificar-manifiesto');
       await mp.locator('.cvm-empty').waitFor();
+      if (width === 1280) {   // bounded in-browser scan: an oversized file is refused before reading it
+        await mp.setInputFiles('#cvm-file', { name: 'enorme.pdf', mimeType: 'application/pdf', buffer: Buffer.alloc(61 * 1024 * 1024, 32) });
+        await waitStatus(mp, 'demasiado grande');
+        await mp.reload(); await mp.locator('.cvm-empty').waitFor();
+      }
       if (scheme === 'dark') await mp.screenshot({ path: path.join(shots, `manifiesto-${width}-${scheme}-vacio.png`), fullPage: true });
       // revoked constancia, from its PDF
       await mp.setInputFiles('#cvm-file', { name: `${number}.pdf`, mimeType: 'application/pdf', buffer: constanciaPdf });

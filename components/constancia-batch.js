@@ -119,7 +119,8 @@
   });
 
   csv.addEventListener('click', function () {
-    var quote = function (v) { v = String(v == null ? '' : v); return /[",\n;]/.test(v) || /^[=+\-@]/.test(v) ? '"' + v.replace(/^([=+\-@])/, "'$1").replace(/"/g, '""') + '"' : v; };
+    // file names are the user's own but may start like a formula: neutralize = + - @ tab CR (OWASP CSV injection)
+    var quote = function (v) { v = String(v == null ? '' : v); return /[",\n;]/.test(v) || /^[=+\-@\t\r]/.test(v) ? '"' + v.replace(/^([=+\-@\t\r])/, "'$1").replace(/"/g, '""') + '"' : v; };
     var lines = [['archivo', 'constancia', 'resultado', 'estado', 'valida', 'archivo_coincide', 'sha512_archivo', 'huella_constancia', 'sello_tiempo_utc', 'verificacion'].join(',')];
     lastRows.forEach(function (row) {
       var r = row.result;

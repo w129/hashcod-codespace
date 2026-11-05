@@ -233,10 +233,12 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
       const page = await context.newPage();
       await page.route('**/api/platform-period', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, state: 'active', subscription: { tier: 'pro', expiresAt: exp + 800000 }, days: 10, expiresAt: exp, serverNow: Math.floor(Date.now() / 1000) }) }));
       await page.route('**/api/hashcod-shared-*', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, files: [], state: {}, text: '', updatedAt: 0 }) }));
-      await page.goto(target, { waitUntil: 'domcontentloaded' });
+      // the phone account arrives through the deep link the public /constancias page uses (https://<dominio>/#constancias)
+      await page.goto(sees ? target : target + '#constancias', { waitUntil: 'domcontentloaded' });
       await page.waitForSelector('#d5SealTrigger', { timeout: 20000 });
-      await page.click('#d5SealTrigger');
+      if (sees) await page.click('#d5SealTrigger');
       await page.waitForSelector('#d5SealTool');
+      if (!sees) assert.equal(await page.evaluate(() => window.location.hash), '', '#constancias opens Mis constancias and is removed from the address');
       await retry(async () => { if (await page.locator('.htk-error button:has-text("Reintentar")').count()) await page.click('.htk-error button:has-text("Reintentar")'); await page.locator('.hst-mine, .hst-empty').first().waitFor({ timeout: 5000 }).catch(() => {}); },
         async () => (await page.locator('.hst-mine, .hst-empty').count()) > 0);
       assert.equal(await page.locator('#d5SealTool form, #d5SealTool .hst-signature, #d5SealTool input[type=file]').count(), 0, 'accounts get no signature screen and nothing to fabricate');
@@ -404,6 +406,23 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
       assert.equal(await mp.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, `no horizontal scroll at ${width}px`);
       assert.deepEqual(pageErrors, []);
       await mp.close();
+    }
+    // public landing /constancias: phone in dark mode and desktop in light mode, every tool link works
+    for (const [width, scheme] of [[390, 'dark'], [1280, 'light']]) {
+      const lp = await browser.newPage({ viewport: { width, height: 900 }, colorScheme: scheme });
+      const pageErrors = []; lp.on('pageerror', e => pageErrors.push(e.message));
+      const res = await lp.goto(target + 'constancias');
+      assert(res.ok() && /default-src 'none'/.test(res.headers()['content-security-policy']), 'landing: strict CSP');
+      await lp.locator('.cvh-tools').waitFor();
+      assert.equal(await lp.locator('.cvh-steps li').count(), 4, 'four steps');
+      const hrefs = await lp.$$eval('.cvh-tools a, .cvh-cta a', as => as.map(a => a.getAttribute('href')));
+      for (const h of ['/#constancias', '/verificar-manifiesto', '/verificar-lote', '/transparencia', '/integraciones', '/integraciones#sdk', '/.well-known/did.json']) assert(hrefs.includes(h), 'landing links ' + h);
+      if (width === 1280) for (const h of hrefs.filter(h => !h.startsWith('/#'))) assert.equal((await fetch(target + h.slice(1).replace(/#.*$/, ''))).status, 200, h + ' answers 200');
+      assert.equal(await lp.locator('a[href^="http://"]').count(), 0, 'https links only');
+      assert.equal(await lp.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, `no horizontal scroll at ${width}px`);
+      assert.deepEqual(pageErrors, []);
+      await lp.screenshot({ path: path.join(shots, `constancias-${width}-${scheme}.png`), fullPage: true });
+      await lp.close();
     }
     console.log('Seal tool: OK (admin seals and destines; account sees only its approved constancias)');
   } catch (e) { console.error(e); process.exitCode = 1; }

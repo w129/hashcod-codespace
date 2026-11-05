@@ -407,7 +407,7 @@ if (strpos($uri, '/sdk/') === 0) {
 }
 
 // Constancia verification page and issuer DID document: public by design (QR codes and did:web resolvers).
-if ($uri === '/.well-known/did.json' || $uri === '/verificar-lote' || $uri === '/verificar-manifiesto' || $uri === '/integraciones' || $uri === '/transparencia' || preg_match('~^/(?:verify/HC-\d{4}-\d{6}|badge/HC-\d{4}-\d{6}\.svg)$~', $uri) === 1) {
+if ($uri === '/.well-known/did.json' || $uri === '/constancias' || $uri === '/verificar-lote' || $uri === '/verificar-manifiesto' || $uri === '/integraciones' || $uri === '/transparencia' || preg_match('~^/(?:verify/HC-\d{4}-\d{6}|badge/HC-\d{4}-\d{6}\.svg)$~', $uri) === 1) {
     require __DIR__ . '/constancia.php';
     constanciaServePublic($uri);
     exit;

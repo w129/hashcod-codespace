@@ -44,7 +44,7 @@ function constanciaTransparencyPage(array $d): string {
     $current = $headSeq !== null && (int)$headSeq === (int)$l['lastSeq'] && hash_equals((string)$headHash, (string)$l['lastHash']);
     $tile = fn($label, $value, $sub = '') => '<div class="cvt-tile"><span>' . $e($label) . '</span><b>' . $e($value) . '</b>' . ($sub !== '' ? '<small>' . $e($sub) . '</small>' : '') . '</div>';
     $out = '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Transparencia · Constancias Hashcod</title>'
-        . '<link rel="stylesheet" href="/components/constancia-verify.css?v=15"></head><body><main class="cv cvd cvt">'
+        . '<link rel="stylesheet" href="/components/constancia-verify.css?v=16"></head><body><main class="cv cvd cvt">'
         . '<p class="cv-domain">Dominio verificado: <strong>' . $e($d['domain']) . '</strong> <small>(emisor ' . $e($d['issuer']) . ')</small></p>'
         . '<h1>Registro público de transparencia</h1>'
         . '<p class="cv-lead">Cada constancia emitida o revocada se apunta en un <b>libro de solo-anexión</b> encadenado por hashes. Su cabeza se firma y se sella en el tiempo por autoridades externas, así que cualquiera puede comprobar que el historial no se reescribió. Aquí no hay datos de titulares ni de archivos.</p>'

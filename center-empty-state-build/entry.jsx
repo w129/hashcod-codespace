@@ -1730,6 +1730,12 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
   const [pdfToolOpen, setPdfToolOpen] = useState(false);
   const [formsOpen, setFormsOpen] = useState(false);
   const [sealOpen, setSealOpen] = useState(false);
+  // https://<dominio>/#constancias (linked from the public /constancias page) opens «Mis constancias» directly
+  useEffect(() => {
+    if (window.location.hash !== '#constancias') return;
+    setSealOpen(true);
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+  }, []);
   const [notebookOpen, setNotebookOpen] = useState(false);
   const [diagramsOpen, setDiagramsOpen] = useState(false);
   const [anatomyOpen, setAnatomyOpen] = useState(false);

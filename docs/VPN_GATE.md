@@ -14,7 +14,7 @@ detecta en menos de un minuto (o al cambiar de red / volver a la pestaña) y se 
 
 ## Nunca se bloquea
 El administrador (credencial de admin), direcciones privadas/locales (health checks de Railway), el panel `/admin*` y
-`/api/admin*`, las superficies públicas de verificación (`/verify/…`, `/api/constancia/public/…`, `ledger-head`,
+`/api/admin*`, las superficies públicas de verificación (`/verify/…`, `/api/constancia/public/…`, `ledger-head`, `/transparencia`, `/integraciones`, `/verificar-lote`, `/badge/…`,
 certificados de revisión, `/.well-known/`), archivos estáticos, `/apps/` y el propio `/api/vpn-gate`.
 
 ## Variables (Railway)

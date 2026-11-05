@@ -1,10 +1,11 @@
 'use strict';
-// HTTPS in front of the local test servers (php -S speaks plain HTTP only): a throwaway certificate for 127.0.0.1,
-// trusted by this test process (Node fetch), Python (SSL_CERT_FILE) and Playwright contexts (ignoreHTTPSErrors not
-// needed when the browser gets the CA, but contexts may set it). Nothing listens beyond the loopback interface.
-const https = require('node:https'), http = require('node:http');
+// HTTPS for the local test servers with NO plain-HTTP hop anywhere: a Node HTTPS server (throwaway certificate for
+// 127.0.0.1) runs each request through php-cgi (CGI/1.1 over the process's stdin/stdout), so PHP is reached without
+// any HTTP server. The certificate is trusted by this test process (Node fetch), Python (SSL_CERT_FILE) and npm/pip
+// (--cafile/--cert); browser contexts set ignoreHTTPSErrors. Nothing listens beyond the loopback interface.
+const https = require('node:https');
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path');
-const { execFileSync, spawnSync } = require('node:child_process');
+const { execFileSync, spawn, spawnSync } = require('node:child_process');
 
 /** Re-runs the current test once with the test CA trusted; returns {key, cert, certPath} inside that run. */
 function trustedTls() {
@@ -22,16 +23,50 @@ function trustedTls() {
   process.exit(run.status ?? 1);
 }
 
-/** HTTPS on a free loopback port, forwarding to http://127.0.0.1:<port> with the original Host and X-Forwarded-Proto. */
-function httpsFront(port, tls) {
+/**
+ * HTTPS server on a free loopback port that executes `script` (a front controller such as router.php, or a single
+ * script) with php-cgi for every request. `env` is passed to PHP. Returns {url, close}.
+ */
+function httpsPhp({ script, cwd, env = {}, tls }) {
   const server = https.createServer({ key: tls.key, cert: tls.cert }, (req, res) => {
-    const upstream = http.request({ host: '127.0.0.1', port, path: req.url, method: req.method, headers: { ...req.headers, 'x-forwarded-proto': 'https' } }, up => {
-      res.writeHead(up.statusCode, up.headers); up.pipe(res);
+    const chunks = [];
+    req.on('data', c => chunks.push(c));
+    req.on('end', () => {
+      const body = Buffer.concat(chunks), url = new URL(req.url, 'https://127.0.0.1');
+      const cgi = { ...process.env, ...env, GATEWAY_INTERFACE: 'CGI/1.1', SERVER_SOFTWARE: 'hashcod-test-https', SERVER_PROTOCOL: 'HTTP/1.1',
+        SERVER_NAME: '127.0.0.1', SERVER_ADDR: '127.0.0.1', SERVER_PORT: String(server.address().port), HTTPS: 'on', REQUEST_SCHEME: 'https',
+        REQUEST_METHOD: req.method, REQUEST_URI: req.url, QUERY_STRING: url.search.replace(/^\?/, ''), SCRIPT_FILENAME: script,
+        SCRIPT_NAME: '/' + path.basename(script), DOCUMENT_ROOT: cwd, REMOTE_ADDR: '127.0.0.1', REMOTE_PORT: String(req.socket.remotePort || 0),
+        REDIRECT_STATUS: '200', CONTENT_LENGTH: String(body.length), CONTENT_TYPE: req.headers['content-type'] || '' };
+      for (const [name, value] of Object.entries(req.headers)) {
+        if (name === 'content-type' || name === 'content-length') continue;
+        cgi['HTTP_' + name.toUpperCase().replace(/-/g, '_')] = Array.isArray(value) ? value.join(', ') : String(value);
+      }
+      const php = spawn('php-cgi', ['-d', 'cgi.force_redirect=0', '-d', 'output_buffering=0'], { cwd, env: cgi });
+      const out = [];
+      php.stdout.on('data', c => out.push(c));
+      php.stderr.on('data', () => {});
+      php.on('error', () => { res.writeHead(502); res.end('php-cgi not available'); });
+      php.on('close', () => {
+        const raw = Buffer.concat(out), split = raw.indexOf('\r\n\r\n'), sep = split >= 0 ? 4 : 2, at = split >= 0 ? split : raw.indexOf('\n\n');
+        const head = at >= 0 ? raw.subarray(0, at).toString('latin1') : '', rest = at >= 0 ? raw.subarray(at + sep) : raw;
+        let status = 200; const headers = {};
+        for (const line of head.split(/\r?\n/)) {
+          const i = line.indexOf(':'); if (i < 1) continue;
+          const name = line.slice(0, i).trim(), value = line.slice(i + 1).trim();
+          if (name.toLowerCase() === 'status') { status = parseInt(value, 10) || 200; continue; }
+          const key = name.toLowerCase();
+          if (key === 'set-cookie') (headers[key] = headers[key] || []).push(value); else headers[key] = value;
+        }
+        if (headers.location && status === 200) status = 302;
+        delete headers['content-length'];
+        res.writeHead(status, headers);
+        res.end(req.method === 'HEAD' ? undefined : rest);
+      });
+      php.stdin.end(body);
     });
-    upstream.on('error', () => { if (!res.headersSent) res.writeHead(502); res.end(); });
-    req.pipe(upstream);
   });
   return new Promise(resolve => server.listen(0, '127.0.0.1', () => resolve({ url: `https://127.0.0.1:${server.address().port}`, close: () => server.close() })));
 }
 
-module.exports = { trustedTls, httpsFront };
+module.exports = { trustedTls, httpsPhp };

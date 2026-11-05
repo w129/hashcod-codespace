@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { merkleRoot, sha512File, sha512Text } from './seal-hash';
 import FilePreview from './SealFilePreview';
 
@@ -131,6 +132,38 @@ export function SealSelfRequest({ onCancel, onSent }) {
     <div className="hst-actions"><button type="button" className="htk-button" onClick={onCancel} disabled={busy}>Cancelar</button>
       <button type="submit" className="htk-button htk-button--primary" disabled={busy || !!hashing}>{busy ? 'Enviando…' : 'Enviar solicitud'}</button></div>
   </form>;
+}
+
+// «Novedades»: requests issued or rejected since the account last marked them as seen (kept on the server, so it
+// follows the account across devices). Pattern adapted from Watermelon UI's animated alerts popover and bouncing
+// notification dot (MIT): unread dot, status icon per item, «mark as seen» that animates the stack away.
+export function RequestUpdates({ tick = 0 }) {
+  const [items, setItems] = useState([]), [saving, setSaving] = useState(false), [error, setError] = useState('');
+  const reduce = useReducedMotion();
+  useEffect(() => { let live = true; call('/mine/requests').then(({ data }) => { if (live && data.ok) setItems(data.requests.filter(r => r.isNew)); }); return () => { live = false; }; }, [tick]);
+  const markSeen = async () => {
+    setSaving(true); setError('');
+    const { data } = await call('/mine/requests/seen', { method: 'POST', body: '{}' });
+    setSaving(false);
+    if (data.ok) setItems([]); else setError('No se pudo guardar. Inténtalo de nuevo.');
+  };
+  const issued = items.filter(r => r.status === 'issued').length;
+  return <AnimatePresence initial={false}>{items.length > 0 && <motion.section key="updates" className="hst-updates" role="region" aria-label="Novedades de tus solicitudes"
+    initial={reduce ? false : { opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? { opacity: 0 } : { opacity: 0, y: -6, transition: { duration: .18 } }} transition={{ duration: .24, ease: [0.2, 0.8, 0.2, 1] }}>
+    <header><span className="hst-updates-bell" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /></svg><i /></span>
+      <div><b>Novedades de tus solicitudes</b><small>{items.length === 1 ? 'Un cambio' : `${items.length} cambios`} desde tu última visita{issued ? ` · ${issued === 1 ? 'una constancia emitida' : `${issued} constancias emitidas`}` : ''}</small></div>
+      <button type="button" className="htk-button" onClick={markSeen} disabled={saving}>{saving ? 'Guardando…' : 'Marcar como visto'}</button></header>
+    <ul>{items.map((r, i) => <motion.li key={r.id} className={`hst-update hst-update--${r.status}`} initial={reduce ? false : { opacity: 0, x: -4 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: reduce ? 0 : Math.min(i, 6) * .04 }}>
+      <span className="hst-update-icon" aria-hidden="true">{r.status === 'issued'
+        ? <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m3.5 8.5 3 3 6-7" /></svg>
+        : <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="m4.5 4.5 7 7M11.5 4.5l-7 7" /></svg>}</span>
+      <div><b>{r.assetName} · v{r.version}{r.files > 1 ? ` · ${r.files} archivos` : ''}</b>
+        <small>{r.status === 'issued' ? `Emitida como ${r.number}` : 'Rechazada'} · {when(r.updatedAt)}</small>
+        {r.status === 'rejected' && <p>{r.reason ? `Motivo: ${r.reason}` : 'Sin motivo indicado.'} Puedes corregirla y enviar una nueva solicitud.</p>}</div>
+      {r.status === 'issued' && r.number && <a className="htk-button htk-button--primary" href={`/verify/${r.number}`} target="_blank" rel="noopener noreferrer">Ver constancia</a>}
+    </motion.li>)}</ul>
+    {error && <p className="htk-error" role="alert">{error}</p>}
+  </motion.section>}</AnimatePresence>;
 }
 
 export function MyRequestsList({ tick = 0 }) {

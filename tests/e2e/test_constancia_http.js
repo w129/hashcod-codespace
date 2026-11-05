@@ -120,6 +120,13 @@ const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1
     const ldDoc = JSON.parse(ld.toString('utf8'));
     assert(ldDoc['@context'] && ldDoc.proof?.cryptosuite === 'eddsa-jcs-2022' && ldDoc.credentialSubject.declaration.aiProvenance.generator === 'Modelo <de> prueba', 'it carries context, proof and AI provenance');
     assert(page.includes(`/api/constancia/public/${sealed.number}.jsonld`) && page.includes('Cómo verificarlo sin esta plataforma') && page.includes('/.well-known/did.json'), 'verify page offers the download and the offline steps');
+    // embeddable badge: any site may show it, state + number only
+    r = await call(`/badge/${sealed.number}.svg`, {}, false, false); const badge = await r.text();
+    assert(r.ok && /image\/svg\+xml/.test(r.headers.get('content-type')) && r.headers.get('cross-origin-resource-policy') === 'cross-origin' && /max-age=300/.test(r.headers.get('cache-control')), 'badge headers allow embedding with a short cache');
+    assert(badge.startsWith('<svg') && badge.includes(`${sealed.number} · vigente`) && !badge.includes('Acme') && !badge.includes('<script'), 'badge shows number and state, no holder data');
+    r = await call('/badge/HC-2026-999999.svg', {}, false, false);
+    assert(r.status === 404 && (await r.text()).includes('no encontrada'), 'unknown number: a gray 404 badge');
+    assert(page.includes('Muéstralo en tu web') && page.includes(`/badge/${sealed.number}.svg`) && page.includes('id="cv-embed-code"'), 'verify page offers the embed snippet');
     assert((await call('/verify/HC-2026-999999', {}, false, false)).status === 404, 'unknown constancia: 404');
     r = await call('/.well-known/did.json', {}, false, false); const did = await r.json();
     assert(r.ok && did.id === 'did:web:hashcodcodespace.dev' && did.assertionMethod.length === 1 && r.headers.get('access-control-allow-origin') === '*', 'did.json is public');
@@ -151,6 +158,7 @@ const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1
     assert(failed, 'hcod verify exits 1 when the asset does not match');
     // revoke
     r = await call('/api/constancia/revoke', { method: 'POST', json: { number: sealed.number, reason: 'prueba' } }); assert(r.ok, 'revocation accepted');
+    assert((await (await call(`/badge/${sealed.number}.svg`, {}, false, false)).text()).includes(`${sealed.number} · revocada`), 'the badge turns red once revoked');
     for (let i = 0; i < 40 && !hooks.some(h => h.headers['x-hashcod-event'] === 'constancia.revoked'); i++) await sleep(100);
     const issuedHook = hooks.find(h => h.headers['x-hashcod-event'] === 'constancia.issued' && h.body.includes(sealed.number));
     const revokedHook = hooks.find(h => h.headers['x-hashcod-event'] === 'constancia.revoked');
@@ -164,6 +172,8 @@ const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1
     const privPage = await (await call(`/verify/${priv.number}`, {}, false, false)).text();
     assert.equal((await call(`/api/constancia/public/${priv.number}.jsonld`, {}, false, false)).status, 403, 'a private constancia has no public JSON-LD');
     assert(!privPage.includes('.jsonld'), 'and its page offers no download');
+    const privBadge = await (await call(`/badge/${priv.number}.svg`, {}, false, false)).text();
+    assert(privBadge.includes(`${priv.number} · vigente`) && !privBadge.includes('Acme') && !privBadge.includes('Modelo X'), 'a private constancia badge has no holder or asset data');
     assert(!privPage.includes('Acme SRL') && !privPage.includes('Modelo X') && privPage.includes('Constancia privada'), 'private constancias hide holder and asset');
     assert((await call(`/api/constancia/public/${priv.number}.cod`, {}, false, false)).status === 403, 'private .cod is not public');
     // batch verification API for integrators (open CORS, no session)

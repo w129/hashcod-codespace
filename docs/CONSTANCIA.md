@@ -199,3 +199,9 @@ o con el teclado y vista de tabla; solicitudes de tokenización por estado (prim
 El contador de verificaciones públicas (`public_hits`: día, tipo, cantidad) **no guarda IP, número consultado ni
 navegador**; cuenta `/verify/…`, `/verificar-lote` y los elementos de `verify-batch`.
 Pruebas: `php tests/test_constancia_metrics.php`, `node tests/e2e/test_seal_tool_browser.js`.
+
+**Sello embebible (2026-11-05):** `GET /badge/HC-AAAA-NNNNNN.svg` dibuja «Constancia Hashcod | HC-… · vigente»
+(verde), «· revocada» (rojo) o «· no encontrada» (gris, 404). Sin datos del titular ni del activo, también en las
+privadas. `Cross-Origin-Resource-Policy: cross-origin` (cualquier web puede mostrarlo), `Cache-Control: max-age=300`
+(una revocación se ve en minutos), CSP propia. La página `/verify/…` ofrece «Muéstralo en tu web» con vista previa y
+el código `<a href=".../verify/HC-…"><img src=".../badge/HC-….svg" …></a>` para copiar.

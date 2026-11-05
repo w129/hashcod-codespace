@@ -86,3 +86,5 @@ button.cv-download:disabled { opacity: .45; cursor: default; }
 .cvd .cvd-code code { white-space: pre; background: none; color: inherit; padding: 0; border-radius: 0; font: inherit; box-shadow: none; }
 .cvd-list { margin: 8px 0; padding-left: 20px; display: grid; gap: 6px; }
 .cvd p code, .cvd-list code { overflow-wrap: anywhere; }
+.cv-embed textarea { width: 100%; margin: 8px 0; padding: 8px 10px; border: 1px solid #bdbdb6; border-radius: 8px; font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; resize: vertical; }
+.cv-embed-preview { margin: 8px 0 0; } .cv-embed button { margin-top: 2px; }

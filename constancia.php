@@ -407,6 +407,23 @@ function constanciaPageHeaders(string $type): void {
     header('Referrer-Policy: no-referrer');
 }
 
+/** Flat two-part badge (text measured approximately for an 11px sans-serif). */
+function constanciaBadgeSvg(string $number, ?string $status, string $domain): string {
+    $e = fn($v) => htmlspecialchars((string)$v, ENT_QUOTES | ENT_XML1 | ENT_SUBSTITUTE, 'UTF-8');
+    [$right, $color] = match ($status) { 'vigente' => ["$number · vigente", '#1d7a46'], 'revocada' => ["$number · revocada", '#b3261e'], default => ["$number · no encontrada", '#6b6b66'] };
+    $left = 'Constancia Hashcod';
+    $w = fn(string $t) => (int)ceil(mb_strlen($t) * 6.4) + 20;
+    $lw = $w($left) + 14; $rw = $w($right); $total = $lw + $rw;
+    $title = $status === null ? "$number no existe en $domain" : "Constancia $number ($status) verificable en https://$domain/verify/$number";
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="' . $total . '" height="20" role="img" aria-label="' . $e($title) . '"><title>' . $e($title) . '</title>'
+        . '<clipPath id="r"><rect width="' . $total . '" height="20" rx="4"/></clipPath><g clip-path="url(#r)">'
+        . '<rect width="' . $lw . '" height="20" fill="#141413"/><rect x="' . $lw . '" width="' . $rw . '" height="20" fill="' . $color . '"/></g>'
+        . '<g fill="#fff" font-family="Verdana,DejaVu Sans,Geneva,sans-serif" font-size="11">'
+        . '<path d="M8 5.5l3.2 1.2v2.6c0 2.1-1.4 3.6-3.2 4.2-1.8-.6-3.2-2.1-3.2-4.2V6.7z" fill="none" stroke="#fff" stroke-width="1.1"/><path d="M6.6 9.4l1 1 1.9-2" fill="none" stroke="#fff" stroke-width="1.1"/>'
+        . '<text x="' . (14 + ($lw - 14) / 2) . '" y="14" text-anchor="middle">' . $e($left) . '</text>'
+        . '<text x="' . ($lw + $rw / 2) . '" y="14" text-anchor="middle">' . $e($right) . '</text></g></svg>';
+}
+
 function constanciaServePublic(string $uri): void {
     if ($uri === '/.well-known/did.json') {
         header('Content-Type: application/did+json');
@@ -418,6 +435,20 @@ function constanciaServePublic(string $uri): void {
     }
     $e = fn($v) => htmlspecialchars((string)$v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     constanciaPageHeaders('text/html; charset=utf-8');
+    if (preg_match('~^/badge/(HC-\d{4}-\d{6})\.svg$~', $uri, $bm)) {
+        // Embeddable badge for the creator's own website: state + number + issuer domain, never holder data.
+        // Any site may show it (CORP cross-origin); short cache so a revocation shows up within minutes.
+        $row = constanciaRowByNumber(constanciaDb(), $bm[1]);
+        header('Content-Type: image/svg+xml; charset=utf-8');
+        header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'");
+        header('Cross-Origin-Resource-Policy: cross-origin');
+        header('Access-Control-Allow-Origin: *');
+        header('Cache-Control: public, max-age=300');
+        header('X-Content-Type-Options: nosniff');
+        if (!$row) http_response_code(404);
+        echo constanciaBadgeSvg($bm[1], $row ? (string)$row['status'] : null, constanciaDomain());
+        return;
+    }
     if ($uri === '/integraciones') {
         require_once __DIR__ . '/constancia-docs-page.php';
         echo constanciaIntegrationsPage(constanciaDomain());
@@ -427,7 +458,7 @@ function constanciaServePublic(string $uri): void {
         require_once __DIR__ . '/constancia-metrics.php';
         constanciaCountHit('batch_page');
         // Public batch check: files are hashed in the browser (never uploaded) and checked with verify-batch.
-        echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verificar lote de constancias</title><link rel="stylesheet" href="/components/constancia-verify.css?v=8"></head><body><main class="cv cv-batch">'
+        echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verificar lote de constancias</title><link rel="stylesheet" href="/components/constancia-verify.css?v=9"></head><body><main class="cv cv-batch">'
             . '<p class="cv-domain">Dominio verificado: <strong>' . $e(constanciaDomain()) . '</strong> <small>(comprueba que la barra de direcciones muestre este dominio)</small></p>'
             . '<h1>Verificar un lote de constancias</h1><p class="cv-lead">Arrastra los archivos y escribe el número de constancia de cada uno, o pega solo números. Los archivos <b>no se suben</b>: su SHA-512 se calcula en tu navegador.</p>'
             . '<div class="cv-drop" id="cvb-drop" tabindex="0" role="button" aria-label="Elegir archivos"><p><b>Elige o arrastra archivos</b><br><small>Si el nombre del archivo contiene el número (HC-AAAA-NNNNNN), se rellena solo.</small></p><input type="file" id="cvb-files" multiple></div>'
@@ -441,7 +472,7 @@ function constanciaServePublic(string $uri): void {
     }
     $number = substr($uri, strlen('/verify/'));
     $row = preg_match('/^HC-\d{4}-\d{6}$/', $number) ? constanciaRowByNumber(constanciaDb(), $number) : null;
-    $head = '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Verificación de constancia</title><link rel="stylesheet" href="/components/constancia-verify.css?v=8"></head><body><main class="cv">';
+    $head = '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Verificación de constancia</title><link rel="stylesheet" href="/components/constancia-verify.css?v=9"></head><body><main class="cv">';
     if (!$row) {
         http_response_code(404);
         echo $head . '<p class="cv-domain" data-domain="' . $e(constanciaDomain()) . '">' . $e(constanciaDomain()) . '</p><h1>Constancia no encontrada</h1><p>No existe una constancia con ese número en este dominio.</p></main></body></html>';
@@ -505,6 +536,11 @@ function constanciaServePublic(string $uri): void {
     } else {
         $out .= '<p class="cv-private">Constancia privada: solo se muestran estado, sello y comprobaciones.</p>';
     }
-    $out .= '<p class="cv-cli">Desde la terminal: <code>hcod verify ' . $e($view['number']) . '</code> · <a href="/verificar-lote">Verificar varias a la vez</a> · <a href="/integraciones">Integrar en tus sistemas</a></p></main><script src="/components/sha512-stream.js?v=1"></script><script src="/components/constancia-verify.js?v=3"></script></body></html>';
+    $badgeUrl = 'https://' . constanciaDomain() . '/badge/' . $view['number'] . '.svg';
+    $snippet = '<a href="' . constanciaVerifyUrl($view['number']) . '" target="_blank" rel="noopener"><img src="' . $badgeUrl . '" alt="Constancia ' . $view['number'] . ' verificable en Hashcod" height="20"></a>';
+    $out .= '<details class="cv-offline cv-embed"><summary>Muéstralo en tu web</summary><p>Pega este código en tu página: la insignia muestra el estado actual (vigente o revocada) y enlaza a esta verificación. No incluye datos del titular.</p>'
+        . '<p class="cv-embed-preview"><img src="/badge/' . $e($view['number']) . '.svg" alt="Vista previa de la insignia" height="20"></p>'
+        . '<textarea id="cv-embed-code" rows="3" readonly>' . $e($snippet) . '</textarea><button type="button" class="cv-download cv-download--ghost" id="cv-embed-copy">Copiar código</button></details>';
+    $out .= '<p class="cv-cli">Desde la terminal: <code>hcod verify ' . $e($view['number']) . '</code> · <a href="/verificar-lote">Verificar varias a la vez</a> · <a href="/integraciones">Integrar en tus sistemas</a></p></main><script src="/components/sha512-stream.js?v=1"></script><script src="/components/constancia-verify.js?v=4"></script></body></html>';
     echo $out;
 }

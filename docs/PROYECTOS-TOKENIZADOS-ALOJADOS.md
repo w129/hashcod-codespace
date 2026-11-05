@@ -8,12 +8,13 @@ y que quien lo visite pueda comprobar que es exactamente lo que se registró. Si
 | Paso | Qué | Estado |
 |---|---|---|
 | 1 | Diagnóstico y diseño (este documento) | **hecho** (5 nov 2026, 23:40 UTC) |
-| 2 | Backend del modo A: archivos del proyecto verificados contra la constancia, límites, cuotas, API de cuenta | pendiente |
+| 2 | Backend del modo A: archivos del proyecto verificados contra la constancia, límites, cuotas, API de cuenta | **hecho** (`constancia-projects.php`, API `mine/projects`; pruebas `tests/test_constancia_projects.php` y `tests/e2e/test_constancia_projects_http.js`, todo por https) |
 | 3 | Servir el modo A desde el origen aislado `https://<proyecto>.p.hashcodcodespace.dev` | pendiente |
 | 4 | «Publicar proyecto» en «Mis constancias» | pendiente |
 | 5 | Barra «Proyecto verificado HC-…» y «Ver proyecto» en `/verify` | pendiente |
 | 6 | Modo B: servidor de «Mis servidores» vinculado a la constancia | pendiente |
 | 7 | Seguridad, accesibilidad, documentación y CI | pendiente |
+| 8 | Sellos de tiempo por https: hoy `HASHCOD_TSA_URL`/`HASHCOD_TSA2_URL` usan por defecto `http://timestamp.digicert.com` y `http://timestamp.sectigo.com` (RFC 3161 va firmado, pero viaja en http). Probado el 5 nov: `https://timestamp.sectigo.com` y `https://freetsa.org/tsr` conceden sellos; DigiCert no responde por https. Cambiar los valores por defecto a https y verificar las cadenas de certificados | pendiente |
 
 ## Diagnóstico (5 nov 2026)
 
@@ -91,3 +92,18 @@ plataforma».
 
 Alternativa de aislamiento máximo, con coste: un dominio propio solo para proyectos (como `github.io` frente a
 `github.com`), por unos 10 US$ al año. No es necesario con la configuración de arriba.
+
+## API de cuenta (paso 2)
+
+- `GET /api/constancia/mine/projects`: proyectos de la cuenta, con archivos presentes y pendientes, la URL, el dominio
+  y los límites.
+- `POST /api/constancia/mine/projects` `{action: create|publish|unpublish|delete, number, slug?}`: mismo origen. Crear
+  y publicar exigen Hashcod Pro. Crear exige que la constancia sea de la cuenta y esté vigente.
+- `POST /api/constancia/mine/projects/file?number=HC-…&path=…`: el archivo como `application/octet-stream`. Exige
+  mismo origen y Hashcod Pro, con un máximo de 600 subidas por hora y cuenta. Se acepta solo si su SHA-512 es el que
+  registra la constancia para esa ruta (o el `digest`, si es de un solo archivo). Errores en español: no coincide,
+  ruta no válida, fuera del manifiesto, tamaño o número máximo; 410 si la constancia está revocada.
+- Límites por variable de entorno: `HASHCOD_PROJECT_MAX_FILES` (200), `HASHCOD_PROJECT_MAX_FILE_BYTES` (25 MB),
+  `HASHCOD_PROJECT_MAX_BYTES` (100 MB), `HASHCOD_PROJECT_MAX_PER_ACCOUNT` (3).
+- Almacenamiento: `data_storage/constancia/projects/blobs/<sha512>`, deduplicado y sin sobrescribir; tablas `projects`
+  y `project_files`.

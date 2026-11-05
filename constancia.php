@@ -8,6 +8,8 @@
  *     GET|POST /api/constancia/mine/requests   self-service requests (POST needs Hashcod Pro; the file hash is computed in the browser)
  *     POST /api/constancia/mine/requests/seen  marks the account's issued/rejected updates as seen («Novedades»)
  *     GET  /api/constancia/mine/requests/unseen  {unseen: N} for the dot on the seal button (private, 60 s)
+ *     GET|POST /api/constancia/mine/projects    tokenized projects hosted by the platform (create, publish, unpublish, delete)
+ *     POST /api/constancia/mine/projects/file?number=HC-…&path=…   one file (raw bytes; must match the constancia's SHA-512)
  *   Administrator only (admin dashboard > Negocio > Constancias; adminCredentialAuthorized()):
  *     GET  /api/constancia/status          configuration
  *     POST /api/constancia/seal            JSON fields (see constanciaValidateInput) + ownerEmail; the asset only arrives as hex digests
@@ -303,11 +305,68 @@ function constanciaHandleApi($uri): bool {
 
     // ----- account: free for any signed-in account (no signature); only the approved constancias assigned to it
     if ($path === 'mine' || str_starts_with($path, 'mine/')) {
-        if ($method !== 'GET' && !(in_array($path, ['mine/requests', 'mine/requests/seen'], true) && $method === 'POST')) { constanciaJson(['ok' => false, 'error' => 'Método no permitido'], 405); return true; }
+        if ($method !== 'GET' && !(in_array($path, ['mine/requests', 'mine/requests/seen', 'mine/projects', 'mine/projects/file'], true) && $method === 'POST')) { constanciaJson(['ok' => false, 'error' => 'Método no permitido'], 405); return true; }
         require_once __DIR__ . '/platform-auth-lib.php';
         $session = hashcodAuthSession();
         if ($session === null) { constanciaJson(['ok' => false, 'code' => 'signin_required', 'error' => 'Inicia sesión con tu cuenta para ver tus constancias.'], 401); return true; }
         $pdo = constanciaDb();
+        // Tokenized projects hosted by the platform (mode A): only files whose SHA-512 the constancia commits to.
+        if ($path === 'mine/projects' || $path === 'mine/projects/file') {
+            require_once __DIR__ . '/constancia-projects.php';
+            $uid = (string)$session['uid'];
+            if ($method === 'GET') {
+                constanciaProjectSchema($pdo);
+                $st = $pdo->prepare('SELECT * FROM projects WHERE owner_uid = ? ORDER BY created_at DESC');
+                $st->execute([$uid]);
+                $out = [];
+                foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $project) { $row = constanciaRowByNumber($pdo, (string)$project['number']); if ($row) $out[] = constanciaProjectOut($pdo, $project, $row); }
+                constanciaJson(['ok' => true, 'projects' => $out, 'limits' => constanciaProjectLimits(), 'domain' => constanciaProjectsDomain()]);
+                return true;
+            }
+            if (!mldsaOriginAllowed() || ($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '') === 'cross-site') { constanciaJson(['ok' => false, 'error' => 'Same-origin request required.'], 403); return true; }
+            if ($path === 'mine/projects/file') {
+                // raw bytes (application/octet-stream forces a CORS preflight cross-origin); ?number=HC-…&path=…
+                if (!str_starts_with(strtolower((string)($_SERVER['CONTENT_TYPE'] ?? '')), 'application/octet-stream')) { constanciaJson(['ok' => false, 'error' => 'Envía el archivo como application/octet-stream.'], 415); return true; }
+                require_once __DIR__ . '/platform-period-lib.php';
+                platformPaidGuard();
+                if (function_exists('securityRateAllowSliding') && empty(securityRateAllowSliding('constancia_project_file_' . substr(hash('sha256', $uid), 0, 16), 600, 3600)['allowed'])) {
+                    constanciaJson(['ok' => false, 'error' => 'Demasiadas subidas. Inténtalo más tarde.'], 429); return true;
+                }
+                $number = (string)($_GET['number'] ?? ''); $filePath = (string)($_GET['path'] ?? '');
+                $project = preg_match('/^HC-\d{4}-\d{6}$/', $number) ? constanciaProjectGet($pdo, $number) : null;
+                if (!$project || !hash_equals((string)$project['owner_uid'], $uid)) { constanciaJson(['ok' => false, 'error' => 'Proyecto no encontrado.'], 404); return true; }
+                $row = constanciaRowByNumber($pdo, $number);
+                if (!$row || $row['status'] !== 'vigente') { constanciaJson(['ok' => false, 'error' => 'La constancia está revocada.'], 410); return true; }
+                $max = constanciaProjectLimits()['fileBytes'];
+                $bytes = file_get_contents('php://input', false, null, 0, $max + 1);
+                try { $file = constanciaProjectAddFile($pdo, $project, $row, $filePath, (string)$bytes); }
+                catch (InvalidArgumentException $e) { constanciaJson(['ok' => false, 'error' => $e->getMessage()], 422); return true; }
+                constanciaJson(['ok' => true, 'file' => $file, 'project' => constanciaProjectOut($pdo, constanciaProjectGet($pdo, $number), $row)], 201);
+                return true;
+            }
+            $body = constanciaBody(8192);
+            if ($body === null) { constanciaJson(['ok' => false, 'error' => 'JSON no válido.'], 400); return true; }
+            $action = (string)($body['action'] ?? ''); $number = (string)($body['number'] ?? '');
+            if (!preg_match('/^HC-\d{4}-\d{6}$/', $number)) { constanciaJson(['ok' => false, 'error' => 'Número de constancia no válido.'], 422); return true; }
+            try {
+                if ($action === 'create') {
+                    require_once __DIR__ . '/platform-period-lib.php';
+                    platformPaidGuard();
+                    if (!constanciaForAccount($pdo, $uid, (string)$session['email'], $number)) { constanciaJson(['ok' => false, 'error' => 'Constancia no encontrada.'], 404); return true; }
+                    $row = constanciaRowByNumber($pdo, $number);
+                    $project = constanciaProjectCreate($pdo, $uid, $row, (string)($body['slug'] ?? ''));
+                    constanciaJson(['ok' => true, 'project' => constanciaProjectOut($pdo, $project, $row)], 201);
+                    return true;
+                }
+                $project = constanciaProjectGet($pdo, $number);
+                if (!$project || !hash_equals((string)$project['owner_uid'], $uid)) { constanciaJson(['ok' => false, 'error' => 'Proyecto no encontrado.'], 404); return true; }
+                if ($action === 'publish') { require_once __DIR__ . '/platform-period-lib.php'; platformPaidGuard(); }
+                $row = constanciaRowByNumber($pdo, $number);
+                $after = constanciaProjectAction($pdo, $project, $row, $action);
+                constanciaJson(['ok' => true, 'project' => $after ? constanciaProjectOut($pdo, $after, $row) : null]);
+            } catch (InvalidArgumentException $e) { constanciaJson(['ok' => false, 'error' => $e->getMessage()], 422); }
+            return true;
+        }
         // Just the number of unseen updates, for the dot on the seal button: tiny, private, cached for 60 s by the browser.
         if ($path === 'mine/requests/unseen') {
             require_once __DIR__ . '/constancia-requests.php';

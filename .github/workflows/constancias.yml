@@ -17,6 +17,7 @@ on:
       - 'center-empty-state-build/tokenization.css'
       - 'tests/e2e/test_constancia_*'
       - 'tests/test_csv_injection.js'
+      - 'tests/e2e/lib/**'
       - 'tests/fixtures/local-tsa.php'
       - 'tests/fixtures/ots-calendar.php'
       - '.github/workflows/constancias.yml'
@@ -56,9 +57,10 @@ jobs:
           cache: pip
           cache-dependency-path: requirements-constancia.txt
 
-      - name: PDF tools and the PDF/A renderer
+      - name: PDF tools, php-cgi (HTTPS test servers run PHP through CGI) and the PDF/A renderer
         run: |
           sudo apt-get install -y --no-install-recommends poppler-utils >/dev/null
+          command -v php-cgi >/dev/null || sudo apt-get install -y --no-install-recommends php8.3-cgi >/dev/null
           pip install -r requirements-constancia.txt
 
       - name: Frontend toolchain (esbuild builds the admin bundle the audit opens)
@@ -82,6 +84,9 @@ jobs:
 
       - name: Constancias over HTTP (sealing, verify, manifest, PDF, requests, novedades)
         run: node tests/e2e/test_constancia_http.js
+
+      - name: Tokenized projects API over HTTPS (verified uploads, limits, publish, revoke)
+        run: node tests/e2e/test_constancia_projects_http.js
 
       - name: Accessibility audit (public pages, account tools, admin tabs)
         run: node tests/e2e/test_constancia_a11y.js

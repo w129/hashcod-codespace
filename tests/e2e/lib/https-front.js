@@ -27,7 +27,7 @@ function trustedTls() {
  * HTTPS server on a free loopback port that executes `script` (a front controller such as router.php, or a single
  * script) with php-cgi for every request. `env` is passed to PHP. Returns {url, close}.
  */
-function httpsPhp({ script, cwd, env = {}, tls }) {
+function httpsPhp({ script, cwd, env = {}, tls, phpArgs = [] }) {
   const server = https.createServer({ key: tls.key, cert: tls.cert }, (req, res) => {
     const chunks = [];
     req.on('data', c => chunks.push(c));
@@ -42,7 +42,8 @@ function httpsPhp({ script, cwd, env = {}, tls }) {
         if (name === 'content-type' || name === 'content-length') continue;
         cgi['HTTP_' + name.toUpperCase().replace(/-/g, '_')] = Array.isArray(value) ? value.join(', ') : String(value);
       }
-      const php = spawn('php-cgi', ['-d', 'cgi.force_redirect=0', '-d', 'output_buffering=0'], { cwd, env: cgi });
+      // PHP's own HTTPS calls (curl, streams) trust the test certificate too
+      const php = spawn('php-cgi', ['-d', 'cgi.force_redirect=0', '-d', 'output_buffering=0', '-d', `curl.cainfo=${tls.certPath}`, '-d', `openssl.cafile=${tls.certPath}`, ...phpArgs], { cwd, env: cgi });
       const out = [];
       php.stdout.on('data', c => out.push(c));
       php.stderr.on('data', () => {});

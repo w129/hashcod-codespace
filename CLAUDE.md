@@ -60,6 +60,13 @@ icon — must be **extra-mega-excellent**, not just functional. Before calling a
 - Prefer polish that's cheap to maintain (consistent tokens, reused components) over one-off
   flourishes that only look good once.
 
+- **Component references (owner's standing instruction):** for every new or reworked component, study
+  **Watermelon UI** (MIT-licensed shadcn/Tailwind registry of animated components, blocks and dashboards) and
+  **Beautiful UI** as the reference for patterns, spacing, motion and states, then adapt them to the platform:
+  `.htk-shell` tokens in the React tools, `components/constancia-verify.css` tokens on the strict-CSP public pages
+  (no framework, no external CDN there). Adapt, don't paste: keep our tokens, dark mode, reduced motion and
+  Spanish copy, and credit the source in a code comment when a component is closely derived from one.
+
 This is a standing instruction for every session on this repo, not a one-time request.
 
 ## Skills

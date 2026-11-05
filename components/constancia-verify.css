@@ -90,3 +90,4 @@ button.cv-download:disabled { opacity: .45; cursor: default; }
 .cv-embed-preview { margin: 8px 0 0; } .cv-embed button { margin-top: 2px; }
 .cv-ots { margin: 10px 0 0; padding: 10px 14px; border: 1px solid #f2c97d; border-radius: 10px; background: #fffaf0; font-size: 14px; }
 .cv-ots code { overflow-wrap: anywhere; }
+.cv-ots--done { border-color: #9fd8b3; background: #effaf3; } .cv-ots a { color: inherit; }

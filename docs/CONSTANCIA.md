@@ -266,3 +266,12 @@ webhooks. En producción todo sale por **HTTPS** (calendarios `https://…openti
 `http://127.0.0.1` solo se admite en pruebas (`APP_ENV=test`). El chequeo de disponibilidad (`uptime.yml`) llama además a
 `https://hashcodcodespace.dev/api/constancia/ledger-head`, así que corre aunque no haya visitas.
 `HASHCOD_MAINTENANCE=off` lo desactiva. Los scripts `constancia-ots-upgrade.php`/`-stamp.php` siguen sirviendo a mano.
+
+## Claves de API para integradores (2026-11-05)
+
+Constancias › Integraciones › **Claves de API**: el admin crea una clave (nombre y cuota de 10 a 600 consultas por
+minuto); se muestra **una vez** (`hck_` + 48 hex) y se guarda solo su SHA-256. `verify-batch` con
+`Authorization: Bearer hck_…` usa la cuota de la clave (por clave, no por IP; el límite general de la API por IP no
+la recorta) y responde `X-RateLimit-Limit`; una clave desconocida o revocada da **401** (sin volver a la cuota
+anónima) y los intentos con claves inválidas tienen su propio límite por IP. Se cuenta el uso diario (peticiones y
+constancias verificadas), nunca qué se consultó. Revocar la desactiva al instante. Documentado en `/integraciones`.

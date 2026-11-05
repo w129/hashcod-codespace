@@ -13,6 +13,45 @@ async function call(options) {
 }
 const when = seconds => seconds ? new Date(seconds * 1000).toLocaleString('es', { dateStyle: 'short', timeStyle: 'short' }) : '';
 
+// Integrator API keys for the batch verification API: shown once, stored as a hash, own per-minute quota.
+function ApiKeys() {
+  const [keys, setKeys] = useState(null), [name, setName] = useState(''), [rate, setRate] = useState(60);
+  const [secret, setSecret] = useState(null), [error, setError] = useState(''), [busy, setBusy] = useState(false), [note, setNote] = useState('');
+  const req = async body => {
+    const response = await fetch('/api/constancia/apikeys', { credentials: 'same-origin', cache: 'no-store', ...(body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}) }).catch(() => null);
+    return response ? response.json().catch(() => ({})) : {};
+  };
+  const load = useCallback(async () => { const data = await req(); setKeys(data.ok ? data.keys : []); }, []);
+  useEffect(() => { load(); }, [load]);
+  const create = async event => {
+    event.preventDefault(); setBusy(true); setError(''); setSecret(null); setNote('');
+    const data = await req({ action: 'create', name: name.trim(), perMinute: Number(rate) });
+    setBusy(false);
+    if (!data.ok) { setError(data.error || 'No se pudo crear la clave.'); return; }
+    setSecret({ name: data.key.name, value: data.secret }); setName(''); load();
+  };
+  const revoke = async id => { if (!window.confirm('¿Revocar esta clave? Las integraciones que la usen dejarán de funcionar al instante.')) return; setBusy(true); await req({ action: 'revoke', id }); setBusy(false); load(); };
+  const copy = async () => { try { await navigator.clipboard.writeText(secret.value); setNote('Clave copiada.'); } catch { setNote('Copia la clave manualmente.'); } };
+  return <section className="hst-apikeys" aria-labelledby="hst-apikeys-t">
+    <h3 id="hst-apikeys-t">Claves de API (verificación por lotes)</h3>
+    <p className="htk-muted">Para integradores que verifican muchas constancias: <code>Authorization: Bearer hck_…</code> en <code>POST /api/constancia/public/verify-batch</code> con su propia cuota (sin clave: 10 consultas por minuto e IP). Solo se cuenta el uso diario, nunca qué se consultó.</p>
+    <form onSubmit={create} noValidate><fieldset className="hst-grid" disabled={busy}><legend>Nueva clave</legend>
+      <label className="hst-field"><span>Nombre del integrador</span><input maxLength={80} placeholder="p. ej. Banco Ejemplo" value={name} onChange={e => setName(e.target.value)} /></label>
+      <label className="hst-field"><span>Consultas por minuto (10–600)</span><input type="number" min={10} max={600} value={rate} onChange={e => setRate(e.target.value)} /></label>
+      <div className="hst-actions hst-field--wide"><button type="submit" className="htk-button htk-button--primary" disabled={busy || name.trim().length < 2}>Crear clave</button></div>
+    </fieldset></form>
+    {error && <p className="htk-notice htk-notice--warn" role="alert">{error}</p>}
+    {note && <p className="htk-notice" role="status">{note}</p>}
+    {secret && <div className="hst-secret" role="status"><b>Clave para {secret.name}</b><span>Cópiala ahora: no se volverá a mostrar.</span><code data-apikey>{secret.value}</code><button type="button" className="htk-button" onClick={copy}>Copiar</button></div>}
+    {keys === null ? <p className="htk-muted" role="status">Cargando claves…</p> : keys.length === 0 ? <p className="htk-muted hst-empty">Aún no hay claves de API.</p>
+      : <table className="hst-deliveries hst-keytable"><thead><tr><th>Integrador</th><th>Clave</th><th>Cuota</th><th>Uso</th><th>Estado</th></tr></thead><tbody>
+        {keys.map(k => <tr key={k.id}><td>{k.name}</td><td><code>{k.prefix}…</code></td><td>{k.perMinute}/min</td>
+          <td>{k.requestsToday} hoy · {k.requests30} en 30 días ({k.items30} constancias)</td>
+          <td>{k.active ? <button type="button" className="htk-button" disabled={busy} onClick={() => revoke(k.id)}>Revocar</button> : <span className="hst-badge hst-badge--cancelled">Revocada</span>}</td></tr>)}
+      </tbody></table>}
+  </section>;
+}
+
 export default function SealIntegrations() {
   const [hooks, setHooks] = useState(null);
   const [url, setUrl] = useState(''), [events, setEvents] = useState(Object.keys(EVENTS));
@@ -48,6 +87,8 @@ export default function SealIntegrations() {
   const copy = async () => { try { await navigator.clipboard.writeText(secret.value); setNote('Secreto copiado.'); } catch { setNote('Copia el secreto manualmente.'); } };
 
   return <div className="hst-body hst-integrations">
+    <ApiKeys />
+    <h3 className="hst-integrations-h">Webhooks firmados</h3>
     <p className="htk-muted">Avisa a los sistemas de tus clientes cuando se emite o se revoca una constancia. Cada envío es un <code>POST</code> JSON firmado con
       <code> X-Hashcod-Signature: sha256=HMAC(secreto, "timestamp.cuerpo")</code>. Solo URL <b>https</b> públicas (nunca redes internas); sin datos del titular.</p>
     <form onSubmit={create} noValidate><fieldset className="hst-grid">

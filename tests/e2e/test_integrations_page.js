@@ -47,7 +47,7 @@ const decode = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot
       const errors = []; page.on('pageerror', e => errors.push(e.message));
       await page.goto(target + '/integraciones');
       await page.locator('#webhooks').waitFor();
-      assert.equal(await page.locator('.cvd-code').count(), 8, 'eight copyable examples');
+      assert.equal(await page.locator('.cvd-code').count(), 9, 'nine copyable examples');
       await page.locator('.cvd-copy').first().click();
       await page.locator('.cvd-copy.ok').first().waitFor();
       assert.match(await page.evaluate(() => navigator.clipboard.readText()), /verify-batch/, 'the copy button copies the example');

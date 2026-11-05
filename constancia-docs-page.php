@@ -19,6 +19,14 @@ curl -s {BASE}/api/constancia/public/verify-batch \
   -H 'Content-Type: application/json' \
   -d '{"items":["HC-2026-000001",{"number":"HC-2026-000002","sha512":"<sha512 del archivo>"}]}'
 TXT;
+    $batchKey = <<<'TXT'
+# Con clave de integrador (cuota propia; pídela al administrador). Nunca la pongas en código del navegador.
+curl -s {BASE}/api/constancia/public/verify-batch \
+  -H "Authorization: Bearer $HASHCOD_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"items":["HC-2026-000001"]}'
+# Cabecera X-RateLimit-Limit = tu cuota por minuto; 401 si la clave no es válida o está revocada; 429 si la superas.
+TXT;
     $batchAnswer = <<<'TXT'
 {
   "ok": true, "count": 2,
@@ -118,8 +126,8 @@ TXT;
         . '<h1>Integra las constancias en tus sistemas</h1>'
         . '<p class="cv-lead">Verifica obras y archivos tokenizados —también los creados con IA— desde tu código: consulta por lotes, guarda la prueba firmada y recibe avisos firmados cuando una constancia se emite o se revoca. Sin claves de API para leer: todo lo público es verificable por cualquiera.</p>'
         . $nav
-        . '<section id="lote"><h2>1 · API de verificación por lotes</h2><p><code>POST /api/constancia/public/verify-batch</code> · hasta <b>50</b> elementos · 10 consultas por minuto e IP · CORS abierto, sin cookies. Cada elemento es un número o <code>{number, sha512}</code> con el SHA-512 del archivo (calcúlalo tú: el archivo nunca se envía).</p>'
-        . $code('bash', 'Petición', $batch) . $code('json', 'Respuesta (resumida)', $batchAnswer)
+        . '<section id="lote"><h2>1 · API de verificación por lotes</h2><p><code>POST /api/constancia/public/verify-batch</code> · hasta <b>50</b> elementos · 10 consultas por minuto e IP (o la cuota de tu clave de API) · CORS abierto, sin cookies. Cada elemento es un número o <code>{number, sha512}</code> con el SHA-512 del archivo (calcúlalo tú: el archivo nunca se envía).</p>'
+        . $code('bash', 'Petición', $batch) . $code('bash', 'Con clave de API (integradores)', $batchKey) . $code('json', 'Respuesta (resumida)', $batchAnswer)
         . '<ul class="cvd-list"><li><b>valid</b>: firma, huella, compromiso, sello de tiempo y roles correctos, libro intacto y estado vigente.</li><li><b>fileMatch</b>: el archivo es el registrado o una hoja de su manifiesto Merkle. En constancias <b>privadas</b> siempre es <code>null</code>: la API nunca revela si un archivo coincide.</li><li>Errores por elemento (<code>invalid_number</code>, <code>invalid_sha512</code>, <code>found: false</code>) no tumban el lote.</li></ul>'
         . '<p>Sin programar: <a href="/verificar-lote">Verificar lote</a> en el navegador, con exportación a CSV.</p></section>'
         . '<section id="jsonld"><h2>2 · Prueba portable (JSON-LD firmado)</h2><p><code>GET /api/constancia/public/{N}.jsonld</code> entrega la credencial W3C <b>tal como se firmó</b> (<code>eddsa-jcs-2022</code>, Ed25519) con la procedencia de IA. Guárdala: se verifica sin esta plataforma con la clave de <code>/.well-known/did.json</code>.</p>'

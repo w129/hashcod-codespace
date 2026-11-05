@@ -173,13 +173,23 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
     const receiver = require('node:http').createServer((req, res) => { let b = ''; req.on('data', c => b += c); req.on('end', () => { received.push({ headers: req.headers, body: b }); res.end('ok'); }); });
     await new Promise(r => receiver.listen(0, '127.0.0.1', r));
     await admin.click('[role=tab]:has-text("Integraciones")');
-    await admin.waitForSelector('.hst-integrations .hst-empty');
+    await admin.waitForSelector('.hst-integrations > .hst-empty');
+    // API key for an integrator: shown once, listed by prefix with its quota
+    await admin.fill('.hst-apikeys input[maxlength="80"]', 'Banco Ejemplo');
+    await admin.fill('.hst-apikeys input[type=number]', '120');
+    await admin.click('.hst-apikeys button[type=submit]');
+    const apiKeyShown = await admin.locator('.hst-apikeys [data-apikey]').textContent();
+    assert.match(apiKeyShown, /^hck_[a-f0-9]{48}$/, 'the API key is shown once');
+    await admin.waitForSelector(`.hst-keytable td:has-text("${apiKeyShown.slice(0, 12)}")`);
+    assert((await admin.locator('.hst-keytable').innerText()).includes('120/min'), 'listed with its quota');
+    const keyedRes = await fetch(target + 'api/constancia/public/verify-batch', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + apiKeyShown }, body: JSON.stringify({ items: [number] }) });
+    assert(keyedRes.ok && keyedRes.headers.get('x-ratelimit-limit') === '120', 'the key works with its own quota');
     await admin.fill('.hst-integrations input[type=url]', 'https://192.168.1.10/hook');
-    await admin.click('.hst-integrations button[type=submit]');
+    await admin.click('.hst-integrations > form button[type=submit]');
     await admin.waitForSelector('.hst-integrations [role=alert]:has-text("no una IP")');
     await admin.fill('.hst-integrations input[type=url]', `http://127.0.0.1:${receiver.address().port}/hook`);
-    await admin.click('.hst-integrations button[type=submit]');
-    const whSecret = await admin.locator('.hst-secret code').textContent();
+    await admin.click('.hst-integrations > form button[type=submit]');
+    const whSecret = await admin.locator('.hst-integrations > .hst-secret code').textContent();
     assert.match(whSecret, /^whsec_[a-f0-9]{48}$/, 'the secret is shown once after creating');
     await admin.waitForSelector('.hst-hooks li');
     await admin.click('.hst-hooks button:has-text("Enviar prueba")');

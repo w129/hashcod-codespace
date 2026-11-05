@@ -110,6 +110,7 @@ jobs:
           php tests/test_constancia_metrics.php
           php tests/test_constancia_ots.php
           php tests/test_constancia_maintenance.php
+          php tests/test_constancia_projects.php
           node tests/test_constancia_sdk.js
           php tests/test_constancia_store.php
           php tests/test_constancia_ledger_anchor.php

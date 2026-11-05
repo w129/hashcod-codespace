@@ -142,3 +142,4 @@ textarea, input { background: var(--surface); color: var(--ink); }
 .cvm .cv-checks li.na b { color: var(--muted); }
 .cvm-empty { display: grid; gap: 4px; place-items: center; margin-top: 14px; padding: 26px 16px; border: 1px dashed var(--line-strong); border-radius: 12px; text-align: center; color: var(--muted); }
 .cvm-empty b { color: var(--ink); font-size: 14.5px; } .cvm-empty p { margin: 0; max-width: 46ch; font-size: 13.5px; }
+.cv-state.warn { border-color: var(--warn-line); background: var(--warn-soft); color: var(--warn); }

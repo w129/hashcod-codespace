@@ -358,6 +358,7 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
     }
     // /verificar-manifiesto: the constancia revoked above, dropped as its PDF (manifest extracted in the browser) and its original file;
     // then a vigente one (issued from the self-service request) dropped as .json; then a forged manifest and other JSON
+    await new Promise(d => setTimeout(d, 10500));   // stay under the per-IP API burst limit (40 requests / 10 s)
     const pdfRes = await fetch(`${target}api/constancia/file/${number}.pdf`, { headers: { Cookie: `__Host-hashcod_admin_ticket=${adminTicket}`, 'X-L8-Render-CF-IP': ADMIN_IP } });
     const constanciaPdf = Buffer.from(await pdfRes.arrayBuffer());
     assert(pdfRes.ok && constanciaPdf.subarray(0, 5).toString() === '%PDF-', 'the admin downloads the constancia PDF');

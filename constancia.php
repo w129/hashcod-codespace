@@ -601,7 +601,7 @@ function constanciaServePublic(string $uri): void {
             . '<div class="cv-drop cvm-drop cvm-drop--optional" id="cvm-orig-drop" tabindex="0" role="button" aria-label="Elegir el archivo original (opcional)"><p><b>2 · Archivo original</b> <small>(opcional)</small><br><small>Su SHA-512 se calcula aquí para comprobar que es el mismo que el de la credencial.</small></p><p class="cvm-picked" aria-live="polite"></p><input type="file" id="cvm-orig"></div>'
             . '<p id="cvm-status" class="cv-state cvm-hidden" role="status"></p><div id="cvm-result"></div>'
             . '<p class="cv-cli">Desde código: <a href="/integraciones#sdk">SDK para Node.js y Python</a> · <a href="/verificar-lote">Verificar lote</a> · <a href="/transparencia">Transparencia</a></p>'
-            . '</main><script src="/components/sha512-stream.js?v=1"></script><script src="/components/constancia-manifest.js?v=2"></script></body></html>';
+            . '</main><script src="/components/sha512-stream.js?v=1"></script><script src="/components/constancia-manifest.js?v=3"></script></body></html>';
         return;
     }
     if ($uri === '/verificar-lote') {

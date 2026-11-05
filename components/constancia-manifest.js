@@ -189,7 +189,8 @@
       var ok = m.sig.ok && m.issuerOk && match !== false && m.status !== 'revocada';
       say(!m.sig.ok ? 'La firma NO es válida: el manifiesto se modificó o no lo emitió este dominio.' : !m.issuerOk ? 'Firma válida, pero el emisor no es este dominio.'
         : match === false ? 'Firma válida, pero el archivo que elegiste NO es el de esta credencial.' : m.status === 'revocada' ? 'Firma válida' + (match ? ' y el archivo coincide' : '') + ', pero la constancia está REVOCADA.'
-        : 'Credencial de contenido válida' + (match ? ' y el archivo coincide.' : '.'), ok ? 'ok' : 'bad');
+        : m.status === null ? 'Firma válida' + (match ? ' y el archivo coincide' : '') + ', pero no se pudo consultar si la constancia sigue vigente. Ábrela para comprobarlo.'
+        : 'Credencial de contenido válida' + (match ? ' y el archivo coincide.' : '.'), ok && m.status !== null ? 'ok' : m.status === null && ok ? 'warn' : 'bad');
       var checks = el('ul', { class: 'cv-checks' }, [
         check(m.sig.ok, 'Firma Ed25519 (eddsa-jcs-2022) del emisor', m.sig.ok ? (m.credential.proof || {}).verificationMethod : 'Motivo: ' + m.sig.reason),
         check(m.issuerOk, 'Emitida por este dominio', m.credential.issuer),
@@ -215,6 +216,16 @@
       out.append(el('h2', {}, 'Comprobaciones'), checks, card);
     }
 
+    // the constancia's current state (vigente / revocada); one retry when the per-IP limit answers 429
+    function publicStatus(number, retries) {
+      return fetch('/api/constancia/public/' + number, { credentials: 'omit' }).then(function (r) {
+        if (r.status === 429 && retries > 0) {
+          var wait = Math.min(5, Math.max(1, Number(r.headers.get('Retry-After')) || 2)) * 1000;
+          return new Promise(function (done) { setTimeout(done, wait); }).then(function () { return publicStatus(number, retries - 1); });
+        }
+        return r.ok ? r.json() : null;
+      }).catch(function () { return null; });
+    }
     function load(file) {
       var run = ++state.run;
       say('Leyendo y verificando ' + file.name + '…', '');
@@ -223,7 +234,7 @@
         var number = (m.credential.credentialSubject && m.credential.credentialSubject.constancia || {}).number;
         return Promise.all([
           fetch('/.well-known/did.json', { credentials: 'omit' }).then(function (r) { if (!r.ok) throw new Error('did'); return r.json(); }),
-          /^HC-\d{4}-\d{6}$/.test(number || '') ? fetch('/api/constancia/public/' + number, { credentials: 'omit' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }) : null
+          /^HC-\d{4}-\d{6}$/.test(number || '') ? publicStatus(number, 1) : null
         ]).then(function (res) {
           return verifyCredential(m.credential, res[0]).then(function (sig) {
             if (run !== state.run) return;

@@ -131,3 +131,16 @@
 .hss-hvalue { text-align: right; font-variant-numeric: tabular-nums; color: var(--hss-ink); }
 .hss-empty { padding: 14px; border: 1px dashed #e0e0e0; border-radius: 10px; text-align: center; } .hss-foot { font-size: 11.5px; }
 @media (max-width: 640px) { .hss-hbars li { grid-template-columns: minmax(80px, 110px) minmax(0, 1fr) 40px; } .hss-tile b { font-size: 22px; } }
+/* Mis constancias: share row and AI provenance (full-width rows under each constancia) */
+.hst-share, .hst-provenance { flex-basis: 100%; }
+.hst-share { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding-top: 8px; border-top: 1px dashed #ededed; }
+.hst-share-btn { min-height: 30px; padding: 4px 10px; border: 1px solid #e5e5e5; border-radius: 999px; background: #fafafa; color: #202020; font: inherit; font-size: 12px; cursor: pointer; }
+.hst-share-btn:hover { border-color: #c9c9c9; } .hst-share-btn:focus-visible { outline: 2px solid #141413; outline-offset: 2px; }
+.hst-share-badge { margin-left: auto; max-width: 100%; height: 20px; }
+.hst-provenance { padding: 8px 10px; border-radius: 8px; background: #fafafa; font-size: 12.5px; }
+.hst-provenance summary { cursor: pointer; font-weight: 600; }
+.hst-provenance dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; margin: 8px 0 4px; }
+.hst-provenance dt { color: #858585; } .hst-provenance dd { margin: 0; overflow-wrap: anywhere; }
+.hst-provenance ul { margin: 4px 0; padding-left: 18px; } .hst-provenance small { color: #858585; }
+@media (max-width: 600px) { .hst-share-badge { margin-left: 0; } .hst-provenance dl { grid-template-columns: 1fr; } }
+.hst-list .hst-provenance li { display: list-item; padding: 2px 0; border: 0; border-radius: 0; overflow-wrap: anywhere; }

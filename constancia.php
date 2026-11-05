@@ -4,7 +4,7 @@
  *
  *   Accounts (signed-in account; no signature, no period):
  *     GET  /api/constancia/mine            the approved (vigente) constancias the administrator assigned to this account
- *     GET  /api/constancia/mine/file/{N}.pdf|.cod   only for a constancia of this account
+ *     GET  /api/constancia/mine/file/{N}.pdf|.cod|.jsonld   only for a constancia of this account
  *   Administrator only (admin dashboard > Negocio > Constancias; adminCredentialAuthorized()):
  *     GET  /api/constancia/status          configuration
  *     POST /api/constancia/seal            JSON fields (see constanciaValidateInput) + ownerEmail; the asset only arrives as hex digests
@@ -79,7 +79,7 @@ function constanciaAssignOwner(PDO $pdo, string $number, array $account): void {
 /** Approved constancias of the signed-in account (by account id, or by its e-mail when assigned before the id was known). */
 function constanciaForAccount(PDO $pdo, string $uid, string $email, ?string $number = null): array {
     constanciaOwnersEnsure($pdo);
-    $sql = 'SELECT c.number, c.holder_name, c.asset_name, c.asset_type, c.version, c.visibility, c.status, c.tsa_gen_time, c.fingerprint, o.assigned_at
+    $sql = 'SELECT c.number, c.holder_name, c.asset_name, c.asset_type, c.version, c.visibility, c.status, c.tsa_gen_time, c.fingerprint, c.ai_use, c.credential_json, o.assigned_at
         FROM constancias c JOIN constancia_owners o ON o.number = c.number
         WHERE c.status = \'vigente\' AND (o.owner_uid = ? OR (o.owner_uid IS NULL AND o.owner_email = ?))' . ($number !== null ? ' AND c.number = ?' : '') . ' ORDER BY o.assigned_at DESC LIMIT 200';
     $st = $pdo->prepare($sql);
@@ -88,6 +88,17 @@ function constanciaForAccount(PDO $pdo, string $uid, string $email, ?string $num
 }
 
 function constanciaSendFile(array $row, string $ext): void {
+    if ($ext === 'jsonld') {   // the signed credential exactly as signed (owner download; also for private constancias)
+        $bytes = (string)((constanciaReadCod((string)$row['cod']) ?? [])['credential.json'] ?? '');
+        if ($bytes === '') { constanciaJson(['ok' => false, 'error' => 'Paquete incompleto'], 500); return; }
+        header('Content-Type: application/vc+ld+json; charset=utf-8');
+        header('Content-Disposition: attachment; filename="' . $row['number'] . '.credential.jsonld"');
+        header('Content-Length: ' . strlen($bytes));
+        header('Cache-Control: private, no-store');
+        header('X-Content-Type-Options: nosniff');
+        echo $bytes;
+        return;
+    }
     try { $bytes = $ext === 'pdf' ? constanciaStoredPdf($row) : (string)$row['cod']; }
     catch (Throwable) { constanciaJson(['ok' => false, 'error' => 'No se pudo generar el PDF.'], 500); return; }
     header('Content-Type: ' . ($ext === 'pdf' ? 'application/pdf' : 'application/octet-stream'));
@@ -252,12 +263,19 @@ function constanciaHandleApi($uri): bool {
         if ($session === null) { constanciaJson(['ok' => false, 'code' => 'signin_required', 'error' => 'Inicia sesión con tu cuenta para ver tus constancias.'], 401); return true; }
         $pdo = constanciaDb();
         if ($path === 'mine') {
-            $items = array_map(static fn(array $row): array => $row + ['verifyUrl' => constanciaVerifyUrl($row['number'], $row['fingerprint'])],
-                constanciaForAccount($pdo, (string)$session['uid'], (string)$session['email']));
+            // The owner's own constancias: links, the badge snippet and the signed AI provenance (also for private ones).
+            $items = array_map(static function (array $row): array {
+                $declaration = (json_decode((string)$row['credential_json'], true) ?: [])['credentialSubject']['declaration'] ?? [];
+                unset($row['credential_json']);
+                $verify = constanciaVerifyUrl($row['number']);
+                return $row + ['verifyUrl' => constanciaVerifyUrl($row['number'], $row['fingerprint']), 'aiUseLabel' => CONSTANCIA_AI_USE[$row['ai_use']] ?? $row['ai_use'],
+                    'aiProvenance' => $declaration['aiProvenance'] ?? null, 'aiProvenanceFiles' => $declaration['aiProvenanceFiles'] ?? null,
+                    'badgeSnippet' => '<a href="' . $verify . '" target="_blank" rel="noopener"><img src="https://' . constanciaDomain() . '/badge/' . $row['number'] . '.svg" alt="Constancia ' . $row['number'] . ' verificable en Hashcod" height="20"></a>'];
+            }, constanciaForAccount($pdo, (string)$session['uid'], (string)$session['email']));
             constanciaJson(['ok' => true, 'items' => $items]);
             return true;
         }
-        if (preg_match('#^mine/file/(HC-\d{4}-\d{6})\.(pdf|cod)$#', $path, $m) && constanciaForAccount($pdo, (string)$session['uid'], (string)$session['email'], $m[1])) {
+        if (preg_match('#^mine/file/(HC-\d{4}-\d{6})\.(pdf|cod|jsonld)$#', $path, $m) && constanciaForAccount($pdo, (string)$session['uid'], (string)$session['email'], $m[1])) {
             constanciaSendFile(constanciaRowByNumber($pdo, $m[1]), $m[2]);
             return true;
         }

@@ -36,6 +36,19 @@ const A = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', B = 'bbbbbbbb-bbbb-bbbb-bbbb-b
       assert.equal(await page.locator('.hfc-edge').count(), 2);
       assert.match(await page.locator('.hfc-quota').textContent(), /3\/25/);
       assert.match(await page.locator('.hfc-card--condition').textContent(), /Si\s*solicitud\s*plan\.pdf\s*está\s*Pendiente/);
+      assert.equal(await page.locator('.hfc-constancia').count(), 0, 'no constancia link before one is issued');
+      // The administrator issued a constancia from this request: the account gets the verification link.
+      reply = { status: 200, body: { ok: true, quota: { used: 3, limit: 25 }, requests: [{ ...row(A, 'plan.pdf', 'completed'), constanciaNumber: 'HC-2026-000042' }, row(B, 'informe.pdf', 'completed', C), row(C, 'acta.pdf', 'delayed')] } };
+      await page.evaluate(() => window.dispatchEvent(new CustomEvent('hashcod:requests-changed')));
+      const constancia = page.locator('a.hfc-constancia');
+      await constancia.waitFor();
+      assert.equal(await constancia.textContent(), 'Constancia HC-2026-000042 · Verificar');
+      assert.equal(await constancia.getAttribute('href'), '/verify/HC-2026-000042');
+      assert.match(await page.locator('.hfc-summary').textContent(), /con la constancia HC-2026-000042/);
+      if (process.env.FLOW_SHOT_DIR) await page.screenshot({ path: path.join(process.env.FLOW_SHOT_DIR, `flow-constancia-${viewport.width}.png`), fullPage: true });
+      reply = { status: 200, body: { ok: true, quota: { used: 3, limit: 25 }, requests: [row(A, 'plan.pdf', 'pending'), row(B, 'informe.pdf', 'completed', C), row(C, 'acta.pdf', 'delayed')] } };
+      await page.evaluate(() => window.dispatchEvent(new CustomEvent('hashcod:requests-changed')));
+      await page.getByText('En cola de revisión').waitFor();
 
       // Dropdown: real options with each request's state; picking one rebuilds the outcome.
       await page.locator('.hfc-chip').click();

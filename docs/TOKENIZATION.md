@@ -131,3 +131,11 @@ Negocio › Constancias (PSOT) con el nombre del archivo, el correo de contacto 
 modelo, el aporte y la **huella del prompt** ya cargados (el texto del prompt nunca existió en el servidor: se firma la
 huella tal cual, o el admin la quita). El administrador elige el archivo para el hash, revisa el titular y emite. El
 traspaso vive solo en memoria y se usa una vez (`center-empty-state-build/seal-prefill.js`).
+
+**Constancia vinculada (2026-11-05):** al emitir desde una solicitud, el panel llama `action: link`
+(`/api/hashcod-tokenization`, solo administrador). PHP comprueba en el registro del emisor que la constancia existe
+y está **vigente** antes de reenviarla; la Edge guarda el número en `tokenization_requests.constancia_number`
+(migración `20261105130000_tokenization_constancia.sql`; sin ella responde 503 «falta aplicar la migración» y la
+constancia sigue emitida). El admin ve «Constancia HC-… · Verificar» en la fila y la cuenta, en «Proceso de tus
+solicitudes» (`/api/platform-requests` → `constanciaNumber`). Desplegar: aplicar la migración en el SQL Editor y
+redesplegar `hashcod-shared-cloud`.

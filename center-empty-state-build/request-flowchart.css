@@ -49,3 +49,5 @@
 @keyframes hfc-pop { from { opacity:0; transform:scale(.96) translateY(3px); } to { opacity:1; transform:none; } }
 @media (max-width: 360px) { .hfc-chip-label { max-width:7em; } .hfc-word--lead { width:auto; } }
 @media (prefers-reduced-motion: reduce) { .hfc-canvas, .hfc-card, .hfc-edge, .hfc-menu, .hfc-menu-hover { transition:none; animation:none; } }
+.hfc-constancia { align-self:center; display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:999px; background:#ecfdf3; color:#15803d; box-shadow:0 0 0 1px #bbf7d0; font:600 12px/1.4 'IBM Plex Mono', ui-monospace, monospace; text-decoration:none; }
+.hfc-constancia:hover { background:#dcfce7; } .hfc-constancia:focus-visible { outline:2px solid #15803d; outline-offset:2px; }

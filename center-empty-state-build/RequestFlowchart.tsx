@@ -39,6 +39,7 @@ export type RequestRow = {
   createdAt: string | null;
   updatedAt?: string | null;
   certificateId: string | null;
+  constanciaNumber?: string | null;
 };
 
 const STATUS = {
@@ -331,7 +332,7 @@ export default function RequestFlowchart() {
     : status === 'loading' ? 'Cargando tus solicitudes…'
     : 'Envía un archivo desde Tokenización y aquí verás su proceso.';
   const steps = buildSteps(selected, notice);
-  const summary = selected ? `Solicitud ${selected.name}: ${(STATUS[selected.status] ?? STATUS.pending).label}${selected.certificateId ? ', sellada con PSOT' : ''}.` : notice;
+  const summary = selected ? `Solicitud ${selected.name}: ${(STATUS[selected.status] ?? STATUS.pending).label}${selected.certificateId ? ', sellada con PSOT' : ''}${selected.constanciaNumber ? `, con la constancia ${selected.constanciaNumber}` : ''}.` : notice;
 
   return (
     <section className="hfc" aria-labelledby="hfc-title">
@@ -341,6 +342,7 @@ export default function RequestFlowchart() {
       </header>
       <FlowCanvas steps={steps} requests={rows} selected={selected} onSelect={setPickedId} />
       <p className="hfc-summary" role="status">{summary}</p>
+      {selected?.constanciaNumber && <a className="hfc-constancia" href={`/verify/${selected.constanciaNumber}`} target="_blank" rel="noopener noreferrer">Constancia {selected.constanciaNumber} · Verificar</a>}
     </section>
   );
 }

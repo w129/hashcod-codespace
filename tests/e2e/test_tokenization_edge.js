@@ -4,7 +4,7 @@ const esbuild = require('../../center-empty-state-build/node_modules/esbuild');
 const root = path.resolve(__dirname, '../../supabase/functions/hashcod-shared-cloud');
 const period = '12345678-1234-1234-1234-123456789abc';
 const mac = async value => crypto.createHmac('sha256', 'only-a-test-secret').update(value).digest('hex');
-let active = true, revision = 'test-revision', saved = null, inserts = 0, provenanceColumn = true; const mineQueries = [];
+let active = true, revision = 'test-revision', saved = null, inserts = 0, provenanceColumn = true, constanciaColumn = true; const mineQueries = [];
 const key = 'only-a-test-administrator-key';
 const core = {
   fail: (status, message) => { throw Object.assign(Error(message), { status }); }, json: data => Response.json(data),
@@ -15,12 +15,17 @@ const core = {
   },
   sql: async (parts, ...values) => {
     const query = parts.join('?');
-    if (query.includes('tokenization_requests r where r.period_id')) { mineQueries.push(values); return saved ? [{id:saved.id,file_name:saved.file_name,status:saved.status,created_at:saved.created_at,updated_at:saved.updated_at||saved.created_at,certificate_id:null,phone:saved.phone,email:saved.email}] : []; }
+    if (query.includes('tokenization_requests r where r.period_id')) { mineQueries.push(values); return saved ? [{id:saved.id,file_name:saved.file_name,status:saved.status,created_at:saved.created_at,updated_at:saved.updated_at||saved.created_at,certificate_id:null,constancia_number:saved.constancia_number,phone:saved.phone,email:saved.email}] : []; }
     if (query.includes('from hashcod_shared.subscriptions')) return [{plan:'monthly',expires_at:9999999999,period_id:period}];
     if (query.includes('count(*)')) return [{total:0}];
     if (query.includes('access_periods')) return active ? [{ id: period }] : [];
     if (query.includes('tokenization_config')) return [{ admin_hash: crypto.createHash('sha256').update(key).digest('hex'), revision }];
     if (query.includes('from hashcod_shared.files')) return [{ id: 'fv_testfile123', name: '<script>alert(1)</script>.pdf', mime:'application/pdf',size:4,price_usd_cents:1000,code_hash:await mac('code|fv_testfile123|chosen-code') }];
+    if (query.startsWith('update') && query.includes('constancia_number')) {
+      if (!constanciaColumn) throw Object.assign(new Error('column "constancia_number" does not exist'), { code: '42703' });
+      if (!saved || saved.id !== values[1]) return [];
+      saved = { ...saved, constancia_number: values[0], updated_at: new Date().toISOString() }; return [saved];
+    }
     if (query.startsWith('update')) {
       if (!saved || saved.id !== values[1] || saved.status !== values[2]) return [];
       saved = { ...saved, status: values[0], updated_at: new Date().toISOString() }; return [saved];
@@ -98,5 +103,14 @@ function load(name) {
  const listed=await(await tokenization('list',request,{token,adminTicket:auth2.adminTicket})).json();
  assert.deepEqual(JSON.parse(JSON.stringify(listed.requests[0].aiProvenance)),{aiUse:'assisted',generator:'Modelo X'},'the admin list returns the declared provenance');
  const mineAi=JSON.stringify(await(await tokenization('mine',request,{token})).json());assert(!mineAi.includes('Modelo X'),'the own-request view stays minimal');
- console.log('Tokenization Edge: period, code, contacts, canonical metadata, idempotency, private list, expiry, rotation and AI provenance OK');
+ // Link the issued constancia to the request (admin only), visible in the admin list and in the account's own view
+ const linkBase={token,adminTicket:auth2.adminTicket,id:saved.id,constancia:'HC-2026-000042'};
+ await assert.rejects(tokenization('link',request,{...linkBase,adminTicket:undefined}),e=>e.status===403);
+ for(const invalid of [{id:'x'},{constancia:'HC-26-1'},{constancia:'<b>'}]) await assert.rejects(tokenization('link',request,{...linkBase,...invalid}),e=>e.status===400);
+ await assert.rejects(tokenization('link',request,{...linkBase,id:'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb'}),e=>e.status===409);
+ constanciaColumn=false;await assert.rejects(tokenization('link',request,linkBase),e=>e.status===503&&/migración/.test(e.message));constanciaColumn=true;
+ const linked=await(await tokenization('link',request,linkBase)).json();assert.equal(linked.request.constanciaNumber,'HC-2026-000042');
+ assert.equal((await(await tokenization('list',request,{token,adminTicket:auth2.adminTicket})).json()).requests[0].constanciaNumber,'HC-2026-000042');
+ assert.equal((await(await tokenization('mine',request,{token})).json()).requests[0].constanciaNumber,'HC-2026-000042','the account sees its constancia number');
+ console.log('Tokenization Edge: period, code, contacts, canonical metadata, idempotency, private list, expiry, rotation, AI provenance and constancia link OK');
 })().catch(e=>{console.error(e);process.exitCode=1});

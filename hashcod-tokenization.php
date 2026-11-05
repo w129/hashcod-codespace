@@ -18,7 +18,7 @@ if (!is_string($raw) || strlen($raw) > 16384) hcsJson(['ok' => false, 'error' =>
 $body = json_decode($raw, true);
 if (!is_array($body)) hcsJson(['ok' => false, 'error' => 'Invalid JSON.'], 400);
 $action = $body['action'] ?? '';
-if (!in_array($action, ['submit', 'open', 'auth', 'list', 'update', 'logout'], true)) hcsJson(['ok' => false, 'error' => 'Unsupported action.'], 400);
+if (!in_array($action, ['submit', 'open', 'auth', 'list', 'update', 'link', 'logout'], true)) hcsJson(['ok' => false, 'error' => 'Unsupported action.'], 400);
 if ($action === 'submit') platformPeriodGuard();
 elseif (!adminCredentialAuthorized()) hcsJson(['ok' => false, 'code' => 'admin_required', 'error' => 'El área de solicitudes solo está disponible en el panel de administración.'], 403);
 $rate = securityRateAllowSliding('tokenization_' . $action, $action === 'auth' ? 6 : ($action === 'open' ? 30 : 60), 60);
@@ -76,7 +76,20 @@ if ($action === 'submit') {
 } else {
     $forward['adminTicket'] = $currentTicket();
     if ($forward['adminTicket'] === '') hcsJson(['ok' => false, 'error' => 'Introduce la clave para ver las solicitudes.'], 403);
-    if ($action === 'update') {
+    if ($action === 'link') {
+        // Only a constancia that exists and is vigente in this issuer's register can be linked to a request.
+        $number = is_string($body['constancia'] ?? null) ? $body['constancia'] : '';
+        if (!preg_match('/^HC-\d{4}-\d{6}$/D', $number)) hcsJson(['ok' => false, 'error' => 'Número de constancia incorrecto.'], 400);
+        require_once __DIR__ . '/constancia-lib.php';
+        try {
+            $st = constanciaDb()->prepare('SELECT status FROM constancias WHERE number = ?');
+            $st->execute([$number]);
+            $found = $st->fetchColumn();
+        } catch (Throwable) { hcsJson(['ok' => false, 'error' => 'No se pudo consultar el registro de constancias.'], 503); }
+        if ($found !== 'vigente') hcsJson(['ok' => false, 'error' => 'Esa constancia no existe o está revocada.'], 404);
+        $forward['id'] = is_string($body['id'] ?? null) ? $body['id'] : '';
+        $forward['constancia'] = $number;
+    } elseif ($action === 'update') {
         foreach (['id', 'status', 'expectedStatus'] as $name) $forward[$name] = is_string($body[$name] ?? null) ? $body[$name] : '';
     } else {
         $forward['offset'] = is_int($body['offset'] ?? null) ? $body['offset'] : 0;

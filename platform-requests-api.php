@@ -26,6 +26,7 @@ foreach (is_array($data['requests'] ?? null) ? array_slice($data['requests'], 0,
         'createdAt' => is_string($row['createdAt'] ?? null) ? $row['createdAt'] : null,
         'updatedAt' => is_string($row['updatedAt'] ?? null) ? $row['updatedAt'] : null,
         'certificateId' => is_string($row['certificateId'] ?? null) && preg_match('/^[a-f0-9-]{36}$/D', $row['certificateId']) ? $row['certificateId'] : null,
+        'constanciaNumber' => is_string($row['constanciaNumber'] ?? null) && preg_match('/^HC-\d{4}-\d{6}$/D', $row['constanciaNumber']) ? $row['constanciaNumber'] : null,
     ];
 }
 $quota = is_array($data['quota'] ?? null) ? $data['quota'] : [];

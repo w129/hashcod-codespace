@@ -28,13 +28,14 @@ const root=path.resolve(__dirname,'../..'),phpBin=process.env.PHP_BIN||'php';
   // Happy path: only the cookie identity is forwarded and the answer is sanitized.
   const cert='cccccccc-cccc-cccc-cccc-cccccccccccc';
   reply={data:{ok:true,quota:{used:3,limit:99},requests:[
-   {id:'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',name:'plan.pdf',status:'completed',createdAt:'2026-10-09T10:00:00Z',updatedAt:'2026-10-09T12:00:00Z',certificateId:cert,email:'leak@example.test',phone:'+18095551234'},
-   {id:'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb',name:'x'.repeat(400),status:'invented',createdAt:null,certificateId:'not-a-uuid'},
+   {id:'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',name:'plan.pdf',status:'completed',createdAt:'2026-10-09T10:00:00Z',updatedAt:'2026-10-09T12:00:00Z',certificateId:cert,constanciaNumber:'HC-2026-000042',email:'leak@example.test',phone:'+18095551234'},
+   {id:'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb',name:'x'.repeat(400),status:'invented',createdAt:null,certificateId:'not-a-uuid',constanciaNumber:'<img src=x>'},
    {id:'not-a-uuid',name:'dropped',status:'pending'}]}};
   const ok=await get();assert.equal(ok.status,200);const data=await ok.json();
   assert.deepEqual(calls.map(c=>c.action),['tokenization.mine']);assert.deepEqual(calls[0].body,{token:'server-period-token'});
   assert.equal(data.quota.limit,25,'the monthly limit is fixed server-side');assert.equal(data.quota.used,3);
   assert.equal(data.requests.length,2,'malformed rows are dropped');assert.equal(data.requests[0].certificateId,cert);
+  assert.equal(data.requests[0].constanciaNumber,'HC-2026-000042');assert.equal(data.requests[1].constanciaNumber,null,'a malformed constancia number is dropped');
   assert.equal(data.requests[1].status,'pending','unknown statuses fall back to pending');assert.equal(data.requests[1].name.length,255);assert.equal(data.requests[1].certificateId,null);
   assert(!JSON.stringify(data).includes('leak@example.test')&&!JSON.stringify(data).includes('+1809'),'contact data is never exposed');
   // Upstream failures become stable, generic errors.

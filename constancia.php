@@ -512,11 +512,14 @@ function constanciaHandleApi($uri): bool {
     return true;
 }
 
+const CONSTANCIA_PDF_RENDER_VERSION = 'v2';
+
 /** PDF bytes for a row, rendered once and cached next to the database. */
 function constanciaStoredPdf(array $row): string {
     $dir = constanciaDataDir() . '/pdf';
     if (!is_dir($dir)) @mkdir($dir, 0700, true);
-    $file = $dir . '/' . $row['number'] . '.pdf';
+    // .v2: since the content credential is embedded; PDFs cached by the previous renderer stay on disk untouched
+    $file = $dir . '/' . $row['number'] . '.' . CONSTANCIA_PDF_RENDER_VERSION . '.pdf';
     if (is_file($file)) return (string)file_get_contents($file);
     $pdf = constanciaRenderPdf($row);
     file_put_contents($file, $pdf, LOCK_EX);
@@ -589,7 +592,7 @@ function constanciaServePublic(string $uri): void {
         require_once __DIR__ . '/constancia-metrics.php';
         constanciaCountHit('batch_page');
         // Public batch check: files are hashed in the browser (never uploaded) and checked with verify-batch.
-        echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verificar lote de constancias</title><link rel="stylesheet" href="/components/constancia-verify.css?v=13"></head><body><main class="cv cv-batch">'
+        echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verificar lote de constancias</title><link rel="stylesheet" href="/components/constancia-verify.css?v=14"></head><body><main class="cv cv-batch">'
             . '<p class="cv-domain">Dominio verificado: <strong>' . $e(constanciaDomain()) . '</strong> <small>(comprueba que la barra de direcciones muestre este dominio)</small></p>'
             . '<h1>Verificar un lote de constancias</h1><p class="cv-lead">Arrastra los archivos y escribe el número de constancia de cada uno, o pega solo números. Los archivos <b>no se suben</b>: su SHA-512 se calcula en tu navegador.</p>'
             . '<div class="cv-drop" id="cvb-drop" tabindex="0" role="button" aria-label="Elegir archivos"><p><b>Elige o arrastra archivos</b><br><small>Si el nombre del archivo contiene el número (HC-AAAA-NNNNNN), se rellena solo.</small></p><input type="file" id="cvb-files" multiple></div>'
@@ -603,7 +606,7 @@ function constanciaServePublic(string $uri): void {
     }
     $number = substr($uri, strlen('/verify/'));
     $row = preg_match('/^HC-\d{4}-\d{6}$/', $number) ? constanciaRowByNumber(constanciaDb(), $number) : null;
-    $head = '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Verificación de constancia</title><link rel="stylesheet" href="/components/constancia-verify.css?v=13"></head><body><main class="cv">';
+    $head = '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Verificación de constancia</title><link rel="stylesheet" href="/components/constancia-verify.css?v=14"></head><body><main class="cv">';
     if (!$row) {
         http_response_code(404);
         echo $head . '<p class="cv-domain" data-domain="' . $e(constanciaDomain()) . '">' . $e(constanciaDomain()) . '</p><h1>Constancia no encontrada</h1><p>No existe una constancia con ese número en este dominio.</p></main></body></html>';

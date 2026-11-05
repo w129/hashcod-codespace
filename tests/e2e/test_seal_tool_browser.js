@@ -244,6 +244,7 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
       if (sees) {
         await page.waitForSelector(`.hst-mine li:has-text("${number}")`);
         assert.equal(await page.locator('.hst-mine > li').count(), 1);
+        assert((await page.locator('.hst-mine-note').innerText()).includes('Todo viaja en el PDF'), 'Mis constancias says what the PDF carries');
         assert(!(await page.locator('#d5SealTool').innerText()).includes('1-31-12345-6'), 'never the cédula/RNC');
         assert.equal(await page.locator(`.hst-mine a[href="/api/constancia/mine/file/${number}.pdf"]`).count(), 1, 'PDF download of its own constancia');
         await page.click('.hst-mine button:has-text("Ver")');
@@ -342,6 +343,7 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
       assert.match(await cp.locator('#cv-cc .cv-cc-chip').innerText(), /^(Creado por una persona|Asistido por IA|Generado por IA)$/, 'the source type in Spanish');
       assert((await cp.locator('#cv-cc').innerText()).includes('Generador de prueba 2'), 'the signed tool is shown');
       assert.equal(await cp.locator('#cv-cc a[href^="http://"]').count(), 0, 'https links only');
+      assert((await cp.locator('#cv-cc .cv-cc-pdf').innerText()).includes('También va dentro del PDF'), 'the card says the manifest is inside the PDF');
       const colors = await cp.evaluate(() => { const cc = getComputedStyle(document.querySelector('#cv-cc')), body = getComputedStyle(document.body); return { cc: cc.backgroundColor, body: body.backgroundColor, ink: body.color }; });
       if (scheme === 'dark') assert(colors.body === 'rgb(18, 18, 17)' && colors.cc === 'rgb(28, 28, 26)' && colors.ink === 'rgb(236, 235, 230)', 'dark tokens apply: ' + JSON.stringify(colors));
       else assert(colors.body === 'rgb(246, 246, 243)' && colors.cc === 'rgb(255, 255, 255)', 'light tokens apply: ' + JSON.stringify(colors));

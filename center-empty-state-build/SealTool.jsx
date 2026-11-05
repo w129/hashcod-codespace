@@ -136,6 +136,7 @@ function MyConstancias({ onClose }) {
         {state.status === 'error' && <p className="htk-error" role="alert">{state.error} <button type="button" className="htk-button" onClick={load}>Reintentar</button></p>}
         {['ok', 'refreshing'].includes(state.status) && state.items.length === 0 && <div className="hst-empty"><b>Aún no tienes constancias aprobadas</b>
           <p className="htk-muted">Cuando el administrador emita una constancia para tu cuenta, aparecerá aquí lista para descargar y verificar.</p></div>}
+        {state.items.length > 0 && <p className="hst-mine-note htk-muted" role="note"><b>Todo viaja en el PDF.</b> Cada PDF lleva dentro el paquete <code>.cod</code> y la credencial de contenido firmada (origen digital y procedencia de IA): quien solo reciba el PDF puede extraerlos y verificarlos sin esta plataforma.</p>}
         {state.items.length > 0 && <ul className="hst-list hst-mine" aria-label="Mis constancias">
           {state.items.map((item, i) => <motion.li key={item.number} initial={reduce ? false : { opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduce ? 0 : Math.min(i, 8) * .03 }}>
             <div className="hst-mine-main"><b>{item.number}</b> <span className="hst-badge">Aprobada</span>
@@ -143,7 +144,7 @@ function MyConstancias({ onClose }) {
               <small>{item.holder_name} · sellada {dateText(item.tsa_gen_time)}</small></div>
             <div className="hst-actions">
               <button type="button" className="htk-button" data-autofocus={i === 0 ? true : undefined} disabled={opening === item.number} onClick={() => preview(item.number)}>{opening === item.number ? 'Abriendo…' : 'Ver'}</button>
-              <a className="htk-button" href={file(item.number, 'pdf')} download>PDF</a>
+              <a className="htk-button" href={file(item.number, 'pdf')} download title="PDF/A con el paquete .cod y la credencial de contenido incrustados">PDF</a>
               <a className="htk-button" href={file(item.number, 'cod')} download>.cod</a>
               <a className="htk-button" href={file(item.number, 'jsonld')} download title="Credencial W3C firmada, verificable sin esta plataforma">JSON-LD</a>
               <a className="htk-button" href={file(item.number, 'content-credential.json')} download title="Manifiesto firmado que enlaza el archivo, su procedencia de IA y esta constancia (inspirado en C2PA)">Manifiesto</a>

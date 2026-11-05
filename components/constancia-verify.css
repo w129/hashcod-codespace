@@ -129,3 +129,5 @@ textarea, input { background: var(--surface); color: var(--ink); }
 .cv-cc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 12px 0 0; }
 .cv-cc-actions small { color: var(--muted); font-size: 12.5px; min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 520px) { .cv-cc-rows li { grid-template-columns: 1fr; gap: 2px; } }
+.cv-cc-pdf { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line); font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.cv-cc-pdf b { color: var(--ink); }

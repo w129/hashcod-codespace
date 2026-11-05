@@ -166,6 +166,15 @@ const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1
     assert(ccs.content.digitalSourceType === 'https://hashcodcodespace.dev/vocab/digital-source-type#compositeWithTrainedAlgorithmicMedia' && !ccBytes.toString('utf8').includes('http://') && ccs.actions[0].action === 'c2pa.created' && ccs.actions[0].softwareAgent === 'Modelo <de> prueba' && ccs.content.aiProvenance.promptDigest.value === form.aiProvenance.promptSha512, 'IPTC source type, created action and the signed AI provenance');
     assert(!ccBytes.toString('utf8').includes('Acme SRL') && !ccBytes.toString('utf8').includes('1-31-12345-6'), 'no holder data');
     assert(ccBytes.equals(Buffer.from(await (await call(`/api/constancia/public/${sealed.number}.content-credential.json`, {}, false, false)).arrayBuffer())), 'byte-identical on every download');
+    // the same content credential travels inside the PDF/A, as a second Associated File next to the .cod
+    const pdfList = sh(`pdfdetach -list ${path.join(tmp, 'c.pdf')}`).toString();
+    assert(pdfList.includes(`${sealed.number}.cod`) && pdfList.includes(`${sealed.number}.content-credential.json`), 'the PDF carries the .cod and the content credential');
+    fs.mkdirSync(path.join(tmp, 'att'));
+    sh(`pdfdetach -saveall -o ${path.join(tmp, 'att')} ${path.join(tmp, 'c.pdf')}`);
+    const fromPdf = fs.readFileSync(path.join(tmp, 'att', `${sealed.number}.content-credential.json`));
+    assert(fromPdf.equals(ccBytes), 'the embedded manifest is byte-identical to the download');
+    assert(require(path.join(root, 'sdk/js')).verifyCredential(JSON.parse(fromPdf.toString('utf8')), did).ok, 'and verifies with the SDK after extracting it from the PDF');
+    assert(page.includes('También va dentro del PDF de la constancia') && page.includes('pdfdetach'), 'the verify page says the manifest is inside the PDF');
     assert(page.includes(`/api/constancia/public/${sealed.number}.content-credential.json`), 'the verify page offers it');
     assert(page.includes('id="cv-cc"') && page.includes('Asistido por IA') && page.includes('Modelo &lt;de&gt; prueba') && page.includes('href="https://hashcodcodespace.dev/vocab/digital-source-type#compositeWithTrainedAlgorithmicMedia"') && !page.includes('http://cv.iptc'), 'the verify page explains the content credential in Spanish, https only');
     const vocab = await (await call('/vocab/digital-source-type', {}, false, false)).json();

@@ -169,3 +169,21 @@
 .hst-remote-ai li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 8px; }
 .hst-remote-ai li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; } .hst-remote-ai small { color: #858585; overflow-wrap: anywhere; }
 @media (max-width: 640px) { .hst-remote-ai li { grid-template-columns: 1fr; gap: 0; } .hst-batch .htk-button { margin-left: 0; } }
+
+/* «Novedades de tus solicitudes» (pattern adapted from Watermelon UI's alerts popover + bouncing dot) */
+.hst-updates { flex: 0 0 auto; margin: 0; border: 1px solid #e5e5e5; border-radius: 12px; background: #fff; box-shadow: 0 6px 18px #00000010, 0 1px 2px #00000008; overflow: hidden; }
+.hst-updates header { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid #ededed; background: linear-gradient(180deg, #fbfbfa, #fff); }
+.hst-updates header div { display: grid; flex: 1 1 auto; min-width: 0; } .hst-updates header b { font-size: 13px; } .hst-updates header small { color: #858585; }
+.hst-updates-bell { position: relative; display: grid; place-items: center; width: 32px; height: 32px; flex: 0 0 auto; border-radius: 10px; background: #f4f4f2; color: #202020; }
+.hst-updates-bell i { position: absolute; top: 5px; right: 6px; width: 8px; height: 8px; border-radius: 50%; background: #e5484d; box-shadow: 0 0 0 2px #f4f4f2; animation: hst-dot-bounce 1.6s cubic-bezier(.3, 0, .2, 1) infinite; }
+@keyframes hst-dot-bounce { 0%, 60%, 100% { transform: translateY(0); } 20% { transform: translateY(-3px); } 40% { transform: translateY(0); } 50% { transform: translateY(-1px); } }
+.hst-updates ul { list-style: none; margin: 0; padding: 4px 0; }
+.hst-update { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 9px 12px; }
+.hst-update + .hst-update { border-top: 1px dashed #ededed; }
+.hst-update div { display: grid; gap: 1px; min-width: 0; } .hst-update b { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hst-update small { color: #858585; } .hst-update p { margin: 2px 0 0; color: #5f5f5f; font-size: 12.5px; overflow-wrap: anywhere; }
+.hst-update-icon { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; }
+.hst-update--issued .hst-update-icon { background: #e9f6ee; color: #1d7a46; } .hst-update--rejected .hst-update-icon { background: #fdeceb; color: #b3261e; }
+.hst-updates .htk-error { margin: 0; padding: 8px 12px; }
+@media (max-width: 600px) { .hst-updates header { flex-wrap: wrap; } .hst-updates header .htk-button { width: 100%; } .hst-update { grid-template-columns: auto minmax(0, 1fr); } .hst-update > a { grid-column: 1 / -1; justify-self: stretch; text-align: center; } }
+@media (prefers-reduced-motion: reduce) { .hst-updates-bell i { animation: none; } }

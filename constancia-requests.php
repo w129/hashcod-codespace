@@ -17,6 +17,8 @@ function constanciaRequestSchema(PDO $pdo): void {
     if (isset($done[spl_object_id($pdo)])) return;
     $pdo->exec('CREATE TABLE IF NOT EXISTS seal_requests (id TEXT PRIMARY KEY, owner_uid TEXT NOT NULL, owner_email TEXT NOT NULL, payload_json TEXT NOT NULL,
         status TEXT NOT NULL DEFAULT \'pending\', number TEXT, reason TEXT, created_at BIGINT NOT NULL, updated_at BIGINT NOT NULL)');
+    // when each account last looked at its requests: what changed after that is shown as «Novedades» in Mis constancias
+    $pdo->exec('CREATE TABLE IF NOT EXISTS seal_request_seen (owner_uid TEXT PRIMARY KEY, seen_at BIGINT NOT NULL)');
     $done[spl_object_id($pdo)] = true;
 }
 
@@ -57,9 +59,27 @@ function constanciaRequestOut(array $row, bool $admin): array {
 
 function constanciaRequestsForAccount(PDO $pdo, string $uid): array {
     constanciaRequestSchema($pdo);
+    $seen = constanciaRequestsSeenAt($pdo, $uid);
     $st = $pdo->prepare('SELECT * FROM seal_requests WHERE owner_uid = ? ORDER BY created_at DESC LIMIT 50');
     $st->execute([$uid]);
-    return array_map(fn($r) => constanciaRequestOut($r, false), $st->fetchAll(PDO::FETCH_ASSOC));
+    // «new»: resolved (issued or rejected) after the account last marked its updates as seen
+    return array_map(fn($r) => constanciaRequestOut($r, false) + ['isNew' => $r['status'] !== 'pending' && (int)$r['updated_at'] > $seen],
+        $st->fetchAll(PDO::FETCH_ASSOC));
+}
+
+function constanciaRequestsSeenAt(PDO $pdo, string $uid): int {
+    constanciaRequestSchema($pdo);
+    $st = $pdo->prepare('SELECT seen_at FROM seal_request_seen WHERE owner_uid = ?');
+    $st->execute([$uid]);
+    return (int)($st->fetchColumn() ?: 0);
+}
+
+/** The account has read its updates: everything resolved until now stops being «new». */
+function constanciaRequestsMarkSeen(PDO $pdo, string $uid): int {
+    constanciaRequestSchema($pdo);
+    $now = time();
+    $pdo->prepare('INSERT INTO seal_request_seen (owner_uid, seen_at) VALUES (?, ?) ON CONFLICT(owner_uid) DO UPDATE SET seen_at = excluded.seen_at')->execute([$uid, $now]);
+    return $now;
 }
 
 function constanciaRequestsQueue(PDO $pdo): array {

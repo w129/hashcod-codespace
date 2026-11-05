@@ -6,6 +6,7 @@
  *     GET  /api/constancia/mine            the approved (vigente) constancias the administrator assigned to this account
  *     GET  /api/constancia/mine/file/{N}.pdf|.cod|.jsonld   only for a constancia of this account
  *     GET|POST /api/constancia/mine/requests   self-service requests (POST needs Hashcod Pro; the file hash is computed in the browser)
+ *     POST /api/constancia/mine/requests/seen  marks the account's issued/rejected updates as seen («Novedades»)
  *   Administrator only (admin dashboard > Negocio > Constancias; adminCredentialAuthorized()):
  *     GET  /api/constancia/status          configuration
  *     POST /api/constancia/seal            JSON fields (see constanciaValidateInput) + ownerEmail; the asset only arrives as hex digests
@@ -298,11 +299,19 @@ function constanciaHandleApi($uri): bool {
 
     // ----- account: free for any signed-in account (no signature); only the approved constancias assigned to it
     if ($path === 'mine' || str_starts_with($path, 'mine/')) {
-        if ($method !== 'GET' && !($path === 'mine/requests' && $method === 'POST')) { constanciaJson(['ok' => false, 'error' => 'Método no permitido'], 405); return true; }
+        if ($method !== 'GET' && !(in_array($path, ['mine/requests', 'mine/requests/seen'], true) && $method === 'POST')) { constanciaJson(['ok' => false, 'error' => 'Método no permitido'], 405); return true; }
         require_once __DIR__ . '/platform-auth-lib.php';
         $session = hashcodAuthSession();
         if ($session === null) { constanciaJson(['ok' => false, 'code' => 'signin_required', 'error' => 'Inicia sesión con tu cuenta para ver tus constancias.'], 401); return true; }
         $pdo = constanciaDb();
+        // «Novedades»: the account marks the issued/rejected updates of its requests as seen (same-origin only).
+        if ($path === 'mine/requests/seen') {
+            if ($method !== 'POST') { constanciaJson(['ok' => false, 'error' => 'Método no permitido'], 405); return true; }
+            if (!mldsaOriginAllowed() || ($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '') === 'cross-site') { constanciaJson(['ok' => false, 'error' => 'Same-origin request required.'], 403); return true; }
+            require_once __DIR__ . '/constancia-requests.php';
+            constanciaJson(['ok' => true, 'seenAt' => constanciaRequestsMarkSeen($pdo, (string)$session['uid'])]);
+            return true;
+        }
         // Self-service requests: the account sends the file hash (computed in its browser) and the details; admin issues.
         if ($path === 'mine/requests') {
             require_once __DIR__ . '/constancia-requests.php';

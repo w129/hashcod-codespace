@@ -361,15 +361,49 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
     await admin.waitForSelector('.hst-remote-ai');
     const remoteAi = await admin.locator('.hst-remote-ai').innerText();
     assert(remoteAi.includes('2 de 3') && remoteAi.includes('Generador Z') && remoteAi.includes('Texto escrito a mano'), 'the admin sees the per-file provenance before issuing');
+    await new Promise(d => setTimeout(d, 10500));   // the per-IP API burst limit (40 requests / 10 s): the admin steps above use most of it
     await admin.click('.hst-check [data-slot=checkbox]');
     await admin.click('button[type=submit]:has-text("Emitir constancia")');
-    await admin.waitForSelector('[data-link="ok"]:has-text("marcada como emitida")', { timeout: 60000 });
+    await admin.waitForSelector('[data-link="ok"]:has-text("marcada como emitida")', { timeout: 60000 })
+      .catch(async e => { console.error('admin sees:', (await admin.locator('#d5SealTool').innerText()).slice(0, 1500)); throw e; });
     const reqs = await (await fetch(target + 'api/constancia/mine/requests', { headers: { Cookie: owner } })).json();
     assert(reqs.requests.some(r => r.assetName === 'retrato-ia' && r.status === 'issued' && /^HC-\d{4}-\d{6}$/.test(r.number)), 'the account sees its request issued with the constancia number');
     const batchNumber = reqs.requests.find(r => r.assetName === 'serie-ia' && r.status === 'issued').number;
-    const batchPublic = await (await fetch(`${target}api/constancia/public/${batchNumber}`)).json();
+    let batchPublic;   // the per-IP API limit may answer 429 after the admin steps above: wait as told and retry
+    for (let i = 0; i < 5; i++) { const res = await fetch(`${target}api/constancia/public/${batchNumber}`); if (res.status !== 429) { batchPublic = await res.json(); break; } await new Promise(d => setTimeout(d, Math.min(15, Number(res.headers.get('retry-after')) || 5) * 1000)); }
     const dos = (batchPublic.aiProvenanceFiles || []).find(f => f.path === 'dos.png');
     assert(dos && dos.generator === 'Generador Z' && dos.promptDigest?.value === crypto.createHash('sha512').update('un gato astronauta').digest('hex'), 'the per-file prompt digest survives the request → issue hand-off');
+    // «Novedades»: on the phone the account opens Mis constancias, sees both requests issued, marks them as seen
+    {
+      const nctx = await browser.newContext({ viewport: { width: 390, height: 860 } });
+      await nctx.addCookies([
+        { name: 'hashcod_platform_period_v1', value: sealCookie({ kind: 'platform-period-v1', host, state: 'active', subscription: { tier: 'pro', expiresAt: exp + 800000 }, days: 10, expiresAt: exp, proExpiresAt: exp, token: 't' }), url: target, httpOnly: true, sameSite: 'Strict' },
+        { name: 'hashcod_policy_consent_v1', value: sealCookie({ kind: 'policy-consent-v1', host, version: '2026.09.18-2', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) }), url: target, httpOnly: true, sameSite: 'Strict' },
+        { name: 'hashcod_auth_v1', value: sealCookie({ kind: 'auth-v1', host, uid: '11111111-2222-4333-8444-555555555555', email: 'cliente@acme.example', exp, ca: 0, ep: 0 }), url: target, httpOnly: true, sameSite: 'Strict' }]);
+      const np = await nctx.newPage();
+      const pageErrors = []; np.on('pageerror', e => pageErrors.push(e.message));
+      await np.route('**/api/platform-period', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, state: 'active', subscription: { tier: 'pro', expiresAt: exp + 800000 }, days: 10, expiresAt: exp, serverNow: Math.floor(Date.now() / 1000) }) }));
+      await np.route('**/api/hashcod-shared-*', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, files: [], state: {}, text: '', updatedAt: 0 }) }));
+      await np.goto(target + '#constancias', { waitUntil: 'domcontentloaded' });
+      await np.waitForSelector('.hst-updates', { timeout: 20000 });
+      assert.equal(await np.locator('.hst-update--issued').count(), 2, 'both issued requests are listed as news');
+      const news = await np.locator('.hst-updates').innerText();
+      assert(news.includes('serie-ia') && news.includes('retrato-ia') && news.includes(`Emitida como ${batchNumber}`) && news.includes('2 constancias emitidas'), 'the news say what was issued, with the numbers');
+      assert.equal(await np.locator(`.hst-update a[href="/verify/${batchNumber}"]`).count(), 1, 'each issued item links its verification');
+      assert.equal(await np.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'no horizontal overflow on the phone');
+      await np.locator('.hst-updates').scrollIntoViewIfNeeded();
+      await np.locator('.hst-updates').screenshot({ path: path.join(shots, 'seal-account-novedades-card-390.png') });
+      assert((await np.locator('.hst-updates').boundingBox()).height > 120, 'the card has its full height (it must not shrink in the scrolling column)');
+      await np.screenshot({ path: path.join(shots, 'seal-account-novedades-390.png'), fullPage: true });
+      await np.click('.hst-updates button:has-text("Marcar como visto")');
+      await np.locator('.hst-updates').waitFor({ state: 'detached' });
+      await np.reload({ waitUntil: 'domcontentloaded' });
+      await np.waitForSelector('#d5SealTrigger', { timeout: 20000 }); await np.click('#d5SealTrigger');
+      await np.waitForSelector('.hst-myreq li:has-text("serie-ia")');
+      assert.equal(await np.locator('.hst-updates').count(), 0, 'once seen, the news do not come back');
+      assert.deepEqual(pageErrors, []);
+      await nctx.close();
+    }
     // public transparency page on a phone
     const tp = await browser.newPage({ viewport: { width: 390, height: 844 } });
     await tp.goto(target + 'transparencia');

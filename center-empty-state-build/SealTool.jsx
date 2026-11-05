@@ -11,7 +11,7 @@ import { merkleRoot, sha512File, sha512Text } from './seal-hash';
 import { takeSealPrefill } from './seal-prefill';
 import SealIntegrations from './SealIntegrations';
 import SealSummary from './SealSummary';
-import { SealRequestsQueue, SealSelfRequest, MyRequestsList } from './SealRequests';
+import { SealRequestsQueue, SealSelfRequest, MyRequestsList, RequestUpdates } from './SealRequests';
 import './tokenization.css';
 import './pdf-extract.css';
 import './seal-tool.css';
@@ -105,6 +105,7 @@ function MyConstancias({ onClose }) {
         <p className="htk-muted">Constancias de integridad aprobadas para tu cuenta. Cada una es una credencial firmada con sello de tiempo, verificable por cualquiera con su enlace o con <code>hcod verify</code>.</p>
         {state.status !== 'signin' && <div className="hst-actions hst-actions--start"><button type="button" className="htk-button htk-button--primary" onClick={() => setAsking(true)}>Solicitar una constancia</button>
           <small className="htk-muted">Tu archivo no se sube: se calcula su huella aquí y el administrador emite la constancia sobre ella.</small></div>}
+        {state.status !== 'signin' && <RequestUpdates tick={requestsTick} />}
         {state.status === 'loading' && <ul className="hst-list hst-list--skeleton" aria-hidden="true">{[0, 1].map(i => <li key={i}><span /><span /></li>)}</ul>}
         {state.status === 'signin' && <div className="hst-empty"><b>Inicia sesión con tu cuenta</b><p className="htk-muted">{state.error || 'Tus constancias se muestran cuando entras con la cuenta a la que fueron destinadas.'}</p></div>}
         {state.status === 'error' && <p className="htk-error" role="alert">{state.error} <button type="button" className="htk-button" onClick={load}>Reintentar</button></p>}

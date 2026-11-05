@@ -189,3 +189,13 @@ lotes (petición y respuesta), JSON-LD firmado (descarga y huella), formato de l
 firma en Node.js (Express), Python (Flask) y PHP, y `hcod verify`. Misma CSP estricta que `/verify`; enlazada desde
 `/verify/…` y `/verificar-lote`. La prueba `tests/e2e/test_integrations_page.js` ejecuta el ejemplo PHP publicado
 como receptor real (acepta firma válida; rechaza cuerpo modificado y marca de tiempo vieja).
+
+## Resumen (métricas, 2026-11-05)
+
+Negocio › Constancias › **Resumen** (`GET /api/constancia/summary`, solo admin): emitidas (vigentes/revocadas), % con
+procedencia de IA firmada (y cuántas declaran uso de IA), verificaciones públicas de 30 días, entregas de webhooks de
+30 días (sin pings); gráficos de constancias por mes (12) y verificaciones por día (30) con tooltip al pasar el ratón
+o con el teclado y vista de tabla; solicitudes de tokenización por estado (primera página del área privada).
+El contador de verificaciones públicas (`public_hits`: día, tipo, cantidad) **no guarda IP, número consultado ni
+navegador**; cuenta `/verify/…`, `/verificar-lote` y los elementos de `verify-batch`.
+Pruebas: `php tests/test_constancia_metrics.php`, `node tests/e2e/test_seal_tool_browser.js`.

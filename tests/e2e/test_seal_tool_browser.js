@@ -177,6 +177,27 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
     assert(ping && ping.headers['x-hashcod-event'] === 'ping' && ping.headers['x-hashcod-signature'] === 'sha256=' + crypto.createHmac('sha256', whSecret).update(ping.headers['x-hashcod-timestamp'] + '.' + ping.body).digest('hex'), 'the receiver verifies the signature with the shown secret');
     await admin.screenshot({ path: path.join(shots, 'seal-admin-integrations.png'), fullPage: true });
     receiver.close();
+
+    // Resumen: tiles, monthly and daily charts with hover tooltip and table view, phone and desktop
+    await admin.click('[role=tab]:has-text("Resumen")');
+    await admin.waitForSelector('.hss-tiles');
+    const tiles = await admin.locator('.hss-tile').allTextContents();
+    assert(tiles.some(t => /Constancias emitidas\s*1/.test(t)) && tiles.some(t => /Con procedencia de IA\s*100 %/.test(t)), 'tiles: one constancia, 100 % with AI provenance: ' + tiles.join(' | '));
+    assert(tiles.some(t => /Verificaciones públicas\s*[1-9]/.test(t)), 'public verifications were counted');
+    const monthBars = admin.locator('#hss-months-t').locator('xpath=ancestor::figure').locator('rect[role=button]');
+    assert.equal(await monthBars.count(), 12, 'twelve months');
+    await monthBars.last().hover();
+    await admin.waitForSelector('.hss-tip:has-text("1")');
+    await admin.click('#hss-days-t >> xpath=ancestor::figure >> .hss-toggle');
+    await admin.waitForSelector('.hss-table td');
+    await admin.screenshot({ path: path.join(shots, 'seal-admin-summary.png'), fullPage: true });
+    await admin.setViewportSize({ width: 390, height: 844 });
+    await admin.waitForTimeout(300);
+    const overflow = await admin.evaluate(() => { const box = document.querySelector('.hss'), right = box.getBoundingClientRect().right + 1;
+      return [...box.querySelectorAll('*')].filter(n => n.getBoundingClientRect().right > right).slice(0, 5).map(n => n.tagName + '.' + n.getAttribute('class') + ':' + Math.round(n.getBoundingClientRect().right) + '>' + Math.round(right)); });
+    assert.deepEqual(overflow, [], 'the summary fits a phone');
+    await admin.screenshot({ path: path.join(shots, 'seal-admin-summary-390.png'), fullPage: true });
+    await admin.setViewportSize({ width: 1440, height: 900 });
     await admin.click('[role=tab]:has-text("Emitidas")');
     await admin.waitForSelector('.hst-list li');
 

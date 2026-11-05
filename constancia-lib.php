@@ -561,7 +561,29 @@ function constanciaValidateInput(array $in): array {
         $digest = strtolower((string)($in['digest'] ?? (is_array($manifest) && count($manifest) === 1 ? ($manifest[0]['sha512'] ?? '') : '')));
         if (!constanciaIsHex($digest, 128)) $e['asset'] = 'invalid_digest'; else $c['digest'] = $digest;
     }
+    // Batch of AI creations: optional provenance per file of the Merkle manifest (only paths that are in it).
+    [$c['aiProvenanceFiles'], $fileErrors] = constanciaValidateAiProvenanceFiles($in['aiProvenanceFiles'] ?? null, $c['aiUse'], array_column($c['manifest'] ?? [], 'path'));
+    $e += $fileErrors;
     return [$c, $e];
+}
+
+/**
+ * Per-file AI provenance for a batch constancia: [{path, generator?, promptDigest?, humanContribution?}], sorted by
+ * path, only for files of the manifest and only when AI was used. Entries without any field are dropped.
+ */
+function constanciaValidateAiProvenanceFiles($raw, string $aiUse, array $paths): array {
+    if (!is_array($raw) || !$raw || $aiUse === 'none' || !$paths) return [null, []];
+    if (count($raw) > 500) return [null, ['aiFiles' => 'too_many']];
+    $known = array_flip($paths); $out = [];
+    foreach ($raw as $entry) {
+        $path = is_array($entry) ? (string)($entry['path'] ?? '') : '';
+        if (!isset($known[$path]) || isset($out[$path])) return [null, ['aiFiles' => 'unknown_path']];
+        [$clean, $err] = constanciaValidateAiProvenance($entry, $aiUse);
+        if ($err) return [null, ['aiFiles' => 'invalid']];
+        if ($clean) $out[$path] = ['path' => $path] + $clean;
+    }
+    ksort($out, SORT_STRING);
+    return [$out ? array_values($out) : null, []];
 }
 
 /**
@@ -608,6 +630,7 @@ function constanciaSeal(array $in): array {
         $subject = ['constancia' => $number, 'holder' => $holder, 'asset' => $asset,
             'declaration' => ['authorship' => true, 'aiUse' => $c['aiUse'], 'text' => CONSTANCIA_DECLARATION], 'visibility' => $c['visibility']];
         if ($c['aiProvenance']) $subject['declaration']['aiProvenance'] = $c['aiProvenance'];
+        if ($c['aiProvenanceFiles']) $subject['declaration']['aiProvenanceFiles'] = $c['aiProvenanceFiles'];
         if ($c['license'] !== '') $subject['license'] = $c['license'];
         $document = ['@context' => ['https://www.w3.org/ns/credentials/v2'], 'id' => 'urn:uuid:' . constanciaUuid4(),
             'type' => ['VerifiableCredential', 'HashcodAssetCredential'], 'issuer' => constanciaIssuerDid(),
@@ -690,6 +713,7 @@ function constanciaRenderPdf(array $row): string {
         'fingerprint' => $row['fingerprint'], 'verifyUrl' => constanciaVerifyUrl($row['number']), 'qrUrl' => constanciaVerifyUrl($row['number'], $row['fingerprint']),
         'sealOps' => constanciaSealOps($row['seal_seed']), 'codB64' => base64_encode($row['cod']),
         'aiProvenance' => $signed['credentialSubject']['declaration']['aiProvenance'] ?? null,
+        'aiProvenanceFiles' => count($signed['credentialSubject']['declaration']['aiProvenanceFiles'] ?? []),
     ];
     $script = __DIR__ . '/scripts/constancia_render.py';
     $proc = @proc_open([constanciaPython(), $script], [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, __DIR__);

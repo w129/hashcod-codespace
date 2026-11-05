@@ -133,6 +133,7 @@ function constanciaPublicView(array $row, ?string $h = null): array {
         $credential = json_decode((string)$row['credential_json'], true);
         $view['aiUse'] = CONSTANCIA_AI_USE[$row['ai_use']] ?? $row['ai_use'];
         $view['aiProvenance'] = $credential['credentialSubject']['declaration']['aiProvenance'] ?? null;
+        $view['aiProvenanceFiles'] = $credential['credentialSubject']['declaration']['aiProvenanceFiles'] ?? null;
     }
     return $view;
 }
@@ -317,7 +318,7 @@ function constanciaServePublic(string $uri): void {
     constanciaPageHeaders('text/html; charset=utf-8');
     $number = substr($uri, strlen('/verify/'));
     $row = preg_match('/^HC-\d{4}-\d{6}$/', $number) ? constanciaRowByNumber(constanciaDb(), $number) : null;
-    $head = '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Verificación de constancia</title><link rel="stylesheet" href="/components/constancia-verify.css?v=2"></head><body><main class="cv">';
+    $head = '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Verificación de constancia</title><link rel="stylesheet" href="/components/constancia-verify.css?v=3"></head><body><main class="cv">';
     if (!$row) {
         http_response_code(404);
         echo $head . '<p class="cv-domain" data-domain="' . $e(constanciaDomain()) . '">' . $e(constanciaDomain()) . '</p><h1>Constancia no encontrada</h1><p>No existe una constancia con ese número en este dominio.</p></main></body></html>';
@@ -338,12 +339,31 @@ function constanciaServePublic(string $uri): void {
     if ($view['visibility'] === 'public') {
         $a = $view['asset'];
         $out .= '<section id="cv-asset" data-digest="' . $e($a['digest']) . '" data-files="' . $e(json_encode(array_column($a['files'] ?? [], 'sha512'))) . '"><h2>Activo</h2><dl><dt>Titular</dt><dd>' . $e($view['holder']) . '</dd><dt>Activo</dt><dd>' . $e($a['name']) . ' · ' . $e($a['type']) . ' · v' . $e($a['version']) . '</dd><dt>' . ($a['merkleRoot'] ? 'Raíz Merkle (SHA-512)' : 'Hash del activo (SHA-512)') . '</dt><dd class="mono">' . $e($a['digest']) . '</dd><dt>Uso de IA</dt><dd>' . $e($view['aiUse']) . '</dd></dl>';
-        if ($p = $view['aiProvenance']) {
-            $out .= '<div class="cv-ai" id="cv-ai"' . (isset($p['promptDigest']['value']) ? ' data-prompt="' . $e($p['promptDigest']['value']) . '"' : '') . '><h2>Procedencia de IA</h2><p><small>Declarada por el titular y firmada dentro de la constancia: no se puede cambiar después de emitida.</small></p><dl>';
-            if (isset($p['generator'])) $out .= '<dt>Modelo o herramienta</dt><dd>' . $e($p['generator']) . '</dd>';
-            if (isset($p['humanContribution'])) $out .= '<dt>Aporte humano</dt><dd>' . $e($p['humanContribution']) . '</dd>';
-            if (isset($p['promptDigest']['value'])) $out .= '<dt>Huella del prompt (SHA-512)</dt><dd class="mono">' . $e($p['promptDigest']['value']) . '</dd></dl><label class="cv-prompt">¿Tienes el prompt? Pégalo para comprobarlo (no sale de tu navegador):<textarea id="cv-prompt-text" rows="3"></textarea></label><p id="cv-prompt-result" role="status"></p>';
-            else $out .= '</dl>';
+        $p = $view['aiProvenance']; $perFile = $view['aiProvenanceFiles'];
+        if ($p || $perFile) {
+            $hasPrompt = isset($p['promptDigest']['value']) || array_filter((array)$perFile, fn($f) => isset($f['promptDigest']['value']));
+            $out .= '<div class="cv-ai" id="cv-ai"' . (isset($p['promptDigest']['value']) ? ' data-prompt="' . $e($p['promptDigest']['value']) . '"' : '') . '><h2>Procedencia de IA</h2><p><small>Declarada por el titular y firmada dentro de la constancia: no se puede cambiar después de emitida.</small></p>';
+            if ($p) {
+                $out .= '<dl>';
+                if (isset($p['generator'])) $out .= '<dt>Modelo o herramienta</dt><dd>' . $e($p['generator']) . '</dd>';
+                if (isset($p['humanContribution'])) $out .= '<dt>Aporte humano</dt><dd>' . $e($p['humanContribution']) . '</dd>';
+                if (isset($p['promptDigest']['value'])) $out .= '<dt>Huella del prompt (SHA-512)</dt><dd class="mono">' . $e($p['promptDigest']['value']) . '</dd>';
+                $out .= '</dl>';
+            }
+            if ($perFile) {
+                // Lote de creaciones: one row per file, tied to its SHA-512 in the Merkle manifest so a dropped file finds its row.
+                $hashes = array_column($view['asset']['files'] ?? [], 'sha512', 'path');
+                $out .= '<h3>Por archivo del lote</h3><ul class="cv-ai-files">';
+                foreach ($perFile as $f) {
+                    $out .= '<li class="cv-ai-file" data-sha512="' . $e($hashes[$f['path']] ?? '') . '"' . (isset($f['promptDigest']['value']) ? ' data-prompt="' . $e($f['promptDigest']['value']) . '"' : '') . ' data-path="' . $e($f['path']) . '"><b>' . $e($f['path']) . '</b>';
+                    if (isset($f['generator'])) $out .= '<span>Modelo: ' . $e($f['generator']) . '</span>';
+                    if (isset($f['humanContribution'])) $out .= '<span>Aporte humano: ' . $e($f['humanContribution']) . '</span>';
+                    if (isset($f['promptDigest']['value'])) $out .= '<span class="mono">Prompt SHA-512 ' . $e(substr($f['promptDigest']['value'], 0, 32)) . '…</span>';
+                    $out .= '</li>';
+                }
+                $out .= '</ul>';
+            }
+            if ($hasPrompt) $out .= '<label class="cv-prompt">¿Tienes el prompt? Pégalo para comprobarlo (no sale de tu navegador):<textarea id="cv-prompt-text" rows="3"></textarea></label><p id="cv-prompt-result" role="status"></p>';
             $out .= '</div>';
         }
         $out .= '<div class="cv-drop" id="cv-drop" tabindex="0"><p>Arrastra aquí el archivo del activo (o pulsa para elegirlo): su SHA-512 se calcula en tu navegador y no se sube.</p><input type="file" id="cv-file"><p id="cv-result" role="status"></p></div></section>';
@@ -351,6 +371,6 @@ function constanciaServePublic(string $uri): void {
     } else {
         $out .= '<p class="cv-private">Constancia privada: solo se muestran estado, sello y comprobaciones.</p>';
     }
-    $out .= '<p class="cv-cli">Desde la terminal: <code>hcod verify ' . $e($view['number']) . '</code></p></main><script src="/components/sha512-stream.js?v=1"></script><script src="/components/constancia-verify.js?v=2"></script></body></html>';
+    $out .= '<p class="cv-cli">Desde la terminal: <code>hcod verify ' . $e($view['number']) . '</code></p></main><script src="/components/sha512-stream.js?v=1"></script><script src="/components/constancia-verify.js?v=3"></script></body></html>';
     echo $out;
 }

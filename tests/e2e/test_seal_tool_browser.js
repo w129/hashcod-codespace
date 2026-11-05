@@ -70,7 +70,12 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
     const PROMPT = 'Un faro al atardecer,\nestilo acuarela';
     let sealBody = null;
     admin.on('request', req => { if (req.url().endsWith('/api/constancia/seal')) sealBody = req.postData(); });
-    await admin.locator('.hst-ai textarea').fill(PROMPT);
+    await admin.locator('.hst-ai > .hst-field textarea').fill(PROMPT);
+    // batch: provenance for one file of the lot (the other stays without its own)
+    await admin.click('.hst-ai__files summary');
+    await admin.fill('[aria-label="Modelo o herramienta de nota.txt"]', 'Redactor IA');
+    await admin.fill('[aria-label="Prompt de nota.txt"]', 'Escribe una nota corta');
+    await admin.waitForSelector('.hst-ai__files summary:has-text("1 de 2 con datos")');
     await admin.waitForSelector(`.hst-ai small:has-text("${crypto.createHash('sha512').update(PROMPT).digest('hex').slice(0, 32)}")`);
     await admin.screenshot({ path: path.join(shots, 'seal-admin-form.png'), fullPage: true });
     await admin.click('button[type=submit]');
@@ -80,6 +85,7 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
     assert(/^HC-\d{4}-000001$/.test(number) && notice.includes('cliente@acme.example'), 'issued and destined to the account: ' + notice);
     assert.equal(await admin.locator('.hst-result dd.hst-mono').first().textContent(), shown, 'the server root equals the one computed in the browser');
     await admin.waitForSelector('.hst-sheet canvas', { timeout: 30000 });
+    assert(sealBody && !sealBody.includes('nota corta') && sealBody.includes(crypto.createHash('sha512').update('Escribe una nota corta').digest('hex')), 'per-file prompts also leave the browser only as fingerprints');
     assert(sealBody && !sealBody.includes('faro al atardecer') && sealBody.includes(crypto.createHash('sha512').update(PROMPT).digest('hex')), 'only the prompt fingerprint leaves the browser');
     // public verification page: the signed provenance and the in-browser prompt check
     const aiPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
@@ -89,6 +95,11 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
     await aiPage.waitForSelector('#cv-prompt-result.bad');
     await aiPage.fill('#cv-prompt-text', PROMPT);
     await aiPage.waitForSelector('#cv-prompt-result.ok');
+    assert.equal(await aiPage.locator('.cv-ai-file').count(), 1, 'one file of the batch carries its own provenance');
+    await aiPage.fill('#cv-prompt-text', 'Escribe una nota corta');
+    await aiPage.waitForSelector('#cv-prompt-result.ok:has-text("nota.txt")');
+    await aiPage.setInputFiles('#cv-file', { name: 'nota.txt', mimeType: 'text/plain', buffer: Buffer.from('contenido visible del activo') });
+    await aiPage.waitForSelector('.cv-ai-file.match[data-path="nota.txt"]');
     assert.equal(await aiPage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, 'no horizontal scroll at phone width');
     await aiPage.screenshot({ path: path.join(shots, 'seal-verify-ai.png'), fullPage: true });
     await aiPage.close();

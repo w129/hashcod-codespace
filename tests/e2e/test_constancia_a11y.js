@@ -1,6 +1,7 @@
 'use strict';
 // Accessibility audit of the public constancia pages (/constancias, /verify/HC-…, /verificar-lote, /verificar-manifiesto,
-// /transparencia, /integraciones), light and dark: WCAG AA text contrast, accessible names, one h1 and no skipped
+// /transparencia, /integraciones), light and dark, and the account's tools in the platform (Mis constancias with the
+// Novedades card, Solicitar una constancia): WCAG AA text contrast, accessible names, one h1 and no skipped
 // heading levels, lang/title, every control reachable with Tab and a visible focus indicator. Own rules, no extra deps.
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
@@ -22,10 +23,12 @@ const base = `http://127.0.0.1:${appPort}`;
 const ADMIN_IP = '38.196.115.4';
 const gate = '__Host-hashcod_admin_ticket=' + execFileSync('php', ['-r', 'require "admin-device.php"; echo adminIssueTicket($argv[1]);', ADMIN_IP], { cwd: root, env, encoding: 'utf8' }).trim();
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+const sealCookie = o => execFileSync('php', ['-r', "require 'mldsa-access.php'; echo mldsaSeal(json_decode($argv[1],true));", JSON.stringify(o)], { cwd: root, encoding: 'utf8' }).trim();
 
 // Runs in the page: every rule returns a list of problems (empty = pass).
-function audit() {
-  const problems = [];
+function audit(scope) {
+  const problems = [], rootEl = scope ? document.querySelector(scope) : document.body;
+  if (!rootEl) return [`scope not found: ${scope}`];
   const describe = el => { const id = el.id ? '#' + el.id : ''; const cls = typeof el.className === 'string' && el.className ? '.' + el.className.trim().split(/\s+/).join('.') : '';
     return `${el.tagName.toLowerCase()}${id}${cls} «${(el.innerText || el.getAttribute('aria-label') || '').trim().slice(0, 40)}»`; };
   const visible = el => { const r = el.getBoundingClientRect(), s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && !el.closest('[hidden], details:not([open]) > :not(summary)'); };
@@ -45,7 +48,7 @@ function audit() {
     for (const layer of layers.reverse()) result = over(layer, result);
     return result;
   };
-  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT);
   const seen = new Set();
   while (walker.nextNode()) {
     const el = walker.currentNode.parentElement;
@@ -63,35 +66,43 @@ function audit() {
     return (el.getAttribute('aria-label') || (by && by.split(/\s+/).map(id => document.getElementById(id)?.textContent || '').join(' ')) || [...(el.labels || [])].map(l => l.textContent).join(' ')
       || el.innerText || el.getAttribute('title') || [...el.querySelectorAll('img[alt]')].map(i => i.alt).join(' ') || '').trim();
   };
-  for (const el of document.querySelectorAll('a[href], button, input:not([type=hidden]), select, textarea, [role=button], summary')) {
+  for (const el of rootEl.querySelectorAll('a[href], button, input:not([type=hidden]), select, textarea, [role=button], summary')) {
     if (!visible(el) && !(el.tagName === 'INPUT' && el.type === 'file')) continue;
     if (!name(el)) problems.push(`no accessible name: ${describe(el)}`);
   }
-  for (const img of document.querySelectorAll('img')) if (!img.hasAttribute('alt')) problems.push(`img without alt: ${img.src.slice(-40)}`);
+  for (const img of rootEl.querySelectorAll('img')) if (!img.hasAttribute('alt')) problems.push(`img without alt: ${img.src.slice(-40)}`);
   // --- document: lang, title, one h1, no skipped heading levels
   if (!document.documentElement.lang) problems.push('html without lang');
   if (!document.title.trim()) problems.push('empty <title>');
-  const headings = [...document.querySelectorAll('h1, h2, h3, h4, h5, h6')].filter(visible).map(h => Number(h.tagName[1]));
-  if (headings.filter(l => l === 1).length !== 1) problems.push(`expected one h1, found ${headings.filter(l => l === 1).length}`);
+  const headings = [...rootEl.querySelectorAll('h1, h2, h3, h4, h5, h6')].filter(visible).map(h => Number(h.tagName[1]));
+  if (!scope && headings.filter(l => l === 1).length !== 1) problems.push(`expected one h1, found ${headings.filter(l => l === 1).length}`);
+  if (scope && !headings.length) problems.push(`${scope}: no heading names this region`);
+  if (scope && rootEl.closest('[role=dialog]') && !(rootEl.closest('[role=dialog]').getAttribute('aria-labelledby') || rootEl.closest('[role=dialog]').getAttribute('aria-label'))) problems.push('dialog without an accessible name');
   headings.forEach((l, i) => { if (i && l > headings[i - 1] + 1) problems.push(`heading level jumps from h${headings[i - 1]} to h${l}`); });
   return problems;
 }
 
-async function keyboard(page) {
+async function keyboard(page, scope = null) {
   // every visible focusable control must be reached with Tab, and show a focus indicator when it is
-  const expected = await page.evaluate(() => [...document.querySelectorAll('a[href], button:not([disabled]), input:not([type=hidden]):not([disabled]), select, textarea, summary, [tabindex]:not([tabindex="-1"])')]
+  const expected = await page.evaluate(scope => [...(scope ? document.querySelector(scope) : document).querySelectorAll('a[href], button:not([disabled]), input:not([type=hidden]):not([disabled]), select, textarea, summary, [tabindex]:not([tabindex="-1"])')]
     .filter(el => { const r = el.getBoundingClientRect(), s = getComputedStyle(el); return r.width > 1 && r.height > 1 && s.visibility !== 'hidden' && el.tabIndex >= 0 && !el.closest('[hidden], details:not([open]) > :not(summary)'); })
-    .map((el, i) => { el.dataset.a11yIdx = String(i); return i; }).length);
+    .map((el, i) => { el.dataset.a11yIdx = String(i); return i; }).length, scope);
   const reached = new Set(), problems = [];
-  await page.evaluate(() => document.activeElement?.blur());
+  if (scope) await page.evaluate(scope => { const first = document.querySelector(scope).querySelector('[data-a11y-idx="0"]'); first?.focus(); first?.blur(); }, scope);
+  else await page.evaluate(() => document.activeElement?.blur());
+  if (scope) await page.evaluate(scope => { const el = document.querySelector(scope).querySelector('[data-a11y-idx="0"]'); el.setAttribute('data-a11y-start', ''); }, scope);
+  // keyboard modality first: a focus() after a mouse click does not show :focus-visible rings in Chromium
+  if (scope) { await page.keyboard.press('Shift'); await page.focus(`${scope} [data-a11y-start]`); const first = await page.evaluate(() => document.activeElement.dataset.a11yIdx); reached.add(first);
+    const ring = await page.evaluate(() => { const s = getComputedStyle(document.activeElement); return (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0) || (s.boxShadow && s.boxShadow !== 'none'); });
+    if (!ring) problems.push('no visible focus on the first control'); }
   for (let i = 0; i < 400; i++) {
     await page.keyboard.press('Tab');
-    const info = await page.evaluate(() => {
+    const info = await page.evaluate(scope => {
       const el = document.activeElement;
-      if (!el || el === document.body) return null;
+      if (!el || el === document.body || (scope && !document.querySelector(scope).contains(el))) return null;
       const s = getComputedStyle(el), ring = (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0) || (s.boxShadow && s.boxShadow !== 'none');
       return { idx: el.dataset.a11yIdx ?? null, ring, label: `${el.tagName.toLowerCase()}${el.id ? '#' + el.id : ''} «${(el.innerText || el.getAttribute('aria-label') || '').trim().slice(0, 30)}»` };
-    });
+    }, scope);
     if (!info) break;
     if (info.idx !== null && reached.has(info.idx)) break;   // wrapped around
     if (info.idx !== null) reached.add(info.idx);
@@ -126,9 +137,40 @@ async function keyboard(page) {
       }
       await context.close();
     }
+    // the account's tools inside the platform (.htk-shell dialog, light only like every Toolbook tool):
+    // «Mis constancias» with a «Novedades» card (a rejected request), then «Solicitar una constancia»
+    const exp = Math.floor(Date.now() / 1000) + 86400, host = `127.0.0.1:${appPort}`;
+    const cookies = { period: sealCookie({ kind: 'platform-period-v1', host, state: 'active', subscription: { tier: 'pro', expiresAt: exp + 800000 }, days: 10, expiresAt: exp, proExpiresAt: exp, token: 't' }),
+      consent: sealCookie({ kind: 'policy-consent-v1', host, version: '2026.09.18-2', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) }),
+      auth: sealCookie({ kind: 'auth-v1', host, uid: '33333333-2222-4333-8444-555555555555', email: 'ana@example.com', exp, ca: 0, ep: 0 }) };
+    const accountCookie = `hashcod_platform_period_v1=${cookies.period}; hashcod_policy_consent_v1=${cookies.consent}; hashcod_auth_v1=${cookies.auth}`;
+    const asked = await (await fetch(base + '/api/constancia/mine/requests', { method: 'POST', headers: { Cookie: accountCookie, Origin: base, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ holderType: 'persona_fisica', holderName: 'Ana Creadora', assetName: 'Boceto', assetType: 'output', version: '1', aiUse: 'assisted', visibility: 'public', declaration: true,
+        digest: crypto.createHash('sha512').update('boceto').digest('hex') }) })).json();
+    assert(asked.ok, 'a self-service request: ' + JSON.stringify(asked));
+    const rejected = await (await fetch(base + '/api/constancia/requests', { method: 'POST', headers: { 'Content-Type': 'application/json', Cookie: gate, 'X-L8-Render-CF-IP': ADMIN_IP },
+      body: JSON.stringify({ action: 'reject', id: asked.request.id, reason: 'Falta la versión final del archivo.' }) })).json();
+    assert(rejected.ok, 'the admin rejects it with a reason');
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    await context.addCookies([['hashcod_platform_period_v1', cookies.period], ['hashcod_policy_consent_v1', cookies.consent], ['hashcod_auth_v1', cookies.auth]]
+      .map(([name, value]) => ({ name, value, url: base + '/', httpOnly: true, sameSite: 'Strict' })));
+    const page = await context.newPage();
+    await page.route('**/api/platform-period', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, state: 'active', subscription: { tier: 'pro', expiresAt: exp + 800000 }, days: 10, expiresAt: exp, serverNow: Math.floor(Date.now() / 1000) }) }));
+    await page.route('**/api/hashcod-shared-*', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, files: [], state: {}, text: '', updatedAt: 0 }) }));
+    await page.goto(base + '/#constancias', { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('#d5SealTool .hst-updates', { timeout: 30000 });
+    await page.waitForSelector(`#d5SealTool .hst-mine li:has-text("${sealed.number}")`);
+    for (const problem of await page.evaluate(audit, '#d5SealTool')) report.push(`[tool] Mis constancias: ${problem}`);
+    for (const problem of await keyboard(page, '#d5SealTool')) report.push(`[keyboard] Mis constancias: ${problem}`);
+    await page.click('#d5SealTool button:has-text("Solicitar una constancia")');
+    await page.waitForSelector('#d5SealTool .hst-self');
+    for (const problem of await page.evaluate(audit, '#d5SealTool')) report.push(`[tool] Solicitar una constancia: ${problem}`);
+    for (const problem of await keyboard(page, '#d5SealTool')) report.push(`[keyboard] Solicitar una constancia: ${problem}`);
+    await context.close();
+
     if (report.length) { console.error(report.join('\n')); }
     assert.deepEqual(report, [], `${report.length} accessibility problems`);
-    console.log(`Constancia a11y: ${pages.length} public pages, light and dark — contrast, names, headings, keyboard and focus OK`);
+    console.log(`Constancia a11y: ${pages.length} public pages (light and dark) and the account's tools (Mis constancias with Novedades, Solicitar una constancia) — contrast, names, headings, keyboard and focus OK`);
   } catch (e) { console.error(e.message || e); process.exitCode = 1; }
   finally { await browser.close(); app.kill(); tsa.kill(); fs.rmSync(tmp, { recursive: true, force: true }); }
 })();

@@ -1,0 +1,24 @@
+.hatch-code-header { position: relative; }
+.hatch-code-to-files {
+  width: 28px; height: 28px; flex: none; display: inline-grid; place-items: center;
+  padding: 6px; border: 0; border-radius: 7px; background: transparent; color: #64748b; cursor: pointer;
+  transition: background-color .15s, color .15s;
+}
+.hatch-code-to-files:hover { background: #e2e8f0; color: #0f172a; }
+.hatch-code-to-files:active { background: #cbd5e1; }
+.hatch-code-to-files:focus-visible { outline: 2px solid #0f172a; outline-offset: 2px; }
+.hatch-code-to-files:disabled { opacity: .4; cursor: not-allowed; }
+.hatch-code-to-files svg { display: block; width: 16px; height: 16px; }
+.hatch-code-to-files-error {
+  position: absolute; top: 100%; inset-inline: 0; z-index: 3; padding: 9px 12px;
+  border-bottom: 1px solid #fecaca; background: #fff7f7; color: #991b1b;
+  font: 12px/1.5 system-ui, sans-serif; overflow-wrap: anywhere;
+}
+@media (max-width: 620px) {
+  .hatch-code-pane { grid-template-rows: auto minmax(0, 1fr); }
+  .hatch-code-pane--modern { grid-template-rows: auto auto minmax(0, 1fr); }
+  .hatch-code-header { flex-wrap: wrap; gap: 5px; padding-block: 8px; }
+  .hatch-code-file { flex: 1 0 100%; }
+  .hatch-code-header-actions { min-width: 0; flex: 1 1 100%; flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) { .hatch-code-to-files { transition: none; } }

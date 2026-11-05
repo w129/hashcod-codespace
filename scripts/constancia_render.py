@@ -246,29 +246,37 @@ def page_two(c, req):
     if y < 180: sys.stderr.write(f"annex overflow: text ends at y={y:.0f}\n")
     draw_qr(c, req["qrUrl"], 62, 88, 88)
     draw_seal(c, req["sealOps"], W - 62 - 88, 88, 88)
-    text_block(c, 164, 140, "Este PDF lleva incrustado el paquete .cod (credencial firmada, token RFC 3161, anclajes y manifiesto): "
-               "quien reciba solo el PDF conserva toda la prueba. Escanea el QR o ejecuta el comando para verificarla.", "Sans", 7, 250, 9.5, MUTED)
+    text_block(c, 164, 140, ("Este PDF lleva incrustados el paquete .cod (credencial firmada, token RFC 3161, anclajes y manifiesto)"
+               + (" y la credencial de contenido (origen digital y procedencia de IA, firmada)" if req.get("contentCredentialB64") else "")
+               + ": quien reciba solo el PDF conserva toda la prueba. Escanea el QR o ejecuta el comando para verificarla."), "Sans", 7, 250, 9.5, MUTED)
 
 
 def finish(raw_pdf, req):
-    """Adds PDF/A-3b structure: XMP, sRGB output intent, trailer ID, and the .cod as an Associated File."""
+    """Adds PDF/A-3b structure: XMP, sRGB output intent, trailer ID, and the .cod (plus the content credential) as Associated Files."""
     reader = PdfReader(io.BytesIO(raw_pdf))
     writer = PdfWriter(clone_from=reader)
-    cod = base64.b64decode(req["codB64"])
-    stream = DecodedStreamObject()
-    stream.set_data(cod)
-    stream.update({NameObject("/Type"): NameObject("/EmbeddedFile"), NameObject("/Subtype"): NameObject("/application/octet-stream"),
-                   NameObject("/Params"): DictionaryObject({NameObject("/Size"): NumberObject(len(cod))})})
-    stream_ref = writer._add_object(stream)
-    fname = f"{req['number']}.cod"
-    spec = DictionaryObject({NameObject("/Type"): NameObject("/Filespec"), NameObject("/F"): TextStringObject(fname), NameObject("/UF"): TextStringObject(fname),
-                             NameObject("/Desc"): TextStringObject("Paquete de verificación Hashcod (credencial firmada, token RFC 3161, anclajes)"),
-                             NameObject("/AFRelationship"): NameObject("/Data"),
-                             NameObject("/EF"): DictionaryObject({NameObject("/F"): stream_ref, NameObject("/UF"): stream_ref})})
-    spec_ref = writer._add_object(spec)
+    # attachments: the .cod (always) and the signed content credential (sidecar manifest) when the caller sends it
+    files = [(f"{req['number']}.cod", base64.b64decode(req["codB64"]), "/application/octet-stream", "/Data",
+              "Paquete de verificación Hashcod (credencial firmada, token RFC 3161, anclajes)")]
+    if req.get("contentCredentialB64"):
+        files.append((f"{req['number']}.content-credential.json", base64.b64decode(req["contentCredentialB64"]), "/application/json", "/Supplement",
+                      "Credencial de contenido firmada (inspirada en C2PA): huella del archivo, origen digital, procedencia de IA y constancia"))
+    specs = []
+    for fname, data, subtype, relationship, desc in sorted(files, key=lambda f: f[0]):
+        stream = DecodedStreamObject()
+        stream.set_data(data)
+        stream.update({NameObject("/Type"): NameObject("/EmbeddedFile"), NameObject("/Subtype"): NameObject(subtype),
+                       NameObject("/Params"): DictionaryObject({NameObject("/Size"): NumberObject(len(data))})})
+        stream_ref = writer._add_object(stream)
+        spec = DictionaryObject({NameObject("/Type"): NameObject("/Filespec"), NameObject("/F"): TextStringObject(fname), NameObject("/UF"): TextStringObject(fname),
+                                 NameObject("/Desc"): TextStringObject(desc), NameObject("/AFRelationship"): NameObject(relationship),
+                                 NameObject("/EF"): DictionaryObject({NameObject("/F"): stream_ref, NameObject("/UF"): stream_ref})})
+        specs.append((fname, writer._add_object(spec)))
     root = writer._root_object
-    root[NameObject("/AF")] = ArrayObject([spec_ref])
-    root[NameObject("/Names")] = DictionaryObject({NameObject("/EmbeddedFiles"): DictionaryObject({NameObject("/Names"): ArrayObject([TextStringObject(fname), spec_ref])})})
+    root[NameObject("/AF")] = ArrayObject([ref for _, ref in specs])
+    names = ArrayObject()
+    for fname, ref in specs: names.extend([TextStringObject(fname), ref])
+    root[NameObject("/Names")] = DictionaryObject({NameObject("/EmbeddedFiles"): DictionaryObject({NameObject("/Names"): names})})
 
     icc = ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB")).tobytes()
     profile = DecodedStreamObject()

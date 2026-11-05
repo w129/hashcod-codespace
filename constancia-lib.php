@@ -719,6 +719,10 @@ function constanciaRenderPdf(array $row): string {
         'aiProvenance' => $signed['credentialSubject']['declaration']['aiProvenance'] ?? null,
         'aiProvenanceFiles' => count($signed['credentialSubject']['declaration']['aiProvenanceFiles'] ?? []),
     ];
+    // the signed content credential travels inside the PDF too (second Associated File, next to the .cod)
+    require_once __DIR__ . '/constancia-content-credential.php';
+    $contentCredential = constanciaContentCredential($row);
+    if ($contentCredential !== null) $request['contentCredentialB64'] = base64_encode(constanciaJcs($contentCredential));
     $script = __DIR__ . '/scripts/constancia_render.py';
     $proc = @proc_open([constanciaPython(), $script], [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, __DIR__);
     if (!is_resource($proc)) throw new RuntimeException('render_unavailable');

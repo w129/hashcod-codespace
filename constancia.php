@@ -512,11 +512,14 @@ function constanciaHandleApi($uri): bool {
     return true;
 }
 
+const CONSTANCIA_PDF_RENDER_VERSION = 'v2';
+
 /** PDF bytes for a row, rendered once and cached next to the database. */
 function constanciaStoredPdf(array $row): string {
     $dir = constanciaDataDir() . '/pdf';
     if (!is_dir($dir)) @mkdir($dir, 0700, true);
-    $file = $dir . '/' . $row['number'] . '.pdf';
+    // .v2: since the content credential is embedded; PDFs cached by the previous renderer stay on disk untouched
+    $file = $dir . '/' . $row['number'] . '.' . CONSTANCIA_PDF_RENDER_VERSION . '.pdf';
     if (is_file($file)) return (string)file_get_contents($file);
     $pdf = constanciaRenderPdf($row);
     file_put_contents($file, $pdf, LOCK_EX);

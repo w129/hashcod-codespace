@@ -182,7 +182,12 @@
     function render() {
       out.textContent = '';
       var m = state.manifest;
-      if (!m) { out.append(el('div', { class: 'cvm-empty' }, [el('b', {}, 'Aún no has elegido ningún archivo'), el('p', {}, 'Cuando lo hagas, verás aquí si la firma es válida, cómo se creó el contenido y a qué constancia pertenece.')])); return; }
+      if (!m) {
+        out.append(state.failed
+          ? el('div', { class: 'cvm-empty' }, [el('b', {}, 'Elige otro archivo'), el('p', {}, 'Debe ser el PDF de una constancia de Hashcod o su archivo .content-credential.json (se descargan desde la página de verificación de la constancia).')])
+          : el('div', { class: 'cvm-empty' }, [el('b', {}, 'Aún no has elegido ningún archivo'), el('p', {}, 'Cuando lo hagas, verás aquí si la firma es válida, cómo se creó el contenido y a qué constancia pertenece.')]));
+        return;
+      }
       var s = m.credential.credentialSubject || {}, c = s.content || {}, k = s.constancia || {}, act = (s.actions || [])[0] || {}, src = sourceOf(c.digitalSourceType);
       var files = Array.isArray(c.files) ? c.files : [], digests = [(c.digest || {}).value].concat(files.map(function (f) { return (f.digest || {}).value; })).filter(Boolean);
       var match = state.fileSha ? digests.indexOf(state.fileSha) >= 0 : null, matchedFile = state.fileSha ? files.filter(function (f) { return (f.digest || {}).value === state.fileSha; })[0] : null;
@@ -194,7 +199,7 @@
       var checks = el('ul', { class: 'cv-checks' }, [
         check(m.sig.ok, 'Firma Ed25519 (eddsa-jcs-2022) del emisor', m.sig.ok ? (m.credential.proof || {}).verificationMethod : 'Motivo: ' + m.sig.reason),
         check(m.issuerOk, 'Emitida por este dominio', m.credential.issuer),
-        check(match, state.fileSha ? 'El archivo coincide (SHA-512 calculado en tu navegador)' : 'Archivo original: no elegido', state.fileSha ? state.fileName + (matchedFile ? ' · ' + matchedFile.path : '') : 'Opcional: elígelo abajo para comprobar que es el mismo.'),
+        check(match, state.fileSha ? 'El archivo coincide (SHA-512 calculado en tu navegador)' : 'Archivo original: no elegido', state.fileSha ? state.fileName + (matchedFile ? ' · ' + matchedFile.path : '') : 'Opcional: elígelo en el paso 2 para comprobar que es el mismo.'),
         check(m.status === null ? null : m.status === 'vigente', m.status === null ? 'Estado de la constancia: no disponible' : 'Constancia ' + m.status, k.number)
       ]);
       var tool = src && src.key === 'none' ? ['No aplica', 'Sin IA generativa declarada.'] : act.softwareAgent ? [act.softwareAgent, 'Declarada por el titular y firmada.'] : ['No declarada', 'El titular no indicó el modelo o la herramienta.'];
@@ -238,13 +243,14 @@
         ]).then(function (res) {
           return verifyCredential(m.credential, res[0]).then(function (sig) {
             if (run !== state.run) return;
+            state.failed = false;
             state.manifest = { credential: m.credential, from: m.from, sig: sig, issuerOk: m.credential.issuer === res[0].id, status: res[1] && res[1].status ? res[1].status : null };
             render();
           });
         });
       }).catch(function (e) {
         if (run !== state.run) return;
-        state.manifest = null; render();
+        state.manifest = null; state.failed = true; render();
         say(e && e.message && !/^(did|crypto|inflate)$/.test(e.message) ? e.message : 'No se pudo verificar: ' + (e && e.message === 'did' ? 'no se encontró la clave del emisor.' : 'tu navegador no permite esta comprobación.'), 'bad');
       });
     }

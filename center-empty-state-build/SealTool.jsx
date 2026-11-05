@@ -81,7 +81,12 @@ function MyConstancias({ onClose }) {
   const [state, setState] = useState({ status: 'loading', items: [], error: '' });
   const [pdf, setPdf] = useState(null);           // { number, blob }
   const [opening, setOpening] = useState('');
+  const [copied, setCopied] = useState('');        // `${number}:${what}` for a short confirmation
   const dialog = useRef(null), alive = useRef(true);
+  const copy = async (key, text) => {
+    try { await navigator.clipboard.writeText(text); setCopied(key); } catch { setCopied(`${key}:fail`); }
+    setTimeout(() => { if (alive.current) setCopied(current => (current.startsWith(key) ? '' : current)); }, 1800);
+  };
   const reduce = useReducedMotion();
   const load = useCallback(async () => {
     setState(s => ({ ...s, status: s.items.length ? 'refreshing' : 'loading', error: '' }));
@@ -134,8 +139,24 @@ function MyConstancias({ onClose }) {
               <button type="button" className="htk-button" data-autofocus={i === 0 ? true : undefined} disabled={opening === item.number} onClick={() => preview(item.number)}>{opening === item.number ? 'Abriendo…' : 'Ver'}</button>
               <a className="htk-button" href={file(item.number, 'pdf')} download>PDF</a>
               <a className="htk-button" href={file(item.number, 'cod')} download>.cod</a>
+              <a className="htk-button" href={file(item.number, 'jsonld')} download title="Credencial W3C firmada, verificable sin esta plataforma">JSON-LD</a>
               <a className="htk-button" href={item.verifyUrl.replace(/^https:\/\/[^/]+/, '')} target="_blank" rel="noreferrer">Verificar ↗</a>
             </div>
+            <div className="hst-share" role="group" aria-label={`Compartir ${item.number}`}>
+              <button type="button" className="hst-share-btn" onClick={() => copy(`${item.number}:link`, item.verifyUrl.replace(/\?.*$/, ''))}>{copied === `${item.number}:link` ? 'Enlace copiado' : copied === `${item.number}:link:fail` ? 'No se pudo copiar' : 'Copiar enlace de verificación'}</button>
+              <button type="button" className="hst-share-btn" onClick={() => copy(`${item.number}:badge`, item.badgeSnippet)}>{copied === `${item.number}:badge` ? 'Código copiado' : copied === `${item.number}:badge:fail` ? 'No se pudo copiar' : 'Copiar insignia para tu web'}</button>
+              <img className="hst-share-badge" src={`/badge/${item.number}.svg`} alt="" height="20" loading="lazy" />
+            </div>
+            {(item.aiProvenance || item.aiProvenanceFiles) && <details className="hst-provenance">
+              <summary>Procedencia de IA · {item.aiUseLabel}</summary>
+              <dl>
+                {item.aiProvenance?.generator && <><dt>Modelo o herramienta</dt><dd>{item.aiProvenance.generator}</dd></>}
+                {item.aiProvenance?.humanContribution && <><dt>Aporte humano</dt><dd>{item.aiProvenance.humanContribution}</dd></>}
+                {item.aiProvenance?.promptDigest && <><dt>Huella del prompt</dt><dd className="hst-mono">{item.aiProvenance.promptDigest.value.slice(0, 48)}…</dd></>}
+              </dl>
+              {item.aiProvenanceFiles && <ul>{item.aiProvenanceFiles.map(f => <li key={f.path}><b>{f.path}</b>{f.generator ? ` · ${f.generator}` : ''}{f.humanContribution ? ` · ${f.humanContribution}` : ''}</li>)}</ul>}
+              <small>Firmada dentro de la constancia: no se puede cambiar después de emitida.</small>
+            </details>}
           </motion.li>)}
         </ul>}
       </div>}

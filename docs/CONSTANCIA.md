@@ -222,3 +222,9 @@ procedencia de IA en tokenización). Corregido:
 Revisado sin cambios: escapado de la insignia SVG y del fragmento HTML, CORS (solo datos públicos y sin cookies),
 datos de constancias privadas (sin procedencia de IA, sin `fileMatch`, sin JSON-LD), validación del vínculo
 (constancia existente y vigente; solo admin) y de la procedencia de IA (PHP filtra claves; la Edge valida).
+
+**Mis constancias del creador (2026-11-05):** cada constancia aprobada ofrece, además de Ver/PDF/.cod/Verificar,
+**JSON-LD** (`/api/constancia/mine/file/{N}.jsonld`, solo el dueño; también en privadas), «Copiar enlace de
+verificación», «Copiar insignia para tu web» (con vista previa) y un desplegable con la **procedencia de IA** firmada
+(modelo, aporte, huella del prompt y, en lotes, por archivo). `GET /api/constancia/mine` añade `aiUseLabel`,
+`aiProvenance`, `aiProvenanceFiles` y `badgeSnippet`.

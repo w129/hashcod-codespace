@@ -233,7 +233,7 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
       assert.equal(await page.locator('#hst-title').textContent(), 'Mis constancias');
       if (sees) {
         await page.waitForSelector(`.hst-mine li:has-text("${number}")`);
-        assert.equal(await page.locator('.hst-mine li').count(), 1);
+        assert.equal(await page.locator('.hst-mine > li').count(), 1);
         assert(!(await page.locator('#d5SealTool').innerText()).includes('1-31-12345-6'), 'never the cédula/RNC');
         assert.equal(await page.locator(`.hst-mine a[href="/api/constancia/mine/file/${number}.pdf"]`).count(), 1, 'PDF download of its own constancia');
         await page.click('.hst-mine button:has-text("Ver")');
@@ -241,6 +241,26 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
         await page.screenshot({ path: path.join(shots, `seal-account-pdf-${width}.png`) });
         await page.click('button:has-text("Volver a mis constancias")');
         await page.waitForSelector('.hst-mine');
+        // the creator's own shortcuts: signed JSON-LD, verification link, badge snippet, AI provenance
+        await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: target.replace(/\/$/, '') });
+        const [ld] = await Promise.all([page.waitForEvent('download'), page.click('.hst-mine a:has-text("JSON-LD")')]);
+        const ldDoc = JSON.parse(fs.readFileSync(await ld.path(), 'utf8'));
+        assert(ld.suggestedFilename() === `${number}.credential.jsonld` && ldDoc.proof && ldDoc.credentialSubject.constancia === number, 'the owner downloads the signed JSON-LD');
+        await page.click('.hst-share-btn:has-text("Copiar enlace")');
+        await page.waitForSelector('.hst-share-btn:has-text("Enlace copiado")');
+        assert.match(await page.evaluate(() => navigator.clipboard.readText()), new RegExp(`/verify/${number}$`), 'verification link copied');
+        await page.click('.hst-share-btn:has-text("Copiar insignia")');
+        await page.waitForSelector('.hst-share-btn:has-text("Código copiado")');
+        assert.match(await page.evaluate(() => navigator.clipboard.readText()), new RegExp(`badge/${number}\\.svg`), 'badge snippet copied');
+        await page.waitForFunction(() => { const img = document.querySelector('.hst-share-badge'); return img && img.complete && img.naturalWidth > 100; });
+        await page.click('.hst-provenance summary');
+        assert((await page.locator('.hst-provenance').innerText()).includes('Generador de prueba 2'), 'the declared AI provenance is shown');
+        await page.screenshot({ path: path.join(shots, `seal-account-shortcuts-${width}.png`), fullPage: true });
+        await page.setViewportSize({ width: 390, height: 844 });
+        await page.waitForTimeout(250);
+        assert.equal(await page.evaluate(() => { const s = document.querySelector('#d5SealTool'); return s.scrollWidth <= s.clientWidth + 1; }), true, 'shortcuts fit a phone');
+        await page.screenshot({ path: path.join(shots, 'seal-account-shortcuts-390.png'), fullPage: true });
+        await page.setViewportSize({ width, height: 860 });
       } else {
         await page.waitForSelector('.hst-empty:has-text("Aún no tienes constancias aprobadas")');
       }

@@ -19,3 +19,33 @@ export function statusUpdate(body: any) {
     throw Object.assign(new Error('Estado de solicitud incorrecto.'), { status: 400 });
   return { id: body.id, status: body.status, expectedStatus: body.expectedStatus };
 }
+
+/**
+ * Optional AI provenance declared with a tokenization request (same shape as the constancia's): how AI was used,
+ * the model or tool, the human contribution and the SHA-512 of the prompt (hashed in the browser; the prompt
+ * never travels). Returns null when nothing is declared or no AI was used.
+ */
+export function aiProvenance(body: any) {
+  const raw = body?.aiProvenance;
+  if (raw == null) return null;
+  const bad = () => { throw Object.assign(new Error('Revisa la procedencia de IA.'), { status: 400 }); };
+  if (typeof raw !== 'object' || Array.isArray(raw)) bad();
+  const aiUse = raw.aiUse;
+  if (!['none', 'assisted', 'generated'].includes(aiUse)) bad();
+  if (aiUse === 'none') return null;
+  const text = (value: unknown, max: number) => {
+    if (value == null || value === '') return '';
+    if (typeof value !== 'string') bad();
+    const clean = (value as string).replace(/[\x00-\x1f\x7f]/g, ' ').trim();
+    if (clean.length > max) bad();
+    return clean;
+  };
+  const out: Record<string, unknown> = { aiUse };
+  const generator = text(raw.generator, 120), human = text(raw.humanContribution, 500);
+  const prompt = text(raw.promptSha512, 128).toLowerCase();
+  if (prompt && !/^[a-f0-9]{128}$/.test(prompt)) bad();
+  if (generator) out.generator = generator;
+  if (human) out.humanContribution = human;
+  if (prompt) out.promptDigest = { alg: 'SHA-512', value: prompt };
+  return out;
+}

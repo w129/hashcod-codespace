@@ -2,6 +2,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, useReducedMotion } from 'motion/react';
 import LoadingState from './LoadingState';
+import { sha512Text } from './seal-hash';
 import './tokenization.css';
 
 export function TokenizationIcon() {
@@ -9,6 +10,14 @@ export function TokenizationIcon() {
 }
 function SendIcon() {
   return <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M 22 2 L 2 9.2714844 L 14.728516 22 L 22 2 z M 18.65625 5.34375 L 13.921875 18.365234 L 10.578125 15.021484 L 15.636719 8.3632812 L 8.9785156 13.421875 L 5.6347656 10.078125 L 18.65625 5.34375 z" /></svg>;
+}
+const AI_USE = { none: 'No', assisted: 'Asistido por IA', generated: 'Generado con IA' };
+const NO_AI = { aiUse: 'none', generator: '', human: '', prompt: '' };
+// Optional AI provenance for the request: the prompt is hashed here and only its SHA-512 is sent.
+function provenancePayload(ai) {
+  if (ai.aiUse === 'none') return undefined;
+  const prompt = ai.prompt.replace(/\r\n?/g, '\n');
+  return { aiUse: ai.aiUse, generator: ai.generator.trim(), humanContribution: ai.human.trim(), promptSha512: prompt ? sha512Text(prompt) : '' };
 }
 const REQUEST_STATES = { pending: 'Pendiente', in_progress: 'En curso', delayed: 'Retrasada', awaiting_payment: 'Falta de pago', completed: 'Completada', under_review: 'En revisión', certified: 'Certificada', rejected: 'Rechazada' };
 function bytes(size) { return size < 1048576 ? `${(size / 1024).toFixed(1)} KB` : `${(size / 1048576).toFixed(1)} MB`; }
@@ -24,6 +33,7 @@ export default function TokenizationTool({ files = [], loading = false, onRefres
   const [rows, setRows] = useState([]), [offset, setOffset] = useState(0), [more, setMore] = useState(false), [search, setSearch] = useState('');
   const [busy, setBusy] = useState(false), [error, setError] = useState(''), [notice, setNotice] = useState('');
   const [submitted, setSubmitted] = useState(new Set());
+  const [ai, setAi] = useState(NO_AI);
   const [revokeId,setRevokeId]=useState(''),[revokeReason,setRevokeReason]=useState('');
   const dialog = useRef(null), lastOpen = useRef(0), pending = useRef(false), controller = useRef(null), alive = useRef(true), expiry = useRef(null);
   const reduce = useReducedMotion();
@@ -127,9 +137,9 @@ export default function TokenizationTool({ files = [], loading = false, onRefres
           {!loading && !files.length && <p className="htk-empty">Todavía no hay archivos. Sube uno desde Files para comenzar.</p>}
         </div><footer className="htk-footer"><span className="htk-muted">{files.length} archivos · Las solicitudes quedan pendientes de revisión por el administrador.</span></footer></>}
       {view === 'contact' && <form onSubmit={event => { event.preventDefault(); run(async () => {
-        const data = await request({ action: 'submit', id: selected.id, phone, email, code });
+        const data = await request({ action: 'submit', id: selected.id, phone, email, code, aiProvenance: provenancePayload(ai) });
         if (!alive.current) return;
-        setSubmitted(current => new Set([...current, selected.id])); setCode(''); setPhone(''); setEmail('');
+        setSubmitted(current => new Set([...current, selected.id])); setCode(''); setPhone(''); setEmail(''); setAi(NO_AI);
         setNotice(`Solicitud guardada: ${selected.name}. Pendiente de revisión (${data.request.id.slice(0, 8)}).`); setView('files');
         window.dispatchEvent(new CustomEvent('hashcod:requests-changed'));
       }); }}>
@@ -138,6 +148,17 @@ export default function TokenizationTool({ files = [], loading = false, onRefres
           <label htmlFor="htk-phone">Número de teléfono</label><input data-autofocus id="htk-phone" type="tel" autoComplete="tel" placeholder="+1 809 555 1234" required maxLength={32} disabled={busy} value={phone} onChange={e => setPhone(e.target.value)} />
           <label htmlFor="htk-email">Correo electrónico</label><input id="htk-email" type="email" autoComplete="email" placeholder="tu@correo.com" required maxLength={254} disabled={busy} value={email} onChange={e => setEmail(e.target.value)} />
           <label htmlFor="htk-code">Código TOTP del archivo</label><input id="htk-code" type="password" autoComplete="off" required maxLength={128} disabled={busy} value={code} onChange={e => setCode(e.target.value)} />
+          <details className="htk-ai" open={ai.aiUse !== 'none'}>
+            <summary>¿Se creó con IA? <small>Opcional: ayuda a preparar la constancia con su procedencia.</small></summary>
+            <label htmlFor="htk-ai-use">Uso de IA</label>
+            <select id="htk-ai-use" disabled={busy} value={ai.aiUse} onChange={e => setAi(current => ({ ...current, aiUse: e.target.value }))}>{Object.entries(AI_USE).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select>
+            {ai.aiUse !== 'none' && <>
+              <label htmlFor="htk-ai-generator">Modelo o herramienta</label><input id="htk-ai-generator" maxLength={120} disabled={busy} placeholder="p. ej. generador de imágenes, modelo de lenguaje" value={ai.generator} onChange={e => setAi(current => ({ ...current, generator: e.target.value }))} />
+              <label htmlFor="htk-ai-human">Tu aporte</label><input id="htk-ai-human" maxLength={500} disabled={busy} placeholder="p. ej. edición, selección, composición final" value={ai.human} onChange={e => setAi(current => ({ ...current, human: e.target.value }))} />
+              <label htmlFor="htk-ai-prompt">Prompt</label><textarea id="htk-ai-prompt" rows={3} disabled={busy} value={ai.prompt} onChange={e => setAi(current => ({ ...current, prompt: e.target.value }))} />
+              <small>{ai.prompt ? `Solo se envía su huella: SHA-512 ${sha512Text(ai.prompt.replace(/\r\n?/g, '\n')).slice(0, 24)}…` : 'El texto del prompt no sale de tu equipo: solo se envía su huella SHA-512.'}</small>
+            </>}
+          </details>
           <p className="htk-muted">El teléfono y el correo se guardarán únicamente en el área privada de solicitudes.</p></div>
         <footer className="htk-footer"><button className="htk-button" type="button" disabled={busy} onClick={() => { reset(); setView('files'); }}>Volver</button>
           <button className="htk-button htk-button--accent" type="submit" disabled={busy}>{busy ? <LoadingState label="Enviando" /> : <><SendIcon /> Enviar solicitud</>}</button></footer>
@@ -157,7 +178,7 @@ export default function TokenizationTool({ files = [], loading = false, onRefres
       {admin && view === 'requests' && <><div className="htk-card-bar"><input className="htk-search" aria-label="Buscar en esta página" placeholder="Buscar archivo, correo o teléfono…" value={search} onChange={e => setSearch(e.target.value)} />
         <button type="button" className="htk-button" disabled={busy} onClick={() => run(() => page(offset))}>Actualizar</button></div>
         <div className="htk-scroll htk-records-scroll"><table className="htk-records-table"><thead><tr>{['Archivo', 'Correo', 'Teléfono', 'Fecha', 'Estado'].map(label => <th key={label}>{label}</th>)}</tr></thead><tbody data-sound-silent>
-          {visible.map((row, i) => <tr key={row.id} data-htk-request-id={row.id}><td data-label="Archivo"><span className="htk-record-name"><span className="htk-rownum">{offset + i + 1}</span><span className="htk-file-mark">{row.name.slice(0, 1).toUpperCase()}</span><span>{row.name}</span></span><small>{bytes(row.size)} · {row.mime}{!row.fileAvailable && ' · Archivo eliminado'}</small><small title={row.id}>ID: {row.id.slice(0, 8)}</small></td>
+          {visible.map((row, i) => <tr key={row.id} data-htk-request-id={row.id}><td data-label="Archivo"><span className="htk-record-name"><span className="htk-rownum">{offset + i + 1}</span><span className="htk-file-mark">{row.name.slice(0, 1).toUpperCase()}</span><span>{row.name}</span></span><small>{bytes(row.size)} · {row.mime}{!row.fileAvailable && ' · Archivo eliminado'}</small><small title={row.id}>ID: {row.id.slice(0, 8)}</small>{row.aiProvenance && <small className="htk-ai-line" title={row.aiProvenance.promptDigest ? `Prompt SHA-512 ${row.aiProvenance.promptDigest.value}` : undefined}>IA: {AI_USE[row.aiProvenance.aiUse] || row.aiProvenance.aiUse}{row.aiProvenance.generator ? ` · ${row.aiProvenance.generator}` : ''}{row.aiProvenance.humanContribution ? ` · aporte: ${row.aiProvenance.humanContribution}` : ''}{row.aiProvenance.promptDigest ? ` · prompt ${row.aiProvenance.promptDigest.value.slice(0, 12)}…` : ''}</small>}</td>
             <td data-label="Correo">{row.email}</td><td data-label="Teléfono">{row.phone}</td><td data-label="Fecha">{new Date(row.createdAt).toLocaleString('es-DO')}</td><td data-label="Estado"><select className={`htk-status-select htk-status-select--${row.status || 'pending'}`} aria-label={`Estado de solicitud ${row.id.slice(0, 8)}: ${row.name}`} disabled={busy} value={row.status || 'pending'} onChange={event => changeStatus(row, event.target.value)}>{Object.entries(REQUEST_STATES).map(([value, label]) => <option key={value} value={value} disabled={['under_review','certified','rejected'].includes(value)}>{label}</option>)}</select>{row.certificateId&&<a href={'/api/hashcod-review/verify?id='+encodeURIComponent(row.certificateId)} target="_blank" rel="noopener noreferrer">Ver certificado</a>}{row.certificateId&&<button type="button" disabled={busy} onClick={()=>{setRevokeId(row.id);setRevokeReason('');}}>Revocar certificado</button>}{revokeId===row.id&&row.certificateId&&<div><input aria-label="Motivo de revocación" value={revokeReason} maxLength={500} onChange={e=>setRevokeReason(e.target.value)}/><button type="button" disabled={busy||!revokeReason.trim()} onClick={()=>revokeCertificate(row)}>Guardar revocación</button></div>}</td></tr>)}
         </tbody></table>{!visible.length && <p className="htk-empty">{rows.length ? 'No hay coincidencias en esta página.' : 'Todavía no hay solicitudes.'}</p>}</div>
         <footer className="htk-footer"><span className="htk-muted">{rows.length} registros · página {offset / 50 + 1}</span><span className="htk-footer-actions"><button className="htk-button" type="button" disabled={busy || !offset} onClick={() => run(() => page(offset - 50))}>Anterior</button><button className="htk-button" type="button" disabled={busy || !more} onClick={() => run(() => page(offset + 50))}>Siguiente</button>

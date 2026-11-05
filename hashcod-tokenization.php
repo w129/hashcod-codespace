@@ -67,6 +67,10 @@ if ($action === 'open') {
 if ($action === 'submit') {
     platformPaidGuard();
     foreach (['id', 'code', 'phone', 'email'] as $name) $forward[$name] = is_string($body[$name] ?? null) ? $body[$name] : '';
+    // Optional AI provenance: only a small object with known keys is forwarded (the edge validates it again).
+    if (is_array($body['aiProvenance'] ?? null) && strlen((string)json_encode($body['aiProvenance'])) <= 2048) {
+        $forward['aiProvenance'] = array_intersect_key($body['aiProvenance'], array_flip(['aiUse', 'generator', 'humanContribution', 'promptSha512']));
+    }
 } elseif ($action === 'auth') {
     $forward['key'] = is_string($body['key'] ?? null) ? $body['key'] : '';
 } else {

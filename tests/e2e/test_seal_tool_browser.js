@@ -367,7 +367,8 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
     const reqs = await (await fetch(target + 'api/constancia/mine/requests', { headers: { Cookie: owner } })).json();
     assert(reqs.requests.some(r => r.assetName === 'retrato-ia' && r.status === 'issued' && /^HC-\d{4}-\d{6}$/.test(r.number)), 'the account sees its request issued with the constancia number');
     const batchNumber = reqs.requests.find(r => r.assetName === 'serie-ia' && r.status === 'issued').number;
-    const batchPublic = await (await fetch(`${target}api/constancia/public/${batchNumber}`)).json();
+    let batchPublic;   // the per-IP API limit may answer 429 after the admin steps above: wait as told and retry
+    for (let i = 0; i < 5; i++) { const res = await fetch(`${target}api/constancia/public/${batchNumber}`); if (res.status !== 429) { batchPublic = await res.json(); break; } await new Promise(d => setTimeout(d, Math.min(15, Number(res.headers.get('retry-after')) || 5) * 1000)); }
     const dos = (batchPublic.aiProvenanceFiles || []).find(f => f.path === 'dos.png');
     assert(dos && dos.generator === 'Generador Z' && dos.promptDigest?.value === crypto.createHash('sha512').update('un gato astronauta').digest('hex'), 'the per-file prompt digest survives the request → issue hand-off');
     // «Novedades»: on the phone the account opens Mis constancias, sees both requests issued, marks them as seen

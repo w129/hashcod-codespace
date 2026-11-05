@@ -16,6 +16,7 @@
  *     GET  /api/constancia/public/{N}      verification result as JSON ( ?h=<32 hex> compares the QR fingerprint )
  *     GET  /api/constancia/public/{N}.cod  the .cod package (public constancias only)
  *     GET  /api/constancia/public/{N}.jsonld  the signed W3C credential, byte-identical (public constancias only)
+ *     GET  /api/constancia/public/{N}.ots     its OpenTimestamps proof (public constancias only)
  *     POST /api/constancia/public/verify-batch  up to 50 numbers (optionally with the file SHA-512) verified at once (CORS)
  *     GET  /verify/{N}                     verification page;  GET /.well-known/did.json   issuer DID document
  */
@@ -222,10 +223,17 @@ function constanciaHandleApi($uri): bool {
         return true;
     }
     if ($path === 'public/verify-batch') { constanciaVerifyBatch($method); return true; }
-    if (preg_match('#^public/(HC-\d{4}-\d{6})(\.cod|\.jsonld)?$#', $path, $m)) {
+    if (preg_match('#^public/(HC-\d{4}-\d{6})(\.cod|\.jsonld|\.ots)?$#', $path, $m)) {
         if ($method !== 'GET') { constanciaJson(['ok' => false, 'error' => 'Método no permitido'], 405); return true; }
         $row = constanciaRowByNumber(constanciaDb(), $m[1]);
         if (!$row) { constanciaJson(['ok' => false, 'error' => 'Constancia no encontrada'], 404); return true; }
+        if (($m[2] ?? '') === '.ots') {
+            if ($row['visibility'] !== 'public') { constanciaJson(['ok' => false, 'error' => 'Constancia privada'], 403); return true; }
+            require_once __DIR__ . '/constancia-ots.php';
+            $proof = constanciaOtsProof(constanciaDb(), $m[1]);
+            if (!$proof) { constanciaJson(['ok' => false, 'error' => 'El anclaje en Bitcoin aún no está disponible para esta constancia.'], 404); return true; }
+            constanciaOtsSend($proof); return true;
+        }
         if (($m[2] ?? '') === '.jsonld') {
             // Portable provenance: the signed credential exactly as signed (JCS bytes from the .cod), so anyone can
             // check the eddsa-jcs-2022 proof against the issuer's did.json without this platform.
@@ -264,15 +272,22 @@ function constanciaHandleApi($uri): bool {
         $pdo = constanciaDb();
         if ($path === 'mine') {
             // The owner's own constancias: links, the badge snippet and the signed AI provenance (also for private ones).
+            require_once __DIR__ . '/constancia-ots.php';
             $items = array_map(static function (array $row): array {
                 $declaration = (json_decode((string)$row['credential_json'], true) ?: [])['credentialSubject']['declaration'] ?? [];
                 unset($row['credential_json']);
                 $verify = constanciaVerifyUrl($row['number']);
-                return $row + ['verifyUrl' => constanciaVerifyUrl($row['number'], $row['fingerprint']), 'aiUseLabel' => CONSTANCIA_AI_USE[$row['ai_use']] ?? $row['ai_use'],
+                return $row + ['otsReady' => (bool)constanciaOtsProof(constanciaDb(), $row['number']), 'verifyUrl' => constanciaVerifyUrl($row['number'], $row['fingerprint']), 'aiUseLabel' => CONSTANCIA_AI_USE[$row['ai_use']] ?? $row['ai_use'],
                     'aiProvenance' => $declaration['aiProvenance'] ?? null, 'aiProvenanceFiles' => $declaration['aiProvenanceFiles'] ?? null,
                     'badgeSnippet' => '<a href="' . $verify . '" target="_blank" rel="noopener"><img src="https://' . constanciaDomain() . '/badge/' . $row['number'] . '.svg" alt="Constancia ' . $row['number'] . ' verificable en Hashcod" height="20"></a>'];
             }, constanciaForAccount($pdo, (string)$session['uid'], (string)$session['email']));
             constanciaJson(['ok' => true, 'items' => $items]);
+            return true;
+        }
+        if (preg_match('#^mine/file/(HC-\d{4}-\d{6})\.ots$#', $path, $m) && constanciaForAccount($pdo, (string)$session['uid'], (string)$session['email'], $m[1])) {
+            require_once __DIR__ . '/constancia-ots.php';
+            $proof = constanciaOtsProof($pdo, $m[1]);
+            if ($proof) constanciaOtsSend($proof); else constanciaJson(['ok' => false, 'error' => 'El anclaje en Bitcoin aún no está disponible.'], 404);
             return true;
         }
         if (preg_match('#^mine/file/(HC-\d{4}-\d{6})\.(pdf|cod|jsonld)$#', $path, $m) && constanciaForAccount($pdo, (string)$session['uid'], (string)$session['email'], $m[1])) {
@@ -480,7 +495,7 @@ function constanciaServePublic(string $uri): void {
         require_once __DIR__ . '/constancia-metrics.php';
         constanciaCountHit('batch_page');
         // Public batch check: files are hashed in the browser (never uploaded) and checked with verify-batch.
-        echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verificar lote de constancias</title><link rel="stylesheet" href="/components/constancia-verify.css?v=9"></head><body><main class="cv cv-batch">'
+        echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verificar lote de constancias</title><link rel="stylesheet" href="/components/constancia-verify.css?v=10"></head><body><main class="cv cv-batch">'
             . '<p class="cv-domain">Dominio verificado: <strong>' . $e(constanciaDomain()) . '</strong> <small>(comprueba que la barra de direcciones muestre este dominio)</small></p>'
             . '<h1>Verificar un lote de constancias</h1><p class="cv-lead">Arrastra los archivos y escribe el número de constancia de cada uno, o pega solo números. Los archivos <b>no se suben</b>: su SHA-512 se calcula en tu navegador.</p>'
             . '<div class="cv-drop" id="cvb-drop" tabindex="0" role="button" aria-label="Elegir archivos"><p><b>Elige o arrastra archivos</b><br><small>Si el nombre del archivo contiene el número (HC-AAAA-NNNNNN), se rellena solo.</small></p><input type="file" id="cvb-files" multiple></div>'
@@ -494,7 +509,7 @@ function constanciaServePublic(string $uri): void {
     }
     $number = substr($uri, strlen('/verify/'));
     $row = preg_match('/^HC-\d{4}-\d{6}$/', $number) ? constanciaRowByNumber(constanciaDb(), $number) : null;
-    $head = '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Verificación de constancia</title><link rel="stylesheet" href="/components/constancia-verify.css?v=9"></head><body><main class="cv">';
+    $head = '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Verificación de constancia</title><link rel="stylesheet" href="/components/constancia-verify.css?v=10"></head><body><main class="cv">';
     if (!$row) {
         http_response_code(404);
         echo $head . '<p class="cv-domain" data-domain="' . $e(constanciaDomain()) . '">' . $e(constanciaDomain()) . '</p><h1>Constancia no encontrada</h1><p>No existe una constancia con ese número en este dominio.</p></main></body></html>';
@@ -546,13 +561,18 @@ function constanciaServePublic(string $uri): void {
         }
         $out .= '<div class="cv-drop" id="cv-drop" tabindex="0"><p>Arrastra aquí el archivo del activo (o pulsa para elegirlo): su SHA-512 se calcula en tu navegador y no se sube.</p><input type="file" id="cv-file"><p id="cv-result" role="status"></p></div></section>';
         $n = $e($view['number']); $domain = $e($view['domain']);
-        $out .= '<p class="cv-downloads"><a class="cv-download" href="/api/constancia/public/' . $n . '.jsonld" download>Descargar procedencia (JSON-LD firmado)</a><a class="cv-download cv-download--ghost" href="/api/constancia/public/' . $n . '.cod" download>Descargar paquete .cod</a></p>';
+        require_once __DIR__ . '/constancia-ots.php';
+        $ots = constanciaOtsProof(constanciaDb(), $view['number']);
+        $out .= '<p class="cv-downloads"><a class="cv-download" href="/api/constancia/public/' . $n . '.jsonld" download>Descargar procedencia (JSON-LD firmado)</a><a class="cv-download cv-download--ghost" href="/api/constancia/public/' . $n . '.cod" download>Descargar paquete .cod</a>'
+            . ($ots ? '<a class="cv-download cv-download--ghost" href="/api/constancia/public/' . $n . '.ots" download>Anclaje en Bitcoin (.ots)</a>' : '') . '</p>';
+        if ($ots) $out .= '<p class="cv-ots" id="cv-ots"><b>Anclada en Bitcoin con OpenTimestamps.</b> Solo un SHA-256 de la credencial firmada se envió a los calendarios públicos; Bitcoin la confirma en unas horas. Verifícala con <code>ots verify ' . $n . '.credential.jsonld.ots</code> junto al JSON-LD.</p>';
         $out .= '<details class="cv-offline"><summary>Cómo verificarlo sin esta plataforma</summary><ol>'
             . '<li><b>Guarda la prueba.</b> El JSON-LD es la credencial W3C tal como se firmó (incluye la procedencia de IA); el <code>.cod</code> añade el sello de tiempo RFC 3161 y el libro.</li>'
             . '<li><b>Clave del emisor.</b> Descarga <code>https://' . $domain . '/.well-known/did.json</code> (guárdalo: es la clave pública que firma).</li>'
             . '<li><b>Firma.</b> Quita <code>proof</code>, canonicaliza con JCS (RFC 8785) y verifica la firma Ed25519 <code>eddsa-jcs-2022</code> (W3C Data Integrity) con la clave de <code>proof.verificationMethod</code>. Cualquier biblioteca de credenciales verificables lo hace.</li>'
             . '<li><b>Archivo.</b> Calcula el SHA-512 del archivo y compáralo con <code>credentialSubject.asset.digest.value</code> (o con su hoja del manifiesto Merkle).</li>'
             . '<li><b>Hora.</b> Dentro del <code>.cod</code>: <code>openssl ts -verify -in timestamp.tsr -digest &lt;huella&gt; -CAfile &lt;CA de la TSA&gt;</code>, donde la huella es el SHA-512 de la credencial firmada canonicalizada.</li>'
+            . '<li><b>Anclaje en Bitcoin:</b> con el cliente de OpenTimestamps, <code>ots upgrade</code> y <code>ots verify ' . $n . '.credential.jsonld.ots</code> (junto al JSON-LD descargado).</li>'
             . '<li><b>Todo en un paso:</b> <code>hcod verify ' . $n . ' --cod ' . $n . '.cod --asset archivo --prompt prompt.txt</code> (código de salida 0 solo si todo pasa).</li>'
             . '</ol></details>';
     } else {

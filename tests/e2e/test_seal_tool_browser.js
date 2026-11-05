@@ -15,7 +15,7 @@ fs.writeFileSync(path.join(tsaDir, 'tsa.cnf'), `[ tsa ]\ndefault_tsa = t\n[ t ]\
 const tsaPort = 31000 + Math.floor(Math.random() * 4000), appPort = 36000 + Math.floor(Math.random() * 4000);
 const env = { ...process.env, TSA_DIR: tsaDir, HASHCOD_SEAL_DB: path.join(tmp, 'db.sqlite'), HASHCOD_SEAL_ED25519_SEED_B64: crypto.randomBytes(32).toString('base64'),
   HASHCOD_TSA_URL: `http://127.0.0.1:${tsaPort}/`, HASHCOD_TSA2_URL: 'off', HASHCOD_TSA_CA_FILE: path.join(tsaDir, 'cacert.pem'), RENDER: 'true', L8_AUTH_PEPPER: 'p'.repeat(40),
-  APP_ENV: 'test', HASHCOD_WEBHOOK_ALLOW_TEST_HTTP: '1', L8_DATA_ENCRYPTION_KEY: crypto.randomBytes(32).toString('hex') };
+  APP_ENV: 'test', HASHCOD_WEBHOOK_ALLOW_TEST_HTTP: '1', HASHCOD_OTS_CALENDARS: 'off', L8_DATA_ENCRYPTION_KEY: crypto.randomBytes(32).toString('hex') };
 const tsa = spawn('php', ['-S', `127.0.0.1:${tsaPort}`, path.join(root, 'tests/fixtures/local-tsa.php')], { env, stdio: 'ignore' });
 const app = spawn('php', ['-S', `127.0.0.1:${appPort}`, 'router.php'], { env, cwd: root, stdio: 'ignore' });
 const target = `http://127.0.0.1:${appPort}/`;

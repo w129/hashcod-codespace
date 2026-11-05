@@ -13,6 +13,9 @@ const tsaPort = 21000 + Math.floor(Math.random() * 5000), appPort = 27000 + Math
 const env = { ...process.env, TSA_DIR: tsaDir, HASHCOD_SEAL_DB: path.join(tmp, 'db.sqlite'), HASHCOD_SEAL_ED25519_SEED_B64: crypto.randomBytes(32).toString('base64'),
   HASHCOD_TSA_URL: `http://127.0.0.1:${tsaPort}/`, HASHCOD_TSA2_URL: 'off', HASHCOD_SEAL_DOMAIN: 'hashcodcodespace.dev', HASHCOD_TSA_CA_FILE: path.join(tsaDir, 'cacert.pem'), RENDER: 'true', L8_AUTH_PEPPER: 'p'.repeat(40),
   APP_ENV: 'test', HASHCOD_WEBHOOK_ALLOW_TEST_HTTP: '1', L8_DATA_ENCRYPTION_KEY: crypto.randomBytes(32).toString('hex') };
+const otsPort = appPort + 4001;
+env.HASHCOD_OTS_CALENDARS = `http://127.0.0.1:${otsPort}`;
+const otsCal = spawn('php', ['-S', `127.0.0.1:${otsPort}`, path.join(root, 'tests/fixtures/ots-calendar.php')], { env, stdio: 'ignore' });
 const tsa = spawn('php', ['-S', `127.0.0.1:${tsaPort}`, path.join(root, 'tests/fixtures/local-tsa.php')], { env, stdio: 'ignore' });
 const app = spawn('php', ['-S', `127.0.0.1:${appPort}`, 'router.php'], { env, cwd: root, stdio: 'ignore' });
 const base = `http://127.0.0.1:${appPort}`;
@@ -120,6 +123,14 @@ const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1
     const ldDoc = JSON.parse(ld.toString('utf8'));
     assert(ldDoc['@context'] && ldDoc.proof?.cryptosuite === 'eddsa-jcs-2022' && ldDoc.credentialSubject.declaration.aiProvenance.generator === 'Modelo <de> prueba', 'it carries context, proof and AI provenance');
     assert(page.includes(`/api/constancia/public/${sealed.number}.jsonld`) && page.includes('Cómo verificarlo sin esta plataforma') && page.includes('/.well-known/did.json'), 'verify page offers the download and the offline steps');
+    // OpenTimestamps: the signed JSON-LD is anchored after the response; its .ots covers exactly those bytes
+    let otsRes; for (let i = 0; i < 30; i++) { otsRes = await call(`/api/constancia/public/${sealed.number}.ots`, {}, false, false); if (otsRes.status === 200) break; await sleep(150); }
+    const otsBin = Buffer.from(await otsRes.arrayBuffer());
+    const magic = Buffer.from('004f70656e54696d657374616d7073000050726f6f6600bf89e2e884e89294', 'hex');
+    assert(otsRes.status === 200 && otsBin.subarray(0, magic.length).equals(magic) && otsBin.subarray(magic.length + 2, magic.length + 34).equals(crypto.createHash('sha256').update(ld).digest()), 'the .ots proof commits to the SHA-256 of the JSON-LD bytes');
+    assert(/attachment; filename="HC-\d{4}-\d{6}\.credential\.jsonld\.ots"/.test(otsRes.headers.get('content-disposition')), '.ots named after the JSON-LD so `ots verify` finds it');
+    const pageOts = await (await call(`/verify/${sealed.number}`, {}, false, false)).text();
+    assert(pageOts.includes('Anclada en Bitcoin con OpenTimestamps') && pageOts.includes(`/api/constancia/public/${sealed.number}.ots`), 'the verify page offers the .ots');
     // embeddable badge: any site may show it, state + number only
     r = await call(`/badge/${sealed.number}.svg`, {}, false, false); const badge = await r.text();
     assert(r.ok && /image\/svg\+xml/.test(r.headers.get('content-type')) && r.headers.get('cross-origin-resource-policy') === 'cross-origin' && /max-age=300/.test(r.headers.get('cache-control')), 'badge headers allow embedding with a short cache');
@@ -171,6 +182,7 @@ const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1
     r = await call('/api/constancia/seal', { method: 'POST', json: { ...form, visibility: 'private' } }); const priv = await r.json();
     const privPage = await (await call(`/verify/${priv.number}`, {}, false, false)).text();
     assert.equal((await call(`/api/constancia/public/${priv.number}.jsonld`, {}, false, false)).status, 403, 'a private constancia has no public JSON-LD');
+    assert.equal((await call(`/api/constancia/public/${priv.number}.ots`, {}, false, false)).status, 403, 'nor a public .ots');
     assert(!privPage.includes('.jsonld'), 'and its page offers no download');
     const privBadge = await (await call(`/badge/${priv.number}.svg`, {}, false, false)).text();
     assert(privBadge.includes(`${priv.number} · vigente`) && !privBadge.includes('Acme') && !privBadge.includes('Modelo X'), 'a private constancia badge has no holder or asset data');
@@ -200,5 +212,5 @@ const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1
     receiver.close();
     console.log('Constancia HTTP: OK');
   } catch (e) { console.error(e); process.exitCode = 1; }
-  finally { tsa.kill(); app.kill(); fs.rmSync(tmp, { recursive: true, force: true }); }
+  finally { tsa.kill(); app.kill(); otsCal.kill(); fs.rmSync(tmp, { recursive: true, force: true }); }
 })();

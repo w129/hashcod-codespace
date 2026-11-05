@@ -228,3 +228,15 @@ datos de constancias privadas (sin procedencia de IA, sin `fileMatch`, sin JSON-
 verificación», «Copiar insignia para tu web» (con vista previa) y un desplegable con la **procedencia de IA** firmada
 (modelo, aporte, huella del prompt y, en lotes, por archivo). `GET /api/constancia/mine` añade `aiUseLabel`,
 `aiProvenance`, `aiProvenanceFiles` y `badgeSnippet`.
+
+## Anclaje en Bitcoin con OpenTimestamps (2026-11-05)
+
+Tras emitir, la plataforma envía el **SHA-256 de la credencial firmada** (los bytes exactos del JSON-LD; nada más) a
+los calendarios públicos de OpenTimestamps (`alice` y `bob`), que lo incluyen en una transacción de Bitcoin en unas
+horas. La prueba se guarda en `ots_proofs` y se descarga en `/api/constancia/public/{N}.ots` (públicas) o en «Mis
+constancias» (dueño), con el nombre `HC-….credential.jsonld.ots`. Verificación con el cliente estándar:
+`ots upgrade HC-….credential.jsonld.ots` y `ots verify HC-….credential.jsonld.ots` junto al JSON-LD.
+Gratis y sin cripto propia. `HASHCOD_OTS_CALENDARS` (URLs separadas por comas; `off` lo desactiva).
+Constancias anteriores: `php scripts/constancia-ots-stamp.php` (re-ejecutable). Pendiente: actualizar las pruebas en
+el servidor cuando Bitcoin confirme (hoy lo hace `ots upgrade` del lado del verificador).
+Pruebas: `php tests/test_constancia_ots.php` (con `OTS_BIN=…/ots` también la valida el cliente oficial).

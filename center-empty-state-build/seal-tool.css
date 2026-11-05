@@ -187,3 +187,6 @@
 .hst-updates .htk-error { margin: 0; padding: 8px 12px; }
 @media (max-width: 600px) { .hst-updates header { flex-wrap: wrap; } .hst-updates header .htk-button { width: 100%; } .hst-update { grid-template-columns: auto minmax(0, 1fr); } .hst-update > a { grid-column: 1 / -1; justify-self: stretch; text-align: center; } }
 @media (prefers-reduced-motion: reduce) { .hst-updates-bell i { animation: none; } }
+
+.hss-section { display: grid; gap: 10px; padding-top: 4px; border-top: 1px solid #ededed; }
+.hss-section h3 { margin: 8px 0 0; font-size: 13px; font-weight: 650; color: var(--hss-ink); }

@@ -212,6 +212,7 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
     await admin.waitForSelector('.hss-tip:has-text("1")');
     await admin.click('#hss-days-t >> xpath=ancestor::figure >> .hss-toggle');
     await admin.waitForSelector('.hss-table td');
+    assert((await admin.locator('.hss-section').innerText()).includes('Aún no hay solicitudes'), 'the request queue section starts with a calm empty state');
     await admin.screenshot({ path: path.join(shots, 'seal-admin-summary.png'), fullPage: true });
     await admin.setViewportSize({ width: 390, height: 844 });
     await admin.waitForTimeout(300);
@@ -373,6 +374,17 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
     for (let i = 0; i < 5; i++) { const res = await fetch(`${target}api/constancia/public/${batchNumber}`); if (res.status !== 429) { batchPublic = await res.json(); break; } await new Promise(d => setTimeout(d, Math.min(15, Number(res.headers.get('retry-after')) || 5) * 1000)); }
     const dos = (batchPublic.aiProvenanceFiles || []).find(f => f.path === 'dos.png');
     assert(dos && dos.generator === 'Generador Z' && dos.promptDigest?.value === crypto.createHash('sha512').update('un gato astronauta').digest('hex'), 'the per-file prompt digest survives the request → issue hand-off');
+    // Resumen › Solicitudes de las cuentas: both requests issued this month, none pending, weekly chart with tooltip
+    await admin.click('[role=tab]:has-text("Resumen")');
+    await admin.waitForSelector('.hss-section .hss-tiles');
+    const qtiles = await admin.locator('.hss-section .hss-tile').allTextContents();
+    assert(qtiles.some(t => /Pendientes\s*0/.test(t)) && qtiles.some(t => /Este mes\s*2\s*emitidas · 0 rechazadas/.test(t)) && qtiles.some(t => /Tiempo medio hasta emitir\s*\d/.test(t)), 'queue tiles: ' + qtiles.join(' | '));
+    const weekBars = admin.locator('#hss-weeks-t').locator('xpath=ancestor::figure').locator('rect[role=button]');
+    assert.equal(await weekBars.count(), 8, 'eight weeks');
+    await weekBars.last().hover();
+    await admin.waitForSelector('.hss-tip:has-text("Semana del")');
+    assert((await admin.locator('.hss-tip').innerText()).includes('2'), 'this week: two requests received');
+    await admin.locator('.hss-section').screenshot({ path: path.join(shots, 'seal-admin-summary-requests.png') });
     // «Novedades»: on the phone the account opens Mis constancias, sees both requests issued, marks them as seen
     {
       const nctx = await browser.newContext({ viewport: { width: 390, height: 860 } });

@@ -10,6 +10,9 @@ const fmt = n => Number(n || 0).toLocaleString('es');
 const monthLabel = key => { const [y, m] = key.split('-'); return `${MONTHS[Number(m) - 1]} ${y.slice(2)}`; };
 const dayLabel = key => { const [, m, d] = key.split('-'); return `${Number(d)} ${MONTHS[Number(m) - 1]}`; };
 
+// durations in plain Spanish: «36 h», «2,5 días»
+const duration = sec => { if (sec == null) return '—'; const h = sec / 3600; return h < 48 ? `${h < 10 ? h.toLocaleString('es', { maximumFractionDigits: 1 }) : Math.round(h)} h` : `${(h / 24).toLocaleString('es', { maximumFractionDigits: 1 })} días`; };
+
 function niceMax(v) { if (v <= 4) return 4; const p = 10 ** Math.floor(Math.log10(v)); const n = v / p; return (n <= 2 ? 2 : n <= 5 ? 5 : 10) * p; }
 
 /** Vertical columns: 4px rounded cap, square base, <=24px thick, recessive grid, value on hover/focus. */
@@ -101,6 +104,7 @@ export default function SealSummary() {
 
   const months = useMemo(() => (data?.constancias.perMonth || []).map(m => ({ key: m.month, value: m.count, short: monthLabel(m.month), long: monthLabel(m.month) })), [data]);
   const days = useMemo(() => (data?.verifications.perDay || []).map(d => ({ key: d.day, value: d.total, short: dayLabel(d.day), long: dayLabel(d.day), parts: d })), [data]);
+  const weeks = useMemo(() => (data?.requests?.perWeek || []).map(w => ({ key: w.week, value: w.count, short: dayLabel(w.week), long: `Semana del ${dayLabel(w.week)}` })), [data]);
   const kinds = data?.verifications.kinds || {};
   const statusRows = useMemo(() => {
     if (!requests) return [];
@@ -121,6 +125,20 @@ export default function SealSummary() {
       <Tile label="Verificaciones públicas" value={fmt(verif30)} sub="últimos 30 días" />
       <Tile label="Webhooks entregados" value={fmt(w.delivered)} sub={`${fmt(w.failed)} fallidos · ${fmt(w.pending)} reintentando · 30 días`} tone={w.failed ? 'warn' : ''} />
     </div>
+    {data.requests && <section className="hss-section" aria-labelledby="hss-req-t">
+      <h3 id="hss-req-t">Solicitudes de las cuentas</h3>
+      {data.requests.total === 0 ? <p className="htk-muted hss-empty">Aún no hay solicitudes. Cuando una cuenta pida una constancia desde «Mis constancias», verás aquí la cola, el tiempo hasta emitir y las semanas con más demanda.</p> : <>
+        <div className="hss-tiles">
+          <Tile label="Pendientes" value={fmt(data.requests.pending)} sub={data.requests.pending ? 'por revisar en la pestaña Solicitudes' : 'cola al día'} tone={data.requests.pending ? 'warn' : ''} />
+          <Tile label="Más antigua sin revisar" value={data.requests.oldestPendingAt ? duration(Math.max(0, Date.parse(data.generatedAt) / 1000 - data.requests.oldestPendingAt)) : '—'}
+            sub={data.requests.oldestPendingAt ? `desde el ${new Date(data.requests.oldestPendingAt * 1000).toLocaleDateString('es', { day: 'numeric', month: 'short' })}` : 'ninguna esperando'}
+            tone={data.requests.oldestPendingAt && Date.parse(data.generatedAt) / 1000 - data.requests.oldestPendingAt > 172800 ? 'warn' : ''} />
+          <Tile label="Tiempo medio hasta emitir" value={duration(data.requests.avgSecondsToIssue)} sub="últimos 90 días" />
+          <Tile label="Este mes" value={fmt(data.requests.issuedThisMonth)} sub={`emitidas · ${fmt(data.requests.rejectedThisMonth)} rechazadas`} />
+        </div>
+        <Columns id="hss-weeks" title="Solicitudes recibidas por semana (8 semanas)" data={weeks} labelEvery={1} />
+      </>}
+    </section>}
     <Columns id="hss-months" title="Constancias emitidas por mes" data={months} labelEvery={1} />
     <Columns id="hss-days" title="Verificaciones públicas por día (30 días)" data={days} labelEvery={5}
       describe={d => Object.entries(kinds).map(([k, label]) => `${label}: ${fmt(d.parts[k])}`).join(' · ')} />

@@ -9,6 +9,7 @@ import SealIcon from './SealIcon';
 import { merkleRoot, sha512File, sha512Text } from './seal-hash';
 import { takeSealPrefill } from './seal-prefill';
 import SealIntegrations from './SealIntegrations';
+import SealSummary from './SealSummary';
 import './tokenization.css';
 import './pdf-extract.css';
 import './seal-tool.css';
@@ -314,6 +315,7 @@ function SealAdmin() {
           <button type="button" role="tab" aria-selected={tab === 'issue'} onClick={() => setTab('issue')}>Emitir constancia</button>
           <button type="button" role="tab" aria-selected={tab === 'list'} onClick={() => setTab('list')}>Emitidas</button>
           <button type="button" role="tab" aria-selected={tab === 'integrations'} onClick={() => setTab('integrations')}>Integraciones</button>
+          <button type="button" role="tab" aria-selected={tab === 'summary'} onClick={() => setTab('summary')}>Resumen</button>
         </div>
 
         {tab === 'issue' && !result && <form className="hst-body" onSubmit={submit} noValidate>
@@ -417,6 +419,7 @@ function SealAdmin() {
         </div>}
 
         {tab === 'integrations' && <SealIntegrations />}
+        {tab === 'summary' && <SealSummary />}
         {tab === 'list' && <div className="hst-body">
           {items.length === 0 ? <p className="htk-muted" role="status">Aún no hay constancias emitidas.</p> : <ul className="hst-list">
             {items.map(item => <li key={item.number}>

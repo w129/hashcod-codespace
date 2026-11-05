@@ -164,6 +164,8 @@ function constanciaVerifyBatch(string $method): void {
     if (!is_array($items) || !array_is_list($items) || !$items || count($items) > 50) {
         constanciaJson(['ok' => false, 'error' => 'Envía JSON {"items": [...]} con 1 a 50 constancias.'], 400); return;
     }
+    require_once __DIR__ . '/constancia-metrics.php';
+    constanciaCountHit('batch_api', count($items));
     $pdo = constanciaDb(); $results = [];
     foreach ($items as $item) {
         $number = is_string($item) ? $item : (is_array($item) ? (string)($item['number'] ?? '') : '');
@@ -262,6 +264,11 @@ function constanciaHandleApi($uri): bool {
     // ----- everything else (sealing, fabrication, list, revoke, assign) exists only in the admin dashboard
     require_once __DIR__ . '/admin-device.php';
     if (!adminCredentialAuthorized()) { constanciaJson(['ok' => false, 'code' => 'admin_required', 'error' => 'El sellado de constancias solo está disponible en el panel de administración.'], 403); return true; }
+
+    if ($path === 'summary' && $method === 'GET') {
+        require_once __DIR__ . '/constancia-metrics.php';
+        constanciaJson(constanciaMetricsSummary(constanciaDb())); return true;
+    }
 
     // Integrations: signed webhooks (constancia.issued / constancia.revoked) — admin only.
     if ($path === 'webhooks') {
@@ -417,6 +424,8 @@ function constanciaServePublic(string $uri): void {
         return;
     }
     if ($uri === '/verificar-lote') {
+        require_once __DIR__ . '/constancia-metrics.php';
+        constanciaCountHit('batch_page');
         // Public batch check: files are hashed in the browser (never uploaded) and checked with verify-batch.
         echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verificar lote de constancias</title><link rel="stylesheet" href="/components/constancia-verify.css?v=8"></head><body><main class="cv cv-batch">'
             . '<p class="cv-domain">Dominio verificado: <strong>' . $e(constanciaDomain()) . '</strong> <small>(comprueba que la barra de direcciones muestre este dominio)</small></p>'
@@ -439,6 +448,8 @@ function constanciaServePublic(string $uri): void {
         return;
     }
     $h = isset($_GET['h']) && is_string($_GET['h']) && constanciaIsHex($_GET['h'], 32) ? $_GET['h'] : null;
+    require_once __DIR__ . '/constancia-metrics.php';
+    constanciaCountHit('verify_page');
     $view = constanciaPublicView($row, $h);
     $vigente = $view['status'] === 'vigente';
     $out = $head . '<p class="cv-domain">Dominio verificado: <strong>' . $e($view['domain']) . '</strong> <small>(comprueba que la barra de direcciones muestre este dominio)</small></p>';

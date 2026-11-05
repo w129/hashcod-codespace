@@ -349,7 +349,7 @@ const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1
     assert.equal((await fetch(seenUrl, { method: 'POST', headers: { Origin: base, 'Content-Type': 'application/json' }, body: '{}' })).status, 401, 'not without a session');
     assert((await (await askAs(OWNER_PRO)).json()).requests.every(q => q.isNew === false), 'after marking, nothing is new');
     assert.equal((await (await fetch(unseenUrl, { headers: { Cookie: OWNER_PRO } })).json()).unseen, 0, 'and the counter is 0');
-    assert.equal((await fetch(unseenUrl, { headers: { Cookie: OWNER_PRO } })).headers.get('vary'), 'Cookie', 'the private counter varies by session cookie');
+    assert.match((await fetch(unseenUrl, { headers: { Cookie: OWNER_PRO } })).headers.get('vary') || '', /\bCookie\b/, 'the private counter varies by session cookie');
     // a 200-file batch with provenance per file is larger than 256 KB and must still be accepted (limit 1 MB)
     const bigManifest = Array.from({ length: 200 }, (_, i) => ({ path: `serie/obra-${String(i).padStart(3, '0')}-${'ñ'.repeat(120)}.png`, sha512: fileHash('obra' + i) }));
     const bigBody = { ...reqForm, assetName: 'Serie grande', digest: undefined, manifest: bigManifest,

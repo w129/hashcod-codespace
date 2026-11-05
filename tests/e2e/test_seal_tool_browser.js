@@ -485,7 +485,8 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
       await mp.goto(target + 'verificar-manifiesto');
       await mp.locator('.cvm-empty').waitFor();
       if (width === 1280) {   // bounded in-browser scan: an oversized file is refused before reading it
-        await mp.setInputFiles('#cvm-file', { name: 'enorme.pdf', mimeType: 'application/pdf', buffer: Buffer.alloc(61 * 1024 * 1024, 32) });
+        const huge = path.join(os.tmpdir(), `enorme-${process.pid}.pdf`); fs.writeFileSync(huge, Buffer.alloc(61 * 1024 * 1024, 32));   // Playwright passes >50 MB by path
+        await mp.setInputFiles('#cvm-file', huge); fs.rmSync(huge, { force: true });
         await waitStatus(mp, 'demasiado grande');
         await mp.reload(); await mp.locator('.cvm-empty').waitFor();
       }

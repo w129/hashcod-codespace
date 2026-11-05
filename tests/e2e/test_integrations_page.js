@@ -26,18 +26,18 @@ const decode = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot
     for (const text of ['verify-batch', '.jsonld', 'X-Hashcod-Signature', 'Node.js', 'Python', 'PHP', 'hcod verify', 'https://hashcodcodespace.dev/api/constancia/public/verify-batch'])
       assert(html.includes(text), 'guide mentions ' + text);
     assert(!html.includes('{BASE}'), 'the issuer domain is filled in everywhere');
-    assert(html.includes('npm install https://hashcodcodespace.dev/sdk/hashcod-constancia-1.0.0.tgz') && html.includes('pip install https://hashcodcodespace.dev/sdk/hashcod_constancia-1.0.0-py3-none-any.whl'), 'the SDK installs from the issuer domain');
+    assert(html.includes('npm install https://hashcodcodespace.dev/sdk/hashcod-constancia-1.0.1.tgz') && html.includes('pip install https://hashcodcodespace.dev/sdk/hashcod_constancia-1.0.1-py3-none-any.whl'), 'the SDK installs from the issuer domain');
     // the SDK downloads the guide links to exist, are deterministic and install as is
-    const tgz = Buffer.from(await (await fetch(target + '/sdk/hashcod-constancia-1.0.0.tgz')).arrayBuffer());
-    assert(tgz.equals(Buffer.from(await (await fetch(target + '/sdk/hashcod-constancia-1.0.0.tgz')).arrayBuffer())), 'npm tarball is byte-identical on every download');
+    const tgz = Buffer.from(await (await fetch(target + '/sdk/hashcod-constancia-1.0.1.tgz')).arrayBuffer());
+    assert(tgz.equals(Buffer.from(await (await fetch(target + '/sdk/hashcod-constancia-1.0.1.tgz')).arrayBuffer())), 'npm tarball is byte-identical on every download');
     fs.writeFileSync(path.join(tmp, 'sdk.tgz'), tgz); fs.mkdirSync(path.join(tmp, 'npm'));
     require('node:child_process').execFileSync('tar', ['xzf', path.join(tmp, 'sdk.tgz'), '-C', path.join(tmp, 'npm')]);
     assert.equal(typeof require(path.join(tmp, 'npm/package')).verifyCredential, 'function', 'the npm package loads');
-    const whl = await fetch(target + '/sdk/hashcod_constancia-1.0.0-py3-none-any.whl');
+    const whl = await fetch(target + '/sdk/hashcod_constancia-1.0.1-py3-none-any.whl');
     assert(whl.ok && whl.headers.get('content-type') === 'application/zip');
-    fs.writeFileSync(path.join(tmp, 'hashcod_constancia-1.0.0-py3-none-any.whl'), Buffer.from(await whl.arrayBuffer()));
-    require('node:child_process').execFileSync('python3', ['-m', 'pip', 'install', '-q', '--no-index', '--no-deps', '--disable-pip-version-check', '--target', path.join(tmp, 'py'), path.join(tmp, 'hashcod_constancia-1.0.0-py3-none-any.whl')]);
-    assert.equal(require('node:child_process').execFileSync('python3', ['-I', '-c', 'import sys; sys.path.insert(0, sys.argv[1]); import hashcod_constancia as h; print(h.__version__)', path.join(tmp, 'py')], { encoding: 'utf8' }).trim(), '1.0.0', 'pip installs the wheel (RECORD hashes verified)');
+    fs.writeFileSync(path.join(tmp, 'hashcod_constancia-1.0.1-py3-none-any.whl'), Buffer.from(await whl.arrayBuffer()));
+    require('node:child_process').execFileSync('python3', ['-m', 'pip', 'install', '-q', '--no-index', '--no-deps', '--disable-pip-version-check', '--target', path.join(tmp, 'py'), path.join(tmp, 'hashcod_constancia-1.0.1-py3-none-any.whl')]);
+    assert.equal(require('node:child_process').execFileSync('python3', ['-I', '-c', 'import sys; sys.path.insert(0, sys.argv[1]); import hashcod_constancia as h; print(h.__version__)', path.join(tmp, 'py')], { encoding: 'utf8' }).trim(), '1.0.1', 'pip installs the wheel (RECORD hashes verified)');
     assert.equal((await fetch(target + '/sdk/otra-cosa.tgz')).status, 404, 'only the published SDK files are served');
     const caddy = fs.readFileSync(path.join(root, 'Caddyfile'), 'utf8'), staticBlock = caddy.slice(caddy.indexOf('@static {'), caddy.indexOf('handle @static'));
     assert.match(staticBlock, /not path \/badge\/\* \/sdk\/\*/, 'Caddy hands /badge/*.svg and /sdk/*.js to PHP instead of looking for files');

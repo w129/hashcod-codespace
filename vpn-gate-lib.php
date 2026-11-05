@@ -40,7 +40,7 @@ function vpnGateEnabled(): bool {
 /** Paths that never see the gate (they must work for anyone, or they are the administrator's). */
 function vpnGateExemptPath(string $path): bool {
     if (preg_match('~\.(?:css|js|mjs|map|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|otf|wasm|json|txt|xml|webmanifest)$~i', $path)) return true;
-    foreach (['/components/', '/assets/', '/.well-known/', '/verify/', '/badge/', '/sdk/', '/api/constancia/public/', '/api/admin', '/admin', '/apps/', '/servidor/'] as $prefix) {
+    foreach (['/components/', '/assets/', '/.well-known/', '/verify/', '/badge/', '/sdk/', '/vocab/', '/api/constancia/public/', '/api/admin', '/admin', '/apps/', '/servidor/'] as $prefix) {
         if (str_starts_with($path, $prefix)) return true;
     }
     return in_array($path, ['/api/vpn-gate', '/api/nodes/agent', '/api/nodes/report', '/denunciar', '/api/constancia/ledger-head', '/transparencia', '/integraciones', '/verificar-lote', '/api/hashcod-review/verify', '/api/hashcod-review/revoked',

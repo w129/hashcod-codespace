@@ -84,7 +84,7 @@ function verifyWebhook({ secret, body, timestamp, signature, toleranceSeconds = 
 async function verifyConstancia(number, { base = 'https://hashcodcodespace.dev', fetchImpl = globalThis.fetch } = {}) {
   if (!/^HC-\d{4}-\d{6}$/.test(String(number))) throw new TypeError('número de constancia no válido (HC-AAAA-NNNNNN)');
   const root = String(base).replace(/\/+$/, '');
-  if (!/^https:\/\//.test(root) && !/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(root)) throw new TypeError('base debe ser https://');
+  if (!/^https:\/\/[^/]+$/.test(root)) throw new TypeError('base debe ser https://<dominio>');
   const get = async p => { const r = await fetchImpl(root + p); if (!r.ok) throw new Error(`${p}: HTTP ${r.status}`); return Buffer.from(await r.arrayBuffer()); };
   const [ld, did] = await Promise.all([get(`/api/constancia/public/${number}.jsonld`), get('/.well-known/did.json')]);
   const credential = JSON.parse(ld.toString('utf8'));

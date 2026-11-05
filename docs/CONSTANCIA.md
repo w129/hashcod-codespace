@@ -237,6 +237,10 @@ horas. La prueba se guarda en `ots_proofs` y se descarga en `/api/constancia/pub
 constancias» (dueño), con el nombre `HC-….credential.jsonld.ots`. Verificación con el cliente estándar:
 `ots upgrade HC-….credential.jsonld.ots` y `ots verify HC-….credential.jsonld.ots` junto al JSON-LD.
 Gratis y sin cripto propia. `HASHCOD_OTS_CALENDARS` (URLs separadas por comas; `off` lo desactiva).
-Constancias anteriores: `php scripts/constancia-ots-stamp.php` (re-ejecutable). Pendiente: actualizar las pruebas en
-el servidor cuando Bitcoin confirme (hoy lo hace `ots upgrade` del lado del verificador).
+Constancias anteriores: `php scripts/constancia-ots-stamp.php` (re-ejecutable).
+**Actualización automática:** el servidor recorre el árbol `.ots`, pregunta a los calendarios conocidos (nunca a una URI
+escrita dentro de la prueba) `GET /timestamp/<commitment>` y fusiona la atestación de Bitcoin como hace el cliente
+oficial; la prueba pasa a `complete` con el bloque. Lo hace `php scripts/constancia-ots-upgrade.php` (cron, p. ej. cada
+hora) y, tras la respuesta, cuando el dueño abre «Mis constancias». `/verify` muestra «Confirmada en Bitcoin, bloque N»
+(enlace a mempool.space) y «Mis constancias», «Bitcoin · bloque N».
 Pruebas: `php tests/test_constancia_ots.php` (con `OTS_BIN=…/ots` también la valida el cliente oficial).

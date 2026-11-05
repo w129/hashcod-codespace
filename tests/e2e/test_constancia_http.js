@@ -15,7 +15,8 @@ const env = { ...process.env, TSA_DIR: tsaDir, HASHCOD_SEAL_DB: path.join(tmp, '
   APP_ENV: 'test', HASHCOD_WEBHOOK_ALLOW_TEST_HTTP: '1', L8_DATA_ENCRYPTION_KEY: crypto.randomBytes(32).toString('hex') };
 const otsPort = appPort + 4001;
 env.HASHCOD_OTS_CALENDARS = `http://127.0.0.1:${otsPort}`;
-const otsCal = spawn('php', ['-S', `127.0.0.1:${otsPort}`, path.join(root, 'tests/fixtures/ots-calendar.php')], { env, stdio: 'ignore' });
+const otsState = path.join(tmp, 'ots-state'); fs.mkdirSync(otsState);
+const otsCal = spawn('php', ['-S', `127.0.0.1:${otsPort}`, path.join(root, 'tests/fixtures/ots-calendar.php')], { env: { ...env, OTS_STATE: otsState }, stdio: 'ignore' });
 const tsa = spawn('php', ['-S', `127.0.0.1:${tsaPort}`, path.join(root, 'tests/fixtures/local-tsa.php')], { env, stdio: 'ignore' });
 const app = spawn('php', ['-S', `127.0.0.1:${appPort}`, 'router.php'], { env, cwd: root, stdio: 'ignore' });
 const base = `http://127.0.0.1:${appPort}`;
@@ -124,13 +125,22 @@ const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1
     assert(ldDoc['@context'] && ldDoc.proof?.cryptosuite === 'eddsa-jcs-2022' && ldDoc.credentialSubject.declaration.aiProvenance.generator === 'Modelo <de> prueba', 'it carries context, proof and AI provenance');
     assert(page.includes(`/api/constancia/public/${sealed.number}.jsonld`) && page.includes('Cómo verificarlo sin esta plataforma') && page.includes('/.well-known/did.json'), 'verify page offers the download and the offline steps');
     // OpenTimestamps: the signed JSON-LD is anchored after the response; its .ots covers exactly those bytes
-    let otsRes; for (let i = 0; i < 30; i++) { otsRes = await call(`/api/constancia/public/${sealed.number}.ots`, {}, false, false); if (otsRes.status === 200) break; await sleep(150); }
+    // few tries: every request counts against the 120/min per-IP API limit the rest of this test also uses
+    let otsRes; for (let i = 0; i < 5; i++) { otsRes = await call(`/api/constancia/public/${sealed.number}.ots`, {}, false, false); if (otsRes.status === 200) break; await sleep(1000); }
     const otsBin = Buffer.from(await otsRes.arrayBuffer());
     const magic = Buffer.from('004f70656e54696d657374616d7073000050726f6f6600bf89e2e884e89294', 'hex');
     assert(otsRes.status === 200 && otsBin.subarray(0, magic.length).equals(magic) && otsBin.subarray(magic.length + 2, magic.length + 34).equals(crypto.createHash('sha256').update(ld).digest()), 'the .ots proof commits to the SHA-256 of the JSON-LD bytes');
     assert(/attachment; filename="HC-\d{4}-\d{6}\.credential\.jsonld\.ots"/.test(otsRes.headers.get('content-disposition')), '.ots named after the JSON-LD so `ots verify` finds it');
     const pageOts = await (await call(`/verify/${sealed.number}`, {}, false, false)).text();
-    assert(pageOts.includes('Anclada en Bitcoin con OpenTimestamps') && pageOts.includes(`/api/constancia/public/${sealed.number}.ots`), 'the verify page offers the .ots');
+    assert(pageOts.includes('Anclaje en Bitcoin en curso') && pageOts.includes(`/api/constancia/public/${sealed.number}.ots`), 'the verify page offers the pending .ots');
+    // Bitcoin confirms: the cron script upgrades the proof and the page shows the block
+    fs.writeFileSync(path.join(otsState, `${otsPort}.height`), '871234');
+    const upgraded = JSON.parse(execFileSync('php', ['scripts/constancia-ots-upgrade.php', '0'], { cwd: root, env, encoding: 'utf8' }));
+    assert.equal(upgraded.confirmed[sealed.number], 871234, 'cron upgrade confirms the proof');
+    const pageDone = await (await call(`/verify/${sealed.number}`, {}, false, false)).text();
+    assert(pageDone.includes('Confirmada en Bitcoin, bloque') && pageDone.includes('mempool.space/block/871234'), 'the verify page shows the Bitcoin block');
+    const otsDone = Buffer.from(await (await call(`/api/constancia/public/${sealed.number}.ots`, {}, false, false)).arrayBuffer());
+    assert(otsDone.includes(Buffer.from('0588960d73d71901', 'hex')), 'the downloaded .ots now carries the Bitcoin attestation');
     // embeddable badge: any site may show it, state + number only
     r = await call(`/badge/${sealed.number}.svg`, {}, false, false); const badge = await r.text();
     assert(r.ok && /image\/svg\+xml/.test(r.headers.get('content-type')) && r.headers.get('cross-origin-resource-policy') === 'cross-origin' && /max-age=300/.test(r.headers.get('cache-control')), 'badge headers allow embedding with a short cache');
@@ -142,7 +152,8 @@ const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1
     r = await call('/.well-known/did.json', {}, false, false); const did = await r.json();
     assert(r.ok && did.id === 'did:web:hashcodcodespace.dev' && did.assertionMethod.length === 1 && r.headers.get('access-control-allow-origin') === '*', 'did.json is public');
     assert((await call(`/api/constancia/file/${sealed.number}.pdf`, {}, false, false)).status !== 200, 'tool files are not public');
-    // CLI
+    // CLI (after a pause: the checks above use most of the 40-requests-per-10-s API burst allowed per IP)
+    await sleep(10500);
     fs.writeFileSync(path.join(tmp, 'asset.bin'), 'asset');
     const cli = execFileSync('php', ['bin/hcod', 'verify', sealed.number, '--base', base, '--ca', path.join(tsaDir, 'cacert.pem'), '--asset', path.join(tmp, 'asset.bin')], { cwd: root, encoding: 'utf8' });
     assert(cli.includes('all checks passed') && (cli.match(/ ✓ /g) || []).length === 5 && cli.includes('el archivo coincide'), 'hcod verify passes the five checks and the asset file');

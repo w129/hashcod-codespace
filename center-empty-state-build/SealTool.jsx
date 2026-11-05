@@ -140,7 +140,7 @@ function MyConstancias({ onClose }) {
               <a className="htk-button" href={file(item.number, 'pdf')} download>PDF</a>
               <a className="htk-button" href={file(item.number, 'cod')} download>.cod</a>
               <a className="htk-button" href={file(item.number, 'jsonld')} download title="Credencial W3C firmada, verificable sin esta plataforma">JSON-LD</a>
-              {item.otsReady && <a className="htk-button" href={file(item.number, 'ots')} download title="Prueba de anclaje en Bitcoin (OpenTimestamps) del JSON-LD">Bitcoin (.ots)</a>}
+              {item.otsReady && <a className="htk-button" href={file(item.number, 'ots')} download title={item.otsHeight ? `Confirmada en Bitcoin, bloque ${item.otsHeight}` : 'Anclaje en Bitcoin en curso (OpenTimestamps)'}>{item.otsHeight ? `Bitcoin · bloque ${item.otsHeight.toLocaleString('es')}` : 'Bitcoin (.ots)'}</a>}
               <a className="htk-button" href={item.verifyUrl.replace(/^https:\/\/[^/]+/, '')} target="_blank" rel="noreferrer">Verificar ↗</a>
             </div>
             <div className="hst-share" role="group" aria-label={`Compartir ${item.number}`}>

@@ -153,6 +153,8 @@ function constanciaPublicView(array $row, ?string $h = null): array {
         // AI provenance is read from the signed credential itself (the checks above cover it), never from a separate column.
         $credential = json_decode((string)$row['credential_json'], true);
         $view['aiUse'] = CONSTANCIA_AI_USE[$row['ai_use']] ?? $row['ai_use'];
+        $view['aiUseKey'] = (string)$row['ai_use'];
+        $view['validFrom'] = (string)($credential['validFrom'] ?? $row['tsa_gen_time']);
         $view['aiProvenance'] = $credential['credentialSubject']['declaration']['aiProvenance'] ?? null;
         $view['aiProvenanceFiles'] = $credential['credentialSubject']['declaration']['aiProvenanceFiles'] ?? null;
     }
@@ -587,7 +589,7 @@ function constanciaServePublic(string $uri): void {
         require_once __DIR__ . '/constancia-metrics.php';
         constanciaCountHit('batch_page');
         // Public batch check: files are hashed in the browser (never uploaded) and checked with verify-batch.
-        echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verificar lote de constancias</title><link rel="stylesheet" href="/components/constancia-verify.css?v=12"></head><body><main class="cv cv-batch">'
+        echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verificar lote de constancias</title><link rel="stylesheet" href="/components/constancia-verify.css?v=13"></head><body><main class="cv cv-batch">'
             . '<p class="cv-domain">Dominio verificado: <strong>' . $e(constanciaDomain()) . '</strong> <small>(comprueba que la barra de direcciones muestre este dominio)</small></p>'
             . '<h1>Verificar un lote de constancias</h1><p class="cv-lead">Arrastra los archivos y escribe el número de constancia de cada uno, o pega solo números. Los archivos <b>no se suben</b>: su SHA-512 se calcula en tu navegador.</p>'
             . '<div class="cv-drop" id="cvb-drop" tabindex="0" role="button" aria-label="Elegir archivos"><p><b>Elige o arrastra archivos</b><br><small>Si el nombre del archivo contiene el número (HC-AAAA-NNNNNN), se rellena solo.</small></p><input type="file" id="cvb-files" multiple></div>'
@@ -601,7 +603,7 @@ function constanciaServePublic(string $uri): void {
     }
     $number = substr($uri, strlen('/verify/'));
     $row = preg_match('/^HC-\d{4}-\d{6}$/', $number) ? constanciaRowByNumber(constanciaDb(), $number) : null;
-    $head = '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Verificación de constancia</title><link rel="stylesheet" href="/components/constancia-verify.css?v=12"></head><body><main class="cv">';
+    $head = '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Verificación de constancia</title><link rel="stylesheet" href="/components/constancia-verify.css?v=13"></head><body><main class="cv">';
     if (!$row) {
         http_response_code(404);
         echo $head . '<p class="cv-domain" data-domain="' . $e(constanciaDomain()) . '">' . $e(constanciaDomain()) . '</p><h1>Constancia no encontrada</h1><p>No existe una constancia con ese número en este dominio.</p></main></body></html>';
@@ -656,8 +658,9 @@ function constanciaServePublic(string $uri): void {
         require_once __DIR__ . '/constancia-ots.php';
         $ots = constanciaOtsProof(constanciaDb(), $view['number']);
         $out .= '<p class="cv-downloads"><a class="cv-download" href="/api/constancia/public/' . $n . '.jsonld" download>Descargar procedencia (JSON-LD firmado)</a><a class="cv-download cv-download--ghost" href="/api/constancia/public/' . $n . '.cod" download>Descargar paquete .cod</a>'
-            . ($ots ? '<a class="cv-download cv-download--ghost" href="/api/constancia/public/' . $n . '.ots" download>Anclaje en Bitcoin (.ots)</a>' : '')
-            . '<a class="cv-download cv-download--ghost" href="/api/constancia/public/' . $n . '.content-credential.json" download>Credencial de contenido (manifiesto)</a></p>';
+            . ($ots ? '<a class="cv-download cv-download--ghost" href="/api/constancia/public/' . $n . '.ots" download>Anclaje en Bitcoin (.ots)</a>' : '') . '</p>';
+        require_once __DIR__ . '/constancia-content-credential.php';
+        $out .= constanciaContentCredentialBlock($view);
         if ($ots) {
             $height = $ots['status'] === 'complete' && $ots['bitcoin_height'] !== null ? (int)$ots['bitcoin_height'] : null;
             $out .= '<p class="cv-ots' . ($height !== null ? ' cv-ots--done' : '') . '" id="cv-ots">' . ($height !== null

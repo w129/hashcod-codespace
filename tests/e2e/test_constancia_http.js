@@ -167,6 +167,7 @@ const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1
     assert(!ccBytes.toString('utf8').includes('Acme SRL') && !ccBytes.toString('utf8').includes('1-31-12345-6'), 'no holder data');
     assert(ccBytes.equals(Buffer.from(await (await call(`/api/constancia/public/${sealed.number}.content-credential.json`, {}, false, false)).arrayBuffer())), 'byte-identical on every download');
     assert(page.includes(`/api/constancia/public/${sealed.number}.content-credential.json`), 'the verify page offers it');
+    assert(page.includes('id="cv-cc"') && page.includes('Asistido por IA') && page.includes('Modelo &lt;de&gt; prueba') && page.includes('href="https://hashcodcodespace.dev/vocab/digital-source-type#compositeWithTrainedAlgorithmicMedia"') && !page.includes('http://cv.iptc'), 'the verify page explains the content credential in Spanish, https only');
     const vocab = await (await call('/vocab/digital-source-type', {}, false, false)).json();
     assert(vocab.terms.some(t => t.id === ccs.content.digitalSourceType), 'the https source-type URL resolves on the platform');
     assert((await call(`/api/constancia/file/${sealed.number}.pdf`, {}, false, false)).status !== 200, 'tool files are not public');

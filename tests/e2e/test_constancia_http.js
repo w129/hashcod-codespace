@@ -189,6 +189,11 @@ const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1
     assert(revoked.found && revoked.status !== 'vigente' && revoked.valid === false, 'a revoked constancia is reported as not valid');
     assert(privItem.found && privItem.fileMatch === null && privItem.aiProvenance === undefined, 'private constancias are never a file oracle');
     assert(missing.found === false && badNum.error === 'invalid_number' && badSha.error === 'invalid_sha512', 'unknown and malformed items are reported, not fatal');
+    // repeated items cost nothing extra: one ledger walk and one package check per constancia and request
+    let t0 = Date.now(); r = await batchCall(Array(50).fill(batch.number)); const fifty = await r.json(); const repeatedMs = Date.now() - t0;
+    t0 = Date.now(); await batchCall([batch.number]); const singleMs = Date.now() - t0;
+    assert(fifty.count === 50 && fifty.results.every(x => x.valid), 'fifty repeats answered');
+    assert(repeatedMs < singleMs * 4 + 400, `fifty repeats cost about one verification (${repeatedMs} ms vs ${singleMs} ms)`);
     assert.equal((await batchCall([])).status, 400, 'empty batch refused');
     assert.equal((await batchCall(Array(51).fill(batch.number))).status, 400, 'more than 50 refused');
     assert.equal((await fetch(base + '/api/constancia/public/verify-batch')).status, 405, 'GET is not allowed');

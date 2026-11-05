@@ -113,9 +113,13 @@ function constanciaPublicView(array $row, ?string $h = null): array {
     if ($cached !== false && !empty($hit)) {
         [$verify, $ledgerBreak] = $cached;
     } else {
+        // Without APCu the checks still run once per constancia and request (the batch API asks for many at once):
+        // the ledger walk is shared by the whole request and each package is verified once.
+        static $ledgerMemo = false, $verifyMemo = [];
         $files = constanciaReadCod((string)$row['cod']) ?? [];
-        $verify = constanciaVerifyPackage($files, constanciaDidDocument(), constanciaCaFile());
-        $ledgerBreak = constanciaLedgerCheck(constanciaDb());
+        $verify = $verifyMemo[$cacheKey] ??= constanciaVerifyPackage($files, constanciaDidDocument(), constanciaCaFile());
+        if ($ledgerMemo === false) $ledgerMemo = constanciaLedgerCheck(constanciaDb());
+        $ledgerBreak = $ledgerMemo;
         if (function_exists('apcu_store')) apcu_store($cacheKey, [$verify, $ledgerBreak], 60);
     }
     $public = $row['visibility'] === 'public';
@@ -155,7 +159,7 @@ function constanciaVerifyBatch(string $method): void {
     header('Access-Control-Max-Age: 600');
     if ($method === 'OPTIONS') { http_response_code(204); return; }
     if ($method !== 'POST') { constanciaJson(['ok' => false, 'error' => 'Método no permitido'], 405); return; }
-    if (function_exists('securityRateAllowSliding') && empty(securityRateAllowSliding('constancia_verify_batch', 20, 60)['allowed'])) {
+    if (function_exists('securityRateAllowSliding') && empty(securityRateAllowSliding('constancia_verify_batch', 10, 60)['allowed'])) {
         header('Retry-After: 60');
         constanciaJson(['ok' => false, 'error' => 'Demasiadas verificaciones. Espera un minuto.'], 429); return;
     }
@@ -166,13 +170,13 @@ function constanciaVerifyBatch(string $method): void {
     }
     require_once __DIR__ . '/constancia-metrics.php';
     constanciaCountHit('batch_api', count($items));
-    $pdo = constanciaDb(); $results = [];
+    $pdo = constanciaDb(); $results = []; $rowsSeen = [];
     foreach ($items as $item) {
         $number = is_string($item) ? $item : (is_array($item) ? (string)($item['number'] ?? '') : '');
         $sha = is_array($item) && isset($item['sha512']) ? strtolower((string)$item['sha512']) : null;
         if (!preg_match('/^HC-\d{4}-\d{6}$/D', $number)) { $results[] = ['number' => mb_substr($number, 0, 32), 'found' => false, 'error' => 'invalid_number']; continue; }
         if ($sha !== null && !constanciaIsHex($sha, 128)) { $results[] = ['number' => $number, 'found' => false, 'error' => 'invalid_sha512']; continue; }
-        $row = constanciaRowByNumber($pdo, $number);
+        $row = $rowsSeen[$number] ??= (constanciaRowByNumber($pdo, $number) ?: false);
         if (!$row) { $results[] = ['number' => $number, 'found' => false]; continue; }
         $view = constanciaPublicView($row);
         $out = ['number' => $number, 'found' => true, 'status' => $view['status'], 'visibility' => $view['visibility'],

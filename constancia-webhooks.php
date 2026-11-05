@@ -38,7 +38,7 @@ function constanciaWebhookTestHttp(): bool {
 
 function constanciaWebhookPublicIp(string $ip): bool {
     return filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) !== false
-        && !preg_match('/^(0\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.|169\.254\.|fe80:|fc|fd|::ffff:)/i', $ip);
+        && !preg_match('/^(0\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.|169\.254\.|198\.1[89]\.|fe80:|fc|fd|::ffff:|64:ff9b:)/i', $ip);
 }
 
 /**
@@ -143,11 +143,15 @@ function constanciaWebhookSend(string $url, string $secret, string $event, strin
 /** Delivers what is due (bounded). Safe to call from cron, after responses and from the admin view. */
 function constanciaWebhookDeliverDue(PDO $pdo, int $limit = 20): array {
     constanciaWebhookSchema($pdo);
-    $st = $pdo->prepare("SELECT d.id, d.webhook_id, d.event, d.payload, d.attempts, w.url, w.secret_enc FROM webhook_deliveries d JOIN webhooks w ON w.id = d.webhook_id
+    $st = $pdo->prepare("SELECT d.id, d.webhook_id, d.event, d.payload, d.attempts, d.next_at, w.url, w.secret_enc FROM webhook_deliveries d JOIN webhooks w ON w.id = d.webhook_id
         WHERE d.state = 'pending' AND d.next_at <= ? ORDER BY d.next_at LIMIT " . max(1, min(100, $limit)));
     $st->execute([time()]);
     $summary = ['delivered' => 0, 'retrying' => 0, 'failed' => 0];
+    $claim = $pdo->prepare("UPDATE webhook_deliveries SET next_at = ? WHERE id = ? AND state = 'pending' AND next_at = ?");
     foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $d) {
+        // Atomic claim: the after-response run, the admin view and cron may overlap; only one of them sends it.
+        $claim->execute([time() + 120, $d['id'], $d['next_at']]);
+        if ($claim->rowCount() !== 1) continue;
         $secret = secretsDecrypt((string)$d['secret_enc']);
         [$ok, $status, $error] = $secret === '' ? [false, null, 'secreto ilegible'] : constanciaWebhookSend($d['url'], $secret, $d['event'], $d['id'], $d['payload']);
         $attempts = (int)$d['attempts'] + 1;

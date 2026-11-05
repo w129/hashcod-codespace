@@ -284,7 +284,7 @@ const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1
     assert.equal((await fetch(base + '/api/constancia/mine/requests', { method: 'POST', headers: { Cookie: OWNER_PRO, Origin: 'https://evil.example', 'Content-Type': 'application/json' }, body: JSON.stringify(reqForm) })).status, 403, 'cross-site POST refused');
     r = await askAs(OWNER_PRO, { ...reqForm, holderName: '', digest: 'zz' });
     const badReq = await r.json();
-    assert(r.status === 422 && badReq.fields.holderName && badReq.fields.asset, 'the same validation as the issuing form');
+    assert(r.status === 422 && badReq.fields?.holderName && badReq.fields?.asset, 'the same validation as the issuing form: ' + r.status + ' ' + JSON.stringify(badReq));
     r = await askAs(OWNER_PRO, { ...reqForm, admin: true, status: 'issued' }); const sent = await r.json();
     assert(r.status === 201 && sent.request.status === 'pending', 'request stored as pending (extra fields ignored)');
     const mineReqs = await (await askAs(OWNER_PRO)).json();

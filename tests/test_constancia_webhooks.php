@@ -19,7 +19,7 @@ foreach (['http://example.com/h', 'https://127.0.0.1/h', 'https://10.0.0.5/h', '
 putenv('APP_ENV=production');
 check(refused('http://127.0.0.1:9/h'), 'the local test exception needs APP_ENV=test');
 putenv('APP_ENV=test');
-foreach (['10.1.2.3', '192.168.0.1', '172.16.5.4', '127.0.0.1', '169.254.169.254', '100.64.0.1', '0.0.0.0', '::1', 'fd00::1', 'fe80::1', '::ffff:10.0.0.1'] as $ip) check(!constanciaWebhookPublicIp($ip), "not public: $ip");
+foreach (['198.18.0.1', '64:ff9b::a00:1', '10.1.2.3', '192.168.0.1', '172.16.5.4', '127.0.0.1', '169.254.169.254', '100.64.0.1', '0.0.0.0', '::1', 'fd00::1', 'fe80::1', '::ffff:10.0.0.1'] as $ip) check(!constanciaWebhookPublicIp($ip), "not public: $ip");
 check(constanciaWebhookPublicIp('8.8.8.8') && constanciaWebhookPublicIp('2606:4700:4700::1111'), 'public addresses accepted');
 
 // --- signature
@@ -43,6 +43,17 @@ $h = $got[0]['headers'] ?? [];
 check($r['delivered'] === 1 && count($got) === 1, 'delivered once');
 check(($h['x-hashcod-event'] ?? '') === 'constancia.issued' && hash_equals(constanciaWebhookSign($secret, (int)($h['x-hashcod-timestamp'] ?? 0), $got[0]['body']), $h['x-hashcod-signature'] ?? ''), 'the receiver can verify the signature');
 check(json_decode($got[0]['body'], true)['data']['number'] === 'HC-2026-000001' && !str_contains($got[0]['body'], 'holder'), 'payload carries the constancia, no holder data');
+
+// --- concurrent runs never send the same delivery twice (atomic claim)
+constanciaWebhookEnqueue($pdo, 'constancia.issued', ['number' => 'HC-2026-000009']);
+$before = count(glob("$tmp/recv/*.json"));
+$pdo2 = constanciaDb();
+$row = $pdo->query("SELECT id, next_at FROM webhook_deliveries WHERE state='pending'")->fetch(PDO::FETCH_ASSOC);
+$pdo2->prepare("UPDATE webhook_deliveries SET next_at = ? WHERE id = ? AND state = 'pending' AND next_at = ?")->execute([time() + 120, $row['id'], $row['next_at']]);  // another runner claimed it first
+$r = constanciaWebhookDeliverDue($pdo);
+check($r['delivered'] === 0 && count(glob("$tmp/recv/*.json")) === $before, 'a delivery claimed by another runner is not sent again');
+$pdo->exec("UPDATE webhook_deliveries SET next_at = 0 WHERE state='pending'");
+check(constanciaWebhookDeliverDue($pdo)['delivered'] === 1 && count(glob("$tmp/recv/*.json")) === $before + 1, 'and is sent exactly once when it is due again');
 
 // --- retries: the receiver fails; growing waits; final failure after 6 attempts
 file_put_contents("$tmp/recv/status", '503');

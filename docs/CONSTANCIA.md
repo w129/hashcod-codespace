@@ -150,7 +150,7 @@ esta plataforma»** (did.json, firma JCS/Ed25519, SHA-512 del archivo, `openssl 
 ## API de verificación por lotes para integradores (2026-11-05)
 
 `POST /api/constancia/public/verify-batch` — sin sesión, CORS abierto (`Access-Control-Allow-Origin: *`, sin
-cookies), 20 lotes por minuto e IP, 1–50 elementos por lote. Cada elemento es un número o `{number, sha512}` (SHA-512
+cookies), 10 lotes por minuto e IP, 1–50 elementos por lote. Cada elemento es un número o `{number, sha512}` (SHA-512
 del archivo en hex). Por cada uno responde `found`, `status`, `valid` (firma, huella, compromiso, sello de tiempo,
 separación de roles **y** libro intacto **y** vigente), `checks` (`id`/`ok`), `genTimeUtc`, `fingerprint`,
 `verifyUrl`, y en las públicas `fileMatch` (el archivo es el activo o una hoja de su manifiesto Merkle) y
@@ -205,3 +205,20 @@ Pruebas: `php tests/test_constancia_metrics.php`, `node tests/e2e/test_seal_tool
 privadas. `Cross-Origin-Resource-Policy: cross-origin` (cualquier web puede mostrarlo), `Cache-Control: max-age=300`
 (una revocación se ve en minutos), CSP propia. La página `/verify/…` ofrece «Muéstralo en tu web» con vista previa y
 el código `<a href=".../verify/HC-…"><img src=".../badge/HC-….svg" …></a>` para copiar.
+
+## Auditoría de seguridad (2026-11-05)
+
+Revisión de lo añadido hoy (verify-batch, JSON-LD, insignia, vínculo con solicitudes, webhooks, métricas, guía,
+procedencia de IA en tokenización). Corregido:
+1. **Amplificación de coste en `verify-batch`:** sin APCu, cada elemento recorría el libro entero y lanzaba `openssl`
+   (50 por petición). Ahora el libro se recorre una vez por petición, cada constancia se verifica una vez aunque se
+   repita y el límite baja a 10 lotes por minuto e IP. Prueba: 50 repeticiones cuestan lo mismo que una.
+2. **Bloqueo de páginas públicas por el contador:** la escritura podía esperar hasta 30 s al bloqueo de SQLite durante
+   un sellado. Ahora espera como máximo 250 ms y, si no puede, no cuenta la visita.
+3. **Entregas duplicadas de webhooks:** el envío tras la respuesta, la pestaña del admin y el cron podían tomar la
+   misma entrega. Ahora cada entrega se reclama de forma atómica antes de enviarse (prueba incluida).
+4. **SSRF:** se bloquean también NAT64 (`64:ff9b::/96`, que puede traducir a IPv4 privadas) y `198.18.0.0/15`.
+
+Revisado sin cambios: escapado de la insignia SVG y del fragmento HTML, CORS (solo datos públicos y sin cookies),
+datos de constancias privadas (sin procedencia de IA, sin `fileMatch`, sin JSON-LD), validación del vínculo
+(constancia existente y vigente; solo admin) y de la procedencia de IA (PHP filtra claves; la Edge valida).

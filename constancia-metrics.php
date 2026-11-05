@@ -18,8 +18,11 @@ function constanciaHitsSchema(PDO $pdo): void {
 /** Counts public verifications; never throws (a counter must not break a verification). */
 function constanciaCountHit(string $kind, int $n = 1): void {
     if (!isset(CONSTANCIA_HIT_KINDS[$kind]) || $n < 1) return;
+    // A sealing transaction can hold the SQLite write lock while it waits for the TSA: a public page must never wait
+    // for a counter, so this write gives up after 250 ms (the hit is simply not counted).
     try {
         $pdo = constanciaDb();
+        if (!constanciaIsPg($pdo)) $pdo->exec('PRAGMA busy_timeout=250');
         constanciaHitsSchema($pdo);
         $pdo->prepare('INSERT INTO public_hits (day, kind, count) VALUES (?, ?, ?) ON CONFLICT (day, kind) DO UPDATE SET count = public_hits.count + excluded.count')
             ->execute([gmdate('Y-m-d'), $kind, $n]);

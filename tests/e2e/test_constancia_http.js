@@ -221,6 +221,45 @@ const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1
     assert.equal((await batchCall(Array(51).fill(batch.number))).status, 400, 'more than 50 refused');
     assert.equal((await fetch(base + '/api/constancia/public/verify-batch')).status, 405, 'GET is not allowed');
     receiver.close();
+
+    // self-service requests: an account (Pro) sends the hash + details; the admin issues or rejects from the queue
+    await sleep(10500);   // stay under the per-IP API burst limit (40 requests / 10 s)
+    const OWNER_PRO = `${OWNER}; hashcod_platform_period_v1=${proCookie}; hashcod_policy_consent_v1=${consent}`;
+    const askAs = (cookie, json) => fetch(base + '/api/constancia/mine/requests', { method: json ? 'POST' : 'GET', headers: { Cookie: cookie, Origin: base, ...(json ? { 'Content-Type': 'application/json' } : {}) }, body: json ? JSON.stringify(json) : undefined });
+    const reqForm = { holderType: 'persona_fisica', holderName: 'Ana Creadora', assetName: 'Ilustración IA', assetType: 'output', version: '1', aiUse: 'generated',
+      aiProvenance: { generator: 'Generador X', promptSha512: fileHash('un gato astronauta') }, visibility: 'public', declaration: true, digest: fileHash('ilustracion') };
+    assert.equal((await askAs(OWNER, reqForm)).status, 403, 'self-service requests need Hashcod Pro');
+    assert.equal((await fetch(base + '/api/constancia/mine/requests', { method: 'POST', headers: { Cookie: OWNER_PRO, Origin: 'https://evil.example', 'Content-Type': 'application/json' }, body: JSON.stringify(reqForm) })).status, 403, 'cross-site POST refused');
+    r = await askAs(OWNER_PRO, { ...reqForm, holderName: '', digest: 'zz' });
+    const badReq = await r.json();
+    assert(r.status === 422 && badReq.fields.holderName && badReq.fields.asset, 'the same validation as the issuing form');
+    r = await askAs(OWNER_PRO, { ...reqForm, admin: true, status: 'issued' }); const sent = await r.json();
+    assert(r.status === 201 && sent.request.status === 'pending', 'request stored as pending (extra fields ignored)');
+    const mineReqs = await (await askAs(OWNER_PRO)).json();
+    assert(mineReqs.requests.length === 1 && mineReqs.requests[0].assetName === 'Ilustración IA' && !('payload' in mineReqs.requests[0]), 'the account sees its request');
+    assert.equal((await askAs(OTHER)).status, 200, 'another account can list (its own, empty)');
+    assert.equal((await (await askAs(OTHER)).json()).requests.length, 0, 'never other accounts\' requests');
+    for (let i = 0; i < 4; i++) await askAs(OWNER_PRO, { ...reqForm, assetName: 'extra ' + i, digest: fileHash('extra' + i) });
+    r = await askAs(OWNER_PRO, { ...reqForm, digest: fileHash('sexta') });
+    assert(r.status === 422 && /pendientes/.test((await r.json()).error), 'at most 5 pending requests per account');
+    assert.equal((await call('/api/constancia/requests', {}, true, false)).status, 403, 'the queue is admin-only');
+    const queue = await (await call('/api/constancia/requests')).json();
+    const target = queue.requests.find(q => q.id === sent.request.id);
+    assert(target && target.ownerEmail === 'cliente@acme.example' && target.payload.digest === reqForm.digest && target.payload.aiProvenance.promptDigest.value === reqForm.aiProvenance.promptSha512, 'admin sees owner, hash and provenance');
+    // issue over the account's hash (no file at the admin side), then close the request
+    r = await call('/api/constancia/seal', { method: 'POST', json: { ...target.payload, ownerEmail: target.ownerEmail, declaration: true, holderDid: '' } });
+    const fromReq = await r.json();
+    assert(r.ok && fromReq.digest === reqForm.digest, 'the constancia commits to the hash the account sent: ' + JSON.stringify(fromReq).slice(0, 200));
+    r = await call('/api/constancia/requests', { method: 'POST', json: { action: 'issued', id: queue.requests.find(q => q.assetName === 'extra 0').id, number: fromReq.number } });
+    assert.equal(r.status, 422, 'a constancia over another hash cannot close a different request');
+    r = await call('/api/constancia/requests', { method: 'POST', json: { action: 'issued', id: target.id, number: fromReq.number } });
+    assert(r.ok && (await r.json()).request.status === 'issued', 'request closed as issued');
+    r = await call('/api/constancia/requests', { method: 'POST', json: { action: 'reject', id: queue.requests.find(q => q.assetName === 'extra 1').id, reason: 'no' } });
+    assert.equal(r.status, 422, 'a rejection needs a reason');
+    r = await call('/api/constancia/requests', { method: 'POST', json: { action: 'reject', id: queue.requests.find(q => q.assetName === 'extra 1').id, reason: 'El archivo no corresponde a la obra.' } });
+    assert(r.ok, 'rejected with a reason');
+    const after = (await (await askAs(OWNER_PRO)).json()).requests;
+    assert(after.some(q => q.status === 'issued' && q.number === fromReq.number) && after.some(q => q.status === 'rejected' && q.reason.includes('no corresponde')), 'the account sees the result');
     console.log('Constancia HTTP: OK');
   } catch (e) { console.error(e); process.exitCode = 1; }
   finally { tsa.kill(); app.kill(); otsCal.kill(); fs.rmSync(tmp, { recursive: true, force: true }); }

@@ -244,3 +244,17 @@ oficial; la prueba pasa a `complete` con el bloque. Lo hace `php scripts/constan
 hora) y, tras la respuesta, cuando el dueño abre «Mis constancias». `/verify` muestra «Confirmada en Bitcoin, bloque N»
 (enlace a mempool.space) y «Mis constancias», «Bitcoin · bloque N».
 Pruebas: `php tests/test_constancia_ots.php` (con `OTS_BIN=…/ots` también la valida el cliente oficial).
+
+## Solicitud de constancia de autoservicio (2026-11-05)
+
+En «Mis constancias», **Solicitar una constancia** (cuenta con Hashcod Pro): el creador elige su archivo (o varios, lote
+Merkle) — **la huella SHA-512 se calcula en su navegador; el archivo no se sube** —, el nombre, versión, tipo, titular,
+uso y procedencia de IA (prompt solo como huella), visibilidad y la declaración de autoría. `POST
+/api/constancia/mine/requests` (mismo origen, Pro, 10/hora por cuenta, máx. 5 pendientes y 20 al mes; misma validación
+que el formulario del admin; se guarda lo validado, no el JSON del navegador). La cuenta ve sus solicitudes y su estado.
+
+El admin las ve en Constancias › **Solicitudes**: **Emitir** rellena el formulario (cuenta destinataria incluida) y la
+constancia se emite **sobre la huella enviada por la cuenta** (si el admin elige el archivo, se usa la suya); al emitir,
+la solicitud se cierra sola (`POST /api/constancia/requests {action:'issued'}` solo acepta una constancia vigente cuya
+huella coincida). **Rechazar** pide un motivo que la cuenta verá. Pruebas: `test_constancia_http.js`,
+`test_seal_tool_browser.js`.

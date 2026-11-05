@@ -1,0 +1,87 @@
+name: Constancias (HTTP, accesibilidad, CSV)
+# End-to-end checks of the constancias (tokenization of AI creations) that need a real server, a browser or the
+# frontend toolchain. Runs ONLY when constancia files change, to spend as few free GitHub minutes as possible.
+# The PHP unit tests and the SDK test already run in security-hardening.yml on every push.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'constancia*.php'
+      - 'scripts/constancia*'
+      - 'components/constancia-*'
+      - 'sdk/**'
+      - 'router.php'
+      - 'vpn-gate-lib.php'
+      - 'center-empty-state-build/Seal*'
+      - 'center-empty-state-build/seal-*'
+      - 'center-empty-state-build/tokenization.css'
+      - 'tests/e2e/test_constancia_*'
+      - 'tests/test_csv_injection.js'
+      - 'tests/fixtures/local-tsa.php'
+      - 'tests/fixtures/ots-calendar.php'
+      - '.github/workflows/constancias.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: constancias-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  constancias:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PLAYWRIGHT_VERSION: '1.63.0'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          extensions: curl, mbstring, pdo_sqlite, sodium, zip
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: center-empty-state-build/package-lock.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-constancia.txt
+
+      - name: PDF tools and the PDF/A renderer
+        run: |
+          sudo apt-get install -y --no-install-recommends poppler-utils >/dev/null
+          pip install -r requirements-constancia.txt
+
+      - name: Frontend toolchain (esbuild builds the admin bundle the audit opens)
+        working-directory: center-empty-state-build
+        run: npm ci --no-audit --no-fund
+
+      - name: Playwright browser cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ env.PLAYWRIGHT_VERSION }}
+
+      - name: Playwright (outside the repo, so no lockfile changes)
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pw" --no-audit --no-fund "playwright@$PLAYWRIGHT_VERSION" >/dev/null
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+          echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
+
+      - name: CSV injection guard
+        run: node tests/test_csv_injection.js
+
+      - name: Constancias over HTTP (sealing, verify, manifest, PDF, requests, novedades)
+        run: node tests/e2e/test_constancia_http.js
+
+      - name: Accessibility audit (public pages, account tools, admin tabs)
+        run: node tests/e2e/test_constancia_a11y.js

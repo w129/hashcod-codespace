@@ -386,6 +386,8 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
       await np.route('**/api/hashcod-shared-*', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, files: [], state: {}, text: '', updatedAt: 0 }) }));
       await np.goto(target + '#constancias', { waitUntil: 'domcontentloaded' });
       await np.waitForSelector('.hst-updates', { timeout: 20000 });
+      await np.waitForSelector('#d5SealTrigger .hashcod-seal-dot');
+      assert.match(await np.getAttribute('#d5SealTrigger', 'aria-label'), /2 novedades/, 'the seal button shows a dot and says how many updates');
       assert.equal(await np.locator('.hst-update--issued').count(), 2, 'both issued requests are listed as news');
       const news = await np.locator('.hst-updates').innerText();
       assert(news.includes('serie-ia') && news.includes('retrato-ia') && news.includes(`Emitida como ${batchNumber}`) && news.includes('2 constancias emitidas'), 'the news say what was issued, with the numbers');
@@ -397,10 +399,12 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
       await np.screenshot({ path: path.join(shots, 'seal-account-novedades-390.png'), fullPage: true });
       await np.click('.hst-updates button:has-text("Marcar como visto")');
       await np.locator('.hst-updates').waitFor({ state: 'detached' });
+      assert.equal(await np.locator('#d5SealTrigger .hashcod-seal-dot').count(), 0, 'marking as seen clears the dot at once');
       await np.reload({ waitUntil: 'domcontentloaded' });
       await np.waitForSelector('#d5SealTrigger', { timeout: 20000 }); await np.click('#d5SealTrigger');
       await np.waitForSelector('.hst-myreq li:has-text("serie-ia")');
       assert.equal(await np.locator('.hst-updates').count(), 0, 'once seen, the news do not come back');
+      assert.equal(await np.locator('#d5SealTrigger .hashcod-seal-dot').count(), 0, 'nor the dot after a reload');
       assert.deepEqual(pageErrors, []);
       await nctx.close();
     }

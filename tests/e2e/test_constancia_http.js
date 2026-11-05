@@ -339,15 +339,22 @@ const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1
     assert(after.some(q => q.status === 'issued' && q.number === fromReq.number) && after.some(q => q.status === 'rejected' && q.reason.includes('no corresponde')), 'the account sees the result');
     // «Novedades»: resolved requests are new until the account marks them as seen (same-origin only, kept on the server)
     assert(after.filter(q => q.status !== 'pending').every(q => q.isNew === true) && after.filter(q => q.status === 'pending').every(q => q.isNew === false), 'issued and rejected requests are flagged as new');
+    const unseenUrl = base + '/api/constancia/mine/requests/unseen';
+    let un = await fetch(unseenUrl, { headers: { Cookie: OWNER_PRO } });
+    assert(un.ok && (await un.json()).unseen === after.filter(q => q.status !== 'pending').length && /private, max-age=60/.test(un.headers.get('cache-control')), 'the seal button counter: unseen updates, privately cached 60 s');
+    assert.equal((await fetch(unseenUrl)).status, 401, 'the counter needs a session');
     const seenUrl = base + '/api/constancia/mine/requests/seen';
     assert.equal((await fetch(seenUrl, { method: 'POST', headers: { Cookie: OWNER_PRO, Origin: 'https://evil.example', 'Content-Type': 'application/json' }, body: '{}' })).status, 403, 'marking as seen needs the same origin');
     assert.equal((await fetch(seenUrl, { method: 'POST', headers: { Cookie: OWNER, Origin: base, 'Content-Type': 'application/json' }, body: '{}' }).then(x => x.json())).ok, true, 'any signed-in account can mark its updates as seen');
     assert.equal((await fetch(seenUrl, { method: 'POST', headers: { Origin: base, 'Content-Type': 'application/json' }, body: '{}' })).status, 401, 'not without a session');
     assert((await (await askAs(OWNER_PRO)).json()).requests.every(q => q.isNew === false), 'after marking, nothing is new');
+    assert.equal((await (await fetch(unseenUrl, { headers: { Cookie: OWNER_PRO } })).json()).unseen, 0, 'and the counter is 0');
     // public transparency register: signed ledger head, intact chain, counts, history — no holder data
     r = await call('/transparencia', {}, false, false); const tpage = await r.text();
     assert(r.ok && /default-src 'none'/.test(r.headers.get('content-security-policy')) && tpage.includes('Cadena del libro íntegra') && tpage.includes('Cómo comprobar que el libro no se reescribió') && !tpage.includes('Acme') && !tpage.includes('Ana Creadora'), 'transparency page: intact chain, steps, no holder data');
-    const tjson = await (await call('/api/constancia/public/transparency', {}, false, false)).json();
+    const tres = await call('/api/constancia/public/transparency', {}, false, false);
+    assert.match(tres.headers.get('cache-control'), /public, max-age=60/, 'the transparency JSON keeps its public 60 s cache (constanciaJson no longer overrides it)');
+    const tjson = await tres.json();
     assert(tjson.ok && tjson.ledger.intact && tjson.ledger.entries >= tjson.constancias.total && tjson.constancias.total >= 3 && tjson.constancias.revoked >= 1 && tjson.history.length >= 1, 'transparency JSON: counts and history ' + JSON.stringify(tjson.constancias));
     assert(tjson.head && tjson.headChecks.signature === true && tjson.headChecks.fingerprint === true, 'the published head verifies (signature and fingerprint)');
     assert(!JSON.stringify(tjson).includes('Acme SRL'), 'no holder data in the JSON');

@@ -140,12 +140,13 @@ export function SealSelfRequest({ onCancel, onSent }) {
 export function RequestUpdates({ tick = 0 }) {
   const [items, setItems] = useState([]), [saving, setSaving] = useState(false), [error, setError] = useState('');
   const reduce = useReducedMotion();
-  useEffect(() => { let live = true; call('/mine/requests').then(({ data }) => { if (live && data.ok) setItems(data.requests.filter(r => r.isNew)); }); return () => { live = false; }; }, [tick]);
+  const announce = n => window.dispatchEvent(new CustomEvent('hashcod:seal-unseen', { detail: n }));   // keeps the seal button's dot in sync
+  useEffect(() => { let live = true; call('/mine/requests').then(({ data }) => { if (live && data.ok) { const fresh = data.requests.filter(r => r.isNew); setItems(fresh); announce(fresh.length); } }); return () => { live = false; }; }, [tick]);
   const markSeen = async () => {
     setSaving(true); setError('');
     const { data } = await call('/mine/requests/seen', { method: 'POST', body: '{}' });
     setSaving(false);
-    if (data.ok) setItems([]); else setError('No se pudo guardar. Inténtalo de nuevo.');
+    if (data.ok) { setItems([]); announce(0); } else setError('No se pudo guardar. Inténtalo de nuevo.');
   };
   const issued = items.filter(r => r.status === 'issued').length;
   return <AnimatePresence initial={false}>{items.length > 0 && <motion.section key="updates" className="hst-updates" role="region" aria-label="Novedades de tus solicitudes"

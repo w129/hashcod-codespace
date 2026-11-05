@@ -262,3 +262,9 @@ The twenty new editor profiles, scoped draft hook, routing/tokenizer changes and
 ### Portable Command workspace copies
 
 The shared React editor now exports/restores versioned JSON copies of its mounted code blocks, including all 58 when the full view is open. The file flow uses standard Blob downloads/File APIs and existing local session endpoints, so the hosted and loopback editions receive the same implementation. No native filesystem path, Node runtime or cloud-only storage is added. Real Chromium/loopback tests verify restoration and preview safety. Native Windows/Electron packaging remains subject to the existing desktop workflow; source parity does not establish that a failed GitHub Actions installer run succeeded.
+
+
+El cursor visual de IA se carga desde la entrada PHP canónica junto al puente
+WebMCP, también en el runtime loopback de escritorio. No depende de APIs nativas
+ni servicios externos. La prueba de navegador cubre `127.0.0.1`; la publicación
+del instalador Windows sigue dependiendo del workflow de desktop de `main`.

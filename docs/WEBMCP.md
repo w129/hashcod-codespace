@@ -108,3 +108,30 @@ La lectura semántica de código está desactivada inicialmente. Una persona la 
 Las herramientas estructuradas requieren el diálogo de Command activo. Su confirmación propia permite consultar metadatos y cancelar; modales ajenos bloquean estas herramientas. Se conserva `HashcodCommandPane → executeHashcodCommand → useConDatImport`, con validación y confirmación atómica. Preparar/importar nunca ejecuta los lenguajes ni entrena un modelo.
 
 Se consultó como referencia MIT el registro con esquemas estrictos de [Vercel mcp-for-next.js](https://github.com/vercel-labs/mcp-for-next.js/tree/b2828807ddbf6e583bc5565f865817132d781217). Se mantienen PHP/React y el servidor stdio; no se incorpora Next.js ni un servicio remoto. La licencia de referencia está en `docs/references/VERCEL-MCP-MIT-LICENSE.txt`. Vercel AI SDK, agent-browser y json-render se descartaron para esta ampliación porque su licencia actual no satisface el requisito MIT. No se copió su código ni se instalaron como dependencias.
+
+
+### Cursor visible dentro de la plataforma
+
+La entrada compartida carga `hashcod-agent-cursor.js` y su CSS antes del puente.
+Las acciones WebMCP válidas muestran un cursor visual dentro de la pestaña:
+clic, escritura, adjunto, apertura, desplazamiento y preparación/ejecución/cancelación
+de Hashcod Command. Leer la vista o consultar estado no genera actividad ficticia.
+Se adapta el movimiento mínimo-jerk, flecha, etiqueta y tiempos de agent-desktop
+(Apache-2.0; licencia y aviso junto al componente). No instala su ejecutable nativo.
+
+El cursor no mueve el ratón físico, no captura eventos ni concede permisos.
+Opera en la pestaña controlada por el puente existente; no retransmite el cursor a
+otros navegadores ni observa acciones externas que no pasan por WebMCP.
+Las etiquetas son constantes: nunca incluyen código, claves ni valores introducidos.
+La capa está excluida de las referencias/texto observables, pero sigue visible en
+capturas; no se marca todo el viewport como privado para evitar tapar la captura.
+
+Las acciones se revalidan después del movimiento: referencia, nodo, modal y pausa.
+Una nueva acción sustituye el movimiento anterior. Pausar oculta la capa y cancela
+la acción pendiente. Se oculta después de 6 segundos, al cambiar tamaño, desplazar,
+salir de la página u ocultar la pestaña. Respeta movimiento reducido. Los marcos
+locales convierten coordenadas con borde y escala; se omite el indicador si hay
+rotación/perspectiva para no señalar una posición falsa. Las validaciones originales
+de la acción se mantienen. No requiere variables ni servicios adicionales.
+
+Prueba: `node tests/e2e/test_agent_cursor_browser.cjs` con Playwright y Chromium.

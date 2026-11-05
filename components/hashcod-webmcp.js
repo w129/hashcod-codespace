@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   if (window.HashcodWebMCP) return;
-  const VERSION = '20261104-command-workspace1';
+  const VERSION = '20261105-agent-cursor1';
   const PRIVACY = Object.freeze([
     '[data-webmcp-private]', '[data-webmcp-sensitive]', '[data-ai-result="secret"]', 'input[type="password"]',
     '[autocomplete="one-time-code"]', '[autocomplete="current-password"]', '[autocomplete="new-password"]',
@@ -170,12 +170,49 @@
     return dialog.contains(scope) && scope.matches('[data-hashcod-command-confirmation]') &&
       (name === 'hashcod_command_cancel' || name === 'hashcod_command_inspect' && !args.language);
   }
+  let gesture = 0, gestureController = null;
+  function cancelGesture() { gesture++; gestureController?.abort(); gestureController = null; window.HashcodAgentCursor?.hide(); }
+  function cursorRect(node) {
+    node = hidden(node) ? fileLabel(node) : node;
+    if (!node) return null;
+    let doc = node.ownerDocument, r = node.getBoundingClientRect();
+    let rect = { left: r.left, top: r.top, width: r.width, height: r.height, x: Math.min(doc.defaultView.innerWidth - 1, Math.max(0, r.left + r.width / 2)), y: Math.min(doc.defaultView.innerHeight - 1, Math.max(0, r.top + r.height / 2)) };
+    for (;;) {
+      // Bounding boxes cannot locate a rotated/perspective cursor accurately.
+      for (let n = node; n; n = n.parentElement) {
+        const transform = doc.defaultView.getComputedStyle(n).transform;
+        if (transform !== 'none') {
+          const m = new doc.defaultView.DOMMatrixReadOnly(transform);
+          if (!m.is2D || m.b || m.c || m.a <= 0 || m.d <= 0) return null;
+        }
+      }
+      const frame = doc.defaultView.frameElement;
+      if (!frame) return rect;
+      const fr = frame.getBoundingClientRect(), sx = fr.width / frame.offsetWidth, sy = fr.height / frame.offsetHeight;
+      rect = { left: fr.left + (frame.clientLeft + rect.left) * sx, top: fr.top + (frame.clientTop + rect.top) * sy, width: rect.width * sx, height: rect.height * sy, x: fr.left + (frame.clientLeft + rect.x) * sx, y: fr.top + (frame.clientTop + rect.y) * sy };
+      node = frame; doc = frame.ownerDocument;
+    }
+  }
+  async function animateAction(node, kind, allowed) {
+    cancelGesture(); const id = gesture, controller = gestureController = new AbortController();
+    const scopes = []; for (let doc = node.ownerDocument; doc; doc = doc.defaultView.frameElement?.ownerDocument) scopes.push([doc, modalScope(doc)]);
+    const rect = cursorRect(node);
+    const arrived = rect && window.HashcodAgentCursor ? await window.HashcodAgentCursor.travel(rect, kind, controller.signal) : true;
+    const alive = () => arrived && !paused && id === gesture && !controller.signal.aborted && allowed() && scopes.every(([doc, scope]) => modalScope(doc) === scope);
+    const valid = () => alive() && (!rect || (() => { const fresh = cursorRect(node); return fresh && Math.abs(fresh.x - rect.x) < 2 && Math.abs(fresh.y - rect.y) < 2; })());
+    if (!valid()) { if (id === gesture) window.HashcodAgentCursor?.hide(); return null; }
+    return { valid, alive, effect: () => window.HashcodAgentCursor?.effect(cursorRect(node)) };
+  }
   async function commandAction(name, args) {
     if (!commandAllowed(name, args)) return fail('command_unavailable_or_modal_blocked');
+    const root = document.querySelector('[data-code-pane="hashcod"]');
+    const animation = name === 'hashcod_command_inspect' ? null : await animateAction(root, name.slice('hashcod_command_'.length), () => commandAllowed(name, args) && root === document.querySelector('[data-code-pane="hashcod"]'));
+    if (name !== 'hashcod_command_inspect' && !animation) return fail('action_cancelled_or_control_changed');
     let response;
     window.dispatchEvent(new CustomEvent('hashcod:command-agent', { detail: { name, args,
-      allowed: () => commandAllowed(name, args), respond: result => { response = result; } } }));
+      allowed: () => commandAllowed(name, args) && (!animation || animation.alive()), respond: result => { response = result; } } }));
     if (!response) return fail('command_unavailable');
+    animation?.effect();
     const result = await response;
     return paused ? fail('paused') : result;
   }
@@ -207,11 +244,25 @@
       let nearest = reference?.parentElement;
       while (nearest && !scrollables.includes(nearest)) nearest = nearest.parentElement;
       const target = nearest || scrollables.sort((a, b) => b.clientHeight - a.clientHeight)[0] || (scope === doc.body ? doc.scrollingElement : scope);
+      const animation = await animateAction(reference || scope, 'scroll', () => target.isConnected && modalScope(doc) === scope && (!args.ref || resolve(args.ref) === reference));
+      if (!animation) return fail('action_cancelled_or_control_changed');
       target.scrollBy({ top: (args.direction === 'down' ? 1 : -1) * (args.amount || 600), behavior: 'instant' }); refs.clear();
       return { ok: true, scrolled: true };
     }
     const node = name === 'hashcod_open_tool' ? document.getElementById(TOOL_IDS[args.tool]) : resolve(args.ref);
     if (!node || !actionable(node)) return fail('stale_or_unavailable_control');
+    if (name === 'hashcod_attach_file') { const bytes = atob(args.base64); if (bytes.length > 5 * 1024 * 1024 || btoa(bytes) !== args.base64) return fail('invalid_file_bytes'); }
+    // Validate operation type before showing any activity.
+    if (name === 'hashcod_attach_file' && (node.tagName !== 'INPUT' || node.type !== 'file')) return fail('control_not_file_input');
+    if (name === 'hashcod_fill' && node.readOnly) return fail('field_read_only');
+    if (name === 'hashcod_fill' && (node.readOnly || !(['INPUT', 'TEXTAREA', 'SELECT'].includes(node.tagName) || node.isContentEditable))) return fail('control_not_fillable');
+    if (name === 'hashcod_fill' && node.tagName === 'INPUT' && !['text', 'search', 'email', 'password', 'tel', 'url', 'number'].includes(node.type)) return fail('field_requires_browser_handoff');
+    if (name === 'hashcod_click' || name === 'hashcod_open_tool') {
+      const anchor = node.closest('a[href]');
+      if (anchor) { const url = new URL(anchor.href, location.href); if (!['http:', 'https:'].includes(url.protocol) || url.origin !== location.origin) return fail('external_navigation_requires_browser_handoff'); }
+    }
+    const animation = await animateAction(node, { hashcod_click: 'click', hashcod_fill: 'fill', hashcod_attach_file: 'attach', hashcod_open_tool: 'open' }[name], () => actionable(node) && (name === 'hashcod_open_tool' ? document.getElementById(TOOL_IDS[args.tool]) === node : resolve(args.ref) === node));
+    if (!animation) return fail('action_cancelled_or_control_changed');
     if (name === 'hashcod_attach_file') {
       if (node.tagName !== 'INPUT' || node.type !== 'file') return fail('control_not_file_input');
       const bytes = atob(args.base64);
@@ -219,7 +270,7 @@
       const view = node.ownerDocument.defaultView, transfer = new view.DataTransfer();
       transfer.items.add(new view.File([Uint8Array.from(bytes, char => char.charCodeAt(0))], args.name, { type: args.mimeType || 'application/octet-stream' }));
       node.files = transfer.files; node.dispatchEvent(new view.Event('input', { bubbles: true })); node.dispatchEvent(new view.Event('change', { bubbles: true }));
-      return { ok: true, attached: true };
+      animation.effect(); return { ok: true, attached: true };
     }
     if (name === 'hashcod_fill') {
       if (node.readOnly) return fail('field_read_only');
@@ -231,7 +282,7 @@
       } else if (node.isContentEditable) node.textContent = args.value;
       else return fail('control_not_fillable');
       node.dispatchEvent(new view.Event('input', { bubbles: true })); node.dispatchEvent(new view.Event('change', { bubbles: true }));
-      return { ok: true, filled: true };
+      animation.effect(); return { ok: true, filled: true };
     }
     const anchor = node.closest('a[href]');
     if (anchor) {
@@ -245,11 +296,13 @@
     const pointer = type => eventView.PointerEvent ? new eventView.PointerEvent(type, { ...options, buttons: type === 'pointerup' ? 0 : 1, pointerId: 1, pointerType: 'mouse', isPrimary: true }) : new eventView.MouseEvent(type, options);
     const pointerDefault = node.dispatchEvent(pointer('pointerdown'));
     const mouseDefault = pointerDefault && node.dispatchEvent(new eventView.MouseEvent('mousedown', options));
-    if (!paused && mouseDefault && node.isConnected) node.focus?.({ preventScroll: true });
-    if (!paused && node.isConnected && actionable(node)) {
+    if (animation.valid() && mouseDefault && node.isConnected) node.focus?.({ preventScroll: true });
+    if (animation.valid() && node.isConnected && actionable(node)) {
       node.dispatchEvent(pointer('pointerup'));
       if (pointerDefault) node.dispatchEvent(new eventView.MouseEvent('mouseup', { ...options, buttons: 0 }));
-      node.click();
+      if (!animation.valid()) return fail('action_cancelled_or_control_changed');
+      node.click(); animation.effect();
+    } else { return fail('action_cancelled_or_control_changed');
     }
     refs.clear(); return { ok: true, activated: true };
   }
@@ -288,9 +341,10 @@
   }
   function setPaused(value) {
     if (typeof value !== 'boolean') return status();
-    paused = value; refs.clear(); registerNative(); notify(); return status();
+    paused = value; if (paused) cancelGesture(); refs.clear(); registerNative(); notify(); return status();
   }
   Object.defineProperty(window, 'HashcodWebMCP', { value: Object.freeze({ version: VERSION, status, listTools: () => structuredClone(descriptors), execute, setPaused, privacySelectors: PRIVACY }), writable: false, configurable: false });
   registerNative();
 })();
+
 

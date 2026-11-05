@@ -249,7 +249,7 @@ http://:{$PORT:8000} {
 	}
 
 	# Mutable entry bundles: never freeze a manual version label in a browser/CDN.
-	@entryRuntime path /components/hashcod-webmcp.js /components/mldsa-access-gate-loader.js /components/code-access.bundle.js /components/code-access.bundle.css /components/monaco-editor.worker.js /components/center-empty-state.bundle.js /components/center-empty-state.bundle.css /components/first-screen-branched-menu.bundle.js /components/first-screen-branched-menu.bundle.css /components/react-bits-rotating-text.js /components/react-bits-rotating-text.css /components/universal-cloud-persistence.js /components/workspace-media-bootstrap.js /components/file-vault-commit-recovery.js /components/file-vault-totp.bundle.js /components/file-vault-totp.css /components/file-vault-fast-upload-v5.js /components/product-image-cloud-sync.js /components/workspace-image-vault-sync.js /components/platform-intro.js /components/platform-intro.css
+	@entryRuntime path /components/hashcod-webmcp.js /components/hashcod-agent-cursor.js /components/hashcod-agent-cursor.css /components/mldsa-access-gate-loader.js /components/code-access.bundle.js /components/code-access.bundle.css /components/monaco-editor.worker.js /components/center-empty-state.bundle.js /components/center-empty-state.bundle.css /components/first-screen-branched-menu.bundle.js /components/first-screen-branched-menu.bundle.css /components/react-bits-rotating-text.js /components/react-bits-rotating-text.css /components/universal-cloud-persistence.js /components/workspace-media-bootstrap.js /components/file-vault-commit-recovery.js /components/file-vault-totp.bundle.js /components/file-vault-totp.css /components/file-vault-fast-upload-v5.js /components/product-image-cloud-sync.js /components/workspace-image-vault-sync.js /components/platform-intro.js /components/platform-intro.css
 	handle @entryRuntime {
 		root * /var/www/html
 		encode zstd gzip
@@ -317,6 +317,7 @@ http://:{$PORT:8000} {
 		}
 	}
 }
+
 
 
 

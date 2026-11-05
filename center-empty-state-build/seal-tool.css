@@ -161,3 +161,11 @@
 
 .hst-mine-note { margin: 0 0 10px; padding: 10px 12px; border: 1px solid #ededed; border-radius: 10px; background: rgba(20, 20, 19, .02); font-size: 13px; line-height: 1.5; }
 .hst-mine-note b { font-weight: 650; }
+
+.hst-batch { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0; padding: 8px 12px; border: 1px solid #ededed; border-radius: 10px; background: rgba(20, 20, 19, .02); font-size: 13px; }
+.hst-batch span { color: #858585; } .hst-batch .htk-button { margin-left: auto; }
+.hst-remote-ai { display: grid; gap: 6px; padding: 10px 12px; border: 1px dashed #d6d6d6; border-radius: 10px; font-size: 13px; }
+.hst-remote-ai ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.hst-remote-ai li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 8px; }
+.hst-remote-ai li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; } .hst-remote-ai small { color: #858585; overflow-wrap: anywhere; }
+@media (max-width: 640px) { .hst-remote-ai li { grid-template-columns: 1fr; gap: 0; } .hst-batch .htk-button { margin-left: 0; } }

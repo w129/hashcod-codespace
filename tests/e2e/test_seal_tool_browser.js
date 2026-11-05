@@ -291,6 +291,35 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
         await page.waitForSelector('.hst-myreq li:has-text("retrato-ia")');
         assert(requestBody && !requestBody.includes('pixeles') && requestBody.includes(crypto.createHash('sha512').update('pixeles del retrato generado').digest('hex')), 'only the file hash is sent');
         assert((await page.locator('.hst-myreq li').first().innerText()).includes('Pendiente'), 'the request is listed as pending');
+        // a batch request: limit notice, batch summary and preview, provenance per file (only hashes travel)
+        requestBody = null;
+        await page.click('button:has-text("Solicitar una constancia")');
+        await page.waitForSelector('#hst-title:has-text("Solicitar una constancia")');
+        await page.setInputFiles('.hst-self .hst-drop input', Array.from({ length: 201 }, (_, i) => ({ name: `f${i}.txt`, mimeType: 'text/plain', buffer: Buffer.from('n' + i) })));
+        await page.waitForSelector('.hst-self .htk-notice:has-text("se añadieron 200 de 201")');
+        assert((await page.locator('.hst-batch').innerText()).includes('Lote de 200 archivos'), 'the batch summary shows the limit reached');
+        await page.click('.hst-batch button:has-text("Vaciar lote")');
+        const batchFiles = [{ name: 'uno.png', mimeType: 'image/png', buffer: Buffer.from('imagen uno') }, { name: 'dos.png', mimeType: 'image/png', buffer: Buffer.from('imagen dos') }, { name: 'tres.txt', mimeType: 'text/plain', buffer: Buffer.from('texto tres de la serie') }];
+        await page.setInputFiles('.hst-self .hst-drop input', batchFiles);
+        await page.waitForSelector('.hst-batch:has-text("Lote de 3 archivos")');
+        assert.equal(await page.locator('.hst-self .hst-previews .hst-preview').count(), 3, 'the batch is previewed locally');
+        assert((await page.locator('.hst-self .hst-root').innerText()).includes('Raíz Merkle'), 'a batch commits to a Merkle root');
+        await page.fill('.hst-self .hst-field:has-text("Nombre de la obra") input', 'serie-ia');
+        await page.fill('.hst-self .hst-field:has-text("Nombre o razón social") input', 'Ana Creadora');
+        await page.fill('.hst-self .hst-ai__files input[aria-label="Modelo o herramienta de dos.png"]', 'Generador Z');
+        await page.fill('.hst-self .hst-ai__files textarea[aria-label="Prompt de dos.png"]', 'un gato astronauta');
+        await page.fill('.hst-self .hst-ai__files input[aria-label="Aporte humano en tres.txt"]', 'Texto escrito a mano');
+        assert((await page.locator('.hst-self .hst-ai__files summary').innerText()).includes('2 de 3 con datos'), 'the per-file counter');
+        await page.check('.hst-self .hst-check input');
+        await page.screenshot({ path: path.join(shots, `seal-self-request-batch-${width}.png`), fullPage: true });
+        await page.click('.hst-self button[type=submit]');
+        await page.waitForSelector('.hst-myreq li:has-text("serie-ia")');
+        const sentBatch = JSON.parse(requestBody);
+        const promptHash = crypto.createHash('sha512').update('un gato astronauta').digest('hex');
+        assert(sentBatch.manifest.length === 3 && !requestBody.includes('imagen uno') && !requestBody.includes('un gato astronauta'), 'only the hashes of the files and of the prompt are sent');
+        assert.deepEqual(sentBatch.aiProvenanceFiles.map(f => f.path), ['dos.png', 'tres.txt'], 'provenance only for the files with something declared');
+        assert.equal(sentBatch.aiProvenanceFiles[0].promptSha512, promptHash);
+        assert((await page.locator('.hst-myreq li:has-text("serie-ia")').innerText()).includes('3 archivos'), 'the request shows the batch size');
       } else {
         await page.waitForSelector('.hst-empty:has-text("Aún no tienes constancias aprobadas")');
       }
@@ -325,8 +354,22 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
     await admin.click('button[type=submit]:has-text("Emitir constancia")');
     await admin.waitForSelector('[data-link="ok"]:has-text("marcada como emitida")', { timeout: 60000 });
     await admin.screenshot({ path: path.join(shots, 'seal-admin-from-request.png'), fullPage: true });
+    // the batch request: the admin sees the provenance per file the account sent, and it is signed into the constancia
+    await admin.click('[role=tab]:has-text("Solicitudes")');
+    await admin.waitForSelector('.hst-queue li:has-text("serie-ia")');
+    await admin.click('.hst-queue li:has-text("serie-ia") button:has-text("Emitir")');
+    await admin.waitForSelector('.hst-remote-ai');
+    const remoteAi = await admin.locator('.hst-remote-ai').innerText();
+    assert(remoteAi.includes('2 de 3') && remoteAi.includes('Generador Z') && remoteAi.includes('Texto escrito a mano'), 'the admin sees the per-file provenance before issuing');
+    await admin.click('.hst-check [data-slot=checkbox]');
+    await admin.click('button[type=submit]:has-text("Emitir constancia")');
+    await admin.waitForSelector('[data-link="ok"]:has-text("marcada como emitida")', { timeout: 60000 });
     const reqs = await (await fetch(target + 'api/constancia/mine/requests', { headers: { Cookie: owner } })).json();
     assert(reqs.requests.some(r => r.assetName === 'retrato-ia' && r.status === 'issued' && /^HC-\d{4}-\d{6}$/.test(r.number)), 'the account sees its request issued with the constancia number');
+    const batchNumber = reqs.requests.find(r => r.assetName === 'serie-ia' && r.status === 'issued').number;
+    const batchPublic = await (await fetch(`${target}api/constancia/public/${batchNumber}`)).json();
+    const dos = (batchPublic.aiProvenanceFiles || []).find(f => f.path === 'dos.png');
+    assert(dos && dos.generator === 'Generador Z' && dos.promptDigest?.value === crypto.createHash('sha512').update('un gato astronauta').digest('hex'), 'the per-file prompt digest survives the request → issue hand-off');
     // public transparency page on a phone
     const tp = await browser.newPage({ viewport: { width: 390, height: 844 } });
     await tp.goto(target + 'transparencia');
@@ -335,6 +378,7 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
     assert.equal(await tp.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, 'transparency fits a phone');
     await tp.screenshot({ path: path.join(shots, 'transparencia-390.png'), fullPage: true });
     await tp.close();
+    await new Promise(d => setTimeout(d, 10500));   // stay under the per-IP API burst limit (40 requests / 10 s)
     // «Credencial de contenido» on /verify: phone in dark mode and desktop in light mode
     for (const [width, scheme] of [[390, 'dark'], [1280, 'light']]) {
       const cp = await browser.newPage({ viewport: { width, height: 900 }, colorScheme: scheme, acceptDownloads: true });
@@ -351,6 +395,7 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
       else assert(colors.body === 'rgb(246, 246, 243)' && colors.cc === 'rgb(255, 255, 255)', 'light tokens apply: ' + JSON.stringify(colors));
       const [dl] = await Promise.all([cp.waitForEvent('download'), cp.click('#cv-cc a.cv-download')]);
       assert.equal(dl.suggestedFilename(), `${number}.content-credential.json`);
+      assert.equal(await dl.failure(), null, 'the manifest download completes');
       assert(JSON.parse(fs.readFileSync(await dl.path(), 'utf8')).type.includes('HashcodContentCredential'), 'the manifest downloads from the card');
       assert.equal(await cp.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, `no horizontal scroll at ${width}px`);
       assert.deepEqual(pageErrors, []);

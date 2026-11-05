@@ -212,6 +212,10 @@ function constanciaHandleApi($uri): bool {
     if (!str_starts_with($uri, '/api/constancia/')) return false;
     $path = substr($uri, strlen('/api/constancia/'));
     $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+    // Hourly upkeep (Bitcoin confirmations, anchoring older constancias, webhook retries) after this response:
+    // no external cron needed. Only on API requests, whose responses carry Content-Length so nobody waits.
+    require_once __DIR__ . '/constancia-maintenance.php';
+    constanciaMaintenanceTick();
 
     // ----- public
     if ($path === 'ledger-head') {

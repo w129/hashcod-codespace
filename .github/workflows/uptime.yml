@@ -17,7 +17,7 @@ jobs:
       - name: GET /healthz y / (200 en menos de 8 s, 3 intentos)
         run: |
           fail=0
-          for path in /healthz /; do
+          for path in /healthz / /api/constancia/ledger-head; do   # the API request also starts the hourly constancia upkeep (Bitcoin anchors, webhook retries)
             ok=0
             for attempt in 1 2 3; do
               out=$(curl -sS -o /dev/null -w '%{http_code} %{time_total}' -A 'hashcod-uptime-check' --max-time 20 "https://hashcodcodespace.dev${path}" || echo '000 0')

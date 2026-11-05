@@ -258,3 +258,11 @@ constancia se emite **sobre la huella enviada por la cuenta** (si el admin elige
 la solicitud se cierra sola (`POST /api/constancia/requests {action:'issued'}` solo acepta una constancia vigente cuya
 huella coincida). **Rechazar** pide un motivo que la cuenta verá. Pruebas: `test_constancia_http.js`,
 `test_seal_tool_browser.js`.
+
+**Mantenimiento automático (sin cron, 2026-11-05):** una vez por hora, la primera petición a `/api/constancia/…` reclama
+de forma atómica el turno (`maintenance_runs`) y, **después de responder**, confirma las pruebas OpenTimestamps
+pendientes, ancla hasta 20 constancias sin prueba (también las anteriores a esta función) y entrega los reintentos de
+webhooks. En producción todo sale por **HTTPS** (calendarios `https://…opentimestamps.org`, webhooks `https://` al 443);
+`http://127.0.0.1` solo se admite en pruebas (`APP_ENV=test`). El chequeo de disponibilidad (`uptime.yml`) llama además a
+`https://hashcodcodespace.dev/api/constancia/ledger-head`, así que corre aunque no haya visitas.
+`HASHCOD_MAINTENANCE=off` lo desactiva. Los scripts `constancia-ots-upgrade.php`/`-stamp.php` siguen sirviendo a mano.

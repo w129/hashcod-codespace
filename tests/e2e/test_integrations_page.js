@@ -14,6 +14,10 @@ const appPort = 33000 + Math.floor(Math.random() * 3000), hookPort = appPort + 3
 const env = { ...process.env, HASHCOD_SEAL_DB: path.join(tmp, 'db.sqlite'), HASHCOD_SEAL_DOMAIN: 'hashcodcodespace.dev', RENDER: 'true', L8_AUTH_PEPPER: 'p'.repeat(40) };
 const app = spawn('php', ['-S', `127.0.0.1:${appPort}`, 'router.php'], { env, cwd: root, stdio: 'ignore' });
 let target = '', hookUrl = '';
+// npm and pip honour HTTPS_PROXY; the local test servers are reached directly
+// npm and pip must run asynchronously: the HTTPS front lives in this process and a *Sync call would freeze it
+const run = require('node:util').promisify(require('node:child_process').execFile);
+const local = { ...process.env, NO_PROXY: '127.0.0.1,localhost', no_proxy: '127.0.0.1,localhost' };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const decode = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#039;/g, "'").replace(/&amp;/g, '&');
 
@@ -38,7 +42,7 @@ const decode = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot
     assert(tgz.equals(Buffer.from(await (await fetch(target + '/sdk/hashcod-constancia-1.0.1.tgz')).arrayBuffer())), 'npm tarball is byte-identical on every download');
     // npm installs the SDK straight from its https:// URL, trusting only the local test CA
     fs.mkdirSync(path.join(tmp, 'npm-app')); fs.writeFileSync(path.join(tmp, 'npm-app/package.json'), '{"name":"app","version":"1.0.0","private":true}');
-    require('node:child_process').execFileSync('npm', ['install', '--no-audit', '--no-fund', '--cafile', tls.certPath, `${target}/sdk/hashcod-constancia-1.0.1.tgz`], { cwd: path.join(tmp, 'npm-app'), stdio: 'pipe' });
+    await run('npm', ['install', '--no-audit', '--no-fund', '--cafile', tls.certPath, `${target}/sdk/hashcod-constancia-1.0.1.tgz`], { cwd: path.join(tmp, 'npm-app'), timeout: 60000, env: local });
     assert.equal(typeof require(path.join(tmp, 'npm-app/node_modules/hashcod-constancia')).verifyConstancia, 'function', 'npm install from the https:// URL works');
     fs.writeFileSync(path.join(tmp, 'sdk.tgz'), tgz); fs.mkdirSync(path.join(tmp, 'npm'));
     require('node:child_process').execFileSync('tar', ['xzf', path.join(tmp, 'sdk.tgz'), '-C', path.join(tmp, 'npm')]);
@@ -47,7 +51,7 @@ const decode = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot
     assert(whl.ok && whl.headers.get('content-type') === 'application/zip');
     fs.writeFileSync(path.join(tmp, 'hashcod_constancia-1.0.1-py3-none-any.whl'), Buffer.from(await whl.arrayBuffer()));
     // pip installs the wheel straight from its https:// URL as well
-    require('node:child_process').execFileSync('python3', ['-m', 'pip', 'install', '-q', '--no-index', '--no-deps', '--disable-pip-version-check', '--cert', tls.certPath, '--target', path.join(tmp, 'py'), `${target}/sdk/hashcod_constancia-1.0.1-py3-none-any.whl`]);
+    await run('python3', ['-m', 'pip', 'install', '-q', '--no-index', '--no-deps', '--disable-pip-version-check', '--cert', tls.certPath, '--target', path.join(tmp, 'py'), `${target}/sdk/hashcod_constancia-1.0.1-py3-none-any.whl`], { timeout: 60000, env: local });
     assert.equal(require('node:child_process').execFileSync('python3', ['-I', '-c', 'import sys; sys.path.insert(0, sys.argv[1]); import hashcod_constancia as h; print(h.__version__)', path.join(tmp, 'py')], { encoding: 'utf8' }).trim(), '1.0.1', 'pip installs the wheel (RECORD hashes verified)');
     assert.equal((await fetch(target + '/sdk/otra-cosa.tgz')).status, 404, 'only the published SDK files are served');
     const caddy = fs.readFileSync(path.join(root, 'Caddyfile'), 'utf8'), staticBlock = caddy.slice(caddy.indexOf('@static {'), caddy.indexOf('handle @static'));

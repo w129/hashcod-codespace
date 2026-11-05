@@ -15,13 +15,18 @@ const root = path.resolve(__dirname, '../..');
 const port = 9300 + Math.floor(Math.random() * 400);
 const origin = `http://127.0.0.1:${port}`, host = `127.0.0.1:${port}`;
 const VPN = '203.0.113.10', TOR = '203.0.113.11', PROXY = '203.0.113.12', CLEAN = '198.51.100.20', ADMIN = '38.196.115.4';
+const APPROVED_AI = '8.8.4.4', EXPIRED_AI = '8.8.8.8'; // Synthetic loopback request fixtures only; not real provider approvals.
 const env = { ...process.env, APP_ENV: 'test', RENDER: 'true', L8_AUTH_PEPPER: 'p'.repeat(40),
-  HASHCOD_VPN_GATE_STUB: JSON.stringify({ [VPN]: 'vpn', [TOR]: 'tor', [PROXY]: 'proxy', [ADMIN]: 'vpn', [CLEAN]: null }) };
+  HASHCOD_AI_BROWSER_EGRESS_ALLOW: JSON.stringify([
+    {provider:'fixture-ai',expiresAt:Math.floor(Date.now()/1000)+3600,ips:[APPROVED_AI]},
+    {provider:'expired-ai',expiresAt:Math.floor(Date.now()/1000)-60,ips:[EXPIRED_AI]},
+  ]),
+  HASHCOD_VPN_GATE_STUB: JSON.stringify({ [APPROVED_AI]:'vpn', [EXPIRED_AI]:'vpn', [VPN]: 'vpn', [TOR]: 'tor', [PROXY]: 'proxy', [ADMIN]: 'vpn', [CLEAN]: null }) };
 const php = (code, ...args) => execFileSync('php', ['-r', code, ...args], { cwd: root, env, encoding: 'utf8' }).trim();
 const seal = o => php("require 'mldsa-access.php'; echo mldsaSeal(json_decode($argv[1],true));", JSON.stringify(o));
 const shots = process.env.HASHCOD_VPN_SCREENSHOT_DIR;
 // Verdicts are cached per IP: start from a clean cache for the test addresses.
-const clearCache = () => { for (const ip of [VPN, TOR, PROXY, CLEAN, ADMIN]) fs.rmSync(path.join(root, 'data_storage/security/vpn-gate', crypto.createHash('sha256').update(ip).digest('hex').slice(0, 40) + '.json'), { force: true }); };
+const clearCache = () => { for (const ip of [VPN, TOR, PROXY, CLEAN, ADMIN, APPROVED_AI, EXPIRED_AI]) fs.rmSync(path.join(root, 'data_storage/security/vpn-gate', crypto.createHash('sha256').update(ip).digest('hex').slice(0, 40) + '.json'), { force: true }); };
 
 (async () => {
   clearCache();
@@ -42,6 +47,18 @@ const clearCache = () => { for (const ip of [VPN, TOR, PROXY, CLEAN, ADMIN]) fs.
     r = await as(VPN, '/api/hashcod-file-code', { Accept: '*/*' }); assert.equal((await r.json()).code, 'vpn_blocked', 'every API route is gated');
     // The gate's own status answers blocked visitors.
     j = await (await as(VPN, '/api/vpn-gate')).json(); assert.deepEqual([j.ok, j.blocked, j.kind], [true, true, 'vpn']);
+    // Approved AI egress receives a network-policy exception, not an account/session.
+    j = await (await as(APPROVED_AI, '/api/vpn-gate')).json();
+    assert.equal(j.blocked, false, 'periodic status must honor the same AI exception');
+    r = await as(APPROVED_AI, '/api/platform-auth?action=session', { Accept:'application/json' });
+    const approvedBody = await r.text();
+    assert(!approvedBody.includes('vpn_blocked'), 'session route must be reachable from approved egress');
+    const approvedAuth = JSON.parse(approvedBody);
+    assert.notEqual(approvedAuth.signedIn, true, 'network exception must not create a signed-in account');
+    j = await (await as(EXPIRED_AI, '/api/vpn-gate')).json();
+    assert.equal(j.blocked, true, 'expired egress is blocked');
+    r = await as(VPN, '/api/platform-auth?ai_browser=1', { Accept:'application/json', 'User-Agent':'ChatGPT Agent', 'X-Hashcod-AI-Browser':'trusted' });
+    assert.equal((await r.json()).code, 'vpn_blocked', 'spoofed names, headers and query parameters grant no exception');
     // Direct connection enters.
     r = await as(CLEAN, '/'); assert.notEqual(r.status, 403); assert.doesNotMatch(await r.text(), /Desactiva tu VPN/);
     j = await (await as(CLEAN, '/api/vpn-gate')).json(); assert.equal(j.blocked, false);

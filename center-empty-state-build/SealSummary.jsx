@@ -13,6 +13,16 @@ const dayLabel = key => { const [, m, d] = key.split('-'); return `${Number(d)} 
 // durations in plain Spanish: «< 1 min», «25 min», «36 h», «2,5 días»
 const duration = sec => { if (sec == null) return '—'; if (sec < 60) return '< 1 min'; if (sec < 3600) return `${Math.round(sec / 60)} min`; const h = sec / 3600; return h < 48 ? `${h < 10 ? h.toLocaleString('es', { maximumFractionDigits: 1 }) : Math.round(h)} h` : `${(h / 24).toLocaleString('es', { maximumFractionDigits: 1 })} días`; };
 
+// CSV for Excel in Spanish: «;» separator, CRLF, UTF-8 BOM (so accents survive), fields quoted when needed.
+// Built and downloaded in the browser: nothing is uploaded.
+const csvField = v => { const t = String(v ?? ''); return /[;"\r\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
+export function toCsv(head, rows) { return '\uFEFF' + [head, ...rows].map(r => r.map(csvField).join(';')).join('\r\n') + '\r\n'; }
+function downloadCsv(file, text) {
+  const url = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
+  const a = document.createElement('a'); a.href = url; a.download = file; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function niceMax(v) { if (v <= 4) return 4; const p = 10 ** Math.floor(Math.log10(v)); const n = v / p; return (n <= 2 ? 2 : n <= 5 ? 5 : 10) * p; }
 
 /** Vertical columns: 4px rounded cap, square base, <=24px thick, recessive grid, value on hover/focus. */
@@ -27,7 +37,7 @@ function useWidth(ref, fallback = 640) {
   return width;
 }
 
-function Columns({ id, title, data, labelEvery = 1, describe }) {
+function Columns({ id, title, data, labelEvery = 1, describe, csv }) {
   const [active, setActive] = useState(null), [table, setTable] = useState(false);
   const box = useRef(null), W = useWidth(box), H = 220, pad = { l: 36, r: 8, t: 12, b: 28 };
   const every = Math.max(labelEvery, Math.ceil(data.length / Math.max(1, Math.floor((W - 44) / 46))));
@@ -39,7 +49,8 @@ function Columns({ id, title, data, labelEvery = 1, describe }) {
   const tip = active === null ? null : data[active];
   return <figure className="hss-chart" aria-labelledby={`${id}-t`}>
     <figcaption><b id={`${id}-t`}>{title}</b><span>{fmt(total)} en total</span>
-      <button type="button" className="hss-toggle" aria-pressed={table} onClick={() => setTable(v => !v)}>{table ? 'Ver gráfico' : 'Ver tabla'}</button></figcaption>
+      <span className="hss-actions">{csv && <button type="button" className="hss-toggle" aria-label={`Exportar CSV: ${title}`} onClick={() => downloadCsv(csv.file, toCsv(csv.head, data.map(csv.row)))}>Exportar CSV</button>}
+        <button type="button" className="hss-toggle" aria-pressed={table} onClick={() => setTable(v => !v)}>{table ? 'Ver gráfico' : 'Ver tabla'}</button></span></figcaption>
     {table && <div className="hss-table-wrap"><table className="hss-table"><thead><tr><th scope="col">Periodo</th><th scope="col">Cantidad</th></tr></thead>
       <tbody>{data.map(d => <tr key={d.key}><td>{d.long}</td><td>{fmt(d.value)}{describe ? <small> {describe(d)}</small> : null}</td></tr>)}</tbody></table></div>}
     <div className="hss-plot" ref={box} hidden={table} onMouseLeave={() => setActive(null)}>
@@ -115,6 +126,7 @@ export default function SealSummary() {
 
   if (error) return <div className="hst-body"><p className="htk-notice htk-notice--warn" role="alert">{error}</p><button type="button" className="htk-button" onClick={load}>Reintentar</button></div>;
   if (!data) return <div className="hst-body"><p className="htk-muted" role="status">Calculando el resumen…</p></div>;
+  const stamp = String(data.generatedAt).slice(0, 10);   // UTC date of the data, for the CSV file names
   const c = data.constancias, w = data.webhooks, pct = c.total ? Math.round((c.aiProvenance / c.total) * 100) : 0;
   const verif30 = days.reduce((a, d) => a + d.value, 0);
   return <div className="hst-body hss">
@@ -136,12 +148,15 @@ export default function SealSummary() {
           <Tile label="Tiempo medio hasta emitir" value={duration(data.requests.avgSecondsToIssue)} sub="últimos 90 días" />
           <Tile label="Este mes" value={fmt(data.requests.issuedThisMonth)} sub={`emitidas · ${fmt(data.requests.rejectedThisMonth)} rechazadas`} />
         </div>
-        <Columns id="hss-weeks" title="Solicitudes recibidas por semana (8 semanas)" data={weeks} labelEvery={1} />
+        <Columns id="hss-weeks" title="Solicitudes recibidas por semana (8 semanas)" data={weeks} labelEvery={1}
+          csv={{ file: `hashcod-solicitudes-por-semana-${stamp}.csv`, head: ['Semana (lunes, UTC)', 'Solicitudes recibidas'], row: d => [d.key, d.value] }} />
       </>}
     </section>}
-    <Columns id="hss-months" title="Constancias emitidas por mes" data={months} labelEvery={1} />
+    <Columns id="hss-months" title="Constancias emitidas por mes" data={months} labelEvery={1}
+      csv={{ file: `hashcod-constancias-por-mes-${stamp}.csv`, head: ['Mes (UTC)', 'Constancias emitidas'], row: d => [d.key, d.value] }} />
     <Columns id="hss-days" title="Verificaciones públicas por día (30 días)" data={days} labelEvery={5}
-      describe={d => Object.entries(kinds).map(([k, label]) => `${label}: ${fmt(d.parts[k])}`).join(' · ')} />
+      describe={d => Object.entries(kinds).map(([k, label]) => `${label}: ${fmt(d.parts[k])}`).join(' · ')}
+      csv={{ file: `hashcod-verificaciones-por-dia-${stamp}.csv`, head: ['Día (UTC)', 'Total', ...Object.values(kinds)], row: d => [d.key, d.value, ...Object.keys(kinds).map(k => d.parts[k] || 0)] }} />
     {requests === undefined ? <p className="htk-muted" role="status">Cargando solicitudes de tokenización…</p>
       : requests === null ? <p className="htk-muted hss-empty">Las solicitudes de tokenización no están disponibles ahora (área privada sin abrir).</p>
       : <Bars title="Solicitudes de tokenización por estado" rows={statusRows} note={requests.more ? 'últimas 50' : `${fmt(requests.rows.length)} en total`} />}

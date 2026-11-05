@@ -30,7 +30,8 @@ function audit(scope) {
   const problems = [], rootEl = scope ? document.querySelector(scope) : document.body;
   if (!rootEl) return [`scope not found: ${scope}`];
   const describe = el => { const id = el.id ? '#' + el.id : ''; const cls = typeof el.className === 'string' && el.className ? '.' + el.className.trim().split(/\s+/).join('.') : '';
-    return `${el.tagName.toLowerCase()}${id}${cls} «${(el.innerText || el.getAttribute('aria-label') || '').trim().slice(0, 40)}»`; };
+    const attrs = ['type', 'name', 'placeholder', 'role'].map(a => el.getAttribute(a) ? `[${a}=${el.getAttribute(a)}]` : '').join('');
+    return `${el.tagName.toLowerCase()}${id}${cls}${attrs} «${(el.innerText || el.getAttribute('aria-label') || '').trim().slice(0, 40)}» in ${el.parentElement?.className || el.parentElement?.tagName}`; };
   const visible = el => { const r = el.getBoundingClientRect(), s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && !el.closest('[hidden], details:not([open]) > :not(summary)'); };
   // --- contrast (WCAG AA): text over its composited background
   const parse = c => { const m = /rgba?\(([^)]+)\)/.exec(c || ''); if (!m) return null; const p = m[1].split(/[\s,/]+/).filter(Boolean).map(Number); return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 }; };
@@ -68,6 +69,7 @@ function audit(scope) {
   };
   for (const el of rootEl.querySelectorAll('a[href], button, input:not([type=hidden]), select, textarea, [role=button], summary')) {
     if (!visible(el) && !(el.tagName === 'INPUT' && el.type === 'file')) continue;
+    if (el.closest('[aria-hidden="true"]')) continue;   // hidden from assistive technology (e.g. Radix's native bubble input next to its role=checkbox)
     if (!name(el)) problems.push(`no accessible name: ${describe(el)}`);
   }
   for (const img of rootEl.querySelectorAll('img')) if (!img.hasAttribute('alt')) problems.push(`img without alt: ${img.src.slice(-40)}`);
@@ -168,9 +170,42 @@ async function keyboard(page, scope = null) {
     for (const problem of await keyboard(page, '#d5SealTool')) report.push(`[keyboard] Solicitar una constancia: ${problem}`);
     await context.close();
 
+    // the administrator's side of Constancias (admin dashboard): Emitir, Emitidas, Solicitudes, Integraciones, Resumen.
+    // admin-dashboard.bundle.* is generated (never committed): build it here when it is missing.
+    if (!fs.existsSync(path.join(root, 'components/admin-dashboard.bundle.js'))) {
+      execFileSync('npx', ['esbuild', 'admin-entry.jsx', '--bundle', '--minify', '--format=iife', '--target=es2020', '--jsx=automatic', '--outfile=../components/admin-dashboard.bundle.js',
+        "--define:process.env.NODE_ENV='\"production\"'".replace(/'/g, ''), '--external:/assets/*', '--external:/components/markdown/*'], { cwd: path.join(root, 'center-empty-state-build'), stdio: 'pipe' });
+    }
+    const pending = await (await fetch(base + '/api/constancia/mine/requests', { method: 'POST', headers: { Cookie: accountCookie, Origin: base, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ holderType: 'persona_fisica', holderName: 'Ana Creadora', assetName: 'Serie', assetType: 'output', version: '2', aiUse: 'generated', visibility: 'public', declaration: true,
+        digest: crypto.createHash('sha512').update('serie').digest('hex') }) })).json();
+    assert(pending.ok, 'a pending request for the admin queue');
+    const adminCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const admin = await adminCtx.newPage();
+    await admin.route(u => u.href.startsWith(base), async route => {
+      const url = route.request().url();
+      if (url === base + '/admin-test') return route.fulfill({ contentType: 'text/html', body: '<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Administración · Constancias</title><link rel="stylesheet" href="/components/admin-dashboard.bundle.css"></head><body><div id="hashcodAdminRoot"></div><script src="/components/admin-dashboard.bundle.js"></script></body></html>' });
+      if (url.includes('/api/admin/accounts')) return route.fulfill({ json: { ok: true, accounts: [{ email: 'ana@example.com' }] } });
+      if (url.includes('/api/admin/')) return route.fulfill({ json: { ok: true } });
+      const headers = { ...route.request().headers(), 'x-l8-render-cf-ip': ADMIN_IP };
+      headers.cookie = [headers.cookie, gate].filter(Boolean).join('; ');
+      return route.fulfill({ response: await route.fetch({ headers }) });
+    });
+    await admin.goto(base + '/admin-test#constancias');
+    await admin.waitForSelector('#d5SealTool form.hst-body', { timeout: 30000 });
+    const tabs = [['Emitir', '#d5SealTool form.hst-body'], ['Emitidas', '#d5SealTool .hst-list li'], ['Solicitudes', '#d5SealTool .hst-queue li'], ['Integraciones', '#d5SealTool .hst-integrations'], ['Resumen', '#d5SealTool .hss-tiles']];
+    for (const [tab, ready] of tabs) {
+      await admin.click(`#d5SealTool [role=tab]:has-text("${tab}")`);
+      await admin.waitForSelector(ready, { timeout: 20000 });
+      await admin.waitForTimeout(300);
+      for (const problem of await admin.evaluate(audit, '#d5SealTool')) report.push(`[admin] ${tab}: ${problem}`);
+      for (const problem of await keyboard(admin, '#d5SealTool')) report.push(`[admin keyboard] ${tab}: ${problem}`);
+    }
+    await adminCtx.close();
+
     if (report.length) { console.error(report.join('\n')); }
     assert.deepEqual(report, [], `${report.length} accessibility problems`);
-    console.log(`Constancia a11y: ${pages.length} public pages (light and dark) and the account's tools (Mis constancias with Novedades, Solicitar una constancia) — contrast, names, headings, keyboard and focus OK`);
+    console.log(`Constancia a11y: ${pages.length} public pages (light and dark), the account's tools (Mis constancias with Novedades, Solicitar una constancia) and the admin tabs (Emitir, Emitidas, Solicitudes, Integraciones, Resumen) — contrast, names, headings, keyboard and focus OK`);
   } catch (e) { console.error(e.message || e); process.exitCode = 1; }
   finally { await browser.close(); app.kill(); tsa.kill(); fs.rmSync(tmp, { recursive: true, force: true }); }
 })();

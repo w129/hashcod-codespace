@@ -1,6 +1,6 @@
 # Hoja de ruta: tokenización de lo creado con IA
 
-Estado al 5 de noviembre de 2026. Objetivo: que Hashcod Codespace sea la plataforma esencial para **registrar,
+Estado al 5 de noviembre de 2026 (22:30 UTC). Objetivo: que Hashcod Codespace sea la plataforma esencial para **registrar,
 probar y verificar** lo que se crea con IA, y para **integrarlo en sistemas y procesos** de otros, sin eliminar nada
 de lo que ya existe.
 
@@ -21,6 +21,16 @@ de lo que ya existe.
 | Accesos del creador | JSON-LD, enlace, insignia y procedencia en «Mis constancias» | `SealTool.jsx` |
 | Métricas | Emitidas por mes, % con procedencia de IA, verificaciones públicas (sin datos personales), webhooks | Admin › Constancias › Resumen |
 | Auditoría | Corregidos: coste de la API por lotes, bloqueo del contador, entregas duplicadas, NAT64 | `docs/CONSTANCIA.md` |
+| Anclaje en Bitcoin | Prueba OpenTimestamps por constancia, «Confirmada en Bitcoin, bloque N» | `/verify`, `.ots` |
+| Transparencia | Cabeza del libro firmada, historial de anclas y cadena comprobada en vivo | `/transparencia` |
+| SDK | Verificación sin dependencias (Node.js y Python), descargable desde el dominio | `sdk/`, `/sdk/…`, `/integraciones#sdk` |
+| Credencial de contenido | Manifiesto firmado inspirado en C2PA (origen digital IPTC, procedencia, constancia), también **dentro del PDF/A** | `HC-….content-credential.json`, `/verify` |
+| Comprobar manifiesto | PDF o `.json` verificado en el navegador, con el archivo original opcional | `/verificar-manifiesto` |
+| Página pública | Qué es tokenizar con IA en Hashcod y todas las herramientas | `/constancias` |
+| Lotes de autoservicio | Hasta 200 archivos con procedencia por archivo desde «Mis constancias» | `SealRequests.jsx` |
+| Novedades | Aviso de solicitudes emitidas/rechazadas y punto en el botón del sello | «Mis constancias» |
+| Cola y CSV del admin | Pendientes, tiempo hasta emitir, semanas; exportación CSV de cada gráfico | Admin › Constancias › Resumen |
+| Accesibilidad | Auditoría automática (contraste, nombres, encabezados, teclado, foco) de público, cuenta y admin | `tests/e2e/test_constancia_a11y.js` |
 
 ## 2. Lo que necesito de ti (Emil)
 
@@ -30,6 +40,9 @@ de lo que ya existe.
 | ~~Cron de webhooks~~ (ya no hace falta: mantenimiento automático cada hora) | Que los reintentos salgan puntuales aunque nadie abra el panel | Railway › Cron: `php scripts/constancia-webhooks-deliver.php` cada 5 min |
 | ~~Cron de Bitcoin~~ (ya no hace falta: mantenimiento automático cada hora) | Confirmar los anclajes aunque el dueño no abra «Mis constancias» | Railway › Cron: `php scripts/constancia-ots-upgrade.php` cada hora; una vez: `php scripts/constancia-ots-stamp.php` para las constancias anteriores |
 | **Monitor externo gratuito** (opcional) | Vigilar la caída cada pocos minutos sin gastar minutos de GitHub | UptimeRobot o Better Stack (plan gratis) sobre `https://hashcodcodespace.dev/healthz` |
+| **Decidir la licencia del SDK** | Hoy los dos paquetes dicen MIT (uso libre por terceros) | Confirmar o indicar otra |
+| **Cuentas en npm y PyPI** (opcional) | Publicar el SDK en los registros oficiales además de en el dominio | Crear las cuentas; las claves irían en GitHub Secrets, nunca en el chat |
+| **Enlace de «Beautiful UI»** | Estudiar la biblioteca correcta como referencia de diseño | Pasar el enlace |
 | **Volumen persistente** | Que el SQLite de constancias sobreviva a los despliegues | Railway › Volume en `/var/www/html/data_storage` (o `HASHCOD_SEAL_DATABASE_URL` a PostgreSQL) |
 
 ## 3. Propuestas priorizadas (próximas semanas)
@@ -42,6 +55,15 @@ de lo que ya existe.
 | 4 | **Claves de API por integrador** con cuotas propias para la API por lotes — **hecho** | Medio-alto para empresas | Bajo-medio | Gestión de secretos |
 | 5 | **Registro público de transparencia** (cabeza del libro firmada y publicada a diario) — **hecho** (`/transparencia`) | Medio | Bajo | Ninguno relevante |
 | 6 | **SDK mínimo** (npm/pip) que verifique JSON-LD + firma de webhooks — **hecho** (`sdk/`, descarga en `/sdk/…`) | Medio | Medio | Mantenimiento |
+
+**Siguientes propuestas** (aún no hechas):
+
+| Prioridad | Propuesta | Impacto | Esfuerzo | Riesgo |
+|---|---|---|---|---|
+| 7 | **C2PA dentro de imágenes** (JUMBF en JPEG/PNG), además del PDF | Alto para medios y agencias | Alto | Formato complejo; validar con herramientas C2PA |
+| 8 | **Avisos por correo** de solicitudes emitidas/rechazadas | Medio | Bajo-medio | Hoy no hay proveedor de correo: Emil decide cuál |
+| 9 | **Llave del emisor en un KMS/HSM** en lugar del servidor | Alto (seguridad) | Medio | Migración de claves; las retiradas siguen en `did.json` |
+| 10 | **Pruebas e2e de constancias en CI** (HTTP, Chromium, accesibilidad) | Medio | Bajo | Minutos gratis de GitHub limitados: ejecutarlas solo al tocar constancias |
 
 Riesgos generales: la llave del emisor vive en el servidor (no HSM); el CI de GitHub está limitado a los minutos
 gratis (ya reducido); la cola de webhooks depende del volumen persistente.

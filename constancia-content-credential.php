@@ -110,3 +110,33 @@ function constanciaContentCredentialSend(array $row, bool $public): void {
     header('X-Content-Type-Options: nosniff');
     echo $bytes;
 }
+
+const CONSTANCIA_DIGITAL_SOURCE_SHORT = ['none' => 'Creado por una persona', 'assisted' => 'Asistido por IA', 'generated' => 'Generado por IA'];
+
+/** The «Credencial de contenido» card on /verify (public constancias): what the signed manifest says, in plain Spanish. */
+function constanciaContentCredentialBlock(array $view): string {
+    $e = fn($v) => htmlspecialchars((string)$v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    $key = isset(CONSTANCIA_DIGITAL_SOURCE[$view['aiUseKey'] ?? '']) ? $view['aiUseKey'] : 'none';
+    $term = CONSTANCIA_DIGITAL_SOURCE[$key];
+    $n = $e($view['number']);
+    $when = (string)($view['validFrom'] ?? '');
+    $whenText = preg_match('/^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})/', $when, $m) ? "$m[3]/$m[2]/$m[1] · $m[4] UTC" : $when;
+    $generator = $view['aiProvenance']['generator'] ?? null;
+    $files = count($view['asset']['files'] ?? []);
+    $tool = $key === 'none'
+        ? '<b>No aplica</b><small>Sin IA generativa declarada.</small>'
+        : ($generator !== null ? '<b>' . $e($generator) . '</b><small>Declarada por el titular y firmada.</small>'
+            : '<b class="cv-cc-empty">No declarada</b><small>El titular no indicó el modelo o la herramienta' . ($view['aiProvenanceFiles'] ? '; mira el detalle por archivo arriba.' : '.') . '</small>');
+    return '<section class="cv-cc" id="cv-cc" aria-labelledby="cv-cc-title">'
+        . '<div class="cv-cc-head"><h2 id="cv-cc-title">Credencial de contenido</h2><span class="cv-cc-chip cv-cc-chip--' . $e($key) . '">' . $e(CONSTANCIA_DIGITAL_SOURCE_SHORT[$key]) . '</span></div>'
+        . '<p class="cv-cc-lead">Manifiesto firmado por el emisor (inspirado en C2PA) que viaja junto al archivo: dice cómo se hizo y lo une a esta constancia.</p>'
+        . '<ol class="cv-cc-rows">'
+        . '<li><span>Origen digital</span><div><b>' . $e(CONSTANCIA_DIGITAL_SOURCE_LABEL[$term]) . '</b><small>Término IPTC <a href="' . $e(constanciaDigitalSourceUrl($term)) . '">' . $e($term) . '</a></small></div></li>'
+        . '<li><span>Acción</span><div><b>Creado</b><small><code>c2pa.created</code> · ' . $e($whenText) . '</small></div></li>'
+        . '<li><span>Herramienta</span><div>' . $tool . '</div></li>'
+        . '<li><span>Contenido</span><div><b>' . ($files ? $files . ' archivos (lote)' : '1 archivo') . '</b><small>' . ($files ? 'Cada uno con su SHA-512 y la raíz Merkle.' : 'Identificado por su SHA-512.') . ' Sin datos del titular.</small></div></li>'
+        . '</ol>'
+        . '<p class="cv-cc-actions"><a class="cv-download" href="/api/constancia/public/' . $n . '.content-credential.json" download>Descargar manifiesto</a>'
+        . '<small>Compruébalo sin esta plataforma: <code>hashcod-constancia --file ' . $n . '.content-credential.json --did did.json</code> · <a href="/integraciones#sdk">SDK</a></small></p>'
+        . '</section>';
+}

@@ -332,6 +332,28 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
     assert.equal(await tp.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, 'transparency fits a phone');
     await tp.screenshot({ path: path.join(shots, 'transparencia-390.png'), fullPage: true });
     await tp.close();
+    // «Credencial de contenido» on /verify: phone in dark mode and desktop in light mode
+    for (const [width, scheme] of [[390, 'dark'], [1280, 'light']]) {
+      const cp = await browser.newPage({ viewport: { width, height: 900 }, colorScheme: scheme, acceptDownloads: true });
+      const pageErrors = []; cp.on('pageerror', e => pageErrors.push(e.message));
+      await cp.goto(`${target}verify/${number}`);
+      await cp.locator('#cv-cc').waitFor();
+      assert.equal(await cp.locator('#cv-cc .cv-cc-rows li').count(), 4, 'origin, action, tool and content');
+      assert.match(await cp.locator('#cv-cc .cv-cc-chip').innerText(), /^(Creado por una persona|Asistido por IA|Generado por IA)$/, 'the source type in Spanish');
+      assert((await cp.locator('#cv-cc').innerText()).includes('Generador de prueba 2'), 'the signed tool is shown');
+      assert.equal(await cp.locator('#cv-cc a[href^="http://"]').count(), 0, 'https links only');
+      const colors = await cp.evaluate(() => { const cc = getComputedStyle(document.querySelector('#cv-cc')), body = getComputedStyle(document.body); return { cc: cc.backgroundColor, body: body.backgroundColor, ink: body.color }; });
+      if (scheme === 'dark') assert(colors.body === 'rgb(18, 18, 17)' && colors.cc === 'rgb(28, 28, 26)' && colors.ink === 'rgb(236, 235, 230)', 'dark tokens apply: ' + JSON.stringify(colors));
+      else assert(colors.body === 'rgb(246, 246, 243)' && colors.cc === 'rgb(255, 255, 255)', 'light tokens apply: ' + JSON.stringify(colors));
+      const [dl] = await Promise.all([cp.waitForEvent('download'), cp.click('#cv-cc a.cv-download')]);
+      assert.equal(dl.suggestedFilename(), `${number}.content-credential.json`);
+      assert(JSON.parse(fs.readFileSync(await dl.path(), 'utf8')).type.includes('HashcodContentCredential'), 'the manifest downloads from the card');
+      assert.equal(await cp.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, `no horizontal scroll at ${width}px`);
+      assert.deepEqual(pageErrors, []);
+      await cp.locator('#cv-cc').screenshot({ path: path.join(shots, `verify-content-credential-${width}-${scheme}.png`) });
+      if (scheme === 'dark') await cp.screenshot({ path: path.join(shots, `verify-${width}-dark.png`), fullPage: true });
+      await cp.close();
+    }
     console.log('Seal tool: OK (admin seals and destines; account sees only its approved constancias)');
   } catch (e) { console.error(e); process.exitCode = 1; }
   finally { await browser.close(); tsa.kill(); app.kill(); fs.rmSync(tmp, { recursive: true, force: true }); }

@@ -10,8 +10,9 @@
  *   HASHCOD_SEAL_DOMAIN             default hashcodcodespace.dev  (did:web:<domain>, verification URLs)
  *   HASHCOD_SEAL_KEY_ID             default key-2026-01
  *   HASHCOD_SEAL_ED25519_SEED_B64   32-byte Ed25519 seed (base64). The signing key never leaves the server process.
- *   HASHCOD_TSA_URL                 RFC 3161 endpoint, default http://timestamp.digicert.com ("off" is not allowed: sealing needs a TSA)
- *   HASHCOD_TSA2_URL                second, independent anchor, default http://timestamp.sectigo.com ("off" disables it)
+ *   HASHCOD_TSA_URL                 RFC 3161 endpoint, default https://timestamp.sectigo.com ("off" is not allowed: sealing needs a TSA)
+ *   HASHCOD_TSA2_URL                second, independent anchor, default https://rfc3161.ai.moda (DigiCert tokens over https; "off" disables it)
+ *                                   http:// values are upgraded to https (constanciaTsaHttps)
  *                                   Only the SHA-512 of the signed credential is sent to a TSA, never the asset or personal data.
  *   HASHCOD_TSA_CA_FILE             PEM bundle used to verify TSA chains, default the system bundle /etc/ssl/certs/ca-certificates.crt
  *   HASHCOD_SEAL_ACCESS_SIGNATURE_SHA256   SHA-256 (hex) of each signature allowed to open the tool
@@ -66,13 +67,25 @@ function constanciaKeyId(): string {
     $k = constanciaEnv('HASHCOD_SEAL_KEY_ID', 'key-2026-01');
     return preg_match('/^[A-Za-z0-9._-]{3,60}$/', $k) ? $k : 'key-2026-01';
 }
+/**
+ * HTTPS only for the time-stamp authorities. A configured http:// URL is upgraded: DigiCert's endpoint does not answer
+ * over https, so its tokens are fetched through https://rfc3161.ai.moda (they are still signed by DigiCert and verified
+ * against the system roots, so the relay does not need to be trusted); any other host gets https://. The only
+ * exception is a loopback test authority (127.0.0.1/localhost), which never leaves the machine.
+ */
+function constanciaTsaHttps(string $u): string {
+    if (!preg_match('#^https?://#i', $u)) return '';
+    if (stripos($u, 'https://') === 0) return $u;
+    $host = strtolower((string)parse_url($u, PHP_URL_HOST));
+    if (in_array($host, ['127.0.0.1', 'localhost'], true)) return $u;
+    if ($host === 'timestamp.digicert.com') return 'https://rfc3161.ai.moda';
+    return 'https://' . substr($u, 7);
+}
 function constanciaTsaUrl(): string {
-    $u = constanciaEnv('HASHCOD_TSA_URL', 'http://timestamp.digicert.com');
-    return preg_match('#^https?://#i', $u) ? $u : '';
+    return constanciaTsaHttps(constanciaEnv('HASHCOD_TSA_URL', 'https://timestamp.sectigo.com'));
 }
 function constanciaTsa2Url(): string {
-    $u = constanciaEnv('HASHCOD_TSA2_URL', 'http://timestamp.sectigo.com');
-    return preg_match('#^https?://#i', $u) ? $u : '';
+    return constanciaTsaHttps(constanciaEnv('HASHCOD_TSA2_URL', 'https://rfc3161.ai.moda'));
 }
 function constanciaCaFile(): ?string {
     foreach ([constanciaEnv('HASHCOD_TSA_CA_FILE'), '/etc/ssl/certs/ca-certificates.crt'] as $f) if ($f !== '' && is_readable($f)) return $f;
@@ -305,7 +318,9 @@ function constanciaTsaStamp(string $url, string $digestHex): array {
     $ch = curl_init($url);
     curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $request, CURLOPT_RETURNTRANSFER => true,
         CURLOPT_HTTPHEADER => ['Content-Type: application/timestamp-query'], CURLOPT_CONNECTTIMEOUT => 6, CURLOPT_TIMEOUT => 20,
-        CURLOPT_PROTOCOLS => CURLPROTO_HTTP | CURLPROTO_HTTPS, CURLOPT_FOLLOWLOCATION => false]);
+        // HTTPS only; plain HTTP solely for a loopback test authority (see constanciaTsaHttps)
+        CURLOPT_PROTOCOLS => in_array(strtolower((string)parse_url($url, PHP_URL_HOST)), ['127.0.0.1', 'localhost'], true) ? CURLPROTO_HTTP | CURLPROTO_HTTPS : CURLPROTO_HTTPS,
+        CURLOPT_FOLLOWLOCATION => false]);
     $reply = curl_exec($ch);
     $status = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
     curl_close($ch);

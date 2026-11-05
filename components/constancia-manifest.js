@@ -188,7 +188,7 @@
       var match = state.fileSha ? digests.indexOf(state.fileSha) >= 0 : null, matchedFile = state.fileSha ? files.filter(function (f) { return (f.digest || {}).value === state.fileSha; })[0] : null;
       var ok = m.sig.ok && m.issuerOk && match !== false && m.status !== 'revocada';
       say(!m.sig.ok ? 'La firma NO es válida: el manifiesto se modificó o no lo emitió este dominio.' : !m.issuerOk ? 'Firma válida, pero el emisor no es este dominio.'
-        : match === false ? 'Firma válida, pero el archivo que elegiste NO es el de esta credencial.' : m.status === 'revocada' ? 'Firma válida, pero la constancia está REVOCADA.'
+        : match === false ? 'Firma válida, pero el archivo que elegiste NO es el de esta credencial.' : m.status === 'revocada' ? 'Firma válida' + (match ? ' y el archivo coincide' : '') + ', pero la constancia está REVOCADA.'
         : 'Credencial de contenido válida' + (match ? ' y el archivo coincide.' : '.'), ok ? 'ok' : 'bad');
       var checks = el('ul', { class: 'cv-checks' }, [
         check(m.sig.ok, 'Firma Ed25519 (eddsa-jcs-2022) del emisor', m.sig.ok ? (m.credential.proof || {}).verificationMethod : 'Motivo: ' + m.sig.reason),

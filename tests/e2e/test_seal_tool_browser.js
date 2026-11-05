@@ -356,33 +356,48 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
       if (scheme === 'dark') await cp.screenshot({ path: path.join(shots, `verify-${width}-dark.png`), fullPage: true });
       await cp.close();
     }
-    // /verificar-manifiesto: drop the constancia PDF (manifest extracted in the browser), then the original file
+    // /verificar-manifiesto: the constancia revoked above, dropped as its PDF (manifest extracted in the browser) and its original file;
+    // then a vigente one (issued from the self-service request) dropped as .json; then a forged manifest and other JSON
     const pdfRes = await fetch(`${target}api/constancia/file/${number}.pdf`, { headers: { Cookie: `__Host-hashcod_admin_ticket=${adminTicket}`, 'X-L8-Render-CF-IP': ADMIN_IP } });
     const constanciaPdf = Buffer.from(await pdfRes.arrayBuffer());
     assert(pdfRes.ok && constanciaPdf.subarray(0, 5).toString() === '%PDF-', 'the admin downloads the constancia PDF');
     const manifestJson = JSON.parse(Buffer.from(await (await fetch(`${target}api/constancia/public/${number}.content-credential.json`)).arrayBuffer()).toString('utf8'));
+    const issuedNumber = reqs.requests.find(r => r.assetName === 'retrato-ia').number;
+    const issuedRes = await fetch(`${target}api/constancia/public/${issuedNumber}.content-credential.json`);
+    assert(issuedRes.ok, 'the constancia issued from the request has a public content credential');
+    const issuedManifest = Buffer.from(await issuedRes.arrayBuffer());
+    const status = mp => mp.locator('#cvm-status').innerText();
+    const waitStatus = async (mp, text) => { await mp.waitForFunction(t => document.getElementById('cvm-status').textContent.includes(t), text, { timeout: 20000 }).catch(async e => { console.error('manifest status:', await status(mp)); throw e; }); };
     for (const [width, scheme] of [[390, 'dark'], [1280, 'light']]) {
       const mp = await browser.newPage({ viewport: { width, height: 900 }, colorScheme: scheme });
       const pageErrors = []; mp.on('pageerror', e => pageErrors.push(e.message));
       await mp.goto(target + 'verificar-manifiesto');
       await mp.locator('.cvm-empty').waitFor();
       if (scheme === 'dark') await mp.screenshot({ path: path.join(shots, `manifiesto-${width}-${scheme}-vacio.png`), fullPage: true });
+      // revoked constancia, from its PDF
       await mp.setInputFiles('#cvm-file', { name: `${number}.pdf`, mimeType: 'application/pdf', buffer: constanciaPdf });
-      await mp.locator('#cvm-status.ok').waitFor({ timeout: 20000 });
+      await waitStatus(mp, 'la constancia está REVOCADA');
       const card = await mp.locator('#cvm-card').innerText();
       assert(card.includes('Generador de prueba 2') && card.includes(number) && (await mp.locator('#cvm-result').innerText()).includes('Leída del PDF'), 'the manifest is read from the PDF and explained');
-      assert.equal(await mp.locator('#cvm-result .cv-checks li.ok').count(), 3, 'signature, issuer and constancia state pass; the original file is still optional');
+      assert.equal(await mp.locator('#cvm-result .cv-checks li.ok').count(), 2, 'signature and issuer pass');
+      assert.equal(await mp.locator('#cvm-result .cv-checks li.bad').count(), 1, 'the revoked state is flagged');
       await mp.setInputFiles('#cvm-orig', { name: 'nota.txt', mimeType: 'text/plain', buffer: Buffer.from('contenido visible del activo') });
-      await mp.waitForFunction(() => document.getElementById('cvm-status').textContent.includes('el archivo coincide'));
-      assert.equal(await mp.locator('#cvm-result .cv-checks li.ok').count(), 4, 'the original file matches its SHA-512 in the manifest');
-      if (width === 390) await mp.screenshot({ path: path.join(shots, `manifiesto-${width}-${scheme}.png`), fullPage: true });
+      await waitStatus(mp, 'y el archivo coincide, pero la constancia está REVOCADA');
+      assert.equal(await mp.locator('#cvm-result .cv-checks li.ok').count(), 3, 'the original file matches its SHA-512 in the manifest');
       await mp.setInputFiles('#cvm-orig', { name: 'otro.txt', mimeType: 'text/plain', buffer: Buffer.from('otro contenido') });
-      await mp.waitForFunction(() => document.getElementById('cvm-status').textContent.includes('NO es el de esta credencial'));
+      await waitStatus(mp, 'NO es el de esta credencial');
+      // vigente constancia, from its .json (the wrong original file chosen above is cleared by reloading)
+      await mp.reload(); await mp.locator('.cvm-empty').waitFor();
+      await mp.setInputFiles('#cvm-file', { name: `${issuedNumber}.content-credential.json`, mimeType: 'application/json', buffer: issuedManifest });
+      await waitStatus(mp, 'Credencial de contenido válida');
+      assert((await mp.locator('#cvm-status').getAttribute('class')).includes('ok') && (await mp.locator('#cvm-card').innerText()).includes(issuedNumber), 'a vigente constancia is valid');
+      assert.equal(await mp.locator('#cvm-result .cv-checks li.ok').count(), 3, 'signature, issuer and vigente state pass; the original file stays optional');
+      if (width === 390) await mp.screenshot({ path: path.join(shots, `manifiesto-${width}-${scheme}.png`), fullPage: true });
       const forged = JSON.parse(JSON.stringify(manifestJson)); forged.credentialSubject.actions[0].softwareAgent = 'Otro modelo';
       await mp.setInputFiles('#cvm-file', { name: 'falso.content-credential.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(forged)) });
-      await mp.waitForFunction(() => document.getElementById('cvm-status').textContent.includes('NO es válida'));
+      await waitStatus(mp, 'NO es válida');
       await mp.setInputFiles('#cvm-file', { name: 'otro.json', mimeType: 'application/json', buffer: Buffer.from('{"a":1}') });
-      await mp.waitForFunction(() => document.getElementById('cvm-status').textContent.includes('no es una credencial de contenido'));
+      await waitStatus(mp, 'no es una credencial de contenido');
       assert.equal(await mp.locator('.cvm-empty').count(), 1, 'an unusable file brings back the empty state with the error above');
       if (width === 390) await mp.screenshot({ path: path.join(shots, `manifiesto-${width}-${scheme}-error.png`), fullPage: true });
       assert.equal(await mp.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, `no horizontal scroll at ${width}px`);

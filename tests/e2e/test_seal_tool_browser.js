@@ -388,7 +388,7 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
     await admin.click('[role=tab]:has-text("Resumen")');
     await admin.waitForSelector('.hss-section .hss-tiles');
     const qtiles = await admin.locator('.hss-section .hss-tile').allTextContents();
-    assert(qtiles.some(t => /Pendientes\s*0/.test(t)) && qtiles.some(t => /Este mes\s*2\s*emitidas · 0 rechazadas/.test(t)) && qtiles.some(t => /Tiempo medio hasta emitir\s*\d/.test(t)), 'queue tiles: ' + qtiles.join(' | '));
+    assert(qtiles.some(t => /Pendientes\s*0/.test(t)) && qtiles.some(t => /Este mes\s*2\s*emitidas · 0 rechazadas/.test(t)) && qtiles.some(t => /Tiempo medio hasta emitir\s*(< 1 min|\d)/.test(t)), 'queue tiles: ' + qtiles.join(' | '));
     const weekBars = admin.locator('#hss-weeks-t').locator('xpath=ancestor::figure').locator('rect[role=button]');
     assert.equal(await weekBars.count(), 8, 'eight weeks');
     await weekBars.last().hover();

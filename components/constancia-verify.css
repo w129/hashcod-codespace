@@ -88,3 +88,5 @@ button.cv-download:disabled { opacity: .45; cursor: default; }
 .cvd p code, .cvd-list code { overflow-wrap: anywhere; }
 .cv-embed textarea { width: 100%; margin: 8px 0; padding: 8px 10px; border: 1px solid #bdbdb6; border-radius: 8px; font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; resize: vertical; }
 .cv-embed-preview { margin: 8px 0 0; } .cv-embed button { margin-top: 2px; }
+.cv-ots { margin: 10px 0 0; padding: 10px 14px; border: 1px solid #f2c97d; border-radius: 10px; background: #fffaf0; font-size: 14px; }
+.cv-ots code { overflow-wrap: anywhere; }

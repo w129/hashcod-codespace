@@ -213,6 +213,16 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
     await admin.click('#hss-days-t >> xpath=ancestor::figure >> .hss-toggle');
     await admin.waitForSelector('.hss-table td');
     assert((await admin.locator('.hss-section').innerText()).includes('Aún no hay solicitudes'), 'the request queue section starts with a calm empty state');
+    // CSV export (built in the browser): Excel in Spanish — «;», UTF-8 BOM, CRLF, UTC date in the file name
+    const csvOf = async label => { const [dl] = await Promise.all([admin.waitForEvent('download'), admin.click(`button[aria-label="Exportar CSV: ${label}"]`)]);
+      assert.equal(await dl.failure(), null); return { name: dl.suggestedFilename(), text: fs.readFileSync(await dl.path(), 'utf8') }; };
+    const monthsCsv = await csvOf('Constancias emitidas por mes');
+    const monthLines = monthsCsv.text.replace(/^\uFEFF/, '').trim().split('\r\n');
+    assert(/^hashcod-constancias-por-mes-\d{4}-\d{2}-\d{2}\.csv$/.test(monthsCsv.name) && monthsCsv.text.startsWith('\uFEFF'), 'file name with the UTC date, BOM for Excel: ' + monthsCsv.name);
+    assert(monthLines[0] === 'Mes (UTC);Constancias emitidas' && monthLines.length === 13 && /^\d{4}-\d{2};1$/.test(monthLines[12]), 'twelve months, this month has one: ' + monthLines.slice(-2).join(' | '));
+    const daysCsv = await csvOf('Verificaciones públicas por día (30 días)');
+    const dayLines = daysCsv.text.replace(/^\uFEFF/, '').trim().split('\r\n');
+    assert(dayLines[0].startsWith('Día (UTC);Total;Página /verify') && dayLines.length === 31 && dayLines.slice(1).every(l => /^\d{4}-\d{2}-\d{2};\d+(;\d+)+$/.test(l)), 'thirty days with the total and one column per kind');
     await admin.screenshot({ path: path.join(shots, 'seal-admin-summary.png'), fullPage: true });
     await admin.setViewportSize({ width: 390, height: 844 });
     await admin.waitForTimeout(300);
@@ -385,6 +395,9 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
     await admin.waitForSelector('.hss-tip:has-text("Semana del")');
     assert((await admin.locator('.hss-tip').innerText()).includes('2'), 'this week: two requests received');
     await admin.locator('.hss-section').screenshot({ path: path.join(shots, 'seal-admin-summary-requests.png') });
+    const weeksCsv = await csvOf('Solicitudes recibidas por semana (8 semanas)');
+    const weekLines = weeksCsv.text.replace(/^\uFEFF/, '').trim().split('\r\n');
+    assert(weekLines[0] === 'Semana (lunes, UTC);Solicitudes recibidas' && weekLines.length === 9 && weekLines[8].endsWith(';2'), 'eight weeks, this one with the two requests');
     // «Novedades»: on the phone the account opens Mis constancias, sees both requests issued, marks them as seen
     {
       const nctx = await browser.newContext({ viewport: { width: 390, height: 860 } });

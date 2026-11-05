@@ -190,3 +190,6 @@
 
 .hss-section { display: grid; gap: 10px; padding-top: 4px; border-top: 1px solid #ededed; }
 .hss-section h3 { margin: 8px 0 0; font-size: 13px; font-weight: 650; color: var(--hss-ink); }
+
+.hss-actions { display: inline-flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+.hss-actions .hss-toggle { margin-left: 0; }

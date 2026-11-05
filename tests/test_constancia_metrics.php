@@ -33,6 +33,19 @@ $today = end($s['verifications']['perDay']);
 check(count($s['verifications']['perDay']) === 30 && $today['verify_page'] === 2 && $today['batch_api'] === 7 && $today['total'] === 9, 'thirty daily buckets with today\'s counts');
 check($s['webhooks'] === ['delivered' => 0, 'failed' => 0, 'pending' => 0], 'no webhooks yet: zero deliveries, no error');
 
+// self-service request queue at a glance
+check($s['requests']['total'] === 0 && $s['requests']['pending'] === 0 && $s['requests']['oldestPendingAt'] === null && $s['requests']['avgSecondsToIssue'] === null && count($s['requests']['perWeek']) === 8, 'empty queue: zeros, nulls and eight empty weeks, no error');
+$req = $pdo->prepare("INSERT INTO seal_requests (id, owner_uid, owner_email, payload_json, status, number, reason, created_at, updated_at) VALUES (?, 'u', 'a@b.c', '{}', ?, NULL, NULL, ?, ?)");
+$d = 86400;
+foreach ([['r1', 'pending', $now - 2 * $d, $now - 2 * $d], ['r2', 'pending', $now - 10 * $d, $now - 10 * $d], ['r3', 'issued', $now - 5 * $d, $now - 4 * $d],
+    ['r4', 'issued', $now - 40 * $d, $now - 38 * $d], ['r5', 'rejected', $now - 3 * $d, $now - $d]] as $r) $req->execute($r);
+$q = constanciaMetricsRequests($pdo, $now);
+check($q['total'] === 5 && $q['pending'] === 2 && $q['oldestPendingAt'] === $now - 10 * $d, 'pending count and the oldest pending request');
+check($q['issuedThisMonth'] === 1 && $q['rejectedThisMonth'] === 1, 'issued and rejected this calendar month (by resolution date)');
+check($q['avgSecondsToIssue'] === 129600, 'average time to issue over the last 90 days (1 and 2 days → 36 h)');
+$weeks = array_column($q['perWeek'], 'count', 'week');
+check(array_key_first($weeks) === '2026-09-14' && array_key_last($weeks) === '2026-11-02' && $weeks['2026-11-02'] === 2 && $weeks['2026-10-26'] === 2 && $weeks['2026-09-21'] === 1 && array_sum($weeks) === 5, 'received per week, eight Mondays ending this week');
+
 exec('rm -rf ' . escapeshellarg($tmp));
 echo $failed ? "\n$failed FAILED\n" : "\nAll passed\n";
 exit($failed ? 1 : 0);

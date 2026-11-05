@@ -30,6 +30,34 @@ function constanciaCountHit(string $kind, int $n = 1): void {
 }
 
 /** Everything the Resumen tab draws. Months and days are UTC; empty buckets are included so charts keep their scale. */
+/** Self-service request queue at a glance: pending, oldest pending, issued/rejected this month, time to issue, received per week. */
+function constanciaMetricsRequests(PDO $pdo, int $now): array {
+    require_once __DIR__ . '/constancia-requests.php';
+    constanciaRequestSchema($pdo);
+    $monthStart = gmmktime(0, 0, 0, (int)gmdate('n', $now), 1, (int)gmdate('Y', $now));
+    $one = function (string $sql, array $args = []) use ($pdo) { $st = $pdo->prepare($sql); $st->execute($args); return $st->fetchColumn(); };
+    $oldest = $one("SELECT MIN(created_at) FROM seal_requests WHERE status = 'pending'");
+    $avg = $one("SELECT AVG(updated_at - created_at) FROM seal_requests WHERE status = 'issued' AND updated_at >= ?", [$now - 90 * 86400]);
+    // received per ISO week, last 8 weeks (oldest first), keyed by the Monday of each week
+    $weeks = [];
+    $monday = (new DateTimeImmutable('@' . $now))->setTime(0, 0)->modify('monday this week');
+    for ($i = 7; $i >= 0; $i--) $weeks[$monday->modify("-$i weeks")->format('Y-m-d')] = 0;
+    $from = (new DateTimeImmutable(array_key_first($weeks) . ' 00:00:00', new DateTimeZone('UTC')))->getTimestamp();
+    $st = $pdo->prepare('SELECT created_at FROM seal_requests WHERE created_at >= ?');
+    $st->execute([$from]);
+    foreach ($st->fetchAll(PDO::FETCH_COLUMN) as $at) {
+        $key = (new DateTimeImmutable('@' . (int)$at))->setTime(0, 0)->modify('monday this week')->format('Y-m-d');
+        if (isset($weeks[$key])) $weeks[$key]++;
+    }
+    return ['total' => (int)$one('SELECT COUNT(*) FROM seal_requests'),
+        'pending' => (int)$one("SELECT COUNT(*) FROM seal_requests WHERE status = 'pending'"),
+        'oldestPendingAt' => $oldest !== null && $oldest !== false ? (int)$oldest : null,
+        'issuedThisMonth' => (int)$one("SELECT COUNT(*) FROM seal_requests WHERE status = 'issued' AND updated_at >= ?", [$monthStart]),
+        'rejectedThisMonth' => (int)$one("SELECT COUNT(*) FROM seal_requests WHERE status = 'rejected' AND updated_at >= ?", [$monthStart]),
+        'avgSecondsToIssue' => $avg !== null && $avg !== false ? (int)round((float)$avg) : null,
+        'perWeek' => array_map(fn($k, $v) => ['week' => $k, 'count' => $v], array_keys($weeks), $weeks)];
+}
+
 function constanciaMetricsSummary(PDO $pdo, ?int $now = null): array {
     $now ??= time();
     constanciaHitsSchema($pdo);
@@ -62,7 +90,9 @@ function constanciaMetricsSummary(PDO $pdo, ?int $now = null): array {
         foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) if (isset($deliveries[$r['state']])) $deliveries[$r['state']] = (int)$r['n'];
     } catch (Throwable) { /* no webhooks yet */ }
 
-    return ['ok' => true, 'generatedAt' => gmdate('Y-m-d\TH:i:s\Z', $now),
+    $requests = constanciaMetricsRequests($pdo, $now);
+
+    return ['ok' => true, 'generatedAt' => gmdate('Y-m-d\TH:i:s\Z', $now), 'requests' => $requests,
         'constancias' => ['total' => $total, 'vigentes' => $total - $revoked, 'revoked' => $revoked, 'aiUsed' => $aiUsed, 'aiProvenance' => $aiProvenance,
             'perMonth' => array_map(fn($k, $v) => ['month' => $k, 'count' => $v], array_keys($months), $months)],
         'verifications' => ['kinds' => CONSTANCIA_HIT_KINDS,

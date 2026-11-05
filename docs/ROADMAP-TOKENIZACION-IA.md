@@ -27,8 +27,8 @@ de lo que ya existe.
 | Acción | Para qué | Cómo |
 |---|---|---|
 | **Aplicar 2 migraciones de Supabase** (si no lo hiciste) | Procedencia de IA en solicitudes y vínculo solicitud↔constancia | SQL Editor: `20261105120000_tokenization_ai_provenance.sql` y `20261105130000_tokenization_constancia.sql`; luego `npx supabase functions deploy hashcod-shared-cloud --project-ref azzzmfwoqcbvsfjvmqyz --no-verify-jwt` |
-| **Cron de webhooks** (opcional) | Que los reintentos salgan puntuales aunque nadie abra el panel | Railway › Cron: `php scripts/constancia-webhooks-deliver.php` cada 5 min |
-| **Cron de Bitcoin** (recomendado) | Confirmar los anclajes aunque el dueño no abra «Mis constancias» | Railway › Cron: `php scripts/constancia-ots-upgrade.php` cada hora; una vez: `php scripts/constancia-ots-stamp.php` para las constancias anteriores |
+| ~~Cron de webhooks~~ (ya no hace falta: mantenimiento automático cada hora) | Que los reintentos salgan puntuales aunque nadie abra el panel | Railway › Cron: `php scripts/constancia-webhooks-deliver.php` cada 5 min |
+| ~~Cron de Bitcoin~~ (ya no hace falta: mantenimiento automático cada hora) | Confirmar los anclajes aunque el dueño no abra «Mis constancias» | Railway › Cron: `php scripts/constancia-ots-upgrade.php` cada hora; una vez: `php scripts/constancia-ots-stamp.php` para las constancias anteriores |
 | **Monitor externo gratuito** (opcional) | Vigilar la caída cada pocos minutos sin gastar minutos de GitHub | UptimeRobot o Better Stack (plan gratis) sobre `https://hashcodcodespace.dev/healthz` |
 | **Volumen persistente** | Que el SQLite de constancias sobreviva a los despliegues | Railway › Volume en `/var/www/html/data_storage` (o `HASHCOD_SEAL_DATABASE_URL` a PostgreSQL) |
 

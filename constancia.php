@@ -312,6 +312,7 @@ function constanciaHandleApi($uri): bool {
         if ($path === 'mine/requests/unseen') {
             require_once __DIR__ . '/constancia-requests.php';
             header('Cache-Control: private, max-age=60');
+            header('Vary: Cookie');   // another account signing in on the same browser never reuses this count
             constanciaJson(['ok' => true, 'unseen' => constanciaRequestsUnseen($pdo, (string)$session['uid'])]);
             return true;
         }
@@ -333,7 +334,7 @@ function constanciaHandleApi($uri): bool {
             if (function_exists('securityRateAllowSliding') && empty(securityRateAllowSliding('constancia_request_' . substr(hash('sha256', (string)$session['uid']), 0, 16), 10, 3600)['allowed'])) {
                 constanciaJson(['ok' => false, 'error' => 'Demasiadas solicitudes. Inténtalo más tarde.'], 429); return true;
             }
-            $body = constanciaBody(262144);
+            $body = constanciaBody(1048576);   // a 200-file batch with provenance per file is ~350 KB (more with accents)
             if ($body === null) { constanciaJson(['ok' => false, 'error' => 'JSON no válido.'], 400); return true; }
             try { constanciaJson(['ok' => true, 'request' => constanciaRequestCreate($pdo, (string)$session['uid'], (string)$session['email'], $body)], 201); }
             catch (InvalidArgumentException $e) {
@@ -628,7 +629,7 @@ function constanciaServePublic(string $uri): void {
             . '<div class="cv-drop cvm-drop cvm-drop--optional" id="cvm-orig-drop" tabindex="0" role="button" aria-label="Elegir el archivo original (opcional)"><p><b>2 · Archivo original</b> <small>(opcional)</small><br><small>Su SHA-512 se calcula aquí para comprobar que es el mismo que el de la credencial.</small></p><p class="cvm-picked" aria-live="polite"></p><input type="file" id="cvm-orig" tabindex="-1" aria-label="Archivo original (opcional)"></div>'
             . '<p id="cvm-status" class="cv-state cvm-hidden" role="status"></p><div id="cvm-result"></div>'
             . '<p class="cv-cli">Desde código: <a href="/integraciones#sdk">SDK para Node.js y Python</a> · <a href="/verificar-lote">Verificar lote</a> · <a href="/transparencia">Transparencia</a></p>'
-            . '</main><script src="/components/sha512-stream.js?v=1"></script><script src="/components/constancia-manifest.js?v=4"></script></body></html>';
+            . '</main><script src="/components/sha512-stream.js?v=1"></script><script src="/components/constancia-manifest.js?v=5"></script></body></html>';
         return;
     }
     if ($uri === '/verificar-lote') {
@@ -644,7 +645,7 @@ function constanciaServePublic(string $uri): void {
             . '<p class="cv-downloads"><button type="button" class="cv-download" id="cvb-run" disabled>Verificar</button><button type="button" class="cv-download cv-download--ghost" id="cvb-csv" disabled>Exportar CSV</button><button type="button" class="cv-download cv-download--ghost" id="cvb-clear">Vaciar</button></p>'
             . '<p id="cvb-status" class="cvb-status" role="status"></p><div id="cvb-results"></div>'
             . '<p class="cv-cli">Para sistemas: <code>POST /api/constancia/public/verify-batch</code> (hasta 50 por consulta) · <a href="/integraciones">Guía de integración</a> · <a href="/verificar-manifiesto">Comprobar una credencial de contenido</a></p>'
-            . '</main><script src="/components/sha512-stream.js?v=1"></script><script src="/components/constancia-batch.js?v=2"></script></body></html>';
+            . '</main><script src="/components/sha512-stream.js?v=1"></script><script src="/components/constancia-batch.js?v=3"></script></body></html>';
         return;
     }
     $number = substr($uri, strlen('/verify/'));

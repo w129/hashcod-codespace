@@ -231,8 +231,10 @@
         return r.ok ? r.json() : null;
       }).catch(function () { return null; });
     }
+    var MAX_INPUT = 60 * 1024 * 1024;   // a constancia PDF is well under 1 MB: bound the in-browser PDF scan
     function load(file) {
       var run = ++state.run;
+      if (file.size > MAX_INPUT) { state.manifest = null; state.failed = true; render(); say('Ese archivo es demasiado grande para ser el PDF de una constancia o su manifiesto (máximo 60 MB).', 'bad'); return; }
       say('Leyendo y verificando ' + file.name + '…', '');
       drop.querySelector('.cvm-picked').textContent = file.name;
       file.arrayBuffer().then(function (buf) { return readManifest(new Uint8Array(buf)); }).then(function (m) {

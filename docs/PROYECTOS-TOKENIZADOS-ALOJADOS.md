@@ -14,7 +14,8 @@ y que quien lo visite pueda comprobar que es exactamente lo que se registró. Si
 | 5 | Barra «Proyecto verificado HC-…» y «Ver proyecto» en `/verify` | pendiente |
 | 6 | Modo B: servidor de «Mis servidores» vinculado a la constancia | pendiente |
 | 7 | Seguridad, accesibilidad, documentación y CI | pendiente |
-| 8 | Sellos de tiempo por https: hoy `HASHCOD_TSA_URL`/`HASHCOD_TSA2_URL` usan por defecto `http://timestamp.digicert.com` y `http://timestamp.sectigo.com` (RFC 3161 va firmado, pero viaja en http). Probado el 5 nov: `https://timestamp.sectigo.com` y `https://freetsa.org/tsr` conceden sellos; DigiCert no responde por https. Cambiar los valores por defecto a https y verificar las cadenas de certificados | pendiente |
+| 8 | Sellos de tiempo por https | **hecho en producción** (6 nov): valores por defecto `https://timestamp.sectigo.com` (principal) y `https://rfc3161.ai.moda` (sellos de **DigiCert** por https, independientes de Sectigo); un `http://` configurado en Railway se sube solo a https; curl solo admite https. Probado contra las autoridades reales: los dos sellos verifican su cadena con las raíces del sistema. Prueba: `tests/test_constancia_tsa_https.php` |
+| 2b | Pruebas de constancias 100 % https: convertir los servidores de prueba que aún usan `http://127.0.0.1` (autoridad de sellado, calendario OTS, receptor de webhooks, plataforma en las pruebas HTTP, de accesibilidad y Chromium) a `tests/e2e/lib/https-front.js` y quitar la excepción temporal de la máquina local en `constanciaTsaHttps`, OTS y webhooks | pendiente (siguiente) |
 
 ## Diagnóstico (5 nov 2026)
 

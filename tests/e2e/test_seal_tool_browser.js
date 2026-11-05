@@ -111,6 +111,34 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
     assert.equal(await aiPage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, 'no horizontal scroll at phone width');
     await aiPage.screenshot({ path: path.join(shots, 'seal-verify-ai.png'), fullPage: true });
     await aiPage.close();
+
+    // public batch check (/verificar-lote): files hashed in the browser, results table and CSV, phone and desktop
+    for (const width of [390, 1280]) {
+      const lot = await browser.newPage({ viewport: { width, height: 900 }, acceptDownloads: true });
+      const posted = [];
+      lot.on('request', req => { if (req.url().endsWith('/api/constancia/public/verify-batch')) posted.push(req.postData()); });
+      await lot.goto(`${target}verificar-lote`);
+      await lot.setInputFiles('#cvb-files', [{ name: `nota ${number}.txt`, mimeType: 'text/plain', buffer: Buffer.from('contenido visible del activo') },
+        { name: 'otro.txt', mimeType: 'text/plain', buffer: Buffer.from('no es el activo') }]);
+      await lot.waitForFunction(() => document.querySelectorAll('.cvb-hash').length === 2 && [...document.querySelectorAll('.cvb-hash')].every(n => !/calculando/.test(n.textContent)));
+      assert.equal(await lot.locator('.cvb-file input').first().inputValue(), number, 'the number is taken from the file name');
+      await lot.locator('.cvb-file input').nth(1).fill(number);
+      await lot.fill('#cvb-numbers', 'HC-2026-999999');
+      await lot.click('#cvb-run');
+      await lot.waitForSelector('.cvb-table tbody tr:nth-child(3)');
+      assert(!posted.join('').includes('contenido visible'), 'file contents never leave the browser');
+      const verdicts = await lot.locator('.cvb-table tbody tr').evaluateAll(rows => rows.map(r => r.textContent));
+      assert(/Válida/.test(verdicts[0]) && /Coincide/.test(verdicts[0]), 'the registered file is valid and matches: ' + verdicts[0]);
+      assert(/Archivo distinto/.test(verdicts[1]) && /NO coincide/.test(verdicts[1]), 'another file does not match');
+      assert(/No encontrada/.test(verdicts[2]), 'an unknown number is reported');
+      assert.match(await lot.locator('#cvb-status').textContent(), /1 de 3 correctas/);
+      assert.equal(await lot.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, `no horizontal scroll at ${width}px`);
+      const [csvFile] = await Promise.all([lot.waitForEvent('download'), lot.click('#cvb-csv')]);
+      const csvText = fs.readFileSync(await csvFile.path(), 'utf8');
+      assert(csvFile.suggestedFilename() === 'verificacion-constancias.csv' && csvText.split('\r\n').length === 4 && csvText.includes(number) && csvText.includes('NO coincide'), 'CSV export');
+      await lot.screenshot({ path: path.join(shots, `seal-batch-${width}.png`), fullPage: true });
+      await lot.close();
+    }
     // list: account shown, reassign and back
     await admin.click('[role=tab]:has-text("Emitidas")');
     await admin.waitForSelector('.hst-list li .hst-owner:has-text("cliente@acme.example")');

@@ -162,3 +162,9 @@ curl -s https://hashcodcodespace.dev/api/constancia/public/verify-batch \
   -H 'Content-Type: application/json' \
   -d '{"items":["HC-2026-000001",{"number":"HC-2026-000002","sha512":"'"$(sha512sum contrato.pdf | cut -d" " -f1)"'"}]}'
 ```
+
+**Página pública `/verificar-lote` (2026-11-05):** arrastra archivos (el número se toma del nombre si contiene
+`HC-AAAA-NNNNNN`) y/o pega números; el navegador calcula los SHA-512 (nada se sube) y llama a `verify-batch`. Tabla
+con resultado (Válida / Archivo distinto / Revocada / No encontrada), coincidencia y comprobaciones; en móvil, una
+tarjeta por fila. **Exportar CSV** (BOM UTF-8, celdas protegidas contra fórmulas). Enlazada desde cada `/verify/…`.
+Prueba: `tests/e2e/test_seal_tool_browser.js` (390 px y 1280 px).

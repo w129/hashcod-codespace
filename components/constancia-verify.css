@@ -41,3 +41,33 @@ dl { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 
 .cv-offline summary { cursor: pointer; font-weight: 600; }
 .cv-offline ol { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 8px; font-size: .94em; }
 .cv-offline code { overflow-wrap: anywhere; }
+/* /verificar-lote */
+.cv-lead { margin: 0 0 14px; color: var(--muted); }
+.cv-batch .cv-drop { margin-top: 0; }
+.cvb-list { display: grid; gap: 8px; margin: 12px 0; }
+.cvb-file { display: grid; grid-template-columns: minmax(0, 1.4fr) auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.cvb-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-size: 14px; }
+.cvb-hash { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.cvb-file input { width: 100%; min-height: 36px; padding: 6px 10px; border: 1px solid #bdbdb6; border-radius: 8px; font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; text-transform: uppercase; }
+.cvb-file input:focus-visible, .cvb-remove:focus-visible, .cv-download:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.cvb-remove { width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: 20px; cursor: pointer; }
+.cvb-remove:hover { background: #f0f0ec; color: var(--ink); }
+button.cv-download { border: 0; cursor: pointer; font: inherit; font-weight: 600; font-size: 14px; }
+button.cv-download:disabled { opacity: .45; cursor: default; }
+.cvb-status { min-height: 22px; margin: 8px 0; font-weight: 600; } .cvb-status.ok { color: var(--ok); } .cvb-status.bad { color: var(--bad); }
+.cvb-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.cvb-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.cvb-table th { padding: 9px 12px; text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--line); background: #fafaf8; }
+.cvb-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+.cvb-table tr:last-child td { border-bottom: 0; }
+.cvb-num, .cvb-verdict { white-space: nowrap; }
+.cvb-table tr.ok .cvb-verdict { color: var(--ok); font-weight: 700; } .cvb-table tr.bad .cvb-verdict { color: var(--bad); font-weight: 700; }
+@media (max-width: 640px) {
+  .cvb-file { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name remove" "hash hash" "num num"; row-gap: 6px; }
+  .cvb-name { grid-area: name; } .cvb-remove { grid-area: remove; } .cvb-hash { grid-area: hash; justify-self: start; } .cvb-file input { grid-area: num; }
+  .cvb-scroll { border: 0; background: transparent; overflow: visible; }
+  .cvb-table thead { display: none; } .cvb-table, .cvb-table tbody, .cvb-table tr, .cvb-table td { display: block; width: 100%; }
+  .cvb-table tr { margin-bottom: 10px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  .cvb-table td { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 8px; padding: 8px 12px; white-space: normal; }
+  .cvb-table td::before { content: attr(data-label); color: var(--muted); font-size: 12px; font-weight: 600; }
+}

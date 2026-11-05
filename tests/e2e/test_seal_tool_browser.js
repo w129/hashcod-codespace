@@ -324,6 +324,14 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
     await admin.screenshot({ path: path.join(shots, 'seal-admin-from-request.png'), fullPage: true });
     const reqs = await (await fetch(target + 'api/constancia/mine/requests', { headers: { Cookie: owner } })).json();
     assert(reqs.requests.some(r => r.assetName === 'retrato-ia' && r.status === 'issued' && /^HC-\d{4}-\d{6}$/.test(r.number)), 'the account sees its request issued with the constancia number');
+    // public transparency page on a phone
+    const tp = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await tp.goto(target + 'transparencia');
+    await tp.waitForSelector('.cvt-tiles');
+    assert((await tp.locator('.cv-state').innerText()).includes('íntegra'), 'the chain is shown as intact');
+    assert.equal(await tp.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, 'transparency fits a phone');
+    await tp.screenshot({ path: path.join(shots, 'transparencia-390.png'), fullPage: true });
+    await tp.close();
     console.log('Seal tool: OK (admin seals and destines; account sees only its approved constancias)');
   } catch (e) { console.error(e); process.exitCode = 1; }
   finally { await browser.close(); tsa.kill(); app.kill(); fs.rmSync(tmp, { recursive: true, force: true }); }

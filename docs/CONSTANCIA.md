@@ -275,3 +275,11 @@ minuto); se muestra **una vez** (`hck_` + 48 hex) y se guarda solo su SHA-256. `
 la recorta) y responde `X-RateLimit-Limit`; una clave desconocida o revocada da **401** (sin volver a la cuota
 anónima) y los intentos con claves inválidas tienen su propio límite por IP. Se cuenta el uso diario (peticiones y
 constancias verificadas), nunca qué se consultó. Revocar la desactiva al instante. Documentado en `/integraciones`.
+
+## Registro público de transparencia
+
+`https://<dominio>/transparencia` (HTML, CSP estricta) y `GET /api/constancia/public/transparency` (JSON, CORS abierto)
+publican la cabeza firmada y sellada del libro de solo-anexión, sus comprobaciones (firma Ed25519, huella SHA-512,
+sellos RFC 3161), la verificación en vivo de la cadena, el historial de las últimas 60 anclas y los recuentos
+(emitidas, revocadas, ancladas y confirmadas en Bitcoin). No contiene datos de titulares, archivos ni cuentas.
+Cualquiera puede guardar la cabeza cada día y comprobar que el historial solo crece (mismo hash para cada ancla anterior).

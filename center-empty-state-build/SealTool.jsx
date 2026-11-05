@@ -7,6 +7,7 @@ import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from './
 import { PdfPreview } from './FilePreview';
 import SealIcon from './SealIcon';
 import { merkleRoot, sha512File, sha512Text } from './seal-hash';
+import { takeSealPrefill } from './seal-prefill';
 import './tokenization.css';
 import './pdf-extract.css';
 import './seal-tool.css';
@@ -19,7 +20,7 @@ import './seal-tool.css';
 //    and the server signs, time-stamps (RFC 3161), registers, renders the PDF + .cod and assigns it to that account.
 const API = '/api/constancia';
 const HOLDER_TYPES = { persona_fisica: 'Persona física', persona_juridica: 'Persona jurídica' };
-const EMPTY = { ownerEmail: '', holderType: 'persona_fisica', holderName: '', taxId: '', holderDid: '', assetName: '', assetType: 'model', version: '', description: '', aiUse: 'none', visibility: 'public', license: '', declaration: false, aiGenerator: '', aiPrompt: '', aiHuman: '', aiFiles: {} };
+const EMPTY = { ownerEmail: '', holderType: 'persona_fisica', holderName: '', taxId: '', holderDid: '', assetName: '', assetType: 'model', version: '', description: '', aiUse: 'none', visibility: 'public', license: '', declaration: false, aiGenerator: '', aiPrompt: '', aiHuman: '', aiFiles: {}, aiPromptSha512: '' };
 const FIELD_ERRORS = {
   ownerEmail: 'Escribe el correo de la cuenta destinataria.', holderName: 'Indica el nombre o la razón social.', assetName: 'Indica el nombre del activo.', version: 'Indica la versión.', declaration: 'Debes aceptar la declaración de autoría.',
   asset: 'Selecciona el archivo del activo.', taxId: 'Cédula/RNC no válido.', holderDid: 'DID no válido (did:web:… o did:key:…).', assetType: 'Tipo no válido.', aiUse: 'Elige el uso de IA.',
@@ -152,7 +153,11 @@ function SealAdmin() {
   const [accounts, setAccounts] = useState([]);
   const [assigning, setAssigning] = useState({ number: '', email: '', error: '' });
   const [tab, setTab] = useState('issue');
-  const [form, setForm] = useState(EMPTY);
+  // A tokenization request can open this form with its file name, contact and AI provenance already filled in.
+  const [prefill] = useState(takeSealPrefill);
+  const [form, setForm] = useState(() => !prefill ? EMPTY : { ...EMPTY, ownerEmail: prefill.ownerEmail || '', assetName: prefill.assetName || '', assetType: 'output',
+    aiUse: ['assisted', 'generated'].includes(prefill.aiUse) ? prefill.aiUse : 'none', aiGenerator: prefill.generator || '', aiHuman: prefill.humanContribution || '',
+    aiPromptSha512: /^[a-f0-9]{128}$/.test(prefill.promptSha512 || '') ? prefill.promptSha512 : '' });
   const [files, setFiles] = useState([]);              // [{ name, path, size, sha512 }]
   const [hashing, setHashing] = useState(null);        // { done, total } while hashing
   const [errors, setErrors] = useState({});
@@ -216,10 +221,10 @@ function SealAdmin() {
     setErrors(local);
     if (Object.keys(local).length) return;
     setBusy(true); setError(''); setResult(null);
-    const { aiGenerator, aiPrompt, aiHuman, aiFiles, ...fields } = form;
+    const { aiGenerator, aiPrompt, aiHuman, aiFiles, aiPromptSha512, ...fields } = form;
     // The prompt is hashed here (UTF-8, LF line endings): only its SHA-512 travels and is signed into the constancia.
     const promptText = aiPrompt.replace(/\r\n?/g, '\n');
-    const aiProvenance = form.aiUse === 'none' ? undefined : { generator: aiGenerator.trim(), humanContribution: aiHuman.trim(), promptSha512: promptText ? sha512Text(promptText) : '' };
+    const aiProvenance = form.aiUse === 'none' ? undefined : { generator: aiGenerator.trim(), humanContribution: aiHuman.trim(), promptSha512: promptText ? sha512Text(promptText) : aiPromptSha512 };
     // Batch of AI creations: per-file provenance, only for files still in the list and with something declared.
     const aiProvenanceFiles = form.aiUse === 'none' || files.length < 2 ? undefined : files.map(f => {
       const entry = aiFiles[f.path] || {}, text = (entry.prompt || '').replace(/\r\n?/g, '\n');
@@ -302,6 +307,7 @@ function SealAdmin() {
               <input data-autofocus type="email" list="hst-accounts" autoComplete="off" maxLength={254} placeholder="cliente@empresa.com" value={form.ownerEmail} onChange={e => set('ownerEmail', e.target.value)} />
               <datalist id="hst-accounts">{accounts.slice(0, 500).map(email => <option key={email} value={email} />)}</datalist></Field>
           </fieldset>
+          {prefill && form.assetName === prefill.assetName && <p className="htk-notice hst-prefill" role="status">Datos traídos de la solicitud de tokenización <b>{prefill.requestId?.slice(0, 8)}</b> ({prefill.assetName}). Elige el archivo para calcular su hash y revisa el titular antes de emitir.</p>}
           <fieldset className="hst-grid" disabled={busy || !!hashing}>
             <legend>Titular</legend>
             <Field label="Tipo de titular"><select value={form.holderType} onChange={e => set('holderType', e.target.value)}>{Object.entries(HOLDER_TYPES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></Field>
@@ -342,7 +348,9 @@ function SealAdmin() {
               <p className="hst-ai__lead"><b>Procedencia de IA (opcional)</b><small>Va firmada dentro de la constancia y se muestra en la página pública si es pública. El prompt no se envía: solo su huella SHA-512, calculada aquí.</small></p>
               <Field label="Modelo o herramienta" error={errors.aiGenerator}><input maxLength={120} placeholder="p. ej. modelo de lenguaje, generador de imágenes" value={form.aiGenerator} onChange={e => set('aiGenerator', e.target.value)} /></Field>
               <Field label="Aporte humano" error={errors.aiHuman}><input maxLength={500} placeholder="p. ej. edición, selección, composición final" value={form.aiHuman} onChange={e => set('aiHuman', e.target.value)} /></Field>
-              <Field label="Prompt (se guarda solo su huella)" error={errors.aiPrompt} hint={form.aiPrompt ? `SHA-512 ${sha512Text(form.aiPrompt.replace(/\r\n?/g, '\n')).slice(0, 32)}…` : 'Quien tenga el prompt podrá comprobarlo en la página de verificación.'} wide><textarea rows={3} value={form.aiPrompt} onChange={e => set('aiPrompt', e.target.value)} /></Field>
+              {form.aiPromptSha512 && !form.aiPrompt ? <p className="hst-ai__digest hst-field--wide" role="status"><b>Huella del prompt (de la solicitud)</b><code>{form.aiPromptSha512.slice(0, 48)}…</code>
+                <button type="button" className="htk-button" onClick={() => set('aiPromptSha512', '')}>Quitar</button></p> :
+              <Field label="Prompt (se guarda solo su huella)" error={errors.aiPrompt} hint={form.aiPrompt ? `SHA-512 ${sha512Text(form.aiPrompt.replace(/\r\n?/g, '\n')).slice(0, 32)}…` : 'Quien tenga el prompt podrá comprobarlo en la página de verificación.'} wide><textarea rows={3} value={form.aiPrompt} onChange={e => set('aiPrompt', e.target.value)} /></Field>}
               {files.length > 1 && <details className="hst-ai__files hst-field--wide">
                 <summary>Procedencia por archivo del lote <small>({Object.values(form.aiFiles).filter(v => v.generator || v.human || v.prompt).length} de {files.length} con datos)</small></summary>
                 {errors.aiFiles && <em role="alert">{errors.aiFiles}</em>}

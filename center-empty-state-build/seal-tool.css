@@ -79,3 +79,7 @@
 .hst-ai__files li textarea { resize: vertical; min-height: 36px; font: inherit; box-sizing: border-box; } .hst-ai__files input { font: inherit; box-sizing: border-box; }
 @media (max-width: 900px) { .hst-ai__files li { grid-template-columns: 1fr 1fr; } .hst-ai__files li b { grid-column: 1 / -1; } }
 @media (max-width: 640px) { .hst-ai__files li { grid-template-columns: 1fr; } }
+.hst-prefill { margin: 0 0 4px; }
+.hst-ai__digest { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; margin: 0; padding: 8px 10px; border: 1px solid #e5e5e5; border-radius: 8px; background: #fafafa; font-size: 12px; }
+.hst-ai__digest code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #5b5b5b; }
+@media (max-width: 640px) { .hst-ai__digest { grid-template-columns: 1fr; } }

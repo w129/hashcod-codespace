@@ -44,13 +44,18 @@ $r = constanciaVerifyPackage($files, $did, $opts['ca'] ?? constanciaCaFile(), $a
 // AI provenance lives inside the signed credential, so the signature check above already covers it.
 $credential = json_decode((string)($files['credential.json'] ?? ''), true);
 $provenance = is_array($credential) ? ($credential['credentialSubject']['declaration']['aiProvenance'] ?? null) : null;
+$perFile = is_array($credential) ? ($credential['credentialSubject']['declaration']['aiProvenanceFiles'] ?? null) : null;
 if (isset($opts['prompt'])) {
-    $expected = is_array($provenance) ? (string)($provenance['promptDigest']['value'] ?? '') : '';
+    // The constancia's own prompt and, in a batch, each file's prompt are candidates.
+    $expected = [];
+    if (is_array($provenance) && isset($provenance['promptDigest']['value'])) $expected[(string)$provenance['promptDigest']['value']] = null;
+    foreach ((array)$perFile as $f) if (isset($f['promptDigest']['value'])) $expected[(string)$f['promptDigest']['value']] ??= (string)$f['path'];
     $text = is_readable($opts['prompt']) ? (string)file_get_contents($opts['prompt']) : null;
     $actual = $text === null ? '' : hash('sha512', str_replace(["\r\n", "\r"], "\n", $text));
-    $ok = $expected !== '' && $actual !== '' && hash_equals($expected, $actual);
+    $ok = $actual !== '' && array_key_exists($actual, $expected);
     $r['checks'][] = ['id' => 'prompt', 'ok' => $ok, 'label' => 'Prompt matches the signed AI provenance fingerprint',
-        'detail' => $expected === '' ? 'the constancia declares no prompt fingerprint' : ($text === null ? 'prompt file not readable' : 'SHA-512 ' . substr($actual, 0, 32) . '…')];
+        'detail' => !$expected ? 'the constancia declares no prompt fingerprint' : ($text === null ? 'prompt file not readable'
+            : 'SHA-512 ' . substr($actual, 0, 32) . '…' . ($ok && $expected[$actual] !== null ? ' (file ' . $expected[$actual] . ')' : ''))];
     $r['ok'] = $r['ok'] && $ok;
 }
 echo "hcod verify $number  ($base)\n";
@@ -60,6 +65,15 @@ if (is_array($provenance)) {
     if (isset($provenance['generator'])) echo "  model/tool:          " . $provenance['generator'] . "\n";
     if (isset($provenance['humanContribution'])) echo "  human contribution:  " . $provenance['humanContribution'] . "\n";
     if (isset($provenance['promptDigest']['value'])) echo "  prompt SHA-512:      " . $provenance['promptDigest']['value'] . "\n";
+}
+if (is_array($perFile)) {
+    echo "\nAI provenance per file of the batch (signed):\n";
+    foreach ($perFile as $f) {
+        echo "  " . $f['path'] . "\n";
+        if (isset($f['generator'])) echo "    model/tool:          " . $f['generator'] . "\n";
+        if (isset($f['humanContribution'])) echo "    human contribution:  " . $f['humanContribution'] . "\n";
+        if (isset($f['promptDigest']['value'])) echo "    prompt SHA-512:      " . $f['promptDigest']['value'] . "\n";
+    }
 }
 echo $r['ok'] ? "\nRESULT: all checks passed\n" : "\nRESULT: verification FAILED\n";
 exit($r['ok'] ? 0 : 1);

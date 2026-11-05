@@ -108,6 +108,19 @@ const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1
     assert(withPrompt.includes('✓ Prompt matches') && withPrompt.includes('model/tool:          Modelo <de> prueba') && withPrompt.includes('human contribution:  Edición final'), 'hcod verify prints the signed AI provenance and checks the prompt');
     let promptFailed = false; try { execFileSync('php', ['bin/hcod', 'verify', sealed.number, '--base', base, '--prompt', path.join(tmp, 'wrong-prompt.txt')], { cwd: root, stdio: 'pipe' }); } catch (e) { promptFailed = e.status === 1; }
     assert(promptFailed, 'hcod verify exits 1 when the prompt does not match');
+    // batch of AI creations: per-file provenance on the verify page, in the JSON and in hcod verify --prompt
+    const fileHash = text => crypto.createHash('sha512').update(text).digest('hex');
+    const batchForm = { ...form, ownerEmail: 'lote@acme.example', digest: undefined, assetType: 'output', manifest: [{ path: 'img/uno.png', sha512: fileHash('uno') }, { path: 'img/dos.png', sha512: fileHash('dos') }],
+      aiProvenanceFiles: [{ path: 'img/dos.png', generator: 'Generador <B>', promptSha512: fileHash('prompt dos') }, { path: 'img/uno.png', humanContribution: 'Recorte' }] };
+    r = await call('/api/constancia/seal', { method: 'POST', json: batchForm }); const batch = await r.json();
+    assert(batch.ok, 'a batch constancia with per-file provenance is issued: ' + JSON.stringify(batch));
+    const batchPage = await (await call(`/verify/${batch.number}`, {}, false, false)).text();
+    assert(batchPage.includes('Por archivo del lote') && batchPage.includes(`data-sha512="${fileHash('dos')}"`) && batchPage.includes(`data-prompt="${fileHash('prompt dos')}"`) && batchPage.includes('Generador &lt;B&gt;'), 'verify page lists the per-file provenance, tied to each file hash, escaped');
+    const batchPub = await (await call(`/api/constancia/public/${batch.number}`, {}, false, false)).json();
+    assert.deepEqual(batchPub.aiProvenanceFiles.map(f => f.path), ['img/dos.png', 'img/uno.png'], 'public JSON carries the per-file provenance sorted by path');
+    fs.writeFileSync(path.join(tmp, 'prompt-dos.txt'), 'prompt dos');
+    const batchCli = execFileSync('php', ['bin/hcod', 'verify', batch.number, '--base', base, '--ca', path.join(tsaDir, 'cacert.pem'), '--prompt', path.join(tmp, 'prompt-dos.txt')], { cwd: root, encoding: 'utf8' });
+    assert(batchCli.includes('(file img/dos.png)') && batchCli.includes('AI provenance per file of the batch') && batchCli.includes('model/tool:          Generador <B>'), 'hcod verify finds which file of the batch the prompt belongs to');
     let failed = false; try { execFileSync('php', ['bin/hcod', 'verify', sealed.number, '--base', base, '--asset', path.join(tmp, 'other.bin')], { cwd: root, stdio: 'pipe' }); } catch (e) { failed = e.status === 1; }
     assert(failed, 'hcod verify exits 1 when the asset does not match');
     // revoke

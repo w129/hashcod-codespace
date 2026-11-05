@@ -19,11 +19,11 @@ import './seal-tool.css';
 //    and the server signs, time-stamps (RFC 3161), registers, renders the PDF + .cod and assigns it to that account.
 const API = '/api/constancia';
 const HOLDER_TYPES = { persona_fisica: 'Persona física', persona_juridica: 'Persona jurídica' };
-const EMPTY = { ownerEmail: '', holderType: 'persona_fisica', holderName: '', taxId: '', holderDid: '', assetName: '', assetType: 'model', version: '', description: '', aiUse: 'none', visibility: 'public', license: '', declaration: false, aiGenerator: '', aiPrompt: '', aiHuman: '' };
+const EMPTY = { ownerEmail: '', holderType: 'persona_fisica', holderName: '', taxId: '', holderDid: '', assetName: '', assetType: 'model', version: '', description: '', aiUse: 'none', visibility: 'public', license: '', declaration: false, aiGenerator: '', aiPrompt: '', aiHuman: '', aiFiles: {} };
 const FIELD_ERRORS = {
   ownerEmail: 'Escribe el correo de la cuenta destinataria.', holderName: 'Indica el nombre o la razón social.', assetName: 'Indica el nombre del activo.', version: 'Indica la versión.', declaration: 'Debes aceptar la declaración de autoría.',
   asset: 'Selecciona el archivo del activo.', taxId: 'Cédula/RNC no válido.', holderDid: 'DID no válido (did:web:… o did:key:…).', assetType: 'Tipo no válido.', aiUse: 'Elige el uso de IA.',
-  aiGenerator: 'Máximo 120 caracteres.', aiHuman: 'Máximo 500 caracteres.', aiPrompt: 'No se pudo calcular la huella del prompt.',
+  aiGenerator: 'Máximo 120 caracteres.', aiFiles: 'Revisa la procedencia por archivo.', aiHuman: 'Máximo 500 caracteres.', aiPrompt: 'No se pudo calcular la huella del prompt.',
 };
 const GENERATED = ['Número de constancia', 'Hash del activo o raíz Merkle', 'ID de la credencial (urn:uuid)', 'Hora oficial de la TSA (RFC 3161) y hora AST', 'DID del emisor e ID de la llave', 'Firma Ed25519 (eddsa-jcs-2022)', 'Token RFC 3161', 'Huella de la constancia',
   'URL de verificación y QR', 'Semilla del sello visual', 'Versión de la plantilla'];
@@ -216,11 +216,16 @@ function SealAdmin() {
     setErrors(local);
     if (Object.keys(local).length) return;
     setBusy(true); setError(''); setResult(null);
-    const { aiGenerator, aiPrompt, aiHuman, ...fields } = form;
+    const { aiGenerator, aiPrompt, aiHuman, aiFiles, ...fields } = form;
     // The prompt is hashed here (UTF-8, LF line endings): only its SHA-512 travels and is signed into the constancia.
     const promptText = aiPrompt.replace(/\r\n?/g, '\n');
     const aiProvenance = form.aiUse === 'none' ? undefined : { generator: aiGenerator.trim(), humanContribution: aiHuman.trim(), promptSha512: promptText ? sha512Text(promptText) : '' };
-    const payload = { ...fields, aiProvenance, ...(files.length > 1 ? { manifest: files.map(f => ({ path: f.path, sha512: f.sha512 })) } : { digest: files[0].sha512 }) };
+    // Batch of AI creations: per-file provenance, only for files still in the list and with something declared.
+    const aiProvenanceFiles = form.aiUse === 'none' || files.length < 2 ? undefined : files.map(f => {
+      const entry = aiFiles[f.path] || {}, text = (entry.prompt || '').replace(/\r\n?/g, '\n');
+      return { path: f.path, generator: (entry.generator || '').trim(), humanContribution: (entry.human || '').trim(), promptSha512: text ? sha512Text(text) : '' };
+    }).filter(e => e.generator || e.humanContribution || e.promptSha512);
+    const payload = { ...fields, aiProvenance, ...(aiProvenanceFiles?.length ? { aiProvenanceFiles } : {}), ...(files.length > 1 ? { manifest: files.map(f => ({ path: f.path, sha512: f.sha512 })) } : { digest: files[0].sha512 }) };
     const { status, data } = await api('/seal', { method: 'POST', json: payload });
     if (!alive.current) return;
     setBusy(false);
@@ -338,6 +343,18 @@ function SealAdmin() {
               <Field label="Modelo o herramienta" error={errors.aiGenerator}><input maxLength={120} placeholder="p. ej. modelo de lenguaje, generador de imágenes" value={form.aiGenerator} onChange={e => set('aiGenerator', e.target.value)} /></Field>
               <Field label="Aporte humano" error={errors.aiHuman}><input maxLength={500} placeholder="p. ej. edición, selección, composición final" value={form.aiHuman} onChange={e => set('aiHuman', e.target.value)} /></Field>
               <Field label="Prompt (se guarda solo su huella)" error={errors.aiPrompt} hint={form.aiPrompt ? `SHA-512 ${sha512Text(form.aiPrompt.replace(/\r\n?/g, '\n')).slice(0, 32)}…` : 'Quien tenga el prompt podrá comprobarlo en la página de verificación.'} wide><textarea rows={3} value={form.aiPrompt} onChange={e => set('aiPrompt', e.target.value)} /></Field>
+              {files.length > 1 && <details className="hst-ai__files hst-field--wide">
+                <summary>Procedencia por archivo del lote <small>({Object.values(form.aiFiles).filter(v => v.generator || v.human || v.prompt).length} de {files.length} con datos)</small></summary>
+                {errors.aiFiles && <em role="alert">{errors.aiFiles}</em>}
+                <ul>{files.map(f => {
+                  const entry = form.aiFiles[f.path] || {};
+                  const put = (key, value) => set('aiFiles', { ...form.aiFiles, [f.path]: { ...entry, [key]: value } });
+                  return <li key={f.path}><b title={f.path}>{f.path}</b>
+                    <input aria-label={`Modelo o herramienta de ${f.path}`} maxLength={120} placeholder="Modelo o herramienta" value={entry.generator || ''} onChange={e => put('generator', e.target.value)} />
+                    <input aria-label={`Aporte humano en ${f.path}`} maxLength={500} placeholder="Aporte humano" value={entry.human || ''} onChange={e => put('human', e.target.value)} />
+                    <textarea aria-label={`Prompt de ${f.path}`} rows={1} placeholder="Prompt (solo se guarda su huella)" value={entry.prompt || ''} onChange={e => put('prompt', e.target.value)} /></li>;
+                })}</ul>
+              </details>}
             </div>}
             <Field label="Visibilidad en la página de verificación"><select value={form.visibility} onChange={e => set('visibility', e.target.value)}><option value="public">Pública</option><option value="private">Privada</option></select></Field>
             <label className="hst-check hst-field--wide"><Checkbox checked={form.declaration} onCheckedChange={value => set('declaration', value === true)} aria-label="Declaración de autoría" />

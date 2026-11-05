@@ -126,3 +126,15 @@ firmada del prompt y lo cuenta como comprobación (salida 1 si no coincide); `hc
 de IA si existe. El anexo del PDF muestra «Uso de IA · modelo», el aporte humano y la huella del prompt; los textos
 libres largos (aporte humano, descripción) se recortan a una línea con «… (ver en línea)» para no invadir el QR ni el
 sello: el texto completo sigue firmado en la credencial y visible en `/verify/…`.
+
+## Lote de creaciones de IA (2026-11-05)
+
+Con varios archivos (constancia Merkle) y uso de IA, el formulario ofrece **Procedencia por archivo del lote**: modelo,
+aporte humano y prompt (solo su huella) para cada archivo que lo necesite. Va firmado en
+`credentialSubject.declaration.aiProvenanceFiles` (`[{path, generator?, promptDigest?, humanContribution?}]`,
+ordenado por ruta; solo rutas del manifiesto; las entradas vacías se descartan; máx. 500).
+- `/verify/…`: lista por archivo; al soltar un archivo del lote se resalta su fila, y el prompt pegado dice a qué
+  archivo pertenece. `GET /api/constancia/public/{N}` devuelve `aiProvenanceFiles`.
+- `hcod verify --prompt` acepta también el prompt de cualquier archivo del lote e indica cuál; imprime la lista.
+- PDF: una línea de resumen («N archivos con procedencia propia firmada (ver en línea)»); con muchas filas el número
+  y el comando CLI comparten fila para que el texto no invada el QR ni el sello.

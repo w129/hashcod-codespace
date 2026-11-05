@@ -214,11 +214,17 @@ def page_two(c, req):
         fields[-1] = ("Uso de IA en la creación · modelo o herramienta (declarado y firmado)", f"{req['aiUseLabel']} · {one_line(prov['generator'], 120)}", False)
     if prov.get("humanContribution"): fields.append(("Aporte humano", one_line(prov["humanContribution"]), False))
     if (prov.get("promptDigest") or {}).get("value"): fields.append(("Huella del prompt (SHA-512; el prompt no se guarda)", prov["promptDigest"]["value"], True))
+    if req.get("aiProvenanceFiles"):
+        n = req["aiProvenanceFiles"]
+        fields.append(("Lote de creaciones de IA", f"{n} archivo{'s' if n != 1 else ''} con procedencia propia firmada (ver en línea)", False))
     if req.get("license"): fields.append(("Licencia", req["license"], False))
     if req.get("description"): fields.append(("Descripción breve", one_line(req["description"]), False))
     # With AI provenance the annex carries up to three more fields: tighten the rhythm so the declared scope
     # still ends above the QR code and the seal (bottom block starts at y = 176).
     compact = len(fields) > 12
+    if compact:  # number and CLI command share a row (same information, one row less above the QR code)
+        fields = [f for f in fields if f[0] != "Comando CLI"]
+        fields[0] = ("Número de constancia · comando CLI", f"{req['number']} · hcod verify {req['number']}", True)
     label_gap, leading, after = (11, 9.8, 3.5) if compact else (12, 10.5, 5)
     y = H - 140
     for label, value, mono in fields:

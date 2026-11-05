@@ -27,3 +27,9 @@ dl { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 
 .cv-prompt textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 8px 10px; border: 1px solid #bdbdb6; border-radius: 8px; resize: vertical; }
 .cv-prompt textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
 #cv-prompt-result.ok { color: var(--ok); font-weight: 600; } #cv-prompt-result.bad { color: var(--bad); font-weight: 600; }
+.cv-ai h3 { margin: 14px 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.cv-ai-files { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.cv-ai-file { display: grid; gap: 2px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; overflow-wrap: anywhere; transition: border-color .15s, background .15s; }
+.cv-ai-file span { font-size: .9em; color: var(--muted); } .cv-ai-file span.mono { font-size: .8em; }
+.cv-ai-file.match { border-color: var(--ok); background: #f1f8f3; }
+@media (prefers-reduced-motion: reduce) { .cv-ai-file { transition: none; } }

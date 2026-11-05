@@ -91,6 +91,25 @@ $aiCred = json_decode($aiFiles['credential.json'], true);
 check(($aiCred['credentialSubject']['declaration']['aiProvenance']['promptDigest']['value'] ?? '') === $promptHash && constanciaVerifyPackage($aiFiles, constanciaDidDocument(), "$tsaDir/cacert.pem")['ok'], 'AI provenance is signed into the credential and the package verifies');
 $aiCred['credentialSubject']['declaration']['aiProvenance']['generator'] = 'Otro modelo'; $aiFiles['credential.json'] = constanciaJcs($aiCred);
 check(!constanciaVerifyPackage($aiFiles, constanciaDidDocument(), "$tsaDir/cacert.pem")['ok'], 'changing the declared model breaks the signature');
+// --- Batch of AI creations: provenance per file of the Merkle manifest
+$paths = array_column($m, 'path');
+[$bc, $be] = constanciaValidateInput(['manifest' => $m, 'aiUse' => 'generated', 'aiProvenanceFiles' => [
+    ['path' => 'b.bin', 'generator' => 'Modelo B', 'promptSha512' => $promptHash], ['path' => 'a.bin', 'humanContribution' => 'Retoque'], ['path' => 'c/d.bin', 'generator' => '']]] + $valid);
+check(!$be && array_column($bc['aiProvenanceFiles'], 'path') === ['a.bin', 'b.bin'], 'per-file provenance keeps declared files, sorted by path, and drops empty entries');
+[, $be] = constanciaValidateInput(['manifest' => $m, 'aiUse' => 'generated', 'aiProvenanceFiles' => [['path' => 'no-existe.bin', 'generator' => 'X']]] + $valid);
+check(isset($be['aiFiles']), 'per-file provenance for a file outside the manifest is refused');
+[$bc] = constanciaValidateInput(['digest' => $f('solo'), 'aiUse' => 'generated', 'aiProvenanceFiles' => [['path' => 'a', 'generator' => 'X']]] + $valid);
+check($bc['aiProvenanceFiles'] === null, 'a single-file constancia carries no per-file provenance');
+$rBatch = constanciaSeal(['manifest' => $m, 'assetType' => 'output', 'aiUse' => 'generated', 'aiProvenance' => ['generator' => 'Modelo de imagen v3', 'promptSha512' => $promptHash, 'humanContribution' => 'Curaduría del lote'],
+    'aiProvenanceFiles' => [['path' => $paths[1], 'generator' => 'Modelo B', 'promptSha512' => hash('sha512', 'prompt B')]]] + $valid);
+$batchRow = constanciaRowOut(constanciaDb(), constanciaDb()->query("SELECT * FROM constancias WHERE number='{$rBatch['number']}'")->fetch());
+$batchFiles = constanciaReadCod($batchRow['cod']);
+$batchCred = json_decode($batchFiles['credential.json'], true);
+check(($batchCred['credentialSubject']['declaration']['aiProvenanceFiles'][0]['generator'] ?? '') === 'Modelo B' && constanciaVerifyPackage($batchFiles, constanciaDidDocument(), "$tsaDir/cacert.pem")['ok'], 'per-file provenance is signed into a batch constancia that verifies');
+$batchPdf = constanciaRenderPdf($batchRow); file_put_contents("$tmp/batch.pdf", $batchPdf);
+$batchText = (string)shell_exec('pdftotext ' . escapeshellarg("$tmp/batch.pdf") . ' - 2>/dev/null');
+if ($batchText !== '') check(str_contains($batchText, 'Lote de creaciones de IA') && str_contains($batchText, '1 archivo con procedencia'), 'the PDF annex summarises the batch provenance');
+
 $aiRow = constanciaRowOut(constanciaDb(), constanciaDb()->query("SELECT * FROM constancias WHERE number='{$rAi['number']}'")->fetch());
 $aiPdf = constanciaRenderPdf($aiRow); file_put_contents("$tmp/ai.pdf", $aiPdf);
 $aiText = (string)shell_exec('pdftotext ' . escapeshellarg("$tmp/ai.pdf") . ' - 2>/dev/null');
@@ -147,7 +166,7 @@ if ($vera && is_executable($vera)) { [$vc, $vo] = constanciaRun([$vera, '--flavo
 else echo "  [SKIP] veraPDF (set VERAPDF=/path/to/verapdf)\n";
 
 // --- ledger
-check(constanciaLedgerCheck($pdo) === null && (int)$pdo->query('SELECT COUNT(*) FROM ledger')->fetchColumn() === 4, 'ledger chain is intact (4 entries)');
+check(constanciaLedgerCheck($pdo) === null && (int)$pdo->query('SELECT COUNT(*) FROM ledger')->fetchColumn() === 5, 'ledger chain is intact (5 entries)');
 try { $pdo->exec("UPDATE ledger SET entry_json='{}' WHERE seq=1"); check(false, 'ledger rows cannot be edited'); } catch (PDOException) { check(true, 'ledger rows cannot be edited'); }
 try { $pdo->exec('DELETE FROM ledger WHERE seq=1'); check(false, 'ledger rows cannot be deleted'); } catch (PDOException) { check(true, 'ledger rows cannot be deleted'); }
 $pdo->exec(constanciaIsPg($pdo) ? 'ALTER TABLE ledger DISABLE TRIGGER ledger_no_change' : 'DROP TRIGGER ledger_no_update'); $pdo->exec("UPDATE ledger SET entry_json='{\"event\":\"x\"}' WHERE seq=1");

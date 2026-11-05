@@ -4,6 +4,7 @@ import HatchShareDialog, { SparkleMark } from './HatchShareDialog';
 import { registerPane, unregisterPane } from './hatch-pane-registry';
 import { pushRunCommand } from './hatch-run-bus';
 import { buildRunCommand } from './hatch-run-command';
+import CodeToFilesButton from './CodeToFilesButton';
 import './extra-language-tablets.css';
 
 // Extra language tablets for the Hatch Command code grid: same editable mechanics as the
@@ -53,7 +54,7 @@ function renderParts(parts) {
     : <React.Fragment key={key++}>{part.text}</React.Fragment>));
 }
 
-function ExtraCodeTablet({ id, lang, label, filename, icon, badge, docs, note, run, code: initialCode, value, onChange, ready = true }) {
+function ExtraCodeTablet({ id, lang, label, filename, icon, badge, docs, note, run, code: initialCode, value, onChange, ready = true, onFilesAccepted }) {
   const [draft, setDraft] = useState(initialCode);
   const code = value === undefined ? draft : value;
   const setCode = onChange || setDraft;
@@ -133,6 +134,7 @@ function ExtraCodeTablet({ id, lang, label, filename, icon, badge, docs, note, r
           <span>{filename}</span>
         </div>
         <div className="hatch-code-header-actions">
+          <CodeToFilesButton code={code} filename={filename} disabled={!ready} onAccepted={onFilesAccepted} />
           <button
             className="hatch-code-run"
             type="button"
@@ -201,11 +203,10 @@ function ExtraCodeTablet({ id, lang, label, filename, icon, badge, docs, note, r
   );
 }
 
-export default function ExtraLanguageTablets({ tablets, drafts, epochs, activeLanguages }) {
+export default function ExtraLanguageTablets({ tablets, drafts, epochs, activeLanguages, onFilesAccepted }) {
   // Keep legacy drafts above filtered children: hiding a pane must not reset its source.
   const [legacy, setLegacy] = useState(() => Object.fromEntries(tablets.filter(item => !item.docs).map(item => [item.id, item.code])));
   const legacySetters = useMemo(() => Object.fromEntries(tablets.filter(item => !item.docs).map(item => [item.id, code => setLegacy(current => ({ ...current, [item.id]: code }))])), [tablets]);
-  return <>{tablets.filter(item => !activeLanguages || activeLanguages.includes(item.id)).map(tablet => <ExtraCodeTablet key={`${tablet.id}-${tablet.docs ? epochs?.[tablet.id] || 0 : 0}`} {...tablet} value={tablet.docs ? drafts?.values[tablet.id] : legacy[tablet.id]} onChange={tablet.docs && drafts ? value => drafts.set(tablet.id, value) : legacySetters[tablet.id]} ready={!tablet.docs || drafts?.ready !== false} />)}</>;
+  return <>{tablets.filter(item => !activeLanguages || activeLanguages.includes(item.id)).map(tablet => <ExtraCodeTablet onFilesAccepted={onFilesAccepted} key={`${tablet.id}-${tablet.docs ? epochs?.[tablet.id] || 0 : 0}`} {...tablet} value={tablet.docs ? drafts?.values[tablet.id] : legacy[tablet.id]} onChange={tablet.docs && drafts ? value => drafts.set(tablet.id, value) : legacySetters[tablet.id]} ready={!tablet.docs || drafts?.ready !== false} />)}</>;
 }
-
 

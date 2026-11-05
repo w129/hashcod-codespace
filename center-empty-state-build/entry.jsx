@@ -7,6 +7,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import EmptyState from "./EmptyState";
 import "./entry.css";
 import FilesExplorer from "./FilesExplorer";
+import CodeToFilesButton from "./CodeToFilesButton";
 import FilePreview from "./FilePreview";
 import PlatformPeriod from "./PlatformPeriod";
 import { useSubscriptionAccess } from "./subscription-state";
@@ -671,6 +672,7 @@ function CodePane({
   beforeCopyAction = null,
   alternateView = null,
   showAlternate = false,
+  onFilesAccepted,
 }) {
   const textareaRef = useRef(null);
   const highlightRef = useRef(null);
@@ -763,6 +765,7 @@ function CodePane({
         </div>
         <div className="hatch-code-header-actions">
           {beforeCopyAction}
+          <CodeToFilesButton code={code} filename={filename} onAccepted={onFilesAccepted} />
           <button
             className="hatch-code-run"
             type="button"
@@ -1069,6 +1072,7 @@ function HatchCodeEditor({ open, onClose }) {
             {codeImport.activeLanguages && <div className="hcc-minired-workspace" role="status"><span><strong>Entorno de minired</strong> · {codeImport.activeLanguages.join(' · ')}<small>Bloques preparados. El entrenamiento y la exportación ONNX se realizan en tu software local.</small></span><button type="button" onClick={codeImport.showAll}>Mostrar todos los bloques</button></div>}
             {(!codeImport.activeLanguages || codeImport.activeLanguages.includes('tsx')) && <>
             <CodePane
+              onFilesAccepted={onClose}
               key={`tsx-${codeImport.epochs.tsx || 0}`}
               paneKey="tsx"
               inputId="d5HatchCodeInput"
@@ -1085,6 +1089,7 @@ function HatchCodeEditor({ open, onClose }) {
 
             {(!codeImport.activeLanguages || codeImport.activeLanguages.includes('javascript')) && <>
             <CodePane
+              onFilesAccepted={onClose}
               key={`javascript-${codeImport.epochs.javascript || 0}`}
               paneKey="javascript"
               inputId="d5JavaScriptHatchCodeInput"
@@ -1101,6 +1106,7 @@ function HatchCodeEditor({ open, onClose }) {
 
             {(!codeImport.activeLanguages || codeImport.activeLanguages.includes('css')) && <>
             <CodePane
+              onFilesAccepted={onClose}
               key={`css-${codeImport.epochs.css || 0}`}
               paneKey="css"
               inputId="d5CssHatchCodeInput"
@@ -1130,6 +1136,7 @@ function HatchCodeEditor({ open, onClose }) {
 
             {(!codeImport.activeLanguages || codeImport.activeLanguages.includes('java')) && <>
             <CodePane
+              onFilesAccepted={onClose}
               key={`java-${codeImport.epochs.java || 0}`}
               paneKey="java"
               inputId="d5JavaHatchCodeInput"
@@ -1146,6 +1153,7 @@ function HatchCodeEditor({ open, onClose }) {
 
             {(!codeImport.activeLanguages || codeImport.activeLanguages.includes('html')) && <>
             <CodePane
+              onFilesAccepted={onClose}
               key={`html-${codeImport.epochs.html || 0}`}
               paneKey="html"
               inputId="d5HtmlHatchCodeInput"
@@ -1166,6 +1174,7 @@ function HatchCodeEditor({ open, onClose }) {
 
             {(!codeImport.activeLanguages || codeImport.activeLanguages.includes('python')) && <>
             <CodePane
+              onFilesAccepted={onClose}
               key={`python-${codeImport.epochs.python || 0}`}
               paneKey="python"
               inputId="d5PythonHatchCodeInput"
@@ -1201,7 +1210,7 @@ function HatchCodeEditor({ open, onClose }) {
               }
             />
             </>}
-            <ExtraLanguageTablets tablets={EXTRA_LANGUAGE_TABLETS} drafts={modernDrafts} epochs={codeImport.epochs} activeLanguages={codeImport.activeLanguages} />
+            <ExtraLanguageTablets onFilesAccepted={onClose} tablets={EXTRA_LANGUAGE_TABLETS} drafts={modernDrafts} epochs={codeImport.epochs} activeLanguages={codeImport.activeLanguages} />
           </div>
           {codeImport.confirmation && <ConDatConfirmation data={codeImport.confirmation} onConfirm={codeImport.confirm} onCancel={codeImport.cancel} />}
         </motion.div>
@@ -1776,6 +1785,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
   const [markdownOpen, setMarkdownOpen] = useState(false);
   const inputRef = useRef(null);
   const latestUpload = useRef(null);
+  const uploadInFlight = useRef(false);
   const reduce = useReducedMotion() ?? false;
 
   // The Toolbook slot 1-1 asks to open the Cuaderno de IA, which works on the files listed here.
@@ -1909,14 +1919,15 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
 
   const saveFiles = async (incoming) => {
     const queue = Array.from(incoming || []).filter(file => file && typeof file.name === "string");
-    if (!queue.length || uploading) return false;
+    if (!queue.length || uploading || uploadInFlight.current) return false;
     const api = window.HashcodFileVaultTotp;
     const transfer = window.HashcodFileVaultFastUpload;
-    if (!api?.requestSetup || !transfer?.upload) {
+    if (typeof api?.requestSetup !== "function" || typeof transfer?.upload !== "function") {
       setNotice("File-code storage is not ready. Reload the page and try again.");
       return false;
     }
     let stored = 0;
+    uploadInFlight.current = true;
     setUploading(true);
     setNotice("");
     try {
@@ -1936,6 +1947,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
     } catch (error) {
       setNotice(error.message || "Could not save this file. Check device storage and try again.");
     } finally {
+      uploadInFlight.current = false;
       setUploading(false);
       setActiveName("");
       setProgress(0);
@@ -1952,7 +1964,8 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       const detail = event.detail || {};
       const current = latestUpload.current;
       if (!(detail.file instanceof File) || !current) return;
-      if (current.uploading) { detail.reason = "Files está subiendo otro archivo. Espera a que termine y vuelve a intentarlo."; return; }
+      if (current.uploading || uploadInFlight.current) { detail.reason = "Files está subiendo otro archivo. Espera a que termine y vuelve a intentarlo."; return; }
+      if (typeof window.HashcodFileVaultTotp?.requestSetup !== "function" || typeof window.HashcodFileVaultFastUpload?.upload !== "function") { detail.reason = "Files aún no está listo. Recarga la plataforma y vuelve a intentarlo."; return; }
       detail.accepted = true;
       document.getElementById("d5FileVault")?.scrollIntoView({ behavior: "smooth", block: "center" });
       void current.saveFiles([detail.file]);

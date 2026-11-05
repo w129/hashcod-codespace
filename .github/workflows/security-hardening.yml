@@ -106,6 +106,7 @@ jobs:
           php tests/security/test-ai-spend-guard.php
           php tests/security/test-docs-site.php
           php tests/test_constancia.php
+          php tests/test_constancia_webhooks.php
           php tests/test_constancia_store.php
           php tests/test_constancia_ledger_anchor.php
 

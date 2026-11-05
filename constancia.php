@@ -263,6 +263,33 @@ function constanciaHandleApi($uri): bool {
     require_once __DIR__ . '/admin-device.php';
     if (!adminCredentialAuthorized()) { constanciaJson(['ok' => false, 'code' => 'admin_required', 'error' => 'El sellado de constancias solo está disponible en el panel de administración.'], 403); return true; }
 
+    // Integrations: signed webhooks (constancia.issued / constancia.revoked) — admin only.
+    if ($path === 'webhooks') {
+        require_once __DIR__ . '/constancia-webhooks.php';
+        $pdo = constanciaDb();
+        if ($method === 'GET') {
+            constanciaWebhookDeliverDue($pdo, 10);   // opportunistic: due retries also go out when the admin looks
+            constanciaJson(['ok' => true, 'events' => CONSTANCIA_WEBHOOK_EVENTS, 'webhooks' => constanciaWebhookList($pdo)]); return true;
+        }
+        if ($method !== 'POST') { constanciaJson(['ok' => false, 'error' => 'Método no permitido'], 405); return true; }
+        $body = constanciaBody(8192) ?? [];
+        $action = (string)($body['action'] ?? '');
+        try {
+            if ($action === 'create') {
+                [$hook, $secret] = constanciaWebhookCreate($pdo, (string)($body['url'] ?? ''), is_array($body['events'] ?? null) ? $body['events'] : []);
+                constanciaJson(['ok' => true, 'webhook' => $hook, 'secret' => $secret], 201); return true;
+            }
+            $id = (string)($body['id'] ?? '');
+            if (!preg_match('/^[a-f0-9-]{36}$/', $id)) { constanciaJson(['ok' => false, 'error' => 'Webhook incorrecto.'], 400); return true; }
+            if ($action === 'delete') { constanciaJson(['ok' => constanciaWebhookDelete($pdo, $id)]); return true; }
+            if ($action === 'test') {
+                if (!constanciaWebhookEnqueue($pdo, 'ping', ['message' => 'Prueba de Hashcod: si ves esto, la firma y la URL funcionan.'], $id)) { constanciaJson(['ok' => false, 'error' => 'Webhook no encontrado.'], 404); return true; }
+                constanciaJson(['ok' => true, 'result' => constanciaWebhookDeliverDue($pdo, 5)]); return true;
+            }
+        } catch (InvalidArgumentException $e) { constanciaJson(['ok' => false, 'error' => $e->getMessage()], 422); return true; }
+        constanciaJson(['ok' => false, 'error' => 'Acción desconocida.'], 400); return true;
+    }
+
     if ($path === 'status' && $method === 'GET') {
         constanciaJson(['ok' => true, 'unlocked' => true,
             'configured' => ['issuer' => constanciaIssuerKeypair() !== null, 'tsa' => constanciaTsaUrl() !== ''] + constanciaCapabilities(),
@@ -344,6 +371,8 @@ function constanciaHandleApi($uri): bool {
         } catch (Throwable $e) { $pdo->exec('ROLLBACK'); error_log('constancia revoke: ' . $e->getMessage()); constanciaJson(['ok' => false, 'error' => 'No se pudo revocar.'], 500); return true; }
         constanciaAnchorLater();
         constanciaMirrorLater($number);
+        require_once __DIR__ . '/constancia-webhooks.php';
+        constanciaWebhookNotify('constancia.revoked', $number);
         constanciaJson(['ok' => true, 'number' => $number, 'status' => 'revocada']);
         return true;
     }

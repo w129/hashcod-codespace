@@ -168,3 +168,18 @@ curl -s https://hashcodcodespace.dev/api/constancia/public/verify-batch \
 con resultado (Válida / Archivo distinto / Revocada / No encontrada), coincidencia y comprobaciones; en móvil, una
 tarjeta por fila. **Exportar CSV** (BOM UTF-8, celdas protegidas contra fórmulas). Enlazada desde cada `/verify/…`.
 Prueba: `tests/e2e/test_seal_tool_browser.js` (390 px y 1280 px).
+
+## Webhooks firmados para integradores (2026-11-05)
+
+Negocio › Constancias › **Integraciones** (solo admin): registra URL que reciben `constancia.issued` y
+`constancia.revoked` (y `ping` con «Enviar prueba»). Cada envío: `POST` JSON con `X-Hashcod-Event`,
+`X-Hashcod-Delivery`, `X-Hashcod-Timestamp` y `X-Hashcod-Signature: sha256=HMAC-SHA256(secreto, "<timestamp>.<cuerpo>")`.
+Cuerpo: `{id, event, createdAt, data:{number, status, fingerprint, genTimeUtc, visibility, revokedAt, verifyUrl}}`
+(sin datos del titular). El secreto (`whsec_…`) se muestra **una sola vez** y se guarda cifrado (AES-256-GCM).
+
+- **SSRF:** solo `https` en el puerto 443, nombre de dominio (no IP) que resuelva únicamente a direcciones públicas;
+  la conexión se fija a la IP comprobada (`CURLOPT_RESOLVE`), sin redirecciones, respuesta leída ≤ 4 KB.
+- **Reintentos:** 1 min, 5 min, 30 min, 2 h, 6 h; al sexto fallo queda «Fallido». Se entregan tras la respuesta, al
+  abrir la pestaña y con `php scripts/constancia-webhooks-deliver.php` (apto para cron). Máx. 20 webhooks.
+- Verificación en el receptor (Node): `crypto.createHmac('sha256', secreto).update(ts + '.' + cuerpo).digest('hex')`.
+- Pruebas: `php tests/test_constancia_webhooks.php`, `node tests/e2e/test_constancia_http.js`, `node tests/e2e/test_seal_tool_browser.js`.

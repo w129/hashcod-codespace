@@ -14,7 +14,8 @@ sh(`cd ${tsaDir} && openssl req -x509 -newkey rsa:2048 -nodes -keyout ca.key -ou
 fs.writeFileSync(path.join(tsaDir, 'tsa.cnf'), `[ tsa ]\ndefault_tsa = t\n[ t ]\ndir = ${tsaDir}\nserial = $dir/tsaserial\ncrypto_device = builtin\nsigner_cert = $dir/tsa.crt\ncerts = $dir/cacert.pem\nsigner_key = $dir/tsa.key\nsigner_digest = sha256\ndefault_policy = 1.2.3.4.1\ndigests = sha256, sha512\naccuracy = secs:1\nordering = yes\ntsa_name = yes\ness_cert_id_alg = sha256\n`);
 const tsaPort = 31000 + Math.floor(Math.random() * 4000), appPort = 36000 + Math.floor(Math.random() * 4000);
 const env = { ...process.env, TSA_DIR: tsaDir, HASHCOD_SEAL_DB: path.join(tmp, 'db.sqlite'), HASHCOD_SEAL_ED25519_SEED_B64: crypto.randomBytes(32).toString('base64'),
-  HASHCOD_TSA_URL: `http://127.0.0.1:${tsaPort}/`, HASHCOD_TSA2_URL: 'off', HASHCOD_TSA_CA_FILE: path.join(tsaDir, 'cacert.pem'), RENDER: 'true', L8_AUTH_PEPPER: 'p'.repeat(40) };
+  HASHCOD_TSA_URL: `http://127.0.0.1:${tsaPort}/`, HASHCOD_TSA2_URL: 'off', HASHCOD_TSA_CA_FILE: path.join(tsaDir, 'cacert.pem'), RENDER: 'true', L8_AUTH_PEPPER: 'p'.repeat(40),
+  APP_ENV: 'test', HASHCOD_WEBHOOK_ALLOW_TEST_HTTP: '1', L8_DATA_ENCRYPTION_KEY: crypto.randomBytes(32).toString('hex') };
 const tsa = spawn('php', ['-S', `127.0.0.1:${tsaPort}`, path.join(root, 'tests/fixtures/local-tsa.php')], { env, stdio: 'ignore' });
 const app = spawn('php', ['-S', `127.0.0.1:${appPort}`, 'router.php'], { env, cwd: root, stdio: 'ignore' });
 const target = `http://127.0.0.1:${appPort}/`;
@@ -154,6 +155,30 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
     await admin.click('.hst-assign button[type=submit]');
     await admin.waitForSelector('.hst-owner:has-text("cliente@acme.example")');
     await admin.screenshot({ path: path.join(shots, 'seal-admin-list.png'), fullPage: true });
+
+    // Integraciones: signed webhooks registered by the admin; the secret is shown once; a test ping is delivered
+    const received = [];
+    const receiver = require('node:http').createServer((req, res) => { let b = ''; req.on('data', c => b += c); req.on('end', () => { received.push({ headers: req.headers, body: b }); res.end('ok'); }); });
+    await new Promise(r => receiver.listen(0, '127.0.0.1', r));
+    await admin.click('[role=tab]:has-text("Integraciones")');
+    await admin.waitForSelector('.hst-integrations .hst-empty');
+    await admin.fill('.hst-integrations input[type=url]', 'https://192.168.1.10/hook');
+    await admin.click('.hst-integrations button[type=submit]');
+    await admin.waitForSelector('.hst-integrations [role=alert]:has-text("no una IP")');
+    await admin.fill('.hst-integrations input[type=url]', `http://127.0.0.1:${receiver.address().port}/hook`);
+    await admin.click('.hst-integrations button[type=submit]');
+    const whSecret = await admin.locator('.hst-secret code').textContent();
+    assert.match(whSecret, /^whsec_[a-f0-9]{48}$/, 'the secret is shown once after creating');
+    await admin.waitForSelector('.hst-hooks li');
+    await admin.click('.hst-hooks button:has-text("Enviar prueba")');
+    await admin.waitForSelector('.hst-integrations [role=status]:has-text("Prueba entregada")');
+    await admin.waitForSelector('.hst-deliveries .hst-badge--delivered');
+    const ping = received.at(-1);
+    assert(ping && ping.headers['x-hashcod-event'] === 'ping' && ping.headers['x-hashcod-signature'] === 'sha256=' + crypto.createHmac('sha256', whSecret).update(ping.headers['x-hashcod-timestamp'] + '.' + ping.body).digest('hex'), 'the receiver verifies the signature with the shown secret');
+    await admin.screenshot({ path: path.join(shots, 'seal-admin-integrations.png'), fullPage: true });
+    receiver.close();
+    await admin.click('[role=tab]:has-text("Emitidas")');
+    await admin.waitForSelector('.hst-list li');
 
     // ---------- 2. the account: free, only its approved constancias
     for (const [width, email, uid, sees] of [[1280, 'cliente@acme.example', '11111111-2222-4333-8444-555555555555', true], [390, 'nadie@example.com', '22222222-2222-4333-8444-555555555555', false]]) {

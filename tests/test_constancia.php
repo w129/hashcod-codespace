@@ -85,12 +85,17 @@ check(!$pe && $pc['aiProvenance'] === ['generator' => 'Modelo de imagen v3', 'pr
 check(isset($pe['aiPrompt'], $pe['aiGenerator']), 'a malformed prompt digest and an over-long generator are refused');
 [$pc] = constanciaValidateInput(['aiUse' => 'none', 'aiProvenance' => ['generator' => 'X']] + $valid);
 check($pc['aiProvenance'] === null, 'no AI provenance is recorded when no AI was used');
-$rAi = constanciaSeal(['aiUse' => 'generated', 'aiProvenance' => ['generator' => 'Modelo de imagen v3', 'promptSha512' => $promptHash]] + $valid);
+$rAi = constanciaSeal(['aiUse' => 'generated', 'aiProvenance' => ['generator' => 'Modelo de imagen v3', 'promptSha512' => $promptHash, 'humanContribution' => str_repeat('Selección, retoque y composición final. ', 6)]] + $valid);
 $aiFiles = constanciaReadCod(constanciaRowOut(constanciaDb(), constanciaDb()->query("SELECT cod FROM constancias WHERE number='{$rAi['number']}'")->fetch())['cod']);
 $aiCred = json_decode($aiFiles['credential.json'], true);
 check(($aiCred['credentialSubject']['declaration']['aiProvenance']['promptDigest']['value'] ?? '') === $promptHash && constanciaVerifyPackage($aiFiles, constanciaDidDocument(), "$tsaDir/cacert.pem")['ok'], 'AI provenance is signed into the credential and the package verifies');
 $aiCred['credentialSubject']['declaration']['aiProvenance']['generator'] = 'Otro modelo'; $aiFiles['credential.json'] = constanciaJcs($aiCred);
 check(!constanciaVerifyPackage($aiFiles, constanciaDidDocument(), "$tsaDir/cacert.pem")['ok'], 'changing the declared model breaks the signature');
+$aiRow = constanciaRowOut(constanciaDb(), constanciaDb()->query("SELECT * FROM constancias WHERE number='{$rAi['number']}'")->fetch());
+$aiPdf = constanciaRenderPdf($aiRow); file_put_contents("$tmp/ai.pdf", $aiPdf);
+$aiText = (string)shell_exec('pdftotext ' . escapeshellarg("$tmp/ai.pdf") . ' - 2>/dev/null');
+if ($aiText === '') echo "  [SKIP] AI provenance in the PDF (pdftotext not installed)\n";
+else check(str_contains($aiText, 'Modelo de imagen v3') && str_contains($aiText, 'Huella del prompt') && substr_count($aiText, "\f") <= 2, 'the PDF annex shows the signed AI provenance and stays on two pages');
 
 $pdo = constanciaDb();
 $row = constanciaRowOut($pdo, $pdo->query("SELECT * FROM constancias WHERE number='{$r1['number']}'")->fetch());

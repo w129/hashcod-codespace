@@ -689,6 +689,7 @@ function constanciaRenderPdf(array $row): string {
         'digestLabel' => $isMerkle ? 'Raíz Merkle del activo (SHA-512)' : 'Hash del activo (SHA-512)', 'digest' => $row['digest'],
         'fingerprint' => $row['fingerprint'], 'verifyUrl' => constanciaVerifyUrl($row['number']), 'qrUrl' => constanciaVerifyUrl($row['number'], $row['fingerprint']),
         'sealOps' => constanciaSealOps($row['seal_seed']), 'codB64' => base64_encode($row['cod']),
+        'aiProvenance' => $signed['credentialSubject']['declaration']['aiProvenance'] ?? null,
     ];
     $script = __DIR__ . '/scripts/constancia_render.py';
     $proc = @proc_open([constanciaPython(), $script], [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, __DIR__);

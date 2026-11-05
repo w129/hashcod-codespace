@@ -204,24 +204,40 @@ def page_two(c, req):
               (req["digestLabel"] + " completo", req["digest"], True), ("Huella de la constancia (SHA-512 de la credencial firmada)", req["fingerprint"], True),
               ("Fuente del sello de tiempo (TSA)", f"{req['tsaSource']} · {req['tsaUrl']} · genTime {req['genTimeUtc']}", True),
               ("Uso de IA en la creación", req["aiUseLabel"], False)]
+    # Free text (up to 500 characters) would push the declared scope into the QR code and the seal: the annex
+    # keeps one line and points to the full, signed text in the credential and on the verification page.
+    def one_line(text, limit=84):
+        text = " ".join(str(text).split())
+        return text if len(text) <= limit else text[:limit - 17].rstrip() + "… (ver en línea)"
+    prov = req.get("aiProvenance") or {}
+    if prov.get("generator"):  # same row as the AI use: saves a field so the scope still clears the QR code
+        fields[-1] = ("Uso de IA en la creación · modelo o herramienta (declarado y firmado)", f"{req['aiUseLabel']} · {one_line(prov['generator'], 120)}", False)
+    if prov.get("humanContribution"): fields.append(("Aporte humano", one_line(prov["humanContribution"]), False))
+    if (prov.get("promptDigest") or {}).get("value"): fields.append(("Huella del prompt (SHA-512; el prompt no se guarda)", prov["promptDigest"]["value"], True))
     if req.get("license"): fields.append(("Licencia", req["license"], False))
-    if req.get("description"): fields.append(("Descripción breve", req["description"], False))
+    if req.get("description"): fields.append(("Descripción breve", one_line(req["description"]), False))
+    # With AI provenance the annex carries up to three more fields: tighten the rhythm so the declared scope
+    # still ends above the QR code and the seal (bottom block starts at y = 176).
+    compact = len(fields) > 12
+    label_gap, leading, after = (11, 9.8, 3.5) if compact else (12, 10.5, 5)
     y = H - 140
     for label, value, mono in fields:
         c.setFont("Serif-Bold", 8.5); c.setFillColorRGB(*MUTED)
         c.drawString(62, y, label)
-        y = text_block(c, 76, y - 12, value, "Mono" if mono else "Serif", 7.4 if mono else 9, W - 62 - 76 - 50, 10.5)
+        y = text_block(c, 76, y - label_gap, value, "Mono" if mono else "Serif", 7.4 if mono else 9, W - 62 - 76 - 50, leading)
         c.setStrokeColorRGB(*LINE); c.setLineWidth(.4); c.line(62, y + 3, W - 62, y + 3)
-        y -= 5
+        y -= after
     y -= 2
     c.setFont("Serif-Bold", 11); c.setFillColorRGB(*INK)
     c.drawString(62, y, "Alcance declarado de la constancia")
+    body_size, body_leading = (8.6, 11.2) if compact else (8.8, 12)
     y = text_block(c, 62, y - 15, "La constancia hace constar, dentro del sistema de verificación Hashcod, que el activo quedó asociado al identificador indicado, a una "
                    "huella hash SHA-512, a un sello temporal de una autoridad RFC 3161 y a una declaración de autoría o titularidad aportada por el solicitante. "
                    "La comprobación del valor probatorio depende de la verificación del registro, la consistencia del hash y la validación de los datos asociados.",
-                   "Serif", 8.8, 430, 12)
-    y = text_block(c, 62, y - 6, "Estado vigente: consultar en la verificación en línea. Una constancia puede revocarse después de impresa.", "Serif-Bold", 8.8, 430, 12)
-    y = text_block(c, 62, y - 6, "Declaración del solicitante: " + req["declaration"], "Serif", 8, 430, 11, MUTED)
+                   "Serif", body_size, 430, body_leading)
+    y = text_block(c, 62, y - 6, "Estado vigente: consultar en la verificación en línea. Una constancia puede revocarse después de impresa.", "Serif-Bold", body_size, 430, body_leading)
+    y = text_block(c, 62, y - 6, "Declaración del solicitante: " + req["declaration"], "Serif", 7.6 if compact else 8, 430, 10 if compact else 11, MUTED)
+    if y < 180: sys.stderr.write(f"annex overflow: text ends at y={y:.0f}\n")
     draw_qr(c, req["qrUrl"], 62, 88, 88)
     draw_seal(c, req["sealOps"], W - 62 - 88, 88, 88)
     text_block(c, 164, 140, "Este PDF lleva incrustado el paquete .cod (credencial firmada, token RFC 3161, anclajes y manifiesto): "

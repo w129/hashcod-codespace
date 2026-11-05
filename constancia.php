@@ -16,6 +16,7 @@
  *     GET  /api/constancia/public/{N}      verification result as JSON ( ?h=<32 hex> compares the QR fingerprint )
  *     GET  /api/constancia/public/{N}.cod  the .cod package (public constancias only)
  *     GET  /api/constancia/public/{N}.jsonld  the signed W3C credential, byte-identical (public constancias only)
+ *     POST /api/constancia/public/verify-batch  up to 50 numbers (optionally with the file SHA-512) verified at once (CORS)
  *     GET  /verify/{N}                     verification page;  GET /.well-known/did.json   issuer DID document
  */
 require_once __DIR__ . '/constancia-lib.php';
@@ -139,6 +140,54 @@ function constanciaPublicView(array $row, ?string $h = null): array {
     return $view;
 }
 
+/**
+ * Batch verification for integrators: POST {"items": ["HC-…", {"number": "HC-…", "sha512": "<128 hex>"}, …]} (1–50).
+ * Same checks as the public page for each constancia; with a file SHA-512 it also says whether the file is the
+ * registered asset (or one file of its Merkle manifest). Private constancias report state and checks only, never
+ * whether a file matches. Open CORS (no credentials), rate-limited per IP.
+ */
+function constanciaVerifyBatch(string $method): void {
+    header_remove('Access-Control-Allow-Credentials');   // public data: any origin, never with cookies
+    header_remove('Vary');
+    header('Access-Control-Allow-Origin: *');
+    header('Access-Control-Allow-Methods: POST, OPTIONS');
+    header('Access-Control-Allow-Headers: Content-Type');
+    header('Access-Control-Max-Age: 600');
+    if ($method === 'OPTIONS') { http_response_code(204); return; }
+    if ($method !== 'POST') { constanciaJson(['ok' => false, 'error' => 'Método no permitido'], 405); return; }
+    if (function_exists('securityRateAllowSliding') && empty(securityRateAllowSliding('constancia_verify_batch', 20, 60)['allowed'])) {
+        header('Retry-After: 60');
+        constanciaJson(['ok' => false, 'error' => 'Demasiadas verificaciones. Espera un minuto.'], 429); return;
+    }
+    $body = constanciaBody(65536);
+    $items = is_array($body) ? ($body['items'] ?? null) : null;
+    if (!is_array($items) || !array_is_list($items) || !$items || count($items) > 50) {
+        constanciaJson(['ok' => false, 'error' => 'Envía JSON {"items": [...]} con 1 a 50 constancias.'], 400); return;
+    }
+    $pdo = constanciaDb(); $results = [];
+    foreach ($items as $item) {
+        $number = is_string($item) ? $item : (is_array($item) ? (string)($item['number'] ?? '') : '');
+        $sha = is_array($item) && isset($item['sha512']) ? strtolower((string)$item['sha512']) : null;
+        if (!preg_match('/^HC-\d{4}-\d{6}$/D', $number)) { $results[] = ['number' => mb_substr($number, 0, 32), 'found' => false, 'error' => 'invalid_number']; continue; }
+        if ($sha !== null && !constanciaIsHex($sha, 128)) { $results[] = ['number' => $number, 'found' => false, 'error' => 'invalid_sha512']; continue; }
+        $row = constanciaRowByNumber($pdo, $number);
+        if (!$row) { $results[] = ['number' => $number, 'found' => false]; continue; }
+        $view = constanciaPublicView($row);
+        $out = ['number' => $number, 'found' => true, 'status' => $view['status'], 'visibility' => $view['visibility'],
+            'valid' => (bool)($view['verify']['ok'] ?? false) && $view['ledgerIntact'] && $view['status'] === 'vigente',
+            'checks' => array_map(fn($c) => ['id' => $c['id'], 'ok' => (bool)$c['ok']], $view['verify']['checks'] ?? []),
+            'ledgerIntact' => $view['ledgerIntact'], 'genTimeUtc' => $view['genTimeUtc'], 'fingerprint' => $view['fingerprint'],
+            'verifyUrl' => constanciaVerifyUrl($number)];
+        if ($sha !== null) {
+            if ($view['visibility'] !== 'public') $out['fileMatch'] = null;   // never an oracle for private assets
+            else $out['fileMatch'] = hash_equals((string)$view['asset']['digest'], $sha) || in_array($sha, array_column($view['asset']['files'] ?? [], 'sha512'), true);
+        }
+        if ($view['visibility'] === 'public' && isset($view['aiProvenance'])) $out['aiProvenance'] = $view['aiProvenance'];
+        $results[] = $out;
+    }
+    constanciaJson(['ok' => true, 'count' => count($results), 'results' => $results]);
+}
+
 function constanciaHandleApi($uri): bool {
     $uri = (string)$uri;
     if (!str_starts_with($uri, '/api/constancia/')) return false;
@@ -155,6 +204,7 @@ function constanciaHandleApi($uri): bool {
         constanciaJson(['ok' => true] + $anchor);
         return true;
     }
+    if ($path === 'public/verify-batch') { constanciaVerifyBatch($method); return true; }
     if (preg_match('#^public/(HC-\d{4}-\d{6})(\.cod|\.jsonld)?$#', $path, $m)) {
         if ($method !== 'GET') { constanciaJson(['ok' => false, 'error' => 'Método no permitido'], 405); return true; }
         $row = constanciaRowByNumber(constanciaDb(), $m[1]);

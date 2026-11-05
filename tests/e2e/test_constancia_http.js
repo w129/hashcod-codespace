@@ -143,6 +143,22 @@ const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1
     assert(!privPage.includes('.jsonld'), 'and its page offers no download');
     assert(!privPage.includes('Acme SRL') && !privPage.includes('Modelo X') && privPage.includes('Constancia privada'), 'private constancias hide holder and asset');
     assert((await call(`/api/constancia/public/${priv.number}.cod`, {}, false, false)).status === 403, 'private .cod is not public');
+    // batch verification API for integrators (open CORS, no session)
+    const pre = await fetch(base + '/api/constancia/public/verify-batch', { method: 'OPTIONS', headers: { Origin: 'https://integrador.example', 'Access-Control-Request-Method': 'POST', 'Access-Control-Request-Headers': 'content-type' } });
+    assert(pre.status === 204 && pre.headers.get('access-control-allow-origin') === '*' && /POST/.test(pre.headers.get('access-control-allow-methods')), 'CORS preflight');
+    const batchCall = items => fetch(base + '/api/constancia/public/verify-batch', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'https://integrador.example' }, body: JSON.stringify({ items }) });
+    r = await batchCall([{ number: batch.number, sha512: fileHash('dos') }, { number: batch.number, sha512: fileHash('otro') }, sealed.number, { number: priv.number, sha512: fileHash('asset') }, 'HC-2026-999999', 'no-es-numero', { number: batch.number, sha512: 'zz' }]);
+    const vb = await r.json();
+    assert(r.ok && vb.ok && vb.count === 7 && r.headers.get('access-control-allow-origin') === '*', 'batch answers every item');
+    const [ok1, wrong, revoked, privItem, missing, badNum, badSha] = vb.results;
+    assert(ok1.found && ok1.valid && ok1.status === 'vigente' && ok1.fileMatch === true && ok1.checks.length >= 5 && ok1.checks.every(c => c.ok) && ok1.aiProvenanceFiles === undefined, 'a vigente constancia with one of its files: valid and matching');
+    assert.equal(wrong.fileMatch, false, 'a different file does not match');
+    assert(revoked.found && revoked.status !== 'vigente' && revoked.valid === false, 'a revoked constancia is reported as not valid');
+    assert(privItem.found && privItem.fileMatch === null && privItem.aiProvenance === undefined, 'private constancias are never a file oracle');
+    assert(missing.found === false && badNum.error === 'invalid_number' && badSha.error === 'invalid_sha512', 'unknown and malformed items are reported, not fatal');
+    assert.equal((await batchCall([])).status, 400, 'empty batch refused');
+    assert.equal((await batchCall(Array(51).fill(batch.number))).status, 400, 'more than 50 refused');
+    assert.equal((await fetch(base + '/api/constancia/public/verify-batch')).status, 405, 'GET is not allowed');
     console.log('Constancia HTTP: OK');
   } catch (e) { console.error(e); process.exitCode = 1; }
   finally { tsa.kill(); app.kill(); fs.rmSync(tmp, { recursive: true, force: true }); }

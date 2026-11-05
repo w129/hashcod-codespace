@@ -318,6 +318,17 @@ if ($bootstrapPrivacyRoute) {
     }
 }
 
+// The public batch verification API is meant for other origins (integrators): its preflight allows any origin,
+// without credentials. Every other route keeps the allowlisted CORS from security.php.
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS' && parse_url((string)$_SERVER['REQUEST_URI'], PHP_URL_PATH) === '/api/constancia/public/verify-batch') {
+    header_remove('Access-Control-Allow-Credentials');
+    header('Access-Control-Allow-Origin: *');
+    header('Access-Control-Allow-Methods: POST, OPTIONS');
+    header('Access-Control-Allow-Headers: Content-Type');
+    header('Access-Control-Max-Age: 600');
+    http_response_code(204);
+    exit;
+}
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     http_response_code(204);
     exit;

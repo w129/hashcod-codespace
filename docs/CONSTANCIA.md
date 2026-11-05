@@ -146,3 +146,19 @@ ordenado por ruta; solo rutas del manifiesto; las entradas vacías se descartan;
 (`eddsa-jcs-2022`) y la procedencia de IA. `Content-Type: application/vc+ld+json`, CORS abierto. La página `/verify/…`
 ofrece «Descargar procedencia (JSON-LD firmado)» y «Descargar paquete .cod», y un desplegable **«Cómo verificarlo sin
 esta plataforma»** (did.json, firma JCS/Ed25519, SHA-512 del archivo, `openssl ts -verify`, `hcod verify --cod`).
+
+## API de verificación por lotes para integradores (2026-11-05)
+
+`POST /api/constancia/public/verify-batch` — sin sesión, CORS abierto (`Access-Control-Allow-Origin: *`, sin
+cookies), 20 lotes por minuto e IP, 1–50 elementos por lote. Cada elemento es un número o `{number, sha512}` (SHA-512
+del archivo en hex). Por cada uno responde `found`, `status`, `valid` (firma, huella, compromiso, sello de tiempo,
+separación de roles **y** libro intacto **y** vigente), `checks` (`id`/`ok`), `genTimeUtc`, `fingerprint`,
+`verifyUrl`, y en las públicas `fileMatch` (el archivo es el activo o una hoja de su manifiesto Merkle) y
+`aiProvenance`. Las **privadas nunca dicen si un archivo coincide** (`fileMatch: null`). Elementos mal formados se
+informan (`invalid_number`, `invalid_sha512`) sin tumbar el lote.
+
+```bash
+curl -s https://hashcodcodespace.dev/api/constancia/public/verify-batch \
+  -H 'Content-Type: application/json' \
+  -d '{"items":["HC-2026-000001",{"number":"HC-2026-000002","sha512":"'"$(sha512sum contrato.pdf | cut -d" " -f1)"'"}]}'
+```

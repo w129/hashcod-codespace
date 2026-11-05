@@ -361,9 +361,11 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
     await admin.waitForSelector('.hst-remote-ai');
     const remoteAi = await admin.locator('.hst-remote-ai').innerText();
     assert(remoteAi.includes('2 de 3') && remoteAi.includes('Generador Z') && remoteAi.includes('Texto escrito a mano'), 'the admin sees the per-file provenance before issuing');
+    await new Promise(d => setTimeout(d, 10500));   // the per-IP API burst limit (40 requests / 10 s): the admin steps above use most of it
     await admin.click('.hst-check [data-slot=checkbox]');
     await admin.click('button[type=submit]:has-text("Emitir constancia")');
-    await admin.waitForSelector('[data-link="ok"]:has-text("marcada como emitida")', { timeout: 60000 });
+    await admin.waitForSelector('[data-link="ok"]:has-text("marcada como emitida")', { timeout: 60000 })
+      .catch(async e => { console.error('admin sees:', (await admin.locator('#d5SealTool').innerText()).slice(0, 1500)); throw e; });
     const reqs = await (await fetch(target + 'api/constancia/mine/requests', { headers: { Cookie: owner } })).json();
     assert(reqs.requests.some(r => r.assetName === 'retrato-ia' && r.status === 'issued' && /^HC-\d{4}-\d{6}$/.test(r.number)), 'the account sees its request issued with the constancia number');
     const batchNumber = reqs.requests.find(r => r.assetName === 'serie-ia' && r.status === 'issued').number;

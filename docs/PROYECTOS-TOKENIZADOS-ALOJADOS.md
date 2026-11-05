@@ -1,0 +1,93 @@
+# Proyectos tokenizados alojados (ver y usar lo que se tokenizó)
+
+Objetivo: que el proyecto que un usuario tokenizó con una constancia **se pueda abrir y usar** en una dirección https,
+y que quien lo visite pueda comprobar que es exactamente lo que se registró. Sin eliminar nada de lo que existe.
+
+## Estado del plan
+
+| Paso | Qué | Estado |
+|---|---|---|
+| 1 | Diagnóstico y diseño (este documento) | **hecho** (5 nov 2026, 23:40 UTC) |
+| 2 | Backend del modo A: archivos del proyecto verificados contra la constancia, límites, cuotas, API de cuenta | pendiente |
+| 3 | Servir el modo A desde el origen aislado `https://<proyecto>.p.hashcodcodespace.dev` | pendiente |
+| 4 | «Publicar proyecto» en «Mis constancias» | pendiente |
+| 5 | Barra «Proyecto verificado HC-…» y «Ver proyecto» en `/verify` | pendiente |
+| 6 | Modo B: servidor de «Mis servidores» vinculado a la constancia | pendiente |
+| 7 | Seguridad, accesibilidad, documentación y CI | pendiente |
+
+## Diagnóstico (5 nov 2026)
+
+- **DNS en Cloudflare:** sí. `hashcodcodespace.dev` usa `carioca.ns.cloudflare.com` y `dante.ns.cloudflare.com`.
+- **Fase 2 de «Mis servidores» (Cloudflare Tunnel): activa en producción.** `s1.hashcodcodespace.dev` existe, pasa por
+  Cloudflare y responde 503. Es la respuesta que la plataforma pone en el borde cuando un servidor está pausado o
+  desconectado, así que la plataforma ya creó ese registro por la API. Deduzco que `CLOUDFLARE_API_TOKEN`,
+  `CLOUDFLARE_ACCOUNT_ID` y `CLOUDFLARE_ZONE_ID` están configuradas en Railway (no se pueden leer desde aquí).
+- **No hay comodín DNS:** un subdominio inventado no existe (NXDOMAIN). El modo A necesita uno (ver «Configuración»).
+- **Aislamiento ya existente:** ninguna cookie de la plataforma lleva atributo `Domain`, así que ningún subdominio las
+  recibe. Además, el router rechaza toda llamada a `/api/*` que venga de un origen hermano (`Sec-Fetch-Site: same-site`
+  u `Origin` de un subdominio → `403 sibling_origin`).
+- **CI de constancias (`constancias.yml`):** la primera ejecución (42127099063) terminó en 3 s sin ejecutar ningún paso.
+  GitHub no asignó máquina por el límite de minutos o facturación de Actions; no es un fallo de las pruebas, que pasan
+  en local. Volverá a correr sola en cuanto haya minutos.
+
+## Diseño
+
+### Modo A: proyecto estático alojado por la plataforma
+
+Para quien no tiene servidor propio: webs, demos, documentación, prototipos o resultados generados con IA.
+
+1. **Subir solo lo tokenizado.** En «Mis constancias › Publicar proyecto» el usuario arrastra los archivos. El navegador
+   calcula el SHA-512 de cada uno, y el servidor vuelve a calcularlo al recibirlo. **Solo se acepta un archivo si su
+   SHA-512 está en la constancia**: es el `digest` si es de un archivo, o una hoja del manifiesto Merkle si es un lote.
+   La ruta del archivo debe ser la del manifiesto. Así lo publicado es exactamente lo registrado.
+2. **Quién y cuándo.** Solo el dueño de la constancia (`constanciaForAccount`), con la constancia vigente y la cuenta en
+   Hashcod Pro. Las escrituras exigen el mismo origen (CSRF), igual que el resto de «Mis constancias». Si se revoca la
+   constancia, el proyecto deja de servirse (410).
+3. **Límites.** 200 archivos por proyecto (el máximo del lote), 25 MB por archivo, 100 MB por proyecto y 3 proyectos
+   publicados por cuenta. Se ajustan por variable de entorno. Almacenamiento en el volumen persistente
+   (`data_storage/projects/<número>/…`), con el nombre de cada archivo igual a su SHA-512: se deduplica y nada se
+   sobrescribe.
+4. **Dirección.** `https://<proyecto>.p.hashcodcodespace.dev`, donde `<proyecto>` es un nombre corto que elige el usuario
+   (letras, números y guiones; reservados: `www`, `api`, `admin`, `s` seguido de número…). La constancia se puede abrir
+   también como `https://hc-2026-000123.p.hashcodcodespace.dev`.
+5. **Servir aislado.** El router reconoce el Host `*.p.<dominio>` y entra en un modo que **solo** sirve archivos del
+   proyecto:
+   - `index.html` por defecto y una página 404 propia, sin PHP del usuario ni ejecución en el servidor;
+   - `Content-Security-Policy` con `sandbox allow-scripts allow-forms allow-popups`, `X-Content-Type-Options: nosniff`,
+     `Cross-Origin-Resource-Policy: same-site` y `Referrer-Policy: no-referrer`;
+   - nunca lee ni pone cookies de la plataforma, y `/api/*` responde 404 en ese Host.
+
+   El JavaScript del proyecto se ejecuta en el navegador del visitante, en un origen que no comparte nada con la
+   plataforma.
+6. **Barra de verificación.** Un pequeño aviso fijo, plegable y accesible: «Proyecto verificado · HC-… · Ver
+   constancia». Se inyecta solo en `index.html`, al final del `<body>`, y el visitante puede ocultarla. La página
+   `/verify/HC-…` muestra «Ver proyecto ↗» cuando está publicado.
+
+### Modo B: proyecto en vivo en el servidor del usuario
+
+Para apps con backend, bases de datos o APIs: corren en el equipo del usuario y se publican con «Mis servidores» en
+`https://s<n>.hashcodcodespace.dev` (Cloudflare Tunnel, ya activo).
+
+- En la tarjeta del servidor: «Vincular a una constancia» (solo constancias vigentes de la misma cuenta).
+- `/verify/HC-…` muestra «Proyecto en vivo ↗» y el estado del servidor (en línea o desconectado).
+- La plataforma no puede probar que el código que corre en el servidor del usuario sea el tokenizado. Lo dice tal
+  cual: «servidor declarado por el titular». Solo el modo A garantiza la coincidencia archivo a archivo.
+
+## Lo que tienes que configurar tú (una vez, para el modo A)
+
+Sin esto todo lo demás funciona y la herramienta dice «La publicación de proyectos aún no está activa en la
+plataforma».
+
+1. **Railway** (https://railway.com/dashboard › proyecto de la plataforma › servicio web › *Settings* › *Networking* ›
+   *Custom Domain*): añade `*.p.hashcodcodespace.dev`. Railway muestra dos registros para crear, un `CNAME` para
+   `*.p` y otro para `_acme-challenge.p`, con el que emite el certificado https del comodín.
+2. **Cloudflare** (https://dash.cloudflare.com › `hashcodcodespace.dev` › *DNS* › *Records*): crea esos dos registros
+   `CNAME` exactamente como los da Railway, en modo **DNS only** (nube gris). No hacen falta claves nuevas: la plataforma
+   no usa la API de Cloudflare para el modo A.
+3. **Variable en Railway** (opcional): `HASHCOD_PROJECTS_DOMAIN=p.hashcodcodespace.dev`. Es el valor por defecto
+   (`p.` + el dominio de las constancias), así que solo hace falta si quieres otro.
+4. **Volumen persistente** (ya en la lista de la hoja de ruta): Railway › *Volume* montado en
+   `/var/www/html/data_storage`, para que los proyectos sobrevivan a los despliegues.
+
+Alternativa de aislamiento máximo, con coste: un dominio propio solo para proyectos (como `github.io` frente a
+`github.com`), por unos 10 US$ al año. No es necesario con la configuración de arriba.

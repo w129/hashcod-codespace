@@ -39,6 +39,8 @@ const decode = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot
     require('node:child_process').execFileSync('python3', ['-m', 'pip', 'install', '-q', '--no-index', '--no-deps', '--disable-pip-version-check', '--target', path.join(tmp, 'py'), path.join(tmp, 'hashcod_constancia-1.0.0-py3-none-any.whl')]);
     assert.equal(require('node:child_process').execFileSync('python3', ['-I', '-c', 'import sys; sys.path.insert(0, sys.argv[1]); import hashcod_constancia as h; print(h.__version__)', path.join(tmp, 'py')], { encoding: 'utf8' }).trim(), '1.0.0', 'pip installs the wheel (RECORD hashes verified)');
     assert.equal((await fetch(target + '/sdk/otra-cosa.tgz')).status, 404, 'only the published SDK files are served');
+    const caddy = fs.readFileSync(path.join(root, 'Caddyfile'), 'utf8'), staticBlock = caddy.slice(caddy.indexOf('@static {'), caddy.indexOf('handle @static'));
+    assert.match(staticBlock, /not path \/badge\/\* \/sdk\/\*/, 'Caddy hands /badge/*.svg and /sdk/*.js to PHP instead of looking for files');
 
     // the published PHP receiver, extracted from the page and run as is
     const php = decode(html.match(/<pre data-lang="php"><code>([\s\S]*?)<\/code><\/pre>/)[1]);

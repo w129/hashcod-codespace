@@ -18,6 +18,7 @@
  *     GET  /api/constancia/public/{N}.cod  the .cod package (public constancias only)
  *     GET  /api/constancia/public/{N}.jsonld  the signed W3C credential, byte-identical (public constancias only)
  *     GET  /api/constancia/public/{N}.ots     its OpenTimestamps proof (public constancias only)
+ *     GET  /api/constancia/public/transparency  signed ledger head, anchor history and counts (also /transparencia)
  *     POST /api/constancia/public/verify-batch  up to 50 numbers (optionally with the file SHA-512) verified at once (CORS)
  *     GET  /verify/{N}                     verification page;  GET /.well-known/did.json   issuer DID document
  */
@@ -240,6 +241,13 @@ function constanciaHandleApi($uri): bool {
         return true;
     }
     if ($path === 'public/verify-batch') { constanciaVerifyBatch($method); return true; }
+    if ($path === 'public/transparency') {
+        if ($method !== 'GET') { constanciaJson(['ok' => false, 'error' => 'Método no permitido'], 405); return true; }
+        require_once __DIR__ . '/constancia-transparency.php';
+        header('Access-Control-Allow-Origin: *');
+        header('Cache-Control: public, max-age=60');
+        constanciaJson(constanciaTransparencyData(constanciaDb())); return true;
+    }
     if (preg_match('#^public/(HC-\d{4}-\d{6})(\.cod|\.jsonld|\.ots)?$#', $path, $m)) {
         if ($method !== 'GET') { constanciaJson(['ok' => false, 'error' => 'Método no permitido'], 405); return true; }
         $row = constanciaRowByNumber(constanciaDb(), $m[1]);
@@ -553,6 +561,12 @@ function constanciaServePublic(string $uri): void {
         echo constanciaBadgeSvg($bm[1], $row ? (string)$row['status'] : null, constanciaDomain());
         return;
     }
+    if ($uri === '/transparencia') {
+        require_once __DIR__ . '/constancia-transparency.php';
+        header('Cache-Control: public, max-age=60');
+        echo constanciaTransparencyPage(constanciaTransparencyData(constanciaDb()));
+        return;
+    }
     if ($uri === '/integraciones') {
         require_once __DIR__ . '/constancia-docs-page.php';
         echo constanciaIntegrationsPage(constanciaDomain());
@@ -562,7 +576,7 @@ function constanciaServePublic(string $uri): void {
         require_once __DIR__ . '/constancia-metrics.php';
         constanciaCountHit('batch_page');
         // Public batch check: files are hashed in the browser (never uploaded) and checked with verify-batch.
-        echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verificar lote de constancias</title><link rel="stylesheet" href="/components/constancia-verify.css?v=11"></head><body><main class="cv cv-batch">'
+        echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verificar lote de constancias</title><link rel="stylesheet" href="/components/constancia-verify.css?v=12"></head><body><main class="cv cv-batch">'
             . '<p class="cv-domain">Dominio verificado: <strong>' . $e(constanciaDomain()) . '</strong> <small>(comprueba que la barra de direcciones muestre este dominio)</small></p>'
             . '<h1>Verificar un lote de constancias</h1><p class="cv-lead">Arrastra los archivos y escribe el número de constancia de cada uno, o pega solo números. Los archivos <b>no se suben</b>: su SHA-512 se calcula en tu navegador.</p>'
             . '<div class="cv-drop" id="cvb-drop" tabindex="0" role="button" aria-label="Elegir archivos"><p><b>Elige o arrastra archivos</b><br><small>Si el nombre del archivo contiene el número (HC-AAAA-NNNNNN), se rellena solo.</small></p><input type="file" id="cvb-files" multiple></div>'
@@ -576,7 +590,7 @@ function constanciaServePublic(string $uri): void {
     }
     $number = substr($uri, strlen('/verify/'));
     $row = preg_match('/^HC-\d{4}-\d{6}$/', $number) ? constanciaRowByNumber(constanciaDb(), $number) : null;
-    $head = '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Verificación de constancia</title><link rel="stylesheet" href="/components/constancia-verify.css?v=11"></head><body><main class="cv">';
+    $head = '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Verificación de constancia</title><link rel="stylesheet" href="/components/constancia-verify.css?v=12"></head><body><main class="cv">';
     if (!$row) {
         http_response_code(404);
         echo $head . '<p class="cv-domain" data-domain="' . $e(constanciaDomain()) . '">' . $e(constanciaDomain()) . '</p><h1>Constancia no encontrada</h1><p>No existe una constancia con ese número en este dominio.</p></main></body></html>';
@@ -655,6 +669,6 @@ function constanciaServePublic(string $uri): void {
     $out .= '<details class="cv-offline cv-embed"><summary>Muéstralo en tu web</summary><p>Pega este código en tu página: la insignia muestra el estado actual (vigente o revocada) y enlaza a esta verificación. No incluye datos del titular.</p>'
         . '<p class="cv-embed-preview"><img src="/badge/' . $e($view['number']) . '.svg" alt="Vista previa de la insignia" height="20"></p>'
         . '<textarea id="cv-embed-code" rows="3" readonly>' . $e($snippet) . '</textarea><button type="button" class="cv-download cv-download--ghost" id="cv-embed-copy">Copiar código</button></details>';
-    $out .= '<p class="cv-cli">Desde la terminal: <code>hcod verify ' . $e($view['number']) . '</code> · <a href="/verificar-lote">Verificar varias a la vez</a> · <a href="/integraciones">Integrar en tus sistemas</a></p></main><script src="/components/sha512-stream.js?v=1"></script><script src="/components/constancia-verify.js?v=4"></script></body></html>';
+    $out .= '<p class="cv-cli">Desde la terminal: <code>hcod verify ' . $e($view['number']) . '</code> · <a href="/verificar-lote">Verificar varias a la vez</a> · <a href="/integraciones">Integrar en tus sistemas</a> · <a href="/transparencia">Transparencia</a></p></main><script src="/components/sha512-stream.js?v=1"></script><script src="/components/constancia-verify.js?v=4"></script></body></html>';
     echo $out;
 }

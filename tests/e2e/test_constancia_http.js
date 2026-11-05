@@ -288,6 +288,13 @@ const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1
     assert(r.ok, 'rejected with a reason');
     const after = (await (await askAs(OWNER_PRO)).json()).requests;
     assert(after.some(q => q.status === 'issued' && q.number === fromReq.number) && after.some(q => q.status === 'rejected' && q.reason.includes('no corresponde')), 'the account sees the result');
+    // public transparency register: signed ledger head, intact chain, counts, history — no holder data
+    r = await call('/transparencia', {}, false, false); const tpage = await r.text();
+    assert(r.ok && /default-src 'none'/.test(r.headers.get('content-security-policy')) && tpage.includes('Cadena del libro íntegra') && tpage.includes('Cómo comprobar que el libro no se reescribió') && !tpage.includes('Acme') && !tpage.includes('Ana Creadora'), 'transparency page: intact chain, steps, no holder data');
+    const tjson = await (await call('/api/constancia/public/transparency', {}, false, false)).json();
+    assert(tjson.ok && tjson.ledger.intact && tjson.ledger.entries >= tjson.constancias.total && tjson.constancias.total >= 3 && tjson.constancias.revoked >= 1 && tjson.history.length >= 1, 'transparency JSON: counts and history ' + JSON.stringify(tjson.constancias));
+    assert(tjson.head && tjson.headChecks.signature === true && tjson.headChecks.fingerprint === true, 'the published head verifies (signature and fingerprint)');
+    assert(!JSON.stringify(tjson).includes('Acme SRL'), 'no holder data in the JSON');
     console.log('Constancia HTTP: OK');
   } catch (e) { console.error(e); process.exitCode = 1; }
   finally { tsa.kill(); app.kill(); otsCal.kill(); fs.rmSync(tmp, { recursive: true, force: true }); }

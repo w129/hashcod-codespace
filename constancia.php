@@ -7,6 +7,7 @@
  *     GET  /api/constancia/mine/file/{N}.pdf|.cod|.jsonld   only for a constancia of this account
  *     GET|POST /api/constancia/mine/requests   self-service requests (POST needs Hashcod Pro; the file hash is computed in the browser)
  *     POST /api/constancia/mine/requests/seen  marks the account's issued/rejected updates as seen («Novedades»)
+ *     GET  /api/constancia/mine/requests/unseen  {unseen: N} for the dot on the seal button (private, 60 s)
  *   Administrator only (admin dashboard > Negocio > Constancias; adminCredentialAuthorized()):
  *     GET  /api/constancia/status          configuration
  *     POST /api/constancia/seal            JSON fields (see constanciaValidateInput) + ownerEmail; the asset only arrives as hex digests
@@ -31,7 +32,10 @@ if (!function_exists('mldsaSeal')) require_once __DIR__ . '/mldsa-access.php';
 function constanciaJson(array $payload, int $code = 200): void {
     http_response_code($code);
     header('Content-Type: application/json; charset=utf-8');
-    header('Cache-Control: no-store');
+    // no-store unless the route already chose a cache policy (transparency JSON, the unseen counter)
+    $cached = false;
+    foreach (headers_list() as $h) if (stripos($h, 'Cache-Control:') === 0) { $cached = true; break; }
+    if (!$cached || $code >= 400) header('Cache-Control: no-store');
     header('X-Content-Type-Options: nosniff');
     $body = (string)json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);
     if (!empty($GLOBALS['HASHCOD_AFTER'])) { header('Content-Length: ' . strlen($body)); header('Connection: close'); }   // post-response work (mirror) must not delay the client
@@ -304,6 +308,13 @@ function constanciaHandleApi($uri): bool {
         $session = hashcodAuthSession();
         if ($session === null) { constanciaJson(['ok' => false, 'code' => 'signin_required', 'error' => 'Inicia sesión con tu cuenta para ver tus constancias.'], 401); return true; }
         $pdo = constanciaDb();
+        // Just the number of unseen updates, for the dot on the seal button: tiny, private, cached for 60 s by the browser.
+        if ($path === 'mine/requests/unseen') {
+            require_once __DIR__ . '/constancia-requests.php';
+            header('Cache-Control: private, max-age=60');
+            constanciaJson(['ok' => true, 'unseen' => constanciaRequestsUnseen($pdo, (string)$session['uid'])]);
+            return true;
+        }
         // «Novedades»: the account marks the issued/rejected updates of its requests as seen (same-origin only).
         if ($path === 'mine/requests/seen') {
             if ($method !== 'POST') { constanciaJson(['ok' => false, 'error' => 'Método no permitido'], 405); return true; }

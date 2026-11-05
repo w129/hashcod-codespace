@@ -1730,6 +1730,21 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
   const [pdfToolOpen, setPdfToolOpen] = useState(false);
   const [formsOpen, setFormsOpen] = useState(false);
   const [sealOpen, setSealOpen] = useState(false);
+  // «Novedades» dot on the seal button: only for signed-in accounts (one tiny request, privately cached 60 s);
+  // «Mis constancias» keeps it in sync (hashcod:seal-unseen) when the account reads or marks its updates.
+  const [sealUnseen, setSealUnseen] = useState(0);
+  useEffect(() => {
+    let asked = false;
+    const ask = () => {
+      if (asked) return; asked = true;
+      fetch('/api/constancia/mine/requests/unseen', { credentials: 'same-origin' }).then(r => (r.ok ? r.json() : null)).then(d => { if (d?.ok) setSealUnseen(d.unseen || 0); }).catch(() => {});
+    };
+    const sync = e => setSealUnseen(Math.max(0, Number(e.detail) || 0));
+    if (window.__hashcodSignedIn) ask();
+    window.addEventListener('hashcod:signed-in', ask);
+    window.addEventListener('hashcod:seal-unseen', sync);
+    return () => { window.removeEventListener('hashcod:signed-in', ask); window.removeEventListener('hashcod:seal-unseen', sync); };
+  }, []);
   // https://<dominio>/#constancias (linked from the public /constancias page) opens «Mis constancias» directly
   useEffect(() => {
     if (window.location.hash !== '#constancias') return;
@@ -2253,13 +2268,15 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
         id="d5SealTrigger"
         className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger"
         type="button"
-        aria-label="Constancias de activos"
+        aria-label={sealUnseen ? `Constancias de activos · ${sealUnseen === 1 ? '1 novedad' : `${sealUnseen} novedades`}` : "Constancias de activos"}
         aria-haspopup="dialog"
         aria-expanded={sealOpen ? "true" : "false"}
-        title="Constancias de activos"
+        title={sealUnseen ? `Constancias de activos · ${sealUnseen === 1 ? '1 novedad' : `${sealUnseen} novedades`} en tus solicitudes` : "Constancias de activos"}
         onClick={() => setSealOpen(true)}
+        data-unseen={sealUnseen || undefined}
       >
         <SealIcon />
+        {sealUnseen > 0 && <span className="hashcod-seal-dot" aria-hidden="true" />}
       </button>
       <TortoiseButton />
       </div>

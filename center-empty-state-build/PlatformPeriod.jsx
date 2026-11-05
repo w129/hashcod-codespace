@@ -118,6 +118,8 @@ export default function PlatformPeriod() {
   useEffect(() => {
     let live = true;
     fetch('/api/platform-auth?action=session', { credentials: 'same-origin', cache: 'no-store' }).then(r => r.json()).then(d => {
+      // other parts of the page (e.g. the seal button's «novedades» dot) only ask for account data when signed in
+      if (live && d?.ok && d.signedIn) { window.__hashcodSignedIn = true; window.dispatchEvent(new CustomEvent('hashcod:signed-in')); }
       if (live && d?.ok) setAuth({ loaded: true, need: !!d.required && !d.signedIn, required: !!d.required, email: d.email || '', guest: d.guest?.active === true, guestUntil: d.guest?.expiresAt || 0, serverNow: d.serverNow || 0, providers: d.providers || null, available: d.available !== false, recovery: d.recovery === true, turnstile: d.turnstile || null });
       else if (live) setAuth(a => ({ ...a, loaded: true }));
     }).catch(() => { if (live) setAuth(a => ({ ...a, loaded: true })); });

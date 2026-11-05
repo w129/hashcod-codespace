@@ -67,6 +67,14 @@ function constanciaRequestsForAccount(PDO $pdo, string $uid): array {
         $st->fetchAll(PDO::FETCH_ASSOC));
 }
 
+/** How many of the account's requests were resolved (issued or rejected) after it last marked its updates as seen. */
+function constanciaRequestsUnseen(PDO $pdo, string $uid): int {
+    constanciaRequestSchema($pdo);
+    $st = $pdo->prepare("SELECT COUNT(*) FROM seal_requests WHERE owner_uid = ? AND status <> 'pending' AND updated_at > ?");
+    $st->execute([$uid, constanciaRequestsSeenAt($pdo, $uid)]);
+    return (int)$st->fetchColumn();
+}
+
 function constanciaRequestsSeenAt(PDO $pdo, string $uid): int {
     constanciaRequestSchema($pdo);
     $st = $pdo->prepare('SELECT seen_at FROM seal_request_seen WHERE owner_uid = ?');

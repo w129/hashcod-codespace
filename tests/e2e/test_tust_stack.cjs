@@ -1,0 +1,36 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+(async () => {
+  const source = fs.readFileSync(path.join(__dirname, '../../center-empty-state-build/tust-stack.js'), 'utf8');
+  const { snapshotTust, TUST_MAX_FILES: MAX, TUST_MAX_BYTES: BYTES } = await import('data:text/javascript;base64,' + Buffer.from(source).toString('base64'));
+  const pane = (id, code = `// ${id}\r\n`) => ({ id, filename: `${id}.tsx`, lang: 'tsx', label: id, code, originalCode: 'DO_NOT_PUBLISH_ORIGINAL', ready: true });
+  const panes = [pane('chosen', '\ufeff// 日本語 😀\r\nconst x = "<script>no run</script>";\r\n'), pane('secret', 'DO_NOT_PUBLISH_UNSELECTED'), pane('blank', '')];
+  const snapshot = snapshotTust(panes, ['blank', 'chosen']);
+  assert.deepEqual(snapshot.files.map(file => file.id), ['blank', 'chosen']);
+  assert.equal(snapshot.files[0].code, '');
+  assert.equal(snapshot.files[1].code, panes[0].code);
+  assert.equal(snapshot.bytes, new TextEncoder().encode(panes[0].code).byteLength);
+  assert.equal(snapshot.files[1].filename, 'chosen.tsx');
+  assert.equal(JSON.stringify(snapshot).includes('DO_NOT_PUBLISH'), false);
+  assert.equal('oldCode' in snapshot.files[1], false);
+  assert.equal('originalCode' in snapshot.files[1], false);
+  assert.ok(Object.isFrozen(snapshot) && Object.isFrozen(snapshot.files) && Object.isFrozen(snapshot.files[0]));
+  const frozenCode = snapshot.files[1].code;
+  panes[0].code = 'later edit';
+  assert.equal(snapshot.files[1].code, frozenCode);
+  assert.throws(() => snapshotTust(panes, []), /Selecciona/);
+  assert.throws(() => snapshotTust(panes, ['chosen', 'chosen']), /diferentes/);
+  assert.throws(() => snapshotTust(panes, ['missing']), /no está disponible/);
+  assert.throws(() => snapshotTust([{ ...pane('loading'), ready: false }], ['loading']), /no está disponible/);
+  assert.throws(() => snapshotTust([{ ...pane('bad'), code: null }], ['bad']), /preparar/);
+  assert.equal(snapshotTust([pane('limit', 'x'.repeat(BYTES))], ['limit']).bytes, BYTES);
+  assert.equal(snapshotTust([pane('unicode', '😀'.repeat(BYTES / 4))], ['unicode']).bytes, BYTES);
+  assert.throws(() => snapshotTust([pane('first', 'x'.repeat(BYTES)), pane('extra', 'x')], ['first', 'extra']), /80.000/);
+  assert.throws(() => snapshotTust([pane('unicode', '😀'.repeat(BYTES / 4) + 'x')], ['unicode']), /80.000/);
+  const all = Array.from({ length: MAX }, (_, index) => pane(`block-${index}`, ''));
+  assert.equal(snapshotTust(all, all.map(file => file.id)).files.length, MAX);
+  assert.throws(() => snapshotTust([...all, pane('extra')], [...all.map(file => file.id), 'extra']), /58/);
+  console.log('PASS: explicit selection/order only, originals excluded, blank files, frozen source, missing/loading panes, 58 files and exact aggregate UTF-8 limit.');
+})().catch(error => { console.error(error); process.exitCode = 1; });

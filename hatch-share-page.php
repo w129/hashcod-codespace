@@ -1,6 +1,27 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/hatch-diff-lib.php';
+require_once __DIR__ . '/hatch-share-tust.php';
+
+function hatchShareTustHtml(array $files, string $label, string $createdAt): string {
+    $covers = ''; $cards = ''; $count = count($files);
+    foreach ($files as $index => $file) {
+        $filename = htmlspecialchars($file['filename'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+        $lang = htmlspecialchars($file['lang'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+        $code = htmlspecialchars($file['code'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+        $number = $index + 1;
+        $delay = min($index, 8) * 45;
+        if ($index < 3) {
+            preg_match('/^.{0,180}/us', $file['code'], $matches);
+            $preview = htmlspecialchars($matches[0] ?? '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+            $covers .= "<span class=\"tust-cover tust-cover--{$index}\"><span class=\"tust-cover-header\"><span>{$filename}</span><span>{$lang}</span></span><span class=\"tust-cover-source\">{$preview}</span></span>";
+        }
+        $cards .= "<article class=\"tust-card\" style=\"--tust-delay:{$delay}ms\"><header class=\"tust-card-header\"><span class=\"tust-number\">{$number}</span><h2>{$filename}</h2><span class=\"tust-lang\">{$lang}</span></header><pre class=\"tust-source\"><code>{$code}</code></pre></article>";
+    }
+    return "<section class=\"tust-collection\" aria-label=\"Pila Tust\"><header class=\"tust-heading\"><p class=\"tust-eyebrow\">TUST / HASHCOD COMMAND</p><h1>{$label}</h1><p>{$count} bloques seleccionados <span aria-hidden=\"true\">·</span> <time>{$createdAt}</time></p></header>"
+        . "<details class=\"tust-stack\"><summary class=\"tust-trigger\"><span class=\"tust-covers\" aria-hidden=\"true\">{$covers}</span><span class=\"tust-open-label\">Ver los {$count} bloques <span class=\"tust-chevron\" aria-hidden=\"true\">↗</span></span><span class=\"tust-close-label\">Volver a apilar <span aria-hidden=\"true\">↙</span></span></summary><div class=\"tust-cards\">{$cards}</div></details>"
+        . '<p class="tust-help">Pulsa la pila para desplegar todos los bloques. Es una instantánea de solo lectura; el código no se ejecuta.</p></section>';
+}
 
 // Renders a shared Hatch Command tablet at its public slug (https://<host>/<slug>). Read-only, no
 // account needed, no JS required to view it — a diff between the tablet's starting template and the
@@ -33,6 +54,12 @@ function hatchSharePageHtml(array $share): string {
         ? ($stats['added'] > 0 ? "<span class=\"hdv-stat hdv-stat--add\">+{$stats['added']}</span>" : '')
           . ($stats['removed'] > 0 ? "<span class=\"hdv-stat hdv-stat--remove\">-{$stats['removed']}</span>" : '')
         : '<span class="hdv-stat hdv-stat--same">Sin cambios</span>';
+
+    $contentHtml = "<div class=\"hdv-shell\"><div class=\"hdv-header\"><div class=\"hdv-titles\"><span class=\"hdv-title\">{$filename}</span><span class=\"hdv-meta\">{$createdAt}</span></div><div class=\"hdv-stats\">{$statsHtml}</div></div><div class=\"hdv-body\">{$lines}</div></div>";
+    if (($share['kind'] ?? null) === 'tust' && ($share['version'] ?? null) === 1) {
+        $files = hatchShareTustFiles($share['files'] ?? null);
+        if ($files !== null) $contentHtml = hatchShareTustHtml($files, $label, $createdAt);
+    }
 
     return <<<HTML
 <!doctype html>
@@ -80,6 +107,44 @@ function hatchSharePageHtml(array $share): string {
   .hdv-line--remove .hdv-marker { color: #b42318; }
   .hdv-text { flex: 1 1 auto; min-width: 0; padding: 0 10px 0 2px; overflow-wrap: anywhere; white-space: pre-wrap; }
   .footer { margin-top: 18px; font-size: 12px; color: #a3a3a3; text-align: center; }
+  .tust-heading { margin: 34px 0 20px; }
+  .tust-eyebrow { margin: 0 0 10px; color: #737373; font: 600 10px/1.4 Consolas, monospace; letter-spacing: .16em; }
+  .tust-heading h1 { margin: 0; font-size: clamp(27px, 5vw, 42px); letter-spacing: -.045em; line-height: 1.15; overflow-wrap: anywhere; }
+  .tust-heading > p:last-child { color: #737373; font-size: 12px; }
+  .tust-stack { margin: 28px 0 0; }
+  .tust-trigger { list-style: none; cursor: pointer; -webkit-tap-highlight-color: transparent; border-radius: 20px; }
+  .tust-trigger::-webkit-details-marker { display: none; }
+  .tust-trigger:focus-visible { outline: 2px solid #171717; outline-offset: 8px; }
+  .tust-covers { display: block; position: relative; height: 244px; margin: 0 24px 18px; perspective: 1000px; }
+  .tust-cover { position: absolute; inset: 18px 0 0; display: block; border: 1px solid #d9d9d5; border-radius: 16px; background: #fff; box-shadow: 0 14px 36px #0000000a; overflow: hidden; text-align: left; transition: transform .55s cubic-bezier(.22,1,.36,1), box-shadow .3s; animation: tust-cover-enter .65s cubic-bezier(.22,1,.36,1) both; }
+  .tust-cover--0 { z-index: 3; transform: translateY(14px); }
+  .tust-cover--1 { z-index: 2; transform: translate(8px,-3px) rotate(3deg); animation-delay: .06s; }
+  .tust-cover--2 { z-index: 1; transform: translate(-6px,-13px) rotate(-3deg); animation-delay: .12s; }
+  .tust-trigger:hover .tust-cover--0 { transform: translateY(5px); box-shadow: 0 22px 42px #00000012; }
+  .tust-trigger:hover .tust-cover--1 { transform: translate(12px,-12px) rotate(5deg); }
+  .tust-trigger:hover .tust-cover--2 { transform: translate(-10px,-23px) rotate(-5deg); }
+  .tust-cover-header { display: flex; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid #eee; color: #525252; font: 12px/1.5 Consolas, monospace; }
+  .tust-cover-header > span:first-child { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .tust-cover-source { display: block; max-height: 150px; padding: 20px; overflow: hidden; color: #737373; white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.8 Consolas, monospace; }
+  .tust-open-label, .tust-close-label { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 12px 18px; border: 1px solid #deded8; border-radius: 999px; width: max-content; max-width: 100%; margin: 0 auto; color: #fafafa; background: #171717; font-size: 13px; font-weight: 600; }
+  .tust-close-label { display: none; background: #fff; color: #171717; }
+  .tust-stack[open] > .tust-trigger .tust-covers, .tust-stack[open] > .tust-trigger .tust-open-label { display: none; }
+  .tust-stack[open] > .tust-trigger .tust-close-label { display: flex; }
+  .tust-cards { display: grid; gap: 18px; margin-top: 22px; }
+  .tust-stack[open] .tust-card { animation: tust-card-enter .5s cubic-bezier(.22,1,.36,1) var(--tust-delay) both; }
+  .tust-card { min-width: 0; border: 1px solid #deded8; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 4px 20px #00000004; transition: box-shadow .2s, border-color .2s; }
+  .tust-card:hover { border-color: #b6b6b1; box-shadow: 0 8px 30px #00000009; }
+  .tust-card-header { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #eee; padding: 14px 18px; background: #fafaf9; }
+  .tust-number { font: 11px/1 Consolas, monospace; color: #737373; border: 1px solid #ddd; border-radius: 6px; padding: 5px; }
+  .tust-card h2 { min-width: 0; margin: 0; overflow-wrap: anywhere; font: 500 13px/1.5 Consolas, monospace; }
+  .tust-lang { margin-left: auto; font: 11px/1.5 Consolas, monospace; color: #737373; overflow-wrap: anywhere; max-width: 32%; }
+  .tust-source { margin: 0; padding: 22px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; font: 12.5px/1.75 Consolas, "Liberation Mono", monospace; color: #262626; }
+  .tust-help { margin-top: 22px; color: #737373; text-align: center; font-size: 12px; }
+  @keyframes tust-cover-enter { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
+  @keyframes tust-card-enter { from { opacity: 0; transform: translateY(18px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  @media (max-width: 600px) { .tust-covers { margin-inline: 12px; height: 210px; } .tust-cover-header { padding: 12px; } .tust-card-header { gap: 8px; padding: 12px; } .tust-source { padding: 16px; } }
+  @media (prefers-reduced-motion: reduce) { .tust-cover, .tust-stack[open] .tust-card { animation: none; } .tust-cover, .tust-card { transition: none; } }
+  @media print { .tust-trigger, .tust-help { display: none; } .tust-stack::details-content { content-visibility: visible; display: block; } .tust-stack > .tust-cards { display: grid !important; } .tust-card { animation: none !important; box-shadow: none; break-inside: avoid; } }
 </style>
 </head>
 <body>
@@ -116,13 +181,7 @@ function hatchSharePageHtml(array $share): string {
     </svg>
     <span>Hashcod Codespace</span>
   </a>
-  <div class="hdv-shell">
-    <div class="hdv-header">
-      <div class="hdv-titles"><span class="hdv-title">{$filename}</span><span class="hdv-meta">{$createdAt}</span></div>
-      <div class="hdv-stats">{$statsHtml}</div>
-    </div>
-    <div class="hdv-body">{$lines}</div>
-  </div>
+  {$contentHtml}
   <p class="footer">Compartido desde Hashcod Command. Esto es una instantánea del código al momento de compartirlo.</p>
 </div>
 </body>

@@ -5,6 +5,7 @@ import { registerPane, unregisterPane } from './hatch-pane-registry';
 import { pushRunCommand } from './hatch-run-bus';
 import { buildRunCommand } from './hatch-run-command';
 import CodeToFilesButton from './CodeToFilesButton';
+import TustSelectButton from './TustSelectButton';
 import './extra-language-tablets.css';
 
 // Extra language tablets for the Hatch Command code grid: same editable mechanics as the
@@ -134,6 +135,7 @@ function ExtraCodeTablet({ id, lang, label, filename, icon, badge, docs, note, r
           <span>{filename}</span>
         </div>
         <div className="hatch-code-header-actions">
+          <TustSelectButton id={id} filename={filename} disabled={!ready} />
           <CodeToFilesButton code={code} filename={filename} disabled={!ready} onAccepted={onFilesAccepted} />
           <button
             className="hatch-code-run"

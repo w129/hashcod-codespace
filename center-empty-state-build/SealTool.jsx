@@ -72,7 +72,7 @@ function MyConstancias({ onClose }) {
     setState(s => ({ ...s, status: s.items.length ? 'refreshing' : 'loading', error: '' }));
     const [{ status, data }, hosted] = await Promise.all([api('/mine').catch(() => ({ status: 0, data: {} })), api('/mine/projects').catch(() => ({ status: 0, data: {} }))]);
     if (!alive.current) return;
-    if (hosted.data.ok) setProjects({ byNumber: Object.fromEntries(hosted.data.projects.map(p => [p.number, p])), domain: hosted.data.domain, limits: hosted.data.limits });
+    if (hosted.data.ok) setProjects({ byNumber: Object.fromEntries(hosted.data.projects.map(p => [p.number, p])), domain: hosted.data.domain, limits: hosted.data.limits, ready: hosted.data.ready !== false });
     if (status === 401) { setState({ status: 'signin', items: [], error: data.error || '' }); return; }
     if (!data.ok) { setState(s => ({ ...s, status: 'error', error: data.error || 'No se pudieron leer tus constancias.' })); return; }
     setState({ status: 'ok', items: data.items, error: '' });
@@ -110,7 +110,7 @@ function MyConstancias({ onClose }) {
         <div className="hst-actions hst-actions--start"><button type="button" className="htk-button" data-autofocus onClick={() => setPdf(null)}>← Volver a mis constancias</button>
           <a className="htk-button htk-button--primary" href={file(pdf.number, 'pdf')} download>Descargar PDF</a></div>
         <div className="hst-sheet"><PdfPreview blob={pdf.blob} /></div>
-      </div> : projectItem && projects.limits ? <SealProject key={projectItem.number} item={projectItem} project={projects.byNumber[projectItem.number] || null} domain={projects.domain} limits={projects.limits}
+      </div> : projectItem && projects.limits ? <SealProject key={projectItem.number} item={projectItem} project={projects.byNumber[projectItem.number] || null} domain={projects.domain} limits={projects.limits} ready={projects.ready !== false}
         onBack={() => setProjectOf('')} onChange={(project, action) => projectChanged(projectItem.number, project, action)} />
       : asking ? <SealSelfRequest onCancel={() => setAsking(false)} onSent={() => { setAsking(false); setRequestsTick(t => t + 1); }} />
       : <div className="hst-body" aria-busy={state.status === 'loading'}>

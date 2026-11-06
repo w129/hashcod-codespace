@@ -111,6 +111,19 @@ function constanciaProjectBlobEnsure(string $sha512): bool {
     return true;
 }
 
+/**
+ * Whether projects can be published on this deployment. With several replicas (Railway) a file uploaded through one is
+ * only servable by all of them through the shared store, so there it is required: until HASHCOD_PROJECT_S3_* is set,
+ * creating, uploading and publishing answer «se está activando» instead of half-working. HASHCOD_PROJECT_REQUIRE_STORE
+ * forces it on (1) or off (0, a single-replica deployment); by default it is on under Railway.
+ */
+function constanciaProjectsReady(): bool {
+    $flag = trim(constanciaEnv('HASHCOD_PROJECT_REQUIRE_STORE'));
+    $required = $flag !== '' ? $flag === '1' : trim((string)getenv('RAILWAY_ENVIRONMENT_ID')) !== '';
+    return !$required || constanciaProjectStore() !== null;
+}
+const CONSTANCIA_PROJECTS_NOT_READY = 'La publicación de proyectos se está activando en la plataforma. Vuelve a intentarlo pronto: tus constancias no cambian.';
+
 function constanciaProjectBlobPath(string $sha512): string {
     $dir = constanciaDataDir() . '/projects/blobs/' . substr($sha512, 0, 2);
     if (!is_dir($dir)) @mkdir($dir, 0700, true);

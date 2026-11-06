@@ -131,6 +131,28 @@ const shots = process.env.SEAL_SHOT_DIR || os.tmpdir();
       await page.waitForSelector('.hst-project-create');
       await page.keyboard.press('Escape');
       await page.waitForSelector('.hst-mine button:has-text("Publicar como proyecto")');
+      if (width === 390) {
+        // a deployment whose shared store is not configured yet: the panel says so and nothing can be created or uploaded
+        await page.route('**/api/constancia/mine/projects', async route => {
+          if (route.request().method() !== 'GET') return route.continue();
+          const res = await route.fetch(); const json = await res.json();
+          await route.fulfill({ response: res, json: { ...json, ready: false } });
+        });
+        await page.keyboard.press('Escape');   // closes Mis constancias; reopening it reloads its data
+        await page.waitForSelector('#d5SealTool', { state: 'detached' });
+        await page.click('#d5SealTrigger');
+        // after a long run the per-IP API limiter may answer 429 once: the list then offers «Reintentar»
+        for (let i = 0; i < 4 && !(await page.locator(`.hst-mine li:has-text("${number}")`).count()); i++) {
+          await page.locator(`.hst-mine li:has-text("${number}"), .htk-error button:has-text("Reintentar")`).first().waitFor({ timeout: 15000 }).catch(() => {});
+          if (await page.locator('.htk-error button:has-text("Reintentar")').count()) { await page.waitForTimeout(11000); await page.click('.htk-error button:has-text("Reintentar")'); }
+        }
+        await page.waitForSelector(`.hst-mine li:has-text("${number}")`, { timeout: 15000 })
+          .catch(async e => { throw new Error('reopened: ' + (await page.locator('#d5SealTool').innerText().catch(() => 'no dialog')).slice(0, 400)); });
+        await page.click('.hst-mine button:has-text("Publicar como proyecto")');
+        await page.waitForSelector('.hst-project-pending');
+        assert((await page.locator('.hst-project-pending').innerText()).includes('se está activando'), 'the panel says publishing is being activated');
+        assert(await page.locator('.hst-project-create button[type=submit]').isDisabled(), 'creating waits for the shared store');
+      }
       await context.close();
     }
     console.log('Constancia projects UI (HTTPS, Chromium): suggested address with live checks, folder hashed in the browser (foreign file refused before sending), link and unlink a server (mode B, shown on /verify as declared), publish, unpublish, delete; desktop and phone OK');

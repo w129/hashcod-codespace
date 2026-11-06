@@ -44,7 +44,7 @@ function upload(number, path, file, onProgress) {
 const STATE_TEXT = { hashing: 'Comprobando…', match: 'Coincide', uploading: 'Subiendo…', done: 'Subido', mismatch: 'No es el de la constancia', toolarge: 'Demasiado grande', error: 'Error' };
 
 /** One constancia's project: create it, upload its verified files, publish, unpublish, delete. */
-export default function SealProject({ item, project, domain, limits, onBack, onChange }) {
+export default function SealProject({ item, project, domain, limits, ready = true, onBack, onChange }) {
   const reduce = useReducedMotion();
   const [slug, setSlug] = useState(() => suggestSlug(item.asset_name));
   const [touched, setTouched] = useState(false);
@@ -134,6 +134,7 @@ export default function SealProject({ item, project, domain, limits, onBack, onC
     <p className="htk-muted">Aloja en la plataforma exactamente los archivos que registra <b>{item.number}</b> ({item.asset_name}). Cada archivo se comprueba aquí con su SHA-512 antes de subirse; solo se aceptan los que registra la constancia.</p>
 
     {revoked && <p className="htk-error" role="alert">Esta constancia está revocada: su proyecto no se puede publicar.</p>}
+    {!ready && !revoked && <p className="hst-project-pending" role="status"><b>La publicación de proyectos se está activando en la plataforma.</b> Pronto podrás crear, subir y publicar aquí; tus constancias no cambian.</p>}
 
     {!project ? <form className="hst-project-create" onSubmit={create} noValidate>
       <label className="hst-field hst-field--wide"><span>Dirección del proyecto</span>
@@ -146,7 +147,7 @@ export default function SealProject({ item, project, domain, limits, onBack, onC
         <small id="hst-project-url">Se verá en <b className="hst-mono">https://{host}</b>. Letras minúsculas, números y guiones.</small>
         {touched && problem && <em role="alert">{problem}</em>}
       </label>
-      <div className="hst-actions"><button type="submit" className="htk-button htk-button--primary" disabled={busy === 'create' || revoked}>{busy === 'create' ? 'Creando…' : 'Crear proyecto'}</button></div>
+      <div className="hst-actions"><button type="submit" className="htk-button htk-button--primary" disabled={busy === 'create' || revoked || !ready}>{busy === 'create' ? 'Creando…' : 'Crear proyecto'}</button></div>
     </form> : <>
       <div className="hst-project-head">
         <div>
@@ -167,7 +168,7 @@ export default function SealProject({ item, project, domain, limits, onBack, onC
         </ul>
       </section>
 
-      {!revoked && <div className={`hst-project-drop${over ? ' is-over' : ''}`}
+      {!revoked && ready && <div className={`hst-project-drop${over ? ' is-over' : ''}`}
         onDragOver={event => { event.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)}
         onDrop={event => { event.preventDefault(); setOver(false); addFiles(event.dataTransfer.files); }}>
         <b>Arrastra aquí los archivos del proyecto</b>
@@ -197,7 +198,7 @@ export default function SealProject({ item, project, domain, limits, onBack, onC
       <div className="hst-actions hst-project-actions">
         {published
           ? <button type="button" className="htk-button" disabled={!!busy} onClick={() => act('unpublish')}>{busy === 'unpublish' ? 'Retirando…' : 'Retirar publicación'}</button>
-          : <button type="button" className="htk-button htk-button--primary" disabled={!!busy || revoked || project.files.length === 0} onClick={() => act('publish')}
+          : <button type="button" className="htk-button htk-button--primary" disabled={!!busy || revoked || !ready || project.files.length === 0} onClick={() => act('publish')}
               title={project.files.length === 0 ? 'Sube al menos un archivo' : undefined}>{busy === 'publish' ? 'Publicando…' : 'Publicar proyecto'}</button>}
         {!confirmDelete
           ? <button type="button" className="htk-button hst-danger" disabled={!!busy} onClick={() => setConfirmDelete(true)}>Eliminar proyecto</button>

@@ -181,6 +181,20 @@ async function keyboard(page, scope = null) {
     for (const problem of await keyboard(page, '#d5SealTool')) report.push(`[keyboard] Proyecto: ${problem}`);
     await page.click('#d5SealTool button:has-text("Volver a mis constancias")');
     await page.waitForSelector('#d5SealTool .hst-mine');
+    // publish that project, then audit the verification page with its «Proyecto alojado» card, light and dark
+    const upload = await fetch(`${base}/api/constancia/mine/projects/file?number=${sealed.number}&path=obra.txt`, { method: 'POST', headers: { Cookie: accountCookie, Origin: base, 'Content-Type': 'application/octet-stream' }, body: 'obra' });
+    assert.equal(upload.status, 201, 'the registered file uploads');
+    const published = await (await fetch(`${base}/api/constancia/mine/projects`, { method: 'POST', headers: { Cookie: accountCookie, Origin: base, 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'publish', number: sealed.number }) })).json();
+    assert.equal(published.project?.status, 'published', 'published: ' + JSON.stringify(published));
+    for (const scheme of ['light', 'dark']) {
+      const vctx = await browser.newContext({ viewport: { width: 390, height: 860 }, colorScheme: scheme });
+      const vp = await vctx.newPage();
+      await vp.goto(`${base}/verify/${sealed.number}`, { waitUntil: 'load' });
+      await vp.waitForSelector('.cv-project a:has-text("Ver proyecto")');
+      for (const problem of await vp.evaluate(audit)) report.push(`[${scheme}] /verify with project: ${problem}`);
+      if (scheme === 'light') for (const problem of await keyboard(vp)) report.push(`[keyboard] /verify with project: ${problem}`);
+      await vctx.close();
+    }
     await page.click('#d5SealTool button:has-text("Solicitar una constancia")');
     await page.waitForSelector('#d5SealTool .hst-self');
     for (const problem of await page.evaluate(audit, '#d5SealTool')) report.push(`[tool] Solicitar una constancia: ${problem}`);
@@ -223,7 +237,7 @@ async function keyboard(page, scope = null) {
 
     if (report.length) { console.error(report.join('\n')); }
     assert.deepEqual(report, [], `${report.length} accessibility problems`);
-    console.log(`Constancia a11y: ${pages.length} public pages (light and dark), the account's tools (Mis constancias with Novedades, Publicar proyecto, Solicitar una constancia) and the admin tabs (Emitir, Emitidas, Solicitudes, Integraciones, Resumen) — contrast, names, headings, keyboard and focus OK`);
+    console.log(`Constancia a11y: ${pages.length} public pages (light and dark; /verify also with its hosted project, on a phone), the account's tools (Mis constancias with Novedades, Publicar proyecto, Solicitar una constancia) and the admin tabs (Emitir, Emitidas, Solicitudes, Integraciones, Resumen) — contrast, names, headings, keyboard and focus OK`);
   } catch (e) { console.error(e.message || e); process.exitCode = 1; }
   finally { await browser.close(); servers.forEach(s => s.close()); fs.rmSync(tmp, { recursive: true, force: true }); setImmediate(() => process.exit(process.exitCode || 0)); }
 })();

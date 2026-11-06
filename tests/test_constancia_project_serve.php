@@ -73,6 +73,11 @@ check(str_contains($r['headers']['Content-Security-Policy'], "default-src 'none'
 check($get('notas', '/notas.txt')['headers']['Content-Type'] === 'text/plain; charset=utf-8', 'text files are text');
 check($get('borrador', '/b.txt')['status'] === 404 && $get('nadie', '/')['status'] === 404 && $get('', '/')['status'] === 404 && $get('www', '/')['status'] === 404, 'drafts, unknown and reserved names are 404');
 
+// the verification page's view: only a published project of a vigente constancia, only its address
+check(constanciaProjectPublic($pdo, 'HC-2026-000001', 'vigente') === ['url' => 'https://mi-web.p.hashcodcodespace.dev', 'slug' => 'mi-web'], 'verification: a published project shows its https address');
+check(constanciaProjectPublic($pdo, 'HC-2026-000003', 'vigente') === null && constanciaProjectPublic($pdo, 'HC-2026-000009', 'vigente') === null, 'verification: drafts and constancias without a project show nothing');
+check(constanciaProjectPublic($pdo, 'HC-2026-000001', 'revocada') === null, 'verification: a revoked constancia shows no project');
+
 // revoked constancia, missing blob
 $pdo->exec("UPDATE constancias SET status = 'revocada' WHERE number = 'HC-2026-000002'");
 $r = $get('notas', '/notas.txt');

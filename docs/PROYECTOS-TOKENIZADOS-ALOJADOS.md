@@ -11,7 +11,7 @@ y que quien lo visite pueda comprobar que es exactamente lo que se registró. Si
 | 2 | Backend del modo A: archivos del proyecto verificados contra la constancia, límites, cuotas, API de cuenta | **hecho** (`constancia-projects.php`, API `mine/projects`; pruebas `tests/test_constancia_projects.php` y `tests/e2e/test_constancia_projects_http.js`, todo por https) |
 | 3 | Servir el modo A desde el origen aislado `https://<proyecto>.p.hashcodcodespace.dev` | hecho: `constancia-project-serve.php`, bloque de sitio propio en Caddy, `caddy validate` en la construcción |
 | 4 | «Publicar proyecto» en «Mis constancias» | hecho: `SealProject.jsx` en «Mis constancias» |
-| 5 | Barra «Proyecto verificado HC-…» y «Ver proyecto» en `/verify` | pendiente |
+| 5 | Barra «Proyecto verificado HC-…» y «Ver proyecto» en `/verify` | hecho: tarjeta «Proyecto alojado» en `/verify` y `project` en el JSON público |
 | 6 | Modo B: servidor de «Mis servidores» vinculado a la constancia | pendiente |
 | 7 | Seguridad, accesibilidad, documentación y CI | pendiente |
 | 8 | Sellos de tiempo por https | **hecho en producción** (6 nov): valores por defecto `https://timestamp.sectigo.com` (principal) y `https://rfc3161.ai.moda` (sellos de **DigiCert** por https, independientes de Sectigo); un `http://` configurado en Railway se sube solo a https; curl solo admite https. Probado contra las autoridades reales: los dos sellos verifican su cadena con las raíces del sistema. Prueba: `tests/test_constancia_tsa_https.php` |
@@ -162,4 +162,26 @@ Alternativa de aislamiento máximo, con coste: un dominio propio solo para proye
   - `tests/e2e/test_constancia_projects_ui.js`: Chromium sobre HTTPS, escritorio y móvil, con una carpeta que trae un
     archivo ajeno.
   - `tests/e2e/test_constancia_a11y.js`: ahora audita el formulario y el panel del proyecto.
+
+## El proyecto en la verificación pública (paso 5)
+
+- `/verify/<número>` muestra, justo debajo del estado, la tarjeta **«Proyecto alojado»**: la dirección
+  `https://<slug>.p.<dominio>` y el botón **«Ver proyecto ↗»** (`target="_blank" rel="noopener noreferrer"`). Solo
+  aparece si el proyecto está publicado y la constancia vigente. Si se retira el proyecto o se revoca la constancia,
+  la tarjeta desaparece.
+- El JSON público `/api/constancia/public/<número>` (y la verificación por lotes, que usa la misma vista) añade
+  `project: {url, slug}` en el mismo caso. La función es `constanciaProjectPublic()`: si falla la base de datos, la
+  verificación sigue y solo omite el proyecto.
+- **Constancias privadas:** la tarjeta se muestra igual, solo con la dirección. Publicar un proyecto es la decisión del
+  propio titular de hacer pública esa dirección. Nada más de una constancia privada (titular, obra, huellas) se revela
+  por ello.
+- **Sin barra inyectada en el proyecto:** los bytes del usuario se sirven intactos, que es lo que la constancia
+  certifica. La conexión con la verificación va en cada respuesta del origen del proyecto, en la cabecera
+  `Link: <…/verify/<número>>; rel="describedby"` y en `Hashcod-Constancia`, y en las páginas propias de ese origen
+  (índice de archivos, 404, 410, 503), que enlazan a `/verify`.
+- Sin scripts nuevos: la tarjeta es HTML con los tokens de `components/constancia-verify.css` (versión `?v=18`), en
+  claro y oscuro, y apila el botón en el móvil.
+- Pruebas: `tests/test_constancia_project_serve.php` (vista pública: publicado, borrador, revocado),
+  `tests/e2e/test_constancia_projects_http.js` (JSON y página, que desaparece al retirarlo) y
+  `tests/e2e/test_constancia_a11y.js` (`/verify` con proyecto en el móvil, claro y oscuro).
 

@@ -41,6 +41,8 @@ import ManualTool from './ManualTool';
 import ManualIcon from './ManualIcon';
 import CloudroomTool from './CloudroomTool';
 import CloudroomIcon from './CloudroomIcon';
+import UbuntuTool from './UbuntuTool';
+import UbuntuIcon from './UbuntuIcon';
 import SealTool from './SealTool';
 import DiagramTool from './DiagramTool';
 import AnatomyTool from './AnatomyTool';
@@ -1749,6 +1751,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
   const [formsOpen, setFormsOpen] = useState(false);
   const [manualOpen, setManualOpen] = useState(false);
   const [cloudroomOpen, setCloudroomOpen] = useState(false);   // several agents in one room (Cloudroom), output to Files   // the platform manual and its guided tour
+  const [ubuntuOpen, setUbuntuOpen] = useState(false);   // a real Ubuntu Server VM on the user's own computer (Multipass + local agent)
   const [sealOpen, setSealOpen] = useState(false);
   // «Novedades» dot on the seal button: only for signed-in accounts (one tiny request, privately cached 60 s);
   // «Mis constancias» keeps it in sync (hashcod:seal-unseen) when the account reads or marks its updates.
@@ -2326,6 +2329,18 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       >
         <CloudroomIcon />
       </button>
+      <button
+        id="d5UbuntuTrigger"
+        className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger hashcod-ubuntu-trigger"
+        type="button"
+        aria-label="Ubuntu Server en tu equipo"
+        aria-haspopup="dialog"
+        aria-expanded={ubuntuOpen ? "true" : "false"}
+        title="Ubuntu Server 24.04 LTS real en tu equipo (Multipass)"
+        onClick={() => setUbuntuOpen(true)}
+      >
+        <UbuntuIcon />
+      </button>
       <TortoiseButton />
       </div>
       <FilesExplorer files={files} loading={loadingFiles} uploading={uploading || activeTransfers.length > 0} busy={previewBusy} onPreview={previewFile} />
@@ -2354,6 +2369,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       {formsOpen && <FormsTool onClose={() => setFormsOpen(false)} />}
       {manualOpen && <ManualTool onClose={() => setManualOpen(false)} />}
       {cloudroomOpen && <CloudroomTool onPublish={file => saveFiles([file])} onClose={() => setCloudroomOpen(false)} />}
+      {ubuntuOpen && <UbuntuTool onClose={() => setUbuntuOpen(false)} />}
       {sealOpen && <SealTool onClose={() => setSealOpen(false)} />}
       {pdfToolOpen && <PdfExtractTool onPublish={file => saveFiles([file])} onClose={() => setPdfToolOpen(false)} />}
       {hinFactoryOpen && <HinFactoryTool onClose={() => setHinFactoryOpen(false)} />}

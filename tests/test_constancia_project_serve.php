@@ -83,6 +83,7 @@ $pdo->exec("UPDATE constancias SET status = 'revocada' WHERE number = 'HC-2026-0
 $r = $get('notas', '/notas.txt');
 check($r['status'] === 410 && str_contains($r['body'], 'revocada') && $r['headers']['Hashcod-Constancia'] === 'HC-2026-000002', 'a revoked constancia: 410 with its own page');
 unlink(constanciaProjectBlobPath($sha($files['img/logo.svg'])));
+if (constanciaProjectDbStore()) $pdo->prepare('DELETE FROM project_blobs WHERE sha512 = ?')->execute([$sha($files['img/logo.svg'])]);   // gone from the shared store too
 check($get('mi-web', '/img/logo.svg')['status'] === 503, 'a registered file missing from storage: 503, never other bytes');
 
 // per-IP budget on project origins, and the visitor IP trusted only from the local proxy

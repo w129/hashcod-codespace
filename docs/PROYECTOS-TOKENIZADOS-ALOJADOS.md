@@ -12,8 +12,8 @@ y que quien lo visite pueda comprobar que es exactamente lo que se registró. Si
 | 3 | Servir el modo A desde el origen aislado `https://<proyecto>.p.hashcodcodespace.dev` | hecho: `constancia-project-serve.php`, bloque de sitio propio en Caddy, `caddy validate` en la construcción |
 | 4 | «Publicar proyecto» en «Mis constancias» | hecho: `SealProject.jsx` en «Mis constancias» |
 | 5 | Barra «Proyecto verificado HC-…» y «Ver proyecto» en `/verify` | hecho: tarjeta «Proyecto alojado» en `/verify` y `project` en el JSON público |
-| 6 | Modo B: servidor de «Mis servidores» vinculado a la constancia | pendiente |
-| 7 | Seguridad, accesibilidad, documentación y CI | pendiente |
+| 6 | Modo B: servidor de «Mis servidores» vinculado a la constancia | hecho: `constancia-server-links.php`, API `mine/servers`, «Servidor en vivo» en el panel y «Servidor del titular» en `/verify` |
+| 7 | Seguridad, accesibilidad, documentación y CI | hecho: límite por IP en el origen de los proyectos, almacén compartido R2 para varias réplicas, auditorías y CI |
 | 8 | Sellos de tiempo por https | **hecho en producción** (6 nov): valores por defecto `https://timestamp.sectigo.com` (principal) y `https://rfc3161.ai.moda` (sellos de **DigiCert** por https, independientes de Sectigo); un `http://` configurado en Railway se sube solo a https; curl solo admite https. Probado contra las autoridades reales: los dos sellos verifican su cadena con las raíces del sistema. Prueba: `tests/test_constancia_tsa_https.php` |
 | 2b | Pruebas de constancias 100 % https: convertir los servidores de prueba que aún usan `http://127.0.0.1` (autoridad de sellado, calendario OTS, receptor de webhooks, plataforma en las pruebas HTTP, de accesibilidad y Chromium) a `tests/e2e/lib/https-front.js` y quitar la excepción temporal de la máquina local en `constanciaTsaHttps`, OTS y webhooks | hecho: todas las suites usan HTTPS (pasarela php-cgi, sin salto http interno); sin excepción http en TSA, OTS ni webhooks (el receptor de prueba es https://127.0.0.1) |
 
@@ -46,9 +46,9 @@ Para quien no tiene servidor propio: webs, demos, documentación, prototipos o r
    Hashcod Pro. Las escrituras exigen el mismo origen (CSRF), igual que el resto de «Mis constancias». Si se revoca la
    constancia, el proyecto deja de servirse (410).
 3. **Límites.** 200 archivos por proyecto (el máximo del lote), 25 MB por archivo, 100 MB por proyecto y 3 proyectos
-   publicados por cuenta. Se ajustan por variable de entorno. Almacenamiento en el volumen persistente
-   (`data_storage/projects/<número>/…`), con el nombre de cada archivo igual a su SHA-512: se deduplica y nada se
-   sobrescribe.
+   publicados por cuenta. Se ajustan por variable de entorno. Cada archivo se guarda con su SHA-512 como nombre
+   (se deduplica y nada se sobrescribe) en un almacén compartido por todas las réplicas (Cloudflare R2, ver «Almacén
+   compartido») y en una caché local de cada réplica.
 4. **Dirección.** `https://<proyecto>.p.hashcodcodespace.dev`, donde `<proyecto>` es un nombre corto que elige el usuario
    (letras, números y guiones; reservados: `www`, `api`, `admin`, `s` seguido de número…). La constancia se puede abrir
    también como `https://hc-2026-000123.p.hashcodcodespace.dev`.
@@ -80,16 +80,18 @@ Para apps con backend, bases de datos o APIs: corren en el equipo del usuario y 
 Sin esto todo lo demás funciona y la herramienta dice «La publicación de proyectos aún no está activa en la
 plataforma».
 
-1. **Railway** (https://railway.com/dashboard › proyecto de la plataforma › servicio web › *Settings* › *Networking* ›
-   *Custom Domain*): añade `*.p.hashcodcodespace.dev`. Railway muestra dos registros para crear, un `CNAME` para
-   `*.p` y otro para `_acme-challenge.p`, con el que emite el certificado https del comodín.
-2. **Cloudflare** (https://dash.cloudflare.com › `hashcodcodespace.dev` › *DNS* › *Records*): crea esos dos registros
-   `CNAME` exactamente como los da Railway, en modo **DNS only** (nube gris). No hacen falta claves nuevas: la plataforma
-   no usa la API de Cloudflare para el modo A.
+1. **Railway** — HECHO el 6 nov 2026 (verificado y respondiendo por https):
+   - Ruta: proyecto › servicio **`hashcod-codespace-1`**, el que tiene `hashcodcodespace.dev`. **No** el
+     `hashcod-skill-worker`.
+   - En *Settings* › *Networking* › *Custom Domain* se añadió `*.p.hashcodcodespace.dev` con el puerto **8080
+     (caddy)**, nunca 8001 (PHP interno).
+   - Railway pide tres registros: `CNAME *.p`, `CNAME _acme-challenge.p` y `TXT _railway-verify.p`.
+2. **Cloudflare** — HECHO: esos tres registros, exactamente como los da Railway, en modo **DNS only** (nube gris).
 3. **Variable en Railway** (opcional): `HASHCOD_PROJECTS_DOMAIN=p.hashcodcodespace.dev`. Es el valor por defecto
    (`p.` + el dominio de las constancias), así que solo hace falta si quieres otro.
-4. **Volumen persistente** (ya en la lista de la hoja de ruta): Railway › *Volume* montado en
-   `/var/www/html/data_storage`, para que los proyectos sobrevivan a los despliegues.
+4. **Almacén compartido (Cloudflare R2)**: el servicio corre con **2 réplicas**, y Railway no admite un volumen en un
+   servicio con réplicas. Los archivos de los proyectos van a R2 (gratis hasta 10 GB y sin coste de descarga). Pasos en
+   «Almacén compartido para varias réplicas» más abajo.
 
 Alternativa de aislamiento máximo, con coste: un dominio propio solo para proyectos (como `github.io` frente a
 `github.com`), por unos 10 US$ al año. No es necesario con la configuración de arriba.
@@ -184,4 +186,80 @@ Alternativa de aislamiento máximo, con coste: un dominio propio solo para proye
 - Pruebas: `tests/test_constancia_project_serve.php` (vista pública: publicado, borrador, revocado),
   `tests/e2e/test_constancia_projects_http.js` (JSON y página, que desaparece al retirarlo) y
   `tests/e2e/test_constancia_a11y.js` (`/verify` con proyecto en el móvil, claro y oscuro).
+
+## Modo B: servidor del titular (paso 6)
+
+- `constancia-server-links.php`, tabla `constancia_servers (number PK, node_id UNIQUE, owner_uid, created_at)`: un
+  servidor por constancia y una constancia por servidor, ambos de la misma cuenta. Volver a vincular una constancia
+  sustituye su servidor.
+- API de cuenta:
+  - `GET /api/constancia/mine/servers`: los servidores de la cuenta, con su estado, su dirección, si son públicos y a
+    qué constancia están vinculados.
+  - `POST {action: link|unlink, number, server}`: exige mismo origen y que la constancia sea de la cuenta; vincular
+    exige además Hashcod Pro.
+  - Se rechaza vincular una constancia revocada, un servidor ajeno o suspendido, o un servidor ya vinculado a otra
+    constancia.
+- En «Mis constancias», el panel del proyecto tiene la sección **«Servidor en vivo»** (`SealServerLink.jsx`), con
+  carga, error, vacío («Aún no tienes servidores»), aviso si el servidor es privado y «Desvincular».
+- `/verify` muestra la tarjeta **«Servidor del titular»**, en tono de aviso y no en el verde de «verificado». Lleva
+  la dirección `https://s<n>.<dominio>`, si está en línea o desconectado, y el texto «Servidor declarado por el
+  titular. Lo que sirve lo controla el titular y puede cambiar: esta constancia certifica la obra registrada, no lo
+  que ese servidor muestre después». El JSON público añade `server: {url, online, declared: true}`.
+- Solo se muestra mientras la constancia esté vigente y el servidor exista, sea de la misma cuenta, esté activo,
+  dentro del plan y sea público. Si se pausa, se elimina, se hace privado o se revoca la constancia, desaparece solo.
+- Pruebas: `tests/test_constancia_server_links.php` (14 comprobaciones) y `tests/e2e/test_constancia_projects_ui.js`
+  (vincular desde el panel, verlo en `/verify` y en el JSON, desvincular).
+
+## Almacén compartido para varias réplicas (paso 7)
+
+La plataforma corre con 2 réplicas, cada una con su propio disco. Un archivo subido a través de una réplica tiene que
+poder servirlo la otra. Con las variables `HASHCOD_PROJECT_S3_*`:
+
+- Cada archivo aceptado se escribe también en el almacén (`projects/<sha512>`) **antes** de registrarlo. Si el almacén
+  lo rechaza, la subida falla y no queda nada registrado.
+- Una réplica que no tiene el archivo lo trae del almacén, **comprueba su SHA-512** y lo guarda en su caché local. Un
+  objeto alterado o ausente da 503, nunca otros bytes.
+- Cliente S3 con firma AWS SigV4, probada contra el vector de referencia de AWS, y solo `https://`.
+- Sin estas variables, solo disco local (válido con una réplica).
+
+**Configurarlo (Emil, una vez; sin pegar claves en el chat):**
+
+1. **Crear el bucket:** Cloudflare › **R2 Object Storage**. Si lo pide, actívalo; el plan gratis no cobra hasta 10 GB.
+   Pulsa **Create bucket**, ponle de nombre `hashcod-proyectos` y deja la ubicación automática.
+2. **Crear las claves:** R2 › **Manage R2 API Tokens** › **Create API token**.
+   - Permiso: **Object Read & Write**, limitado a ese bucket.
+   - Al crearlo, Cloudflare muestra el *Access Key ID*, el *Secret Access Key* y el endpoint
+     `https://<id de cuenta>.r2.cloudflarestorage.com`.
+3. **Guardarlas en Railway:** servicio `hashcod-codespace-1` › **Variables**:
+   - `HASHCOD_PROJECT_S3_ENDPOINT` = el endpoint `https://…r2.cloudflarestorage.com`, sin el nombre del bucket.
+   - `HASHCOD_PROJECT_S3_BUCKET` = `hashcod-proyectos`
+   - `HASHCOD_PROJECT_S3_KEY_ID` = el *Access Key ID*
+   - `HASHCOD_PROJECT_S3_SECRET` = el *Secret Access Key*
+
+   Railway vuelve a desplegar solo.
+
+## Revisión de seguridad (paso 7)
+
+- **Origen aislado:**
+  - Responde antes de cualquier código de la plataforma.
+  - Sin cookies en ningún sentido: Caddy y PHP las quitan.
+  - `sandbox` sin `allow-same-origin`, `nosniff` y `no-referrer`.
+  - `/api/*` da 404, las rutas inseguras dan 404 y los rangos inválidos dan 416.
+  - Las páginas propias de ese origen no ejecutan scripts. La caché de los archivos es de 5 minutos con `ETag`
+    del SHA-512, y la de las páginas de error es `no-store`.
+- **Nuevo: límite por IP** en el origen de los proyectos:
+  - 600 peticiones por minuto (`HASHCOD_PROJECT_RATE_PER_MIN`); al superarlo responde 429 con `Retry-After`. Así
+    nadie puede agotar el tráfico de Railway pidiendo una y otra vez un archivo grande.
+  - La IP del visitante la reenvía Caddy (`X-L8-Railway-Real-Ip`) y solo se acepta desde el proxy local.
+  - El contador vive en APCu (en producción); sin APCu no se limita.
+- **Subida:**
+  - Solo los bytes que registra la constancia; tamaño y número de archivos limitados; cuota por cuenta.
+  - Exige mismo origen, Hashcod Pro y un máximo de 600 subidas por hora.
+  - El total del disco está acotado por las constancias que emite el administrador.
+- **Vínculos de servidor:**
+  - Solo entre servidores y constancias del mismo dueño.
+  - Solo se muestran públicamente mientras el servidor esté activo, sea público y esté dentro del plan.
+  - El estado en línea se lee de su latido, sin recorrer todos los servidores en cada verificación.
+- **Pendiente para más adelante:** un tope mensual de tráfico por proyecto (hoy lo limitan el límite por IP y el
+  tamaño máximo de los archivos).
 

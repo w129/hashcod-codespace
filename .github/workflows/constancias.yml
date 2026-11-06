@@ -23,6 +23,7 @@ on:
       - 'tests/e2e/lib/**'
       - 'tests/fixtures/local-tsa.php'
       - 'tests/fixtures/ots-calendar.php'
+      - 'tests/fixtures/s3-fake.php'
       - '.github/workflows/constancias.yml'
   workflow_dispatch:
 

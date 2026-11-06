@@ -37,6 +37,80 @@ function constanciaProjectSchema(PDO $pdo): void {
     $done[spl_object_id($pdo)] = true;
 }
 
+/* ---------- shared object store (Cloudflare R2 or any S3-compatible store, HTTPS only) ----------
+ * The platform runs several replicas, each with its own disk: a file uploaded through one must be servable by all.
+ * With HASHCOD_PROJECT_S3_* set, every accepted file is also written to the shared store (key projects/<sha512>), and a
+ * replica that lacks a file fetches it, checks its SHA-512 and keeps it in its local cache. Without it, local disk only
+ * (one replica). The keys live only in the environment (Railway variables), never in the code or the database. */
+
+/** ['endpoint','host','bucket','key','secret','region'] or null when not configured (or not https). */
+function constanciaProjectStore(): ?array {
+    $endpoint = rtrim(trim(constanciaEnv('HASHCOD_PROJECT_S3_ENDPOINT')), '/');
+    $bucket = trim(constanciaEnv('HASHCOD_PROJECT_S3_BUCKET'));
+    $key = trim(constanciaEnv('HASHCOD_PROJECT_S3_KEY_ID')); $secret = trim(constanciaEnv('HASHCOD_PROJECT_S3_SECRET'));
+    if (!preg_match('#^https://([a-z0-9.-]+)(:\d{1,5})?$#i', $endpoint, $m) || !preg_match('/^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$/', $bucket) || $key === '' || $secret === '') return null;
+    return ['endpoint' => $endpoint, 'host' => strtolower($m[1]) . ($m[2] ?? ''), 'bucket' => $bucket, 'key' => $key, 'secret' => $secret,
+        'region' => trim(constanciaEnv('HASHCOD_PROJECT_S3_REGION')) ?: 'auto'];
+}
+
+/** AWS Signature Version 4 Authorization header. $headers: lowercase name => value (must include host and x-amz-date). */
+function constanciaS3Authorization(string $method, string $path, string $query, array $headers, string $payloadHash, string $key, string $secret, string $region, string $service, string $amzDate): string {
+    ksort($headers);
+    $canonicalHeaders = '';
+    foreach ($headers as $name => $value) $canonicalHeaders .= strtolower($name) . ':' . trim(preg_replace('/\s+/', ' ', (string)$value)) . "\n";
+    $signed = implode(';', array_map('strtolower', array_keys($headers)));
+    $canonical = $method . "\n" . $path . "\n" . $query . "\n" . $canonicalHeaders . "\n" . $signed . "\n" . $payloadHash;
+    $date = substr($amzDate, 0, 8);
+    $scope = "$date/$region/$service/aws4_request";
+    $toSign = "AWS4-HMAC-SHA256\n$amzDate\n$scope\n" . hash('sha256', $canonical);
+    $k = hash_hmac('sha256', $date, 'AWS4' . $secret, true);
+    foreach ([$region, $service, 'aws4_request'] as $part) $k = hash_hmac('sha256', $part, $k, true);
+    return "AWS4-HMAC-SHA256 Credential=$key/$scope, SignedHeaders=$signed, Signature=" . hash_hmac('sha256', $toSign, $k);
+}
+
+/** One signed request to the store. Returns [status, body]; status 0 on a network error. GET bodies are capped at $max bytes. */
+function constanciaS3Request(array $store, string $method, string $objectKey, string $body = '', int $max = 0): array {
+    $path = '/' . $store['bucket'] . '/' . implode('/', array_map('rawurlencode', explode('/', $objectKey)));
+    $amzDate = gmdate('Ymd\THis\Z');
+    $payloadHash = hash('sha256', $body);
+    $headers = ['host' => $store['host'], 'x-amz-content-sha256' => $payloadHash, 'x-amz-date' => $amzDate];
+    if ($method === 'PUT') $headers['content-type'] = 'application/octet-stream';
+    $auth = constanciaS3Authorization($method, $path, '', $headers, $payloadHash, $store['key'], $store['secret'], $store['region'], 's3', $amzDate);
+    $out = ''; $tooBig = false;
+    $ch = curl_init($store['endpoint'] . $path);
+    $send = ['Authorization: ' . $auth];
+    foreach ($headers as $name => $value) if ($name !== 'host') $send[] = $name . ': ' . $value;
+    curl_setopt_array($ch, [CURLOPT_CUSTOMREQUEST => $method, CURLOPT_HTTPHEADER => $send, CURLOPT_PROTOCOLS => CURLPROTO_HTTPS, CURLOPT_REDIR_PROTOCOLS => CURLPROTO_HTTPS,
+        CURLOPT_FOLLOWLOCATION => false, CURLOPT_CONNECTTIMEOUT => 5, CURLOPT_TIMEOUT => 60,
+        CURLOPT_WRITEFUNCTION => function ($c, $chunk) use (&$out, &$tooBig, $max) { $out .= $chunk; if ($max > 0 && strlen($out) > $max) { $tooBig = true; return 0; } return strlen($chunk); }]);
+    if ($method === 'PUT') { curl_setopt($ch, CURLOPT_POSTFIELDS, $body); }
+    curl_exec($ch);
+    $status = curl_errno($ch) && !$tooBig ? 0 : (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+    curl_close($ch);
+    return [$tooBig ? 413 : $status, $out];
+}
+
+/** Writes a file to the shared store (when configured). Throws InvalidArgumentException with a Spanish message on failure. */
+function constanciaProjectStorePut(string $sha512, string $bytes): void {
+    $store = constanciaProjectStore();
+    if (!$store) return;
+    [$status] = constanciaS3Request($store, 'PUT', 'projects/' . $sha512, $bytes);
+    if ($status < 200 || $status >= 300) { error_log("[projects] store put failed: $status"); throw new InvalidArgumentException('No se pudo guardar el archivo en el almacenamiento. Inténtalo de nuevo en unos minutos.'); }
+}
+
+/** True when the file is on this replica's disk, fetching it from the shared store (and checking its SHA-512) if needed. */
+function constanciaProjectBlobEnsure(string $sha512): bool {
+    $blob = constanciaProjectBlobPath($sha512);
+    if (is_file($blob)) return true;
+    $store = constanciaProjectStore();
+    if (!$store) return false;
+    [$status, $bytes] = constanciaS3Request($store, 'GET', 'projects/' . $sha512, '', constanciaProjectLimits()['fileBytes']);
+    if ($status !== 200 || !hash_equals($sha512, hash('sha512', $bytes))) { error_log("[projects] store get refused: $status"); return false; }   // never other bytes
+    $tmp = $blob . '.' . bin2hex(random_bytes(6)) . '.tmp';
+    if (file_put_contents($tmp, $bytes) !== strlen($bytes) || !rename($tmp, $blob)) { @unlink($tmp); return false; }
+    return true;
+}
+
 function constanciaProjectBlobPath(string $sha512): string {
     $dir = constanciaDataDir() . '/projects/blobs/' . substr($sha512, 0, 2);
     if (!is_dir($dir)) @mkdir($dir, 0700, true);
@@ -141,6 +215,7 @@ function constanciaProjectAddFile(PDO $pdo, array $project, array $row, string $
         $tmp = $blob . '.' . bin2hex(random_bytes(6)) . '.tmp';
         if (file_put_contents($tmp, $bytes) !== strlen($bytes) || !rename($tmp, $blob)) { @unlink($tmp); throw new RuntimeException('storage'); }
     }
+    constanciaProjectStorePut($sha, $bytes);   // every replica must be able to serve it: shared store before the record
     $now = time();
     $pdo->prepare('DELETE FROM project_files WHERE number = ? AND path = ?')->execute([$project['number'], $path]);
     $pdo->prepare('INSERT INTO project_files (number, path, sha512, size, added_at) VALUES (?, ?, ?, ?, ?)')->execute([$project['number'], $path, $sha, strlen($bytes), $now]);

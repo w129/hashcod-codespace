@@ -18,7 +18,10 @@ fs.writeFileSync(path.join(tsaDir, 'tsa.cnf'), `[ tsa ]\ndefault_tsa = t\n[ t ]\
 const tsaPort = 21000 + Math.floor(Math.random() * 5000), appPort = 27000 + Math.floor(Math.random() * 5000);
 const env = { ...process.env, TSA_DIR: tsaDir, HASHCOD_SEAL_DB: path.join(tmp, 'db.sqlite'), HASHCOD_SEAL_DATA_DIR: path.join(tmp, 'data'), HASHCOD_SEAL_ED25519_SEED_B64: crypto.randomBytes(32).toString('base64'),
   HASHCOD_TSA_URL: `https://127.0.0.1:${tsaPort}/`, HASHCOD_TSA2_URL: 'off', HASHCOD_SEAL_DOMAIN: 'hashcodcodespace.dev', HASHCOD_TSA_CA_FILE: path.join(tsaDir, 'cacert.pem'),
-  HASHCOD_OTS_CALENDARS: 'off', RENDER: 'true', L8_AUTH_PEPPER: 'p'.repeat(40), APP_ENV: 'test' };
+  HASHCOD_OTS_CALENDARS: 'off', RENDER: 'true', L8_AUTH_PEPPER: 'p'.repeat(40), APP_ENV: 'test',
+  // «Mis servidores» with https addresses (no Cloudflare call on these routes), servers in local files
+  CLOUDFLARE_API_TOKEN: 'test-token', CLOUDFLARE_ACCOUNT_ID: 'a'.repeat(32), CLOUDFLARE_ZONE_ID: 'b'.repeat(32), HASHCOD_STATE_DATABASE_URL: '' };
+const a11yServer = 'na' + crypto.randomBytes(4).toString('hex') + 's';   // n + 10 characters, like a real server id
 const servers = [];
 const base = `https://127.0.0.1:${appPort}`;
 const ADMIN_IP = '38.196.115.4';
@@ -186,11 +189,16 @@ async function keyboard(page, scope = null) {
     assert.equal(upload.status, 201, 'the registered file uploads');
     const published = await (await fetch(`${base}/api/constancia/mine/projects`, { method: 'POST', headers: { Cookie: accountCookie, Origin: base, 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'publish', number: sealed.number }) })).json();
     assert.equal(published.project?.status, 'published', 'published: ' + JSON.stringify(published));
+    // and link one of the account's servers (mode B): the page then also shows «Servidor del titular»
+    execFileSync('php', ['-r', "require 'hashcod-nodes-lib.php'; hnodesPut('node:' . $argv[1], ['id' => $argv[1], 'number' => 9801, 'name' => 'Backend', 'owner_uid' => '33333333-2222-4333-8444-555555555555', 'owner_email' => 'ana@example.com', 'status' => 'active', 'visibility' => 'public', 'port' => 3000, 'created_at' => time(), 'owner_pro_until' => time() + 86400]);", a11yServer], { cwd: root, env });
+    const linked = await (await fetch(`${base}/api/constancia/mine/servers`, { method: 'POST', headers: { Cookie: accountCookie, Origin: base, 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'link', number: sealed.number, server: a11yServer }) })).json();
+    assert.equal(linked.links?.[sealed.number], a11yServer, 'server linked: ' + JSON.stringify(linked));
     for (const scheme of ['light', 'dark']) {
       const vctx = await browser.newContext({ viewport: { width: 390, height: 860 }, colorScheme: scheme });
       const vp = await vctx.newPage();
       await vp.goto(`${base}/verify/${sealed.number}`, { waitUntil: 'load' });
       await vp.waitForSelector('.cv-project a:has-text("Ver proyecto")');
+      await vp.waitForSelector('.cv-project--declared a:has-text("Proyecto en vivo")');
       for (const problem of await vp.evaluate(audit)) report.push(`[${scheme}] /verify with project: ${problem}`);
       if (scheme === 'light') for (const problem of await keyboard(vp)) report.push(`[keyboard] /verify with project: ${problem}`);
       await vctx.close();
@@ -237,7 +245,8 @@ async function keyboard(page, scope = null) {
 
     if (report.length) { console.error(report.join('\n')); }
     assert.deepEqual(report, [], `${report.length} accessibility problems`);
-    console.log(`Constancia a11y: ${pages.length} public pages (light and dark; /verify also with its hosted project, on a phone), the account's tools (Mis constancias with Novedades, Publicar proyecto, Solicitar una constancia) and the admin tabs (Emitir, Emitidas, Solicitudes, Integraciones, Resumen) — contrast, names, headings, keyboard and focus OK`);
+    console.log(`Constancia a11y: ${pages.length} public pages (light and dark; /verify also with its hosted project and the owner's server, on a phone), the account's tools (Mis constancias with Novedades, Publicar proyecto, Solicitar una constancia) and the admin tabs (Emitir, Emitidas, Solicitudes, Integraciones, Resumen) — contrast, names, headings, keyboard and focus OK`);
   } catch (e) { console.error(e.message || e); process.exitCode = 1; }
-  finally { await browser.close(); servers.forEach(s => s.close()); fs.rmSync(tmp, { recursive: true, force: true }); setImmediate(() => process.exit(process.exitCode || 0)); }
+  finally { try { execFileSync('php', ['-r', "require 'hashcod-nodes-lib.php'; hnodesDel('node:' . $argv[1]); hnodesDel('seen:' . $argv[1]);", a11yServer], { cwd: root, env }); } catch {}
+    await browser.close(); servers.forEach(s => s.close()); fs.rmSync(tmp, { recursive: true, force: true }); setImmediate(() => process.exit(process.exitCode || 0)); }
 })();

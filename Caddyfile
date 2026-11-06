@@ -19,6 +19,8 @@ http://*.{$HASHCOD_PROJECTS_DOMAIN:p.hashcodcodespace.dev}:{$PORT:8000}, http://
 	header -Set-Cookie
 	encode zstd gzip
 	reverse_proxy 127.0.0.1:8001 {
+		# Visitor IP for the per-IP limit of project origins (set replaces any forged value).
+		header_up X-L8-Railway-Real-Ip {http.request.header.X-Real-IP}
 		transport http {
 			dial_timeout 3s
 			response_header_timeout 60s

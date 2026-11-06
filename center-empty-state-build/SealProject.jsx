@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Progress } from './animate-ui/progress-radix';
 import { sha512File } from './seal-hash';
+import SealServerLink from './SealServerLink';
 
 // «Publicar proyecto» (mode A, docs/PROYECTOS-TOKENIZADOS-ALOJADOS.md step 4): the owner of a vigente constancia hosts
 // exactly the files it registers at https://<slug>.p.<domain>. Every file is hashed HERE first (SHA-512, the file is
@@ -209,5 +210,6 @@ export default function SealProject({ item, project, domain, limits, onBack, onC
     </>}
     {error && <p className="htk-error" role="alert">{error}</p>}
     {notice && !error && <p className="hst-project-ok" role="status">{notice}</p>}
+    <SealServerLink item={item} />
   </div>;
 }

@@ -85,6 +85,22 @@ check($r['status'] === 410 && str_contains($r['body'], 'revocada') && $r['header
 unlink(constanciaProjectBlobPath($sha($files['img/logo.svg'])));
 check($get('mi-web', '/img/logo.svg')['status'] === 503, 'a registered file missing from storage: 503, never other bytes');
 
+// per-IP budget on project origins, and the visitor IP trusted only from the local proxy
+putenv('HASHCOD_PROJECT_RATE_PER_MIN=3');
+$counts = []; $inc = function (string $key, int $ttl) use (&$counts) { return $counts[$key] = ($counts[$key] ?? 0) + 1; };
+$t = 1_800_000_000;
+$allowed = array_map(fn() => constanciaProjectRateAllowed('203.0.113.7', $inc, $t), range(1, 4));
+check($allowed === [true, true, true, false], 'a fourth request in the same minute is refused (limit 3)');
+check(constanciaProjectRateAllowed('203.0.113.8', $inc, $t) && constanciaProjectRateAllowed('203.0.113.7', $inc, $t + 60), 'other visitors and the next minute are not affected');
+putenv('HASHCOD_PROJECT_RATE_PER_MIN');
+$_SERVER['REMOTE_ADDR'] = '127.0.0.1'; $_SERVER['HTTP_X_L8_RAILWAY_REAL_IP'] = '198.51.100.4';
+check(constanciaProjectClientIp() === '198.51.100.4', 'behind the local proxy, the forwarded visitor IP');
+$_SERVER['REMOTE_ADDR'] = '192.0.2.9';
+check(constanciaProjectClientIp() === '192.0.2.9', 'a forwarded IP from anyone else is ignored');
+$_SERVER['REMOTE_ADDR'] = '127.0.0.1'; $_SERVER['HTTP_X_L8_RAILWAY_REAL_IP'] = 'not-an-ip';
+check(constanciaProjectClientIp() === '127.0.0.1', 'a malformed forwarded IP is ignored');
+unset($_SERVER['HTTP_X_L8_RAILWAY_REAL_IP']);
+
 // the router hook: an ordinary host goes on to the platform
 $_SERVER['HTTP_HOST'] = 'hashcodcodespace.dev';
 constanciaProjectHostServe();

@@ -126,7 +126,7 @@ function constanciaProjectResolve(PDO $pdo, string $slug, string $method, string
     }
     $file = $byPath[$relative];
     $blob = constanciaProjectBlobPath((string)$file['sha512']);
-    if (!is_file($blob)) return $with(constanciaProjectPage(503, 'Archivo no disponible', '<p>El archivo está registrado pero ahora mismo no se puede leer. Inténtalo más tarde.</p>', $number));
+    if (!constanciaProjectBlobEnsure((string)$file['sha512'])) return $with(constanciaProjectPage(503, 'Archivo no disponible', '<p>El archivo está registrado pero ahora mismo no se puede leer. Inténtalo más tarde.</p>', $number));
     $size = (int)$file['size'];
     $etag = '"' . substr((string)$file['sha512'], 0, 64) . '"';
     $headers = ['Content-Type' => constanciaProjectContentType($relative), 'ETag' => $etag, 'Cache-Control' => 'public, max-age=300, must-revalidate',
@@ -142,6 +142,29 @@ function constanciaProjectResolve(PDO $pdo, string $slug, string $method, string
     return $with(['status' => 200, 'headers' => $headers + ['Content-Length' => (string)$size], 'file' => $blob, 'offset' => 0, 'length' => $size]);
 }
 
+/** The visitor's IP: Railway's X-Real-IP as Caddy forwards it (only trusted from the local proxy), else the peer. */
+function constanciaProjectClientIp(): string {
+    $peer = (string)($_SERVER['REMOTE_ADDR'] ?? '');
+    $forwarded = trim((string)($_SERVER['HTTP_X_L8_RAILWAY_REAL_IP'] ?? ''));
+    return in_array($peer, ['127.0.0.1', '::1'], true) && filter_var($forwarded, FILTER_VALIDATE_IP) ? $forwarded : $peer;
+}
+
+/**
+ * Per-IP request budget on project origins (default 600 a minute, HASHCOD_PROJECT_RATE_PER_MIN), so nobody can drain
+ * the platform's bandwidth by hammering a published file. $inc(key, ttl) returns the new count; APCu by default
+ * (production); without APCu every request is allowed (local runs only).
+ */
+function constanciaProjectRateAllowed(string $ip, ?callable $inc = null, ?int $now = null): bool {
+    $limit = max(1, (int)(getenv('HASHCOD_PROJECT_RATE_PER_MIN') ?: 600));
+    $inc ??= static function (string $key, int $ttl): int {
+        if (!function_exists('apcu_inc') || !(bool)ini_get('apc.enabled') || (PHP_SAPI === 'cli' && !(bool)ini_get('apc.enable_cli'))) return 0;
+        apcu_add($key, 0, $ttl);
+        return (int)apcu_inc($key);
+    };
+    $window = intdiv($now ?? time(), 60);
+    return $inc('hcp_rate:' . hash('sha256', $ip) . ':' . $window, 120) <= $limit;
+}
+
 /** Front-controller hook: serves and exits on a project host, returns otherwise. */
 function constanciaProjectHostServe(): void {
     $host = (string)($_SERVER['HTTP_HOST'] ?? '');
@@ -154,6 +177,14 @@ function constanciaProjectHostServe(): void {
     $_COOKIE = [];   // a project origin never reads the visitor's cookies
     $method = strtoupper((string)($_SERVER['REQUEST_METHOD'] ?? 'GET'));
     $rawPath = parse_url((string)($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH);
+    if (!constanciaProjectRateAllowed(constanciaProjectClientIp())) {
+        $r = constanciaProjectPage(429, 'Demasiadas peticiones', '<p>Has hecho demasiadas peticiones a este proyecto en poco tiempo. Espera un minuto y vuelve a intentarlo.</p>');
+        $r['headers'] = array_merge(constanciaProjectBaseHeaders(), $r['headers'], ['Retry-After' => '60']);
+        header_remove(); http_response_code(429);
+        foreach ($r['headers'] as $name => $value) header($name . ': ' . $value);
+        if ($method !== 'HEAD') echo $r['body'];
+        exit;
+    }
     try {
         $r = constanciaProjectResolve(constanciaDb(), $slug, $method, is_string($rawPath) ? $rawPath : '/', (string)($_SERVER['HTTP_IF_NONE_MATCH'] ?? ''), (string)($_SERVER['HTTP_RANGE'] ?? ''));
     } catch (Throwable $e) {

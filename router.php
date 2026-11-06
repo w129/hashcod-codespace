@@ -22,6 +22,18 @@ if ($bootstrapSyncPath === '/api/vpn-gate') vpnGateStatusApi();
 // Hashcod server installers (public; they only carry the platform address and a one-time pairing code).
 if (str_starts_with($bootstrapSyncPath, '/servidor/') || $bootstrapSyncPath === '/denunciar') { require_once __DIR__ . '/hashcod-nodes-install.php'; hnodesInstallServe($bootstrapSyncPath); }
 if (($vpnGateBlock = vpnGateBlocks($bootstrapSyncPath)) !== null) vpnGateRespond($vpnGateBlock, $bootstrapSyncPath);
+// The platform manual (PDF, public): opened from the «Manual» button and the end of the guided tour.
+if ($bootstrapSyncPath === '/manual.pdf') {
+    $manualPdf = __DIR__ . '/assets/manual/manual-hashcod-codespace.pdf';
+    if (!in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true) || !is_file($manualPdf)) { http_response_code(404); header('Content-Type: text/plain; charset=utf-8'); echo "Not Found\n"; exit; }
+    header('Content-Type: application/pdf');
+    header('Content-Disposition: inline; filename="Manual-Hashcod-Codespace.pdf"');
+    header('Content-Length: ' . filesize($manualPdf));
+    header('Cache-Control: public, max-age=3600');
+    header('X-Content-Type-Options: nosniff');
+    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') readfile($manualPdf);
+    exit;
+}
 // Users' servers live on sibling subdomains (s<number>.hashcodcodespace.dev, docs/SERVERS.md). Browsers treat those as the
 // SAME SITE, so they would send the platform's SameSite=Strict cookies with requests a user's server makes to our API.
 // The platform never calls its own API from a subdomain: refuse any such request outright.

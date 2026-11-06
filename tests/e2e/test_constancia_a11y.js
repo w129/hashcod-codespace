@@ -207,6 +207,7 @@ async function keyboard(page, scope = null) {
       for (const problem of await admin.evaluate(audit, '#d5SealTool')) report.push(`[admin] ${tab}: ${problem}`);
       for (const problem of await keyboard(admin, '#d5SealTool')) report.push(`[admin keyboard] ${tab}: ${problem}`);
     }
+    await admin.unrouteAll({ behavior: 'ignoreErrors' });
     await adminCtx.close();
 
     if (report.length) { console.error(report.join('\n')); }

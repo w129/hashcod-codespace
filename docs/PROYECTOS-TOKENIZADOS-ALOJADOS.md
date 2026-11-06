@@ -269,3 +269,25 @@ poder servirlo la otra. Con las variables `HASHCOD_PROJECT_S3_*`:
 - **Pendiente para más adelante:** un tope mensual de tráfico por proyecto (hoy lo limitan el límite por IP y el
   tamaño máximo de los archivos).
 
+## Denunciar y retirar proyectos (operación, paso 2)
+
+- **Denunciar:** la página pública `/denunciar` (la de «Mis servidores») acepta también direcciones de proyecto
+  (`https://<nombre>.p.hashcodcodespace.dev/…`).
+  - `/denunciar?p=<nombre>` la rellena sola. Las páginas propias del origen de proyectos (índice, 404, 410, 451, 503)
+    llevan el enlace «Denunciar».
+  - Cada archivo servido lleva la cabecera `Hashcod-Report` con esa dirección.
+  - Usa la misma API (`/api/nodes/report`, 5 por hora por IP), los mismos motivos y el mismo almacén de denuncias.
+  - Solo se pueden denunciar proyectos publicados o ya retirados.
+- **Revisar:** Panel de administración › Infraestructura › **Denuncias de servidores y proyectos**. Cada denuncia de
+  proyecto muestra su dirección y su estado.
+  - **«Retirar proyecto»** pone el proyecto en `taken_down` con el motivo. Su dirección responde **451 «Retirado por
+    el administrador»** y la verificación pública deja de mostrarlo.
+  - El dueño lo ve como «Retirado», con el motivo, y no puede volver a publicarlo, retirarlo ni eliminarlo (así no
+    esquiva la retirada creando otro).
+  - **«Restablecer proyecto»** lo devuelve como borrador; el dueño puede publicarlo de nuevo.
+- Pruebas:
+  - `tests/test_constancia_project_reports.php` (23 comprobaciones).
+  - `tests/e2e/test_constancia_projects_http.js`: denuncia por la API pública, lista del administrador, retirar (451),
+    el dueño no puede republicar, restablecer y volver a publicar.
+  - Las de «Mis servidores» siguen pasando (`tests/e2e/test_nodes_abuse.cjs`, `tests/e2e/test_nodes.cjs`).
+

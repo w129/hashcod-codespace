@@ -394,9 +394,20 @@ function hnodesFindByReference(string $ref): ?array {
     return null;
 }
 
+/** A tokenized project named by a report (<slug>.p.<domain>), from the constancias store; null when none. */
+function hnodesReportProject(string $ref): ?array {
+    try {
+        require_once __DIR__ . '/constancia-projects.php';
+        return constanciaProjectFindByReference(constanciaDb(), $ref);
+    } catch (Throwable $e) { error_log('[hnodes] project lookup: ' . $e->getMessage()); return null; }
+}
+
 function hnodesReport(array $in): array {
-    $node = hnodesFindByReference((string)($in['server'] ?? ''));
-    if (!$node) return ['ok' => false, 'status' => 404, 'error' => 'No encontramos ese servidor. Escribe su dirección, por ejemplo s12.' . hncfDomain() . '.'];
+    $ref = (string)($in['server'] ?? '');
+    $node = hnodesFindByReference($ref);
+    // tokenized projects (https://<slug>.p.<domain>) are reported through the same page and reviewed in the same list
+    $project = $node ? null : hnodesReportProject($ref);
+    if (!$node && !$project) return ['ok' => false, 'status' => 404, 'error' => 'No encontramos ese servidor ni ese proyecto. Escribe su dirección, por ejemplo s12.' . hncfDomain() . ' o mi-web.p.' . hncfDomain() . '.'];
     $reason = (string)($in['reason'] ?? '');
     if (!isset(HNODES_REPORT_REASONS[$reason])) return ['ok' => false, 'status' => 400, 'error' => 'Elige el motivo de la denuncia.'];
     $details = trim(preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u', '', (string)($in['details'] ?? '')) ?? '');
@@ -405,9 +416,10 @@ function hnodesReport(array $in): array {
     if ($contact !== '' && (strlen($contact) > 254 || !filter_var($contact, FILTER_VALIDATE_EMAIL))) return ['ok' => false, 'status' => 400, 'error' => 'El correo de contacto no es válido (o déjalo vacío).'];
     $url = mb_substr(trim((string)($in['url'] ?? '')), 0, 500);
     $id = 'r' . strtolower(hnodesDraw(12));
-    hnodesPut('report:' . $id, ['id' => $id, 'node_id' => $node['id'], 'number' => (int)$node['number'], 'reason' => $reason, 'details' => $details,
+    $subject = $node ? ['node_id' => $node['id'], 'number' => (int)$node['number']] : ['kind' => 'project', 'node_id' => '', 'number' => 0, 'project_number' => (string)$project['number'], 'slug' => (string)$project['slug']];
+    hnodesPut('report:' . $id, $subject + ['id' => $id, 'reason' => $reason, 'details' => $details,
         'url' => $url, 'contact' => $contact, 'status' => 'open', 'created_at' => time(), 'created_us' => (int)(microtime(true) * 1000000)]);
-    error_log('[hnodes] abuse report ' . $id . ' about server #' . (int)$node['number'] . ' (' . $reason . ')');
+    error_log('[hnodes] abuse report ' . $id . ' about ' . ($node ? 'server #' . (int)$node['number'] : 'project ' . $project['slug']) . ' (' . $reason . ')');
     return ['ok' => true, 'status' => 200, 'id' => $id];
 }
 
@@ -427,23 +439,49 @@ function hnodesAdminReports(): array {
         return ['id' => $r['id'], 'number' => $r['number'], 'reason' => $r['reason'], 'reasonLabel' => HNODES_REPORT_REASONS[$r['reason']] ?? $r['reason'],
             'details' => $r['details'], 'url' => $r['url'], 'contact' => $r['contact'], 'status' => $r['status'], 'createdAt' => $r['created_at'],
             'resolution' => $r['resolution'] ?? '', 'server' => $n ? ['id' => $n['id'], 'name' => $n['name'], 'ownerEmail' => $n['owner_email'], 'status' => $n['status'],
-            'address' => hncfReady() ? 'https://' . hncfHostname($n) : null] : null];
+            'address' => hncfReady() ? 'https://' . hncfHostname($n) : null] : null,
+            'project' => ($r['kind'] ?? '') === 'project' ? hnodesReportProjectView((string)$r['project_number']) : null];
     }, hnodesReports());
     return ['ok' => true, 'status' => 200, 'reports' => $list, 'reasons' => HNODES_REPORT_REASONS];
 }
 
-/** resolve: suspend the server (with the reason) and close; dismiss: close without action. */
+/** The administrator's view of a reported project (null when it no longer exists). */
+function hnodesReportProjectView(string $number): ?array {
+    try {
+        require_once __DIR__ . '/constancia-projects.php';
+        $p = constanciaProjectGet(constanciaDb(), $number);
+    } catch (Throwable $e) { return null; }
+    return $p ? ['number' => $p['number'], 'slug' => $p['slug'], 'status' => $p['status'], 'address' => constanciaProjectUrl((string)$p['slug']), 'takedownReason' => (string)($p['takedown_reason'] ?? '')] : null;
+}
+
+/** resolve: suspend the server / take the project down (with the reason) and close; dismiss: close without action; restore: bring a taken-down project back (as a draft). */
 function hnodesAdminReportAction(string $rid, string $action, string $note): array {
-    if (!preg_match('/^r[a-z0-9]{12}$/', $rid) || !in_array($action, ['suspend', 'dismiss'], true)) return ['ok' => false, 'status' => 400, 'error' => 'Solicitud no válida.'];
+    if (!preg_match('/^r[a-z0-9]{12}$/', $rid) || !in_array($action, ['suspend', 'dismiss', 'restore'], true)) return ['ok' => false, 'status' => 400, 'error' => 'Solicitud no válida.'];
     $report = hnodesGet('report:' . $rid);
     if (!$report) return ['ok' => false, 'status' => 404, 'error' => 'Esa denuncia ya no existe.'];
-    if ($action === 'suspend') {
+    if (($report['kind'] ?? '') === 'project') {
+        require_once __DIR__ . '/constancia-projects.php';
+        $pdo = constanciaDb();
+        $number = (string)$report['project_number'];
+        if ($action === 'restore') {
+            if (!constanciaProjectRestore($pdo, $number)) return ['ok' => false, 'status' => 409, 'error' => 'Ese proyecto no está retirado.'];
+            error_log('[hnodes] admin restored project ' . $number);
+            return ['ok' => true, 'status' => 200];
+        }
+        if ($action === 'suspend') {
+            $reason = 'Denuncia: ' . (HNODES_REPORT_REASONS[$report['reason']] ?? $report['reason']) . ($note !== '' ? ' — ' . mb_substr($note, 0, 150) : '');
+            if (!constanciaProjectTakedown($pdo, $number, $reason)) return ['ok' => false, 'status' => 404, 'error' => 'Ese proyecto ya no existe.'];
+            error_log('[hnodes] admin took down project ' . $number);
+        }
+    } elseif ($action === 'restore') return ['ok' => false, 'status' => 400, 'error' => 'Solicitud no válida.'];
+    if ($action === 'suspend' && ($report['kind'] ?? '') !== 'project') {
         $reason = 'Denuncia: ' . (HNODES_REPORT_REASONS[$report['reason']] ?? $report['reason']) . ($note !== '' ? ' — ' . mb_substr($note, 0, 150) : '');
         $out = hnodesAdminAction($report['node_id'], 'suspend', $reason);
         if (!$out['ok'] && $out['status'] !== 404) return $out;
     }
     hnodesUpdate('report:' . $rid, static function (?array $r) use ($action, $note) {
         if (!$r) return null;
+        if ($action === 'restore') return $r;
         $r['status'] = $action === 'suspend' ? 'actioned' : 'dismissed'; $r['resolution'] = mb_substr($note, 0, 300); $r['resolved_at'] = time();
         return $r;
     });

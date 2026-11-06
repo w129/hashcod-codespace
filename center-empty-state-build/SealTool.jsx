@@ -138,7 +138,7 @@ function MyConstancias({ onClose }) {
               {item.otsReady && <a className="htk-button" href={file(item.number, 'ots')} download title={item.otsHeight ? `Confirmada en Bitcoin, bloque ${item.otsHeight}` : 'Anclaje en Bitcoin en curso (OpenTimestamps)'}>{item.otsHeight ? `Bitcoin · bloque ${item.otsHeight.toLocaleString('es')}` : 'Bitcoin (.ots)'}</a>}
               <a className="htk-button" href={item.verifyUrl.replace(/^https:\/\/[^/]+/, '')} target="_blank" rel="noreferrer">Verificar ↗</a>
               {projects.limits && (item.status === 'vigente' || projects.byNumber[item.number]) && <button type="button" className="htk-button hst-project-open" onClick={() => setProjectOf(item.number)}
-                title="Aloja los archivos de esta constancia en su propia dirección https">{projects.byNumber[item.number] ? (projects.byNumber[item.number].status === 'published' ? 'Proyecto · publicado' : 'Proyecto · borrador') : 'Publicar como proyecto'}</button>}
+                title="Aloja los archivos de esta constancia en su propia dirección https">{projects.byNumber[item.number] ? (projects.byNumber[item.number].status === 'published' ? 'Proyecto · publicado' : projects.byNumber[item.number].status === 'taken_down' ? 'Proyecto · retirado' : 'Proyecto · borrador') : 'Publicar como proyecto'}</button>}
             </div>
             <div className="hst-share" role="group" aria-label={`Compartir ${item.number}`}>
               <button type="button" className="hst-share-btn" onClick={() => copy(`${item.number}:link`, item.verifyUrl.replace(/\?.*$/, ''))}>{copied === `${item.number}:link` ? 'Enlace copiado' : copied === `${item.number}:link:fail` ? 'No se pudo copiar' : 'Copiar enlace de verificación'}</button>

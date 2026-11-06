@@ -52,6 +52,9 @@ function constanciaProjectBaseHeaders(): array {
     ];
 }
 
+/** Where anyone reports a project: the platform's /denunciar, prefilled with the project's address. */
+function constanciaProjectReportUrl(string $slug): string { return 'https://' . constanciaDomain() . '/denunciar?p=' . rawurlencode($slug); }
+
 /** One of the platform's own pages on a project origin (not found, revoked, unavailable, file index). */
 function constanciaProjectPage(int $status, string $title, string $bodyHtml, ?string $number = null): array {
     $e = fn(string $s) => htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -70,7 +73,8 @@ function constanciaProjectPage(int $status, string $title, string $bodyHtml, ?st
         . '.pa{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.pa a{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:10px;font-weight:600;font-size:14px;text-decoration:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}'
         . '.pa a.pb{background:var(--ink);color:var(--on-ink);box-shadow:none}a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}.bad{color:var(--bad)}'
         . '</style></head><body><main><div class="pc"><p class="pk">Proyecto tokenizado · Hashcod</p><h1>' . $e($title) . '</h1>' . $bodyHtml
-        . '<div class="pa">' . $verify . '<a href="' . $e($home . '/constancias') . '">Qué son las constancias</a></div></div></main></body></html>';
+        . '<div class="pa">' . $verify . '<a href="' . $e($home . '/constancias') . '">Qué son las constancias</a>'
+        . '<a href="' . $e($GLOBALS['constanciaProjectReportHref'] ?? ($home . '/denunciar')) . '">Denunciar</a></div></div></main></body></html>';
     return ['status' => $status, 'headers' => ['Content-Type' => 'text/html; charset=utf-8', 'Cache-Control' => 'no-store',
         // Our own pages need no script at all.
         'Content-Security-Policy' => "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; sandbox allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"],
@@ -99,9 +103,16 @@ function constanciaProjectResolve(PDO $pdo, string $slug, string $method, string
     if ($method !== 'GET' && $method !== 'HEAD') return $with(['status' => 405, 'headers' => ['Allow' => 'GET, HEAD, OPTIONS', 'Content-Type' => 'text/plain; charset=utf-8', 'Cache-Control' => 'no-store'], 'body' => "Método no permitido\n"]);
     $notFound = fn(?string $number = null) => $with(constanciaProjectPage(404, 'No encontrado', '<p>Aquí no hay ningún archivo con esa dirección.</p>', $number));
     if ($slug === '' || constanciaProjectSlugError($slug) !== null) return $notFound();
+    $GLOBALS['constanciaProjectReportHref'] = constanciaProjectReportUrl($slug);   // «Denunciar» on this origin's own pages
     $project = constanciaProjectBySlug($pdo, $slug);
+    if ($project && $project['status'] === 'taken_down') {
+        $base['Hashcod-Constancia'] = (string)$project['number'];
+        $base['Link'] = '<' . constanciaVerifyUrl((string)$project['number']) . '>; rel="describedby"';
+    }
+    if ($project && $project['status'] === 'taken_down') return $with(constanciaProjectPage(451, 'Retirado por el administrador', '<p>El administrador de Hashcod retiró este proyecto tras revisar una denuncia.</p>', (string)$project['number']));
     if (!$project || $project['status'] !== 'published') return $with(constanciaProjectPage(404, 'Proyecto no publicado', '<p>No hay ningún proyecto publicado con este nombre.</p>'));
     $number = (string)$project['number'];
+    $base['Hashcod-Report'] = constanciaProjectReportUrl((string)$project['slug']);
     $st = $pdo->prepare('SELECT status FROM constancias WHERE number = ?');
     $st->execute([$number]);
     $constanciaStatus = (string)$st->fetchColumn();

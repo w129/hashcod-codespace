@@ -10,7 +10,7 @@ y que quien lo visite pueda comprobar que es exactamente lo que se registró. Si
 | 1 | Diagnóstico y diseño (este documento) | **hecho** (5 nov 2026, 23:40 UTC) |
 | 2 | Backend del modo A: archivos del proyecto verificados contra la constancia, límites, cuotas, API de cuenta | **hecho** (`constancia-projects.php`, API `mine/projects`; pruebas `tests/test_constancia_projects.php` y `tests/e2e/test_constancia_projects_http.js`, todo por https) |
 | 3 | Servir el modo A desde el origen aislado `https://<proyecto>.p.hashcodcodespace.dev` | hecho: `constancia-project-serve.php`, bloque de sitio propio en Caddy, `caddy validate` en la construcción |
-| 4 | «Publicar proyecto» en «Mis constancias» | pendiente |
+| 4 | «Publicar proyecto» en «Mis constancias» | hecho: `SealProject.jsx` en «Mis constancias» |
 | 5 | Barra «Proyecto verificado HC-…» y «Ver proyecto» en `/verify` | pendiente |
 | 6 | Modo B: servidor de «Mis servidores» vinculado a la constancia | pendiente |
 | 7 | Seguridad, accesibilidad, documentación y CI | pendiente |
@@ -138,3 +138,28 @@ Alternativa de aislamiento máximo, con coste: un dominio propio solo para proye
 - Pruebas: `tests/test_constancia_project_serve.php` (39 comprobaciones) y `tests/e2e/test_constancia_projects_http.js`
   (HTTPS de extremo a extremo con el `Host` del proyecto; Chromium confirma que el script del proyecto se ejecuta con
   origen `null` y sin acceso a almacenamiento ni cookies).
+
+## «Publicar proyecto» en «Mis constancias» (paso 4)
+
+- Cada constancia vigente de la cuenta tiene un botón **«Publicar como proyecto»**. Si ya tiene proyecto, el botón
+  dice «Proyecto · publicado» o «Proyecto · borrador». Abre el panel `center-empty-state-build/SealProject.jsx`.
+- **Dirección:** se propone a partir del nombre de la obra (sin tildes ni espacios). Se valida mientras se escribe con
+  las mismas reglas que el servidor (longitud, guiones, nombres reservados) y muestra la vista previa
+  `https://<slug>.p.<dominio>`.
+- **Archivos:**
+  - Se eligen con «Elegir archivos», «Elegir carpeta» o arrastrándolos.
+  - Cada uno se comprueba **en el navegador** con SHA-512 contra lo que registra la constancia. La API devuelve
+    `committed` (ruta y SHA-512) para eso.
+  - Un archivo que no coincide **no se envía** y se explica por qué. Los que coinciden se suben uno a uno, con su
+    progreso, y el servidor los vuelve a comprobar.
+  - La lista de la constancia marca qué está subido y qué falta.
+- **Acciones:** Publicar (con al menos un archivo), Retirar publicación, y Eliminar, con una confirmación en línea que
+  recibe el foco. Al publicar aparece **«Ver proyecto ↗»**.
+- **Estados:** carga, error con mensaje del servidor, vacío, móvil sin desbordes y movimiento reducido. Se usan los
+  tokens `.htk-shell` / `.hst`. Los patrones se adaptaron de Watermelon UI (filas de subida con estado por archivo,
+  confirmación destructiva en línea) y Beautiful UI (pastilla de estado y vista previa de la URL).
+- **Pruebas:**
+  - `tests/e2e/test_constancia_projects_ui.js`: Chromium sobre HTTPS, escritorio y móvil, con una carpeta que trae un
+    archivo ajeno.
+  - `tests/e2e/test_constancia_a11y.js`: ahora audita el formulario y el panel del proyecto.
+

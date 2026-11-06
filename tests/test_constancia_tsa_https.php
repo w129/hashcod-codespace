@@ -9,6 +9,7 @@ check(constanciaTsaUrl() === 'https://timestamp.sectigo.com' && constanciaTsa2Ur
 check(constanciaTsaHttps('http://timestamp.digicert.com') === 'https://rfc3161.ai.moda', 'DigiCert over http becomes its HTTPS relay');
 check(constanciaTsaHttps('http://timestamp.sectigo.com') === 'https://timestamp.sectigo.com' && constanciaTsaHttps('HTTP://tsa.example/x') === 'https://tsa.example/x', 'any other http:// is upgraded to https://');
 check(constanciaTsaHttps('https://tsa.example/x') === 'https://tsa.example/x', 'https is kept');
+check(constanciaTsaHttps('http://127.0.0.1:9/') === 'https://127.0.0.1:9/' && constanciaTsaHttps('http://localhost/') === 'https://localhost/', 'no exception for the local machine either');
 check(constanciaTsaHttps('off') === '' && constanciaTsaHttps('') === '' && constanciaTsaHttps('ftp://x') === '', 'off / empty / other schemes disable it');
 putenv('HASHCOD_TSA_URL=http://timestamp.digicert.com'); putenv('HASHCOD_TSA2_URL=http://timestamp.sectigo.com');
 check(constanciaTsaUrl() === 'https://rfc3161.ai.moda' && constanciaTsa2Url() === 'https://timestamp.sectigo.com', 'old http values in Railway are upgraded automatically');

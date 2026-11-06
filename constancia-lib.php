@@ -68,16 +68,15 @@ function constanciaKeyId(): string {
     return preg_match('/^[A-Za-z0-9._-]{3,60}$/', $k) ? $k : 'key-2026-01';
 }
 /**
- * HTTPS only for the time-stamp authorities. A configured http:// URL is upgraded: DigiCert's endpoint does not answer
- * over https, so its tokens are fetched through https://rfc3161.ai.moda (they are still signed by DigiCert and verified
- * against the system roots, so the relay does not need to be trusted); any other host gets https://. The only
- * exception is a loopback test authority (127.0.0.1/localhost), which never leaves the machine.
+ * HTTPS only for the time-stamp authorities, without exceptions (the tests use an HTTPS authority too). A configured
+ * http:// URL is upgraded: DigiCert's endpoint does not answer over https, so its tokens are fetched through
+ * https://rfc3161.ai.moda (still signed by DigiCert and verified against the system roots, so the relay does not need
+ * to be trusted); any other host gets https://.
  */
 function constanciaTsaHttps(string $u): string {
     if (!preg_match('#^https?://#i', $u)) return '';
     if (stripos($u, 'https://') === 0) return $u;
     $host = strtolower((string)parse_url($u, PHP_URL_HOST));
-    if (in_array($host, ['127.0.0.1', 'localhost'], true)) return $u;
     if ($host === 'timestamp.digicert.com') return 'https://rfc3161.ai.moda';
     return 'https://' . substr($u, 7);
 }
@@ -318,8 +317,7 @@ function constanciaTsaStamp(string $url, string $digestHex): array {
     $ch = curl_init($url);
     curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $request, CURLOPT_RETURNTRANSFER => true,
         CURLOPT_HTTPHEADER => ['Content-Type: application/timestamp-query'], CURLOPT_CONNECTTIMEOUT => 6, CURLOPT_TIMEOUT => 20,
-        // HTTPS only; plain HTTP solely for a loopback test authority (see constanciaTsaHttps)
-        CURLOPT_PROTOCOLS => in_array(strtolower((string)parse_url($url, PHP_URL_HOST)), ['127.0.0.1', 'localhost'], true) ? CURLPROTO_HTTP | CURLPROTO_HTTPS : CURLPROTO_HTTPS,
+        CURLOPT_PROTOCOLS => CURLPROTO_HTTPS,   // HTTPS only, no exceptions
         CURLOPT_FOLLOWLOCATION => false]);
     $reply = curl_exec($ch);
     $status = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);

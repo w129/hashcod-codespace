@@ -23,8 +23,14 @@ la conexión al agente es `http/ws://127.0.0.1` porque es el propio equipo (loop
 ## Requisitos del usuario
 
 - Multipass: `winget install Canonical.Multipass` · `brew install --cask multipass` · `sudo snap install multipass`.
-- La terminal local: `cd local-agent && npm ci && node agent.js` (con `node-pty` la consola es un TTY completo; sin él, la app
-  edita la línea localmente y envía líneas completas).
+- La terminal local, con una sola línea (la pantalla de Ubuntu la muestra para su sistema; instala Node.js si falta, descarga la
+  terminal desde la plataforma, instala sus dependencias y la deja abierta en esa ventana para aprobar la conexión):
+  - Windows (PowerShell 5.1 o 7): `irm "https://hashcodcodespace.dev/servidor/terminal.ps1" | iex`
+  - Mac / Linux: `curl -fsSL "https://hashcodcodespace.dev/servidor/terminal.sh" | sh`
+
+  Queda en `%LOCALAPPDATA%\Hashcod\terminal` o `~/.hashcod/terminal`. Con `node-pty` la consola es un TTY completo; sin él, la
+  app edita la línea localmente y envía líneas completas. (Desde el repositorio también sirve `cd local-agent`, `npm ci`,
+  `node agent.js`; en Windows PowerShell 5.1 van en líneas separadas porque no acepta `&&`.)
 
 ## Diseño
 
@@ -37,4 +43,4 @@ la conexión al agente es `http/ws://127.0.0.1` porque es el propio equipo (loop
 `center-empty-state-build/UbuntuIcon.jsx`, `UbuntuTool.jsx`, `ubuntu-tool.css`, `ubuntu-app/main.js`, `ubuntu-app/ubuntu.css`,
 `build-ubuntu.cjs` (→ `apps/ubuntu/`, se compila en la imagen Docker con `npm run build`), `ubuntu-app.php`, ruta en `router.php`.
 
-Test: `node tests/e2e/test_ubuntu_tool.js` (HTTPS, agente local real, `multipass` simulado, escritorio y móvil).
+Tests: `node tests/e2e/test_terminal_install.cjs` (instalador real `curl | sh`) y `node tests/e2e/test_ubuntu_tool.js` (HTTPS, agente local real, `multipass` simulado, escritorio y móvil).

@@ -63,6 +63,7 @@ esac
       const frame = page.frameLocator('#d5UbuntuTool iframe');
       await frame.locator('.ubu-card h1:has-text("Ubuntu Server en tu equipo")').waitFor({ timeout: 20000 });
       await frame.locator('.ubu-steps code:has-text("sudo snap install multipass")').waitFor({ timeout: 10000 });
+      assert.equal(await frame.locator('.ubu-steps code').nth(1).innerText(), `curl -fsSL "${base}/servidor/terminal.sh" | sh`, 'one line opens the local terminal (no repository needed)');
       assert.equal(await frame.locator('.ubu-status').getAttribute('data-state'), 'off');
       const cardOverflow = await frame.locator('body').evaluate(b => [...b.querySelectorAll('.ubu-card *')].filter(n => n.getBoundingClientRect().right > innerWidth + 1).map(n => n.tagName));
       assert.deepEqual(cardOverflow, [], 'the setup card fits the screen');

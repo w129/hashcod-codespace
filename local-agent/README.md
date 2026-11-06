@@ -2,6 +2,13 @@
 
 Un programa pequeño que se ejecuta **en el equipo del usuario** y permite que `hashcodcodespace.dev` abra una terminal real allí (procesos reales, `git clone`, puertos propios, velocidad nativa). **La plataforma hospedada no depende de él**: sin el agente, todo sigue funcionando y la terminal es el Bash del navegador (`/apps/bash/`, v86).
 
+Instalación de una línea (sin clonar el repositorio; la plataforma sirve el agente):
+
+- Windows (PowerShell): `irm "https://hashcodcodespace.dev/servidor/terminal.ps1" | iex`
+- Mac / Linux: `curl -fsSL "https://hashcodcodespace.dev/servidor/terminal.sh" | sh`
+
+Desde el repositorio:
+
 ```bash
 cd local-agent && npm ci
 node agent.js                      # sitio permitido por defecto: https://hashcodcodespace.dev, solo en 127.0.0.1:47615

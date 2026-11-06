@@ -26,6 +26,11 @@ const INSTALL = {
   mac: 'brew install --cask multipass',
   linux: 'sudo snap install multipass',
 };
+/** One line that installs (first time) and opens the Hashcod local terminal in the user's own window; served by this platform. */
+export function agentCommand(system, origin = location.origin) {
+  return system === 'windows' ? `irm "${origin}/servidor/terminal.ps1" | iex` : `curl -fsSL "${origin}/servidor/terminal.sh" | sh`;
+}
+const AGENT = { windows: agentCommand('windows'), mac: agentCommand('mac'), linux: agentCommand('linux') };
 const THEME = { background: '#300a24', foreground: '#ffffff', cursor: '#ffffff', cursorAccent: '#300a24', selectionBackground: '#b5d5ff66',
   black: '#2e3436', red: '#cc0000', green: '#4e9a06', yellow: '#c4a000', blue: '#3465a4', magenta: '#75507b', cyan: '#06989a', white: '#d3d7cf',
   brightBlack: '#555753', brightRed: '#ef2929', brightGreen: '#8ae234', brightYellow: '#fce94f', brightBlue: '#729fcf', brightMagenta: '#ad7fa8', brightCyan: '#34e2e2', brightWhite: '#eeeeec' };
@@ -91,7 +96,8 @@ function start() {
       h('ol', { class: 'ubu-steps' },
         h('li', {}, h('b', {}, 'Instala Multipass'), ' en este equipo:', cmd(INSTALL[os]),
           h('a', { href: 'https://canonical.com/multipass/install', target: '_blank', rel: 'noopener noreferrer' }, 'Guía de instalación de Multipass ↗')),
-        h('li', {}, h('b', {}, 'Abre la terminal local de Hashcod'), ' (la misma de Hashcod Bash › «Terminal: este equipo»), en una ventana de tu equipo:', cmd('cd local-agent && npm ci && node agent.js')),
+        h('li', {}, h('b', {}, 'Abre la terminal local de Hashcod'), os === 'windows' ? ' pegando esto en una ventana de PowerShell (déjala abierta):' : ' pegando esto en una Terminal (déjala abierta):', cmd(AGENT[os]),
+          h('span', { class: 'ubu-hint' }, 'Instala Node.js si falta y la terminal local; la próxima vez basta con volver a pegarlo.')),
         h('li', {}, 'Vuelve aquí y pulsa «Buscar de nuevo». Tu equipo te preguntará si permites la conexión: responde ', h('b', {}, 's'), '.')),
       h('p', { class: 'ubu-note' }, 'Si el navegador pregunta por «acceso a la red local», acéptalo: es para hablar con la terminal de tu propio equipo (127.0.0.1).'),
       h('div', { class: 'ubu-choices' }, button('Buscar de nuevo', find, true), button('Cerrar', close)));
@@ -127,7 +133,7 @@ function start() {
         if (fresh) {
           term.write('\x1b[1;38;5;208mHashcod · Ubuntu Server 24.04 LTS\x1b[0m \x1b[2men tu equipo, con Multipass\x1b[0m\r\n');
           term.write('\x1b[2mLa primera vez se descarga la imagen de Ubuntu (unos minutos). Las siguientes, arranca en segundos.\x1b[0m\r\n\r\n');
-          session.send(launchCommand(os));
+          session.send(line === null ? launchCommand(os) : launchCommand(os).replace(/\r?\n?$/, os === 'windows' ? '\r\n' : '\n'));
         }
         term.focus();
       },

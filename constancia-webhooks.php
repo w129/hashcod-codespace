@@ -31,9 +31,9 @@ function constanciaWebhookSchema(PDO $pdo): void {
     $done[$key] = true;
 }
 
-/** Test-only escape hatch for a local receiver (never in production: needs APP_ENV=test too). */
-function constanciaWebhookTestHttp(): bool {
-    return getenv('HASHCOD_WEBHOOK_ALLOW_TEST_HTTP') === '1' && getenv('APP_ENV') === 'test';
+/** Test-only escape hatch for a local HTTPS receiver on 127.0.0.1 (never in production: needs APP_ENV=test too). HTTPS only. */
+function constanciaWebhookTestLoopback(): bool {
+    return getenv('HASHCOD_WEBHOOK_ALLOW_TEST_LOOPBACK') === '1' && getenv('APP_ENV') === 'test';
 }
 
 function constanciaWebhookPublicIp(string $ip): bool {
@@ -51,8 +51,8 @@ function constanciaWebhookTarget(string $url): array {
     $p = parse_url($url);
     $scheme = strtolower((string)($p['scheme'] ?? '')); $host = strtolower((string)($p['host'] ?? ''));
     if (isset($p['user']) || isset($p['pass'])) throw new InvalidArgumentException('La URL no puede llevar usuario ni contraseña.');
-    $test = constanciaWebhookTestHttp() && $scheme === 'http' && $host === '127.0.0.1';
-    if ($scheme !== 'https' && !$test) throw new InvalidArgumentException('Solo se permiten URL https://.');
+    if ($scheme !== 'https') throw new InvalidArgumentException('Solo se permiten URL https://.');
+    $test = constanciaWebhookTestLoopback() && $host === '127.0.0.1';
     $port = (int)($p['port'] ?? ($scheme === 'https' ? 443 : 80));
     if (!$test && $port !== 443) throw new InvalidArgumentException('Solo se permite el puerto 443.');
     if ($test) return ['url' => $url, 'host' => $host, 'port' => $port, 'ip' => '127.0.0.1'];
@@ -126,7 +126,7 @@ function constanciaWebhookSend(string $url, string $secret, string $event, strin
     $ts = time();
     $ch = curl_init($target['url']);
     $opts = [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $body, CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => false,
-        CURLOPT_CONNECTTIMEOUT => 5, CURLOPT_TIMEOUT => 10, CURLOPT_PROTOCOLS => CURLPROTO_HTTPS | (constanciaWebhookTestHttp() ? CURLPROTO_HTTP : 0),
+        CURLOPT_CONNECTTIMEOUT => 5, CURLOPT_TIMEOUT => 10, CURLOPT_PROTOCOLS => CURLPROTO_HTTPS,
         CURLOPT_RESOLVE => [$target['host'] . ':' . $target['port'] . ':' . (str_contains($target['ip'], ':') ? '[' . $target['ip'] . ']' : $target['ip'])],
         CURLOPT_HTTPHEADER => ['Content-Type: application/json', 'User-Agent: Hashcod-Webhooks/1', 'X-Hashcod-Event: ' . $event, 'X-Hashcod-Delivery: ' . $deliveryId,
             'X-Hashcod-Timestamp: ' . $ts, 'X-Hashcod-Signature: ' . constanciaWebhookSign($secret, $ts, $body)],

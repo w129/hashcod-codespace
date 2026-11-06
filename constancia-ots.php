@@ -17,8 +17,7 @@ function constanciaOtsCalendars(): array {
     $raw = trim((string)getenv('HASHCOD_OTS_CALENDARS'));
     if ($raw === 'off') return [];
     if ($raw === '') return PHP_SAPI === 'cli' ? [] : CONSTANCIA_OTS_DEFAULT_CALENDARS;
-    $test = getenv('APP_ENV') === 'test';
-    return array_values(array_filter(array_map('trim', explode(',', $raw)), fn($u) => str_starts_with($u, 'https://') || ($test && str_starts_with($u, 'http://127.0.0.1:'))));
+    return array_values(array_filter(array_map('trim', explode(',', $raw)), fn($u) => str_starts_with($u, 'https://')));   // HTTPS only, also in tests
 }
 
 function constanciaOtsSchema(PDO $pdo): void {
@@ -58,7 +57,7 @@ function constanciaOtsStamp(PDO $pdo, string $number, ?array $calendars = null):
     $answers = []; $used = [];
     foreach ($calendars as $cal) {
         $ch = curl_init(rtrim($cal, '/') . '/digest');
-        curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $digest, CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => false,
+        curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $digest, CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => false, CURLOPT_PROTOCOLS => CURLPROTO_HTTPS,
             CURLOPT_CONNECTTIMEOUT => 5, CURLOPT_TIMEOUT => 15, CURLOPT_HTTPHEADER => ['Accept: application/vnd.opentimestamps.v1', 'Content-Type: application/x-www-form-urlencoded', 'User-Agent: Hashcod-Constancias/1']]);
         $resp = curl_exec($ch); $code = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
         curl_close($ch);
@@ -188,7 +187,7 @@ function constanciaOtsUpgradeNode(array &$node, callable $fetch, int &$merged): 
 
 function constanciaOtsHttpGet(string $url): ?string {
     $ch = curl_init($url);
-    curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => false, CURLOPT_CONNECTTIMEOUT => 5, CURLOPT_TIMEOUT => 15,
+    curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => false, CURLOPT_PROTOCOLS => CURLPROTO_HTTPS, CURLOPT_CONNECTTIMEOUT => 5, CURLOPT_TIMEOUT => 15,
         CURLOPT_HTTPHEADER => ['Accept: application/vnd.opentimestamps.v1', 'User-Agent: Hashcod-Constancias/1']]);
     $body = curl_exec($ch); $code = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
     curl_close($ch);

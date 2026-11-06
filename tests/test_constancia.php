@@ -1,5 +1,6 @@
 <?php
 /** Constancias: crypto primitives, sealing against a local RFC 3161 TSA, verification, tamper detection, ledger, seal. */
+require __DIR__ . '/fixtures/https-test.php'; hcodTestTls();   // HTTPS only, also in tests
 $tmp = sys_get_temp_dir() . '/constancia_test_' . getmypid();
 mkdir($tmp, 0700, true);
 putenv('HASHCOD_SEAL_DB=' . $tmp . '/db.sqlite');
@@ -60,10 +61,10 @@ $ok = $sh("cd $tsaDir && openssl req -x509 -newkey rsa:2048 -nodes -keyout ca.ke
     . " && printf 'extendedKeyUsage=critical,timeStamping\n' > ext.cnf && openssl x509 -req -in tsa.csr -CA cacert.pem -CAkey ca.key -CAcreateserial -out tsa.crt -days 2 -extfile ext.cnf 2>/dev/null && echo 01 > tsaserial");
 file_put_contents("$tsaDir/tsa.cnf", "[ tsa ]\ndefault_tsa = t\n[ t ]\ndir = $tsaDir\nserial = \$dir/tsaserial\ncrypto_device = builtin\nsigner_cert = \$dir/tsa.crt\ncerts = \$dir/cacert.pem\nsigner_key = \$dir/tsa.key\nsigner_digest = sha256\ndefault_policy = 1.2.3.4.1\ndigests = sha256, sha512\naccuracy = secs:1\nordering = yes\ntsa_name = yes\ness_cert_id_alg = sha256\n");
 $port = random_int(20000, 40000);
-$srv = proc_open(['php', '-S', "127.0.0.1:$port", __DIR__ . '/fixtures/local-tsa.php'], [1 => ['file', '/dev/null', 'w'], 2 => ['file', '/dev/null', 'w']], $pp, null, ['TSA_DIR' => $tsaDir, 'PATH' => getenv('PATH')]);
+[$tsaUrl, $srv] = hcodHttpsServe(__DIR__ . '/fixtures/local-tsa.php', $tsaDir, ['TSA_DIR' => $tsaDir]);
 usleep(700000);
 check($ok, 'local test CA/TSA created');
-putenv("HASHCOD_TSA_URL=http://127.0.0.1:$port/");
+putenv("HASHCOD_TSA_URL=$tsaUrl/");
 
 $valid = ['holderType' => 'persona_juridica', 'holderName' => 'Acme SRL', 'taxId' => '1-31-12345-6', 'holderDid' => 'did:web:acme.example', 'assetName' => 'Modelo X', 'assetType' => 'model', 'version' => '1.0.0',
     'description' => 'Pruebas', 'aiUse' => 'assisted', 'visibility' => 'public', 'license' => 'MIT', 'declaration' => true, 'digest' => $f('asset-bytes')];
@@ -71,9 +72,9 @@ $r1 = constanciaSeal($valid);
 $r2 = constanciaSeal(['manifest' => $m, 'assetType' => 'dataset'] + $valid);
 check(preg_match('/^HC-\d{4}-000001$/', $r1['number']) && preg_match('/^HC-\d{4}-000002$/', $r2['number']), 'numbers are consecutive');
 try { constanciaSeal(['holderName' => ''] + $valid); check(false, 'invalid input is refused'); } catch (InvalidArgumentException) { check(true, 'invalid input is refused'); }
-putenv('HASHCOD_TSA_URL=http://127.0.0.1:1/');
+putenv('HASHCOD_TSA_URL=https://127.0.0.1:1/');
 try { constanciaSeal($valid); check(false, 'TSA down aborts sealing'); } catch (RuntimeException $x) { check($x->getMessage() === 'tsa_unreachable', 'TSA down aborts sealing (no server-clock fallback)'); }
-putenv("HASHCOD_TSA_URL=http://127.0.0.1:$port/");
+putenv("HASHCOD_TSA_URL=$tsaUrl/");
 $r3 = constanciaSeal($valid);
 check(str_ends_with($r3['number'], '000003'), 'a failed attempt does not burn a number');
 
@@ -178,7 +179,7 @@ foreach ([['app.example.com', 'on', 'app.example.com'], ['app.example.com', '', 
 }
 unset($_SERVER['HTTP_HOST'], $_SERVER['HTTPS']);
 
-proc_terminate($srv); proc_close($srv);
+hcodHttpsStop($srv);
 constanciaRun(['rm', '-rf', $tmp]);
 echo $failed ? "\n$failed FAILED\n" : "\nAll passed\n";
 exit($failed ? 1 : 0);

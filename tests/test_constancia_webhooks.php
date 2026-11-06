@@ -1,9 +1,10 @@
 <?php
-/** Constancia webhooks: SSRF guard, HMAC signature, delivery to a local receiver, retries with backoff, final failure. */
+/** Constancia webhooks: SSRF guard, HMAC signature, delivery to a local HTTPS receiver, retries with backoff, final failure. */
+require __DIR__ . '/fixtures/https-test.php'; hcodTestTls();   // HTTPS only, also in tests
 $tmp = sys_get_temp_dir() . '/constancia_wh_' . getmypid();
 mkdir($tmp . '/recv', 0700, true);
 putenv('HASHCOD_SEAL_DB=' . $tmp . '/db.sqlite');
-putenv('APP_ENV=test'); putenv('HASHCOD_WEBHOOK_ALLOW_TEST_HTTP=1');
+putenv('APP_ENV=test');
 putenv('L8_DATA_ENCRYPTION_KEY=' . bin2hex(random_bytes(32)));
 require __DIR__ . '/fixtures/constancia-test-db.php';
 require_once __DIR__ . '/../constancia-webhooks.php';
@@ -16,8 +17,10 @@ foreach (['http://example.com/h', 'https://127.0.0.1/h', 'https://10.0.0.5/h', '
           'https://example.com:8443/h', 'https://user:pass@example.com/h', 'ftp://example.com/h', 'https://intranet/h', 'http://127.0.0.1:9/h?x' . str_repeat('a', 600)] as $bad) {
     check(refused($bad), "refused: " . substr($bad, 0, 40));
 }
+putenv('HASHCOD_WEBHOOK_ALLOW_TEST_LOOPBACK=1');
+check(!refused('https://127.0.0.1:9/h') && refused('http://127.0.0.1:9/h'), 'the local test receiver must be HTTPS too');
 putenv('APP_ENV=production');
-check(refused('http://127.0.0.1:9/h'), 'the local test exception needs APP_ENV=test');
+check(refused('https://127.0.0.1:9/h'), 'the local test exception needs APP_ENV=test');
 putenv('APP_ENV=test');
 foreach (['198.18.0.1', '64:ff9b::a00:1', '10.1.2.3', '192.168.0.1', '172.16.5.4', '127.0.0.1', '169.254.169.254', '100.64.0.1', '0.0.0.0', '::1', 'fd00::1', 'fe80::1', '::ffff:10.0.0.1'] as $ip) check(!constanciaWebhookPublicIp($ip), "not public: $ip");
 check(constanciaWebhookPublicIp('8.8.8.8') && constanciaWebhookPublicIp('2606:4700:4700::1111'), 'public addresses accepted');
@@ -26,11 +29,9 @@ check(constanciaWebhookPublicIp('8.8.8.8') && constanciaWebhookPublicIp('2606:47
 check(constanciaWebhookSign('s3cr3t', 1700000000, '{"a":1}') === 'sha256=' . hash_hmac('sha256', '1700000000.{"a":1}', 's3cr3t'), 'signature = HMAC-SHA256(secret, "ts.body")');
 
 // --- delivery to a local receiver
-$port = random_int(41000, 45000);
-$srv = proc_open(['php', '-S', "127.0.0.1:$port", __DIR__ . '/fixtures/webhook-receiver.php'], [1 => ['file', '/dev/null', 'w'], 2 => ['file', '/dev/null', 'w']], $pp, null, ['WEBHOOK_DIR' => "$tmp/recv", 'PATH' => getenv('PATH')]);
-usleep(600000);
+[$receiverUrl, $srv] = hcodHttpsServe(__DIR__ . '/fixtures/webhook-receiver.php', __DIR__ . '/fixtures', ['WEBHOOK_DIR' => "$tmp/recv"]);
 $pdo = constanciaDb();
-[$hook, $secret] = constanciaWebhookCreate($pdo, "http://127.0.0.1:$port/hook", ['constancia.issued', 'invented']);
+[$hook, $secret] = constanciaWebhookCreate($pdo, "$receiverUrl/hook", ['constancia.issued', 'invented']);
 check($hook['events'] === ['constancia.issued'] && str_starts_with($secret, 'whsec_'), 'webhook created with known events only');
 $stored = $pdo->query('SELECT secret_enc FROM webhooks')->fetchColumn();
 check(!str_contains((string)$stored, $secret) && secretsDecrypt($stored) === $secret, 'the secret is stored encrypted');
@@ -66,7 +67,7 @@ $row = $pdo->query("SELECT * FROM webhook_deliveries WHERE payload LIKE '%000002
 check($row['state'] === 'failed' && (int)$row['attempts'] === 6, 'after 6 attempts the delivery is marked failed');
 check(constanciaWebhookDelete($pdo, $hook['id']) && !constanciaWebhookList($pdo), 'webhook deleted');
 
-proc_terminate($srv);
+hcodHttpsStop($srv);
 exec('rm -rf ' . escapeshellarg($tmp));
 echo $failed ? "\n$failed FAILED\n" : "\nAll passed\n";
 exit($failed ? 1 : 0);

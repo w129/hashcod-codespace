@@ -2,7 +2,10 @@
 // End-to-end over HTTP: admin-only sealing, account assignment, the account's own constancias, files, public verification page/API, did.json and the hcod CLI.
 const assert = require('node:assert/strict');
 const { spawn, execFileSync } = require('node:child_process');
-const fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto'), http = require('node:http');
+const fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto'), https = require('node:https');
+const { trustedTls, httpsPhp, phpTlsArgs } = require('./lib/https-front');
+const tls = trustedTls();   // HTTPS only, also in tests: every local server below is HTTPS (php-cgi behind a local HTTPS server)
+const runAsync = require('node:util').promisify(require('node:child_process').execFile);   // never *Sync towards our own servers (same process)
 const root = path.resolve(__dirname, '../..');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cst-http-'));
 const tsaDir = path.join(tmp, 'tsa'); fs.mkdirSync(tsaDir);
@@ -11,15 +14,17 @@ sh(`cd ${tsaDir} && openssl req -x509 -newkey rsa:2048 -nodes -keyout ca.key -ou
 fs.writeFileSync(path.join(tsaDir, 'tsa.cnf'), `[ tsa ]\ndefault_tsa = t\n[ t ]\ndir = ${tsaDir}\nserial = $dir/tsaserial\ncrypto_device = builtin\nsigner_cert = $dir/tsa.crt\ncerts = $dir/cacert.pem\nsigner_key = $dir/tsa.key\nsigner_digest = sha256\ndefault_policy = 1.2.3.4.1\ndigests = sha256, sha512\naccuracy = secs:1\nordering = yes\ntsa_name = yes\ness_cert_id_alg = sha256\n`);
 const tsaPort = 21000 + Math.floor(Math.random() * 5000), appPort = 27000 + Math.floor(Math.random() * 5000);
 const env = { ...process.env, TSA_DIR: tsaDir, HASHCOD_SEAL_DB: path.join(tmp, 'db.sqlite'), HASHCOD_SEAL_ED25519_SEED_B64: crypto.randomBytes(32).toString('base64'),
-  HASHCOD_TSA_URL: `http://127.0.0.1:${tsaPort}/`, HASHCOD_TSA2_URL: 'off', HASHCOD_SEAL_DOMAIN: 'hashcodcodespace.dev', HASHCOD_TSA_CA_FILE: path.join(tsaDir, 'cacert.pem'), RENDER: 'true', L8_AUTH_PEPPER: 'p'.repeat(40),
-  APP_ENV: 'test', HASHCOD_WEBHOOK_ALLOW_TEST_HTTP: '1', L8_DATA_ENCRYPTION_KEY: crypto.randomBytes(32).toString('hex') };
+  HASHCOD_TSA_URL: `https://127.0.0.1:${tsaPort}/`, HASHCOD_TSA2_URL: 'off', HASHCOD_SEAL_DOMAIN: 'hashcodcodespace.dev', HASHCOD_TSA_CA_FILE: path.join(tsaDir, 'cacert.pem'), RENDER: 'true', L8_AUTH_PEPPER: 'p'.repeat(40),
+  APP_ENV: 'test', HASHCOD_WEBHOOK_ALLOW_TEST_LOOPBACK: '1', L8_DATA_ENCRYPTION_KEY: crypto.randomBytes(32).toString('hex') };
 const otsPort = appPort + 4001;
-env.HASHCOD_OTS_CALENDARS = `http://127.0.0.1:${otsPort}`;
+env.HASHCOD_OTS_CALENDARS = `https://127.0.0.1:${otsPort}`;
 const otsState = path.join(tmp, 'ots-state'); fs.mkdirSync(otsState);
-const otsCal = spawn('php', ['-S', `127.0.0.1:${otsPort}`, path.join(root, 'tests/fixtures/ots-calendar.php')], { env: { ...env, OTS_STATE: otsState }, stdio: 'ignore' });
-const tsa = spawn('php', ['-S', `127.0.0.1:${tsaPort}`, path.join(root, 'tests/fixtures/local-tsa.php')], { env, stdio: 'ignore' });
-const app = spawn('php', ['-S', `127.0.0.1:${appPort}`, 'router.php'], { env, cwd: root, stdio: 'ignore' });
-const base = `http://127.0.0.1:${appPort}`;
+const servers = [];   // started at the top of the test: OTS calendar, TSA and the platform, all HTTPS on fixed ports
+const startServers = async () => servers.push(
+  await httpsPhp({ script: path.join(root, 'tests/fixtures/ots-calendar.php'), cwd: path.join(root, 'tests/fixtures'), env: { ...env, OTS_STATE: otsState }, tls, port: otsPort }),
+  await httpsPhp({ script: path.join(root, 'tests/fixtures/local-tsa.php'), cwd: tsaDir, env, tls, port: tsaPort }),
+  await httpsPhp({ script: path.join(root, 'router.php'), cwd: root, env, tls, port: appPort }));
+const base = `https://127.0.0.1:${appPort}`;
 // The platform's per-IP API limiter answers 429 when this test hits it fast from 127.0.0.1: wait as told and retry.
 const rawFetch = fetch;
 globalThis.fetch = async (url, opts) => {
@@ -51,6 +56,7 @@ const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1
 
 (async () => {
   try {
+    await startServers();
     for (let i = 0; i < 60; i++) { try { if ((await fetch(base + '/robots.txt')).ok) break; } catch {} await sleep(150); }
     // sealing and fabrication: administrator only (no signature, no platform period needed)
     for (const p of ['/api/constancia/status', '/api/constancia/list']) assert.equal((await call(p, {}, true, false)).status, 403, 'accounts cannot reach ' + p);
@@ -61,9 +67,9 @@ const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1
     assert(r.ok && st.ok && st.configured.issuer && st.configured.tsa, 'the admin opens the tool without a platform period or signature: ' + r.status + JSON.stringify(st));
     // integrations: signed webhooks, registered by the admin; a local receiver records what arrives
     const hooks = [];
-    const receiver = http.createServer((req, res) => { let b = ''; req.on('data', c => b += c); req.on('end', () => { hooks.push({ headers: req.headers, body: b }); res.end('ok'); }); });
+    const receiver = https.createServer({ key: tls.key, cert: tls.cert }, (req, res) => { let b = ''; req.on('data', c => b += c); req.on('end', () => { hooks.push({ headers: req.headers, body: b }); res.end('ok'); }); });
     await new Promise(r2 => receiver.listen(0, '127.0.0.1', r2));
-    const hookUrl = `http://127.0.0.1:${receiver.address().port}/hashcod`;
+    const hookUrl = `https://127.0.0.1:${receiver.address().port}/hashcod`;
     assert.equal((await call('/api/constancia/webhooks', {}, true, false)).status, 403, 'webhooks are admin-only');
     r = await call('/api/constancia/webhooks', { method: 'POST', json: { action: 'create', url: 'https://10.0.0.8/hook', events: ['constancia.issued'] } });
     assert.equal(r.status, 422, 'an internal address is refused');
@@ -137,7 +143,7 @@ const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1
     assert(pageOts.includes('Anclaje en Bitcoin en curso') && pageOts.includes(`/api/constancia/public/${sealed.number}.ots`), 'the verify page offers the pending .ots');
     // Bitcoin confirms: the cron script upgrades the proof and the page shows the block
     fs.writeFileSync(path.join(otsState, `${otsPort}.height`), '871234');
-    const upgraded = JSON.parse(execFileSync('php', ['scripts/constancia-ots-upgrade.php', '0'], { cwd: root, env, encoding: 'utf8' }));
+    const upgraded = JSON.parse((await runAsync('php', [...phpTlsArgs(tls), 'scripts/constancia-ots-upgrade.php', '0'], { cwd: root, env: { ...process.env, ...env } })).stdout);
     assert.equal(upgraded.confirmed[sealed.number], 871234, 'cron upgrade confirms the proof');
     const pageDone = await (await call(`/verify/${sealed.number}`, {}, false, false)).text();
     assert(pageDone.includes('Confirmada en Bitcoin, bloque') && pageDone.includes('mempool.space/block/871234'), 'the verify page shows the Bitcoin block');
@@ -198,13 +204,13 @@ const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1
     // CLI (after a pause: the checks above use most of the 40-requests-per-10-s API burst allowed per IP)
     await sleep(10500);
     fs.writeFileSync(path.join(tmp, 'asset.bin'), 'asset');
-    const cli = execFileSync('php', ['bin/hcod', 'verify', sealed.number, '--base', base, '--ca', path.join(tsaDir, 'cacert.pem'), '--asset', path.join(tmp, 'asset.bin')], { cwd: root, encoding: 'utf8' });
+    const cli = (await runAsync('php', [...phpTlsArgs(tls), 'bin/hcod', 'verify', sealed.number, '--base', base, '--ca', path.join(tsaDir, 'cacert.pem'), '--asset', path.join(tmp, 'asset.bin')], { cwd: root })).stdout;
     assert(cli.includes('all checks passed') && (cli.match(/ ✓ /g) || []).length === 5 && cli.includes('el archivo coincide'), 'hcod verify passes the five checks and the asset file');
     fs.writeFileSync(path.join(tmp, 'other.bin'), 'different');
     fs.writeFileSync(path.join(tmp, 'prompt.txt'), 'Escribe un poema'); fs.writeFileSync(path.join(tmp, 'wrong-prompt.txt'), 'Otro prompt');
-    const withPrompt = execFileSync('php', ['bin/hcod', 'verify', sealed.number, '--base', base, '--ca', path.join(tsaDir, 'cacert.pem'), '--prompt', path.join(tmp, 'prompt.txt')], { cwd: root, encoding: 'utf8' });
+    const withPrompt = (await runAsync('php', [...phpTlsArgs(tls), 'bin/hcod', 'verify', sealed.number, '--base', base, '--ca', path.join(tsaDir, 'cacert.pem'), '--prompt', path.join(tmp, 'prompt.txt')], { cwd: root })).stdout;
     assert(withPrompt.includes('✓ Prompt matches') && withPrompt.includes('model/tool:          Modelo <de> prueba') && withPrompt.includes('human contribution:  Edición final'), 'hcod verify prints the signed AI provenance and checks the prompt');
-    let promptFailed = false; try { execFileSync('php', ['bin/hcod', 'verify', sealed.number, '--base', base, '--prompt', path.join(tmp, 'wrong-prompt.txt')], { cwd: root, stdio: 'pipe' }); } catch (e) { promptFailed = e.status === 1; }
+    let promptFailed = false; try { await runAsync('php', [...phpTlsArgs(tls), 'bin/hcod', 'verify', sealed.number, '--base', base, '--prompt', path.join(tmp, 'wrong-prompt.txt')], { cwd: root }); } catch (e) { promptFailed = e.code === 1; }
     assert(promptFailed, 'hcod verify exits 1 when the prompt does not match');
     // batch of AI creations: per-file provenance on the verify page, in the JSON and in hcod verify --prompt
     const fileHash = text => crypto.createHash('sha512').update(text).digest('hex');
@@ -222,9 +228,9 @@ const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1
     assert(ccFiles.length === 2 && ccFiles.find(f => f.path === 'img/dos.png').digest.value === fileHash('dos') && ccFiles.find(f => f.path === 'img/dos.png').aiProvenance.generator === 'Generador <B>' && ccFiles.find(f => f.path === 'img/uno.png').aiProvenance.humanContribution === 'Recorte', 'one entry per file, each with its own signed provenance');
     await sleep(10500);   // the hcod CLI below does not retry 429: stay under the per-IP API burst limit
     fs.writeFileSync(path.join(tmp, 'prompt-dos.txt'), 'prompt dos');
-    const batchCli = execFileSync('php', ['bin/hcod', 'verify', batch.number, '--base', base, '--ca', path.join(tsaDir, 'cacert.pem'), '--prompt', path.join(tmp, 'prompt-dos.txt')], { cwd: root, encoding: 'utf8' });
+    const batchCli = (await runAsync('php', [...phpTlsArgs(tls), 'bin/hcod', 'verify', batch.number, '--base', base, '--ca', path.join(tsaDir, 'cacert.pem'), '--prompt', path.join(tmp, 'prompt-dos.txt')], { cwd: root })).stdout;
     assert(batchCli.includes('(file img/dos.png)') && batchCli.includes('AI provenance per file of the batch') && batchCli.includes('model/tool:          Generador <B>'), 'hcod verify finds which file of the batch the prompt belongs to');
-    let failed = false; try { execFileSync('php', ['bin/hcod', 'verify', sealed.number, '--base', base, '--asset', path.join(tmp, 'other.bin')], { cwd: root, stdio: 'pipe' }); } catch (e) { failed = e.status === 1; }
+    let failed = false; try { await runAsync('php', [...phpTlsArgs(tls), 'bin/hcod', 'verify', sealed.number, '--base', base, '--asset', path.join(tmp, 'other.bin')], { cwd: root }); } catch (e) { failed = e.code === 1; }
     assert(failed, 'hcod verify exits 1 when the asset does not match');
     // revoke
     r = await call('/api/constancia/revoke', { method: 'POST', json: { number: sealed.number, reason: 'prueba' } }); assert(r.ok, 'revocation accepted');
@@ -368,5 +374,5 @@ const form = { holderType: 'persona_juridica', holderName: 'Acme SRL', taxId: '1
     assert(!JSON.stringify(tjson).includes('Acme SRL'), 'no holder data in the JSON');
     console.log('Constancia HTTP: OK');
   } catch (e) { console.error(e); process.exitCode = 1; }
-  finally { tsa.kill(); app.kill(); otsCal.kill(); fs.rmSync(tmp, { recursive: true, force: true }); }
+  finally { servers.forEach(s => s.close()); fs.rmSync(tmp, { recursive: true, force: true }); setImmediate(() => process.exit(process.exitCode || 0)); }   // nothing (e.g. a webhook receiver left open on failure) keeps the run alive
 })();

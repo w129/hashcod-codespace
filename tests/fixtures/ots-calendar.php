@@ -2,7 +2,7 @@
 // Local OpenTimestamps calendar for tests.
 //   POST /digest              -> append nonce, sha256, pending attestation for this calendar (like the public ones)
 //   GET  /timestamp/<hex>     -> 404 until OTS_STATE/<port>.height exists; then sha256 + Bitcoin attestation at that height
-$uri = 'http://' . $_SERVER['HTTP_HOST'];
+$uri = 'https://' . $_SERVER['HTTP_HOST'];   // served over HTTPS (tests/e2e/lib/https-front.js)
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 if ($_SERVER['REQUEST_METHOD'] === 'GET' && preg_match('#^/timestamp/([a-f0-9]{2,256})$#', $path)) {
     $file = rtrim((string)getenv('OTS_STATE'), '/') . '/' . $_SERVER['SERVER_PORT'] . '.height';

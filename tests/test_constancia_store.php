@@ -1,5 +1,6 @@
 <?php
 /** Constancia durability: automatic issuer key + DID, and rebuilding an empty database from the off-container mirror (Storage is an in-memory array here). */
+require __DIR__ . '/fixtures/https-test.php'; hcodTestTls();   // HTTPS only, also in tests
 $tmp = sys_get_temp_dir() . '/constancia_store_' . getmypid();
 mkdir($tmp, 0700, true);
 putenv('HASHCOD_SEAL_DB=' . $tmp . '/a.sqlite');
@@ -35,10 +36,10 @@ $ok = $sh("cd $tsaDir && openssl req -x509 -newkey rsa:2048 -nodes -keyout ca.ke
     . " && printf 'extendedKeyUsage=critical,timeStamping\n' > ext.cnf && openssl x509 -req -in tsa.csr -CA cacert.pem -CAkey ca.key -CAcreateserial -out tsa.crt -days 2 -extfile ext.cnf 2>/dev/null && echo 01 > tsaserial");
 file_put_contents("$tsaDir/tsa.cnf", "[ tsa ]\ndefault_tsa = t\n[ t ]\ndir = $tsaDir\nserial = \$dir/tsaserial\ncrypto_device = builtin\nsigner_cert = \$dir/tsa.crt\ncerts = \$dir/cacert.pem\nsigner_key = \$dir/tsa.key\nsigner_digest = sha256\ndefault_policy = 1.2.3.4.1\ndigests = sha256, sha512\naccuracy = secs:1\nordering = yes\ntsa_name = yes\ness_cert_id_alg = sha256\n");
 $port = random_int(20000, 40000);
-$srv = proc_open(['php', '-S', "127.0.0.1:$port", __DIR__ . '/fixtures/local-tsa.php'], [1 => ['file', '/dev/null', 'w'], 2 => ['file', '/dev/null', 'w']], $pp, null, ['TSA_DIR' => $tsaDir, 'PATH' => getenv('PATH')]);
+[$tsaUrl, $srv] = hcodHttpsServe(__DIR__ . '/fixtures/local-tsa.php', $tsaDir, ['TSA_DIR' => $tsaDir]);
 usleep(700000);
 check($ok, 'local test CA/TSA created');
-putenv("HASHCOD_TSA_URL=http://127.0.0.1:$port/");
+putenv("HASHCOD_TSA_URL=$tsaUrl/");
 $valid = ['holderType' => 'persona_fisica', 'holderName' => 'Ana', 'assetName' => 'Modelo X', 'assetType' => 'model', 'version' => '1.0.0', 'aiUse' => 'none', 'visibility' => 'public', 'declaration' => true, 'digest' => hash('sha512', 'x')];
 $r1 = constanciaSeal($valid);
 $r2 = constanciaSeal(['assetName' => 'Dos'] + $valid);
@@ -74,7 +75,7 @@ check(constanciaMirrorCertificate($pdo3, $r3['number']) === false && in_array($r
 $GLOBALS['CONSTANCIA_MIRROR_TEST'] = $saved;
 check(constanciaMirrorCertificate($pdo3, $r3['number']) === true && constanciaPendingList() === [] && isset($GLOBALS['CONSTANCIA_MIRROR_TEST']['c/' . $r3['number'] . '.json']), 'the queue is flushed when the mirror is back');
 
-proc_terminate($srv); proc_close($srv);
+hcodHttpsStop($srv);
 constanciaRun(['rm', '-rf', $tmp]);
 echo $failed ? "\n$failed FAILED\n" : "\nAll passed\n";
 exit($failed ? 1 : 0);

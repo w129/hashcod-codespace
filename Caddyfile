@@ -11,6 +11,21 @@
 	}
 }
 
+# Proyectos tokenizados (constancia-project-serve.php): origen aislado <slug>.p.<dominio>. Bloque de sitio propio para que
+# ninguna regla estática de la plataforma (favicon, robots.txt, /components/...) responda en ese origen: todo va a PHP,
+# que sirve solo los archivos que registra la constancia. Sin cookies en ningún sentido.
+http://*.{$HASHCOD_PROJECTS_DOMAIN:p.hashcodcodespace.dev}:{$PORT:8000}, http://{$HASHCOD_PROJECTS_DOMAIN:p.hashcodcodespace.dev}:{$PORT:8000} {
+	request_header -Cookie
+	header -Set-Cookie
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8001 {
+		transport http {
+			dial_timeout 3s
+			response_header_timeout 60s
+		}
+	}
+}
+
 # Railway termina TLS en el edge. Caddy solo escucha HTTP interno en $PORT.
 http://:{$PORT:8000} {
 	# Health check: Caddy responde cuando PHP está vivo.

@@ -156,6 +156,8 @@ RUN python3 -m venv /opt/l8-minired-py \
     && rm -f /tmp/requirements-minired.txt
 
 COPY . /var/www/html
+# An invalid Caddyfile must fail the build (the running deployment stays up) instead of failing at start.
+RUN caddy validate --config /var/www/html/Caddyfile --adapter caddyfile
 
 # Go coordinates the original Ruby, Python and Rust tools on temporary documents.
 COPY --from=markdown-tools-builder /out/hashcod-markdown /var/www/html/tools/markdown-edit/bin/hashcod-markdown

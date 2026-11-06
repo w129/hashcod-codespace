@@ -8,6 +8,11 @@
  * reputation or ban record exists after migrating from Render to Railway.
  */
 
+// Tokenized projects are served from their own isolated origin (<slug>.p.<domain>): answer them before ANY platform code
+// runs, so no session, cookie or gate ever touches that origin (constancia-project-serve.php).
+require_once __DIR__ . '/constancia-project-serve.php';
+constanciaProjectHostServe();
+
 $rawUri = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 $rawUri = is_string($rawUri) ? $rawUri : '/';
 $uri = preg_replace('#^/(?:l8|l8-codespace)(?=/|$)#i', '', $rawUri);

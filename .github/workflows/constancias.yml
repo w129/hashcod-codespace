@@ -11,6 +11,8 @@ on:
       - 'components/constancia-*'
       - 'sdk/**'
       - 'router.php'
+      - 'railway-router.php'
+      - 'Caddyfile'
       - 'vpn-gate-lib.php'
       - 'center-empty-state-build/Seal*'
       - 'center-empty-state-build/seal-*'
@@ -85,7 +87,7 @@ jobs:
       - name: Constancias over HTTP (sealing, verify, manifest, PDF, requests, novedades)
         run: node tests/e2e/test_constancia_http.js
 
-      - name: Tokenized projects API over HTTPS (verified uploads, limits, publish, revoke)
+      - name: Tokenized projects over HTTPS (verified uploads, limits, publish, isolated origin, revoke)
         run: node tests/e2e/test_constancia_projects_http.js
 
       - name: Accessibility audit (public pages, account tools, admin tabs)

@@ -9,7 +9,7 @@ y que quien lo visite pueda comprobar que es exactamente lo que se registró. Si
 |---|---|---|
 | 1 | Diagnóstico y diseño (este documento) | **hecho** (5 nov 2026, 23:40 UTC) |
 | 2 | Backend del modo A: archivos del proyecto verificados contra la constancia, límites, cuotas, API de cuenta | **hecho** (`constancia-projects.php`, API `mine/projects`; pruebas `tests/test_constancia_projects.php` y `tests/e2e/test_constancia_projects_http.js`, todo por https) |
-| 3 | Servir el modo A desde el origen aislado `https://<proyecto>.p.hashcodcodespace.dev` | pendiente |
+| 3 | Servir el modo A desde el origen aislado `https://<proyecto>.p.hashcodcodespace.dev` | hecho: `constancia-project-serve.php`, bloque de sitio propio en Caddy, `caddy validate` en la construcción |
 | 4 | «Publicar proyecto» en «Mis constancias» | pendiente |
 | 5 | Barra «Proyecto verificado HC-…» y «Ver proyecto» en `/verify` | pendiente |
 | 6 | Modo B: servidor de «Mis servidores» vinculado a la constancia | pendiente |
@@ -108,3 +108,33 @@ Alternativa de aislamiento máximo, con coste: un dominio propio solo para proye
   `HASHCOD_PROJECT_MAX_BYTES` (100 MB), `HASHCOD_PROJECT_MAX_PER_ACCOUNT` (3).
 - Almacenamiento: `data_storage/constancia/projects/blobs/<sha512>`, deduplicado y sin sobrescribir; tablas `projects`
   y `project_files`.
+
+## Servir los proyectos (paso 3)
+
+- `constancia-project-serve.php` responde **antes de cualquier código de la plataforma**: lo llaman en su primera línea
+  `router.php` y `railway-router.php`. Si el `Host` no es `<slug>.p.<dominio>` (o `p.<dominio>`), sigue la plataforma
+  como siempre. Si lo es, responde y termina: ninguna sesión, cookie ni puerta de la plataforma corre en ese origen.
+- Caddy tiene un **bloque de sitio propio** para `*.p.<dominio>`. Así ninguna regla estática de la plataforma
+  (favicon, `robots.txt`, `/components/…`, archivos `.js`) responde ahí, y todo llega a PHP. El bloque quita `Cookie`
+  al entrar y `Set-Cookie` al salir. El `Dockerfile` ejecuta `caddy validate`: un Caddyfile inválido falla la
+  construcción y el despliegue que funciona sigue en pie.
+- Se sirve solo un proyecto `published` cuya constancia esté vigente. Si la constancia está revocada, responde 410 con
+  página propia. Un nombre desconocido o un borrador da 404 con página propia. Si un archivo registrado falta del
+  almacenamiento, responde 503 (nunca otros bytes).
+- Cada archivo se lee del almacén por el SHA-512 registrado, con `Content-Type` según la extensión. `/` y las carpetas
+  sirven `index.html`, y una carpeta sin barra final redirige (308). Sin `index.html`, `/` muestra la lista de
+  archivos. Soporta `ETag` (304), `Repr-Digest: sha-512`, rangos de bytes (206/416) y `GET`, `HEAD` y `OPTIONS`.
+- Cabeceras:
+  - `Content-Security-Policy: sandbox allow-scripts allow-forms allow-popups … allow-downloads`, **sin
+    `allow-same-origin`**: la página corre en un origen opaco, sin cookies ni `localStorage`, y no puede actuar como
+    parte de la plataforma. Por eso lleva `Access-Control-Allow-Origin: *`, para que sus módulos y `fetch` propios
+    funcionen.
+  - `frame-ancestors 'self' https://<dominio>`, `nosniff`, `Referrer-Policy: no-referrer`, HSTS y
+    `Permissions-Policy` sin cámara, micrófono ni ubicación.
+  - `Hashcod-Constancia: <número>` y `Link: <https://<dominio>/verify/<número>>; rel="describedby"`.
+- `/api/*` siempre da 404 en ese origen: la API de la plataforma no existe ahí, aunque lleguen cookies.
+- Limitación conocida: un proyecto que dependa de `localStorage` o de cookies propias no los tendrá (origen opaco). Es
+  el precio del aislamiento; el modo B (servidor propio) cubre esos casos.
+- Pruebas: `tests/test_constancia_project_serve.php` (39 comprobaciones) y `tests/e2e/test_constancia_projects_http.js`
+  (HTTPS de extremo a extremo con el `Host` del proyecto; Chromium confirma que el script del proyecto se ejecuta con
+  origen `null` y sin acceso a almacenamiento ni cookies).

@@ -126,6 +126,7 @@ export default function SealProject({ item, project, domain, limits, ready = tru
   const missing = project ? committed.filter(c => (c.path === null ? !project.files.length : !uploaded.has(c.path))) : [];
   const published = project?.status === 'published';
   const revoked = item.status !== 'vigente';
+  const takenDown = project?.status === 'taken_down';   // the administrator took it down after a report
 
   return <div className="hst-body hst-project" ref={root}>
     <div className="hst-actions hst-actions--start">
@@ -151,7 +152,7 @@ export default function SealProject({ item, project, domain, limits, ready = tru
     </form> : <>
       <div className="hst-project-head">
         <div>
-          <span className={`hst-badge${published ? '' : ' hst-badge--draft'}`}>{published ? 'Publicado' : 'Borrador'}</span>
+          <span className={`hst-badge${published ? '' : takenDown ? ' hst-badge--revocada' : ' hst-badge--draft'}`}>{published ? 'Publicado' : takenDown ? 'Retirado' : 'Borrador'}</span>
           <a className="hst-project-url hst-mono" href={project.url} target="_blank" rel="noreferrer" aria-label={`Ver proyecto en ${project.url} (se abre en otra pestaña)`}>{project.url.replace(/^https:\/\//, '')}</a>
         </div>
         {published && <a className="htk-button htk-button--primary" href={project.url} target="_blank" rel="noreferrer" data-autofocus>Ver proyecto ↗</a>}
@@ -168,7 +169,8 @@ export default function SealProject({ item, project, domain, limits, ready = tru
         </ul>
       </section>
 
-      {!revoked && ready && <div className={`hst-project-drop${over ? ' is-over' : ''}`}
+      {takenDown && <p className="htk-error" role="alert"><b>El administrador retiró este proyecto</b>{project.takedownReason ? ` (${project.takedownReason})` : ''}. Su dirección muestra «Retirado por el administrador». Escribe al administrador si crees que es un error.</p>}
+      {!revoked && ready && !takenDown && <div className={`hst-project-drop${over ? ' is-over' : ''}`}
         onDragOver={event => { event.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)}
         onDrop={event => { event.preventDefault(); setOver(false); addFiles(event.dataTransfer.files); }}>
         <b>Arrastra aquí los archivos del proyecto</b>
@@ -198,10 +200,10 @@ export default function SealProject({ item, project, domain, limits, ready = tru
       <div className="hst-actions hst-project-actions">
         {published
           ? <button type="button" className="htk-button" disabled={!!busy} onClick={() => act('unpublish')}>{busy === 'unpublish' ? 'Retirando…' : 'Retirar publicación'}</button>
-          : <button type="button" className="htk-button htk-button--primary" disabled={!!busy || revoked || !ready || project.files.length === 0} onClick={() => act('publish')}
+          : <button type="button" className="htk-button htk-button--primary" disabled={!!busy || revoked || !ready || takenDown || project.files.length === 0} onClick={() => act('publish')}
               title={project.files.length === 0 ? 'Sube al menos un archivo' : undefined}>{busy === 'publish' ? 'Publicando…' : 'Publicar proyecto'}</button>}
         {!confirmDelete
-          ? <button type="button" className="htk-button hst-danger" disabled={!!busy} onClick={() => setConfirmDelete(true)}>Eliminar proyecto</button>
+          ? <button type="button" className="htk-button hst-danger" disabled={!!busy || takenDown} onClick={() => setConfirmDelete(true)}>Eliminar proyecto</button>
           : <span className="hst-confirm" role="group" aria-label="Confirmar eliminación">
               <span>¿Eliminar el proyecto y su dirección? La constancia no se toca.</span>
               <button type="button" className="htk-button hst-danger hst-danger--solid" autoFocus disabled={!!busy} onClick={() => act('delete')}>{busy === 'delete' ? 'Eliminando…' : 'Sí, eliminar'}</button>

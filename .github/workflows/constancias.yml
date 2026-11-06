@@ -11,6 +11,8 @@ on:
       - 'components/constancia-*'
       - 'sdk/**'
       - 'router.php'
+      - 'hashcod-nodes-lib.php'
+      - 'hashcod-nodes-install.php'
       - 'railway-router.php'
       - 'Caddyfile'
       - 'vpn-gate-lib.php'

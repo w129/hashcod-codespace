@@ -34,6 +34,10 @@ function constanciaProjectSchema(PDO $pdo): void {
         status TEXT NOT NULL DEFAULT \'draft\', created_at BIGINT NOT NULL, updated_at BIGINT NOT NULL)');
     $pdo->exec('CREATE TABLE IF NOT EXISTS project_files (number TEXT NOT NULL, path TEXT NOT NULL, sha512 TEXT NOT NULL, size BIGINT NOT NULL,
         added_at BIGINT NOT NULL, PRIMARY KEY (number, path))');
+    // added later (step «denunciar y retirar»): why and when the administrator took a project down
+    foreach (['takedown_reason TEXT', 'taken_down_at BIGINT'] as $column) {
+        try { $pdo->exec('ALTER TABLE projects ADD COLUMN ' . $column); } catch (Throwable $e) { /* already there */ }
+    }
     $done[spl_object_id($pdo)] = true;
 }
 
@@ -176,6 +180,7 @@ function constanciaProjectOut(PDO $pdo, array $project, array $row): array {
     $missing = isset($committed['']) ? ($files ? [] : ['(el archivo de la constancia)']) : array_values(array_diff(array_keys($committed), $have));
     return ['number' => $project['number'], 'slug' => $project['slug'], 'url' => constanciaProjectUrl((string)$project['slug']), 'status' => $project['status'],
         'constanciaStatus' => $row['status'], 'files' => array_map(fn($f) => ['path' => $f['path'], 'size' => (int)$f['size']], $files),
+        'takedownReason' => $project['status'] === 'taken_down' ? (string)($project['takedown_reason'] ?? '') : null,
         'missing' => $missing, 'bytes' => array_sum(array_map(fn($f) => (int)$f['size'], $files)), 'createdAt' => (int)$project['created_at'], 'updatedAt' => (int)$project['updated_at'],
         // what the constancia registers, so the owner's browser can check each file BEFORE uploading it (path null: a single-file constancia)
         'committed' => array_map(fn($path, $sha) => ['path' => $path === '' ? null : (string)$path, 'sha512' => $sha], array_keys($committed), array_values($committed))];
@@ -240,6 +245,8 @@ function constanciaProjectAddFile(PDO $pdo, array $project, array $row, string $
 function constanciaProjectAction(PDO $pdo, array $project, array $row, string $action): ?array {
     constanciaProjectSchema($pdo);
     $now = time();
+    // a project the administrator took down stays down (and cannot be deleted to come back) until the administrator restores it
+    if (($project['status'] ?? '') === 'taken_down') throw new InvalidArgumentException('El administrador retiró este proyecto' . (!empty($project['takedown_reason']) ? ': ' . $project['takedown_reason'] : '') . '. Escribe al administrador si crees que es un error.');
     if ($action === 'publish') {
         if ($row['status'] !== 'vigente') throw new InvalidArgumentException('La constancia está revocada: el proyecto no se puede publicar.');
         if (!constanciaProjectFiles($pdo, (string)$project['number'])) throw new InvalidArgumentException('Sube al menos un archivo antes de publicar.');
@@ -274,5 +281,30 @@ function constanciaProjectPublic(PDO $pdo, string $number, string $status): ?arr
     } catch (Throwable $e) { return null; }   // no projects table yet, read-only replica…: the verification page never fails for it
     if (!$project || $project['status'] !== 'published') return null;
     return ['url' => constanciaProjectUrl((string)$project['slug']), 'slug' => (string)$project['slug']];
+}
+
+/** The project a report names: its address (https://<slug>.p.<domain>/…), its bare slug, or null. Only published or taken-down projects. */
+function constanciaProjectFindByReference(PDO $pdo, string $ref): ?array {
+    $ref = strtolower(trim($ref));
+    $domain = preg_quote(constanciaProjectsDomain(), '#');
+    if (preg_match('#^(?:https://)?([a-z0-9-]{1,63})\.' . $domain . '(?:[:/?\#]|$)#', $ref, $m)) $slug = $m[1];
+    elseif (preg_match('/^[a-z0-9-]{3,40}$/', $ref)) $slug = $ref;
+    else return null;
+    $project = constanciaProjectBySlug($pdo, $slug);
+    return $project && in_array($project['status'], ['published', 'taken_down'], true) ? $project : null;
+}
+
+/** Administrator: take a project down (with the reason the owner sees) or restore it as a draft the owner can publish again. */
+function constanciaProjectTakedown(PDO $pdo, string $number, string $reason): bool {
+    constanciaProjectSchema($pdo);
+    $st = $pdo->prepare("UPDATE projects SET status = 'taken_down', takedown_reason = ?, taken_down_at = ?, updated_at = ? WHERE number = ?");
+    $st->execute([mb_substr(trim($reason), 0, 300), time(), time(), $number]);
+    return $st->rowCount() > 0;
+}
+function constanciaProjectRestore(PDO $pdo, string $number): bool {
+    constanciaProjectSchema($pdo);
+    $st = $pdo->prepare("UPDATE projects SET status = 'draft', takedown_reason = NULL, taken_down_at = NULL, updated_at = ? WHERE number = ? AND status = 'taken_down'");
+    $st->execute([time(), $number]);
+    return $st->rowCount() > 0;
 }
 

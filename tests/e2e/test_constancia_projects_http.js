@@ -22,7 +22,7 @@ globalThis.fetch = async (url, opts) => { for (let i = 0; ; i++) { const r = awa
 const ADMIN_IP = '38.196.115.4';
 
 (async () => {
-  const servers = [];
+  const servers = [], cleanups = [];
   try {
     const tsa = await httpsPhp({ script: path.join(root, 'tests/fixtures/local-tsa.php'), cwd: tsaDir, env: { TSA_DIR: tsaDir }, tls });
     servers.push(tsa);
@@ -141,13 +141,45 @@ const ADMIN_IP = '38.196.115.4';
     assert.equal((await upload(single, 'poema.txt', 'un poema')).status, 410, 'no uploads to a revoked constancia');
     r = await api('/api/constancia/mine/projects', { json: { action: 'publish', number: single } });
     assert(r.status === 422 && (await r.json()).error.includes('revocada'), 'a revoked constancia cannot be published');
+    // reported through /denunciar's API, taken down by the administrator (451), restored as a draft
+    // the administrator's report routes answer only on the platform's own host (as tests/e2e/test_nodes_abuse.cjs calls them)
+    const adminCall = (method, p, body) => new Promise((resolve, reject) => {
+      const u = new URL(base), data = body ? JSON.stringify(body) : null;
+      const q = https.request({ hostname: u.hostname, port: u.port, path: p, method, checkServerIdentity: (_, cert) => tlsMod.checkServerIdentity(u.hostname, cert),
+        headers: { Host: 'hashcodcodespace.dev', 'X-L8-Render-CF-IP': ADMIN_IP, Cookie: gate, ...(data ? { Origin: 'https://hashcodcodespace.dev', 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(data) } : { 'Sec-Fetch-Site': 'same-origin' }) } },
+        res => { const c = []; res.on('data', d => c.push(d)); res.on('end', () => { const text = Buffer.concat(c).toString(); let json = {}; try { json = JSON.parse(text); } catch {} resolve({ status: res.statusCode, json }); }); });
+      q.on('error', reject); if (data) q.write(data); q.end();
+    });
+    r = await fetch(base + '/api/nodes/report', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: base, 'X-Requested-With': 'XMLHttpRequest' },
+      body: JSON.stringify({ server: 'https://mi-web.p.hashcodcodespace.dev/', reason: 'phishing', details: 'Pide contraseñas haciéndose pasar por un banco' }) });
+    j = await r.json();
+    assert(j.ok, 'a project is reported through the public report API: ' + JSON.stringify(j));
+    const reportId = j.id;
+    cleanups.push(() => php("require 'hashcod-nodes-lib.php'; hnodesDel('report:' . $argv[1]);", [reportId]));
+    j = (await adminCall('GET', '/api/admin/node-reports')).json;
+    const reported = (j.reports || []).find(x => x.id === reportId);
+    assert(reported && reported.project && reported.project.slug === 'mi-web', 'the administrator sees the project report: ' + JSON.stringify(j).slice(0, 600));
+    assert((await adminCall('POST', '/api/admin/node-report', { id: reportId, action: 'suspend', note: 'prueba' })).json.ok, 'the administrator takes it down');
+    v = await visit('mi-web', '/');
+    assert(v.status === 451 && v.body.includes('Retirado por el administrador') && !v.headers['set-cookie'], 'a taken-down project answers 451 with its own page');
+    r = await api('/api/constancia/mine/projects', { json: { action: 'publish', number: site } });
+    assert(r.status === 422 && (await r.json()).error.includes('retiró'), 'the owner cannot republish it');
+    j = await (await api('/api/constancia/mine/projects')).json();
+    const mineWeb = () => j.projects.find(x => x.slug === 'mi-web');
+    assert(mineWeb().status === 'taken_down' && mineWeb().takedownReason.includes('prueba'), 'the owner sees it taken down, with the reason');
+    assert((await adminCall('POST', '/api/admin/node-report', { id: reportId, action: 'restore' })).json.ok, 'the administrator restores it');
+    j = await (await api('/api/constancia/mine/projects')).json();
+    assert.equal(mineWeb().status, 'draft', 'restored as a draft');
+    r = await api('/api/constancia/mine/projects', { json: { action: 'publish', number: site } });
+    assert(r.ok, 'the owner can publish it again');
+    await new Promise(d => setTimeout(d, 10500));   // stay under the per-IP API burst limit (40 requests / 10 s)
     r = await api('/api/constancia/mine/projects', { json: { action: 'unpublish', number: site } });
     assert.equal((await r.json()).project.status, 'draft', 'unpublished');
     assert.equal((await visit('mi-web', '/')).status, 404, 'an unpublished project is no longer served');
     assert(!(await (await fetch(`${base}/verify/${site}`)).text()).includes('cv-project') && !('project' in (await (await fetch(`${base}/api/constancia/public/${site}`)).json())), 'once unpublished, the verification no longer shows it');
     r = await api('/api/constancia/mine/projects', { json: { action: 'delete', number: single } });
     assert((await r.json()).project === null, 'deleted');
-    console.log('Constancia projects (HTTPS): create, verified uploads, limits, publish, served from its isolated origin, list, revoke, unpublish, delete OK');
+    console.log('Constancia projects (HTTPS): create, verified uploads, limits, publish, served from its isolated origin, reported, taken down (451) and restored, list, revoke, unpublish, delete OK');
   } catch (e) { console.error(e); process.exitCode = 1; }
-  finally { servers.forEach(s => s.close()); fs.rmSync(tmp, { recursive: true, force: true }); }
+  finally { cleanups.forEach(f => { try { f(); } catch {} }); servers.forEach(s => s.close()); fs.rmSync(tmp, { recursive: true, force: true }); }
 })();

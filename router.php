@@ -1,5 +1,9 @@
 <?php
 // router.php — front controller PHP (HTML nativo, no Vite/React SPA)
+// Tokenized projects are served from their own isolated origin (<slug>.p.<domain>): answer them before ANY platform code
+// runs, so no session, cookie or gate ever touches that origin (constancia-project-serve.php).
+require_once __DIR__ . '/constancia-project-serve.php';
+constanciaProjectHostServe();
 require_once __DIR__ . '/security.php';
 require_once __DIR__ . '/l8-html.php';
 require_once __DIR__ . '/pqc-actions-lib.php';

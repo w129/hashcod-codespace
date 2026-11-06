@@ -5,6 +5,7 @@
 // other accounts, cross-site requests, non-Pro accounts, files that do not match, unsafe paths, revoked constancias.
 const assert = require('node:assert/strict');
 const { execFileSync } = require('node:child_process');
+const https = require('node:https'), tlsMod = require('node:tls');
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto');
 const root = path.resolve(__dirname, '../..');
 const { trustedTls, httpsPhp } = require('./lib/https-front');
@@ -49,7 +50,7 @@ const ADMIN_IP = '38.196.115.4';
     const upload = (number, filePath, bytes, opts = {}) => api(`/api/constancia/mine/projects/file?number=${number}&path=${encodeURIComponent(filePath)}`, { raw: Buffer.from(bytes), ...opts });
 
     // the admin issues two constancias to Ana: one file, and a batch (a small website)
-    const files = { 'index.html': '<!doctype html><h1>Mi obra</h1><script src="js/app.js"></script>', 'js/app.js': 'document.body.dataset.ok = "1";', 'img/logo.svg': '<svg xmlns="http://www.w3.org/2000/svg"/>' };
+    const files = { 'index.html': '<!doctype html><h1>Mi obra</h1><script src="js/app.js"></script>', 'js/app.js': 'document.body.dataset.ok = "1";', 'img/logo.svg': '<svg viewBox="0 0 1 1"/>' };
     const sealAs = async body => { const r = await fetch(base + '/api/constancia/seal', { method: 'POST', headers: { 'Content-Type': 'application/json', Cookie: gate, 'X-L8-Render-CF-IP': ADMIN_IP }, body: JSON.stringify(body) }); const j = await r.json(); assert(j.ok, 'sealed: ' + JSON.stringify(j)); return j.number; };
     const form = { holderType: 'persona_fisica', holderName: 'Ana Creadora', assetType: 'output', version: '1', aiUse: 'generated', visibility: 'public', declaration: true, ownerEmail: 'ana@example.com' };
     const single = await sealAs({ ...form, assetName: 'Poema', digest: sha('un poema') });
@@ -87,6 +88,40 @@ const ADMIN_IP = '38.196.115.4';
     // publish, list, unpublish, delete
     r = await api('/api/constancia/mine/projects', { json: { action: 'publish', number: site } });
     assert(r.ok && (await r.json()).project.status === 'published', 'published');
+    // served from its own origin https://mi-web.p.<domain>: the Host names the project, the certificate is still checked for 127.0.0.1
+    const visit = (slug, p, headers = {}) => new Promise((resolve, reject) => {
+      const u = new URL(base);
+      const q = https.request({ hostname: u.hostname, port: u.port, path: p, method: headers.method || 'GET', headers: { Host: `${slug}.p.hashcodcodespace.dev`, Cookie: ANA, ...headers },
+        checkServerIdentity: (_, cert) => tlsMod.checkServerIdentity(u.hostname, cert) }, res => { const c = []; res.on('data', d => c.push(d)); res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, body: Buffer.concat(c).toString() })); });
+      q.on('error', reject); q.end();
+    });
+    let v = await visit('mi-web', '/');
+    assert(v.status === 200 && v.body === files['index.html'] && v.headers['content-type'] === 'text/html; charset=utf-8', 'the project is served at / from its origin: ' + v.status);
+    assert(/^sandbox allow-scripts/.test(v.headers['content-security-policy']) && !v.headers['content-security-policy'].includes('allow-same-origin'), 'sandboxed, opaque origin');
+    assert(v.headers['x-content-type-options'] === 'nosniff' && v.headers['referrer-policy'] === 'no-referrer' && v.headers['hashcod-constancia'] === site && v.headers.link.includes(`https://hashcodcodespace.dev/verify/${site}`), 'isolation headers and the link to the verification');
+    assert(!v.headers['set-cookie'], 'no cookie is ever set on a project origin, even when the visitor sends the platform cookies');
+    v = await visit('mi-web', '/js/app.js');
+    assert(v.status === 200 && v.headers['content-type'] === 'text/javascript; charset=utf-8' && v.body === files['js/app.js'], 'its scripts are served as JavaScript');
+    assert.equal((await visit('mi-web', '/js/app.js', { 'If-None-Match': v.headers.etag })).status, 304, 'revalidation by the SHA-512 ETag');
+    v = await visit('mi-web', '/api/constancia/mine/projects');
+    assert(v.status === 404 && !v.body.includes('"ok"'), 'the platform API does not exist on a project origin, even with the account cookies');
+    assert.equal((await visit('nadie', '/')).status, 404, 'unknown projects: own 404');
+    // in a real browser: the project's script runs, in an opaque origin with no cookies or storage of its own. This sandbox's
+    // network refuses made-up host names, so the browser's requests to the project origin are answered with the real
+    // server's responses (fetched over HTTPS with that Host), headers included: Chromium enforces our CSP sandbox itself.
+    const { chromium } = require('playwright');
+    const browser = await chromium.launch();
+    try {
+      const page = await (await browser.newContext()).newPage();
+      await page.route('https://mi-web.p.hashcodcodespace.dev/**', async route => {
+        const res = await visit('mi-web', new URL(route.request().url()).pathname);
+        await route.fulfill({ status: res.status, headers: res.headers, body: res.body });
+      });
+      await page.goto('https://mi-web.p.hashcodcodespace.dev/');
+      await page.waitForFunction(() => document.body && document.body.dataset.ok === '1', null, { timeout: 15000 });
+      const seen = await page.evaluate(() => { let storage = 'available'; try { localStorage.length; } catch { storage = 'blocked'; } let cookie = 'available'; try { document.cookie; } catch { cookie = 'blocked'; } return { origin: window.origin, storage, cookie }; });
+      assert.deepEqual(seen, { origin: 'null', storage: 'blocked', cookie: 'blocked' }, 'the page runs sandboxed: ' + JSON.stringify(seen));
+    } finally { await browser.close(); }
     j = await (await api('/api/constancia/mine/projects')).json();
     assert(j.ok && j.projects.length === 1 && j.projects[0].slug === 'mi-web' && j.domain === 'p.hashcodcodespace.dev' && j.limits.perAccount === 3, 'listed with domain and limits');
     assert.equal((await (await api('/api/constancia/mine/projects', { cookie: OTHER })).json()).projects.length, 0, 'another account sees no projects');
@@ -102,9 +137,10 @@ const ADMIN_IP = '38.196.115.4';
     assert(r.status === 422 && (await r.json()).error.includes('revocada'), 'a revoked constancia cannot be published');
     r = await api('/api/constancia/mine/projects', { json: { action: 'unpublish', number: site } });
     assert.equal((await r.json()).project.status, 'draft', 'unpublished');
+    assert.equal((await visit('mi-web', '/')).status, 404, 'an unpublished project is no longer served');
     r = await api('/api/constancia/mine/projects', { json: { action: 'delete', number: single } });
     assert((await r.json()).project === null, 'deleted');
-    console.log('Constancia projects (HTTPS): create, verified uploads, limits, publish, list, revoke, unpublish, delete OK');
+    console.log('Constancia projects (HTTPS): create, verified uploads, limits, publish, served from its isolated origin, list, revoke, unpublish, delete OK');
   } catch (e) { console.error(e); process.exitCode = 1; }
   finally { servers.forEach(s => s.close()); fs.rmSync(tmp, { recursive: true, force: true }); }
 })();

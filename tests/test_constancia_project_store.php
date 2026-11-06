@@ -27,11 +27,24 @@ check(constanciaProjectStore() === null, 'no store configured: local disk only')
 putenv('HASHCOD_PROJECT_S3_ENDPOINT=http://127.0.0.1:9'); putenv('HASHCOD_PROJECT_S3_BUCKET=test-bucket'); putenv('HASHCOD_PROJECT_S3_KEY_ID=testkey'); putenv('HASHCOD_PROJECT_S3_SECRET=testsecret');
 check(constanciaProjectStore() === null, 'an http:// endpoint is refused (HTTPS only)');
 
+// readiness: required under Railway (several replicas) or when forced; a configured store makes it ready
+putenv('HASHCOD_PROJECT_S3_ENDPOINT'); putenv('RAILWAY_ENVIRONMENT_ID');
+check(constanciaProjectsReady(), 'outside Railway and not forced: ready with local disk');
+putenv('RAILWAY_ENVIRONMENT_ID=env-test');
+check(!constanciaProjectsReady(), 'under Railway without a shared store: not ready (no half-working uploads)');
+putenv('HASHCOD_PROJECT_REQUIRE_STORE=0');
+check(constanciaProjectsReady(), 'HASHCOD_PROJECT_REQUIRE_STORE=0: a single-replica deployment can use local disk');
+putenv('HASHCOD_PROJECT_REQUIRE_STORE'); putenv('RAILWAY_ENVIRONMENT_ID');
+putenv('HASHCOD_PROJECT_REQUIRE_STORE=1');
+check(!constanciaProjectsReady(), 'HASHCOD_PROJECT_REQUIRE_STORE=1 forces the shared store');
+
 [$url, $srv] = hcodHttpsServe(__DIR__ . '/fixtures/s3-fake.php', __DIR__ . '/fixtures', ['S3_DIR' => "$tmp/s3"]);
 try {
     putenv('HASHCOD_PROJECT_S3_ENDPOINT=' . $url);
     $store = constanciaProjectStore();
     check($store !== null && $store['region'] === 'auto' && str_starts_with($store['endpoint'], 'https://'), 'an https endpoint with bucket and keys is used');
+    check(constanciaProjectsReady(), 'with the shared store configured: ready');
+    putenv('HASHCOD_PROJECT_REQUIRE_STORE');
 
     $pdo = constanciaDb();
     $sha = fn(string $s) => hash('sha512', $s);

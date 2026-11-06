@@ -238,6 +238,12 @@ poder servirlo la otra. Con las variables `HASHCOD_PROJECT_S3_*`:
 
    Railway vuelve a desplegar solo.
 
+**Mientras no esté configurado:** bajo Railway, que tiene varias réplicas, `constanciaProjectsReady()` es falso.
+- Crear, subir y publicar responden 503 con el código `projects_not_ready` y el mensaje «La publicación de proyectos se
+  está activando en la plataforma…». Retirar y eliminar siguen funcionando.
+- El panel muestra ese aviso y desactiva esos botones, en vez de aceptar archivos que una réplica no podría servir.
+- `HASHCOD_PROJECT_REQUIRE_STORE=0` lo desactiva (despliegue de una sola réplica) y `=1` lo fuerza.
+
 ## Revisión de seguridad (paso 7)
 
 - **Origen aislado:**

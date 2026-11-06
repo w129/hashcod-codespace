@@ -354,10 +354,11 @@ function constanciaHandleApi($uri): bool {
                 $st->execute([$uid]);
                 $out = [];
                 foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $project) { $row = constanciaRowByNumber($pdo, (string)$project['number']); if ($row) $out[] = constanciaProjectOut($pdo, $project, $row); }
-                constanciaJson(['ok' => true, 'projects' => $out, 'limits' => constanciaProjectLimits(), 'domain' => constanciaProjectsDomain()]);
+                constanciaJson(['ok' => true, 'projects' => $out, 'limits' => constanciaProjectLimits(), 'domain' => constanciaProjectsDomain(), 'ready' => constanciaProjectsReady()]);
                 return true;
             }
             if (!mldsaOriginAllowed() || ($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '') === 'cross-site') { constanciaJson(['ok' => false, 'error' => 'Same-origin request required.'], 403); return true; }
+            if ($path === 'mine/projects/file' && !constanciaProjectsReady()) { constanciaJson(['ok' => false, 'code' => 'projects_not_ready', 'error' => CONSTANCIA_PROJECTS_NOT_READY], 503); return true; }
             if ($path === 'mine/projects/file') {
                 // raw bytes (application/octet-stream forces a CORS preflight cross-origin); ?number=HC-…&path=…
                 if (!str_starts_with(strtolower((string)($_SERVER['CONTENT_TYPE'] ?? '')), 'application/octet-stream')) { constanciaJson(['ok' => false, 'error' => 'Envía el archivo como application/octet-stream.'], 415); return true; }
@@ -382,6 +383,8 @@ function constanciaHandleApi($uri): bool {
             if ($body === null) { constanciaJson(['ok' => false, 'error' => 'JSON no válido.'], 400); return true; }
             $action = (string)($body['action'] ?? ''); $number = (string)($body['number'] ?? '');
             if (!preg_match('/^HC-\d{4}-\d{6}$/', $number)) { constanciaJson(['ok' => false, 'error' => 'Número de constancia no válido.'], 422); return true; }
+            // unpublish and delete always work; creating, uploading and publishing wait for the shared store
+            if (in_array($action, ['create', 'publish'], true) && !constanciaProjectsReady()) { constanciaJson(['ok' => false, 'code' => 'projects_not_ready', 'error' => CONSTANCIA_PROJECTS_NOT_READY], 503); return true; }
             try {
                 if ($action === 'create') {
                     require_once __DIR__ . '/platform-period-lib.php';

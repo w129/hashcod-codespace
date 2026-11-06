@@ -119,6 +119,7 @@ jobs:
           php tests/test_constancia_project_store.php
           php tests/test_constancia_project_reports.php
           php tests/test_constancia_project_usage.php
+          php tests/test_cloudroom.php
           php tests/test_constancia_tsa_https.php
           node tests/test_constancia_sdk.js
           php tests/test_constancia_store.php

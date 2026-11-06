@@ -1297,3 +1297,6 @@ body.hashcod-hatch-open {
 .hashcod-seal-dot { position: absolute; top: -1px; right: -1px; width: 10px; height: 10px; border-radius: 50%; background: #e5484d; box-shadow: 0 0 0 2px #fff; pointer-events: none; animation: hashcod-seal-dot 1.6s cubic-bezier(.3, 0, .2, 1) infinite; }
 @keyframes hashcod-seal-dot { 0%, 60%, 100% { transform: translateY(0); } 20% { transform: translateY(-3px); } 40% { transform: translateY(0); } 50% { transform: translateY(-1px); } }
 @media (prefers-reduced-motion: reduce) { .hashcod-seal-dot { animation: none; } }
+/* the Cloudroom button carries Cloudroom's lime on hover/focus, like its tool */
+.hashcod-cloudroom-trigger:hover, .hashcod-cloudroom-trigger:focus-visible { background: #0a0a0a; color: #bfff00; border-color: #0a0a0a; }
+

@@ -39,6 +39,8 @@ import FormsTool from './FormsTool';
 import FormsIcon from './FormsIcon';
 import ManualTool from './ManualTool';
 import ManualIcon from './ManualIcon';
+import CloudroomTool from './CloudroomTool';
+import CloudroomIcon from './CloudroomIcon';
 import SealTool from './SealTool';
 import DiagramTool from './DiagramTool';
 import AnatomyTool from './AnatomyTool';
@@ -1745,7 +1747,8 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
   const [notice, setNotice] = useState("");
   const [pdfToolOpen, setPdfToolOpen] = useState(false);
   const [formsOpen, setFormsOpen] = useState(false);
-  const [manualOpen, setManualOpen] = useState(false);   // the platform manual and its guided tour
+  const [manualOpen, setManualOpen] = useState(false);
+  const [cloudroomOpen, setCloudroomOpen] = useState(false);   // several agents in one room (Cloudroom), output to Files   // the platform manual and its guided tour
   const [sealOpen, setSealOpen] = useState(false);
   // «Novedades» dot on the seal button: only for signed-in accounts (one tiny request, privately cached 60 s);
   // «Mis constancias» keeps it in sync (hashcod:seal-unseen) when the account reads or marks its updates.
@@ -2311,6 +2314,18 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
         <SealIcon />
         {sealUnseen > 0 && <span className="hashcod-seal-dot" aria-hidden="true" />}
       </button>
+      <button
+        id="d5CloudroomTrigger"
+        className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger hashcod-cloudroom-trigger"
+        type="button"
+        aria-label="Cloudroom: sala de agentes"
+        aria-haspopup="dialog"
+        aria-expanded={cloudroomOpen ? "true" : "false"}
+        title="Cloudroom: varios agentes de IA en la misma sala"
+        onClick={() => setCloudroomOpen(true)}
+      >
+        <CloudroomIcon />
+      </button>
       <TortoiseButton />
       </div>
       <FilesExplorer files={files} loading={loadingFiles} uploading={uploading || activeTransfers.length > 0} busy={previewBusy} onPreview={previewFile} />
@@ -2338,6 +2353,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       {backendOpen && <BackendTool onClose={() => setBackendOpen(false)} />}
       {formsOpen && <FormsTool onClose={() => setFormsOpen(false)} />}
       {manualOpen && <ManualTool onClose={() => setManualOpen(false)} />}
+      {cloudroomOpen && <CloudroomTool onPublish={file => saveFiles([file])} onClose={() => setCloudroomOpen(false)} />}
       {sealOpen && <SealTool onClose={() => setSealOpen(false)} />}
       {pdfToolOpen && <PdfExtractTool onPublish={file => saveFiles([file])} onClose={() => setPdfToolOpen(false)} />}
       {hinFactoryOpen && <HinFactoryTool onClose={() => setHinFactoryOpen(false)} />}

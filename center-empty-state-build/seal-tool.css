@@ -251,3 +251,7 @@
 .hst-server-pick select:focus-visible { outline: 2px solid #202020; outline-offset: 1px; }
 @media (max-width: 600px) { .hst-server-pick > * { flex: 1 1 100%; } }
 .hst-project-pending { margin: 0; padding: 10px 12px; border: 1px solid #f2c97d; border-radius: 10px; background: #fffaf0; color: #5c3d00; }
+/* this month's visits and traffic of a project (SealProject.jsx) */
+.hst-project-usage { display: grid; gap: 6px; padding: 10px 12px; border: 1px solid var(--htk-line, #ededed); border-radius: 10px; }
+.hst-project-usage.is-over { border-color: #f1c3bf; background: #fff8f7; }
+.hst-project-usage-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }

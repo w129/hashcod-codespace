@@ -68,6 +68,7 @@ third_party/drawdb/node_modules/
 third_party/drawdb/dist/
 !/pi-workspace-build/vendor/
 /apps/bash/
+/apps/ubuntu/
 /apps/opencode/
 /apps/builder/
 /apps/builder-review/

@@ -370,6 +370,12 @@ if ($uri === '/apps/bash' || strpos($uri, '/apps/bash/') === 0) {
     if (bashAppServe($uri)) exit;
 }
 
+// Hashcod · Ubuntu (real Ubuntu Server VM on the user's own computer via Multipass + the local agent) app files (see ubuntu-app.php).
+if ($uri === '/apps/ubuntu' || strpos($uri, '/apps/ubuntu/') === 0) {
+    require_once __DIR__ . '/ubuntu-app.php';
+    if (ubuntuAppServe($uri)) exit;
+}
+
 // WordCraft (Word-style word processor compiled to WebAssembly) app files, behind any active platform period (see wordcraft-app.php).
 if ($uri === '/apps/wordcraft' || strpos($uri, '/apps/wordcraft/') === 0) {
     require_once __DIR__ . '/wordcraft-app.php';

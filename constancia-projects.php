@@ -97,7 +97,40 @@ function constanciaS3Request(array $store, string $method, string $objectKey, st
 }
 
 /** Writes a file to the shared store (when configured). Throws InvalidArgumentException with a Spanish message on failure. */
-function constanciaProjectStorePut(string $sha512, string $bytes): void {
+/**
+ * Free alternative to R2: the project files in the constancias database itself (table project_blobs), which every replica
+ * already shares when it is PostgreSQL (HASHCOD_SEAL_DATABASE_URL). Used when no S3 store is configured; capped in total by
+ * HASHCOD_PROJECT_DB_MAX_MB (default 200 MB) so the free database never fills up. HASHCOD_PROJECT_STORE=db forces it
+ * (tests), =none disables it.
+ */
+function constanciaProjectDbStore(): bool {
+    $kind = strtolower(trim(constanciaEnv('HASHCOD_PROJECT_STORE')));
+    if ($kind === 'db') return true;
+    if ($kind === 'none' || $kind === 's3') return false;
+    return constanciaProjectStore() === null && constanciaDbUrl() !== '';
+}
+function constanciaProjectDbMaxBytes(): int { return (int)max(1, (float)(constanciaEnv('HASHCOD_PROJECT_DB_MAX_MB') ?: 200) * 1048576); }
+function constanciaProjectBlobSchema(PDO $pdo): void {
+    static $done = [];
+    if (isset($done[spl_object_id($pdo)])) return;
+    $pdo->exec('CREATE TABLE IF NOT EXISTS project_blobs (sha512 TEXT PRIMARY KEY, bytes BYTEA NOT NULL, size BIGINT NOT NULL, created_at BIGINT NOT NULL)');
+    $done[spl_object_id($pdo)] = true;
+}
+
+function constanciaProjectStorePut(string $sha512, string $bytes, ?PDO $pdo = null): void {
+    if (constanciaProjectDbStore()) {
+        $pdo ??= constanciaDb();
+        constanciaProjectBlobSchema($pdo);
+        $st = $pdo->prepare('SELECT 1 FROM project_blobs WHERE sha512 = ?');
+        $st->execute([$sha512]);
+        if ($st->fetchColumn()) return;   // content-addressed: already stored
+        $used = (int)$pdo->query('SELECT COALESCE(SUM(size), 0) FROM project_blobs')->fetchColumn();
+        if ($used + strlen($bytes) > constanciaProjectDbMaxBytes()) { error_log('[projects] database store full'); throw new InvalidArgumentException('La plataforma alcanzó el espacio disponible para proyectos. Inténtalo más tarde o escribe al administrador.'); }
+        $ins = $pdo->prepare('INSERT INTO project_blobs (sha512, bytes, size, created_at) VALUES (?, ?, ?, ?) ON CONFLICT (sha512) DO NOTHING');
+        $ins->bindValue(1, $sha512); $ins->bindValue(2, $bytes, PDO::PARAM_LOB); $ins->bindValue(3, strlen($bytes), PDO::PARAM_INT); $ins->bindValue(4, time(), PDO::PARAM_INT);
+        $ins->execute();
+        return;
+    }
     $store = constanciaProjectStore();
     if (!$store) return;
     [$status] = constanciaS3Request($store, 'PUT', 'projects/' . $sha512, $bytes);
@@ -105,12 +138,22 @@ function constanciaProjectStorePut(string $sha512, string $bytes): void {
 }
 
 /** True when the file is on this replica's disk, fetching it from the shared store (and checking its SHA-512) if needed. */
-function constanciaProjectBlobEnsure(string $sha512): bool {
+function constanciaProjectBlobEnsure(string $sha512, ?PDO $pdo = null): bool {
     $blob = constanciaProjectBlobPath($sha512);
     if (is_file($blob)) return true;
-    $store = constanciaProjectStore();
-    if (!$store) return false;
-    [$status, $bytes] = constanciaS3Request($store, 'GET', 'projects/' . $sha512, '', constanciaProjectLimits()['fileBytes']);
+    if (constanciaProjectDbStore()) {
+        $pdo ??= constanciaDb();
+        constanciaProjectBlobSchema($pdo);
+        $st = $pdo->prepare('SELECT bytes FROM project_blobs WHERE sha512 = ?');
+        $st->execute([$sha512]);
+        $value = $st->fetchColumn();
+        $bytes = is_resource($value) ? (string)stream_get_contents($value) : (string)$value;   // PostgreSQL bytea comes as a stream
+        $status = $value === false ? 404 : 200;
+    } else {
+        $store = constanciaProjectStore();
+        if (!$store) return false;
+        [$status, $bytes] = constanciaS3Request($store, 'GET', 'projects/' . $sha512, '', constanciaProjectLimits()['fileBytes']);
+    }
     if ($status !== 200 || !hash_equals($sha512, hash('sha512', $bytes))) { error_log("[projects] store get refused: $status"); return false; }   // never other bytes
     $tmp = $blob . '.' . bin2hex(random_bytes(6)) . '.tmp';
     if (file_put_contents($tmp, $bytes) !== strlen($bytes) || !rename($tmp, $blob)) { @unlink($tmp); return false; }
@@ -126,7 +169,7 @@ function constanciaProjectBlobEnsure(string $sha512): bool {
 function constanciaProjectsReady(): bool {
     $flag = trim(constanciaEnv('HASHCOD_PROJECT_REQUIRE_STORE'));
     $required = $flag !== '' ? $flag === '1' : trim((string)getenv('RAILWAY_ENVIRONMENT_ID')) !== '';
-    return !$required || constanciaProjectStore() !== null;
+    return !$required || constanciaProjectStore() !== null || constanciaProjectDbStore();
 }
 const CONSTANCIA_PROJECTS_NOT_READY = 'La publicación de proyectos se está activando en la plataforma. Vuelve a intentarlo pronto: tus constancias no cambian.';
 
@@ -236,7 +279,7 @@ function constanciaProjectAddFile(PDO $pdo, array $project, array $row, string $
         $tmp = $blob . '.' . bin2hex(random_bytes(6)) . '.tmp';
         if (file_put_contents($tmp, $bytes) !== strlen($bytes) || !rename($tmp, $blob)) { @unlink($tmp); throw new RuntimeException('storage'); }
     }
-    constanciaProjectStorePut($sha, $bytes);   // every replica must be able to serve it: shared store before the record
+    constanciaProjectStorePut($sha, $bytes, $pdo);   // every replica must be able to serve it: shared store before the record
     $now = time();
     $pdo->prepare('DELETE FROM project_files WHERE number = ? AND path = ?')->execute([$project['number'], $path]);
     $pdo->prepare('INSERT INTO project_files (number, path, sha512, size, added_at) VALUES (?, ?, ?, ?, ?)')->execute([$project['number'], $path, $sha, strlen($bytes), $now]);
@@ -257,8 +300,15 @@ function constanciaProjectAction(PDO $pdo, array $project, array $row, string $a
     } elseif ($action === 'unpublish') {
         $pdo->prepare("UPDATE projects SET status = 'draft', updated_at = ? WHERE number = ?")->execute([$now, $project['number']]);
     } elseif ($action === 'delete') {   // the stored blobs are content-addressed and may be shared: only the project's records go
+        $hashes = array_column(constanciaProjectFiles($pdo, (string)$project['number']), 'sha512');
         $pdo->prepare('DELETE FROM project_files WHERE number = ?')->execute([$project['number']]);
         $pdo->prepare('DELETE FROM projects WHERE number = ?')->execute([$project['number']]);
+        // in the database store, files no other project uses are freed (its space is capped)
+        if (constanciaProjectDbStore()) {
+            constanciaProjectBlobSchema($pdo);
+            $del = $pdo->prepare('DELETE FROM project_blobs WHERE sha512 = ? AND NOT EXISTS (SELECT 1 FROM project_files WHERE project_files.sha512 = project_blobs.sha512)');
+            foreach (array_unique($hashes) as $h) $del->execute([$h]);
+        }
         return null;
     } else throw new InvalidArgumentException('Acción desconocida.');
     return constanciaProjectGet($pdo, (string)$project['number']);

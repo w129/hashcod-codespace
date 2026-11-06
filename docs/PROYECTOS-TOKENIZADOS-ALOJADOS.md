@@ -311,3 +311,25 @@ poder servirlo la otra. Con las variables `HASHCOD_PROJECT_S3_*`:
   - `tests/e2e/test_constancia_projects_http.js`: cuenta las visitas reales por HTTPS.
   - `tests/e2e/test_constancia_projects_ui.js`: el panel muestra el uso.
 
+## Almacén gratis: la propia base de datos (sin R2 ni tarjeta)
+
+Cloudflare pide tarjeta para activar R2. La alternativa gratis es guardar los archivos de los proyectos en la **misma
+base PostgreSQL de las constancias** (`HASHCOD_SEAL_DATABASE_URL`), que ya comparten todas las réplicas.
+
+- Se activa solo cuando hay PostgreSQL y no hay R2 configurado: **no hay que hacer nada**. `HASHCOD_PROJECT_STORE=db`
+  lo fuerza y `=none` lo desactiva. Si se configura R2, se usa R2.
+- Tabla `project_blobs (sha512, bytes BYTEA, size, created_at)`. Cada archivo se guarda una vez por su SHA-512. Una
+  réplica que no lo tiene lo lee, **comprueba su SHA-512** y lo guarda en su caché local; una fila alterada da 503.
+- **Tope total:** `HASHCOD_PROJECT_DB_MAX_MB`, por defecto 200 MB, para no llenar la base gratuita. Al alcanzarlo,
+  las subidas responden «La plataforma alcanzó el espacio disponible para proyectos». Al eliminar un proyecto se
+  liberan los archivos que ningún otro proyecto usa.
+- Si la base de constancias no es PostgreSQL (SQLite local, una réplica), bajo Railway la publicación sigue «se está
+  activando», como antes.
+- Pruebas en `tests/test_constancia_project_store.php`, con SQLite y, si hay `CONSTANCIA_TEST_PG`, con PostgreSQL:
+  binarios byte a byte en `bytea`, réplica sin el archivo, fila alterada, tope total y liberación al borrar. Las
+  pruebas de proyectos pasan en los dos modos.
+
+**Carpetas grandes:** el límite general de peticiones por visitante de la plataforma (40 cada 10 s) puede responder 429
+al subir muchos archivos seguidos. El panel muestra «En espera…», espera lo que indique `Retry-After` (10 s si no lo
+indica) y reintenta solo, hasta 5 veces por archivo. Crear, publicar y demás acciones reintentan hasta 2 veces.
+

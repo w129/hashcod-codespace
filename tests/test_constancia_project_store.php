@@ -31,12 +31,13 @@ check(constanciaProjectStore() === null, 'an http:// endpoint is refused (HTTPS 
 putenv('HASHCOD_PROJECT_S3_ENDPOINT'); putenv('RAILWAY_ENVIRONMENT_ID');
 check(constanciaProjectsReady(), 'outside Railway and not forced: ready with local disk');
 putenv('RAILWAY_ENVIRONMENT_ID=env-test');
-check(!constanciaProjectsReady(), 'under Railway without a shared store: not ready (no half-working uploads)');
+$pgMode = constanciaDbUrl() !== '';   // CONSTANCIA_TEST_PG: the constancias live in PostgreSQL, so the database store is on by itself
+check($pgMode ? constanciaProjectsReady() : !constanciaProjectsReady(), $pgMode ? 'under Railway with PostgreSQL: ready (the database store is shared)' : 'under Railway without a shared store: not ready (no half-working uploads)');
 putenv('HASHCOD_PROJECT_REQUIRE_STORE=0');
 check(constanciaProjectsReady(), 'HASHCOD_PROJECT_REQUIRE_STORE=0: a single-replica deployment can use local disk');
 putenv('HASHCOD_PROJECT_REQUIRE_STORE'); putenv('RAILWAY_ENVIRONMENT_ID');
 putenv('HASHCOD_PROJECT_REQUIRE_STORE=1');
-check(!constanciaProjectsReady(), 'HASHCOD_PROJECT_REQUIRE_STORE=1 forces the shared store');
+check($pgMode ? constanciaProjectsReady() : !constanciaProjectsReady(), 'HASHCOD_PROJECT_REQUIRE_STORE=1 forces a shared store (S3 or the PostgreSQL database)');
 
 [$url, $srv] = hcodHttpsServe(__DIR__ . '/fixtures/s3-fake.php', __DIR__ . '/fixtures', ['S3_DIR' => "$tmp/s3"]);
 try {
@@ -80,6 +81,48 @@ try {
     $error = '';
     try { constanciaProjectAddFile($pdo, $project, $row, 'index.html', $other); } catch (InvalidArgumentException $e) { $error = $e->getMessage(); }
     check(str_contains($error, 'almacenamiento') && constanciaProjectFiles($pdo, 'HC-2026-000001') === [], 'store refuses (bad key): the upload fails and nothing is recorded');
+
+    // ---------- the free store: the constancias database itself (no R2 account, no card) ----------
+    putenv('HASHCOD_PROJECT_S3_ENDPOINT'); putenv('HASHCOD_PROJECT_S3_KEY_ID'); putenv('HASHCOD_PROJECT_S3_SECRET'); putenv('HASHCOD_PROJECT_S3_BUCKET');
+    check($pgMode ? constanciaProjectDbStore() : !constanciaProjectDbStore(), $pgMode ? 'with PostgreSQL and no S3: the database store is used by itself' : 'without PostgreSQL nor HASHCOD_PROJECT_STORE=db: no database store');
+    putenv('RAILWAY_ENVIRONMENT_ID=env-test'); putenv('HASHCOD_PROJECT_STORE=db');
+    check(constanciaProjectDbStore() && constanciaProjectsReady(), 'with the database store, projects are ready even with several replicas');
+    $dbPage = '<!doctype html><h1>en la base de datos</h1>';
+    $pdo->prepare('UPDATE constancias SET digest = ? WHERE number = ?')->execute([$sha($dbPage), 'HC-2026-000001']);
+    $row = $pdo->query("SELECT * FROM constancias WHERE number = 'HC-2026-000001'")->fetch(PDO::FETCH_ASSOC);
+    $project = constanciaProjectGet($pdo, 'HC-2026-000001');
+    constanciaProjectAddFile($pdo, $project, $row, 'index.html', $dbPage);
+    constanciaProjectAction($pdo, constanciaProjectGet($pdo, 'HC-2026-000001'), $row, 'publish');
+    check((int)$pdo->query('SELECT COUNT(*) FROM project_blobs')->fetchColumn() === 1, 'an accepted file is written to the database');
+    unlink(constanciaProjectBlobPath($sha($dbPage)));
+    $r = constanciaProjectResolve($pdo, 'replicas', 'GET', '/');
+    check($r['status'] === 200 && file_get_contents($r['file']) === $dbPage && is_file(constanciaProjectBlobPath($sha($dbPage))), 'a replica without the file serves it from the database and caches it');
+    unlink(constanciaProjectBlobPath($sha($dbPage)));
+    $pdo->prepare('UPDATE project_blobs SET bytes = ? WHERE sha512 = ?')->execute(['<h1>alterado</h1>', $sha($dbPage)]);
+    check(constanciaProjectResolve($pdo, 'replicas', 'GET', '/')['status'] === 503, 'a tampered row is never served (503)');
+    putenv('HASHCOD_PROJECT_DB_MAX_MB=0.00001');   // ~10 bytes
+    $pdo->exec('DELETE FROM project_blobs');
+    $error = '';
+    try { constanciaProjectStorePut($sha('mucho'), str_repeat('m', 100), $pdo); } catch (InvalidArgumentException $e) { $error = $e->getMessage(); }
+    check(str_contains($error, 'espacio disponible'), 'the database store has a total cap (HASHCOD_PROJECT_DB_MAX_MB)');
+    putenv('HASHCOD_PROJECT_DB_MAX_MB');
+    constanciaProjectStorePut($sha($dbPage), $dbPage, $pdo);
+    constanciaProjectAction($pdo, constanciaProjectGet($pdo, 'HC-2026-000001'), $row, 'delete');
+    check((int)$pdo->query('SELECT COUNT(*) FROM project_blobs')->fetchColumn() === 0, 'deleting the project frees the files no other project uses');
+    // the same on PostgreSQL (bytea arrives as a stream)
+    if ($pgUrl = getenv('CONSTANCIA_TEST_PG')) {
+        $u = parse_url($pgUrl);
+        $pg = new PDO(sprintf('pgsql:host=%s;port=%d;dbname=%s', $u['host'], $u['port'] ?? 5432, ltrim($u['path'], '/')), urldecode($u['user'] ?? ''), urldecode($u['pass'] ?? ''), [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+        $bin = random_bytes(4096) . "\0\x00binario";
+        $h = hash('sha512', $bin);
+        $pg->prepare('DELETE FROM project_blobs WHERE sha512 = ?')->execute([$h]) ?: null;
+        constanciaProjectStorePut($h, $bin, $pg);
+        constanciaProjectStorePut($h, $bin, $pg);   // idempotent
+        @unlink(constanciaProjectBlobPath($h));
+        check(constanciaProjectBlobEnsure($h, $pg) && file_get_contents(constanciaProjectBlobPath($h)) === $bin, 'PostgreSQL: binary files round-trip byte for byte (bytea)');
+        $pg->prepare('DELETE FROM project_blobs WHERE sha512 = ?')->execute([$h]);
+    } else echo "  (PostgreSQL check skipped: set CONSTANCIA_TEST_PG)\n";
+    putenv('HASHCOD_PROJECT_STORE'); putenv('RAILWAY_ENVIRONMENT_ID');
 } finally {
     hcodHttpsStop($srv);
     exec('rm -rf ' . escapeshellarg($tmp));

@@ -23,9 +23,13 @@ export function slugError(slug) {
 const suggestSlug = text => String(text || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').replace(/-{2,}/g, '-').slice(0, 40).replace(/-+$/, '');
 
 async function call(json) {
-  const response = await fetch(API, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(json) }).catch(() => null);
-  const data = response ? await response.json().catch(() => ({})) : {};
-  return { status: response ? response.status : 0, data };
+  // the platform's per-visitor request limit (429) answers with Retry-After: wait and try again (at most twice more)
+  for (let attempt = 0; ; attempt++) {
+    const response = await fetch(API, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(json) }).catch(() => null);
+    if (response && response.status === 429 && attempt < 2) { await new Promise(r => setTimeout(r, Math.min(30, Math.max(2, Number(response.headers.get('Retry-After')) || 10)) * 1000)); continue; }
+    const data = response ? await response.json().catch(() => ({})) : {};
+    return { status: response ? response.status : 0, data };
+  }
 }
 
 function upload(number, path, file, onProgress) {
@@ -35,13 +39,13 @@ function upload(number, path, file, onProgress) {
     xhr.withCredentials = true;
     xhr.setRequestHeader('Content-Type', 'application/octet-stream');
     xhr.upload.onprogress = event => { if (event.lengthComputable) onProgress(event.loaded / event.total); };
-    xhr.onload = () => { let data = {}; try { data = JSON.parse(xhr.responseText); } catch { /* not JSON */ } resolve({ status: xhr.status, data }); };
+    xhr.onload = () => { let data = {}; try { data = JSON.parse(xhr.responseText); } catch { /* not JSON */ } resolve({ status: xhr.status, data, retryAfter: Number(xhr.getResponseHeader('Retry-After')) || 0 }); };
     xhr.onerror = () => resolve({ status: 0, data: {} });
     xhr.send(file);
   });
 }
 
-const STATE_TEXT = { hashing: 'Comprobando…', match: 'Coincide', uploading: 'Subiendo…', done: 'Subido', mismatch: 'No es el de la constancia', toolarge: 'Demasiado grande', error: 'Error' };
+const STATE_TEXT = { hashing: 'Comprobando…', match: 'Coincide', uploading: 'Subiendo…', waiting: 'En espera…', done: 'Subido', mismatch: 'No es el de la constancia', toolarge: 'Demasiado grande', error: 'Error' };
 
 /** One constancia's project: create it, upload its verified files, publish, unpublish, delete. */
 export default function SealProject({ item, project, domain, limits, ready = true, onBack, onChange }) {
@@ -115,7 +119,17 @@ export default function SealProject({ item, project, domain, limits, ready = tru
       taken.add(path);
       if (uploaded.get(path)) { patch(row.key, { state: 'done', path, progress: 1, error: '' }); continue; }
       patch(row.key, { state: 'uploading', path });
-      const { status, data } = await upload(item.number, path, file, p => patch(row.key, { progress: p }));
+      // a big folder can hit the platform's per-visitor request limit (429): wait as told and go on by itself
+      let status = 0, data = {};
+      for (let attempt = 0; attempt < 6; attempt++) {
+        const res = await upload(item.number, path, file, p => patch(row.key, { progress: p }));
+        ({ status, data } = res);
+        if (status !== 429 || attempt === 5 || !alive.current) break;
+        patch(row.key, { state: 'waiting', progress: 0 });
+        await new Promise(r => setTimeout(r, Math.min(30, Math.max(2, res.retryAfter || 10)) * 1000));
+        if (!alive.current) return;
+        patch(row.key, { state: 'uploading' });
+      }
       if (!alive.current) return;
       if (data.ok) { patch(row.key, { state: 'done', progress: 1 }); onChange(data.project); }
       else patch(row.key, { state: 'error', error: data.error || (status === 0 ? 'Sin conexión. Vuelve a intentarlo.' : 'No se pudo subir.') });

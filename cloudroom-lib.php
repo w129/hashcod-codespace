@@ -24,6 +24,8 @@ function cloudroomSchema(PDO $pdo): void {
     static $done = [];
     if (isset($done[spl_object_id($pdo)])) return;
     $pdo->exec('CREATE TABLE IF NOT EXISTS cloudroom_links (uid TEXT PRIMARY KEY, url TEXT NOT NULL, token_enc TEXT NOT NULL, updated_at BIGINT NOT NULL)');
+    // added later: the core published through one of the account's «Mis servidores» (https://s<n>.<domain>)
+    try { $pdo->exec('ALTER TABLE cloudroom_links ADD COLUMN node_id TEXT'); } catch (Throwable $e) { /* already there */ }
     $done[spl_object_id($pdo)] = true;
 }
 
@@ -65,22 +67,69 @@ function cloudroomCheckUrl(string $url, ?callable $resolve = null) {
     return ['url' => $url, 'host' => $host, 'port' => $port, 'ip' => $ips[0]];
 }
 
+/**
+ * The account's link. With a server of «Mis servidores» (node_id) the address is that server's https address and every call
+ * carries a short gateway session signed with the server's access key, so the core works on a PRIVATE server too (the
+ * gateway strips that cookie before the request reaches the core). The server must still belong to the account.
+ */
 function cloudroomLinkGet(PDO $pdo, string $uid): ?array {
     cloudroomSchema($pdo);
-    $st = $pdo->prepare('SELECT url, token_enc, updated_at FROM cloudroom_links WHERE uid = ?');
+    $st = $pdo->prepare('SELECT url, token_enc, updated_at, node_id FROM cloudroom_links WHERE uid = ?');
     $st->execute([$uid]);
     $row = $st->fetch(PDO::FETCH_ASSOC);
     if (!$row) return null;
     $token = secretsDecrypt((string)$row['token_enc']);
-    return $token === '' ? null : ['url' => (string)$row['url'], 'token' => $token, 'updatedAt' => (int)$row['updated_at']];
+    if ($token === '') return null;
+    $link = ['url' => (string)$row['url'], 'token' => $token, 'updatedAt' => (int)$row['updated_at'], 'nodeId' => (string)($row['node_id'] ?? '')];
+    if ($link['nodeId'] !== '') {
+        $server = cloudroomServer($uid, $link['nodeId']);
+        if (!$server) return ['url' => $link['url'], 'token' => $token, 'nodeId' => $link['nodeId'], 'missing' => true] + $link;
+        $link['url'] = $server['url']; $link['display'] = $server['display']; $link['cookie'] = $server['cookie']; $link['server'] = $server['view'];
+    }
+    return $link;
 }
 
-function cloudroomLinkSave(PDO $pdo, string $uid, string $url, string $token): void {
+function cloudroomLinkSave(PDO $pdo, string $uid, string $url, string $token, ?string $nodeId = null): void {
     cloudroomSchema($pdo);
     $enc = secretsEncrypt($token);
     if ($enc === '' || !str_starts_with($enc, 'l8e1:')) throw new RuntimeException('cloudroom_encrypt');   // never store a token in clear
     $pdo->prepare('DELETE FROM cloudroom_links WHERE uid = ?')->execute([$uid]);
-    $pdo->prepare('INSERT INTO cloudroom_links (uid, url, token_enc, updated_at) VALUES (?, ?, ?, ?)')->execute([$uid, $url, $enc, time()]);
+    $pdo->prepare('INSERT INTO cloudroom_links (uid, url, token_enc, updated_at, node_id) VALUES (?, ?, ?, ?, ?)')->execute([$uid, $url, $enc, time(), $nodeId]);
+}
+
+/** The core's default port (core/docs/api.md: 127.0.0.1:9840), which the account's server publishes. */
+const CLOUDROOM_CORE_PORT = 9840;
+
+/**
+ * One of the account's «Mis servidores» as a Cloudroom address: ['url' (where to call), 'display' (its https address),
+ * 'cookie' (a 5-minute gateway session signed with its access key), 'view'], or null when it is not the account's, is
+ * suspended, or the platform has no server addresses yet.
+ */
+function cloudroomServer(string $uid, string $nodeId): ?array {
+    require_once __DIR__ . '/hashcod-nodes-lib.php';
+    $node = hnodesValidId($nodeId) ? hnodesGet('node:' . $nodeId) : null;
+    if (!$node || !hash_equals((string)$node['owner_uid'], $uid) || $node['status'] === 'suspended' || !hncfReady()) return null;
+    $display = 'https://' . hncfHostname($node);
+    // tests only: the server's address points at a local fake core over https
+    $test = getenv('APP_ENV') === 'test' ? (string)(getenv('HASHCOD_CLOUDROOM_TEST_SERVER_URL') ?: '') : '';
+    $cookie = '';
+    if (!empty($node['access_key']) && preg_match('/^[a-f0-9]{64}$/', (string)$node['access_key'])) {
+        $payload = rtrim(strtr(base64_encode((string)json_encode(['n' => (int)$node['number'], 'u' => substr(hash('sha256', $uid), 0, 16), 'exp' => time() + 300])), '+/', '-_'), '=');
+        $cookie = '__Host-hashcod_srv=' . $payload . '.' . hash_hmac('sha256', 'session|' . $payload, hex2bin((string)$node['access_key']));
+    }
+    $view = hnodesView($node);
+    return ['url' => $test !== '' ? $test : $display, 'display' => $display, 'cookie' => $cookie,
+        'view' => ['id' => $node['id'], 'number' => (int)$node['number'], 'name' => $node['name'], 'online' => $view['online'], 'port' => (int)$node['port'], 'address' => $display]];
+}
+
+/** The account's servers, for choosing where the core runs. */
+function cloudroomServers(string $uid): array {
+    require_once __DIR__ . '/hashcod-nodes-lib.php';
+    if (!hncfReady()) return [];
+    return array_values(array_map(static function (array $n): array {
+        $v = hnodesView($n);
+        return ['id' => $n['id'], 'number' => (int)$n['number'], 'name' => $n['name'], 'online' => $v['online'], 'port' => (int)$n['port'], 'address' => 'https://' . hncfHostname($n), 'status' => $n['status']];
+    }, array_filter(hnodesForOwner($uid), static fn($n) => $n['status'] !== 'suspended')));
 }
 
 function cloudroomLinkDelete(PDO $pdo, string $uid): void {
@@ -95,6 +144,7 @@ function cloudroomCall(array $link, string $method, string $path, ?array $json =
     $out = ''; $tooBig = false;
     $ch = curl_init($check['url'] . $path);
     $headers = ['Authorization: Bearer ' . $link['token'], 'Accept: application/json'];
+    if (!empty($link['cookie'])) $headers[] = 'Cookie: ' . $link['cookie'];   // the server gateway's session (private servers)
     if ($json !== null) $headers[] = 'Content-Type: application/json';
     curl_setopt_array($ch, [CURLOPT_CUSTOMREQUEST => $method, CURLOPT_HTTPHEADER => $headers, CURLOPT_PROTOCOLS => CURLPROTO_HTTPS, CURLOPT_REDIR_PROTOCOLS => CURLPROTO_HTTPS,
         CURLOPT_FOLLOWLOCATION => false, CURLOPT_CONNECTTIMEOUT => 6, CURLOPT_TIMEOUT => 25, CURLOPT_RESOLVE => [$check['host'] . ':' . $check['port'] . ':' . $check['ip']],

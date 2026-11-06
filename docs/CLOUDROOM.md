@@ -9,6 +9,17 @@ conecta al **core de Cloudroom del propio usuario** (el servicio en Rust que los
 y publicado por https) mediante su API HTTP (`core/docs/api.md`).
 
 ## Cómo funciona
+- **Dónde corre el core: «Mis servidores» (recomendado).**
+  - **Publicarlo:** el usuario conecta el equipo donde corre Cloudroom en «Mis servidores». Así el core tiene la dirección
+    https de la plataforma `https://s<número>.hashcodcodespace.dev` (Cloudflare Tunnel), sin abrir puertos.
+  - **Elegirlo:** en la ventana de conexión elige ese servidor. Con la casilla marcada, la plataforma fija en él el puerto
+    publicado **9840** (el del core).
+  - **Servidores privados:** también funcionan. En cada llamada la plataforma firma una sesión de 5 minutos con la clave
+    de acceso del servidor (la cookie `__Host-hashcod_srv` que valida la pasarela del agente,
+    `local-agent/gateway.js`). La pasarela la retira antes de pasar la petición al core.
+  - **Persistencia:** se guarda qué servidor es (`node_id`) y su dirección se recalcula en cada llamada. Si el servidor deja
+    de ser de la cuenta o se suspende, la conexión deja de funcionar.
+  - **Alternativa:** cualquier otra dirección `https://` pública, en la pestaña «Otra dirección https».
 - **Conectar.** El usuario pega la dirección `https://` de su core y su `CLOUDROOM_TOKEN`. El servidor comprueba
   `/v1/health` con ese token y lo guarda **cifrado** (AES-256-GCM, `secrets.php`) en la tabla `cloudroom_links` de la base
   de constancias, que comparten todas las réplicas. El token nunca vuelve al navegador. «Desconectar» lo borra.
@@ -42,6 +53,8 @@ la plataforma.
 ## Pruebas
 - `tests/test_cloudroom.php` (31 comprobaciones): direcciones bloqueadas, token cifrado y llamadas reales por https al
   core falso.
-- `tests/e2e/test_cloudroom_tool.js`: Chromium por https, en escritorio y móvil.
+- `tests/e2e/test_cloudroom_tool.js`: Chromium por https, en escritorio y móvil. El core está en un servidor **privado**
+  de «Mis servidores»: el core falso exige la sesión firmada de la pasarela, y la prueba comprueba que se publica el
+  puerto 9840 y que la sala muestra la dirección `s<n>.hashcodcodespace.dev`.
   - Recorrido: token equivocado, conexión, dos agentes en la misma carpeta y respuestas.
   - Files: los archivos llegan a Files, de uno en uno; luego se comprueba cerrar y desconectar.

@@ -11,7 +11,7 @@ import SealServerLink from './SealServerLink';
 // and Beautiful UI (status pill + URL preview), on the .htk-shell / .hst tokens; Spanish copy, reduced motion respected.
 const API = '/api/constancia/mine/projects';
 const RESERVED = ['www', 'api', 'admin', 'app', 'apps', 'mail', 'static', 'cdn', 'p', 'verify', 'hashcod', 'constancias', 'status', 'docs'];
-const size = n => (n < 1024 ? `${n} B` : n < 1048576 ? `${(n / 1024).toFixed(1)} KB` : `${(n / 1048576).toFixed(1)} MB`);
+const size = n => (n < 1024 ? `${n} B` : n < 1048576 ? `${(n / 1024).toFixed(1)} KB` : n < 1e9 ? `${(n / 1048576).toFixed(1)} MB` : `${(n / 1e9).toFixed(n < 1e10 ? 1 : 0)} GB`);
 
 /** Same rules as constanciaProjectSlugError() on the server, for live feedback. */
 export function slugError(slug) {
@@ -158,6 +158,14 @@ export default function SealProject({ item, project, domain, limits, ready = tru
         {published && <a className="htk-button htk-button--primary" href={project.url} target="_blank" rel="noreferrer" data-autofocus>Ver proyecto ↗</a>}
       </div>
 
+      {project.usage && <div className={`hst-project-usage${project.usage.over ? ' is-over' : ''}`}>
+        <div className="hst-project-usage-row">
+          <span>Este mes: <b>{project.usage.hits.toLocaleString('es')} {project.usage.hits === 1 ? 'visita' : 'visitas'}</b></span>
+          <span className="htk-muted">{size(project.usage.bytes)} de {size(project.usage.limit)} de tráfico</span>
+        </div>
+        <Progress className="hst-project-progress" value={Math.min(100, Math.round(project.usage.bytes * 100 / Math.max(1, project.usage.limit)))} aria-label="Tráfico usado este mes" />
+        {project.usage.over && <small className="hst-project-error" role="alert">Alcanzó el límite de tráfico del mes: su dirección muestra un aviso hasta el día 1 del mes que viene.</small>}
+      </div>}
       <section aria-labelledby="hst-project-files-title">
         <h3 id="hst-project-files-title" className="hst-project-h">Archivos de la constancia <small className="htk-muted">{project.files.length} de {committed.length} · {size(project.bytes)} de {size(limits.projectBytes)}</small></h3>
         <ul className="hst-project-committed">

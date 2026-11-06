@@ -82,7 +82,8 @@ const shots = process.env.SEAL_SHOT_DIR || os.tmpdir();
       await slug.fill('mi-web');
       assert((await page.locator('#hst-project-url').innerText()).includes('https://mi-web.p.hashcodcodespace.dev'), 'https preview of the address');
       await page.click('.hst-project-create button[type=submit]');
-      await page.waitForSelector('.hst-project-head');
+      await page.waitForSelector('.hst-project-head', { timeout: 20000 })
+        .catch(async e => { throw new Error('after create: ' + (await page.locator('#d5SealTool').innerText().catch(() => 'no dialog')).slice(0, 500)); });
       assert.equal((await page.locator('.hst-project-committed li').allInnerTexts()).filter(t => t.includes('Falta')).length, 2, 'both registered files are listed as missing');
       assert(await page.locator('button:has-text("Publicar proyecto")').isDisabled(), 'nothing to publish before uploading');
 
@@ -92,6 +93,7 @@ const shots = process.env.SEAL_SHOT_DIR || os.tmpdir();
         .catch(async e => { throw new Error('queue: ' + JSON.stringify(await page.locator('.hst-project-queue li').allInnerTexts()) + ' — ' + e.message.split('\n')[0]); });
       assert((await page.locator('.hst-project-queue li.is-mismatch').innerText()).includes('notas.txt'), 'the file the constancia does not register is not uploaded');
       assert.equal(await page.locator('.hst-project-committed li.is-done').count(), 2, 'both registered files are now uploaded');
+      assert((await page.locator('.hst-project-usage').innerText()).includes('Este mes: 0 visitas'), 'the panel shows this month\'s visits and traffic');
       if (width === 390) {
         const overflow = await page.evaluate(() => { const box = document.querySelector('#d5SealTool'); const right = box.getBoundingClientRect().right + 1;
           return [...box.querySelectorAll('*')].filter(n => n.getBoundingClientRect().right > right).slice(0, 5).map(n => n.tagName + '.' + n.getAttribute('class')); });
@@ -117,7 +119,8 @@ const shots = process.env.SEAL_SHOT_DIR || os.tmpdir();
 
       // publish → status, link; unpublish; delete with an inline confirmation
       await page.click('button:has-text("Publicar proyecto")');
-      await page.waitForSelector('.hst-project-head .hst-badge:has-text("Publicado")');
+      await page.waitForSelector('.hst-project-head .hst-badge:has-text("Publicado")', { timeout: 20000 })
+        .catch(async e => { throw new Error('after publish: ' + (await page.locator('#d5SealTool .hst-project').innerText().catch(() => 'no panel')).slice(-500)); });
       assert.equal(await page.getAttribute('.hst-project-head a.htk-button', 'href'), 'https://mi-web.p.hashcodcodespace.dev', '«Ver proyecto ↗» opens its https address');
       assert((await page.locator('.hst-project-ok').innerText()).includes('Publicado'), 'confirmation announced');
       await page.click('button:has-text("Retirar publicación")');

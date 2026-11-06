@@ -34,6 +34,8 @@ function constanciaProjectSchema(PDO $pdo): void {
         status TEXT NOT NULL DEFAULT \'draft\', created_at BIGINT NOT NULL, updated_at BIGINT NOT NULL)');
     $pdo->exec('CREATE TABLE IF NOT EXISTS project_files (number TEXT NOT NULL, path TEXT NOT NULL, sha512 TEXT NOT NULL, size BIGINT NOT NULL,
         added_at BIGINT NOT NULL, PRIMARY KEY (number, path))');
+    // monthly traffic of each project, shared by every replica (one row per project and month)
+    $pdo->exec('CREATE TABLE IF NOT EXISTS project_usage (number TEXT NOT NULL, month TEXT NOT NULL, bytes BIGINT NOT NULL DEFAULT 0, hits BIGINT NOT NULL DEFAULT 0, PRIMARY KEY (number, month))');
     // added later (step «denunciar y retirar»): why and when the administrator took a project down
     foreach (['takedown_reason TEXT', 'taken_down_at BIGINT'] as $column) {
         try { $pdo->exec('ALTER TABLE projects ADD COLUMN ' . $column); } catch (Throwable $e) { /* already there */ }
@@ -180,6 +182,7 @@ function constanciaProjectOut(PDO $pdo, array $project, array $row): array {
     $missing = isset($committed['']) ? ($files ? [] : ['(el archivo de la constancia)']) : array_values(array_diff(array_keys($committed), $have));
     return ['number' => $project['number'], 'slug' => $project['slug'], 'url' => constanciaProjectUrl((string)$project['slug']), 'status' => $project['status'],
         'constanciaStatus' => $row['status'], 'files' => array_map(fn($f) => ['path' => $f['path'], 'size' => (int)$f['size']], $files),
+        'usage' => constanciaProjectUsage($pdo, (string)$project['number']),
         'takedownReason' => $project['status'] === 'taken_down' ? (string)($project['takedown_reason'] ?? '') : null,
         'missing' => $missing, 'bytes' => array_sum(array_map(fn($f) => (int)$f['size'], $files)), 'createdAt' => (int)$project['created_at'], 'updatedAt' => (int)$project['updated_at'],
         // what the constancia registers, so the owner's browser can check each file BEFORE uploading it (path null: a single-file constancia)
@@ -306,5 +309,42 @@ function constanciaProjectRestore(PDO $pdo, string $number): bool {
     $st = $pdo->prepare("UPDATE projects SET status = 'draft', takedown_reason = NULL, taken_down_at = NULL, updated_at = ? WHERE number = ? AND status = 'taken_down'");
     $st->execute([time(), $number]);
     return $st->rowCount() > 0;
+}
+
+/* ---------- monthly traffic per project (shared by every replica) ----------
+ * One upsert per served file into project_usage (the request already does a few indexed reads of the same database, and
+ * a per-replica cache like APCu would neither be shared by the replicas nor survive a restart). 304, HEAD and the
+ * platform's own pages are not counted. Over HASHCOD_PROJECT_MONTHLY_GB (default 5 GB) a project answers 503 until the
+ * next month, so nobody can run up the platform's bandwidth bill through one project. */
+
+function constanciaProjectMonth(?int $now = null): string { return gmdate('Y-m', $now ?? time()); }
+function constanciaProjectMonthlyBytes(): int {
+    $gb = (float)(constanciaEnv('HASHCOD_PROJECT_MONTHLY_GB') ?: 5);
+    return (int)max(1, $gb * 1000000000);
+}
+/** Seconds until the next month starts (UTC): when an over-limit project serves again. */
+function constanciaProjectSecondsToNextMonth(?int $now = null): int {
+    $now ??= time();
+    return max(1, gmmktime(0, 0, 0, (int)gmdate('n', $now) + 1, 1, (int)gmdate('Y', $now)) - $now);
+}
+
+/** ['month','bytes','hits','limit','over'] for this month. */
+function constanciaProjectUsage(PDO $pdo, string $number, ?int $now = null): array {
+    constanciaProjectSchema($pdo);
+    $month = constanciaProjectMonth($now);
+    $st = $pdo->prepare('SELECT bytes, hits FROM project_usage WHERE number = ? AND month = ?');
+    $st->execute([$number, $month]);
+    $row = $st->fetch(PDO::FETCH_ASSOC) ?: ['bytes' => 0, 'hits' => 0];
+    $limit = constanciaProjectMonthlyBytes();
+    return ['month' => $month, 'bytes' => (int)$row['bytes'], 'hits' => (int)$row['hits'], 'limit' => $limit, 'over' => (int)$row['bytes'] >= $limit];
+}
+
+/** Adds one served response: its bytes and, for a page (HTML), one visit. */
+function constanciaProjectUsageRecord(PDO $pdo, string $number, int $bytes, bool $visit, ?int $now = null): void {
+    if ($bytes <= 0 && !$visit) return;
+    constanciaProjectSchema($pdo);
+    $pdo->prepare('INSERT INTO project_usage (number, month, bytes, hits) VALUES (?, ?, ?, ?)
+        ON CONFLICT (number, month) DO UPDATE SET bytes = project_usage.bytes + excluded.bytes, hits = project_usage.hits + excluded.hits')
+        ->execute([$number, constanciaProjectMonth($now), max(0, $bytes), $visit ? 1 : 0]);
 }
 

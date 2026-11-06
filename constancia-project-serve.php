@@ -120,6 +120,12 @@ function constanciaProjectResolve(PDO $pdo, string $slug, string $method, string
     $base['Link'] = '<' . constanciaVerifyUrl($number) . '>; rel="describedby"';
     if ($constanciaStatus !== 'vigente') return $with(constanciaProjectPage(410, 'Constancia revocada', '<p class="bad">La constancia de este proyecto fue revocada, así que el proyecto ya no se publica.</p>', $number));
 
+    // over this month's traffic limit: nothing is served until the next month
+    if (constanciaProjectUsage($pdo, $number)['over']) {
+        $page = constanciaProjectPage(503, 'Límite de tráfico del mes', '<p>Este proyecto alcanzó su límite de tráfico de este mes. Vuelve a estar disponible el día 1 del mes que viene.</p>', $number);
+        $page['headers']['Retry-After'] = (string)constanciaProjectSecondsToNextMonth();
+        return $with($page);
+    }
     $path = rawurldecode($rawPath);
     if ($path === '' || $path[0] !== '/') $path = '/' . $path;
     if ($path === '/api' || str_starts_with($path, '/api/')) return $notFound($number);
@@ -148,9 +154,9 @@ function constanciaProjectResolve(PDO $pdo, string $slug, string $method, string
         if ($m[1] === '') { $start = max(0, $size - (int)$m[2]); $end = $size - 1; }
         else { $start = (int)$m[1]; $end = $m[2] === '' ? $size - 1 : min((int)$m[2], $size - 1); }
         if ($start > $end || $start >= $size) return $with(['status' => 416, 'headers' => ['Content-Range' => 'bytes */' . $size, 'Cache-Control' => 'no-store'], 'body' => '']);
-        return $with(['status' => 206, 'headers' => $headers + ['Content-Range' => "bytes $start-$end/$size", 'Content-Length' => (string)($end - $start + 1)], 'file' => $blob, 'offset' => $start, 'length' => $end - $start + 1]);
+        return $with(['status' => 206, 'headers' => $headers + ['Content-Range' => "bytes $start-$end/$size", 'Content-Length' => (string)($end - $start + 1)], 'file' => $blob, 'offset' => $start, 'length' => $end - $start + 1, 'number' => $number]);
     }
-    return $with(['status' => 200, 'headers' => $headers + ['Content-Length' => (string)$size], 'file' => $blob, 'offset' => 0, 'length' => $size]);
+    return $with(['status' => 200, 'headers' => $headers + ['Content-Length' => (string)$size], 'file' => $blob, 'offset' => 0, 'length' => $size, 'number' => $number]);
 }
 
 /** The visitor's IP: Railway's X-Real-IP as Caddy forwards it (only trusted from the local proxy), else the peer. */
@@ -197,7 +203,8 @@ function constanciaProjectHostServe(): void {
         exit;
     }
     try {
-        $r = constanciaProjectResolve(constanciaDb(), $slug, $method, is_string($rawPath) ? $rawPath : '/', (string)($_SERVER['HTTP_IF_NONE_MATCH'] ?? ''), (string)($_SERVER['HTTP_RANGE'] ?? ''));
+        $pdo = constanciaDb();
+        $r = constanciaProjectResolve($pdo, $slug, $method, is_string($rawPath) ? $rawPath : '/', (string)($_SERVER['HTTP_IF_NONE_MATCH'] ?? ''), (string)($_SERVER['HTTP_RANGE'] ?? ''));
     } catch (Throwable $e) {
         error_log('[projects] ' . $e->getMessage());
         $r = constanciaProjectPage(503, 'Servicio no disponible', '<p>No se pudo abrir el proyecto ahora mismo. Inténtalo en unos minutos.</p>');
@@ -206,6 +213,11 @@ function constanciaProjectHostServe(): void {
     header_remove();
     http_response_code($r['status']);
     foreach ($r['headers'] as $name => $value) header($name . ': ' . $value);
+    // this month's traffic: the bytes of a served file, and a visit when it is a page (counting never blocks serving)
+    if (isset($r['file'], $r['number']) && $method === 'GET') {
+        try { constanciaProjectUsageRecord($pdo, (string)$r['number'], (int)$r['length'], $r['status'] === 200 && str_starts_with((string)$r['headers']['Content-Type'], 'text/html')); }
+        catch (Throwable $e) { error_log('[projects] usage: ' . $e->getMessage()); }
+    }
     if ($method !== 'HEAD') {
         if (isset($r['file'])) {
             $fh = fopen($r['file'], 'rb');

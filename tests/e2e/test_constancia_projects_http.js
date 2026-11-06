@@ -106,6 +106,10 @@ const ADMIN_IP = '38.196.115.4';
     v = await visit('mi-web', '/api/constancia/mine/projects');
     assert(v.status === 404 && !v.body.includes('"ok"'), 'the platform API does not exist on a project origin, even with the account cookies');
     assert.equal((await visit('nadie', '/')).status, 404, 'unknown projects: own 404');
+    // this month's traffic, counted from the real visits above
+    j = await (await api('/api/constancia/mine/projects')).json();
+    const usage = j.projects.find(x => x.slug === 'mi-web').usage;
+    assert(usage.hits >= 1 && usage.bytes >= files['index.html'].length + files['js/app.js'].length && usage.limit === 5000000000 && usage.over === false, 'the owner sees this month\'s visits and traffic: ' + JSON.stringify(usage));
     // in a real browser: the project's script runs, in an opaque origin with no cookies or storage of its own. This sandbox's
     // network refuses made-up host names, so the browser's requests to the project origin are answered with the real
     // server's responses (fetched over HTTPS with that Host), headers included: Chromium enforces our CSP sandbox itself.

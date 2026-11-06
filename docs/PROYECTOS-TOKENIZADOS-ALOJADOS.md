@@ -266,8 +266,7 @@ poder servirlo la otra. Con las variables `HASHCOD_PROJECT_S3_*`:
   - Solo entre servidores y constancias del mismo dueño.
   - Solo se muestran públicamente mientras el servidor esté activo, sea público y esté dentro del plan.
   - El estado en línea se lee de su latido, sin recorrer todos los servidores en cada verificación.
-- **Pendiente para más adelante:** un tope mensual de tráfico por proyecto (hoy lo limitan el límite por IP y el
-  tamaño máximo de los archivos).
+- **Tope mensual de tráfico por proyecto:** hecho, ver «Tráfico del mes».
 
 ## Denunciar y retirar proyectos (operación, paso 2)
 
@@ -290,4 +289,25 @@ poder servirlo la otra. Con las variables `HASHCOD_PROJECT_S3_*`:
   - `tests/e2e/test_constancia_projects_http.js`: denuncia por la API pública, lista del administrador, retirar (451),
     el dueño no puede republicar, restablecer y volver a publicar.
   - Las de «Mis servidores» siguen pasando (`tests/e2e/test_nodes_abuse.cjs`, `tests/e2e/test_nodes.cjs`).
+
+## Tráfico del mes y tope por proyecto (operación, paso 3)
+
+- La tabla `project_usage (number, month, bytes, hits)` vive en la base de constancias y la comparten todas las réplicas.
+  - Cada archivo servido suma sus bytes con un único `INSERT … ON CONFLICT … DO UPDATE` sobre la fila del proyecto y
+    del mes. Si la página es HTML con respuesta 200, cuenta además una visita.
+  - Las respuestas 304, HEAD y las páginas propias de la plataforma no cuentan.
+  - Contar nunca impide servir: si la escritura falla, se registra en el log y se sirve igual.
+- **Por qué una escritura por petición y no acumular en APCu:** APCu es de cada réplica, así que con 2 réplicas
+  ninguna vería el total; y se pierde al reiniciar. La petición ya hace 2-3 lecturas indexadas de la misma base, y un
+  upsert de una sola fila cuesta del mismo orden.
+- **Tope:** `HASHCOD_PROJECT_MONTHLY_GB`, por defecto 5 GB al mes por proyecto. Al alcanzarlo, el proyecto responde 503
+  con página propia («Este proyecto alcanzó su límite de tráfico de este mes») y un `Retry-After` hasta el día 1 del mes
+  siguiente (UTC), sin servir archivos. Subir el límite lo reactiva al instante.
+- **El dueño** ve en el panel del proyecto «Este mes: N visitas · X de Y de tráfico» con una barra de uso, y un aviso si
+  alcanzó el límite. La API lo devuelve en `usage {month, bytes, hits, limit, over}`.
+- Pruebas:
+  - `tests/test_constancia_project_usage.php` (13 comprobaciones; el upsert también contra PostgreSQL si hay
+    `CONSTANCIA_TEST_PG`).
+  - `tests/e2e/test_constancia_projects_http.js`: cuenta las visitas reales por HTTPS.
+  - `tests/e2e/test_constancia_projects_ui.js`: el panel muestra el uso.
 

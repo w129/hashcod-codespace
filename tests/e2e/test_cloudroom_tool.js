@@ -14,26 +14,36 @@ const shots = process.env.CLOUDROOM_SHOT_DIR || os.tmpdir();
 (async () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cloudroom-ui-'));
   fs.mkdirSync(path.join(tmp, 'core'));
-  const servers = [];
+  const servers = [], nodeIds = [];
   let browser;
   try {
-    const core = await httpsPhp({ script: path.join(root, 'tests/fixtures/cloudroom-fake.php'), cwd: path.join(root, 'tests/fixtures'), env: { CR_DIR: path.join(tmp, 'core'), CR_TOKEN: 'tok-sala' }, tls });
+    // the core runs on one of the account's «Mis servidores» (private: the fake checks the gateway session like the real gateway)
+    const serverKey = crypto.randomBytes(32).toString('hex');
+    const core = await httpsPhp({ script: path.join(root, 'tests/fixtures/cloudroom-fake.php'), cwd: path.join(root, 'tests/fixtures'), env: { CR_DIR: path.join(tmp, 'core'), CR_TOKEN: 'tok-sala', CR_SERVER_KEY: serverKey, CR_SERVER_NUMBER: '9701' }, tls });
     servers.push(core);
     const env = { HASHCOD_SEAL_DB: path.join(tmp, 'db.sqlite'), HASHCOD_SEAL_DATA_DIR: path.join(tmp, 'data'), HASHCOD_SEAL_DOMAIN: 'hashcodcodespace.dev', RENDER: 'true', L8_AUTH_PEPPER: 'p'.repeat(40),
-      APP_ENV: 'test', HASHCOD_CLOUDROOM_ALLOW_TEST_LOOPBACK: '1', L8_DATA_ENCRYPTION_KEY: crypto.randomBytes(32).toString('hex'), HASHCOD_OTS_CALENDARS: 'off' };
+      APP_ENV: 'test', HASHCOD_CLOUDROOM_ALLOW_TEST_LOOPBACK: '1', L8_DATA_ENCRYPTION_KEY: crypto.randomBytes(32).toString('hex'), HASHCOD_OTS_CALENDARS: 'off',
+      // «Mis servidores» addresses active; the server's https address reaches the local fake core
+      CLOUDFLARE_API_TOKEN: 'test-token', CLOUDFLARE_ACCOUNT_ID: 'a'.repeat(32), CLOUDFLARE_ZONE_ID: 'b'.repeat(32), HASHCOD_STATE_DATABASE_URL: '', HASHCOD_CLOUDROOM_TEST_SERVER_URL: core.url };
     const app = await httpsPhp({ script: path.join(root, 'router.php'), cwd: root, env, tls });
     servers.push(app);
     const base = app.url, host = base.replace('https://', '');
     assert(base.startsWith('https://') && core.url.startsWith('https://'), 'HTTPS only, the core too');
     const seal = o => execFileSync('php', ['-r', "require 'mldsa-access.php'; echo mldsaSeal(json_decode($argv[1],true));", JSON.stringify(o)], { cwd: root, encoding: 'utf8', env: { ...process.env, ...env } }).trim();
     const exp = Math.floor(Date.now() / 1000) + 86400;
+    const php = (code, args) => execFileSync('php', ['-r', code, ...args], { cwd: root, encoding: 'utf8', env: { ...process.env, ...env } }).trim();
+    const addServer = (uid) => { const id = 'ncr' + crypto.randomBytes(4).toString('hex'); nodeIds.push(id);
+      php("require 'hashcod-nodes-lib.php'; hnodesPut('node:' . $argv[1], ['id' => $argv[1], 'number' => 9701, 'name' => 'PC con Cloudroom', 'owner_uid' => $argv[2], 'owner_email' => 'ana@example.com', 'status' => 'active', 'visibility' => 'private', 'port' => 3000, 'access_key' => $argv[3], 'created_at' => time(), 'owner_pro_until' => 0]); hnodesPut('seen:' . $argv[1], ['at' => time() + 3600]);", [id, uid, serverKey]);
+      return id; };
     browser = await chromium.launch();
     for (const [width, height] of [[1440, 900], [390, 844]]) {
+      const uid = width === 1440 ? '11111111-2222-4333-8444-555555555555' : '22222222-2222-4333-8444-555555555555';
+      const serverId = addServer(uid);
       const ctx = await browser.newContext({ ignoreHTTPSErrors: true, viewport: { width, height } });
       await ctx.addCookies([
         { name: 'hashcod_platform_period_v1', value: seal({ kind: 'platform-period-v1', host, state: 'active', subscription: { tier: 'pro', expiresAt: exp + 800000 }, days: 10, expiresAt: exp, proExpiresAt: exp, token: 't' }), url: base, httpOnly: true, sameSite: 'Strict' },
         { name: 'hashcod_policy_consent_v1', value: seal({ kind: 'policy-consent-v1', host, version: '2026.09.18-2', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) }), url: base, httpOnly: true, sameSite: 'Strict' },
-        { name: 'hashcod_auth_v1', value: seal({ kind: 'auth-v1', host, uid: width === 1440 ? '11111111-2222-4333-8444-555555555555' : '22222222-2222-4333-8444-555555555555', email: 'ana@example.com', exp, ca: 0, ep: 0 }), url: base, httpOnly: true, sameSite: 'Strict' }]);
+        { name: 'hashcod_auth_v1', value: seal({ kind: 'auth-v1', host, uid, email: 'ana@example.com', exp, ca: 0, ep: 0 }), url: base, httpOnly: true, sameSite: 'Strict' }]);
       const page = await ctx.newPage();
       await page.route('**/api/platform-period', r => r.fulfill({ json: { ok: true, state: 'active', subscription: { tier: 'pro', expiresAt: exp + 800000 }, days: 10, expiresAt: exp, serverNow: Math.floor(Date.now() / 1000) } }));
       await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
@@ -58,8 +68,11 @@ const shots = process.env.CLOUDROOM_SHOT_DIR || os.tmpdir();
       });
       await page.click('#d5CloudroomTrigger');
       await page.waitForSelector('.crm-connect-form');
-      // a wrong token is refused, the right one connects
-      await page.fill('.crm-connect-form input[type=url]', core.url);
+      // its server of «Mis servidores» is offered first, with its https address and the core's port to publish
+      await page.waitForSelector(`.crm-server:has-text("s9701.hashcodcodespace.dev") input[value="${serverId}"]:checked`, { state: 'attached' });
+      assert(await page.locator('.crm-check input').isChecked(), 'it offers to publish the core\'s port 9840 (the server published 3000)');
+      await page.screenshot({ path: path.join(shots, `cloudroom-connect-${width}.png`) });
+      // a wrong token is refused, the right one connects through the server
       await page.fill('.crm-connect-form input[type=password]', 'equivocado');
       await page.click('.crm-connect-form button[type=submit]');
       await page.waitForSelector('.crm-error');
@@ -67,7 +80,9 @@ const shots = process.env.CLOUDROOM_SHOT_DIR || os.tmpdir();
       await page.fill('.crm-connect-form input[type=password]', 'tok-sala');
       await page.click('.crm-connect-form button[type=submit]');
       await page.waitForSelector('.crm-new select option[value="claude-code"]', { state: 'attached', timeout: 20000 });
-      assert((await page.locator('.crm-conn').innerText()).includes('127.0.0.1'), 'the room shows the connected core');
+      const pill = await page.locator('.crm-conn').innerText();
+      assert(pill.includes('s9701.hashcodcodespace.dev') && !pill.includes('127.0.0.1'), 'the room shows the server\'s https address of the platform: ' + pill);
+      assert.equal(php("require 'hashcod-nodes-lib.php'; echo hnodesGet('node:' . $argv[1])['port'];", [serverId]), '9840', 'the server now publishes the core\'s port');
       assert(!(await page.content()).includes('tok-sala'), 'the token never comes back to the page');
 
       // two agents in the same room; the first gets a task with its first message
@@ -108,7 +123,8 @@ const shots = process.env.CLOUDROOM_SHOT_DIR || os.tmpdir();
       await ctx.close();
       fs.rmSync(path.join(tmp, 'core', 'state.json'), { force: true });
     }
-    console.log('Cloudroom (HTTPS, Chromium): button right of Constancias, wrong token refused, core connected (token never returned), two agents in one folder, replies, files auto-saved to Files, close, disconnect; desktop and phone OK');
+    console.log('Cloudroom (HTTPS, Chromium): button right of Constancias, core on the private «Mis servidores» server of the account over its https address (gateway session signed, port 9840 published), wrong token refused, token never returned, two agents in one folder, replies, files auto-saved to Files, close, disconnect; desktop and phone OK');
   } catch (e) { console.error(e); process.exitCode = 1; }
-  finally { if (browser) await browser.close(); servers.forEach(s => s.close()); fs.rmSync(tmp, { recursive: true, force: true }); setImmediate(() => process.exit(process.exitCode || 0)); }
+  finally { try { for (const id of nodeIds) execFileSync('php', ['-r', "require 'hashcod-nodes-lib.php'; hnodesDel('node:' . $argv[1]); hnodesDel('seen:' . $argv[1]);", id], { cwd: root, env: { ...process.env, HASHCOD_STATE_DATABASE_URL: '' } }); } catch {}
+    if (browser) await browser.close(); servers.forEach(s => s.close()); fs.rmSync(tmp, { recursive: true, force: true }); setImmediate(() => process.exit(process.exitCode || 0)); }
 })();

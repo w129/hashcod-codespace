@@ -118,8 +118,8 @@ function AgentCard({ session, view, onSend, onInterrupt, onClose, onSaveReply, o
 export default function CloudroomTool({ onClose, onPublish }) {
   const reduce = useReducedMotion();
   const dialog = useRef(null);
-  const [conn, setConn] = useState({ status: 'loading', url: null, error: '' });
-  const [form, setForm] = useState({ url: '', token: '' });
+  const [conn, setConn] = useState({ status: 'loading', url: null, error: '', server: null, servers: [], corePort: 9840 });
+  const [form, setForm] = useState({ url: '', token: '', server: '', setPort: true, mode: 'server' });
   const [busy, setBusy] = useState('');
   const [caps, setCaps] = useState(null);
   const [sessions, setSessions] = useState([]);
@@ -153,7 +153,11 @@ export default function CloudroomTool({ onClose, onPublish }) {
     if (!alive.current) return;
     if (r.status === 401) { setConn({ status: 'signin', url: null, error: r.error || '' }); return; }
     if (!r.ok) { setConn({ status: 'error', url: null, error: r.error || 'No se pudo abrir Cloudroom.' }); return; }
-    setConn({ status: r.connected ? 'connected' : 'disconnected', url: r.url, error: '' });
+    const servers = r.servers || [];
+    setConn({ status: r.connected ? 'connected' : 'disconnected', url: r.url, error: '', server: r.server || null, servers, corePort: r.corePort || 9840 });
+    // prefer one of «Mis servidores» (https://s<n>.<domain>): online first, then the one already on the core's port
+    const pick = [...servers].sort((a, b) => (b.online - a.online) || ((b.port === (r.corePort || 9840)) - (a.port === (r.corePort || 9840))))[0];
+    setForm(f => ({ ...f, mode: servers.length ? 'server' : 'url', server: pick?.id || '', setPort: pick ? pick.port !== (r.corePort || 9840) : true }));
   })(); }, []);
   useEffect(() => { dialog.current?.querySelector('[data-autofocus]')?.focus(); }, [conn.status]);
   useEffect(() => { if (conn.status === 'connected') loadRoom(); }, [conn.status, loadRoom]);
@@ -207,17 +211,17 @@ export default function CloudroomTool({ onClose, onPublish }) {
 
   const connect = async event => {
     event.preventDefault(); setBusy('connect'); setError('');
-    const r = await call({ action: 'connect', url: form.url.trim(), token: form.token.trim() });
+    const r = await call(form.mode === 'server' ? { action: 'connect', server: form.server, token: form.token.trim(), setPort: form.setPort } : { action: 'connect', url: form.url.trim(), token: form.token.trim() });
     if (!alive.current) return;
     setBusy('');
     if (!r.ok) { setError(r.error || 'No se pudo conectar.'); return; }
-    setForm({ url: '', token: '' });
-    setConn({ status: 'connected', url: r.url, error: '' });
+    setForm(f => ({ ...f, url: '', token: '' }));
+    setConn(c => ({ ...c, status: 'connected', url: r.url, server: r.server || null, error: '' }));
   };
   const disconnect = async () => {
     setBusy('disconnect'); await call({ action: 'disconnect' });
     if (!alive.current) return;
-    setBusy(''); setSessions([]); setViews({}); setCaps(null); setConn({ status: 'disconnected', url: null, error: '' });
+    setBusy(''); setSessions([]); setViews({}); setCaps(null); setConn(c => ({ ...c, status: 'disconnected', url: null, server: null, error: '' }));
   };
   const harnesses = caps?.harnesses || [];
   const chosen = harnesses.find(h => h.id === draft.harness);
@@ -250,13 +254,14 @@ export default function CloudroomTool({ onClose, onPublish }) {
   const toggleAuto = () => setAuto(a => { try { localStorage.setItem(AUTO_KEY, a ? '0' : '1'); } catch { /* storage blocked */ } return !a; });
 
   const host = conn.url ? conn.url.replace(/^https:\/\//, '') : '';
+  const lock = <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>;
   return createPortal(<div className="htk-backdrop crm-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
     <motion.section ref={dialog} id="d5CloudroomTool" className="crm" role="dialog" aria-modal="true" aria-labelledby="crm-title"
       initial={reduce ? { opacity: 0 } : { opacity: 0, y: 10, scale: .985 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: reduce ? 0 : .2 }}>
       <header className="crm-head">
         <span className="crm-mark"><CloudroomIcon /></span>
         <div className="crm-titles"><span className="crm-eyebrow">Hashcod · Cloudroom</span><h2 id="crm-title">Sala de agentes</h2></div>
-        {conn.status === 'connected' && <span className="crm-conn" title={conn.url}><i aria-hidden="true" />{host}</span>}
+        {conn.status === 'connected' && <span className="crm-conn" title={conn.server ? `${conn.server.name} · ${conn.url}` : conn.url}><i aria-hidden="true" />{lock}<span className="crm-conn-host">{host}</span></span>}
         {conn.status === 'connected' && <button type="button" className="crm-btn crm-btn--ghost" disabled={busy === 'disconnect'} onClick={disconnect}>Desconectar</button>}
         <button type="button" className="crm-x" aria-label="Cerrar" onClick={onClose}>×</button>
       </header>
@@ -272,15 +277,38 @@ export default function CloudroomTool({ onClose, onPublish }) {
             <p>Conecta tu <b>core de Cloudroom</b> (el servicio abierto que ejecuta Claude Code, Codex, Pi, OpenCode y más) y dirige a varios agentes en la misma carpeta. Todo lo que creen se guarda en <b>Files</b>.</p>
             <ol>
               <li>En un servidor Ubuntu 24.04: <code>curl -fsSL https://cloudroom.dev/install.sh -o install.sh && sudo bash install.sh</code></li>
-              <li>Ponlo detrás de <b>https</b> (por ejemplo con tu dominio o con «Mis servidores»).</li>
-              <li>Pega aquí su dirección y su token (<code>CLOUDROOM_TOKEN</code>). El token se guarda cifrado y no vuelve a mostrarse.</li>
+              <li>Publícalo con <b>«Mis servidores»</b>: tendrá su dirección <b>https://s&lt;número&gt;.hashcodcodespace.dev</b> (aunque el servidor sea privado, la plataforma entra con tu sesión).</li>
+              <li>Elige el servidor y pega su token (<code>CLOUDROOM_TOKEN</code>). El token se guarda cifrado y no vuelve a mostrarse.</li>
             </ol>
             <a className="crm-link" href="https://github.com/davidondrej/cloudroom/blob/main/core/docs/setup.md" target="_blank" rel="noopener noreferrer">Guía de instalación del core ↗</a>
           </div>
           <form className="crm-connect-form" onSubmit={connect} noValidate>
-            <label>Dirección del core<input data-autofocus type="url" inputMode="url" autoComplete="off" spellCheck="false" placeholder="https://cloudroom.tu-dominio.com" value={form.url} onChange={e => setForm(f => ({ ...f, url: e.target.value }))} /></label>
+            {conn.servers.length > 0 && <div className="crm-modes" role="tablist" aria-label="Dónde está tu core">
+              <button type="button" role="tab" aria-selected={form.mode === 'server'} onClick={() => setForm(f => ({ ...f, mode: 'server' }))}>Mis servidores</button>
+              <button type="button" role="tab" aria-selected={form.mode === 'url'} onClick={() => setForm(f => ({ ...f, mode: 'url' }))}>Otra dirección https</button>
+            </div>}
+            {form.mode === 'server' && conn.servers.length > 0 ? <fieldset className="crm-servers">
+              <legend>Servidor donde corre el core</legend>
+              {conn.servers.map(sv => <label key={sv.id} className={`crm-server${form.server === sv.id ? ' is-on' : ''}`}>
+                <input type="radio" name="crm-server" value={sv.id} checked={form.server === sv.id} data-autofocus={form.server === sv.id ? true : undefined}
+                  onChange={() => setForm(f => ({ ...f, server: sv.id, setPort: sv.port !== conn.corePort }))} />
+                <span className="crm-server-main"><b>{sv.name}</b><code>{sv.address.replace(/^https:\/\//, '')}</code></span>
+                <span className={`crm-pill${sv.online ? ' is-busy' : ''}`}><i aria-hidden="true" />{sv.online ? 'En línea' : 'Desconectado'}</span>
+              </label>)}
+              {(() => { const sv = conn.servers.find(x => x.id === form.server); return sv && sv.port !== conn.corePort && <label className="crm-check">
+                <input type="checkbox" checked={form.setPort} onChange={e => setForm(f => ({ ...f, setPort: e.target.checked }))} />
+                Publicar en este servidor el puerto {conn.corePort} del core{sv.port ? ` (ahora publica el ${sv.port})` : ''}</label>; })()}
+            </fieldset>
+            : <>
+              {conn.servers.length === 0 && <div className="crm-hint">
+                <b>Recomendado: publícalo con «Mis servidores»</b>
+                <p>Conecta el equipo donde corre Cloudroom en «Mis servidores» y tendrá su dirección <code>https://s&lt;número&gt;.hashcodcodespace.dev</code>, sin abrir puertos. Luego vuelve aquí y elígelo.</p>
+                <button type="button" className="crm-btn crm-btn--ghost" onClick={() => { onClose(); setTimeout(() => document.querySelector('[aria-label="Abrir Mis servidores"]')?.click(), 0); }}>Abrir Mis servidores</button>
+              </div>}
+              <label>Dirección https del core<input data-autofocus={conn.servers.length === 0 ? undefined : true} type="url" inputMode="url" autoComplete="off" spellCheck="false" placeholder="https://cloudroom.tu-dominio.com" value={form.url} onChange={e => setForm(f => ({ ...f, url: e.target.value }))} /></label>
+            </>}
             <label>Token<input type="password" autoComplete="off" spellCheck="false" placeholder="CLOUDROOM_TOKEN" value={form.token} onChange={e => setForm(f => ({ ...f, token: e.target.value }))} /></label>
-            <button type="submit" className="crm-btn" disabled={busy === 'connect' || !form.url.trim() || !form.token.trim()}>{busy === 'connect' ? 'Conectando…' : 'Conectar'}</button>
+            <button type="submit" className="crm-btn" disabled={busy === 'connect' || !form.token.trim() || (form.mode === 'server' ? !form.server : !form.url.trim())}>{busy === 'connect' ? 'Conectando…' : 'Conectar'}</button>
             {error && <p className="crm-error" role="alert">{error}</p>}
           </form>
         </div>}

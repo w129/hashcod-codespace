@@ -8,6 +8,15 @@ $dir = (string)getenv('CR_DIR');
 $state = is_file("$dir/state.json") ? json_decode((string)file_get_contents("$dir/state.json"), true) : ['sessions' => [], 'events' => []];
 $save = function () use (&$state, $dir) { file_put_contents("$dir/state.json", json_encode($state)); };
 $json = function (int $status, array $data) { http_response_code($status); header('Content-Type: application/json'); echo json_encode($data); exit; };
+// like the «Mis servidores» gateway of a private server: a session cookie signed with the server's access key ($CR_SERVER_KEY)
+if ($key = (string)getenv('CR_SERVER_KEY')) {
+    preg_match('/(?:^|;\s*)__Host-hashcod_srv=([^;]+)/', (string)($_SERVER['HTTP_COOKIE'] ?? ''), $c);
+    [$payload, $sig] = array_pad(explode('.', $c[1] ?? ''), 2, '');
+    $d = json_decode((string)base64_decode(strtr($payload, '-_', '+/')), true);
+    if (!$payload || !hash_equals(hash_hmac('sha256', 'session|' . $payload, hex2bin($key)), $sig) || !is_array($d) || ($d['exp'] ?? 0) < time() || (int)($d['n'] ?? 0) !== (int)getenv('CR_SERVER_NUMBER')) {
+        http_response_code(401); header('Content-Type: text/html'); echo '<h1>Servidor privado</h1>'; exit;
+    }
+}
 if (($_SERVER['HTTP_AUTHORIZATION'] ?? '') !== 'Bearer ' . getenv('CR_TOKEN')) $json(401, ['error' => 'unauthorized', 'code' => 'unauthorized']);
 $path = (string)parse_url((string)$_SERVER['REQUEST_URI'], PHP_URL_PATH);
 parse_str((string)parse_url((string)$_SERVER['REQUEST_URI'], PHP_URL_QUERY), $query);

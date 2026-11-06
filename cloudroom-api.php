@@ -2,8 +2,11 @@
 declare(strict_types=1);
 /**
  * /api/cloudroom — the signed-in account's Cloudroom room (cloudroom-lib.php).
- *   GET                       → {connected, url}                      (never the token)
- *   POST {action: connect, url, token}                               checks /v1/health with that token, then stores it encrypted
+ *   GET                       → {connected, url, server?, servers}   (never the token; servers = the account's «Mis servidores»)
+ *   POST {action: connect, server, token, setPort?}                  the core published by one of the account's servers
+ *                                                                     (https://s<n>.<domain>); setPort publishes the core's port 9840
+ *   POST {action: connect, url, token}                               any other https core
+ *        Both check /v1/health with that token, then store it encrypted.
  *   POST {action: disconnect}
  *   POST {action: capabilities | sessions}
  *   POST {action: start, harness, model?, reasoning?, title?, workspace?, prompt?}   a new agent in the room (shared folder)
@@ -26,7 +29,8 @@ try {
     $pdo = constanciaDb();
     if ($method === 'GET') {
         $link = cloudroomLinkGet($pdo, $uid);
-        hcsJson(['ok' => true, 'connected' => $link !== null, 'url' => $link['url'] ?? null]);
+        hcsJson(['ok' => true, 'connected' => $link !== null, 'url' => $link ? ($link['display'] ?? $link['url']) : null, 'server' => $link['server'] ?? null,
+            'serverMissing' => !empty($link['missing']), 'servers' => cloudroomServers($uid), 'corePort' => CLOUDROOM_CORE_PORT]);
     }
     if ($method !== 'POST') hcsJson(['ok' => false, 'error' => 'Method not allowed.'], 405);
     if (!mldsaOriginAllowed() || strcasecmp((string)($_SERVER['HTTP_X_REQUESTED_WITH'] ?? ''), 'XMLHttpRequest') !== 0) hcsJson(['ok' => false, 'error' => 'Same-origin request required.'], 403);
@@ -41,15 +45,36 @@ try {
     };
 
     if ($action === 'connect') {
-        $check = cloudroomCheckUrl((string)($body['url'] ?? ''));
-        if (!is_array($check)) hcsJson(['ok' => false, 'error' => $check], 422);
         $token = trim((string)($body['token'] ?? ''));
         if ($token === '' || strlen($token) > 512 || preg_match('/[\x00-\x20\x7f]/', $token)) hcsJson(['ok' => false, 'error' => 'Pega el token del core (CLOUDROOM_TOKEN).'], 422);
-        $health = cloudroomCall(['url' => $check['url'], 'token' => $token], 'GET', '/v1/health');
-        if ($health['status'] === 401) hcsJson(['ok' => false, 'error' => 'El core rechazó el token. Copia el valor exacto de CLOUDROOM_TOKEN.'], 422);
+        $nodeId = trim((string)($body['server'] ?? ''));
+        if ($nodeId !== '') {
+            // one of the account's «Mis servidores»: its https address; optionally publish the core's port on it
+            if (!empty($body['setPort'])) {
+                require_once __DIR__ . '/hashcod-nodes-lib.php';
+                $node = hnodesValidId($nodeId) ? hnodesGet('node:' . $nodeId) : null;
+                if ($node && hash_equals((string)$node['owner_uid'], $uid) && (int)$node['port'] !== CLOUDROOM_CORE_PORT) {
+                    $set = hnodesOwnerAction($uid, $nodeId, 'settings', ['port' => CLOUDROOM_CORE_PORT, 'visibility' => (string)($node['visibility'] ?? 'private')]);
+                    if (empty($set['ok'])) hcsJson(['ok' => false, 'error' => (string)($set['error'] ?? 'No se pudo cambiar el puerto del servidor.')], 422);
+                }
+            }
+            $server = cloudroomServer($uid, $nodeId);
+            if (!$server) hcsJson(['ok' => false, 'error' => 'Ese servidor no existe en tu cuenta, está suspendido o las direcciones de servidores aún no están activas.'], 422);
+            $target = ['url' => $server['url'], 'token' => $token, 'cookie' => $server['cookie']];
+            $storeUrl = $server['display'];
+        } else {
+            $check = cloudroomCheckUrl((string)($body['url'] ?? ''));
+            if (!is_array($check)) hcsJson(['ok' => false, 'error' => $check], 422);
+            $target = ['url' => $check['url'], 'token' => $token];
+            $storeUrl = $check['url']; $nodeId = null;
+        }
+        $health = cloudroomCall($target, 'GET', '/v1/health');
+        if ($health['status'] === 401) hcsJson(['ok' => false, 'error' => $nodeId && !empty($health['data']['code']) && $health['data']['code'] !== 'unauthorized' ? 'El servidor no dejó pasar la conexión.' : 'El core rechazó el token. Copia el valor exacto de CLOUDROOM_TOKEN.'], 422);
+        if ($health['status'] === 503 && $nodeId) hcsJson(['ok' => false, 'error' => 'El servidor está en línea pero el core no responde en el puerto ' . CLOUDROOM_CORE_PORT . '. Comprueba que Cloudroom esté en marcha en ese equipo.'], 502);
         if ($health['status'] < 200 || $health['status'] >= 300) hcsJson(['ok' => false, 'error' => (string)($health['data']['error'] ?? 'No se pudo conectar con el core.')], 502);
-        cloudroomLinkSave($pdo, $uid, $check['url'], $token);
-        hcsJson(['ok' => true, 'connected' => true, 'url' => $check['url']]);
+        cloudroomLinkSave($pdo, $uid, $storeUrl, $token, $nodeId);
+        $link = cloudroomLinkGet($pdo, $uid);
+        hcsJson(['ok' => true, 'connected' => true, 'url' => $link['display'] ?? $storeUrl, 'server' => $link['server'] ?? null]);
     }
     if ($action === 'disconnect') { cloudroomLinkDelete($pdo, $uid); hcsJson(['ok' => true, 'connected' => false]); }
 

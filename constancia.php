@@ -157,6 +157,9 @@ function constanciaPublicView(array $row, ?string $h = null): array {
     // a published project of this constancia (mode A): only its https address, see constanciaProjectPublic()
     require_once __DIR__ . '/constancia-projects.php';
     if ($project = constanciaProjectPublic(constanciaDb(), (string)$row['number'], (string)$row['status'])) $view['project'] = $project;
+    // mode B: the owner's linked server, declared by the owner (not covered by the constancia's hashes)
+    require_once __DIR__ . '/constancia-server-links.php';
+    if ($server = constanciaServerPublic(constanciaDb(), (string)$row['number'], (string)$row['status'])) $view['server'] = $server;
     if ($public) {
         $view['holder'] = $row['holder_name']; $view['asset'] = ['name' => $row['asset_name'], 'type' => CONSTANCIA_ASSET_TYPES[$row['asset_type']] ?? $row['asset_type'], 'version' => $row['version'], 'digest' => $row['digest'],
             'merkleRoot' => $row['merkle_root'], 'files' => $row['manifest_json'] ? json_decode($row['manifest_json'], true) : null];
@@ -308,11 +311,39 @@ function constanciaHandleApi($uri): bool {
 
     // ----- account: free for any signed-in account (no signature); only the approved constancias assigned to it
     if ($path === 'mine' || str_starts_with($path, 'mine/')) {
-        if ($method !== 'GET' && !(in_array($path, ['mine/requests', 'mine/requests/seen', 'mine/projects', 'mine/projects/file'], true) && $method === 'POST')) { constanciaJson(['ok' => false, 'error' => 'Método no permitido'], 405); return true; }
+        if ($method !== 'GET' && !(in_array($path, ['mine/requests', 'mine/requests/seen', 'mine/projects', 'mine/projects/file', 'mine/servers'], true) && $method === 'POST')) { constanciaJson(['ok' => false, 'error' => 'Método no permitido'], 405); return true; }
         require_once __DIR__ . '/platform-auth-lib.php';
         $session = hashcodAuthSession();
         if ($session === null) { constanciaJson(['ok' => false, 'code' => 'signin_required', 'error' => 'Inicia sesión con tu cuenta para ver tus constancias.'], 401); return true; }
         $pdo = constanciaDb();
+        // Mode B: one of the account's servers («Mis servidores») linked to one of its vigente constancias.
+        if ($path === 'mine/servers') {
+            require_once __DIR__ . '/constancia-server-links.php';
+            require_once __DIR__ . '/hashcod-nodes-lib.php';
+            $uid = (string)$session['uid'];
+            $list = static function () use ($pdo, $uid): array {
+                $links = constanciaServerLinks($pdo, $uid);
+                $byNode = array_flip($links);
+                return ['ok' => true, 'publishing' => hncfReady(),
+                    'servers' => array_map(static fn($n) => constanciaServerOwnerView($n) + ['linkedTo' => $byNode[$n['id']] ?? null], hnodesForOwner($uid)),
+                    'links' => $links];
+            };
+            if ($method === 'GET') { constanciaJson($list()); return true; }
+            if (!mldsaOriginAllowed() || ($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '') === 'cross-site') { constanciaJson(['ok' => false, 'error' => 'Same-origin request required.'], 403); return true; }
+            $body = constanciaBody(4096);
+            if ($body === null) { constanciaJson(['ok' => false, 'error' => 'JSON no válido.'], 400); return true; }
+            $action = (string)($body['action'] ?? ''); $number = (string)($body['number'] ?? '');
+            if (!preg_match('/^HC-\d{4}-\d{6}$/', $number) || !constanciaForAccount($pdo, $uid, (string)$session['email'], $number)) { constanciaJson(['ok' => false, 'error' => 'Constancia no encontrada.'], 404); return true; }
+            if ($action === 'link') {
+                require_once __DIR__ . '/platform-period-lib.php';
+                platformPaidGuard();
+                try { constanciaServerLink($pdo, $uid, constanciaRowByNumber($pdo, $number), (string)($body['server'] ?? '')); }
+                catch (InvalidArgumentException $e) { constanciaJson(['ok' => false, 'error' => $e->getMessage()], 422); return true; }
+            } elseif ($action === 'unlink') constanciaServerUnlink($pdo, $uid, $number);
+            else { constanciaJson(['ok' => false, 'error' => 'Acción desconocida.'], 422); return true; }
+            constanciaJson($list());
+            return true;
+        }
         // Tokenized projects hosted by the platform (mode A): only files whose SHA-512 the constancia commits to.
         if ($path === 'mine/projects' || $path === 'mine/projects/file') {
             require_once __DIR__ . '/constancia-projects.php';
@@ -731,6 +762,13 @@ function constanciaServePublic(string $uri): void {
         $out .= '<section class="cv-project" aria-labelledby="cv-project-title"><div><h2 id="cv-project-title">Proyecto alojado</h2><p class="mono">' . $pu . '</p>'
             . '<small>Sirve exactamente los archivos que registra esta constancia (SHA-512), aislado de esta plataforma.</small></div>'
             . '<a class="cv-download" href="' . $pu . '/" target="_blank" rel="noopener noreferrer">Ver proyecto ↗</a></section>';
+    }
+    if (!empty($view['server'])) {
+        $su = $e($view['server']['url']);
+        $out .= '<section class="cv-project cv-project--declared" aria-labelledby="cv-server-title"><div><h2 id="cv-server-title">Servidor del titular</h2><p class="mono">' . $su
+            . ' <span class="cv-pill">' . ($view['server']['online'] ? 'En línea' : 'Desconectado') . '</span></p>'
+            . '<small>Servidor declarado por el titular. Lo que sirve lo controla el titular y puede cambiar: esta constancia certifica la obra registrada, no lo que ese servidor muestre después.</small></div>'
+            . '<a class="cv-download cv-download--ghost" href="' . $su . '/" target="_blank" rel="noopener noreferrer">Proyecto en vivo ↗</a></section>';
     }
     if ($h !== null) $out .= $view['hMatches'] ? '<p class="cv-state ok">La huella del QR coincide con la registrada.</p>' : '<p class="cv-state bad" role="alert">¡Atención! La huella del enlace NO coincide con la registrada: el QR o el enlace pudo ser alterado.</p>';
     $out .= '<section><h2>Comprobaciones</h2><ul class="cv-checks">';

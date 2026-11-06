@@ -236,3 +236,17 @@
 .hst-project-ok { margin: 0; color: #1d7a46; font-weight: 600; }
 @media (max-width: 600px) { .hst-project-slug > span:first-child { display: none; } .hst-project-actions > *, .hst-confirm { flex: 1 1 100%; } }
 @media (prefers-reduced-motion: reduce) { .hst-project-drop { transition: none; } }
+
+/* «Servidor en vivo» (SealServerLink.jsx, mode B) */
+.hst-server { display: grid; gap: 8px; margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--htk-line, #ededed); }
+.hst-server > p { margin: 0; }
+.hst-server-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid var(--htk-line, #ededed); border-radius: 10px; }
+.hst-server-row > div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-width: 0; }
+.hst-server-row--skeleton span { display: block; height: 12px; border-radius: 6px; background: #f0f0f0; width: 40%; }
+.hst-server-row--skeleton span + span { width: 18%; }
+.hst-server-warn { flex-basis: 100%; color: #8a5a00; }
+.hst-server-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.hst-server-pick label { font-weight: 600; }
+.hst-server-pick select { flex: 1 1 220px; min-height: 36px; padding: 6px 10px; border: 1px solid #d6d6d6; border-radius: 8px; background: #fff; color: #202020; font: inherit; }
+.hst-server-pick select:focus-visible { outline: 2px solid #202020; outline-offset: 1px; }
+@media (max-width: 600px) { .hst-server-pick > * { flex: 1 1 100%; } }

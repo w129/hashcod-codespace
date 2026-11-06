@@ -180,4 +180,7 @@ textarea, input { background: var(--surface); color: var(--ink); }
 .cv-project p { margin: 0 0 4px; font-size: 13px; color: var(--ink); }
 .cv-project small { color: var(--muted); }
 @media (max-width: 600px) { .cv-project .cv-download { flex: 1 1 100%; justify-content: center; } }
+/* Mode B: a server declared by the owner, not covered by the constancia's hashes: neutral, not the green "verified" card. */
+.cv-project--declared { border-color: var(--warn-line); background: var(--warn-soft); }
+.cv-pill { display: inline-block; margin-left: 6px; padding: 0 8px; border-radius: 999px; border: 1px solid var(--line-strong); font: 600 11px/1.6 system-ui, sans-serif; color: var(--ink); vertical-align: 1px; }
 

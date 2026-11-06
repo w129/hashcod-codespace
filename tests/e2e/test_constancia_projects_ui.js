@@ -21,18 +21,20 @@ const shots = process.env.SEAL_SHOT_DIR || os.tmpdir();
 
 (async () => {
   const servers = [];
-  let browser;
+  let browser, serverId = '', php = null;
   try {
     const tsa = await httpsPhp({ script: path.join(root, 'tests/fixtures/local-tsa.php'), cwd: tsaDir, env: { TSA_DIR: tsaDir }, tls });
     servers.push(tsa);
     const env = { HASHCOD_SEAL_DB: path.join(tmp, 'db.sqlite'), HASHCOD_SEAL_DATA_DIR: path.join(tmp, 'data'), HASHCOD_SEAL_ED25519_SEED_B64: crypto.randomBytes(32).toString('base64'),
       HASHCOD_TSA_URL: tsa.url + '/', HASHCOD_TSA2_URL: 'off', HASHCOD_TSA_CA_FILE: path.join(tsaDir, 'cacert.pem'), HASHCOD_OTS_CALENDARS: 'off', HASHCOD_SEAL_DOMAIN: 'hashcodcodespace.dev',
-      RENDER: 'true', L8_AUTH_PEPPER: 'p'.repeat(40), APP_ENV: 'test', L8_DATA_ENCRYPTION_KEY: crypto.randomBytes(32).toString('hex') };
+      RENDER: 'true', L8_AUTH_PEPPER: 'p'.repeat(40), APP_ENV: 'test', L8_DATA_ENCRYPTION_KEY: crypto.randomBytes(32).toString('hex'),
+      // «Mis servidores» with https addresses (no Cloudflare call is made by these routes), servers in local files
+      CLOUDFLARE_API_TOKEN: 'test-token', CLOUDFLARE_ACCOUNT_ID: 'a'.repeat(32), CLOUDFLARE_ZONE_ID: 'b'.repeat(32), HASHCOD_STATE_DATABASE_URL: '' };
     const app = await httpsPhp({ script: path.join(root, 'router.php'), cwd: root, env, tls });
     servers.push(app);
     const base = app.url, host = base.replace('https://', '');
     assert(base.startsWith('https://'), 'HTTPS only');
-    const php = (code, args = []) => execFileSync('php', ['-r', code, ...args], { cwd: root, encoding: 'utf8', env: { ...process.env, ...env } }).trim();
+    php = (code, args = []) => execFileSync('php', ['-r', code, ...args], { cwd: root, encoding: 'utf8', env: { ...process.env, ...env } }).trim();
     const seal = o => php("require 'mldsa-access.php'; echo mldsaSeal(json_decode($argv[1],true));", [JSON.stringify(o)]);
     const gate = '__Host-hashcod_admin_ticket=' + php('require "admin-device.php"; echo adminIssueTicket($argv[1]);', [ADMIN_IP]);
 
@@ -49,6 +51,9 @@ const shots = process.env.SEAL_SHOT_DIR || os.tmpdir();
     for (const [p, c] of Object.entries(files)) fs.writeFileSync(path.join(local, p), c);
     fs.writeFileSync(path.join(local, 'notas.txt'), 'esto no está en la constancia');
 
+    // one public, online server of Ana's in «Mis servidores» (mode B)
+    serverId = 'nui' + crypto.randomBytes(4).toString('hex');
+    php(`require 'hashcod-nodes-lib.php'; hnodesPut('node:' . $argv[1], ['id' => $argv[1], 'number' => 9701, 'name' => 'Mi backend', 'owner_uid' => '11111111-2222-4333-8444-555555555555', 'owner_email' => 'ana@example.com', 'status' => 'active', 'visibility' => 'public', 'port' => 3000, 'created_at' => time(), 'owner_pro_until' => time() + 86400]); hnodesPut('seen:' . $argv[1], ['at' => time() + 3600]);`, [serverId]);
     browser = await chromium.launch();
     const exp = Math.floor(Date.now() / 1000) + 86400;
     for (const width of [1280, 390]) {
@@ -91,6 +96,22 @@ const shots = process.env.SEAL_SHOT_DIR || os.tmpdir();
           return [...box.querySelectorAll('*')].filter(n => n.getBoundingClientRect().right > right).slice(0, 5).map(n => n.tagName + '.' + n.getAttribute('class')); });
         assert.deepEqual(overflow, [], 'the project panel fits a phone');
       }
+      if (width === 1280) {
+        // mode B: link the server; the verification shows it as declared by the owner; unlink
+        await page.waitForSelector('.hst-server-pick select');
+        await page.selectOption('.hst-server-pick select', serverId);
+        await page.click('.hst-server-pick button:has-text("Vincular")');
+        await page.waitForSelector('.hst-server-row:has-text("Mi backend")');
+        assert((await page.locator('.hst-server-row').innerText()).includes('En línea'), 'linked server shown with its state');
+        const pub = await (await fetch(`${base}/api/constancia/public/${number}`)).json();
+        assert.deepEqual(pub.server, { url: 'https://s9701.hashcodcodespace.dev', online: true, declared: true }, 'the public JSON names the owner\'s server');
+        const html = await (await fetch(`${base}/verify/${number}`)).text();
+        assert(html.includes('Servidor del titular') && html.includes('Servidor declarado por el titular') && html.includes('href="https://s9701.hashcodcodespace.dev/" target="_blank" rel="noopener noreferrer">Proyecto en vivo ↗</a>'), 'the verification page shows the declared server with its warning');
+        await page.locator('.hst-server').screenshot({ path: path.join(shots, 'seal-project-server-1280.png') });
+        await page.click('.hst-server-row button:has-text("Desvincular")');
+        await page.waitForSelector('.hst-server-pick select');
+        assert(!('server' in (await (await fetch(`${base}/api/constancia/public/${number}`)).json())), 'unlinked: no longer public');
+      }
       await page.screenshot({ path: path.join(shots, `seal-project-${width}.png`), fullPage: true });
 
       // publish → status, link; unpublish; delete with an inline confirmation
@@ -111,7 +132,8 @@ const shots = process.env.SEAL_SHOT_DIR || os.tmpdir();
       await page.waitForSelector('.hst-mine button:has-text("Publicar como proyecto")');
       await context.close();
     }
-    console.log('Constancia projects UI (HTTPS, Chromium): suggested address with live checks, folder hashed in the browser (foreign file refused before sending), publish, unpublish, delete; desktop and phone OK');
+    console.log('Constancia projects UI (HTTPS, Chromium): suggested address with live checks, folder hashed in the browser (foreign file refused before sending), link and unlink a server (mode B, shown on /verify as declared), publish, unpublish, delete; desktop and phone OK');
   } catch (e) { console.error(e); process.exitCode = 1; }
-  finally { if (browser) await browser.close(); servers.forEach(s => s.close()); fs.rmSync(tmp, { recursive: true, force: true }); setImmediate(() => process.exit(process.exitCode || 0)); }
+  finally { if (serverId && php) try { php(`require 'hashcod-nodes-lib.php'; hnodesDel('node:' . $argv[1]); hnodesDel('seen:' . $argv[1]);`, [serverId]); } catch {}
+    if (browser) await browser.close(); servers.forEach(s => s.close()); fs.rmSync(tmp, { recursive: true, force: true }); setImmediate(() => process.exit(process.exitCode || 0)); }
 })();

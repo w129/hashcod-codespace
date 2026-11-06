@@ -12,7 +12,7 @@ y que quien lo visite pueda comprobar que es exactamente lo que se registró. Si
 | 3 | Servir el modo A desde el origen aislado `https://<proyecto>.p.hashcodcodespace.dev` | hecho: `constancia-project-serve.php`, bloque de sitio propio en Caddy, `caddy validate` en la construcción |
 | 4 | «Publicar proyecto» en «Mis constancias» | hecho: `SealProject.jsx` en «Mis constancias» |
 | 5 | Barra «Proyecto verificado HC-…» y «Ver proyecto» en `/verify` | hecho: tarjeta «Proyecto alojado» en `/verify` y `project` en el JSON público |
-| 6 | Modo B: servidor de «Mis servidores» vinculado a la constancia | pendiente |
+| 6 | Modo B: servidor de «Mis servidores» vinculado a la constancia | hecho: `constancia-server-links.php`, API `mine/servers`, «Servidor en vivo» en el panel y «Servidor del titular» en `/verify` |
 | 7 | Seguridad, accesibilidad, documentación y CI | pendiente |
 | 8 | Sellos de tiempo por https | **hecho en producción** (6 nov): valores por defecto `https://timestamp.sectigo.com` (principal) y `https://rfc3161.ai.moda` (sellos de **DigiCert** por https, independientes de Sectigo); un `http://` configurado en Railway se sube solo a https; curl solo admite https. Probado contra las autoridades reales: los dos sellos verifican su cadena con las raíces del sistema. Prueba: `tests/test_constancia_tsa_https.php` |
 | 2b | Pruebas de constancias 100 % https: convertir los servidores de prueba que aún usan `http://127.0.0.1` (autoridad de sellado, calendario OTS, receptor de webhooks, plataforma en las pruebas HTTP, de accesibilidad y Chromium) a `tests/e2e/lib/https-front.js` y quitar la excepción temporal de la máquina local en `constanciaTsaHttps`, OTS y webhooks | hecho: todas las suites usan HTTPS (pasarela php-cgi, sin salto http interno); sin excepción http en TSA, OTS ni webhooks (el receptor de prueba es https://127.0.0.1) |
@@ -184,4 +184,27 @@ Alternativa de aislamiento máximo, con coste: un dominio propio solo para proye
 - Pruebas: `tests/test_constancia_project_serve.php` (vista pública: publicado, borrador, revocado),
   `tests/e2e/test_constancia_projects_http.js` (JSON y página, que desaparece al retirarlo) y
   `tests/e2e/test_constancia_a11y.js` (`/verify` con proyecto en el móvil, claro y oscuro).
+
+## Modo B: servidor del titular (paso 6)
+
+- `constancia-server-links.php`, tabla `constancia_servers (number PK, node_id UNIQUE, owner_uid, created_at)`: un
+  servidor por constancia y una constancia por servidor, ambos de la misma cuenta. Volver a vincular una constancia
+  sustituye su servidor.
+- API de cuenta:
+  - `GET /api/constancia/mine/servers`: los servidores de la cuenta, con su estado, su dirección, si son públicos y a
+    qué constancia están vinculados.
+  - `POST {action: link|unlink, number, server}`: exige mismo origen y que la constancia sea de la cuenta; vincular
+    exige además Hashcod Pro.
+  - Se rechaza vincular una constancia revocada, un servidor ajeno o suspendido, o un servidor ya vinculado a otra
+    constancia.
+- En «Mis constancias», el panel del proyecto tiene la sección **«Servidor en vivo»** (`SealServerLink.jsx`), con
+  carga, error, vacío («Aún no tienes servidores»), aviso si el servidor es privado y «Desvincular».
+- `/verify` muestra la tarjeta **«Servidor del titular»**, en tono de aviso y no en el verde de «verificado». Lleva
+  la dirección `https://s<n>.<dominio>`, si está en línea o desconectado, y el texto «Servidor declarado por el
+  titular. Lo que sirve lo controla el titular y puede cambiar: esta constancia certifica la obra registrada, no lo
+  que ese servidor muestre después». El JSON público añade `server: {url, online, declared: true}`.
+- Solo se muestra mientras la constancia esté vigente y el servidor exista, sea de la misma cuenta, esté activo,
+  dentro del plan y sea público. Si se pausa, se elimina, se hace privado o se revoca la constancia, desaparece solo.
+- Pruebas: `tests/test_constancia_server_links.php` (14 comprobaciones) y `tests/e2e/test_constancia_projects_ui.js`
+  (vincular desde el panel, verlo en `/verify` y en el JSON, desvincular).
 

@@ -15,7 +15,7 @@ y que quien lo visite pueda comprobar que es exactamente lo que se registró. Si
 | 6 | Modo B: servidor de «Mis servidores» vinculado a la constancia | pendiente |
 | 7 | Seguridad, accesibilidad, documentación y CI | pendiente |
 | 8 | Sellos de tiempo por https | **hecho en producción** (6 nov): valores por defecto `https://timestamp.sectigo.com` (principal) y `https://rfc3161.ai.moda` (sellos de **DigiCert** por https, independientes de Sectigo); un `http://` configurado en Railway se sube solo a https; curl solo admite https. Probado contra las autoridades reales: los dos sellos verifican su cadena con las raíces del sistema. Prueba: `tests/test_constancia_tsa_https.php` |
-| 2b | Pruebas de constancias 100 % https: convertir los servidores de prueba que aún usan `http://127.0.0.1` (autoridad de sellado, calendario OTS, receptor de webhooks, plataforma en las pruebas HTTP, de accesibilidad y Chromium) a `tests/e2e/lib/https-front.js` y quitar la excepción temporal de la máquina local en `constanciaTsaHttps`, OTS y webhooks | pendiente (siguiente) |
+| 2b | Pruebas de constancias 100 % https: convertir los servidores de prueba que aún usan `http://127.0.0.1` (autoridad de sellado, calendario OTS, receptor de webhooks, plataforma en las pruebas HTTP, de accesibilidad y Chromium) a `tests/e2e/lib/https-front.js` y quitar la excepción temporal de la máquina local en `constanciaTsaHttps`, OTS y webhooks | hecho: todas las suites usan HTTPS (pasarela php-cgi, sin salto http interno); sin excepción http en TSA, OTS ni webhooks (el receptor de prueba es https://127.0.0.1) |
 
 ## Diagnóstico (5 nov 2026)
 

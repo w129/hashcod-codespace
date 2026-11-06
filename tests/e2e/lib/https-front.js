@@ -27,7 +27,7 @@ function trustedTls() {
  * HTTPS server on a free loopback port that executes `script` (a front controller such as router.php, or a single
  * script) with php-cgi for every request. `env` is passed to PHP. Returns {url, close}.
  */
-function httpsPhp({ script, cwd, env = {}, tls, phpArgs = [] }) {
+function httpsPhp({ script, cwd, env = {}, tls, phpArgs = [], port = 0 }) {
   const server = https.createServer({ key: tls.key, cert: tls.cert }, (req, res) => {
     const chunks = [];
     req.on('data', c => chunks.push(c));
@@ -57,7 +57,8 @@ function httpsPhp({ script, cwd, env = {}, tls, phpArgs = [] }) {
           const name = line.slice(0, i).trim(), value = line.slice(i + 1).trim();
           if (name.toLowerCase() === 'status') { status = parseInt(value, 10) || 200; continue; }
           const key = name.toLowerCase();
-          if (key === 'set-cookie') (headers[key] = headers[key] || []).push(value); else headers[key] = value;
+          // repeated headers are combined like any web server does (e.g. Vary: Cookie + Vary: Accept-Encoding); cookies stay separate
+          if (key === 'set-cookie') (headers[key] = headers[key] || []).push(value); else headers[key] = headers[key] ? `${headers[key]}, ${value}` : value;
         }
         if (headers.location && status === 200) status = 302;
         delete headers['content-length'];
@@ -67,7 +68,10 @@ function httpsPhp({ script, cwd, env = {}, tls, phpArgs = [] }) {
       php.stdin.end(body);
     });
   });
-  return new Promise(resolve => server.listen(0, '127.0.0.1', () => resolve({ url: `https://127.0.0.1:${server.address().port}`, close: () => server.close() })));
+  return new Promise((resolve, reject) => { server.once('error', reject); server.listen(port, '127.0.0.1', () => resolve({ url: `https://127.0.0.1:${server.address().port}`, port: server.address().port, close: () => server.close() })); });
 }
 
-module.exports = { trustedTls, httpsPhp };
+/** php CLI arguments that make PHP's own HTTPS calls (curl, streams) trust the test certificate. */
+const phpTlsArgs = tls => ['-d', `curl.cainfo=${tls.certPath}`, '-d', `openssl.cafile=${tls.certPath}`];
+
+module.exports = { trustedTls, httpsPhp, phpTlsArgs };

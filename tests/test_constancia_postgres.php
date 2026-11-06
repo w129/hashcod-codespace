@@ -1,6 +1,7 @@
 <?php
 /** Constancias on PostgreSQL: concurrent writers, append-only triggers, SQLite->PostgreSQL migration, configuration guards.
  *  Needs a THROWAWAY database (it is wiped):  CONSTANCIA_TEST_PG=postgres://user:pass@127.0.0.1:5432/db php tests/test_constancia_postgres.php */
+require __DIR__ . '/fixtures/https-test.php'; hcodTestTls();   // HTTPS only, also in tests
 $pgUrl = getenv('CONSTANCIA_TEST_PG');
 if (!is_string($pgUrl) || $pgUrl === '') { echo "SKIP: set CONSTANCIA_TEST_PG\n"; exit(0); }
 if (!extension_loaded('pdo_pgsql')) { echo "SKIP: pdo_pgsql not loaded\n"; exit(0); }
@@ -24,18 +25,19 @@ $ok = $sh("cd $tsaDir && openssl req -x509 -newkey rsa:2048 -nodes -keyout ca.ke
     . " && printf 'extendedKeyUsage=critical,timeStamping\n' > ext.cnf && openssl x509 -req -in tsa.csr -CA cacert.pem -CAkey ca.key -CAcreateserial -out tsa.crt -days 2 -extfile ext.cnf 2>/dev/null && echo 01 > tsaserial");
 file_put_contents("$tsaDir/tsa.cnf", "[ tsa ]\ndefault_tsa = t\n[ t ]\ndir = $tsaDir\nserial = \$dir/tsaserial\ncrypto_device = builtin\nsigner_cert = \$dir/tsa.crt\ncerts = \$dir/cacert.pem\nsigner_key = \$dir/tsa.key\nsigner_digest = sha256\ndefault_policy = 1.2.3.4.1\ndigests = sha256, sha512\naccuracy = secs:1\nordering = yes\ntsa_name = yes\ness_cert_id_alg = sha256\n");
 $port = random_int(20000, 40000);
-$srv = proc_open(['php', '-S', "127.0.0.1:$port", __DIR__ . '/fixtures/local-tsa.php'], [1 => ['file', '/dev/null', 'w'], 2 => ['file', '/dev/null', 'w']], $pp, null, ['TSA_DIR' => $tsaDir, 'PATH' => getenv('PATH')]);
+[$tsaUrl, $srv] = hcodHttpsServe(__DIR__ . '/fixtures/local-tsa.php', $tsaDir, ['TSA_DIR' => $tsaDir]);
 usleep(700000);
 check($ok, 'local test CA/TSA created');
-putenv("HASHCOD_TSA_URL=http://127.0.0.1:$port/");
+putenv("HASHCOD_TSA_URL=$tsaUrl/");
 
 $env = ['PATH' => getenv('PATH'), 'HASHCOD_SEAL_DATA_DIR' => "$tmp/data", 'HASHCOD_SEAL_DOMAIN' => 'hashcodcodespace.dev', 'HASHCOD_TSA2_URL' => 'off', 'HASHCOD_SEAL_KEY_ID' => 'key-2026-01',
-    'HASHCOD_SEAL_ED25519_SEED_B64' => $seed, 'HASHCOD_TSA_URL' => "http://127.0.0.1:$port/"];
+    'HASHCOD_SEAL_ED25519_SEED_B64' => $seed, 'HASHCOD_TSA_URL' => "$tsaUrl/"];
 function spawn(string $code, array $env, int $n): array {
     $ps = []; $fs = [];
     for ($i = 0; $i < $n; $i++) {
         $f = tempnam(sys_get_temp_dir(), 'pg'); file_put_contents($f, "<?php\n" . $code); $fs[] = $f;
-        $ps[] = [proc_open(['php', $f], [1 => ['pipe', 'w'], 2 => ['file', '/dev/null', 'w']], $pipes, null, $env), $pipes];
+        $ca = getenv('HASHCOD_TEST_TLS_DIR') . '/cert.pem';   // the workers reach the HTTPS test TSA too
+        $ps[] = [proc_open(['php', '-d', "curl.cainfo=$ca", '-d', "openssl.cafile=$ca", $f], [1 => ['pipe', 'w'], 2 => ['file', '/dev/null', 'w']], $pipes, null, $env), $pipes];
     }
     $out = [];
     foreach ($ps as [$p, $pipes]) { $out[] = trim((string)stream_get_contents($pipes[1])); fclose($pipes[1]); proc_close($p); }
@@ -119,7 +121,7 @@ check($p['user'] === 'us@er' && $p['pass'] === 'p:ss' && str_contains($p['dsn'],
 $noExt = trim((string)shell_exec('php -n -r ' . escapeshellarg('require ' . var_export($root . '/constancia-db.php', true) . '; try { constanciaOpenPg("postgres://u:p@127.0.0.1/db"); } catch (Throwable $e) { echo $e->getMessage(); }') . ' 2>&1'));
 check($noExt === 'seal_db_pdo_pgsql_missing', 'without pdo_pgsql the database refuses to open (no silent fallback to SQLite)');
 
-proc_terminate($srv); proc_close($srv);
+hcodHttpsStop($srv);
 shell_exec('rm -rf ' . escapeshellarg($tmp));
 resetPg($pgUrl);
 echo $failed ? "\n$failed FAILED\n" : "\nAll passed\n";

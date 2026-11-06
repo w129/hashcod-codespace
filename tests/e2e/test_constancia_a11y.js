@@ -5,7 +5,9 @@
 // heading levels, lang/title, every control reachable with Tab and a visible focus indicator. Own rules, no extra deps.
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
-const { spawn, execFileSync } = require('node:child_process');
+const { execFileSync } = require('node:child_process');
+const { trustedTls, httpsPhp } = require('./lib/https-front');
+const tls = trustedTls();   // HTTPS only, also in tests (php-cgi behind a local HTTPS server)
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto');
 const root = path.resolve(__dirname, '../..');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cst-a11y-'));
@@ -15,11 +17,10 @@ sh(`cd ${tsaDir} && openssl req -x509 -newkey rsa:2048 -nodes -keyout ca.key -ou
 fs.writeFileSync(path.join(tsaDir, 'tsa.cnf'), `[ tsa ]\ndefault_tsa = t\n[ t ]\ndir = ${tsaDir}\nserial = $dir/tsaserial\ncrypto_device = builtin\nsigner_cert = $dir/tsa.crt\ncerts = $dir/cacert.pem\nsigner_key = $dir/tsa.key\nsigner_digest = sha256\ndefault_policy = 1.2.3.4.1\ndigests = sha256, sha512\naccuracy = secs:1\nordering = yes\ntsa_name = yes\ness_cert_id_alg = sha256\n`);
 const tsaPort = 21000 + Math.floor(Math.random() * 5000), appPort = 27000 + Math.floor(Math.random() * 5000);
 const env = { ...process.env, TSA_DIR: tsaDir, HASHCOD_SEAL_DB: path.join(tmp, 'db.sqlite'), HASHCOD_SEAL_DATA_DIR: path.join(tmp, 'data'), HASHCOD_SEAL_ED25519_SEED_B64: crypto.randomBytes(32).toString('base64'),
-  HASHCOD_TSA_URL: `http://127.0.0.1:${tsaPort}/`, HASHCOD_TSA2_URL: 'off', HASHCOD_SEAL_DOMAIN: 'hashcodcodespace.dev', HASHCOD_TSA_CA_FILE: path.join(tsaDir, 'cacert.pem'),
+  HASHCOD_TSA_URL: `https://127.0.0.1:${tsaPort}/`, HASHCOD_TSA2_URL: 'off', HASHCOD_SEAL_DOMAIN: 'hashcodcodespace.dev', HASHCOD_TSA_CA_FILE: path.join(tsaDir, 'cacert.pem'),
   HASHCOD_OTS_CALENDARS: 'off', RENDER: 'true', L8_AUTH_PEPPER: 'p'.repeat(40), APP_ENV: 'test' };
-const tsa = spawn('php', ['-S', `127.0.0.1:${tsaPort}`, path.join(root, 'tests/fixtures/local-tsa.php')], { env, stdio: 'ignore' });
-const app = spawn('php', ['-S', `127.0.0.1:${appPort}`, 'router.php'], { env, cwd: root, stdio: 'ignore' });
-const base = `http://127.0.0.1:${appPort}`;
+const servers = [];
+const base = `https://127.0.0.1:${appPort}`;
 const ADMIN_IP = '38.196.115.4';
 const gate = '__Host-hashcod_admin_ticket=' + execFileSync('php', ['-r', 'require "admin-device.php"; echo adminIssueTicket($argv[1]);', ADMIN_IP], { cwd: root, env, encoding: 'utf8' }).trim();
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -119,7 +120,12 @@ async function keyboard(page, scope = null) {
 }
 
 (async () => {
+  servers.push(await httpsPhp({ script: path.join(root, 'tests/fixtures/local-tsa.php'), cwd: tsaDir, env, tls, port: tsaPort }),
+    await httpsPhp({ script: path.join(root, 'router.php'), cwd: root, env, tls, port: appPort }));
   const browser = await chromium.launch();
+  // every page trusts the throwaway test certificate
+  const newContext = browser.newContext.bind(browser), newPage = browser.newPage.bind(browser);
+  browser.newContext = (o = {}) => newContext({ ignoreHTTPSErrors: true, ...o }); browser.newPage = (o = {}) => newPage({ ignoreHTTPSErrors: true, ...o });
   try {
     for (let i = 0; i < 60; i++) { try { if ((await fetch(base + '/robots.txt')).ok) break; } catch {} await sleep(150); }
     const sealed = await (await fetch(base + '/api/constancia/seal', { method: 'POST', headers: { 'Content-Type': 'application/json', Cookie: gate, 'X-L8-Render-CF-IP': ADMIN_IP },
@@ -201,11 +207,12 @@ async function keyboard(page, scope = null) {
       for (const problem of await admin.evaluate(audit, '#d5SealTool')) report.push(`[admin] ${tab}: ${problem}`);
       for (const problem of await keyboard(admin, '#d5SealTool')) report.push(`[admin keyboard] ${tab}: ${problem}`);
     }
+    await admin.unrouteAll({ behavior: 'ignoreErrors' });
     await adminCtx.close();
 
     if (report.length) { console.error(report.join('\n')); }
     assert.deepEqual(report, [], `${report.length} accessibility problems`);
     console.log(`Constancia a11y: ${pages.length} public pages (light and dark), the account's tools (Mis constancias with Novedades, Solicitar una constancia) and the admin tabs (Emitir, Emitidas, Solicitudes, Integraciones, Resumen) — contrast, names, headings, keyboard and focus OK`);
   } catch (e) { console.error(e.message || e); process.exitCode = 1; }
-  finally { await browser.close(); app.kill(); tsa.kill(); fs.rmSync(tmp, { recursive: true, force: true }); }
+  finally { await browser.close(); servers.forEach(s => s.close()); fs.rmSync(tmp, { recursive: true, force: true }); setImmediate(() => process.exit(process.exitCode || 0)); }
 })();

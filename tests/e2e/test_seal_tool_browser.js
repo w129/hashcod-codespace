@@ -4,7 +4,9 @@
 //  2. Platform account: free "Mis constancias" with only its approved constancias (preview + downloads); nothing to fabricate.
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
-const { spawn, execFileSync } = require('node:child_process');
+const { execFileSync } = require('node:child_process');
+const { trustedTls, httpsPhp } = require('./lib/https-front');
+const tls = trustedTls();   // HTTPS only, also in tests (php-cgi behind a local HTTPS server)
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto');
 const root = path.resolve(__dirname, '../..');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cst-ui-'));
@@ -14,11 +16,10 @@ sh(`cd ${tsaDir} && openssl req -x509 -newkey rsa:2048 -nodes -keyout ca.key -ou
 fs.writeFileSync(path.join(tsaDir, 'tsa.cnf'), `[ tsa ]\ndefault_tsa = t\n[ t ]\ndir = ${tsaDir}\nserial = $dir/tsaserial\ncrypto_device = builtin\nsigner_cert = $dir/tsa.crt\ncerts = $dir/cacert.pem\nsigner_key = $dir/tsa.key\nsigner_digest = sha256\ndefault_policy = 1.2.3.4.1\ndigests = sha256, sha512\naccuracy = secs:1\nordering = yes\ntsa_name = yes\ness_cert_id_alg = sha256\n`);
 const tsaPort = 31000 + Math.floor(Math.random() * 4000), appPort = 36000 + Math.floor(Math.random() * 4000);
 const env = { ...process.env, TSA_DIR: tsaDir, HASHCOD_SEAL_DB: path.join(tmp, 'db.sqlite'), HASHCOD_SEAL_ED25519_SEED_B64: crypto.randomBytes(32).toString('base64'),
-  HASHCOD_TSA_URL: `http://127.0.0.1:${tsaPort}/`, HASHCOD_TSA2_URL: 'off', HASHCOD_TSA_CA_FILE: path.join(tsaDir, 'cacert.pem'), RENDER: 'true', L8_AUTH_PEPPER: 'p'.repeat(40),
-  APP_ENV: 'test', HASHCOD_WEBHOOK_ALLOW_TEST_HTTP: '1', HASHCOD_OTS_CALENDARS: 'off', L8_DATA_ENCRYPTION_KEY: crypto.randomBytes(32).toString('hex') };
-const tsa = spawn('php', ['-S', `127.0.0.1:${tsaPort}`, path.join(root, 'tests/fixtures/local-tsa.php')], { env, stdio: 'ignore' });
-const app = spawn('php', ['-S', `127.0.0.1:${appPort}`, 'router.php'], { env, cwd: root, stdio: 'ignore' });
-const target = `http://127.0.0.1:${appPort}/`;
+  HASHCOD_TSA_URL: `https://127.0.0.1:${tsaPort}/`, HASHCOD_TSA2_URL: 'off', HASHCOD_TSA_CA_FILE: path.join(tsaDir, 'cacert.pem'), RENDER: 'true', L8_AUTH_PEPPER: 'p'.repeat(40),
+  APP_ENV: 'test', HASHCOD_WEBHOOK_ALLOW_TEST_LOOPBACK: '1', HASHCOD_OTS_CALENDARS: 'off', L8_DATA_ENCRYPTION_KEY: crypto.randomBytes(32).toString('hex') };
+const servers = [];
+const target = `https://127.0.0.1:${appPort}/`;
 const sealCookie = o => execFileSync('php', ['-r', "require 'mldsa-access.php'; echo mldsaSeal(json_decode($argv[1],true));", JSON.stringify(o)], { cwd: root, encoding: 'utf8' }).trim();
 
 const ADMIN_IP = '38.196.115.4';
@@ -27,7 +28,12 @@ const shots = process.env.SEAL_SHOT_DIR || os.tmpdir();
 const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()); i++) { if (i) await new Promise(r => setTimeout(r, 6000)); await attempt(); } };
 
 (async () => {
+  servers.push(await httpsPhp({ script: path.join(root, 'tests/fixtures/local-tsa.php'), cwd: tsaDir, env, tls, port: tsaPort }),
+    await httpsPhp({ script: path.join(root, 'router.php'), cwd: root, env, tls, port: appPort }));
   const browser = await chromium.launch({ headless: true });
+  // every page trusts the throwaway test certificate
+  const newContext = browser.newContext.bind(browser), newPage = browser.newPage.bind(browser);
+  browser.newContext = (o = {}) => newContext({ ignoreHTTPSErrors: true, ...o }); browser.newPage = (o = {}) => newPage({ ignoreHTTPSErrors: true, ...o });
   try {
     const exp = Math.floor(Date.now() / 1000) + 86400, host = `127.0.0.1:${appPort}`;
     for (let i = 0; i < 60; i++) { try { if ((await fetch(target + 'robots.txt')).ok) break; } catch {} await new Promise(r => setTimeout(r, 150)); }
@@ -170,7 +176,7 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
 
     // Integraciones: signed webhooks registered by the admin; the secret is shown once; a test ping is delivered
     const received = [];
-    const receiver = require('node:http').createServer((req, res) => { let b = ''; req.on('data', c => b += c); req.on('end', () => { received.push({ headers: req.headers, body: b }); res.end('ok'); }); });
+    const receiver = require('node:https').createServer({ key: tls.key, cert: tls.cert }, (req, res) => { let b = ''; req.on('data', c => b += c); req.on('end', () => { received.push({ headers: req.headers, body: b }); res.end('ok'); }); });
     await new Promise(r => receiver.listen(0, '127.0.0.1', r));
     await admin.click('[role=tab]:has-text("Integraciones")');
     await admin.waitForSelector('.hst-integrations > .hst-empty');
@@ -187,7 +193,7 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
     await admin.fill('.hst-integrations input[type=url]', 'https://192.168.1.10/hook');
     await admin.click('.hst-integrations > form button[type=submit]');
     await admin.waitForSelector('.hst-integrations [role=alert]:has-text("no una IP")');
-    await admin.fill('.hst-integrations input[type=url]', `http://127.0.0.1:${receiver.address().port}/hook`);
+    await admin.fill('.hst-integrations input[type=url]', `https://127.0.0.1:${receiver.address().port}/hook`);
     await admin.click('.hst-integrations > form button[type=submit]');
     const whSecret = await admin.locator('.hst-integrations > .hst-secret code').textContent();
     assert.match(whSecret, /^whsec_[a-f0-9]{48}$/, 'the secret is shown once after creating');
@@ -269,6 +275,10 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
         await page.waitForTimeout(11000);   // the steps above use most of the per-IP API burst (40 requests / 10 s)
         await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: target.replace(/\/$/, '') });
         const [ld] = await Promise.all([page.waitForEvent('download'), page.click('.hst-mine a:has-text("JSON-LD")')]);
+        if (await ld.failure()) {   // diagnose a cancelled download: what does the same URL answer?
+          const href = await page.getAttribute('.hst-mine a:has-text("JSON-LD")', 'href');
+          console.error('JSON-LD download failed:', await ld.failure(), href, await page.evaluate(async u => { const r = await fetch(u); return r.status + ' ' + [...r.headers].map(h => h.join(': ')).join(' | ') + ' ' + (await r.text()).slice(0, 200); }, href));
+        }
         const ldDoc = JSON.parse(fs.readFileSync(await ld.path(), 'utf8'));
         assert(ld.suggestedFilename() === `${number}.credential.jsonld` && ldDoc.proof && ldDoc.credentialSubject.constancia === number, 'the owner downloads the signed JSON-LD');
         await page.click('.hst-share-btn:has-text("Copiar enlace")');
@@ -540,5 +550,5 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
     }
     console.log('Seal tool: OK (admin seals and destines; account sees only its approved constancias)');
   } catch (e) { console.error(e); process.exitCode = 1; }
-  finally { await browser.close(); tsa.kill(); app.kill(); fs.rmSync(tmp, { recursive: true, force: true }); }
+  finally { await browser.close(); servers.forEach(s => s.close()); fs.rmSync(tmp, { recursive: true, force: true }); setImmediate(() => process.exit(process.exitCode || 0)); }
 })();

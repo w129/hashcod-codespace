@@ -15,6 +15,7 @@ on:
       - 'Caddyfile'
       - 'vpn-gate-lib.php'
       - 'center-empty-state-build/Seal*'
+      - 'components/center-empty-state.bundle.*'
       - 'center-empty-state-build/seal-*'
       - 'center-empty-state-build/tokenization.css'
       - 'tests/e2e/test_constancia_*'
@@ -89,6 +90,9 @@ jobs:
 
       - name: Tokenized projects over HTTPS (verified uploads, limits, publish, isolated origin, revoke)
         run: node tests/e2e/test_constancia_projects_http.js
+
+      - name: «Publicar proyecto» in Chromium over HTTPS (browser-side SHA-512 check, publish, delete; desktop and phone)
+        run: node tests/e2e/test_constancia_projects_ui.js
 
       - name: Accessibility audit (public pages, account tools, admin tabs)
         run: node tests/e2e/test_constancia_a11y.js

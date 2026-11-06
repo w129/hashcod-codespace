@@ -11,6 +11,7 @@ import { merkleRoot, sha512File, sha512Text } from './seal-hash';
 import { takeSealPrefill } from './seal-prefill';
 import SealIntegrations from './SealIntegrations';
 import SealSummary from './SealSummary';
+import SealProject from './SealProject';
 import { SealRequestsQueue, SealSelfRequest, MyRequestsList, RequestUpdates } from './SealRequests';
 import './tokenization.css';
 import './pdf-extract.css';
@@ -59,6 +60,8 @@ function MyConstancias({ onClose }) {
   const [pdf, setPdf] = useState(null);           // { number, blob }
   const [opening, setOpening] = useState('');
   const [copied, setCopied] = useState('');        // `${number}:${what}` for a short confirmation
+  const [projects, setProjects] = useState({ byNumber: {}, domain: '', limits: null });   // tokenized projects (mode A)
+  const [projectOf, setProjectOf] = useState('');  // number of the constancia whose project panel is open
   const dialog = useRef(null), alive = useRef(true);
   const copy = async (key, text) => {
     try { await navigator.clipboard.writeText(text); setCopied(key); } catch { setCopied(`${key}:fail`); }
@@ -67,8 +70,9 @@ function MyConstancias({ onClose }) {
   const reduce = useReducedMotion();
   const load = useCallback(async () => {
     setState(s => ({ ...s, status: s.items.length ? 'refreshing' : 'loading', error: '' }));
-    const { status, data } = await api('/mine').catch(() => ({ status: 0, data: {} }));
+    const [{ status, data }, hosted] = await Promise.all([api('/mine').catch(() => ({ status: 0, data: {} })), api('/mine/projects').catch(() => ({ status: 0, data: {} }))]);
     if (!alive.current) return;
+    if (hosted.data.ok) setProjects({ byNumber: Object.fromEntries(hosted.data.projects.map(p => [p.number, p])), domain: hosted.data.domain, limits: hosted.data.limits });
     if (status === 401) { setState({ status: 'signin', items: [], error: data.error || '' }); return; }
     if (!data.ok) { setState(s => ({ ...s, status: 'error', error: data.error || 'No se pudieron leer tus constancias.' })); return; }
     setState({ status: 'ok', items: data.items, error: '' });
@@ -76,11 +80,17 @@ function MyConstancias({ onClose }) {
   useEffect(() => { alive.current = true; load(); return () => { alive.current = false; }; }, [load]);
   useEffect(() => {
     const previous = document.body.style.overflow; document.body.style.overflow = 'hidden';
-    const onKey = event => { if (event.key === 'Escape') { if (pdf) setPdf(null); else onClose(); } };
+    const onKey = event => { if (event.key === 'Escape') { if (pdf) setPdf(null); else if (projectOf) setProjectOf(''); else onClose(); } };
     window.addEventListener('keydown', onKey);
     return () => { document.body.style.overflow = previous; window.removeEventListener('keydown', onKey); };
-  }, [onClose, pdf]);
-  useEffect(() => { dialog.current?.querySelector('[data-autofocus]')?.focus(); }, [state.status, pdf]);
+  }, [onClose, pdf, projectOf]);
+  useEffect(() => { dialog.current?.querySelector('[data-autofocus]')?.focus(); }, [state.status, pdf, projectOf]);
+  const projectItem = projectOf ? state.items.find(i => i.number === projectOf) : null;
+  const projectChanged = (number, project, action) => setProjects(current => {
+    const byNumber = { ...current.byNumber };
+    if (action === 'delete' || !project) delete byNumber[number]; else byNumber[number] = project;
+    return { ...current, byNumber };
+  });
   const file = (number, ext) => `${API}/mine/file/${number}.${ext}`;
   const preview = async number => {
     setOpening(number);
@@ -93,14 +103,16 @@ function MyConstancias({ onClose }) {
       initial={reduce ? { opacity: 0 } : { opacity: 0, y: 10, scale: .985 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: reduce ? 0 : .2 }}>
       <header className="htk-header">
         <div className="htk-title-group"><span className="htk-mark"><SealIcon /></span>
-          <div><span className="htk-eyebrow">Hashcod · PSOT</span><h2 id="hst-title">{pdf ? `Constancia ${pdf.number}` : asking ? 'Solicitar una constancia' : 'Mis constancias'}</h2></div></div>
+          <div><span className="htk-eyebrow">Hashcod · PSOT</span><h2 id="hst-title">{pdf ? `Constancia ${pdf.number}` : projectItem ? `Proyecto de ${projectItem.number}` : asking ? 'Solicitar una constancia' : 'Mis constancias'}</h2></div></div>
         <button className="htk-icon-button" type="button" aria-label="Cerrar" onClick={onClose}>×</button>
       </header>
       {pdf ? <div className="hst-body">
         <div className="hst-actions hst-actions--start"><button type="button" className="htk-button" data-autofocus onClick={() => setPdf(null)}>← Volver a mis constancias</button>
           <a className="htk-button htk-button--primary" href={file(pdf.number, 'pdf')} download>Descargar PDF</a></div>
         <div className="hst-sheet"><PdfPreview blob={pdf.blob} /></div>
-      </div> : asking ? <SealSelfRequest onCancel={() => setAsking(false)} onSent={() => { setAsking(false); setRequestsTick(t => t + 1); }} />
+      </div> : projectItem && projects.limits ? <SealProject key={projectItem.number} item={projectItem} project={projects.byNumber[projectItem.number] || null} domain={projects.domain} limits={projects.limits}
+        onBack={() => setProjectOf('')} onChange={(project, action) => projectChanged(projectItem.number, project, action)} />
+      : asking ? <SealSelfRequest onCancel={() => setAsking(false)} onSent={() => { setAsking(false); setRequestsTick(t => t + 1); }} />
       : <div className="hst-body" aria-busy={state.status === 'loading'}>
         <p className="htk-muted">Constancias de integridad aprobadas para tu cuenta. Cada una es una credencial firmada con sello de tiempo, verificable por cualquiera con su enlace o con <code>hcod verify</code>.</p>
         {state.status !== 'signin' && <div className="hst-actions hst-actions--start"><button type="button" className="htk-button htk-button--primary" onClick={() => setAsking(true)}>Solicitar una constancia</button>
@@ -125,6 +137,8 @@ function MyConstancias({ onClose }) {
               <a className="htk-button" href={file(item.number, 'content-credential.json')} download title="Manifiesto firmado que enlaza el archivo, su procedencia de IA y esta constancia (inspirado en C2PA)">Manifiesto</a>
               {item.otsReady && <a className="htk-button" href={file(item.number, 'ots')} download title={item.otsHeight ? `Confirmada en Bitcoin, bloque ${item.otsHeight}` : 'Anclaje en Bitcoin en curso (OpenTimestamps)'}>{item.otsHeight ? `Bitcoin · bloque ${item.otsHeight.toLocaleString('es')}` : 'Bitcoin (.ots)'}</a>}
               <a className="htk-button" href={item.verifyUrl.replace(/^https:\/\/[^/]+/, '')} target="_blank" rel="noreferrer">Verificar ↗</a>
+              {projects.limits && (item.status === 'vigente' || projects.byNumber[item.number]) && <button type="button" className="htk-button hst-project-open" onClick={() => setProjectOf(item.number)}
+                title="Aloja los archivos de esta constancia en su propia dirección https">{projects.byNumber[item.number] ? (projects.byNumber[item.number].status === 'published' ? 'Proyecto · publicado' : 'Proyecto · borrador') : 'Publicar como proyecto'}</button>}
             </div>
             <div className="hst-share" role="group" aria-label={`Compartir ${item.number}`}>
               <button type="button" className="hst-share-btn" onClick={() => copy(`${item.number}:link`, item.verifyUrl.replace(/\?.*$/, ''))}>{copied === `${item.number}:link` ? 'Enlace copiado' : copied === `${item.number}:link:fail` ? 'No se pudo copiar' : 'Copiar enlace de verificación'}</button>

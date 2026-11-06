@@ -193,3 +193,46 @@
 
 .hss-actions { display: inline-flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
 .hss-actions .hss-toggle { margin-left: 0; }
+
+/* «Publicar proyecto» (SealProject.jsx). Adapted from Watermelon UI's file-upload rows and inline destructive confirm,
+   and Beautiful UI's status pill + URL preview, on the .hst tokens. */
+.hst-project { gap: 12px; }
+.hst-project-create { display: grid; gap: 10px; }
+.hst-project-slug { display: flex; align-items: center; min-height: 40px; border: 1px solid #d6d6d6; border-radius: 10px; background: #fff; overflow: hidden; font: 12px/1.4 'IBM Plex Mono', ui-monospace, monospace; }
+.hst-project-slug:focus-within { border-color: #202020; box-shadow: 0 0 0 3px #2020201a; }
+.hst-project-slug > span { padding: 0 8px; color: var(--htk-muted, #6e6e6e); white-space: nowrap; }
+.hst-project-slug > span:last-child { overflow: hidden; text-overflow: ellipsis; }
+.hst-project-slug input { flex: 1 1 8ch; min-width: 6ch; border: 0; outline: 0; padding: 9px 0; font: inherit; color: #202020; background: transparent; }
+.hst-project-slug input[aria-invalid="true"] { color: #b3261e; }
+.hst-project-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border: 1px solid var(--htk-line, #ededed); border-radius: 12px; background: #fafafa; }
+.hst-project-head > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.hst-project-url { color: #202020; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.hst-project-url:focus-visible, .hst-project-drop:focus-within { outline: 2px solid #202020; outline-offset: 2px; }
+.hst-badge--draft { background: #f1f1f1; color: #555; }
+.hst-project-h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px; margin: 4px 0 6px; font-size: 13px; font-weight: 600; }
+.hst-project-h small { font-weight: 400; }
+.hst-project-committed, .hst-project-queue { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.hst-project-committed li { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 7px 10px; border: 1px solid var(--htk-line, #ededed); border-radius: 8px; }
+.hst-project-committed li small { color: #8a5a00; }
+.hst-project-committed li.is-done small { color: var(--htk-muted, #6e6e6e); }
+.hst-project-dot { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; border: 1.5px dashed #c4c4c4; font-size: 11px; font-weight: 700; color: #fff; }
+.is-done .hst-project-dot { border: 0; background: #1d7a46; }
+.hst-project-path { min-width: 0; overflow-wrap: anywhere; font: 12px/1.4 'IBM Plex Mono', ui-monospace, monospace; }
+.hst-project-drop { display: grid; gap: 4px; justify-items: center; padding: 20px 16px; border: 1.5px dashed #d0d0d0; border-radius: 12px; background: #fcfcfc; text-align: center; transition: border-color .15s, background .15s; }
+.hst-project-drop.is-over { border-color: #202020; background: #f5f5f5; }
+.hst-project-drop p { margin: 0 0 4px; }
+.hst-project-queue li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; padding: 7px 10px; border: 1px solid var(--htk-line, #ededed); border-radius: 8px; }
+.hst-project-state { white-space: nowrap; color: var(--htk-muted, #6e6e6e); }
+.hst-project-queue li.is-done .hst-project-state, .hst-project-queue li.is-match .hst-project-state { color: #1d7a46; font-weight: 600; }
+.hst-project-queue li.is-mismatch, .hst-project-queue li.is-error, .hst-project-queue li.is-toolarge { border-color: #f1c3bf; background: #fff8f7; }
+.hst-project-queue li.is-mismatch .hst-project-state, .hst-project-queue li.is-error .hst-project-state, .hst-project-queue li.is-toolarge .hst-project-state { color: #b3261e; font-weight: 600; }
+.hst-project-progress { grid-column: 1 / -1; }
+.hst-project-error { grid-column: 1 / -1; color: #b3261e; }
+.hst-project-note { margin: 0; }
+.hst-project-actions { justify-content: flex-start; align-items: center; }
+.hst-danger { color: #b3261e; }
+.hst-danger--solid { background: #b3261e; border-color: #b3261e; color: #fff; }
+.hst-confirm { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 8px 6px 12px; border: 1px solid #f1c3bf; border-radius: 10px; background: #fff8f7; }
+.hst-project-ok { margin: 0; color: #1d7a46; font-weight: 600; }
+@media (max-width: 600px) { .hst-project-slug > span:first-child { display: none; } .hst-project-actions > *, .hst-confirm { flex: 1 1 100%; } }
+@media (prefers-reduced-motion: reduce) { .hst-project-drop { transition: none; } }

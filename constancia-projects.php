@@ -89,7 +89,9 @@ function constanciaProjectOut(PDO $pdo, array $project, array $row): array {
     $missing = isset($committed['']) ? ($files ? [] : ['(el archivo de la constancia)']) : array_values(array_diff(array_keys($committed), $have));
     return ['number' => $project['number'], 'slug' => $project['slug'], 'url' => constanciaProjectUrl((string)$project['slug']), 'status' => $project['status'],
         'constanciaStatus' => $row['status'], 'files' => array_map(fn($f) => ['path' => $f['path'], 'size' => (int)$f['size']], $files),
-        'missing' => $missing, 'bytes' => array_sum(array_map(fn($f) => (int)$f['size'], $files)), 'createdAt' => (int)$project['created_at'], 'updatedAt' => (int)$project['updated_at']];
+        'missing' => $missing, 'bytes' => array_sum(array_map(fn($f) => (int)$f['size'], $files)), 'createdAt' => (int)$project['created_at'], 'updatedAt' => (int)$project['updated_at'],
+        // what the constancia registers, so the owner's browser can check each file BEFORE uploading it (path null: a single-file constancia)
+        'committed' => array_map(fn($path, $sha) => ['path' => $path === '' ? null : (string)$path, 'sha512' => $sha], array_keys($committed), array_values($committed))];
 }
 
 /** Creates the project of a constancia the account owns (vigente). Throws InvalidArgumentException with a Spanish message. */

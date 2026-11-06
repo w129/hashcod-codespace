@@ -54,6 +54,8 @@ constanciaProjectAddFile($pdo, $batchProject, $row('HC-2026-000002'), 'index.htm
 constanciaProjectAddFile($pdo, $batchProject, $row('HC-2026-000002'), 'js/app.js', 'console.log(1)');
 check(throws(fn() => constanciaProjectAddFile($pdo, $batchProject, $row('HC-2026-000002'), 'big.bin', str_repeat('x', 70)), 'tamaño máximo'), 'a file over the per-file limit is refused');
 $out = constanciaProjectOut($pdo, $batchProject, $row('HC-2026-000002'));
+check($out['committed'][0] === ['path' => 'index.html', 'sha512' => $sha('<h1>web</h1>')] && count($out['committed']) === 3, 'account view: the registered paths and SHA-512, for checking in the browser before uploading');
+check(constanciaProjectOut($pdo, $single, $row('HC-2026-000001'))['committed'] === [['path' => null, 'sha512' => $sha('<h1>hola</h1>')]], 'single-file constancia: one registered digest, no path');
 check(count($out['files']) === 2 && $out['missing'] === ['big.bin'] && $out['bytes'] === strlen('<h1>web</h1>') + strlen('console.log(1)'), 'account view: files present and the committed ones still missing');
 
 // publish rules

@@ -170,6 +170,17 @@ async function keyboard(page, scope = null) {
     await page.waitForSelector(`#d5SealTool .hst-mine li:has-text("${sealed.number}")`);
     for (const problem of await page.evaluate(audit, '#d5SealTool')) report.push(`[tool] Mis constancias: ${problem}`);
     for (const problem of await keyboard(page, '#d5SealTool')) report.push(`[keyboard] Mis constancias: ${problem}`);
+    // «Publicar proyecto»: the address form, then the project with its files, drop zone and actions
+    await page.click('#d5SealTool button:has-text("Publicar como proyecto")');
+    await page.waitForSelector('#d5SealTool .hst-project-create');
+    for (const problem of await page.evaluate(audit, '#d5SealTool')) report.push(`[tool] Publicar proyecto: ${problem}`);
+    for (const problem of await keyboard(page, '#d5SealTool')) report.push(`[keyboard] Publicar proyecto: ${problem}`);
+    await page.click('#d5SealTool .hst-project-create button[type=submit]');
+    await page.waitForSelector('#d5SealTool .hst-project-head', { timeout: 15000 });
+    for (const problem of await page.evaluate(audit, '#d5SealTool')) report.push(`[tool] Proyecto: ${problem}`);
+    for (const problem of await keyboard(page, '#d5SealTool')) report.push(`[keyboard] Proyecto: ${problem}`);
+    await page.click('#d5SealTool button:has-text("Volver a mis constancias")');
+    await page.waitForSelector('#d5SealTool .hst-mine');
     await page.click('#d5SealTool button:has-text("Solicitar una constancia")');
     await page.waitForSelector('#d5SealTool .hst-self');
     for (const problem of await page.evaluate(audit, '#d5SealTool')) report.push(`[tool] Solicitar una constancia: ${problem}`);
@@ -212,7 +223,7 @@ async function keyboard(page, scope = null) {
 
     if (report.length) { console.error(report.join('\n')); }
     assert.deepEqual(report, [], `${report.length} accessibility problems`);
-    console.log(`Constancia a11y: ${pages.length} public pages (light and dark), the account's tools (Mis constancias with Novedades, Solicitar una constancia) and the admin tabs (Emitir, Emitidas, Solicitudes, Integraciones, Resumen) — contrast, names, headings, keyboard and focus OK`);
+    console.log(`Constancia a11y: ${pages.length} public pages (light and dark), the account's tools (Mis constancias with Novedades, Publicar proyecto, Solicitar una constancia) and the admin tabs (Emitir, Emitidas, Solicitudes, Integraciones, Resumen) — contrast, names, headings, keyboard and focus OK`);
   } catch (e) { console.error(e.message || e); process.exitCode = 1; }
   finally { await browser.close(); servers.forEach(s => s.close()); fs.rmSync(tmp, { recursive: true, force: true }); setImmediate(() => process.exit(process.exitCode || 0)); }
 })();

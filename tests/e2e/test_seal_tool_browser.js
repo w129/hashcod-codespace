@@ -275,6 +275,10 @@ const retry = async (attempt, done) => { for (let i = 0; i < 4 && !(await done()
         await page.waitForTimeout(11000);   // the steps above use most of the per-IP API burst (40 requests / 10 s)
         await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: target.replace(/\/$/, '') });
         const [ld] = await Promise.all([page.waitForEvent('download'), page.click('.hst-mine a:has-text("JSON-LD")')]);
+        if (await ld.failure()) {   // diagnose a cancelled download: what does the same URL answer?
+          const href = await page.getAttribute('.hst-mine a:has-text("JSON-LD")', 'href');
+          console.error('JSON-LD download failed:', await ld.failure(), href, await page.evaluate(async u => { const r = await fetch(u); return r.status + ' ' + [...r.headers].map(h => h.join(': ')).join(' | ') + ' ' + (await r.text()).slice(0, 200); }, href));
+        }
         const ldDoc = JSON.parse(fs.readFileSync(await ld.path(), 'utf8'));
         assert(ld.suggestedFilename() === `${number}.credential.jsonld` && ldDoc.proof && ldDoc.credentialSubject.constancia === number, 'the owner downloads the signed JSON-LD');
         await page.click('.hst-share-btn:has-text("Copiar enlace")');

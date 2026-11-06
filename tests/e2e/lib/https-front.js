@@ -57,7 +57,8 @@ function httpsPhp({ script, cwd, env = {}, tls, phpArgs = [], port = 0 }) {
           const name = line.slice(0, i).trim(), value = line.slice(i + 1).trim();
           if (name.toLowerCase() === 'status') { status = parseInt(value, 10) || 200; continue; }
           const key = name.toLowerCase();
-          if (key === 'set-cookie') (headers[key] = headers[key] || []).push(value); else headers[key] = value;
+          // repeated headers are combined like any web server does (e.g. Vary: Cookie + Vary: Accept-Encoding); cookies stay separate
+          if (key === 'set-cookie') (headers[key] = headers[key] || []).push(value); else headers[key] = headers[key] ? `${headers[key]}, ${value}` : value;
         }
         if (headers.location && status === 200) status = 302;
         delete headers['content-length'];

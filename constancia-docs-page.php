@@ -152,7 +152,7 @@ TXT;
 
     $nav = '<nav class="cvd-nav" aria-label="Contenido"><a href="#lote">API por lotes</a><a href="#jsonld">JSON-LD firmado</a><a href="#webhooks">Webhooks</a><a href="#sdk">SDK</a><a href="#cli">hcod verify</a></nav>';
     return '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-        . '<title>Integraciones · Constancias Hashcod</title><link rel="stylesheet" href="/components/constancia-verify.css?v=17"></head><body><main class="cv cvd">'
+        . '<title>Integraciones · Constancias Hashcod</title><link rel="stylesheet" href="/components/constancia-verify.css?v=18"></head><body><main class="cv cvd">'
         . '<p class="cv-domain">Dominio verificado: <strong>' . $e($domain) . '</strong> <small>(las URL de esta guía usan este dominio)</small></p>'
         . '<h1>Integra las constancias en tus sistemas</h1>'
         . '<p class="cv-lead">Verifica obras y archivos tokenizados —también los creados con IA— desde tu código: consulta por lotes, guarda la prueba firmada y recibe avisos firmados cuando una constancia se emite o se revoca. Sin claves de API para leer: todo lo público es verificable por cualquiera.</p>'

@@ -24,7 +24,7 @@ function constanciaHomePage(string $domain, array $counts): string {
     return '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         . '<title>Constancias Hashcod · Tokeniza lo que creas con IA</title>'
         . '<meta name="description" content="Registra, prueba y verifica lo que creas con IA: constancia firmada con sello de tiempo, procedencia de IA, credencial de contenido y anclaje en Bitcoin. Verificable por cualquiera, sin subir tus archivos.">'
-        . '<link rel="canonical" href="https://' . $e($domain) . '/constancias"><link rel="stylesheet" href="/components/constancia-verify.css?v=17"></head><body><main class="cv cvh">'
+        . '<link rel="canonical" href="https://' . $e($domain) . '/constancias"><link rel="stylesheet" href="/components/constancia-verify.css?v=18"></head><body><main class="cv cvh">'
         . '<p class="cv-domain">Dominio verificado: <strong>' . $e($domain) . '</strong> <small>(comprueba que la barra de direcciones muestre este dominio)</small></p>'
 
         . '<header class="cvh-hero"><p class="cvh-eyebrow">Constancias Hashcod</p><h1>Tokeniza lo que creas con IA</h1>'

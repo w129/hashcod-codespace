@@ -173,3 +173,18 @@ function constanciaProjectBySlug(PDO $pdo, string $slug): ?array {
     $st->execute([strtolower($slug)]);
     return $st->fetch(PDO::FETCH_ASSOC) ?: null;
 }
+
+/**
+ * The public face of a constancia's project for its verification page (step 5): only a published project of a vigente
+ * constancia, and only its address. Shown whatever the constancia's visibility: publishing a project makes its address
+ * public by the owner's own choice; nothing else of a private constancia is revealed through it.
+ */
+function constanciaProjectPublic(PDO $pdo, string $number, string $status): ?array {
+    if ($status !== 'vigente') return null;
+    try {
+        $project = constanciaProjectGet($pdo, $number);
+    } catch (Throwable $e) { return null; }   // no projects table yet, read-only replica…: the verification page never fails for it
+    if (!$project || $project['status'] !== 'published') return null;
+    return ['url' => constanciaProjectUrl((string)$project['slug']), 'slug' => (string)$project['slug']];
+}
+

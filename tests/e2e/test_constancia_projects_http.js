@@ -122,6 +122,12 @@ const ADMIN_IP = '38.196.115.4';
       const seen = await page.evaluate(() => { let storage = 'available'; try { localStorage.length; } catch { storage = 'blocked'; } let cookie = 'available'; try { document.cookie; } catch { cookie = 'blocked'; } return { origin: window.origin, storage, cookie }; });
       assert.deepEqual(seen, { origin: 'null', storage: 'blocked', cookie: 'blocked' }, 'the page runs sandboxed: ' + JSON.stringify(seen));
     } finally { await browser.close(); }
+    // the public verification shows the hosted project (JSON and page), opening it without a referrer
+    j = await (await fetch(`${base}/api/constancia/public/${site}`)).json();
+    assert.deepEqual(j.project, { url: 'https://mi-web.p.hashcodcodespace.dev', slug: 'mi-web' }, 'the public JSON names the hosted project');
+    let html = await (await fetch(`${base}/verify/${site}`)).text();
+    assert(html.includes('<section class="cv-project"') && html.includes('href="https://mi-web.p.hashcodcodespace.dev/" target="_blank" rel="noopener noreferrer">Ver proyecto ↗</a>'), 'the verification page links «Ver proyecto ↗»');
+    assert(!/<script(?![^>]*\bsrc=)/.test(html.split('<section class="cv-project"')[1].split('</section>')[0]), 'no inline script in the card (strict CSP)');
     j = await (await api('/api/constancia/mine/projects')).json();
     assert(j.ok && j.projects.length === 1 && j.projects[0].slug === 'mi-web' && j.domain === 'p.hashcodcodespace.dev' && j.limits.perAccount === 3, 'listed with domain and limits');
     assert.equal((await (await api('/api/constancia/mine/projects', { cookie: OTHER })).json()).projects.length, 0, 'another account sees no projects');
@@ -138,6 +144,7 @@ const ADMIN_IP = '38.196.115.4';
     r = await api('/api/constancia/mine/projects', { json: { action: 'unpublish', number: site } });
     assert.equal((await r.json()).project.status, 'draft', 'unpublished');
     assert.equal((await visit('mi-web', '/')).status, 404, 'an unpublished project is no longer served');
+    assert(!(await (await fetch(`${base}/verify/${site}`)).text()).includes('cv-project') && !('project' in (await (await fetch(`${base}/api/constancia/public/${site}`)).json())), 'once unpublished, the verification no longer shows it');
     r = await api('/api/constancia/mine/projects', { json: { action: 'delete', number: single } });
     assert((await r.json()).project === null, 'deleted');
     console.log('Constancia projects (HTTPS): create, verified uploads, limits, publish, served from its isolated origin, list, revoke, unpublish, delete OK');

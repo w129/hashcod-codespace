@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/shared-state.php';
+require_once __DIR__ . '/hatch-share-tust.php';
 
 // Hatch Command "share a tablet": a Hashcod Pro account names a code pane and gets a public link
 // (https://<host>/<slug>) that shows a snapshot of that code to anyone who opens it, no account needed.
@@ -30,11 +31,16 @@ function hatchShareFile(string $slug): string { return hatchShareDir() . '/' . $
  */
 function hatchShareCreate(string $slug, array $payload): string {
     if (!hatchShareSlugValid($slug)) return 'invalid';
-    $code = (string)($payload['code'] ?? '');
-    if ($code === '' || strlen($code) > HATCH_SHARE_MAX_CODE_BYTES) return 'invalid';
-    if (strlen((string)($payload['oldCode'] ?? '')) > HATCH_SHARE_MAX_CODE_BYTES) return 'invalid';
-    if (strlen((string)($payload['filename'] ?? '')) > HATCH_SHARE_MAX_FILENAME) return 'invalid';
-    if (strlen((string)($payload['label'] ?? '')) > HATCH_SHARE_MAX_LABEL) return 'invalid';
+    if (array_key_exists('files', $payload) || ($payload['kind'] ?? null) === 'tust') {
+        $payload = hatchShareTustPayload($payload);
+        if ($payload === null) return 'invalid';
+    } else {
+        $code = (string)($payload['code'] ?? '');
+        if ($code === '' || strlen($code) > HATCH_SHARE_MAX_CODE_BYTES) return 'invalid';
+        if (strlen((string)($payload['oldCode'] ?? '')) > HATCH_SHARE_MAX_CODE_BYTES) return 'invalid';
+        if (strlen((string)($payload['filename'] ?? '')) > HATCH_SHARE_MAX_FILENAME) return 'invalid';
+        if (strlen((string)($payload['label'] ?? '')) > HATCH_SHARE_MAX_LABEL) return 'invalid';
+    }
 
     $json = json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
     if ($json === false) return 'error';
@@ -48,17 +54,20 @@ function hatchShareCreate(string $slug, array $payload): string {
             return 'error';
         }
         if ($claimed === false) return 'taken';
-        // null: Redis unavailable right now, fall through to the file
+        // A configured cloud store must remain authoritative: a local fallback cannot be read
+        // by hatchShareGet (or by the other replica) while Redis is configured.
+        return 'error';
     }
 
     $fh = @fopen(hatchShareFile($slug), 'x');
     if ($fh === false) return is_file(hatchShareFile($slug)) ? 'taken' : 'error';
+    $complete = false;
     try {
-        fwrite($fh, $json);
-        fflush($fh);
-        return 'created';
+        $complete = fwrite($fh, $json) === strlen($json) && fflush($fh);
+        return $complete ? 'created' : 'error';
     } finally {
         fclose($fh);
+        if (!$complete) @unlink(hatchShareFile($slug));
     }
 }
 

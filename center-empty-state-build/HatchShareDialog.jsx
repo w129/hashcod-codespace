@@ -4,6 +4,10 @@ import { DiffViewer } from './DiffViewer';
 import FileTree from './FileTree';
 import { getPanes, subscribePanes } from './hatch-pane-registry';
 import './hatch-share-dialog.css';
+import { useTust } from './TustContext';
+import TustShareDialog from './TustShareDialog';
+import { slugify, callShareApi } from './hatch-share-api';
+import useShareDialogFocus from './useShareDialogFocus';
 
 // The "AppShell"-style share window: a real FileTree in the sidebar (every Hatch Command pane, grouped
 // into Core/Languages — not just the one tablet whose Share button was clicked), the selected file's
@@ -32,27 +36,6 @@ function CheckMark() {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>;
 }
 
-function slugify(value) {
-  return (value || '')
-    .toLowerCase()
-    .normalize('NFKD').replace(/[̀-ͯ]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .slice(0, 40)
-    .replace(/-+$/g, '') || 'code';
-}
-
-async function callShareApi(body) {
-  const response = await fetch('/api/hatch-share', {
-    method: 'POST', credentials: 'same-origin', cache: 'no-store',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify(body),
-  });
-  let data = {};
-  try { data = await response.json(); } catch { /* keep {} */ }
-  return { ok: response.ok && data.ok === true, status: response.status, data };
-}
-
 function buildTree(panes) {
   const core = panes.filter((p) => p.group === 'core');
   const languages = panes.filter((p) => p.group === 'languages');
@@ -62,7 +45,13 @@ function buildTree(panes) {
   return tree;
 }
 
-export default function HatchShareDialog({ openId, onClose }) {
+export default function HatchShareDialog({ openId, onClose, stackMode = false }) {
+  const [stack, setStack] = useState(stackMode);
+  return stack ? <TustShareDialog onClose={onClose} /> : <SingleHatchShareDialog openId={openId} onClose={onClose} onStack={() => setStack(true)} />;
+}
+
+function SingleHatchShareDialog({ openId, onClose, onStack }) {
+  const tust = useTust();
   const [panes, setPanes] = useState(() => getPanes());
   useEffect(() => subscribePanes(() => setPanes(getPanes())), []);
   const tree = useMemo(() => buildTree(panes), [panes]);
@@ -77,17 +66,17 @@ export default function HatchShareDialog({ openId, onClose }) {
   const [copied, setCopied] = useState(false);
   const rootRef = useRef(null);
   const copyTimerRef = useRef(null);
+  const busyRef = useRef(false);
+  const requestRef = useRef(null);
+  const aliveRef = useRef(true);
 
-  useEffect(() => {
-    const onKey = (event) => { if (event.key === 'Escape') onClose(); };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
+  useShareDialogFocus(rootRef, onClose, busyRef);
+  useEffect(() => { aliveRef.current = true; return () => { aliveRef.current = false; requestRef.current?.abort(); tust.setBusy(false); }; }, []);
 
   useEffect(() => () => { if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current); }, []);
 
   function selectPane(id) {
-    if (id === selectedId) return;
+    if (busyRef.current || id === selectedId) return;
     setSelectedId(id);
     setStatus('idle'); setError(''); setShareUrl('');
     const pane = panes.find((p) => p.id === id);
@@ -95,15 +84,20 @@ export default function HatchShareDialog({ openId, onClose }) {
   }
 
   async function createLink() {
-    if (!selected) return;
+    if (!selected || selected.ready === false || busyRef.current) return;
+    busyRef.current = true; tust.setBusy(true);
     const slug = slugify(name);
     if (slug !== name) setName(slug);
     setStatus('creating');
     setError('');
+    const controller = new AbortController(); requestRef.current = controller;
     const { ok, status: httpStatus, data } = await callShareApi({
       action: 'create', slug, code: selected.code, oldCode: selected.originalCode,
       lang: selected.lang, filename: selected.filename, label: selected.label,
-    });
+    }, controller.signal);
+    requestRef.current = null;
+    if (!aliveRef.current) return;
+    busyRef.current = false; tust.setBusy(false);
     if (ok) {
       setShareUrl(data.url || '');
       setStatus('created');
@@ -132,11 +126,11 @@ export default function HatchShareDialog({ openId, onClose }) {
   }
 
   return createPortal(
-    <div className="hsd-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+    <div className="hsd-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget && !busyRef.current) onClose(); }}>
       <section ref={rootRef} className="hsd-shell" role="dialog" aria-modal="true" aria-label="Compartir tablilla de código">
         <aside className="hsd-sidebar">
           <div className="hsd-sidebar-head">Sidebar</div>
-          <div className="hsd-sidebar-content">
+          <div className="hsd-sidebar-content" inert={status === 'creating' ? true : undefined}>
             {tree.length > 0
               ? <FileTree tree={tree} selectedId={selectedId} onSelect={selectPane} defaultExpandedDepth={1} />
               : <p className="hsd-sidebar-empty">Sin tablillas</p>}
@@ -148,6 +142,7 @@ export default function HatchShareDialog({ openId, onClose }) {
             <input
               className="hsd-content-name"
               value={name}
+              disabled={status === 'creating'}
               onChange={(event) => { setName(event.target.value); if (status !== 'idle' && status !== 'creating') setStatus('idle'); }}
               onBlur={(event) => setName(slugify(event.target.value))}
               maxLength={40}
@@ -158,16 +153,17 @@ export default function HatchShareDialog({ openId, onClose }) {
               type="button"
               className={`hsd-link-button${status === 'created' ? ' is-done' : ''}`}
               onClick={status === 'created' ? copyLink : createLink}
-              disabled={status === 'creating' || !selected}
+              disabled={status === 'creating' || !selected || selected.ready === false}
               aria-label={status === 'created' ? (copied ? 'Enlace copiado' : 'Copiar enlace') : 'Crear enlace para compartir'}
               title={status === 'created' ? 'Copiar enlace' : 'Crear enlace para compartir'}
             >
               {status === 'created' ? (copied ? <CheckMark /> : <LinkMark />) : <LinkMark />}
             </button>
-            <button type="button" className="hsd-close" aria-label="Cerrar" onClick={onClose}>×</button>
+            <button type="button" className="hsd-close" aria-label="Cerrar" disabled={status === 'creating'} onClick={onClose}>×</button>
           </header>
           <div className="hsd-page">
             <h2 className="hsd-page-title">Page content</h2>
+            {tust.ids.length > 0 && <button type="button" className="tust-enter-stack" disabled={status === 'creating'} onClick={onStack}>Compartir pila seleccionada ({tust.ids.length})</button>}
             {status === 'creating' && <p className="hsd-status">Creando enlace…</p>}
             {(status === 'taken' || status === 'error') && error && <p className="hsd-error" role="alert">{error}</p>}
             {status === 'created' && shareUrl && (

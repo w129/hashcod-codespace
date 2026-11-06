@@ -64,6 +64,9 @@ import SkillEditorIcon from './skill-chat/SkillEditorIcon';
 import { CodeBlockCommand } from './CodeBlockCommand';
 import { convertNpmCommand } from './lib/convert-npm-command';
 import ExtraLanguageTablets from './ExtraLanguageTablets';
+import { TustProvider } from './TustContext';
+import TustSelectButton from './TustSelectButton';
+import TustTray from './TustTray';
 import HatchShareDialog, { SparkleMark } from './HatchShareDialog';
 import { registerPane, unregisterPane } from './hatch-pane-registry';
 import { pushRunCommand, getRunCommand, getRunToken, subscribeRun } from './hatch-run-bus';
@@ -765,6 +768,7 @@ function CodePane({
         </div>
         <div className="hatch-code-header-actions">
           {beforeCopyAction}
+          <TustSelectButton id={paneKey} filename={filename} />
           <CodeToFilesButton code={code} filename={filename} onAccepted={onFilesAccepted} />
           <button
             className="hatch-code-run"
@@ -986,7 +990,7 @@ function HatchCodeEditor({ open, onClose }) {
   };
 
   return createPortal(
-    <AnimatePresence>
+    <TustProvider><AnimatePresence>
       <motion.div
         id="d5HatchBackdrop"
         className="hatch-modal-backdrop"
@@ -1067,6 +1071,7 @@ function HatchCodeEditor({ open, onClose }) {
             />
           </div>
 
+          <TustTray />
           <div id="d5HatchCodeGrid" className={`hatch-code-grid-scroll${codeImport.activeLanguages ? ' hatch-code-grid--minired' : ''}`}>
             <HashcodCommandPane onNavigate={navigateCommand} onCodeImport={codeImport.importCode} onWorkspaceRestore={codeImport.restoreWorkspace} draftNotice={modernDrafts.ready ? modernDrafts.notice : 'Cargando borradores de lenguajes…'} />
             {codeImport.activeLanguages && <div className="hcc-minired-workspace" role="status"><span><strong>Entorno de minired</strong> · {codeImport.activeLanguages.join(' · ')}<small>Bloques preparados. El entrenamiento y la exportación ONNX se realizan en tu software local.</small></span><button type="button" onClick={codeImport.showAll}>Mostrar todos los bloques</button></div>}
@@ -1215,7 +1220,7 @@ function HatchCodeEditor({ open, onClose }) {
           {codeImport.confirmation && <ConDatConfirmation data={codeImport.confirmation} onConfirm={codeImport.confirm} onCancel={codeImport.cancel} />}
         </motion.div>
       </motion.div>
-    </AnimatePresence>,
+    </AnimatePresence></TustProvider>,
     document.body,
   );
 }

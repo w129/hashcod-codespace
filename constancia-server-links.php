@@ -77,6 +77,8 @@ function constanciaServerPublic(PDO $pdo, string $number, string $status): ?arra
         if (!$node || !hash_equals((string)$node['owner_uid'], (string)$link['owner_uid']) || $node['status'] !== 'active' || !hncfReady()) return null;
         $plan = hnodesPlanFor($node);
         if ($plan['overPlan'] || $plan['effectiveVisibility'] !== 'public') return null;
-        return ['url' => 'https://' . hncfHostname($node), 'online' => hnodesView($node)['online'], 'declared' => true];
+        // online: the same rule as hnodesView(), read directly (no per-request scan of every server)
+        $seen = (int)(hnodesGet('seen:' . $node['id'])['at'] ?? 0);
+        return ['url' => 'https://' . hncfHostname($node), 'online' => $seen > time() - HNODES_ONLINE_SECONDS, 'declared' => true];
     } catch (Throwable $e) { return null; }   // the verification page never fails because of a server link
 }

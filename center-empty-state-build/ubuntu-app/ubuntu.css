@@ -54,6 +54,7 @@ html, body { margin: 0; height: 100%; background: var(--ubu-aubergine); color: v
 .ubu-steps a { display: inline-block; margin-top: 4px; color: #c34113; font-size: 14px; }
 .ubu-cmd { display: block; margin-top: 6px; padding: 6px 10px; background: var(--ubu-aubergine); color: #fff; border-radius: 2px;
   font: 14px/1.4 var(--ubu-mono); overflow-x: auto; white-space: pre-wrap; word-break: break-word; user-select: all; }
+.ubu-hint { display: block; margin-top: 4px; color: #5e5e5e; font-size: 13px; }
 .ubu-note { color: #5e5e5e; font-size: 13.5px; }
 .ubu-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; }
 .ubu-choice { min-height: 36px; padding: 4px 14px; border: 0; background: transparent; color: #111; font: 700 15px var(--ubu-mono);

@@ -7,12 +7,13 @@ declare(strict_types=1);
  *   GET /servidor/instalar.ps1?code=…   Windows: irm … | iex
  *   GET /servidor/instalar.sh?code=…    Mac / Linux: curl -fsSL … | sh
  *   GET /servidor/desinstalar.ps1 · /servidor/desinstalar.sh
+ *   GET /servidor/terminal.ps1 | .sh    the local terminal agent (Ubuntu, Bash › «este equipo»): runs in the user's window
  *   GET /servidor/agente/<file>         the agent files the installers download (server-only build: no npm needed)
  *   GET /denunciar[?s=12]               public abuse-report form for users' servers (posts to /api/nodes/report)
  */
 require_once __DIR__ . '/hashcod-nodes-lib.php';
 
-const HNI_AGENT_FILES = ['agent.js', 'node-link.js', 'gateway.js', 'tunnel.js', 'package.json'];
+const HNI_AGENT_FILES = ['agent.js', 'node-link.js', 'gateway.js', 'tunnel.js', 'package.json', 'terminal-server.js', 'package-lock.json'];   // the last two: the local terminal (/servidor/terminal.*)
 
 /** The origin the installer talks back to: the host the user downloaded it from (https, loopback http for tests). */
 function hniOrigin(): string {
@@ -49,6 +50,8 @@ function hnodesInstallServe(string $path): bool {
     switch ($path) {
         case '/servidor/instalar.ps1': hniSend(hniTemplate('install.ps1', $code), 'text/plain; charset=utf-8');
         case '/servidor/instalar.sh': hniSend(hniTemplate('install.sh', $code), 'text/plain; charset=utf-8');
+        case '/servidor/terminal.ps1': hniSend(hniTemplate('terminal.ps1', ''), 'text/plain; charset=utf-8');   // the local terminal (Ubuntu, Bash › este equipo)
+        case '/servidor/terminal.sh': hniSend(hniTemplate('terminal.sh', ''), 'text/plain; charset=utf-8');
         case '/servidor/desinstalar.ps1': hniSend(hniTemplate('uninstall.ps1', ''), 'text/plain; charset=utf-8');
         case '/servidor/desinstalar.sh': hniSend(hniTemplate('uninstall.sh', ''), 'text/plain; charset=utf-8');
         case '/servidor/instalar.cmd':

@@ -47,8 +47,8 @@ const agentRunning = () => { try { execSync(`pgrep -f "${DIR}/agent/[a]gent.js"`
     assert(text.includes(`irm '${origin}/servidor/instalar.ps1' | iex`) && /Reparando/.test(text), 'repair file has no code');
     r = await fetch(`${origin}/servidor/instalar.cmd?repair=1&code=${code}`);
     assert.match(r.headers.get('content-disposition'), /Instalar-servidor-Hashcod/, 'with a code it is an install');
-    for (const f of ['agent.js', 'node-link.js', 'gateway.js', 'tunnel.js', 'package.json']) assert((await fetch(`${origin}/servidor/agente/${f}`)).ok, f);
-    for (const bad of ['terminal-server.js', '..%2Fsecrets.php', 'install/install.sh']) assert.equal((await fetch(`${origin}/servidor/agente/${bad}`)).status, 404, 'not served: ' + bad);
+    for (const f of ['agent.js', 'node-link.js', 'gateway.js', 'tunnel.js', 'package.json', 'terminal-server.js', 'package-lock.json']) assert((await fetch(`${origin}/servidor/agente/${f}`)).ok, f);
+    for (const bad of ['..%2Fsecrets.php', 'gateway.test.js', 'node_modules', 'install/install.sh']) assert.equal((await fetch(`${origin}/servidor/agente/${bad}`)).status, 404, 'not served: ' + bad);
 
     // In production Caddy serves *.js itself; /servidor/* must reach PHP or the agent files 404 (as they once did).
     const caddy = fs.readFileSync(path.join(root, 'Caddyfile'), 'utf8');

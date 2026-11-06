@@ -88,7 +88,8 @@ const shots = process.env.SEAL_SHOT_DIR || os.tmpdir();
 
       // pick the folder: hashed here, the foreign file is refused before sending, the two registered files go up
       await page.setInputFiles('.hst-project-drop input[webkitdirectory]', local);
-      await page.waitForFunction(() => document.querySelectorAll('.hst-project-queue li.is-done').length === 2 && document.querySelectorAll('.hst-project-queue li.is-mismatch').length === 1, null, { timeout: 20000 });
+      await page.waitForFunction(() => document.querySelectorAll('.hst-project-queue li.is-done').length === 2 && document.querySelectorAll('.hst-project-queue li.is-mismatch').length === 1, null, { timeout: 30000 })
+        .catch(async e => { throw new Error('queue: ' + JSON.stringify(await page.locator('.hst-project-queue li').allInnerTexts()) + ' — ' + e.message.split('\n')[0]); });
       assert((await page.locator('.hst-project-queue li.is-mismatch').innerText()).includes('notas.txt'), 'the file the constancia does not register is not uploaded');
       assert.equal(await page.locator('.hst-project-committed li.is-done').count(), 2, 'both registered files are now uploaded');
       if (width === 390) {

@@ -126,7 +126,7 @@ function constanciaProjectResolve(PDO $pdo, string $slug, string $method, string
     }
     $file = $byPath[$relative];
     $blob = constanciaProjectBlobPath((string)$file['sha512']);
-    if (!is_file($blob)) return $with(constanciaProjectPage(503, 'Archivo no disponible', '<p>El archivo está registrado pero ahora mismo no se puede leer. Inténtalo más tarde.</p>', $number));
+    if (!constanciaProjectBlobEnsure((string)$file['sha512'])) return $with(constanciaProjectPage(503, 'Archivo no disponible', '<p>El archivo está registrado pero ahora mismo no se puede leer. Inténtalo más tarde.</p>', $number));
     $size = (int)$file['size'];
     $etag = '"' . substr((string)$file['sha512'], 0, 64) . '"';
     $headers = ['Content-Type' => constanciaProjectContentType($relative), 'ETag' => $etag, 'Cache-Control' => 'public, max-age=300, must-revalidate',

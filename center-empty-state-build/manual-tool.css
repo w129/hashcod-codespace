@@ -1,0 +1,49 @@
+/* Manual de la plataforma + tour (ManualTool.jsx). Spotlight/step-card pattern adapted from Spectrum UI's Tour, chapter list
+   from Animate UI's accordion, hero/CTA card from Beautiful UI — on the .htk-shell tokens. */
+.hmn-body { display: grid; gap: 14px; padding: 18px 20px 20px; overflow: auto; }
+.hmn-hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 18px; border: 1px solid #d9eedf; border-radius: 14px;
+  background: linear-gradient(135deg, #f3fbf6, #fff 70%); }
+.hmn-hero-text { display: grid; gap: 4px; max-width: 46ch; }
+.hmn-hero-text b { font-size: 15px; }
+.hmn-hero-text p { margin: 0; color: var(--htk-muted, #6e6e6e); }
+.hmn-hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.hmn-hero-actions a.htk-button { text-decoration: none; display: inline-flex; align-items: center; }
+.hmn-h { margin: 4px 0 0; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--htk-muted, #6e6e6e); }
+.hmn-chapters { display: grid; gap: 6px; }
+.hmn-chapter { border: 1px solid var(--htk-line, #ededed); border-radius: 12px; overflow: hidden; background: #fff; }
+.hmn .hmn-chapter-trigger { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0; padding: 10px 14px; border: 0; border-radius: 0; background: transparent;
+  box-shadow: none; color: #202020; font: 600 13.5px/1.3 Inter, system-ui, sans-serif; text-align: left; cursor: pointer; }
+.hmn .hmn-chapter-trigger:hover { background: #fafafa; }
+.hmn .hmn-chapter-trigger svg { margin-left: auto; flex: none; width: 16px; height: 16px; color: #6e6e6e; }
+.hmn .hmn-chapter h3, .hmn .hmn-chapter [data-slot="accordion-header"] { margin: 0; }
+.hmn-chapter-trigger:focus-visible { outline: 2px solid #202020; outline-offset: -2px; }
+.hmn-chapter-num { display: inline-grid; place-items: center; width: 22px; height: 22px; flex: none; border-radius: 50%; background: #141413; color: #fff; font: 700 11px/1 system-ui; }
+.hmn-chapter-body { padding: 0 14px 14px 46px; color: #303030; }
+.hmn-chapter-body p, .hmn-chapter-body ul, .hmn-chapter-body ol { margin: 0 0 8px; }
+.hmn-chapter-body ul, .hmn-chapter-body ol { padding-left: 18px; }
+.hmn-show { margin-top: 4px; }
+
+/* tour */
+.hmt { position: fixed; inset: 0; z-index: 2147483000; }
+.hmt-blocker { position: absolute; inset: 0; cursor: default; }
+.hmt-spot { position: fixed; border-radius: 14px; box-shadow: 0 0 0 9999px rgba(12, 12, 11, .62), 0 0 0 2px #fff, 0 0 0 6px rgba(29, 122, 70, .55); pointer-events: none; }
+.hmt-dim { position: fixed; inset: 0; background: rgba(12, 12, 11, .62); pointer-events: none; }
+.hmt-card { position: fixed; width: min(360px, calc(100vw - 24px)); padding: 16px 16px 12px; border: 1px solid #e5e5e5; border-radius: 16px; background: #fff; color: #202020;
+  box-shadow: 0 18px 50px #0000002e, 0 2px 6px #00000014; font: 400 13px/1.5 Inter, system-ui, sans-serif; text-align: left; }
+.hmt-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.hmt-step { font: 700 10px/1 ui-monospace, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; color: #1d7a46; }
+.hmt-skip { border: 0; background: none; padding: 4px 2px; color: #555; font: inherit; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.hmt-skip:focus-visible { outline: 2px solid #202020; outline-offset: 2px; border-radius: 4px; }
+.hmt-card h2 { margin: 0 0 6px; font-size: 16px; letter-spacing: -.01em; }
+.hmt-card p { margin: 0; color: #3a3a3a; }
+.hmt-progress { position: relative; height: 4px; margin: 14px 0 12px; overflow: hidden; border-radius: 999px; background: #ececec; }
+.hmt-progress [data-slot="progress-indicator"] { width: 100%; height: 100%; border-radius: 999px; background: #1d7a46; }
+.hmt-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.hmt-actions a.htk-button { text-decoration: none; display: inline-flex; align-items: center; }
+.hmt-keys { margin: 10px 0 0 !important; font-size: 11px; color: #6e6e6e !important; text-align: right; }
+@media (max-width: 600px) {
+  .hmt-actions > * { flex: 1 1 auto; }
+  .hmt-keys { display: none; }
+  .hmn-chapter-body { padding-left: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .hmt-spot, .hmt-card { transition: none !important; } }

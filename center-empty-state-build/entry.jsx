@@ -37,6 +37,8 @@ import HashcodCloudTool from './HashcodCloudTool';
 import NotebookTool from './NotebookTool';
 import FormsTool from './FormsTool';
 import FormsIcon from './FormsIcon';
+import ManualTool from './ManualTool';
+import ManualIcon from './ManualIcon';
 import SealTool from './SealTool';
 import DiagramTool from './DiagramTool';
 import AnatomyTool from './AnatomyTool';
@@ -1743,6 +1745,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
   const [notice, setNotice] = useState("");
   const [pdfToolOpen, setPdfToolOpen] = useState(false);
   const [formsOpen, setFormsOpen] = useState(false);
+  const [manualOpen, setManualOpen] = useState(false);   // the platform manual and its guided tour
   const [sealOpen, setSealOpen] = useState(false);
   // «Novedades» dot on the seal button: only for signed-in accounts (one tiny request, privately cached 60 s);
   // «Mis constancias» keeps it in sync (hashcod:seal-unseen) when the account reads or marks its updates.
@@ -2271,6 +2274,18 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       </div>
       <div className="hashcod-empty-state-actions-row hashcod-forms-row">
       <button
+        id="d5ManualTrigger"
+        className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger"
+        type="button"
+        aria-label="Manual de la plataforma"
+        aria-haspopup="dialog"
+        aria-expanded={manualOpen ? "true" : "false"}
+        title="Manual y tour de la plataforma"
+        onClick={() => setManualOpen(true)}
+      >
+        <ManualIcon />
+      </button>
+      <button
         id="d5FormsTrigger"
         className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger"
         type="button"
@@ -2322,6 +2337,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       {drawdbOpen && <DrawdbTool onPublish={file => saveFiles([file])} onClose={() => setDrawdbOpen(false)} />}
       {backendOpen && <BackendTool onClose={() => setBackendOpen(false)} />}
       {formsOpen && <FormsTool onClose={() => setFormsOpen(false)} />}
+      {manualOpen && <ManualTool onClose={() => setManualOpen(false)} />}
       {sealOpen && <SealTool onClose={() => setSealOpen(false)} />}
       {pdfToolOpen && <PdfExtractTool onPublish={file => saveFiles([file])} onClose={() => setPdfToolOpen(false)} />}
       {hinFactoryOpen && <HinFactoryTool onClose={() => setHinFactoryOpen(false)} />}

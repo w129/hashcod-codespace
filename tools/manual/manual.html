@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Manual de Hashcod Codespace</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 18mm; }
+  @page :first { margin: 0; }
+  :root { --ink: #141413; --muted: #5f5f5a; --line: #e3e3de; --soft: #f6f6f3; --ok: #1d7a46; --ok-soft: #effaf3; --warn: #8a5a00; --warn-soft: #fffaf0; --bad: #b3261e; --accent: #d93025; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; color: var(--ink); font: 10.4pt/1.55 Inter, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+  h1, h2, h3 { letter-spacing: -.015em; line-height: 1.2; }
+  h1 { font-size: 23pt; margin: 0 0 6mm; padding-top: 2mm; }
+  h1 .num { display: block; font: 700 9pt/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .14em; color: var(--ok); text-transform: uppercase; margin-bottom: 3mm; }
+  h2 { font-size: 14pt; margin: 8mm 0 2.5mm; }
+  h3 { font-size: 11.5pt; margin: 5mm 0 1.5mm; }
+  p { margin: 0 0 2.6mm; }
+  ul, ol { margin: 0 0 3mm; padding-left: 5.5mm; }
+  li { margin: 0 0 1.2mm; }
+  code { font: 9pt ui-monospace, Menlo, Consolas, monospace; background: #ececf0; padding: .2mm 1.2mm; border-radius: 1mm; }
+  a { color: var(--ink); }
+  b { font-weight: 650; }
+  .chapter { page-break-before: always; }
+  figure { margin: 3mm 0 5mm; page-break-inside: avoid; }
+  figure img { display: block; width: 100%; border: 1px solid var(--line); border-radius: 2.5mm; }
+  figure.tall img { max-height: 225mm; width: auto; max-width: 100%; margin: 0 auto; object-fit: contain; }
+  figure.phone img { width: 62mm; margin: 0; }
+  figure.phones { display: flex; gap: 6mm; align-items: flex-start; }
+  figcaption { margin-top: 1.6mm; color: var(--muted); font-size: 8.8pt; }
+  .tip, .warn, .note { margin: 3mm 0 4mm; padding: 3mm 4mm; border-radius: 2.5mm; page-break-inside: avoid; }
+  .tip { background: var(--ok-soft); border: 1px solid #9fd8b3; }
+  .warn { background: var(--warn-soft); border: 1px solid #f2c97d; }
+  .note { background: var(--soft); border: 1px solid var(--line); }
+  .tip b:first-child, .warn b:first-child, .note b:first-child { display: block; margin-bottom: 1mm; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 5mm; font-size: 9.6pt; page-break-inside: auto; }
+  th, td { text-align: left; vertical-align: top; padding: 2mm 2.4mm; border-bottom: 1px solid var(--line); }
+  th { background: var(--soft); font-weight: 650; }
+  tr { page-break-inside: avoid; }
+  .badge { display: inline-block; min-width: 5.6mm; height: 5.6mm; border-radius: 50%; background: var(--accent); color: #fff; font: 700 8.5pt/5.6mm system-ui; text-align: center; }
+  .steps { counter-reset: s; list-style: none; padding: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 9mm; margin-bottom: 2mm; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: .2mm; width: 6mm; height: 6mm; border-radius: 50%; background: var(--ink); color: #fff; font: 700 8.5pt/6mm system-ui; text-align: center; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .grid2 figure { margin: 0 0 3mm; }
+  .tool { page-break-inside: avoid; margin-bottom: 5mm; }
+  .tool h3 { display: flex; gap: 2mm; align-items: baseline; }
+  .tool h3 small { font-weight: 500; color: var(--muted); font-size: 8.8pt; }
+  /* cover */
+  .cover { height: 297mm; padding: 26mm 22mm; display: flex; flex-direction: column; justify-content: space-between; background: #141413; color: #f6f6f3; }
+  .cover .eyebrow { font: 700 9pt/1 ui-monospace, Menlo, monospace; letter-spacing: .2em; text-transform: uppercase; color: #9fd8b3; }
+  .cover h1 { font-size: 40pt; margin: 8mm 0 4mm; color: #fff; padding: 0; }
+  .cover p { color: #cfcfc8; font-size: 12.5pt; max-width: 140mm; }
+  .cover img { width: 100%; border-radius: 4mm; border: 1px solid #333; }
+  .cover .meta { display: flex; justify-content: space-between; font-size: 9.5pt; color: #a3a29b; border-top: 1px solid #333; padding-top: 5mm; }
+  .toc { columns: 2; column-gap: 10mm; font-size: 10.2pt; }
+  .toc a { text-decoration: none; display: flex; justify-content: space-between; padding: 1.4mm 0; border-bottom: 1px dotted #ccc; break-inside: avoid; }
+  .toc .n { color: var(--ok); font-weight: 700; margin-right: 3mm; }
+</style>
+</head>
+<body>
+
+<!-- ============ PORTADA ============ -->
+<section class="cover">
+  <div>
+    <div class="eyebrow">DIKTATCART · Hashcod</div>
+    <h1>Manual de Hashcod Codespace</h1>
+    <p>Guía completa de la plataforma: qué hay en cada área, para qué sirve y cómo hacer cada cosa, paso a paso, con imágenes reales de la plataforma.</p>
+  </div>
+  <img src="img/01-portada.jpg" alt="">
+  <div class="meta"><span>hashcodcodespace.dev</span><span>Edición de noviembre de 2026</span></div>
+</section>
+
+<!-- ============ ÍNDICE ============ -->
+<section class="chapter">
+  <h1>Contenido</h1>
+  <div class="toc">
+    <a href="#c1"><span><span class="n">1</span>Qué es Hashcod Codespace</span></a>
+    <a href="#c2"><span><span class="n">2</span>Cuenta, acceso y planes</span></a>
+    <a href="#c3"><span><span class="n">3</span>La pantalla principal</span></a>
+    <a href="#c4"><span><span class="n">4</span>La barra de acciones</span></a>
+    <a href="#c5"><span><span class="n">5</span>Archivos y almacenamiento</span></a>
+    <a href="#c6"><span><span class="n">6</span>El Toolbook: las 19 herramientas</span></a>
+    <a href="#c7"><span><span class="n">7</span>Constancias de autoría (PSOT)</span></a>
+    <a href="#c8"><span><span class="n">8</span>Proyectos tokenizados alojados</span></a>
+    <a href="#c9"><span><span class="n">9</span>Mis servidores</span></a>
+    <a href="#c10"><span><span class="n">10</span>Páginas públicas de verificación</span></a>
+    <a href="#c11"><span><span class="n">11</span>Panel de administración</span></a>
+    <a href="#c12"><span><span class="n">12</span>Cómo hacer… (guías rápidas)</span></a>
+    <a href="#c13"><span><span class="n">13</span>Uso en el móvil</span></a>
+    <a href="#c14"><span><span class="n">14</span>Seguridad y privacidad</span></a>
+    <a href="#c15"><span><span class="n">15</span>Problemas frecuentes</span></a>
+  </div>
+  <div class="note" style="margin-top:10mm"><b>Sobre las imágenes</b>Todas las capturas son de la plataforma real, con datos de ejemplo (la cuenta «Ana Creadora», sus constancias y su proyecto «Estudio Ana»). Algunas herramientas que se abren a pantalla completa se describen con texto.</div>
+</section>
+
+<!-- ============ 1 ============ -->
+<section class="chapter" id="c1">
+  <h1><span class="num">Capítulo 1</span>Qué es Hashcod Codespace</h1>
+  <p><b>Hashcod Codespace</b> (de DIKTATCART) es un espacio de trabajo en el navegador para crear con inteligencia artificial y <b>dejar constancia</b> de lo que creas. Reúne en una sola pantalla:</p>
+  <ul>
+    <li><b>Herramientas de creación</b>: cuaderno de IA, diagramas, procesador de textos, diseño, video, código, escáner de documentos y más, en el <b>Toolbook</b>.</li>
+    <li><b>Archivos</b>: tu almacén personal (<i>Files</i>), la nube permanente (<i>Hashcod Cloud</i>) y el envío de archivos entre dispositivos con un código.</li>
+    <li><b>Constancias de autoría (PSOT)</b>: certificados firmados con sello de tiempo que prueban <b>qué</b> archivo existía, <b>cuándo</b> y <b>de quién</b> es, verificables por cualquiera.</li>
+    <li><b>Proyectos tokenizados</b>: la web o el proyecto que registraste, publicado en su propia dirección <code>https://&lt;nombre&gt;.p.hashcodcodespace.dev</code>.</li>
+    <li><b>Mis servidores</b>: conecta un equipo tuyo y publícalo en <code>https://s&lt;número&gt;.hashcodcodespace.dev</code>.</li>
+  </ul>
+  <h2>Cómo está organizada</h2>
+  <table>
+    <tr><th style="width:32%">Área</th><th>Para qué sirve</th></tr>
+    <tr><td>Pantalla principal</td><td>El punto de partida: barra superior, Hashcod Command, barra de acciones, archivos y Toolbook (capítulo 3).</td></tr>
+    <tr><td>Toolbook</td><td>La rejilla de 19 herramientas que se abren en una ventana o a pantalla completa (capítulo 6).</td></tr>
+    <tr><td>Mis constancias</td><td>Tus constancias aprobadas, sus descargas, solicitudes y proyectos (capítulos 7 y 8).</td></tr>
+    <tr><td>Páginas públicas</td><td>Verificación de constancias, lotes, manifiestos, transparencia, integraciones y denuncias (capítulo 10).</td></tr>
+    <tr><td>Administración</td><td>Solo para el administrador: cuentas, Pro, solicitudes, constancias, servidores y denuncias (capítulo 11).</td></tr>
+  </table>
+  <div class="tip"><b>Todo va por https</b>La plataforma, las verificaciones, los proyectos y los servidores usan siempre conexiones cifradas (https). Comprueba que la barra de direcciones del navegador muestre <b>hashcodcodespace.dev</b>.</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="chapter" id="c2">
+  <h1><span class="num">Capítulo 2</span>Cuenta, acceso y planes</h1>
+  <h2>Entrar</h2>
+  <ol class="steps">
+    <li>Abre <b>https://hashcodcodespace.dev</b> en el navegador (Chrome, Edge, Safari o Firefox actualizados).</li>
+    <li>Inicia sesión con tu cuenta. La primera vez, acepta los <b>términos de uso y la política de privacidad</b> (casilla «Acepto los términos…» al pie de la página).</li>
+    <li>Al entrar verás la pantalla principal (capítulo 3). Debajo del botón «Ver planes de Hashcod Pro» aparece el estado de tu plan, por ejemplo <i>«Hashcod Pro activo · 25 solicitudes al mes · hasta 11/17/2026»</i>.</li>
+  </ol>
+  <div class="warn"><b>Sin VPN</b>Hashcod no funciona a través de una VPN, proxy o Tor: si la tienes activa verás un aviso. Desactívala y recarga la página.</div>
+  <h2>Planes: Gratis y Hashcod Pro</h2>
+  <p>El botón <b>«Ver planes de Hashcod Pro»</b> de la pantalla principal muestra los planes y cómo pagar. Con <b>Hashcod Pro</b> se desbloquea, entre otras cosas:</p>
+  <ul>
+    <li>Subir archivos a <b>Hashcod Cloud</b>.</li>
+    <li>Publicar <b>proyectos tokenizados</b> y vincular un servidor a una constancia.</li>
+    <li>Más servidores en <b>Mis servidores</b> (5 en Pro, 1 en Gratis) y publicarlos para cualquiera.</li>
+    <li>Las herramientas y la biblioteca de formularios que requieren un periodo activo.</li>
+  </ul>
+  <p>Las <b>constancias</b> que el administrador emite para tu cuenta son gratuitas: siempre puedes verlas, descargarlas y compartirlas.</p>
+  <div class="note"><b>Pro asignado por el administrador</b>Además del pago, el administrador puede dar Pro a una cuenta desde <i>Administración › Negocio › Suscripciones</i> (capítulo 11).</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="chapter" id="c3">
+  <h1><span class="num">Capítulo 3</span>La pantalla principal</h1>
+  <p>Es lo primero que ves al entrar. Cada número de la imagen corresponde a un área:</p>
+  <figure><img src="img/02-portada-areas.jpg" alt=""><figcaption>Las áreas de la pantalla principal.</figcaption></figure>
+  <table>
+    <tr><th style="width:8mm">#</th><th style="width:44mm">Área</th><th>Qué hace</th></tr>
+    <tr><td><span class="badge">1</span></td><td>Barra Hashcod Codespace</td><td>La «isla» de arriba. Al pulsarla se abre un panel con <b>Música</b> (tu banda sonora local), <b>Enfoque</b>, <b>Notas</b>, <b>Utilidades</b> y <b>Ajustes</b>.</td></tr>
+    <tr><td><span class="badge">2</span></td><td>Hashcod Command</td><td>La terminal propia de la plataforma: abre herramientas y consulta datos escribiendo comandos (capítulo 4).</td></tr>
+    <tr><td><span class="badge">3</span></td><td>Tokenización, Ubicación y Roles</td><td>Tres botones: <b>Tokenización</b> (pedir la tokenización de un archivo), <b>Ubicación en tiempo real</b> (mapa) y <b>Editor de roles y skills</b>.</td></tr>
+    <tr><td><span class="badge">4</span></td><td>Barra de acciones paginada</td><td>«Anterior · 1 · 2 · 3 · Siguiente»: cada página muestra otro grupo de botones (capítulo 4).</td></tr>
+    <tr><td><span class="badge">5</span></td><td>Botones rápidos</td><td>Magpie, almacén de archivos (<i>File vault</i>), analizar PDF, Fábrica de mini redes neuronales (HIN) y Biblioteca de análisis.</td></tr>
+    <tr><td><span class="badge">6</span></td><td>Formularios y Constancias</td><td><b>Formularios PSOT</b> (biblioteca de PDF rellenables) y <b>Constancias de activos</b> («Mis constancias»).</td></tr>
+    <tr><td><span class="badge">7</span></td><td>Tortuga de Grey Walter</td><td>Un pequeño robot que explora la pantalla y muestra su carga: decorativo y lúdico.</td></tr>
+    <tr><td><span class="badge">8</span></td><td>Files</td><td>Tus archivos subidos. Pulsa uno para verlo; se abren con su propio código de acceso.</td></tr>
+    <tr><td><span class="badge">9</span></td><td>Panda de Hashcod</td><td>La mascota: interactúa con ella pulsándola.</td></tr>
+    <tr><td><span class="badge">10</span></td><td>Puntero y movimiento</td><td>Flechas para mover un puntero por la página sin ratón; <b>F2</b> activa el ratón.</td></tr>
+    <tr><td><span class="badge">11</span></td><td>Hashcod Cloud</td><td>Abre la nube permanente (capítulo 5).</td></tr>
+    <tr><td><span class="badge">12</span></td><td>Ver planes de Hashcod Pro</td><td>Planes y estado de tu suscripción.</td></tr>
+    <tr><td><span class="badge">13</span></td><td>Control IA</td><td>Abajo a la derecha: el asistente de IA de la plataforma.</td></tr>
+  </table>
+  <h2>Toda la página</h2>
+  <p>Debajo de lo anterior están el <b>Toolbook</b> (capítulo 6) y <b>«Proceso de tus solicitudes»</b>, que muestra el estado de las solicitudes de tokenización que enviaste.</p>
+  <figure class="tall"><img src="img/03-portada-completa.jpg" alt=""><figcaption>La pantalla principal completa, con el Toolbook y el proceso de solicitudes.</figcaption></figure>
+  <h2>Panel de la barra superior</h2>
+  <div class="grid2">
+    <figure><img src="img/22-barra-superior.jpg" alt=""><figcaption>Barra Hashcod Codespace abierta: Música, Enfoque, Notas, Utilidades y Ajustes.</figcaption></figure>
+    <figure><img src="img/24-panda.jpg" alt=""><figcaption>El panda de Hashcod.</figcaption></figure>
+  </div>
+  <p><b>Música:</b> pulsa «Añadir música» y elige audio de tu equipo; no se sube a ningún sitio y sigue sonando al minimizar la isla.</p>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="chapter" id="c4">
+  <h1><span class="num">Capítulo 4</span>La barra de acciones</h1>
+  <h2>Hashcod Command</h2>
+  <figure><img src="img/10-hashcod-command.jpg" alt=""><figcaption>Hashcod Command: comandos de instalación, la pila «Tust», la terminal y el espacio de trabajo con ejemplos.</figcaption></figure>
+  <ul>
+    <li><b>Arriba</b>: accesos a servicios (GitHub, Cloudflare, Java, CSS, Docker…) y comandos de instalación listos para copiar (shadcn, pnpm, npm, yarn, bun).</li>
+    <li><b>Tust</b>: una «pila» de bloques de código que puedes seleccionar en los paneles y <b>compartir</b> con «Compartir pila».</li>
+    <li><b>Escribe un comando de Hashcod</b>: por ejemplo <code>hashcod ayuda</code>, <code>hashcod abrir "fabrica"</code>, <code>hashcod estado minired</code>. <b>Tab</b> o <b>Enter</b> completa, <b>Ctrl + Enter</b> ejecuta y las flechas recuperan el historial.</li>
+    <li><b>Espacio de trabajo</b>: bloques de código guardados en tu navegador, con botones de ejemplo para empezar.</li>
+  </ul>
+  <h2>Páginas 1, 2 y 3</h2>
+  <p>Los botones redondos a la derecha cambian según la página elegida en «Anterior · 1 · 2 · 3 · Siguiente».</p>
+  <figure><img src="img/05-barra-pagina-2.jpg" alt=""><figcaption>Página 2 de la barra de acciones.</figcaption></figure>
+  <figure><img src="img/05-barra-pagina-3.jpg" alt=""><figcaption>Página 3 de la barra de acciones.</figcaption></figure>
+  <h2>Tokenización</h2>
+  <div class="grid2">
+    <figure><img src="img/11-tokenizacion.jpg" alt=""><figcaption>Solicitar tokenización de uno de tus archivos.</figcaption></figure>
+    <figure><img src="img/13-roles-skills.jpg" alt=""><figcaption>Editor de roles y skills.</figcaption></figure>
+  </div>
+  <ol class="steps">
+    <li>Pulsa <b>Tokenización</b>. Verás tus archivos disponibles en Files.</li>
+    <li>Pulsa el botón de envío (la flecha) junto al archivo que quieras tokenizar.</li>
+    <li>La solicitud queda pendiente de revisión por el administrador; su avance aparece en «Proceso de tus solicitudes».</li>
+  </ol>
+  <h2>Editor de roles y skills</h2>
+  <p>Crea «paquetes» de instrucciones y skills para la IA: escribe una idea y conviértela en archivos y herramientas; guarda versiones y descarga el resultado en ZIP.</p>
+  <h2>Ubicación en tiempo real</h2>
+  <p>Muestra un mapa con tu ubicación en tiempo real. Necesita conexión a internet para cargar el mapa y tu permiso de ubicación en el navegador.</p>
+  <h2>Magpie, PDF, Fábrica HIN y Biblioteca de análisis</h2>
+  <div class="grid2">
+    <figure><img src="img/14-magpie.jpg" alt=""><figcaption>Magpie: conecta tu instancia.</figcaption></figure>
+    <figure><img src="img/16-analizar-pdf.jpg" alt=""><figcaption>Analizar PDF.</figcaption></figure>
+    <figure><img src="img/17-fabrica-hin.jpg" alt=""><figcaption>Fábrica de mini redes neuronales (bloqueada hasta introducir el código).</figcaption></figure>
+    <figure><img src="img/18-biblioteca-analisis.jpg" alt=""><figcaption>Biblioteca de análisis.</figcaption></figure>
+  </div>
+  <ul>
+    <li><b>Magpie</b>: la interfaz original de Magpie. Escribe la dirección de tu instancia y su clave web y pulsa «Conectar Magpie». ¿No tienes instancia? Usa «Instalar Magpie».</li>
+    <li><b>Analizar PDF</b>: elige o arrastra un PDF (hasta 25 MB), marca los formatos de salida (vista visual, Markdown, JSON, HTML, texto) y pulsa «Analizar». El resultado se puede publicar en Files.</li>
+    <li><b>Fábrica HIN</b>: construye una mini red neuronal en cinco pasos (Configurar → Generar → Entrenar → Tarjeta → Publicar). Se desbloquea con un código de verificación que genera el administrador.</li>
+    <li><b>Biblioteca de análisis</b>: reúne ideas y contexto en «fichas de análisis». Pulsa «Crear primera ficha» para empezar.</li>
+  </ul>
+  <h2>Formularios PSOT y la Tortuga</h2>
+  <div class="grid2">
+    <figure><img src="img/19-formularios.jpg" alt=""><figcaption>Biblioteca de formularios PSOT.</figcaption></figure>
+    <figure><img src="img/20-tortuga.jpg" alt=""><figcaption>La Tortuga de Grey Walter y su estado.</figcaption></figure>
+  </div>
+  <p><b>Formularios</b>: 100 PDF rellenables organizados por categorías (cuenta de usuario, identidad, consentimientos, autoría, modelos y datasets, licencias…). Busca, elige uno para verlo y pulsa <b>«Descargar PDF»</b>.</p>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="chapter" id="c5">
+  <h1><span class="num">Capítulo 5</span>Archivos y almacenamiento</h1>
+  <p>Hay tres formas de guardar y mover archivos, cada una para un uso distinto:</p>
+  <table>
+    <tr><th style="width:36mm">Dónde</th><th>Para qué</th><th style="width:40mm">Se borra</th></tr>
+    <tr><td><b>Files</b> (File vault)</td><td>Tus archivos de trabajo, disponibles en la web y en la edición de escritorio. Cada archivo se abre con su código.</td><td>Cuando tú lo borras.</td></tr>
+    <tr><td><b>Hashcod Cloud</b></td><td>Guardar algo para siempre (hasta 500 MB por archivo). Subir requiere Pro.</td><td>Nunca: no tiene botón de borrar, a propósito.</td></tr>
+    <tr><td><b>Enviar archivos</b></td><td>Pasar archivos de un dispositivo a otro con un código.</td><td>A las 24 horas.</td></tr>
+  </table>
+  <div class="grid2">
+    <figure><img src="img/15-archivos.jpg" alt=""><figcaption>File vault: arrastra archivos o pulsa para elegirlos.</figcaption></figure>
+    <figure><img src="img/21-hashcod-cloud.jpg" alt=""><figcaption>Hashcod Cloud.</figcaption></figure>
+  </div>
+  <h2>Subir a Files</h2>
+  <ol class="steps">
+    <li>Pulsa el botón de almacén (<i>Open file storage</i>) en la barra de acciones.</li>
+    <li>Arrastra los archivos a la zona negra «Drop files here» o pulsa para elegirlos.</li>
+    <li>Aparecen en la lista y en el panel <b>Files</b> de la pantalla principal; pulsa uno para previsualizarlo.</li>
+  </ol>
+  <figure><img src="img/25-vista-archivo.jpg" alt=""><figcaption>Al pulsar un archivo del panel Files se pide su código y se muestra la vista previa.</figcaption></figure>
+  <h2>Hashcod Cloud</h2>
+  <p>Pulsa <b>«Subir archivo»</b> y elige el archivo (hasta 500 MB). Queda guardado de forma permanente. Si ves «El administrador todavía no configuró el almacenamiento», el administrador debe activarlo primero.</p>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="chapter" id="c6">
+  <h1><span class="num">Capítulo 6</span>El Toolbook: las 19 herramientas</h1>
+  <p>El Toolbook es la rejilla de círculos negros de la pantalla principal. Cada círculo abre una herramienta; las que se abren a pantalla completa tienen una <b>×</b> arriba a la derecha para volver. La barra «Toolbook 19/20» indica cuántos espacios están ocupados.</p>
+  <figure><img src="img/04-toolbook.jpg" alt=""><figcaption>El Toolbook. Por filas: Cuaderno de IA, Diagramas, Backend, drawDB · Empaquetador, Espacio de agentes, Hashcod Bash, Constructor visual · Escáner OCR, Hashcod Craft, Anatomy, OpenCode · OpenDesign, TwinDesk, Instalador APK, Sistema de Diseño · OpenFilm Studio, Enviar archivos, Mis servidores.</figcaption></figure>
+
+  <div class="tool"><h3>1. Cuaderno de IA</h3>
+    <figure><img src="img/30-tool-cuaderno-de-ia.jpg" alt=""></figure>
+    <p>Chat con IA basado en <b>tus fuentes</b>: elige archivos de Files como fuentes y pregunta; las respuestas citan de dónde sale cada dato. Incluye transformaciones de un clic (resumen, puntos clave, guía de estudio, glosario) y notas. El modelo lo configura el servidor: para activarlo, contacta a DIKTATCART por WhatsApp desde la propia herramienta.</p></div>
+
+  <div class="tool"><h3>2. Diagramas</h3>
+    <figure><img src="img/31-tool-diagramas.jpg" alt=""></figure>
+    <p>Crea diagramas de arquitectura y flujo. Pestañas: <b>Construir</b> (sin IA: elige tipo, tema, título, dirección, nodos y conexiones), <b>Crear con IA</b> (opcional), <b>Galería</b> de ejemplos y <b>Editor</b>. Exporta a HTML, SVG o PNG, o «Publicar en Files».</p></div>
+
+  <div class="tool"><h3>3. Backend</h3>
+    <figure><img src="img/32-tool-backend.jpg" alt=""></figure>
+    <p>Estado en vivo del servidor: almacenamiento, espacio en disco, base de constancias, criptografía y Supabase, y las <b>tareas programadas</b> (por ejemplo, la réplica de constancias), que se pueden «Ejecutar ahora».</p></div>
+
+  <div class="tool"><h3>4. drawDB</h3>
+    <p>Editor visual de bases de datos (tablas y relaciones), a pantalla completa. Los diagramas se guardan en tu navegador y puedes copiarlos a Files para llevarlos a otro equipo. Código fuente disponible en la propia herramienta (licencia AGPL).</p></div>
+
+  <div class="tool"><h3>5. Empaquetador</h3>
+    <figure><img src="img/34-tool-empaquetador.jpg" alt=""></figure>
+    <p>Une varios archivos de Files en <b>un solo documento</b> para pegarlo en un chat de IA. Elige los archivos (o «Todos»), el formato (XML, Markdown…) y opciones como quitar comentarios u <b>ocultar secretos</b> (claves y contraseñas). Pulsa «Empaquetar archivos». Todo ocurre en tu navegador: no se sube nada.</p></div>
+
+  <div class="tool"><h3>6. Espacio de agentes</h3>
+    <p>Un espacio de trabajo con agentes de IA a pantalla completa (basado en PI-Desktop). Tus proyectos se guardan en tu navegador; la clave del modelo la guarda el servidor de forma sellada.</p></div>
+
+  <div class="tool"><h3>7. Hashcod Bash</h3>
+    <p>Una terminal Linux real (Bash 5) que se ejecuta <b>dentro de tu navegador</b>. Lo que escribes no llega al servidor y tus archivos se guardan en el navegador. La primera vez descarga unos 25 MB; después abre más rápido.</p></div>
+
+  <div class="tool"><h3>8. Constructor visual</h3>
+    <p>Crea páginas web arrastrando y soltando bloques. Los sitios se guardan en la base de datos de la plataforma y cuentan para tu espacio de almacenamiento.</p></div>
+
+  <div class="tool"><h3>9. Escáner OCR</h3>
+    <p>Saca el texto de imágenes y documentos escaneados (Tesseract) en tu navegador, y genera un PDF con texto buscable. Las imágenes no llegan al servidor.</p></div>
+
+  <div class="tool"><h3>10. Hashcod Craft</h3>
+    <p>Un procesador de textos estilo Word que funciona en tu navegador (WordCraft). Los documentos se quedan en tu equipo.</p></div>
+
+  <div class="tool"><h3>11. Anatomy</h3>
+    <figure><img src="img/40-tool-anatomy.jpg" alt=""></figure>
+    <p>Figuras isométricas interactivas de objetos cotidianos (interruptores, cámara, cafetera…). <b>Galería</b> para explorarlas y <b>Generador</b> para pedir a la IA una figura nueva.</p></div>
+
+  <div class="tool"><h3>12. OpenCode</h3>
+    <p>Un agente de programación con chat, a pantalla completa. Sus comandos y archivos se ejecutan en la misma máquina Linux de Hashcod Bash, dentro de tu navegador.</p></div>
+
+  <div class="tool"><h3>13. OpenDesign</h3>
+    <figure><img src="img/42-tool-opendesign.jpg" alt=""></figure>
+    <p>Conecta tu instancia de OpenDesign para diseñar y trabajar con agentes. Escribe su dirección y pulsa «Conectar OpenDesign», o «Instalar OpenDesign» si aún no la tienes.</p></div>
+
+  <div class="tool"><h3>14. TwinDesk</h3>
+    <figure><img src="img/43-tool-twindesk.jpg" alt=""></figure>
+    <p>Conecta tu <b>teléfono</b> escaneando el código QR con su cámara (el código cambia cada pocos minutos) y mira y controla su pantalla desde aquí. El video viaja directo entre tu navegador y el teléfono.</p></div>
+
+  <div class="tool"><h3>15. Instalador APK</h3>
+    <figure><img src="img/44-tool-instalador-apk.jpg" alt=""></figure>
+    <p>Escanea el QR con el teléfono para abrir la página de descarga de las apps Android de la plataforma.</p></div>
+
+  <div class="tool"><h3>16. Sistema de Diseño</h3>
+    <figure><img src="img/45-tool-sistema-de-diseno.jpg" alt=""></figure>
+    <p>La guía de estilo viva de la plataforma: colores, tipografía, espaciado y botones. Pulsa cualquier muestra para <b>copiar</b> su variable CSS.</p></div>
+
+  <div class="tool"><h3>17. OpenFilm Studio</h3>
+    <figure><img src="img/46-tool-openfilm-studio.jpg" alt=""></figure>
+    <p>Editor de películas y videos en el navegador. Escribe un nombre y pulsa «Nueva película»; proyectos y medios se guardan en tu navegador.</p></div>
+
+  <div class="tool"><h3>18. Enviar archivos</h3>
+    <figure><img src="img/47-tool-enviar-archivos.jpg" alt=""></figure>
+    <ol class="steps">
+      <li>En <b>Enviar</b>, arrastra archivos o carpetas (hasta 200 por paquete) y pulsa «Enviar y obtener código».</li>
+      <li>Apunta el código (por ejemplo <code>K7Q-4MP</code>), o comparte el enlace o el QR.</li>
+      <li>En el otro dispositivo, abre la herramienta, elige <b>Recibir</b> y escribe el código. Verás imágenes, videos, código y PDF directamente.</li>
+    </ol>
+    <p>Los paquetes se borran a las 24 horas.</p></div>
+
+  <div class="tool"><h3>19. Mis servidores</h3>
+    <p>Conecta equipos tuyos a la plataforma y publícalos con su dirección https. Se explica en el capítulo 9.</p></div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section class="chapter" id="c7">
+  <h1><span class="num">Capítulo 7</span>Constancias de autoría (PSOT)</h1>
+  <p>Una <b>constancia</b> es un certificado digital que prueba que un archivo (o un lote de archivos) existía en una fecha, quién es su titular y cómo se usó la IA para crearlo. Cada una:</p>
+  <ul>
+    <li>Es una <b>credencial W3C firmada</b> (Ed25519) con <b>sello de tiempo</b> RFC 3161 de una autoridad externa.</li>
+    <li>Queda anotada en un <b>libro público de solo-anexión</b> y anclada en <b>Bitcoin</b> (OpenTimestamps).</li>
+    <li>La puede comprobar <b>cualquiera</b> con su enlace o con la herramienta <code>hcod verify</code>, incluso sin esta plataforma.</li>
+    <li><b>Tu archivo nunca se sube</b>: solo se envía su huella SHA-512, calculada en tu navegador.</li>
+  </ul>
+  <h2>Mis constancias</h2>
+  <p>Pulsa <b>Constancias de activos</b> (el sello, en la barra de acciones). Verás las constancias aprobadas para tu cuenta:</p>
+  <figure><img src="img/60-mis-constancias.jpg" alt=""><figcaption>Mis constancias, con dos constancias aprobadas y una solicitud pendiente.</figcaption></figure>
+  <table>
+    <tr><th style="width:38mm">Botón</th><th>Qué hace</th></tr>
+    <tr><td>Ver</td><td>Muestra el PDF de la constancia dentro de la plataforma.</td></tr>
+    <tr><td>PDF</td><td>Descarga el PDF/A, que lleva dentro el paquete <code>.cod</code> y la credencial de contenido.</td></tr>
+    <tr><td>.cod</td><td>El paquete de evidencia (credencial, sello de tiempo, libro).</td></tr>
+    <tr><td>JSON-LD</td><td>La credencial W3C firmada, verificable sin la plataforma.</td></tr>
+    <tr><td>Manifiesto</td><td>Credencial de contenido (inspirada en C2PA) que enlaza el archivo, su procedencia de IA y la constancia.</td></tr>
+    <tr><td>Bitcoin (.ots)</td><td>La prueba del anclaje en Bitcoin, cuando ya está disponible.</td></tr>
+    <tr><td>Verificar ↗</td><td>Abre la página pública de verificación.</td></tr>
+    <tr><td>Copiar enlace / insignia</td><td>Copia el enlace de verificación o un código HTML con la insignia para tu web.</td></tr>
+    <tr><td>Publicar como proyecto</td><td>Aloja los archivos registrados en su propia dirección (capítulo 8).</td></tr>
+  </table>
+  <figure><img src="img/61-mis-constancias-detalle.jpg" alt=""><figcaption>«Procedencia de IA» abierta: modelo o herramienta usada y aporte humano, firmados dentro de la constancia.</figcaption></figure>
+  <h2>Solicitar una constancia</h2>
+  <figure><img src="img/62-solicitar-constancia.jpg" alt=""><figcaption>Formulario «Solicitar una constancia».</figcaption></figure>
+  <ol class="steps">
+    <li>En Mis constancias pulsa <b>«Solicitar una constancia»</b>.</li>
+    <li>Arrastra el archivo de tu obra (o varios: hasta 200, se registran como un lote). Su huella se calcula en tu navegador; el archivo no se sube.</li>
+    <li>Completa: nombre de la obra, tipo, versión, licencia (opcional), tipo de titular y nombre, descripción, <b>uso de IA</b> (por ejemplo «Generado con IA»), visibilidad en la verificación (pública o privada), modelo o herramienta y tu aporte.</li>
+    <li>Acepta la declaración de autoría y envía. La solicitud aparece en «Mis solicitudes» como <b>Pendiente</b>.</li>
+    <li>Cuando el administrador la emite, la constancia aparece arriba como <b>Aprobada</b> y verás una novedad.</li>
+  </ol>
+  <div class="tip"><b>Privada o pública</b>Si eliges «privada», la página de verificación confirma que la constancia es válida pero oculta el titular y el nombre de la obra.</div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section class="chapter" id="c8">
+  <h1><span class="num">Capítulo 8</span>Proyectos tokenizados alojados</h1>
+  <p>Publica en internet <b>exactamente</b> los archivos que registra una constancia (por ejemplo, una web), en su propia dirección: <code>https://&lt;nombre&gt;.p.hashcodcodespace.dev</code>. Cada archivo se comprueba con su SHA-512: solo se aceptan los que registra la constancia, así que lo publicado es lo certificado.</p>
+  <h2>Crear y publicar un proyecto</h2>
+  <figure><img src="img/65-proyecto-nuevo.jpg" alt=""><figcaption>Elegir la dirección del proyecto.</figcaption></figure>
+  <ol class="steps">
+    <li>En <b>Mis constancias</b>, junto a una constancia vigente, pulsa <b>«Publicar como proyecto»</b>.</li>
+    <li>Escribe la <b>dirección</b> (se propone a partir del nombre de la obra): de 3 a 40 letras minúsculas, números o guiones. Debajo verás cómo quedará: <code>https://tu-nombre.p.hashcodcodespace.dev</code>.</li>
+    <li>Pulsa <b>Crear proyecto</b>.</li>
+    <li>Pulsa <b>Elegir archivos</b> o <b>Elegir carpeta</b>, o arrástralos. Cada archivo se comprueba en tu navegador: los que coinciden se suben (verás «Subido») y los demás se rechazan con el motivo.</li>
+    <li>Cuando estén todos, pulsa <b>Publicar proyecto</b> y luego <b>«Ver proyecto ↗»</b>.</li>
+  </ol>
+  <figure><img src="img/63-proyecto-panel.jpg" alt=""><figcaption>El panel de un proyecto publicado: dirección, visitas y tráfico del mes, archivos de la constancia y acciones.</figcaption></figure>
+  <h2>Qué muestra el panel</h2>
+  <ul>
+    <li><b>Estado</b>: Publicado, Borrador o Retirado (si el administrador lo retiró tras una denuncia).</li>
+    <li><b>Este mes</b>: visitas y tráfico usado, con una barra respecto al límite mensual (5 GB por proyecto). Al llegar al límite, la dirección muestra un aviso hasta el día 1 del mes siguiente.</li>
+    <li><b>Archivos de la constancia</b>: cuáles están subidos ✓ y cuáles faltan.</li>
+    <li><b>Acciones</b>: Retirar publicación (vuelve a borrador) y Eliminar proyecto (pide confirmación; la constancia no se toca).</li>
+  </ul>
+  <h2>Así se ve publicado</h2>
+  <div class="grid2">
+    <figure><img src="img/80-proyecto-publicado.jpg" alt=""><figcaption>El proyecto «Estudio Ana» en su dirección.</figcaption></figure>
+    <figure><img src="img/81-proyecto-404.jpg" alt=""><figcaption>Página propia de «No encontrado», con «Verificar la constancia» y «Denunciar».</figcaption></figure>
+  </div>
+  <div class="note"><b>Aislado de la plataforma</b>El proyecto corre en un entorno cerrado del navegador: sus scripts funcionan, pero no tiene cookies ni <code>localStorage</code>, y no puede acceder a tu cuenta. Si tu proyecto necesita backend o una base de datos, usa un servidor propio (abajo).</div>
+  <h2>Servidor en vivo (opcional)</h2>
+  <figure><img src="img/64-proyecto-servidor.jpg" alt=""><figcaption>«Servidor en vivo»: un servidor de Mis servidores vinculado a la constancia.</figcaption></figure>
+  <ol class="steps">
+    <li>En el panel del proyecto, baja a <b>«Servidor en vivo»</b>.</li>
+    <li>Elige uno de tus servidores en la lista y pulsa <b>Vincular</b>.</li>
+    <li>La verificación pública mostrará la tarjeta «Servidor del titular», con la advertencia de que su contenido lo controla el titular.</li>
+  </ol>
+  <div class="warn"><b>Límites</b>Hasta 3 proyectos por cuenta, 200 archivos y 100 MB por proyecto, y 25 MB por archivo. Al subir muchos archivos seguidos, el panel puede mostrar «En espera…»: continúa solo.</div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section class="chapter" id="c9">
+  <h1><span class="num">Capítulo 9</span>Mis servidores</h1>
+  <p>Convierte un equipo tuyo (PC, Mac o Linux) en un servidor con dirección https pública: <code>https://s&lt;número&gt;.hashcodcodespace.dev</code>, sin abrir puertos en tu router.</p>
+  <figure><img src="img/48-tool-mis-servidores.jpg" alt=""><figcaption>Mis servidores: el plan, el servidor «PC del estudio» en línea y sus ajustes.</figcaption></figure>
+  <ol class="steps">
+    <li>Abre <b>Mis servidores</b> desde el Toolbook y pulsa <b>«Conectar un equipo»</b>.</li>
+    <li>Copia el comando de instalación que aparece y ejecútalo <b>en el equipo que quieres conectar</b>. El agente te pedirá permiso en ese equipo antes de enlazarlo; el código dura 10 minutos y sirve una sola vez.</li>
+    <li>El servidor aparecerá <b>En línea</b>, con su sistema, su versión de agente y su tráfico del mes.</li>
+    <li>En <b>Puerto local a publicar</b>, escribe el puerto de tu aplicación (por ejemplo 3000).</li>
+    <li>En <b>Visibilidad</b>, elige <i>Privado</i> (solo tú, mediante un enlace temporal) o <i>Público</i> (cualquiera con el enlace; requiere Pro).</li>
+    <li>Pulsa <b>Abrir ↗</b> para verlo. También puedes <b>Copiar</b> la dirección, <b>Pausar</b> o <b>Eliminar</b> el servidor.</li>
+  </ol>
+  <table>
+    <tr><th>Plan</th><th>Servidores</th><th>Tráfico al mes</th><th>Público</th></tr>
+    <tr><td>Gratis</td><td>1</td><td>1 GB</td><td>No (solo privado)</td></tr>
+    <tr><td>Pro</td><td>5</td><td>20 GB</td><td>Sí</td></tr>
+  </table>
+  <div class="note"><b>Nadie ejecuta nada en tu equipo</b>La plataforma solo registra el servidor y su presencia. Ni el administrador puede ejecutar comandos en tu máquina.</div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section class="chapter" id="c10">
+  <h1><span class="num">Capítulo 10</span>Páginas públicas de verificación</h1>
+  <p>Cualquiera, sin cuenta, puede comprobar una constancia. Estas páginas no ejecutan código innecesario y funcionan en claro y en oscuro.</p>
+  <h2>Página de una constancia: /verify/HC-…</h2>
+  <figure class="tall"><img src="img/71-verificar.jpg" alt=""><figcaption>Verificación de una constancia con su proyecto alojado y el servidor del titular.</figcaption></figure>
+  <ul>
+    <li><b>Dominio verificado</b>: comprueba que la barra de direcciones diga hashcodcodespace.dev.</li>
+    <li><b>Estado</b>: vigente o revocada (con la fecha).</li>
+    <li><b>Proyecto alojado</b> y <b>Servidor del titular</b>: si existen, con «Ver proyecto ↗» y «Proyecto en vivo ↗».</li>
+    <li><b>Comprobaciones</b>: firma, huella, sello de tiempo, separación de roles y libro sin alteraciones, cada una con ✓ o ✗.</li>
+    <li><b>Comprueba tu archivo</b>: arrástralo a la zona punteada; su SHA-512 se calcula en tu navegador y se compara con el registrado.</li>
+    <li><b>Descargas</b>: JSON-LD firmado, paquete .cod y anclaje en Bitcoin, y cómo verificarlo sin esta plataforma.</li>
+  </ul>
+  <figure><img src="img/79-verificar-oscuro.jpg" alt=""><figcaption>La misma página en modo oscuro.</figcaption></figure>
+  <h2>Otras páginas</h2>
+  <div class="grid2">
+    <figure><img src="img/72-verificar-lote.jpg" alt=""><figcaption><b>/verificar-lote</b>: verifica muchas constancias a la vez y exporta a CSV.</figcaption></figure>
+    <figure><img src="img/73-verificar-manifiesto.jpg" alt=""><figcaption><b>/verificar-manifiesto</b>: comprueba la credencial de contenido de un PDF o manifiesto.</figcaption></figure>
+    <figure><img src="img/74-transparencia.jpg" alt=""><figcaption><b>/transparencia</b>: registro público, cabeza firmada del libro y anclajes.</figcaption></figure>
+    <figure><img src="img/75-integraciones.jpg" alt=""><figcaption><b>/integraciones</b>: API por lotes, webhooks, SDK y <code>hcod verify</code>.</figcaption></figure>
+  </div>
+  <figure class="tall"><img src="img/70-constancias.jpg" alt=""><figcaption><b>/constancias</b>: la página pública que explica las constancias.</figcaption></figure>
+  <h2>Denunciar un servidor o proyecto: /denunciar</h2>
+  <figure><img src="img/76-denunciar.jpg" alt=""></figure>
+  <ol class="steps">
+    <li>Escribe la dirección del servidor o proyecto (las páginas de proyecto la rellenan solas con su enlace «Denunciar»).</li>
+    <li>Elige el motivo (suplantación, virus, estafa, contenido ilegal, derechos de autor, spam u otro).</li>
+    <li>Opcional: la página concreta y tu correo para avisarte.</li>
+    <li>Describe lo que pasa y pulsa <b>«Enviar denuncia»</b>. El administrador la revisa (capítulo 11).</li>
+  </ol>
+</section>
+
+<!-- ============ 11 ============ -->
+<section class="chapter" id="c11">
+  <h1><span class="num">Capítulo 11</span>Panel de administración</h1>
+  <p>Solo para el administrador, desde su dispositivo autorizado (IP autorizada y CodeKey registrada). A la izquierda está el menú por secciones:</p>
+  <table>
+    <tr><th style="width:30mm">Sección</th><th style="width:48mm">Apartado</th><th>Para qué</th></tr>
+    <tr><td>Panel</td><td>—</td><td>Estadísticas generales de la plataforma.</td></tr>
+    <tr><td rowspan="3">Usuarios</td><td>Cuentas</td><td>Buscar cuentas por correo y gestionarlas.</td></tr>
+    <tr><td>Sesiones</td><td>Sesiones abiertas de cada cuenta.</td></tr>
+    <tr><td>Invitaciones</td><td>Invitar a personas nuevas.</td></tr>
+    <tr><td rowspan="5">Negocio</td><td>Suscripciones</td><td>Asignar Pro a una cuenta (mensual, anual o a medida), ver pagos y solicitudes.</td></tr>
+    <tr><td>Solicitudes de IA</td><td>Aprobar o rechazar solicitudes de acceso a IA.</td></tr>
+    <tr><td>Revisar solicitudes</td><td>Revisar las solicitudes de los usuarios.</td></tr>
+    <tr><td>Solicitudes de tokenización</td><td>Las solicitudes enviadas con «Tokenización» y los archivos subidos.</td></tr>
+    <tr><td>Constancias (PSOT)</td><td>Emitir, revisar, revocar e integrar constancias.</td></tr>
+    <tr><td rowspan="2">Infraestructura</td><td>Servidores</td><td>Todos los servidores de los usuarios: suspender, limitar tráfico, eliminar.</td></tr>
+    <tr><td>Denuncias</td><td>Denuncias de servidores y proyectos: suspender, retirar, restablecer o descartar.</td></tr>
+    <tr><td rowspan="3">Seguridad</td><td>Entrada de la Fábrica HIN</td><td>El código rotativo para desbloquear la Fábrica HIN.</td></tr>
+    <tr><td>Entradas de administrador</td><td>Registro de accesos al panel.</td></tr>
+    <tr><td>Registro de actividad</td><td>Acciones realizadas.</td></tr>
+  </table>
+  <h2>Constancias (PSOT)</h2>
+  <figure><img src="img/99-admin-constancias-emitir.jpg" alt=""><figcaption>Emitir constancia.</figcaption></figure>
+  <h3>Emitir una constancia</h3>
+  <ol class="steps">
+    <li>Ve a <b>Negocio › Constancias (PSOT) › Emitir constancia</b>.</li>
+    <li>Escribe el <b>correo de la cuenta</b> destinataria: la constancia aparecerá solo en su «Mis constancias».</li>
+    <li>Completa el titular (tipo, nombre o razón social, cédula/RNC opcional y cifrada, DID opcional) y el activo (nombre, tipo, versión, licencia y descripción).</li>
+    <li>Elige el archivo o los archivos del activo: se calcula su huella en el navegador y no se suben.</li>
+    <li>Indica el uso de IA y la procedencia si aplica, acepta la declaración y pulsa <b>Emitir constancia</b>. Se firma, se sella y se genera el PDF y el .cod.</li>
+  </ol>
+  <div class="grid2">
+    <figure><img src="img/99-admin-constancias-emitidas.jpg" alt=""><figcaption><b>Emitidas</b>: cambiar cuenta, PDF, .cod y Revocar.</figcaption></figure>
+    <figure><img src="img/99-admin-constancias-solicitudes.jpg" alt=""><figcaption><b>Solicitudes</b>: emitir o rechazar lo que piden las cuentas.</figcaption></figure>
+    <figure><img src="img/99-admin-constancias-integraciones.jpg" alt=""><figcaption><b>Integraciones</b>: claves de API y webhooks firmados.</figcaption></figure>
+    <figure><img src="img/99-admin-constancias-resumen.jpg" alt=""><figcaption><b>Resumen</b>: cifras, tiempos de revisión y gráficas con exportación CSV.</figcaption></figure>
+  </div>
+  <ul>
+    <li><b>Atender una solicitud</b>: en «Solicitudes», pulsa <b>Emitir</b>; el formulario se rellena con los datos de la cuenta y la huella que envió. Revisa y emite. O pulsa <b>Rechazar</b> con un motivo.</li>
+    <li><b>Revocar</b>: en «Emitidas», pulsa <b>Revocar</b> y escribe el motivo. La verificación pública mostrará «REVOCADA» y su proyecto deja de servirse.</li>
+  </ul>
+  <h2>Servidores y denuncias</h2>
+  <figure><img src="img/96-admin-servidores.jpg" alt=""><figcaption>Infraestructura › Servidores.</figcaption></figure>
+  <figure><img src="img/97-admin-denuncias.jpg" alt=""><figcaption>Infraestructura › Denuncias, con una denuncia abierta sobre un proyecto.</figcaption></figure>
+  <ul>
+    <li><b>Servidores</b>: filtra por estado (en línea, desconectados, pausados, suspendidos, límite alcanzado, Pro). Por cada uno: <b>Suspender</b> (con motivo, deja de responder al instante), <b>Límite</b> de tráfico y <b>Eliminar</b>.</li>
+    <li><b>Denuncias</b>: para un servidor, <b>Suspender servidor</b>; para un proyecto, <b>Retirar proyecto</b> (su dirección muestra «Retirado por el administrador» y el dueño ve el motivo). Si fue un error, <b>Restablecer proyecto</b>. Si la denuncia no procede, <b>Descartar</b>.</li>
+  </ul>
+  <h2>Suscripciones y solicitudes</h2>
+  <div class="grid2">
+    <figure><img src="img/93-admin-suscripciones.jpg" alt=""><figcaption>Suscripciones: asignar Pro a una cuenta.</figcaption></figure>
+    <figure><img src="img/95-admin-solicitudes-tokenizacion.jpg" alt=""><figcaption>Solicitudes de tokenización y archivos subidos.</figcaption></figure>
+  </div>
+  <p><b>Dar Pro a una cuenta:</b> en Suscripciones › «Pro por cuenta», escribe al menos 2 letras del correo, elige la cuenta y el plan (Mensual, Anual o A medida) y confirma.</p>
+</section>
+
+<!-- ============ 12 ============ -->
+<section class="chapter" id="c12">
+  <h1><span class="num">Capítulo 12</span>Cómo hacer… (guías rápidas)</h1>
+  <h3>…registrar mi obra creada con IA</h3>
+  <p>Mis constancias › Solicitar una constancia › arrastra el archivo › completa los datos y el uso de IA › envía. Cuando el administrador la emita, la verás como «Aprobada».</p>
+  <h3>…demostrar a alguien que una obra es mía</h3>
+  <p>Mis constancias › «Copiar enlace de verificación» y envíaselo. Esa persona puede arrastrar el archivo a la página para comprobar que coincide.</p>
+  <h3>…poner la insignia en mi web</h3>
+  <p>Mis constancias › «Copiar insignia para tu web» › pega el código en el HTML de tu página.</p>
+  <h3>…publicar mi web tokenizada</h3>
+  <p>Capítulo 8: «Publicar como proyecto» › dirección › Crear › elegir carpeta › Publicar › Ver proyecto.</p>
+  <h3>…pasar archivos del ordenador al móvil</h3>
+  <p>Toolbook › Enviar archivos › Enviar › código. En el móvil: Enviar archivos › Recibir › código.</p>
+  <h3>…guardar algo para siempre</h3>
+  <p>Hashcod Cloud › Subir archivo (requiere Pro). No se puede borrar.</p>
+  <h3>…publicar una app que tengo en mi PC</h3>
+  <p>Capítulo 9: Mis servidores › Conectar un equipo › puerto › Público › Abrir.</p>
+  <h3>…sacar el texto de un PDF o imagen</h3>
+  <p>Analizar PDF (barra de acciones) para PDF digitales, o el Escáner OCR del Toolbook para documentos escaneados.</p>
+  <h3>…darle mis documentos a una IA</h3>
+  <p>Toolbook › Empaquetador › elige archivos › marca «Ocultar secretos» › Empaquetar › copia el resultado al chat.</p>
+  <h3>…denunciar contenido dañino</h3>
+  <p>Entra en hashcodcodespace.dev/denunciar, o pulsa «Denunciar» en la página del proyecto.</p>
+</section>
+
+<!-- ============ 13 ============ -->
+<section class="chapter" id="c13">
+  <h1><span class="num">Capítulo 13</span>Uso en el móvil</h1>
+  <p>La plataforma se adapta al teléfono: los botones se reorganizan en columnas y las ventanas ocupan la pantalla completa.</p>
+  <figure class="phones"><img src="img/A0-movil-portada.jpg" alt="" style="width:62mm;border:1px solid #e3e3de;border-radius:3mm"><img src="img/A1-movil-constancias.jpg" alt="" style="width:62mm;border:1px solid #e3e3de;border-radius:3mm"></figure>
+  <p style="color:var(--muted);font-size:8.8pt">Pantalla principal y Mis constancias en un teléfono.</p>
+  <ul>
+    <li>Para abrir directamente tus constancias usa el enlace <b>https://hashcodcodespace.dev/#constancias</b>.</li>
+    <li>Con <b>TwinDesk</b> puedes controlar tu teléfono desde el ordenador, y con el <b>Instalador APK</b> instalar las apps Android.</li>
+  </ul>
+</section>
+
+<!-- ============ 14 ============ -->
+<section class="chapter" id="c14">
+  <h1><span class="num">Capítulo 14</span>Seguridad y privacidad</h1>
+  <ul>
+    <li><b>Tus obras no se suben</b> para crear constancias: solo su huella SHA-512, calculada en tu navegador.</li>
+    <li><b>Siempre https</b>: la plataforma, los proyectos, los servidores y las verificaciones.</li>
+    <li><b>Proyectos aislados</b>: no pueden leer tus cookies ni actuar en tu nombre.</li>
+    <li><b>Herramientas locales</b>: Hashcod Bash, OpenCode, OCR, Hashcod Craft, drawDB y el Empaquetador trabajan dentro de tu navegador.</li>
+    <li><b>Nadie ejecuta nada en tu equipo</b> a través de Mis servidores.</li>
+    <li><b>Sin VPN</b>: la plataforma la bloquea para evitar abusos.</li>
+    <li><b>Claves</b>: nunca compartas claves ni contraseñas por chat; el administrador las guarda en Railway o en GitHub Secrets.</li>
+    <li><b>Correo del dominio</b>: @hashcodcodespace.dev usa Google Workspace con SPF, DKIM y DMARC.</li>
+  </ul>
+</section>
+
+<!-- ============ 15 ============ -->
+<section class="chapter" id="c15">
+  <h1><span class="num">Capítulo 15</span>Problemas frecuentes</h1>
+  <table>
+    <tr><th style="width:62mm">Lo que ves</th><th>Qué hacer</th></tr>
+    <tr><td>«Hashcod no funciona a través de una VPN»</td><td>Desactiva la VPN o el proxy y recarga.</td></tr>
+    <tr><td>«Inicia sesión con tu cuenta» en Mis constancias</td><td>Entra con la cuenta a la que se destinó la constancia.</td></tr>
+    <tr><td>«Necesitas Hashcod Pro»</td><td>Contrata Pro en «Ver planes» o pide al administrador que te lo asigne.</td></tr>
+    <tr><td>Un archivo: «No es el de la constancia»</td><td>No es el mismo archivo que se registró (cambió aunque sea un byte). Usa el original.</td></tr>
+    <tr><td>«La publicación de proyectos se está activando»</td><td>La plataforma está configurando el almacenamiento compartido; inténtalo más tarde.</td></tr>
+    <tr><td>«En espera…» al subir archivos</td><td>Es el límite de peticiones; el panel continúa solo.</td></tr>
+    <tr><td>Proyecto: «Límite de tráfico del mes»</td><td>Superó 5 GB este mes; vuelve el día 1 del mes siguiente.</td></tr>
+    <tr><td>Proyecto: «Retirado por el administrador»</td><td>Se retiró tras una denuncia; el motivo está en tu panel. Escribe al administrador si es un error.</td></tr>
+    <tr><td>Verificación: «REVOCADA»</td><td>El administrador revocó la constancia; ya no es válida.</td></tr>
+    <tr><td>Servidor «Desconectado»</td><td>Enciende el equipo y comprueba que el agente siga ejecutándose.</td></tr>
+    <tr><td>Una herramienta dice «no está disponible»</td><td>Se está actualizando en el servidor; prueba de nuevo más tarde.</td></tr>
+  </table>
+  <div class="note" style="margin-top:8mm"><b>Ayuda</b>Escribe a <b>ceo@hashcodcodespace.dev</b> o contacta a DIKTATCART por WhatsApp desde el Cuaderno de IA.</div>
+</section>
+</body>
+</html>

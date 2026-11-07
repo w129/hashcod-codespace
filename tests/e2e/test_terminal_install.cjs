@@ -25,6 +25,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     for (const f of ['terminal-server.js', 'package-lock.json']) assert((await fetch(`${origin}/servidor/agente/${f}`)).ok, f + ' is served');
     assert.equal((await fetch(`${origin}/servidor/agente/..%2Frouter.php`)).status, 404, 'only the agent files');
 
+    // like the owner's PC: this machine is already a linked server (its server runs in the background on its own)
+    fs.mkdirSync(path.join(home, '.hashcod'), { recursive: true });
+    fs.writeFileSync(path.join(home, '.hashcod/server.json'), JSON.stringify({ platform: origin, token: 'n' + 'a'.repeat(10) + '.' + 'b'.repeat(64), number: 1, name: 'Emil' }));
     let out = '';
     install = spawn('/bin/sh', ['-c', `curl -fsSL "${origin}/servidor/terminal.sh" | sh`], { env: { ...process.env, HOME: home }, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
     install.stdout.on('data', d => { out += d; }); install.stderr.on('data', d => { out += d; });
@@ -33,6 +36,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const agentPort = Number(/127\.0\.0\.1:(\d+)/.exec(out.slice(out.indexOf('escuchando')))[1]);
     const hello = await (await fetch(`http://127.0.0.1:${agentPort}/hashcod-agent/hello`, { headers: { Origin: origin } })).json();
     assert.equal(hello.name, 'hashcod-local-agent');
+    await sleep(1500);
+    assert(!out.includes('[servidor]') && !out.includes('EADDRINUSE'), 'the terminal does not start the server a second time:\n' + out.slice(-800));
     assert(fs.existsSync(path.join(home, '.hashcod/terminal/agent/node_modules/ws')), 'dependencies installed in ~/.hashcod/terminal');
     console.log('Terminal local: one-line installer served with the address baked in (PowerShell without &&), real curl | sh install, agent answering on 127.0.0.1:' + agentPort);
   } catch (e) { console.error(e); process.exitCode = 1; }

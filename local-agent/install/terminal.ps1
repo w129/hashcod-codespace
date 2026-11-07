@@ -78,7 +78,7 @@ function Start-HashcodTerminal {
   Write-Host 'Deja esta ventana abierta. Vuelve a la plataforma y pulsa «Buscar de nuevo».' -ForegroundColor Green
   Write-Host 'Cuando aqui pregunte si permites la conexion, escribe s y pulsa Intro.'
   Write-Host 'La proxima vez basta con volver a pegar el mismo comando.'
-  & $Node (Join-Path $AgentDir 'agent.js') --origin $Platform
+  & $Node (Join-Path $AgentDir 'agent.js') --origin $Platform --terminal-only
 }
 
 try { Start-HashcodTerminal }

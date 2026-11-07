@@ -1,0 +1,82 @@
+# Run this in a separate worker/VM per owner, with a unique Compose project name.
+# Raw emulators have NO host ports. The console is loopback-only and token-gated.
+services:
+  console:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${HASHCOD_FLOCI_CONSOLE_PORT:-4500}:4500"
+    environment:
+      PORT: "4500"
+      HASHCOD_FLOCI_GATEWAY_TOKEN: "${HASHCOD_FLOCI_GATEWAY_TOKEN:?Set a random secret of at least 32 characters}"
+      FLOCI_ENDPOINT: http://aws:4566
+      FLOCI_AZURE_ENDPOINT: http://azure:4577
+      FLOCI_GCP_ENDPOINT: http://gcp:4588
+      FLOCI_OCI_ENDPOINT: http://127.0.0.1:1
+      FLOCI_GCP_PROJECT: floci-local
+      AWS_REGION: us-east-1
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+      CORS_ALLOWED_ORIGINS: https://hashcodcodespace.dev
+    depends_on: [aws, azure, gcp]
+    networks: [workspace]
+    mem_limit: 768m
+    cpus: 1.0
+    pids_limit: 256
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+
+  aws:
+    image: floci/floci:2.4.0
+    restart: unless-stopped
+    environment:
+      FLOCI_STORAGE_MODE: persistent
+      FLOCI_STORAGE_PERSISTENT_PATH: /app/data
+      FLOCI_BASE_URL: http://aws:4566
+      FLOCI_HOSTNAME: aws
+    volumes: [aws-data:/app/data]
+    networks: [workspace]
+    mem_limit: 1g
+    cpus: 1.0
+    pids_limit: 256
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+
+  azure:
+    image: floci/floci-az:0.16.0
+    restart: unless-stopped
+    environment:
+      FLOCI_AZ_STORAGE_MODE: persistent
+      FLOCI_AZ_STORAGE_PATH: /app/data
+      FLOCI_AZ_BASE_URL: http://azure:4577
+    volumes: [azure-data:/app/data]
+    networks: [workspace]
+    mem_limit: 1g
+    cpus: 1.0
+    pids_limit: 256
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+
+  gcp:
+    image: floci/floci-gcp:0.12.0
+    restart: unless-stopped
+    environment:
+      FLOCI_GCP_STORAGE_MODE: persistent
+      FLOCI_GCP_STORAGE_PERSISTENT_PATH: /app/data
+      FLOCI_GCP_BASE_URL: http://gcp:4588
+    volumes: [gcp-data:/app/data]
+    networks: [workspace]
+    mem_limit: 1g
+    cpus: 1.0
+    pids_limit: 256
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+
+networks:
+  workspace:
+    internal: true
+
+volumes:
+  aws-data:
+  azure-data:
+  gcp-data:

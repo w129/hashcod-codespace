@@ -112,7 +112,7 @@ function start() {
     try { ({ token } = await pairAgent(agent.base)); }
     catch (e) {
       setStatus('off', 'Conexión no aprobada');
-      const why = { denied: 'Rechazaste la conexión en tu equipo.', recently_denied: 'Rechazaste hace un momento; espera unos segundos.', approval_pending: 'Ya hay una pregunta abierta en tu equipo: respóndela.', origin_not_allowed: 'La terminal local no permite este sitio.' }[e.code] || 'No se pudo hablar con la terminal local.';
+      const why = { denied: 'Rechazaste la conexión en tu equipo.', recently_denied: 'Tu equipo respondió que no hace un momento. Espera 30 segundos, pulsa «Intentar de nuevo» y, cuando la ventana de la terminal pregunte, escribe s y pulsa Intro.', approval_pending: 'Ya hay una pregunta abierta en tu equipo: respóndela.', origin_not_allowed: 'La terminal local no permite este sitio.' }[e.code] || 'No se pudo hablar con la terminal local.';
       return screen('No se pudo conectar', h('p', {}, why), h('div', { class: 'ubu-choices' }, button('Intentar de nuevo', connect, true), button('Cerrar', close)));
     }
     open();

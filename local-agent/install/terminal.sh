@@ -57,5 +57,5 @@ step '3/3 En marcha'
 say 'Deja esta ventana abierta. Vuelve a la plataforma y pulsa «Buscar de nuevo».'
 say 'Cuando aquí pregunte si permites la conexión, escribe s y pulsa Intro.'
 # the approval question needs the keyboard: with `curl | sh` stdin is the script, so read from the terminal itself
-if (exec 3</dev/tty) 2>/dev/null; then exec "$NODE" "$DIR/agent/agent.js" --origin "$PLATFORM" < /dev/tty
-else exec "$NODE" "$DIR/agent/agent.js" --origin "$PLATFORM"; fi
+if (exec 3</dev/tty) 2>/dev/null; then exec "$NODE" "$DIR/agent/agent.js" --origin "$PLATFORM" --terminal-only < /dev/tty
+else exec "$NODE" "$DIR/agent/agent.js" --origin "$PLATFORM" --terminal-only; fi

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 // node agent.js [--origin https://hashcodcodespace.dev] [--port 47615] [--cwd <folder>]
-//               [--connect HCN-XXXX-XXXX] [--name "Mi PC"] [--forget-server] [--server-only] [--link-only] [--yes] [--log FILE]
+//               [--connect HCN-XXXX-XXXX] [--name "Mi PC"] [--forget-server] [--server-only] [--terminal-only] [--link-only] [--yes] [--log FILE]
 // Starts the local terminal agent on 127.0.0.1 only. Each new site must be approved here, on this machine.
 // --connect links this machine to your Hashcod account as a server (asked here first); afterwards the agent reports
 // that it is online every 30 s. The platform cannot run anything on this machine through that link.
@@ -41,6 +41,9 @@ async function confirm(question) {
 }
 
 async function serverLink() {
+  // --terminal-only: just the local terminal (the one-line terminal installer). A linked machine already runs its server in the
+  // background; starting it a second time here would fight over the gateway port (EADDRINUSE).
+  if (args.includes('--terminal-only')) return null;
   if (args.includes('--forget-server')) { console.log(link.forgetConfig() ? 'Este equipo dejó de estar vinculado (se borró ' + link.CONFIG + ').' : 'Este equipo no estaba vinculado.'); }
   const code = opt('--connect', '');
   if (code) {

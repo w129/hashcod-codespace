@@ -44,3 +44,18 @@ la conexión al agente es `http/ws://127.0.0.1` porque es el propio equipo (loop
 `build-ubuntu.cjs` (→ `apps/ubuntu/`, se compila en la imagen Docker con `npm run build`), `ubuntu-app.php`, ruta en `router.php`.
 
 Tests: `node tests/e2e/test_terminal_install.cjs` (instalador real `curl | sh`) y `node tests/e2e/test_ubuntu_tool.js` (HTTPS, agente local real, `multipass` simulado, escritorio y móvil).
+
+## Cloudroom dentro de Ubuntu
+
+La VM se crea con 2 CPU, 4 GB de RAM y 20 GB de disco (lo mínimo razonable para el core de Cloudroom y sus agentes). En la
+consola de Ubuntu (`ubuntu@hashcod-ubuntu:~$`, no en PowerShell):
+
+1. Instalar Cloudroom: `curl -fsSL https://cloudroom.dev/install.sh -o install.sh && sudo bash install.sh`.
+2. Vincular la VM como servidor propio en «Mis servidores» (código `HCN-…`):
+   `curl -fsSL "https://hashcodcodespace.dev/servidor/instalar.sh?code=HCN-XXXX-XXXX" | sh`. Así el core tiene su dirección
+   `https://s<n>.hashcodcodespace.dev` sin abrir puertos ni reenviar nada desde Windows.
+3. En Cloudroom (botón verde) elegir ese servidor (puerto 9840) y pegar el `CLOUDROOM_TOKEN`.
+
+Una VM creada antes con el tamaño por defecto se agranda desde PowerShell: `multipass stop hashcod-ubuntu`, luego
+`multipass set local.hashcod-ubuntu.memory=4G`, `multipass set local.hashcod-ubuntu.cpus=2`,
+`multipass set local.hashcod-ubuntu.disk=20G` y `multipass start hashcod-ubuntu`.

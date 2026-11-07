@@ -1,0 +1,2 @@
+Mailflare logo (public/icon-96.png and icon-48.png of https://github.com/hieunc229/mailflare, AGPL-3.0), unchanged.
+Used as the button icon of the mail tool (center-empty-state-build/MailflareIcon.jsx).

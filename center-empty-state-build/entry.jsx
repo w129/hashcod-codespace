@@ -43,6 +43,8 @@ import CloudroomTool from './CloudroomTool';
 import CloudroomIcon from './CloudroomIcon';
 import UbuntuTool from './UbuntuTool';
 import UbuntuIcon from './UbuntuIcon';
+import MailflareTool from './MailflareTool';
+import MailflareIcon from './MailflareIcon';
 import SealTool from './SealTool';
 import DiagramTool from './DiagramTool';
 import AnatomyTool from './AnatomyTool';
@@ -1752,6 +1754,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
   const [manualOpen, setManualOpen] = useState(false);
   const [cloudroomOpen, setCloudroomOpen] = useState(false);   // several agents in one room (Cloudroom), output to Files   // the platform manual and its guided tour
   const [ubuntuOpen, setUbuntuOpen] = useState(false);   // a real Ubuntu Server VM on the user's own computer (Multipass + local agent)
+  const [mailflareOpen, setMailflareOpen] = useState(false);   // the platform's mail, <usuario>@hashcodcodespace.dev (Mailflare)
   const [sealOpen, setSealOpen] = useState(false);
   // «Novedades» dot on the seal button: only for signed-in accounts (one tiny request, privately cached 60 s);
   // «Mis constancias» keeps it in sync (hashcod:seal-unseen) when the account reads or marks its updates.
@@ -2341,6 +2344,18 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       >
         <UbuntuIcon />
       </button>
+      <button
+        id="d5MailflareTrigger"
+        className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger hashcod-mailflare-trigger"
+        type="button"
+        aria-label="Correo (Mailflare)"
+        aria-haspopup="dialog"
+        aria-expanded={mailflareOpen ? "true" : "false"}
+        title="Correo @hashcodcodespace.dev (Mailflare)"
+        onClick={() => setMailflareOpen(true)}
+      >
+        <MailflareIcon />
+      </button>
       <TortoiseButton />
       </div>
       <FilesExplorer files={files} loading={loadingFiles} uploading={uploading || activeTransfers.length > 0} busy={previewBusy} onPreview={previewFile} />
@@ -2370,6 +2385,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       {manualOpen && <ManualTool onClose={() => setManualOpen(false)} />}
       {cloudroomOpen && <CloudroomTool onPublish={file => saveFiles([file])} onClose={() => setCloudroomOpen(false)} />}
       {ubuntuOpen && <UbuntuTool onClose={() => setUbuntuOpen(false)} />}
+      {mailflareOpen && <MailflareTool onClose={() => setMailflareOpen(false)} />}
       {sealOpen && <SealTool onClose={() => setSealOpen(false)} />}
       {pdfToolOpen && <PdfExtractTool onPublish={file => saveFiles([file])} onClose={() => setPdfToolOpen(false)} />}
       {hinFactoryOpen && <HinFactoryTool onClose={() => setHinFactoryOpen(false)} />}

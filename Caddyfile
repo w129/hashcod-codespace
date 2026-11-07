@@ -73,7 +73,7 @@ http://:{$PORT:8000} {
 	}
 
 	# Capability URLs, including .js/.css assets, must always reach PHP.
-	@magpie path /api/magpie /apps/magpie/* /l8/apps/magpie/* /l8-codespace/apps/magpie/* /api/open-design /apps/open-design /apps/open-design/* /l8/api/open-design /l8/apps/open-design/* /l8-codespace/api/open-design /l8-codespace/apps/open-design/*
+	@magpie path /api/floci-console /cloud-services /cloud-services/* /api/magpie /apps/magpie/* /l8/apps/magpie/* /l8-codespace/apps/magpie/* /api/open-design /apps/open-design /apps/open-design/* /l8/api/open-design /l8/apps/open-design/* /l8-codespace/api/open-design /l8-codespace/apps/open-design/*
 	handle @magpie {
 		reverse_proxy 127.0.0.1:8001 {
 			header_up X-L8-Railway-Proto {http.request.header.X-Forwarded-Proto}
@@ -336,6 +336,7 @@ http://:{$PORT:8000} {
 		}
 	}
 }
+
 
 
 

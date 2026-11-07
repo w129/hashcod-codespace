@@ -34,6 +34,8 @@ import MagpieTool from './MagpieTool';
 import WebMCPStatus from './WebMCPStatus';
 import SessionAlert from './SessionAlert';
 import HashcodCloudTool from './HashcodCloudTool';
+import CloudServicesTool from './CloudServicesTool';
+import CloudServicesIcon from './CloudServicesIcon';
 import NotebookTool from './NotebookTool';
 import FormsTool from './FormsTool';
 import FormsIcon from './FormsIcon';
@@ -1793,6 +1795,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
   const [builderOpen, setBuilderOpen] = useState(false);
   const [ocrOpen, setOcrOpen] = useState(false);
   const [wcOpen, setWcOpen] = useState(false);
+  const [cloudServicesOpen, setCloudServicesOpen] = useState(false);
   const [hinFactoryOpen, setHinFactoryOpen] = useState(false);
   const [analysisLibraryOpen, setAnalysisLibraryOpen] = useState(false);
   const [magpieOpen, setMagpieOpen] = useState(false);
@@ -2341,6 +2344,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       >
         <UbuntuIcon />
       </button>
+      <button id="d5CloudServicesTrigger" className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger" type="button" aria-label="Hashcod Cloud Services" aria-haspopup="dialog" aria-expanded={cloudServicesOpen ? "true" : "false"} title="Hashcod Cloud Services: AWS, Azure y Google Cloud" onClick={() => setCloudServicesOpen(true)}><CloudServicesIcon /></button>
       <TortoiseButton />
       </div>
       <FilesExplorer files={files} loading={loadingFiles} uploading={uploading || activeTransfers.length > 0} busy={previewBusy} onPreview={previewFile} />
@@ -2370,6 +2374,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       {manualOpen && <ManualTool onClose={() => setManualOpen(false)} />}
       {cloudroomOpen && <CloudroomTool onPublish={file => saveFiles([file])} onClose={() => setCloudroomOpen(false)} />}
       {ubuntuOpen && <UbuntuTool onClose={() => setUbuntuOpen(false)} />}
+      {cloudServicesOpen && <CloudServicesTool onClose={() => setCloudServicesOpen(false)} />}
       {sealOpen && <SealTool onClose={() => setSealOpen(false)} />}
       {pdfToolOpen && <PdfExtractTool onPublish={file => saveFiles([file])} onClose={() => setPdfToolOpen(false)} />}
       {hinFactoryOpen && <HinFactoryTool onClose={() => setHinFactoryOpen(false)} />}
@@ -2543,6 +2548,7 @@ if (document.readyState === "loading") {
 } else {
   mountEntry();
 }
+
 
 
 

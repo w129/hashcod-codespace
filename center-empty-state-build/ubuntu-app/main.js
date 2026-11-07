@@ -15,11 +15,12 @@ export const INSTANCE = 'hashcod-ubuntu';
 const SESSION_KEY = 'hashcod-ubuntu-session';
 const os = /Win/i.test(navigator.platform || navigator.userAgent) ? 'windows' : /Mac/i.test(navigator.platform || navigator.userAgent) ? 'mac' : 'linux';
 
-/** The command typed into the user's own shell: create the VM once (Ubuntu 24.04 LTS), then open its console. */
+/** The command typed into the user's own shell: create the VM once (Ubuntu 24.04 LTS, sized for Cloudroom and its agents:
+ *  2 CPU, 4 GB RAM, 20 GB disk; Multipass's default 1 GB / 5 GB is too small), then open its console. */
 export function launchCommand(system) {
   return system === 'windows'
-    ? `$n='${INSTANCE}'; multipass info $n *> $null; if ($LASTEXITCODE -ne 0) { multipass launch 24.04 --name $n }; multipass shell $n\r`
-    : `n=${INSTANCE}; multipass info "$n" >/dev/null 2>&1 || multipass launch 24.04 --name "$n"; multipass shell "$n"\n`;
+    ? `$n='${INSTANCE}'; multipass info $n *> $null; if ($LASTEXITCODE -ne 0) { multipass launch 24.04 --name $n --cpus 2 --memory 4G --disk 20G }; multipass shell $n\r`
+    : `n=${INSTANCE}; multipass info "$n" >/dev/null 2>&1 || multipass launch 24.04 --name "$n" --cpus 2 --memory 4G --disk 20G; multipass shell "$n"\n`;
 }
 const INSTALL = {
   windows: 'winget install Canonical.Multipass',

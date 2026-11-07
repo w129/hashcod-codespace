@@ -208,6 +208,9 @@ if (str_starts_with($bootstrapSyncPath, '/api/skill-chat/')) {
     // Hashcod servers: the account's own (signed-in session) and the local agent (its server token). Admin routes below.
     $_SERVER['HASHCOD_NODES_PATH'] = $bootstrapSyncPath;
     $bootstrapController = __DIR__ . '/hashcod-nodes-api.php';
+} elseif ($bootstrapSyncPath === '/api/mailflare') {
+    // Mailflare: the platform's mail (the unmodified upstream app runs as its own service; mailflare-lib.php).
+    $bootstrapController = __DIR__ . '/mailflare-api.php';
 } elseif ($bootstrapSyncPath === '/api/cloudroom') {
     // Cloudroom: the account's own Cloudroom core, relayed safely (cloudroom-lib.php).
     $bootstrapController = __DIR__ . '/cloudroom-api.php';

@@ -1,0 +1,53 @@
+/* Mailflare panel (MailflareTool.jsx): Mailflare's own look — white rounded-3xl cards, neutral-200 borders, blue-600 actions —
+   on the platform's backdrop; status pill after Beautiful UI's badges. Dark mode, phones and reduced motion included. */
+.mfl-backdrop{--mfl-bg:#fff;--mfl-ink:#171717;--mfl-muted:#525252;--mfl-line:#e5e5e5;--mfl-soft:#f5f5f5;--mfl-blue:#2563eb;--mfl-blue-2:#1d4ed8;--mfl-red:#b91c1c;
+  position:fixed;inset:0;z-index:2147482000;display:grid;place-items:start center;padding:72px 16px 24px;overflow:auto;background:rgba(10,10,10,.32);backdrop-filter:blur(3px)}
+@media (prefers-color-scheme:dark){.mfl-backdrop{--mfl-bg:#171717;--mfl-ink:#fafafa;--mfl-muted:#a3a3a3;--mfl-line:#2e2e2e;--mfl-soft:#232323;--mfl-blue:#3b82f6;--mfl-blue-2:#60a5fa;--mfl-red:#f87171;background:rgba(0,0,0,.55)}}
+.mfl{width:min(460px,100%);background:var(--mfl-bg);color:var(--mfl-ink);border:1px solid var(--mfl-line);border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.18);
+  font:14px/1.5 Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;outline:none;overflow:hidden}
+.mfl-head{display:flex;align-items:center;gap:12px;padding:18px 18px 14px;border-bottom:1px solid var(--mfl-line)}
+.mfl-head img{border-radius:12px;flex:none}
+.mfl-head h2{margin:0;font-size:17px;font-weight:650;letter-spacing:-.01em}
+.mfl-head p{margin:0;color:var(--mfl-muted);font-size:13px}
+.mfl-head>div{flex:1;min-width:0}
+.mfl-pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;border:1px solid var(--mfl-line);background:var(--mfl-soft);color:var(--mfl-muted);font-size:12px;font-weight:550;white-space:nowrap}
+.mfl-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:#a3a3a3}
+.mfl-pill.is-on{color:#15803d;border-color:#bbf7d0;background:#f0fdf4}
+.mfl-pill.is-on::before{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.18)}
+@media (prefers-color-scheme:dark){.mfl-pill.is-on{color:#86efac;border-color:#14532d;background:#052e16}}
+.mfl-close{flex:none;width:32px;height:32px;border-radius:10px;border:1px solid var(--mfl-line);background:transparent;color:var(--mfl-ink);font:20px/1 system-ui,sans-serif;cursor:pointer}
+.mfl-close:hover{background:var(--mfl-soft)}
+.mfl-body{padding:18px}
+.mfl-foot{padding:10px 18px 14px;color:var(--mfl-muted);font-size:12px}
+.mfl-foot a{color:inherit}
+.mfl-label{display:block;margin:0 0 6px;font-size:12.5px;font-weight:600;color:var(--mfl-muted)}
+.mfl-address{margin:0 0 6px;font-size:20px;font-weight:650;letter-spacing:-.01em;word-break:break-all}
+.mfl-muted,.mfl-callout p{margin:0 0 14px;color:var(--mfl-muted)}
+.mfl-strong{color:var(--mfl-ink)!important;font-weight:600}
+.mfl-callout.is-error p{color:var(--mfl-red)}
+.mfl-form input{width:100%;min-height:42px;padding:9px 12px;border:1px solid var(--mfl-line);border-radius:12px;background:var(--mfl-bg);color:var(--mfl-ink);font:inherit;box-sizing:border-box}
+.mfl-form input:focus-visible{outline:2px solid var(--mfl-blue);outline-offset:1px}
+.mfl-form>input{margin-bottom:6px}
+.mfl-address-field{display:flex;align-items:center;border:1px solid var(--mfl-line);border-radius:12px;margin-bottom:14px;overflow:hidden}
+.mfl-address-field input{border:0;border-radius:0;min-width:0;flex:1}
+.mfl-address-field span{padding:0 12px;color:var(--mfl-muted);background:var(--mfl-soft);align-self:stretch;display:grid;place-items:center;white-space:nowrap;border-left:1px solid var(--mfl-line)}
+.mfl-address-field:focus-within{outline:2px solid var(--mfl-blue);outline-offset:1px}
+.mfl-address-field input:focus-visible{outline:none}
+.mfl-hint{margin:0 0 14px;color:var(--mfl-muted);font-size:12.5px}
+.mfl-error{margin:0 0 12px;color:var(--mfl-red);font-weight:550}
+.mfl-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;border-radius:12px;border:1px solid var(--mfl-line);background:var(--mfl-bg);color:var(--mfl-ink);font:600 14px inherit;font-family:inherit;cursor:pointer;transition:background .15s,transform .1s}
+.mfl-btn:hover{background:var(--mfl-soft)}
+.mfl-btn:active{transform:scale(.98)}
+.mfl-btn.is-primary{width:100%;border-color:var(--mfl-blue);background:var(--mfl-blue);color:#fff}
+.mfl-btn.is-primary:hover{background:var(--mfl-blue-2)}
+.mfl-btn:disabled{opacity:.6;cursor:progress}
+.mfl-btn:focus-visible,.mfl-close:focus-visible{outline:2px solid var(--mfl-blue);outline-offset:2px}
+.mfl-skeleton{display:grid;gap:10px}
+.mfl-skeleton span{height:14px;border-radius:8px;background:linear-gradient(90deg,var(--mfl-soft),var(--mfl-line),var(--mfl-soft));background-size:200% 100%;animation:mfl-shimmer 1.2s linear infinite}
+.mfl-skeleton span:nth-child(2){width:80%}.mfl-skeleton span:nth-child(3){width:55%;height:40px}
+@keyframes mfl-shimmer{to{background-position:-200% 0}}
+@media (max-width:560px){.mfl-backdrop{padding:64px 0 0;place-items:end stretch}.mfl{width:100%;border-radius:24px 24px 0 0}.mfl-foot{padding-bottom:64px}}   /* room for the floating «Control IA» */
+@media (prefers-reduced-motion:reduce){.mfl-skeleton span{animation:none}.mfl-btn{transition:none}}
+/* Toolbook button: the logo is already blue, keep it crisp */
+.hashcod-mailflare-icon{width:24px;height:24px;display:block;pointer-events:none}
+.hashcod-mailflare-trigger:hover,.hashcod-mailflare-trigger:focus-visible{border-color:#2563eb}

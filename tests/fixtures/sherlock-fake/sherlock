@@ -1,0 +1,16 @@
+#!/bin/sh
+# Test stand-in for the Sherlock CLI: prints exactly Sherlock's --print-all --no-color line format, with small pauses.
+# Refuses anything but the flags /api/sherlock passes, so the test also checks the command line.
+[ "$2" = "--local" ] && [ "$3" = "--print-all" ] && [ "$4" = "--no-color" ] && [ "$5" = "--timeout" ] || { echo "bad args: $*" >&2; exit 64; }
+u="$1"
+echo "[*] Checking username $u on:"
+echo
+for site in GitHub GitLab Reddit Keybase Codeberg DEV_Community Itch.io Kaggle Replit Wikipedia HackerNews Docker_Hub; do
+  sleep 0.25
+  case "$site" in
+    Reddit|Kaggle|Wikipedia) echo "[-] $site: Not Found!" ;;
+    *) echo "[+] $site: https://$(echo "$site" | tr 'A-Z_' 'a-z-').example.com/$u" ;;
+  esac
+done
+echo
+echo "[*] Search completed with 9 results"

@@ -155,6 +155,14 @@ RUN python3 -m venv /opt/l8-minired-py \
     && chown -R l8user:l8group /opt/l8-minired-py \
     && rm -f /tmp/requirements-minired.txt
 
+# Sherlock (github.com/sherlock-project/sherlock, MIT): the original CLI, pinned, in its own venv. The Sherlock tool runs it in a
+# background job with its bundled site list (sherlock-lib.php, /api/sherlock); the build fails if it does not start.
+RUN python3 -m venv /opt/sherlock-py \
+    && /opt/sherlock-py/bin/pip install --no-cache-dir sherlock-project==0.16.2 \
+    && /opt/sherlock-py/bin/sherlock --version \
+    && chown -R l8user:l8group /opt/sherlock-py
+ENV SHERLOCK_BIN=/opt/sherlock-py/bin/sherlock
+
 COPY . /var/www/html
 # An invalid Caddyfile must fail the build (the running deployment stays up) instead of failing at start.
 RUN caddy validate --config /var/www/html/Caddyfile --adapter caddyfile

@@ -10,7 +10,7 @@ async function until(check, what) { for (let i = 0; i < 200; i++) { try { if (ch
 (async () => {
   // placement: the Tortoise is rendered immediately after the constancias trigger, in the same row
   const entry = fs.readFileSync(path.join(build, 'entry.jsx'), 'utf8');
-  assert(/id="d5SealTrigger"[\s\S]{0,700}<SealIcon \/>\s*(?:\{sealUnseen[^\n]*\}\s*)?<\/button>\s*(?:<button\s+id="d5CloudroomTrigger"[\s\S]{0,600}?<CloudroomIcon \/>\s*<\/button>\s*)?(?:<button\s+id=\"d5UbuntuTrigger\"[\s\S]{0,600}?<UbuntuIcon \/>\s*<\/button>\s*)?(?:<button\s+id=\"d5MailflareTrigger\"[\s\S]{0,600}?<MailflareIcon \/>\s*<\/button>\s*)?<TortoiseButton \/>\s*<\/div>/.test(entry), 'Tortoise button closes the constancias row (after Constancias and its Cloudroom and Ubuntu neighbours)');
+  assert(/id="d5SealTrigger"[\s\S]{0,700}<SealIcon \/>\s*(?:\{sealUnseen[^\n]*\}\s*)?<\/button>\s*(?:<button\s+id="d5CloudroomTrigger"[\s\S]{0,600}?<CloudroomIcon \/>\s*<\/button>\s*)?(?:<button\s+id=\"d5UbuntuTrigger\"[\s\S]{0,600}?<UbuntuIcon \/>\s*<\/button>\s*)?(?:<button\s+id=\"d5MailflareTrigger\"[\s\S]{0,600}?<MailflareIcon \/>\s*<\/button>\s*)?(?:<button\s+id=\"d5SherlockTrigger\"[\s\S]{0,600}?<SherlockIcon \/>\s*<\/button>\s*)?<TortoiseButton \/>\s*<\/div>/.test(entry), 'Tortoise button closes the constancias row (after Constancias and its Cloudroom and Ubuntu neighbours)');
   assert(fs.readFileSync(path.join(build, 'TortoiseIcon.jsx'), 'utf8').includes('M0.989,8.103c0.084'), 'uses the supplied icon');
 
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tortoise-ui-'));

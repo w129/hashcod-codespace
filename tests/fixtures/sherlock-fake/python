@@ -1,0 +1,3 @@
+#!/bin/sh
+# Test stand-in: how many sites the bundled list checks.
+echo 12

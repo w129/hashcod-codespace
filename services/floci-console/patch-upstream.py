@@ -15,6 +15,11 @@ def replace_once(text, before, after, path):
 
 
 def patch(root):
+    # Avoid eagerly buffering a whole remote object before the preview byte limit.
+    for adapter in ["adapter-azure/AzureStorageAdapter.ts", "adapter-gcp/GcpStorageAdapter.ts"]:
+        path = pathlib.Path(root) / "packages/api/src" / adapter
+        path.write_text(replace_once(path.read_text(), "body: await res.arrayBuffer(),",
+                                    "body: res.body ?? new Uint8Array(),", path))
     frontend = pathlib.Path(root) / "packages/frontend"
     src = frontend / "src"
 
@@ -34,6 +39,10 @@ def patch(root):
     image = src / "components/ImagePreviewModal.tsx"
     image.write_text('import {workspaceFetch} from "@/lib/hashcodWorkspace";\n' +
                      replace_once(image.read_text(), "fetch(src, {signal})", "workspaceFetch(src, {signal})", image))
+    text = image.read_text()
+    text = replace_once(text, "                src={src}",
+                        r"                src={/\.(?:png|jpe?g)$/i.test(name) ? `${src}&hashcod_thumbnail=768` : src}", image)
+    image.write_text(text)
     download = src / "api/cloudProxyClient.ts"
     text = download.read_text()
     text = replace_once(text, 'return `${API_BASE_URL}${path}?key=${encodeURIComponent(\n    key,\n  )}&account=${encodeURIComponent(getAccountId())}`;',
@@ -151,3 +160,4 @@ if __name__ == "__main__":
     if len(sys.argv) != 2:
         raise SystemExit("Usage: patch-upstream.py PATH_TO_PINNED_FLOCI_UI")
     patch(pathlib.Path(sys.argv[1]))
+

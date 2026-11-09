@@ -91,6 +91,35 @@ Persistence is stored in the three named volumes. Back up these volumes with
 an application-consistent procedure before maintenance. `docker compose down`
 keeps the data; do not use `down --volumes` unless destruction is intended.
 
+## Kornia-RS image previews
+
+The worker now builds `thumbnail/` as a native Rust executable and wires it into
+the authenticated Bun API. PNG/JPEG object previews request a fixed 768-pixel
+thumbnail; Download still retrieves the original. The PHP gateway allows inline
+PNG only for this exact request when the private worker marks a validated result.
+Azure/GCP storage downloads stream into the bounded reader instead of buffering
+an entire remote object before the limit can be enforced.
+
+Limits: 8 MiB compressed input, 8192 pixels per axis, 16 million source pixels,
+128 MiB decoder allocation, 2 MiB PNG output, one active request, two Rayon
+threads, 5 seconds per native subprocess and 18 seconds per preview request.
+The per-worker content-hash LRU cache holds up to 16 entries/16 MiB. Every preview
+re-reads current object bytes before looking up the cache. Unsupported, oversized
+or malformed images display a preview error; original downloads stay available.
+
+Kornia source is pinned in `upstream.json` and the Cargo manifest. Transitive Rust
+dependencies are resolved during the container build; a committed Cargo.lock
+remains necessary before claiming fully reproducible native builds. The processor
+receives only bytes on stdin and the fixed argument `768`, with no provider
+credentials, file paths or shell. It performs no network requests. This optimization
+does not accelerate databases, general cloud API calls or actual cloud hosting.
+
+`cloud-services-worker.yml` runs PHP gateway checks, JS tests and the full Docker
+build. That build runs six native Rust tests, a real subprocess/preview smoke,
+the pinned upstream patch checks, frontend type-check/build and the compiled Bun
+API smoke. These checks use synthetic fixtures and disconnected emulators; real
+multicloud storage and Windows packaging remain separate release gates.
+
 ## CLI
 
 `floci-cli` is an operator/local lifecycle and diagnostic tool. It starts,
@@ -154,3 +183,4 @@ The official Hashcod screen/triangle SVG geometry is the same as the platform's
 existing NabyMark/favicon, without a background tile. Floci's names remain in
 required attribution and provider documentation; the visible tool is branded
 Hashcod Cloud Services.
+

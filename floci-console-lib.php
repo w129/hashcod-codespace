@@ -136,7 +136,7 @@ function flociConsoleRequest(array $workspace, string $method, string $path, str
         return ['status' => $status, 'code' => $status === 501 ? 'operation_not_implemented' : 'runtime_unavailable'];
     }
     return ['status' => $response['status'], 'body' => $response['body'], 'type' => (string)($response['type'] ?? 'application/octet-stream'),
-        'disposition' => (string)($response['disposition'] ?? '')];
+        'disposition' => (string)($response['disposition'] ?? ''), 'thumbnail' => (string)($response['thumbnail'] ?? '')];
 }
 
 function flociConsoleCurl(array $request): array {
@@ -153,14 +153,32 @@ function flociConsoleCurl(array $request): array {
         },
         CURLOPT_HEADERFUNCTION => static function ($handle, string $line) use (&$headers): int {
             $length = strlen($line); $pair = explode(':', $line, 2);
-            if (count($pair) === 2 && in_array(strtolower($pair[0]), ['content-type', 'content-disposition'], true)) $headers[strtolower($pair[0])] = trim($pair[1]);
+            if (count($pair) === 2 && in_array(strtolower($pair[0]), ['content-type', 'content-disposition', 'x-hashcod-thumbnail'], true)) $headers[strtolower($pair[0])] = trim($pair[1]);
             return $length;
         }]);
     if (in_array($request['method'], ['POST', 'PUT', 'PATCH', 'DELETE'], true)) curl_setopt($ch, CURLOPT_POSTFIELDS, $request['body']);
     if ($request['method'] === 'HEAD') curl_setopt($ch, CURLOPT_NOBODY, true);
     curl_exec($ch); $errno = curl_errno($ch); $status = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE); curl_close($ch);
     return ['status' => $errno || $oversized ? 0 : $status, 'body' => $out, 'type' => $headers['content-type'] ?? 'application/octet-stream',
-        'disposition' => $headers['content-disposition'] ?? ''];
+        'disposition' => $headers['content-disposition'] ?? '', 'thumbnail' => $headers['x-hashcod-thumbnail'] ?? ''];
+}
+
+/** Only validated worker thumbnails may render inline; originals keep the attachment policy. */
+function flociConsolePreviewAllowed(string $method, string $path, string $query, array $response): bool {
+    if ($method !== 'GET' || ($response['thumbnail'] ?? '') !== '1' || ($response['status'] ?? 0) !== 200
+        || ($response['type'] ?? '') !== 'image/png'
+        || !preg_match('#^/api/clouds/(?:aws|azure|gcp)/services/storage/resources/[^/]+/object$#D', $path)) return false;
+    $flags = [];
+    foreach (explode('&', $query) as $part) {
+        $pair = explode('=', $part, 2);
+        if (urldecode($pair[0]) === 'hashcod_thumbnail') $flags[] = urldecode($pair[1] ?? '');
+    }
+    if ($flags !== ['768']) return false;
+    $body = $response['body'] ?? '';
+    if (!is_string($body) || strlen($body) < 33 || strlen($body) > 2 * 1024 * 1024
+        || substr($body, 0, 16) !== "\x89PNG\r\n\x1a\n\x00\x00\x00\x0dIHDR") return false;
+    $size = unpack('Nwidth/Nheight', substr($body, 16, 8));
+    return $size['width'] > 0 && $size['width'] <= 768 && $size['height'] > 0 && $size['height'] <= 768;
 }
 
 function flociConsoleStatus(?array $workspace, ?callable $transport = null): array {
@@ -193,3 +211,4 @@ function flociConsoleJson(array $data, int $status = 200): never {
     http_response_code($status); header('Content-Type: application/json; charset=utf-8'); header('Cache-Control: private, no-store');
     echo json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); exit;
 }
+

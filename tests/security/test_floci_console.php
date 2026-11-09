@@ -91,6 +91,22 @@ expect(flociConsoleDownloadDisposition('attachment; filename="report.txt"') === 
 expect(str_contains(flociConsoleDownloadDisposition("attachment; filename*=UTF-8''f%C3%B3rmula.txt"), "filename*=UTF-8''f%C3%B3rmula.txt"), 'UTF8 download filename retained');
 expect(!str_contains(flociConsoleDownloadDisposition("attachment; filename=\"bad\r\nInjected:value\""), "\r"), 'download header injection refused');
 
+$previewPath = '/api/clouds/aws/services/storage/resources/bucket/object';
+$previewQuery = 'key=photo.png&hashcod_thumbnail=768';
+$png = "\x89PNG\r\n\x1a\n\x00\x00\x00\x0dIHDR" . pack('NN', 768, 384) . str_repeat("\0", 9);
+$previewResponse = ['status' => 200, 'thumbnail' => '1', 'type' => 'image/png', 'body' => $png];
+expect(flociConsolePreviewAllowed('GET', $previewPath, $previewQuery, $previewResponse), 'only bounded worker PNG preview may be inline');
+foreach ([
+    ['thumbnail' => ''], ['type' => 'image/svg+xml'], ['status' => 403], ['body' => '<svg/>'],
+    ['body' => substr($png, 0, 16) . pack('NN', 769, 1) . str_repeat("\0", 9)],
+    ['body' => substr($png, 0, 16) . pack('NN', 0, 1) . str_repeat("\0", 9)],
+    ['body' => str_repeat('x', 2 * 1024 * 1024 + 1)],
+] as $override) expect(!flociConsolePreviewAllowed('GET', $previewPath, $previewQuery, array_replace($previewResponse, $override)), 'unvalidated responses keep attachment protection');
+foreach (['key=x', 'hashcod_thumbnail=1', 'hashcod_thumbnail=768&hashcod_thumbnail=768'] as $query)
+    expect(!flociConsolePreviewAllowed('GET', $previewPath, $query, $previewResponse), 'preview flag must be unique and fixed');
+expect(!flociConsolePreviewAllowed('POST', $previewPath, $previewQuery, $previewResponse), 'preview never accepts writes');
+expect(!flociConsolePreviewAllowed('GET', '/api/health', $previewQuery, $previewResponse), 'preview never applies to other routes');
+
 // Exercise the real API file with dependency stubs: no production secrets or real provider are involved.
 $temp = sys_get_temp_dir() . '/hashcod-floci-' . bin2hex(random_bytes(6)); mkdir($temp);
 try {
@@ -147,3 +163,4 @@ if (is_file($securitySource)) {
     }
 }
 echo 'PASS: Floci console gateway (' . $checks . " checks). Transport/provider runtime integration requires cURL and private Floci instances.\n";
+

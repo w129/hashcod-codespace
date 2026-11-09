@@ -26,5 +26,12 @@
     "licenseReviewedAt": "ae4bf9935280e98d713281666a8cf920db9e3ea8",
     "release": "https://github.com/floci-io/floci-cli/releases/tag/0.4.0"
   },
+  "kornia": {
+    "repository": "https://github.com/kornia/kornia-rs",
+    "commit": "285a3cc7f0b718d75d7e391df4fde7615c378331",
+    "license": "Apache-2.0",
+    "scope": "PNG/JPEG thumbnails only; originals unchanged"
+  },
   "note": "Source and emulator release tags are pinned. Base container OS/toolchain tags are floating major channels; pin their platform-specific digests in deployment policy for byte-identical builds."
 }
+

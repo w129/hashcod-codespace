@@ -55,8 +55,13 @@ try {
     if (preg_match('/[\r\n\x00]/', $type) || strlen($type) > 200) $type = 'application/octet-stream';
     // User-stored SVG/HTML must download as data, never become a same-origin executable document.
     if ($api && !preg_match('#^application/json(?:\s*;|$)#i', $type)) {
-        $type = 'application/octet-stream';
-        header('Content-Disposition: ' . flociConsoleDownloadDisposition($response['disposition']));
+        if (flociConsolePreviewAllowed($method, $path, $query, $response)) {
+            $type = 'image/png';
+            header('Content-Disposition: inline');
+        } else {
+            $type = 'application/octet-stream';
+            header('Content-Disposition: ' . flociConsoleDownloadDisposition($response['disposition']));
+        }
     }
     header('Content-Type: ' . $type);
     if ($method !== 'HEAD') echo !$api && stripos($type, 'text/html') === 0
@@ -65,3 +70,4 @@ try {
     error_log('[floci-console] request failed');
     flociConsoleJson(['ok' => false, 'code' => 'service_unavailable', 'error' => 'Cloud Services no está disponible en este momento.'], 503);
 }
+

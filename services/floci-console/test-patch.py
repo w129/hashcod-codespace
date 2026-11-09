@@ -19,6 +19,8 @@ with tempfile.TemporaryDirectory() as temporary:
     module.patch(root)
     frontend = root / "packages/frontend"
     source = frontend / "src"
+    for adapter in ["adapter-azure/AzureStorageAdapter.ts", "adapter-gcp/GcpStorageAdapter.ts"]:
+        assert 'body: res.body ?? new Uint8Array(),' in (root / 'packages/api/src' / adapter).read_text()
     html = (frontend / "index.html").read_text()
     assert '<title>Hashcod Cloud Services</title>' in html
     assert 'data-theme="dark"' in html
@@ -32,6 +34,9 @@ with tempfile.TemporaryDirectory() as temporary:
     assert 'workspaceDownloadUrl(`${API_BASE_URL}${path}?key=' in download
     assert '&account=' not in download
     assert 'workspaceFetch(src, {signal})' in (source / "components/ImagePreviewModal.tsx").read_text()
+    image = (source / "components/ImagePreviewModal.tsx").read_text()
+    assert '${src}&hashcod_thumbnail=768' in image
+    assert 'href={src}' in image  # Download still retrieves the original.
     assert '<AccountSwitcher/>' not in (source / "pages/SettingsPage.tsx").read_text()
     assert 'localStorage' not in (source / "lib/accountStore.ts").read_text()
     assert 'Hashcod' in (source / "components/Layout.tsx").read_text()
@@ -47,3 +52,4 @@ with tempfile.TemporaryDirectory() as temporary:
     else:
         raise AssertionError("Patching changed/already-patched upstream must fail closed")
 print("PASS: pinned-source base path, API and download binding, CSP, branding, fixed account, drift guard")
+

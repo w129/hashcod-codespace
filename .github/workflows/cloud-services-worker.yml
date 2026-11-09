@@ -1,0 +1,40 @@
+name: Cloud Services worker
+on:
+  pull_request:
+    paths:
+      - 'services/floci-console/**'
+      - 'floci-console-*.php'
+      - 'tests/security/test_floci_console.php'
+      - '.github/workflows/cloud-services-worker.yml'
+  push:
+    branches: [main, codex/hashcod-cloud-services-floci]
+    paths:
+      - 'services/floci-console/**'
+      - 'floci-console-*.php'
+      - 'tests/security/test_floci_console.php'
+      - '.github/workflows/cloud-services-worker.yml'
+permissions:
+  contents: read
+jobs:
+  gateway:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: php -l floci-console-lib.php && php -l floci-console-api.php
+      - run: php tests/security/test_floci_console.php
+      - run: node --experimental-strip-types --test services/floci-console/test-workspace.mjs services/floci-console/test-kornia-preview.mjs
+  worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile native processor and real patched Floci UI and API
+        run: docker build --progress=plain --tag hashcod-floci-ci services/floci-console
+      - name: Validate Compose configuration without provisioning hosts
+        env:
+          HASHCOD_FLOCI_GATEWAY_TOKEN: ci-placeholder-0123456789abcdef0123456789
+        run: docker compose -f services/floci-console/compose.yaml config --quiet

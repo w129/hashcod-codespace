@@ -62,6 +62,17 @@ try {
   const status = await fetch(base + '/api/clouds/aws/status', {headers, signal: AbortSignal.timeout(5000)});
   assert.equal(status.status, 200);
   assert.equal((await status.json()).runtime, 'unavailable', 'unreachable emulator is never reported ready');
+  const previewRoute = '/api/clouds/aws/services/storage/resources/example/object?key=photo.png&hashcod_thumbnail=768';
+  const deniedPreview = await fetch(base + previewRoute);
+  assert.equal(deniedPreview.status, 403, 'preview keeps private gateway authentication');
+  await deniedPreview.arrayBuffer();
+  const badPreview = await fetch(base + '/api/health?hashcod_thumbnail=768', {headers});
+  assert.equal(badPreview.status, 400, 'compiled handler intercepts invalid preview requests');
+  assert.equal((await badPreview.json()).code, 'invalid_preview');
+  const missingPreview = await fetch(base + previewRoute, {headers});
+  assert.equal(missingPreview.status, 422, 'missing source is not an inline thumbnail');
+  assert.equal(missingPreview.headers.get('x-hashcod-thumbnail'), null);
+  await missingPreview.arrayBuffer();
   console.log('PASS: actual compiled Bun API auth/health, private static serving, built base path and disconnected runtime');
 } finally {
   child.kill('SIGTERM');
@@ -69,3 +80,4 @@ try {
   if (child.exitCode === null) child.kill('SIGKILL');
   await rm(directory, {recursive: true, force: true});
 }
+

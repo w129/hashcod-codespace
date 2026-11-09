@@ -26,4 +26,4 @@ The canonical launcher/gateway are shared with the desktop loopback runtime. Loc
 
 ## Verification limits
 
-Unit/integration tests verify account isolation, markers, transport bounds, preview validation, concurrency and cache behavior. Browser tests use local session/API fixtures with the actual production platform bundle and patched original Floci frontend. Rust tests and measured fixture benchmarks verify the native image processor. These checks do not prove that a hosted multicloud worker or Windows installer has been deployed. Record live worker smoke tests separately before release.
+Unit/integration tests verify account isolation, markers, transport bounds, preview validation, concurrency and cache behavior. Browser tests use local session/API fixtures with the actual production platform bundle and patched original Floci frontend. The container build runs native Rust tests and a real processor smoke; no throughput improvement is claimed without a measured deployment benchmark. These checks do not prove that a hosted multicloud worker or Windows installer has been deployed. Record live worker smoke tests separately before release.

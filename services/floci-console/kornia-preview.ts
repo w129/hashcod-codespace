@@ -3,6 +3,12 @@ import {spawn} from 'node:child_process';
 
 const MAX_INPUT=8*1024*1024, MAX_OUTPUT=2*1024*1024, MAX_CACHE=16*1024*1024;
 const PNG=Buffer.from([137,80,78,71,13,10,26,10]);
+function validOutput(bytes:Uint8Array):boolean {
+  const out=Buffer.from(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+  return out.length>=33&&out.length<=MAX_OUTPUT&&out.subarray(0,8).equals(PNG)
+    &&out.toString('ascii',12,16)==='IHDR'&&out.readUInt32BE(8)===13
+    &&out.readUInt32BE(16)>0&&out.readUInt32BE(16)<=768&&out.readUInt32BE(20)>0&&out.readUInt32BE(20)<=768;
+}
 type ApiFetch=(request:Request)=>Promise<Response>|Response;
 type Resize=(bytes:Uint8Array,signal:AbortSignal)=>Promise<Uint8Array>;
 type Options={resize?:Resize;binary?:string};
@@ -37,9 +43,10 @@ export function resizeWithKornia(bytes:Uint8Array,signal:AbortSignal,binary='/ap
     child.stdin.on('error',()=>{/* close/error event decides the result; EPIPE is not success */});
     child.stdout.on('data',(part:Buffer)=>{size+=part.length;if(size>MAX_OUTPUT){finish(new Error('output_large'));return;}parts.push(part);});
     child.on('close',code=>{
+      if(finished)return;
       if(code!==0){finish(new Error('invalid_image'));return;}
       const out=Buffer.concat(parts,size);
-      if(out.length<24||!out.subarray(0,8).equals(PNG)||out.readUInt32BE(16)>768||out.readUInt32BE(20)>768||out.readUInt32BE(16)===0||out.readUInt32BE(20)===0){finish(new Error('invalid_output'));return;}
+      if(!validOutput(out)){finish(new Error('invalid_output'));return;}
       finish(undefined,out);
     });
     child.stdin.end(bytes);
@@ -63,18 +70,16 @@ export function createKorniaPreview(apiFetch:ApiFetch,options:Options={}) {
     const work=async()=>{
       const source=await apiFetch(new Request(url,{method:'GET',headers:request.headers,signal:controller.signal}));
       const input=await bounded(source,controller.signal);
+      const original=Buffer.from(input.buffer,input.byteOffset,input.byteLength);
+      if(!original.subarray(0,8).equals(PNG)&&!(original[0]===255&&original[1]===216&&original[2]===255))throw new Error('invalid_image');
       const key=createHash('sha256').update(input).digest('hex');
       let result=cache.get(key);
       if(result){cache.delete(key);cache.set(key,result);}
       else {
         const thumbnail=await resize(input,controller.signal);
         if(controller.signal.aborted)throw new Error('aborted');
-        const original=Buffer.from(input.buffer,input.byteOffset,input.byteLength);
-        const type=original.subarray(0,8).equals(PNG)?'image/png':original[0]===255&&original[1]===216&&original[2]===255?'image/jpeg':null;
-        if(!type)throw new Error('invalid_image');
-        result=thumbnail.length<input.length?{bytes:thumbnail,type:'image/png'}:{bytes:input,type};
-        // Small already-optimized originals may win, but never cache/emit more than the output budget.
-        if(result.bytes.length>MAX_OUTPUT)throw new Error('output_large');
+        if(!validOutput(thumbnail))throw new Error('invalid_output');
+        result={bytes:thumbnail,type:'image/png'};
         while(cache.size>=16||cacheBytes+result.bytes.length>MAX_CACHE){const first=cache.keys().next().value;if(first===undefined)break;cacheBytes-=cache.get(first)!.bytes.length;cache.delete(first);}
         cache.set(key,result);cacheBytes+=result.bytes.length;
       }
@@ -89,3 +94,4 @@ export function createKorniaPreview(apiFetch:ApiFetch,options:Options={}) {
     finally {clearTimeout(timer);request.signal.removeEventListener('abort',abort);if(abortListener)controller.signal.removeEventListener('abort',abortListener);}
   };
 }
+

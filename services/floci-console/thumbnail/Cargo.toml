@@ -1,0 +1,15 @@
+[package]
+name = "hashcod-thumbnail"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+image = { version = "=0.25.8", default-features = false, features = ["png", "jpeg"] }
+kornia-image = { git = "https://github.com/kornia/kornia-rs", rev = "285a3cc7f0b718d75d7e391df4fde7615c378331" }
+kornia-imgproc = { git = "https://github.com/kornia/kornia-rs", rev = "285a3cc7f0b718d75d7e391df4fde7615c378331" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

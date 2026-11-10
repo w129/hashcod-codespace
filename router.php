@@ -151,6 +151,10 @@ if ($bootstrapSyncPath === '/api/hatch-share') {
     require __DIR__ . '/hatch-share-api.php';
     exit;
 }
+if ($bootstrapSyncPath === '/api/floci-console' || $bootstrapSyncPath === '/cloud-services' || str_starts_with($bootstrapSyncPath, '/cloud-services/')) {
+    require __DIR__ . '/floci-console-api.php';
+    exit;
+}
 if ($bootstrapSyncPath === '/api/hashcod-cloud') {
     // Hashcod Cloud: browsing/opening the tool is free (reachable before any period exists); only
     // ?action=upload requires real Hashcod Pro, checked inside via platformPaidGuard().
@@ -973,6 +977,7 @@ if (preg_match('~^/([a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?)/?$~', $uri, $shareMatc
 // Rutas desconocidas → 404 real, conservando APIs, assets y rutas protegidas anteriores.
 require __DIR__ . '/not-found.php';
 exit;
+
 
 
 

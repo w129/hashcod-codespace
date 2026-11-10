@@ -61,7 +61,10 @@ function httpsFront(target) {
         await page.waitForSelector('#d5MailflareTrigger', { timeout: 30000 });
         if (name === 'down') {
           const [u, m, t] = await Promise.all(['#d5UbuntuTrigger', '#d5MailflareTrigger', '.hashcod-tortoise'].map(s => page.locator(s).first().boundingBox()));
-          assert(Math.abs(u.y - m.y) < 4 && m.x > u.x, 'the Mailflare button sits right of Ubuntu, same row: ' + JSON.stringify([u, m]));
+          // desktop: one line. Phone: the nine tools wrap in two lines of five columns, Mailflare opens the second one.
+          if (width > 1179) assert(Math.abs(u.y - m.y) < 4 && m.x > u.x, 'the Mailflare button sits right of Ubuntu, same row: ' + JSON.stringify([u, m]));
+          else assert(m.y > u.y + 20 && m.x < u.x, 'on a phone Mailflare starts the second line: ' + JSON.stringify([u, m]));
+          assert.equal(await page.evaluate(() => document.querySelector('#d5UbuntuTrigger').nextElementSibling.id), 'd5MailflareTrigger', 'Mailflare comes right after Ubuntu');
           await page.screenshot({ path: path.join(shots, `mailflare-row-${width}.png`), clip: { x: Math.max(0, u.x - 260), y: m.y - 30, width: Math.min(width - Math.max(0, u.x - 260), 520), height: 110 } });
           assert(Math.abs((t.y + t.height / 2) - (m.y + m.height / 2)) < 10 && t.x > m.x, 'the Tortoise still closes the row: ' + JSON.stringify([m, t]));
           assert(m.x + m.width <= width, 'the row fits the screen');

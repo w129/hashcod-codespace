@@ -262,3 +262,8 @@ The workspace career section adapts the Career 4 source supplied by the owner an
 - **PDF.js** (pdfjs-dist, Apache-2.0, already the File Vault's engine): the PDF viewer renders through `file-vault-pdf.bundle.js`.
 - **tus resumable-upload protocol** (https://tus.io, MIT-licensed spec): the chunk/offset/resume model of `hashcod-send-lib.php` and `hashcod-send/upload.js` follows it; no tus library is bundled.
 - The folder-with-arrow icon (`HashcodSendIcon.jsx`) and the viewer/note icons (`hashcod-send/icons.jsx`: escaneo-qr for the code viewer, archivo-pdf for the PDF viewer, editar for the package note) were supplied by the platform owner.
+
+
+## Floci and Kornia-RS
+
+Hashcod Cloud Services integrates the original Floci UI/API with Hashcod branding and isolated per-account emulator instances. The MIT licenses of Floci UI, Floci AWS, Floci AZ, Floci GCP and Floci CLI are preserved in `services/floci-console/licenses/`. The image preview processor uses the Apache-2.0 Kornia-RS Rust crates; its license is preserved in `services/floci-console/licenses/kornia-Apache-2.0.txt`; native code is in `services/floci-console/thumbnail/`. See `docs/CLOUD_SERVICES.md` and the worker README for pinned versions, deployment boundaries and verification limits.

@@ -24,11 +24,12 @@
 .htw-stats { font-size: 12px; color: #52525b; }
 .htw-help { font-size: 12px; color: #71717a; }
 
-/* The tools row of the first screen is a grid below 1180px (first-screen-mobile.css): Manual, Formularios, Constancias, Cloudroom,
-   Ubuntu, Mailflare, Sherlock and the Tortoise share 8 equal columns on one line (≈ 36px each on a 360px phone, up to 48px), centered. */
+/* The tools row of the first screen is a grid below 1180px (first-screen-mobile.css). Nine items (Manual, Formularios,
+   Constancias, Cloudroom, Ubuntu, Mailflare, Sherlock, Cloud Services, Tortoise) no longer fit one line with usable touch
+   targets, so they wrap in 5 equal columns: two lines of full-size (up to 48px) buttons, centered. */
 @media (max-width: 1179px) {
-  body[data-hashcod-entry-intro="1"] .hashcod-empty-state-actions-row.hashcod-forms-row { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 5px; }
+  body[data-hashcod-entry-intro="1"] .hashcod-empty-state-actions-row.hashcod-forms-row { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px 8px; }
   body[data-hashcod-entry-intro="1"] .hashcod-forms-row .hashcod-file-vault-trigger,
-  body[data-hashcod-entry-intro="1"] .htw-slot .hashcod-tortoise { width: 100%; max-width: 48px; height: 44px; flex: 0 0 auto; justify-self: center; }
+  body[data-hashcod-entry-intro="1"] .htw-slot .hashcod-tortoise { width: 100%; max-width: 48px; height: 48px; flex: 0 0 auto; justify-self: center; }
   body[data-hashcod-entry-intro="1"] .hashcod-forms-row .htw-slot { width: 100%; align-items: center; }
 }

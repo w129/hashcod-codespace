@@ -1,0 +1,37 @@
+{
+  "frontend": {
+    "repository": "https://github.com/floci-io/floci-ui",
+    "commit": "e5a3abbc1b8e4cc51ae1cea8134896803677b63f"
+  },
+  "emulators": [
+    {
+      "repository": "https://github.com/floci-io/floci",
+      "image": "floci/floci:2.4.0",
+      "licenseReviewedAt": "d6aed932a1fa835793cfc84003bf39a100e51511"
+    },
+    {
+      "repository": "https://github.com/floci-io/floci-az",
+      "image": "floci/floci-az:0.16.0",
+      "licenseReviewedAt": "f440fce70973d6b9a87b6685cb6a6e0c76380f10"
+    },
+    {
+      "repository": "https://github.com/floci-io/floci-gcp",
+      "image": "floci/floci-gcp:0.12.0",
+      "licenseReviewedAt": "7744d94a5efbb0b6f8de4266fa79e79a636d7dc2"
+    }
+  ],
+  "cli": {
+    "repository": "https://github.com/floci-io/floci-cli",
+    "version": "0.4.0",
+    "licenseReviewedAt": "ae4bf9935280e98d713281666a8cf920db9e3ea8",
+    "release": "https://github.com/floci-io/floci-cli/releases/tag/0.4.0"
+  },
+  "kornia": {
+    "repository": "https://github.com/kornia/kornia-rs",
+    "commit": "285a3cc7f0b718d75d7e391df4fde7615c378331",
+    "license": "Apache-2.0",
+    "scope": "PNG/JPEG thumbnails only; originals unchanged"
+  },
+  "note": "Source and emulator release tags are pinned. Base container OS/toolchain tags are floating major channels; pin their platform-specific digests in deployment policy for byte-identical builds."
+}
+

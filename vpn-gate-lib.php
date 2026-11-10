@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 /**
- * VPN gate — nobody uses the platform through a VPN, proxy or Tor.
+ * VPN gate — VPN, proxy and Tor are blocked except explicitly approved AI browser egress (Tor excluded).
  *
  * A web page cannot switch off a visitor's VPN (that lives in their operating system), so the platform does the
  * next thing: the server recognises the connection and shows "Desactiva tu VPN para entrar" instead of the
@@ -21,6 +21,8 @@ declare(strict_types=1);
 require_once __DIR__ . '/security.php';
 if (!function_exists('secretGet')) require_once __DIR__ . '/secrets.php';
 if (!function_exists('l8CacheGet') && is_file(__DIR__ . '/cache.php')) require_once __DIR__ . '/cache.php';
+
+require_once __DIR__ . '/vpn-ai-browser.php';
 
 const VPN_GATE_TTL_BLOCKED = 3600;
 const VPN_GATE_TTL_CLEAN = 21600;
@@ -118,7 +120,7 @@ function vpnGateBlocks(string $path): ?array {
     $ip = securityClientIp();
     if (vpnGateIpExempt($ip)) return null;
     $verdict = vpnGateVerdict($ip);
-    if (!$verdict['blocked']) return null;
+    if (!$verdict['blocked'] || vpnGateAiBrowserExceptionApplies($ip, $verdict)) return null;
     // Only now (rare path) check the administrator, so ordinary visits never open an admin session.
     if (!function_exists('adminCredentialAuthorized')) require_once __DIR__ . '/admin-device.php';
     return adminCredentialAuthorized() ? null : $verdict;
@@ -198,6 +200,7 @@ function vpnGateStatusApi(): void {
         }
     }
     $verdict = vpnGateVerdict($ip);
+    if (vpnGateAiBrowserExceptionApplies($ip, $verdict)) $verdict = ['blocked' => false, 'kind' => null];
     echo json_encode(['ok' => true, 'blocked' => $verdict['blocked'], 'kind' => $verdict['kind'], 'label' => vpnGateLabel($verdict['kind'])], JSON_UNESCAPED_UNICODE);
     exit;
 }

@@ -1,6 +1,6 @@
 # Hashcod Cloud Services
 
-The supplied cloud SVG appears after Ubuntu in the main workspace toolbar. The launcher is a native accessible dark dialog with the official white Hashcod screen mark. Existing Hashcod Cloud file storage, Cloudroom, Files and Command remain separate.
+The supplied cloud SVG (`#d5CloudServicesTrigger`) appears after Sherlock in the main workspace toolbar (order: Manual, Formularios, Constancias, Cloudroom, Ubuntu, Mailflare, Sherlock, Cloud Services, Tortoise; on phones the nine tools wrap in two lines of five columns). The launcher is a native accessible dark dialog with the official white Hashcod screen mark. Existing Hashcod Cloud file storage, Cloudroom, Files and Command remain separate.
 
 The worker builds the original pinned Floci UI/API, branded for Hashcod, with a `/cloud-services/` router/assets/API base. AWS, Azure and GCP backends are development emulators, not real public-cloud accounts or a production hosting guarantee. Floci CLI is operator lifecycle/diagnostic tooling; web users cannot execute shell commands.
 
@@ -27,3 +27,11 @@ The canonical launcher/gateway are shared with the desktop loopback runtime. Loc
 ## Verification limits
 
 Unit/integration tests verify account isolation, markers, transport bounds, preview validation, concurrency and cache behavior. Browser tests use local session/API fixtures with the actual production platform bundle and patched original Floci frontend. The container build runs native Rust tests and a real processor smoke; no throughput improvement is claimed without a measured deployment benchmark. These checks do not prove that a hosted multicloud worker or Windows installer has been deployed. Record live worker smoke tests separately before release.
+
+## Verified before landing on main (2026-11-10)
+
+- Merged with `main` (Mailflare, Sherlock); platform bundle rebuilt.
+- `php tests/security/test_floci_console.php` (132 checks) and the 10 Node transport/auth/cache/limit tests pass.
+- `cargo test --release` in `services/floci-console/thumbnail` with the pinned Kornia-RS revision: 6/6 tests pass; `Cargo.lock` is now committed for reproducible builds.
+- `node tests/e2e/test_cloud_services_tool.js` (HTTPS, Chromium, 1440/390/360 px): signed out → 401; no assigned environment → the dialog says so, no console frame, `/cloud-services/` → 503; tool row layout.
+- **Not verified here:** the worker image build (patched upstream Floci UI type-check/build, compiled Bun API and its smoke tests), real S3/Azure Blob/GCP operations against a provisioned private worker, and the Windows installer. GitHub Actions jobs for this repository end in 2-3 s with no steps or logs (an account/runner condition, not a test result), so that workflow has not produced evidence either. Production has no `HASHCOD_FLOCI_WORKSPACES`: every account sees «sin entorno asignado» until an operator provisions a worker and sets it.

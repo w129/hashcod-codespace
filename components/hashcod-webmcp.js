@@ -14,7 +14,7 @@
   const CONTROL = 'button, a[href], input:not([type="hidden"]), textarea, select, [role="button"], [role="tab"], [role="checkbox"], [contenteditable="true"]';
   const TOOL_IDS = Object.freeze({
     files: 'd5FileVaultTrigger', pdf: 'd5PdfExtractTrigger', hin: 'd5HinFactoryTrigger',
-    analysis: 'd5AnalysisLibraryTrigger', magpie: 'd5MagpieTrigger', forms: 'd5FormsTrigger', manual: 'd5ManualTrigger', seal: 'd5SealTrigger', cloudroom: 'd5CloudroomTrigger', ubuntu: 'd5UbuntuTrigger', command: 'd5CenterEmptyStateAction',
+    analysis: 'd5AnalysisLibraryTrigger', magpie: 'd5MagpieTrigger', forms: 'd5FormsTrigger', manual: 'd5ManualTrigger', seal: 'd5SealTrigger', cloudroom: 'd5CloudroomTrigger', ubuntu: 'd5UbuntuTrigger', mailflare: 'd5MailflareTrigger', sherlock: 'd5SherlockTrigger', cloudServices: 'd5CloudServicesTrigger', command: 'd5CenterEmptyStateAction',
   });
   const empty = { type: 'object', properties: {}, additionalProperties: false };
   const descriptors = Object.freeze([

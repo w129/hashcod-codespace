@@ -1,0 +1,2 @@
+Sherlock logo (docs/images/sherlock-logo.png of https://github.com/sherlock-project/sherlock, MIT License, Copyright (c) 2019 Sherlock Project).
+sherlock-logo-256.png is the original file; sherlock-logo-96.png the same image scaled down. Used as the button icon of the Sherlock tool.

@@ -17,6 +17,8 @@ import NodeReportsView from './NodeReportsView';
 import FactoryGateView from './FactoryGateView';
 import SecurityView from './SecurityView';
 import SearchView from './SearchView';
+import DokployView from './DokployView';
+import DokployIcon from './DokployIcon';
 import { AreaSpark, MultiLine } from './charts';
 import './admin.css';
 
@@ -36,7 +38,8 @@ const MENU = [
   { id: 'usuarios', label: 'Usuarios', children: [{ label: 'Cuentas', view: 'cuentas' }, { label: 'Sesiones', view: 'sesiones' }, { label: 'Invitaciones', view: 'invitaciones' }] },
   { id: 'negocio', label: 'Negocio', children: [{ label: 'Buscar solicitudes', view: 'buscar' }, { label: 'Suscripciones', view: 'suscripciones' }, { label: 'Solicitudes de IA', view: 'solicitudes-ia' }, { label: 'Revisar solicitudes', view: 'revisar-solicitudes' }, { label: 'Solicitudes de tokenización', view: 'solicitudes-tokenizacion' }, { label: 'Constancias (PSOT)', view: 'constancias' }] },
   { id: 'infraestructura', label: 'Infraestructura', children: [{ label: 'Servidores', view: 'servidores' }, { label: 'Denuncias', view: 'denuncias' }] },
-  { id: 'seguridad', label: 'Seguridad', children: [{ label: 'Entrada de la Fábrica HIN', view: 'fabrica-hin' }, { label: 'Entradas de administrador', view: 'entradas-admin' }, { label: 'Registro de actividad', view: 'entradas-admin' }] },
+  { id: 'seguridad', label: 'Seguridad', children: [{ label: 'Entrada de la Fábrica HIN', view: 'fabrica-hin' }, { label: 'Entradas de administrador', view: 'entradas-admin' }, { label: 'Registro de actividad', view: 'entradas-admin' }] },  // below everything: build and launch the users' platforms, one Dokploy project per DNI account (DokployView.jsx)
+  { id: 'dokploy', label: 'Dokploy', view: 'dokploy', icon: 'dokploy' },
 ];
 const PROVIDER_LABEL = { email: 'Correo y contraseña', github: 'GitHub', google: 'Google', discord: 'Discord' };
 
@@ -95,7 +98,9 @@ function Sidebar({ open, onClose, view, onView }) {
                     </AccordionContent>
                   </AccordionItem>
                 </Accordion>
-              : <HighlightItem key={item.id} value={item.id}><a href="/hashcod-admin" className="hadm-menu-link" aria-current={item.current && view === 'panel' ? 'page' : undefined} onClick={e => { e.preventDefault(); onView('panel'); }}><span className="hadm-menu-label"><Icon d={ICON.panel} />{item.label}</span></a></HighlightItem>)}
+              : item.view
+                ? <HighlightItem key={item.id} value={item.id}><a href={`/hashcod-admin#${item.view}`} className="hadm-menu-link hadm-menu-link--tool" aria-current={view === item.view ? 'page' : undefined} onClick={e => { e.preventDefault(); onView(item.view); }}><span className="hadm-menu-label">{item.icon === 'dokploy' ? <DokployIcon size={20} /> : <Icon d={ICON.panel} />}{item.label}</span></a></HighlightItem>
+                : <HighlightItem key={item.id} value={item.id}><a href="/hashcod-admin" className="hadm-menu-link" aria-current={item.current && view === 'panel' ? 'page' : undefined} onClick={e => { e.preventDefault(); onView('panel'); }}><span className="hadm-menu-label"><Icon d={ICON.panel} />{item.label}</span></a></HighlightItem>)}
         </Highlight>
       </nav>
     </aside>
@@ -223,7 +228,7 @@ function Dashboard({ stats }) {
   </div>;
 }
 
-const VIEWS = ['buscar', 'cuentas', 'sesiones', 'invitaciones', 'suscripciones', 'solicitudes-ia', 'revisar-solicitudes', 'solicitudes-tokenizacion', 'constancias', 'servidores', 'denuncias', 'fabrica-hin'];
+const VIEWS = ['dokploy', 'buscar', 'cuentas', 'sesiones', 'invitaciones', 'suscripciones', 'solicitudes-ia', 'revisar-solicitudes', 'solicitudes-tokenizacion', 'constancias', 'servidores', 'denuncias', 'fabrica-hin'];
 const viewFromHash = () => { const v = window.location.hash.slice(1); return VIEWS.includes(v) ? v : 'panel'; };
 
 export default function AdminApp() {
@@ -250,6 +255,7 @@ export default function AdminApp() {
         : view === 'denuncias' ? <NodeReportsView />
         : view === 'fabrica-hin' ? <FactoryGateView />
         : view === 'entradas-admin' ? <SecurityView />
+        : view === 'dokploy' ? <DokployView />
         : state.data ? <Dashboard stats={state.data} />
         : <div className="hadm-grid"><Card className="hadm-state" title={state.status === 'error' ? 'No se pudieron cargar las estadísticas' : 'Cargando estadísticas…'}>
             {state.status === 'error' ? <><p className="hadm-error-text" role="alert">{state.error}</p><button type="button" className="hadm-leave" onClick={load}>Reintentar</button></> : <p className="hadm-note">Leyendo las cuentas registradas.</p>}

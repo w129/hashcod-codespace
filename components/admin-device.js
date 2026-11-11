@@ -217,7 +217,8 @@
             const overlay = document.createElement('div');
             overlay.id = 'hashcodAdminPasskey';
             overlay.setAttribute('role', 'dialog'); overlay.setAttribute('aria-modal', 'true'); overlay.setAttribute('aria-labelledby', 'hashcodAdminPasskeyTitle');
-            overlay.style.cssText = 'position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;padding:16px;background:rgba(20,20,19,.55);font:15px/1.5 Inter,system-ui,sans-serif';
+            // the account screen sits at the maximum z-index: this window must share it and come later in the document to be on top of it
+            overlay.style.cssText = 'position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;padding:16px;background:rgba(20,20,19,.55);font:15px/1.5 Inter,system-ui,sans-serif';
             const card = document.createElement('div');
             card.style.cssText = 'width:min(420px,100%);background:#fff;color:#141413;border-radius:16px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.3);display:grid;gap:12px';
             const title = document.createElement('h2'); title.id = 'hashcodAdminPasskeyTitle'; title.textContent = 'Paso 2 de 2 · Llave de hardware'; title.style.cssText = 'margin:0;font-size:18px';

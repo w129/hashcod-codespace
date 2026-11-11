@@ -107,6 +107,9 @@ function hashcodAuthRecordLogin(string $uid, string $method): void {
 /** A password account (not a GitHub-only one) that has no recovery signature yet. */
 function hashcodAuthNeedsRecovery(array $user): bool {
     if (isset($user['app_metadata']['hashcod_guest'])) return false;
+    // An xu.dni account has no password to recover: its GoTrue e-mail is the synthetic one the server itself assigned through the admin API
+    // (pq-accounts-lib.php), which nobody can sign up with. Without this its session was closed at the first revalidation.
+    if (is_string($user['email'] ?? null) && str_ends_with(strtolower($user['email']), '@accounts.hashcod.internal')) return false;
     $providers = is_array($user['app_metadata']['providers'] ?? null) ? $user['app_metadata']['providers'] : [];
     return in_array('email', $providers, true) && !isset($user['app_metadata']['hashcod_recovery']);
 }

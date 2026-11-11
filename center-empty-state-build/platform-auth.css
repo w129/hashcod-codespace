@@ -126,3 +126,21 @@ body.hau-open { overflow: hidden !important; }
 .hac .hac-guest { display: inline-flex; padding: 3px 7px; border: 1px solid currentColor; border-radius: 999px; font-size: 11px; }
 .hpa-guest-opening { padding: 12px; text-align: center; }
 .hpa-guest-opening button { margin-left: 8px; }
+
+/* One-tap sign-up: the palace icon is the whole action (round, centered, generous target); the xu.dni drop zone shows the castle. */
+.hau-create { display: grid; justify-items: center; gap: 10px; padding: 18px 14px 14px; border: 1px solid #e2e8f0; border-radius: 14px; background: #f8fafc; text-align: center; }
+.hau-create-button { display: grid; place-items: center; width: 132px; height: 132px; padding: 0; border: 1.5px solid #141413; border-radius: 28px; background: #fff; color: #141413; cursor: pointer;
+  box-shadow: 0 1px 0 #141413, 0 10px 24px rgba(20, 20, 19, .08); transition: transform .16s ease, box-shadow .16s ease, background .16s ease, color .16s ease; }
+.hau-create-button:hover:not(:disabled) { transform: translateY(-2px); background: #141413; color: #fff; box-shadow: 0 14px 30px rgba(20, 20, 19, .2); }
+.hau-create-button:active:not(:disabled) { transform: translateY(0) scale(.98); }
+.hau-create-button:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+.hau-create-button:disabled { opacity: .5; cursor: not-allowed; }
+.hau-create-icon { width: 112px; height: 112px; display: block; }
+.hau-create-title { margin: 2px 0 0; font-weight: 650; font-size: 15px; color: #0f172a; }
+.hau-create .hau-keydrop-hint { max-width: 38ch; color: #64748b; line-height: 1.5; }
+.hau-keydrop-zone { flex-wrap: wrap; }
+.hau-keydrop-icon { flex: 0 0 100%; width: 54px; height: 54px; margin: 2px auto 0; color: #141413; }
+.hau-keydrop-zone:has(.hau-keydrop-icon) { flex-direction: column; min-height: 132px; gap: 10px; }
+.hau-keydrop-zone:has(.hau-keydrop-icon) .hau-keydrop-icon { flex: none; }
+@media (max-width: 560px) { .hau-create-button { width: 116px; height: 116px; border-radius: 24px; } .hau-create-icon { width: 98px; height: 98px; } }
+@media (prefers-reduced-motion: reduce) { .hau-create-button { transition: none; } .hau-create-button:hover:not(:disabled) { transform: none; } }

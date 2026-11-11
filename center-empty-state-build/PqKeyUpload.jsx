@@ -1,9 +1,9 @@
-import React, { useId, useRef, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 
 // A collapsible drop zone for a Hashcod `hashcod_pq_key` JSON file (invitation on sign-up, private key on
 // login): collapsed it is just a header row (click to expand); expanded it is a drag/drop + browse zone.
 // Visual pattern only — no menu content is reused from anywhere else.
-export function KeyFileDrop({ label, hint, file, error, disabled, onFile }) {
+export function KeyFileDrop({ label, hint, file, error, disabled, onFile, icon = null, emptyText = 'Arrastra el archivo .json aquí o haz clic para elegirlo', accept = 'application/json,.json' }) {
   const [open, setOpen] = useState(true);
   const [dragOver, setDragOver] = useState(false);
   const inputId = useId();
@@ -15,7 +15,7 @@ export function KeyFileDrop({ label, hint, file, error, disabled, onFile }) {
     reader.onload = () => {
       let parsed = null, problem = '';
       try { parsed = JSON.parse(String(reader.result || '')); if (!parsed || typeof parsed !== 'object') throw new Error(); }
-      catch { problem = 'Ese archivo no es un JSON válido.'; }
+      catch { problem = 'Ese archivo no es válido.'; }
       onFile(parsed, f.name, problem);
     };
     reader.onerror = () => onFile(null, f.name, 'No se pudo leer el archivo.');
@@ -36,7 +36,7 @@ export function KeyFileDrop({ label, hint, file, error, disabled, onFile }) {
         onDragLeave={() => setDragOver(false)}
         onDrop={e => { e.preventDefault(); setDragOver(false); if (!disabled) readFile(e.dataTransfer.files?.[0]); }}
       >
-        <input ref={inputRef} id={inputId} type="file" accept="application/json,.json" disabled={disabled} className="hau-sr"
+        <input ref={inputRef} id={inputId} type="file" accept={accept} disabled={disabled} className="hau-sr"
           onChange={e => readFile(e.target.files?.[0])} />
         {file
           ? <>
@@ -45,7 +45,7 @@ export function KeyFileDrop({ label, hint, file, error, disabled, onFile }) {
             <button type="button" className="hau-keydrop-clear" disabled={disabled}
               onClick={e => { e.preventDefault(); if (inputRef.current) inputRef.current.value = ''; onFile(null, '', ''); }}>Quitar</button>
           </>
-          : <span>Arrastra el archivo .json aquí o haz clic para elegirlo</span>}
+          : <>{icon}<span>{emptyText}</span></>}
       </label>
       {hint && !error && <p className="hau-keydrop-hint">{hint}</p>}
       {error && <p className="hau-error" role="alert">{error}</p>}
@@ -79,6 +79,37 @@ export function TwoKeyFilesPanel({ dni, publicFile, privateFile, onContinue }) {
       <button type="button" className="hau-ghost" onClick={() => download(privateFile, 'hashcod-clave-privada.json')}>Descargar clave privada</button>
     </div>
     <label className="hau-check"><input type="checkbox" checked={saved} onChange={e => setSaved(e.target.checked)} /> Ya descargué y guardé mis dos archivos</label>
+    <button className="hau-submit" type="button" disabled={!saved} onClick={onContinue}>Entrar a Hashcod</button>
+  </div>;
+}
+
+// Shown once, right after the one-tap sign-up: the account's xu.dni — the secret half of its own, randomly generated hybrid key pair
+// (ML-DSA-87 / Dilithium-5 + Ed448). It is the only way to sign in later and the server never keeps it, so entering is gated on having
+// downloaded it. The download starts on its own; the button repeats it.
+export function XuDniPanel({ dni, privateFile, onContinue }) {
+  const [saved, setSaved] = useState(false);
+  const [downloaded, setDownloaded] = useState(false);
+  const started = useRef(false);
+  const download = () => {
+    const blob = new Blob([JSON.stringify(privateFile, null, 2)], { type: 'application/octet-stream' });
+    const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: 'xu.dni' });
+    document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    setDownloaded(true);
+  };
+  useEffect(() => { if (started.current) return; started.current = true; download(); }, []);   // once, even under StrictMode
+  return <div className="hau-inner">
+    <h1 id="hau-title">Tu cuenta está creada</h1>
+    {dni && <div className="hau-dni">
+      <span className="hau-dni-label">Tu DNI</span>
+      <span className="hau-dni-value">{dni}</span>
+    </div>}
+    <p className="hau-note">Este es tu <b>xu.dni</b>: una firma Dilithium-5 (ML-DSA-87) generada al azar solo para tu cuenta; ninguna otra cuenta tiene la misma. Es la <b>única</b> forma de iniciar sesión y no se puede recuperar si la pierdes: guárdala en un lugar seguro y no la compartas.</p>
+    <div className="hau-row">
+      <button type="button" className="hau-ghost" onClick={download}>{downloaded ? 'Descargar xu.dni otra vez' : 'Descargar xu.dni'}</button>
+    </div>
+    <p className="hau-keydrop-hint">Tu cuenta empieza gratis, en prueba. El plan Pro lo asigna el administrador.</p>
+    <label className="hau-check"><input type="checkbox" checked={saved} onChange={e => setSaved(e.target.checked)} /> Ya guardé mi xu.dni</label>
     <button className="hau-submit" type="button" disabled={!saved} onClick={onContinue}>Entrar a Hashcod</button>
   </div>;
 }

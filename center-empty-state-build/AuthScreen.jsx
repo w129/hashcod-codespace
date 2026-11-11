@@ -5,10 +5,13 @@ import HashcodLogo from './HashcodLogo';
 import AuthFaq from './AuthFaq';
 import GuestTicketIcon from './GuestTicketIcon';
 import { openAdminKeyDialog } from './AdminKeyDialog';
-import { KeyFileDrop, TwoKeyFilesPanel } from './PqKeyUpload';
+import { KeyFileDrop, XuDniPanel } from './PqKeyUpload';
+import XuDniIcon from './XuDniIcon';
+import XuDniCreateIcon from './XuDniCreateIcon';
 import './platform-auth.css';
 
-// Hashcod accounts (Supabase Auth through /api/platform-auth): e-mail + password, and GitHub. The server answers with the messages shown here;
+// Hashcod accounts (through /api/platform-auth): an account is created with one tap and opened only with its own xu.dni (the secret half of a
+// hybrid ML-DSA-87 / Dilithium-5 + Ed448 key pair minted for that account). No GitHub, no e-mail, no password. The server answers with the messages shown here;
 // on success the page reloads so the server renders the signed-in state (the session is an HttpOnly cookie, never visible to this code).
 async function call(body) {
   let response, data = null;
@@ -17,10 +20,6 @@ async function call(body) {
     data = await response.json();
   } catch { /* handled by the caller */ }
   return { ok: !!response?.ok && data?.ok === true, data };
-}
-
-function GitHubMark() {
-  return <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" /></svg>;
 }
 
 // admin-device.js uses this animated window when the bundle is on the page, and its own plain window otherwise.
@@ -71,8 +70,6 @@ function WhatsAppMark() {
   return <svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#fff" d="M4.868 43.303l2.694-9.835A18.9 18.9 0 015.027 23.98C5.032 13.514 13.548 5 24.014 5c5.079.002 9.845 1.979 13.43 5.566 3.584 3.588 5.558 8.356 5.556 13.428-.004 10.465-8.522 18.98-18.986 18.98h-.008a18.97 18.97 0 01-9.073-2.311z" /><path fill="#40c351" d="M35.176 12.832a15.67 15.67 0 00-11.157-4.626c-8.704 0-15.783 7.076-15.787 15.774a15.74 15.74 0 002.413 8.396l.376.597-1.595 5.821 5.973-1.566.577.342a15.75 15.75 0 008.032 2.199h.006c8.698 0 15.777-7.077 15.78-15.776a15.68 15.68 0 00-4.618-11.161z" /><path fill="#fff" fill-rule="evenodd" d="M19.268 16.045c-.355-.79-.729-.806-1.068-.82l-.91-.011a1.75 1.75 0 00-1.265.594c-.435.476-1.661 1.622-1.661 3.956s1.7 4.59 1.937 4.906c.237.316 3.282 5.259 8.104 7.161 4.007 1.58 4.823 1.266 5.693 1.187.87-.079 2.807-1.147 3.202-2.255.395-1.108.395-2.057.277-2.255-.119-.198-.435-.316-.91-.554-.474-.237-2.807-1.385-3.242-1.543-.435-.158-.751-.237-1.068.238-.316.474-1.225 1.543-1.502 1.859-.277.317-.553.357-1.028.119-.474-.238-2.002-.738-3.815-2.354-1.41-1.257-2.362-2.81-2.639-3.285-.277-.475-.03-.731.208-.968.213-.213.474-.554.712-.831.237-.277.316-.475.474-.791.158-.317.079-.594-.04-.831-.118-.238-1.04-2.584-1.463-3.53z" clip-rule="evenodd" /></svg>;
 }
 
-const SOCIAL = [{ id: 'github', label: 'GitHub', icon: <GitHubMark /> }];
-
 // The recovery signature (ML-DSA-87) is shown once, here, and never again: the server keeps only a hash of it.
 function RecoveryPanel({ code, title, intro, action, onDone }) {
   const [saved, setSaved] = useState(false), [copied, setCopied] = useState(false), [busy, setBusy] = useState(false), [err, setErr] = useState('');
@@ -95,16 +92,15 @@ function RecoveryPanel({ code, title, intro, action, onDone }) {
 }
 
 export default function AuthScreen({ providers, available = true, recovery = false, turnstile = null }) {
-  const failed = new URLSearchParams(window.location.search).get('auth') === 'failed';
   const [mode, setMode] = useState('login');
   const [email, setEmail] = useState(''), [password, setPassword] = useState(''), [again, setAgain] = useState('');
   const [show, setShow] = useState(false), [busy, setBusy] = useState(false);
   // Sign-up no longer takes a password: it takes a DIKTATCART invitation file. Logging in can use either
   // the usual e-mail+password, or the account's own private-key file handed over at sign-up.
-  const [loginMethod, setLoginMethod] = useState('password');
+  const [loginMethod, setLoginMethod] = useState('key');   // the xu.dni is the only way in
   const [invitation, setInvitation] = useState(null), [invitationName, setInvitationName] = useState(''), [invitationError, setInvitationError] = useState('');
   const [privateKey, setPrivateKey] = useState(null), [privateKeyName, setPrivateKeyName] = useState(''), [privateKeyError, setPrivateKeyError] = useState('');
-  const [error, setError] = useState(failed ? 'No se pudo iniciar sesión con GitHub. Comprueba que tu cuenta de GitHub tenga un correo principal verificado e intenta de nuevo.' : (available ? '' : 'El servicio de cuentas no responde. Intenta de nuevo en un momento.'));
+  const [error, setError] = useState(available ? '' : 'El servicio de cuentas no responde. Intenta de nuevo en un momento.');
   const [notice, setNotice] = useState(''), [code, setCode] = useState(''), [fresh, setFresh] = useState(null);
   const root = useRef(null), first = useRef(null);
   // Cloudflare Turnstile: required to enter, shown under the submit button. Only for the e-mail/password
@@ -192,7 +188,7 @@ export default function AuthScreen({ providers, available = true, recovery = fal
   };
   const pick = next => {
     if (busy) return;
-    setMode(next); setError(''); setNotice(''); setLoginMethod('password');
+    setMode(next); setError(''); setNotice(''); setLoginMethod('key');
     setInvitation(null); setInvitationName(''); setInvitationError('');
     setPrivateKey(null); setPrivateKeyName(''); setPrivateKeyError('');
   };
@@ -223,7 +219,7 @@ export default function AuthScreen({ providers, available = true, recovery = fal
 
     // Logging in with the account's own private-key file: no e-mail, no password, just the upload.
     if (useKey) {
-      if (!privateKey) return setError('Sube tu archivo de clave privada.');
+      if (!privateKey) return setError('Sube tu xu.dni.');
       setBusy(true);
       const { ok, data } = await call({ action: 'pq-login', privateKey });
       setBusy(false);
@@ -232,16 +228,15 @@ export default function AuthScreen({ providers, available = true, recovery = fal
       return;
     }
 
-    // Creating an account with a DIKTATCART invitation file instead of e-mail+password: the server mints
-    // the account's own hybrid key pair and its DNI, and hands back both key files once, right here.
+    // Creating an account is one tap on the icon: the server mints the account's own random hybrid key pair (ML-DSA-87 / Dilithium-5 +
+    // Ed448) and hands back its secret half once, right here, as the person's xu.dni. The account starts on the free trial.
     if (signup) {
-      if (!invitation) return setError('Sube el archivo de invitación.');
       const signupToken = currentTurnstileToken();
-      if (turnstileRequired && !signupToken) return setError('Completa la verificación de Cloudflare antes de continuar.');
-      setBusy(true);
-      const { ok, data } = await call({ action: 'pq-signup', invitation, turnstileToken: signupToken });
-      setBusy(false);
-      if (ok && data.signedIn && data.publicFile && data.privateFile) { setFresh({ kind: 'pq-created', dni: data.dni, publicFile: data.publicFile, privateFile: data.privateFile }); return; }
+      if (turnstileRequired && !signupToken) return setError('Completa la verificación de Cloudflare antes de crear tu cuenta.');
+      setBusy(true); setNotice('Creando tu cuenta y tu xu.dni…');
+      const { ok, data } = await call({ action: 'pq-signup', turnstileToken: signupToken });
+      setBusy(false); setNotice('');
+      if (ok && data.signedIn && data.privateFile) { setFresh({ kind: 'pq-created', dni: data.dni, privateFile: data.privateFile }); return; }
       resetTurnstile();
       setError(data?.error || 'No se pudo conectar con el servicio de cuentas. Intenta de nuevo.');
       return;
@@ -279,32 +274,32 @@ export default function AuthScreen({ providers, available = true, recovery = fal
           <HashcodLogo className="hau-logo" />
           <div className="hau-pitch">
             <h2>Tu espacio de trabajo, en tu cuenta</h2>
-            <p>Inicia sesión para usar el editor de texto, la terminal, los diagramas y todas las herramientas de Hashcod Codespace.</p>
+            <p>Crea tu cuenta con un toque y entra con tu xu.dni para usar el editor de texto, la terminal, los diagramas y todas las herramientas de Hashcod Codespace.</p>
           </div>
         </div>
         <AuthFaq />
-        <small>Tu cuenta se guarda de forma segura en Supabase.</small>
+        <small>Tu cuenta se abre solo con tu xu.dni. Guárdalo bien: nadie más lo tiene.</small>
       </aside>
       <div className="hau-form">
         {fresh?.kind === 'created' && <RecoveryPanel code={fresh.code} title="Guarda tu firma de recuperación" action="Entrar a Hashcod" onDone={confirmKept}
           intro="Es una firma criptográfica ML-DSA-87 única de tu cuenta. Es la única forma de recuperar tu contraseña si la olvidas y se muestra una sola vez: guárdala en un lugar seguro y no la compartas. Tu cuenta la registra cuando confirmas que la guardaste." />}
         {fresh?.kind === 'recovered' && <RecoveryPanel code={fresh.code} title="Contraseña actualizada" action="Ir a iniciar sesión" onDone={confirmKept}
           intro={fresh.message} />}
-        {fresh?.kind === 'pq-created' && <TwoKeyFilesPanel dni={fresh.dni} publicFile={fresh.publicFile} privateFile={fresh.privateFile} onContinue={() => { setNotice('Entrando…'); window.location.reload(); }} />}
+        {fresh?.kind === 'pq-created' && <XuDniPanel dni={fresh.dni} privateFile={fresh.privateFile} onContinue={() => { setNotice('Entrando…'); window.location.reload(); }} />}
         {!fresh && ai && <AiAccessPanel tabs={tabs} />}
         {!fresh && !ai && <form className="hau-inner" onSubmit={submit} noValidate>
           <h1 id="hau-title">{recover ? 'Recupera tu contraseña' : signup ? 'Crea tu cuenta' : 'Inicia sesión'}</h1>
           {!recover && tabs}
           {recover && <p className="hau-note">Pega la firma de recuperación que recibiste al crear tu cuenta y elige una contraseña nueva.</p>}
-          {!recover && !useKey && SOCIAL.filter(p => providers?.[p.id]).map(p => <a key={p.id} className="hau-social" data-provider={p.id} href={`/api/platform-auth?action=oauth&provider=${p.id}`}>{p.icon}Continuar con {p.label}</a>)}
-          {!recover && !useKey && SOCIAL.some(p => providers?.[p.id]) && <div className="hau-or" role="separator"><span>o con tu correo</span></div>}
-          {mode === 'login' && <div className="hau-method-tabs" role="group" aria-label="Forma de acceso">
-            <button type="button" aria-pressed={loginMethod === 'password'} onClick={() => { if (!busy) { setLoginMethod('password'); setPrivateKey(null); setPrivateKeyName(''); setPrivateKeyError(''); setError(''); } }}>Correo y contraseña</button>
-            <button type="button" aria-pressed={loginMethod === 'key'} onClick={() => { if (!busy) { setLoginMethod('key'); setError(''); } }}>Clave privada</button>
+          {signup && <div className="hau-create">
+            <button ref={first} type="submit" className="hau-create-button" disabled={busy || (turnstileRequired && !turnstileToken)} aria-label="Crear mi cuenta" title="Crear mi cuenta">
+              <XuDniCreateIcon className="hau-create-icon" />
+            </button>
+            <p className="hau-create-title">{busy ? 'Creando tu cuenta…' : 'Toca para crear tu cuenta'}</p>
+            <p className="hau-keydrop-hint">Recibirás tu <b>xu.dni</b>: una firma Dilithium-5 (ML-DSA-87) única, generada al azar solo para ti. Con ella inicias sesión. Tu cuenta empieza gratis, en prueba.</p>
           </div>}
-          {signup && <KeyFileDrop label="Invitación de DIKTATCART" hint="El archivo .json que te entregó DIKTATCART para crear tu cuenta." file={invitationName} error={invitationError} disabled={busy}
-            onFile={(parsed, name, problem) => { setInvitation(parsed); setInvitationName(name); setInvitationError(problem); }} />}
-          {useKey && <KeyFileDrop label="Tu clave privada" hint="El archivo .json que descargaste cuando creaste tu cuenta." file={privateKeyName} error={privateKeyError} disabled={busy}
+          {useKey && <KeyFileDrop label="Tu xu.dni" hint="El archivo xu.dni que descargaste cuando creaste tu cuenta." file={privateKeyName} error={privateKeyError} disabled={busy}
+            icon={<XuDniIcon className="hau-keydrop-icon" />} emptyText="Arrastra tu xu.dni aquí o haz clic para elegirlo" accept=".dni,.json,application/json"
             onFile={(parsed, name, problem) => { setPrivateKey(parsed); setPrivateKeyName(name); setPrivateKeyError(problem); }} />}
           {recover && <div className="hau-field"><label htmlFor="hau-recovery">Firma de recuperación</label>
             <textarea ref={first} id="hau-recovery" data-webmcp-sensitive className="hau-code" rows={4} spellCheck={false} autoComplete="off" value={code} onChange={e => setCode(e.target.value)} disabled={busy} placeholder="HC-REC1.…" /></div>}
@@ -318,7 +313,7 @@ export default function AuthScreen({ providers, available = true, recovery = fal
           <p className="hau-status" role="status" aria-live="polite">{notice}</p>
           {error && <p className="hau-error" role="alert">{error}</p>}
           <div className="hau-actions">
-            <button className="hau-submit" type="submit" disabled={busy || (!recover && !useKey && turnstileRequired && !turnstileToken)}>{busy ? 'Un momento…' : recover ? 'Cambiar contraseña' : signup ? 'Crear cuenta' : 'Entrar'}</button>
+            {!signup && <button className="hau-submit" type="submit" disabled={busy}>{busy ? 'Un momento…' : recover ? 'Cambiar contraseña' : 'Entrar'}</button>}
             <a className="hau-wa" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="Escribir a DIKTATCART por WhatsApp" title="WhatsApp DIKTATCART"><WhatsAppMark /></a>
             {mode === 'login' && <button type="button" className="hau-guest" onClick={enterGuest} disabled={busy} aria-label="Entrar como invitado · Pro por 3 días" title="Entrar como invitado · Pro por 3 días">
               <GuestTicketIcon />

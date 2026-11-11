@@ -454,3 +454,49 @@ a.hadm-btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
 @keyframes hadm-find-shine { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 @media (max-width: 600px) { .hadm-find-ask { flex-direction: column; align-items: stretch; } .hadm-find-ask .hadm-btn { min-height: 44px; } .hadm-app .hadm-find-word { min-height: 36px; } .hadm-app .hadm-find-cite { min-width: 26px; height: 26px; } }
 @media (prefers-reduced-motion: reduce) { .hadm-find-lines b { animation: none; } .hadm-find-word, .hadm-find-item[data-cited="true"] { transition: none; } }
+
+/* Dokploy (DokployView.jsx): the users' platforms by DNI account. Menu item with the Dokploy mark, connection pill, account blocks, platform rows. */
+.hadm-menu-link--tool { margin-top: 14px; border-top: 1px solid var(--hadm-line); border-radius: 0 0 10px 10px; padding-top: 14px; }
+.hadm-menu-link--tool .hadm-menu-label svg { color: var(--hadm-ink); }
+.hdok-mark { color: #fff; }
+.hdok-conn { margin-left: 0; padding: 3px 10px; font-size: 12px; }
+.hdok-setup { margin-top: 14px; padding: 18px; border: 1px dashed var(--hadm-line-2); border-radius: 14px; background: #fafafa; }
+.hdok-setup ol { margin: 10px 0; padding-left: 20px; display: grid; gap: 6px; color: var(--hadm-ink-2); font-size: 13.5px; }
+.hdok-setup code { padding: 1px 6px; border-radius: 6px; background: #efefef; color: var(--hadm-ink); font: 600 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.hdok-warn { margin-top: 12px; }
+.hdok-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; }
+.hdok-search input { width: 220px; }
+.hdok-accounts { margin-top: 10px; }
+.hdok-account { padding: 14px 18px; border-top: 1px solid var(--hadm-line); }
+.hdok-account-head { display: flex; align-items: center; gap: 12px; }
+.hdok-account-head .hadm-acct-main { flex: 1; min-width: 0; }
+.hdok-account-head .hadm-acct-email { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+.hadm-app .hdok-new { flex: none; min-height: 36px; padding: 0 14px; font-size: 13px; }
+.hdok-apps { list-style: none; margin: 12px 0 0 52px; padding: 0; border: 1px solid var(--hadm-line); border-radius: 12px; background: #fcfcfc; }
+.hdok-app { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; }
+.hdok-app + .hdok-app { border-top: 1px solid var(--hadm-line); }
+.hdok-app .hadm-acct-main { flex: 1; min-width: 0; display: grid; gap: 3px; }
+.hdok-app .hadm-acct-email, .hdok-app .hadm-acct-meta span { white-space: normal; overflow-wrap: anywhere; }
+.hdok-host { justify-self: start; color: #3565ad; font-size: 12.5px; font-weight: 500; text-decoration: none; overflow-wrap: anywhere; }
+.hdok-host:hover { text-decoration: underline; }
+.hdok-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; flex: none; max-width: 52%; }
+.hadm-app .hdok-actions .hadm-btn, .hadm-app .hdok-app .hadm-node-confirm .hadm-btn { min-height: 34px; padding: 0 12px; font-size: 12.5px; }
+.hadm-app .hdok-remove { color: #b3261e; }
+.hadm-app .hdok-remove:hover:not(:disabled) { border-color: #f8dcd7; background: #fdeceb; }
+.hdok-form { display: grid; gap: 12px; margin: 12px 0 0 52px; padding: 16px; border: 1px solid var(--hadm-line-2); border-radius: 12px; background: #fff; }
+.hdok-source { grid-template-columns: 1fr 1fr; }
+.hdok-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.hdok-wide { grid-column: 1 / -1; }
+.hadm-node-pill[data-state="offline"] i { background: #a3a3a3; }
+@media (max-width: 700px) {
+  .hdok-account { padding: 14px; }
+  .hdok-account-head { flex-wrap: wrap; }
+  .hadm-app .hdok-new { width: 100%; min-height: 44px; }
+  .hdok-apps, .hdok-form { margin-left: 0; }
+  .hdok-app { flex-direction: column; }
+  .hdok-actions { max-width: none; justify-content: flex-start; width: 100%; }
+  .hadm-app .hdok-actions .hadm-btn, .hadm-app .hdok-app .hadm-node-confirm .hadm-btn { min-height: 44px; flex: 1; }
+  .hdok-grid, .hdok-source { grid-template-columns: 1fr; }
+  .hdok-search, .hdok-search input { width: 100%; }
+}
+.hadm-app .hdok-app .hadm-node-confirm .hadm-btn--danger { color: #fff; }

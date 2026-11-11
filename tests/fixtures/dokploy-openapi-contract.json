@@ -1,0 +1,194 @@
+{
+ "project.create": {
+  "method": "POST",
+  "required": [
+   "name"
+  ],
+  "properties": [
+   "description",
+   "env",
+   "name"
+  ]
+ },
+ "project.all": {
+  "method": "GET",
+  "required": [],
+  "properties": []
+ },
+ "project.one": {
+  "method": "GET",
+  "required": [
+   "projectId"
+  ],
+  "properties": [
+   "projectId"
+  ]
+ },
+ "application.create": {
+  "method": "POST",
+  "required": [
+   "name",
+   "environmentId"
+  ],
+  "properties": [
+   "appName",
+   "description",
+   "environmentId",
+   "name",
+   "serverId"
+  ]
+ },
+ "application.deploy": {
+  "method": "POST",
+  "required": [
+   "applicationId"
+  ],
+  "properties": [
+   "applicationId",
+   "description",
+   "title"
+  ]
+ },
+ "application.redeploy": {
+  "method": "POST",
+  "required": [
+   "applicationId"
+  ],
+  "properties": [
+   "applicationId",
+   "description",
+   "title"
+  ]
+ },
+ "application.stop": {
+  "method": "POST",
+  "required": [
+   "applicationId"
+  ],
+  "properties": [
+   "applicationId"
+  ]
+ },
+ "application.start": {
+  "method": "POST",
+  "required": [
+   "applicationId"
+  ],
+  "properties": [
+   "applicationId"
+  ]
+ },
+ "application.delete": {
+  "method": "POST",
+  "required": [
+   "applicationId"
+  ],
+  "properties": [
+   "applicationId"
+  ]
+ },
+ "application.saveDockerProvider": {
+  "method": "POST",
+  "required": [
+   "dockerImage",
+   "applicationId",
+   "username",
+   "password",
+   "registryUrl"
+  ],
+  "properties": [
+   "applicationId",
+   "dockerImage",
+   "password",
+   "registryUrl",
+   "username"
+  ]
+ },
+ "application.saveGitProvider": {
+  "method": "POST",
+  "required": [
+   "applicationId",
+   "customGitBuildPath",
+   "customGitUrl",
+   "watchPaths",
+   "customGitBranch"
+  ],
+  "properties": [
+   "applicationId",
+   "customGitBranch",
+   "customGitBuildPath",
+   "customGitSSHKeyId",
+   "customGitUrl",
+   "enableSubmodules",
+   "watchPaths"
+  ]
+ },
+ "application.saveBuildType": {
+  "method": "POST",
+  "required": [
+   "applicationId",
+   "buildType",
+   "dockerfile",
+   "dockerContextPath",
+   "dockerBuildStage",
+   "herokuVersion",
+   "railpackVersion"
+  ],
+  "properties": [
+   "applicationId",
+   "buildType",
+   "dockerBuildStage",
+   "dockerContextPath",
+   "dockerfile",
+   "herokuVersion",
+   "isStaticSpa",
+   "publishDirectory",
+   "railpackVersion"
+  ]
+ },
+ "domain.create": {
+  "method": "POST",
+  "required": [
+   "host"
+  ],
+  "properties": [
+   "applicationId",
+   "certificateType",
+   "composeId",
+   "customCertResolver",
+   "customEntrypoint",
+   "domainType",
+   "forwardAuthEnabled",
+   "host",
+   "https",
+   "internalPath",
+   "middlewares",
+   "path",
+   "port",
+   "previewDeploymentId",
+   "serviceName",
+   "stripPath"
+  ]
+ },
+ "settings.getDokployVersion": {
+  "method": "GET",
+  "required": [],
+  "properties": []
+ },
+ "_enums": {
+  "buildType": [
+   "dockerfile",
+   "heroku_buildpacks",
+   "paketo_buildpacks",
+   "nixpacks",
+   "static",
+   "railpack"
+  ],
+  "certificateType": [
+   "letsencrypt",
+   "none",
+   "custom"
+  ]
+ },
+ "_source": "github.com/Dokploy/dokploy openapi.json at commit 4b4a155 (Apache-2.0): method, required fields and accepted fields of the operations admin-dokploy-lib.php calls"
+}

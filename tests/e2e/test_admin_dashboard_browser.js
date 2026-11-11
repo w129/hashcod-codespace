@@ -62,7 +62,7 @@ const same = { Host: 'hashcodcodespace.dev', 'Sec-Fetch-Site': 'same-origin', 'X
 const aiFile = path.join(require('node:os').tmpdir(), 'hashcod-ai-requests-' + process.pid + '.json');
 function startPhp(port, extra) {
   const env = { ...process.env, HASHCOD_ADMIN_PUBKEY_B64: owner.public_key_b64, L8_AUTH_PEPPER: 'p'.repeat(40), RENDER: 'true', L8_ACCESS_GATE_COOKIE_SECRET: SECRET, HASHCOD_AI_REQUESTS_FILE: aiFile, ADMIN_SEARCH_PYTHON: '/nonexistent/python', ADMIN_SEARCH_SOCKET: aiFile + '.sock', ...extra };   // no local models here: the search answers with words + relations
-  delete env.SUPABASE_URL; delete env.SUPABASE_SECRET_KEY; delete env.OPENROUTER_API_KEY; delete env.ADMIN_SEARCH_LLM;   // no local language model in this server (ADMIN_SEARCH_PYTHON below): the answer button says so
+  delete env.SUPABASE_URL; delete env.SUPABASE_SECRET_KEY; delete env.OPENROUTER_API_KEY; delete env.ADMIN_SEARCH_LLM; delete env.DOKPLOY_URL; delete env.DOKPLOY_API_KEY;   // no local language model in this server (ADMIN_SEARCH_PYTHON below): the answer button says so
   return spawn('php', ['-S', `127.0.0.1:${port}`, 'router.php'], { cwd: root, env, stdio: 'ignore' });
 }
 async function enter(port) {
@@ -139,7 +139,7 @@ async function enter(port) {
     for (const [label, width, height, upstream, upstreamCookie] of [['desktop', 1440, 900, port, cookie], ['phone', 390, 844, port, cookie], ['down', 1280, 800, downPort, downCookie]]) {
       const ctx = await browser.newContext({ viewport: { width, height } });
       const page = await ctx.newPage();
-      let fakeLlm = null, polls = 0;
+      let fakeLlm = null, polls = 0, dok = null;
       page.on('console', m => { if (m.type() === 'error' && !(label === 'down' && /503/.test(m.text())) && !/status of (403|409)/.test(m.text())) problems.push(label + ': ' + m.text()); });   // 403s come from the refused-key check in Suscripciones, which is meant to fail
       page.on('pageerror', e => problems.push(label + ' pageerror: ' + e.message));
       // Chromium refuses __Host- cookies on plain http: the document and the stats call are forwarded server-side WITH the admin ticket, headers (CSP) intact
@@ -155,6 +155,17 @@ async function enter(port) {
           if (!body.job) { polls = 0; return route.fulfill({ status: 202, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ok: true, job: 'asa_' + 'a'.repeat(24), status: 'running', local: true }) }); }
           if (polls++ === 0) return route.fulfill({ status: 200, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ok: true, status: 'running', seconds: 1 }) });
           return route.fulfill({ status: 200, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ok: true, status: 'done', answer: 'Tres agentes pidieron <b>acceso</b> al editor [1][2].', citations: { 1: fakeLlm[0], 2: fakeLlm[1] }, grounded: true, found: true, dropped: 1, local: true, model: 'modelo-local', masked: 0 }) });
+        }
+        if (dok && u.pathname === '/api/admin/dokploy') {   // a connected Dokploy, as the server would describe it
+          const reply = data => route.fulfill({ status: 200, headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
+          if (req.method() === 'GET') return reply({ ok: true, configured: true, online: true, version: 'v0.26.0', appsDomain: 'apps.hashcod.example', maxApps: 8, missing: [], accountsError: '', accounts: dok.accounts,
+            buildTypes: { nixpacks: 'Nixpacks (automático)', dockerfile: 'Dockerfile', static: 'Sitio estático' } });
+          dok.sent.push(body);
+          const account = dok.accounts.find(a => a.dni === body.dni);
+          if (body.op === 'create') { const host = body.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + body.dni.slice(-4) + '.apps.hashcod.example'; account.apps.push({ id: 'app1xyz', name: body.name, status: 'running', statusLabel: 'Desplegando', source: body.source, host, createdAt: 1790001000 }); return reply({ ok: true, applicationId: 'app1xyz', host, deploying: true, note: '' }); }
+          if (body.op === 'stop') { account.apps[0].status = 'idle'; account.apps[0].statusLabel = 'Sin desplegar'; }
+          if (body.op === 'delete') account.apps = [];
+          return reply({ ok: true });
         }
         const r = await call(upstream, req.method(), u.pathname, body, { ...same, Cookie: upstreamCookie + '; ' + consentCookie, 'Content-Type': 'application/json', ...(body ? { Origin: 'https://hashcodcodespace.dev' } : {}) });
         if (fakeLlm && u.pathname === '/api/admin/search') { const d = JSON.parse(r.text); d.llm = true; fakeLlm = d.results.slice(0, 2).map(x => x.id); return route.fulfill({ status: r.status, headers: { 'content-type': 'application/json' }, body: JSON.stringify(d) }); }
@@ -376,6 +387,55 @@ async function enter(port) {
       if (shots) await page.screenshot({ path: path.join(shots, `admin-buscar-${label}.png`), fullPage: true });
       await page.locator('[data-testid="search-result"]').first().getByRole('link', { name: /Abrir en Solicitudes de IA/ }).click();
       await page.getByRole('heading', { name: 'Solicitudes de IA' }).waitFor();
+      // Dokploy, below everything in the menu, with the Dokploy mark: the users' platforms by DNI account (admin-dokploy-lib.php).
+      if (width < 992) await page.getByRole('button', { name: 'Abrir o cerrar el menú' }).click();
+      const dokLink = page.locator('.hadm-menu-link--tool', { hasText: 'Dokploy' });
+      assert.equal(await page.locator('.hadm-menu .hadm-menu-link').last().textContent(), 'Dokploy', 'Dokploy is the last entry of the menu');
+      assert.equal(await dokLink.locator('svg path').count(), 3, 'with the three paths of the original Dokploy icon, left of the text');
+      assert(await dokLink.evaluate(a => a.querySelector('svg').getBoundingClientRect().right <= [...a.querySelector('.hadm-menu-label').childNodes].find(n => n.nodeType === 3).parentElement.getBoundingClientRect().right), 'icon inside the label');
+      await dokLink.click();
+      await page.getByRole('heading', { name: 'Dokploy' }).waitFor();
+      // this server has no Dokploy configured: the page says how to connect one and lists the DNI accounts without offering actions
+      await page.locator('[data-testid="dokploy-setup"]').waitFor({ timeout: 15000 });
+      assert.match(await page.locator('[data-testid="dokploy-setup"]').textContent(), /DOKPLOY_URL y DOKPLOY_API_KEY/);
+      assert.equal(await page.locator('.hdok-conn').textContent(), 'Sin configurar');
+      const dokApi = await call(port, 'GET', '/api/admin/dokploy', undefined, { ...same, Cookie: cookie + '; ' + consentCookie });
+      assert.equal(dokApi.status, 200); assert.equal(JSON.parse(dokApi.text).configured, false);
+      assert.equal((await call(port, 'GET', '/api/admin/dokploy', undefined, same)).status, 403, 'closed without the admin ticket');
+      assert.equal((await call(port, 'POST', '/api/admin/dokploy', { op: 'create', dni: '10000000009', name: 'X y', source: { type: 'docker', image: 'nginx' } }, { ...same, Cookie: cookie + '; ' + consentCookie, 'Content-Type': 'application/json', Origin: 'https://hashcodcodespace.dev' })).status, 503, 'and nothing can be launched without a Dokploy');
+      // with a Dokploy connected (the page gets the server's shapes from a small in-test state; the backend itself is covered by tests/security/test-admin-dokploy.php)
+      dok = { accounts: [{ id: 'a', dni: '10000000009', dniLabel: '1000-0000-009', createdAt: 1790000000, pro: true, banned: false, project: null, apps: [] }, { id: 'b', dni: '20000000008', dniLabel: '2000-0000-008', createdAt: 1790000500, pro: false, banned: false, project: null, apps: [] }], sent: [] };
+      await page.getByRole('button', { name: 'Actualizar' }).click();
+      await page.locator('[data-testid="dokploy-account"]').nth(1).waitFor({ timeout: 15000 });
+      assert.match(await page.locator('.hdok-conn').textContent(), /Conectado · v0\.26\.0/);
+      assert.equal(await page.locator('[data-testid="dokploy-setup"]').count(), 0);
+      await page.getByPlaceholder('Buscar por DNI').fill('2000-0000');
+      assert.equal(await page.locator('[data-testid="dokploy-account"]').count(), 1, 'search by DNI');
+      await page.getByPlaceholder('Buscar por DNI').fill('');
+      const acct = page.locator('[data-testid="dokploy-account"]', { hasText: '1000-0000-009' });
+      await acct.getByRole('button', { name: 'Nueva plataforma' }).click();
+      assert.equal(await acct.getByRole('button', { name: 'Crear y desplegar' }).isDisabled(), true, 'nothing to send yet');
+      await acct.getByLabel('Nombre de la plataforma').fill('Mi <b>Tienda</b>'.replace(/[<>/]/g, ''));
+      await acct.getByLabel('Dirección del repositorio').fill('https://github.com/usuario/tienda.git');
+      await acct.getByLabel('Cómo se construye').selectOption('dockerfile');
+      if (shots) await page.screenshot({ path: path.join(shots, `admin-dokploy-nueva-${label}.png`), fullPage: true });
+      await acct.getByRole('button', { name: 'Crear y desplegar' }).click();
+      await acct.locator('[data-testid="dokploy-app"]').waitFor({ timeout: 15000 });
+      assert.deepEqual(dok.sent[0], { op: 'create', dni: '10000000009', name: 'Mi bTiendab', port: '', source: { type: 'git', url: 'https://github.com/usuario/tienda.git', branch: 'main', path: '/', buildType: 'dockerfile' } }, 'the form sends exactly what was typed');
+      assert.match(await acct.locator('[data-testid="dokploy-app"]').textContent(), /Desplegando/);
+      assert.equal(await acct.locator('.hdok-host').getAttribute('href'), 'https://mi-btiendab-0009.apps.hashcod.example', 'the platform link is https');
+      await acct.getByRole('button', { name: 'Detener' }).click();
+      await acct.getByText('Sin desplegar').waitFor({ timeout: 15000 });
+      await acct.getByRole('button', { name: 'Eliminar' }).click();
+      await acct.getByText(/¿Eliminar «Mi bTiendab»\?/).waitFor();
+      if (shots) await page.screenshot({ path: path.join(shots, `admin-dokploy-${label}.png`), fullPage: true });
+      await acct.getByRole('button', { name: 'Sí, eliminar' }).click();
+      await page.getByText('«Mi bTiendab» eliminada.').waitFor({ timeout: 15000 });
+      assert.equal(await acct.locator('[data-testid="dokploy-app"]').count(), 0);
+      assert.deepEqual(dok.sent.map(x => x.op), ['create', 'stop', 'delete']);
+      const dokOverflow = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+      assert(dokOverflow[0] <= dokOverflow[1], label + ': no horizontal scroll in Dokploy ' + dokOverflow);
+      dok = null;
       if (width < 992) await page.getByRole('button', { name: 'Abrir o cerrar el menú' }).click();
       await page.locator('.hadm-menu-link', { hasText: 'Panel' }).click();
       await page.getByRole('heading', { name: 'Usuarios registrados' }).waitFor();

@@ -524,17 +524,17 @@ function pqAccountsCreate(): array {
  */
 function pqAccountsLogin($privateKeyJson): array {
     $parsed = pqAccountsValidateHybridEnvelope($privateKeyJson, 'secret_key', 'private_key');
-    if ($parsed === null) return ['ok' => false, 'error' => 'El archivo de clave privada no es válido.'];
+    if ($parsed === null) return ['ok' => false, 'error' => 'Ese archivo no es un xu.dni válido.'];
     $account = pqAccountsReadJson(pqAccountsAccountPath($parsed['dni']));
     if ($account === null || !is_string($account['mldsa_public_key_b64'] ?? null) || !is_string($account['ed448_public_key_b64'] ?? null) || !is_string($account['email'] ?? null)) {
-        return ['ok' => false, 'error' => 'No se reconoce esa clave privada.'];
+        return ['ok' => false, 'error' => 'No se reconoce ese xu.dni.'];
     }
     $challenge = 'hashcod-pq-login:' . bin2hex(random_bytes(24)) . ':' . time();
     $mldsaSig = pqAccountsSign(base64_encode($parsed['ml_dsa_87']), $challenge);
     $ed448Sig = pqAccountsEd448Sign(base64_encode($parsed['ed448']), $challenge);
     $mldsaOk = $mldsaSig !== null && pqAccountsVerify($account['mldsa_public_key_b64'], $challenge, $mldsaSig);
     $ed448Ok = $ed448Sig !== null && pqAccountsEd448Verify($account['ed448_public_key_b64'], $challenge, $ed448Sig);
-    if (!$mldsaOk || !$ed448Ok) return ['ok' => false, 'error' => 'No se reconoce esa clave privada.'];
+    if (!$mldsaOk || !$ed448Ok) return ['ok' => false, 'error' => 'No se reconoce ese xu.dni.'];
     $password = secretsDecrypt((string)($account['encrypted_password'] ?? ''));
     if ($password === '') return ['ok' => false, 'error' => 'No se pudo acceder a la cuenta. Intenta de nuevo.'];
     $login = hashcodAuthRequest('POST', '/token?grant_type=password', ['email' => $account['email'], 'password' => $password]);

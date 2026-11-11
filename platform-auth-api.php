@@ -58,12 +58,21 @@ if ($method === 'GET' && $action === 'session') {
     if ($session !== null) $out['lastLoginAt'] = sessionAlertLatest($session['uid']);
     if ($out['required'] && !$out['signedIn']) {
         $settings = hashcodAuthSettings();
-        $out['providers'] = ['github' => $settings['github'], 'email' => $settings['email']];
+        $out['providers'] = ['github' => false, 'email' => false];   // retired: only the xu.dni opens or creates an account
         $out['available'] = $settings['reachable'];
         $out['recovery'] = hashcodRecoveryReady();
         $out['turnstile'] = ['enabled' => cfTurnstileIsEnabled(), 'siteKey' => cfTurnstileGetSiteKey()];
     }
     hcsJson($out);
+}
+
+// GitHub sign-in and sign-up were retired: accounts are created and opened only with their own xu.dni (ML-DSA-87 + Ed448 key file).
+// The two OAuth routes stay as closed doors (an old bookmark or a provider redirect lands on the login screen); the code below them
+// is kept for reference and is unreachable.
+if ($method === 'GET' && ($action === 'oauth' || $action === 'callback')) {
+    hashcodAuthLimit('auth-oauth', 20, 600);
+    setcookie(HASHCOD_AUTH_PKCE_COOKIE, '', ['expires' => time() - 3600, 'path' => '/api/platform-auth', 'secure' => mldsaHttps(), 'httponly' => true, 'samesite' => 'Lax']);
+    hashcodAuthLanding('/');
 }
 
 if ($method === 'GET' && $action === 'oauth') {
@@ -170,17 +179,19 @@ if ($action === 'pq-invite') {
 }
 
 if ($action === 'pq-signup') {
+    // Open sign-up: one tap creates the account. No invitation, no e-mail, no password — the server mints a fresh, random hybrid key
+    // pair (ML-DSA-87 / Dilithium-5 + Ed448) that no other account has, and hands its secret half back once as the person's xu.dni.
+    // The account starts on the free trial; Pro is assigned by the administrator. Guarded by Cloudflare Turnstile when configured,
+    // and by two limits per visitor (burst and daily) so accounts cannot be created in bulk.
     policyConsentGuard();
-    hashcodAuthLimit('auth-pq-signup', 8, 600);
-    if (!is_array($body['invitation'] ?? null)) hcsJson(['ok' => false, 'error' => 'Sube el archivo de invitación.'], 400);
+    hashcodAuthLimit('auth-pq-signup', 4, 600);
+    hashcodAuthLimit('auth-pq-signup-day', 12, 86400);
     if (cfTurnstileIsEnabled()) {
         $cfToken = (string)($body['turnstileToken'] ?? $body['cf_turnstile_response'] ?? '');
         if ($cfToken === '') hcsJson(['ok' => false, 'error' => 'Completa la verificación de Cloudflare antes de continuar.'], 403);
         $cfResult = cfTurnstileVerify($cfToken);
         if (empty($cfResult['ok'])) hcsJson(['ok' => false, 'error' => 'No se pudo confirmar la verificación de Cloudflare. Vuelve a marcar la casilla e intenta de nuevo.', 'turnstileFailed' => true], 403);
     }
-    $consumed = pqAccountsConsumeInvitation($body['invitation']);
-    if (!$consumed['ok']) hcsJson(['ok' => false, 'error' => $consumed['error']], 400);
     $created = pqAccountsCreate();
     if (!$created['ok']) hcsJson(['ok' => false, 'error' => $created['error']], 503);
     // The DNI (not a real e-mail) is what the rest of the app shows as "the account": it goes in the
@@ -188,12 +199,13 @@ if ($action === 'pq-signup') {
     hashcodAuthStart($created['uid'], $created['dni'], $created['user'] ?? []);
     hashcodAuthRecordLogin($created['uid'], 'e');
     sessionAlertNote($created['uid']);
-    hcsJson(['ok' => true, 'signedIn' => true, 'dni' => $created['dni'], 'publicFile' => $created['public_file'], 'privateFile' => $created['private_file']]);
+    // Only the secret half is handed over (the file the person keeps as xu.dni); the public half stays with the account on the server.
+    hcsJson(['ok' => true, 'signedIn' => true, 'dni' => $created['dni'], 'privateFile' => $created['private_file']]);
 }
 
 if ($action === 'pq-login') {
     hashcodAuthLimit('auth-pq-login', 15, 600);
-    if (!is_array($body['privateKey'] ?? null)) hcsJson(['ok' => false, 'error' => 'Sube tu archivo de clave privada.'], 400);
+    if (!is_array($body['privateKey'] ?? null)) hcsJson(['ok' => false, 'error' => 'Sube tu xu.dni.'], 400);
     $result = pqAccountsLogin($body['privateKey']);
     if (!$result['ok']) hcsJson(['ok' => false, 'error' => $result['error']], 400);
     hashcodAuthStart($result['uid'], $result['dni'], $result['user'] ?? []);
@@ -203,6 +215,7 @@ if ($action === 'pq-login') {
 }
 
 if ($action !== 'signup' && $action !== 'login') hcsJson(['ok' => false, 'error' => 'Acción no válida.'], 400);
+if ($action === 'signup') hcsJson(['ok' => false, 'error' => 'Las cuentas se crean desde «Crear cuenta»: recibirás tu xu.dni para iniciar sesión.'], 410);
 policyConsentGuard();
 hashcodAuthLimit('auth-' . $action, $action === 'signup' ? 8 : 15, 600);
 $email = hashcodAuthEmail($body['email'] ?? null);

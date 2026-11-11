@@ -356,3 +356,24 @@ a.hadm-btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
 .hadm-report-details { display: block; margin-top: 6px; padding: 8px 10px; border-radius: 8px; background: #fafafa; border: 1px solid var(--hadm-line); font-size: 13px; color: var(--hadm-ink); white-space: pre-wrap; overflow-wrap: anywhere; }
 .hadm-report-url { display: block; margin-top: 4px; font-size: 12px; color: var(--hadm-ink-2); overflow-wrap: anywhere; }
 .hadm-report-url span { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+/* Seguridad › Entradas de administrador (SecurityView.jsx) */
+.hsec-state { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-weight: 600; font-size: 14px; }
+.hsec-state i { width: 9px; height: 9px; border-radius: 50%; background: #a8a29e; flex: none; }
+.hsec-state.is-on i { background: #16a34a; box-shadow: 0 0 0 3px rgba(22, 163, 74, .18); }
+.hsec-state.is-bad { color: #b91c1c; } .hsec-state.is-bad i { background: #dc2626; }
+.hsec-keys { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 8px; }
+.hsec-keys li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 1px solid #e7e5e4; border-radius: 10px; }
+.hsec-keys li div { display: grid; min-width: 0; } .hsec-keys li span { font-size: 12px; color: #78716c; }
+.hsec-empty, .hsec-warn { margin: 10px 0; } .hsec-warn { color: #92400e; } .hsec-ok { color: #166534; }
+.hsec-add { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: end; margin-top: 12px; }
+.hsec-add label { grid-column: 1 / -1; font-size: 12px; font-weight: 600; color: #57534e; }
+.hsec-add input { min-height: 40px; padding: 8px 12px; border: 1px solid #d6d3d1; border-radius: 10px; font: inherit; min-width: 0; }
+.hsec-add input:focus-visible { outline: 2px solid #141413; outline-offset: 1px; }
+.hsec-table { display: grid; gap: 2px; margin-top: 10px; max-height: 360px; overflow: auto; font-size: 13px; }
+.hsec-table [role=row] { display: grid; grid-template-columns: 52px 150px minmax(0, 1fr) auto; gap: 10px; padding: 6px 8px; border-radius: 6px; align-items: baseline; }
+.hsec-table [role=row]:nth-child(odd) { background: #fafaf9; }
+.hsec-table code { font-size: 11px; color: #78716c; }
+@media (max-width: 640px) { .hsec-add { grid-template-columns: 1fr; } .hsec-table [role=row] { grid-template-columns: 44px 1fr; } .hsec-table code { display: none; } .hsec-keys li { flex-wrap: wrap; } }
+.hadm-btn.hsec-primary { background: #141413; border-color: #141413; color: #fff; }
+.hadm-btn.hsec-primary:hover:not(:disabled) { background: #292524; }

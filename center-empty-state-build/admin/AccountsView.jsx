@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useId, useMemo, useState } from 'react';
+import { fetchWithActionProof } from './adminPasskey';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Checkbox, CheckboxIndicator } from '../animate-ui/checkbox';
 import { Highlight, HighlightItem } from '../animate-ui/highlight';
@@ -56,7 +57,7 @@ function DeleteDialog({ account, onClose, onDeleted }) {
   async function confirm() {
     setBusy(true); setError('');
     try {
-      const response = await fetch('/api/admin/account-delete', { method: 'POST', credentials: 'same-origin', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: account.id, email: account.email }) });
+      const response = await fetchWithActionProof('/api/admin/account-delete', { id: account.id, email: account.email }, 'account-delete', account.id);   // with dual entry: touch the passkey for this account
       const data = await response.json().catch(() => ({}));
       if (response.status === 403) { window.location.assign('/'); return; }
       if (!response.ok || !data.ok) throw new Error(data.error || 'No se pudo eliminar la cuenta.');

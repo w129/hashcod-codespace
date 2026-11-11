@@ -5,6 +5,7 @@ require_once __DIR__ . '/desktop-runtime.php';
 require_once __DIR__ . '/secrets.php';
 require_once __DIR__ . '/shared-state.php';
 require_once __DIR__ . '/admin-key-lib.php';
+require_once __DIR__ . '/admin-passkey-lib.php';   // second proof (passkey), per-action proof, hash-chained audit log
 
 const ADMIN_DEVICE_RP = 'hashcodcodespace.dev';
 const ADMIN_DEVICE_ORIGIN = 'https://' . ADMIN_DEVICE_RP;
@@ -108,7 +109,7 @@ function adminTicketSigningKey(): string {
     return '';
 }
 
-function adminIssueTicket(string $ip, int $ttl = 600): string {
+function adminIssueTicket(string $ip, int $ttl = 600, string $via = 'codekey'): string {
     $key = adminTicketSigningKey();
     if ($key === '' || $ip === '') return '';
 
@@ -117,6 +118,7 @@ function adminIssueTicket(string $ip, int $ttl = 600): string {
         'ip'=>$ip,
         'net'=>ADMIN_DEVICE_NETWORK,
         'cred'=>adminCredentialDigest(),
+        'via'=>$via,   // codekey | key | dual (key + passkey)
         'exp'=>time() + max(60, min(900, $ttl)),
         'nonce'=>bin2hex(random_bytes(12)),
     ];
@@ -128,26 +130,47 @@ function adminIssueTicket(string $ip, int $ttl = 600): string {
     return $encoded . '.' . $sig;
 }
 
-function adminTicketValid(string $ticket, string $ip): bool {
-    if ($ticket === '' || $ip === '' || strpos($ticket, '.') === false) return false;
+/** The verified payload of a ticket for this address, or null. */
+function adminTicketPayload(string $ticket, string $ip): ?array {
+    if ($ticket === '' || $ip === '' || strpos($ticket, '.') === false) return null;
     $key = adminTicketSigningKey();
-    if ($key === '') return false;
+    if ($key === '') return null;
 
     [$encoded, $sig] = explode('.', $ticket, 2);
-    if ($encoded === '' || !preg_match('/^[a-f0-9]{64}$/', $sig)) return false;
+    if ($encoded === '' || !preg_match('/^[a-f0-9]{64}$/', $sig)) return null;
     $expected = hash_hmac('sha256', $encoded, $key);
-    if (!hash_equals($expected, $sig)) return false;
+    if (!hash_equals($expected, $sig)) return null;
 
     $json = adminBase64UrlDecode($encoded);
-    if ($json === '') return false;
+    if ($json === '') return null;
     $payload = json_decode($json, true);
-    if (!is_array($payload)) return false;
+    if (!is_array($payload)) return null;
 
     return (int)($payload['v'] ?? 0) === 1
         && (int)($payload['exp'] ?? 0) > time()
         && hash_equals($ip, (string)($payload['ip'] ?? ''))
         && hash_equals(ADMIN_DEVICE_NETWORK, (string)($payload['net'] ?? ''))
-        && hash_equals(adminCredentialDigest(), (string)($payload['cred'] ?? ''));
+        && hash_equals(adminCredentialDigest(), (string)($payload['cred'] ?? '')) ? $payload : null;
+}
+
+/** With a passkey enrolled, only a session opened with BOTH proofs (key + passkey) counts. */
+function adminViaAccepted(string $via): bool {
+    return !adminDualArmed() || $via === 'dual';
+}
+
+function adminTicketValid(string $ticket, string $ip): bool {
+    $payload = adminTicketPayload($ticket, $ip);
+    return $payload !== null && adminViaAccepted((string)($payload['via'] ?? 'codekey'));
+}
+
+/** How the current administrative session was opened ('' when there is none): codekey | key | dual. */
+function adminCurrentVia(): string {
+    $ip = adminClientIp($_SERVER);
+    if (!adminIpAllowed($ip)) return '';
+    $payload = adminTicketPayload(adminTicketFromRequest(), $ip);
+    if ($payload !== null) return (string)($payload['via'] ?? 'codekey');
+    adminSession();
+    return ($_SESSION['admin_until'] ?? 0) > time() && hash_equals((string)($_SESSION['admin_ip'] ?? $ip), $ip) ? (string)($_SESSION['admin_via'] ?? 'codekey') : '';
 }
 
 function adminSetTicketCookie(string $ticket, int $ttl = 600): void {
@@ -189,7 +212,9 @@ function adminCredentialAuthorized(): bool {
     adminSession();
     return ($_SESSION['admin_until'] ?? 0) > time()
         && ($_SESSION['admin_network'] ?? '') === ADMIN_DEVICE_NETWORK
-        && hash_equals(adminCredentialDigest(), (string)($_SESSION['admin_credential'] ?? ''));
+        && hash_equals(adminCredentialDigest(), (string)($_SESSION['admin_credential'] ?? ''))
+        && hash_equals((string)($_SESSION['admin_ip'] ?? $ip), $ip)   // the session belongs to the address that opened it, like the ticket
+        && adminViaAccepted((string)($_SESSION['admin_via'] ?? 'codekey'));
 }
 
 function adminAuthorized(): bool {
@@ -299,17 +324,21 @@ function adminVerifyCodeKeyNotebook(string $filename, string $rawNotebook): bool
 }
 
 // Opens the administrative session and the signed ticket (shared by the CodeKey and by the administrator key).
-function adminGrantAccess(): never {
+function adminGrantAccess(string $via = 'codekey'): never {
     session_regenerate_id(true);
     $_SESSION['admin_until'] = time() + 600;
+    $_SESSION['admin_via'] = $via;
+    $_SESSION['admin_ip'] = adminClientIp($_SERVER);
     $_SESSION['admin_network'] = ADMIN_DEVICE_NETWORK;
     $_SESSION['admin_credential'] = adminCredentialDigest();
 
     // Also issue a signed HttpOnly authorization ticket. This is deliberately
     // stateless so authorization survives Render worker/process
     // changes between /verify, /status and the protected table request.
-    $ticket = adminIssueTicket(adminClientIp($_SERVER), 600);
+    $ticket = adminIssueTicket(adminClientIp($_SERVER), 600, $via);
     if ($ticket !== '') adminSetTicketCookie($ticket, 600);
+    adminHalfClear();
+    adminAuditAppend('entry', ['via' => $via]);
 
     // Flush the filesystem session before the browser immediately performs
     // the status/table follow-up request.
@@ -319,6 +348,8 @@ function adminGrantAccess(): never {
         'ok'=>true,
         'authenticated'=>true,
         'expiresIn'=>600,
+        'via'=>$via,
+        'dual'=>adminDualArmed(),
         'authMode'=>$ticket !== '' ? 'codekey-jupyter-ticket' : 'codekey-jupyter-session'
     ]);
 }
@@ -339,7 +370,10 @@ function adminDeviceApi(string $path): void {
             'desktop'=>$desktop,
             'authMode'=>$desktop ? 'desktop-loopback-bridge' : 'codekey-jupyter',
             // the key entry is only offered on the authorized network
-            'keyEntry'=>$allowed && !$desktop && adminKeyAvailable()
+            'keyEntry'=>$allowed && !$desktop && adminKeyAvailable(),
+            // with a passkey enrolled the key alone no longer opens the admin: both proofs are required
+            'dual'=>$allowed && !$desktop && adminDualArmed(),
+            'passkeyPending'=>$allowed && !$desktop && adminDualArmed() && adminHalfValid(adminClientIp($_SERVER)) !== null
         ]);
     }
 
@@ -373,6 +407,10 @@ function adminDeviceApi(string $path): void {
         $filename = is_array($input) ? (string)($input['filename'] ?? '') : '';
         $notebook = is_array($input) ? (string)($input['notebook'] ?? '') : '';
 
+        if (adminDualArmed()) {
+            adminAuditAppend('codekey-refused');
+            adminJson(403, ['ok'=>false, 'code'=>'dual_required', 'error'=>'La CodeKey ya no abre la administración: entra con tu clave de administrador y tu llave de hardware.']);
+        }
         if (!adminVerifyCodeKeyNotebook($filename, $notebook)) {
             adminJson(403, ['ok'=>false, 'error'=>'CodeKey rechazada: CODEKEY1, JUPYTER1 o HASHCOD1 no coincide con el archivo registrado.']);
         }
@@ -397,13 +435,23 @@ function adminDeviceApi(string $path): void {
         $signature = is_array($input) && is_string($input['signature'] ?? null) ? $input['signature'] : '';
         if (adminKeyCheck($token, $signature, $ip) !== '') {
             adminKeyRecord($ip, false);
+            adminAuditAppend('key-refused');
             // One generic message: never say whether the challenge, the replay check or the signature failed.
             adminJson(403, ['ok'=>false, 'error'=>'Firma no válida. Pide un reto nuevo e inténtalo otra vez.']);
         }
         adminKeyRecord($ip, true);
-        unset($_SESSION['admin_until'], $_SESSION['admin_credential']);
-        adminGrantAccess();
+        unset($_SESSION['admin_until'], $_SESSION['admin_credential'], $_SESSION['admin_via']);
+        if (adminDualArmed()) {
+            // First proof accepted. Nothing opens yet: the passkey must answer within 3 minutes, from this same address.
+            adminSetTicketCookie('', 0);
+            adminHalfIssue($ip);
+            adminAuditAppend('key-accepted', ['next' => 'passkey']);
+            adminJson(200, ['ok'=>true, 'authenticated'=>false, 'passkeyRequired'=>true, 'expiresIn'=>ADMIN_PASSKEY_HALF_TTL]);
+        }
+        adminGrantAccess('key');
     }
+
+    adminPasskeyApi($path);
 
     if ($path === '/api/admin-device/authorize') { adminRequire(); adminJson(200, ['ok'=>true]); }
     if ($path === '/api/admin-device/logout') {
@@ -413,4 +461,103 @@ function adminDeviceApi(string $path): void {
         adminJson(200, ['ok'=>true]);
     }
     adminJson(404, ['ok'=>false, 'error'=>'Ruta no encontrada']);
+}
+
+/** Body of a small JSON POST (≤ 24 KiB) or an empty array. */
+function adminPasskeyInput(): array {
+    $raw = file_get_contents('php://input', false, null, 0, 24577);
+    $in = is_string($raw) && strlen($raw) <= 24576 ? json_decode($raw, true) : null;
+    return is_array($in) ? $in : [];
+}
+
+function adminPasskeyField(array $in, string $name): string {
+    return is_string($in[$name] ?? null) ? adminBase64UrlDecode($in[$name]) : '';
+}
+
+/**
+ * Passkey routes under /api/admin-device/ (POST, authorized network, same origin; called from adminDeviceApi):
+ *   passkey-challenge, passkey            second proof of the entry (needs the 3-minute half cookie the key step issued)
+ *   passkey-register-options, -register   enroll a passkey (session opened with the key, or with both proofs)
+ *   passkeys, passkey-remove              list / remove (removal needs its own action proof)
+ *   action-challenge, action              per-action proof → single-use X-Hashcod-Admin-Action token
+ *   audit                                 the hash chain: verification result and the latest entries
+ */
+function adminPasskeyApi(string $path): void {
+    $route = substr($path, strlen('/api/admin-device/'));
+    if (!in_array($route, ['passkey-challenge', 'passkey', 'passkey-register-options', 'passkey-register', 'passkeys', 'passkey-remove', 'action-challenge', 'action', 'audit'], true)) return;
+    $ip = adminClientIp($_SERVER);
+    if ($ip === '' || adminPasskeyKey('x') === '') adminJson(503, ['ok'=>false, 'error'=>'La entrada con llave de hardware no está disponible en este servidor.']);
+    $in = adminPasskeyInput();
+    $ids = static fn(): array => array_map(fn($r) => $r['id'], adminPasskeyAll());
+    $assertion = static fn(string $purpose): array => adminPasskeyAssert($purpose, is_string($in['token'] ?? null) ? $in['token'] : '', is_string($in['id'] ?? null) ? $in['id'] : '',
+        adminPasskeyField($in, 'clientDataJSON'), adminPasskeyField($in, 'authenticatorData'), adminPasskeyField($in, 'signature'), $ip);
+
+    if ($route === 'passkey-challenge') {
+        if (!adminDualArmed() || adminHalfValid($ip) === null) adminJson(403, ['ok'=>false, 'error'=>'Primero firma el reto con tu clave de administrador.']);
+        adminJson(200, ['ok'=>true, 'allowCredentials'=>$ids()] + adminPasskeyChallenge('entry', $ip));
+    }
+    if ($route === 'passkey') {
+        if (!adminDualArmed() || adminHalfValid($ip) === null) adminJson(403, ['ok'=>false, 'error'=>'Primero firma el reto con tu clave de administrador.']);
+        if (adminKeyLocked($ip)) adminJson(429, ['ok'=>false, 'error'=>'Demasiados intentos. Espera 15 minutos.']);
+        $result = $assertion('entry');
+        if (!$result['ok']) {
+            adminKeyRecord($ip, false);
+            adminAuditAppend('passkey-refused', ['reason' => $result['reason']]);
+            adminJson(403, ['ok'=>false, 'error'=>'La llave de hardware no fue aceptada. Pide un reto nuevo e inténtalo otra vez.']);
+        }
+        adminKeyRecord($ip, true);
+        adminGrantAccess('dual');
+    }
+
+    // Everything below needs an open administrative session.
+    adminRequire();
+    $via = adminCurrentVia();
+    if ($route === 'passkeys') {
+        adminJson(200, ['ok'=>true, 'dual'=>adminDualArmed(), 'disabled'=>adminDualDisabled(), 'via'=>$via, 'max'=>ADMIN_PASSKEY_MAX,
+            'passkeys'=>array_map(fn($r) => ['id'=>$r['id'], 'label'=>$r['label'], 'createdAt'=>(int)$r['created_at'], 'lastUsedAt'=>(int)$r['last_used_at']], adminPasskeyAll())]);
+    }
+    if ($route === 'audit') {
+        adminJson(200, ['ok'=>true, 'chain'=>adminAuditVerify(), 'entries'=>adminAuditTail(50)]);
+    }
+    if ($route === 'passkey-register-options' || $route === 'passkey-register') {
+        // Only someone who proved the administrator key in this session may enroll a passkey (the CodeKey file is not enough).
+        if (!in_array($via, ['key', 'dual'], true)) adminJson(403, ['ok'=>false, 'error'=>'Entra con tu clave de administrador para registrar una llave de hardware.']);
+        if ($route === 'passkey-register-options') {
+            adminJson(200, ['ok'=>true, 'excludeCredentials'=>$ids(), 'user'=>['id'=>adminBase64UrlEncode(hash('sha256', 'hashcod-admin', true)), 'name'=>'admin@' . ADMIN_DEVICE_RP, 'displayName'=>'Administrador Hashcod'],
+                'rp'=>['id'=>adminPasskeyRpId(), 'name'=>'Hashcod Codespace · Administración']] + adminPasskeyChallenge('register', $ip));
+        }
+        $reason = adminPasskeyRegister(is_string($in['token'] ?? null) ? $in['token'] : '', adminPasskeyField($in, 'clientDataJSON'), adminPasskeyField($in, 'attestationObject'), is_string($in['label'] ?? null) ? $in['label'] : '', $ip);
+        if ($reason !== '') {
+            $messages = ['limit'=>'Ya hay ' . ADMIN_PASSKEY_MAX . ' llaves registradas. Quita una antes de añadir otra.', 'exists'=>'Esa llave ya está registrada.',
+                'authenticator'=>'Esa llave no sirve: hace falta una con verificación de usuario (huella, rostro o PIN) y firma ES256.'];
+            adminJson(400, ['ok'=>false, 'error'=>$messages[$reason] ?? 'No se pudo registrar la llave. Pide un reto nuevo e inténtalo otra vez.']);
+        }
+        // From now on both proofs are required. This session was opened with the key only, so it ends here: enter again with both.
+        if ($via !== 'dual') { adminSetTicketCookie('', 0); adminSession(); $_SESSION = []; }
+        adminJson(200, ['ok'=>true, 'dual'=>true, 'reenter'=>$via !== 'dual']);
+    }
+    if ($route === 'passkey-remove') {
+        $id = is_string($in['id'] ?? null) ? $in['id'] : '';
+        adminRequireAction('passkey-remove', $id);
+        $st = adminPasskeyDb()->prepare('DELETE FROM admin_passkeys WHERE id = ?');
+        $st->execute([$id]);
+        if ($st->rowCount() < 1) adminJson(404, ['ok'=>false, 'error'=>'Esa llave no existe.']);
+        adminAuditAppend('passkey-remove', ['id' => substr($id, 0, 12)]);
+        adminJson(200, ['ok'=>true]);
+    }
+    if ($route === 'action-challenge' || $route === 'action') {
+        if (!adminDualArmed()) adminJson(200, ['ok'=>true, 'required'=>false]);
+        if ($route === 'action-challenge') {
+            $action = is_string($in['action'] ?? null) ? $in['action'] : '';
+            $target = adminActionTarget($in['target'] ?? null);
+            if (!in_array($action, ADMIN_ACTIONS, true) || $target === '') adminJson(400, ['ok'=>false, 'error'=>'Acción no válida.']);
+            adminJson(200, ['ok'=>true, 'required'=>true, 'allowCredentials'=>$ids()] + adminPasskeyChallenge('action', $ip, ['a'=>$action, 't'=>$target]));
+        }
+        $result = $assertion('action');
+        if (!$result['ok']) {
+            adminAuditAppend('action-passkey-refused', ['reason' => $result['reason']]);
+            adminJson(403, ['ok'=>false, 'error'=>'La llave de hardware no fue aceptada para esta acción.']);
+        }
+        adminJson(200, ['ok'=>true, 'required'=>true, 'action'=>$result['bind']['a'], 'actionToken'=>adminActionToken((string)$result['bind']['a'], (string)$result['bind']['t'], $ip), 'expiresIn'=>ADMIN_ACTION_TTL]);
+    }
 }

@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { fetchWithActionProof } from './adminPasskey';
 import { motion, useReducedMotion } from 'motion/react';
 import { Checkbox, CheckboxIndicator } from '../animate-ui/checkbox';
 import { Highlight, HighlightItem } from '../animate-ui/highlight';
@@ -17,7 +18,10 @@ const STATES = { pending: 'Pendiente', in_progress: 'En curso', delayed: 'Retras
 const LOCKED_STATES = ['under_review', 'certified', 'rejected'];
 
 async function post(url, body, extra = {}) {
-  const response = await fetch(url, { method: 'POST', credentials: 'same-origin', cache: 'no-store', headers: { 'Content-Type': 'application/json', ...extra }, body: JSON.stringify(body) });
+  // Granting or revoking Pro: with dual entry armed the server asks (428) for a passkey proof of this exact action and account.
+  const proof = { '/api/admin/pro-grant': 'pro-grant', '/api/admin/pro-revoke': 'pro-revoke' }[url];
+  const response = proof ? await fetchWithActionProof(url, body, proof, body.id || body.email)
+    : await fetch(url, { method: 'POST', credentials: 'same-origin', cache: 'no-store', headers: { 'Content-Type': 'application/json', ...extra }, body: JSON.stringify(body) });
   const data = await response.json().catch(() => ({}));
   if (response.ok && data.ok) return data;
   const platform = response.status === 403 && /^platform_period/.test(data.code || '');

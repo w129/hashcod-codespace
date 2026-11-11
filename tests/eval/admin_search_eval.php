@@ -12,6 +12,7 @@ declare(strict_types=1);
  */
 putenv('HASHCOD_SEAL_DB=' . (getenv('HASHCOD_SEAL_DB') ?: sys_get_temp_dir() . '/admin-search-eval-' . getmypid() . '.sqlite'));
 $fixture = require __DIR__ . '/../fixtures/admin-search-corpus.php';
+require_once __DIR__ . '/../../admin-search-answer-lib.php';
 
 $ready = false;
 if (adminSearchModelsInstalled()) {
@@ -31,13 +32,15 @@ $engine = static function (array $request, float $timeout = 60.0) use ($ready): 
     return is_array($data) && !empty($data['ok']) ? $data : null;
 };
 
-$configs = ['solo palabras (BM25)' => ['dense' => false, 'graph' => false, 'rerank' => false], 'palabras + grafo' => ['dense' => false, 'rerank' => false]];
+$configs = ['solo palabras (BM25)' => ['dense' => false, 'graph' => false, 'rerank' => false], 'palabras + grafo' => ['dense' => false, 'rerank' => false],
+    'palabras + grafo + relacionadas' => ['dense' => false, 'rerank' => false, 'expand' => true]];
 if ($ready) $configs += [
     'solo significado (embeddings)' => ['lexical' => false, 'graph' => false, 'rerank' => false],
     'palabras + significado (RRF)' => ['graph' => false, 'rerank' => false],
     'RRF + grafo (A*, IDDFS)' => ['rerank' => false],
     'RRF + lectura completa' => ['graph' => false],
     'todo' => [],
+    'todo + palabras relacionadas' => ['expand' => true],
 ];
 if ($ready && getenv('EVAL_GRID')) { $configs = []; foreach (json_decode((string)getenv('EVAL_GRID'), true) as $name => $c) $configs[$name] = $c; }
 echo $ready ? "Modelos locales: listos\n" : "Modelos locales: no disponibles (solo se miden palabras y grafo)\n";
@@ -46,7 +49,8 @@ printf("%-32s %8s %8s | %-10s %-10s %-10s | %s\n", 'configuración', 'recall@5',
 foreach ($configs as $name => $switches) {
     $recall = []; $mrr = []; $byType = []; $start = microtime(true);
     foreach ($fixture['queries'] as $query) {
-        $out = adminSearchRun($query['q'], $switches + ['limit' => 5, 'now' => $fixture['now']], $fixture['docs'], $engine);
+        $run = !empty($switches['expand']) ? 'adminSearchRetrieve' : 'adminSearchRun';   // 'expand': second pass with the related words
+        $out = $run($query['q'], $switches + ['limit' => 5, 'now' => $fixture['now']], $fixture['docs'], $engine);
         $ids = array_map(fn($r) => $r['id'], $out['results']);
         $found = count(array_intersect($query['expect'], $ids));
         $r = $found / min(5, count($query['expect']));

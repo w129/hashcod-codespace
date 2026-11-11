@@ -516,8 +516,10 @@ function adminSearchApi(): void {
     $in = is_string($raw) && strlen($raw) <= 4096 ? json_decode($raw, true) : null;
     if (!is_array($in) || !is_string($in['q'] ?? '')) { http_response_code(400); echo json_encode(['ok' => false, 'error' => 'Solicitud no válida.'], JSON_UNESCAPED_UNICODE); return; }
     $kinds = array_values(array_intersect(is_array($in['kinds'] ?? null) ? $in['kinds'] : [], array_keys(ADMIN_SEARCH_KINDS)));
-    $out = adminSearchRun((string)($in['q'] ?? ''), ['kinds' => $kinds, 'open' => !empty($in['open']), 'limit' => 12]);
+    // with admin-search-answer-lib.php loaded (the router does): the related words, and a second pass with them
+    $run = function_exists('adminSearchRetrieve') ? 'adminSearchRetrieve' : 'adminSearchRun';
+    $out = $run((string)($in['q'] ?? ''), ['kinds' => $kinds, 'open' => !empty($in['open']), 'limit' => 12]);
     // why the answer may be less than the full pipeline, so the page can say it instead of pretending
     $models = $out['stages']['dense'] || trim((string)($in['q'] ?? '')) === '' && @stream_socket_client('unix://' . adminSearchSocket(), $e, $s, 0.3) !== false ? 'ready' : (adminSearchModelsInstalled() ? 'loading' : 'absent');
-    echo json_encode(['ok' => true, 'models' => $models, 'kinds' => ADMIN_SEARCH_KINDS] + $out, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);
+    echo json_encode(['ok' => true, 'models' => $models, 'llm' => function_exists('adminSearchLlmReady') && adminSearchLlmReady(), 'kinds' => ADMIN_SEARCH_KINDS] + $out, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);
 }

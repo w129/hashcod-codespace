@@ -18,6 +18,7 @@ const EXAMPLES = ['página que finge ser un banco', 'constancias rechazadas', 'p
 const when = ts => (ts ? new Date(ts * 1000).toLocaleDateString('es', { dateStyle: 'medium' }) : '');
 const SearchIcon = () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>;
 const WHY_ICON = {
+  related: <path d="M4 12h16M12 4v16" />,
   words: <path d="M4 7h16M4 12h10M4 17h13" />, semantic: <><circle cx="12" cy="12" r="3" /><path d="M12 3v3m0 12v3M3 12h3m12 0h3" /></>,
   graph: <><circle cx="6" cy="6" r="2.4" /><circle cx="18" cy="18" r="2.4" /><path d="M8 8l8 8" /></>, rerank: <path d="M5 12l4 4 10-10" />,
 };
@@ -40,12 +41,41 @@ function Passage({ passage }) {
   return <p className="hadm-find-passage"><span className="hadm-find-field">{passage.label}</span>{parts.map(([hit, text], i) => (hit ? <mark key={i}>{text}</mark> : <React.Fragment key={i}>{text}</React.Fragment>))}</p>;
 }
 
+const SparkIcon = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z" /></svg>;
+
+/** The model's answer as plain text; each [n] the server confirmed becomes a button that goes to that result. Never HTML. */
+function AnswerText({ text, citations, results }) {
+  const parts = String(text || '').split(/(\[\d{1,2}\])/);
+  const go = id => { const at = results.findIndex(r => r.id === id); const el = document.querySelectorAll('[data-testid="search-result"]')[at]; if (el) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.setAttribute('data-cited', 'true'); setTimeout(() => el.removeAttribute('data-cited'), 1800); } };
+  return <p className="hadm-find-answer-text">{parts.map((part, i) => {
+    const m = /^\[(\d{1,2})\]$/.exec(part);
+    const id = m && citations ? citations[m[1]] : null;
+    return id ? <button key={i} type="button" className="hadm-find-cite" aria-label={`Ver la fuente ${m[1]}`} onClick={() => go(id)}>{m[1]}</button> : <React.Fragment key={i}>{part}</React.Fragment>;
+  })}</p>;
+}
+
 export default function SearchView() {
   const reduce = useReducedMotion();
   const [q, setQ] = useState(''), [kinds, setKinds] = useState([]), [open, setOpen] = useState(false);
   const [state, setState] = useState({ status: 'loading', data: null, error: '' });
   const [retry, setRetry] = useState(0);
+  const [answer, setAnswer] = useState({ status: 'idle', data: null, error: '', q: '' });
   const input = useRef(null);
+  const asking = useRef(null);
+  // a new question (or filter) makes the previous answer stale: it is removed, never shown next to other results
+  useEffect(() => { asking.current?.abort(); setAnswer({ status: 'idle', data: null, error: '', q: '' }); }, [q, kinds, open]);
+  const ask = async () => {
+    asking.current?.abort();
+    const controller = new AbortController(); asking.current = controller;
+    setAnswer({ status: 'loading', data: null, error: '', q });
+    try {
+      const response = await fetch('/api/admin/search-answer', { method: 'POST', credentials: 'same-origin', cache: 'no-store', signal: controller.signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q, kinds, open }) });
+      if (response.status === 403) { window.location.assign('/'); return; }
+      const data = await response.json().catch(() => ({}));
+      if (!data.ok) throw new Error(data.error || 'No se pudo generar la respuesta.');
+      setAnswer({ status: 'ok', data, error: '', q });
+    } catch (e) { if (e.name !== 'AbortError') setAnswer({ status: 'error', data: null, error: e.message || 'No se pudo generar la respuesta.', q }); }
+  };
 
   useEffect(() => {
     const controller = new AbortController();
@@ -102,6 +132,24 @@ export default function SearchView() {
         {STAGES.map(([id, label, title]) => <li key={id} data-on={!!data.stages[id]} title={title}><i aria-hidden="true" />{label}<span className="hadm-sr">{data.stages[id] ? ' (activa)' : ' (no disponible)'}</span></li>)}
         {data.stages.graph && data.depth > 0 && <li data-on="true" title="Profundización iterativa: hasta dónde hubo que recorrer las relaciones">{data.depth === 1 ? '1 salto' : `${data.depth} saltos`}</li>}
       </ul>}
+      {data && asked && data.related?.length > 0 && <div className="hadm-find-related" data-testid="search-related">
+        <span className="hadm-find-field">Palabras relacionadas</span>
+        {data.related.map(w => <button key={w.word} type="button" className="hadm-find-word" title="Añadir a la búsqueda" onClick={() => { setQ(v => `${v.trim()} ${w.word}`); input.current?.focus(); }}>{w.word}</button>)}
+      </div>}
+      {data && asked && results.length > 0 && <div className="hadm-find-answer" data-status={answer.status} data-testid="search-answer">
+        {answer.status === 'idle' && <div className="hadm-find-ask">
+          <button type="button" className="hadm-btn hsec-primary" disabled={!data.llm} onClick={ask}><SparkIcon />Responder con IA</button>
+          <p className="hadm-note">{data.llm ? 'Usa las solicitudes encontradas y las palabras relacionadas para redactar una respuesta con citas. El modelo es externo: los correos, teléfonos y direcciones se ocultan antes de enviarle nada.'
+            : 'Este servidor no tiene configurada la clave del modelo de lenguaje (OPENROUTER_API_KEY). La búsqueda y las palabras relacionadas sí funcionan.'}</p>
+        </div>}
+        {answer.status === 'loading' && <div className="hadm-find-thinking" role="status"><span className="hadm-find-steps"><i data-done="true">Pregunta</i><i data-done="true">Recuperación</i><i data-done="true">Palabras relacionadas</i><i data-done="true">Prompt</i><i>Generación</i></span><span className="hadm-find-lines" aria-hidden="true"><b /><b /><b /></span><span className="hadm-sr">Generando la respuesta…</span></div>}
+        {answer.status === 'error' && <p className="hadm-error-text" role="alert">{answer.error} <button type="button" className="hadm-link" onClick={ask}>Reintentar</button></p>}
+        {answer.status === 'ok' && <>
+          <p className="hadm-find-answer-head"><SparkIcon /><b>Respuesta</b>{!answer.data.grounded && <span className="hadm-tag hadm-find-stale">Sin citas: compruébala</span>}</p>
+          <AnswerText text={answer.data.answer} citations={answer.data.citations} results={results} />
+          <p className="hadm-note">Redactada por un modelo de lenguaje{answer.data.model ? ` (${answer.data.model})` : ''} solo con las solicitudes de abajo{answer.data.masked > 0 ? `; ${answer.data.masked} ${answer.data.masked === 1 ? 'dato personal se ocultó' : 'datos personales se ocultaron'} antes de enviarlas` : ''}. Puede equivocarse: las fuentes mandan.</p>
+        </>}
+      </div>}
       {data?.models === 'loading' && <p className="hadm-note hadm-find-note" role="status">Los modelos locales se están cargando (unos segundos). Mientras tanto se busca por palabras y relaciones; esta página vuelve a preguntar sola.</p>}
       {data?.models === 'absent' && asked && <p className="hadm-note hadm-find-note">Este servidor no tiene los modelos locales instalados: se busca por palabras y relaciones.</p>}
       {data?.problems?.length > 0 && <p className="hadm-note hadm-find-note" role="status">No se pudo leer: {data.problems.join(', ')}. El resto sí está incluido.</p>}

@@ -27,7 +27,7 @@ const server = body => JSON.parse(execFileSync('php', [path.join(root, 'tests/fi
     await page.route(ORIGIN + '/**', async route => {
       const u = new URL(route.request().url()); const body = route.request().postData() ? JSON.parse(route.request().postData()) : {};
       const json = (data, status = 200) => route.fulfill({ status, json: data });
-      if (u.pathname === '/') return route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>t</title><body><script src="/components/admin-device.js"></script><script src="/ap.js"></script></body>' });
+      if (u.pathname === '/') return route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>t</title><body><div id="hashcodAuth" class="hau-backdrop" style="position:fixed;inset:0;z-index:2147483647;background:#fff"></div><script src="/components/admin-device.js"></script><script src="/ap.js"></script></body>' });
       if (u.pathname === '/components/admin-device.js') return route.fulfill({ contentType: 'application/javascript', body: deviceJs });
       if (u.pathname === '/ap.js') return route.fulfill({ contentType: 'application/javascript', body: moduleJs });
       const r = u.pathname.replace('/api/admin-device/', ''); seen.push(r);
@@ -58,6 +58,8 @@ const server = body => JSON.parse(execFileSync('php', [path.join(root, 'tests/fi
     const entry = page.evaluate(() => window.HashcodAdmin.keyEntry());
     const dialog = page.locator('#hashcodAdminPasskey'); await dialog.waitFor();
     assert.equal(await dialog.getAttribute('role'), 'dialog');
+    // the window must be ON TOP of the account screen (which uses the maximum z-index): the element under the button's centre is the button
+    assert.equal(await page.evaluate(() => { const b = [...document.querySelectorAll('#hashcodAdminPasskey button')].pop(), r = b.getBoundingClientRect(); return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === b; }), true, 'the passkey window is not hidden behind the account screen');
     await dialog.getByRole('button', { name: 'Usar mi llave de hardware' }).click();
     assert.equal(await entry, true, 'the admin opens after the passkey');
     assert.equal(await page.evaluate(() => document.documentElement.dataset.adminAuthenticated), 'true');

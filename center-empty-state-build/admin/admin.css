@@ -427,3 +427,30 @@ a.hadm-btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
   .hadm-app .hadm-find-clear { min-height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) { .hadm-find-box, .hadm-find-list[aria-busy="true"] { transition: none; } .hadm-find-box[data-busy="true"]::after { animation: none; background-size: 100% 100%; } }
+/* Buscar solicitudes: related words (before the prompt) and the model's answer with citations. */
+.hadm-find-related { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
+.hadm-app .hadm-find-word { min-height: 28px; padding: 0 10px; border: 1px dashed var(--hadm-line-2); border-radius: 999px; background: #fff; color: var(--hadm-ink-2); font-size: 12.5px; cursor: pointer; transition: border-color .15s, color .15s, background .15s; }
+.hadm-find-word:hover { border-style: solid; border-color: var(--hadm-brand); color: var(--hadm-ink); background: #fafafa; }
+.hadm-find-answer { margin-top: 12px; padding: 14px; border: 1px solid var(--hadm-line-2); border-radius: 14px; background: linear-gradient(180deg, #fbfaff, #fff 70%); }
+.hadm-find-answer[data-status="idle"] { background: #fafafa; border-style: dashed; }
+.hadm-find-ask { display: flex; align-items: center; gap: 14px; }
+.hadm-find-ask .hadm-btn { flex: none; gap: 8px; min-height: 40px; }
+.hadm-find-ask .hadm-btn:disabled { opacity: .45; cursor: not-allowed; }
+.hadm-find-answer-head { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; color: #5b3fd6; font-size: 13px; }
+.hadm-find-answer-head b { color: var(--hadm-ink); font-weight: 600; }
+.hadm-find-answer-text { margin: 0 0 10px; color: var(--hadm-ink); font-size: 14.5px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+.hadm-app .hadm-find-cite { display: inline-grid; place-items: center; min-width: 20px; height: 20px; margin: 0 2px; padding: 0 5px; border: 1px solid #e2dcfb; border-radius: 6px; background: #f4f1ff; color: #4a33b0; font: 600 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace; vertical-align: 2px; cursor: pointer; }
+.hadm-find-cite:hover { background: #5b3fd6; border-color: #5b3fd6; color: #fff; }
+.hadm-find-item[data-cited="true"] { background: #f8f6ff; box-shadow: inset 3px 0 0 #5b3fd6; transition: background .2s; }
+.hadm-find-thinking { display: grid; gap: 12px; }
+.hadm-find-steps { display: flex; flex-wrap: wrap; gap: 6px 4px; color: var(--hadm-ink-3); font-size: 12px; }
+.hadm-find-steps i { font-style: normal; }
+.hadm-find-steps i + i::before { content: '→'; margin: 0 6px; color: var(--hadm-line-2); }
+.hadm-find-steps i[data-done="true"] { color: var(--hadm-ink-2); }
+.hadm-find-steps i:last-child { color: #5b3fd6; font-weight: 600; }
+.hadm-find-lines { display: grid; gap: 8px; }
+.hadm-find-lines b { height: 10px; border-radius: 6px; background: linear-gradient(90deg, #efefef 25%, #f8f8f8 50%, #efefef 75%); background-size: 200% 100%; animation: hadm-find-shine 1.2s linear infinite; }
+.hadm-find-lines b:nth-child(2) { width: 86%; } .hadm-find-lines b:nth-child(3) { width: 58%; }
+@keyframes hadm-find-shine { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (max-width: 600px) { .hadm-find-ask { flex-direction: column; align-items: stretch; } .hadm-find-ask .hadm-btn { min-height: 44px; } .hadm-app .hadm-find-word { min-height: 36px; } .hadm-app .hadm-find-cite { min-width: 26px; height: 26px; } }
+@media (prefers-reduced-motion: reduce) { .hadm-find-lines b { animation: none; } .hadm-find-word, .hadm-find-item[data-cited="true"] { transition: none; } }

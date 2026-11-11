@@ -10,6 +10,8 @@ require_once __DIR__ . '/admin-passkey-lib.php';   // second proof (passkey), pe
 const ADMIN_DEVICE_RP = 'hashcodcodespace.dev';
 const ADMIN_DEVICE_ORIGIN = 'https://' . ADMIN_DEVICE_RP;
 const ADMIN_DEVICE_NETWORK = '38.196.115.0/24';
+/** How long the administrative session lasts after the entry (signed ticket, server session and what the client is told). */
+const ADMIN_SESSION_TTL = 3600;
 
 // Registered CodeKey notebook. The server never executes notebook code: it parses
 // the JSON, canonicalizes the marked CodeKey cell and compares the three fingerprints.
@@ -67,9 +69,9 @@ function adminSession(): void {
     }
     ini_set('session.use_strict_mode', '1');
     ini_set('session.use_only_cookies', '1');
-    ini_set('session.gc_maxlifetime', '900');
+    ini_set('session.gc_maxlifetime', (string)(ADMIN_SESSION_TTL + 300));
     // Con REDIS_URL la sesión administrativa vale en todas las instancias; si no, archivos locales como siempre.
-    if (!sharedStateUseSessions(900)) session_save_path($dir);
+    if (!sharedStateUseSessions(ADMIN_SESSION_TTL + 300)) session_save_path($dir);
 
     $desktop = hashcodDesktopEnabled();
     session_name($desktop ? 'hashcod_desktop_admin' : '__Host-hashcod_admin');
@@ -109,7 +111,7 @@ function adminTicketSigningKey(): string {
     return '';
 }
 
-function adminIssueTicket(string $ip, int $ttl = 600, string $via = 'codekey'): string {
+function adminIssueTicket(string $ip, int $ttl = ADMIN_SESSION_TTL, string $via = 'codekey'): string {
     $key = adminTicketSigningKey();
     if ($key === '' || $ip === '') return '';
 
@@ -119,7 +121,7 @@ function adminIssueTicket(string $ip, int $ttl = 600, string $via = 'codekey'): 
         'net'=>ADMIN_DEVICE_NETWORK,
         'cred'=>adminCredentialDigest(),
         'via'=>$via,   // codekey | key | dual (key + passkey)
-        'exp'=>time() + max(60, min(900, $ttl)),
+        'exp'=>time() + max(60, min(ADMIN_SESSION_TTL, $ttl)),
         'nonce'=>bin2hex(random_bytes(12)),
     ];
     $json = json_encode($payload, JSON_UNESCAPED_SLASHES);
@@ -173,7 +175,7 @@ function adminCurrentVia(): string {
     return ($_SESSION['admin_until'] ?? 0) > time() && hash_equals((string)($_SESSION['admin_ip'] ?? $ip), $ip) ? (string)($_SESSION['admin_via'] ?? 'codekey') : '';
 }
 
-function adminSetTicketCookie(string $ticket, int $ttl = 600): void {
+function adminSetTicketCookie(string $ticket, int $ttl = ADMIN_SESSION_TTL): void {
     if (headers_sent()) return;
     $name = hashcodDesktopEnabled() ? 'hashcod_desktop_admin_ticket' : '__Host-hashcod_admin_ticket';
     if ($ticket === '') {
@@ -187,7 +189,7 @@ function adminSetTicketCookie(string $ticket, int $ttl = 600): void {
         return;
     }
     setcookie($name, $ticket, [
-        'expires'=>time() + max(60, min(900, $ttl)),
+        'expires'=>time() + max(60, min(ADMIN_SESSION_TTL, $ttl)),
         'path'=>'/',
         'secure'=>!hashcodDesktopEnabled(),
         'httponly'=>true,
@@ -326,7 +328,7 @@ function adminVerifyCodeKeyNotebook(string $filename, string $rawNotebook): bool
 // Opens the administrative session and the signed ticket (shared by the CodeKey and by the administrator key).
 function adminGrantAccess(string $via = 'codekey'): never {
     session_regenerate_id(true);
-    $_SESSION['admin_until'] = time() + 600;
+    $_SESSION['admin_until'] = time() + ADMIN_SESSION_TTL;
     $_SESSION['admin_via'] = $via;
     $_SESSION['admin_ip'] = adminClientIp($_SERVER);
     $_SESSION['admin_network'] = ADMIN_DEVICE_NETWORK;
@@ -335,8 +337,8 @@ function adminGrantAccess(string $via = 'codekey'): never {
     // Also issue a signed HttpOnly authorization ticket. This is deliberately
     // stateless so authorization survives Render worker/process
     // changes between /verify, /status and the protected table request.
-    $ticket = adminIssueTicket(adminClientIp($_SERVER), 600, $via);
-    if ($ticket !== '') adminSetTicketCookie($ticket, 600);
+    $ticket = adminIssueTicket(adminClientIp($_SERVER), ADMIN_SESSION_TTL, $via);
+    if ($ticket !== '') adminSetTicketCookie($ticket, ADMIN_SESSION_TTL);
     adminHalfClear();
     adminAuditAppend('entry', ['via' => $via]);
 
@@ -347,7 +349,7 @@ function adminGrantAccess(string $via = 'codekey'): never {
     adminJson(200, [
         'ok'=>true,
         'authenticated'=>true,
-        'expiresIn'=>600,
+        'expiresIn'=>ADMIN_SESSION_TTL,
         'via'=>$via,
         'dual'=>adminDualArmed(),
         'authMode'=>$ticket !== '' ? 'codekey-jupyter-ticket' : 'codekey-jupyter-session'

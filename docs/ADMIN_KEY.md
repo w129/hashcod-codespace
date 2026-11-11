@@ -10,7 +10,7 @@ Sustituye a la clave fija (y antes a la voz). Para entrar se **firma un texto de
    python3 scripts/mldsa87_access.py sign --secret mi-clave-secreta.txt --challenge "HASHCOD-ADMIN-V1|..."
    ```
    (o con tu firmador local ML-DSA-87; la firma es el base64 de la firma del texto en UTF-8).
-4. Pegas la firma y pulsas **Entrar**: sesión de administrador de 10 minutos.
+4. Pegas la firma y pulsas **Entrar**: sesión de administrador de 1 hora (`ADMIN_SESSION_TTL` en `admin-device.php`).
 5. Si falla, se emite un reto nuevo (el usado queda quemado). 5 fallos en 15 minutos bloquean esa IP.
 
 ## Preparar tu clave (una vez, en tu equipo)

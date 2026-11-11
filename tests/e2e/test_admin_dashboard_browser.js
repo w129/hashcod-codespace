@@ -61,7 +61,7 @@ const same = { Host: 'hashcodcodespace.dev', 'Sec-Fetch-Site': 'same-origin', 'X
 
 const aiFile = path.join(require('node:os').tmpdir(), 'hashcod-ai-requests-' + process.pid + '.json');
 function startPhp(port, extra) {
-  const env = { ...process.env, HASHCOD_ADMIN_PUBKEY_B64: owner.public_key_b64, L8_AUTH_PEPPER: 'p'.repeat(40), RENDER: 'true', L8_ACCESS_GATE_COOKIE_SECRET: SECRET, HASHCOD_AI_REQUESTS_FILE: aiFile, ...extra };
+  const env = { ...process.env, HASHCOD_ADMIN_PUBKEY_B64: owner.public_key_b64, L8_AUTH_PEPPER: 'p'.repeat(40), RENDER: 'true', L8_ACCESS_GATE_COOKIE_SECRET: SECRET, HASHCOD_AI_REQUESTS_FILE: aiFile, ADMIN_SEARCH_PYTHON: '/nonexistent/python', ADMIN_SEARCH_SOCKET: aiFile + '.sock', ...extra };   // no local models here: the search answers with words + relations
   delete env.SUPABASE_URL; delete env.SUPABASE_SECRET_KEY;
   return spawn('php', ['-S', `127.0.0.1:${port}`, 'router.php'], { cwd: root, env, stdio: 'ignore' });
 }
@@ -84,6 +84,7 @@ async function enter(port) {
     // closed doors
     assert.equal((await call(port, 'GET', '/hashcod-admin', undefined, { 'X-L8-Render-CF-IP': ip })).status, 302, 'the page redirects without the ticket');
     assert.equal((await call(port, 'GET', '/api/admin/user-stats', undefined, same)).status, 403, 'the statistics API is closed without the ticket');
+    assert.equal((await call(port, 'POST', '/api/admin/search', { q: 'x' }, { ...same, 'Content-Type': 'application/json', Origin: 'https://hashcodcodespace.dev' })).status, 403, 'the request search is closed without the ticket');
     assert.equal((await call(port, 'GET', '/api/admin/user-stats', undefined, { ...same, 'X-L8-Render-CF-IP': '192.0.2.9', Cookie: cookie + '; ' + consentCookie })).status, 403, 'and outside the authorized network');
 
     // the real numbers, aggregates only
@@ -315,6 +316,34 @@ async function enter(port) {
       assert.equal(await page.locator('[data-testid="ai-request"]').count(), 2 + n / 2, 'resolved requests move to their own tab');
       const aiOverflow = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
       assert(aiOverflow[0] <= aiOverflow[1], label + ': no horizontal scroll in Solicitudes de IA ' + aiOverflow);
+      // Negocio > Buscar solicitudes: one question over every kind of request (admin-search-lib.php). This server has no local models,
+      // so words + relations answer, and the page says so instead of pretending.
+      if (width < 992) await page.getByRole('button', { name: 'Abrir o cerrar el menú' }).click();
+      await page.locator('.hadm-sub-link', { hasText: 'Buscar solicitudes' }).click();
+      await page.getByRole('heading', { name: 'Buscar solicitudes' }).waitFor();
+      await page.locator('[data-testid="search-result"]').first().waitFor({ timeout: 15000 });
+      assert.match(await page.locator('.hadm-find-caption').textContent(), /recientes/, 'without a question: the newest requests');
+      await page.getByLabel('Buscar en todas las solicitudes').fill('cosas con el editor');
+      await page.locator('.hadm-find-passage mark').first().waitFor({ timeout: 15000 });
+      assert((await page.locator('[data-testid="search-result"]').count()) >= 3, 'the requests that say it are found');
+      assert.match(await page.locator('.hadm-find-passage').first().textContent(), /<b>cosas<\/b>/, 'the passage is the request\'s own text');
+      assert.equal(await page.locator('.hadm-find-item b, .hadm-find-item i:not([aria-hidden])').count(), 0, 'and it is plain text, never markup');
+      assert.deepEqual(await page.locator('.hadm-find-passage mark').first().evaluateAll(() => [...document.querySelectorAll('.hadm-find-item')[0].querySelectorAll('mark')].map(m => m.textContent)), ['cosas', 'editor'], 'the matched words are marked');
+      assert.equal(await page.locator('.hadm-find-stages li[data-on="true"]').first().textContent().then(t => t.startsWith('Palabras')), true, 'the page says which stages answered');
+      await page.getByText(/no tiene los modelos locales instalados/).waitFor();
+      await page.getByLabel('Buscar en todas las solicitudes').fill(okMail);
+      await page.locator('[data-testid="search-result"]').first().filter({ hasText: okMail }).waitFor({ timeout: 15000 });   // the new answer, not the previous list
+      assert.match(await page.locator('[data-testid="search-result"]').first().textContent(), new RegExp(okMail.replace('.', '\\.')), 'an e-mail finds its request first');
+      await page.getByRole('button', { name: 'Denuncias', exact: true }).click();
+      await page.getByText('Ninguna solicitud responde a eso').waitFor({ timeout: 15000 });
+      await page.getByRole('button', { name: 'Denuncias', exact: true }).click();
+      await page.getByLabel('Buscar en todas las solicitudes').fill('editor');
+      await page.locator('.hadm-find-passage mark').first().waitFor({ timeout: 15000 });
+      const findOverflow = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+      assert(findOverflow[0] <= findOverflow[1], label + ': no horizontal scroll in Buscar solicitudes ' + findOverflow);
+      if (shots) await page.screenshot({ path: path.join(shots, `admin-buscar-${label}.png`), fullPage: true });
+      await page.locator('[data-testid="search-result"]').first().getByRole('link', { name: /Abrir en Solicitudes de IA/ }).click();
+      await page.getByRole('heading', { name: 'Solicitudes de IA' }).waitFor();
       if (width < 992) await page.getByRole('button', { name: 'Abrir o cerrar el menú' }).click();
       await page.locator('.hadm-menu-link', { hasText: 'Panel' }).click();
       await page.getByRole('heading', { name: 'Usuarios registrados' }).waitFor();

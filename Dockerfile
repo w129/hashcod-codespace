@@ -163,6 +163,19 @@ RUN python3 -m venv /opt/sherlock-py \
     && chown -R l8user:l8group /opt/sherlock-py
 ENV SHERLOCK_BIN=/opt/sherlock-py/bin/sherlock
 
+# Administrator request search (admin-search-lib.php, docs/ADMIN_SEARCH.md): local models, nothing leaves the server.
+# fastembed (Apache-2.0, ONNX Runtime on CPU) in its own venv, and the two models downloaded into the image so nothing is fetched
+# at run time: intfloat/multilingual-e5-small (MIT) for meaning and BAAI/bge-reranker-v2-m3 int8 (Apache-2.0) for the final reading.
+# A failed download does not fail the build: the search then answers with words and relations and the page says so.
+COPY scripts/admin_search_engine.py /tmp/admin_search_engine.py
+RUN python3 -m venv /opt/rag-py \
+    && /opt/rag-py/bin/pip install --no-cache-dir fastembed==0.9.1 \
+    && mkdir -p /opt/rag-models \
+    && (ADMIN_SEARCH_MODELS=/opt/rag-models /opt/rag-py/bin/python /tmp/admin_search_engine.py download \
+        || echo "[admin-search] WARNING: models not downloaded; the search will run without them") \
+    && chown -R l8user:l8group /opt/rag-py /opt/rag-models \
+    && rm -f /tmp/admin_search_engine.py
+
 COPY . /var/www/html
 # An invalid Caddyfile must fail the build (the running deployment stays up) instead of failing at start.
 RUN caddy validate --config /var/www/html/Caddyfile --adapter caddyfile

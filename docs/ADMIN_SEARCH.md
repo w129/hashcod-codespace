@@ -37,22 +37,49 @@ Botón **Responder con IA** (`POST /api/admin/search-answer`, `admin-search-answ
 4. **Prompt** — pregunta + palabras relacionadas + hasta 6 fragmentos numerados.
 5. **Generación** — el modelo responde solo con esos fragmentos y cita cada dato como `[n]`.
 
-Salvaguardas:
+**El modelo es local.** No necesita OpenRouter, ni clave, ni cuenta; nada sale del servidor.
 
-- **El modelo es externo** (OpenRouter, el mismo que ya usa la plataforma; clave `OPENROUTER_API_KEY` en Railway, modelo
-  `ADMIN_SEARCH_LLM_MODEL` o, si falta, `OPENROUTER_CHAT_MODEL`). Antes de enviar nada, cada correo, teléfono, dirección web y número
-  largo se cambia por un marcador (`⟦correo-1⟧`) y se restituye en la respuesta dentro del servidor: el proveedor no los ve.
-  Los nombres propios y el resto del texto sí viajan.
-- Solo ocurre al pulsar el botón; buscar y ver las palabras relacionadas sigue siendo 100 % local.
-- Las citas que no apuntan a un fragmento enviado se eliminan; una respuesta sin citas se marca «Sin citas: compruébala».
-- Si no se recupera nada, no se llama al modelo. Sin clave, el botón queda apagado y lo explica.
-- El texto de las solicitudes viaja como dato citado (no puede cerrar su bloque) y el modelo tiene orden de no obedecerlo ni de
-  recomendar aprobar o rechazar.
-- Límite: 30 respuestas por hora, además de los límites diarios de IA de la plataforma.
+| | |
+|---|---|
+| Modelo | [LiquidAI/LFM2-1.2B-RAG](https://huggingface.co/LiquidAI/LFM2-1.2B-RAG-GGUF), GGUF Q4 (731 MB en disco), entrenado para responder a partir de documentos dados |
+| Motor | [llama.cpp](https://github.com/ggml-org/llama.cpp) a través de [llama-cpp-python](https://github.com/abetlen/llama-cpp-python), solo CPU |
+| Memoria | ≈ 800 MB **solo mientras escribe** (un proceso por respuesta; al terminar se devuelve toda) |
+| Tiempo | 4–6 s por respuesta con 4 hilos |
+| Licencia del modelo | LFM Open License v1.0 (no es Apache/MIT): permite uso comercial gratuito por debajo de un umbral de ingresos anuales — 10 millones de USD según Liquid AI; conviene leer el texto de la licencia en la ficha del modelo |
+
+Cómo se llegó a MB (medido en esta máquina, mismas preguntas):
+
+| Modelo | Memoria al escribir | Tiempo | Calidad |
+|---|---|---|---|
+| Phi-4-mini (3,8B) con archivo mapeado | 5,2 GB | ~10 s | buena |
+| LFM2-1.2B-RAG con archivo mapeado | 1,45 GB | ~5 s | aceptable |
+| **LFM2-1.2B-RAG leído en memoria (`use_mmap=False`)** | **0,8 GB** | ~5 s | aceptable |
+| Qwen2.5-1.5B | 2,1 GB | ~4 s | mala |
+| LFM2-350M (229 MB) | — | ~2 s | mala: copia fragmentos |
+
+Mapear el archivo dejaba residente una segunda copia de los pesos; leerlo una vez la evita. Un modelo de 229 MB existe, pero no
+responde bien, así que no se usa.
+
+**Verificador.** Un modelo pequeño se equivoca, así que el servidor comprueba cada frase que escribe contra el fragmento que cita
+(`adminSearchVerify`): al menos el 75 % de sus palabras debe estar en ese fragmento, todo identificador (correo, servidor, número)
+debe aparecer literalmente en él, y una frase de una o dos palabras («Aprobado.») no cuenta como respuesta. Lo que no pasa se
+elimina y la página dice cuántas frases se quitaron; si no queda nada, la respuesta es «Las solicitudes encontradas no lo dicen.».
+En 10 preguntas de prueba con el modelo real: 5 respuestas correctas con cita, 5 «no lo dicen» (4 de ellas tenían respuesta en las
+solicitudes) y ninguna invención mostrada; el verificador quitó la única invención («la contraseña es…»). Es decir: prudente,
+no brillante. Las solicitudes encontradas siguen debajo, y son la fuente.
+
+Otras salvaguardas:
+
+- Escribir tarda segundos, así que lo hace un proceso separado (`admin-search-run.php`) y la página consulta el resultado: ninguna
+  petición web queda ocupada. Una respuesta a la vez; 30 por hora.
+- Si no se recupera nada, no se llama al modelo. Si el modelo no está instalado, el botón queda apagado y lo explica.
+- El texto de las solicitudes viaja como dato citado (no puede cerrar su bloque) y el modelo tiene orden de no obedecerlo.
+- Variables: `ADMIN_SEARCH_LLM_FILE` / `ADMIN_SEARCH_LLM_REPO` (otro GGUF, p. ej. Phi-4-mini si hay memoria), `ADMIN_SEARCH_LLM_THREADS`
+  (por defecto 4). `ADMIN_SEARCH_LLM=openrouter` vuelve al proveedor externo (con correos, teléfonos y direcciones enmascarados);
+  por defecto no se usa.
 
 Medido: la segunda pasada con palabras relacionadas no cambió los 5 primeros resultados en el conjunto de evaluación (0,961 con y
-sin ella); su aporte está en la cola de la lista y en el contexto que recibe el modelo. La generación contra el proveedor real no
-está cubierta por pruebas automáticas (usan un modelo simulado): `php tests/security/test-admin-search-answer.php`.
+sin ella). Pruebas: `php tests/security/test-admin-search-answer.php` (cadena, verificador y trabajos, con modelo simulado).
 
 ## Medición
 
@@ -95,7 +122,7 @@ ADMIN_SEARCH_PYTHON=/opt/rag-py/bin/python ADMIN_SEARCH_MODELS=/opt/rag-models p
 | `ADMIN_SEARCH_IDLE` | `900` | Segundos sin búsquedas antes de cerrar el proceso de modelos |
 
 - Memoria mientras se busca: ≈ 2 GB con todo, ≈ 0,9 GB sin la lectura completa. Cero cuando nadie busca.
-- La imagen crece ≈ 1,4 GB (modelos y librerías).
+- La imagen crece ≈ 2,2 GB (modelos de búsqueda, modelo de lenguaje y librerías).
 - Si los modelos no están (falló la descarga al construir), la búsqueda sigue con palabras y relaciones y la página lo dice.
 
 ## Lo que no incluye

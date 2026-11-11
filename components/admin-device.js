@@ -338,7 +338,7 @@
                 const verified = await window.HashcodAdmin.require({force: true});
                 renderButtonState(verified);
                 setStatus(verified
-                    ? 'CodeKey verificada. Administración habilitada durante 10 minutos.'
+                    ? 'CodeKey verificada. Administración habilitada durante 1 hora.'
                     : 'No se seleccionó una CodeKey.');
             } catch (error) {
                 renderButtonState(false);

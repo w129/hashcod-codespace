@@ -123,6 +123,10 @@ const enter = async (octet, device) => {
     assert.equal(open.status, 200, JSON.stringify(open.json)); assert.deepEqual([open.json.authenticated, open.json.via, open.json.dual], [true, 'dual', true]);
     session = jar(open.cookies);
     assert.equal((await status(net(2, session))).authenticated, true);
+    // the session lasts one hour: what the client is told and what the signed ticket itself carries
+    assert.equal(open.json.expiresIn, 3600);
+    const ticket = JSON.parse(Buffer.from(decodeURIComponent(open.cookies.find(c => c.includes('admin_ticket')).split('=')[1]).split('.')[0], 'base64url').toString());
+    assert(Math.abs(ticket.exp - (Date.now() / 1000 + 3600)) < 30 && ticket.via === 'dual', 'ticket: ' + JSON.stringify({ exp: ticket.exp - Math.floor(Date.now() / 1000), via: ticket.via }));
     assert.notEqual((await call(port, 'GET', '/api/admin/accounts', undefined, net(2, session))).status, 403, 'admin data opens with both proofs');
     await refused(good, 'replaying the accepted assertion');
     // (the half cookie is still inside its 3 minutes: these are judged on the assertion alone)

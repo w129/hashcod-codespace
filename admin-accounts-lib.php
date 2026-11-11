@@ -21,6 +21,8 @@ function adminAccountsAudit(string $action, string $uid, string $email): void {
     $line = json_encode(['at' => gmdate('c'), 'action' => $action, 'admin' => substr(hash('sha256', 'admin-audit|' . adminClientIp($_SERVER)), 0, 16),
         'uid' => $uid, 'email' => adminAccountsMaskEmail($email)], JSON_UNESCAPED_SLASHES);
     @file_put_contents($dir . '/admin-audit.log', $line . "\n", FILE_APPEND | LOCK_EX);
+    // also a link in the tamper-evident chain (admin-passkey-lib.php), shared by every replica
+    if (function_exists('adminAuditAppend')) adminAuditAppend('account:' . $action, ['uid' => $uid, 'email' => adminAccountsMaskEmail($email)]);
 }
 
 function adminAccountsValidId($id): bool {

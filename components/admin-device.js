@@ -187,6 +187,60 @@
         });
     }
 
+    // ---- second proof: a hardware-bound passkey (WebAuthn). Required after the key once a passkey is enrolled (admin-passkey-lib.php).
+    function b64uEncode(buffer) {
+        return btoa(String.fromCharCode.apply(null, new Uint8Array(buffer))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+    function b64uDecode(text) {
+        return Uint8Array.from(atob(String(text).replace(/-/g, '+').replace(/_/g, '/')), function (c) { return c.charCodeAt(0); });
+    }
+    async function passkeyAnswer() {
+        if (!window.PublicKeyCredential || !navigator.credentials) throw new Error('Este navegador no admite llaves de hardware (WebAuthn).');
+        const options = await request('passkey-challenge', {});
+        let credential;
+        try {
+            credential = await navigator.credentials.get({publicKey: {
+                challenge: b64uDecode(options.challenge), rpId: options.rpId, timeout: 120000, userVerification: 'required',
+                allowCredentials: (options.allowCredentials || []).map(function (id) { return {type: 'public-key', id: b64uDecode(id)}; })
+            }});
+        } catch (error) {
+            throw new Error(error && (error.name === 'NotAllowedError' || error.name === 'AbortError') ? 'No se usó la llave de hardware (se canceló o se agotó el tiempo).' : 'La llave de hardware no respondió.');
+        }
+        return request('passkey', {
+            token: options.token, id: b64uEncode(credential.rawId), clientDataJSON: b64uEncode(credential.response.clientDataJSON),
+            authenticatorData: b64uEncode(credential.response.authenticatorData), signature: b64uEncode(credential.response.signature)
+        });
+    }
+    // A button the owner presses: browsers want a fresh gesture before talking to the authenticator. Retries on the same half-session (3 minutes).
+    function passkeyStep() {
+        return new Promise(function (resolve, reject) {
+            const overlay = document.createElement('div');
+            overlay.id = 'hashcodAdminPasskey';
+            overlay.setAttribute('role', 'dialog'); overlay.setAttribute('aria-modal', 'true'); overlay.setAttribute('aria-labelledby', 'hashcodAdminPasskeyTitle');
+            overlay.style.cssText = 'position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;padding:16px;background:rgba(20,20,19,.55);font:15px/1.5 Inter,system-ui,sans-serif';
+            const card = document.createElement('div');
+            card.style.cssText = 'width:min(420px,100%);background:#fff;color:#141413;border-radius:16px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.3);display:grid;gap:12px';
+            const title = document.createElement('h2'); title.id = 'hashcodAdminPasskeyTitle'; title.textContent = 'Paso 2 de 2 · Llave de hardware'; title.style.cssText = 'margin:0;font-size:18px';
+            const text = document.createElement('p'); text.style.cssText = 'margin:0;color:#57534e';
+            text.textContent = 'Tu firma ML-DSA-87 fue aceptada. Ahora confirma con tu llave de hardware (huella, rostro, PIN o toque). Tienes 3 minutos.';
+            const msg = document.createElement('p'); msg.setAttribute('role', 'alert'); msg.style.cssText = 'margin:0;min-height:1.4em;color:#b91c1c;font-size:14px';
+            const row = document.createElement('div'); row.style.cssText = 'display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap';
+            const cancel = document.createElement('button'); cancel.type = 'button'; cancel.textContent = 'Cancelar';
+            const go = document.createElement('button'); go.type = 'button'; go.textContent = 'Usar mi llave de hardware';
+            [cancel, go].forEach(function (b) { b.style.cssText = 'min-height:44px;padding:0 18px;border-radius:10px;border:1px solid #141413;font-weight:600;cursor:pointer;background:#fff;color:#141413'; });
+            go.style.background = '#141413'; go.style.color = '#fff';
+            row.append(cancel, go); card.append(title, text, msg, row); overlay.append(card); document.body.append(overlay);
+            const close = function () { overlay.remove(); };
+            cancel.addEventListener('click', function () { close(); reject(new Error('Entrada de administrador cancelada.')); });
+            go.addEventListener('click', async function () {
+                go.disabled = true; msg.textContent = ''; go.textContent = 'Esperando tu llave…';
+                try { const result = await passkeyAnswer(); close(); resolve(result); }
+                catch (error) { msg.textContent = error.message || 'La llave no fue aceptada.'; go.disabled = false; go.textContent = 'Intentar de nuevo'; }
+            });
+            go.focus();
+        });
+    }
+
     async function verifyNotebook(file) {
         if (!file) throw new Error('Selecciona el archivo CodeKey para continuar.');
         if (!codeKeyFilenameAllowed(file.name)) throw new Error('El nombre del archivo CodeKey no coincide con el registrado.');
@@ -229,10 +283,23 @@
         document.documentElement.dataset.adminIp = status.ipAllowed ? 'allowed' : 'denied';
         if (!status.ipAllowed) throw new Error('Administración disponible únicamente desde la red autorizada.');
         if (!status.keyEntry) throw new Error('La entrada de administrador no está activada en este servidor.');
+        if (status.passkeyPending) {
+            setStatus('Clave ya verificada. Falta tu llave de hardware.');
+            const resumed = await passkeyStep();
+            setToolsState(true);
+            setStatus('Clave y llave de hardware verificadas. Acceso administrativo habilitado.');
+            clearTimeout(expiry);
+            if (resumed.expiresIn > 0) expiry = setTimeout(closeTools, resumed.expiresIn * 1000);
+            return true;
+        }
         setStatus('Firma el reto con tu clave de administrador.');
-        const result = await keyStep();
+        let result = await keyStep();
+        if (result && result.passkeyRequired) {
+            setStatus('Clave verificada. Falta tu llave de hardware.');
+            result = await passkeyStep();
+        }
         setToolsState(true);
-        setStatus('Clave verificada. Acceso administrativo habilitado.');
+        setStatus(result && result.via === 'dual' ? 'Clave y llave de hardware verificadas. Acceso administrativo habilitado.' : 'Clave verificada. Acceso administrativo habilitado.');
         clearTimeout(expiry);
         if (result.expiresIn > 0) expiry = setTimeout(closeTools, result.expiresIn * 1000);
         return true;

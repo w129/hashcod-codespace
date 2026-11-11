@@ -25,3 +25,15 @@ SI ALGO FALLA
   - Si pierdes mi-clave-secreta.txt: se crean claves nuevas y se cambia la variable en Railway.
 
 El programa solo firma textos que empiecen por HASHCOD-ADMIN-V1|, asi que esta clave no se puede usar para firmar otra cosa.
+
+RESPALDO DE LA CLAVE EN 3 PARTES (Shamir, 2 de 3)
+  4-partir-clave.bat   parte mi-clave-secreta.txt en parte-1.txt, parte-2.txt y parte-3.txt.
+                       Con 2 partes cualesquiera se recupera la clave. Con 1 sola no se obtiene NADA (ni un bit).
+                       Guarda cada parte en un lugar distinto: un USB, una hoja impresa, una caja fuerte.
+  5-reunir-clave.bat   pon 2 archivos parte-N.txt en esta carpeta y recrea mi-clave-secreta.txt.
+  No necesita internet ni librerias: solo Python.
+
+SEGUNDA PRUEBA: LLAVE DE HARDWARE
+  Dentro del admin > Seguridad > "Entradas de administrador" puedes registrar una llave de hardware (YubiKey, huella o
+  rostro del equipo, o el movil). Desde ese momento entrar pide las DOS cosas: esta firma y la llave. Registra dos llaves
+  (una de respaldo). Si pierdes todas, pon en Railway la variable HASHCOD_ADMIN_DUAL=off para volver a entrar solo con la firma.

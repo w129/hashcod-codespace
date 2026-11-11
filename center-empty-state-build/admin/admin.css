@@ -377,3 +377,53 @@ a.hadm-btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
 @media (max-width: 640px) { .hsec-add { grid-template-columns: 1fr; } .hsec-table [role=row] { grid-template-columns: 44px 1fr; } .hsec-table code { display: none; } .hsec-keys li { flex-wrap: wrap; } }
 .hadm-btn.hsec-primary { background: #141413; border-color: #141413; color: #fff; }
 .hadm-btn.hsec-primary:hover:not(:disabled) { background: #292524; }
+
+/* Negocio > Buscar solicitudes (SearchView.jsx). Search box, stage strip, passages with marks and reason chips, on the admin tokens. */
+.hadm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hadm-find-box { position: relative; display: flex; align-items: center; gap: 10px; min-height: 52px; margin-top: 14px; padding: 0 14px; border: 1px solid var(--hadm-line-2); border-radius: 14px; background: #fff; color: var(--hadm-ink-3); transition: border-color .15s, box-shadow .15s; }
+.hadm-find-box:focus-within { border-color: var(--hadm-brand); box-shadow: 0 0 0 3px #14141314; color: var(--hadm-ink); }
+.hadm-find-box svg { flex: none; }
+.hadm-app .hadm-find-box input { flex: 1; min-width: 0; height: 50px; padding: 0; border: 0; outline: 0; background: transparent; color: var(--hadm-ink); font: 500 15px/1.4 inherit; font-family: inherit; }
+.hadm-find-box input::placeholder { color: var(--hadm-ink-3); font-weight: 400; }
+.hadm-find-box input::-webkit-search-cancel-button { display: none; }
+.hadm-find-box kbd { flex: none; min-width: 24px; padding: 2px 7px; border: 1px solid var(--hadm-line-2); border-bottom-width: 2px; border-radius: 7px; background: #fafafa; color: var(--hadm-ink-3); font: 600 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; text-align: center; }
+.hadm-app .hadm-find-clear { flex: none; min-height: 32px; padding: 0 10px; border: 0; border-radius: 8px; background: #f1f1f1; color: var(--hadm-ink-2); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.hadm-find-clear:hover { background: #e8e8e8; }
+.hadm-find-box[data-busy="true"]::after { content: ''; position: absolute; inset: auto 14px -1px 14px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--hadm-brand), transparent); background-size: 40% 100%; background-repeat: no-repeat; animation: hadm-find-run 1s linear infinite; }
+@keyframes hadm-find-run { from { background-position: -40% 0; } to { background-position: 140% 0; } }
+.hadm-app .hadm-find-open { margin-left: auto; }
+.hadm-find-stages { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 10px 0 0; padding: 0; list-style: none; color: var(--hadm-ink-3); font-size: 12px; }
+.hadm-find-stages li { display: inline-flex; align-items: center; gap: 6px; }
+.hadm-find-stages i { width: 7px; height: 7px; border-radius: 999px; border: 1.5px solid var(--hadm-ink-3); }
+.hadm-find-stages li[data-on="true"] { color: var(--hadm-ink); font-weight: 500; }
+.hadm-find-stages li[data-on="true"] i { border-color: #1d7a46; background: #1d7a46; }
+.hadm-find-note { margin-top: 10px; padding: 8px 12px; border: 1px solid var(--hadm-line); border-radius: 10px; background: #fafafa; }
+.hadm-find-caption { margin: 14px 0 0; color: var(--hadm-ink-3); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.hadm-find-list { margin-top: 10px; }
+.hadm-find-list[aria-busy="true"] { opacity: .6; transition: opacity .15s; }
+.hadm-find-item { align-items: flex-start; }
+.hadm-find-item .hadm-acct-main { flex: 1; min-width: 0; display: grid; gap: 4px; }
+.hadm-find-item .hadm-acct-email { white-space: normal; overflow-wrap: anywhere; }
+.hadm-find-rank { font-size: 12px; font-variant-numeric: tabular-nums; }
+.hadm-find-item[data-kind="ai"] .hadm-find-rank { color: #5b3fd6; background: #f4f1ff; border-color: #e2dcfb; }
+.hadm-find-item[data-kind="constancia"] .hadm-find-rank { color: #1d7a46; background: #edf8f1; border-color: #cfe9d9; }
+.hadm-find-item[data-kind="report"] .hadm-find-rank { color: #b42318; background: #fff6f4; border-color: #f6dcd6; }
+.hadm-find-item[data-kind="file"] .hadm-find-rank { color: #3565ad; background: #f2f6ff; border-color: #dde7fb; }
+.hadm-find-passage { margin: 2px 0 0; color: var(--hadm-ink-2); font-size: 13.5px; line-height: 1.55; overflow-wrap: anywhere; }
+.hadm-find-field { margin-right: 8px; color: var(--hadm-ink-3); font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.hadm-find-passage mark { padding: 0 2px; border-radius: 4px; background: #fff1b8; color: var(--hadm-ink); font-weight: 600; }
+.hadm-find-why { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.hadm-find-chip { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; padding: 2px 8px; border: 1px solid var(--hadm-line-2); border-radius: 999px; background: #fff; color: var(--hadm-ink-2); font-size: 11.5px; overflow-wrap: anywhere; }
+.hadm-find-chip svg { flex: none; color: var(--hadm-ink-3); }
+.hadm-find-chip[data-type="graph"] { border-color: #e2dcfb; background: #f8f6ff; color: #4a33b0; }
+.hadm-find-chip[data-type="graph"] svg { color: #5b3fd6; }
+.hadm-find-stale { margin-left: 4px; background: #fff3e0 !important; color: #9a5300 !important; }
+.hadm-app a.hadm-find-go { flex: none; min-height: 36px; padding: 0 12px; font-size: 12.5px; white-space: nowrap; }
+.hadm-find-examples { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 12px; }
+@media (max-width: 600px) {
+  .hadm-app .hadm-find-open { margin-left: 0; }
+  .hadm-app a.hadm-find-go { width: 100%; min-height: 44px; }
+  .hadm-find-box kbd { display: none; }
+  .hadm-app .hadm-find-clear { min-height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) { .hadm-find-box, .hadm-find-list[aria-busy="true"] { transition: none; } .hadm-find-box[data-busy="true"]::after { animation: none; background-size: 100% 100%; } }

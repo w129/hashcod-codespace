@@ -62,7 +62,7 @@ const same = { Host: 'hashcodcodespace.dev', 'Sec-Fetch-Site': 'same-origin', 'X
 const aiFile = path.join(require('node:os').tmpdir(), 'hashcod-ai-requests-' + process.pid + '.json');
 function startPhp(port, extra) {
   const env = { ...process.env, HASHCOD_ADMIN_PUBKEY_B64: owner.public_key_b64, L8_AUTH_PEPPER: 'p'.repeat(40), RENDER: 'true', L8_ACCESS_GATE_COOKIE_SECRET: SECRET, HASHCOD_AI_REQUESTS_FILE: aiFile, ADMIN_SEARCH_PYTHON: '/nonexistent/python', ADMIN_SEARCH_SOCKET: aiFile + '.sock', ...extra };   // no local models here: the search answers with words + relations
-  delete env.SUPABASE_URL; delete env.SUPABASE_SECRET_KEY; delete env.OPENROUTER_API_KEY;   // no language-model key here: the answer button says so
+  delete env.SUPABASE_URL; delete env.SUPABASE_SECRET_KEY; delete env.OPENROUTER_API_KEY; delete env.ADMIN_SEARCH_LLM;   // no local language model in this server (ADMIN_SEARCH_PYTHON below): the answer button says so
   return spawn('php', ['-S', `127.0.0.1:${port}`, 'router.php'], { cwd: root, env, stdio: 'ignore' });
 }
 async function enter(port) {
@@ -139,7 +139,7 @@ async function enter(port) {
     for (const [label, width, height, upstream, upstreamCookie] of [['desktop', 1440, 900, port, cookie], ['phone', 390, 844, port, cookie], ['down', 1280, 800, downPort, downCookie]]) {
       const ctx = await browser.newContext({ viewport: { width, height } });
       const page = await ctx.newPage();
-      let fakeLlm = null;
+      let fakeLlm = null, polls = 0;
       page.on('console', m => { if (m.type() === 'error' && !(label === 'down' && /503/.test(m.text())) && !/status of (403|409)/.test(m.text())) problems.push(label + ': ' + m.text()); });   // 403s come from the refused-key check in Suscripciones, which is meant to fail
       page.on('pageerror', e => problems.push(label + ' pageerror: ' + e.message));
       // Chromium refuses __Host- cookies on plain http: the document and the stats call are forwarded server-side WITH the admin ticket, headers (CSP) intact
@@ -150,8 +150,12 @@ async function enter(port) {
       await page.route('**/api/admin/**', async route => {
         const req = route.request(), u = new URL(req.url());
         const body = req.method() === 'POST' ? JSON.parse(req.postData() || '{}') : undefined;
-        // the language model is an outside service: for the answer panel the page gets a canned reply shaped like the server's (the chain itself is covered by tests/security/test-admin-search-answer.php)
-        if (fakeLlm && u.pathname === '/api/admin/search-answer') return route.fulfill({ status: 200, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ok: true, answer: 'Tres agentes pidieron <b>acceso</b> al editor [1][2].', citations: { 1: fakeLlm[0], 2: fakeLlm[1] }, grounded: true, model: 'prueba/modelo', masked: 3 }) });
+        // this server has no local language model: for the answer panel the page gets a canned job shaped like the server's (the chain itself is covered by tests/security/test-admin-search-answer.php)
+        if (fakeLlm && u.pathname === '/api/admin/search-answer') {   // start → a job id; then its state: running once, then the finished answer
+          if (!body.job) { polls = 0; return route.fulfill({ status: 202, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ok: true, job: 'asa_' + 'a'.repeat(24), status: 'running', local: true }) }); }
+          if (polls++ === 0) return route.fulfill({ status: 200, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ok: true, status: 'running', seconds: 1 }) });
+          return route.fulfill({ status: 200, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ok: true, status: 'done', answer: 'Tres agentes pidieron <b>acceso</b> al editor [1][2].', citations: { 1: fakeLlm[0], 2: fakeLlm[1] }, grounded: true, found: true, dropped: 1, local: true, model: 'modelo-local', masked: 0 }) });
+        }
         const r = await call(upstream, req.method(), u.pathname, body, { ...same, Cookie: upstreamCookie + '; ' + consentCookie, 'Content-Type': 'application/json', ...(body ? { Origin: 'https://hashcodcodespace.dev' } : {}) });
         if (fakeLlm && u.pathname === '/api/admin/search') { const d = JSON.parse(r.text); d.llm = true; fakeLlm = d.results.slice(0, 2).map(x => x.id); return route.fulfill({ status: r.status, headers: { 'content-type': 'application/json' }, body: JSON.stringify(d) }); }
         await route.fulfill({ status: r.status, headers: { 'content-type': 'application/json' }, body: r.text });
@@ -345,8 +349,8 @@ async function enter(port) {
       await page.locator('.hadm-find-passage mark').first().waitFor({ timeout: 15000 });
       // related words (the step before the prompt) come with the results; without a language-model key the answer button says why it is off
       await page.locator('[data-testid="search-related"] .hadm-find-word').first().waitFor();
-      assert.equal(await page.getByRole('button', { name: 'Responder con IA' }).isDisabled(), true, 'no key: the answer button is off');
-      await page.getByText(/no tiene configurada la clave del modelo de lenguaje/).waitFor();
+      assert.equal(await page.getByRole('button', { name: 'Responder con IA' }).isDisabled(), true, 'no local model: the answer button is off');
+      await page.getByText(/no tiene instalado el modelo de lenguaje local/).waitFor();
       const direct = await call(port, 'POST', '/api/admin/search-answer', { q: 'editor' }, { ...same, Cookie: cookie + '; ' + consentCookie, 'Content-Type': 'application/json', Origin: 'https://hashcodcodespace.dev' });
       assert.equal(direct.status, 503, 'and the server refuses to answer without it: ' + direct.text.slice(0, 120));
       assert.equal((await call(port, 'POST', '/api/admin/search-answer', { q: 'editor' }, { ...same, 'Content-Type': 'application/json', Origin: 'https://hashcodcodespace.dev' })).status, 403, 'closed without the admin ticket');
@@ -363,7 +367,8 @@ async function enter(port) {
       assert.equal(await page.locator('.hadm-find-cite').count(), 2, 'citations confirmed by the server are buttons');
       await page.locator('.hadm-find-cite').first().click();
       await page.locator('[data-testid="search-result"][data-cited="true"]').waitFor();
-      await page.getByText(/3 datos personales se ocultaron/).waitFor();
+      await page.getByText(/modelo de lenguaje local \(modelo-local\)/).waitFor();
+      await page.getByText('1 frase sin respaldo quitada').waitFor();
       if (shots) await page.screenshot({ path: path.join(shots, `admin-buscar-respuesta-${label}.png`), fullPage: true });
       fakeLlm = null;
       const findOverflow = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);

@@ -173,6 +173,14 @@ RUN python3 -m venv /opt/rag-py \
     && mkdir -p /opt/rag-models \
     && (ADMIN_SEARCH_MODELS=/opt/rag-models /opt/rag-py/bin/python /tmp/admin_search_engine.py download \
         || echo "[admin-search] WARNING: models not downloaded; the search will run without them") \
+    && chown -R l8user:l8group /opt/rag-py /opt/rag-models
+# «Responder con IA» without any outside service: llama.cpp (prebuilt CPU wheel: the image has no compiler) and
+# LiquidAI/LFM2-1.2B-RAG (GGUF Q4, 731 MB; LFM Open License v1.0), a small model trained to answer from given documents.
+# It runs in its own process for one answer (about 800 MB while it writes, nothing afterwards). If the wheel or the model cannot
+# be fetched the build goes on: the button then says the local model is not installed.
+RUN (/opt/rag-py/bin/pip install --no-cache-dir --only-binary=:all: --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu llama-cpp-python==0.3.19 \
+        && ADMIN_SEARCH_MODELS=/opt/rag-models /opt/rag-py/bin/python /tmp/admin_search_engine.py download-llm \
+        || echo "[admin-search] WARNING: local language model not installed; answers will be unavailable") \
     && chown -R l8user:l8group /opt/rag-py /opt/rag-models \
     && rm -f /tmp/admin_search_engine.py
 

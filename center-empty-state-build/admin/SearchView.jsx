@@ -64,14 +64,25 @@ export default function SearchView() {
   const asking = useRef(null);
   // a new question (or filter) makes the previous answer stale: it is removed, never shown next to other results
   useEffect(() => { asking.current?.abort(); setAnswer({ status: 'idle', data: null, error: '', q: '' }); }, [q, kinds, open]);
+  // The answer is written by a detached process on the server (several seconds): start it, then ask for its state until it ends.
   const ask = async () => {
     asking.current?.abort();
     const controller = new AbortController(); asking.current = controller;
     setAnswer({ status: 'loading', data: null, error: '', q });
+    const call = async body => {
+      const response = await fetch('/api/admin/search-answer', { method: 'POST', credentials: 'same-origin', cache: 'no-store', signal: controller.signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      if (response.status === 403) { window.location.assign('/'); throw Object.assign(new Error('403'), { name: 'AbortError' }); }
+      return response.json().catch(() => ({}));
+    };
     try {
-      const response = await fetch('/api/admin/search-answer', { method: 'POST', credentials: 'same-origin', cache: 'no-store', signal: controller.signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q, kinds, open }) });
-      if (response.status === 403) { window.location.assign('/'); return; }
-      const data = await response.json().catch(() => ({}));
+      let data = await call({ q, kinds, open });
+      if (!data.ok || !data.job) throw new Error(data.error || 'No se pudo generar la respuesta.');
+      const job = data.job, started = Date.now();
+      do {
+        await new Promise((resolve, reject) => { const id = setTimeout(resolve, 1200); controller.signal.addEventListener('abort', () => { clearTimeout(id); reject(Object.assign(new Error('abort'), { name: 'AbortError' })); }, { once: true }); });
+        data = await call({ job });
+      } while (data.status === 'running' && Date.now() - started < 300000);
+      if (data.status === 'running') throw new Error('La respuesta está tardando demasiado. Inténtalo de nuevo.');
       if (!data.ok) throw new Error(data.error || 'No se pudo generar la respuesta.');
       setAnswer({ status: 'ok', data, error: '', q });
     } catch (e) { if (e.name !== 'AbortError') setAnswer({ status: 'error', data: null, error: e.message || 'No se pudo generar la respuesta.', q }); }
@@ -139,15 +150,15 @@ export default function SearchView() {
       {data && asked && results.length > 0 && <div className="hadm-find-answer" data-status={answer.status} data-testid="search-answer">
         {answer.status === 'idle' && <div className="hadm-find-ask">
           <button type="button" className="hadm-btn hsec-primary" disabled={!data.llm} onClick={ask}><SparkIcon />Responder con IA</button>
-          <p className="hadm-note">{data.llm ? 'Usa las solicitudes encontradas y las palabras relacionadas para redactar una respuesta con citas. El modelo es externo: los correos, teléfonos y direcciones se ocultan antes de enviarle nada.'
-            : 'Este servidor no tiene configurada la clave del modelo de lenguaje (OPENROUTER_API_KEY). La búsqueda y las palabras relacionadas sí funcionan.'}</p>
+          <p className="hadm-note">{data.llm ? 'Un modelo de lenguaje dentro de este servidor redacta una respuesta con las solicitudes encontradas y las palabras relacionadas. Nada sale del servidor; tarda unos segundos.'
+            : 'Este servidor no tiene instalado el modelo de lenguaje local. La búsqueda y las palabras relacionadas sí funcionan.'}</p>
         </div>}
         {answer.status === 'loading' && <div className="hadm-find-thinking" role="status"><span className="hadm-find-steps"><i data-done="true">Pregunta</i><i data-done="true">Recuperación</i><i data-done="true">Palabras relacionadas</i><i data-done="true">Prompt</i><i>Generación</i></span><span className="hadm-find-lines" aria-hidden="true"><b /><b /><b /></span><span className="hadm-sr">Generando la respuesta…</span></div>}
         {answer.status === 'error' && <p className="hadm-error-text" role="alert">{answer.error} <button type="button" className="hadm-link" onClick={ask}>Reintentar</button></p>}
         {answer.status === 'ok' && <>
-          <p className="hadm-find-answer-head"><SparkIcon /><b>Respuesta</b>{!answer.data.grounded && <span className="hadm-tag hadm-find-stale">Sin citas: compruébala</span>}</p>
+          <p className="hadm-find-answer-head"><SparkIcon /><b>Respuesta</b>{answer.data.dropped > 0 && <span className="hadm-tag hadm-find-stale" title="Frases que el modelo escribió y que las solicitudes citadas no respaldan">{answer.data.dropped === 1 ? '1 frase sin respaldo quitada' : `${answer.data.dropped} frases sin respaldo quitadas`}</span>}</p>
           <AnswerText text={answer.data.answer} citations={answer.data.citations} results={results} />
-          <p className="hadm-note">Redactada por un modelo de lenguaje{answer.data.model ? ` (${answer.data.model})` : ''} solo con las solicitudes de abajo{answer.data.masked > 0 ? `; ${answer.data.masked} ${answer.data.masked === 1 ? 'dato personal se ocultó' : 'datos personales se ocultaron'} antes de enviarlas` : ''}. Puede equivocarse: las fuentes mandan.</p>
+          <p className="hadm-note">{answer.data.found === false ? 'El modelo no encontró la respuesta en las solicitudes recuperadas. Míralas abajo o pregunta de otra forma. ' : ''}Redactada por un modelo de lenguaje {answer.data.local === false ? 'externo' : 'local'}{answer.data.model ? ` (${answer.data.model})` : ''} solo con las solicitudes de abajo; cada frase se comprobó contra la solicitud que cita{answer.data.masked > 0 ? `, y ${answer.data.masked} ${answer.data.masked === 1 ? 'dato personal se ocultó' : 'datos personales se ocultaron'} antes de enviarlas` : ''}. Puede equivocarse: las fuentes mandan.</p>
         </>}
       </div>}
       {data?.models === 'loading' && <p className="hadm-note hadm-find-note" role="status">Los modelos locales se están cargando (unos segundos). Mientras tanto se busca por palabras y relaciones; esta página vuelve a preguntar sola.</p>}

@@ -25,7 +25,7 @@ function constanciaDbUrl(): string {
 
 function constanciaIsPg(PDO $pdo): bool { return $pdo->getAttribute(PDO::ATTR_DRIVER_NAME) === 'pgsql'; }
 
-/** @return array{dsn:string,user:string,pass:string} */
+/** @return array{dsn:string,user:string,pass:string,schema:string} */
 function constanciaPgParse(string $url): array {
     $p = parse_url($url);
     if (!is_array($p) || !in_array($p['scheme'] ?? '', ['postgres', 'postgresql'], true) || empty($p['host']) || empty($p['path']) || trim($p['path'], '/') === '') {
@@ -33,8 +33,20 @@ function constanciaPgParse(string $url): array {
     }
     parse_str((string)($p['query'] ?? ''), $q);
     $sslmode = isset($q['sslmode']) && in_array($q['sslmode'], ['disable', 'allow', 'prefer', 'require', 'verify-ca', 'verify-full'], true) ? $q['sslmode'] : 'prefer';
-    $dsn = 'pgsql:host=' . $p['host'] . ';port=' . (int)($p['port'] ?? 5432) . ';dbname=' . rawurldecode(trim($p['path'], '/')) . ';sslmode=' . $sslmode . ';connect_timeout=5';
-    return ['dsn' => $dsn, 'user' => isset($p['user']) ? rawurldecode($p['user']) : '', 'pass' => isset($p['pass']) ? rawurldecode($p['pass']) : ''];
+    $port = (int)($p['port'] ?? 5432);
+    $host = strtolower((string)$p['host']);
+    $supabase = (bool)preg_match('/(^|\.)(supabase\.co|supabase\.com)$/', $host);
+    // Supabase's transaction pooler (port 6543) drops session state: the advisory locks and prepared statements this ledger relies on
+    // need a whole session. Its session pooler (port 5432 on *.pooler.supabase.com) or the direct connection work.
+    if ($supabase && $port === 6543) throw new RuntimeException('seal_db_use_session_pooler');
+    // Schema: ?schema=name. On Supabase the default is a private schema, because Supabase publishes the «public» schema through its
+    // REST API with the anonymous key the web pages carry: the platform's tables must never land there.
+    $schema = isset($q['schema']) && is_string($q['schema']) ? $q['schema'] : ($supabase ? 'hashcod_private' : '');
+    if ($schema !== '' && !preg_match('/^[a-z_][a-z0-9_]{0,62}$/', $schema)) throw new RuntimeException('seal_db_schema_invalid');
+    if ($supabase && $schema === 'public') throw new RuntimeException('seal_db_public_schema_refused');
+    if ($supabase && $sslmode === 'prefer') $sslmode = 'require';
+    $dsn = 'pgsql:host=' . $p['host'] . ';port=' . $port . ';dbname=' . rawurldecode(trim($p['path'], '/')) . ';sslmode=' . $sslmode . ';connect_timeout=5';
+    return ['dsn' => $dsn, 'user' => isset($p['user']) ? rawurldecode($p['user']) : '', 'pass' => isset($p['pass']) ? rawurldecode($p['pass']) : '', 'schema' => $schema];
 }
 
 function constanciaOpenPg(string $url): PDO {
@@ -43,8 +55,32 @@ function constanciaOpenPg(string $url): PDO {
     $pdo = new PDO($c['dsn'], $c['user'], $c['pass'], [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
         PDO::ATTR_EMULATE_PREPARES => false, PDO::ATTR_STRINGIFY_FETCHES => false]);
     $pdo->exec("SET lock_timeout = '20s'; SET statement_timeout = '60s'; SET TIME ZONE 'UTC'");
+    if ($c['schema'] !== '') constanciaUsePrivateSchema($pdo, $c['schema']);
     constanciaEnsureSchemaPg($pdo);
     return $pdo;
+}
+
+/**
+ * Every table of the platform lives in $schema. Supabase's API roles (anon, authenticated) get no access to it at all, so even a
+ * later change to what the REST API exposes cannot reach the data.
+ */
+function constanciaUsePrivateSchema(PDO $pdo, string $schema): void {
+    $quoted = '"' . $schema . '"';
+    // fast path (every request): the schema exists, only the search path is set
+    $st = $pdo->prepare('SELECT 1 FROM pg_namespace WHERE nspname = ?'); $st->execute([$schema]);
+    if ($st->fetchColumn() === false) {
+        // created once, under the same lock as the tables: concurrent CREATE SCHEMA IF NOT EXISTS can collide in the catalog
+        $pdo->exec('SELECT pg_advisory_lock(' . CONSTANCIA_PG_DDL_LOCK . ')');
+        try {
+            $pdo->exec("CREATE SCHEMA IF NOT EXISTS $quoted");
+            $pdo->exec("REVOKE ALL ON SCHEMA $quoted FROM PUBLIC");
+            foreach ($pdo->query("SELECT rolname FROM pg_roles WHERE rolname IN ('anon', 'authenticated')")->fetchAll(PDO::FETCH_COLUMN) as $role) {
+                $pdo->exec("REVOKE ALL ON SCHEMA $quoted FROM \"$role\"");
+                $pdo->exec("ALTER DEFAULT PRIVILEGES IN SCHEMA $quoted REVOKE ALL ON TABLES FROM \"$role\"");
+            }
+        } finally { $pdo->exec('SELECT pg_advisory_unlock(' . CONSTANCIA_PG_DDL_LOCK . ')'); }
+    }
+    $pdo->exec("SET search_path TO $quoted");
 }
 
 function constanciaEnsureSchemaPg(PDO $pdo): void {

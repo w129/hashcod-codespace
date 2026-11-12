@@ -77,6 +77,24 @@ else
 fi
 echo "[l8] public PORT=${PORT}"
 
+# Database move (scripts/db-move.php, docs/DATABASE_MOVE.md): with HASHCOD_DB_MOVE_FROM (the old database: a postgres:// URL, or
+# «sqlite») and HASHCOD_SEAL_DATABASE_URL (the new one), everything is copied and verified BEFORE PHP starts. Already moved: no-op.
+# If the move fails, this start keeps using the old database, so nothing is lost and the platform stays up.
+if [ -n "${HASHCOD_DB_MOVE_FROM:-}" ] && [ -n "${HASHCOD_SEAL_DATABASE_URL:-}" ] && [ -f /var/www/html/scripts/db-move.php ]; then
+  echo "[l8] database move: checking"
+  if [ "$(id -u)" = "0" ]; then move_cmd="gosu l8user php"; else move_cmd="php"; fi
+  if timeout 900 $move_cmd /var/www/html/scripts/db-move.php --from-env; then
+    echo "[l8] database move: using the new database"
+    ( sleep 300; $move_cmd /var/www/html/scripts/db-move.php --from-env --verify ) 2>&1 | sed 's/^/[l8] /' &
+  else
+    echo "[l8] database move FAILED: this start keeps using the old database"
+    case "$HASHCOD_DB_MOVE_FROM" in
+      postgres://*|postgresql://*) export HASHCOD_SEAL_DATABASE_URL="$HASHCOD_DB_MOVE_FROM" ;;
+      *) unset HASHCOD_SEAL_DATABASE_URL ;;
+    esac
+  fi
+fi
+
 # El backend PHP es obligatorio. Arráncalo siempre antes del proceso principal,
 # independientemente de cómo el PaaS reemplace el CMD de una imagen preconstruida.
 if [ "${HASHCOD_SKIP_PHP_ROUTER:-0}" != "1" ] && [ -f /var/www/html/router.php ]; then

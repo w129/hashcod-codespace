@@ -14,7 +14,7 @@ require_once $root . '/constancia-lib.php';
 require_once $root . '/constancia.php';
 $failed = 0;
 function check(bool $ok, string $name): void { global $failed; echo ($ok ? '  [PASS] ' : '  [FAIL] ') . $name . "\n"; if (!$ok) $failed++; }
-function resetPg(string $url): void { $c = constanciaPgParse($url); (new PDO($c['dsn'], $c['user'], $c['pass'], [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]))->exec('DROP SCHEMA public CASCADE; CREATE SCHEMA public;'); }
+function resetPg(string $url): void { $c = constanciaPgParse($url); (new PDO($c['dsn'], $c['user'], $c['pass'], [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]))->exec('DROP SCHEMA public CASCADE; CREATE SCHEMA public;' . ($c['schema'] !== '' && $c['schema'] !== 'public' ? ' DROP SCHEMA IF EXISTS "' . $c['schema'] . '" CASCADE;' : '')); }   // with ?schema= (private schema, e.g. Supabase) that one is emptied too
 resetPg($pgUrl);
 
 // --- local TSA + full seal

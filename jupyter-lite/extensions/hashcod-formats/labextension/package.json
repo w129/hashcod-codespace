@@ -1,0 +1,39 @@
+{
+  "name": "@hashcod/jupyter-formats",
+  "version": "1.0.0",
+  "private": true,
+  "description": "YAML, CoffeeScript y Java en el lanzador de Jupyter de Hashcod Codespace, con sus iconos originales",
+  "license": "MIT",
+  "main": "lib/index.js",
+  "files": [
+    "lib/**/*.js",
+    "style/*.svg"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && jupyter labextension build ."
+  },
+  "dependencies": {
+    "@jupyterlab/application": "4.5.7",
+    "@jupyterlab/apputils": "4.5.7",
+    "@jupyterlab/filebrowser": "4.5.7",
+    "@jupyterlab/launcher": "4.5.7",
+    "@jupyterlab/ui-components": "4.5.7"
+  },
+  "devDependencies": {
+    "@jupyterlab/builder": "4.5.7",
+    "typescript": "~5.7.3"
+  },
+  "jupyterlab": {
+    "extension": true,
+    "outputDir": "labextension",
+    "_build": {
+      "load": "static/remoteEntry.6f66cfb78e7b1a6e83a4.js",
+      "extension": "./extension"
+    }
+  },
+  "overrides": {
+    "@jupyterlab/apputils": "4.5.7",
+    "@jupyterlab/ui-components": "4.5.7",
+    "webpack": "5.98.0"
+  }
+}

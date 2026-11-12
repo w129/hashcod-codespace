@@ -5,7 +5,7 @@ import { Debouncer } from '@lumino/polling';
 import { icons } from '../../launcher/registerIcons';
 import type { CompletionResult, Hover, SymbolInfo } from '../../shared/types';
 import { ToolPanel, badge, button, clear, emptyState, errorState, h, loadingState } from '../../shared/ui';
-import { activeGoEditor, analysisRequest, byteToIndex, indexToByte, reveal, type ToolContext } from '../../shared/workspace';
+import { activeGoEditor, noGoMessage, analysisRequest, byteToIndex, indexToByte, reveal, type ToolContext } from '../../shared/workspace';
 import { plainSnippet } from './provider';
 
 export class CompletionPanel extends ToolPanel {
@@ -47,7 +47,7 @@ export class CompletionPanel extends ToolPanel {
   async update(): Promise<void> {
     const ed = activeGoEditor(this.ctx);
     if (!ed) {
-      clear(this.body, emptyState('Abre un archivo .go', 'Smart Completion trabaja sobre el editor de Go que tengas abierto. Crea uno con Go File Creator o abre uno del explorador.'));
+      clear(this.body, emptyState('Necesitas un archivo Go', noGoMessage(this.ctx), button('Crear un archivo Go', () => void this.ctx.app.commands.execute('godev:file-creator'), { kind: 'primary' })));
       this.setStatus('sin archivo Go');
       return;
     }

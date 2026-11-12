@@ -59,6 +59,9 @@ const shots = process.env.JUPYTER_SHOT_DIR || os.tmpdir();
     assert.match(csp, /frame-ancestors 'self'/);
     assert.equal((await get(base + '/jupyter/%2e%2e/router.php', withPeriod)).status, 404, 'nothing outside its folder');
     assert.equal((await get(base + '/jupyter/files/Bienvenido.ipynb', withPeriod)).headers.get('content-type'), 'application/json; charset=utf-8');
+    assert.equal((await get(base + '/jupyter/files/plantilla.yaml', withPeriod)).status, 200, 'the YAML starter file opens (the .yaml deny rule does not apply to /jupyter/files/)');
+    assert.equal((await get(base + '/config.yaml', withPeriod)).status, 404, 'while .yaml elsewhere stays hidden');
+    assert.equal((await get(base + '/jupyter/files/%2e%2e/%2e%2e/docker-entrypoint.sh', withPeriod)).status, 404, 'and nothing escapes the folder');
     // the configuration that lists the extensions must never be served from an old cache (a deploy was invisible for an hour)
     r = await get(base + '/jupyter/jupyter-lite.json', withPeriod);
     assert.equal(r.headers.get('cache-control'), 'no-cache', 'jupyter-lite.json is always revalidated');

@@ -9,7 +9,7 @@ import { notifyError, notifySuccess, logDiagnostic } from '../../shared/notifica
 import type { RefactorResult } from '../../shared/types';
 import { EngineError } from '../../shared/apiClient';
 import { ToolPanel, badge, button, clear, confirm, diffView, emptyState, field, form, h, input, loadingState } from '../../shared/ui';
-import { activeGoEditor, analysisRequest, ensureDir, indexToByte, join, readText, writeText, type ToolContext } from '../../shared/workspace';
+import { activeGoEditor, noGoMessage, analysisRequest, ensureDir, indexToByte, join, readText, writeText, type ToolContext } from '../../shared/workspace';
 
 const BACKUPS = '.godev-backups';
 
@@ -31,16 +31,24 @@ export class RefactorPanel extends ToolPanel {
     this.toolbar.append(button('Cambiar firma / mover', () => undefined, { disabled: true, title: 'No disponible: necesita gopls, que no funciona en el navegador' }));
     this.body.append(this.preview, this.backups);
     this.idle();
+    ctx.editors.currentChanged.connect(() => { if (!this.preview.querySelector('.godev-diff, .godev-loading')) this.idle(); });
     void this.listBackups();
   }
 
+  private noGo(): void {
+    clear(this.preview, emptyState('Necesitas un archivo Go', noGoMessage(this.ctx),
+      button('Crear un archivo Go', () => void this.ctx.app.commands.execute('godev:file-creator'), { kind: 'primary' })));
+  }
+
   private idle(): void {
-    clear(this.preview, emptyState('Elige una refactorización', 'Coloca el cursor (o selecciona) en un archivo .go y pulsa una acción. Verás el cambio aquí antes de aplicarlo.'));
+    const ed = activeGoEditor(this.ctx);
+    if (!ed) { this.noGo(); return; }
+    clear(this.preview, emptyState('Elige una refactorización', `Trabajando en ${ed.path}. Coloca el cursor (o selecciona) y pulsa una acción: verás el cambio aquí antes de aplicarlo.`));
   }
 
   private editorState(): { path: string; text: string; start: number; end: number; word: string } | null {
     const ed = activeGoEditor(this.ctx);
-    if (!ed) { notifyError('Smart Refactor', 'abre un archivo .go primero'); return null; }
+    if (!ed) { this.noGo(); return null; }
     const text = ed.editor.model.sharedModel.getSource();
     const sel = ed.editor.getSelection();
     const a = ed.editor.getOffsetAt(sel.start), b = ed.editor.getOffsetAt(sel.end);

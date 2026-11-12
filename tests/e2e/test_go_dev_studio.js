@@ -81,6 +81,19 @@ const step = (s) => process.env.GODEV_DEBUG && console.log('·', s);
     const editorText = async () => page.locator('.jp-FileEditor:visible .cm-content').evaluate(el => el.cmView ? el.cmView.view.state.doc.toString() : [...el.querySelectorAll('.cm-line')].map(l => l.textContent).join('\n'));
     const listing = async () => (await page.locator('.jp-DirListing-itemText').allInnerTexts()).map(s => s.trim());
 
+    step('no Go file open: the tools explain it instead of failing');
+    await page.locator('.jp-DirListing-item:has-text("plantilla.yaml")').dblclick();
+    await page.locator('.lm-TabBar-tab:has-text("plantilla.yaml")').waitFor({ timeout: 30000 });
+    await tool('refactor');
+    const refNoGo = page.locator('#godev-refactor');
+    await refNoGo.locator('button:has-text("Renombrar")').click();
+    await refNoGo.locator('.godev-empty:has-text("El archivo activo es plantilla.yaml")').waitFor({ timeout: 30000 });
+    assert.equal(await refNoGo.locator('button:has-text("Crear un archivo Go")').count(), 1, 'offers to create one');
+    assert.equal(await page.locator('.jp-toast-error, .Toastify__toast--error').count(), 0, 'no red error');
+    await refNoGo.screenshot({ path: path.join(shots, 'godev-nogo.png') });
+    await page.locator('.lm-TabBar-tab:has-text("plantilla.yaml") .lm-TabBar-tabCloseIcon').click();
+    await page.locator('.lm-TabBar-tab:has-text("plantilla.yaml")').waitFor({ state: 'detached' });
+
     step('Go File Creator: a whole project');
     await tool('file-creator');
     await dialog.waitFor({ timeout: 60000 });
@@ -137,6 +150,7 @@ const step = (s) => process.env.GODEV_DEBUG && console.log('·', s);
     const comp = page.locator('#godev-completion');
     await page.locator('.lm-TabBar-tab:has-text("main.go")').first().click();
     await setCursor(txt.indexOf('Saludar("') + 'Saludar("'.length);
+    await tool('completion'); // the editor may share a tab area with the panel: bring the panel back to the front
     await comp.locator('.godev-signature').waitFor({ timeout: 60000 });
     assert.match(await comp.locator('.godev-signature').innerText(), /Saludar\(nombre string\) string/, 'signature with parameter names');
     assert.match(await comp.innerText(), /Saludar devuelve un saludo/, 'with its documentation');

@@ -29,11 +29,28 @@ const SKIP_DIRS = new Set(['node_modules', '.git', '.ipynb_checkpoints', '.godev
 export function dirOf(path: string): string { const d = PathExt.dirname(path); return d === '.' ? '' : d; }
 export function join(dir: string, name: string): string { return dir ? `${dir}/${name}` : name; }
 
-/** The Go editor the user worked in last (the tracker keeps it while a tool panel has the focus). */
+let lastGo: IDocumentWidget<FileEditor> | null = null;
+
+/** Remembers the last .go editor the user was in, so a tool still works when another kind of file is focused. */
+export function watchGoEditors(ctx: ToolContext): void {
+  const note = () => { const w = ctx.editors.currentWidget; if (w && w.context.path.endsWith('.go')) lastGo = w; };
+  ctx.editors.currentChanged.connect(note);
+  note();
+}
+
+/** The Go editor to work on: the focused one if it is .go, else the last .go editor still open. */
 export function activeGoEditor(ctx: ToolContext): GoEditor | null {
-  const w = ctx.editors.currentWidget;
-  if (!w || !w.context.path.endsWith('.go')) return null;
+  let w = ctx.editors.currentWidget;
+  if (!w || !w.context.path.endsWith('.go')) w = lastGo && !lastGo.isDisposed && lastGo.context.path.endsWith('.go') ? lastGo : null;
+  if (!w) return null;
   return { widget: w, path: w.context.path, editor: w.content.editor };
+}
+
+/** Explains why there is no Go file to work on, naming the file that is focused. */
+export function noGoMessage(ctx: ToolContext): string {
+  const w = ctx.editors.currentWidget;
+  return w ? `El archivo activo es ${PathExt.basename(w.context.path)}: Go Dev Studio trabaja con archivos .go. Abre uno o crea uno nuevo.`
+    : 'No hay ningún archivo .go abierto. Abre uno del explorador o crea uno nuevo.';
 }
 
 function openModel(ctx: ToolContext, path: string): { getSource(): string; setSource(s: string): void } | null {

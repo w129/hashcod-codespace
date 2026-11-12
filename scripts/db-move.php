@@ -151,21 +151,30 @@ try {
         $targetCols = array_column($st->fetchAll(), 'data_type', 'column_name');
         $shared = array_values(array_filter(array_keys($cols), fn($name) => isset($targetCols[$name])));
         if (!$shared) continue;
-        $insert = $dst->prepare('INSERT INTO ' . $q($t) . ' (' . implode(', ', array_map($q, $shared)) . ') VALUES (' . implode(', ', array_fill(0, count($shared), '?')) . ')'
-            . ($t === 'schema_meta' || $t === 'counters' ? ' ON CONFLICT DO NOTHING' : ''));
+        // many rows per INSERT: the target is usually in another data centre, and one round trip per row took longer than Railway's
+        // healthcheck (it killed the container mid-copy and the transaction rolled back). ≤ 500 rows and ≤ 30000 parameters per statement.
+        $tuple = '(' . implode(', ', array_fill(0, count($shared), '?')) . ')';
+        $per = max(1, min(500, intdiv(30000, count($shared))));
+        $buffer = []; $bufferRows = 0;
+        $flush = function () use (&$buffer, &$bufferRows, $dst, $q, $t, $shared, $tuple) {
+            if (!$bufferRows) return;
+            $dst->prepare('INSERT INTO ' . $q($t) . ' (' . implode(', ', array_map($q, $shared)) . ') VALUES ' . implode(', ', array_fill(0, $bufferRows, $tuple))
+                . ($t === 'schema_meta' || $t === 'counters' ? ' ON CONFLICT DO NOTHING' : ''))->execute($buffer);
+            $buffer = []; $bufferRows = 0;
+        };
         $read = $src->query('SELECT ' . implode(', ', array_map($q, $shared)) . ' FROM ' . $q($t));
         while ($row = $read->fetch()) {
-            $values = [];
             foreach ($shared as $name) {
                 $v = $row[$name];
                 if (is_resource($v)) $v = stream_get_contents($v);
                 // binary columns: raw in SQLite, base64 text in the PostgreSQL ledger (constancia-db.php)
                 if (!$srcPg && in_array($name, CONSTANCIA_BLOB_COLUMNS, true) && $v !== null && $targetCols[$name] === 'text') $v = base64_encode((string)$v);
                 if (is_bool($v)) $v = $v ? 1 : 0;
-                $values[] = $v;
+                $buffer[] = $v;
             }
-            $insert->execute($values);
+            if (++$bufferRows >= $per) $flush();
         }
+        $flush();
         // serial counters continue after the copied ids
         foreach ($cols as $name => $c) {
             $seq = $dst->query('SELECT pg_get_serial_sequence(' . $dst->quote($q($t)) . ', ' . $dst->quote($name) . ')')->fetchColumn();
@@ -238,17 +247,29 @@ function dbMoveMinired(string $from, string $to, bool $dry, bool $verify, callab
             $cols = $st->fetchAll();
             $names = array_column($cols, 'column_name');
             $identity = in_array('YES', array_column($cols, 'is_identity'), true);
-            $insert = $dst->prepare("INSERT INTO hashcod_minired.$t (" . implode(', ', $names) . ')' . ($identity ? ' OVERRIDING SYSTEM VALUE' : '') . ' VALUES (' . implode(', ', array_fill(0, count($names), '?')) . ')');
-            $read = $src->query('SELECT ' . implode(', ', $names) . " FROM hashcod_minired.$t ORDER BY 1");
-            while ($row = $read->fetch()) {
-                foreach ($cols as $k => $c) {
+            // many rows per INSERT (see the seal copy): ≤ 200 rows and ≤ 30000 parameters per statement
+            $tuple = '(' . implode(', ', array_fill(0, count($names), '?')) . ')';
+            $per = max(1, min(200, intdiv(30000, max(1, count($names)))));
+            $batch = [];
+            $flush = function () use (&$batch, $dst, $t, $names, $identity, $tuple, $cols) {
+                if (!$batch) return;
+                $insert = $dst->prepare("INSERT INTO hashcod_minired.$t (" . implode(', ', $names) . ')' . ($identity ? ' OVERRIDING SYSTEM VALUE' : '') . ' VALUES ' . implode(', ', array_fill(0, count($batch), $tuple)));
+                $i = 1;
+                foreach ($batch as $row) foreach ($cols as $c) {
                     $v = $row[$c['column_name']];
-                    if (is_resource($v)) $v = stream_get_contents($v);
-                    if ($c['data_type'] === 'bytea' && $v !== null) $insert->bindValue($k + 1, $v, PDO::PARAM_LOB);
-                    else $insert->bindValue($k + 1, $v, $v === null ? PDO::PARAM_NULL : (is_bool($v) ? PDO::PARAM_BOOL : PDO::PARAM_STR));
+                    if ($c['data_type'] === 'bytea' && $v !== null) $insert->bindValue($i++, $v, PDO::PARAM_LOB);
+                    else $insert->bindValue($i++, $v, $v === null ? PDO::PARAM_NULL : (is_bool($v) ? PDO::PARAM_BOOL : PDO::PARAM_STR));
                 }
                 $insert->execute();
+                $batch = [];
+            };
+            $read = $src->query('SELECT ' . implode(', ', $names) . " FROM hashcod_minired.$t ORDER BY 1");
+            while ($row = $read->fetch()) {
+                foreach ($row as $k => $v) if (is_resource($v)) $row[$k] = stream_get_contents($v);
+                $batch[] = $row;
+                if (count($batch) >= $per) $flush();
             }
+            $flush();
             foreach ($cols as $c) if ($c['is_identity'] === 'YES') {
                 $seq = $dst->query("SELECT pg_get_serial_sequence('hashcod_minired.$t', '{$c['column_name']}')")->fetchColumn();
                 if (is_string($seq)) $dst->exec("SELECT setval('$seq', GREATEST((SELECT COALESCE(MAX({$c['column_name']}), 0) FROM hashcod_minired.$t), 1), (SELECT COUNT(*) > 0 FROM hashcod_minired.$t))");

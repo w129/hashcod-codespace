@@ -35,7 +35,7 @@ Python corre en el equipo de quien lo usa. Seguro y gratis.
 | Pieza | Qué hace |
 |---|---|
 | `jupyter-lite/` | Configuración y contenido inicial |
-| `Dockerfile` | `jupyter lite build` (versiones fijadas) → `apps/jupyter/`; la imagen no se construye si falta la página del lab |
+| `Dockerfile` | `jupyter lite build` (versiones fijadas) → `jupyter/`, la carpeta que coincide con la dirección: Caddy sirve los `.js`/`.wasm`/`.css` directamente desde ahí; la imagen no se construye si faltan la página del lab o su bundle |
 | `jupyter-app.php` | Sirve `/jupyter/` con acceso de cualquier periodo activo (gratis o Pro), rutas contenidas en su carpeta, CSP propia (WebAssembly, workers, solo los scripts en línea de JupyterLite por su SHA-256), solo enmarcable por la plataforma |
 | `JupyterTool.jsx`, `JupyterIcon.jsx`, `jupyter-tool.css` | Botón (logo oficial de Jupyter, `jupyter/design`, BSD-3-Clause) y ventana a pantalla completa |
 

@@ -32,6 +32,18 @@ const shots = process.env.JUPYTER_SHOT_DIR || os.tmpdir();
     const consent = seal({ kind: 'policy-consent-v1', host, version: '2026.09.18-2', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) });
     const get = (url, cookie) => fetch(url, { redirect: 'manual', headers: cookie ? { Cookie: cookie } : {} });
 
+    // production: Caddy serves *.js/*.wasm/*.css straight from <docroot><address> (Caddyfile @static), not through PHP. The build must
+    // therefore sit at <docroot>/jupyter, or every script of the page answers 404 and Jupyter shows a blank screen (seen in production).
+    const caddy = fs.readFileSync(path.join(root, 'Caddyfile'), 'utf8');
+    assert.match(caddy, /@static \{\s*path \*\.css \*\.js[^\n]*\*\.wasm/, 'Caddy serves scripts and WebAssembly from disk');
+    assert.equal(execFileSync('php', ['-r', "require 'jupyter-app.php'; echo jupyterAppRoot();"], { cwd: root, encoding: 'utf8', env: { ...process.env, HASHCOD_JUPYTER_DIR: '' } }), path.join(root, 'jupyter'), 'the build lives at /jupyter, where Caddy looks');
+    assert.match(fs.readFileSync(path.join(root, 'Dockerfile'), 'utf8'), /jupyter lite build --output-dir \/var\/www\/html\/jupyter\b/, 'the image builds it there');
+    // every asset the lab page asks for exists under the build at the same relative path Caddy will look up
+    const labHtml = fs.readFileSync(path.join(build, 'lab', 'index.html'), 'utf8');
+    for (const ref of [...labHtml.matchAll(/(?:src|href)="([^"?#]+\.(?:js|css|svg|png|ico))[^"]*"/g)].map(m => m[1]).filter(r => !/^(https?:)?\/\//.test(r))) {
+      assert(fs.existsSync(path.resolve(build, 'lab', ref)), 'asset of the lab page present in the build: ' + ref);
+    }
+
     // the route itself
     const withPeriod = `hashcod_platform_period_v1=${period}; hashcod_policy_consent_v1=${consent}`;
     assert.notEqual((await get(base + '/jupyter/lab/index.html')).status, 200, 'closed without a platform period');

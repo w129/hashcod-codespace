@@ -7,6 +7,7 @@ import AccountButton from './AccountButton';
 import { usePolicyAccepted } from './policy-consent';
 import './platform-period.css';
 import { publishSubscription, useSubscriptionAccess, validateSubscription } from './subscription-state';
+import { publishAddons } from './addons-state';
 
 export default function PlatformPeriod() {
   const accepted = usePolicyAccepted();
@@ -39,6 +40,7 @@ export default function PlatformPeriod() {
       if (!body && entered.current && data.state !== 'active') return data;
       if (mounted.current) {
         publishSubscription(subscription);
+        publishAddons(data.addons);
         current.current = data; clock.current = { now: data.serverNow, at: performance.now() };
         setPeriod(data); if (body) setError('');
         window.dispatchEvent(new CustomEvent('hashcod:subscription', { detail: subscription }));

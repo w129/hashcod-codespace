@@ -628,6 +628,23 @@ if (in_array($uri, ['/api/admin/pro-grant', '/api/admin/pro-revoke'], true) && (
     exit;
 }
 
+// Tools sold apart (PSOT certificate, Jupyter MFA, Hashcod Craft) on existing accounts: assign or remove. adminRequire() above already demands the admin ticket.
+if (in_array($uri, ['/api/admin/addon-grant', '/api/admin/addon-revoke'], true) && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+    require_once __DIR__ . '/admin-addons-lib.php';
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store, private');
+    $raw = file_get_contents('php://input', false, null, 0, 4097);
+    $in = is_string($raw) && strlen($raw) <= 4096 ? json_decode($raw, true) : null;
+    $grant = $uri === '/api/admin/addon-grant';
+    if (is_array($in)) adminRequireAction($grant ? 'addon-grant' : 'addon-revoke', (string)($in['id'] ?? '') !== '' ? $in['id'] : ($in['email'] ?? ''));
+    if (!is_array($in)) $out = ['ok' => false, 'status' => 400, 'error' => 'Solicitud no válida.'];
+    elseif ($grant) $out = adminAddonGrant((string)($in['id'] ?? ''), (string)($in['email'] ?? ''), $in['addon'] ?? null, $in['days'] ?? null);
+    else $out = adminAddonRevoke((string)($in['id'] ?? ''), (string)($in['email'] ?? ''), $in['addon'] ?? null);
+    http_response_code($out['status']);
+    echo json_encode(['ok' => $out['ok']] + ($out['ok'] ? array_intersect_key($out, ['addon' => 1, 'until' => 1]) : ['error' => $out['error']]), JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
 // Sign-in history per account for the administrator (aggregates and dates; adminRequire() above already demands the admin ticket).
 if ($uri === '/api/admin/sessions' && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') {
     require_once __DIR__ . '/admin-sessions-lib.php';

@@ -9,7 +9,7 @@ const path = require('node:path'), fs = require('node:fs'), os = require('node:o
 const root = path.resolve(__dirname, '../..');
 const appPort = 45000 + Math.floor(Math.random() * 4000);
 const store = fs.mkdtempSync(path.join(os.tmpdir(), 'craft-store-'));
-const app = spawn('php', ['-d', 'post_max_size=100M', '-d', 'upload_max_filesize=100M', '-d', 'memory_limit=512M', '-S', `127.0.0.1:${appPort}`, 'router.php'], { cwd: root, stdio: 'ignore', env: { ...process.env, HASHCOD_CRAFT_DIR: store } });
+const app = spawn('php', ['-d', 'post_max_size=100M', '-d', 'upload_max_filesize=100M', '-d', 'memory_limit=512M', '-S', `127.0.0.1:${appPort}`, 'router.php'], { cwd: root, stdio: 'ignore', env: { ...process.env, HASHCOD_CRAFT_DIR: store, HASHCOD_ADDONS_OPEN: '1' } });
 const target = `http://127.0.0.1:${appPort}/`;
 const seal = o => execFileSync('php', ['-r', "require 'mldsa-access.php'; echo mldsaSeal(json_decode($argv[1],true));", JSON.stringify(o)], { cwd: root, encoding: 'utf8' }).trim();
 const sleep = ms => new Promise(r => setTimeout(r, ms));

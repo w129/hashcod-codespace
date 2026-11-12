@@ -11,6 +11,7 @@ import CodeToFilesButton from "./CodeToFilesButton";
 import FilePreview from "./FilePreview";
 import PlatformPeriod from "./PlatformPeriod";
 import { useSubscriptionAccess } from "./subscription-state";
+import { useAddons } from "./addons-state";
 import ToolbookPanel from "./ToolbookPanel";
 import HashcodCommandPane from './HashcodCommandPane';
 import useConDatImport from './useConDatImport';
@@ -1760,6 +1761,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
   const [formsOpen, setFormsOpen] = useState(false);
   const [manualOpen, setManualOpen] = useState(false);
   const [cloudroomOpen, setCloudroomOpen] = useState(false);   // several agents in one room (Cloudroom), output to Files   // the platform manual and its guided tour
+  const addons = useAddons();   // tools sold apart that this account was assigned (Jupyter MFA, Hashcod Craft)
   const [jupyterOpen, setJupyterOpen] = useState(false);   // JupyterLab in the user's browser (JupyterLite + Pyodide) at /jupyter/
   const [ubuntuOpen, setUbuntuOpen] = useState(false);   // a real Ubuntu Server VM on the user's own computer (Multipass + local agent)
   const [mailflareOpen, setMailflareOpen] = useState(false);   // the platform's mail, <usuario>@hashcodcodespace.dev (Mailflare)
@@ -2292,7 +2294,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       </div>
       </div>
       <div className="hashcod-empty-state-actions-row hashcod-forms-row">
-      <button
+      {addons.includes("jupyter") && <button
         id="d5JupyterTrigger"
         className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger hashcod-jupyter-trigger"
         type="button"
@@ -2303,7 +2305,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
         onClick={() => setJupyterOpen(true)}
       >
         <JupyterIcon size={24} />
-      </button>
+      </button>}
       <button
         id="d5ManualTrigger"
         className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger"
@@ -2412,14 +2414,14 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       {bashOpen && <BashTool onClose={() => setBashOpen(false)} />}
       {builderOpen && <BuilderTool onClose={() => setBuilderOpen(false)} />}
       {ocrOpen && <OcrTool onClose={() => setOcrOpen(false)} />}
-      {wcOpen && <WordcraftTool onClose={() => setWcOpen(false)} />}
+      {wcOpen && addons.includes("craft") && <WordcraftTool onClose={() => setWcOpen(false)} />}
       {packOpen && <PackTool files={files} loading={loadingFiles} onRefresh={refresh} onPublish={file => saveFiles([file])} onClose={() => setPackOpen(false)} />}
       {drawdbOpen && <DrawdbTool onPublish={file => saveFiles([file])} onClose={() => setDrawdbOpen(false)} />}
       {backendOpen && <BackendTool onClose={() => setBackendOpen(false)} />}
       {formsOpen && <FormsTool onClose={() => setFormsOpen(false)} />}
       {manualOpen && <ManualTool onClose={() => setManualOpen(false)} />}
       {cloudroomOpen && <CloudroomTool onPublish={file => saveFiles([file])} onClose={() => setCloudroomOpen(false)} />}
-      {jupyterOpen && <JupyterTool onClose={() => setJupyterOpen(false)} />}
+      {jupyterOpen && addons.includes("jupyter") && <JupyterTool onClose={() => setJupyterOpen(false)} />}
       {ubuntuOpen && <UbuntuTool onClose={() => setUbuntuOpen(false)} />}
       {mailflareOpen && <MailflareTool onClose={() => setMailflareOpen(false)} />}
       {sherlockOpen && <SherlockTool onPublish={file => saveFiles([file])} onClose={() => setSherlockOpen(false)} />}
@@ -2438,6 +2440,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
 function CenterWorkspaceEmptyState() {
   const { pro, trial, pending: subscriptionPending } = useSubscriptionAccess();
   const tools = pro || trial;
+  const addons = useAddons();
   useEffect(() => {
     if (!subscriptionPending && !pro) { setHatchOpen(false); setTokenizationOpen(false); setSkillChatOpen(false); }
   }, [pro, subscriptionPending]);
@@ -2504,7 +2507,7 @@ function CenterWorkspaceEmptyState() {
       {!tools && freeBashOpen && <BashTool onClose={() => setFreeBashOpen(false)} />}
       {!tools && freeBuilderOpen && <BuilderTool onClose={() => setFreeBuilderOpen(false)} />}
       {!tools && freeOcrOpen && <OcrTool onClose={() => setFreeOcrOpen(false)} />}
-      {!tools && freeWcOpen && <WordcraftTool onClose={() => setFreeWcOpen(false)} />}
+      {!tools && freeWcOpen && addons.includes("craft") && <WordcraftTool onClose={() => setFreeWcOpen(false)} />}
       {!tools && freeOpencodeOpen && <OpenCodeTool onClose={() => setFreeOpencodeOpen(false)} />}
       <EmptyState
         className="hashcod-files-empty-state"

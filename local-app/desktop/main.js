@@ -250,6 +250,7 @@ async function startLocalServer(sitePath) {
         ...process.env,
         APP_ENV: 'local',
         HASHCOD_DESKTOP: '1',
+        HASHCOD_ADDONS_OPEN: '1',   // no administrator in the desktop edition: the tools sold apart are part of it
         HASHCOD_DESKTOP_ORIGIN: localOrigin,
         HASHCOD_DESKTOP_ADMIN_TOKEN: ensureDesktopBridgeToken(),
         HASHCOD_CLOUD_ORIGIN: CLOUD_ORIGIN,

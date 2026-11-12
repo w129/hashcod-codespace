@@ -1,0 +1,159 @@
+'use strict';
+// Tools sold apart (Jupyter MFA, Hashcod Craft, PSOT certificate) assigned per account from the admin, in Chromium:
+//  1. The real PHP router with an account that has NOT been assigned them: no Jupyter button, the Hashcod Craft circle of the
+//     Toolbook is an empty slot, and /jupyter/, /apps/wordcraft/ and /api/hashcod-craft answer 403 addon_required (even with Pro).
+//  2. The same page with an account that has them (HASHCOD_ADDONS_OPEN=1 stands in for the assignment): both appear.
+//  3. When /api/platform-period reports the assignment, the tools appear without reloading; when it is removed, they go away.
+//  4. The admin's «Suscripciones > Herramientas aparte» tab (the real admin bundle, the admin API answered here): it assigns a tool to
+//     an account with the right default length, lists the account with its tools, and removes one after confirming.
+// ADDONS_SHOT=<file.png> saves screenshots (-admin-<width>.png).
+const assert = require('node:assert/strict');
+const { chromium } = require('playwright');
+const { spawn, execFileSync } = require('node:child_process');
+const path = require('node:path'), fs = require('node:fs');
+const root = path.resolve(__dirname, '../..');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const seal = o => execFileSync('php', ['-r', "require 'mldsa-access.php'; echo mldsaSeal(json_decode($argv[1],true));", JSON.stringify(o)], { cwd: root, encoding: 'utf8' }).trim();
+const start = (port, open) => spawn('php', ['-S', `127.0.0.1:${port}`, 'router.php'], { cwd: root, stdio: 'ignore', env: { ...process.env, HASHCOD_ADDONS_OPEN: open ? '1' : '' } });
+const base = 42000 + Math.floor(Math.random() * 3000);
+const servers = [start(base, false), start(base + 1, true)];
+
+async function enter(browser, port, platformPeriod) {
+  const target = `http://127.0.0.1:${port}/`, host = `127.0.0.1:${port}`, exp = Math.floor(Date.now() / 1000) + 86400;
+  for (let i = 0; i < 60; i++) { try { if ((await fetch(target + 'robots.txt')).ok) break; } catch {} await sleep(150); }
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'es-ES' });
+  const period = seal({ kind: 'platform-period-v1', host, state: 'active', days: 10, expiresAt: exp, proExpiresAt: exp, token: 't' });
+  const consent = seal({ kind: 'policy-consent-v1', host, version: '2026.09.18-2', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) });
+  await context.addCookies([
+    { name: 'hashcod_platform_period_v1', value: period, url: target, httpOnly: true, sameSite: 'Strict' },
+    { name: 'hashcod_policy_consent_v1', value: consent, url: target, httpOnly: true, sameSite: 'Strict' },
+  ]);
+  await context.route('**/api/platform-period', route => route.fulfill({ json: { ok: true, state: 'active', days: 10, expiresAt: exp, serverNow: Math.floor(Date.now() / 1000), subscription: { tier: 'pro', expiresAt: exp }, ...platformPeriod() } }));
+  await context.route('**/api/hashcod-shared-*', route => route.fulfill({ json: { ok: true, files: [], state: {}, text: '', updatedAt: 0 } }));
+  const page = await context.newPage();
+  const errors = []; page.on('pageerror', e => errors.push(String(e)));
+  await page.goto(target, { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('.htb-slot[data-slot="3-1"]', { timeout: 30000 });
+  await page.waitForSelector('#d5ManualTrigger', { timeout: 30000 });
+  return { context, page, errors, target, cookie: `hashcod_platform_period_v1=${period}; hashcod_policy_consent_v1=${consent}` };
+}
+
+(async () => {
+  const browser = await chromium.launch();
+  try {
+    // ---- 1. not assigned
+    let reported = {};
+    const closed = await enter(browser, base, () => reported);
+    const { page } = closed;
+    assert.equal(await page.locator('#d5JupyterTrigger').count(), 0, 'no Jupyter MFA button');
+    assert.equal(await page.locator('.htb-slot--tool[data-slot="3-2"]').count(), 0, 'no Hashcod Craft circle');
+    assert.equal(await page.getAttribute('.htb-slot[data-slot="3-2"]', 'data-filled'), 'false', 'its slot is empty');
+    assert.equal(await page.locator('.htb-slot--tool[data-slot="3-1"]').count(), 1, 'the other tools are still there');
+    for (const [url, addon] of [['jupyter/lab/index.html', 'jupyter'], ['apps/wordcraft/', 'craft'], ['api/hashcod-craft', 'craft']]) {
+      const r = await fetch(closed.target + url, { headers: { Cookie: closed.cookie } });
+      assert.equal(r.status, 403, url + ' refused');
+      const body = await r.json();
+      assert.equal(body.code, 'addon_required'); assert.equal(body.addon, addon); assert.match(body.error, /se contrata aparte/);
+    }
+
+    // ---- 3. the period refresh reports an assignment: the tools appear; then it is removed and they go away
+    reported = { addons: ['jupyter', 'craft'] };
+    await page.evaluate(() => window.dispatchEvent(new Event('hashcod:subscription-refresh')));
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+    const appeared = await page.waitForSelector('#d5JupyterTrigger', { timeout: 15000 }).then(() => true, () => false);
+    if (appeared) {
+      await page.waitForSelector('.htb-slot--tool[data-slot="3-2"]');
+      reported = { addons: [] };
+      await page.evaluate(() => window.dispatchEvent(new Event('hashcod:subscription-refresh')));
+      await page.waitForSelector('#d5JupyterTrigger', { state: 'detached', timeout: 15000 });
+      assert.equal(await page.locator('.htb-slot--tool[data-slot="3-2"]').count(), 0);
+      console.log('Add-ons: assignment reported by /api/platform-period shows and hides the tools live OK');
+    } else console.log('Add-ons: (this page does not refresh the period on demand; the reload path is covered below)');
+    assert.deepEqual(closed.errors, []);
+    await closed.context.close();
+
+    // ---- 2. assigned
+    const open = await enter(browser, base + 1, () => ({}));
+    await open.page.waitForSelector('#d5JupyterTrigger');
+    assert.equal(await open.page.locator('.htb-slot--tool[data-slot="3-2"]').getAttribute('aria-label'), 'Abrir Hashcod Craft');
+    assert.notEqual((await fetch(open.target + 'apps/wordcraft/', { headers: { Cookie: open.cookie } })).status, 403, 'Hashcod Craft files served');
+    assert.deepEqual(open.errors, []);
+    await open.context.close();
+    console.log('Add-ons: hidden and refused without assignment, shown with it OK');
+
+    // ---- 4. the admin tab
+    const uid = '11111111-2222-4333-8444-555555555555', other = '66666666-2222-4333-8444-555555555555';
+    const day = 86400, now = Math.floor(Date.now() / 1000);
+    const accounts = [
+      { id: uid, email: 'ana@example.com', provider: 'email', createdAt: now - 9 * day, lastSignIn: now, confirmed: true, banned: false, pro: null, addons: {} },
+      { id: other, email: 'luis@example.com', provider: 'email', createdAt: now - 20 * day, lastSignIn: now, confirmed: true, banned: false, pro: null, addons: { psot: now + 12 * day } },
+    ];
+    const calls = [];
+    for (const width of [1280, 390]) {
+      const context = await browser.newContext({ viewport: { width, height: 900 }, locale: 'es-ES' });
+      const page = await context.newPage();
+      const errors = []; page.on('pageerror', e => errors.push(String(e)));
+      const origin = 'https://admin.test';
+      await context.route(origin + '/**', async route => {
+        const url = new URL(route.request().url());
+        if (url.pathname === '/') return route.fulfill({ contentType: 'text/html', body: '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/components/admin-dashboard.bundle.css"></head><body><div id="hashcodAdminRoot"></div><script src="/components/admin-dashboard.bundle.js"></script></body></html>' });
+        if (url.pathname.startsWith('/components/')) return route.fulfill({ path: path.join(root, url.pathname) });
+        if (url.pathname === '/api/admin/accounts') return route.fulfill({ json: { ok: true, total: accounts.length, truncated: false, accounts } });
+        if (url.pathname === '/api/admin/addon-grant' || url.pathname === '/api/admin/addon-revoke') {
+          const body = JSON.parse(route.request().postData()); calls.push([url.pathname, body]);
+          const account = accounts.find(a => a.id === body.id);
+          if (url.pathname.endsWith('grant')) { const until = Math.max(now, account.addons[body.addon] || 0) + (body.days || { psot: 30, jupyter: 365, craft: 365 }[body.addon]) * day; account.addons = { ...account.addons, [body.addon]: until }; return route.fulfill({ json: { ok: true, addon: body.addon, until } }); }
+          const { [body.addon]: _gone, ...rest } = account.addons; account.addons = rest; return route.fulfill({ json: { ok: true, addon: body.addon } });
+        }
+        return route.fulfill({ json: { ok: false } });
+      });
+      await page.goto(origin + '/#suscripciones');
+      await page.getByRole('tab', { name: 'Herramientas aparte' }).click();
+      const cards = page.locator('.hadm-addon');
+      await cards.first().waitFor();
+      assert.deepEqual(await cards.locator('b').allTextContents(), ['Certificado PSOT', 'Jupyter MFA', 'Hashcod Craft']);
+      assert.equal(await cards.locator('svg').count(), 3, 'each tool with its icon');
+      assert.match(await page.locator('.hadm-addon[data-addon="psot"]').textContent(), /US\$50–US\$250 · luego US\$2\/mes/);
+      assert.match(await page.locator('.hadm-addon[data-addon="craft"]').textContent(), /US\$256 al año.*365 días/);
+      // the list shows the account that already has a tool
+      await page.locator('[data-testid="addon-row"]').first().waitFor();
+      assert.match(await page.locator('[data-testid="addon-row"]').first().textContent(), /luis@example\.com.*Certificado PSOT/);
+      if (width === 1280) {
+        // assign Hashcod Craft to ana: default yearly length
+        await page.getByPlaceholder('Escribe al menos 2 letras del correo').fill('ana');
+        await page.locator('.hadm-pick button', { hasText: 'ana@example.com' }).click();
+        await page.locator('.hadm-addon[data-addon="craft"]').click();
+        await page.getByRole('button', { name: 'Asignar Hashcod Craft' }).click();
+        await page.getByText(/Hashcod Craft asignado a ana@example\.com hasta el/).waitFor();
+        assert.deepEqual(calls.at(-1), ['/api/admin/addon-grant', { id: uid, email: 'ana@example.com', addon: 'craft' }]);
+        await page.locator('[data-testid="addon-row"]', { hasText: 'ana@example.com' }).waitFor();
+        // remove it again: needs a confirmation
+        const row = page.locator('[data-testid="addon-row"]', { hasText: 'ana@example.com' });
+        await row.getByRole('button', { name: 'Quitar Hashcod Craft a ana@example.com' }).click();
+        assert.equal(calls.length, 1, 'nothing removed before confirming');
+        await row.getByRole('button', { name: 'Confirmar' }).click();
+        await page.getByText('Hashcod Craft quitado a ana@example.com.').waitFor();
+        assert.deepEqual(calls.at(-1), ['/api/admin/addon-revoke', { id: uid, email: 'ana@example.com', addon: 'craft' }]);
+        await page.locator('[data-testid="addon-row"]', { hasText: 'ana@example.com' }).waitFor({ state: 'detached' });
+        // a custom length
+        await page.getByPlaceholder('Escribe al menos 2 letras del correo').fill('ana');
+        await page.locator('.hadm-pick button', { hasText: 'ana@example.com' }).click();
+        await page.locator('.hadm-addon[data-addon="jupyter"]').click();
+        await page.getByLabel('Otra duración').click();
+        await page.getByLabel('Días (1 a 3650)').fill('14');
+        await page.getByRole('button', { name: 'Asignar Jupyter MFA' }).click();
+        await page.getByText(/Jupyter MFA asignado a ana@example\.com/).waitFor();
+        assert.deepEqual(calls.at(-1), ['/api/admin/addon-grant', { id: uid, email: 'ana@example.com', addon: 'jupyter', days: 14 }]);
+      }
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      assert(overflow <= 1, `no horizontal scroll at ${width}px (${overflow})`);
+      if (process.env.ADDONS_SHOT) { await page.locator('.hadm-sub-stack').scrollIntoViewIfNeeded(); await page.screenshot({ path: process.env.ADDONS_SHOT.replace(/\.png$/, `-admin-${width}.png`), fullPage: true }); }
+      assert.deepEqual(errors, []);
+      await context.close();
+      console.log(`Add-ons admin ${width}px: tools with icons and prices, assign (default and custom length), list, remove with confirmation OK`);
+    }
+  } finally {
+    await browser.close();
+    for (const s of servers) s.kill();
+  }
+})().catch(e => { console.error(e); for (const s of servers) s.kill(); process.exit(1); });

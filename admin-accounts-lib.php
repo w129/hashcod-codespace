@@ -7,6 +7,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/admin-stats-lib.php';
 require_once __DIR__ . '/account-pro-lib.php';
+require_once __DIR__ . '/account-addons-lib.php';
 
 const ADMIN_ACCOUNTS_LIST_MAX = 2000;
 
@@ -45,6 +46,7 @@ function adminAccountsFromUsers(array $users, int $now): array {
             'confirmed' => !empty($u['email_confirmed_at']) || !empty($u['confirmed_at']),
             'banned' => $until !== null && $until > $now,
             'pro' => accountProFromUser($u, $now),
+            'addons' => (object)accountAddonsFromUser($u, $now),   // {key: until} of the tools sold apart
         ];
     }
     usort($rows, fn($a, $b) => $b['createdAt'] <=> $a['createdAt']);

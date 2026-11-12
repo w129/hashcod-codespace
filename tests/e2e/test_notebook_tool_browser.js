@@ -45,7 +45,10 @@ async function waitFor(page,predicate,arg,options){
   await page.goto(target, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('.htb-slot--tool', { timeout: 20000 });
   assert.equal(await page.getAttribute('.htb-slot--tool', 'data-filled'), 'true', 'slot 1-1 is filled by the notebook tool');
-  assert.equal(await page.getAttribute('[role=progressbar][aria-label="Avance de la Toolbook"]', 'aria-valuenow'), '75', 'Toolbook progress counts all twelve built-in tools (not just the first)');
+  // every built-in tool the account sees counts (tools sold apart, like Hashcod Craft, only when assigned), not just the first
+  const builtIn = await page.locator('.htb-slot--tool').count();
+  assert(builtIn >= 12, 'the built-in tools are shown');
+  assert.equal(await page.getAttribute('[role=progressbar][aria-label="Avance de la Toolbook"]', 'aria-valuenow'), String(Math.round(builtIn / 20 * 100)), 'Toolbook progress counts every built-in tool shown');
   await page.evaluate(() => { window.HashcodFileVaultTotp = { ...window.HashcodFileVaultTotp, preview: async () => new Blob(['Informe: las ventas subieron 12% en el trimestre.'], { type: 'text/plain' }) }; });
   await page.click('.htb-slot--tool');
   await page.waitForSelector('#d5NotebookTool');

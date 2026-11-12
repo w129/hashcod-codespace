@@ -21,6 +21,7 @@ import HashcodSendIcon from './HashcodSendIcon';
 import ServerIcon from './nodes/ServerIcon';
 import { warmBash } from './BashTool';
 import { warmWordcraft } from './WordcraftTool';
+import { useAddons } from './addons-state';
 import './toolbook-panel.css';
 
 // Page S1TB of the Toolbook design: a 4-wide matrix of empty circular slots with an inner ring,
@@ -52,7 +53,7 @@ export const TOOLS = {
   '2-3': { label: 'Hashcod Bash', Icon: BashIcon, event: 'hashcod:bash-open', warm: warmBash },
   '2-4': { label: 'Constructor visual', Icon: BuilderIcon, event: 'hashcod:builder-open' },
   '3-1': { label: 'Escáner OCR', Icon: OcrIcon, event: 'hashcod:ocr-open' },
-  '3-2': { label: 'Hashcod Craft', Icon: WordcraftIcon, event: 'hashcod:wordcraft-open', warm: warmWordcraft },
+  '3-2': { label: 'Hashcod Craft', Icon: WordcraftIcon, event: 'hashcod:wordcraft-open', warm: warmWordcraft, addon: 'craft' },   // sold apart: only when assigned
   '3-3': { label: 'Anatomy', Icon: AnatomyIcon, event: 'hashcod:anatomy-open' },
   '3-4': { label: 'OpenCode', Icon: OpenCodeIcon, event: 'hashcod:opencode-open', warm: warmBash },
   '4-1': { label: 'OpenDesign', Icon: OpenDesignIcon, event: 'hashcod:open-design-open' },
@@ -93,7 +94,10 @@ function Bracket({ corner }) {
 
 export default function ToolbookPanel({ toolsActive = false }) {
   const external = useToolbookFilled();
-  const filled = SLOTS.filter(id => TOOLS[id] || external.includes(id));
+  const addons = useAddons();
+  // a tool sold apart (`addon`) only takes its slot on accounts an administrator assigned it to; otherwise the slot stays empty
+  const shown = id => TOOLS[id] && (!TOOLS[id].addon || addons.includes(TOOLS[id].addon)) ? TOOLS[id] : null;
+  const filled = SLOTS.filter(id => shown(id) || external.includes(id));
   const percent = Math.round((filled.length / SLOTS.length) * 100);
   return (
     <section className="htb-panel" aria-labelledby="htb-title">
@@ -112,7 +116,7 @@ export default function ToolbookPanel({ toolsActive = false }) {
         <Bracket corner="tl" /><Bracket corner="tr" /><Bracket corner="bl" /><Bracket corner="br" />
         <ul className="htb-grid" role="list">
           {SLOTS.map(id => {
-            const tool = TOOLS[id];
+            const tool = shown(id);
             const state = filled.includes(id) ? 'true' : 'false';
             return <li key={id}>{tool
               ? <button type="button" className="htb-slot htb-slot--tool" data-slot={id} data-filled={state} aria-label={`Abrir ${tool.label}`} title={tool.label}

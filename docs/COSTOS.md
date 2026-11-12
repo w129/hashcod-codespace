@@ -25,6 +25,8 @@ Ya aplicado en el código:
   Así una pestaña olvidada no mantiene despierto el servicio. Prueba: `tests/e2e/test_hidden_tab_quiet.js` (10 min ocultos, cero llamadas).
 - Modelos del buscador del admin liberados a los 2 min.
 
+- **Base de datos en Supabase en vez de Postgres en Railway**: `docs/DATABASE_MOVE.md` (traslado automático y verificado al arrancar).
+
 Palancas que quedan en Railway (de mayor a menor efecto):
 1. **Serverless** (Settings del servicio): el servicio duerme tras 10 min sin tráfico saliente y no consume nada mientras duerme;
    la primera visita lo despierta en unos segundos. La comprobación de `uptime.yml` es cada 3 horas, así que no lo mantiene despierto.

@@ -90,6 +90,25 @@ const shots = process.env.JUPYTER_SHOT_DIR || os.tmpdir();
       await page.locator('#d5JupyterTool').waitFor();
       assert.equal(new URL(await page.locator('#d5JupyterTool a.hjup-btn').getAttribute('href'), base).pathname, '/jupyter/', '«Abrir en pestaña» opens hashcodcodespace.dev/jupyter');
       const lab = page.frameLocator('#d5JupyterTool iframe');
+      if (width > 760) {   // the launcher's «Other» row: YAML, CoffeeScript and Java cards with their original logos, each creates its file
+        const other = lab.locator('.jp-Launcher-section:has(.jp-Launcher-sectionTitle:text-is("Other"))');
+        await other.waitFor({ timeout: 90000 });
+        const cards = await other.locator('.jp-LauncherCard-label').allInnerTexts();
+        for (const name of ['YAML File', 'CoffeeScript File', 'Java File']) assert(cards.some(c => c.trim() === name), `«${name}» in Other: ` + JSON.stringify(cards));
+        const card = id => other.locator(`.jp-LauncherCard:has([data-icon="hashcod-formats:${id}"])`);
+        for (const [id, name, colour] of [['yaml', 'YAML File', '#CB171E'], ['coffeescript', 'CoffeeScript File', '#2F2625'], ['java', 'Java File', '#0074BD']]) {
+          assert.equal((await card(id).locator('.jp-LauncherCard-label').innerText()).trim(), name);
+          assert((await card(id).locator('.jp-LauncherCard-icon').innerHTML()).toUpperCase().includes(colour), `${name} carries its original logo (${colour})`);
+        }
+        await other.screenshot({ path: path.join(shots, `jupyter-other-${width}.png`) });
+        await card('java').click();
+        await lab.locator('.jp-FileEditor .cm-content:has-text("public class Main")').waitFor({ timeout: 30000 });
+        assert.equal(await lab.locator('.jp-DirListing-item:has-text("untitled.java")').count(), 1, 'the new Java file is in the file browser');
+        assert.match(await lab.locator('.jp-DirListing-item:has-text("untitled.java") .jp-DirListing-itemIcon').innerHTML(), /#0074BD/i, 'and shows the Java logo there too');
+        await lab.locator('.lm-TabBar-tab:has-text("Launcher")').first().click().catch(() => {});
+        await card('yaml').click();
+        await lab.locator('.jp-FileEditor .cm-content:has-text("proyecto: mi-app")').waitFor({ timeout: 30000 });
+      }
       if (width > 760) {   // JupyterLab: file browser, open the welcome notebook
         await lab.locator('.jp-DirListing-item:has-text("Bienvenido.ipynb")').waitFor({ timeout: 90000 });
         await lab.locator('.jp-DirListing-item:has-text("Bienvenido.ipynb")').dblclick();

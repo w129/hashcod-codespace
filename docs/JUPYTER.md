@@ -22,6 +22,20 @@ Python corre en el equipo de quien lo usa. Seguro y gratis.
 - En el teléfono se abre la interfaz clásica de una columna directamente en el cuaderno de bienvenida.
 - «Abrir en pestaña» lleva a `/jupyter`.
 
+## Formatos en el lanzador («Other»)
+
+Además de Text, Markdown y Python, el lanzador tiene **YAML File**, **CoffeeScript File** y **Java File**, cada una con su logo
+original. Crean el archivo en la carpeta abierta con una plantilla inicial y lo abren en el editor (con colores de sintaxis);
+el explorador de archivos los muestra con su logo.
+
+- Extensión: `jupyter-lite/extensions/hashcod-formats/` (basada en `format-launcher` del paquete JupyterLab Launcher, MIT; el dueño
+  pidió Java en lugar de `.dua`). Se guarda **ya compilada** en `labextension/` y `jupyter lite build` la incluye.
+- Logos: YAML y CoffeeScript de Simple Icons (CC0, colores oficiales); Java de Devicon (MIT). Los nombres y logos son de sus dueños
+  y solo identifican sus tipos de archivo.
+- Solo se editan: en el navegador no hay compilador de Java ni de CoffeeScript (Python es el único lenguaje que se ejecuta).
+- Para volver a compilarla (requiere Node y `pip install jupyterlab==4.5.7`), en una copia de la carpeta:
+  `npm install && npm run build`, y copiar `labextension/` de vuelta.
+
 ## Límites
 
 - Los cuadernos se guardan **en el navegador** (IndexedDB). Para conservarlos o moverlos: descargarlos. Borrar los datos del sitio

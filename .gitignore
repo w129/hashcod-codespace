@@ -88,3 +88,5 @@ third_party/drawdb/dist/
 # JupyterLite build state (jupyter-lite/, built into jupyter/ in the image)
 jupyter-lite/.jupyterlite.doit.db
 jupyter-lite/_output/
+jupyter-lite/extensions/*/node_modules/
+jupyter-lite/extensions/*/lib/

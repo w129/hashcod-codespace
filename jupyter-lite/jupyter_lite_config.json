@@ -3,6 +3,9 @@
   "contents": [
    "contents"
   ],
-  "output_dir": "_output"
+  "output_dir": "_output",
+  "federated_extensions": [
+   "extensions/hashcod-formats/labextension"
+  ]
  }
 }

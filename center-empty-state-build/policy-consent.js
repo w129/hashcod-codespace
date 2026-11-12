@@ -22,11 +22,11 @@ export async function postPolicyConsent() {
   window.dispatchEvent(new CustomEvent(POLICY_CONSENT_EVENT, { detail: { accepted: true } }));
 }
 
-// Until accepted, keep the workspace inert; the public intro, consent footer and IA stop control remain usable.
+// Until accepted, keep the workspace inert; the public intro, the first page (Landing.jsx), consent footer and IA stop control remain usable.
 export function lockPlatform(locked) {
   document.body.classList.toggle('hpc-locked', locked);
   for (const node of document.body.children) {
-    if (!(node instanceof HTMLElement) || node.id === 'd5PreviewPolicyFooter' || node.id === 'hashcodPlatformIntro' || /^(SCRIPT|STYLE|LINK|NOSCRIPT)$/.test(node.tagName)) continue;
+    if (!(node instanceof HTMLElement) || node.id === 'd5PreviewPolicyFooter' || node.id === 'hashcodPlatformIntro' || node.id === 'hashcodLandingMount' || /^(SCRIPT|STYLE|LINK|NOSCRIPT)$/.test(node.tagName)) continue;
     if (node.matches('details.hwm-status[data-webmcp-control]')) {
       if (node.dataset.hpcInert === '1') { node.inert = false; delete node.dataset.hpcInert; }
       continue;

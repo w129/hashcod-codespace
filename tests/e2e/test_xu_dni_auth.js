@@ -76,7 +76,9 @@ const edge = http.createServer((req, res) => {
     browser = await chromium.launch({ headless: true });
     const exp = Math.floor(Date.now() / 1000) + 86400;
     const newContext = async (width = 1280, ip = '10.' + [1, 2, 3].map(() => crypto.randomInt(1, 250)).join('.')) => {
+      // these tests are about the account screen: the visitor has already gone past the first page (tests/e2e/test_landing_browser.js covers it)
       const context = await browser.newContext({ viewport: { width, height: 860 }, locale: 'es-ES', reducedMotion: 'reduce', acceptDownloads: true, extraHTTPHeaders: { 'X-Forwarded-For': ip } });
+      await context.addInitScript(() => { try { sessionStorage.setItem('hashcodLandingDone', '1'); } catch (_) {} });
       await context.addCookies([
         { name: 'hashcod_platform_period_v1', value: seal({ kind: 'platform-period-v1', host, state: 'active', days: 10, expiresAt: exp, token: 't' }), url: target, httpOnly: true, sameSite: 'Strict' },
         { name: 'hashcod_policy_consent_v1', value: seal({ kind: 'policy-consent-v1', host, version: '2026.09.18-2', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) }), url: target, httpOnly: true, sameSite: 'Strict' }]);

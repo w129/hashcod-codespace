@@ -19,6 +19,7 @@ import { commandNavigationTarget } from './hashcod-command';
 import RequestFlowchart from "./RequestFlowchart";
 import Career4 from "./Career4";
 import PolicyConsent from "./PolicyConsent";
+import { LandingRoot } from "./Landing";
 import TokenizationTool, { TokenizationIcon } from "./TokenizationTool";
 import LocationTool from "./location/LocationTool";
 import NodesTool from "./nodes/NodesTool";
@@ -2568,7 +2569,17 @@ function mountPolicyConsent() {
   return true;
 }
 
+// The first page for visitors (Landing.jsx): its own root, above everything, until they choose to create an account or sign in.
+function mountLanding() {
+  if (document.getElementById("hashcodLandingMount")) return;
+  const node = document.createElement("div");
+  node.id = "hashcodLandingMount";
+  document.body.appendChild(node);
+  createRoot(node).render(<LandingRoot />);
+}
+
 function mountEntry() {
+  mountLanding();
   mountCenterEmptyState();
   mountPolicyConsent();
 }

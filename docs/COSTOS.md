@@ -1,5 +1,27 @@
 # Control de costes del backend
 
+## Mantener Railway dentro de los 5 US$ del plan Hobby
+
+El plan Hobby cuesta 5 US$ al mes e **incluye 5 US$ de uso**: mientras el uso no pase de 5 US$, no se paga nada más.
+Railway cobra sobre todo la **memoria por minuto** (unos 10 US$ por GB al mes): 5 US$ dan para ~0,45 GB encendidos todo el mes.
+
+Lo que gasta esta plataforma (medido):
+
+| Pieza | Memoria | Cuándo |
+|---|---|---|
+| PHP (`php -S`) | ~40 MB | siempre |
+| Caddy | ~30-50 MB | siempre |
+| Modelos del buscador del admin | ~2 GB (0,9 GB con `ADMIN_SEARCH_RERANK=0`) | solo mientras el administrador busca, y **2 min** después (`ADMIN_SEARCH_IDLE`, antes 15 min) |
+| Modelo local de «Responder con IA» | ~0,8 GB | solo mientras escribe una respuesta (segundos) |
+| Jupyter | 0 | se ejecuta en el navegador del usuario |
+| Mini red (`HASHCOD_MINIRED_DATABASE_URL`) | proceso Python aparte | siempre, solo si esa variable existe |
+
+Palancas, de mayor a menor efecto (en Railway):
+1. **Serverless** (Settings del servicio): el servicio duerme tras 10 min sin tráfico saliente y no consume nada mientras duerme;
+   la primera visita lo despierta en unos segundos. La comprobación de `uptime.yml` es cada 3 horas, así que no lo mantiene despierto.
+2. **Una sola réplica** y **ningún servicio sin uso** en el proyecto (cada servicio, base de datos o Redis cobra su propia memoria).
+3. **Usage → alerta** de correo a 4 US$ (aviso sin apagar nada). El **límite duro** de 5 US$ apaga los servicios al alcanzarlo.
+
 ## Llamadas de IA pagadas con claves del servidor (`ai-spend-guard.php`)
 Si defines en Railway `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY` o similares, **cada visitante dentro de un periodo de plataforma gastaría tu dinero**. Antes no había tope diario. Ahora (`ai-chat.php` con claves `env_*` y `openrouter-chat.php`):
 

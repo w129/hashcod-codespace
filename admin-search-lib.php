@@ -299,7 +299,7 @@ function adminSearchEngine(array $request, float $timeout = 20.0): ?array {
                 if (is_executable('/usr/bin/setsid')) array_unshift($cmd, '/usr/bin/setsid');
                 @proc_open($cmd, [['file', '/dev/null', 'r'], ['file', '/dev/null', 'w'], ['file', '/dev/null', 'w']], $pipes, __DIR__,
                     ['PATH' => '/usr/local/bin:/usr/bin:/bin', 'HOME' => sys_get_temp_dir(), 'HF_HUB_OFFLINE' => '1', 'ADMIN_SEARCH_MODELS' => (string)(getenv('ADMIN_SEARCH_MODELS') ?: '/opt/rag-models'),
-                        'ADMIN_SEARCH_RERANK' => (string)(getenv('ADMIN_SEARCH_RERANK') ?: '1'), 'ADMIN_SEARCH_THREADS' => (string)(getenv('ADMIN_SEARCH_THREADS') ?: '2'), 'ADMIN_SEARCH_IDLE' => (string)(getenv('ADMIN_SEARCH_IDLE') ?: '900')]);
+                        'ADMIN_SEARCH_RERANK' => (string)(getenv('ADMIN_SEARCH_RERANK') ?: '1'), 'ADMIN_SEARCH_THREADS' => (string)(getenv('ADMIN_SEARCH_THREADS') ?: '2'), 'ADMIN_SEARCH_IDLE' => (string)(getenv('ADMIN_SEARCH_IDLE') ?: '120')]);
             }
         }
         return null;

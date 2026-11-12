@@ -107,7 +107,7 @@ ADMIN_SEARCH_PYTHON=/opt/rag-py/bin/python ADMIN_SEARCH_MODELS=/opt/rag-models p
   (detrás de `adminRequire()`; cuerpo `{"q", "kinds", "open"}`).
 - `scripts/admin_search_engine.py` — los dos modelos (fastembed, ONNX en CPU) en un proceso aparte con un socket UNIX `0600`.
   PHP lo arranca en la primera búsqueda **sin esperar**: esa búsqueda responde con palabras y relaciones, y la página vuelve a preguntar
-  sola cuando los modelos están listos (unos 5 s). Se cierra tras 15 minutos sin búsquedas y libera la memoria.
+  sola cuando los modelos están listos (unos 5 s). Se cierra tras 2 minutos sin búsquedas y libera la memoria (Railway cobra la memoria por minuto).
 - Tabla `admin_search_vectors` (base de datos de constancias, compartida por las réplicas): un vector por solicitud; solo se vuelve a
   calcular cuando cambia su texto.
 - `center-empty-state-build/admin/SearchView.jsx` — la vista.
@@ -119,7 +119,7 @@ ADMIN_SEARCH_PYTHON=/opt/rag-py/bin/python ADMIN_SEARCH_MODELS=/opt/rag-models p
 |---|---|---|
 | `ADMIN_SEARCH_RERANK` | `1` | `0` apaga la lectura completa: memoria ≈ 0,9 GB en vez de ≈ 2 GB, respuestas en milisegundos, acierto 0,914 en vez de 0,961 |
 | `ADMIN_SEARCH_THREADS` | `2` | Hilos de CPU de los modelos |
-| `ADMIN_SEARCH_IDLE` | `900` | Segundos sin búsquedas antes de cerrar el proceso de modelos |
+| `ADMIN_SEARCH_IDLE` | `120` | Segundos sin búsquedas antes de cerrar el proceso de modelos |
 
 - Memoria mientras se busca: ≈ 2 GB con todo, ≈ 0,9 GB sin la lectura completa. Cero cuando nadie busca.
 - La imagen crece ≈ 2,2 GB (modelos de búsqueda, modelo de lenguaje y librerías).

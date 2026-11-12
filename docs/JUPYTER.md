@@ -24,7 +24,7 @@ Python corre en el equipo de quien lo usa. Seguro y gratis.
 
 ## Formatos en el lanzador («Other»)
 
-Además de Text, Markdown y Python, el lanzador tiene 13 tarjetas más, cada una con su logo original. Crean el archivo en la carpeta
+Además de Text, Markdown y Python, el lanzador tiene 17 tarjetas más, cada una con su logo original. Crean el archivo en la carpeta
 abierta con una plantilla inicial en español y lo abren en el editor; el explorador de archivos los muestra con su logo.
 
 | Tarjeta | Archivo | Colores de sintaxis | Logo |
@@ -36,6 +36,13 @@ abierta con una plantilla inicial en español y lo abren en el editor; el explor
 | Docker Compose | `compose.yaml` (se reconoce por el nombre: `compose*.yaml`, `docker-compose*.yml`) | sí (YAML) | Docker (Devicon) — Compose es la herramienta de Docker |
 | Bun | `.ts` con un servidor `Bun.serve` | sí (TypeScript) | Devicon. Solo la tarjeta: los `.ts` conservan el icono de TypeScript |
 | Makefile | `Makefile` (y `GNUmakefile`, `.mk`) | no: JupyterLab no trae modo para Make | cabeza de GNU (Simple Icons): GNU Make no tiene logo propio |
+| dotenv | `.env` (y `.env.local`, `.env.example`…) | sí (como archivo de propiedades) | Simple Icons, en el amarillo del proyecto |
+| Gitignore | `.gitignore` (y `.gitattributes`, `.gitmodules`, `.gitkeep`) | no | Git (Devicon) |
+| Log | `.log` | no | los registros no tienen marca: icono «log» del Material Icon Theme (MIT) |
+| XML | `.xml` `.xsd` `.xsl` | sí | Devicon |
+
+Los archivos que empiezan por punto (`.env`, `.gitignore`) se ven en el explorador porque `jupyter-lite/overrides.json` activa
+«mostrar archivos ocultos».
 
 - Extensión: `jupyter-lite/extensions/hashcod-formats/` (basada en `format-launcher` del paquete JupyterLab Launcher, MIT; el dueño
   pidió Java en lugar de `.dua`). Se guarda **ya compilada** en `labextension/` y `jupyter lite build` la incluye.

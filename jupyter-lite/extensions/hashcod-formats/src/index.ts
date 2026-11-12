@@ -1,4 +1,4 @@
-// YAML, CoffeeScript, Java, Julia, LESS, LaTeX, Bun, Clojure, Docker Compose, Dart, Handlebars, Shell Script and Makefile in Jupyter's launcher («Other»), each with its original logo, and recognised by the file browser.
+// YAML, CoffeeScript, Java, Julia, LESS, LaTeX, Bun, Clojure, Docker Compose, Dart, Handlebars, Shell Script, Makefile, dotenv, Git, log and XML in Jupyter's launcher («Other»), each with its original logo, and recognised by the file browser.
 // After format-launcher (extensions/format-launcher) of the JupyterLab Launcher package the owner supplied (MIT): same commands and
 // starter files, with the formats' own icons, file types registered so the files show their logo and open in the editor with
 // syntax colouring. The owner chose Java instead of the package's .dua.
@@ -7,12 +7,14 @@
 // latex-original) and Bun, Clojure, Docker (for Compose, Docker's own tool), Dart and Handlebars from the same Devicon release
 // (bun-original, clojure-original, docker-original, dart-original, handlebars-original); Shell Script with the GNU Bash logo
 // (Devicon bash-original) and Makefile with the GNU head of the GNU Project, which makes GNU Make (Simple Icons «gnu», CC0,
-// #A42E2B): Make has no logo of its own. The names and logos belong to their owners and only label their file types.
+// #A42E2B): Make has no logo of its own. dotenv from Simple Icons (CC0) in the project's yellow #ECD53F; Git and XML from Devicon
+// (git-original, xml-original); .log files have no brand, so they get the «log» icon of Philipp Kief's Material Icon Theme (MIT, via
+// the vscode-material-icons package). The names and logos belong to their owners and only label their file types.
 import type { JupyterFrontEnd, JupyterFrontEndPlugin } from '@jupyterlab/application';
 import { ILauncher } from '@jupyterlab/launcher';
 import { IDefaultFileBrowser } from '@jupyterlab/filebrowser';
 import { LabIcon } from '@jupyterlab/ui-components';
-import { bunSvg, clojureSvg, coffeeSvg, composeSvg, dartSvg, handlebarsSvg, javaSvg, makefileSvg, shellSvg, juliaSvg, latexSvg, lessSvg, yamlSvg } from './icons';
+import { bunSvg, clojureSvg, coffeeSvg, composeSvg, dartSvg, handlebarsSvg, javaSvg, makefileSvg, shellSvg, dotenvSvg, gitSvg, logSvg, xmlSvg, juliaSvg, latexSvg, lessSvg, yamlSvg } from './icons';
 
 const yamlIcon = new LabIcon({ name: 'hashcod-formats:yaml', svgstr: yamlSvg });
 const coffeeIcon = new LabIcon({ name: 'hashcod-formats:coffeescript', svgstr: coffeeSvg });
@@ -27,6 +29,10 @@ const dartIcon = new LabIcon({ name: 'hashcod-formats:dart', svgstr: dartSvg });
 const handlebarsIcon = new LabIcon({ name: 'hashcod-formats:handlebars', svgstr: handlebarsSvg });
 const shellIcon = new LabIcon({ name: 'hashcod-formats:shell', svgstr: shellSvg });
 const makefileIcon = new LabIcon({ name: 'hashcod-formats:makefile', svgstr: makefileSvg });
+const dotenvIcon = new LabIcon({ name: 'hashcod-formats:dotenv', svgstr: dotenvSvg });
+const gitIcon = new LabIcon({ name: 'hashcod-formats:git', svgstr: gitSvg });
+const logIcon = new LabIcon({ name: 'hashcod-formats:log', svgstr: logSvg });
+const xmlIcon = new LabIcon({ name: 'hashcod-formats:xml', svgstr: xmlSvg });
 
 interface Format {
   id: string;
@@ -98,6 +104,25 @@ const FORMATS: Format[] = [
     pattern: '^(GNUmakefile|[Mm]akefile)(-\\d+)?$', fileName: 'Makefile',
     // recipe lines must start with a TAB, not spaces
     initial: '# Nuevo Makefile (ejec\u00fatalo con: make)\n.PHONY: todo limpiar\n\ntodo: saludo.txt\n\nsaludo.txt:\n\techo "Hola desde make" > $@\n\nlimpiar:\n\trm -f saludo.txt\n'
+  },
+  {
+    // a dotfile: overrides.json turns on «show hidden files» so it appears in the file browser
+    id: 'dotenv', label: 'dotenv File', extension: '', extensions: [], mimeType: 'text/x-properties', icon: dotenvIcon,
+    pattern: '^\\.env([.-][\\w.-]+)?$', fileName: '.env',
+    initial: '# Nuevo archivo .env: variables de entorno (NOMBRE=valor)\n# No subas este archivo a git: las claves reales van en los secretos de Railway o GitHub.\nAPP_NOMBRE=mi-app\nPUERTO=3000\nDATABASE_URL=postgres://usuario:contrase\u00f1a@localhost:5432/mi_base\n'
+  },
+  {
+    id: 'git', label: 'Gitignore File', extension: '', extensions: [], mimeType: 'text/plain', icon: gitIcon,
+    pattern: '^\\.git(ignore|attributes|modules|keep)([.-][\\w.-]+)?$', fileName: '.gitignore',
+    initial: '# Nuevo .gitignore: lo que git no debe guardar\n.env\n.env.*\n!.env.example\nnode_modules/\n__pycache__/\n.ipynb_checkpoints/\n*.log\ndist/\n'
+  },
+  {
+    id: 'log', label: 'Log File', extension: '.log', extensions: ['.log'], mimeType: 'text/plain', icon: logIcon,
+    initial: '2026-01-01T09:00:00Z INFO  servidor iniciado en el puerto 3000\n2026-01-01T09:00:05Z WARN  la cach\u00e9 est\u00e1 vac\u00eda\n2026-01-01T09:01:12Z ERROR no se pudo conectar a la base de datos\n'
+  },
+  {
+    id: 'xml', label: 'XML File', extension: '.xml', extensions: ['.xml', '.xsd', '.xsl'], mimeType: 'application/xml', icon: xmlIcon,
+    initial: '<?xml version="1.0" encoding="UTF-8"?>\n<!-- Nuevo archivo XML -->\n<catalogo>\n  <libro id="1">\n    <titulo>Cien a\u00f1os de soledad</titulo>\n    <autor>Gabriel Garc\u00eda M\u00e1rquez</autor>\n  </libro>\n</catalogo>\n'
   }
 ];
 
@@ -118,7 +143,7 @@ async function createFile(app: JupyterFrontEnd, browser: IDefaultFileBrowser, fo
 
 const plugin: JupyterFrontEndPlugin<void> = {
   id: '@hashcod/jupyter-formats:plugin',
-  description: 'YAML, CoffeeScript, Java, Julia, LESS, LaTeX, Bun, Clojure, Docker Compose, Dart, Handlebars, Shell Script y Makefile en el lanzador, con sus iconos originales',
+  description: 'YAML, CoffeeScript, Java, Julia, LESS, LaTeX, Bun, Clojure, Docker Compose, Dart, Handlebars, Shell Script, Makefile, dotenv, Git, log y XML en el lanzador, con sus iconos originales',
   autoStart: true,
   requires: [ILauncher, IDefaultFileBrowser],
   activate: (app: JupyterFrontEnd, launcher: ILauncher, browser: IDefaultFileBrowser): void => {

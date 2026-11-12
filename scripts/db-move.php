@@ -126,8 +126,16 @@ $primaryKey = function (string $t, array $cols) use ($src, $srcPg): array {
 };
 
 try {
+    // Two instances can start at once (replicas, or the overlap of a deploy). The second WAITS for the first (up to 15 min) instead of
+    // giving up, then finds the move done and uses the new database: never one instance on each database.
+    $dst->exec("SET lock_timeout = '900s'; SET statement_timeout = '900s'");
     $dst->beginTransaction();
     $dst->exec('SELECT pg_advisory_xact_lock(' . CONSTANCIA_PG_LOCK . ')');
+    if ($dst->query("SELECT v FROM schema_meta WHERE k = 'moved_from'")->fetchColumn() !== false) {
+        $dst->rollBack();
+        $say('ya movida por otra instancia mientras esta esperaba: se usa la base nueva.');
+        exit(0);
+    }
     foreach ($tables as $t) {
         $cols = $columns($t);
         if (!$cols) continue;
@@ -218,8 +226,11 @@ function dbMoveMinired(string $from, string $to, bool $dry, bool $verify, callab
     }
     if ($dry) { $say('prueba (--dry-run): no se copió nada.'); return; }
     try {
+        $dst->exec("SET lock_timeout = '900s'; SET statement_timeout = '900s'");   // a second instance waits for the first
         $dst->beginTransaction();
         $dst->exec('SELECT pg_advisory_xact_lock(730815, 1)');   // the service's own schema lock
+        $again = $dst->query("SELECT obj_description(to_regnamespace('hashcod_minired'), 'pg_namespace')")->fetchColumn();
+        if (is_string($again) && str_starts_with($again, 'moved_from ')) { $dst->rollBack(); $say('mini red ya movida por otra instancia mientras esta esperaba: se usa la base nueva.'); return; }
         $dst->exec((string)file_get_contents(__DIR__ . '/../minired-runtime/schema.sql'));
         foreach ($tables as $t) {
             $st = $dst->prepare("SELECT column_name, data_type, is_identity FROM information_schema.columns WHERE table_schema = 'hashcod_minired' AND table_name = ? ORDER BY ordinal_position");

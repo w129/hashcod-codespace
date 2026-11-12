@@ -34,7 +34,7 @@ EMBED_MODEL = "intfloat/multilingual-e5-small"
 RERANK_MODEL = "BAAI/bge-reranker-v2-m3-int8"
 LLM_REPO = os.environ.get("ADMIN_SEARCH_LLM_REPO", "LiquidAI/LFM2-1.2B-RAG-GGUF")
 LLM_FILE = os.environ.get("ADMIN_SEARCH_LLM_FILE", "LFM2-1.2B-RAG-Q4_K_M.gguf")
-IDLE = int(os.environ.get("ADMIN_SEARCH_IDLE", "900"))
+IDLE = int(os.environ.get("ADMIN_SEARCH_IDLE", "120"))   # 2 min: the models (~2 GB) are freed soon after the last search; reloading takes ~5 s
 MAX_TEXTS, MAX_CHARS, MAX_LINE = 256, 2000, 4 * 1024 * 1024
 
 _embedder = None

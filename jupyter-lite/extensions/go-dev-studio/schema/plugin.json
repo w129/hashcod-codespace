@@ -1,0 +1,14 @@
+{
+  "title": "Go Dev Studio",
+  "description": "Ajustes de las herramientas de Go",
+  "jupyter.lab.setting-icon": "godev:go-file-creator",
+  "jupyter.lab.setting-icon-label": "Go Dev Studio",
+  "type": "object",
+  "properties": {
+    "inspectOnType": { "type": "boolean", "title": "Inspeccionar al escribir", "description": "Code Inspector analiza el paquete al dejar de escribir.", "default": true },
+    "inspectDelay": { "type": "integer", "title": "Espera antes de inspeccionar (ms)", "minimum": 200, "maximum": 10000, "default": 900 },
+    "maxCompletionItems": { "type": "integer", "title": "Sugerencias como máximo", "minimum": 10, "maximum": 400, "default": 80 },
+    "testHistory": { "type": "integer", "title": "Ejecuciones en el historial de Go Test Lab", "minimum": 0, "maximum": 200, "default": 20 }
+  },
+  "additionalProperties": false
+}

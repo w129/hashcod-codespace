@@ -22,6 +22,10 @@ Python corre en el equipo de quien lo usa. Seguro y gratis.
 - En el teléfono se abre la interfaz clásica de una columna directamente en el cuaderno de bienvenida.
 - «Abrir en pestaña» lleva a `/jupyter`.
 
+## Go Dev Studio
+
+Ocho herramientas de Go (sección propia del Launcher e iconos a la derecha de *Help*): ver `docs/GO_DEV_STUDIO.md`.
+
 ## Formatos en el lanzador («Other»)
 
 Además de Text, Markdown y Python, el lanzador tiene 17 tarjetas más, cada una con su logo original. Crean el archivo en la carpeta

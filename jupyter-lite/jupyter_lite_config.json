@@ -5,7 +5,8 @@
   ],
   "output_dir": "_output",
   "federated_extensions": [
-   "extensions/hashcod-formats/labextension"
+   "extensions/hashcod-formats/labextension",
+   "extensions/go-dev-studio/labextension"
   ]
  }
 }

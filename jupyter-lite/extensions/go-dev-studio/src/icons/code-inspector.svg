@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="bg-code-inspector" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(256 248) rotate(90) scale(210)">
+      <stop offset="0%" stop-color="#1A1D27"/>
+      <stop offset="100%" stop-color="#11141C"/>
+    </radialGradient>
+    <filter id="glow-code-inspector" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="ringglow-code-inspector" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <circle cx="256" cy="256" r="222" fill="#080B12"/>
+  <circle cx="256" cy="256" r="188" fill="url(#bg-code-inspector)"/>
+  <circle cx="256" cy="256" r="188" fill="none" stroke="#3BE6B1" stroke-opacity="0.18" stroke-width="4" filter="url(#ringglow-code-inspector)"/>
+  <circle cx="256" cy="256" r="160" fill="none" stroke="#3BE6B1" stroke-opacity="0.35" stroke-width="3"/>
+  <g color="#3BE6B1" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow-code-inspector)">
+    <path d="M256 151 V206" />
+    <path d="M256 306 V361" />
+    <path d="M151 256 H206" />
+    <path d="M306 256 H361" />
+    <path d="M207 207 Q225 171 256 171 Q287 171 305 207" />
+    <path d="M305 305 Q287 341 256 341 Q225 341 207 305" />
+    <path d="M207 305 Q171 287 171 256 Q171 225 207 207" />
+    <path d="M305 207 Q341 225 341 256 Q341 287 305 305" />
+    <path d="M256 219 L291 256 L256 293 L221 256 Z" />
+  </g>
+</svg>

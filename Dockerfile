@@ -10,6 +10,17 @@ RUN go mod tidy \
 # caddyserver.com itself is unreachable from the build network (download times out with 0 bytes
 # received); the official image on the same AWS ECR mirror as above is reachable, so copy the
 # binary from there instead of curling it.
+# Go Dev Studio (jupyter-lite/extensions/go-dev-studio): its two engines are Go compiled to WebAssembly — the analysis engine and the
+# Yaegi interpreter — plus SQLite (sql.js) and PostgreSQL (PGlite) for the browser. Built here, copied to /jupyter/godev/ below.
+FROM public.ecr.aws/docker/library/golang:1.24-alpine AS godev-builder
+RUN apk add --no-cache bash nodejs npm python3
+COPY jupyter-lite/extensions/go-dev-studio/engine /src/go-dev-studio/engine
+COPY jupyter-lite/extensions/go-dev-studio/scripts /src/go-dev-studio/scripts
+RUN mkdir /tmp/nm && cd /tmp/nm && npm init -y >/dev/null && npm install sql.js@1.13.0 @electric-sql/pglite@0.3.4 --no-fund --no-audit \
+    && cd /src/go-dev-studio/engine && go mod download && go test ./... \
+    && NODE_MODULES=/tmp/nm/node_modules bash /src/go-dev-studio/scripts/build-engine.sh /out \
+    && test -s /out/godev-analysis.wasm && test -s /out/godev-runner.wasm && test -s /out/godev.json
+
 FROM public.ecr.aws/docker/library/caddy:2-alpine AS caddy-builder
 
 FROM public.ecr.aws/docker/library/golang:1.24-alpine AS markdown-tools-builder
@@ -196,6 +207,7 @@ RUN python3 -m venv /opt/jupyterlite-py \
     && test -f /var/www/html/jupyter/lab/index.html && test -f /var/www/html/jupyter/build/lab/bundle.js \
     && rm -rf /var/www/html/jupyter-lite/.jupyterlite.doit.db /opt/jupyterlite-py \
     && chown -R l8user:l8group /var/www/html/jupyter
+COPY --from=godev-builder --chown=l8user:l8group /out /var/www/html/jupyter/godev
 # An invalid Caddyfile must fail the build (the running deployment stays up) instead of failing at start.
 RUN caddy validate --config /var/www/html/Caddyfile --adapter caddyfile
 

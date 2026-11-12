@@ -12,7 +12,8 @@ for (const [yearly, expected] of [[false, 20], [true, 192]]) {
     assert.equal(order.valid, true);
     const message = new URL(order.href).searchParams.get('text');
     assert.match(message, /Primera tokenización: incluida/);
-    assert.match(message, /Certificado PSOT: incluido/);
+    // the PSOT certificate, Jupyter MFA and Hashcod Craft are sold apart: never «included» in the Pro order
+    assert.doesNotMatch(message, /PSOT|Jupyter MFA|Hashcod Craft/);
     assert.match(message, new RegExp(`Total: US\\$${expected}\\.00`));
     assert.doesNotMatch(message, /RD\$|2,000|aparte|variables/);
     assert.equal(message.includes('Cédula: 001-1234567-8'), rd);

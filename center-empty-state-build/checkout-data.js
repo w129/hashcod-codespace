@@ -4,7 +4,14 @@ export function formatCedula(value) {
     : d.length > 3 ? `${d.slice(0, 3)}-${d.slice(3)}` : d;
 }
 
-// Hashcod Pro bundles platform access, the first tokenization and the PSOT certificate.
+// Hashcod Pro bundles platform access and the first tokenization; the PSOT certificate, Jupyter MFA and Hashcod Craft are sold apart.
+// Sold apart from Hashcod Pro (not in its price): shown under the total with their own price, and listed in the WhatsApp order only
+// as information, so the advisor can quote them. The total of the plan never includes them.
+export const SEPARATE_EXTRAS = [
+  { key: 'psot', label: 'Certificado PSOT', detail: 'Comprobante de registro con Prueba Sellada de Objeto y Tiempo', price: 'US$50–US$250' },
+  { key: 'jupyter', label: 'Jupyter MFA', detail: 'JupyterLab en el navegador con Go Dev Studio y Vim Motion Studio', price: 'US$378 al año' },
+  { key: 'craft', label: 'Hashcod Craft', detail: 'Procesador de textos estilo Word, en tu navegador (Toolbook)', price: 'US$256' },
+];
 // Yearly is twelve months with the existing 20% annual discount. No separate fees apply.
 export const PLAN_PRICES = Object.freeze({ monthly: 20, yearly: 192 });
 
@@ -97,7 +104,6 @@ export function checkoutOrder({ yearly = false, raas = null, rd = true, cedula =
     'Primera tokenización: incluida',
     ...active.map(p => partnerLine(p, partners[p.key])),
     `Total: ${amount}`,
-    'Certificado PSOT: incluido',
     `País de facturación: ${rd ? 'República Dominicana' : 'Otro país'}`,
     ...(rd && identity ? [`Cédula: ${identity}`] : []),
     `Comprobante fiscal: ${fiscal ? 'Sí' : 'No'}`,

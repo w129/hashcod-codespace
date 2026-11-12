@@ -40,6 +40,25 @@ body.hco-open { overflow: hidden !important; }
 .hco-totals strong { font-weight: 600; }
 .hco-totals small { color: #64748b; font-size: 13px; }
 .hco-totals > div > :last-child { font-family: 'IBM Plex Mono', monospace; white-space: nowrap; }
+/* sold apart: icon, name and detail, price on the right; never part of the total above */
+.hco-extras { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; border: 1px dashed #cbd5e1; border-radius: 14px; background: #f8fafc; }
+.hco-extras h2 { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #475569; }
+.hco-extras > p { margin: 0 0 4px; font-size: 13px; color: #64748b; }
+.hco-extra { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid #e2e8f0; }
+.hco-extra-icon { width: 36px; height: 36px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; background: #fff; border: 1px solid #e2e8f0; color: #0f172a; }
+.hco-extra-icon svg { width: 22px; height: 22px; }
+.hco-extra-icon--psot svg { width: 28px; height: 18px; }
+.hco-extra-name { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.hco-extra-name strong { font-weight: 600; color: #0f172a; }
+.hco-extra-name small { font-size: 13px; color: #64748b; }
+.hco-extra-price { font-family: 'IBM Plex Mono', monospace; font-weight: 600; color: #0f172a; white-space: nowrap; text-align: right; }
+@media (max-width: 480px) {
+  .hco-extras { padding: 14px; }
+  .hco-extra { grid-template-columns: 32px minmax(0, 1fr); row-gap: 4px; }
+  .hco-extra-icon { width: 32px; height: 32px; }
+  .hco-extra-price { grid-column: 2; text-align: left; }
+}
+
 .hco-summary-footer { margin-top: auto; display: flex; gap: 20px; flex-wrap: wrap; color: #64748b; font-size: 13px; }
 .hco-form { flex: 1 1 520px; min-width: 0; padding: 48px 56px; display: flex; justify-content: center; }
 .hco-form-inner { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 24px; }

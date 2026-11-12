@@ -55,6 +55,8 @@ components/file-vault-pdf/
 components/file-vault-pdf.bundle.js
 components/hashcod-location-map.bundle.js
 components/hashcod-location-map.bundle.css
+components/admin-dashboard.bundle.js
+components/admin-dashboard.bundle.css
 components/hashcod-location-map-worker.js
 
 # Generated standalone Requests backend for the Windows payload.

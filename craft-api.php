@@ -90,6 +90,8 @@ function craftCleanName($name): string {
 /** Returns true when the request was answered. */
 function craftHandleApi($uri): bool {
     if ((string)$uri !== '/api/hashcod-craft') return false;
+    require_once __DIR__ . '/account-addons-lib.php';
+    accountAddonGuard('craft');   // sold apart: the saved documents stay stored, and reopen once an administrator assigns it
     try { craftHandleApiInner(); }
     catch (RuntimeException $e) {
         if ($e->getMessage() !== 'shared_kv_unavailable') throw $e;

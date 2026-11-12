@@ -94,6 +94,9 @@ if (isset($data['subscription']) && is_array($data['subscription'])) $data['subs
 // edge function's subscription record, so it's layered on here, the same way trial already is above.
 if (!isset($data['subscription']) || !is_array($data['subscription'])) $data['subscription'] = [];
 $data['subscription']['guest'] = ['active' => guestActive()];
+// Tools sold apart that an administrator assigned to this account (account-addons-lib.php): the page shows only these.
+require_once __DIR__ . '/account-addons-lib.php';
+$data['addons'] = accountAddonsActive();
 hcsJson($data);
 
 

@@ -20,10 +20,12 @@ const shots = process.env.JUPYTER_SHOT_DIR || os.tmpdir();
   const servers = []; let browser;
   try {
     const env = { HASHCOD_SEAL_DB: path.join(tmp, 'db.sqlite'), HASHCOD_SEAL_DATA_DIR: path.join(tmp, 'data'), HASHCOD_SEAL_DOMAIN: 'hashcodcodespace.dev', RENDER: 'true', L8_AUTH_PEPPER: 'p'.repeat(40),
-      APP_ENV: 'test', L8_DATA_ENCRYPTION_KEY: crypto.randomBytes(32).toString('hex'), HASHCOD_OTS_CALENDARS: 'off', HASHCOD_STATE_DATABASE_URL: '', HASHCOD_JUPYTER_DIR: build };
+      APP_ENV: 'test', L8_DATA_ENCRYPTION_KEY: crypto.randomBytes(32).toString('hex'), HASHCOD_OTS_CALENDARS: 'off', HASHCOD_STATE_DATABASE_URL: '', HASHCOD_JUPYTER_DIR: build, HASHCOD_ADDONS_OPEN: '1' };
     const app = await httpsPhp({ script: path.join(root, 'router.php'), cwd: root, env, tls });
     const unbuilt = await httpsPhp({ script: path.join(root, 'router.php'), cwd: root, env: { ...env, HASHCOD_JUPYTER_DIR: path.join(tmp, 'nothing') }, tls });
-    servers.push(app, unbuilt);
+    // Jupyter MFA is sold apart: an account an administrator did not assign it to neither sees the button nor gets the files
+    const closed = await httpsPhp({ script: path.join(root, 'router.php'), cwd: root, env: { ...env, HASHCOD_ADDONS_OPEN: '' }, tls });
+    servers.push(app, unbuilt, closed);
     const base = app.url, host = base.replace('https://', '');
     const seal = o => execFileSync('php', ['-r', "require 'mldsa-access.php'; echo mldsaSeal(json_decode($argv[1],true));", JSON.stringify(o)], { cwd: root, encoding: 'utf8', env: { ...process.env, ...env } }).trim();
     const exp = Math.floor(Date.now() / 1000) + 86400;
@@ -70,6 +72,12 @@ const shots = process.env.JUPYTER_SHOT_DIR || os.tmpdir();
     const host2 = unbuilt.url.replace('https://', '');
     r = await get(unbuilt.url + '/jupyter/lab/index.html', `hashcod_platform_period_v1=${seal({ kind: 'platform-period-v1', host: host2, state: 'active', days: 10, expiresAt: exp, token: 't' })}; hashcod_policy_consent_v1=${seal({ kind: 'policy-consent-v1', host: host2, version: '2026.09.18-2', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) })}`);
     assert.equal(r.status, 503, 'not built: said, not a blank page');
+    const host3 = closed.url.replace('https://', '');
+    const closedPeriod = seal({ kind: 'platform-period-v1', host: host3, state: 'active', subscription: { tier: 'pro', expiresAt: exp + 800000 }, days: 10, expiresAt: exp, proExpiresAt: exp, token: 't' });
+    const closedCookies = `hashcod_platform_period_v1=${closedPeriod}; hashcod_policy_consent_v1=${seal({ kind: 'policy-consent-v1', host: host3, version: '2026.09.18-2', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) })}`;
+    r = await get(closed.url + '/jupyter/lab/index.html', closedCookies);
+    assert.equal(r.status, 403, 'Jupyter MFA not assigned: closed even with Pro');
+    assert.equal((await r.json()).code, 'addon_required');
 
     // JupyterLite's service worker is refused on a certificate error even with ignoreHTTPSErrors: the browser trusts the test's
     // throwaway certificate for real (production has a real one)

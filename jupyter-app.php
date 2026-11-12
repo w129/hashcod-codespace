@@ -36,6 +36,8 @@ function jupyterAppServe(string $uri): bool {
     if (getenv('HASHCOD_JUPYTER_OPEN') !== '1') {   // tests only: skip the platform period
         require_once __DIR__ . '/platform-period-lib.php';
         platformPeriodGuard(false);
+        require_once __DIR__ . '/account-addons-lib.php';
+        accountAddonGuard('jupyter');   // Jupyter MFA is sold apart: only accounts an administrator assigned it to
     }
     if ($uri === '/jupyter') { header('Location: ' . JUPYTER_PREFIX, true, 302); return true; }
     $root = realpath(jupyterAppRoot());

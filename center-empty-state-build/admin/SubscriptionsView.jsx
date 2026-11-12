@@ -3,9 +3,14 @@ import { fetchWithActionProof } from './adminPasskey';
 import { motion, useReducedMotion } from 'motion/react';
 import { Checkbox, CheckboxIndicator } from '../animate-ui/checkbox';
 import { Highlight, HighlightItem } from '../animate-ui/highlight';
-import { activationMessage, AFFILIATE_PARTNERS, parseOrderMessage } from '../checkout-data';
+import { activationMessage, AFFILIATE_PARTNERS, parseOrderMessage, SEPARATE_EXTRAS } from '../checkout-data';
+import JupyterIcon from '../JupyterIcon';
+import WordcraftIcon from '../WordcraftIcon';
+import PsotIcon from '../PsotIcon';
 
-// Negocio > Suscripciones. Three tools in one place:
+// Negocio > Suscripciones. Four tools in one place:
+//  - Herramientas aparte: assign or remove the tools sold apart from Pro (PSOT certificate, Jupyter MFA, Hashcod Craft) per account
+//    (POST /api/admin/addon-grant, /api/admin/addon-revoke). An account only sees Jupyter MFA and Hashcod Craft once assigned.
 //  - Pro por cuenta: give or take away Hashcod Pro on existing accounts (POST /api/admin/pro-grant, /api/admin/pro-revoke; the list is /api/admin/accounts).
 //  - Pagos: confirm a WhatsApp payment and issue the 6-digit activation code (what "Administrar pagos" did) through /api/platform-subscription.
 //  - Solicitudes: the private area of tokenization requests (what "Área privada de solicitudes" did) through /api/hashcod-tokenization.
@@ -19,7 +24,7 @@ const LOCKED_STATES = ['under_review', 'certified', 'rejected'];
 
 async function post(url, body, extra = {}) {
   // Granting or revoking Pro: with dual entry armed the server asks (428) for a passkey proof of this exact action and account.
-  const proof = { '/api/admin/pro-grant': 'pro-grant', '/api/admin/pro-revoke': 'pro-revoke' }[url];
+  const proof = { '/api/admin/pro-grant': 'pro-grant', '/api/admin/pro-revoke': 'pro-revoke', '/api/admin/addon-grant': 'addon-grant', '/api/admin/addon-revoke': 'addon-revoke' }[url];
   const response = proof ? await fetchWithActionProof(url, body, proof, body.id || body.email)
     : await fetch(url, { method: 'POST', credentials: 'same-origin', cache: 'no-store', headers: { 'Content-Type': 'application/json', ...extra }, body: JSON.stringify(body) });
   const data = await response.json().catch(() => ({}));
@@ -116,6 +121,96 @@ function ProTab() {
                 ? <><button type="button" className="hadm-btn hadm-btn--danger" disabled={busy} onClick={() => revoke(a)}>Confirmar</button><button type="button" className="hadm-btn" disabled={busy} onClick={() => setRevoking('')}>Cancelar</button></>
                 : <button type="button" className="hadm-btn" aria-label={`Quitar Pro a ${a.email}`} onClick={() => { setRevoking(a.id); setNotice(''); }}>Quitar Pro</button>}
             </span>
+          </motion.div>
+        </HighlightItem>)}
+      </Highlight>
+    </section>
+  </div>;
+}
+
+// Tools sold apart: what the checkout lists under «Se contratan aparte», with the length of one assignment.
+const ADDON_ICON = { psot: PsotIcon, jupyter: () => <JupyterIcon size={20} />, craft: WordcraftIcon };
+const ADDON_DAYS = { psot: 30, jupyter: 365, craft: 365 };
+const ADDON_SPAN = { psot: '30 días · se renueva cada mes', jupyter: '365 días', craft: '365 días' };
+const ADDONS = SEPARATE_EXTRAS.map(x => ({ ...x, Icon: ADDON_ICON[x.key], days: ADDON_DAYS[x.key], span: ADDON_SPAN[x.key] }));
+const addonLabel = key => ADDONS.find(a => a.key === key)?.label || key;
+const addonsOf = account => Object.entries(account.addons || {}).filter(([key, until]) => ADDON_DAYS[key] && until > 0);
+
+function AddonsTab() {
+  const reduce = useReducedMotion();
+  const id = useId();
+  const [state, load] = useAccounts();
+  const [query, setQuery] = useState(''), [picked, setPicked] = useState(null), [addon, setAddon] = useState('jupyter'), [custom, setCustom] = useState(false), [days, setDays] = useState('365');
+  const [busy, setBusy] = useState(false), [error, setError] = useState(''), [notice, setNotice] = useState(''), [removing, setRemoving] = useState('');
+  const accounts = state.data?.accounts || [];
+  const assigned = useMemo(() => accounts.filter(a => addonsOf(a).length).sort((a, b) => Math.min(...addonsOf(a).map(([, u]) => u)) - Math.min(...addonsOf(b).map(([, u]) => u))), [accounts]);
+  const matches = useMemo(() => { const q = query.trim().toLowerCase(); return q.length < 2 ? [] : accounts.filter(a => a.email.toLowerCase().includes(q)).slice(0, 6); }, [accounts, query]);
+  const customDays = Number.parseInt(days, 10);
+  const valid = picked && (!custom || (Number.isInteger(customDays) && customDays >= 1 && customDays <= 3650));
+  const current = picked ? picked.addons?.[addon] : 0;
+
+  async function grant(event) {
+    event.preventDefault();
+    if (!valid || busy) return;
+    setBusy(true); setError(''); setNotice('');
+    try {
+      const data = await post('/api/admin/addon-grant', { id: picked.id, email: picked.email, addon, ...(custom ? { days: customDays } : {}) });
+      setNotice(`${addonLabel(addon)} asignado a ${picked.email} hasta el ${dateText(data.until)}.`);
+      setPicked(null); setQuery('');
+      await load();
+    } catch (e) { setError(e.message); }
+    setBusy(false);
+  }
+  async function remove(account, key) {
+    setBusy(true); setError(''); setNotice('');
+    try {
+      await post('/api/admin/addon-revoke', { id: account.id, email: account.email, addon: key });
+      setNotice(`${addonLabel(key)} quitado a ${account.email}.`); setRemoving('');
+      await load();
+    } catch (e) { setError(e.message); }
+    setBusy(false);
+  }
+
+  return <div className="hadm-sub-stack">
+    <section className="hadm-card hadm-sub-card" aria-labelledby={`${id}-a`}>
+      <h2 id={`${id}-a`}>Asignar una herramienta aparte</h2>
+      <p className="hadm-note">Se venden aparte de Hashcod Pro. Jupyter MFA y Hashcod Craft no le aparecen a la cuenta hasta que se los asignes; al vencer o al quitarlos, desaparecen otra vez (sus documentos guardados no se borran).</p>
+      <form className="hadm-form" onSubmit={grant}>
+        <label className="hadm-field"><span>Cuenta</span>
+          <input type="search" autoComplete="off" placeholder="Escribe al menos 2 letras del correo" value={picked ? picked.email : query} readOnly={!!picked} onChange={e => setQuery(e.target.value)} aria-describedby={`${id}-h`} />
+        </label>
+        <p id={`${id}-h`} className="hadm-note">{state.status === 'loading' ? 'Leyendo las cuentas…' : picked ? 'Cuenta elegida.' : `${accounts.length.toLocaleString('es')} cuentas disponibles.`} {picked && <button type="button" className="hadm-link" onClick={() => setPicked(null)}>Cambiar</button>}</p>
+        {!picked && matches.length > 0 && <ul className="hadm-pick" aria-label="Cuentas encontradas">{matches.map(a => <li key={a.id}><button type="button" onClick={() => { setPicked(a); setNotice(''); }}>
+          <span>{a.email}</span>{addonsOf(a).map(([key]) => <span key={key} className="hadm-tag">{addonLabel(key)}</span>)}</button></li>)}</ul>}
+        <fieldset className="hadm-plans hadm-addons"><legend>Herramienta</legend>
+          {ADDONS.map(a => <label key={a.key} className="hadm-plan hadm-addon" data-on={addon === a.key} data-addon={a.key}>
+            <input type="radio" name={`${id}-addon`} checked={addon === a.key} onChange={() => { setAddon(a.key); setDays(String(a.days)); }} />
+            <span className="hadm-addon-icon" aria-hidden="true"><a.Icon /></span>
+            <b>{a.label}</b><small>{a.price}{a.priceNote ? ` · luego US$2/mes` : ''}</small><small>{a.span}</small></label>)}
+        </fieldset>
+        <label className="hadm-confirm"><Checkbox checked={custom} onCheckedChange={v => setCustom(v === true)} className="hadm-check" aria-label="Otra duración"><CheckboxIndicator className="hadm-check-mark" /></Checkbox>Otra duración (cortesía o prueba)</label>
+        {custom && <label className="hadm-field"><span>Días (1 a 3650)</span><input type="number" min="1" max="3650" step="1" inputMode="numeric" value={days} onChange={e => setDays(e.target.value)} /></label>}
+        {picked && current > 0 && <p className="hadm-note" role="status">Ya tiene {addonLabel(addon)} hasta el {dateText(current)}: el tiempo nuevo se suma.</p>}
+        <div className="hadm-row"><button type="submit" className="hadm-btn hadm-btn--danger" disabled={!valid || busy}>{busy ? 'Guardando…' : `Asignar ${addonLabel(addon)}`}</button></div>
+      </form>
+      {notice && <p className="hadm-notice hadm-inline" role="status">{notice}</p>}
+      {error && <p className="hadm-error-text" role="alert">{error}</p>}
+      {state.status === 'error' && <p className="hadm-error-text" role="alert">{state.error} <button type="button" className="hadm-link" onClick={load}>Reintentar</button></p>}
+    </section>
+    <section className="hadm-card hadm-sub-card" aria-labelledby={`${id}-b`}>
+      <h2 id={`${id}-b`}>Cuentas con herramientas aparte</h2>
+      <p className="hadm-note">{assigned.length ? `${assigned.length} ${assigned.length === 1 ? 'cuenta' : 'cuentas'} · las que vencen antes, primero.` : 'Ninguna cuenta tiene herramientas aparte asignadas todavía.'}</p>
+      <Highlight hover mode="parent" controlledItems className="hadm-menu-hl" containerClassName="hadm-acct-list">
+        {assigned.map((a, i) => <HighlightItem key={a.id} value={a.id}>
+          <motion.div className="hadm-acct hadm-acct--flush hadm-acct--addons" data-testid="addon-row" initial={reduce || i > 12 ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduce ? 0 : Math.min(i, 12) * 0.025, duration: 0.2 }}>
+            <span className="hadm-acct-avatar" aria-hidden="true">{(a.email[0] || '?').toUpperCase()}</span>
+            <span className="hadm-acct-main"><span className="hadm-acct-email">{a.email}</span>
+              <span className="hadm-addon-list">{addonsOf(a).map(([key, until]) => { const tag = `${a.id}:${key}`, Icon = ADDON_ICON[key]; return <span key={key} className="hadm-addon-chip" data-addon={key}>
+                <span className="hadm-addon-icon hadm-addon-icon--sm" aria-hidden="true"><Icon /></span><span><b>{addonLabel(key)}</b> hasta {dateText(until)}</span>
+                {removing === tag
+                  ? <><button type="button" className="hadm-btn hadm-btn--danger hadm-btn--sm" disabled={busy} onClick={() => remove(a, key)}>Confirmar</button><button type="button" className="hadm-btn hadm-btn--sm" disabled={busy} onClick={() => setRemoving('')}>Cancelar</button></>
+                  : <button type="button" className="hadm-btn hadm-btn--sm" aria-label={`Quitar ${addonLabel(key)} a ${a.email}`} onClick={() => { setRemoving(tag); setNotice(''); }}>Quitar</button>}
+              </span>; })}</span></span>
           </motion.div>
         </HighlightItem>)}
       </Highlight>
@@ -228,7 +323,7 @@ function RequestsTab({ authorized, setAuthorized }) {
   </section>;
 }
 
-const TABS = [['pro', 'Pro por cuenta'], ['pagos', 'Pagos'], ['solicitudes', 'Solicitudes']];
+const TABS = [['pro', 'Pro por cuenta'], ['aparte', 'Herramientas aparte'], ['pagos', 'Pagos'], ['solicitudes', 'Solicitudes']];
 
 export default function SubscriptionsView() {
   const reduce = useReducedMotion();
@@ -238,6 +333,6 @@ export default function SubscriptionsView() {
       {TABS.map(([value, label]) => <button key={value} type="button" role="tab" aria-selected={tab === value} className="hadm-tab" onClick={() => setTab(value)}>
         {label}{tab === value && <motion.span layoutId="hadm-sub-underline" className="hadm-tab-line" transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 36 }} />}</button>)}
     </div>
-    {tab === 'pro' ? <ProTab /> : tab === 'pagos' ? <PaymentsTab authorized={authorized} setAuthorized={setAuthorized} /> : <RequestsTab authorized={authorized} setAuthorized={setAuthorized} />}
+    {tab === 'pro' ? <ProTab /> : tab === 'aparte' ? <AddonsTab /> : tab === 'pagos' ? <PaymentsTab authorized={authorized} setAuthorized={setAuthorized} /> : <RequestsTab authorized={authorized} setAuthorized={setAuthorized} />}
   </div>;
 }

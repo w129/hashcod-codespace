@@ -99,12 +99,13 @@ const shots = process.env.JUPYTER_SHOT_DIR || os.tmpdir();
         const other = lab.locator('.jp-Launcher-section:has(.jp-Launcher-sectionTitle:text-is("Other"))');
         await other.waitFor({ timeout: 90000 });
         const cards = await other.locator('.jp-LauncherCard-label').allInnerTexts();
-        for (const name of ['YAML File', 'CoffeeScript File', 'Java File', 'Julia File', 'LESS File', 'LaTeX File', 'Bun File', 'Clojure File', 'Docker Compose File', 'Dart File', 'Handlebars File', 'Shell Script File', 'Makefile']) assert(cards.some(c => c.trim() === name), `«${name}» in Other: ` + JSON.stringify(cards));
+        for (const name of ['YAML File', 'CoffeeScript File', 'Java File', 'Julia File', 'LESS File', 'LaTeX File', 'Bun File', 'Clojure File', 'Docker Compose File', 'Dart File', 'Handlebars File', 'Shell Script File', 'Makefile', 'dotenv File', 'Gitignore File', 'Log File', 'XML File']) assert(cards.some(c => c.trim() === name), `«${name}» in Other: ` + JSON.stringify(cards));
         const card = id => other.locator(`.jp-LauncherCard:has([data-icon="hashcod-formats:${id}"])`);
         for (const [id, name, colour] of [['yaml', 'YAML File', '#CB171E'], ['coffeescript', 'CoffeeScript File', '#2F2625'], ['java', 'Java File', '#0074BD'],
           ['julia', 'Julia File', '#CB3C33'], ['less', 'LESS File', '#2A4D80'], ['latex', 'LaTeX File', 'M29.2 63H28'],
           ['bun', 'Bun File', '#FBF0DF'], ['clojure', 'Clojure File', '#91DC47'], ['docker-compose', 'Docker Compose File', '#019BC6'], ['dart', 'Dart File', '#00C4B3'], ['handlebars', 'Handlebars File', 'M49.444 48.231'],
-          ['shell', 'Shell Script File', '#4FA847'], ['makefile', 'Makefile', '#A42E2B']]) {
+          ['shell', 'Shell Script File', '#4FA847'], ['makefile', 'Makefile', '#A42E2B'],
+          ['dotenv', 'dotenv File', '#ECD53F'], ['git', 'Gitignore File', '#F34F29'], ['log', 'Log File', '#AFB42B'], ['xml', 'XML File', '#005FAD']]) {
           assert.equal((await card(id).locator('.jp-LauncherCard-label').innerText()).trim(), name);
           assert((await card(id).locator('.jp-LauncherCard-icon').innerHTML()).toUpperCase().includes(colour), `${name} carries its original logo (${colour})`);
         }
@@ -119,14 +120,15 @@ const shots = process.env.JUPYTER_SHOT_DIR || os.tmpdir();
         for (const [id, file, text, colour] of [['julia', 'untitled.jl', 'function cuadrado(x)', '#9558B2'], ['less', 'untitled.less', '@color-marca', '#2A4D80'], ['latex', 'untitled.tex', 'documentclass', 'M29.2 63H28'],
           ['clojure', 'untitled.clj', '(defn cuadrado', '#91DC47'], ['docker-compose', 'compose.yaml', 'image: nginx', '#019BC6'], ['dart', 'untitled.dart', 'void main()', '#00C4B3'],
           ['handlebars', 'untitled.hbs', '{{#each etiquetas}}', 'M49.444 48.231'], ['bun', 'untitled.ts', 'Bun.serve', null],
-          ['shell', 'untitled.sh', 'set -euo pipefail', '#4FA847'], ['makefile', 'Makefile', 'Hola desde make', '#A42E2B']]) {
+          ['shell', 'untitled.sh', 'set -euo pipefail', '#4FA847'], ['makefile', 'Makefile', 'Hola desde make', '#A42E2B'],
+          ['dotenv', '.env', 'APP_NOMBRE=mi-app', '#ECD53F'], ['git', '.gitignore', 'node_modules/', '#F34F29'], ['log', 'untitled.log', 'servidor iniciado', '#AFB42B'], ['xml', 'untitled.xml', '<catalogo>', '#005FAD']]) {
           await lab.locator('.lm-TabBar-tab:has-text("Launcher")').first().click().catch(() => {});
           await card(id).click();
           await lab.locator(`.jp-FileEditor .cm-content:has-text("${text}")`).waitFor({ timeout: 30000 });
           const item = lab.locator('.jp-DirListing-item').filter({ has: lab.locator('.jp-DirListing-itemText', { hasText: new RegExp('^' + file.replace('untitled.', 'untitled\\d*.').replace('.', '\\.') + '$') }) });
           await item.waitFor({ timeout: 15000 }).catch(async () => { throw new Error(`${file} not in the file browser: ` + JSON.stringify(await lab.locator('.jp-DirListing-itemText').allInnerTexts())); });
           if (colour) assert((await item.locator('.jp-DirListing-itemIcon').innerHTML()).toUpperCase().includes(colour.toUpperCase()), `${file} shows its logo in the file browser`);
-          if (id !== 'makefile') assert(await lab.locator('.jp-FileEditor .cm-content [class*="ͼ"]').count() > 0, `${file} opens with syntax colouring`);   // JupyterLab has no Make mode
+          if (!['makefile', 'git', 'log'].includes(id)) assert(await lab.locator('.jp-FileEditor .cm-content [class*="ͼ"]').count() > 0, `${file} opens with syntax colouring`);   // no editor mode for Make, .gitignore or logs
         }
       }
       if (width > 760) {   // JupyterLab: file browser, open the welcome notebook

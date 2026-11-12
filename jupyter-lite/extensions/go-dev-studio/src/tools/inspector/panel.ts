@@ -9,7 +9,7 @@ import { current } from '../../shared/settings';
 import { notifyError, notifySuccess } from '../../shared/notifications';
 import type { Change, Finding, Fix, InspectResult } from '../../shared/types';
 import { ToolPanel, badge, button, clear, confirm, diffView, emptyState, errorState, fmtMs, h, loadingState } from '../../shared/ui';
-import { activeGoEditor, analysisRequest, readText, reveal, writeText, type ToolContext } from '../../shared/workspace';
+import { activeGoEditor, noGoMessage, analysisRequest, readText, reveal, writeText, type ToolContext } from '../../shared/workspace';
 
 const TONE = { error: 'error', warning: 'warn', info: 'info' } as const;
 const LABEL = { error: 'Error', warning: 'Aviso', info: 'Formato' } as const;
@@ -59,7 +59,7 @@ export class InspectorPanel extends ToolPanel {
   async run(manual: boolean): Promise<void> {
     const ed = activeGoEditor(this.ctx);
     if (!ed) {
-      clear(this.list, emptyState('Abre un archivo .go', 'El inspector analiza el paquete del archivo de Go activo.'));
+      clear(this.list, emptyState('Necesitas un archivo Go', noGoMessage(this.ctx), button('Crear un archivo Go', () => void this.ctx.app.commands.execute('godev:file-creator'), { kind: 'primary' })));
       clear(this.summary); clear(this.notes);
       this.setStatus('sin archivo Go');
       return;

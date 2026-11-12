@@ -699,7 +699,10 @@ function securityIsDeniedPath($uri) {
         if ($uriLower === rtrim($p, '/') || strpos($uriLower, $p) === 0) return true;
     }
 
-    if (preg_match('/\.(env|sql|sqlite|sqlite3|bak|old|swp|dist|ini|yml|yaml|toml|lock|log|sh|bash|zsh|phar|phtml|enc)$/i', $uriLower)) {
+    // Jupyter's starter files (/jupyter/files/, e.g. plantilla.yaml) are public content of the build, served by jupyter-app.php only
+    // from inside that folder: their extension is not a reason to hide them. Everything else keeps the extension rule.
+    $jupyterStarter = strpos($uriLower, '/jupyter/files/') === 0;
+    if (!$jupyterStarter && preg_match('/\.(env|sql|sqlite|sqlite3|bak|old|swp|dist|ini|yml|yaml|toml|lock|log|sh|bash|zsh|phar|phtml|enc)$/i', $uriLower)) {
         return true;
     }
     if (preg_match('/\.php$/i', $uriLower)) {

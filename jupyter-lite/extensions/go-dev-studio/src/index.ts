@@ -11,7 +11,7 @@ import { ISettingRegistry } from '@jupyterlab/settingregistry';
 import { AnalysisClient } from './shared/apiClient';
 import { initDiagnostics } from './shared/notifications';
 import { bindSettings } from './shared/settings';
-import type { ToolContext } from './shared/workspace';
+import { watchGoEditors, type ToolContext } from './shared/workspace';
 import { registerCommands } from './launcher/registerCommands';
 import { registerLauncher } from './launcher/registerLauncher';
 import { GoCompletionProvider } from './tools/completion/provider';
@@ -29,6 +29,7 @@ const plugin: JupyterFrontEndPlugin<void> = {
     const ctx: ToolContext = { app, docManager, browser, editors, analysis: new AnalysisClient(), contents: app.serviceManager.contents };
     initDiagnostics(ctx.contents);
     bindSettings(settings, PLUGIN_ID);
+    watchGoEditors(ctx);
     registerCommands(ctx);
     registerLauncher(app, launcher);
     if (completion) completion.registerProvider(new GoCompletionProvider(ctx, completion));

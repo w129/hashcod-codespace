@@ -91,7 +91,7 @@ func Parse(gomod, gosum string) (Info, error) {
 		return Info{}, fmt.Errorf("go.mod no es válido: %v", err)
 	}
 	sum, bad := ParseSum(gosum)
-	info := Info{Problems: bad, SumLines: len(sum)}
+	info := Info{Problems: append([]string{}, bad...), SumLines: len(sum), Requires: []Require{}}
 	if f.Module != nil {
 		info.Module = f.Module.Mod.Path
 	} else {

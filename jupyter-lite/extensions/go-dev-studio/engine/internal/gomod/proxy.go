@@ -22,7 +22,7 @@ import (
 )
 
 // SumKey is the public key of sum.golang.org (the value cmd/go ships).
-const SumKey = "sum.golang.org+033de0ae+Ac4zctda0e5eza+HJyk9SxEdh+s3Ri18vi8fMxhzHPEN"
+const SumKey = "sum.golang.org+033de0ae+Ac4zctda0e5eza+HJyk9SxEdh+s3Ux18htTTAD8OuAn8"
 
 // Remote talks to a module proxy and a checksum database.
 type Remote struct {

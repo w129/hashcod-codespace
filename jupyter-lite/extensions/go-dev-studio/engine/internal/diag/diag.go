@@ -89,7 +89,7 @@ type Result struct {
 
 // Run inspects p. Only findings in files of the package are returned; the analyzers' own failures become notes.
 func Run(p *load.Package) Result {
-	var r Result
+	r := Result{Findings: []Finding{}, Ran: []string{}, Skipped: []string{}, Missing: []string{}, Notes: []string{}}
 	for _, e := range p.ParseErrs {
 		r.Findings = append(r.Findings, Finding{Problem: e, Severity: "error", Source: "compilador"})
 	}
@@ -104,7 +104,9 @@ func Run(p *load.Package) Result {
 		f.Fixes = typeErrorFixes(p, e)
 		r.Findings = append(r.Findings, f)
 	}
-	r.Missing = p.Missing
+	if p.Missing != nil {
+		r.Missing = p.Missing
+	}
 	hasErrors := p.HasErrors()
 	analyzers := append(append([]*analysis.Analyzer{}, Vet...), Extra...)
 	d := newDriver(p)

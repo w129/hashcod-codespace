@@ -114,7 +114,7 @@ func Complete(u *stdtypes.Universe, req Request) (Result, error) {
 		return Result{}, fmt.Errorf("no se pudo leer %s", req.File)
 	}
 	c.path, _ = astutil.PathEnclosingInterval(c.file, c.pos, c.pos)
-	res := Result{Context: ctx}
+	res := Result{Context: ctx, Items: []Item{}}
 	switch ctx {
 	case "member":
 		c.members(&res)
@@ -341,13 +341,13 @@ func (c *completer) detail(o types.Object) string {
 
 // doc finds the doc comment of objects declared in this package's files.
 func (c *completer) doc(o types.Object) string {
-	if o.Pkg() != c.p.Types || !o.Pos().IsValid() {
-		if pn, ok := o.(*types.PkgName); ok {
-			return c.synopsis(pn.Imported().Path())
-		}
+	if pn, ok := o.(*types.PkgName); ok {
+		return c.synopsis(pn.Imported().Path())
+	}
+	if !o.Pos().IsValid() {
 		return ""
 	}
-	for _, f := range c.p.Files {
+	for _, f := range append(append([]*ast.File{}, c.p.Files...), c.p.Deps...) {
 		if f.Pos() > o.Pos() || f.End() < o.Pos() {
 			continue
 		}

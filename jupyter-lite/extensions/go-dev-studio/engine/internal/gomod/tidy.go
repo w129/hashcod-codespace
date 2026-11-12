@@ -122,7 +122,7 @@ func Tidy(ctx context.Context, r *Remote, gomod, gosum string, imports []string)
 	for _, rq := range f.Require {
 		requires[rq.Mod.Path] = rq.Mod.Version
 	}
-	var plan Plan
+	plan := Plan{Added: []string{}, Removed: []string{}, Changed: []string{}, Unresolved: []string{}, BuildList: []string{}, Edges: []string{}}
 	direct := map[string]string{}
 	sort.Strings(imports)
 	for _, imp := range imports {
@@ -228,7 +228,7 @@ type VersionInfo struct {
 
 // Versions reports available versions and retractions (read from the latest version's go.mod, as the go command does).
 func Versions(ctx context.Context, r *Remote, path, current string) (VersionInfo, error) {
-	vi := VersionInfo{Path: path, Current: current}
+	vi := VersionInfo{Path: path, Current: current, Versions: []string{}, Retracted: []string{}}
 	list, err := r.Versions(ctx, path)
 	if err != nil {
 		return vi, err

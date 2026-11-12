@@ -23,8 +23,9 @@ function jupyterAppHeaders(string $type, bool $html, string $inlineHashes = ''):
     // deploy shows at once; other files can be kept an hour
     header('Cache-Control: ' . ($html ? 'no-cache' : 'public, max-age=3600'));
     // JupyterLab's bundles use eval in a few places and Pyodide compiles WebAssembly: both are needed for the kernel to start.
+    // Go Dev Studio's module manager reads the Go module proxy and checksum database (proxy.golang.org, sum.golang.org).
     header("Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval'" . $inlineHashes . " https://cdn.jsdelivr.net; worker-src 'self' blob:; "
-        . "connect-src 'self' https://cdn.jsdelivr.net https://pypi.org https://files.pythonhosted.org; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; "
+        . "connect-src 'self' https://cdn.jsdelivr.net https://pypi.org https://files.pythonhosted.org https://proxy.golang.org https://sum.golang.org; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; "
         . "font-src 'self' data:; frame-src 'self' blob:; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'");
 }
 

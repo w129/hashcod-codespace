@@ -22,6 +22,7 @@ type importer struct {
 	done    map[string]*types.Package
 	missing []string
 	stack   []string
+	files   []*ast.File
 }
 
 func (im *importer) Import(path string) (*types.Package, error) {
@@ -55,7 +56,7 @@ func (im *importer) Import(path string) (*types.Package, error) {
 	var parsed []*ast.File
 	name := ""
 	for _, n := range names {
-		f, err := parser.ParseFile(im.fset, path+"/"+n, files[n], parser.SkipObjectResolution)
+		f, err := parser.ParseFile(im.fset, path+"/"+n, files[n], parser.SkipObjectResolution|parser.ParseComments)
 		if f == nil || err != nil || ignored(f) || f.Name.Name == "main" || strings.HasSuffix(f.Name.Name, "_test") {
 			continue
 		}
@@ -64,6 +65,7 @@ func (im *importer) Import(path string) (*types.Package, error) {
 		}
 		if f.Name.Name == name {
 			parsed = append(parsed, f)
+			im.files = append(im.files, f)
 		}
 	}
 	conf := types.Config{Importer: im, GoVersion: GoVersion, Sizes: types.SizesFor("gc", "wasm"), Error: func(error) {}, IgnoreFuncBodies: true}

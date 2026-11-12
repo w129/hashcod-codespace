@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="bg-go-test-lab" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(256 248) rotate(90) scale(210)">
+      <stop offset="0%" stop-color="#1A1D27"/>
+      <stop offset="100%" stop-color="#11141C"/>
+    </radialGradient>
+    <filter id="glow-go-test-lab" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="ringglow-go-test-lab" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <circle cx="256" cy="256" r="222" fill="#080B12"/>
+  <circle cx="256" cy="256" r="188" fill="url(#bg-go-test-lab)"/>
+  <circle cx="256" cy="256" r="188" fill="none" stroke="#FF4BC1" stroke-opacity="0.18" stroke-width="4" filter="url(#ringglow-go-test-lab)"/>
+  <circle cx="256" cy="256" r="160" fill="none" stroke="#FF4BC1" stroke-opacity="0.35" stroke-width="3"/>
+  <g color="#FF4BC1" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow-go-test-lab)">
+    <path d="M256 157 V203" />
+    <path d="M355 256 H309" />
+    <path d="M256 355 V309" />
+    <path d="M157 256 H203" />
+    <path d="M256 202 C291 202 320 221 335 255 C320 291 291 310 256 310 C221 310 192 291 177 255 C192 221 221 202 256 202 Z" />
+    <path d="M224 256 L256 224 L288 256 L256 288 Z" />
+    <circle cx="256" cy="157" r="12" fill="currentColor" stroke="none" />
+    <circle cx="355" cy="256" r="12" fill="currentColor" stroke="none" />
+    <circle cx="256" cy="355" r="12" fill="currentColor" stroke="none" />
+    <circle cx="157" cy="256" r="12" fill="currentColor" stroke="none" />
+  </g>
+</svg>

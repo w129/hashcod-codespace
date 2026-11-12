@@ -218,6 +218,7 @@ func TestFuncs(p Program) (tests, benches []string, err error) {
 		return nil, nil, errors.New(l.Clean(err.Error()))
 	}
 	syms := i.Symbols(l.ImportPath)[l.ImportPath]
+	tests, benches = []string{}, []string{}
 	for name, sym := range syms {
 		switch sym.Interface().(type) {
 		case func(*testing.T):
@@ -248,8 +249,8 @@ func Collect(p Program) ([]testing.InternalTest, []testing.InternalBenchmark, *L
 	if err := i.EvalTest(l.ImportPath); err != nil {
 		return nil, nil, l, errors.New(l.Clean(err.Error()))
 	}
-	var tests []testing.InternalTest
-	var benches []testing.InternalBenchmark
+	tests := []testing.InternalTest{}
+	benches := []testing.InternalBenchmark{}
 	for name, sym := range i.Symbols(l.ImportPath)[l.ImportPath] {
 		switch fn := sym.Interface().(type) {
 		case func(*testing.T):
@@ -537,7 +538,7 @@ func (s *Session) Terminate() { s.dbg.Terminate() }
 func (s *Session) Goroutines() []map[string]any {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	var out []map[string]any
+	out := []map[string]any{}
 	for _, g := range s.dbg.GoRoutines() {
 		item := map[string]any{"id": g.ID(), "name": g.Name(), "stopped": !s.running[g.ID()]}
 		if e, ok := s.last[g.ID()]; ok && !s.running[g.ID()] {
@@ -569,7 +570,7 @@ func (s *Session) Stack(g int) ([]Frame, error) {
 	if err != nil {
 		return nil, err
 	}
-	var out []Frame
+	out := []Frame{}
 	for k, f := range e.Frames(0, e.FrameDepth()) {
 		pos := f.Position()
 		file, line := s.where(pos.Filename, pos.Line)
@@ -603,7 +604,7 @@ func (s *Session) Variables(g, frame int, path string) ([]Var, error) {
 		return nil, err
 	}
 	if path == "" {
-		var out []Var
+		out := []Var{}
 		for _, v := range vars {
 			if v.Name == "" || v.Name == "_" {
 				continue
@@ -756,13 +757,13 @@ func describe(name, path string, v reflect.Value) Var {
 }
 
 func children(path string, v reflect.Value) []Var {
+	out := []Var{}
 	for v.Kind() == reflect.Interface || v.Kind() == reflect.Ptr {
 		if v.IsNil() {
-			return nil
+			return out
 		}
 		v = v.Elem()
 	}
-	var out []Var
 	switch v.Kind() {
 	case reflect.Struct:
 		for i := 0; i < v.NumField(); i++ {

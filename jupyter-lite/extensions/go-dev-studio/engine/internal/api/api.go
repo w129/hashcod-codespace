@@ -22,6 +22,7 @@ import (
 	"hashcod.dev/godev/internal/complete"
 	"hashcod.dev/godev/internal/create"
 	"hashcod.dev/godev/internal/diag"
+	"hashcod.dev/godev/internal/edit"
 	"hashcod.dev/godev/internal/gomod"
 	"hashcod.dev/godev/internal/load"
 	"hashcod.dev/godev/internal/refactor"
@@ -173,6 +174,15 @@ func Call(ctx context.Context, method string, params []byte) (out any, err error
 			return nil, err
 		}
 		return res, nil
+	case "applyEdits":
+		var req struct {
+			Files map[string]string `json:"files"`
+			Edits []edit.Edit       `json:"edits"`
+		}
+		if err := dec(&req); err != nil {
+			return nil, err
+		}
+		return edit.Changes(req.Files, req.Edits)
 	case "create":
 		var req create.Request
 		if err := dec(&req); err != nil {
@@ -309,6 +319,8 @@ func hover(u *stdtypes.Universe, req complete.Request) (*Hover, error) {
 	if o.Pkg() == p.Types && o.Pos().IsValid() {
 		h.DefFile, h.DefLine, h.DefCol = p.Position(o.Pos())
 		h.Doc = docOf(p, o)
+	} else if o.Pos().IsValid() {
+		h.Doc = docOf(p, o) // a package of the same module or a downloaded one: its source is loaded
 	} else if pn, ok := o.(*types.PkgName); ok {
 		for _, sp := range u.Public() {
 			if sp.Path == pn.Imported().Path() {
@@ -320,7 +332,7 @@ func hover(u *stdtypes.Universe, req complete.Request) (*Hover, error) {
 }
 
 func docOf(p *load.Package, o types.Object) string {
-	for _, f := range p.Files {
+	for _, f := range append(append([]*ast.File{}, p.Files...), p.Deps...) {
 		if o.Pos() < f.Pos() || o.Pos() > f.End() {
 			continue
 		}
@@ -372,7 +384,7 @@ func symbols(u *stdtypes.Universe, req load.Request) ([]Symbol, error) {
 		}
 		return pk.Name()
 	}
-	var out []Symbol
+	out := []Symbol{}
 	sc := p.Types.Scope()
 	for _, name := range sc.Names() {
 		o := sc.Lookup(name)

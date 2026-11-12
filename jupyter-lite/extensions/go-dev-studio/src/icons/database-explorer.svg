@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="bg-database-explorer" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(256 248) rotate(90) scale(210)">
+      <stop offset="0%" stop-color="#1A1D27"/>
+      <stop offset="100%" stop-color="#11141C"/>
+    </radialGradient>
+    <filter id="glow-database-explorer" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="ringglow-database-explorer" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <circle cx="256" cy="256" r="222" fill="#080B12"/>
+  <circle cx="256" cy="256" r="188" fill="url(#bg-database-explorer)"/>
+  <circle cx="256" cy="256" r="188" fill="none" stroke="#FF6B6B" stroke-opacity="0.18" stroke-width="4" filter="url(#ringglow-database-explorer)"/>
+  <circle cx="256" cy="256" r="160" fill="none" stroke="#FF6B6B" stroke-opacity="0.35" stroke-width="3"/>
+  <g color="#FF6B6B" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow-database-explorer)">
+    <path d="M181 188 L256 152 L331 188 L256 224 Z" />
+    <path d="M181 256 L256 220 L331 256 L256 292 Z" />
+    <path d="M181 324 L256 288 L331 324 L256 360 Z" />
+    <path d="M256 152 V360" />
+    <circle cx="256" cy="152" r="10" fill="currentColor" stroke="none" />
+    <circle cx="256" cy="256" r="10" fill="currentColor" stroke="none" />
+    <circle cx="256" cy="360" r="10" fill="currentColor" stroke="none" />
+  </g>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="bg-go-debugger" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(256 248) rotate(90) scale(210)">
+      <stop offset="0%" stop-color="#1A1D27"/>
+      <stop offset="100%" stop-color="#11141C"/>
+    </radialGradient>
+    <filter id="glow-go-debugger" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="ringglow-go-debugger" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <circle cx="256" cy="256" r="222" fill="#080B12"/>
+  <circle cx="256" cy="256" r="188" fill="url(#bg-go-debugger)"/>
+  <circle cx="256" cy="256" r="188" fill="none" stroke="#F8C84B" stroke-opacity="0.18" stroke-width="4" filter="url(#ringglow-go-debugger)"/>
+  <circle cx="256" cy="256" r="160" fill="none" stroke="#F8C84B" stroke-opacity="0.35" stroke-width="3"/>
+  <g color="#F8C84B" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow-go-debugger)">
+    <path d="M138 205 C185 213 198 228 222 256 C197 283 184 300 138 307" />
+    <path d="M374 205 C327 213 314 228 290 256 C315 283 328 300 374 307" />
+    <path d="M193 178 C230 185 240 212 256 256 C240 301 230 327 193 334" />
+    <path d="M319 178 C282 185 272 212 256 256 C272 301 282 327 319 334" />
+    <circle cx="256" cy="256" r="14" fill="none" />
+    <circle cx="138" cy="307" r="11" fill="currentColor" stroke="none" />
+    <circle cx="374" cy="205" r="11" fill="currentColor" stroke="none" />
+  </g>
+</svg>

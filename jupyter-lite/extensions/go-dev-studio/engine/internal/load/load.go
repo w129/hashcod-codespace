@@ -38,7 +38,8 @@ type Package struct {
 	Info      *types.Info
 	ParseErrs []Problem
 	TypeErrs  []types.Error
-	Missing   []string // imports that are neither standard nor downloaded
+	Missing   []string    // imports that are neither standard nor downloaded
+	Deps      []*ast.File // parsed files of imported module packages (same FileSet), for their doc comments
 	Universe  *stdtypes.Universe
 }
 
@@ -114,6 +115,7 @@ func Load(u *stdtypes.Universe, req Request) (*Package, error) {
 	}
 	p.Types, _ = conf.Check(pkgPath, p.Fset, p.Files, p.Info)
 	p.Missing = imp.missing
+	p.Deps = imp.files
 	return p, nil
 }
 

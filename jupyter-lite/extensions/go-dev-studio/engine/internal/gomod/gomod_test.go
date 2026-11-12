@@ -8,6 +8,9 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
+	"runtime"
 	"sort"
 	"strings"
 	"testing"
@@ -206,5 +209,19 @@ func TestInitParseAndSetRequire(t *testing.T) {
 	info, _ := Parse(out, "")
 	if info.Requires[0].Status != "sin go.sum" || len(info.Problems) != 1 {
 		t.Fatalf("missing go.sum must be a problem: %+v", info)
+	}
+}
+
+// The checksum database key must be exactly the one the go command ships (cmd/go/internal/modfetch/key.go).
+func TestSumKeyMatchesGoCommand(t *testing.T) {
+	src, err := os.ReadFile(filepath.Join(runtime.GOROOT(), "src", "cmd", "go", "internal", "modfetch", "key.go"))
+	if err != nil {
+		t.Skip("Go source not available: ", err)
+	}
+	if !strings.Contains(string(src), `"`+SumKey+`"`) {
+		t.Fatalf("SumKey differs from cmd/go's: %s", SumKey)
+	}
+	if _, err := note.NewVerifier(SumKey); err != nil {
+		t.Fatal(err)
 	}
 }

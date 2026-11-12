@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="bg-smart-completion" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(256 248) rotate(90) scale(210)">
+      <stop offset="0%" stop-color="#1A1D27"/>
+      <stop offset="100%" stop-color="#11141C"/>
+    </radialGradient>
+    <filter id="glow-smart-completion" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="ringglow-smart-completion" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <circle cx="256" cy="256" r="222" fill="#080B12"/>
+  <circle cx="256" cy="256" r="188" fill="url(#bg-smart-completion)"/>
+  <circle cx="256" cy="256" r="188" fill="none" stroke="#39D2FF" stroke-opacity="0.18" stroke-width="4" filter="url(#ringglow-smart-completion)"/>
+  <circle cx="256" cy="256" r="160" fill="none" stroke="#39D2FF" stroke-opacity="0.35" stroke-width="3"/>
+  <g color="#39D2FF" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow-smart-completion)">
+    <path d="M155 184 C169 143 206 121 250 121 C302 121 343 150 357 198" />
+    <path d="M355 327 C340 367 302 391 255 391 C210 391 174 370 158 333" />
+    <path d="M209 304 C184 287 170 259 170 228 C170 200 183 174 205 157" />
+    <path d="M301 208 C326 225 341 252 341 285 C341 311 331 334 313 351" />
+    <path d="M255 205 L269 233 L300 238 L277 259 L283 290 L255 275 L227 290 L233 259 L210 238 L241 233 Z" />
+    <circle cx="357" cy="198" r="11" fill="currentColor" stroke="none" />
+    <circle cx="157" cy="333" r="11" fill="currentColor" stroke="none" />
+  </g>
+</svg>

@@ -1,0 +1,53 @@
+{
+  "name": "@hashcod/go-dev-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Go Dev Studio: ocho herramientas de Go en el navegador para el JupyterLab de Hashcod Codespace (crear, completar, inspeccionar, refactorizar, probar, depurar, módulos y bases de datos)",
+  "license": "MIT",
+  "main": "lib/index.js",
+  "files": [
+    "lib/**/*.js",
+    "style/*.css",
+    "schema/*.json"
+  ],
+  "scripts": {
+    "build:engine": "bash scripts/build-engine.sh",
+    "build": "tsc -p tsconfig.json && jupyter labextension build .",
+    "test": "node tests/unit.cjs"
+  },
+  "dependencies": {
+    "@jupyterlab/application": "4.5.7",
+    "@jupyterlab/apputils": "4.5.7",
+    "@jupyterlab/codeeditor": "4.5.7",
+    "@jupyterlab/completer": "4.5.7",
+    "@jupyterlab/coreutils": "6.5.7",
+    "@jupyterlab/docmanager": "4.5.7",
+    "@jupyterlab/fileeditor": "4.5.7",
+    "@jupyterlab/filebrowser": "4.5.7",
+    "@jupyterlab/launcher": "4.5.7",
+    "@jupyterlab/services": "7.5.7",
+    "@jupyterlab/settingregistry": "4.5.7",
+    "@jupyterlab/ui-components": "4.5.7",
+    "@lumino/coreutils": "^2.0.0",
+    "@lumino/polling": "^2.0.0",
+    "@lumino/signaling": "^2.0.0",
+    "@lumino/widgets": "^2.3.1-alpha.1"
+  },
+  "devDependencies": {
+    "@jupyterlab/builder": "4.5.7",
+    "typescript": "~5.7.3",
+    "sql.js": "1.13.0",
+    "@electric-sql/pglite": "0.3.4"
+  },
+  "jupyterlab": {
+    "extension": true,
+    "outputDir": "labextension",
+    "schemaDir": "schema"
+  },
+  "styleModule": "style/index.js",
+  "overrides": {
+    "@jupyterlab/apputils": "4.5.7",
+    "@jupyterlab/ui-components": "4.5.7",
+    "webpack": "5.98.0"
+  }
+}

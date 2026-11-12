@@ -20,6 +20,6 @@ Las constancias impresas llevan un **código QR**. Escanéalo o abre el enlace p
 
 ## Primera tokenización y certificado PSOT
 
-Hashcod Pro incluye la **primera tokenización**. El **certificado PSOT** (comprobante de registro) se contrata aparte: un primer pago de entre US$50 y US$250 y, después, US$2 al mes para mantenerlo. Consulta [Planes y pagos](planes).
+Hashcod Pro incluye la **primera tokenización**. El **certificado PSOT** (comprobante de registro) se contrata aparte: un primer pago de entre US$50 y US$250 y, después, US$2 al mes para mantenerlo. El botón «Solicitar una constancia» aparece cuando el administrador activa el certificado PSOT en tu cuenta; las constancias que ya tienes siguen disponibles siempre. Consulta [Planes y pagos](planes).
 
 > Las constancias son un registro técnico de existencia e integridad; no sustituyen un trámite legal que exija otro tipo de prueba.

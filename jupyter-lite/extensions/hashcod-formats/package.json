@@ -2,7 +2,7 @@
   "name": "@hashcod/jupyter-formats",
   "version": "1.0.0",
   "private": true,
-  "description": "YAML, CoffeeScript y Java en el lanzador de Jupyter de Hashcod Codespace, con sus iconos originales",
+  "description": "YAML, CoffeeScript, Java, Julia, LESS, LaTeX, Bun, Clojure, Docker Compose, Dart, Handlebars, Shell Script y Makefile en el lanzador de Jupyter de Hashcod Codespace, con sus iconos originales",
   "license": "MIT",
   "main": "lib/index.js",
   "files": [

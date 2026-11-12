@@ -1,0 +1,51 @@
+{
+  "name": "@hashcod/vim-motion-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vim Motion Studio: edición modal Vim (motor @replit/codemirror-vim) en los editores y notebooks del JupyterLab de Hashcod Codespace, con registros, macros, búsqueda y sustitución, comandos Ex, atajos configurables e integración con Go Dev Studio",
+  "license": "MIT",
+  "main": "lib/index.js",
+  "files": [
+    "lib/**/*.js",
+    "style/*.css",
+    "style/index.js",
+    "schema/*.json"
+  ],
+  "scripts": {
+    "build": "node scripts/gen-icon.cjs && tsc -p tsconfig.json && jupyter labextension build .",
+    "test": "node tests/run-unit.cjs"
+  },
+  "dependencies": {
+    "@codemirror/state": "^6.2.0",
+    "@codemirror/view": "^6.9.6",
+    "@jupyterlab/application": "^4.5.7",
+    "@jupyterlab/apputils": "^4.6.7",
+    "@jupyterlab/codeeditor": "^4.5.7",
+    "@jupyterlab/codemirror": "^4.5.7",
+    "@jupyterlab/coreutils": "^6.5.7",
+    "@jupyterlab/fileeditor": "^4.5.7",
+    "@jupyterlab/launcher": "^4.5.7",
+    "@jupyterlab/mainmenu": "^4.5.7",
+    "@jupyterlab/notebook": "^4.5.7",
+    "@jupyterlab/settingregistry": "^4.5.7",
+    "@jupyterlab/statusbar": "^4.5.7",
+    "@jupyterlab/ui-components": "^4.5.7",
+    "@lumino/widgets": "^2.3.1-alpha.1",
+    "@replit/codemirror-vim": "6.3.0"
+  },
+  "devDependencies": {
+    "@jupyterlab/builder": "4.5.7",
+    "typescript": "~5.7.3"
+  },
+  "jupyterlab": {
+    "extension": true,
+    "outputDir": "labextension",
+    "schemaDir": "schema"
+  },
+  "styleModule": "style/index.js",
+  "overrides": {
+    "@jupyterlab/apputils": "4.6.7",
+    "@jupyterlab/ui-components": "4.5.7",
+    "webpack": "5.98.0"
+  }
+}

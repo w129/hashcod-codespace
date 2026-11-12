@@ -1,0 +1,70 @@
+/* Vim Motion Studio — same design language as Go Dev Studio: JupyterLab tokens (--jp-*), tinted backgrounds that read well in
+   light and dark themes, 4/8/12/16/24 px spacing, container queries so the panel adapts to its own width. */
+.vms-panel { container-type: inline-size; display: flex; flex-direction: column; height: 100%; overflow: hidden; background: var(--jp-layout-color1); color: var(--jp-ui-font-color1); font-family: var(--jp-ui-font-family); font-size: var(--jp-ui-font-size1); }
+.vms-panel__header { display: flex; gap: 12px; align-items: center; padding: 16px 20px 12px; border-bottom: 1px solid var(--jp-border-color2); }
+.vms-panel__mark { flex: none; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+.vms-panel__title { margin: 0; font-size: var(--jp-ui-font-size3); font-weight: 600; letter-spacing: -.01em; }
+.vms-panel__subtitle { margin: 2px 0 0; color: var(--jp-ui-font-color2); max-width: 78ch; line-height: 1.45; }
+.vms-panel__body { flex: 1; overflow: auto; padding: 16px 20px 24px; display: flex; flex-direction: column; gap: 16px; }
+.vms-card { background: var(--jp-layout-color1); border: 1px solid var(--jp-border-color2); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.vms-card__title { margin: 0; font-size: var(--jp-ui-font-size1); font-weight: 600; }
+.vms-muted { color: var(--jp-ui-font-color2); line-height: 1.45; margin: 0; }
+.vms-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.vms-row--between .vms-card__title { margin-right: auto; }
+.vms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.vms-field { display: flex; flex-direction: column; gap: 4px; }
+.vms-field__label { font-size: var(--jp-ui-font-size0); color: var(--jp-ui-font-color2); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.vms-input { height: 30px; box-sizing: border-box; padding: 0 8px; border-radius: 6px; border: 1px solid var(--jp-border-color1); background: var(--jp-input-background, var(--jp-layout-color0)); color: var(--jp-ui-font-color1); font: inherit; min-width: 90px; }
+.vms-input--wide { min-width: 220px; flex: 1; }
+.vms-input:focus, .vms-textarea:focus { outline: 2px solid var(--jp-brand-color1); outline-offset: 0; }
+.vms-textarea { width: 100%; box-sizing: border-box; resize: vertical; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--jp-border-color1); background: var(--jp-layout-color0); color: var(--jp-ui-font-color1); font-family: var(--jp-code-font-family); font-size: var(--jp-code-font-size); line-height: 1.5; }
+.vms-switch { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.vms-switch input { margin-top: 3px; accent-color: #1EEA82; }
+.vms-switch > span { display: flex; flex-direction: column; gap: 2px; }
+.vms-check { display: inline-flex; gap: 6px; align-items: center; }
+.vms-langs { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 6px 12px; }
+.vms-btn { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--jp-border-color1); background: var(--jp-layout-color1); color: var(--jp-ui-font-color1); font: inherit; cursor: pointer; white-space: nowrap; }
+.vms-btn:hover { background: var(--jp-layout-color2); }
+.vms-btn:focus-visible, .vms-topbar__btn:focus-visible, .vms-status:focus-visible { outline: 2px solid var(--jp-brand-color1); outline-offset: 2px; }
+.vms-btn--primary { background: var(--jp-brand-color1); border-color: var(--jp-brand-color1); color: var(--jp-ui-inverse-font-color1); font-weight: 600; }
+.vms-btn--primary:hover { background: var(--jp-brand-color0); }
+.vms-btn--ghost { background: transparent; border-color: transparent; color: var(--jp-brand-color1); padding: 0 8px; }
+.vms-btn--danger { color: var(--jp-error-color1); border-color: var(--jp-error-color1); }
+.vms-btn--danger:hover { background: color-mix(in srgb, var(--jp-error-color1) 14%, transparent); }
+.vms-badge { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 999px; font-size: var(--jp-ui-font-size0); font-weight: 600; white-space: nowrap; background: var(--jp-layout-color2); color: var(--jp-ui-font-color0); }
+.vms-badge--ok { background: color-mix(in srgb, var(--jp-success-color1) 22%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--jp-success-color1) 45%, transparent); }
+.vms-badge--warn { background: color-mix(in srgb, var(--jp-warn-color1) 24%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--jp-warn-color1) 50%, transparent); }
+.vms-badge--error { background: color-mix(in srgb, var(--jp-error-color1) 22%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--jp-error-color1) 45%, transparent); }
+.vms-badge--info { background: color-mix(in srgb, var(--jp-brand-color1) 20%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--jp-brand-color1) 40%, transparent); }
+.vms-tablewrap { overflow: auto; border: 1px solid var(--jp-border-color2); border-radius: 8px; }
+.vms-table { width: 100%; border-collapse: collapse; }
+.vms-table th, .vms-table td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--jp-border-color2); vertical-align: top; }
+.vms-table th { font-size: var(--jp-ui-font-size0); text-transform: uppercase; letter-spacing: .04em; color: var(--jp-ui-font-color2); }
+.vms-reg { white-space: pre-wrap; word-break: break-all; }
+.vms-report ul, .vms-ignored { margin: 4px 0 0; padding-left: 18px; color: var(--jp-ui-font-color2); }
+.vms-cheats { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
+.vms-cheats dt { font-weight: 600; }
+.vms-cheats dd { margin: 0; font-family: var(--jp-code-font-family); font-size: var(--jp-code-font-size); color: var(--jp-ui-font-color1); }
+.vms-panel code { font-family: var(--jp-code-font-family); font-size: var(--jp-code-font-size); }
+/* status bar */
+.vms-status { all: unset; cursor: pointer; display: inline-flex; align-items: center; height: 100%; padding: 0 8px; font-family: var(--jp-code-font-family); font-size: var(--jp-ui-font-size0); font-weight: 700; letter-spacing: .03em; color: var(--jp-ui-font-color1); }
+.vms-status:hover { background: var(--jp-layout-color2); }
+.vms-status[data-mode="NORMAL"] .vms-status__mode { color: color-mix(in srgb, #0CBF57 70%, var(--jp-ui-font-color0)); }
+.vms-status[data-mode="INSERT"] .vms-status__mode { color: var(--jp-brand-color1); }
+.vms-status[data-mode^="VISUAL"] .vms-status__mode { color: color-mix(in srgb, #B04BE0 80%, var(--jp-ui-font-color0)); }
+.vms-status[data-mode="REPLACE"] .vms-status__mode { color: var(--jp-error-color1); }
+.vms-status[data-mode="DISABLED"] .vms-status__mode { color: var(--jp-ui-font-color2); font-weight: 600; }
+.vms-status__rec { color: var(--jp-error-color1); }
+/* top bar button, right after Go Dev Studio's */
+.vms-topbar { display: flex; align-items: center; height: 100%; min-height: 28px; padding-right: 8px; }
+.vms-topbar__btn { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 6px; cursor: pointer; transition: background .12s, transform .12s; }
+.vms-topbar__btn:hover { background: var(--jp-layout-color2); transform: translateY(-1px); }
+/* :s preview */
+.vms-preview__lines { max-height: 50vh; overflow: auto; font-family: var(--jp-code-font-family); font-size: var(--jp-code-font-size); border: 1px solid var(--jp-border-color2); border-radius: 8px; }
+.vms-preview__line { display: grid; grid-template-columns: 44px 1fr; border-bottom: 1px solid var(--jp-border-color2); }
+.vms-preview__n { grid-row: span 2; text-align: right; padding: 2px 8px; color: var(--jp-ui-font-color2); }
+.vms-preview__line del { background: rgba(248, 81, 73, .18); text-decoration: none; padding: 2px 6px; white-space: pre; overflow-x: auto; }
+.vms-preview__line ins { background: rgba(46, 160, 67, .18); text-decoration: none; padding: 2px 6px; white-space: pre; overflow-x: auto; }
+@container (max-width: 560px) { .vms-panel__body, .vms-panel__header { padding-left: 12px; padding-right: 12px; } .vms-cheats { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .vms-topbar { display: none; } }
+@media (prefers-reduced-motion: reduce) { .vms-topbar__btn { transition: none; } .vms-topbar__btn:hover { transform: none; } }

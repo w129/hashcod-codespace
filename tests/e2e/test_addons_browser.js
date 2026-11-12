@@ -52,6 +52,11 @@ async function enter(browser, port, platformPeriod) {
     assert.equal(await page.locator('.htb-slot--tool[data-slot="3-2"]').count(), 0, 'no Hashcod Craft circle');
     assert.equal(await page.getAttribute('.htb-slot[data-slot="3-2"]', 'data-filled'), 'false', 'its slot is empty');
     assert.equal(await page.locator('.htb-slot--tool[data-slot="3-1"]').count(), 1, 'the other tools are still there');
+    // the admin assigns from its own session: these routes must never ask for a platform period (they reach the admin check instead)
+    for (const url of ['api/admin/addon-grant', 'api/admin/addon-revoke', 'api/admin/pro-grant']) {
+      const r = await fetch(closed.target + url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+      assert.doesNotMatch(String((await r.json()).code || ''), /^platform_period/, url + ' does not need «Entrar gratis»');
+    }
     for (const [url, addon] of [['jupyter/lab/index.html', 'jupyter'], ['apps/wordcraft/', 'craft'], ['api/hashcod-craft', 'craft']]) {
       const r = await fetch(closed.target + url, { headers: { Cookie: closed.cookie } });
       assert.equal(r.status, 403, url + ' refused');

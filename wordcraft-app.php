@@ -16,6 +16,8 @@ function wordcraftAppServe(string $uri): bool {
     if (!in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)) { http_response_code(405); header('Allow: GET, HEAD'); return true; }
     require_once __DIR__ . '/platform-period-lib.php';
     platformPeriodGuard(false);
+    require_once __DIR__ . '/account-addons-lib.php';
+    accountAddonGuard('craft');   // Hashcod Craft is sold apart: only accounts an administrator assigned it to
     if ($uri === rtrim(WORDCRAFT_APP_PREFIX, '/')) { header('Location: ' . WORDCRAFT_APP_PREFIX, true, 302); return true; }
     $rel = substr($uri, strlen(WORDCRAFT_APP_PREFIX));
     $root = realpath(__DIR__ . '/wordcraft-build/dist');

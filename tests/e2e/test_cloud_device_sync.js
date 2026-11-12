@@ -87,7 +87,9 @@ assert(workspaceState.includes('hcwsSensitiveKey'), 'server-side secret-key filt
 assert(workspaceState.includes('HCWS_MAX_VALUE_BYTES'), 'per-value cloud size ceiling missing');
 assert(universal.includes("var VERSION='20261006-shared-workspace1'"), 'shared persistence cache version missing');
 assert(universal.includes("'/api/hashcod-shared-state'"), 'shared universal persistence endpoint missing');
-assert(universal.includes('setInterval(markLocalChanges,2000)'), 'local persistent state must be observed continuously');
+// observed every 2 s while the tab is visible, and checked (so saved) once more on hiding and on return: a hidden tab sends nothing
+assert(universal.includes("setInterval(function(){if(document.visibilityState!=='hidden')markLocalChanges();},2000)"), 'local persistent state must be observed continuously while visible');
+assert(universal.includes("document.addEventListener('visibilitychange',function(){markLocalChanges();})"), 'local changes are checked once more when the tab is hidden or shown');
 assert(universal.includes('setInterval(function(){if(document.visibilityState'), 'cross-device cloud pull loop missing');
 assert(universal.includes("hashcod:cloud-state-restored"), 'cloud restore event missing');
 assert(universal.includes('dilithium') && universal.includes('crypto') && universal.includes('certified'), 'cryptographic material must be excluded from universal sync');
@@ -116,7 +118,8 @@ assert(workspaceImageBackend.includes('supabaseStorageDownload('), 'workspace Im
 assert(workspaceImageBackend.includes("supabaseDbSelect('l8_files'"), 'workspace Image Vault metadata restore missing');
 assert(workspaceImageSync.includes("DB_NAME='hashcod_image_vault_v1'"), 'workspace Image Vault must reuse the local IndexedDB namespace');
 assert(workspaceImageSync.includes("ENDPOINT='/hashcod-workspace-image-vault.php'"), 'workspace Image Vault endpoint missing');
-assert(workspaceImageSync.includes('setInterval(sync,15000)'), 'workspace Image Vault reconciliation interval missing');
+assert(workspaceImageSync.includes("setInterval(function(){if(document.visibilityState!=='hidden')sync();},15000)"), 'workspace Image Vault reconciliation interval missing (every 15 s while the tab is visible)');
+assert(workspaceImageSync.includes("document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')sync();})"), 'workspace Image Vault reconciles at once when the tab comes back');
 assert(workspaceImageSync.includes('codeHash'), 'workspace Image Vault must preserve save-code hashes');
 
 assert(/product-image-cloud-sync\.js\?v=\d{8}-[a-z0-9-]+/.test(workspaceMedia), 'workspace media bootstrap must load Product Card sync');

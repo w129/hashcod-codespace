@@ -33,7 +33,8 @@ export default function NabyScapeIsland() {
     const observer = new MutationObserver(gate); observer.observe(document.body, { attributes: true, attributeFilter: ['class','data-hashcod-policy-consent'] });
     const focus = () => { void verify(); };
     window.addEventListener('focus', focus); window.addEventListener('hashcod:policy-consent', gate); window.addEventListener('hashcod:platform-intro-done', gate);
-    const timer = setInterval(focus, 30000); gate();
+    // every 30 s only while the tab is visible (focus on return refreshes): a hidden tab must not keep the server awake (Railway Serverless)
+    const timer = setInterval(() => { if (!document.hidden) focus(); }, 30000); gate();
     return () => { alive = false; sequence++; controller?.abort(); clearInterval(timer); observer.disconnect(); window.removeEventListener('focus', focus); window.removeEventListener('hashcod:policy-consent', gate); window.removeEventListener('hashcod:platform-intro-done', gate); };
   }, []);
   return owner ? createPortal(<Island key={owner} owner={owner} />, document.body) : null;

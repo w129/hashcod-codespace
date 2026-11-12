@@ -76,7 +76,8 @@ export default function PlatformPeriod() {
       return task;
     };
     refresh();
-    const poll = setInterval(refresh, 60000);
+    // only while the tab is visible (coming back refreshes at once, below): an idle hidden tab must not keep the server awake (Railway Serverless)
+    const poll = setInterval(() => { if (!document.hidden) refresh(); }, 60000);
     const visible = () => { if (!document.hidden) refresh(); };
     document.addEventListener('visibilitychange', visible);
     window.addEventListener('hashcod:subscription-refresh', refresh);

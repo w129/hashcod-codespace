@@ -44,8 +44,11 @@ export default function SessionAlert() {
     };
 
     poll();
-    const interval = window.setInterval(poll, POLL_MS);
-    return () => { live = false; window.clearInterval(interval); window.clearTimeout(hideTimer.current); };
+    // only while the tab is visible, and once more on coming back: a hidden tab must not keep the server awake (Railway Serverless)
+    const interval = window.setInterval(() => { if (!document.hidden) poll(); }, POLL_MS);
+    const onVisible = () => { if (!document.hidden) poll(); };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => { live = false; window.clearInterval(interval); window.clearTimeout(hideTimer.current); document.removeEventListener('visibilitychange', onVisible); };
   }, []);
 
   if (!visible) return null;

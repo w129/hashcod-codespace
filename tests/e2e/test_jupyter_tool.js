@@ -59,6 +59,11 @@ const shots = process.env.JUPYTER_SHOT_DIR || os.tmpdir();
     assert.match(csp, /frame-ancestors 'self'/);
     assert.equal((await get(base + '/jupyter/%2e%2e/router.php', withPeriod)).status, 404, 'nothing outside its folder');
     assert.equal((await get(base + '/jupyter/files/Bienvenido.ipynb', withPeriod)).headers.get('content-type'), 'application/json; charset=utf-8');
+    // the configuration that lists the extensions must never be served from an old cache (a deploy was invisible for an hour)
+    r = await get(base + '/jupyter/jupyter-lite.json', withPeriod);
+    assert.equal(r.headers.get('cache-control'), 'no-cache', 'jupyter-lite.json is always revalidated');
+    assert.match(await r.text(), /@hashcod\/jupyter-formats/, 'and it lists the formats extension');
+    assert.equal((await get(base + '/jupyter/lab/jupyter-lite.json', withPeriod)).headers.get('cache-control'), 'no-cache');
     const host2 = unbuilt.url.replace('https://', '');
     r = await get(unbuilt.url + '/jupyter/lab/index.html', `hashcod_platform_period_v1=${seal({ kind: 'platform-period-v1', host: host2, state: 'active', days: 10, expiresAt: exp, token: 't' })}; hashcod_policy_consent_v1=${seal({ kind: 'policy-consent-v1', host: host2, version: '2026.09.18-2', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) })}`);
     assert.equal(r.status, 503, 'not built: said, not a blank page');

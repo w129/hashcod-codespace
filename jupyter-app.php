@@ -19,6 +19,8 @@ function jupyterAppHeaders(string $type, bool $html, string $inlineHashes = ''):
     header('X-Content-Type-Options: nosniff');
     header('Referrer-Policy: same-origin');
     header('Cross-Origin-Resource-Policy: same-origin');
+    // pages and configuration (jupyter-lite.json lists the extensions, all.json the starter files) are always revalidated, so a
+    // deploy shows at once; other files can be kept an hour
     header('Cache-Control: ' . ($html ? 'no-cache' : 'public, max-age=3600'));
     // JupyterLab's bundles use eval in a few places and Pyodide compiles WebAssembly: both are needed for the kernel to start.
     header("Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval'" . $inlineHashes . " https://cdn.jsdelivr.net; worker-src 'self' blob:; "
@@ -58,7 +60,7 @@ function jupyterAppServe(string $uri): bool {
     if ($ext === 'html' && preg_match_all('~<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>~is', (string)file_get_contents($file), $m)) {
         foreach (array_unique($m[1]) as $code) if (trim($code) !== '') $hashes .= " 'sha256-" . base64_encode(hash('sha256', $code, true)) . "'";
     }
-    jupyterAppHeaders($mimes[$ext] ?? 'application/octet-stream', $ext === 'html', $hashes);
+    jupyterAppHeaders($mimes[$ext] ?? 'application/octet-stream', in_array($ext, ['html', 'json', 'ipynb', 'webmanifest'], true), $hashes);
     if (basename($file) === 'service-worker.js') header('Service-Worker-Allowed: ' . JUPYTER_PREFIX);
     header('Content-Length: ' . (int)filesize($file));
     while (ob_get_level()) ob_end_clean();

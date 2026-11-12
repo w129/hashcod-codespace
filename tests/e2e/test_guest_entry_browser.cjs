@@ -47,6 +47,8 @@ async function main() {
   for(const width of [1440,390,1024]){
    captcha=width===1024;
    const context=await browser.newContext({viewport:{width,height:1000}}), errors=[];
+   // these tests are about the account screen: the visitor has already gone past the first page (tests/e2e/test_landing_browser.js covers it)
+   await context.addInitScript(()=>{ try { sessionStorage.setItem('hashcodLandingDone','1'); } catch (_) {} });
    await context.addInitScript(()=>{
     sessionStorage.setItem('hashcodValidityGateSeen','1');
     let token='', counter=0;

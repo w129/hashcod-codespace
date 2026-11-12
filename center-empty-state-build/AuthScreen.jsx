@@ -92,7 +92,8 @@ function RecoveryPanel({ code, title, intro, action, onDone }) {
 }
 
 export default function AuthScreen({ providers, available = true, recovery = false, turnstile = null }) {
-  const [mode, setMode] = useState('login');
+  // the first page (Landing.jsx) says which button the visitor pressed: «Crear cuenta» opens straight on creating one
+  const [mode, setMode] = useState(() => { try { const m = sessionStorage.getItem('hashcodAuthStartMode'); sessionStorage.removeItem('hashcodAuthStartMode'); return m === 'signup' ? 'signup' : 'login'; } catch (_) { return 'login'; } });
   const [email, setEmail] = useState(''), [password, setPassword] = useState(''), [again, setAgain] = useState('');
   const [show, setShow] = useState(false), [busy, setBusy] = useState(false);
   // Sign-up no longer takes a password: it takes a DIKTATCART invitation file. Logging in can use either

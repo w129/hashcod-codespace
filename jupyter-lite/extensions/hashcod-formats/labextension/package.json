@@ -2,7 +2,7 @@
   "name": "@hashcod/jupyter-formats",
   "version": "1.0.0",
   "private": true,
-  "description": "YAML, CoffeeScript y Java en el lanzador de Jupyter de Hashcod Codespace, con sus iconos originales",
+  "description": "YAML, CoffeeScript, Java, Julia, LESS, LaTeX, Bun, Clojure, Docker Compose, Dart, Handlebars, Shell Script y Makefile en el lanzador de Jupyter de Hashcod Codespace, con sus iconos originales",
   "license": "MIT",
   "main": "lib/index.js",
   "files": [
@@ -27,7 +27,7 @@
     "extension": true,
     "outputDir": "labextension",
     "_build": {
-      "load": "static/remoteEntry.6f66cfb78e7b1a6e83a4.js",
+      "load": "static/remoteEntry.db5d510af4ae8242a728.js",
       "extension": "./extension"
     }
   },

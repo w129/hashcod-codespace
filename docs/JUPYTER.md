@@ -24,15 +24,25 @@ Python corre en el equipo de quien lo usa. Seguro y gratis.
 
 ## Formatos en el lanzador («Other»)
 
-Además de Text, Markdown y Python, el lanzador tiene **YAML File**, **CoffeeScript File** y **Java File**, cada una con su logo
-original. Crean el archivo en la carpeta abierta con una plantilla inicial y lo abren en el editor (con colores de sintaxis);
-el explorador de archivos los muestra con su logo.
+Además de Text, Markdown y Python, el lanzador tiene 13 tarjetas más, cada una con su logo original. Crean el archivo en la carpeta
+abierta con una plantilla inicial en español y lo abren en el editor; el explorador de archivos los muestra con su logo.
+
+| Tarjeta | Archivo | Colores de sintaxis | Logo |
+|---|---|---|---|
+| YAML · CoffeeScript | `.yaml` `.yml` · `.coffee` | sí | Simple Icons (CC0) |
+| Java · Julia · LESS · LaTeX | `.java` · `.jl` · `.less` · `.tex` `.ltx` | sí | Devicon (MIT) |
+| Clojure · Dart · Handlebars | `.clj` `.cljc` `.edn` · `.dart` · `.hbs` `.handlebars` | sí (Handlebars como HTML) | Devicon |
+| Shell Script | `.sh` `.bash` `.zsh` | sí | logo de GNU Bash (Devicon) |
+| Docker Compose | `compose.yaml` (se reconoce por el nombre: `compose*.yaml`, `docker-compose*.yml`) | sí (YAML) | Docker (Devicon) — Compose es la herramienta de Docker |
+| Bun | `.ts` con un servidor `Bun.serve` | sí (TypeScript) | Devicon. Solo la tarjeta: los `.ts` conservan el icono de TypeScript |
+| Makefile | `Makefile` (y `GNUmakefile`, `.mk`) | no: JupyterLab no trae modo para Make | cabeza de GNU (Simple Icons): GNU Make no tiene logo propio |
 
 - Extensión: `jupyter-lite/extensions/hashcod-formats/` (basada en `format-launcher` del paquete JupyterLab Launcher, MIT; el dueño
   pidió Java en lugar de `.dua`). Se guarda **ya compilada** en `labextension/` y `jupyter lite build` la incluye.
-- Logos: YAML y CoffeeScript de Simple Icons (CC0, colores oficiales); Java de Devicon (MIT). Los nombres y logos son de sus dueños
+- Logos: Simple Icons 13.21 (CC0) y Devicon 2.16 (MIT), copiados en `style/`. Los nombres y logos son de sus dueños
   y solo identifican sus tipos de archivo.
-- Solo se editan: en el navegador no hay compilador de Java ni de CoffeeScript (Python es el único lenguaje que se ejecuta).
+- Solo se editan: en el navegador no hay Java, Julia, Bun, Dart, Docker, bash ni make (Python es el único lenguaje que se ejecuta).
+  Las plantillas dicen cómo ejecutarlas en un equipo propio.
 - Para volver a compilarla (requiere Node y `pip install jupyterlab==4.5.7`), en una copia de la carpeta:
   `npm install && npm run build`, y copiar `labextension/` de vuelta.
 

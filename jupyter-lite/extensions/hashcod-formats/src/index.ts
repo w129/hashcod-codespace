@@ -1,18 +1,32 @@
-// YAML, CoffeeScript and Java in Jupyter's launcher («Other»), each with its original logo, and recognised by the file browser.
+// YAML, CoffeeScript, Java, Julia, LESS, LaTeX, Bun, Clojure, Docker Compose, Dart, Handlebars, Shell Script and Makefile in Jupyter's launcher («Other»), each with its original logo, and recognised by the file browser.
 // After format-launcher (extensions/format-launcher) of the JupyterLab Launcher package the owner supplied (MIT): same commands and
 // starter files, with the formats' own icons, file types registered so the files show their logo and open in the editor with
 // syntax colouring. The owner chose Java instead of the package's .dua.
 // Logos: YAML and CoffeeScript from Simple Icons (CC0; official colours #CB171E and #2F2625); Java from Devicon (MIT,
-// icons/java/java-original.svg). The names and logos belong to their owners and only label their file types.
+// icons/java/java-original.svg); Julia, LESS and LaTeX from Devicon 2.16.0 (MIT: julia-original, less-plain-wordmark,
+// latex-original) and Bun, Clojure, Docker (for Compose, Docker's own tool), Dart and Handlebars from the same Devicon release
+// (bun-original, clojure-original, docker-original, dart-original, handlebars-original); Shell Script with the GNU Bash logo
+// (Devicon bash-original) and Makefile with the GNU head of the GNU Project, which makes GNU Make (Simple Icons «gnu», CC0,
+// #A42E2B): Make has no logo of its own. The names and logos belong to their owners and only label their file types.
 import type { JupyterFrontEnd, JupyterFrontEndPlugin } from '@jupyterlab/application';
 import { ILauncher } from '@jupyterlab/launcher';
 import { IDefaultFileBrowser } from '@jupyterlab/filebrowser';
 import { LabIcon } from '@jupyterlab/ui-components';
-import { coffeeSvg, javaSvg, yamlSvg } from './icons';
+import { bunSvg, clojureSvg, coffeeSvg, composeSvg, dartSvg, handlebarsSvg, javaSvg, makefileSvg, shellSvg, juliaSvg, latexSvg, lessSvg, yamlSvg } from './icons';
 
 const yamlIcon = new LabIcon({ name: 'hashcod-formats:yaml', svgstr: yamlSvg });
 const coffeeIcon = new LabIcon({ name: 'hashcod-formats:coffeescript', svgstr: coffeeSvg });
 const javaIcon = new LabIcon({ name: 'hashcod-formats:java', svgstr: javaSvg });
+const juliaIcon = new LabIcon({ name: 'hashcod-formats:julia', svgstr: juliaSvg });
+const lessIcon = new LabIcon({ name: 'hashcod-formats:less', svgstr: lessSvg });
+const latexIcon = new LabIcon({ name: 'hashcod-formats:latex', svgstr: latexSvg });
+const bunIcon = new LabIcon({ name: 'hashcod-formats:bun', svgstr: bunSvg });
+const clojureIcon = new LabIcon({ name: 'hashcod-formats:clojure', svgstr: clojureSvg });
+const composeIcon = new LabIcon({ name: 'hashcod-formats:docker-compose', svgstr: composeSvg });
+const dartIcon = new LabIcon({ name: 'hashcod-formats:dart', svgstr: dartSvg });
+const handlebarsIcon = new LabIcon({ name: 'hashcod-formats:handlebars', svgstr: handlebarsSvg });
+const shellIcon = new LabIcon({ name: 'hashcod-formats:shell', svgstr: shellSvg });
+const makefileIcon = new LabIcon({ name: 'hashcod-formats:makefile', svgstr: makefileSvg });
 
 interface Format {
   id: string;
@@ -22,6 +36,11 @@ interface Format {
   mimeType: string;
   icon: LabIcon;
   initial: string;
+  /** false: only a launcher card (Bun writes TypeScript; .ts keeps JupyterLab's own TypeScript icon) */
+  register?: boolean;
+  /** files recognised by name rather than extension (compose.yaml), and the name a new one gets */
+  pattern?: string;
+  fileName?: string;
 }
 
 const FORMATS: Format[] = [
@@ -36,29 +55,82 @@ const FORMATS: Format[] = [
   {
     id: 'java', label: 'Java File', extension: '.java', extensions: ['.java'], mimeType: 'text/x-java', icon: javaIcon,
     initial: '// Nuevo archivo Java\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println("Hola desde Java");\n    }\n}\n'
+  },
+  {
+    id: 'julia', label: 'Julia File', extension: '.jl', extensions: ['.jl'], mimeType: 'text/x-julia', icon: juliaIcon,
+    initial: '# Nuevo archivo Julia\nfunction cuadrado(x)\n    return x^2\nend\n\nprintln("Cuadrado de 5: ", cuadrado(5))\n'
+  },
+  {
+    id: 'less', label: 'LESS File', extension: '.less', extensions: ['.less'], mimeType: 'text/x-less', icon: lessIcon,
+    initial: '// Nuevo archivo LESS\n@color-marca: #2A4D80;\n@espacio: 16px;\n\n.tarjeta {\n  padding: @espacio;\n  color: @color-marca;\n  &:hover { color: darken(@color-marca, 10%); }\n}\n'
+  },
+  {
+    id: 'latex', label: 'LaTeX File', extension: '.tex', extensions: ['.tex', '.ltx'], mimeType: 'text/x-latex', icon: latexIcon,
+    initial: '% Nuevo documento LaTeX\n\\documentclass{article}\n\\usepackage[utf8]{inputenc}\n\\usepackage[spanish]{babel}\n\n\\title{Mi documento}\n\\author{Tu nombre}\n\n\\begin{document}\n\\maketitle\n\n\\section{Introducci\u00f3n}\nLa f\u00f3rmula de Euler: $e^{i\\pi} + 1 = 0$.\n\n\\end{document}\n'
+  },
+  {
+    id: 'bun', label: 'Bun File', extension: '.ts', extensions: [], mimeType: 'application/typescript', icon: bunIcon, register: false,
+    initial: '// Nuevo servidor con Bun (ejec\u00fatalo con: bun run untitled.ts)\nconst servidor = Bun.serve({\n  port: 3000,\n  fetch(peticion) {\n    return new Response("Hola desde Bun");\n  }\n});\n\nconsole.log(`Escuchando en ${servidor.url}`);\n'
+  },
+  {
+    id: 'clojure', label: 'Clojure File', extension: '.clj', extensions: ['.clj', '.cljc', '.edn'], mimeType: 'text/x-clojure', icon: clojureIcon,
+    initial: ';; Nuevo archivo Clojure\n(ns mi-app.core)\n\n(defn cuadrado [x]\n  (* x x))\n\n(println "Cuadrado de 5:" (cuadrado 5))\n'
+  },
+  {
+    id: 'docker-compose', label: 'Docker Compose File', extension: '.yaml', extensions: [], mimeType: 'text/x-yaml', icon: composeIcon,
+    pattern: '^(docker-)?compose([.-][\\w.-]+)?\\.ya?ml$', fileName: 'compose',
+    initial: '# Nuevo archivo Docker Compose (docker compose up)\nservices:\n  web:\n    image: nginx:1.27-alpine\n    ports:\n      - "8080:80"\n  base-de-datos:\n    image: postgres:16-alpine\n    environment:\n      POSTGRES_PASSWORD: cambia-esto\n    volumes:\n      - datos:/var/lib/postgresql/data\n\nvolumes:\n  datos:\n'
+  },
+  {
+    id: 'dart', label: 'Dart File', extension: '.dart', extensions: ['.dart'], mimeType: 'application/dart', icon: dartIcon,
+    initial: '// Nuevo archivo Dart\nint cuadrado(int x) => x * x;\n\nvoid main() {\n  print(\'Cuadrado de 5: ${cuadrado(5)}\');\n}\n'
+  },
+  {
+    id: 'handlebars', label: 'Handlebars File', extension: '.hbs', extensions: ['.hbs', '.handlebars'], mimeType: 'text/html', icon: handlebarsIcon,
+    initial: '{{!-- Nueva plantilla Handlebars --}}\n<article class="tarjeta">\n  <h1>{{titulo}}</h1>\n  {{#if autor}}<p>Por {{autor}}</p>{{/if}}\n  <ul>\n    {{#each etiquetas}}\n      <li>{{this}}</li>\n    {{/each}}\n  </ul>\n</article>\n'
+  },
+  {
+    id: 'shell', label: 'Shell Script File', extension: '.sh', extensions: ['.sh', '.bash', '.zsh'], mimeType: 'text/x-sh', icon: shellIcon,
+    initial: '#!/usr/bin/env bash\n# Nuevo script de shell (ejec\u00fatalo con: bash untitled.sh)\nset -euo pipefail\n\nnombre="${1:-mundo}"\necho "Hola, $nombre"\n\nfor archivo in *; do\n  echo "- $archivo"\ndone\n'
+  },
+  {
+    id: 'makefile', label: 'Makefile', extension: '', extensions: ['.mk'], mimeType: 'text/plain', icon: makefileIcon,
+    pattern: '^(GNUmakefile|[Mm]akefile)(-\\d+)?$', fileName: 'Makefile',
+    // recipe lines must start with a TAB, not spaces
+    initial: '# Nuevo Makefile (ejec\u00fatalo con: make)\n.PHONY: todo limpiar\n\ntodo: saludo.txt\n\nsaludo.txt:\n\techo "Hola desde make" > $@\n\nlimpiar:\n\trm -f saludo.txt\n'
   }
 ];
 
 async function createFile(app: JupyterFrontEnd, browser: IDefaultFileBrowser, format: Format): Promise<void> {
-  const model = await app.serviceManager.contents.newUntitled({ path: browser.model.path || '', type: 'file', ext: format.extension });
-  await app.serviceManager.contents.save(model.path, { type: 'file', format: 'text', content: format.initial });
-  await app.commands.execute('docmanager:open', { path: model.path, factory: 'Editor' });
+  const contents = app.serviceManager.contents;
+  const dir = browser.model.path || '';
+  let path: string;
+  if (format.fileName) {   // a fixed name (compose.yaml), then compose-2.yaml, compose-3.yaml… never overwriting a file
+    const listing = await contents.get(dir, { content: true });
+    const taken = new Set<string>((listing.content as Array<{ name: string }>).map(item => item.name));
+    let n = 1, name = format.fileName + format.extension;
+    while (taken.has(name)) name = `${format.fileName}-${++n}${format.extension}`;
+    path = dir ? `${dir}/${name}` : name;
+  } else path = (await contents.newUntitled({ path: dir, type: 'file', ext: format.extension })).path;
+  await contents.save(path, { type: 'file', format: 'text', content: format.initial });
+  await app.commands.execute('docmanager:open', { path, factory: 'Editor' });
 }
 
 const plugin: JupyterFrontEndPlugin<void> = {
   id: '@hashcod/jupyter-formats:plugin',
-  description: 'YAML, CoffeeScript y Java en el lanzador, con sus iconos originales',
+  description: 'YAML, CoffeeScript, Java, Julia, LESS, LaTeX, Bun, Clojure, Docker Compose, Dart, Handlebars, Shell Script y Makefile en el lanzador, con sus iconos originales',
   autoStart: true,
   requires: [ILauncher, IDefaultFileBrowser],
   activate: (app: JupyterFrontEnd, launcher: ILauncher, browser: IDefaultFileBrowser): void => {
     FORMATS.forEach((format, index) => {
       // the file browser shows these files with their logo, and they open in the text editor
-      app.docRegistry.addFileType({ name: `hashcod-${format.id}`, displayName: format.label.replace(/ File$/, ''), extensions: format.extensions,
+      if (format.register !== false) app.docRegistry.addFileType({ name: `hashcod-${format.id}`, displayName: format.label.replace(/ File$/, ''),
+        extensions: format.extensions, ...(format.pattern ? { pattern: format.pattern } : {}),
         mimeTypes: [format.mimeType], icon: format.icon, fileFormat: 'text', contentType: 'file' }, ['Editor']);
       const command = `hashcod-formats:create-${format.id}`;
       app.commands.addCommand(command, {
         label: format.label,
-        caption: `Crear un archivo ${format.extension} en la carpeta actual`,
+        caption: format.fileName ? `Crear ${format.fileName}${format.extension} en la carpeta actual` : `Crear un archivo ${format.extension} en la carpeta actual`,
         icon: format.icon,
         execute: () => createFile(app, browser, format)
       });

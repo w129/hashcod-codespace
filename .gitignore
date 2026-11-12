@@ -73,7 +73,7 @@ third_party/drawdb/dist/
 /apps/builder/
 /apps/builder-review/
 /apps/ocr/
-/apps/jupyter/
+/jupyter/
 !/bash-vm-build/vendor/
 
 /platform-src/node_modules/
@@ -85,6 +85,6 @@ third_party/drawdb/dist/
 /tools/markdown-fonts/fonts.zip
 
 
-# JupyterLite build state (jupyter-lite/, built into apps/jupyter/ in the image)
+# JupyterLite build state (jupyter-lite/, built into jupyter/ in the image)
 jupyter-lite/.jupyterlite.doit.db
 jupyter-lite/_output/

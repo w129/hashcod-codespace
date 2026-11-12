@@ -4,14 +4,15 @@
  * Pyodide (WebAssembly). Code runs in the user's own browser: the platform only delivers static files and never executes a
  * notebook, so nobody's code runs on the server that holds the platform's secrets. Notebooks live in the browser (IndexedDB).
  *
- * Built into apps/jupyter/ when the image is built (Dockerfile: `jupyter lite build` with jupyter-lite/), after the web mode of
+ * Built into jupyter/ (the folder matching the address, see the Caddyfile) when the image is built (Dockerfile: `jupyter lite build` with jupyter-lite/), after the web mode of
  * the JupyterLab Launcher package the owner supplied (MIT). Same access rule as the other browser apps: any active platform
  * period (free or Pro). Own CSP: WebAssembly and workers allowed; Pyodide and its scientific packages from cdn.jsdelivr.net;
  * `%pip install` from PyPI. Framed only by the platform itself.
  */
 const JUPYTER_PREFIX = '/jupyter/';
 
-function jupyterAppRoot(): string { return (string)(getenv('HASHCOD_JUPYTER_DIR') ?: __DIR__ . '/apps/jupyter'); }
+/** The build lives at <docroot>/jupyter/: Caddy serves its .js/.wasm/.css straight from there (Caddyfile @static), this file the rest. */
+function jupyterAppRoot(): string { return (string)(getenv('HASHCOD_JUPYTER_DIR') ?: __DIR__ . '/jupyter'); }
 
 function jupyterAppHeaders(string $type, bool $html, string $inlineHashes = ''): void {
     header('Content-Type: ' . $type);

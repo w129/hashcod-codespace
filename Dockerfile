@@ -186,15 +186,16 @@ RUN (/opt/rag-py/bin/pip install --no-cache-dir --only-binary=:all: --extra-inde
 
 COPY . /var/www/html
 # Hashcod · Jupyter (/jupyter/, jupyter-app.php): JupyterLite (BSD-3-Clause) with the Pyodide kernel, built from jupyter-lite/ into
-# apps/jupyter/. Notebooks run in each user's browser; the server only serves these static files. Pinned versions; the build
+# /var/www/html/jupyter/: Caddy serves .js/.wasm/.css straight from the folder that matches the address (@static), so the build must
+# live at /jupyter/ itself; its pages and JSON still go through jupyter-app.php. Notebooks run in each user's browser; the server only serves these static files. Pinned versions; the build
 # fails if it does not produce the lab page, so a broken Jupyter never ships silently.
 RUN python3 -m venv /opt/jupyterlite-py \
     && /opt/jupyterlite-py/bin/pip install --no-cache-dir jupyterlite-core==0.7.6 jupyterlite-pyodide-kernel==0.7.2 jupyter-server==2.21.1 \
     && cd /var/www/html/jupyter-lite \
-    && /opt/jupyterlite-py/bin/jupyter lite build --output-dir /var/www/html/apps/jupyter \
-    && test -f /var/www/html/apps/jupyter/lab/index.html \
+    && /opt/jupyterlite-py/bin/jupyter lite build --output-dir /var/www/html/jupyter \
+    && test -f /var/www/html/jupyter/lab/index.html && test -f /var/www/html/jupyter/build/lab/bundle.js \
     && rm -rf /var/www/html/jupyter-lite/.jupyterlite.doit.db /opt/jupyterlite-py \
-    && chown -R l8user:l8group /var/www/html/apps/jupyter
+    && chown -R l8user:l8group /var/www/html/jupyter
 # An invalid Caddyfile must fail the build (the running deployment stays up) instead of failing at start.
 RUN caddy validate --config /var/www/html/Caddyfile --adapter caddyfile
 

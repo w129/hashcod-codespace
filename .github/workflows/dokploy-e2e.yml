@@ -1,0 +1,77 @@
+name: Dokploy real de punta a punta
+
+# Instala un Dokploy real en el runner (desechable) y le pasa el mismo código que usa el admin (admin-dokploy-lib.php):
+# proyecto por cuenta DNI → plataforma → despliegue → https → detener / iniciar / volver a desplegar → eliminar.
+# Solo a mano: tarda unos 10 minutos y en repositorios privados gasta minutos de Actions.
+on:
+  workflow_dispatch:
+    inputs:
+      dokploy_version:
+        description: Versión de Dokploy
+        default: v0.31.0
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dokploy-e2e
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    name: Dokploy real + admin de Hashcod
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: curl, pdo_sqlite, mbstring
+          coverage: none
+
+      - name: Instalar Dokploy y crear su administrador y su clave de API
+        env:
+          DOKPLOY_VERSION: ${{ inputs.dokploy_version || 'v0.31.0' }}
+          OUT: ${{ runner.temp }}/dokploy
+        run: bash scripts/dokploy-e2e/bootstrap.sh
+
+      - name: El admin de Hashcod contra ese Dokploy
+        env:
+          OUT: ${{ runner.temp }}/dokploy
+          HASHCOD_SEAL_DB: ${{ runner.temp }}/hashcod-e2e.sqlite
+        run: |
+          set -a; . "$OUT/dokploy.env"; set +a
+          php -d curl.cainfo="$DOKPLOY_CA" scripts/dokploy-e2e/run.php "$OUT/report.json"
+
+      - name: Resumen
+        if: always()
+        env:
+          OUT: ${{ runner.temp }}/dokploy
+        run: |
+          python3 - "$OUT/report.json" >> "$GITHUB_STEP_SUMMARY" <<'EOF'
+          import json, sys, os
+          if not os.path.exists(sys.argv[1]):
+              print("## Dokploy real de punta a punta\n\nNo se llegó a probar el admin: falló la instalación de Dokploy (mira el paso anterior)."); sys.exit()
+          r = json.load(open(sys.argv[1]))
+          print(f"## Dokploy real de punta a punta: {'✅ funciona' if r['ok'] else '❌ falló'}\n")
+          print("| Paso | Resultado | Tiempo | Detalle |\n|---|---|---|---|")
+          for s in r["steps"]:
+              print(f"| {s['step']} | {'✅' if s['ok'] else '❌'} | {s['seconds']} s | {s['detail'].replace('|', '/')} |")
+          print(f"\nTotal: {r['seconds']} s")
+          EOF
+
+      - name: Registros de Dokploy si algo falló
+        if: failure()
+        run: |
+          sudo docker service ls || true
+          sudo docker service logs dokploy --tail 120 || true
+          sudo docker ps -a || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dokploy-e2e-report
+          path: ${{ runner.temp }}/dokploy/report.json
+          if-no-files-found: ignore

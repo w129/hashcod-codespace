@@ -66,6 +66,21 @@ Qué cuenta es dueña de qué proyecto y plataforma se guarda en la base de dato
 - Que el usuario gestione su plataforma desde su cuenta: por ahora lo hace el administrador.
 - Límites de CPU y memoria por plataforma.
 
+## Verlo funcionar con un Dokploy real, gratis
+
+`.github/workflows/dokploy-e2e.yml` (Actions › «Dokploy real de punta a punta» › Run workflow). En un runner desechable de GitHub:
+
+1. instala Dokploy con su instalador oficial (versión fijada, por defecto v0.31.0);
+2. crea su primer administrador y una clave de API, igual que su panel (`/api/auth/sign-up/email`, `user.createApiKey`);
+3. le pone delante un frente https en 127.0.0.1;
+4. pasa **el mismo código del admin** (`admin-dokploy-lib.php`, sin cambios) por `scripts/dokploy-e2e/run.php`: proyecto de una
+   cuenta DNI → plataforma desde `nginx:1.27-alpine` → espera a «En línea» → la abre por https a través del Traefik de Dokploy →
+   detener → iniciar → volver a desplegar → otra cuenta no puede tocarla → eliminar.
+
+El resumen de la ejecución muestra cada paso con su tiempo. Límites honestos: en el runner no hay DNS para el dominio de prueba
+ni Let's Encrypt, así que el paso https usa el certificado por defecto de Traefik; en producción el certificado es real.
+En un repositorio **privado** gasta minutos de Actions (≈10 por ejecución); en uno público es gratis.
+
 ## Pruebas
 
 ```bash

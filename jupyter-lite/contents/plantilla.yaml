@@ -1,0 +1,6 @@
+# Plantilla YAML de ejemplo (del paquete JupyterLab Launcher, MIT)
+proyecto: mi-app
+version: "1.0"
+autores:
+  - nombre: Tu nombre
+procedencia_ia: asistido

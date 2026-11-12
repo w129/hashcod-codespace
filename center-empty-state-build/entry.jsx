@@ -45,6 +45,8 @@ import ManualIcon from './ManualIcon';
 import CloudroomTool from './CloudroomTool';
 import CloudroomIcon from './CloudroomIcon';
 import UbuntuTool from './UbuntuTool';
+import JupyterTool from './JupyterTool';
+import JupyterIcon from './JupyterIcon';
 import UbuntuIcon from './UbuntuIcon';
 import MailflareTool from './MailflareTool';
 import MailflareIcon from './MailflareIcon';
@@ -1758,6 +1760,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
   const [formsOpen, setFormsOpen] = useState(false);
   const [manualOpen, setManualOpen] = useState(false);
   const [cloudroomOpen, setCloudroomOpen] = useState(false);   // several agents in one room (Cloudroom), output to Files   // the platform manual and its guided tour
+  const [jupyterOpen, setJupyterOpen] = useState(false);   // JupyterLab in the user's browser (JupyterLite + Pyodide) at /jupyter/
   const [ubuntuOpen, setUbuntuOpen] = useState(false);   // a real Ubuntu Server VM on the user's own computer (Multipass + local agent)
   const [mailflareOpen, setMailflareOpen] = useState(false);   // the platform's mail, <usuario>@hashcodcodespace.dev (Mailflare)
   const [sherlockOpen, setSherlockOpen] = useState(false);   // Sherlock: a username across 400+ social networks
@@ -2290,6 +2293,18 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       </div>
       <div className="hashcod-empty-state-actions-row hashcod-forms-row">
       <button
+        id="d5JupyterTrigger"
+        className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger hashcod-jupyter-trigger"
+        type="button"
+        aria-label="Jupyter: cuadernos de Python"
+        aria-haspopup="dialog"
+        aria-expanded={jupyterOpen ? "true" : "false"}
+        title="Jupyter: cuadernos de Python en tu navegador (hashcodcodespace.dev/jupyter)"
+        onClick={() => setJupyterOpen(true)}
+      >
+        <JupyterIcon size={24} />
+      </button>
+      <button
         id="d5ManualTrigger"
         className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger"
         type="button"
@@ -2404,6 +2419,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       {formsOpen && <FormsTool onClose={() => setFormsOpen(false)} />}
       {manualOpen && <ManualTool onClose={() => setManualOpen(false)} />}
       {cloudroomOpen && <CloudroomTool onPublish={file => saveFiles([file])} onClose={() => setCloudroomOpen(false)} />}
+      {jupyterOpen && <JupyterTool onClose={() => setJupyterOpen(false)} />}
       {ubuntuOpen && <UbuntuTool onClose={() => setUbuntuOpen(false)} />}
       {mailflareOpen && <MailflareTool onClose={() => setMailflareOpen(false)} />}
       {sherlockOpen && <SherlockTool onPublish={file => saveFiles([file])} onClose={() => setSherlockOpen(false)} />}

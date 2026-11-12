@@ -34,10 +34,10 @@ const shots = process.env.CLOUD_SERVICES_SHOT_DIR || os.tmpdir();
       await page.route('**/api/platform-period', r => r.fulfill({ json: { ok: true, state: 'active', subscription: { tier: 'pro', expiresAt: exp + 800000 }, days: 10, expiresAt: exp, serverNow: Math.floor(Date.now() / 1000) } }));
       await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
       await page.waitForSelector('#d5CloudServicesTrigger', { timeout: 30000 });
-      const ids = ['d5ManualTrigger', 'd5FormsTrigger', 'd5SealTrigger', 'd5CloudroomTrigger', 'd5UbuntuTrigger', 'd5MailflareTrigger', 'd5SherlockTrigger', 'd5CloudServicesTrigger'];
+      const ids = ['d5JupyterTrigger', 'd5ManualTrigger', 'd5FormsTrigger', 'd5SealTrigger', 'd5CloudroomTrigger', 'd5UbuntuTrigger', 'd5MailflareTrigger', 'd5SherlockTrigger', 'd5CloudServicesTrigger'];   // Jupyter first (left of the Manual)
       const boxes = await Promise.all(ids.map(id => page.locator('#' + id).boundingBox()));
       assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('.hashcod-forms-row > button')].map(b => b.id)), ids, 'order of the tools');
-      const [s, c] = [boxes[6], boxes[7]];
+      const [s, c] = [boxes[7], boxes[8]];
       assert(Math.abs(s.y - c.y) < 4 && c.x > s.x, 'Cloud Services sits right of Sherlock: ' + JSON.stringify([s, c]));
       for (const [i, b] of boxes.entries()) assert(b.x >= 0 && b.x + b.width <= width + 0.5, `${ids[i]} is on screen at ${width}px: ` + JSON.stringify(b));
       if (width < 1180) {

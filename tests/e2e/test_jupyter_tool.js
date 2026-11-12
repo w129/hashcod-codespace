@@ -1,0 +1,107 @@
+'use strict';
+// Hashcod · Jupyter (button left of the Manual): the platform over HTTPS (php-cgi gateway) serving a REAL JupyterLite build at
+// /jupyter/ (jupyter-app.php). Chromium, desktop and phone: the button sits first in its row with the Jupyter logo; it opens
+// JupyterLab full-screen; the welcome notebook runs Python in the browser (Pyodide); «Abrir en pestaña» is hashcodcodespace.dev/jupyter;
+// /jupyter is closed without a platform period, refuses paths outside its folder, carries its own CSP, and says when it is not built.
+// Needs a build: JUPYTER_BUILD_DIR, or `jupyter lite` on PATH (pip install jupyterlite-core jupyterlite-pyodide-kernel jupyter-server).
+const assert = require('node:assert/strict');
+const { execFileSync } = require('node:child_process');
+const fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto');
+const root = path.resolve(__dirname, '../..');
+const { trustedTls, httpsPhp } = require('./lib/https-front');
+const tls = trustedTls();
+const { chromium } = require('playwright');
+const shots = process.env.JUPYTER_SHOT_DIR || os.tmpdir();
+
+(async () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'jupyter-ui-'));
+  let build = process.env.JUPYTER_BUILD_DIR;
+  if (!build) { build = path.join(tmp, 'lite'); execFileSync(process.env.JUPYTER_BIN || 'jupyter', ['lite', 'build', '--output-dir', build], { cwd: path.join(root, 'jupyter-lite'), stdio: 'ignore' }); }
+  const servers = []; let browser;
+  try {
+    const env = { HASHCOD_SEAL_DB: path.join(tmp, 'db.sqlite'), HASHCOD_SEAL_DATA_DIR: path.join(tmp, 'data'), HASHCOD_SEAL_DOMAIN: 'hashcodcodespace.dev', RENDER: 'true', L8_AUTH_PEPPER: 'p'.repeat(40),
+      APP_ENV: 'test', L8_DATA_ENCRYPTION_KEY: crypto.randomBytes(32).toString('hex'), HASHCOD_OTS_CALENDARS: 'off', HASHCOD_STATE_DATABASE_URL: '', HASHCOD_JUPYTER_DIR: build };
+    const app = await httpsPhp({ script: path.join(root, 'router.php'), cwd: root, env, tls });
+    const unbuilt = await httpsPhp({ script: path.join(root, 'router.php'), cwd: root, env: { ...env, HASHCOD_JUPYTER_DIR: path.join(tmp, 'nothing') }, tls });
+    servers.push(app, unbuilt);
+    const base = app.url, host = base.replace('https://', '');
+    const seal = o => execFileSync('php', ['-r', "require 'mldsa-access.php'; echo mldsaSeal(json_decode($argv[1],true));", JSON.stringify(o)], { cwd: root, encoding: 'utf8', env: { ...process.env, ...env } }).trim();
+    const exp = Math.floor(Date.now() / 1000) + 86400;
+    // the Toolbook rows (this button included) are shown with Hashcod Pro; /jupyter itself only needs an active period
+    const period = seal({ kind: 'platform-period-v1', host, state: 'active', subscription: { tier: 'pro', expiresAt: exp + 800000 }, days: 10, expiresAt: exp, proExpiresAt: exp, token: 't' });
+    const consent = seal({ kind: 'policy-consent-v1', host, version: '2026.09.18-2', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) });
+    const get = (url, cookie) => fetch(url, { redirect: 'manual', headers: cookie ? { Cookie: cookie } : {} });
+
+    // the route itself
+    const withPeriod = `hashcod_platform_period_v1=${period}; hashcod_policy_consent_v1=${consent}`;
+    assert.notEqual((await get(base + '/jupyter/lab/index.html')).status, 200, 'closed without a platform period');
+    let r = await get(base + '/jupyter', withPeriod);
+    assert.equal(r.status, 302); assert.equal(new URL(r.headers.get('location'), base).pathname, '/jupyter/', 'hashcodcodespace.dev/jupyter works as an address');
+    r = await get(base + '/jupyter/', withPeriod);
+    assert.equal(new URL(r.headers.get('location'), base).pathname, '/jupyter/lab/index.html');
+    r = await get(base + '/jupyter/lab/index.html', withPeriod);
+    assert.equal(r.status, 200);
+    const csp = r.headers.get('content-security-policy');
+    assert.match(csp, /'wasm-unsafe-eval'/); assert.match(csp, /'sha256-[A-Za-z0-9+/=]+'/, 'inline scripts allowed only by hash');
+    assert.doesNotMatch(csp, /'unsafe-inline'[^;]*;\s*worker-src/, 'script-src has no unsafe-inline');
+    assert.match(csp, /frame-ancestors 'self'/);
+    assert.equal((await get(base + '/jupyter/%2e%2e/router.php', withPeriod)).status, 404, 'nothing outside its folder');
+    assert.equal((await get(base + '/jupyter/files/Bienvenido.ipynb', withPeriod)).headers.get('content-type'), 'application/json; charset=utf-8');
+    const host2 = unbuilt.url.replace('https://', '');
+    r = await get(unbuilt.url + '/jupyter/lab/index.html', `hashcod_platform_period_v1=${seal({ kind: 'platform-period-v1', host: host2, state: 'active', days: 10, expiresAt: exp, token: 't' })}; hashcod_policy_consent_v1=${seal({ kind: 'policy-consent-v1', host: host2, version: '2026.09.18-2', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) })}`);
+    assert.equal(r.status, 503, 'not built: said, not a blank page');
+
+    // JupyterLite's service worker is refused on a certificate error even with ignoreHTTPSErrors: the browser trusts the test's
+    // throwaway certificate for real (production has a real one)
+    browser = await chromium.launch({ args: ['--ignore-certificate-errors'], ...(process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY, bypass: '127.0.0.1,localhost' } } : {}) });
+    for (const [width, height] of [[1440, 900], [390, 844]]) {
+      const ctx = await browser.newContext({ ignoreHTTPSErrors: true, viewport: { width, height } });
+      await ctx.addCookies([
+        { name: 'hashcod_platform_period_v1', value: period, url: base, httpOnly: true, sameSite: 'Strict' },
+        { name: 'hashcod_policy_consent_v1', value: consent, url: base, httpOnly: true, sameSite: 'Strict' },
+        { name: 'hashcod_auth_v1', value: seal({ kind: 'auth-v1', host, uid: '33333333-2222-4333-8444-555555555555', email: 'ana@example.com', exp, ca: 0, ep: 0 }), url: base, httpOnly: true, sameSite: 'Strict' }]);
+      const page = await ctx.newPage();
+      const errors = []; page.on('pageerror', e => errors.push(e.message));
+      if (process.env.JUPYTER_DEBUG) { page.on('console', m => console.log('console', m.type(), m.text().slice(0, 240))); page.on('requestfailed', q => console.log('failed', q.url().slice(0, 160), q.failure()?.errorText)); }
+      await page.route('**/api/platform-period', rt => rt.fulfill({ json: { ok: true, state: 'active', subscription: { tier: 'pro', expiresAt: exp + 800000 }, days: 10, expiresAt: exp, serverNow: Math.floor(Date.now() / 1000) } }));
+      await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
+      await page.waitForSelector('#d5JupyterTrigger', { timeout: 30000 });
+      const [j, m] = await Promise.all(['#d5JupyterTrigger', '#d5ManualTrigger'].map(sel => page.locator(sel).boundingBox()));
+      assert(Math.abs(j.y - m.y) < 4 && j.x < m.x, 'the Jupyter button sits left of the Manual, same row: ' + JSON.stringify([j, m]));
+      assert.equal(await page.locator('#d5JupyterTrigger svg path').count(), 5, 'the Jupyter logo mark');
+      if (process.env.JUPYTER_DEBUG) console.log('ROW', width, JSON.stringify(await page.locator('.hashcod-forms-row').evaluate(r => ({ sw: r.scrollWidth, cw: r.clientWidth, gap: getComputedStyle(r).gap, kids: [...r.children].map(c => Math.round(c.getBoundingClientRect().width) + '/' + getComputedStyle(c).marginLeft) }))));
+      const row = await page.locator('.hashcod-forms-row').evaluate(r => ({ fits: r.scrollWidth <= r.clientWidth + 1, first: r.children[0].getBoundingClientRect().left >= r.getBoundingClientRect().left - 1 }));
+      assert.deepEqual(row, { fits: true, first: true }, 'the row fits its column: the Jupyter button is not cut off');
+      await page.locator('.hashcod-forms-row').screenshot({ path: path.join(shots, `jupyter-row-${width}.png`) });
+
+      await page.click('#d5JupyterTrigger');
+      await page.locator('#d5JupyterTool').waitFor();
+      assert.equal(new URL(await page.locator('#d5JupyterTool a.hjup-btn').getAttribute('href'), base).pathname, '/jupyter/', '«Abrir en pestaña» opens hashcodcodespace.dev/jupyter');
+      const lab = page.frameLocator('#d5JupyterTool iframe');
+      if (width > 760) {   // JupyterLab: file browser, open the welcome notebook
+        await lab.locator('.jp-DirListing-item:has-text("Bienvenido.ipynb")').waitFor({ timeout: 90000 });
+        await lab.locator('.jp-DirListing-item:has-text("Bienvenido.ipynb")').dblclick();
+      } else assert.match(await page.locator('#d5JupyterTool iframe').getAttribute('src'), /\/jupyter\/notebooks\/index\.html\?path=Bienvenido\.ipynb$/, 'phone: the one-column notebook interface');
+      await lab.locator('.jp-Notebook .jp-CodeCell').first().waitFor({ timeout: 60000 });
+      // the kernel (Pyodide, a few MB) starts in a worker: run the first cell from the Run menu once it is idle, and wait for its output
+      const first = lab.locator('.jp-Notebook .jp-CodeCell').first();
+      const output = first.locator('.jp-OutputArea-output:has-text("5050")');
+      for (let attempt = 0; attempt < 4 && !(await output.count()); attempt++) {
+        await first.locator('.jp-InputArea-editor').click();
+        await lab.locator('.lm-MenuBar-itemLabel:text-is("Run")').click();
+        await lab.locator('.lm-Menu-itemLabel:text-is("Run Selected Cell")').first().click();
+        try { await output.waitFor({ timeout: 60000 }); } catch (_) { if (process.env.JUPYTER_DEBUG) console.log('attempt', attempt, await first.locator('.jp-InputPrompt').innerText()); }
+      }
+      try { await output.waitFor({ timeout: 5000 }); }
+      catch (e) { await page.screenshot({ path: path.join(shots, `jupyter-fail-${width}.png`) }); throw e; }
+      assert.match(await lab.locator('.jp-CodeCell').first().locator('.jp-OutputArea').innerText(), /Hola desde Python en tu navegador[\s\S]*5050/, 'Python ran in the browser');
+      await page.screenshot({ path: path.join(shots, `jupyter-tool-${width}.png`) });
+      await page.click('#d5JupyterTool .hjup-close');
+      await page.locator('#d5JupyterTool').waitFor({ state: 'detached' });
+      assert.deepEqual(errors, [], errors.join('\n'));
+      await ctx.close();
+    }
+    console.log('OK Jupyter: button left of the Manual with the Jupyter logo, JupyterLab at /jupyter/ (period required, own CSP, contained paths, 503 when not built), Python ran in the browser on desktop and phone');
+  } catch (e) { console.error(e); process.exitCode = 1; }
+  finally { if (browser) await browser.close(); for (const s of servers) await s.close(); fs.rmSync(tmp, { recursive: true, force: true }); }
+})();

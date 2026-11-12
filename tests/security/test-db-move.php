@@ -40,6 +40,11 @@ $out = $php($seed, ['HASHCOD_SEAL_DATABASE_URL' => $old]);
 check(str_contains($out, 'seeded 25 ledger rows, chain ok'), 'the old database is filled by the platform\'s own code: ' . $out);
 $oldPdo = new PDO('pgsql:host=127.0.0.1;port=' . parse_url($base, PHP_URL_PORT) . ';dbname=dbmove_old', 'postgres', '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
 $before = (string)$oldPdo->query("SELECT md5(string_agg(entry_hash, ',' ORDER BY seq)) FROM ledger")->fetchColumn();
+// binary data, as another app (Prisma) keeps it in the same database: a PNG and every byte value, in a quoted CamelCase table
+$png = "\x89PNG\r\n\x1a\n" . implode('', array_map('chr', range(0, 255))) . "\xff\xfe\x00";
+$oldPdo->exec('CREATE TABLE "File" (id TEXT PRIMARY KEY, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT now(), data BYTEA, "isPublic" BOOLEAN NOT NULL DEFAULT false)');
+$ins = $oldPdo->prepare('INSERT INTO "File" (id, data, "isPublic") VALUES (?, ?, ?)');
+foreach (['f1' => $png, 'f2' => null, 'f3' => ''] as $id => $bytes) { $ins->bindValue(1, $id); $ins->bindValue(2, $bytes, $bytes === null ? PDO::PARAM_NULL : PDO::PARAM_LOB); $ins->bindValue(3, $id === 'f1', PDO::PARAM_BOOL); $ins->execute(); }
 
 // 1b. three instances start at once (replicas, deploy overlap): exactly one copies, the others WAIT and then use the new database
 $admin->exec('DROP DATABASE IF EXISTS dbmove_race WITH (FORCE)'); $admin->exec('CREATE DATABASE dbmove_race');
@@ -67,6 +72,8 @@ check((int)$newPdo->query("SELECT COUNT(*) FROM information_schema.tables WHERE 
 $newPdo->exec('SET search_path TO hashcod_private');
 check((string)$newPdo->query("SELECT md5(string_agg(entry_hash, ',' ORDER BY seq)) FROM ledger")->fetchColumn() === $before, 'the ledger is identical, position by position');
 check($newPdo->query("SELECT name FROM admin_dokploy_apps")->fetchColumn() === 'Tienda «ñ»', 'text kept exactly (accents and quotes)');
+$f = $newPdo->query('SELECT id, encode(data, \'hex\') AS hex, "isPublic" FROM "File" ORDER BY id')->fetchAll(PDO::FETCH_ASSOC);
+check(count($f) === 3 && $f[0]['hex'] === bin2hex($png) && $f[1]['hex'] === null && $f[2]['hex'] === '' && $f[0]['isPublic'] === true && $f[1]['isPublic'] === false, 'binary data (a PNG, every byte value, NULL, empty) and booleans kept byte for byte: ' . json_encode($f));
 check((int)$newPdo->query('SELECT COUNT(*) FROM app_events WHERE extra IS NULL')->fetchColumn() === 3, 'NULLs kept');
 check($newPdo->query("SELECT has_schema_privilege('anon', 'hashcod_private', 'USAGE')")->fetchColumn() === false
     && $newPdo->query("SELECT has_schema_privilege('authenticated', 'hashcod_private', 'USAGE')")->fetchColumn() === false, 'Supabase\'s API roles cannot even enter the private schema');

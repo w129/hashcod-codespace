@@ -156,10 +156,18 @@ try {
         $tuple = '(' . implode(', ', array_fill(0, count($shared), '?')) . ')';
         $per = max(1, min(500, intdiv(30000, count($shared))));
         $buffer = []; $bufferRows = 0;
-        $flush = function () use (&$buffer, &$bufferRows, $dst, $q, $t, $shared, $tuple) {
+        // binary columns (bytea: images, files) must travel as binary; sent as text, PostgreSQL rejects them as invalid UTF-8
+        $binary = array_map(fn($name) => $targetCols[$name] === 'bytea', $shared);
+        $flush = function () use (&$buffer, &$bufferRows, $dst, $q, $t, $shared, $tuple, $binary) {
             if (!$bufferRows) return;
-            $dst->prepare('INSERT INTO ' . $q($t) . ' (' . implode(', ', array_map($q, $shared)) . ') VALUES ' . implode(', ', array_fill(0, $bufferRows, $tuple))
-                . ($t === 'schema_meta' || $t === 'counters' ? ' ON CONFLICT DO NOTHING' : ''))->execute($buffer);
+            $insert = $dst->prepare('INSERT INTO ' . $q($t) . ' (' . implode(', ', array_map($q, $shared)) . ') VALUES ' . implode(', ', array_fill(0, $bufferRows, $tuple))
+                . ($t === 'schema_meta' || $t === 'counters' ? ' ON CONFLICT DO NOTHING' : ''));
+            $width = count($shared);
+            foreach ($buffer as $i => $v) {
+                $type = $v === null ? PDO::PARAM_NULL : ($binary[$i % $width] ? PDO::PARAM_LOB : PDO::PARAM_STR);
+                $insert->bindValue($i + 1, $v === null ? null : ($type === PDO::PARAM_LOB ? (string)$v : $v), $type);
+            }
+            $insert->execute();
             $buffer = []; $bufferRows = 0;
         };
         $read = $src->query('SELECT ' . implode(', ', array_map($q, $shared)) . ' FROM ' . $q($t));

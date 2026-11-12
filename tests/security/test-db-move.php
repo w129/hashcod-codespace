@@ -104,6 +104,32 @@ check(str_contains($out, 'seeded 25'), 'a SQLite database filled by the platform
 $admin->exec('DROP DATABASE IF EXISTS dbmove_new WITH (FORCE)'); $admin->exec('CREATE DATABASE dbmove_new');
 [$code, $out] = $move(['--from', $sqlite, '--to', $new]);
 check($code === 0 && str_contains($out, 'MOVIDA') && str_contains($out, 'SQLite'), 'SQLite → PostgreSQL: ' . $out);
-foreach (['dbmove_old', 'dbmove_new', 'dbmove_other'] as $db) $admin->exec("DROP DATABASE IF EXISTS $db WITH (FORCE)");
+// 7. the mini network: its own schema, models in bytea (with zero bytes), JSON, an identity column and a foreign key
+foreach (['mr_old', 'mr_new'] as $db) { $admin->exec("DROP DATABASE IF EXISTS $db WITH (FORCE)"); $admin->exec("CREATE DATABASE $db"); }
+$mrOld = new PDO('pgsql:host=127.0.0.1;port=' . parse_url($base, PHP_URL_PORT) . ';dbname=mr_old', 'postgres', '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+$mrOld->exec('BEGIN'); $mrOld->exec('SELECT pg_advisory_xact_lock(730815, 1)'); $mrOld->exec(file_get_contents("$root/minired-runtime/schema.sql")); $mrOld->exec('COMMIT');
+$model = random_bytes(4000) . "\0\0\x01\xff" . random_bytes(100);
+$ins = $mrOld->prepare("INSERT INTO hashcod_minired.active_pairs (owner_id, version, model, metadata) VALUES (?, ?, ?, ?::jsonb)");
+$ins->bindValue(1, '11111111-1111-4111-8111-111111111111'); $ins->bindValue(2, str_repeat('a', 64)); $ins->bindValue(3, $model, PDO::PARAM_LOB); $ins->bindValue(4, '{"roles":["dev","ops"],"ñ":"sí"}'); $ins->execute();
+$mrOld->exec("INSERT INTO hashcod_minired.predictions (id, owner_id, model_version, skills, predicted_role, roles) VALUES ('22222222-2222-4222-8222-222222222222', '11111111-1111-4111-8111-111111111111', 'v1', '[\"php\"]', 'dev', '{\"dev\":0.9}')");
+for ($i = 0; $i < 4; $i++) $mrOld->exec("INSERT INTO hashcod_minired.observaciones_aprendizaje (owner_id, prediction_id, model_version, skills, rol, tipo) VALUES ('11111111-1111-4111-8111-111111111111', " . ($i === 0 ? "'22222222-2222-4222-8222-222222222222'" : 'NULL') . ", 'v1', '[]', 'dev', 'validacion')");
+$mrOld->exec('DELETE FROM hashcod_minired.observaciones_aprendizaje WHERE id = 2');   // a gap in the ids must survive
+$mrMove = function (array $extra) use ($root, $base): array {
+    $p = proc_open(array_merge([PHP_BINARY, 'scripts/db-move.php', '--minired', '--from-env'], $extra), [['file', '/dev/null', 'r'], ['pipe', 'w'], ['pipe', 'w']], $pipes, $root,
+        ['PATH' => getenv('PATH'), 'HOME' => sys_get_temp_dir(), 'HASHCOD_MINIRED_DB_MOVE_FROM' => "$base/mr_old", 'HASHCOD_MINIRED_DATABASE_URL' => "$base/mr_new"]);
+    $o = stream_get_contents($pipes[1]) . stream_get_contents($pipes[2]); return [proc_close($p), $o]; };
+[$code, $out] = $mrMove([]);
+check($code === 0 && str_contains($out, 'MINI RED MOVIDA') && str_contains($out, 'byte a byte'), 'the mini network moves: ' . $out);
+$mrNew = new PDO('pgsql:host=127.0.0.1;port=' . parse_url($base, PHP_URL_PORT) . ';dbname=mr_new', 'postgres', '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+$got = $mrNew->query('SELECT model FROM hashcod_minired.active_pairs')->fetchColumn(); if (is_resource($got)) $got = stream_get_contents($got);
+check($got === $model, 'the model is identical byte for byte (zero bytes included)');
+check($mrNew->query("SELECT metadata->>'ñ' FROM hashcod_minired.active_pairs")->fetchColumn() === 'sí', 'JSON kept');
+check($mrNew->query('SELECT string_agg(id::text, \',\' ORDER BY id) FROM hashcod_minired.observaciones_aprendizaje')->fetchColumn() === '1,3,4', 'learning ids kept, gap included');
+$mrNew->exec("INSERT INTO hashcod_minired.observaciones_aprendizaje (owner_id, model_version, skills, rol, tipo) VALUES ('11111111-1111-4111-8111-111111111111', 'v1', '[]', 'ops', 'correccion')");
+check((int)$mrNew->query("SELECT id FROM hashcod_minired.observaciones_aprendizaje WHERE rol = 'ops'")->fetchColumn() === 5, 'the identity continues after the copied ids');
+check($mrNew->query("SELECT has_schema_privilege('anon', 'hashcod_minired', 'USAGE')")->fetchColumn() === false, 'Supabase\'s API roles cannot enter the mini network schema');
+check(str_contains($mrMove([])[1], 'ya movida'), 'running again does nothing');
+check(str_contains($mrMove(['--verify'])[1], 'verificado'), 'verify: nothing late');
+foreach (['dbmove_old', 'dbmove_new', 'dbmove_other', 'mr_old', 'mr_new'] as $db) $admin->exec("DROP DATABASE IF EXISTS $db WITH (FORCE)");
 @unlink($sqlite);
 echo "OK db move: $count checks\n";

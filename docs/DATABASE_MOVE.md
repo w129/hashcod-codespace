@@ -18,13 +18,16 @@ La mini red ya usaba su propio esquema privado (`hashcod_minired`).
    - `HASHCOD_DB_MOVE_FROM` = la base actual: el valor que tenga hoy `HASHCOD_SEAL_DATABASE_URL` (por ejemplo la referencia al Postgres de
      Railway), o la palabra `sqlite` si esa variable no existía (la plataforma usaba su archivo SQLite).
    - `HASHCOD_SEAL_DATABASE_URL` = la URI de Supabase del paso 1.
+   - Mini red (si `HASHCOD_MINIRED_DATABASE_URL` apunta al Postgres de Railway, p. ej. `${{Postgres.DATABASE_URL}}`):
+     `HASHCOD_MINIRED_DB_MOVE_FROM` = ese valor actual, y `HASHCOD_MINIRED_DATABASE_URL` = la misma URI de Supabase.
 3. **Deploy.** En el arranque, antes de abrir la plataforma, `scripts/db-move.php` copia **todas** las tablas, compara cuántas filas
    tiene cada una en las dos bases y vuelve a verificar la cadena de hashes del libro de constancias. En los registros de Railway:
    - `MOVIDA: … copiadas y verificadas, cadena del libro intacta` → la plataforma ya usa Supabase.
    - a los 5 minutos: `verificado: la base vieja no recibió nada después del traslado` (o un `AVISO` si algo se escribió en la vieja
      mientras Railway cambiaba de versión: en ese caso no borres la vieja todavía).
    - `NO SE MOVIÓ: …` → ese arranque **sigue con la base vieja**; no se pierde nada. El motivo aparece en la línea.
-4. Unos días después, con todo bien: borra `HASHCOD_DB_MOVE_FROM` y elimina el servicio Postgres de Railway (si quieres, descarga
+   - Mini red: `MINI RED MOVIDA: … modelos idénticos byte a byte` y, a los 5 minutos, `verificado: la mini red vieja…`.
+4. Unos días después, con todo bien: borra `HASHCOD_DB_MOVE_FROM` (y `HASHCOD_MINIRED_DB_MOVE_FROM`) y elimina el servicio Postgres de Railway (si quieres, descarga
    antes un respaldo desde su pestaña *Backups*).
 
 Más veces que se reinicie: el traslado ya hecho no se repite (`ya movida antes`).
@@ -46,9 +49,9 @@ php scripts/db-move.php --from "<origen>" --to "<destino>" --dry-run
 
 ## Límites
 
-- Copia el esquema de la plataforma (`public` en un Postgres propio, o el indicado con `?schema=`). Si la mini red
-  (`HASHCOD_MINIRED_DATABASE_URL`) también vivía en el Postgres de Railway, sus datos (esquema `hashcod_minired`) **no** se mueven
-  con esto: apúntala a Supabase y empezará vacía, o pide que se amplíe la herramienta antes de borrar el Postgres de Railway.
+- La mini red se mueve con su propio modo (`--minired`): crea su esquema `hashcod_minired` en el destino con su `schema.sql`
+  (restricciones, índices, claves foráneas y privilegios retirados tal cual), copia en orden de dependencias, conserva los ids de
+  aprendizaje (la numeración sigue después) y comprueba que los modelos son idénticos byte a byte.
 - El plan gratuito de Supabase pausa los proyectos tras 7 días sin actividad; la plataforma lo usa en cada inicio de sesión, así
   que en la práctica no ocurre, pero conviene saberlo.
 - Probado contra PostgreSQL 16 real (`tests/security/test-db-move.php`, `tests/test_constancia_postgres.php` con y sin esquema

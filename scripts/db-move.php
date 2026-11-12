@@ -7,6 +7,9 @@ declare(strict_types=1);
  *   php scripts/db-move.php --from-env [--dry-run]        FROM = HASHCOD_DB_MOVE_FROM, TO = HASHCOD_SEAL_DATABASE_URL (docker-entrypoint.sh)
  *   php scripts/db-move.php --from-env --verify           after the switch: did the old database get rows after the move?
  * FROM may be «sqlite»: the platform's own SQLite file.
+ *   php scripts/db-move.php --minired --from-env [--dry-run|--verify]
+ *                                                       the mini network's schema hashcod_minired (models, predictions, learning):
+ *                                                       FROM = HASHCOD_MINIRED_DB_MOVE_FROM, TO = HASHCOD_MINIRED_DATABASE_URL
  *
  * Copies EVERY table of the source (constancias and ledger, requests, admin passkeys and audit, search vectors, Dokploy register,
  * jobs…), not only the ones it knows: tables the target lacks are created from the source's own columns and primary key.
@@ -30,13 +33,18 @@ $opt = function (string $n) use ($args): ?string { $i = array_search($n, $args, 
 $dry = in_array('--dry-run', $args, true);
 $say = function (string $m): void { fwrite(STDOUT, '[db-move] ' . $m . "\n"); };
 $fail = function (string $m, int $code = 1) use ($say): never { $say('NO SE MOVIÓ: ' . $m); exit($code); };
-if (in_array('--from-env', $args, true)) { $from = trim((string)getenv('HASHCOD_DB_MOVE_FROM')); $to = trim((string)getenv('HASHCOD_SEAL_DATABASE_URL')); }
+$minired = in_array('--minired', $args, true);
+if (in_array('--from-env', $args, true)) {
+    $from = trim((string)getenv($minired ? 'HASHCOD_MINIRED_DB_MOVE_FROM' : 'HASHCOD_DB_MOVE_FROM'));
+    $to = trim((string)getenv($minired ? 'HASHCOD_MINIRED_DATABASE_URL' : 'HASHCOD_SEAL_DATABASE_URL'));
+}
 else { $from = (string)$opt('--from'); $to = (string)$opt('--to'); }
 // «sqlite»: the platform's own SQLite database (a platform that never used PostgreSQL)
 if ($from === 'sqlite') $from = constanciaEnv('HASHCOD_SEAL_DB', '') ?: constanciaDataDir() . '/constancias.sqlite';
 if ($from === '' || $to === '') $fail('faltan el origen y el destino (--from y --to, o HASHCOD_DB_MOVE_FROM y HASHCOD_SEAL_DATABASE_URL).');
 if ($from === $to) $fail('el origen y el destino son la misma base.');
 $label = function (string $u): string { $p = parse_url($u); return is_array($p) && isset($p['host']) ? $p['host'] . '/' . trim((string)($p['path'] ?? ''), '/') : basename($u); };
+if ($minired) { dbMoveMinired($from, $to, $dry, in_array('--verify', $args, true), $say, $fail, $label); exit(0); }
 
 // ---------------------------------------------------------------- open both sides
 try {
@@ -172,3 +180,82 @@ try {
 }
 $say('MOVIDA: ' . count($tables) . ' tablas y ' . array_sum($counts) . ' filas copiadas y verificadas' . (in_array('ledger', $tables, true) ? ', cadena del libro intacta' : '') . '. El origen no se tocó.');
 exit(0);
+
+/**
+ * The mini network (minired-runtime): its own schema hashcod_minired, created in the target by its own schema.sql (types, checks,
+ * defaults, indexes, foreign keys and revoked privileges exactly as the service makes them), then filled in dependency order.
+ * Models are bytea (copied byte for byte), learning ids are an identity column (kept, and the identity continues after them).
+ * The move is recorded as the schema's comment, so running it again is a no-op.
+ */
+function dbMoveMinired(string $from, string $to, bool $dry, bool $verify, callable $say, callable $fail, callable $label): void {
+    $open = function (string $url, bool $readOnly) use ($fail): PDO {
+        if (!preg_match('#^postgres(ql)?://#', $url)) $fail('la mini red solo vive en PostgreSQL.');
+        $c = constanciaPgParse($url);
+        $pdo = new PDO($c['dsn'], $c['user'], $c['pass'], [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);
+        $pdo->exec("SET statement_timeout = '300s'" . ($readOnly ? '; SET default_transaction_read_only = on' : ''));
+        return $pdo;
+    };
+    try { $src = $open($from, true); $dst = $open($to, false); } catch (Throwable $e) { $fail('no se pudo abrir una de las bases (' . $e->getMessage() . ').'); }
+    $say('mini red: origen ' . $label($from) . ' → destino ' . $label($to));
+    $tables = ['active_pairs', 'predictions', 'observaciones_aprendizaje'];   // predictions before the learning rows that point at them
+    if ($src->query("SELECT to_regnamespace('hashcod_minired')")->fetchColumn() === null) { $say('el origen no tiene datos de la mini red: nada que mover.'); return; }
+    $counts = [];
+    foreach ($tables as $t) $counts[$t] = (int)$src->query("SELECT COUNT(*) FROM hashcod_minired.$t")->fetchColumn();
+    $marker = $dst->query("SELECT obj_description(to_regnamespace('hashcod_minired'), 'pg_namespace')")->fetchColumn();
+    if ($verify) {
+        $then = is_string($marker) && preg_match('/counts=(\{.*\})/', $marker, $m) ? json_decode($m[1], true) : null;
+        if (!is_array($then)) { $say('nada que verificar: la mini red no se movió con esta herramienta.'); return; }
+        $late = []; foreach ($counts as $t => $n) if ($n > ($then[$t] ?? 0)) $late[] = "$t +" . ($n - $then[$t]);
+        $say($late ? 'AVISO: la mini red vieja recibió filas después del traslado (' . implode(', ', $late) . '). No borres la vieja todavía.' : 'verificado: la mini red vieja no recibió nada después del traslado.');
+        return;
+    }
+    if (is_string($marker) && str_starts_with($marker, 'moved_from ')) { $say('mini red ya movida antes: no se hace nada.'); return; }
+    $say('mini red: ' . implode(', ', array_map(fn($t) => "$t=" . $counts[$t], $tables)));
+    if ($dst->query("SELECT to_regnamespace('hashcod_minired')")->fetchColumn() !== null) {
+        foreach ($tables as $t) {
+            if ($dst->query("SELECT to_regclass('hashcod_minired.$t')")->fetchColumn() !== null && (int)$dst->query("SELECT COUNT(*) FROM hashcod_minired.$t")->fetchColumn() > 0) $fail("el destino ya tiene datos de la mini red en $t. No se mezclan bases.", 3);
+        }
+    }
+    if ($dry) { $say('prueba (--dry-run): no se copió nada.'); return; }
+    try {
+        $dst->beginTransaction();
+        $dst->exec('SELECT pg_advisory_xact_lock(730815, 1)');   // the service's own schema lock
+        $dst->exec((string)file_get_contents(__DIR__ . '/../minired-runtime/schema.sql'));
+        foreach ($tables as $t) {
+            $st = $dst->prepare("SELECT column_name, data_type, is_identity FROM information_schema.columns WHERE table_schema = 'hashcod_minired' AND table_name = ? ORDER BY ordinal_position");
+            $st->execute([$t]);
+            $cols = $st->fetchAll();
+            $names = array_column($cols, 'column_name');
+            $identity = in_array('YES', array_column($cols, 'is_identity'), true);
+            $insert = $dst->prepare("INSERT INTO hashcod_minired.$t (" . implode(', ', $names) . ')' . ($identity ? ' OVERRIDING SYSTEM VALUE' : '') . ' VALUES (' . implode(', ', array_fill(0, count($names), '?')) . ')');
+            $read = $src->query('SELECT ' . implode(', ', $names) . " FROM hashcod_minired.$t ORDER BY 1");
+            while ($row = $read->fetch()) {
+                foreach ($cols as $k => $c) {
+                    $v = $row[$c['column_name']];
+                    if (is_resource($v)) $v = stream_get_contents($v);
+                    if ($c['data_type'] === 'bytea' && $v !== null) $insert->bindValue($k + 1, $v, PDO::PARAM_LOB);
+                    else $insert->bindValue($k + 1, $v, $v === null ? PDO::PARAM_NULL : (is_bool($v) ? PDO::PARAM_BOOL : PDO::PARAM_STR));
+                }
+                $insert->execute();
+            }
+            foreach ($cols as $c) if ($c['is_identity'] === 'YES') {
+                $seq = $dst->query("SELECT pg_get_serial_sequence('hashcod_minired.$t', '{$c['column_name']}')")->fetchColumn();
+                if (is_string($seq)) $dst->exec("SELECT setval('$seq', GREATEST((SELECT COALESCE(MAX({$c['column_name']}), 0) FROM hashcod_minired.$t), 1), (SELECT COUNT(*) > 0 FROM hashcod_minired.$t))");
+            }
+        }
+        foreach ($tables as $t) {
+            $n = (int)$dst->query("SELECT COUNT(*) FROM hashcod_minired.$t")->fetchColumn();
+            if ($n !== $counts[$t]) throw new RuntimeException("$t tiene $n filas en el destino y {$counts[$t]} en el origen");
+        }
+        // the models, byte for byte
+        $sum = fn(PDO $p) => (string)$p->query("SELECT COALESCE(md5(string_agg(md5(model), ',' ORDER BY owner_id)), '') FROM hashcod_minired.active_pairs")->fetchColumn();
+        if ($sum($dst) !== $sum($src)) throw new RuntimeException('los modelos no son idénticos en el destino');
+        $dst->exec("COMMENT ON SCHEMA hashcod_minired IS " . $dst->quote('moved_from ' . $label($from) . ' · ' . gmdate('Y-m-d H:i:s') . ' UTC · counts=' . json_encode($counts)));
+        $dst->commit();
+    } catch (Throwable $e) {
+        if ($dst->inTransaction()) $dst->rollBack();
+        $fail($e->getMessage() . ' (el destino quedó como estaba)');
+    }
+    $say('MINI RED MOVIDA: ' . array_sum($counts) . ' filas copiadas y verificadas, modelos idénticos byte a byte. El origen no se tocó.');
+}
+

@@ -10,11 +10,12 @@
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 const { spawn, execFileSync } = require('node:child_process');
-const path = require('node:path'), fs = require('node:fs');
+const path = require('node:path'), fs = require('node:fs'), os = require('node:os');
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'addons-'));
 const root = path.resolve(__dirname, '../..');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const seal = o => execFileSync('php', ['-r', "require 'mldsa-access.php'; echo mldsaSeal(json_decode($argv[1],true));", JSON.stringify(o)], { cwd: root, encoding: 'utf8' }).trim();
-const start = (port, open) => spawn('php', ['-S', `127.0.0.1:${port}`, 'router.php'], { cwd: root, stdio: 'ignore', env: { ...process.env, HASHCOD_ADDONS_OPEN: open ? '1' : '' } });
+const start = (port, open) => spawn('php', ['-S', `127.0.0.1:${port}`, 'router.php'], { cwd: root, stdio: 'ignore', env: { ...process.env, HASHCOD_ADDONS_OPEN: open ? '1' : '', HASHCOD_SEAL_DB: path.join(tmp, `seal-${port}.sqlite`), HASHCOD_SEAL_DATA_DIR: path.join(tmp, `data-${port}`) } });
 const base = 42000 + Math.floor(Math.random() * 3000);
 const servers = [start(base, false), start(base + 1, true)];
 
@@ -23,10 +24,12 @@ async function enter(browser, port, platformPeriod) {
   for (let i = 0; i < 60; i++) { try { if ((await fetch(target + 'robots.txt')).ok) break; } catch {} await sleep(150); }
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'es-ES' });
   const period = seal({ kind: 'platform-period-v1', host, state: 'active', days: 10, expiresAt: exp, proExpiresAt: exp, token: 't' });
+  const auth = seal({ kind: 'auth-v1', host, uid: '33333333-2222-4333-8444-555555555555', email: 'ana@example.com', exp, ca: 0, ep: 0 });
   const consent = seal({ kind: 'policy-consent-v1', host, version: '2026.09.18-2', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: Math.floor(Date.now() / 1000) });
   await context.addCookies([
     { name: 'hashcod_platform_period_v1', value: period, url: target, httpOnly: true, sameSite: 'Strict' },
     { name: 'hashcod_policy_consent_v1', value: consent, url: target, httpOnly: true, sameSite: 'Strict' },
+    { name: 'hashcod_auth_v1', value: auth, url: target, httpOnly: true, sameSite: 'Strict' },
   ]);
   await context.route('**/api/platform-period', route => route.fulfill({ json: { ok: true, state: 'active', days: 10, expiresAt: exp, serverNow: Math.floor(Date.now() / 1000), subscription: { tier: 'pro', expiresAt: exp }, ...platformPeriod() } }));
   await context.route('**/api/hashcod-shared-*', route => route.fulfill({ json: { ok: true, files: [], state: {}, text: '', updatedAt: 0 } }));
@@ -35,7 +38,7 @@ async function enter(browser, port, platformPeriod) {
   await page.goto(target, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('.htb-slot[data-slot="3-1"]', { timeout: 30000 });
   await page.waitForSelector('#d5ManualTrigger', { timeout: 30000 });
-  return { context, page, errors, target, cookie: `hashcod_platform_period_v1=${period}; hashcod_policy_consent_v1=${consent}` };
+  return { context, page, errors, target, cookie: `hashcod_platform_period_v1=${period}; hashcod_policy_consent_v1=${consent}; hashcod_auth_v1=${auth}` };
 }
 
 (async () => {
@@ -55,6 +58,18 @@ async function enter(browser, port, platformPeriod) {
       const body = await r.json();
       assert.equal(body.code, 'addon_required'); assert.equal(body.addon, addon); assert.match(body.error, /se contrata aparte/);
     }
+
+    // the PSOT certificate: asking for a constancia is refused, and the seal tool says it is sold apart (existing constancias stay listed)
+    const ask = await fetch(closed.target + 'api/constancia/mine/requests', { method: 'POST', headers: { Cookie: closed.cookie, Origin: closed.target.slice(0, -1), 'Content-Type': 'application/json' }, body: '{}' });
+    assert.equal(ask.status, 403, 'PSOT request refused without the assignment');
+    assert.equal((await ask.json()).addon, 'psot');
+    await page.click('#d5SealTrigger');
+    await page.waitForSelector('#d5SealTool [data-testid="psot-locked"]', { timeout: 20000 });
+    assert.match(await page.locator('[data-testid="psot-locked"]').textContent(), /se contrata aparte.*US\$50–US\$250 y luego US\$2 al mes/);
+    assert.equal(await page.getByRole('button', { name: 'Solicitar una constancia' }).count(), 0, 'no request button');
+    if (process.env.ADDONS_SHOT) await page.locator('#d5SealTool').screenshot({ path: process.env.ADDONS_SHOT.replace(/\.png$/, '-psot-locked.png') });
+    await page.keyboard.press('Escape');
+    await page.locator('#d5SealTool').waitFor({ state: 'detached' }).catch(() => page.click('#d5SealTool [aria-label="Cerrar"]'));
 
     // ---- 3. the period refresh reports an assignment: the tools appear; then it is removed and they go away
     reported = { addons: ['jupyter', 'craft'] };
@@ -77,6 +92,11 @@ async function enter(browser, port, platformPeriod) {
     await open.page.waitForSelector('#d5JupyterTrigger');
     assert.equal(await open.page.locator('.htb-slot--tool[data-slot="3-2"]').getAttribute('aria-label'), 'Abrir Hashcod Craft');
     assert.notEqual((await fetch(open.target + 'apps/wordcraft/', { headers: { Cookie: open.cookie } })).status, 403, 'Hashcod Craft files served');
+    const asked = await fetch(open.target + 'api/constancia/mine/requests', { method: 'POST', headers: { Cookie: open.cookie, Origin: open.target.slice(0, -1), 'Content-Type': 'application/json' }, body: '{}' });
+    assert.notEqual(asked.status, 403, 'with PSOT the request reaches the form checks');
+    await open.page.click('#d5SealTrigger');
+    await open.page.getByRole('button', { name: 'Solicitar una constancia' }).waitFor({ timeout: 20000 });
+    assert.equal(await open.page.locator('[data-testid="psot-locked"]').count(), 0);
     assert.deepEqual(open.errors, []);
     await open.context.close();
     console.log('Add-ons: hidden and refused without assignment, shown with it OK');
@@ -155,5 +175,6 @@ async function enter(browser, port, platformPeriod) {
   } finally {
     await browser.close();
     for (const s of servers) s.kill();
+    fs.rmSync(tmp, { recursive: true, force: true });
   }
 })().catch(e => { console.error(e); for (const s of servers) s.kill(); process.exit(1); });

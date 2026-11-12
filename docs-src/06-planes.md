@@ -22,7 +22,7 @@ Se contratan **aparte** (no entran en los US$20; pídelos al asesor por WhatsApp
 - **Jupyter MFA** (JupyterLab en el navegador con Go Dev Studio y Vim Motion Studio): US$378 al año.
 - **Hashcod Craft** (procesador de textos estilo Word del Toolbook): US$256 al año.
 
-Cuando el pago se confirma, el administrador los **activa en tu cuenta** y aparecen en todos tus dispositivos (Jupyter MFA junto al Manual, Hashcod Craft en su círculo del Toolbook). Hasta entonces no se muestran. Si una activación vence, la herramienta se oculta de nuevo, pero tus documentos guardados de Hashcod Craft no se borran: vuelven al renovarla.
+Cuando el pago se confirma, el administrador los **activa en tu cuenta** y aparecen en todos tus dispositivos (Jupyter MFA junto al Manual, Hashcod Craft en su círculo del Toolbook; con el certificado PSOT podrás **solicitar constancias** desde «Mis constancias»). Hasta entonces no se muestran. Si una activación vence, la herramienta se oculta de nuevo, pero tus documentos guardados de Hashcod Craft no se borran: vuelven al renovarla.
 
 ## Cómo pagar
 

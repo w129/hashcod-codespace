@@ -54,6 +54,9 @@
 .hst-actions--start { justify-content: flex-start; }
 .hst-empty { display: grid; gap: 4px; place-items: center; padding: 36px 16px; border: 1px dashed #e2e2e2; border-radius: 12px; text-align: center; }
 .hst-empty b { font-size: 14px; }
+.hst-addon-note { display: grid; gap: 4px; padding: 14px 16px; border: 1px dashed #cbd5e1; border-radius: 12px; background: #f8fafc; }
+.hst-addon-note b { font-size: 14px; color: #0f172a; }
+.hst-addon-note p { margin: 0; }
 .hst-empty p { margin: 0; max-width: 46ch; }
 .hst-list--skeleton li { height: 64px; background: linear-gradient(90deg, #f5f5f5, #fafafa, #f5f5f5); background-size: 200% 100%; animation: hst-shimmer 1.2s linear infinite; border-color: #f0f0f0; }
 .hst-list--skeleton li span { display: none; }

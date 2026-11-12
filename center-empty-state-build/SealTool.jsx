@@ -13,6 +13,8 @@ import SealIntegrations from './SealIntegrations';
 import SealSummary from './SealSummary';
 import SealProject from './SealProject';
 import { SealRequestsQueue, SealSelfRequest, MyRequestsList, RequestUpdates } from './SealRequests';
+import { useAddons } from './addons-state';
+import { SEPARATE_EXTRAS } from './checkout-data';
 import './tokenization.css';
 import './pdf-extract.css';
 import './seal-tool.css';
@@ -56,6 +58,11 @@ const dateText = value => { const d = value ? new Date(String(value).replace(' '
 function MyConstancias({ onClose }) {
   const [state, setState] = useState({ status: 'loading', items: [], error: '' });
   const [asking, setAsking] = useState(false);     // self-service request form
+  // the PSOT certificate is sold apart: asking for a constancia needs an administrator's assignment (account-addons-lib.php)
+  const psot = useAddons().includes('psot');
+  const psotExtra = SEPARATE_EXTRAS.find(x => x.key === 'psot');
+  const psotPrice = psotExtra ? `Primer pago de ${psotExtra.price}${psotExtra.priceNote ? ' y luego US$2 al mes para mantenerlo' : ''}` : 'Se contrata aparte';
+  useEffect(() => { if (!psot) setAsking(false); }, [psot]);
   const [requestsTick, setRequestsTick] = useState(0);
   const [pdf, setPdf] = useState(null);           // { number, blob }
   const [opening, setOpening] = useState('');
@@ -115,8 +122,10 @@ function MyConstancias({ onClose }) {
       : asking ? <SealSelfRequest onCancel={() => setAsking(false)} onSent={() => { setAsking(false); setRequestsTick(t => t + 1); }} />
       : <div className="hst-body" aria-busy={state.status === 'loading'}>
         <p className="htk-muted">Constancias de integridad aprobadas para tu cuenta. Cada una es una credencial firmada con sello de tiempo, verificable por cualquiera con su enlace o con <code>hcod verify</code>.</p>
-        {state.status !== 'signin' && <div className="hst-actions hst-actions--start"><button type="button" className="htk-button htk-button--primary" onClick={() => setAsking(true)}>Solicitar una constancia</button>
-          <small className="htk-muted">Tu archivo no se sube: se calcula su huella aquí y el administrador emite la constancia sobre ella.</small></div>}
+        {state.status !== 'signin' && (psot ? <div className="hst-actions hst-actions--start"><button type="button" className="htk-button htk-button--primary" onClick={() => setAsking(true)}>Solicitar una constancia</button>
+          <small className="htk-muted">Tu archivo no se sube: se calcula su huella aquí y el administrador emite la constancia sobre ella.</small></div>
+          : <div className="hst-addon-note" role="note" data-testid="psot-locked"><b>El certificado PSOT se contrata aparte</b>
+            <p className="htk-muted">{psotPrice}. Pídelo al asesor por WhatsApp: cuando el administrador lo active en tu cuenta podrás solicitar constancias aquí. Las que ya tienes siguen disponibles abajo.</p></div>)}
         {state.status !== 'signin' && <RequestUpdates tick={requestsTick} />}
         {state.status === 'loading' && <ul className="hst-list hst-list--skeleton" aria-hidden="true">{[0, 1].map(i => <li key={i}><span /><span /></li>)}</ul>}
         {state.status === 'signin' && <div className="hst-empty"><b>Inicia sesión con tu cuenta</b><p className="htk-muted">{state.error || 'Tus constancias se muestran cuando entras con la cuenta a la que fueron destinadas.'}</p></div>}

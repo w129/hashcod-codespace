@@ -41,6 +41,19 @@ check(str_contains($out, 'seeded 25 ledger rows, chain ok'), 'the old database i
 $oldPdo = new PDO('pgsql:host=127.0.0.1;port=' . parse_url($base, PHP_URL_PORT) . ';dbname=dbmove_old', 'postgres', '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
 $before = (string)$oldPdo->query("SELECT md5(string_agg(entry_hash, ',' ORDER BY seq)) FROM ledger")->fetchColumn();
 
+// 1b. three instances start at once (replicas, deploy overlap): exactly one copies, the others WAIT and then use the new database
+$admin->exec('DROP DATABASE IF EXISTS dbmove_race WITH (FORCE)'); $admin->exec('CREATE DATABASE dbmove_race');
+$race = [];
+for ($i = 0; $i < 3; $i++) $race[] = proc_open([PHP_BINARY, 'scripts/db-move.php', '--from', $old, '--to', "$base/dbmove_race?schema=hashcod_private"], [['file', '/dev/null', 'r'], ['pipe', 'w'], ['pipe', 'w']], $racePipes[$i], $root, ['PATH' => getenv('PATH'), 'HOME' => sys_get_temp_dir()]);
+$raceOut = []; $raceCodes = [];
+foreach ($race as $i => $p) { $raceOut[] = stream_get_contents($racePipes[$i][1]) . stream_get_contents($racePipes[$i][2]); $raceCodes[] = proc_close($p); }
+$joined = implode("\n", $raceOut);
+check($raceCodes === [0, 0, 0], 'all three instances end well (none falls back to the old database): ' . json_encode($raceCodes) . ' ' . $joined);
+check(substr_count($joined, 'MOVIDA:') === 1 && substr_count($joined, 'ya movida') === 2, 'exactly one copied, the other two waited and use the new one: ' . $joined);
+$racePdo = new PDO('pgsql:host=127.0.0.1;port=' . parse_url($base, PHP_URL_PORT) . ';dbname=dbmove_race', 'postgres', '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+check((int)$racePdo->query('SELECT COUNT(*) FROM hashcod_private.ledger')->fetchColumn() === 25, 'and the data is there once (no duplicates)');
+$racePdo = null; $admin->exec('DROP DATABASE IF EXISTS dbmove_race WITH (FORCE)');
+
 // 2. dry run: counts, nothing copied
 [$code, $out] = $move(['--from', $old, '--to', $new, '--dry-run']);
 check($code === 0 && str_contains($out, 'prueba') && str_contains($out, 'ledger=25') && str_contains($out, 'app_events=7'), 'dry run counts every table: ' . $out);

@@ -57,7 +57,7 @@ async function run() {
       assert.doesNotMatch(await checkout.locator('.hco-totals').textContent(), /PSOT|Jupyter|Craft/);
       assert.doesNotMatch(await checkout.locator('.hco-first-payment').textContent(), /PSOT/);
       const extras = await checkout.locator('.hco-extra').evaluateAll(els => els.map(e => [e.querySelector('strong').textContent, e.querySelector('.hco-extra-price').textContent]));
-      assert.deepEqual(extras, [['Certificado PSOT', 'US$50–US$250'], ['Jupyter MFA', 'US$378 al año'], ['Hashcod Craft', 'US$256']]);
+      assert.deepEqual(extras, [['Certificado PSOT', 'US$50–US$250'], ['Jupyter MFA', 'US$378 al año'], ['Hashcod Craft', 'US$256 al año']]);
       assert.match(await checkout.locator('.hco-extras').textContent(), /Se contratan aparte[\s\S]*No están incluidos/);
       for (const k of ['psot', 'jupyter', 'craft']) assert.equal(await checkout.locator(`.hco-extra[data-extra="${k}"] .hco-extra-icon svg`).count(), 1, 'icon of ' + k);
       assert.equal(await checkout.locator('.hco-extra[data-extra="jupyter"] svg path[fill="#F37726"]').count(), 2, 'the Jupyter logo');

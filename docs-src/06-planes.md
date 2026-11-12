@@ -20,7 +20,7 @@ Se contratan **aparte** (no entran en los US$20; pídelos al asesor por WhatsApp
 
 - **Certificado PSOT** (comprobante de registro): de US$50 a US$250.
 - **Jupyter MFA** (JupyterLab en el navegador con Go Dev Studio y Vim Motion Studio): US$378 al año.
-- **Hashcod Craft** (procesador de textos estilo Word del Toolbook): US$256.
+- **Hashcod Craft** (procesador de textos estilo Word del Toolbook): US$256 al año.
 
 ## Cómo pagar
 

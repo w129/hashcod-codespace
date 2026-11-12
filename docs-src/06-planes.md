@@ -18,7 +18,7 @@ slug: planes
 
 Se contratan **aparte** (no entran en los US$20; pídelos al asesor por WhatsApp):
 
-- **Certificado PSOT** (comprobante de registro): de US$50 a US$250.
+- **Certificado PSOT** (comprobante de registro): primer pago de US$50 a US$250; después, US$2 al mes para mantenerlo.
 - **Jupyter MFA** (JupyterLab en el navegador con Go Dev Studio y Vim Motion Studio): US$378 al año.
 - **Hashcod Craft** (procesador de textos estilo Word del Toolbook): US$256 al año.
 

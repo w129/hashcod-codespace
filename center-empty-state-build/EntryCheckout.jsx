@@ -146,7 +146,7 @@ export default function EntryCheckout({ onEnter, onVerify, reference = '', busy 
           {SEPARATE_EXTRAS.map(x => { const Icon = EXTRA_ICON[x.key]; return <div key={x.key} className="hco-extra" data-extra={x.key}>
             <span className={`hco-extra-icon hco-extra-icon--${x.key}`}><Icon /></span>
             <span className="hco-extra-name"><strong>{x.label}</strong><small>{x.detail}</small></span>
-            <span className="hco-extra-price">{x.price}</span></div>; })}
+            <span className="hco-extra-price">{x.price}{x.priceNote && <small>{x.priceNote}</small>}</span></div>; })}
         </section>}
         {isRaas
           ? <div className="hco-benefits"><strong>Cómo funciona</strong><ul><li>US${RAAS_RATE.toFixed(2)} por cada acción real de herramienta (abrir Cuaderno de IA, Diagramas, Backend, etc.)</li><li>Se acumula durante el mes; nada de navegación o clics de interfaz se cuenta</li><li>Al cerrar el mes, pides el total acumulado por WhatsApp como cualquier otro plan</li></ul></div>

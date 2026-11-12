@@ -52,6 +52,7 @@ body.hco-open { overflow: hidden !important; }
 .hco-extra-name strong { font-weight: 600; color: #0f172a; }
 .hco-extra-name small { font-size: 13px; color: #64748b; }
 .hco-extra-price { font-family: 'IBM Plex Mono', monospace; font-weight: 600; color: #0f172a; white-space: nowrap; text-align: right; }
+.hco-extra-price small { display: block; margin-top: 2px; font-family: inherit; font-size: 12px; font-weight: 500; color: #64748b; white-space: normal; }
 @media (max-width: 480px) {
   .hco-extras { padding: 14px; }
   .hco-extra { grid-template-columns: 32px minmax(0, 1fr); row-gap: 4px; }

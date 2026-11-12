@@ -8,7 +8,7 @@ export function formatCedula(value) {
 // Sold apart from Hashcod Pro (not in its price): shown under the total with their own price, and listed in the WhatsApp order only
 // as information, so the advisor can quote them. The total of the plan never includes them.
 export const SEPARATE_EXTRAS = [
-  { key: 'psot', label: 'Certificado PSOT', detail: 'Comprobante de registro con Prueba Sellada de Objeto y Tiempo', price: 'US$50–US$250' },
+  { key: 'psot', label: 'Certificado PSOT', detail: 'Comprobante de registro con Prueba Sellada de Objeto y Tiempo', price: 'US$50–US$250', priceNote: 'primer pago · luego US$2/mes para mantenerlo' },
   { key: 'jupyter', label: 'Jupyter MFA', detail: 'JupyterLab en el navegador con Go Dev Studio y Vim Motion Studio', price: 'US$378 al año' },
   { key: 'craft', label: 'Hashcod Craft', detail: 'Procesador de textos estilo Word, en tu navegador (Toolbook)', price: 'US$256 al año' },
 ];

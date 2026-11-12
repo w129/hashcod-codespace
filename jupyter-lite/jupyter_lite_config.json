@@ -6,7 +6,8 @@
   "output_dir": "_output",
   "federated_extensions": [
    "extensions/hashcod-formats/labextension",
-   "extensions/go-dev-studio/labextension"
+   "extensions/go-dev-studio/labextension",
+   "extensions/vim-motion-studio/labextension"
   ]
  }
 }

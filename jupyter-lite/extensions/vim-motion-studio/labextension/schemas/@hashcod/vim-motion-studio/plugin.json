@@ -1,0 +1,209 @@
+{
+ "title": "Vim Motion Studio",
+ "description": "Edición modal Vim en los editores y notebooks de JupyterLab",
+ "jupyter.lab.setting-icon": "vim-studio:icon",
+ "jupyter.lab.setting-icon-label": "Vim Motion Studio",
+ "type": "object",
+ "additionalProperties": false,
+ "definitions": {
+  "mapping": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "mode",
+    "keys",
+    "action",
+    "target"
+   ],
+   "properties": {
+    "mode": {
+     "type": "string",
+     "enum": [
+      "normal",
+      "insert",
+      "visual"
+     ]
+    },
+    "keys": {
+     "type": "string",
+     "maxLength": 40
+    },
+    "action": {
+     "type": "string",
+     "enum": [
+      "keys",
+      "command"
+     ]
+    },
+    "target": {
+     "type": "string",
+     "maxLength": 200
+    },
+    "recursive": {
+     "type": "boolean"
+    }
+   }
+  }
+ },
+ "properties": {
+  "enabled": {
+   "type": "boolean",
+   "title": "Activar Vim",
+   "default": false
+  },
+  "showModeIndicator": {
+   "type": "boolean",
+   "title": "Indicador de modo en la barra inferior",
+   "default": true
+  },
+  "relativeLineNumbers": {
+   "type": "boolean",
+   "title": "Números de línea relativos",
+   "default": false
+  },
+  "leaderKey": {
+   "type": "string",
+   "title": "Tecla líder",
+   "enum": [
+    "Space",
+    ",",
+    "\\",
+    ";"
+   ],
+   "default": "Space"
+  },
+  "enableMacros": {
+   "type": "boolean",
+   "title": "Macros (qa … q, @a)",
+   "default": true
+  },
+  "macroKeyLimit": {
+   "type": "integer",
+   "title": "Teclas como máximo al reproducir una macro",
+   "minimum": 100,
+   "maximum": 100000,
+   "default": 10000
+  },
+  "enableGoStudioCommands": {
+   "type": "boolean",
+   "title": "Comandos de Go Dev Studio (:GoTest…)",
+   "default": true
+  },
+  "substitutePreviewThreshold": {
+   "type": "integer",
+   "title": "Vista previa de :s a partir de N coincidencias",
+   "minimum": 1,
+   "maximum": 10000,
+   "default": 20
+  },
+  "launcherAction": {
+   "type": "string",
+   "title": "Al pulsar la tarjeta del Launcher",
+   "enum": [
+    "panel",
+    "toggle"
+   ],
+   "default": "panel"
+  },
+  "languages": {
+   "type": "object",
+   "title": "Vim por tipo de archivo (extensión → activado)",
+   "additionalProperties": {
+    "type": "boolean"
+   },
+   "default": {}
+  },
+  "mappings": {
+   "type": "array",
+   "title": "Atajos",
+   "items": {
+    "$ref": "#/definitions/mapping"
+   },
+   "default": [
+    {
+     "mode": "normal",
+     "keys": "<leader>p",
+     "action": "command",
+     "target": "apputils:activate-command-palette"
+    },
+    {
+     "mode": "normal",
+     "keys": "<leader>l",
+     "action": "command",
+     "target": "launcher:create"
+    },
+    {
+     "mode": "normal",
+     "keys": "<leader>b",
+     "action": "command",
+     "target": "filebrowser:activate"
+    },
+    {
+     "mode": "normal",
+     "keys": "gt",
+     "action": "command",
+     "target": "application:activate-next-tab"
+    },
+    {
+     "mode": "normal",
+     "keys": "gT",
+     "action": "command",
+     "target": "application:activate-previous-tab"
+    },
+    {
+     "mode": "normal",
+     "keys": "<leader>gc",
+     "action": "command",
+     "target": "godev:file-creator"
+    },
+    {
+     "mode": "normal",
+     "keys": "<leader>gi",
+     "action": "command",
+     "target": "godev:inspector"
+    },
+    {
+     "mode": "normal",
+     "keys": "<leader>gs",
+     "action": "command",
+     "target": "godev:completion"
+    },
+    {
+     "mode": "normal",
+     "keys": "<leader>gr",
+     "action": "command",
+     "target": "godev:refactor"
+    },
+    {
+     "mode": "normal",
+     "keys": "<leader>gt",
+     "action": "command",
+     "target": "godev:test-lab"
+    },
+    {
+     "mode": "normal",
+     "keys": "<leader>gd",
+     "action": "command",
+     "target": "godev:debugger"
+    },
+    {
+     "mode": "normal",
+     "keys": "<leader>gm",
+     "action": "command",
+     "target": "godev:modules"
+    },
+    {
+     "mode": "normal",
+     "keys": "<leader>gb",
+     "action": "command",
+     "target": "godev:database"
+    }
+   ]
+  },
+  "vimrc": {
+   "type": "string",
+   "title": "Último .vimrc importado (subconjunto seguro)",
+   "default": ""
+  }
+ }
+}

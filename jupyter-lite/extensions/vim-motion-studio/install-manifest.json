@@ -1,0 +1,15 @@
+{
+ "name": "@hashcod/vim-motion-studio",
+ "version": "1.0.0",
+ "files": {
+  "package.json": "bd036325abcf38cbf54e3b1bede2564f434698ea480bd7557a305a7c09bef18e",
+  "schemas/@hashcod/vim-motion-studio/package.json.orig": "8b32cc80bcfa9aa2dd419853d31a2bf14fa68bded03b360c43425de2d0c66473",
+  "schemas/@hashcod/vim-motion-studio/plugin.json": "93afd6087f2e40f680a62d76fece119d42e718c02d97081f7ef3edc38435c74f",
+  "static/181.d65522434302cdb73498.js": "d65522434302cdb7349821794c5f36e17619a1a8b7877dfc10d6f7e582037c87",
+  "static/767.a781234e79547501b9b6.js": "a781234e79547501b9b647e8ad886df399a246f125a55598418c3de0f42ffc33",
+  "static/845.a2fe01f246a8a11b173b.js": "a2fe01f246a8a11b173bdbb1518d1607c008e6d6326459397fe98e9a42219c8b",
+  "static/remoteEntry.bdb4303eb80ea366dbcf.js": "bdb4303eb80ea366dbcfabdd9a6b1ec948f04ce2aad8258c5f8f1ea8099f3155",
+  "static/style.js": "392e97ce24c2dfed50d8350f33a86102a9cbf8026abde91b0a288215ae3fc5dd",
+  "static/third-party-licenses.json": "15c9bc14e6b0498a2c68d9134e8342ee36c5b922b913706df0f9960423c87b8a"
+ }
+}

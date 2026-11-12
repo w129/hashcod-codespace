@@ -49,7 +49,7 @@ const step = (s) => process.env.GODEV_DEBUG && console.log('·', s);
     const section = page.locator('.jp-Launcher-section:has(.jp-Launcher-sectionTitle:text-is("Go Dev Studio"))');
     await section.waitFor({ timeout: 120000 });
     const labels = (await section.locator('.jp-LauncherCard-label').allInnerTexts()).map(s => s.trim());
-    assert.deepEqual(labels, ['Go File Creator', 'Smart Completion', 'Code Inspector', 'Smart Refactor', 'Go Test Lab', 'Go Debugger', 'Go Module Manager', 'Database Explorer']);
+    assert.deepEqual(labels, ['Go File Creator', 'Smart Completion', 'Code Inspector', 'Smart Refactor', 'Go Test Lab', 'Go Debugger', 'Go Module Manager', 'Database Explorer', 'Vim Motion Studio'], 'eight tools plus Vim Motion Studio, which joins the section');
     for (const id of ['go-file-creator', 'smart-completion', 'code-inspector', 'smart-refactor', 'go-test-lab', 'go-debugger', 'go-module-manager', 'database-explorer'])
       assert(await section.locator(`[data-icon="godev:${id}"]`).count() >= 1, 'card icon ' + id);
     const top = page.locator('#godev-topbar .godev-topbar__btn');

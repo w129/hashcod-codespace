@@ -1,10 +1,18 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AFFILIATE_PARTNERS, checkoutOrder, formatCedula, formatUsd, partnerDiscount, PLAN_PRICES, RAAS_RATE } from './checkout-data';
+import { AFFILIATE_PARTNERS, checkoutOrder, formatCedula, formatUsd, SEPARATE_EXTRAS, partnerDiscount, PLAN_PRICES, RAAS_RATE } from './checkout-data';
+import JupyterIcon from './JupyterIcon';
+import WordcraftIcon from './WordcraftIcon';
 import CodecPreview from './CodecPreview';
 import CheckoutFaq from './CheckoutFaq';
 import HashcodLogo from './HashcodLogo';
 import './entry-checkout.css';
+
+// The PSOT seal: the same mark as «PSOT» in the Hashcod logo (dark plate, white letters), drawn small.
+function PsotIcon() {
+  return <svg viewBox="0 0 32 20" aria-hidden="true" focusable="false"><rect width="32" height="20" rx="3" fill="#0f172a" /><text x="16" y="14" textAnchor="middle" fontFamily="IBM Plex Mono, monospace" fontSize="9" fontWeight="700" fill="#fff">PSOT</text></svg>;
+}
+const EXTRA_ICON = { psot: PsotIcon, jupyter: () => <JupyterIcon size={20} />, craft: WordcraftIcon };
 
 function Brand() {
   return <div className="hco-brand"><HashcodLogo className="hco-brand-logo" /></div>;
@@ -105,7 +113,7 @@ export default function EntryCheckout({ onEnter, onVerify, reference = '', busy 
           <div>{discounted && <s className="hco-price-was">{order.planAmount}</s>}<strong>{order.amount}</strong><span>{isRaas ? `US$${RAAS_RATE.toFixed(2)} / acción` : yearly ? 'por año' : 'por mes'}</span></div>
           {isRaas
             ? <p className="hco-first-payment">{raas ? `${raas.totalClicks} acción${raas.totalClicks === 1 ? '' : 'es'} de herramientas este mes (${raas.month})` : 'Cargando tu consumo de este mes…'}</p>
-            : <p className="hco-first-payment">Incluye primera tokenización y certificado PSOT</p>}
+            : <p className="hco-first-payment">Incluye la primera tokenización</p>}
           {!isRaas && AFFILIATE_PARTNERS.filter(p => p.plans || p.discount > 0).map(p => p.plans
             ? <div key={p.key} className="hco-railway-plan"><label htmlFor={`hco-plan-${p.key}`}>Ya me suscribí a {p.label}: ¿con qué plan?</label>
                 <select id={`hco-plan-${p.key}`} value={partners[p.key] || ''} onChange={e => setPartner(p.key, e.target.value || undefined)}>
@@ -130,12 +138,19 @@ export default function EntryCheckout({ onEnter, onVerify, reference = '', busy 
             </div>
           : <div className="hco-totals"><div><span><strong>Hashcod Pro</strong><small>Acceso completo a la plataforma, IA y almacenamiento en la nube</small></span><span>{order.planAmount}</span></div>
               <div><span><strong>Primera tokenización</strong><small>Incluida en Hashcod Pro</small></span><span>Incluida</span></div>
-              <div className="hco-totals-note"><span><strong>Certificado PSOT</strong><small>Comprobante de registro incluido en Hashcod Pro</small></span><span>Incluido</span></div>
               {AFFILIATE_PARTNERS.filter(p => order.partners[p.key]).map(p => <div key={p.key}><span><strong>Descuento {p.label}</strong><small>El asesor lo confirma antes de emitir el código</small></span><span>−{partnerDiscount(p, order.partners[p.key]) * 100}%</span></div>)}
               <div><strong>Total a pagar hoy</strong><strong>{order.amount}</strong></div></div>}
+        {!isRaas && <section className="hco-extras" aria-labelledby="hco-extras-title">
+          <h2 id="hco-extras-title">Se contratan aparte</h2>
+          <p>No están incluidos en Hashcod Pro ni en el total. Pídelos al asesor por WhatsApp.</p>
+          {SEPARATE_EXTRAS.map(x => { const Icon = EXTRA_ICON[x.key]; return <div key={x.key} className="hco-extra" data-extra={x.key}>
+            <span className={`hco-extra-icon hco-extra-icon--${x.key}`}><Icon /></span>
+            <span className="hco-extra-name"><strong>{x.label}</strong><small>{x.detail}</small></span>
+            <span className="hco-extra-price">{x.price}</span></div>; })}
+        </section>}
         {isRaas
           ? <div className="hco-benefits"><strong>Cómo funciona</strong><ul><li>US${RAAS_RATE.toFixed(2)} por cada acción real de herramienta (abrir Cuaderno de IA, Diagramas, Backend, etc.)</li><li>Se acumula durante el mes; nada de navegación o clics de interfaz se cuenta</li><li>Al cerrar el mes, pides el total acumulado por WhatsApp como cualquier otro plan</li></ul></div>
-          : <div className="hco-benefits"><strong>Qué incluye</strong><ul><li>Acceso a la Toolbook</li><li>Permiso de IA y Prueba Sellada de Objeto y Tiempo (PSOT)</li><li>Uso de las Herramientas</li><li>+20 solicitudes /mes <small>(25 solicitudes al mes)</small></li></ul></div>}
+          : <div className="hco-benefits"><strong>Qué incluye</strong><ul><li>Acceso a la Toolbook</li><li>Permiso de IA</li><li>Uso de las Herramientas</li><li>+20 solicitudes /mes <small>(25 solicitudes al mes)</small></li></ul></div>}
         <CodecPreview />
         <CheckoutFaq />
         <div className="hco-summary-footer"><span>Cancela cuando quieras</span><span aria-hidden="true">·</span><span>Confirmación directa por WhatsApp</span></div>

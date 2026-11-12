@@ -6,7 +6,7 @@ slug: planes
 
 # Planes y pagos
 
-![Página de pago de Hashcod Pro: US$20 al mes, primera tokenización y certificado PSOT incluidos](img/captura-planes-pro.png)
+![Página de pago de Hashcod Pro: US$20 al mes con la primera tokenización incluida](img/captura-planes-pro.png)
 
 > Captura real de la página de pago (14 de octubre de 2026). Los precios pueden cambiar: la página de pago de la plataforma es la fuente oficial.
 
@@ -15,7 +15,12 @@ slug: planes
 - **US$20 al mes** (o plan **anual con −20 %**).
 - Acceso completo a la plataforma, IA y almacenamiento en la nube.
 - **Primera tokenización** incluida.
-- **Certificado PSOT** (comprobante de registro) incluido.
+
+Se contratan **aparte** (no entran en los US$20; pídelos al asesor por WhatsApp):
+
+- **Certificado PSOT** (comprobante de registro): de US$50 a US$250.
+- **Jupyter MFA** (JupyterLab en el navegador con Go Dev Studio y Vim Motion Studio): US$378 al año.
+- **Hashcod Craft** (procesador de textos estilo Word del Toolbook): US$256.
 
 ## Cómo pagar
 
@@ -26,5 +31,5 @@ slug: planes
 
 ## Preguntas habituales
 
-- **¿Puedo usar la plataforma sin pagar?** Sí. Tu primer mes tiene todas las herramientas abiertas (con el límite de almacenamiento) y después sigues en modo gratuito, con las herramientas abiertas a todos. La primera tokenización, el certificado PSOT y la revisión con IA requieren Hashcod Pro.
+- **¿Puedo usar la plataforma sin pagar?** Sí. Tu primer mes tiene todas las herramientas abiertas (con el límite de almacenamiento) y después sigues en modo gratuito, con las herramientas abiertas a todos. La primera tokenización y la revisión con IA requieren Hashcod Pro; el certificado PSOT se contrata aparte.
 - **¿Qué pasa si el código caduca?** Pide uno nuevo al asesor.

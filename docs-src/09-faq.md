@@ -16,7 +16,7 @@ Un registro por visita con un identificador cifrado de tu IP, la decisión de se
 La puerta de entrada detectó un volumen de peticiones o un patrón inusual desde tu IP. Espera unos minutos; si usas una VPN o una red compartida, prueba otra conexión. Si persiste, contacta a soporte.
 
 ## ¿Qué diferencia hay entre gratis y Pro?
-El modo gratuito explora la interfaz y las herramientas abiertas. Pro desbloquea el resto, la IA, el almacenamiento en la nube, la primera tokenización y el certificado PSOT. Ver [Planes y pagos](planes).
+El modo gratuito explora la interfaz y las herramientas abiertas. Pro desbloquea el resto, la IA, el almacenamiento en la nube, y la primera tokenización (el certificado PSOT se contrata aparte). Ver [Planes y pagos](planes).
 
 ## ¿Mis claves de IA están seguras?
 Se guardan selladas, caducan a los 30 minutos desde el último uso y no se muestran de vuelta.

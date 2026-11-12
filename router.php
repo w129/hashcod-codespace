@@ -380,6 +380,12 @@ if ($uri === '/apps/bash' || strpos($uri, '/apps/bash/') === 0) {
     if (bashAppServe($uri)) exit;
 }
 
+// Hashcod · Jupyter: JupyterLab in the user's browser (JupyterLite + Pyodide) at /jupyter/ (see jupyter-app.php).
+if ($uri === '/jupyter' || strpos($uri, '/jupyter/') === 0) {
+    require_once __DIR__ . '/jupyter-app.php';
+    if (jupyterAppServe($uri)) exit;
+}
+
 // Hashcod · Ubuntu (real Ubuntu Server VM on the user's own computer via Multipass + the local agent) app files (see ubuntu-app.php).
 if ($uri === '/apps/ubuntu' || strpos($uri, '/apps/ubuntu/') === 0) {
     require_once __DIR__ . '/ubuntu-app.php';

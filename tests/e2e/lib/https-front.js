@@ -65,6 +65,7 @@ function httpsPhp({ script, cwd, env = {}, tls, phpArgs = [], port = 0 }) {
         res.writeHead(status, headers);
         res.end(req.method === 'HEAD' ? undefined : rest);
       });
+      php.stdin.on('error', () => { /* PHP may answer and exit before reading a request body it does not need (EPIPE): its answer still stands */ });
       php.stdin.end(body);
     });
   });

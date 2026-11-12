@@ -185,6 +185,16 @@ RUN (/opt/rag-py/bin/pip install --no-cache-dir --only-binary=:all: --extra-inde
     && rm -f /tmp/admin_search_engine.py
 
 COPY . /var/www/html
+# Hashcod · Jupyter (/jupyter/, jupyter-app.php): JupyterLite (BSD-3-Clause) with the Pyodide kernel, built from jupyter-lite/ into
+# apps/jupyter/. Notebooks run in each user's browser; the server only serves these static files. Pinned versions; the build
+# fails if it does not produce the lab page, so a broken Jupyter never ships silently.
+RUN python3 -m venv /opt/jupyterlite-py \
+    && /opt/jupyterlite-py/bin/pip install --no-cache-dir jupyterlite-core==0.7.6 jupyterlite-pyodide-kernel==0.7.2 jupyter-server==2.21.1 \
+    && cd /var/www/html/jupyter-lite \
+    && /opt/jupyterlite-py/bin/jupyter lite build --output-dir /var/www/html/apps/jupyter \
+    && test -f /var/www/html/apps/jupyter/lab/index.html \
+    && rm -rf /var/www/html/jupyter-lite/.jupyterlite.doit.db /opt/jupyterlite-py \
+    && chown -R l8user:l8group /var/www/html/apps/jupyter
 # An invalid Caddyfile must fail the build (the running deployment stays up) instead of failing at start.
 RUN caddy validate --config /var/www/html/Caddyfile --adapter caddyfile
 

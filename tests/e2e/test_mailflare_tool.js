@@ -61,12 +61,13 @@ function httpsFront(target) {
         await page.waitForSelector('#d5MailflareTrigger', { timeout: 30000 });
         if (name === 'down') {
           const [u, m, t] = await Promise.all(['#d5UbuntuTrigger', '#d5MailflareTrigger', '.hashcod-tortoise'].map(s => page.locator(s).first().boundingBox()));
-          // desktop: one line. Phone: the nine tools wrap in two lines of five columns, Mailflare opens the second one.
-          if (width > 1179) assert(Math.abs(u.y - m.y) < 4 && m.x > u.x, 'the Mailflare button sits right of Ubuntu, same row: ' + JSON.stringify([u, m]));
-          else assert(m.y > u.y + 20 && m.x < u.x, 'on a phone Mailflare starts the second line: ' + JSON.stringify([u, m]));
+          // with Jupyter first there are ten items: desktop, one line of buttons (the Tortoise wraps below); phone, two lines of five,
+          // Ubuntu opening the second one and Mailflare right of it. Either way Mailflare sits right of Ubuntu on the same line.
+          assert(Math.abs(u.y - m.y) < 4 && m.x > u.x, 'the Mailflare button sits right of Ubuntu, same row: ' + JSON.stringify([u, m]));
           assert.equal(await page.evaluate(() => document.querySelector('#d5UbuntuTrigger').nextElementSibling.id), 'd5MailflareTrigger', 'Mailflare comes right after Ubuntu');
           await page.screenshot({ path: path.join(shots, `mailflare-row-${width}.png`), clip: { x: Math.max(0, u.x - 260), y: m.y - 30, width: Math.min(width - Math.max(0, u.x - 260), 520), height: 110 } });
-          assert(Math.abs((t.y + t.height / 2) - (m.y + m.height / 2)) < 10 && t.x > m.x, 'the Tortoise still closes the row: ' + JSON.stringify([m, t]));
+          assert.equal(await page.evaluate(() => { const row = document.querySelector('.hashcod-forms-row'); return row.lastElementChild.contains(document.querySelector('.hashcod-tortoise')); }), true, 'the Tortoise still closes the row');
+          assert(t.y + t.height / 2 >= m.y + m.height / 2 - 12, 'the Tortoise is on the same line as Mailflare or below it: ' + JSON.stringify([m, t]));
           assert(m.x + m.width <= width, 'the row fits the screen');
           assert.equal(await page.locator('#d5MailflareTrigger img[src="/assets/mailflare/mailflare-icon-96.png"]').count(), 1, "Mailflare's own logo");
           assert.equal((await ctx.request.get(a.url + '/assets/mailflare/mailflare-icon-96.png')).status(), 200, 'the logo is served');

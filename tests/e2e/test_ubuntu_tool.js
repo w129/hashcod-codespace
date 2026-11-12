@@ -55,7 +55,10 @@ esac
       await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
       await page.waitForSelector('#d5UbuntuTrigger', { timeout: 30000 });
       const [c, u] = await Promise.all(['#d5CloudroomTrigger', '#d5UbuntuTrigger'].map(sel => page.locator(sel).boundingBox()));
-      assert(Math.abs(c.y - u.y) < 4 && u.x > c.x, 'the Ubuntu button sits right of Cloudroom, same row: ' + JSON.stringify([c, u]));
+      // with Jupyter first in the row: desktop, Ubuntu right of Cloudroom on one line; phone (two lines of five), Ubuntu opens the second line
+      if (width > 1179) assert(Math.abs(c.y - u.y) < 4 && u.x > c.x, 'the Ubuntu button sits right of Cloudroom, same row: ' + JSON.stringify([c, u]));
+      else assert(u.y > c.y + 20 && u.x < c.x, 'on a phone Ubuntu opens the second line: ' + JSON.stringify([c, u]));
+      assert.equal(await page.evaluate(() => document.querySelector('#d5CloudroomTrigger').nextElementSibling.id), 'd5UbuntuTrigger', 'Ubuntu comes right after Cloudroom');
       assert(await page.locator('#d5UbuntuTrigger svg path').count() === 1, 'the supplied circle-of-friends icon');
 
       // 1) no agent on this computer: the setup screen

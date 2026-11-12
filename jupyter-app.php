@@ -1,0 +1,66 @@
+<?php
+/**
+ * Hashcod · Jupyter at https://<platform>/jupyter/: JupyterLab in the browser (JupyterLite, BSD-3-Clause) with the Python kernel
+ * Pyodide (WebAssembly). Code runs in the user's own browser: the platform only delivers static files and never executes a
+ * notebook, so nobody's code runs on the server that holds the platform's secrets. Notebooks live in the browser (IndexedDB).
+ *
+ * Built into apps/jupyter/ when the image is built (Dockerfile: `jupyter lite build` with jupyter-lite/), after the web mode of
+ * the JupyterLab Launcher package the owner supplied (MIT). Same access rule as the other browser apps: any active platform
+ * period (free or Pro). Own CSP: WebAssembly and workers allowed; Pyodide and its scientific packages from cdn.jsdelivr.net;
+ * `%pip install` from PyPI. Framed only by the platform itself.
+ */
+const JUPYTER_PREFIX = '/jupyter/';
+
+function jupyterAppRoot(): string { return (string)(getenv('HASHCOD_JUPYTER_DIR') ?: __DIR__ . '/apps/jupyter'); }
+
+function jupyterAppHeaders(string $type, bool $html, string $inlineHashes = ''): void {
+    header('Content-Type: ' . $type);
+    header('X-Content-Type-Options: nosniff');
+    header('Referrer-Policy: same-origin');
+    header('Cross-Origin-Resource-Policy: same-origin');
+    header('Cache-Control: ' . ($html ? 'no-cache' : 'public, max-age=3600'));
+    // JupyterLab's bundles use eval in a few places and Pyodide compiles WebAssembly: both are needed for the kernel to start.
+    header("Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval'" . $inlineHashes . " https://cdn.jsdelivr.net; worker-src 'self' blob:; "
+        . "connect-src 'self' https://cdn.jsdelivr.net https://pypi.org https://files.pythonhosted.org; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; "
+        . "font-src 'self' data:; frame-src 'self' blob:; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'");
+}
+
+/** Returns true when the request was answered. */
+function jupyterAppServe(string $uri): bool {
+    if ($uri !== '/jupyter' && strpos($uri, JUPYTER_PREFIX) !== 0) return false;
+    if (!in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)) { http_response_code(405); header('Allow: GET, HEAD'); return true; }
+    if (getenv('HASHCOD_JUPYTER_OPEN') !== '1') {   // tests only: skip the platform period
+        require_once __DIR__ . '/platform-period-lib.php';
+        platformPeriodGuard(false);
+    }
+    if ($uri === '/jupyter') { header('Location: ' . JUPYTER_PREFIX, true, 302); return true; }
+    $root = realpath(jupyterAppRoot());
+    if ($root === false || !is_file($root . '/index.html')) {
+        http_response_code(503); header('Content-Type: text/plain; charset=utf-8'); header('Cache-Control: no-store');
+        echo "Jupyter no está compilado en este servidor (jupyter lite build, ver docs/JUPYTER.md).\n";
+        return true;
+    }
+    $rel = rawurldecode(substr($uri, strlen(JUPYTER_PREFIX)));
+    if ($rel === '') { header('Location: ' . JUPYTER_PREFIX . 'lab/index.html', true, 302); return true; }
+    $file = realpath($root . '/' . $rel);
+    if ($file !== false && is_dir($file)) $file = realpath($file . '/index.html');
+    if ($file === false || !is_file($file) || strpos($file, $root . DIRECTORY_SEPARATOR) !== 0) {
+        http_response_code(404); header('Content-Type: text/plain; charset=utf-8'); echo "No encontrado\n"; return true;
+    }
+    static $mimes = ['html' => 'text/html; charset=utf-8', 'js' => 'application/javascript; charset=utf-8', 'mjs' => 'application/javascript; charset=utf-8', 'css' => 'text/css; charset=utf-8',
+        'json' => 'application/json; charset=utf-8', 'ipynb' => 'application/json; charset=utf-8', 'webmanifest' => 'application/manifest+json', 'map' => 'application/json; charset=utf-8',
+        'svg' => 'image/svg+xml', 'png' => 'image/png', 'ico' => 'image/x-icon', 'woff' => 'font/woff', 'woff2' => 'font/woff2', 'ttf' => 'font/ttf', 'eot' => 'application/vnd.ms-fontobject',
+        'wasm' => 'application/wasm', 'txt' => 'text/plain; charset=utf-8', 'yaml' => 'text/plain; charset=utf-8', 'yml' => 'text/plain; charset=utf-8', 'whl' => 'application/zip', 'py' => 'text/plain; charset=utf-8'];
+    $ext = strtolower(pathinfo($file, PATHINFO_EXTENSION));
+    // JupyterLite's pages carry small inline scripts (its configuration loader): exactly those are allowed, by their SHA-256, not any inline script
+    $hashes = '';
+    if ($ext === 'html' && preg_match_all('~<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>~is', (string)file_get_contents($file), $m)) {
+        foreach (array_unique($m[1]) as $code) if (trim($code) !== '') $hashes .= " 'sha256-" . base64_encode(hash('sha256', $code, true)) . "'";
+    }
+    jupyterAppHeaders($mimes[$ext] ?? 'application/octet-stream', $ext === 'html', $hashes);
+    if (basename($file) === 'service-worker.js') header('Service-Worker-Allowed: ' . JUPYTER_PREFIX);
+    header('Content-Length: ' . (int)filesize($file));
+    while (ob_get_level()) ob_end_clean();
+    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'HEAD') readfile($file);
+    return true;
+}

@@ -1,0 +1,49 @@
+# Hashcod · Jupyter
+
+**Dónde:** botón con el logo de Jupyter, el primero de la fila de herramientas (a la izquierda del Manual), y en
+**https://hashcodcodespace.dev/jupyter**.
+
+**Qué es:** JupyterLab completo con un núcleo de Python que se ejecuta **en el navegador de cada usuario**
+([JupyterLite](https://github.com/jupyterlite/jupyterlite) + [Pyodide](https://pyodide.org), BSD-3-Clause). Es el «modo web» del
+paquete *JupyterLab Launcher* que envió el dueño (MIT), integrado en la plataforma en lugar de en GitHub Pages.
+
+## Por qué así (y no un servidor JupyterLab)
+
+Un servidor JupyterLab ejecuta el código de cada usuario **en el servidor**. En Railway ese servidor es el mismo que guarda las
+claves de la plataforma: cualquier cuaderno podría leerlas. Con JupyterLite el servidor solo entrega archivos estáticos y el
+Python corre en el equipo de quien lo usa. Seguro y gratis.
+
+## Qué funciona
+
+- JupyterLab: cuadernos, consola de Python, editor, explorador de archivos, Markdown.
+- Python 3 (Pyodide) con numpy, pandas, matplotlib y el resto de paquetes que trae Pyodide; `%pip install` de paquetes de Python
+  puro desde PyPI.
+- Cuaderno de bienvenida en español (`jupyter-lite/contents/Bienvenido.ipynb`) y una plantilla YAML.
+- En el teléfono se abre la interfaz clásica de una columna directamente en el cuaderno de bienvenida.
+- «Abrir en pestaña» lleva a `/jupyter`.
+
+## Límites
+
+- Los cuadernos se guardan **en el navegador** (IndexedDB). Para conservarlos o moverlos: descargarlos. Borrar los datos del sitio
+  los borra.
+- Sin terminal ni acceso al sistema; paquetes con código nativo solo si Pyodide los incluye.
+- La interfaz de JupyterLab está en inglés (el contenido de bienvenida, en español).
+- Pyodide y sus paquetes se descargan de `cdn.jsdelivr.net` la primera vez (unos MB); después quedan en la caché del navegador.
+
+## Piezas
+
+| Pieza | Qué hace |
+|---|---|
+| `jupyter-lite/` | Configuración y contenido inicial |
+| `Dockerfile` | `jupyter lite build` (versiones fijadas) → `apps/jupyter/`; la imagen no se construye si falta la página del lab |
+| `jupyter-app.php` | Sirve `/jupyter/` con acceso de cualquier periodo activo (gratis o Pro), rutas contenidas en su carpeta, CSP propia (WebAssembly, workers, solo los scripts en línea de JupyterLite por su SHA-256), solo enmarcable por la plataforma |
+| `JupyterTool.jsx`, `JupyterIcon.jsx`, `jupyter-tool.css` | Botón (logo oficial de Jupyter, `jupyter/design`, BSD-3-Clause) y ventana a pantalla completa |
+
+## Pruebas
+
+```bash
+node tests/e2e/test_jupyter_tool.js
+```
+
+Construye JupyterLite (o usa `JUPYTER_BUILD_DIR`), abre la plataforma por https, pulsa el botón, ejecuta Python en el navegador en
+escritorio y teléfono, y comprueba el acceso, la CSP, las rutas y el aviso cuando no está compilado.

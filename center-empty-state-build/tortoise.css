@@ -24,7 +24,12 @@
 .htw-stats { font-size: 12px; color: #52525b; }
 .htw-help { font-size: 12px; color: #71717a; }
 
-/* The tools row of the first screen is a grid below 1180px (first-screen-mobile.css). Nine items (Manual, Formularios,
+/* From 1180px the tools row is a centred line in a 500px column. With Jupyter first there are ten items (534px with 10px gaps,
+   the Tortoise slot alone is 172px): instead of the first button being cut off on the left, the row wraps and the Tortoise slot
+   goes to a second centred line. */
+@media (min-width: 1180px) { .hashcod-empty-state-actions-row.hashcod-forms-row { flex-wrap: wrap; row-gap: 10px; } }
+
+/* The tools row of the first screen is a grid below 1180px (first-screen-mobile.css). Ten items (Jupyter, Manual, Formularios,
    Constancias, Cloudroom, Ubuntu, Mailflare, Sherlock, Cloud Services, Tortoise) no longer fit one line with usable touch
    targets, so they wrap in 5 equal columns: two lines of full-size (up to 48px) buttons, centered. */
 @media (max-width: 1179px) {

@@ -16,7 +16,16 @@ Lo que gasta esta plataforma (medido):
 | Jupyter | 0 | se ejecuta en el navegador del usuario |
 | Mini red (`HASHCOD_MINIRED_DATABASE_URL`) | proceso Python aparte | siempre, solo si esa variable existe |
 
-Palancas, de mayor a menor efecto (en Railway):
+Ya aplicado en el código:
+- **`railway.json`** (config-as-code del servicio principal): `sleepApplication: true` (Serverless: duerme tras 10 min sin
+  tráfico, gratis mientras duerme, la primera visita lo despierta), `numReplicas: 1`, salud en `/healthz` y reinicio si falla.
+  El servicio de Mailflare usa su propio `mailflare-service/railway.json` y no cambia.
+- **Una pestaña oculta no llama al servidor**: periodo, sesión (isla superior y aviso de sesión), VPN, sincronización de imágenes y
+  la copia en la nube se pausan con la pestaña oculta y comprueban al volver (los cambios locales se guardan una vez al ocultarla).
+  Así una pestaña olvidada no mantiene despierto el servicio. Prueba: `tests/e2e/test_hidden_tab_quiet.js` (10 min ocultos, cero llamadas).
+- Modelos del buscador del admin liberados a los 2 min.
+
+Palancas que quedan en Railway (de mayor a menor efecto):
 1. **Serverless** (Settings del servicio): el servicio duerme tras 10 min sin tráfico saliente y no consume nada mientras duerme;
    la primera visita lo despierta en unos segundos. La comprobación de `uptime.yml` es cada 3 horas, así que no lo mantiene despierto.
 2. **Una sola réplica** y **ningún servicio sin uso** en el proyecto (cada servicio, base de datos o Redis cobra su propia memoria).

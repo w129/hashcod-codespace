@@ -248,7 +248,9 @@ async function bootstrap(){
 
   state.ready=true;
   document.documentElement.dataset.hashcodUniversalCloud='ready';
-  state.pollTimer=setInterval(markLocalChanges,2000);
+  // a hidden tab sends nothing (Railway Serverless can then sleep): changes are checked (and saved) once on hiding, then again on return
+  state.pollTimer=setInterval(function(){if(document.visibilityState!=='hidden')markLocalChanges();},2000);
+  document.addEventListener('visibilitychange',function(){markLocalChanges();});
   state.pullTimer=setInterval(function(){if(document.visibilityState!=='hidden')pull({allowReload:false});},15000);
 }
 function start(){

@@ -15,7 +15,7 @@
       .catch(function () { /* offline or provider down: the server decides on the next request */ })
       .finally(function () { busy = false; });
   }
-  setInterval(check, 60000);
+  setInterval(function () { if (document.visibilityState !== 'hidden') check(); }, 60000);   // a hidden tab sends nothing; coming back checks at once (below)
   window.addEventListener('online', check);
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') check(); });
   if (navigator.connection && navigator.connection.addEventListener) navigator.connection.addEventListener('change', check);

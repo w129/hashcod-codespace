@@ -113,8 +113,10 @@ async function sync(){
 function start(){
   clearInterval(timer);
   sync();
-  timer=setInterval(sync,15000);
+  // a hidden tab sends nothing (Railway Serverless can then sleep); coming back syncs at once
+  timer=setInterval(function(){if(document.visibilityState!=='hidden')sync();},15000);
 }
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')sync();});
 
 window.HashcodImageVaultWorkspace=Object.freeze({version:VERSION,syncNow:sync});
 window.addEventListener('online',sync);

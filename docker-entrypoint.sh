@@ -95,6 +95,19 @@ if [ -n "${HASHCOD_DB_MOVE_FROM:-}" ] && [ -n "${HASHCOD_SEAL_DATABASE_URL:-}" ]
   fi
 fi
 
+# Same for the mini network (schema hashcod_minired): HASHCOD_MINIRED_DB_MOVE_FROM (old) → HASHCOD_MINIRED_DATABASE_URL (new).
+if [ -n "${HASHCOD_MINIRED_DB_MOVE_FROM:-}" ] && [ -n "${HASHCOD_MINIRED_DATABASE_URL:-}" ] && [ -f /var/www/html/scripts/db-move.php ]; then
+  echo "[l8] mini network database move: checking"
+  if [ "$(id -u)" = "0" ]; then move_cmd="gosu l8user php"; else move_cmd="php"; fi
+  if timeout 900 $move_cmd /var/www/html/scripts/db-move.php --minired --from-env; then
+    echo "[l8] mini network database move: using the new database"
+    ( sleep 300; $move_cmd /var/www/html/scripts/db-move.php --minired --from-env --verify ) 2>&1 | sed 's/^/[l8] /' &
+  else
+    echo "[l8] mini network database move FAILED: this start keeps using the old database"
+    export HASHCOD_MINIRED_DATABASE_URL="$HASHCOD_MINIRED_DB_MOVE_FROM"
+  fi
+fi
+
 # El backend PHP es obligatorio. Arráncalo siempre antes del proceso principal,
 # independientemente de cómo el PaaS reemplace el CMD de una imagen preconstruida.
 if [ "${HASHCOD_SKIP_PHP_ROUTER:-0}" != "1" ] && [ -f /var/www/html/router.php ]; then

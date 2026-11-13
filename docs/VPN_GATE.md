@@ -1,15 +1,13 @@
-# Bloqueo de VPN, proxy y Tor
+# Acceso por VPN y bloqueo de proxy y Tor
 
-**Qué hace:** nadie usa la plataforma a través de una VPN, un proxy o Tor. Una página web no puede apagar la VPN del
-usuario (vive en su sistema operativo), así que el servidor reconoce la conexión y, en lugar de la plataforma, muestra
-**«Desactiva tu VPN para entrar»** (las llamadas a la API responden `403 {code: "vpn_blocked"}`). El usuario la apaga,
-pulsa **Ya la desactivé** y entra; al salir puede volver a activarla. Si activa una VPN a mitad de sesión, la página lo
-detecta en menos de un minuto (o al cambiar de red / volver a la pestaña) y se cierra con la misma pantalla.
+Las conexiones clasificadas como VPN pueden entrar. Las conexiones clasificadas como proxy o Tor reciben
+un aviso en la página y `403 {code: "vpn_blocked"}` en la API. La página vuelve a comprobar la conexión
+durante la sesión y al cambiar de red o regresar a la pestaña.
 
 ## Detección
 1. **IPQualityScore** si existe `IPQS_API_KEY` (la misma clave de `threat-intel.php`): VPN, proxy y Tor. Recomendado.
 2. Si no, **proxycheck.io**: funciona sin clave (~1 000 consultas al día); `PROXYCHECK_API_KEY` sube el límite.
-3. Cada veredicto se guarda por IP (1 h si bloquea, 6 h si no). Si ningún proveedor responde, se deja entrar
+3. Cada veredicto se guarda por IP (1 h si el proveedor marca la conexión, 6 h si no). Si ningún proveedor responde, se deja entrar
    (*fail open*: un proveedor caído no puede dejar fuera a todos) y se registra en el log `[vpn-gate]`.
 
 ## Nunca se bloquea

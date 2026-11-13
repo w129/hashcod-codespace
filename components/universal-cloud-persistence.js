@@ -3,7 +3,7 @@
 
 var VERSION='20261006-shared-workspace1';
 var ENDPOINT=(document.body&&document.body.dataset.hashcodSharedWorkspace==='1')?'/api/hashcod-shared-state':'/hashcod-workspace-state.php';
-var PRODUCT_IMAGE_SYNC='/components/product-image-cloud-sync.js?v=20261021-runtime-cache1';
+var PRODUCT_IMAGE_SYNC='/components/product-image-cloud-sync.js?v=20261113-workspace-media1';
 var META_KEY='__hashcod_cloud_meta_v1';
 var APPLIED_REVISION_KEY='hashcod:workspace:applied-revision';
 var MAX_VALUE_BYTES=524288;

@@ -62,9 +62,14 @@ $method = strtoupper((string)($_SERVER['REQUEST_METHOD'] ?? 'GET'));
 if ($method === 'GET') {
     $download = supabaseStorageDownload($object);
     if (empty($download['ok']) || !is_string($download['data'] ?? null)) {
-        http_response_code(404);
-        header('Cache-Control: no-store');
-        exit;
+        $status = (int)($download['status'] ?? 0);
+        $error = json_decode((string)($download['data'] ?? ''), true);
+        $missing = in_array($status, [400, 404], true) && is_array($error)
+            && (($error['code'] ?? null) === 'NoSuchKey'
+                || ((string)($error['statusCode'] ?? '') === '404'
+                    && ($error['message'] ?? null) === 'Object not found'));
+        if ($missing) hcwbJson(['ok' => false, 'error' => 'Workspace asset not found.'], 404);
+        hcwbJson(['ok' => false, 'error' => 'Workspace storage temporarily unavailable.'], 502);
     }
     $data = $download['data'];
     $hash = hash('sha256', $data);

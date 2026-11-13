@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 
-var VERSION='20261004-product-image-cloud1';
+var VERSION='20261113-product-image-reconcile1';
 var ENDPOINT='/hashcod-workspace-blob.php?key=product-image';
 var DB_NAME='hashcod-entry-product-media-v1';
 var DB_STORE='assets';
@@ -160,7 +160,7 @@ function start(){
   clearInterval(timer);
   sync();
   // a hidden tab sends nothing (Railway Serverless can then sleep); coming back syncs at once
-  timer=setInterval(function(){if(document.visibilityState!=='hidden')sync();},8000);
+  timer=setInterval(function(){if(document.visibilityState!=='hidden')sync();},30000);
 }
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')sync();});
 

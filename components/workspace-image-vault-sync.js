@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 
-var VERSION='20261004-image-vault-workspace1';
+var VERSION='20261113-image-vault-reconcile1';
 var ENDPOINT='/hashcod-workspace-image-vault.php';
 var DB_NAME='hashcod_image_vault_v1';
 var DB_VERSION=1;
@@ -100,9 +100,13 @@ async function sync(){
     for(var j=0;j<remote.length;j++){
       var remoteRow=remote[j];
       if(!localById.has(String(remoteRow.id))){
-        var record=await getRemote(remoteRow);
-        await put(record);
-        downloaded++;
+        try{
+          var record=await getRemote(remoteRow);
+          await put(record);
+          downloaded++;
+        }catch(_){
+          // One unavailable image must not block the remaining downloads.
+        }
       }
     }
     if(uploaded||downloaded)notify({uploaded:uploaded,downloaded:downloaded});

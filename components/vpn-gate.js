@@ -1,6 +1,4 @@
-// VPN gate, client side (server: vpn-gate-lib.php). The platform page re-checks the connection every minute and
-// whenever the network changes or the tab comes back; if a VPN/proxy/Tor appears mid-session it reloads, and the
-// server answers with the "Desactiva tu VPN para entrar" screen instead of the platform.
+// Recheck the connection during the session and reload if the server blocks a proxy or Tor connection.
 (function () {
   'use strict';
   if (window.__hashcodVpnGate) return;

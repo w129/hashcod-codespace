@@ -60,10 +60,23 @@ const TOOLS = ['Network Designer', 'IP Address Manager', 'Firewall Rules Studio'
     await page.locator('#cns-topbar').screenshot({ path: path.join(shots, 'cns-topbar.png') });
     await section.screenshot({ path: path.join(shots, 'cns-launcher.png') });
     await page.locator('#cns-topbar .cns-topbar__btn').click();
-    const menu = page.locator('.cns-menu');
-    await menu.waitFor();
-    assert.equal(await menu.locator('.lm-Menu-item:not([data-type="separator"])').count(), 9, 'menu: eight tools + Go plugin');
+    const pick = page.locator('.cns-pick');
+    await pick.waitFor();
+    assert.equal(await pick.locator('.cns-pick__tile').count(), 9, 'picker: eight tools + Go plugin');
+    const big = await pick.locator('.cns-pick__icon svg').evaluateAll(es => es.map(e => e.getBoundingClientRect().width));
+    assert.ok(big.every(w => w > 20 && w <= 36), 'icons at tile size, not 512px: ' + big);
+    const box = await pick.boundingBox(); assert(box.width <= 560 && box.height < 600, 'compact panel: ' + JSON.stringify(box));
+    await pick.screenshot({ path: path.join(shots, 'cns-picker.png') });
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await page.evaluate(() => document.activeElement?.dataset.command), 'cns:ip', 'arrow keys move between tiles');
     await page.keyboard.press('Escape');
+    await pick.waitFor({ state: 'detached' });
+    await page.locator('#cns-topbar .cns-topbar__btn').click();
+    await page.locator('.cns-pick__tile[data-command="cns:diagnostics"]').click();
+    await page.locator('#cns-diagnostics-center').waitFor();
+    assert.equal(await page.locator('.cns-pick').count(), 0, 'closes after choosing');
+    await page.locator('.lm-TabBar-tab:has-text("Network Diagnostics Center") .lm-TabBar-tabCloseIcon').click();
+    await page.locator('#cns-diagnostics-center').waitFor({ state: 'detached' });
 
     step('Network Designer: build a design by hand');
     await section.locator('.jp-LauncherCard:has-text("Network Designer")').click();

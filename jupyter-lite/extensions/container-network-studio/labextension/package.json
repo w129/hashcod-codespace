@@ -42,7 +42,7 @@
     "outputDir": "labextension",
     "schemaDir": "schema",
     "_build": {
-      "load": "static/remoteEntry.322e5be32594fbccc9d9.js",
+      "load": "static/remoteEntry.a904ab7557f1a300a60e.js",
       "extension": "./extension",
       "style": "./style"
     }

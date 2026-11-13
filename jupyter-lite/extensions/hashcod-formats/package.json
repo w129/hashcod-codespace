@@ -1,13 +1,15 @@
 {
   "name": "@hashcod/jupyter-formats",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "YAML, CoffeeScript, Java, Julia, LESS, LaTeX, Bun, Clojure, Docker Compose, Dart, Handlebars, Shell Script, Makefile, dotenv, Git, log y XML en el lanzador de Jupyter de Hashcod Codespace, con sus iconos originales",
   "license": "MIT",
   "main": "lib/index.js",
   "files": [
     "lib/**/*.js",
-    "style/*.svg"
+    "style/*.svg",
+    "style/index.css",
+    "style/index.js"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json && jupyter labextension build ."
@@ -17,7 +19,8 @@
     "@jupyterlab/apputils": "4.5.7",
     "@jupyterlab/filebrowser": "4.5.7",
     "@jupyterlab/launcher": "4.5.7",
-    "@jupyterlab/ui-components": "4.5.7"
+    "@jupyterlab/ui-components": "4.5.7",
+    "@lumino/widgets": "^2.3.1-alpha.1"
   },
   "devDependencies": {
     "@jupyterlab/builder": "4.5.7",
@@ -31,5 +34,6 @@
     "@jupyterlab/apputils": "4.5.7",
     "@jupyterlab/ui-components": "4.5.7",
     "webpack": "5.98.0"
-  }
+  },
+  "styleModule": "style/index.js"
 }

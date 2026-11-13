@@ -48,7 +48,9 @@ function hcwivRows(string $workspace): array {
         .'&account_key=eq.'.rawurlencode($workspace)
         .'&is_deleted=eq.false&order=upload_date.desc&limit=1000';
     $res=supabaseDbSelect('l8_files',$query);
-    if (empty($res['ok']) || !is_array($res['body']??null)) return [];
+    if (empty($res['ok']) || !is_array($res['body']??null)) {
+        hcwivJson(['ok'=>false,'error'=>'Workspace image index temporarily unavailable.'],502);
+    }
     $out=[];
     foreach ($res['body'] as $row) {
         if (!is_array($row)) continue;
@@ -78,7 +80,10 @@ function hcwivFind(string $workspace,string $clientId): ?array {
         .'&account_key=eq.'.rawurlencode($workspace)
         .'&is_deleted=eq.false&limit=1';
     $res=supabaseDbSelect('l8_files',$query);
-    if (empty($res['ok']) || !is_array($res['body']??null) || empty($res['body'][0])) return null;
+    if (empty($res['ok']) || !is_array($res['body']??null)) {
+        hcwivJson(['ok'=>false,'error'=>'Workspace image index temporarily unavailable.'],502);
+    }
+    if (empty($res['body'][0])) return null;
     $row=$res['body'][0];
     $meta=hcwivMetaArray($row['meta']??[]);
     if (($meta['vault']??'')!==HCWIV_META_VAULT) return null;

@@ -215,6 +215,9 @@ RUN python3 -m venv /opt/jupyterlite-py \
     && cd /var/www/html/jupyter-lite \
     && /opt/jupyterlite-py/bin/jupyter lite build --output-dir /var/www/html/jupyter \
     && test -f /var/www/html/jupyter/lab/index.html && test -f /var/www/html/jupyter/build/lab/bundle.js \
+    && cp toolbar-icons.css /var/www/html/jupyter/lab/hashcod-toolbar-icons.v1.css \
+    && sed -i 's|</head>|<link rel="stylesheet" href="/jupyter/lab/hashcod-toolbar-icons.v1.css"></head>|' /var/www/html/jupyter/lab/index.html \
+    && grep -q 'href="/jupyter/lab/hashcod-toolbar-icons.v1.css"' /var/www/html/jupyter/lab/index.html \
     && rm -rf /var/www/html/jupyter-lite/.jupyterlite.doit.db /opt/jupyterlite-py \
     && chown -R l8user:l8group /var/www/html/jupyter
 COPY --from=godev-builder --chown=l8user:l8group /out /var/www/html/jupyter/godev

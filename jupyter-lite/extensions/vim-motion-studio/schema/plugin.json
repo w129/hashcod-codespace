@@ -51,6 +51,12 @@
    "title": "Activar Vim",
    "default": false
   },
+  "startInInsert": {
+   "type": "boolean",
+   "title": "Empezar en modo INSERTAR",
+   "description": "Al abrir un archivo en el editor con Vim activado se puede escribir directamente; Esc pasa a NORMAL. Las celdas de los notebooks empiezan en NORMAL.",
+   "default": true
+  },
   "showModeIndicator": {
    "type": "boolean",
    "title": "Indicador de modo en la barra inferior",

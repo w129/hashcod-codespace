@@ -47,7 +47,7 @@ export function activate(d: Deps): void {
     const on = enabledFor(s, path);
     const relative = on && (editors.relative.get(view) ?? s.relativeLineNumbers);
     queueMicrotask(() => editors.syncNumbers(view, relative));
-    return { vim: on, relative };
+    return { vim: on, relative, insert: s.startInInsert && owner?.kind !== 'notebook' };   // notebooks keep NORMAL: Esc there also leaves the cell
   };
 
   // status bar

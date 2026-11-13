@@ -1,13 +1,8 @@
 <?php
 declare(strict_types=1);
 /**
- * VPN gate — nobody uses the platform through a VPN, proxy or Tor.
- *
- * A web page cannot switch off a visitor's VPN (that lives in their operating system), so the platform does the
- * next thing: the server recognises the connection and shows "Desactiva tu VPN para entrar" instead of the
- * platform; API calls answer 403 `vpn_blocked`. The visitor switches the VPN off, reloads, and is in. The page
- * re-checks every minute and on network changes (components/vpn-gate.js), so a VPN switched on mid-session closes
- * the platform again.
+ * Connection gate — allow VPN connections and block detected proxies and Tor.
+ * The browser rechecks the connection during the session (components/vpn-gate.js).
  *
  * Detection (first one that answers): IPQualityScore (IPQS_API_KEY, the same key threat-intel.php uses) → proxycheck.io
  * (works without a key, ~1000 lookups/day; PROXYCHECK_API_KEY raises that). Verdicts are cached per IP (1 h when
@@ -113,12 +108,16 @@ function vpnGateProxycheck(string $ip): ?array {
 }
 
 /** The gate decision for this request: null = let it through, else the verdict that blocks it. */
+function vpnGateShouldBlock(array $verdict): bool {
+    return $verdict['blocked'] && in_array($verdict['kind'], ['proxy', 'tor'], true);
+}
+
 function vpnGateBlocks(string $path): ?array {
     if (vpnGateExemptPath($path) || !vpnGateEnabled()) return null;   // exempt paths never read any setting
     $ip = securityClientIp();
     if (vpnGateIpExempt($ip)) return null;
     $verdict = vpnGateVerdict($ip);
-    if (!$verdict['blocked']) return null;
+    if (!vpnGateShouldBlock($verdict)) return null;
     // Only now (rare path) check the administrator, so ordinary visits never open an admin session.
     if (!function_exists('adminCredentialAuthorized')) require_once __DIR__ . '/admin-device.php';
     return adminCredentialAuthorized() ? null : $verdict;
@@ -135,7 +134,7 @@ function vpnGateRespond(array $verdict, string $path): void {
     header('X-Content-Type-Options: nosniff');
     header('Vary: *');
     $label = vpnGateLabel($verdict['kind'] ?? null);
-    $message = 'Hashcod no funciona a través de ' . $label . '. Desactívala y vuelve a cargar la página.';
+    $message = 'Hashcod no funciona a través de ' . $label . '. Cambia de conexión y vuelve a cargar la página.';
     $wantsHtml = !str_starts_with($path, '/api/') && str_contains(strtolower((string)($_SERVER['HTTP_ACCEPT'] ?? 'text/html')), 'text/html');
     if (!$wantsHtml) {
         header('Content-Type: application/json; charset=utf-8');
@@ -148,10 +147,10 @@ function vpnGateRespond(array $verdict, string $path): void {
     header('Referrer-Policy: no-referrer');
     $e = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">'
-        . '<title>Desactiva tu VPN · Hashcod</title><style nonce="' . $nonce . '">' . vpnGateCss() . '</style></head><body>'
+        . '<title>Conexión bloqueada · Hashcod</title><style nonce="' . $nonce . '">' . vpnGateCss() . '</style></head><body>'
         . '<main class="vg" aria-labelledby="vg-title"><div class="vg-card">'
         . '<div class="vg-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5 4.5 5.5v6c0 4.6 3.1 8.6 7.5 10 4.4-1.4 7.5-5.4 7.5-10v-6z"/><path d="m9 9 6 6m0-6-6 6"/></svg></div>'
-        . '<span class="vg-eyebrow">Hashcod · Seguridad</span><h1 id="vg-title">Desactiva tu VPN para entrar</h1>'
+        . '<span class="vg-eyebrow">Hashcod · Seguridad</span><h1 id="vg-title">Cambia de conexión para entrar</h1>'
         . '<p>Detectamos que te conectas a través de <b>' . $e($label) . '</b>. Por seguridad, la plataforma solo funciona con tu conexión directa.</p>'
         . '<ol class="vg-steps"><li>Desactiva ' . $e(match ($verdict['kind'] ?? null) { 'tor' => 'Tor', 'proxy' => 'el proxy', default => 'la VPN' }) . ' en tu dispositivo o en su app.</li><li>Pulsa <b>Ya la desactivé</b>.</li><li>Cuando salgas de Hashcod puedes volver a activarla.</li></ol>'
         . '<button type="button" id="vg-retry" class="vg-btn">Ya la desactivé</button><p class="vg-status" id="vg-status" role="status" aria-live="polite"></p>'
@@ -178,7 +177,7 @@ function vpnGateRetryJs(): string {
     return '(function(){var b=document.getElementById("vg-retry"),s=document.getElementById("vg-status");'
         . 'b.addEventListener("click",function(){b.disabled=true;b.textContent="Comprobando…";s.textContent="";'
         . 'fetch("/api/vpn-gate?fresh=1",{credentials:"same-origin",cache:"no-store"}).then(function(r){return r.json();}).then(function(d){'
-        . 'if(d&&d.ok&&!d.blocked){location.reload();return;}s.textContent="Todavía detectamos "+(d&&d.label?d.label:"una VPN")+". Desactívala y vuelve a intentarlo.";})'
+        . 'if(d&&d.ok&&!d.blocked){location.reload();return;}s.textContent="Todavía detectamos "+(d&&d.label?d.label:"una conexión bloqueada")+". Cambia de conexión y vuelve a intentarlo.";})'
         . '.catch(function(){s.textContent="No se pudo comprobar. Revisa tu conexión e inténtalo de nuevo.";})'
         . '.finally(function(){b.disabled=false;b.textContent="Ya la desactivé";});});})();';
 }
@@ -198,6 +197,8 @@ function vpnGateStatusApi(): void {
         }
     }
     $verdict = vpnGateVerdict($ip);
-    echo json_encode(['ok' => true, 'blocked' => $verdict['blocked'], 'kind' => $verdict['kind'], 'label' => vpnGateLabel($verdict['kind'])], JSON_UNESCAPED_UNICODE);
+    $blocked = vpnGateShouldBlock($verdict);
+    $kind = $blocked ? $verdict['kind'] : null;
+    echo json_encode(['ok' => true, 'blocked' => $blocked, 'kind' => $kind, 'label' => $blocked ? vpnGateLabel($kind) : null], JSON_UNESCAPED_UNICODE);
     exit;
 }

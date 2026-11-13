@@ -2298,10 +2298,10 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
         id="d5JupyterTrigger"
         className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger hashcod-jupyter-trigger"
         type="button"
-        aria-label="Jupyter: cuadernos de Python"
+        aria-label="Jupyter MFA: cuadernos de Python"
         aria-haspopup="dialog"
         aria-expanded={jupyterOpen ? "true" : "false"}
-        title="Jupyter: cuadernos de Python en tu navegador (hashcodcodespace.dev/jupyter)"
+        title="Jupyter MFA: cuadernos de Python en tu navegador (hashcodcodespace.dev/jupyter)"
         onClick={() => setJupyterOpen(true)}
       >
         <JupyterIcon size={24} />

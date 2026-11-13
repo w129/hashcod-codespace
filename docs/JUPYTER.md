@@ -1,4 +1,4 @@
-# Hashcod · Jupyter
+# Hashcod · Jupyter MFA
 
 **Dónde:** botón con el logo de Jupyter, el primero de la fila de herramientas (a la izquierda del Manual), y en
 **https://hashcodcodespace.dev/jupyter**.

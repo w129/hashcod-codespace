@@ -1,0 +1,18 @@
+{
+  "name": "@hashcod/metis-ai-studio",
+  "version": "0.1.0",
+  "private": true,
+  "main": "lib/index.js",
+  "style": "style/index.css",
+  "scripts": {"build": "tsc && jupyter labextension build ."},
+  "dependencies": {
+    "@jupyterlab/application": "4.5.7",
+    "@jupyterlab/launcher": "4.5.7",
+    "@jupyterlab/notebook": "4.5.7",
+    "@jupyterlab/ui-components": "4.5.7",
+    "@lumino/widgets": "^2.7.0"
+  },
+  "devDependencies": {"@jupyterlab/builder": "4.5.7", "typescript": "~5.7.3"},
+  "jupyterlab": {"extension": true, "outputDir": "labextension"},
+  "overrides": {"webpack": "5.98.0"}
+}

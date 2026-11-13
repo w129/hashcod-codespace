@@ -1,0 +1,12 @@
+.metis-studio { box-sizing: border-box; overflow: auto; padding: 12px; background: var(--jp-layout-color1); color: var(--jp-ui-font-color1); }
+.metis-studio header, .metis-studio nav, .metis-studio footer { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.metis-studio h2 { flex: 1; font-size: 16px; margin: 0; }
+.metis-studio button, .metis-studio select, .metis-studio textarea { color: inherit; background: var(--jp-layout-color1); border: 1px solid var(--jp-border-color2); border-radius: 4px; padding: 6px; font: inherit; }
+.metis-studio button[aria-pressed="true"] { border-color: #e87529; box-shadow: inset 0 -2px #e87529; }
+.metis-studio button:disabled { opacity: .6; }
+.metis-studio textarea { box-sizing: border-box; width: 100%; margin: 6px 0; resize: vertical; }
+.metis-history { max-height: 25vh; overflow: auto; }
+.metis-history p { white-space: pre-wrap; overflow-wrap: anywhere; padding: 6px; background: var(--jp-layout-color2); }
+.metis-studio footer { margin-top: 10px; }
+.metis-topbar button { display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 4px; background: transparent; cursor: pointer; }
+.metis-topbar button:hover { background: var(--jp-layout-color2); }

@@ -78,6 +78,7 @@ export class ConfigPanel extends Widget {
         badge(this.settings.persistent ? 'se guarda entre sesiones' : 'solo esta sesión', this.settings.persistent ? 'info' : 'warn'),
         h('span', { class: 'vms-muted' }, `${this.editorCount()} editores conectados`)),
       this.toggle('Activar Vim', 'enabled', 'en todos los editores y celdas compatibles; se apaga al instante'),
+      this.toggle('Empezar en modo INSERTAR al abrir un archivo', 'startInInsert'),
       this.toggle('Indicador de modo en la barra inferior', 'showModeIndicator'),
       this.toggle('Números de línea relativos', 'relativeLineNumbers', 'como :set relativenumber en todos los editores'),
       this.toggle('Macros', 'enableMacros', 'qa … q, @a, @@'),

@@ -4,7 +4,7 @@
 // compartments, tracks each view's lifetime: listeners are removed when the editor is destroyed, so they never pile up.
 import { Compartment, Prec, type Extension } from '@codemirror/state';
 import { EditorView, ViewPlugin, lineNumbers } from '@codemirror/view';
-import { vim, getCM } from '@replit/codemirror-vim';
+import { vim, getCM, Vim } from '@replit/codemirror-vim';
 import { modeOfEvent, modeOf, type ModeLabel } from '../core/modeController';
 
 const vimCompartment = new Compartment();
@@ -31,7 +31,7 @@ export class ViewRegistry {
   private views = new Map<EditorView, Tracked>();
   private focused: EditorView | null = null;
   /** decides, per view, whether Vim and relative numbers are on */
-  decide: (view: EditorView) => { vim: boolean; relative: boolean } = () => ({ vim: false, relative: false });
+  decide: (view: EditorView) => { vim: boolean; relative: boolean; insert?: boolean } = () => ({ vim: false, relative: false });
   onMode: (view: EditorView, mode: ModeLabel) => void = () => undefined;
   onFocus: (view: EditorView | null) => void = () => undefined;
   onChange: () => void = () => undefined;
@@ -107,6 +107,8 @@ export class ViewRegistry {
           cm.on('vim-mode-change', handler);
           cm.on('vim-command-done', done);
           t.detach = () => { cm.off('vim-mode-change', handler); cm.off('vim-command-done', done); };
+          // «Empezar en modo INSERTAR» (default): a file opens ready to type; Esc goes to NORMAL as always
+          if ((want as { insert?: boolean }).insert) Vim.handleKey(cm as never, 'i', 'mapping');
         }
       }
     }

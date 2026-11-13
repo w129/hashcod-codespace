@@ -9,6 +9,7 @@ export interface Mapping { mode: VimContext; keys: string; action: 'keys' | 'com
 export interface VimSettings {
   enabled: boolean;
   showModeIndicator: boolean;
+  startInInsert: boolean;
   relativeLineNumbers: boolean;
   leaderKey: 'Space' | ',' | '\\' | ';';
   enableMacros: boolean;
@@ -43,6 +44,7 @@ export const DEFAULT_MAPPINGS: Mapping[] = [
 export const DEFAULTS: VimSettings = {
   enabled: false,
   showModeIndicator: true,
+  startInInsert: true,
   relativeLineNumbers: false,
   leaderKey: 'Space',
   enableMacros: true,

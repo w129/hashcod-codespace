@@ -1,14 +1,14 @@
 {
  "name": "@hashcod/vim-motion-studio",
- "version": "1.1.0",
+ "version": "1.2.0",
  "files": {
-  "package.json": "232efdb5ff03c7c0c2a68e023c56557eb98624b778ab28de68a9cacdd1594598",
-  "schemas/@hashcod/vim-motion-studio/package.json.orig": "993a15e218631a8ca7bdc490bf696e6f294e0b2933d6b25a49881f6e39d6b90c",
-  "schemas/@hashcod/vim-motion-studio/plugin.json": "93afd6087f2e40f680a62d76fece119d42e718c02d97081f7ef3edc38435c74f",
+  "package.json": "dbd04b370d92e08117048dbb365bc0a21da2d90a81bf5e5b6e1b7cadedeac09d",
+  "schemas/@hashcod/vim-motion-studio/package.json.orig": "8134308419b12ff18b279929d711a0633ee8db5d7e48b84cab6a1d43003659cf",
+  "schemas/@hashcod/vim-motion-studio/plugin.json": "7f70152d6e7d14b14d8affc69f3aa922b941bdaf8203a7fcc0aac2fd1197f2f7",
   "static/181.d65522434302cdb73498.js": "d65522434302cdb7349821794c5f36e17619a1a8b7877dfc10d6f7e582037c87",
   "static/767.a781234e79547501b9b6.js": "a781234e79547501b9b647e8ad886df399a246f125a55598418c3de0f42ffc33",
-  "static/845.ee2b3186cded796cdcf1.js": "ee2b3186cded796cdcf10f887d9ca6f6ac405a263200dedd7a36718988ae8069",
-  "static/remoteEntry.a4521437544293f1721c.js": "a4521437544293f1721ca7dc8079347923881648b2fff887d8ad1e9b5c257ee3",
+  "static/845.3822e27fd409b2fa8540.js": "3822e27fd409b2fa8540d459dc873de7bf6e2ff7cfbc9830f473cb64b0723b67",
+  "static/remoteEntry.004107a49c6edc97e394.js": "004107a49c6edc97e394d5cbc6150928e647350c6ab30b23cecd75a814c6b753",
   "static/style.js": "392e97ce24c2dfed50d8350f33a86102a9cbf8026abde91b0a288215ae3fc5dd",
   "static/third-party-licenses.json": "15c9bc14e6b0498a2c68d9134e8342ee36c5b922b913706df0f9960423c87b8a"
  }

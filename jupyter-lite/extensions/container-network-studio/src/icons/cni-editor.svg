@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="bg-cni-editor" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(256 248) rotate(90) scale(210)">
+      <stop offset="0%" stop-color="#121A2B"/>
+      <stop offset="100%" stop-color="#0A0F1A"/>
+    </radialGradient>
+    <filter id="glow-cni-editor" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <circle cx="256" cy="256" r="222" fill="#060A12"/>
+  <circle cx="256" cy="256" r="188" fill="url(#bg-cni-editor)"/>
+  <circle cx="256" cy="256" r="188" fill="none" stroke="#A97BFF" stroke-opacity="0.22" stroke-width="4"/>
+  <circle cx="256" cy="256" r="160" fill="none" stroke="#A97BFF" stroke-opacity="0.38" stroke-width="3"/>
+  <g color="#A97BFF" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow-cni-editor)">
+    <path d="M214 160 C186 160 186 176 186 206 V234 C186 250 172 256 158 256 C172 256 186 262 186 278 V306 C186 336 186 352 214 352"/>
+    <path d="M298 160 C326 160 326 176 326 206 V234 C326 250 340 256 354 256 C340 256 326 262 326 278 V306 C326 336 326 352 298 352"/>
+    <path d="M226 228 H286 M226 284 H270"/>
+    <circle cx="256" cy="256" r="11" fill="currentColor" stroke="none"/>
+  </g>
+</svg>

@@ -10,7 +10,7 @@ import type { IMainMenu } from '@jupyterlab/mainmenu';
 import type { INotebookTracker } from '@jupyterlab/notebook';
 import type { ISettingRegistry } from '@jupyterlab/settingregistry';
 import type { IStatusBar } from '@jupyterlab/statusbar';
-import { configureEngine, installEngine, macroState, onAfterKey } from '../core/vimEngine';
+import { configureEngine, defineExternalEx, installEngine, macroState, onAfterKey } from '../core/vimEngine';
 import { enabledFor } from '../settings/defaults';
 import { SettingsManager } from '../settings/settingsManager';
 import { ViewRegistry } from '../integrations/codemirror';
@@ -85,6 +85,16 @@ export function activate(d: Deps): void {
     caption: 'Activa o desactiva la edición modal Vim en todos los editores',
     isToggled: () => settings.current.enabled,
     execute: () => settings.set('enabled', !settings.current.enabled),
+  });
+  // Other extensions add their own Ex commands here (optional integration: if Vim Motion Studio is absent they simply skip it).
+  app.commands.addCommand('vim-studio:define-ex', {
+    label: 'Registrar un comando Ex de otra extensión',
+    describedBy: { args: { type: 'object', properties: { name: { type: 'string' }, command: { type: 'string' }, label: { type: 'string' } }, required: ['name', 'command'] } },
+    execute: args => {
+      const problem = defineExternalEx(String(args?.name ?? ''), String(args?.command ?? ''), String(args?.label ?? ''));
+      if (problem) throw new Error(`:${args?.name}: ${problem}`);
+      return true;
+    },
   });
   app.commands.addCommand(OPEN, { label: 'Configurar Vim Motion Studio', caption: 'Atajos, registros, macros, .vimrc y Go Dev Studio', icon: vimIcon, execute: openPanel });
   app.commands.addCommand(LAUNCH, {

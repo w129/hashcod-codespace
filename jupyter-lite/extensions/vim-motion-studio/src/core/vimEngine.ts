@@ -56,6 +56,23 @@ async function runCommand(id: string, label: string, args?: Record<string, unkno
   try { await host.run(id, args); } catch (e) { host.notify('error', `${label}: ${(e as Error).message}`); }
 }
 
+/** Ex commands other extensions registered through the `vim-studio:define-ex` command (e.g. Container Network Studio's :CniDesigner). */
+export const EXTERNAL_EX = new Map<string, { command: string; label: string }>();
+
+/**
+ * Registers `:Name` to run a JupyterLab command of another extension. Only names like CniDesigner (a capital letter, then letters
+ * and digits) and command ids like `cns:designer` are accepted; the command is run with runCommand, so macros cannot trigger it and
+ * a missing command is reported instead of failing silently.
+ */
+export function defineExternalEx(name: string, command: string, label: string): string | null {
+  if (!/^[A-Z][A-Za-z0-9]{2,31}$/.test(name)) return 'nombre de comando Ex no válido';
+  if (!/^[a-z0-9-]+:[a-z0-9-]+$/.test(command)) return 'id de comando no válido';
+  if (EX_COMMANDS.some(c => c.name.toLowerCase() === name.toLowerCase()) || GO_COMMANDS.some(g => g.name === name)) return 'ese nombre ya lo usa Vim Motion Studio';
+  EXTERNAL_EX.set(name, { command, label: String(label || command).slice(0, 80) });
+  Vim.defineEx(name, name, () => void runCommand(command, ':' + name));
+  return null;
+}
+
 /** Installs everything that is global to the engine. Idempotent. */
 export function installEngine(h: Host): void {
   host = h;

@@ -1,0 +1,25 @@
+{
+ "name": "@hashcod/container-network-studio",
+ "version": "1.0.0",
+ "files": {
+  "package.json": "879a558d71f6abb9e9cc72d3d9c3fa3b7a905bea4388145b00c547b973668127",
+  "schemas/@hashcod/container-network-studio/package.json.orig": "5e2603c670de66e3ebb7900d0d71ff05452dd9e699ab93a43affc7f51482c9e5",
+  "schemas/@hashcod/container-network-studio/plugin.json": "31e17368f87e1d5f3ada415754ddeb99d54cf5f5719693516a95d31a3033a0ef",
+  "static/140.62504dcca66f976f4651.js": "62504dcca66f976f4651c39900c2921e2dd4b4d906c404af244287b5b3a2f073",
+  "static/141.0638438469d232fac698.js": "0638438469d232fac698e101f536fd25d23214fb16426eee7fb0e380e3625586",
+  "static/157.90bbe6b859077d5de846.js": "1eef95aed6410f92c4d2020dcc80df666ec00577aaf6a5c2aaa925f27fa00443",
+  "static/157.90bbe6b859077d5de846.js.LICENSE.txt": "e084239aaf91caced10042de3abe7b23189495c1d8cdff04dbd8e047bddca02e",
+  "static/163.b22cb55b836bab0484f1.js": "b22cb55b836bab0484f12d97396eb2a4e1390a5513900f69720dea368de1dfbe",
+  "static/265.fe9515f054297747ae7d.js": "fe9515f054297747ae7d7dabc2786b91ce534f55ef5bdf8275843b8365771bd3",
+  "static/323.77703a605d6f0bdfb7a1.js": "77703a605d6f0bdfb7a1ee244ce3f9a6dfc96a34670be3e91a34edb8f158c550",
+  "static/380.97b45697e18708228835.js": "97b45697e187082288352e3e5084ddd8c00152a8a5c00aaac9b85bc35eb122d4",
+  "static/537.7a36a035c3cfd26a22e8.js": "7a36a035c3cfd26a22e8bde1474aea9f5f4860499af6e4c2a98956ef54b9f9ba",
+  "static/640.a56fd0c9ec1b1667e473.js": "a56fd0c9ec1b1667e473b3eab4a7860f25aa9fb271124b8e3fa7c09fc0ad599e",
+  "static/689.f65404bac4821f7d6b15.js": "f65404bac4821f7d6b15dfcd169bb5761734baadc51c03188c81104fe71890c8",
+  "static/82.cac05cd1dfc236f34e9a.js": "cac05cd1dfc236f34e9a0615851db584dd3f8f129b8fa0281e09244dd651eafa",
+  "static/850.093abc4fcf2926b04c1c.js": "093abc4fcf2926b04c1c7b3493999593e243403b7d53f2cecf61676163436e41",
+  "static/remoteEntry.322e5be32594fbccc9d9.js": "322e5be32594fbccc9d98bc98bcdfff08a3fc040622926a8cf1bdc62cdaf5552",
+  "static/style.js": "335365134326b96846b8c1b7c4f979ece49d9ff7a085d2639f849a96dcca0688",
+  "static/third-party-licenses.json": "f8c95bb54692677f9f8fe9e0c0faff192c3009cce60e4f14dd919501c0a4b41e"
+ }
+}

@@ -7,7 +7,8 @@
   "federated_extensions": [
    "extensions/hashcod-formats/labextension",
    "extensions/go-dev-studio/labextension",
-   "extensions/vim-motion-studio/labextension"
+   "extensions/vim-motion-studio/labextension",
+   "extensions/container-network-studio/labextension"
   ]
  }
 }

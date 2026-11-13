@@ -1,0 +1,20 @@
+{
+  "cniVersion": "1.0.0",
+  "name": "vlan100",
+  "plugins": [
+    {
+      "type": "vlan",
+      "master": "eth0",
+      "vlanId": 100,
+      "ipam": {
+        "type": "static",
+        "addresses": [
+          {
+            "address": "10.100.0.10/24",
+            "gateway": "10.100.0.1"
+          }
+        ]
+      }
+    }
+  ]
+}

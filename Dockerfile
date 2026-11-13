@@ -21,6 +21,16 @@ RUN mkdir /tmp/nm && cd /tmp/nm && npm init -y >/dev/null && npm install sql.js@
     && NODE_MODULES=/tmp/nm/node_modules bash /src/go-dev-studio/scripts/build-engine.sh /out \
     && test -s /out/godev-analysis.wasm && test -s /out/godev-runner.wasm && test -s /out/godev.json
 
+# Container Network Studio (jupyter-lite/extensions/container-network-studio): the official CNI libraries (libcni parser, version table,
+# host-local allocator) compiled to WebAssembly for the browser. Tested and built here, copied to /jupyter/cns/ below.
+FROM public.ecr.aws/docker/library/golang:1.24-alpine AS cns-builder
+RUN apk add --no-cache bash
+COPY jupyter-lite/extensions/container-network-studio/go /src/cns/go
+COPY jupyter-lite/extensions/container-network-studio/scripts/build-engine.sh /src/cns/scripts/build-engine.sh
+RUN cd /src/cns/go && go mod download && go test ./... \
+    && bash /src/cns/scripts/build-engine.sh /out \
+    && test -s /out/cns.wasm && test -s /out/wasm_exec.js && test -s /out/cns.json
+
 FROM public.ecr.aws/docker/library/caddy:2-alpine AS caddy-builder
 
 FROM public.ecr.aws/docker/library/golang:1.24-alpine AS markdown-tools-builder
@@ -208,6 +218,7 @@ RUN python3 -m venv /opt/jupyterlite-py \
     && rm -rf /var/www/html/jupyter-lite/.jupyterlite.doit.db /opt/jupyterlite-py \
     && chown -R l8user:l8group /var/www/html/jupyter
 COPY --from=godev-builder --chown=l8user:l8group /out /var/www/html/jupyter/godev
+COPY --from=cns-builder --chown=l8user:l8group /out /var/www/html/jupyter/cns
 # An invalid Caddyfile must fail the build (the running deployment stays up) instead of failing at start.
 RUN caddy validate --config /var/www/html/Caddyfile --adapter caddyfile
 

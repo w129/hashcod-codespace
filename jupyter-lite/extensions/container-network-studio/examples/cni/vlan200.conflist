@@ -1,0 +1,21 @@
+{
+  "cniVersion": "1.0.0",
+  "name": "vlan200",
+  "plugins": [
+    {
+      "type": "vlan",
+      "master": "eth0",
+      "vlanId": 200,
+      "ipam": {
+        "type": "host-local",
+        "ranges": [
+          [
+            {
+              "subnet": "10.200.0.0/24"
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}

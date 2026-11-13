@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="bg-firewall-studio" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(256 248) rotate(90) scale(210)">
+      <stop offset="0%" stop-color="#121A2B"/>
+      <stop offset="100%" stop-color="#0A0F1A"/>
+    </radialGradient>
+    <filter id="glow-firewall-studio" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <circle cx="256" cy="256" r="222" fill="#060A12"/>
+  <circle cx="256" cy="256" r="188" fill="url(#bg-firewall-studio)"/>
+  <circle cx="256" cy="256" r="188" fill="none" stroke="#FF8A3D" stroke-opacity="0.22" stroke-width="4"/>
+  <circle cx="256" cy="256" r="160" fill="none" stroke="#FF8A3D" stroke-opacity="0.38" stroke-width="3"/>
+  <g color="#FF8A3D" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow-firewall-studio)">
+    <path d="M256 146 L346 180 V254 C346 307 308 345 256 366 C204 345 166 307 166 254 V180 Z"/>
+    <path d="M208 226 H304 M208 266 H304 M232 226 V266 M280 266 V306 M208 306 H304"/>
+  </g>
+</svg>

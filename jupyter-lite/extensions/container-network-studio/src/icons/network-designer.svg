@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="bg-network-designer" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(256 248) rotate(90) scale(210)">
+      <stop offset="0%" stop-color="#121A2B"/>
+      <stop offset="100%" stop-color="#0A0F1A"/>
+    </radialGradient>
+    <filter id="glow-network-designer" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <circle cx="256" cy="256" r="222" fill="#060A12"/>
+  <circle cx="256" cy="256" r="188" fill="url(#bg-network-designer)"/>
+  <circle cx="256" cy="256" r="188" fill="none" stroke="#2BC9FF" stroke-opacity="0.22" stroke-width="4"/>
+  <circle cx="256" cy="256" r="160" fill="none" stroke="#2BC9FF" stroke-opacity="0.38" stroke-width="3"/>
+  <g color="#2BC9FF" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow-network-designer)">
+    <path d="M168 196 L256 150 L344 196 L344 304 L256 350 L168 304 Z"/>
+    <path d="M256 150 V250 M168 304 L256 250 L344 304"/>
+    <circle cx="168" cy="196" r="13" fill="currentColor" stroke="none"/> <circle cx="344" cy="196" r="13" fill="currentColor" stroke="none"/> <circle cx="256" cy="150" r="13" fill="currentColor" stroke="none"/> <circle cx="168" cy="304" r="13" fill="currentColor" stroke="none"/> <circle cx="344" cy="304" r="13" fill="currentColor" stroke="none"/> <circle cx="256" cy="350" r="13" fill="currentColor" stroke="none"/>
+    <circle cx="256" cy="250" r="20"/>
+  </g>
+</svg>

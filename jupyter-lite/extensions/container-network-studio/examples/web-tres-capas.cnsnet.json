@@ -1,0 +1,204 @@
+{
+  "schema": "hashcod.cns/topology",
+  "version": 1,
+  "name": "Aplicación web de tres capas",
+  "networks": [
+    {
+      "id": "net-1",
+      "name": "frontend",
+      "driver": "bridge",
+      "ipam": "host-local",
+      "ranges": [
+        [
+          {
+            "subnet": "10.20.0.0/24"
+          }
+        ]
+      ],
+      "staticAddresses": [],
+      "routes": [],
+      "portMap": true,
+      "cniVersion": "1.0.0",
+      "bridge": "cni0",
+      "isGateway": true,
+      "ipMasq": true
+    },
+    {
+      "id": "net-2",
+      "name": "backend",
+      "driver": "bridge",
+      "ipam": "host-local",
+      "ranges": [
+        [
+          {
+            "subnet": "10.30.0.0/24"
+          }
+        ]
+      ],
+      "staticAddresses": [],
+      "routes": [],
+      "portMap": false,
+      "cniVersion": "1.0.0",
+      "bridge": "cni1",
+      "isGateway": true,
+      "ipMasq": false,
+      "firewall": {
+        "backend": "iptables",
+        "ingressPolicy": "same-bridge"
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "n-front",
+      "kind": "network",
+      "networkId": "net-1",
+      "x": 120,
+      "y": 280
+    },
+    {
+      "id": "n-back",
+      "kind": "network",
+      "networkId": "net-2",
+      "x": 520,
+      "y": 280
+    },
+    {
+      "id": "web",
+      "kind": "container",
+      "label": "web",
+      "image": "nginx:1.27",
+      "interfaces": [
+        {
+          "name": "eth0",
+          "networkId": "net-1"
+        }
+      ],
+      "ports": [
+        80,
+        443
+      ],
+      "x": 40,
+      "y": 40
+    },
+    {
+      "id": "api",
+      "kind": "container",
+      "label": "api",
+      "image": "example/api:2",
+      "interfaces": [
+        {
+          "name": "eth0",
+          "networkId": "net-1"
+        },
+        {
+          "name": "eth1",
+          "networkId": "net-2"
+        }
+      ],
+      "ports": [
+        8080
+      ],
+      "x": 320,
+      "y": 40
+    },
+    {
+      "id": "db",
+      "kind": "container",
+      "label": "db",
+      "image": "postgres:17",
+      "interfaces": [
+        {
+          "name": "eth0",
+          "networkId": "net-2"
+        }
+      ],
+      "ports": [
+        5432
+      ],
+      "x": 600,
+      "y": 40
+    },
+    {
+      "id": "inet",
+      "kind": "external",
+      "label": "Internet",
+      "address": "1.1.1.1",
+      "x": 120,
+      "y": 500
+    }
+  ],
+  "links": [
+    {
+      "id": "link-mwebynrp3",
+      "source": "web",
+      "target": "n-front",
+      "kind": "attachment",
+      "ifName": "eth0"
+    },
+    {
+      "id": "link-mwebynrp4",
+      "source": "api",
+      "target": "n-front",
+      "kind": "attachment",
+      "ifName": "eth0"
+    },
+    {
+      "id": "link-mwebynrp5",
+      "source": "api",
+      "target": "n-back",
+      "kind": "attachment",
+      "ifName": "eth1"
+    },
+    {
+      "id": "link-mwebynrp6",
+      "source": "db",
+      "target": "n-back",
+      "kind": "attachment",
+      "ifName": "eth0"
+    },
+    {
+      "id": "route-inet",
+      "source": "n-front",
+      "target": "inet",
+      "kind": "route"
+    }
+  ],
+  "firewall": {
+    "defaultAction": "allow",
+    "rules": [
+      {
+        "id": "db-solo-api",
+        "direction": "ingress",
+        "protocol": "tcp",
+        "source": "10.30.0.0/24",
+        "destination": "10.30.0.0/24",
+        "destinationPort": "5432",
+        "action": "allow",
+        "priority": 10,
+        "enabled": true,
+        "note": "la base de datos solo desde backend"
+      },
+      {
+        "id": "db-resto",
+        "direction": "ingress",
+        "protocol": "tcp",
+        "source": "any",
+        "destination": "10.30.0.0/24",
+        "destinationPort": "5432",
+        "action": "deny",
+        "priority": 20,
+        "enabled": true
+      }
+    ]
+  },
+  "portMappings": [
+    {
+      "hostPort": 8443,
+      "containerPort": 443,
+      "protocol": "tcp",
+      "containerId": "web"
+    }
+  ],
+  "updatedAt": "2026-11-13T00:00:00.000Z"
+}

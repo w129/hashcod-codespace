@@ -1,0 +1,56 @@
+{
+  "name": "@hashcod/container-network-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Container Network Studio: diseñar, validar, simular y exportar redes de contenedores (CNI) en el JupyterLab de Hashcod Codespace — ocho herramientas, motor con las bibliotecas oficiales de CNI en WebAssembly y modo runtime opcional mediante una extensión de Jupyter Server",
+  "license": "MIT",
+  "main": "lib/index.js",
+  "files": [
+    "lib/**/*.js",
+    "style/*.css",
+    "style/index.js",
+    "schema/*.json"
+  ],
+  "scripts": {
+    "build:engine": "bash scripts/build-engine.sh",
+    "build": "node scripts/gen-icons.cjs && tsc -p tsconfig.json && jupyter labextension build .",
+    "test": "node tests/unit/run.cjs"
+  },
+  "dependencies": {
+    "@jupyterlab/application": "^4.5.7",
+    "@jupyterlab/apputils": "4.6.7",
+    "@jupyterlab/coreutils": "^6.5.7",
+    "@jupyterlab/launcher": "^4.5.7",
+    "@jupyterlab/services": "^7.5.7",
+    "@jupyterlab/settingregistry": "^4.5.7",
+    "@jupyterlab/ui-components": "4.5.7",
+    "@lumino/signaling": "^2.0.0",
+    "@lumino/widgets": "^2.3.1-alpha.1",
+    "@xyflow/react": "12.12.0",
+    "ipaddr.js": "2.2.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@jupyterlab/builder": "4.5.7",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "typescript": "~5.7.3"
+  },
+  "jupyterlab": {
+    "extension": true,
+    "outputDir": "labextension",
+    "schemaDir": "schema",
+    "_build": {
+      "load": "static/remoteEntry.322e5be32594fbccc9d9.js",
+      "extension": "./extension",
+      "style": "./style"
+    }
+  },
+  "styleModule": "style/index.js",
+  "overrides": {
+    "@jupyterlab/apputils": "4.6.7",
+    "@jupyterlab/ui-components": "4.5.7",
+    "webpack": "5.98.0"
+  }
+}

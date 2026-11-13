@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="bg-connectivity-inspector" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(256 248) rotate(90) scale(210)">
+      <stop offset="0%" stop-color="#121A2B"/>
+      <stop offset="100%" stop-color="#0A0F1A"/>
+    </radialGradient>
+    <filter id="glow-connectivity-inspector" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <circle cx="256" cy="256" r="222" fill="#060A12"/>
+  <circle cx="256" cy="256" r="188" fill="url(#bg-connectivity-inspector)"/>
+  <circle cx="256" cy="256" r="188" fill="none" stroke="#22E3C4" stroke-opacity="0.22" stroke-width="4"/>
+  <circle cx="256" cy="256" r="160" fill="none" stroke="#22E3C4" stroke-opacity="0.38" stroke-width="3"/>
+  <g color="#22E3C4" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow-connectivity-inspector)">
+    <circle cx="236" cy="236" r="72"/>
+    <path d="M288 288 L352 352"/>
+    <path d="M204 236 H268 M236 204 V268" stroke-opacity="0.8"/>
+    <circle cx="204" cy="236" r="11" fill="currentColor" stroke="none"/> <circle cx="268" cy="236" r="11" fill="currentColor" stroke="none"/>
+  </g>
+</svg>

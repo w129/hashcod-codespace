@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(256 256) rotate(90) scale(235)">
+      <stop offset="0%" stop-color="#0B2348"/>
+      <stop offset="100%" stop-color="#02070E"/>
+    </radialGradient>
+    <linearGradient id="ringA" x1="70" y1="40" x2="440" y2="470" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8EF9FF"/>
+      <stop offset="50%" stop-color="#2BC9FF"/>
+      <stop offset="100%" stop-color="#1A62FF"/>
+    </linearGradient>
+    <linearGradient id="cubeTop" x1="256" y1="168" x2="340" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B0FBFF"/>
+      <stop offset="100%" stop-color="#40D8FF"/>
+    </linearGradient>
+    <linearGradient id="cubeLeft" x1="175" y1="256" x2="256" y2="333" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22E3FF"/>
+      <stop offset="100%" stop-color="#0872FF"/>
+    </linearGradient>
+    <linearGradient id="cubeRight" x1="256" y1="256" x2="337" y2="333" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1F85FF"/>
+      <stop offset="100%" stop-color="#2448E8"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <circle cx="256" cy="256" r="236" fill="#02060D"/>
+  <circle cx="256" cy="256" r="210" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="222" stroke="url(#ringA)" stroke-width="10" filter="url(#glow)"/>
+  <circle cx="256" cy="256" r="194" stroke="#2079FF" stroke-opacity="0.65" stroke-width="4"/>
+
+  <g stroke="url(#ringA)" stroke-width="6" stroke-linecap="round" fill="none" filter="url(#glow)">
+    <path d="M118 196 C157 145 228 142 302 179 C363 210 406 206 434 177"/>
+    <path d="M101 306 C146 355 225 367 304 336 C371 309 413 315 433 347"/>
+    <path d="M140 384 C164 337 215 303 281 287 C355 269 407 225 410 170" opacity="0.95"/>
+    <path d="M102 232 C137 276 191 305 257 319 C332 336 382 366 398 405" opacity="0.95"/>
+  </g>
+
+  <g stroke="url(#ringA)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+    <path d="M143 205 L256 143 L369 205 L369 320 L256 382 L143 320 Z" opacity="0.9"/>
+    <path d="M143 205 L256 267 L369 205" opacity="0.9"/>
+    <path d="M143 320 L256 267 L369 320" opacity="0.9"/>
+    <path d="M256 143 V382" opacity="0.9"/>
+  </g>
+
+  <g filter="url(#glow)">
+    <path d="M256 176 L329 219 L256 262 L183 219 Z" fill="url(#cubeTop)"/>
+    <path d="M183 219 L256 262 V349 L183 306 Z" fill="url(#cubeLeft)"/>
+    <path d="M256 262 L329 219 V306 L256 349 Z" fill="url(#cubeRight)"/>
+  </g>
+
+  <g fill="#8FF8FF" filter="url(#glow)">
+    <circle cx="143" cy="205" r="14"/>
+    <circle cx="256" cy="143" r="14"/>
+    <circle cx="369" cy="205" r="14"/>
+    <circle cx="143" cy="320" r="14"/>
+    <circle cx="369" cy="320" r="14"/>
+    <circle cx="256" cy="382" r="14"/>
+    <circle cx="89" cy="299" r="10"/>
+    <circle cx="416" cy="173" r="10"/>
+  </g>
+
+  <g stroke="#2079FF" stroke-width="5" stroke-linecap="round" opacity="0.75">
+    <path d="M116 115 A198 198 0 0 1 180 88"/>
+    <path d="M396 116 A198 198 0 0 1 432 177"/>
+    <path d="M396 396 A198 198 0 0 1 332 424"/>
+    <path d="M116 396 A198 198 0 0 1 80 335"/>
+  </g>
+</svg>

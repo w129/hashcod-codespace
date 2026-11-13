@@ -1,0 +1,119 @@
+{
+  "schema": "hashcod.cns/topology",
+  "version": 1,
+  "name": "Contenedores en la LAN (macvlan + VLAN)",
+  "networks": [
+    {
+      "id": "net-3",
+      "name": "lan",
+      "driver": "macvlan",
+      "ipam": "host-local",
+      "ranges": [
+        [
+          {
+            "subnet": "192.168.10.0/24",
+            "rangeStart": "192.168.10.200",
+            "rangeEnd": "192.168.10.239",
+            "gateway": "192.168.10.1"
+          }
+        ]
+      ],
+      "staticAddresses": [],
+      "routes": [],
+      "portMap": false,
+      "cniVersion": "1.0.0",
+      "master": "eth0",
+      "mode": "bridge"
+    },
+    {
+      "id": "net-4",
+      "name": "vlan200",
+      "driver": "vlan",
+      "ipam": "host-local",
+      "ranges": [
+        [
+          {
+            "subnet": "10.200.0.0/24"
+          }
+        ]
+      ],
+      "staticAddresses": [],
+      "routes": [],
+      "portMap": false,
+      "cniVersion": "1.0.0",
+      "master": "eth0",
+      "vlanId": 200
+    }
+  ],
+  "nodes": [
+    {
+      "id": "n-lan",
+      "kind": "network",
+      "networkId": "net-3",
+      "x": 120,
+      "y": 260
+    },
+    {
+      "id": "n-vlan",
+      "kind": "network",
+      "networkId": "net-4",
+      "x": 460,
+      "y": 260
+    },
+    {
+      "id": "nas",
+      "kind": "container",
+      "label": "nas",
+      "interfaces": [
+        {
+          "name": "eth0",
+          "networkId": "net-3",
+          "requestedIP": "192.168.10.210"
+        }
+      ],
+      "ports": [
+        445
+      ],
+      "x": 60,
+      "y": 40
+    },
+    {
+      "id": "cam",
+      "kind": "container",
+      "label": "camaras",
+      "interfaces": [
+        {
+          "name": "eth0",
+          "networkId": "net-4"
+        }
+      ],
+      "ports": [
+        554
+      ],
+      "x": 400,
+      "y": 40
+    }
+  ],
+  "links": [
+    {
+      "id": "link-mwebynrp9",
+      "source": "nas",
+      "target": "n-lan",
+      "kind": "attachment",
+      "ifName": "eth0"
+    },
+    {
+      "id": "link-mwebynrpa",
+      "source": "cam",
+      "target": "n-vlan",
+      "kind": "attachment",
+      "ifName": "eth0"
+    }
+  ],
+  "firewall": {
+    "defaultAction": "allow",
+    "rules": []
+  },
+  "portMappings": [],
+  "updatedAt": "2026-11-13T00:00:00.000Z"
+}

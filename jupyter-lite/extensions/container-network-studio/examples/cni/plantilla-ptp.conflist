@@ -1,0 +1,27 @@
+{
+  "cniVersion": "1.0.0",
+  "name": "ptp-net",
+  "plugins": [
+    {
+      "type": "ptp",
+      "ipMasq": true,
+      "ipam": {
+        "type": "host-local",
+        "ranges": [
+          [
+            {
+              "subnet": "10.90.0.0/24"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "bandwidth",
+      "ingressRate": 10000000,
+      "ingressBurst": 1000000,
+      "egressRate": 10000000,
+      "egressBurst": 1000000
+    }
+  ]
+}

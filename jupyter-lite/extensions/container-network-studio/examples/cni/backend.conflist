@@ -1,0 +1,27 @@
+{
+  "cniVersion": "1.0.0",
+  "name": "backend",
+  "plugins": [
+    {
+      "type": "bridge",
+      "bridge": "cni1",
+      "isGateway": true,
+      "ipMasq": false,
+      "ipam": {
+        "type": "host-local",
+        "ranges": [
+          [
+            {
+              "subnet": "10.30.0.0/24"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "firewall",
+      "backend": "iptables",
+      "ingressPolicy": "same-bridge"
+    }
+  ]
+}

@@ -8,6 +8,7 @@ import { expandLeader, parseVimrc } from '../settings/keymapParser';
 import type { SettingsManager } from '../settings/settingsManager';
 import { macroState, registerSnapshot, Vim } from '../core/vimEngine';
 import { ENGINE_EX, EX_COMMANDS } from '../commands/exCommands';
+import { EXTERNAL_EX } from '../core/vimEngine';
 import { goStudioStatus } from '../integrations/goDevStudio';
 import { badge, button, clear, h } from './dom';
 import { vimIcon } from './icons';
@@ -168,6 +169,7 @@ export class ConfigPanel extends Widget {
       ['Macros', 'qa … q grabar · @a reproducir · @@ repetir · "ayy "ap registros'],
       ['Ex de JupyterLab', EX_COMMANDS.map(c => ':' + c.prefix).join(' · ')],
       ['Ex del motor', ENGINE_EX.join(' · ')],
+      ...(EXTERNAL_EX.size ? [['Ex de otras extensiones', [...EXTERNAL_EX.keys()].map(n => ':' + n).join(' · ')] as [string, string]] : []),
       ['Notebooks', 'Esc sale de INSERT/VISUAL; otro Esc en NORMAL sale de la celda. Mayús+Enter, Ctrl+Enter y Ctrl+S siguen igual.'],
     ];
     return h('section', { class: 'vms-card' }, h('h3', { class: 'vms-card__title' }, 'Chuleta'),

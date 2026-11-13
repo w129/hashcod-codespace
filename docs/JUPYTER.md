@@ -22,10 +22,11 @@ Python corre en el equipo de quien lo usa. Seguro y gratis.
 - En el teléfono se abre la interfaz clásica de una columna directamente en el cuaderno de bienvenida.
 - «Abrir en pestaña» lleva a `/jupyter`.
 
-## Go Dev Studio y Vim Motion Studio
+## Go Dev Studio, Vim Motion Studio y Container Network Studio
 
 Ocho herramientas de Go (sección propia del Launcher e iconos a la derecha de *Help*): ver `docs/GO_DEV_STUDIO.md`.
 Edición modal Vim en editores y notebooks (tarjeta en la misma sección, botón a continuación): ver `docs/VIM_MOTION_STUDIO.md`.
+Redes de contenedores (CNI): ocho herramientas en su sección del Launcher y un botón a continuación del de Vim: ver `docs/CONTAINER_NETWORK_STUDIO.md`.
 
 ## Formatos en el lanzador («Other»)
 

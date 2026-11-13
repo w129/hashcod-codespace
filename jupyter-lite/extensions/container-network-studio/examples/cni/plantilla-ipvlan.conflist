@@ -1,0 +1,24 @@
+{
+  "cniVersion": "1.0.0",
+  "name": "ipvlan-net",
+  "plugins": [
+    {
+      "type": "ipvlan",
+      "master": "eth0",
+      "mode": "l2",
+      "ipam": {
+        "type": "host-local",
+        "ranges": [
+          [
+            {
+              "subnet": "192.168.50.0/24",
+              "rangeStart": "192.168.50.100",
+              "rangeEnd": "192.168.50.199",
+              "gateway": "192.168.50.1"
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}

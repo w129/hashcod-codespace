@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="bg-ip-manager" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(256 248) rotate(90) scale(210)">
+      <stop offset="0%" stop-color="#121A2B"/>
+      <stop offset="100%" stop-color="#0A0F1A"/>
+    </radialGradient>
+    <filter id="glow-ip-manager" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <circle cx="256" cy="256" r="222" fill="#060A12"/>
+  <circle cx="256" cy="256" r="188" fill="url(#bg-ip-manager)"/>
+  <circle cx="256" cy="256" r="188" fill="none" stroke="#3CF2A0" stroke-opacity="0.22" stroke-width="4"/>
+  <circle cx="256" cy="256" r="160" fill="none" stroke="#3CF2A0" stroke-opacity="0.38" stroke-width="3"/>
+  <g color="#3CF2A0" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow-ip-manager)">
+    <rect x="160" y="166" width="78" height="78" rx="14"/>
+    <rect x="274" y="166" width="78" height="78" rx="14"/>
+    <rect x="160" y="268" width="78" height="78" rx="14"/>
+    <path d="M274 307 H352 M313 268 V346"/>
+    <circle cx="199" cy="205" r="11" fill="currentColor" stroke="none"/> <circle cx="313" cy="205" r="11" fill="currentColor" stroke="none"/> <circle cx="199" cy="307" r="11" fill="currentColor" stroke="none"/>
+  </g>
+</svg>

@@ -1,0 +1,18 @@
+{
+  "cniVersion": "1.0.0",
+  "name": "hostdev",
+  "plugins": [
+    {
+      "type": "host-device",
+      "device": "eth1",
+      "ipam": {
+        "type": "static",
+        "addresses": [
+          {
+            "address": "172.16.5.20/24"
+          }
+        ]
+      }
+    }
+  ]
+}

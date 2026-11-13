@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "container-network-studio-server"
+version = "1.0.0"
+description = "Container Network Studio: extensión de Jupyter Server (modo runtime opcional: adaptadores de solo lectura para Podman, containerd/nerdctl, entornos CNI y Dokploy)"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = ["jupyter_server>=2.0,<3"]
+
+[tool.setuptools.packages.find]
+include = ["container_network_studio*"]
+
+[tool.setuptools.data-files]
+"etc/jupyter/jupyter_server_config.d" = ["jupyter-config/jupyter_server_config.d/container_network_studio.json"]

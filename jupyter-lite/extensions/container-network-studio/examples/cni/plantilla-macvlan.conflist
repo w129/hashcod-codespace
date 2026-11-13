@@ -1,0 +1,14 @@
+{
+  "cniVersion": "1.0.0",
+  "name": "lan",
+  "plugins": [
+    {
+      "type": "macvlan",
+      "master": "eth0",
+      "mode": "bridge",
+      "ipam": {
+        "type": "dhcp"
+      }
+    }
+  ]
+}

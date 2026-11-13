@@ -1,0 +1,15 @@
+{
+  "title": "Container Network Studio",
+  "description": "Ajustes de Container Network Studio",
+  "jupyter.lab.setting-icon": "cns:studio",
+  "jupyter.lab.setting-icon-label": "Container Network Studio",
+  "type": "object",
+  "properties": {
+    "projectFolder": { "type": "string", "title": "Carpeta de proyectos", "description": "Carpeta del explorador donde se guardan topologías, configuraciones CNI exportadas, escenarios e informes.", "default": "redes" },
+    "defaultCniVersion": { "type": "string", "title": "Versión CNI por defecto", "enum": ["0.3.1", "0.4.0", "1.0.0", "1.1.0"], "default": "1.0.0" },
+    "monitorIntervalMs": { "type": "integer", "title": "Frecuencia del monitor (ms)", "enum": [1000, 2000, 5000, 10000], "default": 2000 },
+    "monitorMaxSamples": { "type": "integer", "title": "Muestras máximas del monitor", "minimum": 60, "maximum": 5000, "default": 600 },
+    "registerVimCommands": { "type": "boolean", "title": "Comandos :Cni… en Vim Motion Studio", "description": "Si Vim Motion Studio está instalado, registra :CniDesigner, :CniIP, :CniFirewall, :CniMonitor, :CniConfig, :CniSimulate, :CniInspect y :CniDiagnostics.", "default": true }
+  },
+  "additionalProperties": false
+}

@@ -17,6 +17,11 @@ import { LabIcon } from '@jupyterlab/ui-components';
 import { addOpencriptg } from './opencriptg';
 import { bunSvg, clojureSvg, coffeeSvg, composeSvg, dartSvg, handlebarsSvg, javaSvg, makefileSvg, shellSvg, dotenvSvg, gitSvg, logSvg, xmlSvg, juliaSvg, latexSvg, lessSvg, yamlSvg } from './icons';
 
+const cIcon = new LabIcon({
+  name: 'hashcod-formats:c',
+  svgstr: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#3569a6" d="M12 1.5 21 6.7v10.6l-9 5.2-9-5.2V6.7z"/><path d="M15.6 9a4.7 4.7 0 1 0 0 6" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/></svg>'
+});
+
 const yamlIcon = new LabIcon({ name: 'hashcod-formats:yaml', svgstr: yamlSvg });
 const coffeeIcon = new LabIcon({ name: 'hashcod-formats:coffeescript', svgstr: coffeeSvg });
 const javaIcon = new LabIcon({ name: 'hashcod-formats:java', svgstr: javaSvg });
@@ -124,6 +129,10 @@ const FORMATS: Format[] = [
   {
     id: 'xml', label: 'XML File', extension: '.xml', extensions: ['.xml', '.xsd', '.xsl'], mimeType: 'application/xml', icon: xmlIcon,
     initial: '<?xml version="1.0" encoding="UTF-8"?>\n<!-- Nuevo archivo XML -->\n<catalogo>\n  <libro id="1">\n    <titulo>Cien a\u00f1os de soledad</titulo>\n    <autor>Gabriel Garc\u00eda M\u00e1rquez</autor>\n  </libro>\n</catalogo>\n'
+  },
+  {
+    id: 'c', label: 'C File', extension: '.c', extensions: ['.c'], mimeType: 'text/x-csrc', icon: cIcon,
+    initial: "#include <stdio.h>\n\nint main(void) {\n    puts(\"Hola desde C\");\n    return 0;\n}\n"
   }
 ];
 

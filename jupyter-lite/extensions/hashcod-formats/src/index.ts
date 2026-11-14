@@ -14,6 +14,7 @@ import type { JupyterFrontEnd, JupyterFrontEndPlugin } from '@jupyterlab/applica
 import { ILauncher } from '@jupyterlab/launcher';
 import { IDefaultFileBrowser } from '@jupyterlab/filebrowser';
 import { LabIcon } from '@jupyterlab/ui-components';
+import { addPuppyoneWorkspace } from './puppyone';
 import { addOpencriptg } from './opencriptg';
 import { bunSvg, clojureSvg, coffeeSvg, composeSvg, dartSvg, handlebarsSvg, javaSvg, makefileSvg, shellSvg, dotenvSvg, gitSvg, logSvg, xmlSvg, juliaSvg, latexSvg, lessSvg, yamlSvg } from './icons';
 
@@ -189,6 +190,7 @@ const plugin: JupyterFrontEndPlugin<void> = {
       });
       launcher.add({ command, category: 'Other', rank: 60 + index });
     });
+    launcher.add({ command: addPuppyoneWorkspace(app, browser), category: 'Other', rank: 95 });
     launcher.add({ command: addOpencriptg(app, () => browser.model.path), category: 'Other', rank: 59 });
   }
 };

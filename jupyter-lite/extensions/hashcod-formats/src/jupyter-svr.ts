@@ -85,7 +85,7 @@ export function addJupyterSvr(app: JupyterFrontEnd, browser: IDefaultFileBrowser
       const status = element('p');
       status.setAttribute('role', 'status');
       const location = element('p');
-      const refresh = element('button', 'Cargar carpeta del explorador');
+      const refresh = element('button', 'Actualizar lista de Markdown');
       const save = element('button', 'Guardar en Use');
       const remove = element('button', 'Quitar del catálogo');
       const controls = [refresh, save, remove, files, published, upload];
@@ -112,18 +112,18 @@ export function addJupyterSvr(app: JupyterFrontEnd, browser: IDefaultFileBrowser
         }
       }
 
-      async function loadFiles() {
+      function syncFiles() {
         const path = browser.model.path || '';
-        const listing = await contents.get(path, { content: true });
-        if (listing.type !== 'directory' || !Array.isArray(listing.content)) throw new Error('No se pudo listar esta carpeta.');
-        upload.value = '';
+        const selected = files.value;
+        const markdown = Array.from(browser.model.items()).filter(item =>
+          item.type === 'file' && /\.(md|markdown)$/i.test(item.name)
+        );
         location.textContent = 'Carpeta del explorador: ' + (path || '/');
-        files.replaceChildren(new Option('Selecciona un Markdown', ''));
-        for (const item of listing.content) {
-          if (item.type === 'file' && /\.(md|markdown)$/i.test(item.name)) {
-            files.append(new Option(item.name, item.path));
-          }
-        }
+        files.replaceChildren(new Option(markdown.length ? 'Selecciona un Markdown' : 'No hay archivos Markdown en esta carpeta', ''));
+        for (const item of markdown) files.append(new Option(item.name, item.path));
+        files.value = markdown.some(item => item.path === selected) ? selected : '';
+        if (files.value !== selected) upload.value = '';
+        save.disabled = busy || !files.value;
       }
 
       async function loadPublished() {
@@ -132,7 +132,7 @@ export function addJupyterSvr(app: JupyterFrontEnd, browser: IDefaultFileBrowser
         for (const plugin of plugins) published.append(new Option(plugin.title, plugin.path));
       }
 
-      refresh.onclick = () => void perform(loadFiles);
+      refresh.onclick = () => void perform(async () => { await browser.model.refresh(); syncFiles(); });
       files.onchange = () => { save.disabled = !files.value; upload.value = ''; };
       published.onchange = () => { remove.disabled = !published.value; };
       save.onclick = () => void perform(async () => {
@@ -164,15 +164,20 @@ export function addJupyterSvr(app: JupyterFrontEnd, browser: IDefaultFileBrowser
       const actions = element('div');
       actions.className = 'ocg-row';
       actions.append(refresh, save);
-      widget.node.append(heading, element('p', 'Elige un Markdown guardado en Jupyter MFA. El icono transparente PNG o WebP se mostrará sobre blanco.'),
-        location, files, upload, actions, element('h3', 'Plugins publicados'), published, remove, status);
+      const iconLabel = element('label', 'Icono del plugin (PNG o WebP, opcional) ');
+      iconLabel.append(upload);
+      widget.node.append(heading, element('p', 'Elige un Markdown existente en la carpeta abierta en el explorador de Jupyter MFA.'),
+        location, files, iconLabel, actions, element('h3', 'Plugins publicados'), published, remove, status);
       panel = new MainAreaWidget({ content: widget });
       panel.id = OPEN;
       panel.title.label = 'Jupyter SVR · Edition';
       panel.title.icon = icon;
       app.shell.add(panel, 'main');
       app.shell.activateById(panel.id);
-      void perform(async () => { await loadFiles(); await loadPublished(); });
+      browser.model.refreshed.connect(syncFiles);
+      widget.disposed.connect(() => browser.model.refreshed.disconnect(syncFiles));
+      syncFiles();
+      void perform(loadPublished);
     }
   });
   return OPEN;

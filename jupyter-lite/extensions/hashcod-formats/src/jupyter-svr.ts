@@ -10,7 +10,7 @@ const RELINK = 'hsc-plugins:relink';
 const CHANGED = 'hsc-plugins:changed';
 const icon = new LabIcon({
   name: OPEN,
-  svgstr: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#258353" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h6l2 2h10v11H3zM8 14l4-2 4 2v2l-4 2-4-2zM12 14v4"/></svg>'
+  svgstr: '<svg viewBox="0 0 512 512" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="m512 256c0-140.61-115.39-256-256-256-41.792 0-82.619 11.704-119.262 31.143-29.39-26.871-75.048-26.322-103.482 2.113-28.42 28.433-28.967 74.094-2.111 103.482-19.439 36.641-31.145 77.47-31.145 119.262 0 140.61 115.39 256 256 256 41.792 0 82.619-11.708 119.262-31.145 30.62 28.001 75.917 25.452 103.482-2.111 28.42-28.433 28.967-74.09 2.111-103.48 19.439-36.643 31.145-77.472 31.145-119.264zm-482 0c0-35.466 9.806-70.109 25.699-101.464 30.253 13.509 62.744 5.672 83.626-15.211 22.588-22.588 27.523-56.056 15.211-83.626 31.355-15.893 65.998-25.699 101.464-25.699 124.072 0 226 101.928 226 226 0 35.466-9.806 70.109-25.699 101.464-27.563-12.31-61.029-7.386-83.626 15.211-22.588 22.588-27.523 56.056-15.211 83.626-31.355 15.893-65.998 25.699-101.464 25.699-124.072 0-226-101.928-226-226z"/><circle cx="256" cy="256" r="45"/><path d="m256 121c-74.443 0-135 60.557-135 135s60.557 135 135 135 135-60.557 135-135-60.557-135-135-135zm0 210c-41.353 0-75-33.647-75-75s33.647-75 75-75 75 33.647 75 75-33.647 75-75 75z"/></svg>'
 });
 
 type Plugin = { path: string; title: string; description: string; icon: string; markdown?: string; repoCard?: { variant?: string; language?: string; languageColor?: string; stars?: number; forks?: number; license?: string; topics?: string[]; updatedAt?: string; isArchived?: boolean; isFork?: boolean } };
@@ -67,7 +67,7 @@ export function addJupyterSvr(app: JupyterFrontEnd, browser: IDefaultFileBrowser
     }
   });
   app.commands.addCommand(OPEN, {
-    label: 'Jupyter SVR · Edition',
+    label: 'Crystalsin',
     caption: 'Edita el catálogo de HSC - Plugins',
     icon,
     execute: () => {
@@ -80,7 +80,7 @@ export function addJupyterSvr(app: JupyterFrontEnd, browser: IDefaultFileBrowser
       const heading = element('header');
       heading.className = 'ocg-head';
       icon.element({ container: heading, width: '32px', height: '32px' });
-      heading.append(element('h2', 'HSC - Plugins · Edition'));
+      heading.append(element('h2', 'Crystalsin'));
       const contents = app.serviceManager.contents;
       const files = element('select');
       files.setAttribute('aria-label', 'Markdown de Jupyter MFA');
@@ -270,7 +270,7 @@ export function addJupyterSvr(app: JupyterFrontEnd, browser: IDefaultFileBrowser
         element('h3', 'Plugins publicados'), published, edit, remove, status);
       panel = new MainAreaWidget({ content: widget });
       panel.id = OPEN;
-      panel.title.label = 'Jupyter SVR · Edition';
+      panel.title.label = 'Crystalsin';
       panel.title.icon = icon;
       app.shell.add(panel, 'main');
       app.shell.activateById(panel.id);

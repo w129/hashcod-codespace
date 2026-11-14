@@ -26,57 +26,35 @@ if (!in_array($method, ['GET', 'POST'], true)) {
 }
 $session = hashcodAuthSession();
 if (!$session) crystalsinReply(['error' => 'Inicia sesión en Jupyter MFA.'], 401);
-$key = mldsaNormalizePublicKeyB64((string)secretGet('HASHCOD_CRYSTALSIN_MLDSA87_PUBLIC_KEY_B64', ''));
-if ($key === '') crystalsinReply(['error' => 'Crystalsin está bloqueado hasta que se configure su clave pública.'], 503);
+$keyHash = trim((string)secretGet('HASHCOD_CRYSTALSIN_ACCESS_KEY_SHA256', ''));
+if (!preg_match('/^[0-9a-f]{64}$/D', $keyHash)) crystalsinReply(['error' => 'Crystalsin está bloqueado hasta configurar su clave.'], 503);
 
 $rate = securityRateAllowSliding('crystalsin_' . strtolower($method), $method === 'POST' ? 8 : 40, 60);
 if (empty($rate['allowed'])) crystalsinReply(['error' => 'Espera antes de volver a intentarlo.'], 429);
 $binding = hash('sha256', implode('|', [
-    $session['uid'], hash('sha256', (string)($_COOKIE[HASHCOD_AUTH_COOKIE] ?? '')), mldsaHost(), mldsaScheme(), $key
+    $session['uid'], hash('sha256', (string)($_COOKIE[HASHCOD_AUTH_COOKIE] ?? '')), mldsaHost(), mldsaScheme(), $keyHash
 ]));
 $now = time();
-$authorize = 'l8_crystalsin_access_v1';
-$pending = 'l8_crystalsin_challenge_v1';
+$authorize = 'l8_crystalsin_access_v2';
 $grant = mldsaOpen((string)($_COOKIE[$authorize] ?? ''));
-if (($grant['kind'] ?? '') === 'crystalsin-access-v1'
+if (($grant['kind'] ?? '') === 'crystalsin-access-v2'
     && ($grant['exp'] ?? 0) > $now && hash_equals($binding, (string)($grant['binding'] ?? ''))) {
     crystalsinReply(['authorized' => true, 'expires_at' => $grant['exp']]);
 }
 
-if ($method === 'GET') {
-    if (($_GET['challenge'] ?? '') !== '1') crystalsinReply(['authorized' => false]);
-    $id = bin2hex(random_bytes(16));
-    $challenge = 'CRYSTALSIN-MLDSA87-V1.' . $id . '.' . mldsaB64u(random_bytes(32));
-    $expires = min($session['exp'], $now + 300);
-    mldsaCookie($pending, mldsaSeal([
-        'kind' => 'crystalsin-challenge-v1', 'binding' => $binding,
-        'id' => $id, 'challenge' => $challenge, 'exp' => $expires
-    ]), $expires);
-    crystalsinReply(['authorized' => false, 'challenge' => $challenge, 'expires_at' => $expires]);
-}
-
+if ($method === 'GET') crystalsinReply(['authorized' => false]);
 if (!preg_match('#^application/json(?:;|$)#i', (string)($_SERVER['CONTENT_TYPE'] ?? ''))) {
-    crystalsinReply(['error' => 'La firma debe enviarse como JSON.'], 415);
+    crystalsinReply(['error' => 'La clave debe enviarse como JSON.'], 415);
 }
-$raw = (string)file_get_contents('php://input', false, null, 8193);
-if (strlen($raw) > 8192) crystalsinReply(['error' => 'Solicitud demasiado grande.'], 413);
+$raw = (string)file_get_contents('php://input', false, null, 32769);
+if (strlen($raw) > 32768) crystalsinReply(['error' => 'Solicitud demasiado grande.'], 413);
 $body = json_decode($raw, true);
-$sig = $body['signature'] ?? null;
-$state = mldsaOpen((string)($_COOKIE[$pending] ?? ''));
-if (($state['kind'] ?? '') !== 'crystalsin-challenge-v1'
-    || ($state['exp'] ?? 0) <= $now || !hash_equals($binding, (string)($state['binding'] ?? ''))
-    || !is_string($body['challenge'] ?? null) || !hash_equals($state['challenge'], $body['challenge'])) {
-    crystalsinReply(['error' => 'El reto caducó o cambió. Genera otro.'], 409);
-}
-if (!is_string($sig) || !mldsaVerifyWithPublicKey($state['challenge'], $sig, $key)) {
-    crystalsinReply(['error' => 'Firma ML-DSA-87 inválida para este reto.'], 401);
-}
-if (!mldsaConsumeJti($state['id'], $state['exp'])) {
-    crystalsinReply(['error' => 'Este reto ya se usó. Genera otro.'], 409);
+$key = $body['key'] ?? null;
+if (!is_string($key) || !hash_equals($keyHash, hash('sha256', preg_replace('/[ \t\r\n\f\v]+/', '', $key)))) {
+    crystalsinReply(['error' => 'Clave de Crystalsin incorrecta.'], 401);
 }
 $expires = min($session['exp'], $now + 900);
 mldsaCookie($authorize, mldsaSeal([
-    'kind' => 'crystalsin-access-v1', 'binding' => $binding, 'exp' => $expires
+    'kind' => 'crystalsin-access-v2', 'binding' => $binding, 'exp' => $expires
 ]), $expires);
-mldsaCookie($pending, '', $now - 3600);
 crystalsinReply(['authorized' => true, 'expires_at' => $expires]);

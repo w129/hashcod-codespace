@@ -27,6 +27,11 @@ const phpIcon = new LabIcon({
   svgstr: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="11.5" ry="7.5" fill="#4f5b93"/><path d="m3.9 16 1.3-6.2h2.2c2 0 1.4 3.3-.5 3.3H4.5m5 1 .9-5.6m-.6 2.6h1.8c.8 0 1.1.5.9 1.2l-.4 1.8m1.9 1.9 1.3-6.2h2.2c2 0 1.4 3.3-.5 3.3h-2.4" transform="translate(.6)" fill="none" stroke="#fff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 });
 
+const rustIcon = new LabIcon({
+  name: 'hashcod-formats:rust',
+  svgstr: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#a53f22" d="M10 2h4l.4 2.3 1.5.6 1.9-1.3 2.8 2.8-1.3 1.9.6 1.5 2.1.4v4l-2.1.4-.6 1.5 1.3 1.9-2.8 2.8-1.9-1.3-1.5.6L14 22h-4l-.4-1.9-1.5-.6-1.9 1.3-2.8-2.8 1.3-1.9-.6-1.5L2 14.2v-4l2.1-.4.6-1.5-1.3-1.9 2.8-2.8 1.9 1.3 1.5-.6z"/><path d="M9 17V7h3.5a2.6 2.6 0 0 1 0 5.2H9m3 0 3.5 4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+});
+
 const yamlIcon = new LabIcon({ name: 'hashcod-formats:yaml', svgstr: yamlSvg });
 const coffeeIcon = new LabIcon({ name: 'hashcod-formats:coffeescript', svgstr: coffeeSvg });
 const javaIcon = new LabIcon({ name: 'hashcod-formats:java', svgstr: javaSvg });
@@ -142,6 +147,10 @@ const FORMATS: Format[] = [
   {
     id: 'php', label: 'PHP File', extension: '.php', extensions: ['.php'], mimeType: 'application/x-httpd-php', icon: phpIcon,
     initial: "<?php\n\ndeclare(strict_types=1);\n\necho \"Hola desde PHP\", PHP_EOL;\n"
+  },
+  {
+    id: 'rust', label: 'Rust File', extension: '.rs', extensions: ['.rs'], mimeType: 'text/x-rustsrc', icon: rustIcon,
+    initial: "fn main() {\n    println!(\"Hola desde Rust\");\n}\n"
   }
 ];
 

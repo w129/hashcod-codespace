@@ -13,7 +13,7 @@ const icon = new LabIcon({
   svgstr: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#e87529" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V8l7 5 7-5v11M5 8l7-4 7 4M12 13v6"/><circle cx="5" cy="19" r="1"/><circle cx="12" cy="19" r="1"/><circle cx="19" cy="19" r="1"/></svg>'
 });
 
-type PluginCard = { path: string; title: string; description: string; icon: string };
+type PluginCard = { path: string; title: string; description: string; icon: string; markdown?: string };
 
 function element<K extends keyof HTMLElementTagNameMap>(tag: K, text = '') {
   const node = document.createElement(tag);
@@ -52,11 +52,7 @@ class CatalogPanel extends Widget {
         if (!entries.length) throw new Error('Agrega un plugin en Edition antes de exportar.');
         const plugins = [];
         for (const entry of entries) {
-          const document = await this.app.serviceManager.contents.get(entry.path, { content: true, format: 'text' });
-          if (document.type !== 'file' || typeof document.content !== 'string') {
-            throw new Error('No se pudo leer ' + entry.path + '.');
-          }
-          plugins.push({ ...entry, markdown: document.content });
+          plugins.push({ ...entry, markdown: await this.loadMarkdown(entry) });
         }
         const payload = JSON.stringify({ schemaVersion: 1, plugins }, null, 2);
         const url = URL.createObjectURL(new Blob([payload], { type: 'application/json' }));
@@ -112,6 +108,16 @@ class CatalogPanel extends Widget {
     }
   };
 
+  private async loadMarkdown(entry: PluginCard) {
+    try {
+      const document = await this.app.serviceManager.contents.get(entry.path, { content: true, format: 'text' });
+      if (document.type === 'file' && typeof document.content === 'string') return document.content;
+    } catch {
+      if (typeof entry.markdown === 'string') return entry.markdown;
+    }
+    throw new Error('No se pudo leer ' + entry.path + '. Vuelve a vincular el Markdown en Edition.');
+  }
+
   private card(entry: PluginCard) {
     const card = element('details');
     card.className = 'hsc-plugin-card';
@@ -142,15 +148,36 @@ class CatalogPanel extends Widget {
     metadata.append(element('dt', 'Archivo'), element('dd', entry.path));
     const button = element('button', 'Abrir Markdown');
     button.type = 'button';
-    body.append(metadata, button);
+    const relink = element('button', 'Volver a vincular');
+    relink.type = 'button';
+    relink.onclick = async () => {
+      try {
+        await this.app.commands.execute('hsc-plugins:relink', { path: entry.path });
+      } catch {
+        this.status.textContent = 'Jupyter SVR · Edition no está disponible.';
+      }
+    };
+    body.append(metadata, button, relink);
+    const snapshot = element('pre');
+    snapshot.hidden = true;
+    snapshot.style.whiteSpace = 'pre-wrap';
+    body.append(snapshot);
     card.append(summary, body);
     button.onclick = async () => {
       try {
-        await this.app.serviceManager.contents.get(entry.path, { content: false });
+        const document = await this.app.serviceManager.contents.get(entry.path, { content: true, format: 'text' });
+        if (document.type !== 'file' || typeof document.content !== 'string') throw new Error('El Markdown ya no está disponible.');
+        snapshot.hidden = true;
         await this.app.commands.execute('docmanager:open', { path: entry.path, factory: 'Markdown Preview' });
         this.status.textContent = '';
       } catch {
-        this.status.textContent = 'No se pudo abrir el Markdown. Si cambió de carpeta o nombre, agrégalo de nuevo en Edition.';
+        if (typeof entry.markdown === 'string') {
+          snapshot.textContent = entry.markdown;
+          snapshot.hidden = false;
+          this.status.textContent = 'Se muestra la copia guardada. Vuelve a vincular el archivo para abrir su versión actual.';
+        } else {
+          this.status.textContent = 'El Markdown ya no está en esa ruta. Pulsa Religar Markdown y selecciónalo desde Edition.';
+        }
       }
     };
     return card;

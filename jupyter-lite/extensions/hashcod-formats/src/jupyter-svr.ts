@@ -6,13 +6,14 @@ import { Widget } from '@lumino/widgets';
 
 const OPEN = 'hashcod-formats:jupyter-svr';
 const LIST = 'hsc-plugins:list';
+const RELINK = 'hsc-plugins:relink';
 const CHANGED = 'hsc-plugins:changed';
 const icon = new LabIcon({
   name: OPEN,
   svgstr: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#258353" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h6l2 2h10v11H3zM8 14l4-2 4 2v2l-4 2-4-2zM12 14v4"/></svg>'
 });
 
-type Plugin = { path: string; title: string; description: string; icon: string };
+type Plugin = { path: string; title: string; description: string; icon: string; markdown?: string };
 
 async function catalog<T>(mode: IDBTransactionMode, run: (store: IDBObjectStore) => IDBRequest<T>): Promise<T> {
   const db = await new Promise<IDBDatabase>((resolve, reject) => {
@@ -57,7 +58,14 @@ async function readIcon(file: File): Promise<string> {
 
 export function addJupyterSvr(app: JupyterFrontEnd, browser: IDefaultFileBrowser): string {
   let panel: MainAreaWidget<Widget> | undefined;
+  let selectReplacement: (path: string) => void;
   app.commands.addCommand(LIST, { execute: () => catalog<Plugin[]>('readonly', store => store.getAll()) });
+  app.commands.addCommand(RELINK, {
+    execute: async args => {
+      await app.commands.execute(OPEN);
+      if (typeof args.path === 'string') selectReplacement(args.path);
+    }
+  });
   app.commands.addCommand(OPEN, {
     label: 'Jupyter SVR · Edition',
     caption: 'Edita el catálogo de HSC - Plugins',
@@ -90,6 +98,18 @@ export function addJupyterSvr(app: JupyterFrontEnd, browser: IDefaultFileBrowser
       const remove = element('button', 'Quitar del catálogo');
       const controls = [refresh, save, remove, files, published, upload];
       let busy = false;
+      let replacing = '';
+      const replacement = element('p');
+      const cancelReplacement = element('button', 'Cancelar cambio de archivo');
+      cancelReplacement.type = 'button';
+      cancelReplacement.hidden = true;
+      selectReplacement = path => {
+        replacing = path;
+        replacement.textContent = path ? 'Selecciona el Markdown que reemplazará a ' + path + '.' : '';
+        cancelReplacement.hidden = !path;
+        save.textContent = path ? 'Vincular archivo' : 'Guardar en Use';
+      };
+      cancelReplacement.onclick = () => selectReplacement('');
       for (const button of [refresh, save, remove]) {
         button.type = 'button';
         button.className = 'ocg-btn';
@@ -136,20 +156,30 @@ export function addJupyterSvr(app: JupyterFrontEnd, browser: IDefaultFileBrowser
       files.onchange = () => { save.disabled = !files.value; upload.value = ''; };
       published.onchange = () => { remove.disabled = !published.value; };
       save.onclick = () => void perform(async () => {
+        const previousPath = replacing;
+        const image = upload.files?.[0];
         const source = await contents.get(files.value, { content: true, format: 'text' });
         if (source.type !== 'file' || !/\.(md|markdown)$/i.test(source.name) || typeof source.content !== 'string') {
           throw new Error('Selecciona un archivo Markdown de Jupyter MFA.');
         }
-        const existing = await catalog<Plugin | undefined>('readonly', store => store.get(source.path));
-        const image = upload.files?.[0];
+        const existing = await catalog<Plugin | undefined>('readonly', store => store.get(previousPath || source.path));
+        if (previousPath && !existing) throw new Error('La ficha original ya no está en el catálogo.');
         const iconData = image ? await readIcon(image) : existing?.icon || "";
         const heading = source.content.match(/^#\s+([^\r\n]+)$/m)?.[1]?.trim();
         const description = source.content.split(/\r?\n/).find(line => line.trim() && !/^[#`~>]/.test(line.trim()));
-        await catalog('readwrite', store => store.put({
-          path: source.path, title: (heading || source.name).slice(0, 120),
-          description: (description || '').trim().slice(0, 190),
-          icon: iconData
-        }));
+        await catalog('readwrite', store => {
+          const entry = {
+            path: source.path, title: (heading || source.name).slice(0, 120),
+            description: (description || '').trim().slice(0, 190),
+            icon: iconData, markdown: source.content
+          };
+          if (previousPath && previousPath !== source.path) {
+            store.delete(previousPath);
+            return store.add(entry);
+          }
+          return store.put(entry);
+        });
+        if (replacing === previousPath) selectReplacement('');
         upload.value = '';
         window.dispatchEvent(new Event(CHANGED));
         await loadPublished();
@@ -167,7 +197,7 @@ export function addJupyterSvr(app: JupyterFrontEnd, browser: IDefaultFileBrowser
       const iconLabel = element('label', 'Icono del plugin (PNG o WebP, opcional) ');
       iconLabel.append(upload);
       widget.node.append(heading, element('p', 'Elige un Markdown existente en la carpeta abierta en el explorador de Jupyter MFA.'),
-        location, files, iconLabel, actions, element('h3', 'Plugins publicados'), published, remove, status);
+        location, replacement, cancelReplacement, files, iconLabel, actions, element('h3', 'Plugins publicados'), published, remove, status);
       panel = new MainAreaWidget({ content: widget });
       panel.id = OPEN;
       panel.title.label = 'Jupyter SVR · Edition';

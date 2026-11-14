@@ -4,9 +4,20 @@
 .hsc-plugins button { color: inherit; font: inherit; background: var(--jp-layout-color1); border: 1px solid var(--jp-border-color2); border-radius: 5px; padding: 6px; cursor: pointer; }
 .hsc-plugins nav [aria-pressed="true"] { border-color: var(--jp-brand-color1); }
 .hsc-plugin-cards { display: grid; gap: 8px; }
-button.hsc-plugin-card { display: grid; grid-template-columns: 42px minmax(0, 1fr); align-items: center; gap: 10px; text-align: start; overflow-wrap: anywhere; }
-button.hsc-plugin-card:hover { background: var(--jp-layout-color2); }
-.hsc-plugin-card small { display: block; color: var(--jp-ui-font-color2); margin-top: 4px; }
+.hsc-plugin-card { border: 1px solid var(--jp-border-color2); border-radius: 6px; overflow-wrap: anywhere; }
+.hsc-plugin-card summary { display: grid; grid-template-columns: 42px minmax(0, 1fr) 12px; align-items: center; gap: 9px; padding: 8px; cursor: pointer; list-style: none; border-radius: 5px; }
+.hsc-plugin-card summary::-webkit-details-marker { display: none; }
+.hsc-plugin-card summary:hover { background: var(--jp-layout-color2); }
+.hsc-plugin-card summary:focus-visible { outline: 2px solid var(--jp-brand-color1); outline-offset: -2px; }
+.hsc-plugin-card-heading { display: grid; justify-items: start; gap: 3px; }
+.hsc-plugin-card-heading > span { font: 10px var(--jp-code-font-family); text-transform: uppercase; color: var(--jp-ui-font-color1); background: var(--jp-layout-color3); padding: 2px 4px; border-radius: 3px; }
+.hsc-plugin-chevron { width: 6px; height: 6px; border: solid currentColor; border-width: 0 1px 1px 0; transform: rotate(-45deg); }
+.hsc-plugin-card[open] .hsc-plugin-chevron { transform: rotate(45deg); }
+.hsc-plugin-card-body { padding: 8px; border-top: 1px solid var(--jp-border-color2); }
+.hsc-plugin-card-body p { margin: 0 0 8px; }
+.hsc-plugin-card-body dl { margin: 0 0 8px; }
+.hsc-plugin-card-body dt { color: var(--jp-ui-font-color2); }
+.hsc-plugin-card-body dd { margin: 3px 0 0; font-family: var(--jp-code-font-family); }
 .hsc-plugin-icon { width: 42px; height: 42px; border-radius: 6px; display: grid; place-items: center; background: #fff; }
 .hsc-plugin-icon img { width: 34px; height: 34px; object-fit: contain; }
 .metis-topbar button { display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 4px; background: transparent; cursor: pointer; }

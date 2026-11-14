@@ -1,0 +1,9 @@
+{
+  "roles": [
+    {"nombre": "Chat", "skills": ["jupyter mfa", "notebook", "celda sin formato"]},
+    {"nombre": "Planner", "skills": ["jupyter mfa", "notebook", "markdown", "documentacion"]},
+    {"nombre": "Coder", "skills": ["jupyter mfa", "notebook", "codigo", "celda de codigo"]},
+    {"nombre": "Reviewer", "skills": ["jupyter mfa", "notebook", "codigo", "celda de codigo", "ejecucion"]},
+    {"nombre": "Tester", "skills": ["jupyter mfa", "notebook", "codigo", "celda de codigo", "ejecucion", "error de ejecucion", "depuracion"]}
+  ]
+}

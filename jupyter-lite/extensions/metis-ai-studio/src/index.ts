@@ -4,6 +4,8 @@ import { INotebookTracker, type NotebookPanel } from '@jupyterlab/notebook';
 import { LabIcon } from '@jupyterlab/ui-components';
 import { Widget } from '@lumino/widgets';
 
+import { notebookSkills, suggest, teach, type Suggestion } from './notebook-learning';
+
 const OPEN = 'metis:open';
 const icon = new LabIcon({
   name: 'metis:studio',
@@ -52,6 +54,14 @@ class MetisPanel extends Widget {
   private insert = element('button', 'Insertar como nueva celda');
   private check = element('button', 'Comprobar notebook');
   private lastMode?: Mode;
+  private tabs = new Map<Mode, HTMLButtonElement>();
+  private learningRequest?: AbortController;
+  private recommendation?: Suggestion;
+  private learnButton = element('button', 'Sugerir modo con minired');
+  private learnedMode = element('select');
+  private applyMode = element('button', 'Usar modo');
+  private saveFeedback = element('button', 'Guardar ejemplo');
+  private learnStatus = element('p');
   private insertTarget?: NotebookPanel;
 
   constructor(private readonly tracker: INotebookTracker, private readonly reveal: () => void) {
@@ -64,7 +74,7 @@ class MetisPanel extends Widget {
     const heading = element('header');
     icon.element({ container: heading, height: '26px', width: '26px' });
     const close = element('button', 'Ocultar');
-    close.onclick = () => { this.operation?.abort(); this.hide(); };
+    close.onclick = () => { this.operation?.abort(); this.resetLearning(); this.hide(); };
     heading.append(element('h2', 'Metis AI Studio'), close);
 
     const nav = element('nav');
@@ -72,14 +82,23 @@ class MetisPanel extends Widget {
     for (const name of Object.keys(modes) as Mode[]) {
       const button = element('button', name);
       button.setAttribute('aria-pressed', String(name === this.mode));
-      button.onclick = () => {
-        this.mode = name;
-        for (const child of nav.children) child.setAttribute('aria-pressed', String(child === button));
-        this.refresh();
-      };
+      this.tabs.set(name, button);
+      button.onclick = () => this.selectMode(name);
       nav.append(button);
     }
 
+    const learning = element('details');
+    learning.append(element('summary', 'Aprendizaje del notebook'));
+    learning.append(element('p', 'Envía el tipo de celda y señales de ejecución a la minired de tu cuenta. Guarda el modo correcto como ejemplo para el próximo entrenamiento.'));
+    this.learnedMode.setAttribute('aria-label', 'Modo correcto de Metis');
+    this.learnStatus.setAttribute('role', 'status');
+    this.learnButton.onclick = () => void this.learn();
+    this.applyMode.onclick = () => {
+      const mode = this.recommendation?.roles.find(role => role === this.learnedMode.value);
+      if (mode) this.selectMode(mode);
+    };
+    this.saveFeedback.onclick = () => void this.saveExample();
+    learning.append(this.learnButton, this.learnedMode, this.applyMode, this.saveFeedback, this.learnStatus);
     this.history.className = 'metis-history';
     this.history.setAttribute('aria-label', 'Historial de la sesión');
     this.history.setAttribute('aria-live', 'polite');
@@ -102,7 +121,7 @@ class MetisPanel extends Widget {
     this.check.onclick = () => this.checkNotebook();
     const actions = element('footer');
     actions.append(this.send, this.stop, this.insert, this.check);
-    this.node.append(heading, nav, this.contextLabel, this.history, this.result, this.source, this.models, reload, actions, this.status);
+    this.node.append(heading, nav, learning, this.contextLabel, this.history, this.result, this.source, this.models, reload, actions, this.status);
     tracker.currentChanged.connect(this.updateTarget, this);
     tracker.activeCellChanged.connect(this.clearContext, this);
     this.updateTarget();
@@ -116,6 +135,7 @@ class MetisPanel extends Widget {
 
   override dispose() {
     this.operation?.abort();
+    this.learningRequest?.abort();
     this.tracker.currentChanged.disconnect(this.updateTarget, this);
     this.tracker.activeCellChanged.disconnect(this.clearContext, this);
     super.dispose();
@@ -130,9 +150,78 @@ class MetisPanel extends Widget {
 
   private clearContext() {
     this.context.checked = false;
+    this.resetLearning();
+  }
+
+  private resetLearning() {
+    this.learningRequest?.abort();
+    this.recommendation = undefined;
+    this.learnStatus.textContent = '';
+    this.refreshLearning();
+  }
+
+  private selectMode(mode: Mode) {
+    this.mode = mode;
+    for (const [name, button] of this.tabs) button.setAttribute('aria-pressed', String(name === mode));
+    this.refresh();
+  }
+
+  private refreshLearning() {
+    this.learnButton.disabled = !this.target?.content.activeCell || !!this.learningRequest;
+    this.learnedMode.hidden = this.applyMode.hidden = this.saveFeedback.hidden = !this.recommendation;
+    this.learnedMode.disabled = this.applyMode.disabled = this.saveFeedback.disabled = !!this.learningRequest;
+  }
+
+  private async learn() {
+    const cell = this.target?.content.activeCell;
+    if (!cell || this.learningRequest) return;
+    const metadata = cell.model.sharedModel.toJSON();
+    const hasError = Array.isArray(metadata.outputs) && metadata.outputs.some(output =>
+      output && typeof output === 'object' && 'output_type' in output && output.output_type === 'error');
+    const executed = typeof metadata.execution_count === 'number';
+    const skills = notebookSkills(metadata.cell_type, hasError, executed);
+    this.recommendation = undefined;
+    const controller = new AbortController();
+    this.learningRequest = controller;
+    this.learnStatus.textContent = 'Consultando la minired…';
+    this.refreshLearning();
+    try {
+      const prediction = await suggest(skills, controller.signal);
+      if (controller.signal.aborted) return;
+      this.recommendation = prediction;
+      this.learnedMode.replaceChildren(...prediction.roles.map(role => new Option(role, role)));
+      this.learnedMode.value = prediction.mode;
+      this.learnStatus.textContent = 'Modo sugerido: ' + prediction.mode + '.';
+    } catch (error) {
+      if (!controller.signal.aborted) this.learnStatus.textContent = String(error);
+    } finally {
+      this.learningRequest = undefined;
+      if (!this.isDisposed) this.refreshLearning();
+    }
+  }
+
+  private async saveExample() {
+    const prediction = this.recommendation;
+    const mode = prediction?.roles.find(role => role === this.learnedMode.value);
+    if (!prediction || !mode || this.learningRequest) return;
+    const controller = new AbortController();
+    this.learningRequest = controller;
+    this.refreshLearning();
+    try {
+      await teach(prediction.id, mode, controller.signal);
+      if (controller.signal.aborted) return;
+      this.recommendation = undefined;
+      this.learnStatus.textContent = 'Ejemplo guardado para el próximo entrenamiento: ' + mode + '.';
+    } catch (error) {
+      if (!controller.signal.aborted) this.learnStatus.textContent = String(error);
+    } finally {
+      this.learningRequest = undefined;
+      if (!this.isDisposed) this.refreshLearning();
+    }
   }
 
   private refresh() {
+    this.refreshLearning();
     this.context.disabled = !this.target || !!this.operation;
     this.contextLabel.title = this.target?.context.path || 'Abre un notebook para compartir una celda';
     this.send.disabled = !this.models.value || !!this.operation;

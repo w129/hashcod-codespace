@@ -91,7 +91,7 @@ class CatalogPanel extends Widget {
     try {
       await this.app.commands.execute(EDITION);
     } catch {
-      this.status.textContent = 'Jupyter SVR · Edition no está disponible.';
+      this.status.textContent = 'Crystalsin no está disponible.';
     }
   }
 
@@ -204,7 +204,7 @@ class CatalogPanel extends Widget {
       try {
         await this.app.commands.execute('hsc-plugins:relink', { path: entry.path });
       } catch {
-        this.status.textContent = 'Jupyter SVR · Edition no está disponible.';
+        this.status.textContent = 'Crystalsin no está disponible.';
       }
     };
     const snapshot = element('pre');

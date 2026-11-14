@@ -16,6 +16,7 @@ import { IDefaultFileBrowser } from '@jupyterlab/filebrowser';
 import { LabIcon } from '@jupyterlab/ui-components';
 import { addJupyterSvr } from './jupyter-svr';
 import { addOpencriptg } from './opencriptg';
+import { addKikumap } from './kikumap';
 import { bunSvg, clojureSvg, coffeeSvg, composeSvg, dartSvg, handlebarsSvg, javaSvg, makefileSvg, shellSvg, dotenvSvg, gitSvg, logSvg, xmlSvg, juliaSvg, latexSvg, lessSvg, yamlSvg } from './icons';
 
 const cIcon = new LabIcon({
@@ -191,6 +192,7 @@ const plugin: JupyterFrontEndPlugin<void> = {
       launcher.add({ command, category: 'Other', rank: 60 + index });
     });
     launcher.add({ command: addJupyterSvr(app, browser), category: 'Other', rank: 95 });
+    launcher.add({ command: addKikumap(app), category: 'Other', rank: 96 });
     launcher.add({ command: addOpencriptg(app, () => browser.model.path), category: 'Other', rank: 59 });
   }
 };

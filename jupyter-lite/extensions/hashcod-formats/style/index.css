@@ -58,3 +58,46 @@
 .ocg-env-inspector summary { cursor: pointer; }
 .ocg-env-inspector pre { max-height: 260px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
 .ocg-env-inspector p { margin: 0; color: var(--jp-ui-font-color2); }
+
+/* KIKUmap web workspace, based on the original map window. */
+.kiku-panel { --kiku-bg: #f0f0f0; --kiku-card: #fbfbfb; --kiku-ink: #212120; --kiku-line: #dededc; display:flex; flex-direction:column; overflow:auto; min-height:0; color:var(--kiku-ink); background:var(--kiku-bg); font:13px/1.4 system-ui,sans-serif; }
+.kiku-panel button, .kiku-panel input, .kiku-panel select { border:1px solid #a8a8a5; border-radius:6px; background:var(--kiku-card); color:inherit; padding:4px 8px; font:inherit; }
+.kiku-panel button { cursor:pointer; }
+.kiku-panel button[aria-pressed="true"] { outline:2px solid #187dfe; outline-offset:1px; }
+.kiku-top,.kiku-toolbar,.kiku-form-actions { display:flex; align-items:center; flex-wrap:wrap; gap:10px; padding:10px; }
+.kiku-top { border-bottom:1px solid var(--kiku-line); }
+.kiku-top [role="status"] { flex:1; }
+.kiku-body { display:grid; grid-template-columns:minmax(175px,220px) minmax(0,1fr); flex:1; min-height:360px; }
+.kiku-side { display:flex; flex-direction:column; gap:9px; padding:12px; background:var(--kiku-card); border-right:1px solid var(--kiku-line); overflow:auto; }
+.kiku-pinned { display:grid; gap:3px; max-height:240px; overflow:auto; }
+.kiku-tags { display:flex; gap:5px; flex-wrap:wrap; }
+.kiku-tags button { border-radius:999px; }
+.kiku-canvas { display:flex; flex-direction:column; overflow:auto; }
+.kiku-toolbar { position:sticky; left:0; }
+.kiku-map { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; min-width:max-content; flex:1; padding:24px; gap:18px; }
+.kiku-root, .kiku-branches, .kiku-children { display:flex; flex-direction:column; align-items:flex-start; gap:7px; }
+.kiku-root { align-items:center; min-width:40px; }
+.kiku-hub { display:block; width:10px; height:10px; border-radius:50%; background:#818c92; }
+.kiku-left { align-items:flex-end; }
+.kiku-branch { display:flex; align-items:center; gap:15px; position:relative; }
+.kiku-branch::before { content:''; position:absolute; width:15px; height:12px; right:100%; border-bottom:2px solid var(--branch-color); border-radius:0 0 0 100%; top:calc(50% - 12px); }
+.kiku-left .kiku-branch { flex-direction:row-reverse; }
+.kiku-left .kiku-branch::before { left:100%; right:auto; transform:scaleX(-1); }
+.kiku-left .kiku-children { align-items:flex-end; }
+.kiku-branch-head { display:flex; align-items:center; gap:3px; }
+.kiku-branch-head .kiku-topic { border:1px solid var(--branch-color); font-weight:650; }
+.kiku-topic::before { content:'◆'; color:var(--branch-color); padding-right:6px; }
+.kiku-panel .kiku-chat { display:flex; align-items:center; gap:5px; text-align:left; white-space:nowrap; border-width:0 0 2px; border-color:var(--branch-color,#a8a8a5); }
+.kiku-chat small { color:#354c78; }
+.kiku-chat[data-status="En curso"] small { color:#1872d4; }
+.kiku-chat[data-status="En espera"] small { color:#a13d1c; }
+.kiku-chat[data-status="Terminado"] small { color:#267443; }
+.kiku-timeline { background:var(--kiku-card); border-top:1px solid var(--kiku-line); padding:10px 12px; }
+.kiku-timeline-items { display:flex; gap:6px; overflow:auto; margin-top:7px; }
+.kiku-timeline time { font-size:11px; }
+.kiku-dialog { background:var(--kiku-card); color:var(--kiku-ink); border:1px solid #9a9a97; border-radius:12px; width:min(460px,calc(100% - 36px)); }
+.kiku-dialog::backdrop { background:#0006; }
+.kiku-dialog form { display:grid; gap:8px; }
+.kiku-dialog h2 { margin:0 0 5px; }
+.kiku-form-actions { padding:0; justify-content:flex-end; }
+@media (max-width:620px) { .kiku-body { grid-template-columns:1fr; } .kiku-side { border-right:0; border-bottom:1px solid var(--kiku-line); } .kiku-pinned { max-height:110px; } }

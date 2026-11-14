@@ -22,6 +22,11 @@ const cIcon = new LabIcon({
   svgstr: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#3569a6" d="M12 1.5 21 6.7v10.6l-9 5.2-9-5.2V6.7z"/><path d="M15.6 9a4.7 4.7 0 1 0 0 6" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/></svg>'
 });
 
+const phpIcon = new LabIcon({
+  name: 'hashcod-formats:php',
+  svgstr: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="11.5" ry="7.5" fill="#4f5b93"/><path d="m3.9 16 1.3-6.2h2.2c2 0 1.4 3.3-.5 3.3H4.5m5 1 .9-5.6m-.6 2.6h1.8c.8 0 1.1.5.9 1.2l-.4 1.8m1.9 1.9 1.3-6.2h2.2c2 0 1.4 3.3-.5 3.3h-2.4" transform="translate(.6)" fill="none" stroke="#fff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+});
+
 const yamlIcon = new LabIcon({ name: 'hashcod-formats:yaml', svgstr: yamlSvg });
 const coffeeIcon = new LabIcon({ name: 'hashcod-formats:coffeescript', svgstr: coffeeSvg });
 const javaIcon = new LabIcon({ name: 'hashcod-formats:java', svgstr: javaSvg });
@@ -133,6 +138,10 @@ const FORMATS: Format[] = [
   {
     id: 'c', label: 'C File', extension: '.c', extensions: ['.c'], mimeType: 'text/x-csrc', icon: cIcon,
     initial: "#include <stdio.h>\n\nint main(void) {\n    puts(\"Hola desde C\");\n    return 0;\n}\n"
+  },
+  {
+    id: 'php', label: 'PHP File', extension: '.php', extensions: ['.php'], mimeType: 'application/x-httpd-php', icon: phpIcon,
+    initial: "<?php\n\ndeclare(strict_types=1);\n\necho \"Hola desde PHP\", PHP_EOL;\n"
   }
 ];
 

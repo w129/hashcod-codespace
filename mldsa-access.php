@@ -265,6 +265,10 @@ function codeAccessAuthorized(): bool {
 }
 
 function mldsaVerify(string $challenge,string $sigB64): bool {
+    return mldsaVerifyWithPublicKey($challenge, $sigB64, mldsaAccessPublicKeyB64());
+}
+
+function mldsaVerifyWithPublicKey(string $challenge, string $sigB64, string $keyB64): bool {
     $sig=base64_decode(trim($sigB64),true);
     if(!is_string($sig)||strlen($sig)!==4627)return false;
     $python=is_executable('/opt/l8-py/bin/python')?'/opt/l8-py/bin/python':'python3';
@@ -272,7 +276,7 @@ function mldsaVerify(string $challenge,string $sigB64): bool {
     $proc=@proc_open($cmd,[0=>['pipe','r'],1=>['pipe','w'],2=>['pipe','w']],$pipes,__DIR__);
     if(!is_resource($proc))return false;
     fwrite($pipes[0],(string)json_encode([
-        'public_key_b64'=>mldsaAccessPublicKeyB64(),
+        'public_key_b64'=>$keyB64,
         'challenge'=>$challenge,
         'signature_b64'=>$sigB64
     ],JSON_UNESCAPED_SLASHES));

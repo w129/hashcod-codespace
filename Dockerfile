@@ -213,6 +213,10 @@ COPY . /var/www/html
 RUN python3 -m venv /opt/jupyterlite-py \
     && /opt/jupyterlite-py/bin/pip install --no-cache-dir jupyterlite-core==0.7.6 jupyterlite-pyodide-kernel==0.7.2 jupyter-server==2.21.1 \
     && /opt/jupyterlite-py/bin/pip install --no-cache-dir jupyterlab==4.5.7 \
+    && cd /var/www/html/jupyter-lite/extensions/hashcod-formats \
+    && npm install --no-audit --no-fund \
+    && PATH="/opt/jupyterlite-py/bin:$PATH" npm run build \
+    && rm -rf node_modules lib \
     && cd /var/www/html/jupyter-lite/extensions/metis-ai-studio \
     && npm install --no-audit --no-fund \
     && PATH="/opt/jupyterlite-py/bin:$PATH" npm run build \

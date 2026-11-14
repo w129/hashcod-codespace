@@ -386,6 +386,11 @@ if ($uri === '/apps/bash' || strpos($uri, '/apps/bash/') === 0) {
     if (bashAppServe($uri)) exit;
 }
 
+if ($uri === '/json/opencriptg') {
+    require __DIR__ . '/opencriptg-json-view.php';
+    exit;
+}
+
 // Hashcod · Jupyter: JupyterLab in the user's browser (JupyterLite + Pyodide) at /jupyter/ (see jupyter-app.php).
 if ($uri === '/jupyter' || strpos($uri, '/jupyter/') === 0) {
     require_once __DIR__ . '/jupyter-app.php';

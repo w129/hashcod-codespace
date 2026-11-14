@@ -40,6 +40,8 @@ class OpencriptgPanel extends Widget {
   private envRows = el('div');
   private envType = el('span');
   private envTree = el('div', { class: 'ocg-env-json' });
+  private envRequest = el('div', { class: 'ocg-env-card', 'aria-label': 'Detalle de la solicitud' });
+  private envLaunch = el('button', { type: 'button', class: 'ocg-btn', title: 'Lanzar vista HTTPS' }, 'Lanzar JSON');
   private envDownload = el('button', { type: 'button', class: 'ocg-btn' }, 'Descargar JSON');
   constructor(private app: JupyterFrontEnd, private cwd: () => string) {
     super();
@@ -89,14 +91,19 @@ class OpencriptgPanel extends Widget {
     const generate = el('button', { type: 'button', class: 'ocg-btn' }, 'Generar 3 variables');
     generate.addEventListener('click', () => void this.generateEnv(generate));
     this.envDownload.addEventListener('click', () => this.downloadEnv());
+    const icon = new LabIcon({ name: 'hashcod:opencriptg-launch-json', svgstr:
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16"><path d="M14 4h6v6m0-6-9 9m7 0v6H5V6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' });
+    icon.element({ container: this.envLaunch, tag: 'span', elementPosition: 'center' });
+    this.envLaunch.addEventListener('click', () => void this.launchEnv());
+    this.envRequest.hidden = true;
     this.envResults.hidden = true;
     this.envResults.append(
       el('div', { class: 'ocg-env-card' },
         el('header', { class: 'ocg-env-bar' }, el('strong', {}, 'Variables de entorno · 3'), this.envType),
         this.envRows),
       el('div', { class: 'ocg-env-card' },
-        el('header', { class: 'ocg-env-bar' }, el('strong', {}, 'JSON'), this.envDownload),
-        this.envTree)
+        el('header', { class: 'ocg-env-bar' }, el('strong', {}, 'JSON'), el('div', { class: 'ocg-row' }, this.envDownload, this.envLaunch)),
+        this.envTree), this.envRequest
     );
     return el('section', { class: 'ocg-env', 'aria-label': 'Variables de entorno' },
       el('div', { class: 'ocg-env-bar' }, el('h3', {}, 'Variables de entorno'), generate), this.envStatus, this.envResults);
@@ -176,6 +183,8 @@ class OpencriptgPanel extends Widget {
   private renderEnvJson(): void {
     const data = this.envData();
     this.envDownload.disabled = !data;
+    this.envLaunch.disabled = !data;
+    this.envRequest.hidden = true;
     const rootOpen = this.envTree.querySelector('details')?.open ?? true;
     const variablesOpen = this.envTree.querySelector<HTMLDetailsElement>('details details')?.open ?? false;
     this.envTree.replaceChildren();
@@ -193,6 +202,54 @@ class OpencriptgPanel extends Widget {
       entry('environment', data.environment), entry('code', data.code), variables);
     root.open = rootOpen;
     this.envTree.append(root);
+  }
+
+
+  private async launchEnv(): Promise<void> {
+    const data = this.envData();
+    if (!data) return;
+    const id = crypto.randomUUID();
+    const url = new URL('/json/opencriptg', window.location.origin);
+    url.hash = id;
+    const json = JSON.stringify(data, null, 2);
+    const key = 'hashcod:opencriptg:preview:' + id;
+    const expires = Date.now() + 15 * 60_000;
+    try {
+      for (const oldKey of Object.keys(localStorage)) {
+        if (!oldKey.startsWith('hashcod:opencriptg:preview:')) continue;
+        const saved = localStorage.getItem(oldKey);
+        if (!saved || Number(saved.split('\n', 1)[0]) <= Date.now()) localStorage.removeItem(oldKey);
+      }
+      localStorage.setItem(key, expires + '\n' + json);
+    } catch {
+      this.setEnvStatus('El navegador no pudo guardar la vista temporal del JSON.', true);
+      return;
+    }
+    setTimeout(() => { try { localStorage.removeItem(key); } catch { /* storage unavailable */ } }, expires - Date.now());
+
+    const link = el('a', { href: url.href, target: '_blank', rel: 'noopener noreferrer' }, url.href);
+    const status = el('span', { role: 'status' }, 'Cargando…');
+    const headers = el('pre');
+    const response = el('details', {}, el('summary', {}, 'Respuesta JSON'), el('pre', {}, json));
+    const headerDetails = el('details', {}, el('summary', {}, 'Encabezados'), headers);
+    this.envRequest.replaceChildren(
+      el('header', { class: 'ocg-env-bar' }, el('strong', {}, 'GET'), link, status),
+      el('div', { class: 'ocg-env-inspector' }, response, headerDetails,
+        el('p', {}, 'Vista temporal en este navegador · 15 min'))
+    );
+    this.envRequest.hidden = false;
+    window.open(url.href, '_blank', 'noopener,noreferrer');
+    const started = performance.now();
+    try {
+      const request = await fetch(url.href, { cache: 'no-store', credentials: 'same-origin', redirect: 'manual' });
+      status.textContent = request.status
+        ? request.status + ' · ' + Math.round(performance.now() - started) + ' ms'
+        : 'Sesión requerida';
+      headers.textContent = ['content-type', 'cache-control'].map(name =>
+        name + ': ' + (request.headers.get(name) ?? '—')).join('\n');
+    } catch {
+      status.textContent = 'Solicitud no disponible';
+    }
   }
 
   private downloadEnv(): void {

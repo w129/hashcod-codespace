@@ -50,3 +50,11 @@
 .ocg-env-json summary { cursor: pointer; color: var(--jp-ui-font-color1); }
 .ocg-env-json-line { padding-left: 16px; overflow-wrap: anywhere; }
 .ocg-env-json-line > span { color: var(--jp-mirror-editor-variable-color); }
+
+.ocg-env button[title="Lanzar vista HTTPS"] { display: inline-flex; align-items: center; gap: 6px; }
+.ocg-env-card[hidden] { display: none; }
+.ocg-env-card header a { min-width: 0; overflow-wrap: anywhere; }
+.ocg-env-inspector { display: grid; gap: 8px; padding: 10px; }
+.ocg-env-inspector summary { cursor: pointer; }
+.ocg-env-inspector pre { max-height: 260px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ocg-env-inspector p { margin: 0; color: var(--jp-ui-font-color2); }

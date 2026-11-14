@@ -43,7 +43,39 @@ class CatalogPanel extends Widget {
     use.setAttribute('aria-pressed', 'true');
     use.onclick = this.refresh;
     edition.onclick = () => void this.openEdition();
-    nav.append(use, edition);
+    const backup = element('button', 'Exportar respaldo');
+    backup.type = 'button';
+    backup.onclick = async () => {
+      backup.disabled = true;
+      try {
+        const entries = await this.app.commands.execute(LIST) as PluginCard[];
+        if (!entries.length) throw new Error('Agrega un plugin en Edition antes de exportar.');
+        const plugins = [];
+        for (const entry of entries) {
+          const document = await this.app.serviceManager.contents.get(entry.path, { content: true, format: 'text' });
+          if (document.type !== 'file' || typeof document.content !== 'string') {
+            throw new Error('No se pudo leer ' + entry.path + '.');
+          }
+          plugins.push({ ...entry, markdown: document.content });
+        }
+        const payload = JSON.stringify({ schemaVersion: 1, plugins }, null, 2);
+        const url = URL.createObjectURL(new Blob([payload], { type: 'application/json' }));
+        try {
+          const link = element('a');
+          link.href = url;
+          link.download = 'hsc-plugins-backup.json';
+          link.click();
+        } finally {
+          window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+        this.status.textContent = 'Respaldo listo para la prueba local de S3.';
+      } catch (error) {
+        this.status.textContent = error instanceof Error ? error.message : String(error);
+      } finally {
+        backup.disabled = false;
+      }
+    };
+    nav.append(use, edition, backup);
     this.cards.className = 'hsc-plugin-cards';
     this.cards.setAttribute('aria-label', 'Plugins disponibles');
     this.status.setAttribute('role', 'status');

@@ -81,9 +81,9 @@ class CatalogPanel extends Widget {
   };
 
   private card(entry: PluginCard) {
-    const button = element('button');
-    button.type = 'button';
-    button.className = 'hsc-plugin-card';
+    const card = element('details');
+    card.className = 'hsc-plugin-card';
+    const summary = element('summary');
     const mark = element('span');
     mark.className = 'hsc-plugin-icon';
     mark.setAttribute('aria-hidden', 'true');
@@ -96,9 +96,22 @@ class CatalogPanel extends Widget {
       icon.element({ container: mark, width: '24px', height: '24px' });
     }
     const details = element('span');
-    details.append(element('strong', entry.title));
-    if (entry.description) details.append(element('small', entry.description));
-    button.append(mark, details);
+    details.className = 'hsc-plugin-card-heading';
+    details.append(element('span', 'Markdown'), element('strong', entry.title));
+    const chevron = element('span');
+    chevron.className = 'hsc-plugin-chevron';
+    chevron.setAttribute('aria-hidden', 'true');
+    summary.append(mark, details, chevron);
+
+    const body = element('div');
+    body.className = 'hsc-plugin-card-body';
+    if (entry.description) body.append(element('p', entry.description));
+    const metadata = element('dl');
+    metadata.append(element('dt', 'Archivo'), element('dd', entry.path));
+    const button = element('button', 'Abrir Markdown');
+    button.type = 'button';
+    body.append(metadata, button);
+    card.append(summary, body);
     button.onclick = async () => {
       try {
         await this.app.serviceManager.contents.get(entry.path, { content: false });
@@ -108,7 +121,7 @@ class CatalogPanel extends Widget {
         this.status.textContent = 'No se pudo abrir el Markdown. Si cambió de carpeta o nombre, agrégalo de nuevo en Edition.';
       }
     };
-    return button;
+    return card;
   }
 }
 

@@ -10,7 +10,7 @@ const CHANGED = 'hsc-plugins:changed';
 const NAME = 'HSC - Plugins';
 const icon = new LabIcon({
   name: 'hsc-plugins:catalog',
-  svgstr: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#e87529" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V8l7 5 7-5v11M5 8l7-4 7 4M12 13v6"/><circle cx="5" cy="19" r="1"/><circle cx="12" cy="19" r="1"/><circle cx="19" cy="19" r="1"/></svg>'
+  svgstr: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor"><g ><path d="m256 512c-68.38 0-132.667-26.629-181.02-74.98-48.351-48.353-74.98-112.64-74.98-181.02s26.629-132.667 74.98-181.02c48.353-48.351 112.64-74.98 181.02-74.98h256v256c0 68.38-26.629 132.667-74.98 181.02-48.353 48.351-112.64 74.98-181.02 74.98zm0-482c-60.367 0-117.12 23.508-159.806 66.194s-66.194 99.439-66.194 159.806 23.508 117.12 66.194 159.806 99.439 66.194 159.806 66.194 117.12-23.508 159.806-66.194 66.194-99.439 66.194-159.806v-226z"/><path d="m256 452c-108.075 0-196-87.925-196-196s87.925-196 196-196h196v196c0 108.075-87.925 196-196 196zm0-362c-91.533 0-166 74.467-166 166s74.467 166 166 166 166-74.467 166-166v-166z"/><path d="m256 392c-74.99 0-136-61.01-136-136s61.01-136 136-136h136v136c0 74.99-61.01 136-136 136zm0-242c-58.448 0-106 47.552-106 106s47.552 106 106 106 106-47.552 106-106v-106z"/><path d="m256 332c-41.906 0-76-34.094-76-76s34.094-76 76-76h76v76c0 41.906-34.094 76-76 76zm0-122c-25.364 0-46 20.636-46 46s20.636 46 46 46 46-20.636 46-46v-46z"/></g></svg>'
 });
 
 type PluginCard = { path: string; title: string; description: string; icon: string; markdown?: string; repoCard?: { variant?: string; language?: string; languageColor?: string; stars?: number; forks?: number; license?: string; topics?: string[]; updatedAt?: string; isArchived?: boolean; isFork?: boolean } };
@@ -153,6 +153,7 @@ class CatalogPanel extends Widget {
       image.alt = '';
       mark.append(image);
     } else {
+      mark.style.color = '#242424';
       icon.element({ container: mark, width: '16px', height: '16px' });
     }
     heading.append(mark, element('strong', entry.title));

@@ -33,6 +33,14 @@ class OpencriptgPanel extends Widget {
   private meta = el('dl', { class: 'ocg-meta' });
   private stats = el('p', { class: 'ocg-stats' });
   private opts: Record<string, HTMLInputElement> = {};
+
+  private envBatch: { type: OcgType; names: string[]; values: string[] } | null = null;
+  private envStatus = el('p', { class: 'ocg-msg', role: 'status' });
+  private envResults = el('div', { class: 'ocg-env-results' });
+  private envRows = el('div');
+  private envType = el('span');
+  private envTree = el('div', { class: 'ocg-env-json' });
+  private envDownload = el('button', { type: 'button', class: 'ocg-btn' }, 'Descargar JSON');
   constructor(private app: JupyterFrontEnd, private cwd: () => string) {
     super();
     this.id = 'hashcod-opencriptg'; this.addClass('ocg-panel');
@@ -46,7 +54,7 @@ class OpencriptgPanel extends Widget {
         el('label', {}, 'Longitud', this.len), el('label', {}, 'Cantidad', this.count)),
       optRow, this.meta,
       el('div', { class: 'ocg-row' }, btn('Generar', () => void this.generate(), 'ocg-btn--primary'), btn('Copiar', () => void this.copy()), btn('Guardar en archivo', () => void this.save()), btn('Registrar como único', () => void this.claim()), btn('Limpiar', () => { this.out.value = ''; })),
-      this.out, this.msg);
+      this.out, this.msg, this.makeEnvSection());
     this.cat.addEventListener('change', () => this.fill()); this.search.addEventListener('input', () => this.fill()); this.type.addEventListener('change', () => this.describe());
     void this.init();
   }
@@ -76,14 +84,144 @@ class OpencriptgPanel extends Widget {
     this.meta.replaceChildren(...(t ? [['Motor', t.engine], ['Entropía', t.entropy], ['Espacio', t.space], ['Estándar', t.std]] : []).flatMap(([k, v]) => [el('dt', {}, k as string), el('dd', {}, (v as string) || '—')]));
     (this.len as HTMLInputElement).disabled = !t || (!t.hasLen && !/^pwd_|^password$|^random_/.test(t.id));
   }
+
+  private makeEnvSection(): HTMLElement {
+    const generate = el('button', { type: 'button', class: 'ocg-btn' }, 'Generar 3 variables');
+    generate.addEventListener('click', () => void this.generateEnv(generate));
+    this.envDownload.addEventListener('click', () => this.downloadEnv());
+    this.envResults.hidden = true;
+    this.envResults.append(
+      el('div', { class: 'ocg-env-card' },
+        el('header', { class: 'ocg-env-bar' }, el('strong', {}, 'Variables de entorno · 3'), this.envType),
+        this.envRows),
+      el('div', { class: 'ocg-env-card' },
+        el('header', { class: 'ocg-env-bar' }, el('strong', {}, 'JSON'), this.envDownload),
+        this.envTree)
+    );
+    return el('section', { class: 'ocg-env', 'aria-label': 'Variables de entorno' },
+      el('div', { class: 'ocg-env-bar' }, el('h3', {}, 'Variables de entorno'), generate), this.envStatus, this.envResults);
+  }
+
+  private async generateEnv(button: HTMLButtonElement): Promise<void> {
+    const type = this.current(), gen = (window as Win).OCG_GEN;
+    if (!type || !gen) {
+      this.setEnvStatus('Elige un tipo de código disponible.', true);
+      return;
+    }
+    button.disabled = true;
+    this.setEnvStatus('Generando tres variables…');
+    try {
+      const values = await this.generateCodes(type, gen, 3);
+      if (this.isDisposed) return;
+      const names = this.envBatch?.names ?? ['OCG_SECRET_1', 'OCG_SECRET_2', 'OCG_SECRET_3'];
+      this.envBatch = { type, names, values };
+      this.envType.textContent = type.label;
+      this.envRows.replaceChildren(...values.map((value, index) => {
+        const name = el('input', { value: names[index], spellcheck: 'false', autocomplete: 'off',
+          'aria-label': 'Nombre de variable ' + (index + 1) });
+        name.addEventListener('input', () => {
+          names[index] = name.value;
+          this.renderEnvJson();
+        });
+        const output = el('pre', {}, '••••••••••••');
+        const reveal = el('button', { type: 'button', class: 'ocg-btn', 'aria-pressed': 'false' }, 'Mostrar');
+        reveal.addEventListener('click', () => {
+          const visible = reveal.getAttribute('aria-pressed') !== 'true';
+          reveal.setAttribute('aria-pressed', String(visible));
+          reveal.textContent = visible ? 'Ocultar' : 'Mostrar';
+          output.textContent = visible ? value : '••••••••••••';
+        });
+        const copy = el('button', { type: 'button', class: 'ocg-btn' }, 'Copiar');
+        copy.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(value);
+            Notification.success('Variable copiada.', { autoClose: 2000 });
+          } catch {
+            this.setEnvStatus('No se pudo copiar la variable. Puedes mostrarla y seleccionarla.', true);
+          }
+        });
+        return el('div', { class: 'ocg-env-row' }, name, el('span', { class: 'ocg-env-badge' }, 'production'),
+          output, el('div', { class: 'ocg-row' }, reveal, copy));
+      }));
+      this.envTree.replaceChildren();
+      this.renderEnvJson();
+      this.envResults.hidden = false;
+    } catch {
+      this.setEnvStatus('No se pudieron generar las tres variables con este tipo de código.', true);
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  private setEnvStatus(message: string, error = false): void {
+    this.envStatus.textContent = message;
+    this.envStatus.classList.toggle('err', error);
+  }
+
+  private envData() {
+    if (!this.envBatch) return null;
+    const { names, type, values } = this.envBatch;
+    const valid = names.map(name => /^[A-Za-z_][A-Za-z0-9_]*$/.test(name)
+      && names.indexOf(name) === names.lastIndexOf(name));
+    this.envRows.querySelectorAll('input').forEach((input, index) =>
+      input.setAttribute('aria-invalid', String(!valid[index])));
+    if (!valid.every(Boolean)) return null;
+    return {
+      environment: 'production',
+      code: type.id,
+      variables: Object.fromEntries(names.map((name, index) => [name, values[index]]))
+    };
+  }
+
+  private renderEnvJson(): void {
+    const data = this.envData();
+    this.envDownload.disabled = !data;
+    const rootOpen = this.envTree.querySelector('details')?.open ?? true;
+    const variablesOpen = this.envTree.querySelector<HTMLDetailsElement>('details details')?.open ?? false;
+    this.envTree.replaceChildren();
+    if (!data) {
+      this.setEnvStatus('Usa nombres únicos que empiecen con una letra o _ y contengan solo letras, números o _.', true);
+      return;
+    }
+    this.setEnvStatus('');
+    const entry = (key: string, value: string) => el('div', { class: 'ocg-env-json-line' },
+      el('span', {}, JSON.stringify(key) + ': '), JSON.stringify(value));
+    const variables = el('details', { class: 'ocg-env-json-line' }, el('summary', {}, '"variables": {3 campos}'),
+      ...Object.entries(data.variables).map(([key, value]) => entry(key, value)));
+    variables.open = variablesOpen;
+    const root = el('details', {}, el('summary', {}, '"response": {3 campos}'),
+      entry('environment', data.environment), entry('code', data.code), variables);
+    root.open = rootOpen;
+    this.envTree.append(root);
+  }
+
+  private downloadEnv(): void {
+    const data = this.envData();
+    if (!data) return;
+    const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' }));
+    const link = el('a', { href: url, download: 'opencriptg-env.json' });
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  private async generateCodes(type: OcgType, gen: NonNullable<Win['OCG_GEN']>, count: number): Promise<string[]> {
+    const len = Math.max(4, Math.min(4096, parseInt(this.len.value, 10) || 32));
+    const opts = Object.fromEntries(Object.entries(this.opts).map(([key, input]) => [key, input.checked]));
+    const codes: string[] = [];
+    for (let index = 0; index < count; index++) {
+      codes.push(String(await gen.generate(type.id, len, opts)));
+    }
+    return codes;
+  }
+
   async generate(): Promise<string[]> {
     const t = this.current(), gen = (window as Win).OCG_GEN;
     if (!t || !gen) { this.say('Elige un tipo (o espera a que cargue el inventario).', 'err'); return []; }
-    const len = Math.max(4, Math.min(4096, parseInt((this.len as HTMLInputElement).value, 10) || 32)), n = Math.max(1, Math.min(500, parseInt((this.count as HTMLInputElement).value, 10) || 1));
-    const opts = Object.fromEntries(Object.entries(this.opts).map(([k, c]) => [k, c.checked]));
+    const n = Math.max(1, Math.min(500, parseInt(this.count.value, 10) || 1));
     try {
-      const codes: string[] = [];
-      for (let i = 0; i < n; i++) codes.push(String(await gen.generate(t.id, len, opts)));
+      const codes = await this.generateCodes(t, gen, n);
       this.out.value = codes.join('\n'); this.say(`${n} código(s) generado(s): ${t.label}`, 'ok'); return codes;
     } catch (e) { this.say(`Error al generar: ${(e as Error).message ?? e}`, 'err'); return []; }
   }

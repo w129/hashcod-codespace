@@ -255,6 +255,12 @@ if ($bootstrapSyncPath === '/api/code-access') {
     exit;
 }
 
+// This endpoint authorizes only Crystalsin and uses its own signed challenge.
+if ($bootstrapSyncPath === '/api/crystalsin-access') {
+    require __DIR__ . '/crystalsin-access.php';
+    exit;
+}
+
 // Optional strict mode: when enabled, every state-changing same-origin request
 // must carry a short-lived permit minted by an ML-DSA-87-signed action receipt.
 pqaRequirePermitForMutation($bootstrapSyncPath);

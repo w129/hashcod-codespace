@@ -13,7 +13,7 @@ const icon = new LabIcon({
   svgstr: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#258353" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h6l2 2h10v11H3zM8 14l4-2 4 2v2l-4 2-4-2zM12 14v4"/></svg>'
 });
 
-type Plugin = { path: string; title: string; description: string; icon: string; markdown?: string };
+type Plugin = { path: string; title: string; description: string; icon: string; markdown?: string; repoCard?: { variant?: string; language?: string; languageColor?: string; stars?: number; forks?: number; license?: string; topics?: string[]; updatedAt?: string; isArchived?: boolean; isFork?: boolean } };
 
 async function catalog<T>(mode: IDBTransactionMode, run: (store: IDBObjectStore) => IDBRequest<T>): Promise<T> {
   const db = await new Promise<IDBDatabase>((resolve, reject) => {
@@ -96,7 +96,36 @@ export function addJupyterSvr(app: JupyterFrontEnd, browser: IDefaultFileBrowser
       const refresh = element('button', 'Actualizar lista de Markdown');
       const save = element('button', 'Guardar en Use');
       const remove = element('button', 'Quitar del catálogo');
-      const controls = [refresh, save, remove, files, published, upload];
+      const title = element('input');
+      title.maxLength = 120;
+      const descriptionInput = element('textarea');
+      descriptionInput.maxLength = 1000;
+      const variant = element('select');
+      variant.append(new Option('Default','default'), new Option('Outline','outline'));
+      const isArchived = element('input');
+      const isFork = element('input');
+      isArchived.type = isFork.type = 'checkbox';
+      const fields = {
+        language: element('input'),
+        languageColor: element('input'),
+        stars: element('input'),
+        forks: element('input'),
+        license: element('input'),
+        topics: element('input'),
+        updatedAt: element('input')
+      };
+      fields.stars.type = fields.forks.type = 'number';
+      fields.stars.min = fields.forks.min = '0';
+      fields.updatedAt.type = 'date';
+      fields.languageColor.placeholder = '#3178c6';
+      function label(text: string, control: HTMLElement) {
+        const wrapper = element('label', text + ' ');
+        wrapper.append(control);
+        return wrapper;
+      }
+      const edit = element('button', 'Editar ficha');
+      edit.type = 'button';
+      const controls = [refresh, save, remove, files, published, upload, title, descriptionInput, variant, isArchived, isFork, edit, ...Object.values(fields)];
       let busy = false;
       let replacing = '';
       const replacement = element('p');
@@ -104,10 +133,30 @@ export function addJupyterSvr(app: JupyterFrontEnd, browser: IDefaultFileBrowser
       cancelReplacement.type = 'button';
       cancelReplacement.hidden = true;
       selectReplacement = path => {
+        title.value = descriptionInput.value = upload.value = '';
+        variant.value = 'default';
+        isArchived.checked = isFork.checked = false;
+        for (const field of Object.values(fields)) field.value = '';
         replacing = path;
         replacement.textContent = path ? 'Selecciona el Markdown que reemplazará a ' + path + '.' : '';
         cancelReplacement.hidden = !path;
-        save.textContent = path ? 'Vincular archivo' : 'Guardar en Use';
+        save.textContent = 'Guardar en Use';
+        if (!path) return;
+        files.value = path;
+        void perform(async () => {
+          const entry = await catalog<Plugin | undefined>('readonly', store => store.get(path));
+          if (!entry || replacing !== path) return;
+          title.value = entry.title;
+          descriptionInput.value = entry.description;
+          const data = entry.repoCard;
+          variant.value = data?.variant || 'default';
+          isArchived.checked = !!data?.isArchived;
+          isFork.checked = !!data?.isFork;
+          for (const key of Object.keys(fields) as Array<keyof typeof fields>) {
+            const value = data?.[key];
+            fields[key].value = Array.isArray(value) ? value.join(', ') : String(value ?? '');
+          }
+        });
       };
       cancelReplacement.onclick = () => selectReplacement('');
       for (const button of [refresh, save, remove]) {
@@ -154,11 +203,20 @@ export function addJupyterSvr(app: JupyterFrontEnd, browser: IDefaultFileBrowser
 
       refresh.onclick = () => void perform(async () => { await browser.model.refresh(); syncFiles(); });
       files.onchange = () => { save.disabled = !files.value; upload.value = ''; };
+      edit.onclick = () => { if (published.value) selectReplacement(published.value); };
       published.onchange = () => { remove.disabled = !published.value; };
       save.onclick = () => void perform(async () => {
         const previousPath = replacing;
         const image = upload.files?.[0];
         const source = await contents.get(files.value, { content: true, format: 'text' });
+        for (const field of [fields.stars, fields.forks]) {
+          if (field.value && (!Number.isSafeInteger(Number(field.value)) || Number(field.value) < 0)) {
+            throw new Error('Estrellas y forks deben ser enteros no negativos.');
+          }
+        }
+        if (fields.languageColor.value && !/^#[0-9a-f]{6}$/i.test(fields.languageColor.value.trim())) {
+          throw new Error('Usa un color hexadecimal como #3178c6.');
+        }
         if (source.type !== 'file' || !/\.(md|markdown)$/i.test(source.name) || typeof source.content !== 'string') {
           throw new Error('Selecciona un archivo Markdown de Jupyter MFA.');
         }
@@ -169,9 +227,17 @@ export function addJupyterSvr(app: JupyterFrontEnd, browser: IDefaultFileBrowser
         const description = source.content.split(/\r?\n/).find(line => line.trim() && !/^[#`~>]/.test(line.trim()));
         await catalog('readwrite', store => {
           const entry = {
-            path: source.path, title: (heading || source.name).slice(0, 120),
-            description: (description || '').trim().slice(0, 190),
-            icon: iconData, markdown: source.content
+            path: source.path, title: (title.value.trim() || heading || source.name).slice(0, 120),
+            description: (descriptionInput.value.trim() || (previousPath ? '' : (description || '').trim())).slice(0, 1000),
+            icon: iconData, markdown: source.content,
+            repoCard: {
+              variant: variant.value, isArchived: isArchived.checked, isFork: isFork.checked,
+              language: fields.language.value.trim(), languageColor: fields.languageColor.value.trim(),
+              license: fields.license.value.trim(), updatedAt: fields.updatedAt.value,
+              stars: fields.stars.value === '' ? undefined : Number(fields.stars.value),
+              forks: fields.forks.value === '' ? undefined : Number(fields.forks.value),
+              topics: [...new Set(fields.topics.value.split(',').map(value => value.trim()).filter(Boolean))]
+            }
           };
           if (previousPath && previousPath !== source.path) {
             store.delete(previousPath);
@@ -197,7 +263,11 @@ export function addJupyterSvr(app: JupyterFrontEnd, browser: IDefaultFileBrowser
       const iconLabel = element('label', 'Icono del plugin (PNG o WebP, opcional) ');
       iconLabel.append(upload);
       widget.node.append(heading, element('p', 'Elige un Markdown existente en la carpeta abierta en el explorador de Jupyter MFA.'),
-        location, replacement, cancelReplacement, files, iconLabel, actions, element('h3', 'Plugins publicados'), published, remove, status);
+        location, replacement, cancelReplacement, files, iconLabel,
+        label('Título', title), label('Descripción', descriptionInput), label('Variante', variant),
+        label('Lenguaje', fields.language), label('Color del lenguaje', fields.languageColor), label('Estrellas', fields.stars), label('Forks', fields.forks), label('Licencia', fields.license), label('Temas (separados por comas)', fields.topics), label('Fecha de actualización', fields.updatedAt),
+        label('Archived', isArchived), label('Fork', isFork), actions,
+        element('h3', 'Plugins publicados'), published, edit, remove, status);
       panel = new MainAreaWidget({ content: widget });
       panel.id = OPEN;
       panel.title.label = 'Jupyter SVR · Edition';

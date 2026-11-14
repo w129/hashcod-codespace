@@ -46,7 +46,7 @@ if ($method === 'GET') crystalsinReply(['authorized' => false]);
 if (!preg_match('#^application/json(?:;|$)#i', (string)($_SERVER['CONTENT_TYPE'] ?? ''))) {
     crystalsinReply(['error' => 'La clave debe enviarse como JSON.'], 415);
 }
-$raw = (string)file_get_contents('php://input', false, null, 32769);
+$raw = (string)file_get_contents('php://input', false, null, 0, 32769);
 if (strlen($raw) > 32768) crystalsinReply(['error' => 'Solicitud demasiado grande.'], 413);
 $body = json_decode($raw, true);
 $key = $body['key'] ?? null;

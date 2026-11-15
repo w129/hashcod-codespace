@@ -1,4 +1,6 @@
 import type { JupyterFrontEnd } from '@jupyterlab/application';
+import { PageConfig } from '@jupyterlab/coreutils';
+import { jupyterWorkspace } from './account-drive';
 import { MainAreaWidget } from '@jupyterlab/apputils';
 import type { IDefaultFileBrowser } from '@jupyterlab/filebrowser';
 import { LabIcon } from '@jupyterlab/ui-components';
@@ -14,7 +16,7 @@ const icon = new LabIcon({
   svgstr: '<svg viewBox="0 0 512 512" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="m512 256c0-140.61-115.39-256-256-256-41.792 0-82.619 11.704-119.262 31.143-29.39-26.871-75.048-26.322-103.482 2.113-28.42 28.433-28.967 74.094-2.111 103.482-19.439 36.641-31.145 77.47-31.145 119.262 0 140.61 115.39 256 256 256 41.792 0 82.619-11.708 119.262-31.145 30.62 28.001 75.917 25.452 103.482-2.111 28.42-28.433 28.967-74.09 2.111-103.48 19.439-36.643 31.145-77.472 31.145-119.264zm-482 0c0-35.466 9.806-70.109 25.699-101.464 30.253 13.509 62.744 5.672 83.626-15.211 22.588-22.588 27.523-56.056 15.211-83.626 31.355-15.893 65.998-25.699 101.464-25.699 124.072 0 226 101.928 226 226 0 35.466-9.806 70.109-25.699 101.464-27.563-12.31-61.029-7.386-83.626 15.211-22.588 22.588-27.523 56.056-15.211 83.626-31.355 15.893-65.998 25.699-101.464 25.699-124.072 0-226-101.928-226-226z"/><circle cx="256" cy="256" r="45"/><path d="m256 121c-74.443 0-135 60.557-135 135s60.557 135 135 135 135-60.557 135-135-60.557-135-135-135zm0 210c-41.353 0-75-33.647-75-75s33.647-75 75-75 75 33.647 75 75-33.647 75-75 75z"/></svg>'
 });
 
-type Plugin = { path: string; title: string; description: string; icon: string; markdown?: string; repoCard?: { variant?: string; language?: string; languageColor?: string; stars?: number; forks?: number; license?: string; topics?: string[]; updatedAt?: string; isArchived?: boolean; isFork?: boolean } };
+type Plugin = { path: string; sourcePath?: string; editable?: boolean; shared?: boolean; title: string; description: string; icon: string; markdown?: string; repoCard?: { variant?: string; language?: string; languageColor?: string; stars?: number; forks?: number; license?: string; topics?: string[]; updatedAt?: string; isArchived?: boolean; isFork?: boolean } };
 
 async function catalog<T>(mode: IDBTransactionMode, run: (store: IDBObjectStore) => IDBRequest<T>): Promise<T> {
   const db = await new Promise<IDBDatabase>((resolve, reject) => {
@@ -33,6 +35,47 @@ async function catalog<T>(mode: IDBTransactionMode, run: (store: IDBObjectStore)
   } finally {
     db.close();
   }
+}
+
+async function sharedCatalog(workspace: string, body?: object): Promise<{ plugins?: Plugin[] }> {
+  const url = PageConfig.getBaseUrl().replace(/\/$/, '') + '/api/plugin-catalog';
+  const response = await fetch(url, {
+    method: body ? 'POST' : 'GET', credentials: 'same-origin', cache: 'no-store',
+    headers: { 'X-Hashcod-Jupyter-Workspace': workspace, ...(body ? { 'Content-Type': 'application/json' } : {}) },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  const result = await response.json().catch(() => null);
+  if (!response.ok || !result) throw new Error(result?.error || 'No se pudo acceder al catálogo compartido.');
+  return result;
+}
+
+async function listPlugins(): Promise<Plugin[]> {
+  const session = await jupyterWorkspace();
+  if (session.mode === 'desktop') return catalog<Plugin[]>('readonly', store => store.getAll());
+  const result = await sharedCatalog(session.workspace);
+  if (!Array.isArray(result.plugins)) throw new Error('El catálogo compartido no respondió.');
+  return result.plugins;
+}
+
+async function savePlugin(entry: Plugin, previous: string): Promise<void> {
+  const session = await jupyterWorkspace();
+  if (session.mode === 'account') {
+    await sharedCatalog(session.workspace, { action: 'put', id: previous, entry: { ...entry, sourcePath: entry.path } });
+    return;
+  }
+  await catalog('readwrite', store => {
+    if (previous && previous !== entry.path) {
+      store.delete(previous);
+      return store.add(entry);
+    }
+    return store.put(entry);
+  });
+}
+
+async function removePlugin(path: string): Promise<void> {
+  const session = await jupyterWorkspace();
+  if (session.mode === 'desktop') await catalog('readwrite', store => store.delete(path));
+  else await sharedCatalog(session.workspace, { action: 'remove', id: path });
 }
 
 function element<K extends keyof HTMLElementTagNameMap>(tag: K, text = '') {
@@ -60,7 +103,7 @@ async function readIcon(file: File): Promise<string> {
 export function addJupyterSvr(app: JupyterFrontEnd, browser: IDefaultFileBrowser): string {
   let panel: MainAreaWidget<Widget> | undefined;
   let selectReplacement: (path: string) => void;
-  app.commands.addCommand(LIST, { execute: () => catalog<Plugin[]>('readonly', store => store.getAll()) });
+  app.commands.addCommand(LIST, { execute: listPlugins });
   app.commands.addCommand(RELINK, {
     execute: async args => {
       const authorized = await app.commands.execute(OPEN);
@@ -128,6 +171,7 @@ export function addJupyterSvr(app: JupyterFrontEnd, browser: IDefaultFileBrowser
       edit.type = 'button';
       const controls = [refresh, save, remove, files, published, upload, title, descriptionInput, variant, isArchived, isFork, edit, ...Object.values(fields)];
       let busy = false;
+      let ownPlugins: Plugin[] = [];
       let replacing = '';
       const replacement = element('p');
       const cancelReplacement = element('button', 'Cancelar cambio de archivo');
@@ -139,13 +183,13 @@ export function addJupyterSvr(app: JupyterFrontEnd, browser: IDefaultFileBrowser
         isArchived.checked = isFork.checked = false;
         for (const field of Object.values(fields)) field.value = '';
         replacing = path;
-        replacement.textContent = path ? 'Selecciona el Markdown que reemplazará a ' + path + '.' : '';
+        const entry = ownPlugins.find(plugin => plugin.path === path);
+        replacement.textContent = entry ? 'Editando: ' + entry.title : '';
         cancelReplacement.hidden = !path;
         save.textContent = 'Guardar en Use';
         if (!path) return;
-        files.value = path;
+        files.value = entry?.sourcePath || path;
         void perform(async () => {
-          const entry = await catalog<Plugin | undefined>('readonly', store => store.get(path));
           if (!entry || replacing !== path) return;
           title.value = entry.title;
           descriptionInput.value = entry.description;
@@ -197,9 +241,9 @@ export function addJupyterSvr(app: JupyterFrontEnd, browser: IDefaultFileBrowser
       }
 
       async function loadPublished() {
-        const plugins = await catalog<Plugin[]>('readonly', store => store.getAll());
+        ownPlugins = (await listPlugins()).filter(plugin => plugin.editable !== false);
         published.replaceChildren(new Option('Selecciona un plugin publicado', ''));
-        for (const plugin of plugins) published.append(new Option(plugin.title, plugin.path));
+        for (const plugin of ownPlugins) published.append(new Option(plugin.title, plugin.path));
       }
 
       refresh.onclick = () => void perform(async () => { await browser.model.refresh(); syncFiles(); });
@@ -221,13 +265,12 @@ export function addJupyterSvr(app: JupyterFrontEnd, browser: IDefaultFileBrowser
         if (source.type !== 'file' || !/\.(md|markdown)$/i.test(source.name) || typeof source.content !== 'string') {
           throw new Error('Selecciona un archivo Markdown de Jupyter MFA.');
         }
-        const existing = await catalog<Plugin | undefined>('readonly', store => store.get(previousPath || source.path));
+        const existing = ownPlugins.find(plugin => previousPath ? plugin.path === previousPath : (plugin.sourcePath || plugin.path) === source.path);
         if (previousPath && !existing) throw new Error('La ficha original ya no está en el catálogo.');
         const iconData = image ? await readIcon(image) : existing?.icon || "";
         const heading = source.content.match(/^#\s+([^\r\n]+)$/m)?.[1]?.trim();
         const description = source.content.split(/\r?\n/).find(line => line.trim() && !/^[#`~>]/.test(line.trim()));
-        await catalog('readwrite', store => {
-          const entry = {
+        const entry = {
             path: source.path, title: (title.value.trim() || heading || source.name).slice(0, 120),
             description: (descriptionInput.value.trim() || (previousPath ? '' : (description || '').trim())).slice(0, 1000),
             icon: iconData, markdown: source.content,
@@ -240,12 +283,7 @@ export function addJupyterSvr(app: JupyterFrontEnd, browser: IDefaultFileBrowser
               topics: [...new Set(fields.topics.value.split(',').map(value => value.trim()).filter(Boolean))]
             }
           };
-          if (previousPath && previousPath !== source.path) {
-            store.delete(previousPath);
-            return store.add(entry);
-          }
-          return store.put(entry);
-        });
+        await savePlugin(entry, previousPath || existing?.path || '');
         if (replacing === previousPath) selectReplacement('');
         upload.value = '';
         window.dispatchEvent(new Event(CHANGED));
@@ -253,7 +291,7 @@ export function addJupyterSvr(app: JupyterFrontEnd, browser: IDefaultFileBrowser
         status.textContent = 'Plugin disponible en Use.';
       });
       remove.onclick = () => void perform(async () => {
-        await catalog('readwrite', store => store.delete(published.value));
+        await removePlugin(published.value);
         window.dispatchEvent(new Event(CHANGED));
         await loadPublished();
         status.textContent = 'Ficha retirada. El Markdown sigue en Jupyter.';
@@ -263,12 +301,12 @@ export function addJupyterSvr(app: JupyterFrontEnd, browser: IDefaultFileBrowser
       actions.append(refresh, save);
       const iconLabel = element('label', 'Icono del plugin (PNG o WebP, opcional) ');
       iconLabel.append(upload);
-      widget.node.append(heading, element('p', 'Elige un Markdown existente en la carpeta abierta en el explorador de Jupyter MFA.'),
+      widget.node.append(heading, element('p', 'Elige un Markdown de la carpeta abierta. En la versión web, Guardar en Use comparte esa copia con todas las cuentas de Jupyter MFA.'),
         location, replacement, cancelReplacement, files, iconLabel,
         label('Título', title), label('Descripción', descriptionInput), label('Variante', variant),
         label('Lenguaje', fields.language), label('Color del lenguaje', fields.languageColor), label('Estrellas', fields.stars), label('Forks', fields.forks), label('Licencia', fields.license), label('Temas (separados por comas)', fields.topics), label('Fecha de actualización', fields.updatedAt),
         label('Archived', isArchived), label('Fork', isFork), actions,
-        element('h3', 'Plugins publicados'), published, edit, remove, status);
+        element('h3', 'Tus plugins publicados'), published, edit, remove, status);
       panel = new MainAreaWidget({ content: widget });
       panel.id = OPEN;
       panel.title.label = 'Crystalsin';

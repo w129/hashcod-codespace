@@ -494,6 +494,14 @@ function constanciaHandleApi($uri): bool {
         return true;
     }
 
+    if ($path === 'hsc/network/replica') {
+        require_once __DIR__ . '/constancia-hsc-network.php';
+        if ($method !== 'GET') { constanciaJson(['ok' => false, 'error' => 'Método no permitido.'], 405); return true; }
+        if (!constanciaHscReplicaAuthorized()) { constanciaJson(['ok' => false, 'error' => 'Acceso de réplica no autorizado.'], 403); return true; }
+        constanciaHscNetworkSendSnapshot();
+        return true;
+    }
+
     // ----- everything else (sealing, fabrication, list, revoke, assign) exists only in the admin dashboard
     require_once __DIR__ . '/admin-device.php';
     if (!adminCredentialAuthorized()) { constanciaJson(['ok' => false, 'code' => 'admin_required', 'error' => 'El sellado de constancias solo está disponible en el panel de administración.'], 403); return true; }
@@ -522,6 +530,13 @@ function constanciaHandleApi($uri): bool {
         constanciaAnchorLater();
         constanciaMirrorLater($number);
         constanciaJson(['ok' => true, 'ownership' => $ownership], 201);
+        return true;
+    }
+
+    if ($path === 'hsc/network/snapshot') {
+        require_once __DIR__ . '/constancia-hsc-network.php';
+        if ($method !== 'GET') { constanciaJson(['ok' => false, 'error' => 'Método no permitido.'], 405); return true; }
+        constanciaHscNetworkSendSnapshot();
         return true;
     }
 

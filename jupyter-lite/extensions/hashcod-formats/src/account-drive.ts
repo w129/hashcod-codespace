@@ -60,6 +60,13 @@ class AccountStorage {
   }
 }
 
+let workspaceSession: Promise<Bootstrap> | undefined;
+
+export function jupyterWorkspace(): Promise<Bootstrap> {
+  if (!workspaceSession) return Promise.reject(new Error('El espacio de Jupyter MFA aún no está listo.'));
+  return workspaceSession;
+}
+
 const accountDrive = {
   id: '@hashcod/jupyter-formats:account-drive',
   autoStart: true,
@@ -67,7 +74,7 @@ const accountDrive = {
   activate: (): Contents.IDrive => {
     const baseUrl = PageConfig.getBaseUrl();
     const url = baseUrl.replace(/\/$/, '') + '/api/account-storage';
-    const bootstrap = fetch(url, { credentials: 'same-origin', cache: 'no-store' })
+    const bootstrap = workspaceSession = fetch(url, { credentials: 'same-origin', cache: 'no-store' })
       .then(readResponse<Bootstrap>);
     // The app can still start if storage is unavailable. Each file operation
     // surfaces the error and never falls back to origin-wide browser storage.

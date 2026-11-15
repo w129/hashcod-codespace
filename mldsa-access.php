@@ -340,7 +340,7 @@ function mldsaGateHtml(string $base='/', bool $entryIntro=false): string {
       $period = platformPeriodData();
       if (platformPeriodExpired()) $bodyAttr .= ' data-hashcod-period-expired="1"';
       elseif (platformPeriodActive()) {
-        $bodyAttr .= ' data-hashcod-period-days="'.(int)$period['days'].'" data-hashcod-period-expires-at="'.(int)$period['expiresAt'].'" data-hashcod-period-now="'.time().'" data-hashcod-pro-expires-at="'.(platformProActive() ? (int)$period['proExpiresAt'] : 0).'" data-hashcod-trial-active="'.(platformTrialActive() ? '1' : '0').'"';
+        $bodyAttr .= ' data-hashcod-period-days="'.(int)$period['days'].'" data-hashcod-period-expires-at="'.(int)$period['expiresAt'].'" data-hashcod-period-now="'.time().'" data-hashcod-pro-expires-at="'.(platformProEnds() ?? 0).'" data-hashcod-trial-active="'.(platformTrialActive() ? '1' : '0').'"';
         require_once __DIR__.'/account-addons-lib.php';
         $bodyAttr .= ' data-hashcod-addons="'.htmlspecialchars(implode(',', accountAddonsActive()),ENT_QUOTES,'UTF-8').'"';   // tools sold apart that this account was assigned
       } else $bodyAttr .= ' data-hashcod-period-required="1"';

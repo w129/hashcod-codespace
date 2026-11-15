@@ -13,7 +13,7 @@ const ACCOUNT_PRO_CACHE_SECONDS = 60;
 /** The active grant of a GoTrue user object, or null (absent, malformed or expired). Pure. */
 function accountProFromUser(array $user, int $now): ?array {
     $pro = $user['app_metadata']['hashcod_pro'] ?? null;
-    if (!is_array($pro) || !is_int($pro['until'] ?? null) || $pro['until'] <= $now) return null;
+    if (!is_array($pro) || ($pro['plan'] ?? null) === 'guest' || !is_int($pro['until'] ?? null) || $pro['until'] <= $now) return null;
     return ['until' => $pro['until'], 'plan' => is_string($pro['plan'] ?? null) ? substr($pro['plan'], 0, 16) : 'custom'];
 }
 

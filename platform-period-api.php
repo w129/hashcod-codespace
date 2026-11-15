@@ -33,10 +33,32 @@ if ($method === 'POST' && !$freeEntry && !$redeem) {
     if (strlen($forward['code']) > 256) hcsJson(['ok' => false, 'error' => 'Clave de renovación incorrecta.'], 400);
     if (!$forward['token']) hcsJson(['ok' => false, 'error' => 'Recarga la ventana antes de seleccionar el plazo.'], 409);
 }
+$workspace = $_SERVER['HTTP_X_HASHCOD_JUPYTER_WORKSPACE'] ?? null;
+$jupyterSubmission = $method === 'GET' && $workspace !== null;
+if ($jupyterSubmission) {
+    $session = hashcodAuthSession();
+    if (!$session || !empty($session['guestUntil']) || !hash_equals(hash('sha256', 'jupyter-account:' . $session['uid']), (string)$workspace)) {
+        hcsJson(['ok' => false, 'error' => 'La cuenta cambió. Recarga Jupyter MFA antes de continuar.'], 409);
+    }
+}
 $response = hcsCall($method === 'GET' || $redeem ? 'period.status' : ($freeEntry ? 'period.free' : 'period.accept'), $forward);
 $data = json_decode($response['raw'], true);
 if (!is_array($data)) hcsJson(['ok' => false, 'error' => 'No se pudo verificar el plazo.'], 503);
 if (empty($data['ok'])) hcsJson(['ok' => false, 'error' => $data['error'] ?? 'No se pudo verificar el plazo.'], $response['status']);
+// Jupyter submissions use Files, whose cloud period must be live even when
+// the signed platform cookie keeps an already-entered session open.
+if ($jupyterSubmission) {
+    if (($data['state'] ?? '') === 'expired' && $forward['token'] !== '' && ($data['token'] ?? null) === $forward['token']) {
+        policyConsentGuard();
+        $renewal = hcsCall('period.free', ['token' => $forward['token']]);
+        $renewed = json_decode($renewal['raw'], true);
+        if (!is_array($renewed) || empty($renewed['ok']) || ($renewed['state'] ?? '') !== 'active'
+            || ($renewed['token'] ?? null) !== $forward['token']) {
+            hcsJson(['ok' => false, 'error' => 'No se pudo actualizar la sesión de Files. Intenta de nuevo.'], 503);
+        }
+        $data = $renewed;
+    }
+}
 if (!in_array($data['state'] ?? '', ['choose', 'active', 'expired'], true) || !is_string($data['token'] ?? null) || !preg_match('/^[a-f0-9-]{36}\.[a-f0-9]{64}$/D', $data['token'])
     || !is_int($data['serverNow'] ?? null) || ($data['state'] !== 'choose' && (!in_array($data['days'] ?? null, [10, 20, 30, 60], true) || !is_int($data['expiresAt'] ?? null)))) hcsJson(['ok' => false, 'error' => 'No se pudo verificar el plazo.'], 503);
 // Missing/malformed entitlement data is not a confirmed free subscription.

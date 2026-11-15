@@ -137,12 +137,16 @@ export function registerWorkspaceTokenization(app: JupyterFrontEnd): void {
       const digits = phone.replace(/\D/g, '');
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !/^\+?[\d ()-]+$/.test(phone)
         || digits.length < 7 || digits.length > 15) throw new Error('Introduce un correo y un teléfono válidos.');
+      const planResponse = await fetch('/api/platform-period', {
+        credentials: 'same-origin',
+        cache: 'no-store',
+        headers: { 'X-Hashcod-Jupyter-Workspace': workspace }
+      });
+      const plan = await planResponse.json().catch(() => null);
+      if (!planResponse.ok || plan?.subscription?.tier !== 'pro') {
+        throw new Error(plan?.error || 'Las solicitudes de tokenización requieren Hashcod Pro.');
+      }
       if (!pending) {
-        const planResponse = await fetch('/api/platform-period', { credentials: 'same-origin', cache: 'no-store' });
-        const plan = await planResponse.json().catch(() => null);
-        if (!planResponse.ok || plan?.subscription?.tier !== 'pro') {
-          throw new Error(plan?.error || 'Las solicitudes de tokenización requieren Hashcod Pro.');
-        }
         const blob = await archive(contents, files);
         const { code } = await post('/api/hashcod-file-code', workspace, { action: 'issue' });
         if (typeof code !== 'string' || !code) throw new Error('No se recibió el código del archivo.');

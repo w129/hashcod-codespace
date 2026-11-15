@@ -56,6 +56,6 @@ export async function accessPeriod(action: string, body: any, request?: Request)
   }
   // The free month starts counting the first time a live session is seen (new entries and sessions that already existed).
   if (row && Number(row.expires_at) > now) await startTrial(id, request);
-  return json({ ok: true, token, reference: id, subscription: { ...await subscriptionStatus(id), trial: await trialStatus(id) }, state: !row ? 'choose' : Number(row.expires_at) <= now ? 'expired' : 'active',
+  return json({ ok: true, token, reference: id, subscription: { ...subscriptionStatus(), trial: await trialStatus(id) }, state: !row ? 'choose' : Number(row.expires_at) <= now ? 'expired' : 'active',
     days: row ? Number(row.days) : null, expiresAt: row ? Number(row.expires_at) : null, serverNow: now });
 }

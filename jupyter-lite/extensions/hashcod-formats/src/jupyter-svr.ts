@@ -4,7 +4,6 @@ import type { IDefaultFileBrowser } from '@jupyterlab/filebrowser';
 import { LabIcon } from '@jupyterlab/ui-components';
 import { Widget } from '@lumino/widgets';
 
-import { requireCrystalsinAccess, unlockCrystalsin } from './crystalsin-gate';
 
 const OPEN = 'hashcod-formats:jupyter-svr';
 const LIST = 'hsc-plugins:list';
@@ -59,7 +58,6 @@ async function readIcon(file: File): Promise<string> {
 }
 
 export function addJupyterSvr(app: JupyterFrontEnd, browser: IDefaultFileBrowser): string {
-  let opening: Promise<boolean> | undefined;
   let panel: MainAreaWidget<Widget> | undefined;
   let selectReplacement: (path: string) => void;
   app.commands.addCommand(LIST, { execute: () => catalog<Plugin[]>('readonly', store => store.getAll()) });
@@ -74,8 +72,6 @@ export function addJupyterSvr(app: JupyterFrontEnd, browser: IDefaultFileBrowser
     caption: 'Edita el catálogo de HSC - Plugins',
     icon,
     execute: async () => {
-      opening ??= unlockCrystalsin().finally(() => { opening = undefined; });
-      if (!(await opening)) return false;
       if (panel && !panel.isDisposed) {
         app.shell.activateById(panel.id);
         return true;
@@ -211,7 +207,6 @@ export function addJupyterSvr(app: JupyterFrontEnd, browser: IDefaultFileBrowser
       edit.onclick = () => { if (published.value) selectReplacement(published.value); };
       published.onchange = () => { remove.disabled = !published.value; };
       save.onclick = () => void perform(async () => {
-        await requireCrystalsinAccess();
         const previousPath = replacing;
         const image = upload.files?.[0];
         const source = await contents.get(files.value, { content: true, format: 'text' });
@@ -258,7 +253,6 @@ export function addJupyterSvr(app: JupyterFrontEnd, browser: IDefaultFileBrowser
         status.textContent = 'Plugin disponible en Use.';
       });
       remove.onclick = () => void perform(async () => {
-        await requireCrystalsinAccess();
         await catalog('readwrite', store => store.delete(published.value));
         window.dispatchEvent(new Event(CHANGED));
         await loadPublished();

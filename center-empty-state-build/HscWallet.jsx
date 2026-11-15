@@ -74,5 +74,10 @@ export default function HscWallet() {
     {address && <dl className="hst-result"><dt>Dirección pública de la billetera local</dt><dd className="hst-mono" style={{ overflowWrap: 'anywhere' }}>{address}</dd></dl>}
     <HscOwnership wallet={wallet} />
     <HscCoin wallet={wallet} />
+    <section aria-label="Nodos de verificación HSC">
+      <h3 className="hst-h">Nodos de verificación HSC</h3>
+      <p className="htk-muted">Exporta el historial firmado de la moneda para verificarlo en un nodo independiente.</p>
+      <a className="htk-button" href="/api/constancia/hsc/network/snapshot" download="hsc-snapshot.json">Descargar réplica firmada</a>
+    </section>
   </section>;
 }

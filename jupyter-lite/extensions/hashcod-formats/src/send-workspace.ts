@@ -164,7 +164,7 @@ export function registerWorkspaceTokenization(app: JupyterFrontEnd): void {
           entry.ticket = prepared.ticket;
           entry.uploadUrl = prepared.uploadUrl;
         }
-        await post(endpoint + 'relay', workspace, entry.blob, { 'X-Upload-Url': entry.uploadUrl, 'X-Upload-Type': zipType });
+        await post(endpoint + 'relay', workspace, entry.blob, { 'X-Upload-Url': entry.uploadUrl!, 'X-Upload-Type': zipType });
         entry.transferred = true;
       }
       if (entry.ticket) {
@@ -175,8 +175,10 @@ export function registerWorkspaceTokenization(app: JupyterFrontEnd): void {
       const result = await post('/api/hashcod-tokenization', workspace, {
         action: 'submit', id: entry.id, code: entry.code, email, phone
       });
+      const reference = result.request?.id;
+      if (typeof reference !== 'string' || !reference) throw new Error('El servicio no devolvió una referencia.');
       pending = undefined;
-      Notification.success('Solicitud enviada. Referencia: ' + String(result.request?.id ?? 'confirmada'), { autoClose: false });
+      Notification.success('Solicitud enviada. Referencia: ' + reference, { autoClose: false });
     } catch (error) {
       Notification.error(error instanceof Error ? error.message : 'No se pudo enviar la tablilla.', { autoClose: false });
     } finally {

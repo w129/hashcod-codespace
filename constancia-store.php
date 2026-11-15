@@ -107,6 +107,8 @@ function constanciaAutoKeypair(): ?string {
 
 /* ---------- certificate mirror ---------- */
 
+const CONSTANCIA_MIRROR_LEDGER_ONLY = 'ledger-only';
+
 function constanciaPendingPath(): string { return constanciaDataDir() . '/mirror-pending.json'; }
 
 function constanciaPendingList(): array {
@@ -136,6 +138,7 @@ function constanciaMirrorCertificate(PDO $pdo, string $number): bool {
     if (!constanciaMirrorReady()) return false;
     $ok = true;
     foreach ($pending as $n) {
+        if ($n === CONSTANCIA_MIRROR_LEDGER_ONLY) continue;
         $st = $pdo->prepare('SELECT * FROM constancias WHERE number = ?');
         $st->execute([$n]);
         $row = constanciaRowOut($pdo, $st->fetch());
@@ -143,7 +146,12 @@ function constanciaMirrorCertificate(PDO $pdo, string $number): bool {
         $pending = array_values(array_diff($pending, [$n]));
     }
     $ledger = $pdo->query('SELECT seq, entry_json, prev_hash, entry_hash, created_at FROM ledger ORDER BY seq')->fetchAll();
-    if (!constanciaMirrorPut('ledger.json', $ledger)) $ok = false;
+    if (!constanciaMirrorPut('ledger.json', $ledger)) {
+        $ok = false;
+        $pending[] = CONSTANCIA_MIRROR_LEDGER_ONLY;
+    } else {
+        $pending = array_values(array_diff($pending, [CONSTANCIA_MIRROR_LEDGER_ONLY]));
+    }
     constanciaPendingSave($ok ? [] : $pending);
     return $ok && !$pending;
 }

@@ -94,3 +94,13 @@ export function signHscTransfer(backup, passphrase, record, to) {
     return { publicKey: encode(publicBytes), signature: encode(signature) };
   });
 }
+
+export function signHscPayment(backup, passphrase, network, payment) {
+  const { from, to, units, previous } = payment;
+  return withHscPrivateKey(backup, passphrase, async (privateKey, publicBytes) => {
+    if (await walletAddress(publicBytes) !== from) throw new Error('El respaldo debe pertenecer a la billetera emisora.');
+    const message = ['hashcod-hsc-payment-v1', network, from, to, units, previous].join('\n');
+    const signature = await crypto.subtle.sign(algorithm, privateKey, encoder.encode(message));
+    return { publicKey: encode(publicBytes), signature: encode(signature) };
+  });
+}

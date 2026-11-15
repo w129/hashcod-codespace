@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import HscOwnership from './HscOwnership';
+import HscCoin from './HscCoin';
 import { createHscWallet, verifyHscWallet } from './hsc-wallet.mjs';
 
 export default function HscWallet() {
@@ -72,5 +73,6 @@ export default function HscWallet() {
     {notice && <p className="htk-notice" role="status">{notice}</p>}
     {address && <dl className="hst-result"><dt>Dirección pública de la billetera local</dt><dd className="hst-mono" style={{ overflowWrap: 'anywhere' }}>{address}</dd></dl>}
     <HscOwnership wallet={wallet} />
+    <HscCoin wallet={wallet} />
   </section>;
 }

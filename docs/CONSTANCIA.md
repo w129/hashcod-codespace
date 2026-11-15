@@ -383,3 +383,9 @@ respuestas públicas no lleven datos del titular, cabeceras de caché (solo las 
 público; `constanciaJson` respeta la política que fija cada ruta) y límites. Corregido: neutralización de fórmulas en los
 dos CSV (`= + - @`, tabulador y retorno de carro; `tests/test_csv_injection.js`), `Vary: Cookie` en el contador privado,
 límite de 60 MB para el archivo que lee `/verificar-manifiesto` y cuerpo de 1 MB para lotes con procedencia por archivo.
+
+## HSC por constancia PSOT
+
+Cada constancia emitida en **Admin → Negocio → Constancias** tiene un único HSC con el mismo número. Se usa el asiento original de emisión del libro de solo anexión, incluso para constancias anteriores. Una constancia pública ofrece la descarga en su ficha y en `GET /api/constancia/public/hsc/{N}`. Las constancias privadas quedan fuera de esta API.
+
+Para recomputar el hash del asiento, concatena el valor textual de `previousHash` y `canonicalEvent` tal como se entregan y aplica SHA-256. La credencial firmada y la prueba OpenTimestamps permiten comprobar la firma y el anclaje temporal. El enlace al encabezado firmado del libro sirve como referencia adicional. Una prueba de inclusión necesitaría la cadena entre el asiento y ese encabezado.

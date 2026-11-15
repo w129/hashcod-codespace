@@ -266,6 +266,8 @@ function constanciaHandleApi($uri): bool {
         $row = $st->fetch(PDO::FETCH_ASSOC);
         $hsc = $row ? constanciaHscRecord($pdo, $row) : null;
         if ($hsc === null) { constanciaJson(['ok' => false, 'error' => 'HSC público no encontrado.'], 404); return true; }
+        require_once __DIR__ . '/constancia-hsc-ownership.php';
+        $hsc['ownership'] = constanciaHscOwner($pdo, $m[1]);
         header('Access-Control-Allow-Origin: *');
         constanciaJson(['ok' => true, 'hsc' => $hsc]);
         return true;
@@ -495,6 +497,33 @@ function constanciaHandleApi($uri): bool {
     // ----- everything else (sealing, fabrication, list, revoke, assign) exists only in the admin dashboard
     require_once __DIR__ . '/admin-device.php';
     if (!adminCredentialAuthorized()) { constanciaJson(['ok' => false, 'code' => 'admin_required', 'error' => 'El sellado de constancias solo está disponible en el panel de administración.'], 403); return true; }
+
+    if (preg_match('#^hsc/ownership/(HC-\d{4}-\d{6})$#D', $path, $m)) {
+        require_once __DIR__ . '/constancia-hsc-ownership.php';
+        $pdo = constanciaDb();
+        $number = $m[1];
+        if ($method === 'GET') {
+            $st = $pdo->prepare('SELECT status, visibility FROM constancias WHERE number = ?');
+            $st->execute([$number]);
+            $row = $st->fetch(PDO::FETCH_ASSOC);
+            if (!$row) { constanciaJson(['ok' => false, 'error' => 'Constancia no encontrada.'], 404); return true; }
+            constanciaJson(['ok' => true, 'network' => constanciaIssuerDid(), 'number' => $number,
+                'status' => $row['status'], 'visibility' => $row['visibility'], 'ownership' => constanciaHscOwner($pdo, $number)]);
+            return true;
+        }
+        if ($method !== 'POST') { constanciaJson(['ok' => false, 'error' => 'Método no permitido.'], 405); return true; }
+        if (!mldsaOriginAllowed()) { constanciaJson(['ok' => false, 'error' => 'Origen no autorizado.'], 403); return true; }
+        try {
+            $ownership = constanciaHscCommitOwnership($pdo, $number, constanciaBody(4096) ?? []);
+        } catch (InvalidArgumentException $error) {
+            constanciaJson(['ok' => false, 'error' => $error->getMessage()], $error->getCode());
+            return true;
+        }
+        constanciaAnchorLater();
+        constanciaMirrorLater($number);
+        constanciaJson(['ok' => true, 'ownership' => $ownership], 201);
+        return true;
+    }
 
     // Self-service constancia requests from accounts: queue, issue (after sealing) or reject — admin only.
     if ($path === 'requests') {

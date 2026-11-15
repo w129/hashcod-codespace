@@ -55,7 +55,7 @@ export async function createHscWallet(passphrase) {
   }
 }
 
-export async function verifyHscWallet(backup, passphrase) {
+async function withHscPrivateKey(backup, passphrase, useKey) {
   if (backup?.format !== format) throw new Error('Formato de respaldo inválido.');
   const publicBytes = decode(backup.publicKey, 32);
   const salt = decode(backup.salt, 16);
@@ -67,6 +67,14 @@ export async function verifyHscWallet(backup, passphrase) {
   ));
   try {
     const privateKey = await crypto.subtle.importKey('pkcs8', privateBytes, algorithm, false, ['sign']);
+    return await useKey(privateKey, publicBytes);
+  } finally {
+    privateBytes.fill(0);
+  }
+}
+
+export function verifyHscWallet(backup, passphrase) {
+  return withHscPrivateKey(backup, passphrase, async (privateKey, publicBytes) => {
     const publicKey = await crypto.subtle.importKey('raw', publicBytes, algorithm, false, ['verify']);
     const challenge = crypto.getRandomValues(new Uint8Array(32));
     const signature = await crypto.subtle.sign(algorithm, privateKey, challenge);
@@ -74,7 +82,15 @@ export async function verifyHscWallet(backup, passphrase) {
       throw new Error('Las claves del respaldo no coinciden.');
     }
     return walletAddress(publicBytes);
-  } finally {
-    privateBytes.fill(0);
-  }
+  });
+}
+
+export function signHscTransfer(backup, passphrase, record, to) {
+  const { network, number, ownership } = record;
+  return withHscPrivateKey(backup, passphrase, async (privateKey, publicBytes) => {
+    if (await walletAddress(publicBytes) !== ownership.address) throw new Error('El respaldo debe pertenecer a la billetera titular.');
+    const message = ['hashcod-hsc-transfer-v1', network, number, ownership.hash, ownership.address, to].join('\n');
+    const signature = await crypto.subtle.sign(algorithm, privateKey, encoder.encode(message));
+    return { publicKey: encode(publicBytes), signature: encode(signature) };
+  });
 }

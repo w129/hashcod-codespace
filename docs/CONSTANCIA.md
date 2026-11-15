@@ -389,3 +389,11 @@ límite de 60 MB para el archivo que lee `/verificar-manifiesto` y cuerpo de 1 M
 Cada constancia emitida en **Admin → Negocio → Constancias** tiene un único HSC con el mismo número. Se usa el asiento original de emisión del libro de solo anexión, incluso para constancias anteriores. Una constancia pública ofrece la descarga en su ficha y en `GET /api/constancia/public/hsc/{N}`. Las constancias privadas quedan fuera de esta API.
 
 Para recomputar el hash del asiento, concatena el valor textual de `previousHash` y `canonicalEvent` tal como se entregan y aplica SHA-256. La credencial firmada y la prueba OpenTimestamps permiten comprobar la firma y el anclaje temporal. El enlace al encabezado firmado del libro sirve como referencia adicional. Una prueba de inclusión necesitaría la cadena entre el asiento y ese encabezado.
+
+### Titularidad y transferencias HSC
+
+En **Admin → Negocio → Constancias → Red y billetera HSC**, consulta el número PSOT y asigna una dirección inicial `hsc1-` derivada de SHA-256 de una clave pública Ed25519. Cada constancia vigente admite una sola asignación inicial. Para transferirla, el navegador abre el respaldo cifrado y firma localmente. El servidor exige la firma de la billetera titular y el hash del último asiento de titularidad. Una constancia revocada queda bloqueada para nuevas operaciones.
+
+Los eventos `hsc-assigned` y `hsc-transferred` se incorporan bajo el mismo bloqueo de escritura del libro PSOT. El JSON público de un HSC incluye el asiento de titularidad actual en `ownership`, o `null` si todavía no tiene asignación. Los HSC privados mantienen su consulta autenticada. Para comprobar una firma de transferencia, usa la clave y firma Ed25519 en Base64 del evento y la secuencia UTF-8 `hashcod-hsc-transfer-v1`, `network`, `number`, `previousOwnership`, `from`, `to`, separada por saltos de línea LF, sin salto final. La red se identifica con el DID configurado del emisor.
+
+El libro es permisionado y Hashcod publica sus asientos. La titularidad de billetera registra el control del HSC en ese libro. El acceso por cuenta al archivo y los derechos comerciales del activo tienen sus propios mecanismos.

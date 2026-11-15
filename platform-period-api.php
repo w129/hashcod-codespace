@@ -16,17 +16,12 @@ $stored = platformPeriodData();
 $body = $method === 'POST' ? hcsBody() : [];
 $freeEntry = $method === 'POST' && ($body['entry'] ?? null) === 'free';
 if ($method === 'POST' && !hashcodAuthOk()) hcsJson(['ok' => false, 'code' => 'auth_required', 'error' => 'Inicia sesión para entrar.'], 401);
-$redeem = $method === 'POST' && ($body['entry'] ?? null) === 'pro';
+if ($method === 'POST' && ($body['entry'] ?? null) === 'pro') {
+    hcsJson(['ok' => false, 'error' => 'Hashcod Pro se activa desde el panel de administración.'], 410);
+}
 // Identity is always taken from the signed HttpOnly cookie, never the body.
 $forward = ['token' => is_array($stored) ? (string)($stored['token'] ?? '') : ''];
-if ($redeem) {
-    if (!$forward['token']) hcsJson(['ok' => false, 'error' => 'Espera a que se cargue tu referencia de pago.'], 409);
-    if (!is_string($body['code'] ?? null) || !preg_match('/^[0-9]{6}$/D', $body['code'])) hcsJson(['ok' => false, 'error' => 'Introduce el código de 6 dígitos.'], 400);
-    $redemption = hcsCall('subscription.redeem', ['token' => $forward['token'], 'code' => $body['code']]);
-    $result = json_decode($redemption['raw'], true);
-    if (!is_array($result) || empty($result['ok'])) hcsJson(['ok' => false, 'error' => $result['error'] ?? 'No se pudo validar el código.'], $redemption['status']);
-}
-if ($method === 'POST' && !$freeEntry && !$redeem) {
+if ($method === 'POST' && !$freeEntry) {
     if (!isset($body['days']) || !is_int($body['days']) || !in_array($body['days'], [10, 20, 30, 60], true)) hcsJson(['ok' => false, 'error' => 'Selecciona 10, 20, 30 o 60 días.'], 400);
     $forward['days'] = $body['days'];
     $forward['code'] = is_string($body['code'] ?? null) ? $body['code'] : '';
@@ -41,7 +36,7 @@ if ($jupyterSubmission) {
         hcsJson(['ok' => false, 'error' => 'La cuenta cambió. Recarga Jupyter MFA antes de continuar.'], 409);
     }
 }
-$response = hcsCall($method === 'GET' || $redeem ? 'period.status' : ($freeEntry ? 'period.free' : 'period.accept'), $forward);
+$response = hcsCall($method === 'GET' ? 'period.status' : ($freeEntry ? 'period.free' : 'period.accept'), $forward);
 $data = json_decode($response['raw'], true);
 if (!is_array($data)) hcsJson(['ok' => false, 'error' => 'No se pudo verificar el plazo.'], 503);
 if (empty($data['ok'])) hcsJson(['ok' => false, 'error' => $data['error'] ?? 'No se pudo verificar el plazo.'], $response['status']);
@@ -72,21 +67,12 @@ if ($accountTrialEnds !== null && isset($data['subscription']) && is_array($data
 // Pro granted by an administrator to this account: Pro on every device, whatever the browser's payment reference says.
 $authSession = hashcodAuthSession();
 $accountGrant = $authSession !== null ? accountProLookup($authSession['uid']) : ['verified' => true, 'until' => null];
-$edgeProActive = ($data['subscription']['tier'] ?? '') === 'pro' && is_int($data['subscription']['expiresAt'] ?? null) && $data['subscription']['expiresAt'] > $data['serverNow'];
-// A negative cache on another instance may predate the signed active grant. Confirm a potential
-// downgrade against the account service before clearing that grant; genuine revocations still win.
-if ($authSession !== null && $accountGrant['verified'] && $accountGrant['until'] === null && !$edgeProActive
-    && is_int($stored['proExpiresAt'] ?? null) && $stored['proExpiresAt'] > time()) $accountGrant = accountProLookup($authSession['uid'], true);
-// An unavailable account service is not a confirmed cancellation. Do not overwrite the signed
-// entitlement cookie or publish a misleading free state; paid endpoint guards remain unchanged.
-if (!$accountGrant['verified'] && !$edgeProActive) hcsJson(['ok' => false, 'code' => 'subscription_unavailable', 'error' => 'No se pudo verificar la suscripción. Intenta de nuevo.'], 503);
+if (!$accountGrant['verified']) hcsJson(['ok' => false, 'code' => 'subscription_unavailable', 'error' => 'No se pudo verificar la suscripción. Intenta de nuevo.'], 503);
 $accountPro = $accountGrant['until'];
-if ($accountPro !== null) {
-    if (!isset($data['subscription']) || !is_array($data['subscription'])) $data['subscription'] = [];
-    $edgeEnds = ($data['subscription']['tier'] ?? '') === 'pro' && is_int($data['subscription']['expiresAt'] ?? null) ? $data['subscription']['expiresAt'] : 0;
-    $data['subscription']['tier'] = 'pro';
-    $data['subscription']['expiresAt'] = max($edgeEnds, $accountPro);
-}
+$data['subscription']['tier'] = $accountPro !== null ? 'pro' : 'free';
+$data['subscription']['expiresAt'] = $accountPro;
+$data['subscription']['plan'] = $accountPro !== null ? 'account' : null;
+$data['subscription']['monthlyRequests'] = $accountPro !== null ? 25 : 0;
 // Guest Pro is a real account grant, bounded by the original 72-hour pass even if a browser
 // still holds an unrelated period cookie. It never becomes the account's usual free month.
 if (($authSession['guestUntil'] ?? 0) > 0) {

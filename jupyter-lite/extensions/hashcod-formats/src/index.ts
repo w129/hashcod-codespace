@@ -22,10 +22,10 @@ import { addOpencriptg } from './opencriptg';
 import { addKikumap } from './kikumap';
 import { bunSvg, clojureSvg, coffeeSvg, composeSvg, dartSvg, handlebarsSvg, javaSvg, makefileSvg, shellSvg, dotenvSvg, gitSvg, logSvg, xmlSvg, juliaSvg, latexSvg, lessSvg, yamlSvg } from './icons';
 
-function webFormatIcon(id: string, color: string, label: string): LabIcon {
-  return new LabIcon({ name: 'hashcod-formats:' + id, svgstr:
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="${color}"/><text x="12" y="15" text-anchor="middle" fill="white" font-family="sans-serif" font-size="6" font-weight="bold">${label}</text></svg>` });
-}
+// Original HTML5, CSS3 and TypeScript artwork from Devicon 2.16.0 (MIT).
+const htmlIcon = new LabIcon({ name: 'hashcod-formats:html', svgstr: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\"><path fill=\"#E44D26\" d=\"M19.037 113.876L9.032 1.661h109.936l-10.016 112.198-45.019 12.48z\"/><path fill=\"#F16529\" d=\"M64 116.8l36.378-10.086 8.559-95.878H64z\"/><path fill=\"#EBEBEB\" d=\"M64 52.455H45.788L44.53 38.361H64V24.599H29.489l.33 3.692 3.382 37.927H64zm0 35.743l-.061.017-15.327-4.14-.979-10.975H33.816l1.928 21.609 28.193 7.826.063-.017z\"/><path fill=\"#fff\" d=\"M63.952 52.455v13.763h16.947l-1.597 17.849-15.35 4.143v14.319l28.215-7.82.207-2.325 3.234-36.233.335-3.696h-3.708zm0-27.856v13.762h33.244l.276-3.092.628-6.978.329-3.692z\"/></svg>" });
+const cssIcon = new LabIcon({ name: 'hashcod-formats:css', svgstr: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\"><path fill=\"#1572B6\" d=\"M18.814 114.123L8.76 1.352h110.48l-10.064 112.754-45.243 12.543-45.119-12.526z\"/><path fill=\"#33A9DC\" d=\"M64.001 117.062l36.559-10.136 8.601-96.354h-45.16v106.49z\"/><path fill=\"#fff\" d=\"M64.001 51.429h18.302l1.264-14.163H64.001V23.435h34.682l-.332 3.711-3.4 38.114h-30.95V51.429z\"/><path fill=\"#EBEBEB\" d=\"M64.083 87.349l-.061.018-15.403-4.159-.985-11.031H33.752l1.937 21.717 28.331 7.863.063-.018v-14.39z\"/><path fill=\"#fff\" d=\"M81.127 64.675l-1.666 18.522-15.426 4.164v14.39l28.354-7.858.208-2.337 2.406-26.881H81.127z\"/><path fill=\"#EBEBEB\" d=\"M64.048 23.435v13.831H30.64l-.277-3.108-.63-7.012-.331-3.711h34.646zm-.047 27.996v13.831H48.792l-.277-3.108-.631-7.012-.33-3.711h16.447z\"/></svg>" });
+const typescriptIcon = new LabIcon({ name: 'hashcod-formats:typescript', svgstr: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 128 128\"><path fill=\"#fff\" d=\"M22.67 47h99.67v73.67H22.67z\"/><path data-name=\"original\" fill=\"#007acc\" d=\"M1.5 63.91v62.5h125v-125H1.5zm100.73-5a15.56 15.56 0 017.82 4.5 20.58 20.58 0 013 4c0 .16-5.4 3.81-8.69 5.85-.12.08-.6-.44-1.13-1.23a7.09 7.09 0 00-5.87-3.53c-3.79-.26-6.23 1.73-6.21 5a4.58 4.58 0 00.54 2.34c.83 1.73 2.38 2.76 7.24 4.86 8.95 3.85 12.78 6.39 15.16 10 2.66 4 3.25 10.46 1.45 15.24-2 5.2-6.9 8.73-13.83 9.9a38.32 38.32 0 01-9.52-.1 23 23 0 01-12.72-6.63c-1.15-1.27-3.39-4.58-3.25-4.82a9.34 9.34 0 011.15-.73L82 101l3.59-2.08.75 1.11a16.78 16.78 0 004.74 4.54c4 2.1 9.46 1.81 12.16-.62a5.43 5.43 0 00.69-6.92c-1-1.39-3-2.56-8.59-5-6.45-2.78-9.23-4.5-11.77-7.24a16.48 16.48 0 01-3.43-6.25 25 25 0 01-.22-8c1.33-6.23 6-10.58 12.82-11.87a31.66 31.66 0 019.49.26zm-29.34 5.24v5.12H56.66v46.23H45.15V69.26H28.88v-5a49.19 49.19 0 01.12-5.17C29.08 59 39 59 51 59h21.83z\"/></svg>" });
 
 const cIcon = new LabIcon({
   name: 'hashcod-formats:c',
@@ -155,15 +155,15 @@ const FORMATS: Format[] = [
     initial: "#include <stdio.h>\n\nint main(void) {\n    puts(\"Hola desde C\");\n    return 0;\n}\n"
   },
   {
-    id: 'html', label: 'HTML File', extension: '.html', extensions: [], mimeType: 'text/html', icon: webFormatIcon('html', '#e34f26', 'HTML'), register: false, fileName: 'index',
+    id: 'html', label: 'HTML File', extension: '.html', extensions: [], mimeType: 'text/html', icon: htmlIcon, register: false, fileName: 'index',
     initial: '<!doctype html>\n<html lang="es">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Mi página</title>\n  <link rel="stylesheet" href="styles.css">\n</head>\n<body>\n  <h1>Mi página</h1>\n  <script src="main.ts"></script>\n</body>\n</html>\n'
   },
   {
-    id: 'css', label: 'CSS File', extension: '.css', extensions: [], mimeType: 'text/css', icon: webFormatIcon('css', '#1572b6', 'CSS'), register: false, fileName: 'styles',
+    id: 'css', label: 'CSS File', extension: '.css', extensions: [], mimeType: 'text/css', icon: cssIcon, register: false, fileName: 'styles',
     initial: 'body {\n  font-family: system-ui, sans-serif;\n  margin: 2rem;\n}\n'
   },
   {
-    id: 'typescript', label: 'TypeScript File', extension: '.ts', extensions: [], mimeType: 'application/typescript', icon: webFormatIcon('typescript', '#3178c6', 'TS'), register: false, fileName: 'main',
+    id: 'typescript', label: 'TypeScript File', extension: '.ts', extensions: [], mimeType: 'application/typescript', icon: typescriptIcon, register: false, fileName: 'main',
     initial: 'const title: string = "Mi página";\ndocument.querySelector("h1")?.setAttribute("title", title);\n'
   },
   {

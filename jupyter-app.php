@@ -2,7 +2,7 @@
 /**
  * Hashcod · Jupyter at https://<platform>/jupyter/: JupyterLab in the browser (JupyterLite, BSD-3-Clause) with the Python kernel
  * Pyodide (WebAssembly). Code runs in the user's own browser: the platform only delivers static files and never executes a
- * notebook, so nobody's code runs on the server that holds the platform's secrets. Notebooks live in the browser (IndexedDB).
+ * notebook, so nobody's code runs on the server that holds the platform's secrets. Hosted notebooks are stored per account.
  *
  * Built into jupyter/ (the folder matching the address, see the Caddyfile) when the image is built (Dockerfile: `jupyter lite build` with jupyter-lite/), after the web mode of
  * the JupyterLab Launcher package the owner supplied (MIT). Same access rule as the other browser apps: any active platform
@@ -32,12 +32,18 @@ function jupyterAppHeaders(string $type, bool $html, string $inlineHashes = ''):
 /** Returns true when the request was answered. */
 function jupyterAppServe(string $uri): bool {
     if ($uri !== '/jupyter' && strpos($uri, JUPYTER_PREFIX) !== 0) return false;
-    if (!in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)) { http_response_code(405); header('Allow: GET, HEAD'); return true; }
+    $accountStorage = $uri === JUPYTER_PREFIX . 'api/account-storage';
+    if (!$accountStorage && !in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)) { http_response_code(405); header('Allow: GET, HEAD'); return true; }
     if (getenv('HASHCOD_JUPYTER_OPEN') !== '1') {   // tests only: skip the platform period
         require_once __DIR__ . '/platform-period-lib.php';
         platformPeriodGuard(false);
         require_once __DIR__ . '/account-addons-lib.php';
         accountAddonGuard('jupyter');   // Jupyter MFA is sold apart: only accounts an administrator assigned it to
+    }
+    if ($accountStorage) {
+        require_once __DIR__ . '/jupyter-account-storage.php';
+        jupyterStorageServe();
+        return true;
     }
     if ($uri === '/jupyter') { header('Location: ' . JUPYTER_PREFIX, true, 302); return true; }
     $root = realpath(jupyterAppRoot());

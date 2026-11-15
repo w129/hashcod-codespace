@@ -256,6 +256,20 @@ function constanciaHandleApi($uri): bool {
         constanciaJson(['ok' => true] + $anchor);
         return true;
     }
+    if (preg_match('#^public/hsc/(HC-\d{4}-\d{6})$#D', $path, $m)) {
+        if ($method !== 'GET') { constanciaJson(['ok' => false, 'error' => 'Método no permitido'], 405); return true; }
+        if (function_exists('securityRateAllowSliding') && empty(securityRateAllowSliding('constancia_hsc_public', 60, 60)['allowed'])) { constanciaJson(['ok' => false, 'error' => 'Demasiadas consultas.'], 429); return true; }
+        require_once __DIR__ . '/constancia-hsc.php';
+        $pdo = constanciaDb();
+        $st = $pdo->prepare("SELECT number, visibility, status, digest, fingerprint, ledger_hash FROM constancias WHERE number = ? AND visibility = 'public'");
+        $st->execute([$m[1]]);
+        $row = $st->fetch(PDO::FETCH_ASSOC);
+        $hsc = $row ? constanciaHscRecord($pdo, $row) : null;
+        if ($hsc === null) { constanciaJson(['ok' => false, 'error' => 'HSC público no encontrado.'], 404); return true; }
+        header('Access-Control-Allow-Origin: *');
+        constanciaJson(['ok' => true, 'hsc' => $hsc]);
+        return true;
+    }
     if ($path === 'public/verify-batch') { constanciaVerifyBatch($method); return true; }
     if ($path === 'public/transparency') {
         if ($method !== 'GET') { constanciaJson(['ok' => false, 'error' => 'Método no permitido'], 405); return true; }
@@ -762,6 +776,16 @@ function constanciaServePublic(string $uri): void {
     $out = $head . '<p class="cv-domain">Dominio verificado: <strong>' . $e($view['domain']) . '</strong> <small>(comprueba que la barra de direcciones muestre este dominio)</small></p>';
     $out .= '<h1>Constancia ' . $e($view['number']) . '</h1>';
     $out .= '<p class="cv-state ' . ($vigente ? 'ok' : 'bad') . '" role="status">' . ($vigente ? 'Estado: vigente' : 'Estado: REVOCADA el ' . $e($view['revokedAt'])) . '</p>';
+    if ($view['visibility'] === 'public') {
+        require_once __DIR__ . '/constancia-hsc.php';
+        $hsc = constanciaHscRecord(constanciaDb(), $row);
+        if ($hsc !== null) {
+            $out .= '<section class="cv-project" aria-label="HSC de la constancia"><div><h2>HSC ' . $e($hsc['id']) . '</h2>'
+                . '<p>Registro verificable de la constancia PSOT.</p><small>Asiento de emisión #' . $e((string)$hsc['issuance']['sequence'])
+                . ' · emisor ' . $e($hsc['issuer']) . '</small></div>'
+                . '<a class="cv-download" href="' . $e($hsc['links']['record']) . '" download="' . $e($hsc['id']) . '.hsc.json">Descargar HSC</a></section>';
+        }
+    }
     if (!empty($view['project'])) {
         $pu = $e($view['project']['url']);
         $out .= '<section class="cv-project" aria-labelledby="cv-project-title"><div><h2 id="cv-project-title">Proyecto alojado</h2><p class="mono">' . $pu . '</p>'

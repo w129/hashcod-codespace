@@ -145,6 +145,7 @@ function MyConstancias({ onClose }) {
               <a className="htk-button" href={file(item.number, 'jsonld')} download title="Credencial W3C firmada, verificable sin esta plataforma">JSON-LD</a>
               <a className="htk-button" href={file(item.number, 'content-credential.json')} download title="Manifiesto firmado que enlaza el archivo, su procedencia de IA y esta constancia (inspirado en C2PA)">Manifiesto</a>
               {item.otsReady && <a className="htk-button" href={file(item.number, 'ots')} download title={item.otsHeight ? `Confirmada en Bitcoin, bloque ${item.otsHeight}` : 'Anclaje en Bitcoin en curso (OpenTimestamps)'}>{item.otsHeight ? `Bitcoin · bloque ${item.otsHeight.toLocaleString('es')}` : 'Bitcoin (.ots)'}</a>}
+              {item.visibility === 'public' && <a className="htk-button" href={'/api/constancia/public/hsc/' + item.number} download={item.number + '.hsc.json'}>Descargar HSC</a>}
               <a className="htk-button" href={item.verifyUrl.replace(/^https:\/\/[^/]+/, '')} target="_blank" rel="noreferrer">Verificar ↗</a>
               {projects.limits && (item.status === 'vigente' || projects.byNumber[item.number]) && <button type="button" className="htk-button hst-project-open" onClick={() => setProjectOf(item.number)}
                 title="Aloja los archivos de esta constancia en su propia dirección https">{projects.byNumber[item.number] ? (projects.byNumber[item.number].status === 'published' ? 'Proyecto · publicado' : projects.byNumber[item.number].status === 'taken_down' ? 'Proyecto · retirado' : 'Proyecto · borrador') : 'Publicar como proyecto'}</button>}
@@ -460,7 +461,7 @@ function SealAdmin() {
         </form>}
 
         {tab === 'issue' && result && <div className="hst-body">
-          <p className="htk-notice" role="status">Constancia <b>{result.number}</b> emitida, vigente y destinada a <b>{result.ownerEmail}</b>: ya aparece en «Mis constancias» de esa cuenta.</p>
+          <p className="htk-notice" role="status">HSC / PSOT <b>{result.number}</b> emitido, vigente y destinado a <b>{result.ownerEmail}</b>: ya aparece en «Mis constancias» de esa cuenta.</p>
           {linkNote && <p className={`htk-notice${linkNote.ok ? '' : ' htk-notice--warn'}`} role="status" data-link={linkNote.ok ? 'ok' : 'failed'}>{linkNote.text}</p>}
           <dl className="hst-result">
             <dt>Sello temporal (UTC)</dt><dd>{result.genTimeUtc}</dd><dt>Hora AST</dt><dd>{result.genTimeAst}</dd>
@@ -493,6 +494,7 @@ function SealAdmin() {
               <div className="hst-actions"><button type="button" className="htk-button" onClick={() => setAssigning({ number: item.number, email: item.owner_email || '', error: '' })}>{item.owner_email ? 'Cambiar cuenta' : 'Asignar cuenta'}</button>
                 <button type="button" className="htk-button" onClick={() => download(item.number)('pdf')}>PDF</button>
                 <button type="button" className="htk-button" onClick={() => download(item.number)('cod')}>.cod</button>
+                {item.visibility === 'public' && <a className="htk-button" href={'/api/constancia/public/hsc/' + item.number} download={item.number + '.hsc.json'}>Descargar HSC</a>}
                 {item.status === 'vigente' && <button type="button" className="htk-button" onClick={() => revoke(item.number)}>Revocar</button>}</div>
             </li>)}
           </ul>}

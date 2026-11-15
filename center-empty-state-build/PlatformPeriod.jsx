@@ -144,9 +144,9 @@ export default function PlatformPeriod() {
   const trial = access.trial;      // the free month: shown as available tools, never as a countdown
   return <>
     <div className="hpa-panel" data-state={access.pending ? 'loading' : pro ? 'pro' : trial ? 'trial' : 'free'}>
-      {auth.guest && <div className="hco-reopen hco-reopen--primary" role="note"><PlansIcon />Pase de invitado · Pro por 3 días</div>}
+      {auth.guest && <div className="hco-reopen hco-reopen--primary" role="note"><PlansIcon />Pase de invitado · 3 días</div>}
       {!auth.guest && <button type="button" className="hco-reopen hco-reopen--primary" onClick={() => { setError(''); setOpen(true); }}><PlansIcon />Ver planes de Hashcod Pro</button>}
-      <p className="hpa-status" role="status"><span className="hpa-dot" aria-hidden="true" />{auth.guest ? `Invitado · ${access.pending ? 'Comprobando Hashcod Pro…' : pro ? 'Hashcod Pro activo' : 'Hashcod Pro no disponible'} · hasta ${new Date(auth.guestUntil * 1000).toLocaleString()}` : access.pending ? 'Comprobando tu suscripción…' : pro ? `Hashcod Pro activo · 25 solicitudes al mes · hasta ${new Date(access.expiresAt * 1000).toLocaleDateString()}` : trial ? 'Herramientas disponibles · La primera tokenización, el certificado PSOT y la revisión con IA son de Hashcod Pro.' : 'Modo gratuito · Los beneficios Pro están bloqueados hasta que un administrador active tu cuenta.'}</p>
+      <p className="hpa-status" role="status"><span className="hpa-dot" aria-hidden="true" />{auth.guest ? `Invitado · Hasta ${new Date(auth.guestUntil * 1000).toLocaleString()}` : access.pending ? 'Comprobando tu suscripción…' : pro ? `Hashcod Pro activo · 25 solicitudes al mes · hasta ${new Date(access.expiresAt * 1000).toLocaleDateString()}` : trial ? 'Herramientas disponibles · La primera tokenización, el certificado PSOT y la revisión con IA son de Hashcod Pro.' : 'Modo gratuito · Los beneficios Pro están bloqueados hasta que un administrador active tu cuenta.'}</p>
       {auth.required && auth.email && <p className="hpa-account">{auth.guest ? 'Invitado · Acceso de 3 días' : `Cuenta: ${auth.email}`} </p>}
     </div>
     {error && !open && <p className="hpa-error" role="alert">{error}</p>}

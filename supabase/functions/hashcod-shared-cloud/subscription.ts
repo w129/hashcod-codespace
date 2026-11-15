@@ -1,7 +1,10 @@
 import { sql, fail, mac, equal, KEY } from './core.ts';
 
-export function subscriptionStatus() {
-  return { tier: 'free', plan: null, expiresAt: null, monthlyRequests: 0 };
+export async function subscriptionStatus(owner: string) {
+  const rows = await sql`select plan, floor(extract(epoch from expires_at))::bigint as expires_at
+    from hashcod_shared.subscriptions where period_id=${owner} and expires_at>now()`;
+  return rows[0] ? { tier: 'pro', plan: rows[0].plan, expiresAt: Number(rows[0].expires_at), monthlyRequests: 25 }
+    : { tier: 'free', plan: null, expiresAt: null, monthlyRequests: 0 };
 }
 // ---- Free month. Counted by the server from the session's first entry; HASHCOD_TRIAL_DAYS (default 30, 0 turns it off) and
 // HASHCOD_TRIAL_PER_NETWORK (default 5 trials per network per 30 days) tune it. The tools it opens are Files and the shared state; paid stays paid.
@@ -52,4 +55,14 @@ export async function requireAccountPro(action: string, body: any): Promise<bool
 export async function requireTools(owner: string, action: string, body: unknown) {
   if (await requireAccountPro(action, body) || (await trialStatus(owner)).active) return;
   fail(403, 'Esta función requiere Hashcod Pro. Solicita la activación de tu cuenta al administrador.');
+}
+
+export async function requirePro(owner: string) {
+  if ((await subscriptionStatus(owner)).tier !== 'pro') fail(403, 'Esta función requiere Hashcod Pro. Solicita la activación de tu cuenta al administrador.');
+}
+export async function redeemRate(key: string, limit: number) {
+  const rows = await sql`insert into hashcod_shared.rate_limits(key,started,attempts) values (${key},now(),1)
+    on conflict(key) do update set attempts=case when hashcod_shared.rate_limits.started<now()-interval '15 minutes' then 1 else hashcod_shared.rate_limits.attempts+1 end,
+      started=case when hashcod_shared.rate_limits.started<now()-interval '15 minutes' then now() else hashcod_shared.rate_limits.started end returning attempts`;
+  if (Number(rows[0].attempts)>limit) fail(429, 'Demasiados intentos. Espera 15 minutos.');
 }

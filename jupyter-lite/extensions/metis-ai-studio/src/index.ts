@@ -13,7 +13,7 @@ const icon = new LabIcon({
   svgstr: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor"><g ><path d="m256 512c-68.38 0-132.667-26.629-181.02-74.98-48.351-48.353-74.98-112.64-74.98-181.02s26.629-132.667 74.98-181.02c48.353-48.351 112.64-74.98 181.02-74.98h256v256c0 68.38-26.629 132.667-74.98 181.02-48.353 48.351-112.64 74.98-181.02 74.98zm0-482c-60.367 0-117.12 23.508-159.806 66.194s-66.194 99.439-66.194 159.806 23.508 117.12 66.194 159.806 99.439 66.194 159.806 66.194 117.12-23.508 159.806-66.194 66.194-99.439 66.194-159.806v-226z"/><path d="m256 452c-108.075 0-196-87.925-196-196s87.925-196 196-196h196v196c0 108.075-87.925 196-196 196zm0-362c-91.533 0-166 74.467-166 166s74.467 166 166 166 166-74.467 166-166v-166z"/><path d="m256 392c-74.99 0-136-61.01-136-136s61.01-136 136-136h136v136c0 74.99-61.01 136-136 136zm0-242c-58.448 0-106 47.552-106 106s47.552 106 106 106 106-47.552 106-106v-106z"/><path d="m256 332c-41.906 0-76-34.094-76-76s34.094-76 76-76h76v76c0 41.906-34.094 76-76 76zm0-122c-25.364 0-46 20.636-46 46s20.636 46 46 46 46-20.636 46-46v-46z"/></g></svg>'
 });
 
-type PluginCard = { path: string; title: string; description: string; icon: string; markdown?: string; repoCard?: { variant?: string; language?: string; languageColor?: string; stars?: number; forks?: number; license?: string; topics?: string[]; updatedAt?: string; isArchived?: boolean; isFork?: boolean } };
+type PluginCard = { shared?: boolean; path: string; title: string; description: string; icon: string; markdown?: string; repoCard?: { variant?: string; language?: string; languageColor?: string; stars?: number; forks?: number; license?: string; topics?: string[]; updatedAt?: string; isArchived?: boolean; isFork?: boolean } };
 
 // RepoCard layout reference: https://ui.justinlevine.me/docs/components/repo-card
 const metricPaths = {"star":"M8 1l2.1 4.3 4.8.7-3.5 3.4.8 4.8L8 12l-4.2 2.2.8-4.8L1.1 6l4.8-.7z","fork":"M4 2v4a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M8 8v6","license":"M3 2h10v12H3zM5 5h6M5 8h6","clock":"M8 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM8 4v4l2 2"};
@@ -112,6 +112,7 @@ class CatalogPanel extends Widget {
   };
 
   private async loadMarkdown(entry: PluginCard) {
+    if (entry.shared && typeof entry.markdown === 'string') return entry.markdown;
     try {
       const document = await this.app.serviceManager.contents.get(entry.path, { content: true, format: 'text' });
       if (document.type === 'file' && typeof document.content === 'string') return document.content;
@@ -212,6 +213,12 @@ class CatalogPanel extends Widget {
     snapshot.style.whiteSpace = 'pre-wrap';
     card.append(button, relink, snapshot);
     button.onclick = async () => {
+      if (entry.shared && typeof entry.markdown === 'string') {
+        snapshot.textContent = entry.markdown;
+        snapshot.hidden = !snapshot.hidden;
+        this.status.textContent = '';
+        return;
+      }
       try {
         const document = await this.app.serviceManager.contents.get(entry.path, { content: true, format: 'text' });
         if (document.type !== 'file' || typeof document.content !== 'string') throw new Error('El Markdown ya no está disponible.');

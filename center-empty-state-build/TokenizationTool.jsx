@@ -30,7 +30,8 @@ function bytes(size) { return size < 1048576 ? `${(size / 1024).toFixed(1)} KB` 
 // auth/list/update to anyone without the administrator credential (hashcod-tokenization.php).
 export default function TokenizationTool({ files = [], loading = false, onRefresh, onClose, admin = false }) {
   const [view, setView] = useState(admin ? 'opening' : 'files'), [closedReason, setClosedReason] = useState(''), [selected, setSelected] = useState(null);
-  const [phone, setPhone] = useState(''), [email, setEmail] = useState(''), [code, setCode] = useState(''), [key, setKey] = useState('');
+  const [dniFile, setDniFile] = useState(null);
+  const [code, setCode] = useState(''), [key, setKey] = useState('');
   const [rows, setRows] = useState([]), [offset, setOffset] = useState(0), [more, setMore] = useState(false), [search, setSearch] = useState('');
   const [busy, setBusy] = useState(false), [error, setError] = useState(''), [notice, setNotice] = useState('');
   const [submitted, setSubmitted] = useState(new Set());
@@ -48,7 +49,7 @@ export default function TokenizationTool({ files = [], loading = false, onRefres
     return () => { targets.forEach((n, i) => { n.inert = document.body.classList.contains('hpa-locked') ? true : states[i]; }); document.body.style.overflow = overflow; previousFocus?.focus?.(); };
   }, []);
   useLayoutEffect(() => { if (admin && view === 'requests') return; (dialog.current?.querySelector('[data-autofocus]') || dialog.current?.querySelector('button'))?.focus(); }, [view]);
-  const reset = () => { setError(''); setCode(''); setKey(''); };
+  const reset = () => { setError(''); setCode(''); setKey(''); setDniFile(null); };
   async function request(body) {
     controller.current = new AbortController();
     const timeout = setTimeout(() => controller.current?.abort(), 35000);
@@ -138,16 +139,18 @@ export default function TokenizationTool({ files = [], loading = false, onRefres
           {!loading && !files.length && <p className="htk-empty">Todavía no hay archivos. Sube uno desde Files para comenzar.</p>}
         </div><footer className="htk-footer"><span className="htk-muted">{files.length} archivos · Las solicitudes quedan pendientes de revisión por el administrador.</span></footer></>}
       {view === 'contact' && <form onSubmit={event => { event.preventDefault(); run(async () => {
-        const data = await request({ action: 'submit', id: selected.id, phone, email, code, aiProvenance: provenancePayload(ai) });
+        if (!dniFile || dniFile.size > 12000) throw new Error('Selecciona tu archivo xu.dni.');
+        let privateKey;
+        try { privateKey = JSON.parse(await dniFile.text()); } catch { throw new Error('Ese archivo no es un xu.dni válido.'); }
+        const data = await request({ action: 'submit', id: selected.id, privateKey, code, aiProvenance: provenancePayload(ai) });
         if (!alive.current) return;
-        setSubmitted(current => new Set([...current, selected.id])); setCode(''); setPhone(''); setEmail(''); setAi(NO_AI);
+        setSubmitted(current => new Set([...current, selected.id])); setCode(''); setDniFile(null); setAi(NO_AI);
         setNotice(`Solicitud guardada: ${selected.name}. Pendiente de revisión (${data.request.id.slice(0, 8)}).`); setView('files');
         window.dispatchEvent(new CustomEvent('hashcod:requests-changed'));
       }); }}>
         <div className="htk-form-body"><p className="htk-selected"><span className="htk-file-mark">↗</span><span>{selected.name}<small>{bytes(selected.size)}</small></span></p>
-          <p className="htk-muted">Introduce tus datos de contacto y el código que se eligió al subir este archivo.</p>
-          <label htmlFor="htk-phone">Número de teléfono</label><input data-autofocus id="htk-phone" type="tel" autoComplete="tel" placeholder="+1 809 555 1234" required maxLength={32} disabled={busy} value={phone} onChange={e => setPhone(e.target.value)} />
-          <label htmlFor="htk-email">Correo electrónico</label><input id="htk-email" type="email" autoComplete="email" placeholder="tu@correo.com" required maxLength={254} disabled={busy} value={email} onChange={e => setEmail(e.target.value)} />
+          <p className="htk-muted">Selecciona el xu.dni de tu cuenta e introduce el código TOTP del archivo.</p>
+          <label htmlFor="htk-dni">Tu xu.dni</label><input data-autofocus id="htk-dni" type="file" accept=".dni,application/json" required disabled={busy} onChange={event => setDniFile(event.target.files?.[0] ?? null)} />
           <label htmlFor="htk-code">Código TOTP del archivo</label><input id="htk-code" type="password" autoComplete="off" required maxLength={128} disabled={busy} value={code} onChange={e => setCode(e.target.value)} />
           <details className="htk-ai" open={ai.aiUse !== 'none'}>
             <summary>¿Se creó con IA? <small>Opcional: ayuda a preparar la constancia con su procedencia.</small></summary>

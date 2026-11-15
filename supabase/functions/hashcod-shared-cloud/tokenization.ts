@@ -1,5 +1,5 @@
 import { sql, json, fail, mac, equal, rate, code, fileId, ticket, openTicket } from './core.ts';
-import { contact, adminKey, statusUpdate, aiProvenance, constanciaLink } from './tokenization-validation.ts';
+import { adminKey, statusUpdate, aiProvenance, constanciaLink } from './tokenization-validation.ts';
 import { requireAccountPro } from './subscription.ts';
 
 export async function activePeriod(value: unknown) {
@@ -20,7 +20,7 @@ export async function tokenization(action: string, request: Request, body: any) 
   const period = await activePeriod(body.token);
   if (action === 'submit') {
     if (!await requireAccountPro('tokenization.submit', body)) fail(403, 'Esta función requiere Hashcod Pro. Solicita la activación de tu cuenta al administrador.');
-    const id = fileId(body.id), supplied = code(body.code), details = contact(body), provenance = aiProvenance(body);
+    const id = fileId(body.id), supplied = code(body.code), provenance = aiProvenance(body);
     await rate('tokenization-submit|' + period, 10);
     await rate('tokenization-file|' + id, 8);
     const rows = await sql`select id, name, mime, size, price_usd_cents, code_hash from hashcod_shared.files where id = ${id} and status = 'ready'`;
@@ -39,8 +39,8 @@ export async function tokenization(action: string, request: Request, body: any) 
         // saved (without provenance) instead of failing. A savepoint keeps the transaction usable after the error.
         try {
           return await tx.savepoint(sp => sp`insert into hashcod_shared.tokenization_requests
-          (period_id, file_id, file_name, mime, size, price_usd_cents, phone, email, ai_provenance)
-          values (${period}, ${id}, ${file.name}, ${file.mime}, ${file.size}, ${file.price_usd_cents}, ${details.phone}, ${details.email}, ${sql.json(provenance)})
+          (period_id, file_id, file_name, mime, size, price_usd_cents, ai_provenance)
+          values (${period}, ${id}, ${file.name}, ${file.mime}, ${file.size}, ${file.price_usd_cents}, ${sql.json(provenance)})
           on conflict (period_id, file_id) do nothing returning id, status, created_at`);
         } catch (error) {
           if ((error as { code?: string })?.code !== '42703') throw error;
@@ -48,8 +48,8 @@ export async function tokenization(action: string, request: Request, body: any) 
         }
       }
       return await tx`insert into hashcod_shared.tokenization_requests
-      (period_id, file_id, file_name, mime, size, price_usd_cents, phone, email)
-      values (${period}, ${id}, ${file.name}, ${file.mime}, ${file.size}, ${file.price_usd_cents}, ${details.phone}, ${details.email})
+      (period_id, file_id, file_name, mime, size, price_usd_cents)
+      values (${period}, ${id}, ${file.name}, ${file.mime}, ${file.size}, ${file.price_usd_cents})
       on conflict (period_id, file_id) do nothing returning id, status, created_at`;
     });
     const result = saved[0] || (await sql`select id, status, created_at from hashcod_shared.tokenization_requests where period_id = ${period} and file_id = ${id}`)[0];
@@ -112,7 +112,7 @@ export async function tokenization(action: string, request: Request, body: any) 
       from hashcod_shared.tokenization_requests r left join hashcod_shared.files f on f.id = r.file_id
       order by r.created_at desc, r.id desc limit 51 offset ${offset}`;
     return json({ ok: true, hasMore: rows.length > 50, requests: rows.slice(0, 50).map(row => ({ id: row.id, fileId: row.file_id, name: row.file_name, mime: row.mime,
-      size: Number(row.size), priceUsdCents: row.price_usd_cents == null ? null : Number(row.price_usd_cents), phone: row.phone, email: row.email, status: row.status, createdAt: row.created_at, fileAvailable: row.file_available, certificateId:row.certificate_id, aiProvenance: row.ai_provenance ?? null, constanciaNumber: row.constancia_number ?? null })) });
+      size: Number(row.size), priceUsdCents: row.price_usd_cents == null ? null : Number(row.price_usd_cents), phone: row.phone ?? '', email: row.email ?? '', status: row.status, createdAt: row.created_at, fileAvailable: row.file_available, certificateId:row.certificate_id, aiProvenance: row.ai_provenance ?? null, constanciaNumber: row.constancia_number ?? null })) });
   }
   fail(400, 'Unsupported action.');
 }

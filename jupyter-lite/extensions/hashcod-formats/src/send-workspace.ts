@@ -65,9 +65,8 @@ async function archive(contents: Contents.IManager, files: Contents.IModel[]): P
 }
 
 class RequestForm extends Widget {
-  private email = document.createElement('input');
-  private phone = document.createElement('input');
-  constructor(files: Contents.IModel[], saved?: { email: string; phone: string }) {
+  private dni = document.createElement('input');
+  constructor(files: Contents.IModel[]) {
     super();
     const info = document.createElement('p');
     info.textContent = 'Se enviarán los ' + files.length + ' archivos de la tablilla, incluidas sus subcarpetas, como un ZIP protegido.';
@@ -79,33 +78,25 @@ class RequestForm extends Widget {
       row.textContent = file.path;
       list.append(row);
     }
-    this.email.type = 'email';
-    this.email.maxLength = 254;
-    this.email.value = saved?.email ?? '';
-    this.phone.type = 'tel';
-    this.phone.maxLength = 32;
-    this.phone.value = saved?.phone ?? '';
-    const contact = document.createElement('div');
-    for (const [title, input] of [['Correo', this.email], ['Teléfono con código de país', this.phone]] as const) {
-      const label = document.createElement('label');
-      label.style.display = 'block';
-      label.textContent = title + ' ';
-      input.required = true;
-      label.append(input);
-      contact.append(label);
-    }
-    this.node.append(info, list, contact);
+    this.dni.type = 'file';
+    this.dni.accept = '.dni,application/json';
+    this.dni.required = true;
+    const label = document.createElement('label');
+    label.textContent = 'Tu xu.dni ';
+    label.append(this.dni);
+    this.node.append(info, list, label);
   }
 
-  getValue() {
-    return { email: this.email.value.trim(), phone: this.phone.value.trim() };
+  getValue(): File | null {
+    return this.dni.files?.[0] ?? null;
   }
+
 }
 
 export function registerWorkspaceTokenization(app: JupyterFrontEnd): void {
   let busy = false;
   let pending: { workspace: string; id: string; code: string; blob: Blob; name: string;
-    files: Contents.IModel[]; email: string; phone: string; uploadUrl?: string; ticket?: string; transferred?: boolean } | undefined;
+    files: Contents.IModel[]; uploadUrl?: string; ticket?: string; transferred?: boolean } | undefined;
   const button = new ToolbarButton({
     icon: rocket,
     tooltip: 'Enviar toda la tablilla a tokenización',
@@ -129,14 +120,14 @@ export function registerWorkspaceTokenization(app: JupyterFrontEnd): void {
       if (!files.length) throw new Error('La tablilla no contiene archivos.');
       const answer = await showDialog({
         title: pending ? 'Reintentar solicitud de tokenización' : 'Enviar tablilla a tokenización',
-        body: new RequestForm(files, pending),
+        body: new RequestForm(files),
         buttons: [Dialog.cancelButton({ label: 'Cancelar' }), Dialog.okButton({ label: 'Enviar solicitud' })]
       });
-      if (!answer.button.accept || !answer.value) return;
-      const { email, phone } = answer.value;
-      const digits = phone.replace(/\D/g, '');
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !/^\+?[\d ()-]+$/.test(phone)
-        || digits.length < 7 || digits.length > 15) throw new Error('Introduce un correo y un teléfono válidos.');
+      if (!answer.button.accept) return;
+      const dni = answer.value;
+      if (!dni || dni.size > 12000) throw new Error('Selecciona tu archivo xu.dni.');
+      let privateKey: unknown;
+      try { privateKey = JSON.parse(await dni.text()); } catch { throw new Error('Ese archivo no es un xu.dni válido.'); }
       const planResponse = await fetch('/api/platform-period', {
         credentials: 'same-origin',
         cache: 'no-store',
@@ -151,12 +142,10 @@ export function registerWorkspaceTokenization(app: JupyterFrontEnd): void {
         const { code } = await post('/api/hashcod-file-code', workspace, { action: 'issue' });
         if (typeof code !== 'string' || !code) throw new Error('No se recibió el código del archivo.');
         const id = 'fv_' + crypto.randomUUID().replace(/-/g, '');
-        pending = { workspace, id, code, blob, files, email, phone,
+        pending = { workspace, id, code, blob, files,
           name: 'Jupyter-MFA-' + new Date().toISOString().replace(/[:.]/g, '-') + '.zip' };
       }
       const entry = pending;
-      entry.email = email;
-      entry.phone = phone;
       if (!entry.transferred) {
         if (!entry.ticket || !entry.uploadUrl) {
           const prepared = await post(endpoint + 'prepare', workspace, {
@@ -177,7 +166,7 @@ export function registerWorkspaceTokenization(app: JupyterFrontEnd): void {
         entry.ticket = undefined;
       }
       const result = await post('/api/hashcod-tokenization', workspace, {
-        action: 'submit', id: entry.id, code: entry.code, email, phone
+        action: 'submit', id: entry.id, code: entry.code, privateKey
       });
       const reference = result.request?.id;
       if (typeof reference !== 'string' || !reference) throw new Error('El servicio no devolvió una referencia.');

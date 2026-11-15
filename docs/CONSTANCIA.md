@@ -397,3 +397,9 @@ En **Admin → Negocio → Constancias → Red y billetera HSC**, consulta el n�
 Los eventos `hsc-assigned` y `hsc-transferred` se incorporan bajo el mismo bloqueo de escritura del libro PSOT. El JSON público de un HSC incluye el asiento de titularidad actual en `ownership`, o `null` si todavía no tiene asignación. Los HSC privados mantienen su consulta autenticada. Para comprobar una firma de transferencia, usa la clave y firma Ed25519 en Base64 del evento y la secuencia UTF-8 `hashcod-hsc-transfer-v1`, `network`, `number`, `previousOwnership`, `from`, `to`, separada por saltos de línea LF, sin salto final. La red se identifica con el DID configurado del emisor.
 
 El libro es permisionado y Hashcod publica sus asientos. La titularidad de billetera registra el control del HSC en ese libro. El acceso por cuenta al archivo y los derechos comerciales del activo tienen sus propios mecanismos.
+
+### Moneda fungible HSC
+
+En **Red y billetera HSC → Moneda HSC**, la administración puede emitir una sola unidad por PSOT vigente con billetera asignada. La emisión es explícita. El saldo se contabiliza en unidades enteras de una millonésima de HSC. Los pagos se firman en el navegador y se registran bajo el mismo bloqueo de escritura que la emisión. La revocación del PSOT o el cambio de su titular impiden una nueva emisión de ese PSOT cuando corresponda y no revierten saldos ya emitidos.
+
+Los eventos `hsc-coin-minted` y `hsc-coin-paid` pertenecen al libro permisionado de Hashcod. Un pago firma, en UTF-8 separados por LF, sin salto final: `hashcod-hsc-payment-v1`, DID de red, remitente, destinatario, importe en unidades enteras y hash de la última salida (64 ceros para la primera). La comprobación del saldo y del hash sucede dentro de la transacción de escritura.

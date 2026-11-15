@@ -522,11 +522,11 @@ function pqAccountsCreate(): array {
  * ML-DSA-87 *and* Ed448 must verify a fresh random challenge — before touching GoTrue. The secret key
  * bytes live only for this request and are never written anywhere.
  */
-function pqAccountsLogin($privateKeyJson): array {
+function pqAccountsVerifyCredential($privateKeyJson, ?string $expectedUid = null): array {
     $parsed = pqAccountsValidateHybridEnvelope($privateKeyJson, 'secret_key', 'private_key');
     if ($parsed === null) return ['ok' => false, 'error' => 'Ese archivo no es un xu.dni válido.'];
     $account = pqAccountsReadJson(pqAccountsAccountPath($parsed['dni']));
-    if ($account === null || !is_string($account['mldsa_public_key_b64'] ?? null) || !is_string($account['ed448_public_key_b64'] ?? null) || !is_string($account['email'] ?? null)) {
+    if ($account === null || ($expectedUid !== null && !hash_equals($expectedUid, (string)($account['uid'] ?? ''))) || !is_string($account['mldsa_public_key_b64'] ?? null) || !is_string($account['ed448_public_key_b64'] ?? null) || !is_string($account['email'] ?? null)) {
         return ['ok' => false, 'error' => 'No se reconoce ese xu.dni.'];
     }
     $challenge = 'hashcod-pq-login:' . bin2hex(random_bytes(24)) . ':' . time();
@@ -535,6 +535,13 @@ function pqAccountsLogin($privateKeyJson): array {
     $mldsaOk = $mldsaSig !== null && pqAccountsVerify($account['mldsa_public_key_b64'], $challenge, $mldsaSig);
     $ed448Ok = $ed448Sig !== null && pqAccountsEd448Verify($account['ed448_public_key_b64'], $challenge, $ed448Sig);
     if (!$mldsaOk || !$ed448Ok) return ['ok' => false, 'error' => 'No se reconoce ese xu.dni.'];
+    return ['ok' => true, 'account' => $account, 'dni' => pqAccountsFormatDni($parsed['dni'])];
+}
+
+function pqAccountsLogin($privateKeyJson): array {
+    $verified = pqAccountsVerifyCredential($privateKeyJson);
+    if (!$verified['ok']) return $verified;
+    $account = $verified['account'];
     $password = secretsDecrypt((string)($account['encrypted_password'] ?? ''));
     if ($password === '') return ['ok' => false, 'error' => 'No se pudo acceder a la cuenta. Intenta de nuevo.'];
     $login = hashcodAuthRequest('POST', '/token?grant_type=password', ['email' => $account['email'], 'password' => $password]);
@@ -546,5 +553,5 @@ function pqAccountsLogin($privateKeyJson): array {
     if (!is_string($uid) || !is_string($login['data']['access_token'] ?? null)) {
         return ['ok' => false, 'error' => 'No se pudo iniciar sesión. Intenta de nuevo.'];
     }
-    return ['ok' => true, 'uid' => $uid, 'dni' => pqAccountsFormatDni($parsed['dni']), 'user' => $user];
+    return ['ok' => true, 'uid' => $uid, 'dni' => $verified['dni'], 'user' => $user];
 }

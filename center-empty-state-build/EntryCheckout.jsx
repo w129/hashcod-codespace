@@ -54,11 +54,10 @@ function NordVpnIcon() {
 const PARTNER_ICON = { railway: RailwayIcon, monday: MondayIcon, elevenlabs: ElevenLabsIcon, higgsfield: HiggsfieldIcon, nordvpn: NordVpnIcon };
 const PARTNER_WORDMARK = { monday: true, elevenlabs: true, nordvpn: true };   // true: the icon already spells the name, so the button shows no separate text label
 
-export default function EntryCheckout({ onEnter, onVerify, reference = '', busy = false, error = '' }) {
+export default function EntryCheckout({ onEnter, reference = '', busy = false, error = '' }) {
   // 'monthly' | 'yearly' | 'raas' (pay per real Toolbook action, US$0.67 each — see checkout-data.js).
   const [plan, setPlan] = useState('monthly'), [rd, setRd] = useState(true);
   const [cedula, setCedula] = useState(''), [fiscal, setFiscal] = useState(false), [partners, setPartners] = useState({});
-  const [otp, setOtp] = useState(''), [otpMessage, setOtpMessage] = useState('');
   const [raas, setRaas] = useState(null);
   const yearly = plan === 'yearly', isRaas = plan === 'raas';
   const root = useRef(null), back = useRef(null), identity = useRef(null);
@@ -73,11 +72,6 @@ export default function EntryCheckout({ onEnter, onVerify, reference = '', busy 
   const order = checkoutOrder({ yearly, raas: isRaas ? (raas || { month: '', rate: RAAS_RATE, items: [], totalClicks: 0, totalUsd: 0 }) : null, rd, cedula, fiscal, reference, partners });
   const setPartner = (key, value) => setPartners(ps => ({ ...ps, [key]: value }));
   const discounted = !isRaas && Object.keys(order.partners).length > 0;
-  async function verify() {
-    setOtpMessage('');
-    try { await onVerify(otp); setOtp(''); }
-    catch (e) { setOtpMessage(e.message); }
-  }
   useLayoutEffect(() => {
     const oldFocus = document.activeElement;
     const targets = [...document.querySelectorAll('body > main, body > footer, .code-access-root')];
@@ -168,12 +162,7 @@ export default function EntryCheckout({ onEnter, onVerify, reference = '', busy 
           'Al confirmar tu pago, el asesor te envía un código. Valídalo aquí para activar tu suscripción.',
         ].map((text, i) => <li key={text}><span>{i + 1}</span><p>{text}</p></li>)}</ol>
         <a className="hco-pay" href={reference ? order.href : undefined} aria-disabled={!order.valid || !reference} target="_blank" rel="noopener noreferrer" onClick={e => { if (!order.valid || !reference) { e.preventDefault(); identity.current?.focus(); } }}><WhatsappIcon />Pagar {order.amount} por WhatsApp</a>
-        <div className="hco-verification hco-field"><label htmlFor="hco-otp">Código de verificación del pago</label>
-          <p>Después de pagar, el asesor te enviará por WhatsApp un código de 6 dígitos. Escríbelo aquí para activar tu suscripción. Caduca en 15 minutos y solo funciona en esta sesión.</p>
-          <input id="hco-otp" inputMode="numeric" autoComplete="one-time-code" maxLength={6} placeholder="······" value={otp} onChange={e => { setOtp(e.target.value.replace(/\D/g, '').slice(0, 6)); setOtpMessage(''); }} />
-          <button type="button" className="hco-verify" disabled={otp.length !== 6 || busy || !reference} onClick={verify}>{busy ? 'Verificando…' : 'Verificar pago'}</button>
-          <span className="hco-otp-status" role="status">{otpMessage || (otp.length > 0 && otp.length < 6 ? `Faltan ${6 - otp.length} dígitos.` : '')}</span>
-        </div>
+        <p className="hco-verification">Después de confirmar el pago, el administrador activará Hashcod Pro en tu cuenta.</p>
         <div className="hco-field hco-fiscal" role="group" aria-label="Comprobante fiscal"><span>¿Quieres comprobante fiscal?</span><div className="hco-choice">
           <button type="button" aria-pressed={fiscal} onClick={() => setFiscal(true)}>Sí</button>
           <button type="button" aria-pressed={!fiscal} onClick={() => setFiscal(false)}>No</button>

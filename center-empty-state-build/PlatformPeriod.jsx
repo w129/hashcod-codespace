@@ -34,7 +34,6 @@ export default function PlatformPeriod() {
       if (!response.ok || !data.ok) throw new Error(data.error || 'No se pudo conectar con la plataforma. Intenta de nuevo.');
       if (!['choose', 'active', 'expired'].includes(data.state)) throw new Error('No se pudo verificar el acceso.');
       const subscription = validateSubscription({ ...data.subscription, serverNow: data.serverNow });
-      if (body?.entry === 'pro' && !(subscription.tier === 'pro' && subscription.expiresAt > subscription.serverNow)) throw new Error('No se pudo activar Hashcod Pro.');
       if (body?.entry === 'free' && data.state !== 'active') throw new Error('No se pudo iniciar la sesión gratuita.');
       // A technical GET that needs renewal is intermediate, not an entitlement revocation.
       if (!body && entered.current && data.state !== 'active') return data;
@@ -92,16 +91,6 @@ export default function PlatformPeriod() {
     return () => window.removeEventListener('hashcod:pro-required', reopen);
   }, []);
 
-  async function verify(code) {
-    if (entering.current) return;
-    entering.current = true; setBusy(true);
-    try {
-      const data = await request({ entry: 'pro', code });
-      if (data.subscription?.tier !== 'pro') throw new Error('No se pudo activar Hashcod Pro.');
-      entered.current = true; setOpen(false);
-    } finally { entering.current = false; if (mounted.current) setBusy(false); }
-  }
-
   async function enter() {
     if (entering.current) return;
     entering.current = true; setBusy(true); setError('');
@@ -155,9 +144,9 @@ export default function PlatformPeriod() {
   const trial = access.trial;      // the free month: shown as available tools, never as a countdown
   return <>
     <div className="hpa-panel" data-state={access.pending ? 'loading' : pro ? 'pro' : trial ? 'trial' : 'free'}>
-      {auth.guest && <div className="hco-reopen hco-reopen--primary" role="note"><PlansIcon />Pase de invitado · Pro por 3 días</div>}
+      {auth.guest && <div className="hco-reopen hco-reopen--primary" role="note"><PlansIcon />Pase de invitado · 3 días</div>}
       {!auth.guest && <button type="button" className="hco-reopen hco-reopen--primary" onClick={() => { setError(''); setOpen(true); }}><PlansIcon />Ver planes de Hashcod Pro</button>}
-      <p className="hpa-status" role="status"><span className="hpa-dot" aria-hidden="true" />{auth.guest ? `Invitado · ${access.pending ? 'Comprobando Hashcod Pro…' : pro ? 'Hashcod Pro activo' : 'Hashcod Pro no disponible'} · hasta ${new Date(auth.guestUntil * 1000).toLocaleString()}` : access.pending ? 'Comprobando tu suscripción…' : pro ? `Hashcod Pro activo · 25 solicitudes al mes · hasta ${new Date(access.expiresAt * 1000).toLocaleDateString()}` : trial ? 'Herramientas disponibles · La primera tokenización, el certificado PSOT y la revisión con IA son de Hashcod Pro.' : 'Modo gratuito · Los beneficios Pro están bloqueados hasta validar tu código.'}</p>
+      <p className="hpa-status" role="status"><span className="hpa-dot" aria-hidden="true" />{auth.guest ? `Invitado · Hasta ${new Date(auth.guestUntil * 1000).toLocaleString()}` : access.pending ? 'Comprobando tu suscripción…' : pro ? `Hashcod Pro activo · 25 solicitudes al mes · hasta ${new Date(access.expiresAt * 1000).toLocaleDateString()}` : trial ? 'Herramientas disponibles · La primera tokenización, el certificado PSOT y la revisión con IA son de Hashcod Pro.' : 'Modo gratuito · Los beneficios Pro están bloqueados hasta que un administrador active tu cuenta.'}</p>
       {auth.required && auth.email && <p className="hpa-account">{auth.guest ? 'Invitado · Acceso de 3 días' : `Cuenta: ${auth.email}`} </p>}
     </div>
     {error && !open && <p className="hpa-error" role="alert">{error}</p>}
@@ -165,7 +154,7 @@ export default function PlatformPeriod() {
     {auth.need && accepted && !validitySeen && <ValidityGate onDone={passValidity} />}
     {auth.need && accepted && validitySeen && <AuthScreen providers={auth.providers} available={auth.available} recovery={auth.recovery} turnstile={auth.turnstile} />}
     {open && accepted && auth.loaded && !auth.need && auth.guest && period.state !== 'active' && <div className="hpa-guest-opening" role="status">{error || 'Abriendo tu acceso de invitado…'}{error && <button type="button" onClick={enter} disabled={busy}>Reintentar</button>}</div>}
-    {open && accepted && auth.loaded && !auth.need && !auth.guest && <EntryCheckout onEnter={enter} onVerify={verify} reference={period.reference || ''} busy={busy} error={error} />}
+    {open && accepted && auth.loaded && !auth.need && !auth.guest && <EntryCheckout onEnter={enter} reference={period.reference || ''} busy={busy} error={error} />}
   </>;
 }
 

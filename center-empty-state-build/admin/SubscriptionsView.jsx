@@ -3,7 +3,7 @@ import { fetchWithActionProof } from './adminPasskey';
 import { motion, useReducedMotion } from 'motion/react';
 import { Checkbox, CheckboxIndicator } from '../animate-ui/checkbox';
 import { Highlight, HighlightItem } from '../animate-ui/highlight';
-import { activationMessage, AFFILIATE_PARTNERS, parseOrderMessage, SEPARATE_EXTRAS } from '../checkout-data';
+import { SEPARATE_EXTRAS } from '../checkout-data';
 import JupyterIcon from '../JupyterIcon';
 import WordcraftIcon from '../WordcraftIcon';
 import PsotIcon from '../PsotIcon';
@@ -12,7 +12,6 @@ import PsotIcon from '../PsotIcon';
 //  - Herramientas aparte: assign or remove the tools sold apart from Pro (PSOT certificate, Jupyter MFA, Hashcod Craft) per account
 //    (POST /api/admin/addon-grant, /api/admin/addon-revoke). An account only sees Jupyter MFA and Hashcod Craft once assigned.
 //  - Pro por cuenta: give or take away Hashcod Pro on existing accounts (POST /api/admin/pro-grant, /api/admin/pro-revoke; the list is /api/admin/accounts).
-//  - Pagos: confirm a WhatsApp payment and issue the 6-digit activation code (what "Administrar pagos" did) through /api/platform-subscription.
 //  - Solicitudes: the private area of tokenization requests (what "Área privada de solicitudes" did) through /api/hashcod-tokenization.
 // The last two keep their own protections (private key + platform period of this browser); only the page around them changed.
 
@@ -236,50 +235,6 @@ function KeyGate({ onAuthorized, busy, setBusy }) {
   </form>;
 }
 
-function PaymentsTab({ authorized, setAuthorized }) {
-  const id = useId();
-  const [busy, setBusy] = useState(false), [pasted, setPasted] = useState(''), [reference, setReference] = useState(''), [plan, setPlan] = useState('monthly');
-  const [confirmed, setConfirmed] = useState(false), [result, setResult] = useState(null), [error, setError] = useState(''), [copied, setCopied] = useState(false), [now, setNow] = useState(Date.now());
-  useEffect(() => { if (!result) return undefined; const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, [result]);
-  const detected = parseOrderMessage(pasted);
-  const left = result ? Math.max(0, result.expiresAt - Math.floor(now / 1000)) : 0;
-  function readOrder(text) {
-    setPasted(text);
-    const order = parseOrderMessage(text);
-    if (order.reference) setReference(order.reference);
-    if (order.plan) setPlan(order.plan);
-  }
-  async function issue(event) {
-    event.preventDefault();
-    if (busy || !confirmed) return;
-    setBusy(true); setError(''); setResult(null);
-    try { setResult(await post('/api/platform-subscription', { action: 'issue', reference: reference.trim(), plan, confirmedPayment: true })); setConfirmed(false); }
-    catch (e) { if (e.status === 403 && !e.platform) setAuthorized(false); setError(e.message); }
-    setBusy(false);
-  }
-  async function copy() {
-    try { await navigator.clipboard.writeText(result.code); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch { setError('No se pudo copiar; selecciona el código a mano.'); }
-  }
-  return <section className="hadm-card hadm-sub-card" aria-labelledby={`${id}-t`}>
-    <h2 id={`${id}-t`}>Pagos: código de activación</h2>
-    <p className="hadm-note">Pega el pedido de WhatsApp, comprueba que el pago llegó y emite el código de 6 dígitos. Solo funciona en la sesión del cliente.</p>
-    {!authorized ? <KeyGate onAuthorized={() => setAuthorized(true)} busy={busy} setBusy={setBusy} /> : <form className="hadm-form" onSubmit={issue}>
-      <label className="hadm-field"><span>Pedido del cliente (WhatsApp)</span><textarea rows={4} maxLength={4000} autoComplete="off" value={pasted} onChange={e => readOrder(e.target.value)} placeholder="Hola, quiero suscribirme a Hashcod Pro…" /></label>
-      {pasted && <p className="hadm-note" role="status">{detected.reference ? `Referencia detectada: ${detected.reference.slice(0, 8)}…${detected.reference.slice(-4)}${detected.plan ? ` · Plan ${detected.plan === 'yearly' ? 'anual' : 'mensual'}` : ''}` : 'No se encontró la referencia en el mensaje; escríbela abajo.'}</p>}
-      {pasted && Object.keys(detected.partners || {}).length > 0 && <p className="hadm-note hadm-inline" role="alert">Pide descuento por {AFFILIATE_PARTNERS.filter(p => detected.partners[p.key]).map(p => { const plan = p.plans?.find(pl => pl.key === detected.partners[p.key]); return plan ? `${p.label} (${plan.label})` : p.label; }).join(' y ')}: compruébalo en su panel de afiliados antes de confirmar el pago.</p>}
-      <label className="hadm-field"><span>Referencia</span><input autoComplete="off" maxLength={36} value={reference} onChange={e => setReference(e.target.value)} required /></label>
-      <label className="hadm-field"><span>Plan pagado</span><select value={plan} onChange={e => setPlan(e.target.value)}><option value="monthly">Mensual · US$20</option><option value="yearly">Anual · US$192</option></select></label>
-      <label className="hadm-confirm"><Checkbox checked={confirmed} onCheckedChange={v => setConfirmed(v === true)} className="hadm-check" aria-label="He comprobado que este pago fue recibido"><CheckboxIndicator className="hadm-check-mark" /></Checkbox>He comprobado que este pago fue recibido.</label>
-      <div className="hadm-row"><button type="submit" className="hadm-btn hadm-btn--danger" disabled={busy || !confirmed || !reference.trim()}>{busy ? 'Emitiendo…' : 'Emitir código de activación'}</button></div>
-    </form>}
-    {error && authorized && <p className="hadm-error-text" role="alert">{error}</p>}
-    {result && <div className="hadm-code" role="status"><b className="hadm-code-value">{result.code}</b>
-      <span className="hadm-note">Plan {result.plan === 'yearly' ? 'anual' : 'mensual'} · {left > 0 ? `caduca en ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` : 'caducó: emite uno nuevo'}</span>
-      <span className="hadm-row"><button type="button" className="hadm-btn" disabled={left === 0} onClick={copy}>{copied ? 'Copiado' : 'Copiar código'}</button>
-        <a className="hadm-btn" aria-disabled={left === 0} target="_blank" rel="noopener noreferrer" href={left > 0 ? `https://wa.me/?text=${encodeURIComponent(activationMessage(result.code))}` : undefined}>Enviar por WhatsApp</a></span></div>}
-  </section>;
-}
-
 function RequestsTab({ authorized, setAuthorized }) {
   const id = useId();
   const [busy, setBusy] = useState(false), [rows, setRows] = useState([]), [offset, setOffset] = useState(0), [more, setMore] = useState(false), [error, setError] = useState(''), [notice, setNotice] = useState('');
@@ -323,7 +278,7 @@ function RequestsTab({ authorized, setAuthorized }) {
   </section>;
 }
 
-const TABS = [['pro', 'Pro por cuenta'], ['aparte', 'Herramientas aparte'], ['pagos', 'Pagos'], ['solicitudes', 'Solicitudes']];
+const TABS = [['pro', 'Pro por cuenta'], ['aparte', 'Herramientas aparte'], ['solicitudes', 'Solicitudes']];
 
 export default function SubscriptionsView() {
   const reduce = useReducedMotion();
@@ -333,6 +288,6 @@ export default function SubscriptionsView() {
       {TABS.map(([value, label]) => <button key={value} type="button" role="tab" aria-selected={tab === value} className="hadm-tab" onClick={() => setTab(value)}>
         {label}{tab === value && <motion.span layoutId="hadm-sub-underline" className="hadm-tab-line" transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 36 }} />}</button>)}
     </div>
-    {tab === 'pro' ? <ProTab /> : tab === 'aparte' ? <AddonsTab /> : tab === 'pagos' ? <PaymentsTab authorized={authorized} setAuthorized={setAuthorized} /> : <RequestsTab authorized={authorized} setAuthorized={setAuthorized} />}
+    {tab === 'pro' ? <ProTab /> : tab === 'aparte' ? <AddonsTab /> : <RequestsTab authorized={authorized} setAuthorized={setAuthorized} />}
   </div>;
 }

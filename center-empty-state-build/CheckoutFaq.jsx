@@ -23,7 +23,7 @@ const ITEMS = [
   },
   {
     title: '¿Cómo funciona el pago?',
-    content: 'Pulsas el botón y se abre WhatsApp con tu pedido ya escrito. Un asesor de Hashcod te responde con las instrucciones de pago. Al confirmar tu pago, te envía un código de 6 dígitos que escribes aquí para activar tu suscripción.',
+    content: 'Pulsas el botón y se abre WhatsApp con tu pedido ya escrito. Un asesor de Hashcod te responde con las instrucciones de pago. Al confirmar el pago, la administración activa Hashcod Pro en tu cuenta.',
   },
   {
     title: '¿Es seguro? ¿Piden datos de tarjeta?',

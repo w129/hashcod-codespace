@@ -4,6 +4,7 @@ require_once __DIR__ . '/mldsa-access.php';
 require_once __DIR__ . '/policy-consent-lib.php';
 require_once __DIR__ . '/platform-auth-lib.php';
 require_once __DIR__ . '/platform-invite-lib.php';
+require_once __DIR__ . '/account-pro-lib.php';
 
 function platformPeriodData(): ?array {
     $raw = (string)($_COOKIE['hashcod_platform_period_v1'] ?? '');
@@ -30,10 +31,11 @@ function platformPeriodActive(): bool {
         && is_int($data['expiresAt'] ?? null) && $data['expiresAt'] > time()
         && is_string($data['token'] ?? null) && $data['token'] !== '';
 }
-function platformProActive(): bool {
-    $data = platformPeriodData();
-    return platformPeriodActive() && is_int($data['proExpiresAt'] ?? null) && $data['proExpiresAt'] > time();
+function platformProEnds(): ?int {
+    $session = hashcodAuthSession();
+    return $session !== null && platformPeriodActive() ? accountProEnds($session['uid']) : null;
 }
+function platformProActive(): bool { return platformProEnds() !== null; }
 /**
  * The free month: every new session counts a trial window from its first entry (the server keeps it; `trialEndsAt` rides in the signed cookie and is
  * never sent to the browser as a date). During it the tools behind `platformPeriodGuard(true)` (Toolbook tools, Files, workspace) are open; what is
@@ -52,7 +54,7 @@ function platformPaidGuard(): void {
     http_response_code(403);
     header('Content-Type: application/json; charset=utf-8');
     header('Cache-Control: no-store');
-    echo json_encode(['ok' => false, 'code' => platformPeriodActive() ? 'subscription_required' : (platformPeriodExpired() ? 'platform_period_expired' : 'platform_period_required'), 'error' => platformPeriodActive() ? 'Esta función requiere Hashcod Pro. Valida el código de tu pago.' : 'Inicia la sesión desde Entrar Gratis. Si ya entraste, recarga la plataforma.']);
+    echo json_encode(['ok' => false, 'code' => platformPeriodActive() ? 'subscription_required' : (platformPeriodExpired() ? 'platform_period_expired' : 'platform_period_required'), 'error' => platformPeriodActive() ? 'Esta función requiere Hashcod Pro. Solicita la activación de tu cuenta al administrador.' : 'Inicia la sesión desde Entrar Gratis. Si ya entraste, recarga la plataforma.']);
     exit;
 }
 function platformPeriodGuard(bool $requirePro = false): void {
@@ -64,6 +66,6 @@ function platformPeriodGuard(bool $requirePro = false): void {
     header('Content-Type: application/json; charset=utf-8');
     header('Cache-Control: no-store');
     $proRequired = platformPeriodActive() && $requirePro;
-    echo json_encode(['ok' => false, 'code' => $proRequired ? 'subscription_required' : ($expired ? 'platform_period_expired' : 'platform_period_required'), 'error' => $proRequired ? 'Esta función requiere Hashcod Pro. Valida el código de tu pago.' : 'Inicia la sesión desde Entrar Gratis. Si ya entraste, recarga la plataforma.']);
+    echo json_encode(['ok' => false, 'code' => $proRequired ? 'subscription_required' : ($expired ? 'platform_period_expired' : 'platform_period_required'), 'error' => $proRequired ? 'Esta función requiere Hashcod Pro. Solicita la activación de tu cuenta al administrador.' : 'Inicia la sesión desde Entrar Gratis. Si ya entraste, recarga la plataforma.']);
     exit;
 }

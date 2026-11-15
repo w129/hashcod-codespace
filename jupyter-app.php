@@ -33,12 +33,18 @@ function jupyterAppHeaders(string $type, bool $html, string $inlineHashes = ''):
 function jupyterAppServe(string $uri): bool {
     if ($uri !== '/jupyter' && strpos($uri, JUPYTER_PREFIX) !== 0) return false;
     $accountStorage = $uri === JUPYTER_PREFIX . 'api/account-storage';
-    if (!$accountStorage && !in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)) { http_response_code(405); header('Allow: GET, HEAD'); return true; }
+    $pluginCatalog = $uri === JUPYTER_PREFIX . 'api/plugin-catalog';
+    if (!$accountStorage && !$pluginCatalog && !in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)) { http_response_code(405); header('Allow: GET, HEAD'); return true; }
     if (getenv('HASHCOD_JUPYTER_OPEN') !== '1') {   // tests only: skip the platform period
         require_once __DIR__ . '/platform-period-lib.php';
         platformPeriodGuard(false);
         require_once __DIR__ . '/account-addons-lib.php';
         accountAddonGuard('jupyter');   // Jupyter MFA is sold apart: only accounts an administrator assigned it to
+    }
+    if ($pluginCatalog) {
+        require_once __DIR__ . '/jupyter-plugin-catalog.php';
+        jupyterPluginCatalogServe();
+        return true;
     }
     if ($accountStorage) {
         require_once __DIR__ . '/jupyter-account-storage.php';

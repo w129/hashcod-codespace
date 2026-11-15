@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import HscOwnership from './HscOwnership';
 import { createHscWallet, verifyHscWallet } from './hsc-wallet.mjs';
 
 export default function HscWallet() {
@@ -50,7 +51,7 @@ export default function HscWallet() {
 
   return <section className="hst-body" aria-label="Red y billetera HSC">
     <h3 className="hst-h">Red y billetera HSC</h3>
-    <p className="htk-muted">Los HSC se registran en el libro de constancias PSOT. La red propia y las transferencias están pendientes.</p>
+    <p className="htk-muted">El libro de Hashcod registra las asignaciones y transferencias firmadas de HSC. El administrador publica las operaciones.</p>
     <p className="htk-muted">La billetera se crea en este navegador. Descarga el respaldo cifrado antes de cambiar de pestaña y conserva la frase para recuperarla.</p>
     {!supported && <p className="htk-error" role="alert">Se necesita HTTPS o un entorno local seguro para usar la billetera.</p>}
     <form className="hst-grid" onSubmit={event => event.preventDefault()}>
@@ -70,5 +71,6 @@ export default function HscWallet() {
     {error && <p className="htk-error" role="alert">{error}</p>}
     {notice && <p className="htk-notice" role="status">{notice}</p>}
     {address && <dl className="hst-result"><dt>Dirección pública de la billetera local</dt><dd className="hst-mono" style={{ overflowWrap: 'anywhere' }}>{address}</dd></dl>}
+    <HscOwnership wallet={wallet} />
   </section>;
 }

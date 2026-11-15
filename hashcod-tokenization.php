@@ -95,6 +95,9 @@ if ($action === 'submit') {
         $forward['offset'] = is_int($body['offset'] ?? null) ? $body['offset'] : 0;
     }
 }
+if ($action === 'submit') {
+    hcsForwardResponse(hcsCall('tokenization.submit', $forward));
+}
 $result = tokenizationWorker($action, $forward);
 $data = $result['data'];
 if ($action === 'auth' && !empty($data['ok']) && !$sealTicket($data)) hcsJson(['ok' => false, 'error' => 'No se pudo verificar el acceso.'], 503);

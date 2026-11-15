@@ -11,6 +11,7 @@ import { merkleRoot, sha512File, sha512Text } from './seal-hash';
 import { takeSealPrefill } from './seal-prefill';
 import SealIntegrations from './SealIntegrations';
 import SealSummary from './SealSummary';
+import HscWallet from './HscWallet';
 import SealProject from './SealProject';
 import { SealRequestsQueue, SealSelfRequest, MyRequestsList, RequestUpdates } from './SealRequests';
 import { useAddons } from './addons-state';
@@ -369,6 +370,7 @@ function SealAdmin() {
           <button type="button" role="tab" aria-selected={tab === 'list'} onClick={() => setTab('list')}>Emitidas</button>
           <button type="button" role="tab" aria-selected={tab === 'requests'} onClick={() => setTab('requests')}>Solicitudes</button>
           <button type="button" role="tab" aria-selected={tab === 'integrations'} onClick={() => setTab('integrations')}>Integraciones</button>
+          <button type="button" role="tab" aria-selected={tab === 'wallet'} onClick={() => setTab('wallet')}>Red y billetera HSC</button>
           <button type="button" role="tab" aria-selected={tab === 'summary'} onClick={() => setTab('summary')}>Resumen</button>
         </div>
 
@@ -481,6 +483,7 @@ function SealAdmin() {
 
         {tab === 'requests' && <SealRequestsQueue onIssue={issueRequest} />}
         {tab === 'integrations' && <SealIntegrations />}
+        {tab === 'wallet' && <HscWallet />}
         {tab === 'summary' && <SealSummary />}
         {tab === 'list' && <div className="hst-body">
           {items.length === 0 ? <p className="htk-muted" role="status">Aún no hay constancias emitidas.</p> : <ul className="hst-list">

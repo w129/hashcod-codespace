@@ -15,6 +15,7 @@ import { ILauncher } from '@jupyterlab/launcher';
 import { IDefaultFileBrowser } from '@jupyterlab/filebrowser';
 import { LabIcon } from '@jupyterlab/ui-components';
 import { addJupyterSvr } from './jupyter-svr';
+import accountDrive from './account-drive';
 import { addOpencriptg } from './opencriptg';
 import { addKikumap } from './kikumap';
 import { bunSvg, clojureSvg, coffeeSvg, composeSvg, dartSvg, handlebarsSvg, javaSvg, makefileSvg, shellSvg, dotenvSvg, gitSvg, logSvg, xmlSvg, juliaSvg, latexSvg, lessSvg, yamlSvg } from './icons';
@@ -197,4 +198,4 @@ const plugin: JupyterFrontEndPlugin<void> = {
   }
 };
 
-export default plugin;
+export default [accountDrive, plugin];

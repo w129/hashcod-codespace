@@ -1,6 +1,6 @@
 import { sql, json, fail, mac, equal, rate, code, fileId, ticket, openTicket } from './core.ts';
 import { contact, adminKey, statusUpdate, aiProvenance, constanciaLink } from './tokenization-validation.ts';
-import { requirePro } from './subscription.ts';
+import { requireAccountPro } from './subscription.ts';
 
 export async function activePeriod(value: unknown) {
   if (typeof value !== 'string') fail(403, 'Primero confirma tu plazo en la plataforma.');
@@ -19,7 +19,7 @@ export async function tokenization(action: string, request: Request, body: any) 
   if (request.method !== 'POST') fail(405, 'Method not allowed.');
   const period = await activePeriod(body.token);
   if (action === 'submit') {
-    await requirePro(period);
+    if (!await requireAccountPro('tokenization.submit', body)) fail(403, 'Esta función requiere Hashcod Pro. Solicita la activación de tu cuenta al administrador.');
     const id = fileId(body.id), supplied = code(body.code), details = contact(body), provenance = aiProvenance(body);
     await rate('tokenization-submit|' + period, 10);
     await rate('tokenization-file|' + id, 8);
@@ -28,9 +28,7 @@ export async function tokenization(action: string, request: Request, body: any) 
     if (!file || !equal(file.code_hash, await mac('code|' + id + '|' + supplied))) fail(403, 'Código del archivo incorrecto o archivo no disponible.');
     // Idempotent for retries/double clicks; metadata comes only from the file ledger.
     const saved = await sql.begin(async tx => {
-      // One subscriber lock serialises quota checks across tabs and files.
-      const active = await tx`select period_id from hashcod_shared.subscriptions where period_id=${period} and expires_at>now() for update`;
-      if (!active[0]) fail(403, 'Esta función requiere Hashcod Pro.');
+      await tx`select pg_advisory_xact_lock(hashtextextended(${'tokenization|' + period}, 0))`;
       const duplicate = await tx`select id from hashcod_shared.tokenization_requests where period_id=${period} and file_id=${id}`;
       if (duplicate[0]) return [];
       const used = await tx`select count(*)::integer as total from hashcod_shared.tokenization_requests

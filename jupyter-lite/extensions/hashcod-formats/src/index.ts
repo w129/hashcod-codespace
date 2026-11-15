@@ -15,6 +15,7 @@ import { ILauncher } from '@jupyterlab/launcher';
 import { IDefaultFileBrowser } from '@jupyterlab/filebrowser';
 import { LabIcon } from '@jupyterlab/ui-components';
 import { addJupyterSvr } from './jupyter-svr';
+import { registerWorkspaceTokenization } from './send-workspace';
 import accountDrive from './account-drive';
 import { addOpencriptg } from './opencriptg';
 import { addKikumap } from './kikumap';
@@ -178,6 +179,7 @@ const plugin: JupyterFrontEndPlugin<void> = {
   autoStart: true,
   requires: [ILauncher, IDefaultFileBrowser],
   activate: (app: JupyterFrontEnd, launcher: ILauncher, browser: IDefaultFileBrowser): void => {
+    registerWorkspaceTokenization(app);
     FORMATS.forEach((format, index) => {
       // the file browser shows these files with their logo, and they open in the text editor
       if (format.register !== false) app.docRegistry.addFileType({ name: `hashcod-${format.id}`, displayName: format.label.replace(/ File$/, ''),

@@ -24,7 +24,8 @@
     "@jupyterlab/ui-components": "4.5.7",
     "@jupyterlite/services": "0.7.6",
     "@lumino/widgets": "^2.3.1-alpha.1",
-    "localforage": "1.10.0"
+    "localforage": "1.10.0",
+    "jszip": "3.10.1"
   },
   "devDependencies": {
     "@jupyterlab/builder": "4.5.7",

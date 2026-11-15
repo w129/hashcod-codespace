@@ -53,6 +53,8 @@ function jupyterAppServe(string $uri): bool {
         return true;
     }
     $rel = rawurldecode(substr($uri, strlen(JUPYTER_PREFIX)));
+    $previewFrame = $rel === 'web-preview-frame';
+    if ($previewFrame) $rel = 'extensions/@hashcod/jupyter-formats/static/web-preview/frame.html';
     if ($rel === '') { header('Location: ' . JUPYTER_PREFIX . 'lab/index.html', true, 302); return true; }
     $file = realpath($root . '/' . $rel);
     if ($file !== false && is_dir($file)) $file = realpath($file . '/index.html');
@@ -70,6 +72,12 @@ function jupyterAppServe(string $uri): bool {
         foreach (array_unique($m[1]) as $code) if (trim($code) !== '') $hashes .= " 'sha256-" . base64_encode(hash('sha256', $code, true)) . "'";
     }
     jupyterAppHeaders($mimes[$ext] ?? 'application/octet-stream', in_array($ext, ['html', 'json', 'ipynb', 'webmanifest'], true), $hashes);
+    if ($previewFrame) {
+        // Source files are rendered only in this opaque-origin document.
+        header("Content-Security-Policy: sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'self'");
+        header('Referrer-Policy: no-referrer');
+        header('Cache-Control: no-store');
+    }
     if (basename($file) === 'service-worker.js') header('Service-Worker-Allowed: ' . JUPYTER_PREFIX);
     header('Content-Length: ' . (int)filesize($file));
     while (ob_get_level()) ob_end_clean();

@@ -16,10 +16,16 @@ import { IDefaultFileBrowser } from '@jupyterlab/filebrowser';
 import { LabIcon } from '@jupyterlab/ui-components';
 import { addJupyterSvr } from './jupyter-svr';
 import { registerWorkspaceTokenization } from './send-workspace';
+import { registerWebPreview } from './web-preview';
 import accountDrive from './account-drive';
 import { addOpencriptg } from './opencriptg';
 import { addKikumap } from './kikumap';
 import { bunSvg, clojureSvg, coffeeSvg, composeSvg, dartSvg, handlebarsSvg, javaSvg, makefileSvg, shellSvg, dotenvSvg, gitSvg, logSvg, xmlSvg, juliaSvg, latexSvg, lessSvg, yamlSvg } from './icons';
+
+function webFormatIcon(id: string, color: string, label: string): LabIcon {
+  return new LabIcon({ name: 'hashcod-formats:' + id, svgstr:
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="${color}"/><text x="12" y="15" text-anchor="middle" fill="white" font-family="sans-serif" font-size="6" font-weight="bold">${label}</text></svg>` });
+}
 
 const cIcon = new LabIcon({
   name: 'hashcod-formats:c',
@@ -149,6 +155,18 @@ const FORMATS: Format[] = [
     initial: "#include <stdio.h>\n\nint main(void) {\n    puts(\"Hola desde C\");\n    return 0;\n}\n"
   },
   {
+    id: 'html', label: 'HTML File', extension: '.html', extensions: [], mimeType: 'text/html', icon: webFormatIcon('html', '#e34f26', 'HTML'), register: false, fileName: 'index',
+    initial: '<!doctype html>\n<html lang="es">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Mi página</title>\n  <link rel="stylesheet" href="styles.css">\n</head>\n<body>\n  <h1>Mi página</h1>\n  <script src="main.ts"></script>\n</body>\n</html>\n'
+  },
+  {
+    id: 'css', label: 'CSS File', extension: '.css', extensions: [], mimeType: 'text/css', icon: webFormatIcon('css', '#1572b6', 'CSS'), register: false, fileName: 'styles',
+    initial: 'body {\n  font-family: system-ui, sans-serif;\n  margin: 2rem;\n}\n'
+  },
+  {
+    id: 'typescript', label: 'TypeScript File', extension: '.ts', extensions: [], mimeType: 'application/typescript', icon: webFormatIcon('typescript', '#3178c6', 'TS'), register: false, fileName: 'main',
+    initial: 'const title: string = "Mi página";\ndocument.querySelector("h1")?.setAttribute("title", title);\n'
+  },
+  {
     id: 'php', label: 'PHP File', extension: '.php', extensions: ['.php'], mimeType: 'application/x-httpd-php', icon: phpIcon,
     initial: "<?php\n\ndeclare(strict_types=1);\n\necho \"Hola desde PHP\", PHP_EOL;\n"
   },
@@ -180,6 +198,7 @@ const plugin: JupyterFrontEndPlugin<void> = {
   requires: [ILauncher, IDefaultFileBrowser],
   activate: (app: JupyterFrontEnd, launcher: ILauncher, browser: IDefaultFileBrowser): void => {
     registerWorkspaceTokenization(app);
+    registerWebPreview(app, browser);
     FORMATS.forEach((format, index) => {
       // the file browser shows these files with their logo, and they open in the text editor
       if (format.register !== false) app.docRegistry.addFileType({ name: `hashcod-${format.id}`, displayName: format.label.replace(/ File$/, ''),

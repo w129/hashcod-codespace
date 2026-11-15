@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Vista previa web</title></head>
+<body>Preparando la vista previa…
+<script>
+(() => {
+  const root = 'https://preview.invalid/';
+  let port, assets, locationPath, id = 0;
+  const pending = new Map();
+  const mime = { png: 'image/png', jpeg: 'image/jpeg', jpg: 'image/jpeg', gif: 'image/gif',
+    webp: 'image/webp', svg: 'image/svg+xml', ico: 'image/x-icon', woff: 'font/woff', woff2: 'font/woff2',
+    html: 'text/html', htm: 'text/html', css: 'text/css', js: 'text/javascript', json: 'application/json' };
+  const encode = path => '/' + path.split('/').map(encodeURIComponent).join('/');
+  function lookup(value, base = locationPath) {
+    try {
+      const url = new URL(value, base);
+      if (url.origin !== new URL(root).origin) return null;
+      return { url, path: decodeURIComponent(url.pathname.slice(1)) };
+    } catch { return null; }
+  }
+  function request(data) {
+    return new Promise((resolve, reject) => {
+      const idForRequest = ++id;
+      const timeout = setTimeout(() => {
+        pending.delete(idForRequest);
+        reject(new Error('No hubo respuesta de la vista previa.'));
+      }, 32000);
+      pending.set(idForRequest, { resolve, reject, timeout });
+      port.postMessage({ id: idForRequest, ...data });
+    });
+  }
+  function dataUrl(path) {
+    const item = assets[path];
+    if (!item) return '';
+    const type = mime[path.split('.').pop().toLowerCase()] || 'application/octet-stream';
+    return item.base64 ? 'data:' + type + ';base64,' + item.content : 'data:' + type + ',' + encodeURIComponent(item.content);
+  }
+  function css(text, base, depth = 0) {
+    if (depth > 8) return '';
+    return text.replace(/@import\s+(?:url\(\s*)?(['"]?)([^'";)\s]+)\1\s*\)?\s*;/gi, (_, quote, raw) => {
+      const target = lookup(raw, base);
+      return target && assets[target.path] ? css(assets[target.path].content, target.url, depth + 1) : '';
+    }).replace(/url\(\s*(['"]?)(.*?)\1\s*\)/gi, (match, quote, raw) => {
+      if (raw.startsWith('data:') || raw.startsWith('#')) return match;
+      const target = lookup(raw, base);
+      return target ? 'url("' + dataUrl(target.path) + '")' : 'url("")';
+    });
+  }
+  async function localFetch(input, options = {}) {
+    const target = lookup(typeof input === 'string' || input instanceof URL ? input : input.url);
+    if (!target) throw new TypeError('La vista previa solo permite solicitudes a archivos del proyecto.');
+    if (/\.php$/i.test(target.path)) {
+      const body = options.body instanceof URLSearchParams ? options.body.toString() : options.body;
+      if (body != null && typeof body !== 'string') throw new TypeError('Usa un cuerpo de texto o URLSearchParams.');
+      const type = new Headers(options.headers).get('content-type') || (options.body instanceof URLSearchParams ? 'application/x-www-form-urlencoded' : 'text/plain');
+      const response = await request({ url: target.url.pathname + target.url.search,
+        method: String(options.method || 'GET').toUpperCase(), body, type });
+      return new Response([204, 205, 304].includes(response.status) ? null : response.text,
+        { status: response.status || 200, headers: { 'content-type': response.type || 'text/plain' } });
+    }
+    const item = assets[target.path];
+    if (!item) return new Response('Archivo no disponible', { status: 404 });
+    const type = mime[target.path.split('.').pop().toLowerCase()] || 'application/octet-stream';
+    return new Response(item.base64 ? Uint8Array.from(atob(item.content), c => c.charCodeAt(0)) : item.content,
+      { headers: { 'content-type': type } });
+  }
+  window.fetch = localFetch;
+
+  async function render(target, options) {
+    locationPath = target.url;
+    const response = await localFetch(target.url.href, options);
+    const markup = await response.text();
+    if (!response.ok) throw new Error(markup);
+    const page = new DOMParser().parseFromString(markup, 'text/html');
+    for (const el of page.querySelectorAll('base, iframe, object, embed, meta[http-equiv]')) el.remove();
+    for (const link of page.querySelectorAll('link')) {
+      const value = lookup(link.getAttribute('href'));
+      if (!(link.rel.toLowerCase() === 'stylesheet' && value && assets[value.path])) { link.remove(); continue; }
+      const style = page.createElement('style');
+      style.textContent = css(assets[value.path].content, value.url);
+      link.replaceWith(style);
+    }
+    for (const style of page.querySelectorAll('style')) style.textContent = css(style.textContent, locationPath);
+    for (const image of page.querySelectorAll('img[src], source[src]')) {
+      const raw = image.getAttribute('src');
+      const value = lookup(raw);
+      if (!raw.startsWith('data:')) {
+        const src = value && dataUrl(value.path);
+        if (src) image.setAttribute('src', src);
+        else image.removeAttribute('src');
+      }
+      image.removeAttribute('srcset');
+    }
+    const scripts = [...page.querySelectorAll('script')];
+    for (const script of scripts) {
+      const src = script.getAttribute('src');
+      if (src) {
+        const value = lookup(src);
+        if (!value || !assets[value.path]) { script.remove(); continue; }
+        script.removeAttribute('src');
+        let source = assets[value.path].content;
+        if (/\.ts$/i.test(value.path)) source = (await request({ typescript: source })).text;
+        script.textContent = source;
+      }
+    }
+    document.documentElement.replaceChildren(page.head, page.body);
+    for (const script of document.querySelectorAll('script')) {
+      const active = document.createElement('script');
+      for (const { name, value } of script.attributes) active.setAttribute(name, value);
+      active.textContent = script.textContent;
+      script.replaceWith(active);
+    }
+  }
+
+  function showError(error) { document.body.textContent = error.message || 'No se pudo abrir la vista previa.'; }
+  document.addEventListener('click', event => {
+    const anchor = event.target.closest?.('a[href]');
+    if (!anchor) return;
+    const raw = anchor.getAttribute('href');
+    if (raw.startsWith('#')) return;
+    event.preventDefault();
+    const target = lookup(raw);
+    if (target && /\.(?:html?|php)$/i.test(target.path)) void render(target).catch(showError);
+  });
+  document.addEventListener('submit', event => {
+    event.preventDefault();
+    const form = event.target;
+    const target = lookup(form.getAttribute('action') || locationPath.href);
+    if (!target || !/\.php$/i.test(target.path)) return;
+    const body = new URLSearchParams();
+    for (const [key, value] of new FormData(form)) {
+      if (typeof value !== 'string') return showError(new Error('La vista previa admite formularios de texto.'));
+      body.append(key, value);
+    }
+    if (form.method === 'post') void render(target, { method: 'POST', body }).catch(showError);
+    else {
+      target.url.search = body.toString();
+      void render(target).catch(showError);
+    }
+  });
+  window.addEventListener('message', function init(event) {
+    if (event.source !== parent || !event.ports[0] || !event.data?.assets) return;
+    window.removeEventListener('message', init);
+    port = event.ports[0];
+    assets = event.data.assets;
+    port.onmessage = ({ data }) => {
+      const active = pending.get(data.id);
+      if (!active) return;
+      pending.delete(data.id);
+      clearTimeout(active.timeout);
+      if (data.error) active.reject(new Error(data.error));
+      else active.resolve(data);
+    };
+    void render(lookup(encode(event.data.entry), root)).catch(showError);
+  });
+})();
+</script>
+</body></html>

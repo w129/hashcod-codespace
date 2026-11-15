@@ -31,13 +31,12 @@ function guestAccountEnter(): array {
         $response = hashcodAuthAdmin('POST', '/users', [
             'email' => 'guest-' . bin2hex(random_bytes(16)) . '@guest.hashcod.invalid',
             'password' => bin2hex(random_bytes(32)), 'email_confirm' => true,
-            'app_metadata' => ['hashcod_guest' => ['issuedAt' => $issuedAt, 'until' => $until],
-                'hashcod_pro' => ['until' => $until, 'plan' => 'guest', 'by' => 'guest-entry', 'at' => $issuedAt]],
+            'app_metadata' => ['hashcod_guest' => ['issuedAt' => $issuedAt, 'until' => $until]],
         ], 8);
         $user = $response['data'] ?? null;
         if ($response['status'] < 200 || $response['status'] >= 300 || !is_array($user)
             || !is_string($user['id'] ?? null) || !preg_match('/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/D', $user['id'])
-            || hashcodAuthGuestUntil($user) !== $until || ($user['app_metadata']['hashcod_pro']['until'] ?? null) !== $until)
+            || hashcodAuthGuestUntil($user) !== $until)
             return $fail(503, 'No se pudo iniciar el acceso de invitado. Intenta de nuevo.');
         mldsaCookie(GUEST_ACCOUNT_PASS_COOKIE, mldsaSeal(['kind' => 'guest-account-pass-v1', 'host' => mldsaHost(), 'uid' => $user['id'], 'until' => $until]), time() + 365 * 86400);
     }

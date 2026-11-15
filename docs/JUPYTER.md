@@ -85,3 +85,11 @@ node tests/e2e/test_jupyter_tool.js
 
 Construye JupyterLite (o usa `JUPYTER_BUILD_DIR`), abre la plataforma por https, pulsa el botón, ejecuta Python en el navegador en
 escritorio y teléfono, y comprueba el acceso, la CSP, las rutas y el aviso cuando no está compilado.
+
+## Vista previa HTML, CSS, TypeScript y PHP
+
+En **Other**, crea **HTML File**, **CSS File** y **TypeScript File** en la misma carpeta. Las plantillas iniciales enlazan `index.html` con `styles.css` y `main.ts`. Guarda tus archivos y pulsa **Lanzar HTML o PHP** en la barra superior.
+
+Para combinar PHP con la página, abre un archivo `.php` como entrada, usa un enlace relativo, envía un formulario GET/POST de texto o llama al PHP desde JavaScript o TypeScript con `fetch('./api.php')`. El PHP se ejecuta en un worker de WebAssembly con los scripts PHP de la carpeta del proyecto y puede usar `require` o `include`. Los cambios en el sistema de archivos de ese worker se pierden al cerrar o volver a lanzar la vista.
+
+En esta vista, los scripts TypeScript se transpilan como archivos de navegador. Las dependencias npm, los recursos externos y el acceso a bases de datos remotas están fuera del alcance de la vista previa.

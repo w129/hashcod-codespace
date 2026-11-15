@@ -403,3 +403,23 @@ El libro es permisionado y Hashcod publica sus asientos. La titularidad de bille
 En **Red y billetera HSC → Moneda HSC**, la administración puede emitir una sola unidad por PSOT vigente con billetera asignada. La emisión es explícita. El saldo se contabiliza en unidades enteras de una millonésima de HSC. Los pagos se firman en el navegador y se registran bajo el mismo bloqueo de escritura que la emisión. La revocación del PSOT o el cambio de su titular impiden una nueva emisión de ese PSOT cuando corresponda y no revierten saldos ya emitidos.
 
 Los eventos `hsc-coin-minted` y `hsc-coin-paid` pertenecen al libro permisionado de Hashcod. Un pago firma, en UTF-8 separados por LF, sin salto final: `hashcod-hsc-payment-v1`, DID de red, remitente, destinatario, importe en unidades enteras y hash de la última salida (64 ceros para la primera). La comprobación del saldo y del hash sucede dentro de la transacción de escritura.
+
+### Nodos verificadores de HSC
+
+**Admin → Negocio → Constancias → Red y billetera HSC → Descargar réplica firmada** exporta el diario de la moneda. La réplica incluye direcciones, importes, firmas, identificadores opacos y un compromiso de cada emisión. No contiene archivos, nombres, motivos de revocación, números de PSOT ni sus huellas originales. Maneja las réplicas como datos privados.
+
+Cada operador ejecuta `scripts/hsc-node.mjs` con Node.js 22 o posterior. Fija primero el PEM Ed25519 del emisor por un canal confiable. El campo `issuerPublicKeyPem` del archivo sirve para extraer el PEM y cotejarlo con la llave del emisor publicada en su DID, sin confiar automáticamente en la llave del propio archivo.
+
+```sh
+node scripts/hsc-node.mjs verify hsc-snapshot.json issuer.pem did:web:hashcodcodespace.dev
+openssl genpkey -algorithm Ed25519 -out validator.pem
+openssl pkey -in validator.pem -pubout -out validator.pub.pem
+node scripts/hsc-node.mjs attest hsc-snapshot.json issuer.pem did:web:hashcodcodespace.dev validator.pem > vote.json
+node scripts/hsc-node.mjs quorum hsc-snapshot.json issuer.pem did:web:hashcodcodespace.dev 2 validator1.pub.pem vote1.json validator2.pub.pem vote2.json
+```
+
+Para sincronizar periódicamente, configura en el servidor `HASHCOD_HSC_REPLICA_TOKEN_SHA256` con el SHA-256 hexadecimal de un token aleatorio Base64URL de al menos 32 bytes. Solo los nodos autorizados reciben el token original en `HASHCOD_HSC_REPLICA_TOKEN`. Apunta cada nodo a `https://hashcodcodespace.dev/api/constancia/hsc/network/replica` con el comando `sync SNAPSHOT ISSUER.pem did:web:hashcodcodespace.dev URL`. Usa el mismo archivo en cada ejecución. El nodo verifica las firmas, saldos, emisiones duplicadas y continuidad con su réplica anterior. El quórum usa solo las llaves públicas que el operador fija y cuenta cada llave una sola vez.
+
+El formato de réplica completa admite hasta 20,000 operaciones y aplica un límite de descarga. Conserva la réplica anterior y la llave del emisor al coordinar una rotación. Un bloqueo local `.lock` que sobreviva a una parada de proceso debe retirarse solo después de confirmar que el proceso terminó.
+
+Los validadores pueden auditar y atestiguar independientemente. Hashcod todavía ordena y publica las operaciones y afirma la elegibilidad de cada PSOT para emitir. Un quórum certifica la copia examinada, no reemplaza el escritor ni prueba que el emisor publicó todas las operaciones.

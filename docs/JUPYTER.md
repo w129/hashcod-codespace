@@ -61,8 +61,9 @@ Los archivos que empiezan por punto (`.env`, `.gitignore`) se ven en el explorad
 
 ## Límites
 
-- Los cuadernos se guardan **en el navegador** (IndexedDB). Para conservarlos o moverlos: descargarlos. Borrar los datos del sitio
-  los borra.
+- En la web, el explorador de archivos, los editores y los checkpoints guardan en el espacio privado de la cuenta activa. El almacenamiento usa el PostgreSQL compartido y cifra el contenido con la clave de datos de la plataforma. Las pestañas de una cuenta anterior deben recargarse después de cambiar de sesión.
+- El historial local anterior permanece en IndexedDB. Como ese almacén podía contener archivos de varias cuentas, no se importa automáticamente. Sube al nuevo espacio las copias que hayas descargado y puedas identificar como tuyas.
+- El servidor local de escritorio conserva su almacenamiento sin conexión. Para acceder al espacio sincronizado desde otro equipo, inicia sesión en Jupyter MFA en la versión web.
 - Sin terminal ni acceso al sistema; paquetes con código nativo solo si Pyodide los incluye.
 - La interfaz de JupyterLab está en inglés (el contenido de bienvenida, en español).
 - Pyodide y sus paquetes se descargan de `cdn.jsdelivr.net` la primera vez (unos MB); después quedan en la caché del navegador.

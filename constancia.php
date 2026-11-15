@@ -525,6 +525,27 @@ function constanciaHandleApi($uri): bool {
         return true;
     }
 
+    if ($path === 'hsc/coin' || preg_match('#^hsc/coin/(hsc1-[a-f0-9]{64})$#D', $path, $coinMatch)) {
+        require_once __DIR__ . '/constancia-hsc-coin.php';
+        if ($method === 'GET' && !empty($coinMatch[1])) {
+            constanciaJson(['ok' => true, 'network' => constanciaIssuerDid(), 'balance' => constanciaHscBalance(constanciaDb(), $coinMatch[1])]);
+            return true;
+        }
+        if ($method !== 'POST' || $path !== 'hsc/coin') { constanciaJson(['ok' => false, 'error' => 'Método no permitido.'], 405); return true; }
+        if (!mldsaOriginAllowed()) { constanciaJson(['ok' => false, 'error' => 'Origen no autorizado.'], 403); return true; }
+        try {
+            $result = constanciaHscCoinCommit(constanciaDb(), constanciaBody(4096) ?? []);
+        } catch (InvalidArgumentException $error) {
+            constanciaJson(['ok' => false, 'error' => $error->getMessage()], $error->getCode());
+            return true;
+        }
+        constanciaAnchorLater();
+        // A payment has no certificate row. The mirror queue also writes the whole ledger.
+        constanciaMirrorLater($result['event']['number'] ?? CONSTANCIA_MIRROR_LEDGER_ONLY);
+        constanciaJson(['ok' => true] + $result, 201);
+        return true;
+    }
+
     // Self-service constancia requests from accounts: queue, issue (after sealing) or reject — admin only.
     if ($path === 'requests') {
         require_once __DIR__ . '/constancia-requests.php';

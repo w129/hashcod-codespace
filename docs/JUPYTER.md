@@ -93,3 +93,9 @@ En **Other**, crea **HTML File**, **CSS File** y **TypeScript File** en la misma
 Para combinar PHP con la página, abre un archivo `.php` como entrada, usa un enlace relativo, envía un formulario GET/POST de texto o llama al PHP desde JavaScript o TypeScript con `fetch('./api.php')`. El PHP se ejecuta en un worker de WebAssembly con los scripts PHP de la carpeta del proyecto y puede usar `require` o `include`. Los cambios en el sistema de archivos de ese worker se pierden al cerrar o volver a lanzar la vista.
 
 En esta vista, los scripts TypeScript se transpilan como archivos de navegador. Las dependencias npm, los recursos externos y el acceso a bases de datos remotas están fuera del alcance de la vista previa.
+
+## Catálogo de HSC - Plugins
+
+En Jupyter MFA web, **Crystalsin → Guardar en Use** publica una copia del Markdown y de la ficha en el catálogo compartido. Cualquier cuenta con acceso a Jupyter MFA puede consultarlo. La cuenta que publicó la ficha puede actualizarla o retirarla. El archivo original sigue en su espacio privado.
+
+El catálogo anterior de IndexedDB se conserva en el dispositivo. Para compartir una ficha anterior, publícala de nuevo desde su Markdown y su cuenta. El modo de escritorio sin conexión conserva su catálogo local.

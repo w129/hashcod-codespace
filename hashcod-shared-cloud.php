@@ -131,6 +131,18 @@ function hcsCall(string $action, ?array $body): array {
     ];
     if (hcsGatewaySecret() !== '') $options[CURLOPT_HTTPHEADER][] = 'X-Hashcod-Gateway: ' . hcsGatewaySecret();
     if ($body !== null) {
+        // The assertion is produced only from the validated signed-in account.
+        unset($body['accountPro']);
+        if (str_starts_with($action, 'files.') || $action === 'state' || $action === 'state.read' || $action === 'tokenization.submit') {
+            require_once __DIR__ . '/account-pro-lib.php';
+            $session = hashcodAuthSession();
+            $secret = hashcodAuthAdminKey();
+            if ($session && $secret !== '' && !empty($body['token']) && ($until = accountProEnds($session['uid'])) !== null) {
+                $expires = min($until, time() + 60);
+                $message = 'hashcod-pro-v1|' . $action . '|' . $body['token'] . '|' . $expires;
+                $body['accountPro'] = ['expires' => $expires, 'signature' => hash_hmac('sha256', $message, $secret)];
+            }
+        }
         $encoded = json_encode($body, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         if (!is_string($encoded)) hcsJson(['ok' => false, 'error' => 'Invalid request.'], 400);
         $options[CURLOPT_POSTFIELDS] = $encoded;

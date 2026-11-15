@@ -37,6 +37,23 @@ if ($bootstrapSyncPath === '/manual.pdf') {
 // Users' servers live on sibling subdomains (s<number>.hashcodcodespace.dev, docs/SERVERS.md). Browsers treat those as the
 // SAME SITE, so they would send the platform's SameSite=Strict cookies with requests a user's server makes to our API.
 // The platform never calls its own API from a subdomain: refuse any such request outright.
+if (isset($_SERVER['HTTP_X_HASHCOD_JUPYTER_WORKSPACE'])
+    && in_array($bootstrapSyncPath, ['/api/hashcod-file-code', '/api/hashcod-shared-upload', '/api/hashcod-tokenization'], true)) {
+    require_once __DIR__ . '/account-addons-lib.php';
+    require_once __DIR__ . '/platform-period-lib.php';
+    $session = hashcodAuthSession();
+    if (!$session || !empty($session['guestUntil']) || !hash_equals(
+        hash('sha256', 'jupyter-account:' . $session['uid']), (string)$_SERVER['HTTP_X_HASHCOD_JUPYTER_WORKSPACE']
+    )) {
+        http_response_code(409);
+        header('Content-Type: application/json; charset=utf-8');
+        header('Cache-Control: no-store');
+        echo '{"ok":false,"error":"La cuenta cambió. Recarga Jupyter MFA antes de continuar."}';
+        exit;
+    }
+    accountAddonGuard('jupyter');
+    platformPaidGuard();
+}
 if (str_starts_with($bootstrapSyncPath, '/api/')) {
     $siblingOrigin = strtolower((string)($_SERVER['HTTP_ORIGIN'] ?? ''));
     $siblingHost = $siblingOrigin !== '' ? (string)parse_url($siblingOrigin, PHP_URL_HOST) : '';

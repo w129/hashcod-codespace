@@ -28,6 +28,11 @@
   root.setAttribute('aria-label', 'Bienvenida a Hashcod');
   var stage = doc.createElement('div');
   stage.className = 'hpi-stage';
+  var globeCard = doc.createElement('section');
+  globeCard.className = 'hpi-globe-card';
+  globeCard.innerHTML = '<h1 class="hpi-globe-title">Tokenization</h1>'
+    + '<div class="hpi-globe-surface"><canvas class="hpi-globe-canvas" aria-hidden="true" aria-label="Globo interactivo. Usa las flechas para girarlo."></canvas></div>';
+  stage.appendChild(globeCard);
   var button = doc.createElement('button');
   button.id = 'hashcodPlatformIntroEnter';
   button.className = 'hpi-enter';
@@ -60,17 +65,13 @@
   var focus = function () { try { button.focus({ preventScroll: true }); } catch (e) { button.focus(); } };
   focus();
 
-  // Decorative brand cards. Entry remains available if the animation cannot load.
-  var animation = null;
-  var engine = doc.createElement('script');
-  engine.src = base + 'components/platform-intro-integrations.js?v=20261020-4';
-  engine.async = true;
-  engine.onload = function () {
-    if (root.parentNode && window.HashcodPlatformIntroIntegrations && !leaving) animation = window.HashcodPlatformIntroIntegrations.start({ root: root, stage: stage });
-  };
-  doc.head.appendChild(engine);
-
+  // Entry and the static globe remain available when WebGL or the module cannot load.
   var leaving = false;
+  var animation = null;
+  import(base + 'components/platform-intro-globe.mjs?v=1').then(function (module) {
+    if (!leaving && root.isConnected) animation = module.mountGlobe(globeCard.querySelector('canvas'));
+  }).catch(function () { /* keep the static fallback */ });
+
   function enter() {
     if (leaving) return;
     leaving = true;

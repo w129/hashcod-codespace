@@ -20,7 +20,9 @@ if (!mldsaOriginAllowed()
 }
 securityBootstrap('api');
 
-if ((string)secretGet('HASHCOD_ROTATING_SENTINEL_ENABLED', '1') === '0') {
+// This passive audit is cloud-only until the desktop package includes pqcrypto.
+if (trim((string)getenv('RAILWAY_ENVIRONMENT_ID')) === ''
+    || (string)secretGet('HASHCOD_ROTATING_SENTINEL_ENABLED', '1') === '0') {
     http_response_code(204);
     exit;
 }

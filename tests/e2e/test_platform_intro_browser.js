@@ -88,9 +88,14 @@ async function waitFor(page,predicate,arg,options){
   assert.equal(await page.locator('#hashcodPlatformIntro .hpi-map-title').textContent(), 'Tokenization');
   assert.equal(await page.locator('#hashcodPlatformIntro .hpi-question').textContent(), 'How do you prove that what you create with AI is real?');
   assert.equal(await page.locator('#hashcodPlatformIntro .hpi-question-underline').textContent(), 'prove');
-  assert.equal(await page.locator('#hashcodPlatformIntro .hpi-question-underline svg path').count(), 2, 'hand-drawn underline has two strokes');
-  assert.equal(await page.$eval('.hpi-question-underline path', el => getComputedStyle(el).stroke), 'rgb(0, 0, 0)', 'the underline is black');
-  assert.equal(await page.$eval('.hpi-question-underline', el => getComputedStyle(el).backgroundColor), 'rgba(0, 0, 0, 0)', 'text has no highlight block');
+  assert.equal(await page.locator('#hashcodPlatformIntro .hpi-question-highlight').textContent(), 'create with AI');
+  assert.equal(await page.locator('#hashcodPlatformIntro .hpi-question-underline svg path').count(), 2, 'Magic UI-style underline has two hand-drawn strokes');
+  assert.equal(await page.$eval('.hpi-question-underline path', el => getComputedStyle(el).stroke), 'rgb(0, 0, 0)', 'underline is black');
+  assert.equal(await page.$eval('.hpi-question-underline path', el => getComputedStyle(el).strokeDasharray), 'none', 'underline has no invisible dash state');
+  assert.equal(await page.$eval('.hpi-question-underline path', el => getComputedStyle(el).strokeDashoffset), '0px', 'underline is fully drawn');
+  assert.equal(await page.$eval('.hpi-question-highlight', el => getComputedStyle(el).backgroundColor), 'rgb(0, 0, 0)', 'marker background is black');
+  assert.equal(await page.$eval('.hpi-question-highlight', el => getComputedStyle(el).color), 'rgb(255, 255, 255)', 'marker letters are white');
+  assert.equal(await page.$eval('.hpi-question-highlight', el => getComputedStyle(el).display), 'inline-block', 'marker is visible');
   await page.waitForSelector('#hashcodPlatformIntro .hpi-world');
   assert.equal(await page.locator('.hpi-world-marker').count(), 10);
   assert.equal(await page.locator('#hashcodPlatformIntro .hpi-integration-card').count(), 0);

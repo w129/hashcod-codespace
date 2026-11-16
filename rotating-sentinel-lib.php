@@ -24,23 +24,68 @@ function rotatingSentinelDir(): string {
     return $dir;
 }
 
+/**
+ * Write a complete file beside its predecessor and atomically replace it.
+ * In particular, a failed disk write must never truncate the audit ledger.
+ * The caller holds .ledger.lock while updating either the ledger or local key.
+ */
+function rotatingSentinelAtomicWrite(string $path, string $body): void {
+    $tmp = dirname($path) . '/.' . basename($path) . '.' . bin2hex(random_bytes(12)) . '.tmp';
+    $stream = @fopen($tmp, 'xb');
+    if ($stream === false) throw new RuntimeException('sentinel_store_failed');
+    try {
+        @chmod($tmp, 0600);
+        $total = strlen($body);
+        $offset = 0;
+        while ($offset < $total) {
+            $n = @fwrite($stream, substr($body, $offset));
+            if (!is_int($n) || $n <= 0) throw new RuntimeException('sentinel_store_failed');
+            $offset += $n;
+        }
+        if (!@fflush($stream)) throw new RuntimeException('sentinel_store_failed');
+        if (function_exists('fsync') && !@fsync($stream)) throw new RuntimeException('sentinel_store_failed');
+        if (!@fclose($stream)) throw new RuntimeException('sentinel_store_failed');
+        $stream = null;
+        // Dedicated CLI-only fault injection tests the crash-safe replace boundary.
+        if (PHP_SAPI === 'cli' && getenv('HASHCOD_SENTINEL_TEST_FAIL_WRITE') === '1'
+            && basename($path) === 'events.json') throw new RuntimeException('sentinel_test_injected_failure');
+        if (!@rename($tmp, $path)) throw new RuntimeException('sentinel_store_failed');
+    } finally {
+        if (is_resource($stream)) @fclose($stream);
+        if (is_file($tmp)) @unlink($tmp);
+    }
+}
+
+function rotatingSentinelDecodeKeypair(string $raw): array {
+    $stored = json_decode($raw, true);
+    $pub = is_array($stored) ? base64_decode((string)($stored['public_key_b64'] ?? ''), true) : false;
+    $sec = is_array($stored) ? base64_decode((string)($stored['secret_key_b64'] ?? ''), true) : false;
+    if ($pub === false || strlen($pub) !== 2592 || $sec === false || strlen($sec) !== 4896) {
+        throw new RuntimeException('sentinel_invalid_keypair');
+    }
+    return [
+        'public_key_b64' => $stored['public_key_b64'],
+        'secret_key_b64' => $stored['secret_key_b64'],
+    ];
+}
+
 function rotatingSentinelKeypair(): array {
     static $memo = null;
     if ($memo !== null) return $memo;
 
-    $raw = trim((string)secretGet('L8_ROTATING_SENTINEL_MLDSA87_KEYPAIR_JSON', ''));
-    if ($raw !== '') {
-        $stored = json_decode($raw, true);
-        $pub = is_array($stored) ? base64_decode((string)($stored['public_key_b64'] ?? ''), true) : false;
-        $sec = is_array($stored) ? base64_decode((string)($stored['secret_key_b64'] ?? ''), true) : false;
-        if ($pub === false || strlen($pub) !== 2592 || $sec === false || strlen($sec) !== 4896) {
-            throw new RuntimeException('sentinel_invalid_keypair');
-        }
-        return $memo = [
-            'public_key_b64' => $stored['public_key_b64'],
-            'secret_key_b64' => $stored['secret_key_b64'],
-        ];
+    $name = 'L8_ROTATING_SENTINEL_MLDSA87_KEYPAIR_JSON';
+    $shared = secretsSharedName($name);
+    $localPath = rotatingSentinelDir() . '/.keypair.enc';
+    // On single-process/desktop installations, a separate encrypted and
+    // immutable key file bypasses secretsVaultLoad's stale request cache.
+    // All callers hold .ledger.lock before attempting lazy initialization.
+    if (!$shared && is_file($localPath)) {
+        $cipher = @file_get_contents($localPath);
+        $plain = is_string($cipher) ? secretsDecrypt($cipher) : '';
+        return $memo = rotatingSentinelDecodeKeypair($plain);
     }
+    $raw = trim((string)secretGet($name, ''));
+    if ($raw !== '') return $memo = rotatingSentinelDecodeKeypair($raw);
 
     // The caller holds the ledger lock, so only one worker per instance generates.
     // secrets.php uses shared encrypted KV in multi-replica deployments where configured.
@@ -54,16 +99,17 @@ function rotatingSentinelKeypair(): array {
         'public_key_b64' => $generated['public_key_b64'],
         'secret_key_b64' => $generated['secret_key_b64'],
     ], JSON_UNESCAPED_SLASHES);
-    if (!is_string($json) || !secretPutVault('L8_ROTATING_SENTINEL_MLDSA87_KEYPAIR_JSON', $json)) {
-        throw new RuntimeException('sentinel_key_store_failed');
+    if (!is_string($json)) throw new RuntimeException('sentinel_key_store_failed');
+    if (!$shared) {
+        $encrypted = secretsEncrypt($json);
+        if ($encrypted === '') throw new RuntimeException('sentinel_key_store_failed');
+        rotatingSentinelAtomicWrite($localPath, $encrypted);
+        return $memo = rotatingSentinelDecodeKeypair($json);
     }
-    // Another replica may have won the atomic shared secret insert.
-    $effective = trim((string)secretGet('L8_ROTATING_SENTINEL_MLDSA87_KEYPAIR_JSON', ''));
-    $picked = json_decode($effective !== '' ? $effective : $json, true);
-    if (!is_array($picked) || empty($picked['secret_key_b64']) || empty($picked['public_key_b64'])) {
-        throw new RuntimeException('sentinel_key_store_failed');
-    }
-    return $memo = $picked;
+    if (!secretPutVault($name, $json)) throw new RuntimeException('sentinel_key_store_failed');
+    // Shared-KV insert-once decides the canonical key even when two replicas race.
+    $winner = (string)secretsSharedGet($name);
+    return $memo = rotatingSentinelDecodeKeypair($winner);
 }
 
 /**
@@ -128,10 +174,8 @@ function rotatingSentinelPulse(int $index, ?int $at = null): bool {
         $next = ['last_slot' => $slot, 'last_hash' => $record['record_sha256'],
             'events' => array_slice($events, -128)];
         $encoded = json_encode($next, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-        if (!is_string($encoded) || @file_put_contents($path, $encoded, LOCK_EX) === false) {
-            throw new RuntimeException('sentinel_store_failed');
-        }
-        @chmod($path, 0600);
+        if (!is_string($encoded)) throw new RuntimeException('sentinel_store_failed');
+        rotatingSentinelAtomicWrite($path, $encoded);
         return true;
     } finally {
         flock($handle, LOCK_UN);

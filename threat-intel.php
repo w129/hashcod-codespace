@@ -635,6 +635,7 @@ function threatIntelIsHoneypot(string $uri): bool {
         '/api/admin/config.json',
         '/api/admin/dump',
         '/api/admin/database.sql',
+        '/api/internal/rotating-ledger.json',
         '/.env',
         '/.env.local',
         '/.env.production',

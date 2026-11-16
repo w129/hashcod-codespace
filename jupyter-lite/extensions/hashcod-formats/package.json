@@ -8,7 +8,7 @@
   "files": [
     "lib/**/*.js",
     "style/*.svg",
-    "style/index.css",
+    "style/*.css",
     "style/index.js"
   ],
   "scripts": {

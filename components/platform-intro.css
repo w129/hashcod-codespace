@@ -29,89 +29,72 @@
 .hpi-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .hpi, .hpi-enter { animation: none; } .hpi.is-leaving { transition: opacity .01s; transform: none; } }
 
-/* Only the decorative welcome field; the original logo and entry control keep their styles. */
-.hpi .hpi-integrations {
-  --hpi-card-size: clamp(52px, 10vmin, 96px);
-  --hpi-card-gap: clamp(10px, 1.55vmin, 16px);
-  position: absolute;
-  inset: max(96px, 14vh) max(24px, 5vw) max(88px, 12vh);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--hpi-card-gap);
-  pointer-events: none;
-  user-select: none;
-  color: #000;
-}
-.hpi .hpi-integration-column {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--hpi-card-gap);
-}
-.hpi .hpi-integration-motion {
-  flex: 0 0 auto;
-  width: var(--hpi-card-size);
-  height: var(--hpi-card-size);
-  animation: hpi-integration-float var(--hpi-float-time) ease-in-out var(--hpi-float-delay) infinite;
-}
-.hpi .hpi-integration-card {
-  box-sizing: border-box;
+/* Magic UI globe composition, scaled to the space between the logo and the entry control. */
+.hpi-stage {
   display: grid;
   place-items: center;
+  box-sizing: border-box;
+  padding: clamp(80px, 16svh, 158px) 16px clamp(68px, 11svh, 124px);
+}
+.hpi-globe-card {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: min(640px, 100%);
+  height: min(580px, 100%, calc(100vw + 100px));
+  overflow: hidden;
+  border: 1px solid #dedede;
+  border-radius: 20px;
+  background: radial-gradient(ellipse at 50% 118%, #e7e7e7, #fff 67%);
+}
+.hpi-globe-title {
+  position: relative;
+  z-index: 1;
+  margin: clamp(16px, 4svh, 40px) 0 0;
+  text-align: center;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: clamp(38px, min(10vw, 11svh), 96px);
+  font-weight: 650;
+  letter-spacing: -.075em;
+  line-height: 1.05;
+  color: #111;
+  background: linear-gradient(#050505 30%, #777 100%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  pointer-events: none;
+}
+.hpi-globe-surface {
+  position: absolute;
+  left: 50%;
+  top: clamp(54px, min(13svh, 23vw), 120px);
+  width: min(108%, 680px);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+}
+.hpi-globe-surface::before {
+  content: '';
+  position: absolute;
+  inset: 11%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 28%, #fff8, transparent 55%),
+    radial-gradient(circle, #535353 1px, transparent 1.5px) 50% 50% / 6px 6px,
+    radial-gradient(circle at 38% 33%, #f6f6f6 16%, #c8c8c8 65%, #888);
+  box-shadow: inset -10px -14px 36px #0002;
+}
+.hpi-globe-surface:has(.is-rendering)::before { visibility: hidden; }
+.hpi-globe-canvas {
+  display: block;
   width: 100%;
   height: 100%;
-  border: 1px solid rgba(0, 0, 0, .12);
-  border-radius: clamp(9px, 1.4vmin, 13px);
-  background: #fff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 0 0 1px rgba(0, 0, 0, .025), 0 8px 22px rgba(0, 0, 0, .06);
-  animation: hpi-integration-enter .8s cubic-bezier(.2, .7, .2, 1) var(--hpi-card-delay) both;
+  opacity: 0;
+  cursor: grab;
+  touch-action: none;
 }
-.hpi .hpi-integration-card svg {
-  display: block;
-  width: 43%;
-  height: 43%;
-  overflow: visible;
-}
-.hpi .hpi-integration-card[data-hpi-app="Cal.com"] svg { width: 64%; }
-.hpi .hpi-integration-card[data-hpi-app="Zoom"] { color: #fff; }
-.hpi .hpi-integrations.is-paused .hpi-integration-motion,
-.hpi .hpi-integrations.is-paused .hpi-integration-card { animation-play-state: paused; }
-@keyframes hpi-integration-enter {
-  from { opacity: 0; transform: translateY(20px) scale(.93); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-@keyframes hpi-integration-float {
-  0%, 100% { transform: translateY(-4px); }
-  50% { transform: translateY(4px); }
-}
-@media (max-width: 767px) {
-  .hpi .hpi-integrations {
-    --hpi-card-size: clamp(32px, min(13vw, 8vh), 64px);
-    --hpi-card-gap: clamp(10px, 2.6vw, 16px);
-    inset: max(96px, 15vh) 24px max(96px, 14vh);
-    align-content: center;
-    flex-wrap: wrap;
-    gap: var(--hpi-card-gap);
-    max-width: calc(5 * var(--hpi-card-size) + 4 * var(--hpi-card-gap));
-    margin-inline: auto;
-  }
-  .hpi .hpi-integration-column { display: contents; }
-}
-@media (max-height: 520px) and (max-width: 767px) {
-  .hpi .hpi-integrations { --hpi-card-size: clamp(28px, 8vh, 40px); --hpi-card-gap: clamp(6px, 2vw, 10px); }
-}
+.hpi-globe-canvas.is-rendering { opacity: 1; }
+.hpi-globe-canvas.is-dragging { cursor: grabbing; }
+.hpi-globe-canvas:focus-visible { outline: 2px solid #111; outline-offset: -4px; }
 @media (max-height: 520px) and (min-aspect-ratio: 1/1) {
-  .hpi .hpi-integrations {
-    --hpi-card-size: clamp(24px, min(9vh, 9vw), 48px);
-    --hpi-card-gap: clamp(6px, 1vw, 8px);
-    inset: 68px 16px 58px;
-    flex-wrap: nowrap;
-    max-width: none;
-  }
-  .hpi .hpi-integration-column { display: flex; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hpi .hpi-integration-motion,
-  .hpi .hpi-integration-card { animation: none; }
+  .hpi-stage { padding-block: calc(var(--hpi-m) + clamp(44px, 6.75vw, 127px) + 10px) 55px; }
+  .hpi-globe-card { width: min(560px, 68vw); }
+  .hpi-globe-surface { width: min(95%, 100svh); top: 50px; }
 }

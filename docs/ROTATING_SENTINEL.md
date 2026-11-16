@@ -20,5 +20,5 @@ The rotating element includes an inert data attribute naming the **nonexistent**
 - Disable pulses without changing the headline: `HASHCOD_ROTATING_SENTINEL_ENABLED=0`.
 - **Hosted-only cryptographic telemetry:** the PHP entry explicitly disables pulse requests in desktop builds (no bundled Python/pqcrypto). The headline still rotates normally in desktop and on mobile. The backend also replies 204 outside Railway. This is an intentional cloud-only exception until the local runtime bundles ML-DSA-87.
 - Full rotation runs client-side; failures are intentionally invisible and non-blocking for layout and accessibility.
-- Regression test: `php tests/security/test-rotating-sentinel.php` with `python3`, `pqcrypto==1.0.0` (or the container's `/opt/l8-py/bin/python`), and PHP available.
+- Regression tests: `php tests/security/test-rotating-sentinel.php` and `php tests/security/test-rotating-sentinel-keypair.php` with `python3`, `pqcrypto==1.0.0` (or the container's `/opt/l8-py/bin/python`), and PHP available.
 - The baseline installation uses a purpose-separated signing key generated in the encrypted secrets vault. Never add it to a JS bundle, public response, or source control. For multi-replica reliability, configure shared encrypted secrets and persistent audit storage.

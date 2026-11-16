@@ -133,6 +133,25 @@ async function main() {
     assert.equal(await page.locator('#platform').evaluate(node => node.inert && node.dataset.hpcInert === '1'), true, 'Entry does not bypass policy consent');
     assert.equal(await page.locator('#d5PreviewPolicyFooter').evaluate(node => node.inert), false);
 
+    // The public visitor introduction now replaces the legacy welcome. It must
+    // remain touchable even while the legal-policy lock applies to the workspace.
+    await page.goto(origin + '/?intro=1&locked=1');
+    await page.evaluate(() => {
+      const mount = document.createElement('div');
+      mount.id = 'hashcodLandingMount';
+      mount.innerHTML = '<button id="testPublicLandingAction" type="button">Sign in</button>';
+      document.body.appendChild(mount);
+    });
+    assert.equal(await page.locator('#hashcodLandingMount').evaluate(node => node.inert), false,
+      'Legacy welcome must never inert the public landing mount');
+    await page.evaluate(() => window.dispatchEvent(new Event('hashcod:landing-visible')));
+    await page.waitForSelector('#hashcodPlatformIntro', { state: 'detached' });
+    assert.equal(await page.locator('#hashcodLandingMount').evaluate(node => node.inert), false);
+    assert.equal(await page.locator('#platform').evaluate(node => node.inert), true,
+      'The mandatory policy lock remains enforced on the workspace');
+    assert.equal(await page.locator('#d5PreviewPolicyFooter').evaluate(node => node.inert), false,
+      'Consent controls remain accessible');
+
     await page.route('**/platform-intro-map.mjs?*', route => route.abort());
     await page.goto(origin + '/?intro=1');
     await page.locator('#hashcodPlatformIntroEnter').click();

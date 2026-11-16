@@ -108,7 +108,7 @@ function boot(){
   // Fire-and-forget security observation; never block animation, mobile taps or a11y.
   // The actual ML-DSA-87 signature is generated and stored exclusively in PHP.
   function signalChange(nextIndex){
-    if(!window.fetch)return;
+    if(!window.fetch||root.getAttribute('data-sentinel-enabled')!=='1')return;
     try{
       window.fetch('/api/rotating-sentinel/pulse',{
         method:'POST',

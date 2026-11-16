@@ -8,7 +8,7 @@
     "start": "node ws-server.js"
   },
   "dependencies": {
-    "agent-browser": "^0.34.0",
-    "ws": "^8.21.3"
+    "agent-browser": "^0.43.0",
+    "ws": "^8.23.0"
   }
 }

@@ -94,6 +94,16 @@ function RecoveryPanel({ code, title, intro, action, onDone }) {
 export default function AuthScreen({ providers, available = true, recovery = false, turnstile = null }) {
   // the first page (Landing.jsx) says which button the visitor pressed: «Crear cuenta» opens straight on creating one
   const [mode, setMode] = useState(() => { try { const m = sessionStorage.getItem('hashcodAuthStartMode'); sessionStorage.removeItem('hashcodAuthStartMode'); return m === 'signup' ? 'signup' : 'login'; } catch (_) { return 'login'; } });
+  // The public introduction can be dismissed while this form is already mounted.
+  // A landing button must choose the right form immediately, not only on refresh.
+  useEffect(() => {
+    const chooseMode = event => {
+      const mode = event?.detail?.mode;
+      if (mode === 'login' || mode === 'signup') setMode(mode);
+    };
+    window.addEventListener('hashcod:landing-done', chooseMode);
+    return () => window.removeEventListener('hashcod:landing-done', chooseMode);
+  }, []);
   const [email, setEmail] = useState(''), [password, setPassword] = useState(''), [again, setAgain] = useState('');
   const [show, setShow] = useState(false), [busy, setBusy] = useState(false);
   // Sign-up no longer takes a password: it takes a DIKTATCART invitation file. Logging in can use either

@@ -549,11 +549,12 @@ function constanciaHandleApi($uri): bool {
         if ($method !== 'POST' || $path !== 'hsc/coin') { constanciaJson(['ok' => false, 'error' => 'Método no permitido.'], 405); return true; }
         if (!mldsaOriginAllowed()) { constanciaJson(['ok' => false, 'error' => 'Origen no autorizado.'], 403); return true; }
         try {
-            $result = constanciaHscCoinCommit(constanciaDb(), constanciaBody(4096) ?? []);
+            $result = constanciaHscCoinCommit(constanciaDb(), constanciaBody(8192) ?? []);
         } catch (InvalidArgumentException $error) {
             constanciaJson(['ok' => false, 'error' => $error->getMessage()], $error->getCode());
             return true;
         }
+        if (isset($result['proposal'])) { constanciaJson(['ok' => true] + $result, 202); return true; }
         constanciaAnchorLater();
         // A payment has no certificate row. The mirror queue also writes the whole ledger.
         constanciaMirrorLater($result['event']['number'] ?? CONSTANCIA_MIRROR_LEDGER_ONLY);

@@ -423,3 +423,17 @@ Para sincronizar periódicamente, configura en el servidor `HASHCOD_HSC_REPLICA_
 El formato de réplica completa admite hasta 20,000 operaciones y aplica un límite de descarga. Conserva la réplica anterior y la llave del emisor al coordinar una rotación. Un bloqueo local `.lock` que sobreviva a una parada de proceso debe retirarse solo después de confirmar que el proceso terminó.
 
 Los validadores pueden auditar y atestiguar independientemente. Hashcod todavía ordena y publica las operaciones y afirma la elegibilidad de cada PSOT para emitir. Un quórum certifica la copia examinada, no reemplaza el escritor ni prueba que el emisor publicó todas las operaciones.
+
+### Confirmación de operaciones por quórum HSC
+
+En una red con operadores independientes, activa `HASHCOD_HSC_VALIDATORS_JSON` con un arreglo de 3 a 15 claves públicas Ed25519 distintas, en Base64 de los 32 bytes de cada clave pública. Conserva las claves privadas de cada operador fuera de Railway. El umbral es estrictamente superior a dos tercios. Con cuatro claves, se requieren tres firmas. Un conjunto inválido bloquea las emisiones y pagos mientras se corrige.
+
+En **Moneda HSC**, iniciar una emisión o un pago con el quórum activo prepara una propuesta firmada. Conserva una réplica finalizada anterior, descarga la propuesta y entrega el archivo a los operadores. Cada operador debe fijar por un canal confiable tanto el PEM del emisor como el identificador del conjunto de validadores.
+
+```sh
+node scripts/hsc-node.mjs vote hsc-snapshot.json issuer.pem did:web:hashcodcodespace.dev hsc-proposal.json validator.pem validator-state.json SET_DIGEST > vote.json
+```
+
+Sube los votos JSON en **Confirmar con quórum**. Hashcod vuelve a calcular el candidato y verifica las firmas bajo el bloqueo de escritura que confirma el saldo. Cada operación confirmada conserva los votos y su conjunto. El nodo comprueba esas firmas al reproducir la réplica y rechaza una propuesta si se presenta como una réplica finalizada.
+
+Cada operador conserva su archivo de estado entre ejecuciones y comprueba la operación antes de firmar. Solo se puede firmar una propuesta por conjunto y asiento anterior. Si los operadores votan por propuestas incompatibles, el avance puede detenerse. Esta versión usa una ronda por asiento. No hay un protocolo de cambio de ronda ni rotación de validadores por consenso. No borres el estado para solucionar un bloqueo. Sin un conjunto aprovisionado se mantiene el modo de escritor único.

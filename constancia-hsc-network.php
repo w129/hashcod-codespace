@@ -3,8 +3,20 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/constancia-hsc-coin.php';
 
+function constanciaHscNetworkEvent(array $entry, string $id): array {
+    $event = ['id' => $id, 'to' => $entry['to'], 'units' => $entry['units']];
+    if (isset($entry['consensus'])) $event['consensus'] = $entry['consensus'];
+    if ($entry['event'] === 'hsc-coin-minted') {
+        $event += ['type' => 'mint', 'mint' => hash('sha256', "hsc-mint-v1\n" . $entry['number'] . "\n" . $entry['issuanceHash'])];
+    } else {
+        $event += ['type' => 'pay', 'from' => $entry['from'], 'previous' => $entry['previousPayment'],
+            'signature' => $entry['signature'], 'publicKey' => $entry['publicKey']];
+    }
+    return $event;
+}
+
 /** A scoped, signed replica of the coin journal. Private PSOT records stay on the issuer. */
-function constanciaHscNetworkSnapshot(PDO $pdo): array {
+function constanciaHscNetworkSnapshot(PDO $pdo, ?array $proposal = null, ?array $candidate = null): array {
     if (!($pair = constanciaIssuerKeypair())) throw new RuntimeException('Missing issuer signing key');
     $type = constanciaHscCoinField($pdo, 'event');
     $query = $pdo->query("SELECT entry_hash, entry_json FROM ledger
@@ -13,17 +25,14 @@ function constanciaHscNetworkSnapshot(PDO $pdo): array {
     foreach ($query as $row) {
         if (count($events) >= 20000) throw new OverflowException('Snapshot size limit');
         $entry = json_decode($row['entry_json'], true, 32, JSON_THROW_ON_ERROR);
-        $event = ['id' => $row['entry_hash'], 'to' => $entry['to'], 'units' => $entry['units']];
-        if ($entry['event'] === 'hsc-coin-minted') {
-            $event += ['type' => 'mint', 'mint' => hash('sha256', "hsc-mint-v1\n" . $entry['number'] . "\n" . $entry['issuanceHash'])];
-        } else {
-            $event += ['type' => 'pay', 'from' => $entry['from'], 'previous' => $entry['previousPayment'],
-                'signature' => $entry['signature'], 'publicKey' => $entry['publicKey']];
-        }
-        $events[] = $event;
+        $events[] = constanciaHscNetworkEvent($entry, $row['entry_hash']);
+    }
+    if ($proposal !== null) {
+        if (count($events) >= 20000) throw new OverflowException('Snapshot size limit');
+        $events[] = constanciaHscNetworkEvent($candidate, $proposal['candidate']);
     }
     $payload = constanciaJcs(['format' => 'hashcod-hsc-snapshot-v1', 'network' => constanciaIssuerDid(),
-        'keyId' => constanciaKeyId(), 'events' => $events]);
+        'keyId' => constanciaKeyId(), 'events' => $events] + ($proposal !== null ? ['proposal' => $proposal] : []));
     $secret = sodium_crypto_sign_secretkey($pair);
     try {
         $signature = sodium_crypto_sign_detached("hashcod-hsc-snapshot-v1\n" . $payload, $secret);

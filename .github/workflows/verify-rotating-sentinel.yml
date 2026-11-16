@@ -39,6 +39,7 @@ jobs:
           php -l secrets.php
           php -l threat-intel.php
           php -l tests/security/test-rotating-sentinel.php
+          php -l tests/security/test-rotating-sentinel-keypair.php
           node --check components/react-bits-rotating-text.js
       - name: Real post-quantum signing, verification, deduplication and tamper tests
         run: php tests/security/test-rotating-sentinel.php

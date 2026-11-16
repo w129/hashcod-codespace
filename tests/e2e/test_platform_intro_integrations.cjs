@@ -21,8 +21,8 @@ async function main() {
     const files = {
       '/components/platform-intro.js': path.join(root, 'components/platform-intro.js'),
       '/components/platform-intro.css': path.join(root, 'components/platform-intro.css'),
-      '/components/platform-intro-globe.mjs': path.join(root, 'components/platform-intro-globe.mjs'),
-      '/components/platform-intro-cobe.mjs': path.join(root, 'components/platform-intro-cobe.mjs'),
+      '/components/platform-intro-map.mjs': path.join(root, 'components/platform-intro-map.mjs'),
+      '/components/platform-intro-map-data.mjs': path.join(root, 'components/platform-intro-map-data.mjs'),
       '/assets/intro/hashcod-logo.webp': logo,
     };
     const file = files[url.pathname];
@@ -32,7 +32,7 @@ async function main() {
   });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const origin = 'http://127.0.0.1:' + server.address().port;
-  const browser = await chromium.launch({ headless: true, ...(process.env.CHROMIUM_PATH && { executablePath: process.env.CHROMIUM_PATH }), args: ['--no-sandbox', '--enable-unsafe-swiftshader', '--use-angle=swiftshader'] }).catch(error => { server.close(); throw error; });
+  const browser = await chromium.launch({ headless: true, ...(process.env.CHROMIUM_PATH && { executablePath: process.env.CHROMIUM_PATH }), args: ['--no-sandbox'] }).catch(error => { server.close(); throw error; });
   const page = await browser.newPage();
   await page.addInitScript(() => {
     window.__introVisibilityListeners = { added: 0, removed: 0 };
@@ -48,7 +48,7 @@ async function main() {
     for (const [width, height] of [[320, 568], [320, 480], [320, 400], [390, 844], [768, 1024], [1440, 900], [1920, 1080], [568, 320], [768, 520], [844, 390], [1280, 400]]) {
       await page.setViewportSize({ width, height });
       await page.goto(origin + '/?intro=1');
-      await page.waitForSelector('.hpi-globe-canvas.is-rendering');
+      await page.waitForSelector('.hpi-world');
       const measurements = await page.evaluate(() => {
         const rect = node => { const b = node.getBoundingClientRect(); return { x: b.x, y: b.y, right: b.right, bottom: b.bottom, width: b.width, height: b.height }; };
         const welcome = document.getElementById('hashcodPlatformIntro');
@@ -56,7 +56,7 @@ async function main() {
           root: rect(welcome), stage: rect(welcome.querySelector('.hpi-stage')),
           logo: { ...rect(welcome.querySelector('.hpi-logo')), loaded: welcome.querySelector('.hpi-logo').naturalWidth > 0, filter: getComputedStyle(welcome.querySelector('.hpi-logo')).filter },
           button: { ...rect(document.getElementById('hashcodPlatformIntroEnter')), background: getComputedStyle(document.getElementById('hashcodPlatformIntroEnter')).backgroundColor, ink: getComputedStyle(document.getElementById('hashcodPlatformIntroEnter')).color },
-          card: rect(welcome.querySelector('.hpi-globe-card')), title: welcome.querySelector('.hpi-globe-title').textContent,
+          map: rect(welcome.querySelector('.hpi-world')), title: welcome.querySelector('.hpi-map-title').textContent,
           background: getComputedStyle(welcome).backgroundColor, overflow: document.documentElement.scrollWidth > innerWidth,
           focused: document.activeElement.id,
           host: { display: getComputedStyle(document.getElementById('outsideCard')).display, border: getComputedStyle(document.getElementById('outsideCard')).borderTopWidth },
@@ -75,10 +75,9 @@ async function main() {
       assert(measurements.logo.x >= 0 && measurements.logo.right <= width);
       assert(measurements.button.width >= 44 && measurements.button.right <= width && measurements.button.bottom <= height);
       assert.deepEqual(measurements.host, { display: 'block', border: '0px' }, 'Card CSS is scoped away from platform content');
-      const { card, logo: logoBox, button } = measurements;
-      const overlaps = ({ x, right, y, bottom }) => card.x < right && card.right > x && card.y < bottom && card.bottom > y;
-      assert(card.x >= 0 && card.right <= width && card.y >= 0 && card.bottom <= height
-        && !overlaps(logoBox) && !overlaps(button), `${width}x${height}: card fits without covering the logo or entry button`);
+      assert.equal(measurements.map.width, width, 'The map spans the viewport width');
+      assert(measurements.map.height >= height * .65 && measurements.map.bottom <= height);
+      assert.equal(await page.locator('.hpi-world-marker').count(), 10);
       if (process.env.HASHCOD_INTRO_SCREENSHOTS && (width === 1440 || width === 390 || width === 320 || width === 844)) {
         fs.mkdirSync(process.env.HASHCOD_INTRO_SCREENSHOTS, { recursive: true });
         await page.screenshot({ path: path.join(process.env.HASHCOD_INTRO_SCREENSHOTS, `intro-${width}x${height}.png`) });
@@ -93,25 +92,33 @@ async function main() {
     });
     assert(logoInk.opaque > 100 && logoInk.black / logoInk.opaque > .99, 'Rendered logo ink is black');
     assert.equal(logoInk.cornerAlpha, 0, 'The logo retains its transparent background');
-    assert(requests.every(url => url.startsWith(origin + '/')), 'Globe code loads entirely from the local runtime');
+    assert(requests.every(url => url.startsWith(origin + '/')), 'Map and flags load locally');
+    const codes = ['do', 'us', 'jp', 'kr', 'ae', 'in', 'ma', 'co', 'ar', 'cl'];
+    await page.clock.install();
+    await page.goto(origin + '/?intro=1');
+    await page.waitForSelector('.hpi-world');
+    for (const [i, code] of codes.entries()) {
+      assert.equal(await page.locator('.hpi-stage').getAttribute('data-active-country'), code);
+      assert.equal(await page.locator('.hpi-world-marker.is-visited').count(), i + 1);
+      if (i < codes.length - 1) await page.clock.runFor(1800);
+    }
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(origin + '/?intro=1');
-    const canvas = page.locator('.hpi-globe-canvas.is-rendering');
-    await canvas.waitFor();
-    const card = page.locator('.hpi-globe-card');
-    await page.waitForTimeout(750);
-    const baseline = await card.screenshot();
-    assert.deepEqual(await card.screenshot(), baseline, 'Reduced motion disables automatic rotation');
-    const bounds = await card.boundingBox();
-    await page.mouse.move(bounds.x + bounds.width * .5, bounds.y + bounds.height * .6);
-    await page.mouse.down();
-    await page.mouse.move(bounds.x + bounds.width * .7, bounds.y + bounds.height * .68, { steps: 4 });
-    await page.mouse.up();
-    assert.notDeepEqual(await card.screenshot(), baseline, 'Dragging rotates the world');
+    await page.waitForSelector('.hpi-world');
+    await page.clock.runFor(5000);
+    assert.equal(await page.locator('.hpi-stage').getAttribute('data-active-country'), 'do');
+    assert.equal(await page.locator('.hpi-world-marker.is-visited').count(), 10);
+    await page.locator('[data-country="do"]').focus();
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await page.locator('.hpi-world-badge span').textContent(), 'Estados Unidos');
+    await page.locator('[data-country="jp"]').click();
+    assert.equal(await page.locator('.hpi-world-badge span').textContent(), 'Japón');
+    assert.equal(await page.locator('.hpi-world-badge img').evaluate(img => img.complete && img.naturalWidth > 0), true);
     await page.locator('#hashcodPlatformIntroEnter').focus();
     assert.equal(await page.locator('#platform').evaluate(node => node.inert), true);
     const done = page.evaluate(() => new Promise(resolve => window.addEventListener('hashcod:platform-intro-done', () => resolve(true), { once: true })));
     await page.keyboard.press('Enter');
+    await page.clock.runFor(850);
     assert.equal(await done, true);
     assert.equal(await page.locator('#hashcodPlatformIntro').count(), 0);
     assert.equal(await page.locator('#platform').evaluate(node => node.inert), false);
@@ -121,17 +128,19 @@ async function main() {
 
     await page.goto(origin + '/?intro=1&locked=1');
     await page.locator('#hashcodPlatformIntroEnter').click();
+    await page.clock.runFor(850);
     await page.waitForSelector('#hashcodPlatformIntro', { state: 'detached' });
     assert.equal(await page.locator('#platform').evaluate(node => node.inert && node.dataset.hpcInert === '1'), true, 'Entry does not bypass policy consent');
     assert.equal(await page.locator('#d5PreviewPolicyFooter').evaluate(node => node.inert), false);
 
-    await page.route('**/platform-intro-globe.mjs?*', route => route.abort());
+    await page.route('**/platform-intro-map.mjs?*', route => route.abort());
     await page.goto(origin + '/?intro=1');
     await page.locator('#hashcodPlatformIntroEnter').click();
+    await page.clock.runFor(850);
     await page.waitForSelector('#hashcodPlatformIntro', { state: 'detached' });
     assert.equal(await page.locator('#platform').evaluate(node => node.inert), false, 'A missing decorative module never blocks entry');
     assert.deepEqual(errors, []);
-    console.log('PASS: responsive Tokenization globe, drag, reduced motion, keyboard entry, policy locks and missing-module fallback.');
+    console.log('PASS: full-viewport Tokenization map, country order, keyboard selection, reduced motion, keyboard entry, policy locks and missing-module fallback.');
   } finally {
     await browser.close();
     server.closeAllConnections();

@@ -28,6 +28,22 @@ try {
     $state['events'][1]['message']['index'] = 5;
     checkSentinel(!rotatingSentinelVerifyRecord($state['events'][1]), 'tampered record rejected');
     checkSentinel(!rotatingSentinelPulse(1, 2000000000), 'older slot rejected');
+    $beforeFailure = (string)file_get_contents($dir . '/events.json');
+    putenv('HASHCOD_SENTINEL_TEST_FAIL_WRITE=1');
+    try {
+        rotatingSentinelPulse(2, 2000000004);
+        throw new RuntimeException('failed-write test unexpectedly persisted');
+    } catch (RuntimeException $expected) {
+        checkSentinel($expected->getMessage() === 'sentinel_test_injected_failure', 'failed write injected before atomic replace');
+    } finally {
+        putenv('HASHCOD_SENTINEL_TEST_FAIL_WRITE');
+    }
+    checkSentinel(hash_equals($beforeFailure, (string)file_get_contents($dir . '/events.json')),
+        'failed write preserved previous audit ledger');
+    checkSentinel(rotatingSentinelPulse(2, 2000000004), 'recovered from failed atomic write');
+    $afterRecovery = json_decode((string)file_get_contents($dir . '/events.json'), true);
+    checkSentinel(count($afterRecovery['events']) === 3
+        && rotatingSentinelVerifyRecord($afterRecovery['events'][2]), 'recovered ledger verifies correctly');
     try { rotatingSentinelPulse(12, 2000000004); throw new RuntimeException('out-of-range index accepted'); }
     catch (InvalidArgumentException $expected) { echo "PASS invalid index rejected\n"; }
     $js = file_get_contents(dirname(__DIR__, 2) . '/components/react-bits-rotating-text.js');

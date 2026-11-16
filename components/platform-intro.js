@@ -32,28 +32,42 @@
   title.className = 'hpi-map-title';
   title.textContent = 'Tokenization';
   stage.appendChild(title);
-  // The welcome loads before React; mirror Magic UI Highlighter's "underline" rough-notation
-  // with two hand-drawn SVG strokes and no extra runtime dependency.
+  // The welcome is rendered before React. Reproduce both Magic UI Highlighter actions
+  // with visible-by-default SVG strokes (underline) and an ink-black marker (highlight).
   var question = doc.createElement('p');
   question.className = 'hpi-question';
   question.appendChild(doc.createTextNode('How do you '));
+
   var underline = doc.createElement('span');
   underline.className = 'hpi-question-underline';
   underline.appendChild(doc.createTextNode('prove'));
-  var handDrawnLine = doc.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  handDrawnLine.setAttribute('viewBox', '0 0 100 16');
-  handDrawnLine.setAttribute('preserveAspectRatio', 'none');
-  handDrawnLine.setAttribute('aria-hidden', 'true');
-  handDrawnLine.setAttribute('focusable', 'false');
-  ['M2 5 Q24 7 48 6 T98 7', 'M3 10 Q28 12 53 10 T97 11'].forEach(function (shape) {
+  var underlineSvg = doc.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  underlineSvg.setAttribute('viewBox', '0 0 100 16');
+  underlineSvg.setAttribute('preserveAspectRatio', 'none');
+  underlineSvg.setAttribute('aria-hidden', 'true');
+  underlineSvg.setAttribute('focusable', 'false');
+  [
+    'M2 5 C24 6 32 8 51 6 S81 5 98 7',
+    'M3 10 C23 12 38 11 53 10 S78 10 97 11'
+  ].forEach(function (shape) {
     var line = doc.createElementNS('http://www.w3.org/2000/svg', 'path');
     line.setAttribute('d', shape);
-    line.setAttribute('pathLength', '100');
-    handDrawnLine.appendChild(line);
+    line.setAttribute('fill', 'none');
+    line.setAttribute('stroke', '#000000');
+    line.setAttribute('stroke-width', '2.7');
+    line.setAttribute('stroke-linecap', 'round');
+    line.setAttribute('stroke-linejoin', 'round');
+    underlineSvg.appendChild(line);
   });
-  underline.appendChild(handDrawnLine);
+  underline.appendChild(underlineSvg);
   question.appendChild(underline);
-  question.appendChild(doc.createTextNode(' that what you create with AI is real?'));
+  question.appendChild(doc.createTextNode(' that what you '));
+
+  var highlight = doc.createElement('span');
+  highlight.className = 'hpi-question-highlight';
+  highlight.textContent = 'create with AI';
+  question.appendChild(highlight);
+  question.appendChild(doc.createTextNode(' is real?'));
   stage.appendChild(question);
   var button = doc.createElement('button');
   button.id = 'hashcodPlatformIntroEnter';

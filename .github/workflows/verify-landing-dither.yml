@@ -1,0 +1,55 @@
+name: Verify DitherField landing
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'center-empty-state-build/Landing.jsx'
+      - 'center-empty-state-build/DitherField.tsx'
+      - 'center-empty-state-build/landing.css'
+      - 'center-empty-state-build/AuthScreen.jsx'
+      - 'tests/e2e/test_landing_browser.js'
+      - 'tests/e2e/test_landing_dither_contract.cjs'
+      - '.github/workflows/verify-landing-dither.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'center-empty-state-build/Landing.jsx'
+      - 'center-empty-state-build/DitherField.tsx'
+      - 'center-empty-state-build/landing.css'
+      - 'center-empty-state-build/AuthScreen.jsx'
+      - 'tests/e2e/test_landing_browser.js'
+      - 'tests/e2e/test_landing_dither_contract.cjs'
+      - '.github/workflows/verify-landing-dither.yml'
+  workflow_dispatch:
+
+jobs:
+  validate-landing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Static acceptance and syntax
+        run: |
+          node --check tests/e2e/test_landing_dither_contract.cjs
+          node --check tests/e2e/test_landing_browser.js
+          node tests/e2e/test_landing_dither_contract.cjs
+          php -l router.php
+      - name: Install existing React dependencies
+        run: npm ci --prefix center-empty-state-build --no-audit --no-fund
+      - name: Build the actual production landing bundle
+        working-directory: center-empty-state-build
+        run: |
+          ./node_modules/.bin/esbuild entry.jsx --bundle --minify --format=iife --target=es2020 --jsx=automatic --outfile=../components/center-empty-state.bundle.js --define:process.env.NODE_ENV='"production"' --external:/assets/* --external:/components/markdown/*
+          test -s ../components/center-empty-state.bundle.js
+          test -s ../components/center-empty-state.bundle.css
+          node --check ../components/center-empty-state.bundle.js
+      - name: Install isolated Playwright runner
+        run: |
+          npm install --prefix /tmp/hashcod-playwright playwright@1.56.1 --no-save --no-package-lock --no-audit --no-fund
+          /tmp/hashcod-playwright/node_modules/.bin/playwright install --with-deps chromium
+      - name: Browser acceptance
+        run: NODE_PATH=/tmp/hashcod-playwright/node_modules node tests/e2e/test_landing_browser.js

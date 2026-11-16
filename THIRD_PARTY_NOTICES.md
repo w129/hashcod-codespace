@@ -267,3 +267,39 @@ The workspace career section adapts the Career 4 source supplied by the owner an
 ## Floci and Kornia-RS
 
 Hashcod Cloud Services integrates the original Floci UI/API with Hashcod branding and isolated per-account emulator instances. The MIT licenses of Floci UI, Floci AWS, Floci AZ, Floci GCP and Floci CLI are preserved in `services/floci-console/licenses/`. The image preview processor uses the Apache-2.0 Kornia-RS Rust crates; its license is preserved in `services/floci-console/licenses/kornia-Apache-2.0.txt`; native code is in `services/floci-console/thumbnail/`. See `docs/CLOUD_SERVICES.md` and the worker README for pinned versions, deployment boundaries and verification limits.
+
+## Magic UI — DitherField
+
+- Project: https://github.com/magicuidesign/magicui
+- Original source: apps/www/registry/magicui/dither-field.tsx
+- Adaptation: center-empty-state-build/DitherField.tsx (CSS utility classes replaced to fit Hashcod esbuild).
+- Copyright (c) Magic UI
+- License: MIT, https://github.com/magicuidesign/magicui/blob/main/LICENSE.md
+
+MIT License
+
+Copyright (c) Magic UI
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+## ChatGPT brand mark on the welcome page
+
+- The inline monochrome mark is used only to identify ChatGPT.
+- Source: https://thesvg.org/icon/openai-chatgpt (MIT).
+- ChatGPT and OpenAI are trademarks of their respective owner; this use does not imply endorsement.

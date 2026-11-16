@@ -1,28 +1,29 @@
 # Primera página (portada)
 
-Lo primero que ve quien entra a la plataforma sin sesión: antes de la política, de crear cuenta y de iniciar sesión.
-Se desplaza hacia abajo; todos sus botones llevan a la pantalla de cuenta en el modo que prometen.
+Pantalla de bienvenida para visitantes sin sesión, antes del flujo de autenticación de Hashcod Codespace.
 
-- Vista: `center-empty-state-build/Landing.jsx` + `landing.css` (raíz propia `#hashcodLandingMount`, montada en `entry.jsx`).
-- Datos: `GET /api/public/overview` (`public-overview-lib.php`): solo cifras agregadas y, en la cinta, el número público, el tipo y
-  la antigüedad de las constancias que su titular hizo públicas. Ningún nombre, correo, DNI ni nombre de obra. Lo que no se puede
-  leer llega como `null` y la página no lo muestra (nunca se inventa). Caché compartido de 2 minutos.
-- Secciones: barra con el logo original; título con el panda (mira hacia el puntero); ventana del producto sellando una obra con
-  los pasos reales (ilustración marcada «Ejemplo»); cinta en vivo; la plataforma; más formas de usarla; cifras en vivo con el
-  propósito de la plataforma; integraciones reales; mosaico con el panda; llamada final; pie con columnas y enlaces públicos.
-- Estructura estudiada del vídeo de referencia que envió el dueño (la portada de una plataforma de desarrollo) y construida como
-  página original con la marca, el texto, el logo, el panda y los datos de Hashcod.
-- Comportamiento: se muestra si `/api/platform-auth?action=session` dice que hace falta cuenta y no hay sesión; una vez que el
-  visitante pulsa un botón no vuelve a salir en esa pestaña (`sessionStorage.hashcodLandingDone`). `#entrar` o `#crear-cuenta`
-  en la dirección la saltan. Mientras está abierta, el resto de la página queda oculto e inactivo.
-- Modo oscuro, móvil (sin desplazamiento horizontal, botones de 44 px) y movimiento reducido (todo visible, sin animaciones).
+## Diseño
 
-Pruebas:
+- Archivo principal: center-empty-state-build/Landing.jsx; WebGL2 DitherField en DitherField.tsx; CSS en landing.css.
+- Fondo blanco, patrón horizon de Magic UI, tramado Bayer negro y gris, respuesta al puntero.
+- Ocupa la pantalla completa. Sustituye toda la portada anterior: sin navegación, mascota, métricas, secciones o pie.
+- Título en inglés: Ready for a shift toward ensuring quality and tokenization in what you create with AI?
+- Subtítulo en inglés: texto aportado por el propietario sobre ChatGPT, 10 billion users, 100 billion platforms y Less than 50%. Incluye un identificador vectorial de ChatGPT.
+- ADVERTENCIA EDITORIAL: las cifras de 10 mil millones de usuarios y menos del 50% tokenizado no están verificadas; NO son estadísticas oficiales ni datos medidos por Hashcod.
+- Botón principal Sign in (negro), botón secundario Create account (blanco), mínimo 44 px para pantallas táctiles.
+- Modo de movimiento reducido detiene la animación. Si WebGL2 no está disponible, se muestra un patrón CSS de respaldo.
 
-```bash
-php tests/security/test-public-overview.php
-```
+## Comportamiento
 
-```bash
-node tests/e2e/test_landing_browser.js
-```
+- LandingRoot está montado por entry.jsx en hashcodLandingMount.
+- La portada solo se muestra si el servicio de sesión requiere una cuenta y el visitante no inició sesión, no tiene acceso de invitado ni completó la portada en esta pestaña.
+- La selección guarda hashcodLandingDone y hashcodAuthStartMode en sessionStorage y emite hashcod:landing-done con mode login o signup.
+- AuthScreen.jsx escucha también el evento si ya estaba montado, para que los botones cambien al formulario correcto sin recargar.
+- El contenido detrás queda oculto e inactivo mientras se muestra la portada.
+- La misma fuente se utiliza en el runtime de escritorio; mantener la paridad web/escritorio.
+
+## Pruebas
+
+- Contrato estático: node tests/e2e/test_landing_dither_contract.cjs
+- E2E con PHP y Playwright después de compilar React: node tests/e2e/test_landing_browser.js
+- Automatización del PR y de main: .github/workflows/verify-landing-dither.yml

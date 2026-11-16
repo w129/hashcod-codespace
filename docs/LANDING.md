@@ -27,3 +27,13 @@ Pantalla de bienvenida para visitantes sin sesión, antes del flujo de autentica
 - Contrato estático: node tests/e2e/test_landing_dither_contract.cjs
 - E2E con PHP y Playwright después de compilar React: node tests/e2e/test_landing_browser.js
 - Automatización del PR y de main: .github/workflows/verify-landing-dither.yml
+
+## Compatibilidad táctil con la bienvenida anterior
+
+La portada con `DitherField` sustituye a la introducción antigua de `components/platform-intro.js` únicamente cuando `LandingRoot` detecta un visitante sin sesión. `Landing` anuncia `hashcod:landing-visible` mediante `useLayoutEffect`. Al recibirlo, la bienvenida antigua se elimina de inmediato y libera sus bloqueos `inert`.
+
+La bienvenida antigua **nunca debe** marcar `#hashcodLandingMount` como `inert`: antes se mantenía el bloqueo tras pulsar Continuar cuando la política no se había aceptado, lo que hacía que los botones móviles aparecieran pero ignoraran los toques. Se conserva el bloqueo obligatorio de política sobre el resto de la plataforma. Para usuarios con sesión o cuando la portada pública no aparece, la bienvenida antigua conserva su comportamiento.
+
+Regresiones:
+- `tests/e2e/test_landing_browser.js` comprueba `Sign in` y `Create account` mediante `.tap()` en contexto móvil, forzando la introducción antigua con `?intro=1` (los navegadores automatizados suelen omitirla).
+- `tests/e2e/test_platform_intro_integrations.cjs` verifica que se libera el bloqueo de la portada sin desbloquear la plataforma hasta aceptar la política.

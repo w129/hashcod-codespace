@@ -88,6 +88,9 @@
   // Keep the platform behind the welcome out of reach of the keyboard and screen readers until it lifts.
   var held = [], html = doc.documentElement, saved = [html.style.overflow, body.style.overflow];
   function hold(node) {
+    // The React visitor landing supersedes this legacy welcome when it appears.
+    // Never mark its mount inert: mobile touch/click events are then suppressed even when it is visually on top.
+    if (node.id === 'hashcodLandingMount') return;
     if (node !== root && node.nodeType === 1 && node.tagName !== 'SCRIPT' && node.tagName !== 'LINK' && !node.inert) { node.inert = true; held.push(node); }
   }
   // This script runs before the rest of <body> is parsed, so watch for the nodes that arrive afterwards.
@@ -108,7 +111,7 @@
     if (!leaving && root.isConnected) animation = module.mountMap(stage);
   }).catch(function () { /* the intro still works without the map */ });
 
-  function enter() {
+  function enter(immediate) {
     if (leaving) return;
     leaving = true;
     markSeen();
@@ -129,8 +132,17 @@
       body.style.overflow = saved[1];
       window.dispatchEvent(new CustomEvent('hashcod:platform-intro-done'));
     };
-    root.addEventListener('transitionend', finish, { once: true });
-    setTimeout(finish, 800); // also covers reduced-motion / no transition
+    if (immediate === true) {
+      // The new visitor landing is already mounted: remove the old overlay
+      // synchronously instead of waiting for a transition that blocks taps.
+      finish();
+    } else {
+      root.addEventListener('transitionend', finish, { once: true });
+      setTimeout(finish, 800); // also covers reduced-motion / no transition
+    }
   }
   button.addEventListener('click', enter);
+  // React only signals this when the visitor-only DitherField is actually visible.
+  // Signed-in users keep the existing legacy welcome flow unchanged.
+  window.addEventListener('hashcod:landing-visible', function () { enter(true); }, { once: true });
 })();

@@ -18,13 +18,14 @@ const title = 'Ready for a shift toward ensuring quality and tokenization in wha
       try { if ((await fetch(base + '/api/public/overview')).ok) break; } catch (_) {}
       await new Promise(r => setTimeout(r, 150));
     }
-    const visit = async ({ signedIn = false, width = 1440, height = 900, reduced = false } = {}) => {
-      const context = await browser.newContext({ viewport: { width, height }, reducedMotion: reduced ? 'reduce' : 'no-preference' });
+    const visit = async ({ signedIn = false, width = 1440, height = 900, reduced = false, forceIntro = false } = {}) => {
+      const mobile = width <= 600;
+      const context = await browser.newContext({ viewport: { width, height }, isMobile: mobile, hasTouch: mobile, deviceScaleFactor: mobile ? 2 : 1, reducedMotion: reduced ? 'reduce' : 'no-preference' });
       const page = await context.newPage();
       const errors = [];
       page.on('pageerror', e => errors.push(e.message));
       await page.route('**/api/platform-auth?action=session', r => r.fulfill({ json: { ok: true, required: true, signedIn, guest: { active: false }, providers: {}, available: true } }));
-      await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
+      await page.goto(base + (forceIntro ? '/?intro=1' : '/'), { waitUntil: 'domcontentloaded' });
       return { context, page, errors };
     };
     let { context, page, errors } = await visit();
@@ -73,7 +74,30 @@ const title = 'Ready for a shift toward ensuring quality and tokenization in wha
     assert((await landing.getByRole('button', { name: 'Create account' }).boundingBox()).height >= 44);
     assert.equal(errors.length, 0, errors.join('\n'));
     await context.close();
-    console.log('PASS DitherField landing: fullscreen, ChatGPT mark, auth actions, phone, reduced motion');
+
+    // Regression: on real mobile browsers the legacy platform intro executes
+    // (navigator.webdriver normally hides it in tests). It used to mark the
+    // React landing mount inert, so buttons looked clickable but ignored taps.
+    for (const [name, mode] of [['Sign in', 'login'], ['Create account', 'signup']]) {
+      ({ context, page, errors } = await visit({ width: 390, height: 844, forceIntro: true }));
+      landing = page.locator('.hlp.hdf-landing');
+      await landing.waitFor({ timeout: 25000 });
+      await page.locator('#hashcodPlatformIntro').waitFor({ state: 'detached', timeout: 10000 });
+      assert.equal(await page.locator('#hashcodLandingMount').evaluate(node => node.inert), false, 'landing mount must not remain inert');
+      assert.equal(await landing.evaluate(node => node.closest('[inert]') !== null), false, 'no inert ancestor may swallow touch events');
+      const button = landing.getByRole('button', { name });
+      assert.equal(await button.evaluate(node => {
+        const rect = node.getBoundingClientRect();
+        const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        return hit === node || node.contains(hit);
+      }), true, 'button must be the actual touch target: ' + name);
+      await button.tap();
+      await landing.waitFor({ state: 'detached', timeout: 10000 });
+      assert.equal(await page.evaluate(() => sessionStorage.getItem('hashcodAuthStartMode')), mode, 'mobile touch must select ' + mode);
+      assert.equal(errors.length, 0, errors.join('\n'));
+      await context.close();
+    }
+    console.log('PASS DitherField landing: fullscreen, touch login/signup, legacy intro, phone, reduced motion');
   } catch (e) { console.error(e); process.exitCode = 1; }
   finally { clearTimeout(guard); await browser.close(); server.kill(); fs.rmSync(tmp, { recursive: true, force: true }); }
 })();

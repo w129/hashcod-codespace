@@ -27,7 +27,7 @@
   filter: brightness(0);
 }
 .hpi-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-@media (prefers-reduced-motion: reduce) { .hpi, .hpi-enter { animation: none; } .hpi.is-leaving { transition: opacity .01s; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hpi, .hpi-enter { animation: none; } .hpi-question-highlight::before { animation: none; transform: scaleX(1); } .hpi.is-leaving { transition: opacity .01s; transform: none; } }
 
 /* The map keeps its world aspect ratio across the entire welcome stage. */
 .hpi-stage {
@@ -50,6 +50,51 @@
   background-clip: text;
   -webkit-text-fill-color: transparent;
   pointer-events: none;
+}
+/* Bottom question: equivalent of Highlighter action="highlight" color="#000000".
+   Difference blending keeps the words black until the mark reaches them, then white. */
+.hpi-question {
+  position: absolute;
+  left: max(20px, var(--hpi-m));
+  right: max(20px, var(--hpi-m));
+  bottom: clamp(24px, 6svh, 72px);
+  z-index: 2;
+  margin: 0;
+  color: #111;
+  font: 600 clamp(20px, 2.25vw, 38px)/1.35 Inter, system-ui, sans-serif;
+  letter-spacing: -.035em;
+  text-align: center;
+  text-wrap: balance;
+  pointer-events: none;
+}
+.hpi-question-highlight {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  padding: .015em .16em .045em;
+  white-space: nowrap;
+}
+.hpi-question-highlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: #000;
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: hpi-highlight-sweep .8s cubic-bezier(.22, 1, .36, 1) .45s forwards;
+}
+.hpi-question-highlight > span {
+  position: relative;
+  z-index: 1;
+  color: #fff;
+  mix-blend-mode: difference;
+}
+@keyframes hpi-highlight-sweep { to { transform: scaleX(1); } }
+@supports not (mix-blend-mode: difference) {
+  .hpi-question-highlight { background: #000; }
+  .hpi-question-highlight > span { color: #fff; }
+  .hpi-question-highlight::before { display: none; }
 }
 .hpi-world {
   position: absolute;
@@ -86,11 +131,13 @@
 .hpi-world-badge img { width: 21px; height: 21px; border-radius: 50%; object-fit: cover; }
 @media (max-width: 650px) {
   .hpi-map-title { top: max(92px, 20svh); }
+  .hpi-question { bottom: calc(var(--hpi-m) + var(--hpi-btn) + 20px); font-size: clamp(19px, 4.6vw, 24px); line-height: 1.4; }
   .hpi-world { inset-block: 24% 9%; height: 67%; }
   .hpi-world-dots { stroke-width: .39; }
   .hpi-world-pin { r: .95; }
 }
 @media (max-height: 520px) and (min-aspect-ratio: 1/1) {
   .hpi-map-title { top: 18svh; font-size: clamp(25px, 9svh, 45px); }
+  .hpi-question { bottom: 5svh; font-size: clamp(18px, 3vw, 26px); }
   .hpi-world { inset-block: 20% 0; height: 80%; }
 }

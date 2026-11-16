@@ -32,6 +32,18 @@
   title.className = 'hpi-map-title';
   title.textContent = 'Tokenization';
   stage.appendChild(title);
+  // Magic UI Highlighter-style emphasis, kept native because the intro loads before React.
+  var question = doc.createElement('p');
+  question.className = 'hpi-question';
+  question.appendChild(doc.createTextNode('How do you prove that what you '));
+  var highlight = doc.createElement('span');
+  highlight.className = 'hpi-question-highlight';
+  var highlightText = doc.createElement('span');
+  highlightText.textContent = 'create with AI';
+  highlight.appendChild(highlightText);
+  question.appendChild(highlight);
+  question.appendChild(doc.createTextNode(' is real?'));
+  stage.appendChild(question);
   var button = doc.createElement('button');
   button.id = 'hashcodPlatformIntroEnter';
   button.className = 'hpi-enter';

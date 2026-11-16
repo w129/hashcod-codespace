@@ -85,8 +85,9 @@ async function waitFor(page,predicate,arg,options){
   assert.equal(await page.$eval('#hashcodPlatformIntroEnter', b => getComputedStyle(b).backgroundColor), 'rgb(0, 0, 0)', 'button background is black');
   assert.equal(await page.$eval('#hashcodPlatformIntroEnter', b => getComputedStyle(b).color), 'rgb(255, 255, 255)', 'button arrow contrasts with black');
   await page.goto(target + '?intro=1', { waitUntil: 'domcontentloaded' });
-  assert.equal(await page.locator('#hashcodPlatformIntro .hpi-globe-title').textContent(), 'Tokenization');
-  assert.equal(await page.locator('#hashcodPlatformIntro canvas').count(), 1);
+  assert.equal(await page.locator('#hashcodPlatformIntro .hpi-map-title').textContent(), 'Tokenization');
+  await page.waitForSelector('#hashcodPlatformIntro .hpi-world');
+  assert.equal(await page.locator('.hpi-world-marker').count(), 10);
   assert.equal(await page.locator('#hashcodPlatformIntro .hpi-integration-card').count(), 0);
   // A first-time visitor has not accepted the policy yet: that lock must not make the welcome itself inert (the button
   // used to be dead), and it must still be in force once the welcome lifts.

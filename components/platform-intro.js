@@ -28,11 +28,10 @@
   root.setAttribute('aria-label', 'Bienvenida a Hashcod');
   var stage = doc.createElement('div');
   stage.className = 'hpi-stage';
-  var globeCard = doc.createElement('section');
-  globeCard.className = 'hpi-globe-card';
-  globeCard.innerHTML = '<h1 class="hpi-globe-title">Tokenization</h1>'
-    + '<div class="hpi-globe-surface"><canvas class="hpi-globe-canvas" aria-hidden="true" aria-label="Globo interactivo. Usa las flechas para girarlo."></canvas></div>';
-  stage.appendChild(globeCard);
+  var title = doc.createElement('h1');
+  title.className = 'hpi-map-title';
+  title.textContent = 'Tokenization';
+  stage.appendChild(title);
   var button = doc.createElement('button');
   button.id = 'hashcodPlatformIntroEnter';
   button.className = 'hpi-enter';
@@ -65,12 +64,12 @@
   var focus = function () { try { button.focus({ preventScroll: true }); } catch (e) { button.focus(); } };
   focus();
 
-  // Entry and the static globe remain available when WebGL or the module cannot load.
+  // The entry control is available even if the map module cannot load.
   var leaving = false;
   var animation = null;
-  import(base + 'components/platform-intro-globe.mjs?v=1').then(function (module) {
-    if (!leaving && root.isConnected) animation = module.mountGlobe(globeCard.querySelector('canvas'));
-  }).catch(function () { /* keep the static fallback */ });
+  import(base + 'components/platform-intro-map.mjs?v=1').then(function (module) {
+    if (!leaving && root.isConnected) animation = module.mountMap(stage);
+  }).catch(function () { /* the intro still works without the map */ });
 
   function enter() {
     if (leaving) return;

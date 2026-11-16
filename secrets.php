@@ -193,7 +193,7 @@ function secretPutVault($name, $value) {
  * para que todas las instancias usen el MISMO valor. La primera en escribir gana (INSERT atómico).
  */
 function secretsSharedName($name): bool {
-    static $names = ['HASHCOD_PQC_ACTION_HMAC_SECRET', 'L8_ACCESS_GATE_COOKIE_SECRET', 'PQC_ACTION_KEYPAIR'];
+    static $names = ['HASHCOD_PQC_ACTION_HMAC_SECRET', 'L8_ACCESS_GATE_COOKIE_SECRET', 'PQC_ACTION_KEYPAIR', 'L8_ROTATING_SENTINEL_MLDSA87_KEYPAIR_JSON'];
     if (!in_array($name, $names, true)) return false;
     if (!function_exists('sharedKvEnabled')) {
         $f = __DIR__ . '/shared-kv.php';

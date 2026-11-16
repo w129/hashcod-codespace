@@ -87,9 +87,10 @@ async function waitFor(page,predicate,arg,options){
   await page.goto(target + '?intro=1', { waitUntil: 'domcontentloaded' });
   assert.equal(await page.locator('#hashcodPlatformIntro .hpi-map-title').textContent(), 'Tokenization');
   assert.equal(await page.locator('#hashcodPlatformIntro .hpi-question').textContent(), 'How do you prove that what you create with AI is real?');
-  assert.equal(await page.locator('#hashcodPlatformIntro .hpi-question-highlight').textContent(), 'create with AI');
-  assert.equal(await page.$eval('.hpi-question-highlight', el => getComputedStyle(el, '::before').backgroundColor), 'rgb(0, 0, 0)');
-  assert.equal(await page.$eval('.hpi-question-highlight > span', el => getComputedStyle(el).mixBlendMode), 'difference');
+  assert.equal(await page.locator('#hashcodPlatformIntro .hpi-question-underline').textContent(), 'prove');
+  assert.equal(await page.locator('#hashcodPlatformIntro .hpi-question-underline svg path').count(), 2, 'hand-drawn underline has two strokes');
+  assert.equal(await page.$eval('.hpi-question-underline path', el => getComputedStyle(el).stroke), 'rgb(0, 0, 0)', 'the underline is black');
+  assert.equal(await page.$eval('.hpi-question-underline', el => getComputedStyle(el).backgroundColor), 'rgba(0, 0, 0, 0)', 'text has no highlight block');
   await page.waitForSelector('#hashcodPlatformIntro .hpi-world');
   assert.equal(await page.locator('.hpi-world-marker').count(), 10);
   assert.equal(await page.locator('#hashcodPlatformIntro .hpi-integration-card').count(), 0);

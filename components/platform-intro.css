@@ -27,7 +27,7 @@
   filter: brightness(0);
 }
 .hpi-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-@media (prefers-reduced-motion: reduce) { .hpi, .hpi-enter { animation: none; } .hpi-question-highlight::before { animation: none; transform: scaleX(1); } .hpi.is-leaving { transition: opacity .01s; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hpi, .hpi-enter { animation: none; } .hpi-question-underline path { animation: none; stroke-dashoffset: 0; } .hpi.is-leaving { transition: opacity .01s; transform: none; } }
 
 /* The map keeps its world aspect ratio across the entire welcome stage. */
 .hpi-stage {
@@ -51,8 +51,8 @@
   -webkit-text-fill-color: transparent;
   pointer-events: none;
 }
-/* Bottom question: equivalent of Highlighter action="highlight" color="#000000".
-   Difference blending keeps the words black until the mark reaches them, then white. */
+/* Magic UI-style Highlighter action="underline" color="#000000":
+   two slightly irregular, progressively drawn SVG strokes under the word "prove". */
 .hpi-question {
   position: absolute;
   left: max(20px, var(--hpi-m));
@@ -67,35 +67,35 @@
   text-wrap: balance;
   pointer-events: none;
 }
-.hpi-question-highlight {
+.hpi-question-underline {
   position: relative;
   display: inline-block;
-  isolation: isolate;
-  padding: .015em .16em .045em;
   white-space: nowrap;
 }
-.hpi-question-highlight::before {
-  content: '';
+.hpi-question-underline svg {
   position: absolute;
-  inset: 0;
-  z-index: 0;
-  background: #000;
-  transform: scaleX(0);
-  transform-origin: left center;
-  animation: hpi-highlight-sweep .8s cubic-bezier(.22, 1, .36, 1) .45s forwards;
+  left: -4%;
+  bottom: -.16em;
+  width: 108%;
+  height: .34em;
+  overflow: visible;
+  pointer-events: none;
 }
-.hpi-question-highlight > span {
-  position: relative;
-  z-index: 1;
-  color: #fff;
-  mix-blend-mode: difference;
+.hpi-question-underline path {
+  fill: none;
+  stroke: #000;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: hpi-underline-draw .65s cubic-bezier(.22, 1, .36, 1) .5s forwards;
 }
-@keyframes hpi-highlight-sweep { to { transform: scaleX(1); } }
-@supports not (mix-blend-mode: difference) {
-  .hpi-question-highlight { background: #000; }
-  .hpi-question-highlight > span { color: #fff; }
-  .hpi-question-highlight::before { display: none; }
+.hpi-question-underline path:nth-child(2) {
+  stroke-width: 1.5;
+  animation-delay: .66s;
 }
+@keyframes hpi-underline-draw { to { stroke-dashoffset: 0; } }
 .hpi-world {
   position: absolute;
   inset: 11% 0 2%;

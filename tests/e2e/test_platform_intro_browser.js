@@ -86,6 +86,10 @@ async function waitFor(page,predicate,arg,options){
   assert.equal(await page.$eval('#hashcodPlatformIntroEnter', b => getComputedStyle(b).color), 'rgb(255, 255, 255)', 'button arrow contrasts with black');
   await page.goto(target + '?intro=1', { waitUntil: 'domcontentloaded' });
   assert.equal(await page.locator('#hashcodPlatformIntro .hpi-map-title').textContent(), 'Tokenization');
+  assert.equal(await page.locator('#hashcodPlatformIntro .hpi-question').textContent(), 'How do you prove that what you create with AI is real?');
+  assert.equal(await page.locator('#hashcodPlatformIntro .hpi-question-highlight').textContent(), 'create with AI');
+  assert.equal(await page.$eval('.hpi-question-highlight', el => getComputedStyle(el, '::before').backgroundColor), 'rgb(0, 0, 0)');
+  assert.equal(await page.$eval('.hpi-question-highlight > span', el => getComputedStyle(el).mixBlendMode), 'difference');
   await page.waitForSelector('#hashcodPlatformIntro .hpi-world');
   assert.equal(await page.locator('.hpi-world-marker').count(), 10);
   assert.equal(await page.locator('#hashcodPlatformIntro .hpi-integration-card').count(), 0);

@@ -84,21 +84,10 @@ async function waitFor(page,predicate,arg,options){
   assert.equal(await page.$eval('#hashcodPlatformIntro', b => getComputedStyle(b).backgroundColor), 'rgb(255, 255, 255)', 'welcome background is white');
   assert.equal(await page.$eval('#hashcodPlatformIntroEnter', b => getComputedStyle(b).backgroundColor), 'rgb(0, 0, 0)', 'button background is black');
   assert.equal(await page.$eval('#hashcodPlatformIntroEnter', b => getComputedStyle(b).color), 'rgb(255, 255, 255)', 'button arrow contrasts with black');
-  // The original SVG cards animate on black, without a GPU/WebGL dependency.
   await page.goto(target + '?intro=1', { waitUntil: 'domcontentloaded' });
-  await page.waitForSelector('.hpi-integration-card');
-  assert.equal(await page.locator('.hpi-integration-card').count(), 29);
-  assert.equal(await page.locator('.hpi-integration-card svg').count(), 29);
-  assert.equal(await page.locator('#hashcodPlatformIntro canvas').count(), 0);
-  await page.waitForTimeout(1600);
-  const firstTransform = await page.$eval('.hpi-integration-motion', el => getComputedStyle(el).transform);
-  await page.waitForTimeout(350);
-  assert.notEqual(await page.$eval('.hpi-integration-motion', el => getComputedStyle(el).transform), firstTransform, 'the cards float after entering');
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto(target + '?intro=1', { waitUntil: 'domcontentloaded' });
-  await page.waitForSelector('.hpi-integration-card');
-  assert.equal(await page.locator('.hpi-integration-card, .hpi-integration-motion').evaluateAll(nodes => nodes.every(el => getComputedStyle(el).animationName === 'none')), true, 'reduced motion keeps a static SVG composition');
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  assert.equal(await page.locator('#hashcodPlatformIntro .hpi-globe-title').textContent(), 'Tokenization');
+  assert.equal(await page.locator('#hashcodPlatformIntro canvas').count(), 1);
+  assert.equal(await page.locator('#hashcodPlatformIntro .hpi-integration-card').count(), 0);
   // A first-time visitor has not accepted the policy yet: that lock must not make the welcome itself inert (the button
   // used to be dead), and it must still be in force once the welcome lifts.
   {

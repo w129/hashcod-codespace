@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { DitherField } from './DitherField';
 import './landing.css';
 
@@ -27,6 +27,12 @@ function ChatGPTMark() {
 }
 
 export default function Landing({ onDone }) {
+  // The older, full-screen platform intro may still own an inert lock on mobile.
+  // Announce this visitor landing before first paint so it can release that lock.
+  useLayoutEffect(() => {
+    window.dispatchEvent(new Event('hashcod:landing-visible'));
+  }, []);
+
   useEffect(() => {
     const prevOverflow = document.documentElement.style.overflow;
     document.documentElement.style.overflow = 'hidden';

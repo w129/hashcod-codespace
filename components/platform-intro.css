@@ -29,72 +29,68 @@
 .hpi-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .hpi, .hpi-enter { animation: none; } .hpi.is-leaving { transition: opacity .01s; transform: none; } }
 
-/* Magic UI globe composition, scaled to the space between the logo and the entry control. */
+/* The map keeps its world aspect ratio across the entire welcome stage. */
 .hpi-stage {
-  display: grid;
-  place-items: center;
-  box-sizing: border-box;
-  padding: clamp(80px, 16svh, 158px) 16px clamp(68px, 11svh, 124px);
-}
-.hpi-globe-card {
-  position: relative;
   isolation: isolate;
-  box-sizing: border-box;
-  width: min(640px, 100%);
-  height: min(580px, 100%, calc(100vw + 100px));
-  overflow: hidden;
-  border: 1px solid #dedede;
-  border-radius: 20px;
-  background: radial-gradient(ellipse at 50% 118%, #e7e7e7, #fff 67%);
+  background: radial-gradient(ellipse at 50% 58%, #fff 35%, #f7f7f7 100%);
 }
-.hpi-globe-title {
-  position: relative;
+.hpi-map-title {
+  position: absolute;
+  inset: max(104px, 15svh) 12px auto;
   z-index: 1;
-  margin: clamp(16px, 4svh, 40px) 0 0;
+  margin: 0;
   text-align: center;
   font-family: Inter, system-ui, sans-serif;
-  font-size: clamp(38px, min(10vw, 11svh), 96px);
+  font-size: clamp(36px, min(8vw, 10svh), 96px);
   font-weight: 650;
-  letter-spacing: -.075em;
+  letter-spacing: -.065em;
   line-height: 1.05;
   color: #111;
-  background: linear-gradient(#050505 30%, #777 100%);
+  background: linear-gradient(#080808 28%, #767676);
   background-clip: text;
   -webkit-text-fill-color: transparent;
   pointer-events: none;
 }
-.hpi-globe-surface {
+.hpi-world {
   position: absolute;
-  left: 50%;
-  top: clamp(54px, min(13svh, 23vw), 120px);
-  width: min(108%, 680px);
-  aspect-ratio: 1;
-  transform: translateX(-50%);
-}
-.hpi-globe-surface::before {
-  content: '';
-  position: absolute;
-  inset: 11%;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 28%, #fff8, transparent 55%),
-    radial-gradient(circle, #535353 1px, transparent 1.5px) 50% 50% / 6px 6px,
-    radial-gradient(circle at 38% 33%, #f6f6f6 16%, #c8c8c8 65%, #888);
-  box-shadow: inset -10px -14px 36px #0002;
-}
-.hpi-globe-surface:has(.is-rendering)::before { visibility: hidden; }
-.hpi-globe-canvas {
-  display: block;
+  inset: 11% 0 2%;
   width: 100%;
-  height: 100%;
-  opacity: 0;
-  cursor: grab;
-  touch-action: none;
+  height: 87%;
+  overflow: visible;
 }
-.hpi-globe-canvas.is-rendering { opacity: 1; }
-.hpi-globe-canvas.is-dragging { cursor: grabbing; }
-.hpi-globe-canvas:focus-visible { outline: 2px solid #111; outline-offset: -4px; }
+.hpi-world-dots { fill: none; stroke: #c8c8c8; stroke-width: .31; stroke-linecap: round; pointer-events: none; }
+.hpi-world-marker { outline: none; cursor: pointer; }
+.hpi-world-target { fill: transparent; }
+.hpi-world-pin { fill: #929292; pointer-events: none; }
+.hpi-world-marker.is-visited .hpi-world-pin { fill: #181818; }
+.hpi-world-ring { fill: #fff; stroke: #111; stroke-width: .24; opacity: 0; pointer-events: none; }
+.hpi-world-marker[aria-pressed="true"] .hpi-world-ring,
+.hpi-world-marker:focus-visible .hpi-world-ring,
+.hpi-world-marker:hover .hpi-world-ring { opacity: 1; }
+.hpi-world-marker[aria-pressed="true"] .hpi-world-pin { fill: #000; }
+.hpi-world-badge {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  z-index: 2;
+  padding: 6px 10px 6px 6px;
+  border-radius: 999px;
+  background: #171717;
+  color: #fff;
+  box-shadow: 0 2px 10px #0002;
+  font: 600 clamp(11px, 1.1vw, 14px)/1 Inter, system-ui, sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.hpi-world-badge img { width: 21px; height: 21px; border-radius: 50%; object-fit: cover; }
+@media (max-width: 650px) {
+  .hpi-map-title { top: max(92px, 20svh); }
+  .hpi-world { inset-block: 24% 9%; height: 67%; }
+  .hpi-world-dots { stroke-width: .39; }
+  .hpi-world-pin { r: .95; }
+}
 @media (max-height: 520px) and (min-aspect-ratio: 1/1) {
-  .hpi-stage { padding-block: calc(var(--hpi-m) + clamp(44px, 6.75vw, 127px) + 10px) 55px; }
-  .hpi-globe-card { width: min(560px, 68vw); }
-  .hpi-globe-surface { width: min(95%, 100svh); top: 50px; }
+  .hpi-map-title { top: 18svh; font-size: clamp(25px, 9svh, 45px); }
+  .hpi-world { inset-block: 20% 0; height: 80%; }
 }

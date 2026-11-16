@@ -2,6 +2,16 @@
 
 Describe what changed and why.
 
+## Pre-implementation proposal and ECC
+
+- [ ] Proposal and design/architecture preview presented **before** implementation (link or short reference below).
+- [ ] Relevant ECC agents/skills consulted and accurately identified; no simulated agent execution claimed.
+- [ ] Implementation checked against the preview; no UI change / N/A if applicable.
+
+**Proposal / preview reference:**
+
+**ECC agents and skills consulted:**
+
 ## Verification
 
 List the tests/checks actually run.
@@ -21,3 +31,17 @@ For runtime or user-facing changes, complete the applicable items:
 Cloud-only exception, pending local verification, or other parity notes:
 
 <!-- Explain here when applicable. -->
+
+## Merge and deployment evidence (update after merge if applicable)
+
+- [ ] Relevant tests/checks passed, or failures/limitations are explicitly documented.
+- [ ] PR merged into `main` and refreshed `main` SHA verified (complete after merge).
+- [ ] Railway deploy/build revision and smoke test checked, or explicitly recorded **NOT VERIFIED**.
+- [ ] No runtime / UI change; product deploy checks N/A where justified.
+
+**PR and merge commit SHA:**
+
+**Refreshed main SHA:**
+
+**Railway deployment / target evidence (or reason unverified):**
+

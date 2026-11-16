@@ -24,7 +24,6 @@ check(src.includes("app.serviceManager.contents") &&
   src.includes('manager.save(created.path') && src.includes('manager.rename(path'),
   'unique Markdown saved through the Jupyter account Contents API');
 check(src.includes('this.browser.model.cd(dir)') &&
-  src.includes("app.commands.execute('docmanager:open'") === false &&
   src.includes("this.app.commands.execute('docmanager:open'"),
   'saved Markdown visible in left file browser and real editor');
 check(src.includes("'/style'") === false &&

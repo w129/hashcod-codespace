@@ -87,6 +87,11 @@ function constanciaHscCoinCommit(PDO $pdo, array $body): array {
     if ($action !== 'pay' && ($action !== 'mint' || !is_string($number) || !preg_match('/\AHC-\d{4}-\d{6}\z/', $number))) {
         throw new InvalidArgumentException('Indica una operación y un número PSOT válidos.', 422);
     }
+    require_once __DIR__ . '/constancia-hsc-consensus.php';
+    $config = constanciaHscConsensusConfig();
+    if ($config === null && array_key_exists('votes', $body)) {
+        throw new InvalidArgumentException('El conjunto de validadores cambió.', 409);
+    }
     $network = constanciaIssuerDid();
     constanciaBegin($pdo);
     try {
@@ -94,7 +99,18 @@ function constanciaHscCoinCommit(PDO $pdo, array $body): array {
         if ($action === 'mint' && (int)constanciaHscBalance($pdo, $event['to'])['units'] > CONSTANCIA_HSC_MAX_UNITS - CONSTANCIA_HSC_UNIT) {
             throw new InvalidArgumentException('La billetera receptora alcanzó el límite de saldo.', 409);
         }
-        $event += ['network' => $network, 'at' => gmdate('Y-m-d\TH:i:s\Z')];
+        $event['network'] = $network;
+        if ($config !== null) {
+            $proposal = constanciaHscConsensusProposal($pdo, $event, $config);
+            if (!array_key_exists('votes', $body)) {
+                require_once __DIR__ . '/constancia-hsc-network.php';
+                $snapshot = constanciaHscNetworkSnapshot($pdo, $proposal, $event);
+                $pdo->exec('ROLLBACK');
+                return ['proposal' => $snapshot, 'threshold' => $config['threshold'], 'set' => $config['set']];
+            }
+            $event['consensus'] = constanciaHscConsensusVotes($proposal, $config, $body['votes']);
+        }
+        $event['at'] = gmdate('Y-m-d\TH:i:s\Z');
         $hash = constanciaLedgerAppend($pdo, $event);
         $pdo->exec('COMMIT');
         return ['hash' => $hash, 'event' => $event];

@@ -87,6 +87,7 @@ function rotatingSentinelPulse(int $index, ?int $at = null): bool {
     try {
         $path = $dir . '/events.json';
         $state = is_file($path) ? json_decode((string)@file_get_contents($path), true) : null;
+        if (is_file($path) && !is_array($state)) throw new RuntimeException('sentinel_invalid_store');
         $state = is_array($state) ? $state : ['last_slot' => -1, 'last_hash' => str_repeat('0', 64), 'events' => []];
         if ((int)($state['last_slot'] ?? -1) >= $slot) return false;
 

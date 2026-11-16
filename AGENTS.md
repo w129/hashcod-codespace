@@ -40,6 +40,21 @@ For changes spanning multiple files or subsystems, make a short implementation p
 
 Prefer small, independently verifiable changes over large rewrites.
 
+## 2A. Mandatory proposal and design preview before implementation
+
+For an interactive owner-requested change, **before editing files**:
+
+1. Present a short proposal stating the outcome, current behavior, affected areas/files, implementation sequence, risk, and how success will be verified.
+2. For any user-facing UI change, show a concrete mockup or annotated visual preview **before** implementing it. Identify the existing design tokens and components that will be reused, plus mobile, loading, empty, error, and accessibility behavior.
+3. State which **Everything Claude Code (ECC)** agents and skills are applicable (e.g., planner, code-architect, php-reviewer, security-reviewer; frontend-design-direction, tdd-workflow, verification-loop, git-workflow), and consult their current guidance when available. Select by task; do **not** claim all upstream agents have run or install hundreds of skills as runtime dependencies.
+4. If the owner explicitly requests a review or approval gate, stop after presenting the proposal/mockup until feedback arrives. Otherwise the proposal still precedes edits, and the owner can request adjustments.
+5. Keep the preflight description with the PR or task notes so the result can be checked against what was shown.
+
+After implementation, verify applicable tests and security checks, review the actual diff, merge eligible work into `main` via the repository's permitted process, and **re-read the `main` ref and merged PR**. A successful push or PR merge is not proof of a successful Railway deployment: verify Railway/build and target smoke test separately when access permits; otherwise report that stage as unverified. Never invent commits, test results, or deployment status.
+
+This standing protocol, task-to-ECC mapping, preview format, and evidence checklist are specified in [`docs/ECC_DELIVERY_PROTOCOL.md`](docs/ECC_DELIVERY_PROTOCOL.md). It does not override section 13's restrictions for autonomous backend routines.
+
+
 ## 3. Test-driven and verification-oriented development
 
 For new behavior and bug fixes, prefer a RED -> GREEN -> REFACTOR workflow:

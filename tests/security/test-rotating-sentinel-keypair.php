@@ -5,7 +5,7 @@ declare(strict_types=1);
 $root = dirname(__DIR__, 2);
 $dir = sys_get_temp_dir() . '/hashcod-sentinel-key-race-' . bin2hex(random_bytes(6));
 if (!mkdir($dir, 0700, true)) throw new RuntimeException('test_dir_failed');
-$env = $_ENV;
+$env = getenv();
 $env['L8_VAULT_MASTER_KEY'] = bin2hex(random_bytes(32));
 unset($env['L8_ROTATING_SENTINEL_MLDSA87_KEYPAIR_JSON'], $env['HASHCOD_STATE_DATABASE_URL'], $env['HASHCOD_SEAL_DATABASE_URL']);
 $code = 'define("HASHCOD_SENTINEL_TEST_DIR", $argv[1]);'

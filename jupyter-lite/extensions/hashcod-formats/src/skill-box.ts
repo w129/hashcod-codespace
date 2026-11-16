@@ -278,7 +278,7 @@ class SkillBoxPanel extends Widget {
 
     textarea.addEventListener('input', () => {
       this.resize(textarea);
-      const last = textarea.value.split(/\r?\n/).at(-1)?.trim() || '';
+      const last = (textarea.value.split(/\r?\n/).slice(-1)[0] || '').trim();
       if (/^\/(?:style|keep)?$/i.test(last) && last.startsWith('/')) {
         commandHelp.hidden = false;
         commandHelp.replaceChildren(

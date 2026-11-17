@@ -120,3 +120,97 @@
   .sb-send{height:35px;width:35px}
 }
 @media(prefers-reduced-motion:reduce){.sb-panel *{transition:none!important}}
+
+
+/* Kokonut UI AI_Prompt v2 source-faithful overrides.
+   Source classes: max-w-lg; rounded-[22px] bg-white/[.04] p-1;
+   inner rounded-[18px] dark:bg-zinc-900 dark:ring-white/10;
+   px-4 textarea, 32px ghost buttons, 32px white send button.
+   Skill title replaces the optional promo bar; it is editable metadata. */
+.sb-panel{
+  background:var(--jp-layout-color1,#18181b);
+  padding:16px 12px;
+}
+.sb-panel .sb-stack{
+  width:100%;max-width:512px;margin:8px auto 0;gap:16px;
+}
+.sb-panel .sb-card{
+  isolation:visible;position:relative;
+  border:0;border-radius:22px;padding:4px;
+  background:rgba(255,255,255,.04);
+  box-shadow:none;
+}
+.sb-panel .sb-card:focus-within{z-index:50}
+.sb-panel .sb-card-head{
+  padding:4px 9px;min-height:36px;
+  background:transparent;border:0;
+}
+.sb-panel .sb-title{
+  padding:4px 3px!important;color:#d4d4d8;
+  font-size:12px!important;font-weight:500!important;
+}
+.sb-panel .sb-prompt{
+  position:relative;overflow:visible;
+  margin:0;padding:6px 12px 0;
+  border:1px solid rgba(255,255,255,.10);
+  border-bottom:0;
+  border-radius:18px 18px 0 0;background:#18181b;
+}
+.sb-panel .sb-textarea{
+  min-height:56px;max-height:280px;resize:none;
+  padding:10px 4px 4px!important;
+  font-size:15px!important;font-weight:400!important;
+  line-height:1.6!important;background:transparent!important;
+  caret-color:#fb923c;
+}
+.sb-panel .sb-textarea::placeholder{color:#78787c}
+.sb-panel .sb-actions{
+  display:flex;align-items:center;gap:4px;min-height:50px;
+  margin:0;padding:4px 9px 9px;
+  border:1px solid rgba(255,255,255,.10);
+  border-top:0;border-radius:0 0 18px 18px;
+  background:#18181b;
+}
+.sb-panel .sb-menu>summary{
+  display:flex;align-items:center;gap:6px;
+  min-height:32px;height:32px;padding:0 10px;
+  border:0;border-radius:999px;
+  font-size:12px;color:rgba(255,255,255,.70);
+  background:transparent;
+}
+.sb-panel .sb-menu>summary:hover,.sb-panel .sb-menu[open]>summary{
+  background:rgba(255,255,255,.10);color:#fff;
+}
+.sb-panel .sb-menu.sb-plus>summary{
+  width:32px;height:32px;min-height:32px;
+  display:grid;place-items:center;padding:0;
+  border:1px solid rgba(255,255,255,.15);border-radius:50%;
+  background:transparent;color:rgba(255,255,255,.60);
+}
+.sb-panel .sb-menu.sb-plus>summary:hover{background:rgba(255,255,255,.10);color:#fff}
+.sb-panel .sb-menu.sb-plus svg{width:16px;height:16px}
+.sb-panel .sb-style-icon{font-size:14px;color:#d57156}
+.sb-panel .sb-send{
+  width:32px;height:32px;flex:none;
+  border:0;border-radius:50%;
+  color:#18181b!important;background:#fff;
+  box-shadow:none;
+}
+.sb-panel .sb-send:hover{background:rgba(255,255,255,.85)}
+.sb-panel .sb-send svg{width:16px;height:16px}
+.sb-panel .sb-status{margin:1px 4px 2px;min-height:0;font-size:11px}
+.sb-panel .sb-status:empty{display:none}
+.sb-panel .sb-popup{
+  padding:4px;border-radius:12px;
+  background:#18181b;border:1px solid rgba(255,255,255,.10);
+  box-shadow:0 8px 24px -8px #0009;
+}
+.sb-panel .sb-popup-title{font-size:11px;color:#a1a1aa}
+.sb-panel .sb-option{min-height:36px;font-size:12px!important}
+.sb-panel .sb-option:hover{background:rgba(255,255,255,.10)}
+@media(max-width:640px){
+  .sb-panel .sb-stack{max-width:512px;margin:8px auto 0}
+  .sb-panel .sb-textarea{font-size:16px!important}
+  .sb-panel .sb-actions{padding:4px 7px 8px}
+  .sb-panel .sb-menu>summary{font-size:12px;padding:0 7px}
+}

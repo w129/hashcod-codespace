@@ -217,14 +217,13 @@ export function createPromptLibrary(
     class: 'sb-library-trigger', type: 'button',
     'aria-label': 'Abrir biblioteca de prompts', 'aria-expanded': 'false',
     title: 'Buscar y guardar prompts'
-  }, '⌕ Prompts');
+  }, 'Prompts');
   const search = el('input', {
     type: 'search', class: 'sb-library-search-input',
-    'aria-label': 'Buscar prompts', placeholder: 'Buscar prompts...'
+    'aria-label': 'Search prompts', placeholder: 'Search prompts...'
   });
   const results = el('div', { class: 'sb-library-results', role: 'list' });
-  const count = el('span', { class: 'sb-library-count' });
-  const create = el('button', { type: 'button', class: 'sb-library-create' }, '+ Create prompt');
+  const create = el('button', { type: 'button', class: 'sb-library-create' }, '+ New Prompt');
   const dialog = el('dialog', {
     class: 'sb-library-dialog', 'aria-label': 'Crear prompt personalizado'
   });
@@ -250,15 +249,15 @@ export function createPromptLibrary(
     el('div', { class: 'sb-library-form-actions' }, cancel, submit)
   );
   dialog.append(form);
-  const header = el('header', { class: 'sb-library-head' },
-    el('div', { class: 'sb-library-heading' }, el('strong', {}, 'Prompt Library'),
-      el('span', {}, 'Sugerencias relacionadas')),
-    el('button', { class: 'sb-library-dismiss', type: 'button', 'aria-label': 'Cerrar biblioteca' }, '×')
-  );
+  // Cult UI PromptLibraryContent: Command input, 256px scrollable list,
+  // categorized CommandItems and a fixed New Prompt footer. No invented header.
   const searchRow = el('label', { class: 'sb-library-search' },
     el('span', { 'aria-hidden': 'true' }, '⌕'), search);
-  const footer = el('footer', { class: 'sb-library-footer' }, count, create);
-  root.append(header, searchRow, results, footer, dialog);
+  const footer = el('footer', { class: 'sb-library-footer' }, create);
+  root.append(searchRow, results, footer);
+  // Dialogs are portaled outside the popover as in the original shadcn Dialog;
+  // closing the popover must not hide the dialog's accessibility tree.
+  document.body.append(dialog);
 
   let draft = '';
   let manual = false;
@@ -287,6 +286,20 @@ export function createPromptLibrary(
       close();
     });
     entry.append(btn);
+    // Cult UI PromptLibraryHoverCard: full prompt preview on hover/focus.
+    if (item.prompt) {
+      const preview = el('aside', { class: 'sb-library-preview', hidden: '',
+        'aria-label': 'Prompt preview' },
+        el('strong', {}, item.title),
+        el('p', { class: 'sb-library-preview-description' }, item.description),
+        el('p', { class: 'sb-library-preview-body' }, item.prompt),
+        el('span', {}, 'Category: ' + item.category));
+      entry.append(preview);
+      btn.addEventListener('mouseenter', () => { preview.hidden = false; });
+      btn.addEventListener('mouseleave', () => { preview.hidden = true; });
+      btn.addEventListener('focus', () => { preview.hidden = false; });
+      btn.addEventListener('blur', () => { preview.hidden = true; });
+    }
     if (item.isCustom) {
       const remove = el('button', { type: 'button', class: 'sb-library-remove',
         'aria-label': 'Eliminar prompt personalizado: ' + item.title }, '×');
@@ -313,13 +326,10 @@ export function createPromptLibrary(
     }
     if (!items.length) {
       results.append(el('p', { class: 'sb-library-empty' },
-        'No se encontraron prompts relacionados. Puedes crear uno personalizado.'));
+        'No prompts found.'));
     }
-    count.textContent = items.length + ' prompt' + (items.length === 1 ? '' : 's') +
-      (lastSelected ? ' · Último: ' + lastSelected.title : '');
+    root.setAttribute('data-last-selected', lastSelected?.id || '');
   }
-  const dismiss = header.querySelector<HTMLButtonElement>('.sb-library-dismiss');
-  dismiss?.addEventListener('click', close);
   trigger.addEventListener('click', () => {
     if (!root.hidden && manual) { close(); return; }
     manual = true;
@@ -335,6 +345,7 @@ export function createPromptLibrary(
     }
   });
   create.addEventListener('click', () => {
+    close();
     dialog.showModal();
     name.focus();
   });
@@ -364,6 +375,6 @@ export function createPromptLibrary(
       else render();
     },
     close,
-    dispose(): void { unsubscribe(); dialog.close(); root.remove(); trigger.remove(); }
+    dispose(): void { unsubscribe(); if (dialog.open) dialog.close(); dialog.remove(); root.remove(); trigger.remove(); }
   };
 }

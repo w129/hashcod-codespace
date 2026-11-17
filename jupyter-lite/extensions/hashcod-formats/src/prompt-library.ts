@@ -1,0 +1,368 @@
+/**
+ * Prompt Library for Skill Box Editor.
+ *
+ * JupyterLab-native equivalent of the supplied shadcn PromptLibrary composition
+ * (Trigger, Content, Search, Group, Item, Empty, Footer and CreateDialog).
+ * Grouped suggestions appear above the editor as the user writes and are ranked
+ * locally. Custom prompts persist only via the active account's Contents API.
+ */
+import type { Contents } from '@jupyterlab/services';
+
+export interface LibraryPrompt {
+  id: string;
+  title: string;
+  description: string;
+  prompt: string;
+  category: 'Development' | 'Testing' | 'Documentation' | 'Custom';
+  isCustom?: boolean;
+}
+
+export const SAMPLE_PROMPTS: LibraryPrompt[] = [
+  {
+    id: 'code-review', title: 'Code Review', category: 'Development',
+    description: 'Review code for best practices and potential issues',
+    prompt: 'Please review the following code for:\n- Best practices and coding standards\n- Potential bugs or edge cases\n- Performance optimizations\n- Security vulnerabilities\n- Suggestions for improvement'
+  },
+  {
+    id: 'explain-code', title: 'Explain Code', category: 'Development',
+    description: 'Get a detailed explanation of how code works',
+    prompt: 'Please explain this code in detail:\n- What does each part do?\n- How do the components interact?\n- What are the key concepts being used?\n- Are there any important patterns or techniques?'
+  },
+  {
+    id: 'write-tests', title: 'Write Tests', category: 'Testing',
+    description: 'Generate unit tests for the given code',
+    prompt: 'Please write comprehensive unit tests for this code:\n- Cover all public methods and functions\n- Include edge cases and error scenarios\n- Use descriptive test names\n- Add comments explaining what each test validates'
+  },
+  {
+    id: 'refactor', title: 'Refactor Code', category: 'Development',
+    description: 'Suggest improvements and cleaner implementations',
+    prompt: 'Please refactor this code to:\n- Improve readability and maintainability\n- Follow SOLID principles\n- Reduce complexity and duplication\n- Use modern language features where appropriate'
+  },
+  {
+    id: 'document', title: 'Generate Documentation', category: 'Documentation',
+    description: 'Create documentation for code or APIs',
+    prompt: 'Please generate documentation for this code including:\n- Overview and purpose\n- Parameters and return values\n- Usage examples\n- Any important notes or caveats'
+  }
+];
+
+const GROUPS: LibraryPrompt['category'][] = ['Development', 'Testing', 'Documentation', 'Custom'];
+const MAX_CUSTOM = 120;
+const MAX_CONTENT = 20_000;
+const STOPWORDS = new Set([
+  'the','and','for','with','from','this','that','have','your','are','was','then',
+  'una','uno','con','por','para','como','del','las','los','que','eso','esta',
+  'este','esto','ser','hay','hacer','usar','quiero','sobre','crear','escribir'
+]);
+const SYNONYMS: Record<string, string[]> = {
+  codigo: ['code'], code: ['codigo'], programacion: ['development','code'],
+  desarrollar: ['development','code'], revisar: ['review','best','issues'],
+  revision: ['review'], pruebas: ['test','testing'], prueba: ['test','testing'],
+  test: ['tests','testing'], error: ['bugs','issues','edge'],
+  documentacion: ['documentation'], documento: ['document','documentation'],
+  explicar: ['explain'], explicacion: ['explain'],
+  refactorizar: ['refactor'], seguridad: ['security'],
+  rendimiento: ['performance'], funciones: ['functions'], 
+  skill: ['prompt'], habilidad: ['prompt']
+};
+
+function norm(value: string): string {
+  return value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+function tokens(value: string): string[] {
+  return [...new Set(norm(value).split(/[^a-z0-9]+/).filter(s => s.length > 2 && !STOPWORDS.has(s)).slice(-24))];
+}
+/** Local-only keyword relevance (not a remote model and never sends the draft). */
+export function rankPrompts(prompts: LibraryPrompt[], query: string): LibraryPrompt[] {
+  const words = tokens(query.slice(-600));
+  if (!words.length) return [];
+  const expanded = [...new Set(words.flatMap(w => [w, ...(SYNONYMS[w] || [])]))];
+  return prompts.map((item, order) => {
+    const title = norm(item.title), description = norm(item.description);
+    const body = norm(item.prompt), category = norm(item.category);
+    const score = expanded.reduce((sum, term) => sum +
+      (title.includes(term) ? 7 : 0) + (description.includes(term) ? 4 : 0) +
+      (category.includes(term) ? 3 : 0) + (body.includes(term) ? 1 : 0), 0);
+    return { item, score, order };
+  }).filter(v => v.score > 0).sort((a, b) => b.score - a.score || a.order - b.order)
+    .slice(0, 15).map(v => v.item);
+}
+function el<K extends keyof HTMLElementTagNameMap>(
+  tag: K, attrs: Record<string, string> = {}, ...kids: (Node | string)[]
+): HTMLElementTagNameMap[K] {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+  node.append(...kids);
+  return node;
+}
+function sanitize(value: unknown, max: number): string {
+  return typeof value === 'string' ? value.replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '').trim().slice(0, max) : '';
+}
+function validCustom(value: unknown): value is LibraryPrompt {
+  if (!value || typeof value !== 'object') return false;
+  const v = value as Partial<LibraryPrompt>;
+  return typeof v.id === 'string' && /^custom-[a-z0-9-]{8,80}$/i.test(v.id)
+    && v.category === 'Custom' && v.isCustom === true
+    && !!sanitize(v.title, 80) && typeof v.prompt === 'string'
+    && !!sanitize(v.prompt, MAX_CONTENT) && v.prompt.length <= MAX_CONTENT
+    && typeof v.description === 'string' && v.description.length <= 180;
+}
+
+export class PromptLibraryStore {
+  private readonly manager: Contents.IManager;
+  private readonly folder: string;
+  private readonly ensureFolder: () => Promise<void>;
+  private readonly listeners = new Set<() => void>();
+  private custom: LibraryPrompt[] = [];
+  private loaded = false;
+  private queue: Promise<void> = Promise.resolve();
+  private loading: Promise<void> | null = null;
+
+  constructor(manager: Contents.IManager, base: string, ensureFolder: () => Promise<void>) {
+    this.manager = manager;
+    this.folder = base ? base + '/Skills' : 'Skills';
+    this.ensureFolder = ensureFolder;
+  }
+  get all(): LibraryPrompt[] { return [...SAMPLE_PROMPTS, ...this.custom]; }
+  get filePath(): string { return this.folder + '/prompt-library.json'; }
+  subscribe(cb: () => void): () => void {
+    this.listeners.add(cb);
+    return () => { this.listeners.delete(cb); };
+  }
+  private announce(): void {
+    for (const cb of this.listeners) cb();
+  }
+  async load(): Promise<void> {
+    if (this.loading) return this.loading;
+    this.loading = (async () => {
+      try {
+        const file = await this.manager.get(this.filePath, { content: true });
+        if (file.type !== 'file' || file.format !== 'text' || typeof file.content !== 'string') {
+          throw new Error('Formato de biblioteca inválido.');
+        }
+        if (file.content.length > 2_500_000) throw new Error('Biblioteca demasiado grande.');
+        const stored: unknown = JSON.parse(file.content);
+        if (!stored || typeof stored !== 'object' || !Array.isArray((stored as { prompts?: unknown }).prompts)) {
+          throw new Error('Biblioteca dañada.');
+        }
+        this.custom = (stored as { prompts: unknown[] }).prompts.filter(validCustom).slice(0, MAX_CUSTOM);
+      } catch (error) {
+        // Missing library on a new account is normal; malformed stored libraries are not.
+        const status = (error as { response?: { status?: number } })?.response?.status;
+        if (status !== 404 && !/\b404\b|not found|no existe/i.test((error as Error)?.message || '')) throw error;
+      } finally {
+        this.loaded = true;
+        this.announce();
+      }
+    })();
+    try { await this.loading; } finally { this.loading = null; }
+  }
+  async create(title: string, description: string, prompt: string): Promise<void> {
+    title = sanitize(title, 80);
+    description = sanitize(description, 180);
+    prompt = sanitize(prompt, MAX_CONTENT);
+    if (!title || !prompt) throw new Error('El título y el contenido son obligatorios.');
+    if (prompt.length > MAX_CONTENT) throw new Error('El prompt supera los 20.000 caracteres.');
+    await this.enqueue(async () => {
+      if (!this.loaded) await this.load();
+      if (this.custom.length >= MAX_CUSTOM) throw new Error('Límite de 120 prompts personalizados.');
+      const item: LibraryPrompt = {
+        id: 'custom-' + crypto.randomUUID(), title, description, prompt, category: 'Custom', isCustom: true
+      };
+      const next = [...this.custom, item];
+      await this.ensureFolder();
+      await this.manager.save(this.filePath, { type: 'file', format: 'text',
+        content: JSON.stringify({ version: 1, prompts: next }, null, 2) + '\n' });
+      this.custom = next;
+      this.announce();
+    });
+  }
+  async remove(id: string): Promise<void> {
+    if (!/^custom-[a-z0-9-]{8,80}$/i.test(id)) return;
+    await this.enqueue(async () => {
+      if (!this.loaded) await this.load();
+      const next = this.custom.filter(p => p.id !== id);
+      if (next.length === this.custom.length) return;
+      await this.ensureFolder();
+      await this.manager.save(this.filePath, { type: 'file', format: 'text',
+        content: JSON.stringify({ version: 1, prompts: next }, null, 2) + '\n' });
+      this.custom = next;
+      this.announce();
+    });
+  }
+  private async enqueue(operation: () => Promise<void>): Promise<void> {
+    const next = this.queue.catch(() => undefined).then(operation);
+    this.queue = next;
+    await next;
+  }
+}
+
+export interface PromptLibraryView {
+  root: HTMLElement;
+  trigger: HTMLButtonElement;
+  updateDraft(text: string, isCommand: boolean): void;
+  close(): void;
+  dispose(): void;
+}
+
+export function createPromptLibrary(
+  store: PromptLibraryStore,
+  onInsert: (prompt: LibraryPrompt) => void,
+  onError: (message: string) => void
+): PromptLibraryView {
+  const root = el('section', {
+    class: 'sb-library', hidden: '', role: 'region', 'aria-label': 'Prompt Library'
+  });
+  const trigger = el('button', {
+    class: 'sb-library-trigger', type: 'button',
+    'aria-label': 'Abrir biblioteca de prompts', 'aria-expanded': 'false',
+    title: 'Buscar y guardar prompts'
+  }, '⌕ Prompts');
+  const search = el('input', {
+    type: 'search', class: 'sb-library-search-input',
+    'aria-label': 'Buscar prompts', placeholder: 'Buscar prompts...'
+  });
+  const results = el('div', { class: 'sb-library-results', role: 'list' });
+  const count = el('span', { class: 'sb-library-count' });
+  const create = el('button', { type: 'button', class: 'sb-library-create' }, '+ Create prompt');
+  const dialog = el('dialog', {
+    class: 'sb-library-dialog', 'aria-label': 'Crear prompt personalizado'
+  });
+  const name = el('input', {
+    type: 'text', required: '', maxlength: '80', 'aria-label': 'Título del prompt',
+    placeholder: 'Título'
+  });
+  const description = el('input', {
+    type: 'text', maxlength: '180', 'aria-label': 'Descripción del prompt',
+    placeholder: 'Descripción'
+  });
+  const content = el('textarea', {
+    required: '', maxlength: '20000', rows: '7',
+    'aria-label': 'Contenido del prompt', placeholder: 'Instrucciones que deseas reutilizar...'
+  });
+  const submit = el('button', { type: 'submit', class: 'sb-library-save' }, 'Guardar prompt');
+  const cancel = el('button', { type: 'button', class: 'sb-library-cancel' }, 'Cancelar');
+  const form = el('form', { class: 'sb-library-form' },
+    el('h3', {}, 'Create prompt'),
+    el('label', {}, 'Título', name),
+    el('label', {}, 'Descripción', description),
+    el('label', {}, 'Prompt', content),
+    el('div', { class: 'sb-library-form-actions' }, cancel, submit)
+  );
+  dialog.append(form);
+  const header = el('header', { class: 'sb-library-head' },
+    el('div', { class: 'sb-library-heading' }, el('strong', {}, 'Prompt Library'),
+      el('span', {}, 'Sugerencias relacionadas')),
+    el('button', { class: 'sb-library-dismiss', type: 'button', 'aria-label': 'Cerrar biblioteca' }, '×')
+  );
+  const searchRow = el('label', { class: 'sb-library-search' },
+    el('span', { 'aria-hidden': 'true' }, '⌕'), search);
+  const footer = el('footer', { class: 'sb-library-footer' }, count, create);
+  root.append(header, searchRow, results, footer, dialog);
+
+  let draft = '';
+  let manual = false;
+  let isCommand = false;
+  let lastSelected: LibraryPrompt | null = null;
+
+  function reveal(): void {
+    root.hidden = false;
+    trigger.setAttribute('aria-expanded', 'true');
+  }
+  function close(): void {
+    root.hidden = true;
+    manual = false;
+    search.value = '';
+    trigger.setAttribute('aria-expanded', 'false');
+  }
+  function makeRow(item: LibraryPrompt): HTMLElement {
+    const entry = el('div', { class: 'sb-library-item', role: 'listitem' });
+    const btn = el('button', { class: 'sb-library-entry', type: 'button',
+      title: 'Insertar prompt en la caja' },
+      el('span', { class: 'sb-library-entry-title' }, item.title),
+      el('span', { class: 'sb-library-entry-description' }, item.description));
+    btn.addEventListener('click', () => {
+      lastSelected = item;
+      onInsert(item);
+      close();
+    });
+    entry.append(btn);
+    if (item.isCustom) {
+      const remove = el('button', { type: 'button', class: 'sb-library-remove',
+        'aria-label': 'Eliminar prompt personalizado: ' + item.title }, '×');
+      remove.addEventListener('click', () => {
+        if (!window.confirm('¿Eliminar el prompt personalizado "' + item.title + '"?')) return;
+        void store.remove(item.id).catch(e => onError((e as Error).message));
+      });
+      entry.append(remove);
+    }
+    return entry;
+  }
+  function render(): void {
+    if (root.hidden) return;
+    const manualQuery = search.value.trim();
+    const items = manualQuery
+      ? rankPrompts(store.all, manualQuery)
+      : manual ? store.all : rankPrompts(store.all, draft);
+    results.replaceChildren();
+    for (const category of GROUPS) {
+      const members = items.filter(p => p.category === category);
+      if (!members.length) continue;
+      results.append(el('section', { class: 'sb-library-group', 'aria-label': category },
+        el('h4', {}, category), ...members.map(makeRow)));
+    }
+    if (!items.length) {
+      results.append(el('p', { class: 'sb-library-empty' },
+        'No se encontraron prompts relacionados. Puedes crear uno personalizado.'));
+    }
+    count.textContent = items.length + ' prompt' + (items.length === 1 ? '' : 's') +
+      (lastSelected ? ' · Último: ' + lastSelected.title : '');
+  }
+  const dismiss = header.querySelector<HTMLButtonElement>('.sb-library-dismiss');
+  dismiss?.addEventListener('click', close);
+  trigger.addEventListener('click', () => {
+    if (!root.hidden && manual) { close(); return; }
+    manual = true;
+    reveal();
+    render();
+    search.focus();
+  });
+  search.addEventListener('input', render);
+  root.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !dialog.open) {
+      event.preventDefault();
+      close();
+    }
+  });
+  create.addEventListener('click', () => {
+    dialog.showModal();
+    name.focus();
+  });
+  cancel.addEventListener('click', () => dialog.close());
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!name.value.trim() || !content.value.trim()) return;
+    submit.disabled = true;
+    void store.create(name.value, description.value, content.value)
+      .then(() => { form.reset(); dialog.close(); manual = true; reveal(); render(); })
+      .catch(e => onError((e as Error).message))
+      .finally(() => { submit.disabled = false; });
+  });
+  const unsubscribe = store.subscribe(render);
+  void store.load().catch(e => onError('No se pudo cargar la biblioteca: ' + (e as Error).message));
+
+  return {
+    root, trigger,
+    updateDraft(text: string, command: boolean): void {
+      draft = text.slice(-600);
+      isCommand = command;
+      if (isCommand || !text.trim()) {
+        if (!manual) close();
+        return;
+      }
+      if (!manual) { reveal(); render(); }
+      else render();
+    },
+    close,
+    dispose(): void { unsubscribe(); dialog.close(); root.remove(); trigger.remove(); }
+  };
+}

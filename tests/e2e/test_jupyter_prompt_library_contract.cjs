@@ -48,7 +48,8 @@ check(!src.includes('innerHTML') && !src.includes('eval(') &&
   !src.includes('localStorage') && !src.includes('fetch('), 'safe rendering and privacy');
 check(box.includes("import { createPromptLibrary, PromptLibraryStore") &&
   box.includes("const library = createPromptLibrary(this.promptLibrary") &&
-  box.includes("card.root.append(bar, library.root, prompt, actions, picker)") &&
+  box.includes("card.root.append(bar, prompt, actions, picker)") &&
+  box.includes("const prompt = elt('div', { class: 'sb-prompt' }, library.root") &&
   box.includes("library.updateDraft(textarea.value") &&
   box.includes("this.insertText(card, '\\n\\n' + selected.prompt"),
   'connected live library ABOVE the box and real editable insertion');
@@ -57,8 +58,18 @@ check(box.includes("library.close();") && box.includes("card.library?.dispose()"
 check(styles.includes('.sb-panel .sb-library[hidden]') &&
   styles.includes('.sb-library-dialog') &&
   styles.includes('.sb-library-search') &&
-  styles.includes('@media(max-width:640px)') &&
+  styles.includes('@media(max-width:700px)') &&
   styles.includes('prefers-reduced-motion'), 'dark, grouped and accessible mobile UI');
+check(styles.includes("width:320px") && styles.includes("max-height:256px") &&
+  styles.includes("bottom:calc(100% + 8px)") &&
+  src.includes("'Search prompts...'") &&
+  src.includes("'No prompts found.'") &&
+  src.includes("'New Prompt'") &&
+  src.includes("'Create Prompt'") &&
+  src.includes("'Category (optional)'") &&
+  src.includes("const members = items.filter(p => category === 'Custom'") &&
+  !src.includes("Sugerencias relacionadas"),
+  'source-faithful Cult UI PopoverContent, CommandList, CreateDialog and labels');
 check(styleEntry.includes("import './prompt-library.css'") &&
   workflow.includes('test_jupyter_prompt_library_contract.cjs'),
   'style and regression are included in the build');

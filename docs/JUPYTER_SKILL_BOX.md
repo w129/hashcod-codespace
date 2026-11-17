@@ -42,6 +42,31 @@ invoke Claude or consume model inference.
 announcements and reduced-motion support. Existing JupyterLab styles outside
 \`.sb-*\` are not touched.
 
+## Prompt Library — contextual suggestions and saved prompts
+
+The library appears **above each text box** while typing and follows the provided
+`PromptLibrary` / `PromptLibrarySearch` / `PromptLibraryGroup` /
+`PromptLibraryItem` / `PromptLibraryCreateDialog` composition. It includes
+all five sample prompts from the supplied example: Code Review, Explain Code,
+Write Tests, Refactor Code and Generate Documentation.
+
+- Recommendations rank the current written text against prompt titles, descriptions,
+  categories and body using local keyword matching (with common Spanish/English
+  synonyms). No prompts or user drafts are sent to a remote AI model.
+- Groups: Development, Testing, Documentation and Custom. The library has a
+  manual **Prompts** trigger, search field, empty state, results count and footer
+  **Create prompt** button.
+- A selected prompt is inserted into the active skill's existing editable text.
+  `/style` and `/keep` continue to take precedence over auto-suggestions.
+- Custom prompts are created through a real dialog and persisted to
+  `Skills/prompt-library.json` using Jupyter's account-scoped Contents API.
+  Saved prompts reload on a new session; custom prompts can be deleted.
+- Jupyter MFA uses TypeScript/Lumino, so the provided React/shadcn component is
+  adapted natively rather than installed verbatim. Its visual composition and
+  expected interactive behaviors are preserved without a second React runtime.
+- Validation: `node tests/e2e/test_jupyter_prompt_library_contract.cjs` and
+  the `Verify Jupyter Skill Box Editor` workflow's TypeScript check.
+
 ## Technical integration
 
 - \`jupyter-lite/extensions/hashcod-formats/src/skill-box.ts\`: Lumino

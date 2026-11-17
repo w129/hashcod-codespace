@@ -149,7 +149,7 @@ export class PromptLibraryStore {
       } catch (error) {
         // Missing library on a new account is normal; malformed stored libraries are not.
         const status = (error as { response?: { status?: number } })?.response?.status;
-        if (status !== 404 && !/\b404\b|not found|no existe/i.test((error as Error)?.message || '')) throw error;
+        if (status !== 404 && !/\b404\b|not found|no existe|could not find (?:content|file) with path/i.test((error as Error)?.message || '')) throw error;
       } finally {
         this.loaded = true;
         this.announce();

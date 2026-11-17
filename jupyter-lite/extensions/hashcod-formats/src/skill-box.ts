@@ -9,6 +9,7 @@ import { MainAreaWidget, Notification } from '@jupyterlab/apputils';
 import type { IDefaultFileBrowser } from '@jupyterlab/filebrowser';
 import { LabIcon } from '@jupyterlab/ui-components';
 import { Widget } from '@lumino/widgets';
+import { createPromptLibrary, PromptLibraryStore, type PromptLibraryView } from './prompt-library';
 
 const markSvg = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16"><path fill="currentColor" d="m4 1.5h-1v-1.5h1c1.67947 0 3.15537.871621 4 2.18718.84463-1.315559 2.3205-2.18718 4-2.18718h1v1.5h-1c-1.7949 0-3.25 1.45507-3.25 3.25v2.5h2.25v1.5h-2.25v2.5c0 1.7949 1.4551 3.25 3.25 3.25h1v1.5h-1c-1.6795 0-3.15536-.8716-4-2.1872-.84463 1.3156-2.32053 2.1872-4 2.1872h-1v-1.5h1c1.79493 0 3.25-1.4551 3.25-3.25v-2.5h-2.25v-1.5h2.25v-2.5c0-1.79493-1.45507-3.25-3.25-3.25z"/></svg>';
 export const skillBoxIcon = new LabIcon({ name: 'hashcod-formats:skill-box', svgstr: markSvg });
@@ -35,6 +36,7 @@ type Card = {
   chips: HTMLElement;
   commandHelp: HTMLElement;
   filePicker: HTMLInputElement;
+  library?: PromptLibraryView;
   saving: boolean;
 };
 
@@ -76,6 +78,7 @@ class SkillBoxPanel extends Widget {
   private readonly browser: IDefaultFileBrowser;
   private readonly base: string;
   private readonly cards = new Set<Card>();
+  private readonly promptLibrary: PromptLibraryStore;
   private readonly styles = new Map<string, string>([['general', 'General']]);
   private readonly stack = elt('section', { class: 'sb-stack', 'aria-label': 'Cajas de skills' });
   private readonly location = elt('span', { class: 'sb-location' });
@@ -86,6 +89,8 @@ class SkillBoxPanel extends Widget {
     this.app = app;
     this.browser = browser;
     this.base = browser.model.path || '';
+    this.promptLibrary = new PromptLibraryStore(app.serviceManager.contents, this.base,
+      () => this.mkdir(join(this.base, 'Skills')));
     this.id = 'hashcod-skill-box-panel';
     this.title.label = 'Skill Box Editor';
     this.title.icon = skillBoxIcon;
@@ -258,11 +263,19 @@ class SkillBoxPanel extends Widget {
     const close = this.button('×', () => {
       if (this.cards.size <= 1) { title.value = 'Nueva skill'; textarea.value = ''; chips.replaceChildren(); this.resize(textarea); return; }
       if (textarea.value.trim() && !window.confirm('¿Descartar esta caja sin guardar?')) return;
+      card.library?.dispose();
       this.cards.delete(card);
       card.root.remove();
     }, 'sb-close');
     close.setAttribute('aria-label', 'Eliminar esta caja');
-    const bar = elt('header', { class: 'sb-card-head' }, title,
+    // A grouped, searchable prompt library appears ABOVE the box on every
+    // meaningful text change; its selected template is inserted into this card.
+    const library = createPromptLibrary(this.promptLibrary, selected => {
+      this.insertText(card, '\n\n' + selected.prompt + '\n', selected.title);
+      card.library?.close();
+    }, message => this.setCardStatus(card, message, true));
+    card.library = library;
+    const bar = elt('header', { class: 'sb-card-head' }, title, library.trigger,
       elt('span', { class: 'sb-card-kind' }, 'SKILL'), close);
     const prompt = elt('div', { class: 'sb-prompt' }, chips, commandHelp, textarea, status);
     const save = this.button('', () => { void this.keep(card); }, 'sb-send');
@@ -271,7 +284,7 @@ class SkillBoxPanel extends Widget {
     save.title = 'Guardar la skill en Jupyter (equivale a /keep)';
     const actions = elt('footer', { class: 'sb-actions' }, plus.details, style.details, strength.details,
       elt('span', { class: 'sb-action-spacer' }), save);
-    card.root.append(bar, prompt, actions, picker);
+    card.root.append(bar, library.root, prompt, actions, picker);
     this.stack.append(card.root);
     this.cards.add(card);
     this.populateGroups(card);
@@ -286,6 +299,7 @@ class SkillBoxPanel extends Widget {
           this.button('/keep — guardar Markdown', () => this.selectCommand(card, 'keep'), 'sb-command')
         );
       } else commandHelp.hidden = true;
+      library.updateDraft(textarea.value, !commandHelp.hidden || /^\s*\/(?:keep|style)\b/i.test(last));
     });
     textarea.addEventListener('keydown', event => {
       if (event.isComposing || event.key !== 'Enter' || event.shiftKey) return;
@@ -295,12 +309,16 @@ class SkillBoxPanel extends Widget {
       textarea.value = textarea.value.slice(0, textarea.value.length - m[0].length).trimEnd();
       this.resize(textarea);
       commandHelp.hidden = true;
+      library.close();
       if (m[1].toLowerCase() === 'style') {
         if (m[2]?.trim()) this.addStyle(card, m[2]); else { style.details.open = true; createStyle.focus(); }
       } else {
         if (m[2]?.trim()) title.value = cleanLabel(m[2]);
         void this.keep(card);
       }
+    });
+    textarea.addEventListener('keydown', event => {
+      if (event.key === 'Escape') library.close();
     });
     card.root.addEventListener('dragover', event => { if (event.dataTransfer?.types.includes('Files')) event.preventDefault(); });
     card.root.addEventListener('drop', event => {
@@ -317,6 +335,7 @@ class SkillBoxPanel extends Widget {
     card.commandHelp.hidden = true;
     card.textarea.focus();
     this.resize(card.textarea);
+    card.library?.updateDraft(card.textarea.value, true);
   }
 
   private resize(textarea: HTMLTextAreaElement): void {

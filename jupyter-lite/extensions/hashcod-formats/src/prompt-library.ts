@@ -137,11 +137,19 @@ export class PromptLibraryStore {
     this.loading = (async () => {
       try {
         const file = await this.manager.get(this.filePath, { content: true });
-        if (file.type !== 'file' || file.format !== 'text' || typeof file.content !== 'string') {
+        if (file.type !== 'file') throw new Error('Formato de biblioteca inválido.');
+        // JupyterLite may report .json as format=json with an already parsed
+        // object, even if it was originally saved with format=text.
+        let stored: unknown;
+        if (file.format === 'json') {
+          stored = file.content;
+          if (JSON.stringify(stored ?? '').length > 2_500_000) throw new Error('Biblioteca demasiado grande.');
+        } else if (file.format === 'text' && typeof file.content === 'string') {
+          if (file.content.length > 2_500_000) throw new Error('Biblioteca demasiado grande.');
+          stored = JSON.parse(file.content);
+        } else {
           throw new Error('Formato de biblioteca inválido.');
         }
-        if (file.content.length > 2_500_000) throw new Error('Biblioteca demasiado grande.');
-        const stored: unknown = JSON.parse(file.content);
         if (!stored || typeof stored !== 'object' || !Array.isArray((stored as { prompts?: unknown }).prompts)) {
           throw new Error('Biblioteca dañada.');
         }

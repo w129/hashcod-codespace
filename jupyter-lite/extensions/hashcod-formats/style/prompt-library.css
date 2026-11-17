@@ -44,6 +44,7 @@
 .sb-panel .sb-library-item:last-of-type{border-radius:0 0 6px 6px}
 .sb-panel .sb-library-item:hover,
 .sb-panel .sb-library-item:focus-within{background:#27272a}
+.sb-panel .sb-library-item[data-state=selected]{background:rgba(63,63,70,.55)}
 .sb-panel .sb-library-entry{
   display:flex;align-items:flex-start;flex-direction:column;gap:2px;
   flex:1;min-width:0;margin:0;padding:8px 8px;

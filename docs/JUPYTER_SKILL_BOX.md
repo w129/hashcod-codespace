@@ -33,9 +33,10 @@ invoke Claude or consume model inference.
    The browser navigates to that folder, and the saved Markdown opens in
    Jupyter's normal text Editor. Style group folders are rediscovered next
    time the tool is opened.
-8. Saving reserves a unique Untitled file and only renames to a human-readable
-   name if free. Existing skills are not overwritten. Errors leave the card
-   editable and present an accessible status message.
+8. Saving reserves a unique Untitled file, then uses the title plus a random
+   UUID suffix for its destination. It does not rename two cards to the same
+   filename, avoiding JupyterLite's overwrite-on-rename race. If a rename fails,
+   the reserved Markdown remains in place. Errors leave the card editable.
 
 **Mobile/accessibility:** native summary menus, 35–38px round touch controls,
 16px input text on small screens, visible keyboard focus, status
@@ -44,7 +45,8 @@ announcements and reduced-motion support. Existing JupyterLab styles outside
 
 ## Prompt Library — contextual suggestions and saved prompts
 
-The library appears **above each text box** while typing and follows the provided
+The library opens **above each text box** while typing where the viewport permits
+(and flips below when needed, matching Radix Popover collision behavior). It follows the provided
 `PromptLibrary` / `PromptLibrarySearch` / `PromptLibraryGroup` /
 `PromptLibraryItem` / `PromptLibraryCreateDialog` composition. It includes
 all five sample prompts from the supplied example: Code Review, Explain Code,
@@ -55,7 +57,7 @@ Write Tests, Refactor Code and Generate Documentation.
   synonyms). No prompts or user drafts are sent to a remote AI model.
 - Groups: Development, Testing, Documentation and Custom. The library has a
   manual **Prompts** trigger, search field, empty state, results count and footer
-  **Create prompt** button.
+  **New Prompt** CommandItem footer.
 - A selected prompt is inserted into the active skill's existing editable text.
   `/style` and `/keep` continue to take precedence over auto-suggestions.
 - Custom prompts are created through a real dialog and persisted to

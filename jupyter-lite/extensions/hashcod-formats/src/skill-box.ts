@@ -114,7 +114,9 @@ class SkillBoxPanel extends Widget {
       elt('span', {}, 'Carpeta de salida: ', this.location),
       elt('span', {}, 'Los archivos se guardan en el explorador izquierdo de Jupyter.')
     );
-    this.node.append(top, heading, this.stack, this.feedback, foot);
+    // The source AI Prompt component is a compact composer; do not add a
+    // dashboard header, invented tool panels or a separate footer around it.
+    this.node.append(this.stack, this.feedback);
     this.addCard();
     void this.loadStyles();
   }
@@ -275,16 +277,17 @@ class SkillBoxPanel extends Widget {
       card.library?.close();
     }, message => this.setCardStatus(card, message, true));
     card.library = library;
-    const bar = elt('header', { class: 'sb-card-head' }, title, library.trigger,
-      elt('span', { class: 'sb-card-kind' }, 'SKILL'), close);
-    const prompt = elt('div', { class: 'sb-prompt' }, chips, commandHelp, textarea, status);
+    const bar = elt('header', { class: 'sb-card-head' }, title, library.trigger, close);
+    // Cult UI popover is anchored to the input's top edge, not a full-width
+    // static card, matching PopoverContent side=top sideOffset=8.
+    const prompt = elt('div', { class: 'sb-prompt' }, library.root, chips, commandHelp, textarea, status);
     const save = this.button('', () => { void this.keep(card); }, 'sb-send');
     save.innerHTML = arrowIcon;
     save.setAttribute('aria-label', 'Guardar skill en Markdown');
     save.title = 'Guardar la skill en Jupyter (equivale a /keep)';
     const actions = elt('footer', { class: 'sb-actions' }, plus.details, style.details, strength.details,
       elt('span', { class: 'sb-action-spacer' }), save);
-    card.root.append(bar, library.root, prompt, actions, picker);
+    card.root.append(bar, prompt, actions, picker);
     this.stack.append(card.root);
     this.cards.add(card);
     this.populateGroups(card);
@@ -340,7 +343,7 @@ class SkillBoxPanel extends Widget {
 
   private resize(textarea: HTMLTextAreaElement): void {
     textarea.style.height = 'auto';
-    textarea.style.height = Math.min(360, Math.max(128, textarea.scrollHeight)) + 'px';
+    textarea.style.height = Math.min(280, Math.max(56, textarea.scrollHeight)) + 'px';
   }
 
   private setCardStatus(card: Card, message: string, error = false): void {

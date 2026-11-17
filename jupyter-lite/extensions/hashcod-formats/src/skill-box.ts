@@ -60,7 +60,7 @@ function join(base: string, child: string): string {
 }
 function isNotFound(error: unknown): boolean {
   const value = error as { response?: { status?: number }; message?: string };
-  return value?.response?.status === 404 || /\b404\b|not found|no existe/i.test(value?.message || '');
+  return value?.response?.status === 404 || /\b404\b|not found|no existe|could not find (?:content|file) with path/i.test(value?.message || '');
 }
 function escapeMarkdown(raw: string): string {
   return cleanLabel(raw).replace(/([\\*_#\[\]<>|])/g, '\\$1');
@@ -266,8 +266,8 @@ class SkillBoxPanel extends Widget {
 
     picker.addEventListener('change', () => { void this.upload(card, Array.from(picker.files || [])); picker.value = ''; });
     const close = this.button('×', () => {
-      if (this.cards.size <= 1) { title.value = 'Nueva skill'; textarea.value = ''; chips.replaceChildren(); this.resize(textarea); return; }
       if (textarea.value.trim() && !window.confirm('¿Descartar esta caja sin guardar?')) return;
+      if (this.cards.size <= 1) { title.value = 'Nueva skill'; textarea.value = ''; chips.replaceChildren(); this.resize(textarea); return; }
       card.library?.dispose();
       this.cards.delete(card);
       card.root.remove();
@@ -396,9 +396,11 @@ class SkillBoxPanel extends Widget {
         const chosen = candidates.find(f => f.path === select.value);
         if (!chosen) return;
         const model = await this.app.serviceManager.contents.get(chosen.path, { content: true });
-        if (model.type !== 'file' || model.format !== 'text' || typeof model.content !== 'string'
-            || model.content.length > MAX_FILE) throw new Error('El archivo no es texto de hasta 1 MB.');
-        this.insertText(card, '\n\n## Archivo Jupyter: ' + cleanLabel(chosen.name) + '\n\n' + model.content + '\n', chosen.name);
+        const imported = model.format === 'json' ? JSON.stringify(model.content, null, 2)
+          : model.format === 'text' && typeof model.content === 'string' ? model.content : null;
+        if (model.type !== 'file' || typeof imported !== 'string' || imported.length > MAX_FILE)
+          throw new Error('El archivo no es texto de hasta 1 MB.');
+        this.insertText(card, '\n\n## Archivo Jupyter: ' + cleanLabel(chosen.name) + '\n\n' + imported + '\n', chosen.name);
         chooser.remove();
       })().catch(e => this.setCardStatus(card, (e as Error).message, true)); }, 'sb-option');
       const chooser = elt('div', { class: 'sb-import-panel' },
@@ -425,22 +427,21 @@ class SkillBoxPanel extends Widget {
       const dir = join(root, card.style);
       await this.mkdir(root);
       await this.mkdir(dir);
-      const contents = await manager.get(dir, { content: true });
-      const taken = new Set((Array.isArray(contents.content) ? contents.content : [])
-        .map((v: { name: string }) => v.name));
-      const safeTitle = slug(title);
-      let name = safeTitle + '.md';
-      let number = 2;
-      while (taken.has(name)) name = safeTitle + '-' + number++ + '.md';
-
-      // newUntitled reserves a unique file instead of risking an overwrite.
+      // The account-backed JupyterLite drive silently overwrites on rename.
+      // Reserve first, then use a 122-bit random destination instead of a
+      // collision-prone <title>.md shared by concurrent cards/tabs.
       const created = await manager.newUntitled({ path: dir, type: 'file', ext: '.md' });
       await manager.save(created.path, { type: 'file', format: 'text',
         content: skillMarkdown(title, this.styles.get(card.style) || card.style, card.strength, body) });
       let path = created.path;
-      if (!taken.has(name) && path !== join(dir, name)) {
-        try { path = (await manager.rename(path, join(dir, name))).path; }
-        catch { /* Keep the saved Untitled-N.md if the rename raced another tab. */ }
+      const uniqueName = slug(title) + '-' + crypto.randomUUID() + '.md';
+      const destination = join(dir, uniqueName);
+      let exists = false;
+      try { await manager.get(destination, { content: false }); exists = true; }
+      catch (error) { if (!isNotFound(error)) throw error; }
+      if (!exists) {
+        try { path = (await manager.rename(created.path, destination)).path; }
+        catch { /* The reserved Markdown remains safely stored under its unique temporary name. */ }
       }
       // Move the left file browser to the saved folder, so the Markdown is visible.
       try { await this.browser.model.cd(dir); } catch { /* File remains saved. */ }
@@ -456,6 +457,13 @@ class SkillBoxPanel extends Widget {
       card.saving = false;
       card.root.classList.remove('sb-saving');
     }
+  }
+
+  dispose(): void {
+    if (this.isDisposed) return;
+    for (const card of this.cards) card.library?.dispose();
+    this.cards.clear();
+    super.dispose();
   }
 }
 

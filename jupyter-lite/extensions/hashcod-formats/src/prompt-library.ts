@@ -227,6 +227,9 @@ export function createPromptLibrary(
     'aria-label': 'Abrir biblioteca de prompts', 'aria-expanded': 'false',
     title: 'Buscar y guardar prompts'
   }, 'Prompts');
+  // PromptLibraryTrigger uses a small library icon (Hugeicons in the React source).
+  // Inline icon keeps JupyterLite free of a second React bundle.
+  trigger.insertAdjacentHTML('afterbegin', '<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5h5a3 3 0 0 1 3 3v11h-5a3 3 0 0 0-3 1V5.5Zm17 0h-5a3 3 0 0 0-3 3v11h5a3 3 0 0 1 3 1V5.5Z"/></svg>');
   const search = el('input', {
     type: 'search', class: 'sb-library-search-input',
     'aria-label': 'Search prompts', placeholder: 'Search prompts...'
@@ -305,7 +308,8 @@ export function createPromptLibrary(
     trigger.setAttribute('aria-expanded', 'false');
   }
   function makeRow(item: LibraryPrompt): HTMLElement {
-    const entry = el('div', { class: 'sb-library-item', role: 'listitem' });
+    const entry = el('div', { class: 'sb-library-item', role: 'listitem',
+      'data-state': lastSelected?.id === item.id ? 'selected' : 'idle' });
     const btn = el('button', { class: 'sb-library-entry', type: 'button',
       title: 'Insertar prompt en la caja' },
       el('span', { class: 'sb-library-entry-title' }, item.title),
@@ -373,6 +377,24 @@ export function createPromptLibrary(
     if (event.key === 'Escape' && !dialog.open) {
       event.preventDefault();
       close();
+      trigger.focus();
+      return;
+    }
+    // shadcn CommandItem keyboard semantics for accessible Jupyter users.
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      const entries = Array.from(results.querySelectorAll<HTMLButtonElement>('.sb-library-entry'));
+      if (!entries.length) return;
+      const current = entries.indexOf(document.activeElement as HTMLButtonElement);
+      const direction = event.key === 'ArrowDown' ? 1 : -1;
+      const next = current < 0 ? (direction === 1 ? 0 : entries.length - 1)
+        : (current + direction + entries.length) % entries.length;
+      entries[next].focus();
+      event.preventDefault();
+      return;
+    }
+    if (event.key === 'Enter' && document.activeElement === search) {
+      const first = results.querySelector<HTMLButtonElement>('.sb-library-entry');
+      if (first) { event.preventDefault(); first.click(); }
     }
   });
   create.addEventListener('click', () => {

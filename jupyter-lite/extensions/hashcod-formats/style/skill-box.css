@@ -135,7 +135,7 @@
   width:100%;max-width:512px;margin:8px auto 0;gap:16px;
 }
 .sb-panel .sb-card{
-  isolation:visible;position:relative;
+  position:relative;
   border:0;border-radius:22px;padding:4px;
   background:rgba(255,255,255,.04);
   box-shadow:none;

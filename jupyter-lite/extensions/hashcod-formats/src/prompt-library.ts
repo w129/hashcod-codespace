@@ -235,7 +235,8 @@ export function createPromptLibrary(
     'aria-label': 'Search prompts', placeholder: 'Search prompts...'
   });
   const results = el('div', { class: 'sb-library-results', role: 'list' });
-  const create = el('button', { type: 'button', class: 'sb-library-create' }, '+ New Prompt');
+  const create = el('button', { type: 'button', class: 'sb-library-create' }, 'New Prompt');
+  create.insertAdjacentHTML('afterbegin', '<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>');
   const dialog = el('dialog', {
     class: 'sb-library-dialog', 'aria-label': 'Create Prompt'
   });

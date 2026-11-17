@@ -132,6 +132,7 @@ export class PromptLibraryStore {
     for (const cb of this.listeners) cb();
   }
   async load(): Promise<void> {
+    if (this.loaded) return;
     if (this.loading) return this.loading;
     this.loading = (async () => {
       try {
@@ -159,9 +160,9 @@ export class PromptLibraryStore {
   async create(title: string, description: string, prompt: string): Promise<void> {
     title = sanitize(title, 80);
     description = sanitize(description, 180);
+    if (prompt.length > MAX_CONTENT) throw new Error('El prompt supera los 20.000 caracteres.');
     prompt = sanitize(prompt, MAX_CONTENT);
     if (!title || !prompt) throw new Error('El título y el contenido son obligatorios.');
-    if (prompt.length > MAX_CONTENT) throw new Error('El prompt supera los 20.000 caracteres.');
     await this.enqueue(async () => {
       if (!this.loaded) await this.load();
       if (this.custom.length >= MAX_CUSTOM) throw new Error('Límite de 120 prompts personalizados.');

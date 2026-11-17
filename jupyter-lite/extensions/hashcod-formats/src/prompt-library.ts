@@ -13,7 +13,7 @@ export interface LibraryPrompt {
   title: string;
   description: string;
   prompt: string;
-  category: 'Development' | 'Testing' | 'Documentation' | 'Custom';
+  category: string;
   isCustom?: boolean;
 }
 
@@ -45,7 +45,7 @@ export const SAMPLE_PROMPTS: LibraryPrompt[] = [
   }
 ];
 
-const GROUPS: LibraryPrompt['category'][] = ['Development', 'Testing', 'Documentation', 'Custom'];
+const GROUPS = ['Development', 'Testing', 'Documentation', 'Custom'] as const;
 const MAX_CUSTOM = 120;
 const MAX_CONTENT = 20_000;
 const STOPWORDS = new Set([
@@ -101,7 +101,7 @@ function validCustom(value: unknown): value is LibraryPrompt {
   if (!value || typeof value !== 'object') return false;
   const v = value as Partial<LibraryPrompt>;
   return typeof v.id === 'string' && /^custom-[a-z0-9-]{8,80}$/i.test(v.id)
-    && v.category === 'Custom' && v.isCustom === true
+    && typeof v.category === 'string' && v.category.length <= 60 && v.isCustom === true
     && !!sanitize(v.title, 80) && typeof v.prompt === 'string'
     && !!sanitize(v.prompt, MAX_CONTENT) && v.prompt.length <= MAX_CONTENT
     && typeof v.description === 'string' && v.description.length <= 180;
@@ -157,17 +157,18 @@ export class PromptLibraryStore {
     })();
     try { await this.loading; } finally { this.loading = null; }
   }
-  async create(title: string, description: string, prompt: string): Promise<void> {
+  async create(title: string, description: string, prompt: string, category = ''): Promise<void> {
     title = sanitize(title, 80);
     description = sanitize(description, 180);
+    category = sanitize(category, 60);
     if (prompt.length > MAX_CONTENT) throw new Error('El prompt supera los 20.000 caracteres.');
     prompt = sanitize(prompt, MAX_CONTENT);
-    if (!title || !prompt) throw new Error('El título y el contenido son obligatorios.');
+    if (!title || !description || !prompt) throw new Error('Title, description and prompt are required.');
     await this.enqueue(async () => {
       if (!this.loaded) await this.load();
       if (this.custom.length >= MAX_CUSTOM) throw new Error('Límite de 120 prompts personalizados.');
       const item: LibraryPrompt = {
-        id: 'custom-' + crypto.randomUUID(), title, description, prompt, category: 'Custom', isCustom: true
+        id: 'custom-' + crypto.randomUUID(), title, description, prompt, category: category || 'Custom', isCustom: true
       };
       const next = [...this.custom, item];
       await this.ensureFolder();
@@ -225,27 +226,34 @@ export function createPromptLibrary(
   const results = el('div', { class: 'sb-library-results', role: 'list' });
   const create = el('button', { type: 'button', class: 'sb-library-create' }, '+ New Prompt');
   const dialog = el('dialog', {
-    class: 'sb-library-dialog', 'aria-label': 'Crear prompt personalizado'
+    class: 'sb-library-dialog', 'aria-label': 'Create Prompt'
   });
   const name = el('input', {
-    type: 'text', required: '', maxlength: '80', 'aria-label': 'Título del prompt',
-    placeholder: 'Título'
+    type: 'text', required: '', maxlength: '80', 'aria-label': 'Title',
+    placeholder: 'e.g., Code Review'
   });
   const description = el('input', {
-    type: 'text', maxlength: '180', 'aria-label': 'Descripción del prompt',
-    placeholder: 'Descripción'
+    type: 'text', maxlength: '180', required: '', 'aria-label': 'Description',
+    placeholder: 'e.g., Review code for best practices'
   });
   const content = el('textarea', {
     required: '', maxlength: '20000', rows: '7',
-    'aria-label': 'Contenido del prompt', placeholder: 'Instrucciones que deseas reutilizar...'
+    'aria-label': 'Prompt', placeholder: 'Enter the prompt text...'
   });
-  const submit = el('button', { type: 'submit', class: 'sb-library-save' }, 'Guardar prompt');
-  const cancel = el('button', { type: 'button', class: 'sb-library-cancel' }, 'Cancelar');
+  const category = el('input', {
+    type: 'text', maxlength: '60', 'aria-label': 'Category (optional)',
+    placeholder: 'e.g., Development'
+  });
+  const submit = el('button', { type: 'submit', class: 'sb-library-save' }, 'Create');
+  const cancel = el('button', { type: 'button', class: 'sb-library-cancel' }, 'Cancel');
   const form = el('form', { class: 'sb-library-form' },
-    el('h3', {}, 'Create prompt'),
-    el('label', {}, 'Título', name),
-    el('label', {}, 'Descripción', description),
+    el('h3', {}, 'Create Prompt'),
+    el('p', { class: 'sb-library-form-description' },
+      'Create a custom prompt template for quick access.'),
+    el('label', {}, 'Title', name),
+    el('label', {}, 'Description', description),
     el('label', {}, 'Prompt', content),
+    el('label', {}, 'Category (optional)', category),
     el('div', { class: 'sb-library-form-actions' }, cancel, submit)
   );
   dialog.append(form);
@@ -333,7 +341,7 @@ export function createPromptLibrary(
       : manual ? store.all : rankPrompts(store.all, draft);
     results.replaceChildren();
     for (const category of GROUPS) {
-      const members = items.filter(p => p.category === category);
+      const members = items.filter(p => category === 'Custom' ? p.isCustom : p.category === category);
       if (!members.length) continue;
       results.append(el('section', { class: 'sb-library-group', 'aria-label': category },
         el('h4', {}, category), ...members.map(makeRow)));
@@ -367,9 +375,9 @@ export function createPromptLibrary(
   cancel.addEventListener('click', () => dialog.close());
   form.addEventListener('submit', event => {
     event.preventDefault();
-    if (!name.value.trim() || !content.value.trim()) return;
+    if (!name.value.trim() || !description.value.trim() || !content.value.trim()) return;
     submit.disabled = true;
-    void store.create(name.value, description.value, content.value)
+    void store.create(name.value, description.value, content.value, category.value)
       .then(() => { form.reset(); dialog.close(); manual = true; reveal(); render(); })
       .catch(e => onError((e as Error).message))
       .finally(() => { submit.disabled = false; });

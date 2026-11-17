@@ -329,11 +329,22 @@ export function createPromptLibrary(
         el('p', { class: 'sb-library-preview-description' }, item.description),
         el('p', { class: 'sb-library-preview-body' }, item.prompt),
         el('span', {}, 'Category: ' + item.category));
-      entry.append(preview);
-      btn.addEventListener('mouseenter', () => { preview.hidden = false; });
-      btn.addEventListener('mouseleave', () => { preview.hidden = true; });
-      btn.addEventListener('focus', () => { preview.hidden = false; });
-      btn.addEventListener('blur', () => { preview.hidden = true; });
+      // Like Cult UI's HoverCard portal: keep the preview OUTSIDE the
+      // scrollable CommandList so it cannot be clipped by max-h-64 overflow.
+      root.append(preview);
+      const showPreview = () => {
+        const row = entry.getBoundingClientRect();
+        const popup = root.getBoundingClientRect();
+        const onRight = row.right + 328 <= window.innerWidth - 8;
+        preview.style.left = onRight ? 'calc(100% + 8px)' : 'calc(-100% - 8px)';
+        preview.style.top = Math.max(0, row.top - popup.top) + 'px';
+        preview.hidden = false;
+      };
+      const hidePreview = () => { preview.hidden = true; };
+      btn.addEventListener('mouseenter', showPreview);
+      btn.addEventListener('mouseleave', hidePreview);
+      btn.addEventListener('focus', showPreview);
+      btn.addEventListener('blur', hidePreview);
     }
     if (item.isCustom) {
       const remove = el('button', { type: 'button', class: 'sb-library-remove',
@@ -353,6 +364,7 @@ export function createPromptLibrary(
       ? rankPrompts(store.all, manualQuery)
       : manual ? store.all : rankPrompts(store.all, draft);
     results.replaceChildren();
+    root.querySelectorAll('.sb-library-preview').forEach(n => n.remove());
     for (const category of GROUPS) {
       const members = items.filter(p => category === 'Custom' ? p.isCustom : p.category === category);
       if (!members.length) continue;

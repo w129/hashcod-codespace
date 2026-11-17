@@ -264,6 +264,20 @@ export function createPromptLibrary(
   let isCommand = false;
   let lastSelected: LibraryPrompt | null = null;
 
+  // Radix PopoverContent normally avoids viewport collisions. In the native
+  // Jupyter host, keep side="top" wherever it fits and flip only when the
+  // scrolling work area cannot show the full popup above the input.
+  function placePopover(): void {
+    const host = root.parentElement;
+    const workArea = root.closest('.sb-panel');
+    if (!host || !workArea || root.hidden) return;
+    const anchor = host.getBoundingClientRect();
+    const viewport = workArea.getBoundingClientRect();
+    const height = root.getBoundingClientRect().height;
+    const above = anchor.top - Math.max(viewport.top, 0) - 8;
+    const below = Math.min(viewport.bottom, window.innerHeight) - anchor.bottom - 8;
+    root.classList.toggle('sb-library--below', above < height && below > above);
+  }
   function reveal(): void {
     root.hidden = false;
     trigger.setAttribute('aria-expanded', 'true');
@@ -329,6 +343,7 @@ export function createPromptLibrary(
         'No prompts found.'));
     }
     root.setAttribute('data-last-selected', lastSelected?.id || '');
+    requestAnimationFrame(placePopover);
   }
   trigger.addEventListener('click', () => {
     if (!root.hidden && manual) { close(); return; }

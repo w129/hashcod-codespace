@@ -224,7 +224,7 @@ class SkillBoxPanel extends Widget {
     const plus = this.details('Más opciones', 'sb-plus');
     plus.summary.innerHTML = addIcon;
     const style = this.details('Seleccionar grupo de estilos', 'sb-style');
-    const styleValue = elt('span', {}, 'General');
+    const styleValue = elt('span', {}, 'Style');
     style.summary.append(elt('span', { class: 'sb-style-icon', 'aria-hidden': 'true' }, '✳'), styleValue, elt('span', { class: 'sb-chevron', 'aria-hidden': 'true' }, '⌄'));
     const groups = elt('div', { class: 'sb-group-list' });
     const createStyle = elt('input', { type: 'text', placeholder: 'Nuevo estilo', maxlength: '60', 'aria-label': 'Crear grupo de estilo' });
@@ -240,10 +240,13 @@ class SkillBoxPanel extends Widget {
       strength: 'High', styleValue, strengthValue, menuStyle: style.details, menuPlus: plus.details,
       menuStrength: strength.details, groups, status, chips, commandHelp, filePicker: picker, saving: false };
 
+    const bars = strength.summary.querySelectorAll<SVGRectElement>('rect');
     for (const amount of ['High', 'Medium', 'Low'] as Strength[]) {
       strength.popup.append(this.button((amount === 'High' ? '✓  ' : '    ') + amount, () => {
         card.strength = amount;
         card.strengthValue.textContent = amount;
+        const lit = amount === 'High' ? 3 : amount === 'Medium' ? 2 : 1;
+        bars.forEach((bar, i) => { bar.setAttribute('fill', i < lit ? '#fb923c' : '#ffffff33'); });
         strength.details.open = false;
         strength.popup.querySelectorAll<HTMLButtonElement>('button').forEach(b => {
           const key = b.textContent?.replace(/^✓\s*/, '').trim() as Strength;

@@ -21,7 +21,8 @@ check(src.includes('MainAreaWidget({ content: panel })') &&
   src.includes("app.shell.add(area, 'main')"), 'real Jupyter main-area window');
 check(src.includes("app.serviceManager.contents") &&
   src.includes("manager.newUntitled({ path: dir, type: 'file', ext: '.md' })") &&
-  src.includes('manager.save(created.path') && src.includes('manager.rename(path'),
+  src.includes('manager.save(created.path') && src.includes('manager.rename(created.path, destination)') &&
+  src.includes('crypto.randomUUID()'),
   'unique Markdown saved through the Jupyter account Contents API');
 check(src.includes('this.browser.model.cd(dir)') &&
   src.includes("this.app.commands.execute('docmanager:open'"),

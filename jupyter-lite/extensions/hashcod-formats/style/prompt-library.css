@@ -13,6 +13,7 @@
   font:13px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 .sb-panel .sb-library[hidden]{display:none!important}
+.sb-panel .sb-library.sb-library--below{bottom:auto;top:calc(100% + 8px)}
 .sb-panel .sb-library-search{
   display:flex;align-items:center;gap:9px;height:44px;
   padding:0 12px;margin:0;border-bottom:1px solid #3f3f46;

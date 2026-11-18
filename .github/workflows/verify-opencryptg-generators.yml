@@ -1,0 +1,31 @@
+name: Verify opencriptG generators
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'opencryptg/data/**'
+      - 'tests/test_opencryptg_generators.mjs'
+      - '.github/workflows/verify-opencryptg-generators.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'opencryptg/data/**'
+      - 'tests/test_opencryptg_generators.mjs'
+      - '.github/workflows/verify-opencryptg-generators.yml'
+  workflow_dispatch:
+
+jobs:
+  generators:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: All 10,100 catalog generators produce output
+        run: |
+          node --check opencryptg/data/catalog.js
+          node --check opencryptg/data/generators.js
+          node tests/test_opencryptg_generators.mjs

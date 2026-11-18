@@ -21247,7 +21247,7 @@ if (!headers_sent()) {
             }
             if (notepadOcgLoadPromise) return notepadOcgLoadPromise;
             notepadOcgLoadPromise = notepadOcgLoadScript('/opencryptg/data/catalog.js?v=ocg-10100-1')
-                .then(() => notepadOcgLoadScript('/opencryptg/data/generators.js?v=ocg-10100-1'))
+                .then(() => notepadOcgLoadScript('/opencryptg/data/generators.js?v=ocg-10100-2'))
                 .then(() => {
                     if (!window.OCG_GEN || !window.OCG_CATALOG) {
                         throw new Error('Inventario OpenCriptG no disponible');

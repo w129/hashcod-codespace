@@ -20,7 +20,9 @@
   const EMOJI = '🌀🌁🌂🌃🌄🌅🌆🌇🌈🌉🌊🌋🌌🌍🌎🌏🌐🌑🌒🌓🌔🌕🌖🌗🌘🌙🌚🌛🌜🌝🌞🌟🌠🌡🌤🌥🌦🌧🌨🌩🌪🌫🌬🌭🌮🌯🌰🌱🌲🌳🌴🌵🌶🌷🌸🌹🌺🌻🌼🌽🌾🌿🍀🍁🍂🍃🍄🍅🍆🍇🍈🍉🍊🍋🍌🍍🍎🍏🍐🍑🍒🍓🍔🍕🍖🍗🍘🍙🍚🍛🍜🍝🍞🍟🍠🍡🍢🍣🍤🍥🍦🍧🍨🍩🍪🍫🍬🍭🍮🍯🍰🍱🍲🍳🍴🍵🍶🍷🍸🍹🍺🍻🍼🍽🍾🍿';
   const EMOJI_ARR = [...EMOJI];
 
-  function bytes(n) { const a = new Uint8Array(n); crypto.getRandomValues(a); return a; }
+  // crypto.getRandomValues fills at most 65,536 bytes per call (QuotaExceededError above that),
+  // so larger requests (e.g. Classic McEliece's 261,120-byte key) are filled in chunks.
+  function bytes(n) { const a = new Uint8Array(n); for (let i = 0; i < n; i += 65536) crypto.getRandomValues(a.subarray(i, Math.min(n, i + 65536))); return a; }
   function rint(max) {
     const limit = Number(max);
     if (!Number.isSafeInteger(limit) || limit <= 0 || limit > 0x100000000) {

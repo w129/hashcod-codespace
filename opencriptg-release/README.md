@@ -11,3 +11,5 @@ El flujo `.github/workflows/opencriptg-release.yml` prueba el instalador en Wind
 Los archivos no están firmados digitalmente: Windows SmartScreen puede pedir «Más información → Ejecutar de todas formas».
 
 Novedades: interfaz con React 19.3.1 y **Registros** (Documentos → Registros): hojas de cálculo con Univer que se guardan solas y cifradas, con plantillas, importación de .xlsx/.ods/.csv y exportación a .xlsx/.csv.
+
+Seguridad: compilado con Go 1.26.11 y dependencias actualizadas; `govulncheck` y `npm audit` sin vulnerabilidades.

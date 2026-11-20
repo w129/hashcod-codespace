@@ -1,2 +1,2 @@
-d993596bd6cd07be446fcac824dc45d2cf1ff6120261ec867532405eafdd4ae4  OpencriptG-Setup-10.1.0.exe
-d26b9791eddd1a604ebe50af60d321d91ccbc705b42395abacf62e72454fc9e4  OpencriptG-10.1.0-Portable.zip
+ddedf452b4698d95dd77f18a82cde53b5d1b68ad8b6203cc85c98ae0cfa59ad7  OpencriptG-Setup-10.1.0.exe
+7be01b76c20934ca9f7710fbdce45acf83e08e89b0ef0c3dd5ecd681d4f9c9eb  OpencriptG-10.1.0-Portable.zip

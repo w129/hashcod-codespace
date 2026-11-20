@@ -13,3 +13,5 @@ Los archivos no están firmados digitalmente: Windows SmartScreen puede pedir «
 Novedades: interfaz con React 19.3.1 y **Registros** (Documentos → Registros): hojas de cálculo con Univer que se guardan solas y cifradas, con plantillas, importación de .xlsx/.ods/.csv y exportación a .xlsx/.csv.
 
 Seguridad: compilado con Go 1.26.11 y dependencias actualizadas; `govulncheck` y `npm audit` sin vulnerabilidades.
+
+Novedad 10.1.0: herramienta **Reuniones** (Documentos → Reuniones): graba o sube el audio de una reunión y obtén notas con resumen, tareas y acuerdos, con transcripción local (motor de voz Izwi) y guardado cifrado; también «preguntar a tus reuniones».

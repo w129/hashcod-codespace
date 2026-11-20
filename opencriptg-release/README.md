@@ -9,3 +9,5 @@ Incluye «Documentos → Convertir a Markdown» (conversión sin conexión, OCR 
 El flujo `.github/workflows/opencriptg-release.yml` prueba el instalador en Windows (instalar, verificar, abrir el programa y desinstalar) y publica estos archivos en la release `opencriptg-10.1.0`.
 
 Los archivos no están firmados digitalmente: Windows SmartScreen puede pedir «Más información → Ejecutar de todas formas».
+
+Novedades: interfaz con React 19.3.1 y **Registros** (Documentos → Registros): hojas de cálculo con Univer que se guardan solas y cifradas, con plantillas, importación de .xlsx/.ods/.csv y exportación a .xlsx/.csv.

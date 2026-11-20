@@ -4,6 +4,8 @@
 - `OpencriptG-10.1.0-Portable.zip`: versión portátil (descomprimir y abrir `INICIAR-OpencriptG.bat`).
 - `SHA256SUMS.txt`: huellas SHA-256 para comprobar las descargas.
 
+Incluye «Documentos → Convertir a Markdown» (conversión sin conexión, OCR y detector de documentos iguales o con letras iguales, con álgebra lineal: TF-IDF, Gram–Schmidt, SimHash y TextRank).
+
 El flujo `.github/workflows/opencriptg-release.yml` prueba el instalador en Windows (instalar, verificar, abrir el programa y desinstalar) y publica estos archivos en la release `opencriptg-10.1.0`.
 
 Los archivos no están firmados digitalmente: Windows SmartScreen puede pedir «Más información → Ejecutar de todas formas».

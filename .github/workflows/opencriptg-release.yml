@@ -1,0 +1,133 @@
+name: OpencriptG Desktop release
+
+# Prueba el instalador de OpencriptG en Windows real (instalar → verificar → abrir → desinstalar)
+# y, si todo pasa, publica los archivos en la release «opencriptg-10.1.0».
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'opencriptg-release/**'
+      - '.github/workflows/opencriptg-release.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: opencriptg-release
+  cancel-in-progress: true
+
+jobs:
+  windows-smoke-test:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: opencriptg-release
+
+      - name: Check SHA-256
+        shell: bash
+        working-directory: opencriptg-release
+        run: sha256sum -c SHA256SUMS.txt
+
+      - name: Install, verify, open and uninstall
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          function Start-Setup($exe, $port, $extra) {
+            $out = Join-Path $env:RUNNER_TEMP "setup-$port.txt"
+            $argv = @('--no-browser', '--port', "$port") + $extra
+            $p = Start-Process -FilePath $exe -ArgumentList $argv -RedirectStandardOutput $out -PassThru
+            for ($i = 0; $i -lt 60 -and -not ((Test-Path $out) -and (Get-Content $out -Raw)); $i++) { Start-Sleep -Milliseconds 250 }
+            $url = (Get-Content $out -Raw).Trim()
+            if (-not $url) { throw "El instalador no arrancó (puerto $port)" }
+            return @{ Proc = $p; Base = "http://127.0.0.1:$port"; H = @{ 'X-Setup-Token' = $url.Split('#')[1] } }
+          }
+          function Wait-Job($s) {
+            for ($i = 0; $i -lt 240; $i++) {
+              $j = Invoke-RestMethod "$($s.Base)/api/progress" -Headers $s.H
+              if ($j.finished) { return $j }
+              Start-Sleep -Milliseconds 250
+            }
+            throw 'La operación no terminó a tiempo'
+          }
+
+          $setup = (Resolve-Path 'opencriptg-release/OpencriptG-Setup-10.1.0.exe').Path
+          $info = (Get-Item $setup).VersionInfo
+          Write-Host "Versión del instalador: $($info.FileVersion) · $($info.FileDescription)"
+          if ($info.FileVersion -ne '10.1.0.0') { throw 'La versión del instalador no es 10.1.0' }
+
+          # 1 · instalar
+          $s = Start-Setup $setup 47901 @()
+          $i = Invoke-RestMethod "$($s.Base)/api/info" -Headers $s.H
+          Write-Host "Carpeta por defecto: $($i.dir) · datos: $($i.dataDir) · libre: $([math]::Round($i.freeBytes/1GB,1)) GB · Java: $($i.java)"
+          $body = @{ dir = $i.dir; desktop = $true; startMenu = $true; autostart = $true; java = $true } | ConvertTo-Json
+          Invoke-RestMethod -Method Post "$($s.Base)/api/install" -Headers $s.H -ContentType 'application/json' -Body $body | Out-Null
+          $j = Wait-Job $s
+          $j.steps | ForEach-Object { Write-Host (" · {0,-45} {1,-5} {2}" -f $_.label, $_.state, $_.detail) }
+          if ($j.error) { throw "Instalación con error: $($j.error)" }
+          Invoke-RestMethod -Method Post "$($s.Base)/api/finish" -Headers $s.H -ContentType 'application/json' -Body '{"launch":false}' | Out-Null
+
+          # 2 · comprobar lo instalado
+          $dir = $i.dir
+          foreach ($f in 'OpencriptG-Desktop.exe', 'Desinstalar OpencriptG.exe', 'LICENCIA.txt', 'OpencriptG.ico', 'install.json') {
+            if (-not (Test-Path (Join-Path $dir $f))) { throw "Falta $f" }
+          }
+          $reg = Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\OpencriptGDesktop'
+          Write-Host "Aplicaciones instaladas: $($reg.DisplayName) $($reg.DisplayVersion) · $($reg.Publisher)"
+          if ($reg.DisplayVersion -ne '10.1.0') { throw 'Registro de desinstalación incorrecto' }
+          $desk = [Environment]::GetFolderPath('Desktop'); $progs = [Environment]::GetFolderPath('Programs')
+          foreach ($l in (Join-Path $desk 'OpencriptG.lnk'), (Join-Path $progs 'OpencriptG\OpencriptG.lnk'), (Join-Path $progs 'OpencriptG\Desinstalar OpencriptG.lnk')) {
+            if (-not (Test-Path $l)) { throw "Falta el acceso directo $l" }
+          }
+          $lnk = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path $desk 'OpencriptG.lnk'))
+          Write-Host "Acceso directo → $($lnk.TargetPath) · icono $($lnk.IconLocation)"
+          $run = (Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run').OpencriptG
+          if (-not $run) { throw 'Falta el inicio con Windows' }
+          $app = Get-Item (Join-Path $dir 'OpencriptG-Desktop.exe')
+          Write-Host "Programa: $($app.VersionInfo.FileVersion) · $([math]::Round($app.Length/1MB,1)) MB"
+
+          # 3 · el programa instalado arranca y responde
+          $ws = Join-Path $env:RUNNER_TEMP 'ocg-ws'
+          $app = Start-Process -FilePath (Join-Path $dir 'OpencriptG-Desktop.exe') -ArgumentList '-no-browser', '-port', '47124', '-workspace', $ws -PassThru -WindowStyle Hidden
+          $ok = $false
+          for ($k = 0; $k -lt 40 -and -not $ok; $k++) {
+            try { $r = Invoke-WebRequest 'http://127.0.0.1:47124/' -UseBasicParsing -TimeoutSec 2; $ok = $r.StatusCode -eq 200 } catch { Start-Sleep -Milliseconds 500 }
+          }
+          Stop-Process -Id $app.Id -Force -ErrorAction SilentlyContinue
+          if (-not $ok) { throw 'El programa instalado no respondió' }
+          Write-Host 'El programa instalado arranca y sirve la interfaz.'
+
+          # 4 · desinstalar (conservando los datos)
+          Start-Sleep 2
+          $u = Start-Setup (Join-Path $dir 'Desinstalar OpencriptG.exe') 47902 @('--uninstall')
+          Invoke-RestMethod -Method Post "$($u.Base)/api/uninstall" -Headers $u.H -ContentType 'application/json' -Body '{"purge":false}' | Out-Null
+          $j = Wait-Job $u
+          if ($j.error) { throw "Desinstalación con error: $($j.error)" }
+          Invoke-RestMethod -Method Post "$($u.Base)/api/finish" -Headers $u.H -ContentType 'application/json' -Body '{}' | Out-Null
+          Start-Sleep 6
+          if (Test-Path (Join-Path $dir 'OpencriptG-Desktop.exe')) { throw 'El programa sigue instalado' }
+          if (Test-Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\OpencriptGDesktop') { throw 'El registro sigue' }
+          if (Test-Path (Join-Path $desk 'OpencriptG.lnk')) { throw 'El acceso directo sigue' }
+          Write-Host "Desinstalado. Carpeta restante: $(Test-Path $dir) · datos conservados: $(Test-Path $i.dataDir)"
+
+  publish:
+    needs: windows-smoke-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: opencriptg-release
+      - name: Publish release opencriptg-10.1.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd opencriptg-release
+          NOTES="OpencriptG Desktop 10.1.0 para Windows 10/11 (64 bits). Instalador probado automáticamente en Windows (instalar, abrir y desinstalar). Archivos sin firma digital: SmartScreen puede pedir «Más información → Ejecutar de todas formas». Huellas en SHA256SUMS.txt."
+          if gh release view opencriptg-10.1.0 >/dev/null 2>&1; then
+            gh release upload opencriptg-10.1.0 OpencriptG-Setup-10.1.0.exe OpencriptG-10.1.0-Portable.zip SHA256SUMS.txt --clobber
+          else
+            gh release create opencriptg-10.1.0 OpencriptG-Setup-10.1.0.exe OpencriptG-10.1.0-Portable.zip SHA256SUMS.txt \
+              --title "OpencriptG Desktop 10.1.0" --notes "$NOTES" --target "$GITHUB_SHA" --latest=false
+          fi
+          gh release view opencriptg-10.1.0 --json assets --jq '.assets[] | "\(.name)  \(.size)  \(.url)"'

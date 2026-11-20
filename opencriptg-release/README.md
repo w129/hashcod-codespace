@@ -15,3 +15,5 @@ Novedades: interfaz con React 19.3.1 y **Registros** (Documentos → Registros):
 Seguridad: compilado con Go 1.26.11 y dependencias actualizadas; `govulncheck` y `npm audit` sin vulnerabilidades.
 
 Novedad 10.1.0: herramienta **Reuniones** (Documentos → Reuniones): graba o sube el audio de una reunión y obtén notas con resumen, tareas y acuerdos, con transcripción local (motor de voz Izwi) y guardado cifrado; también «preguntar a tus reuniones».
+
+Novedad 10.1.0: **CipherLine · Diseño con VectorCraft**: diseña en vectorial dentro de CipherLine (VectorCraft en WebAssembly, sin conexión) y graba el diseño con tu código (tramas según el tono, contornos Bézier, raíz Merkle y firma).

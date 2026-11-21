@@ -314,6 +314,7 @@ http://:{$PORT:8000} {
 
 	# Static assets directos con compresión y allowlist.
 	@static {
+		not path /figcraft/*
 		path *.css *.js *.mjs *.svg *.png *.jpg *.jpeg *.gif *.webp *.ico *.woff *.woff2 *.wasm *.ttf *.map *.webmanifest /components/markdown/pglite.data /components/markdown/vector.tar.gz
 		not path /data_storage/*
 		not path /uploads/*

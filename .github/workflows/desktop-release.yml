@@ -75,6 +75,9 @@ jobs:
           npm install --no-audit --no-fund
           npm run build
 
+      - name: Install FigCraft browser editor for the desktop package
+        run: python scripts/install-figcraft.py figcraft
+
       - name: Build drawDB (AGPL-3.0) for the desktop package
         working-directory: third_party/drawdb
         shell: bash

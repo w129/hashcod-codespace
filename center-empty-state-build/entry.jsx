@@ -2307,6 +2307,17 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       </div>
       </div>
       <div className="hashcod-empty-state-actions-row hashcod-forms-row">
+      <a
+        id="d5FigCraftTrigger"
+        className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger"
+        href="/figcraft/"
+        target="_blank"
+        rel="noopener"
+        aria-label="Abrir FigCraft en una pestaña nueva"
+        title="FigCraft · Editor de diseño de interfaces"
+      >
+        <img src="/assets/figcraft/icon.png" width="24" height="24" alt="" />
+      </a>
       <button
         id="d5InboxTrigger"
         className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger hashcod-inbox-trigger"

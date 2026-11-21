@@ -31,6 +31,11 @@ RUN cd /src/cns/go && go mod download && go test ./... \
     && bash /src/cns/scripts/build-engine.sh /out \
     && test -s /out/cns.wasm && test -s /out/wasm_exec.js && test -s /out/cns.json
 
+FROM public.ecr.aws/docker/library/alpine:3.22 AS figcraft-builder
+RUN apk add --no-cache ca-certificates curl python3
+COPY scripts/install-figcraft.py /tmp/install-figcraft.py
+RUN python3 /tmp/install-figcraft.py /out/figcraft
+
 FROM public.ecr.aws/docker/library/caddy:2-alpine AS caddy-builder
 
 FROM public.ecr.aws/docker/library/golang:1.24-alpine AS markdown-tools-builder
@@ -223,6 +228,7 @@ RUN (/opt/rag-py/bin/pip install --no-cache-dir --only-binary=:all: --extra-inde
     && rm -f /tmp/admin_search_engine.py
 
 COPY . /var/www/html
+COPY --from=figcraft-builder /out/figcraft /var/www/html/figcraft
 # El código de OpencriptG ya está compilado en /usr/local/bin/opencriptg-server: no se sirve desde la web.
 RUN rm -rf /var/www/html/opencriptg-web /var/www/html/opencriptg-release
 # Hashcod · Jupyter (/jupyter/, jupyter-app.php): JupyterLite (BSD-3-Clause) with the Pyodide kernel, built from jupyter-lite/ into

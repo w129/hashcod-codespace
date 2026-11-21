@@ -110,8 +110,8 @@ fi
 
 # OpencriptG (opencriptg-web/, docs/OPENCRIPTG_ADMIN.md): el programa de escritorio en modo web, solo en 127.0.0.1:8090.
 # Caddy lo sirve en /admin/opencriptg/ únicamente a administradores (forward_auth → /api/admin/opencriptg-gate).
-# Sus datos viven en data_storage/opencriptg. Sin Railway Volume, scripts/opencriptg-backup.php los restaura al arrancar desde
-# Supabase Storage (copia cifrada con la clave de datos de la plataforma) y sube una copia nueva cada minuto si algo cambió.
+# Sus datos viven en data_storage/opencriptg. Sin Railway Volume, scripts/opencriptg-backup.php los restaura al arrancar desde el
+# almacén PostgreSQL compartido (o Supabase Storage), copia cifrada con la clave de datos de la plataforma, y guarda una nueva cada minuto si algo cambió.
 if [ -x /usr/local/bin/opencriptg-server ]; then
   ocg_ws=/var/www/html/data_storage/opencriptg
   mkdir -p "$ocg_ws/descargas"

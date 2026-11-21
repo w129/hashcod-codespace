@@ -1,12 +1,13 @@
 <?php
-// Copia cifrada del espacio de trabajo de OpencriptG (admin) en Supabase Storage, para no perderlo en cada despliegue
-// de Railway aunque el servicio no tenga Volume (docs/OPENCRIPTG_ADMIN.md).
+// Copia cifrada del espacio de trabajo de OpencriptG (admin), para no perderlo en cada despliegue de Railway aunque el servicio
+// no tenga Volume (docs/OPENCRIPTG_ADMIN.md). Destino: el almacén PostgreSQL compartido de la plataforma (shared-kv.php,
+// HASHCOD_STATE_DATABASE_URL / HASHCOD_SEAL_DATABASE_URL: lo que usa producción) o, si no está, Supabase Storage.
 //
 //   php scripts/opencriptg-backup.php pull <workspace>   al arrancar: restaura la copia si el espacio está vacío
 //   php scripts/opencriptg-backup.php push <workspace>   periódicamente: sube una copia nueva si algo cambió
 //
 // La copia es un tar.gz cifrado con AES-256-GCM. La clave se deriva de la clave de datos de la plataforma
-// (secretsDataKey(): L8_DATA_ENCRYPTION_KEY o L8_VAULT_MASTER_KEY, fija en producción), así que en Supabase solo hay datos
+// (secretsDataKey(): L8_DATA_ENCRYPTION_KEY o L8_VAULT_MASTER_KEY, fija en producción), así que en el destino solo hay datos
 // ilegibles. La base SQLite se copia con VACUUM INTO (copia coherente aunque OpencriptG la esté usando).
 
 declare(strict_types=1);
@@ -15,9 +16,12 @@ if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 
 require_once __DIR__ . '/../secrets.php';
 require_once __DIR__ . '/../supabase.php';
+require_once __DIR__ . '/../shared-kv.php';
 
 const OCGB_OBJECT = 'opencriptg/workspace.ocgb';
 const OCGB_MAGIC = "OCGB1\n";
+const OCGB_KV_NS = 'opencriptg';
+const OCGB_KV_KEY = 'workspace-backup';
 const OCGB_EXCLUDE = ['descargas', '.ocg-convert', '.ocg-runtime', '.ocg-backup-state', '.ocg-backup-tmp'];
 const OCGB_MAX = 95 * 1024 * 1024; // el bucket admite 100 MB por objeto; copias mayores no se suben
 
@@ -39,6 +43,32 @@ function ocgbDecrypt(string $blob): string {
     $plain = openssl_decrypt(substr($blob, $m + 28), 'aes-256-gcm', ocgbKey(), OPENSSL_RAW_DATA, substr($blob, $m, 12), substr($blob, $m + 12, 16), OCGB_MAGIC);
     if ($plain === false) throw new RuntimeException('la copia no se pudo descifrar (¿cambió la clave de datos de la plataforma?)');
     return $plain;
+}
+
+/** 'kv' (almacén PostgreSQL compartido), 'supabase' o '' (ninguno: no hay copia). */
+function ocgbBackend(): string {
+    if (sharedKvEnabled()) return 'kv';
+    return empty(supabaseConfig()['configured']) ? '' : 'supabase';
+}
+
+function ocgbStore(string $blob): ?string {
+    if (ocgbBackend() === 'kv') {
+        try { sharedKvPut(OCGB_KV_NS, OCGB_KV_KEY, base64_encode($blob)); return null; }
+        catch (Throwable $e) { return $e->getMessage(); }
+    }
+    $res = supabaseStorageUpload(OCGB_OBJECT, $blob, 'application/octet-stream');
+    return empty($res['ok']) ? (string)($res['error'] ?? ('HTTP ' . ($res['status'] ?? '?'))) : null;
+}
+
+/** El blob guardado, o null si no hay copia. */
+function ocgbFetch(): ?string {
+    if (ocgbBackend() === 'kv') {
+        $v = sharedKvGet(OCGB_KV_NS, OCGB_KV_KEY);
+        $raw = $v === null ? false : base64_decode($v, true);
+        return $raw === false ? null : $raw;
+    }
+    $res = supabaseStorageDownload(OCGB_OBJECT);
+    return empty($res['ok']) ? null : (string)$res['data'];
 }
 
 function ocgbRun(array $cmd): void {
@@ -108,10 +138,10 @@ function ocgbPush(string $ws): int {
         ]);
         $blob = ocgbEncrypt((string)$payload);
         if (strlen($blob) > OCGB_MAX) { ocgbLog('copia demasiado grande (' . strlen($blob) . ' bytes); no se sube'); return 1; }
-        $res = supabaseStorageUpload(OCGB_OBJECT, $blob, 'application/octet-stream');
-        if (empty($res['ok'])) { ocgbLog('no se pudo subir: ' . ($res['error'] ?? ('HTTP ' . ($res['status'] ?? '?')))); return 1; }
+        $err = ocgbStore($blob);
+        if ($err !== null) { ocgbLog('no se pudo guardar la copia (' . ocgbBackend() . '): ' . $err); return 1; }
         file_put_contents($stateFile, $snap['hash']);
-        ocgbLog('copia subida (' . strlen((string)$payload) . ' bytes antes de cifrar)');
+        ocgbLog('copia guardada en ' . ocgbBackend() . ' (' . strlen($blob) . ' bytes cifrados)');
         return 0;
     } finally {
         ocgbRm($snap['tmp']);
@@ -120,9 +150,9 @@ function ocgbPush(string $ws): int {
 
 function ocgbPull(string $ws): int {
     if (is_file($ws . '/.ocg-keys/access.json')) { ocgbLog('ya hay datos: no se restaura'); return 0; }
-    $res = supabaseStorageDownload(OCGB_OBJECT);
-    if (empty($res['ok'])) { ocgbLog('no hay copia que restaurar (' . ($res['status'] ?? '?') . ')'); return 0; }
-    $data = json_decode(ocgbDecrypt((string)$res['data']), true);
+    $blob = ocgbFetch();
+    if ($blob === null) { ocgbLog('no hay copia que restaurar (' . ocgbBackend() . ')'); return 0; }
+    $data = json_decode(ocgbDecrypt($blob), true);
     if (!is_array($data) || ($data['v'] ?? 0) !== 1) throw new RuntimeException('copia no válida');
     if (!is_dir($ws)) mkdir($ws, 0700, true);
     $tmp = $ws . '/.ocg-backup-tmp';
@@ -149,7 +179,7 @@ if (!in_array($mode, ['pull', 'push'], true) || $ws === '' || $ws[0] !== '/') {
     fwrite(STDERR, "uso: php scripts/opencriptg-backup.php pull|push /ruta/al/workspace\n");
     exit(2);
 }
-if (empty(supabaseConfig()['configured'])) { ocgbLog('Supabase no está configurado: sin copia de seguridad'); exit(0); }
+if (ocgbBackend() === '') { ocgbLog('ni almacén PostgreSQL compartido ni Supabase configurados: sin copia de seguridad'); exit(0); }
 try {
     exit($mode === 'pull' ? ocgbPull($ws) : ocgbPush($ws));
 } catch (Throwable $e) {

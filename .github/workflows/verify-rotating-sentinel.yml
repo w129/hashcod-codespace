@@ -1,0 +1,47 @@
+name: Verify rotating ML-DSA-87 sentinel
+
+on:
+  pull_request:
+    paths:
+      - 'router.php'
+      - 'mldsa-access.php'
+      - 'components/react-bits-rotating-text.js'
+      - 'rotating-sentinel-*.php'
+      - 'secrets.php'
+      - 'threat-intel.php'
+      - 'tests/security/test-rotating-sentinel.php'
+      - '.github/workflows/verify-rotating-sentinel.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'rotating-sentinel-*.php'
+      - 'components/react-bits-rotating-text.js'
+      - 'tests/security/test-rotating-sentinel.php'
+      - '.github/workflows/verify-rotating-sentinel.yml'
+
+jobs:
+  crypto-regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the same ML-DSA-87 engine as production
+        run: python -m pip install 'pqcrypto==1.0.0'
+      - name: PHP syntax and browser JS syntax
+        run: |
+          php -l rotating-sentinel-lib.php
+          php -l rotating-sentinel-api.php
+          php -l router.php
+          php -l mldsa-access.php
+          php -l secrets.php
+          php -l threat-intel.php
+          php -l tests/security/test-rotating-sentinel.php
+          php -l tests/security/test-rotating-sentinel-keypair.php
+          node --check components/react-bits-rotating-text.js
+      - name: Real post-quantum signing, verification, deduplication and tamper tests
+        run: |
+          php tests/security/test-rotating-sentinel.php
+          php tests/security/test-rotating-sentinel-keypair.php

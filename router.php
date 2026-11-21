@@ -179,6 +179,20 @@ if ($bootstrapSyncPath === '/api/hashcod-cloud') {
     require __DIR__ . '/hashcod-cloud-api.php';
     exit;
 }
+// Rotating title: public, same-origin telemetry with a strict, purpose-specific
+// crypto rate limit. It must never require an interactive platform period.
+if ($bootstrapSyncPath === '/api/rotating-sentinel/pulse') {
+    $_SERVER['REQUEST_URI'] = '/api/admin-device/status';
+    require __DIR__ . '/rotating-sentinel-api.php';
+    exit;
+}
+// Deliberate canary URL, not a real ledger. Preserve the original URI so the
+// existing threat-intelligence honeypot sees the probe and records it.
+if ($bootstrapSyncPath === '/api/internal/rotating-ledger.json') {
+    securityBootstrap('api');
+    securityNotFoundQuiet();
+}
+
 // Only entrance proofs and runtime security configuration may precede selection.
 $periodBootstrapRoute = in_array($bootstrapSyncPath, ['/api/code-access', '/api/mldsa-access', '/api/pqc-actions', '/api/admin-device/status', '/api/admin-device/key-challenge', '/api/admin-device/key', '/api/admin-device/passkey-challenge', '/api/admin-device/passkey', '/api/admin-device/passkey-register-options', '/api/admin-device/passkey-register', '/api/admin-device/passkeys', '/api/admin-device/passkey-remove', '/api/admin-device/action-challenge', '/api/admin-device/action', '/api/admin-device/audit', '/api/admin/user-stats', '/api/admin/accounts', '/api/admin/account-delete', '/api/admin/search', '/api/admin/search-answer', '/api/admin/dokploy', '/api/public/overview', '/api/admin/sessions', '/api/admin/pro-grant', '/api/admin/pro-revoke', '/api/admin/addon-grant', '/api/admin/addon-revoke', '/api/admin/ai-requests', '/api/admin/ai-request-decide', '/api/admin/uploaded-files', '/api/admin/uploaded-file', '/api/admin/factory-gate', '/api/admin/opencriptg-gate', '/api/admin/inbox-send', '/api/inbox', '/api/hashcod-tokenization', '/hashcod-tokenization.php', '/api/nodes', '/api/nodes/agent', '/api/nodes/report', '/api/admin/nodes', '/api/admin/node', '/api/admin/node-reports', '/api/admin/node-report', '/api/ai-access', '/api/ai-access/request', '/api/ai-access/status', '/api/cloudflare/turnstile/config', '/api/hashcod-builder-review', '/api/twindesk'], true)   // the builder's review link is its own credential: no platform period; twindesk checks auth itself (signed-in account for issue/status, the pairing code/device token for the Android app's claim/signal, which has no Hashcod cookies at all)
     // Public verification of printed constancias (QR / hcod verify) must work for anyone, without a platform period.

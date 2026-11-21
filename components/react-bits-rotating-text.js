@@ -105,6 +105,21 @@ function boot(){
     });
   }
 
+  // Fire-and-forget security observation; never block animation, mobile taps or a11y.
+  // The actual ML-DSA-87 signature is generated and stored exclusively in PHP.
+  function signalChange(nextIndex){
+    if(!window.fetch||root.getAttribute('data-sentinel-enabled')!=='1')return;
+    try{
+      window.fetch('/api/rotating-sentinel/pulse',{
+        method:'POST',
+        credentials:'same-origin',
+        keepalive:true,
+        headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},
+        body:JSON.stringify({index:nextIndex})
+      }).catch(function(){});
+    }catch(_){}
+  }
+
   function showAt(nextIndex,immediate){
     nextIndex=Math.max(0,Math.min(nextIndex,texts.length-1));
     index=nextIndex;
@@ -127,6 +142,7 @@ function boot(){
       if(old&&old.parentNode)old.parentNode.removeChild(old);
       index=nextIndex;
       enter(texts[index],reduced);
+      signalChange(index);
       window.setTimeout(function(){busy=false;},reduced?0:540+maxDelay);
     },exitMs);
   }

@@ -129,7 +129,7 @@ class OutboxDialog extends React.Component {
                 tool ? h("button", { type: "button", className: "ob-chip" + (s.only ? " on" : ""), "aria-pressed": s.only, onClick: () => this.setState({ only: !s.only }) }, tool) : null),
               h("div", { className: "ob-list", role: "listbox", "aria-label": "Resultados del laboratorio", key: "l" }, this.fileList())]),
         h("section", { className: "ob-sec", key: "p" }, h("div", { className: "ob-sec-h" }, h("span", { className: "vs-num" }, "2"), "Para qué cuenta"),
-          h("div", { className: "vs-search" }, ic("search", "small-icon"), h("input", { value: s.accQ, placeholder: "Buscar por correo", "aria-label": "Buscar cuenta", onChange: (e: any) => this.setState({ accQ: e.target.value }) })),
+          h("div", { className: "vs-search" }, ic("search", "small-icon"), h("input", { autoFocus: !!cur, value: s.accQ, placeholder: "Buscar por correo", "aria-label": "Buscar cuenta", onChange: (e: any) => this.setState({ accQ: e.target.value }) })),
           h("div", { className: "ob-list short", role: "listbox", "aria-label": "Cuentas" }, this.accList())),
         h("section", { className: "ob-sec", key: "n" }, h("div", { className: "ob-sec-h" }, h("span", { className: "vs-num" }, "3"), "Mensaje ", h("small", null, "opcional")),
           h("textarea", { className: "ob-note", rows: 2, maxLength: 300, value: s.note, placeholder: "Ej.: Aquí tienes tu etiqueta firmada.", onChange: (e: any) => this.setState({ note: e.target.value }) })),
@@ -149,10 +149,18 @@ class OutboxDialog extends React.Component {
 }
 
 class OutboxButton extends React.Component {
-  props: any; setState: any; state: any = { open: false, current: null };
-  open() { let current = null; try { current = this.props.host?.outboxCurrent?.() || null; } catch { current = null; } this.setState({ open: true, current }); }
+  props: any; setState: any; state: any = { open: false, current: null, taking: false };
+  // outboxCurrent() puede ser asíncrono (PdfCraft entrega el documento tal como está en pantalla en ese momento).
+  async open() {
+    if (this.state.taking) return;
+    let current: any = null;
+    this.setState({ taking: true });
+    try { current = (await this.props.host?.outboxCurrent?.()) || null; }
+    catch (e: any) { current = null; if (e?.message) this.props.host?.toast?.("err", e.message); }
+    this.setState({ open: true, current, taking: false });
+  }
   render() {
-    return [h("button", { key: "b", type: "button", className: "ob-btn", title: "Enviar un resultado al buzón de una cuenta", "aria-label": "Enviar a una cuenta", onClick: () => this.open() }, ic("send", "small-icon"), h("span", null, "Enviar")),
+    return [h("button", { key: "b", type: "button", className: "ob-btn", disabled: this.state.taking, title: "Enviar un resultado al buzón de una cuenta", "aria-label": "Enviar a una cuenta", onClick: () => void this.open() }, this.state.taking ? h("span", { className: "vs-spin" }) : ic("send", "small-icon"), h("span", null, this.state.taking ? "Preparando…" : "Enviar")),
       this.state.open ? h(OutboxDialog, { key: "d", host: this.props.host, tool: this.props.tool, title: this.props.title, current: this.state.current, onClose: () => this.setState({ open: false }) }) : null];
   }
 }

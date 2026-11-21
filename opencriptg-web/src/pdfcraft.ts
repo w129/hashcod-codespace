@@ -9,6 +9,7 @@
 
 class PdfCraftStudio extends ToolDialog {
   frame: HTMLIFrameElement | null = null; ready = false; dirty = false; pending: { name: string; bytes: ArrayBuffer } | null = null;
+  capture: ((v: { name: string; bytes: ArrayBuffer } | null) => void) | null = null;
   constructor(props: any) {
     super(props);
     this.state = { ...this.state, status: "loading", lib: null, libOpen: false, libQ: "", opening: "", last: null };
@@ -21,7 +22,12 @@ class PdfCraftStudio extends ToolDialog {
       this.ready = true; this.setState({ status: "ready" });
       this.post({ type: "pdfcraft:host", version: "1" });
       if (this.pending) { const p = this.pending; this.pending = null; this.openInApp(p.name, p.bytes); }
-    } else if (kind === "save" && d.bytes) void this.saveFromApp(String(d.name || "documento.pdf"), d.bytes, d.id);
+    } else if (kind === "save" && d.bytes) {
+      const name = String(d.name || "documento.pdf");
+      // «Enviar» pidió el documento: se toma una copia de los bytes antes de guardarlo en el laboratorio
+      if (this.capture) { const done = this.capture; this.capture = null; done({ name, bytes: (d.bytes as ArrayBuffer).slice(0) }); }
+      void this.saveFromApp(name, d.bytes, d.id);
+    }
     else if (kind === "dirty") this.dirty = !!d.dirty;
     else if (kind === "failed") this.toast("err", "PdfCraft: " + (d.error || "no se pudo completar"));
   };
@@ -47,6 +53,23 @@ class PdfCraftStudio extends ToolDialog {
       this.post({ type: "pdfcraft:failed", error: e?.message || "no se pudo guardar", id });
       this.toast("err", "No se pudo guardar: " + (e?.message || e));
     }
+  }
+  // «Enviar» (cabecera): el PDF tal como está ahora en PdfCraft, con los cambios aunque no estén guardados. Se le pide a la app que
+  // guarde (window.pdfcraft.execute("file.save"), con ?control): en el navegador, guardar entrega siempre los bytes del documento
+  // actual a OpencriptG (pdfcraft:save), que además lo deja en el laboratorio.
+  async outboxCurrent() {
+    const w: any = this.frame?.contentWindow;
+    if (!this.ready || !w?.pdfcraft?.execute) throw new Error("PdfCraft todavía está cargando");
+    const got = new Promise<{ name: string; bytes: ArrayBuffer } | null>(resolve => {
+      this.capture = resolve;
+      setTimeout(() => { if (this.capture === resolve) { this.capture = null; resolve(null); } }, 15000);
+    });
+    try { await w.pdfcraft.execute("file.save", {}); }
+    catch (e: any) { this.capture = null; throw new Error("PdfCraft no pudo preparar el documento: " + (e?.message || e)); }
+    const doc = await got;
+    if (!doc) throw new Error("No hay ningún documento abierto en PdfCraft");
+    const name = /\.pdf$/i.test(doc.name) ? doc.name : doc.name + ".pdf";
+    return { kind: "file", name, data: obB64Bytes(new Uint8Array(doc.bytes)), title: name.replace(/\.pdf$/i, "") };
   }
   async loadLib() {
     this.setState({ libOpen: !this.state.libOpen, libQ: "" });
@@ -89,7 +112,7 @@ class PdfCraftStudio extends ToolDialog {
     const body = h("div", { className: "pc-wrap" }, bar,
       h("div", { className: "pc-stage" },
         s.status === "loading" ? h("div", { className: "pc-loading", role: "status" }, h("span", { className: "vs-spin" }), "Cargando PdfCraft… (la primera vez descarga unos 22 MB)") : null,
-        h("iframe", { className: "pc-frame", title: "PdfCraft", src: ocgUrl("/pdfcraft/index.html?host=parent&author=OpencriptG"), ref: (el: any) => { this.frame = el; }, allow: "clipboard-read; clipboard-write" })));
+        h("iframe", { className: "pc-frame", title: "PdfCraft", src: ocgUrl("/pdfcraft/index.html?host=parent&control&author=OpencriptG"), ref: (el: any) => { this.frame = el; }, allow: "clipboard-read; clipboard-write" })));
     const engines = h("div", { className: "eoc-engines" }, h("span", { className: "eoc-engine on" }, "PdfCraft 0.21 · Rust → WebAssembly"), h("span", { className: "eoc-engine on" }, "Firma PAdES con Digital ID"), h("span", { className: "eoc-engine on" }, "OCR local (ocrs)"));
     return this.shell({ cls: "pc-dialog", icon: "file", tag: "PDF", title: "PdfCraft", id: "pc-title", desc: "Lee, organiza, combina, divide, protege, rellena y firma PDF. La app original, sin cambios, dentro de OpencriptG.", engines, body });
   }

@@ -17,6 +17,11 @@ lector y editor de PDF en Rust, integrado tal cual. Sirve para organizar, combin
   - **Guardar:** lo que PdfCraft guarda (Guardar, Guardar como, Exportar) llega como `pdfcraft:save`. Se guarda en `codes/pdf/` del
     laboratorio (`POST /api/pdf/save`, `cmd/desktop/pdfcraft.go`) y se le confirma con `pdfcraft:saved`. Después se puede descargar o
     mandar a una cuenta con «Enviar».
+- **Enviar a una cuenta** (botón «Enviar» de la cabecera): manda **el PDF tal como está en PdfCraft en ese momento**, con los cambios
+  aunque no se hayan guardado. OpencriptG le pide a la app que guarde (`window.pdfcraft.execute("file.save")`, con `?control`). En el
+  navegador, guardar siempre entrega los bytes del documento actual (`pdfcraft:save`); esa copia es la que se envía y, además, queda
+  en `codes/pdf/`. El diálogo se abre con ese documento ya elegido y el cursor en el buscador de cuentas: solo queda escoger la
+  cuenta destinataria.
 - **Firmar:**
   - **Fill & Sign:** firma o iniciales dibujadas, escritas o de imagen, texto, marcas y fecha.
   - **Sign with a Digital ID:** firma digital PAdES con un certificado `.p12`/`.pfx`.

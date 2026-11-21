@@ -111,7 +111,10 @@ http://:{$PORT:8000} {
 		redir * /admin/opencriptg/ 308
 	}
 	handle /admin/opencriptg/* {
-		header Cache-Control "no-store, private"
+		# OpencriptG decide la caché: no-store para index.html y la API; sus scripts con huella (?v=) se guardan sin caducidad
+		# y el resto un día, siempre «private» (van tras la puerta). Si no dice nada, no-store.
+		header ?Cache-Control "no-store, private"
+		encode zstd gzip
 		header X-Robots-Tag "noindex, nofollow"
 		forward_auth 127.0.0.1:8001 {
 			uri /api/admin/opencriptg-gate

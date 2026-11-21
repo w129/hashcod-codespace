@@ -110,11 +110,20 @@ fi
 
 # OpencriptG (opencriptg-web/, docs/OPENCRIPTG_ADMIN.md): el programa de escritorio en modo web, solo en 127.0.0.1:8090.
 # Caddy lo sirve en /admin/opencriptg/ únicamente a administradores (forward_auth → /api/admin/opencriptg-gate).
-# Sus datos (cifrados) viven en data_storage/opencriptg: persisten entre despliegues si hay un Railway Volume en data_storage.
+# Sus datos viven en data_storage/opencriptg. Sin Railway Volume, scripts/opencriptg-backup.php los restaura al arrancar desde
+# Supabase Storage (copia cifrada con la clave de datos de la plataforma) y sube una copia nueva cada minuto si algo cambió.
 if [ -x /usr/local/bin/opencriptg-server ]; then
   ocg_ws=/var/www/html/data_storage/opencriptg
   mkdir -p "$ocg_ws/descargas"
   if [ "$(id -u)" = "0" ]; then chown -R l8user:l8group "$ocg_ws"; ocg_run="gosu l8user"; else ocg_run=""; fi
+  ocg_backup="php /var/www/html/scripts/opencriptg-backup.php"
+  timeout 120 $ocg_run $ocg_backup pull "$ocg_ws" >>/tmp/l8-opencriptg-backup.log 2>&1 || echo "[l8] opencriptg: restore skipped (see /tmp/l8-opencriptg-backup.log)"
+  (
+    while true; do
+      sleep "${OPENCRIPTG_BACKUP_INTERVAL:-60}"
+      timeout 300 $ocg_run $ocg_backup push "$ocg_ws"
+    done
+  ) >>/tmp/l8-opencriptg-backup.log 2>&1 &
   (
     while true; do
       HOME=/home/l8user OCG_WEB_BASE=/admin/opencriptg OCG_WEB_ORIGIN="${OPENCRIPTG_WEB_ORIGIN:-https://hashcodcodespace.dev}" \

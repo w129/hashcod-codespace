@@ -11,12 +11,67 @@ function ocgUrl(p) { return p.startsWith("/") && !p.startsWith("//") ? OCG_BASE 
 function ocgMsg(t) { return OCG_WEB ? t.replace(/carpeta abierta con el archivo seleccionado/g, "descargado en tu equipo").replace(/carpeta abierta/g, "descargado en tu equipo").replace(/Carpeta abierta/g, "Descargado en tu equipo") : t; }
 // En la web, «guardar» entrega el archivo al navegador: el servidor responde con __download.
 function ocgDownload(u) { const a = document.createElement("a"); a.href = u; a.rel = "noopener"; a.download = ""; document.body.appendChild(a); a.click(); a.remove(); }
-async function api(path, method = "GET", data) {
+// Sesión de 24 h en el panel: el servidor entrega un pase al desbloquear (cmd/desktop/lock.go). Si el servidor se reinicia (un
+// despliegue), cambia el token de sesión y vuelve a estar bloqueado: se recupera el token, se reanuda con el pase y se repite la
+// petición, sin volver a pedir el code de acceso hasta que pasen 24 h.
+const OCG_PASS_KEY = "ocg.resume";
+function ocgSavePass(r) { if (!(r === null || r === void 0 ? void 0 : r.pass))
+    return; try {
+    localStorage.setItem(OCG_PASS_KEY, JSON.stringify({ pass: r.pass, until: r.passUntil }));
+}
+catch { } }
+function ocgPass() { try {
+    const v = JSON.parse(localStorage.getItem(OCG_PASS_KEY) || "null");
+    if ((v === null || v === void 0 ? void 0 : v.pass) && Date.parse(v.until) > Date.now())
+        return v.pass;
+    localStorage.removeItem(OCG_PASS_KEY);
+}
+catch { } return ""; }
+let ocgRecovering = null;
+function ocgRecover() {
+    return ocgRecovering || (ocgRecovering = (async () => {
+        try {
+            const s = await fetch(ocgUrl("/api/session"), { cache: "no-store" }).then(r => r.json());
+            if (s === null || s === void 0 ? void 0 : s.token)
+                sessionToken = s.token;
+            const h = { "X-OpencriptG-Token": sessionToken, "Content-Type": "application/json" };
+            const st = await fetch(ocgUrl("/api/lock/status"), { headers: h, cache: "no-store" }).then(r => r.json());
+            if ((st === null || st === void 0 ? void 0 : st.stage) === "open")
+                return true;
+            const pass = ocgPass();
+            if (!pass)
+                return false;
+            const r = await fetch(ocgUrl("/api/lock/resume"), { method: "POST", headers: h, body: JSON.stringify({ pass }), cache: "no-store" });
+            if (!r.ok) {
+                try {
+                    localStorage.removeItem(OCG_PASS_KEY);
+                }
+                catch { }
+            }
+            return r.ok;
+        }
+        catch {
+            return false;
+        }
+        finally {
+            setTimeout(() => { ocgRecovering = null; }, 0);
+        }
+    })());
+}
+async function api(path, method = "GET", data, retried = false) {
     const headers = { "X-OpencriptG-Token": sessionToken };
     if (method === "POST")
         headers["Content-Type"] = "application/json";
     const r = await fetch(ocgUrl(path), { method, headers, body: data ? JSON.stringify(data) : undefined, cache: "no-store" });
-    const value = await r.json();
+    const value = await r.json().catch(() => ({}));
+    if (!retried && !path.startsWith("/api/lock/") && (r.status === 423 || (r.status === 403 && value.error === "token de sesión inválido"))) {
+        if (await ocgRecover())
+            return api(path, method, data, true);
+        if (r.status === 423) {
+            location.reload();
+            throw new Error("La sesión de OpencriptG terminó: vuelve a entrar con tu code de acceso");
+        }
+    }
     if (!r.ok)
         throw new Error(value.error || `HTTP ${r.status}`);
     if (value && typeof value.__download === "string")
@@ -317,6 +372,11 @@ class App extends React.Component {
         const s = await fetch(ocgUrl("/api/session")).then(r => r.json());
         sessionToken = s.token;
         const lk = await api("/api/lock/status");
+        if (lk.stage === "locked" && ocgPass() && await ocgRecover()) {
+            this.setState({ view: "landing" });
+            await this.loadAll();
+            return;
+        }
         if (lk.stage !== "open") {
             this.setState({ view: "lock", lockStage: lk.stage });
             return;

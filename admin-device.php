@@ -11,7 +11,7 @@ const ADMIN_DEVICE_RP = 'hashcodcodespace.dev';
 const ADMIN_DEVICE_ORIGIN = 'https://' . ADMIN_DEVICE_RP;
 const ADMIN_DEVICE_NETWORK = '38.196.115.0/24';
 /** How long the administrative session lasts after the entry (signed ticket, server session and what the client is told). */
-const ADMIN_SESSION_TTL = 3600;
+const ADMIN_SESSION_TTL = 86400;   // 24 h (owner request)
 
 // Registered CodeKey notebook. The server never executes notebook code: it parses
 // the JSON, canonicalizes the marked CodeKey cell and compares the three fingerprints.

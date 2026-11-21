@@ -16,11 +16,36 @@ function ocgUrl(p: string): string { return p.startsWith("/") && !p.startsWith("
 function ocgMsg(t: string): string { return OCG_WEB ? t.replace(/carpeta abierta con el archivo seleccionado/g, "descargado en tu equipo").replace(/carpeta abierta/g, "descargado en tu equipo").replace(/Carpeta abierta/g, "Descargado en tu equipo") : t; }
 // En la web, «guardar» entrega el archivo al navegador: el servidor responde con __download.
 function ocgDownload(u: string) { const a = document.createElement("a"); a.href = u; a.rel = "noopener"; a.download = ""; document.body.appendChild(a); a.click(); a.remove(); }
-async function api(path: string, method: "GET" | "POST" = "GET", data?: any): Promise<any> {
+// Sesión de 24 h en el panel: el servidor entrega un pase al desbloquear (cmd/desktop/lock.go). Si el servidor se reinicia (un
+// despliegue), cambia el token de sesión y vuelve a estar bloqueado: se recupera el token, se reanuda con el pase y se repite la
+// petición, sin volver a pedir el code de acceso hasta que pasen 24 h.
+const OCG_PASS_KEY = "ocg.resume";
+function ocgSavePass(r: any) { if (!r?.pass) return; try { localStorage.setItem(OCG_PASS_KEY, JSON.stringify({ pass: r.pass, until: r.passUntil })); } catch {} }
+function ocgPass(): string { try { const v = JSON.parse(localStorage.getItem(OCG_PASS_KEY) || "null"); if (v?.pass && Date.parse(v.until) > Date.now()) return v.pass; localStorage.removeItem(OCG_PASS_KEY); } catch {} return ""; }
+let ocgRecovering: Promise<boolean> | null = null;
+function ocgRecover(): Promise<boolean> {
+  return ocgRecovering ||= (async () => {
+    try {
+      const s = await fetch(ocgUrl("/api/session"), { cache: "no-store" }).then(r => r.json()); if (s?.token) sessionToken = s.token;
+      const h = { "X-OpencriptG-Token": sessionToken, "Content-Type": "application/json" };
+      const st = await fetch(ocgUrl("/api/lock/status"), { headers: h, cache: "no-store" }).then(r => r.json());
+      if (st?.stage === "open") return true;
+      const pass = ocgPass(); if (!pass) return false;
+      const r = await fetch(ocgUrl("/api/lock/resume"), { method: "POST", headers: h, body: JSON.stringify({ pass }), cache: "no-store" });
+      if (!r.ok) { try { localStorage.removeItem(OCG_PASS_KEY); } catch {} }
+      return r.ok;
+    } catch { return false; } finally { setTimeout(() => { ocgRecovering = null; }, 0); }
+  })();
+}
+async function api(path: string, method: "GET" | "POST" = "GET", data?: any, retried = false): Promise<any> {
   const headers: Record<string,string> = { "X-OpencriptG-Token": sessionToken };
   if (method === "POST") headers["Content-Type"] = "application/json";
   const r = await fetch(ocgUrl(path), { method, headers, body: data ? JSON.stringify(data) : undefined, cache: "no-store" });
-  const value = await r.json();
+  const value = await r.json().catch(() => ({}));
+  if (!retried && !path.startsWith("/api/lock/") && (r.status === 423 || (r.status === 403 && value.error === "token de sesión inválido"))) {
+    if (await ocgRecover()) return api(path, method, data, true);
+    if (r.status === 423) { location.reload(); throw new Error("La sesión de OpencriptG terminó: vuelve a entrar con tu code de acceso"); }
+  }
   if (!r.ok) throw new Error(value.error || `HTTP ${r.status}`);
   if (value && typeof value.__download === "string") ocgDownload(value.__download);
   return value;
@@ -205,7 +230,7 @@ class App extends React.Component {
  state:any={view:"boot",lockStage:"locked",menu:"",cmd:"",logs:[] as Line[],catalog:[] as CatalogItem[],search:"",files:[] as FileItem[],expanded:{"codes":true} as Record<string,boolean>,editorPath:"",editorText:"",editorDirty:false,tab:"Terminal",active:"files",lastStatus:"Workspace local",history:[] as string[],historyAt:0,loading:false,backendMode:"Comprobando...",catOpen:{} as Record<string,boolean>,catLimit:{} as Record<string,number>,viewer:{open:false,sel:"",text:"",q:"",tab:"code",err:"",loading:false},vault:"",eoc:"",dvc:"",cev:"",pull:false,iad:"",vb:false,tool:"",toolArg:null,notes:false,sess:"",sessName:"",tour:false,menuPos:null,cl:""};
  consoleDiv:HTMLElement|null=null;input:HTMLInputElement|null=null;searchInput:HTMLInputElement|null=null;
  componentDidMount(){void this.bootstrap();}
- async bootstrap(){try{const s=await fetch(ocgUrl("/api/session")).then(r=>r.json());sessionToken=s.token;const lk=await api("/api/lock/status");if(lk.stage!=="open"){this.setState({view:"lock",lockStage:lk.stage});return;}this.setState({view:"landing"});await this.loadAll();}catch(err:any){this.setState({view:"landing",lastStatus:"Conexión no disponible: "+err.message});}}
+ async bootstrap(){try{const s=await fetch(ocgUrl("/api/session")).then(r=>r.json());sessionToken=s.token;const lk=await api("/api/lock/status");if(lk.stage==="locked"&&ocgPass()&&await ocgRecover()){this.setState({view:"landing"});await this.loadAll();return;}if(lk.stage!=="open"){this.setState({view:"lock",lockStage:lk.stage});return;}this.setState({view:"landing"});await this.loadAll();}catch(err:any){this.setState({view:"landing",lastStatus:"Conexión no disponible: "+err.message});}}
  async loadAll(){try{const [cat,files,health]=await Promise.all([api("/api/catalog"),api("/api/files"),api("/api/health")]);this.setState({catalog:cat.items||[],files:files.files||[],lastStatus:"Motor local conectado",backendMode:health.engine||"Go local"});}catch(err:any){this.setState({lastStatus:"Conexión no disponible: "+err.message});}}
  sessionSnapshot(){const st=this.state;return {v:1,app:"OpencriptG",created:new Date().toISOString(),logs:st.logs.slice(-300),history:st.history.slice(-100),editorPath:st.editorPath,editorText:st.editorDirty?st.editorText:"",editorDirty:st.editorDirty,expanded:st.expanded,search:st.search,tab:st.tab,catOpen:st.catOpen};}
  applySession(d:any,name:string){if(!d||d.app!=="OpencriptG"){this.setState({lastStatus:"Ese archivo no es una sesión de OpencriptG"});return;}this.setState({logs:Array.isArray(d.logs)?d.logs:[],history:Array.isArray(d.history)?d.history:[],historyAt:0,expanded:d.expanded||{codes:true},search:d.search||"",tab:d.tab||"Terminal",catOpen:d.catOpen||{},sessName:name,editorPath:"",editorText:"",editorDirty:false,lastStatus:"Sesión «"+name+"» abierta"},()=>{if(d.editorPath){if(d.editorDirty&&d.editorText)this.setState({editorPath:d.editorPath,editorText:d.editorText,editorDirty:true});else void this.openFile(d.editorPath);}});}

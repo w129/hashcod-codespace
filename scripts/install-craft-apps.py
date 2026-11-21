@@ -58,6 +58,19 @@ def externalize_scripts(root: Path) -> int:
     return count
 
 
+def fix_snippets(root: Path) -> None:
+    """Un cargador en una subcarpeta (PhotoCraft 0.23.1: app/photocraft-web.js) importa ./snippets/… relativo a sí mismo, pero
+    el zip solo trae snippets/ en la raíz: sin esto la app se queda en «Loading…». Se copia la carpeta donde se busca."""
+    snippets = root / "snippets"
+    if not snippets.is_dir():
+        return
+    for js in root.rglob("*.js"):
+        if js.parent == root or "snippets" in js.parts:
+            continue
+        if "./snippets/" in js.read_text(encoding="utf-8", errors="ignore") and not (js.parent / "snippets").exists():
+            shutil.copytree(snippets, js.parent / "snippets")
+
+
 def fetch(app: str, version: str, sha: str, tmp: Path) -> Path:
     bundle = f"{app}-web-{version}"
     url = f"https://github.com/storytold/{app}/releases/download/v{version}/{bundle}.zip"
@@ -87,6 +100,7 @@ def install(destination: Path, cache: Path | None = None) -> None:
             if not (root / "index.html").is_file() or not list(root.rglob("*.wasm")):
                 raise ValueError(f"{app}: al paquete le falta index.html o el motor .wasm")
             moved = externalize_scripts(root)
+            fix_snippets(root)
             # El motor (.wasm) se guarda ya comprimido: OpencriptG lo sirve con Content-Encoding: gzip (imagen 3 veces más pequeña).
             for wasm in root.rglob("*.wasm"):
                 with open(wasm, "rb") as src, gzip.open(f"{wasm}.gz", "wb", compresslevel=9) as dst:

@@ -545,3 +545,4 @@ a.hadm-btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
 @keyframes hadm-ocg-spin { to { transform: rotate(360deg); } }
 @media (max-width: 760px) { .hadm-ocg { height: calc(100vh - var(--hadm-head) - 24px); border-radius: 10px; } .hadm-ocg-title span { display: none; } }
 @media (prefers-reduced-motion: reduce) { .hadm-ocg-spin { animation-duration: 2.4s; } .hadm-ocg-btn { transition: none; } }
+.hadm-ocg-logo { flex: none; display: block; object-fit: contain; user-select: none; -webkit-user-drag: none; }

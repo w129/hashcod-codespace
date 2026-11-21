@@ -30,6 +30,25 @@ http://*.{$HASHCOD_PROJECTS_DOMAIN:p.hashcodcodespace.dev}:{$PORT:8000}, http://
 }
 
 # Railway termina TLS en el edge. Caddy solo escucha HTTP interno en $PORT.
+# SignuDoc (docs/SIGNUDOC.md): la app de firma electrónica tal cual, en la raíz de su propio dominio (sus rutas son absolutas).
+# Pública a propósito: los firmantes abren sus enlaces sin cuenta de la plataforma; SignuDoc pone sus propias cuentas y comprobaciones.
+# Sin cookies de la plataforma en ningún sentido. La IP real del visitante (la que da el borde de Railway) va a su registro de auditoría.
+http://{$SIGNUDOC_HOST:firmar.hashcodcodespace.dev}:{$PORT:8000} {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:3100 {
+		header_up X-Forwarded-For {http.request.header.X-Real-IP}
+		header_up X-Real-IP {http.request.header.X-Real-IP}
+		header_up X-Forwarded-Proto https
+		transport http {
+			dial_timeout 3s
+			response_header_timeout 120s
+		}
+	}
+	handle_errors 502 503 504 {
+		respond "SignuDoc está arrancando o no está disponible. Vuelve a intentarlo en un minuto." 503
+	}
+}
+
 http://:{$PORT:8000} {
 	# Health check: Caddy responde cuando PHP está vivo.
 	handle /healthz {

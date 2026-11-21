@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PdfCraft</title>
+    <!-- PdfCraft (github.com/storytold/pdfcraft, MIT OR Apache-2.0), compilado tal cual a WebAssembly: apps/pdfcraft-web.
+         Igual que su index.html (que genera trunk): un lienzo a pantalla completa. El worker de OCR y sus modelos van al lado. -->
+    <meta name="pdfcraft-ocr-worker" content="./worker-loader.js" />
+    <link rel="stylesheet" href="./pdfcraft.css" />
+    <script type="module" src="./boot.js"></script>
+  </head>
+  <body>
+    <canvas id="pdfcraft"></canvas>
+  </body>
+</html>

@@ -380,6 +380,7 @@ class DvcStudio extends EocStudio {
     return h("div", { className: "vs-overlay" + (s.closing ? " out" : ""), onMouseDown: (e: any) => { if (e.target === e.currentTarget && !s.busy) this.close(); } },
       h("section", { className: "vs-dialog eoc-dialog dvc-dialog" + (s.closing ? " out" : ""), role: "dialog", "aria-modal": "true", "aria-labelledby": "dvc-title" },
         h("header", { className: "vs-head" }, h("span", { className: "vs-head-icon" }, ic(c.icon)), h("div", { style: { minWidth: 0, flex: 1 } }, h("h2", { id: "dvc-title" }, h("span", { className: "eoc-tag" }, "DVC"), c.title), h("p", null, c.desc)),
+          outboxBtn(this, "DVC", "DVC"),
           h("button", { className: "vs-close", "aria-label": "Cerrar (Esc)", onClick: () => this.close(), disabled: s.busy }, ic("x", "small-icon"))),
         h("div", { className: "eoc-engines" }, h("span", { className: "eoc-engine on" }, "Go · referencia"), h("span", { className: "eoc-engine" + (py ? (py.available ? " on" : " off") : "") }, py ? (py.available ? `Python ${py.version}` : "Python · no detectado") : "Python · …"),
           h("span", { className: "eoc-engine on" }, "Rust · WASM"), h("span", { className: "eoc-engine on" }, "C · WASM"), h("span", { className: "eoc-engine on" }, "TypeScript")),

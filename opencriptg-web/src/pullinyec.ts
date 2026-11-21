@@ -118,6 +118,7 @@ class PullStudio extends EocStudio {
       h("section", { className: "vs-dialog eoc-dialog pi-dialog" + (s.closing ? " out" : ""), role: "dialog", "aria-modal": "true", "aria-labelledby": "pi-title" },
         h("header", { className: "vs-head" }, h("span", { className: "vs-head-icon" }, ic("spark")), h("div", { style: { minWidth: 0, flex: 1 } }, h("h2", { id: "pi-title" }, h("span", { className: "eoc-tag" }, "CEV"), "Pull inyec"),
           h("p", null, "Crea una variable a partir de un código generado: tira de una parte —el ", h("b", null, "nihi"), "— y la inyecta cifrada en la bóveda o como variable de proyecto.")),
+          outboxBtn(this, "Pull inyec", "Pull inyec"),
           h("button", { className: "vs-close", "aria-label": "Cerrar (Esc)", onClick: () => this.close(), disabled: s.busy }, ic("x", "small-icon"))),
         h("div", { className: "eoc-engines" }, h("span", { className: "eoc-engine on" }, "Go · extracción e inyección"), h("span", { className: "eoc-engine on" }, "AES-256-GCM + HKDF · bóveda"), h("span", { className: "eoc-engine on" }, "TypeScript · interfaz")),
         h("div", { className: "vs-body" }, this.renderSource(),

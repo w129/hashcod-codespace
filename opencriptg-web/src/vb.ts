@@ -83,6 +83,7 @@ class VbStudio extends EocStudio {
       h("section", { className: "vs-dialog eoc-dialog vb-dialog" + (s.closing ? " out" : ""), role: "dialog", "aria-modal": "true", "aria-labelledby": "vb-title" },
         h("header", { className: "vs-head" }, h("span", { className: "vs-head-icon" }, ic("layers")), h("div", { style: { minWidth: 0, flex: 1 } }, h("h2", { id: "vb-title" }, h("span", { className: "eoc-tag" }, "VB"), "Vertical breakdown"),
           h("p", null, "Descompone un código en 20 partes, añade a cada una su variable, las junta en una expresión algebraica convertida en code criptográfico y saca su derivada.")),
+          outboxBtn(this, "Vertical breakdown", "Vertical breakdown"),
           h("button", { className: "vs-close", "aria-label": "Cerrar (Esc)", onClick: () => this.close(), disabled: s.busy }, ic("x", "small-icon"))),
         h("div", { className: "eoc-engines" }, h("span", { className: "eoc-engine on" }, "Go · motor (big.Int)"),
           h("span", { className: "eoc-engine" + (v ? (v.available ? (v.verified ? " on" : " off") : " off") : "") }, p?.short ? "Python · no aplica" : v ? (v.available ? (v.verified ? `Python ${v.version} · coincide (${v.checked.length})` : "Python · difiere: " + (v.mismatch || []).join(", ")) : "Python · no detectado") : "Python · …"),

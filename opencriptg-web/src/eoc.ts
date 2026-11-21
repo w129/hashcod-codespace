@@ -242,6 +242,7 @@ class EocStudio extends React.Component {
     return h("div", { className: "vs-overlay" + (s.closing ? " out" : ""), onMouseDown: (e: any) => { if (e.target === e.currentTarget && !s.busy) this.close(); } },
       h("section", { className: "vs-dialog eoc-dialog" + (s.closing ? " out" : ""), role: "dialog", "aria-modal": "true", "aria-labelledby": "eoc-title" },
         h("header", { className: "vs-head" }, h("span", { className: "vs-head-icon" }, ic(c.icon)), h("div", { style: { minWidth: 0, flex: 1 } }, h("h2", { id: "eoc-title" }, h("span", { className: "eoc-tag" }, "EOC"), c.title), h("p", null, c.desc)),
+          outboxBtn(this, "EOC", "EOC"),
           h("button", { className: "vs-close", "aria-label": "Cerrar (Esc)", onClick: () => this.close(), disabled: s.busy }, ic("x", "small-icon"))),
         h("div", { className: "eoc-engines" }, h("span", { className: "eoc-engine on" }, "Go · motor"), h("span", { className: "eoc-engine" + (py ? (py.available ? " on" : " off") : "") }, py ? (py.available ? `Python ${py.version} · verificador` : "Python · no detectado") : "Python · …"), h("span", { className: "eoc-engine on" }, "TypeScript · interfaz")),
         h("div", { className: "vs-body" }, this.renderSource(),

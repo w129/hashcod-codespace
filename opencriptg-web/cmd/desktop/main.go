@@ -131,6 +131,7 @@ func (a *api) serve() http.Handler {
 		jsonOut(w, 200, map[string]any{"ok": true, "external": ext})
 	}))
 	a.registerDownloads(mux)
+	a.registerOutbox(mux)
 	a.registerExport(mux)
 	a.registerEOC(mux)
 	a.registerDVC(mux)

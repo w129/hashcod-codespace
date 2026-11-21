@@ -1621,26 +1621,49 @@ button.iad-tr:focus-visible{outline:2px solid #fff;outline-offset:1px}
 @media(max-width:760px){.cv-wrap{grid-template-columns:1fr}.cv-left{max-height:none}}
 @media(prefers-reduced-motion:reduce){.cv-res{animation:none}.cv-slice-bg{transition:none}}
 .cv-right>*,.cv-left>*,.cv-results>*,.cv-engines>*,.cv-queue>*{flex:none}
-/* Etiquetas → asignar a una cuenta (modo web, panel de administración) */
-.lb-assign-layer{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(4,5,6,.62);backdrop-filter:blur(3px);animation:lbFade .16s ease-out}
-.lb-assign{width:min(520px,100%);max-height:min(640px,calc(100vh - 32px));display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:16px;background:#101113;border:1px solid #2a2d33;box-shadow:0 24px 64px rgba(0,0,0,.55);animation:lbRise .2s cubic-bezier(.2,.8,.2,1)}
-.lb-assign-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.lb-assign-head div{display:flex;flex-direction:column;gap:3px;min-width:0}
-.lb-assign-head strong{font-size:15px;color:#f1f2f3}
-.lb-assign-head small{font-size:12px;color:#9aa0a8}
-.lb-assign-list{flex:1;min-height:180px;overflow:auto;display:flex;flex-direction:column;gap:4px;padding:2px;border-radius:12px;border:1px solid #1f2125;background:#0c0d0f}
-.lb-assign-row{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:10px;border:1px solid transparent;background:none;color:#e6e6e6;text-align:left;cursor:pointer;transition:background .12s,border-color .12s}
-.lb-assign-row:hover{background:#16171a}
-.lb-assign-row:focus-visible{outline:2px solid #6aa1ff;outline-offset:1px}
-.lb-assign-row.on{background:#17202e;border-color:#2f4e7c}
-.lb-assign-av{flex:none;width:30px;height:30px;border-radius:999px;display:grid;place-items:center;background:#1d1f23;border:1px solid #2c2e32;font-weight:600;font-size:13px;color:#cfd3d8}
-.lb-assign-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.lb-assign-t strong{font-size:13px;font-weight:600}
-.lb-assign-t small{font-size:11.5px;color:#8b9098}
-.lb-assign-foot{display:flex;align-items:center;gap:8px}
-.lb-assign-foot>span{flex:1;min-width:0;font-size:12.5px;color:#9aa0a8}
-.lb-assign-foot strong{color:#e8e9eb}
-@keyframes lbFade{from{opacity:0}}
-@keyframes lbRise{from{opacity:0;transform:translateY(8px) scale(.985)}}
-@media (prefers-reduced-motion:reduce){.lb-assign-layer,.lb-assign{animation:none}}
-@media (max-width:560px){.lb-assign-foot{flex-wrap:wrap}.lb-assign-foot>span{flex-basis:100%}}
+/* «Enviar a una cuenta» (outbox.ts): botón de la cabecera de cada herramienta y su diálogo (solo en el panel, modo web) */
+.ob-btn{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;margin-right:6px;border-radius:8px;border:1px solid #2c2e32;background:#141517;color:#e6e6e6;font:600 12px Inter,"Segoe UI",sans-serif;cursor:pointer;flex-shrink:0;transition:background .15s,border-color .15s}
+.ob-btn:hover{background:#1c1e21;border-color:#3a3d43}
+.ob-btn:focus-visible{outline:2px solid #6aa1ff;outline-offset:2px}
+.ob-layer{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:16px;background:rgba(4,5,6,.62);backdrop-filter:blur(3px);animation:obFade .16s ease-out}
+.ob-dialog{width:min(620px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;border-radius:16px;background:#101113;border:1px solid #2a2d33;box-shadow:0 24px 64px rgba(0,0,0,.55);animation:obRise .2s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+.ob-head{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid #1f2125}
+.ob-head>div{flex:1;min-width:0}
+.ob-head h2{margin:0;font-size:15px;color:#f1f2f3}
+.ob-head p{margin:2px 0 0;font-size:12px;color:#9aa0a8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ob-body{flex:1;min-height:0;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:14px}
+.ob-sec{display:flex;flex-direction:column;gap:8px}
+.ob-sec-h{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:#e8e9eb}
+.ob-sec-h small{font-weight:400;color:#8b9098}
+.ob-src,.ob-tools{display:flex;gap:8px;align-items:center}
+.ob-tools .vs-search{flex:1}
+.ob-chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:999px;border:1px solid #2c2e32;background:#141517;color:#cfd3d8;font:500 12px Inter,"Segoe UI",sans-serif;cursor:pointer;white-space:nowrap}
+.ob-chip.on{background:#17202e;border-color:#2f4e7c;color:#e8eefb}
+.ob-list{max-height:220px;overflow:auto;display:flex;flex-direction:column;gap:3px;padding:3px;border-radius:12px;border:1px solid #1f2125;background:#0c0d0f}
+.ob-list.short{max-height:180px}
+.ob-row,.ob-current{display:flex;align-items:center;gap:10px;width:100%;padding:7px 9px;border-radius:10px;border:1px solid transparent;background:none;color:#e6e6e6;text-align:left;cursor:pointer;transition:background .12s,border-color .12s}
+.ob-current{cursor:default;border-color:#2f4e7c;background:#17202e}
+.ob-row:hover{background:#16171a}
+.ob-row:disabled{opacity:.45;cursor:not-allowed}
+.ob-row:focus-visible{outline:2px solid #6aa1ff;outline-offset:1px}
+.ob-row.on{background:#17202e;border-color:#2f4e7c}
+.ob-ico,.ob-av{flex:none;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:#1d1f23;border:1px solid #2c2e32;font:700 9.5px "Cascadia Code",Consolas,monospace;color:#cfd3d8;letter-spacing:.02em}
+.ob-av{border-radius:999px;font:600 13px Inter,sans-serif}
+.ob-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ob-t strong{font-size:13px;font-weight:600}
+.ob-t small{font-size:11.5px;color:#8b9098}
+.ob-note{width:100%;resize:vertical;min-height:52px;padding:9px 11px;border-radius:10px;border:1px solid #2a2d33;background:#0c0d0f;color:#e8e9eb;font:13px/1.45 Inter,"Segoe UI",sans-serif}
+.ob-note:focus{outline:none;border-color:#3d6bd6;box-shadow:0 0 0 3px rgba(61,107,214,.18)}
+.ob-foot{display:flex;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid #1f2125}
+.ob-foot>span{flex:1;min-width:0;font-size:12.5px;color:#9aa0a8}
+.ob-foot b{color:#e8e9eb;font-weight:600}
+.ob-done{display:flex;flex-direction:column;align-items:center;gap:8px;padding:26px 10px 18px;text-align:center;color:#9aa0a8;font-size:13px}
+.ob-done strong{color:#f1f2f3;font-size:16px}
+.ob-done b{color:#e8e9eb}
+.ob-done-ic{width:46px;height:46px;border-radius:999px;display:grid;place-items:center;background:rgba(52,199,123,.14);color:#4ad08f;animation:obPop .35s cubic-bezier(.2,.9,.3,1.3)}
+.ob-done-act{display:flex;gap:8px;margin-top:8px}
+@keyframes obFade{from{opacity:0}}
+@keyframes obRise{from{opacity:0;transform:translateY(8px) scale(.985)}}
+@keyframes obPop{from{transform:scale(.5);opacity:0}}
+@media (prefers-reduced-motion:reduce){.ob-layer,.ob-dialog,.ob-done-ic{animation:none}}
+@media (max-width:620px){.ob-btn span{display:none}.ob-btn{padding:0 8px}.ob-foot{flex-wrap:wrap}.ob-foot>span{flex-basis:100%}}

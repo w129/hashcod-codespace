@@ -59,6 +59,19 @@ Los archivos que empiezan por punto (`.env`, `.gitignore`) se ven en el explorad
 - Para volver a compilarla (requiere Node y `pip install jupyterlab==4.5.7`), en una copia de la carpeta:
   `npm install && npm run build`, y copiar `labextension/` de vuelta.
 
+## Skill Box Editor — skills en cajas (Other)
+
+La herramienta **Skill Box Editor** aparece con el icono de llaves vectoriales suministrado por el dueño.
+Cada caja contiene un editor de texto y un pie de controles inspirado en Kokonut UI: `+` para importar
+archivos o plantillas, **Style** para organizar grupos y **Low / Medium / High** para documentar
+la intensidad de la skill. Escribe `/style nombre` para crear o elegir un grupo y `/keep`
+para guardar la caja como archivo Markdown bajo `Skills/<grupo>/*.md` en el explorador
+izquierdo de Jupyter MFA. Se usa el Contents API propio de Jupyter (también para cuentas
+sincronizadas), no una descarga simulada ni almacenamiento `localStorage`.
+
+Detalle de uso, seguridad, pruebas y diferencias respecto al componente de referencia:
+[docs/JUPYTER_SKILL_BOX.md](JUPYTER_SKILL_BOX.md).
+
 ## Límites
 
 - En la web, el explorador de archivos, los editores y los checkpoints guardan en el espacio privado de la cuenta activa. El almacenamiento usa el PostgreSQL compartido y cifra el contenido con la clave de datos de la plataforma. Las pestañas de una cuenta anterior deben recargarse después de cambiar de sesión.

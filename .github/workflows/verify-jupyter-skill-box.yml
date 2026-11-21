@@ -1,0 +1,42 @@
+name: Verify Jupyter Skill Box Editor
+
+on:
+  pull_request:
+    paths:
+      - 'jupyter-lite/extensions/hashcod-formats/src/skill-box.ts'
+      - 'jupyter-lite/extensions/hashcod-formats/src/prompt-library.ts'
+      - 'jupyter-lite/extensions/hashcod-formats/src/index.ts'
+      - 'jupyter-lite/extensions/hashcod-formats/style/index.js'
+      - 'jupyter-lite/extensions/hashcod-formats/style/skill-box.css'
+      - 'jupyter-lite/extensions/hashcod-formats/style/prompt-library.css'
+      - 'jupyter-lite/extensions/hashcod-formats/package.json'
+      - 'tests/e2e/test_jupyter_skill_box_contract.cjs'
+      - 'tests/e2e/test_jupyter_prompt_library_contract.cjs'
+      - '.github/workflows/verify-jupyter-skill-box.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'jupyter-lite/extensions/hashcod-formats/src/skill-box.ts'
+      - 'jupyter-lite/extensions/hashcod-formats/src/prompt-library.ts'
+      - 'tests/e2e/test_jupyter_skill_box_contract.cjs'
+      - 'tests/e2e/test_jupyter_prompt_library_contract.cjs'
+      - '.github/workflows/verify-jupyter-skill-box.yml'
+jobs:
+  typecheck-and-contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check source integration and safeguards
+        run: |
+          node tests/e2e/test_jupyter_skill_box_contract.cjs
+          node tests/e2e/test_jupyter_prompt_library_contract.cjs
+      - name: Install the same dependencies used by the Railway Dockerfile
+        working-directory: jupyter-lite/extensions/hashcod-formats
+        run: npm install --no-audit --no-fund
+      - name: Check real JupyterLab TypeScript types
+        working-directory: jupyter-lite/extensions/hashcod-formats
+        run: npx --no-install tsc -p tsconfig.json --noEmit

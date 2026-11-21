@@ -1,0 +1,216 @@
+/* Skill Box Editor — Kokonut UI prompt composition adapted to the Jupyter MFA workspace.
+ * Scoped styling; no global changes to JupyterLab, other tools, or its launcher. */
+.sb-panel{
+  --sb-bg:#151515;--sb-surface:#202020;--sb-outer:#292929;--sb-line:#383838;
+  --sb-ink:#f5f5f5;--sb-muted:#9b9b9b;--sb-accent:#f08b35;
+  box-sizing:border-box; min-height:0; height:100%; overflow:auto; padding:24px clamp(12px,4vw,36px);
+  background:var(--sb-bg);color:var(--sb-ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+.sb-panel *{box-sizing:border-box}
+.sb-panel button,.sb-panel input,.sb-panel textarea,.sb-panel select{
+  font:inherit;color:inherit;
+}
+.sb-panel button{cursor:pointer}
+.sb-panel button:disabled{opacity:.45;cursor:not-allowed}
+.sb-panel :is(button,input,textarea,summary,select):focus-visible{
+  outline:2px solid var(--sb-accent);outline-offset:3px;
+}
+.sb-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+  max-width:960px;margin:0 auto 28px}
+.sb-brand{display:flex;align-items:center;gap:13px;min-width:0}
+.sb-emblem{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;
+  background:#2d2d2b;color:#f6f6f6;border:1px solid #414141}
+.sb-brand h1{margin:0;font-size:19px;font-weight:650;letter-spacing:-.04em;line-height:1.25}
+.sb-brand p{margin:3px 0 0;font-size:12px;color:var(--sb-muted)}
+.sb-top-meta{display:flex;gap:8px;align-items:center}
+.sb-kicker,.sb-ext{padding:5px 9px;border-radius:9px;background:#262626;border:1px solid #343434;
+  font-size:11px;color:#bdbdbd;white-space:nowrap}
+.sb-ext{color:var(--sb-accent);font-weight:700}
+.sb-heading{max-width:780px;margin:0 auto 17px;display:flex;align-items:end;justify-content:space-between;gap:16px}
+.sb-heading h2{margin:0;font-size:16px;line-height:1.3}
+.sb-heading p{margin:3px 0 0;color:var(--sb-muted);font-size:12px}
+.sb-new{flex:none;border:1px solid #505050;background:#232323;border-radius:999px;padding:8px 14px}
+.sb-new:hover{background:#303030}
+.sb-stack{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.sb-card{position:relative;border:1px solid #393939;border-radius:21px;background:var(--sb-outer);padding:4px;
+  box-shadow:0 12px 34px #0003,0 2px 8px #0004}
+.sb-card-head{display:flex;align-items:center;gap:10px;padding:8px 11px 11px}
+.sb-title{min-width:0;flex:1;font-size:13px!important;font-weight:580!important;border:0!important;
+  outline-offset:1px;background:transparent!important;padding:4px 2px!important;box-shadow:none!important}
+.sb-card-kind{font-size:10px;letter-spacing:.08em;color:#aaa}
+.sb-close{border:0;background:transparent;color:#999!important;border-radius:8px;width:28px;height:27px;font-size:19px!important}
+.sb-close:hover{background:#454545;color:#fff!important}
+.sb-prompt{position:relative;border:1px solid #404040;border-bottom:0;border-radius:17px 17px 0 0;
+  background:var(--sb-surface);padding:9px 12px 4px}
+.sb-textarea{display:block;width:100%;min-height:128px;max-height:360px;overflow:auto;resize:vertical;
+  border:0!important;box-shadow:none!important;outline:none!important;background:transparent!important;
+  color:#f5f5f5!important;padding:8px 3px!important;font:14px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif!important;
+  caret-color:#fb923c;overflow-wrap:anywhere}
+.sb-textarea::placeholder{color:#777}
+.sb-textarea:focus-visible{outline:none!important}
+.sb-chips{display:flex;flex-wrap:wrap;gap:6px}
+.sb-chip{padding:4px 8px;font-size:11px;border-radius:8px;background:#343434;color:#e6e6e6;border:1px solid #505050;
+  max-width:100%;overflow-wrap:anywhere}
+.sb-status{min-height:18px;color:#a4a4a4;font-size:11px;margin:2px 3px 4px;overflow-wrap:anywhere}
+.sb-status[data-error=true],.sb-global-status[data-error=true]{color:#ffae94}
+.sb-actions{position:relative;display:flex;align-items:center;gap:5px;padding:8px 9px 9px;
+  border:1px solid #404040;border-top:0;border-radius:0 0 17px 17px;background:var(--sb-surface)}
+.sb-menu{position:relative;min-width:0}
+.sb-menu>summary{list-style:none;display:flex;align-items:center;gap:7px;min-height:34px;
+  border-radius:999px;padding:0 10px;cursor:pointer;color:#d7d7d7;font-size:12px;white-space:nowrap;
+  transition:background .15s ease}
+.sb-menu>summary::-webkit-details-marker{display:none}
+.sb-menu>summary:hover,.sb-menu[open]>summary{background:#343434;color:#fff}
+.sb-menu.sb-plus>summary{width:38px;height:38px;min-height:38px;justify-content:center;
+  border:1px solid #494949;padding:0;background:#222}
+.sb-menu.sb-plus>summary:hover{background:#393939}
+.sb-menu.sb-plus svg{width:17px;height:17px;display:block}
+.sb-style-icon{color:#d6785d;font-size:17px;line-height:1}
+.sb-strength svg{width:17px;height:16px;flex:none}
+.sb-chevron{font-size:15px;color:#888;line-height:1}
+.sb-action-spacer{flex:1}
+.sb-send{display:grid;place-items:center;width:37px;height:37px;flex:none;
+  border:0;border-radius:50%;background:#f2f2f2;color:#1d1d1d!important}
+.sb-send svg{width:18px;height:18px}
+.sb-send:hover{background:#dedede}
+.sb-saving .sb-send{opacity:.5;pointer-events:none}
+.sb-popup{position:absolute;z-index:40;left:0;bottom:calc(100% + 9px);min-width:235px;
+  max-width:min(320px,85vw);padding:6px;background:#262626;color:#f1f1f1;
+  border:1px solid #444;border-radius:13px;box-shadow:0 15px 42px #0009}
+.sb-strength .sb-popup{min-width:175px}
+.sb-popup-title{padding:4px 9px 7px;color:#aaa;font-size:10px;font-weight:650;letter-spacing:.08em}
+.sb-option{display:block;width:100%;border:0;text-align:left;padding:9px 10px;border-radius:8px;
+  background:transparent;color:#f0f0f0!important;font-size:12px!important;white-space:normal}
+.sb-option:hover,.sb-option:focus{background:#373737}
+.sb-create-row{display:grid;gap:6px;padding:7px 3px 2px;border-top:1px solid #424242;margin-top:4px}
+.sb-create-row input,.sb-import-select{min-width:0;width:100%;border:1px solid #4b4b4b!important;
+  border-radius:8px;padding:9px;background:#191919!important;color:#f6f6f6!important}
+.sb-create-row .sb-create{color:#f6b375!important}
+.sb-group-list{max-height:175px;overflow-y:auto}
+.sb-commands{position:absolute;z-index:30;bottom:100%;left:0;right:0;background:#282828;
+  border:1px solid #414141;border-radius:12px;padding:5px;box-shadow:0 10px 30px #0008}
+.sb-commands[hidden],.sb-hidden{display:none!important}
+.sb-command{width:100%;display:block;text-align:left;border:0;border-radius:8px;padding:8px;
+  background:transparent;color:#dedede!important;font-size:12px!important}
+.sb-command:hover{background:#3b3b3b}
+.sb-import-panel{display:grid;gap:8px;padding:12px;background:#303030;border:1px solid #4a4a4a;border-radius:10px;
+  color:#e1e1e1;font-size:12px}
+.sb-import-panel>span{color:#bdbdbd}
+.sb-import-panel .sb-option{border:1px solid #555}
+.sb-global-status{max-width:780px;margin:13px auto 0;min-height:18px;color:#a5d49d;font-size:12px}
+.sb-foot{max-width:780px;margin:16px auto;display:flex;flex-direction:column;gap:2px;color:#969696;font-size:11px}
+.sb-location{color:#f0a86c;overflow-wrap:anywhere}
+@media(max-width:640px){
+  .sb-panel{padding:12px 10px}
+  .sb-top{margin-bottom:18px}
+  .sb-brand h1{font-size:17px}
+  .sb-kicker{display:none}
+  .sb-heading{align-items:center;gap:8px}
+  .sb-heading p{font-size:11px}
+  .sb-new{padding:7px 10px;font-size:12px!important}
+  .sb-card{border-radius:17px}
+  .sb-card-head{padding:7px 8px}
+  .sb-prompt{padding:7px 9px 3px}
+  .sb-textarea{font-size:16px!important;min-height:145px}
+  .sb-actions{padding:8px 6px;gap:3px}
+  .sb-menu>summary{gap:4px;padding:0 6px;font-size:11px}
+  .sb-menu.sb-plus>summary{width:35px;height:35px;min-height:35px}
+  .sb-popup{max-width:min(300px,80vw)}
+  .sb-strength .sb-popup{left:auto;right:0}
+  .sb-send{height:35px;width:35px}
+}
+@media(prefers-reduced-motion:reduce){.sb-panel *{transition:none!important}}
+
+
+/* Kokonut UI AI_Prompt v2 source-faithful overrides.
+   Source classes: max-w-lg; rounded-[22px] bg-white/[.04] p-1;
+   inner rounded-[18px] dark:bg-zinc-900 dark:ring-white/10;
+   px-4 textarea, 32px ghost buttons, 32px white send button.
+   Skill title replaces the optional promo bar; it is editable metadata. */
+.sb-panel{
+  background:var(--jp-layout-color1,#18181b);
+  padding:16px 12px;
+}
+.sb-panel .sb-stack{
+  width:100%;max-width:512px;margin:8px auto 0;gap:16px;
+}
+.sb-panel .sb-card{
+  position:relative;
+  border:0;border-radius:22px;padding:4px;
+  background:rgba(255,255,255,.04);
+  box-shadow:none;
+}
+.sb-panel .sb-card:focus-within{z-index:50}
+.sb-panel .sb-card-head{
+  padding:4px 9px;min-height:36px;
+  background:transparent;border:0;
+}
+.sb-panel .sb-title{
+  padding:4px 3px!important;color:#d4d4d8;
+  font-size:12px!important;font-weight:500!important;
+}
+.sb-panel .sb-prompt{
+  position:relative;overflow:visible;
+  margin:0;padding:6px 12px 0;
+  border:1px solid rgba(255,255,255,.10);
+  border-bottom:0;
+  border-radius:18px 18px 0 0;background:#18181b;
+}
+.sb-panel .sb-textarea{
+  min-height:56px;max-height:280px;resize:none;
+  padding:10px 4px 4px!important;
+  font-size:15px!important;font-weight:400!important;
+  line-height:1.6!important;background:transparent!important;
+  caret-color:#fb923c;
+}
+.sb-panel .sb-textarea::placeholder{color:#78787c}
+.sb-panel .sb-actions{
+  display:flex;align-items:center;gap:4px;min-height:50px;
+  margin:0;padding:4px 9px 9px;
+  border:1px solid rgba(255,255,255,.10);
+  border-top:0;border-radius:0 0 18px 18px;
+  background:#18181b;
+}
+.sb-panel .sb-menu>summary{
+  display:flex;align-items:center;gap:6px;
+  min-height:32px;height:32px;padding:0 10px;
+  border:0;border-radius:999px;
+  font-size:12px;color:rgba(255,255,255,.70);
+  background:transparent;
+}
+.sb-panel .sb-menu>summary:hover,.sb-panel .sb-menu[open]>summary{
+  background:rgba(255,255,255,.10);color:#fff;
+}
+.sb-panel .sb-menu.sb-plus>summary{
+  width:32px;height:32px;min-height:32px;
+  display:grid;place-items:center;padding:0;
+  border:1px solid rgba(255,255,255,.15);border-radius:50%;
+  background:transparent;color:rgba(255,255,255,.60);
+}
+.sb-panel .sb-menu.sb-plus>summary:hover{background:rgba(255,255,255,.10);color:#fff}
+.sb-panel .sb-menu.sb-plus svg{width:16px;height:16px}
+.sb-panel .sb-style-icon{font-size:14px;color:#d57156}
+.sb-panel .sb-send{
+  width:32px;height:32px;flex:none;
+  border:0;border-radius:50%;
+  color:#18181b!important;background:#fff;
+  box-shadow:none;
+}
+.sb-panel .sb-send:hover{background:rgba(255,255,255,.85)}
+.sb-panel .sb-send svg{width:16px;height:16px}
+.sb-panel .sb-status{margin:1px 4px 2px;min-height:0;font-size:11px}
+.sb-panel .sb-status:empty{display:none}
+.sb-panel .sb-popup{
+  padding:4px;border-radius:12px;
+  background:#18181b;border:1px solid rgba(255,255,255,.10);
+  box-shadow:0 8px 24px -8px #0009;
+}
+.sb-panel .sb-popup-title{font-size:11px;color:#a1a1aa}
+.sb-panel .sb-option{min-height:36px;font-size:12px!important}
+.sb-panel .sb-option:hover{background:rgba(255,255,255,.10)}
+@media(max-width:640px){
+  .sb-panel .sb-stack{max-width:512px;margin:8px auto 0}
+  .sb-panel .sb-textarea{font-size:16px!important}
+  .sb-panel .sb-actions{padding:4px 7px 8px}
+  .sb-panel .sb-menu>summary{font-size:12px;padding:0 7px}
+}

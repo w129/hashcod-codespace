@@ -134,24 +134,6 @@ if [ -x /usr/local/bin/opencriptg-server ]; then
   ) >/tmp/l8-opencriptg.log 2>&1 &
   echo "[l8] opencriptg on 127.0.0.1:8090 (/admin/opencriptg/)"
 fi
-# SignuDoc (docs/SIGNUDOC.md): la app de firma electrónica tal cual (servidor autónomo de Next.js con su Node 24), solo en 127.0.0.1:3100.
-# Caddy la sirve en su propio dominio (SIGNUDOC_HOST, por defecto firmar.hashcodcodespace.dev). Su base de datos «signudoc» va en el
-# PostgreSQL de la plataforma y sus documentos en Supabase Storage; scripts/signudoc-env.php calcula todo. SIGNUDOC=off la apaga.
-if [ -s /opt/signudoc/server.js ] && [ -x /opt/node24/bin/node ] && [ "${SIGNUDOC:-on}" != "off" ]; then
-  if [ "$(id -u)" = "0" ]; then sd_run="gosu l8user"; else sd_run=""; fi
-  (
-    while true; do
-      if sd_env="$(php /var/www/html/scripts/signudoc-env.php)"; then
-        ( eval "$sd_env"; cd /opt/signudoc && $sd_run /opt/node24/bin/node db/migrate.mjs && exec $sd_run env PATH="/opt/node24/bin:$PATH" /opt/node24/bin/node server.js )
-        echo "[l8] signudoc exited ($?); restarting in 10s"
-      else
-        echo "[l8] signudoc not started (see the reason above); retrying in 60s"; sleep 50
-      fi
-      sleep 10
-    done
-  ) >/tmp/l8-signudoc.log 2>&1 &
-  echo "[l8] signudoc on 127.0.0.1:3100 (${SIGNUDOC_HOST:-firmar.hashcodcodespace.dev})"
-fi
 
 # El backend PHP es obligatorio. Arráncalo siempre antes del proceso principal,
 # independientemente de cómo el PaaS reemplace el CMD de una imagen preconstruida.

@@ -1667,3 +1667,7 @@ button.iad-tr:focus-visible{outline:2px solid #fff;outline-offset:1px}
 @keyframes obPop{from{transform:scale(.5);opacity:0}}
 @media (prefers-reduced-motion:reduce){.ob-layer,.ob-dialog,.ob-done-ic{animation:none}}
 @media (max-width:620px){.ob-btn span{display:none}.ob-btn{padding:0 8px}.ob-foot{flex-wrap:wrap}.ob-foot>span{flex-basis:100%}}
+.ob-prog{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;font-size:12px;color:#9aa0a8}
+.ob-prog-bar{display:block;height:5px;border-radius:999px;background:#1d1f22;overflow:hidden}
+.ob-prog-bar i{display:block;height:100%;border-radius:inherit;background:#e8e9eb;transition:width .25s ease}
+@media (prefers-reduced-motion:reduce){.ob-prog-bar i{transition:none}}

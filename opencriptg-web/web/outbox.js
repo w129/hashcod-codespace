@@ -4,7 +4,7 @@
 //   1. qué se envía: el resultado actual de la herramienta (si lo ofrece con outboxCurrent()), su último resultado guardado o cualquier
 //      resultado del laboratorio (/api/outbox list, solo carpetas de resultados);
 //   2. a qué cuenta (GET /api/admin/accounts de la plataforma, mismo origen y con la sesión del administrador);
-//   3. un mensaje opcional. El archivo va a POST /api/admin/inbox-send y llega SOLO al buzón de esa cuenta.
+//   3. un mensaje opcional. El archivo va a POST /api/admin/inbox-send por trozos de 4 MB (sin tamaño máximo) y llega SOLO al buzón de esa cuenta.
 // Últimos resultados guardados (revealSavedFile y exportFlow los anotan): sirven para proponer «lo que acabas de hacer».
 let ocgOutputs = [];
 function ocgNoteOutput(p) {
@@ -17,12 +17,36 @@ function ocgNoteOutput(p) {
 // pestaña de la herramienta → nombre de la herramienta en /api/outbox (para filtrar y proponer su último resultado)
 const OB_TAG_TOOL = { CONV: "Convertidor", MD: "Documentos", LBL: "Etiquetas", SCAN: "Etiquetas", REC: "Reuniones", XLS: "Registros", LOTE: "Generador por lotes", NOTAS: "Exportado", HIST: "Exportado", QR: "Exportado", DB: "Exportado" };
 function obSize(n) { return n < 1024 ? n + " B" : n < 1048576 ? (n / 1024).toFixed(n < 10240 ? 1 : 0) + " KB" : (n / 1048576).toFixed(1) + " MB"; }
-function obB64(text) { const b = new TextEncoder().encode(text); let s = ""; for (let i = 0; i < b.length; i += 0x8000)
+function obB64Bytes(b) { let s = ""; for (let i = 0; i < b.length; i += 0x8000)
     s += String.fromCharCode.apply(null, Array.from(b.subarray(i, i + 0x8000))); return btoa(s); }
+function obB64Len(d) { return Math.floor(d.length * 3 / 4) - (d.endsWith("==") ? 2 : d.endsWith("=") ? 1 : 0); }
+async function obPost(body) {
+    for (let attempt = 0;; attempt++) {
+        let res;
+        try {
+            res = await fetch("/api/admin/inbox-send", { method: "POST", credentials: "same-origin", cache: "no-store", headers: { "Content-Type": "application/json", "X-Requested-With": "XMLHttpRequest" }, body: JSON.stringify(body) });
+        }
+        catch (e) {
+            if (attempt < 2) {
+                await new Promise(r => setTimeout(r, 1200 * (attempt + 1)));
+                continue;
+            }
+            throw new Error("Se cortó la conexión con la plataforma");
+        }
+        const d = await res.json().catch(() => ({}));
+        if (res.ok && d.ok)
+            return d;
+        if (res.status >= 500 && attempt < 2) {
+            await new Promise(r => setTimeout(r, 1200 * (attempt + 1)));
+            continue;
+        }
+        throw new Error(d.error || `No se pudo enviar (HTTP ${res.status}).`);
+    }
+}
 class OutboxDialog extends React.Component {
     constructor() {
         super(...arguments);
-        this.state = { files: null, accounts: null, err: "", src: "", path: "", q: "", only: true, accQ: "", acc: null, note: "", sending: false, done: null };
+        this.state = { files: null, accounts: null, err: "", src: "", path: "", q: "", only: true, accQ: "", acc: null, note: "", sending: false, done: null, sent: 0, total: 0 };
         this.onKey = (e) => { if (e.key === "Escape") {
             e.ocgHandled = true;
             e.stopImmediatePropagation();
@@ -52,29 +76,44 @@ class OutboxDialog extends React.Component {
         }).catch((e) => this.setState({ accounts: [], err: (e === null || e === void 0 ? void 0 : e.message) || "Error" }));
     }
     componentWillUnmount() { window.removeEventListener("keydown", this.onKey, true); }
+    // Envío por trozos: comenzar (la plataforma comprueba la cuenta) → trozos de 4 MB en orden → terminar. Sin tamaño máximo.
     async send() {
         var _a, _b;
         const s = this.state, cur = this.props.current;
         if (!s.acc || s.sending)
             return;
-        this.setState({ sending: true, err: "" });
+        this.setState({ sending: true, err: "", sent: 0, total: 0 });
         try {
-            let item;
+            let meta, read;
             if (s.src === "current" && cur) {
-                item = { kind: cur.kind || "file", tool: this.props.tool || this.props.title, title: cur.title || cur.name, ref: cur.ref || "", file: { name: cur.name, data: cur.data || obB64(cur.text || "") } };
+                const bytes = cur.data ? Uint8Array.from(atob(cur.data), c => c.charCodeAt(0)) : new TextEncoder().encode(cur.text || "");
+                meta = { kind: cur.kind || "file", tool: this.props.tool || this.props.title, title: cur.title || cur.name, ref: cur.ref || "", name: cur.name, size: bytes.length };
+                read = async (off) => { const part = bytes.subarray(off, off + 4194304); return { data: obB64Bytes(part), len: part.length }; };
             }
             else {
                 const f = (s.files || []).find((x) => x.path === s.path);
                 if (!f)
                     throw new Error("Elige qué enviar");
-                const r = await api("/api/outbox", "POST", { action: "read", path: f.path });
-                item = { kind: f.tool === "Etiquetas" && /\.svg$/i.test(f.name) ? "label" : "file", tool: f.tool || this.props.tool || "OpencriptG", title: f.name, file: { name: r.name, data: r.data } };
+                meta = { kind: f.tool === "Etiquetas" && /\.svg$/i.test(f.name) ? "label" : "file", tool: f.tool || this.props.tool || "OpencriptG", title: f.name, name: f.name, size: f.size };
+                read = async (off) => { const r = await api("/api/outbox", "POST", { action: "read", path: f.path, offset: off }); meta.size = r.size; return { data: r.data, len: obB64Len(r.data) }; };
             }
-            item.note = s.note.trim();
-            const res = await fetch("/api/admin/inbox-send", { method: "POST", credentials: "same-origin", cache: "no-store", headers: { "Content-Type": "application/json", "X-Requested-With": "XMLHttpRequest" }, body: JSON.stringify({ id: s.acc.id, email: s.acc.email, item }) });
-            const d = await res.json().catch(() => ({}));
-            if (!res.ok || !d.ok)
-                throw new Error(d.error || `No se pudo enviar (HTTP ${res.status}).`);
+            meta.note = s.note.trim();
+            const first = await read(0);
+            const b = await obPost({ action: "begin", id: s.acc.id, email: s.acc.email, item: meta });
+            this.setState({ total: meta.size });
+            let off = 0, n = 0, part = first;
+            while (true) {
+                if (part.len === 0)
+                    break;
+                await obPost({ action: "chunk", upload: b.upload, n, data: part.data });
+                off += part.len;
+                n++;
+                this.setState({ sent: off });
+                if (off >= meta.size)
+                    break;
+                part = await read(off);
+            }
+            const d = await obPost({ action: "finish", upload: b.upload });
             this.setState({ sending: false, done: { name: d.name, email: s.acc.email } });
             (_b = (_a = this.props.host) === null || _a === void 0 ? void 0 : _a.toast) === null || _b === void 0 ? void 0 : _b.call(_a, "ok", `${d.name} enviado al buzón de ${s.acc.email}`);
         }
@@ -90,8 +129,8 @@ class OutboxDialog extends React.Component {
         const list = s.files.filter((f) => (!s.only || !this.props.tool || f.tool === this.props.tool) && (!q || f.name.toLowerCase().includes(q) || (f.tool || "").toLowerCase().includes(q))).slice(0, 120);
         if (!list.length)
             return h("div", { className: "vs-noresult" }, ic("file"), h("strong", null, s.files.length ? "Sin resultados" : "Aún no hay resultados guardados"), h("span", null, s.files.length ? (s.only ? "Quita el filtro de esta herramienta para ver todo el laboratorio." : "Prueba con otra parte del nombre.") : "Guarda o exporta algo en cualquier herramienta y aparecerá aquí."));
-        return list.map((f) => h("button", { key: f.path, type: "button", role: "option", "aria-selected": s.src === "file" && s.path === f.path, disabled: f.tooBig,
-            className: "ob-row" + (s.src === "file" && s.path === f.path ? " on" : ""), onClick: () => this.setState({ src: "file", path: f.path, err: "" }), title: f.tooBig ? "Pasa de 6 MB" : f.path }, h("span", { className: "ob-ico", "aria-hidden": "true" }, (f.name.split(".").pop() || "?").slice(0, 4).toUpperCase()), h("span", { className: "ob-t" }, h("strong", { className: "truncate" }, f.name), h("small", { className: "truncate" }, `${f.tool || "Laboratorio"} · ${obSize(f.size)} · ${relTime(new Date(f.mtime * 1000).toISOString())}${f.tooBig ? " · demasiado grande" : ""}`)), s.src === "file" && s.path === f.path ? ic("check", "small-icon") : null));
+        return list.map((f) => h("button", { key: f.path, type: "button", role: "option", "aria-selected": s.src === "file" && s.path === f.path,
+            className: "ob-row" + (s.src === "file" && s.path === f.path ? " on" : ""), onClick: () => this.setState({ src: "file", path: f.path, err: "" }), title: f.path }, h("span", { className: "ob-ico", "aria-hidden": "true" }, (f.name.split(".").pop() || "?").slice(0, 4).toUpperCase()), h("span", { className: "ob-t" }, h("strong", { className: "truncate" }, f.name), h("small", { className: "truncate" }, `${f.tool || "Laboratorio"} · ${obSize(f.size)} · ${relTime(new Date(f.mtime * 1000).toISOString())}`)), s.src === "file" && s.path === f.path ? ic("check", "small-icon") : null));
     }
     accList() {
         const s = this.state;
@@ -122,7 +161,8 @@ class OutboxDialog extends React.Component {
                 s.err ? h("div", { className: "lb-err", role: "alert", key: "e" }, ic("info", "small-icon"), s.err) : null
             ];
         return ReactDOM.createPortal(h("div", { className: "ob-layer", onMouseDown: (e) => { if (e.target === e.currentTarget)
-                close(); } }, h("div", { className: "ob-dialog", role: "dialog", "aria-modal": "true", "aria-labelledby": "ob-title" }, h("header", { className: "ob-head" }, h("span", { className: "vs-head-icon" }, ic("send")), h("div", null, h("h2", { id: "ob-title" }, "Enviar a una cuenta"), h("p", null, `${this.props.title} · llega solo al buzón de la cuenta que elijas`)), h("button", { className: "vs-close", "aria-label": "Cerrar (Esc)", onClick: close, disabled: s.sending }, ic("x", "small-icon"))), h("div", { className: "ob-body" }, body), s.done ? null : h("footer", { className: "ob-foot" }, h("span", { className: "truncate" }, picked && s.acc ? [h("b", { key: "f" }, picked), " → ", h("b", { key: "a" }, s.acc.email)] : picked ? "Elige la cuenta" : "Elige qué enviar"), h("button", { className: "vs-btn", onClick: close, disabled: s.sending }, "Cancelar"), h("button", { className: "vs-btn vs-primary", disabled: !s.acc || !picked || s.sending, onClick: () => void this.send() }, s.sending ? h("span", { className: "vs-spin dark" }) : ic("send", "small-icon"), "Enviar al buzón")))), document.body);
+                close(); } }, h("div", { className: "ob-dialog", role: "dialog", "aria-modal": "true", "aria-labelledby": "ob-title" }, h("header", { className: "ob-head" }, h("span", { className: "vs-head-icon" }, ic("send")), h("div", null, h("h2", { id: "ob-title" }, "Enviar a una cuenta"), h("p", null, `${this.props.title} · llega solo al buzón de la cuenta que elijas`)), h("button", { className: "vs-close", "aria-label": "Cerrar (Esc)", onClick: close, disabled: s.sending }, ic("x", "small-icon"))), h("div", { className: "ob-body" }, body), s.done ? null : h("footer", { className: "ob-foot" }, s.sending && s.total ? h("span", { className: "ob-prog", role: "progressbar", "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": Math.round(s.sent / s.total * 100), "aria-label": "Progreso del envío" }, h("span", { className: "ob-prog-bar" }, h("i", { style: { width: Math.max(2, Math.round(s.sent / s.total * 100)) + "%" } })), `Enviando ${obSize(s.sent)} de ${obSize(s.total)}`)
+            : h("span", { className: "truncate" }, picked && s.acc ? [h("b", { key: "f" }, picked), " → ", h("b", { key: "a" }, s.acc.email)] : picked ? "Elige la cuenta" : "Elige qué enviar"), h("button", { className: "vs-btn", onClick: close, disabled: s.sending }, "Cancelar"), h("button", { className: "vs-btn vs-primary", disabled: !s.acc || !picked || s.sending, onClick: () => void this.send() }, s.sending ? h("span", { className: "vs-spin dark" }) : ic("send", "small-icon"), "Enviar al buzón")))), document.body);
     }
 }
 class OutboxButton extends React.Component {

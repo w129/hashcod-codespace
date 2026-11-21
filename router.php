@@ -588,29 +588,48 @@ if (in_array($uri, ['/api/admin/accounts', '/api/admin/account-delete'], true)) 
     exit;
 }
 
-// Buzón (docs/INBOX.md): cualquier herramienta de OpencriptG (dentro del panel) envía un resultado a UNA cuenta.
-// adminRequire() arriba ya exige el administrador; además, misma página de origen, y la cuenta debe existir con ese correo.
+// Buzón (docs/INBOX.md): cualquier herramienta de OpencriptG (dentro del panel) envía un resultado a UNA cuenta, sin tamaño máximo:
+// {action: begin, id, email, item} → {action: chunk, upload, n, data} (trozos de 4 MB en orden) → {action: finish, upload}.
+// adminRequire() arriba ya exige el administrador; además, misma página de origen, y al comenzar la cuenta debe existir con ese correo.
 if ($uri === '/api/admin/inbox-send') {
     header('Content-Type: application/json; charset=utf-8');
     header('Cache-Control: no-store, private');
     if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') { http_response_code(405); echo json_encode(['ok' => false, 'error' => 'Método no permitido']); exit; }
     if (!function_exists('mldsaOriginAllowed')) require_once __DIR__ . '/mldsa-access.php';
     if (!mldsaOriginAllowed() || strcasecmp((string)($_SERVER['HTTP_X_REQUESTED_WITH'] ?? ''), 'XMLHttpRequest') !== 0) adminJson(403, ['ok' => false, 'error' => 'Same-origin request required.']);
-    require_once __DIR__ . '/admin-accounts-lib.php';
     require_once __DIR__ . '/inbox-lib.php';
-    $max = (int)ceil(INBOX_MAX_FILE * 4 / 3) + 65536;
+    $max = (int)ceil(INBOX_CHUNK * 4 / 3) + 65536;
     $raw = file_get_contents('php://input', false, null, 0, $max + 1);
     $in = is_string($raw) && strlen($raw) <= $max ? json_decode($raw, true) : null;
-    if (!is_array($in) || !is_array($in['item'] ?? null)) adminJson(400, ['ok' => false, 'error' => is_string($raw) && strlen($raw) > $max ? 'El archivo pasa de 6 MB: no se puede enviar al buzón.' : 'Solicitud no válida.']);
-    $acc = adminAccountsLoad((string)($in['id'] ?? ''), (string)($in['email'] ?? ''));
-    if ($acc['status'] !== 200) adminJson($acc['status'], ['ok' => false, 'error' => $acc['error']]);
-    [$item, $bytes, $err] = inboxItemFromInput($in['item']);
-    if ($item === null) adminJson(400, ['ok' => false, 'error' => $err]);
-    try { inboxDeliver((string)$acc['user']['id'], $item, $bytes); }
-    catch (Throwable $e) { error_log('[inbox] ' . $e->getMessage()); adminJson(503, ['ok' => false, 'error' => 'El buzón no está disponible ahora. Intenta de nuevo.']); }
-    if (function_exists('adminAuditAppend')) adminAuditAppend('inbox-send', ['uid' => (string)$acc['user']['id'], 'tool' => $item['tool'], 'name' => $item['name'], 'size' => $item['size']]);
-    echo json_encode(['ok' => true, 'id' => $item['id'], 'name' => $item['name'], 'email' => adminAccountsMaskEmail((string)($acc['user']['email'] ?? ''))], JSON_UNESCAPED_UNICODE);
-    exit;
+    if (!is_array($in)) adminJson(400, ['ok' => false, 'error' => 'Solicitud no válida.']);
+    $action = (string)($in['action'] ?? '');
+    try {
+        if ($action === 'begin') {
+            require_once __DIR__ . '/admin-accounts-lib.php';
+            if (!is_array($in['item'] ?? null)) adminJson(400, ['ok' => false, 'error' => 'Solicitud no válida.']);
+            $acc = adminAccountsLoad((string)($in['id'] ?? ''), (string)($in['email'] ?? ''));
+            if ($acc['status'] !== 200) adminJson($acc['status'], ['ok' => false, 'error' => $acc['error']]);
+            [$up, $item, $err] = inboxUploadBegin((string)$acc['user']['id'], $in['item']);
+            if ($item === null) adminJson(400, ['ok' => false, 'error' => $err]);
+            echo json_encode(['ok' => true, 'upload' => $up, 'chunk' => INBOX_CHUNK, 'name' => $item['name']], JSON_UNESCAPED_UNICODE);
+            exit;
+        }
+        if ($action === 'chunk') {
+            $bytes = base64_decode((string)($in['data'] ?? ''), true);
+            $err = $bytes === false ? 'Trozo no válido.' : inboxUploadChunk((string)($in['upload'] ?? ''), (int)($in['n'] ?? -1), $bytes);
+            if ($err !== '') adminJson(400, ['ok' => false, 'error' => $err]);
+            echo json_encode(['ok' => true]);
+            exit;
+        }
+        if ($action === 'finish') {
+            [$uid, $item, $err] = inboxUploadFinish((string)($in['upload'] ?? ''));
+            if ($item === null) adminJson(400, ['ok' => false, 'error' => $err]);
+            if (function_exists('adminAuditAppend')) adminAuditAppend('inbox-send', ['uid' => $uid, 'tool' => $item['tool'], 'name' => $item['name'], 'size' => $item['size']]);
+            echo json_encode(['ok' => true, 'id' => $item['id'], 'name' => $item['name']], JSON_UNESCAPED_UNICODE);
+            exit;
+        }
+    } catch (Throwable $e) { error_log('[inbox] ' . $e->getMessage()); adminJson(503, ['ok' => false, 'error' => 'El buzón no está disponible ahora. Intenta de nuevo.']); }
+    adminJson(400, ['ok' => false, 'error' => 'Acción no válida.']);
 }
 
 // Hashcod servers for the administrator (Infraestructura > Servidores): list all, suspend / resume / delete.

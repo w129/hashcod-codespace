@@ -180,7 +180,7 @@ if ($bootstrapSyncPath === '/api/hashcod-cloud') {
     exit;
 }
 // Only entrance proofs and runtime security configuration may precede selection.
-$periodBootstrapRoute = in_array($bootstrapSyncPath, ['/api/code-access', '/api/mldsa-access', '/api/pqc-actions', '/api/admin-device/status', '/api/admin-device/key-challenge', '/api/admin-device/key', '/api/admin-device/passkey-challenge', '/api/admin-device/passkey', '/api/admin-device/passkey-register-options', '/api/admin-device/passkey-register', '/api/admin-device/passkeys', '/api/admin-device/passkey-remove', '/api/admin-device/action-challenge', '/api/admin-device/action', '/api/admin-device/audit', '/api/admin/user-stats', '/api/admin/accounts', '/api/admin/account-delete', '/api/admin/search', '/api/admin/search-answer', '/api/admin/dokploy', '/api/public/overview', '/api/admin/sessions', '/api/admin/pro-grant', '/api/admin/pro-revoke', '/api/admin/addon-grant', '/api/admin/addon-revoke', '/api/admin/ai-requests', '/api/admin/ai-request-decide', '/api/admin/uploaded-files', '/api/admin/uploaded-file', '/api/admin/factory-gate', '/api/hashcod-tokenization', '/hashcod-tokenization.php', '/api/nodes', '/api/nodes/agent', '/api/nodes/report', '/api/admin/nodes', '/api/admin/node', '/api/admin/node-reports', '/api/admin/node-report', '/api/ai-access', '/api/ai-access/request', '/api/ai-access/status', '/api/cloudflare/turnstile/config', '/api/hashcod-builder-review', '/api/twindesk'], true)   // the builder's review link is its own credential: no platform period; twindesk checks auth itself (signed-in account for issue/status, the pairing code/device token for the Android app's claim/signal, which has no Hashcod cookies at all)
+$periodBootstrapRoute = in_array($bootstrapSyncPath, ['/api/code-access', '/api/mldsa-access', '/api/pqc-actions', '/api/admin-device/status', '/api/admin-device/key-challenge', '/api/admin-device/key', '/api/admin-device/passkey-challenge', '/api/admin-device/passkey', '/api/admin-device/passkey-register-options', '/api/admin-device/passkey-register', '/api/admin-device/passkeys', '/api/admin-device/passkey-remove', '/api/admin-device/action-challenge', '/api/admin-device/action', '/api/admin-device/audit', '/api/admin/user-stats', '/api/admin/accounts', '/api/admin/account-delete', '/api/admin/search', '/api/admin/search-answer', '/api/admin/dokploy', '/api/public/overview', '/api/admin/sessions', '/api/admin/pro-grant', '/api/admin/pro-revoke', '/api/admin/addon-grant', '/api/admin/addon-revoke', '/api/admin/ai-requests', '/api/admin/ai-request-decide', '/api/admin/uploaded-files', '/api/admin/uploaded-file', '/api/admin/factory-gate', '/api/admin/opencriptg-gate', '/api/hashcod-tokenization', '/hashcod-tokenization.php', '/api/nodes', '/api/nodes/agent', '/api/nodes/report', '/api/admin/nodes', '/api/admin/node', '/api/admin/node-reports', '/api/admin/node-report', '/api/ai-access', '/api/ai-access/request', '/api/ai-access/status', '/api/cloudflare/turnstile/config', '/api/hashcod-builder-review', '/api/twindesk'], true)   // the builder's review link is its own credential: no platform period; twindesk checks auth itself (signed-in account for issue/status, the pairing code/device token for the Android app's claim/signal, which has no Hashcod cookies at all)
     // Public verification of printed constancias (QR / hcod verify) must work for anyone, without a platform period.
     || preg_match('~^/api/constancia/public/HC-\d{4}-\d{6}(?:\.cod)?$~', $bootstrapSyncPath) === 1
     || $bootstrapSyncPath === '/api/constancia/ledger-head'   // public ledger anchor: anyone can verify it without this server
@@ -538,6 +538,17 @@ if (in_array($uri, ['/api/ai-access', '/api/ai-access/request', '/api/ai-access/
 
 require_once __DIR__ . '/admin-device.php';
 adminDeviceApi($uri);
+// OpencriptG en el admin (docs/OPENCRIPTG_ADMIN.md): Caddy (forward_auth) pregunta aquí antes de cada petición a /admin/opencriptg/*.
+// Misma comprobación que la página del panel (red autorizada + sesión/ticket de administrador); 2xx deja pasar, el resto no.
+if ($uri === '/api/admin/opencriptg-gate') {
+    header('Cache-Control: no-store, private');
+    header('Vary: Cookie');
+    if (adminCredentialAuthorized()) { http_response_code(204); exit; }
+    $fwdMethod = strtoupper((string)($_SERVER['HTTP_X_FORWARDED_METHOD'] ?? 'GET'));
+    $fwdDest = (string)($_SERVER['HTTP_SEC_FETCH_DEST'] ?? '');
+    if ($fwdMethod === 'GET' && in_array($fwdDest, ['document', 'iframe'], true)) { header('Location: /', true, 302); exit; }
+    adminJson(403, ['ok' => false, 'error' => 'Acceso administrativo restringido.']);
+}
 if (adminProtectedPath($uri)) adminRequire();
 
 // Dokploy: build and launch the users' platforms, one project per DNI account, through the Dokploy instance's API (docs/DOKPLOY.md).

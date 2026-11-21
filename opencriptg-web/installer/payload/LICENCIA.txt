@@ -1,0 +1,42 @@
+CONTRATO DE LICENCIA DE USUARIO FINAL
+OpencriptG Desktop 10.1.0
+
+Lee este contrato con atención. Al instalar o usar OpencriptG Desktop («el Programa») aceptas sus términos. Si no estás de acuerdo, no lo instales.
+
+1. TITULAR
+El Programa es un producto de Hashcod, dentro del ecosistema diktatcart. El nombre OpencriptG, el logotipo, el diseño de la interfaz y la documentación pertenecen a su titular y están protegidos por las leyes de propiedad intelectual.
+
+2. LICENCIA DE USO
+Se te concede una licencia personal, no exclusiva, intransferible y revocable para instalar y usar el Programa en los equipos de tu propiedad o bajo tu control. Esta licencia no te transfiere la propiedad del Programa.
+
+3. RESTRICCIONES
+No puedes: (a) vender, alquilar, sublicenciar ni distribuir el Programa o copias modificadas; (b) quitar o alterar los avisos de autoría, marcas o licencias; (c) usar el Programa para actividades ilegales ni para vulnerar sistemas o datos de terceros sin autorización.
+
+4. DATOS Y PRIVACIDAD
+El Programa funciona sin conexión. Los códigos, etiquetas, notas, sesiones y la base de datos interna se guardan cifrados en tu equipo con una clave derivada de tu code de acceso. Hashcod no recibe, no almacena y no puede recuperar esos datos ni tu code de acceso. Si pierdes el code de acceso, el contenido cifrado no se puede recuperar. Eres responsable de guardar copias de seguridad.
+
+5. USO CRIPTOGRÁFICO
+Los códigos, firmas y verificaciones que genera el Programa se ofrecen como herramientas técnicas. Los certificados de autoría y los registros encadenados son pruebas técnicas de integridad y procedencia; no sustituyen un registro oficial de propiedad intelectual ni un asesoramiento legal. Eres responsable de cumplir las leyes sobre criptografía de tu país.
+
+6. COMPONENTES DE TERCEROS
+El Programa incluye software de código abierto (entre otros React, Paper.js, VTracer, ZXing, SQLite, wazero y bibliotecas de Go) que se rige por sus propias licencias. La lista completa está en el archivo THIRD-PARTY-NOTICES.md instalado junto al Programa. Nada en este contrato limita los derechos que esas licencias te otorgan.
+
+7. ACTUALIZACIONES
+Hashcod puede publicar nuevas versiones. Al instalar una actualización, este contrato o el que la acompañe se aplica a la nueva versión. Tus datos cifrados se conservan entre versiones.
+
+8. AUSENCIA DE GARANTÍA
+El Programa se entrega «tal cual», sin garantías de ningún tipo, expresas o implícitas, incluidas las de comerciabilidad, idoneidad para un fin concreto y ausencia de errores.
+
+9. LIMITACIÓN DE RESPONSABILIDAD
+En la medida en que la ley lo permita, Hashcod no será responsable de daños indirectos, pérdida de datos, pérdida de beneficios ni de ningún daño derivado del uso o de la imposibilidad de usar el Programa.
+
+10. TERMINACIÓN
+Esta licencia termina automáticamente si incumples sus términos. Al terminar, debes desinstalar el Programa. Puedes desinstalarlo en cualquier momento desde «Aplicaciones instaladas» de Windows o con «Desinstalar OpencriptG».
+
+11. LEY APLICABLE
+Este contrato se rige por las leyes de la República Dominicana, salvo que las leyes de tu país de residencia dispongan otra cosa de forma imperativa.
+
+12. CONTACTO
+Hashcod · diktatcart — https://hashcodcodespace.dev
+
+© 2026 Hashcod. Todos los derechos reservados.

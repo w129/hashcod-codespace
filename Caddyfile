@@ -104,6 +104,38 @@ http://:{$PORT:8000} {
 		respond "Not Found" 404
 	}
 
+	# OpencriptG (docs/OPENCRIPTG_ADMIN.md): el programa de escritorio en modo web, solo para administradores. forward_auth pregunta a
+	# PHP (misma sesión y red autorizada que /hashcod-admin) antes de cada petición; el programa pide además su code de acceso.
+	@opencriptgRoot path /admin/opencriptg
+	handle @opencriptgRoot {
+		redir * /admin/opencriptg/ 308
+	}
+	handle /admin/opencriptg/* {
+		header Cache-Control "no-store, private"
+		header X-Robots-Tag "noindex, nofollow"
+		forward_auth 127.0.0.1:8001 {
+			uri /api/admin/opencriptg-gate
+			header_up X-L8-Railway-Proto {http.request.header.X-Forwarded-Proto}
+			header_up X-L8-Railway-Real-Ip {http.request.header.X-Real-IP}
+			transport http {
+				dial_timeout 2s
+				response_header_timeout 10s
+			}
+		}
+		uri strip_prefix /admin/opencriptg
+		reverse_proxy 127.0.0.1:8090 {
+			header_up Host 127.0.0.1:8090
+			header_up -Cookie
+			header_up -X-Real-IP
+			header_up -X-Forwarded-For
+			flush_interval -1
+			transport http {
+				dial_timeout 3s
+				response_header_timeout 300s
+			}
+		}
+	}
+
 	# Canonical HTTP para portada.
 	@home path / /index.php /index.html
 	header @home Link "<https://hashcodcodespace.dev/>; rel=canonical"

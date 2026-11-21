@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instalación de OpencriptG Desktop 10.1.0</title>
+<link rel="icon" href="/icon.png"><link rel="stylesheet" href="/app.css"></head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><img src="/icon.png" alt=""><div><b>OpencriptG</b><small>by Hashcod</small></div></div>
+    <ol class="steps" id="steps"></ol>
+    <div class="ver">Versión 10.1.0<br>Windows 10/11 · 64 bits<br>© 2026 Hashcod · diktatcart</div>
+  </aside>
+  <main class="content">
+    <!-- 1 · Bienvenida -->
+    <section class="screen" id="s1">
+      <div class="body">
+        <div class="hero"><img src="/icon.png" alt=""><div><b>Bienvenido a OpencriptG Desktop</b><small>Laboratorio criptográfico local · versión 10.1.0</small></div></div>
+        <p class="lead">Este asistente instalará OpencriptG Desktop en tu equipo. Todo funciona sin conexión: tus códigos, etiquetas y la base de datos interna se quedan cifrados en este equipo.</p>
+        <div class="note hidden" id="upd"></div>
+        <div class="feat">
+          <div><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/></svg><div><b>Acceso protegido</b><span>Entrada con tu code de acceso (Argon2id)</span></div></div>
+          <div><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><div><b>10.100 códigos</b><span>Catálogo criptográfico completo</span></div></div>
+          <div><svg viewBox="0 0 24 24"><path d="M3 5v14M7 5v14M11 5v14M14 5v14M18 5v14M21 5v14"/></svg><div><b>Etiquetas y escáner</b><span>Code 128 y QR firmados con Ed25519</span></div></div>
+          <div><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><div><b>Base de datos cifrada</b><span>SQLite interna con AES-256-GCM</span></div></div>
+        </div>
+        <p class="small">Se recomienda cerrar OpencriptG si está abierto antes de continuar.</p>
+      </div>
+      <div class="foot"><span class="hint">Paso 1 de 5</span><span class="sp"></span><button class="btn" data-act="cancel">Cancelar</button><button class="btn primary" data-act="next">Siguiente</button></div>
+    </section>
+    <!-- 2 · Licencia -->
+    <section class="screen" id="s2">
+      <div class="body">
+        <h1>Contrato de licencia</h1>
+        <p class="lead">Lee los términos antes de instalar. Para continuar tienes que aceptarlos.</p>
+        <div class="lic" id="lic" tabindex="0" aria-label="Texto del contrato de licencia">Cargando…</div>
+        <label class="chk"><input type="checkbox" id="accept"><span class="box"></span>Acepto los términos del contrato de licencia</label>
+      </div>
+      <div class="foot"><span class="hint">Paso 2 de 5</span><span class="sp"></span><button class="btn" data-act="back">Atrás</button><button class="btn primary" data-act="next" id="acceptNext" disabled>Acepto, siguiente</button></div>
+    </section>
+    <!-- 3 · Opciones -->
+    <section class="screen" id="s3">
+      <div class="body">
+        <h1>Opciones de instalación</h1>
+        <p class="lead">Elige dónde instalar OpencriptG y qué accesos directos crear.</p>
+        <div><div class="lbl">Carpeta de instalación</div>
+          <div class="row2"><label class="field"><svg viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v11H3V7Z"/></svg><input id="dir" spellcheck="false" aria-label="Carpeta de instalación"></label><button class="btn" id="browse">Examinar…</button></div>
+          <div class="err hidden" id="dirErr"></div></div>
+        <div><div class="lbl">Datos y base de datos cifrada</div>
+          <div class="field ro"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/></svg><span id="data"></span></div></div>
+        <div class="opts">
+          <label class="chk"><input type="checkbox" id="o-desk" checked><span class="box"></span>Crear acceso directo en el escritorio</label>
+          <label class="chk"><input type="checkbox" id="o-menu" checked><span class="box"></span>Añadir al menú Inicio</label>
+          <label class="chk"><input type="checkbox" id="o-auto"><span class="box"></span>Iniciar OpencriptG al encender Windows</label>
+          <label class="chk"><input type="checkbox" id="o-java" checked><span class="box"></span><span>Usar el verificador Java (ZXing) si Java está disponible <em id="javaInfo"></em></span></label>
+        </div>
+        <div class="space"><span>Espacio necesario: <b id="need"></b></span><span>Disponible en <span id="drive"></span> <b id="free"></b></span></div>
+      </div>
+      <div class="foot"><span class="hint">Paso 3 de 5</span><span class="sp"></span><button class="btn" data-act="back">Atrás</button><button class="btn primary" id="installBtn">Instalar</button></div>
+    </section>
+    <!-- 4 · Instalación -->
+    <section class="screen" id="s4">
+      <div class="body">
+        <h1 id="p-title">Instalando OpencriptG Desktop</h1>
+        <p class="lead" id="p-lead">Extrayendo y verificando los componentes. No apagues el equipo.</p>
+        <div class="prog"><div class="pmeta"><b id="pct">0 %</b><span id="eta">Preparando…</span></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="bar"><span id="barFill"></span></div></div>
+        <div class="dl" id="dl"><span id="dlFile">—</span><span id="dlMeta"></span></div>
+        <div class="tasks" id="tasks"></div>
+        <div class="err hidden" id="pErr"></div>
+      </div>
+      <div class="foot"><span class="hint" id="p-hint">Paso 4 de 5</span><span class="sp"></span><button class="btn" id="pCancel">Cancelar</button><button class="btn primary" id="pNext" disabled>Siguiente</button></div>
+    </section>
+    <!-- 5 · Listo -->
+    <section class="screen" id="s5">
+      <div class="body">
+        <div class="fin">
+          <div class="badge"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+          <h1 id="f-title">OpencriptG está listo</h1>
+          <p class="lead" id="f-lead">La instalación terminó correctamente. Al abrirlo por primera vez te pedirá el archivo de primera entrada y luego crearás tu code de acceso.</p>
+          <div class="summary" id="summary"></div>
+          <label class="chk" id="launchRow"><input type="checkbox" id="launch" checked><span class="box"></span>Abrir OpencriptG ahora</label>
+        </div>
+      </div>
+      <div class="foot"><span class="hint" id="f-hint">Paso 5 de 5</span><span class="sp"></span><button class="btn primary" id="finish">Finalizar</button></div>
+    </section>
+    <!-- Desinstalar -->
+    <section class="screen" id="u1">
+      <div class="body">
+        <h1>Desinstalar OpencriptG Desktop</h1>
+        <p class="lead">Se quitarán el programa, sus accesos directos y su entrada en «Aplicaciones instaladas».</p>
+        <div class="summary two" id="uInfo"></div>
+        <div class="opts danger">
+          <label class="chk"><input type="checkbox" id="purge"><span class="box"></span><span>Borrar también mis datos cifrados <em>(códigos, etiquetas, notas y la base de datos)</em></span></label>
+          <p class="warn hidden" id="purgeWarn">Esto no se puede deshacer. Sin una copia, tus datos se perderán para siempre.</p>
+        </div>
+        <p class="small">Si no marcas la casilla, tus datos se conservan y estarán disponibles si vuelves a instalar OpencriptG.</p>
+      </div>
+      <div class="foot"><span class="hint">Paso 1 de 3</span><span class="sp"></span><button class="btn" data-act="cancel">Cancelar</button><button class="btn primary dangerbtn" id="uBtn">Desinstalar</button></div>
+    </section>
+    <div class="closed hidden" id="closed"><img src="/icon.png" alt=""><b>Puedes cerrar esta ventana</b><span id="closedMsg"></span></div>
+  </main>
+</div>
+<script src="/app.js"></script>
+</body></html>

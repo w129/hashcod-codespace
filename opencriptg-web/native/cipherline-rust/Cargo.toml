@@ -1,0 +1,19 @@
+[package]
+name = "cipherline-rust"
+version = "1.0.0"
+edition = "2021"
+description = "OpencriptG CipherLine: verificador independiente de CSG (HMAC por trazo, V̂, hojas y raíz Merkle) — Rust → WebAssembly"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+hmac = "0.12"
+sha2 = "0.10"
+
+[profile.release]
+opt-level = "s"
+lto = true
+panic = "abort"
+codegen-units = 1

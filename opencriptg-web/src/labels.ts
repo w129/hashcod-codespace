@@ -1,0 +1,368 @@
+// Etiquetas de envío firmadas y escáner de códigos.
+// Editor en dos columnas (formulario + vista previa en vivo a tamaño 4 × 6 in) y escáner con imagen,
+// pegar del portapapeles y cámara. Patrones de referencia: Beautiful UI (formularios por secciones,
+// estados vacíos) y Watermelon UI (dropzone, tarjetas de resultado); adaptados a los tokens .vs-*.
+
+const LB_TYPES: [string, string, number][] = [
+  ["pwd_numeric", "Numérico", 24], ["random_b32c", "Crockford Base32", 20], ["snowflake", "Snowflake ID", 0], ["ulid", "ULID", 0],
+  ["random_hex", "Hex aleatorio", 20], ["tracking", "Tracking ID", 0], ["license", "License Key", 0], ["aes128", "AES-128 (Base64)", 0]];
+
+async function lbGen(id: string, len: number): Promise<string> {
+  const gen = (window as any).OCG_GEN; if (!gen) throw new Error("Motor del catálogo no disponible");
+  return String(await gen.generate(id, len || 32, {})).trim();
+}
+
+const LB_EMPTY = { number: "", toName: "", toPhone: "", toAddress: "", qrCaption: "Digital Asset", route: "", city: "", note: "", category: "", pcs: "", qty: "", gw: "", st: "", call: "", dni: "", fileSize: "", assetId: "", assetFingerprint: "" };
+
+// ── evaluación del code del activo ──
+// Organismo del estándar a partir del campo «std» del catálogo.
+function lbStdOrg(std: string, cat: string): string {
+  const t = std.trim();
+  const rules: [RegExp, string][] = [[/NIST|FIPS|SP 800/i, "NIST"], [/\bRFC\b|IETF|IRTF|CFRG/i, "IETF"], [/ISO|IEC/i, "ISO/IEC"], [/GOST/i, "GOST"], [/GB\/T/i, "GB/T"],
+    [/KS X|KISA/i, "KISA"], [/IEEE/i, "IEEE"], [/ANSI/i, "ANSI"], [/PKCS/i, "PKCS"], [/SEC 2/i, "SECG"], [/\bNSA\b/i, "NSA"], [/ECMA/i, "ECMA"], [/ITU/i, "ITU-T"],
+    [/CAESAR/i, "CAESAR"], [/eSTREAM/i, "eSTREAM"], [/\bPHC\b/i, "PHC"], [/Finalist/i, t.replace(/\s*Finalist/i, "")]];
+  for (const [re, org] of rules) if (re.test(t)) return org;
+  if (/^(advanced_|neo_|apex_|mobile_|hashcod_|hc|card_|token_cards)/.test(cat) || !t) return "Hashcod";
+  return t.length > 12 ? t.slice(0, 12) : t;
+}
+// Bits del code: entropía declarada en el catálogo o estimada del valor generado.
+function lbBits(entropy: string, value: string): number {
+  const e = entropy || "";
+  let m = /(\d+)\s*\+\s*(\d+)/.exec(e); if (m) return Number(m[1]) + Number(m[2]);
+  m = /~?(\d+(?:\.\d+)?)\s*b(?:its)?\/word/i.exec(e); if (m) return Math.round(Number(m[1]) * Math.max(1, value.split(/[\s-]+/).filter(Boolean).length));
+  m = /~?(\d+(?:\.\d+)?)\s*b(?:its)?\/ch/i.exec(e); if (m) return Math.round(Number(m[1]) * value.replace(/\s/g, "").length);
+  m = /~?(\d+)\s*(?:-bit|bits?)/i.exec(e); if (m) return Number(m[1]);
+  const v = value.replace(/\s/g, ""); let alpha = 0;
+  if (/[a-z]/.test(v)) alpha += 26; if (/[A-Z]/.test(v)) alpha += 26; if (/[0-9]/.test(v)) alpha += 10; if (/[^a-zA-Z0-9]/.test(v)) alpha += 32;
+  if (/^[0-9a-f]+$/i.test(v)) alpha = 16;
+  return Math.round(v.length * Math.log2(Math.max(2, alpha)));
+}
+// Sigla del code: acrónimo inicial (AES, SHA3, MD5, RSA), iniciales de un nombre compuesto (DDST)
+// o 3 letras + nivel corto (Dilithium-5 → DIL5).
+function lbSigla(label: string): string {
+  const clean = label.replace(/\b(Key|Seed|Secret|Token|Code|Hash|Digest|Pair|Stub|Ticket|Material)\b/gi, " ").replace(/\s+/g, " ").trim() || label;
+  const words = clean.split(" ").filter(Boolean); const w = words[0] || "";
+  if (/^Ed(25519|448)$/i.test(w)) return "EDDSA";
+  const segs = /^[A-Z]{2,}(?:-[A-Z]{2,})+/.exec(w); if (segs) return segs[0].split("-").slice(0, 2).join("").slice(0, 6);
+  let m = /^[A-Z]{2,}[0-9]?(?![a-z])/.exec(w); if (m) return m[0].slice(0, 6);
+  const named = words.filter(x => /^[A-Z]/.test(x));
+  if (named.length >= 3) return named.map(x => x[0]).join("").slice(0, 4).toUpperCase();
+  const letters = (/^[A-Za-z]+/.exec(w) || [""])[0]; const num = (/\d+/.exec(clean) || [""])[0];
+  return (letters.slice(0, 3).toUpperCase() + (num && num.length <= 2 ? num : "")) || "HSC";
+}
+function lbStrength(bits: number, posture = ""): string { return posture === "legacy" ? "Weak" : bits >= 256 ? "Maximum" : bits >= 192 ? "Very High" : bits >= 128 ? "High" : bits >= 112 ? "Medium" : bits >= 64 ? "Low" : "Weak"; }
+// Grado de complejidad (GC 1–10): bits + post-cuántico + variedad de caracteres del valor.
+function lbGC(bits: number, pq: boolean, value: string): number {
+  const base = bits >= 384 ? 8 : bits >= 256 ? 7 : bits >= 192 ? 6 : bits >= 128 ? 5 : bits >= 112 ? 4 : bits >= 80 ? 3 : bits >= 64 ? 2 : 1;
+  const classes = [/[a-z]/, /[A-Z]/, /[0-9]/, /[^a-zA-Z0-9\s]/].filter(r => r.test(value)).length;
+  return Math.min(10, base + (pq ? 1 : 0) + (classes >= 3 || value.length >= 64 ? 1 : 0));
+}
+// Puntuación de completitud (x/10) con su desglose.
+function lbScore(a: { org: string; bits: number; posture: string }, f: any, measured: boolean, hasCode: boolean): [number, [string, number, boolean][]] {
+  const checks: [string, number, boolean][] = [
+    ["Code asignado al archivo", 2, hasCode], ["Estándar reconocido", 2, a.org !== "Hashcod" && !!a.org], ["128 bits o más", 2, a.bits >= 128],
+    ["Tamaño medido de un archivo real", 1, measured], ["DNI", 1, !!(f.dni || "").trim()], ["Moderno o post-cuántico", 1, a.posture === "modern" || a.posture === "future"], ["Sin algoritmo heredado", 1, a.posture !== "legacy"]];
+  return [checks.reduce((n, c) => n + (c[2] ? c[1] : 0), 0), checks];
+}
+async function lbSha(text: string): Promise<string> {
+  const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(d)).map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 16);
+}
+function lbSize(n: number): string { const u = ["B", "KB", "MB", "GB", "TB"]; let i = 0; let v = n; while (v >= 1024 && i < u.length - 1) { v /= 1024; i++; } return (i ? v.toFixed(v < 10 ? 2 : 1) : String(v)) + " " + u[i]; }
+
+// Rasteriza el SVG de la etiqueta (4 × 6 in) a PNG con fondo blanco.
+async function lbRasterize(svg: string, dpi: number): Promise<string> {
+  const W = Math.round(4 * dpi), H = Math.round(6 * dpi);
+  const src = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(svg)));
+  const img = await new Promise<HTMLImageElement>((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => bad(new Error("no se pudo dibujar la etiqueta")); i.src = src; });
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const g = c.getContext("2d")!; g.fillStyle = "#fff"; g.fillRect(0, 0, W, H); g.imageSmoothingEnabled = false; g.drawImage(img, 0, 0, W, H);
+  return c.toDataURL("image/png");
+}
+
+// Dibuja cualquier SVG a PNG (lado mayor = maxSide px) usando su viewBox o su tamaño.
+async function lbRasterizeAny(svg: string, maxSide: number): Promise<string> {
+  const doc = new DOMParser().parseFromString(svg, "image/svg+xml"); const root = doc.documentElement;
+  if (!root || root.nodeName.toLowerCase() !== "svg") throw new Error("SVG no válido");
+  const vb = (root.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number);
+  let w = vb.length === 4 && vb[2] > 0 ? vb[2] : parseFloat(root.getAttribute("width") || "0"), hh = vb.length === 4 && vb[3] > 0 ? vb[3] : parseFloat(root.getAttribute("height") || "0");
+  if (!(w > 0 && hh > 0)) { w = 1000; hh = 1500; }
+  const k = maxSide / Math.max(w, hh); const W = Math.round(w * k), H = Math.round(hh * k);
+  root.setAttribute("width", String(W)); root.setAttribute("height", String(H));
+  const src = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(new XMLSerializer().serializeToString(root))));
+  const img = await new Promise<HTMLImageElement>((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => bad(new Error("No se pudo dibujar el SVG")); i.src = src; });
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const g = c.getContext("2d")!; g.fillStyle = "#fff"; g.fillRect(0, 0, W, H); g.drawImage(img, 0, 0, W, H);
+  return c.toDataURL("image/png");
+}
+
+function lbLegibility(mm: number): [string, string] {
+  if (!mm) return ["", ""];
+  if (mm >= 0.25) return ["ok", "buena lectura"];
+  if (mm >= 0.19) return ["warn", "ajustado: imprime a 300 ppp"];
+  return ["bad", "ilegible"];
+}
+
+class LabelStudio extends ToolDialog {
+  timer = 0; seq = 0; sizeIn: HTMLInputElement | null = null;
+  constructor(props: any) {
+    super(props);
+    const pre = props.arg?.signed?.label;
+    this.state = { ...this.state, f: pre ? { ...LB_EMPTY, ...pre } : { ...LB_EMPTY }, ref: pre?.ref || "", tType: pre?.trackingType || "pwd_numeric", kType: pre?.keyType || "random_b32c",
+      tracking: pre?.tracking || "", privateKey: pre?.privateKey || "", assetQ: "", asset: null, assetCode: "", measured: false, svg: "", info: null, err: "", previewing: false, saved: null, recent: null, tab: "form", showKey: true };
+  }
+  componentDidMount() {
+    super.componentDidMount();
+    const s = this.state;
+    const items: HcItem[] = this.props.app?.hcIndex?.() || [];
+    const want = s.f.assetId || "dilithium5";
+    const it = items.find(x => x.id === want) || items[0];
+    if (it) void this.pickAsset(it, !s.f.assetId || !s.f.assetFingerprint);
+    if (!s.tracking || !s.privateKey) void this.regen(!s.tracking, !s.privateKey); else this.preview();
+    void this.loadRecent();
+  }
+  componentWillUnmount() { super.componentWillUnmount(); clearTimeout(this.timer); }
+  async loadRecent() { try { const r = await api("/api/label", "POST", { action: "list" }); this.setState({ recent: r.items || [] }); } catch { this.setState({ recent: [] }); } }
+  typeLen(id: string): number { return (LB_TYPES.find(t => t[0] === id) || [id, "", 0])[2]; }
+  async regen(track: boolean, key: boolean) {
+    try {
+      const patch: any = {};
+      if (track) patch.tracking = await lbGen(this.state.tType, this.typeLen(this.state.tType));
+      if (key) patch.privateKey = await lbGen(this.state.kType, this.typeLen(this.state.kType));
+      this.setState(patch, () => this.preview(true));
+    } catch (e: any) { this.toast("err", e?.message || "Error"); }
+  }
+  // asigna un code del catálogo al archivo y rellena estándar, tipo y la tablilla
+  async pickAsset(it: HcItem, regenerate = true) {
+    try {
+      let value = this.state.assetCode;
+      if (regenerate || !value) value = String(await (window as any).OCG_GEN.generate(it.id, 32, {}));
+      const cat = typeof tiCategory === "function" ? tiCategory(it) : it.cat; const posture = typeof tiPosture === "function" ? tiPosture(it, cat) : "modern";
+      const org = lbStdOrg(it.std, it.cat); const bits = lbBits(it.entropy, value);
+      const fp = regenerate || !this.state.f.assetFingerprint ? await lbSha(value) : this.state.f.assetFingerprint;
+      const asset = { id: it.id, name: it.label, variant: it.variant, std: it.std, org, bits, posture, pq: cat === "pq" };
+      this.setState({ asset, assetCode: regenerate ? value : this.state.assetCode, assetQ: "" }, () => this.applyAsset(fp));
+    } catch (e: any) { this.toast("err", e?.message || "No se pudo generar el code"); }
+  }
+  applyAsset(fp?: string) {
+    const s = this.state; const a = s.asset; if (!a) return;
+    const [score] = lbScore(a, s.f, s.measured, !!(fp || s.f.assetFingerprint));
+    const gc = lbGC(a.bits, a.pq, s.assetCode || "");
+    this.setState({ f: { ...s.f, assetId: a.id, assetFingerprint: fp || s.f.assetFingerprint, route: a.org, city: a.name, category: lbStrength(a.bits, a.posture), pcs: `${score}/10`, qty: String(a.bits), gw: `GC ${gc}`, st: lbSigla(a.name) }, saved: null }, () => this.preview());
+  }
+  setF(k: string, v: string) { this.setState((st: any) => ({ f: { ...st.f, [k]: v }, saved: null }), () => { if (k === "dni" || k === "fileSize") this.applyAsset(); else this.preview(); }); }
+  labelBody() {
+    const s = this.state;
+    return { ...s.f, ref: s.ref, tracking: s.tracking, trackingType: s.tType, privateKey: s.privateKey, keyType: s.kType, number: "HSC", toName: "", toPhone: "", toAddress: "" };
+  }
+  preview(now = false) {
+    clearTimeout(this.timer);
+    this.timer = window.setTimeout(async () => {
+      const s = this.state; if (!s.tracking || !s.privateKey) return;
+      const my = ++this.seq; this.setState({ previewing: true });
+      try {
+        const r = await api("/api/label", "POST", { action: "preview", label: this.labelBody() });
+        if (my !== this.seq) return;
+        this.setState({ svg: r.svg, info: r.info, ref: r.label.ref, date: r.label.date, err: "", previewing: false, fp: r.keyFingerprint });
+      } catch (e: any) { if (my === this.seq) this.setState({ err: e?.message || "Error", previewing: false }); }
+    }, now ? 0 : 320);
+  }
+  needNumber(): boolean { return true; }
+  async save() {
+    if (!this.needNumber()) return;
+    this.setState({ busy: true });
+    try {
+      const r = await api("/api/label", "POST", { action: "save", label: this.labelBody(), assetCode: this.state.assetCode });
+      let shown = r.saved.path, pngOk = false;
+      try { const png = await lbRasterize(r.svg, 300); const pr = await api("/api/label", "POST", { action: "png", ref: r.label.ref, image: png }); shown = pr.path; pngOk = true; }
+      catch (e: any) { this.toast("err", "No se pudo crear el PNG: " + (e?.message || e)); }
+      this.setState({ busy: false, saved: r.saved, ref: r.label.ref });
+      try { await revealSavedFile(shown, r.saved.external); this.toast("ok", `Etiqueta guardada: ${pngOk ? "PNG, " : ""}PDF, SVG y .ocglabel firmados · carpeta abierta`); }
+      catch (e: any) { this.toast("err", "Guardada, pero no se pudo abrir la carpeta: " + (e?.message || e)); }
+      void this.loadRecent();
+      this.props.app?.refreshFiles?.();
+    } catch (e: any) { this.setState({ busy: false }); this.toast("err", e?.message || "Error"); }
+  }
+  async exportAs(fmt: string) {
+    if (!this.needNumber()) return;
+    try { const r = await exportFlow("/api/label", { action: "export", format: fmt, label: this.labelBody() }); if (!r.cancelled) { this.toast("ok", "Guardado en " + r.saved); void this.loadRecent(); } }
+    catch (e: any) { this.toast("err", e?.message || "Error"); }
+  }
+  print() {
+    if (!this.needNumber() || !this.state.svg) return;
+    const box = document.createElement("div"); box.className = "lb-print"; box.innerHTML = this.state.svg;
+    document.body.appendChild(box); document.body.classList.add("lb-printing");
+    const done = () => { document.body.classList.remove("lb-printing"); box.remove(); window.removeEventListener("afterprint", done); };
+    window.addEventListener("afterprint", done);
+    setTimeout(() => { window.print(); setTimeout(done, 1500); }, 60);
+  }
+  async open(ref: string) {
+    try {
+      const r = await api("/api/label", "POST", { action: "load", ref }); const l = r.signed.label;
+      this.setState({ f: { ...LB_EMPTY, ...l }, ref: l.ref, tType: l.trackingType || this.state.tType, kType: l.keyType || this.state.kType, tracking: l.tracking, privateKey: l.privateKey, tab: "form", saved: null }, () => this.preview(true));
+      this.toast("ok", "Etiqueta " + l.ref + " abierta" + (r.valid ? " · firma válida" : " · firma NO válida"));
+    } catch (e: any) { this.toast("err", e?.message || "Error"); }
+  }
+  input(k: string, label: string, ph: string, max: number, extra: any = {}) {
+    const s = this.state;
+    return h("label", { className: "lb-field" + (extra.wide ? " wide" : ""), key: k }, h("span", null, label),
+      extra.area ? h("textarea", { value: s.f[k], maxLength: max, rows: 3, placeholder: ph, onChange: (e: any) => this.setF(k, e.target.value) })
+        : h("input", { value: s.f[k], maxLength: max, placeholder: ph, className: extra.mono ? "mono" : "", onChange: (e: any) => this.setF(k, e.target.value) }));
+  }
+  codeRow(kind: "t" | "k") {
+    const s = this.state; const isT = kind === "t";
+    const type = isT ? s.tType : s.kType; const val = isT ? s.tracking : s.privateKey;
+    const mm = s.info ? (isT ? s.info.trackModMM : s.info.keyModMM) : 0; const [lv, lt] = lbLegibility(mm);
+    return h("div", { className: "lb-code" },
+      h("div", { className: "lb-code-head" }, h("strong", null, isT ? "Código de seguimiento" : "Private key"), h("small", null, isT ? "barras de arriba" : "debajo del numeraje y barras de abajo")),
+      h("div", { className: "lb-code-row" },
+        h("select", { className: "lb-select", value: type, "aria-label": "Tipo de código", onChange: (e: any) => this.setState(isT ? { tType: e.target.value } : { kType: e.target.value }, () => void this.regen(isT, !isT)) },
+          LB_TYPES.map(t => h("option", { key: t[0], value: t[0] }, t[1]))),
+        h("button", { className: "vs-btn", onClick: () => void this.regen(isT, !isT), title: "Generar otro" }, ic("refresh", "small-icon"), "Generar")),
+      h("div", { className: "lb-code-val" }, h("code", null, val || "…"), h("button", { className: "icon-btn", title: "Copiar", "aria-label": "Copiar", onClick: () => void this.copy(val) }, ic("copy", "small-icon"))),
+      mm ? h("div", { className: "lb-meter " + lv }, h("span", null), `${isT ? s.info.trackModules : s.info.keyModules} módulos · ${mm.toFixed(2)} mm por módulo · ${lt}`) : null);
+  }
+  assetSection() {
+    const s = this.state; const a = s.asset; const items: HcItem[] = this.props.app?.hcIndex?.() || [];
+    const q = s.assetQ.trim().toLowerCase();
+    const list = q ? items.filter(x => x.hay.includes(q)).slice(0, 40) : [];
+    const [score, checks] = a ? lbScore(a, s.f, s.measured, !!s.f.assetFingerprint) : [0, []];
+    return h("section", { className: "vs-step", key: "a" }, h("div", { className: "vs-step-label" }, h("span", { className: "vs-num" }, "4"), "Code del archivo", h("small", null, `${items.length.toLocaleString("es")} en el catálogo`)),
+      h("div", { className: "vs-search" }, ic("search", "small-icon"), h("input", { value: s.assetQ, placeholder: "Buscar code: Dilithium, Kyber, AES-256, SHA-3…", "aria-label": "Buscar code del catálogo", onChange: (e: any) => this.setState({ assetQ: e.target.value }) })),
+      q ? h("div", { className: "lb-pick" }, list.length ? list.map(x => h("button", { key: x.id, className: "lb-pick-row" + (a?.id === x.id ? " on" : ""), onClick: () => void this.pickAsset(x) },
+        h("strong", { className: "truncate" }, x.label), h("small", { className: "truncate" }, `${lbStdOrg(x.std, x.cat)} · ${x.std || "—"} · ${x.entropy || "—"}`))) : h("div", { className: "vs-noresult" }, "Sin resultados")) : null,
+      a ? h("div", { className: "lb-asset" },
+        h("div", { className: "lb-asset-head" }, h("div", null, h("strong", null, a.name), h("small", null, `${a.variant} · ${a.std || "sin estándar"}`)),
+          h("button", { className: "vs-btn", title: "Generar otro code de este tipo", onClick: () => { const it = items.find(x => x.id === a.id); if (it) void this.pickAsset(it); } }, ic("refresh", "small-icon"), "Generar")),
+        h("div", { className: "lb-asset-grid" },
+          [["Estándar", a.org], ["Tipo", a.name], ["Strength", lbStrength(a.bits, a.posture)], ["Score", `${score}/10`], ["Bits", String(a.bits)], ["GC", s.f.gw || "—"]].map(([k, v]) => h("div", { key: k }, h("span", null, k), h("strong", { className: "truncate" }, v)))),
+        h("div", { className: "lb-code-val" }, h("code", null, s.assetCode.length > 160 ? s.assetCode.slice(0, 160) + "…" : s.assetCode), h("button", { className: "icon-btn", title: "Copiar code", "aria-label": "Copiar code", onClick: () => void this.copy(s.assetCode) }, ic("copy", "small-icon"))),
+        h("ul", { className: "lb-checks" }, checks.map(([t, w, ok]) => h("li", { key: t, className: ok ? "ok" : "" }, (ok ? "✓ " : "· ") + t, h("span", null, ok ? `+${w}` : `0/${w}`)))),
+        h("p", { className: "pi-hint" }, ic("info", "small-icon"), "En la etiqueta: el estándar va donde decía «LVE-14», el tipo donde decía «La Vega» y la tablilla muestra Strength, Score, Bits y GC. El code completo se guarda cifrado en el Historial; en la etiqueta solo va su huella SHA-256 (" + (s.f.assetFingerprint || "…") + ").")) : h("div", { className: "vs-noresult" }, "Cargando catálogo…"));
+  }
+  render() {
+    const s = this.state; const inf = s.info;
+    const form = [
+      h("section", { className: "vs-step", key: "c" }, h("div", { className: "vs-step-label" }, h("span", { className: "vs-num" }, "1"), "Códigos criptográficos", h("small", null, "se generan con el catálogo")),
+        this.codeRow("t"), this.codeRow("k"),
+        h("p", { className: "pi-hint" }, ic("info", "small-icon"), "La private key queda impresa en la etiqueta (texto y barras) y sus 4 primeros caracteres van en grande: trátala como un identificador visible, no como un secreto.")),
+      h("section", { className: "vs-step", key: "n" }, h("div", { className: "vs-step-label" }, h("span", { className: "vs-num" }, "2"), "Encabezado"),
+        h("div", { className: "lb-fixed" }, h("strong", null, "HSC"), h("span", null, "Texto fijo de la etiqueta: siempre se imprime «HSC» encima de la private key."))),
+      h("section", { className: "vs-step", key: "d" }, h("div", { className: "vs-step-label" }, h("span", { className: "vs-num" }, "3"), "Activo: DNI y tamaño"),
+        h("div", { className: "lb-grid" }, this.input("dni", "DNI", "000-0000000-0", 24),
+          h("label", { className: "lb-field", key: "fs" }, h("span", null, "File size"),
+            h("div", { className: "lb-inrow" }, h("input", { value: s.f.fileSize, maxLength: 24, placeholder: "Ej. 2.4 MB", onChange: (e: any) => { this.setState({ measured: false }); this.setF("fileSize", e.target.value); } }),
+              h("button", { className: "icon-btn", type: "button", title: "Medir un archivo", "aria-label": "Medir un archivo", onClick: (e: any) => { e.preventDefault(); this.sizeIn?.click(); } }, ic("file", "small-icon")),
+              h("input", { type: "file", hidden: true, ref: (el: any) => this.sizeIn = el, onChange: (e: any) => { const f = e.target.files?.[0]; if (f) { this.setState({ measured: true }); this.setF("fileSize", lbSize(f.size)); this.toast("ok", `${f.name}: ${lbSize(f.size)} (${f.size.toLocaleString("es")} bytes)`); } e.target.value = ""; } }))),
+          this.input("call", "Call (pie)", "Teléfono de contacto", 24, { wide: true }))),
+      this.assetSection(),
+      h("section", { className: "vs-step", key: "e" }, h("div", { className: "vs-step-label" }, h("span", { className: "vs-num" }, "5"), "Otros datos"),
+        h("div", { className: "lb-grid" }, this.input("note", "Nota", "Frágil, entregar en recepción…", 60, { wide: true }), this.input("st", "Sigla del code (casilla)", "DIL5", 8), this.input("qrCaption", "Texto bajo el QR", "Digital Asset", 24))),
+    ];
+    const recent = h("div", { className: "lb-recent" },
+      s.recent === null ? h("div", { className: "vs-noresult" }, "Cargando…") : !s.recent.length ? h("div", { className: "vs-noresult" }, ic("tag"), h("strong", null, "Aún no hay etiquetas"), h("span", null, "Las etiquetas guardadas o exportadas aparecen aquí, cifradas con tu code de acceso.")) :
+        s.recent.map((r: any) => h("button", { key: r.ref, className: "lb-rec" + (r.ref === s.ref ? " on" : ""), onClick: () => void this.open(r.ref) }, h("span", { className: "lb-rec-big" }, r.big4),
+          h("span", { className: "lb-rec-t" }, h("strong", { className: "truncate" }, r.number || "—"), h("small", { className: "truncate" }, [r.city, r.toName].filter(Boolean).join(" · ") || "—")),
+          h("span", { className: "lb-rec-m" }, h("code", null, r.ref), h("small", null, relTime(r.created))))));
+    const side = h("div", { className: "lb-side" }, segmented([["form", "Datos"], ["recent", "Recientes"]], s.tab, v => this.setState({ tab: v })), s.tab === "form" ? form : recent);
+    const stage = h("div", { className: "lb-stage" },
+      h("div", { className: "lb-stage-head" }, h("span", null, ic("tag", "small-icon"), s.ref || "Referencia nueva"), h("span", null, s.date || ""), s.previewing ? h("span", { className: "vs-spin" }) : null),
+      s.err ? h("div", { className: "lb-err" }, ic("info", "small-icon"), s.err) : null,
+      s.svg ? h("div", { className: "lb-paper", role: "img", "aria-label": "Vista previa de la etiqueta " + s.ref, dangerouslySetInnerHTML: { __html: s.svg } }) : h("div", { className: "lb-paper empty" }, h("span", { className: "vs-spin" })),
+      inf ? h("div", { className: "lb-chips" },
+        h("span", { className: "lb-chip" }, `QR v${inf.qrVersion} · ${inf.qrModMM.toFixed(2)} mm/módulo · ${inf.qrChars} car.`),
+        h("span", { className: "lb-chip" }, "Ed25519 · " + (s.fp || "").slice(0, 12)),
+        h("span", { className: "lb-chip" }, "4 × 6 in")) : null,
+      h("p", { className: "pi-hint" }, ic("shield", "small-icon"), "El QR contiene el archivo de la etiqueta (.ocglabel) firmado: al escanearlo con el Escáner se verifica y se sube a la app."));
+    const foot = [h("div", { className: "cl-export", key: "x" }, h("span", null, "Exportar"),
+      h("button", { className: "eoc-op", onClick: () => void this.exportAs("pdf") }, "PDF 4×6"), h("button", { className: "eoc-op", onClick: () => void this.exportAs("svg") }, "SVG"),
+      h("button", { className: "eoc-op", onClick: () => void this.exportAs("ocglabel") }, ".ocglabel"), h("button", { className: "eoc-op", onClick: () => this.print() }, ic("printer", "small-icon"), "Imprimir")),
+      h("button", { key: "s", className: "vs-btn vs-primary", disabled: s.busy || !s.svg, onClick: () => void this.save() }, s.busy ? h("span", { className: "vs-spin dark" }) : ic("folder", "small-icon"), "Guardar y abrir carpeta")];
+    const engines = h("div", { className: "eoc-engines" }, h("span", { className: "eoc-engine on" }, "Go · Code 128 + QR alfanumérico + PDF"), h("span", { className: "eoc-engine on" }, "Ed25519 · archivo firmado"), h("span", { className: "eoc-engine on" }, "TypeScript · catálogo de códigos"));
+    return this.shell({ cls: "eoc-dialog lb-dialog", icon: "tag", tag: "LBL", title: "Etiqueta de envío", id: "lb-title", desc: "Etiqueta 4 × 6 in con tus códigos criptográficos en barras, el numeraje, la private key y un QR con el archivo firmado de la etiqueta.", engines, body: h("div", { className: "lb-wrap" }, side, stage), foot });
+  }
+}
+
+// ── Escáner ──
+class ScannerStudio extends ToolDialog {
+  fileIn: HTMLInputElement | null = null;
+  constructor(props: any) {
+    super(props);
+    this.state = { ...this.state, java: true, img: "", imgName: "", kind: "", res: null, working: false, imported: {}, drag: false };
+  }
+  readAs(f: File, how: "text" | "url"): Promise<string> {
+    return new Promise((ok, bad) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result)); fr.onerror = () => bad(new Error("No se pudo leer el archivo")); if (how === "text") fr.readAsText(f); else fr.readAsDataURL(f); });
+  }
+  // Solo SVG y PDF: el SVG se dibuja a 300 ppp en el navegador; el PDF lo rasteriza el servidor a 300 ppp.
+  async readFile(f: File) {
+    const name = f.name.toLowerCase();
+    const isSvg = f.type === "image/svg+xml" || name.endsWith(".svg"), isPdf = f.type === "application/pdf" || name.endsWith(".pdf");
+    if (!isSvg && !isPdf) { this.toast("err", "Solo se escanean etiquetas en SVG o PDF"); return; }
+    if (f.size > 8 << 20) { this.toast("err", "Archivo demasiado grande (máx. 8 MB)"); return; }
+    this.setState({ working: true, res: null, imgName: f.name, kind: isSvg ? "SVG" : "PDF", img: "" });
+    try {
+      if (isSvg) {
+        const svg = await this.readAs(f, "text");
+        if (!/<svg[\s>]/i.test(svg)) throw new Error("El archivo no contiene un SVG válido");
+        const png = await lbRasterizeAny(svg, 2400);
+        this.setState({ img: "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(svg))) });
+        const r = await api("/api/label", "POST", { action: "scan", image: png, java: this.state.java });
+        this.setState({ res: r, working: false });
+      } else {
+        const pdf = await this.readAs(f, "url");
+        const r = await api("/api/label", "POST", { action: "scanpdf", image: pdf, java: this.state.java });
+        this.setState({ res: r, img: r.preview || "", working: false });
+      }
+    } catch (e: any) { this.setState({ working: false }); this.toast("err", e?.message || "Error"); }
+  }
+  async importLabel(text: string) {
+    try {
+      const r = await api("/api/label", "POST", { action: "import", qrText: text });
+      this.setState({ imported: { ...this.state.imported, [text]: r } }); this.toast("ok", "Etiqueta subida a la app · " + r.signed.label.ref);
+      this.props.app?.refreshFiles?.();
+    } catch (e: any) { this.toast("err", e?.message || "Error"); }
+  }
+  card(f: any, i: number) {
+    const s = this.state; const imp = s.imported[f.text];
+    const head = h("div", { className: "sc-card-head" }, h("span", { className: "sc-fmt" }, ic(f.format === "QR" ? "grid" : "barcode", "small-icon"), f.format),
+      (f.engines || []).map((e: string) => h("span", { key: e, className: "sc-eng" }, e === "Go" ? "Go ✓" : "ZXing ✓")));
+    if (f.kind === "label") {
+      const sg = f.signed; const l = sg?.label;
+      return h("div", { key: i, className: "sc-card label " + (f.valid ? "ok" : "bad") }, head,
+        f.error ? h("p", { className: "pi-warn" }, ic("info", "small-icon"), f.error) : [
+          h("div", { key: "v", className: "sc-verdict" }, f.valid ? "✓ Etiqueta OpencriptG con firma válida" : "✗ Firma NO válida: la etiqueta fue alterada", h("small", null, f.local ? "Emitida por este equipo" : "Emitida por otro equipo · clave " + sg.keyFingerprint)),
+          h("div", { key: "g", className: "sc-grid" },
+            [["Referencia", l.ref], ["Fecha", l.date], ["Numeraje", l.number], ["DNI", l.dni], ["File size", l.fileSize], ["Code del activo", l.city], ["Estándar", l.route], ["Strength", l.category], ["Score", l.pcs], ["Bits", l.qty], ["GC", l.gw], ["Seguimiento", l.tracking], ["Private key", l.privateKey]]
+              .map(([k, v]) => h("div", { key: k, className: "sc-kv" }, h("span", null, k), h(k === "Seguimiento" || k === "Private key" || k === "Referencia" ? "code" : "strong", null, v || "—")))),
+          h("div", { key: "b", className: "qr-btns" },
+            imp ? h("span", { className: "sc-done" }, ic("check", "small-icon"), "Subida · " + imp.path) : h("button", { className: "vs-btn primary", disabled: !f.valid, onClick: () => void this.importLabel(f.text) }, ic("upload", "small-icon"), "Subir etiqueta a la app"),
+            imp || f.known ? h("button", { className: "vs-btn", onClick: () => { this.props.app.setState({ lbl: { signed: sg }, scan: false }); } }, ic("tag", "small-icon"), "Abrir en el editor") : null)]);
+    }
+    return h("div", { key: i, className: "sc-card" }, head,
+      h("div", { className: "sc-text" }, h("code", null, f.text), h("button", { className: "icon-btn", title: "Copiar", "aria-label": "Copiar", onClick: () => void this.copy(f.text) }, ic("copy", "small-icon"))),
+      f.role ? h("p", { className: "sc-role" }, ic("check", "small-icon"), (f.role === "tracking" ? "Código de seguimiento" : "Private key") + ` de la etiqueta ${f.ref} · numeraje «${f.number}» · ${f.date}`)
+        : h("p", { className: "sc-role muted" }, ic("info", "small-icon"), `Código de ${f.text.length} caracteres que no corresponde a ninguna etiqueta de este equipo.`));
+  }
+  render() {
+    const s = this.state; const r = s.res;
+    const left = h("div", { className: "sc-left" },
+      h("div", { className: "sc-drop" + (s.img ? " has" : "") + (s.drag ? " over" : ""), tabIndex: 0, role: "button", "aria-label": "Subir etiqueta en SVG o PDF",
+        onClick: () => this.fileIn?.click(), onKeyDown: (e: any) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); this.fileIn?.click(); } },
+        onDragOver: (e: any) => { e.preventDefault(); if (!s.drag) this.setState({ drag: true }); }, onDragLeave: () => this.setState({ drag: false }),
+        onDrop: (e: any) => { e.preventDefault(); this.setState({ drag: false }); const f = e.dataTransfer.files?.[0]; if (f) void this.readFile(f); } },
+        h("input", { type: "file", accept: ".svg,.pdf,image/svg+xml,application/pdf", hidden: true, ref: (el: any) => this.fileIn = el, onChange: (e: any) => { const f = e.target.files?.[0]; if (f) void this.readFile(f); e.target.value = ""; } }),
+        s.img ? [h("img", { key: "i", src: s.img, alt: s.imgName }), h("span", { key: "k", className: "sc-kind" }, s.kind + " · " + s.imgName)]
+          : [h("span", { key: "i", className: "sc-drop-icon" }, ic("upload")), h("strong", { key: "t" }, "Sube la etiqueta en SVG o PDF"), h("small", { key: "s" }, "Arrástrala aquí o haz clic para elegirla · se lee a 300 ppp"),
+            h("span", { key: "f", className: "sc-formats" }, h("b", null, "SVG"), h("b", null, "PDF"))]),
+      h("label", { className: "vs-switch" }, h("input", { type: "checkbox", checked: s.java, onChange: (e: any) => this.setState({ java: e.target.checked }) }), h("span", { className: "vs-switch-track", "aria-hidden": "true" }, h("span", null)), "Comprobar también con ZXing (Java)"),
+      h("p", { className: "pi-hint" }, ic("info", "small-icon"), "Usa el SVG o el PDF que exporta o guarda la herramienta de etiquetas. Se leen los dos Code 128 y el QR con lectores propios en Go; con Java instalado, ZXing confirma cada lectura."));
+    const right = h("div", { className: "sc-right" },
+      s.working ? h("div", { className: "vs-noresult" }, h("span", { className: "vs-spin" }), "Leyendo códigos…") :
+        !r ? h("div", { className: "vs-noresult" }, ic("barcode"), h("strong", null, "Sin lecturas todavía"), h("span", null, "Sube el SVG o el PDF de una etiqueta: verás su archivo firmado y a qué etiqueta pertenece cada código.")) :
+          [h("div", { key: "h", className: "sc-sum" }, h("strong", null, r.found.length ? `${r.found.length} código(s) leído(s)` : "No se encontró ningún código"), h("small", null, `${r.width}×${r.height} px · ${r.ms} ms${r.java ? (r.java.available ? ` · ZXing ${r.java.count ?? 0}` : " · Java no detectado") : ""}`)),
+            !r.found.length ? h("p", { key: "n", className: "pi-warn" }, ic("info", "small-icon"), "Comprueba que el archivo sea una etiqueta exportada por OpencriptG (SVG o PDF).") : null,
+            ...r.found.map((f: any, i: number) => this.card(f, i))]);
+    const engines = h("div", { className: "eoc-engines" }, h("span", { className: "eoc-engine on" }, "Go · lector Code 128 y QR propios"), h("span", { className: "eoc-engine on" }, "Java + ZXing · segunda lectura"), h("span", { className: "eoc-engine on" }, "Ed25519 · verificación de la etiqueta"));
+    return this.shell({ cls: "eoc-dialog sc-dialog", icon: "scan", tag: "SCAN", title: "Escáner de códigos", id: "sc-title", desc: "Sube la etiqueta en SVG o PDF: lee sus códigos de barras y el QR, verifica la firma y la sube a la app.", engines, body: h("div", { className: "sc-wrap" }, left, right) });
+  }
+}

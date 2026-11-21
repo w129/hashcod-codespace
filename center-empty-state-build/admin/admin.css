@@ -526,3 +526,22 @@ a.hadm-btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
   .hadm-tabs--page::-webkit-scrollbar { display: none; }
   .hadm-tabs--page .hadm-tab { padding: 0 16px; white-space: nowrap; }
 }
+
+/* OpencriptG dentro del panel (OpencriptgView.jsx): ocupa el área de trabajo; el programa conserva su propio diseño oscuro. */
+.hadm-ocg { display: flex; flex-direction: column; height: calc(100vh - var(--hadm-head) - 40px); min-height: 520px; border-radius: 14px; overflow: hidden; background: #08090a; border: 1px solid #1f2125; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+.hadm-ocg-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; background: #0e0f11; border-bottom: 1px solid #1f2125; color: #e6e8eb; flex-wrap: wrap; }
+.hadm-ocg-title { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.hadm-ocg-title strong { font-size: 14px; }
+.hadm-ocg-title span { font-size: 12px; color: #8b9098; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hadm-ocg-actions { display: inline-flex; gap: 6px; }
+.hadm-ocg-btn { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid #2a2d33; background: #15171a; color: #e6e8eb; font: 500 12.5px/1 inherit; text-decoration: none; cursor: pointer; transition: border-color .15s, background .15s; }
+.hadm-ocg-btn:hover { border-color: #3a3e45; background: #1b1d21; }
+.hadm-ocg-btn:focus-visible { outline: 2px solid #3987e5; outline-offset: 2px; }
+.hadm-ocg-body { position: relative; flex: 1; min-height: 0; }
+.hadm-ocg-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #08090a; }
+.hadm-ocg-state { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center; color: #b8bcc3; font-size: 13.5px; }
+.hadm-ocg-state p { margin: 0; max-width: 460px; line-height: 1.55; }
+.hadm-ocg-spin { width: 22px; height: 22px; border-radius: 50%; border: 2.5px solid #2a2d33; border-top-color: #e6e8eb; animation: hadm-ocg-spin .8s linear infinite; }
+@keyframes hadm-ocg-spin { to { transform: rotate(360deg); } }
+@media (max-width: 760px) { .hadm-ocg { height: calc(100vh - var(--hadm-head) - 24px); border-radius: 10px; } .hadm-ocg-title span { display: none; } }
+@media (prefers-reduced-motion: reduce) { .hadm-ocg-spin { animation-duration: 2.4s; } .hadm-ocg-btn { transition: none; } }

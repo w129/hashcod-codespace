@@ -1,0 +1,21 @@
+[package]
+name = "cev-rust"
+version = "1.0.0"
+edition = "2021"
+description = "OpencriptG CEV: verificador criptográfico (RustCrypto) y núcleo matemático (Rust → WebAssembly)"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+aes-gcm = { version = "0.10", default-features = false, features = ["aes", "alloc"] }
+hkdf = "0.12"
+hmac = "0.12"
+sha2 = "0.10"
+
+[profile.release]
+opt-level = "s"
+lto = true
+panic = "abort"
+codegen-units = 1

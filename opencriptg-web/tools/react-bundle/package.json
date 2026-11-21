@@ -1,0 +1,17 @@
+{
+  "name": "opencriptg-react-bundle",
+  "version": "1.0.0",
+  "description": "React 19 local para OpencriptG",
+  "scripts": {
+    "build": "./build.sh"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "esbuild": "^0.25.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "private": true
+}

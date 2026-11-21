@@ -57,21 +57,6 @@ RUN go test ./internal/convert ./internal/sheet ./internal/meeting \
     && go build -trimpath -ldflags="-s -w" -o /out/opencriptg-server ./cmd/desktop \
     && test -s /out/opencriptg-server
 
-# SignuDoc (github.com/NYLLON-SOFTWARE/SignuDoc, MIT): la app de firma electrónica tal cual, en el commit fijado, más signudoc/overlay
-# (almacenamiento en Supabase Storage y servidor autónomo de Next.js). docs/SIGNUDOC.md. Corre con su propio Node 24.
-FROM public.ecr.aws/docker/library/node:24.22.2-bookworm-slim AS signudoc-builder
-ARG SIGNUDOC_COMMIT=4bbf6563fae243700fcf9b9e2c73b355926c75b2
-RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates && rm -rf /var/lib/apt/lists/*
-WORKDIR /src
-RUN git init -q signudoc && cd signudoc && git remote add origin https://github.com/NYLLON-SOFTWARE/SignuDoc.git \
-    && git fetch -q --depth 1 origin "$SIGNUDOC_COMMIT" && git checkout -q FETCH_HEAD
-COPY signudoc/overlay/ /src/signudoc/
-RUN cd signudoc && npm ci --no-fund --no-audit \
-    && NEXT_OUTPUT=standalone NEXT_TELEMETRY_DISABLED=1 npm run build \
-    && mkdir -p /out && cp -a .next/standalone /out/signudoc \
-    && cp -a .next/static /out/signudoc/.next/static && cp -a public /out/signudoc/public && cp -a db /out/signudoc/db \
-    && test -s /out/signudoc/server.js && test -d /out/signudoc/node_modules/pg
-
 # Pinned to the exact patched release for CVE-2026-109618 / CVE-2026-109619 (unauthenticated RCE via
 # OOM-corruption / stale-global-state handling, fixed in PHP 8.5.12 / 8.4.27 / 8.3.36 / 8.2.35; php.net
 # security advisory, 2026-10-21). 8.1 itself reached end-of-life in Nov 2024 and was never a fixed target.
@@ -127,9 +112,6 @@ RUN chmod 0755 /usr/local/bin/hashcod-file-vault-totp
 COPY --from=caddy-builder /usr/bin/caddy /usr/local/bin/caddy
 RUN chmod +x /usr/local/bin/caddy
 COPY --from=opencriptg-builder /out/opencriptg-server /usr/local/bin/opencriptg-server
-COPY --from=signudoc-builder /out/signudoc /opt/signudoc
-COPY --from=signudoc-builder /usr/local/bin/node /opt/node24/bin/node
-RUN chown -R l8user:l8group /opt/signudoc/.next && chmod 0755 /opt/node24/bin/node
 # Motores opcionales del Convertidor de archivos de OpencriptG (audio/vídeo, documentos, imágenes, PostScript).
 RUN chmod 0755 /usr/local/bin/opencriptg-server \
     && apt-get update && apt-get install -y --no-install-recommends ffmpeg pandoc imagemagick ghostscript \

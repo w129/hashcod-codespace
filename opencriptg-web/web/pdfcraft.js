@@ -6,7 +6,7 @@
 //   pdfcraft:save   → Guardar / Guardar como / Exportar        pdfcraft:saved ← guardado (se guarda en codes/pdf/ del laboratorio)
 //   pdfcraft:dirty  → hay cambios sin guardar                  pdfcraft:failed → no se pudo abrir o guardar
 // Firmar: dentro de PdfCraft, «Fill & Sign» (firma dibujada, escrita o imagen) y «Sign with a Digital ID» (firma digital PAdES con
-// certificado .p12/.pfx). Para enviar a firmar a otras personas, la plataforma tiene SignuDoc (docs/SIGNUDOC.md de la plataforma).
+// certificado .p12/.pfx).
 class PdfCraftStudio extends ToolDialog {
     constructor(props) {
         super(props);
@@ -134,80 +134,5 @@ class PdfCraftStudio extends ToolDialog {
         const body = h("div", { className: "pc-wrap" }, bar, h("div", { className: "pc-stage" }, s.status === "loading" ? h("div", { className: "pc-loading", role: "status" }, h("span", { className: "vs-spin" }), "Cargando PdfCraft… (la primera vez descarga unos 22 MB)") : null, h("iframe", { className: "pc-frame", title: "PdfCraft", src: ocgUrl("/pdfcraft/index.html?host=parent&author=OpencriptG"), ref: (el) => { this.frame = el; }, allow: "clipboard-read; clipboard-write" })));
         const engines = h("div", { className: "eoc-engines" }, h("span", { className: "eoc-engine on" }, "PdfCraft 0.21 · Rust → WebAssembly"), h("span", { className: "eoc-engine on" }, "Firma PAdES con Digital ID"), h("span", { className: "eoc-engine on" }, "OCR local (ocrs)"));
         return this.shell({ cls: "pc-dialog", icon: "file", tag: "PDF", title: "PdfCraft", id: "pc-title", desc: "Lee, organiza, combina, divide, protege, rellena y firma PDF. La app original, sin cambios, dentro de OpencriptG.", engines, body });
-    }
-}
-// ── SignuDoc: enviar documentos a firmar (solo en el panel; la app tal cual corre en la plataforma, docs/SIGNUDOC.md) ──
-// SignuDoc (github.com/NYLLON-SOFTWARE/SignuDoc, MIT) vive en su propio dominio y tiene sus propias cuentas: aquí se ve su estado
-// (GET /api/admin/signudoc de la plataforma, solo administradores), el token de su primera configuración y cómo empezar.
-class SignuDocStudio extends ToolDialog {
-    constructor(props) { super(props); this.state = { ...this.state, st: null, err: "", showTok: false, lib: null }; }
-    componentDidMount() { super.componentDidMount(); void this.load(); }
-    async load() {
-        this.setState({ err: "" });
-        try {
-            const r = await fetch("/api/admin/signudoc", { credentials: "same-origin", cache: "no-store" });
-            const d = await r.json().catch(() => ({}));
-            if (!r.ok || !d.ok)
-                throw new Error(d.error || `HTTP ${r.status}`);
-            this.setState({ st: d });
-        }
-        catch (e) {
-            this.setState({ err: (e === null || e === void 0 ? void 0 : e.message) || "No se pudo consultar SignuDoc", st: null });
-        }
-    }
-    async libList() {
-        try {
-            const r = await api("/api/outbox", "POST", { action: "list" });
-            this.setState({ lib: (r.items || []).filter((f) => /\.pdf$/i.test(f.name)).slice(0, 30) });
-        }
-        catch (e) {
-            this.toast("err", (e === null || e === void 0 ? void 0 : e.message) || "Error");
-        }
-    }
-    // Descarga al equipo un PDF del laboratorio para subirlo en SignuDoc (sus documentos entran por su propia página).
-    async grab(f) {
-        try {
-            const parts = [];
-            let off = 0, size = f.size;
-            do {
-                const r = await api("/api/outbox", "POST", { action: "read", path: f.path, offset: off });
-                const bin = atob(r.data);
-                const u = new Uint8Array(bin.length);
-                for (let i = 0; i < bin.length; i++)
-                    u[i] = bin.charCodeAt(i);
-                parts.push(u);
-                off += u.length;
-                size = r.size;
-                if (!u.length)
-                    break;
-            } while (off < size);
-            const url = URL.createObjectURL(new Blob(parts, { type: "application/pdf" }));
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = f.name;
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            setTimeout(() => URL.revokeObjectURL(url), 60000);
-            this.toast("ok", `${f.name} descargado: súbelo en «New envelope» de SignuDoc`);
-        }
-        catch (e) {
-            this.toast("err", (e === null || e === void 0 ? void 0 : e.message) || "No se pudo descargar");
-        }
-    }
-    row(label, ok, text) {
-        return h("div", { className: "sd-row", key: label }, h("span", { className: "sd-dot " + (ok === null ? "wait" : ok ? "ok" : "bad") }), h("span", { className: "sd-k" }, label), h("span", { className: "sd-v" }, text));
-    }
-    render() {
-        const s = this.state, st = s.st;
-        const body = h("div", { className: "sd-wrap" }, s.err ? h("div", { className: "lb-err", role: "alert" }, ic("info", "small-icon"), s.err, h("button", { className: "vs-btn", onClick: () => void this.load() }, "Reintentar"))
-            : !st ? h("div", { className: "vs-noresult" }, h("span", { className: "vs-spin" }), "Consultando SignuDoc…")
-                : [
-                    h("section", { className: "vs-step", key: "st" }, h("div", { className: "vs-step-label" }, h("span", { className: "vs-num" }, "1"), "Estado"), this.row("Servicio", !st.installed ? false : st.running ? true : null, !st.installed ? "No está instalado en esta imagen" : st.running ? "En marcha" : "Arrancando… (tarda un minuto tras cada despliegue)"), this.row("Dirección", true, st.url), this.row("Correo", st.email, st.email ? "Resend conectado: los firmantes reciben su enlace por correo" : "Sin RESEND_API_KEY: SignuDoc no puede enviar los enlaces de firma por correo"), this.row("Documentos", st.storage === "supabase", st.storage === "supabase" ? "Supabase Storage (bucket privado «signudoc»)" : "Disco del contenedor: se borran en cada despliegue"), h("button", { className: "vs-btn", onClick: () => void this.load() }, ic("refresh", "small-icon"), "Actualizar")),
-                    st.setupPending ? h("section", { className: "vs-step", key: "su" }, h("div", { className: "vs-step-label" }, h("span", { className: "vs-num" }, "2"), "Primera configuración"), h("p", { className: "pi-hint" }, ic("info", "small-icon"), "Abre SignuDoc, pon el nombre de la organización, el correo de soporte y tu cuenta de administrador, y pega este token en «Setup token». Solo hace falta una vez."), h("div", { className: "lb-code-val" }, h("code", null, s.showTok ? st.setupToken : "•".repeat(24)), h("button", { className: "icon-btn", title: s.showTok ? "Ocultar" : "Mostrar", onClick: () => this.setState({ showTok: !s.showTok }) }, ic("key", "small-icon")), h("button", { className: "icon-btn", title: "Copiar", onClick: () => void this.copy(st.setupToken, "Token copiado") }, ic("copy", "small-icon")))) : null,
-                    h("section", { className: "vs-step", key: "go" }, h("div", { className: "vs-step-label" }, h("span", { className: "vs-num" }, st.setupPending ? "3" : "2"), "Enviar un documento a firmar"), h("ol", { className: "sd-steps" }, h("li", null, "En SignuDoc, «New envelope»: sube el PDF."), h("li", null, "Añade los firmantes (orden o a la vez) y coloca sus campos: firma, iniciales, fecha, texto…"), h("li", null, "Envía. Cada firmante abre su enlace y firma dibujando o escribiendo; al final todos reciben el PDF sellado (PAdES) con su certificado de auditoría.")), h("div", { className: "sd-actions" }, h("a", { className: "vs-btn vs-primary", href: st.url, target: "_blank", rel: "noopener" }, ic("right", "small-icon"), "Abrir SignuDoc"), h("button", { className: "vs-btn", onClick: () => void this.libList() }, ic("download", "small-icon"), "Descargar un PDF del laboratorio"), h("button", { className: "vs-btn", onClick: () => { var _a; (_a = this.props.app) === null || _a === void 0 ? void 0 : _a.setState({ pdf: true }); this.close(); } }, ic("pen", "small-icon"), "Firmar yo mismo con PdfCraft")), s.lib ? h("div", { className: "pc-lib-list sd-lib" }, s.lib.length ? s.lib.map((f) => h("button", { key: f.path, className: "ob-row", onClick: () => void this.grab(f) }, h("span", { className: "ob-ico" }, "PDF"), h("span", { className: "ob-t" }, h("strong", { className: "truncate" }, f.name), h("small", null, `${f.tool || "Laboratorio"} · ${obSize(f.size)}`))))
-                        : h("div", { className: "vs-noresult" }, "No hay PDF en el laboratorio")) : null)
-                ]);
-        return this.shell({ cls: "eoc-dialog sd-dialog", icon: "pen", tag: "FIRMA", title: "SignuDoc", id: "sd-title", desc: "Firma electrónica para enviar documentos a otras personas: campos, orden de firma, PDF sellado y certificado de auditoría. La app SignuDoc tal cual, en la plataforma.", body });
     }
 }

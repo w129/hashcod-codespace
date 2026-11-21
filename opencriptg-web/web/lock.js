@@ -11,6 +11,7 @@ class LockGate extends React.Component {
         this.setState({ busy: true, error: "", fileName: name });
         try {
             const r = await api("/api/lock/unlock", "POST", { text });
+            ocgSavePass(r);
             this.setState({ busy: false });
             this.props.onStage(r.stage);
         }
@@ -53,6 +54,7 @@ class LockGate extends React.Component {
                 this.setState({ saving: false, error: "Elige dónde guardar tu code para continuar." });
                 return;
             }
+            ocgSavePass(r);
             this.setState({ saving: false, saved: r.saved });
         }
         catch (e) {

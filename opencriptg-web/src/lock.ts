@@ -9,6 +9,7 @@ class LockGate extends React.Component {
     this.setState({ busy: true, error: "", fileName: name });
     try {
       const r = await api("/api/lock/unlock", "POST", { text });
+      ocgSavePass(r);
       this.setState({ busy: false });
       this.props.onStage(r.stage);
     } catch (e: any) { this.setState({ busy: false, error: e?.message || "No se pudo comprobar", shake: this.state.shake + 1 }); }
@@ -32,6 +33,7 @@ class LockGate extends React.Component {
     try {
       const r = await api("/api/lock/create", "POST", { value: s.value, codeId: s.pick.id, variant: s.pick.variant, label: s.pick.label, mode });
       if (r.cancelled) { this.setState({ saving: false, error: "Elige dónde guardar tu code para continuar." }); return; }
+      ocgSavePass(r);
       this.setState({ saving: false, saved: r.saved });
     } catch (e: any) {
       if (mode === "saveas" && /solo está disponible en Windows/.test(e?.message || "")) return this.create("downloads");

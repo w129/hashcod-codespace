@@ -14,6 +14,8 @@ con versión y **SHA-256 fijados**: si un archivo no coincide, la construcción 
 
 - los `<script>` escritos dentro de `index.html` pasan a `inline-N.js` (mismo orden y tipo), para cumplir la CSP de
   OpencriptG sin `'unsafe-inline'`;
+- si un cargador en una subcarpeta busca `./snippets/` junto a sí (PhotoCraft 0.23.1: `app/photocraft-web.js`) y el zip
+  solo la trae en la raíz, se copia allí; sin eso PhotoCraft se quedaba en «Loading PhotoCraft…»;
 - los `.wasm` se guardan comprimidos (`.wasm.gz`); el servidor los entrega con `Content-Encoding: gzip`.
 
 Quedan en `/opt/craft-apps/<app>/` con `apps.json`. Para actualizar una app: cambia versión y SHA-256 en `APPS`.

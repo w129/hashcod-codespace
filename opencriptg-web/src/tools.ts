@@ -41,7 +41,7 @@ class ToolDialog extends React.Component {
     return h("div", { className: "vs-overlay" + (s.closing ? " out" : ""), onMouseDown: (e: any) => { if (e.target === e.currentTarget && !s.busy) this.close(); } },
       h("section", { className: "vs-dialog " + o.cls + (s.closing ? " out" : ""), role: "dialog", "aria-modal": "true", "aria-labelledby": o.id },
         h("header", { className: "vs-head" }, h("span", { className: "vs-head-icon" }, ic(o.icon)), h("div", { style: { minWidth: 0, flex: 1 } }, h("h2", { id: o.id }, h("span", { className: "eoc-tag" }, o.tag), o.title), h("p", null, o.desc)),
-          outboxBtn(this, (o as any).tool || OB_TAG_TOOL[o.tag] || "", o.title),
+          outboxBtn(this, OB_TAG_TOOL[o.tag] || "", o.title),
           h("button", { className: "vs-close", "aria-label": "Cerrar (Esc)", onClick: () => this.close(), disabled: s.busy }, ic("x", "small-icon"))),
         o.engines || null,
         h("div", { className: "vs-body" }, o.body),

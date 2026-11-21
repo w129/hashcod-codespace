@@ -22,7 +22,7 @@ const outboxChunk = 4 << 20 // lo mismo que guarda la plataforma por trozo
 
 // carpeta de resultados → herramienta que los crea
 var outboxRoots = []struct{ dir, tool string }{
-	{"codes/cipherline", "CipherLine"}, {"codes/pdf", "PdfCraft"}, {"codes/craft", "ArtCraft"}, {"codes/labels", "Etiquetas"}, {"codes/markdown", "Documentos"}, {"codes/hojas", "Registros"},
+	{"codes/cipherline", "CipherLine"}, {"codes/pdf", "PdfCraft"}, {"codes/labels", "Etiquetas"}, {"codes/markdown", "Documentos"}, {"codes/hojas", "Registros"},
 	{"codes/reuniones", "Reuniones"}, {"codes/convertidos", "Convertidor"}, {"codes/eoc", "EOC"}, {"codes/dvc", "DVC"}, {"codes/cev", "CEV"},
 	{"cev", "CEV"}, {"codes/iad", "In Attack Done"}, {"codes/vb", "Vertical breakdown"}, {"codes/pullinyec", "Pull inyec"},
 	{"codes/batch", "Generador por lotes"}, {"codes/names", "Archivo · nombres"}, {"vault", "Archivo · bóveda"},
@@ -42,11 +42,6 @@ func outboxToolFor(rel string) string {
 	rel = filepath.ToSlash(rel)
 	if strings.HasPrefix(rel, outboxDownloads) {
 		return "Exportado"
-	}
-	if strings.HasPrefix(rel, "codes/craft/") { // codes/craft/<app>/… → la app que lo guardó
-		if app := strings.SplitN(strings.TrimPrefix(rel, "codes/craft/"), "/", 2)[0]; reCraftApp.MatchString(app) && strings.Contains(strings.TrimPrefix(rel, "codes/craft/"), "/") {
-			return craftLabel(app)
-		}
 	}
 	for _, r := range outboxRoots {
 		if strings.HasPrefix(rel, r.dir+"/") {
@@ -206,19 +201,4 @@ func (a *api) registerOutbox(mux *http.ServeMux) {
 			jsonOut(w, 400, map[string]string{"error": "acción no válida"})
 		}
 	}))
-}
-
-// craftLabel: nombre de una app de ArtCraft como lo escribe ArtCraft (photocraft → PhotoCraft, cadcraft → CADCraft).
-func craftLabel(app string) string {
-	switch app {
-	case "cadcraft":
-		return "CADCraft"
-	case "craft-anything":
-		return "Craft Anything"
-	}
-	base := strings.TrimSuffix(app, "craft")
-	if base == "" {
-		return app
-	}
-	return strings.ToUpper(base[:1]) + base[1:] + "Craft"
 }

@@ -29,6 +29,40 @@ http://*.{$HASHCOD_PROJECTS_DOMAIN:p.hashcodcodespace.dev}:{$PORT:8000}, http://
 	}
 }
 
+# OpenPencil is an isolated origin. The upstream online daemon never receives
+# Hashcod cookies or client-supplied MCP authorization headers.
+http://{$HASHCOD_OPENPENCIL_EDITOR_HOST:openpencil.invalid}:{$PORT:8000} {
+	encode gzip zstd
+	header {
+		Content-Security-Policy "frame-ancestors 'self' {$HASHCOD_OPENPENCIL_PLATFORM_ORIGIN:https://hashcodcodespace.dev}; object-src 'none'; base-uri 'none'"
+		Referrer-Policy "no-referrer"
+		X-Content-Type-Options "nosniff"
+	}
+
+	handle /_hashcod/launch {
+		request_body {
+			max_size 2KB
+		}
+		reverse_proxy 127.0.0.1:8013
+	}
+
+	handle /api/v1/session {
+		reverse_proxy 127.0.0.1:8013 {
+			header_up Cookie "op_hub_session={http.request.cookie.__Host-hashcod-openpencil}"
+		}
+	}
+
+	handle {
+		reverse_proxy 127.0.0.1:8012 {
+			header_up Cookie "op_hub_session={http.request.cookie.__Host-hashcod-openpencil}"
+			header_up -Authorization
+			header_up -X-OpenPencil-Token
+			header_down -Set-Cookie
+			header_down -Access-Control-Allow-Origin
+		}
+	}
+}
+
 # Railway termina TLS en el edge. Caddy solo escucha HTTP interno en $PORT.
 http://:{$PORT:8000} {
 	# Health check: Caddy responde cuando PHP está vivo.
@@ -67,6 +101,8 @@ http://:{$PORT:8000} {
 		header Cache-Control "no-store"
 		respond "Not Found" 404
 	}
+	@privateOpenPencil path /openpencil-runtime /openpencil-runtime/*
+	respond @privateOpenPencil 404
 	@privateMagpie path /magpie-build /magpie-build/*
 	handle @privateMagpie {
 		header Cache-Control "no-store"

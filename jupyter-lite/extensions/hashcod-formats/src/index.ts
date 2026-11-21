@@ -20,6 +20,7 @@ import { registerWebPreview } from './web-preview';
 import accountDrive from './account-drive';
 import { addOpencriptg } from './opencriptg';
 import { addKikumap } from './kikumap';
+import { addOpenPencil } from './openpencil';
 import { bunSvg, clojureSvg, coffeeSvg, composeSvg, dartSvg, handlebarsSvg, javaSvg, makefileSvg, shellSvg, dotenvSvg, gitSvg, logSvg, xmlSvg, juliaSvg, latexSvg, lessSvg, yamlSvg } from './icons';
 
 // Original HTML5, CSS3 and TypeScript artwork from Devicon 2.16.0 (MIT).
@@ -215,6 +216,7 @@ const plugin: JupyterFrontEndPlugin<void> = {
     });
     launcher.add({ command: addJupyterSvr(app, browser), category: 'Other', rank: 95 });
     launcher.add({ command: addKikumap(app), category: 'Other', rank: 96 });
+    launcher.add({ command: addOpenPencil(app), category: 'Other', rank: 97 });
     launcher.add({ command: addOpencriptg(app, () => browser.model.path), category: 'Other', rank: 59 });
   }
 };

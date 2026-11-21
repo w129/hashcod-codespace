@@ -190,6 +190,30 @@ if [ "${HASHCOD_SKIP_PHP_ROUTER:-0}" != "1" ] && [ -f /var/www/html/router.php ]
   fi
 fi
 
+# OpenPencil's original multi-account host uses a private adapter for Hashcod
+# identities. Only the dedicated virtual host can reach either listener.
+case "${HASHCOD_OPENPENCIL_EDITOR_ORIGIN:-}" in
+  https://*)
+    if php -r 'require "/var/www/html/openpencil-runtime/session.php"; exit(openPencilConfigured() ? 0 : 1);' \
+      && [ -n "${OPENPENCIL_ONLINE_DATA_DIR:-}" ] && [ -x /opt/openpencil/op-host-web-server ]; then
+      export HASHCOD_OPENPENCIL_EDITOR_HOST="${HASHCOD_OPENPENCIL_EDITOR_ORIGIN#https://}"
+      export OPENPENCIL_HUB_BASE_URL="http://127.0.0.1:8013"
+      export OPENPENCIL_WEB_ALLOWED_ORIGINS="$HASHCOD_OPENPENCIL_EDITOR_ORIGIN"
+      mkdir -p "$OPENPENCIL_ONLINE_DATA_DIR"
+      if [ "$(id -u)" = "0" ]; then
+        chown l8user:l8group "$OPENPENCIL_ONLINE_DATA_DIR"
+        gosu l8user php -S 127.0.0.1:8013 /var/www/html/openpencil-runtime/hub.php &
+        gosu l8user /opt/openpencil/op-host-web-server --serve-web 8012 --host 127.0.0.1 --online &
+      else
+        php -S 127.0.0.1:8013 /var/www/html/openpencil-runtime/hub.php &
+        /opt/openpencil/op-host-web-server --serve-web 8012 --host 127.0.0.1 --online &
+      fi
+    else
+      echo "[l8] OpenPencil is disabled: check its origins, session key and data directory"
+    fi
+    ;;
+esac
+
 if [ -n "${HASHCOD_MINIRED_DATABASE_URL:-}" ]; then
   touch /tmp/l8-minired.log
   chmod 666 /tmp/l8-minired.log

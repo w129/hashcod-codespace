@@ -31,6 +31,8 @@ RUN cd /src/cns/go && go mod download && go test ./... \
     && bash /src/cns/scripts/build-engine.sh /out \
     && test -s /out/cns.wasm && test -s /out/wasm_exec.js && test -s /out/cns.json
 
+FROM ghcr.io/zseven-w/openpencil-web:v0.8.5@sha256:cde598b84c61410991b4eae80e792f12780027905b755b96f2e70f5d76e1e514 AS openpencil-upstream
+
 FROM public.ecr.aws/docker/library/caddy:2-alpine AS caddy-builder
 
 FROM public.ecr.aws/docker/library/golang:1.24-alpine AS markdown-tools-builder
@@ -250,6 +252,13 @@ RUN python3 -m venv /opt/jupyterlite-py \
     && chown -R l8user:l8group /var/www/html/jupyter
 COPY --from=godev-builder --chown=l8user:l8group /out /var/www/html/jupyter/godev
 COPY --from=cns-builder --chown=l8user:l8group /out /var/www/html/jupyter/cns
+# Original ZSeven-W editor and CanvasKit web bundle, kept on a separate browser origin.
+COPY --from=openpencil-upstream /app/ /opt/openpencil/
+COPY openpencil-runtime/LICENSE.openpencil /opt/openpencil/LICENSE
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libfontconfig1 libfreetype6 fonts-noto-cjk \
+    && rm -rf /var/lib/apt/lists/* \
+    && test -s /opt/openpencil/web-bundle/op_host_web_bg.wasm
 # An invalid Caddyfile must fail the build (the running deployment stays up) instead of failing at start.
 RUN caddy validate --config /var/www/html/Caddyfile --adapter caddyfile
 

@@ -9,6 +9,8 @@
  * period (free or Pro). Own CSP: WebAssembly and workers allowed; Pyodide and its scientific packages from cdn.jsdelivr.net;
  * `%pip install` from PyPI. Framed only by the platform itself.
  */
+require_once __DIR__ . '/openpencil-runtime/launch.php';
+
 const JUPYTER_PREFIX = '/jupyter/';
 
 /** The build lives at <docroot>/jupyter/: Caddy serves its .js/.wasm/.css straight from there (Caddyfile @static), this file the rest. */
@@ -24,9 +26,10 @@ function jupyterAppHeaders(string $type, bool $html, string $inlineHashes = ''):
     header('Cache-Control: ' . ($html ? 'no-cache' : 'public, max-age=3600'));
     // JupyterLab's bundles use eval in a few places and Pyodide compiles WebAssembly: both are needed for the kernel to start.
     // Go Dev Studio's module manager reads the Go module proxy and checksum database (proxy.golang.org, sum.golang.org).
+    $openPencilFrame = openPencilConfigured() ? ' ' . openPencilOrigin('HASHCOD_OPENPENCIL_EDITOR_ORIGIN') : '';
     header("Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval'" . $inlineHashes . " https://cdn.jsdelivr.net; worker-src 'self' blob:; "
         . "connect-src 'self' https://cdn.jsdelivr.net https://pypi.org https://files.pythonhosted.org https://proxy.golang.org https://sum.golang.org; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; "
-        . "font-src 'self' data:; frame-src 'self' blob:; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'");
+        . "font-src 'self' data:; frame-src 'self' blob:" . $openPencilFrame . "; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'");
 }
 
 /** Returns true when the request was answered. */
@@ -40,6 +43,11 @@ function jupyterAppServe(string $uri): bool {
         platformPeriodGuard(false);
         require_once __DIR__ . '/account-addons-lib.php';
         accountAddonGuard('jupyter');   // Jupyter MFA is sold apart: only accounts an administrator assigned it to
+    }
+    if ($uri === JUPYTER_PREFIX . 'openpencil') {
+        require_once __DIR__ . '/account-addons-lib.php';
+        openPencilLaunch();
+        return true;
     }
     if ($pluginCatalog) {
         require_once __DIR__ . '/jupyter-plugin-catalog.php';

@@ -99,3 +99,33 @@ En esta vista, los scripts TypeScript se transpilan como archivos de navegador. 
 En Jupyter MFA web, **Crystalsin → Guardar en Use** publica una copia del Markdown y de la ficha en el catálogo compartido. Cualquier cuenta con acceso a Jupyter MFA puede consultarlo. La cuenta que publicó la ficha puede actualizarla o retirarla. El archivo original sigue en su espacio privado.
 
 El catálogo anterior de IndexedDB se conserva en el dispositivo. Para compartir una ficha anterior, publícala de nuevo desde su Markdown y su cuenta. El modo de escritorio sin conexión conserva su catálogo local.
+
+## OpenPencil en Other
+
+El lanzador abre **OpenPencil de ZSeven-W** en una pestaña de JupyterLab. El
+contenedor incluye el editor web original v0.8.5 y sus recursos CanvasKit. El
+modo multiusuario guarda el documento de cada cuenta en un directorio
+independiente. Los agentes web usan las credenciales configuradas en el editor.
+La aplicación nativa de OpenPencil proporciona las integraciones de CLI.
+
+El editor usa un host dedicado dentro del mismo sitio. En producción, usa
+`https://openpencil--editor.p.hashcodcodespace.dev` bajo el dominio comodín de
+Railway. El doble guion evita colisiones con los nombres de proyectos publicados.
+Configura estas variables en el servicio de Hashcod:
+
+| Variable | Valor |
+| --- | --- |
+| `HASHCOD_OPENPENCIL_PLATFORM_ORIGIN` | `https://hashcodcodespace.dev` |
+| `HASHCOD_OPENPENCIL_EDITOR_ORIGIN` | `https://openpencil--editor.p.hashcodcodespace.dev` |
+| `HASHCOD_OPENPENCIL_SESSION_KEY` | Secreto aleatorio de al menos 32 caracteres |
+| `OPENPENCIL_ONLINE_DATA_DIR` | Directorio en el volumen persistente del editor, por ejemplo `/data/openpencil` |
+
+Jupyter verifica la cuenta y el acceso al complemento al abrir el editor. El
+adaptador emite una sesión de dos horas mediante una cookie exclusiva del host
+del editor. Caddy dirige el tráfico del editor al servidor original y los dos
+procesos internos escuchan únicamente en loopback. Si caduca la sesión, cierra
+la pestaña de OpenPencil en Jupyter y ábrela de nuevo desde Other.
+
+El instalador local de Hashcod incluye la entrada de Jupyter. En instalaciones
+sin el servicio web de OpenPencil, esta entrada enlaza a la distribución nativa
+de ZSeven-W, donde los diseños se guardan localmente.

@@ -7,6 +7,7 @@ declare(strict_types=1);
 $root = dirname(__DIR__, 2);
 putenv('L8_DATA_ENCRYPTION_KEY=' . str_repeat('ab', 32));
 putenv('HASHCOD_STATE_DATABASE_URL=off');
+putenv('INBOX_STORAGE=db');   // las dos primeras variantes guardan los archivos en la base de datos; la tercera, en Supabase Storage (simulado)
 require_once $root . '/inbox-lib.php';
 $n = 0;
 function check($ok, string $name): void { global $n; if (!$ok) { fwrite(STDERR, "FAIL: $name\n"); exit(1); } $n++; }
@@ -100,12 +101,56 @@ function suite(string $mode): void {
     }
 }
 
+/** Archivos en Supabase Storage (servidor simulado): fuera de la base de datos, cifrados, borrables y sin restos de subidas abandonadas. */
+function suiteSupabase(string $mode, int $port): void {
+    $fake = fn() => json_decode((string)file_get_contents("http://127.0.0.1:$port/__dump", false, stream_context_create(['http' => ['header' => "apikey: service-test\r\nAuthorization: Bearer service-test\r\n"]])), true);
+    $a = '44444444-4444-4444-8444-' . substr(bin2hex(random_bytes(6)), 0, 12);
+    $b = '55555555-5555-4555-8555-' . substr(bin2hex(random_bytes(6)), 0, 12);
+    putenv('INBOX_STORAGE=db'); inboxSb(true);
+    [$old] = send($a, 'antiguo.txt', 'en la base de datos');                       // envío previo, guardado en la base de datos
+    putenv('INBOX_STORAGE'); putenv("HASHCOD_AUTH_SUPABASE_URL=http://127.0.0.1:$port"); putenv('HASHCOD_AUTH_SUPABASE_SERVICE_KEY=service-test'); inboxSb(true);
+    check(inboxSb() !== null && inboxSb()['bucket'] === 'hashcod-inbox', "sb/$mode: usa Supabase Storage con las credenciales del proyecto de cuentas");
+    $big = random_bytes(2 * INBOX_CHUNK + 777);
+    [$it, $err] = send($a, 'grande.bin', $big);
+    check($it !== null && $it['store'] === 'supabase' && $it['chunks'] === 3, "sb/$mode: envío grande en 3 trozos a Supabase ($err)");
+    $d = $fake(); $mine = array_values(array_filter($d['objects'], fn($o) => str_starts_with($o['k'], "hashcod-inbox/$a/{$it['id']}/")));
+    check(in_array('hashcod-inbox', $d['buckets'], true), "sb/$mode: bucket privado creado");
+    check(count($mine) === 3 && count(array_filter($mine, fn($o) => $o['head'] === 'l8e1:')) === 3, "sb/$mode: los 3 trozos están en Supabase, cifrados");
+    if ($mode === 'pg') check(sharedKvRun(fn(PDO $p) => $p->query("SELECT count(*) FROM hc_kv WHERE ns='inbox' AND k LIKE '$a/{$it['id']}/%'")->fetchColumn()) == 0, "sb/$mode: el archivo no ocupa la base de datos");
+    else check(!is_dir(inboxDir($a) . '/' . $it['id']), "sb/$mode: el archivo no ocupa el disco local");
+    check(inboxGetContent($a, inboxLoad($a)[0]) === $big, "sb/$mode: la cuenta recupera el archivo byte a byte");
+    check(inboxGetContent($b, $it) === null, "sb/$mode: otra cuenta no puede leerlo");
+    check(inboxGetContent($a, inboxFind(inboxLoad($a), $old['id'])) === 'en la base de datos', "sb/$mode: los envíos guardados antes en la base de datos se siguen leyendo");
+    inboxMutate($a, fn(array $items) => array_values(array_filter($items, fn($x) => $x['id'] !== $it['id'])));
+    check(count(array_filter($fake()['objects'], fn($o) => str_starts_with($o['k'], "hashcod-inbox/$a/{$it['id']}/"))) === 0, "sb/$mode: borrar el envío borra sus trozos en Supabase");
+    // subida abandonada: sus trozos se borran pasado un día
+    [$up, $ab] = inboxUploadBegin($a, ['name' => 'abandonado.bin', 'size' => 100]);
+    inboxUploadChunk($up, 0, str_repeat('x', 40));
+    check(count(array_filter($fake()['objects'], fn($o) => str_starts_with($o['k'], "hashcod-inbox/$a/{$ab['id']}/"))) === 1, "sb/$mode: la subida a medias deja su trozo");
+    inboxPendSet($ab['id'], ['uid' => $a, 'at' => time() - 2 * INBOX_PENDING_TTL]);
+    inboxSweepPending();
+    check(count(array_filter($fake()['objects'], fn($o) => str_starts_with($o['k'], "hashcod-inbox/$a/{$ab['id']}/"))) === 0, "sb/$mode: los trozos de una subida abandonada se borran");
+    [$it2] = send($a, 'reciente.txt', 'hola');
+    inboxSweepPending();
+    check(inboxGetContent($a, inboxFind(inboxLoad($a), $it2['id'])) === 'hola', "sb/$mode: la limpieza no toca envíos terminados");
+    // Supabase caído al comenzar: el envío se guarda en la base de datos en vez de fallar
+    putenv('HASHCOD_AUTH_SUPABASE_URL=http://127.0.0.1:9'); inboxSb(true);
+    [$it3, $e3] = send($a, 'sin-supabase.txt', 'respaldo');
+    check($it3 !== null && $it3['store'] === 'kv' && inboxGetContent($a, inboxFind(inboxLoad($a), $it3['id'])) === 'respaldo', "sb/$mode: con Supabase caído el envío va a la base de datos ($e3)");
+    inboxMutate($a, fn() => []);
+    putenv('HASHCOD_AUTH_SUPABASE_URL'); putenv('HASHCOD_AUTH_SUPABASE_SERVICE_KEY'); putenv('INBOX_STORAGE=db'); inboxSb(true);
+    if ($mode === 'local') { @unlink(inboxDir() . "/$a.json"); foreach (glob(inboxDir($a) . '/*', GLOB_ONLYDIR) ?: [] as $dd) { foreach (glob("$dd/*") ?: [] as $f) @unlink($f); @rmdir($dd); } foreach (glob(inboxDir($a) . '/*') ?: [] as $f) @unlink($f); @rmdir(inboxDir($a)); foreach (glob(inboxDir('_up') . '/*') ?: [] as $f) @unlink($f); @rmdir(inboxDir('_up')); foreach (glob(inboxDir('_pend') . '/*') ?: [] as $f) @unlink($f); @rmdir(inboxDir('_pend')); @rmdir(inboxDir()); }
+}
+
 suite('local');
 $pg = getenv('CONSTANCIA_TEST_PG');
-if (is_string($pg) && $pg !== '' && extension_loaded('pdo_pgsql')) {
-    putenv('HASHCOD_STATE_DATABASE_URL=' . $pg);
-    suite('pg');
-    echo "OK: $n comprobaciones (archivos locales + PostgreSQL)\n";
-} else {
-    echo "OK: $n comprobaciones (archivos locales; define CONSTANCIA_TEST_PG para probar también PostgreSQL)\n";
+$hasPg = is_string($pg) && $pg !== '' && extension_loaded('pdo_pgsql');
+if ($hasPg) { putenv('HASHCOD_STATE_DATABASE_URL=' . $pg); suite('pg'); }
+// Supabase Storage simulado (necesita node)
+$port = 54400 + random_int(0, 500);
+$proc = trim((string)shell_exec('command -v node')) !== '' ? proc_open(['node', $root . '/tests/fixtures/supabase-storage-fake.js', (string)$port, 'service-test'], [1 => ['file', '/dev/null', 'w'], 2 => ['file', '/dev/null', 'w']], $pipes) : false;
+if (is_resource($proc)) {
+    for ($i = 0; $i < 50 && !@fsockopen('127.0.0.1', $port); $i++) usleep(100000);
+    try { suiteSupabase($hasPg ? 'pg' : 'local', $port); } finally { proc_terminate($proc); }
 }
+echo "OK: $n comprobaciones (archivos locales" . ($hasPg ? ' + PostgreSQL' : '; define CONSTANCIA_TEST_PG para probar también PostgreSQL') . (is_resource($proc) ? ' + Supabase Storage simulado' : '; sin node no se prueba Supabase') . ")\n";

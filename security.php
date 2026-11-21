@@ -1236,6 +1236,16 @@ function securityBootstrap($mode = 'web') {
         return;
     }
 
+    // OpencriptG en el panel (docs/OPENCRIPTG_ADMIN.md): Caddy consulta esta puerta (forward_auth) en CADA archivo y petición del programa
+    // (unos 35 al abrirlo y decenas más al abrir Registros o VectorCraft). Con el presupuesto compartido de la API (40 cada 10 s) la
+    // segunda apertura recibía 429 y la página se quedaba en negro, y además dejaba sin presupuesto al resto del panel. La puerta solo
+    // comprueba una sesión de administrador ya emitida (no acepta credenciales), así que lleva su propio límite, amplio.
+    if ($uri === '/api/admin/opencriptg-gate') {
+        $resOcg = securityRateAllowSliding('opencriptg_gate', 1800, 60, $clientIp);
+        if (!$resOcg['allowed']) securityRateDenyJson($resOcg['retry_after']);
+        return;
+    }
+
     // Rate limit adaptativo para API con desafío Turnstile
     if ($mode === 'api' || strpos($uri, '/api/') === 0) {
         $resGlobal = securityRateAllowSliding('api_global', 120, 60);

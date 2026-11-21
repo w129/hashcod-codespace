@@ -67,6 +67,7 @@ func (a *api) serve() http.Handler {
 		panic(err)
 	}
 	static := http.FileServer(http.FS(root))
+	initAssetVersion(root)
 	mux.HandleFunc("/api/session", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != "GET" {
 			http.Error(w, "method", 405)
@@ -184,7 +185,16 @@ func (a *api) serve() http.Handler {
 			}
 		}
 		if r.URL.Path != "/" && r.URL.Path != "/index.html" {
-			w.Header().Set("Cache-Control", "public, max-age=60")
+			switch {
+			case webEnabled() && assetVersion != "" && r.URL.Query().Get("v") == assetVersion:
+				// scripts y estilos de index.html con su huella: no cambian nunca con esa URL (privado: van tras la puerta del panel)
+				w.Header().Set("Cache-Control", "private, max-age=31536000, immutable")
+			case webEnabled():
+				// el resto (Univer, VectorCraft y sus WASM, imágenes): un día en la caché del navegador; abrir de nuevo una herramienta es inmediato
+				w.Header().Set("Cache-Control", "private, max-age=86400")
+			default:
+				w.Header().Set("Cache-Control", "public, max-age=60")
+			}
 		}
 		// archivos grandes guardados comprimidos (p. ej. el WASM de VectorCraft): se sirven con gzip
 		if strings.HasSuffix(r.URL.Path, ".wasm") {

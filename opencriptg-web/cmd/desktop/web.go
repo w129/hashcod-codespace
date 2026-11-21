@@ -8,7 +8,9 @@ package main
 
 import (
 	"crypto/rand"
+	"crypto/sha256"
 	"encoding/hex"
+	"io/fs"
 	"net/http"
 	"net/url"
 	"os"
@@ -111,12 +113,36 @@ func webDecorate(v any) any {
 	return v
 }
 
-var reAbsAttr = regexp.MustCompile(`(src|href)="/([^/"])`)
+var reAbsAttr = regexp.MustCompile(`(src|href)="/([^/"][^"]*)"`)
 
-// webIndex sirve index.html con el prefijo público en las rutas y en <meta name="ocg-base">.
+// assetVersion: huella de index.html y de los scripts y estilos que carga. Va como ?v= en sus URLs para que el navegador los guarde
+// en caché sin caducidad (immutable) y los vuelva a pedir solo cuando cambian (un despliegue nuevo cambia la huella).
+var assetVersion string
+
+func initAssetVersion(root fs.FS) {
+	raw, err := fs.ReadFile(root, "index.html")
+	if err != nil {
+		return
+	}
+	h := sha256.New()
+	h.Write(raw)
+	for _, m := range reAbsAttr.FindAllStringSubmatch(string(raw), -1) {
+		if b, err := fs.ReadFile(root, strings.SplitN(m[2], "?", 2)[0]); err == nil {
+			h.Write(b)
+		}
+	}
+	assetVersion = hex.EncodeToString(h.Sum(nil))[:12]
+}
+
 func webIndex(w http.ResponseWriter, raw []byte) {
-	s := string(raw)
-	s = reAbsAttr.ReplaceAllString(s, `$1="`+web.base+`/$2`)
+	s := reAbsAttr.ReplaceAllStringFunc(string(raw), func(m string) string {
+		p := reAbsAttr.FindStringSubmatch(m)
+		u := web.base + "/" + p[2]
+		if assetVersion != "" && !strings.Contains(p[2], "?") {
+			u += "?v=" + assetVersion
+		}
+		return p[1] + `="` + u + `"`
+	})
 	s = strings.Replace(s, "<head>", `<head><meta name="ocg-base" content="`+web.base+`">`, 1)
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	w.Header().Set("Cache-Control", "no-store")

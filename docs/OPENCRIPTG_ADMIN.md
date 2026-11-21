@@ -49,6 +49,19 @@ configurado, la usa Supabase Storage (`opencriptg/workspace.ocgb`).
 La imagen instala **FFmpeg, Pandoc, ImageMagick y Ghostscript** (apt), y Java ya estaba (motor Kotlin de OpencriptG). LibreOffice
 y calibre no se instalan, por su tamaño: las conversiones que los necesitan aparecen atenuadas con el motivo.
 
+## Velocidad de carga
+
+- **Caché:** OpencriptG marca sus scripts y estilos con una huella (`?v=`, `initAssetVersion` en `web.go`) y el navegador los guarda sin
+  caducidad (`private, immutable`); un despliegue nuevo cambia la huella. El resto (Univer, VectorCraft y su WASM de 43 MB, imágenes)
+  se guarda un día. `index.html` y la API nunca se guardan (`no-store`). Caddy ya no fuerza `no-store` (solo lo pone si OpencriptG no
+  dice nada) y comprime (`encode zstd gzip`): la primera apertura baja de 2 MB a unos 715 KB.
+- **Puerta:** Caddy consulta `/api/admin/opencriptg-gate` en cada petición. Esa ruta tiene su propio límite (`opencriptg_gate`,
+  1800 por minuto y por IP, en `security.php`), aparte del presupuesto compartido de la API (40 cada 10 s). Con el presupuesto
+  compartido, la segunda apertura recibía 429 y la página se quedaba en negro.
+- **Pantalla de carga:** `index.html` trae el logo y una barra de progreso dentro de `#root`, así que nunca se ve la pantalla negra.
+- Medido en local con una red simulada de 20 Mbps: primera apertura 1,1 s, siguientes 0,7 s, Registros menos de 1 s, VectorCraft
+  unos 20 s la primera vez (descarga 43 MB) y 1,4 s después.
+
 ## Límites de la versión web
 
 - Caddy corta la lectura del cuerpo de una petición a los 30 s (`read_body`): las subidas muy grandes al Convertidor pueden fallar

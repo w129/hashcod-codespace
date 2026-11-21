@@ -315,60 +315,12 @@ class LabelStudio extends ToolDialog {
         window.addEventListener("afterprint", done);
         setTimeout(() => { window.print(); setTimeout(done, 1500); }, 60);
     }
-    // ── Asignar a una cuenta (solo en el panel de administración, modo web): la etiqueta llega al buzón de ESA cuenta ──
-    async openAssign() {
-        if (!this.state.svg)
-            return;
-        this.setState({ assign: { q: "", list: null, err: "", picked: null, sending: false } });
-        try {
-            const r = await fetch("/api/admin/accounts", { credentials: "same-origin", cache: "no-store" });
-            const d = await r.json().catch(() => ({}));
-            if (!r.ok || !d.ok)
-                throw new Error(d.error || `No se pudieron leer las cuentas (HTTP ${r.status}).`);
-            this.setState((st) => st.assign ? { assign: { ...st.assign, list: (d.accounts || []).filter((a) => !a.banned) } } : null);
-        }
-        catch (e) {
-            this.setState((st) => st.assign ? { assign: { ...st.assign, list: [], err: (e === null || e === void 0 ? void 0 : e.message) || "Error" } } : null);
-        }
-    }
-    async sendAssign() {
+    // «Enviar» (cabecera): la etiqueta que se ve ahora, aunque no esté guardada (outbox.ts)
+    outboxCurrent() {
         const s = this.state;
-        const a = s.assign;
-        if (!(a === null || a === void 0 ? void 0 : a.picked) || !s.svg || a.sending)
-            return;
-        this.setState({ assign: { ...a, sending: true, err: "" } });
-        try {
-            const label = { ref: s.ref, svg: s.svg, title: s.f.city ? `${s.f.city} · ${s.f.route || ""}`.replace(/ · $/, "") : "Etiqueta " + s.ref, note: s.f.note || "", big4: (s.privateKey || "").slice(0, 4) };
-            const r = await fetch("/api/admin/label-inbox-send", { method: "POST", credentials: "same-origin", cache: "no-store",
-                headers: { "Content-Type": "application/json", "X-Requested-With": "XMLHttpRequest" }, body: JSON.stringify({ id: a.picked.id, email: a.picked.email, label }) });
-            const d = await r.json().catch(() => ({}));
-            if (!r.ok || !d.ok)
-                throw new Error(d.error || `No se pudo enviar (HTTP ${r.status}).`);
-            this.setState({ assign: null });
-            this.toast("ok", `Etiqueta ${d.ref} enviada al buzón de ${a.picked.email}. Solo esa cuenta la verá.`);
-        }
-        catch (e) {
-            this.setState((st) => st.assign ? { assign: { ...st.assign, sending: false, err: (e === null || e === void 0 ? void 0 : e.message) || "Error" } } : null);
-        }
-    }
-    assignPanel() {
-        const a = this.state.assign;
-        if (!a)
+        if (!s.svg)
             return null;
-        const q = a.q.trim().toLowerCase();
-        const list = (a.list || []).filter((x) => !q || String(x.email).toLowerCase().includes(q) || String(x.id).includes(q)).slice(0, 200);
-        const close = () => { if (!a.sending)
-            this.setState({ assign: null }); };
-        return h("div", { className: "lb-assign-layer", onMouseDown: (e) => { if (e.target === e.currentTarget)
-                close(); } }, h("div", { className: "lb-assign", role: "dialog", "aria-modal": "true", "aria-labelledby": "lb-assign-t", onKeyDown: (e) => { if (e.key === "Escape") {
-                e.stopPropagation();
-                close();
-            } } }, h("div", { className: "lb-assign-head" }, h("div", null, h("strong", { id: "lb-assign-t" }, "Asignar etiqueta a una cuenta"), h("small", null, `${this.state.ref} · llegará solo al buzón de la cuenta que elijas`)), h("button", { className: "icon-btn", title: "Cerrar", "aria-label": "Cerrar", onClick: close }, ic("x", "small-icon"))), h("div", { className: "vs-search" }, ic("search", "small-icon"), h("input", { autoFocus: true, value: a.q, placeholder: "Buscar por correo o id de cuenta", "aria-label": "Buscar cuenta", onChange: (e) => this.setState({ assign: { ...a, q: e.target.value } }) })), h("div", { className: "lb-assign-list", role: "listbox", "aria-label": "Cuentas" }, a.list === null ? h("div", { className: "vs-noresult" }, h("span", { className: "vs-spin" }), "Cargando cuentas…")
-            : !list.length ? h("div", { className: "vs-noresult" }, ic("user"), h("strong", null, a.list.length ? "Sin resultados" : "No hay cuentas"), a.err ? null : h("span", null, a.list.length ? "Prueba con otra parte del correo." : "Cuando alguien cree una cuenta aparecerá aquí."))
-                : list.map((x) => {
-                    var _a, _b, _c;
-                    return h("button", { key: x.id, role: "option", "aria-selected": ((_a = a.picked) === null || _a === void 0 ? void 0 : _a.id) === x.id, className: "lb-assign-row" + (((_b = a.picked) === null || _b === void 0 ? void 0 : _b.id) === x.id ? " on" : ""), onClick: () => this.setState({ assign: { ...a, picked: x, err: "" } }) }, h("span", { className: "lb-assign-av", "aria-hidden": "true" }, String(x.email || "?").slice(0, 1).toUpperCase()), h("span", { className: "lb-assign-t" }, h("strong", { className: "truncate" }, x.email || "(sin correo)"), h("small", { className: "truncate" }, `${x.provider} · ${x.pro ? "Pro" : "Gratis"} · ${x.id.slice(0, 8)}…`)), ((_c = a.picked) === null || _c === void 0 ? void 0 : _c.id) === x.id ? ic("check", "small-icon") : null);
-                })), a.err ? h("div", { className: "lb-err", role: "alert" }, ic("info", "small-icon"), a.err) : null, h("div", { className: "lb-assign-foot" }, h("span", { className: "truncate" }, a.picked ? ["Para: ", h("strong", { key: "e" }, a.picked.email)] : "Elige una cuenta"), h("button", { className: "vs-btn", onClick: close, disabled: a.sending }, "Cancelar"), h("button", { className: "vs-btn vs-primary", disabled: !a.picked || a.sending, onClick: () => void this.sendAssign() }, a.sending ? h("span", { className: "vs-spin dark" }) : ic("send", "small-icon"), "Enviar al buzón"))));
+        return { kind: "label", name: `etiqueta-${s.ref || "nueva"}.svg`, text: s.svg, ref: s.ref, title: s.f.city ? `${s.f.city} · ${s.f.route || ""}`.replace(/ · $/, "") : "Etiqueta " + s.ref };
     }
     async open(ref) {
         try {
@@ -425,10 +377,9 @@ class LabelStudio extends ToolDialog {
         const side = h("div", { className: "lb-side" }, segmented([["form", "Datos"], ["recent", "Recientes"]], s.tab, v => this.setState({ tab: v })), s.tab === "form" ? form : recent);
         const stage = h("div", { className: "lb-stage" }, h("div", { className: "lb-stage-head" }, h("span", null, ic("tag", "small-icon"), s.ref || "Referencia nueva"), h("span", null, s.date || ""), s.previewing ? h("span", { className: "vs-spin" }) : null), s.err ? h("div", { className: "lb-err" }, ic("info", "small-icon"), s.err) : null, s.svg ? h("div", { className: "lb-paper", role: "img", "aria-label": "Vista previa de la etiqueta " + s.ref, dangerouslySetInnerHTML: { __html: s.svg } }) : h("div", { className: "lb-paper empty" }, h("span", { className: "vs-spin" })), inf ? h("div", { className: "lb-chips" }, h("span", { className: "lb-chip" }, `QR v${inf.qrVersion} · ${inf.qrModMM.toFixed(2)} mm/módulo · ${inf.qrChars} car.`), h("span", { className: "lb-chip" }, "Ed25519 · " + (s.fp || "").slice(0, 12)), h("span", { className: "lb-chip" }, "4 × 6 in")) : null, h("p", { className: "pi-hint" }, ic("shield", "small-icon"), "El QR contiene el archivo de la etiqueta (.ocglabel) firmado: al escanearlo con el Escáner se verifica y se sube a la app."));
         const foot = [h("div", { className: "cl-export", key: "x" }, h("span", null, "Exportar"), h("button", { className: "eoc-op", onClick: () => void this.exportAs("pdf") }, "PDF 4×6"), h("button", { className: "eoc-op", onClick: () => void this.exportAs("svg") }, "SVG"), h("button", { className: "eoc-op", onClick: () => void this.exportAs("ocglabel") }, ".ocglabel"), h("button", { className: "eoc-op", onClick: () => this.print() }, ic("printer", "small-icon"), "Imprimir")),
-            OCG_WEB ? h("button", { key: "as", className: "vs-btn", disabled: !s.svg || s.previewing, title: "Enviar esta etiqueta al buzón de una cuenta de la plataforma", onClick: () => void this.openAssign() }, ic("user", "small-icon"), "Asignar a cuenta") : null,
             h("button", { key: "s", className: "vs-btn vs-primary", disabled: s.busy || !s.svg, onClick: () => void this.save() }, s.busy ? h("span", { className: "vs-spin dark" }) : ic("folder", "small-icon"), "Guardar y abrir carpeta")];
         const engines = h("div", { className: "eoc-engines" }, h("span", { className: "eoc-engine on" }, "Go · Code 128 + QR alfanumérico + PDF"), h("span", { className: "eoc-engine on" }, "Ed25519 · archivo firmado"), h("span", { className: "eoc-engine on" }, "TypeScript · catálogo de códigos"));
-        return this.shell({ cls: "eoc-dialog lb-dialog", icon: "tag", tag: "LBL", title: "Etiqueta de envío", id: "lb-title", desc: "Etiqueta 4 × 6 in con tus códigos criptográficos en barras, el numeraje, la private key y un QR con el archivo firmado de la etiqueta.", engines, body: h("div", { className: "lb-wrap" }, side, stage, this.assignPanel()), foot });
+        return this.shell({ cls: "eoc-dialog lb-dialog", icon: "tag", tag: "LBL", title: "Etiqueta de envío", id: "lb-title", desc: "Etiqueta 4 × 6 in con tus códigos criptográficos en barras, el numeraje, la private key y un QR con el archivo firmado de la etiqueta.", engines, body: h("div", { className: "lb-wrap" }, side, stage), foot });
     }
 }
 // ── Escáner ──

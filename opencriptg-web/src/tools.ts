@@ -12,8 +12,11 @@ function relTime(iso: string): string {
 }
 function maskVal(v: string, show: boolean): string { return show ? v : v.slice(0, 4) + "•".repeat(Math.min(28, Math.max(0, v.length - 4))); }
 async function exportFlow(path: string, body: any): Promise<any> {
-  try { return await api(path, "POST", { ...body, mode: "saveas" }); }
-  catch (e: any) { if (/solo está disponible en Windows/.test(e?.message || "")) return api(path, "POST", { ...body, mode: "downloads" }); throw e; }
+  let r: any;
+  try { r = await api(path, "POST", { ...body, mode: "saveas" }); }
+  catch (e: any) { if (/solo está disponible en Windows/.test(e?.message || "")) r = await api(path, "POST", { ...body, mode: "downloads" }); else throw e; }
+  if (r && typeof r.saved === "string") ocgNoteOutput(r.saved);
+  return r;
 }
 let ocgRawMap: Record<string, any> | null = null;
 function ocgRaw(id: string): any {
@@ -38,6 +41,7 @@ class ToolDialog extends React.Component {
     return h("div", { className: "vs-overlay" + (s.closing ? " out" : ""), onMouseDown: (e: any) => { if (e.target === e.currentTarget && !s.busy) this.close(); } },
       h("section", { className: "vs-dialog " + o.cls + (s.closing ? " out" : ""), role: "dialog", "aria-modal": "true", "aria-labelledby": o.id },
         h("header", { className: "vs-head" }, h("span", { className: "vs-head-icon" }, ic(o.icon)), h("div", { style: { minWidth: 0, flex: 1 } }, h("h2", { id: o.id }, h("span", { className: "eoc-tag" }, o.tag), o.title), h("p", null, o.desc)),
+          outboxBtn(this, OB_TAG_TOOL[o.tag] || "", o.title),
           h("button", { className: "vs-close", "aria-label": "Cerrar (Esc)", onClick: () => this.close(), disabled: s.busy }, ic("x", "small-icon"))),
         o.engines || null,
         h("div", { className: "vs-body" }, o.body),

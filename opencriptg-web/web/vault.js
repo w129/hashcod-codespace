@@ -188,6 +188,7 @@ function nameFromCode(value, fallbackHex) {
 // Muestra un archivo recién guardado en el Explorador de Windows con el archivo seleccionado.
 // Si «cr in» está activo se abre esa carpeta (la del usuario); si no, la del espacio de trabajo.
 async function revealSavedFile(rel, external) {
+    ocgNoteOutput(external || rel);
     if (external) {
         await api("/api/reveal-export", "POST", { path: external });
         return external;
@@ -626,7 +627,7 @@ class VaultStudio extends React.Component {
     render() {
         const c = VAULT_COPY[this.mode];
         return h("div", { className: "vs-overlay" + (this.state.closing ? " out" : ""), onMouseDown: (e) => { if (e.target === e.currentTarget && !this.state.busy)
-                this.close(); } }, h("section", { className: "vs-dialog" + (this.state.closing ? " out" : ""), role: "dialog", "aria-modal": "true", "aria-labelledby": "vs-title" }, h("header", { className: "vs-head" }, h("span", { className: "vs-head-icon" }, ic(c.icon)), h("div", { style: { minWidth: 0, flex: 1 } }, h("h2", { id: "vs-title" }, c.title), h("p", null, c.desc)), h("button", { className: "vs-close", "aria-label": "Cerrar (Esc)", title: "Cerrar (Esc)", onClick: () => this.close(), disabled: this.state.busy }, ic("x", "small-icon"))), this.renderTabs(), h("div", { className: "vs-body" }, !this.restoring ? this.renderPicker() : null, this.renderDrop(), this.renderRestoreInfo(), this.state.error ? h("div", { className: "vs-error", role: "alert" }, ic("info", "small-icon"), this.state.error) : null, this.renderProgress(), this.renderResults()), h("footer", { className: "vs-foot" }, this.renderAction())), this.state.toast ? h("div", { className: "vs-toast " + this.state.toast.kind, key: this.state.toast.id, role: "status" }, ic(this.state.toast.kind === "ok" ? "check" : "info", "small-icon"), this.state.toast.text) : null);
+                this.close(); } }, h("section", { className: "vs-dialog" + (this.state.closing ? " out" : ""), role: "dialog", "aria-modal": "true", "aria-labelledby": "vs-title" }, h("header", { className: "vs-head" }, h("span", { className: "vs-head-icon" }, ic(c.icon)), h("div", { style: { minWidth: 0, flex: 1 } }, h("h2", { id: "vs-title" }, c.title), h("p", null, c.desc)), outboxBtn(this, "Archivo · bóveda", "Archivo"), h("button", { className: "vs-close", "aria-label": "Cerrar (Esc)", title: "Cerrar (Esc)", onClick: () => this.close(), disabled: this.state.busy }, ic("x", "small-icon"))), this.renderTabs(), h("div", { className: "vs-body" }, !this.restoring ? this.renderPicker() : null, this.renderDrop(), this.renderRestoreInfo(), this.state.error ? h("div", { className: "vs-error", role: "alert" }, ic("info", "small-icon"), this.state.error) : null, this.renderProgress(), this.renderResults()), h("footer", { className: "vs-foot" }, this.renderAction())), this.state.toast ? h("div", { className: "vs-toast " + this.state.toast.kind, key: this.state.toast.id, role: "status" }, ic(this.state.toast.kind === "ok" ? "check" : "info", "small-icon"), this.state.toast.text) : null);
     }
 }
 function entropyBits(s) { const m = /(\d+(?:\.\d+)?)\s*(?:-?\s*)bits?/i.exec(s || ""); return m ? Number(m[1]) : 0; }

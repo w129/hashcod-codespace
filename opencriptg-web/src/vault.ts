@@ -131,6 +131,7 @@ function nameFromCode(value: string, fallbackHex: string): string {
 // Muestra un archivo recién guardado en el Explorador de Windows con el archivo seleccionado.
 // Si «cr in» está activo se abre esa carpeta (la del usuario); si no, la del espacio de trabajo.
 async function revealSavedFile(rel: string, external?: string): Promise<string> {
+  ocgNoteOutput(external || rel);
   if (external) { await api("/api/reveal-export", "POST", { path: external }); return external; }
   await api("/api/reveal", "POST", { path: rel }); return rel;
 }
@@ -443,6 +444,7 @@ class VaultStudio extends React.Component {
     return h("div", { className: "vs-overlay" + (this.state.closing ? " out" : ""), onMouseDown: (e: any) => { if (e.target === e.currentTarget && !this.state.busy) this.close(); } },
       h("section", { className: "vs-dialog" + (this.state.closing ? " out" : ""), role: "dialog", "aria-modal": "true", "aria-labelledby": "vs-title" },
         h("header", { className: "vs-head" }, h("span", { className: "vs-head-icon" }, ic(c.icon)), h("div", { style: { minWidth: 0, flex: 1 } }, h("h2", { id: "vs-title" }, c.title), h("p", null, c.desc)),
+          outboxBtn(this, "Archivo · bóveda", "Archivo"),
           h("button", { className: "vs-close", "aria-label": "Cerrar (Esc)", title: "Cerrar (Esc)", onClick: () => this.close(), disabled: this.state.busy }, ic("x", "small-icon"))),
         this.renderTabs(),
         h("div", { className: "vs-body" }, !this.restoring ? this.renderPicker() : null, this.renderDrop(), this.renderRestoreInfo(),

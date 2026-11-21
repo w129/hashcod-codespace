@@ -19,14 +19,19 @@ function relTime(iso) {
 }
 function maskVal(v, show) { return show ? v : v.slice(0, 4) + "•".repeat(Math.min(28, Math.max(0, v.length - 4))); }
 async function exportFlow(path, body) {
+    let r;
     try {
-        return await api(path, "POST", { ...body, mode: "saveas" });
+        r = await api(path, "POST", { ...body, mode: "saveas" });
     }
     catch (e) {
         if (/solo está disponible en Windows/.test((e === null || e === void 0 ? void 0 : e.message) || ""))
-            return api(path, "POST", { ...body, mode: "downloads" });
-        throw e;
+            r = await api(path, "POST", { ...body, mode: "downloads" });
+        else
+            throw e;
     }
+    if (r && typeof r.saved === "string")
+        ocgNoteOutput(r.saved);
+    return r;
 }
 let ocgRawMap = null;
 function ocgRaw(id) {
@@ -64,7 +69,7 @@ class ToolDialog extends React.Component {
     shell(o) {
         const s = this.state;
         return h("div", { className: "vs-overlay" + (s.closing ? " out" : ""), onMouseDown: (e) => { if (e.target === e.currentTarget && !s.busy)
-                this.close(); } }, h("section", { className: "vs-dialog " + o.cls + (s.closing ? " out" : ""), role: "dialog", "aria-modal": "true", "aria-labelledby": o.id }, h("header", { className: "vs-head" }, h("span", { className: "vs-head-icon" }, ic(o.icon)), h("div", { style: { minWidth: 0, flex: 1 } }, h("h2", { id: o.id }, h("span", { className: "eoc-tag" }, o.tag), o.title), h("p", null, o.desc)), h("button", { className: "vs-close", "aria-label": "Cerrar (Esc)", onClick: () => this.close(), disabled: s.busy }, ic("x", "small-icon"))), o.engines || null, h("div", { className: "vs-body" }, o.body), o.foot ? h("footer", { className: "vs-foot" }, o.foot) : null), s.toast ? h("div", { className: "vs-toast " + s.toast.kind, key: s.toast.id, role: "status" }, ic(s.toast.kind === "ok" ? "check" : "info", "small-icon"), s.toast.text) : null);
+                this.close(); } }, h("section", { className: "vs-dialog " + o.cls + (s.closing ? " out" : ""), role: "dialog", "aria-modal": "true", "aria-labelledby": o.id }, h("header", { className: "vs-head" }, h("span", { className: "vs-head-icon" }, ic(o.icon)), h("div", { style: { minWidth: 0, flex: 1 } }, h("h2", { id: o.id }, h("span", { className: "eoc-tag" }, o.tag), o.title), h("p", null, o.desc)), outboxBtn(this, OB_TAG_TOOL[o.tag] || "", o.title), h("button", { className: "vs-close", "aria-label": "Cerrar (Esc)", onClick: () => this.close(), disabled: s.busy }, ic("x", "small-icon"))), o.engines || null, h("div", { className: "vs-body" }, o.body), o.foot ? h("footer", { className: "vs-foot" }, o.foot) : null), s.toast ? h("div", { className: "vs-toast " + s.toast.kind, key: s.toast.id, role: "status" }, ic(s.toast.kind === "ok" ? "check" : "info", "small-icon"), s.toast.text) : null);
     }
 }
 // ── 1 · Información técnica ──

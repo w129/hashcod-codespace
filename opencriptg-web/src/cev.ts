@@ -464,6 +464,7 @@ class CevStudio extends EocStudio {
     return h("div", { className: "vs-overlay" + (s.closing ? " out" : ""), onMouseDown: (e: any) => { if (e.target === e.currentTarget && !s.busy) this.close(); } },
       h("section", { className: "vs-dialog eoc-dialog dvc-dialog" + (s.closing ? " out" : ""), role: "dialog", "aria-modal": "true", "aria-labelledby": "cev-title" },
         h("header", { className: "vs-head" }, h("span", { className: "vs-head-icon" }, ic(c.icon)), h("div", { style: { minWidth: 0, flex: 1 } }, h("h2", { id: "cev-title" }, h("span", { className: "eoc-tag" }, "CEV"), c.title), h("p", null, h("b", null, c.math), " · " + c.goal)),
+          outboxBtn(this, "CEV", "CEV"),
           h("button", { className: "vs-close", "aria-label": "Cerrar (Esc)", onClick: () => this.close(), disabled: s.busy }, ic("x", "small-icon"))),
         h("div", { className: "eoc-engines" }, h("span", { className: "eoc-engine on" }, "Go · núcleo"), h("span", { className: "eoc-engine on" }, "Rust · WASM"), h("span", { className: "eoc-engine" + (v?.python ? (v.python.available ? " on" : " off") : "") }, v?.python?.available ? `Python ${v.python.version}` : "Python"), h("span", { className: "eoc-engine on" }, "TypeScript · Web Crypto")),
         h("div", { className: "vs-body" }, this.renderVaultBar(),

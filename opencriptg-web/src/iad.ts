@@ -194,6 +194,7 @@ class IadStudio extends EocStudio {
       h("section", { className: "vs-dialog eoc-dialog iad-dialog" + (s.closing ? " out" : ""), role: "dialog", "aria-modal": "true", "aria-labelledby": "iad-title" },
         h("header", { className: "vs-head" }, h("span", { className: "vs-head-icon" }, ic("shield")), h("div", { style: { minWidth: 0, flex: 1 } }, h("h2", { id: "iad-title" }, h("span", { className: "eoc-tag" }, "IAD"), "In Attack Done"),
           h("p", null, "Cifrador por bloques entre dos códigos: E lleva un componente de A a uno de B y D lo devuelve. Con cálculo de derivadas booleanas, Walsh–Hadamard y un ataque real de texto conocido.")),
+          outboxBtn(this, "In Attack Done", "In Attack Done"),
           h("button", { className: "vs-close", "aria-label": "Cerrar (Esc)", onClick: () => this.close(), disabled: s.busy }, ic("x", "small-icon"))),
         this.renderVerify(),
         h("div", { className: "vs-body" }, this.renderDiagram(),

@@ -25,3 +25,8 @@ secrets/
 
 # Biblioteca completa de Icons8: solo vive en el repo privado; no se sirve en la web ni va al instalador
 icons8-library
+
+# Instaladores de OpencriptG para Windows (se descargan desde GitHub): no van en la imagen
+opencriptg-release
+# OpencriptG (opencriptg-web/) usa su propia carpeta vendor
+!opencriptg-web/web/vendor

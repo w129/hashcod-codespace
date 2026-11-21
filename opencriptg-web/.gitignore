@@ -1,0 +1,6 @@
+*.exe
+*.log
+test-workspace/
+docs/server.pid
+.DS_Store
+*.class

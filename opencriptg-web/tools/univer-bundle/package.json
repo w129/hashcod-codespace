@@ -1,0 +1,20 @@
+{
+  "name": "opencriptg-univer-bundle",
+  "version": "1.0.0",
+  "description": "Hoja de cálculo Univer local para OpencriptG",
+  "scripts": {
+    "build": "./build.sh"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@univerjs/preset-sheets-core": "^1.5.2",
+    "@univerjs/presets": "^1.5.2",
+    "esbuild": "^0.25.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "rxjs": "^7.8.2"
+  },
+  "private": true
+}

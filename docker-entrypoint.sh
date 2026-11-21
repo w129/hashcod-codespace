@@ -108,6 +108,24 @@ if [ -n "${HASHCOD_MINIRED_DB_MOVE_FROM:-}" ] && [ -n "${HASHCOD_MINIRED_DATABAS
   fi
 fi
 
+# OpencriptG (opencriptg-web/, docs/OPENCRIPTG_ADMIN.md): el programa de escritorio en modo web, solo en 127.0.0.1:8090.
+# Caddy lo sirve en /admin/opencriptg/ únicamente a administradores (forward_auth → /api/admin/opencriptg-gate).
+# Sus datos (cifrados) viven en data_storage/opencriptg: persisten entre despliegues si hay un Railway Volume en data_storage.
+if [ -x /usr/local/bin/opencriptg-server ]; then
+  ocg_ws=/var/www/html/data_storage/opencriptg
+  mkdir -p "$ocg_ws/descargas"
+  if [ "$(id -u)" = "0" ]; then chown -R l8user:l8group "$ocg_ws"; ocg_run="gosu l8user"; else ocg_run=""; fi
+  (
+    while true; do
+      HOME=/home/l8user OCG_WEB_BASE=/admin/opencriptg OCG_WEB_ORIGIN="${OPENCRIPTG_WEB_ORIGIN:-https://hashcodcodespace.dev}" \
+        OCG_DOWNLOADS_DIR="$ocg_ws/descargas" $ocg_run /usr/local/bin/opencriptg-server -no-browser -port 8090 -workspace "$ocg_ws"
+      echo "[l8] opencriptg exited ($?); restarting in 5s"
+      sleep 5
+    done
+  ) >/tmp/l8-opencriptg.log 2>&1 &
+  echo "[l8] opencriptg on 127.0.0.1:8090 (/admin/opencriptg/)"
+fi
+
 # El backend PHP es obligatorio. Arráncalo siempre antes del proceso principal,
 # independientemente de cómo el PaaS reemplace el CMD de una imagen preconstruida.
 if [ "${HASHCOD_SKIP_PHP_ROUTER:-0}" != "1" ] && [ -f /var/www/html/router.php ]; then

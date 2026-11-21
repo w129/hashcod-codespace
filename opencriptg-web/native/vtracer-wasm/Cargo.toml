@@ -1,0 +1,19 @@
+[package]
+name = "vtracer-wasm"
+version = "1.0.0"
+edition = "2021"
+description = "OpencriptG CipherLine: VTracer (visioncortex, MIT) compilado a WebAssembly para trazar siluetas"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+vtracer = { version = "=0.6.5", default-features = false }
+visioncortex = "=0.8.10"
+
+[profile.release]
+opt-level = "s"
+lto = true
+panic = "abort"
+codegen-units = 1

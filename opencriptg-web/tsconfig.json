@@ -1,0 +1,4 @@
+{
+  "compilerOptions": {"target":"ES2019","module":"none","strict":true,"lib":["ES2019","ES2020.BigInt","DOM"],"outDir":"web","rootDir":"src","skipLibCheck":true,"noEmitOnError":true},
+  "include":["src/**/*.ts"]
+}

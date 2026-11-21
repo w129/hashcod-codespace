@@ -1,0 +1,21 @@
+OpencriptG Desktop 10.1.0 — Hashcod · diktatcart
+
+Cómo abrirlo
+  · Acceso directo «OpencriptG» del escritorio o del menú Inicio.
+  · O directamente OpencriptG-Desktop.exe en esta carpeta.
+  Se abre una ventana de consola (el servicio local) y la aplicación en Microsoft Edge.
+  Cerrar la consola detiene el programa.
+
+Primera vez
+  1. Te pedirá el archivo de primera entrada (.coffee).
+  2. Luego crearás tu code de acceso y se descargará donde elijas. Guárdalo: sin él no se pueden abrir tus datos cifrados.
+
+Dónde están tus datos
+  %APPDATA%\OpencriptG\workspace  (cifrados con tu code de acceso; incluye la base de datos interna)
+
+Desinstalar
+  «Aplicaciones instaladas» de Windows → OpencriptG Desktop → Desinstalar,
+  o el acceso «Desinstalar OpencriptG» del menú Inicio.
+  Tus datos se conservan salvo que marques «Borrar también mis datos cifrados».
+
+https://hashcodcodespace.dev

@@ -19,7 +19,8 @@ header('Vary: Cookie');
 header('X-Robots-Tag: noindex, nofollow');
 header('Referrer-Policy: no-referrer');
 // media-src/font-src/worker-src: the document viewers of Revisar solicitudes (inline video/audio, PDF.js fonts and worker).
-header("Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self'; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'");
+// frame-src 'self': la vista OpencriptG muestra el programa (/admin/opencriptg/, solo administradores) en un iframe del mismo origen.
+header("Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self'; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'");
 ?>
 <!doctype html>
 <html lang="es">

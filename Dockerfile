@@ -40,6 +40,18 @@ RUN go mod download
 COPY tools/markdown-edit/go/ ./
 RUN CGO_ENABLED=0 go build -buildvcs=false -trimpath -ldflags="-s -w" -o /out/hashcod-markdown .
 
+# OpencriptG (opencriptg-web/): el programa de escritorio OpencriptG en modo web. Corre en 127.0.0.1:8090 dentro del contenedor y
+# Caddy lo sirve en /admin/opencriptg/ solo a administradores (forward_auth a PHP); además pide el code de acceso de OpencriptG.
+FROM public.ecr.aws/docker/library/golang:1.26-alpine AS opencriptg-builder
+ENV GOTOOLCHAIN=local CGO_ENABLED=0
+WORKDIR /src
+COPY opencriptg-web/go.mod opencriptg-web/go.sum ./
+RUN go mod download
+COPY opencriptg-web/ ./
+RUN go test ./internal/convert ./internal/sheet ./internal/meeting \
+    && go build -trimpath -ldflags="-s -w" -o /out/opencriptg-server ./cmd/desktop \
+    && test -s /out/opencriptg-server
+
 # Pinned to the exact patched release for CVE-2026-109618 / CVE-2026-109619 (unauthenticated RCE via
 # OOM-corruption / stale-global-state handling, fixed in PHP 8.5.12 / 8.4.27 / 8.3.36 / 8.2.35; php.net
 # security advisory, 2026-10-21). 8.1 itself reached end-of-life in Nov 2024 and was never a fixed target.
@@ -94,6 +106,11 @@ COPY --from=file-vault-totp-builder /out/hashcod-file-vault-totp /usr/local/bin/
 RUN chmod 0755 /usr/local/bin/hashcod-file-vault-totp
 COPY --from=caddy-builder /usr/bin/caddy /usr/local/bin/caddy
 RUN chmod +x /usr/local/bin/caddy
+COPY --from=opencriptg-builder /out/opencriptg-server /usr/local/bin/opencriptg-server
+# Motores opcionales del Convertidor de archivos de OpencriptG (audio/vídeo, documentos, imágenes, PostScript).
+RUN chmod 0755 /usr/local/bin/opencriptg-server \
+    && apt-get update && apt-get install -y --no-install-recommends ffmpeg pandoc imagemagick ghostscript \
+    && rm -rf /var/lib/apt/lists/*
 
 # Node.js + agent-browser (control de páginas Google)
 # https://github.com/vercel-labs/agent-browser
@@ -206,6 +223,8 @@ RUN (/opt/rag-py/bin/pip install --no-cache-dir --only-binary=:all: --extra-inde
     && rm -f /tmp/admin_search_engine.py
 
 COPY . /var/www/html
+# El código de OpencriptG ya está compilado en /usr/local/bin/opencriptg-server: no se sirve desde la web.
+RUN rm -rf /var/www/html/opencriptg-web /var/www/html/opencriptg-release
 # Hashcod · Jupyter (/jupyter/, jupyter-app.php): JupyterLite (BSD-3-Clause) with the Pyodide kernel, built from jupyter-lite/ into
 # /var/www/html/jupyter/: Caddy serves .js/.wasm/.css straight from the folder that matches the address (@static), so the build must
 # live at /jupyter/ itself; its pages and JSON still go through jupyter-app.php. Notebooks run in each user's browser; the server only serves these static files. Pinned versions; the build

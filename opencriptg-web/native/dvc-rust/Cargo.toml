@@ -1,0 +1,15 @@
+[package]
+name = "dvc-rust"
+version = "1.0.0"
+edition = "2021"
+description = "OpencriptG DVC: motor de construcción de vectores por base (Rust → WebAssembly)"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = 3
+lto = true
+panic = "abort"
+codegen-units = 1

@@ -2310,6 +2310,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       <a
         id="d5FigCraftTrigger"
         className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger"
+        style={{ boxSizing: "border-box" }}
         href="/figcraft/"
         target="_blank"
         rel="noopener"

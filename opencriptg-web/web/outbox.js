@@ -156,7 +156,7 @@ class OutboxDialog extends React.Component {
                 h("section", { className: "ob-sec", key: "q" }, h("div", { className: "ob-sec-h" }, h("span", { className: "vs-num" }, "1"), "Qué se envía"), cur ? h("div", { className: "ob-src", role: "radiogroup", "aria-label": "Origen" }, h("button", { type: "button", role: "radio", "aria-checked": s.src === "current", className: "ob-chip" + (s.src === "current" ? " on" : ""), onClick: () => this.setState({ src: "current" }) }, ic("spark", "small-icon"), "Resultado actual"), h("button", { type: "button", role: "radio", "aria-checked": s.src === "file", className: "ob-chip" + (s.src === "file" ? " on" : ""), onClick: () => this.setState({ src: "file" }) }, ic("folder", "small-icon"), "Resultados guardados")) : null, s.src === "current" && cur ? h("div", { className: "ob-current" }, h("span", { className: "ob-ico" }, (cur.name.split(".").pop() || "").toUpperCase()), h("span", { className: "ob-t" }, h("strong", { className: "truncate" }, cur.name), h("small", null, cur.title || "Lo que ves ahora en la herramienta")))
                     : [h("div", { className: "ob-tools", key: "f" }, h("div", { className: "vs-search" }, ic("search", "small-icon"), h("input", { value: s.q, placeholder: "Buscar resultado por nombre o herramienta", "aria-label": "Buscar resultado", onChange: (e) => this.setState({ q: e.target.value }) })), tool ? h("button", { type: "button", className: "ob-chip" + (s.only ? " on" : ""), "aria-pressed": s.only, onClick: () => this.setState({ only: !s.only }) }, tool) : null),
                         h("div", { className: "ob-list", role: "listbox", "aria-label": "Resultados del laboratorio", key: "l" }, this.fileList())]),
-                h("section", { className: "ob-sec", key: "p" }, h("div", { className: "ob-sec-h" }, h("span", { className: "vs-num" }, "2"), "Para qué cuenta"), h("div", { className: "vs-search" }, ic("search", "small-icon"), h("input", { value: s.accQ, placeholder: "Buscar por correo", "aria-label": "Buscar cuenta", onChange: (e) => this.setState({ accQ: e.target.value }) })), h("div", { className: "ob-list short", role: "listbox", "aria-label": "Cuentas" }, this.accList())),
+                h("section", { className: "ob-sec", key: "p" }, h("div", { className: "ob-sec-h" }, h("span", { className: "vs-num" }, "2"), "Para qué cuenta"), h("div", { className: "vs-search" }, ic("search", "small-icon"), h("input", { autoFocus: !!cur, value: s.accQ, placeholder: "Buscar por correo", "aria-label": "Buscar cuenta", onChange: (e) => this.setState({ accQ: e.target.value }) })), h("div", { className: "ob-list short", role: "listbox", "aria-label": "Cuentas" }, this.accList())),
                 h("section", { className: "ob-sec", key: "n" }, h("div", { className: "ob-sec-h" }, h("span", { className: "vs-num" }, "3"), "Mensaje ", h("small", null, "opcional")), h("textarea", { className: "ob-note", rows: 2, maxLength: 300, value: s.note, placeholder: "Ej.: Aquí tienes tu etiqueta firmada.", onChange: (e) => this.setState({ note: e.target.value }) })),
                 s.err ? h("div", { className: "lb-err", role: "alert", key: "e" }, ic("info", "small-icon"), s.err) : null
             ];
@@ -168,16 +168,27 @@ class OutboxDialog extends React.Component {
 class OutboxButton extends React.Component {
     constructor() {
         super(...arguments);
-        this.state = { open: false, current: null };
+        this.state = { open: false, current: null, taking: false };
     }
-    open() { var _a, _b; let current = null; try {
-        current = ((_b = (_a = this.props.host) === null || _a === void 0 ? void 0 : _a.outboxCurrent) === null || _b === void 0 ? void 0 : _b.call(_a)) || null;
+    // outboxCurrent() puede ser asíncrono (PdfCraft entrega el documento tal como está en pantalla en ese momento).
+    async open() {
+        var _a, _b, _c, _d;
+        if (this.state.taking)
+            return;
+        let current = null;
+        this.setState({ taking: true });
+        try {
+            current = (await ((_b = (_a = this.props.host) === null || _a === void 0 ? void 0 : _a.outboxCurrent) === null || _b === void 0 ? void 0 : _b.call(_a))) || null;
+        }
+        catch (e) {
+            current = null;
+            if (e === null || e === void 0 ? void 0 : e.message)
+                (_d = (_c = this.props.host) === null || _c === void 0 ? void 0 : _c.toast) === null || _d === void 0 ? void 0 : _d.call(_c, "err", e.message);
+        }
+        this.setState({ open: true, current, taking: false });
     }
-    catch {
-        current = null;
-    } this.setState({ open: true, current }); }
     render() {
-        return [h("button", { key: "b", type: "button", className: "ob-btn", title: "Enviar un resultado al buzón de una cuenta", "aria-label": "Enviar a una cuenta", onClick: () => this.open() }, ic("send", "small-icon"), h("span", null, "Enviar")),
+        return [h("button", { key: "b", type: "button", className: "ob-btn", disabled: this.state.taking, title: "Enviar un resultado al buzón de una cuenta", "aria-label": "Enviar a una cuenta", onClick: () => void this.open() }, this.state.taking ? h("span", { className: "vs-spin" }) : ic("send", "small-icon"), h("span", null, this.state.taking ? "Preparando…" : "Enviar")),
             this.state.open ? h(OutboxDialog, { key: "d", host: this.props.host, tool: this.props.tool, title: this.props.title, current: this.state.current, onClose: () => this.setState({ open: false }) }) : null];
     }
 }

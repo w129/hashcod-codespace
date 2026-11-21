@@ -14,6 +14,7 @@ class PdfCraftStudio extends ToolDialog {
         this.ready = false;
         this.dirty = false;
         this.pending = null;
+        this.capture = null;
         this.onMsg = (e) => {
             if (!this.frame || e.source !== this.frame.contentWindow || e.origin !== location.origin)
                 return;
@@ -31,8 +32,16 @@ class PdfCraftStudio extends ToolDialog {
                     this.openInApp(p.name, p.bytes);
                 }
             }
-            else if (kind === "save" && d.bytes)
-                void this.saveFromApp(String(d.name || "documento.pdf"), d.bytes, d.id);
+            else if (kind === "save" && d.bytes) {
+                const name = String(d.name || "documento.pdf");
+                // «Enviar» pidió el documento: se toma una copia de los bytes antes de guardarlo en el laboratorio
+                if (this.capture) {
+                    const done = this.capture;
+                    this.capture = null;
+                    done({ name, bytes: d.bytes.slice(0) });
+                }
+                void this.saveFromApp(name, d.bytes, d.id);
+            }
             else if (kind === "dirty")
                 this.dirty = !!d.dirty;
             else if (kind === "failed")
@@ -71,6 +80,34 @@ class PdfCraftStudio extends ToolDialog {
             this.post({ type: "pdfcraft:failed", error: (e === null || e === void 0 ? void 0 : e.message) || "no se pudo guardar", id });
             this.toast("err", "No se pudo guardar: " + ((e === null || e === void 0 ? void 0 : e.message) || e));
         }
+    }
+    // «Enviar» (cabecera): el PDF tal como está ahora en PdfCraft, con los cambios aunque no estén guardados. Se le pide a la app que
+    // guarde (window.pdfcraft.execute("file.save"), con ?control): en el navegador, guardar entrega siempre los bytes del documento
+    // actual a OpencriptG (pdfcraft:save), que además lo deja en el laboratorio.
+    async outboxCurrent() {
+        var _a, _b;
+        const w = (_a = this.frame) === null || _a === void 0 ? void 0 : _a.contentWindow;
+        if (!this.ready || !((_b = w === null || w === void 0 ? void 0 : w.pdfcraft) === null || _b === void 0 ? void 0 : _b.execute))
+            throw new Error("PdfCraft todavía está cargando");
+        const got = new Promise(resolve => {
+            this.capture = resolve;
+            setTimeout(() => { if (this.capture === resolve) {
+                this.capture = null;
+                resolve(null);
+            } }, 15000);
+        });
+        try {
+            await w.pdfcraft.execute("file.save", {});
+        }
+        catch (e) {
+            this.capture = null;
+            throw new Error("PdfCraft no pudo preparar el documento: " + ((e === null || e === void 0 ? void 0 : e.message) || e));
+        }
+        const doc = await got;
+        if (!doc)
+            throw new Error("No hay ningún documento abierto en PdfCraft");
+        const name = /\.pdf$/i.test(doc.name) ? doc.name : doc.name + ".pdf";
+        return { kind: "file", name, data: obB64Bytes(new Uint8Array(doc.bytes)), title: name.replace(/\.pdf$/i, "") };
     }
     async loadLib() {
         this.setState({ libOpen: !this.state.libOpen, libQ: "" });
@@ -131,7 +168,7 @@ class PdfCraftStudio extends ToolDialog {
         const bar = h("div", { className: "pc-bar" }, h("div", { className: "pc-lib-wrap" }, h("button", { className: "vs-btn", "aria-expanded": s.libOpen, onClick: () => void this.loadLib() }, ic("folder", "small-icon"), "Abrir del laboratorio"), s.libOpen ? h("div", { className: "pc-lib", role: "dialog", "aria-label": "PDF del laboratorio" }, h("div", { className: "vs-search" }, ic("search", "small-icon"), h("input", { autoFocus: true, value: s.libQ, placeholder: "Buscar PDF por nombre o herramienta", "aria-label": "Buscar PDF", onChange: (e) => this.setState({ libQ: e.target.value }) })), h("div", { className: "pc-lib-list", role: "listbox" }, s.lib === null ? h("div", { className: "vs-noresult" }, h("span", { className: "vs-spin" }), "Buscando PDF…")
             : !lib.length ? h("div", { className: "vs-noresult" }, ic("file"), h("strong", null, s.lib.length ? "Sin resultados" : "Aún no hay PDF en el laboratorio"), h("span", null, "Crea uno con Etiquetas, CipherLine o el Convertidor, o abre uno de tu equipo con File › Open de PdfCraft."))
                 : lib.slice(0, 100).map((f) => h("button", { key: f.path, role: "option", className: "ob-row", disabled: !!s.opening, onClick: () => void this.openFromLab(f) }, h("span", { className: "ob-ico" }, "PDF"), h("span", { className: "ob-t" }, h("strong", { className: "truncate" }, f.name), h("small", { className: "truncate" }, `${f.tool || "Laboratorio"} · ${obSize(f.size)}`)), s.opening === f.path ? h("span", { className: "vs-spin" }) : null)))) : null), h("span", { className: "pc-hint" }, ic("pen", "small-icon"), "Para firmar: ", h("b", null, "Fill & Sign"), " (firma dibujada o escrita) o ", h("b", null, "Sign with a Digital ID"), " (certificado .p12/.pfx). Al guardar, el PDF queda en el laboratorio."), s.last ? h("button", { className: "vs-btn", onClick: () => void this.download(), title: s.last.path }, ic("download", "small-icon"), OCG_WEB ? "Descargar " + s.last.name : "Mostrar " + s.last.name) : null);
-        const body = h("div", { className: "pc-wrap" }, bar, h("div", { className: "pc-stage" }, s.status === "loading" ? h("div", { className: "pc-loading", role: "status" }, h("span", { className: "vs-spin" }), "Cargando PdfCraft… (la primera vez descarga unos 22 MB)") : null, h("iframe", { className: "pc-frame", title: "PdfCraft", src: ocgUrl("/pdfcraft/index.html?host=parent&author=OpencriptG"), ref: (el) => { this.frame = el; }, allow: "clipboard-read; clipboard-write" })));
+        const body = h("div", { className: "pc-wrap" }, bar, h("div", { className: "pc-stage" }, s.status === "loading" ? h("div", { className: "pc-loading", role: "status" }, h("span", { className: "vs-spin" }), "Cargando PdfCraft… (la primera vez descarga unos 22 MB)") : null, h("iframe", { className: "pc-frame", title: "PdfCraft", src: ocgUrl("/pdfcraft/index.html?host=parent&control&author=OpencriptG"), ref: (el) => { this.frame = el; }, allow: "clipboard-read; clipboard-write" })));
         const engines = h("div", { className: "eoc-engines" }, h("span", { className: "eoc-engine on" }, "PdfCraft 0.21 · Rust → WebAssembly"), h("span", { className: "eoc-engine on" }, "Firma PAdES con Digital ID"), h("span", { className: "eoc-engine on" }, "OCR local (ocrs)"));
         return this.shell({ cls: "pc-dialog", icon: "file", tag: "PDF", title: "PdfCraft", id: "pc-title", desc: "Lee, organiza, combina, divide, protege, rellena y firma PDF. La app original, sin cambios, dentro de OpencriptG.", engines, body });
     }

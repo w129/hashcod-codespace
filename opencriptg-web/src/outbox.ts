@@ -84,7 +84,7 @@ class OutboxDialog extends React.Component {
         part = await read(off);
       }
       const d = await obPost({ action: "finish", upload: b.upload });
-      this.setState({ sending: false, done: { name: d.name, email: s.acc.email } });
+      this.setState({ sending: false, done: { name: d.name, email: s.acc.email, store: d.store } });
       this.props.host?.toast?.("ok", `${d.name} enviado al buzón de ${s.acc.email}`);
     } catch (e: any) { this.setState({ sending: false, err: e?.message || "Error" }); }
   }
@@ -116,6 +116,7 @@ class OutboxDialog extends React.Component {
     const picked = s.src === "current" && cur ? cur.name : (s.files || []).find((f: any) => f.path === s.path)?.name;
     const body = s.done ? h("div", { className: "ob-done", role: "status" }, h("span", { className: "ob-done-ic" }, ic("check")), h("strong", null, "Enviado"),
         h("span", null, h("b", null, s.done.name), " está en el buzón de ", h("b", null, s.done.email), ". Solo esa cuenta lo verá."),
+        h("small", { className: "ob-store" }, ic("lock", "small-icon"), s.done.store === "supabase" ? "Guardado cifrado en Supabase Storage" : "Guardado cifrado en la base de datos de la plataforma"),
         h("div", { className: "ob-done-act" }, h("button", { className: "vs-btn", onClick: () => this.setState({ done: null, acc: null, note: "" }) }, "Enviar a otra cuenta"), h("button", { className: "vs-btn vs-primary", autoFocus: true, onClick: close }, "Listo")))
       : [
         h("section", { className: "ob-sec", key: "q" }, h("div", { className: "ob-sec-h" }, h("span", { className: "vs-num" }, "1"), "Qué se envía"),

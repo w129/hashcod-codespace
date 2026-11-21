@@ -625,7 +625,7 @@ if ($uri === '/api/admin/inbox-send') {
             [$uid, $item, $err] = inboxUploadFinish((string)($in['upload'] ?? ''));
             if ($item === null) adminJson(400, ['ok' => false, 'error' => $err]);
             if (function_exists('adminAuditAppend')) adminAuditAppend('inbox-send', ['uid' => $uid, 'tool' => $item['tool'], 'name' => $item['name'], 'size' => $item['size']]);
-            echo json_encode(['ok' => true, 'id' => $item['id'], 'name' => $item['name']], JSON_UNESCAPED_UNICODE);
+            echo json_encode(['ok' => true, 'id' => $item['id'], 'name' => $item['name'], 'store' => $item['store'] ?? 'kv'], JSON_UNESCAPED_UNICODE);
             exit;
         }
     } catch (Throwable $e) { error_log('[inbox] ' . $e->getMessage()); adminJson(503, ['ok' => false, 'error' => 'El buzón no está disponible ahora. Intenta de nuevo.']); }

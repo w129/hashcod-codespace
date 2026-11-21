@@ -1671,3 +1671,4 @@ button.iad-tr:focus-visible{outline:2px solid #fff;outline-offset:1px}
 .ob-prog-bar{display:block;height:5px;border-radius:999px;background:#1d1f22;overflow:hidden}
 .ob-prog-bar i{display:block;height:100%;border-radius:inherit;background:#e8e9eb;transition:width .25s ease}
 @media (prefers-reduced-motion:reduce){.ob-prog-bar i{transition:none}}
+.ob-store{display:inline-flex;align-items:center;gap:6px;margin-top:2px;font-size:11.5px;color:#7f858d}

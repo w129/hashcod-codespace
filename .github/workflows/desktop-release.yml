@@ -30,7 +30,7 @@ jobs:
           sh bash-vm-build/build-image.sh "$RUNNER_TEMP/bash-image"
 
       - name: Upload the image
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: bash-image
           path: ${{ runner.temp }}/bash-image
@@ -451,7 +451,7 @@ jobs:
           Write-Host "Installer ready: $installer ($size bytes)"
 
       - name: Upload workflow artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Hashcod-Codespace-Windows
           path: local-app/desktop/dist/Hashcod-Codespace-Setup.exe

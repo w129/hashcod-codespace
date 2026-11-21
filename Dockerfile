@@ -1,6 +1,7 @@
-# Base images come from the AWS public mirror of Docker Official Images: Docker Hub intermittently
-# cancels manifest requests from the build network, which fails the whole deployment.
-FROM public.ecr.aws/docker/library/golang:1.24-alpine AS file-vault-totp-builder
+# Base images come from Google's mirror of Docker Official Images (mirror.gcr.io; same digests as Docker Hub): Docker Hub
+# cancels manifest requests from the build network, and the AWS public mirror (public.ecr.aws) answers it with 429 Too Many
+# Requests, either of which fails the whole deployment.
+FROM mirror.gcr.io/library/golang:1.24-alpine AS file-vault-totp-builder
 WORKDIR /src
 COPY tools/file-vault-totp/go.mod ./
 COPY tools/file-vault-totp/main.go ./
@@ -12,7 +13,7 @@ RUN go mod tidy \
 # binary from there instead of curling it.
 # Go Dev Studio (jupyter-lite/extensions/go-dev-studio): its two engines are Go compiled to WebAssembly — the analysis engine and the
 # Yaegi interpreter — plus SQLite (sql.js) and PostgreSQL (PGlite) for the browser. Built here, copied to /jupyter/godev/ below.
-FROM public.ecr.aws/docker/library/golang:1.24-alpine AS godev-builder
+FROM mirror.gcr.io/library/golang:1.24-alpine AS godev-builder
 RUN apk add --no-cache bash nodejs npm python3
 COPY jupyter-lite/extensions/go-dev-studio/engine /src/go-dev-studio/engine
 COPY jupyter-lite/extensions/go-dev-studio/scripts /src/go-dev-studio/scripts
@@ -23,7 +24,7 @@ RUN mkdir /tmp/nm && cd /tmp/nm && npm init -y >/dev/null && npm install sql.js@
 
 # Container Network Studio (jupyter-lite/extensions/container-network-studio): the official CNI libraries (libcni parser, version table,
 # host-local allocator) compiled to WebAssembly for the browser. Tested and built here, copied to /jupyter/cns/ below.
-FROM public.ecr.aws/docker/library/golang:1.24-alpine AS cns-builder
+FROM mirror.gcr.io/library/golang:1.24-alpine AS cns-builder
 RUN apk add --no-cache bash
 COPY jupyter-lite/extensions/container-network-studio/go /src/cns/go
 COPY jupyter-lite/extensions/container-network-studio/scripts/build-engine.sh /src/cns/scripts/build-engine.sh
@@ -31,7 +32,7 @@ RUN cd /src/cns/go && go mod download && go test ./... \
     && bash /src/cns/scripts/build-engine.sh /out \
     && test -s /out/cns.wasm && test -s /out/wasm_exec.js && test -s /out/cns.json
 
-FROM public.ecr.aws/docker/library/alpine:3.22 AS figcraft-builder
+FROM mirror.gcr.io/library/alpine:3.22 AS figcraft-builder
 RUN apk add --no-cache ca-certificates curl python3
 COPY scripts/install-figcraft.py /tmp/install-figcraft.py
 RUN python3 /tmp/install-figcraft.py /out/figcraft
@@ -39,9 +40,9 @@ RUN python3 /tmp/install-figcraft.py /out/figcraft
 COPY scripts/install-craft-apps.py /tmp/install-craft-apps.py
 RUN python3 /tmp/install-craft-apps.py /out/craft-apps
 
-FROM public.ecr.aws/docker/library/caddy:2-alpine AS caddy-builder
+FROM mirror.gcr.io/library/caddy:2-alpine AS caddy-builder
 
-FROM public.ecr.aws/docker/library/golang:1.24-alpine AS markdown-tools-builder
+FROM mirror.gcr.io/library/golang:1.24-alpine AS markdown-tools-builder
 WORKDIR /src
 COPY tools/markdown-edit/go/go.mod tools/markdown-edit/go/go.sum ./
 RUN go mod download
@@ -50,7 +51,7 @@ RUN CGO_ENABLED=0 go build -buildvcs=false -trimpath -ldflags="-s -w" -o /out/ha
 
 # OpencriptG (opencriptg-web/): el programa de escritorio OpencriptG en modo web. Corre en 127.0.0.1:8090 dentro del contenedor y
 # Caddy lo sirve en /admin/opencriptg/ solo a administradores (forward_auth a PHP); además pide el code de acceso de OpencriptG.
-FROM public.ecr.aws/docker/library/golang:1.26-alpine AS opencriptg-builder
+FROM mirror.gcr.io/library/golang:1.26-alpine AS opencriptg-builder
 ENV GOTOOLCHAIN=local CGO_ENABLED=0
 WORKDIR /src
 COPY opencriptg-web/go.mod opencriptg-web/go.sum ./
@@ -63,7 +64,7 @@ RUN go test ./internal/convert ./internal/sheet ./internal/meeting \
 # Pinned to the exact patched release for CVE-2026-109618 / CVE-2026-109619 (unauthenticated RCE via
 # OOM-corruption / stale-global-state handling, fixed in PHP 8.5.12 / 8.4.27 / 8.3.36 / 8.2.35; php.net
 # security advisory, 2026-10-21). 8.1 itself reached end-of-life in Nov 2024 and was never a fixed target.
-FROM public.ecr.aws/docker/library/php:8.3.36-cli
+FROM mirror.gcr.io/library/php:8.3.36-cli
 
 # Sistema + GitHub CLI + Python/Streamlit + Caddy (proxy websockets /st/*)
 RUN apt-get update && apt-get install -y \

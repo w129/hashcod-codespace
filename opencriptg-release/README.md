@@ -17,3 +17,5 @@ Seguridad: compilado con Go 1.26.11 y dependencias actualizadas; `govulncheck` y
 Novedad 10.1.0: herramienta **Reuniones** (Documentos → Reuniones): graba o sube el audio de una reunión y obtén notas con resumen, tareas y acuerdos, con transcripción local (motor de voz Izwi) y guardado cifrado; también «preguntar a tus reuniones».
 
 Novedad 10.1.0: **CipherLine · Diseño con VectorCraft**: diseña en vectorial dentro de CipherLine (VectorCraft en WebAssembly, sin conexión) y graba el diseño con tu código (tramas según el tono, contornos Bézier, raíz Merkle y firma).
+
+Novedad 10.1.0: **Convertidor de archivos** (menú Convertidor): imágenes, documentos, hojas, datos, audio, vídeo, libros y comprimidos entre formatos, con rutas de varios pasos y motores opcionales (FFmpeg, LibreOffice, Pandoc, ImageMagick, Filee…). Inspirado en Filee.

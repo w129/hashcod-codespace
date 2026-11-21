@@ -35,6 +35,9 @@ FROM public.ecr.aws/docker/library/alpine:3.22 AS figcraft-builder
 RUN apk add --no-cache ca-certificates curl python3
 COPY scripts/install-figcraft.py /tmp/install-figcraft.py
 RUN python3 /tmp/install-figcraft.py /out/figcraft
+# Apps de ArtCraft para OpencriptG (docs/ARTCRAFT.md): versiones web oficiales con SHA-256 fijado.
+COPY scripts/install-craft-apps.py /tmp/install-craft-apps.py
+RUN python3 /tmp/install-craft-apps.py /out/craft-apps
 
 FROM public.ecr.aws/docker/library/caddy:2-alpine AS caddy-builder
 
@@ -229,6 +232,7 @@ RUN (/opt/rag-py/bin/pip install --no-cache-dir --only-binary=:all: --extra-inde
 
 COPY . /var/www/html
 COPY --from=figcraft-builder /out/figcraft /var/www/html/figcraft
+COPY --from=figcraft-builder /out/craft-apps /opt/craft-apps
 # El código de OpencriptG ya está compilado en /usr/local/bin/opencriptg-server: no se sirve desde la web.
 RUN rm -rf /var/www/html/opencriptg-web /var/www/html/opencriptg-release
 # Hashcod · Jupyter (/jupyter/, jupyter-app.php): JupyterLite (BSD-3-Clause) with the Pyodide kernel, built from jupyter-lite/ into

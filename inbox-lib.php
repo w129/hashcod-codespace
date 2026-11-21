@@ -5,7 +5,8 @@ declare(strict_types=1);
  * un resultado a UNA cuenta y solo esa cuenta lo ve en el buzón de la plataforma.
  *
  * Por cuenta (id de Supabase Auth: el de hashcodAuthSession() y el que lista /api/admin/accounts) hay un índice (la lista, sin contenido)
- * y un valor por envío con su archivo. Todo va cifrado (secretsEncrypt, AES-256-GCM con la clave de datos de la plataforma) en el almacén
+ * y el archivo de cada envío, partido en trozos de 4 MB (así no hay tamaño máximo: nada se carga entero en memoria ni viaja de una vez).
+ * No hay tope de envíos ni de tamaño: un envío solo desaparece cuando la cuenta lo borra. Todo va cifrado (secretsEncrypt, AES-256-GCM con la clave de datos de la plataforma) en el almacén
  * PostgreSQL compartido si está activo (producción) o, si no, en data_storage/inbox/ (edición local). Cada lectura y escritura lleva el uid.
  */
 require_once __DIR__ . '/shared-kv.php';
@@ -13,9 +14,9 @@ if (!function_exists('secretsEncrypt')) require_once __DIR__ . '/secrets.php';
 
 const INBOX_NS = 'inbox';
 const INBOX_LEGACY_NS = 'label_inbox';      // buzón de etiquetas anterior (solo SVG en el índice): se migra al leerlo
-const INBOX_MAX_ITEMS = 100;
-const INBOX_MAX_FILE = 6291456;             // 6 MB por archivo
-const INBOX_MAX_TOTAL = 104857600;          // 100 MB por cuenta: al pasarse salen los envíos más antiguos
+const INBOX_UP_NS = 'inbox_up';             // subidas en curso (comenzar → trozos → terminar)
+const INBOX_CHUNK = 4194304;                // 4 MB por trozo (también lo que lee y sube OpencriptG de cada vez)
+const INBOX_PENDING_TTL = 86400;            // una subida que no se termina caduca (con sus trozos) en un día
 
 /** Extensión → [tipo MIME, vista previa]. El tipo lo decide el servidor por la extensión, nunca lo que diga el cliente. */
 const INBOX_TYPES = [
@@ -77,25 +78,81 @@ function inboxDir(string $uid = ''): string {
     return $dir;
 }
 
-// ── contenido de cada envío (un valor aparte, para que la lista sea ligera) ──
-function inboxPutContent(string $uid, string $id, string $bytes): void {
+// ── contenido de cada envío, en trozos: "<uid>/<id>/<n>" (los envíos del primer buzón general tienen un solo valor "<uid>/<id>") ──
+function inboxChunkKey(string $uid, string $id, int $n): string { return $uid . '/' . $id . '/' . $n; }
+
+function inboxPutChunk(string $uid, string $id, int $n, string $bytes, bool $pending): void {
     $sealed = inboxSeal($bytes);
-    if (sharedKvEnabled()) { sharedKvPut(INBOX_NS, $uid . '/' . $id, $sealed); return; }
-    $f = inboxDir($uid) . '/' . $id . '.bin';
-    if (@file_put_contents($f, $sealed, LOCK_EX) === false) throw new RuntimeException('inbox_unavailable');
-    @chmod($f, 0600);
+    if (sharedKvEnabled()) { sharedKvPut(INBOX_NS, inboxChunkKey($uid, $id, $n), $sealed, $pending ? INBOX_PENDING_TTL : 0); return; }
+    $dir = inboxDir($uid) . '/' . $id;
+    if (!is_dir($dir)) @mkdir($dir, 0700, true);
+    if ($pending && $n === 0) @touch($dir . '/.pending');
+    if (@file_put_contents($dir . '/' . $n . '.bin', $sealed, LOCK_EX) === false) throw new RuntimeException('inbox_unavailable');
+    @chmod($dir . '/' . $n . '.bin', 0600);
 }
 
-function inboxGetContent(string $uid, string $id): ?string {
-    if (!inboxValidUid($uid) || !inboxValidId($id)) return null;
+/** Los trozos de una subida terminada dejan de caducar. */
+function inboxCommitChunks(string $uid, string $id): void {
+    if (sharedKvEnabled()) {
+        $like = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $uid . '/' . $id . '/') . '%';
+        sharedKvRun(fn(PDO $pdo) => $pdo->prepare("UPDATE hc_kv SET expires_at = NULL WHERE ns = ? AND k LIKE ? ESCAPE '\\'")->execute([INBOX_NS, $like]));
+        return;
+    }
+    @unlink(inboxDir($uid) . '/' . $id . '/.pending');
+}
+
+function inboxGetChunk(string $uid, string $id, int $n): ?string {
+    if (sharedKvEnabled()) return inboxOpen(sharedKvGet(INBOX_NS, inboxChunkKey($uid, $id, $n)));
+    $f = inboxDir($uid) . '/' . $id . '/' . $n . '.bin';
+    return is_file($f) ? inboxOpen((string)@file_get_contents($f)) : null;
+}
+
+function inboxGetLegacy(string $uid, string $id): ?string {
     if (sharedKvEnabled()) return inboxOpen(sharedKvGet(INBOX_NS, $uid . '/' . $id));
     $f = inboxDir($uid) . '/' . $id . '.bin';
     return is_file($f) ? inboxOpen((string)@file_get_contents($f)) : null;
 }
 
-function inboxDeleteContent(string $uid, string $id): void {
-    if (sharedKvEnabled()) { sharedKvDelete(INBOX_NS, $uid . '/' . $id); return; }
-    @unlink(inboxDir($uid) . '/' . $id . '.bin');
+/**
+ * Entrega el archivo de un envío trozo a trozo a $out(string): nunca entero en memoria. Con $limit > 0 para tras esos bytes
+ * (vista previa de texto). Devuelve false si falta algún trozo.
+ */
+function inboxStream(string $uid, array $it, callable $out, int $limit = 0): bool {
+    $id = (string)($it['id'] ?? '');
+    if (!inboxValidUid($uid) || !inboxValidId($id)) return false;
+    $chunks = isset($it['chunks']) ? (int)$it['chunks'] : -1;
+    $sent = 0;
+    for ($n = 0; $chunks < 0 ? $n < 1 : $n < $chunks; $n++) {
+        $bytes = $chunks < 0 ? inboxGetLegacy($uid, $id) : inboxGetChunk($uid, $id, $n);
+        if ($bytes === null) return false;
+        if ($limit > 0 && $sent + strlen($bytes) > $limit) { $out(substr($bytes, 0, $limit - $sent)); return true; }
+        $out($bytes);
+        $sent += strlen($bytes);
+        unset($bytes);
+    }
+    return true;
+}
+
+/** El archivo entero (solo para archivos pequeños y pruebas). */
+function inboxGetContent(string $uid, array $it): ?string {
+    $buf = '';
+    return inboxStream($uid, $it, function (string $b) use (&$buf) { $buf .= $b; }) ? $buf : null;
+}
+
+function inboxDeleteContent(string $uid, array $it): void {
+    $id = (string)($it['id'] ?? '');
+    if (!inboxValidId($id)) return;
+    $chunks = isset($it['chunks']) ? (int)$it['chunks'] : -1;
+    if (sharedKvEnabled()) {
+        if ($chunks < 0) { sharedKvDelete(INBOX_NS, $uid . '/' . $id); return; }
+        for ($n = 0; $n < $chunks; $n++) sharedKvDelete(INBOX_NS, inboxChunkKey($uid, $id, $n));
+        return;
+    }
+    if ($chunks < 0) { @unlink(inboxDir($uid) . '/' . $id . '.bin'); return; }
+    $dir = inboxDir($uid) . '/' . $id;
+    for ($n = 0; $n < $chunks; $n++) @unlink($dir . '/' . $n . '.bin');
+    @unlink($dir . '/.pending');
+    @rmdir($dir);
 }
 
 /** Envíos del buzón de etiquetas anterior (SVG dentro del índice) → formato nuevo. Devuelve [ítems, contenidos por id]. */
@@ -108,7 +165,7 @@ function inboxLegacyItems(string $uid): array {
         $ref = (string)($old['ref'] ?? '');
         [$name, $mime, $preview] = inboxFileType('etiqueta-' . ($ref !== '' ? $ref : 'sin-ref') . '.svg');
         $items[] = ['id' => $old['id'], 'kind' => 'label', 'tool' => 'Etiquetas', 'title' => (string)($old['title'] ?? ''), 'note' => (string)($old['note'] ?? ''),
-            'ref' => $ref, 'name' => $name, 'mime' => $mime, 'preview' => $preview, 'size' => strlen($svg), 'sentAt' => (int)($old['sentAt'] ?? 0), 'readAt' => (int)($old['readAt'] ?? 0)];
+            'ref' => $ref, 'name' => $name, 'mime' => $mime, 'preview' => $preview, 'size' => strlen($svg), 'chunks' => 1, 'sentAt' => (int)($old['sentAt'] ?? 0), 'readAt' => (int)($old['readAt'] ?? 0)];
         $contents[$old['id']] = $svg;
     }
     return [$items, $contents];
@@ -131,7 +188,7 @@ function inboxLoad(string $uid): array {
 
 /**
  * Cambia la lista de $uid de forma atómica: $fn(array $items): ?array (null = no escribir). Devuelve la lista final.
- * Los envíos que salen de la lista pierden también su contenido.
+ * Los envíos que salen de la lista (solo porque la cuenta los borra) pierden también su archivo. No hay topes: nada sale solo.
  */
 function inboxMutate(string $uid, callable $fn): array {
     if (!inboxValidUid($uid)) throw new InvalidArgumentException('inbox_uid');
@@ -141,21 +198,15 @@ function inboxMutate(string $uid, callable $fn): array {
         $migrated = false;
         if ($legacy !== []) {
             $known = array_column($items, 'id');
-            foreach ($legacy as $it) if (!in_array($it['id'], $known, true)) { inboxPutContent($uid, $it['id'], $contents[$it['id']]); $items[] = $it; }
+            foreach ($legacy as $it) if (!in_array($it['id'], $known, true)) { inboxPutChunk($uid, $it['id'], 0, $contents[$it['id']], false); $items[] = $it; }
             usort($items, fn($a, $b) => ($b['sentAt'] ?? 0) <=> ($a['sentAt'] ?? 0));
             $migrated = $hadLegacy = true;
         }
         $next = $fn($items);
         if ($next === null && !$migrated) { $result = $items; return null; }
-        $next = array_values($next ?? $items);
-        // topes: número de envíos y tamaño total (salen los más antiguos)
-        $total = 0; $keep = [];
-        foreach ($next as $it) {
-            $total += (int)($it['size'] ?? 0);
-            if (count($keep) < INBOX_MAX_ITEMS && $total <= INBOX_MAX_TOTAL) $keep[] = $it;
-        }
+        $keep = array_values($next ?? $items);
         $keepIds = array_column($keep, 'id');
-        foreach ($items as $it) if (!in_array($it['id'] ?? '', $keepIds, true)) $removed[] = (string)$it['id'];
+        foreach ($items as $it) if (!in_array($it['id'] ?? '', $keepIds, true)) $removed[] = $it;
         $result = $keep;
         return $keep;
     };
@@ -180,40 +231,82 @@ function inboxMutate(string $uid, callable $fn): array {
             }
         } finally { flock($h, LOCK_UN); fclose($h); }
     }
-    foreach ($removed as $id) if (inboxValidId($id)) inboxDeleteContent($uid, $id);
+    foreach ($removed as $it) inboxDeleteContent($uid, $it);
     if ($hadLegacy) inboxDropLegacy($uid);
     return $result;
 }
 
+// ── subida en tres pasos: comenzar (el panel ya comprobó la cuenta) → trozos en orden → terminar ──
+function inboxUpLoad(string $up): ?array {
+    if (!preg_match('/^up_[0-9a-f]{32}$/D', $up)) return null;
+    $raw = sharedKvEnabled() ? sharedKvGet(INBOX_UP_NS, $up) : (is_file(inboxDir('_up') . "/$up.json") && filemtime(inboxDir('_up') . "/$up.json") > time() - INBOX_PENDING_TTL ? (string)file_get_contents(inboxDir('_up') . "/$up.json") : null);
+    $d = json_decode((string)inboxOpen($raw), true);
+    return is_array($d) && inboxValidUid($d['uid'] ?? null) && is_array($d['item'] ?? null) ? $d : null;
+}
+
+function inboxUpSave(string $up, array $state): void {
+    $sealed = inboxSeal((string)json_encode($state, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+    if (sharedKvEnabled()) { sharedKvPut(INBOX_UP_NS, $up, $sealed, INBOX_PENDING_TTL); return; }
+    if (@file_put_contents(inboxDir('_up') . "/$up.json", $sealed, LOCK_EX) === false) throw new RuntimeException('inbox_unavailable');
+}
+
+function inboxUpDrop(string $up): void {
+    if (sharedKvEnabled()) { sharedKvDelete(INBOX_UP_NS, $up); return; }
+    @unlink(inboxDir('_up') . "/$up.json");
+}
+
 /**
- * Valida un envío de OpencriptG: {kind, tool, title, note, ref, file: {name, data (base64)}}. Devuelve [ítem, bytes, error].
+ * Comienza un envío a $uid: {kind, tool, title, note, ref, name, size}. Devuelve [id de subida, ítem, error].
+ * No hay tamaño máximo; el tamaño declarado sirve para comprobar que llega todo.
  */
-function inboxItemFromInput(array $in): array {
-    $file = is_array($in['file'] ?? null) ? $in['file'] : [];
-    $bytes = base64_decode((string)($file['data'] ?? ''), true);
-    if ($bytes === false || $bytes === '') return [null, '', 'El envío no trae ningún archivo.'];
-    if (strlen($bytes) > INBOX_MAX_FILE) return [null, '', 'El archivo pasa de 6 MB: no se puede enviar al buzón.'];
-    [$name, $mime, $preview] = inboxFileType((string)($file['name'] ?? ''));
-    if ($mime === 'image/svg+xml' && !preg_match('/^\s*(<\?xml[^>]*>\s*)?(<!--.*?-->\s*)*<svg[\s>]/is', $bytes)) return [null, '', 'El archivo .svg no es un SVG.'];
-    $kind = ($in['kind'] ?? '') === 'label' ? 'label' : 'file';
+function inboxUploadBegin(string $uid, array $in): array {
+    if (!inboxValidUid($uid)) return ['', null, 'Cuenta no válida.'];
+    $size = (int)($in['size'] ?? 0);
+    if ($size < 1) return ['', null, 'El envío no trae ningún archivo.'];
+    [$name, $mime, $preview] = inboxFileType((string)($in['name'] ?? ''));
     $title = inboxClean((string)($in['title'] ?? ''), 120);
-    return [[
+    $item = [
         'id' => 'ibx_' . bin2hex(random_bytes(10)),
-        'kind' => $kind,
+        'kind' => ($in['kind'] ?? '') === 'label' ? 'label' : 'file',
         'tool' => inboxClean((string)($in['tool'] ?? ''), 60) ?: 'OpencriptG',
         'title' => $title !== '' ? $title : $name,
         'note' => inboxClean((string)($in['note'] ?? ''), 300),
         'ref' => inboxClean((string)($in['ref'] ?? ''), 64),
-        'name' => $name, 'mime' => $mime, 'preview' => $preview, 'size' => strlen($bytes),
-        'sentAt' => time(), 'readAt' => 0,
-    ], $bytes, ''];
+        'name' => $name, 'mime' => $mime, 'preview' => $preview, 'size' => $size, 'chunks' => 0,
+        'sentAt' => 0, 'readAt' => 0,
+    ];
+    $up = 'up_' . bin2hex(random_bytes(16));
+    inboxUpSave($up, ['uid' => $uid, 'item' => $item, 'next' => 0, 'got' => 0]);
+    return [$up, $item, ''];
 }
 
-/** Entrega un envío en el buzón de $uid (el más nuevo primero). El contenido se escribe antes que la lista. */
-function inboxDeliver(string $uid, array $item, string $bytes): array {
-    if (!inboxValidUid($uid)) throw new InvalidArgumentException('inbox_uid');
-    inboxPutContent($uid, $item['id'], $bytes);
-    return inboxMutate($uid, function (array $items) use ($item) { array_unshift($items, $item); return $items; });
+/** Un trozo, en orden (0, 1, 2…), de 4 MB como mucho. Devuelve error ('' si bien). */
+function inboxUploadChunk(string $up, int $n, string $bytes): string {
+    $st = inboxUpLoad($up);
+    if ($st === null) return 'Ese envío ya no existe: vuelve a enviarlo.';
+    if ($n !== (int)$st['next']) return 'Trozo fuera de orden.';
+    if ($bytes === '' || strlen($bytes) > INBOX_CHUNK) return 'Trozo no válido.';
+    if ((int)$st['got'] + strlen($bytes) > (int)$st['item']['size']) return 'El archivo es más grande de lo anunciado.';
+    if ($n === 0 && $st['item']['mime'] === 'image/svg+xml' && !preg_match('/^\s*(<\?xml[^>]*>\s*)?(<!--.*?-->\s*)*<svg[\s>]/is', substr($bytes, 0, 4096))) return 'El archivo .svg no es un SVG.';
+    inboxPutChunk($st['uid'], $st['item']['id'], $n, $bytes, true);
+    $st['next'] = $n + 1;
+    $st['got'] = (int)$st['got'] + strlen($bytes);
+    inboxUpSave($up, $st);
+    return '';
+}
+
+/** Termina el envío: comprueba que llegó todo y lo pone en el buzón (el más nuevo primero). Devuelve [uid, ítem, error]. */
+function inboxUploadFinish(string $up): array {
+    $st = inboxUpLoad($up);
+    if ($st === null) return ['', null, 'Ese envío ya no existe: vuelve a enviarlo.'];
+    $item = $st['item'];
+    if ((int)$st['got'] !== (int)$item['size']) return ['', null, 'Faltan partes del archivo: vuelve a enviarlo.'];
+    $item['chunks'] = (int)$st['next'];
+    $item['sentAt'] = time();
+    inboxCommitChunks($st['uid'], $item['id']);
+    inboxMutate($st['uid'], function (array $items) use ($item) { array_unshift($items, $item); return $items; });
+    inboxUpDrop($up);
+    return [$st['uid'], $item, ''];
 }
 
 /** Lo que ve la cuenta en la lista. */

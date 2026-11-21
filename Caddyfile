@@ -5,7 +5,8 @@
 		timeouts {
 			read_body 30s
 			read_header 10s
-			write 120s
+			# 1 h: las descargas grandes del buzón (sin tamaño máximo) salen en flujo y pueden tardar; las lecturas siguen acotadas arriba
+			write 3600s
 			idle 60s
 		}
 	}

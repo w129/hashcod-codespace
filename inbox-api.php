@@ -39,12 +39,13 @@ try {
         $fileId = (string)($_GET['file'] ?? '');
         if ($fileId === '') ibxList($items);
         $it = inboxValidId($fileId) ? inboxFind($items, $fileId) : null;
-        $bytes = $it !== null ? inboxGetContent($uid, $fileId) : null;
-        if ($it === null || $bytes === null) ibxJson(['ok' => false, 'error' => 'Ese envío no está en tu buzón.'], 404);
+        if ($it === null) ibxJson(['ok' => false, 'error' => 'Ese envío no está en tu buzón.'], 404);
         // Todo se sirve aislado: sin scripts, sin recursos externos, sin poder enmarcarse. Solo imágenes y texto se muestran en la página;
-        // el texto va siempre como text/plain (un .html o .svg nunca se interpreta como página).
+        // el texto va siempre como text/plain (un .html o .svg nunca se interpreta como página). El archivo sale trozo a trozo.
         $preview = (string)($it['preview'] ?? 'none');
         $inline = !empty($_GET['view']) && in_array($preview, ['image', 'text'], true);
+        $limit = $inline && $preview === 'text' ? 524288 : 0;   // la vista previa de texto muestra los primeros 512 KB
+        @set_time_limit(0);
         header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:; sandbox");
         header('X-Content-Type-Options: nosniff');
         header('Cache-Control: no-store, private');
@@ -53,8 +54,10 @@ try {
         $name = (string)($it['name'] ?? 'archivo');
         $ascii = preg_replace('/[^A-Za-z0-9._-]+/', '-', $name) ?: 'archivo';
         header('Content-Disposition: ' . ($inline ? 'inline' : 'attachment') . '; filename="' . $ascii . '"; filename*=UTF-8\'\'' . rawurlencode($name));
-        header('Content-Length: ' . strlen($bytes));
-        echo $bytes;
+        if ($limit === 0 || (int)$it['size'] <= $limit) header('Content-Length: ' . (int)$it['size']);
+        while (ob_get_level() > 0) ob_end_flush();
+        $ok = inboxStream($uid, $it, function (string $b) { echo $b; flush(); }, $limit);
+        if (!$ok) error_log('[inbox] contenido incompleto ' . $fileId);
         exit;
     }
 

@@ -14,7 +14,25 @@ primero de la fila de herramientas de la plataforma y lleva un punto rojo mientr
   reuniones, conversiones, informes de EOC/DVC/CEV/IAD/VB/Pull inyec, lotes, archivos de la bóveda, códigos de la consola (`codes/*.coffee`)
   y lo exportado en modo web (`@descargas/`).
 - **Nunca** se puede enviar `.ocg-keys`, `codes/keys`, archivos ocultos, enlaces simbólicos ni nada fuera del espacio de trabajo
-  (`outboxResolve`, con pruebas en `outbox_test.go`). Tope: 6 MB por archivo.
+  (`outboxResolve`, con pruebas en `outbox_test.go`).
+
+## Sin tamaño máximo
+
+No hay tope por archivo ni por cuenta, y nada se borra solo: un envío desaparece únicamente cuando la cuenta lo elimina.
+
+- **El envío va por trozos de 4 MB.** El navegador del administrador lee el resultado a OpencriptG por trozos (`/api/outbox` `read` con
+  `offset`) y lo sube igual: `begin`, `chunk` (en orden) y `finish`. La barra de progreso muestra lo enviado y cada trozo se reintenta si
+  la red falla.
+- **Cada trozo se guarda cifrado aparte.** Nada se carga entero en memoria ni viaja de una vez.
+- **Las subidas a medias no dejan restos:** sus trozos caducan en un día, y al terminar se fijan.
+- **La descarga sale en flujo, trozo a trozo,** y Caddy deja hasta 1 hora por respuesta (`write 3600s`). La vista previa de texto
+  muestra los primeros 512 KB.
+- Probado en local con 40 MB por la cadena completa: subida en 3,4 s, descarga idéntica y sin errores de memoria (PHP a 128 MB).
+
+Lo que sí hay que vigilar:
+
+- **El espacio de la base PostgreSQL** (Railway cobra el disco que se use): cuanto más se envíe, más ocupa.
+- **Los procesos de PHP:** son pocos (unos 4) y una descarga muy grande ocupa uno mientras dura.
 
 ## Piezas
 
@@ -22,9 +40,9 @@ primero de la fila de herramientas de la plataforma y lleva un punto rojo mientr
 |---|---|---|
 | Botón y diálogo | `opencriptg-web/src/outbox.ts` (`outboxBtn`, `OutboxDialog`) | Está en las 9 cabeceras: la común (`ToolDialog.shell`) y las propias de EOC, DVC, CEV, IAD, CipherLine, Pull inyec, VB y Archivo. Solo aparece en modo web. Lista las cuentas con `GET /api/admin/accounts` (las bloqueadas no salen) y envía a `POST /api/admin/inbox-send`. |
 | Resultados | `opencriptg-web/cmd/desktop/outbox.go` (`/api/outbox`) | `list`: resultados recientes de todas las herramientas, con la herramienta que los creó. `read`: un resultado en base64. Protegido por el token de sesión y el bloqueo de OpencriptG. |
-| Envío | `router.php` (`/api/admin/inbox-send`) | Pasa por `adminRequire()`, exige el mismo origen (`Origin` + `X-Requested-With`) y comprueba en Supabase Auth que la cuenta existe **y** que el correo coincide. Queda en la auditoría encadenada (`inbox-send`, con la herramienta, el nombre y el tamaño). |
-| Almacén | `inbox-lib.php` | Por cuenta: un índice (la lista) y un valor por envío (el archivo), cifrados con `secretsEncrypt` (AES-256-GCM). Se guarda en el almacén PostgreSQL compartido (`hc_kv`, espacio `inbox`) o, sin él, en `data_storage/inbox/`. El tipo lo decide el servidor por la extensión, nunca el cliente. Topes por cuenta: 100 envíos y 100 MB; salen los más antiguos junto con su archivo. Los envíos del buzón de etiquetas anterior (`label_inbox`) se migran solos al leerlos. |
-| Buzón de la cuenta | `inbox-api.php` (`/api/inbox`) | Solo con sesión de cuenta. `GET` lista; `?file=<id>` descarga; `&view=1` da la vista previa (solo imágenes y texto); `POST {action: read \| read-all \| delete}`. |
+| Envío | `router.php` (`/api/admin/inbox-send`) | `begin`, `chunk` y `finish`. Pasa por `adminRequire()` y exige el mismo origen (`Origin` + `X-Requested-With`). Al comenzar, comprueba en Supabase Auth que la cuenta existe **y** que el correo coincide. Al terminar, queda en la auditoría encadenada (`inbox-send`, con la herramienta, el nombre y el tamaño). |
+| Almacén | `inbox-lib.php` | Por cuenta: un índice (la lista) y los trozos de cada archivo (`<uid>/<id>/<n>`), todo cifrado con `secretsEncrypt` (AES-256-GCM). Se guarda en el almacén PostgreSQL compartido (`hc_kv`, espacio `inbox`; subidas en curso en `inbox_up`) o, sin él, en `data_storage/inbox/`. El tipo lo decide el servidor por la extensión, nunca el cliente. Sin topes. Los envíos del buzón de etiquetas anterior (`label_inbox`) y del primer formato (un solo valor por archivo) se siguen leyendo; los primeros se migran solos. |
+| Buzón de la cuenta | `inbox-api.php` (`/api/inbox`) | Solo con sesión de cuenta. `GET` lista; `?file=<id>` descarga en flujo; `&view=1` da la vista previa (solo imágenes y texto); `POST {action: read \| read-all \| delete}`. |
 | Interfaz | `center-empty-state-build/InboxTool.jsx`, `inbox-tool.css`, `arc/` | Hecha con componentes de **UI Arc** (https://uiarc.dev, MIT, © 2026 Elia Kuratli): Dialog, Tabs, Badge, Button, EmptyState y Tooltip, copiados en `arc/` con sus CSS modules. Tokens claros de `foundation.css`, limitados a `[data-arc]` para no tocar los estilos de la plataforma. Pestañas Todo / Sin leer / Etiquetas / Archivos; insignia de color por herramienta; vista previa de imágenes y texto; descarga, borrado con confirmación y «marcar todo leído». |
 
 ## Seguridad de lo que se muestra
@@ -49,5 +67,8 @@ CONSTANCIA_TEST_PG=postgres://usuario@127.0.0.1:5432/bd_desechable php tests/sec
 cd opencriptg-web && go test ./cmd/desktop -run TestOutbox
 ```
 
-La segunda prueba hace 52 comprobaciones: aislamiento entre cuentas, cifrado de la lista y del contenido, tipos de archivo, topes,
-borrado con su archivo y migración del buzón anterior.
+La segunda prueba hace 62 comprobaciones:
+- aislamiento entre cuentas y cifrado de la lista y de los trozos;
+- tipos de archivo, archivo de varios trozos, descarga en flujo y corte de la vista previa;
+- reglas de la subida (orden, tamaño anunciado, partes que faltan) y caducidad de las subidas abandonadas;
+- 105 envíos sin que se borre ninguno, borrado con todos sus trozos, formatos anteriores y migración.

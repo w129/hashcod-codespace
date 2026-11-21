@@ -53,6 +53,8 @@ import MailflareTool from './MailflareTool';
 import MailflareIcon from './MailflareIcon';
 import SherlockTool from './SherlockTool';
 import SherlockIcon from './SherlockIcon';
+import LabelInboxTool, { labelInboxCall } from './LabelInboxTool';
+import LabelInboxIcon from './LabelInboxIcon';
 import SealTool from './SealTool';
 import DiagramTool from './DiagramTool';
 import AnatomyTool from './AnatomyTool';
@@ -1769,6 +1771,17 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
   const [sealOpen, setSealOpen] = useState(false);
   // «Novedades» dot on the seal button: only for signed-in accounts (one tiny request, privately cached 60 s);
   // «Mis constancias» keeps it in sync (hashcod:seal-unseen) when the account reads or marks its updates.
+  // Buzón de etiquetas (docs/LABEL_INBOX.md): punto rojo con las sin leer, solo para cuentas con sesión; se revisa cada 2 minutos.
+  const [labelInboxOpen, setLabelInboxOpen] = useState(false);
+  const [labelUnread, setLabelUnread] = useState(0);
+  useEffect(() => {
+    let timer = 0, alive = true;
+    const ask = () => { if (!document.hidden) labelInboxCall().then(d => { if (alive) setLabelUnread(d.unread || 0); }).catch(() => {}); };
+    const start = () => { if (timer) return; ask(); timer = setInterval(ask, 120000); };
+    if (window.__hashcodSignedIn) start();
+    window.addEventListener('hashcod:signed-in', start);
+    return () => { alive = false; clearInterval(timer); window.removeEventListener('hashcod:signed-in', start); };
+  }, []);
   const [sealUnseen, setSealUnseen] = useState(0);
   useEffect(() => {
     let asked = false;
@@ -2294,6 +2307,19 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       </div>
       </div>
       <div className="hashcod-empty-state-actions-row hashcod-forms-row">
+      <button
+        id="d5LabelInboxTrigger"
+        className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger hashcod-label-inbox-trigger"
+        type="button"
+        aria-label={labelUnread ? `Buzón de etiquetas · ${labelUnread} sin leer` : "Buzón de etiquetas"}
+        aria-haspopup="dialog"
+        aria-expanded={labelInboxOpen ? "true" : "false"}
+        title={labelUnread ? `Buzón de etiquetas · ${labelUnread} sin leer` : "Buzón de etiquetas"}
+        onClick={() => setLabelInboxOpen(true)}
+      >
+        <LabelInboxIcon />
+        {labelUnread > 0 && <span className="hashcod-seal-dot" aria-hidden="true" />}
+      </button>
       {addons.includes("jupyter") && <button
         id="d5JupyterTrigger"
         className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger hashcod-jupyter-trigger"
@@ -2424,6 +2450,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       {jupyterOpen && addons.includes("jupyter") && <JupyterTool onClose={() => setJupyterOpen(false)} />}
       {ubuntuOpen && <UbuntuTool onClose={() => setUbuntuOpen(false)} />}
       {mailflareOpen && <MailflareTool onClose={() => setMailflareOpen(false)} />}
+      {labelInboxOpen && <LabelInboxTool onUnread={setLabelUnread} onClose={() => setLabelInboxOpen(false)} />}
       {sherlockOpen && <SherlockTool onPublish={file => saveFiles([file])} onClose={() => setSherlockOpen(false)} />}
       {cloudServicesOpen && <CloudServicesTool onClose={() => setCloudServicesOpen(false)} />}
       {sealOpen && <SealTool onClose={() => setSealOpen(false)} />}

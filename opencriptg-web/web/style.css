@@ -1611,3 +1611,26 @@ button.iad-tr:focus-visible{outline:2px solid #fff;outline-offset:1px}
 @media(max-width:760px){.cv-wrap{grid-template-columns:1fr}.cv-left{max-height:none}}
 @media(prefers-reduced-motion:reduce){.cv-res{animation:none}.cv-slice-bg{transition:none}}
 .cv-right>*,.cv-left>*,.cv-results>*,.cv-engines>*,.cv-queue>*{flex:none}
+/* Etiquetas → asignar a una cuenta (modo web, panel de administración) */
+.lb-assign-layer{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(4,5,6,.62);backdrop-filter:blur(3px);animation:lbFade .16s ease-out}
+.lb-assign{width:min(520px,100%);max-height:min(640px,calc(100vh - 32px));display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:16px;background:#101113;border:1px solid #2a2d33;box-shadow:0 24px 64px rgba(0,0,0,.55);animation:lbRise .2s cubic-bezier(.2,.8,.2,1)}
+.lb-assign-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.lb-assign-head div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.lb-assign-head strong{font-size:15px;color:#f1f2f3}
+.lb-assign-head small{font-size:12px;color:#9aa0a8}
+.lb-assign-list{flex:1;min-height:180px;overflow:auto;display:flex;flex-direction:column;gap:4px;padding:2px;border-radius:12px;border:1px solid #1f2125;background:#0c0d0f}
+.lb-assign-row{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:10px;border:1px solid transparent;background:none;color:#e6e6e6;text-align:left;cursor:pointer;transition:background .12s,border-color .12s}
+.lb-assign-row:hover{background:#16171a}
+.lb-assign-row:focus-visible{outline:2px solid #6aa1ff;outline-offset:1px}
+.lb-assign-row.on{background:#17202e;border-color:#2f4e7c}
+.lb-assign-av{flex:none;width:30px;height:30px;border-radius:999px;display:grid;place-items:center;background:#1d1f23;border:1px solid #2c2e32;font-weight:600;font-size:13px;color:#cfd3d8}
+.lb-assign-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.lb-assign-t strong{font-size:13px;font-weight:600}
+.lb-assign-t small{font-size:11.5px;color:#8b9098}
+.lb-assign-foot{display:flex;align-items:center;gap:8px}
+.lb-assign-foot>span{flex:1;min-width:0;font-size:12.5px;color:#9aa0a8}
+.lb-assign-foot strong{color:#e8e9eb}
+@keyframes lbFade{from{opacity:0}}
+@keyframes lbRise{from{opacity:0;transform:translateY(8px) scale(.985)}}
+@media (prefers-reduced-motion:reduce){.lb-assign-layer,.lb-assign{animation:none}}
+@media (max-width:560px){.lb-assign-foot{flex-wrap:wrap}.lb-assign-foot>span{flex-basis:100%}}

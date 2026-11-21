@@ -180,7 +180,7 @@ if ($bootstrapSyncPath === '/api/hashcod-cloud') {
     exit;
 }
 // Only entrance proofs and runtime security configuration may precede selection.
-$periodBootstrapRoute = in_array($bootstrapSyncPath, ['/api/code-access', '/api/mldsa-access', '/api/pqc-actions', '/api/admin-device/status', '/api/admin-device/key-challenge', '/api/admin-device/key', '/api/admin-device/passkey-challenge', '/api/admin-device/passkey', '/api/admin-device/passkey-register-options', '/api/admin-device/passkey-register', '/api/admin-device/passkeys', '/api/admin-device/passkey-remove', '/api/admin-device/action-challenge', '/api/admin-device/action', '/api/admin-device/audit', '/api/admin/user-stats', '/api/admin/accounts', '/api/admin/account-delete', '/api/admin/search', '/api/admin/search-answer', '/api/admin/dokploy', '/api/public/overview', '/api/admin/sessions', '/api/admin/pro-grant', '/api/admin/pro-revoke', '/api/admin/addon-grant', '/api/admin/addon-revoke', '/api/admin/ai-requests', '/api/admin/ai-request-decide', '/api/admin/uploaded-files', '/api/admin/uploaded-file', '/api/admin/factory-gate', '/api/admin/opencriptg-gate', '/api/hashcod-tokenization', '/hashcod-tokenization.php', '/api/nodes', '/api/nodes/agent', '/api/nodes/report', '/api/admin/nodes', '/api/admin/node', '/api/admin/node-reports', '/api/admin/node-report', '/api/ai-access', '/api/ai-access/request', '/api/ai-access/status', '/api/cloudflare/turnstile/config', '/api/hashcod-builder-review', '/api/twindesk'], true)   // the builder's review link is its own credential: no platform period; twindesk checks auth itself (signed-in account for issue/status, the pairing code/device token for the Android app's claim/signal, which has no Hashcod cookies at all)
+$periodBootstrapRoute = in_array($bootstrapSyncPath, ['/api/code-access', '/api/mldsa-access', '/api/pqc-actions', '/api/admin-device/status', '/api/admin-device/key-challenge', '/api/admin-device/key', '/api/admin-device/passkey-challenge', '/api/admin-device/passkey', '/api/admin-device/passkey-register-options', '/api/admin-device/passkey-register', '/api/admin-device/passkeys', '/api/admin-device/passkey-remove', '/api/admin-device/action-challenge', '/api/admin-device/action', '/api/admin-device/audit', '/api/admin/user-stats', '/api/admin/accounts', '/api/admin/account-delete', '/api/admin/search', '/api/admin/search-answer', '/api/admin/dokploy', '/api/public/overview', '/api/admin/sessions', '/api/admin/pro-grant', '/api/admin/pro-revoke', '/api/admin/addon-grant', '/api/admin/addon-revoke', '/api/admin/ai-requests', '/api/admin/ai-request-decide', '/api/admin/uploaded-files', '/api/admin/uploaded-file', '/api/admin/factory-gate', '/api/admin/opencriptg-gate', '/api/admin/label-inbox-send', '/api/label-inbox', '/api/hashcod-tokenization', '/hashcod-tokenization.php', '/api/nodes', '/api/nodes/agent', '/api/nodes/report', '/api/admin/nodes', '/api/admin/node', '/api/admin/node-reports', '/api/admin/node-report', '/api/ai-access', '/api/ai-access/request', '/api/ai-access/status', '/api/cloudflare/turnstile/config', '/api/hashcod-builder-review', '/api/twindesk'], true)   // the builder's review link is its own credential: no platform period; twindesk checks auth itself (signed-in account for issue/status, the pairing code/device token for the Android app's claim/signal, which has no Hashcod cookies at all)
     // Public verification of printed constancias (QR / hcod verify) must work for anyone, without a platform period.
     || preg_match('~^/api/constancia/public/HC-\d{4}-\d{6}(?:\.cod)?$~', $bootstrapSyncPath) === 1
     || $bootstrapSyncPath === '/api/constancia/ledger-head'   // public ledger anchor: anyone can verify it without this server
@@ -229,6 +229,9 @@ if (str_starts_with($bootstrapSyncPath, '/api/skill-chat/')) {
     // Hashcod servers: the account's own (signed-in session) and the local agent (its server token). Admin routes below.
     $_SERVER['HASHCOD_NODES_PATH'] = $bootstrapSyncPath;
     $bootstrapController = __DIR__ . '/hashcod-nodes-api.php';
+} elseif ($bootstrapSyncPath === '/api/label-inbox') {
+    // Buzón de etiquetas: solo el de la cuenta con sesión iniciada (label-inbox-api.php, docs/LABEL_INBOX.md).
+    $bootstrapController = __DIR__ . '/label-inbox-api.php';
 } elseif ($bootstrapSyncPath === '/api/sherlock') {
     // Sherlock: usernames across social networks, the original CLI in a background job (sherlock-lib.php).
     $bootstrapController = __DIR__ . '/sherlock-api.php';
@@ -582,6 +585,30 @@ if (in_array($uri, ['/api/admin/accounts', '/api/admin/account-delete'], true)) 
     }
     http_response_code(405);
     echo json_encode(['ok' => false, 'error' => 'Método no permitido']);
+    exit;
+}
+
+// Buzón de etiquetas (docs/LABEL_INBOX.md): OpencriptG (Etiquetas, dentro del panel) asigna una etiqueta a UNA cuenta.
+// adminRequire() arriba ya exige el administrador; además, misma página de origen, y la cuenta debe existir con ese correo.
+if ($uri === '/api/admin/label-inbox-send') {
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store, private');
+    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') { http_response_code(405); echo json_encode(['ok' => false, 'error' => 'Método no permitido']); exit; }
+    if (!function_exists('mldsaOriginAllowed')) require_once __DIR__ . '/mldsa-access.php';
+    if (!mldsaOriginAllowed() || strcasecmp((string)($_SERVER['HTTP_X_REQUESTED_WITH'] ?? ''), 'XMLHttpRequest') !== 0) adminJson(403, ['ok' => false, 'error' => 'Same-origin request required.']);
+    require_once __DIR__ . '/admin-accounts-lib.php';
+    require_once __DIR__ . '/label-inbox-lib.php';
+    $raw = file_get_contents('php://input', false, null, 0, LABEL_INBOX_MAX_SVG + 65537);
+    $in = is_string($raw) && strlen($raw) <= LABEL_INBOX_MAX_SVG + 65536 ? json_decode($raw, true) : null;
+    if (!is_array($in) || !is_array($in['label'] ?? null)) adminJson(400, ['ok' => false, 'error' => 'Solicitud no válida.']);
+    $acc = adminAccountsLoad((string)($in['id'] ?? ''), (string)($in['email'] ?? ''));
+    if ($acc['status'] !== 200) adminJson($acc['status'], ['ok' => false, 'error' => $acc['error']]);
+    [$item, $err] = labelInboxItemFromInput($in['label']);
+    if ($item === null) adminJson(400, ['ok' => false, 'error' => $err]);
+    try { labelInboxDeliver((string)$acc['user']['id'], $item); }
+    catch (Throwable $e) { error_log('[label-inbox] ' . $e->getMessage()); adminJson(503, ['ok' => false, 'error' => 'El buzón no está disponible ahora. Intenta de nuevo.']); }
+    if (function_exists('adminAuditAppend')) adminAuditAppend('label-inbox-send', ['uid' => (string)$acc['user']['id'], 'ref' => $item['ref']]);
+    echo json_encode(['ok' => true, 'id' => $item['id'], 'ref' => $item['ref'], 'email' => adminAccountsMaskEmail((string)($acc['user']['email'] ?? ''))], JSON_UNESCAPED_UNICODE);
     exit;
 }
 

@@ -11,7 +11,7 @@ buscador de la base de datos, etc.
 | Pieza | Dónde | Qué hace |
 |---|---|---|
 | Compilación | `Dockerfile`, etapa `opencriptg-builder` (Go 1.26) | Compila `opencriptg-web/cmd/desktop` a `/usr/local/bin/opencriptg-server`. El código no se copia a la web (`rm -rf /var/www/html/opencriptg-web`). |
-| Proceso | `docker-entrypoint.sh` | Restaura la copia de Supabase (ver «Datos») y arranca el servidor como `l8user` en `127.0.0.1:8090` (no es accesible desde fuera) con `OCG_WEB_BASE=/admin/opencriptg` y `OCG_WEB_ORIGIN=https://hashcodcodespace.dev`. Si se cae, se reinicia. Registro en `/tmp/l8-opencriptg.log`. |
+| Proceso | `docker-entrypoint.sh` | Restaura la copia cifrada (ver «Datos») y arranca el servidor como `l8user` en `127.0.0.1:8090` (no es accesible desde fuera) con `OCG_WEB_BASE=/admin/opencriptg` y `OCG_WEB_ORIGIN=https://hashcodcodespace.dev`. Si se cae, se reinicia. Registro en `/tmp/l8-opencriptg.log`. |
 | Puerta | `Caddyfile` (`handle /admin/opencriptg/*`) + `router.php` (`/api/admin/opencriptg-gate`) | Antes de **cada** petición, Caddy pregunta a PHP con `forward_auth`. PHP aplica `adminCredentialAuthorized()`, la misma comprobación que la página del panel (red autorizada + sesión o ticket de administrador). Sin permiso: 302 a `/` para páginas, 403 para el resto. Caddy quita las cookies de la plataforma antes de pasar la petición a OpencriptG. |
 | Panel | `center-empty-state-build/admin/OpencriptgView.jsx` | Vista «OpencriptG» del menú: muestra el programa en un iframe del mismo origen (`admin-dashboard.php` añade `frame-src 'self'` a su CSP), con «Recargar» y «Abrir en pestaña nueva». |
 | Code de acceso | OpencriptG | Además de la puerta del administrador, OpencriptG pide su archivo de acceso, como en el escritorio. |
@@ -29,20 +29,20 @@ buscador de la base de datos, etc.
 ## Datos
 
 El espacio de trabajo y la base cifrada viven en `data_storage/opencriptg` (`descargas/` para lo exportado). El disco del contenedor
-de Railway se borra en cada despliegue, así que, sin Railway Volume (de pago), los datos se guardan en **Supabase Storage** (gratis
-hasta 1 GB), que la plataforma ya usa:
+de Railway se borra en cada despliegue. Sin Railway Volume (de pago), `scripts/opencriptg-backup.php` guarda una copia cifrada en el
+**almacén PostgreSQL compartido** de la plataforma (`HASHCOD_STATE_DATABASE_URL` o `HASHCOD_SEAL_DATABASE_URL`, tabla `hc_kv`, clave
+`opencriptg/workspace-backup`), el mismo que ya guarda las claves y el estado de los usuarios en producción. Si ese almacén no está
+configurado, la usa Supabase Storage (`opencriptg/workspace.ocgb`).
 
-- `scripts/opencriptg-backup.php push` (cada 60 s, `OPENCRIPTG_BACKUP_INTERVAL`): si algo cambió, empaqueta el espacio de trabajo
-  (sin `descargas/` ni temporales) y una copia coherente de la base SQLite (`VACUUM INTO`), lo cifra con **AES-256-GCM** y lo sube
-  a `opencriptg/workspace.ocgb` del bucket privado de la plataforma. Si nada cambió, no sube nada.
-- `scripts/opencriptg-backup.php pull` (al arrancar, antes que OpencriptG): si el espacio está vacío, descarga la copia, la
-  descifra y la restaura. Si ya hay datos (por ejemplo, con un Volume), no toca nada.
-- La clave de la copia se deriva de la clave de datos de la plataforma (`L8_DATA_ENCRYPTION_KEY`, o la maestra del almacén de
-  secretos). Hay que cifrarla aparte porque no todo el espacio de trabajo está cifrado (los `codes/*.coffee` generados, por ejemplo).
-  En Supabase solo hay bytes ilegibles. **Si esa clave cambia, la copia ya no se puede descifrar**: OpencriptG arrancaría vacío.
-- Se pueden perder, como mucho, los cambios del último minuto antes de un despliegue. Límite: 95 MB por copia (el bucket admite 100).
-- Registro: `/tmp/l8-opencriptg-backup.log`. Sin Supabase configurado, no hace nada. Con un Railway Volume en
-  `/var/www/html/data_storage`, los datos persisten igual y la copia en Supabase sirve de respaldo.
+- `push` (cada 60 s, `OPENCRIPTG_BACKUP_INTERVAL`): si algo cambió, empaqueta el espacio de trabajo (sin `descargas/` ni temporales)
+  y una copia coherente de la base SQLite (`VACUUM INTO`). Lo cifra con **AES-256-GCM** y lo guarda. Si nada cambió, no escribe nada.
+- `pull` (al arrancar, antes que OpencriptG): si el espacio está vacío, lee la copia, la descifra y la restaura. Si ya hay datos (por
+  ejemplo, con un Volume), no toca nada.
+- La clave se deriva de la clave de datos de la plataforma (`L8_DATA_ENCRYPTION_KEY`, o la maestra del almacén de secretos). Hace falta
+  cifrar aparte porque no todo el espacio de trabajo está cifrado (por ejemplo, los `codes/*.coffee` generados). **Si esa clave
+  cambia, la copia ya no se puede descifrar** y OpencriptG arrancaría vacío.
+- Se pierden, como mucho, los cambios del último minuto antes de un despliegue. Límite: 95 MB por copia.
+- Registro: `/tmp/l8-opencriptg-backup.log`. Sin ningún destino configurado, no hace nada.
 
 ## Motores del Convertidor en el servidor
 

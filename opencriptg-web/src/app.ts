@@ -139,7 +139,7 @@ class DitheringShader extends React.Component {
   }
   render(){return h('canvas',{className:'hero-dithering-canvas',ref:(el:HTMLCanvasElement)=>{this.canvas=el},'aria-hidden':'true'});}
 }
-const realMark=(cls:string,alt:string)=>h('img',{src:'/opencriptg-original.svg',className:'ocg-mark '+cls,alt,draggable:false});
+const realMark=(cls:string,alt:string)=>h('img',{src:ocgUrl('/opencriptg-original.svg'),className:'ocg-mark '+cls,alt,draggable:false});
 function HeroDitheringRoot(props:any){return h('main',{className:'hero hero-dithering-root','data-slot':'hero-dithering-root','aria-label':'OpencriptG — portada'},h('h1',{className:'sr-only'},'OpencriptG — The cryptography laboratory'),props.children);}
 function HeroDitheringContainer(props:any){return h('div',{className:'hero-dithering-container','data-slot':'hero-dithering-container'},props.children);}
 function HeroDitheringContent(props:any){return h('section',{className:'hero-copy','data-slot':'hero-dithering-content'},props.children);}

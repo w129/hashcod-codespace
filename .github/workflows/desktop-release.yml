@@ -75,8 +75,12 @@ jobs:
           npm install --no-audit --no-fund
           npm run build
 
-      - name: Install FigCraft browser editor for the desktop package
-        run: python scripts/install-figcraft.py figcraft
+      - name: Bundle the PdfCraft Android installer
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force apk-downloads | Out-Null
+          python tools/pdfcraft-android/build.py apk-downloads/pdfcraft.apk
+          if ($LASTEXITCODE -ne 0) { throw 'PdfCraft APK assembly failed.' }
 
       - name: Build drawDB (AGPL-3.0) for the desktop package
         working-directory: third_party/drawdb

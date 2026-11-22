@@ -2308,16 +2308,16 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       </div>
       <div className="hashcod-empty-state-actions-row hashcod-forms-row">
       <a
-        id="d5FigCraftTrigger"
+        id="d5ApkStartTrigger"
         className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger"
         style={{ boxSizing: "border-box" }}
-        href="/figcraft/"
+        href="/instalador-apk"
         target="_blank"
         rel="noopener"
-        aria-label="Abrir FigCraft en una pestaña nueva"
-        title="FigCraft · Editor de diseño de interfaces"
+        aria-label="Abrir el instalador de ApkStart en una pestaña nueva"
+        title="ApkStart · Instalador de aplicaciones"
       >
-        <img src="/assets/figcraft/icon.png" width="24" height="24" alt="" />
+        <img src="/assets/apkstart/icon.png" width="24" height="24" alt="" />
       </a>
       <button
         id="d5InboxTrigger"

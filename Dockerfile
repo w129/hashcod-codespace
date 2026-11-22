@@ -32,10 +32,10 @@ RUN cd /src/cns/go && go mod download && go test ./... \
     && bash /src/cns/scripts/build-engine.sh /out \
     && test -s /out/cns.wasm && test -s /out/wasm_exec.js && test -s /out/cns.json
 
-FROM mirror.gcr.io/library/alpine:3.22 AS figcraft-builder
-RUN apk add --no-cache ca-certificates curl python3
-COPY scripts/install-figcraft.py /tmp/install-figcraft.py
-RUN python3 /tmp/install-figcraft.py /out/figcraft
+FROM mirror.gcr.io/library/alpine:3.22 AS pdfcraft-apk-builder
+RUN apk add --no-cache ca-certificates python3
+COPY tools/pdfcraft-android/ /src/
+RUN mkdir -p /out && python3 /src/build.py /out/pdfcraft.apk && test -s /out/pdfcraft.apk
 
 FROM mirror.gcr.io/library/caddy:2-alpine AS caddy-builder
 
@@ -229,7 +229,7 @@ RUN (/opt/rag-py/bin/pip install --no-cache-dir --only-binary=:all: --extra-inde
     && rm -f /tmp/admin_search_engine.py
 
 COPY . /var/www/html
-COPY --from=figcraft-builder /out/figcraft /var/www/html/figcraft
+COPY --from=pdfcraft-apk-builder /out/pdfcraft.apk /var/www/html/apk-downloads/pdfcraft.apk
 # El código de OpencriptG ya está compilado en /usr/local/bin/opencriptg-server: no se sirve desde la web.
 RUN rm -rf /var/www/html/opencriptg-web /var/www/html/opencriptg-release
 # Hashcod · Jupyter (/jupyter/, jupyter-app.php): JupyterLite (BSD-3-Clause) with the Pyodide kernel, built from jupyter-lite/ into

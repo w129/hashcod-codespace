@@ -9,6 +9,14 @@ declare(strict_types=1);
  */
 const APP_INSTALLER_APPS = [
     [
+        'id' => 'pdfcraft',
+        'name' => 'PdfCraft',
+        'description' => 'Lee, anota y organiza tus documentos PDF.',
+        'icon' => '/assets/pdfcraft/icon.png',
+        'apkPath' => __DIR__ . '/apk-downloads/pdfcraft.apk',
+        'filename' => 'PdfCraft.apk',
+    ],
+    [
         'id' => 'hashcod-command',
         'name' => 'Hashcod Command',
         'description' => 'La herramienta Hatch (editor de código) de la plataforma, en una app para tu teléfono.',

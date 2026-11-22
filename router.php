@@ -423,11 +423,6 @@ if ($uri === '/apps/ubuntu' || strpos($uri, '/apps/ubuntu/') === 0) {
     if (ubuntuAppServe($uri)) exit;
 }
 
-if ($uri === '/figcraft' || str_starts_with($uri, '/figcraft/')) {
-    require __DIR__ . '/figcraft-app.php';
-    exit;
-}
-
 // WordCraft (Word-style word processor compiled to WebAssembly) app files, behind any active platform period (see wordcraft-app.php).
 if ($uri === '/apps/wordcraft' || strpos($uri, '/apps/wordcraft/') === 0) {
     require_once __DIR__ . '/wordcraft-app.php';
@@ -852,6 +847,10 @@ if (preg_match('~^/twindesk/pair/([A-Za-z0-9_-]{1,64})/?$~', $uri, $twindeskMatc
 
 // Instalador APK: public listing of this platform's own Android apps (app-installer-lib.php) and
 // their download links. Public for the same reason as the TwinDesk pairing page above.
+if ($uri === '/figcraft' || $uri === '/figcraft/') {
+    header('Location: /instalador-apk', true, 302);
+    exit;
+}
 if ($uri === '/instalador-apk' || $uri === '/instalador-apk/') {
     require __DIR__ . '/app-installer-page.php';
     exit;

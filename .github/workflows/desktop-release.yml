@@ -81,6 +81,8 @@ jobs:
           New-Item -ItemType Directory -Force apk-downloads | Out-Null
           python tools/pdfcraft-android/build.py apk-downloads/pdfcraft.apk
           if ($LASTEXITCODE -ne 0) { throw 'PdfCraft APK assembly failed.' }
+          python tools/unlimited-ocr-android/materialize.py apk-downloads/unlimited-ocr.apk
+          if ($LASTEXITCODE -ne 0) { throw 'Unlimited-OCR APK assembly failed.' }
 
       - name: Build drawDB (AGPL-3.0) for the desktop package
         working-directory: third_party/drawdb

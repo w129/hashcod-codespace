@@ -36,6 +36,8 @@ FROM mirror.gcr.io/library/alpine:3.22 AS pdfcraft-apk-builder
 RUN apk add --no-cache ca-certificates python3
 COPY tools/pdfcraft-android/ /src/
 RUN mkdir -p /out && python3 /src/build.py /out/pdfcraft.apk && test -s /out/pdfcraft.apk
+COPY tools/unlimited-ocr-android/materialize.py tools/unlimited-ocr-android/release.json /src/unlimited-ocr/
+RUN python3 /src/unlimited-ocr/materialize.py /out/unlimited-ocr.apk && test -s /out/unlimited-ocr.apk
 
 FROM mirror.gcr.io/library/caddy:2-alpine AS caddy-builder
 
@@ -230,6 +232,7 @@ RUN (/opt/rag-py/bin/pip install --no-cache-dir --only-binary=:all: --extra-inde
 
 COPY . /var/www/html
 COPY --from=pdfcraft-apk-builder /out/pdfcraft.apk /var/www/html/apk-downloads/pdfcraft.apk
+COPY --from=pdfcraft-apk-builder /out/unlimited-ocr.apk /var/www/html/apk-downloads/unlimited-ocr.apk
 # El código de OpencriptG ya está compilado en /usr/local/bin/opencriptg-server: no se sirve desde la web.
 RUN rm -rf /var/www/html/opencriptg-web /var/www/html/opencriptg-release
 # Hashcod · Jupyter (/jupyter/, jupyter-app.php): JupyterLite (BSD-3-Clause) with the Pyodide kernel, built from jupyter-lite/ into

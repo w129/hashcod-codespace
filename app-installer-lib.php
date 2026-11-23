@@ -37,6 +37,13 @@ const APP_INSTALLER_APPS = [
         'apkPath' => __DIR__ . '/eartrumpet-android/dist/eartrumpet-debug.apk',
         'filename' => 'EarTrumpet.apk',
     ],
+    [
+        'id' => 'unlimited-ocr',
+        'name' => 'Unlimited-OCR',
+        'description' => 'Reconoce texto de imágenes sin conexión. Android ARM64. Configuración inicial de 3,44 GB.',
+        'apkPath' => __DIR__ . '/apk-downloads/unlimited-ocr.apk',
+        'filename' => 'Unlimited-OCR.apk',
+    ],
 ];
 
 function appInstallerFind(string $id): ?array {

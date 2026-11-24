@@ -75,7 +75,7 @@ jobs:
           npm install --no-audit --no-fund
           npm run build
 
-      - name: Bundle the PdfCraft Android installer
+      - name: Bundle the Android installers
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force apk-downloads | Out-Null
@@ -83,6 +83,10 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'PdfCraft APK assembly failed.' }
           python tools/unlimited-ocr-android/materialize.py apk-downloads/unlimited-ocr.apk
           if ($LASTEXITCODE -ne 0) { throw 'Unlimited-OCR APK assembly failed.' }
+          python tools/craft-editors-android/build.py wordcraft apk-downloads/wordcraft.apk
+          if ($LASTEXITCODE -ne 0) { throw 'WordCraft APK assembly failed.' }
+          python tools/craft-editors-android/build.py gridcraft apk-downloads/gridcraft.apk
+          if ($LASTEXITCODE -ne 0) { throw 'GridCraft APK assembly failed.' }
 
       - name: Build drawDB (AGPL-3.0) for the desktop package
         working-directory: third_party/drawdb

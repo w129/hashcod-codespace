@@ -23,6 +23,20 @@ const APP_INSTALLER_APPS = [
         'apkPath' => __DIR__ . '/apk-downloads/unlimited-ocr.apk',
         'filename' => 'Unlimited-OCR.apk',
     ],
+    [
+        'id' => 'wordcraft',
+        'name' => 'WordCraft',
+        'description' => 'Crea y edita documentos .docx sin conexión.',
+        'apkPath' => __DIR__ . '/apk-downloads/wordcraft.apk',
+        'filename' => 'WordCraft.apk',
+    ],
+    [
+        'id' => 'gridcraft',
+        'name' => 'GridCraft',
+        'description' => 'Crea y edita hojas de cálculo .xlsx sin conexión.',
+        'apkPath' => __DIR__ . '/apk-downloads/gridcraft.apk',
+        'filename' => 'GridCraft.apk',
+    ],
 ];
 
 function appInstallerFind(string $id): ?array {

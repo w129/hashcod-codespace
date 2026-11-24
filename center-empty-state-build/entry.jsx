@@ -75,6 +75,7 @@ import OcrTool from './OcrTool';
 import WordcraftTool from './WordcraftTool';
 import StorageQuota from './StorageQuota';
 import TortoiseButton from './TortoiseButton';
+import StirlingRing from './StirlingRing';
 import SealIcon from './SealIcon';
 import NabyScapeIsland from './nabyscape/NabyScapeIsland';
 import SkillChat from './SkillChat';
@@ -2433,7 +2434,9 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       <button id="d5CloudServicesTrigger" className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger" type="button" aria-label="Hashcod Cloud Services" aria-haspopup="dialog" aria-expanded={cloudServicesOpen ? "true" : "false"} title="Hashcod Cloud Services: AWS, Azure y Google Cloud" onClick={() => setCloudServicesOpen(true)}><CloudServicesIcon /></button>
       <TortoiseButton />
       </div>
-      <FilesExplorer files={files} loading={loadingFiles} uploading={uploading || activeTransfers.length > 0} busy={previewBusy} onPreview={previewFile} />
+      <StirlingRing onPublish={file => saveFiles([file])}>
+        <FilesExplorer files={files} loading={loadingFiles} uploading={uploading || activeTransfers.length > 0} busy={previewBusy} onPreview={previewFile} />
+      </StirlingRing>
       {notice && !open && <p className="hfv-explorer-notice" role="status">{notice}</p>}
       {preview && <FilePreview file={preview.file} blob={preview.blob} onClose={() => setPreview(null)} onDownload={downloadFile} onDelete={deleteFile} />}
       {modal}

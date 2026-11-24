@@ -1,0 +1,122 @@
+import React, { useEffect, useId, useState } from 'react';
+import MarketChart from './MarketChart';
+import { rsi, sma } from './series.mjs';
+import './market.css';
+
+const ENDPOINT = '/api/hashcod-market';
+const TYPES = { forex: 'Divisas', index: 'Índices', stock: 'Acciones', crypto: 'Cripto', commodity: 'Materias primas' };
+const INTERVALS = { '1h': '1H', '4h': '4H', '1d': '1D', '1w': '1S' };
+
+async function getMarket(query, signal) {
+  const res = await fetch(ENDPOINT + query, { credentials: 'same-origin', cache: 'no-store', signal, headers: { Accept: 'application/json' } });
+  const data = await res.json().catch(() => null);
+  if (!res.ok || !data?.ok) throw new Error(data?.error || 'No se pudo cargar el mercado.');
+  return data;
+}
+
+const timeLabel = time => new Intl.DateTimeFormat('es', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' }).format(time * 1000);
+
+function PriceSummary({ candles, digits, indicators }) {
+  const recent = candles.at(-1);
+  const previous = candles.at(-2);
+  if (!recent) return null;
+  const price = new Intl.NumberFormat('es', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  const change = previous?.close ? (recent.close / previous.close - 1) * 100 : null;
+  const percent = change == null ? null : `${change > 0 ? '+' : ''}${change.toFixed(2)}%`;
+  const average = indicators ? sma(candles, 20).at(-1)?.value : null;
+  const strength = indicators ? rsi(candles, 14) : null;
+  const metrics = [['Apertura', recent.open], ['Máximo', recent.high], ['Mínimo', recent.low], ['Cierre', recent.close]];
+  if (average != null) metrics.push(['SMA 20', average]);
+  return <div className="hmarket-summary">
+    <div className="hmarket-price"><strong>{price.format(recent.close)}</strong>{percent && <span className={change < 0 ? 'hmarket-down' : 'hmarket-up'}>{percent}</span>}</div>
+    <dl className="hmarket-metrics">{metrics.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{price.format(value)}</dd></div>)}{strength != null && <div><dt>RSI 14</dt><dd>{strength.toFixed(1)}</dd></div>}</dl>
+  </div>;
+}
+
+export default function MarketWindow() {
+  const title = useId();
+  const [catalog, setCatalog] = useState(null);
+  const [selection, setSelection] = useState('');
+  const [interval, setInterval] = useState('1d');
+  const [mode, setMode] = useState('candles');
+  const [indicators, setIndicators] = useState(false);
+  const [filter, setFilter] = useState('');
+  const [kind, setKind] = useState('');
+  const [revision, setRevision] = useState(0);
+  const [listError, setListError] = useState('');
+  const [detail, setDetail] = useState(null);
+  const [detailError, setDetailError] = useState('');
+
+  const selected = catalog?.find(row => row.symbol === selection) ?? catalog?.[0];
+  const symbol = selected?.symbol;
+  const shown = detail?.instrument?.symbol === symbol && detail?.interval === interval ? detail : null;
+  const candles = shown?.candles ?? [];
+  const digits = selected?.kind === 'forex' ? 5 : (candles.at(-1)?.close < 1 ? 6 : 2);
+  const needle = filter.trim().toLocaleLowerCase();
+  const filtered = catalog?.filter(row => (!kind || row.kind === kind) && `${row.symbol} ${row.name}`.toLocaleLowerCase().includes(needle));
+
+  useEffect(() => {
+    const abort = new AbortController();
+    setListError('');
+    getMarket('', abort.signal).then(data => setCatalog(data.instruments)).catch(error => { if (!abort.signal.aborted) setListError(error.message); });
+    return () => abort.abort();
+  }, [revision]);
+
+  useEffect(() => {
+    if (!symbol) return;
+    const abort = new AbortController();
+    setDetailError('');
+    getMarket(`?${new URLSearchParams({ symbol, interval })}`, abort.signal).then(data => {
+      setDetail(data);
+    }).catch(error => { if (!abort.signal.aborted) setDetailError(error.message); });
+    return () => abort.abort();
+  }, [symbol, interval, revision]);
+
+  function resetView(value) {
+    setSelection(value);
+    setDetailError('');
+    setInterval('1d');
+  }
+
+  return <section className="hmarket" aria-labelledby={title}>
+    <header className="hmarket-header">
+      <div><h2 id={title}>Mercado</h2><p>Acciones, índices, divisas y cripto</p></div>
+      <button className="hmarket-control" type="button" onClick={() => setRevision(value => value + 1)}>Actualizar</button>
+    </header>
+    {listError && <p className="hmarket-state" role="alert">{listError}</p>}
+    {!catalog && !listError && <p className="hmarket-state" role="status">Cargando instrumentos…</p>}
+    {catalog?.length === 0 && <p className="hmarket-state">Aún no hay instrumentos publicados.</p>}
+    {catalog?.length > 0 && <div className="hmarket-grid">
+      <div className="hmarket-main">
+        <div className="hmarket-instrument">
+          <div><strong>{selected.symbol}</strong><span>{selected.name}</span></div>
+          <span className="hmarket-source" data-demo={selected.source === 'demo'}>{selected.source === 'demo' ? 'Datos de muestra' : 'Histórico importado'}</span>
+        </div>
+        <select className="hmarket-mobile-select hmarket-control" aria-label="Seleccionar instrumento" value={symbol} onChange={event => resetView(event.target.value)}>
+          {catalog.map(row => <option value={row.symbol} key={row.symbol}>{row.symbol} · {row.name}</option>)}
+        </select>
+        <div className="hmarket-tools">
+          <div className="hmarket-periods" role="group" aria-label="Intervalo de vela">{Object.entries(INTERVALS).map(([id, label]) => <button type="button" className="hmarket-control" key={id} aria-pressed={id === interval} onClick={() => { setDetailError(''); setInterval(id); }}>{label}</button>)}</div>
+          <select className="hmarket-control" aria-label="Tipo de gráfico" value={mode} onChange={event => setMode(event.target.value)}><option value="candles">Velas</option><option value="line">Línea</option><option value="heikin">Heikin-Ashi</option></select>
+          <button className="hmarket-control" type="button" aria-pressed={indicators} onClick={() => setIndicators(value => !value)}>Indicadores</button>
+        </div>
+        <PriceSummary candles={candles} digits={digits} indicators={indicators} />
+        <div className="hmarket-stage" aria-busy={!shown && !detailError}>
+          {detailError ? <p className="hmarket-state" role="alert">{detailError}</p>
+            : !shown ? <p className="hmarket-state" role="status">Cargando gráfico…</p>
+              : candles.length ? <MarketChart candles={candles} digits={digits} mode={mode} indicators={indicators} interval={interval} symbol={symbol} />
+                : <p className="hmarket-state">Este instrumento no tiene velas para {INTERVALS[interval]}.{shown.availableIntervals?.length > 0 && <> Disponibles: {shown.availableIntervals.map(id => INTERVALS[id] ?? id).join(', ')}.</>}</p>}
+        </div>
+        {candles.length > 0 && <footer className="hmarket-note"><span>Última vela · {timeLabel(candles.at(-1).time)} UTC</span>{mode === 'heikin' && <span>Velas calculadas sobre los precios históricos</span>}<a href="https://www.tradingview.com/" target="_blank" rel="noreferrer noopener">TradingView Lightweight Charts™ · © 2025 TradingView, Inc.</a></footer>}
+      </div>
+      <aside className="hmarket-list" aria-label="Instrumentos">
+        <div className="hmarket-list-tools">
+          <input type="search" className="hmarket-control" value={filter} onChange={event => setFilter(event.target.value)} placeholder="Buscar símbolo o nombre" aria-label="Buscar instrumentos" />
+          <select className="hmarket-control" value={kind} onChange={event => setKind(event.target.value)} aria-label="Filtrar por categoría"><option value="">Todos los instrumentos</option>{Object.entries(TYPES).map(([key, label]) => <option value={key} key={key}>{label}</option>)}</select>
+        </div>
+        <ul>{filtered.map(row => <li key={row.symbol}><button type="button" onClick={() => resetView(row.symbol)} aria-pressed={row.symbol === symbol}><span><strong>{row.symbol}</strong><small>{row.name}</small></span><span className="hmarket-kind">{TYPES[row.kind] ?? row.kind}</span></button></li>)}</ul>
+        {filtered.length === 0 && <p className="hmarket-state">No encontramos instrumentos con ese filtro.</p>}
+      </aside>
+    </div>}
+  </section>;
+}

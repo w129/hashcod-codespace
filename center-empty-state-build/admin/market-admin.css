@@ -1,0 +1,46 @@
+.hmarket-admin { min-width: 0; }
+.hmarket-admin-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.hmarket-admin-head h1 { margin: 0 0 4px; font-size: clamp(21px, 3vw, 28px); letter-spacing: -.035em; }
+.hmarket-admin .hadm-note { color: var(--hadm-ink-2); }
+.hmarket-admin-columns { display: grid; grid-template-columns: minmax(270px, 1fr) minmax(320px, 1.25fr); align-items: start; gap: 16px; }
+.hmarket-admin-details { display: grid; min-width: 0; gap: 16px; }
+.hmarket-admin-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.hmarket-admin-fieldset { border: 0; margin: 0; min-inline-size: 0; padding: 0; display: grid; gap: 14px; }
+.hmarket-admin-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.hmarket-admin-checkbox { display: flex; align-items: center; min-height: 36px; gap: 8px; cursor: pointer; }
+.hmarket-admin-checkbox input { accent-color: var(--hadm-brand); inline-size: 16px; block-size: 16px; }
+.hmarket-admin-rows { list-style: none; display: grid; gap: 5px; margin: 14px -5px 0; padding: 3px 5px; max-height: 570px; overflow: auto; }
+.hmarket-admin-rows:empty { display: none; }
+.hmarket-admin-row {
+  display: grid;
+  width: 100%;
+  border: 1px solid var(--hadm-line-2);
+  border-radius: 10px;
+  background: var(--hadm-card);
+  gap: 5px;
+  min-height: 60px;
+  padding: 8px 10px;
+  text-align: start;
+  cursor: pointer;
+}
+.hmarket-admin-row:hover:not(:disabled), .hmarket-admin-row[aria-current="true"] { background: #f5f5f5; }
+.hmarket-admin-row[aria-current="true"] { border-color: var(--hadm-brand); }
+.hmarket-admin-row:disabled { cursor: default; }
+.hmarket-admin-row-main { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 8px; overflow-wrap: anywhere; }
+.hmarket-admin-row-main > span { color: var(--hadm-ink-2); }
+.hmarket-admin-row-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 3px 8px; font-size: 12px; color: var(--hadm-ink-2); }
+.hmarket-admin-empty { margin: 12px 0 0; color: var(--hadm-ink-2); }
+.hmarket-admin-notice, .hmarket-admin-file { margin: 0; padding: 9px 12px; border: 1px solid var(--hadm-line-2); border-radius: 9px; background: var(--hadm-card); overflow-wrap: anywhere; }
+.hmarket-admin .hadm-error-text { margin: 0; }
+
+@media (max-width: 1020px) {
+  .hmarket-admin-columns { grid-template-columns: minmax(0, 1fr); }
+  .hmarket-admin-rows { max-height: 360px; }
+}
+@media (max-width: 460px) { .hmarket-admin-fields { grid-template-columns: minmax(0, 1fr); } }

@@ -28,7 +28,7 @@ const ADMIN_PASSKEY_HALF_TTL = 180;
 const ADMIN_ACTION_TTL = 60;
 const ADMIN_PASSKEY_MAX = 5;
 /** Actions that need their own passkey proof when dual entry is armed. */
-const ADMIN_ACTIONS = ['account-delete', 'pro-grant', 'pro-revoke', 'addon-grant', 'addon-revoke', 'passkey-remove'];
+const ADMIN_ACTIONS = ['account-delete', 'pro-grant', 'pro-revoke', 'addon-grant', 'addon-revoke', 'passkey-remove', 'market-save', 'market-import'];
 
 // ---------------------------------------------------------------- storage
 

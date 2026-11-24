@@ -18,7 +18,7 @@ import useConDatImport from './useConDatImport';
 import ConDatConfirmation from './ConDatConfirmation';
 import { commandNavigationTarget } from './hashcod-command';
 import RequestFlowchart from "./RequestFlowchart";
-import Career4 from "./Career4";
+import MarketWindow from "./market/MarketWindow";
 import PolicyConsent from "./PolicyConsent";
 import { LandingRoot } from "./Landing";
 import TokenizationTool, { TokenizationIcon } from "./TokenizationTool";
@@ -2588,7 +2588,7 @@ function CenterWorkspaceEmptyState() {
         <PlatformPeriod />
         <ToolbookPanel toolsActive={tools} />
         <RequestFlowchart />
-        <Career4 />
+        <MarketWindow />
         <WorkspaceDivider />
       </div>
 

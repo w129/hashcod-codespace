@@ -20,6 +20,7 @@ import SearchView from './SearchView';
 import DokployView from './DokployView';
 import DokployIcon from './DokployIcon';
 import OpencriptgView, { OpencriptgIcon } from './OpencriptgView';
+import MarketView from './MarketView';
 import { AreaSpark, MultiLine } from './charts';
 import './admin.css';
 
@@ -43,6 +44,7 @@ const MENU = [
   { id: 'dokploy', label: 'Dokploy', view: 'dokploy', icon: 'dokploy' },
   // OpencriptG: el programa de escritorio en modo web, dentro del panel (OpencriptgView.jsx, docs/OPENCRIPTG_ADMIN.md)
   { id: 'opencriptg', label: 'OpencriptG', view: 'opencriptg', icon: 'opencriptg' },
+  { id: 'market', label: 'Mercado', view: 'mercado' },
 ];
 const PROVIDER_LABEL = { email: 'Correo y contraseña', github: 'GitHub', google: 'Google', discord: 'Discord' };
 
@@ -231,7 +233,7 @@ function Dashboard({ stats }) {
   </div>;
 }
 
-const VIEWS = ['dokploy', 'opencriptg', 'buscar', 'cuentas', 'sesiones', 'invitaciones', 'suscripciones', 'solicitudes-ia', 'revisar-solicitudes', 'solicitudes-tokenizacion', 'constancias', 'servidores', 'denuncias', 'fabrica-hin'];
+const VIEWS = ['dokploy', 'opencriptg', 'mercado', 'buscar', 'cuentas', 'sesiones', 'invitaciones', 'suscripciones', 'solicitudes-ia', 'revisar-solicitudes', 'solicitudes-tokenizacion', 'constancias', 'servidores', 'denuncias', 'fabrica-hin'];
 const viewFromHash = () => { const v = window.location.hash.slice(1); return VIEWS.includes(v) ? v : 'panel'; };
 
 export default function AdminApp() {
@@ -260,6 +262,7 @@ export default function AdminApp() {
         : view === 'entradas-admin' ? <SecurityView />
         : view === 'dokploy' ? <DokployView />
         : view === 'opencriptg' ? <OpencriptgView />
+        : view === 'mercado' ? <MarketView />
         : state.data ? <Dashboard stats={state.data} />
         : <div className="hadm-grid"><Card className="hadm-state" title={state.status === 'error' ? 'No se pudieron cargar las estadísticas' : 'Cargando estadísticas…'}>
             {state.status === 'error' ? <><p className="hadm-error-text" role="alert">{state.error}</p><button type="button" className="hadm-leave" onClick={load}>Reintentar</button></> : <p className="hadm-note">Leyendo las cuentas registradas.</p>}

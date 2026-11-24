@@ -195,6 +195,7 @@ $periodBootstrapRoute = in_array($bootstrapSyncPath, ['/api/code-access', '/api/
     || $bootstrapSyncPath === '/api/constancia/ledger-head'   // public ledger anchor: anyone can verify it without this server
     // Constancias: accounts see their own (signed-in account) and everything else is admin-only; constancia.php checks both itself.
     || str_starts_with($bootstrapSyncPath, '/api/constancia/')
+    || in_array($bootstrapSyncPath, ['/api/admin/market', '/api/hashcod-market'], true)
     || $bootstrapSyncPath === '/api/neural/webhook';   // GitHub activity for the mini neural net: not a user; authenticated by its own HMAC signature
 if (!$periodBootstrapRoute && preg_match('~^/(?:api/|hashcod-(?:workspace|file-vault|sync\.php)|toolbox-secure\.php)~', $bootstrapSyncPath)) {
     require_once __DIR__ . '/platform-period-lib.php';
@@ -562,6 +563,11 @@ if ($uri === '/api/admin/opencriptg-gate') {
     adminJson(403, ['ok' => false, 'error' => 'Acceso administrativo restringido.']);
 }
 if (adminProtectedPath($uri)) adminRequire();
+
+if (in_array($uri, ['/api/admin/market', '/api/hashcod-market'], true)) {
+    require_once __DIR__ . '/hashcod-market-api.php';
+    hashcodMarketServe($uri === '/api/admin/market');
+}
 
 // Dokploy: build and launch the users' platforms, one project per DNI account, through the Dokploy instance's API (docs/DOKPLOY.md).
 if ($uri === '/api/admin/dokploy') { require_once __DIR__ . '/admin-dokploy-lib.php'; dokployApi(); exit; }

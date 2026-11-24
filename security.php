@@ -142,7 +142,7 @@ function securityApplyHeaders() {
             "script-src 'self' 'nonce-" . securityCspNonce() . "' 'wasm-unsafe-eval' https://challenges.cloudflare.com https://cdn.jsdelivr.net; " .
             "script-src-attr 'none'; " .
             "connect-src " . securityCspConnectSources() . "; " .
-            "frame-src 'self' https://challenges.cloudflare.com https://stirling.hashcodcodespace.dev" . (securityDeskcommFrameSource() !== '' ? ' ' . securityDeskcommFrameSource() : '') . "; " .
+            "frame-src 'self' https://challenges.cloudflare.com https://apps.p.hashcodcodespace.dev" . (securityDeskcommFrameSource() !== '' ? ' ' . securityDeskcommFrameSource() : '') . "; " .
             "worker-src 'self' blob:; " .
             "media-src 'self' blob:;"
         );

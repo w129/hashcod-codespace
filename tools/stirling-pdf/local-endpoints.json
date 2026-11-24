@@ -1,0 +1,5 @@
+{
+  "view-pdf": {"enabled": true, "reason": null},
+  "multi-tool": {"enabled": true, "reason": null},
+  "text-editor-pdf": {"enabled": true, "reason": null}
+}

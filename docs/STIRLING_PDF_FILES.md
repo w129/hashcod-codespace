@@ -1,10 +1,14 @@
-# Stirling PDF in Files
+# Stirling PDF Core in Files
 
-The launcher sits between the tortoise and Files. It opens a dedicated, sandboxed HTTPS origin so editor scripts cannot read Hashcod session data. The parent accepts messages only from the expected origin and the mounted iframe. Successful saves use the normal Files protection and upload workflow and receive an acknowledgement only after it reports success.
+Hashcod hosts the original browser editor in `core` mode from Stirling PDF v3.5.0, commit `588b7992061b52f88c4c0b9ab3509f72b9c43111`. The build verifies the upstream archive, excludes engine, proprietary, desktop, cloud, SaaS and processor source directories before compiling, and retains upstream license and third-party notices. Only the static output is shipped.
 
-Deployment is pending. The official hosted Stirling editor downloads files and has no verified Files integration contract. Use a licensed, isolated instance with the official editor and apply the included patch against Stirling-PDF v3.5.0 (`588b7992061b52f88c4c0b9ab3509f72b9c43111`). The upstream engine and other modules use separate production licenses. This repository contains the integration patch and official launcher artwork, not Stirling binaries or licensed source trees.
+The launcher sits between the tortoise and Files. It opens `https://apps.p.hashcodcodespace.dev/` on the already reserved apps project hostname. Caddy serves only the static editor and fixed configuration responses from a dedicated root. The app has no processing backend, no platform cookies or PHP routes on this host, and its frame ancestor policy is limited to Hashcod and the desktop loopback. The parent uses a sandboxed credentialless iframe to isolate browser document storage. Chromium browsers supporting credentialless are required; non-supporting browsers display a compatibility message.
 
-The isolated editor origin is `https://stirling.hashcodcodespace.dev`. Its framing policy must allow the workspace origin (production or Electron loopback). Test an actual edit and Save in the licensed editor, complete the Files protection prompt, reopen the PDF from Files and verify the saved contents before production release. Browser tests exercised the compiled download adapter against a simulated Files publisher on desktop and mobile dimensions.
+The native **Save PDF**, **Save changes to all files** and viewer **Save Changes** actions publish the PDF bytes to Hashcod as well as updating the editor's internal version. The normal PDF download flow also uses the bridge. The parent checks the exact origin, mounted iframe, filename, PDF signature and size (25 MiB) and calls FileVault's existing `saveFiles`; success is acknowledged after the existing upload completes. Other file types preserve the editor's normal download behavior. The underlying Files account and protection prompts remain the source of truth.
+
+Available features are the browser-based PDF viewer, page editor and text editor. Server-only processing (OCR, compression, conversion, etc.) is disabled; the bundled PDFium and public fonts are served locally. The editor is available online from hosted Codespace and its Chromium desktop distribution.
+
+Local verification: the MIT core compiled with restricted directories absent. Chromium with a credentialless sandboxed cross-origin frame opened and saved real PDFs: a four-page rotation, an edited text run, and a highlight annotation; the receiving parent acknowledged those bytes and pypdf confirmed the content. FileVault's storage workflow was simulated in these browser tests. The production upload and Windows installer require account/device verification.
 
 ## UI evaluation
 

@@ -2,12 +2,13 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Dialog } from 'radix-ui';
 import './stirling-ring.css';
 
-const EDITOR_ORIGIN = 'https://stirling.hashcodcodespace.dev';
+const EDITOR_ORIGIN = 'https://apps.p.hashcodcodespace.dev';
 const EDITOR_URL = EDITOR_ORIGIN + '/';
 const ICON = '/assets/stirling-pdf/icon.png';
 const MAX_BYTES = 25 * 1024 * 1024;
 
 export default function StirlingRing({ children, onPublish }) {
+  const privateSession = 'credentialless' in HTMLIFrameElement.prototype;
   const [open, setOpen] = useState(false);
   const [ready, setReady] = useState(false);
   const [status, setStatus] = useState('');
@@ -19,14 +20,14 @@ export default function StirlingRing({ children, onPublish }) {
   publisher.current = onPublish;
 
   useEffect(() => {
-    if (!open || ready) return;
+    if (!open || ready || !privateSession) return;
     const interval = setInterval(connect, 750);
     const timer = setTimeout(() => {
       clearInterval(interval);
       setStatus('No se pudo conectar con Stirling PDF.');
     }, 15000);
     return () => { clearTimeout(timer); clearInterval(interval); };
-  }, [open, ready, attempt]);
+  }, [open, ready, attempt, privateSession]);
 
   useEffect(() => {
     if (!open) return;
@@ -104,12 +105,12 @@ export default function StirlingRing({ children, onPublish }) {
           </header>
           <Dialog.Description className="hsr-description">Guarda los PDF editados en Files.</Dialog.Description>
           <div className="hsr-status" role="status">
-            {status || (!ready && 'Abriendo Stirling PDF…')}
+            {!privateSession ? 'Abre la herramienta en Chrome o Edge para mantener una sesión de documentos aislada.' : status || (!ready && 'Abriendo Stirling PDF…')}
             {!ready && status && <button type="button" onClick={() => { setStatus(''); setAttempt(value => value + 1); }}>Reintentar</button>}
           </div>
-          <iframe key={attempt} ref={frame} title="Editor Stirling PDF" src={EDITOR_URL} onLoad={connect}
+          {privateSession && <iframe credentialless="" key={attempt} ref={frame} title="Editor Stirling PDF" src={EDITOR_URL} onLoad={connect}
             sandbox="allow-scripts allow-same-origin allow-forms allow-downloads"
-            referrerPolicy="no-referrer" />
+            referrerPolicy="no-referrer" /> }
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

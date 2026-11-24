@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Dialog } from 'radix-ui';
 import './stirling-ring.css';
+import PdfLaunchPanel from './PdfLaunchPanel';
 
 const EDITOR_ORIGIN = 'https://apps.p.hashcodcodespace.dev';
 const EDITOR_URL = EDITOR_ORIGIN + '/';
@@ -13,8 +14,11 @@ export default function StirlingRing({ children, onPublish }) {
   const [ready, setReady] = useState(false);
   const [status, setStatus] = useState('');
   const [attempt, setAttempt] = useState(0);
+  const [savedPdfs, setSavedPdfs] = useState([]);
+  const [launchOpen, setLaunchOpen] = useState(false);
   const frame = useRef(null);
   const trigger = useRef(null);
+  const launchTrigger = useRef(null);
   const inFlight = useRef(false);
   const publisher = useRef(onPublish);
   publisher.current = onPublish;
@@ -60,7 +64,9 @@ export default function StirlingRing({ children, onPublish }) {
       setStatus('Esperando la confirmación de Files…');
       let stored = false;
       try {
-        stored = await publisher.current(new File([bytes], name, { type: 'application/pdf' }));
+        const pdf = new File([bytes], name, { type: 'application/pdf' });
+        stored = await publisher.current(pdf);
+        if (stored) setSavedPdfs(current => [pdf, ...current.filter(item => item.name !== pdf.name)].slice(0, 5));
       } catch {
         // The existing Files workflow surfaces its own upload errors.
       } finally {
@@ -77,6 +83,8 @@ export default function StirlingRing({ children, onPublish }) {
     if (inFlight.current) return;
     setReady(false);
     setStatus('');
+    setSavedPdfs([]);
+    setLaunchOpen(false);
     setOpen(next);
   }
 
@@ -101,16 +109,20 @@ export default function StirlingRing({ children, onPublish }) {
           onCloseAutoFocus={event => { event.preventDefault(); trigger.current?.focus(); }}>
           <header>
             <Dialog.Title>Stirling PDF</Dialog.Title>
-            <Dialog.Close className="hsr-close" aria-label="Cerrar Stirling PDF">×</Dialog.Close>
+            <div className="hsr-editor-actions">
+              <button type="button" ref={launchTrigger} className="hsr-launch-trigger" aria-expanded={launchOpen} onClick={() => setLaunchOpen(value => !value)}>{launchOpen ? 'Volver al editor' : 'Launch PDF'}</button>
+              <Dialog.Close className="hsr-close" aria-label="Cerrar Stirling PDF">×</Dialog.Close>
+            </div>
           </header>
           <Dialog.Description className="hsr-description">Guarda los PDF editados en Files.</Dialog.Description>
           <div className="hsr-status" role="status">
             {!privateSession ? 'Abre la herramienta en Chrome o Edge para mantener una sesión de documentos aislada.' : status || (!ready && 'Abriendo Stirling PDF…')}
             {!ready && status && <button type="button" onClick={() => { setStatus(''); setAttempt(value => value + 1); }}>Reintentar</button>}
           </div>
-          {privateSession && <iframe credentialless="" key={attempt} ref={frame} title="Editor Stirling PDF" src={EDITOR_URL} onLoad={connect}
+          {privateSession && <iframe hidden={launchOpen} credentialless="" key={attempt} ref={frame} title="Editor Stirling PDF" src={EDITOR_URL} onLoad={connect}
             sandbox="allow-scripts allow-same-origin allow-forms allow-downloads"
             referrerPolicy="no-referrer" /> }
+          {launchOpen && <PdfLaunchPanel files={savedPdfs} onClose={() => { setLaunchOpen(false); launchTrigger.current?.focus(); }} />}
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

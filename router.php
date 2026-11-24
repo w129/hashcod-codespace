@@ -2,6 +2,11 @@
 // router.php — front controller PHP (HTML nativo, no Vite/React SPA)
 // Tokenized projects are served from their own isolated origin (<slug>.p.<domain>): answer them before ANY platform code
 // runs, so no session, cookie or gate ever touches that origin (constancia-project-serve.php).
+if (strtolower((string)preg_replace('/:\\d+$/', '', $_SERVER['HTTP_HOST'] ?? '')) === 'docs.p.hashcodcodespace.dev') {
+    require_once __DIR__ . '/pdf-launch-public.php';
+    pdfLaunchPublicServe();
+    exit;
+}
 require_once __DIR__ . '/constancia-project-serve.php';
 constanciaProjectHostServe();
 require_once __DIR__ . '/security.php';
@@ -166,6 +171,10 @@ if ($bootstrapSyncPath === '/api/hatch-share') {
     // generic period guard so the API's own guard produces the real error message.
     $_SERVER['REQUEST_URI'] = '/api/admin-device/status';
     require __DIR__ . '/hatch-share-api.php';
+    exit;
+}
+if ($bootstrapSyncPath === '/api/pdf-launch') {
+    require __DIR__ . '/pdf-launch-api.php';
     exit;
 }
 if ($bootstrapSyncPath === '/api/floci-console' || $bootstrapSyncPath === '/cloud-services' || str_starts_with($bootstrapSyncPath, '/cloud-services/')) {
@@ -1104,7 +1113,3 @@ if (preg_match('~^/([a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?)/?$~', $uri, $shareMatc
 // Rutas desconocidas → 404 real, conservando APIs, assets y rutas protegidas anteriores.
 require __DIR__ . '/not-found.php';
 exit;
-
-
-
-

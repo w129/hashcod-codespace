@@ -65,6 +65,19 @@ http://apps.p.hashcodcodespace.dev:{$PORT:8000} {
 	}
 }
 
+# PDF Launch: reserved docs subdomain, routed to the isolated public PDF handler.
+http://docs.p.hashcodcodespace.dev:{$PORT:8000} {
+	request_header -Cookie
+	header -Set-Cookie
+	reverse_proxy 127.0.0.1:8001 {
+		header_up X-L8-Railway-Real-Ip {http.request.header.X-Real-IP}
+		transport http {
+			dial_timeout 3s
+			response_header_timeout 60s
+		}
+	}
+}
+
 # Proyectos tokenizados (constancia-project-serve.php): origen aislado <slug>.p.<dominio>. Bloque de sitio propio para que
 # ninguna regla estática de la plataforma (favicon, robots.txt, /components/...) responda en ese origen: todo va a PHP,
 # que sirve solo los archivos que registra la constancia. Sin cookies en ningún sentido.
@@ -425,10 +438,3 @@ http://:{$PORT:8000} {
 		}
 	}
 }
-
-
-
-
-
-
-

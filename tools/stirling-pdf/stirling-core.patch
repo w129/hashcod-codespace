@@ -1,0 +1,150 @@
+--- a/frontend/src/editor/core/services/downloadService.ts
++++ b/frontend/src/editor/core/services/downloadService.ts
+@@ -17,10 +17,65 @@
+   cancelled?: boolean;
+ }
+ 
++const parentOrigins = new Set([
++  "https://hashcodcodespace.dev",
++  "https://www.hashcodcodespace.dev",
++]);
++let hashcodParent: string | undefined;
++
++if (window.parent !== window) {
++  window.addEventListener("message", (event) => {
++    if (
++      event.source !== window.parent ||
++      event.data?.type !== "hashcod:stirling-host" ||
++      (!parentOrigins.has(event.origin) &&
++        !/^http:\/\/127\.0\.0\.1:\d{1,5}$/.test(event.origin))
++    ) return;
++    hashcodParent = event.origin;
++    window.parent.postMessage({ type: "hashcod:stirling-ready" }, hashcodParent);
++  });
++}
++
++async function savePdfToHashcod(request: DownloadRequest, origin: string): Promise<void> {
++  if (request.data.size > 25 * 1024 * 1024) {
++    throw new Error("Files admite PDF de hasta 25 MB desde Stirling PDF.");
++  }
++  const bytes = await request.data.arrayBuffer();
++  const id = crypto.randomUUID();
++  await new Promise<void>((resolve, reject) => {
++    const finish = (ok: boolean) => {
++      window.clearTimeout(timer);
++      window.removeEventListener("message", receive);
++      if (ok) resolve();
++      else reject(new Error("No se pudo guardar el PDF en Files."));
++    };
++    const receive = (event: MessageEvent) => {
++      if (event.source !== window.parent || event.origin !== origin ||
++          event.data?.type !== "hashcod:stirling-saved" || event.data.id !== id) return;
++      finish(event.data.ok === true);
++    };
++    const timer = window.setTimeout(() => finish(false), 10 * 60 * 1000);
++    window.addEventListener("message", receive);
++    window.parent.postMessage({ type: "hashcod:stirling-save", id, name: request.filename, bytes }, origin, [bytes]);
++  });
++}
++
++/** Forward actual workbench saves when embedded by Hashcod. */
++export async function publishPdfToHashcod(request: DownloadRequest): Promise<boolean> {
++  assertFilesNotBlocked([request.fileId]);
++  if (!/\.pdf$/i.test(request.filename) || window.parent === window) return false;
++  if (!hashcodParent) throw new Error("No se ha conectado Files.");
++  await savePdfToHashcod(request, hashcodParent);
++  return true;
++}
++
+ export async function downloadFile(
+   request: DownloadRequest,
+ ): Promise<DownloadResult> {
+   assertFilesNotBlocked([request.fileId]);
++  if (await publishPdfToHashcod(request)) {
++    return {};
++  }
+   const url = URL.createObjectURL(request.data);
+ 
+   const link = document.createElement("a");
+--- a/frontend/src/editor/core/hooks/useEndpointConfig.ts
++++ b/frontend/src/editor/core/hooks/useEndpointConfig.ts
+@@ -10,7 +10,8 @@
+ import { useJwtConfigSync } from "@editor/hooks/useJwtConfigSync";
+ import type { EndpointAvailabilityDetails } from "@editor/types/endpointAvailability";
+ 
+-const OPTIMISTIC: EndpointAvailabilityDetails = { enabled: true, reason: null };
++// Hashcod hosts this editor as a browser-only build. Unknown endpoints are absent.
++const OPTIMISTIC: EndpointAvailabilityDetails = { enabled: false, reason: "NOT_SUPPORTED_LOCALLY" };
+ 
+ function message(error: unknown): string | null {
+   if (!error) return null;
+--- a/frontend/src/editor/core/components/pageTracks/hooks/useTrackSave.ts
++++ b/frontend/src/editor/core/components/pageTracks/hooks/useTrackSave.ts
+@@ -22,6 +22,7 @@
+   policyIdsForTracks,
+ } from "@editor/components/pageTracks/buildTrackFile";
+ import { SignedPdfEditsBlockedError } from "@editor/services/pdfSessionUnlock";
++import { publishPdfToHashcod } from "@editor/services/downloadService";
+ 
+ /**
+  * The page editor is a page-level rework of the open documents, which is what
+@@ -151,6 +152,11 @@
+         // A policy can fail while the outputs are being built.
+         assertFilesNotBlocked(policyIds);
+ 
++        // The explicit Save action sends the edited document to Hashcod Files.
++        for (const entry of built) {
++          await publishPdfToHashcod({ data: entry.file, filename: entry.file.name, fileId: entry.inputFileId ?? undefined });
++        }
++
+         // Version each file-backed track in place (a new version of its own
+         // file). One at a time so each lands in its own slot rather than clumping
+         // at the top of the file list.
+--- a/frontend/src/editor/core/tools/pdfTextEditor/PdfTextEditor.tsx
++++ b/frontend/src/editor/core/tools/pdfTextEditor/PdfTextEditor.tsx
+@@ -5,7 +5,7 @@
+ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+ import { Alert, Stack, Text } from "@mantine/core";
+ import { useTranslation } from "react-i18next";
+-import { downloadFile } from "@editor/services/downloadService";
++import { downloadFile, publishPdfToHashcod } from "@editor/services/downloadService";
+ import { assertPdfSessionEditable } from "@editor/services/pdfSessionUnlock";
+ import {
+   getPdfAccess,
+@@ -303,6 +303,8 @@
+         // download dialog meant cancelling it silently discarded the save.
+         assertFilesNotBlocked([sourceId ?? undefined]);
+         if (!isCurrent()) return;
++        const published = await publishPdfToHashcod({ data: blob, filename, fileId: sourceId ?? undefined });
++        if (!isCurrent()) return;
+         const saved = await applyToWorkbench(
+           blob,
+           filename,
+@@ -312,7 +314,7 @@
+         // The write-back swaps the source file id, so only the document is compared.
+         if (!saved || store.document !== doc) return;
+         store.markSaved(exported);
+-        if (download) {
++        if (download && !published) {
+           assertFilesNotBlocked([sourceId ?? undefined]);
+           await downloadFile({ data: saved, filename });
+         }
+--- a/frontend/src/editor/core/components/viewer/EmbedPdfViewer.tsx
++++ b/frontend/src/editor/core/components/viewer/EmbedPdfViewer.tsx
+@@ -48,6 +48,7 @@
+ } from "@editor/components/viewer/viewerTypes";
+ import { createStirlingFilesAndStubs } from "@editor/services/fileStubHelpers";
+ import { rememberPlainPdfExport } from "@editor/services/pdfAccessService";
++import { publishPdfToHashcod } from "@editor/services/downloadService";
+ import { assertSignedPdfsEditable } from "@editor/services/pdfSessionUnlock";
+ import { hasUnsavedWork } from "@editor/services/unsavedWork";
+ import {
+@@ -1184,6 +1185,8 @@
+       const parentStub = selectors.getStirlingFileStub(currentFileId);
+       if (!parentStub) throw new Error("Parent stub not found");
+ 
++      await publishPdfToHashcod({ data: file, filename, fileId: currentFileId });
++
+       const { stirlingFiles, stubs } = await createStirlingFilesAndStubs(
+         [file],
+         parentStub,

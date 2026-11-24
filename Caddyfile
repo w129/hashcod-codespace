@@ -12,6 +12,59 @@
 	}
 }
 
+# Dedicated, reserved apps origin for the browser-only Stirling PDF editor.
+# It has no platform PHP routes, cookies or document-processing API.
+http://apps.p.hashcodcodespace.dev:{$PORT:8000} {
+	request_header -Cookie
+	root * /srv/stirling-core
+	encode zstd gzip
+	header {
+		-Set-Cookie
+		-X-Frame-Options
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "no-referrer"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-Pkiu8loIkEGeCgF6XXJceT6KRYreyBJKuCmhoZ40GAs=' 'sha256-4L+bil4B/MLi23DWMGYJurpvia+Qu7V9upMAjDooVwQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' blob: data:; media-src 'self' blob:; base-uri 'self'; form-action 'none'; object-src 'none'; frame-src 'none'; frame-ancestors https://hashcodcodespace.dev https://www.hashcodcodespace.dev http://127.0.0.1:*"
+	}
+	@config path /api/v1/config/app-config /api/v1/config/public-config
+	handle @config {
+		rewrite * /hashcod-app-config.json
+		file_server
+	}
+	handle /api/v1/config/endpoints-availability {
+		rewrite * /hashcod-local-endpoints.json
+		file_server
+	}
+	handle /api/v1/config/login-disclaimer {
+		header Content-Type "application/json"
+		respond "{\"enabled\":false}"
+	}
+	@localEndpoint {
+		path /api/v1/config/endpoint-enabled
+		query endpoint=view-pdf endpoint=multi-tool endpoint=text-editor-pdf
+	}
+	handle @localEndpoint {
+		header Content-Type "application/json"
+		respond "true"
+	}
+	handle /api/v1/config/endpoint-enabled {
+		header Content-Type "application/json"
+		respond "false"
+	}
+	handle /api/* {
+		header Content-Type "application/json"
+		respond "{\"error\":\"Unavailable in browser edition\"}" 404
+	}
+	@spa path_regexp editorRoute ^/[a-z0-9-]*/?$
+	handle @spa {
+		try_files {path} /index.html
+		file_server
+	}
+	handle {
+		file_server
+	}
+}
+
 # Proyectos tokenizados (constancia-project-serve.php): origen aislado <slug>.p.<dominio>. Bloque de sitio propio para que
 # ninguna regla estática de la plataforma (favicon, robots.txt, /components/...) responda en ese origen: todo va a PHP,
 # que sirve solo los archivos que registra la constancia. Sin cookies en ningún sentido.

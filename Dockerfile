@@ -1,3 +1,8 @@
+FROM mirror.gcr.io/library/node:25-alpine AS stirling-core-builder
+RUN apk add --no-cache curl ca-certificates patch
+COPY tools/stirling-pdf/ /integration/
+RUN sh /integration/build-core.sh /out
+
 # Base images come from Google's mirror of Docker Official Images (mirror.gcr.io; same digests as Docker Hub): Docker Hub
 # cancels manifest requests from the build network, and the AWS public mirror (public.ecr.aws) answers it with 429 Too Many
 # Requests, either of which fails the whole deployment.
@@ -234,6 +239,7 @@ RUN (/opt/rag-py/bin/pip install --no-cache-dir --only-binary=:all: --extra-inde
     && rm -f /tmp/admin_search_engine.py
 
 COPY . /var/www/html
+COPY --from=stirling-core-builder /out /srv/stirling-core
 COPY --from=pdfcraft-apk-builder /out/pdfcraft.apk /var/www/html/apk-downloads/pdfcraft.apk
 COPY --from=pdfcraft-apk-builder /out/unlimited-ocr.apk /var/www/html/apk-downloads/unlimited-ocr.apk
 COPY --from=pdfcraft-apk-builder /out/wordcraft.apk /out/gridcraft.apk /var/www/html/apk-downloads/

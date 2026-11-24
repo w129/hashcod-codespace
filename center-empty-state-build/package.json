@@ -10,7 +10,7 @@
     "@paradedb/drizzle-paradedb": "0.7.1",
     "@xterm/addon-fit": "0.10.0",
     "@xterm/xterm": "5.5.0",
-    "drizzle-orm": "1.0.0-rc.4",
+    "drizzle-orm": "1.0.0-rc.6",
     "echarts": "6.1.0",
     "katex": "0.19.1",
     "klinecharts": "9.8.12",

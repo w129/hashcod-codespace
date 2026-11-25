@@ -113,3 +113,5 @@
 @keyframes hm-market-spin { to {transform:rotate(360deg);} }
 @container account-market (max-width:630px) { .hmarket .hmarket-mobile-select { display:block; } .hmarket-header,.hmarket-main { padding:12px; } .hmarket-control { min-height:40px; } .hmarket-periods .hmarket-control,.hm-chart-toggle .hmarket-control { min-height:36px; } }
 @media(prefers-reduced-motion:reduce) { .hm-market-spin { animation:none; } }
+
+.hmarket-instrument>.hm-instrument-identity{display:flex;align-items:center;gap:10px;min-width:0}.hm-instrument-identity>div{display:grid;gap:2px;min-width:0}.hm-instrument-identity>div>span{font-size:12px;color:var(--market-muted);overflow-wrap:anywhere}.hmarket-list li button>.hm-watch-identity{display:flex;align-items:center;gap:7px;min-width:0;flex:1}.hm-watch-copy{display:grid;min-width:0;gap:2px}.hm-watch-copy strong{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}

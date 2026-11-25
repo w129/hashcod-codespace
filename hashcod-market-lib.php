@@ -27,6 +27,17 @@ function hashcodMarketInterval(mixed $value): string {
     return $value;
 }
 
+/** Only small PNG thumbnails are public; never accept URLs, SVG or arbitrary markup. */
+function hashcodMarketNormalizeLogo(mixed $value): ?string {
+    if ($value === null || $value === '') return null;
+    $prefix = 'data:image/png;base64,';
+    if (!is_string($value) || strlen($value) > 60000 || !str_starts_with($value, $prefix)) throw new HashcodMarketInputError('Logotipo PNG no válido.', 422);
+    $bytes = base64_decode(substr($value, strlen($prefix)), true);
+    $image = is_string($bytes) ? @getimagesizefromstring($bytes) : false;
+    if (!$image || $image[2] !== IMAGETYPE_PNG || $image[0] !== 96 || $image[1] !== 96 || strlen($bytes) > 44000) throw new HashcodMarketInputError('El logotipo debe ser PNG de 96 × 96 píxeles.', 422);
+    return $prefix . base64_encode($bytes);
+}
+
 function hashcodMarketNormalizeInstrument(array $data): array {
     $symbol = hashcodMarketSymbol($data['symbol'] ?? null);
     $name = is_string($data['name'] ?? null) ? trim($data['name']) : '';
@@ -48,7 +59,9 @@ function hashcodMarketNormalizeInstrument(array $data): array {
         || $source !== 'import' || !is_bool($active)) {
         throw new HashcodMarketInputError('Selecciona una categoría, una fuente y un estado válidos.', 422);
     }
-    return ['symbol'=>$symbol, 'name'=>$name, 'provider'=>$provider, 'kind'=>$kind, 'source'=>$source, 'active'=>$active, 'recipeMode'=>$kind === 'index' ? $recipeMode : 'filter', 'runnerMode'=>$kind === 'index' && $recipeMode === 'runner' ? $runnerMode : 'live', 'synthetic'=>$kind === 'index' && $recipeMode === 'runner' && $runnerMode === 'demo', 'updatedAt'=>time()];
+    $record = ['symbol'=>$symbol, 'name'=>$name, 'provider'=>$provider, 'kind'=>$kind, 'source'=>$source, 'active'=>$active, 'recipeMode'=>$kind === 'index' ? $recipeMode : 'filter', 'runnerMode'=>$kind === 'index' && $recipeMode === 'runner' ? $runnerMode : 'live', 'synthetic'=>$kind === 'index' && $recipeMode === 'runner' && $runnerMode === 'demo', 'updatedAt'=>time()];
+    if (array_key_exists('logo', $data)) $record['logo'] = hashcodMarketNormalizeLogo($data['logo']);
+    return $record;
 }
 
 function hashcodMarketPrice(mixed $value, bool $volume = false): ?float {
@@ -141,6 +154,7 @@ function hashcodMarketSave(array $instrument, mixed $recipe = null): array {
             throw new HashcodMarketInputError('Para crear un índice, adjunta su filtro .py.', 422);
         }
         $record = $instrument;
+        if (!array_key_exists('logo', $record) && isset($catalog[$symbol]['logo'])) $record['logo'] = $catalog[$symbol]['logo'];
         if ($currentRecipe !== null) $record['recipe'] = $currentRecipe;
         $catalog[$symbol] = $record;
         $saved = hashcodMarketInstrumentView($record);

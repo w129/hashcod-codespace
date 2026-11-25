@@ -4,6 +4,8 @@ import { Switch } from 'radix-ui';
 import { Activity, AlertCircle, CheckCircle2, Code2, Database, Eye, FileCode, Layers, LoaderCircle, Plus, RefreshCw, Search, UploadCloud } from 'lucide-react';
 import { fetchWithActionProof } from './adminPasskey';
 import { MARKET_IMPORT_BYTES, MARKET_IMPORT_ROWS, parseMarketHistory } from './market-import.mjs';
+import IndexLogo from '../market/IndexLogo';
+import IndexLogoEditor from './IndexLogoEditor';
 import './market-admin.css';
 
 const ENDPOINT = '/api/admin/market';
@@ -80,7 +82,7 @@ function InstrumentList({ instruments, selected, onPick, busy }) {
     <ul className="hmarket-admin-rows">
       {matches.map(item => <li key={item.symbol}>
         <button type="button" className="hmarket-admin-row" onClick={() => onPick(item)} disabled={busy} aria-current={item.symbol === selected ? 'true' : undefined}>
-          <span className="hmarket-admin-row-main"><strong>{item.symbol}</strong><span>{item.name}</span></span>
+          <div className="hm-admin-instrument"><IndexLogo instrument={item} size={38}/><span className="hmarket-admin-row-main"><strong>{item.symbol}</strong><span>{item.name}</span></span></div>
           <span className="hmarket-admin-row-meta"><span>{KINDS[item.kind] || item.kind} · {item.synthetic ? 'Sintético · demo' : item.provider}</span>
             <span className={`hadm-tag${item.active ? ' hadm-tag--live' : ''}`}>{item.active ? 'Visible' : 'Oculto'}</span>
           </span>
@@ -99,6 +101,7 @@ function InstrumentEditor({ draft, selected, busy, writable, onChange, onSave, e
     <header className="hadm-card-head"><h2 ref={editorRef} tabIndex={-1}>{selected ? `Editar ${selected}` : 'Nuevo instrumento'}</h2></header>
     <form onSubmit={onSave}>
       <fieldset className="hmarket-admin-fieldset" disabled={busy || !writable}>
+        <IndexLogoEditor instrument={draft} disabled={busy || !writable} onChange={logo=>onChange(previous=>({...previous,logo}))}/>
         <div className="hmarket-admin-fields">
           <label className="hadm-field"><span>Símbolo</span><input name="symbol" value={draft.symbol} onChange={change} required readOnly={Boolean(selected)} maxLength={24} spellCheck={false} autoComplete="off" placeholder="EURUSD" /></label>
           <label className="hadm-field"><span>Nombre</span><input name="name" value={draft.name} onChange={change} required maxLength={80} placeholder="Euro / dólar" /></label>
@@ -249,7 +252,7 @@ export default function MarketView() {
       if (file?.name && !/\.py$/i.test(file.name)) throw new Error('Selecciona un archivo .py.');
       const recipe = file?.name ? await file.text() : undefined;
       if (file?.name && !recipe?.trim()) throw new Error('El archivo .py no contiene una regla.');
-      const data = await marketAction({ action: 'save', instrument: { symbol, name, kind: draft.kind, source: 'import', provider: draft.provider.trim(), active: draft.active, recipeMode: draft.recipeMode || 'filter', runnerMode: draft.runnerMode || 'live' }, recipe }, symbol);
+      const data = await marketAction({ action: 'save', instrument: { symbol, name, kind: draft.kind, source: 'import', provider: draft.provider.trim(), active: draft.active, recipeMode: draft.recipeMode || 'filter', runnerMode: draft.runnerMode || 'live', logo: draft.logo ?? null }, recipe }, symbol);
       const next = data.instrument;
       setCatalog(current => ({ ...current, instruments: [...current.instruments.filter(item => item.symbol !== symbol), next].sort((a, b) => a.symbol.localeCompare(b.symbol)) }));
       setSelected(next.symbol);

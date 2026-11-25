@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { ToggleGroup } from 'radix-ui';
 import { Activity, ChartCandlestick, ChartLine, Layers, LoaderCircle, RefreshCw, Search } from 'lucide-react';
 import MarketChart from './MarketChart';
+import IndexLogo from './IndexLogo';
 import { rsi, sma } from './series.mjs';
 import './market.css';
 
@@ -101,7 +102,7 @@ export default function MarketWindow() {
     {catalog?.length > 0 && <div className="hmarket-grid">
       <div className="hmarket-main">
         <div className="hmarket-instrument">
-          <div><strong>{selected.symbol}</strong><span>{selected.name}</span></div>
+          <div className="hm-instrument-identity"><IndexLogo instrument={selected} size={48}/><div><strong>{selected.symbol}</strong><span>{selected.name}</span></div></div>
           <span className="hmarket-source" title={selected.provider}>{selected.synthetic ? 'Sintético · demo' : (selected.provider || 'Histórico importado')}</span>
         </div>
         <select className="hmarket-mobile-select hmarket-control" aria-label="Seleccionar instrumento" value={symbol} onChange={event => resetView(event.target.value)}>
@@ -127,7 +128,7 @@ export default function MarketWindow() {
           <div className="hm-account-search"><Search size={15}/><input type="search" className="hmarket-control" value={filter} onChange={event => setFilter(event.target.value)} placeholder="Buscar símbolo o nombre" aria-label="Buscar instrumentos" /></div>
           <select className="hmarket-control" value={kind} onChange={event => setKind(event.target.value)} aria-label="Filtrar por categoría"><option value="">Todos los instrumentos</option>{Object.entries(TYPES).map(([key, label]) => <option value={key} key={key}>{label}</option>)}</select>
         </div>
-        <ul>{filtered.map(row => <li key={row.symbol}><button type="button" onClick={() => resetView(row.symbol)} aria-pressed={row.symbol === symbol}><span><strong>{row.symbol}</strong><small>{row.name}</small></span><span className="hmarket-kind">{row.synthetic ? 'Demo' : (TYPES[row.kind] ?? row.kind)}</span></button></li>)}</ul>
+        <ul>{filtered.map(row => <li key={row.symbol}><button type="button" onClick={() => resetView(row.symbol)} aria-pressed={row.symbol === symbol}><span className="hm-watch-identity"><IndexLogo instrument={row} size={32}/><span className="hm-watch-copy"><strong>{row.symbol}</strong><small>{row.name}</small></span></span><span className="hmarket-kind">{row.synthetic ? 'Demo' : (TYPES[row.kind] ?? row.kind)}</span></button></li>)}</ul>
         {filtered.length === 0 && <p className="hmarket-state">No encontramos instrumentos con ese filtro.</p>}
         <div className="hmarket-list-brand"><img src="/favicon.svg" width="25" height="25" alt="" /><span>Hashcod Codespace</span></div>
       </aside>

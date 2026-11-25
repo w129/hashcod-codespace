@@ -36,3 +36,6 @@ Las lecturas y escrituras del Admin requieren el servidor web. En Windows se emp
 En Admin → Mercado, selecciona Python continuo y Origen de precios: Autónomo. El archivo se ejecuta con `--mode demo --interval 1 --tick-ms 100` y debe emitir eventos JSON compatibles, con `synthetic: true`. No requiere ticks de proveedor. Los datos sintéticos quedan en una serie separada y etiquetada, no admiten importación histórica real ni operaciones de dinero real. Los índices existentes conservan su modo live hasta que un administrador cambie expresamente el origen. El gráfico consulta cada segundo mientras está abierto. Los procesos siguen sujetos a límites de recursos y pueden requerir reinicio.
 
 En esta versión el modo sintético admite exclusivamente velas cerradas de 1 segundo; no se muestran intervalos superiores parciales como velas completas.
+
+## Identidad visual del instrumento
+El editor de Admin admite PNG, JPEG y WebP de hasta 5 MiB y convierte la imagen localmente en miniatura PNG de 96 × 96. El backend solo acepta dicha miniatura, no enlaces externos ni SVG. Se persiste en el catálogo con el instrumento. Los índices existentes sin imagen muestran una identidad automática según su símbolo. UI Arc Dialog/Button y Animate UI Checkbox se reutilizan desde sus componentes originales incluidos en el repositorio.

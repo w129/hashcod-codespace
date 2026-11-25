@@ -79,7 +79,8 @@ def hoja(png: bytes) -> bytes:
     normal.font.name, normal.font.size, normal.font.color.rgb = "Calibri", Pt(11), RGBColor(0x1F, 0x20, 0x24)
     head = sec.header.paragraphs[0]
     head.alignment = WD_ALIGN_PARAGRAPH.LEFT
-    head.add_run().add_picture(io.BytesIO(png), height=Cm(0.95))
+    logo = head.add_run().add_picture(io.BytesIO(png), height=Cm(0.95))
+    logo._inline.docPr.set("descr", "OpencriptG")                              # la marca que busca src/wordcraft.ts
     bottom_rule(head)
     if not doc.paragraphs:
         doc.add_paragraph("")                                                    # el cursor empieza aquí, bajo el logotipo

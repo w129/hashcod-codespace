@@ -8,13 +8,18 @@ integrado tal cual. Corre en el navegador (WebAssembly) dentro de OpencriptG.
 
 - **Escribir y editar:** la app completa (cinta de opciones, estilos, tablas, imágenes, encabezados, revisión, comentarios…). Abre y
   guarda Word (`.docx`), ODT, RTF, Markdown y texto.
-- **Cada hoja nueva lleva el logotipo de OpencriptG.** Al abrir la herramienta, y con el botón **Nueva hoja**, se abre
-  `opencriptg-web/web/wordcraft-hoja/hoja-opencriptg.docx`: una página carta en blanco con el icono y el nombre de OpencriptG
-  («OpencriptG by Hashcod») en el encabezado. El encabezado se repite en todas las páginas y sale en el PDF. El cursor empieza en el
-  cuerpo: se puede escribir de inmediato.
-- **Abrir del laboratorio:** cualquier documento de los resultados (`/api/outbox`). Si no tiene encabezado, OpencriptG le añade uno
-  con el logotipo (Insertar › Encabezado › imagen, por el canal de control de la app). Si ya tiene uno (por ejemplo, porque se empezó
-  en una hoja de OpencriptG) no se toca, para no duplicar el logotipo.
+- **El logotipo de OpencriptG sale siempre, en el encabezado de todo documento:**
+  - al abrir la herramienta y con **Nueva hoja** se abre `opencriptg-web/web/wordcraft-hoja/hoja-opencriptg.docx`: una página carta en
+    blanco con el icono y el nombre («OpencriptG by Hashcod») en el encabezado;
+  - OpencriptG vigila los documentos abiertos en WordCraft (`view.switchWindows`, cada 1,5 s). Cualquier documento nuevo —**Archivo ›
+    Nuevo** de la propia app, sus plantillas (carta, currículum, informe…), uno del laboratorio o uno abierto desde el equipo— se revisa:
+    a cada encabezado que no lleve el logotipo se le pone arriba (lo que ya tenía queda debajo), y si no tiene encabezado se le crea;
+  - el documento activo se vuelve a revisar cada ~6 s y siempre justo antes de «Enviar»: si alguien borra el logotipo, vuelve.
+  - La marca es el texto alternativo `OpencriptG` de la imagen (`document.paragraph` con `story: {part}` la deja ver), así que un
+    documento que ya lo lleva no recibe un segundo logotipo.
+  El encabezado se repite en todas las páginas y sale en el PDF.
+- **Abrir del laboratorio:** cualquier documento de los resultados (`/api/outbox`); se abre en su propia ventana de la app (Vista ›
+  Cambiar ventanas) y recibe el logotipo como cualquier otro.
 - **Guardar:** lo que WordCraft guarda o exporta llega a OpencriptG (`wordcraft:save`) y queda en `codes/word/` del laboratorio
   (`POST /api/word/save`).
 - **Enviar a una cuenta** (botón «Enviar» de la cabecera, solo en el panel): manda el documento **tal como está en pantalla, en PDF**,
@@ -34,16 +39,23 @@ integrado tal cual. Corre en el navegador (WebAssembly) dentro de OpencriptG.
   teñido de negro, con «OpencriptG» y «by Hashcod» en Inter). Se vuelve a generar con `python3 tools/wordcraft-hoja/build.py`
   (Pillow, python-docx y la fuente Inter).
 
-## Límites conocidos
+## Carga y gráficos
 
-- **Archivo › Nuevo** dentro de la propia WordCraft crea un documento en blanco de la app, sin logotipo: para una hoja con logotipo,
-  usa **Nueva hoja** de OpencriptG.
-- WordCraft necesita WebGPU o WebGL2 en el navegador. Sin ninguno de los dos, la ventana lo avisa.
+- **Descarga:** el motor pesa 61 MB (22 MB comprimidos). La ventana lo descarga con una barra de progreso real antes de abrir la app, y
+  queda en la caché del navegador para siempre (`Cache-Control: immutable`: los archivos llevan su huella en el nombre). Al abrir el
+  menú **Documentos** empieza a descargarse en segundo plano (salvo con «ahorro de datos»), así que al elegir WordCraft suele abrir al
+  momento.
+- **Gráficos:** se usa WebGL2 siempre que exista (estable en todos los equipos) y WebGPU si no; si el motor elegido falla o no responde en
+  60 s, se prueba el otro solo. Si el navegador no tiene ninguno (aceleración por hardware apagada), no se descarga nada y la ventana
+  explica cómo activarla en Chrome, Edge y Firefox, con un botón **Reintentar**.
 
 ## Probado en local
 
 Por la cadena completa (Caddy, puerta del panel, OpencriptG en modo web, PHP y PostgreSQL):
 
 - la hoja abre con el logotipo y se escribe con el teclado;
+- **Archivo › Nuevo** y la plantilla «carta» de la app reciben el logotipo solos;
+- si se quita el encabezado, el logotipo vuelve en segundos;
+- un `.docx` sin encabezado y otro con un encabezado propio lo reciben (el texto propio queda debajo);
 - «Enviar» crea el PDF y lo manda al buzón de una cuenta;
-- un `.docx` del laboratorio sin encabezado recibe el logotipo al abrirse.
+- descarga con progreso, y sin gráficos acelerados el aviso con «Reintentar».

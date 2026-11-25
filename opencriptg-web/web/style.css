@@ -1690,7 +1690,19 @@ button.iad-tr:focus-visible{outline:2px solid #fff;outline-offset:1px}
 .wc-stage{background:#e6e6e6}
 .wc-doc{display:inline-flex;align-items:center;gap:8px;min-width:0;max-width:300px;height:32px;padding:0 10px 0 6px;border-radius:9px;border:1px solid #2a2d33;background:#141518;font-size:12.5px;color:#e3e5e8}
 .wc-doc img{flex:none;height:18px;width:auto;padding:3px 5px;border-radius:5px;background:#fff}
-.wc-failed{pointer-events:auto;color:#f3b4bc}
+.wc-cover{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;background:#0e0f11;color:#e3e5e8;text-align:center}
+.wc-cover-mark{height:34px;width:auto;padding:8px 12px;border-radius:10px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.wc-cover strong{font-size:15px;font-weight:600;letter-spacing:-.01em}
+.wc-cover small{font-size:12px;color:#9aa0a8;font-variant-numeric:tabular-nums}
+.wc-bar{display:block;width:min(360px,80%);height:6px;border-radius:999px;background:#202227;overflow:hidden}
+.wc-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#d9dbe0,#ffffff);transition:width .25s ease}
+.wc-cover-err{gap:10px}
+.wc-cover-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#2a1418;color:#f3b4bc;border:1px solid #4a2128}
+.wc-cover-err p{margin:2px 0 0;font-size:13px;color:#c5c8ce;max-width:520px}
+.wc-cover-err ol{margin:0;padding:0 0 0 20px;max-width:520px;text-align:left;font-size:12.5px;line-height:1.55;color:#aeb2b9}
+.wc-cover-err ol b{color:#e3e5e8;font-weight:600}
+.wc-cover-code{max-width:620px;overflow-wrap:anywhere;font-family:"Cascadia Code",Consolas,monospace;color:#7d828a !important}
+.wc-doc small{flex:none;font-size:11px;padding:1px 6px;border-radius:999px;background:#25272c;color:#aeb2b9}
 .wc-sending{position:absolute;left:50%;bottom:18px;z-index:2;transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;padding:9px 14px;border-radius:999px;background:rgba(14,15,17,.92);border:1px solid #2a2d33;color:#e3e5e8;font-size:12.5px;box-shadow:0 12px 32px rgba(0,0,0,.35);animation:obRise .16s cubic-bezier(.2,.8,.2,1)}
 @media (max-width:720px){.wc-doc{display:none}}
-@media (prefers-reduced-motion:reduce){.wc-sending{animation:none}}
+@media (prefers-reduced-motion:reduce){.wc-sending{animation:none}.wc-bar i{transition:none}}

@@ -4,58 +4,193 @@
 //   wordcraft:ready → la app escucha: se abre la hoja de OpencriptG     wordcraft:open  ← abrir {name, bytes}
 //   wordcraft:save  → Guardar / Guardar como / Exportar PDF             wordcraft:saved ← guardado (queda en codes/word/)
 //   wordcraft:dirty → hay cambios sin guardar                           wordcraft:failed → no se pudo arrancar o guardar
-// Cada hoja nueva es web/wordcraft-hoja/hoja-opencriptg.docx (tools/wordcraft-hoja/build.py): una página carta en blanco con el
-// logotipo de OpencriptG (icono + nombre) en el encabezado, que se repite en todas las páginas y sale en el PDF.
-// «Enviar» manda el documento tal como está en pantalla, en PDF: se le pide a WordCraft que lo exporte (file.exportPdf) y el PDF llega
-// por wordcraft:save.
+// El logotipo de OpencriptG sale SIEMPRE en el encabezado:
+//   · cada hoja de OpencriptG (web/wordcraft-hoja/hoja-opencriptg.docx, tools/wordcraft-hoja/build.py) ya lo trae;
+//   · OpencriptG vigila los documentos abiertos en WordCraft (view.switchWindows, cada 1,5 s): uno nuevo —Archivo › Nuevo, una plantilla
+//     de la app, un documento del laboratorio o del equipo— se revisa, y a cada encabezado que no lo tenga se le pone arriba (la imagen
+//     lleva el texto alternativo «OpencriptG», que es la marca que se busca); si no tiene encabezado, se le crea;
+//   · el documento activo se vuelve a revisar cada pocos segundos y siempre antes de «Enviar», por si se borró el logotipo.
+// «Enviar» manda el documento tal como está en pantalla, en PDF (file.exportPdf; el PDF llega por wordcraft:save).
+// Carga: el motor (61 MB, 22 MB comprimidos) se descarga con barra de progreso antes de abrir la app y queda en la caché del navegador
+// para siempre (lleva la huella en el nombre); al abrir el menú Documentos se empieza a descargar en segundo plano.
 
 const WC_HOJA = "/wordcraft-hoja/hoja-opencriptg.docx";
+const WC_LOGO = "/wordcraft-hoja/lockup.png";
+const WC_WASM = "/wordcraft/wordcraft-web-bc9cdbc0b42827ee_bg.wasm";
+const WC_WASM_BYTES = 60994261;            // tamaño del motor sin comprimir (lo que cuenta fetch)
+const WC_MARK = "OpencriptG";              // texto alternativo de la imagen del logotipo
 const WC_EXTS = /\.(docx|docm|dotx|doc|odt|rtf|md|markdown|txt|html?)$/i;
+
+// Descarga del motor (una sola vez por página): progreso compartido entre la precarga del menú y la ventana.
+let wcDownload: Promise<boolean> | null = null;
+let wcLoaded = 0;
+const wcListeners = new Set<() => void>();
+function wcFetchEngine(): Promise<boolean> {
+  if (wcDownload) return wcDownload;
+  wcDownload = (async () => {
+    try {
+      const r = await fetch(ocgUrl(WC_WASM), { credentials: "same-origin" });
+      if (!r.ok || !r.body) return false;
+      const rd = r.body.getReader();
+      for (;;) {
+        const { done, value } = await rd.read();
+        if (done) break;
+        wcLoaded += value.length; wcListeners.forEach(f => f());
+      }
+      wcLoaded = WC_WASM_BYTES; wcListeners.forEach(f => f());
+      return true;
+    } catch { wcDownload = null; return false; }
+  })();
+  return wcDownload;
+}
+/** Precarga en segundo plano (al abrir el menú Documentos): WordCraft abre al momento después. */
+function wcWarm() {
+  const c: any = (navigator as any).connection;
+  if (c?.saveData) return;
+  void wcFetchEngine();
+}
+
+// Motor gráfico: WebGL2 siempre que exista (estable en todos los equipos; WebGPU puede perder el dispositivo, como pasó con
+// VectorCraft); WebGPU si no hay WebGL2; ninguno → aviso sin descargar nada.
+function wcBackends(): string[] {
+  let gl2 = false;
+  try { gl2 = !!document.createElement("canvas").getContext("webgl2"); } catch { gl2 = false; }
+  const gpu = !!(navigator as any).gpu;
+  return [...(gl2 ? ["webgl"] : []), ...(gpu ? ["webgpu"] : [])];
+}
 
 class WordCraftStudio extends ToolDialog {
   frame: HTMLIFrameElement | null = null; ready = false; dirty = false; pending: { name: string; bytes: ArrayBuffer } | null = null;
   capture: ((v: { name: string; bytes: ArrayBuffer } | null) => void) | null = null;
-  sheets = 0;
+  sheets = 0; backends: string[] = []; attempt = 0;
+  checked = new Set<number>(); activeId = -1; stamping = false; watchTimer = 0; startTimer = 0; tick = 0; logoB64 = "";
+  onProgress = () => { if (this.state.status === "download") this.setState({ pct: Math.min(99, Math.floor(wcLoaded / WC_WASM_BYTES * 100)) }); };
   constructor(props: any) {
     super(props);
-    this.state = { ...this.state, status: "loading", doc: "", lib: null, libOpen: false, libQ: "", opening: "", last: null, sending: false };
+    this.state = { ...this.state, status: "download", pct: 0, src: "", doc: "", docs: 0, lib: null, libOpen: false, libQ: "", opening: "", last: null, sending: false, error: "" };
   }
   onMsg = (e: MessageEvent) => {
     if (!this.frame || e.source !== this.frame.contentWindow || e.origin !== location.origin) return;
     const d: any = e.data; if (!d || typeof d.type !== "string" || !d.type.startsWith("wordcraft:")) return;
     const kind = d.type.slice(10);
     if (kind === "ready") {
-      this.ready = true; this.setState({ status: "ready" });
+      this.ready = true; clearTimeout(this.startTimer); this.setState({ status: "ready" });
       if (this.pending) { const p = this.pending; this.pending = null; this.openInApp(p.name, p.bytes); }
       else void this.newSheet(true);
+      this.startWatch();
     } else if (kind === "save" && d.bytes) {
       const name = String(d.name || "Documento.docx");
       // «Enviar» pidió el PDF: se toma una copia de los bytes antes de guardarlo en el laboratorio
       if (this.capture && /\.pdf$/i.test(name)) { const done = this.capture; this.capture = null; done({ name, bytes: (d.bytes as ArrayBuffer).slice(0) }); }
       void this.saveFromApp(name, d.bytes, d.id);
     } else if (kind === "dirty") this.dirty = !!d.dirty;
-    else if (kind === "failed") { if (this.state.status === "loading") this.setState({ status: "failed" }); this.toast("err", "WordCraft: " + (d.error || "no se pudo completar")); }
+    else if (kind === "failed") this.failed(String(d.error || ""));
   };
-  componentDidMount() { super.componentDidMount(); window.addEventListener("message", this.onMsg); }
-  componentWillUnmount() { super.componentWillUnmount(); window.removeEventListener("message", this.onMsg); }
+  componentDidMount() {
+    super.componentDidMount(); window.addEventListener("message", this.onMsg); wcListeners.add(this.onProgress);
+    void this.boot();
+  }
+  componentWillUnmount() { super.componentWillUnmount(); window.removeEventListener("message", this.onMsg); wcListeners.delete(this.onProgress); clearInterval(this.watchTimer); clearTimeout(this.startTimer); }
   close() { if (this.dirty && !window.confirm("Hay cambios sin guardar en WordCraft. ¿Cerrar de todos modos?")) return; super.close(); }
+  // Arranque: motor gráfico → descarga del motor con progreso → app
+  async boot() {
+    this.backends = wcBackends(); this.attempt = 0; this.ready = false;
+    if (!this.backends.length) { this.setState({ status: "nogpu" }); return; }
+    this.setState({ status: "download", pct: Math.min(99, Math.floor(wcLoaded / WC_WASM_BYTES * 100)), src: "" });
+    await wcFetchEngine();                                // si falla, la app lo descarga ella misma
+    this.load();
+  }
+  load() {
+    const flag = this.backends[this.attempt] === "webgl" ? "&webgl" : "";
+    this.ready = false; this.checked.clear(); this.activeId = -1;
+    this.setState({ status: "starting", src: ocgUrl(`/wordcraft/index.html?host=parent&control&author=OpencriptG${flag}&t=${this.attempt}`) });
+    // sin «ready» en 60 s (el motor gráfico se colgó al arrancar): se prueba el otro o se avisa
+    clearTimeout(this.startTimer); const at = this.attempt;
+    this.startTimer = window.setTimeout(() => { if (!this.ready && this.attempt === at) this.failed("sin respuesta del motor gráfico"); }, 60000);
+  }
+  // Si un motor gráfico falla al arrancar, se prueba el otro; si no queda ninguno, aviso con «Reintentar».
+  failed(error: string) {
+    if (!this.ready && this.attempt + 1 < this.backends.length) { this.attempt++; this.load(); return; }
+    if (!this.ready) { this.setState({ status: "failed", error }); return; }
+    this.toast("err", "WordCraft: " + (error || "no se pudo completar"));
+  }
   post(msg: any, transfer?: Transferable[]) { this.frame?.contentWindow?.postMessage(msg, location.origin, transfer || []); }
+  get wc(): any { return (this.frame?.contentWindow as any)?.wordcraft; }
   openInApp(name: string, bytes: ArrayBuffer) {
     if (!this.ready) { this.pending = { name, bytes }; return; }
     this.post({ type: "wordcraft:open", version: "1", name, bytes }, [bytes]);
-    this.dirty = false; this.setState({ doc: name });
     setTimeout(() => this.frame?.focus(), 60);
   }
-  // Una hoja nueva siempre es la de OpencriptG, con el logotipo en el encabezado.
+  // Una hoja nueva de OpencriptG: carta, en blanco, con el logotipo en el encabezado.
   async newSheet(first = false) {
-    if (!first && this.dirty && !window.confirm("El documento abierto tiene cambios sin guardar. ¿Empezar una hoja nueva de todos modos?")) return;
     try {
       const r = await fetch(ocgUrl(WC_HOJA), { cache: "force-cache" });
       if (!r.ok) throw new Error("HTTP " + r.status);
       this.sheets++;
       this.openInApp(this.sheets > 1 ? `Hoja OpencriptG ${this.sheets}.docx` : "Hoja OpencriptG.docx", await r.arrayBuffer());
-    } catch (e: any) { this.toast("err", "No se pudo abrir la hoja de OpencriptG: " + (e?.message || e)); }
+    } catch (e: any) { if (!first) this.toast("err", "No se pudo abrir la hoja de OpencriptG: " + (e?.message || e)); else void this.wc?.execute("file.new", {}); }
   }
+
+  // ── El logotipo, siempre ──
+  startWatch() { clearInterval(this.watchTimer); this.watchTimer = window.setInterval(() => void this.watch(), 1500); void this.watch(); }
+  async watch() {
+    const wc = this.wc; if (!wc?.execute || this.stamping || this.state.sending) return;
+    let list: any;
+    try { list = await wc.execute("view.switchWindows", {}); } catch { return; }   // sin documento abierto (página de inicio)
+    const docs: any[] = list?.documents || []; const act = docs.find(d => d.active);
+    if (!act) return;
+    if (act.title !== this.state.doc || docs.length !== this.state.docs) this.setState({ doc: act.title, docs: docs.length });
+    this.tick++;
+    // documento nuevo: enseguida; el activo: cada ~6 s, por si se borró el logotipo
+    if (this.checked.has(act.id) && (act.id === this.activeId ? this.tick % 4 : 1) !== 0) { this.activeId = act.id; return; }
+    this.activeId = act.id;
+    const ok = await this.ensureLogo(!this.checked.has(act.id));
+    if (ok) this.checked.add(act.id);
+  }
+  async logoData(): Promise<string> {
+    if (this.logoB64) return this.logoB64;
+    const png = await fetch(ocgUrl(WC_LOGO), { cache: "force-cache" }).then(r => r.arrayBuffer());
+    return (this.logoB64 = obB64Bytes(new Uint8Array(png)));
+  }
+  /** Pone el logotipo en cada encabezado del documento activo que no lo tenga (y crea el encabezado si no hay). */
+  async ensureLogo(fresh: boolean): Promise<boolean> {
+    const wc = this.wc; if (!wc?.docInspect || this.stamping) return false;
+    this.stamping = true;
+    try {
+      if (fresh) await new Promise(r => setTimeout(r, 300));   // un documento recién abierto tarda un instante en estar listo
+      const info = await wc.docInspect({ text: false });
+      const secs: any[] = (info?.sections || []).map((x: any) => x.props); if (!secs.length) return false;
+      let stamped = 0;
+      // Sin encabezado: se crea el que muestra la página (con el cursor dentro) y se le pone el logotipo antes de cerrarlo (un
+      // encabezado que se cierra vacío desaparece).
+      const create = async (page: number) => {
+        await wc.execute("insert.createHeader", { page });
+        await wc.execute("insert.picture", { data: await this.logoData(), width: 202, alt: WC_MARK });
+        await wc.execute("insert.closeHeader", {});
+        stamped++;
+      };
+      if (secs[0].headers?.default == null && secs[0].headers?.first == null) await create(0);
+      else if (secs[0].titlePage && secs[0].headers?.default == null && (info.pages || 1) > 1) await create(1);
+      // Los encabezados que usan las secciones (normal, primera página y pares): se le pone el logotipo arriba al que no lo tenga.
+      const ids = new Set<number>();
+      for (const sp of secs) for (const k of ["default", "first", "even"]) if (typeof sp.headers?.[k] === "number") ids.add(sp.headers[k]);
+      for (const part of ids) {
+        let para: any;
+        try { para = (await wc.request("document.paragraph", { path: [0], story: { part } }))?.paragraph; } catch { continue; }   // parte sin párrafos
+        if ((para?.objects || []).some((o: any) => o.type === "image" && o.alt === WC_MARK)) continue;
+        const empty = !(para?.text || "").replace(/\s/g, "") && !(para?.objects || []).length;
+        await wc.execute("caret.set", { pos: { story: { part }, path: [0], off: 0 } });
+        await wc.execute("insert.picture", { data: await this.logoData(), width: 202, alt: WC_MARK });
+        if (!empty) await wc.execute("text.newParagraph", {});   // lo que ya tenía el encabezado queda debajo del logotipo
+        await wc.execute("insert.closeHeader", {});
+        stamped++;
+      }
+      if (stamped) this.toast("ok", stamped > 1 ? `Logotipo de OpencriptG añadido a ${stamped} encabezados` : "Logotipo de OpencriptG añadido al encabezado");
+      return true;
+    } catch { return false; }
+    finally { this.stamping = false; }
+  }
+
   // Lo que WordCraft guarda o exporta llega aquí y queda en el laboratorio (codes/word/).
   async saveFromApp(name: string, bytes: ArrayBuffer, id?: any) {
     try {
@@ -71,22 +206,26 @@ class WordCraftStudio extends ToolDialog {
       this.toast("err", "No se pudo guardar: " + (e?.message || e));
     }
   }
-  // «Enviar» (cabecera): el documento tal como está ahora, con los cambios aunque no estén guardados, convertido a PDF por WordCraft.
+  // «Enviar» (cabecera): el documento tal como está ahora —con el logotipo comprobado justo antes—, convertido a PDF por WordCraft.
   async outboxCurrent() {
-    const w: any = this.frame?.contentWindow;
-    if (!this.ready || !w?.wordcraft?.execute) throw new Error("WordCraft todavía está cargando");
+    const wc = this.wc;
+    if (!this.ready || !wc?.execute) throw new Error("WordCraft todavía está cargando");
+    let list: any = null; try { list = await wc.execute("view.switchWindows", {}); } catch { list = null; }
+    if (!list?.documents?.some((d: any) => d.active)) throw new Error("No hay ningún documento abierto en WordCraft");
+    for (let i = 0; i < 20 && this.stamping; i++) await new Promise(r => setTimeout(r, 150));
+    if (!(await this.ensureLogo(false))) throw new Error("No se pudo comprobar el logotipo de OpencriptG en el documento");
     this.setState({ sending: true });
     const got = new Promise<{ name: string; bytes: ArrayBuffer } | null>(resolve => {
       this.capture = resolve;
       setTimeout(() => { if (this.capture === resolve) { this.capture = null; resolve(null); } }, 60000);
     });
     try {
-      const base0 = (this.state.doc || "Documento.docx").replace(/\.[^.]+$/, "") || "Documento";
-      try { await w.wordcraft.execute("file.exportPdf", { path: base0 + ".pdf" }); }   // en la web, path solo da nombre al PDF
+      const title = String(list.documents.find((d: any) => d.active)?.title || "Documento").replace(/\.[^.]+$/, "").replace(/[\\/:*?"<>|]+/g, " ").trim() || "Documento";
+      try { await wc.execute("file.exportPdf", { path: title + ".pdf" }); }   // en la web, path solo da nombre al PDF
       catch (e: any) { this.capture = null; throw new Error("WordCraft no pudo crear el PDF: " + (e?.message || e)); }
       const doc = await got;
       if (!doc) throw new Error("WordCraft no entregó el PDF del documento");
-      return { kind: "file", name: base0 + ".pdf", data: obB64Bytes(new Uint8Array(doc.bytes)), title: base0 };
+      return { kind: "file", name: title + ".pdf", data: obB64Bytes(new Uint8Array(doc.bytes)), title };
     } finally { this.setState({ sending: false }); }
   }
   async loadLib() {
@@ -95,9 +234,9 @@ class WordCraftStudio extends ToolDialog {
     try { const r = await api("/api/outbox", "POST", { action: "list" }); this.setState({ lib: (r.items || []).filter((f: any) => WC_EXTS.test(f.name)) }); }
     catch (e: any) { this.setState({ lib: [] }); this.toast("err", e?.message || "No se pudieron leer los resultados"); }
   }
-  // Un documento del laboratorio, leído por trozos (/api/outbox read), se abre en WordCraft
+  // Un documento del laboratorio, leído por trozos (/api/outbox read), se abre en WordCraft (en su propia ventana de la app;
+  // el vigilante le pone el logotipo si no lo tiene).
   async openFromLab(f: any) {
-    if (this.dirty && !window.confirm("El documento abierto tiene cambios sin guardar. ¿Abrir otro de todos modos?")) return;
     this.setState({ opening: f.path });
     try {
       const parts: Uint8Array[] = []; let off = 0, size = f.size;
@@ -109,37 +248,42 @@ class WordCraftStudio extends ToolDialog {
       const all = new Uint8Array(off); let p = 0; for (const u of parts) { all.set(u, p); p += u.length; }
       this.openInApp(f.name, all.buffer);
       this.setState({ opening: "", libOpen: false });
-      await this.ensureLogo();
     } catch (e: any) { this.setState({ opening: "" }); this.toast("err", e?.message || "No se pudo abrir"); }
   }
-  // Un documento abierto del laboratorio que no tiene encabezado recibe el logotipo de OpencriptG en uno nuevo (Insertar › Encabezado ›
-  // imagen), como la hoja de OpencriptG. Si ya trae encabezado (por ejemplo, porque se empezó en una hoja de OpencriptG) no se toca.
-  async ensureLogo() {
-    const w: any = this.frame?.contentWindow; const wc = w?.wordcraft;
-    if (!wc?.docInspect) return;
-    try {
-      let info: any = null;
-      for (let i = 0; i < 20; i++) {                         // el documento tarda un momento en abrirse dentro de la app
-        await new Promise(r => setTimeout(r, 250));
-        info = await wc.docInspect();
-        if (info?.properties && this.state.doc && (info.sections || []).length) break;
-      }
-      const sec = info?.sections?.[0]?.props;
-      if (!sec || sec.headers?.default != null || sec.headers?.first != null) return;
-      const png = await fetch(ocgUrl("/wordcraft-hoja/lockup.png"), { cache: "force-cache" }).then(r => r.arrayBuffer());
-      await wc.execute("insert.editHeader", { page: 0 });
-      await wc.execute("insert.picture", { data: obB64Bytes(new Uint8Array(png)), width: 202, alt: "OpencriptG" });
-      await wc.execute("insert.closeHeader", {});
-    } catch (e: any) { this.toast("err", "No se pudo poner el logotipo de OpencriptG: " + (e?.message || e)); }
-  }
   async download() { const l = this.state.last; if (!l) return; try { await revealSavedFile(l.path); } catch (e: any) { this.toast("err", e?.message || "No se pudo descargar"); } }
+  renderStage() {
+    const s = this.state;
+    let cover: any = null;
+    if (s.status === "download" || s.status === "starting") {
+      const pct = s.status === "starting" ? 100 : s.pct;
+      cover = h("div", { className: "wc-cover", role: "status", "aria-live": "polite" },
+        h("img", { className: "wc-cover-mark", src: ocgUrl(WC_LOGO), alt: "OpencriptG" }),
+        h("strong", null, s.status === "starting" ? "Abriendo WordCraft…" : wcLoaded ? "Descargando WordCraft…" : "Preparando WordCraft…"),
+        h("span", { className: "wc-bar", role: "progressbar", "aria-label": "Descarga de WordCraft", "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": pct }, h("i", { style: { width: Math.max(3, pct) + "%" } })),
+        h("small", null, s.status === "starting" ? "Arrancando el motor de documentos" : `${pct} % de unos 22 MB · solo la primera vez: después abre al momento`));
+    } else if (s.status === "nogpu" || s.status === "failed") {
+      cover = h("div", { className: "wc-cover wc-cover-err", role: "alert" },
+        h("span", { className: "wc-cover-ic" }, ic("info")),
+        h("strong", null, s.status === "nogpu" ? "Este navegador tiene apagados los gráficos acelerados" : "WordCraft no pudo arrancar en este navegador"),
+        h("p", null, "WordCraft dibuja las páginas con la tarjeta gráfica (WebGL2 o WebGPU). Para activarla:"),
+        h("ol", null,
+          h("li", null, h("b", null, "Chrome o Edge: "), "Configuración › Sistema › activa «Usar aceleración de gráficos cuando esté disponible» y reinicia el navegador."),
+          h("li", null, h("b", null, "Firefox: "), "Ajustes › General › Rendimiento › activa la aceleración por hardware."),
+          h("li", null, "Actualiza el navegador y el controlador de la tarjeta gráfica si sigue sin abrir.")),
+        s.error ? h("small", { className: "wc-cover-code" }, s.error) : null,
+        h("button", { className: "vs-btn vs-primary", onClick: () => void this.boot() }, ic("refresh", "small-icon"), "Reintentar"));
+    }
+    return h("div", { className: "pc-stage wc-stage" }, cover,
+      s.sending ? h("div", { className: "wc-sending", role: "status" }, h("span", { className: "vs-spin" }), "Creando el PDF del documento…") : null,
+      s.src ? h("iframe", { key: s.src, className: "pc-frame", title: "WordCraft", src: s.src, ref: (el: any) => { this.frame = el; }, allow: "clipboard-read; clipboard-write" }) : null);
+  }
   render() {
-    const s = this.state; const q = s.libQ.trim().toLowerCase();
+    const s = this.state; const q = s.libQ.trim().toLowerCase(); const on = s.status === "ready";
     const lib = (s.lib || []).filter((f: any) => !q || f.name.toLowerCase().includes(q) || (f.tool || "").toLowerCase().includes(q));
     const bar = h("div", { className: "pc-bar" },
-      h("button", { className: "vs-btn vs-primary", disabled: s.status !== "ready", onClick: () => void this.newSheet() }, ic("plus", "small-icon"), "Nueva hoja"),
+      h("button", { className: "vs-btn vs-primary", disabled: !on, onClick: () => void this.newSheet() }, ic("plus", "small-icon"), "Nueva hoja"),
       h("div", { className: "pc-lib-wrap" },
-        h("button", { className: "vs-btn", "aria-expanded": s.libOpen, disabled: s.status !== "ready", onClick: () => void this.loadLib() }, ic("folder", "small-icon"), "Abrir del laboratorio"),
+        h("button", { className: "vs-btn", "aria-expanded": s.libOpen, disabled: !on, onClick: () => void this.loadLib() }, ic("folder", "small-icon"), "Abrir del laboratorio"),
         s.libOpen ? h("div", { className: "pc-lib", role: "dialog", "aria-label": "Documentos del laboratorio" },
           h("div", { className: "vs-search" }, ic("search", "small-icon"), h("input", { autoFocus: true, value: s.libQ, placeholder: "Buscar documento por nombre o herramienta", "aria-label": "Buscar documento", onChange: (e: any) => this.setState({ libQ: e.target.value }) })),
           h("div", { className: "pc-lib-list", role: "listbox" },
@@ -148,16 +292,12 @@ class WordCraftStudio extends ToolDialog {
               : lib.slice(0, 100).map((f: any) => h("button", { key: f.path, role: "option", className: "ob-row", disabled: !!s.opening, onClick: () => void this.openFromLab(f) },
                   h("span", { className: "ob-ico" }, (f.name.split(".").pop() || "DOC").toUpperCase().slice(0, 4)), h("span", { className: "ob-t" }, h("strong", { className: "truncate" }, f.name), h("small", { className: "truncate" }, `${f.tool || "Laboratorio"} · ${obSize(f.size)}`)),
                   s.opening === f.path ? h("span", { className: "vs-spin" }) : null)))) : null),
-      s.doc ? h("span", { className: "wc-doc", title: s.doc }, h("img", { src: ocgUrl("/wordcraft-hoja/lockup.png"), alt: "", "aria-hidden": "true" }), h("span", { className: "truncate" }, s.doc)) : null,
-      h("span", { className: "pc-hint" }, ic("send", "small-icon"), "Cada hoja nueva lleva el logotipo de OpencriptG. ", h("b", null, "Enviar"), " la manda en PDF al buzón de la cuenta."),
+      s.doc ? h("span", { className: "wc-doc", title: `${s.doc}${s.docs > 1 ? ` · ${s.docs} documentos abiertos (Vista › Cambiar ventanas)` : ""}` },
+        h("img", { src: ocgUrl(WC_LOGO), alt: "", "aria-hidden": "true" }), h("span", { className: "truncate" }, s.doc), s.docs > 1 ? h("small", null, `+${s.docs - 1}`) : null) : null,
+      h("span", { className: "pc-hint" }, ic("check", "small-icon"), "El logotipo de OpencriptG va en el encabezado de todo documento, también en los de ", h("b", null, "Archivo › Nuevo"), ". ", h("b", null, "Enviar"), " lo manda en PDF."),
       s.last ? h("button", { className: "vs-btn", onClick: () => void this.download(), title: s.last.path }, ic("download", "small-icon"), OCG_WEB ? "Descargar " + s.last.name : "Mostrar " + s.last.name) : null);
-    const body = h("div", { className: "pc-wrap" }, bar,
-      h("div", { className: "pc-stage wc-stage" },
-        s.status === "loading" ? h("div", { className: "pc-loading", role: "status" }, h("span", { className: "vs-spin" }), "Cargando WordCraft… (la primera vez descarga unos 22 MB)") : null,
-        s.status === "failed" ? h("div", { className: "pc-loading wc-failed", role: "alert" }, ic("info"), "WordCraft necesita WebGPU o WebGL2 en este navegador.") : null,
-        s.sending ? h("div", { className: "wc-sending", role: "status" }, h("span", { className: "vs-spin" }), "Creando el PDF del documento…") : null,
-        h("iframe", { className: "pc-frame", title: "WordCraft", src: ocgUrl("/wordcraft/index.html?host=parent&control&author=OpencriptG"), ref: (el: any) => { this.frame = el; }, allow: "clipboard-read; clipboard-write" })));
-    const engines = h("div", { className: "eoc-engines" }, h("span", { className: "eoc-engine on" }, "WordCraft 0.18 · Rust → WebAssembly"), h("span", { className: "eoc-engine on" }, "Word (.docx), ODT, RTF, Markdown"), h("span", { className: "eoc-engine on" }, "Exporta a PDF"));
-    return this.shell({ cls: "pc-dialog wc-dialog", icon: "pen", tag: "DOC", title: "WordCraft", id: "wc-title", desc: "Escribe y edita documentos como en Word, con el logotipo de OpencriptG en cada hoja. La app original dentro de OpencriptG.", engines, body });
+    const engines = h("div", { className: "eoc-engines" }, h("span", { className: "eoc-engine on" }, "WordCraft 0.18 · Rust → WebAssembly"), h("span", { className: "eoc-engine on" }, "Word (.docx), ODT, RTF, Markdown"), h("span", { className: "eoc-engine on" }, "Exporta a PDF"),
+      s.status === "ready" ? h("span", { className: "eoc-engine on" }, this.backends[this.attempt] === "webgl" ? "Gráficos WebGL2" : "Gráficos WebGPU") : null);
+    return this.shell({ cls: "pc-dialog wc-dialog", icon: "pen", tag: "DOC", title: "WordCraft", id: "wc-title", desc: "Escribe y edita documentos como en Word, con el logotipo de OpencriptG en cada hoja. La app original dentro de OpencriptG.", engines, body: h("div", { className: "pc-wrap" }, bar, this.renderStage()) });
   }
 }

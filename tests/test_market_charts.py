@@ -52,6 +52,13 @@ def main():
         page.get_by_text('Histórico importado', exact=True).wait_for()
         page.get_by_role('button', name='1S', exact=True).click()
         page.get_by_text('Disponibles:', exact=False).wait_for()
+        for width in (1920, 1637, 1280, 1024, 980, 800, 640, 390, 320):
+            page.set_viewport_size({'width': width, 'height': 860})
+            bounds = page.locator('.hmarket').bounding_box()
+            assert bounds['width'] <= 801 and bounds['x'] >= 0 and bounds['x'] + bounds['width'] <= width + 1, (width, bounds)
+            if width >= 980:
+                assert bounds['x'] >= 134 and width - bounds['x'] - bounds['width'] >= 134, (width, bounds)
+            assert page.locator('html').evaluate('(x) => x.scrollWidth <= x.clientWidth'), f'horizontal overflow at {width}px'
         page.set_viewport_size({'width': 390, 'height': 860})
         page.get_by_label('Seleccionar instrumento').select_option('EURUSD')
         page.get_by_text('Datos de muestra', exact=True).wait_for()

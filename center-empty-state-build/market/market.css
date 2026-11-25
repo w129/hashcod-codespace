@@ -22,13 +22,17 @@
 .hmarket-header { padding: 13px 16px; border-bottom: 1px solid var(--market-border); }
 .hmarket-header h2 { margin: 0; font-size: 23px; letter-spacing: -.025em; }
 .hmarket-header p { margin: 4px 0 0; color: var(--market-muted); }
+.hmarket-brand, .hmarket-list-brand { display: flex; align-items: center; gap: 8px; }
+.hmarket-brand img, .hmarket-list-brand img { flex: none; }
+.hmarket-list-brand { margin-top: auto; padding: 8px 10px; border-top: 1px solid var(--market-border); color: var(--market-muted); font-size: 11px; }
+.hmarket-chart-mark { position: absolute; bottom: 29px; left: 8px; border-radius: 6px; opacity: .85; pointer-events: none; }
 .hmarket-grid { display: grid; min-width: 0; grid-template-columns: minmax(0, 1fr) minmax(164px, 26%); }
 .hmarket-main { padding: 12px 14px; min-width: 0; }
 .hmarket-instrument > div { display: grid; gap: 2px; min-width: 0; }
 .hmarket-instrument strong { font-size: 19px; letter-spacing: -.025em; overflow-wrap: anywhere; }
 .hmarket-instrument div > span, .hmarket-note { color: var(--market-muted); overflow-wrap: anywhere; }
 .hmarket-source { padding: 4px 8px; border-radius: 6px; font-size: 11px; background: #edf3fc; color: #173d6b; text-align: center; }
-.hmarket-source[data-demo='true'] { background: #fff4da; color: #744805; }
+.hmarket-source { max-width: 48%; overflow-wrap: anywhere; }
 .hmarket-tools, .hmarket-periods, .hmarket-metrics, .hmarket-note { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .hmarket-tools { margin-top: 14px; }
 .hmarket-control { min-width: 0; font: inherit; padding: 6px 10px; min-height: 36px; color: inherit; background: #fff; border: 1px solid var(--market-border); border-radius: 8px; }
@@ -49,7 +53,7 @@
 .hmarket-state { padding: 14px; margin: 0; color: var(--market-muted); }
 .hmarket-state[role='alert'] { color: #a42c3a; }
 .hmarket-note { margin-top: 8px; font-size: 11px; justify-content: space-between; }
-.hmarket-list { min-width: 0; border-left: 1px solid var(--market-border); background: #f7f9fc; border-bottom-right-radius: inherit; }
+.hmarket-list { display: flex; flex-direction: column; min-width: 0; border-left: 1px solid var(--market-border); background: #f7f9fc; border-bottom-right-radius: inherit; }
 .hmarket-list-tools { display: grid; gap: 6px; padding: 10px; border-bottom: 1px solid var(--market-border); }
 .hmarket-list ul { max-height: var(--market-chart-height); overflow: auto; margin: 0; padding: 0; list-style: none; }
 .hmarket-list li button { width: 100%; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 8px 10px; border: 0; border-bottom: 1px solid var(--market-border); background: transparent; color: inherit; font: inherit; }

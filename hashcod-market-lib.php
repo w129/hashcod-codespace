@@ -4,26 +4,12 @@ declare(strict_types=1);
 const HASHCOD_MARKET_INTERVALS = ['1h' => 3600, '4h' => 14400, '1d' => 86400, '1w' => 604800];
 const HASHCOD_MARKET_MAX_BARS = 2000;
 const HASHCOD_MARKET_MAX_INSTRUMENTS = 250;
-const HASHCOD_MARKET_CATALOG_NS = 'market-catalog';
-const HASHCOD_MARKET_SERIES_NS = 'market-candles';
-const HASHCOD_MARKET_DEMO_CUTOFF = 1767571200; // 2026-01-05 00:00 UTC (fixed, so examples never masquerade as live quotes).
-const HASHCOD_MARKET_DEMOS = [
-    'EURUSD' => ['Euro / dólar estadounidense', 'forex', 1.08],
-    'GBPUSD' => ['Libra esterlina / dólar estadounidense', 'forex', 1.27],
-    'USDJPY' => ['Dólar estadounidense / yen japonés', 'forex', 150.00],
-    'SPX' => ['S&P 500', 'index', 5950.00],
-    'NDX' => ['Nasdaq 100', 'index', 21200.00],
-    'DJI' => ['Dow Jones Industrial Average', 'index', 42500.00],
-    'AAPL' => ['Apple', 'stock', 235.00],
-    'MSFT' => ['Microsoft', 'stock', 430.00],
-    'NVDA' => ['NVIDIA', 'stock', 137.00],
-    'BTCUSD' => ['Bitcoin / dólar estadounidense', 'crypto', 95000.00],
-    'ETHUSD' => ['Ethereum / dólar estadounidense', 'crypto', 3300.00],
-    'XAUUSD' => ['Oro / dólar estadounidense', 'commodity', 2650.00],
-    'USOIL' => ['Petróleo WTI', 'commodity', 73.00],
-];
+// Separate storage from pre-release synthetic examples. Existing records are not modified.
+const HASHCOD_MARKET_CATALOG_NS = 'market-real-catalog';
+const HASHCOD_MARKET_SERIES_NS = 'market-real-candles';
 
 final class HashcodMarketInputError extends RuntimeException {}
+require_once __DIR__ . '/hashcod-market-recipe.php';
 
 function hashcodMarketSymbol(mixed $value): string {
     $symbol = is_string($value) ? strtoupper(trim($value)) : '';
@@ -43,17 +29,21 @@ function hashcodMarketInterval(mixed $value): string {
 function hashcodMarketNormalizeInstrument(array $data): array {
     $symbol = hashcodMarketSymbol($data['symbol'] ?? null);
     $name = is_string($data['name'] ?? null) ? trim($data['name']) : '';
+    $provider = is_string($data['provider'] ?? null) ? trim($data['provider']) : '';
     $kind = $data['kind'] ?? null;
-    $source = $data['source'] ?? null;
+    $source = $data['source'] ?? 'import';
     $active = $data['active'] ?? null;
     if (strlen($name) > 320 || preg_match('/^[^\p{C}]{1,80}$/uD', $name) !== 1) {
         throw new HashcodMarketInputError('Introduce un nombre de hasta 80 caracteres.', 422);
     }
+    if (strlen($provider) > 320 || preg_match('/^[^\p{C}]{1,80}$/uD', $provider) !== 1) {
+        throw new HashcodMarketInputError('Identifica la fuente original de los datos con un nombre de hasta 80 caracteres.', 422);
+    }
     if (!in_array($kind, ['forex', 'index', 'stock', 'crypto', 'commodity'], true)
-        || !in_array($source, ['demo', 'import'], true) || !is_bool($active)) {
+        || $source !== 'import' || !is_bool($active)) {
         throw new HashcodMarketInputError('Selecciona una categoría, una fuente y un estado válidos.', 422);
     }
-    return ['symbol'=>$symbol, 'name'=>$name, 'kind'=>$kind, 'source'=>$source, 'active'=>$active, 'updatedAt'=>time()];
+    return ['symbol'=>$symbol, 'name'=>$name, 'provider'=>$provider, 'kind'=>$kind, 'source'=>$source, 'active'=>$active, 'updatedAt'=>time()];
 }
 
 function hashcodMarketPrice(mixed $value, bool $volume = false): ?float {
@@ -111,14 +101,14 @@ function hashcodMarketDecode(?string $value): array {
     return $decoded;
 }
 
+function hashcodMarketInstrumentView(array $record): array {
+    $record['hasRecipe'] = isset($record['recipe']);
+    unset($record['recipe']);
+    return $record;
+}
+
 function hashcodMarketCatalog(bool $admin): array {
-    $catalog = [];
-    foreach (HASHCOD_MARKET_DEMOS as $symbol => [$name, $kind]) {
-        $catalog[$symbol] = ['symbol'=>$symbol, 'name'=>$name, 'kind'=>$kind, 'source'=>'demo', 'active'=>true];
-    }
-    if (sharedKvEnabled()) {
-        $catalog = array_replace($catalog, hashcodMarketDecode(sharedKvGet(HASHCOD_MARKET_CATALOG_NS, 'instruments')));
-    }
+    $catalog = sharedKvEnabled() ? hashcodMarketDecode(sharedKvGet(HASHCOD_MARKET_CATALOG_NS, 'instruments')) : [];
     return $admin ? $catalog : array_filter($catalog, static fn (array $instrument): bool => $instrument['active'] === true);
 }
 
@@ -126,28 +116,42 @@ function hashcodMarketRequireWritable(): void {
     if (!sharedKvEnabled()) throw new HashcodMarketInputError('El almacenamiento del mercado no está configurado.', 503);
 }
 
-function hashcodMarketSave(array $instrument): void {
+function hashcodMarketSave(array $instrument, mixed $recipe = null): array {
     hashcodMarketRequireWritable();
-    sharedKvUpdate(HASHCOD_MARKET_CATALOG_NS, 'instruments', static function (?string $current) use ($instrument): array {
-        $overrides = hashcodMarketDecode($current);
+    if ($recipe !== null && $recipe !== '') HashcodMarketRecipe::compile($recipe);
+    $saved = null;
+    sharedKvUpdate(HASHCOD_MARKET_CATALOG_NS, 'instruments', static function (?string $current) use ($instrument, $recipe, &$saved): array {
+        $catalog = hashcodMarketDecode($current);
         $symbol = $instrument['symbol'];
-        $total = count($overrides + HASHCOD_MARKET_DEMOS);
-        if (!isset($overrides[$symbol]) && !isset(HASHCOD_MARKET_DEMOS[$symbol]) && $total >= HASHCOD_MARKET_MAX_INSTRUMENTS) {
+        if (!isset($catalog[$symbol]) && count($catalog) >= HASHCOD_MARKET_MAX_INSTRUMENTS) {
             throw new HashcodMarketInputError('Se alcanzó el límite de instrumentos del catálogo.', 409);
         }
-        $overrides[$symbol] = $instrument;
-        return ['write', json_encode($overrides, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE)];
+        $previousRecipe = $catalog[$symbol]['recipe'] ?? null;
+        $currentRecipe = ($recipe === null || $recipe === '') ? $previousRecipe : $recipe;
+        if ($instrument['kind'] === 'index' && $currentRecipe === null) {
+            throw new HashcodMarketInputError('Para crear un índice, adjunta su filtro .py.', 422);
+        }
+        $record = $instrument;
+        if ($currentRecipe !== null) $record['recipe'] = $currentRecipe;
+        $catalog[$symbol] = $record;
+        $saved = hashcodMarketInstrumentView($record);
+        return ['write', json_encode($catalog, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE)];
     }, true);
+    if ($saved === null) throw new RuntimeException('market_catalog_write_failed');
+    return $saved;
+}
+
+function hashcodMarketSeriesPrefix(array $instrument): string {
+    // A provider change never relabels candles already stored for another provider.
+    return $instrument['symbol'] . '|' . hash('sha256', $instrument['provider']) . '|';
 }
 
 function hashcodMarketImport(string $symbol, string $interval, array $candles): int {
     hashcodMarketRequireWritable();
     $instrument = hashcodMarketCatalog(true)[$symbol] ?? null;
     if ($instrument === null) throw new HashcodMarketInputError('No se encontró el instrumento.', 404);
-    if ($instrument['source'] !== 'import') throw new HashcodMarketInputError('Selecciona la fuente Importación para este instrumento.', 409);
-
     $count = 0;
-    sharedKvUpdate(HASHCOD_MARKET_SERIES_NS, $symbol . '|' . $interval, static function (?string $current) use ($candles, &$count): array {
+    sharedKvUpdate(HASHCOD_MARKET_SERIES_NS, hashcodMarketSeriesPrefix($instrument) . $interval, static function (?string $current) use ($candles, &$count): array {
         // Calibrain upserts timestamped bars and bounds series length. Serialize corrections per instrument and interval.
         $indexed = array_column(hashcodMarketDecode($current), null, 'time');
         foreach ($candles as $bar) $indexed[$bar['time']] = $bar;
@@ -161,52 +165,18 @@ function hashcodMarketImport(string $symbol, string $interval, array $candles): 
 
 function hashcodMarketHistory(array $instrument, string $interval): array {
     $seconds = HASHCOD_MARKET_INTERVALS[hashcodMarketInterval($interval)];
-    $symbol = $instrument['symbol'];
-    if ($instrument['source'] === 'demo') {
-        $candles = hashcodMarketDemoSeries($instrument, $interval);
-        $availableIntervals = array_keys(HASHCOD_MARKET_INTERVALS);
-    } else {
-        $prefix = $symbol . '|';
-        $keys = sharedKvList(HASHCOD_MARKET_SERIES_NS, $prefix, count(HASHCOD_MARKET_INTERVALS));
-        $availableIntervals = array_values(array_filter(array_keys(HASHCOD_MARKET_INTERVALS),
-            static fn (string $id): bool => in_array($prefix . $id, $keys, true)));
-        $candles = hashcodMarketDecode(sharedKvGet(HASHCOD_MARKET_SERIES_NS, $prefix . $interval));
+    $prefix = hashcodMarketSeriesPrefix($instrument);
+    $keys = sharedKvList(HASHCOD_MARKET_SERIES_NS, $prefix, count(HASHCOD_MARKET_INTERVALS));
+    $availableIntervals = array_values(array_filter(array_keys(HASHCOD_MARKET_INTERVALS),
+        static fn (string $id): bool => in_array($prefix . $id, $keys, true)));
+    $candles = hashcodMarketDecode(sharedKvGet(HASHCOD_MARKET_SERIES_NS, $prefix . $interval));
+    if (isset($instrument['recipe'])) {
+        // Re-evaluate from the unchanged provider observations so catalog edits are consistent across all intervals.
+        $filter = HashcodMarketRecipe::compile($instrument['recipe']);
+        $candles = array_values(array_filter($candles, static fn (array $bar): bool => HashcodMarketRecipe::keeps($filter, $bar)));
     }
     $last = $candles ? $candles[count($candles) - 1] : null;
     $asOf = $last === null ? null : $last['time'] + $seconds;
+    $instrument = hashcodMarketInstrumentView($instrument);
     return compact('instrument', 'candles', 'interval', 'asOf', 'availableIntervals');
-}
-
-function hashcodMarketDemoClose(float $base, int $seed, int $hour): float {
-    $noise = (crc32($seed . '|' . $hour) % 1001) / 1000.0 - 0.5;
-    $trend = 0.06 * sin($hour / 1500 + $seed) + 0.03 * cos($hour / 360 + $seed / 17);
-    return round($base * (1 + $trend + 0.012 * sin($hour / 75) + 0.005 * $noise), 6);
-}
-
-function hashcodMarketDemoSeries(array $instrument, string $interval): array {
-    $hours = intdiv(HASHCOD_MARKET_INTERVALS[$interval], 3600);
-    $count = $interval === '1w' ? 52 : 180;
-    $symbol = $instrument['symbol'];
-    $seed = crc32($symbol);
-    $base = HASHCOD_MARKET_DEMOS[$symbol][2] ?? (80.0 + $seed % 500);
-    $hour = -$hours * $count;
-    $close = hashcodMarketDemoClose($base, $seed, $hour);
-    $series = [];
-    for ($i = 0; $i < $count; $i++) {
-        $time = HASHCOD_MARKET_DEMO_CUTOFF + $hour * 3600;
-        $open = $high = $low = $close;
-        $volume = 0;
-        for ($h = 0; $h < $hours; $h++, $hour++) {
-            $previous = $close;
-            $close = hashcodMarketDemoClose($base, $seed, $hour + 1);
-            $wick = $base * (0.0004 + (crc32($hour . ':' . $seed) % 1000) / 650000);
-            $high = max($high, max($previous, $close) + $wick);
-            $low = min($low, min($previous, $close) - $wick);
-            $volume += 250 + (crc32($seed . '-' . $hour) % 3500);
-        }
-        $bar = ['time'=>$time, 'open'=>$open, 'high'=>round($high, 6), 'low'=>round($low, 6), 'close'=>$close];
-        if (in_array($instrument['kind'], ['stock', 'crypto'], true)) $bar['volume'] = $volume;
-        $series[] = $bar;
-    }
-    return $series;
 }

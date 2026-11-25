@@ -38,6 +38,12 @@ export const PLAN_PRICES = Object.freeze({ monthly: 20, yearly: 192 });
 // mirrored here only for display; the real count always comes from the server.
 export const RAAS_RATE = 0.67;
 
+// Black Friday: −50 % en Hashcod Pro (mensual, anual y RaaS) desde ya hasta el final del Cyber Monday, lunes 30 de noviembre
+// de 2026 a las 23:59 en República Dominicana (UTC−4). Después desaparece sola. Los descuentos de socios se aplican sobre el
+// precio ya rebajado (no se suman a este).
+export const PROMO = Object.freeze({ id: 'black-friday-2026', label: 'Black Friday', rate: 0.5, endsAt: Date.parse('2026-12-01T04:00:00Z'), until: 'lunes 30 de noviembre' });
+export function activePromo(now = Date.now()) { return now < PROMO.endsAt ? PROMO : null; }
+
 export function formatUsd(value, decimals = 0) {
   return 'US$' + Number(value).toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
 }
@@ -93,13 +99,16 @@ function partnerLine(partner, value) {
  * @param raas {Object|null} the server's current-month RaaS summary ({month, rate, items, totalClicks, totalUsd}) when the RaaS tab is
  *   selected, or null otherwise. RaaS is usage billing, not a subscription: affiliate discounts don't apply to it.
  */
-export function checkoutOrder({ yearly = false, raas = null, rd = true, cedula = '', fiscal = false, reference = '', partners = {}, verification = null } = {}) {
+export function checkoutOrder({ yearly = false, raas = null, rd = true, cedula = '', fiscal = false, reference = '', partners = {}, verification = null, now = Date.now() } = {}) {
   const identity = formatCedula(cedula);
   const plan = raas ? raas.totalUsd : (yearly ? PLAN_PRICES.yearly : PLAN_PRICES.monthly);
   const active = raas ? [] : AFFILIATE_PARTNERS.filter(p => partners[p.key] && partnerDiscount(p, partners[p.key]) > 0);
   const discountRate = active.reduce((sum, p) => sum + partnerDiscount(p, partners[p.key]), 0);
-  const total = discountRate > 0 ? Math.round(plan * (1 - discountRate) * 100) / 100 : plan;
+  const promo = activePromo(now);
+  const promoted = promo ? Math.round(plan * (1 - promo.rate) * 100) / 100 : plan;
+  const total = discountRate > 0 ? Math.round(promoted * (1 - discountRate) * 100) / 100 : promoted;
   const planAmount = formatUsd(plan, 2), amount = formatUsd(total, 2);
+  const promoLines = promo ? [`${promo.label}: −${promo.rate * 100}% (hasta el ${promo.until})`] : [];
   const digits = identity.replace(/\D/g, '');
   // Válida si cumple el dígito verificador o si la DGII la tiene inscrita (cédulas antiguas que no lo cumplen).
   const verified = verification && verification.cedula === identity ? verification : null;
@@ -111,6 +120,7 @@ export function checkoutOrder({ yearly = false, raas = null, rd = true, cedula =
     `Tarifa: ${formatUsd(raas.rate, 2)} por acción`,
     ...raas.items.map(i => `${i.label}: ${i.count} × ${formatUsd(raas.rate, 2)} = ${formatUsd(i.usd, 2)}`),
     `Total de acciones: ${raas.totalClicks}`,
+    ...promoLines,
     `Total: ${amount}`,
     `País de facturación: ${rd ? 'República Dominicana' : 'Otro país'}`,
     ...(rd && identity ? [`Cédula: ${identity}`, ...verificationLine(verified)] : []),
@@ -122,6 +132,7 @@ export function checkoutOrder({ yearly = false, raas = null, rd = true, cedula =
     `Período: ${yearly ? '1 año' : '1 mes'}`,
     ...(yearly ? ['Descuento anual: 20%'] : []),
     `Suscripción: ${planAmount}`,
+    ...promoLines,
     'Primera tokenización: incluida',
     ...active.map(p => partnerLine(p, partners[p.key])),
     `Total: ${amount}`,
@@ -131,7 +142,7 @@ export function checkoutOrder({ yearly = false, raas = null, rd = true, cedula =
     ...(reference ? [`Referencia de activación: ${reference}`] : []),
   ].join('\n');
   return {
-    amount, planAmount, total, valid,
+    amount, planAmount, total, valid, promo,
     partners: Object.fromEntries(active.map(p => [p.key, partners[p.key]])),
     raasItems: raas ? raas.items : [],
     href: valid ? `https://wa.me/18294721257?text=${encodeURIComponent(message)}` : undefined,

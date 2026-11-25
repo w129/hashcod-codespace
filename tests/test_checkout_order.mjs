@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { AFFILIATE_PARTNERS, checkoutOrder, parseOrderMessage, partnerDiscount } from '../center-empty-state-build/checkout-data.js';
+const realNow = Date.now; Date.now = () => Date.parse('2027-01-15T12:00:00Z');   // precios normales (sin Black Friday)
 const RAILWAY = AFFILIATE_PARTNERS.find(p => p.key === 'railway'), MONDAY = AFFILIATE_PARTNERS.find(p => p.key === 'monday'), ELEVENLABS = AFFILIATE_PARTNERS.find(p => p.key === 'elevenlabs'), HIGGSFIELD = AFFILIATE_PARTNERS.find(p => p.key === 'higgsfield');
 const ELEVENLABS_PRO = ELEVENLABS.plans.find(p => p.key === 'pro');
 
@@ -108,3 +109,21 @@ const notFound = checkoutOrder({ cedula: '00112345673', verification: { valid: t
 assert.ok(decodeURIComponent(notFound.href).includes('no inscrita como contribuyente'));
 assert.ok(!decodeURIComponent(notFound.href).includes('Ana'), 'el nombre nunca va en el mensaje');
 console.log('Cédula dominicana: verificación correcta.');
+
+// Black Friday: −50 % hasta el final del lunes 30 de noviembre de 2026 (hora de RD); luego, precios normales.
+import { activePromo, PROMO } from '../center-empty-state-build/checkout-data.js';
+const during = Date.parse('2026-11-27T15:00:00Z'), lastMinute = Date.parse('2026-12-01T03:59:00Z'), after = PROMO.endsAt;
+const ref = '11111111-2222-3333-4444-555555555555';
+assert.ok(activePromo(during) && activePromo(lastMinute), 'activa durante el Black Friday y hasta las 23:59 del lunes en RD');
+assert.equal(activePromo(after), null, 'termina sola el 1 de diciembre a las 00:00 en RD');
+assert.equal(checkoutOrder({ rd: false, reference: ref, now: during }).total, 10, 'mensual: US$20 → US$10');
+assert.equal(checkoutOrder({ rd: false, reference: ref, yearly: true, now: during }).total, 96, 'anual: US$192 → US$96');
+assert.equal(checkoutOrder({ rd: false, reference: ref, now: after }).total, 20, 'después vuelve a US$20');
+const bfRailway = checkoutOrder({ rd: false, reference: ref, partners: { railway: true }, now: during });
+assert.equal(bfRailway.total, 8.5, 'el descuento de socio se aplica sobre el precio rebajado: 20 × 0,5 × 0,85');
+const bfMsg = decodeURIComponent(checkoutOrder({ rd: false, reference: ref, now: during }).href);
+assert.ok(bfMsg.includes('Black Friday: −50% (hasta el lunes 30 de noviembre)') && bfMsg.includes('Total: US$10.00'), 'el pedido de WhatsApp indica la promoción y el total rebajado');
+const raasBf = checkoutOrder({ rd: false, reference: ref, now: during, raas: { month: '2026-11', rate: 0.67, items: [{ key: 'x', label: 'X', count: 10, usd: 6.7 }], totalClicks: 10, totalUsd: 6.7 } });
+assert.equal(raasBf.total, 3.35, 'RaaS: también −50 %');
+Date.now = realNow;
+console.log('Black Friday: −50 % correcto.');

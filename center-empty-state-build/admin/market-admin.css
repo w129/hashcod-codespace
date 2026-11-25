@@ -153,3 +153,6 @@
 .hm-preview-empty { position:absolute; inset:0; display:grid; place-content:center; justify-items:center; gap:8px; padding:16px; text-align:center; font-size:13px; color:#525252; }
 @container admin-market (max-width:420px) { .hm-preview-chart { --market-chart-height:220px; } .hm-template-grid { grid-template-columns:1fr; } }
 @media(prefers-reduced-motion:reduce) { .hm-template { transition:none; } }
+.hm-feed { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px; padding:12px; border:1px solid var(--hm-line); border-radius:12px; background:#fafafa; }
+.hm-asset-empty { display:grid; gap:4px; padding:12px; border:1px dashed #d4d4d4; border-radius:10px; font-size:13px; line-height:1.5; }
+.hm-asset-empty span { color:#525252; }

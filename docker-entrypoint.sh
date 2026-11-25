@@ -199,6 +199,24 @@ if [ "${HASHCOD_SKIP_PHP_ROUTER:-0}" != "1" ] && [ -f /var/www/html/router.php ]
   fi
 fi
 
+# Conector de proveedores del Mercado (scripts/market-provider.php, docs/HASHCOD_MARKET.md): cotizaciones reales de
+# Coinbase Exchange en tiempo real para los índices conectados, y mantiene arrancados y guardados los índices Python.
+# Necesita el ejecutor aislado (arriba) y el almacenamiento compartido; si falta, espera y lo vuelve a intentar.
+if [ -f /var/www/html/scripts/market-provider.php ] && [ -f /opt/hashcod-market-jail/opt/runner/serve.py ] && [ "${HASHCOD_MARKET_PROVIDER:-1}" != "0" ]; then
+  (
+    sleep 5
+    while true; do
+      if [ "$(id -u)" = "0" ]; then
+        gosu l8user php /var/www/html/scripts/market-provider.php
+      else
+        php /var/www/html/scripts/market-provider.php
+      fi
+      sleep 5
+    done
+  ) >/tmp/l8-market-provider.log 2>&1 &
+  echo "[l8] market provider connector pid=$!"
+fi
+
 if [ -n "${HASHCOD_MINIRED_DATABASE_URL:-}" ]; then
   touch /tmp/l8-minired.log
   chmod 666 /tmp/l8-minired.log

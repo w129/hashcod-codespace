@@ -1,0 +1,5 @@
+WordCraft 0.18.1 (github.com/storytold/wordcraft, MIT OR Apache-2.0), versión web oficial de la release v0.18.1:
+  https://github.com/storytold/wordcraft/releases/download/v0.18.1/wordcraft-web-0.18.1.zip
+  SHA-256 3daa7c2d1f209a7eeb2527fcefa3fe31e875848fb1970d68f54edae55fe0bc9f
+Sin cambios en la app. Solo: el <script> en línea de index.html pasa a inline-0.js (CSP sin 'unsafe-inline') y el motor .wasm
+se guarda comprimido (.wasm.gz; OpencriptG lo sirve con Content-Encoding: gzip). Los avisos de licencia van en esta carpeta.

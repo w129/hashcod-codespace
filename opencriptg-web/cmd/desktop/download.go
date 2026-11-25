@@ -35,7 +35,7 @@ func (a *api) vaultFile(rel string) (string, error) {
 	}
 	// Se normaliza ANTES de comprobar el prefijo: "vault/../x" no debe pasar.
 	rel = filepath.ToSlash(filepath.Clean(filepath.FromSlash(strings.ReplaceAll(rel, "\\", "/"))))
-	if !strings.HasPrefix(rel, "vault/") && !strings.HasPrefix(rel, "codes/eoc/") && !strings.HasPrefix(rel, "codes/dvc/") && !strings.HasPrefix(rel, "codes/cev/") && !strings.HasPrefix(rel, "codes/pullinyec/") && !strings.HasPrefix(rel, "codes/iad/") && !strings.HasPrefix(rel, "codes/vb/") && !strings.HasPrefix(rel, "codes/batch/") && !strings.HasPrefix(rel, "codes/cipherline/") && !strings.HasPrefix(rel, "codes/labels/") && !strings.HasPrefix(rel, "codes/markdown/") && !strings.HasPrefix(rel, "codes/hojas/") && !strings.HasPrefix(rel, "codes/reuniones/") && !strings.HasPrefix(rel, "codes/convertidos/") && !strings.HasPrefix(rel, "codes/pdf/") && !strings.HasPrefix(rel, "cev/") {
+	if !strings.HasPrefix(rel, "vault/") && !strings.HasPrefix(rel, "codes/eoc/") && !strings.HasPrefix(rel, "codes/dvc/") && !strings.HasPrefix(rel, "codes/cev/") && !strings.HasPrefix(rel, "codes/pullinyec/") && !strings.HasPrefix(rel, "codes/iad/") && !strings.HasPrefix(rel, "codes/vb/") && !strings.HasPrefix(rel, "codes/batch/") && !strings.HasPrefix(rel, "codes/cipherline/") && !strings.HasPrefix(rel, "codes/labels/") && !strings.HasPrefix(rel, "codes/markdown/") && !strings.HasPrefix(rel, "codes/hojas/") && !strings.HasPrefix(rel, "codes/reuniones/") && !strings.HasPrefix(rel, "codes/convertidos/") && !strings.HasPrefix(rel, "codes/pdf/") && !strings.HasPrefix(rel, "codes/word/") && !strings.HasPrefix(rel, "cev/") {
 		return "", os.ErrPermission
 	}
 	abs, err := a.core.SafePath(rel)

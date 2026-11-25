@@ -22,7 +22,7 @@ const outboxChunk = 4 << 20 // lo mismo que guarda la plataforma por trozo
 
 // carpeta de resultados → herramienta que los crea
 var outboxRoots = []struct{ dir, tool string }{
-	{"codes/cipherline", "CipherLine"}, {"codes/pdf", "PdfCraft"}, {"codes/labels", "Etiquetas"}, {"codes/markdown", "Documentos"}, {"codes/hojas", "Registros"},
+	{"codes/cipherline", "CipherLine"}, {"codes/pdf", "PdfCraft"}, {"codes/word", "WordCraft"}, {"codes/labels", "Etiquetas"}, {"codes/markdown", "Documentos"}, {"codes/hojas", "Registros"},
 	{"codes/reuniones", "Reuniones"}, {"codes/convertidos", "Convertidor"}, {"codes/eoc", "EOC"}, {"codes/dvc", "DVC"}, {"codes/cev", "CEV"},
 	{"cev", "CEV"}, {"codes/iad", "In Attack Done"}, {"codes/vb", "Vertical breakdown"}, {"codes/pullinyec", "Pull inyec"},
 	{"codes/batch", "Generador por lotes"}, {"codes/names", "Archivo · nombres"}, {"vault", "Archivo · bóveda"},

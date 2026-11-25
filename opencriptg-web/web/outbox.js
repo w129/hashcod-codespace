@@ -15,7 +15,7 @@ function ocgNoteOutput(p) {
     ocgOutputs = [{ path, at: Date.now() }, ...ocgOutputs.filter(o => o.path !== path)].slice(0, 30);
 }
 // pestaña de la herramienta → nombre de la herramienta en /api/outbox (para filtrar y proponer su último resultado)
-const OB_TAG_TOOL = { CONV: "Convertidor", MD: "Documentos", LBL: "Etiquetas", SCAN: "Etiquetas", REC: "Reuniones", XLS: "Registros", LOTE: "Generador por lotes", NOTAS: "Exportado", HIST: "Exportado", QR: "Exportado", DB: "Exportado" };
+const OB_TAG_TOOL = { DOC: "WordCraft", CONV: "Convertidor", MD: "Documentos", LBL: "Etiquetas", SCAN: "Etiquetas", REC: "Reuniones", XLS: "Registros", LOTE: "Generador por lotes", NOTAS: "Exportado", HIST: "Exportado", QR: "Exportado", DB: "Exportado" };
 function obSize(n) { return n < 1024 ? n + " B" : n < 1048576 ? (n / 1024).toFixed(n < 10240 ? 1 : 0) + " KB" : (n / 1048576).toFixed(1) + " MB"; }
 function obB64Bytes(b) { let s = ""; for (let i = 0; i < b.length; i += 0x8000)
     s += String.fromCharCode.apply(null, Array.from(b.subarray(i, i + 0x8000))); return btoa(s); }

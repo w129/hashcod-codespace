@@ -9,7 +9,7 @@ import './market-admin.css';
 const ENDPOINT = '/api/admin/market';
 const KINDS = { forex: 'Divisas', index: 'Índices', stock: 'Acciones', crypto: 'Cripto', commodity: 'Materias primas' };
 const INTERVALS = { '1s': '1 segundo', '1h': '1 hora', '4h': '4 horas', '1d': '1 día', '1w': '1 semana' };
-const EMPTY = { symbol: '', name: '', kind: 'index', provider: '', active: false, recipeMode: 'runner' };
+const EMPTY = { symbol: '', name: '', kind: 'index', provider: '', active: false, recipeMode: 'runner', runnerMode: 'demo' };
 const SYMBOL = /^[A-Z0-9][A-Z0-9._:-]{0,23}$/;
 
 async function marketResult(response) {
@@ -81,7 +81,7 @@ function InstrumentList({ instruments, selected, onPick, busy }) {
       {matches.map(item => <li key={item.symbol}>
         <button type="button" className="hmarket-admin-row" onClick={() => onPick(item)} disabled={busy} aria-current={item.symbol === selected ? 'true' : undefined}>
           <span className="hmarket-admin-row-main"><strong>{item.symbol}</strong><span>{item.name}</span></span>
-          <span className="hmarket-admin-row-meta"><span>{KINDS[item.kind] || item.kind} · {item.provider}</span>
+          <span className="hmarket-admin-row-meta"><span>{KINDS[item.kind] || item.kind} · {item.synthetic ? 'Sintético · demo' : item.provider}</span>
             <span className={`hadm-tag${item.active ? ' hadm-tag--live' : ''}`}>{item.active ? 'Visible' : 'Oculto'}</span>
           </span>
         </button>
@@ -107,8 +107,10 @@ function InstrumentEditor({ draft, selected, busy, writable, onChange, onSave, e
         </div>
         {draft.kind === 'index' && <>
           <label className="hadm-field"><span>Tipo de algoritmo</span><select name="recipeMode" value={draft.recipeMode || 'filter'} onChange={change}><option value="runner">Python continuo (integrado)</option><option value="filter">Filtro de velas existentes (keep)</option></select></label>
+          {draft.recipeMode === 'runner' && <label className="hadm-field"><span>Origen de precios</span><select name="runnerMode" value={draft.runnerMode || 'live'} onChange={change}><option value="demo">Autónomo · índice sintético (demostración)</option><option value="live">Cotizaciones reales · proveedor externo</option></select></label>}
+          {draft.recipeMode === 'runner' && draft.runnerMode === 'demo' && <p className="hadm-note" role="note">El archivo genera valores sintéticos para demostración. No son operaciones reales ni precios para operar con dinero real.</p>}
           <AlgorithmUpload key={draft.recipeMode} hasRecipe={draft.hasRecipe} required={!draft.hasRecipe || Boolean(selected && (draft.recipeMode || 'filter') !== (draft.savedRecipeMode || 'filter'))} disabled={busy || !writable}/>
-          <p className="hadm-note">{draft.hasRecipe ? 'Regla cargada. Selecciona otro archivo para reemplazarla. ' : ''}{draft.recipeMode === 'runner' ? 'El archivo se ejecuta automáticamente en modo live. No requiere configurar un runner externo. Las velas se forman con operaciones reales recibidas.' : 'La función keep selecciona velas reales sin modificar sus precios.'}</p>
+          <p className="hadm-note">{draft.hasRecipe ? 'Regla cargada. Selecciona otro archivo para reemplazarla. ' : ''}{draft.recipeMode === 'runner' ? (draft.runnerMode === 'demo' ? 'El algoritmo genera sus propias velas sin proveedor externo.' : 'Las velas se forman con operaciones reales recibidas del proveedor.') : 'La función keep selecciona velas reales sin modificar sus precios.'}</p>
           {draft.recipeMode !== 'runner' && <details><summary>Ejemplo de regla</summary><pre className="hmarket-recipe-example">{'def keep(time, open, high, low, close, volume):\n    return close > 0'}</pre></details>}
         </>}
         <div className="hm-publish"><div><strong id="hm-publish-label">Publicar instrumento</strong><span>Mostrar en las cuentas</span></div><Switch.Root className="hm-switch" checked={draft.active} disabled={busy || !writable} aria-labelledby="hm-publish-label" onCheckedChange={active => onChange(previous => ({...previous, active}))}><Switch.Thumb className="hm-switch-thumb"/></Switch.Root></div>
@@ -125,7 +127,7 @@ function HistoryEditor({ instrument, busy, writable, onImport }) {
   const [error, setError] = useState('');
   const [reading, setReading] = useState(false);
   const fileRef = useRef(0);
-  const custom = instrument?.source === 'import';
+  const custom = instrument?.source === 'import' && !instrument?.synthetic;
 
   async function chooseFile(event) {
     const file = event.target.files?.[0];
@@ -157,7 +159,7 @@ function HistoryEditor({ instrument, busy, writable, onImport }) {
 
   return <section className="hadm-card" aria-label="Importar histórico">
     <header className="hadm-card-head"><h2><Database size={17} aria-hidden="true"/> Importar histórico</h2></header>
-    {!custom ? <p className="hadm-note">Selecciona o guarda un instrumento con la fuente Histórico importado.</p> : <form onSubmit={submit}>
+    {!custom ? <p className="hadm-note">{instrument?.synthetic ? 'El historial sintético se genera automáticamente; no admite importación de cotizaciones reales.' : 'Selecciona o guarda un instrumento con la fuente Histórico importado.'}</p> : <form onSubmit={submit}>
       <fieldset className="hmarket-admin-fieldset" disabled={!writable || busy}>
         <label className="hadm-field"><span>Intervalo para {instrument.symbol}</span><select name="interval" value={interval} onChange={event => { fileRef.current++; setInterval(event.target.value); setCandles(null); setReading(false); setError(''); setSelection(value => value + 1); }}>{Object.entries(INTERVALS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
         <label className="hadm-field"><span>Archivo CSV o JSON</span><input key={selection} type="file" name="history" accept=".csv,.json,text/csv,application/json" onChange={chooseFile} /></label>
@@ -186,8 +188,8 @@ function RunnerStatus({ instrument }) {
     check();
     return () => { stopped = true; clearTimeout(timer); controller.abort(); };
   }, [instrument.symbol, instrument.updatedAt]);
-  const labels = {starting:'Iniciando',running:'En ejecución · esperando operaciones reales',failed:'Error de ejecución',pending:'Pendiente',not_started:'Sin iniciar'};
-  return <section className="hadm-card"><header className="hadm-card-head"><h2><Activity size={17} aria-hidden="true"/> Estado del algoritmo</h2></header><div className="hm-run-status" data-state={status?.state} role="status"><span className="hm-status-dot"/>{labels[status?.state] || 'Comprobando…'}</div>{status?.error && <p className="hadm-error-text">{status.error}</p>}<p className="hadm-note">Se reciben ticks autorizados por la API del administrador (timestamp en ms, price, volume, id). No se inventan cotizaciones.</p></section>;
+  const labels = {starting:'Iniciando',running:instrument.synthetic ? 'En ejecución · índice sintético' : 'En ejecución · esperando operaciones reales',failed:'Error de ejecución',pending:'Pendiente',not_started:'Sin iniciar'};
+  return <section className="hadm-card"><header className="hadm-card-head"><h2><Activity size={17} aria-hidden="true"/> Estado del algoritmo</h2></header><div className="hm-run-status" data-state={status?.state} role="status"><span className="hm-status-dot"/>{labels[status?.state] || 'Comprobando…'}</div>{status?.error && <p className="hadm-error-text">{status.error}</p>}<p className="hadm-note">{instrument.synthetic ? 'Valores autónomos de demostración; no representan transacciones reales.' : 'Se reciben ticks autorizados por la API del administrador (timestamp en ms, price, volume, id).'}</p></section>;
 }
 
 export default function MarketView() {
@@ -247,12 +249,12 @@ export default function MarketView() {
       if (file?.name && !/\.py$/i.test(file.name)) throw new Error('Selecciona un archivo .py.');
       const recipe = file?.name ? await file.text() : undefined;
       if (file?.name && !recipe?.trim()) throw new Error('El archivo .py no contiene una regla.');
-      const data = await marketAction({ action: 'save', instrument: { symbol, name, kind: draft.kind, source: 'import', provider: draft.provider.trim(), active: draft.active, recipeMode: draft.recipeMode || 'filter' }, recipe }, symbol);
+      const data = await marketAction({ action: 'save', instrument: { symbol, name, kind: draft.kind, source: 'import', provider: draft.provider.trim(), active: draft.active, recipeMode: draft.recipeMode || 'filter', runnerMode: draft.runnerMode || 'live' }, recipe }, symbol);
       const next = data.instrument;
       setCatalog(current => ({ ...current, instruments: [...current.instruments.filter(item => item.symbol !== symbol), next].sort((a, b) => a.symbol.localeCompare(b.symbol)) }));
       setSelected(next.symbol);
       setDraft({ ...next, savedRecipeMode: next.recipeMode || 'filter' });
-      setNotice(`${symbol} se guardó y está ${next.active ? 'visible' : 'oculto'} para las cuentas.${data.runner ? ' Ejecución: ' + ({starting:'iniciando',running:'en marcha',pending:'pendiente',failed:'error'}[data.runner.state] || data.runner.state) + '. ' + (data.runner.error || 'Esperando operaciones del proveedor.') : ''}`);
+      setNotice(`${symbol} se guardó y está ${next.active ? 'visible' : 'oculto'} para las cuentas.${data.runner ? ' Ejecución: ' + ({starting:'iniciando',running:'en marcha',pending:'pendiente',failed:'error'}[data.runner.state] || data.runner.state) + '. ' + (data.runner.error || (next.synthetic ? 'Generando datos sintéticos de demostración.' : 'Esperando operaciones del proveedor.')) : ''}`);
       setRefresh(n => n + 1);
     } catch (e) { setError(e.message); }
     finally { setBusy(false); }

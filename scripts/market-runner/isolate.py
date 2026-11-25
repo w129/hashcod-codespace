@@ -78,11 +78,14 @@ def isolate():
 if __name__ == '__main__':
     try:
         fd = int(sys.argv[1])
+        mode = sys.argv[2]
+        if mode not in ('live', 'demo'):
+            raise ValueError('invalid mode')
         isolate()
     except Exception as exc:
         print("isolation unavailable: " + str(exc), file=sys.stderr, flush=True)
         sys.exit(125)
-    sys.argv = ['algorithm.py', '--mode', 'live', '--interval', '1', '--tick-ms', '100']
+    sys.argv = ['algorithm.py', '--mode', mode, '--interval', '1', '--tick-ms', '100']
     with os.fdopen(fd, 'rb') as file:
         source = file.read()
     import types

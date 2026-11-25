@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /** Unix socket is inaccessible from the browser and no external runner configuration is needed. */
 function hashcodMarketRunnerKey(array $instrument, string $recipe): string {
-    return hash('sha256', $instrument['provider'] . "\0" . $recipe);
+    return hash('sha256', $instrument['provider'] . "\0" . ($instrument['runnerMode'] ?? 'live') . "\0" . $recipe);
 }
 
 function hashcodMarketRunnerCall(string $route, array $body): array {
@@ -26,7 +26,7 @@ function hashcodMarketRunnerCall(string $route, array $body): array {
 }
 
 function hashcodMarketRunnerStart(array $instrument, string $recipe, bool $restart = false): array {
-    return hashcodMarketRunnerCall('start', ['symbol'=>$instrument['symbol'], 'key'=>hashcodMarketRunnerKey($instrument, $recipe), 'source'=>$recipe, 'restart'=>$restart]);
+    return hashcodMarketRunnerCall('start', ['symbol'=>$instrument['symbol'], 'key'=>hashcodMarketRunnerKey($instrument, $recipe), 'source'=>$recipe, 'mode'=>$instrument['runnerMode'] ?? 'live', 'restart'=>$restart]);
 }
 
 function hashcodMarketRunnerStatus(array $instrument, bool $restore = true): array {

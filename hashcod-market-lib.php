@@ -35,6 +35,8 @@ function hashcodMarketNormalizeInstrument(array $data): array {
     $source = $data['source'] ?? 'import';
     $active = $data['active'] ?? null;
     $recipeMode = $data['recipeMode'] ?? 'filter';
+    $runnerMode = $data['runnerMode'] ?? 'live';
+    if (!in_array($runnerMode, ['live','demo'], true)) throw new HashcodMarketInputError('Modo de ejecución no válido.', 422);
     if (!in_array($recipeMode, ['filter', 'runner'], true)) throw new HashcodMarketInputError('Tipo de algoritmo no válido.', 422);
     if (strlen($name) > 320 || preg_match('/^[^\p{C}]{1,80}$/uD', $name) !== 1) {
         throw new HashcodMarketInputError('Introduce un nombre de hasta 80 caracteres.', 422);
@@ -46,7 +48,7 @@ function hashcodMarketNormalizeInstrument(array $data): array {
         || $source !== 'import' || !is_bool($active)) {
         throw new HashcodMarketInputError('Selecciona una categoría, una fuente y un estado válidos.', 422);
     }
-    return ['symbol'=>$symbol, 'name'=>$name, 'provider'=>$provider, 'kind'=>$kind, 'source'=>$source, 'active'=>$active, 'recipeMode'=>$kind === 'index' ? $recipeMode : 'filter', 'updatedAt'=>time()];
+    return ['symbol'=>$symbol, 'name'=>$name, 'provider'=>$provider, 'kind'=>$kind, 'source'=>$source, 'active'=>$active, 'recipeMode'=>$kind === 'index' ? $recipeMode : 'filter', 'runnerMode'=>$kind === 'index' && $recipeMode === 'runner' ? $runnerMode : 'live', 'synthetic'=>$kind === 'index' && $recipeMode === 'runner' && $runnerMode === 'demo', 'updatedAt'=>time()];
 }
 
 function hashcodMarketPrice(mixed $value, bool $volume = false): ?float {
@@ -105,6 +107,8 @@ function hashcodMarketDecode(?string $value): array {
 }
 
 function hashcodMarketInstrumentView(array $record): array {
+    $record['runnerMode'] = $record['runnerMode'] ?? 'live';
+    $record['synthetic'] = ($record['recipeMode'] ?? '') === 'runner' && $record['runnerMode'] === 'demo';
     $record['hasRecipe'] = isset($record['recipe']);
     unset($record['recipe']);
     return $record;
@@ -148,13 +152,16 @@ function hashcodMarketSave(array $instrument, mixed $recipe = null): array {
 
 function hashcodMarketSeriesPrefix(array $instrument): string {
     // A provider change never relabels candles already stored for another provider.
-    return $instrument['symbol'] . '|' . hash('sha256', $instrument['provider']) . '|';
+    $providerKey = $instrument['provider'];
+    if (($instrument['runnerMode'] ?? 'live') === 'demo') $providerKey = "synthetic\0" . $providerKey . "\0" . hash('sha256', $instrument['recipe'] ?? '');
+    return $instrument['symbol'] . '|' . hash('sha256', $providerKey) . '|';
 }
 
 function hashcodMarketImport(string $symbol, string $interval, array $candles): int {
     hashcodMarketRequireWritable();
     $instrument = hashcodMarketCatalog(true)[$symbol] ?? null;
     if ($instrument === null) throw new HashcodMarketInputError('No se encontró el instrumento.', 404);
+    if (($instrument['runnerMode'] ?? 'live') === 'demo') throw new HashcodMarketInputError('Los índices sintéticos no admiten históricos de operaciones reales.', 422);
     $count = 0;
     sharedKvUpdate(HASHCOD_MARKET_SERIES_NS, hashcodMarketSeriesPrefix($instrument) . $interval, static function (?string $current) use ($candles, &$count): array {
         // Calibrain upserts timestamped bars and bounds series length. Serialize corrections per instrument and interval.
@@ -184,7 +191,8 @@ function hashcodMarketHistory(array $instrument, string $interval): array {
     if (($instrument['recipeMode'] ?? '') === 'runner' && isset($instrument['recipe'])) {
         try {
             $live = hashcodMarketRunnerStatus($instrument);
-            $runner = ['state'=>$live['state'] ?? 'unknown', 'error'=>$live['error'] ?? null];
+            $runner = ['state'=>$live['state'] ?? 'unknown', 'error'=>$live['error'] ?? null, 'synthetic'=>($instrument['runnerMode'] ?? 'live') === 'demo'];
+            if (isset($live['mode']) && $live['mode'] !== ($instrument['runnerMode'] ?? 'live')) throw new HashcodMarketInputError('Modo de ejecución no coincide.', 503);
             if ($interval === '1s') {
                 $bars = [];
                 foreach ($live['candles'] ?? [] as $raw) {
@@ -208,6 +216,8 @@ function hashcodMarketHistory(array $instrument, string $interval): array {
             }
         } catch (HashcodMarketInputError $error) { $runner = ['state'=>'pending', 'error'=>$error->getMessage()]; }
     }
+    // Synthetic history currently retains one-second closed candles only.
+    if (($instrument['runnerMode'] ?? 'live') === 'demo' && $interval !== '1s') $candles = [];
     $last = $candles ? $candles[count($candles) - 1] : null;
     $asOf = $last === null ? null : $last['time'] + $seconds;
     $instrument = hashcodMarketInstrumentView($instrument);

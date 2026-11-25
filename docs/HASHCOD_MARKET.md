@@ -31,3 +31,8 @@ La API `/api/hashcod-market` exige sesión de cuenta en web. El puente local val
 Para importar cripto desde CCXT, instala el paquete Python `ccxt` en un entorno local y ejecuta `python scripts/market-fetch-ohlcv.py kraken BTC/USD 1d > btc-usd-1d.json`. En Admin, crea `BTCUSD`, elige **Histórico importado**, selecciona **1 día** y carga el archivo. Para acciones, divisas e índices, importa un histórico autorizado en CSV o JSON.
 
 Las lecturas y escrituras del Admin requieren el servidor web. En Windows se empaqueta el mismo frontend y la misma API. El catálogo aparece vacío si el almacenamiento compartido no está disponible.
+
+## Índices autónomos de demostración
+En Admin → Mercado, selecciona Python continuo y Origen de precios: Autónomo. El archivo se ejecuta con `--mode demo --interval 1 --tick-ms 100` y debe emitir eventos JSON compatibles, con `synthetic: true`. No requiere ticks de proveedor. Los datos sintéticos quedan en una serie separada y etiquetada, no admiten importación histórica real ni operaciones de dinero real. Los índices existentes conservan su modo live hasta que un administrador cambie expresamente el origen. El gráfico consulta cada segundo mientras está abierto. Los procesos siguen sujetos a límites de recursos y pueden requerir reinicio.
+
+En esta versión el modo sintético admite exclusivamente velas cerradas de 1 segundo; no se muestran intervalos superiores parciales como velas completas.

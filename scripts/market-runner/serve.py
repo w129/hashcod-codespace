@@ -24,8 +24,8 @@ def finite(value, minimum=0):
     return type(value) in (int, float) and math.isfinite(value) and value >= minimum
 
 class Market:
-    def __init__(self, symbol, key, source):
-        self.symbol, self.key = symbol, key
+    def __init__(self, symbol, key, source, mode='live'):
+        self.symbol, self.key, self.mode = symbol, key, mode
         self.state, self.error = 'starting', None
         self.bars, self.expected, self.ids = OrderedDict(), OrderedDict(), OrderedDict()
         self.guard = threading.RLock()
@@ -35,7 +35,7 @@ class Market:
             with os.fdopen(os.dup(fd), 'wb') as f:
                 f.write(source.encode('utf-8'))
             os.lseek(fd, 0, os.SEEK_SET)
-            self.proc = subprocess.Popen([sys.executable, '-I', '-B', '-u', LAUNCHER, str(fd)],
+            self.proc = subprocess.Popen([sys.executable, '-I', '-B', '-u', LAUNCHER, str(fd), self.mode],
                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                 cwd='/', env={}, start_new_session=True, close_fds=True, pass_fds=(fd,), bufsize=0)
         finally:
@@ -89,8 +89,8 @@ class Market:
                     continue
                 with self.guard:
                     if event.get('type') == 'status' and event.get('status') == 'started':
-                        if event.get('mode') != 'live':
-                            raise ValueError('El algoritmo debe iniciar en modo live')
+                        if event.get('mode') != self.mode:
+                            raise ValueError('Modo del algoritmo incorrecto')
                         self.state = 'running'
                     elif self.state == 'running' and event.get('type') == 'candle':
                         self.accept(event)
@@ -103,7 +103,7 @@ class Market:
             self.proc.stdout.close()
 
     def accept(self, event):
-        if event.get('mode') != 'live' or event.get('synthetic') is not False or event.get('interval_ms') != 1000:
+        if event.get('mode') != self.mode or event.get('synthetic') is not (self.mode == 'demo') or event.get('interval_ms') != 1000:
             raise ValueError('mode')
         if event.get('closed') is not True or event.get('no_trade') is not False:
             return
@@ -113,7 +113,15 @@ class Market:
         ts = c.get('timestamp')
         if type(ts) is not int or ts % 1000 or ts + 1000 > time.time_ns() // 1000000 + 100:
             raise ValueError('timestamp')
-        expected = self.expected.get(ts)
+        if self.mode == 'demo':
+            values = {k: c.get(k, 0 if k == 'volume' else None) for k in ('open','high','low','close','volume')}
+            if not all(finite(v, 0 if k == 'volume' else 1e-12) and v <= 1e16 for k,v in values.items()):
+                raise ValueError('invalid synthetic OHLCV')
+            if not values['low'] <= min(values['open'], values['close']) <= max(values['open'], values['close']) <= values['high']:
+                raise ValueError('invalid synthetic OHLC')
+            expected = values
+        else:
+            expected = self.expected.get(ts)
         # Do not display generated prices as market observations. A closed bar
         # must match actual provider ticks supplied to this run.
         if expected is None:
@@ -130,6 +138,8 @@ class Market:
             self.bars.popitem(last=False)
 
     def tick(self, tick):
+        if self.mode != 'live':
+            raise ValueError('Los índices sintéticos no reciben operaciones reales.')
         if not isinstance(tick, dict):
             raise ValueError('Tick inválido.')
         ts, price, volume, ident = (tick.get(k) for k in ('timestamp','price','volume','id'))
@@ -172,7 +182,7 @@ class Market:
 
     def snapshot(self):
         with self.guard:
-            return dict(state=self.state, error=self.error, key=self.key, candles=list(self.bars.values()))
+            return dict(state=self.state, error=self.error, key=self.key, mode=self.mode, synthetic=self.mode == 'demo', candles=list(self.bars.values()))
 
 class Handler(http.server.BaseHTTPRequestHandler):
     def log_message(self, *args):
@@ -199,6 +209,9 @@ class Handler(http.server.BaseHTTPRequestHandler):
             with lock:
                 market = markets.get(symbol)
                 if self.path == '/start':
+                    mode = body.get('mode','live')
+                    if mode not in ('live','demo'):
+                        raise ValueError('Modo no válido.')
                     source = body.get('source')
                     if not isinstance(source,str) or not source.strip():
                         raise ValueError('Archivo Python vacío.')
@@ -209,7 +222,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                         raise ValueError('Capacidad de procesos alcanzada.')
                     if market:
                         market.stop()
-                    market = markets[symbol] = Market(symbol,key,source)
+                    market = markets[symbol] = Market(symbol,key,source,mode)
                 elif not market or market.key != key:
                     self.send(404, {'state':'not_started'})
                     return

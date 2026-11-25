@@ -76,7 +76,7 @@ export default function MarketWindow() {
         const data = await getMarket(`?${new URLSearchParams({ symbol, interval })}`, abort.signal);
         if (!abort.signal.aborted) { setDetail(data); setDetailError(''); }
       } catch (error) { if (!abort.signal.aborted) setDetailError(error.message); }
-      if (!abort.signal.aborted && selected?.recipeMode === 'runner') timer = setTimeout(load, 2500);
+      if (!abort.signal.aborted && selected?.recipeMode === 'runner') timer = setTimeout(load, 1000);
     }
     load();
     return () => { clearTimeout(timer); abort.abort(); };
@@ -102,13 +102,14 @@ export default function MarketWindow() {
       <div className="hmarket-main">
         <div className="hmarket-instrument">
           <div><strong>{selected.symbol}</strong><span>{selected.name}</span></div>
-          <span className="hmarket-source" title={selected.provider}>{selected.provider || 'Histórico importado'}</span>
+          <span className="hmarket-source" title={selected.provider}>{selected.synthetic ? 'Sintético · demo' : (selected.provider || 'Histórico importado')}</span>
         </div>
         <select className="hmarket-mobile-select hmarket-control" aria-label="Seleccionar instrumento" value={symbol} onChange={event => resetView(event.target.value)}>
           {catalog.map(row => <option value={row.symbol} key={row.symbol}>{row.symbol} · {row.name}</option>)}
         </select>
+        {selected.synthetic && <p role="note" className="hmarket-state" style={{padding:'8px 0',fontSize:12}}>Índice sintético de demostración · precios generados por algoritmo. No son cotizaciones reales ni están destinados a operar con dinero real.</p>}
         <div className="hmarket-tools">
-          <ToggleGroup.Root type="single" className="hmarket-periods" value={interval} aria-label="Intervalo de vela" onValueChange={id => { if(id) { setDetailError(''); setInterval(id); } }}>{Object.entries(INTERVALS).map(([id,label]) => <ToggleGroup.Item key={id} value={id} className="hmarket-control">{label}</ToggleGroup.Item>)}</ToggleGroup.Root>
+          <ToggleGroup.Root type="single" className="hmarket-periods" value={interval} aria-label="Intervalo de vela" onValueChange={id => { if(id) { setDetailError(''); setInterval(id); } }}>{Object.entries(INTERVALS).filter(([id]) => !selected.synthetic || id === '1s').map(([id,label]) => <ToggleGroup.Item key={id} value={id} className="hmarket-control">{label}</ToggleGroup.Item>)}</ToggleGroup.Root>
           <ToggleGroup.Root type="single" className="hm-chart-toggle" value={mode} aria-label="Tipo de gráfico" onValueChange={value => { if(value) setMode(value); }}><ToggleGroup.Item value="candles" className="hmarket-control" aria-label="Velas OHLC" title="Velas OHLC"><ChartCandlestick size={17}/></ToggleGroup.Item><ToggleGroup.Item value="line" className="hmarket-control" aria-label="Línea de cierre" title="Línea de cierre"><ChartLine size={17}/></ToggleGroup.Item></ToggleGroup.Root>
           <button className="hmarket-control" type="button" aria-pressed={indicators} onClick={() => setIndicators(value => !value)}><Activity size={15}/> Indicadores</button>
         </div>
@@ -117,16 +118,16 @@ export default function MarketWindow() {
           {detailError ? <p className="hmarket-state" role="alert">{detailError}</p>
             : !shown ? <div className="hm-account-empty" role="status"><LoaderCircle size={24} className="hm-market-spin"/><span>Cargando gráfico…</span></div>
               : candles.length ? <MarketChart candles={candles} digits={digits} mode={mode} indicators={indicators} interval={interval} symbol={symbol} />
-                : <p className="hmarket-state">{shown.runner ? (shown.runner.state === 'running' ? 'Algoritmo activo. Esperando operaciones reales del proveedor.' : 'Algoritmo: ' + (shown.runner.error || shown.runner.state)) : `Este instrumento no tiene velas para ${INTERVALS[interval]}.`}{shown.availableIntervals?.length > 0 && <> Disponibles: {shown.availableIntervals.map(id => INTERVALS[id] ?? id).join(', ')}.</>}</p>}
+                : <p className="hmarket-state">{shown.runner ? (shown.runner.state === 'running' ? (selected.synthetic ? 'Algoritmo activo. Generando las primeras velas sintéticas…' : 'Algoritmo activo. Esperando operaciones reales del proveedor.') : 'Algoritmo: ' + (shown.runner.error || shown.runner.state)) : `Este instrumento no tiene velas para ${INTERVALS[interval]}.`}{shown.availableIntervals?.length > 0 && <> Disponibles: {shown.availableIntervals.map(id => INTERVALS[id] ?? id).join(', ')}.</>}</p>}
         </div>
-        {candles.length > 0 && <footer className="hmarket-note"><span>{shown.runner ? 'Datos recibidos del proveedor' : 'Histórico importado'} · {timeLabel(shown.asOf ?? candles.at(-1).time)} UTC</span><a href="https://www.tradingview.com/" target="_blank" rel="noreferrer noopener">TradingView Lightweight Charts™ · © 2025 TradingView, Inc.</a></footer>}
+        {candles.length > 0 && <footer className="hmarket-note"><span>{selected.synthetic ? 'Precios sintéticos · demostración' : shown.runner ? 'Datos recibidos del proveedor' : 'Histórico importado'} · {timeLabel(shown.asOf ?? candles.at(-1).time)} UTC</span><a href="https://www.tradingview.com/" target="_blank" rel="noreferrer noopener">TradingView Lightweight Charts™ · © 2025 TradingView, Inc.</a></footer>}
       </div>
       <aside className="hmarket-list" aria-label="Instrumentos">
         <div className="hmarket-list-tools"><div className="hm-watchlist-title"><Layers size={15}/> Instrumentos <span>{catalog.length}</span></div>
           <div className="hm-account-search"><Search size={15}/><input type="search" className="hmarket-control" value={filter} onChange={event => setFilter(event.target.value)} placeholder="Buscar símbolo o nombre" aria-label="Buscar instrumentos" /></div>
           <select className="hmarket-control" value={kind} onChange={event => setKind(event.target.value)} aria-label="Filtrar por categoría"><option value="">Todos los instrumentos</option>{Object.entries(TYPES).map(([key, label]) => <option value={key} key={key}>{label}</option>)}</select>
         </div>
-        <ul>{filtered.map(row => <li key={row.symbol}><button type="button" onClick={() => resetView(row.symbol)} aria-pressed={row.symbol === symbol}><span><strong>{row.symbol}</strong><small>{row.name}</small></span><span className="hmarket-kind">{TYPES[row.kind] ?? row.kind}</span></button></li>)}</ul>
+        <ul>{filtered.map(row => <li key={row.symbol}><button type="button" onClick={() => resetView(row.symbol)} aria-pressed={row.symbol === symbol}><span><strong>{row.symbol}</strong><small>{row.name}</small></span><span className="hmarket-kind">{row.synthetic ? 'Demo' : (TYPES[row.kind] ?? row.kind)}</span></button></li>)}</ul>
         {filtered.length === 0 && <p className="hmarket-state">No encontramos instrumentos con ese filtro.</p>}
         <div className="hmarket-list-brand"><img src="/favicon.svg" width="25" height="25" alt="" /><span>Hashcod Codespace</span></div>
       </aside>

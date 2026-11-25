@@ -82,6 +82,7 @@ function hashcodMarketAdminChange(): never {
         adminRequireAction('market-tick', $symbol);
         $instrument = hashcodMarketCatalog(true)[$symbol] ?? null;
         if (!$instrument || ($instrument['recipeMode'] ?? '') !== 'runner') throw new HashcodMarketInputError('Selecciona un índice Python.', 422);
+        if (($instrument['runnerMode'] ?? 'live') !== 'live') throw new HashcodMarketInputError('No se admiten operaciones reales en índices sintéticos.', 422);
         $result = hashcodMarketRunnerTick($instrument, $body['tick'] ?? null);
         hashcodMarketJson(['ok'=>true, 'state'=>$result['state']]);
     }

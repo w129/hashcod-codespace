@@ -1,21 +1,31 @@
-.hmarket-admin { min-width: 0; }
+.hadm-grid.hmarket-admin {
+  width: 100%;
+  max-width: 1000px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  container: admin-market / inline-size;
+}
 .hmarket-admin-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
+  gap: 10px;
   flex-wrap: wrap;
 }
-.hmarket-admin-head h1 { margin: 0 0 4px; font-size: clamp(21px, 3vw, 28px); letter-spacing: -.035em; }
+.hmarket-admin-head h1 { margin: 0 0 4px; font-size: 23px; letter-spacing: -.025em; }
 .hmarket-admin .hadm-note { color: var(--hadm-ink-2); }
-.hmarket-admin-columns { display: grid; grid-template-columns: minmax(270px, 1fr) minmax(320px, 1.25fr); align-items: start; gap: 16px; }
-.hmarket-admin-details { display: grid; min-width: 0; gap: 16px; }
+.hmarket-admin-columns { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; gap: 12px; }
+.hmarket-admin-columns .hadm-card { min-width: 0; }
+.hmarket-admin-list .hadm-card-head { flex-wrap: wrap; }
+.hmarket-admin-details { display: grid; min-width: 0; gap: 12px; container: market-form / inline-size; }
+.hmarket-admin input, .hmarket-admin select { min-width: 0; max-width: 100%; }
 .hmarket-admin-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .hmarket-admin-fieldset { border: 0; margin: 0; min-inline-size: 0; padding: 0; display: grid; gap: 14px; }
 .hmarket-admin-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
 .hmarket-admin-checkbox { display: flex; align-items: center; min-height: 36px; gap: 8px; cursor: pointer; }
 .hmarket-admin-checkbox input { accent-color: var(--hadm-brand); inline-size: 16px; block-size: 16px; }
-.hmarket-admin-rows { list-style: none; display: grid; gap: 5px; margin: 14px -5px 0; padding: 3px 5px; max-height: 570px; overflow: auto; }
+.hmarket-admin-rows { list-style: none; display: grid; gap: 5px; margin: 10px -5px 0; padding: 3px 5px; max-height: 380px; overflow: auto; }
 .hmarket-admin-rows:empty { display: none; }
 .hmarket-admin-row {
   display: grid;
@@ -24,7 +34,7 @@
   border-radius: 10px;
   background: var(--hadm-card);
   gap: 5px;
-  min-height: 60px;
+  min-height: 52px;
   padding: 8px 10px;
   text-align: start;
   cursor: pointer;
@@ -39,8 +49,8 @@
 .hmarket-admin-notice, .hmarket-admin-file { margin: 0; padding: 9px 12px; border: 1px solid var(--hadm-line-2); border-radius: 9px; background: var(--hadm-card); overflow-wrap: anywhere; }
 .hmarket-admin .hadm-error-text { margin: 0; }
 
-@media (max-width: 1020px) {
+@container admin-market (max-width: 650px) {
   .hmarket-admin-columns { grid-template-columns: minmax(0, 1fr); }
-  .hmarket-admin-rows { max-height: 360px; }
+  .hmarket-admin-rows { max-height: 230px; }
 }
-@media (max-width: 460px) { .hmarket-admin-fields { grid-template-columns: minmax(0, 1fr); } }
+@container market-form (max-width: 370px) { .hmarket-admin-fields { grid-template-columns: minmax(0, 1fr); } }

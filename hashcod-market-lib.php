@@ -180,8 +180,36 @@ function hashcodMarketHistory(array $instrument, string $interval): array {
         $filter = HashcodMarketRecipe::compile($instrument['recipe']);
         $candles = array_values(array_filter($candles, static fn (array $bar): bool => HashcodMarketRecipe::keeps($filter, $bar)));
     }
+    $runner = null;
+    if (($instrument['recipeMode'] ?? '') === 'runner' && isset($instrument['recipe'])) {
+        try {
+            $live = hashcodMarketRunnerStatus($instrument);
+            $runner = ['state'=>$live['state'] ?? 'unknown', 'error'=>$live['error'] ?? null];
+            if ($interval === '1s') {
+                $bars = [];
+                foreach ($live['candles'] ?? [] as $raw) {
+                    $bar = hashcodMarketNormalizeBar($raw, 1, time());
+                    if ($bar !== null) $bars[] = $bar;
+                }
+                if ($bars) {
+                    $indexed = array_column($candles, null, 'time');
+                    $changed = array_filter($bars, static fn (array $bar): bool => !isset($indexed[$bar['time']]) || $indexed[$bar['time']] != $bar);
+                    if ($changed) {
+                        sharedKvUpdate(HASHCOD_MARKET_SERIES_NS, $prefix . '1s', static function (?string $current) use ($changed): array {
+                            $all = array_column(hashcodMarketDecode($current), null, 'time');
+                            foreach ($changed as $bar) $all[$bar['time']] = $bar;
+                            ksort($all, SORT_NUMERIC);
+                            return ['write', json_encode(array_slice(array_values($all), -HASHCOD_MARKET_MAX_BARS), JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION)];
+                        }, true);
+                        $candles = hashcodMarketDecode(sharedKvGet(HASHCOD_MARKET_SERIES_NS, $prefix . $interval));
+                    }
+                    if (!in_array('1s', $availableIntervals, true)) $availableIntervals[] = '1s';
+                }
+            }
+        } catch (HashcodMarketInputError $error) { $runner = ['state'=>'pending', 'error'=>$error->getMessage()]; }
+    }
     $last = $candles ? $candles[count($candles) - 1] : null;
     $asOf = $last === null ? null : $last['time'] + $seconds;
     $instrument = hashcodMarketInstrumentView($instrument);
-    return compact('instrument', 'candles', 'interval', 'asOf', 'availableIntervals');
+    return compact('instrument', 'candles', 'interval', 'asOf', 'availableIntervals', 'runner');
 }

@@ -88,6 +88,7 @@ RUN apt-get update && apt-get install -y \
     python3 \
     python3-pip \
     python3-venv \
+    libseccomp2 \
     ruby \
     ruby-dev \
     gosu \
@@ -95,6 +96,7 @@ RUN apt-get update && apt-get install -y \
     util-linux \
     && groupadd -g 10001 l8group \
     && useradd -u 10001 -g l8group -m -d /home/l8user -s /bin/bash l8user \
+    && useradd -u 53221 -g l8group -M -s /usr/sbin/nologin marketrunner \
     && curl -fsSL --connect-timeout 10 --max-time 90 --retry 5 --retry-all-errors --retry-connrefused --retry-delay 3 \
       https://cli.github.com/packages/githubcli-archive-keyring.gpg \
       | dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg \
@@ -239,6 +241,13 @@ RUN (/opt/rag-py/bin/pip install --no-cache-dir --only-binary=:all: --extra-inde
     && rm -f /tmp/admin_search_engine.py
 
 COPY . /var/www/html
+# Build a credential-free filesystem for the integrated Python market worker.
+RUN /usr/bin/python3 /var/www/html/scripts/market-runner/build-jail.py /opt/hashcod-market-jail \
+    && cp /var/www/html/scripts/market-runner/isolate.py /var/www/html/scripts/market-runner/serve.py /opt/hashcod-market-jail/opt/runner/ \
+    && chown -R root:root /opt/hashcod-market-jail \
+    && chmod -R go-w /opt/hashcod-market-jail \
+    && chown marketrunner:l8group /opt/hashcod-market-jail/run \
+    && chmod 0750 /opt/hashcod-market-jail/run
 COPY --from=stirling-core-builder /out /srv/stirling-core
 COPY --from=pdfcraft-apk-builder /out/pdfcraft.apk /var/www/html/apk-downloads/pdfcraft.apk
 COPY --from=pdfcraft-apk-builder /out/unlimited-ocr.apk /var/www/html/apk-downloads/unlimited-ocr.apk

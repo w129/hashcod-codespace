@@ -66,13 +66,24 @@ function hashcodMarketAdminChange(): never {
         $instrument = hashcodMarketNormalizeInstrument($input);
         adminRequireAction('market-save', $instrument['symbol']);
         $recipe = $body['recipe'] ?? null;
-        $runner = null;
-        if ($instrument['kind'] === 'index' && $instrument['recipeMode'] === 'runner' && $recipe !== null) {
-            $runner = hashcodMarketRunnerStart($instrument['symbol'], $recipe);
-        }
         $instrument = hashcodMarketSave($instrument, $recipe);
+        $runner = null;
+        if ($instrument['kind'] === 'index' && $instrument['recipeMode'] === 'runner') {
+            $stored = hashcodMarketCatalog(true)[$instrument['symbol']];
+            try { $runner = $recipe !== null ? hashcodMarketRunnerStart($stored, $stored['recipe'], true) : hashcodMarketRunnerStatus($stored); }
+            catch (HashcodMarketInputError $error) { $runner = ['state'=>'pending', 'error'=>$error->getMessage()]; }
+            unset($runner['candles'], $runner['key']);
+        }
         adminAuditAppend('market-save', ['symbol'=>$instrument['symbol'], 'source'=>$instrument['source'], 'provider'=>$instrument['provider'], 'active'=>$instrument['active'], 'hasRecipe'=>$instrument['hasRecipe']]);
         hashcodMarketJson(['ok'=>true, 'instrument'=>$instrument, 'runner'=>$runner]);
+    }
+    if (($body['action'] ?? '') === 'tick') {
+        $symbol = hashcodMarketSymbol($body['symbol'] ?? null);
+        adminRequireAction('market-tick', $symbol);
+        $instrument = hashcodMarketCatalog(true)[$symbol] ?? null;
+        if (!$instrument || ($instrument['recipeMode'] ?? '') !== 'runner') throw new HashcodMarketInputError('Selecciona un índice Python.', 422);
+        $result = hashcodMarketRunnerTick($instrument, $body['tick'] ?? null);
+        hashcodMarketJson(['ok'=>true, 'state'=>$result['state']]);
     }
     if (($body['action'] ?? '') === 'import') {
         $symbol = hashcodMarketSymbol($body['symbol'] ?? null);

@@ -135,6 +135,15 @@ if [ -x /usr/local/bin/opencriptg-server ]; then
   echo "[l8] opencriptg on 127.0.0.1:8090 (/admin/opencriptg/)"
 fi
 
+# Internal market runner: mandatory chroot, dedicated unprivileged UID,
+# no inherited secrets, private Unix socket. Never fall back to host execution.
+if [ "$(id -u)" = "0" ] && [ -f /opt/hashcod-market-jail/opt/runner/serve.py ]; then
+  (while true; do
+    env -i PATH=/usr/bin:/bin:/usr/sbin:/sbin chroot --userspec=53221:10001 --groups=10001 /opt/hashcod-market-jail /usr/bin/python3 -I -B -u /opt/runner/serve.py
+    sleep 2
+  done) &
+fi
+
 # El backend PHP es obligatorio. Arráncalo siempre antes del proceso principal,
 # independientemente de cómo el PaaS reemplace el CMD de una imagen preconstruida.
 if [ "${HASHCOD_SKIP_PHP_ROUTER:-0}" != "1" ] && [ -f /var/www/html/router.php ]; then

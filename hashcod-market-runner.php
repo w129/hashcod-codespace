@@ -1,35 +1,43 @@
 <?php
 declare(strict_types=1);
 
-/** The runner is a separate, administrator-configured service. Never execute uploads on the PHP host. */
-function hashcodMarketRunnerStart(string $symbol, mixed $recipe): array {
-    if (!is_string($recipe) || trim($recipe) === '') throw new HashcodMarketInputError('El archivo .py está vacío o no es válido.', 422);
-    if (!preg_match('/^[A-Z0-9_-]{1,24}$/D', $symbol)) throw new HashcodMarketInputError('El runner admite letras, números, guion y guion bajo en el símbolo.', 422);
-    $base = rtrim((string)getenv('HASHCOD_MARKET_RUNNER_URL'), '/');
-    $token = (string)getenv('HASHCOD_MARKET_RUNNER_TOKEN');
-    if (!preg_match('~^https://[^/?#@]+(?:/[^?#]*)?$~D', $base) || strlen($token) < 32) {
-        throw new HashcodMarketInputError('El ejecutor Python aislado no está configurado. Contacta al administrador de infraestructura.', 503);
-    }
-    $tmp = tempnam(sys_get_temp_dir(), 'hc-market-');
-    if ($tmp === false) throw new RuntimeException('market_temp_failed');
-    try {
-        if (file_put_contents($tmp, $recipe) !== strlen($recipe)) throw new RuntimeException('market_temp_write_failed');
-        $ch = curl_init($base . '/admin/indices/' . rawurlencode($symbol) . '/algorithm');
-        curl_setopt_array($ch, [
-            CURLOPT_POST=>true, CURLOPT_RETURNTRANSFER=>true, CURLOPT_FOLLOWLOCATION=>false,
-            CURLOPT_CONNECTTIMEOUT=>5, CURLOPT_TIMEOUT=>60, CURLOPT_PROTOCOLS=>CURLPROTO_HTTPS,
-            CURLOPT_HTTPHEADER=>['Authorization: Bearer ' . $token, 'Accept: application/json'],
-            CURLOPT_POSTFIELDS=>['file'=>new CURLFile($tmp, 'text/x-python', $symbol . '.py'), 'interval'=>'1', 'tick_ms'=>'100', 'mode'=>'live'],
-        ]);
-        $raw = curl_exec($ch);
-        $status = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
-        curl_close($ch);
-        if ($status === 413) throw new HashcodMarketInputError('El ejecutor rechazó el tamaño del archivo. Amplía la capacidad de carga del runner.', 413);
-        if ($status === 422) throw new HashcodMarketInputError('El ejecutor rechazó el algoritmo Python o sus parámetros.', 422);
-        $result = is_string($raw) ? json_decode($raw, true) : null;
-        if ($status !== 202 || !is_array($result) || ($result['symbol'] ?? '') !== $symbol || ($result['mode'] ?? '') !== 'live' || !in_array($result['state'] ?? null, ['starting','running'], true)) {
-            throw new HashcodMarketInputError('No se pudo iniciar el ejecutor Python aislado.', 502);
-        }
-        return ['state'=>$result['state'], 'runId'=>$result['run_id'] ?? null];
-    } finally { @unlink($tmp); }
+/** Unix socket is inaccessible from the browser and no external runner configuration is needed. */
+function hashcodMarketRunnerKey(array $instrument, string $recipe): string {
+    return hash('sha256', $instrument['provider'] . "\0" . $recipe);
+}
+
+function hashcodMarketRunnerCall(string $route, array $body): array {
+    $ch = curl_init('http://localhost/' . $route);
+    curl_setopt_array($ch, [
+        CURLOPT_UNIX_SOCKET_PATH=>'/opt/hashcod-market-jail/run/runner.sock',
+        CURLOPT_POST=>true, CURLOPT_RETURNTRANSFER=>true,
+        CURLOPT_CONNECTTIMEOUT=>1, CURLOPT_TIMEOUT=>8,
+        CURLOPT_HTTPHEADER=>['Content-Type: application/json'],
+        CURLOPT_POSTFIELDS=>json_encode($body, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE),
+    ]);
+    $raw = curl_exec($ch);
+    $status = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+    curl_close($ch);
+    $result = is_string($raw) ? json_decode($raw, true) : null;
+    if ($status === 404 && is_array($result)) return $result;
+    if ($status === 422 && is_array($result)) throw new HashcodMarketInputError((string)($result['error'] ?? 'Algoritmo no válido.'), 422);
+    if ($status !== 200 || !is_array($result)) throw new HashcodMarketInputError('El ejecutor interno no está disponible. El algoritmo puede guardarse y reintentarse.', 503);
+    return $result;
+}
+
+function hashcodMarketRunnerStart(array $instrument, string $recipe, bool $restart = false): array {
+    return hashcodMarketRunnerCall('start', ['symbol'=>$instrument['symbol'], 'key'=>hashcodMarketRunnerKey($instrument, $recipe), 'source'=>$recipe, 'restart'=>$restart]);
+}
+
+function hashcodMarketRunnerStatus(array $instrument, bool $restore = true): array {
+    if (!isset($instrument['recipe']) || ($instrument['recipeMode'] ?? '') !== 'runner') return ['state'=>'not_started'];
+    $result = hashcodMarketRunnerCall('status', ['symbol'=>$instrument['symbol'], 'key'=>hashcodMarketRunnerKey($instrument, $instrument['recipe'])]);
+    if ($restore && ($result['state'] ?? '') === 'not_started') return hashcodMarketRunnerStart($instrument, $instrument['recipe']);
+    return $result;
+}
+
+function hashcodMarketRunnerTick(array $instrument, mixed $tick): array {
+    $state = hashcodMarketRunnerStatus($instrument);
+    if (($state['state'] ?? '') !== 'running') throw new HashcodMarketInputError('El algoritmo no está ejecutándose todavía.', 409);
+    return hashcodMarketRunnerCall('tick', ['symbol'=>$instrument['symbol'], 'key'=>hashcodMarketRunnerKey($instrument, $instrument['recipe']), 'tick'=>$tick]);
 }

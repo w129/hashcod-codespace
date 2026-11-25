@@ -59,9 +59,9 @@ function InstrumentEditor({ draft, selected, busy, writable, onChange, onSave, e
           <label className="hadm-field"><span>Proveedor de cotizaciones</span><input name="provider" value={draft.provider} onChange={change} required maxLength={80} placeholder="Nombre del proveedor o mercado" /></label>
         </div>
         {draft.kind === 'index' && <>
-          <label className="hadm-field"><span>Tipo de algoritmo</span><select name="recipeMode" value={draft.recipeMode || 'filter'} onChange={change}><option value="runner">Python continuo (runner aislado)</option><option value="filter">Filtro de velas existentes (keep)</option></select></label>
+          <label className="hadm-field"><span>Tipo de algoritmo</span><select name="recipeMode" value={draft.recipeMode || 'filter'} onChange={change}><option value="runner">Python continuo (integrado)</option><option value="filter">Filtro de velas existentes (keep)</option></select></label>
           <label className="hadm-field"><span>Algoritmo Python (.py)</span><input type="file" name="recipe" accept=".py,text/x-python" required={!draft.hasRecipe || (selected && (draft.recipeMode || 'filter') !== (draft.savedRecipeMode || 'filter'))} /></label>
-          <p className="hadm-note">{draft.hasRecipe ? 'Regla cargada. Selecciona otro archivo para reemplazarla. ' : ''}{draft.recipeMode === 'runner' ? 'El archivo se envía al ejecutor aislado en modo live. Requiere un proveedor de operaciones conectado. No se generan precios ficticios.' : 'La función keep selecciona velas reales sin modificar sus precios.'}</p>
+          <p className="hadm-note">{draft.hasRecipe ? 'Regla cargada. Selecciona otro archivo para reemplazarla. ' : ''}{draft.recipeMode === 'runner' ? 'El archivo se ejecuta automáticamente en modo live. No requiere configurar un runner externo. Las velas se forman con operaciones reales recibidas.' : 'La función keep selecciona velas reales sin modificar sus precios.'}</p>
           {draft.recipeMode !== 'runner' && <details><summary>Ejemplo de regla</summary><pre className="hmarket-recipe-example">{'def keep(time, open, high, low, close, volume):\n    return close > 0'}</pre></details>}
         </>}
         <label className="hmarket-admin-checkbox"><input type="checkbox" name="active" checked={draft.active} onChange={change} /> Mostrar en las cuentas</label>
@@ -122,6 +122,25 @@ function HistoryEditor({ instrument, busy, writable, onImport }) {
       </fieldset>
     </form>}
   </section>;
+}
+
+function RunnerStatus({ instrument }) {
+  const [status, setStatus] = useState(null);
+  useEffect(() => {
+    let stopped = false, timer;
+    const controller = new AbortController();
+    async function check() {
+      try {
+        const data = await marketResult(await fetch(ENDPOINT + '?' + new URLSearchParams({symbol:instrument.symbol, interval:'1s'}), {credentials:'same-origin', cache:'no-store', signal:controller.signal}));
+        if (!stopped) setStatus(data.runner);
+      } catch (e) { if (!stopped) setStatus({state:'pending', error:e.message}); }
+      if (!stopped) timer = setTimeout(check, 2500);
+    }
+    check();
+    return () => { stopped = true; clearTimeout(timer); controller.abort(); };
+  }, [instrument.symbol, instrument.updatedAt]);
+  const labels = {starting:'Iniciando',running:'En ejecución · esperando operaciones reales',failed:'Error de ejecución',pending:'Pendiente',not_started:'Sin iniciar'};
+  return <section className="hadm-card"><header className="hadm-card-head"><h2>Estado del algoritmo</h2></header><p role="status">{labels[status?.state] || 'Comprobando…'}</p>{status?.error && <p className="hadm-error-text">{status.error}</p>}<p className="hadm-note">Se reciben ticks autorizados por la API del administrador (timestamp en ms, price, volume, id). No se inventan cotizaciones.</p></section>;
 }
 
 export default function MarketView() {
@@ -185,7 +204,7 @@ export default function MarketView() {
       setCatalog(current => ({ ...current, instruments: [...current.instruments.filter(item => item.symbol !== symbol), next].sort((a, b) => a.symbol.localeCompare(b.symbol)) }));
       setSelected(next.symbol);
       setDraft({ ...next, savedRecipeMode: next.recipeMode || 'filter' });
-      setNotice(`${symbol} se guardó y está ${next.active ? 'visible' : 'oculto'} para las cuentas.${data.runner ? ' Runner: ' + data.runner.state + '. El inicio no confirma que existan cotizaciones reales.' : ''}`);
+      setNotice(`${symbol} se guardó y está ${next.active ? 'visible' : 'oculto'} para las cuentas.${data.runner ? ' Ejecución: ' + ({starting:'iniciando',running:'en marcha',pending:'pendiente',failed:'error'}[data.runner.state] || data.runner.state) + '. ' + (data.runner.error || 'Esperando operaciones del proveedor.') : ''}`);
       setRefresh(n => n + 1);
     } catch (e) { setError(e.message); }
     finally { setBusy(false); }
@@ -220,6 +239,7 @@ export default function MarketView() {
       <InstrumentList instruments={instruments} selected={selected} onPick={openEditor} busy={busy} />
       <div className="hmarket-admin-details">
         <InstrumentEditor key={selected} draft={draft} selected={selected} busy={busy} writable={writable} onChange={setDraft} onSave={save} editorRef={editorRef} />
+        {instrument?.recipeMode === 'runner' && <RunnerStatus instrument={instrument} />}
         <HistoryEditor key={`${selected}:${instrument?.source || ''}`} instrument={instrument} busy={busy} writable={writable} onImport={importHistory} />
       </div>
     </div>}

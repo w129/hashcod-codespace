@@ -66,16 +66,24 @@ export default function MarketWindow() {
     if (!symbol) return;
     const abort = new AbortController();
     setDetailError('');
-    getMarket(`?${new URLSearchParams({ symbol, interval })}`, abort.signal).then(data => {
-      setDetail(data);
-    }).catch(error => { if (!abort.signal.aborted) setDetailError(error.message); });
-    return () => abort.abort();
-  }, [symbol, interval, revision]);
+    let timer;
+    async function load() {
+      try {
+        const data = await getMarket(`?${new URLSearchParams({ symbol, interval })}`, abort.signal);
+        if (!abort.signal.aborted) { setDetail(data); setDetailError(''); }
+      } catch (error) { if (!abort.signal.aborted) setDetailError(error.message); }
+      if (!abort.signal.aborted && selected?.recipeMode === 'runner') timer = setTimeout(load, 2500);
+    }
+    load();
+    return () => { clearTimeout(timer); abort.abort(); };
+  }, [symbol, interval, revision, selected?.recipeMode]);
+
+  useEffect(() => { if (selected?.recipeMode === 'runner') setInterval('1s'); }, [symbol, selected?.recipeMode]);
 
   function resetView(value) {
     setSelection(value);
     setDetailError('');
-    setInterval('1d');
+    setInterval(catalog?.find(row => row.symbol === value)?.recipeMode === 'runner' ? '1s' : '1d');
   }
 
   return <section className="hmarket" aria-labelledby={title}>
@@ -105,9 +113,9 @@ export default function MarketWindow() {
           {detailError ? <p className="hmarket-state" role="alert">{detailError}</p>
             : !shown ? <p className="hmarket-state" role="status">Cargando gráfico…</p>
               : candles.length ? <MarketChart candles={candles} digits={digits} mode={mode} indicators={indicators} interval={interval} symbol={symbol} />
-                : <p className="hmarket-state">Este instrumento no tiene velas para {INTERVALS[interval]}.{shown.availableIntervals?.length > 0 && <> Disponibles: {shown.availableIntervals.map(id => INTERVALS[id] ?? id).join(', ')}.</>}</p>}
+                : <p className="hmarket-state">{shown.runner ? (shown.runner.state === 'running' ? 'Algoritmo activo. Esperando operaciones reales del proveedor.' : 'Algoritmo: ' + (shown.runner.error || shown.runner.state)) : `Este instrumento no tiene velas para ${INTERVALS[interval]}.`}{shown.availableIntervals?.length > 0 && <> Disponibles: {shown.availableIntervals.map(id => INTERVALS[id] ?? id).join(', ')}.</>}</p>}
         </div>
-        {candles.length > 0 && <footer className="hmarket-note"><span>Histórico importado · {timeLabel(shown.asOf ?? candles.at(-1).time)} UTC</span><a href="https://www.tradingview.com/" target="_blank" rel="noreferrer noopener">TradingView Lightweight Charts™ · © 2025 TradingView, Inc.</a></footer>}
+        {candles.length > 0 && <footer className="hmarket-note"><span>{shown.runner ? 'Datos recibidos del proveedor' : 'Histórico importado'} · {timeLabel(shown.asOf ?? candles.at(-1).time)} UTC</span><a href="https://www.tradingview.com/" target="_blank" rel="noreferrer noopener">TradingView Lightweight Charts™ · © 2025 TradingView, Inc.</a></footer>}
       </div>
       <aside className="hmarket-list" aria-label="Instrumentos">
         <div className="hmarket-list-tools">

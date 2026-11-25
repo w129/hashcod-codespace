@@ -121,6 +121,12 @@ class Feedback(Payload):
         return self
 
 
+class AdminAssign(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    id: uuid.UUID
+    owner: uuid.UUID
+
+
 def export_page(store, owner, after, limit):
     rows = []
     header = {"schema_version": 1, "source": "hashcod-minired-feedback", "observations": rows}
@@ -195,8 +201,36 @@ def create_app(store=None, key=None):
     @application.post("/internal/minired/mrn-a01/entrenar")
     def entrenar_mrn_a01(data: MrnA01Training, request: Request):
         onnx_bytes, metadata, audit, history = build_mrn_a01(data.roles_skills, epochs=data.epocas)
-        result = request.app.state.runtime.publish(request.state.owner, onnx_bytes, metadata)
+        result = request.app.state.runtime.publish(request.state.owner, onnx_bytes, metadata, origin="entrenada")
         return {**result, "auditoria_dedicacion": audit, "historial_entrenamiento": history}
+
+    # --- Admin › MRN (solo el PHP del administrador llega aquí; la clave privada protege todo el servicio) -------------
+    @application.get("/internal/minired/admin/models")
+    def admin_models(request: Request, before: str | None = Query(None, max_length=40), owner: uuid.UUID | None = Query(None),
+                     limit: int = Query(50, ge=1, le=200)):
+        from datetime import datetime
+        if before is not None:
+            try:
+                datetime.fromisoformat(before)
+            except ValueError:
+                raise MiniredError("invalid_cursor", "Cursor no válido.") from None
+        rows, more, totals = request.app.state.runtime.store.admin_models(before, str(owner) if owner else None, limit)
+        return {"ok": True, "models": rows, "has_more": more, "next_cursor": rows[-1]["created_at"] if rows else None,
+                "total": totals["total"], "accounts": totals["cuentas"]}
+
+    @application.get("/internal/minired/admin/model")
+    def admin_model(request: Request, id: uuid.UUID = Query(...)):
+        row = request.app.state.runtime.store.admin_model(str(id))
+        metadata = row["metadata"]
+        return {"ok": True, "id": str(row["id"]), "owner_id": str(row["owner_id"]), "version": row["version"], "origen": row["origen"],
+                "arquitectura": row["arquitectura"], "precision": row["precision"], "created_at": row["created_at"].isoformat(),
+                "activa": bool(row["activa"]), "metadata": metadata, "model_base64": base64.b64encode(bytes(row["model"])).decode("ascii")}
+
+    @application.post("/internal/minired/admin/assign")
+    def admin_assign(data: AdminAssign, request: Request):
+        row = request.app.state.runtime.store.admin_model(str(data.id))
+        result = request.app.state.runtime.publish(str(data.owner), bytes(row["model"]), row["metadata"], origin="asignada", source_model=str(data.id))
+        return {**result, "owner_id": str(data.owner), "asignada_desde": str(data.id)}
 
     @application.post("/internal/minired/feedback")
     def feedback(data: Feedback, request: Request):

@@ -47,15 +47,25 @@ class Store:
                 (owner,),
             ).fetchone()
 
-    def publish(self, owner, bundle):
+    def publish(self, owner, bundle, origin="subida", source_model=None):
         import json
+        metadata = json.loads(bundle.metadata_json)
+        architecture = str(metadata.get("arquitectura") or (metadata.get("vector_system") or {}).get("topologia") or "")[:60]
+        precision = metadata.get("precision_entrenamiento")
+        precision = float(precision) if isinstance(precision, (int, float)) else None
         with self.connect() as connection:
+            # Registro (Admin › MRN): toda MRN publicada queda guardada con su cuenta, en la misma transacción.
+            connection.execute(
+                """INSERT INTO hashcod_minired.models (owner_id, version, model, metadata, origen, arquitectura, precision, asignada_desde)
+                   VALUES (%s,%s,%s,%s,%s,%s,%s,%s)""",
+                (owner, bundle.version, bundle.model_bytes, Jsonb(metadata), origin, architecture, precision, source_model),
+            )
             connection.execute(
                 """INSERT INTO hashcod_minired.active_pairs (owner_id, version, model, metadata)
                    VALUES (%s,%s,%s,%s)
                    ON CONFLICT (owner_id) DO UPDATE SET version=EXCLUDED.version,
                        model=EXCLUDED.model, metadata=EXCLUDED.metadata, updated_at=clock_timestamp()""",
-                (owner, bundle.version, bundle.model_bytes, Jsonb(json.loads(bundle.metadata_json))),
+                (owner, bundle.version, bundle.model_bytes, Jsonb(metadata)),
             )
 
     def prediction(self, owner, bundle, result):
@@ -124,3 +134,41 @@ class Store:
                 for row in cursor:
                     row["created_at"] = row["created_at"].isoformat()
                     yield row
+
+    # --- Admin › MRN -------------------------------------------------------------------------------------------------
+
+    def admin_models(self, before=None, owner=None, limit=50):
+        """Registro completo, más reciente primero (sin los bytes del modelo)."""
+        with self.connect() as connection:
+            rows = connection.execute(
+                """SELECT m.id, m.owner_id, m.version, m.origen, m.arquitectura, m.precision, m.asignada_desde, m.created_at,
+                          octet_length(m.model) AS bytes, m.metadata->>'red_nombre' AS nombre,
+                          (SELECT count(*) FROM jsonb_object_keys(COALESCE(m.metadata->'roles_map','{}'::jsonb))) AS roles,
+                          (SELECT count(*) FROM jsonb_object_keys(COALESCE(m.metadata->'skills_map','{}'::jsonb))) AS skills,
+                          (a.version = m.version) AS activa
+                   FROM hashcod_minired.models m
+                   LEFT JOIN hashcod_minired.active_pairs a ON a.owner_id = m.owner_id
+                   WHERE (%(owner)s::uuid IS NULL OR m.owner_id = %(owner)s::uuid)
+                     AND (%(before)s::timestamptz IS NULL OR m.created_at < %(before)s::timestamptz)
+                   ORDER BY m.created_at DESC, m.id DESC LIMIT %(limit)s""",
+                {"owner": owner, "before": before, "limit": limit + 1},
+            ).fetchall()
+            totals = connection.execute(
+                "SELECT count(*) AS total, count(DISTINCT owner_id) AS cuentas FROM hashcod_minired.models").fetchone()
+        for row in rows:
+            row["id"], row["owner_id"] = str(row["id"]), str(row["owner_id"])
+            row["asignada_desde"] = str(row["asignada_desde"]) if row["asignada_desde"] else None
+            row["created_at"] = row["created_at"].isoformat()
+            row["activa"] = bool(row["activa"])
+        return rows[:limit], len(rows) > limit, totals
+
+    def admin_model(self, model_id):
+        with self.connect() as connection:
+            row = connection.execute(
+                """SELECT m.id, m.owner_id, m.version, m.model, m.metadata, m.origen, m.arquitectura, m.precision, m.created_at,
+                          (a.version = m.version) AS activa
+                   FROM hashcod_minired.models m LEFT JOIN hashcod_minired.active_pairs a ON a.owner_id = m.owner_id
+                   WHERE m.id = %s""", (model_id,)).fetchone()
+        if row is None:
+            raise MiniredError("model_not_found", "No se encontró esa MRN.", 404)
+        return row

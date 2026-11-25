@@ -129,7 +129,7 @@ function miniredHandle(array $request, array $identity, array $dependencies): ar
 
 /** Fixed private peer: caller input can never select its URL or authentication headers. */
 function miniredPrivateProxy(string $operation, ?array $payload, string $owner): array {
-    if (!in_array($operation, ['status', 'package', 'predict', 'feedback', 'export', 'train_mrn_a01'], true) || !miniredUid($owner) || !function_exists('curl_init')) return ['status' => 0];
+    if (!in_array($operation, ['status', 'package', 'predict', 'feedback', 'export', 'train_mrn_a01', 'admin/models', 'admin/model', 'admin/assign'], true) || !miniredUid($owner) || !function_exists('curl_init')) return ['status' => 0];
     $key = trim((string)getenv('HASHCOD_MINIRED_INTERNAL_KEY'));
     if ($key === '') {
         $file = (string)getenv('HASHCOD_MINIRED_INTERNAL_KEY_FILE');
@@ -137,9 +137,9 @@ function miniredPrivateProxy(string $operation, ?array $payload, string $owner):
         if (is_readable($file) && filesize($file) <= 4096) $key = trim((string)file_get_contents($file));
     }
     if (!preg_match('/^[A-Za-z0-9_-]{32,256}$/D', $key)) return ['status' => 0];
-    $url = 'http://127.0.0.1:8098/internal/minired/' . $operation;
-    $method = in_array($operation, ['status', 'export'], true) ? 'GET' : 'POST';
-    if ($operation === 'export') $url .= '?' . http_build_query($payload ?? []);
+    $url = 'http://127.0.0.1:8098/internal/minired/' . ($operation === 'train_mrn_a01' ? 'mrn-a01/entrenar' : $operation);
+    $method = in_array($operation, ['status', 'export', 'admin/models', 'admin/model'], true) ? 'GET' : 'POST';
+    if ($method === 'GET' && $payload) $url .= '?' . http_build_query($payload);
     $response = ''; $overflow = false;
     $curl = curl_init($url);
     if ($curl === false) return ['status' => 0];

@@ -1,0 +1,63 @@
+/* Admin › MRN (MrnView.jsx): mismos tokens y tarjetas que Mercado y Listado DGII. Lista + detalle al estilo de los bloques
+   maestro-detalle de Watermelon UI, adaptado. */
+.hadm-grid.hmrn { width:100%; max-width:1120px; grid-template-columns:minmax(0,1fr); gap:14px; container: admin-mrn / inline-size; }
+.hmrn-head { display:flex; gap:14px; align-items:center; }
+.hmrn-head > div:nth-child(2) { flex:1; min-width:0; }
+.hmrn-head h1 { margin:2px 0 4px; font-size:24px; letter-spacing:-.01em; }
+.hmrn-head-icon { flex:none; width:44px; height:44px; display:grid; place-items:center; border-radius:12px; background:#f3f0ff; color:#5b3fd6; border:1px solid #ddd5ff; }
+.hmrn-eyebrow { font-size:11px; font-weight:700; letter-spacing:.08em; color:#737373; }
+.hmrn-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.hmrn-stats > div { display:grid; gap:3px; padding:14px; background:#fff; border:1px solid #e5e5e5; border-radius:12px; }
+.hmrn-stats strong { font-size:24px; font-variant-numeric:tabular-nums; }
+.hmrn-stats span { font-size:12px; color:#737373; }
+.hmrn-columns { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:14px; align-items:start; }
+.hmrn-filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+.hmrn-search { flex:1; min-width:180px; display:flex; align-items:center; gap:8px; padding:0 12px; height:38px; border:1px solid #e5e5e5; border-radius:10px; background:#fff; }
+.hmrn-search input { flex:1; min-width:0; border:0; outline:0; font:inherit; font-size:13.5px; background:transparent; }
+.hmrn-search:focus-within { border-color:#171717; }
+.hmrn-owner-filter { display:inline-flex; align-items:center; gap:6px; height:38px; padding:0 10px; border-radius:10px; border:1px solid #ddd5ff; background:#f3f0ff; color:#4c32c0; font:inherit; font-size:12.5px; cursor:pointer; }
+.hmrn-rows { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+.hmrn-row { width:100%; display:flex; justify-content:space-between; gap:12px; padding:12px; border:1px solid #e5e5e5; border-radius:12px; background:#fff; text-align:left; font:inherit; cursor:pointer; transition:border-color .15s, box-shadow .15s; }
+.hmrn-row:hover { border-color:#c9c9c9; }
+.hmrn-row[aria-current] { border-color:#171717; box-shadow:0 0 0 1px #171717; }
+.hmrn-row-main { display:grid; gap:3px; min-width:0; }
+.hmrn-row-main strong { font-size:14px; }
+.hmrn-row-main small, .hmrn-row-meta small { font-size:12px; color:#737373; overflow-wrap:anywhere; }
+.hmrn-row-meta { display:flex; flex-wrap:wrap; justify-content:flex-end; align-content:flex-start; gap:4px 6px; text-align:right; max-width:58%; }
+.hmrn-row-meta small { width:100%; }
+.hmrn .hmrn-link { border:0; background:none; padding:4px 2px; font:inherit; font-size:12px; font-weight:600; color:#4c32c0; cursor:pointer; text-decoration:none; }
+.hmrn .hmrn-link:hover { text-decoration:underline; }
+.hmrn-badge { font-size:11px; font-weight:600; padding:2px 8px; border-radius:999px; background:#f1f1f1; color:#404040; white-space:nowrap; }
+.hmrn-badge[data-tone=ok] { background:#e8f6ef; color:#087e65; }
+.hmrn-more { width:100%; justify-content:center; margin-top:10px; }
+.hmrn-empty, .hmrn-hint { display:grid; justify-items:center; gap:8px; padding:28px 16px; text-align:center; color:#525252; font-size:13px; }
+.hmrn-empty { border:1px dashed #d4d4d4; border-radius:12px; }
+.hmrn-facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; margin:0 0 12px; }
+.hmrn-facts > div { padding:10px; border:1px solid #e5e5e5; border-radius:10px; min-width:0; }
+.hmrn-facts dt { font-size:11px; color:#737373; text-transform:uppercase; letter-spacing:.04em; }
+.hmrn-facts dd { margin:3px 0 0; font-size:13.5px; font-weight:600; overflow-wrap:anywhere; }
+.hmrn-mono { font-family:'IBM Plex Mono',ui-monospace,monospace; font-weight:500 !important; }
+.hmrn-chips { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:10px; }
+.hmrn-chips > strong { width:100%; font-size:12.5px; }
+.hmrn-chip { font-size:12px; padding:3px 9px; border-radius:999px; border:1px solid #e5e5e5; background:#fafafa; }
+.hmrn-chip-role { border-color:#ddd5ff; background:#f3f0ff; color:#4c32c0; font-weight:600; }
+.hmrn-actions { display:flex; gap:8px; flex-wrap:wrap; margin:4px 0 14px; }
+.hmrn-assign { display:grid; gap:8px; padding:14px; border:1px solid #e5e5e5; border-radius:12px; background:#fafafa; }
+.hmrn-assign > strong { display:flex; align-items:center; gap:6px; font-size:14px; }
+.hmrn-assign > span { font-size:12.5px; color:#525252; }
+.hmrn-assign > .hadm-btn { justify-content:center; }
+.hmrn-accounts { list-style:none; margin:0; padding:0; display:grid; gap:4px; max-height:220px; overflow:auto; }
+.hmrn-accounts button { width:100%; display:flex; align-items:center; gap:8px; padding:8px 10px; border:1px solid #e5e5e5; border-radius:8px; background:#fff; font:inherit; font-size:13px; text-align:left; cursor:pointer; overflow-wrap:anywhere; }
+.hmrn-accounts button:hover { border-color:#171717; }
+.hmrn-pick { display:flex; align-items:center; gap:8px; padding:8px 10px; border:1px solid #171717; border-radius:10px; background:#fff; font-size:13.5px; font-weight:600; }
+.hmrn-pick span { flex:1; overflow-wrap:anywhere; }
+.hmrn-icon { border:0; background:none; cursor:pointer; padding:2px; display:grid; place-items:center; color:#525252; }
+.hmrn-msg { display:flex; align-items:flex-start; gap:8px; margin:0; padding:10px 12px; border-radius:10px; font-size:13px; border:1px solid #e5e5e5; background:#fafafa; }
+.hmrn-msg svg { flex:none; margin-top:1px; }
+.hmrn-msg[data-tone=ok] { border-color:#bbe5d3; background:#f0faf5; color:#0b6b4f; }
+.hmrn-msg[data-tone=bad] { border-color:#f3c7cd; background:#fff5f6; color:#a51c30; }
+.hmrn-spin { animation:hmrn-spin 1s linear infinite; vertical-align:-3px; }
+@keyframes hmrn-spin { to { transform:rotate(360deg); } }
+@container admin-mrn (max-width:780px) { .hmrn-columns { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:520px) { .hmrn-stats { grid-template-columns:1fr; } .hmrn-row { flex-direction:column; } .hmrn-row-meta { max-width:none; justify-content:flex-start; text-align:left; } .hmrn-head { flex-wrap:wrap; } }
+@media (prefers-reduced-motion:reduce) { .hmrn-spin { animation:none; } .hmrn-row { transition:none; } }

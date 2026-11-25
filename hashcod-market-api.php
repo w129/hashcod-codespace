@@ -44,6 +44,8 @@ function hashcodMarketInput(): array {
 }
 
 function hashcodMarketRead(bool $admin): never {
+    if ($admin && ($_GET['assets'] ?? '') === 'eligible') hashcodMarketJson(['ok'=>true,'assets'=>hmAssetCatalog()]);
+    if (!$admin && ($_GET['assets'] ?? '') === 'mine') hashcodMarketJson(['ok'=>true,'assets'=>hmAssetMine()]);
     $catalog = hashcodMarketCatalog($admin);
     if (!array_key_exists('symbol', $_GET)) {
         $result = ['ok'=>true, 'instruments'=>array_values(array_map('hashcodMarketInstrumentView', $catalog))];
@@ -102,7 +104,7 @@ function hashcodMarketAdminChange(): never {
 /** Called after the platform's normal security bootstrap and exact route check in router.php. */
 function hashcodMarketServe(bool $admin): never {
     $method = (string)($_SERVER['REQUEST_METHOD'] ?? 'GET');
-    $allowed = $admin ? ['GET', 'POST'] : ['GET'];
+    $allowed = ['GET', 'POST'];
     if (!in_array($method, $allowed, true)) {
         header('Allow: ' . implode(', ', $allowed));
         hashcodMarketJson(['ok'=>false, 'error'=>'Método no permitido.'], 405);
@@ -123,6 +125,12 @@ function hashcodMarketServe(bool $admin): never {
             throw new HashcodMarketInputError('Demasiadas solicitudes. Intenta de nuevo más tarde.', 429);
         }
         if ($method === 'GET') hashcodMarketRead($admin);
+        if (!$admin) {
+            $body=hashcodMarketInput();
+            if (($body['action'] ?? '') === 'asset-consent') hashcodMarketJson(['ok'=>true,'asset'=>hmAssetConsent($body)]);
+            if (($body['action'] ?? '') === 'asset-revoke') { hmAssetRevoke($body); hashcodMarketJson(['ok'=>true]); }
+            throw new HashcodMarketInputError('Acción no autorizada.',403);
+        }
         hashcodMarketAdminChange();
     } catch (HashcodMarketInputError $error) {
         hashcodMarketJson(['ok'=>false, 'error'=>$error->getMessage()], $error->getCode());

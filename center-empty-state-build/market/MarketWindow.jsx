@@ -4,6 +4,7 @@ import { ToggleGroup } from 'radix-ui';
 import { Activity, ChartCandlestick, ChartLine, Layers, LoaderCircle, RefreshCw, Search } from 'lucide-react';
 import MarketChart from './MarketChart';
 import IndexLogo from './IndexLogo';
+import MarketAssetConsent from './MarketAssetConsent';
 import { rsi, sma } from './series.mjs';
 import './market.css';
 
@@ -18,7 +19,7 @@ async function getMarket(query, signal) {
   return data;
 }
 
-const timeLabel = time => new Intl.DateTimeFormat('es', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' }).format(time * 1000);
+const timeLabel = time => new Intl.DateTimeFormat('es', { dateStyle: 'medium', timeStyle: 'medium', timeZone: 'UTC' }).format(time * 1000);
 
 function PriceSummary({ candles, digits, indicators }) {
   const recent = candles.at(-1);
@@ -77,24 +78,24 @@ export default function MarketWindow() {
         const data = await getMarket(`?${new URLSearchParams({ symbol, interval })}`, abort.signal);
         if (!abort.signal.aborted) { setDetail(data); setDetailError(''); }
       } catch (error) { if (!abort.signal.aborted) setDetailError(error.message); }
-      if (!abort.signal.aborted && selected?.recipeMode === 'runner') timer = setTimeout(load, 1000);
+      if (!abort.signal.aborted && ['runner','assets'].includes(selected?.recipeMode)) timer = setTimeout(load, selected?.recipeMode === 'assets' ? 5000 : 1000);
     }
     load();
     return () => { clearTimeout(timer); abort.abort(); };
   }, [symbol, interval, revision, selected?.recipeMode]);
 
-  useEffect(() => { if (selected?.recipeMode === 'runner') setInterval('1s'); }, [symbol, selected?.recipeMode]);
+  useEffect(() => { if (['runner','assets'].includes(selected?.recipeMode)) setInterval('1s'); }, [symbol, selected?.recipeMode]);
 
   function resetView(value) {
     setSelection(value);
     setDetailError('');
-    setInterval(catalog?.find(row => row.symbol === value)?.recipeMode === 'runner' ? '1s' : '1d');
+    setInterval(['runner','assets'].includes(catalog?.find(row => row.symbol === value)?.recipeMode) ? '1s' : '1d');
   }
 
   return <motion.section initial={reduced ? false : {opacity:0,y:5}} animate={{opacity:1,y:0}} transition={{duration:0.2}} className="hmarket" aria-labelledby={title}>
     <header className="hmarket-header">
       <div className="hmarket-brand"><img src="/favicon.svg" width="36" height="36" alt="Hashcod Codespace" /><div><span className="hm-account-eyebrow">HASHCOD / MARKET</span><h2 id={title}>Mercado</h2><p>Acciones, índices, divisas y cripto</p></div></div>
-      <button className="hmarket-control" type="button" onClick={() => setRevision(value => value + 1)}><RefreshCw size={15}/> Actualizar</button>
+      <div className="hm-market-actions"><MarketAssetConsent/><button className="hmarket-control" type="button" onClick={() => setRevision(value => value + 1)}><RefreshCw size={15}/> Actualizar</button></div>
     </header>
     {listError && <p className="hmarket-state" role="alert">{listError}</p>}
     {!catalog && !listError && <p className="hmarket-state" role="status">Cargando instrumentos…</p>}
@@ -114,14 +115,16 @@ export default function MarketWindow() {
           <ToggleGroup.Root type="single" className="hm-chart-toggle" value={mode} aria-label="Tipo de gráfico" onValueChange={value => { if(value) setMode(value); }}><ToggleGroup.Item value="candles" className="hmarket-control" aria-label="Velas OHLC" title="Velas OHLC"><ChartCandlestick size={17}/></ToggleGroup.Item><ToggleGroup.Item value="line" className="hmarket-control" aria-label="Línea de cierre" title="Línea de cierre"><ChartLine size={17}/></ToggleGroup.Item></ToggleGroup.Root>
           <button className="hmarket-control" type="button" aria-pressed={indicators} onClick={() => setIndicators(value => !value)}><Activity size={15}/> Indicadores</button>
         </div>
+        {selected.recipeMode==='assets' && <p className="hmarket-state hm-market-note">Índice de activos digitales · puntos, no precio negociable. {shown?.assetIndex?.status==='suspended'?'Suspendido: activo sin autorización vigente.':shown?.assetIndex?.status==='observed'?'Valoración basada en observaciones registradas.':'Sin valoración observable todavía.'}</p>}
         <PriceSummary candles={candles} digits={digits} indicators={indicators} />
         <div className="hmarket-stage" aria-busy={!shown && !detailError}>
           {detailError ? <p className="hmarket-state" role="alert">{detailError}</p>
             : !shown ? <div className="hm-account-empty" role="status"><LoaderCircle size={24} className="hm-market-spin"/><span>Cargando gráfico…</span></div>
               : candles.length ? <MarketChart candles={candles} digits={digits} mode={mode} indicators={indicators} interval={interval} symbol={symbol} />
-                : <p className="hmarket-state">{shown.runner ? (shown.runner.state === 'running' ? (selected.synthetic ? 'Algoritmo activo. Generando las primeras velas sintéticas…' : 'Algoritmo activo. Esperando operaciones reales del proveedor.') : 'Algoritmo: ' + (shown.runner.error || shown.runner.state)) : `Este instrumento no tiene velas para ${INTERVALS[interval]}.`}{shown.availableIntervals?.length > 0 && <> Disponibles: {shown.availableIntervals.map(id => INTERVALS[id] ?? id).join(', ')}.</>}</p>}
+                : <p className="hmarket-state">{shown.runner ? (shown.runner.state === 'running' ? (selected.synthetic ? 'Algoritmo activo. Generando las primeras velas sintéticas…' : 'Algoritmo activo. Esperando operaciones reales del proveedor.') : 'Algoritmo: ' + (shown.runner.error || shown.runner.state)) : (selected.recipeMode==='assets'?'Esperando observaciones económicas válidas de todos los activos.':`Este instrumento no tiene velas para ${INTERVALS[interval]}.`)}{shown.availableIntervals?.length > 0 && <> Disponibles: {shown.availableIntervals.map(id => INTERVALS[id] ?? id).join(', ')}.</>}</p>}
         </div>
-        {candles.length > 0 && <footer className="hmarket-note"><span>{selected.synthetic ? 'Precios sintéticos · demostración' : shown.runner ? 'Datos recibidos del proveedor' : 'Histórico importado'} · {timeLabel(shown.asOf ?? candles.at(-1).time)} UTC</span><a href="https://www.tradingview.com/" target="_blank" rel="noreferrer noopener">TradingView Lightweight Charts™ · © 2025 TradingView, Inc.</a></footer>}
+        {candles.length > 0 && <footer className="hmarket-note"><span>{selected.synthetic ? 'Precios sintéticos · demostración' : selected.recipeMode==='assets' ? 'Observaciones económicas registradas' : shown.runner ? 'Datos recibidos del proveedor' : 'Histórico importado'} · {timeLabel(shown.asOf ?? candles.at(-1).time)} UTC</span><a href="https://www.tradingview.com/" target="_blank" rel="noreferrer noopener">TradingView Lightweight Charts™ · © 2025 TradingView, Inc.</a></footer>}
+        {shown?.assetIndex && <section className="hm-index-composition"><h3>Composición del índice</h3>{shown.assetIndex.composition.map(a=><div key={a.id}><span>{a.name}</span><strong>{(a.weight/100).toFixed(2)}%</strong></div>)}</section>}
       </div>
       <aside className="hmarket-list" aria-label="Instrumentos">
         <div className="hmarket-list-tools"><div className="hm-watchlist-title"><Layers size={15}/> Instrumentos <span>{catalog.length}</span></div>

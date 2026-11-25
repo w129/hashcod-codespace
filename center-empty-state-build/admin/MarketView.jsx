@@ -6,12 +6,13 @@ import { fetchWithActionProof } from './adminPasskey';
 import { MARKET_IMPORT_BYTES, MARKET_IMPORT_ROWS, parseMarketHistory } from './market-import.mjs';
 import IndexLogo from '../market/IndexLogo';
 import IndexLogoEditor from './IndexLogoEditor';
+import AssetComposer from './AssetComposer';
 import './market-admin.css';
 
 const ENDPOINT = '/api/admin/market';
 const KINDS = { forex: 'Divisas', index: 'Índices', stock: 'Acciones', crypto: 'Cripto', commodity: 'Materias primas' };
 const INTERVALS = { '1s': '1 segundo', '1h': '1 hora', '4h': '4 horas', '1d': '1 día', '1w': '1 semana' };
-const EMPTY = { symbol: '', name: '', kind: 'index', provider: '', active: false, recipeMode: 'runner', runnerMode: 'demo' };
+const EMPTY = { symbol: '', name: '', kind: 'index', provider: 'Hashcod Digital Assets', active: false, recipeMode: 'assets', runnerMode: 'live', members: [] };
 const SYMBOL = /^[A-Z0-9][A-Z0-9._:-]{0,23}$/;
 
 async function marketResult(response) {
@@ -105,16 +106,18 @@ function InstrumentEditor({ draft, selected, busy, writable, onChange, onSave, e
         <div className="hmarket-admin-fields">
           <label className="hadm-field"><span>Símbolo</span><input name="symbol" value={draft.symbol} onChange={change} required readOnly={Boolean(selected)} maxLength={24} spellCheck={false} autoComplete="off" placeholder="EURUSD" /></label>
           <label className="hadm-field"><span>Nombre</span><input name="name" value={draft.name} onChange={change} required maxLength={80} placeholder="Euro / dólar" /></label>
-          <label className="hadm-field"><span>Tipo</span><select name="kind" value={draft.kind} onChange={change}>{Object.entries(KINDS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
-          <label className="hadm-field"><span>Proveedor de cotizaciones</span><input name="provider" value={draft.provider} onChange={change} required maxLength={80} placeholder="Nombre del proveedor o mercado" /></label>
+          <label className="hadm-field"><span>Tipo</span><select name="kind" disabled={draft.savedRecipeMode==='assets'} value={draft.kind} onChange={change}>{Object.entries(KINDS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
+          <label className="hadm-field"><span>Proveedor de cotizaciones</span><input readOnly={draft.kind==='index' && draft.recipeMode==='assets'} name="provider" value={draft.provider} onChange={change} required maxLength={80} placeholder="Nombre del proveedor o mercado" /></label>
         </div>
         {draft.kind === 'index' && <>
-          <label className="hadm-field"><span>Tipo de algoritmo</span><select name="recipeMode" value={draft.recipeMode || 'filter'} onChange={change}><option value="runner">Python continuo (integrado)</option><option value="filter">Filtro de velas existentes (keep)</option></select></label>
+          <label className="hadm-field"><span>Motor del índice</span><select name="recipeMode" disabled={draft.savedRecipeMode==='assets'} value={draft.recipeMode || 'assets'} onChange={change}><option value="assets">Activos digitales de Files</option><option value="runner">Python continuo (integrado)</option><option value="filter">Filtro de velas existentes (keep)</option></select></label>
+          {draft.recipeMode === 'assets' ? <AssetComposer members={draft.members||[]} disabled={busy||!writable} locked={Boolean(selected&&draft.savedRecipeMode==='assets')} onChange={members=>onChange(old=>({...old,members}))}/> : <>
           {draft.recipeMode === 'runner' && <label className="hadm-field"><span>Origen de precios</span><select name="runnerMode" value={draft.runnerMode || 'live'} onChange={change}><option value="demo">Autónomo · índice sintético (demostración)</option><option value="live">Cotizaciones reales · proveedor externo</option></select></label>}
           {draft.recipeMode === 'runner' && draft.runnerMode === 'demo' && <p className="hadm-note" role="note">El archivo genera valores sintéticos para demostración. No son operaciones reales ni precios para operar con dinero real.</p>}
           <AlgorithmUpload key={draft.recipeMode} hasRecipe={draft.hasRecipe} required={!draft.hasRecipe || Boolean(selected && (draft.recipeMode || 'filter') !== (draft.savedRecipeMode || 'filter'))} disabled={busy || !writable}/>
           <p className="hadm-note">{draft.hasRecipe ? 'Regla cargada. Selecciona otro archivo para reemplazarla. ' : ''}{draft.recipeMode === 'runner' ? (draft.runnerMode === 'demo' ? 'El algoritmo genera sus propias velas sin proveedor externo.' : 'Las velas se forman con operaciones reales recibidas del proveedor.') : 'La función keep selecciona velas reales sin modificar sus precios.'}</p>
           {draft.recipeMode !== 'runner' && <details><summary>Ejemplo de regla</summary><pre className="hmarket-recipe-example">{'def keep(time, open, high, low, close, volume):\n    return close > 0'}</pre></details>}
+          </>}
         </>}
         <div className="hm-publish"><div><strong id="hm-publish-label">Publicar instrumento</strong><span>Mostrar en las cuentas</span></div><Switch.Root className="hm-switch" checked={draft.active} disabled={busy || !writable} aria-labelledby="hm-publish-label" onCheckedChange={active => onChange(previous => ({...previous, active}))}><Switch.Thumb className="hm-switch-thumb"/></Switch.Root></div>
         <div className="hmarket-admin-actions"><button type="submit" className="hadm-btn hsec-primary">{busy ? <LoaderCircle className="hm-spin" size={16}/> : <CheckCircle2 size={16}/>} {busy ? 'Guardando cambios…' : 'Guardar instrumento'}</button></div>
@@ -252,7 +255,7 @@ export default function MarketView() {
       if (file?.name && !/\.py$/i.test(file.name)) throw new Error('Selecciona un archivo .py.');
       const recipe = file?.name ? await file.text() : undefined;
       if (file?.name && !recipe?.trim()) throw new Error('El archivo .py no contiene una regla.');
-      const data = await marketAction({ action: 'save', instrument: { symbol, name, kind: draft.kind, source: 'import', provider: draft.provider.trim(), active: draft.active, recipeMode: draft.recipeMode || 'filter', runnerMode: draft.runnerMode || 'live', logo: draft.logo ?? null }, recipe }, symbol);
+      const data = await marketAction({ action: 'save', instrument: { symbol, name, kind: draft.kind, source: 'import', provider: draft.provider.trim(), active: draft.active, recipeMode: draft.recipeMode || 'filter', runnerMode: draft.runnerMode || 'live', logo: draft.logo ?? null, members:draft.members || [] }, recipe }, symbol);
       const next = data.instrument;
       setCatalog(current => ({ ...current, instruments: [...current.instruments.filter(item => item.symbol !== symbol), next].sort((a, b) => a.symbol.localeCompare(b.symbol)) }));
       setSelected(next.symbol);
@@ -294,6 +297,7 @@ export default function MarketView() {
       <div className="hmarket-admin-details">
         <InstrumentEditor key={selected} draft={draft} selected={selected} busy={busy} writable={writable} onChange={setDraft} onSave={save} editorRef={editorRef} />
         {instrument?.recipeMode === 'runner' && <RunnerStatus instrument={instrument} />}
+        {instrument?.recipeMode === 'assets' && <section className="hadm-card"><header className="hadm-card-head"><h2>Motor de activos</h2></header><p className="hadm-note">{instrument.members?.length||0} activos incorporados. Las cotizaciones se calculan únicamente desde observaciones económicas del diario firmado.</p></section>}
         <HistoryEditor key={`${selected}:${instrument?.source || ''}`} instrument={instrument} busy={busy} writable={writable} onImport={importHistory} />
       </div>
     </div>}

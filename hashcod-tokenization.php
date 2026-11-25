@@ -103,7 +103,13 @@ if ($action === 'submit') {
     }
 }
 if ($action === 'submit') {
-    hcsForwardResponse(hcsCall('tokenization.submit', $forward));
+    $response = hcsCall('tokenization.submit', $forward);
+    $result = json_decode($response['raw'], true);
+    if (!empty($result['ok']) && is_string($result['request']['id'] ?? null)) {
+        try { require_once __DIR__.'/hashcod-market-lib.php'; hmAssetOwnerRemember($result['request']['id'], $session['uid'], $forward['id']); }
+        catch (Throwable $error) { error_log('[market-assets] owner binding unavailable'); }
+    }
+    hcsForwardResponse($response);
 }
 $result = tokenizationWorker($action, $forward);
 $data = $result['data'];

@@ -224,8 +224,9 @@ func (a *api) serve() http.Handler {
 			// VectorCraft (WASM + WebGPU/WebGL2) en un iframe del mismo origen dentro de CipherLine: sin red externa
 			w.Header().Set("X-Frame-Options", "SAMEORIGIN")
 			w.Header().Set("Content-Security-Policy", "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'self' blob:; frame-ancestors 'self'; object-src 'none'; base-uri 'none'; form-action 'none'")
-		} else if up == "/pdfcraft" || strings.HasPrefix(up, "/pdfcraft/") {
-			// PdfCraft (WASM + WebGL2, worker de OCR) en un iframe del mismo origen: sin red externa; lee sus modelos de OCR de /pdfcraft/models/
+		} else if up == "/pdfcraft" || strings.HasPrefix(up, "/pdfcraft/") || up == "/wordcraft" || strings.HasPrefix(up, "/wordcraft/") {
+			// PdfCraft (WASM + WebGL2, worker de OCR) y WordCraft en un iframe del mismo origen: sin red externa; PdfCraft lee sus modelos
+			// de OCR de /pdfcraft/models/ y WordCraft trae sus fuentes dentro del motor
 			w.Header().Set("X-Frame-Options", "SAMEORIGIN")
 			w.Header().Set("Content-Security-Policy", "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' blob: data:; worker-src 'self' blob:; frame-ancestors 'self'; object-src 'none'; base-uri 'none'; form-action 'none'")
 		} else if up == "/univer" || strings.HasPrefix(up, "/univer/") {

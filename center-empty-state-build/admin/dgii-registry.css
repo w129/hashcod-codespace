@@ -1,0 +1,39 @@
+/* Negocio › Listado DGII (DgiiRegistryView.jsx). Mismos tokens y tarjetas del Admin; zona de soltar al estilo de los
+   dropzones de Watermelon UI, adaptada. */
+.hadm-grid.hdgii { width:100%; max-width:960px; grid-template-columns:minmax(0,1fr); gap:14px; }
+.hdgii-head { display:flex; gap:14px; align-items:center; }
+.hdgii-head h1 { margin:2px 0 4px; font-size:24px; letter-spacing:-.01em; }
+.hdgii-head-icon { flex:none; width:44px; height:44px; display:grid; place-items:center; border-radius:12px; background:#f0faf5; color:#0b6b4f; border:1px solid #bbe5d3; }
+.hdgii-eyebrow { font-size:11px; font-weight:700; letter-spacing:.08em; color:#737373; }
+.hdgii-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin-bottom:12px; }
+.hdgii-stats > div { display:grid; gap:3px; padding:12px; border:1px solid #e5e5e5; border-radius:10px; min-width:0; }
+.hdgii-stats strong { font-size:20px; font-variant-numeric:tabular-nums; }
+.hdgii-stats span { font-size:12px; color:#737373; }
+.hdgii-file { font-size:14px !important; overflow-wrap:anywhere; }
+.hdgii-msg { display:flex; align-items:flex-start; gap:8px; margin:10px 0 0; padding:10px 12px; border-radius:10px; font-size:13px; line-height:1.45; border:1px solid #e5e5e5; background:#fafafa; color:#404040; flex-wrap:wrap; }
+.hdgii-msg svg { flex:none; margin-top:1px; }
+.hdgii-msg small { width:100%; padding-left:24px; color:inherit; opacity:.75; }
+.hdgii-msg[data-tone=ok] { border-color:#bbe5d3; background:#f0faf5; color:#0b6b4f; }
+.hdgii-msg[data-tone=bad] { border-color:#f3c7cd; background:#fff5f6; color:#a51c30; }
+.hdgii-msg[data-tone=warn] { border-color:#f5dfa8; background:#fffaeb; color:#8a5a00; }
+.hdgii-test { margin-top:12px; }
+.hdgii-test-row { display:flex; gap:8px; }
+.hdgii-test-row input { flex:1; min-width:0; font-variant-numeric:tabular-nums; }
+.hdgii-steps { list-style:none; margin:0 0 12px; padding:0; display:grid; gap:8px; }
+.hdgii-steps li { display:flex; gap:10px; align-items:flex-start; }
+.hdgii-steps li > span { flex:none; width:22px; height:22px; border-radius:50%; background:#171717; color:#fff; font-size:12px; font-weight:700; display:grid; place-items:center; }
+.hdgii-steps p { margin:2px 0 0; font-size:13.5px; line-height:1.5; color:#404040; }
+.hdgii-steps a { display:inline-flex; align-items:center; gap:4px; font-weight:600; color:#171717; }
+.hdgii-drop { display:grid; justify-items:center; gap:8px; padding:26px 16px; border:1px dashed #c9c9c9; border-radius:12px; background:#fafafa; text-align:center; transition:background .18s,border-color .18s; }
+.hdgii-drop-on { border-color:#171717; background:#f2f2f2; }
+.hdgii-drop > span { font-size:12.5px; color:#525252; }
+.hdgii-pick { position:relative; overflow:hidden; cursor:pointer; }
+.hdgii-pick input { position:absolute; inset:0; opacity:0; cursor:pointer; }
+.hdgii-progress { width:min(360px,100%); height:6px; border-radius:999px; background:#e5e5e5; overflow:hidden; }
+.hdgii-progress i { display:block; height:100%; background:#171717; border-radius:inherit; transition:width .25s; }
+.hdgii-progress i[data-processing] { animation:hdgii-pulse 1.2s ease-in-out infinite; }
+.hdgii-spin { animation:hdgii-spin 1s linear infinite; vertical-align:-3px; }
+@keyframes hdgii-spin { to { transform:rotate(360deg); } }
+@keyframes hdgii-pulse { 50% { opacity:.45; } }
+@media (prefers-reduced-motion:reduce) { .hdgii-spin,.hdgii-progress i[data-processing] { animation:none; } .hdgii-drop,.hdgii-progress i { transition:none; } }
+@media (max-width:520px) { .hdgii-test-row { flex-direction:column; } .hdgii-head { align-items:flex-start; } }

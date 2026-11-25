@@ -31,6 +31,7 @@ const Icon = ({ d, size = 18 }) => <svg width={size} height={size} viewBox="0 0 
 const ICON = {
   menu: 'M4 6h16M4 12h16M4 18h16', panel: 'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z', users: 'M19 21v-2a4 4 0 00-4-4H9a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z',
   bag: 'M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0', shield: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z', out: 'M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9',
+  market: 'M7 4v3M7 17v3M17 4v5M17 19v1M5 7h4v10H5zM15 9h4v10h-4z',
   up: 'M12 19V5M5 12l7-7 7 7', down: 'M12 5v14M19 12l-7 7-7-7', flat: 'M5 12h14', refresh: 'M21 12a9 9 0 11-3-6.7M21 3v6h-6',
 };
 const GROUP_ICON = { usuarios: ICON.users, negocio: ICON.bag, infraestructura: 'M3.5 4h17v6.5h-17zM3.5 13.5h17V20h-17zM7.5 7.25h.01M7.5 16.75h.01', seguridad: ICON.shield };
@@ -44,7 +45,7 @@ const MENU = [
   { id: 'dokploy', label: 'Dokploy', view: 'dokploy', icon: 'dokploy' },
   // OpencriptG: el programa de escritorio en modo web, dentro del panel (OpencriptgView.jsx, docs/OPENCRIPTG_ADMIN.md)
   { id: 'opencriptg', label: 'OpencriptG', view: 'opencriptg', icon: 'opencriptg' },
-  { id: 'market', label: 'Mercado', view: 'mercado' },
+  { id: 'market', label: 'Mercado', view: 'mercado', icon: 'market' },
 ];
 const PROVIDER_LABEL = { email: 'Correo y contraseña', github: 'GitHub', google: 'Google', discord: 'Discord' };
 
@@ -104,7 +105,7 @@ function Sidebar({ open, onClose, view, onView }) {
                   </AccordionItem>
                 </Accordion>
               : item.view
-                ? <HighlightItem key={item.id} value={item.id}><a href={`/hashcod-admin#${item.view}`} className="hadm-menu-link hadm-menu-link--tool" aria-current={view === item.view ? 'page' : undefined} onClick={e => { e.preventDefault(); onView(item.view); }}><span className="hadm-menu-label">{item.icon === 'dokploy' ? <DokployIcon size={20} /> : item.icon === 'opencriptg' ? <OpencriptgIcon size={20} /> : <Icon d={ICON.panel} />}{item.label}</span></a></HighlightItem>
+                ? <HighlightItem key={item.id} value={item.id}><a href={`/hashcod-admin#${item.view}`} className="hadm-menu-link hadm-menu-link--tool" aria-current={view === item.view ? 'page' : undefined} onClick={e => { e.preventDefault(); onView(item.view); }}><span className="hadm-menu-label">{item.icon === 'dokploy' ? <DokployIcon size={20} /> : item.icon === 'opencriptg' ? <OpencriptgIcon size={20} /> : <Icon d={ICON[item.icon] || ICON.panel} />}{item.label}</span></a></HighlightItem>
                 : <HighlightItem key={item.id} value={item.id}><a href="/hashcod-admin" className="hadm-menu-link" aria-current={item.current && view === 'panel' ? 'page' : undefined} onClick={e => { e.preventDefault(); onView('panel'); }}><span className="hadm-menu-label"><Icon d={ICON.panel} />{item.label}</span></a></HighlightItem>)}
         </Highlight>
       </nav>

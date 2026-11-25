@@ -24,8 +24,9 @@ def finite(value, minimum=0):
     return type(value) in (int, float) and math.isfinite(value) and value >= minimum
 
 class Market:
-    def __init__(self, symbol, key, source, mode='live'):
+    def __init__(self, symbol, key, source, mode='live', restarts=0):
         self.symbol, self.key, self.mode = symbol, key, mode
+        self.source, self.restarts, self.started_at, self.failed_at = source, restarts, time.monotonic(), None
         self.state, self.error = 'starting', None
         self.bars, self.expected, self.ids = OrderedDict(), OrderedDict(), OrderedDict()
         self.guard = threading.RLock()
@@ -61,7 +62,7 @@ class Market:
 
     def fail(self, reason):
         with self.guard:
-            self.state, self.error = 'failed', reason
+            self.state, self.error, self.failed_at = 'failed', reason, time.monotonic()
         if self.proc.poll() is None:
             self.proc.kill()
 
@@ -180,6 +181,16 @@ class Market:
                 self.ids.popitem(last=False)
             return True
 
+    def revived(self):
+        """A failed algorithm (CPU limit reached, crash, a restart of the container) restarts by itself: after 10 s, then
+        20, 40… up to 5 min between attempts. A run that lasted 10 min before failing starts counting again from zero."""
+        if self.state != 'failed' or self.failed_at is None:
+            return None
+        restarts = 0 if self.failed_at - self.started_at >= 600 else self.restarts
+        if time.monotonic() - self.failed_at < min(300, 10 * 2 ** restarts):
+            return None
+        self.stop()
+        return Market(self.symbol, self.key, self.source, self.mode, restarts + 1)
     def snapshot(self):
         with self.guard:
             return dict(state=self.state, error=self.error, key=self.key, mode=self.mode, synthetic=self.mode == 'demo', candles=list(self.bars.values()))
@@ -208,6 +219,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 raise ValueError('Instrumento inválido.')
             with lock:
                 market = markets.get(symbol)
+                if market and market.key == key and self.path != '/start':
+                    revived = market.revived()
+                    if revived:
+                        market = markets[symbol] = revived
                 if self.path == '/start':
                     mode = body.get('mode','live')
                     if mode not in ('live','demo'):

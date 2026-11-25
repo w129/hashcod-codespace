@@ -92,3 +92,6 @@ jupyter-lite/.jupyterlite.doit.db
 jupyter-lite/_output/
 jupyter-lite/extensions/*/node_modules/
 jupyter-lite/extensions/*/lib/
+
+# graphify (mapa del código generado en local)
+graphify-out/

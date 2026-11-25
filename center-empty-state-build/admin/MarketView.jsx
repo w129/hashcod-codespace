@@ -1,12 +1,14 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Switch } from 'radix-ui';
-import { Activity, AlertCircle, CheckCircle2, Code2, Database, Eye, FileCode, Layers, LoaderCircle, Plus, RefreshCw, Search, UploadCloud } from 'lucide-react';
+import { Activity, AlertCircle, CheckCircle2, Code2, Database, Download, Eye, FileCode, Layers, LineChart, LoaderCircle, Plus, RefreshCw, Search, Sparkles, UploadCloud } from 'lucide-react';
 import { fetchWithActionProof } from './adminPasskey';
 import { MARKET_IMPORT_BYTES, MARKET_IMPORT_ROWS, parseMarketHistory } from './market-import.mjs';
 import IndexLogo from '../market/IndexLogo';
 import IndexLogoEditor from './IndexLogoEditor';
 import AssetComposer from './AssetComposer';
+import MarketChart from '../market/MarketChart';
+import { MARKET_TEMPLATES } from './market-templates.mjs';
 import './market-admin.css';
 
 const ENDPOINT = '/api/admin/market';
@@ -33,7 +35,7 @@ function MarketStats({ instruments }) {
   ];
   return <div className="hm-stat-grid">{items.map(({label,value,Icon}) => <div className="hm-stat" key={label}><Icon size={18} aria-hidden="true"/><strong>{value}</strong><span>{label}</span></div>)}</div>;
 }
-function AlgorithmUpload({ required, hasRecipe, disabled }) {
+function AlgorithmUpload({ required, hasRecipe, disabled, preset }) {
   const input = useRef(null);
   const [file, setFile] = useState(null);
   const [dragging, setDragging] = useState(false);
@@ -42,6 +44,15 @@ function AlgorithmUpload({ required, hasRecipe, disabled }) {
     setFile(value || null);
     setError(value && (!/\.py$/i.test(value.name) || !value.size) ? 'Selecciona un archivo Python .py no vacío.' : '');
   }
+  useEffect(() => {
+    if (!preset?.file || !input.current) return;
+    try {
+      const transfer = new DataTransfer();
+      transfer.items.add(preset.file);
+      input.current.files = transfer.files;
+      choose(preset.file);
+    } catch { setError('No se pudo cargar la plantilla: descárgala y selecciónala.'); }
+  }, [preset?.nonce]);
   function drop(event) {
     event.preventDefault();
     setDragging(false);
@@ -63,12 +74,44 @@ function AlgorithmUpload({ required, hasRecipe, disabled }) {
     <div className={'hm-upload' + (dragging ? ' hm-upload-drag' : '')} onDragOver={event => { event.preventDefault(); if (!disabled) setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={drop}>
       <span className="hm-upload-icon">{file ? <FileCode size={24}/> : <UploadCloud size={24}/>}</span>
       <strong>{file ? file.name : hasRecipe ? 'Reemplazar algoritmo' : 'Cargar algoritmo Python'}</strong>
+      {preset?.file && file === preset.file && <span className="hm-upload-preset">Plantilla «{preset.title}» lista para guardar</span>}
       <span>{file ? (file.size / 1024).toLocaleString('es',{maximumFractionDigits:1}) + ' KiB' : 'Arrastra un archivo .py o selecciónalo'}</span>
       <label className="hm-upload-button">Seleccionar archivo<input id="hm-algorithm-file" ref={input} type="file" name="recipe" accept=".py,text/x-python" required={required} disabled={disabled} onChange={event => choose(event.target.files?.[0])}/></label>
     </div>
     {error && <p className="hadm-error-text" role="alert">{error}</p>}
   </div>;
 }
+function downloadTemplate(template) {
+  const url = URL.createObjectURL(new Blob([template.source], { type: 'text/x-python' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = template.file;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/** Plantillas probadas con el ejecutor integrado (market-templates.mjs): un clic deja el motor y el archivo listos. */
+function TemplateGallery({ active, disabled, onUse }) {
+  const tags = { demo: 'Sintético', live: 'Cotizaciones reales', filter: 'Filtro' };
+  return <div className="hm-templates" role="group" aria-labelledby="hm-templates-title">
+    <div className="hm-templates-head"><Sparkles size={16} aria-hidden="true"/><div><strong id="hm-templates-title">Empieza con una plantilla</strong><span>Probadas con el ejecutor integrado. Úsalas tal cual o descárgalas para adaptarlas.</span></div></div>
+    <div className="hm-template-grid">{MARKET_TEMPLATES.map(template => {
+      const on = active === template.id;
+      return <article key={template.id} className={'hm-template' + (on ? ' hm-template-on' : '')}>
+        <span className="hm-template-tag">{tags[template.recipeMode === 'filter' ? 'filter' : template.runnerMode]}</span>
+        <strong>{template.title}</strong>
+        <p>{template.summary}</p>
+        <div className="hm-template-actions">
+          <button type="button" className="hadm-btn hm-template-use" aria-pressed={on} disabled={disabled} onClick={() => onUse(template)}>{on ? <><CheckCircle2 size={15}/> En uso</> : 'Usar plantilla'}</button>
+          <button type="button" className="hadm-btn hm-template-download" onClick={() => downloadTemplate(template)} aria-label={`Descargar ${template.file}`} title={`Descargar ${template.file}`}><Download size={15}/></button>
+        </div>
+      </article>;
+    })}</div>
+  </div>;
+}
+
 function InstrumentList({ instruments, selected, onPick, busy }) {
   const [search, setSearch] = useState('');
   const matches = useMemo(() => {
@@ -94,6 +137,11 @@ function InstrumentList({ instruments, selected, onPick, busy }) {
 }
 
 function InstrumentEditor({ draft, selected, busy, writable, onChange, onSave, editorRef }) {
+  const [preset, setPreset] = useState(null);
+  function applyTemplate(template) {
+    onChange(previous => ({ ...previous, kind: 'index', recipeMode: template.recipeMode, runnerMode: template.runnerMode }));
+    setPreset({ id: template.id, title: template.title, nonce: Date.now(), file: new File([template.source], template.file, { type: 'text/x-python' }) });
+  }
   function change(event) {
     const { name, type, checked, value } = event.target;
     onChange(previous => ({ ...previous, [name]: type === 'checkbox' ? checked : value }));
@@ -111,10 +159,11 @@ function InstrumentEditor({ draft, selected, busy, writable, onChange, onSave, e
         </div>
         {draft.kind === 'index' && <>
           <label className="hadm-field"><span>Motor del índice</span><select name="recipeMode" disabled={draft.savedRecipeMode==='assets'} value={draft.recipeMode || 'assets'} onChange={change}><option value="assets">Activos digitales de Files</option><option value="runner">Python continuo (integrado)</option><option value="filter">Filtro de velas existentes (keep)</option></select></label>
+          {draft.savedRecipeMode !== 'assets' && <TemplateGallery active={preset?.id} disabled={busy || !writable} onUse={applyTemplate}/>}
           {draft.recipeMode === 'assets' ? <AssetComposer members={draft.members||[]} disabled={busy||!writable} locked={Boolean(selected&&draft.savedRecipeMode==='assets')} onChange={members=>onChange(old=>({...old,members}))}/> : <>
           {draft.recipeMode === 'runner' && <label className="hadm-field"><span>Origen de precios</span><select name="runnerMode" value={draft.runnerMode || 'live'} onChange={change}><option value="demo">Autónomo · índice sintético (demostración)</option><option value="live">Cotizaciones reales · proveedor externo</option></select></label>}
           {draft.recipeMode === 'runner' && draft.runnerMode === 'demo' && <p className="hadm-note" role="note">El archivo genera valores sintéticos para demostración. No son operaciones reales ni precios para operar con dinero real.</p>}
-          <AlgorithmUpload key={draft.recipeMode} hasRecipe={draft.hasRecipe} required={!draft.hasRecipe || Boolean(selected && (draft.recipeMode || 'filter') !== (draft.savedRecipeMode || 'filter'))} disabled={busy || !writable}/>
+          <AlgorithmUpload key={draft.recipeMode} preset={preset} hasRecipe={draft.hasRecipe} required={!draft.hasRecipe || Boolean(selected && (draft.recipeMode || 'filter') !== (draft.savedRecipeMode || 'filter'))} disabled={busy || !writable}/>
           <p className="hadm-note">{draft.hasRecipe ? 'Regla cargada. Selecciona otro archivo para reemplazarla. ' : ''}{draft.recipeMode === 'runner' ? (draft.runnerMode === 'demo' ? 'El algoritmo genera sus propias velas sin proveedor externo.' : 'Las velas se forman con operaciones reales recibidas del proveedor.') : 'La función keep selecciona velas reales sin modificar sus precios.'}</p>
           {draft.recipeMode !== 'runner' && <details><summary>Ejemplo de regla</summary><pre className="hmarket-recipe-example">{'def keep(time, open, high, low, close, volume):\n    return close > 0'}</pre></details>}
           </>}
@@ -179,23 +228,56 @@ function HistoryEditor({ instrument, busy, writable, onImport }) {
   </section>;
 }
 
-function RunnerStatus({ instrument }) {
-  const [status, setStatus] = useState(null);
+const RUN_LABEL = { starting: 'Iniciando', failed: 'Detenido · se reintenta solo', pending: 'Pendiente', not_started: 'Sin iniciar' };
+const ALL_INTERVALS = Object.keys(INTERVALS);
+
+/** Vista previa en vivo: el gráfico tal como lo verán las cuentas y, en los índices Python, el estado de su algoritmo. */
+function InstrumentPreview({ instrument }) {
+  const runner = instrument.recipeMode === 'runner';
+  const [interval, setIntervalId] = useState(runner ? '1s' : '1d');
+  const [data, setData] = useState(null);
+  const [error, setError] = useState('');
   useEffect(() => {
     let stopped = false, timer;
     const controller = new AbortController();
-    async function check() {
+    async function load() {
       try {
-        const data = await marketResult(await fetch(ENDPOINT + '?' + new URLSearchParams({symbol:instrument.symbol, interval:'1s'}), {credentials:'same-origin', cache:'no-store', signal:controller.signal}));
-        if (!stopped) setStatus(data.runner);
-      } catch (e) { if (!stopped) setStatus({state:'pending', error:e.message}); }
-      if (!stopped) timer = setTimeout(check, 2500);
+        const next = await marketResult(await fetch(ENDPOINT + '?' + new URLSearchParams({ symbol: instrument.symbol, interval }), { credentials: 'same-origin', cache: 'no-store', signal: controller.signal }));
+        if (stopped) return;
+        setData(next);
+        setError('');
+        const available = next.availableIntervals || [];
+        if (!next.candles?.length && available.length && !available.includes(interval)) setIntervalId(available[0]);
+      } catch (e) { if (!stopped && e.name !== 'AbortError') setError(e.message); }
+      if (!stopped) timer = setTimeout(load, interval === '1s' ? 2500 : 15000);
     }
-    check();
+    load();
     return () => { stopped = true; clearTimeout(timer); controller.abort(); };
-  }, [instrument.symbol, instrument.updatedAt]);
-  const labels = {starting:'Iniciando',running:instrument.synthetic ? 'En ejecución · índice sintético' : 'En ejecución · esperando operaciones reales',failed:'Error de ejecución',pending:'Pendiente',not_started:'Sin iniciar'};
-  return <section className="hadm-card"><header className="hadm-card-head"><h2><Activity size={17} aria-hidden="true"/> Estado del algoritmo</h2></header><div className="hm-run-status" data-state={status?.state} role="status"><span className="hm-status-dot"/>{labels[status?.state] || 'Comprobando…'}</div>{status?.error && <p className="hadm-error-text">{status.error}</p>}<p className="hadm-note">{instrument.synthetic ? 'Valores autónomos de demostración; no representan transacciones reales.' : 'Se reciben ticks autorizados por la API del administrador (timestamp en ms, price, volume, id).'}</p></section>;
+  }, [instrument.symbol, instrument.updatedAt, interval]);
+  const shown = data?.interval === interval ? data : null;
+  const candles = shown?.candles || [];
+  const last = candles.at(-1), first = candles[0];
+  const digits = instrument.kind === 'forex' ? 5 : (last?.close < 1 ? 6 : 2);
+  const change = last && first ? (last.close - first.open) / first.open * 100 : null;
+  const offered = ALL_INTERVALS.filter(id => id === interval || (data?.availableIntervals || []).includes(id) || (runner && id === '1s'));
+  const state = data?.runner?.state;
+  const stateLabel = state === 'running' ? (instrument.synthetic ? 'En ejecución · índice sintético' : 'En ejecución · esperando operaciones reales') : RUN_LABEL[state];
+  const emptyText = runner ? (instrument.synthetic ? 'El algoritmo está arrancando: las primeras velas aparecen en unos segundos.' : 'Sin operaciones todavía. Envía ticks con action=tick y aparecerán aquí al cerrarse cada segundo.')
+    : instrument.recipeMode === 'assets' ? 'Sin observaciones de liquidación todavía: el índice aparece con la primera registrada.'
+    : 'Sin velas en este intervalo. Importa un histórico en la tarjeta de abajo.';
+  return <section className="hadm-card hm-preview" aria-label={`Vista previa de ${instrument.symbol}`}>
+    <header className="hadm-card-head hm-preview-head">
+      <h2><LineChart size={17} aria-hidden="true"/> Vista previa</h2>
+      <div className="hm-preview-intervals" role="group" aria-label="Intervalo">{offered.map(id => <button key={id} type="button" className="hm-chip" aria-pressed={id === interval} onClick={() => setIntervalId(id)}>{INTERVALS[id]}</button>)}</div>
+    </header>
+    {runner && <div className="hm-run-status" data-state={state} role="status"><span className="hm-status-dot"/>{stateLabel || 'Comprobando…'}{data?.runner?.error && <span className="hm-run-error">{data.runner.error}</span>}</div>}
+    {last && <div className="hm-preview-price"><strong>{last.close.toLocaleString('es', { minimumFractionDigits: digits, maximumFractionDigits: digits })}</strong>{change !== null && <span data-dir={change > 0 ? 'up' : change < 0 ? 'down' : 'flat'}>{change > 0 ? '+' : ''}{change.toFixed(2)} %</span>}<small>{candles.length.toLocaleString('es')} velas · {INTERVALS[interval]}</small></div>}
+    <div className="hm-preview-chart">
+      {candles.length ? <MarketChart candles={candles} digits={digits} mode="candles" indicators={false} interval={interval} symbol={instrument.symbol}/>
+        : <div className="hm-preview-empty">{data || error ? <><Activity size={22} aria-hidden="true"/><span>{error || emptyText}</span></> : <><LoaderCircle className="hm-spin" size={20}/><span>Cargando…</span></>}</div>}
+    </div>
+    <p className="hadm-note">{instrument.active ? 'Así lo ven ahora las cuentas.' : 'Así lo verán las cuentas cuando lo publiques.'}{runner && instrument.synthetic ? ' Valores de demostración: no son transacciones reales.' : ''}</p>
+  </section>;
 }
 
 export default function MarketView() {
@@ -296,7 +378,7 @@ export default function MarketView() {
       <InstrumentList instruments={instruments} selected={selected} onPick={openEditor} busy={busy} />
       <div className="hmarket-admin-details">
         <InstrumentEditor key={selected} draft={draft} selected={selected} busy={busy} writable={writable} onChange={setDraft} onSave={save} editorRef={editorRef} />
-        {instrument?.recipeMode === 'runner' && <RunnerStatus instrument={instrument} />}
+        {instrument && <InstrumentPreview key={`preview:${instrument.symbol}`} instrument={instrument} />}
         {instrument?.recipeMode === 'assets' && <section className="hadm-card"><header className="hadm-card-head"><h2>Motor de activos</h2></header><p className="hadm-note">{instrument.members?.length||0} activos incorporados. Las cotizaciones se calculan únicamente desde observaciones económicas del diario firmado.</p></section>}
         <HistoryEditor key={`${selected}:${instrument?.source || ''}`} instrument={instrument} busy={busy} writable={writable} onImport={importHistory} />
       </div>

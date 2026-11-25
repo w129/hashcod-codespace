@@ -41,7 +41,7 @@ export const RAAS_RATE = 0.67;
 // Black Friday: −50 % en Hashcod Pro (mensual, anual y RaaS) desde ya hasta el final del Cyber Monday, lunes 30 de noviembre
 // de 2026 a las 23:59 en República Dominicana (UTC−4). Después desaparece sola. Los descuentos de socios se aplican sobre el
 // precio ya rebajado (no se suman a este).
-export const PROMO = Object.freeze({ id: 'black-friday-2026', label: 'Black Friday', rate: 0.5, endsAt: Date.parse('2026-12-01T04:00:00Z'), until: 'lunes 30 de noviembre' });
+export const PROMO = Object.freeze({ id: 'black-friday-2026', label: 'Black Friday', rate: 0.5, startsAt: Date.parse('2026-11-25T04:00:00Z'), endsAt: Date.parse('2026-12-01T04:00:00Z'), until: 'lunes 30 de noviembre' });
 export function activePromo(now = Date.now()) { return now < PROMO.endsAt ? PROMO : null; }
 
 export function formatUsd(value, decimals = 0) {

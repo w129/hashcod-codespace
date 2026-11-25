@@ -1,0 +1,27 @@
+/* Black Friday (PromoBanner.jsx): rojo con todo en blanco. Las insignias de UI Arc se recolorean a blanco sobre rojo.
+   Va dentro de .hco-pricing, cuyas reglas genéricas (div en fila, strong de 44 px, span gris) se neutralizan aquí. */
+.hco-pricing > .hco-bf { flex-direction: initial; align-items: initial; flex-wrap: initial; }
+.hco-pricing .hco-bf span, .hco-pricing .hco-bf strong, .hco-pricing .hco-bf small { font: inherit; color: inherit; letter-spacing: inherit; }
+.hco-pricing > .hco-bf, .hco-bf { position: relative; overflow: hidden; display: grid; gap: 12px; padding: 16px 18px 14px; border-radius: 16px; color: #fff;
+  background: radial-gradient(120% 140% at 100% 0%, #ff4d4d 0%, transparent 55%), linear-gradient(135deg, #e11d2e 0%, #c8102e 55%, #9f0c22 100%);
+  box-shadow: 0 14px 34px -16px rgba(200, 16, 46, .7), inset 0 1px 0 rgba(255, 255, 255, .22); isolation: isolate; font-family: inherit; letter-spacing: normal; }
+.hco-pricing .hco-bf .hco-bf-shine { position: absolute; inset: -40% auto -40% -30%; width: 40%; z-index: -1; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .18), transparent); transform: skewX(-18deg); animation: hco-bf-shine 4.5s ease-in-out infinite; }
+@keyframes hco-bf-shine { 0%, 55% { left: -40%; } 100% { left: 130%; } }
+.hco-pricing .hco-bf .hco-bf-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.hco-pricing .hco-bf .hco-bf-label { --badge-background: #fff; --badge-foreground: #c8102e; --badge-border: transparent; color: #c8102e; font: 800 11px/1 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; }
+.hco-pricing .hco-bf .hco-bf-until { font-size: 12.5px; font-weight: 600; color: rgba(255, 255, 255, .9); }
+.hco-pricing .hco-bf .hco-bf-main { display: flex; align-items: center; gap: 12px; }
+.hco-pricing .hco-bf .hco-bf-rate { font: 800 46px/1 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: -.04em; color: #fff; text-shadow: 0 2px 0 rgba(0, 0, 0, .12); transform-origin: left center; }
+.hco-pricing .hco-bf .hco-bf-copy { display: grid; gap: 2px; }
+.hco-pricing .hco-bf .hco-bf-copy strong { font-size: 17px; font-weight: 700; color: #fff; }
+.hco-pricing .hco-bf .hco-bf-copy span { font-size: 12.5px; color: rgba(255, 255, 255, .85); }
+.hco-pricing .hco-bf .hco-bf-clock { display: flex; gap: 8px; }
+.hco-pricing .hco-bf .hco-bf-unit { display: grid; justify-items: center; gap: 3px; }
+.hco-pricing .hco-bf .hco-bf-digit { --badge-background: rgba(255, 255, 255, .16); --badge-foreground: #fff; --badge-border: rgba(255, 255, 255, .28); color: #fff; min-width: 44px; justify-content: center;
+  font: 700 16px/1 'IBM Plex Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); }
+.hco-pricing .hco-bf .hco-bf-unit small { font-size: 10.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: rgba(255, 255, 255, .8); }
+.hco-pricing .hco-bf .hco-bf-progress { position: relative; height: 5px; border-radius: 999px; overflow: hidden; background: rgba(255, 255, 255, .22); }
+.hco-pricing .hco-bf .hco-bf-progress-fill { width: 100%; height: 100%; border-radius: inherit; background: #fff; }
+@media (max-width: 420px) { .hco-pricing .hco-bf .hco-bf-rate { font-size: 38px; } .hco-pricing .hco-bf .hco-bf-digit { min-width: 38px; } .hco-pricing .hco-bf .hco-bf-clock { gap: 6px; } }
+@media (prefers-reduced-motion: reduce) { .hco-pricing .hco-bf .hco-bf-shine { display: none; } }

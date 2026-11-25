@@ -194,9 +194,5 @@ body.hco-open { overflow: hidden !important; }
 @keyframes hco-cedula-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .hco-cedula-spin { animation: none; } }
 
-/* Black Friday (checkout-data.js PROMO): franja negra con la rebaja y la cuenta atrás; desaparece sola al terminar. */
-.hco-promo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 12px 14px; border-radius: 12px; background: #0b0b0c; color: #fff; box-shadow: 0 8px 24px -12px rgba(0, 0, 0, .45); }
-.hco-promo strong { font-size: 15px; letter-spacing: -.01em; }
-.hco-promo-badge { font: 700 11px/1 'IBM Plex Mono', monospace; letter-spacing: .12em; text-transform: uppercase; padding: 5px 8px; border-radius: 6px; background: #facc15; color: #0b0b0c; }
-.hco-promo-time { width: 100%; font-size: 12.5px; color: #d4d4d8; font-variant-numeric: tabular-nums; }
-.hco-totals .hco-promo-line > span:last-child { color: #0b6b4f; font-weight: 700; }
+/* Black Friday: línea del desglose (la franja está en promo-banner.css). */
+.hco-totals .hco-promo-line > span:last-child { color: #c8102e; font-weight: 700; }

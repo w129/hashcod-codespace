@@ -52,7 +52,7 @@ def main():
         page.get_by_label('Buscar instrumentos').fill('ACME')
         page.get_by_role('button', name='ACME Acme Corp Acciones').click()
         page.get_by_text('Proveedor B', exact=True).wait_for()
-        page.get_by_role('button', name='1S', exact=True).click()
+        page.get_by_role('button', name='1 sem', exact=True).click()
         page.get_by_text('Disponibles:', exact=False).wait_for()
         for width in (1920, 1637, 1280, 1024, 980, 800, 640, 390, 320):
             page.set_viewport_size({'width': width, 'height': 860})

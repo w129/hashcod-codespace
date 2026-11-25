@@ -12,13 +12,13 @@ const DOWN = '#c24451';
 const BLUE = '#2d62ba';
 const GRID = '#e9eef5';
 
-function candlesChart(host, candles, digits, indicators, timeVisible) {
+function candlesChart(host, candles, digits, indicators, interval) {
   const chart = createChart(host, {
     autoSize: true,
     layout: { textColor: '#334155', attributionLogo: false },
     rightPriceScale: { borderColor: GRID },
     grid: { horzLines: { color: GRID }, vertLines: { color: GRID } },
-    timeScale: { borderColor: GRID, timeVisible, secondsVisible: false },
+    timeScale: { borderColor: GRID, timeVisible: interval.endsWith('h') || interval === '1s', secondsVisible: interval === '1s' },
   });
   const series = chart.addSeries(CandlestickSeries, {
     upColor: UP, downColor: DOWN, wickUpColor: UP, wickDownColor: DOWN,
@@ -67,7 +67,7 @@ export default function MarketChart({ candles, mode, digits, indicators, interva
     setFailed(false);
     try {
       if (mode === 'line') return lineChart(host.current, candles, digits, indicators);
-      return candlesChart(host.current, candles, digits, indicators, interval.endsWith('h'));
+      return candlesChart(host.current, candles, digits, indicators, interval);
     } catch (error) {
       console.error('Market chart could not render', error);
       setFailed(true);

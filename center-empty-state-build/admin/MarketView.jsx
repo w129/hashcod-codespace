@@ -5,7 +5,7 @@ import './market-admin.css';
 
 const ENDPOINT = '/api/admin/market';
 const KINDS = { forex: 'Divisas', index: 'Índices', stock: 'Acciones', crypto: 'Cripto', commodity: 'Materias primas' };
-const INTERVALS = { '1h': '1 hora', '4h': '4 horas', '1d': '1 día', '1w': '1 semana' };
+const INTERVALS = { '1s': '1 segundo', '1h': '1 hora', '4h': '4 horas', '1d': '1 día', '1w': '1 semana' };
 const EMPTY = { symbol: '', name: '', kind: 'index', provider: '', active: false };
 const SYMBOL = /^[A-Z0-9][A-Z0-9._:-]{0,23}$/;
 
@@ -88,7 +88,7 @@ function HistoryEditor({ instrument, busy, writable, onImport }) {
     if (!file) return;
     try {
       if (file.size > MARKET_IMPORT_BYTES) throw new Error('El archivo supera 256 KiB.');
-      const parsed = parseMarketHistory(await file.text());
+      const parsed = parseMarketHistory(await file.text(), { symbol: instrument.symbol, interval });
       if (fileRef.current === revision) setCandles({ rows: parsed, name: file.name });
     } catch (e) {
       if (fileRef.current === revision) setError(e.message);
@@ -111,9 +111,9 @@ function HistoryEditor({ instrument, busy, writable, onImport }) {
     <header className="hadm-card-head"><h2>Importar histórico</h2></header>
     {!custom ? <p className="hadm-note">Selecciona o guarda un instrumento con la fuente Histórico importado.</p> : <form onSubmit={submit}>
       <fieldset className="hmarket-admin-fieldset" disabled={!writable || busy}>
-        <label className="hadm-field"><span>Intervalo para {instrument.symbol}</span><select name="interval" value={interval} onChange={event => setInterval(event.target.value)}>{Object.entries(INTERVALS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
+        <label className="hadm-field"><span>Intervalo para {instrument.symbol}</span><select name="interval" value={interval} onChange={event => { fileRef.current++; setInterval(event.target.value); setCandles(null); setReading(false); setError(''); setSelection(value => value + 1); }}>{Object.entries(INTERVALS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
         <label className="hadm-field"><span>Archivo CSV o JSON</span><input key={selection} type="file" name="history" accept=".csv,.json,text/csv,application/json" onChange={chooseFile} /></label>
-        <p className="hadm-note">Hasta {MARKET_IMPORT_ROWS.toLocaleString('es')} velas cerradas y 256 KiB. Usa time, open, high, low y close. volume es opcional. La hora puede ir en UTC (ISO 8601) o en segundos Unix.</p>
+        <p className="hadm-note">Hasta {MARKET_IMPORT_ROWS.toLocaleString('es')} velas cerradas y 256 KiB. Usa time, open, high, low y close, o carga una instantánea live del runner. Las velas sin operaciones quedan fuera del gráfico.</p>
         {reading && <p className="hadm-note" role="status">Leyendo archivo…</p>}
         {candles && <p className="hmarket-admin-file" role="status">{candles.rows.length.toLocaleString('es')} velas listas de {candles.name}</p>}
         {error && <p className="hadm-error-text" role="alert">{error}</p>}
@@ -177,7 +177,8 @@ export default function MarketView() {
     try {
       const file = new FormData(event.currentTarget).get('recipe');
       if (file?.size && (!/\.py$/i.test(file.name) || file.size > 4096)) throw new Error('Sube un archivo .py de hasta 4 KiB.');
-      const recipe = file?.size ? await file.text() : undefined;
+      const recipe = file?.size ? (await file.text()).trim() : undefined;
+      if (file?.size && !recipe) throw new Error('El archivo .py no contiene una regla.');
       const data = await marketAction({ action: 'save', instrument: { symbol, name, kind: draft.kind, source: 'import', provider: draft.provider.trim(), active: draft.active }, recipe }, symbol);
       const next = data.instrument;
       setCatalog(current => ({ ...current, instruments: [...current.instruments.filter(item => item.symbol !== symbol), next].sort((a, b) => a.symbol.localeCompare(b.symbol)) }));

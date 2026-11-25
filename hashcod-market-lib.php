@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-const HASHCOD_MARKET_INTERVALS = ['1h' => 3600, '4h' => 14400, '1d' => 86400, '1w' => 604800];
+const HASHCOD_MARKET_INTERVALS = ['1s' => 1, '1h' => 3600, '4h' => 14400, '1d' => 86400, '1w' => 604800];
 const HASHCOD_MARKET_MAX_BARS = 2000;
 const HASHCOD_MARKET_MAX_INSTRUMENTS = 250;
 // Separate storage from pre-release synthetic examples. Existing records are not modified.
@@ -21,7 +21,7 @@ function hashcodMarketSymbol(mixed $value): string {
 
 function hashcodMarketInterval(mixed $value): string {
     if (!is_string($value) || !isset(HASHCOD_MARKET_INTERVALS[$value])) {
-        throw new HashcodMarketInputError('El intervalo debe ser 1h, 4h, 1d o 1w.', 422);
+        throw new HashcodMarketInputError('El intervalo debe ser 1s, 1h, 4h, 1d o 1w.', 422);
     }
     return $value;
 }

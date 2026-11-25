@@ -5,7 +5,7 @@ import './market.css';
 
 const ENDPOINT = '/api/hashcod-market';
 const TYPES = { forex: 'Divisas', index: 'Índices', stock: 'Acciones', crypto: 'Cripto', commodity: 'Materias primas' };
-const INTERVALS = { '1h': '1H', '4h': '4H', '1d': '1D', '1w': '1S' };
+const INTERVALS = { '1s': '1 seg', '1h': '1H', '4h': '4H', '1d': '1D', '1w': '1 sem' };
 
 async function getMarket(query, signal) {
   const res = await fetch(ENDPOINT + query, { credentials: 'same-origin', cache: 'no-store', signal, headers: { Accept: 'application/json' } });

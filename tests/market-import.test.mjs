@@ -4,6 +4,17 @@ import { MARKET_IMPORT_BYTES, MARKET_IMPORT_ROWS, parseMarketHistory } from '../
 
 const candle = { time: 1735689600, open: 10, high: 13, low: 9, close: 11 };
 
+test('imports only closed traded candles from a matching live FastAPI snapshot', () => {
+  const row = { type: 'candle', interval_ms: 1000, mode: 'live', synthetic: false, closed: true, no_trade: false,
+    candle: { ...candle, timestamp: candle.time * 1000 } };
+  delete row.candle.time;
+  const snapshot = { type: 'snapshot', symbol: 'TEST', interval_ms: 1000, mode: 'live', candles: [row,
+    { ...row, closed: false }, { ...row, no_trade: true }] };
+  assert.deepEqual(parseMarketHistory(JSON.stringify(snapshot), { symbol: 'TEST', interval: '1s' }), [candle]);
+  assert.throws(() => parseMarketHistory(JSON.stringify(snapshot), { symbol: 'OTHER', interval: '1s' }), /coincidir/);
+  assert.throws(() => parseMarketHistory(JSON.stringify({ ...snapshot, mode: 'demo' }), { symbol: 'TEST', interval: '1s' }), /modo live/);
+});
+
 test('imports CSV headers, dates and optional volume and sorts oldest first', () => {
   const parsed = parseMarketHistory('date,open,high,low,close,volume\r\n2025-01-02,10,13,9,11,1\r\n"2025-01-01",10,13,9,11,\r\n');
   assert.deepEqual(parsed, [candle, { ...candle, time: 1735776000, volume: 1 }]);

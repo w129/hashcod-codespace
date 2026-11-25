@@ -11,6 +11,8 @@ def keep(time, open, high, low, close, volume):
     return close > 0
 ```
 
+El importador también admite instantáneas JSON de `GET /indices/{symbol}` del servidor FastAPI adjunto. Selecciona el símbolo e intervalo correspondientes, incluido **1 segundo**. El importador acepta las velas cerradas en modo `live` y descarta las de relleno (`no_trade`). El origen de una instantánea debe verificarse antes de cargarla. La importación no arranca el runner ni abre su WebSocket.
+
 La API `/api/hashcod-market` exige sesión de cuenta en web. El puente local validado del escritorio permite la lectura. `/api/admin/market` reutiliza la autorización y el registro de eventos del Admin. Las mutaciones requieren prueba de la acción cuando el doble acceso está armado y usan el PostgreSQL compartido existente. La pantalla del Admin refleja el modo de consulta cuando el almacenamiento no está configurado.
 
 ## Recursos y alcance

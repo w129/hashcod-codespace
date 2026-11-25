@@ -10,6 +10,7 @@ const HASHCOD_MARKET_SERIES_NS = 'market-real-candles';
 
 final class HashcodMarketInputError extends RuntimeException {}
 require_once __DIR__ . '/hashcod-market-recipe.php';
+require_once __DIR__ . '/hashcod-market-runner.php';
 
 function hashcodMarketSymbol(mixed $value): string {
     $symbol = is_string($value) ? strtoupper(trim($value)) : '';
@@ -33,6 +34,8 @@ function hashcodMarketNormalizeInstrument(array $data): array {
     $kind = $data['kind'] ?? null;
     $source = $data['source'] ?? 'import';
     $active = $data['active'] ?? null;
+    $recipeMode = $data['recipeMode'] ?? 'filter';
+    if (!in_array($recipeMode, ['filter', 'runner'], true)) throw new HashcodMarketInputError('Tipo de algoritmo no válido.', 422);
     if (strlen($name) > 320 || preg_match('/^[^\p{C}]{1,80}$/uD', $name) !== 1) {
         throw new HashcodMarketInputError('Introduce un nombre de hasta 80 caracteres.', 422);
     }
@@ -43,7 +46,7 @@ function hashcodMarketNormalizeInstrument(array $data): array {
         || $source !== 'import' || !is_bool($active)) {
         throw new HashcodMarketInputError('Selecciona una categoría, una fuente y un estado válidos.', 422);
     }
-    return ['symbol'=>$symbol, 'name'=>$name, 'provider'=>$provider, 'kind'=>$kind, 'source'=>$source, 'active'=>$active, 'updatedAt'=>time()];
+    return ['symbol'=>$symbol, 'name'=>$name, 'provider'=>$provider, 'kind'=>$kind, 'source'=>$source, 'active'=>$active, 'recipeMode'=>$kind === 'index' ? $recipeMode : 'filter', 'updatedAt'=>time()];
 }
 
 function hashcodMarketPrice(mixed $value, bool $volume = false): ?float {
@@ -118,7 +121,8 @@ function hashcodMarketRequireWritable(): void {
 
 function hashcodMarketSave(array $instrument, mixed $recipe = null): array {
     hashcodMarketRequireWritable();
-    if ($recipe !== null && $recipe !== '') HashcodMarketRecipe::compile($recipe);
+    if ($recipe !== null && (!is_string($recipe) || trim($recipe) === '')) throw new HashcodMarketInputError('El archivo .py está vacío o no es válido.', 422);
+    if ($recipe !== null && ($instrument['recipeMode'] ?? 'filter') === 'filter') HashcodMarketRecipe::compile($recipe);
     $saved = null;
     sharedKvUpdate(HASHCOD_MARKET_CATALOG_NS, 'instruments', static function (?string $current) use ($instrument, $recipe, &$saved): array {
         $catalog = hashcodMarketDecode($current);
@@ -127,6 +131,7 @@ function hashcodMarketSave(array $instrument, mixed $recipe = null): array {
             throw new HashcodMarketInputError('Se alcanzó el límite de instrumentos del catálogo.', 409);
         }
         $previousRecipe = $catalog[$symbol]['recipe'] ?? null;
+        if (($catalog[$symbol]['recipeMode'] ?? 'filter') !== ($instrument['recipeMode'] ?? 'filter')) $previousRecipe = null;
         $currentRecipe = ($recipe === null || $recipe === '') ? $previousRecipe : $recipe;
         if ($instrument['kind'] === 'index' && $currentRecipe === null) {
             throw new HashcodMarketInputError('Para crear un índice, adjunta su filtro .py.', 422);
@@ -170,7 +175,7 @@ function hashcodMarketHistory(array $instrument, string $interval): array {
     $availableIntervals = array_values(array_filter(array_keys(HASHCOD_MARKET_INTERVALS),
         static fn (string $id): bool => in_array($prefix . $id, $keys, true)));
     $candles = hashcodMarketDecode(sharedKvGet(HASHCOD_MARKET_SERIES_NS, $prefix . $interval));
-    if (isset($instrument['recipe'])) {
+    if (isset($instrument['recipe']) && ($instrument['recipeMode'] ?? 'filter') === 'filter') {
         // Re-evaluate from the unchanged provider observations so catalog edits are consistent across all intervals.
         $filter = HashcodMarketRecipe::compile($instrument['recipe']);
         $candles = array_values(array_filter($candles, static fn (array $bar): bool => HashcodMarketRecipe::keeps($filter, $bar)));

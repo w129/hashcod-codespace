@@ -4,12 +4,14 @@ La ventana **Mercado** reemplaza el panel Career4 (empleos) en las cuentas. En e
 
 El catálogo comienza vacío. Los registros anteriores se conservan en su espacio de almacenamiento anterior. Cada instrumento requiere indicar el proveedor y cargar sus precios históricos de una fuente autorizada. La ventana indica proveedor, histórico importado y fecha de la última vela en UTC. Actualiza la serie con nuevas cargas.
 
-Al crear un índice, sube un archivo `.py` de hasta 4 KiB con una función `keep(time, open, high, low, close, volume)`. Devuelve una condición booleana para seleccionar las velas del proveedor. El servidor interpreta un subconjunto de expresiones Python sin ejecutar código arbitrario. Una regla nunca genera, sustituye ni altera precios. Ejemplo que conserva todas las velas válidas:
+Al crear un índice, sube un archivo `.py` (sin el antiguo límite de 4 KiB) con una función `keep(time, open, high, low, close, volume)`. Devuelve una condición booleana para seleccionar las velas del proveedor. El servidor interpreta un subconjunto de expresiones Python sin ejecutar código arbitrario. Una regla nunca genera, sustituye ni altera precios. Ejemplo que conserva todas las velas válidas:
 
 ```python
 def keep(time, open, high, low, close, volume):
     return close > 0
 ```
+
+El administrador puede elegir un filtro compatible con keep o Python continuo. El modo continuo envía el archivo al runner FastAPI aislado en modo live, con intervalo inicial de 1 segundo, solo si se configuran HASHCOD_MARKET_RUNNER_URL (HTTPS) y HASHCOD_MARKET_RUNNER_TOKEN (secreto de al menos 32 caracteres). El runner debe instalarse en un host Docker dedicado y recibir operaciones de una fuente autorizada. La respuesta de inicio no certifica cotizaciones reales; no se incorporan automáticamente resultados no verificados a las cuentas. El límite de transporte JSON es configurable mediante HASHCOD_MARKET_UPLOAD_BYTES (por defecto 16 MiB); el runner y el host conservan sus propios límites de recursos. No ejecutar los archivos directamente en PHP.
 
 El importador también admite instantáneas JSON de `GET /indices/{symbol}` del servidor FastAPI adjunto. Selecciona el símbolo e intervalo correspondientes, incluido **1 segundo**. El importador acepta las velas cerradas en modo `live` y descarta las de relleno (`no_trade`). El origen de una instantánea debe verificarse antes de cargarla. La importación no arranca el runner ni abre su WebSocket.
 

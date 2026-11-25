@@ -10,8 +10,11 @@ final class HashcodMarketRecipe {
     private function __construct(private readonly array $tokens) {}
 
     public static function compile(mixed $script): array {
-        if (!is_string($script) || strlen($script) > 4096) self::reject();
-        $script = trim(str_replace("\r\n", "\n", $script));
+        if (!is_string($script)) self::reject();
+        // The supported grammar has no strings, so comments may safely be removed.
+        $script = preg_replace('/#[^\r\n]*/', '', str_replace("\r\n", "\n", $script));
+        $script = preg_replace('/^[ \t]*\n/m', '', $script);
+        $script = trim($script);
         $signature = 'def[ \t]+keep\([ \t]*time[ \t]*,[ \t]*open[ \t]*,[ \t]*high[ \t]*,[ \t]*low[ \t]*,[ \t]*close[ \t]*,[ \t]*volume[ \t]*\)[ \t]*:';
         if (preg_match('/^' . $signature . '(?:[ \t]+|\n[ \t]+)return[ \t]+([^\n]+)$/D', $script, $match) !== 1) self::reject();
         $tokens = self::tokenize($match[1]);

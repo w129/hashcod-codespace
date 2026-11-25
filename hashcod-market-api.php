@@ -8,6 +8,13 @@ require_once __DIR__ . '/hashcod-market-lib.php';
 
 const HASHCOD_MARKET_MAX_BODY = 524288;
 
+// Transport guard, not a Python source-size rule. Tune to the host and runner capacity.
+function hashcodMarketBodyLimit(): int {
+    $configured = getenv('HASHCOD_MARKET_UPLOAD_BYTES');
+    return is_string($configured) && ctype_digit($configured) && (int)$configured >= HASHCOD_MARKET_MAX_BODY
+        ? (int)$configured : 16777216;
+}
+
 function hashcodMarketJson(array $result, int $status = 200): never {
     http_response_code($status);
     header_remove('Access-Control-Allow-Origin');
@@ -22,15 +29,17 @@ function hashcodMarketJson(array $result, int $status = 200): never {
 function hashcodMarketInput(): array {
     $type = strtolower(trim(explode(';', (string)($_SERVER['CONTENT_TYPE'] ?? ''))[0]));
     if ($type !== 'application/json') throw new HashcodMarketInputError('Envía el cuerpo de la solicitud en JSON.', 415);
-    if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > HASHCOD_MARKET_MAX_BODY) {
-        throw new HashcodMarketInputError('La carga supera el límite de 512 KiB.', 413);
+    $limit = hashcodMarketBodyLimit();
+    if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > $limit) {
+        throw new HashcodMarketInputError('La solicitud supera la capacidad de carga configurada en el servidor.', 413);
     }
-    $raw = file_get_contents('php://input', false, null, 0, HASHCOD_MARKET_MAX_BODY + 1);
-    if (is_string($raw) && strlen($raw) > HASHCOD_MARKET_MAX_BODY) {
-        throw new HashcodMarketInputError('La carga supera el límite de 512 KiB.', 413);
+    $raw = file_get_contents('php://input', false, null, 0, $limit + 1);
+    if (is_string($raw) && strlen($raw) > $limit) {
+        throw new HashcodMarketInputError('La solicitud supera la capacidad de carga configurada en el servidor.', 413);
     }
     $body = is_string($raw) ? json_decode($raw, true, 12) : null;
     if (!is_array($body) || array_is_list($body)) throw new HashcodMarketInputError('Solicitud no válida.', 400);
+    if (($body['action'] ?? '') !== 'save' && strlen($raw) > HASHCOD_MARKET_MAX_BODY) throw new HashcodMarketInputError('La carga supera el límite de 512 KiB.', 413);
     return $body;
 }
 
@@ -56,9 +65,14 @@ function hashcodMarketAdminChange(): never {
         if (!is_array($input)) throw new HashcodMarketInputError('Instrumento no válido.', 422);
         $instrument = hashcodMarketNormalizeInstrument($input);
         adminRequireAction('market-save', $instrument['symbol']);
-        $instrument = hashcodMarketSave($instrument, $body['recipe'] ?? null);
+        $recipe = $body['recipe'] ?? null;
+        $runner = null;
+        if ($instrument['kind'] === 'index' && $instrument['recipeMode'] === 'runner' && $recipe !== null) {
+            $runner = hashcodMarketRunnerStart($instrument['symbol'], $recipe);
+        }
+        $instrument = hashcodMarketSave($instrument, $recipe);
         adminAuditAppend('market-save', ['symbol'=>$instrument['symbol'], 'source'=>$instrument['source'], 'provider'=>$instrument['provider'], 'active'=>$instrument['active'], 'hasRecipe'=>$instrument['hasRecipe']]);
-        hashcodMarketJson(['ok'=>true, 'instrument'=>$instrument]);
+        hashcodMarketJson(['ok'=>true, 'instrument'=>$instrument, 'runner'=>$runner]);
     }
     if (($body['action'] ?? '') === 'import') {
         $symbol = hashcodMarketSymbol($body['symbol'] ?? null);

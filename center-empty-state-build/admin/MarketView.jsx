@@ -6,7 +6,7 @@ import './market-admin.css';
 const ENDPOINT = '/api/admin/market';
 const KINDS = { forex: 'Divisas', index: 'Índices', stock: 'Acciones', crypto: 'Cripto', commodity: 'Materias primas' };
 const INTERVALS = { '1s': '1 segundo', '1h': '1 hora', '4h': '4 horas', '1d': '1 día', '1w': '1 semana' };
-const EMPTY = { symbol: '', name: '', kind: 'index', provider: '', active: false };
+const EMPTY = { symbol: '', name: '', kind: 'index', provider: '', active: false, recipeMode: 'runner' };
 const SYMBOL = /^[A-Z0-9][A-Z0-9._:-]{0,23}$/;
 
 async function marketResult(response) {
@@ -59,9 +59,10 @@ function InstrumentEditor({ draft, selected, busy, writable, onChange, onSave, e
           <label className="hadm-field"><span>Proveedor de cotizaciones</span><input name="provider" value={draft.provider} onChange={change} required maxLength={80} placeholder="Nombre del proveedor o mercado" /></label>
         </div>
         {draft.kind === 'index' && <>
-          <label className="hadm-field"><span>Regla Python (.py)</span><input type="file" name="recipe" accept=".py,text/x-python" required={!draft.hasRecipe} /></label>
-          <p className="hadm-note">{draft.hasRecipe ? 'Regla cargada. Selecciona otro archivo para reemplazarla. ' : ''}La función keep decide cuáles velas reales mostrar sin modificar sus precios.</p>
-          <details><summary>Ejemplo de regla</summary><pre className="hmarket-recipe-example">{'def keep(time, open, high, low, close, volume):\n    return close > 0'}</pre></details>
+          <label className="hadm-field"><span>Tipo de algoritmo</span><select name="recipeMode" value={draft.recipeMode || 'filter'} onChange={change}><option value="runner">Python continuo (runner aislado)</option><option value="filter">Filtro de velas existentes (keep)</option></select></label>
+          <label className="hadm-field"><span>Algoritmo Python (.py)</span><input type="file" name="recipe" accept=".py,text/x-python" required={!draft.hasRecipe || (selected && (draft.recipeMode || 'filter') !== (draft.savedRecipeMode || 'filter'))} /></label>
+          <p className="hadm-note">{draft.hasRecipe ? 'Regla cargada. Selecciona otro archivo para reemplazarla. ' : ''}{draft.recipeMode === 'runner' ? 'El archivo se envía al ejecutor aislado en modo live. Requiere un proveedor de operaciones conectado. No se generan precios ficticios.' : 'La función keep selecciona velas reales sin modificar sus precios.'}</p>
+          {draft.recipeMode !== 'runner' && <details><summary>Ejemplo de regla</summary><pre className="hmarket-recipe-example">{'def keep(time, open, high, low, close, volume):\n    return close > 0'}</pre></details>}
         </>}
         <label className="hmarket-admin-checkbox"><input type="checkbox" name="active" checked={draft.active} onChange={change} /> Mostrar en las cuentas</label>
         <div className="hmarket-admin-actions"><button type="submit" className="hadm-btn hsec-primary">{busy ? 'Guardando cambios…' : 'Guardar instrumento'}</button></div>
@@ -152,7 +153,7 @@ export default function MarketView() {
 
   function openEditor(item = null) {
     setSelected(item?.symbol || '');
-    setDraft(item ? { ...item } : EMPTY);
+    setDraft(item ? { ...item, savedRecipeMode: item.recipeMode || 'filter' } : EMPTY);
     setError('');
     setNotice('');
     editorRef.current?.focus();
@@ -176,15 +177,15 @@ export default function MarketView() {
     setBusy(true);
     try {
       const file = new FormData(event.currentTarget).get('recipe');
-      if (file?.size && (!/\.py$/i.test(file.name) || file.size > 4096)) throw new Error('Sube un archivo .py de hasta 4 KiB.');
-      const recipe = file?.size ? (await file.text()).trim() : undefined;
-      if (file?.size && !recipe) throw new Error('El archivo .py no contiene una regla.');
-      const data = await marketAction({ action: 'save', instrument: { symbol, name, kind: draft.kind, source: 'import', provider: draft.provider.trim(), active: draft.active }, recipe }, symbol);
+      if (file?.name && !/\.py$/i.test(file.name)) throw new Error('Selecciona un archivo .py.');
+      const recipe = file?.name ? await file.text() : undefined;
+      if (file?.name && !recipe?.trim()) throw new Error('El archivo .py no contiene una regla.');
+      const data = await marketAction({ action: 'save', instrument: { symbol, name, kind: draft.kind, source: 'import', provider: draft.provider.trim(), active: draft.active, recipeMode: draft.recipeMode || 'filter' }, recipe }, symbol);
       const next = data.instrument;
       setCatalog(current => ({ ...current, instruments: [...current.instruments.filter(item => item.symbol !== symbol), next].sort((a, b) => a.symbol.localeCompare(b.symbol)) }));
       setSelected(next.symbol);
-      setDraft(next);
-      setNotice(`${symbol} se guardó y está ${next.active ? 'visible' : 'oculto'} para las cuentas.`);
+      setDraft({ ...next, savedRecipeMode: next.recipeMode || 'filter' });
+      setNotice(`${symbol} se guardó y está ${next.active ? 'visible' : 'oculto'} para las cuentas.${data.runner ? ' Runner: ' + data.runner.state + '. El inicio no confirma que existan cotizaciones reales.' : ''}`);
       setRefresh(n => n + 1);
     } catch (e) { setError(e.message); }
     finally { setBusy(false); }

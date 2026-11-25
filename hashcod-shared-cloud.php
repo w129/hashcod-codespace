@@ -115,7 +115,38 @@ function hcsAction(string $route, string $method, array $body, array $query): ar
     return ['files.' . $action, $method === 'POST' ? $body : null];
 }
 
+/**
+ * The platform keeps an entered session open for good (platform-period-api.php pins its cookie), but the edge's technical
+ * period behind it lasts 10 days. Once that ran out, every edge action that checks it (Files uploads and deletes, state,
+ * builder, tokenization…) answered «Tu plazo ha terminado» while the platform still showed the user inside. Renew that
+ * same technical session (period.free keeps its id, so files and data stay the same) and repeat the call once.
+ */
 function hcsCall(string $action, ?array $body): array {
+    $result = hcsCallOnce($action, $body);
+    if ($result['status'] === 403 && !str_starts_with($action, 'period.') && is_string($body['token'] ?? null) && $body['token'] !== ''
+        && hcsPeriodExpired($result['raw']) && hcsRenewPeriod($body['token'])) {
+        $result = hcsCallOnce($action, $body);
+    }
+    return $result;
+}
+
+function hcsPeriodExpired(string $raw): bool {
+    $data = json_decode($raw, true);
+    return is_array($data) && ($data['error'] ?? '') === 'Tu plazo ha terminado. Renueva el acceso.';
+}
+
+/** Renews the edge's technical period for a platform session that is still open; false if it cannot. */
+function hcsRenewPeriod(string $token): bool {
+    if (!function_exists('platformPeriodActive')) require_once __DIR__ . '/platform-period-lib.php';
+    if (!platformPeriodActive() || !hash_equals((string)(platformPeriodData()['token'] ?? ''), $token)) return false;
+    $renewal = hcsCallOnce('period.free', ['token' => $token]);
+    $data = json_decode($renewal['raw'], true);
+    $ok = is_array($data) && !empty($data['ok']) && ($data['state'] ?? '') === 'active' && ($data['token'] ?? null) === $token;
+    if (!$ok) error_log('[hashcod-shared-cloud] period renewal failed (HTTP ' . $renewal['status'] . ')');
+    return $ok;
+}
+
+function hcsCallOnce(string $action, ?array $body): array {
     if (!function_exists('curl_init')) hcsJson(['ok' => false, 'error' => 'Shared cloud is unavailable.'], 503);
     $url = hcsEdgeUrl() . '?action=' . rawurlencode($action);
     $method = $body === null ? 'GET' : 'POST';

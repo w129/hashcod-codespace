@@ -37,6 +37,24 @@ En Admin → Mercado, selecciona Python continuo y Origen de precios: Autónomo.
 
 En esta versión el modo sintético admite exclusivamente velas cerradas de 1 segundo; no se muestran intervalos superiores parciales como velas completas.
 
+## Cómo crear un índice paso a paso
+1. **Admin → Mercado → Nuevo instrumento**, tipo **Índices**.
+2. En **Empieza con una plantilla** elige una (cada una deja el motor y el archivo listos; con el botón de descarga obtienes el `.py` para adaptarlo):
+
+| Plantilla | Motor | Qué hace |
+| --- | --- | --- |
+| Índice sintético | Python continuo · autónomo | Paseo aleatorio con reversión a la media, base 1000. Para probar el mercado. |
+| Cesta ponderada | Python continuo · autónomo | Cuatro componentes con ponderaciones (edita `COMPONENTS`), base 1000. |
+| Cotizaciones reales | Python continuo · cotizaciones reales | Velas de 1 segundo con las operaciones que envía el proveedor (`action=tick`). |
+| Filtro de velas | Filtro `keep` | Muestra solo velas importadas con operaciones y rango coherente. |
+
+3. Indica símbolo y nombre, decide si se publica y pulsa **Guardar instrumento**.
+4. La tarjeta **Vista previa** muestra el gráfico tal como lo verán las cuentas, con el estado del algoritmo y los intervalos disponibles. Publica cuando el resultado te convenza.
+
+Las plantillas están en `center-empty-state-build/admin/market-templates.mjs` y se prueban con `node tests/test_market_templates.mjs`; se verificaron contra el ejecutor aislado real (chroot, UID propio y seccomp).
+
+**Recuperación automática.** Si un algoritmo se detiene (error, límite de 120 s de CPU, reinicio del contenedor), el ejecutor lo vuelve a arrancar solo al consultarlo: a los 10 s, luego 20, 40… hasta 5 minutos entre intentos; una ejecución que duró 10 minutos vuelve a contar desde cero. Mientras tanto el Admin muestra «Detenido · se reintenta solo». Un índice sintético reiniciado vuelve a su nivel base, porque el algoritmo no lee el historial.
+
 ## Identidad visual del instrumento
 El editor de Admin admite PNG, JPEG y WebP de hasta 5 MiB y convierte la imagen localmente en miniatura PNG de 96 × 96. El backend solo acepta dicha miniatura, no enlaces externos ni SVG. Se persiste en el catálogo con el instrumento. Los índices existentes sin imagen muestran una identidad automática según su símbolo. UI Arc Dialog/Button y Animate UI Checkbox se reutilizan desde sus componentes originales incluidos en el repositorio.
 

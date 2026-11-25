@@ -100,6 +100,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
 
   return (
     <motion.button
+      data-arc=""
       ref={setRefs}
       tabIndex={props.tabIndex ?? 0}
       className={classes}

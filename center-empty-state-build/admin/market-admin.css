@@ -112,3 +112,44 @@
 @container market-form (max-width:340px){.hm-logo-row{flex-wrap:wrap}.hm-logo-copy{flex:1;min-width:130px}.hm-logo-row button{width:100%}}
 
 .hm-asset-composer{display:grid;gap:10px;padding:14px;border:1px solid #e5e5e5;border-radius:12px}.hm-asset-head{display:flex;gap:10px;align-items:center}.hm-asset-head>div{display:grid;gap:4px}.hm-asset-head span,.hm-asset-composer small{font-size:12px;color:#666}.hm-asset-dialog{width:min(560px,calc(100vw - 28px));max-height:85dvh;overflow:auto}.hm-asset-search{display:flex;align-items:center;gap:8px;border:1px solid #ddd;border-radius:8px;padding:8px}.hm-asset-search input{width:100%;border:0;background:transparent;font:inherit}.hm-asset-list{display:grid;gap:6px;margin:12px 0;max-height:340px;overflow:auto}.hm-asset-item,.hm-asset-weight{display:flex;gap:10px;align-items:center;padding:9px;border:1px solid #e5e5e5;border-radius:8px}.hm-asset-item>div{display:grid;flex:1;min-width:0}.hm-asset-item small{color:#666}.hm-asset-weight span{flex:1;overflow-wrap:anywhere;font-size:12px}.hm-asset-check{width:20px;height:20px;display:flex;align-items:center;justify-content:center;border:1px solid #999;border-radius:5px;color:white;background:white;flex:none}.hm-asset-check[data-state=checked]{background:#171717}.hm-asset-check svg{width:14px;height:14px}
+
+/* Plantillas de algoritmo (TemplateGallery) y vista previa (InstrumentPreview). Patrón de tarjetas seleccionables y
+   gráfico en tarjeta inspirado en los bloques de Watermelon UI, con los tokens del Mercado del Admin. */
+.hm-templates { display:grid; gap:10px; padding:14px; border:1px solid var(--hm-line); border-radius:12px; background:#fafafa; }
+.hm-templates-head { display:flex; gap:9px; align-items:flex-start; }
+.hm-templates-head svg { margin-top:2px; flex:none; }
+.hm-templates-head div { display:grid; gap:3px; }
+.hm-templates-head strong { font-size:14px; }
+.hm-templates-head span { font-size:12.5px; color:#525252; line-height:1.45; }
+.hm-template-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); gap:8px; }
+.hm-template { display:grid; grid-template-rows:auto auto 1fr auto; gap:6px; padding:12px; border:1px solid var(--hm-line); border-radius:10px; background:#fff; min-width:0; transition:border-color .18s, box-shadow .18s; }
+.hm-template:hover { border-color:#bdbdbd; }
+.hm-template-on { border-color:#171717; box-shadow:0 0 0 1px #171717; }
+.hm-template strong { font-size:13.5px; }
+.hm-template p { margin:0; font-size:12.5px; line-height:1.45; color:#525252; overflow-wrap:anywhere; }
+.hm-template-tag { justify-self:start; font-size:11px; font-weight:600; letter-spacing:.02em; padding:2px 7px; border-radius:999px; background:#f1f1f1; color:#404040; }
+.hm-template-actions { display:flex; gap:6px; margin-top:4px; }
+.hm-template-actions .hadm-btn { min-height:32px; padding:0 10px; font-size:12.5px; }
+.hm-template-use { flex:1; justify-content:center; }
+.hm-template-use[aria-pressed=true] { background:#171717; color:#fff; border-color:#171717; }
+.hm-template-download { flex:none; }
+.hm-upload-preset { font-size:12px; color:#13815e; font-weight:600; }
+
+.hm-preview-head { flex-wrap:wrap; gap:8px; }
+.hm-preview-intervals { display:flex; flex-wrap:wrap; gap:4px; }
+.hm-chip { font:inherit; font-size:12px; padding:4px 9px; border-radius:999px; border:1px solid var(--hm-line); background:#fff; color:#404040; cursor:pointer; }
+.hm-chip[aria-pressed=true] { background:#171717; border-color:#171717; color:#fff; }
+.hm-chip:focus-visible { outline:2px solid #171717; outline-offset:2px; }
+.hm-run-error { margin-left:auto; color:#a51c30; font-size:12px; overflow-wrap:anywhere; }
+.hm-preview-price { display:flex; flex-wrap:wrap; align-items:baseline; gap:8px; margin:4px 0 8px; }
+.hm-preview-price strong { font-size:24px; font-variant-numeric:tabular-nums; letter-spacing:-.01em; }
+.hm-preview-price span { font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; }
+.hm-preview-price span[data-dir=up] { color:#087e65; }
+.hm-preview-price span[data-dir=down] { color:#c24451; }
+.hm-preview-price small { font-size:12px; color:#737373; }
+.hm-preview-chart { --market-chart-height:280px; position:relative; min-height:var(--market-chart-height); border:1px solid var(--hm-line); border-radius:10px; overflow:hidden; background:#fff; }
+.hm-preview-chart .hmarket-canvas { width:100%; height:var(--market-chart-height); }
+.hm-preview-chart .hmarket-chart-mark { position:absolute; bottom:29px; left:8px; border-radius:6px; opacity:.85; pointer-events:none; }
+.hm-preview-empty { position:absolute; inset:0; display:grid; place-content:center; justify-items:center; gap:8px; padding:16px; text-align:center; font-size:13px; color:#525252; }
+@container admin-market (max-width:420px) { .hm-preview-chart { --market-chart-height:220px; } .hm-template-grid { grid-template-columns:1fr; } }
+@media(prefers-reduced-motion:reduce) { .hm-template { transition:none; } }

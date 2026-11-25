@@ -33,5 +33,10 @@ for (const t of MARKET_TEMPLATES) {
     check(out === '[true,false,false]', `${t.id}: el servidor compila y aplica el filtro (${out})`);
   }
 }
+import { readFileSync } from 'node:fs';
+const live = MARKET_TEMPLATES.find(t => t.id === 'live');
+check(readFileSync(join(root, 'scripts/market-runner/templates/indice-cotizaciones.py'), 'utf8') === live.source, 'la plantilla que usa el conector (scripts/market-runner/templates) es la misma que la del Admin');
+check(live.feed?.source === 'coinbase' && /^[A-Z0-9]+-[A-Z0-9]+$/.test(live.feed.product), 'la plantilla de cotizaciones reales viene conectada a Coinbase');
+for (const t of MARKET_TEMPLATES.filter(t => t.runnerMode === 'demo')) check(t.source.includes('os.environ.get("MARKET_LAST_CLOSE")'), `${t.id}: continúa desde el último cierre tras un reinicio`);
 if (failures) { console.error(`${failures} comprobaciones fallaron`); process.exit(1); }
 console.log('Plantillas de mercado correctas.');

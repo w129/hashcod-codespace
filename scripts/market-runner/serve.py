@@ -24,8 +24,9 @@ def finite(value, minimum=0):
     return type(value) in (int, float) and math.isfinite(value) and value >= minimum
 
 class Market:
-    def __init__(self, symbol, key, source, mode='live', restarts=0):
+    def __init__(self, symbol, key, source, mode='live', restarts=0, resume=None):
         self.symbol, self.key, self.mode = symbol, key, mode
+        self.resume = resume if finite(resume, 1e-12) and resume <= 1e16 else None
         self.source, self.restarts, self.started_at, self.failed_at = source, restarts, time.monotonic(), None
         self.state, self.error = 'starting', None
         self.bars, self.expected, self.ids = OrderedDict(), OrderedDict(), OrderedDict()
@@ -38,7 +39,7 @@ class Market:
             os.lseek(fd, 0, os.SEEK_SET)
             self.proc = subprocess.Popen([sys.executable, '-I', '-B', '-u', LAUNCHER, str(fd), self.mode],
                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                cwd='/', env={}, start_new_session=True, close_fds=True, pass_fds=(fd,), bufsize=0)
+                cwd='/', env={'MARKET_LAST_CLOSE': repr(float(self.resume))} if self.resume else {}, start_new_session=True, close_fds=True, pass_fds=(fd,), bufsize=0)
         finally:
             os.close(fd)
         threading.Thread(target=self.drain_errors, daemon=True).start()
@@ -190,7 +191,8 @@ class Market:
         if time.monotonic() - self.failed_at < min(300, 10 * 2 ** restarts):
             return None
         self.stop()
-        return Market(self.symbol, self.key, self.source, self.mode, restarts + 1)
+        last = next(reversed(self.bars.values()))['close'] if self.bars else self.resume
+        return Market(self.symbol, self.key, self.source, self.mode, restarts + 1, last)
     def snapshot(self):
         with self.guard:
             return dict(state=self.state, error=self.error, key=self.key, mode=self.mode, synthetic=self.mode == 'demo', candles=list(self.bars.values()))
@@ -237,7 +239,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                         raise ValueError('Capacidad de procesos alcanzada.')
                     if market:
                         market.stop()
-                    market = markets[symbol] = Market(symbol,key,source,mode)
+                    market = markets[symbol] = Market(symbol,key,source,mode,resume=body.get('resume'))
                 elif not market or market.key != key:
                     self.send(404, {'state':'not_started'})
                     return

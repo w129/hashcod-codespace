@@ -26,7 +26,9 @@ function hashcodMarketRunnerCall(string $route, array $body): array {
 }
 
 function hashcodMarketRunnerStart(array $instrument, string $recipe, bool $restart = false): array {
-    return hashcodMarketRunnerCall('start', ['symbol'=>$instrument['symbol'], 'key'=>hashcodMarketRunnerKey($instrument, $recipe), 'source'=>$recipe, 'mode'=>$instrument['runnerMode'] ?? 'live', 'restart'=>$restart]);
+    // resume: el último cierre guardado, para que el algoritmo continúe desde ahí tras un reinicio (MARKET_LAST_CLOSE).
+    return hashcodMarketRunnerCall('start', ['symbol'=>$instrument['symbol'], 'key'=>hashcodMarketRunnerKey($instrument, $recipe), 'source'=>$recipe,
+        'mode'=>$instrument['runnerMode'] ?? 'live', 'restart'=>$restart, 'resume'=>hashcodMarketLastClose($instrument)]);
 }
 
 function hashcodMarketRunnerStatus(array $instrument, bool $restore = true): array {

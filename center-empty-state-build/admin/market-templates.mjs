@@ -5,9 +5,13 @@
 //     del proveedor por stdin y sus velas deben coincidir exactamente con esos ticks.
 //   · Filtro: una función keep(time, open, high, low, close, volume) que decide qué velas importadas se muestran.
 
+// Variable de entorno que el ejecutor entrega al arrancar: el último cierre guardado del índice (vacía la primera vez).
+export const MARKET_RESUME_ENV = 'MARKET_LAST_CLOSE';
+
 const RANDOM_WALK = `# Índice sintético de demostración · paseo aleatorio con reversión a la media.
 # Genera una vela cerrada por segundo. Son valores de demostración: no son precios reales.
-import json, math, random, sys, time
+# Tras un reinicio continúa desde el último cierre guardado (MARKET_LAST_CLOSE), sin salto en el gráfico.
+import json, math, os, random, sys, time
 
 MODE = sys.argv[sys.argv.index("--mode") + 1]   # "demo"
 BASE = 1000.0          # nivel inicial del índice
@@ -19,7 +23,7 @@ def emit(event):
     print(json.dumps(event, allow_nan=False), flush=True)
 
 emit({"type": "status", "status": "started", "mode": MODE})
-price = BASE
+price = float(os.environ.get("MARKET_LAST_CLOSE") or BASE)
 while True:
     now = time.time()
     second = int(now)
@@ -39,7 +43,8 @@ while True:
 const BASKET = `# Índice sintético ponderado · cesta de componentes con base 1000.
 # Cada componente se mueve por su cuenta; el índice es la suma ponderada de sus rendimientos.
 # Cambia COMPONENTS para definir tu propia cesta (las ponderaciones deben sumar 1).
-import json, math, random, sys, time
+# Tras un reinicio continúa desde el último cierre guardado (MARKET_LAST_CLOSE), sin salto en el gráfico.
+import json, math, os, random, sys, time
 
 MODE = sys.argv[sys.argv.index("--mode") + 1]   # "demo"
 BASE = 1000.0
@@ -57,7 +62,8 @@ def emit(event):
 
 assert abs(sum(w for _, w, _ in COMPONENTS) - 1) < 1e-9, "las ponderaciones deben sumar 1"
 emit({"type": "status", "status": "started", "mode": MODE})
-levels = [1.0] * len(COMPONENTS)          # cada componente empieza en 1 (100 %)
+start = float(os.environ.get("MARKET_LAST_CLOSE") or BASE) / BASE
+levels = [start] * len(COMPONENTS)        # todos parten del nivel guardado (1 = 100 % de la base)
 market = 0.0                              # factor común que mueve a todos a la vez
 
 def index_value():
@@ -137,7 +143,8 @@ export const MARKET_TEMPLATES = [
   { id: 'basket', recipeMode: 'runner', runnerMode: 'demo', file: 'indice-cesta.py', title: 'Cesta ponderada',
     summary: 'Cuatro componentes con ponderaciones y base 1000. Edita COMPONENTS para tu cesta.', source: BASKET },
   { id: 'live', recipeMode: 'runner', runnerMode: 'live', file: 'indice-cotizaciones.py', title: 'Cotizaciones reales',
-    summary: 'Velas de 1 segundo con las operaciones que envía tu proveedor por la API.', source: LIVE },
+    summary: 'Velas de 1 segundo con operaciones reales: se conecta solo a Coinbase Exchange (BTC-USD u otro par).', source: LIVE,
+    feed: { source: 'coinbase', product: 'BTC-USD' } },
   { id: 'filter', recipeMode: 'filter', runnerMode: 'live', file: 'filtro-velas.py', title: 'Filtro de velas',
     summary: 'Muestra solo velas importadas con operaciones y rango coherente.', source: FILTER },
 ];

@@ -67,7 +67,42 @@ function hashcodMarketNormalizeInstrument(array $data): array {
         $record['compositionAt'] = time();
     }
     if (array_key_exists('logo', $data)) $record['logo'] = hashcodMarketNormalizeLogo($data['logo']);
+    $feed = hashcodMarketNormalizeFeed($data['feed'] ?? null);
+    if ($feed !== null) {
+        if ($record['kind'] !== 'index' || $record['recipeMode'] !== 'runner' || $record['runnerMode'] !== 'live') {
+            throw new HashcodMarketInputError('La conexión con un proveedor solo se usa en índices Python con cotizaciones reales.', 422);
+        }
+        $record['feed'] = $feed;
+        // La fuente queda identificada sin ambigüedad: las velas guardadas se separan por proveedor (hashcodMarketSeriesPrefix).
+        $record['provider'] = HASHCOD_MARKET_FEEDS[$feed['source']]['label'] . ' · ' . $feed['product'];
+    }
     return $record;
+}
+
+/** Proveedores de cotizaciones que el conector integrado (scripts/market-provider.php) sabe escuchar en tiempo real. */
+const HASHCOD_MARKET_FEEDS = [
+    'coinbase' => ['label' => 'Coinbase Exchange', 'product' => '/^[A-Z0-9]{2,10}-[A-Z0-9]{2,10}$/'],
+];
+
+function hashcodMarketNormalizeFeed(mixed $value): ?array {
+    if ($value === null || $value === '' || $value === []) return null;
+    $source = is_array($value) ? ($value['source'] ?? null) : null;
+    $product = is_array($value) && is_string($value['product'] ?? null) ? strtoupper(trim($value['product'])) : '';
+    if (!is_string($source) || !isset(HASHCOD_MARKET_FEEDS[$source]) || preg_match(HASHCOD_MARKET_FEEDS[$source]['product'], $product) !== 1) {
+        throw new HashcodMarketInputError('Indica un proveedor y un par válidos, por ejemplo BTC-USD.', 422);
+    }
+    return ['source' => $source, 'product' => $product];
+}
+
+/** Último cierre guardado en la serie de 1 segundo: el algoritmo lo recibe al arrancar para continuar sin salto. */
+function hashcodMarketLastClose(array $instrument): ?float {
+    try {
+        $bars = hashcodMarketDecode(sharedKvGet(HASHCOD_MARKET_SERIES_NS, hashcodMarketSeriesPrefix($instrument) . '1s'));
+    } catch (Throwable) {
+        return null;
+    }
+    $close = end($bars)['close'] ?? null;
+    return is_float($close) || is_int($close) ? (float)$close : null;
 }
 
 function hashcodMarketPrice(mixed $value, bool $volume = false): ?float {

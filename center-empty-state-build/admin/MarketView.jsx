@@ -14,7 +14,12 @@ import './market-admin.css';
 const ENDPOINT = '/api/admin/market';
 const KINDS = { forex: 'Divisas', index: 'Índices', stock: 'Acciones', crypto: 'Cripto', commodity: 'Materias primas' };
 const INTERVALS = { '1s': '1 segundo', '1h': '1 hora', '4h': '4 horas', '1d': '1 día', '1w': '1 semana' };
-const EMPTY = { symbol: '', name: '', kind: 'index', provider: 'Hashcod Digital Assets', active: false, recipeMode: 'assets', runnerMode: 'live', members: [] };
+// Un instrumento nuevo empieza listo: índice con cotizaciones reales de Coinbase Exchange y su plantilla ya cargada.
+const LIVE_TEMPLATE = MARKET_TEMPLATES.find(template => template.id === 'live');
+const FEEDS = { coinbase: 'Coinbase Exchange' };
+const COINBASE_PRODUCTS = ['BTC-USD', 'ETH-USD', 'SOL-USD', 'XRP-USD', 'DOGE-USD', 'ADA-USD', 'LTC-USD', 'LINK-USD', 'AVAX-USD', 'ETH-BTC'];
+const EMPTY = { symbol: '', name: '', kind: 'index', provider: 'Coinbase Exchange · BTC-USD', active: false, recipeMode: 'runner', runnerMode: 'live', feed: LIVE_TEMPLATE.feed, members: [] };
+const templatePreset = template => ({ id: template.id, title: template.title, nonce: Date.now(), file: new File([template.source], template.file, { type: 'text/x-python' }) });
 const SYMBOL = /^[A-Z0-9][A-Z0-9._:-]{0,23}$/;
 
 async function marketResult(response) {
@@ -137,11 +142,18 @@ function InstrumentList({ instruments, selected, onPick, busy }) {
 }
 
 function InstrumentEditor({ draft, selected, busy, writable, onChange, onSave, editorRef }) {
-  const [preset, setPreset] = useState(null);
+  const [preset, setPreset] = useState(() => selected ? null : templatePreset(LIVE_TEMPLATE));
   function applyTemplate(template) {
-    onChange(previous => ({ ...previous, kind: 'index', recipeMode: template.recipeMode, runnerMode: template.runnerMode }));
-    setPreset({ id: template.id, title: template.title, nonce: Date.now(), file: new File([template.source], template.file, { type: 'text/x-python' }) });
+    const feed = template.feed || null;
+    onChange(previous => ({ ...previous, kind: 'index', recipeMode: template.recipeMode, runnerMode: template.runnerMode, feed,
+      provider: feed ? `${FEEDS[feed.source]} · ${feed.product}` : (previous.feed ? '' : previous.provider) }));
+    setPreset(templatePreset(template));
   }
+  function changeFeed(source, product) {
+    const feed = source ? { source, product: (product ?? draft.feed?.product ?? 'BTC-USD').toUpperCase() } : null;
+    onChange(previous => ({ ...previous, feed, provider: feed ? `${FEEDS[feed.source]} · ${feed.product}` : (previous.feed ? '' : previous.provider) }));
+  }
+  const live = draft.kind === 'index' && draft.recipeMode === 'runner' && (draft.runnerMode || 'live') === 'live';
   function change(event) {
     const { name, type, checked, value } = event.target;
     onChange(previous => ({ ...previous, [name]: type === 'checkbox' ? checked : value }));
@@ -155,16 +167,20 @@ function InstrumentEditor({ draft, selected, busy, writable, onChange, onSave, e
           <label className="hadm-field"><span>Símbolo</span><input name="symbol" value={draft.symbol} onChange={change} required readOnly={Boolean(selected)} maxLength={24} spellCheck={false} autoComplete="off" placeholder="EURUSD" /></label>
           <label className="hadm-field"><span>Nombre</span><input name="name" value={draft.name} onChange={change} required maxLength={80} placeholder="Euro / dólar" /></label>
           <label className="hadm-field"><span>Tipo</span><select name="kind" disabled={draft.savedRecipeMode==='assets'} value={draft.kind} onChange={change}>{Object.entries(KINDS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
-          <label className="hadm-field"><span>Proveedor de cotizaciones</span><input readOnly={draft.kind==='index' && draft.recipeMode==='assets'} name="provider" value={draft.provider} onChange={change} required maxLength={80} placeholder="Nombre del proveedor o mercado" /></label>
+          <label className="hadm-field"><span>Proveedor de cotizaciones</span><input readOnly={(draft.kind==='index' && draft.recipeMode==='assets') || Boolean(live && draft.feed)} name="provider" value={draft.provider} onChange={change} required maxLength={80} placeholder="Nombre del proveedor o mercado" /></label>
         </div>
         {draft.kind === 'index' && <>
           <label className="hadm-field"><span>Motor del índice</span><select name="recipeMode" disabled={draft.savedRecipeMode==='assets'} value={draft.recipeMode || 'assets'} onChange={change}><option value="assets">Activos digitales de Files</option><option value="runner">Python continuo (integrado)</option><option value="filter">Filtro de velas existentes (keep)</option></select></label>
           {draft.savedRecipeMode !== 'assets' && <TemplateGallery active={preset?.id} disabled={busy || !writable} onUse={applyTemplate}/>}
           {draft.recipeMode === 'assets' ? <AssetComposer members={draft.members||[]} disabled={busy||!writable} locked={Boolean(selected&&draft.savedRecipeMode==='assets')} onChange={members=>onChange(old=>({...old,members}))}/> : <>
           {draft.recipeMode === 'runner' && <label className="hadm-field"><span>Origen de precios</span><select name="runnerMode" value={draft.runnerMode || 'live'} onChange={change}><option value="demo">Autónomo · índice sintético (demostración)</option><option value="live">Cotizaciones reales · proveedor externo</option></select></label>}
+          {live && <div className="hm-feed">
+            <label className="hadm-field"><span>Conexión con el proveedor</span><select value={draft.feed?.source || ''} onChange={event => changeFeed(event.target.value)}><option value="coinbase">Coinbase Exchange (tiempo real)</option><option value="">Mi proveedor por la API</option></select></label>
+            {draft.feed && <label className="hadm-field"><span>Par de Coinbase</span><input list="hm-coinbase-products" value={draft.feed.product} onChange={event => changeFeed(draft.feed.source, event.target.value)} required pattern="[A-Za-z0-9]{2,10}-[A-Za-z0-9]{2,10}" maxLength={21} spellCheck={false} autoComplete="off" placeholder="BTC-USD"/><datalist id="hm-coinbase-products">{COINBASE_PRODUCTS.map(product => <option key={product} value={product}/>)}</datalist></label>}
+          </div>}
           {draft.recipeMode === 'runner' && draft.runnerMode === 'demo' && <p className="hadm-note" role="note">El archivo genera valores sintéticos para demostración. No son operaciones reales ni precios para operar con dinero real.</p>}
           <AlgorithmUpload key={draft.recipeMode} preset={preset} hasRecipe={draft.hasRecipe} required={!draft.hasRecipe || Boolean(selected && (draft.recipeMode || 'filter') !== (draft.savedRecipeMode || 'filter'))} disabled={busy || !writable}/>
-          <p className="hadm-note">{draft.hasRecipe ? 'Regla cargada. Selecciona otro archivo para reemplazarla. ' : ''}{draft.recipeMode === 'runner' ? (draft.runnerMode === 'demo' ? 'El algoritmo genera sus propias velas sin proveedor externo.' : 'Las velas se forman con operaciones reales recibidas del proveedor.') : 'La función keep selecciona velas reales sin modificar sus precios.'}</p>
+          <p className="hadm-note">{draft.hasRecipe ? 'Regla cargada. Selecciona otro archivo para reemplazarla. ' : ''}{draft.recipeMode === 'runner' ? (draft.runnerMode === 'demo' ? 'El algoritmo genera sus propias velas sin proveedor externo y, tras un reinicio, continúa desde su último cierre.' : draft.feed ? `Las velas se forman con cada operación real de ${FEEDS[draft.feed.source]} (${draft.feed.product}), conectada automáticamente.` : 'Las velas se forman con las operaciones reales que tu proveedor envíe por la API.') : 'La función keep selecciona velas reales sin modificar sus precios.'}</p>
           {draft.recipeMode !== 'runner' && <details><summary>Ejemplo de regla</summary><pre className="hmarket-recipe-example">{'def keep(time, open, high, low, close, volume):\n    return close > 0'}</pre></details>}
           </>}
         </>}
@@ -261,8 +277,8 @@ function InstrumentPreview({ instrument }) {
   const change = last && first ? (last.close - first.open) / first.open * 100 : null;
   const offered = ALL_INTERVALS.filter(id => id === interval || (data?.availableIntervals || []).includes(id) || (runner && id === '1s'));
   const state = data?.runner?.state;
-  const stateLabel = state === 'running' ? (instrument.synthetic ? 'En ejecución · índice sintético' : 'En ejecución · esperando operaciones reales') : RUN_LABEL[state];
-  const emptyText = runner ? (instrument.synthetic ? 'El algoritmo está arrancando: las primeras velas aparecen en unos segundos.' : 'Sin operaciones todavía. Envía ticks con action=tick y aparecerán aquí al cerrarse cada segundo.')
+  const stateLabel = state === 'running' ? (instrument.synthetic ? 'En ejecución · índice sintético' : instrument.feed ? `En ejecución · ${FEEDS[instrument.feed.source] || 'proveedor'} ${instrument.feed.product} en tiempo real` : 'En ejecución · esperando operaciones reales') : RUN_LABEL[state];
+  const emptyText = runner ? (instrument.synthetic ? 'El algoritmo está arrancando: las primeras velas aparecen en unos segundos.' : instrument.feed ? `Conectando con ${FEEDS[instrument.feed.source] || 'el proveedor'} (${instrument.feed.product}): las primeras velas aparecen en unos segundos.` : 'Sin operaciones todavía. Envía ticks con action=tick y aparecerán aquí al cerrarse cada segundo.')
     : instrument.recipeMode === 'assets' ? 'Sin observaciones de liquidación todavía: el índice aparece con la primera registrada.'
     : 'Sin velas en este intervalo. Importa un histórico en la tarjeta de abajo.';
   return <section className="hadm-card hm-preview" aria-label={`Vista previa de ${instrument.symbol}`}>
@@ -337,7 +353,7 @@ export default function MarketView() {
       if (file?.name && !/\.py$/i.test(file.name)) throw new Error('Selecciona un archivo .py.');
       const recipe = file?.name ? await file.text() : undefined;
       if (file?.name && !recipe?.trim()) throw new Error('El archivo .py no contiene una regla.');
-      const data = await marketAction({ action: 'save', instrument: { symbol, name, kind: draft.kind, source: 'import', provider: draft.provider.trim(), active: draft.active, recipeMode: draft.recipeMode || 'filter', runnerMode: draft.runnerMode || 'live', logo: draft.logo ?? null, members:draft.members || [] }, recipe }, symbol);
+      const data = await marketAction({ action: 'save', instrument: { symbol, name, kind: draft.kind, source: 'import', provider: draft.provider.trim(), active: draft.active, recipeMode: draft.recipeMode || 'filter', runnerMode: draft.runnerMode || 'live', feed: draft.kind === 'index' && draft.recipeMode === 'runner' && (draft.runnerMode || 'live') === 'live' ? (draft.feed || null) : null, logo: draft.logo ?? null, members:draft.members || [] }, recipe }, symbol);
       const next = data.instrument;
       setCatalog(current => ({ ...current, instruments: [...current.instruments.filter(item => item.symbol !== symbol), next].sort((a, b) => a.symbol.localeCompare(b.symbol)) }));
       setSelected(next.symbol);

@@ -65,6 +65,14 @@ function hashcodMarketAdminChange(): never {
     if (($body['action'] ?? '') === 'save') {
         $input = $body['instrument'] ?? $body;
         if (!is_array($input)) throw new HashcodMarketInputError('Instrumento no válido.', 422);
+        $existing = is_string($input['symbol'] ?? null) ? (hashcodMarketCatalog(true)[strtoupper(trim($input['symbol']))] ?? null) : null;
+        if (($existing['recipeMode'] ?? '') === 'tokenization') {
+            // Índice automático de una tokenización: el administrador solo cambia nombre, logotipo y si se publica.
+            adminRequireAction('market-save', $existing['symbol']);
+            $instrument = tokIndexAdminEdit($existing['symbol'], $input);
+            adminAuditAppend('market-save', ['symbol'=>$instrument['symbol'], 'source'=>'tokenization', 'active'=>$instrument['active']]);
+            hashcodMarketJson(['ok'=>true, 'instrument'=>$instrument, 'runner'=>null]);
+        }
         $instrument = hashcodMarketNormalizeInstrument($input);
         adminRequireAction('market-save', $instrument['symbol']);
         $recipe = $body['recipe'] ?? null;

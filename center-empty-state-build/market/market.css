@@ -117,3 +117,21 @@
 .hmarket-instrument>.hm-instrument-identity{display:flex;align-items:center;gap:10px;min-width:0}.hm-instrument-identity>div{display:grid;gap:2px;min-width:0}.hm-instrument-identity>div>span{font-size:12px;color:var(--market-muted);overflow-wrap:anywhere}.hmarket-list li button>.hm-watch-identity{display:flex;align-items:center;gap:7px;min-width:0;flex:1}.hm-watch-copy{display:grid;min-width:0;gap:2px}.hm-watch-copy strong{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 
 .hm-market-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.hm-market-note{padding:8px 0;font-size:12px}.hm-index-composition{margin-top:12px;border:1px solid #e5e5e5;border-radius:10px;padding:10px}.hm-index-composition h3{font-size:13px;margin:0 0 8px}.hm-index-composition>div,.hm-consent-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #eee}.hm-market-consent-dialog{width:min(520px,calc(100vw - 24px));max-height:85dvh;overflow:auto}.hm-consent-item>div{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}.hm-consent-item small{color:#666}.hm-consent-form{display:grid;gap:12px;margin-top:14px}.hm-consent-form label{display:grid;gap:6px;font-size:13px}.hm-consent-form input{padding:9px;border:1px solid #ddd;border-radius:8px}.hm-consent-form .hm-consent-check{display:flex;align-items:flex-start;gap:8px}.hm-asset-check{width:20px;height:20px;display:flex;align-items:center;justify-content:center;border:1px solid #999;border-radius:5px;color:white;background:white;flex:none}.hm-asset-check[data-state=checked]{background:#171717}.hm-asset-check svg{width:14px;height:14px}
+/* Índice de tokenización: etapas de la solicitud (TokenizationProgress). */
+.hm-tok { display: grid; gap: 10px; padding: 12px 14px; margin: 4px 0 8px; border: 1px solid #e5e5e5; border-radius: 12px; background: #fafafa; }
+.hm-tok-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.hm-tok-head strong { font-size: 14px; }
+.hm-tok-head span { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: #e8f6ef; color: #087e65; }
+.hm-tok-head span[data-state=delayed] { background: #fdecee; color: #c24451; }
+.hm-tok-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.hm-tok-steps li { display: grid; justify-items: center; gap: 3px; text-align: center; position: relative; min-width: 0; }
+.hm-tok-steps li::before { content: ""; position: absolute; top: 6px; left: -50%; width: 100%; height: 2px; background: #e5e5e5; z-index: 0; }
+.hm-tok-steps li:first-child::before { display: none; }
+.hm-tok-steps li[data-done]::before { background: #087e65; }
+.hm-tok-steps li > span { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #d4d4d4; background: #fff; position: relative; z-index: 1; }
+.hm-tok-steps li[data-done] > span { border-color: #087e65; background: #087e65; }
+.hm-tok-steps li[data-current] > span { box-shadow: 0 0 0 4px rgba(8, 126, 101, .18); }
+.hm-tok-steps strong { font-size: 11.5px; font-weight: 600; overflow-wrap: anywhere; }
+.hm-tok-steps small { font-size: 11px; color: #737373; font-variant-numeric: tabular-nums; }
+.hm-tok p { margin: 0; font-size: 12px; color: #525252; line-height: 1.45; }
+@media (max-width: 480px) { .hm-tok-steps strong { font-size: 10.5px; } }

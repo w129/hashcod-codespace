@@ -68,3 +68,19 @@ El editor de Admin admite PNG, JPEG y WebP de hasta 5 MiB y convierte la imagen 
 Nuevo modo `assets`, sin código Python. En `Mis activos` el titular autenticado autoriza un nombre público tras una solicitud de tokenización completada con constancia vigente. La asociación cuenta/solicitud se registra después de verificar el xu.dni y el código de Files en tokenization.submit; las solicitudes anteriores requieren volver a presentarse por el flujo existente para registrar la asociación (no se infiere propiedad legal). Admin selecciona 1–25 activos y ponderaciones de 10000 puntos básicos; el índice base 1000 usa precios relativos ponderados. La composición queda fija por símbolo. La revocación suspende el índice. No se publica código ni datos de contacto. El precio declarado al subir Files no se utiliza. `scripts/market-asset-observation.php` es una entrada CLI para un adaptador independiente que haya verificado una liquidación: JSON asset, reference, source, unitUsdCents, timestamp, firma HMAC-SHA256 como primer argumento con HASHCOD_MARKET_SETTLEMENT_HMAC. No es un sistema de pagos ni de negociación. Sin adaptador conectado no hay cotizaciones. El historial se reconstruye desde el diario persistente, hasta 100000 eventos (sin eliminación automática). No se crean velas ficticias en ausencia de eventos. No hay ejecución de dinero real.
 
 La autorización es una declaración expresa de derechos del solicitante autenticado, no un dictamen de titularidad. La identificación de la cuenta se registra al presentar la solicitud con las credenciales existentes. El diario rechaza eventos anteriores al último registrado para evitar la modificación retrospectiva de velas; la certificación se comprueba en cada consulta. El importe declarado en Files no equivale a un valor de mercado.
+
+## Índices de tokenización (automáticos)
+Cada vez que una cuenta envía un activo a tokenizar, la plataforma crea su índice en el Mercado (`hashcod-market-tokenization.php`): símbolo **TK** + 6 caracteres de la solicitud, nombre «Tokenización · archivo». Su valor sigue el avance real de la solicitud con una fórmula fija, sin precios inventados ni ruido:
+
+| Etapa de la solicitud | Nivel |
+| --- | --- |
+| Enviada | 100 |
+| En proceso | 130, +1,5 por día (máximo 155) |
+| Esperando pago | 165, +1 por día (máximo 190) |
+| Completada | 200 |
+| Constancia PSOT vinculada | +10 |
+| Retrasada | −15 desde el nivel en que estaba y −1 por día (mínimo 85) |
+
+Las velas (1 h, 4 h, 1 día, 1 semana) se calculan de esos eventos; el volumen es el número de eventos de la tokenización. Los eventos llegan solos: el envío de la cuenta (`submit`), cada cambio de estado del administrador (`update`), la constancia vinculada (`link`) y la lista de solicitudes del Admin, que sincroniza todas, también las anteriores a esta función (para esas, el estado actual se fecha al sincronizar porque la lista no trae la fecha de cada cambio).
+
+**Privacidad.** Una solicitud de tokenización es privada: su índice lo ven su titular (en su Mercado, con la línea de etapas) y el administrador. «Publicar instrumento» en Admin › Mercado lo muestra a todas las cuentas; también se pueden cambiar su nombre y logotipo. El titular nunca aparece en los datos del índice. Es un índice de progreso, no un precio negociable. Prueba: `php tests/test_market_tokenization.php` (la parte de base de datos necesita `HASHCOD_STATE_DATABASE_URL`).

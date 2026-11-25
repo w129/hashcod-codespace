@@ -156,3 +156,5 @@
 .hm-feed { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px; padding:12px; border:1px solid var(--hm-line); border-radius:12px; background:#fafafa; }
 .hm-asset-empty { display:grid; gap:4px; padding:12px; border:1px dashed #d4d4d4; border-radius:10px; font-size:13px; line-height:1.5; }
 .hm-asset-empty span { color:#525252; }
+.hm-tok-info { display:grid; gap:6px; padding:12px 14px; border:1px solid #bbe5d3; border-radius:12px; background:#f0faf5; font-size:13px; line-height:1.5; color:#14532d; }
+.hm-tok-info strong { display:flex; align-items:center; gap:6px; font-size:14px; color:#0b6b4f; }

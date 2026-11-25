@@ -7,6 +7,7 @@ import PsotIcon from './PsotIcon';
 import CodecPreview from './CodecPreview';
 import CheckoutFaq from './CheckoutFaq';
 import HashcodLogo from './HashcodLogo';
+import PromoBanner from './PromoBanner';
 import './entry-checkout.css';
 
 const EXTRA_ICON = { psot: PsotIcon, jupyter: () => <JupyterIcon size={20} />, craft: WordcraftIcon };
@@ -99,11 +100,6 @@ export default function EntryCheckout({ onEnter, reference = '', busy = false, e
   const setPartner = (key, value) => setPartners(ps => ({ ...ps, [key]: value }));
   const discounted = !isRaas && Object.keys(order.partners).length > 0;
   const promo = order.promo;
-  // Cuenta atrás de la promoción: se actualiza cada minuto y la franja desaparece sola al terminar.
-  const [, tick] = useState(0);
-  useEffect(() => { if (!promo) return; const t = setInterval(() => tick(n => n + 1), 60000); return () => clearInterval(t); }, [promo]);
-  const promoLeft = promo ? Math.max(0, promo.endsAt - Date.now()) : 0;
-  const promoDays = Math.floor(promoLeft / 86400000), promoHours = Math.floor(promoLeft % 86400000 / 3600000), promoMinutes = Math.floor(promoLeft % 3600000 / 60000);
   useLayoutEffect(() => {
     const oldFocus = document.activeElement;
     const targets = [...document.querySelectorAll('body > main, body > footer, .code-access-root')];
@@ -130,11 +126,7 @@ export default function EntryCheckout({ onEnter, reference = '', busy = false, e
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
         </button><Brand /></div>
         <div className="hco-pricing">
-          {promo && <div className="hco-promo" role="note" aria-label={`${promo.label}: ${promo.rate * 100}% de descuento hasta el ${promo.until}`}>
-            <span className="hco-promo-badge">{promo.label}</span>
-            <strong>−{promo.rate * 100}% en Hashcod Pro</strong>
-            <span className="hco-promo-time">Termina en {promoDays > 0 ? `${promoDays} d ` : ''}{promoHours} h {String(promoMinutes).padStart(2, '0')} min · hasta el {promo.until}</span>
-          </div>}
+          {promo && <PromoBanner promo={promo} />}
           <div className="hco-pricing-head"><span>Suscribirse a Hashcod Pro</span>
             <div className="hco-partner-links">{AFFILIATE_PARTNERS.map(p => { const Icon = PARTNER_ICON[p.key]; return <a key={p.key} className="hco-railway" href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`${p.label} (enlace de Hashcod)`} title={p.label}><Icon />{!PARTNER_WORDMARK[p.key] && <span>{p.label}</span>}</a>; })}</div>
           </div>

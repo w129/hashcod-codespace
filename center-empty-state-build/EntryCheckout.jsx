@@ -98,6 +98,12 @@ export default function EntryCheckout({ onEnter, reference = '', busy = false, e
     : null;
   const setPartner = (key, value) => setPartners(ps => ({ ...ps, [key]: value }));
   const discounted = !isRaas && Object.keys(order.partners).length > 0;
+  const promo = order.promo;
+  // Cuenta atrás de la promoción: se actualiza cada minuto y la franja desaparece sola al terminar.
+  const [, tick] = useState(0);
+  useEffect(() => { if (!promo) return; const t = setInterval(() => tick(n => n + 1), 60000); return () => clearInterval(t); }, [promo]);
+  const promoLeft = promo ? Math.max(0, promo.endsAt - Date.now()) : 0;
+  const promoDays = Math.floor(promoLeft / 86400000), promoHours = Math.floor(promoLeft % 86400000 / 3600000), promoMinutes = Math.floor(promoLeft % 3600000 / 60000);
   useLayoutEffect(() => {
     const oldFocus = document.activeElement;
     const targets = [...document.querySelectorAll('body > main, body > footer, .code-access-root')];
@@ -124,10 +130,15 @@ export default function EntryCheckout({ onEnter, reference = '', busy = false, e
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
         </button><Brand /></div>
         <div className="hco-pricing">
+          {promo && <div className="hco-promo" role="note" aria-label={`${promo.label}: ${promo.rate * 100}% de descuento hasta el ${promo.until}`}>
+            <span className="hco-promo-badge">{promo.label}</span>
+            <strong>−{promo.rate * 100}% en Hashcod Pro</strong>
+            <span className="hco-promo-time">Termina en {promoDays > 0 ? `${promoDays} d ` : ''}{promoHours} h {String(promoMinutes).padStart(2, '0')} min · hasta el {promo.until}</span>
+          </div>}
           <div className="hco-pricing-head"><span>Suscribirse a Hashcod Pro</span>
             <div className="hco-partner-links">{AFFILIATE_PARTNERS.map(p => { const Icon = PARTNER_ICON[p.key]; return <a key={p.key} className="hco-railway" href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`${p.label} (enlace de Hashcod)`} title={p.label}><Icon />{!PARTNER_WORDMARK[p.key] && <span>{p.label}</span>}</a>; })}</div>
           </div>
-          <div>{discounted && <s className="hco-price-was">{order.planAmount}</s>}<strong>{order.amount}</strong><span>{isRaas ? `US$${RAAS_RATE.toFixed(2)} / acción` : yearly ? 'por año' : 'por mes'}</span></div>
+          <div>{(discounted || (promo && order.total > 0)) && <s className="hco-price-was">{order.planAmount}</s>}<strong>{order.amount}</strong><span>{isRaas ? `US$${RAAS_RATE.toFixed(2)} / acción` : yearly ? 'por año' : 'por mes'}</span></div>
           {isRaas
             ? <p className="hco-first-payment">{raas ? `${raas.totalClicks} acción${raas.totalClicks === 1 ? '' : 'es'} de herramientas este mes (${raas.month})` : 'Cargando tu consumo de este mes…'}</p>
             : <p className="hco-first-payment">Incluye la primera tokenización</p>}
@@ -151,9 +162,11 @@ export default function EntryCheckout({ onEnter, reference = '', busy = false, e
               {order.raasItems.length === 0
                 ? <div><span><strong>Sin acciones registradas este mes</strong><small>El total sube a medida que usas herramientas del Toolbook</small></span><span>{formatUsd(0, 2)}</span></div>
                 : order.raasItems.map(item => <div key={item.key}><span><strong>{item.label}</strong><small>{item.count} × US${RAAS_RATE.toFixed(2)}</small></span><span>{formatUsd(item.usd, 2)}</span></div>)}
+              {promo && order.raasItems.length > 0 && <div className="hco-promo-line"><span><strong>{promo.label}</strong><small>Hasta el {promo.until}</small></span><span>−{promo.rate * 100}%</span></div>}
               <div><strong>Total a pagar este mes</strong><strong>{order.amount}</strong></div>
             </div>
           : <div className="hco-totals"><div><span><strong>Hashcod Pro</strong><small>Acceso completo a la plataforma, IA y almacenamiento en la nube</small></span><span>{order.planAmount}</span></div>
+              {promo && <div className="hco-promo-line"><span><strong>{promo.label}</strong><small>Hasta el {promo.until}</small></span><span>−{promo.rate * 100}%</span></div>}
               <div><span><strong>Primera tokenización</strong><small>Incluida en Hashcod Pro</small></span><span>Incluida</span></div>
               {AFFILIATE_PARTNERS.filter(p => order.partners[p.key]).map(p => <div key={p.key}><span><strong>Descuento {p.label}</strong><small>El asesor lo confirma antes de emitir el código</small></span><span>−{partnerDiscount(p, order.partners[p.key]) * 100}%</span></div>)}
               <div><strong>Total a pagar hoy</strong><strong>{order.amount}</strong></div></div>}

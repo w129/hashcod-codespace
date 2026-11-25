@@ -117,6 +117,17 @@ function TemplateGallery({ active, disabled, onUse }) {
   </div>;
 }
 
+// Índice automático de una solicitud de tokenización (hashcod-market-tokenization.php): no se edita su motor.
+const TOK_LABELS = { pending: 'Enviada', in_progress: 'En proceso', delayed: 'Retrasada', awaiting_payment: 'Esperando pago', completed: 'Completada' };
+function TokenizationInfo({ progress }) {
+  return <div className="hm-tok-info" role="note">
+    <strong><Layers size={16} aria-hidden="true"/> Índice automático de tokenización</strong>
+    <span>Se creó al enviar la solicitud y sube con cada etapa: enviada 100 · en proceso 130 (+1,5/día) · esperando pago 165 (+1/día) · completada 200 · constancia +10 · retrasada −15 (−1/día).</span>
+    {progress && <span>Estado actual: <b>{TOK_LABELS[progress.status] || progress.status}</b> · nivel {Number(progress.level).toLocaleString('es', { maximumFractionDigits: 2 })}{progress.constancia ? ' · con constancia' : ''}</span>}
+    <span>Es privado: lo ve su titular. «Publicar instrumento» lo muestra a todas las cuentas. Puedes cambiar el nombre y el logotipo.</span>
+  </div>;
+}
+
 function InstrumentList({ instruments, selected, onPick, busy }) {
   const [search, setSearch] = useState('');
   const matches = useMemo(() => {
@@ -132,7 +143,7 @@ function InstrumentList({ instruments, selected, onPick, busy }) {
       {matches.map(item => <li key={item.symbol}>
         <button type="button" className="hmarket-admin-row" onClick={() => onPick(item)} disabled={busy} aria-current={item.symbol === selected ? 'true' : undefined}>
           <div className="hm-admin-instrument"><IndexLogo instrument={item} size={38}/><span className="hmarket-admin-row-main"><strong>{item.symbol}</strong><span>{item.name}</span></span></div>
-          <span className="hmarket-admin-row-meta"><span>{KINDS[item.kind] || item.kind} · {item.synthetic ? 'Sintético · demo' : item.provider}</span>
+          <span className="hmarket-admin-row-meta"><span>{KINDS[item.kind] || item.kind} · {item.synthetic ? 'Sintético · demo' : item.recipeMode === 'tokenization' ? `Tokenización · ${TOK_LABELS[item.tokenization?.status] || 'enviada'}` : item.provider}</span>
             <span className={`hadm-tag${item.active ? ' hadm-tag--live' : ''}`}>{item.active ? 'Visible' : 'Oculto'}</span>
           </span>
         </button>
@@ -166,10 +177,11 @@ function InstrumentEditor({ draft, selected, busy, writable, onChange, onSave, e
         <div className="hmarket-admin-fields">
           <label className="hadm-field"><span>Símbolo</span><input name="symbol" value={draft.symbol} onChange={change} required readOnly={Boolean(selected)} maxLength={24} spellCheck={false} autoComplete="off" placeholder="EURUSD" /></label>
           <label className="hadm-field"><span>Nombre</span><input name="name" value={draft.name} onChange={change} required maxLength={80} placeholder="Euro / dólar" /></label>
-          <label className="hadm-field"><span>Tipo</span><select name="kind" disabled={draft.savedRecipeMode==='assets'} value={draft.kind} onChange={change}>{Object.entries(KINDS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
-          <label className="hadm-field"><span>Proveedor de cotizaciones</span><input readOnly={(draft.kind==='index' && draft.recipeMode==='assets') || Boolean(live && draft.feed)} name="provider" value={draft.provider} onChange={change} required maxLength={80} placeholder="Nombre del proveedor o mercado" /></label>
+          <label className="hadm-field"><span>Tipo</span><select name="kind" disabled={draft.savedRecipeMode==='assets' || draft.recipeMode==='tokenization'} value={draft.kind} onChange={change}>{Object.entries(KINDS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
+          <label className="hadm-field"><span>Proveedor de cotizaciones</span><input readOnly={(draft.kind==='index' && ['assets','tokenization'].includes(draft.recipeMode)) || Boolean(live && draft.feed)} name="provider" value={draft.provider} onChange={change} required maxLength={80} placeholder="Nombre del proveedor o mercado" /></label>
         </div>
-        {draft.kind === 'index' && <>
+        {draft.recipeMode === 'tokenization' && <TokenizationInfo progress={draft.tokenization} />}
+        {draft.kind === 'index' && draft.recipeMode !== 'tokenization' && <>
           <label className="hadm-field"><span>Motor del índice</span><select name="recipeMode" disabled={draft.savedRecipeMode==='assets'} value={draft.recipeMode || 'assets'} onChange={change}><option value="assets">Activos digitales de Files</option><option value="runner">Python continuo (integrado)</option><option value="filter">Filtro de velas existentes (keep)</option></select></label>
           {draft.savedRecipeMode !== 'assets' && <TemplateGallery active={preset?.id} disabled={busy || !writable} onUse={applyTemplate}/>}
           {draft.recipeMode === 'assets' ? <AssetComposer members={draft.members||[]} disabled={busy||!writable} locked={Boolean(selected&&draft.savedRecipeMode==='assets')} onChange={members=>onChange(old=>({...old,members}))}/> : <>
@@ -250,7 +262,7 @@ const ALL_INTERVALS = Object.keys(INTERVALS);
 /** Vista previa en vivo: el gráfico tal como lo verán las cuentas y, en los índices Python, el estado de su algoritmo. */
 function InstrumentPreview({ instrument }) {
   const runner = instrument.recipeMode === 'runner';
-  const [interval, setIntervalId] = useState(runner ? '1s' : '1d');
+  const [interval, setIntervalId] = useState(runner ? '1s' : instrument.recipeMode === 'tokenization' ? '1h' : '1d');
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
   useEffect(() => {
@@ -280,6 +292,7 @@ function InstrumentPreview({ instrument }) {
   const stateLabel = state === 'running' ? (instrument.synthetic ? 'En ejecución · índice sintético' : instrument.feed ? `En ejecución · ${FEEDS[instrument.feed.source] || 'proveedor'} ${instrument.feed.product} en tiempo real` : 'En ejecución · esperando operaciones reales') : RUN_LABEL[state];
   const emptyText = runner ? (instrument.synthetic ? 'El algoritmo está arrancando: las primeras velas aparecen en unos segundos.' : instrument.feed ? `Conectando con ${FEEDS[instrument.feed.source] || 'el proveedor'} (${instrument.feed.product}): las primeras velas aparecen en unos segundos.` : 'Sin operaciones todavía. Envía ticks con action=tick y aparecerán aquí al cerrarse cada segundo.')
     : instrument.recipeMode === 'assets' ? 'Sin observaciones de liquidación todavía: el índice aparece con la primera registrada.'
+    : instrument.recipeMode === 'tokenization' ? 'Sin eventos de la tokenización todavía.'
     : 'Sin velas en este intervalo. Importa un histórico en la tarjeta de abajo.';
   return <section className="hadm-card hm-preview" aria-label={`Vista previa de ${instrument.symbol}`}>
     <header className="hadm-card-head hm-preview-head">
@@ -396,7 +409,7 @@ export default function MarketView() {
         <InstrumentEditor key={selected} draft={draft} selected={selected} busy={busy} writable={writable} onChange={setDraft} onSave={save} editorRef={editorRef} />
         {instrument && <InstrumentPreview key={`preview:${instrument.symbol}`} instrument={instrument} />}
         {instrument?.recipeMode === 'assets' && <section className="hadm-card"><header className="hadm-card-head"><h2>Motor de activos</h2></header><p className="hadm-note">{instrument.members?.length||0} activos incorporados. Las cotizaciones se calculan únicamente desde observaciones económicas del diario firmado.</p></section>}
-        <HistoryEditor key={`${selected}:${instrument?.source || ''}`} instrument={instrument} busy={busy} writable={writable} onImport={importHistory} />
+        {instrument?.recipeMode !== 'tokenization' && <HistoryEditor key={`${selected}:${instrument?.source || ''}`} instrument={instrument} busy={busy} writable={writable} onImport={importHistory} />}
       </div>
     </div>}
   </motion.section>;

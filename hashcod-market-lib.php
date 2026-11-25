@@ -12,6 +12,7 @@ final class HashcodMarketInputError extends RuntimeException {}
 require_once __DIR__ . '/hashcod-market-recipe.php';
 require_once __DIR__ . '/hashcod-market-runner.php';
 require_once __DIR__ . '/hashcod-market-assets.php';
+require_once __DIR__ . '/hashcod-market-tokenization.php';
 
 function hashcodMarketSymbol(mixed $value): string {
     $symbol = is_string($value) ? strtoupper(trim($value)) : '';
@@ -161,6 +162,7 @@ function hashcodMarketDecode(?string $value): array {
 }
 
 function hashcodMarketInstrumentView(array $record): array {
+    unset($record['owner']);   // el titular de un índice de tokenización no se publica
     $record['runnerMode'] = $record['runnerMode'] ?? 'live';
     $record['synthetic'] = ($record['recipeMode'] ?? '') === 'runner' && $record['runnerMode'] === 'demo';
     $record['hasRecipe'] = isset($record['recipe']);
@@ -170,7 +172,11 @@ function hashcodMarketInstrumentView(array $record): array {
 
 function hashcodMarketCatalog(bool $admin): array {
     $catalog = sharedKvEnabled() ? hashcodMarketDecode(sharedKvGet(HASHCOD_MARKET_CATALOG_NS, 'instruments')) : [];
-    return $admin ? $catalog : array_filter($catalog, static fn (array $instrument): bool => $instrument['active'] === true);
+    if ($admin) return $catalog;
+    // Los índices de tokenización son privados: su titular los ve siempre; el resto de cuentas, solo si se publican.
+    $uid = function_exists('hashcodAuthSession') ? (string)(hashcodAuthSession()['uid'] ?? '') : '';
+    return array_filter($catalog, static fn (array $instrument): bool => $instrument['active'] === true
+        || ($uid !== '' && ($instrument['recipeMode'] ?? '') === 'tokenization' && hash_equals((string)($instrument['owner'] ?? ''), $uid)));
 }
 
 function hashcodMarketRequireWritable(): void {
@@ -250,6 +256,7 @@ function hashcodMarketImport(string $symbol, string $interval, array $candles): 
 function hashcodMarketHistory(array $instrument, string $interval): array {
     $seconds = HASHCOD_MARKET_INTERVALS[hashcodMarketInterval($interval)];
     if (($instrument['recipeMode'] ?? '') === 'assets') return hmAssetIndexHistory($instrument,$interval);
+    if (($instrument['recipeMode'] ?? '') === 'tokenization') return tokIndexHistory($instrument, $interval);
     $prefix = hashcodMarketSeriesPrefix($instrument);
     $keys = sharedKvList(HASHCOD_MARKET_SERIES_NS, $prefix, count(HASHCOD_MARKET_INTERVALS));
     $availableIntervals = array_values(array_filter(array_keys(HASHCOD_MARKET_INTERVALS),

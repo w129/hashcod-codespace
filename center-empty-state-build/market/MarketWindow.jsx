@@ -38,6 +38,20 @@ function PriceSummary({ candles, digits, indicators }) {
   </div>;
 }
 
+// Índice automático de una tokenización (hashcod-market-tokenization.php): etapas de la solicitud y nivel actual.
+const TOK_STEPS = [['pending', 'Enviada', 100], ['in_progress', 'En proceso', 130], ['awaiting_payment', 'Esperando pago', 165], ['completed', 'Completada', 200]];
+function TokenizationProgress({ progress }) {
+  if (!progress) return null;
+  const reached = Math.max(0, TOK_STEPS.findIndex(([id]) => id === (progress.stage || progress.status)));
+  const at = progress.status === 'delayed' ? -1 : reached;
+  return <section className="hm-tok" aria-label="Progreso de la tokenización">
+    <div className="hm-tok-head"><strong>Índice de tu tokenización</strong><span data-state={progress.status}>{progress.label}{progress.constancia ? ' · constancia PSOT' : ''}</span></div>
+    <ol className="hm-tok-steps">{TOK_STEPS.map(([id, label, level], i) => <li key={id} data-done={i <= reached || undefined} data-current={i === at || undefined}><span aria-hidden="true" /><strong>{label}</strong><small>{level}</small></li>)}
+      <li data-done={progress.constancia || undefined}><span aria-hidden="true" /><strong>Constancia</strong><small>+10</small></li></ol>
+    <p>El índice sube con cada etapa real de la solicitud{progress.status === 'delayed' ? ' y baja mientras está retrasada' : ''}. Es un índice de progreso, no un precio negociable.</p>
+  </section>;
+}
+
 export default function MarketWindow() {
   const title = useId();
   const reduced = useReducedMotion();
@@ -78,18 +92,19 @@ export default function MarketWindow() {
         const data = await getMarket(`?${new URLSearchParams({ symbol, interval })}`, abort.signal);
         if (!abort.signal.aborted) { setDetail(data); setDetailError(''); }
       } catch (error) { if (!abort.signal.aborted) setDetailError(error.message); }
-      if (!abort.signal.aborted && ['runner','assets'].includes(selected?.recipeMode)) timer = setTimeout(load, selected?.recipeMode === 'assets' ? 5000 : 1000);
+      if (!abort.signal.aborted && ['runner','assets','tokenization'].includes(selected?.recipeMode)) timer = setTimeout(load, selected?.recipeMode === 'tokenization' ? 60000 : selected?.recipeMode === 'assets' ? 5000 : 1000);
     }
     load();
     return () => { clearTimeout(timer); abort.abort(); };
   }, [symbol, interval, revision, selected?.recipeMode]);
 
-  useEffect(() => { if (['runner','assets'].includes(selected?.recipeMode)) setInterval('1s'); }, [symbol, selected?.recipeMode]);
+  useEffect(() => { if (['runner','assets'].includes(selected?.recipeMode)) setInterval('1s'); else if (selected?.recipeMode === 'tokenization') setInterval('1h'); }, [symbol, selected?.recipeMode]);
 
   function resetView(value) {
     setSelection(value);
     setDetailError('');
-    setInterval(['runner','assets'].includes(catalog?.find(row => row.symbol === value)?.recipeMode) ? '1s' : '1d');
+    const mode = catalog?.find(row => row.symbol === value)?.recipeMode;
+    setInterval(['runner','assets'].includes(mode) ? '1s' : mode === 'tokenization' ? '1h' : '1d');
   }
 
   return <motion.section initial={reduced ? false : {opacity:0,y:5}} animate={{opacity:1,y:0}} transition={{duration:0.2}} className="hmarket" aria-labelledby={title}>
@@ -111,10 +126,11 @@ export default function MarketWindow() {
         </select>
         {selected.synthetic && <p role="note" className="hmarket-state" style={{padding:'8px 0',fontSize:12}}>Índice sintético de demostración · precios generados por algoritmo. No son cotizaciones reales ni están destinados a operar con dinero real.</p>}
         <div className="hmarket-tools">
-          <ToggleGroup.Root type="single" className="hmarket-periods" value={interval} aria-label="Intervalo de vela" onValueChange={id => { if(id) { setDetailError(''); setInterval(id); } }}>{Object.entries(INTERVALS).filter(([id]) => !selected.synthetic || id === '1s').map(([id,label]) => <ToggleGroup.Item key={id} value={id} className="hmarket-control">{label}</ToggleGroup.Item>)}</ToggleGroup.Root>
+          <ToggleGroup.Root type="single" className="hmarket-periods" value={interval} aria-label="Intervalo de vela" onValueChange={id => { if(id) { setDetailError(''); setInterval(id); } }}>{Object.entries(INTERVALS).filter(([id]) => (!selected.synthetic || id === '1s') && (selected.recipeMode !== 'tokenization' || id !== '1s')).map(([id,label]) => <ToggleGroup.Item key={id} value={id} className="hmarket-control">{label}</ToggleGroup.Item>)}</ToggleGroup.Root>
           <ToggleGroup.Root type="single" className="hm-chart-toggle" value={mode} aria-label="Tipo de gráfico" onValueChange={value => { if(value) setMode(value); }}><ToggleGroup.Item value="candles" className="hmarket-control" aria-label="Velas OHLC" title="Velas OHLC"><ChartCandlestick size={17}/></ToggleGroup.Item><ToggleGroup.Item value="line" className="hmarket-control" aria-label="Línea de cierre" title="Línea de cierre"><ChartLine size={17}/></ToggleGroup.Item></ToggleGroup.Root>
           <button className="hmarket-control" type="button" aria-pressed={indicators} onClick={() => setIndicators(value => !value)}><Activity size={15}/> Indicadores</button>
         </div>
+        {selected.recipeMode==='tokenization' && <TokenizationProgress progress={shown?.instrument?.tokenization || selected.tokenization} />}
         {selected.recipeMode==='assets' && <p className="hmarket-state hm-market-note">Índice de activos digitales · puntos, no precio negociable. {shown?.assetIndex?.status==='suspended'?'Suspendido: activo sin autorización vigente.':shown?.assetIndex?.status==='observed'?'Valoración basada en observaciones registradas.':'Sin valoración observable todavía.'}</p>}
         <PriceSummary candles={candles} digits={digits} indicators={indicators} />
         <div className="hmarket-stage" aria-busy={!shown && !detailError}>
@@ -123,7 +139,7 @@ export default function MarketWindow() {
               : candles.length ? <MarketChart candles={candles} digits={digits} mode={mode} indicators={indicators} interval={interval} symbol={symbol} />
                 : <p className="hmarket-state">{shown.runner ? (shown.runner.state === 'running' ? (selected.synthetic ? 'Algoritmo activo. Generando las primeras velas sintéticas…' : 'Algoritmo activo. Esperando operaciones reales del proveedor.') : 'Algoritmo: ' + (shown.runner.error || shown.runner.state)) : (selected.recipeMode==='assets'?'Esperando observaciones económicas válidas de todos los activos.':`Este instrumento no tiene velas para ${INTERVALS[interval]}.`)}{shown.availableIntervals?.length > 0 && <> Disponibles: {shown.availableIntervals.map(id => INTERVALS[id] ?? id).join(', ')}.</>}</p>}
         </div>
-        {candles.length > 0 && <footer className="hmarket-note"><span>{selected.synthetic ? 'Precios sintéticos · demostración' : selected.recipeMode==='assets' ? 'Observaciones económicas registradas' : shown.runner ? 'Datos recibidos del proveedor' : 'Histórico importado'} · {timeLabel(shown.asOf ?? candles.at(-1).time)} UTC</span><a href="https://www.tradingview.com/" target="_blank" rel="noreferrer noopener">TradingView Lightweight Charts™ · © 2025 TradingView, Inc.</a></footer>}
+        {candles.length > 0 && <footer className="hmarket-note"><span>{selected.synthetic ? 'Precios sintéticos · demostración' : selected.recipeMode==='tokenization' ? 'Progreso de la tokenización' : selected.recipeMode==='assets' ? 'Observaciones económicas registradas' : shown.runner ? 'Datos recibidos del proveedor' : 'Histórico importado'} · {timeLabel(shown.asOf ?? candles.at(-1).time)} UTC</span><a href="https://www.tradingview.com/" target="_blank" rel="noreferrer noopener">TradingView Lightweight Charts™ · © 2025 TradingView, Inc.</a></footer>}
         {shown?.assetIndex && <section className="hm-index-composition"><h3>Composición del índice</h3>{shown.assetIndex.composition.map(a=><div key={a.id}><span>{a.name}</span><strong>{(a.weight/100).toFixed(2)}%</strong></div>)}</section>}
       </div>
       <aside className="hmarket-list" aria-label="Instrumentos">

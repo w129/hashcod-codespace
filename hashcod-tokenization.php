@@ -108,11 +108,23 @@ if ($action === 'submit') {
     if (!empty($result['ok']) && is_string($result['request']['id'] ?? null)) {
         try { require_once __DIR__.'/hashcod-market-lib.php'; hmAssetOwnerRemember($result['request']['id'], $session['uid'], $forward['id']); }
         catch (Throwable $error) { error_log('[market-assets] owner binding unavailable'); }
+        // Índice automático de la tokenización en el Mercado (hashcod-market-tokenization.php): nace en 100 con la solicitud.
+        try { tokIndexRecord($result['request']['id'], ['status' => (string)($result['request']['status'] ?? 'pending'), 'at' => $result['request']['createdAt'] ?? null, 'uid' => $session['uid']]); }
+        catch (Throwable $error) { error_log('[market-tokenization] index unavailable: ' . get_class($error)); }
     }
     hcsForwardResponse($response);
 }
 $result = tokenizationWorker($action, $forward);
 $data = $result['data'];
+// Cada avance de la tokenización mueve su índice del Mercado; la lista del administrador sincroniza todos (también los antiguos).
+if (!empty($data['ok']) && in_array($action, ['update', 'link', 'list'], true)) {
+    try {
+        require_once __DIR__ . '/hashcod-market-lib.php';
+        if ($action === 'update' && is_array($data['request'] ?? null)) tokIndexRecord((string)$data['request']['id'], ['status' => $data['request']['status'] ?? null, 'at' => $data['request']['updatedAt'] ?? null]);
+        if ($action === 'link' && is_array($data['request'] ?? null)) tokIndexRecord((string)$data['request']['id'], ['constancia' => $data['request']['constanciaNumber'] ?? null, 'at' => $data['request']['updatedAt'] ?? null]);
+        if ($action === 'list' && is_array($data['requests'] ?? null)) tokIndexSync($data['requests']);
+    } catch (Throwable $error) { error_log('[market-tokenization] index sync unavailable: ' . get_class($error)); }
+}
 if ($action === 'auth' && !empty($data['ok']) && !$sealTicket($data)) hcsJson(['ok' => false, 'error' => 'No se pudo verificar el acceso.'], 503);
 unset($data['adminTicket']);
 hcsJson($data, $result['status']);

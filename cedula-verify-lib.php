@@ -5,7 +5,8 @@ declare(strict_types=1);
  *
  *  1. Dígito verificador: la cédula de la JCE tiene 11 dígitos y el último se calcula con el algoritmo de Luhn (pesos 1 y 2
  *     sobre los diez primeros). Se comprueba aquí, sin depender de nadie.
- *  2. Registro de la DGII: consulta pública de RNC / cédula de MegaPlus (https://rnc.megaplus.com.do/, código MIT en
+ *  2. Registro de la DGII: el listado oficial de contribuyentes cargado en Admin › Negocio › Listado DGII
+ *     (dgii-registry-lib.php), consultado en local; si no hay listado cargado, la consulta pública de RNC / cédula de MegaPlus (https://rnc.megaplus.com.do/, código MIT en
  *     github.com/nsmdeveloper/api_consulta_rnc_cedula_dgii). Si la cédula está inscrita como contribuyente, la DGII devuelve
  *     su nombre y estado. Que no esté inscrita no significa que la cédula no exista: muchas personas no son contribuyentes.
  *
@@ -52,7 +53,14 @@ function cedulaMaskName(string $name): string {
  */
 function cedulaDgiiLookup(string $digits): array {
     $endpoint = trim((string)(getenv('HASHCOD_CEDULA_DGII_ENDPOINT') ?: CEDULA_DGII_DEFAULT_ENDPOINT));
-    if ($endpoint === 'off' || !preg_match('~^https?://~', $endpoint)) return ['status' => 'unavailable'];
+    if ($endpoint === 'off') return ['status' => 'unavailable'];
+    // Primero el listado oficial de la DGII cargado en el Admin (dgii-registry-lib.php): respuesta local, la cédula no sale.
+    if (getenv('HASHCOD_CEDULA_DGII_LISTADO') !== '0') {
+        require_once __DIR__ . '/dgii-registry-lib.php';
+        $local = dgiiRegLookup($digits);
+        if ($local !== null) return $local;
+    }
+    if (!preg_match('~^https?://~', $endpoint)) return ['status' => 'unavailable'];
     $ch = curl_init($endpoint . '?' . http_build_query(['rnc' => $digits]));
     curl_setopt_array($ch, [
         CURLOPT_RETURNTRANSFER => true, CURLOPT_CONNECTTIMEOUT => 4, CURLOPT_TIMEOUT => 7, CURLOPT_FOLLOWLOCATION => false,

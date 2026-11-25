@@ -196,7 +196,7 @@ if ($bootstrapSyncPath === '/api/hashcod-cloud') {
     exit;
 }
 // Only entrance proofs and runtime security configuration may precede selection.
-$periodBootstrapRoute = in_array($bootstrapSyncPath, ['/api/code-access', '/api/mldsa-access', '/api/pqc-actions', '/api/admin-device/status', '/api/admin-device/key-challenge', '/api/admin-device/key', '/api/admin-device/passkey-challenge', '/api/admin-device/passkey', '/api/admin-device/passkey-register-options', '/api/admin-device/passkey-register', '/api/admin-device/passkeys', '/api/admin-device/passkey-remove', '/api/admin-device/action-challenge', '/api/admin-device/action', '/api/admin-device/audit', '/api/admin/user-stats', '/api/admin/accounts', '/api/admin/account-delete', '/api/admin/search', '/api/admin/search-answer', '/api/admin/dokploy', '/api/public/overview', '/api/admin/sessions', '/api/admin/pro-grant', '/api/admin/pro-revoke', '/api/admin/addon-grant', '/api/admin/addon-revoke', '/api/admin/ai-requests', '/api/admin/ai-request-decide', '/api/admin/uploaded-files', '/api/admin/uploaded-file', '/api/admin/factory-gate', '/api/admin/opencriptg-gate', '/api/admin/inbox-send', '/api/inbox', '/api/hashcod-tokenization', '/hashcod-tokenization.php', '/api/nodes', '/api/nodes/agent', '/api/nodes/report', '/api/admin/nodes', '/api/admin/node', '/api/admin/node-reports', '/api/admin/node-report', '/api/ai-access', '/api/ai-access/request', '/api/ai-access/status', '/api/cloudflare/turnstile/config', '/api/hashcod-builder-review', '/api/twindesk'], true)   // the builder's review link is its own credential: no platform period; twindesk checks auth itself (signed-in account for issue/status, the pairing code/device token for the Android app's claim/signal, which has no Hashcod cookies at all)
+$periodBootstrapRoute = in_array($bootstrapSyncPath, ['/api/code-access', '/api/mldsa-access', '/api/pqc-actions', '/api/admin-device/status', '/api/admin-device/key-challenge', '/api/admin-device/key', '/api/admin-device/passkey-challenge', '/api/admin-device/passkey', '/api/admin-device/passkey-register-options', '/api/admin-device/passkey-register', '/api/admin-device/passkeys', '/api/admin-device/passkey-remove', '/api/admin-device/action-challenge', '/api/admin-device/action', '/api/admin-device/audit', '/api/admin/user-stats', '/api/admin/accounts', '/api/admin/account-delete', '/api/admin/search', '/api/admin/search-answer', '/api/admin/dokploy', '/api/public/overview', '/api/admin/sessions', '/api/admin/pro-grant', '/api/admin/pro-revoke', '/api/admin/addon-grant', '/api/admin/addon-revoke', '/api/admin/ai-requests', '/api/admin/ai-request-decide', '/api/admin/uploaded-files', '/api/admin/uploaded-file', '/api/admin/factory-gate', '/api/admin/opencriptg-gate', '/api/admin/inbox-send', '/api/admin/dgii-listado', '/api/inbox', '/api/hashcod-tokenization', '/hashcod-tokenization.php', '/api/nodes', '/api/nodes/agent', '/api/nodes/report', '/api/admin/nodes', '/api/admin/node', '/api/admin/node-reports', '/api/admin/node-report', '/api/ai-access', '/api/ai-access/request', '/api/ai-access/status', '/api/cloudflare/turnstile/config', '/api/hashcod-builder-review', '/api/twindesk'], true)   // the builder's review link is its own credential: no platform period; twindesk checks auth itself (signed-in account for issue/status, the pairing code/device token for the Android app's claim/signal, which has no Hashcod cookies at all)
     // Public verification of printed constancias (QR / hcod verify) must work for anyone, without a platform period.
     || preg_match('~^/api/constancia/public/HC-\d{4}-\d{6}(?:\.cod)?$~', $bootstrapSyncPath) === 1
     || $bootstrapSyncPath === '/api/constancia/ledger-head'   // public ledger anchor: anyone can verify it without this server
@@ -613,6 +613,31 @@ if (in_array($uri, ['/api/admin/accounts', '/api/admin/account-delete'], true)) 
 // Buzón (docs/INBOX.md): cualquier herramienta de OpencriptG (dentro del panel) envía un resultado a UNA cuenta, sin tamaño máximo:
 // {action: begin, id, email, item} → {action: chunk, upload, n, data} (trozos de 4 MB en orden) → {action: finish, upload}.
 // adminRequire() arriba ya exige el administrador; además, misma página de origen, y al comenzar la cuenta debe existir con ese correo.
+// Listado oficial de contribuyentes de la DGII para verificar cédulas del Pro sin enviarlas a terceros (dgii-registry-lib.php).
+if ($uri === '/api/admin/dgii-listado') {
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store, private');
+    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') { http_response_code(405); echo json_encode(['ok' => false, 'error' => 'Método no permitido']); exit; }
+    if (!function_exists('mldsaOriginAllowed')) require_once __DIR__ . '/mldsa-access.php';
+    if (!mldsaOriginAllowed() || strcasecmp((string)($_SERVER['HTTP_X_REQUESTED_WITH'] ?? ''), 'XMLHttpRequest') !== 0) adminJson(403, ['ok' => false, 'error' => 'Same-origin request required.']);
+    require_once __DIR__ . '/dgii-registry-lib.php';
+    if (!function_exists('adminAuditAppend')) require_once __DIR__ . '/admin-passkey-lib.php';
+    $max = (int)ceil(DGII_REG_CHUNK * 4 / 3) + 65536;
+    $raw = file_get_contents('php://input', false, null, 0, $max + 1);
+    $in = is_string($raw) && strlen($raw) <= $max ? json_decode($raw, true) : null;
+    if (!is_array($in)) adminJson(400, ['ok' => false, 'error' => 'Solicitud no válida.']);
+    try {
+        $out = dgiiRegApi($in);
+    } catch (Throwable $e) {
+        error_log('[dgii-listado] ' . get_class($e) . ': ' . $e->getMessage());
+        adminJson(503, ['ok' => false, 'error' => 'No se pudo procesar el listado. Intenta de nuevo.']);
+    }
+    $status = (int)($out['status'] ?? 200);
+    unset($out['status']);
+    if (($in['action'] ?? '') === 'finish' && !empty($out['ok'])) adminAuditAppend('dgii-listado', ['cedulas' => $out['registry']['cedulas'] ?? 0]);
+    adminJson($out['ok'] ? 200 : $status, $out);
+}
+
 if ($uri === '/api/admin/inbox-send') {
     header('Content-Type: application/json; charset=utf-8');
     header('Cache-Control: no-store, private');

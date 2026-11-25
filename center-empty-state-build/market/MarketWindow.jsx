@@ -5,7 +5,7 @@ import './market.css';
 
 const ENDPOINT = '/api/hashcod-market';
 const TYPES = { forex: 'Divisas', index: 'Índices', stock: 'Acciones', crypto: 'Cripto', commodity: 'Materias primas' };
-const INTERVALS = { '1h': '1H', '4h': '4H', '1d': '1D', '1w': '1S' };
+const INTERVALS = { '1s': '1 seg', '1h': '1H', '4h': '4H', '1d': '1D', '1w': '1 sem' };
 
 async function getMarket(query, signal) {
   const res = await fetch(ENDPOINT + query, { credentials: 'same-origin', cache: 'no-store', signal, headers: { Accept: 'application/json' } });
@@ -80,7 +80,7 @@ export default function MarketWindow() {
 
   return <section className="hmarket" aria-labelledby={title}>
     <header className="hmarket-header">
-      <div><h2 id={title}>Mercado</h2><p>Acciones, índices, divisas y cripto</p></div>
+      <div className="hmarket-brand"><img src="/favicon.svg" width="36" height="36" alt="Hashcod Codespace" /><div><h2 id={title}>Mercado</h2><p>Acciones, índices, divisas y cripto</p></div></div>
       <button className="hmarket-control" type="button" onClick={() => setRevision(value => value + 1)}>Actualizar</button>
     </header>
     {listError && <p className="hmarket-state" role="alert">{listError}</p>}
@@ -90,14 +90,14 @@ export default function MarketWindow() {
       <div className="hmarket-main">
         <div className="hmarket-instrument">
           <div><strong>{selected.symbol}</strong><span>{selected.name}</span></div>
-          <span className="hmarket-source" data-demo={selected.source === 'demo'}>{selected.source === 'demo' ? 'Datos de muestra' : 'Histórico importado'}</span>
+          <span className="hmarket-source" title={selected.provider}>{selected.provider || 'Histórico importado'}</span>
         </div>
         <select className="hmarket-mobile-select hmarket-control" aria-label="Seleccionar instrumento" value={symbol} onChange={event => resetView(event.target.value)}>
           {catalog.map(row => <option value={row.symbol} key={row.symbol}>{row.symbol} · {row.name}</option>)}
         </select>
         <div className="hmarket-tools">
           <div className="hmarket-periods" role="group" aria-label="Intervalo de vela">{Object.entries(INTERVALS).map(([id, label]) => <button type="button" className="hmarket-control" key={id} aria-pressed={id === interval} onClick={() => { setDetailError(''); setInterval(id); }}>{label}</button>)}</div>
-          <select className="hmarket-control" aria-label="Tipo de gráfico" value={mode} onChange={event => setMode(event.target.value)}><option value="candles">Velas</option><option value="line">Línea</option><option value="heikin">Heikin-Ashi</option></select>
+          <select className="hmarket-control" aria-label="Tipo de gráfico" value={mode} onChange={event => setMode(event.target.value)}><option value="candles">Velas OHLC</option><option value="line">Línea de cierre</option></select>
           <button className="hmarket-control" type="button" aria-pressed={indicators} onClick={() => setIndicators(value => !value)}>Indicadores</button>
         </div>
         <PriceSummary candles={candles} digits={digits} indicators={indicators} />
@@ -107,7 +107,7 @@ export default function MarketWindow() {
               : candles.length ? <MarketChart candles={candles} digits={digits} mode={mode} indicators={indicators} interval={interval} symbol={symbol} />
                 : <p className="hmarket-state">Este instrumento no tiene velas para {INTERVALS[interval]}.{shown.availableIntervals?.length > 0 && <> Disponibles: {shown.availableIntervals.map(id => INTERVALS[id] ?? id).join(', ')}.</>}</p>}
         </div>
-        {candles.length > 0 && <footer className="hmarket-note"><span>Última vela · {timeLabel(candles.at(-1).time)} UTC</span>{mode === 'heikin' && <span>Velas calculadas sobre los precios históricos</span>}<a href="https://www.tradingview.com/" target="_blank" rel="noreferrer noopener">TradingView Lightweight Charts™ · © 2025 TradingView, Inc.</a></footer>}
+        {candles.length > 0 && <footer className="hmarket-note"><span>Histórico importado · {timeLabel(shown.asOf ?? candles.at(-1).time)} UTC</span><a href="https://www.tradingview.com/" target="_blank" rel="noreferrer noopener">TradingView Lightweight Charts™ · © 2025 TradingView, Inc.</a></footer>}
       </div>
       <aside className="hmarket-list" aria-label="Instrumentos">
         <div className="hmarket-list-tools">
@@ -116,6 +116,7 @@ export default function MarketWindow() {
         </div>
         <ul>{filtered.map(row => <li key={row.symbol}><button type="button" onClick={() => resetView(row.symbol)} aria-pressed={row.symbol === symbol}><span><strong>{row.symbol}</strong><small>{row.name}</small></span><span className="hmarket-kind">{TYPES[row.kind] ?? row.kind}</span></button></li>)}</ul>
         {filtered.length === 0 && <p className="hmarket-state">No encontramos instrumentos con ese filtro.</p>}
+        <div className="hmarket-list-brand"><img src="/favicon.svg" width="25" height="25" alt="" /><span>Hashcod Codespace</span></div>
       </aside>
     </div>}
   </section>;

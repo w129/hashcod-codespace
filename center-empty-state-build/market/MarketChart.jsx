@@ -1,11 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createChart, CandlestickSeries, HistogramSeries, LineSeries } from 'lightweight-charts';
-import { init as klineInit, dispose as klineDispose } from 'klinecharts';
 import { init as echartsInit, use as echartsUse } from 'echarts/core';
 import { LineChart } from 'echarts/charts';
 import { GridComponent, TooltipComponent, DataZoomComponent } from 'echarts/components';
 import { CanvasRenderer } from 'echarts/renderers';
-import { heikinAshi, sma } from './series.mjs';
+import { sma } from './series.mjs';
 
 echartsUse([LineChart, GridComponent, TooltipComponent, DataZoomComponent, CanvasRenderer]);
 const UP = '#087e65';
@@ -13,13 +12,13 @@ const DOWN = '#c24451';
 const BLUE = '#2d62ba';
 const GRID = '#e9eef5';
 
-function candlesChart(host, candles, digits, indicators, timeVisible) {
+function candlesChart(host, candles, digits, indicators, interval) {
   const chart = createChart(host, {
     autoSize: true,
-    layout: { textColor: '#334155', attributionLogo: true },
+    layout: { textColor: '#334155', attributionLogo: false },
     rightPriceScale: { borderColor: GRID },
     grid: { horzLines: { color: GRID }, vertLines: { color: GRID } },
-    timeScale: { borderColor: GRID, timeVisible, secondsVisible: false },
+    timeScale: { borderColor: GRID, timeVisible: interval.endsWith('h') || interval === '1s', secondsVisible: interval === '1s' },
   });
   const series = chart.addSeries(CandlestickSeries, {
     upColor: UP, downColor: DOWN, wickUpColor: UP, wickDownColor: DOWN,
@@ -39,17 +38,6 @@ function candlesChart(host, candles, digits, indicators, timeVisible) {
   }
   chart.timeScale().fitContent();
   return () => chart.remove();
-}
-
-function heikinChart(host, candles, digits) {
-  const chart = klineInit(host);
-  if (!chart) throw new Error('KLineChart unavailable');
-  chart.setTimezone('Etc/UTC');
-  chart.setPriceVolumePrecision(digits, 2);
-  chart.applyNewData(heikinAshi(candles).map(({ time, ...row }) => ({ timestamp: time * 1000, ...row })), false);
-  const resize = new ResizeObserver(() => chart.resize());
-  resize.observe(host);
-  return () => { resize.disconnect(); klineDispose(host); };
 }
 
 function lineChart(host, candles, digits, indicators) {
@@ -79,8 +67,7 @@ export default function MarketChart({ candles, mode, digits, indicators, interva
     setFailed(false);
     try {
       if (mode === 'line') return lineChart(host.current, candles, digits, indicators);
-      if (mode === 'heikin') return heikinChart(host.current, candles, digits);
-      return candlesChart(host.current, candles, digits, indicators, interval.endsWith('h'));
+      return candlesChart(host.current, candles, digits, indicators, interval);
     } catch (error) {
       console.error('Market chart could not render', error);
       setFailed(true);
@@ -88,6 +75,7 @@ export default function MarketChart({ candles, mode, digits, indicators, interva
   }, [candles, mode, digits, indicators, interval]);
   return <>
     <div className="hmarket-canvas" ref={host} role="img" aria-label={`Gráfico de ${symbol}, intervalo ${interval}`} />
+    <img className="hmarket-chart-mark" src="/favicon.svg" width="27" height="27" alt="" />
     {failed && <p role="alert" className="hmarket-state">No se pudo dibujar el gráfico. Selecciona otro tipo de gráfico para reintentar.</p>}
   </>;
 }

@@ -37,7 +37,7 @@ function hashcodMarketInput(): array {
 function hashcodMarketRead(bool $admin): never {
     $catalog = hashcodMarketCatalog($admin);
     if (!array_key_exists('symbol', $_GET)) {
-        $result = ['ok'=>true, 'instruments'=>array_values($catalog)];
+        $result = ['ok'=>true, 'instruments'=>array_values(array_map('hashcodMarketInstrumentView', $catalog))];
         if ($admin) $result['writable'] = sharedKvEnabled();
         hashcodMarketJson($result);
     }
@@ -56,8 +56,8 @@ function hashcodMarketAdminChange(): never {
         if (!is_array($input)) throw new HashcodMarketInputError('Instrumento no válido.', 422);
         $instrument = hashcodMarketNormalizeInstrument($input);
         adminRequireAction('market-save', $instrument['symbol']);
-        hashcodMarketSave($instrument);
-        adminAuditAppend('market-save', ['symbol'=>$instrument['symbol'], 'source'=>$instrument['source'], 'active'=>$instrument['active']]);
+        $instrument = hashcodMarketSave($instrument, $body['recipe'] ?? null);
+        adminAuditAppend('market-save', ['symbol'=>$instrument['symbol'], 'source'=>$instrument['source'], 'provider'=>$instrument['provider'], 'active'=>$instrument['active'], 'hasRecipe'=>$instrument['hasRecipe']]);
         hashcodMarketJson(['ok'=>true, 'instrument'=>$instrument]);
     }
     if (($body['action'] ?? '') === 'import') {

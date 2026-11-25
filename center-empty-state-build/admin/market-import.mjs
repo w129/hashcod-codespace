@@ -40,7 +40,24 @@ function parseCsv(text) {
   });
 }
 
-export function parseMarketHistory(content) {
+const RUNNER_INTERVALS = { '1s': 1000, '1h': 3600000, '4h': 14400000, '1d': 86400000, '1w': 604800000 };
+
+function snapshotRows(snapshot, context) {
+  if (snapshot.mode !== 'live' || snapshot.symbol !== context.symbol ||
+      snapshot.interval_ms !== RUNNER_INTERVALS[context.interval] || !Array.isArray(snapshot.candles) ||
+      snapshot.candles.length > 500) throw new Error('La instantánea debe estar en modo live y coincidir con el símbolo y el intervalo seleccionados.');
+  const rows = [];
+  for (const entry of snapshot.candles) {
+    if (entry?.type !== 'candle' || entry.mode !== 'live' || entry.synthetic !== false ||
+        entry.interval_ms !== snapshot.interval_ms || typeof entry.closed !== 'boolean' ||
+        typeof entry.no_trade !== 'boolean' || !Number.isSafeInteger(entry.candle?.timestamp) ||
+        entry.candle.timestamp % snapshot.interval_ms !== 0) throw new Error('La instantánea contiene una vela mal formada.');
+    if (entry.closed && !entry.no_trade) rows.push(entry.candle);
+  }
+  return rows;
+}
+
+export function parseMarketHistory(content, context = {}) {
   if (new TextEncoder().encode(content).byteLength > MARKET_IMPORT_BYTES) throw new Error('El archivo supera 256 KiB.');
   const text = content.trim();
   if (!text) throw new Error('El archivo está vacío.');
@@ -49,7 +66,7 @@ export function parseMarketHistory(content) {
     let json;
     try { json = JSON.parse(text); }
     catch { throw new Error('El archivo JSON no es válido.'); }
-    rows = Array.isArray(json) ? json : json?.candles;
+    rows = json?.type === 'snapshot' ? snapshotRows(json, context) : Array.isArray(json) ? json : json?.candles;
   } else {
     rows = parseCsv(text);
   }

@@ -5,9 +5,8 @@ import './market-admin.css';
 
 const ENDPOINT = '/api/admin/market';
 const KINDS = { forex: 'Divisas', index: 'Índices', stock: 'Acciones', crypto: 'Cripto', commodity: 'Materias primas' };
-const SOURCES = { demo: 'Datos simulados', import: 'Histórico importado' };
-const INTERVALS = { '1h': '1 hora', '4h': '4 horas', '1d': '1 día', '1w': '1 semana' };
-const EMPTY = { symbol: '', name: '', kind: 'forex', source: 'demo', active: false };
+const INTERVALS = { '1s': '1 segundo', '1h': '1 hora', '4h': '4 horas', '1d': '1 día', '1w': '1 semana' };
+const EMPTY = { symbol: '', name: '', kind: 'index', provider: '', active: false };
 const SYMBOL = /^[A-Z0-9][A-Z0-9._:-]{0,23}$/;
 
 async function marketResult(response) {
@@ -35,7 +34,7 @@ function InstrumentList({ instruments, selected, onPick, busy }) {
       {matches.map(item => <li key={item.symbol}>
         <button type="button" className="hmarket-admin-row" onClick={() => onPick(item)} disabled={busy} aria-current={item.symbol === selected ? 'true' : undefined}>
           <span className="hmarket-admin-row-main"><strong>{item.symbol}</strong><span>{item.name}</span></span>
-          <span className="hmarket-admin-row-meta"><span>{KINDS[item.kind] || item.kind} · {SOURCES[item.source] || item.source}</span>
+          <span className="hmarket-admin-row-meta"><span>{KINDS[item.kind] || item.kind} · {item.provider}</span>
             <span className={`hadm-tag${item.active ? ' hadm-tag--live' : ''}`}>{item.active ? 'Visible' : 'Oculto'}</span>
           </span>
         </button>
@@ -57,8 +56,13 @@ function InstrumentEditor({ draft, selected, busy, writable, onChange, onSave, e
           <label className="hadm-field"><span>Símbolo</span><input name="symbol" value={draft.symbol} onChange={change} required readOnly={Boolean(selected)} maxLength={24} spellCheck={false} autoComplete="off" placeholder="EURUSD" /></label>
           <label className="hadm-field"><span>Nombre</span><input name="name" value={draft.name} onChange={change} required maxLength={80} placeholder="Euro / dólar" /></label>
           <label className="hadm-field"><span>Tipo</span><select name="kind" value={draft.kind} onChange={change}>{Object.entries(KINDS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
-          <label className="hadm-field"><span>Fuente</span><select name="source" value={draft.source} onChange={change}>{Object.entries(SOURCES).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
+          <label className="hadm-field"><span>Proveedor de cotizaciones</span><input name="provider" value={draft.provider} onChange={change} required maxLength={80} placeholder="Nombre del proveedor o mercado" /></label>
         </div>
+        {draft.kind === 'index' && <>
+          <label className="hadm-field"><span>Regla Python (.py)</span><input type="file" name="recipe" accept=".py,text/x-python" required={!draft.hasRecipe} /></label>
+          <p className="hadm-note">{draft.hasRecipe ? 'Regla cargada. Selecciona otro archivo para reemplazarla. ' : ''}La función keep decide cuáles velas reales mostrar sin modificar sus precios.</p>
+          <details><summary>Ejemplo de regla</summary><pre className="hmarket-recipe-example">{'def keep(time, open, high, low, close, volume):\n    return close > 0'}</pre></details>
+        </>}
         <label className="hmarket-admin-checkbox"><input type="checkbox" name="active" checked={draft.active} onChange={change} /> Mostrar en las cuentas</label>
         <div className="hmarket-admin-actions"><button type="submit" className="hadm-btn hsec-primary">{busy ? 'Guardando cambios…' : 'Guardar instrumento'}</button></div>
       </fieldset>
@@ -84,7 +88,7 @@ function HistoryEditor({ instrument, busy, writable, onImport }) {
     if (!file) return;
     try {
       if (file.size > MARKET_IMPORT_BYTES) throw new Error('El archivo supera 256 KiB.');
-      const parsed = parseMarketHistory(await file.text());
+      const parsed = parseMarketHistory(await file.text(), { symbol: instrument.symbol, interval });
       if (fileRef.current === revision) setCandles({ rows: parsed, name: file.name });
     } catch (e) {
       if (fileRef.current === revision) setError(e.message);
@@ -107,9 +111,9 @@ function HistoryEditor({ instrument, busy, writable, onImport }) {
     <header className="hadm-card-head"><h2>Importar histórico</h2></header>
     {!custom ? <p className="hadm-note">Selecciona o guarda un instrumento con la fuente Histórico importado.</p> : <form onSubmit={submit}>
       <fieldset className="hmarket-admin-fieldset" disabled={!writable || busy}>
-        <label className="hadm-field"><span>Intervalo para {instrument.symbol}</span><select name="interval" value={interval} onChange={event => setInterval(event.target.value)}>{Object.entries(INTERVALS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
+        <label className="hadm-field"><span>Intervalo para {instrument.symbol}</span><select name="interval" value={interval} onChange={event => { fileRef.current++; setInterval(event.target.value); setCandles(null); setReading(false); setError(''); setSelection(value => value + 1); }}>{Object.entries(INTERVALS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
         <label className="hadm-field"><span>Archivo CSV o JSON</span><input key={selection} type="file" name="history" accept=".csv,.json,text/csv,application/json" onChange={chooseFile} /></label>
-        <p className="hadm-note">Hasta {MARKET_IMPORT_ROWS.toLocaleString('es')} velas cerradas y 256 KiB. Usa time, open, high, low y close. volume es opcional. La hora puede ir en UTC (ISO 8601) o en segundos Unix.</p>
+        <p className="hadm-note">Hasta {MARKET_IMPORT_ROWS.toLocaleString('es')} velas cerradas y 256 KiB. Usa time, open, high, low y close, o carga una instantánea live del runner. Las velas sin operaciones quedan fuera del gráfico.</p>
         {reading && <p className="hadm-note" role="status">Leyendo archivo…</p>}
         {candles && <p className="hmarket-admin-file" role="status">{candles.rows.length.toLocaleString('es')} velas listas de {candles.name}</p>}
         {error && <p className="hadm-error-text" role="alert">{error}</p>}
@@ -171,7 +175,11 @@ export default function MarketView() {
     }
     setBusy(true);
     try {
-      const data = await marketAction({ action: 'save', instrument: { symbol, name, kind: draft.kind, source: draft.source, active: draft.active } }, symbol);
+      const file = new FormData(event.currentTarget).get('recipe');
+      if (file?.size && (!/\.py$/i.test(file.name) || file.size > 4096)) throw new Error('Sube un archivo .py de hasta 4 KiB.');
+      const recipe = file?.size ? (await file.text()).trim() : undefined;
+      if (file?.size && !recipe) throw new Error('El archivo .py no contiene una regla.');
+      const data = await marketAction({ action: 'save', instrument: { symbol, name, kind: draft.kind, source: 'import', provider: draft.provider.trim(), active: draft.active }, recipe }, symbol);
       const next = data.instrument;
       setCatalog(current => ({ ...current, instruments: [...current.instruments.filter(item => item.symbol !== symbol), next].sort((a, b) => a.symbol.localeCompare(b.symbol)) }));
       setSelected(next.symbol);
@@ -199,7 +207,7 @@ export default function MarketView() {
 
   return <section className="hadm-grid hmarket-admin" aria-label="Mercado">
     <header className="hadm-card hmarket-admin-head">
-      <div><h1>Mercado</h1><p className="hadm-note">Administra los instrumentos y los históricos que aparecen en cada cuenta.</p></div>
+      <div className="hmarket-admin-brand"><img src="/favicon.svg" width="36" height="36" alt="Hashcod Codespace" /><div><h1>Mercado</h1><p className="hadm-note">Administra los instrumentos y las cotizaciones que aparecen en cada cuenta.</p></div></div>
       <div className="hmarket-admin-actions"><button className="hadm-btn" type="button" onClick={() => setRefresh(n => n + 1)} disabled={busy || loading}>Actualizar</button><button className="hadm-btn hsec-primary" type="button" onClick={() => openEditor()} disabled={busy || !writable}>Nuevo instrumento</button></div>
     </header>
     {loading && !catalog && <p className="hadm-note" role="status">Cargando mercado…</p>}
@@ -210,7 +218,7 @@ export default function MarketView() {
     {catalog && <div className="hmarket-admin-columns">
       <InstrumentList instruments={instruments} selected={selected} onPick={openEditor} busy={busy} />
       <div className="hmarket-admin-details">
-        <InstrumentEditor draft={draft} selected={selected} busy={busy} writable={writable} onChange={setDraft} onSave={save} editorRef={editorRef} />
+        <InstrumentEditor key={selected} draft={draft} selected={selected} busy={busy} writable={writable} onChange={setDraft} onSave={save} editorRef={editorRef} />
         <HistoryEditor key={`${selected}:${instrument?.source || ''}`} instrument={instrument} busy={busy} writable={writable} onImport={importHistory} />
       </div>
     </div>}

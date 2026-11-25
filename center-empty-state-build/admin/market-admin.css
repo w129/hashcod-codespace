@@ -14,6 +14,9 @@
   flex-wrap: wrap;
 }
 .hmarket-admin-head h1 { margin: 0 0 4px; font-size: 23px; letter-spacing: -.025em; }
+.hmarket-admin-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.hmarket-admin-brand img { flex: none; }
+.hmarket-recipe-example { max-width: 100%; overflow: auto; font-size: 12px; }
 .hmarket-admin .hadm-note { color: var(--hadm-ink-2); }
 .hmarket-admin-columns { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; gap: 12px; }
 .hmarket-admin-columns .hadm-card { min-width: 0; }

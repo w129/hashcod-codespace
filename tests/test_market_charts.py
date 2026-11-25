@@ -11,8 +11,8 @@ from playwright.sync_api import sync_playwright
 def main():
     tests = Path(__file__).resolve().parent
     modules = Path(os.environ.get('HASHCOD_NODE_MODULES', tests.parent / 'center-empty-state-build/node_modules'))
-    tools = {'EURUSD': ('Euro / dólar', 'forex', 'demo'), 'ACME': ('Acme Corp', 'stock', 'import')}
-    catalog = [dict(symbol=symbol, name=name, kind=kind, source=source) for symbol, (name, kind, source) in tools.items()]
+    tools = {'EURUSD': ('Euro / dólar', 'forex', 'Proveedor A'), 'ACME': ('Acme Corp', 'stock', 'Proveedor B')}
+    catalog = [dict(symbol=symbol, name=name, kind=kind, source='import', provider=provider) for symbol, (name, kind, provider) in tools.items()]
     candles = [dict(time=1760000000+i*86400, open=21+i/5, high=23+i/5, low=19+i/5, close=20+i/5, volume=i*14) for i in range(30)]
     with TemporaryDirectory() as tmp, sync_playwright() as p:
         out = Path(tmp)
@@ -39,18 +39,20 @@ def main():
 
         page.route('**/*', route)
         page.goto('http://127.0.0.1:33590/')
-        page.get_by_text('Datos de muestra', exact=True).wait_for()
+        page.get_by_text('Proveedor A', exact=True).wait_for()
         page.locator('.hmarket-canvas canvas').first.wait_for()
         page.get_by_role('button', name='Indicadores').click()
         page.get_by_text('RSI 14', exact=True).wait_for()
-        for mode in ('line', 'heikin', 'candles'):
+        assert page.locator('.hmarket-chart-mark').get_attribute('src') == '/favicon.svg'
+        assert page.get_by_role('link', name='TradingView Lightweight Charts', exact=False).count() == 1
+        for mode in ('line', 'candles'):
             page.get_by_label('Tipo de gráfico').select_option(mode)
             page.locator('.hmarket-canvas canvas').first.wait_for()
             assert not page.get_by_role('alert').count(), mode
         page.get_by_label('Buscar instrumentos').fill('ACME')
         page.get_by_role('button', name='ACME Acme Corp Acciones').click()
-        page.get_by_text('Histórico importado', exact=True).wait_for()
-        page.get_by_role('button', name='1S', exact=True).click()
+        page.get_by_text('Proveedor B', exact=True).wait_for()
+        page.get_by_role('button', name='1 sem', exact=True).click()
         page.get_by_text('Disponibles:', exact=False).wait_for()
         for width in (1920, 1637, 1280, 1024, 980, 800, 640, 390, 320):
             page.set_viewport_size({'width': width, 'height': 860})
@@ -61,7 +63,7 @@ def main():
             assert page.locator('html').evaluate('(x) => x.scrollWidth <= x.clientWidth'), f'horizontal overflow at {width}px'
         page.set_viewport_size({'width': 390, 'height': 860})
         page.get_by_label('Seleccionar instrumento').select_option('EURUSD')
-        page.get_by_text('Datos de muestra', exact=True).wait_for()
+        page.get_by_text('Proveedor A', exact=True).wait_for()
         page.locator('.hmarket-canvas canvas').first.wait_for()
         assert page.locator('html').evaluate('(x) => x.scrollWidth <= x.clientWidth'), 'mobile horizontal overflow'
         assert not errors, errors

@@ -29,22 +29,20 @@ function marketReject(callable $run, int $code): void {
     throw new RuntimeException('Expected validation failure: ' . $code);
 }
 
-$demo = hashcodMarketCatalog(false);
-marketCheck(count($demo) >= 5 && $demo['EURUSD']['source'] === 'demo', 'initial labeled samples');
-$day = hashcodMarketHistory($demo['EURUSD'], '1d');
-$week = hashcodMarketHistory($demo['EURUSD'], '1w');
-marketCheck(count($day['candles']) >= 100 && count($week['candles']) >= 24, 'full sample histories');
-marketCheck(end($day['candles'])['close'] === end($week['candles'])['close'], 'sample consistency across intervals');
-marketCheck($day['asOf'] === $week['asOf'] && $day['asOf'] <= time(), 'closed sample cutoff');
+marketCheck(hashcodMarketCatalog(false) === [], 'market starts empty when real storage is unavailable');
 
-$candidate = ['symbol'=>' nasdaq:TEST ', 'name'=>'  Instrumento válido  ', 'kind'=>'stock', 'source'=>'import', 'active'=>true];
+$candidate = ['symbol'=>' nasdaq:TEST ', 'name'=>'  Instrumento válido  ', 'provider'=>' Exchange feed ', 'kind'=>'stock', 'source'=>'import', 'active'=>true];
 $instrument = hashcodMarketNormalizeInstrument($candidate);
-marketCheck($instrument['symbol'] === 'NASDAQ:TEST' && $instrument['name'] === 'Instrumento válido', 'normalize metadata');
+marketCheck($instrument['symbol'] === 'NASDAQ:TEST' && $instrument['name'] === 'Instrumento válido' && $instrument['provider'] === 'Exchange feed', 'normalize metadata');
 marketReject(fn () => hashcodMarketNormalizeInstrument(array_replace($candidate, ['symbol'=>'../bad'])), 422);
 marketReject(fn () => hashcodMarketNormalizeInstrument(array_replace($candidate, ['active'=>'false'])), 422);
+marketReject(fn () => hashcodMarketNormalizeInstrument(array_replace($candidate, ['source'=>'demo'])), 422);
+marketReject(fn () => hashcodMarketNormalizeInstrument(array_replace($candidate, ['provider'=>''])), 422);
 marketReject(fn () => hashcodMarketSave($instrument), 503);
 
 $writable = true;
+$kv['market-catalog']['instruments'] = json_encode(['OLD'=>['source'=>'demo','active'=>true]]);
+marketCheck(hashcodMarketCatalog(false) === [], 'ignore old namespaces');
 hashcodMarketSave($instrument);
 marketCheck(isset(hashcodMarketCatalog(false)[$instrument['symbol']]), 'active instrument published');
 hashcodMarketSave(array_replace($instrument, ['active'=>false]));
@@ -58,7 +56,6 @@ marketReject(fn () => hashcodMarketNormalizeCandles([$base, $base], '1d', $base[
 marketReject(fn () => hashcodMarketNormalizeCandles([$base], '1d', $base['time'] + 1), 422);
 marketReject(fn () => hashcodMarketNormalizeCandles([array_replace($base, ['high'=>8])], '1d', $base['time'] + 86400), 422);
 marketReject(fn () => hashcodMarketNormalizeCandles([array_replace($base, ['time'=>1735776000000])], '1d', time()), 422);
-marketReject(fn () => hashcodMarketImport('EURUSD', '1d', $series), 409);
 marketReject(fn () => hashcodMarketImport('MISSING', '1d', $series), 404);
 
 marketCheck(hashcodMarketImport($instrument['symbol'], '1d', $series) === 2, 'initial import');
@@ -67,5 +64,24 @@ marketCheck(hashcodMarketImport($instrument['symbol'], '1d', [$correction]) === 
 $history = hashcodMarketHistory($instrument, '1d');
 marketCheck($history['candles'][1]['close'] === 13.0 && $history['availableIntervals'] === ['1d'] && $history['asOf'] === $base['time'] + 86400, 'stored history and available intervals');
 marketCheck(hashcodMarketHistory($instrument, '4h')['candles'] === [], 'no fabricated candles for imports');
+marketCheck(hashcodMarketHistory(array_replace($instrument, ['provider'=>'Another source']), '1d')['candles'] === [], 'changing provider cannot relabel older prices');
+
+$index = array_replace($instrument, ['symbol'=>'INDEX', 'kind'=>'index']);
+$signature = 'def keep(time, open, high, low, close, volume):';
+marketReject(fn () => hashcodMarketSave($index), 422);
+marketReject(fn () => hashcodMarketSave($index, $signature . ' return tradable(close)'), 422);
+marketReject(fn () => hashcodMarketSave($index, $signature . "\n    return True\n    return False"), 422);
+marketReject(fn () => hashcodMarketSave($index, $signature . ' return (close > open).__class__'), 422);
+marketReject(fn () => hashcodMarketSave($index, $signature . ' return 1'), 422);
+$view = hashcodMarketSave($index, $signature . "\n    return close > 14 and (volume is None or volume >= 100)");
+marketCheck($view['hasRecipe'] && !array_key_exists('recipe', $view), 'recipe never returned as source');
+marketCheck(hashcodMarketSave($index)['hasRecipe'], 'editing metadata preserves recipe');
+hashcodMarketImport('INDEX', '1d', [$series[0], $correction]);
+$indexRecord = hashcodMarketCatalog(false)['INDEX'];
+$indexView = hashcodMarketHistory($indexRecord, '1d');
+marketCheck($indexView['candles'] === [$series[0]] && !isset($indexView['instrument']['recipe']), 'filter only removes rows and does not change timestamps or prices');
+hashcodMarketSave($index, $signature . ' return True');
+$restored = hashcodMarketHistory(hashcodMarketCatalog(false)['INDEX'], '1d')['candles'];
+marketCheck($restored === [$series[0], $correction], 'new recipe projects untouched import');
 
 echo "Hashcod Market catalog and candle tests passed.\n";

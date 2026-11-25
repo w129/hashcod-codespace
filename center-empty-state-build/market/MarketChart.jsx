@@ -9,13 +9,14 @@ import { sma } from './series.mjs';
 echartsUse([LineChart, GridComponent, TooltipComponent, DataZoomComponent, CanvasRenderer]);
 const UP = '#087e65';
 const DOWN = '#c24451';
-const BLUE = '#2d62ba';
-const GRID = '#e9eef5';
+const BLUE = '#525252';
+const GRID = '#eeeeee';
 
 function candlesChart(host, candles, digits, indicators, interval) {
   const chart = createChart(host, {
     autoSize: true,
-    layout: { textColor: '#334155', attributionLogo: false },
+    layout: { textColor: '#525252', attributionLogo: false, fontFamily: 'Inter, system-ui, sans-serif' },
+    crosshair: { vertLine: { color: '#a3a3a3', labelBackgroundColor: '#171717' }, horzLine: { color: '#a3a3a3', labelBackgroundColor: '#171717' } },
     rightPriceScale: { borderColor: GRID },
     grid: { horzLines: { color: GRID }, vertLines: { color: GRID } },
     timeScale: { borderColor: GRID, timeVisible: interval.endsWith('h') || interval === '1s', secondsVisible: interval === '1s' },

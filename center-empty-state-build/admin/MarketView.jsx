@@ -1,4 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
+import { Switch } from 'radix-ui';
+import { Activity, AlertCircle, CheckCircle2, Code2, Database, Eye, FileCode, Layers, LoaderCircle, Plus, RefreshCw, Search, UploadCloud } from 'lucide-react';
 import { fetchWithActionProof } from './adminPasskey';
 import { MARKET_IMPORT_BYTES, MARKET_IMPORT_ROWS, parseMarketHistory } from './market-import.mjs';
 import './market-admin.css';
@@ -19,6 +22,50 @@ async function marketAction(body, target) {
   return marketResult(await fetchWithActionProof(ENDPOINT, body, `market-${body.action}`, target));
 }
 
+function MarketStats({ instruments }) {
+  const items = [
+    {label:'Instrumentos', value:instruments.length, Icon:Layers},
+    {label:'Publicados', value:instruments.filter(x => x.active).length, Icon:Eye},
+    {label:'Algoritmos', value:instruments.filter(x => x.hasRecipe).length, Icon:Code2},
+  ];
+  return <div className="hm-stat-grid">{items.map(({label,value,Icon}) => <div className="hm-stat" key={label}><Icon size={18} aria-hidden="true"/><strong>{value}</strong><span>{label}</span></div>)}</div>;
+}
+function AlgorithmUpload({ required, hasRecipe, disabled }) {
+  const input = useRef(null);
+  const [file, setFile] = useState(null);
+  const [dragging, setDragging] = useState(false);
+  const [error,setError] = useState('');
+  function choose(value) {
+    setFile(value || null);
+    setError(value && (!/\.py$/i.test(value.name) || !value.size) ? 'Selecciona un archivo Python .py no vacío.' : '');
+  }
+  function drop(event) {
+    event.preventDefault();
+    setDragging(false);
+    if (disabled) return;
+    const incoming = event.dataTransfer.files;
+    if (incoming.length !== 1 || !/\.py$/i.test(incoming[0].name) || !incoming[0].size) {
+      setError('Arrastra un único archivo Python .py no vacío.');
+      return;
+    }
+    try {
+      const transfer = new DataTransfer();
+      transfer.items.add(incoming[0]);
+      input.current.files = transfer.files;
+      choose(incoming[0]);
+    } catch { setError('Usa el botón para seleccionar el archivo.'); }
+  }
+  return <div className="hm-upload-field">
+    <label className="hm-field-title" htmlFor="hm-algorithm-file">Algoritmo Python (.py)</label>
+    <div className={'hm-upload' + (dragging ? ' hm-upload-drag' : '')} onDragOver={event => { event.preventDefault(); if (!disabled) setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={drop}>
+      <span className="hm-upload-icon">{file ? <FileCode size={24}/> : <UploadCloud size={24}/>}</span>
+      <strong>{file ? file.name : hasRecipe ? 'Reemplazar algoritmo' : 'Cargar algoritmo Python'}</strong>
+      <span>{file ? (file.size / 1024).toLocaleString('es',{maximumFractionDigits:1}) + ' KiB' : 'Arrastra un archivo .py o selecciónalo'}</span>
+      <label className="hm-upload-button">Seleccionar archivo<input id="hm-algorithm-file" ref={input} type="file" name="recipe" accept=".py,text/x-python" required={required} disabled={disabled} onChange={event => choose(event.target.files?.[0])}/></label>
+    </div>
+    {error && <p className="hadm-error-text" role="alert">{error}</p>}
+  </div>;
+}
 function InstrumentList({ instruments, selected, onPick, busy }) {
   const [search, setSearch] = useState('');
   const matches = useMemo(() => {
@@ -27,9 +74,9 @@ function InstrumentList({ instruments, selected, onPick, busy }) {
   }, [instruments, search]);
 
   return <section className="hadm-card hmarket-admin-list" aria-label="Catálogo de instrumentos">
-    <header className="hadm-card-head"><h2>Instrumentos</h2><span className="hadm-note">{instruments.length} en el catálogo</span></header>
-    <label className="hadm-field"><span>Buscar en el catálogo</span><input type="search" value={search} placeholder="Símbolo, nombre o tipo" onChange={event => setSearch(event.target.value)} /></label>
-    {matches.length === 0 && <p className="hmarket-admin-empty">{search.trim() ? 'No hay instrumentos que coincidan.' : 'Todavía no hay instrumentos registrados.'}</p>}
+    <header className="hadm-card-head"><h2><Layers size={17} aria-hidden="true"/> Instrumentos</h2><span className="hadm-note">{instruments.length} en el catálogo</span></header>
+    <label className="hadm-field"><span>Buscar en el catálogo</span><div className="hm-search"><Search size={16} aria-hidden="true"/><input type="search" value={search} placeholder="Símbolo, nombre o tipo" onChange={event => setSearch(event.target.value)} /></div></label>
+    {matches.length === 0 && <div className="hmarket-admin-empty"><Layers size={28} strokeWidth={1.4}/><strong>{search.trim() ? 'Sin coincidencias' : 'Catálogo vacío'}</strong><span>{search.trim() ? 'Prueba otra búsqueda.' : 'Crea tu primer instrumento para comenzar.'}</span></div>}
     <ul className="hmarket-admin-rows">
       {matches.map(item => <li key={item.symbol}>
         <button type="button" className="hmarket-admin-row" onClick={() => onPick(item)} disabled={busy} aria-current={item.symbol === selected ? 'true' : undefined}>
@@ -48,7 +95,7 @@ function InstrumentEditor({ draft, selected, busy, writable, onChange, onSave, e
     const { name, type, checked, value } = event.target;
     onChange(previous => ({ ...previous, [name]: type === 'checkbox' ? checked : value }));
   }
-  return <section className="hadm-card" aria-label="Editar instrumento">
+  return <section className="hadm-card hm-editor" aria-label="Editar instrumento">
     <header className="hadm-card-head"><h2 ref={editorRef} tabIndex={-1}>{selected ? `Editar ${selected}` : 'Nuevo instrumento'}</h2></header>
     <form onSubmit={onSave}>
       <fieldset className="hmarket-admin-fieldset" disabled={busy || !writable}>
@@ -60,12 +107,12 @@ function InstrumentEditor({ draft, selected, busy, writable, onChange, onSave, e
         </div>
         {draft.kind === 'index' && <>
           <label className="hadm-field"><span>Tipo de algoritmo</span><select name="recipeMode" value={draft.recipeMode || 'filter'} onChange={change}><option value="runner">Python continuo (integrado)</option><option value="filter">Filtro de velas existentes (keep)</option></select></label>
-          <label className="hadm-field"><span>Algoritmo Python (.py)</span><input type="file" name="recipe" accept=".py,text/x-python" required={!draft.hasRecipe || (selected && (draft.recipeMode || 'filter') !== (draft.savedRecipeMode || 'filter'))} /></label>
+          <AlgorithmUpload key={draft.recipeMode} hasRecipe={draft.hasRecipe} required={!draft.hasRecipe || Boolean(selected && (draft.recipeMode || 'filter') !== (draft.savedRecipeMode || 'filter'))} disabled={busy || !writable}/>
           <p className="hadm-note">{draft.hasRecipe ? 'Regla cargada. Selecciona otro archivo para reemplazarla. ' : ''}{draft.recipeMode === 'runner' ? 'El archivo se ejecuta automáticamente en modo live. No requiere configurar un runner externo. Las velas se forman con operaciones reales recibidas.' : 'La función keep selecciona velas reales sin modificar sus precios.'}</p>
           {draft.recipeMode !== 'runner' && <details><summary>Ejemplo de regla</summary><pre className="hmarket-recipe-example">{'def keep(time, open, high, low, close, volume):\n    return close > 0'}</pre></details>}
         </>}
-        <label className="hmarket-admin-checkbox"><input type="checkbox" name="active" checked={draft.active} onChange={change} /> Mostrar en las cuentas</label>
-        <div className="hmarket-admin-actions"><button type="submit" className="hadm-btn hsec-primary">{busy ? 'Guardando cambios…' : 'Guardar instrumento'}</button></div>
+        <div className="hm-publish"><div><strong id="hm-publish-label">Publicar instrumento</strong><span>Mostrar en las cuentas</span></div><Switch.Root className="hm-switch" checked={draft.active} disabled={busy || !writable} aria-labelledby="hm-publish-label" onCheckedChange={active => onChange(previous => ({...previous, active}))}><Switch.Thumb className="hm-switch-thumb"/></Switch.Root></div>
+        <div className="hmarket-admin-actions"><button type="submit" className="hadm-btn hsec-primary">{busy ? <LoaderCircle className="hm-spin" size={16}/> : <CheckCircle2 size={16}/>} {busy ? 'Guardando cambios…' : 'Guardar instrumento'}</button></div>
       </fieldset>
     </form>
   </section>;
@@ -109,7 +156,7 @@ function HistoryEditor({ instrument, busy, writable, onImport }) {
   }
 
   return <section className="hadm-card" aria-label="Importar histórico">
-    <header className="hadm-card-head"><h2>Importar histórico</h2></header>
+    <header className="hadm-card-head"><h2><Database size={17} aria-hidden="true"/> Importar histórico</h2></header>
     {!custom ? <p className="hadm-note">Selecciona o guarda un instrumento con la fuente Histórico importado.</p> : <form onSubmit={submit}>
       <fieldset className="hmarket-admin-fieldset" disabled={!writable || busy}>
         <label className="hadm-field"><span>Intervalo para {instrument.symbol}</span><select name="interval" value={interval} onChange={event => { fileRef.current++; setInterval(event.target.value); setCandles(null); setReading(false); setError(''); setSelection(value => value + 1); }}>{Object.entries(INTERVALS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
@@ -140,10 +187,11 @@ function RunnerStatus({ instrument }) {
     return () => { stopped = true; clearTimeout(timer); controller.abort(); };
   }, [instrument.symbol, instrument.updatedAt]);
   const labels = {starting:'Iniciando',running:'En ejecución · esperando operaciones reales',failed:'Error de ejecución',pending:'Pendiente',not_started:'Sin iniciar'};
-  return <section className="hadm-card"><header className="hadm-card-head"><h2>Estado del algoritmo</h2></header><p role="status">{labels[status?.state] || 'Comprobando…'}</p>{status?.error && <p className="hadm-error-text">{status.error}</p>}<p className="hadm-note">Se reciben ticks autorizados por la API del administrador (timestamp en ms, price, volume, id). No se inventan cotizaciones.</p></section>;
+  return <section className="hadm-card"><header className="hadm-card-head"><h2><Activity size={17} aria-hidden="true"/> Estado del algoritmo</h2></header><div className="hm-run-status" data-state={status?.state} role="status"><span className="hm-status-dot"/>{labels[status?.state] || 'Comprobando…'}</div>{status?.error && <p className="hadm-error-text">{status.error}</p>}<p className="hadm-note">Se reciben ticks autorizados por la API del administrador (timestamp en ms, price, volume, id). No se inventan cotizaciones.</p></section>;
 }
 
 export default function MarketView() {
+  const reduced = useReducedMotion();
   const [catalog, setCatalog] = useState(null);
   const [loading, setLoading] = useState(true);
   const [refresh, setRefresh] = useState(0);
@@ -225,15 +273,16 @@ export default function MarketView() {
     } finally { setBusy(false); }
   }
 
-  return <section className="hadm-grid hmarket-admin" aria-label="Mercado">
+  return <motion.section initial={reduced ? false : {opacity:0,y:6}} animate={{opacity:1,y:0}} transition={{duration:0.2}} className="hadm-grid hmarket-admin" aria-label="Mercado">
     <header className="hadm-card hmarket-admin-head">
-      <div className="hmarket-admin-brand"><img src="/favicon.svg" width="36" height="36" alt="Hashcod Codespace" /><div><h1>Mercado</h1><p className="hadm-note">Administra los instrumentos y las cotizaciones que aparecen en cada cuenta.</p></div></div>
-      <div className="hmarket-admin-actions"><button className="hadm-btn" type="button" onClick={() => setRefresh(n => n + 1)} disabled={busy || loading}>Actualizar</button><button className="hadm-btn hsec-primary" type="button" onClick={() => openEditor()} disabled={busy || !writable}>Nuevo instrumento</button></div>
+      <div className="hmarket-admin-brand"><img src="/favicon.svg" width="36" height="36" alt="Hashcod Codespace" /><div><span className="hm-eyebrow">HASHCOD / ADMIN</span><h1>Mercado</h1><p className="hadm-note">Administra los instrumentos y las cotizaciones que aparecen en cada cuenta.</p></div></div>
+      <div className="hmarket-admin-actions"><button className="hadm-btn" type="button" onClick={() => setRefresh(n => n + 1)} disabled={busy || loading}><RefreshCw size={16} className={loading ? 'hm-spin' : undefined}/> Actualizar</button><button className="hadm-btn hsec-primary" type="button" onClick={() => openEditor()} disabled={busy || !writable}><Plus size={17}/> Nuevo instrumento</button></div>
     </header>
-    {loading && !catalog && <p className="hadm-note" role="status">Cargando mercado…</p>}
-    {loadError && <p className="hadm-error-text" role="alert">{loadError}</p>}
-    {error && <p className="hadm-error-text" role="alert">{error}</p>}
-    {notice && <p className="hmarket-admin-notice" role="status">{notice}</p>}
+    {catalog && <MarketStats instruments={instruments}/>}
+    {loading && !catalog && <p className="hm-feedback" role="status"><LoaderCircle className="hm-spin" size={16}/> Cargando mercado…</p>}
+    {loadError && <p className="hm-feedback hm-feedback-error" role="alert"><AlertCircle size={18}/>{loadError}</p>}
+    {error && <p className="hm-feedback hm-feedback-error" role="alert"><AlertCircle size={18}/>{error}</p>}
+    {notice && <p className="hm-feedback" role="status"><CheckCircle2 size={18}/>{notice}</p>}
     {catalog && !writable && <p className="hmarket-admin-notice" role="status">El catálogo está disponible en modo lectura. Los cambios requieren el servidor de Hashcod con almacenamiento compartido.</p>}
     {catalog && <div className="hmarket-admin-columns">
       <InstrumentList instruments={instruments} selected={selected} onPick={openEditor} busy={busy} />
@@ -243,5 +292,5 @@ export default function MarketView() {
         <HistoryEditor key={`${selected}:${instrument?.source || ''}`} instrument={instrument} busy={busy} writable={writable} onImport={importHistory} />
       </div>
     </div>}
-  </section>;
+  </motion.section>;
 }

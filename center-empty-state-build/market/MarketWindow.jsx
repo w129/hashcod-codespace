@@ -1,4 +1,7 @@
 import React, { useEffect, useId, useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
+import { ToggleGroup } from 'radix-ui';
+import { Activity, ChartCandlestick, ChartLine, Layers, LoaderCircle, RefreshCw, Search } from 'lucide-react';
 import MarketChart from './MarketChart';
 import { rsi, sma } from './series.mjs';
 import './market.css';
@@ -35,6 +38,7 @@ function PriceSummary({ candles, digits, indicators }) {
 
 export default function MarketWindow() {
   const title = useId();
+  const reduced = useReducedMotion();
   const [catalog, setCatalog] = useState(null);
   const [selection, setSelection] = useState('');
   const [interval, setInterval] = useState('1d');
@@ -86,14 +90,14 @@ export default function MarketWindow() {
     setInterval(catalog?.find(row => row.symbol === value)?.recipeMode === 'runner' ? '1s' : '1d');
   }
 
-  return <section className="hmarket" aria-labelledby={title}>
+  return <motion.section initial={reduced ? false : {opacity:0,y:5}} animate={{opacity:1,y:0}} transition={{duration:0.2}} className="hmarket" aria-labelledby={title}>
     <header className="hmarket-header">
-      <div className="hmarket-brand"><img src="/favicon.svg" width="36" height="36" alt="Hashcod Codespace" /><div><h2 id={title}>Mercado</h2><p>Acciones, índices, divisas y cripto</p></div></div>
-      <button className="hmarket-control" type="button" onClick={() => setRevision(value => value + 1)}>Actualizar</button>
+      <div className="hmarket-brand"><img src="/favicon.svg" width="36" height="36" alt="Hashcod Codespace" /><div><span className="hm-account-eyebrow">HASHCOD / MARKET</span><h2 id={title}>Mercado</h2><p>Acciones, índices, divisas y cripto</p></div></div>
+      <button className="hmarket-control" type="button" onClick={() => setRevision(value => value + 1)}><RefreshCw size={15}/> Actualizar</button>
     </header>
     {listError && <p className="hmarket-state" role="alert">{listError}</p>}
     {!catalog && !listError && <p className="hmarket-state" role="status">Cargando instrumentos…</p>}
-    {catalog?.length === 0 && <p className="hmarket-state">Aún no hay instrumentos publicados.</p>}
+    {catalog?.length === 0 && <div className="hm-account-empty"><Layers size={32} strokeWidth={1.3}/><strong>Mercado sin instrumentos</strong><span>Los instrumentos publicados aparecerán aquí.</span></div>}
     {catalog?.length > 0 && <div className="hmarket-grid">
       <div className="hmarket-main">
         <div className="hmarket-instrument">
@@ -104,22 +108,22 @@ export default function MarketWindow() {
           {catalog.map(row => <option value={row.symbol} key={row.symbol}>{row.symbol} · {row.name}</option>)}
         </select>
         <div className="hmarket-tools">
-          <div className="hmarket-periods" role="group" aria-label="Intervalo de vela">{Object.entries(INTERVALS).map(([id, label]) => <button type="button" className="hmarket-control" key={id} aria-pressed={id === interval} onClick={() => { setDetailError(''); setInterval(id); }}>{label}</button>)}</div>
-          <select className="hmarket-control" aria-label="Tipo de gráfico" value={mode} onChange={event => setMode(event.target.value)}><option value="candles">Velas OHLC</option><option value="line">Línea de cierre</option></select>
-          <button className="hmarket-control" type="button" aria-pressed={indicators} onClick={() => setIndicators(value => !value)}>Indicadores</button>
+          <ToggleGroup.Root type="single" className="hmarket-periods" value={interval} aria-label="Intervalo de vela" onValueChange={id => { if(id) { setDetailError(''); setInterval(id); } }}>{Object.entries(INTERVALS).map(([id,label]) => <ToggleGroup.Item key={id} value={id} className="hmarket-control">{label}</ToggleGroup.Item>)}</ToggleGroup.Root>
+          <ToggleGroup.Root type="single" className="hm-chart-toggle" value={mode} aria-label="Tipo de gráfico" onValueChange={value => { if(value) setMode(value); }}><ToggleGroup.Item value="candles" className="hmarket-control" aria-label="Velas OHLC" title="Velas OHLC"><ChartCandlestick size={17}/></ToggleGroup.Item><ToggleGroup.Item value="line" className="hmarket-control" aria-label="Línea de cierre" title="Línea de cierre"><ChartLine size={17}/></ToggleGroup.Item></ToggleGroup.Root>
+          <button className="hmarket-control" type="button" aria-pressed={indicators} onClick={() => setIndicators(value => !value)}><Activity size={15}/> Indicadores</button>
         </div>
         <PriceSummary candles={candles} digits={digits} indicators={indicators} />
         <div className="hmarket-stage" aria-busy={!shown && !detailError}>
           {detailError ? <p className="hmarket-state" role="alert">{detailError}</p>
-            : !shown ? <p className="hmarket-state" role="status">Cargando gráfico…</p>
+            : !shown ? <div className="hm-account-empty" role="status"><LoaderCircle size={24} className="hm-market-spin"/><span>Cargando gráfico…</span></div>
               : candles.length ? <MarketChart candles={candles} digits={digits} mode={mode} indicators={indicators} interval={interval} symbol={symbol} />
                 : <p className="hmarket-state">{shown.runner ? (shown.runner.state === 'running' ? 'Algoritmo activo. Esperando operaciones reales del proveedor.' : 'Algoritmo: ' + (shown.runner.error || shown.runner.state)) : `Este instrumento no tiene velas para ${INTERVALS[interval]}.`}{shown.availableIntervals?.length > 0 && <> Disponibles: {shown.availableIntervals.map(id => INTERVALS[id] ?? id).join(', ')}.</>}</p>}
         </div>
         {candles.length > 0 && <footer className="hmarket-note"><span>{shown.runner ? 'Datos recibidos del proveedor' : 'Histórico importado'} · {timeLabel(shown.asOf ?? candles.at(-1).time)} UTC</span><a href="https://www.tradingview.com/" target="_blank" rel="noreferrer noopener">TradingView Lightweight Charts™ · © 2025 TradingView, Inc.</a></footer>}
       </div>
       <aside className="hmarket-list" aria-label="Instrumentos">
-        <div className="hmarket-list-tools">
-          <input type="search" className="hmarket-control" value={filter} onChange={event => setFilter(event.target.value)} placeholder="Buscar símbolo o nombre" aria-label="Buscar instrumentos" />
+        <div className="hmarket-list-tools"><div className="hm-watchlist-title"><Layers size={15}/> Instrumentos <span>{catalog.length}</span></div>
+          <div className="hm-account-search"><Search size={15}/><input type="search" className="hmarket-control" value={filter} onChange={event => setFilter(event.target.value)} placeholder="Buscar símbolo o nombre" aria-label="Buscar instrumentos" /></div>
           <select className="hmarket-control" value={kind} onChange={event => setKind(event.target.value)} aria-label="Filtrar por categoría"><option value="">Todos los instrumentos</option>{Object.entries(TYPES).map(([key, label]) => <option value={key} key={key}>{label}</option>)}</select>
         </div>
         <ul>{filtered.map(row => <li key={row.symbol}><button type="button" onClick={() => resetView(row.symbol)} aria-pressed={row.symbol === symbol}><span><strong>{row.symbol}</strong><small>{row.name}</small></span><span className="hmarket-kind">{TYPES[row.kind] ?? row.kind}</span></button></li>)}</ul>
@@ -127,5 +131,5 @@ export default function MarketWindow() {
         <div className="hmarket-list-brand"><img src="/favicon.svg" width="25" height="25" alt="" /><span>Hashcod Codespace</span></div>
       </aside>
     </div>}
-  </section>;
+  </motion.section>;
 }

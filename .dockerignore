@@ -30,3 +30,6 @@ icons8-library
 opencriptg-release
 # OpencriptG (opencriptg-web/) usa su propia carpeta vendor
 !opencriptg-web/web/vendor
+
+# Skills e instrucciones de agentes: solo para el desarrollo, no van en la imagen ni se sirven
+.claude

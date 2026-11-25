@@ -138,6 +138,13 @@ if ($bootstrapSyncPath === '/api/platform-visits') {
     require __DIR__ . '/platform-visits-api.php';
     exit;
 }
+if ($bootstrapSyncPath === '/api/pro/cedula') {
+    // Hashcod Pro (EntryCheckout): verifica la cédula dominicana (dígito verificador + registro de la DGII) antes de pagar,
+    // reachable before any period exists like the rest of the checkout (pro-cedula-api.php, docs/PRO_CEDULA.md).
+    $_SERVER['REQUEST_URI'] = '/api/admin-device/status';
+    require __DIR__ . '/pro-cedula-api.php';
+    exit;
+}
 if ($bootstrapSyncPath === '/api/platform-raas') {
     // RaaS pay-per-click pricing (EntryCheckout's RaaS tab, the activity graph's breakdown): reads the
     // same visitor cookie platform-visits issues, reachable before any period exists so the running

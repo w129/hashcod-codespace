@@ -6,7 +6,7 @@ const ELEVENLABS_PRO = ELEVENLABS.plans.find(p => p.key === 'pro');
 const reference = '11111111-1111-4111-8111-111111111111';
 for (const [yearly, expected] of [[false, 20], [true, 192]]) {
   for (const rd of [true, false]) {
-    const order = checkoutOrder({ yearly, rd, cedula: '00112345678', fiscal: true, reference });
+    const order = checkoutOrder({ yearly, rd, cedula: '00112345673', fiscal: true, reference });
     assert.equal(order.total, expected, 'All included benefits must share the selected subscription price');
     assert.equal(order.amount, `US$${expected}.00`);
     assert.equal(order.valid, true);
@@ -16,7 +16,7 @@ for (const [yearly, expected] of [[false, 20], [true, 192]]) {
     assert.doesNotMatch(message, /PSOT|Jupyter MFA|Hashcod Craft/);
     assert.match(message, new RegExp(`Total: US\\$${expected}\\.00`));
     assert.doesNotMatch(message, /RD\$|2,000|aparte|variables/);
-    assert.equal(message.includes('Cédula: 001-1234567-8'), rd);
+    assert.equal(message.includes('Cédula: 001-1234567-3'), rd);
     assert.match(message, /Comprobante fiscal: Sí/);
     assert.deepEqual(parseOrderMessage(message), { reference, plan: yearly ? 'yearly' : 'monthly', partners: {} });
   }
@@ -91,3 +91,20 @@ for (const cedula of ['', '0011234567']) {
 }
 assert.equal(checkoutOrder({ rd: false }).valid, true);
 console.log('Checkout order: bundled monthly/yearly totals, included benefits, identity privacy/validation and activation reference OK');
+
+// Cédula dominicana: dígito verificador de la JCE y resultado del servidor (DGII) en el pedido.
+import { cedulaChecksumOk } from '../center-empty-state-build/checkout-data.js';
+assert.equal(cedulaChecksumOk('402-0936929-3'), true);
+assert.equal(cedulaChecksumOk('00112345673'), true);
+assert.equal(cedulaChecksumOk('00112345678'), false);
+assert.equal(cedulaChecksumOk('00000000000'), false);
+assert.equal(checkoutOrder({ cedula: '00112345678' }).valid, false, 'un dígito verificador incorrecto bloquea el pago');
+const old = { valid: true, cedula: '001-1234567-8', checksum: false, dgii: { status: 'found', name: 'Ana P.', state: 'ACTIVO' } };
+const accepted = checkoutOrder({ cedula: '00112345678', verification: old, reference: '11111111-2222-3333-4444-555555555555' });
+assert.equal(accepted.valid, true, 'una cédula inscrita en la DGII vale aunque no cumpla el dígito verificador');
+assert.ok(decodeURIComponent(accepted.href).includes('Verificación: cédula inscrita en la DGII (ACTIVO)'));
+assert.equal(checkoutOrder({ cedula: '00112345678', verification: { ...old, cedula: '001-1234567-9' } }).valid, false, 'la verificación de otra cédula no cuenta');
+const notFound = checkoutOrder({ cedula: '00112345673', verification: { valid: true, cedula: '001-1234567-3', checksum: true, dgii: { status: 'not_found' } }, reference: '11111111-2222-3333-4444-555555555555' });
+assert.ok(decodeURIComponent(notFound.href).includes('no inscrita como contribuyente'));
+assert.ok(!decodeURIComponent(notFound.href).includes('Ana'), 'el nombre nunca va en el mensaje');
+console.log('Cédula dominicana: verificación correcta.');

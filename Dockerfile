@@ -68,6 +68,9 @@ RUN go test ./internal/convert ./internal/sheet ./internal/meeting \
     && go build -trimpath -ldflags="-s -w" -o /out/opencriptg-server ./cmd/desktop \
     && test -s /out/opencriptg-server
 
+# Bun binaries from the official Debian image; no GitHub release download in RUN.
+FROM oven/bun:1-debian AS bun-runtime
+
 # Pinned to the exact patched release for CVE-2026-109618 / CVE-2026-109619 (unauthenticated RCE via
 # OOM-corruption / stale-global-state handling, fixed in PHP 8.5.12 / 8.4.27 / 8.3.36 / 8.2.35; php.net
 # security advisory, 2026-10-21). 8.1 itself reached end-of-life in Nov 2024 and was never a fixed target.
@@ -108,10 +111,6 @@ RUN apt-get update && apt-get install -y \
     && docker-php-ext-install opcache zip curl pdo_pgsql \
     && pecl install apcu \
     && docker-php-ext-enable apcu \
-    && curl -fsSL --connect-timeout 10 --max-time 90 --retry 5 --retry-all-errors --retry-connrefused --retry-delay 3 \
-      https://bun.sh/install | bash \
-    && ln -sf /root/.bun/bin/bun /usr/local/bin/bun \
-    && ln -sf /root/.bun/bin/bunx /usr/local/bin/bunx \
     && python3 -m venv /opt/l8-py \
     && /opt/l8-py/bin/pip install --no-cache-dir --upgrade pip \
     && chown -R l8user:l8group /opt/l8-py \
@@ -119,6 +118,13 @@ RUN apt-get update && apt-get install -y \
     && /opt/l8-hin-py/bin/pip install --no-cache-dir --upgrade pip \
     && chown -R l8user:l8group /opt/l8-hin-py \
     && rm -rf /var/lib/apt/lists/*
+
+# Install Bun system-wide and verify it works for the unprivileged runtime user.
+COPY --from=bun-runtime /usr/local/bin/bun /usr/local/bin/bun
+RUN chmod 0755 /usr/local/bin/bun \
+    && ln -sf /usr/local/bin/bun /usr/local/bin/bunx \
+    && gosu l8user bun --version \
+    && gosu l8user bunx --version
 
 COPY --from=file-vault-totp-builder /out/hashcod-file-vault-totp /usr/local/bin/hashcod-file-vault-totp
 RUN chmod 0755 /usr/local/bin/hashcod-file-vault-totp

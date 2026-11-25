@@ -298,9 +298,9 @@ class Runtime:
                 self._cache.popitem(last=False)
             return bundle, row["updated_at"]
 
-    def publish(self, owner, model_bytes, metadata):
+    def publish(self, owner, model_bytes, metadata, origin="subida", source_model=None):
         candidate = compile_bundle(model_bytes, metadata)
-        self.store.publish(owner, candidate)
+        self.store.publish(owner, candidate, origin, source_model)
         # Re-read after commit: a concurrent publisher may already have superseded us.
         return self.status(owner)
 

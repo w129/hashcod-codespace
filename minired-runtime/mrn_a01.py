@@ -170,6 +170,15 @@ class Tape:
         out._backward = backward
         return out
 
+    def pick(self, a, index):
+        """a[index] as a (1, 1) node that keeps its gradient (MRN A-02: the gates of the 25 connections learn)."""
+        out = self._push(a.data[index].reshape(1, 1), (a,), None)
+
+        def backward(g):
+            a.grad[index] += float(np.sum(g))
+        out._backward = backward
+        return out
+
     def mean(self, a):
         out = self._push(np.mean(a.data), (a,), None)
 
@@ -300,7 +309,9 @@ def _forward_tape(tape, leaves, X, A):
     gammas4 = tape.sigmoid(leaves["logits4"])
     for idx, (orig, dest) in enumerate(PHASES_ENTRADA):
         i_o, i_d = NODE_INDEX[orig], NODE_INDEX[dest]
-        gamma = tape.matmul(tape.leaf(np.ones((1, 1))), tape.leaf(gammas4.data[idx:idx + 1].reshape(1, 1)))
+        # A-01 rebuilt each gate as a new leaf (tape.leaf(gammas.data[...])), which cut its gradient: the 4 input gates never
+        # learned and the 21 transport gates only felt the L1 term. A-02 keeps the gradient of all 25 connections.
+        gamma = tape.pick(gammas4, idx)
         flow = tape.mul(estados[i_o], gamma)
         estados[i_d] = tape.tanh(tape.add(estados[i_d], flow))
 
@@ -308,7 +319,7 @@ def _forward_tape(tape, leaves, X, A):
     memoria = {name: tape.leaf(np.zeros((batch, 3))) for name in RECEPTORS}
     for idx, (orig, dest) in enumerate(PHASES_TRANSPORTE):
         i_o, i_d = NODE_INDEX[orig], NODE_INDEX[dest]
-        gamma = tape.matmul(tape.leaf(np.ones((1, 1))), tape.leaf(gammas21.data[idx:idx + 1].reshape(1, 1)))
+        gamma = tape.pick(gammas21, idx)
         flow = tape.mul(estados[i_o], gamma)
         vecmov = tape.leaf(np.tile(KINEMATICS_21[idx].reshape(1, 3), (batch, 1)))
         flow_dist = tape.mul(flow, tape.leaf(np.full((batch, 1), KINEMATICS_21[idx][2])))
@@ -547,14 +558,17 @@ def build_mrn_a01(roles_skills, epochs=400, lr=0.02, seed=0):
     verify_export(onnx_bytes, params, skills_map, result["roles_data"], a_fixed)
     audit = audit_dedication(params)
     metadata = {
-        "red_nombre": roles_skills.get("red_config", {}).get("nombre", "mrn A-01 Receptora"),
+        "red_nombre": roles_skills.get("red_config", {}).get("nombre", "MRN A-02 Receptora"),
+        "arquitectura": "MRN A-02",
+        "arquitectura_nota": "Topología A-01 (9 nodos, 4 + 21 conexiones, 2 receptores) con gradiente en las 25 puertas (corrección A-02).",
+        "precision_entrenamiento": result["history"][-1]["precision"] if result["history"] else None,
         "skills_map": skills_map,
         "roles_map": roles_map,
         "output_type": "logits",
         "vector_system": {
             "skill_space_dim": num_skills, "num_roles": num_roles,
             "onnx_sha256": hashlib.sha256(onnx_bytes).hexdigest(),
-            "topologia": "mrn_a01", "comportamiento_a_fixed": a_fixed,
+            "topologia": "mrn_a02", "comportamiento_a_fixed": a_fixed,
             "comportamiento_a_nota": "W_a se evalúa en el a medio de los roles entrenados; el modelo servido solo recibe skills.",
         },
     }

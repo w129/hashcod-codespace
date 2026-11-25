@@ -60,7 +60,7 @@ class FakeStore:
         with self.lock:
             return deepcopy(self.pairs.get(owner))
 
-    def publish(self, owner, bundle):
+    def publish(self, owner, bundle, origin="subida", source_model=None):
         with self.lock:
             self.pairs[owner] = {"version": bundle.version, "model": bundle.model_bytes, "metadata": json.loads(bundle.metadata_json), "updated_at": datetime.now(timezone.utc)}
             self.published += 1

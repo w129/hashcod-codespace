@@ -196,7 +196,7 @@ if ($bootstrapSyncPath === '/api/hashcod-cloud') {
     exit;
 }
 // Only entrance proofs and runtime security configuration may precede selection.
-$periodBootstrapRoute = in_array($bootstrapSyncPath, ['/api/code-access', '/api/mldsa-access', '/api/pqc-actions', '/api/admin-device/status', '/api/admin-device/key-challenge', '/api/admin-device/key', '/api/admin-device/passkey-challenge', '/api/admin-device/passkey', '/api/admin-device/passkey-register-options', '/api/admin-device/passkey-register', '/api/admin-device/passkeys', '/api/admin-device/passkey-remove', '/api/admin-device/action-challenge', '/api/admin-device/action', '/api/admin-device/audit', '/api/admin/user-stats', '/api/admin/accounts', '/api/admin/account-delete', '/api/admin/search', '/api/admin/search-answer', '/api/admin/dokploy', '/api/public/overview', '/api/admin/sessions', '/api/admin/pro-grant', '/api/admin/pro-revoke', '/api/admin/addon-grant', '/api/admin/addon-revoke', '/api/admin/ai-requests', '/api/admin/ai-request-decide', '/api/admin/uploaded-files', '/api/admin/uploaded-file', '/api/admin/factory-gate', '/api/admin/opencriptg-gate', '/api/admin/inbox-send', '/api/admin/dgii-listado', '/api/inbox', '/api/hashcod-tokenization', '/hashcod-tokenization.php', '/api/nodes', '/api/nodes/agent', '/api/nodes/report', '/api/admin/nodes', '/api/admin/node', '/api/admin/node-reports', '/api/admin/node-report', '/api/ai-access', '/api/ai-access/request', '/api/ai-access/status', '/api/cloudflare/turnstile/config', '/api/hashcod-builder-review', '/api/twindesk'], true)   // the builder's review link is its own credential: no platform period; twindesk checks auth itself (signed-in account for issue/status, the pairing code/device token for the Android app's claim/signal, which has no Hashcod cookies at all)
+$periodBootstrapRoute = in_array($bootstrapSyncPath, ['/api/code-access', '/api/mldsa-access', '/api/pqc-actions', '/api/admin-device/status', '/api/admin-device/key-challenge', '/api/admin-device/key', '/api/admin-device/passkey-challenge', '/api/admin-device/passkey', '/api/admin-device/passkey-register-options', '/api/admin-device/passkey-register', '/api/admin-device/passkeys', '/api/admin-device/passkey-remove', '/api/admin-device/action-challenge', '/api/admin-device/action', '/api/admin-device/audit', '/api/admin/user-stats', '/api/admin/accounts', '/api/admin/account-delete', '/api/admin/search', '/api/admin/search-answer', '/api/admin/dokploy', '/api/public/overview', '/api/admin/sessions', '/api/admin/pro-grant', '/api/admin/pro-revoke', '/api/admin/addon-grant', '/api/admin/addon-revoke', '/api/admin/ai-requests', '/api/admin/ai-request-decide', '/api/admin/uploaded-files', '/api/admin/uploaded-file', '/api/admin/factory-gate', '/api/admin/opencriptg-gate', '/api/admin/inbox-send', '/api/admin/dgii-listado', '/api/admin/minired', '/api/inbox', '/api/hashcod-tokenization', '/hashcod-tokenization.php', '/api/nodes', '/api/nodes/agent', '/api/nodes/report', '/api/admin/nodes', '/api/admin/node', '/api/admin/node-reports', '/api/admin/node-report', '/api/ai-access', '/api/ai-access/request', '/api/ai-access/status', '/api/cloudflare/turnstile/config', '/api/hashcod-builder-review', '/api/twindesk'], true)   // the builder's review link is its own credential: no platform period; twindesk checks auth itself (signed-in account for issue/status, the pairing code/device token for the Android app's claim/signal, which has no Hashcod cookies at all)
     // Public verification of printed constancias (QR / hcod verify) must work for anyone, without a platform period.
     || preg_match('~^/api/constancia/public/HC-\d{4}-\d{6}(?:\.cod)?$~', $bootstrapSyncPath) === 1
     || $bootstrapSyncPath === '/api/constancia/ledger-head'   // public ledger anchor: anyone can verify it without this server
@@ -613,6 +613,58 @@ if (in_array($uri, ['/api/admin/accounts', '/api/admin/account-delete'], true)) 
 // Buzón (docs/INBOX.md): cualquier herramienta de OpencriptG (dentro del panel) envía un resultado a UNA cuenta, sin tamaño máximo:
 // {action: begin, id, email, item} → {action: chunk, upload, n, data} (trozos de 4 MB en orden) → {action: finish, upload}.
 // adminRequire() arriba ya exige el administrador; además, misma página de origen, y al comenzar la cuenta debe existir con ese correo.
+// Admin › MRN: registro de todas las mini redes neuronales creadas, con su cuenta, y asignación a cualquier cuenta
+// (servicio privado minired-runtime: /internal/minired/admin/*; docs/MINIRED_ADMIN.md).
+if ($uri === '/api/admin/minired') {
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store, private');
+    require_once __DIR__ . '/minired-client-auth.php';
+    require_once __DIR__ . '/minired-api.php';
+    require_once __DIR__ . '/admin-accounts-lib.php';
+    if (!function_exists('adminAuditAppend')) require_once __DIR__ . '/admin-passkey-lib.php';
+    $adminOwner = '00000000-0000-0000-0000-000000000000';
+    $emails = static function (): array {
+        $list = adminAccountsList();
+        return $list['ok'] ? array_column($list['accounts'], 'email', 'id') : [];
+    };
+    $fail = static function (array $r) { adminJson(in_array($r['status'] ?? 0, [404, 409, 422], true) ? $r['status'] : 503,
+        ['ok' => false, 'error' => (string)($r['data']['error'] ?? 'El servicio de mini redes no está disponible ahora.')]); };
+    $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+    if ($method === 'GET') {
+        if (isset($_GET['id'])) {
+            if (!miniredUid((string)$_GET['id'])) adminJson(400, ['ok' => false, 'error' => 'MRN no válida.']);
+            $r = miniredPrivateProxy('admin/model', ['id' => (string)$_GET['id']], $adminOwner);
+            if (($r['status'] ?? 0) !== 200 || empty($r['data']['ok'])) $fail($r);
+            $out = $r['data']; $out['email'] = $emails()[$out['owner_id']] ?? '';
+            adminJson(200, $out);
+        }
+        $query = ['limit' => 50];
+        if (isset($_GET['owner']) && miniredUid((string)$_GET['owner'])) $query['owner'] = (string)$_GET['owner'];
+        if (isset($_GET['before']) && preg_match('/^[0-9T:.+\- ]{10,40}$/D', (string)$_GET['before'])) $query['before'] = (string)$_GET['before'];
+        $r = miniredPrivateProxy('admin/models', $query, $adminOwner);
+        if (($r['status'] ?? 0) !== 200 || empty($r['data']['ok'])) $fail($r);
+        $map = $emails();
+        foreach ($r['data']['models'] as &$m) { $m['email'] = $map[$m['owner_id']] ?? ''; }
+        unset($m);
+        adminJson(200, $r['data']);
+    }
+    if ($method !== 'POST') adminJson(405, ['ok' => false, 'error' => 'Método no permitido.']);
+    if (!function_exists('mldsaOriginAllowed')) require_once __DIR__ . '/mldsa-access.php';
+    if (!mldsaOriginAllowed() || in_array(strtolower((string)($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '')), ['same-site', 'cross-site'], true)) adminJson(403, ['ok' => false, 'error' => 'Same-origin request required.']);
+    $raw = file_get_contents('php://input', false, null, 0, 8193);
+    $in = is_string($raw) && strlen($raw) <= 8192 ? json_decode($raw, true) : null;
+    if (!is_array($in) || ($in['action'] ?? '') !== 'assign' || !miniredUid((string)($in['id'] ?? '')) || !is_string($in['owner'] ?? null) || !is_string($in['email'] ?? null)) {
+        adminJson(400, ['ok' => false, 'error' => 'Solicitud no válida.']);
+    }
+    adminRequireAction('minired-assign', $in['owner']);
+    $account = adminAccountsLoad($in['owner'], $in['email']);   // la cuenta existe y su correo coincide con el elegido
+    if ($account['status'] !== 200) adminJson($account['status'], ['ok' => false, 'error' => $account['error']]);
+    $r = miniredPrivateProxy('admin/assign', ['id' => $in['id'], 'owner' => $in['owner']], $adminOwner);
+    if (($r['status'] ?? 0) !== 200 || empty($r['data']['ok'])) $fail($r);
+    adminAuditAppend('minired-assign', ['model' => $in['id'], 'owner' => $in['owner']]);
+    adminJson(200, ['ok' => true, 'version' => $r['data']['version'] ?? null, 'roles' => $r['data']['roles'] ?? [], 'email' => $in['email']]);
+}
+
 // Listado oficial de contribuyentes de la DGII para verificar cédulas del Pro sin enviarlas a terceros (dgii-registry-lib.php).
 if ($uri === '/api/admin/dgii-listado') {
     header('Content-Type: application/json; charset=utf-8');

@@ -224,6 +224,10 @@ function dbMoveMinired(string $from, string $to, bool $dry, bool $verify, callab
     $say('mini red: origen ' . $label($from) . ' → destino ' . $label($to));
     $tables = ['active_pairs', 'predictions', 'observaciones_aprendizaje'];   // predictions before the learning rows that point at them
     if ($src->query("SELECT to_regnamespace('hashcod_minired')")->fetchColumn() === null) { $say('el origen no tiene datos de la mini red: nada que mover.'); return; }
+    // Registro de todas las MRN (Admin › MRN): viaja con su historial completo. Un origen anterior al registro no tiene la
+    // tabla; entonces sus MRN activas se registran en el destino al terminar (ver el final de la copia).
+    $history = $src->query("SELECT to_regclass('hashcod_minired.models')")->fetchColumn() !== null;
+    if ($history) $tables[] = 'models';
     $counts = [];
     foreach ($tables as $t) $counts[$t] = (int)$src->query("SELECT COUNT(*) FROM hashcod_minired.$t")->fetchColumn();
     $marker = $dst->query("SELECT obj_description(to_regnamespace('hashcod_minired'), 'pg_namespace')")->fetchColumn();
@@ -287,15 +291,22 @@ function dbMoveMinired(string $from, string $to, bool $dry, bool $verify, callab
             $n = (int)$dst->query("SELECT COUNT(*) FROM hashcod_minired.$t")->fetchColumn();
             if ($n !== $counts[$t]) throw new RuntimeException("$t tiene $n filas en el destino y {$counts[$t]} en el origen");
         }
-        // the models, byte for byte
+        // the models, byte for byte (active ones and, when it exists, the whole Admin › MRN history)
         $sum = fn(PDO $p) => (string)$p->query("SELECT COALESCE(md5(string_agg(md5(model), ',' ORDER BY owner_id)), '') FROM hashcod_minired.active_pairs")->fetchColumn();
         if ($sum($dst) !== $sum($src)) throw new RuntimeException('los modelos no son idénticos en el destino');
+        if ($history) {
+            $all = fn(PDO $p) => (string)$p->query("SELECT COALESCE(md5(string_agg(id::text || md5(model) || origen || owner_id::text, ',' ORDER BY id)), '') FROM hashcod_minired.models")->fetchColumn();
+            if ($all($dst) !== $all($src)) throw new RuntimeException('el historial de MRN no es idéntico en el destino');
+        } else {
+            $dst->exec((string)file_get_contents(__DIR__ . '/../minired-runtime/schema.sql'));   // registra las MRN activas copiadas
+        }
         $dst->exec("COMMENT ON SCHEMA hashcod_minired IS " . $dst->quote('moved_from ' . $label($from) . ' · ' . gmdate('Y-m-d H:i:s') . ' UTC · counts=' . json_encode($counts)));
         $dst->commit();
     } catch (Throwable $e) {
         if ($dst->inTransaction()) $dst->rollBack();
         $fail($e->getMessage() . ' (el destino quedó como estaba)');
     }
-    $say('MINI RED MOVIDA: ' . array_sum($counts) . ' filas copiadas y verificadas, modelos idénticos byte a byte. El origen no se tocó.');
+    $say('MINI RED MOVIDA: ' . array_sum($counts) . ' filas copiadas y verificadas, modelos idénticos byte a byte'
+        . ($history ? ', historial de MRN incluido (' . $counts['models'] . ')' : ', MRN activas registradas en el historial') . '. El origen no se tocó.');
 }
 

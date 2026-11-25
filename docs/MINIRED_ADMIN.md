@@ -15,6 +15,11 @@ Registro de **todas** las mini redes neuronales creadas en la plataforma, cada u
   registrada como «Asignada» y su MRN anterior sigue en el registro. Comprueba que la cuenta existe y que su correo
   coincide, pide la prueba de acción del administrador (`minired-assign`) y se anota en el registro de actividad.
 
+**Traslado de la base** (`php scripts/db-move.php --minired --from-env`, de `HASHCOD_MINIRED_DB_MOVE_FROM` a
+`HASHCOD_MINIRED_DATABASE_URL`): el historial completo de `hashcod_minired.models` viaja con el resto y se verifica fila a
+fila y byte a byte. Si el origen es anterior al registro (sin esa tabla), sus MRN activas quedan registradas en el destino
+como «Anterior al registro». Repetir el traslado no hace nada; `--verify` avisa si la base vieja recibió filas después.
+
 ## MRN A-02 (entrenamiento en el servidor)
 `minired-runtime/mrn_a01.py` entrena ahora la variante **A-02**: misma topología A-01 (9 nodos, 4 + 21 conexiones,
 2 receptores, 16 unidades ocultas) y mismo ONNX compatible con el validador, pero con gradiente en las 25 puertas.

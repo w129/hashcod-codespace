@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AFFILIATE_PARTNERS, checkoutOrder, formatCedula, formatUsd, SEPARATE_EXTRAS, partnerDiscount, PLAN_PRICES, RAAS_RATE } from './checkout-data';
+import { AFFILIATE_PARTNERS, cedulaChecksumOk, checkoutOrder, formatCedula, formatUsd, SEPARATE_EXTRAS, partnerDiscount, PLAN_PRICES, RAAS_RATE } from './checkout-data';
 import JupyterIcon from './JupyterIcon';
 import WordcraftIcon from './WordcraftIcon';
 import PsotIcon from './PsotIcon';
@@ -59,6 +59,8 @@ export default function EntryCheckout({ onEnter, reference = '', busy = false, e
   const [plan, setPlan] = useState('monthly'), [rd, setRd] = useState(true);
   const [cedula, setCedula] = useState(''), [fiscal, setFiscal] = useState(false), [partners, setPartners] = useState({});
   const [raas, setRaas] = useState(null);
+  // Verificación de la cédula dominicana en el servidor (dígito verificador + registro de la DGII, /api/pro/cedula).
+  const [check, setCheck] = useState({ state: 'idle' });
   const yearly = plan === 'yearly', isRaas = plan === 'raas';
   const root = useRef(null), back = useRef(null), identity = useRef(null);
   useEffect(() => {
@@ -69,7 +71,31 @@ export default function EntryCheckout({ onEnter, reference = '', busy = false, e
     const poll = setInterval(read, 30000);
     return () => { live = false; clearInterval(poll); };
   }, []);
-  const order = checkoutOrder({ yearly, raas: isRaas ? (raas || { month: '', rate: RAAS_RATE, items: [], totalClicks: 0, totalUsd: 0 }) : null, rd, cedula, fiscal, reference, partners });
+  const cedulaDigits = cedula.replace(/\D/g, '');
+  useEffect(() => {
+    if (!rd || cedulaDigits.length !== 11) { setCheck({ state: 'idle' }); return; }
+    const abort = new AbortController();
+    setCheck({ state: 'checking', cedula });
+    const timer = setTimeout(() => {
+      fetch('/api/pro/cedula', { method: 'POST', credentials: 'same-origin', cache: 'no-store', signal: abort.signal,
+        headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }, body: JSON.stringify({ cedula: cedulaDigits }) })
+        .then(async r => { const d = await r.json().catch(() => null); if (!r.ok || !d?.ok) throw new Error(d?.error || 'No se pudo verificar ahora.'); return d; })
+        .then(d => setCheck({ state: 'done', result: d }))
+        .catch(e => { if (!abort.signal.aborted) setCheck({ state: 'error', error: e.message }); });
+    }, 350);
+    return () => { clearTimeout(timer); abort.abort(); };
+  }, [rd, cedulaDigits]);
+  const verification = check.state === 'done' ? check.result : null;
+  const order = checkoutOrder({ yearly, raas: isRaas ? (raas || { month: '', rate: RAAS_RATE, items: [], totalClicks: 0, totalUsd: 0 }) : null, rd, cedula, fiscal, reference, partners, verification });
+  const localOk = cedulaChecksumOk(cedulaDigits);
+  const cedulaStatus = !rd || cedulaDigits.length !== 11 ? null
+    : check.state === 'checking' ? { tone: 'info', text: 'Verificando cédula en la DGII…' }
+    : check.state === 'error' ? (localOk ? { tone: 'ok', text: `Cédula dominicana válida (dígito verificador correcto). ${check.error}` } : { tone: 'bad', text: 'El dígito verificador no corresponde a una cédula dominicana. Revisa el número.' })
+    : verification?.dgii?.status === 'found' ? { tone: 'ok', text: `Cédula dominicana verificada en la DGII: ${verification.dgii.name || 'contribuyente inscrito'}${verification.dgii.state ? ` · ${verification.dgii.state.toLowerCase()}` : ''}` }
+    : verification?.valid && verification?.dgii?.status === 'not_found' ? { tone: 'ok', text: 'Cédula dominicana válida. No está inscrita como contribuyente en la DGII; puedes pagar igual.' }
+    : verification?.valid ? { tone: 'ok', text: 'Cédula dominicana válida (dígito verificador correcto). La DGII no respondió ahora.' }
+    : verification ? { tone: 'bad', text: 'Este número no es una cédula dominicana válida: el dígito verificador no coincide y no figura en la DGII.' }
+    : null;
   const setPartner = (key, value) => setPartners(ps => ({ ...ps, [key]: value }));
   const discounted = !isRaas && Object.keys(order.partners).length > 0;
   useLayoutEffect(() => {
@@ -150,7 +176,8 @@ export default function EntryCheckout({ onEnter, reference = '', busy = false, e
         <h1 id="hco-title">Pagar por WhatsApp</h1>
         <div className="hco-field"><label htmlFor="hco-cedula">Número de cédula</label>
           <input ref={identity} id="hco-cedula" inputMode="numeric" autoComplete="off" maxLength={13} placeholder="000-0000000-0" value={cedula} aria-describedby="hco-cedula-hint" aria-invalid={rd && cedula.length > 0 && !order.valid} onChange={e => setCedula(formatCedula(e.target.value))} />
-          <small id="hco-cedula-hint">{rd ? order.valid ? 'Formato completo: 11 dígitos. No verifica tu identidad.' : 'Requerida para facturar en RD: 11 dígitos.' : 'No se requiere para otro país; no se incluye en el mensaje.'}</small>
+          {cedulaStatus ? <p id="hco-cedula-hint" className="hco-cedula-status" data-tone={cedulaStatus.tone} role="status" aria-live="polite">{cedulaStatus.tone === 'info' ? <span className="hco-cedula-spin" aria-hidden="true" /> : <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{cedulaStatus.tone === 'ok' ? <><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></> : <><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></>}</svg>}<span>{cedulaStatus.text}</span></p>
+            : <small id="hco-cedula-hint">{rd ? 'Requerida para facturar en RD: 11 dígitos. Se verifica con la DGII.' : 'No se requiere para otro país; no se incluye en el mensaje.'}</small>}
         </div>
         <div className="hco-field" role="group" aria-label="País de facturación"><span>País de facturación</span><div className="hco-choice">
           <button type="button" aria-pressed={rd} onClick={() => setRd(true)}><DominicanFlag />República Dominicana</button>
@@ -172,7 +199,7 @@ export default function EntryCheckout({ onEnter, reference = '', busy = false, e
         <p className="hco-free-note">El acceso gratuito permite explorar la presentación y los planes. Toolbook, herramientas, nube y PSOT requieren un código de pago válido.</p>
         {error && <p className="hco-error" role="alert">{error}</p>}
         <p className="hco-knowledge">¿No tienes dinero para pagar? ¡Paga con tu conocimiento en el área de software!</p>
-        <p className="hco-privacy">La cédula se pide para la coordinación de facturación y solo se incluye en el mensaje de WhatsApp si seleccionas República Dominicana. No se guarda en la plataforma. No pedimos datos de tarjeta y nunca compartas contraseñas por WhatsApp.</p>
+        <p className="hco-privacy">La cédula se pide para la coordinación de facturación y solo se incluye en el mensaje de WhatsApp si seleccionas República Dominicana. Para verificarla, nuestro servidor la consulta en el registro público de contribuyentes de la DGII a través del servicio de MegaPlus (rnc.megaplus.com.do); no se guarda en la plataforma. No pedimos datos de tarjeta y nunca compartas contraseñas por WhatsApp.</p>
         <a className="hco-policy" href="/privacy" target="_blank" rel="noopener noreferrer">Use and Privacy Policy</a>
         <div className="hco-domain"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>hashcodcodespace.dev</div>
         <div className="hco-business"><span>RNC: <strong>402-0936929-3</strong></span><span>Registro Mercantil: <strong>3323LV-PF</strong></span></div>

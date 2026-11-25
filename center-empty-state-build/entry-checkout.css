@@ -185,3 +185,12 @@ body.hco-open { overflow: hidden !important; }
 
 
 .hco-price-note { margin: -8px 0 0; padding: 12px 14px; border-left: 3px solid #141413; border-radius: 0 10px 10px 0; background: #f1f5f9; color: #334155; font-size: 13px; line-height: 1.55; }
+/* Verificación de la cédula dominicana (dígito verificador + DGII): estado en línea bajo el campo. */
+.hco-cedula-status { display: flex; align-items: flex-start; gap: 8px; margin: 0; padding: 9px 11px; border-radius: 10px; font-size: 12.5px; line-height: 1.45; border: 1px solid #e2e8f0; background: #f8fafc; color: #334155; }
+.hco-cedula-status svg, .hco-cedula-spin { flex: none; margin-top: 1px; }
+.hco-cedula-status[data-tone="ok"] { border-color: #bbe5d3; background: #f0faf5; color: #0b6b4f; }
+.hco-cedula-status[data-tone="bad"] { border-color: #f3c7cd; background: #fff5f6; color: #a51c30; }
+.hco-cedula-spin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #cbd5e1; border-top-color: #334155; animation: hco-cedula-spin .8s linear infinite; }
+@keyframes hco-cedula-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .hco-cedula-spin { animation: none; } }
+

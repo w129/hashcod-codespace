@@ -1,3 +1,21 @@
+// Dígito verificador de la cédula de la JCE: Luhn sobre los 10 primeros dígitos (pesos 1, 2, 1, 2…). El servidor lo
+// vuelve a comprobar y además consulta la DGII (cedula-verify-lib.php); aquí sirve para avisar al instante.
+export function cedulaChecksumOk(value) {
+  const d = String(value).replace(/\D/g, '');
+  if (d.length !== 11 || /^0+$/.test(d)) return false;
+  let sum = 0;
+  for (let i = 0; i < 10; i++) { const n = Number(d[i]) * (i % 2 ? 2 : 1); sum += n > 9 ? n - 9 : n; }
+  return (10 - sum % 10) % 10 === Number(d[10]);
+}
+
+// Línea del pedido con el resultado de la verificación del servidor (dígito verificador + registro de la DGII).
+function verificationLine(v) {
+  if (!v?.valid) return [];
+  if (v.dgii?.status === 'found') return [`Verificación: cédula inscrita en la DGII${v.dgii.state ? ` (${v.dgii.state})` : ''}`];
+  if (v.dgii?.status === 'not_found') return ['Verificación: cédula válida, no inscrita como contribuyente en la DGII'];
+  return ['Verificación: dígito verificador correcto'];
+}
+
 export function formatCedula(value) {
   const d = String(value).replace(/\D/g, '').slice(0, 11);
   return d.length > 10 ? `${d.slice(0, 3)}-${d.slice(3, 10)}-${d.slice(10)}`
@@ -75,14 +93,17 @@ function partnerLine(partner, value) {
  * @param raas {Object|null} the server's current-month RaaS summary ({month, rate, items, totalClicks, totalUsd}) when the RaaS tab is
  *   selected, or null otherwise. RaaS is usage billing, not a subscription: affiliate discounts don't apply to it.
  */
-export function checkoutOrder({ yearly = false, raas = null, rd = true, cedula = '', fiscal = false, reference = '', partners = {} } = {}) {
+export function checkoutOrder({ yearly = false, raas = null, rd = true, cedula = '', fiscal = false, reference = '', partners = {}, verification = null } = {}) {
   const identity = formatCedula(cedula);
   const plan = raas ? raas.totalUsd : (yearly ? PLAN_PRICES.yearly : PLAN_PRICES.monthly);
   const active = raas ? [] : AFFILIATE_PARTNERS.filter(p => partners[p.key] && partnerDiscount(p, partners[p.key]) > 0);
   const discountRate = active.reduce((sum, p) => sum + partnerDiscount(p, partners[p.key]), 0);
   const total = discountRate > 0 ? Math.round(plan * (1 - discountRate) * 100) / 100 : plan;
   const planAmount = formatUsd(plan, 2), amount = formatUsd(total, 2);
-  const identityOk = !rd || identity.replace(/\D/g, '').length === 11;
+  const digits = identity.replace(/\D/g, '');
+  // Válida si cumple el dígito verificador o si la DGII la tiene inscrita (cédulas antiguas que no lo cumplen).
+  const verified = verification && verification.cedula === identity ? verification : null;
+  const identityOk = !rd || (digits.length === 11 && (cedulaChecksumOk(digits) || verified?.valid === true));
   const valid = raas ? identityOk && raas.totalClicks > 0 : identityOk;
   const message = raas ? [
     'Hola, quiero pagar mi consumo de Hashcod RaaS (pago por uso).',
@@ -92,7 +113,7 @@ export function checkoutOrder({ yearly = false, raas = null, rd = true, cedula =
     `Total de acciones: ${raas.totalClicks}`,
     `Total: ${amount}`,
     `País de facturación: ${rd ? 'República Dominicana' : 'Otro país'}`,
-    ...(rd && identity ? [`Cédula: ${identity}`] : []),
+    ...(rd && identity ? [`Cédula: ${identity}`, ...verificationLine(verified)] : []),
     `Comprobante fiscal: ${fiscal ? 'Sí' : 'No'}`,
     ...(reference ? [`Referencia de activación: ${reference}`] : []),
   ].join('\n') : [
@@ -105,7 +126,7 @@ export function checkoutOrder({ yearly = false, raas = null, rd = true, cedula =
     ...active.map(p => partnerLine(p, partners[p.key])),
     `Total: ${amount}`,
     `País de facturación: ${rd ? 'República Dominicana' : 'Otro país'}`,
-    ...(rd && identity ? [`Cédula: ${identity}`] : []),
+    ...(rd && identity ? [`Cédula: ${identity}`, ...verificationLine(verified)] : []),
     `Comprobante fiscal: ${fiscal ? 'Sí' : 'No'}`,
     ...(reference ? [`Referencia de activación: ${reference}`] : []),
   ].join('\n');

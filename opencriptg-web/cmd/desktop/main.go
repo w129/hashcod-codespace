@@ -2,6 +2,7 @@ package main
 
 import (
 	"os/signal"
+	"regexp"
 	"sync"
 	"syscall"
 
@@ -40,6 +41,9 @@ type api struct {
 	idx     *dbIndex  // índice del buscador
 	idxOnce sync.Once
 }
+
+// archivos de WordCraft con su huella en el nombre (no cambian nunca con ese nombre)
+var craftHashed = regexp.MustCompile(`^/wordcraft/[^/]*-[0-9a-f]{16}(_bg)?\.(js|wasm|ico)$`)
 
 func jsonOut(w http.ResponseWriter, status int, v any) {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
@@ -188,6 +192,9 @@ func (a *api) serve() http.Handler {
 		}
 		if r.URL.Path != "/" && r.URL.Path != "/index.html" {
 			switch {
+			case craftHashed.MatchString(r.URL.Path):
+				// WordCraft lleva la huella en el nombre de cada archivo (wordcraft-web-<hash>_bg.wasm…): se descarga una sola vez
+				w.Header().Set("Cache-Control", map[bool]string{true: "private", false: "public"}[webEnabled()]+", max-age=31536000, immutable")
 			case webEnabled() && assetVersion != "" && r.URL.Query().Get("v") == assetVersion:
 				// scripts y estilos de index.html con su huella: no cambian nunca con esa URL (privado: van tras la puerta del panel)
 				w.Header().Set("Cache-Control", "private, max-age=31536000, immutable")

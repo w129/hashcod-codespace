@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Renders a Hashcod asset constancia (A4, 2 pages) and embeds the .cod package.
+"""Renders a Hashcod asset constancia (A4, 2 pages, plus a third with the certificate codes when it has any) and embeds the .cod package.
 
 Reads one JSON request on stdin, writes the PDF to stdout. No network, no secrets.
 The PDF follows the PDF/A-3b structure: every font embedded, sRGB output intent, XMP identification and the
@@ -16,6 +16,7 @@ from pypdf import PdfReader, PdfWriter
 from pypdf.generic import (ArrayObject, DecodedStreamObject, DictionaryObject, NameObject, NumberObject,
                            TextStringObject, create_string_object)
 from reportlab.graphics.barcode import qrencoder
+from reportlab.graphics.barcode.code128 import Code128
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.pdfmetrics import stringWidth
@@ -131,7 +132,7 @@ def card(c, x, y_top, w, h):
 
 
 def page_one(c, req):
-    frame(c, 1, 2, req)
+    frame(c, 1, req["_pages"], req)
     c.setFillColorRGB(*INK)
     c.setFont("Serif-Bold", 7.5)
     c.drawRightString(W - 56, H - 62, "NÚMERO DE CONSTANCIA")
@@ -196,7 +197,7 @@ def page_one(c, req):
 
 
 def page_two(c, req):
-    frame(c, 2, 2, req)
+    frame(c, 2, req["_pages"], req)
     c.setFont("Serif-Bold", 17); c.setFillColorRGB(*INK)
     c.drawString(222, H - 78, "Anexo técnico de verificación")
     fields = [("Número de constancia", req["number"], True), ("DID del emisor", req["issuerDid"], True), ("ID de la llave firmante", req["keyVm"], True),
@@ -249,6 +250,87 @@ def page_two(c, req):
     text_block(c, 164, 140, ("Este PDF lleva incrustados el paquete .cod (credencial firmada, token RFC 3161, anclajes y manifiesto)"
                + (" y la credencial de contenido (origen digital y procedencia de IA, firmada)" if req.get("contentCredentialB64") else "")
                + ": quien reciba solo el PDF conserva toda la prueba. Escanea el QR o ejecuta el comando para verificarla."), "Sans", 7, 250, 9.5, MUTED)
+
+
+CODE_KINDS = {"qr": "Código QR", "barcode": "Código de barras · Code 128", "text": "Código de texto"}
+
+
+def draw_code128(c, value, x, y, width, height):
+    """Code 128 drawn bar by bar (no human-readable text from reportlab: it would use a non-embedded font)."""
+    probe = Code128(value, barHeight=height, barWidth=1, humanReadable=False, quiet=False)
+    bar = min(1.6, width / probe.width)
+    code = Code128(value, barHeight=height, barWidth=bar, humanReadable=False, quiet=False)
+    c.saveState()
+    c.setFillColorRGB(0, 0, 0)
+    code.drawOn(c, x + (width - code.width) / 2, y)
+    c.restoreState()
+
+
+def page_codes(c, req):
+    """Codes chosen in OpencriptG › PSOT (signed in credentialSubject.codes), in their order. A QR or a text code takes half a row
+    (two side by side); a Code 128 takes the whole row, so even a long value keeps bars wide enough to scan."""
+    frame(c, 3, req["_pages"], req)
+    c.setFont("Serif-Bold", 17); c.setFillColorRGB(*INK)
+    c.drawString(222, H - 78, "Códigos del certificado")
+    text_block(c, 62, H - 132, "Estos códigos forman parte de la credencial firmada de la constancia " + req["number"] + ": "
+               "cualquier cambio rompe la firma. Pueden comprobarse en la verificación en línea.", "Serif", 9, W - 124, 12, MUTED)
+    codes = req["codes"][:6]
+    rows, i = [], 0
+    while i < len(codes):
+        if codes[i].get("kind") == "barcode": rows.append([i]); i += 1
+        elif i + 1 < len(codes) and codes[i + 1].get("kind") != "barcode": rows.append([i, i + 1]); i += 2
+        else: rows.append([i]); i += 1
+    gap, top, floor = 14, H - 166, 92
+    want = [118 if codes[r[0]].get("kind") == "barcode" else 196 for r in rows]
+    scale = min(1, (top - floor - gap * (len(rows) - 1)) / sum(want))
+    full = W - 116
+    y_top = top
+    for r, base in zip(rows, want):
+        ch = base * scale
+        cw = full if len(r) == 1 and codes[r[0]].get("kind") == "barcode" else (full - gap) / 2
+        for slot, idx in enumerate(r):
+            draw_code_card(c, codes[idx], idx, len(codes), 58 + slot * (cw + gap), y_top, cw, ch)
+        y_top -= ch + gap
+
+
+def draw_code_card(c, code, i, total, x, y_top, cw, ch):
+    card(c, x, y_top, cw, ch)
+    kind, value = code.get("kind"), str(code.get("value", ""))
+    c.setFont("Serif-Bold", 7); c.setFillColorRGB(*MUTED)
+    c.drawString(x + 14, y_top - 18, CODE_KINDS.get(kind, kind).upper())
+    c.setFont("Mono", 7); c.drawRightString(x + cw - 14, y_top - 18, f"{i + 1}/{total}")
+    label = code.get("label") or ""
+    c.setFont("Serif-Bold", 10); c.setFillColorRGB(*INK)
+    if label:
+        c.drawString(x + 14, y_top - 33, wrap(label, "Serif-Bold", 10, cw - 28)[0])
+    body_top = y_top - (44 if label else 30)
+    inner_w, bottom = cw - 28, y_top - ch + 12
+    if kind == "qr":
+        size = max(40, min(body_top - bottom - 24, inner_w * .62))
+        draw_qr(c, value, x + (cw - size) / 2, body_top - size, size)
+        lines = wrap(" · ".join(x.strip() for x in value.split("\n") if x.strip()), "Mono", 6.4, inner_w)
+        if len(lines) > 2: lines = lines[:2]; lines[1] = lines[1][:-1] + "…"
+        yy = body_top - size - 9
+        c.setFont("Mono", 6.4); c.setFillColorRGB(*MUTED)
+        for line in lines: c.drawCentredString(x + cw / 2, yy, line); yy -= 8
+    elif kind == "barcode":
+        bh = max(24, min(56, body_top - bottom - 22))
+        draw_code128(c, value, x + 14, body_top - 4 - bh, inner_w, bh)
+        c.setFont("Mono-Bold", 9); c.setFillColorRGB(*INK)
+        c.drawCentredString(x + cw / 2, body_top - bh - 18, wrap(value, "Mono-Bold", 9, inner_w)[0])
+    else:
+        lines = []
+        for part in value.split("\n"): lines.extend(wrap(part, "Mono", 7.6, inner_w - 16))
+        room = max(1, int((body_top - bottom - 20) / 10))
+        if len(lines) > room: lines = lines[:room]; lines[-1] = lines[-1][:-1] + "…"
+        box_h = max(46, len(lines) * 10 + 18)                 # el recuadro se ajusta al texto
+        c.saveState()
+        c.setFillColorRGB(.965, .965, .955); c.setStrokeColorRGB(*LINE); c.setLineWidth(.5)
+        c.roundRect(x + 14, body_top - 4 - box_h, inner_w, box_h, 6, stroke=1, fill=1)
+        c.restoreState()
+        c.setFont("Mono", 7.6); c.setFillColorRGB(*INK)
+        yy = body_top - 18
+        for line in lines: c.drawString(x + 22, yy, line); yy -= 10
 
 
 def finish(raw_pdf, req):
@@ -314,12 +396,17 @@ def finish(raw_pdf, req):
 
 def main():
     req = json.load(sys.stdin)
+    req["codes"] = [x for x in (req.get("codes") or []) if isinstance(x, dict) and x.get("value")]
+    req["_pages"] = 3 if req["codes"] else 2
     buffer = io.BytesIO()
     c = canvas.Canvas(buffer, pagesize=A4, initialFontName="Serif", invariant=1, pageCompression=1, lang="es-DO")
     page_one(c, req)
     c.showPage()
     page_two(c, req)
     c.showPage()
+    if req["codes"]:
+        page_codes(c, req)
+        c.showPage()
     c.save()
     sys.stdout.buffer.write(finish(buffer.getvalue(), req))
 

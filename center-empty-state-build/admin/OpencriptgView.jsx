@@ -14,7 +14,9 @@ export function OpencriptgIcon({ size = 20 }) {
 
 const SRC = '/admin/opencriptg/';
 
-export default function OpencriptgView() {
+// tool='psot': abre directamente la herramienta PSOT (emitir constancias con códigos), desde Negocio › Constancias.
+export default function OpencriptgView({ tool = '' }) {
+  const src = SRC + (tool ? `?tool=${encodeURIComponent(tool)}` : '');
   const [state, setState] = useState({ status: 'checking', error: '' });
   const [key, setKey] = useState(0);
   const frame = useRef(null);
@@ -34,12 +36,12 @@ export default function OpencriptgView() {
       <div className="hadm-ocg-title"><OpencriptgIcon size={18} /><strong>OpencriptG</strong><span>Laboratorio criptográfico · solo administradores</span></div>
       <div className="hadm-ocg-actions">
         <button type="button" className="hadm-ocg-btn" onClick={() => { setKey(k => k + 1); check(); }}>Recargar</button>
-        <a className="hadm-ocg-btn" href={SRC} target="_blank" rel="noopener">Abrir en pestaña nueva</a>
+        <a className="hadm-ocg-btn" href={src} target="_blank" rel="noopener">Abrir en pestaña nueva</a>
       </div>
     </header>
     <div className="hadm-ocg-body">
       {state.status === 'ready'
-        ? <iframe key={key} ref={frame} className="hadm-ocg-frame" src={SRC} title="OpencriptG" allow="clipboard-read; clipboard-write; microphone" />
+        ? <iframe key={key} ref={frame} className="hadm-ocg-frame" src={src} title="OpencriptG" allow="clipboard-read; clipboard-write; microphone" />
         : <div className="hadm-ocg-state" role={state.status === 'error' ? 'alert' : 'status'}>
             {state.status === 'checking' ? <><span className="hadm-ocg-spin" aria-hidden="true" />Conectando con OpencriptG…</> : <><p>{state.error}</p><button type="button" className="hadm-ocg-btn" onClick={check}>Reintentar</button></>}
           </div>}

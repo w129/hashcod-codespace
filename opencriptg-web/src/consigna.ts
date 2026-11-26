@@ -69,7 +69,7 @@ class ConsignaStudio extends ToolDialog {
   constructor(props: any) {
     super(props);
     let auto = false; try { auto = localStorage.getItem(CG_AUTO_KEY) === "1"; } catch { auto = false; }
-    this.state = { ...this.state, tab: "lab", reg: null, regErr: "", lab: null, hist: null, q: "", sel: null, busy: {}, prog: {}, bulk: null, auto, qr: null, qrFor: "" };
+    this.state = { ...this.state, tab: "lab", reg: null, regErr: "", lab: null, hist: null, q: "", sel: null, rowBusy: {}, prog: {}, bulk: null, auto, qr: null, qrFor: "", pick: false };
   }
   componentDidMount() { super.componentDidMount(); void this.load(); }
   componentWillUnmount() { super.componentWillUnmount(); this.alive = false; }
@@ -83,7 +83,7 @@ class ConsignaStudio extends ToolDialog {
   savedMap(): Map<string, any> { const m = new Map<string, any>(); for (const i of (this.state.reg?.items || [])) for (const src of [i.source, ...(i.also || [])]) if (src) m.set(src, i); return m; }
   // muestra un elemento guardado: su QR (motor QR de OpencriptG) y su enlace
   async show(item: any) {
-    this.setState({ sel: item, qr: null, qrFor: item.url });
+    this.setState({ sel: item, qr: null, qrFor: item.url, pick: false });
     try {
       const r = await api("/api/qr", "POST", { action: "make", payload: item.url, level: "Q" });
       if (this.alive && this.state.qrFor === item.url) this.setState({ qr: r.rows });
@@ -96,17 +96,17 @@ class ConsignaStudio extends ToolDialog {
   }
   async saveLab(f: any, quiet = false) {
     const key = cgLabKey(f.path, f.size);
-    this.setState((st: any) => ({ busy: { ...st.busy, [key]: true } }));
+    this.setState((st: any) => ({ rowBusy: { ...st.rowBusy, [key]: true } }));
     try { const res = await cgSaveLab(f, (d, t) => this.alive && this.setState((st: any) => ({ prog: { ...st.prog, [key]: Math.round(d / t * 100) } }))); await this.afterSave(res, quiet); }
     catch (e: any) { if (!quiet) this.toast("err", `${f.name}: ` + (e?.message || e)); throw e; }
-    finally { if (this.alive) this.setState((st: any) => { const b = { ...st.busy }; delete b[key]; const p = { ...st.prog }; delete p[key]; return { busy: b, prog: p }; }); }
+    finally { if (this.alive) this.setState((st: any) => { const b = { ...st.rowBusy }; delete b[key]; const p = { ...st.prog }; delete p[key]; return { rowBusy: b, prog: p }; }); }
   }
   async saveHist(x: any) {
     const key = cgHistKey(x.id);
-    this.setState((st: any) => ({ busy: { ...st.busy, [key]: true } }));
+    this.setState((st: any) => ({ rowBusy: { ...st.rowBusy, [key]: true } }));
     try { await this.afterSave(await cgSaveHist(x)); }
     catch (e: any) { this.toast("err", e?.message || "No se pudo guardar"); }
-    finally { if (this.alive) this.setState((st: any) => { const b = { ...st.busy }; delete b[key]; return { busy: b }; }); }
+    finally { if (this.alive) this.setState((st: any) => { const b = { ...st.rowBusy }; delete b[key]; return { rowBusy: b }; }); }
   }
   async saveAllNew() {
     const saved = this.savedMap();
@@ -126,10 +126,22 @@ class ConsignaStudio extends ToolDialog {
     this.setState({ auto: v });
     if (v) { this.toast("ok", "Lo nuevo del laboratorio se guardará solo cada 90 s"); void cgAutoTick(); }
   }
+  /** PNG del QR (motor QR de OpencriptG, verificado al leerlo de vuelta), en base64. */
+  async qrPng(it: any): Promise<string> { return (await api("/api/qr", "POST", { action: "verify", payload: it.url, level: "Q", theme: "claro", scale: 12 })).png; }
+  /** Avisos (Apprise): manda el QR en PNG y el enlace a los destinos elegidos. */
+  async sendQr(ids: string[]) {
+    const it = this.state.sel; if (!it) return;
+    try {
+      const r = await ntFetch({ action: "send-qr", code: it.code, png: await this.qrPng(it), ids });
+      const bad = (r.results || []).filter((x: any) => !x.ok);
+      if (!bad.length) { this.toast("ok", `QR enviado a ${r.sent} destino${r.sent === 1 ? "" : "s"}`); this.setState({ pick: false }); }
+      else this.toast("err", r.sent ? `Enviado a ${r.sent}; falló ${bad.map((x: any) => x.name).join(", ")}` : `${bad[0].name}: ${bad[0].error || "no se pudo enviar"}`);
+    } catch (e: any) { this.toast("err", e?.message || "No se pudo enviar el QR"); }
+  }
   async downloadQr() {
     const it = this.state.sel; if (!it) return;
     try {
-      const r = await api("/api/qr", "POST", { action: "verify", payload: it.url, level: "Q", theme: "claro", scale: 12 });
+      const r = { png: await this.qrPng(it) };
       const bin = atob(r.png); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
       const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([u], { type: "image/png" }));
       a.download = `QR ${it.name.replace(/\.[^.]+$/, "")} (${it.code}).png`; document.body.appendChild(a); a.click(); a.remove();
@@ -137,7 +149,7 @@ class ConsignaStudio extends ToolDialog {
     } catch (e: any) { this.toast("err", "No se pudo crear la imagen del QR: " + (e?.message || e)); }
   }
   row(key: string, title: string, sub: string, tag: string, savedItem: any, onSave: () => void, tooBig = false) {
-    const s = this.state; const busy = !!s.busy[key]; const pct = s.prog[key];
+    const s = this.state; const busy = !!s.rowBusy[key]; const pct = s.prog[key];
     return h("div", { key, className: "cg-row" + (savedItem ? " saved" : "") + (s.sel && savedItem && s.sel.code === savedItem.code ? " on" : "") },
       h("span", { className: "ob-ico" }, tag),
       h("button", { type: "button", className: "cg-row-t", disabled: !savedItem, onClick: () => savedItem && void this.show(savedItem), title: savedItem ? "Ver su QR" : title },
@@ -184,7 +196,9 @@ class ConsignaStudio extends ToolDialog {
       h("div", { className: "cg-acts" },
         h("button", { className: "vs-btn vs-primary", onClick: () => void this.copy(it.url, "Enlace copiado") }, ic("copy", "small-icon"), "Copiar enlace"),
         h("a", { className: "vs-btn", href: it.url, target: "_blank", rel: "noopener" }, ic("download", "small-icon"), "Descargar"),
-        h("button", { className: "vs-btn", onClick: () => void this.downloadQr() }, ic("scan", "small-icon"), "QR en PNG")),
+        h("button", { className: "vs-btn", onClick: () => void this.downloadQr() }, ic("scan", "small-icon"), "QR en PNG"),
+        h("button", { className: "vs-btn" + (s.pick ? " nt-on" : ""), "aria-expanded": s.pick, onClick: () => this.setState({ pick: !s.pick }) }, ic("send", "small-icon"), "Enviar QR")),
+      s.pick ? h(NtSendPicker, { key: it.code, onSend: (ids: string[]) => this.sendQr(ids), onClose: () => this.setState({ pick: false }), onManage: () => this.props.app.setState({ consigna: false, avisos: true }) }) : null,
       h("p", { className: "pi-hint" }, ic("shield", "small-icon"), n ? `QR versión ${Math.round((n - 17) / 4)} · corrección Q · el enlace lleva una firma de 80 bits: sin ella no descarga nada.` : ""));
   }
   render() {

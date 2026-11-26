@@ -226,6 +226,13 @@ RUN python3 -m venv /opt/l8-fcb-py \
     && chown -R l8user:l8group /opt/l8-fcb-py \
     && rm -f /tmp/requirements-filecodebox.txt
 
+# Apprise (github.com/caronc/apprise, BSD-2-Clause), versión fijada: los avisos de OpencriptG (hashcod-notify-lib.php lanza
+# scripts/apprise_send.py en su propio proceso). Solo destinos cifrados (HTTPS/TLS); el build falla si no se importa.
+RUN python3 -m venv /opt/l8-apprise-py \
+    && /opt/l8-apprise-py/bin/pip install --no-cache-dir apprise==2.3.0 \
+    && /opt/l8-apprise-py/bin/python -c "import apprise; assert apprise.__version__ == '2.3.0'" \
+    && chown -R l8user:l8group /opt/l8-apprise-py
+
 # Sherlock (github.com/sherlock-project/sherlock, MIT): the original CLI, pinned, in its own venv. The Sherlock tool runs it in a
 # background job with its bundled site list (sherlock-lib.php, /api/sherlock); the build fails if it does not start.
 RUN python3 -m venv /opt/sherlock-py \

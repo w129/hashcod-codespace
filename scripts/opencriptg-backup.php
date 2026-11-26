@@ -27,6 +27,12 @@ const OCGB_MAX = 95 * 1024 * 1024; // el bucket admite 100 MB por objeto; copias
 
 function ocgbLog(string $m): void { fwrite(STDERR, '[opencriptg-backup] ' . $m . "\n"); }
 
+/** Aviso (OpencriptG › Avisos, hashcod-notify-lib.php) a los destinos que lo pidieron; nunca rompe la copia. */
+function ocgbNotify(string $event, string $title, string $body, string $once = ''): void {
+    try { require_once __DIR__ . '/../hashcod-notify-lib.php'; notifyEvent($event, $title, $body, [], $once, 3600); }
+    catch (Throwable $e) { ocgbLog('aviso no enviado: ' . $e->getMessage()); }
+}
+
 function ocgbKey(): string { return hash_hmac('sha256', 'opencriptg-backup|v1', secretsDataKey(), true); }
 
 function ocgbEncrypt(string $plain): string {
@@ -137,9 +143,17 @@ function ocgbPush(string $ws): int {
             'db' => $snap['db'] !== '' ? base64_encode((string)file_get_contents($snap['tmp'] . '/db.tar.gz')) : '',
         ]);
         $blob = ocgbEncrypt((string)$payload);
-        if (strlen($blob) > OCGB_MAX) { ocgbLog('copia demasiado grande (' . strlen($blob) . ' bytes); no se sube'); return 1; }
+        if (strlen($blob) > OCGB_MAX) {
+            ocgbLog('copia demasiado grande (' . strlen($blob) . ' bytes); no se sube');
+            ocgbNotify('backup.failed', 'OpencriptG: la copia de seguridad no se pudo guardar', 'El espacio de trabajo de OpencriptG supera 95 MB cifrado y la copia no se sube: los cambios desde la última copia se perderían en el próximo despliegue.', 'opencriptg-too-big');
+            return 1;
+        }
         $err = ocgbStore($blob);
-        if ($err !== null) { ocgbLog('no se pudo guardar la copia (' . ocgbBackend() . '): ' . $err); return 1; }
+        if ($err !== null) {
+            ocgbLog('no se pudo guardar la copia (' . ocgbBackend() . '): ' . $err);
+            ocgbNotify('backup.failed', 'OpencriptG: la copia de seguridad falló', 'No se pudo guardar la copia cifrada del espacio de trabajo en ' . ocgbBackend() . '. Se reintenta cada minuto; hasta que funcione, los cambios no están a salvo de un despliegue.', 'opencriptg-store');
+            return 1;
+        }
         file_put_contents($stateFile, $snap['hash']);
         ocgbLog('copia guardada en ' . ocgbBackend() . ' (' . strlen($blob) . ' bytes cifrados)');
         return 0;
@@ -170,6 +184,7 @@ function ocgbPull(string $ws): int {
         ocgbRm($tmp);
     }
     ocgbLog('copia del ' . ($data['created'] ?? '?') . ' restaurada');
+    ocgbNotify('restore.done', 'OpencriptG restaurado al arrancar', 'El espacio de trabajo de OpencriptG estaba vacío (nuevo despliegue) y se restauró desde la copia cifrada del ' . ($data['created'] ?? '?') . '.');
     return 0;
 }
 
@@ -184,5 +199,6 @@ try {
     exit($mode === 'pull' ? ocgbPull($ws) : ocgbPush($ws));
 } catch (Throwable $e) {
     ocgbLog('error: ' . $e->getMessage());
+    ocgbNotify('backup.failed', 'OpencriptG: error en la copia de seguridad (' . $mode . ')', mb_substr($e->getMessage(), 0, 300), 'opencriptg-' . $mode . '-error');
     exit(1);
 }

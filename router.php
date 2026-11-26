@@ -196,7 +196,7 @@ if ($bootstrapSyncPath === '/api/hashcod-cloud') {
     exit;
 }
 // Only entrance proofs and runtime security configuration may precede selection.
-$periodBootstrapRoute = in_array($bootstrapSyncPath, ['/api/code-access', '/api/mldsa-access', '/api/pqc-actions', '/api/admin-device/status', '/api/admin-device/key-challenge', '/api/admin-device/key', '/api/admin-device/passkey-challenge', '/api/admin-device/passkey', '/api/admin-device/passkey-register-options', '/api/admin-device/passkey-register', '/api/admin-device/passkeys', '/api/admin-device/passkey-remove', '/api/admin-device/action-challenge', '/api/admin-device/action', '/api/admin-device/audit', '/api/admin/user-stats', '/api/admin/accounts', '/api/admin/account-delete', '/api/admin/search', '/api/admin/search-answer', '/api/admin/dokploy', '/api/public/overview', '/api/admin/sessions', '/api/admin/pro-grant', '/api/admin/pro-revoke', '/api/admin/addon-grant', '/api/admin/addon-revoke', '/api/admin/ai-requests', '/api/admin/ai-request-decide', '/api/admin/uploaded-files', '/api/admin/uploaded-file', '/api/admin/factory-gate', '/api/admin/opencriptg-gate', '/api/admin/inbox-send', '/api/admin/consigna', '/api/admin/dgii-listado', '/api/admin/minired', '/api/inbox', '/api/hashcod-tokenization', '/hashcod-tokenization.php', '/api/nodes', '/api/nodes/agent', '/api/nodes/report', '/api/admin/nodes', '/api/admin/node', '/api/admin/node-reports', '/api/admin/node-report', '/api/ai-access', '/api/ai-access/request', '/api/ai-access/status', '/api/cloudflare/turnstile/config', '/api/hashcod-builder-review', '/api/twindesk'], true)   // the builder's review link is its own credential: no platform period; twindesk checks auth itself (signed-in account for issue/status, the pairing code/device token for the Android app's claim/signal, which has no Hashcod cookies at all)
+$periodBootstrapRoute = in_array($bootstrapSyncPath, ['/api/code-access', '/api/mldsa-access', '/api/pqc-actions', '/api/admin-device/status', '/api/admin-device/key-challenge', '/api/admin-device/key', '/api/admin-device/passkey-challenge', '/api/admin-device/passkey', '/api/admin-device/passkey-register-options', '/api/admin-device/passkey-register', '/api/admin-device/passkeys', '/api/admin-device/passkey-remove', '/api/admin-device/action-challenge', '/api/admin-device/action', '/api/admin-device/audit', '/api/admin/user-stats', '/api/admin/accounts', '/api/admin/account-delete', '/api/admin/search', '/api/admin/search-answer', '/api/admin/dokploy', '/api/public/overview', '/api/admin/sessions', '/api/admin/pro-grant', '/api/admin/pro-revoke', '/api/admin/addon-grant', '/api/admin/addon-revoke', '/api/admin/ai-requests', '/api/admin/ai-request-decide', '/api/admin/uploaded-files', '/api/admin/uploaded-file', '/api/admin/factory-gate', '/api/admin/opencriptg-gate', '/api/admin/inbox-send', '/api/admin/consigna', '/api/admin/notify', '/api/admin/dgii-listado', '/api/admin/minired', '/api/inbox', '/api/hashcod-tokenization', '/hashcod-tokenization.php', '/api/nodes', '/api/nodes/agent', '/api/nodes/report', '/api/admin/nodes', '/api/admin/node', '/api/admin/node-reports', '/api/admin/node-report', '/api/ai-access', '/api/ai-access/request', '/api/ai-access/status', '/api/cloudflare/turnstile/config', '/api/hashcod-builder-review', '/api/twindesk'], true)   // the builder's review link is its own credential: no platform period; twindesk checks auth itself (signed-in account for issue/status, the pairing code/device token for the Android app's claim/signal, which has no Hashcod cookies at all)
     // Public verification of printed constancias (QR / hcod verify) must work for anyone, without a platform period.
     || preg_match('~^/api/constancia/public/HC-\d{4}-\d{6}(?:\.cod)?$~', $bootstrapSyncPath) === 1
     || $bootstrapSyncPath === '/api/constancia/ledger-head'   // public ledger anchor: anyone can verify it without this server
@@ -695,6 +695,67 @@ if ($uri === '/api/admin/dgii-listado') {
     unset($out['status']);
     if (($in['action'] ?? '') === 'finish' && !empty($out['ok'])) adminAuditAppend('dgii-listado', ['cedulas' => $out['registry']['cedulas'] ?? 0]);
     adminJson($out['ok'] ? 200 : $status, $out);
+}
+
+// OpencriptG › Avisos (Apprise, hashcod-notify-lib.php): destinos cifrados en reposo y nunca devueltos; adminRequire() ya exige el
+// administrador; además, misma página de origen en los cambios. GET: destinos, eventos y registro. POST add|events|delete|test|send-qr.
+if ($uri === '/api/admin/notify') {
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store, private');
+    if (!function_exists('mldsaOriginAllowed')) require_once __DIR__ . '/mldsa-access.php';
+    require_once __DIR__ . '/hashcod-notify-lib.php';
+    $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+    try {
+        if ($method === 'GET') {
+            echo json_encode(['ok' => true, 'available' => notifyAvailable(), 'destinations' => array_map('notifyPublic', notifyDestinations()), 'events' => NOTIFY_EVENTS,
+                'services' => NOTIFY_SERVICE, 'log' => array_slice(notifyLog(), 0, 50)], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+            exit;
+        }
+        if ($method !== 'POST') adminJson(405, ['ok' => false, 'error' => 'Método no permitido']);
+        if (!mldsaOriginAllowed() || strcasecmp((string)($_SERVER['HTTP_X_REQUESTED_WITH'] ?? ''), 'XMLHttpRequest') !== 0) adminJson(403, ['ok' => false, 'error' => 'Same-origin request required.']);
+        $raw = file_get_contents('php://input', false, null, 0, 3 * 1024 * 1024 + 1);
+        $in = is_string($raw) && strlen($raw) <= 3 * 1024 * 1024 ? json_decode($raw, true) : null;
+        if (!is_array($in)) adminJson(400, ['ok' => false, 'error' => 'Solicitud no válida.']);
+        $action = (string)($in['action'] ?? '');
+        $id = (string)($in['id'] ?? '');
+        if ($action === 'add') {
+            [$d, $err] = notifyAdd((string)($in['name'] ?? ''), (string)($in['url'] ?? ''), $in['events'] ?? []);
+            if ($d === null) adminJson(400, ['ok' => false, 'error' => $err]);
+            if (function_exists('adminAuditAppend')) adminAuditAppend('notify-add', ['id' => $d['id'], 'service' => $d['service']]);
+            echo json_encode(['ok' => true, 'destination' => $d], JSON_UNESCAPED_UNICODE); exit;
+        }
+        if ($action === 'events') {
+            $d = notifySetEvents($id, $in['events'] ?? []);
+            if ($d === null) adminJson(404, ['ok' => false, 'error' => 'Destino no encontrado.']);
+            echo json_encode(['ok' => true, 'destination' => $d], JSON_UNESCAPED_UNICODE); exit;
+        }
+        if ($action === 'delete') {
+            if (!notifyDelete($id)) adminJson(404, ['ok' => false, 'error' => 'Destino no encontrado.']);
+            if (function_exists('adminAuditAppend')) adminAuditAppend('notify-delete', ['id' => $id]);
+            echo json_encode(['ok' => true]); exit;
+        }
+        if ($action === 'test') {
+            $r = notifySend([$id], 'test', 'Prueba de OpencriptG', "Si lees esto, OpencriptG puede avisarte aquí.\nEnviado el " . gmdate('Y-m-d H:i') . ' UTC.');
+            if (!$r['results']) adminJson(404, ['ok' => false, 'error' => 'Destino no encontrado.']);
+            echo json_encode(['ok' => true] + $r, JSON_UNESCAPED_UNICODE); exit;
+        }
+        if ($action === 'send-qr') {
+            require_once __DIR__ . '/hashcod-consigna-lib.php';
+            $code = (string)($in['code'] ?? '');
+            $item = null;
+            foreach (consignaItems() as $it) if (($it['code'] ?? '') === $code) $item = $it;
+            if ($item === null) adminJson(404, ['ok' => false, 'error' => 'Ese elemento no está en la consigna.']);
+            $png = base64_decode((string)($in['png'] ?? ''), true);
+            if ($png === false || strlen($png) > 2 * 1024 * 1024 || strncmp($png, "\x89PNG\r\n\x1a\n", 8) !== 0) adminJson(400, ['ok' => false, 'error' => 'La imagen del QR no es válida.']);
+            $ids = array_values(array_filter(array_map('strval', (array)($in['ids'] ?? [])), fn($x) => preg_match('/^[a-f0-9]{16}$/', $x) === 1));
+            if (!$ids) adminJson(400, ['ok' => false, 'error' => 'Elige al menos un destino.']);
+            $view = consignaView($item);
+            $r = notifySend($ids, 'consigna.qr', 'OpencriptG · ' . $item['name'], $item['name'] . "\nDescárgalo escaneando el QR o abriendo el enlace:\n" . $view['url']
+                . "\nSHA-256: " . $item['sha256'], [['name' => 'QR ' . preg_replace('/\.[^.]+$/', '', $item['name']) . ' (' . $code . ').png', 'b64' => base64_encode($png)]]);
+            echo json_encode(['ok' => true] + $r, JSON_UNESCAPED_UNICODE); exit;
+        }
+    } catch (Throwable $e) { error_log('[notify] ' . $e->getMessage()); adminJson(503, ['ok' => false, 'error' => 'Los avisos no están disponibles ahora.']); }
+    adminJson(400, ['ok' => false, 'error' => 'Acción no válida.']);
 }
 
 // OpencriptG › Consigna (FileCodeBox): guardar para siempre lo que genera el laboratorio y obtener su enlace/QR. adminRequire() ya exige

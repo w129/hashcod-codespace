@@ -436,5 +436,5 @@ function consignaBackupPull(): array {
         $n++;
     }
     file_put_contents($dir . '/filecodebox.db', $db);
-    return ['ok' => true, 'restored' => $n];
+    return ['ok' => true, 'restored' => $n, 'db' => true];
 }

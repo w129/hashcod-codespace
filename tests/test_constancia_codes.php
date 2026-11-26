@@ -133,6 +133,16 @@ file_put_contents($tmp . '/x.pdf', constanciaRenderPdf($rowX));
 if ($out = getenv('CONSTANCIA_CODES_OUT')) copy($tmp . '/x.pdf', preg_replace('/\.pdf$/', '-worst.pdf', $out));
 [, $p2x] = constanciaRun(['pdftotext', '-f', '2', '-l', '2', '-layout', $tmp . '/x.pdf', '-']);
 check(str_contains($p2x, 'Declaración del solicitante') && str_contains($p2x, 'Huella del prompt') && str_contains($p2x, 'DVC1-ABCD') && str_contains($p2x, 'Licencia'), 'anexo completo en el peor caso (IA, licencia, descripción y laboratorio)');
+// los cinco sellos de integridad (con segunda TSA): nada de la página 1 pasa del margen derecho (x ≤ 537 de 595 pt)
+$row5 = $rowX; $row5['anchors_json'] = json_encode([['role' => 'primary', 'status' => 'ok'], ['role' => 'external', 'status' => 'ok']]);
+file_put_contents($tmp . '/f.pdf', constanciaRenderPdf($row5));
+if ($out = getenv('CONSTANCIA_CODES_OUT')) copy($tmp . '/f.pdf', preg_replace('/\.pdf$/', '-five.pdf', $out));
+[, $bbox] = constanciaRun(['pdftotext', '-f', '1', '-l', '1', '-bbox', $tmp . '/f.pdf', '-']);
+// zona de contenido (entre la cabecera y el pie, que van alineados con el marco a 44 pt): las tarjetas terminan en x = 537
+preg_match_all('/yMin="([\d.]+)" xMax="([\d.]+)"[^>]*>([^<]*)</', $bbox, $wm, PREG_SET_ORDER);
+$outside = array_filter($wm, fn($m) => (float)$m[1] > 110 && (float)$m[1] < 770 && (float)$m[2] > 537.5);
+$wm = array_map(fn($m) => [$m[0], $m[2], $m[3]], $wm);
+check(str_contains($bbox, 'Anclaje') && str_contains($bbox, 'Credencial') && !$outside, 'página 1 con los cinco sellos: nada se sale del margen' . ($outside ? ' (' . implode(', ', array_map(fn($m) => $m[3], $outside)) . ')' : ''));
 $plain = constanciaSeal($base);
 file_put_contents($tmp . '/p.pdf', constanciaRenderPdf(rowOf($pdo, $plain['number'])));
 [, $info2] = constanciaRun(['pdfinfo', $tmp . '/p.pdf']);

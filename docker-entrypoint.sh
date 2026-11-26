@@ -135,6 +135,41 @@ if [ -x /usr/local/bin/opencriptg-server ]; then
   echo "[l8] opencriptg on 127.0.0.1:8090 (/admin/opencriptg/)"
 fi
 
+# OpencriptG › Consigna (docs/OPENCRIPTG_CONSIGNA.md): FileCodeBox (third_party/filecodebox, LGPL-3.0, sin modificar) en 127.0.0.1:8097,
+# solo por HTTPS (certificado propio en data_storage/consigna-tls, que la plataforma fija y verifica) y nunca expuesto: la plataforma lo usa por HTTPS y entrega lo guardado en /c/<código>.<firma>. Sus datos (base SQLite + archivos) viven en
+# data_storage/filecodebox; sin Railway Volume, scripts/consigna.php los restaura al arrancar desde el almacén compartido (copia cifrada) y
+# los vuelve a copiar cada minuto (además de justo después de cada guardado). La primera vez se configura solo: subidas cerradas y
+# caducidad «para siempre».
+if [ -x /opt/l8-fcb-py/bin/python ] && [ -f /var/www/html/third_party/filecodebox/main.py ]; then
+  fcb_dir=/var/www/html/third_party/filecodebox
+  fcb_data=/var/www/html/data_storage/filecodebox
+  mkdir -p "$fcb_data"
+  ln -sfn "$fcb_data" "$fcb_dir/data"
+  if [ "$(id -u)" = "0" ]; then chown -R l8user:l8group "$fcb_data"; fcb_run="gosu l8user"; else fcb_run=""; fi
+  touch /tmp/l8-consigna.log; chmod 666 /tmp/l8-consigna.log
+  mkdir -p /var/www/html/data_storage/consigna-tls
+  if [ "$(id -u)" = "0" ]; then chown l8user:l8group /var/www/html/data_storage/consigna-tls; chmod 700 /var/www/html/data_storage/consigna-tls; fi
+  $fcb_run php /var/www/html/scripts/consigna.php tls >>/tmp/l8-consigna.log 2>&1
+  timeout 180 $fcb_run php /var/www/html/scripts/consigna.php pull >>/tmp/l8-consigna.log 2>&1 || echo "[l8] consigna: restore skipped (see /tmp/l8-consigna.log)"
+  (
+    cd "$fcb_dir"
+    while true; do
+      APP_ENV=production PYTHONDONTWRITEBYTECODE=1 $fcb_run /opt/l8-fcb-py/bin/python -m uvicorn main:app --host 127.0.0.1 --port 8097 --no-access-log \
+        --ssl-keyfile /var/www/html/data_storage/consigna-tls/key.pem --ssl-certfile /var/www/html/data_storage/consigna-tls/cert.pem
+      echo "[l8] filecodebox exited ($?); restarting in 5s"
+      sleep 5
+    done
+  ) >>/tmp/l8-consigna.log 2>&1 &
+  (
+    timeout 120 $fcb_run php /var/www/html/scripts/consigna.php setup
+    while true; do
+      sleep "${CONSIGNA_BACKUP_INTERVAL:-60}"
+      timeout 300 $fcb_run php /var/www/html/scripts/consigna.php push
+    done
+  ) >>/tmp/l8-consigna.log 2>&1 &
+  echo "[l8] consigna (FileCodeBox) on https://127.0.0.1:8097 (/c/<código>.<firma>)"
+fi
+
 # Internal market runner: mandatory chroot, dedicated unprivileged UID,
 # no inherited secrets, private Unix socket. Never fall back to host execution.
 if [ "$(id -u)" = "0" ] && [ -f /opt/hashcod-market-jail/opt/runner/serve.py ]; then

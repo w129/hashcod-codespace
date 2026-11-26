@@ -322,3 +322,10 @@ THE SOFTWARE.
   package (`apprise-2.3.0.dist-info/licenses/LICENSE`) and is reproduced from there in every image.
 - It runs as a separate program: `hashcod-notify-lib.php` starts `scripts/apprise_send.py` in its own Python process and talks to it
   over stdin/stdout. Only encrypted destinations (HTTPS/TLS) are accepted.
+
+## RAGFlow (OpencriptG › MRN, opcional)
+
+- Source: https://github.com/infiniflow/ragflow. License: Apache License 2.0.
+- Not included in this repository or in the image: the platform only calls a RAGFlow server's HTTPS API
+  (`hashcod-mrn-lib.php`, `/api/v1/datasets`, `/api/v1/datasets/{id}/documents`, `/api/v1/datasets/{id}/chunks`,
+  `/api/v1/retrieval`) when `RAGFLOW_URL` (https only) and `RAGFLOW_API_KEY` are set.

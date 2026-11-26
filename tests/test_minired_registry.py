@@ -93,6 +93,27 @@ class Registry(unittest.TestCase):
         self.assertEqual(self.call("get", f"admin/model?id={uuid.uuid4()}", admin).status_code, 404)
         self.assertEqual(self.client.get("/internal/minired/admin/models").status_code, 401, "sin la clave privada no hay registro")
 
+    def test_opencriptg_builds_without_publishing_and_publishes_for_an_account(self):
+        # OpencriptG: entrenar SIN publicar (la MRN sale para cifrarse con el code elegido; no queda en claro en el registro)
+        admin = "00000000-0000-0000-0000-000000000000"
+        built = self.call("post", "mrn-a01/construir", admin, json={"roles_skills": ROLES, "epocas": 150})
+        self.assertEqual(built.status_code, 200, built.text)
+        body = built.json()
+        self.assertGreater(len(base64.b64decode(body["model_base64"])), 100)
+        self.assertEqual(body["metadata"]["arquitectura"], "MRN A-02")
+        self.assertEqual(self.call("get", "admin/models", admin).json()["total"], 0, "construir no guarda nada")
+        # …y, ya descifrada en OpencriptG, se activa en la cuenta elegida
+        published = self.call("post", "admin/publish", admin, json={"owner": self.other, "model_base64": body["model_base64"], "metadata": body["metadata"]})
+        self.assertEqual(published.status_code, 200, published.text)
+        self.assertTrue(self.call("get", "status", self.other).json()["active"])
+        predicted = self.call("post", "predict", self.other, json={"skills_usuario": ["vector", "color"]}).json()
+        self.assertEqual(predicted["rol_recomendado"], "Designer")
+        row = self.call("get", f"admin/models?owner={self.other}", admin).json()["models"][0]
+        self.assertEqual(row["origen"], "asignada")
+        broken = self.call("post", "admin/publish", admin, json={"owner": self.other, "model_base64": base64.b64encode(b"no-onnx").decode(), "metadata": body["metadata"]})
+        self.assertNotEqual(broken.status_code, 200, "un paquete que no es una MRN válida no se activa")
+        self.assertEqual(self.client.post("/internal/minired/admin/publish", json={}).status_code, 401)
+
 
 if __name__ == "__main__":
     unittest.main()

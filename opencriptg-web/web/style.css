@@ -1899,3 +1899,42 @@ button.iad-tr:focus-visible{outline:2px solid #fff;outline-offset:1px}
 .vs-btn.nt-on,.vs-btn.nt-on:hover{border-color:#3987e5;color:#cfe3ff;background:rgba(57,135,229,.16)}
 @media (max-width:980px){.nt-wrap{grid-template-columns:1fr}.nt-list{max-height:none;min-height:0}}
 @media (prefers-reduced-motion:reduce){.nt-dest,.nt-pick{animation:none}.nt-chip,.nt-dest{transition:none}}
+/* ── MRN: editor de roles con chips (Watermelon UI) + lista con acciones y panel lateral (Beautiful UI) ── */
+.mr-dialog .vs-body{min-height:0}
+.mr-wrap{display:flex;flex-direction:column;gap:12px;min-height:0}
+.mr-main{display:flex;flex-direction:column;gap:12px;min-width:0}
+.mr-roles{display:flex;flex-direction:column;gap:10px;max-height:calc(100vh - 380px);min-height:200px;overflow:auto;padding-right:2px}
+.mr-role{display:flex;flex-direction:column;gap:9px;padding:12px;border-radius:14px;background:#0f1012;border:1px solid #202227;transition:border-color .15s;animation:obRise .2s cubic-bezier(.2,.8,.2,1)}
+.mr-role:focus-within{border-color:#2f3a4a}
+.mr-role-h{display:flex;align-items:center;gap:9px}
+.mr-num{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;font:700 11.5px "Cascadia Code",Consolas,monospace;color:#cfe3ff;background:rgba(57,135,229,.16);border:1px solid rgba(57,135,229,.35)}
+.mr-in{flex:1;min-width:0;width:100%;box-sizing:border-box;font:inherit;font-size:13px;padding:8px 10px;border-radius:9px;color:#e3e5e8;background:#0b0c0d;border:1px solid #2a2d33}
+.mr-in:focus{outline:none;border-color:#3987e5;box-shadow:0 0 0 3px rgba(57,135,229,.2)}
+.mr-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.mr-chip{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:12px;padding:4px 6px 4px 10px;border-radius:999px;color:#e3e5e8;background:#1a1c20;border:1px solid #2f3238}
+.mr-chip button{border:0;background:none;color:#9aa0a8;cursor:pointer;font-size:14px;line-height:1;padding:0 3px;border-radius:50%}
+.mr-chip button:hover{color:#fff;background:#2f3238}
+.mr-chip.sugg{padding:4px 10px;cursor:pointer;color:#b9f0d6;background:rgba(43,166,110,.1);border:1px dashed rgba(43,166,110,.45);transition:background .15s}
+.mr-chip.sugg:hover{background:rgba(43,166,110,.2)}
+.mr-chip-in{flex:1;min-width:140px;font:inherit;font-size:12.5px;padding:5px 4px;border:0;background:transparent;color:#e3e5e8}
+.mr-chip-in:focus{outline:none}
+.mr-sugg{display:flex;flex-direction:column;gap:7px;padding:9px 10px;border-radius:10px;background:rgba(43,166,110,.05);border:1px solid rgba(43,166,110,.18)}
+.mr-sugg small{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#8fd9b6}
+.mr-row{display:flex;flex-wrap:wrap;gap:8px}
+.mr-docs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:180px;overflow:auto}
+.mr-docs li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:6px 8px;border-radius:9px;background:#0b0c0d;border:1px solid #202227;font-size:12.5px}
+.mr-docs small{color:#7d828b;font-size:11px}
+.mr-up{justify-content:center;cursor:pointer}.mr-up.busy{cursor:progress;opacity:.85}
+.mr-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.mr-steps li{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#7d828b}
+.mr-steps li.on{color:#e3e5e8}.mr-steps li.done{color:#6fdcab}
+.mr-dot{width:8px;height:8px;margin:0 4px;border-radius:50%;background:#2f3238}
+.mr-accs{display:flex;flex-direction:column;gap:5px;max-height:320px;overflow:auto}
+.mr-acc{display:flex;align-items:center;gap:9px;width:100%;font:inherit;font-size:12.5px;text-align:left;padding:7px 9px;border-radius:10px;color:#e3e5e8;background:#0b0c0d;border:1px solid #202227;cursor:pointer;transition:border-color .15s,background .15s}
+.mr-acc:hover{border-color:#3987e5;background:#101722}
+.mr-acc:focus-visible{outline:2px solid #3987e5;outline-offset:2px}
+.mr-acc span.truncate{flex:1;min-width:0}
+.mr-av{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-weight:700;font-size:12px;color:#cfe3ff;background:rgba(57,135,229,.2)}
+.nt-dest.on{border-color:#3987e5}
+@media (max-width:980px){.mr-roles{max-height:none;min-height:0}}
+@media (prefers-reduced-motion:reduce){.mr-role{animation:none}.mr-chip.sugg,.mr-acc{transition:none}}

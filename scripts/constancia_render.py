@@ -185,18 +185,34 @@ def card(c, x, y_top, w, h):
     c.restoreState()
 
 
-def pill(c, x, y, text, ok=True):
-    """Small rounded tag with a check: an integrity property this constancia has."""
-    w = stringWidth(text, "Sans", 6.8) + 22
-    c.saveState()
-    c.setFillColorRGB(*((0.93, 0.965, 0.945) if ok else PALE)); c.setStrokeColorRGB(*((0.55, 0.75, 0.62) if ok else LINE)); c.setLineWidth(.5)
-    c.roundRect(x, y - 4, w, 14, 7, stroke=1, fill=1)
-    c.setFillColorRGB(*((0.10, 0.45, 0.25) if ok else MUTED)); c.setFont("Sans", 7)
-    c.drawString(x + 6, y + .3, "✓")
-    c.setFillColorRGB(*INK); c.setFont("Sans", 6.8)
-    c.drawString(x + 15, y, text)
-    c.restoreState()
-    return w
+def fit_font(text, font, size, width, floor=5.2):
+    """The largest size (down to floor) at which text fits in width."""
+    while size > floor and stringWidth(text, font, size) > width: size -= .2
+    return size
+
+
+def integrity_strip(c, x, y_top, w, items):
+    """The integrity properties this constancia has, as one card split into equal columns (3 to 5): a check, a title and a
+    detail in each. The width is shared, never summed, so the strip can't run past the margin whatever the number of items."""
+    h = 34
+    card(c, x, y_top, w, h)
+    col = w / len(items)
+    for i, (title, detail) in enumerate(items):
+        cx = x + i * col
+        if i:
+            c.setStrokeColorRGB(*LINE); c.setLineWidth(.4); c.line(cx, y_top - 8, cx, y_top - h + 8)
+        c.saveState()
+        c.setFillColorRGB(.93, .965, .945); c.setStrokeColorRGB(.55, .75, .62); c.setLineWidth(.5)
+        c.circle(cx + 15, y_top - h / 2, 6.2, stroke=1, fill=1)
+        c.setFillColorRGB(.10, .45, .25); c.setFont("Sans", 7.4)
+        c.drawCentredString(cx + 15, y_top - h / 2 - 2.6, "✓")
+        c.restoreState()
+        tw = col - 30
+        c.setFillColorRGB(*INK); c.setFont("Sans", fit_font(title, "Sans", 7.4, tw))
+        c.drawString(cx + 26, y_top - 14.5, title)
+        c.setFillColorRGB(*MUTED); c.setFont("Mono", fit_font(detail, "Mono", 6.2, tw))
+        c.drawString(cx + 26, y_top - 25, detail)
+    return h
 
 
 def page_one(c, req):
@@ -239,13 +255,10 @@ def page_one(c, req):
     y = top - total - 14
 
     # integrity properties of this constancia (facts at issuance; the live state is online)
-    tags = ["Firma Ed25519 (eddsa-jcs-2022)", "Sello de tiempo RFC 3161", "Libro de solo-anexión"]
-    if req.get("anchorsOk", 0) >= 2: tags.append("Anclaje externo (2.ª TSA)")
-    if req.get("contentCredentialB64"): tags.append("Credencial de contenido")
-    x = 58
-    for t in tags:
-        x += pill(c, x, y, t) + 6
-    y -= 22
+    items = [("Firma digital", "Ed25519 · eddsa-jcs-2022"), ("Sello de tiempo", "RFC 3161 · TSA"), ("Libro de registro", "solo-anexión, encadenado")]
+    if req.get("anchorsOk", 0) >= 2: items.append(("Anclaje externo", "2.ª TSA independiente"))
+    if req.get("contentCredentialB64"): items.append(("Credencial", "de contenido firmada"))
+    y -= integrity_strip(c, 58, y + 6, W - 116, items) + 8
 
     # laboratory: OpencriptG issuance and its DVC-FP/1 fingerprint of the asset digest
     if lab:
@@ -287,8 +300,10 @@ def page_one(c, req):
     yy = text_block(c, tx, yy - 6, "Estado vigente: consultar en la verificación en línea (una constancia puede revocarse después de impresa).", "Serif", 7.4, tw, 10, MUTED)
     seal = 92
     draw_seal(c, req["sealOps"], W - 58 - 18 - seal, block_top - block_h + 24, seal)
-    c.setFont("Serif", 6.8); c.setFillColorRGB(*MUTED)
-    c.drawCentredString(W - 58 - 18 - seal / 2, block_top - block_h + 12, "Sello visual único derivado de la huella")
+    c.setFont("Serif", 6.6); c.setFillColorRGB(*MUTED)   # centrado bajo el sello y siempre dentro de la tarjeta
+    cap = "Sello visual único de esta huella"
+    cx = min(W - 58 - 18 - seal / 2, W - 58 - 10 - stringWidth(cap, "Serif", 6.6) / 2)
+    c.drawCentredString(cx, block_top - block_h + 12, cap)
     text_block(c, 58, block_top - block_h - 16, "Esta constancia prueba la existencia, integridad y autoría declarada del activo registrado; no sustituye registros ante ONAPI u ONDA.",
                "Serif", 7.8, W - 116, 10.5, MUTED)
 

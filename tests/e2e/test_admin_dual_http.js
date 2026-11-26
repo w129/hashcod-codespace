@@ -123,10 +123,10 @@ const enter = async (octet, device) => {
     assert.equal(open.status, 200, JSON.stringify(open.json)); assert.deepEqual([open.json.authenticated, open.json.via, open.json.dual], [true, 'dual', true]);
     session = jar(open.cookies);
     assert.equal((await status(net(2, session))).authenticated, true);
-    // the session lasts one hour: what the client is told and what the signed ticket itself carries
-    assert.equal(open.json.expiresIn, 3600);
+    // the session lasts 24 h (ADMIN_SESSION_TTL, owner request): what the client is told and what the signed ticket itself carries
+    assert.equal(open.json.expiresIn, 86400);
     const ticket = JSON.parse(Buffer.from(decodeURIComponent(open.cookies.find(c => c.includes('admin_ticket')).split('=')[1]).split('.')[0], 'base64url').toString());
-    assert(Math.abs(ticket.exp - (Date.now() / 1000 + 3600)) < 30 && ticket.via === 'dual', 'ticket: ' + JSON.stringify({ exp: ticket.exp - Math.floor(Date.now() / 1000), via: ticket.via }));
+    assert(Math.abs(ticket.exp - (Date.now() / 1000 + 86400)) < 30 && ticket.via === 'dual', 'ticket: ' + JSON.stringify({ exp: ticket.exp - Math.floor(Date.now() / 1000), via: ticket.via }));
     assert.notEqual((await call(port, 'GET', '/api/admin/accounts', undefined, net(2, session))).status, 403, 'admin data opens with both proofs');
     await refused(good, 'replaying the accepted assertion');
     // (the half cookie is still inside its 3 minutes: these are judged on the assertion alone)
@@ -148,6 +148,12 @@ const enter = async (octet, device) => {
     const need = await del(uid); assert.deepEqual([need.status, need.json.code], [428, 'action_proof_required']);
     const prove = async (action, target) => { const c = (await post('action-challenge', { action, target }, net(2, session))).json; assert.equal(c.required, true); const r = await post('action', device.get(c), net(2, session)); assert.equal(r.status, 200, JSON.stringify(r.json)); return r.json.actionToken; };
     assert.equal((await post('action-challenge', { action: 'drop-database', target: uid }, net(2, session))).status, 400, 'only known actions');
+    for (const action of ['minired-assign', 'market-tick', 'dokploy-app-delete']) {   // protegidas con adminRequireAction: la llave tiene que poder firmarlas
+      const c = await post('action-challenge', { action, target: uid }, net(2, session));
+      assert.equal(c.status, 200, action + ': ' + JSON.stringify(c.json)); assert.equal(c.json.required, true, action);
+      const r = await post('action', device.get(c.json), net(2, session));
+      assert.equal(r.status, 200, action + ': ' + JSON.stringify(r.json)); assert.ok(r.json.actionToken, action);
+    }
     assert.equal((await post('action-challenge', { action: 'account-delete', target: uid }, net(2, halfJar))).status, 403, 'no action proofs without the dual session');
     const token = await prove('account-delete', uid);
     assert.equal((await del(other2, token)).status, 428, 'a proof for one account does not delete another');

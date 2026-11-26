@@ -12,6 +12,8 @@ Las que chocaban con un nombre ya existente llevan prefijo (`mp-` = mattpocock).
 | github.com/Graphify-Labs/graphify | 02c27dc | Apache-2.0 | graphify (necesita la herramienta `graphifyy` de PyPI) |
 | github.com/multica-ai/andrej-karpathy-skills | 2c60614 | MIT | karpathy-guidelines |
 | github.com/mattpocock/skills | 6f7f783 | MIT | engineering, productivity y misc (sin in-progress) |
+| github.com/cursor/plugins | b7b93c3 | MIT | thermos, thermo-nuclear-review, thermo-nuclear-code-quality-review (y sus dos agentes en `.claude/agents/`), cli-for-agents |
 
+`auditoria-opencriptg` es propia: aplica el método de Thermos a las invariantes de la plataforma.
 Superpowers (github.com/obra/superpowers) está instalada como plugin; las de github.com/anthropics/skills vienen con el entorno.
 Para actualizar: volver a copiar desde el repositorio y revisar el cambio antes de confirmarlo.

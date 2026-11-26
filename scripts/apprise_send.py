@@ -9,11 +9,13 @@ Solo destinos cifrados (HTTPS o TLS): la plataforma ya los filtra al guardarlos 
 verificar el certificado (verify=no) se rechaza. Los mensajes de error se devuelven sin los trozos de la URL (tokens, contraseñas).
 """
 import base64
+import ipaddress
 import io
 import json
 import logging
 import os
 import re
+import socket
 import sys
 import tempfile
 
@@ -28,11 +30,43 @@ SECURE = {
     "mailtos",
 }
 NO_VERIFY = re.compile(r"[?&]verify=(no|false|0|off)\b", re.I)
+# servicios autoalojados: el servidor lo elige quien escribe la dirección (en los demás es fijo)
+HOSTED = {"jsons", "xmls", "forms", "ntfys", "gotifys", "matrixs", "mmosts", "rockets", "signals", "mailtos"}
+INTERNAL_NAMES = re.compile(r"(^localhost$|\.(localhost|local|internal|lan|home|intranet|corp)$|^[^.]+$)")
 
 
 def allowed(url: str) -> bool:
     scheme = url.split("://", 1)[0].lower() if "://" in url else ""
     return scheme in SECURE and not NO_VERIFY.search(url)
+
+
+def url_host(url: str) -> str:
+    rest = url.split("://", 1)[1]
+    auth = re.split(r"[/?#]", rest, maxsplit=1)[0]
+    host_port = auth.rsplit("@", 1)[-1]
+    m = re.match(r"^\[([0-9a-fA-F:.]+)\](:\d+)?$", host_port)
+    return (m.group(1) if m else re.sub(r":\d*$", "", host_port)).lower().rstrip(".")
+
+
+def internal(url: str) -> bool:
+    """Sin SSRF: el servidor de un destino autoalojado no puede ser la red interna, ni por IP ni por lo que su nombre resuelva ahora."""
+    scheme = url.split("://", 1)[0].lower()
+    if scheme not in HOSTED or os.environ.get("HASHCOD_NOTIFY_ALLOW_PRIVATE") == "1":
+        return False
+    host = url_host(url)
+    if not host:
+        return True
+    try:
+        return not ipaddress.ip_address(host).is_global
+    except ValueError:
+        pass
+    if INTERNAL_NAMES.search(host):
+        return True
+    try:
+        infos = socket.getaddrinfo(host, None)
+    except OSError:
+        return False  # no resuelve: Apprise fallará por su cuenta
+    return any(not ipaddress.ip_address(i[4][0].split("%")[0]).is_global for i in infos)
 
 
 def scrub(text: str, url: str) -> str:
@@ -64,6 +98,9 @@ def main() -> int:
         for url in urls:
             if not allowed(url):
                 results.append({"ok": False, "error": "destino no cifrado o sin verificar el certificado"})
+                continue
+            if internal(url):
+                results.append({"ok": False, "error": "el destino apunta a la red interna del servidor"})
                 continue
             log = io.StringIO()
             handler = logging.StreamHandler(log)

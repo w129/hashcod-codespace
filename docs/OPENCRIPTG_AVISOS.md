@@ -39,6 +39,14 @@ Aquí solo se admiten los que van cifrados.
 
   Las variantes sin cifrar (`json://`, `ntfy://`, `mailto://`…) y cualquier `verify=no` se rechazan dos veces: al guardar
   (`notifyUrlProblem`) y otra vez justo antes de enviar (`scripts/apprise_send.py`).
+- **Sin SSRF.** Un destino autoalojado (`jsons`, `xmls`, `forms`, `ntfys`, `gotifys`, `matrixs`, `mmosts`, `rockets`,
+  `signals`, `mailtos`) no puede apuntar a la red interna:
+  - ni a una IP privada, local, reservada, de CGNAT o multicast;
+  - ni a un nombre interno (`localhost`, `*.internal`, `*.local`…);
+  - ni a un nombre que resuelva a una de ellas.
+
+  Se comprueba al guardar y otra vez al enviar. `HASHCOD_NOTIFY_ALLOW_PRIVATE=1` lo permite a propósito (pruebas, o un webhook
+  interno).
 - **La dirección nunca vuelve al navegador.** Lleva el token y se guarda cifrada:
   - AES-256-GCM con una clave derivada por HMAC de la clave de datos de la plataforma, AAD `HCNT1`;
   - va en el almacén compartido (`hc_kv`, espacio `notify`) o, sin él, en `data_storage/notify/`;

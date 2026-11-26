@@ -124,7 +124,7 @@ function consignaToken(bool $fresh = false): string {
     $token = (string)($j['detail']['token'] ?? '');
     if ($st !== 200 || $token === '') return '';
     $mem = ['token' => $token, 'exp' => (int)($j['detail']['expires_at'] ?? (time() + 3600))];
-    @file_put_contents($cache, json_encode($mem), LOCK_EX); @chmod($cache, 0600);
+    $um = umask(0077); @file_put_contents($cache, json_encode($mem), LOCK_EX); umask($um); @chmod($cache, 0600);   // nunca legible por otros, ni un instante
     return $token;
 }
 

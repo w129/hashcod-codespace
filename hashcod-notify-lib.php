@@ -56,7 +56,45 @@ function notifyUrlProblem(string $url): string {
         return 'Solo se admiten destinos cifrados (HTTPS o correo con TLS).' . $hint;
     }
     if (preg_match('/[?&]verify=(no|false|0|off)\b/i', $url)) return 'No se admite desactivar la verificación del certificado (verify=no).';
+    if (notifyHostIsInternal($scheme, $url)) return 'Ese destino apunta a la red interna del servidor: usa una dirección pública.';
     return '';
+}
+
+/** Servicios autoalojados: su dirección lleva un servidor elegido por quien la escribe (en los demás, el servidor es fijo). */
+const NOTIFY_HOSTED = ['jsons', 'xmls', 'forms', 'ntfys', 'gotifys', 'matrixs', 'mmosts', 'rockets', 'signals', 'mailtos'];
+
+/** El servidor de la dirección (sin usuario, contraseña ni puerto), o '' si no lleva uno. */
+function notifyUrlHost(string $url): string {
+    $rest = (string)substr($url, (int)strpos($url, '://') + 3);
+    $auth = (string)preg_split('#[/?\#]#', $rest, 2)[0];
+    $hostPort = ($at = strrpos($auth, '@')) !== false ? substr($auth, $at + 1) : $auth;
+    if (preg_match('/^\[([0-9a-f:.]+)\](:\d+)?$/i', $hostPort, $m)) return strtolower($m[1]);
+    return strtolower((string)preg_replace('/:\d*$/', '', $hostPort));
+}
+function notifyIpIsInternal(string $ip): bool {
+    if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) === false) return true;   // privada, local, reservada
+    if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4) !== false) {
+        $n = ip2long($ip);
+        foreach ([['100.64.0.0', 10], ['192.0.0.0', 24], ['198.18.0.0', 15], ['224.0.0.0', 4]] as [$net, $bits])
+            if (($n & (-1 << (32 - $bits))) === (ip2long($net) & (-1 << (32 - $bits)))) return true;
+    }
+    return false;
+}
+/**
+ * Sin SSRF: un destino autoalojado no puede ser la red interna (FileCodeBox, metadatos de la nube, la red privada de Railway, la
+ * propia máquina), ni por IP ni por un nombre que resuelva a ella. Apprise lo vuelve a comprobar al enviar (scripts/apprise_send.py).
+ * HASHCOD_NOTIFY_ALLOW_PRIVATE=1 lo permite (pruebas, o un webhook interno a propósito).
+ */
+function notifyHostIsInternal(string $scheme, string $url): bool {
+    if (!in_array($scheme, NOTIFY_HOSTED, true) || getenv('HASHCOD_NOTIFY_ALLOW_PRIVATE') === '1') return false;
+    $host = rtrim(notifyUrlHost($url), '.');
+    if ($host === '') return true;
+    if (filter_var($host, FILTER_VALIDATE_IP) !== false) return notifyIpIsInternal($host);
+    if ($host === 'localhost' || preg_match('/\.(localhost|local|internal|lan|home|intranet|corp)$/', $host) || !str_contains($host, '.')) return true;
+    $ips = [];
+    foreach ((@dns_get_record($host, DNS_A | DNS_AAAA) ?: []) as $r) $ips[] = (string)($r['ip'] ?? $r['ipv6'] ?? '');
+    foreach (array_filter($ips) as $ip) if (notifyIpIsInternal($ip)) return true;
+    return false;   // un nombre que hoy no resuelve no se bloquea aquí: si al enviar resuelve a la red interna, Apprise no lo envía
 }
 
 /* ---------- almacenamiento ---------- */
@@ -134,7 +172,7 @@ function notifyRun(array $urls, string $title, string $body, array $attach = [])
     if (!$urls) return [];
     if (!notifyAvailable()) return array_fill(0, count($urls), ['ok' => false, 'error' => 'Apprise no está instalado en este servidor.']);
     $env = ['PATH' => getenv('PATH') ?: '/usr/bin:/bin', 'HOME' => sys_get_temp_dir(), 'PYTHONDONTWRITEBYTECODE' => '1'];
-    foreach (['HTTPS_PROXY', 'https_proxy', 'NO_PROXY', 'no_proxy', 'REQUESTS_CA_BUNDLE', 'SSL_CERT_FILE'] as $k) if (($v = getenv($k)) !== false && $v !== '') $env[$k] = $v;
+    foreach (['HTTPS_PROXY', 'https_proxy', 'NO_PROXY', 'no_proxy', 'REQUESTS_CA_BUNDLE', 'SSL_CERT_FILE', 'HASHCOD_NOTIFY_ALLOW_PRIVATE'] as $k) if (($v = getenv($k)) !== false && $v !== '') $env[$k] = $v;
     $proc = proc_open([notifyPython(), '-I', __DIR__ . '/scripts/apprise_send.py'], [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, sys_get_temp_dir(), $env);
     if (!is_resource($proc)) return array_fill(0, count($urls), ['ok' => false, 'error' => 'No se pudo iniciar Apprise.']);
     fwrite($pipes[0], json_encode(['urls' => array_values($urls), 'title' => $title, 'body' => $body, 'attach' => $attach], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
@@ -158,11 +196,15 @@ function notifyRun(array $urls, string $title, string $body, array $attach = [])
 /** Envía a los destinos dados (ids) y anota el resultado en cada uno y en el registro. @return array{sent:int,failed:int,results:array} */
 function notifySend(array $ids, string $event, string $title, string $body, array $attach = []): array {
     $dests = array_values(array_filter(notifyDestinations(), fn($d) => in_array($d['id'] ?? '', $ids, true)));
-    $urls = []; $use = [];
-    foreach ($dests as $d) { $u = notifyDecrypt((string)($d['enc'] ?? '')); if ($u !== null) { $urls[] = $u; $use[] = $d; } }
+    $urls = []; $sendable = []; $byId = [];
+    foreach ($dests as $d) {
+        $u = notifyDecrypt((string)($d['enc'] ?? ''));
+        if ($u === null) { $byId[$d['id']] = ['ok' => false, 'error' => 'No se pudo descifrar la dirección (¿cambió la clave de datos?): vuelve a añadir este destino.']; continue; }
+        $urls[] = $u; $sendable[] = $d;
+    }
     $res = notifyRun($urls, $title, $body, $attach);
-    $now = gmdate('c'); $byId = [];
-    foreach ($use as $i => $d) $byId[$d['id']] = $res[$i] ?? ['ok' => false, 'error' => '—'];
+    $now = gmdate('c'); $use = $dests;
+    foreach ($sendable as $i => $d) $byId[$d['id']] = $res[$i] ?? ['ok' => false, 'error' => '—'];
     if ($byId) notifyUpdate('destinations', function (array $list) use ($byId, $now) {
         foreach ($list as $i => $d) if (isset($byId[$d['id'] ?? ''])) { $list[$i]['lastAt'] = $now; $list[$i]['lastOk'] = $byId[$d['id']]['ok']; $list[$i]['lastError'] = $byId[$d['id']]['error']; }
         return $list;

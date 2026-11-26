@@ -127,3 +127,29 @@ func TestEmbeddedBootVerifier(t *testing.T) { // con OCG_BOOT_FILE apuntando al 
 		t.Fatal("la huella embebida no coincide con el archivo")
 	}
 }
+
+// Intentos en paralelo: la espera entre fallos tiene que valer también para ellos. Antes, todos pasaban la comprobación de la
+// espera a la vez y cada uno calculaba su Argon2id (64 MiB): fuerza bruta sin freno y memoria del servidor agotable.
+func TestLockConcurrentAttemptsAreThrottled(t *testing.T) {
+	g := newLockGate(t.TempDir())
+	salt := make([]byte, 16)
+	_, _ = rand.Read(salt)
+	g.saltHex, g.hashHex = hex.EncodeToString(salt), hex.EncodeToString(argon2.IDKey([]byte(bootCanon(testBoot)), salt, argonTime, argonMemKiB, argonThr, 32))
+	wrong := strings.Replace(testBoot, "dGVzdC12", "eGVzdC12", 1)
+	const n = 8
+	errs := make(chan error, n)
+	start := make(chan struct{})
+	for i := 0; i < n; i++ {
+		go func() { <-start; _, err := g.unlock(wrong); errs <- err }()
+	}
+	close(start)
+	invalid := 0
+	for i := 0; i < n; i++ {
+		if err := <-errs; err != nil && strings.Contains(err.Error(), "no válido") {
+			invalid++
+		}
+	}
+	if invalid != 1 {
+		t.Fatalf("%d de %d intentos simultáneos llegaron a comprobar el code (debe ser 1: los demás esperan)", invalid, n)
+	}
+}

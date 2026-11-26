@@ -668,6 +668,11 @@ function constanciaHandleApi($uri): bool {
             return true;
         }
         constanciaAssignOwner(constanciaDb(), $result['number'], $owner);
+        // OpencriptG › Avisos: a los destinos que lo pidieron, después de responder. Sin datos personales (ni correo ni titular): número,
+        // activo y enlace de verificación.
+        require_once __DIR__ . '/hashcod-notify-lib.php';
+        notifyEventLater('psot.issued', 'Constancia ' . $result['number'] . ' emitida', 'Activo: ' . mb_substr((string)($body['assetName'] ?? ''), 0, 120)
+            . "\nSello de tiempo: " . gmdate('Y-m-d H:i:s', strtotime($result['genTime'])) . " UTC\nVerificación: " . constanciaVerifyUrl($result['number']));
         $row = constanciaRowByNumber(constanciaDb(), $result['number']);
         $pdfReady = false;
         try { constanciaStoredPdf($row); $pdfReady = true; } catch (Throwable) { /* the PDF can be regenerated on download */ }

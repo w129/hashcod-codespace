@@ -12,7 +12,8 @@ guardado tiene un **QR**: al escanearlo, se descarga lo guardado.
 - **Códigos:** el historial de códigos generados (catálogo, lotes, PSOT…). Cada uno se guarda como `.txt`, con su tipo, variante,
   fecha y valor.
 - **Guardado:** lo que ya está en la consigna, con buscador. Al elegir uno se ve su **QR**, su código de recogida, su SHA-256 y su
-  enlace. Botones: **Copiar enlace**, **Descargar** y **QR en PNG** (imagen para imprimir o enviar).
+  enlace. Botones: **Copiar enlace**, **Descargar** y **QR en PNG** (imagen para imprimir o enviar). **Enviar QR** lo manda por Avisos (Telegram, Discord, correo con TLS, webhook HTTPS…;
+  ver `docs/OPENCRIPTG_AVISOS.md`).
 - **Guardar automáticamente:** mientras OpencriptG está abierto en el panel, cada 90 s guarda lo nuevo del laboratorio.
 - **Sin duplicados:** un archivo idéntico (mismo SHA-256) no se guarda dos veces. Se devuelve el que ya estaba y se anota el nuevo
   origen, para que el guardado automático no lo repita.

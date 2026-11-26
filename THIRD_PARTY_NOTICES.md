@@ -313,3 +313,12 @@ THE SOFTWARE.
   source at the link above; see `third_party/filecodebox/HASHCOD-NOTICE.md`.
 - It runs as a separate program (its own Python process, HTTPS on 127.0.0.1 inside the container). The platform talks to it only through
   its HTTP API (`hashcod-consigna-lib.php`) and does not link to it, so it can be replaced with any other FileCodeBox version.
+
+## Apprise (OpencriptG › Avisos)
+
+- Source: https://github.com/caronc/apprise, version 2.3.0, installed from PyPI (`pip install apprise==2.3.0`) into its own venv
+  (`/opt/l8-apprise-py`, see the Dockerfile). Not vendored: nothing of it is copied into this repository.
+- License: BSD 2-Clause. Copyright (c) 2026, Chris Caron. All rights reserved. The full license text ships with the installed
+  package (`apprise-2.3.0.dist-info/licenses/LICENSE`) and is reproduced from there in every image.
+- It runs as a separate program: `hashcod-notify-lib.php` starts `scripts/apprise_send.py` in its own Python process and talks to it
+  over stdin/stdout. Only encrypted destinations (HTTPS/TLS) are accepted.

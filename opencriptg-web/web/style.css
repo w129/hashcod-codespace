@@ -1848,3 +1848,54 @@ button.iad-tr:focus-visible{outline:2px solid #fff;outline-offset:1px}
 .cg-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:4px}.cg-acts a{text-decoration:none}
 @media (max-width:980px){.cg-dialog .lb-wrap{grid-template-columns:1fr}.cg-list{max-height:none}}
 @media (prefers-reduced-motion:reduce){.cg-card{animation:none}.cg-row{transition:none}}
+/* ── Avisos (Apprise): integraciones con estado + formulario lateral (Beautiful UI), chips de eventos (Watermelon UI) ── */
+.nt-dialog .vs-body,.nt-dialog .eoc-body{min-height:0}
+.nt-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:16px;min-height:0}
+.nt-main{display:flex;flex-direction:column;gap:10px;min-width:0}
+.nt-list{display:flex;flex-direction:column;gap:8px;max-height:calc(100vh - 300px);min-height:240px;overflow:auto;padding-right:2px}
+.nt-banner{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:11px;font-size:12.5px;background:#15171a;border:1px solid #2a2d33;color:#cfd3d8}
+.nt-banner.bad{background:#2a1418;border-color:#4a2128;color:#f3b4bc}
+.nt-dest{display:flex;flex-direction:column;gap:9px;padding:12px;border-radius:14px;background:#0f1012;border:1px solid #202227;transition:border-color .15s;animation:obRise .2s cubic-bezier(.2,.8,.2,1)}
+.nt-dest:hover{border-color:#2f3238}
+.nt-dest-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;min-width:0}
+.nt-svc{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;font:700 11.5px "Cascadia Code",Consolas,monospace;color:#cfe3ff;background:linear-gradient(140deg,rgba(57,135,229,.28),rgba(57,135,229,.08));border:1px solid rgba(57,135,229,.35)}
+.nt-dest-t{flex:1 1 170px;min-width:0;display:flex;flex-direction:column;gap:1px}.nt-dest-t strong{font-size:13.2px}.nt-dest-t small{font-size:11px;color:#7d828b}
+.nt-state{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:3px 9px;border-radius:999px;background:#15171a;color:#9aa0a8;border:1px solid #2a2d33}
+.nt-state.ok{background:rgba(43,166,110,.14);color:#6fdcab;border-color:rgba(43,166,110,.35)}
+.nt-state.bad{background:#2a1418;color:#f3b4bc;border-color:#4a2128}
+.nt-err{margin:0;font-size:11.5px;line-height:1.45;color:#f3b4bc;padding:7px 9px;border-radius:9px;background:rgba(74,33,40,.35);overflow-wrap:anywhere}
+.nt-chips{display:flex;flex-wrap:wrap;gap:6px}
+.nt-chip{display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:11.5px;padding:4px 10px;border-radius:999px;cursor:pointer;color:#9aa0a8;background:transparent;border:1px dashed #2f3238;transition:background .15s,color .15s,border-color .15s}
+.nt-chip:hover{color:#e3e5e8;border-color:#3a3e45}
+.nt-chip.on{color:#cfe3ff;background:rgba(57,135,229,.16);border:1px solid rgba(57,135,229,.45)}
+.nt-chip:focus-visible,.nt-x:focus-visible,.nt-link:focus-visible{outline:2px solid #3987e5;outline-offset:2px}
+.nt-dest-acts{display:flex;flex-wrap:wrap;gap:8px}
+.vs-btn.nt-danger{background:#3a161b;border-color:#6b2630;color:#ffc9cf}
+.nt-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.nt-form,.nt-log{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:14px;background:#0f1012;border:1px solid #23252a}
+.nt-form-t{display:inline-flex;align-items:center;gap:7px;font-size:13px}
+.nt-field{display:flex;flex-direction:column;gap:5px;margin:0;padding:0;border:0;min-width:0}
+.nt-field>span,.nt-field legend{font-size:10.5px;color:#7d828b;text-transform:uppercase;letter-spacing:.05em;padding:0;margin-bottom:5px}
+.nt-field input:not([type=checkbox]){width:100%;box-sizing:border-box;font:inherit;font-size:13px;padding:8px 10px;border-radius:9px;color:#e3e5e8;background:#0b0c0d;border:1px solid #2a2d33}
+.nt-field input:not([type=checkbox]):focus{outline:none;border-color:#3987e5;box-shadow:0 0 0 3px rgba(57,135,229,.2)}
+.nt-hint{font-size:11.5px;color:#7d828b}.nt-hint.ok{color:#6fdcab}.nt-hint.bad{color:#f3b4bc}
+.nt-checks{display:flex;flex-direction:column;gap:6px}
+.nt-check{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#cfd3d8;cursor:pointer;min-width:0}
+.nt-check input{accent-color:#3987e5;flex:none}.nt-check small{margin-left:auto;color:#7d828b;font-size:11px}
+.nt-ex summary{cursor:pointer;font-size:12px;color:#9aa0a8}
+.nt-ex ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.nt-ex li{display:flex;flex-direction:column;gap:2px}.nt-ex li span{font-size:11px;color:#7d828b}
+.nt-ex code{font-size:11px;color:#cfd3d8;overflow-wrap:anywhere}.nt-ex p{margin:8px 0 0;font-size:11.5px;color:#7d828b}
+.nt-log ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.nt-log li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;align-items:center}
+.nt-log li small{grid-column:2;font-size:11px;color:#7d828b}.nt-log-t{font-size:12.5px}
+.nt-dot{width:8px;height:8px;border-radius:50%;background:#6fdcab}.nt-dot.bad{background:#f3727f}.nt-dot.mix{background:#e5b54a}
+.nt-muted{margin:0;font-size:12px;color:#7d828b;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nt-link{font:inherit;color:#7fb4f5;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+.nt-pick{align-self:stretch;display:flex;flex-direction:column;gap:9px;padding:12px;border-radius:12px;background:#0b0c0d;border:1px solid rgba(57,135,229,.35);animation:obRise .18s cubic-bezier(.2,.8,.2,1)}
+.nt-pick-h{display:flex;align-items:center;justify-content:space-between}.nt-pick-h strong{display:inline-flex;align-items:center;gap:6px;font-size:12.5px}
+.nt-pick-l{display:flex;flex-direction:column;gap:7px;max-height:160px;overflow:auto}
+.nt-x{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;border:0;background:transparent;color:#9aa0a8;cursor:pointer}.nt-x:hover{background:#1a1c20;color:#e3e5e8}
+.vs-btn.nt-on,.vs-btn.nt-on:hover{border-color:#3987e5;color:#cfe3ff;background:rgba(57,135,229,.16)}
+@media (max-width:980px){.nt-wrap{grid-template-columns:1fr}.nt-list{max-height:none;min-height:0}}
+@media (prefers-reduced-motion:reduce){.nt-dest,.nt-pick{animation:none}.nt-chip,.nt-dest{transition:none}}

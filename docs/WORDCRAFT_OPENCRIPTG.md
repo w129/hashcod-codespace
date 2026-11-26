@@ -20,6 +20,14 @@ integrado tal cual. Corre en el navegador (WebAssembly) dentro de OpencriptG.
   El encabezado se repite en todas las páginas y sale en el PDF.
 - **Abrir del laboratorio:** cualquier documento de los resultados (`/api/outbox`); se abre en su propia ventana de la app (Vista ›
   Cambiar ventanas) y recibe el logotipo como cualquier otro.
+- **Insertar cuenta** (solo en el panel): botón de la barra que lista las **cuentas activas** de la plataforma (no eliminadas ni
+  bloqueadas; `GET /api/admin/accounts`, la misma lista que usa «Enviar», con la sesión del administrador). Se busca por correo o ID,
+  se puede filtrar «Solo Pro» y se elige qué escribir:
+  - **Correo:** el correo de la cuenta, justo donde está el cursor (o en lugar de lo seleccionado), en medio de una frase si hace falta;
+  - **Ficha completa:** Cuenta, ID, Plan, Acceso y Alta, una por línea (si el cursor está en medio de un texto, empieza en una línea
+    nueva).
+  Se escribe con `text.insert` en el documento activo, también en un encabezado si el cursor está ahí. Después el cursor sigue en el
+  documento para continuar escribiendo; Intro inserta la primera cuenta de la búsqueda y Escape cierra la lista sin cerrar WordCraft.
 - **Guardar:** lo que WordCraft guarda o exporta llega a OpencriptG (`wordcraft:save`) y queda en `codes/word/` del laboratorio
   (`POST /api/word/save`).
 - **Enviar a una cuenta** (botón «Enviar» de la cabecera, solo en el panel): manda el documento **tal como está en pantalla, en PDF**,
@@ -58,4 +66,5 @@ Por la cadena completa (Caddy, puerta del panel, OpencriptG en modo web, PHP y P
 - si se quita el encabezado, el logotipo vuelve en segundos;
 - un `.docx` sin encabezado y otro con un encabezado propio lo reciben (el texto propio queda debajo);
 - «Enviar» crea el PDF y lo manda al buzón de una cuenta;
-- descarga con progreso, y sin gráficos acelerados el aviso con «Reintentar».
+- descarga con progreso, y sin gráficos acelerados el aviso con «Reintentar»;
+- «Insertar cuenta» escribe el correo en mitad de una frase (se sigue escribiendo después) y la ficha en líneas propias.

@@ -19,6 +19,7 @@ const WC_LOGO = "/wordcraft-hoja/lockup.png";
 const WC_WASM = "/wordcraft/wordcraft-web-bc9cdbc0b42827ee_bg.wasm";
 const WC_WASM_BYTES = 60994261;            // tamaño del motor sin comprimir (lo que cuenta fetch)
 const WC_MARK = "OpencriptG";              // texto alternativo de la imagen del logotipo
+const WC_VIA: Record<string, string> = { email: "Correo y contraseña", google: "Google", github: "GitHub", apple: "Apple", azure: "Microsoft", gitlab: "GitLab" };
 const WC_EXTS = /\.(docx|docm|dotx|doc|odt|rtf|md|markdown|txt|html?)$/i;
 
 // Descarga del motor (una sola vez por página): progreso compartido entre la precarga del menú y la ventana.
@@ -67,7 +68,7 @@ class WordCraftStudio extends ToolDialog {
   onProgress = () => { if (this.state.status === "download") this.setState({ pct: Math.min(99, Math.floor(wcLoaded / WC_WASM_BYTES * 100)) }); };
   constructor(props: any) {
     super(props);
-    this.state = { ...this.state, status: "download", pct: 0, src: "", doc: "", docs: 0, lib: null, libOpen: false, libQ: "", opening: "", last: null, sending: false, error: "" };
+    this.state = { ...this.state, status: "download", pct: 0, src: "", doc: "", docs: 0, lib: null, libOpen: false, libQ: "", opening: "", last: null, sending: false, error: "", accOpen: false, accQ: "", accs: null, accErr: "", accFmt: "email", accPro: false, inserting: "" };
   }
   onMsg = (e: MessageEvent) => {
     if (!this.frame || e.source !== this.frame.contentWindow || e.origin !== location.origin) return;
@@ -115,11 +116,16 @@ class WordCraftStudio extends ToolDialog {
     this.toast("err", "WordCraft: " + (error || "no se pudo completar"));
   }
   post(msg: any, transfer?: Transferable[]) { this.frame?.contentWindow?.postMessage(msg, location.origin, transfer || []); }
+  focusDoc() {
+    setTimeout(() => {
+      try { this.frame?.focus(); this.frame?.contentWindow?.focus(); (this.frame?.contentDocument?.getElementById("wordcraft_canvas") as any)?.focus?.(); } catch { /* mismo origen: no falla */ }
+    }, 30);
+  }
   get wc(): any { return (this.frame?.contentWindow as any)?.wordcraft; }
   openInApp(name: string, bytes: ArrayBuffer) {
     if (!this.ready) { this.pending = { name, bytes }; return; }
     this.post({ type: "wordcraft:open", version: "1", name, bytes }, [bytes]);
-    setTimeout(() => this.frame?.focus(), 60);
+    this.focusDoc();
   }
   // Una hoja nueva de OpencriptG: carta, en blanco, con el logotipo en el encabezado.
   async newSheet(first = false) {
@@ -228,8 +234,73 @@ class WordCraftStudio extends ToolDialog {
       return { kind: "file", name: title + ".pdf", data: obB64Bytes(new Uint8Array(doc.bytes)), title };
     } finally { this.setState({ sending: false }); }
   }
+  // ── Insertar cuenta (solo en el panel): las cuentas activas de la plataforma; la elegida se escribe donde está el cursor ──
+  // Activas = no eliminadas ni bloqueadas (GET /api/admin/accounts, la misma lista que usa «Enviar», con la sesión del administrador).
+  async loadAccounts() {
+    this.setState({ accOpen: !this.state.accOpen, accQ: "", libOpen: false });
+    if (this.state.accs && !this.state.accErr) return;
+    this.setState({ accs: null, accErr: "" });
+    try {
+      const r = await fetch("/api/admin/accounts", { credentials: "same-origin", cache: "no-store" });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || !d.ok) throw new Error(d.error || `No se pudieron leer las cuentas (HTTP ${r.status}).`);
+      this.setState({ accs: (d.accounts || []).filter((a: any) => !a.banned && a.email) });
+    } catch (e: any) { this.setState({ accs: [], accErr: e?.message || "No se pudieron leer las cuentas" }); }
+  }
+  accText(a: any): { text: string; paragraphs: boolean } {
+    if (this.state.accFmt === "email") return { text: String(a.email), paragraphs: false };
+    const ts = (n: any) => { const v = Number(n) || 0; return v ? new Date(v > 1e12 ? v : v * 1000).toLocaleDateString("es", { day: "2-digit", month: "long", year: "numeric" }) : "—"; };
+    return { paragraphs: true, text: [`Cuenta: ${a.email}`, `ID: ${a.id}`, `Plan: ${a.pro ? "Pro" : "Gratis"}`, `Acceso: ${WC_VIA[a.provider] || a.provider}`, `Alta: ${ts(a.createdAt)}`].join("\n") };
+  }
+  // Se escribe en el documento activo, en el punto del cursor (o en lugar de lo seleccionado), como si se tecleara.
+  async insertAccount(a: any) {
+    const wc = this.wc; if (!wc?.execute) return;
+    this.setState({ inserting: a.id });
+    try {
+      for (let i = 0; i < 20 && this.stamping; i++) await new Promise(r => setTimeout(r, 150));
+      let list: any = null; try { list = await wc.execute("view.switchWindows", {}); } catch { list = null; }
+      if (!list?.documents?.some((d: any) => d.active)) throw new Error("Abre o crea un documento primero");
+      const t = this.accText(a);
+      if (t.paragraphs) {
+        // la ficha va en párrafos propios: si el cursor está en medio de un texto, empieza en una línea nueva
+        const sel = (await wc.docInspect({ text: false }).catch(() => null))?.selection;
+        if (sel && (sel.focus?.off || 0) > 0) await wc.execute("text.newParagraph", {});
+        await wc.execute("text.insert", { text: t.text, paragraphs: true });
+      } else await wc.execute("text.insert", { text: t.text });
+      this.setState({ accOpen: false, inserting: "" });
+      this.toast("ok", `Insertado en el documento: ${a.email}`);
+      this.focusDoc();
+    } catch (e: any) { this.setState({ inserting: "" }); this.toast("err", "No se pudo insertar: " + (e?.message || e)); }
+  }
+  renderAccounts() {
+    const s = this.state; const q = s.accQ.trim().toLowerCase();
+    const all: any[] = s.accs || [];
+    const list = all.filter((a: any) => (!s.accPro || a.pro) && (!q || String(a.email).toLowerCase().includes(q) || String(a.id).startsWith(q)));
+    const esc = (e: any) => { if (e.key === "Escape") { e.nativeEvent.ocgHandled = true; e.preventDefault(); this.setState({ accOpen: false }); this.focusDoc(); } };
+    return h("div", { className: "pc-lib wc-acc", role: "dialog", "aria-label": "Insertar cuenta activa", onKeyDown: esc },
+      h("div", { className: "wc-acc-head" }, h("strong", null, "Cuentas activas"), s.accs ? h("span", null, `${all.length}`) : null,
+        h("small", null, "Se escribe donde está el cursor")),
+      h("div", { className: "vs-search" }, ic("search", "small-icon"), h("input", { autoFocus: true, value: s.accQ, placeholder: "Buscar por correo o ID", "aria-label": "Buscar cuenta",
+        onChange: (e: any) => this.setState({ accQ: e.target.value }), onKeyDown: (e: any) => { if (e.key === "Enter" && list[0] && !s.inserting) { e.preventDefault(); void this.insertAccount(list[0]); } } })),
+      h("div", { className: "wc-acc-opts" },
+        h("div", { className: "wc-seg", role: "radiogroup", "aria-label": "Qué se escribe" },
+          [["email", "Correo"], ["ficha", "Ficha completa"]].map(([k, l]) => h("button", { key: k, type: "button", role: "radio", "aria-checked": s.accFmt === k, className: s.accFmt === k ? "on" : "", onClick: () => this.setState({ accFmt: k }) }, l))),
+        h("button", { type: "button", className: "ob-chip" + (s.accPro ? " on" : ""), "aria-pressed": s.accPro, onClick: () => this.setState({ accPro: !s.accPro }) }, "Solo Pro")),
+      s.accFmt === "ficha" ? h("div", { className: "wc-acc-preview", "aria-hidden": "true" }, "Cuenta · ID · Plan · Acceso · Alta, una por línea") : null,
+      h("div", { className: "pc-lib-list", role: "listbox", "aria-label": "Cuentas" },
+        s.accs === null ? h("div", { className: "vs-noresult" }, h("span", { className: "vs-spin" }), "Cargando cuentas…")
+          : s.accErr ? h("div", { className: "vs-noresult" }, ic("info"), h("strong", null, "No se pudieron leer las cuentas"), h("span", null, s.accErr),
+              h("button", { className: "vs-btn", onClick: () => { this.setState({ accOpen: false, accs: null }); void this.loadAccounts(); } }, ic("refresh", "small-icon"), "Reintentar"))
+          : !list.length ? h("div", { className: "vs-noresult" }, ic("user"), h("strong", null, all.length ? "Sin resultados" : "No hay cuentas activas"))
+          : list.slice(0, 150).map((a: any) => h("button", { key: a.id, role: "option", className: "ob-row", disabled: !!s.inserting, title: `Insertar ${a.email}`, onClick: () => void this.insertAccount(a) },
+              h("span", { className: "ob-av", "aria-hidden": "true" }, String(a.email).slice(0, 1).toUpperCase()),
+              h("span", { className: "ob-t" }, h("strong", { className: "truncate" }, a.email),
+                h("small", { className: "truncate" }, `${WC_VIA[a.provider] || a.provider} · ${a.lastSignIn ? "entró " + relTime(new Date((a.lastSignIn > 1e12 ? a.lastSignIn : a.lastSignIn * 1000)).toISOString()) : "sin entrar aún"}`)),
+              a.pro ? h("span", { className: "wc-pro" }, "Pro") : null,
+              s.inserting === a.id ? h("span", { className: "vs-spin" }) : ic("plus", "small-icon wc-acc-add")))));
+  }
   async loadLib() {
-    this.setState({ libOpen: !this.state.libOpen, libQ: "" });
+    this.setState({ libOpen: !this.state.libOpen, libQ: "", accOpen: false });
     if (this.state.lib) return;
     try { const r = await api("/api/outbox", "POST", { action: "list" }); this.setState({ lib: (r.items || []).filter((f: any) => WC_EXTS.test(f.name)) }); }
     catch (e: any) { this.setState({ lib: [] }); this.toast("err", e?.message || "No se pudieron leer los resultados"); }
@@ -284,7 +355,7 @@ class WordCraftStudio extends ToolDialog {
       h("button", { className: "vs-btn vs-primary", disabled: !on, onClick: () => void this.newSheet() }, ic("plus", "small-icon"), "Nueva hoja"),
       h("div", { className: "pc-lib-wrap" },
         h("button", { className: "vs-btn", "aria-expanded": s.libOpen, disabled: !on, onClick: () => void this.loadLib() }, ic("folder", "small-icon"), "Abrir del laboratorio"),
-        s.libOpen ? h("div", { className: "pc-lib", role: "dialog", "aria-label": "Documentos del laboratorio" },
+        s.libOpen ? h("div", { className: "pc-lib", role: "dialog", "aria-label": "Documentos del laboratorio", onKeyDown: (e: any) => { if (e.key === "Escape") { e.nativeEvent.ocgHandled = true; e.preventDefault(); this.setState({ libOpen: false }); } } },
           h("div", { className: "vs-search" }, ic("search", "small-icon"), h("input", { autoFocus: true, value: s.libQ, placeholder: "Buscar documento por nombre o herramienta", "aria-label": "Buscar documento", onChange: (e: any) => this.setState({ libQ: e.target.value }) })),
           h("div", { className: "pc-lib-list", role: "listbox" },
             s.lib === null ? h("div", { className: "vs-noresult" }, h("span", { className: "vs-spin" }), "Buscando documentos…")
@@ -292,9 +363,12 @@ class WordCraftStudio extends ToolDialog {
               : lib.slice(0, 100).map((f: any) => h("button", { key: f.path, role: "option", className: "ob-row", disabled: !!s.opening, onClick: () => void this.openFromLab(f) },
                   h("span", { className: "ob-ico" }, (f.name.split(".").pop() || "DOC").toUpperCase().slice(0, 4)), h("span", { className: "ob-t" }, h("strong", { className: "truncate" }, f.name), h("small", { className: "truncate" }, `${f.tool || "Laboratorio"} · ${obSize(f.size)}`)),
                   s.opening === f.path ? h("span", { className: "vs-spin" }) : null)))) : null),
+      OCG_WEB ? h("div", { className: "pc-lib-wrap" },
+        h("button", { className: "vs-btn", "aria-expanded": s.accOpen, disabled: !on, title: "Escribe en el documento, donde está el cursor, una cuenta activa de la plataforma", onClick: () => void this.loadAccounts() }, ic("user", "small-icon"), "Insertar cuenta"),
+        s.accOpen ? this.renderAccounts() : null) : null,
       s.doc ? h("span", { className: "wc-doc", title: `${s.doc}${s.docs > 1 ? ` · ${s.docs} documentos abiertos (Vista › Cambiar ventanas)` : ""}` },
         h("img", { src: ocgUrl(WC_LOGO), alt: "", "aria-hidden": "true" }), h("span", { className: "truncate" }, s.doc), s.docs > 1 ? h("small", null, `+${s.docs - 1}`) : null) : null,
-      h("span", { className: "pc-hint" }, ic("check", "small-icon"), "El logotipo de OpencriptG va en el encabezado de todo documento, también en los de ", h("b", null, "Archivo › Nuevo"), ". ", h("b", null, "Enviar"), " lo manda en PDF."),
+      h("span", { className: "pc-hint wc-hint", title: "El logotipo de OpencriptG va en el encabezado de todo documento, también en los de Archivo › Nuevo. Enviar lo manda en PDF al buzón de la cuenta." }, ic("check", "small-icon"), h("span", { className: "truncate" }, "Logotipo de OpencriptG en todo documento · ", h("b", null, "Enviar"), " lo manda en PDF")),
       s.last ? h("button", { className: "vs-btn", onClick: () => void this.download(), title: s.last.path }, ic("download", "small-icon"), OCG_WEB ? "Descargar " + s.last.name : "Mostrar " + s.last.name) : null);
     const engines = h("div", { className: "eoc-engines" }, h("span", { className: "eoc-engine on" }, "WordCraft 0.18 · Rust → WebAssembly"), h("span", { className: "eoc-engine on" }, "Word (.docx), ODT, RTF, Markdown"), h("span", { className: "eoc-engine on" }, "Exporta a PDF"),
       s.status === "ready" ? h("span", { className: "eoc-engine on" }, this.backends[this.attempt] === "webgl" ? "Gráficos WebGL2" : "Gráficos WebGPU") : null);

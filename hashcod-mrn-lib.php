@@ -291,8 +291,14 @@ function mrnRagRetrieve(string $question, int $k = 6): array {
 /* ---------- skills propuestas para un rol (extractivo, con cita) ---------- */
 
 const MRN_CUES = '(?:habilidades|skills|competencias|conocimientos|requisitos|requerimientos|experiencia\s+en|dominio\s+de|manejo\s+de|herramientas|tecnolog[ií]as|stack|requirements|responsabilidades|funciones|perfil|se\s+requiere|imprescindible|deseable)';
+// calificativos y palabras que, solos, no son una skill; y verbos auxiliares que no empiezan una («estar pendiente»)
+const MRN_VAGUE = ['medio', 'media', 'bajo', 'baja', 'alto', 'alta', 'elevado', 'elevada', 'frecuencia', 'nivel', 'grado', 'poco', 'mucho', 'nada', 'siempre',
+    'nunca', 'casi', 'si', 'no', 'otro', 'otros', 'otra', 'otras', 'varios', 'general', 'bueno', 'buena', 'malo', 'mala', 'regular', 'adecuado', 'adecuada',
+    'suficiente', 'insuficiente', 'parcial', 'total', 'escaso', 'escasa', 'excelente', 'aceptable', 'deficiente', 'ninguno', 'ninguna', 'puntos', 'criterio', 'criterios'];
+const MRN_AUX = ['estar', 'ser', 'tener', 'haber', 'hacer', 'ir', 'poder', 'deber', 'esta', 'es', 'son', 'hay', 'tiene', 'puede', 'debe'];
 const MRN_STOP = ['de', 'del', 'la', 'el', 'los', 'las', 'en', 'con', 'para', 'por', 'un', 'una', 'y', 'o', 'e', 'a', 'al', 'su', 'sus', 'que', 'se', 'es', 'muy', 'buen', 'buena',
-    'the', 'and', 'or', 'of', 'to', 'in', 'with', 'for', 'a', 'an', 'experiencia', 'conocimientos', 'conocimiento', 'manejo', 'años', 'año', 'nivel', 'otros', 'etc'];
+    'the', 'and', 'or', 'of', 'to', 'in', 'with', 'for', 'a', 'an', 'experiencia', 'conocimientos', 'conocimiento', 'manejo', 'años', 'año', 'nivel', 'otros', 'etc',
+    'segun', 'sobre', 'entre', 'hasta', 'desde', 'como', 'cuando', 'donde', 'sin', 'tras', 'ante', 'mas', 'menos', 'muy', 'lo', 'le', 'les', 'mi', 'tu', 'este', 'esta', 'ese', 'esa'];
 
 /** Frases candidatas de un fragmento: elementos de listas y lo que sigue a «Requisitos:», «Skills:», «Experiencia en…». */
 function mrnPhrases(string $text): array {
@@ -308,9 +314,15 @@ function mrnPhrases(string $text): array {
         foreach (preg_split('/\s*(?:[,;\/|]|\s+y\s+|\s+e\s+|\s+and\s+|\s+o\s+|\s+or\s+)\s*/iu', $x) ?: [] as $p) {
             $p = trim(preg_replace('/^(?:' . MRN_CUES . ')\s*[:：]?\s*/iu', '', $p) ?? $p, " \t.:-–—·*\"'«»");
             $p = preg_replace('/^(?:experiencia|conocimientos?|manejo|dominio|uso)\s+(?:en|de|con)\s+/iu', '', $p) ?? $p;
+            $p = trim(preg_replace('/^(?:\d+(?:\.\d+)*\.?|[a-z]\)|[ivx]+\.)\s+/iu', '', $p) ?? $p);   // sin la numeración: «1.1.», «2.3», «a)», «iv.»
             $words = preg_split('/\s+/u', $p, -1, PREG_SPLIT_NO_EMPTY) ?: [];
-            if (count($words) < 1 || count($words) > 4 || mb_strlen($p) < 2 || mb_strlen($p) > 40 || preg_match('/^\d+$/', $p)) continue;
-            if (!array_diff(array_map(fn($w) => adminSearchFold($w), $words), MRN_STOP)) continue;
+            if (count($words) < 1 || count($words) > 4 || mb_strlen($p) < 2 || mb_strlen($p) > 40 || preg_match('/^[\d.,%]+$/', $p)) continue;
+            $folded = array_map(fn($w) => adminSearchFold($w), $words);
+            if (!array_diff($folded, MRN_STOP)) continue;
+            // una skill no empieza ni termina en palabra vacía («bajo según el»), no es solo un calificativo («medio», «frecuencia elevada»)
+            // ni empieza por un verbo auxiliar («estar pendiente»)
+            if (in_array($folded[0], MRN_STOP, true) || in_array(end($folded), MRN_STOP, true) || in_array($folded[0], MRN_AUX, true)) continue;
+            if (!array_diff($folded, MRN_VAGUE, MRN_STOP)) continue;
             $phrases[] = $p;
         }
     }

@@ -1903,7 +1903,7 @@ button.iad-tr:focus-visible{outline:2px solid #fff;outline-offset:1px}
 .mr-dialog .vs-body{min-height:0}
 .mr-wrap{display:flex;flex-direction:column;gap:12px;min-height:0}
 .mr-main{display:flex;flex-direction:column;gap:12px;min-width:0}
-.mr-roles{display:flex;flex-direction:column;gap:10px;max-height:calc(100vh - 380px);min-height:200px;overflow:auto;padding-right:2px}
+.mr-roles{display:flex;flex-direction:column;gap:10px}
 .mr-role{display:flex;flex-direction:column;gap:9px;padding:12px;border-radius:14px;background:#0f1012;border:1px solid #202227;transition:border-color .15s;animation:obRise .2s cubic-bezier(.2,.8,.2,1)}
 .mr-role:focus-within{border-color:#2f3a4a}
 .mr-role-h{display:flex;align-items:center;gap:9px}
@@ -1936,5 +1936,4 @@ button.iad-tr:focus-visible{outline:2px solid #fff;outline-offset:1px}
 .mr-acc span.truncate{flex:1;min-width:0}
 .mr-av{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-weight:700;font-size:12px;color:#cfe3ff;background:rgba(57,135,229,.2)}
 .nt-dest.on{border-color:#3987e5}
-@media (max-width:980px){.mr-roles{max-height:none;min-height:0}}
 @media (prefers-reduced-motion:reduce){.mr-role{animation:none}.mr-chip.sugg,.mr-acc{transition:none}}

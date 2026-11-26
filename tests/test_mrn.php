@@ -66,6 +66,14 @@ check(array_filter($all, fn($s) => !str_contains(adminSearchFold(implode(' ', ar
 check($prop[0]['motor'] === 'BM25', 'sin modelos ni RAGFlow, el motor es BM25 local');
 check(mrnRagDelete($d2['id']) && count(mrnRagDocs()) === 1, 'borrar un documento');
 
+// --- propuestas limpias: sin numeración, palabras vacías al borde, calificativos sueltos ni verbos auxiliares
+$matriz = "# Conocimiento estructurado\n\nCriterios:\n- 1.1. Comunicación científica\n- medio\n- bajo según el\n- estar pendiente\n- frecuencia elevada\n- Privacidad de datos\n- 2.3 Análisis estadístico\n- Revisión por pares\n";
+[$dm] = mrnRagAdd('Matriz.md', $matriz);
+$ce = array_map(fn($x) => $x['skill'], mrnRagPropose(['Conocimiento estructurado'])[0]['skills']);
+check(!array_intersect(['medio', 'bajo según el', 'estar pendiente', 'frecuencia elevada', 'bajo'], $ce), 'sin ruido: ni «medio», ni «bajo según el», ni «estar pendiente» (' . implode(', ', $ce) . ')');
+check(count(array_intersect(['comunicación científica', 'privacidad de datos', 'análisis estadístico', 'revisión por pares'], $ce)) === 4, 'y con lo útil, sin su numeración «1.1.»');
+mrnRagDelete($dm['id']);
+
 // --- RAGFlow: solo HTTPS, y el contrato de su API
 putenv('RAGFLOW_URL=http://ragflow.example'); putenv('RAGFLOW_API_KEY=k');
 check(!mrnRagflowEnabled(), 'RAGFlow por http:// no se usa');

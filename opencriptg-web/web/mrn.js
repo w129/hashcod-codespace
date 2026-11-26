@@ -159,11 +159,30 @@ class MrnStudio extends ToolDialog {
     async create() {
         var _a;
         const s = this.state;
-        const roles = s.roles.map((r) => ({ nombre: r.nombre.trim(), skills: r.skills })).filter((r) => r.nombre);
-        if (roles.length < 2 || roles.some((r) => !r.skills.length)) {
-            this.toast("err", "Hacen falta al menos 2 roles, cada uno con 1 skill o más");
+        // Se entrena con lo que hay: un rol sin skills escritas usa las propuestas de los documentos (las mismas que se ven en pantalla).
+        const filled = [];
+        const named = s.roles.filter((r) => r.nombre.trim());
+        const roles = named.map((r) => {
+            var _a;
+            const nombre = r.nombre.trim();
+            if (r.skills.length)
+                return { nombre, skills: r.skills };
+            const sugg = (((_a = s.prop[nombre.toLowerCase()]) === null || _a === void 0 ? void 0 : _a.skills) || []).map((x) => x.skill);
+            if (sugg.length)
+                filled.push(nombre);
+            return { nombre, skills: sugg.slice(0, 64) };
+        });
+        if (roles.length < 2) {
+            this.toast("err", `Hacen falta al menos 2 roles con nombre (hay ${roles.length})`);
             return;
         }
+        const empty = roles.filter((r) => !r.skills.length).map((r) => `«${r.nombre}»`);
+        if (empty.length) {
+            this.toast("err", `${empty.join(", ")} sin skills: escribe alguna o pulsa «Proponer skills desde documentos»`);
+            return;
+        }
+        if (filled.length)
+            this.setState((st) => ({ roles: st.roles.map((r) => !r.skills.length && filled.includes(r.nombre.trim()) ? { ...r, skills: roles.find((x) => x.nombre === r.nombre.trim()).skills } : r) }));
         if (!s.codeId) {
             this.toast("err", "Elige el code con el que se cifrará la MRN");
             return;
@@ -177,7 +196,7 @@ class MrnStudio extends ToolDialog {
             const md = built.metadata || {};
             const usedRag = Object.keys(s.prop).length > 0;
             const st = await mrFetch({ action: "store", envelope: sealed.envelope, summary: { roles: roles.map((r) => r.nombre), skills: Object.keys(md.skills_map || {}).length, precision: md.precision_entrenamiento, arquitectura: md.arquitectura, rag: usedRag } });
-            this.toast("ok", `MRN «${st.item.name}» entrenada y guardada cifrada · precisión ${Math.round(((_a = md.precision_entrenamiento) !== null && _a !== void 0 ? _a : 0) * 100)} %`);
+            this.toast("ok", `MRN «${st.item.name}» entrenada y guardada cifrada · precisión ${Math.round(((_a = md.precision_entrenamiento) !== null && _a !== void 0 ? _a : 0) * 100)} %${filled.length ? ` · ${filled.length === 1 ? "1 rol" : filled.length + " roles"} con las skills de los documentos` : ""}`);
             this.setState({ tab: "guardadas", name: "", roles: [mrNewRole(), mrNewRole()], prop: {} });
             void this.load();
         }
@@ -263,7 +282,7 @@ class MrnStudio extends ToolDialog {
             }
             else if (e.key === "Backspace" && !r.draft && r.skills.length)
                 this.setRole(r.key, { skills: r.skills.slice(0, -1) }); },
-            onBlur: () => r.draft.trim() && this.addSkills(r.key, r.draft) })), p ? h("div", { className: "mr-sugg" }, h("small", null, ic("spark", "small-icon"), sugg.length ? `Propuestas de los documentos (${p.motor}) · pulsa para añadir` : p.skills.length ? "Todas las propuestas ya están añadidas" : "Los documentos no dicen nada de este rol"), sugg.length ? h("div", { className: "mr-chips" }, sugg.map((x) => h("button", { key: x.skill, type: "button", className: "mr-chip sugg", title: `«…${x.cita}…»\n— ${x.docs.join(", ")}`, onClick: () => this.setRole(r.key, { skills: [...r.skills, x.skill].slice(0, 64) }) }, ic("plus", "small-icon"), x.skill))) : null, sugg.length > 1 ? h("button", { type: "button", className: "nt-link", onClick: () => this.setRole(r.key, { skills: [...r.skills, ...sugg.map((x) => x.skill)].slice(0, 64) }) }, "Añadir todas") : null) : null);
+            onBlur: () => r.draft.trim() && this.addSkills(r.key, r.draft) })), p ? h("div", { className: "mr-sugg" }, h("small", null, ic("spark", "small-icon"), sugg.length ? r.skills.length ? `Propuestas de los documentos (${p.motor}) · pulsa para añadir` : `Propuestas de los documentos (${p.motor}) · se usan al entrenar si no añades otras` : p.skills.length ? "Todas las propuestas ya están añadidas" : "Los documentos no dicen nada de este rol"), sugg.length ? h("div", { className: "mr-chips" }, sugg.map((x) => h("button", { key: x.skill, type: "button", className: "mr-chip sugg", title: `«…${x.cita}…»\n— ${x.docs.join(", ")}`, onClick: () => this.setRole(r.key, { skills: [...r.skills, x.skill].slice(0, 64) }) }, ic("plus", "small-icon"), x.skill))) : null, sugg.length > 1 ? h("button", { type: "button", className: "nt-link", onClick: () => this.setRole(r.key, { skills: [...r.skills, ...sugg.map((x) => x.skill)].slice(0, 64) }) }, "Añadir todas") : null) : null);
     }
     renderCrear() {
         var _a, _b;

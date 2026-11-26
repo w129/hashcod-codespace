@@ -1800,3 +1800,14 @@ button.iad-tr:focus-visible{outline:2px solid #fff;outline-offset:1px}
 @media (max-width:560px){.ps-add{grid-template-columns:1fr}.ps-sheet-grid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.ps-code,.ps-pick{animation:none}.ps-add-btn{transition:none}.ps-add-btn:hover:not(:disabled){transform:none}}
 .ps-side>*{flex:none}
+/* PSOT · laboratorio (huella DVC-FP/1 del activo y procedencia de los códigos) */
+.ps-dvc{display:flex;align-items:center;gap:10px;padding:9px 11px;margin-bottom:10px;border-radius:11px;border:1px solid #23314f;background:linear-gradient(90deg,rgba(57,135,229,.08),transparent)}
+.ps-dvc.bad{border-color:rgba(229,83,75,.45);background:rgba(229,83,75,.06)}
+.ps-dvc>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.ps-dvc strong{font-size:12px}.ps-dvc small{font-size:11.5px;color:#8a8f98}
+.ps-dvc code{font:600 12px "Cascadia Code",Consolas,monospace;color:#cfe0ff;overflow-wrap:anywhere}
+.ps-dvc-ic{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#15213a;border:1px solid #2a3b60;color:#8ab4ff}
+.ps-dvc-tag{flex:none;font-size:10px;font-weight:700;letter-spacing:.04em;padding:2px 8px;border-radius:999px;background:#15213a;color:#8ab4ff;border:1px solid #2a3b60}
+.ps-src{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:#8ab4ff}
+.ps-result-lab{display:inline-flex;align-items:center;gap:6px}.ps-result-lab code{font-size:11.5px;color:#cfe0ff}
+.ps-sheet-src{max-width:100%;font:8px "Cascadia Code",Consolas,monospace !important;color:#1c3170 !important}
+.ps-sheet-brand{display:inline-flex;align-items:center;gap:4px}.ps-sheet-sep{width:1px;height:12px;background:#d6d6d1;margin:0 4px}.ps-sheet-brand img{width:12px;height:12px;filter:invert(1)}

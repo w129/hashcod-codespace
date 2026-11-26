@@ -86,13 +86,53 @@ $rw = constanciaSeal($base + ['codes' => $six]);
 file_put_contents($tmp . '/w.pdf', constanciaRenderPdf(rowOf($pdo, $rw['number'])));
 if ($out = getenv('CONSTANCIA_CODES_OUT')) copy($tmp . '/w.pdf', preg_replace('/\.pdf$/', '-6.pdf', $out));
 [, $infoW] = constanciaRun(['pdfinfo', $tmp . '/w.pdf']);
-check(str_contains($infoW, 'Pages:           3'), 'seis códigos caben en la página 3');
+preg_match('/Pages:\s+(\d+)/', $infoW, $pm); $pagesW = (int)($pm[1] ?? 0);
+[, $txtW] = constanciaRun(['pdftotext', '-f', '3', '-layout', $tmp . '/w.pdf', '-']);
+check($pagesW >= 3 && $pagesW <= 4 && str_contains($txtW, "Página $pagesW de $pagesW") && substr_count($txtW, '/6') === 6, "seis códigos densos: lo que no cabe a tamaño legible sigue en la página siguiente ($pagesW páginas)");
 if (trim((string)shell_exec('command -v zbarimg'))) {
-    constanciaRun(['pdftoppm', '-f', '3', '-l', '3', '-r', '200', '-png', '-singlefile', $tmp . '/w.pdf', $tmp . '/w3']);
-    [, $scanW] = constanciaRun(['zbarimg', '-q', $tmp . '/w3.png']);
+    $scanW = '';
+    for ($pg = 3; $pg <= $pagesW; $pg++) {
+        constanciaRun(['pdftoppm', '-f', (string)$pg, '-l', (string)$pg, '-r', '200', '-png', '-singlefile', $tmp . '/w.pdf', $tmp . "/w$pg"]);
+        $scanW .= constanciaRun(['zbarimg', '-q', $tmp . "/w$pg.png"])[1];
+    }
     check(str_contains($scanW, "CODE-128:$long48") && str_contains($scanW, "CODE-128:$uuid"), 'los dos Code 128 se leen (48 caracteres y UUID)');
     check(str_contains($scanW, "QR-Code:$qr600") && str_contains($scanW, 'QR-Code:OCG corto'), 'los dos QR se leen (600 caracteres y corto)');
 }
+// --- laboratorio OpencriptG: huella DVC-FP/1 del activo y procedencia de cada código, firmadas
+$dig = $base['digest'];
+$dvc = ['protocol' => 'DVC-FP/1', 'id' => 'DVC1-ABCD-EFGH-IJKL-MNOP-QRST-UVWX', 'merkle' => str_repeat('ab', 32), 'srcHash' => hash('sha256', hex2bin($dig)), 'engine' => '1.0.0'];
+$labIn = ['app' => 'OpencriptG', 'version' => '10.1.0', 'tool' => 'PSOT', 'dvc' => $dvc];
+[$lab, $le] = constanciaValidateLaboratory($labIn, $dig);
+check(!$le && $lab['dvc']['id'] === $dvc['id'] && $lab['dvc']['basis'] === 'canonical' && $lab['dvc']['input'] === 'asset-digest', 'bloque del laboratorio válido (OpencriptG · PSOT · DVC-FP/1)');
+check(constanciaValidateLaboratory(['dvc' => ['srcHash' => str_repeat('0', 64)] + $dvc] + $labIn, $dig)[1] === ['laboratory' => 'dvc_mismatch'], 'una huella DVC de otro activo se rechaza (srcHash ≠ SHA-256 de la huella del activo)');
+check(constanciaValidateLaboratory(['app' => 'Otro'] + $labIn, $dig)[1] === ['laboratory' => 'invalid'], 'solo OpencriptG puede figurar como laboratorio');
+check(constanciaValidateLaboratory(['dvc' => ['id' => 'xx'] + $dvc] + $labIn, $dig)[1] === ['laboratory' => 'dvc_invalid'], 'formato DVC1-… obligatorio');
+check(constanciaValidateCodes([['kind' => 'qr', 'value' => 'x', 'source' => ['origin' => 'magia']]])[1] === ['codes' => '0:source'], 'origen del código: manual, historial o catálogo');
+$withSrc = [['kind' => 'barcode', 'label' => 'Clave AES', 'value' => 'OCG-AES-0001', 'source' => ['origin' => 'catalogo', 'type' => 'AES-256 Key', 'std' => 'NIST FIPS 197']],
+    ['kind' => 'text', 'value' => 'nota', 'source' => ['origin' => 'manual']]];
+$rl = constanciaSeal($base + ['codes' => $withSrc, 'laboratory' => $labIn]);
+$credL = json_decode(rowOf($pdo, $rl['number'])['credential_json'], true)['credentialSubject'];
+check(($credL['laboratory']['dvc']['id'] ?? '') === $dvc['id'] && ($credL['codes'][0]['source']['std'] ?? '') === 'NIST FIPS 197', 'laboratorio y procedencia van dentro de la credencial firmada');
+file_put_contents($tmp . '/l.pdf', constanciaRenderPdf(rowOf($pdo, $rl['number'])));
+if ($out = getenv('CONSTANCIA_CODES_OUT')) copy($tmp . '/l.pdf', preg_replace('/\.pdf$/', '-lab.pdf', $out));
+[, $p1] = constanciaRun(['pdftotext', '-f', '1', '-l', '1', '-layout', $tmp . '/l.pdf', '-']);
+[, $p3] = constanciaRun(['pdftotext', '-f', '3', '-l', '3', '-layout', $tmp . '/l.pdf', '-']);
+check(str_contains($p1, 'Emitida desde el laboratorio OpencriptG 10.1.0') && str_contains($p1, $dvc['id']) && str_contains($p1, 'emitida desde el laboratorio OpencriptG'),
+    'página 1: ficha del laboratorio con la huella DVC-FP/1');
+check(str_contains($p3, 'Catálogo OpencriptG · AES-256 Key · NIST FIPS 197') && str_contains($p3, 'SHA-256 ' . substr(hash('sha256', 'OCG-AES-0001'), 0, 24)), 'página 3: procedencia del código y SHA-256 de su valor');
+[, $p2] = constanciaRun(['pdftotext', '-f', '2', '-l', '2', '-layout', $tmp . '/l.pdf', '-']);
+check(str_contains($p2, 'OpencriptG 10.1.0') && str_contains($p2, 'DVC1-ABCD'), 'página 2: el anexo recoge el laboratorio y la huella DVC');
+// peor caso del anexo: IA con procedencia completa, licencia, descripción y laboratorio: nada se sale de su sitio
+$worst = ['aiUse' => 'generated', 'license' => 'CC BY-NC-SA 4.0', 'description' => str_repeat('Descripción larga del activo. ', 15),
+    'aiProvenance' => ['generator' => 'Modelo de imagen v3 con ajustes finos del estudio', 'humanContribution' => str_repeat('Edición manual. ', 20), 'promptSha512' => hash('sha512', 'prompt')],
+    'laboratory' => $labIn, 'codes' => $withSrc] + $base;
+$rx = constanciaSeal($worst);
+$errFile = $tmp . '/render.err';
+$rowX = rowOf($pdo, $rx['number']);
+file_put_contents($tmp . '/x.pdf', constanciaRenderPdf($rowX));
+if ($out = getenv('CONSTANCIA_CODES_OUT')) copy($tmp . '/x.pdf', preg_replace('/\.pdf$/', '-worst.pdf', $out));
+[, $p2x] = constanciaRun(['pdftotext', '-f', '2', '-l', '2', '-layout', $tmp . '/x.pdf', '-']);
+check(str_contains($p2x, 'Declaración del solicitante') && str_contains($p2x, 'Huella del prompt') && str_contains($p2x, 'DVC1-ABCD') && str_contains($p2x, 'Licencia'), 'anexo completo en el peor caso (IA, licencia, descripción y laboratorio)');
 $plain = constanciaSeal($base);
 file_put_contents($tmp . '/p.pdf', constanciaRenderPdf(rowOf($pdo, $plain['number'])));
 [, $info2] = constanciaRun(['pdfinfo', $tmp . '/p.pdf']);

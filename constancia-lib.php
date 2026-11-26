@@ -21,7 +21,7 @@
 
 if (!function_exists('secretGet')) require_once __DIR__ . '/secrets.php';
 
-const CONSTANCIA_TEMPLATE_VERSION = 'psot-constancia-v4';
+const CONSTANCIA_TEMPLATE_VERSION = 'psot-constancia-v5';
 const CONSTANCIA_DECLARATION = 'Declaro que soy el autor o titular legítimo del activo descrito, que la información aportada es veraz y que entiendo que esta constancia prueba la existencia, integridad y autoría declarada del activo, sin sustituir registros ante ONAPI u ONDA.';
 const CONSTANCIA_ASSET_TYPES = ['model' => 'Modelo', 'weights' => 'Pesos', 'dataset' => 'Dataset', 'prompt' => 'Prompt', 'prompt_pack' => 'Paquete de prompts', 'agent' => 'Agente', 'skill' => 'Skill', 'code' => 'Código', 'output' => 'Output'];
 const CONSTANCIA_AI_USE = ['none' => 'Ninguno', 'assisted' => 'Asistido', 'generated' => 'Generado'];
@@ -576,6 +576,8 @@ function constanciaValidateInput(array $in): array {
     }
     [$c['codes'], $codeErrors] = constanciaValidateCodes($in['codes'] ?? null);
     $e += $codeErrors;
+    [$c['laboratory'], $labErrors] = constanciaValidateLaboratory($in['laboratory'] ?? null, $c['digest']);
+    $e += $labErrors;
     // Batch of AI creations: optional provenance per file of the Merkle manifest (only paths that are in it).
     [$c['aiProvenanceFiles'], $fileErrors] = constanciaValidateAiProvenanceFiles($in['aiProvenanceFiles'] ?? null, $c['aiUse'], array_column($c['manifest'] ?? [], 'path'));
     $e += $fileErrors;
@@ -615,9 +617,51 @@ function constanciaValidateCodes($raw): array {
             $value = trim(str_replace(["\r\n", "\r"], "\n", $value));
             if ($value === '' || mb_strlen($value) > 400 || preg_match('/[\x00-\x09\x0b-\x1f\x7f]/u', $value) || substr_count($value, "\n") > 12) return [null, ['codes' => "$i:text"]];
         }
-        $out[] = ['kind' => $kind] + ($label !== '' ? ['label' => $label] : []) + ['value' => $value];
+        $source = constanciaCodeSource($item['source'] ?? null);
+        if ($source === false) return [null, ['codes' => "$i:source"]];
+        $out[] = ['kind' => $kind] + ($label !== '' ? ['label' => $label] : []) + ['value' => $value] + ($source ? ['source' => $source] : []);
     }
     return [$out ?: null, []];
+}
+
+/** Where a code's value came from in OpencriptG: {origin: manual|historial|catalogo, type?, std?}. null = not given, false = invalid. */
+function constanciaCodeSource($raw) {
+    if ($raw === null) return null;
+    if (!is_array($raw)) return false;
+    $origin = (string)($raw['origin'] ?? '');
+    if (!in_array($origin, ['manual', 'historial', 'catalogo'], true)) return false;
+    $out = ['origin' => $origin];
+    foreach (['type' => 80, 'std' => 80] as $k => $max) {
+        $v = trim(preg_replace('/[\x00-\x1f\x7f]/u', ' ', (string)($raw[$k] ?? '')) ?? '');
+        if (mb_strlen($v) > $max) return false;
+        if ($v !== '') $out[$k] = $v;
+    }
+    return $out;
+}
+
+/**
+ * What the OpencriptG laboratory adds when it issues the constancia (OpencriptG › PSOT), signed into credentialSubject.laboratory:
+ *   {app: "OpencriptG", version, tool: "PSOT", dvc?: {protocol: "DVC-FP/1", id, merkle, srcHash, engine, input, seg, basis, a, b}}
+ * dvc is the laboratory's Vector Fingerprint (DVC-FP/1) of the asset digest, computed by OpencriptG's Go engine (bytes, canonical
+ * basis a=2 b=4). The server checks it really is about this asset: srcHash must be the SHA-256 of the digest's bytes. Anyone can
+ * recompute the fingerprint in OpencriptG › DVC › Vector Fingerprint Protocol with the digest printed on the certificate.
+ * Returns [clean block or null, errors keyed by field].
+ */
+function constanciaValidateLaboratory($raw, string $digest): array {
+    if ($raw === null) return [null, []];
+    if (!is_array($raw) || ($raw['app'] ?? '') !== 'OpencriptG' || ($raw['tool'] ?? '') !== 'PSOT'
+        || !preg_match('/^\d{1,3}\.\d{1,3}\.\d{1,3}$/', (string)($raw['version'] ?? ''))) return [null, ['laboratory' => 'invalid']];
+    $out = ['app' => 'OpencriptG', 'version' => (string)$raw['version'], 'tool' => 'PSOT'];
+    if (isset($raw['dvc'])) {
+        $d = $raw['dvc'];
+        if (!is_array($d) || ($d['protocol'] ?? '') !== 'DVC-FP/1' || !preg_match('/^DVC1-[A-Z2-7]{4}(?:-[A-Z2-7]{4}){5}$/', (string)($d['id'] ?? ''))
+            || !constanciaIsHex(strtolower((string)($d['merkle'] ?? '')), 64) || !constanciaIsHex(strtolower((string)($d['srcHash'] ?? '')), 64)
+            || !preg_match('/^\d{1,3}\.\d{1,3}\.\d{1,3}$/', (string)($d['engine'] ?? ''))) return [null, ['laboratory' => 'dvc_invalid']];
+        if ($digest === '' || !hash_equals(hash('sha256', (string)hex2bin($digest)), strtolower((string)$d['srcHash']))) return [null, ['laboratory' => 'dvc_mismatch']];
+        $out['dvc'] = ['protocol' => 'DVC-FP/1', 'id' => (string)$d['id'], 'merkle' => strtolower((string)$d['merkle']), 'srcHash' => strtolower((string)$d['srcHash']),
+            'engine' => (string)$d['engine'], 'input' => 'asset-digest', 'seg' => 'byte', 'basis' => 'canonical', 'a' => 2, 'b' => 4];
+    }
+    return [$out, []];
 }
 
 /**
@@ -686,6 +730,7 @@ function constanciaSeal(array $in): array {
         if ($c['aiProvenanceFiles']) $subject['declaration']['aiProvenanceFiles'] = $c['aiProvenanceFiles'];
         if ($c['license'] !== '') $subject['license'] = $c['license'];
         if ($c['codes']) $subject['codes'] = $c['codes'];
+        if ($c['laboratory']) $subject['laboratory'] = $c['laboratory'];
         $document = ['@context' => ['https://www.w3.org/ns/credentials/v2'], 'id' => 'urn:uuid:' . constanciaUuid4(),
             'type' => ['VerifiableCredential', 'HashcodAssetCredential'], 'issuer' => constanciaIssuerDid(),
             'validFrom' => gmdate('Y-m-d\TH:i:s\Z'), 'credentialSubject' => $subject];
@@ -774,6 +819,9 @@ function constanciaRenderPdf(array $row): string {
         'aiProvenanceFiles' => count($signed['credentialSubject']['declaration']['aiProvenanceFiles'] ?? []),
         // codes chosen in OpencriptG › PSOT: read from the signed credential (never from a separate column)
         'codes' => array_values(array_filter($signed['credentialSubject']['codes'] ?? [], 'is_array')),
+        'laboratory' => is_array($signed['credentialSubject']['laboratory'] ?? null) ? $signed['credentialSubject']['laboratory'] : null,
+        'anchorsOk' => count(array_filter(json_decode((string)($row['anchors_json'] ?? '[]'), true) ?: [], fn($a) => is_array($a) && ($a['status'] ?? '') === 'ok')),
+        'template' => (string)($row['template_version'] ?? CONSTANCIA_TEMPLATE_VERSION),
     ];
     // the signed content credential travels inside the PDF too (second Associated File, next to the .cod)
     require_once __DIR__ . '/constancia-content-credential.php';

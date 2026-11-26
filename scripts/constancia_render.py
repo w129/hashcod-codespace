@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Renders a Hashcod asset constancia (A4, 2 pages, plus a third with the certificate codes when it has any) and embeds the .cod package.
+"""Renders a Hashcod asset constancia (A4, 2 pages, plus the certificate codes from page 3 when it has any) and embeds the .cod package.
 
 Reads one JSON request on stdin, writes the PDF to stdout. No network, no secrets.
 The PDF follows the PDF/A-3b structure: every font embedded, sRGB output intent, XMP identification and the
@@ -25,7 +25,10 @@ from reportlab.pdfgen import canvas
 
 ROOT = Path(__file__).resolve().parent.parent / "assets" / "constancia"
 W, H = A4
-INK, MUTED, LINE = (0.07, 0.07, 0.07), (0.38, 0.38, 0.38), (0.82, 0.82, 0.8)
+INK, MUTED, LINE = (0.07, 0.07, 0.08), (0.38, 0.38, 0.40), (0.84, 0.84, 0.82)
+NAVY, PAPER, PALE, GUILL = (0.11, 0.19, 0.42), (0.988, 0.985, 0.972), (0.953, 0.958, 0.972), (0.78, 0.82, 0.90)
+import hashlib
+import math
 
 for name, file in (("Serif", "DejaVuSerif.ttf"), ("Serif-Bold", "DejaVuSerif-Bold.ttf"), ("Mono", "DejaVuSansMono.ttf"),
                    ("Mono-Bold", "DejaVuSansMono-Bold.ttf"), ("Sans", "DejaVuSans.ttf")):
@@ -113,13 +116,64 @@ def draw_qr(c, url, x, y, size):
     c.restoreState()
 
 
+def guilloche(c, seed, x0, y0, w, h):
+    """Banknote-style ribbon unique to this certificate: overlapping sine waves whose phases and frequencies come from the
+    fingerprint, so a copied page from another constancia never matches. Light strokes only, nothing behind text or codes."""
+    rnd = hashlib.sha512(("guilloche:" + seed).encode()).digest()
+    c.saveState()
+    c.setStrokeColorRGB(*GUILL); c.setLineWidth(.32)
+    steps = 220
+    for k in range(9):
+        f1, f2 = 2 + rnd[k] % 5, 7 + rnd[k + 9] % 9
+        p1, p2 = rnd[k + 18] / 255 * 2 * math.pi, rnd[k + 27] / 255 * 2 * math.pi
+        amp = h * (.30 + (rnd[k + 36] % 20) / 100)
+        path = c.beginPath()
+        for i in range(steps + 1):
+            t = i / steps
+            y = y0 + h / 2 + amp * math.sin(2 * math.pi * f1 * t + p1) * math.cos(math.pi * f2 * t / 3 + p2)
+            (path.moveTo if i == 0 else path.lineTo)(x0 + w * t, y)
+        c.drawPath(path, stroke=1, fill=0)
+    c.restoreState()
+
+
+def microprint(c, text, x0, x1, y):
+    """Security microtext (3.4 pt): reads as a thin line to the eye, as the fingerprint under a loupe; photocopies blur it."""
+    c.saveState()
+    c.setFont("Mono", 3.4); c.setFillColorRGB(*MUTED)
+    unit = text + " · "
+    width = stringWidth(unit, "Mono", 3.4)
+    line = unit * (int((x1 - x0) / max(width, 1)) + 1)
+    while stringWidth(line, "Mono", 3.4) > x1 - x0: line = line[:-1]
+    c.drawString(x0, y, line)
+    c.restoreState()
+
+
 def frame(c, page, total, req):
-    c.drawImage(str(ROOT / "background.png"), 0, 0, W, H)
-    c.drawImage(str(ROOT / "logo.png"), 48, H - 111, width=150, height=150 * 154 / 778, mask="auto")
-    c.setFont("Mono", 7.5)
-    c.setFillColorRGB(*MUTED)
-    c.drawString(56, 44, f"{req['number']} | huella: {req['fingerprint'][:24]}…")
-    c.drawRightString(W - 56, 44, f"Página {page} de {total}")
+    """Paper, double border, shared brand header (Hashcod Codespace | OpencriptG), the certificate's own guilloché ribbon and
+    the microprinted footer. Same on every page."""
+    c.setFillColorRGB(*PAPER); c.rect(0, 0, W, H, stroke=0, fill=1)
+    c.setStrokeColorRGB(*NAVY); c.setLineWidth(.9); c.rect(18, 18, W - 36, H - 36, stroke=1, fill=0)
+    c.setStrokeColorRGB(*LINE); c.setLineWidth(.4); c.rect(22.5, 22.5, W - 45, H - 45, stroke=1, fill=0)
+    # header: the two marks, a hairline between them, and the number on the right
+    lh = 30
+    lw = lh * 778 / 154
+    c.drawImage(str(ROOT / "logo.png"), 44, H - 76, width=lw, height=lh, mask="auto")
+    c.setStrokeColorRGB(*LINE); c.setLineWidth(.6); c.line(44 + lw + 13, H - 78, 44 + lw + 13, H - 44)
+    oh = 26
+    c.drawImage(str(ROOT / "opencriptg.png"), 44 + lw + 26, H - 74, width=oh * 593 / 154, height=oh, mask="auto")
+    c.setFillColorRGB(*NAVY); c.setFont("Sans", 6.2)
+    c.drawRightString(W - 44, H - 50, "NÚMERO DE CONSTANCIA")
+    c.setFillColorRGB(*INK); c.setFont("Mono-Bold", 12.5)
+    c.drawRightString(W - 44, H - 66, req["number"])
+    c.setFillColorRGB(*MUTED); c.setFont("Mono", 6.2)
+    c.drawRightString(W - 44, H - 77, "PSOT · " + str(req.get("template") or "psot-constancia"))
+    guilloche(c, req["fingerprint"], 30, H - 106, W - 60, 16)
+    c.setStrokeColorRGB(*NAVY); c.setLineWidth(1.1); c.line(30, H - 88, W - 30, H - 88)
+    # footer
+    microprint(c, f"HASHCOD CODESPACE · OPENCRIPTG · {req['number']} · {req['fingerprint']}", 44, W - 44, 54)
+    c.setFont("Mono", 7.2); c.setFillColorRGB(*MUTED)
+    c.drawString(44, 40, f"{req['number']} | huella: {req['fingerprint'][:24]}…")
+    c.drawRightString(W - 44, 40, f"Página {page} de {total}")
 
 
 def card(c, x, y_top, w, h):
@@ -131,75 +185,118 @@ def card(c, x, y_top, w, h):
     c.restoreState()
 
 
+def pill(c, x, y, text, ok=True):
+    """Small rounded tag with a check: an integrity property this constancia has."""
+    w = stringWidth(text, "Sans", 6.8) + 22
+    c.saveState()
+    c.setFillColorRGB(*((0.93, 0.965, 0.945) if ok else PALE)); c.setStrokeColorRGB(*((0.55, 0.75, 0.62) if ok else LINE)); c.setLineWidth(.5)
+    c.roundRect(x, y - 4, w, 14, 7, stroke=1, fill=1)
+    c.setFillColorRGB(*((0.10, 0.45, 0.25) if ok else MUTED)); c.setFont("Sans", 7)
+    c.drawString(x + 6, y + .3, "✓")
+    c.setFillColorRGB(*INK); c.setFont("Sans", 6.8)
+    c.drawString(x + 15, y, text)
+    c.restoreState()
+    return w
+
+
 def page_one(c, req):
     frame(c, 1, req["_pages"], req)
-    c.setFillColorRGB(*INK)
-    c.setFont("Serif-Bold", 7.5)
-    c.drawRightString(W - 56, H - 62, "NÚMERO DE CONSTANCIA")
-    c.setFont("Mono-Bold", 10.5)
-    c.drawRightString(W - 56, H - 78, req["number"])
-    c.setFont("Mono", 7)
-    c.setFillColorRGB(*MUTED)
-    c.drawRightString(W - 56, H - 94, "Emisor DID: " + req["issuerDid"])
+    lab = req.get("laboratory") or None
+    c.setFillColorRGB(*INK); c.setFont("Serif-Bold", 20)
+    c.drawCentredString(W / 2, H - 136, "Constancia de Integridad de Activo de IA")
+    c.setFont("Serif", 10); c.setFillColorRGB(*MUTED)
+    c.drawCentredString(W / 2, H - 153, "Constancia de Registro Criptográfico" + (" · emitida desde el laboratorio OpencriptG" if lab else ""))
+    y = text_block(c, 58, H - 178, "Hashcod Codespace deja constancia técnica de que el activo descrito a continuación fue registrado "
+                   "criptográficamente y asociado a una huella hash, un sello temporal y una declaración de titularidad para fines de "
+                   "verificación posterior.", "Serif", 9.2, W - 116, 12.4)
 
-    c.setFillColorRGB(*INK)
-    c.setFont("Serif-Bold", 19)
-    c.drawCentredString(W / 2, H - 192, "Constancia de Integridad de Activo de IA")
-    c.setFont("Serif", 10.5)
-    c.setFillColorRGB(*MUTED)
-    c.drawCentredString(W / 2, H - 212, "Constancia de Registro Criptográfico")
-    text_block(c, 62, H - 246, "Hashcod Codespace deja constancia técnica de que el activo descrito a continuación fue registrado "
-               "criptográficamente y asociado a una huella hash, un sello temporal y una declaración de titularidad para fines de "
-               "verificación posterior.", "Serif", 9.5, 410, 13)
-
-    rows = [("Titular", req["holderName"]), ("Activo registrado", req["assetName"]), ("Tipo de activo", req["assetTypeLabel"]),
-            ("Versión", req["version"]), ("Sello temporal (UTC)", req["genTimeUtc"]), ("Sello temporal (Rep. Dominicana)", req["genTimeAst"]),
-            ("Fuente del sello de tiempo (TSA)", req["tsaSource"]), ("ID de la llave firmante", req["keyId"]),
-            (req["digestLabel"] + " (abreviado)", req["digest"][:24] + "..." + req["digest"][-24:])]
-    label_w, x0 = 178, 80                       # wide label column: nothing overprints its value
-    value_w = W - 2 * 58 - 2 * 22 - label_w
+    # data grid: two columns, the asset hash across the full width
+    cells = [("Titular", req["holderName"], False), ("Activo registrado", req["assetName"], False),
+             ("Tipo de activo", req["assetTypeLabel"], False), ("Versión", req["version"], False),
+             ("Sello temporal (UTC)", req["genTimeUtc"], False), ("Sello temporal (Rep. Dominicana)", req["genTimeAst"], False),
+             ("Fuente del sello de tiempo (TSA)", req["tsaSource"], False), ("ID de la llave firmante", req["keyId"], True)]
+    gx, gw, pad = 58, W - 116, 14
+    colw = (gw - 2 * pad - 16) / 2
+    rows = [cells[i:i + 2] for i in range(0, len(cells), 2)]
     heights = []
-    for label, value in rows:
-        mono = label.startswith("Hash") or label.startswith("Raíz") or label.startswith("ID de la llave")
-        lines = wrap(value, "Mono" if mono else "Serif", 8 if mono else 9.5, value_w)
-        heights.append(max(len(lines), len(wrap(label, "Serif-Bold", 8.5, label_w - 8))) * 12.5 + 12)
-    top = H - 290
-    card(c, 58, top, W - 116, sum(heights) + 24)
-    y = top - 18
-    for (label, value), h in zip(rows, heights):
-        mono = label.startswith("Hash") or label.startswith("Raíz") or label.startswith("ID de la llave")
-        text_block(c, x0, y, label, "Serif-Bold", 8.5, label_w - 8, 12.5, MUTED)
-        text_block(c, x0 + label_w, y, value, "Mono" if mono else "Serif", 8 if mono else 9.5, value_w, 12.5)
-        c.setStrokeColorRGB(*LINE); c.setLineWidth(.4)
-        c.line(x0, y - h + 17, W - 80, y - h + 17)
-        y -= h
+    for row in rows:
+        lines = max(len(wrap(v, "Mono" if m else "Serif", 8.2 if m else 9.6, colw)) for _, v, m in row)
+        heights.append(13 + lines * 12 + 8)
+    digest_lines = wrap(req["digest"][:32] + "…" + req["digest"][-32:], "Mono", 8, gw - 2 * pad)
+    total = sum(heights) + 13 + len(digest_lines) * 11 + 14 + 10
+    top = y - 8
+    card(c, gx, top, gw, total)
+    yy = top - 12
+    for row, rh in zip(rows, heights):
+        for j, (label, value, mono) in enumerate(row):
+            x = gx + pad + j * (colw + 16)
+            c.setFont("Sans", 6.4); c.setFillColorRGB(*NAVY); c.drawString(x, yy - 4, label.upper())
+            text_block(c, x, yy - 17, value, "Mono" if mono else "Serif", 8.2 if mono else 9.6, colw, 12)
+        yy -= rh
+        c.setStrokeColorRGB(*LINE); c.setLineWidth(.4); c.line(gx + pad, yy + 4, gx + gw - pad, yy + 4)
+    c.setFont("Sans", 6.4); c.setFillColorRGB(*NAVY); c.drawString(gx + pad, yy - 6, (req["digestLabel"] + " (abreviado)").upper())
+    text_block(c, gx + pad, yy - 19, req["digest"][:32] + "…" + req["digest"][-32:], "Mono", 8, gw - 2 * pad, 11)
+    y = top - total - 14
+
+    # integrity properties of this constancia (facts at issuance; the live state is online)
+    tags = ["Firma Ed25519 (eddsa-jcs-2022)", "Sello de tiempo RFC 3161", "Libro de solo-anexión"]
+    if req.get("anchorsOk", 0) >= 2: tags.append("Anclaje externo (2.ª TSA)")
+    if req.get("contentCredentialB64"): tags.append("Credencial de contenido")
+    x = 58
+    for t in tags:
+        x += pill(c, x, y, t) + 6
+    y -= 22
+
+    # laboratory: OpencriptG issuance and its DVC-FP/1 fingerprint of the asset digest
+    if lab:
+        dvc = lab.get("dvc") or {}
+        codes = req.get("codes") or []
+        kinds = {"qr": "QR", "text": "texto", "barcode": "Code 128"}
+        rows_lab = []
+        if dvc.get("id"): rows_lab.append(("Huella vectorial del activo (DVC-FP/1)", dvc["id"], True))
+        if dvc.get("merkle"): rows_lab.append(("Raíz Merkle DVC", dvc["merkle"][:32] + "…", True))
+        rows_lab.append(("Códigos del certificado", (f"{len(codes)} · " + ", ".join(dict.fromkeys(kinds.get(x.get('kind'), '') for x in codes)) + " · página 3") if codes else "Sin códigos", False))
+        lh_ = 28 + len(rows_lab) * 13
+        card(c, 58, y, W - 116, lh_)
+        c.saveState(); c.setFillColorRGB(*PALE); c.roundRect(58.4, y - lh_ + .4, 74, lh_ - .8, 10, stroke=0, fill=1); c.restoreState()
+        c.drawImage(str(ROOT / "opencriptg-mark.png"), 58 + 17, y - lh_ / 2 - 20, width=40, height=40, mask="auto")
+        tx = 146
+        c.setFont("Serif-Bold", 10); c.setFillColorRGB(*INK)
+        c.drawString(tx, y - 17, f"Emitida desde el laboratorio OpencriptG {lab.get('version', '')} · PSOT")
+        yy = y - 31
+        for label, value, mono in rows_lab:
+            c.setFont("Sans", 6.6); c.setFillColorRGB(*NAVY); c.drawString(tx, yy, label)
+            c.setFont("Mono-Bold" if mono else "Serif", 8 if mono else 8.8); c.setFillColorRGB(*INK)
+            c.drawString(tx + 150, yy, value)
+            yy -= 13
+        y -= lh_ + 14
 
     # verification block: QR | text | seal, each in its own column so they never overlap
-    block_top = top - sum(heights) - 24 - 22
-    block_h = 168
+    block_h = 150
+    block_top = y                                   # right after the content: no empty band above it
+    if y - block_h < 100: sys.stderr.write(f"page one overflow: the verification block ends at y={y - block_h:.0f}\n")
     card(c, 58, block_top, W - 116, block_h)
     c.setFont("Serif-Bold", 11); c.setFillColorRGB(*INK)
-    c.drawString(78, block_top - 24, "Bloque de verificación")
-    draw_qr(c, req["qrUrl"], 78, block_top - block_h + 20, 112)
-    tx, tw = 206, 204
-    y = text_block(c, tx, block_top - 50, "Verificación pública:", "Serif", 8.5, tw, 11)
-    y = text_block(c, tx, y, req["verifyUrl"], "Mono", 6.8, tw, 9.5)
-    y = text_block(c, tx, y - 8, "Comando de verificación:", "Serif", 8.5, tw, 11)
-    y = text_block(c, tx, y, "hcod verify " + req["number"], "Mono-Bold", 8.5, tw, 11)
-    y = text_block(c, tx, y - 8, "Estado vigente: consultar en la verificación en línea (una constancia puede revocarse después de impresa).", "Serif", 7.5, tw, 10, MUTED)
-    seal = 100
-    draw_seal(c, req["sealOps"], W - 58 - 20 - seal, block_top - block_h + 30, seal)
-    c.setFont("Serif", 7); c.setFillColorRGB(*MUTED)
-    c.drawCentredString(W - 58 - 20 - seal / 2, block_top - block_h + 18, "Sello visual único derivado de la huella")
-
-    text_block(c, 62, 92, "Esta constancia prueba la existencia, integridad y autoría declarada del activo registrado; no sustituye registros ante ONAPI u ONDA.",
-               "Serif", 8, 330, 11)
+    c.drawString(78, block_top - 22, "Bloque de verificación")
+    draw_qr(c, req["qrUrl"], 74, block_top - block_h + 14, 104)
+    tx, tw = 192, 218
+    yy = text_block(c, tx, block_top - 44, "Verificación pública:", "Serif", 8.5, tw, 11)
+    yy = text_block(c, tx, yy, req["verifyUrl"], "Mono", 6.8, tw, 9.5)
+    yy = text_block(c, tx, yy - 6, "Comando de verificación:", "Serif", 8.5, tw, 11)
+    yy = text_block(c, tx, yy, "hcod verify " + req["number"], "Mono-Bold", 8.5, tw, 11)
+    yy = text_block(c, tx, yy - 6, "Estado vigente: consultar en la verificación en línea (una constancia puede revocarse después de impresa).", "Serif", 7.4, tw, 10, MUTED)
+    seal = 92
+    draw_seal(c, req["sealOps"], W - 58 - 18 - seal, block_top - block_h + 24, seal)
+    c.setFont("Serif", 6.8); c.setFillColorRGB(*MUTED)
+    c.drawCentredString(W - 58 - 18 - seal / 2, block_top - block_h + 12, "Sello visual único derivado de la huella")
+    text_block(c, 58, block_top - block_h - 16, "Esta constancia prueba la existencia, integridad y autoría declarada del activo registrado; no sustituye registros ante ONAPI u ONDA.",
+               "Serif", 7.8, W - 116, 10.5, MUTED)
 
 
 def page_two(c, req):
     frame(c, 2, req["_pages"], req)
-    c.setFont("Serif-Bold", 17); c.setFillColorRGB(*INK)
-    c.drawString(222, H - 78, "Anexo técnico de verificación")
+    c.setFont("Serif-Bold", 16); c.setFillColorRGB(*INK)
+    c.drawString(58, H - 132, "Anexo técnico de verificación")
     fields = [("Número de constancia", req["number"], True), ("DID del emisor", req["issuerDid"], True), ("ID de la llave firmante", req["keyVm"], True),
               ("ID de la credencial", req["credentialId"], True), ("URL pública de verificación", req["verifyUrl"], True), ("Comando CLI", "hcod verify " + req["number"], True),
               (req["digestLabel"] + " completo", req["digest"], True), ("Huella de la constancia (SHA-512 de la credencial firmada)", req["fingerprint"], True),
@@ -218,18 +315,24 @@ def page_two(c, req):
     if req.get("aiProvenanceFiles"):
         n = req["aiProvenanceFiles"]
         fields.append(("Lote de creaciones de IA", f"{n} archivo{'s' if n != 1 else ''} con procedencia propia firmada (ver en línea)", False))
+    lab = req.get("laboratory") or {}
+    if lab:
+        dvc = lab.get("dvc") or {}
+        fields.append(("Laboratorio emisor · huella vectorial DVC-FP/1 del activo (bytes, base canónica 2/4)",
+                       f"OpencriptG {lab.get('version', '')} · {lab.get('tool', 'PSOT')}" + (f" · {dvc['id']} · Merkle {dvc.get('merkle', '')[:24]}…" if dvc.get("id") else ""), True))
     if req.get("license"): fields.append(("Licencia", req["license"], False))
     if req.get("description"): fields.append(("Descripción breve", one_line(req["description"]), False))
     # With AI provenance the annex carries up to three more fields: tighten the rhythm so the declared scope
     # still ends above the QR code and the seal (bottom block starts at y = 176).
-    compact = len(fields) > 12
-    if compact:  # number and CLI command share a row (same information, one row less above the QR code)
-        fields = [f for f in fields if f[0] != "Comando CLI"]
+    compact = len(fields) > 11
+    if compact:  # number and CLI command share a row; the DID is the prefix of the key id (same information, fewer rows)
+        fields = [f for f in fields if f[0] not in ("Comando CLI", "DID del emisor")]
         fields[0] = ("Número de constancia · comando CLI", f"{req['number']} · hcod verify {req['number']}", True)
+        fields = [("ID de la llave firmante (DID del emisor # llave)", f[1], True) if f[0] == "ID de la llave firmante" else f for f in fields]
     label_gap, leading, after = (11, 9.8, 3.5) if compact else (12, 10.5, 5)
-    y = H - 140
+    y = H - 156
     for label, value, mono in fields:
-        c.setFont("Serif-Bold", 8.5); c.setFillColorRGB(*MUTED)
+        c.setFont("Serif-Bold", 8.5); c.setFillColorRGB(*NAVY)
         c.drawString(62, y, label)
         y = text_block(c, 76, y - label_gap, value, "Mono" if mono else "Serif", 7.4 if mono else 9, W - 62 - 76 - 50, leading)
         c.setStrokeColorRGB(*LINE); c.setLineWidth(.4); c.line(62, y + 3, W - 62, y + 3)
@@ -266,37 +369,75 @@ def draw_code128(c, value, x, y, width, height):
     c.restoreState()
 
 
-def page_codes(c, req):
-    """Codes chosen in OpencriptG › PSOT (signed in credentialSubject.codes), in their order. A QR or a text code takes half a row
-    (two side by side); a Code 128 takes the whole row, so even a long value keeps bars wide enough to scan."""
-    frame(c, 3, req["_pages"], req)
-    c.setFont("Serif-Bold", 17); c.setFillColorRGB(*INK)
-    c.drawString(222, H - 78, "Códigos del certificado")
-    text_block(c, 62, H - 132, "Estos códigos forman parte de la credencial firmada de la constancia " + req["number"] + ": "
-               "cualquier cambio rompe la firma. Pueden comprobarse en la verificación en línea.", "Serif", 9, W - 124, 12, MUTED)
-    codes = req["codes"][:6]
+CODES_TOP, CODES_FLOOR, CODES_GAP = H - 180, 64, 12
+
+
+def code_wide(code):
+    """A Code 128 and a long QR (over 240 characters: a dense symbol) take the whole row, so their modules stay large enough to scan."""
+    return code.get("kind") == "barcode" or (code.get("kind") == "qr" and len(str(code.get("value", ""))) > 240)
+
+
+def code_height(code):
+    if code.get("kind") == "text":   # as tall as its text (13 lines at most), never a tall empty box
+        lines = sum(len(wrap(part, "Mono", 7.6, (W - 116 - CODES_GAP) / 2 - 44)) for part in str(code.get("value", "")).split("\n"))
+        return max(96, min(216, 78 + min(lines, 13) * 10))
+    return 112 if code.get("kind") == "barcode" else 250 if code_wide(code) else 196
+
+
+def row_height(codes, r):
+    return max(code_height(codes[k]) for k in r)
+
+
+def code_pages(codes):
+    """Rows of codes (two half-width cards or one full-width card), split into pages: nothing is shrunk below its readable size;
+    what does not fit continues on the next page."""
     rows, i = [], 0
     while i < len(codes):
-        if codes[i].get("kind") == "barcode": rows.append([i]); i += 1
-        elif i + 1 < len(codes) and codes[i + 1].get("kind") != "barcode": rows.append([i, i + 1]); i += 2
+        if code_wide(codes[i]): rows.append([i]); i += 1
+        elif i + 1 < len(codes) and not code_wide(codes[i + 1]): rows.append([i, i + 1]); i += 2
         else: rows.append([i]); i += 1
-    gap, top, floor = 14, H - 166, 92
-    want = [118 if codes[r[0]].get("kind") == "barcode" else 196 for r in rows]
-    scale = min(1, (top - floor - gap * (len(rows) - 1)) / sum(want))
+    pages, current, used = [], [], 0
+    room = CODES_TOP - CODES_FLOOR
+    for r in rows:
+        h = row_height(codes, r) + (CODES_GAP if current else 0)
+        if current and used + h > room: pages.append(current); current, used, h = [], 0, row_height(codes, r)
+        current.append(r); used += h
+    if current: pages.append(current)
+    return pages
+
+
+def page_codes(c, req, rows, page):
+    """Codes chosen in OpencriptG › PSOT (signed in credentialSubject.codes), in their order, from page 3 on."""
+    frame(c, page, req["_pages"], req)
+    codes = req["codes"]
+    c.setFont("Serif-Bold", 16); c.setFillColorRGB(*INK)
+    c.drawString(58, H - 132, "Códigos del certificado" + (" (continuación)" if page > 3 else ""))
+    text_block(c, 58, H - 150, "Estos códigos forman parte de la credencial firmada de la constancia " + req["number"] + ": "
+               "cualquier cambio rompe la firma. Pueden comprobarse en la verificación en línea.", "Serif", 9, W - 116, 12, MUTED)
     full = W - 116
-    y_top = top
-    for r, base in zip(rows, want):
-        ch = base * scale
-        cw = full if len(r) == 1 and codes[r[0]].get("kind") == "barcode" else (full - gap) / 2
+    y_top = CODES_TOP
+    for r in rows:
+        ch = row_height(codes, r)
+        cw = full if len(r) == 1 and code_wide(codes[r[0]]) else (full - CODES_GAP) / 2
         for slot, idx in enumerate(r):
-            draw_code_card(c, codes[idx], idx, len(codes), 58 + slot * (cw + gap), y_top, cw, ch)
-        y_top -= ch + gap
+            draw_code_card(c, codes[idx], idx, len(codes), 58 + slot * (cw + CODES_GAP), y_top, cw, ch)
+        y_top -= ch + CODES_GAP
+
+
+ORIGINS = {"catalogo": "Catálogo OpencriptG", "historial": "Historial de OpencriptG", "manual": "Escrito a mano"}
 
 
 def draw_code_card(c, code, i, total, x, y_top, cw, ch):
     card(c, x, y_top, cw, ch)
     kind, value = code.get("kind"), str(code.get("value", ""))
-    c.setFont("Serif-Bold", 7); c.setFillColorRGB(*MUTED)
+    # provenance from the laboratory (signed) and the SHA-256 of the value, on the card's last line
+    src = code.get("source") or {}
+    prov = " · ".join(v for v in (ORIGINS.get(src.get("origin"), ""), src.get("type", ""), src.get("std", "")) if v)
+    sha = hashlib.sha256(value.encode("utf-8")).hexdigest()
+    c.setFont("Mono", 5.8); c.setFillColorRGB(*MUTED)
+    c.drawString(x + 14, y_top - ch + 8, wrap((prov + " · " if prov else "") + "SHA-256 " + sha[:24] + "…", "Mono", 5.8, cw - 28)[0])
+    ch -= 9
+    c.setFont("Serif-Bold", 7); c.setFillColorRGB(*NAVY)
     c.drawString(x + 14, y_top - 18, CODE_KINDS.get(kind, kind).upper())
     c.setFont("Mono", 7); c.drawRightString(x + cw - 14, y_top - 18, f"{i + 1}/{total}")
     label = code.get("label") or ""
@@ -306,7 +447,7 @@ def draw_code_card(c, code, i, total, x, y_top, cw, ch):
     body_top = y_top - (44 if label else 30)
     inner_w, bottom = cw - 28, y_top - ch + 12
     if kind == "qr":
-        size = max(40, min(body_top - bottom - 24, inner_w * .62))
+        size = max(40, min(body_top - bottom - 24, inner_w * .62, 190))
         draw_qr(c, value, x + (cw - size) / 2, body_top - size, size)
         lines = wrap(" · ".join(x.strip() for x in value.split("\n") if x.strip()), "Mono", 6.4, inner_w)
         if len(lines) > 2: lines = lines[:2]; lines[1] = lines[1][:-1] + "…"
@@ -397,15 +538,16 @@ def finish(raw_pdf, req):
 def main():
     req = json.load(sys.stdin)
     req["codes"] = [x for x in (req.get("codes") or []) if isinstance(x, dict) and x.get("value")]
-    req["_pages"] = 3 if req["codes"] else 2
+    req["_code_pages"] = code_pages(req["codes"][:6]) if req["codes"] else []
+    req["_pages"] = 2 + len(req["_code_pages"])
     buffer = io.BytesIO()
     c = canvas.Canvas(buffer, pagesize=A4, initialFontName="Serif", invariant=1, pageCompression=1, lang="es-DO")
     page_one(c, req)
     c.showPage()
     page_two(c, req)
     c.showPage()
-    if req["codes"]:
-        page_codes(c, req)
+    for n, rows in enumerate(req["_code_pages"]):
+        page_codes(c, req, rows, 3 + n)
         c.showPage()
     c.save()
     sys.stdout.buffer.write(finish(buffer.getvalue(), req))

@@ -171,6 +171,7 @@ function constanciaPublicView(array $row, ?string $h = null): array {
         $view['aiProvenance'] = $credential['credentialSubject']['declaration']['aiProvenance'] ?? null;
         $view['aiProvenanceFiles'] = $credential['credentialSubject']['declaration']['aiProvenanceFiles'] ?? null;
         $view['codes'] = $credential['credentialSubject']['codes'] ?? null;   // QR, Code 128 and text codes printed on the certificate (signed)
+        $view['laboratory'] = $credential['credentialSubject']['laboratory'] ?? null;   // OpencriptG issuance + DVC-FP/1 fingerprint (signed)
     }
     return $view;
 }

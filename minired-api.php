@@ -128,6 +128,28 @@ function miniredHandle(array $request, array $identity, array $dependencies): ar
 }
 
 /** Fixed private peer: caller input can never select its URL or authentication headers. */
+/** Carpeta del certificado del runtime (lo crea minired-runtime/serve.py al arrancar). */
+function miniredTlsDir(): string { $d = trim((string)getenv('HASHCOD_MINIRED_TLS_DIR')); return rtrim($d !== '' ? $d : __DIR__ . '/data_storage/minired-tls', '/'); }
+/**
+ * TLS del salto al runtime (solo HTTPS, también en 127.0.0.1): su propio certificado como única CA, peer y host verificados y su clave
+ * pública fijada (sha256 del SubjectPublicKeyInfo). Sin certificado todavía (el runtime no ha arrancado) devuelve null.
+ */
+function miniredTlsOptions(): ?array {
+    $cert = miniredTlsDir() . '/cert.pem';
+    if (!is_readable($cert)) return null;
+    static $pins = [];
+    $mtime = (int)@filemtime($cert);
+    if (!isset($pins[$cert . '@' . $mtime])) {
+        $pub = openssl_pkey_get_public((string)file_get_contents($cert));
+        $pem = $pub ? (string)(openssl_pkey_get_details($pub)['key'] ?? '') : '';
+        $der = base64_decode(preg_replace('/-----[^-]+-----|\s+/', '', $pem) ?? '', true);
+        if (!$der) return null;
+        $pins[$cert . '@' . $mtime] = 'sha256//' . base64_encode(hash('sha256', $der, true));
+    }
+    return [CURLOPT_PROTOCOLS => CURLPROTO_HTTPS, CURLOPT_REDIR_PROTOCOLS => CURLPROTO_HTTPS, CURLOPT_SSL_VERIFYPEER => true, CURLOPT_SSL_VERIFYHOST => 2,
+        CURLOPT_CAINFO => $cert, CURLOPT_PINNEDPUBLICKEY => $pins[$cert . '@' . $mtime], CURLOPT_SSLVERSION => CURL_SSLVERSION_TLSv1_2];
+}
+
 function miniredPrivateProxy(string $operation, ?array $payload, string $owner): array {
     if (!in_array($operation, ['status', 'package', 'predict', 'feedback', 'export', 'train_mrn_a01', 'admin/models', 'admin/model', 'admin/assign', 'construir_mrn_a01', 'admin/publish'], true) || !miniredUid($owner) || !function_exists('curl_init')) return ['status' => 0];
     $key = trim((string)getenv('HASHCOD_MINIRED_INTERNAL_KEY'));
@@ -137,7 +159,9 @@ function miniredPrivateProxy(string $operation, ?array $payload, string $owner):
         if (is_readable($file) && filesize($file) <= 4096) $key = trim((string)file_get_contents($file));
     }
     if (!preg_match('/^[A-Za-z0-9_-]{32,256}$/D', $key)) return ['status' => 0];
-    $url = 'http://127.0.0.1:8098/internal/minired/' . ($operation === 'train_mrn_a01' ? 'mrn-a01/entrenar' : ($operation === 'construir_mrn_a01' ? 'mrn-a01/construir' : $operation));
+    $tls = miniredTlsOptions();
+    if ($tls === null) return ['status' => 0];
+    $url = 'https://127.0.0.1:8098/internal/minired/' . ($operation === 'train_mrn_a01' ? 'mrn-a01/entrenar' : ($operation === 'construir_mrn_a01' ? 'mrn-a01/construir' : $operation));
     $method = in_array($operation, ['status', 'export', 'admin/models', 'admin/model'], true) ? 'GET' : 'POST';
     if ($method === 'GET' && $payload) $url .= '?' . http_build_query($payload);
     $response = ''; $overflow = false;
@@ -145,7 +169,7 @@ function miniredPrivateProxy(string $operation, ?array $payload, string $owner):
     if ($curl === false) return ['status' => 0];
     $options = [CURLOPT_CUSTOMREQUEST => $method, CURLOPT_CONNECTTIMEOUT => 2, CURLOPT_TIMEOUT => 20,
         CURLOPT_FOLLOWLOCATION => false, CURLOPT_MAXREDIRS => 0, CURLOPT_PROXY => '', CURLOPT_NOPROXY => '*',
-        CURLOPT_PROTOCOLS => CURLPROTO_HTTP, CURLOPT_HTTPHEADER => ['Accept: application/json', 'Content-Type: application/json',
+        CURLOPT_HTTPHEADER => ['Accept: application/json', 'Content-Type: application/json',
             'X-Hashcod-Minired-Key: ' . $key, 'X-Hashcod-Minired-Owner: ' . $owner],
         CURLOPT_WRITEFUNCTION => static function ($handle, string $chunk) use (&$response, &$overflow): int {
             if (strlen($response) + strlen($chunk) > 4 * 1024 * 1024) { $overflow = true; return 0; }
@@ -156,7 +180,7 @@ function miniredPrivateProxy(string $operation, ?array $payload, string $owner):
         if (!is_string($encoded)) { curl_close($curl); return ['status' => 0]; }
         $options[CURLOPT_POSTFIELDS] = $encoded;
     }
-    curl_setopt_array($curl, $options);
+    curl_setopt_array($curl, $options + $tls);   // solo HTTPS, certificado fijado
     $ok = curl_exec($curl); $status = (int)curl_getinfo($curl, CURLINFO_RESPONSE_CODE); curl_close($curl);
     if ($ok === false || $overflow) return ['status' => 0];
     $data = json_decode($response, true);

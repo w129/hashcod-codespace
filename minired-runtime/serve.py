@@ -1,13 +1,53 @@
-"""Private inference process and bounded deployment readiness probe."""
+"""Private inference process and bounded deployment readiness probe.
+
+Only HTTPS, also on loopback: the runtime serves TLS on 127.0.0.1:8098 with its own certificate (EC P-256 for the IP 127.0.0.1,
+created once in data_storage/minired-tls or HASHCOD_MINIRED_TLS_DIR). The platform (minired-api.php) trusts that certificate as
+its only CA, checks peer and host and pins its public key; this readiness probe does the same.
+"""
+import fcntl
 import json
 import os
 from pathlib import Path
 import secrets
+import ssl
 import stat
+import subprocess
 import sys
 import tempfile
 import time
 import urllib.request
+
+RUNTIME_URL = 'https://127.0.0.1:8098'
+
+
+def tls_dir():
+    configured = os.environ.get('HASHCOD_MINIRED_TLS_DIR')
+    return Path(configured) if configured else Path(__file__).resolve().parent.parent / 'data_storage/minired-tls'
+
+
+def ensure_tls():
+    """The runtime's certificate and key (created once, under a lock: the server and its probe may start together)."""
+    directory = tls_dir()
+    directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+    cert, key = directory / 'cert.pem', directory / 'key.pem'
+    with open(directory / '.lock', 'w') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if not (cert.is_file() and key.is_file()):
+            work = Path(tempfile.mkdtemp(prefix='.tls-', dir=directory))
+            try:
+                subprocess.run(['openssl', 'req', '-x509', '-newkey', 'ec', '-pkeyopt', 'ec_paramgen_curve:prime256v1', '-nodes',
+                                '-days', '3650', '-subj', '/CN=127.0.0.1', '-addext', 'subjectAltName=IP:127.0.0.1',
+                                '-addext', 'basicConstraints=critical,CA:TRUE', '-keyout', str(work / 'key.pem'), '-out', str(work / 'cert.pem')],
+                               check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=30)
+                os.chmod(work / 'key.pem', 0o600)
+                os.chmod(work / 'cert.pem', 0o644)
+                os.replace(work / 'key.pem', key)      # la clave primero: un certificado visible siempre tiene su clave
+                os.replace(work / 'cert.pem', cert)
+            finally:
+                for leftover in work.glob('*'):
+                    leftover.unlink()
+                work.rmdir()
+    return str(cert), str(key)
 
 
 def internal_key():
@@ -53,8 +93,10 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 def check_ready():
     key = internal_key()
-    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
-    request = urllib.request.Request('http://127.0.0.1:8098/internal/minired/status', headers={
+    cert, _ = ensure_tls()
+    context = ssl.create_default_context(cafile=cert)   # solo su propio certificado; se comprueba el host (IP 127.0.0.1)
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect(), urllib.request.HTTPSHandler(context=context))
+    request = urllib.request.Request(RUNTIME_URL + '/internal/minired/status', headers={
         'X-Hashcod-Minired-Key': key,
         'X-Hashcod-Minired-Owner': '00000000-0000-0000-0000-000000000000',
     })
@@ -78,6 +120,7 @@ if __name__ == '__main__':
     if sys.argv[1:]:
         sys.exit('Usage: serve.py [--check]')
     internal_key()
+    cert, key = ensure_tls()
     import uvicorn
-    uvicorn.run('app:app', host='127.0.0.1', port=8098, workers=1,
+    uvicorn.run('app:app', host='127.0.0.1', port=8098, workers=1, ssl_certfile=cert, ssl_keyfile=key,
                 limit_concurrency=12, timeout_keep_alive=5, access_log=False, log_level='warning')

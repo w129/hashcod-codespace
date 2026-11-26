@@ -45,7 +45,8 @@ var (
 
 type lockGate struct {
 	mu      sync.Mutex
-	stage   string // locked | create | open
+	try     sync.Mutex // un intento de entrada a la vez: la espera entre fallos vale también para intentos simultáneos y no hay varios Argon2id (64 MiB) en paralelo
+	stage   string     // locked | create | open
 	fails   int
 	until   time.Time
 	saltHex string
@@ -113,6 +114,8 @@ func userCanon(value string) string { return lockCanonV + "user|" + strings.Trim
 
 // unlock comprueba el archivo. Con registro de usuario solo vale su code; sin registro, solo el archivo inicial.
 func (g *lockGate) unlock(text string) (string, error) {
+	g.try.Lock()
+	defer g.try.Unlock()
 	g.mu.Lock()
 	if w := time.Until(g.until); w > 0 {
 		g.mu.Unlock()
@@ -219,6 +222,8 @@ func (a *api) registerLock(mux *http.ServeMux) {
 
 func (a *api) lockCreate(value, codeID, variant, label, mode string) (map[string]any, int, error) {
 	g := a.lock
+	g.try.Lock() // dos «crear» a la vez dejarían guardado un archivo cuyo code ya no vale (gana el último)
+	defer g.try.Unlock()
 	g.mu.Lock()
 	st := g.stage
 	g.mu.Unlock()
@@ -371,6 +376,8 @@ func (g *lockGate) withResume(out map[string]any) map[string]any {
 }
 
 func (g *lockGate) resume(pass string) error {
+	g.try.Lock()
+	defer g.try.Unlock()
 	g.mu.Lock()
 	if g.stage == "open" {
 		g.mu.Unlock()

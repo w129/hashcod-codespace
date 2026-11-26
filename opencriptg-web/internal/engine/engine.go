@@ -42,10 +42,11 @@ type FileEntry struct {
 	Size int64  `json:"size"`
 }
 type Result struct {
-	OK      bool   `json:"ok"`
-	Output  string `json:"output"`
-	Changed bool   `json:"changed"`
-	Path    string `json:"path,omitempty"`
+	OK      bool           `json:"ok"`
+	Output  string         `json:"output"`
+	Changed bool           `json:"changed"`
+	Path    string         `json:"path,omitempty"`
+	Data    map[string]any `json:"data,omitempty"` // datos estructurados (ocg … --json, /api/command)
 }
 type Engine struct {
 	Root      string
@@ -54,6 +55,7 @@ type Engine struct {
 	Vars      map[string]string
 	OutDir    string
 	outMap    map[string]string
+	dry       bool // --dry-run del comando en curso (bajo mu): los comandos que escriben validan y no escriben
 }
 
 var allowedName = regexp.MustCompile(`^[A-Za-z0-9_\-]{1,55}$`)
@@ -285,8 +287,14 @@ func (e *Engine) execute(input string) Result {
 	if len(a) == 0 {
 		return ok("")
 	}
+	return e.cli(a)
+}
+
+// dispatch ejecuta un comando ya separado en palabras y sin opciones (cli.go las quita).
+func (e *Engine) dispatch(a []string) Result {
+	var err error
 	if strings.EqualFold(a[0], "help") || a[0] == "?" {
-		return ok(helpText)
+		return ok(generalHelp())
 	}
 	if a[0] == "clear" || a[0] == "cls" {
 		return Result{OK: true, Output: "", Changed: false}
@@ -298,34 +306,38 @@ func (e *Engine) execute(input string) Result {
 		return ok("Motor: " + e.KotlinInfo() + " · workspace: " + e.Root + "\nAlgoritmos ejecutables: 7 presets · catálogo original completo: pendiente de importar\nAPI: solo 127.0.0.1 · sin comandos de shell arbitrarios")
 	}
 	if a[0] != "ocg" {
-		return fail("comando no reconocido; escribe help")
+		return unknownCommand(a)
 	}
 	if len(a) < 2 {
-		return ok(helpText)
+		return ok(generalHelp())
 	}
-	switch a[1] {
+	switch strings.ToLower(a[1]) {
 	case "help":
-		return ok(helpText)
+		return ok(generalHelp())
 	case "status":
-		return e.execute("status")
+		return e.dispatch([]string{"status"})
 	case "catalog", "types":
 		q := ""
 		if len(a) > 2 {
 			q = strings.ToLower(strings.Join(a[2:], " "))
 		}
 		var list []string
+		var entries []CatalogEntry
 		for _, x := range presets {
 			if q == "" || strings.Contains(strings.ToLower(x.ID+" "+x.Name+" "+x.Category), q) {
 				list = append(list, fmt.Sprintf("%-21s %-14s %s", x.ID, x.Category, x.Status))
+				entries = append(entries, x)
 			}
 		}
 		if len(list) == 0 {
-			return fail("sin coincidencias")
+			return fail("sin coincidencias para «" + q + "». Prueba: ocg catalog (sin filtro)")
 		}
-		return ok(fmt.Sprintf("Catálogo validado: %d entradas locales (el inventario completo no está incluido).\n%s", len(presets), strings.Join(list, "\n")))
+		r := ok(fmt.Sprintf("Catálogo validado: %d entradas locales (el inventario completo no está incluido).\n%s", len(presets), strings.Join(list, "\n")))
+		r.Data = map[string]any{"entries": entries}
+		return r
 	case "generate", "gen", "new":
 		if len(a) < 3 {
-			return fail("uso: ocg gen sha256 [nombre]")
+			return usage("gen")
 		}
 		preset := strings.ToLower(a[2])
 		name := preset
@@ -343,7 +355,7 @@ func (e *Engine) execute(input string) Result {
 					return fail("este preset todavía no dispone de motor ejecutable validado")
 				}
 			}
-			return fail("algoritmo desconocido; consulta ocg catalog")
+			return fail("algoritmo desconocido «" + preset + "»; los disponibles: ocg catalog")
 		}
 		rel := filepath.ToSlash(filepath.Join("codes", cat, name+".coffee"))
 		abs, err := e.securePath(rel)
@@ -351,7 +363,10 @@ func (e *Engine) execute(input string) Result {
 			return fail(err.Error())
 		}
 		if _, err = os.Stat(abs); err == nil {
-			return fail("el archivo ya existe (no se sobrescribe): " + rel)
+			return fail("el archivo ya existe (no se sobrescribe): " + rel + "\nUsa otro nombre, por ejemplo: ocg gen " + preset + " " + name + "_2")
+		}
+		if e.dry {
+			return dryRun("se crearía " + rel + " (preset " + preset + ")")
 		}
 		if err = os.MkdirAll(filepath.Dir(abs), 0700); err != nil {
 			return fail(err.Error())
@@ -376,12 +391,12 @@ func (e *Engine) execute(input string) Result {
 		}
 		sort.Strings(names)
 		if len(names) == 0 {
-			return ok("Todavía no hay archivos .coffee. Ejecuta: ocg gen sha256")
+			return Result{OK: true, Output: "Todavía no hay archivos .coffee. Ejecuta: ocg gen sha256", Data: map[string]any{"files": []string{}}}
 		}
-		return ok(strings.Join(names, "\n"))
+		return Result{OK: true, Output: strings.Join(names, "\n"), Data: map[string]any{"files": names}}
 	case "open":
 		if len(a) < 3 {
-			return fail("uso: ocg open codes/hash/sha256.coffee")
+			return usage("open")
 		}
 		t, err := e.ReadFile(a[2])
 		if err != nil {
@@ -390,7 +405,7 @@ func (e *Engine) execute(input string) Result {
 		return ok(t)
 	case "run":
 		if len(a) < 3 {
-			return fail("uso: ocg run codes/hash/sha256.coffee")
+			return usage("run")
 		}
 		t, err := e.ReadFile(a[2])
 		if err != nil {
@@ -414,7 +429,7 @@ func (e *Engine) execute(input string) Result {
 			return ok(out)
 		}
 		if len(a) < 4 {
-			return fail("uso: ocg hash sha256 \"mensaje\"")
+			return usage("hash")
 		}
 		data := strings.Join(a[3:], " ")
 		switch a[2] {
@@ -425,7 +440,7 @@ func (e *Engine) execute(input string) Result {
 			s := sha512.Sum512([]byte(data))
 			return ok(hex.EncodeToString(s[:]))
 		default:
-			return fail("solo sha256 y sha512")
+			return fail("algoritmo «" + a[2] + "» no admitido: usa sha256 o sha512.\nEjemplo: ocg hash sha256 \"hola mundo\"")
 		}
 	case "token":
 		if e.KotlinJar != "" {
@@ -443,7 +458,7 @@ func (e *Engine) execute(input string) Result {
 		if len(a) > 2 {
 			n, err = strconv.Atoi(a[2])
 			if err != nil || n < 8 || n > 256 {
-				return fail("longitud 8–256 bytes")
+				return fail("longitud en bytes de 8 a 256.\nEjemplo: ocg token 32")
 			}
 		}
 		b := make([]byte, n)
@@ -462,38 +477,39 @@ func (e *Engine) execute(input string) Result {
 		return e.runPreset("uuidv4")
 	case "keygen":
 		if len(a) < 3 || a[2] != "ed25519" {
-			return fail("uso: ocg keygen ed25519")
+			return usage("keygen")
 		}
 		return e.keygen()
 	case "sign":
 		if len(a) < 3 {
-			return fail("uso: ocg sign codes/hash/sha256.coffee")
+			return usage("sign")
 		}
 		return e.sign(a[2])
 	case "verify-signature":
 		if len(a) < 3 {
-			return fail("uso: ocg verify-signature <archivo>")
+			return usage("verify-signature")
 		}
 		return e.verifySignature(a[2])
 	case "seal":
 		if len(a) < 3 {
-			return fail("uso: ocg seal <archivo>")
+			return usage("seal")
 		}
 		return e.seal(a[2])
 	case "verify":
 		if len(a) < 3 {
-			return fail("uso: ocg verify <archivo>")
+			return usage("verify")
 		}
 		return e.verify(a[2])
 	case "count":
 		if len(a) < 3 {
-			return fail("uso: ocg count <archivo>")
+			return usage("count")
 		}
 		s, err := e.ReadFile(a[2])
 		if err != nil {
 			return fail(err.Error())
 		}
-		return ok(fmt.Sprintf("%d bytes · %d caracteres · %d palabras · %d líneas", len(s), utf8.RuneCountInString(s), len(strings.Fields(s)), strings.Count(s, "\n")+1))
+		n := map[string]any{"bytes": len(s), "chars": utf8.RuneCountInString(s), "words": len(strings.Fields(s)), "lines": strings.Count(s, "\n") + 1}
+		return Result{OK: true, Output: fmt.Sprintf("%d bytes · %d caracteres · %d palabras · %d líneas", n["bytes"], n["chars"], n["words"], n["lines"]), Data: n}
 	case "variables":
 		return e.variables(a[2:])
 	case "test":
@@ -510,32 +526,9 @@ func (e *Engine) execute(input string) Result {
 		}
 		return r
 	default:
-		return fail("subcomando desconocido; escribe help")
+		return unknownSubcommand(a[1])
 	}
 }
-
-const helpText = `OPENCRIPTG DESKTOP · comandos disponibles
-help / clear / version / status
-ocg catalog [filtro]            Buscar algoritmos disponibles
-ocg gen <preset> [nombre]      Crear código CoffeeScript
-ocg list                       Listar archivos .coffee
-ocg open <ruta>                Leer archivo
-ocg run <ruta>                 Ejecutar motor validado del preset
-ocg hash sha256|sha512 "texto" Calcular resumen real
-ocg token [8..256]             Token aleatorio criptográfico
-ocg uuid                       Crear UUID v4
-ocg keygen ed25519             Generar par de claves local
-ocg sign <ruta>                Firmar archivo con Ed25519
-ocg verify-signature <ruta>    Validar firma
-ocg seal <ruta>                Crear registro local de integridad
-ocg verify <ruta>              Comprobar registro local
-ocg count <ruta>               Contar bytes, palabras y líneas
-ocg variables set|get|list     Variables de proyecto
-ocg test                       Autopruebas criptográficas
-cr in (C:\ruta\carpeta)        Crear carpeta y guardar ahí todo código generado
-cr in                          Ver la carpeta de salida activa
-cr off                         Dejar de guardar en la carpeta de salida
-Nota: el registro de integridad local NO es una certificación PSOT.`
 
 func (e *Engine) runPreset(p string) Result {
 	switch p {
@@ -586,7 +579,7 @@ func (e *Engine) runPreset(p string) Result {
 }
 func (e *Engine) variables(args []string) Result {
 	if len(args) == 0 {
-		return fail("ocg variables set|get|list|delete")
+		return usage("variables")
 	}
 	switch args[0] {
 	case "list":
@@ -601,7 +594,7 @@ func (e *Engine) variables(args []string) Result {
 		return ok(strings.Join(a, "\n"))
 	case "get":
 		if len(args) < 2 {
-			return fail("falta el nombre")
+			return usage("variables")
 		}
 		v, yes := e.Vars[args[1]]
 		if !yes {
@@ -610,15 +603,24 @@ func (e *Engine) variables(args []string) Result {
 		return ok(v)
 	case "delete", "rm":
 		if len(args) < 2 {
-			return fail("ocg variables delete NOMBRE")
+			return usage("variables")
+		}
+		if _, exists := e.Vars[args[1]]; exists && e.dry {
+			return dryRun("se eliminaría la variable " + args[1])
 		}
 		if err := e.deleteVarLocked(args[1]); err != nil {
 			return fail(err.Error())
 		}
 		return Result{OK: true, Output: "✓ Variable eliminada: " + args[1], Changed: true}
 	case "set":
-		if len(args) < 3 || !allowedVariable.MatchString(args[1]) {
-			return fail("ocg variables set NOMBRE VALOR")
+		if len(args) < 3 {
+			return usage("variables")
+		}
+		if !allowedVariable.MatchString(args[1]) {
+			return fail("nombre de variable no válido «" + args[1] + "»: letras, números y _, empezando por letra o _.\nEjemplo: ocg variables set API_URL https://api.ejemplo.com")
+		}
+		if e.dry {
+			return dryRun("se guardaría la variable " + args[1] + " en .ocg-variables.json")
 		}
 		e.Vars[args[1]] = strings.Join(args[2:], " ")
 		b, _ := json.MarshalIndent(e.Vars, "", "  ")
@@ -627,7 +629,7 @@ func (e *Engine) variables(args []string) Result {
 		}
 		return Result{OK: true, Output: "✓ Variable guardada: " + args[1] + "\n⚠ Está en claro en .ocg-variables.json: cífrala con Cryptographic environment variable → CEV-Cipher (sección «Variables de proyecto sin cifrar»).", Changed: true}
 	}
-	return fail("subcomando de variables no válido")
+	return fail("subcomando de variables no válido «" + args[0] + "»: usa set, get, list o delete.\nEjemplo: ocg variables list")
 }
 
 // ProjectVars devuelve una copia de las variables de proyecto (texto plano en .ocg-variables.json).
@@ -685,10 +687,13 @@ func (e *Engine) seal(p string) Result {
 	record := map[string]any{"schema": "ocg-local-proof-1", "file": filepath.Base(p), "sha256": hex.EncodeToString(h[:]), "recorded_at_utc": time.Now().UTC().Format(time.RFC3339Nano), "warning": "Registro local sin sello de tiempo de autoridad de confianza; no constituye certificado PSOT"}
 	data, _ := json.MarshalIndent(record, "", "  ")
 	target := abs + ".proof.json"
+	if e.dry {
+		return dryRun("se crearía " + p + ".proof.json con SHA-256 " + hex.EncodeToString(h[:]))
+	}
 	if err = os.WriteFile(target, data, 0600); err != nil {
 		return fail(err.Error())
 	}
-	return Result{OK: true, Changed: true, Path: p + ".proof.json", Output: "✓ Hash registrado (SHA-256): " + hex.EncodeToString(h[:]) + "\nRegistro local: " + p + ".proof.json\n⚠ No acredita titularidad ni fecha ante terceros."}
+	return Result{OK: true, Changed: true, Path: p + ".proof.json", Data: map[string]any{"sha256": hex.EncodeToString(h[:])}, Output: "✓ Hash registrado (SHA-256): " + hex.EncodeToString(h[:]) + "\nRegistro local: " + p + ".proof.json\n⚠ No acredita titularidad ni fecha ante terceros."}
 }
 func (e *Engine) verify(p string) Result {
 	abs, err := e.securePath(p)
@@ -717,12 +722,15 @@ func (e *Engine) verify(p string) Result {
 }
 func (e *Engine) keygen() Result {
 	dir := filepath.Join(e.Root, ".ocg-keys")
-	if err := os.MkdirAll(dir, 0700); err != nil {
-		return fail(err.Error())
-	}
 	private := filepath.Join(dir, "ed25519-private.key")
 	if _, err := os.Stat(private); err == nil {
 		return fail("Ya existe una clave. No se sobrescribe automáticamente.")
+	}
+	if e.dry {
+		return dryRun("se generaría el par Ed25519 en .ocg-keys/ (ed25519-private.key y ed25519-public.key)")
+	}
+	if err := os.MkdirAll(dir, 0700); err != nil {
+		return fail(err.Error())
 	}
 	pub, priv, err := ed25519.GenerateKey(rand.Reader)
 	if err != nil {
@@ -732,7 +740,7 @@ func (e *Engine) keygen() Result {
 		return fail(err.Error())
 	}
 	_ = os.WriteFile(filepath.Join(dir, "ed25519-public.key"), []byte(base64.StdEncoding.EncodeToString(pub)), 0644)
-	return Result{OK: true, Changed: true, Output: "✓ Clave Ed25519 generada localmente. Privada en .ocg-keys/ed25519-private.key (no compartir).\nPública: " + base64.StdEncoding.EncodeToString(pub)}
+	return Result{OK: true, Changed: true, Data: map[string]any{"publicKey": base64.StdEncoding.EncodeToString(pub)}, Output: "✓ Clave Ed25519 generada localmente. Privada en .ocg-keys/ed25519-private.key (no compartir).\nPública: " + base64.StdEncoding.EncodeToString(pub)}
 }
 func (e *Engine) sign(p string) Result {
 	abs, err := e.securePath(p)
@@ -755,6 +763,9 @@ func (e *Engine) sign(p string) Result {
 	pub := ed25519.PrivateKey(priv).Public().(ed25519.PublicKey)
 	record := map[string]string{"algorithm": "Ed25519", "signature": base64.StdEncoding.EncodeToString(sig), "public_key": base64.StdEncoding.EncodeToString(pub)}
 	data, _ := json.MarshalIndent(record, "", "  ")
+	if e.dry {
+		return dryRun("se crearía " + p + ".sig.json (firma Ed25519)")
+	}
 	if err = os.WriteFile(abs+".sig.json", data, 0600); err != nil {
 		return fail(err.Error())
 	}

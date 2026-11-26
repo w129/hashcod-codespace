@@ -293,8 +293,12 @@ func main() {
 	noBrowser := flag.Bool("no-browser", false, "Do not open browser automatically")
 	port := flag.Int("port", 0, "Local TCP port (0 chooses a free port)")
 	workspace := flag.String("workspace", "", "Local workspace path")
+	execCmd := flag.String("exec", "", "Ejecutar un comando ocg y salir, p. ej. -exec \"ocg hash sha256 hola --json\" (ayuda: -exec \"ocg help\")")
+	access := flag.String("access", "", "Con -exec: archivo .coffee con tu code de acceso, o «-» para leerlo de la entrada estándar")
 	flag.Parse()
-	initWeb()
+	if *execCmd == "" {
+		initWeb()
+	}
 	if *workspace == "" {
 		c, err := os.UserConfigDir()
 		if err != nil {
@@ -305,6 +309,9 @@ func main() {
 	core, err := engine.New(*workspace)
 	if err != nil {
 		log.Fatal(err)
+	}
+	if *execCmd != "" { // sin ventana ni servidor: motor Go, resultado y código de salida (exec.go)
+		os.Exit(runExec(core, *execCmd, *access, os.Stdin, os.Stdout, os.Stderr))
 	}
 	if _, err := exec.LookPath("java"); err == nil {
 		runtimeDir := filepath.Join(filepath.Dir(*workspace), "runtime")

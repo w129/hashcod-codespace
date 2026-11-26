@@ -22,6 +22,19 @@ check(notifyUrlProblem('ntfy://ntfy.sh/t') !== '' && notifyUrlProblem('mailto://
 check(str_contains(notifyUrlProblem('jsons://hook.example/x?verify=no'), 'verify=no'), 'desactivar la verificación del certificado se rechaza');
 check(notifyUrlProblem('https://example.com') !== '' && notifyUrlProblem('') !== '', 'una URL web cualquiera o vacía no es un destino');
 
+// --- sin SSRF: un destino no puede apuntar a la red interna (FileCodeBox, metadatos de la nube, red privada de Railway)
+putenv('HASHCOD_NOTIFY_ALLOW_PRIVATE');
+$internal = ['jsons://127.0.0.1:8097/admin', 'jsons://localhost/x', 'jsons://169.254.169.254/latest/meta-data', 'jsons://10.0.0.5/x', 'xmls://[::1]/x',
+    'mailtos://u:p@192.168.1.10?to=a@b.c', 'ntfys://100.64.0.1/t', 'jsons://db.railway.internal/x', 'gotifys://user@[fd12::1]:443/tok'];
+$leaks = array_values(array_filter($internal, fn($u) => notifyUrlProblem($u) === ''));
+check($leaks === [], 'destinos a la red interna se rechazan' . ($leaks ? ' (pasaron: ' . implode(', ', $leaks) . ')' : ''));
+check(notifyUrlProblem('jsons://hook.example.com/x') === '' && notifyUrlProblem('tgram://123456:ABCdef/987') === '', 'los destinos públicos siguen valiendo');
+if (($py = getenv('NOTIFY_TEST_PYTHON')) && is_executable($py)) {
+    $r = notifyRun(['jsons://127.0.0.1:9/x'], 't', 'b');
+    check($r[0]['ok'] === false && str_contains($r[0]['error'], 'red interna'), 'Apprise también lo rechaza al enviar (aunque el nombre cambie de IP después de guardarlo)');
+}
+putenv('HASHCOD_NOTIFY_ALLOW_PRIVATE=1');   // el resto usa un webhook HTTPS en 127.0.0.1
+
 if (!sharedKvEnabled()) { echo "  [SKIP] destinos y envío (HASHCOD_STATE_DATABASE_URL)\n"; exit($failed ? 1 : 0); }
 foreach (['destinations', 'log'] as $k) sharedKvDelete(NOTIFY_NS, $k);
 foreach (sharedKvList(NOTIFY_NS, 'once:', 1000) as $k) sharedKvDelete(NOTIFY_NS, $k);
@@ -66,6 +79,10 @@ else {
     check($direct[0]['ok'] === false && str_contains($direct[0]['error'], 'no cifrado'), 'Apprise también rechaza por su cuenta un destino http');
     check(count(notifyLog()) >= 2 && notifyLog()[0]['event'] === 'backup.failed', 'registro de lo enviado');
 }
+    // una dirección que ya no se puede descifrar (otra clave de datos) no se salta en silencio
+    sharedKvUpdate(NOTIFY_NS, 'destinations', function (?string $cur) use ($dead) { $l = json_decode((string)$cur, true); foreach ($l as $i => $d) if ($d['id'] === $dead['id']) $l[$i]['enc'] = base64_encode(random_bytes(64)); return ['write', json_encode($l)]; }, true);
+    $u = notifySend([$dead['id']], 'test', 't', 'b');
+    check($u['failed'] === 1 && str_contains($u['results'][0]['error'], 'descifrar'), 'un destino que no se puede descifrar queda marcado como fallido, con el motivo');
 notifyDelete($d1['id']); if ($dead) notifyDelete($dead['id']);
 check(notifyDestinations() === [], 'borrar destinos');
 hcodHttpsStop($hook);

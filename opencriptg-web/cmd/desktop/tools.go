@@ -650,6 +650,7 @@ func (a *api) registerTools(mux *http.ServeMux) {
 	mux.HandleFunc("/api/batch", jsonHandler(a, 4<<20, a.batch))
 	mux.HandleFunc("/api/qr", jsonHandler(a, 64<<10, a.qrTool))
 	a.registerPsot(mux)
+	a.registerMrn(mux)
 	a.registerExportContent(mux)
 	a.registerNotesSessions(mux)
 	a.registerCipherLine(mux)

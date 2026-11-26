@@ -147,6 +147,9 @@ func (a *api) dbWrap(w http.ResponseWriter, r *http.Request, cp string, next fun
 	case isJSON && cp == "/api/meetings" && (ev.Action == "transcribe" || ev.Action == "importText" || ev.Action == "saveNotes"):
 		// audio y notas ya van cifrados en su tabla: en el registro basta la huella
 		ev.Note["requestSHA256"] = digest(reqRaw)
+	case isJSON && cp == "/api/mrn":
+		// la MRN viaja en claro hacia el sello y desde la apertura: en el registro solo su huella
+		ev.Note["requestSHA256"] = digest(reqRaw)
 	case isJSON && cp == "/api/meetings" && ev.Action == "ask":
 		ev.Note["request"] = "[consulta no guardada]"
 	case isJSON && cp == "/api/sheets" && (ev.Action == "save" || ev.Action == "export"):
@@ -162,6 +165,7 @@ func (a *api) dbWrap(w http.ResponseWriter, r *http.Request, cp string, next fun
 	// vistas previas que se repiten en cada tecla: basta su huella (se pueden regenerar)
 	preview := (cp == "/api/label" && ev.Action == "preview") || (cp == "/api/cipherline" && ev.Action == "generate") || cp == "/api/dbsearch" ||
 		(cp == "/api/sheets" && (ev.Action == "get" || ev.Action == "new" || ev.Action == "import" || ev.Action == "fromDoc")) ||
+		cp == "/api/mrn" ||
 		(cp == "/api/meetings" && ev.Action != "list" && ev.Action != "status" && ev.Action != "export" && ev.Action != "delete")
 	switch {
 	case strings.HasPrefix(cp, "/api/lock/"):

@@ -129,7 +129,7 @@ function miniredHandle(array $request, array $identity, array $dependencies): ar
 
 /** Fixed private peer: caller input can never select its URL or authentication headers. */
 function miniredPrivateProxy(string $operation, ?array $payload, string $owner): array {
-    if (!in_array($operation, ['status', 'package', 'predict', 'feedback', 'export', 'train_mrn_a01', 'admin/models', 'admin/model', 'admin/assign'], true) || !miniredUid($owner) || !function_exists('curl_init')) return ['status' => 0];
+    if (!in_array($operation, ['status', 'package', 'predict', 'feedback', 'export', 'train_mrn_a01', 'admin/models', 'admin/model', 'admin/assign', 'construir_mrn_a01', 'admin/publish'], true) || !miniredUid($owner) || !function_exists('curl_init')) return ['status' => 0];
     $key = trim((string)getenv('HASHCOD_MINIRED_INTERNAL_KEY'));
     if ($key === '') {
         $file = (string)getenv('HASHCOD_MINIRED_INTERNAL_KEY_FILE');
@@ -137,7 +137,7 @@ function miniredPrivateProxy(string $operation, ?array $payload, string $owner):
         if (is_readable($file) && filesize($file) <= 4096) $key = trim((string)file_get_contents($file));
     }
     if (!preg_match('/^[A-Za-z0-9_-]{32,256}$/D', $key)) return ['status' => 0];
-    $url = 'http://127.0.0.1:8098/internal/minired/' . ($operation === 'train_mrn_a01' ? 'mrn-a01/entrenar' : $operation);
+    $url = 'http://127.0.0.1:8098/internal/minired/' . ($operation === 'train_mrn_a01' ? 'mrn-a01/entrenar' : ($operation === 'construir_mrn_a01' ? 'mrn-a01/construir' : $operation));
     $method = in_array($operation, ['status', 'export', 'admin/models', 'admin/model'], true) ? 'GET' : 'POST';
     if ($method === 'GET' && $payload) $url .= '?' . http_build_query($payload);
     $response = ''; $overflow = false;
@@ -160,7 +160,7 @@ function miniredPrivateProxy(string $operation, ?array $payload, string $owner):
     $ok = curl_exec($curl); $status = (int)curl_getinfo($curl, CURLINFO_RESPONSE_CODE); curl_close($curl);
     if ($ok === false || $overflow) return ['status' => 0];
     $data = json_decode($response, true);
-    return ['status' => $status, 'data' => is_array($data) ? $data : null];
+    return ['status' => $status, 'data' => is_array($data) ? $data : null, 'raw' => $response];   // raw: el JSON tal cual (un mapa {"0": …} no se vuelve lista)
 }
 
 function miniredReadUpload(array $file, int $maximum): string {

@@ -196,7 +196,7 @@ if ($bootstrapSyncPath === '/api/hashcod-cloud') {
     exit;
 }
 // Only entrance proofs and runtime security configuration may precede selection.
-$periodBootstrapRoute = in_array($bootstrapSyncPath, ['/api/code-access', '/api/mldsa-access', '/api/pqc-actions', '/api/admin-device/status', '/api/admin-device/key-challenge', '/api/admin-device/key', '/api/admin-device/passkey-challenge', '/api/admin-device/passkey', '/api/admin-device/passkey-register-options', '/api/admin-device/passkey-register', '/api/admin-device/passkeys', '/api/admin-device/passkey-remove', '/api/admin-device/action-challenge', '/api/admin-device/action', '/api/admin-device/audit', '/api/admin/user-stats', '/api/admin/accounts', '/api/admin/account-delete', '/api/admin/search', '/api/admin/search-answer', '/api/admin/dokploy', '/api/public/overview', '/api/admin/sessions', '/api/admin/pro-grant', '/api/admin/pro-revoke', '/api/admin/addon-grant', '/api/admin/addon-revoke', '/api/admin/ai-requests', '/api/admin/ai-request-decide', '/api/admin/uploaded-files', '/api/admin/uploaded-file', '/api/admin/factory-gate', '/api/admin/opencriptg-gate', '/api/admin/inbox-send', '/api/admin/consigna', '/api/admin/notify', '/api/admin/dgii-listado', '/api/admin/minired', '/api/inbox', '/api/hashcod-tokenization', '/hashcod-tokenization.php', '/api/nodes', '/api/nodes/agent', '/api/nodes/report', '/api/admin/nodes', '/api/admin/node', '/api/admin/node-reports', '/api/admin/node-report', '/api/ai-access', '/api/ai-access/request', '/api/ai-access/status', '/api/cloudflare/turnstile/config', '/api/hashcod-builder-review', '/api/twindesk'], true)   // the builder's review link is its own credential: no platform period; twindesk checks auth itself (signed-in account for issue/status, the pairing code/device token for the Android app's claim/signal, which has no Hashcod cookies at all)
+$periodBootstrapRoute = in_array($bootstrapSyncPath, ['/api/code-access', '/api/mldsa-access', '/api/pqc-actions', '/api/admin-device/status', '/api/admin-device/key-challenge', '/api/admin-device/key', '/api/admin-device/passkey-challenge', '/api/admin-device/passkey', '/api/admin-device/passkey-register-options', '/api/admin-device/passkey-register', '/api/admin-device/passkeys', '/api/admin-device/passkey-remove', '/api/admin-device/action-challenge', '/api/admin-device/action', '/api/admin-device/audit', '/api/admin/user-stats', '/api/admin/accounts', '/api/admin/account-delete', '/api/admin/search', '/api/admin/search-answer', '/api/admin/dokploy', '/api/public/overview', '/api/admin/sessions', '/api/admin/pro-grant', '/api/admin/pro-revoke', '/api/admin/addon-grant', '/api/admin/addon-revoke', '/api/admin/ai-requests', '/api/admin/ai-request-decide', '/api/admin/uploaded-files', '/api/admin/uploaded-file', '/api/admin/factory-gate', '/api/admin/opencriptg-gate', '/api/admin/inbox-send', '/api/admin/consigna', '/api/admin/notify', '/api/admin/mrn', '/api/admin/dgii-listado', '/api/admin/minired', '/api/inbox', '/api/hashcod-tokenization', '/hashcod-tokenization.php', '/api/nodes', '/api/nodes/agent', '/api/nodes/report', '/api/admin/nodes', '/api/admin/node', '/api/admin/node-reports', '/api/admin/node-report', '/api/ai-access', '/api/ai-access/request', '/api/ai-access/status', '/api/cloudflare/turnstile/config', '/api/hashcod-builder-review', '/api/twindesk'], true)   // the builder's review link is its own credential: no platform period; twindesk checks auth itself (signed-in account for issue/status, the pairing code/device token for the Android app's claim/signal, which has no Hashcod cookies at all)
     // Public verification of printed constancias (QR / hcod verify) must work for anyone, without a platform period.
     || preg_match('~^/api/constancia/public/HC-\d{4}-\d{6}(?:\.cod)?$~', $bootstrapSyncPath) === 1
     || $bootstrapSyncPath === '/api/constancia/ledger-head'   // public ledger anchor: anyone can verify it without this server
@@ -620,6 +620,94 @@ if (in_array($uri, ['/api/admin/accounts', '/api/admin/account-delete'], true)) 
 // Buzón (docs/INBOX.md): cualquier herramienta de OpencriptG (dentro del panel) envía un resultado a UNA cuenta, sin tamaño máximo:
 // {action: begin, id, email, item} → {action: chunk, upload, n, data} (trozos de 4 MB en orden) → {action: finish, upload}.
 // adminRequire() arriba ya exige el administrador; además, misma página de origen, y al comenzar la cuenta debe existir con ese correo.
+// OpencriptG › MRN (hashcod-mrn-lib.php, docs/OPENCRIPTG_MRN.md): crear mini redes en OpencriptG, guardarlas CIFRADAS con el code elegido
+// (el sobre llega ya cifrado; la plataforma no puede abrirlo), asignarlas a una cuenta y proponer skills desde documentos (RAG).
+// adminRequire() ya exige el administrador; además, misma página de origen; asignar pide la prueba de acción «minired-assign».
+if ($uri === '/api/admin/mrn') {
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store, private');
+    if (!function_exists('mldsaOriginAllowed')) require_once __DIR__ . '/mldsa-access.php';
+    require_once __DIR__ . '/hashcod-mrn-lib.php';
+    require_once __DIR__ . '/minired-client-auth.php';
+    require_once __DIR__ . '/minired-api.php';
+    $mrnAdmin = '00000000-0000-0000-0000-000000000000';
+    $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+    try {
+        if ($method === 'GET') {
+            $rt = miniredPrivateProxy('status', null, $mrnAdmin);
+            echo json_encode(['ok' => true, 'items' => mrnVaultItems(), 'docs' => mrnRagDocs(), 'runtime' => ($rt['status'] ?? 0) === 200,
+                'rag' => ['engine' => mrnRagflowEnabled() ? 'RAGFlow' : (adminSearchModelsInstalled() ? 'BM25 + e5' : 'BM25'), 'ragflow' => mrnRagflowEnabled()]],
+                JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+            exit;
+        }
+        if ($method !== 'POST') adminJson(405, ['ok' => false, 'error' => 'Método no permitido.']);
+        if (!mldsaOriginAllowed() || strcasecmp((string)($_SERVER['HTTP_X_REQUESTED_WITH'] ?? ''), 'XMLHttpRequest') !== 0) adminJson(403, ['ok' => false, 'error' => 'Same-origin request required.']);
+        $raw = file_get_contents('php://input', false, null, 0, 17 * 1024 * 1024 + 1);
+        $in = is_string($raw) && strlen($raw) <= 17 * 1024 * 1024 ? json_decode($raw, true) : null;
+        if (!is_array($in)) adminJson(400, ['ok' => false, 'error' => 'Solicitud no válida.']);
+        $action = (string)($in['action'] ?? '');
+        $id = (string)($in['id'] ?? '');
+        if ($action === 'build') {   // entrena SIN publicar: la MRN vuelve a OpencriptG para cifrarse
+            $roles = [];
+            foreach (array_slice((array)($in['roles'] ?? []), 0, 64) as $r) {
+                if (!is_array($r)) continue;
+                $roles[] = ['nombre' => mrnClean((string)($r['nombre'] ?? ''), 80), 'skills' => array_values(array_slice(array_filter(array_map(fn($x) => mrnClean((string)$x, 60), (array)($r['skills'] ?? [])), fn($x) => $x !== ''), 0, 64)),
+                    'comportamiento_a' => max(0.0, min(1.0, (float)($r['comportamiento_a'] ?? 0.5)))];
+            }
+            $r = miniredPrivateProxy('construir_mrn_a01', ['roles_skills' => ['roles' => $roles], 'epocas' => max(10, min(2000, (int)($in['epocas'] ?? 400)))], $mrnAdmin);
+            if (($r['status'] ?? 0) !== 200 || empty($r['data']['ok'])) adminJson(in_array($r['status'] ?? 0, [400, 409, 422], true) ? 422 : 503, ['ok' => false, 'error' => (string)($r['data']['error'] ?? 'El servicio de mini redes no está disponible ahora.')]);
+            echo $r['raw']; exit;   // tal cual: decodificar y volver a codificar convertiría roles_map {"0": …} en una lista
+        }
+        if ($action === 'store') {
+            [$item, $err] = mrnVaultStore($in['envelope'] ?? null, is_array($in['summary'] ?? null) ? $in['summary'] : []);
+            if ($item === null) adminJson(400, ['ok' => false, 'error' => $err]);
+            if (function_exists('adminAuditAppend')) adminAuditAppend('mrn-store', ['id' => $item['id'], 'code' => $item['code']['fp']]);
+            echo json_encode(['ok' => true, 'item' => $item], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); exit;
+        }
+        if ($action === 'envelope') {
+            $env = mrnIdOk($id) ? mrnVaultEnvelope($id) : null;
+            if ($env === null) adminJson(404, ['ok' => false, 'error' => 'MRN no encontrada.']);
+            echo json_encode(['ok' => true, 'envelope' => $env], JSON_UNESCAPED_SLASHES); exit;
+        }
+        if ($action === 'delete') {
+            if (!mrnIdOk($id) || !mrnVaultDelete($id)) adminJson(404, ['ok' => false, 'error' => 'MRN no encontrada.']);
+            if (function_exists('adminAuditAppend')) adminAuditAppend('mrn-delete', ['id' => $id]);
+            echo json_encode(['ok' => true]); exit;
+        }
+        if ($action === 'assign') {
+            $owner = (string)($in['owner'] ?? ''); $email = (string)($in['email'] ?? '');
+            $item = mrnIdOk($id) ? mrnVaultItem($id) : null;
+            if ($item === null) adminJson(404, ['ok' => false, 'error' => 'MRN no encontrada.']);
+            $meta = is_string($in['metadata_json'] ?? null) && strlen($in['metadata_json']) <= 4 * 1024 * 1024 ? json_decode($in['metadata_json'], false) : null;   // como objeto: sus mapas siguen siendo mapas
+            if (!miniredUid($owner) || $email === '' || !is_string($in['model_base64'] ?? null) || !($meta instanceof stdClass)) adminJson(400, ['ok' => false, 'error' => 'Solicitud no válida.']);
+            if (!mrnMatchesVault($item, $in['model_base64'])) adminJson(409, ['ok' => false, 'error' => 'La MRN descifrada no es la de este sobre.']);
+            if (!function_exists('adminRequireAction')) require_once __DIR__ . '/admin-passkey-lib.php';
+            adminRequireAction('minired-assign', $owner);
+            require_once __DIR__ . '/admin-accounts-lib.php';
+            $account = adminAccountsLoad($owner, $email);   // la cuenta existe y su correo coincide con el elegido
+            if ($account['status'] !== 200) adminJson($account['status'], ['ok' => false, 'error' => $account['error']]);
+            $r = miniredPrivateProxy('admin/publish', ['owner' => $owner, 'model_base64' => $in['model_base64'], 'metadata' => $meta], $mrnAdmin);
+            if (($r['status'] ?? 0) !== 200 || empty($r['data']['ok'])) adminJson(in_array($r['status'] ?? 0, [400, 409, 422], true) ? 422 : 503, ['ok' => false, 'error' => (string)($r['data']['error'] ?? 'El servicio de mini redes no está disponible ahora.')]);
+            mrnVaultAssigned($id, $owner, $email, $r['data']['version'] ?? null);
+            if (function_exists('adminAuditAppend')) adminAuditAppend('mrn-assign', ['id' => $id, 'owner' => $owner]);
+            echo json_encode(['ok' => true, 'version' => $r['data']['version'] ?? null, 'roles' => $r['data']['roles'] ?? [], 'email' => $email], JSON_UNESCAPED_UNICODE); exit;
+        }
+        if ($action === 'rag-add') {
+            [$doc, $err] = mrnRagAdd((string)($in['name'] ?? ''), (string)($in['text'] ?? ''));
+            if ($doc === null) adminJson(400, ['ok' => false, 'error' => $err]);
+            echo json_encode(['ok' => true, 'doc' => $doc], JSON_UNESCAPED_UNICODE); exit;
+        }
+        if ($action === 'rag-delete') {
+            if (!mrnIdOk($id) || !mrnRagDelete($id)) adminJson(404, ['ok' => false, 'error' => 'Documento no encontrado.']);
+            echo json_encode(['ok' => true]); exit;
+        }
+        if ($action === 'rag-propose') {
+            echo json_encode(['ok' => true, 'roles' => mrnRagPropose(array_filter((array)($in['roles'] ?? []), 'is_string'))], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); exit;
+        }
+    } catch (Throwable $e) { error_log('[mrn] ' . $e->getMessage()); adminJson(503, ['ok' => false, 'error' => 'Las MRN no están disponibles ahora.']); }
+    adminJson(400, ['ok' => false, 'error' => 'Acción no válida.']);
+}
+
 // Admin › MRN: registro de todas las mini redes neuronales creadas, con su cuenta, y asignación a cualquier cuenta
 // (servicio privado minired-runtime: /internal/minired/admin/*; docs/MINIRED_ADMIN.md).
 if ($uri === '/api/admin/minired') {

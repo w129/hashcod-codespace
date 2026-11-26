@@ -45,7 +45,9 @@ class PrivateBoundary:
         scope.setdefault("state", {})["owner"] = owner
         if scope["path"] == "/internal/minired/package":
             maximum = 12 * 1024 * 1024
-        elif scope["path"] == "/internal/minired/mrn-a01/entrenar":
+        elif scope["path"] == "/internal/minired/admin/publish":
+            maximum = 12 * 1024 * 1024
+        elif scope["path"] in ("/internal/minired/mrn-a01/entrenar", "/internal/minired/mrn-a01/construir"):
             maximum = 2 * 1024 * 1024
         else:
             maximum = 768 * 1024
@@ -119,6 +121,12 @@ class Feedback(Payload):
         if (self.prediction_id is None) == (self.skills_usuario is None):
             raise ValueError("Usa una predicción o un perfil de skills.")
         return self
+
+
+class AdminPublish(Payload):
+    owner: uuid.UUID
+    model_base64: StrictStr = Field(min_length=4, max_length=4 * ((MAX_MODEL_BYTES + 2) // 3))
+    metadata: dict
 
 
 class AdminAssign(BaseModel):
@@ -204,6 +212,14 @@ def create_app(store=None, key=None):
         result = request.app.state.runtime.publish(request.state.owner, onnx_bytes, metadata, origin="entrenada")
         return {**result, "auditoria_dedicacion": audit, "historial_entrenamiento": history}
 
+    # OpencriptG: entrena SIN publicar. La MRN vuelve al panel para cifrarse con el code elegido (OpencriptG › MRN); en el registro
+    # no queda nada en claro hasta que se asigna a una cuenta (admin/publish).
+    @application.post("/internal/minired/mrn-a01/construir")
+    def construir_mrn_a01(data: MrnA01Training, request: Request):
+        onnx_bytes, metadata, audit, history = build_mrn_a01(data.roles_skills, epochs=data.epocas)
+        return {"ok": True, "model_base64": base64.b64encode(onnx_bytes).decode("ascii"), "metadata": metadata,
+                "auditoria_dedicacion": audit, "historial_entrenamiento": history}
+
     # --- Admin › MRN (solo el PHP del administrador llega aquí; la clave privada protege todo el servicio) -------------
     @application.get("/internal/minired/admin/models")
     def admin_models(request: Request, before: str | None = Query(None, max_length=40), owner: uuid.UUID | None = Query(None),
@@ -231,6 +247,16 @@ def create_app(store=None, key=None):
         row = request.app.state.runtime.store.admin_model(str(data.id))
         result = request.app.state.runtime.publish(str(data.owner), bytes(row["model"]), row["metadata"], origin="asignada", source_model=str(data.id))
         return {**result, "owner_id": str(data.owner), "asignada_desde": str(data.id)}
+
+    # OpencriptG › MRN: activa en una cuenta una MRN que llega ya descifrada (validada igual que una subida; queda como «asignada»)
+    @application.post("/internal/minired/admin/publish")
+    def admin_publish(data: AdminPublish, request: Request):
+        try:
+            model = base64.b64decode(data.model_base64, validate=True)
+        except (ValueError, binascii.Error):
+            raise MiniredError("invalid_model", "El paquete ONNX no está codificado correctamente.") from None
+        result = request.app.state.runtime.publish(str(data.owner), model, data.metadata, origin="asignada")
+        return {**result, "owner_id": str(data.owner)}
 
     @application.post("/internal/minired/feedback")
     def feedback(data: Feedback, request: Request):

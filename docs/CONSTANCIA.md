@@ -33,6 +33,7 @@ La herramienta se niega a emitir (con un aviso claro) mientras falte la llave, e
   servidor la comprueba **antes** de firmar (si el servicio de cuentas responde y no existe, no se gasta número) y la guarda en
   `constancia_owners` (número → correo + id de la cuenta). En *Emitidas* se ve la cuenta de cada constancia y se puede **cambiar**
   (`POST /api/constancia/assign {number, ownerEmail}`).
+* **Códigos del certificado (2026-11-26):** QR, código de texto y Code 128 (hasta 6), firmados en `credentialSubject.codes` y dibujados en una página 3 del PDF. Se emiten desde **OpencriptG › PSOT**; ver `docs/OPENCRIPTG_PSOT.md`.
 * Las rutas `/api/constancia/*` ya no pasan por el período de la plataforma en el router: el controlador hace sus propias
   comprobaciones (cuenta o administrador). Las públicas (`public/…`, `ledger-head`, `/verify/…`, `did.json`) no cambian.
 * `HASHCOD_SEAL_ACCESS_SIGNATURE_SHA256` ya no se usa.

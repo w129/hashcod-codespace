@@ -170,6 +170,7 @@ function constanciaPublicView(array $row, ?string $h = null): array {
         $view['validFrom'] = (string)($credential['validFrom'] ?? $row['tsa_gen_time']);
         $view['aiProvenance'] = $credential['credentialSubject']['declaration']['aiProvenance'] ?? null;
         $view['aiProvenanceFiles'] = $credential['credentialSubject']['declaration']['aiProvenanceFiles'] ?? null;
+        $view['codes'] = $credential['credentialSubject']['codes'] ?? null;   // QR, Code 128 and text codes printed on the certificate (signed)
     }
     return $view;
 }

@@ -574,10 +574,50 @@ function constanciaValidateInput(array $in): array {
         $digest = strtolower((string)($in['digest'] ?? (is_array($manifest) && count($manifest) === 1 ? ($manifest[0]['sha512'] ?? '') : '')));
         if (!constanciaIsHex($digest, 128)) $e['asset'] = 'invalid_digest'; else $c['digest'] = $digest;
     }
+    [$c['codes'], $codeErrors] = constanciaValidateCodes($in['codes'] ?? null);
+    $e += $codeErrors;
     // Batch of AI creations: optional provenance per file of the Merkle manifest (only paths that are in it).
     [$c['aiProvenanceFiles'], $fileErrors] = constanciaValidateAiProvenanceFiles($in['aiProvenanceFiles'] ?? null, $c['aiUse'], array_column($c['manifest'] ?? [], 'path'));
     $e += $fileErrors;
     return [$c, $e];
+}
+
+/** Kinds of code the certificate can carry (OpencriptG › PSOT): drawn on the codes page of the PDF. */
+const CONSTANCIA_CODE_KINDS = ['qr' => 'Código QR', 'barcode' => 'Código de barras (Code 128)', 'text' => 'Código de texto'];
+const CONSTANCIA_CODES_MAX = 6;
+
+/**
+ * Optional codes printed on the certificate: [{kind: qr|barcode|text, label?, value}], at most six, in the order given.
+ * They go inside the signed credential (credentialSubject.codes), so what the PDF shows cannot be changed after sealing.
+ * QR: up to 600 UTF-8 characters · Code 128: printable ASCII (32–126), up to 48 · text: up to 400 characters on one or more lines.
+ * Returns [clean list or null, errors keyed by field ('codes' => '<index>:<reason>')].
+ */
+function constanciaValidateCodes($raw): array {
+    if ($raw === null || $raw === []) return [null, []];
+    if (!is_array($raw) || !array_is_list($raw)) return [null, ['codes' => 'invalid']];
+    if (count($raw) > CONSTANCIA_CODES_MAX) return [null, ['codes' => 'too_many']];
+    $out = [];
+    foreach ($raw as $i => $item) {
+        if (!is_array($item)) return [null, ['codes' => "$i:invalid"]];
+        $kind = (string)($item['kind'] ?? '');
+        if (!isset(CONSTANCIA_CODE_KINDS[$kind])) return [null, ['codes' => "$i:kind"]];
+        $label = trim(preg_replace('/[\x00-\x1f\x7f]/u', ' ', (string)($item['label'] ?? '')) ?? '');
+        if (mb_strlen($label) > 60) return [null, ['codes' => "$i:label_too_long"]];
+        $value = (string)($item['value'] ?? '');
+        if (!mb_check_encoding($value, 'UTF-8')) return [null, ['codes' => "$i:encoding"]];
+        if ($kind === 'barcode') {
+            $value = trim($value);
+            if ($value === '' || strlen($value) > 48 || !preg_match('/^[\x20-\x7e]+$/', $value)) return [null, ['codes' => "$i:barcode"]];
+        } elseif ($kind === 'qr') {
+            $value = trim(str_replace("\r\n", "\n", $value));
+            if ($value === '' || mb_strlen($value) > 600 || preg_match('/[\x00-\x09\x0b-\x1f\x7f]/u', $value)) return [null, ['codes' => "$i:qr"]];
+        } else {
+            $value = trim(str_replace(["\r\n", "\r"], "\n", $value));
+            if ($value === '' || mb_strlen($value) > 400 || preg_match('/[\x00-\x09\x0b-\x1f\x7f]/u', $value) || substr_count($value, "\n") > 12) return [null, ['codes' => "$i:text"]];
+        }
+        $out[] = ['kind' => $kind] + ($label !== '' ? ['label' => $label] : []) + ['value' => $value];
+    }
+    return [$out ?: null, []];
 }
 
 /**
@@ -645,6 +685,7 @@ function constanciaSeal(array $in): array {
         if ($c['aiProvenance']) $subject['declaration']['aiProvenance'] = $c['aiProvenance'];
         if ($c['aiProvenanceFiles']) $subject['declaration']['aiProvenanceFiles'] = $c['aiProvenanceFiles'];
         if ($c['license'] !== '') $subject['license'] = $c['license'];
+        if ($c['codes']) $subject['codes'] = $c['codes'];
         $document = ['@context' => ['https://www.w3.org/ns/credentials/v2'], 'id' => 'urn:uuid:' . constanciaUuid4(),
             'type' => ['VerifiableCredential', 'HashcodAssetCredential'], 'issuer' => constanciaIssuerDid(),
             'validFrom' => gmdate('Y-m-d\TH:i:s\Z'), 'credentialSubject' => $subject];
@@ -731,6 +772,8 @@ function constanciaRenderPdf(array $row): string {
         'sealOps' => constanciaSealOps($row['seal_seed']), 'codB64' => base64_encode($row['cod']),
         'aiProvenance' => $signed['credentialSubject']['declaration']['aiProvenance'] ?? null,
         'aiProvenanceFiles' => count($signed['credentialSubject']['declaration']['aiProvenanceFiles'] ?? []),
+        // codes chosen in OpencriptG › PSOT: read from the signed credential (never from a separate column)
+        'codes' => array_values(array_filter($signed['credentialSubject']['codes'] ?? [], 'is_array')),
     ];
     // the signed content credential travels inside the PDF too (second Associated File, next to the .cod)
     require_once __DIR__ . '/constancia-content-credential.php';

@@ -109,7 +109,7 @@ function Sidebar({ open, onClose, view, onView }) {
                   </AccordionItem>
                 </Accordion>
               : item.view
-                ? <HighlightItem key={item.id} value={item.id}><a href={`/hashcod-admin#${item.view}`} className="hadm-menu-link hadm-menu-link--tool" aria-current={view === item.view ? 'page' : undefined} onClick={e => { e.preventDefault(); onView(item.view); }}><span className="hadm-menu-label">{item.icon === 'dokploy' ? <DokployIcon size={20} /> : item.icon === 'opencriptg' ? <OpencriptgIcon size={20} /> : <Icon d={ICON[item.icon] || ICON.panel} />}{item.label}</span></a></HighlightItem>
+                ? <HighlightItem key={item.id} value={item.id}><a href={`/hashcod-admin#${item.view}`} className="hadm-menu-link hadm-menu-link--tool" aria-current={view === item.view || (item.view === 'opencriptg' && view === 'opencriptg-psot') ? 'page' : undefined} onClick={e => { e.preventDefault(); onView(item.view); }}><span className="hadm-menu-label">{item.icon === 'dokploy' ? <DokployIcon size={20} /> : item.icon === 'opencriptg' ? <OpencriptgIcon size={20} /> : <Icon d={ICON[item.icon] || ICON.panel} />}{item.label}</span></a></HighlightItem>
                 : <HighlightItem key={item.id} value={item.id}><a href="/hashcod-admin" className="hadm-menu-link" aria-current={item.current && view === 'panel' ? 'page' : undefined} onClick={e => { e.preventDefault(); onView('panel'); }}><span className="hadm-menu-label"><Icon d={ICON.panel} />{item.label}</span></a></HighlightItem>)}
         </Highlight>
       </nav>
@@ -238,7 +238,7 @@ function Dashboard({ stats }) {
   </div>;
 }
 
-const VIEWS = ['dokploy', 'opencriptg', 'mercado', 'mrn', 'buscar', 'cuentas', 'sesiones', 'invitaciones', 'suscripciones', 'solicitudes-ia', 'revisar-solicitudes', 'solicitudes-tokenizacion', 'constancias', 'listado-dgii', 'servidores', 'denuncias', 'fabrica-hin'];
+const VIEWS = ['dokploy', 'opencriptg', 'opencriptg-psot', 'mercado', 'mrn', 'buscar', 'cuentas', 'sesiones', 'invitaciones', 'suscripciones', 'solicitudes-ia', 'revisar-solicitudes', 'solicitudes-tokenizacion', 'constancias', 'listado-dgii', 'servidores', 'denuncias', 'fabrica-hin'];
 const viewFromHash = () => { const v = window.location.hash.slice(1); return VIEWS.includes(v) ? v : 'panel'; };
 
 export default function AdminApp() {
@@ -267,7 +267,7 @@ export default function AdminApp() {
         : view === 'fabrica-hin' ? <FactoryGateView />
         : view === 'entradas-admin' ? <SecurityView />
         : view === 'dokploy' ? <DokployView />
-        : view === 'opencriptg' ? <OpencriptgView />
+        : view === 'opencriptg' || view === 'opencriptg-psot' ? <OpencriptgView key={view} tool={view === 'opencriptg-psot' ? 'psot' : ''} />
         : view === 'mercado' ? <MarketView />
         : view === 'mrn' ? <MrnView />
         : state.data ? <Dashboard stats={state.data} />

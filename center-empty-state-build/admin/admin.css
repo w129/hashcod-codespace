@@ -546,3 +546,15 @@ a.hadm-btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
 @media (max-width: 760px) { .hadm-ocg { height: calc(100vh - var(--hadm-head) - 24px); border-radius: 10px; } .hadm-ocg-title span { display: none; } }
 @media (prefers-reduced-motion: reduce) { .hadm-ocg-spin { animation-duration: 2.4s; } .hadm-ocg-btn { transition: none; } }
 .hadm-ocg-logo { flex: none; display: block; object-fit: contain; user-select: none; -webkit-user-drag: none; }
+/* Negocio › Constancias: acceso a OpencriptG › PSOT (emitir con códigos del certificado). Tarjeta-enlace al estilo de los avisos de acción
+   de Beautiful UI, con los tokens claros del panel. */
+.hadm-psot-cta { grid-column:1 / -1; display:flex; align-items:center; gap:14px; width:100%; box-sizing:border-box; padding:14px 16px; border-radius:14px; border:1px solid #e5e5e5; background:#fff; color:#171717; text-decoration:none; box-shadow:0 1px 2px rgba(0,0,0,.04); transition:border-color .15s, box-shadow .15s, transform .15s; }
+.hadm-psot-cta:hover { border-color:#171717; box-shadow:0 6px 18px rgba(0,0,0,.07); transform:translateY(-1px); }
+.hadm-psot-cta:focus-visible { outline:2px solid #171717; outline-offset:2px; }
+.hadm-psot-cta-ic { flex:none; width:40px; height:40px; display:grid; place-items:center; border-radius:11px; background:#0b0c0e; color:#fff; }
+.hadm-psot-cta-t { flex:1; min-width:0; display:grid; gap:3px; }
+.hadm-psot-cta-t strong { font-size:14px; }
+.hadm-psot-cta-t small { font-size:12.5px; color:#525252; line-height:1.4; }
+.hadm-psot-cta-go { flex:none; font-size:13px; font-weight:600; white-space:nowrap; padding:7px 12px; border-radius:999px; background:#f4f4f5; border:1px solid #e5e5e5; }
+@media (max-width:640px) { .hadm-psot-cta { flex-wrap:wrap; } .hadm-psot-cta-go { margin-left:54px; } }
+@media (prefers-reduced-motion:reduce) { .hadm-psot-cta { transition:none; } .hadm-psot-cta:hover { transform:none; } }

@@ -156,10 +156,16 @@ check(!preg_match('/\n(?!name|---)\S+\s+\S+\s+\S+\s+no\s/', $fonts), 'every font
 check(str_contains($txt, 'hace constar') && !str_contains($txt, 'acredita') && str_contains($txt, 'Estado vigente: consultar en la verificación en línea')
     && str_contains($txt, 'Hash del activo (SHA-512)') && str_contains($txt, 'Huella de la constancia') && str_contains($txt, 'Fuente del sello de tiempo (TSA)') && str_contains($txt, 'ID de la llave firmante'), 'texts: hace constar, estado, hash del activo, huella, TSA, llave');
 check(!str_contains($txt, '1-31-12345-6'), 'cédula/RNC is not printed');
-[, $att] = constanciaRun(['pdfdetach', '-list', $tmp . '/c.pdf']);
+// Attachments: poppler's pdfdetach when it is installed; otherwise pypdf (already required by the renderer) reads the same
+// /EmbeddedFiles name tree, so the check never depends on which PDF tools the machine happens to have.
+if (trim((string)shell_exec('command -v pdfdetach'))) {
+    [, $att] = constanciaRun(['pdfdetach', '-list', $tmp . '/c.pdf']);
+    constanciaRun(['pdfdetach', '-savefile', $r1['number'] . '.cod', '-o', $tmp . '/out.cod', $tmp . '/c.pdf']);
+} else {
+    [, $att] = constanciaRun([constanciaPython(), '-c', 'import sys; from pypdf import PdfReader; r = PdfReader(sys.argv[1]); a = r.attachments; print("\n".join(a)); n = sys.argv[2]; open(sys.argv[3], "wb").write(a[n][0]) if n in a else None',
+        $tmp . '/c.pdf', $r1['number'] . '.cod', $tmp . '/out.cod']);
+}
 check(str_contains($att, $r1['number'] . '.cod'), 'the .cod is embedded in the PDF');
-constanciaRun(['pdfdetach', '-saveall', '-o', $tmp . '/att', $tmp . '/c.pdf']);
-@mkdir($tmp . '/att'); constanciaRun(['pdfdetach', '-savefile', $r1['number'] . '.cod', '-o', $tmp . '/out.cod', $tmp . '/c.pdf']);
 check(is_file($tmp . '/out.cod') && hash_file('sha256', $tmp . '/out.cod') === hash('sha256', $row['cod']), 'the embedded .cod is byte-identical');
 
 $vera = getenv('VERAPDF');

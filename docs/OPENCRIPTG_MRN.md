@@ -45,6 +45,8 @@ predice el rol de una persona a partir de sus skills (`minired-runtime`, arquite
 El registro interno de OpencriptG anota `/api/mrn` solo con huellas (SHA-256), nunca la MRN en claro. Una MRN asignada sí queda
 en claro en la cuenta que la usa: hace falta para predecir.
 
+El salto plataforma → servicio de mini redes (127.0.0.1:8098) va **solo por HTTPS**, con su certificado fijado (ver `docs/MINIRED_CLOUD.md`).
+
 ## RAG
 
 | Motor | Cuándo |

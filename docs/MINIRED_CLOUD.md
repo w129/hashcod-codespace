@@ -12,7 +12,7 @@ En Oblivious, usar `https://hashcodcodespace.dev` y pegar la conexión temporal 
 
 ## Operación del servidor
 
-Configurar `HASHCOD_MINIRED_DATABASE_URL` con PostgreSQL. En Railway se puede usar la referencia `${{Postgres.DATABASE_URL}}`. El runtime crea su esquema privado `hashcod_minired` y arranca exclusivamente en `127.0.0.1:8098`. PHP añade una credencial privada y un propietario obtenido de la sesión/capacidad verificada; ninguno procede del cuerpo de la consulta. Caddy y el router bloquean fuentes y rutas internas.
+Configurar `HASHCOD_MINIRED_DATABASE_URL` con PostgreSQL. En Railway se puede usar la referencia `${{Postgres.DATABASE_URL}}`. El runtime crea su esquema privado `hashcod_minired` y arranca exclusivamente en `127.0.0.1:8098`, **solo por HTTPS**: crea su propio certificado (EC P-256 para la IP 127.0.0.1) en `data_storage/minired-tls` (o `HASHCOD_MINIRED_TLS_DIR`) y PHP lo verifica como única CA, con peer y host comprobados y su clave pública fijada (`miniredTlsOptions`). Por HTTP plano no responde; sin ese certificado, PHP no se conecta (nunca cae a HTTP). PHP añade una credencial privada y un propietario obtenido de la sesión/capacidad verificada; ninguno procede del cuerpo de la consulta. Caddy y el router bloquean fuentes y rutas internas.
 
 Cada publicación valida dimensiones, vocabularios, recursos y operadores ONNX antes de reemplazar una fila que contiene el par completo. Cada réplica consulta la versión autoritativa en PostgreSQL antes de inferir y conserva una instantánea inmutable durante esa petición. Una petición ya iniciada puede terminar con la versión anterior completa. Reiniciar recupera el par desde PostgreSQL. La caché de sesiones está acotada por propietario.
 

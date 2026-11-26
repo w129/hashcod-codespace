@@ -50,5 +50,27 @@ class PrivateKeyTests(unittest.TestCase):
                     serve.internal_key()
             self.assertEqual(target.read_text(), 'a' * 64)
 
+class TlsTests(unittest.TestCase):
+    """El salto plataforma → runtime va por HTTPS: certificado propio para 127.0.0.1, creado una sola vez, clave privada 0600."""
+
+    def test_certificate_created_once_and_private(self):
+        with tempfile.TemporaryDirectory() as directory:
+            with patch.dict(os.environ, {'HASHCOD_MINIRED_TLS_DIR': directory}):
+                with ThreadPoolExecutor(max_workers=8) as pool:
+                    paths = list(pool.map(lambda _: serve.ensure_tls(), range(16)))
+                self.assertEqual(len(set(paths)), 1, 'los arranques simultáneos comparten el mismo certificado')
+                cert, key = paths[0]
+                self.assertEqual(Path(key).stat().st_mode & 0o777, 0o600)
+                first = Path(cert).read_bytes()
+                serve.ensure_tls()
+                self.assertEqual(first, Path(cert).read_bytes(), 'no se regenera si ya existe')
+                import ssl
+                context = ssl.create_default_context(cafile=cert)   # el certificado es su propia CA: así lo verifica la plataforma
+                self.assertTrue(context.get_ca_certs())
+
+    def test_check_ready_speaks_https_only(self):
+        self.assertTrue(serve.RUNTIME_URL.startswith('https://127.0.0.1:8098'))
+
+
 if __name__ == '__main__':
     unittest.main()

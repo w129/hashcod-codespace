@@ -196,7 +196,7 @@ if ($bootstrapSyncPath === '/api/hashcod-cloud') {
     exit;
 }
 // Only entrance proofs and runtime security configuration may precede selection.
-$periodBootstrapRoute = in_array($bootstrapSyncPath, ['/api/code-access', '/api/mldsa-access', '/api/pqc-actions', '/api/admin-device/status', '/api/admin-device/key-challenge', '/api/admin-device/key', '/api/admin-device/passkey-challenge', '/api/admin-device/passkey', '/api/admin-device/passkey-register-options', '/api/admin-device/passkey-register', '/api/admin-device/passkeys', '/api/admin-device/passkey-remove', '/api/admin-device/action-challenge', '/api/admin-device/action', '/api/admin-device/audit', '/api/admin/user-stats', '/api/admin/accounts', '/api/admin/account-delete', '/api/admin/search', '/api/admin/search-answer', '/api/admin/dokploy', '/api/public/overview', '/api/admin/sessions', '/api/admin/pro-grant', '/api/admin/pro-revoke', '/api/admin/addon-grant', '/api/admin/addon-revoke', '/api/admin/ai-requests', '/api/admin/ai-request-decide', '/api/admin/uploaded-files', '/api/admin/uploaded-file', '/api/admin/factory-gate', '/api/admin/opencriptg-gate', '/api/admin/inbox-send', '/api/admin/dgii-listado', '/api/admin/minired', '/api/inbox', '/api/hashcod-tokenization', '/hashcod-tokenization.php', '/api/nodes', '/api/nodes/agent', '/api/nodes/report', '/api/admin/nodes', '/api/admin/node', '/api/admin/node-reports', '/api/admin/node-report', '/api/ai-access', '/api/ai-access/request', '/api/ai-access/status', '/api/cloudflare/turnstile/config', '/api/hashcod-builder-review', '/api/twindesk'], true)   // the builder's review link is its own credential: no platform period; twindesk checks auth itself (signed-in account for issue/status, the pairing code/device token for the Android app's claim/signal, which has no Hashcod cookies at all)
+$periodBootstrapRoute = in_array($bootstrapSyncPath, ['/api/code-access', '/api/mldsa-access', '/api/pqc-actions', '/api/admin-device/status', '/api/admin-device/key-challenge', '/api/admin-device/key', '/api/admin-device/passkey-challenge', '/api/admin-device/passkey', '/api/admin-device/passkey-register-options', '/api/admin-device/passkey-register', '/api/admin-device/passkeys', '/api/admin-device/passkey-remove', '/api/admin-device/action-challenge', '/api/admin-device/action', '/api/admin-device/audit', '/api/admin/user-stats', '/api/admin/accounts', '/api/admin/account-delete', '/api/admin/search', '/api/admin/search-answer', '/api/admin/dokploy', '/api/public/overview', '/api/admin/sessions', '/api/admin/pro-grant', '/api/admin/pro-revoke', '/api/admin/addon-grant', '/api/admin/addon-revoke', '/api/admin/ai-requests', '/api/admin/ai-request-decide', '/api/admin/uploaded-files', '/api/admin/uploaded-file', '/api/admin/factory-gate', '/api/admin/opencriptg-gate', '/api/admin/inbox-send', '/api/admin/consigna', '/api/admin/dgii-listado', '/api/admin/minired', '/api/inbox', '/api/hashcod-tokenization', '/hashcod-tokenization.php', '/api/nodes', '/api/nodes/agent', '/api/nodes/report', '/api/admin/nodes', '/api/admin/node', '/api/admin/node-reports', '/api/admin/node-report', '/api/ai-access', '/api/ai-access/request', '/api/ai-access/status', '/api/cloudflare/turnstile/config', '/api/hashcod-builder-review', '/api/twindesk'], true)   // the builder's review link is its own credential: no platform period; twindesk checks auth itself (signed-in account for issue/status, the pairing code/device token for the Android app's claim/signal, which has no Hashcod cookies at all)
     // Public verification of printed constancias (QR / hcod verify) must work for anyone, without a platform period.
     || preg_match('~^/api/constancia/public/HC-\d{4}-\d{6}(?:\.cod)?$~', $bootstrapSyncPath) === 1
     || $bootstrapSyncPath === '/api/constancia/ledger-head'   // public ledger anchor: anyone can verify it without this server
@@ -423,6 +423,13 @@ if ($uri === '/apps/bash' || strpos($uri, '/apps/bash/') === 0) {
     if (bashAppServe($uri)) exit;
 }
 
+// OpencriptG › Consigna: el enlace público de lo guardado (el que lleva el QR). Sin sesión ni periodo: la firma de 80 bits del enlace es la
+// credencial (hashcod-consigna-lib.php, docs/OPENCRIPTG_CONSIGNA.md); una firma que no coincide da 404 sin consultar FileCodeBox.
+if (preg_match('~^/c/([A-Z0-9]{4,12})\.([a-z2-7]{16})$~', $uri, $consignaMatch) === 1) {
+    require_once __DIR__ . '/hashcod-consigna-lib.php';
+    consignaServe($consignaMatch[1], $consignaMatch[2]);
+    exit;
+}
 if ($uri === '/json/opencriptg') {
     require __DIR__ . '/opencriptg-json-view.php';
     exit;
@@ -688,6 +695,53 @@ if ($uri === '/api/admin/dgii-listado') {
     unset($out['status']);
     if (($in['action'] ?? '') === 'finish' && !empty($out['ok'])) adminAuditAppend('dgii-listado', ['cedulas' => $out['registry']['cedulas'] ?? 0]);
     adminJson($out['ok'] ? 200 : $status, $out);
+}
+
+// OpencriptG › Consigna (FileCodeBox): guardar para siempre lo que genera el laboratorio y obtener su enlace/QR. adminRequire() ya exige
+// el administrador; además, misma página de origen. GET: lo guardado; POST begin/chunk/finish (archivo por trozos de 4 MB) o text.
+if ($uri === '/api/admin/consigna') {
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store, private');
+    if (!function_exists('mldsaOriginAllowed')) require_once __DIR__ . '/mldsa-access.php';
+    require_once __DIR__ . '/hashcod-consigna-lib.php';
+    $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+    try {
+        if ($method === 'GET') {
+            $items = array_reverse(consignaItems());
+            echo json_encode(['ok' => true, 'up' => consignaUp(), 'persistent' => sharedKvEnabled(), 'total' => count($items),
+                'items' => array_map('consignaView', array_slice($items, 0, 1000))], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+            exit;
+        }
+        if ($method !== 'POST') adminJson(405, ['ok' => false, 'error' => 'Método no permitido']);
+        if (!mldsaOriginAllowed() || strcasecmp((string)($_SERVER['HTTP_X_REQUESTED_WITH'] ?? ''), 'XMLHttpRequest') !== 0) adminJson(403, ['ok' => false, 'error' => 'Same-origin request required.']);
+        $max = (int)ceil(CONSIGNA_CHUNK * 4 / 3) + CONSIGNA_TEXT_MAX + 65536;
+        $raw = file_get_contents('php://input', false, null, 0, $max + 1);
+        $in = is_string($raw) && strlen($raw) <= $max ? json_decode($raw, true) : null;
+        if (!is_array($in)) adminJson(400, ['ok' => false, 'error' => 'Solicitud no válida.']);
+        $action = (string)($in['action'] ?? '');
+        if ($action === 'begin') {
+            [$up, $err] = consignaUploadBegin(is_array($in['item'] ?? null) ? $in['item'] : []);
+            if ($up === '') adminJson(400, ['ok' => false, 'error' => $err]);
+            echo json_encode(['ok' => true, 'upload' => $up, 'chunk' => CONSIGNA_CHUNK]);
+            exit;
+        }
+        if ($action === 'chunk') {
+            $bytes = base64_decode((string)($in['data'] ?? ''), true);
+            $err = $bytes === false ? 'Trozo no válido.' : consignaUploadChunk((string)($in['upload'] ?? ''), (int)($in['n'] ?? -1), $bytes);
+            if ($err !== '') adminJson(400, ['ok' => false, 'error' => $err]);
+            echo json_encode(['ok' => true]);
+            exit;
+        }
+        if ($action === 'finish' || $action === 'text') {
+            [$item, $err, $dup] = $action === 'finish' ? consignaUploadFinish((string)($in['upload'] ?? ''))
+                : consignaSaveText((string)($in['text'] ?? ''), (string)($in['name'] ?? ''), (string)($in['tool'] ?? ''), (string)($in['source'] ?? ''));
+            if ($item === null) adminJson(400, ['ok' => false, 'error' => $err]);
+            if (!$dup && function_exists('adminAuditAppend')) adminAuditAppend('consigna-save', ['code' => $item['code'], 'name' => $item['name'], 'tool' => $item['tool'], 'size' => $item['size']]);
+            echo json_encode(['ok' => true, 'duplicate' => $dup, 'item' => consignaView($item)], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+            exit;
+        }
+    } catch (Throwable $e) { error_log('[consigna] ' . $e->getMessage()); adminJson(503, ['ok' => false, 'error' => 'La consigna no está disponible ahora. Intenta de nuevo en un momento.']); }
+    adminJson(400, ['ok' => false, 'error' => 'Acción no válida.']);
 }
 
 if ($uri === '/api/admin/inbox-send') {

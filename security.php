@@ -693,7 +693,8 @@ function securityIsDeniedPath($uri) {
     $deniedPrefixes = [
         '/.git/', '/.git', '/.svn/', '/.hg/', '/.idea/', '/.vscode/',
         '/data_storage/', '/uploads/', '/supabase/', '/vendor/',
-        '/node_modules/', '/.cursor/', '/etc/secrets/', '/secrets/', '/review-backend/', '/sandbox-runner/', '/tools/review/', '/tools/markdown-edit/', '/skill-chat/', '/mcp/', '/magpie-build/', '/minired-runtime/', '/internal/minired/'
+        '/node_modules/', '/.cursor/', '/etc/secrets/', '/secrets/', '/review-backend/', '/sandbox-runner/', '/tools/review/', '/tools/markdown-edit/', '/skill-chat/', '/mcp/', '/magpie-build/', '/minired-runtime/', '/internal/minired/',
+        '/third_party/filecodebox/'   // FileCodeBox (OpencriptG › Consigna): código y data/ (base y archivos guardados); lo guardado solo sale por /c/<código>.<firma>
     ];
     foreach ($deniedPrefixes as $p) {
         if ($uriLower === rtrim($p, '/') || strpos($uriLower, $p) === 0) return true;
@@ -1243,6 +1244,15 @@ function securityBootstrap($mode = 'web') {
     if ($uri === '/api/admin/opencriptg-gate') {
         $resOcg = securityRateAllowSliding('opencriptg_gate', 1800, 60, $clientIp);
         if (!$resOcg['allowed']) securityRateDenyJson($resOcg['retry_after']);
+        return;
+    }
+
+    // OpencriptG › Consigna (docs/OPENCRIPTG_CONSIGNA.md): «Guardar todo lo nuevo» sube decenas de resultados seguidos, tres peticiones cada
+    // uno (inicio, trozos de 4 MB, fin); con el presupuesto compartido (40 cada 10 s) se cortaba con 429. La ruta exige el administrador
+    // (adminRequire en el router), así que lleva su propio límite, amplio pero acotado, como la puerta de OpencriptG.
+    if ($uri === '/api/admin/consigna') {
+        $resCg = securityRateAllowSliding('consigna_admin', 900, 60, $clientIp);
+        if (!$resCg['allowed']) securityRateDenyJson($resCg['retry_after']);
         return;
     }
 

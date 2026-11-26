@@ -1811,3 +1811,40 @@ button.iad-tr:focus-visible{outline:2px solid #fff;outline-offset:1px}
 .ps-result-lab{display:inline-flex;align-items:center;gap:6px}.ps-result-lab code{font-size:11.5px;color:#cfe0ff}
 .ps-sheet-src{max-width:100%;font:8px "Cascadia Code",Consolas,monospace !important;color:#1c3170 !important}
 .ps-sheet-brand{display:inline-flex;align-items:center;gap:4px}.ps-sheet-sep{width:1px;height:12px;background:#d6d6d1;margin:0 4px}.ps-sheet-brand img{width:12px;height:12px;filter:invert(1)}
+/* ── Consigna (consigna.ts): lista con estado y acción por fila (Beautiful UI) + tarjeta de QR (Watermelon UI), tokens .lb-*/.vs-* ── */
+.cg-dialog .lb-wrap{grid-template-columns:minmax(380px,520px) minmax(0,1fr)}
+.cg-side{min-height:0}
+.cg-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cg-status{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#9aa0a8}
+.cg-status.ok{color:#6fdcab}.cg-status.bad{color:#f3b1ac}
+.cg-auto{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:#cfd3d8;cursor:pointer;user-select:none}
+.cg-auto input{accent-color:#3987e5}
+.cg-tools{display:flex;gap:8px;align-items:center}.cg-tools .vs-search{flex:1;min-width:0}.cg-tools .vs-btn{flex:none}
+.cg-list{display:flex;flex-direction:column;gap:5px;max-height:calc(100vh - 360px);min-height:220px;overflow:auto;padding-right:2px}
+.cg-row{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:11px;border:1px solid #202227;background:#0f1012;transition:border-color .15s,background .15s}
+.cg-row:hover{border-color:#2f3238}
+.cg-row.saved{background:linear-gradient(90deg,rgba(43,166,110,.06),transparent 60%)}
+.cg-row.on{border-color:#3987e5;box-shadow:0 0 0 1px rgba(57,135,229,.35) inset}
+.cg-row-btn{width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.cg-row-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.cg-row-t:disabled{cursor:default}
+.cg-row-t strong{font-size:12.8px}.cg-row-t small{font-size:11px;color:#7d828b}
+.cg-saved{flex:none;display:inline-flex;align-items:center;gap:5px;font:600 11px "Cascadia Code",Consolas,monospace;padding:3px 8px;border-radius:999px;background:rgba(43,166,110,.14);color:#6fdcab;border:1px solid rgba(43,166,110,.35)}
+.cg-save{flex:none;min-width:92px;justify-content:center}
+.cg-big{flex:none;font-size:11px;padding:3px 8px;border-radius:999px;background:#2a1418;color:#f3b4bc;border:1px solid #4a2128}
+.cg-stage{align-items:stretch}
+.cg-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:40px 20px;text-align:center;color:#9aa0a8}
+.cg-empty strong{color:#e3e5e8;font-size:14px}.cg-empty p{margin:0;max-width:360px;font-size:12.5px;line-height:1.5}
+.cg-empty-ic{display:grid;place-items:center;width:52px;height:52px;border-radius:15px;background:#15171a;border:1px solid #2a2d33}
+.cg-card{align-self:center;width:min(100%,440px);display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px;border-radius:18px;background:#0f1012;border:1px solid #23252a;box-shadow:0 18px 50px rgba(0,0,0,.35);animation:obRise .2s cubic-bezier(.2,.8,.2,1)}
+.cg-qr{display:grid;place-items:center;width:252px;height:252px;padding:8px;border-radius:14px;background:#fff}
+.cg-name{max-width:100%;font-size:15px;text-align:center;overflow-wrap:anywhere}
+.cg-meta{font-size:12px;color:#9aa0a8}
+.cg-kv{align-self:stretch;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}
+.cg-kv>div{min-width:0;display:flex;flex-direction:column;gap:3px;padding:8px 10px;border-radius:9px;background:#0b0c0d;border:1px solid #202227}
+.cg-kv>div.wide{grid-column:1/-1}
+.cg-kv span{font-size:10.5px;color:#7d828b;text-transform:uppercase;letter-spacing:.05em}
+.cg-kv code{font-size:11.5px;color:#e3e5e8;overflow-wrap:anywhere}
+.cg-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:4px}.cg-acts a{text-decoration:none}
+@media (max-width:980px){.cg-dialog .lb-wrap{grid-template-columns:1fr}.cg-list{max-height:none}}
+@media (prefers-reduced-motion:reduce){.cg-card{animation:none}.cg-row{transition:none}}

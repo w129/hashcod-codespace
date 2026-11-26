@@ -303,3 +303,13 @@ THE SOFTWARE.
 - The inline monochrome mark is used only to identify ChatGPT.
 - Source: https://thesvg.org/icon/openai-chatgpt (MIT).
 - ChatGPT and OpenAI are trademarks of their respective owner; this use does not imply endorsement.
+
+## FileCodeBox (OpencriptG › Consigna)
+
+- Source: https://github.com/vastsa/FileCodeBox, version 2.9.0, commit `42b2c29ccb56686847d075aebb3ce1893733f7b0`.
+- License: GNU Lesser General Public License v3.0 (LGPL-3.0). Full text in `third_party/filecodebox/LICENSE`.
+- Copyright its authors. Included **unmodified** in `third_party/filecodebox/`: only its runtime files (`main.py`, `apps/`, `core/`,
+  `requirements*.txt` and metadata), copied as they are from that commit. Its tests, docs and deployment files are left out. Complete
+  source at the link above; see `third_party/filecodebox/HASHCOD-NOTICE.md`.
+- It runs as a separate program (its own Python process, HTTPS on 127.0.0.1 inside the container). The platform talks to it only through
+  its HTTP API (`hashcod-consigna-lib.php`) and does not link to it, so it can be replaced with any other FileCodeBox version.

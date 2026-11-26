@@ -392,6 +392,8 @@ http://:{$PORT:8000} {
 		not path /vendor/*
 		not path /node_modules/*
 		not path /review-backend/* /sandbox-runner/* /tools/review/* /tools/markdown-edit/* /skill-chat/* /minired-runtime/*
+		# FileCodeBox (OpencriptG › Consigna): su código y su carpeta data/ (base y archivos guardados) nunca se sirven; solo /c/<código>.<firma>
+		not path /third_party/filecodebox/*
 	}
 	handle @static {
 		root * /var/www/html
@@ -406,7 +408,7 @@ http://:{$PORT:8000} {
 
 		file_server {
 			precompressed gzip
-			hide .git data_storage uploads supabase vendor node_modules review-backend sandbox-runner tools/review tools/markdown-edit skill-chat mcp minired-runtime
+			hide .git data_storage uploads supabase vendor node_modules review-backend sandbox-runner tools/review tools/markdown-edit skill-chat mcp minired-runtime third_party/filecodebox
 		}
 	}
 

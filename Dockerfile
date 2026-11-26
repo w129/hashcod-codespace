@@ -217,6 +217,15 @@ RUN python3 -m venv /opt/l8-minired-py \
     && chown -R l8user:l8group /opt/l8-minired-py \
     && rm -f /tmp/requirements-minired.txt
 
+# FileCodeBox (github.com/vastsa/FileCodeBox, LGPL-3.0; third_party/filecodebox, sin modificar, commit fijado en HASHCOD-NOTICE.md):
+# la consigna de OpencriptG. Su propio venv y su propio proceso (docker-entrypoint.sh, 127.0.0.1:8097); la plataforma le habla por HTTP.
+COPY third_party/filecodebox/requirements.txt /tmp/requirements-filecodebox.txt
+RUN python3 -m venv /opt/l8-fcb-py \
+    && /opt/l8-fcb-py/bin/pip install --no-cache-dir -r /tmp/requirements-filecodebox.txt \
+    && /opt/l8-fcb-py/bin/python -c "import fastapi, tortoise, uvicorn, aiofiles, multipart" \
+    && chown -R l8user:l8group /opt/l8-fcb-py \
+    && rm -f /tmp/requirements-filecodebox.txt
+
 # Sherlock (github.com/sherlock-project/sherlock, MIT): the original CLI, pinned, in its own venv. The Sherlock tool runs it in a
 # background job with its bundled site list (sherlock-lib.php, /api/sherlock); the build fails if it does not start.
 RUN python3 -m venv /opt/sherlock-py \

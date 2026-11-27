@@ -32,43 +32,35 @@
   title.className = 'hpi-map-title';
   title.textContent = 'Tokenization';
   stage.appendChild(title);
-  // The welcome is rendered before React. Reproduce both Magic UI Highlighter actions
-  // with visible-by-default SVG strokes (underline) and an ink-black marker (highlight).
-  var question = doc.createElement('p');
-  question.className = 'hpi-question';
-  question.appendChild(doc.createTextNode('How do you '));
-
-  var underline = doc.createElement('span');
-  underline.className = 'hpi-question-underline';
-  underline.appendChild(doc.createTextNode('prove'));
-  var underlineSvg = doc.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  underlineSvg.setAttribute('viewBox', '0 0 100 16');
-  underlineSvg.setAttribute('preserveAspectRatio', 'none');
-  underlineSvg.setAttribute('aria-hidden', 'true');
-  underlineSvg.setAttribute('focusable', 'false');
-  [
-    'M2 5 C24 6 32 8 51 6 S81 5 98 7',
-    'M3 10 C23 12 38 11 53 10 S78 10 97 11'
-  ].forEach(function (shape) {
-    var line = doc.createElementNS('http://www.w3.org/2000/svg', 'path');
-    line.setAttribute('d', shape);
-    line.setAttribute('fill', 'none');
-    line.setAttribute('stroke', '#000000');
-    line.setAttribute('stroke-width', '2.7');
-    line.setAttribute('stroke-linecap', 'round');
-    line.setAttribute('stroke-linejoin', 'round');
-    underlineSvg.appendChild(line);
+  // Nube de logos en movimiento (como LogoCloudMarquee: una fila que se desplaza sin fin, con los bordes difuminados), con las IA
+  // del mundo. Logos monocromos de Lobe Icons (github.com/lobehub/lobe-icons, MIT) y el de Higgsfield, en assets/intro/ai/.
+  // La lista va dos veces seguidas para que el bucle no tenga salto; la segunda copia se oculta a los lectores de pantalla.
+  var AI_LOGOS = [['claude', 'Claude'], ['openai', 'ChatGPT'], ['gemini', 'Gemini'], ['hermesagent', 'Hermes'], ['deepseek', 'DeepSeek'],
+    ['higgsfield', 'Higgsfield'], ['grok', 'Grok'], ['mistral', 'Mistral'], ['metaai', 'Meta AI'], ['perplexity', 'Perplexity'],
+    ['midjourney', 'Midjourney'], ['huggingface', 'Hugging Face'], ['qwen', 'Qwen'], ['copilot', 'Copilot'], ['kling', 'Kling'], ['suno', 'Suno']];
+  var cloud = doc.createElement('div');
+  cloud.className = 'hpi-logos';
+  cloud.style.setProperty('--hpi-logos-duration', '20s');
+  var track = doc.createElement('div');
+  track.className = 'hpi-logos-track';
+  [false, true].forEach(function (copy) {
+    var list = doc.createElement('ul');
+    list.className = 'hpi-logos-list';
+    if (copy) list.setAttribute('aria-hidden', 'true'); else list.setAttribute('aria-label', 'Inteligencias artificiales');
+    AI_LOGOS.forEach(function (item) {
+      var li = doc.createElement('li');
+      var img = doc.createElement('img');
+      img.src = base + 'assets/intro/ai/' + item[0] + '.svg';
+      img.alt = ''; img.width = 28; img.height = 28; img.decoding = 'async'; img.draggable = false;
+      var name = doc.createElement('span');
+      name.textContent = item[1];
+      li.appendChild(img); li.appendChild(name);
+      list.appendChild(li);
+    });
+    track.appendChild(list);
   });
-  underline.appendChild(underlineSvg);
-  question.appendChild(underline);
-  question.appendChild(doc.createTextNode(' that what you '));
-
-  var highlight = doc.createElement('span');
-  highlight.className = 'hpi-question-highlight';
-  highlight.textContent = 'create with AI';
-  question.appendChild(highlight);
-  question.appendChild(doc.createTextNode(' is real?'));
-  stage.appendChild(question);
+  cloud.appendChild(track);
+  stage.appendChild(cloud);
   var button = doc.createElement('button');
   button.id = 'hashcodPlatformIntroEnter';
   button.className = 'hpi-enter';

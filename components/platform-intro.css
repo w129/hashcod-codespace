@@ -51,67 +51,54 @@
   -webkit-text-fill-color: transparent;
   pointer-events: none;
 }
-/* Magic UI Highlighter actions: underline #000 on "prove",
-   highlight #000 with white text on "create with AI".
-   Visual emphasis is visible immediately; no animation or blend mode is required. */
-.hpi-question {
+/* Nube de logos de IA en movimiento (como LogoCloudMarquee): fila infinita, bordes difuminados, pausa al pasar el ratón.
+   Va abajo, a la altura del botón de entrar y sin pasar por debajo de él. */
+.hpi-logos {
   position: absolute;
-  left: max(20px, var(--hpi-m));
-  right: max(20px, var(--hpi-m));
-  bottom: clamp(24px, 6svh, 72px);
+  left: calc(var(--hpi-m) + var(--hpi-btn) + 16px);
+  right: calc(var(--hpi-m) + var(--hpi-btn) + 16px);
+  bottom: var(--hpi-m);
+  height: var(--hpi-btn);
   z-index: 2;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.hpi-logos-track {
+  display: flex;
+  width: max-content;
+  animation: hpi-logos var(--hpi-logos-duration, 20s) linear infinite;
+}
+.hpi-logos:hover .hpi-logos-track { animation-play-state: paused; }
+.hpi-logos-list {
+  display: flex;
+  align-items: center;
+  gap: clamp(28px, 3.4vw, 56px);
   margin: 0;
+  padding: 0 clamp(14px, 1.7vw, 28px);
+  list-style: none;
+}
+.hpi-logos-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   color: #111;
-  font: 600 clamp(20px, 2.25vw, 38px)/1.45 Inter, system-ui, sans-serif;
-  letter-spacing: -.035em;
-  text-align: center;
-  text-wrap: balance;
-  pointer-events: none;
-}
-.hpi-question-underline {
-  position: relative;
-  display: inline-block;
+  font: 600 clamp(15px, 1.35vw, 20px)/1 Inter, system-ui, sans-serif;
+  letter-spacing: -.02em;
   white-space: nowrap;
-  text-decoration: underline;
-  text-decoration-color: #000;
-  text-decoration-thickness: 2px;
-  text-underline-offset: .13em;
+  opacity: .82;
+  transition: opacity .2s ease;
 }
-.hpi-question-underline svg {
-  position: absolute;
-  left: -3%;
-  bottom: -.23em;
-  width: 106%;
-  height: .36em;
-  overflow: visible;
-  pointer-events: none;
-}
-.hpi-question-underline svg path {
-  stroke: #000 !important;
-  stroke-dasharray: none !important;
-  stroke-dashoffset: 0 !important;
-  animation: none !important;
-}
-.hpi-question-underline svg path:nth-child(2) { stroke-width: 1.7; }
-.hpi-question-highlight {
-  position: relative;
-  display: inline-block;
-  margin: 0 .06em;
-  padding: .015em .14em .055em;
-  color: #fff;
-  background: #000;
-  border-radius: 1px;
-  white-space: nowrap;
-  isolation: isolate;
-}
-.hpi-question-highlight::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: -3px -4px -2px;
-  background: #000;
-  clip-path: polygon(0 18%, 8% 6%, 20% 9%, 39% 0, 55% 7%, 75% 1%, 90% 8%, 100% 0, 98% 100%, 83% 95%, 65% 100%, 44% 96%, 19% 100%, 0 94%);
-  pointer-events: none;
+.hpi-logos-list li:hover { opacity: 1; }
+.hpi-logos-list img { width: clamp(22px, 2vw, 30px); height: clamp(22px, 2vw, 30px); display: block; user-select: none; -webkit-user-drag: none; }
+@keyframes hpi-logos { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  /* sin movimiento automático: la fila se desplaza a mano y sin la copia repetida */
+  .hpi-logos { overflow-x: auto; pointer-events: auto; }
+  .hpi-logos-track { animation: none; }
+  .hpi-logos-list[aria-hidden="true"] { display: none; }
 }
 .hpi-world {
   position: absolute;
@@ -148,13 +135,12 @@
 .hpi-world-badge img { width: 21px; height: 21px; border-radius: 50%; object-fit: cover; }
 @media (max-width: 650px) {
   .hpi-map-title { top: max(92px, 20svh); }
-  .hpi-question { bottom: calc(var(--hpi-m) + var(--hpi-btn) + 20px); font-size: clamp(19px, 4.6vw, 24px); line-height: 1.4; }
+  .hpi-logos { left: 0; right: 0; bottom: calc(var(--hpi-m) + var(--hpi-btn) + 14px); height: 52px; }
   .hpi-world { inset-block: 24% 9%; height: 67%; }
   .hpi-world-dots { stroke-width: .39; }
   .hpi-world-pin { r: .95; }
 }
 @media (max-height: 520px) and (min-aspect-ratio: 1/1) {
   .hpi-map-title { top: 18svh; font-size: clamp(25px, 9svh, 45px); }
-  .hpi-question { bottom: 5svh; font-size: clamp(18px, 3vw, 26px); }
   .hpi-world { inset-block: 20% 0; height: 80%; }
 }

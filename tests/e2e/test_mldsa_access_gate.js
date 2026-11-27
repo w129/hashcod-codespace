@@ -21,8 +21,7 @@ const codeAccessApi=fs.readFileSync('code-access-api.php','utf8');
 const codeAccessEntry=fs.readFileSync('code-access-build/entry.jsx','utf8');
 const codeAccessCss=fs.readFileSync('code-access-build/entry.css','utf8');
 const codeAccessPkg=JSON.parse(fs.readFileSync('code-access-build/package.json','utf8'));
-const rotatingCss=fs.readFileSync('components/react-bits-rotating-text.css','utf8');
-const rotatingJs=fs.readFileSync('components/react-bits-rotating-text.js','utf8');
+const brandCss=fs.readFileSync('components/entry-brand-hero.css','utf8');
 const l8=fs.readFileSync('l8-html.php','utf8');
 const router=fs.readFileSync('router.php','utf8');
 const pub=fs.readFileSync('config/mldsa87-access-public.b64','utf8').replace(/\s+/g,'');
@@ -359,10 +358,11 @@ assert.equal(pkg.dependencies['@hugeicons/react'],'1.1.9','@hugeicons/react depe
 assert.equal(pkg.dependencies['@hugeicons/core-free-icons'],'4.3.5','Hugeicons icon package changed');
 assert.equal(pkg.dependencies.react,'19.2.4','React dependency changed');
 
-// Existing RotatingText stays; the native system cursor remains visible.
-assert(gate.includes('id="d5RotatingTextHero"'),'RotatingText host missing');
-assert(rotatingCss.includes('background:#0a0a0a')&&rotatingCss.includes('color:#fff'),'RotatingText black treatment missing');
-assert(rotatingJs.includes('window.HashcodRotatingText'),'RotatingText controller missing');
+// Cabecera: el logotipo completo de Hashcod Codespace y, a su derecha, OpencriptG «by Hashcod» (sin el antiguo «Crea con …»).
+assert(gate.includes('id="d5BrandHero"')&&gate.includes('assets/brand/hashcod-codespace-logo.png')&&gate.includes('assets/brand/opencriptg-mark.png'),'brand hero missing');
+assert(gate.includes('>OpencriptG<')&&gate.includes('>by Hashcod<'),'OpencriptG by Hashcod missing');
+assert(!gate.includes('d5RotatingTextHero')&&!gate.includes('react-bits-rotating-text'),'retired rotating headline must be gone');
+assert(brandCss.includes('.entry-brand-ocg-by'),'brand hero styles missing');
 assert(!gate.includes('d5SplashCursorBackground'),'retired smoke cursor host must be removed');
 assert(!gate.includes('d5SplashCursorCanvas'),'retired smoke cursor canvas must be removed');
 assert(!gate.includes('react-bits-splash-cursor'),'retired SplashCursor assets must not load');

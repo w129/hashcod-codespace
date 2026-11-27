@@ -1,0 +1,98 @@
+/* Página de inicio: el logotipo completo de Hashcod Codespace y, a su derecha, OpencriptG (icono + «OpencriptG» + «by Hashcod»).
+   Ocupa el lugar del antiguo «Crea con <palabra que rota>» (react-bits-rotating-text), con la misma posición. */
+body[data-hashcod-entry-intro="1"] .access-stage{ position:relative; }
+
+.entry-brand-hero{
+  position:absolute;
+  left:50%;
+  top:clamp(30px,5vh,54px);
+  z-index:45;
+  display:flex;
+  align-items:center;
+  gap:clamp(14px,1.6vw,24px);
+  width:max-content;
+  max-width:calc(100vw - 40px);
+  transform:translateX(-50%);
+  pointer-events:none;
+  animation:entryBrandIn .5s cubic-bezier(.2,.8,.2,1) both;
+}
+.entry-brand-hashcod{
+  display:block;
+  height:clamp(36px,3.5vw,50px);
+  width:auto;
+}
+.entry-brand-sep{
+  flex:none;
+  width:1px;
+  align-self:stretch;
+  margin:4px 0;
+  background:linear-gradient(180deg,transparent,rgba(10,10,10,.22) 20%,rgba(10,10,10,.22) 80%,transparent);
+}
+.entry-brand-ocg{
+  display:inline-flex;
+  align-items:center;
+  gap:clamp(8px,.8vw,11px);
+}
+.entry-brand-ocg img{
+  display:block;
+  flex:none;
+  height:clamp(30px,2.9vw,42px);
+  width:auto;
+}
+/* como en la barra de OpencriptG (opencriptg-web/web/style.css .topbrand / .brand-words / .brand-by): nombre y, a su derecha en la
+   misma línea base, «by Hashcod» más pequeño y gris */
+.entry-brand-ocg-words{
+  display:inline-flex;
+  align-items:baseline;
+  column-gap:.32em;
+  font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:clamp(22px,2.1vw,30px);
+  line-height:1;
+  white-space:nowrap;
+}
+.entry-brand-ocg-name{
+  color:#0a0a0a;
+  font-weight:650;
+  letter-spacing:-.035em;
+}
+.entry-brand-ocg-by{
+  color:#6b6f76;
+  font-size:.56em;
+  font-weight:400;
+  letter-spacing:-.01em;
+}
+@keyframes entryBrandIn{ from{ opacity:0; transform:translate(-50%,-6px); } to{ opacity:1; transform:translate(-50%,0); } }
+
+@media (max-width:1179px){
+  body[data-hashcod-entry-intro="1"] .entry-brand-hero{
+    position:static;
+    order:0;
+    align-self:center;
+    width:min(432px,calc(100% - 68px));
+    max-width:none;
+    min-height:56px;
+    margin-right:68px;
+    gap:12px;
+    transform:none;
+    animation-name:entryBrandInStatic;
+  }
+  .entry-brand-hashcod{ height:34px; }
+  .entry-brand-ocg img{ height:28px; }
+  .entry-brand-ocg-words{ font-size:19px; }
+}
+@media (max-width:640px){
+  /* «by Hashcod» sigue a la derecha del nombre, como en el laboratorio: todo un poco más pequeño para que quepa */
+  body[data-hashcod-entry-intro="1"] .entry-brand-hero{ gap:10px; }
+  .entry-brand-hashcod{ height:28px; }
+  .entry-brand-ocg{ gap:6px; }
+  .entry-brand-ocg img{ height:22px; }
+  .entry-brand-ocg-words{ font-size:15px; }
+}
+@media (max-width:360px){
+  body[data-hashcod-entry-intro="1"] .entry-brand-hero{ gap:8px; }
+  .entry-brand-hashcod{ height:23px; }
+  .entry-brand-ocg img{ height:18px; }
+  .entry-brand-ocg-words{ font-size:12.5px; }
+}
+@keyframes entryBrandInStatic{ from{ opacity:0; transform:translateY(-6px); } to{ opacity:1; transform:none; } }
+@media (prefers-reduced-motion:reduce){ .entry-brand-hero{ animation:none; } }

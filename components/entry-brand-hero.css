@@ -105,3 +105,29 @@ body[data-hashcod-entry-intro="1"] .access-stage{ position:relative; }
 }
 @keyframes entryBrandInStatic{ from{ opacity:0; transform:translateY(-6px); } to{ opacity:1; transform:none; } }
 @media (prefers-reduced-motion:reduce){ .entry-brand-hero{ animation:none; } }
+
+/* El contenido central (Files…) va centrado en vertical (top:53% + translate(-50%,-50%)): cuanto más alto es —más archivos—, más
+   arriba empieza, hasta meterse debajo de esta cabecera. En escritorio sigue centrado, pero nunca empieza por encima de la cabecera
+   más 26 px: translateY = máx(−50 % de su alto, tope − 53 % de la ventana). */
+@media (min-width:1180px){
+  body[data-hashcod-entry-intro="1"] .entry-empty-state-stage:not(:has(.hashcod-workspace-recommendation)){
+    transform:translate(-50%, max(-50%, calc(clamp(34px,5.5vh,58px) + 38px + 26px - 53vh)));
+  }
+}
+@media (min-width:1180px) and (max-height:700px){
+  body[data-hashcod-entry-intro="1"] .entry-empty-state-stage:not(:has(.hashcod-workspace-recommendation)){
+    transform:translate(-50%, max(-50%, calc(clamp(14px,3vh,34px) + 32px + 26px - 53vh)));
+  }
+}
+/* Con archivos (la variante :has(.hashcod-workspace-recommendation)) el centrado lo hace el bloque interior
+   (.hashcod-files-empty-state, translateY(-50%)): mismo tope para él. */
+@media (min-width:1180px){
+  body[data-hashcod-entry-intro="1"] .entry-empty-state-stage:has(.hashcod-workspace-recommendation) .hashcod-files-empty-state{
+    transform:translateY(max(-50%, calc(clamp(34px,5.5vh,58px) + 38px + 26px - 53vh)));
+  }
+}
+@media (min-width:1180px) and (max-height:700px){
+  body[data-hashcod-entry-intro="1"] .entry-empty-state-stage:has(.hashcod-workspace-recommendation) .hashcod-files-empty-state{
+    transform:translateY(max(-50%, calc(clamp(14px,3vh,34px) + 32px + 26px - 53vh)));
+  }
+}

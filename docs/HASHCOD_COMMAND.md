@@ -21,9 +21,11 @@ It shows the console and, below it, **Comandos de tus archivos**: one `CodeBlock
   scripts (`.ps1`, `.bat`, `.vbs`, `.js`, `.py`, `.sh`…) what their commands do in plain words (downloads, runs text as commands,
   changes Defender, deletes backups…). It is a reading, not a verdict: nothing is executed. **Buscar la huella en VirusTotal** opens
   VirusTotal with the fingerprint only, never the file. Programs are not shown as text.
-- Code blocks still exist for `con.dat` / `st-net`: they open only for the languages that received code and close with
-  **Cerrar bloques** (the code stays saved). A workspace copy contains the open blocks; restoring a block that is not open asks
-  to send code to that language first.
+- Code blocks are hidden, not removed: all 58 stay mounted (with `hidden`), so their drafts, the workspace copy and
+  `con.dat` / `st-net` keep working. **Mostrar bloques** shows them all; `con.dat`, a restored copy and «Ir al bloque» show the
+  blocks they touch; `st-net` shows only its minired blocks. **Cerrar bloques** hides them again without losing any draft.
+  A workspace copy always contains all 58 blocks and can restore any of them, hidden or not.
+- Enter runs a complete, valid command even while suggestions are open; Tab (or Enter on an incomplete command) completes it.
 - Datalab's Marker was evaluated for the conversion and not used: it needs PyTorch models (GPU or several GB of RAM), its code is
   GPL-3.0 and its model weights have their own licence. `docmd` is pure Go, offline and already ships with OpencriptG.
 

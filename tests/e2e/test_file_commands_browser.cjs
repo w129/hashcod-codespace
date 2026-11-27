@@ -53,7 +53,7 @@ const longText = Array.from({ length: 300 }, (_, i) => `Línea ${i + 1} del info
     const input = page.getByRole('combobox', { name: 'Escribe un comando de Hashcod' }); await input.waitFor();
 
     // 1) Sin bloques de código: la consola y una ficha (pestaña «hashcod») por archivo, el más reciente primero.
-    assert.equal(await page.locator('.hatch-code-pane').count(), 0);
+    assert.equal(await page.locator('.hatch-code-pane:not([hidden])').count(), 0);
     await page.getByRole('heading', { name: 'Comandos de tus archivos', exact: true }).waitFor();
     await page.waitForFunction(() => document.querySelectorAll('.hfcmd-card').length === 3);
     const commands = await page.locator('.hfcmd-card .cbc-code').allTextContents();
@@ -101,6 +101,9 @@ const longText = Array.from({ length: 300 }, (_, i) => `Línea ${i + 1} del info
     assert.equal(conversions.length, before);
     await input.fill('hashcod ver "no-existe.pdf"'); await input.press('Enter');
     await page.getByText('No hay ningún archivo «no-existe.pdf» en Files. Súbelo o copia el comando desde su ficha.', { exact: true }).waitFor();
+    // Enter ejecuta un comando ya completo aunque la lista de sugerencias esté abierta; con uno incompleto, completa.
+    await input.fill('hashcod ayuda'); await input.press('Enter'); await page.getByText('Comandos de Hashcod', { exact: true }).waitFor();
+    await input.fill('hashcod ay'); await input.press('Enter'); assert.equal(await input.inputValue(), 'hashcod ayuda');
     await input.fill('hashcod ver "inf');
     await page.getByRole('option', { name: /hashcod ver "Informe Q3\.docx"/ }).waitFor();
 

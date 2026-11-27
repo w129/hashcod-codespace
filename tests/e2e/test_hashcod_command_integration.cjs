@@ -47,7 +47,7 @@ async function main() {
     const input = page.getByRole('combobox', { name: 'Escribe un comando de Hashcod' });
     await input.waitFor();
     assert.ok(await input.evaluate(el => document.activeElement === el));
-    assert.equal(await page.locator('.hatch-code-pane').count(), 0, 'sin bloques fijos: consola y fichas de archivo');
+    assert.equal(await page.locator('.hatch-code-pane:not([hidden])').count(), 0, 'sin bloques fijos: consola y fichas de archivo');
     await page.getByRole('heading', { name: 'Comandos de tus archivos', exact: true }).waitFor();
     await input.fill('hashcod ayuda');
     await input.press('Control+Enter');

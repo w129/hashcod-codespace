@@ -59,7 +59,7 @@ let owner = owners[0], authDelay = 0, authFail = false, writes = 0, authCalls = 
     const search = page.getByRole('searchbox',{name:'Buscar bloque de código'});
     await search.fill('zig'); assert.equal(await page.locator('.hcc-workspace-list button').count(),1);
     await page.getByRole('button',{name:'Ir al bloque zig',exact:true}).click();
-    assert.equal(await page.locator('#hatch-modern-zig').evaluate(el=>document.activeElement===el),true);
+    await page.waitForFunction(()=>document.activeElement===document.querySelector('#hatch-modern-zig'));   // un bloque oculto se muestra y se enfoca
     await search.fill('');
     const grant = page.getByRole('checkbox',{name:/Permitir que la IA lea el código/});
     await grant.evaluate(node=>{node.checked=true;node.dispatchEvent(new Event('change',{bubbles:true}));});

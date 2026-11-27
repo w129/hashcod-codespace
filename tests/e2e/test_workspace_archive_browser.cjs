@@ -24,11 +24,11 @@ let owner=A,authDelay=0,authFail=false,authCalls=0,writes=0;
  const importCode=async code=>{await input.fill(`con.dat {${code}}`);await input.press('Control+Enter');};
  const js=()=>page.locator('#d5JavaScriptHatchCodeInput');
  try{
-  // Hashcod Command ya no muestra bloques fijos: la copia contiene los bloques abiertos (los que recibieron código con con.dat / st-net).
+  // Hashcod Command no muestra los bloques al abrir, pero siguen guardados: la copia contiene todos (58) y restaura cualquiera, aunque esté oculto.
   await page.goto(`http://127.0.0.1:${server.address().port}`);await open();
-  assert.equal(await page.locator('.hatch-code-pane').count(),0,'Sin bloques fijos al abrir');
+  assert.equal(await page.locator('.hatch-code-pane:not([hidden])').count(),0,'Sin bloques fijos al abrir');
   const exact='const exact = "ñ🚀";\n';await importCode(exact);await page.waitForFunction(c=>document.querySelector('#d5JavaScriptHatchCodeInput')?.value===c,exact);
-  const archive=await download();assert.equal(archive.blocks.length,1);assert.equal(archive.blocks[0].id,'javascript');assert(!JSON.stringify(archive).includes(A));assert(!Object.hasOwn(archive,'codeAccess'));
+  const archive=await download();assert.equal(archive.blocks.length,58);assert.equal(archive.blocks.find(x=>x.id==='javascript').code,exact);assert(!JSON.stringify(archive).includes(A));assert(!Object.hasOwn(archive,'codeAccess'));
   await js().fill('const newer = 2;');
   await upload(archive);await page.getByRole('alertdialog').waitFor();
   const protectedView=await page.evaluate(()=>window.HashcodWebMCP.execute('hashcod_get_view',{}));assert(!JSON.stringify(protectedView).includes('const exact'));assert(!protectedView.controls.some(x=>x.label==='Restaurar copia'));assert.equal(await page.locator('[data-command-archive-confirmation] pre[data-webmcp-private]').count(),1);
@@ -43,17 +43,22 @@ let owner=A,authDelay=0,authFail=false,authCalls=0,writes=0;
   await upload(Buffer.from([0xff,0xfe,0xfd]));await page.getByText('La copia debe ser un archivo JSON con texto UTF-8 válido.',{exact:true}).waitFor();
   await upload({...archive,blocks:[{id:'rust',filename:'../secret',code:'abc'}]});await page.getByText('Hay bloques desconocidos, duplicados o con datos no válidos.',{exact:true}).waitFor();
   await file.setInputFiles({name:'large.json',mimeType:'application/json',buffer:Buffer.alloc(8*1024*1024+1)});await page.getByText('El archivo de copia admite hasta 8 MiB.',{exact:true}).waitFor();
-  // A legacy block that is not open is refused as a whole, without partial writes.
-  await upload({...archive,blocks:[...archive.blocks,{id:'rust',filename:'main.rs',code:'fn main() {}'}]});await page.getByText('Ese bloque no está abierto: envía código a su lenguaje con con.dat y vuelve a restaurar la copia.',{exact:true}).waitFor();assert.equal(await js().inputValue(),'changed while confirming');
+  // A hidden legacy block is restored too, and opens to show the restored code.
+  await page.getByRole('button',{name:'Cerrar bloques',exact:true}).click();
+  const rust='fn main() { println!("hola"); }\n';assert.equal(await page.locator('[data-code-pane="rust"]:not([hidden])').count(),0);
+  await upload({...archive,blocks:[{id:'rust',filename:'main.rs',code:rust}]});await page.getByRole('alertdialog').waitFor();await confirm().click();await page.getByRole('alertdialog').waitFor({state:'detached'});
+  await page.locator('[data-code-pane="rust"]:not([hidden]) textarea').waitFor();assert.equal(await page.locator('[data-code-pane="rust"] textarea').inputValue(),rust);assert.equal(await js().inputValue(),'changed while confirming');
   // File and download controls do not bypass the AI source-reading grant.
   const view=await page.evaluate(()=>window.HashcodWebMCP.execute('hashcod_get_view',{}));assert(!view.controls.some(x=>/Descargar copia|Archivo de copia|Restaurar copia/.test(x.label)));
   // «Cerrar bloques» returns to the console and the file cards; the code stays saved.
-  await page.getByRole('button',{name:'Cerrar bloques',exact:true}).click();assert.equal(await page.locator('.hatch-code-pane').count(),0);await page.getByRole('heading',{name:'Comandos de tus archivos'}).waitFor();
+  await page.getByRole('button',{name:'Cerrar bloques',exact:true}).click();assert.equal(await page.locator('.hatch-code-pane:not([hidden])').count(),0);await page.getByRole('heading',{name:'Comandos de tus archivos'}).waitFor();
+  assert.equal(await page.locator('[data-code-pane="rust"] textarea').inputValue(),rust,'Closing blocks keeps legacy drafts');
+  await page.getByRole('button',{name:'Mostrar bloques',exact:true}).click();assert.equal(await page.locator('.hatch-code-pane:not([hidden])').count(),58);await page.getByRole('button',{name:'Cerrar bloques',exact:true}).click();
   assert.equal(await page.evaluate(()=>localStorage.getItem('hashcod:hatch-javascript-code:v1')),'changed while confirming');
   await importCode('const batch = true;');await page.getByRole('alertdialog').waitFor();await page.getByRole('button',{name:'Reemplazar código',exact:true}).click();await page.waitForFunction(()=>document.querySelector('#d5JavaScriptHatchCodeInput')?.value==='const batch = true;');
-  await close();await open();authFail=true;await importCode('const offline = true;');await page.getByRole('alertdialog').waitFor();await page.getByRole('button',{name:'Reemplazar código',exact:true}).click();await page.waitForFunction(()=>document.querySelector('#d5JavaScriptHatchCodeInput')?.value==='const offline = true;');const offline=await download();assert.equal(offline.blocks.length,1,'Human download remains available offline');authFail=false;
+  await close();await open();authFail=true;await importCode('const offline = true;');await page.getByRole('alertdialog').waitFor();await page.getByRole('button',{name:'Reemplazar código',exact:true}).click();await page.waitForFunction(()=>document.querySelector('#d5JavaScriptHatchCodeInput')?.value==='const offline = true;');const offline=await download();assert.equal(offline.blocks.length,58,'Human download remains available offline');authFail=false;
   await upload(archive);await page.getByRole('alertdialog').waitFor();await close();await open();assert.equal(await page.getByRole('alertdialog').count(),0,'Closing cancels restore');
   await page.setViewportSize({width:390,height:844});assert(await page.locator('.hcc-pane').evaluate(el=>el.scrollWidth<=el.clientWidth));
-  assert.equal(writes,0);assert.deepEqual(errors,[]);console.log('PASS archive full bundle: open-block download/restore, cancel/stale/session races, UTF-8/size/path rejection, closed legacy block refused, AI privacy, close blocks and offline download.');
+  assert.equal(writes,0);assert.deepEqual(errors,[]);console.log('PASS archive full bundle: 58-block download/restore with hidden blocks, cancel/stale/session races, UTF-8/size/path rejection, hidden legacy block restored and kept, AI privacy, show/close blocks and offline download.');
  }finally{await browser.close();await new Promise(r=>server.close(r));}
 })().catch(error=>{console.error(error);process.exitCode=1;});

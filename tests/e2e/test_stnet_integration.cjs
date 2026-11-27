@@ -48,15 +48,15 @@ async function main() {
     const batch = (py, js) => `st-net (${py};${js})`;
     const py = '\nimport numpy as np\n\ndef red(x):\n    return np.maximum(x, 0)\n';
     const js = '\nconst skills = ["python", "docker"];\nwindow.__stnetExecuted = true;\n';
-    assert.equal(await page.locator('.hatch-code-pane').count(), 0, 'sin bloques fijos al abrir');
+    assert.equal(await page.locator('.hatch-code-pane:not([hidden])').count(), 0, 'sin bloques fijos al abrir');
     await submit(batch(py, js));
     await page.getByText('Bloques de minired preparados', { exact: true }).waitFor();
     assert.equal(await jsEditor.inputValue(), js); assert.equal(await pyEditor.inputValue(), py);
-    assert.equal(await page.locator('.hatch-code-pane').count(), 2);
+    assert.equal(await page.locator('.hatch-code-pane:not([hidden])').count(), 2);
     assert.ok(await page.locator('.hcc-minired-workspace').evaluate(el => el.getBoundingClientRect().height < 150));
     await page.locator('#d5HatchCodeGrid').evaluate(el => el.scrollTop = 0);
     if (process.env.STNET_SCREENSHOT) await page.screenshot({ path: process.env.STNET_SCREENSHOT });
-    assert.equal(await page.locator('#d5CssHatchCodeInput').count(), 0);
+    assert.equal(await page.locator('[data-code-pane="css"]:not([hidden])').count(), 0);
     assert.equal(await page.evaluate(() => window.__stnetExecuted), undefined);
     const py2 = '\ndef red(x):\n    return x * 2\n', js2 = '\nconst newSkills = ["onnx"];\n';
     await submit(batch(py2, js2));
@@ -77,7 +77,7 @@ async function main() {
     assert.equal(await jsEditor.inputValue(), js2);
     // «Cerrar bloques» vuelve a la consola y a las fichas; el código se conserva.
     await page.getByRole('button', { name: 'Cerrar bloques', exact: true }).click();
-    assert.equal(await page.locator('.hatch-code-pane').count(), 0);
+    assert.equal(await page.locator('.hatch-code-pane:not([hidden])').count(), 0);
     await page.getByRole('heading', { name: 'Comandos de tus archivos' }).waitFor();
     assert.equal(await page.evaluate(() => localStorage.getItem('hashcod:hatch-javascript-code:v1')), js2);
     // Mixed HTML/CSS opens in source mode, never as a live preview.

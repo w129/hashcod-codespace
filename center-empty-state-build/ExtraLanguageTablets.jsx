@@ -55,7 +55,7 @@ function renderParts(parts) {
     : <React.Fragment key={key++}>{part.text}</React.Fragment>));
 }
 
-function ExtraCodeTablet({ id, lang, label, filename, icon, badge, docs, note, run, code: initialCode, value, onChange, ready = true, onFilesAccepted }) {
+function ExtraCodeTablet({ id, lang, label, filename, icon, badge, docs, note, run, code: initialCode, value, onChange, ready = true, onFilesAccepted, hidden = false }) {
   const [draft, setDraft] = useState(initialCode);
   const code = value === undefined ? draft : value;
   const setCode = onChange || setDraft;
@@ -126,7 +126,7 @@ function ExtraCodeTablet({ id, lang, label, filename, icon, badge, docs, note, r
   };
 
   return (
-    <section className={`hatch-code-pane hatch-code-pane--extra${docs ? ' hatch-code-pane--modern' : ''}`} data-code-pane={id}>
+    <section className={`hatch-code-pane hatch-code-pane--extra${docs ? ' hatch-code-pane--modern' : ''}`} data-code-pane={id} hidden={hidden || undefined}>
       <div className="hatch-code-header">
         <div className="hatch-code-file">
           {badge ? <span className="hatch-language-badge" title={label} aria-hidden="true">{badge}</span> : /^https?:\/\//.test(icon)
@@ -205,10 +205,10 @@ function ExtraCodeTablet({ id, lang, label, filename, icon, badge, docs, note, r
   );
 }
 
-export default function ExtraLanguageTablets({ tablets, drafts, epochs, activeLanguages, onFilesAccepted }) {
+export default function ExtraLanguageTablets({ tablets, drafts, epochs, isVisible = () => true, onFilesAccepted }) {
   // Keep legacy drafts above filtered children: hiding a pane must not reset its source.
   const [legacy, setLegacy] = useState(() => Object.fromEntries(tablets.filter(item => !item.docs).map(item => [item.id, item.code])));
   const legacySetters = useMemo(() => Object.fromEntries(tablets.filter(item => !item.docs).map(item => [item.id, code => setLegacy(current => ({ ...current, [item.id]: code }))])), [tablets]);
-  return <>{tablets.filter(item => !activeLanguages || activeLanguages.includes(item.id)).map(tablet => <ExtraCodeTablet onFilesAccepted={onFilesAccepted} key={`${tablet.id}-${tablet.docs ? epochs?.[tablet.id] || 0 : 0}`} {...tablet} value={tablet.docs ? drafts?.values[tablet.id] : legacy[tablet.id]} onChange={tablet.docs && drafts ? value => drafts.set(tablet.id, value) : legacySetters[tablet.id]} ready={!tablet.docs || drafts?.ready !== false} />)}</>;
+  return <>{tablets.map(tablet => <ExtraCodeTablet hidden={!isVisible(tablet.id)} onFilesAccepted={onFilesAccepted} key={`${tablet.id}-${tablet.docs ? epochs?.[tablet.id] || 0 : 0}`} {...tablet} value={tablet.docs ? drafts?.values[tablet.id] : legacy[tablet.id]} onChange={tablet.docs && drafts ? value => drafts.set(tablet.id, value) : legacySetters[tablet.id]} ready={!tablet.docs || drafts?.ready !== false} />)}</>;
 }
 

@@ -94,12 +94,13 @@
 .hpi-logos-list li:hover { opacity: 1; }
 .hpi-logos-list img { width: clamp(22px, 2vw, 30px); height: clamp(22px, 2vw, 30px); display: block; user-select: none; -webkit-user-drag: none; }
 @keyframes hpi-logos { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+/* Se mueve siempre sola, también con «movimiento reducido» activado en el sistema (petición del dueño): sin barra de desplazamiento. */
+.hpi-logos { scrollbar-width: none; }
+/* mldsa-access-gate.css apaga TODA animación con movimiento reducido (*{animation:none!important}): esta fila es la excepción */
 @media (prefers-reduced-motion: reduce) {
-  /* sin movimiento automático: la fila se desplaza a mano y sin la copia repetida */
-  .hpi-logos { overflow-x: auto; pointer-events: auto; }
-  .hpi-logos-track { animation: none; }
-  .hpi-logos-list[aria-hidden="true"] { display: none; }
+  .hpi .hpi-logos-track { animation: hpi-logos var(--hpi-logos-duration, 20s) linear infinite !important; }
 }
+.hpi-logos::-webkit-scrollbar { display: none; }
 .hpi-world {
   position: absolute;
   inset: 11% 0 2%;

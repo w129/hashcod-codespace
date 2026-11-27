@@ -98,6 +98,17 @@ async function waitFor(page,predicate,arg,options){
   assert(await page.$eval('.hpi-logos-track', t => t.getBoundingClientRect().left) < x0 - 5, 'the logos move');
   const lb = await page.$eval('.hpi-logos', e => e.getBoundingClientRect().toJSON()), eb = await page.$eval('#hashcodPlatformIntroEnter', e => e.getBoundingClientRect().toJSON());
   assert(lb.right <= eb.left, 'the logos never run under the enter button');
+  {
+    // también con «movimiento reducido» activado en el sistema: se mueven solas y sin barra de desplazamiento
+    const reduced = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+    await reduced.goto(target + '?intro=1', { waitUntil: 'domcontentloaded' });
+    await reduced.waitForSelector('.hpi-logos-track');
+    const r0 = await reduced.$eval('.hpi-logos-track', t => t.getBoundingClientRect().left);
+    await reduced.waitForTimeout(700);
+    assert(await reduced.$eval('.hpi-logos-track', t => t.getBoundingClientRect().left) < r0 - 5, 'the logos move with reduced motion too');
+    assert.equal(await reduced.$eval('.hpi-logos', e => getComputedStyle(e).overflowX), 'hidden', 'no scrollbar');
+    await reduced.close();
+  }
   await page.waitForSelector('#hashcodPlatformIntro .hpi-world');
   assert.equal(await page.locator('.hpi-world-marker').count(), 10);
   assert.equal(await page.locator('#hashcodPlatformIntro .hpi-integration-card').count(), 0);

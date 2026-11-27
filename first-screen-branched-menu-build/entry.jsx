@@ -8,6 +8,7 @@ import { fetchSubscriptionStatus } from './lib/platform-subscription';
 import './activity-graph.css';
 import InfoCenter, { INFO_SECTIONS, isInfoSection } from './InfoCenter';
 import AccountQrCard from './AccountQrCard';
+import PlatformJournal from './PlatformJournal';
 
 // Next to "Inicio": "Prueba" while the free trial month is active, "Suscripción" once Hashcod Pro is
 // paid, nothing otherwise (free mode with neither). Reads the same /api/platform-period the checkout
@@ -266,7 +267,10 @@ function PlatformActivity() {
 
   React.useEffect(() => {
     let live = true;
-    recordPlatformVisit().then(data => { if (live && data) setEntries(data); });
+    recordPlatformVisit().then(data => {
+      if (live && data) setEntries(data);
+      window.dispatchEvent(new CustomEvent('hashcod:visit-recorded'));   // la bitácora anota la entrada del día
+    });
     fetchRaasSummary().then(data => { if (live && data) setRaas(data); });
     return () => { live = false; };
   }, []);
@@ -402,6 +406,7 @@ function FirstScreenMenuStack() {
       />
       <PanelBoundary><CalendarExample /></PanelBoundary>
       <PanelBoundary><PlatformActivity /></PanelBoundary>
+      <PanelBoundary><PlatformJournal /></PanelBoundary>
       <PanelBoundary><InviteSection /></PanelBoundary>
       <PanelBoundary><InfoCenter section={section} onSection={selectSection} onClose={closeInfo} /></PanelBoundary>
     </div>

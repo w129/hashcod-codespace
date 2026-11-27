@@ -39,7 +39,8 @@ function recordBillableClick(button) {
     method: 'POST', credentials: 'same-origin', cache: 'no-store',
     headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
     body: JSON.stringify({ button }),
-  }).catch(() => { /* this click's cost is simply not recorded */ });
+  }).then(response => { if (response.ok) window.dispatchEvent(new CustomEvent('hashcod:raas-recorded', { detail: { button } })); })   // la bitácora diaria lo muestra al momento
+    .catch(() => { /* this click's cost is simply not recorded */ });
 }
 
 // Tools built into the Toolbook: they fill their slot themselves and open on click through `event`.

@@ -1,0 +1,26 @@
+/* Bitácora diaria (PlatformJournal.jsx), debajo de Actividad: misma columna de 240 px, tinta negra y gris neutro que el calendario
+   y la actividad. Stepper de jalco-ui en tamaño compacto para la columna. */
+.v-journal { gap: 12px; }
+.v-journal__head { display: grid; gap: 8px; justify-items: start; }
+.v-journal__head .v-calendar-example__intro p { margin: 0; color: #525252; font-size: 11.5px; line-height: 1.45; }
+.v-journal .jui-status { --ic-line: #e5e5e5; --ic-bg: #fff; }
+.v-journal__steps .jui-step { gap: 10px; }
+.v-journal__steps .jui-step-circle { width: 22px; height: 22px; border-width: 1.5px; font-size: 10px; --ic-line: #d4d4d4; --ic-ink: #0a0a0a; --ic-bg: #fff; --ic-faint: #737373; }
+.v-journal__steps .jui-step-circle svg { width: 11px; height: 11px; }
+.v-journal__steps .jui-step-line { --ic-line: #e5e5e5; --ic-ink: #0a0a0a; width: 1.5px; margin: 3px 0; }
+.v-journal__steps .jui-step-body { min-width: 0; flex: 1; padding: 1px 0 16px; }
+.v-journal__steps .jui-step.is-last .jui-step-body { padding-bottom: 2px; }
+.v-journal__steps .jui-step-title { font-size: 12.5px; font-weight: 650; line-height: 20px; }
+.v-journal__steps .jui-step-description { --ic-muted: #737373; margin-top: 0; font-size: 11px; }
+.v-journal__steps .jui-step-content { margin-top: 7px; }
+.v-journal__entries { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.v-journal__entries li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 6px; padding-right: 1px; font-size: 11.5px; line-height: 1.35; }
+.v-journal__entries time { color: #a3a3a3; font-size: 10.5px; font-variant-numeric: tabular-nums; }
+.v-journal__label { min-width: 0; color: #262626; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.v-journal__usd { color: #0a0a0a; font-weight: 600; font-size: 11px; font-variant-numeric: tabular-nums; }
+.v-journal__tag { padding: 0 5px; border: 1px solid #e5e5e5; border-radius: 999px; color: #737373; font-size: 9.5px; line-height: 15px; }
+.v-journal__entries li[data-kind="raas"] .v-journal__label { color: #0a0a0a; }
+.v-journal__more { justify-self: start; padding: 0; border: 0; background: none; color: #0a0a0a; font: 600 11.5px/1.4 inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.v-journal__more:focus-visible { outline: 2px solid #0a0a0a; outline-offset: 3px; border-radius: 2px; }
+.v-journal__total { margin-top: 0; }
+.v-journal__muted { margin: 0; color: #737373; font-size: 10.5px; line-height: 1.4; }

@@ -16,6 +16,12 @@ if (empty($rate['allowed'])) hcsJson(['ok' => false, 'error' => 'Demasiados inte
 
 $visitorId = platformVisitorId();
 $days = platformVisitRecord($visitorId);
+// Bitácora diaria: la entrada del día, una sola vez (platform-journal-lib.php). Si falla, la actividad sigue funcionando.
+try {
+    require_once __DIR__ . '/platform-journal-lib.php';
+    $journalDay = gmdate('Y-m-d');
+    pjAppend(pjOwner(), 'visit', 'Entró a Hashcod Codespace', 0.0, 'visit|' . $journalDay);
+} catch (Throwable $e) { error_log('[journal] visita: ' . get_class($e)); }
 
 $entries = [];
 foreach ($days as $date => $count) {

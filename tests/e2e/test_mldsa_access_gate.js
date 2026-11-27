@@ -262,14 +262,12 @@ assert(componentCss.includes('stroke-width: var(--bm-line-w)'),'SVG stroke width
 
 for(const token of [
   "label: 'Inicio'",
-  "{ value: 'faq', label: 'FAQ', icon: FaqIcon }",
-  "{ value: 'quick', label: 'Inicio rápido', icon: Rocket01Icon }",
-  "{ value: 'config', label: 'Configuración', icon: Settings02Icon }",
+  "children: INFO_SECTIONS.map(({ value, label, icon }) => ({ value, label, icon }))",
   "label: 'Componentes'",
   "{ value: 'buttons', label: 'Botones' }",
   "{ value: 'overlays', label: 'Capas' }",
   'defaultOpen={compact ? [] : [0]}',
-  'defaultActive="quick"',
+  'defaultActive="info-start"',
   'color="#0a0a0a"',
   'accentColor="#0a0a0a"',
   'lineColor="#0a0a0a"',
@@ -309,12 +307,6 @@ assert(componentCss.includes('transform: translateX(-50%)'),'Preview Link Card f
 assert(componentCss.includes('.v-calendar-example'),'calendar styling missing from BranchedMenu bundle');
 assert(componentCss.includes('.v-calendar__day[data-selected="true"]'),'calendar selected-day styling missing');
 assert(entry.includes("url.hash = value"),'onSelect navigate behavior missing');
-assert(entry.includes('const WorkspaceIcon = ('),'Workspace SVG icon component missing');
-assert(entry.includes('viewBox="0 0 24 24"'),'Workspace SVG viewBox changed');
-assert(entry.includes("{ value: 'workspace', label: 'Workspace', icon: WorkspaceIcon }"),'Workspace menu item missing');
-assert(entry.includes('const TextCardIcon = ('),'Text Card SVG icon component missing');
-assert(entry.includes('viewBox="0 0 64 64"'),'Text Card SVG viewBox changed');
-assert(entry.includes("{ value: 'text-card', label: 'Text Card', icon: TextCardIcon }"),'Text Card menu item missing');
 assert(gate.includes('id="d5WorkspaceModalBackdrop"'),'Workspace modal backdrop missing');
 assert(gate.includes('id="d5TextEditorCard" class="liquid-text-editor" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Workspace" hidden'),'Workspace editor must be natively hidden by default');
 assert(gate.includes('id="d5WorkspaceClose"'),'Workspace close control missing');
@@ -340,20 +332,13 @@ assert(js.includes('openTextCardModal();'),'Text Card menu action must open the 
 assert(js.includes('textCardDemo.hidden=false'),'Text Card open must remove native hidden');
 assert(js.includes('textCardDemo.hidden=true'),'Text Card close must restore native hidden');
 assert(js.includes("textCardBackdrop.addEventListener('click',closeTextCardModal)"),'Text Card backdrop close behavior missing');
-assert(entry.includes('const FaqIcon = ('),'custom FAQ SVG component missing');
-assert(entry.includes('const CardIcon = ('),'custom Card SVG component missing');
-assert(entry.includes('viewBox="0 0 16 16"'),'custom Card SVG viewBox changed');
-assert(entry.includes("{ value: 'card', label: 'Card', icon: CardIcon }"),'Card menu item missing');
-assert(entry.includes("const WorkspaceIcon = ("),'Workspace custom SVG component missing');
-assert(entry.includes('viewBox="0 0 24 24"'),'Workspace SVG viewBox changed');
-assert(entry.includes('M 3 3 C 2.447 3 2 3.448 2 4 L 2 15'),'Workspace SVG path must match the supplied icon');
-assert(entry.includes("{ value: 'workspace', label: 'Workspace', icon: WorkspaceIcon }"),'Workspace menu item missing');
-assert(entry.indexOf("{ value: 'card', label: 'Card', icon: CardIcon }") < entry.indexOf("{ value: 'workspace', label: 'Workspace', icon: WorkspaceIcon }"),'Workspace must come immediately after Card');
 
-assert(entry.includes('viewBox="0 0 48 48"'),'custom FAQ SVG viewBox changed');
-assert(entry.includes('width="16"')&&entry.includes('height="16"'),'custom FAQ SVG must be adapted to 16x16');
-assert(entry.includes('fill="currentColor"'),'custom FAQ SVG must inherit menu ink');
 assert(!entry.includes("label: 'Installation'"),'Installation label must be removed');
+// «Inicio» abre el Centro de información (InfoCenter.jsx); los diálogos antiguos (FAQ, Card, Workspace, Text Card, Documents)
+// ya no están en el menú, aunque siguen respondiendo a su evento.
+for(const label of ["label: 'FAQ'","label: 'Card'","label: 'Workspace'","label: 'Text Card'","label: 'Documents'"]) assert(!entry.includes(label),`old menu item still in Inicio: ${label}`);
+const infoCenter=fs.readFileSync('first-screen-branched-menu-build/InfoCenter.jsx','utf8');
+for(const label of ['Inicio rápido','Mi cuenta','Estado','Herramientas','Archivos','Comandos','Atajos','Seguridad','Ayuda']) assert(infoCenter.includes(`label: '${label}'`),`Centro de información section missing: ${label}`);
 assert.equal(pkg.dependencies['@hugeicons/react'],'1.1.9','@hugeicons/react dependency changed');
 assert.equal(pkg.dependencies['@hugeicons/core-free-icons'],'4.3.5','Hugeicons icon package changed');
 assert.equal(pkg.dependencies.react,'19.2.4','React dependency changed');
@@ -411,7 +396,7 @@ assert(js.includes('function openDocumentsHub()'),'Documents open runtime missin
 assert(js.includes('function closeDocumentsHub()'),'Documents close runtime missing');
 assert(js.includes("document.getElementById('d5ScratchCardDemo')"),'Documents must reuse the real ScratchCard');
 
-console.log('✓ First screen uses FAQ, Card, Workspace, Text Card and Documents modal actions');
+console.log('✓ First screen: Inicio opens the Centro de información; the old FAQ, Card, Workspace, Text Card and Documents dialogs still answer their event');
 
 assert(/components\/first\-screen\-mobile\.css\?v=[0-9]{8}-[a-z0-9-]+/.test(gate),'mobile layout stylesheet must load after component styles');
 

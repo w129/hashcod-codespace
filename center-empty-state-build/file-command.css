@@ -76,3 +76,14 @@
 .hcc-blocks-bar button{flex:none;padding:7px 12px;border:1px solid #d4d4d8;border-radius:8px;background:#fff;color:#18181b;font:500 11px/1.3 Inter,ui-sans-serif,system-ui,sans-serif;cursor:pointer;transition:background .15s ease}
 .hcc-blocks-bar button:hover{background:#f4f4f5}
 .hcc-blocks-bar button:focus-visible{outline:2px solid #18181b;outline-offset:2px}
+
+/* «Mostrar bloques»: la disposición original de dos columnas (React | Java, JavaScript | HTML, CSS | Python y luego los demás
+   lenguajes), una fila más abajo para dejar sitio a la barra «Cerrar bloques». */
+.hatch-code-grid--all{grid-template-rows:372px min-content}
+.hatch-code-grid--all>.hcc-minired-workspace{grid-row:2}
+.hatch-code-grid--all>.hcc-pane~.hatch-code-pane[data-code-pane="tsx"],.hatch-code-grid--all>.hcc-pane~.hatch-code-pane[data-code-pane="java"]{grid-row:3}
+.hatch-code-grid--all>.hcc-pane~.hatch-code-pane[data-code-pane="javascript"],.hatch-code-grid--all>.hcc-pane~.hatch-code-pane[data-code-pane="html"]{grid-row:4}
+.hatch-code-grid--all>.hcc-pane~.hatch-code-pane[data-code-pane="css"],.hatch-code-grid--all>.hcc-pane~.hatch-code-pane[data-code-pane="python"]{grid-row:5}
+/* la barra suma un hijo: la línea entre columnas de los demás lenguajes pasa de los pares a los impares */
+.hatch-code-grid--all>.hatch-code-pane--extra:nth-child(n + 7):nth-child(even){border-left:0}
+.hatch-code-grid--all>.hatch-code-pane--extra:nth-child(n + 8):nth-child(odd){border-left:1px solid rgba(15,23,42,.1)}

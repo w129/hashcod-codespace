@@ -1107,7 +1107,7 @@ function HatchCodeEditor({ open, onClose }) {
           </div>
 
           <TustTray />
-          <div id="d5HatchCodeGrid" className={`hatch-code-grid-scroll ${blocksShown ? 'hatch-code-grid--minired' : 'hatch-code-grid--files'}`}>
+          <div id="d5HatchCodeGrid" className={`hatch-code-grid-scroll ${allBlocks ? 'hatch-code-grid--all' : blocksShown ? 'hatch-code-grid--minired' : 'hatch-code-grid--files'}`}>
             <HashcodCommandPane onNavigate={navigateCommand} onCodeImport={codeImport.importCode} onWorkspaceRestore={codeImport.restoreWorkspace} draftNotice={modernDrafts.ready ? modernDrafts.notice : 'Cargando borradores de lenguajes…'} />
             {/* Los bloques de código no se muestran al abrir: la consola y, debajo, una ficha de comando por archivo de Files. Siguen montados
                 (ocultos) para que sus borradores, la copia del espacio de trabajo y con.dat / st-net funcionen; se ven con «Mostrar bloques»

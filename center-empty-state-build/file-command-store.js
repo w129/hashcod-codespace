@@ -6,6 +6,14 @@ let files = Object.freeze([]);
 export function publishFiles(list) {
   files = Object.freeze((Array.isArray(list) ? list : []).filter(file => file && typeof file.name === 'string' && file.name));
   for (const listener of listeners) listener(files);
+  // Resumen para el Centro de información del menú Inicio (otro bundle): cuántos archivos, cuánto ocupan y el último.
+  if (typeof window !== 'undefined') {
+    const latest = [...files].sort((a, b) => new Date(b.uploadedAt ?? 0).getTime() - new Date(a.uploadedAt ?? 0).getTime())[0];
+    const summary = Object.freeze({ count: files.length, bytes: files.reduce((total, file) => total + (Number(file.size) || 0), 0),
+      latest: latest ? Object.freeze({ name: latest.name, uploadedAt: latest.uploadedAt || null }) : null });
+    window.HashcodFilesSummary = summary;
+    try { window.dispatchEvent(new CustomEvent('hashcod:files-summary', { detail: summary })); } catch { /* sin CustomEvent */ }
+  }
 }
 export const getFiles = () => files;
 export function subscribeFiles(listener) { listeners.add(listener); return () => listeners.delete(listener); }

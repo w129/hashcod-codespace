@@ -138,17 +138,13 @@ const series = Array(9865).fill('1 2 3 4 5 6 7 8').join('\n');
       await waitFor(page,()=>document.getElementById('d5ScratchCopySr')?.textContent==='Copiado al portapapeles');
       assert((await page.locator('#d5ScratchCouponStatus').innerText()).includes('Válido hasta'));
       await page.locator('#d5DocumentsHubClose').click();
-      // Include every rotating word in layout verification, including long Spanish phrases.
-      const words = await page.locator('#d5RotatingTextHero').getAttribute('data-texts').then(t=>t.split('|'));
-      for(let i=0;i<words.length;i++) {
-        await page.evaluate(i=>window.HashcodRotatingText.jumpTo(i),i); await page.waitForTimeout(20);
-        const box = await page.locator('#d5RotatingTextHero').boundingBox();
-        assert(box.x>=-1 && box.x+box.width<=viewport.width+1,'rotating headline must fit');
-      }
-      assert.equal(await page.locator('.entry-rotating-text-prefix').innerText(),'Crea con');
+      // Cabecera: logotipo de Hashcod Codespace + OpencriptG «by Hashcod», entero dentro de la pantalla
+      const box = await page.locator('#d5BrandHero').boundingBox();
+      assert(box.x>=-1 && box.x+box.width<=viewport.width+1,'brand header must fit');
+      assert.equal(await page.locator('.entry-brand-ocg-words').innerText().then(t=>t.replace(/\s+/g,' ').trim()),'OpencriptG by Hashcod');
       assert.deepEqual(errors,[],'no uncaught browser errors');
       assert.equal(await page.evaluate(()=>performance.timeOrigin),interactionDocument,'isolated background fixtures must not reload the UI during interaction');
-      console.log(`${viewport.width}x${viewport.height}: retired gate absent/reload, legacy API binding, all FAQ tabs, signed coupon/reuse/tamper/copy, responsive headline OK`);
+      console.log(`${viewport.width}x${viewport.height}: retired gate absent/reload, legacy API binding, all FAQ tabs, signed coupon/reuse/tamper/copy, responsive brand header OK`);
       await context.close();
     }
     const badOrigin = await fetch(base+'/api/hashcod-coupon', {headers:{Origin:'https://evil.test',Cookie:'hashcod_platform_period_v1='+period+'; hashcod_policy_consent_v1='+consent}});

@@ -30,24 +30,6 @@ body[data-hashcod-entry-intro="1"] {
     padding: max(24px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 24px max(16px, env(safe-area-inset-left));
   }
 
-  body[data-hashcod-entry-intro="1"] .entry-rotating-text-hero {
-    position: static;
-    order: 0;
-    align-self: center;
-    justify-content: flex-start;
-    flex-wrap: wrap;
-    gap: 8px;
-    width: min(432px, calc(100% - 68px));
-    max-width: none;
-    min-height: 56px;
-    margin-right: 68px;
-    transform: none;
-  }
-
-  body[data-hashcod-entry-intro="1"] .entry-rotating-text-prefix,
-  body[data-hashcod-entry-intro="1"] .entry-rotating-text-shell { font-size: 18px; }
-  body[data-hashcod-entry-intro="1"] .entry-rotating-text-shell { max-width: 100%; }
-
   body[data-hashcod-entry-intro="1"] .access-layout {
     order: 1;
     display: block;

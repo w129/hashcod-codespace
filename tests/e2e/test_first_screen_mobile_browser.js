@@ -14,7 +14,7 @@ let styles = source.match(/<link rel="stylesheet"[^>]+>/g).join('');
 if (process.env.HASHCOD_TEST_WITHOUT_MOBILE_LAYOUT) styles = styles.replace(/<link[^>]+first-screen-mobile[^>]+>/, '');
 const mainMarkup = source.slice(source.indexOf('<main '), source.indexOf('</main>') + 7);
 const footer = source.match(/<footer id="d5PreviewPolicyFooter"[\s\S]*?<\/footer>/)[0];
-const scripts = ['ui-interaction-sounds.js', 'mldsa-access-gate.js', 'file-vault-totp.bundle.js', 'first-screen-branched-menu.bundle.js', 'center-empty-state.bundle.js', 'react-bits-rotating-text.js', 'page-mascot-panda.js'].map(name => `<script src="/components/${name}"></script>`).join('');
+const scripts = ['ui-interaction-sounds.js', 'mldsa-access-gate.js', 'file-vault-totp.bundle.js', 'first-screen-branched-menu.bundle.js', 'center-empty-state.bundle.js', 'page-mascot-panda.js'].map(name => `<script src="/components/${name}"></script>`).join('');
 const html = `<html lang="es"><head><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><link rel="stylesheet" href="/components/file-vault-totp.css">${styles}</head><body data-hashcod-entry-intro="1" data-hashcod-policy-consent="1">${mainMarkup}${footer}${scripts}</body></html>`;
 const privacyHtml = execFileSync(process.env.PHP_BIN || 'php', ['privacy.php'], { cwd: root }).toString();
 
@@ -62,20 +62,19 @@ async function noHorizontalScroll(page) {
 }
 
 async function checkBrandIcon(page) {
-  await page.waitForFunction(() => {
-    const icon = document.querySelector('.entry-rotating-text-brand-icon');
-    return icon?.complete && icon.naturalWidth > 0;
-  });
+  // Cabecera: el logotipo completo de Hashcod Codespace y, a su derecha, OpencriptG con «by Hashcod» a la derecha del nombre
+  await page.waitForFunction(() => [...document.querySelectorAll('#d5BrandHero img')].every(i => i.complete && i.naturalWidth > 0));
   const brand = await page.evaluate(() => {
-    const icon = document.querySelector('.entry-rotating-text-brand-icon');
-    const text = document.querySelector('.entry-rotating-text-prefix');
-    const a = icon.getBoundingClientRect(), b = text.getBoundingClientRect();
-    return { src: icon.getAttribute('src'), right: a.right, left: b.left, iconCenter: a.top + a.height / 2, textCenter: b.top + b.height / 2, width: a.width, height: a.height };
+    const r = s => document.querySelector(s).getBoundingClientRect();
+    const logo = r('.entry-brand-hashcod'), mark = r('.entry-brand-ocg img'), name = r('.entry-brand-ocg-name'), by = r('.entry-brand-ocg-by');
+    return { src: document.querySelector('.entry-brand-hashcod').getAttribute('src'), logoRight: logo.right, markLeft: mark.left, nameRight: name.right, byLeft: by.left,
+      byRight: by.right, baseline: Math.abs(by.bottom - name.bottom), vw: document.documentElement.clientWidth, text: document.querySelector('.entry-brand-ocg-words').textContent };
   });
-  assert.equal(brand.src, '/hashcod_icon_exact.svg', 'hero must use the original repository icon');
-  assert(brand.right < brand.left, 'brand icon must remain to the left of Crea con');
-  assert(Math.abs(brand.iconCenter - brand.textCenter) < 1, 'icon must align vertically with the text');
-  assert.equal(brand.width, brand.height, 'icon must preserve its square display box');
+  assert.equal(brand.src, '/assets/brand/hashcod-codespace-logo.png', 'hero must use the full platform logo');
+  assert(brand.logoRight < brand.markLeft, 'OpencriptG must sit to the right of the platform logo');
+  assert(brand.nameRight < brand.byLeft && brand.baseline <= 3, '«by Hashcod» to the right of the name, on its baseline (as in the lab)');
+  assert(brand.byRight <= brand.vw, 'the whole brand must fit the screen');
+  assert.equal(brand.text, 'OpencriptGby Hashcod');
 }
 
 async function run() {
@@ -86,7 +85,7 @@ async function run() {
     if (pathname === '/api/platform-period') { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ok:true, state:'active',subscription:{tier:'pro',expiresAt:Math.floor(Date.now()/1000)+864000}, days:10, expiresAt:Math.floor(Date.now()/1000)+864000, serverNow:Math.floor(Date.now()/1000)})); return; }
     if (pathname.startsWith('/api/')) { res.writeHead(503, { 'Content-Type': 'application/json' }); res.end('{"ok":false,"error":"Cloud unavailable"}'); return; }
     const file = path.resolve(root, '.' + pathname);
-    if ((!/^\/(components|mascots)\//.test(pathname) && pathname !== '/hashcod_icon_exact.svg') || !file.startsWith(root + path.sep) || !/\.(js|css|svg|png|webp)$/.test(file) || !fs.existsSync(file)) { res.writeHead(404); res.end(); return; }
+    if ((!/^\/(components|mascots|assets\/brand)\//.test(pathname) && pathname !== '/hashcod_icon_exact.svg') || !file.startsWith(root + path.sep) || !/\.(js|css|svg|png|webp)$/.test(file) || !fs.existsSync(file)) { res.writeHead(404); res.end(); return; }
     const type = { '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png' }[path.extname(file)];
     res.setHeader('Content-Type', type); fs.createReadStream(file).pipe(res);
   });

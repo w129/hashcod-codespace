@@ -1,43 +1,52 @@
 /* Página de inicio: el logotipo completo de Hashcod Codespace y, a su derecha, OpencriptG (icono + «OpencriptG» + «by Hashcod»).
-   Ocupa el lugar del antiguo «Crea con <palabra que rota>» (react-bits-rotating-text), con la misma posición. */
+   Ocupa el lugar del antiguo «Crea con <palabra que rota>» (react-bits-rotating-text).
+
+   Los dos logos tienen el mismo tamaño, medido sobre el logotipo oficial (assets/brand/hashcod-codespace-logo.png, alto L = --hb):
+   su icono ocupa el 71 % de L y las letras de «Hashcod» el 42 %. La gota de OpencriptG (94 % de su imagen) mide lo mismo que ese
+   icono → imagen de 0,759·L, y «OpencriptG» tiene la misma altura de mayúsculas que «Hashcod» (Inter: 0,727 em) → 0,582·L. */
+body[data-hashcod-entry-intro="1"]{
+  --hb:42px;                         /* alto de la cabecera = alto del logotipo de Hashcod Codespace */
+  --hb-top:clamp(34px,5.5vh,58px);   /* distancia desde arriba (la del antiguo «Crea con …») */
+}
 body[data-hashcod-entry-intro="1"] .access-stage{ position:relative; }
 
 .entry-brand-hero{
   position:absolute;
   left:50%;
-  top:clamp(34px,5.5vh,58px);   /* la misma posición que el antiguo «Crea con …» */
-  height:38px;                   /* y su misma altura: no se acerca a la fila de controles */
+  top:var(--hb-top);
+  height:var(--hb);
   z-index:45;
   display:flex;
   align-items:center;
-  gap:clamp(14px,1.6vw,24px);
+  gap:calc(var(--hb) * .6);
   width:max-content;
   max-width:calc(100vw - 40px);
   transform:translateX(-50%);
   pointer-events:none;
   animation:entryBrandIn .5s cubic-bezier(.2,.8,.2,1) both;
 }
+/* centrada sobre el contenido, que en escritorio va 80 px a la derecha del centro (por el menú lateral) */
+@media (min-width:1180px){ .entry-brand-hero{ left:calc(50% + 80px); } }
 .entry-brand-hashcod{
   display:block;
-  height:38px;
+  height:var(--hb);
   width:auto;
 }
 .entry-brand-sep{
   flex:none;
   width:1px;
-  align-self:stretch;
-  margin:4px 0;
+  height:calc(var(--hb) * .78);
   background:linear-gradient(180deg,transparent,rgba(10,10,10,.22) 20%,rgba(10,10,10,.22) 80%,transparent);
 }
 .entry-brand-ocg{
   display:inline-flex;
   align-items:center;
-  gap:clamp(8px,.8vw,11px);
+  gap:calc(var(--hb) * .24);
 }
 .entry-brand-ocg img{
   display:block;
   flex:none;
-  height:32px;
+  height:calc(var(--hb) * .759);
   width:auto;
 }
 /* como en la barra de OpencriptG (opencriptg-web/web/style.css .topbrand / .brand-words / .brand-by): nombre y, a su derecha en la
@@ -47,13 +56,13 @@ body[data-hashcod-entry-intro="1"] .access-stage{ position:relative; }
   align-items:baseline;
   column-gap:.32em;
   font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  font-size:clamp(22px,2.2vw,30px);
+  font-size:calc(var(--hb) * .582);
   line-height:1;
   white-space:nowrap;
 }
 .entry-brand-ocg-name{
   color:#0a0a0a;
-  font-weight:650;
+  font-weight:700;
   letter-spacing:-.035em;
 }
 .entry-brand-ocg-by{
@@ -62,72 +71,48 @@ body[data-hashcod-entry-intro="1"] .access-stage{ position:relative; }
   font-weight:400;
   letter-spacing:-.01em;
 }
-/* Pantallas de escritorio bajas (portátiles con barra del navegador): el contenido central sube, así que la cabecera sube un poco
-   y se hace algo más compacta para que nunca quede pegada al icono de abajo. */
+/* Pantallas de escritorio bajas (portátiles con barra del navegador): la cabecera sube un poco y se hace algo más compacta. */
 @media (min-width:1180px) and (max-height:700px){
-  .entry-brand-hero{ top:clamp(14px,3vh,34px); height:32px; }
-  .entry-brand-hashcod{ height:32px; }
-  .entry-brand-ocg img{ height:27px; }
-  .entry-brand-ocg-words{ font-size:23px; }
+  body[data-hashcod-entry-intro="1"]{ --hb:34px; --hb-top:clamp(14px,3vh,34px); }
 }
 @keyframes entryBrandIn{ from{ opacity:0; transform:translate(-50%,-6px); } to{ opacity:1; transform:translate(-50%,0); } }
 
 @media (max-width:1179px){
+  body[data-hashcod-entry-intro="1"]{ --hb:34px; }
   body[data-hashcod-entry-intro="1"] .entry-brand-hero{
     position:static;
     order:0;
     align-self:center;
     width:min(432px,calc(100% - 68px));
     max-width:none;
+    height:auto;
     min-height:56px;
     margin-right:68px;
     gap:12px;
     transform:none;
     animation-name:entryBrandInStatic;
   }
-  .entry-brand-hashcod{ height:34px; }
-  .entry-brand-ocg img{ height:28px; }
-  .entry-brand-ocg-words{ font-size:19px; }
 }
 @media (max-width:640px){
-  /* «by Hashcod» sigue a la derecha del nombre, como en el laboratorio: todo un poco más pequeño para que quepa */
+  body[data-hashcod-entry-intro="1"]{ --hb:28px; }
   body[data-hashcod-entry-intro="1"] .entry-brand-hero{ gap:10px; }
-  .entry-brand-hashcod{ height:28px; }
-  .entry-brand-ocg{ gap:6px; }
-  .entry-brand-ocg img{ height:22px; }
-  .entry-brand-ocg-words{ font-size:15px; }
 }
 @media (max-width:360px){
+  body[data-hashcod-entry-intro="1"]{ --hb:23px; }
   body[data-hashcod-entry-intro="1"] .entry-brand-hero{ gap:8px; }
-  .entry-brand-hashcod{ height:23px; }
-  .entry-brand-ocg img{ height:18px; }
-  .entry-brand-ocg-words{ font-size:12.5px; }
 }
 @keyframes entryBrandInStatic{ from{ opacity:0; transform:translateY(-6px); } to{ opacity:1; transform:none; } }
 @media (prefers-reduced-motion:reduce){ .entry-brand-hero{ animation:none; } }
 
 /* El contenido central (Files…) va centrado en vertical (top:53% + translate(-50%,-50%)): cuanto más alto es —más archivos—, más
-   arriba empieza, hasta meterse debajo de esta cabecera. En escritorio sigue centrado, pero nunca empieza por encima de la cabecera
-   más 26 px: translateY = máx(−50 % de su alto, tope − 53 % de la ventana). */
+   arriba empieza, hasta meterse debajo de esta cabecera. En escritorio sigue centrado, pero nunca empieza a menos de 26 px de la
+   cabecera: translateY = máx(−50 % de su alto, tope − 53 % de la ventana). Con archivos (variante
+   :has(.hashcod-workspace-recommendation)) el centrado lo hace el bloque interior (.hashcod-files-empty-state): mismo tope. */
 @media (min-width:1180px){
   body[data-hashcod-entry-intro="1"] .entry-empty-state-stage:not(:has(.hashcod-workspace-recommendation)){
-    transform:translate(-50%, max(-50%, calc(clamp(34px,5.5vh,58px) + 38px + 26px - 53vh)));
+    transform:translate(-50%, max(-50%, calc(var(--hb-top) + var(--hb) + 26px - 53vh)));
   }
-}
-@media (min-width:1180px) and (max-height:700px){
-  body[data-hashcod-entry-intro="1"] .entry-empty-state-stage:not(:has(.hashcod-workspace-recommendation)){
-    transform:translate(-50%, max(-50%, calc(clamp(14px,3vh,34px) + 32px + 26px - 53vh)));
-  }
-}
-/* Con archivos (la variante :has(.hashcod-workspace-recommendation)) el centrado lo hace el bloque interior
-   (.hashcod-files-empty-state, translateY(-50%)): mismo tope para él. */
-@media (min-width:1180px){
   body[data-hashcod-entry-intro="1"] .entry-empty-state-stage:has(.hashcod-workspace-recommendation) .hashcod-files-empty-state{
-    transform:translateY(max(-50%, calc(clamp(34px,5.5vh,58px) + 38px + 26px - 53vh)));
-  }
-}
-@media (min-width:1180px) and (max-height:700px){
-  body[data-hashcod-entry-intro="1"] .entry-empty-state-stage:has(.hashcod-workspace-recommendation) .hashcod-files-empty-state{
-    transform:translateY(max(-50%, calc(clamp(14px,3vh,34px) + 32px + 26px - 53vh)));
+    transform:translateY(max(-50%, calc(var(--hb-top) + var(--hb) + 26px - 53vh)));
   }
 }

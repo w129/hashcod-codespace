@@ -1,0 +1,39 @@
+/* QR de cuenta bajo el panel del puntero (#hashcodKeyMouse): mismo trazo negro y blanco que sus teclas, ancho del panel.
+   Iconos Icons8 (iOS relleno, assets/icons/icons8) como máscara CSS. */
+.aqc{ display:flex; flex-direction:column; align-items:center; gap:6px; width:100%; margin:14px 0 0; color:#111; font:500 10.5px/1.35 'IBM Plex Mono',ui-monospace,monospace; }
+.aqc--muted{ flex-direction:row; justify-content:center; opacity:.7; }
+.aqc-qr{ display:block; width:100%; aspect-ratio:1; margin:0; padding:5px; border:1.6px solid #111; border-radius:10px; background:#fff; cursor:zoom-in; transition:transform .15s ease,box-shadow .15s ease; }
+.aqc-qr:hover{ box-shadow:0 6px 16px rgba(0,0,0,.12); transform:translateY(-1px); }
+.aqc-qr:focus-visible,.aqc-close:focus-visible{ outline:2px solid #111; outline-offset:2px; }
+.aqc-qr-svg{ display:block; }
+.aqc-qr-svg svg{ display:block; width:100%; height:100%; shape-rendering:crispEdges; }
+.aqc-caption{ display:inline-flex; align-items:center; gap:4px; margin:2px 0 0; opacity:.82; }
+.aqc-code{ display:inline-flex; align-items:center; gap:4px; margin:0; padding:3px 7px; border:1.4px solid #111; border-radius:7px; background:#fff; font-weight:700; font-size:11.5px; letter-spacing:.08em; }
+.aqc-code--lg{ font-size:20px; padding:6px 14px; gap:8px; border-radius:10px; }
+.aqc-timer{ display:flex; align-items:center; gap:6px; width:100%; }
+.aqc-timer-bar{ position:relative; flex:1; height:3px; border-radius:3px; background:rgba(17,17,17,.14); overflow:hidden; }
+.aqc-timer-bar span{ position:absolute; inset:0; background:#111; transform-origin:left center; transition:transform 1s linear; }
+.aqc-timer small{ display:inline-flex; align-items:center; gap:3px; font-size:10px; font-variant-numeric:tabular-nums; }
+.aqc-i{ display:inline-block; flex:none; width:12px; height:12px; background:currentColor; -webkit-mask:var(--aqc-i) center/contain no-repeat; mask:var(--aqc-i) center/contain no-repeat; }
+.aqc-code--lg .aqc-i{ width:18px; height:18px; }
+.aqc-i--id{ --aqc-i:url(/assets/icons/icons8/ios-filled/svg/identidad/id-verified.svg); }
+.aqc-i--lock{ --aqc-i:url(/assets/icons/icons8/ios-filled/svg/criptografia/lock.svg); }
+.aqc-i--timer{ --aqc-i:url(/assets/icons/icons8/ios-filled/svg/identidad/timer.svg); }
+.aqc-i--qr{ --aqc-i:url(/assets/icons/icons8/ios-filled/svg/criptografia/qr-code.svg); }
+
+/* QR ampliado para escanearlo con el móvil */
+.aqc-backdrop{ position:fixed; inset:0; z-index:2147483000; display:grid; place-items:center; padding:16px; background:rgba(255,255,255,.86); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); animation:aqc-fade .18s ease both; }
+.aqc-dialog{ display:flex; flex-direction:column; align-items:center; gap:12px; width:min(340px,100%); padding:20px 22px 22px; border:1.6px solid #111; border-radius:18px; background:#fff; color:#111;
+  font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; box-shadow:0 24px 60px rgba(0,0,0,.16); text-align:center; animation:aqc-rise .22s cubic-bezier(.2,.8,.2,1) both; }
+.aqc-dialog header{ display:flex; align-items:center; gap:8px; width:100%; }
+.aqc-dialog header .aqc-i{ width:18px; height:18px; }
+.aqc-dialog h2{ flex:1; margin:0; text-align:left; font-size:16px; }
+.aqc-close{ width:30px; height:30px; border:1.4px solid #111; border-radius:8px; background:#fff; color:#111; font-size:18px; line-height:1; cursor:pointer; }
+.aqc-dialog .aqc-qr-svg{ padding:8px; border:1.6px solid #111; border-radius:12px; box-sizing:content-box; }
+.aqc-dialog-text{ margin:0; color:#3f3f46; font-size:13px; }
+.aqc-dialog .aqc-timer{ width:200px; }
+.aqc-note{ margin:0; color:#71717a; font-size:11.5px; }
+@keyframes aqc-fade{ from{ opacity:0; } to{ opacity:1; } }
+@keyframes aqc-rise{ from{ opacity:0; transform:translateY(8px) scale(.98); } to{ opacity:1; transform:none; } }
+@media (prefers-reduced-motion:reduce){ .aqc-backdrop,.aqc-dialog{ animation:none; } .aqc-timer-bar span,.aqc-qr{ transition:none; } .aqc-qr:hover{ transform:none; } }
+@media print{ .aqc,.aqc-backdrop{ display:none!important; } }

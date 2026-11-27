@@ -356,3 +356,9 @@ THE SOFTWARE.
 - Ported to plain React + CSS (no Tailwind): `first-screen-branched-menu-build/jalco-ui.jsx` (StatusIndicator, Kbd, Stepper; styles
   in `info-center.css`) and `center-empty-state-build/CodeBlockCommand.jsx` (CodeBlockCommand, used by the file command cards).
   Same anatomy, states and sizes as the originals; Spanish labels; reduced motion respected.
+- The account QR card (`first-screen-branched-menu-build/AccountQrCard.jsx`) follows its TipJarQR / TipJarCompact layout.
+
+## uqr (QR de cuenta)
+
+- Source: https://github.com/unjs/uqr, npm `uqr` 0.1.2. License: MIT, Copyright (c) Project Nayuki, Copyright (c) 2023 Anthony Fu.
+- Bundled into `components/first-screen-branched-menu.bundle.js` to draw the account QR as SVG (as jalco-ui's Tip Jar does).

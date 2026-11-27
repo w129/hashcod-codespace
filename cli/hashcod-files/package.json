@@ -1,0 +1,10 @@
+{
+  "name": "hashcod-files",
+  "version": "1.0.0",
+  "description": "Tus archivos de Files (Hashcod Codespace) desde el terminal: solo los de tu cuenta, con el código de cada archivo.",
+  "bin": { "hashcod-files": "bin/hashcod-files.js" },
+  "files": ["bin/", "origin.json", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "license": "MIT",
+  "homepage": "https://hashcodcodespace.dev"
+}

@@ -106,8 +106,8 @@ async function run() {
       await layout(page, viewport.width);
       await noHorizontalScroll(page);
       await page.locator('.branched-menu__head').first().tap();
-      await page.getByRole('button', { name: 'Configuración', exact: true }).waitFor({ state: 'visible' });
-      const row = await page.getByRole('button', { name: 'Configuración', exact: true }).boundingBox();
+      await page.getByRole('button', { name: 'Ayuda', exact: true }).waitFor({ state: 'visible' });
+      const row = await page.getByRole('button', { name: 'Ayuda', exact: true }).boundingBox();
       assert.equal(Math.round(row.height), 44, 'branch geometry and phone rows must share the same height');
       await layout(page, viewport.width);
       await page.locator('.branched-menu__head').first().tap();

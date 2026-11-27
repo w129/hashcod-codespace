@@ -349,3 +349,10 @@ THE SOFTWARE.
 - Source: https://github.com/yorukot/superfile. License: MIT, Copyright (c) 2024 - Yorukot.
 - No code is copied: `center-empty-state-build/FileTextViewer.jsx` and `file-command.css` take the layout of its preview and
   metadata panels (rounded borders with the title set into the border, dimmed line numbers, a key/value metadata list).
+
+## jalco-ui (menú «Inicio» › Centro de información; Hashcod Command)
+
+- Source: https://ui.justinlevine.me (jalco-ui, by Justin Levine). License: MIT.
+- Ported to plain React + CSS (no Tailwind): `first-screen-branched-menu-build/jalco-ui.jsx` (StatusIndicator, Kbd, Stepper; styles
+  in `info-center.css`) and `center-empty-state-build/CodeBlockCommand.jsx` (CodeBlockCommand, used by the file command cards).
+  Same anatomy, states and sizes as the originals; Spanish labels; reduced motion respected.

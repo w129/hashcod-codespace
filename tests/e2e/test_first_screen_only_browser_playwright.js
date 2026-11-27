@@ -8,6 +8,11 @@ const path=require('node:path');
 const target=process.env.HASHCOD_FIRST_SCREEN_URL||'http://127.0.0.1:8097/';
 
 // Poll through the isolated automation world without unsafe-eval under CSP.
+// The old FAQ / Card / Workspace / Text Card / Documents dialogs are no longer in the «Inicio» menu (it now opens the
+// Centro de información, tests/e2e/test_info_center_browser.js); they still answer the same selection event and hash.
+async function selectLegacy(page,value){
+  await page.evaluate(v=>{history.replaceState(history.state,'',location.pathname+location.search+'#'+v);window.dispatchEvent(new CustomEvent('hashcod:first-screen-branched-menu-select',{detail:{value:v,item:null}}));},value);
+}
 async function waitFor(page,predicate,arg,options){
   if(arg&&typeof arg==='object'&&'timeout' in arg){options=arg;arg=undefined;}
   const deadline=Date.now()+(options?.timeout||15000);
@@ -229,8 +234,8 @@ async function waitFor(page,predicate,arg,options){
     assert.equal(state.menu.paddingLeft,'14px','source rail offset must remain exact');
     assert(state.menu.width<=240.5,'BranchedMenu width prop must remain 240px');
     assert.deepEqual(state.heads,[{label:'Inicio',expanded:'true'},{label:'Componentes',expanded:'false'}],'defaultOpen={[0]} must remain exact');
-    assert.deepEqual(state.labels,['FAQ','Card','Workspace','Text Card','Documents','Inicio rápido','Configuración','Botones','Capas'],'menu labels must include Documents in the requested structure');
-    assert.equal(state.active,'Inicio rápido','defaultActive must remain quick');
+    assert.deepEqual(state.labels,['Inicio rápido','Mi cuenta','Estado','Herramientas','Archivos','Comandos','Atajos','Seguridad','Ayuda','Botones','Capas'],'Inicio lists the Centro de información sections');
+    assert.equal(state.active,'Inicio rápido','defaultActive is the quick start section');
     assert.equal(state.calendar.exists,true,'calendar must render below the BranchedMenu');
     assert.equal(state.calendar.belowMenu,true,'calendar must be positioned below the BranchedMenu');
     assert.equal(state.calendar.month,state.calendar.expectedMonth,'calendar must open on the current local month');
@@ -265,31 +270,6 @@ async function waitFor(page,predicate,arg,options){
     assert.equal(state.icon.width,'16px','Hugeicon width must be 16px');
     assert.equal(state.icon.height,'16px','Hugeicon height must be 16px');
     assert.equal(state.icon.color,'rgb(10, 10, 10)','menu icons must be black');
-    assert.equal(state.faq.exists,true,'FAQ must be the first menu item');
-    assert.equal(state.faq.width,'16px','FAQ SVG width must be adapted to 16px');
-    assert.equal(state.faq.height,'16px','FAQ SVG height must be adapted to 16px');
-    assert.equal(state.faq.fill,'rgb(10, 10, 10)','FAQ SVG must inherit black menu ink');
-    assert.equal(state.faq.viewBox,'0 0 48 48','FAQ SVG must preserve the supplied viewBox');
-    assert.equal(state.cardMenu.exists,true,'Card must be present in the BranchedMenu');
-    assert.equal(state.cardMenu.width,'16px','Card SVG width must be 16px');
-    assert.equal(state.cardMenu.height,'16px','Card SVG height must be 16px');
-    assert.equal(state.cardMenu.fill,'rgb(10, 10, 10)','Card SVG must inherit black menu ink');
-    assert.equal(state.cardMenu.viewBox,'0 0 16 16','Card SVG must preserve the supplied viewBox');
-    assert.equal(state.workspaceMenu.exists,true,'Workspace must be present in the BranchedMenu');
-    assert.equal(state.workspaceMenu.width,'16px','Workspace SVG width must be 16px');
-    assert.equal(state.workspaceMenu.height,'16px','Workspace SVG height must be 16px');
-    assert.equal(state.workspaceMenu.fill,'rgb(10, 10, 10)','Workspace SVG must inherit black menu ink');
-    assert.equal(state.workspaceMenu.viewBox,'0 0 24 24','Workspace SVG must preserve the supplied viewBox');
-    assert.equal(state.textCardMenu.exists,true,'Text Card must be present in the BranchedMenu');
-    assert.equal(state.textCardMenu.width,'16px','Text Card SVG width must be 16px');
-    assert.equal(state.textCardMenu.height,'16px','Text Card SVG height must be 16px');
-    assert.equal(state.textCardMenu.fill,'rgb(10, 10, 10)','Text Card SVG must inherit black menu ink');
-    assert.equal(state.textCardMenu.viewBox,'0 0 64 64','Text Card SVG must preserve the supplied viewBox');
-    assert.equal(state.documentsMenu.exists,true,'Documents must be present in the BranchedMenu');
-    assert.equal(state.documentsMenu.width,'16px','Documents SVG width must be 16px');
-    assert.equal(state.documentsMenu.height,'16px','Documents SVG height must be 16px');
-    assert.equal(state.documentsMenu.fill,'rgb(10, 10, 10)','Documents SVG must inherit black menu ink');
-    assert.equal(state.documentsMenu.viewBox,'0 0 24 24','Documents SVG must preserve the supplied viewBox');
 
     const privacyResponse=await page.request.get(new URL('/privacy',target).href);
     assert.equal(privacyResponse.status(),200,'Use and Privacy Policy link target must return 200');
@@ -334,7 +314,7 @@ async function waitFor(page,predicate,arg,options){
     const backgroundBefore=await page.locator('#d5ToolDeck').boundingBox();
     assert.equal(backgroundBefore,null,'hidden source deck must have no visible bounding box');
 
-    await page.getByRole('button',{name:'FAQ'}).click();
+    await selectLegacy(page,'faq');
     assert.equal(new URL(page.url()).hash,'#faq','FAQ selection must navigate to #faq');
     await page.waitForSelector('#d5FaqCard',{state:'visible',timeout:5000});
     await page.waitForSelector('#d5FaqModalBackdrop',{state:'visible',timeout:5000});
@@ -394,13 +374,13 @@ async function waitFor(page,predicate,arg,options){
     await page.waitForSelector('#d5FaqCard',{state:'hidden',timeout:5000});
     assert.equal(new URL(page.url()).hash,'','close button must clear the FAQ hash');
 
-    await page.getByRole('button',{name:'FAQ'}).click();
+    await selectLegacy(page,'faq');
     await page.waitForSelector('#d5FaqModalBackdrop',{state:'visible',timeout:5000});
     await page.locator('#d5FaqModalBackdrop').click({position:{x:5,y:5}});
     await page.waitForSelector('#d5FaqCard',{state:'hidden',timeout:5000});
     assert.equal(new URL(page.url()).hash,'','clicking outside the FAQ must close it');
 
-    await page.getByRole('button',{name:'FAQ'}).click();
+    await selectLegacy(page,'faq');
     await page.waitForSelector('#d5FaqCard',{state:'visible',timeout:5000});
     await page.keyboard.press('Escape');
     await page.waitForSelector('#d5FaqCard',{state:'hidden',timeout:5000});
@@ -414,7 +394,7 @@ async function waitFor(page,predicate,arg,options){
     const originalDeckBefore=await page.locator('#d5ToolDeck').boundingBox();
     assert.equal(originalDeckBefore,null,'source card deck must have no visible layout box');
 
-    await page.getByRole('button',{name:'Card',exact:true}).click();
+    await selectLegacy(page,'card');
     assert.equal(new URL(page.url()).hash,'#card','Card selection must navigate to #card');
     await page.waitForSelector('#d5CardModalShell',{state:'visible',timeout:5000});
     await page.waitForSelector('#d5CardModalBackdrop',{state:'visible',timeout:5000});
@@ -484,14 +464,14 @@ async function waitFor(page,predicate,arg,options){
     assert.equal(await page.locator('#d5CardModalShell').getAttribute('hidden'),'','Card close button must restore native hidden');
     assert.equal(new URL(page.url()).hash,'','Card close button must clear the hash');
 
-    await page.getByRole('button',{name:'Card',exact:true}).click();
+    await selectLegacy(page,'card');
     await page.waitForSelector('#d5CardModalBackdrop',{state:'visible',timeout:5000});
     await page.locator('#d5CardModalBackdrop').click({position:{x:5,y:5}});
     await page.waitForSelector('#d5CardModalShell',{state:'hidden',timeout:5000});
     assert.equal(await page.locator('#d5CardModalShell').getAttribute('hidden'),'','outside click must restore native hidden');
     assert.equal(new URL(page.url()).hash,'','clicking outside Card must close it');
 
-    await page.getByRole('button',{name:'Card',exact:true}).click();
+    await selectLegacy(page,'card');
     await page.waitForSelector('#d5CardModalShell',{state:'visible',timeout:5000});
     await page.keyboard.press('Escape');
     await page.waitForSelector('#d5CardModalShell',{state:'hidden',timeout:5000});
@@ -502,7 +482,7 @@ async function waitFor(page,predicate,arg,options){
     assert.equal(await page.locator('#d5TextEditorCard').getAttribute('hidden'),'','Workspace editor must be natively hidden initially');
     assert.equal(await page.locator('#d5WorkspaceModalBackdrop').isVisible(),false,'Workspace backdrop must stay hidden initially');
 
-    await page.getByRole('button',{name:'Workspace',exact:true}).click();
+    await selectLegacy(page,'workspace');
     assert.equal(new URL(page.url()).hash,'#workspace','Workspace selection must navigate to #workspace');
     await page.waitForSelector('#d5TextEditorCard',{state:'visible',timeout:5000});
     await page.waitForSelector('#d5WorkspaceModalBackdrop',{state:'visible',timeout:5000});
@@ -566,14 +546,14 @@ async function waitFor(page,predicate,arg,options){
     assert.equal(await page.locator('#d5TextEditorCard').getAttribute('hidden'),'','Workspace close must restore native hidden');
     assert.equal(new URL(page.url()).hash,'','Workspace close must clear the hash');
 
-    await page.getByRole('button',{name:'Workspace',exact:true}).click();
+    await selectLegacy(page,'workspace');
     await page.waitForSelector('#d5TextEditorCard',{state:'visible',timeout:5000});
     assert.equal(await page.locator('#d5TextEditorInput').inputValue(),'Workspace modal test','Workspace content must survive close/reopen in the same session');
     await page.locator('#d5WorkspaceModalBackdrop').click({position:{x:5,y:5}});
     await page.waitForSelector('#d5TextEditorCard',{state:'hidden',timeout:5000});
     assert.equal(new URL(page.url()).hash,'','clicking outside Workspace must close it');
 
-    await page.getByRole('button',{name:'Workspace',exact:true}).click();
+    await selectLegacy(page,'workspace');
     await page.waitForSelector('#d5TextEditorCard',{state:'visible',timeout:5000});
     await page.keyboard.press('Escape');
     await page.waitForSelector('#d5TextEditorCard',{state:'hidden',timeout:5000});
@@ -583,7 +563,7 @@ async function waitFor(page,predicate,arg,options){
     assert.equal(await page.locator('#d5BeamCardDemo').getAttribute('hidden'),'','Text Card source must be natively hidden initially');
     assert.equal(await page.locator('#d5TextCardBackdrop').isVisible(),false,'Text Card backdrop must stay hidden initially');
 
-    await page.getByRole('button',{name:'Text Card',exact:true}).click();
+    await selectLegacy(page,'text-card');
     assert.equal(new URL(page.url()).hash,'#text-card','Text Card selection must navigate to #text-card');
     await page.waitForSelector('#d5BeamCardDemo',{state:'visible',timeout:5000});
     await page.waitForSelector('#d5TextCardBackdrop',{state:'visible',timeout:5000});
@@ -631,13 +611,13 @@ async function waitFor(page,predicate,arg,options){
     assert.equal(await page.locator('#d5BeamCardDemo').getAttribute('hidden'),'','Text Card close must restore native hidden');
     assert.equal(new URL(page.url()).hash,'','Text Card close must clear the hash');
 
-    await page.getByRole('button',{name:'Text Card',exact:true}).click();
+    await selectLegacy(page,'text-card');
     await page.waitForSelector('#d5TextCardBackdrop',{state:'visible',timeout:5000});
     await page.locator('#d5TextCardBackdrop').click({position:{x:5,y:5}});
     await page.waitForSelector('#d5BeamCardDemo',{state:'hidden',timeout:5000});
     assert.equal(new URL(page.url()).hash,'','clicking outside Text Card must close it');
 
-    await page.getByRole('button',{name:'Text Card',exact:true}).click();
+    await selectLegacy(page,'text-card');
     await page.waitForSelector('#d5BeamCardDemo',{state:'visible',timeout:5000});
     await page.keyboard.press('Escape');
     await page.waitForSelector('#d5BeamCardDemo',{state:'hidden',timeout:5000});
@@ -650,7 +630,7 @@ async function waitFor(page,predicate,arg,options){
     const visibleCredentialsBefore=await page.locator('.nav-list-card').evaluateAll(nodes=>nodes.filter(n=>n.getClientRects().length>0).length);
     assert.equal(visibleCredentialsBefore,0,'Documents navigation cards must not be visible before Documents is selected');
 
-    await page.getByRole('button',{name:'Documents'}).click();
+    await selectLegacy(page,'documents');
     assert.equal(new URL(page.url()).hash,'#documents','Documents selection must navigate to #documents');
     await page.waitForSelector('#d5DocumentsHubShell',{state:'visible',timeout:5000});
     await page.waitForSelector('#d5DocumentsHubBackdrop',{state:'visible',timeout:5000});
@@ -764,6 +744,10 @@ async function waitFor(page,predicate,arg,options){
     await page.locator('#d5CenterEmptyStateAction').click();
     await page.waitForSelector('#d5HatchCodeEditor',{state:'visible',timeout:5000});
     await page.waitForSelector('#d5HatchBackdrop',{state:'visible',timeout:5000});
+    // Hashcod Command opens with the console and the file cards; the code blocks show with «Mostrar bloques».
+    assert(await page.evaluate(()=>document.activeElement?.closest?.('.hcc-command-row')!==null),'Hatch must start with the cursor in the Hashcod Command line');
+    await page.getByRole('button',{name:'Mostrar bloques',exact:true}).click();
+    await page.getByRole('combobox',{name:'Escribe un comando de Hashcod'}).focus();
     await waitFor(page,()=>{
       const editor=document.getElementById('d5HatchCodeEditor');
       if(!editor)return false;

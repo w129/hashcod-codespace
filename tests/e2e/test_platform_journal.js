@@ -55,9 +55,26 @@ const db = process.env.HASHCOD_STATE_DATABASE_URL || 'postgresql://hc@127.0.0.1:
     j = await journal();
     const raas = await page.evaluate(() => fetch('/api/platform-raas', { headers: { 'X-Requested-With': 'XMLHttpRequest' } }).then(r => r.json()));
     assert.equal(j.monthUsd, raas.totalUsd, 'el total de la bitácora cuadra con el cobro RaaS');
-    assert.equal(j.days[0].entries.find(e => e.kind === 'raas').usd, 0.67);
-    assert.equal(await block.locator('.v-journal__usd').first().textContent(), 'US$0.67');
+    assert.equal(j.days[0].entries.find(e => e.kind === 'raas').usd, 0.29, 'drawDB: precio de herramienta del navegador');
+    assert.equal(await block.locator('.v-journal__usd').first().textContent(), 'US$0.29');
     assert.equal(await block.getByText('Cadena íntegra').count(), 1);
+
+    // 2b) La barra de herramientas de la pantalla principal también cobra, cada una con su precio; un doble clic seguido cobra una
+    //     vez; Files (la base de la plataforma) no se cobra; una clave inventada no se acepta.
+    const sherlock = page.locator('#d5SherlockTrigger');
+    await sherlock.dblclick();
+    await block.getByText('Abrió Sherlock').waitFor({ timeout: 15000 });
+    await page.keyboard.press('Escape'); await page.waitForTimeout(400); await page.keyboard.press('Escape');
+    await page.locator('#d5FileVaultTrigger').click(); await page.waitForTimeout(800); await page.keyboard.press('Escape');
+    j = await journal();
+    const raasToday = j.days[0].entries.filter(e => e.kind === 'raas');
+    assert.deepEqual(raasToday.map(e => [e.label, e.usd]).sort(), [['Abrió Sherlock', 0.59], ['Abrió drawDB', 0.29]], 'Sherlock una vez a US$0.59, Files sin cobro');
+    const summary = await page.evaluate(() => fetch('/api/platform-raas', { headers: { 'X-Requested-With': 'XMLHttpRequest' } }).then(r => r.json()));
+    assert.equal(summary.pricing, 'per-tool');
+    assert.deepEqual(summary.items.map(i => [i.key, i.count, i.price, i.usd]).sort(), [['1-4', 1, 0.29, 0.29], ['m-sherlock', 1, 0.59, 0.59]]);
+    assert.equal(summary.totalUsd, 0.88); assert.equal(j.monthUsd, 0.88, 'la bitácora cuadra con el cobro');
+    const bogus = await page.evaluate(() => fetch('/api/platform-raas', { method: 'POST', headers: { 'X-Requested-With': 'XMLHttpRequest', 'Content-Type': 'application/json' }, body: JSON.stringify({ button: 'm-inventada' }) }).then(r => r.status));
+    assert.equal(bogus, 400, 'una herramienta que no está en el catálogo no se cobra');
 
     // 3) Solo lectura: ni modificar ni borrar por la API.
     for (const method of ['POST', 'PUT', 'DELETE']) {
@@ -74,6 +91,6 @@ const db = process.env.HASHCOD_STATE_DATABASE_URL || 'postgresql://hc@127.0.0.1:
     assert.equal((await journal()).verified, false);
     if (process.env.JOURNAL_SHOTS) { await block.scrollIntoViewIfNeeded(); await page.waitForTimeout(500); await block.screenshot({ path: path.join(process.env.JOURNAL_SHOTS, 'bitacora-alterada.png') }); }
     assert.deepEqual(errors, []);
-    console.log('Bitácora diaria: entrada del día una vez, clic real en el Toolbook anotado con su cobro y cuadrando con RaaS, solo lectura (405), cadena HMAC que detecta una alteración en PostgreSQL.');
+    console.log('Bitácora diaria: entrada del día una vez, clics reales en el Toolbook y en la barra principal anotados con el precio de cada herramienta (doble clic = un cobro, Files gratis) y cuadrando con RaaS, solo lectura (405), cadena HMAC que detecta una alteración en PostgreSQL.');
   } finally { await browser?.close(); app?.close(); fs.rmSync(tmp, { recursive: true, force: true }); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

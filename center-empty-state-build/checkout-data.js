@@ -33,10 +33,12 @@ export const SEPARATE_EXTRAS = [
 // Yearly is twelve months with the existing 20% annual discount. No separate fees apply.
 export const PLAN_PRICES = Object.freeze({ monthly: 20, yearly: 192 });
 
-// RaaS: pay per real Toolbook action instead of a fixed monthly/yearly price. US$0.67 per billable
-// click, counted server-side (platform-raas-lib.php) only when the click actually opened a tool —
-// mirrored here only for display; the real count always comes from the server.
+// RaaS: pago por uso en lugar de un precio fijo. Cada herramienta tiene su precio por apertura (de US$0.15 a US$1.49, según lo
+// que cuesta servirla: platform-raas-lib.php, raasCatalog), contado en el servidor solo cuando el clic abre la herramienta de
+// verdad. Aquí solo se muestra lo que dice el servidor (item.price); RAAS_RATE queda para resúmenes antiguos sin precio por línea.
 export const RAAS_RATE = 0.67;
+export const RAAS_RANGE = Object.freeze({ min: 0.15, max: 1.49 });
+const linePrice = (item, raas) => Number.isFinite(item.price) ? item.price : raas.rate;
 
 // Black Friday: −50 % en Hashcod Pro (mensual, anual y RaaS) desde ya hasta el final del Cyber Monday, lunes 30 de noviembre
 // de 2026 a las 23:59 en República Dominicana (UTC−4). Después desaparece sola. Los descuentos de socios se aplican sobre el
@@ -117,8 +119,8 @@ export function checkoutOrder({ yearly = false, raas = null, rd = true, cedula =
   const message = raas ? [
     'Hola, quiero pagar mi consumo de Hashcod RaaS (pago por uso).',
     `Mes: ${raas.month}`,
-    `Tarifa: ${formatUsd(raas.rate, 2)} por acción`,
-    ...raas.items.map(i => `${i.label}: ${i.count} × ${formatUsd(raas.rate, 2)} = ${formatUsd(i.usd, 2)}`),
+    'Tarifa: precio por herramienta',
+    ...raas.items.map(i => `${i.label}: ${i.count} × ${formatUsd(linePrice(i, raas), 2)} = ${formatUsd(i.usd, 2)}`),
     `Total de acciones: ${raas.totalClicks}`,
     ...promoLines,
     `Total: ${amount}`,

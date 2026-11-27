@@ -150,7 +150,7 @@ function AccountSection({ account }) {
     <dl className="ic-dl">{rows.map(([key, value]) => <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl>
     {account.raas && account.raas.items?.length > 0 && <div className="ic-card">
       <p className="ic-eyebrow">Consumo RaaS · {account.raas.month}</p>
-      <ul className="ic-list">{account.raas.items.map(item => <li key={item.key}><span>{item.label}</span><span>{item.count} × US${account.raas.rate.toFixed(2)}</span></li>)}</ul>
+      <ul className="ic-list">{account.raas.items.map(item => <li key={item.key}><span>{item.label}</span><span>{item.count} × US${Number(item.price ?? account.raas.rate ?? 0).toFixed(2)}</span></li>)}</ul>
       <p className="ic-total"><span>Total del mes</span><strong>US${account.raas.totalUsd.toFixed(2)}</strong></p>
     </div>}
     {account.plan === 'pro' && <p className="ic-muted">Como cuenta Pro puedes invitar a un amigo 5 días con el botón «Invitar» debajo del calendario.</p>}

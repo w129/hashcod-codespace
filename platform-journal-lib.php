@@ -7,8 +7,8 @@ declare(strict_types=1);
  * - Cada registro lleva el hash del anterior y su propio HMAC-SHA256 (clave HKDF del secreto del servidor): si alguien cambia,
  *   quita o intercala un registro en la base de datos, la cadena deja de cuadrar y la bitácora lo muestra («Cadena alterada»).
  * - Dueño: la cuenta con sesión («u:<uid>», la sigue en cualquier dispositivo) o, sin sesión, el navegador («v:<visitante>»).
- * - Tipos: «visit» (la entrada del día, una vez al día), «raas» (una herramienta del Toolbook abierta: US$0.67, el mismo cobro
- *   que platform-raas-lib.php) y «upload» (un archivo subido a Files).
+ * - Tipos: «visit» (la entrada del día, una vez al día), «raas» (una herramienta abierta, con su precio: el mismo cobro que
+ *   platform-raas-lib.php, raasCatalog) y «upload» (un archivo subido a Files).
  * Almacén: PostgreSQL compartido (shared-kv.php), con insertOnce para que un número de registro no se pueda reescribir; sin él,
  * un archivo JSONL por dueño con bloqueo.
  */

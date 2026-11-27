@@ -27,6 +27,8 @@ if ($bootstrapSyncPath === '/api/vpn-gate') vpnGateStatusApi();
 // Hashcod server installers (public; they only carry the platform address and a one-time pairing code).
 if (str_starts_with($bootstrapSyncPath, '/servidor/') || $bootstrapSyncPath === '/denunciar') { require_once __DIR__ . '/hashcod-nodes-install.php'; hnodesInstallServe($bootstrapSyncPath); }
 if (($vpnGateBlock = vpnGateBlocks($bootstrapSyncPath)) !== null) vpnGateRespond($vpnGateBlock, $bootstrapSyncPath);
+// QR de cuenta: la página que abre el escaneo (pública; pide iniciar sesión con el xu.dni para validar). account-qr-page.php
+if ($bootstrapSyncPath === '/validar') { require_once __DIR__ . '/account-qr-page.php'; accountQrPageServe(); }
 // The platform manual (PDF, public): opened from the «Manual» button and the end of the guided tour.
 if ($bootstrapSyncPath === '/manual.pdf') {
     $manualPdf = __DIR__ . '/assets/manual/manual-hashcod-codespace.pdf';
@@ -112,6 +114,13 @@ if ($bootstrapSyncPath === '/api/policy-consent') {
     // Acceptance precedes every other feature; it uses the non-interactive polling bucket.
     $_SERVER['REQUEST_URI'] = '/api/admin-device/status';
     require __DIR__ . '/policy-consent-api.php';
+    exit;
+}
+if ($bootstrapSyncPath === '/api/account-qr') {
+    // QR de cuenta: emitir (sesión), abrir el escaneo (sin sesión) y validar (sesión de la misma cuenta). Antes de cualquier período:
+    // el móvil que escanea puede no haber entrado nunca a la plataforma.
+    $_SERVER['REQUEST_URI'] = '/api/admin-device/status';
+    require __DIR__ . '/account-qr-api.php';
     exit;
 }
 if ($bootstrapSyncPath === '/api/platform-auth') {

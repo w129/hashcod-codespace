@@ -7,6 +7,7 @@ import { fetchRaasSummary } from './lib/platform-raas';
 import { fetchSubscriptionStatus } from './lib/platform-subscription';
 import './activity-graph.css';
 import InfoCenter, { INFO_SECTIONS, isInfoSection } from './InfoCenter';
+import AccountQrCard from './AccountQrCard';
 
 // Next to "Inicio": "Prueba" while the free trial month is active, "Suscripción" once Hashcod Pro is
 // paid, nothing otherwise (free mode with neither). Reads the same /api/platform-period the checkout
@@ -446,8 +447,27 @@ async function redeemInviteFromUrl() {
   }
 }
 
+// QR de cuenta debajo del panel del puntero: ese panel lo crea components/keyboard-mouse.js (otro script); se espera a que exista y
+// se añade al final, debajo del botón de Hashcod Cloud, así se mueve y se oculta con él.
+function mountAccountQr() {
+  const attach = () => {
+    const pad = document.getElementById('hashcodKeyMouse');
+    if (!pad) return false;
+    if (document.getElementById('hashcodAccountQrMount')) return true;
+    const host = document.createElement('div');
+    host.id = 'hashcodAccountQrMount';
+    pad.appendChild(host);
+    createRoot(host).render(<PanelBoundary><AccountQrCard /></PanelBoundary>);
+    return true;
+  };
+  if (attach()) return;
+  const wait = new MutationObserver(() => { if (attach()) wait.disconnect(); });
+  wait.observe(document.body, { childList: true });
+}
+
 function mountFirstScreenReactIslands() {
   mountBranchedMenu();
+  mountAccountQr();
   redeemInviteFromUrl();
 }
 

@@ -696,6 +696,7 @@ function CodePane({
   alternateView = null,
   showAlternate = false,
   onFilesAccepted,
+  hidden = false,
 }) {
   const textareaRef = useRef(null);
   const highlightRef = useRef(null);
@@ -780,7 +781,7 @@ function CodePane({
   };
 
   return (
-    <section className="hatch-code-pane" data-code-pane={paneKey}>
+    <section className="hatch-code-pane" data-code-pane={paneKey} hidden={hidden || undefined}>
       <div className="hatch-code-header">
         <div className="hatch-code-file">
           {icon}
@@ -927,10 +928,24 @@ function HatchCodeEditor({ open, onClose }) {
       css: { value: cssCode, set: setCssCode, original: DEFAULT_CSS_HATCH_CODE, inputId: 'd5CssHatchCodeInput' },
       python: { value: pythonCode, set: setPythonCode, original: DEFAULT_PYTHON_HATCH_CODE, inputId: 'd5PythonHatchCodeInput' },
     },
-    onApplied: language => {
+    onApplied: (language, task) => {
+      if (task?.batch) setAllBlocks(false);   // st-net: entorno de minired con solo sus bloques; con.dat y una copia restaurada no ocultan lo que ya se ve
       if (language === 'python') { pythonRunRef.current?.cancel(); pythonRunRef.current = null; setPythonRunning(false); setPythonTerminalOpen(false); setPythonOutput([]); }
     },
   });
+
+  // Bloques visibles: todos («Mostrar bloques») o solo los que recibieron código (con.dat / st-net / copia restaurada).
+  const [allBlocks, setAllBlocks] = useState(false);
+  useEffect(() => { if (!open) setAllBlocks(false); }, [open]);
+  const blocksShown = allBlocks || Boolean(codeImport.activeLanguages);
+  const blockVisible = id => allBlocks || Boolean(codeImport.activeLanguages?.includes(id));
+  const closeBlocks = () => { setAllBlocks(false); codeImport.closeBlocks(); };
+  const showBlocks = codeImport.showBlocks;
+  useEffect(() => {
+    const reveal = event => { const id = event.detail?.id; if (typeof id === 'string' && id.length <= 40) showBlocks([id]); };
+    window.addEventListener('hashcod:reveal-block', reveal);
+    return () => window.removeEventListener('hashcod:reveal-block', reveal);
+  }, [showBlocks]);
 
   const [runEntry, setRunEntry] = useState(() => getRunCommand());
   const [runToken, setRunToken] = useState(() => getRunToken());
@@ -1092,16 +1107,19 @@ function HatchCodeEditor({ open, onClose }) {
           </div>
 
           <TustTray />
-          <div id="d5HatchCodeGrid" className={`hatch-code-grid-scroll ${codeImport.activeLanguages ? 'hatch-code-grid--minired' : 'hatch-code-grid--files'}`}>
+          <div id="d5HatchCodeGrid" className={`hatch-code-grid-scroll ${blocksShown ? 'hatch-code-grid--minired' : 'hatch-code-grid--files'}`}>
             <HashcodCommandPane onNavigate={navigateCommand} onCodeImport={codeImport.importCode} onWorkspaceRestore={codeImport.restoreWorkspace} draftNotice={modernDrafts.ready ? modernDrafts.notice : 'Cargando borradores de lenguajes…'} />
-            {/* Sin bloques de código fijos: la consola y, debajo, una ficha de comando por archivo de Files. Los bloques solo se abren cuando
-                con.dat / st-net envían código a uno (o al restaurar un espacio de trabajo), y se cierran con «Cerrar bloques». */}
-            {codeImport.activeLanguages ? <div className="hcc-minired-workspace" role="status"><span><strong>{codeImport.activeLanguages.length > 1 ? 'Entorno de minired' : 'Bloque importado'}</strong> · {codeImport.activeLanguages.join(' · ')}<small>El código se preparó sin ejecutarse. El entrenamiento y la exportación ONNX se realizan en tu software local. Al cerrar, el código se conserva.</small></span><button type="button" onClick={codeImport.closeBlocks}>Cerrar bloques</button></div> : <FileCommandCards />}
-            {codeImport.activeLanguages?.includes('tsx') && <>
+            {/* Los bloques de código no se muestran al abrir: la consola y, debajo, una ficha de comando por archivo de Files. Siguen montados
+                (ocultos) para que sus borradores, la copia del espacio de trabajo y con.dat / st-net funcionen; se ven con «Mostrar bloques»
+                o al recibir código, y «Cerrar bloques» los vuelve a ocultar sin perder nada. */}
+            {blocksShown ? <div className="hcc-minired-workspace" role="status"><span><strong>{allBlocks ? 'Bloques de código' : codeImport.activeLanguages.length > 1 ? 'Entorno de minired' : 'Bloque importado'}</strong>{allBlocks ? ' · todos los lenguajes' : ` · ${codeImport.activeLanguages.join(' · ')}`}<small>{allBlocks ? 'Tus borradores se guardan aunque cierres los bloques.' : 'El código se preparó sin ejecutarse. El entrenamiento y la exportación ONNX se realizan en tu software local. Al cerrar, el código se conserva.'}</small></span><button type="button" onClick={closeBlocks}>Cerrar bloques</button></div>
+              : <><div className="hcc-blocks-bar"><span>Bloques de código<small>Tus borradores siguen guardados aunque no se vean.</small></span><button type="button" onClick={() => setAllBlocks(true)}>Mostrar bloques</button></div><FileCommandCards /></>}
+            <>
             <CodePane
               onFilesAccepted={onClose}
               key={`tsx-${codeImport.epochs.tsx || 0}`}
               paneKey="tsx"
+              hidden={!blockVisible('tsx')}
               inputId="d5HatchCodeInput"
               copyId="d5HatchCopy"
               filename="my-component.tsx"
@@ -1112,13 +1130,14 @@ function HatchCodeEditor({ open, onClose }) {
               tokenize={tokenizeTsx}
               inputLabel="Editable TSX code"
             />
-            </>}
+            </>
 
-            {codeImport.activeLanguages?.includes('javascript') && <>
+            <>
             <CodePane
               onFilesAccepted={onClose}
               key={`javascript-${codeImport.epochs.javascript || 0}`}
               paneKey="javascript"
+              hidden={!blockVisible('javascript')}
               inputId="d5JavaScriptHatchCodeInput"
               copyId="d5JavaScriptHatchCopy"
               filename="script.js"
@@ -1129,13 +1148,14 @@ function HatchCodeEditor({ open, onClose }) {
               tokenize={tokenizeJavaScript}
               inputLabel="Editable JavaScript code"
             />
-            </>}
+            </>
 
-            {codeImport.activeLanguages?.includes('css') && <>
+            <>
             <CodePane
               onFilesAccepted={onClose}
               key={`css-${codeImport.epochs.css || 0}`}
               paneKey="css"
+              hidden={!blockVisible('css')}
               inputId="d5CssHatchCodeInput"
               copyId="d5CssHatchCopy"
               filename="styles.css"
@@ -1159,13 +1179,14 @@ function HatchCodeEditor({ open, onClose }) {
                 </button>
               }
             />
-            </>}
+            </>
 
-            {codeImport.activeLanguages?.includes('java') && <>
+            <>
             <CodePane
               onFilesAccepted={onClose}
               key={`java-${codeImport.epochs.java || 0}`}
               paneKey="java"
+              hidden={!blockVisible('java')}
               inputId="d5JavaHatchCodeInput"
               copyId="d5JavaHatchCopy"
               filename="Main.java"
@@ -1176,13 +1197,14 @@ function HatchCodeEditor({ open, onClose }) {
               tokenize={tokenizeJava}
               inputLabel="Editable Java code"
             />
-            </>}
+            </>
 
-            {codeImport.activeLanguages?.includes('html') && <>
+            <>
             <CodePane
               onFilesAccepted={onClose}
               key={`html-${codeImport.epochs.html || 0}`}
               paneKey="html"
+              hidden={!blockVisible('html')}
               inputId="d5HtmlHatchCodeInput"
               copyId="d5HtmlHatchCopy"
               filename="index.html"
@@ -1197,13 +1219,14 @@ function HatchCodeEditor({ open, onClose }) {
               previewFrameId="d5HtmlHatchPreviewFrame"
               previewSource={htmlPreviewSource}
             />
-            </>}
+            </>
 
-            {codeImport.activeLanguages?.includes('python') && <>
+            <>
             <CodePane
               onFilesAccepted={onClose}
               key={`python-${codeImport.epochs.python || 0}`}
               paneKey="python"
+              hidden={!blockVisible('python')}
               inputId="d5PythonHatchCodeInput"
               copyId="d5PythonHatchCopy"
               filename="main.py"
@@ -1236,8 +1259,8 @@ function HatchCodeEditor({ open, onClose }) {
                 />
               }
             />
-            </>}
-            {codeImport.activeLanguages && <ExtraLanguageTablets onFilesAccepted={onClose} tablets={EXTRA_LANGUAGE_TABLETS} drafts={modernDrafts} epochs={codeImport.epochs} activeLanguages={codeImport.activeLanguages} />}
+            </>
+            <ExtraLanguageTablets onFilesAccepted={onClose} tablets={EXTRA_LANGUAGE_TABLETS} drafts={modernDrafts} epochs={codeImport.epochs} isVisible={blockVisible} />
           </div>
           {codeImport.confirmation && <ConDatConfirmation data={codeImport.confirmation} onConfirm={codeImport.confirm} onCancel={codeImport.cancel} />}
         </motion.div>

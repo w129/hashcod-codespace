@@ -46,13 +46,13 @@ async function main() {
     const input = page.getByRole('combobox', { name: 'Escribe un comando de Hashcod' });
     await input.waitFor();
     // Sin bloques fijos: al abrir solo están la consola y las fichas de archivo; un bloque se abre al recibir código.
-    assert.equal(await page.locator('.hatch-code-pane').count(), 0);
+    assert.equal(await page.locator('.hatch-code-pane:not([hidden])').count(), 0);
     await page.getByRole('heading', { name: 'Comandos de tus archivos' }).waitFor();
     const importCode = async code => { await input.fill(`con.dat {${code}}`); await input.press('Control+Enter'); };
     const js = '\nconst exact = "brace } {";\nwindow.__condatExecuted = true;\n';
     await importCode(js);
     await page.waitForFunction(code => document.querySelector('#d5JavaScriptHatchCodeInput').value === code, js);
-    assert.equal(await page.locator('[data-code-pane="tsx"]').count(), 0, 'solo se abre el bloque que recibió el código');
+    assert.equal(await page.locator('[data-code-pane="tsx"]:not([hidden])').count(), 0, 'solo se abre el bloque que recibió el código');
     assert.equal(await page.evaluate(() => window.__condatExecuted), undefined);
     const replacement = 'const replacement = true;';
     await importCode(replacement);
@@ -95,7 +95,7 @@ async function main() {
     assert.ok(await page.locator('.hcc-pane').evaluate(el => el.scrollWidth <= el.clientWidth));
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page.locator('#d5HatchClose').click(); await launch.click(); await input.waitFor();
-    assert.equal(await page.locator('.hatch-code-pane').count(), 0, 'al reabrir vuelven la consola y las fichas');
+    assert.equal(await page.locator('.hatch-code-pane:not([hidden])').count(), 0, 'al reabrir vuelven la consola y las fichas');
     assert.equal(await page.evaluate(() => localStorage.getItem('hashcod:hatch-javascript-code:v1')), replacement);
     await page.reload(); await launch.click(); await input.waitFor();
     assert.equal(await page.evaluate(() => localStorage.getItem('hashcod:hatch-javascript-code:v1')), replacement);

@@ -52,7 +52,7 @@ export default function WorkspaceArchiveControls({ onRestore, commandBusy }) {
   return <div className="hcc-archive" data-webmcp-control>
     <div><button type="button" onClick={download} disabled={busy || commandBusy}><Download size={13} aria-hidden="true" />Descargar copia</button><button type="button" onClick={() => fileInput.current?.click()} disabled={busy || commandBusy || typeof onRestore !== 'function'}><Upload size={13} aria-hidden="true" />Restaurar copia</button></div>
     <input ref={fileInput} type="file" accept=".json,application/json" aria-label="Archivo de copia del espacio de trabajo" hidden onChange={restore} />
-    <p>Se incluyen los bloques abiertos (los que recibieron código con con.dat o st-net). La descarga funciona sin conexión.</p>
+    <p>Se incluyen todos tus bloques de código, también los que no se están mostrando. La descarga funciona sin conexión.</p>
     {message && <p role="status">{message}</p>}
   </div>;
 }

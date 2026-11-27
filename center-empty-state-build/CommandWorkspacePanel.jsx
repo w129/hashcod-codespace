@@ -10,9 +10,13 @@ export default function CommandWorkspacePanel({ codeAccess, onCodeAccess, onRest
   const rows = describeWorkspace(panes), search = query.trim().toLocaleLowerCase();
   const filtered = rows.filter(row => `${row.id} ${row.label} ${row.filename}`.toLocaleLowerCase().includes(search));
   function focusBlock(id) {
-    const node = [...document.querySelectorAll('[data-code-pane]')].find(pane => pane.dataset.codePane === id);
-    node?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
-    node?.querySelector('textarea')?.focus({ preventScroll: true });
+    // Un bloque oculto se muestra primero (Hashcod Command no enseña los bloques al abrir) y se enfoca en el siguiente fotograma.
+    window.dispatchEvent(new CustomEvent('hashcod:reveal-block', { detail: { id } }));
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const node = [...document.querySelectorAll('[data-code-pane]')].find(pane => pane.dataset.codePane === id);
+      node?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+      node?.querySelector('textarea')?.focus({ preventScroll: true });
+    }));
   }
   return <details className="hcc-workspace">
     <summary><Blocks size={14} aria-hidden="true" />Espacio de trabajo<span>{rows.length} bloques · {rows.filter(row => row.modified).length} modificados</span></summary>

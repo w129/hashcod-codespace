@@ -357,6 +357,7 @@ THE SOFTWARE.
   in `info-center.css`) and `center-empty-state-build/CodeBlockCommand.jsx` (CodeBlockCommand, used by the file command cards).
   Same anatomy, states and sizes as the originals; Spanish labels; reduced motion respected.
 - The account QR card (`first-screen-branched-menu-build/AccountQrCard.jsx`) follows its TipJarQR / TipJarCompact layout.
+- The Files terminal pill (`center-empty-state-build/FilesTerminal.jsx`) follows its NpmBadge row and card layouts (npm icon path included).
 
 ## uqr (QR de cuenta)
 

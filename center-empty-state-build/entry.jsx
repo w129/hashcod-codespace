@@ -86,6 +86,7 @@ import { TustProvider } from './TustContext';
 import TustSelectButton from './TustSelectButton';
 import TustTray from './TustTray';
 import FileCommandCards from './FileCommandCards';
+import FilesTerminal from './FilesTerminal';
 import { publishFiles } from './file-command-store.js';
 import HatchShareDialog, { SparkleMark } from './HatchShareDialog';
 import { registerPane, unregisterPane } from './hatch-pane-registry';
@@ -2612,6 +2613,7 @@ function CenterWorkspaceEmptyState() {
       />
 
       <div className="hashcod-workspace-recommendation">
+        <FilesTerminal />   {/* tus archivos desde el cmd (npm), entre Files y «Ver planes de Hashcod Pro» */}
         <PlatformPeriod />
         <ToolbookPanel toolsActive={tools} />
         <RequestFlowchart />

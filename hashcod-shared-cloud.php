@@ -166,9 +166,10 @@ function hcsCallOnce(string $action, ?array $body): array {
         unset($body['accountPro']);
         if (str_starts_with($action, 'files.') || $action === 'state' || $action === 'state.read' || $action === 'tokenization.submit') {
             require_once __DIR__ . '/account-pro-lib.php';
-            $session = hashcodAuthSession();
+            // La cuenta: la de la sesión del navegador o, para el comando de terminal (hashcod-files-cli-api.php), la de su token.
+            $accountUid = $GLOBALS['hcsAccountUidOverride'] ?? (hashcodAuthSession()['uid'] ?? null);
             $secret = hashcodAuthAdminKey();
-            if ($session && $secret !== '' && !empty($body['token']) && ($until = accountProEnds($session['uid'])) !== null) {
+            if (is_string($accountUid) && $accountUid !== '' && $secret !== '' && !empty($body['token']) && ($until = accountProEnds($accountUid)) !== null) {
                 $expires = min($until, time() + 60);
                 $message = 'hashcod-pro-v1|' . $action . '|' . $body['token'] . '|' . $expires;
                 $body['accountPro'] = ['expires' => $expires, 'signature' => hash_hmac('sha256', $message, $secret)];
@@ -186,6 +187,7 @@ function hcsCallOnce(string $action, ?array $body): array {
     $error = curl_error($ch);
     curl_close($ch);
     if ($raw === false || $status < 200 || $status >= 600) {
+        if (!empty($GLOBALS['hcsThrowOnUnavailable'])) throw new RuntimeException('files_cloud_unavailable');   // el comando de terminal responde en su idioma
         hcsJson(['ok' => false, 'error' => $error !== '' ? 'Shared cloud is temporarily unavailable.' : 'Shared cloud is unavailable.'], 503);
     }
     return ['status' => $status, 'type' => $type, 'raw' => (string)$raw];
@@ -304,6 +306,14 @@ function hashcodSharedCloudHandle(): void {
     $forwardBody['token'] = $route === '/api/hashcod-builder-review' ? '' : (string)(platformPeriodData()['token'] ?? '');
     if ($action === 'state' && $method === 'GET') $action = 'state.read';
     $response = hcsCall((string)$action, $forwardBody);
+    if ($action === 'files.prepare' && $response['status'] === 200) {
+        // Comando de terminal de Files: el archivo queda vinculado a esta cuenta y a este período (hashcod-files-cli-lib.php).
+        try {
+            require_once __DIR__ . '/platform-auth-lib.php';
+            require_once __DIR__ . '/hashcod-files-cli-lib.php';
+            hfcliRecordUpload(hashcodAuthSession()['uid'] ?? null, (string)$forwardBody['token'], (string)($forwardBody['id'] ?? ''));
+        } catch (Throwable $e) { error_log('[files-cli] no se pudo vincular la subida: ' . get_class($e)); }
+    }
     if ($textKey !== null) hcsTextResponse($response, $textKey);
     hcsForwardResponse($response, $action === 'files.download');
 }

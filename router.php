@@ -116,6 +116,17 @@ if ($bootstrapSyncPath === '/api/policy-consent') {
     require __DIR__ . '/policy-consent-api.php';
     exit;
 }
+if ($bootstrapSyncPath === '/api/files-cli') {
+    // Comando de terminal de Files: el terminal llega sin cookies, con su token (Bearer); la web, con su sesión. hashcod-files-cli-api.php
+    $_SERVER['REQUEST_URI'] = '/api/admin-device/status';
+    require __DIR__ . '/hashcod-files-cli-api.php';
+    exit;
+}
+if ($bootstrapSyncPath === '/npm/hashcod-files.tgz' || $bootstrapSyncPath === '/npm/hashcod-files-1.0.0.tgz') {
+    // El paquete npm del comando, servido por la propia plataforma (npx -y https://<dominio>/npm/hashcod-files.tgz).
+    require_once __DIR__ . '/hashcod-files-cli-lib.php';
+    hfcliServeTarball();
+}
 if ($bootstrapSyncPath === '/api/account-qr') {
     // QR de cuenta: emitir (sesión), abrir el escaneo (sin sesión) y validar (sesión de la misma cuenta). Antes de cualquier período:
     // el móvil que escanea puede no haber entrado nunca a la plataforma.

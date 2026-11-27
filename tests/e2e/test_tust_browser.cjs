@@ -54,10 +54,13 @@ const php = process.env.PHP_BINARY || 'php';
   try{
     await page.goto(`http://127.0.0.1:${server.address().port}`);
     await page.getByRole('button',{name:'Hashcod Command',exact:true}).click();
+    // Sin bloques fijos: los bloques se abren al recibir código (st-net); Tust apila solo bloques abiertos.
+    const command=page.getByRole('combobox',{name:'Escribe un comando de Hashcod'});await command.waitFor();
+    assert.equal(await page.getByRole('button',{name:/^Apilar .+ en Tust$/}).count(),0);
+    await command.fill('st-net (\nexport default function Demo(){return <p>España 🚀</p>;}\n;\nconst std = @import("std");\npub fn main() void {}\n;\nconst secretUnselected = "never publish this block";\n;\npublic class Main { public static void main(String[] a) {} }\n)');
+    await command.press('Control+Enter');await page.getByText('Bloques de minired preparados',{exact:true}).waitFor();
     await page.waitForFunction(()=>document.querySelector('#hatch-modern-zig')?.disabled===false);
-    assert.equal(await page.getByRole('button',{name:/^Apilar .+ en Tust$/}).count(),58);
-    await page.getByRole('textbox',{name:'Editable TSX code',exact:true}).fill('export default function Demo(){return <p>España 🚀</p>;}');
-    await page.getByRole('textbox',{name:'Editable JavaScript code',exact:true}).fill('const secretUnselected = "never publish this block";');
+    assert.equal(await page.getByRole('button',{name:/^Apilar .+ en Tust$/}).count(),4);
     await page.getByRole('button',{name:'Apilar my-component.tsx en Tust',exact:true}).click();
     await page.getByRole('button',{name:'Apilar main.zig en Tust',exact:true}).click();
     await page.getByRole('button',{name:'Compartir pila',exact:true}).click();
@@ -112,9 +115,9 @@ const php = process.env.PHP_BINARY || 'php';
     await page.getByRole('button',{name:'Cerrar',exact:true}).click();
     await page.getByRole('button',{name:'Close Hatch editor',exact:true}).click();
     await page.getByRole('button',{name:'Hashcod Command',exact:true}).click();
-    await page.waitForFunction(()=>document.querySelector('#hatch-modern-zig')?.disabled===false);
+    await page.getByRole('combobox',{name:'Escribe un comando de Hashcod'}).waitFor();
     assert.equal(await page.getByRole('button',{name:'Compartir pila',exact:true}).isEnabled(),false,'Reopening starts an empty selection');
     assert.deepEqual(errors,[]);
-    console.log('PASS: 58 toggles, exact selection-only snapshot, UTF8, PHP viewer opens all, CSP/no JS, mobile, reduced motion.');
+    console.log('PASS: toggles on open blocks, exact selection-only snapshot, UTF8, PHP viewer opens all, CSP/no JS, mobile, reduced motion.');
   }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
 })().catch(error=>{console.error(error);process.exitCode=1;});

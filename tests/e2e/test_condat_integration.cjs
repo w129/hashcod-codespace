@@ -45,12 +45,14 @@ async function main() {
     await launch.click();
     const input = page.getByRole('combobox', { name: 'Escribe un comando de Hashcod' });
     await input.waitFor();
-    const initialTsx = await page.locator('#d5HatchCodeInput').inputValue();
+    // Sin bloques fijos: al abrir solo están la consola y las fichas de archivo; un bloque se abre al recibir código.
+    assert.equal(await page.locator('.hatch-code-pane').count(), 0);
+    await page.getByRole('heading', { name: 'Comandos de tus archivos' }).waitFor();
     const importCode = async code => { await input.fill(`con.dat {${code}}`); await input.press('Control+Enter'); };
     const js = '\nconst exact = "brace } {";\nwindow.__condatExecuted = true;\n';
     await importCode(js);
     await page.waitForFunction(code => document.querySelector('#d5JavaScriptHatchCodeInput').value === code, js);
-    assert.equal(await page.locator('#d5HatchCodeInput').inputValue(), initialTsx);
+    assert.equal(await page.locator('[data-code-pane="tsx"]').count(), 0, 'solo se abre el bloque que recibió el código');
     assert.equal(await page.evaluate(() => window.__condatExecuted), undefined);
     const replacement = 'const replacement = true;';
     await importCode(replacement);
@@ -62,8 +64,6 @@ async function main() {
     await importCode(replacement); await dialog.waitFor();
     await page.getByRole('button', { name: 'Reemplazar código', exact: true }).click();
     await page.waitForFunction(code => document.querySelector('#d5JavaScriptHatchCodeInput').value === code, replacement);
-    await page.locator('#d5HtmlHatchPreview').click();
-    await page.locator('#d5HtmlHatchPreviewFrame').waitFor();
     const html = '<!doctype html><html><body><script>parent.postMessage("condat-executed", "*")</script></body></html>';
     await page.evaluate(() => { window.__importMessages = []; addEventListener('message', e => window.__importMessages.push(e.data)); });
     await importCode(html);
@@ -74,9 +74,8 @@ async function main() {
     await page.locator('#d5HtmlHatchPreview').click();
     await page.locator('#d5HtmlHatchPreviewFrame').waitFor();
     const css = 'body { color: rebeccapurple; }'; await importCode(css);
-    await page.locator('#d5HtmlHatchCodeInput').waitFor();
-    assert.equal(await page.locator('#d5CssHatchCodeInput').inputValue(), css);
-    assert.equal(await page.locator('#d5HtmlHatchCodeInput').inputValue(), html);
+    await page.waitForFunction(code => document.querySelector('#d5CssHatchCodeInput')?.value === code, css);
+    assert.equal(await page.evaluate(() => localStorage.getItem('hashcod:hatch-html-code:v1')), html);
     const cases = [
       ['#d5PythonHatchCodeInput', '\ndef greet(name):\n    return "Hola " + name\n'],
       ['#d5JavaHatchCodeInput', 'public class Main { public static void main(String[] args) { System.out.println("Hola"); } }'],
@@ -96,9 +95,10 @@ async function main() {
     assert.ok(await page.locator('.hcc-pane').evaluate(el => el.scrollWidth <= el.clientWidth));
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page.locator('#d5HatchClose').click(); await launch.click(); await input.waitFor();
-    assert.equal(await page.locator('#d5JavaScriptHatchCodeInput').inputValue(), replacement);
+    assert.equal(await page.locator('.hatch-code-pane').count(), 0, 'al reabrir vuelven la consola y las fichas');
+    assert.equal(await page.evaluate(() => localStorage.getItem('hashcod:hatch-javascript-code:v1')), replacement);
     await page.reload(); await launch.click(); await input.waitFor();
-    assert.equal(await page.locator('#d5JavaScriptHatchCodeInput').inputValue(), replacement);
+    assert.equal(await page.evaluate(() => localStorage.getItem('hashcod:hatch-javascript-code:v1')), replacement);
     assert.equal(mutations, 0); assert.deepEqual(errors, []);
     console.log('con.dat whole-bundle integration passed: six real editors, exact source, overwrite cancel/confirm, preview reset for HTML/CSS, ambiguity, persistence/reload, no execution/API writes, mobile.');
   } finally { await browser.close(); await new Promise(resolve => server.close(resolve)); }

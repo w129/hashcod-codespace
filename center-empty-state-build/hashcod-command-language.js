@@ -8,6 +8,7 @@ export const COMMANDS = Object.freeze([
   ['status', 'hashcod estado minired', 'Consulta el modelo activo en tu fábrica.'],
   ['predict', 'hashcod predecir rol con ["python", "docker"]', 'Consulta el rol recomendado por tu modelo ONNX.'],
   ['search', 'hashcod buscar markdown "consulta"', 'Busca documentos de tu cuenta en este navegador.'],
+  ['view', 'hashcod ver "archivo"', 'Muestra como texto un archivo de Files, sin descargarlo. Pide su código de acceso.'],
   ['import', 'con.dat { código }', 'Detecta el lenguaje y envía el código a su editor, sin ejecutarlo.'],
   ['stnet', 'st-net ( código\n;\notro código )', 'Prepara los bloques de código de una minired sin ejecutarlos.'],
   ['blocks', 'hashcod bloques', 'Lista los bloques abiertos y sus destinos de importación.'],
@@ -26,7 +27,7 @@ export const TOOL_TARGETS = Object.freeze([
   ['servidores', 'Mis servidores', 'nodes', '5-3'],
   ['fabrica', 'Fábrica de miniredes', 'factory', null], ['markdown', 'Biblioteca Markdown', 'markdown', null],
 ].map(([id, label, name, slot]) => Object.freeze({ id, label, event: `hashcod:${name}-open`, slot })));
-export const COMMAND_EXAMPLES = Object.freeze(['hashcod ayuda', 'hashcod abrir "fabrica"', 'hashcod estado minired', 'hashcod predecir rol con ["python", "docker"]', 'hashcod buscar markdown "infraestructura"', 'con.dat { const saludo = "Hola"; }', 'st-net (\nimport numpy as np\n\ndef red(x):\n    return np.maximum(x, 0)\n;\nconst skills = ["python", "docker"];\n)', 'hashcod bloques', 'hashcod diagnostico']);
+export const COMMAND_EXAMPLES = Object.freeze(['hashcod ayuda', 'hashcod abrir "fabrica"', 'hashcod estado minired', 'hashcod predecir rol con ["python", "docker"]', 'hashcod buscar markdown "infraestructura"', 'hashcod ver "informe.pdf"', 'con.dat { const saludo = "Hola"; }', 'st-net (\nimport numpy as np\n\ndef red(x):\n    return np.maximum(x, 0)\n;\nconst skills = ["python", "docker"];\n)', 'hashcod bloques', 'hashcod diagnostico']);
 const normal = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function fail(message) { throw new Error(message); }
 function text(value, limit, label) {
@@ -87,16 +88,25 @@ export function parseHashcodCommand(input) {
     if (!Array.isArray(values) || !values.length || values.length > 64) fail('Introduce entre 1 y 64 skills.');
     return make('predict', { skills: Object.freeze([...new Set(values.map(value => text(value, 160, 'Skill')))]) });
   }
+  if (words('hashcod', 'ver') && tokens.length === 3 && tokens[2].kind === 'text') {
+    const name = text(tokens[2].value, 255, 'Archivo');
+    if (/[\\/]/.test(name)) fail('Escribe solo el nombre del archivo, tal como aparece en Files.');
+    return make('view', { name });
+  }
   if (words('hashcod', 'buscar', 'markdown') && tokens.length === 4 && tokens[3].kind === 'text') return make('search', { query: text(tokens[3].value, 500, 'Búsqueda') });
   fail('Sintaxis no válida. Escribe hashcod ayuda o elige un ejemplo.');
 }
-export function completeHashcodCommand(input) {
+export function completeHashcodCommand(input, fileNames = []) {
   if (typeof input !== 'string' || input.length > 2048 || /[\r\n\u0000]/.test(input)) return [];
   const prefix = normal(input.trimStart());
   if (/^(?:con\.dat\s*\{|st-net\s*\()/.test(prefix)) return [];
   if (prefix.startsWith('hashcod abrir')) {
     const tail = prefix.slice(13).trim().replace(/^"/, '').replace(/"$/, '');
     return TOOL_TARGETS.filter(tool => normal(tool.id).startsWith(tail) || normal(tool.label).startsWith(tail)).map(tool => ({ label: `hashcod abrir "${tool.id}"`, value: `hashcod abrir "${tool.id}"`, description: `Abrir ${tool.label}` }));
+  }
+  if (prefix.startsWith('hashcod ver')) {
+    const tail = prefix.slice(11).trim().replace(/^"/, '').replace(/"$/, '');
+    return [...new Set(fileNames)].filter(name => normal(name).startsWith(tail)).slice(0, 20).map(name => ({ label: `hashcod ver ${JSON.stringify(name)}`, value: `hashcod ver ${JSON.stringify(name)}`, description: 'Ver este archivo en la consola' }));
   }
   return COMMANDS.map((item, i) => ({ label: item.syntax, value: COMMAND_EXAMPLES[i], description: item.description })).filter(item => normal(item.value).startsWith(prefix));
 }

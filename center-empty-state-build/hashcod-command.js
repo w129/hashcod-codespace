@@ -2,6 +2,7 @@ import { parseHashcodCommand, COMMANDS, TOOL_TARGETS } from './hashcod-command-l
 import { openMarkdownStore } from './markdown-store.js';
 import { getPanes } from './hatch-pane-registry.js';
 import { describeWorkspace } from './command-workspace-data.js';
+import { findFile } from './file-command-store.js';
 export { parseHashcodCommand, completeHashcodCommand, COMMANDS, COMMAND_EXAMPLES, commandNavigationTarget, MAX_COMMAND_SOURCE_LENGTH } from './hashcod-command-language.js';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const LIMIT = 160 * 1024;
@@ -60,6 +61,56 @@ async function verifyOwner(owner, signal) {
   if (await readHashcodCommandOwner({ signal }) !== owner) throw Object.assign(new Error('La cuenta cambió. Vuelve a ejecutar el comando con tu sesión actual.'), { code: 'ACCOUNT_CHANGED' });
   abort(signal);
 }
+const FILE_TEXT_MAX_UPLOAD = 20 * 1024 * 1024, FILE_TEXT_MAX_RESPONSE = 6 * 1024 * 1024;
+// «hashcod ver»: el archivo ya abierto con su código va a /api/hashcod-file-text, que lo convierte a Markdown y no guarda nada.
+async function fileToText(name, blob, signal) {
+  abort(signal); const controller = new AbortController(); const stop = () => controller.abort();
+  signal?.addEventListener('abort', stop, { once: true });
+  let timedOut = false; const timer = setTimeout(() => { timedOut = true; controller.abort(); }, 45000);
+  try {
+    const response = await fetch('/api/hashcod-file-text', { method: 'POST', credentials: 'same-origin', cache: 'no-store', signal: controller.signal, body: blob,
+      headers: { 'X-Requested-With': 'XMLHttpRequest', 'Content-Type': 'application/octet-stream', 'X-Hashcod-File-Name': encodeURIComponent(name) } });
+    if (!/^application\/json(?:\s*;|$)/i.test(response.headers.get('content-type') || '') || Number(response.headers.get('content-length') || 0) > FILE_TEXT_MAX_RESPONSE) {
+      await response.body?.cancel(); throw new Error(response.ok ? 'El conversor devolvió una respuesta no válida.' : 'El conversor no está disponible. Inténtalo de nuevo.');
+    }
+    const raw = await response.text(); abort(signal);
+    if (raw.length > FILE_TEXT_MAX_RESPONSE) throw new Error('La respuesta supera el límite permitido.');
+    let data; try { data = JSON.parse(raw); } catch { throw new Error('El conversor devolvió una respuesta no válida.'); }
+    if (response.status === 401) throw Object.assign(new Error('Inicia sesión para ver tus archivos.'), { code: 'SESSION' });
+    if (!response.ok || data?.ok !== true) throw Object.assign(new Error(bounded(data?.error, 300) && data.error.trim() ? data.error : 'No se pudo convertir el archivo.'), { review: fileReview(data?.review) });
+    if (typeof data.markdown !== 'string') throw new Error('El conversor devolvió una respuesta no válida.');
+    return data;
+  } catch (error) {
+    abort(signal);
+    if (timedOut) throw new Error('La conversión tardó demasiado. Inténtalo de nuevo.');
+    if (error instanceof TypeError) throw new Error('No se pudo enviar el archivo al conversor. Comprueba tu conexión.');
+    throw error;
+  } finally { clearTimeout(timer); signal?.removeEventListener('abort', stop); }
+}
+// La revisión del servidor (opencriptg-web/internal/filereview, derivado de LazaScope): huella SHA-256, nombre frente a contenido
+// y, en los scripts, qué hacen sus órdenes. Solo se aceptan campos acotados.
+function fileReview(value) {
+  if (!value || typeof value !== 'object' || !/^[0-9a-f]{64}$/.test(value.sha256 || '')) return null;
+  const list = items => Array.isArray(items) ? items.filter(item => bounded(item, 300)).slice(0, 20) : [];
+  const notes = list(value.notes), signs = list(value.signs);
+  return Object.freeze({ sha256: value.sha256, kind: bounded(value.kind, 60) ? value.kind : '', script: value.script === true, notes, signs, notable: notes.length + signs.length > 0 });
+}
+async function viewFile(name, signal) {
+  const file = findFile(name);
+  if (!file) throw new Error(`No hay ningún archivo «${name}» en Files. Súbelo o copia el comando desde su ficha.`);
+  const vault = typeof window !== 'undefined' ? window.HashcodFileVaultTotp : null;
+  if (typeof vault?.preview !== 'function') throw new Error('Files aún no está listo. Recarga la plataforma y vuelve a intentarlo.');
+  const blob = await vault.preview(file); abort(signal);
+  if (!blob) return { title: 'Vista cancelada', lines: ['No se verificó el código del archivo: no se abrió nada.'], cancelled: true };
+  if (!(blob instanceof Blob)) throw new Error('No se pudo abrir el archivo.');
+  if (blob.size > FILE_TEXT_MAX_UPLOAD) throw new Error('El archivo supera 20 MB: descárgalo desde Files para abrirlo.');
+  let data;
+  try { data = await fileToText(file.name, blob, signal); }
+  catch (error) { if (!error.review) throw error; return { title: `${file.name}: no se muestra como texto`, lines: [error.message], review: error.review }; }
+  const warnings = Array.isArray(data.warnings) ? data.warnings.filter(item => bounded(item, 300)).slice(0, 5) : [];
+  return { title: file.name, lines: [], viewer: Object.freeze({ name: file.name, format: bounded(data.format, 80) ? data.format : '', size: blob.size, uploadedAt: file.uploadedAt || null,
+    words: Number.isSafeInteger(data.words) ? data.words : 0, pages: Number.isSafeInteger(data.pages) ? data.pages : 0, truncated: data.truncated === true, warnings, text: data.markdown, review: fileReview(data.review) }) };
+}
 export async function executeHashcodCommand(input, { signal, language, languages } = {}) {
   abort(signal);
   // An AI-generated AST is untrusted. Only reparsed source selects a fixed operation.
@@ -84,6 +135,7 @@ export async function executeHashcodCommand(input, { signal, language, languages
     const target = command.args.candidates.find(item => item.id === selected);
     return { title: `Código para ${target.label}`, lines: ['Se enviará al bloque de código correspondiente.'], editorImport: { language: selected, code: command.args.code } };
   }
+  if (command.id === 'view') return viewFile(command.args.name, signal);
   if (command.id === 'help') return { title: 'Comandos de Hashcod', lines: [...COMMANDS.map(item => `${item.syntax} — ${item.description}`), `Herramientas: ${TOOL_TARGETS.map(tool => tool.id).join(', ')}.`, 'Crear redes, asignar roles y ejecutar flujos no son comandos disponibles todavía.'] };
   if (command.id === 'open') {
     const tool = TOOL_TARGETS.find(item => item.id === command.args.target);

@@ -335,3 +335,17 @@ THE SOFTWARE.
 - Source: https://github.com/lobehub/lobe-icons, npm `@lobehub/icons-static-svg` 1.106.0. License: MIT, Copyright (c) LobeHub.
 - Monochrome icons copied unmodified to `assets/intro/ai/` (see `assets/intro/ai/NOTICE.md`, with the license text). The names and
   logos are trademarks of their owners and are shown only to name those AI services; this use does not imply endorsement.
+
+## LazaScope (Hashcod Command › `hashcod ver`: revisión del archivo)
+
+- Source: https://github.com/kimineechan/LazaScope (v1.0.1). License: MIT, Copyright (c) 2026 LazaScope contributors.
+- `opencriptg-web/internal/filereview/` is derived from its `internal/scripts` (the script signs, the clean-up of words split
+  with `^` and `` ` ``, reading UTF-16 text) and from the SHA-256 fingerprint of `internal/files`, translated to Spanish and
+  extended (Linux scripts, a program hidden under a document's name). The license text is in
+  `opencriptg-web/internal/filereview/LICENSE-LazaScope`. The Windows program itself (WMI, registry, services) is not included.
+
+## superfile (Hashcod Command › visor de `hashcod ver`: solo diseño)
+
+- Source: https://github.com/yorukot/superfile. License: MIT, Copyright (c) 2024 - Yorukot.
+- No code is copied: `center-empty-state-build/FileTextViewer.jsx` and `file-command.css` take the layout of its preview and
+  metadata panels (rounded borders with the title set into the border, dimmed line numbers, a key/value metadata list).

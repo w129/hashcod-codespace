@@ -17,46 +17,43 @@ let owner=A,authDelay=0,authFail=false,authCalls=0,writes=0;
  const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox','--disable-dev-shm-usage']});const page=await browser.newPage({viewport:{width:1440,height:1000},acceptDownloads:true}),errors=[];page.on('pageerror',e=>errors.push(e.message));
  const input=page.getByRole('combobox',{name:'Escribe un comando de Hashcod'}),file=page.getByLabel('Archivo de copia del espacio de trabajo');
  const upload=async data=>file.setInputFiles({name:'workspace.json',mimeType:'application/json',buffer:Buffer.isBuffer(data)?data:Buffer.from(JSON.stringify(data))});
- const open=async()=>{await page.getByRole('button',{name:'Hashcod Command',exact:true}).click();await page.waitForFunction(()=>document.querySelector('#hatch-modern-zig')?.disabled===false);await page.locator('.hcc-workspace > summary').click();};
+ const open=async()=>{await page.getByRole('button',{name:'Hashcod Command',exact:true}).click();await input.waitFor();await page.locator('.hcc-workspace > summary').click();};
  const download=async()=>{const wait=page.waitForEvent('download');await page.getByRole('button',{name:'Descargar copia',exact:true}).click();const result=await wait,stream=await result.createReadStream(),parts=[];for await(const part of stream)parts.push(part);return JSON.parse(Buffer.concat(parts).toString());};
  const confirm=()=>page.getByRole('button',{name:'Restaurar copia',exact:true}).last();
  const close=()=>page.locator('#d5HatchClose').click();
+ const importCode=async code=>{await input.fill(`con.dat {${code}}`);await input.press('Control+Enter');};
+ const js=()=>page.locator('#d5JavaScriptHatchCodeInput');
  try{
+  // Hashcod Command ya no muestra bloques fijos: la copia contiene los bloques abiertos (los que recibieron código con con.dat / st-net).
   await page.goto(`http://127.0.0.1:${server.address().port}`);await open();
-  await page.locator('#d5JavaScriptHatchCodeInput').fill('const exact = "ñ🚀";\n');
-  await page.locator('[data-code-pane="rust"] textarea').fill('fn main() { println!("backup"); }\n');
-  await page.locator('#hatch-modern-zig').fill('pub fn main() void {}');
-  const archive=await download();assert.equal(archive.blocks.length,58);assert(!JSON.stringify(archive).includes(A));assert(!Object.hasOwn(archive,'codeAccess'));
-  const saved=id=>archive.blocks.find(x=>x.id===id).code;
-  await page.locator('[data-code-pane="rust"] textarea').fill('fn main() {}');await page.locator('#d5JavaScriptHatchCodeInput').fill('const newer = 2;');
+  assert.equal(await page.locator('.hatch-code-pane').count(),0,'Sin bloques fijos al abrir');
+  const exact='const exact = "ñ🚀";\n';await importCode(exact);await page.waitForFunction(c=>document.querySelector('#d5JavaScriptHatchCodeInput')?.value===c,exact);
+  const archive=await download();assert.equal(archive.blocks.length,1);assert.equal(archive.blocks[0].id,'javascript');assert(!JSON.stringify(archive).includes(A));assert(!Object.hasOwn(archive,'codeAccess'));
+  await js().fill('const newer = 2;');
   await upload(archive);await page.getByRole('alertdialog').waitFor();
   const protectedView=await page.evaluate(()=>window.HashcodWebMCP.execute('hashcod_get_view',{}));assert(!JSON.stringify(protectedView).includes('const exact'));assert(!protectedView.controls.some(x=>x.label==='Restaurar copia'));assert.equal(await page.locator('[data-command-archive-confirmation] pre[data-webmcp-private]').count(),1);
-  await page.getByRole('button',{name:'Conservar borrador',exact:true}).click();assert.equal(await page.locator('[data-code-pane="rust"] textarea').inputValue(),'fn main() {}');
+  await page.getByRole('button',{name:'Conservar borrador',exact:true}).click();assert.equal(await js().inputValue(),'const newer = 2;');
   await upload(archive);await page.getByRole('alertdialog').waitFor();await confirm().click();await page.getByRole('alertdialog').waitFor({state:'detached'});
-  assert.equal(await page.locator('[data-code-pane="rust"] textarea').inputValue(),saved('rust'),'Legacy state survives restore epoch');assert.equal(await page.locator('#d5JavaScriptHatchCodeInput').inputValue(),saved('javascript'));assert.equal(await page.locator('#hatch-modern-zig').inputValue(),saved('zig'));
-  // Empty source is intentional and is retained exactly after explicit confirmation.
-  const empty={...archive,blocks:[{id:'rust',filename:'main.rs',code:''}]};await upload(empty);await page.getByRole('alertdialog').waitFor();await confirm().click();await page.getByRole('alertdialog').waitFor({state:'detached'});assert.equal(await page.locator('[data-code-pane="rust"] textarea').inputValue(),'');
-  // Restoring CSS resets an existing HTML preview instead of executing/restyling it.
-  await page.locator('#d5HtmlHatchPreview').click();await page.waitForFunction(()=>!!document.querySelector('#d5HtmlHatchPreviewFrame'));
-  const css={...archive,blocks:[{id:'css',filename:'styles.css',code:'body { color: red; }'}]};await upload(css);await page.getByRole('alertdialog').waitFor();await confirm().click();await page.getByRole('alertdialog').waitFor({state:'detached'});assert.equal(await page.locator('#d5HtmlHatchPreviewFrame').count(),0);
+  await page.waitForFunction(c=>document.querySelector('#d5JavaScriptHatchCodeInput')?.value===c,exact);
   // A changed draft during confirmation invalidates the entire restore.
-  await upload(archive);await page.getByRole('alertdialog').waitFor();await page.locator('[data-code-pane="rust"] textarea').evaluate(node=>{Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(node,'changed while confirming');node.dispatchEvent(new Event('input',{bubbles:true}));});await confirm().click();await page.getByRole('alertdialog').waitFor({state:'detached'});await page.getByText('Un bloque cambió mientras confirmabas. Vuelve a importar el código.',{exact:true}).waitFor();assert.equal(await page.locator('[data-code-pane="rust"] textarea').inputValue(),'changed while confirming');
+  await js().fill('const newer = 3;');await upload(archive);await page.getByRole('alertdialog').waitFor();await js().evaluate(node=>{Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(node,'changed while confirming');node.dispatchEvent(new Event('input',{bubbles:true}));});await confirm().click();await page.getByRole('alertdialog').waitFor({state:'detached'});await page.getByText('Un bloque cambió mientras confirmabas. Vuelve a importar el código.',{exact:true}).waitFor();assert.equal(await js().inputValue(),'changed while confirming');
   // Session change at confirm and cancellation during async verification never apply.
-  await upload(archive);await page.getByRole('alertdialog').waitFor();owner=B;await confirm().click();await page.getByRole('alertdialog').waitFor({state:'detached'});assert.equal(await page.locator('[data-code-pane="rust"] textarea').inputValue(),'changed while confirming');owner=A;
-  await upload(archive);await page.getByRole('alertdialog').waitFor();authDelay=400;await confirm().click();await page.keyboard.press('Tab');assert.equal(await page.getByRole('button',{name:'Conservar borrador',exact:true}).evaluate(node=>document.activeElement===node),true);await page.getByRole('button',{name:'Conservar borrador',exact:true}).click();await page.waitForTimeout(600);authDelay=0;assert.equal(await page.locator('[data-code-pane="rust"] textarea').inputValue(),'changed while confirming');
+  await upload(archive);await page.getByRole('alertdialog').waitFor();owner=B;await confirm().click();await page.getByRole('alertdialog').waitFor({state:'detached'});assert.equal(await js().inputValue(),'changed while confirming');owner=A;
+  await upload(archive);await page.getByRole('alertdialog').waitFor();authDelay=400;await confirm().click();await page.keyboard.press('Tab');assert.equal(await page.getByRole('button',{name:'Conservar borrador',exact:true}).evaluate(node=>document.activeElement===node),true);await page.getByRole('button',{name:'Conservar borrador',exact:true}).click();await page.waitForTimeout(600);authDelay=0;assert.equal(await js().inputValue(),'changed while confirming');
   await upload(Buffer.from([0xff,0xfe,0xfd]));await page.getByText('La copia debe ser un archivo JSON con texto UTF-8 válido.',{exact:true}).waitFor();
   await upload({...archive,blocks:[{id:'rust',filename:'../secret',code:'abc'}]});await page.getByText('Hay bloques desconocidos, duplicados o con datos no válidos.',{exact:true}).waitFor();
   await file.setInputFiles({name:'large.json',mimeType:'application/json',buffer:Buffer.alloc(8*1024*1024+1)});await page.getByText('El archivo de copia admite hasta 8 MiB.',{exact:true}).waitFor();
+  // A legacy block that is not open is refused as a whole, without partial writes.
+  await upload({...archive,blocks:[...archive.blocks,{id:'rust',filename:'main.rs',code:'fn main() {}'}]});await page.getByText('Ese bloque no está abierto: envía código a su lenguaje con con.dat y vuelve a restaurar la copia.',{exact:true}).waitFor();assert.equal(await js().inputValue(),'changed while confirming');
   // File and download controls do not bypass the AI source-reading grant.
   const view=await page.evaluate(()=>window.HashcodWebMCP.execute('hashcod_get_view',{}));assert(!view.controls.some(x=>/Descargar copia|Archivo de copia|Restaurar copia/.test(x.label)));
-  // A filtered minired exports only its mounted panes; a full restore fails without partial writes.
-  await input.fill('st-net (const batch = true;)');await input.press('Control+Enter');await page.getByRole('alertdialog').waitFor();await page.getByRole('button',{name:'Reemplazar código',exact:true}).click();await page.waitForFunction(()=>document.querySelectorAll('.hatch-code-pane').length===1);
-  await upload(archive);await page.getByText('Muestra todos los bloques y espera a que terminen de cargar antes de restaurar.',{exact:true}).waitFor();assert.equal(await page.locator('#d5JavaScriptHatchCodeInput').inputValue(),'const batch = true;');
-  const partial=await download();assert.equal(partial.blocks.length,1);await page.getByRole('button',{name:'Mostrar todos los bloques',exact:true}).click();assert.equal(await page.locator('[data-code-pane="rust"] textarea').inputValue(),'changed while confirming','Filtering preserves legacy drafts');
-  await page.locator('[data-code-pane="rust"] textarea').fill('');await input.fill('st-net (const batch = true;)');await input.press('Control+Enter');await page.waitForFunction(()=>document.querySelectorAll('.hatch-code-pane').length===1);await page.getByRole('button',{name:'Mostrar todos los bloques',exact:true}).click();assert.equal(await page.locator('[data-code-pane="rust"] textarea').inputValue(),'','Filtering also preserves intentionally empty drafts');
-  await close();await open();authFail=true;const offline=await download();assert.equal(offline.blocks.length,58,'Human download remains available offline');authFail=false;
+  // «Cerrar bloques» returns to the console and the file cards; the code stays saved.
+  await page.getByRole('button',{name:'Cerrar bloques',exact:true}).click();assert.equal(await page.locator('.hatch-code-pane').count(),0);await page.getByRole('heading',{name:'Comandos de tus archivos'}).waitFor();
+  assert.equal(await page.evaluate(()=>localStorage.getItem('hashcod:hatch-javascript-code:v1')),'changed while confirming');
+  await importCode('const batch = true;');await page.getByRole('alertdialog').waitFor();await page.getByRole('button',{name:'Reemplazar código',exact:true}).click();await page.waitForFunction(()=>document.querySelector('#d5JavaScriptHatchCodeInput')?.value==='const batch = true;');
+  await close();await open();authFail=true;await importCode('const offline = true;');await page.getByRole('alertdialog').waitFor();await page.getByRole('button',{name:'Reemplazar código',exact:true}).click();await page.waitForFunction(()=>document.querySelector('#d5JavaScriptHatchCodeInput')?.value==='const offline = true;');const offline=await download();assert.equal(offline.blocks.length,1,'Human download remains available offline');authFail=false;
   await upload(archive);await page.getByRole('alertdialog').waitFor();await close();await open();assert.equal(await page.getByRole('alertdialog').count(),0,'Closing cancels restore');
   await page.setViewportSize({width:390,height:844});assert(await page.locator('.hcc-pane').evaluate(el=>el.scrollWidth<=el.clientWidth));
-  assert.equal(writes,0);assert.deepEqual(errors,[]);console.log('PASS archive full bundle: 58-block download/restore, legacy state, empty source, preview reset, cancel/stale/session races, UTF-8/size/path rejection, AI privacy, filtered view and offline download.');
+  assert.equal(writes,0);assert.deepEqual(errors,[]);console.log('PASS archive full bundle: open-block download/restore, cancel/stale/session races, UTF-8/size/path rejection, closed legacy block refused, AI privacy, close blocks and offline download.');
  }finally{await browser.close();await new Promise(r=>server.close(r));}
 })().catch(error=>{console.error(error);process.exitCode=1;});

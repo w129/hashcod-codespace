@@ -47,16 +47,15 @@ async function main() {
     const input = page.getByRole('combobox', { name: 'Escribe un comando de Hashcod' });
     await input.waitFor();
     assert.ok(await input.evaluate(el => document.activeElement === el));
-    assert.equal(await page.locator('[data-code-pane="tsx"]').evaluate(el => getComputedStyle(el).gridRowStart), '2');
+    assert.equal(await page.locator('.hatch-code-pane').count(), 0, 'sin bloques fijos: consola y fichas de archivo');
+    await page.getByRole('heading', { name: 'Comandos de tus archivos', exact: true }).waitFor();
     await input.fill('hashcod ayuda');
     await input.press('Control+Enter');
     await page.getByText('Comandos de Hashcod', { exact: true }).waitFor();
-    await page.locator('#d5HatchCodeInput').fill('const regression = true;');
     await page.locator('#d5HatchClose').click();
     await launch.click();
     await input.waitFor();
     assert.equal(await page.locator('.hcc-record').count(), 0);
-    assert.equal(await page.locator('#d5HatchCodeInput').inputValue(), 'const regression = true;');
     await input.fill('hashcod abrir "opendesign"');
     await input.press('Control+Enter');
     await page.getByRole('heading', { name: 'Conecta tu OpenDesign', exact: true }).waitFor();

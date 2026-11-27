@@ -1,9 +1,11 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Check, ChevronRight, CornerDownLeft, LoaderCircle, Play, Square, Terminal, Trash2 } from 'lucide-react';
 import { COMMAND_EXAMPLES, COMMANDS, MAX_COMMAND_SOURCE_LENGTH, completeHashcodCommand, executeHashcodCommand, parseHashcodCommand, readHashcodCommandOwner } from './hashcod-command';
 import './hashcod-command.css';
 import CommandWorkspacePanel from './CommandWorkspacePanel';
 import useCommandAgent from './useCommandAgent';
+import FileTextViewer, { FileReview } from './FileTextViewer';
+import { getFiles, subscribeFiles } from './file-command-store.js';
 
 const text = (value, max = 1000) => String(value ?? '').slice(0, max);
 
@@ -16,13 +18,15 @@ export default function HashcodCommandPane({ onNavigate, onCodeImport, onWorkspa
   const [importLanguages, setImportLanguages] = useState({});
   const [importLanguage, setImportLanguage] = useState(''), [inputError, setInputError] = useState('');
   const [codeAccess, setCodeAccess] = useState(false);
+  const [autoRun, setAutoRun] = useState(0);
+  const vaultFiles = useSyncExternalStore(subscribeFiles, getFiles, getFiles);
   const blockMode = /^\s*(?:con\.dat|st-net)\b/i.test(source);
   const parsed = useMemo(() => {
     if (!source.trim()) return { ast: null, error: '' };
     try { return { ast: parseHashcodCommand(source), error: '' }; }
     catch (error) { return { ast: null, error: text(error.message, 300) }; }
   }, [source]);
-  const suggestions = useMemo(() => completeHashcodCommand(source).slice(0, 6), [source]);
+  const suggestions = useMemo(() => completeHashcodCommand(source, vaultFiles.map(file => file.name)).slice(0, 6), [source, vaultFiles]);
   const optionsOpen = !blockMode && Boolean(source.trim()) && suggesting && suggestions.length > 0 && !busy;
   const active = Math.min(selected, Math.max(0, suggestions.length - 1));
   const definition = parsed.ast && COMMANDS.find(command => command.id === parsed.ast.id);
@@ -66,6 +70,14 @@ export default function HashcodCommandPane({ onNavigate, onCodeImport, onWorkspa
     };
   }, []);
 
+  // Las fichas de archivo («Ver en la consola», FileCommandCards.jsx) escriben su comando aquí y lo ejecutan.
+  useEffect(() => {
+    const onRun = event => { const value = event.detail?.source; if (typeof value !== 'string' || running.current) return; change(value, false); setAutoRun(n => n + 1); };
+    window.addEventListener('hashcod:command-run', onRun);
+    return () => window.removeEventListener('hashcod:command-run', onRun);
+  }, []);
+  useEffect(() => { if (autoRun && canExecute && !running.current) void execute(); }, [autoRun]); // eslint-disable-line react-hooks/exhaustive-deps
+
   function change(value, suggest = true) {
     if (value.length > MAX_COMMAND_SOURCE_LENGTH) { setInputError('El código supera el límite permitido. No se pegó ni se recortó el contenido.'); return; }
     setSource(value); setInputError(''); setImportLanguage(''); setImportLanguages({}); setSelected(0); setSuggesting(suggest); setCursor(-1);
@@ -97,7 +109,7 @@ export default function HashcodCommandPane({ onNavigate, onCodeImport, onWorkspa
         if (!alive.current || running.current !== request || request.controller.signal.aborted) return;
         if (!applied) { update(request.id, { state: 'cancelled', title: 'Importación cancelada', lines: ['El código anterior se conservó.'] }); return; }
       }
-      update(request.id, { state: 'done', title: text(result.title, 200), lines: Array.isArray(result.lines) ? result.lines.slice(0, 100).map(line => text(line)) : [] });
+      update(request.id, { state: result.cancelled ? 'cancelled' : 'done', title: text(result.title, 200), lines: Array.isArray(result.lines) ? result.lines.slice(0, 100).map(line => text(line)) : [], viewer: result.viewer || null, review: result.review || null });
       if (result.action) onNavigate?.(result.action);
     } catch (error) {
       if (alive.current && running.current === request) {
@@ -118,6 +130,7 @@ export default function HashcodCommandPane({ onNavigate, onCodeImport, onWorkspa
     if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) { event.preventDefault(); void execute(); return; }
     if (blockMode) return;
     if (optionsOpen && ['ArrowDown', 'ArrowUp'].includes(event.key)) { event.preventDefault(); setSelected(value => (value + (event.key === 'ArrowDown' ? 1 : -1) + suggestions.length) % suggestions.length); return; }
+    if (optionsOpen && event.key === 'Enter' && suggestions[active].value === source.trim()) { event.preventDefault(); void execute(); return; }   // ya está completo: se ejecuta
     if (optionsOpen && ['Tab', 'Enter'].includes(event.key)) { event.preventDefault(); choose(suggestions[active]); return; }
     if (!optionsOpen && event.key === 'ArrowUp' && history.length) { event.preventDefault(); const next = Math.min(history.length - 1, cursor + 1); setCursor(next); setSource(history[next].command); return; }
     if (!optionsOpen && event.key === 'ArrowDown' && cursor >= 0) { event.preventDefault(); const next = cursor - 1; setCursor(next); setSource(next < 0 ? '' : history[next].command); }
@@ -130,7 +143,7 @@ export default function HashcodCommandPane({ onNavigate, onCodeImport, onWorkspa
       {identityNotice && <p className="hcc-identity" role="status">{identityNotice}</p>}
       <form className="hcc-form" onSubmit={execute}>
         <label htmlFor={`${id}-input`} className="hcc-input-label">Escribe un comando de Hashcod</label>
-        <div className={`hcc-command-row${blockMode ? ' hcc-command-row--code' : ''}`}><div className="hcc-input-wrap"><ChevronRight size={17} aria-hidden="true" /><textarea ref={input} id={`${id}-input`} value={source} onChange={event => change(event.target.value)} onPaste={paste} onFocus={() => setSuggesting(true)} onBlur={() => setSuggesting(false)} onKeyDown={keyboard} maxLength={MAX_COMMAND_SOURCE_LENGTH} rows={blockMode ? 5 : 1} placeholder="hashcod ayuda, con.dat { código } o st-net (...)" disabled={busy} autoFocus autoComplete="off" autoCapitalize="off" spellCheck={false} role="combobox" aria-autocomplete="list" aria-expanded={optionsOpen} aria-controls={optionsOpen ? `${id}-options` : undefined} aria-activedescendant={optionsOpen ? `${id}-option-${active}` : undefined} aria-describedby={`${id}-validation ${id}-keyboard`} aria-invalid={Boolean(inputError || source.trim() && parsed.error)} />
+        <div className={`hcc-command-row${blockMode ? ' hcc-command-row--code' : ''}`}><div className="hcc-input-wrap"><ChevronRight size={17} aria-hidden="true" /><textarea ref={input} id={`${id}-input`} value={source} onChange={event => change(event.target.value)} onPaste={paste} onFocus={() => setSuggesting(true)} onBlur={() => setSuggesting(false)} onKeyDown={keyboard} maxLength={MAX_COMMAND_SOURCE_LENGTH} rows={blockMode ? 5 : 1} placeholder='hashcod ayuda, hashcod ver "archivo" o con.dat { código }' disabled={busy} autoFocus autoComplete="off" autoCapitalize="off" spellCheck={false} role="combobox" aria-autocomplete="list" aria-expanded={optionsOpen} aria-controls={optionsOpen ? `${id}-options` : undefined} aria-activedescendant={optionsOpen ? `${id}-option-${active}` : undefined} aria-describedby={`${id}-validation ${id}-keyboard`} aria-invalid={Boolean(inputError || source.trim() && parsed.error)} />
           {optionsOpen && <ul id={`${id}-options`} role="listbox" className="hcc-suggestions" aria-label="Comandos sugeridos">{suggestions.map((option, index) => <li key={option.value} role="presentation"><button type="button" role="option" id={`${id}-option-${index}`} aria-selected={index === active} tabIndex={-1} onMouseDown={event => event.preventDefault()} onClick={() => choose(option)}><span>{option.label}</span><small>{option.description}</small></button></li>)}</ul>}
         </div>{busy ? <button type="button" className="hcc-run hcc-cancel" onClick={cancel}><Square size={13} />Cancelar</button> : <button type="submit" className="hcc-run" disabled={!canExecute}><Play size={13} />Ejecutar</button>}</div>
         <div id={`${id}-validation`} className={`hcc-validation${inputError ? ' is-error' : parsed.ast ? ' is-valid' : source.trim() ? ' is-error' : ''}`} role="status">{inputError ? <span>{inputError}</span> : parsed.ast ? <><Check size={12} /><span>{batchArgs?.reason || importArgs?.reason || definition?.description || 'Comando válido.'}</span></> : <span>{parsed.error || 'Abre herramientas o consulta datos con los permisos de tu sesión.'}</span>}</div>
@@ -141,7 +154,7 @@ export default function HashcodCommandPane({ onNavigate, onCodeImport, onWorkspa
       </form>
       <CommandWorkspacePanel codeAccess={codeAccess} onCodeAccess={setCodeAccess} onRestore={onWorkspaceRestore} commandBusy={busy} />
       <div className="hcc-examples" aria-label="Ejemplos de comandos">{COMMAND_EXAMPLES.map(example => <button type="button" key={example} disabled={busy} onClick={() => { change(example, false); input.current?.focus(); }}>{/^\s*con\.dat\b/i.test(example) ? 'con.dat { código }' : /^\s*st-net\b/i.test(example) ? 'st-net ( código ; código )' : example}</button>)}</div>
-      <div className="hcc-results" role="log" aria-label="Resultados de comandos" aria-live="polite" aria-relevant="additions text">{!history.length && <p className="hcc-empty">El historial permanece solo en esta ventana. Los resultados aparecen al ejecutar un comando.</p>}{history.map(record => <article className={`hcc-record hcc-record--${record.state}`} key={record.id}><div className="hcc-record-command"><code>{record.display || record.command}</code>{record.state === 'running' ? <LoaderCircle className="hcc-spin" size={13} aria-label="En ejecución" /> : record.state === 'done' ? <Check size={13} aria-label="Completado" /> : null}</div><strong>{record.title}</strong>{record.lines.length > 0 && <pre>{record.lines.join('\n')}</pre>}</article>)}</div>
+      <div className="hcc-results" role="log" aria-label="Resultados de comandos" aria-live="polite" aria-relevant="additions text">{!history.length && <p className="hcc-empty">El historial permanece solo en esta ventana. Los resultados aparecen al ejecutar un comando.</p>}{history.map(record => <article className={`hcc-record hcc-record--${record.state}`} key={record.id}><div className="hcc-record-command"><code>{record.display || record.command}</code>{record.state === 'running' ? <LoaderCircle className="hcc-spin" size={13} aria-label="En ejecución" /> : record.state === 'done' ? <Check size={13} aria-label="Completado" /> : null}</div><strong>{record.title}</strong>{record.lines.length > 0 && <pre>{record.lines.join('\n')}</pre>}{record.viewer && <FileTextViewer viewer={record.viewer} />}{!record.viewer && record.review && <div className="hcfv"><FileReview review={record.review} /></div>}</article>)}</div>
       <details className="hcc-reference"><summary>Comandos disponibles</summary><ul>{COMMANDS.map(command => <li key={command.id}><code>{command.syntax}</code><span>{command.description}</span></li>)}</ul></details>
     </div>
   </section>;

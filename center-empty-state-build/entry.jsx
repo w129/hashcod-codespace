@@ -85,6 +85,8 @@ import ExtraLanguageTablets from './ExtraLanguageTablets';
 import { TustProvider } from './TustContext';
 import TustSelectButton from './TustSelectButton';
 import TustTray from './TustTray';
+import FileCommandCards from './FileCommandCards';
+import { publishFiles } from './file-command-store.js';
 import HatchShareDialog, { SparkleMark } from './HatchShareDialog';
 import { registerPane, unregisterPane } from './hatch-pane-registry';
 import { pushRunCommand, getRunCommand, getRunToken, subscribeRun } from './hatch-run-bus';
@@ -1090,10 +1092,12 @@ function HatchCodeEditor({ open, onClose }) {
           </div>
 
           <TustTray />
-          <div id="d5HatchCodeGrid" className={`hatch-code-grid-scroll${codeImport.activeLanguages ? ' hatch-code-grid--minired' : ''}`}>
+          <div id="d5HatchCodeGrid" className={`hatch-code-grid-scroll ${codeImport.activeLanguages ? 'hatch-code-grid--minired' : 'hatch-code-grid--files'}`}>
             <HashcodCommandPane onNavigate={navigateCommand} onCodeImport={codeImport.importCode} onWorkspaceRestore={codeImport.restoreWorkspace} draftNotice={modernDrafts.ready ? modernDrafts.notice : 'Cargando borradores de lenguajes…'} />
-            {codeImport.activeLanguages && <div className="hcc-minired-workspace" role="status"><span><strong>Entorno de minired</strong> · {codeImport.activeLanguages.join(' · ')}<small>Bloques preparados. El entrenamiento y la exportación ONNX se realizan en tu software local.</small></span><button type="button" onClick={codeImport.showAll}>Mostrar todos los bloques</button></div>}
-            {(!codeImport.activeLanguages || codeImport.activeLanguages.includes('tsx')) && <>
+            {/* Sin bloques de código fijos: la consola y, debajo, una ficha de comando por archivo de Files. Los bloques solo se abren cuando
+                con.dat / st-net envían código a uno (o al restaurar un espacio de trabajo), y se cierran con «Cerrar bloques». */}
+            {codeImport.activeLanguages ? <div className="hcc-minired-workspace" role="status"><span><strong>{codeImport.activeLanguages.length > 1 ? 'Entorno de minired' : 'Bloque importado'}</strong> · {codeImport.activeLanguages.join(' · ')}<small>El código se preparó sin ejecutarse. El entrenamiento y la exportación ONNX se realizan en tu software local. Al cerrar, el código se conserva.</small></span><button type="button" onClick={codeImport.closeBlocks}>Cerrar bloques</button></div> : <FileCommandCards />}
+            {codeImport.activeLanguages?.includes('tsx') && <>
             <CodePane
               onFilesAccepted={onClose}
               key={`tsx-${codeImport.epochs.tsx || 0}`}
@@ -1110,7 +1114,7 @@ function HatchCodeEditor({ open, onClose }) {
             />
             </>}
 
-            {(!codeImport.activeLanguages || codeImport.activeLanguages.includes('javascript')) && <>
+            {codeImport.activeLanguages?.includes('javascript') && <>
             <CodePane
               onFilesAccepted={onClose}
               key={`javascript-${codeImport.epochs.javascript || 0}`}
@@ -1127,7 +1131,7 @@ function HatchCodeEditor({ open, onClose }) {
             />
             </>}
 
-            {(!codeImport.activeLanguages || codeImport.activeLanguages.includes('css')) && <>
+            {codeImport.activeLanguages?.includes('css') && <>
             <CodePane
               onFilesAccepted={onClose}
               key={`css-${codeImport.epochs.css || 0}`}
@@ -1157,7 +1161,7 @@ function HatchCodeEditor({ open, onClose }) {
             />
             </>}
 
-            {(!codeImport.activeLanguages || codeImport.activeLanguages.includes('java')) && <>
+            {codeImport.activeLanguages?.includes('java') && <>
             <CodePane
               onFilesAccepted={onClose}
               key={`java-${codeImport.epochs.java || 0}`}
@@ -1174,7 +1178,7 @@ function HatchCodeEditor({ open, onClose }) {
             />
             </>}
 
-            {(!codeImport.activeLanguages || codeImport.activeLanguages.includes('html')) && <>
+            {codeImport.activeLanguages?.includes('html') && <>
             <CodePane
               onFilesAccepted={onClose}
               key={`html-${codeImport.epochs.html || 0}`}
@@ -1195,7 +1199,7 @@ function HatchCodeEditor({ open, onClose }) {
             />
             </>}
 
-            {(!codeImport.activeLanguages || codeImport.activeLanguages.includes('python')) && <>
+            {codeImport.activeLanguages?.includes('python') && <>
             <CodePane
               onFilesAccepted={onClose}
               key={`python-${codeImport.epochs.python || 0}`}
@@ -1233,7 +1237,7 @@ function HatchCodeEditor({ open, onClose }) {
               }
             />
             </>}
-            <ExtraLanguageTablets onFilesAccepted={onClose} tablets={EXTRA_LANGUAGE_TABLETS} drafts={modernDrafts} epochs={codeImport.epochs} activeLanguages={codeImport.activeLanguages} />
+            {codeImport.activeLanguages && <ExtraLanguageTablets onFilesAccepted={onClose} tablets={EXTRA_LANGUAGE_TABLETS} drafts={modernDrafts} epochs={codeImport.epochs} activeLanguages={codeImport.activeLanguages} />}
           </div>
           {codeImport.confirmation && <ConDatConfirmation data={codeImport.confirmation} onConfirm={codeImport.confirm} onCancel={codeImport.cancel} />}
         </motion.div>
@@ -1750,6 +1754,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
   const [open, setOpen] = useState(false);
   const [files, setFiles] = useState([]);
   const [loadingFiles, setLoadingFiles] = useState(true);
+  useEffect(() => { publishFiles(files); }, [files]);   // fichas y «hashcod ver» de Hashcod Command (file-command-store.js)
   const [preview, setPreview] = useState(null);
   const [previewBusy, setPreviewBusy] = useState(false);
   const refreshSequence = useRef(0);

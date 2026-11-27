@@ -48,7 +48,7 @@ async function main() {
     const batch = (py, js) => `st-net (${py};${js})`;
     const py = '\nimport numpy as np\n\ndef red(x):\n    return np.maximum(x, 0)\n';
     const js = '\nconst skills = ["python", "docker"];\nwindow.__stnetExecuted = true;\n';
-    await page.locator('#d5CssHatchCodeInput').fill('body { color: orange; }');
+    assert.equal(await page.locator('.hatch-code-pane').count(), 0, 'sin bloques fijos al abrir');
     await submit(batch(py, js));
     await page.getByText('Bloques de minired preparados', { exact: true }).waitFor();
     assert.equal(await jsEditor.inputValue(), js); assert.equal(await pyEditor.inputValue(), py);
@@ -58,8 +58,6 @@ async function main() {
     if (process.env.STNET_SCREENSHOT) await page.screenshot({ path: process.env.STNET_SCREENSHOT });
     assert.equal(await page.locator('#d5CssHatchCodeInput').count(), 0);
     assert.equal(await page.evaluate(() => window.__stnetExecuted), undefined);
-    await page.getByRole('button', { name: 'Mostrar todos los bloques', exact: true }).click();
-    assert.equal(await page.locator('#d5CssHatchCodeInput').inputValue(), 'body { color: orange; }');
     const py2 = '\ndef red(x):\n    return x * 2\n', js2 = '\nconst newSkills = ["onnx"];\n';
     await submit(batch(py2, js2));
     const dialog = page.getByRole('alertdialog'); await dialog.waitFor();
@@ -77,20 +75,22 @@ async function main() {
     await page.getByRole('button', { name: 'Reemplazar código', exact: true }).click();
     await page.waitForFunction(code => document.querySelector('#d5PythonHatchCodeInput')?.value === code, py2);
     assert.equal(await jsEditor.inputValue(), js2);
-    await page.getByRole('button', { name: 'Mostrar todos los bloques', exact: true }).click();
-    // Mixed HTML/CSS starts in source mode even if a preview was already open.
-    await page.locator('#d5HtmlHatchPreview').click(); await page.locator('#d5HtmlHatchPreviewFrame').waitFor();
+    // «Cerrar bloques» vuelve a la consola y a las fichas; el código se conserva.
+    await page.getByRole('button', { name: 'Cerrar bloques', exact: true }).click();
+    assert.equal(await page.locator('.hatch-code-pane').count(), 0);
+    await page.getByRole('heading', { name: 'Comandos de tus archivos' }).waitFor();
+    assert.equal(await page.evaluate(() => localStorage.getItem('hashcod:hatch-javascript-code:v1')), js2);
+    // Mixed HTML/CSS opens in source mode, never as a live preview.
     await page.evaluate(() => { window.__stnetMessages=[]; addEventListener('message', e=>window.__stnetMessages.push(e.data)); });
     const html = '\n<!doctype html><html><body><script>parent.postMessage("stnet-executed", "*")</script></body></html>\n';
     const css = '\nbody { color: rebeccapurple; }\n';
-    await submit(`st-net (${html};${css})`); await dialog.waitFor();
-    await page.getByRole('button', { name: 'Reemplazar código', exact: true }).click();
+    await submit(`st-net (${html};${css})`);
     await page.locator('#d5HtmlHatchCodeInput').waitFor();
     assert.equal(await page.locator('#d5HtmlHatchCodeInput').inputValue(), html);
     assert.equal(await page.locator('#d5CssHatchCodeInput').inputValue(), css);
     assert.equal(await page.locator('#d5HtmlHatchPreviewFrame').count(), 0);
     assert.deepEqual(await page.evaluate(() => window.__stnetMessages), []);
-    await page.getByRole('button', { name: 'Mostrar todos los bloques', exact: true }).click();
+    await page.getByRole('button', { name: 'Cerrar bloques', exact: true }).click();
     await input.fill('st-net (x = 1\n;\nconst a = 1;)');
     const select = page.getByLabel('Lenguaje del fragmento 1'); await select.waitFor();
     const run = page.getByRole('button', { name: 'Ejecutar', exact: true });
@@ -106,8 +106,8 @@ async function main() {
     await input.fill('st-net ('); await input.press('Enter'); assert.ok((await input.inputValue()).includes('\n'));
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page.locator('#d5HatchClose').click(); await page.reload(); await launch.click(); await input.waitFor();
-    assert.equal(await pyEditor.inputValue(), py2); assert.equal(await jsEditor.inputValue(), js2);
-    assert.equal(await page.locator('#d5CssHatchCodeInput').inputValue(), css);
+    assert.equal(await page.evaluate(() => localStorage.getItem('hashcod:hatch-python-code:v1')), py2); assert.equal(await page.evaluate(() => localStorage.getItem('hashcod:hatch-javascript-code:v1')), js2);
+    assert.equal(await page.evaluate(() => localStorage.getItem('hashcod:hatch-css-code:v1')), css);
     assert.equal(mutations, 0); assert.deepEqual(errors, []);
     console.log('st-net full bundle passed: code routing, active panes/show-all, atomic overwrite/cancel/stale guard, raw source, HTML/CSS preview safety, ambiguity/duplicate choices, reload persistence, no execution/API writes and mobile.');
   } finally { await browser.close(); await new Promise(resolve => server.close(resolve)); }

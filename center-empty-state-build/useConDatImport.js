@@ -23,7 +23,7 @@ export default function useConDatImport({ open, editors, onApplied }) {
       for (const language of changed) next[language] = (current[language] || 0) + 1;
       return next;
     });
-    setActiveLanguages(task.workspace ? null : task.batch ? task.items.map(item => item.language) : null);
+    setActiveLanguages([...new Set(task.items.map(item => item.language))]);   // solo se abren los bloques que recibieron código
     for (const item of task.items) applied.current?.(item.language);
     requestAnimationFrame(() => {
       const editor = editorFor(task.items[0].language, task.workspace), node = editor?.inputId ? document.getElementById(editor.inputId) : [...document.querySelectorAll('[data-code-pane]')].find(pane => pane.dataset.codePane === task.items[0].language)?.querySelector('textarea');
@@ -62,7 +62,7 @@ export default function useConDatImport({ open, editors, onApplied }) {
     if (typeof verify !== 'function') throw new Error('No se pudo verificar la sesión de restauración.');
     const items = archive.blocks.map(block => {
       const editor = editorFor(block.id, true);
-      if (!editor || typeof editor.set !== 'function' || editor.ready === false) throw new Error('Muestra todos los bloques y espera a que terminen de cargar antes de restaurar.');
+      if (!editor || typeof editor.set !== 'function' || editor.ready === false) throw new Error('Ese bloque no está abierto: envía código a su lenguaje con con.dat y vuelve a restaurar la copia.');
       return { language: block.id, label: block.filename, code: block.code, previous: editor.value, legacyHandle: editor.legacyHandle };
     });
     if (signal?.aborted || !open) return Promise.resolve(false);
@@ -104,7 +104,7 @@ export default function useConDatImport({ open, editors, onApplied }) {
       else setConfirmation({ label: drafts.map(item => item.label).join(', '), batch: task.batch, count: drafts.length, code: items.map(item => task.batch ? `--- ${item.label} ---\n${item.code}` : item.code).join('\n\n') });
     });
   }
-  return { importCode, restoreWorkspace, epochs, activeLanguages, showAll: () => setActiveLanguages(null), confirmation, confirm: () => settle(true), cancel: () => settle(false) };
+  return { importCode, restoreWorkspace, epochs, activeLanguages, closeBlocks: () => setActiveLanguages(null), confirmation, confirm: () => settle(true), cancel: () => settle(false) };
 }
 
 

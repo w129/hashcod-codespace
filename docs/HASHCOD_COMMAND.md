@@ -1,5 +1,38 @@
 # Hashcod Command language
 
+## File commands instead of code blocks (27 November 2026)
+
+Hashcod Command no longer opens with fixed code blocks (TSX, JavaScript, CSS, Java, HTML, Python and the 52 extra languages).
+It shows the console and, below it, **Comandos de tus archivos**: one `CodeBlockCommand` card per file in Files, with a single
+`hashcod` tab, its command and a **Ver en la consola** button. The card appears as soon as the upload finishes
+(`FileVault` publishes its list in `file-command-store.js`).
+
+- `hashcod ver "archivo"` looks the file up by its exact name (the newest if two share it), asks for its access code
+  (`HashcodFileVaultTotp.preview`, as the preview in Files does) and sends the bytes to `POST /api/hashcod-file-text`. That endpoint
+  (`hashcod-file-text.php`) requires a signed-in account, a same-origin request (`Origin` + `X-Requested-With`), an active
+  period with tools, at most 20 MB and 30 requests a minute. It runs `hashcod-docmd` (`opencriptg-web/cmd/docmd`, the offline
+  converter of OpenCriptG: PDF, Word, Excel, PowerPoint, OpenDocument, EPUB, HTML, RTF, CSV, JSON, XML, text and code) and returns
+  Markdown, at most 1 MiB. Nothing is stored: no disk, database or log entry holds the file or its text. The file is never downloaded
+  to the computer.
+- The console shows the text paged (120 lines a page) with line numbers and a metadata panel (name, format, size, upload date,
+  lines, words). The layout follows superfile's preview and metadata panels (MIT, design only). Text is rendered as text, never as HTML.
+- **Revisión** (`opencriptg-web/internal/filereview`, derived from LazaScope, MIT): the file's SHA-256 fingerprint, a note when
+  its content is a program while its name says otherwise (`factura.pdf` that is a Windows `.exe`, `factura.pdf.exe`), and for
+  scripts (`.ps1`, `.bat`, `.vbs`, `.js`, `.py`, `.sh`…) what their commands do in plain words (downloads, runs text as commands,
+  changes Defender, deletes backups…). It is a reading, not a verdict: nothing is executed. **Buscar la huella en VirusTotal** opens
+  VirusTotal with the fingerprint only, never the file. Programs are not shown as text.
+- Code blocks still exist for `con.dat` / `st-net`: they open only for the languages that received code and close with
+  **Cerrar bloques** (the code stays saved). A workspace copy contains the open blocks; restoring a block that is not open asks
+  to send code to that language first.
+- Datalab's Marker was evaluated for the conversion and not used: it needs PyTorch models (GPU or several GB of RAM), its code is
+  GPL-3.0 and its model weights have their own licence. `docmd` is pure Go, offline and already ships with OpencriptG.
+
+Validation: `node tests/e2e/test_file_commands_browser.cjs` (full bundle in Chromium: cards, run from a card, access code, paging,
+metadata, review, disguised program, text never interpreted, cancel, unknown file, autocomplete, mobile, reduced motion),
+`node tests/e2e/test_file_text_http.js` (the real endpoint over HTTPS through `router.php` and the compiled converter: session,
+same-origin, Word/CSV to Markdown, review, binary/empty rejected, nothing stored) and
+`cd opencriptg-web && go test ./internal/filereview`.
+
 ## Workspace and agent tools (4 November 2026)
 
 The light interface includes **Espacio de trabajo**, a searchable catalogue of mounted code blocks with modified state, filename and line count. Clicking a row focuses its real editor without altering source. It distinguishes loading drafts, editor-only Carbon and the 26 import destinations from the 58 editing panes.
@@ -98,7 +131,7 @@ const skills = ["python", "docker"];
 
 Each fragment is detected using the same bounded heuristic as `con.dat`. Ambiguous fragments each get a destination selector. Use at most six fragments, one per supported language, and at most 64 KiB UTF-8 for the complete inner source (66,560 UTF-16 units for the complete command). Duplicate destinations, empty fragments and recognized unsupported languages are rejected before any editor changes. Source within each fragment is retained, including whitespace around its separator.
 
-Execution validates every fragment first and prepares the selected panes together. Existing customized drafts trigger one confirmation for the entire batch. Cancel, abort or a draft modified while confirming leaves the batch unapplied. On success, only the corresponding code panes are shown in the minired workspace; **Mostrar todos los bloques** restores the other panes and their existing drafts. Closing the workspace also resets this temporary filter. HTML/CSS preview and Python run safeguards from `con.dat` apply to batches too.
+Execution validates every fragment first and prepares the selected panes together. Existing customized drafts trigger one confirmation for the entire batch. Cancel, abort or a draft modified while confirming leaves the batch unapplied. On success, only the corresponding code panes are shown in the minired workspace; **Cerrar bloques** returns to the console and the file cards, keeping every draft. Closing the workspace also resets this temporary filter. HTML/CSS preview and Python run safeguards from `con.dat` apply to batches too.
 
 This command organizes source code; it does not infer a complete neural architecture, install Python dependencies, train a model, produce `minired.onnx` / `metadata.json`, or upload artifacts to the factory. Training and ONNX export remain part of the user's local minired software; the existing factory receives that package. No API or backend endpoint is added.
 

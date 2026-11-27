@@ -65,8 +65,8 @@ async function main() {
     const settle=()=>page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))); await settle();
     assert.equal(gets,1,'Four concurrent visibility events must coalesce with startup verification');
     await page.locator('#d5CenterEmptyStateAction').click();
-    await page.locator('#d5HatchCodeInput').fill('const keepMyDraft = true;');
-    await page.evaluate(()=>window.__editor=document.querySelector('#d5HatchCodeInput'));
+    await page.locator('.hcc-input-wrap textarea').fill('const keepMyDraft = true;');
+    await page.evaluate(()=>window.__editor=document.querySelector('.hcc-input-wrap textarea'));
     async function refresh(next) {
       phase=next; const before=gets;
       const response=page.waitForResponse(r=>new URL(r.url()).pathname==='/api/platform-period'&&r.request().method()==='GET');
@@ -82,8 +82,8 @@ async function main() {
     assert.equal(await page.locator('.hpa-panel').getAttribute('data-state'),'pro','Intermediate renewal must not advertise free mode');
     await (await renewed).finished();await settle();assert.equal(renewals,1);
     assert.equal(await page.evaluate(()=>window.__paidButton===document.querySelector('#d5CenterEmptyStateAction')),true);
-    assert.equal(await page.evaluate(()=>window.__editor===document.querySelector('#d5HatchCodeInput')),true);
-    assert.equal(await page.locator('#d5HatchCodeInput').inputValue(),'const keepMyDraft = true;');
+    assert.equal(await page.evaluate(()=>window.__editor===document.querySelector('.hcc-input-wrap textarea')),true);
+    assert.equal(await page.locator('.hcc-input-wrap textarea').inputValue(),'const keepMyDraft = true;');
     assert.deepEqual(await page.evaluate(()=>window.__subscriptionViews),['pro'],'Stable Pro must never flash free/loading');
     await refresh('free'); await page.waitForFunction(()=>!document.querySelector('#d5CenterEmptyStateAction'));
     assert.equal(await page.locator('#d5HatchCodeEditor').count(),0,'Actual revocation still closes paid tools');

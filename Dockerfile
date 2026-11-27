@@ -64,9 +64,10 @@ WORKDIR /src
 COPY opencriptg-web/go.mod opencriptg-web/go.sum ./
 RUN go mod download
 COPY opencriptg-web/ ./
-RUN go test ./internal/convert ./internal/sheet ./internal/meeting \
+RUN go test ./internal/convert ./internal/sheet ./internal/meeting ./internal/filereview \
     && go build -trimpath -ldflags="-s -w" -o /out/opencriptg-server ./cmd/desktop \
-    && test -s /out/opencriptg-server
+    && go build -trimpath -ldflags="-s -w" -o /out/hashcod-docmd ./cmd/docmd \
+    && test -s /out/opencriptg-server && test -s /out/hashcod-docmd
 
 # Bun binaries from the official Debian image; no GitHub release download in RUN.
 FROM oven/bun:1-debian AS bun-runtime
@@ -131,8 +132,10 @@ RUN chmod 0755 /usr/local/bin/hashcod-file-vault-totp
 COPY --from=caddy-builder /usr/bin/caddy /usr/local/bin/caddy
 RUN chmod +x /usr/local/bin/caddy
 COPY --from=opencriptg-builder /out/opencriptg-server /usr/local/bin/opencriptg-server
+# «hashcod ver» de Hashcod Command: el conversor a Markdown de OpencriptG como programa aparte (hashcod-file-text.php).
+COPY --from=opencriptg-builder /out/hashcod-docmd /usr/local/bin/hashcod-docmd
 # Motores opcionales del Convertidor de archivos de OpencriptG (audio/vídeo, documentos, imágenes, PostScript).
-RUN chmod 0755 /usr/local/bin/opencriptg-server \
+RUN chmod 0755 /usr/local/bin/opencriptg-server /usr/local/bin/hashcod-docmd \
     && apt-get update && apt-get install -y --no-install-recommends ffmpeg pandoc imagemagick ghostscript \
     && rm -rf /var/lib/apt/lists/*
 

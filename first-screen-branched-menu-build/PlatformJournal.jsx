@@ -1,5 +1,5 @@
 // Bitácora diaria, debajo de Actividad (platform-journal-lib.php, docs/JOURNAL.md): un paso por día con lo que hizo la persona
-// (entrar, abrir herramientas —cada una es un cobro RaaS— y subir archivos), el de hoy activo, los anteriores completados. Los
+// (entrar, abrir herramientas —cada una es un cobro RaaS con su precio— y subir archivos), el de hoy activo, los anteriores completados. Los
 // registros están encadenados con HMAC en el servidor y no se pueden borrar; si alguien los altera, aquí sale «Cadena alterada».
 // Stepper y StatusIndicator de jalco-ui (ui.justinlevine.me, MIT; ./jalco-ui.jsx).
 import React from 'react';

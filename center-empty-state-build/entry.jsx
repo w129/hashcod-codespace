@@ -87,6 +87,7 @@ import TustSelectButton from './TustSelectButton';
 import TustTray from './TustTray';
 import FileCommandCards from './FileCommandCards';
 import FilesTerminal from './FilesTerminal';
+import { recordToolUse } from './raas-client.js';
 import { publishFiles } from './file-command-store.js';
 import HatchShareDialog, { SparkleMark } from './HatchShareDialog';
 import { registerPane, unregisterPane } from './hatch-pane-registry';
@@ -1803,6 +1804,13 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
   // Buzón (docs/INBOX.md): punto rojo con los envíos sin leer, solo para cuentas con sesión; se revisa cada 2 minutos.
   const [inboxOpen, setInboxOpen] = useState(false);
   const [inboxUnread, setInboxUnread] = useState(0);
+  // RaaS: cada herramienta de esta barra (data-raas) se cobra con su precio al abrirse y queda en la bitácora diaria. La barra
+  // solo existe con las herramientas activas (Pro o prueba), así que cada clic abre la herramienta de verdad.
+  useEffect(() => {
+    const onClick = event => { const tool = event.target instanceof Element ? event.target.closest('[data-raas]') : null; if (tool && !tool.disabled) recordToolUse(tool.dataset.raas); };
+    document.addEventListener('click', onClick, true);
+    return () => document.removeEventListener('click', onClick, true);
+  }, []);
   useEffect(() => {
     let timer = 0, alive = true;
     const ask = () => { if (!document.hidden) inboxCall().then(d => { if (alive) setInboxUnread(d.unread || 0); }).catch(() => {}); };
@@ -2298,7 +2306,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
         <FileVaultStoreIcon />
       </button>
       <button
-        id="d5PdfExtractTrigger"
+        id="d5PdfExtractTrigger" data-raas="m-pdf"
         className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger"
         type="button"
         aria-label="Analyze PDF"
@@ -2310,7 +2318,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
         <PdfExtractIcon />
       </button>
       <button
-        id="d5HinFactoryTrigger"
+        id="d5HinFactoryTrigger" data-raas="m-hin"
         className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger"
         type="button"
         aria-label="Fábrica de mini redes neuronales"
@@ -2322,7 +2330,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
         <HinFactoryIcon />
       </button>
       <button
-        id="d5AnalysisLibraryTrigger"
+        id="d5AnalysisLibraryTrigger" data-raas="m-analysis"
         className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger"
         type="button"
         aria-label="Biblioteca de análisis"
@@ -2337,7 +2345,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       </div>
       <div className="hashcod-empty-state-actions-row hashcod-forms-row">
       <a
-        id="d5ApkStartTrigger"
+        id="d5ApkStartTrigger" data-raas="m-apk"
         className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger"
         style={{ boxSizing: "border-box" }}
         href="/instalador-apk"
@@ -2362,7 +2370,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
         {inboxUnread > 0 && <span className="hashcod-seal-dot" aria-hidden="true" />}
       </button>
       {addons.includes("jupyter") && <button
-        id="d5JupyterTrigger"
+        id="d5JupyterTrigger" data-raas="m-jupyter"
         className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger hashcod-jupyter-trigger"
         type="button"
         aria-label="Jupyter MFA: cuadernos de Python"
@@ -2386,7 +2394,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
         <ManualIcon />
       </button>
       <button
-        id="d5FormsTrigger"
+        id="d5FormsTrigger" data-raas="m-forms"
         className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger"
         type="button"
         aria-label="Formularios PSOT"
@@ -2398,7 +2406,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
         <FormsIcon />
       </button>
       <button
-        id="d5SealTrigger"
+        id="d5SealTrigger" data-raas="m-seal"
         className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger"
         type="button"
         aria-label={sealUnseen ? `Constancias de activos · ${sealUnseen === 1 ? '1 novedad' : `${sealUnseen} novedades`}` : "Constancias de activos"}
@@ -2412,7 +2420,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
         {sealUnseen > 0 && <span className="hashcod-seal-dot" aria-hidden="true" />}
       </button>
       <button
-        id="d5CloudroomTrigger"
+        id="d5CloudroomTrigger" data-raas="m-cloudroom"
         className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger hashcod-cloudroom-trigger"
         type="button"
         aria-label="Cloudroom: sala de agentes"
@@ -2424,7 +2432,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
         <CloudroomIcon />
       </button>
       <button
-        id="d5UbuntuTrigger"
+        id="d5UbuntuTrigger" data-raas="m-ubuntu"
         className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger hashcod-ubuntu-trigger"
         type="button"
         aria-label="Ubuntu Server en tu equipo"
@@ -2436,7 +2444,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
         <UbuntuIcon />
       </button>
       <button
-        id="d5MailflareTrigger"
+        id="d5MailflareTrigger" data-raas="m-mail"
         className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger hashcod-mailflare-trigger"
         type="button"
         aria-label="Correo (Mailflare)"
@@ -2448,7 +2456,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
         <MailflareIcon />
       </button>
       <button
-        id="d5SherlockTrigger"
+        id="d5SherlockTrigger" data-raas="m-sherlock"
         className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger hashcod-sherlock-trigger"
         type="button"
         aria-label="Sherlock: buscar un nombre de usuario en redes sociales"
@@ -2459,7 +2467,7 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
       >
         <SherlockIcon />
       </button>
-      <button id="d5CloudServicesTrigger" className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger" type="button" aria-label="Hashcod Cloud Services" aria-haspopup="dialog" aria-expanded={cloudServicesOpen ? "true" : "false"} title="Hashcod Cloud Services: AWS, Azure y Google Cloud" onClick={() => setCloudServicesOpen(true)}><CloudServicesIcon /></button>
+      <button id="d5CloudServicesTrigger" data-raas="m-cloud-services" className="hashcod-file-vault-trigger hashcod-pdf-extract-trigger" type="button" aria-label="Hashcod Cloud Services" aria-haspopup="dialog" aria-expanded={cloudServicesOpen ? "true" : "false"} title="Hashcod Cloud Services: AWS, Azure y Google Cloud" onClick={() => setCloudServicesOpen(true)}><CloudServicesIcon /></button>
       <TortoiseButton />
       </div>
       <StirlingRing onPublish={file => saveFiles([file])}>

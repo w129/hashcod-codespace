@@ -5,7 +5,8 @@ require_once __DIR__ . '/hashcod-shared-cloud.php';
 require_once __DIR__ . '/platform-raas-lib.php';
 
 // GET: current month's RaaS summary for this visitor (EntryCheckout's RaaS tab, the activity graph's
-// breakdown). POST {button}: records one billable Toolbook click, for a button in raasButtons() only.
+// breakdown). POST {button}: records one billable tool open (Toolbook or the main toolbar), for a key in raasCatalog() only,
+// at that tool's price, and writes it in the daily journal (platform-journal-lib.php).
 $method = (string)($_SERVER['REQUEST_METHOD'] ?? '');
 if (!in_array($method, ['GET', 'POST'], true)) hcsJson(['ok' => false, 'error' => 'Method not allowed.'], 405);
 if (!mldsaOriginAllowed()) hcsJson(['ok' => false, 'error' => 'Same-origin request required.'], 403);
@@ -29,6 +30,6 @@ $summary = raasRecordClick($visitorId, $button);
 // Bitácora diaria: cada cobro RaaS queda anotado con su importe, encadenado y sin poder borrarse (platform-journal-lib.php).
 try {
     require_once __DIR__ . '/platform-journal-lib.php';
-    pjAppend(pjOwner(), 'raas', 'Abrió ' . raasButtons()[$button], RAAS_RATE_USD);
+    pjAppend(pjOwner(), 'raas', 'Abrió ' . raasButtons()[$button], raasPrice($button));
 } catch (Throwable $e) { error_log('[journal] raas: ' . get_class($e)); }
 hcsJson(['ok' => true] + $summary);

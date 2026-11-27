@@ -287,7 +287,7 @@ function PlatformActivity() {
           <span className="v-calendar-example__eyebrow">RaaS este mes · {raas.month}</span>
           <ul>
             {raas.items.map(item => (
-              <li key={item.key}><span>{item.label}</span><span>{item.count} × US${raas.rate.toFixed(2)}</span></li>
+              <li key={item.key}><span>{item.label}</span><span>{item.count} × US${Number(item.price ?? raas.rate ?? 0).toFixed(2)}</span></li>
             ))}
           </ul>
           <div className="v-activity-raas-total"><span>Total acumulado</span><strong>US${raas.totalUsd.toFixed(2)}</strong></div>

@@ -11,7 +11,7 @@ export async function fetchRaasSummary() {
     });
     const data = await response.json();
     // Only a well-formed summary reaches the UI: a missing list or total must not break the first screen.
-    if (!response.ok || !data?.ok || !Array.isArray(data.items) || !Number.isFinite(data.rate) || !Number.isFinite(data.totalUsd)) return null;
+    if (!response.ok || !data?.ok || !Array.isArray(data.items) || !Number.isFinite(data.totalUsd)) return null;
     return data;
   } catch {
     return null;

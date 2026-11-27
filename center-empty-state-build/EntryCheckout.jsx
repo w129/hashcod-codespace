@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AFFILIATE_PARTNERS, cedulaChecksumOk, checkoutOrder, formatCedula, formatUsd, SEPARATE_EXTRAS, partnerDiscount, PLAN_PRICES, RAAS_RATE } from './checkout-data';
+import { AFFILIATE_PARTNERS, cedulaChecksumOk, checkoutOrder, formatCedula, formatUsd, SEPARATE_EXTRAS, partnerDiscount, PLAN_PRICES, RAAS_RATE, RAAS_RANGE } from './checkout-data';
 import JupyterIcon from './JupyterIcon';
 import WordcraftIcon from './WordcraftIcon';
 import PsotIcon from './PsotIcon';
@@ -130,7 +130,7 @@ export default function EntryCheckout({ onEnter, reference = '', busy = false, e
           <div className="hco-pricing-head"><span>Suscribirse a Hashcod Pro</span>
             <div className="hco-partner-links">{AFFILIATE_PARTNERS.map(p => { const Icon = PARTNER_ICON[p.key]; return <a key={p.key} className="hco-railway" href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`${p.label} (enlace de Hashcod)`} title={p.label}><Icon />{!PARTNER_WORDMARK[p.key] && <span>{p.label}</span>}</a>; })}</div>
           </div>
-          <div>{(discounted || (promo && order.total > 0)) && <s className="hco-price-was">{order.planAmount}</s>}<strong>{order.amount}</strong><span>{isRaas ? `US$${RAAS_RATE.toFixed(2)} / acción` : yearly ? 'por año' : 'por mes'}</span></div>
+          <div>{(discounted || (promo && order.total > 0)) && <s className="hco-price-was">{order.planAmount}</s>}<strong>{order.amount}</strong><span>{isRaas ? `US$${RAAS_RANGE.min.toFixed(2)}–${RAAS_RANGE.max.toFixed(2)} por herramienta` : yearly ? 'por año' : 'por mes'}</span></div>
           {isRaas
             ? <p className="hco-first-payment">{raas ? `${raas.totalClicks} acción${raas.totalClicks === 1 ? '' : 'es'} de herramientas este mes (${raas.month})` : 'Cargando tu consumo de este mes…'}</p>
             : <p className="hco-first-payment">Incluye la primera tokenización</p>}
@@ -153,7 +153,7 @@ export default function EntryCheckout({ onEnter, reference = '', busy = false, e
           ? <div className="hco-totals">
               {order.raasItems.length === 0
                 ? <div><span><strong>Sin acciones registradas este mes</strong><small>El total sube a medida que usas herramientas del Toolbook</small></span><span>{formatUsd(0, 2)}</span></div>
-                : order.raasItems.map(item => <div key={item.key}><span><strong>{item.label}</strong><small>{item.count} × US${RAAS_RATE.toFixed(2)}</small></span><span>{formatUsd(item.usd, 2)}</span></div>)}
+                : order.raasItems.map(item => <div key={item.key}><span><strong>{item.label}</strong><small>{item.count} × US${(Number.isFinite(item.price) ? item.price : RAAS_RATE).toFixed(2)}</small></span><span>{formatUsd(item.usd, 2)}</span></div>)}
               {promo && order.raasItems.length > 0 && <div className="hco-promo-line"><span><strong>{promo.label}</strong><small>Hasta el {promo.until}</small></span><span>−{promo.rate * 100}%</span></div>}
               <div><strong>Total a pagar este mes</strong><strong>{order.amount}</strong></div>
             </div>
@@ -171,7 +171,7 @@ export default function EntryCheckout({ onEnter, reference = '', busy = false, e
             <span className="hco-extra-price">{x.price}{x.priceNote && <small>{x.priceNote}</small>}</span></div>; })}
         </section>}
         {isRaas
-          ? <div className="hco-benefits"><strong>Cómo funciona</strong><ul><li>US${RAAS_RATE.toFixed(2)} por cada acción real de herramienta (abrir Cuaderno de IA, Diagramas, Backend, etc.)</li><li>Se acumula durante el mes; nada de navegación o clics de interfaz se cuenta</li><li>Al cerrar el mes, pides el total acumulado por WhatsApp como cualquier otro plan</li></ul></div>
+          ? <div className="hco-benefits"><strong>Cómo funciona</strong><ul><li>Cada herramienta tiene su precio por uso, según lo que cuesta servirla: de US${RAAS_RANGE.min.toFixed(2)} (las que funcionan en tu navegador) a US${RAAS_RANGE.max.toFixed(2)} (varias IA, máquinas o nubes)</li><li>Cada uso queda en tu bitácora diaria con su importe; Files, Buzón y Manual no se cobran</li><li>Se acumula durante el mes; nada de navegación o clics de interfaz se cuenta</li><li>Al cerrar el mes, pides el total acumulado por WhatsApp como cualquier otro plan</li></ul></div>
           : <div className="hco-benefits"><strong>Qué incluye</strong><ul><li>Acceso a la Toolbook</li><li>Permiso de IA</li><li>Uso de las Herramientas</li><li>+20 solicitudes /mes <small>(25 solicitudes al mes)</small></li></ul></div>}
         <CodecPreview />
         <CheckoutFaq />

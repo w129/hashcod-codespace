@@ -165,6 +165,12 @@ if ($bootstrapSyncPath === '/api/pro/cedula') {
     require __DIR__ . '/pro-cedula-api.php';
     exit;
 }
+if ($bootstrapSyncPath === '/api/platform-journal') {
+    // Bitácora diaria (debajo de Actividad): solo lectura, con el mismo visitante o la cuenta con sesión. platform-journal-api.php
+    $_SERVER['REQUEST_URI'] = '/api/admin-device/status';
+    require __DIR__ . '/platform-journal-api.php';
+    exit;
+}
 if ($bootstrapSyncPath === '/api/platform-raas') {
     // RaaS pay-per-click pricing (EntryCheckout's RaaS tab, the activity graph's breakdown): reads the
     // same visitor cookie platform-visits issues, reachable before any period exists so the running

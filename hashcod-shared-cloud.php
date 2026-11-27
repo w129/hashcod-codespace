@@ -312,6 +312,10 @@ function hashcodSharedCloudHandle(): void {
             require_once __DIR__ . '/platform-auth-lib.php';
             require_once __DIR__ . '/hashcod-files-cli-lib.php';
             hfcliRecordUpload(hashcodAuthSession()['uid'] ?? null, (string)$forwardBody['token'], (string)($forwardBody['id'] ?? ''));
+            // Bitácora diaria: la subida queda anotada (platform-journal-lib.php).
+            require_once __DIR__ . '/platform-journal-lib.php';
+            $uploadName = is_string($forwardBody['name'] ?? null) ? $forwardBody['name'] : 'un archivo';
+            pjAppend(pjOwner(), 'upload', 'Subió «' . mb_substr($uploadName, 0, 120) . '» a Files');
         } catch (Throwable $e) { error_log('[files-cli] no se pudo vincular la subida: ' . get_class($e)); }
     }
     if ($textKey !== null) hcsTextResponse($response, $textKey);

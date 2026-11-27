@@ -25,4 +25,10 @@ $body = hcsBody();
 $button = is_string($body['button'] ?? null) ? $body['button'] : '';
 if (!isset(raasButtons()[$button])) hcsJson(['ok' => false, 'error' => 'Botón no facturable.'], 400);
 
-hcsJson(['ok' => true] + raasRecordClick($visitorId, $button));
+$summary = raasRecordClick($visitorId, $button);
+// Bitácora diaria: cada cobro RaaS queda anotado con su importe, encadenado y sin poder borrarse (platform-journal-lib.php).
+try {
+    require_once __DIR__ . '/platform-journal-lib.php';
+    pjAppend(pjOwner(), 'raas', 'Abrió ' . raasButtons()[$button], RAAS_RATE_USD);
+} catch (Throwable $e) { error_log('[journal] raas: ' . get_class($e)); }
+hcsJson(['ok' => true] + $summary);

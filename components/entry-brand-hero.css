@@ -62,6 +62,14 @@ body[data-hashcod-entry-intro="1"] .access-stage{ position:relative; }
   font-weight:400;
   letter-spacing:-.01em;
 }
+/* Pantallas de escritorio bajas (portátiles con barra del navegador): el contenido central sube, así que la cabecera sube un poco
+   y se hace algo más compacta para que nunca quede pegada al icono de abajo. */
+@media (min-width:1180px) and (max-height:700px){
+  .entry-brand-hero{ top:clamp(14px,3vh,34px); height:32px; }
+  .entry-brand-hashcod{ height:32px; }
+  .entry-brand-ocg img{ height:27px; }
+  .entry-brand-ocg-words{ font-size:23px; }
+}
 @keyframes entryBrandIn{ from{ opacity:0; transform:translate(-50%,-6px); } to{ opacity:1; transform:translate(-50%,0); } }
 
 @media (max-width:1179px){

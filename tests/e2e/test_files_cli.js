@@ -108,6 +108,8 @@ const db = process.env.HASHCOD_STATE_DATABASE_URL || 'postgresql://hc@127.0.0.1:
     const badge = page.getByRole('button', { name: /hashcod-files/ }); await badge.waitFor({ timeout: 30000 });
     const order = await page.evaluate(() => { const t = document.querySelector('.hft'), p = [...document.querySelectorAll('button')].find(b => b.textContent.includes('Ver planes de Hashcod Pro')); return t && p ? t.compareDocumentPosition(p) & Node.DOCUMENT_POSITION_FOLLOWING : 0; });
     assert(order, 'el componente va antes de «Ver planes de Hashcod Pro»');
+    const gaps = await page.evaluate(() => { const files = document.querySelector('#d5FilesExplorer').getBoundingClientRect(), hft = document.querySelector('.hft').getBoundingClientRect(), plans = [...document.querySelectorAll('button')].find(b => b.textContent.includes('Ver planes de Hashcod Pro')).getBoundingClientRect(); return { files: Math.round(hft.top - files.bottom), plans: Math.round(plans.top - hft.bottom) }; });
+    assert(gaps.files >= 28, 'separado de Files: ' + gaps.files); assert(gaps.plans >= 20, 'separado del botón de planes: ' + gaps.plans);
     await badge.click();
     await page.getByRole('button', { name: 'Crear token' }).click();
     const login = await page.locator('.hft-fresh code').textContent();

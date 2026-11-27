@@ -2508,6 +2508,32 @@ function FileVault({ actions, tokenizationOpen, onCloseTokenization }) {
 }
 
 function CenterWorkspaceEmptyState() {
+  // En escritorio el bloque de abajo (terminal de Files, planes, Toolbook…) va en posición absoluta; Files crece con sus archivos y
+  // baja en pantallas bajas, así que el bloque se coloca siempre al menos 32 px por debajo del borde real de Files.
+  const recommendationRef = useRef(null);
+  React.useLayoutEffect(() => {
+    const block = recommendationRef.current;
+    if (!block || typeof ResizeObserver === 'undefined') return undefined;
+    let frame = 0;
+    const place = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        block.style.top = '';
+        const files = document.querySelector('.hashcod-files-empty-state'), parent = block.offsetParent;
+        if (!files || !parent || getComputedStyle(block).position !== 'absolute') return;
+        const origin = parent.getBoundingClientRect().top + parent.clientTop;
+        const needed = files.getBoundingClientRect().bottom - origin + 32;
+        if (needed > block.getBoundingClientRect().top - origin) block.style.top = `${Math.ceil(needed)}px`;
+      });
+    };
+    place();
+    const observer = new ResizeObserver(place);
+    const files = document.querySelector('.hashcod-files-empty-state');
+    if (files) observer.observe(files);
+    observer.observe(document.documentElement);
+    window.addEventListener('resize', place);
+    return () => { cancelAnimationFrame(frame); observer.disconnect(); window.removeEventListener('resize', place); };
+  }, []);
   const { pro, trial, pending: subscriptionPending } = useSubscriptionAccess();
   const tools = pro || trial;
   const addons = useAddons();
@@ -2612,7 +2638,7 @@ function CenterWorkspaceEmptyState() {
         }
       />
 
-      <div className="hashcod-workspace-recommendation">
+      <div className="hashcod-workspace-recommendation" ref={recommendationRef}>
         <FilesTerminal />   {/* tus archivos desde el cmd (npm), entre Files y «Ver planes de Hashcod Pro» */}
         <PlatformPeriod />
         <ToolbookPanel toolsActive={tools} />

@@ -77,7 +77,6 @@ import StorageQuota from './StorageQuota';
 import TortoiseButton from './TortoiseButton';
 import StirlingRing from './StirlingRing';
 import SealIcon from './SealIcon';
-import NabyScapeIsland from './nabyscape/NabyScapeIsland';
 import SkillChat from './SkillChat';
 import SkillEditorIcon from './skill-chat/SkillEditorIcon';
 import { CodeBlockCommand } from './CodeBlockCommand';
@@ -2599,7 +2598,6 @@ function CenterWorkspaceEmptyState() {
       {skillChatOpen && <SkillChat onClose={() => setSkillChatOpen(false)} />}
       {locationOpen && <LocationTool onClose={() => setLocationOpen(false)} />}
       <WebMCPStatus />
-      <NabyScapeIsland />
       <SessionAlert />
       {cloudOpen && <HashcodCloudTool onClose={() => setCloudOpen(false)} />}
     </>

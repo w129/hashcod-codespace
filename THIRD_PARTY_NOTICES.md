@@ -329,3 +329,9 @@ THE SOFTWARE.
 - Not included in this repository or in the image: the platform only calls a RAGFlow server's HTTPS API
   (`hashcod-mrn-lib.php`, `/api/v1/datasets`, `/api/v1/datasets/{id}/documents`, `/api/v1/datasets/{id}/chunks`,
   `/api/v1/retrieval`) when `RAGFLOW_URL` (https only) and `RAGFLOW_API_KEY` are set.
+
+## Lobe Icons (AI logos in the platform welcome)
+
+- Source: https://github.com/lobehub/lobe-icons, npm `@lobehub/icons-static-svg` 1.106.0. License: MIT, Copyright (c) LobeHub.
+- Monochrome icons copied unmodified to `assets/intro/ai/` (see `assets/intro/ai/NOTICE.md`, with the license text). The names and
+  logos are trademarks of their owners and are shown only to name those AI services; this use does not imply endorsement.

@@ -86,16 +86,18 @@ async function waitFor(page,predicate,arg,options){
   assert.equal(await page.$eval('#hashcodPlatformIntroEnter', b => getComputedStyle(b).color), 'rgb(255, 255, 255)', 'button arrow contrasts with black');
   await page.goto(target + '?intro=1', { waitUntil: 'domcontentloaded' });
   assert.equal(await page.locator('#hashcodPlatformIntro .hpi-map-title').textContent(), 'Tokenization');
-  assert.equal(await page.locator('#hashcodPlatformIntro .hpi-question').textContent(), 'How do you prove that what you create with AI is real?');
-  assert.equal(await page.locator('#hashcodPlatformIntro .hpi-question-underline').textContent(), 'prove');
-  assert.equal(await page.locator('#hashcodPlatformIntro .hpi-question-highlight').textContent(), 'create with AI');
-  assert.equal(await page.locator('#hashcodPlatformIntro .hpi-question-underline svg path').count(), 2, 'Magic UI-style underline has two hand-drawn strokes');
-  assert.equal(await page.$eval('.hpi-question-underline path', el => getComputedStyle(el).stroke), 'rgb(0, 0, 0)', 'underline is black');
-  assert.equal(await page.$eval('.hpi-question-underline path', el => getComputedStyle(el).strokeDasharray), 'none', 'underline has no invisible dash state');
-  assert.equal(await page.$eval('.hpi-question-underline path', el => getComputedStyle(el).strokeDashoffset), '0px', 'underline is fully drawn');
-  assert.equal(await page.$eval('.hpi-question-highlight', el => getComputedStyle(el).backgroundColor), 'rgb(0, 0, 0)', 'marker background is black');
-  assert.equal(await page.$eval('.hpi-question-highlight', el => getComputedStyle(el).color), 'rgb(255, 255, 255)', 'marker letters are white');
-  assert.equal(await page.$eval('.hpi-question-highlight', el => getComputedStyle(el).display), 'inline-block', 'marker is visible');
+  // Abajo ya no está la pregunta: una nube de logos de IA en movimiento (como LogoCloudMarquee)
+  assert.equal(await page.locator('#hashcodPlatformIntro .hpi-question').count(), 0, 'the old question is gone');
+  const names = await page.locator('#hashcodPlatformIntro .hpi-logos-list:not([aria-hidden]) li').allTextContents();
+  for (const n of ['Claude', 'ChatGPT', 'Gemini', 'Hermes', 'DeepSeek', 'Higgsfield']) assert(names.includes(n), n + ' in the logo cloud');
+  assert.equal(names.length, 16);
+  assert.equal(await page.locator('#hashcodPlatformIntro .hpi-logos-list[aria-hidden="true"] li').count(), 16, 'second copy for a seamless loop');
+  await waitFor(page, () => [...document.querySelectorAll('.hpi-logos img')].every(i => i.complete && i.naturalWidth > 0), undefined, { timeout: 10000 });
+  const x0 = await page.$eval('.hpi-logos-track', t => t.getBoundingClientRect().left);
+  await page.waitForTimeout(700);
+  assert(await page.$eval('.hpi-logos-track', t => t.getBoundingClientRect().left) < x0 - 5, 'the logos move');
+  const lb = await page.$eval('.hpi-logos', e => e.getBoundingClientRect().toJSON()), eb = await page.$eval('#hashcodPlatformIntroEnter', e => e.getBoundingClientRect().toJSON());
+  assert(lb.right <= eb.left, 'the logos never run under the enter button');
   await page.waitForSelector('#hashcodPlatformIntro .hpi-world');
   assert.equal(await page.locator('.hpi-world-marker').count(), 10);
   assert.equal(await page.locator('#hashcodPlatformIntro .hpi-integration-card').count(), 0);

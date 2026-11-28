@@ -20,7 +20,7 @@ export default function PlatformJournal() {
   const [data, setData] = React.useState(null), [failed, setFailed] = React.useState(false), [all, setAll] = React.useState(false);
   const load = React.useCallback(async () => {
     try {
-      const response = await fetch('/api/platform-journal', { credentials: 'same-origin', cache: 'no-store', headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+      const response = await fetch('/api/platform-journal', { credentials: 'same-origin', cache: 'no-store', headers: { 'X-Requested-With': 'XMLHttpRequest', 'X-Hashcod-Time-Zone': Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC' } });
       const json = await response.json();
       if (!response.ok || !json?.ok || !Array.isArray(json.days)) throw new Error('journal');
       setData(json); setFailed(false);

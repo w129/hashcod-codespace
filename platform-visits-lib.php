@@ -33,7 +33,22 @@ function platformVisitsFile(string $visitorId): string {
     return platformVisitsDir() . '/' . $visitorId . '.json';
 }
 
-/** Records one visit "today" (UTC) for this visitor and returns every day on file, oldest first. */
+/**
+ * La zona horaria de quien usa la plataforma: el navegador la manda en «X-Hashcod-Time-Zone» (Intl, p. ej. «America/Lima»).
+ * Solo se acepta un nombre IANA real; si falta o no es válido, UTC. Así «hoy» es el día de la persona y no el del servidor.
+ */
+function hashcodClientTimeZone(): DateTimeZone {
+    static $zone = null;
+    if ($zone !== null) return $zone;
+    $name = trim((string)($_SERVER['HTTP_X_HASHCOD_TIME_ZONE'] ?? ''));
+    $valid = $name !== '' && strlen($name) <= 64 && preg_match('#^[A-Za-z0-9_+\-/]+$#D', $name) === 1
+        && in_array($name, DateTimeZone::listIdentifiers(), true);
+    return $zone = new DateTimeZone($valid ? $name : 'UTC');
+}
+/** La fecha (AAAA-MM-DD) de un instante en la zona horaria de la persona. */
+function hashcodClientDay(int $t): string { return (new DateTimeImmutable('@' . $t))->setTimezone(hashcodClientTimeZone())->format('Y-m-d'); }
+
+/** Records one visit "today" (in the person's time zone) for this visitor and returns every day on file, oldest first. */
 function platformVisitRecord(string $visitorId): array {
     $fh = @fopen(platformVisitsFile($visitorId), 'c+');
     if ($fh === false) return [];
@@ -43,11 +58,11 @@ function platformVisitRecord(string $visitorId): array {
         $data = $raw !== false && $raw !== '' ? json_decode($raw, true) : null;
         if (!is_array($data)) $data = [];
 
-        $today = gmdate('Y-m-d');
+        $today = hashcodClientDay(time());
         $data[$today] = (int)($data[$today] ?? 0) + 1;
 
         // Bounded file: never keep more than the graph can ever show.
-        $cutoff = gmdate('Y-m-d', time() - PLATFORM_VISITS_WEEKS * 7 * 86400);
+        $cutoff = hashcodClientDay(time() - PLATFORM_VISITS_WEEKS * 7 * 86400);
         foreach (array_keys($data) as $day) {
             if (!is_string($day) || $day < $cutoff) unset($data[$day]);
         }

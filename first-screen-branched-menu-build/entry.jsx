@@ -414,7 +414,7 @@ function mountBranchedMenu() {
   node.dataset.reactMounted = 'true';
   window.HashcodFirstScreenBranchedMenu = Object.freeze({
     mounted: true,
-    version: '20261128-editor2'
+    version: '20261128-editor3'
   });
   return true;
 }

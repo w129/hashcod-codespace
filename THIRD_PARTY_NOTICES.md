@@ -363,6 +363,9 @@ THE SOFTWARE.
   fed with real speed measurements instead of npm downloads.
 - The version badge on the start page (`components/platform-intro.js`, `platform-intro.css`) ports its ReleaseBadge (inline «outline»
   variant and «card» layout, tag and calendar icon paths, relative date) to plain JavaScript, with the version history instead of a GitHub link.
+- The code editor's file explorer (`first-screen-branched-menu-build/code-editor/FileTree.jsx`) ports its FileTree («colored» icon style:
+  13 px rows, 20 px indent per level, rotating chevron, #54aeff folder, per-extension color badges, tree keyboard handling) to plain
+  React + CSS, with open-on-click, the current file highlighted and per-folder create/delete actions.
 
 ## uqr (QR de cuenta)
 

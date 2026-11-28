@@ -1,9 +1,20 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.15.0",
+  "version": "200.16.0",
   "channel": "stable",
-  "publishedAt": "2026-11-28T14:56:16Z",
+  "publishedAt": "2026-11-28T15:43:50Z",
   "history": [
+    {
+      "version": "200.16.0",
+      "channel": "stable",
+      "publishedAt": "2026-11-28T15:43:50Z",
+      "title": "Explorador de archivos y menú (+) en el editor",
+      "changes": [
+        "En el editor de código, «Archivos» despliega el árbol de carpetas y archivos con iconos de color y el archivo actual resaltado; tocar uno lo abre.",
+        "Nuevo botón (+) Crear que abre hacia abajo: archivo nuevo, carpeta nueva (también dentro de otra), abrir de tu equipo y plantillas (README, .gitignore, package.json, index.html y Proyecto web).",
+        "Las carpetas se recuerdan, las vacías se pueden borrar y viajan en el ZIP y a GitHub."
+      ]
+    },
     {
       "version": "200.15.0",
       "channel": "stable",

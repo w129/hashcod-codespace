@@ -9,19 +9,22 @@ import {
   FileCodeIcon, TextWrapIcon, Download04Icon, Copy01Icon, Tick02Icon, ArrowExpand01Icon, ArrowShrink01Icon, PlusSignIcon, Cancel01Icon,
   Upload04Icon, Search01Icon, PlayIcon, MagicWand01Icon, ViewIcon, SearchReplaceIcon, Navigation01Icon, UnfoldLessIcon, UnfoldMoreIcon,
   Moon02Icon, Sun03Icon, ZoomInAreaIcon, ZoomOutAreaIcon, TerminalIcon, FileZipIcon, CommandIcon, Share08Icon, Delete02Icon,
+  Folder01Icon, FolderAddIcon, FileAddIcon,
 } from '@hugeicons/core-free-icons';
 import { LANGUAGE_BY_ID, languageOf, modeOf } from './code-editor/languages';
 import LanguagePicker from './code-editor/LanguagePicker';
 import GitHubPanel, { GitHubMark } from './code-editor/GitHubPanel';
 import CommandPalette from './code-editor/CommandPalette';
+import FileTree, { buildTree, FileBadge, FolderIcon } from './code-editor/FileTree';
+import CreateMenu, { TEMPLATES } from './code-editor/CreateMenu';
 import { readToken, readRepo } from './code-editor/github';
 import { makeZip } from './code-editor/zip';
 import './code-editor.css';
 
-const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261128-editor4';
+const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261128-editor5';
 const PREFS_KEY = 'hashcodCodeEditorPrefs';
 const STORE_KEY = 'hashcodCodeEditor';
-const MAX_FILES = 12, MAX_FILE = 512 * 1024, MAX_OPEN = 1024 * 1024;
+const MAX_FILES = 12, MAX_FILE = 512 * 1024, MAX_OPEN = 1024 * 1024, MAX_FOLDERS = 40;
 const Icon = ({ icon, size = 14 }) => <HugeiconsIcon icon={icon} size={size} strokeWidth={1.8} aria-hidden="true" />;
 
 // El ejemplo del CodeBlock de shadcn, con sus líneas 6–10 resaltadas.
@@ -42,17 +45,20 @@ export async function POST(request: Request) {
 const baseName = name => String(name).split('/').pop() || 'archivo.txt';
 const cleanName = name => String(name).replace(/[\\:*?"<>|\u0000-\u001f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 120);
 const uid = () => Math.random().toString(36).slice(2, 10);
+// Ruta de carpeta limpia: «src//app/» → «src/app»; sin «.» ni «..».
+const cleanDir = value => String(value).replace(/\\/g, '/').split('/').map(cleanName).filter(p => p && p !== '.' && p !== '..').join('/').slice(0, 200);
+const readFolders = d => (Array.isArray(d?.folders) ? [...new Set(d.folders.filter(x => typeof x === 'string').map(cleanDir).filter(Boolean))].slice(0, MAX_FOLDERS) : []);
 
 function readStore() {
   try {
     const d = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
     if (d && Array.isArray(d.files) && d.files.length && d.files.every(f => typeof f.name === 'string' && typeof f.doc === 'string')) {
       return { files: d.files.slice(0, MAX_FILES).map(f => ({ id: f.id || uid(), name: f.name, doc: f.doc, highlighted: Array.isArray(f.highlighted) ? f.highlighted.filter(Number.isInteger) : [] })),
-        active: d.active, wrap: Boolean(d.wrap) };
+        active: d.active, wrap: Boolean(d.wrap), folders: readFolders(d) };
     }
   } catch { /* sin almacenamiento o datos rotos: se empieza de cero */ }
   const id = uid();
-  return { files: [{ id, name: 'app/api/chat/route.ts', doc: SAMPLE, highlighted: [6, 7, 8, 9, 10] }], active: id, wrap: false };
+  return { files: [{ id, name: 'app/api/chat/route.ts', doc: SAMPLE, highlighted: [6, 7, 8, 9, 10] }], active: id, wrap: false, folders: [] };
 }
 
 let corePromise = null;
@@ -62,8 +68,11 @@ function loadCore() {
 }
 
 function readPrefs() {
-  try { const p = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}'); return { dark: Boolean(p.dark), fontSize: Math.min(18, Math.max(11, Number(p.fontSize) || 12.5)) }; }
-  catch { return { dark: false, fontSize: 12.5 }; }
+  try {
+    const p = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
+    return { dark: Boolean(p.dark), fontSize: Math.min(18, Math.max(11, Number(p.fontSize) || 12.5)), explorer: Boolean(p.explorer),
+      collapsed: Array.isArray(p.collapsed) ? p.collapsed.filter(x => typeof x === 'string').slice(0, 200) : [] };
+  } catch { return { dark: false, fontSize: 12.5, explorer: false, collapsed: [] }; }
 }
 
 function download(value, filename) {
@@ -73,11 +82,29 @@ function download(value, filename) {
   setTimeout(() => URL.revokeObjectURL(url), 1500);
 }
 
+// Explorador + código. Si no hay ancho para los dos lado a lado (la tarjeta de la página de comienzo es angosta, o el móvil), el
+// explorador va encima: se mide el ancho real, no el de la ventana.
+function Main({ children }) {
+  const ref = React.useRef(null), [narrow, setNarrow] = React.useState(false);
+  React.useLayoutEffect(() => {
+    const el = ref.current; if (!el) return undefined;
+    const check = () => setNarrow(el.clientWidth < 600);
+    check();
+    if (!('ResizeObserver' in window)) return undefined;
+    const ro = new ResizeObserver(check); ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return <div ref={ref} className={`hce-main${narrow ? ' is-narrow' : ''}`}>{children}</div>;
+}
+
 export default function CodeEditor() {
   const initial = React.useMemo(readStore, []);
   const [files, setFiles] = React.useState(initial.files);
   const [active, setActive] = React.useState(initial.files.some(f => f.id === initial.active) ? initial.active : initial.files[0].id);
   const [wrap, setWrap] = React.useState(initial.wrap);
+  const [folders, setFolders] = React.useState(initial.folders);
+  const [newFolder, setNewFolder] = React.useState(null); // null | {parent} mientras se escribe el nombre de una carpeta nueva
+  const [createOpen, setCreateOpen] = React.useState(false);
   const [expanded, setExpanded] = React.useState(false);
   const [status, setStatus] = React.useState('idle'); // idle | loading | ready | error
   const [cursor, setCursor] = React.useState({ line: 1, col: 1, sel: 0, lines: 1, cursors: 1 });
@@ -95,6 +122,7 @@ export default function CodeEditor() {
   const [formatting, setFormatting] = React.useState(false);
   const [ghLinked, setGhLinked] = React.useState(() => Boolean(readToken()));
   const card = React.useRef(null), slotInline = React.useRef(null), slotWide = React.useRef(null), host = React.useRef(null);
+  const createBtn = React.useRef(null), createBtnWide = React.useRef(null);
   const editor = React.useRef(null), fileInput = React.useRef(null), filesRef = React.useRef(files), activeRef = React.useRef(active), actions = React.useRef({});
   filesRef.current = files; activeRef.current = active;
   const file = files.find(f => f.id === active) || files[0];
@@ -114,13 +142,13 @@ export default function CodeEditor() {
     setSaved('pending');
     const t = setTimeout(() => {
       try {
-        const data = JSON.stringify({ files, active, wrap });
+        const data = JSON.stringify({ files, active, wrap, folders });
         if (data.length > 4.5 * 1024 * 1024) { setSaved('full'); return; }
         localStorage.setItem(STORE_KEY, data); setSaved('saved');
       } catch { setSaved('full'); }
     }, 450);
     return () => clearTimeout(t);
-  }, [files, active, wrap]);
+  }, [files, active, wrap, folders]);
 
   React.useEffect(() => { if (!toast) return undefined; const t = setTimeout(() => setToast(null), toast.undo ? 6000 : 2600); return () => clearTimeout(t); }, [toast]);
 
@@ -159,18 +187,33 @@ export default function CodeEditor() {
     activeRef.current = id; setActive(id); setRenaming(false);
     if (editor.current) { editor.current.setDoc(f.doc, f.highlighted); editor.current.setLang(modeOf(f.name)); }
   };
-  const addFile = (name, doc = '', focus = true) => {
-    if (files.length >= MAX_FILES) { setToast({ text: `Máximo ${MAX_FILES} archivos abiertos: cierra uno antes.` }); return; }
-    const f = { id: uid(), name, doc, highlighted: [] };
-    setFiles(list => [...list, f]); activeRef.current = f.id; setActive(f.id);
-    if (editor.current) { editor.current.setDoc(doc, []); editor.current.setLang(modeOf(name)); if (focus) setTimeout(() => editor.current?.focus(), 0); }
+  // Agrega uno o varios archivos y abre el primero.
+  const addFiles = (list, focus = true) => {
+    if (files.length + list.length > MAX_FILES) {
+      setToast({ text: `Máximo ${MAX_FILES} archivos abiertos: ${list.length > 1 ? `esto crea ${list.length}, ` : ''}cierra ${files.length + list.length - MAX_FILES === 1 ? 'uno' : files.length + list.length - MAX_FILES} antes.` });
+      return null;
+    }
+    const made = list.map(x => ({ id: uid(), name: x.name, doc: x.doc || '', highlighted: [] })), f = made[0];
+    setFiles(l => [...l, ...made]); activeRef.current = f.id; setActive(f.id); setRenaming(false);
+    if (editor.current) { editor.current.setDoc(f.doc, []); editor.current.setLang(modeOf(f.name)); if (focus) setTimeout(() => editor.current?.focus(), 0); }
+    return f;
   };
-  const newFile = () => {
-    const ext = lang.id === 'dockerfile' ? 'txt' : lang.ext || 'txt';
-    let n = 1; while (files.some(f => f.name === `sin-titulo-${n}.${ext}`)) n++;
+  const addFile = (name, doc = '', focus = true) => addFiles([{ name, doc }], focus);
+  // Un nombre que no choque con los abiertos: «README.md» → «README-2.md», «.gitignore» → «.gitignore-2».
+  const freeName = (name, taken = files.map(f => f.name)) => {
+    if (!taken.includes(name)) return name;
+    const slash = name.lastIndexOf('/'), dir = name.slice(0, slash + 1), base = name.slice(slash + 1);
+    const dot = base.lastIndexOf('.') > 0 ? base.lastIndexOf('.') : base.length, stem = base.slice(0, dot), ext = base.slice(dot);
+    let n = 2; while (taken.includes(`${dir}${stem}-${n}${ext}`)) n++;
+    return `${dir}${stem}-${n}${ext}`;
+  };
+  const newFile = (dir = '') => {
+    const ext = lang.id === 'dockerfile' ? 'txt' : lang.ext || 'txt', pre = dir ? `${dir}/` : '';
+    let n = 1; while (files.some(f => f.name === `${pre}sin-titulo-${n}.${ext}`)) n++;
     // El foco va al nombre (para escribirlo ya); Enter lo confirma y el editor toma el foco.
-    addFile(`sin-titulo-${n}.${ext}`, '', false);
+    if (!addFile(`${pre}sin-titulo-${n}.${ext}`, '', false)) return;
     setRenaming(true);
+    if (dir) expandTo(dir);
   };
   const closeFile = id => {
     const idx = files.findIndex(f => f.id === id), closed = files[idx];
@@ -219,6 +262,46 @@ export default function CodeEditor() {
     }
   };
 
+  // ── Carpetas y explorador de archivos ───────────────────────────────────────────────────────────────────────────────────────────
+  const tree = React.useMemo(() => buildTree(files, folders), [files, folders]);
+  // Solo se borran carpetas creadas aquí y vacías (sin archivos ni subcarpetas): nunca se pierde un archivo por borrar una carpeta.
+  const emptyFolders = React.useMemo(() => new Set(folders.filter(d => !files.some(f => f.name.startsWith(`${d}/`)) && !folders.some(o => o.startsWith(`${d}/`)))), [files, folders]);
+  const collapsed = React.useMemo(() => new Set(prefs.collapsed), [prefs.collapsed]);
+  const toggleFolder = path => setPrefs(p => ({ ...p, collapsed: p.collapsed.includes(path) ? p.collapsed.filter(x => x !== path) : [...p.collapsed, path].slice(-200) }));
+  function expandTo(path) { setPrefs(p => ({ ...p, collapsed: p.collapsed.filter(x => !(path === x || path.startsWith(`${x}/`))) })); }
+  const setExplorer = open => setPrefs(p => ({ ...p, explorer: typeof open === 'function' ? open(p.explorer) : open }));
+  const collapseAll = () => setPrefs(p => ({ ...p, collapsed: [...new Set([...folders, ...files.flatMap(f => f.name.split('/').slice(0, -1).map((_, i, a) => a.slice(0, i + 1).join('/')))])] }));
+  const dirExists = path => folders.includes(path) || files.some(f => f.name.startsWith(`${path}/`));
+  const createFolder = value => {
+    const path = cleanDir(value);
+    if (!path) { setToast({ text: 'Escribe el nombre de la carpeta.' }); return false; }
+    if (files.some(f => f.name === path)) { setToast({ text: `Ya hay un archivo «${path}»: elige otro nombre.` }); return false; }
+    if (dirExists(path)) { setToast({ text: `La carpeta «${path}» ya existe.` }); expandTo(path); return false; }
+    // También sus carpetas de arriba (src/app crea src): así quedan aunque luego se borre la de abajo.
+    const parts = path.split('/'), add = parts.map((_, i) => parts.slice(0, i + 1).join('/')).filter(d => !folders.includes(d));
+    if (folders.length + add.length > MAX_FOLDERS) { setToast({ text: `Máximo ${MAX_FOLDERS} carpetas.` }); return false; }
+    setFolders(l => [...l, ...add]); expandTo(path); setExplorer(true);
+    setToast({ text: `Carpeta «${path}» creada.` });
+    return true;
+  };
+  const deleteFolder = path => {
+    if (!emptyFolders.has(path)) return;
+    setFolders(l => l.filter(d => d !== path)); setPrefs(p => ({ ...p, collapsed: p.collapsed.filter(x => x !== path) }));
+    setToast({ text: `Carpeta «${path}» borrada.` });
+  };
+  const startNewFolder = (parent = '') => { setExplorer(true); setNewFolder({ parent }); };
+  const fromTemplate = id => {
+    const t = TEMPLATES.find(x => x.id === id); if (!t) return;
+    let dir = '';
+    if (t.folder) { dir = t.folder; let n = 2; while (dirExists(dir) || files.some(f => f.name === dir)) dir = `${t.folder}-${n++}`; }
+    const taken = files.map(f => f.name), list = t.files.map(f => { const name = freeName(dir ? `${dir}/${f.name}` : f.name, taken); taken.push(name); return { name, doc: f.doc }; });
+    if (!addFiles(list)) return;
+    if (dir) { setFolders(l => (l.includes(dir) || l.length >= MAX_FOLDERS ? l : [...l, dir])); expandTo(dir); setExplorer(true); }
+    setToast({ text: list.length > 1 ? `${t.label}: ${list.length} archivos en «${dir}».` : `Creado «${list[0].name}».` });
+  };
+  // Las rutas del árbol para subir o comprimir: las carpetas vacías también (GitHub no guarda carpetas vacías: llevan un .gitkeep).
+  const emptyList = [...emptyFolders];
+
   // ── Herramientas del IDE ────────────────────────────────────────────────────────────────────────────────────────────────────────
   React.useEffect(() => { try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch { /* sin almacenamiento */ } }, [prefs]);
   const docNow = () => editor.current?.getDoc() ?? file.doc;
@@ -255,13 +338,21 @@ export default function CodeEditor() {
   React.useEffect(() => { if (mdPreview && lang.id !== 'markdown') setMdPreview(false); }, [lang.id, mdPreview]);
   const zipAll = () => {
     const name = (readRepo()?.full_name.split('/')[1] || files.map(f => f.name.split('/')[0]).find(d => d && !d.includes('.')) || 'hashcod-proyecto') + '.zip';
-    download(makeZip(files.map(f => (f.id === active ? { ...f, doc: docNow() } : f))), name);
-    setToast({ text: `${files.length} ${files.length === 1 ? 'archivo' : 'archivos'} en ${name}.` });
+    download(makeZip(files.map(f => (f.id === active ? { ...f, doc: docNow() } : f)), new Date(), emptyList), name);
+    const nf = emptyList.length ? ` y ${emptyList.length} ${emptyList.length === 1 ? 'carpeta vacía' : 'carpetas vacías'}` : '';
+    setToast({ text: `${files.length} ${files.length === 1 ? 'archivo' : 'archivos'}${nf} en ${name}.` });
   };
   const zoom = d => setPrefs(p => ({ ...p, fontSize: Math.min(18, Math.max(11, Math.round((p.fontSize + d) * 2) / 2)) }));
   const cmd = name => { if (!editor.current) { start(); setToast({ text: 'El editor se está cargando: inténtalo en un momento.' }); return; } editor.current.command(name); };
   const openGithub = tab => setPanel(tab === 'gist' ? 'gist' : 'github');
   actions.current = { run: runCode, palette: () => setPanel('palette'), format: formatNow };
+  const createItems = [
+    { id: 'file', group: 'Nuevo', label: 'Archivo nuevo', hint: 'En blanco; escribe su nombre y extensión', icon: <Icon icon={FileAddIcon} size={16} />, run: () => newFile() },
+    { id: 'folder', group: 'Nuevo', label: 'Carpeta nueva', hint: 'Admite rutas como src/app', icon: <Icon icon={FolderAddIcon} size={16} />, run: () => startNewFolder() },
+    { id: 'open', group: 'Nuevo', label: 'Abrir de tu equipo', hint: 'Uno o varios archivos de texto', icon: <Icon icon={Upload04Icon} size={16} />, run: () => fileInput.current?.click() },
+    ...TEMPLATES.map(t => ({ id: `tpl-${t.id}`, group: 'Plantillas', label: t.label, hint: t.hint, icon: t.folder ? <FolderIcon /> : <FileBadge name={t.label} />, run: () => fromTemplate(t.id) })),
+  ];
+  const closeCreate = refocus => { setCreateOpen(false); if (refocus) (expanded ? createBtnWide : createBtn).current?.focus(); };
   const isJs = lang.id === 'javascript', isMd = lang.id === 'markdown';
   const commands = [
     { id: 'gh', group: 'GitHub', label: readRepo() ? 'Subir cambios a GitHub' : 'Conectar GitHub y crear repositorio', icon: <GitHubMark size={14} />, run: () => openGithub('repo'), keywords: 'git repositorio commit push' },
@@ -280,6 +371,9 @@ export default function CodeEditor() {
     { id: 'console', group: 'Vista', label: consoleOpen ? 'Ocultar la consola' : 'Mostrar la consola', icon: <Icon icon={TerminalIcon} />, run: () => setConsoleOpen(v => !v) },
     { id: 'wide', group: 'Vista', label: expanded ? 'Vista compacta' : 'Vista amplia', icon: <Icon icon={expanded ? ArrowShrink01Icon : ArrowExpand01Icon} />, run: () => setExpanded(v => !v) },
     { id: 'new', group: 'Archivos', label: 'Archivo nuevo', icon: <Icon icon={PlusSignIcon} />, run: () => newFile() },
+    { id: 'newfolder', group: 'Archivos', label: 'Carpeta nueva', icon: <Icon icon={FolderAddIcon} />, run: () => startNewFolder(), keywords: 'directorio crear' },
+    { id: 'explorer', group: 'Archivos', label: prefs.explorer ? 'Ocultar el explorador de archivos' : 'Ver el explorador de archivos', icon: <Icon icon={Folder01Icon} />, run: () => setExplorer(v => !v), keywords: 'árbol carpetas' },
+    ...TEMPLATES.map(t => ({ id: `tpl-${t.id}`, group: 'Crear', label: `Crear ${t.label}`, icon: <Icon icon={FileAddIcon} />, run: () => fromTemplate(t.id), keywords: `plantilla ${t.hint}` })),
     { id: 'open', group: 'Archivos', label: 'Abrir archivos de tu equipo', icon: <Icon icon={Upload04Icon} />, run: () => fileInput.current?.click() },
     { id: 'rename', group: 'Archivos', label: 'Cambiar el nombre del archivo', icon: <Icon icon={FileCodeIcon} />, run: () => setRenaming(true) },
     { id: 'download', group: 'Archivos', label: 'Descargar el archivo', icon: <Icon icon={Download04Icon} />, run: () => download(docNow(), baseName(file.name)) },
@@ -293,7 +387,7 @@ export default function CodeEditor() {
     // autocompletado, o una ventana nuestra. Se mira en la fase de captura, antes de que CodeMirror lo use (él siempre lo marca
     // como usado, para su modo de salir con Tab, así que defaultPrevented no sirve para decidir).
     const onKey = e => {
-      if (e.key !== 'Escape' || document.querySelector('.hce-modal-backdrop, .hce-picker')) return;
+      if (e.key !== 'Escape' || document.querySelector('.hce-modal-backdrop, .hce-picker, .hce-create, .hce-explorer-new')) return;
       if (host.current?.shadowRoot?.querySelector('.cm-panel, .cm-tooltip-autocomplete')) return;
       setExpanded(false);
     };
@@ -307,7 +401,15 @@ export default function CodeEditor() {
     aria-label={label} title={`${label}${o.keys ? ` (${o.keys})` : ''}`} aria-pressed={o.pressed} disabled={o.disabled} onClick={onClick}>
     {icon}<span className="hce-tool-label">{o.short || label}</span>{o.dot && <i className="hce-tool-dot" aria-hidden="true" />}</button>;
   const sep = k => <span key={k} className="hce-tool-sep" aria-hidden="true" />;
-  const toolbar = <div className="hce-toolbar" role="toolbar" aria-label="Herramientas del editor" onKeyDown={e => { if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'p') { e.preventDefault(); setPanel('palette'); } }}>
+  // La barra se pinta en la tarjeta y en la vista amplia: cada una con su botón (+), para que el menú se abra debajo del que se tocó.
+  const toolbarFor = wide => <div className="hce-toolbar" role="toolbar" aria-label="Herramientas del editor" onKeyDown={e => { if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'p') { e.preventDefault(); setPanel('palette'); } }}>
+    <button ref={wide ? createBtnWide : createBtn} type="button" className="hce-tool hce-tool--create" data-tool="create" aria-label="Crear" title="Crear: archivo, carpeta, plantillas…"
+      aria-haspopup="menu" aria-expanded={createOpen && wide === expanded} onClick={() => setCreateOpen(v => !v)}>
+      <Icon icon={PlusSignIcon} size={15} /><span className="hce-tool-label">Crear</span>
+      <svg className="hce-create-caret" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 4l2.5 2.5L7.5 4" stroke="currentColor" strokeWidth="1.4" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
+    </button>
+    {tool('files', <Icon icon={Folder01Icon} size={15} />, 'Explorador de archivos', () => setExplorer(v => !v), { short: 'Archivos', pressed: prefs.explorer })}
+    {sep('s0')}
     {tool('github', <GitHubMark size={15} />, ghLinked ? (readRepo() ? 'GitHub: subir cambios' : 'GitHub: crear repositorio') : 'Conectar GitHub', () => openGithub('repo'), { short: 'GitHub', accent: true, dot: ghLinked })}
     {tool('gist', <Icon icon={Share08Icon} size={15} />, 'Publicar como Gist', () => openGithub('gist'), { short: 'Gist' })}
     {sep('s1')}
@@ -329,6 +431,35 @@ export default function CodeEditor() {
     <span className="hce-toolbar-spacer" />
     {tool('palette', <Icon icon={CommandIcon} size={15} />, 'Paleta de comandos', () => setPanel('palette'), { short: 'Comandos', keys: 'Ctrl+Shift+P' })}
   </div>;
+  const folderInput = React.useRef(null), folderDone = React.useRef(false);
+  const submitFolder = () => {
+    const v = folderInput.current?.value.trim() || '';
+    if (!v) { setNewFolder(null); return; }
+    if (createFolder(newFolder?.parent ? `${newFolder.parent}/${v}` : v)) { folderDone.current = true; setNewFolder(null); }
+  };
+  React.useEffect(() => { folderDone.current = false; }, [newFolder]);
+  const explorerPanel = prefs.explorer && <aside className="hce-explorer" aria-label="Explorador de archivos">
+    <div className="hce-explorer-head">
+      <b>Archivos</b><span className="hce-explorer-count" title={`${files.length} abiertos de ${MAX_FILES}`}>{files.length}</span>
+      <span className="hce-toolbar-spacer" />
+      <button type="button" className="hce-icon hce-icon--sm" aria-label="Archivo nuevo en la raíz" title="Archivo nuevo" onClick={() => newFile()}><Icon icon={FileAddIcon} size={13} /></button>
+      <button type="button" className="hce-icon hce-icon--sm" aria-label="Carpeta nueva en la raíz" title="Carpeta nueva" onClick={() => startNewFolder()}><Icon icon={FolderAddIcon} size={13} /></button>
+      <button type="button" className="hce-icon hce-icon--sm" aria-label="Plegar todas las carpetas" title="Plegar todas" onClick={collapseAll}><Icon icon={UnfoldLessIcon} size={13} /></button>
+      <button type="button" className="hce-icon hce-icon--sm" aria-label="Cerrar el explorador" title="Cerrar" onClick={() => setExplorer(false)}><Icon icon={Cancel01Icon} size={12} /></button>
+    </div>
+    {newFolder && <form className="hce-explorer-new" onSubmit={e => { e.preventDefault(); submitFolder(); }}>
+      <Icon icon={FolderAddIcon} size={14} />
+      {newFolder.parent && <span className="hce-explorer-parent" title={newFolder.parent}>{newFolder.parent}/</span>}
+      <input ref={folderInput} autoFocus placeholder={newFolder.parent ? 'nombre' : 'nombre o src/app'} aria-label={newFolder.parent ? `Nombre de la carpeta nueva dentro de ${newFolder.parent}` : 'Nombre de la carpeta nueva'}
+        spellCheck={false} autoComplete="off" maxLength={200}
+        onKeyDown={e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); folderDone.current = true; setNewFolder(null); } }}
+        onBlur={() => { if (!folderDone.current) { folderDone.current = true; const v = folderInput.current?.value.trim(); if (v) createFolder(newFolder.parent ? `${newFolder.parent}/${v}` : v); setNewFolder(null); } }} />
+    </form>}
+    <div className="hce-explorer-body">
+      <FileTree tree={tree} activePath={file.name} collapsed={collapsed} onToggle={toggleFolder} onOpen={switchTo}
+        onNewFileIn={dir => newFile(dir)} onNewFolderIn={dir => { expandTo(dir); startNewFolder(dir); }} onDeleteFolder={deleteFolder} emptyFolders={emptyFolders} />
+    </div>
+  </aside>;
   const consolePanel = consoleOpen && <div className="hce-console" role="region" aria-label="Consola">
     <div className="hce-console-head">
       <Icon icon={TerminalIcon} size={13} /><b>Consola</b>
@@ -364,7 +495,7 @@ export default function CodeEditor() {
       <button type="button" role="tab" aria-selected={f.id === active} title={f.name} onClick={() => switchTo(f.id)} onDoubleClick={() => setRenaming(true)}>{baseName(f.name)}</button>
       <button type="button" className="hce-tab-close" aria-label={`Cerrar ${baseName(f.name)}`} onClick={() => closeFile(f.id)}><Icon icon={Cancel01Icon} size={11} /></button>
     </div>)}
-    <button type="button" className="hce-tab-add" aria-label="Archivo nuevo" title="Archivo nuevo" onClick={newFile}><Icon icon={PlusSignIcon} size={13} /></button>
+    <button type="button" className="hce-tab-add" aria-label="Archivo nuevo" title="Archivo nuevo" onClick={() => newFile()}><Icon icon={PlusSignIcon} size={13} /></button>
     <button type="button" className="hce-tab-add" aria-label="Abrir archivos de tu equipo" title="Abrir archivos de tu equipo" onClick={() => fileInput.current?.click()}><Icon icon={Upload04Icon} size={13} /></button>
     <input ref={fileInput} type="file" multiple hidden onChange={openLocal} />
   </div>;
@@ -385,30 +516,34 @@ export default function CodeEditor() {
       <span className="hce-hint"><Icon icon={Search01Icon} size={11} />Ctrl+F busca · clic en un número resalta la línea</span>
     </div>
     <div className={`hce-block${wrap ? ' is-wrap' : ''}${prefs.dark ? ' is-dark' : ''}`} data-status={status} style={{ '--hce-font-size': `${prefs.fontSize}px` }}>
-      {toolbar}
+      {toolbarFor(false)}
       {tabs}
       {header}
-      <div className={`hce-content${mdPreview && isMd && !expanded ? ' is-preview' : ''}`}>
-        {!expanded && <div ref={slotInline} className="hce-slot" />}
-        {!expanded && previewPane}
-        {expanded && <div className="hce-placeholder">Editando en la vista amplia · <button type="button" className="hce-link" onClick={() => setExpanded(false)}>volver aquí</button></div>}
-        {!expanded && preview}
-        {status === 'error' && <div className="hce-error" role="alert">No se pudo cargar el editor. <button type="button" className="hce-link" onClick={() => { setStatus('idle'); setTimeout(start, 0); }}>Reintentar</button></div>}
-      </div>
+      <Main>
+        {!expanded && explorerPanel}
+        <div className={`hce-content${mdPreview && isMd && !expanded ? ' is-preview' : ''}`}>
+          {!expanded && <div ref={slotInline} className="hce-slot" />}
+          {!expanded && previewPane}
+          {expanded && <div className="hce-placeholder">Editando en la vista amplia · <button type="button" className="hce-link" onClick={() => setExpanded(false)}>volver aquí</button></div>}
+          {!expanded && preview}
+          {status === 'error' && <div className="hce-error" role="alert">No se pudo cargar el editor. <button type="button" className="hce-link" onClick={() => { setStatus('idle'); setTimeout(start, 0); }}>Reintentar</button></div>}
+        </div>
+      </Main>
       {!expanded && consolePanel}
       {footer}
     </div>
     {expanded && createPortal(<div className="hce-wide-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setExpanded(false); }}>
       <div className={`hce-block hce-wide${wrap ? ' is-wrap' : ''}${prefs.dark ? ' is-dark' : ''}`} role="dialog" aria-modal="true" aria-label={`Editor de código: ${file.name}`} style={{ '--hce-font-size': `${prefs.fontSize}px` }}>
-        {toolbar}
+        {toolbarFor(true)}
         {tabs}
         {header}
-        <div className={`hce-content${mdPreview && isMd ? ' is-split' : ''}`}><div ref={slotWide} className="hce-slot" />{previewPane}{preview}</div>
+        <Main>{explorerPanel}<div className={`hce-content${mdPreview && isMd ? ' is-split' : ''}`}><div ref={slotWide} className="hce-slot" />{previewPane}{preview}</div></Main>
         {consolePanel}
         {footer}
       </div>
     </div>, document.body)}
-    {(panel === 'github' || panel === 'gist') && <GitHubPanel files={files.map(f => (f.id === active ? { ...f, doc: docNow() } : f))} file={{ ...file, doc: docNow() }}
+    {createOpen && <CreateMenu anchor={expanded ? createBtnWide : createBtn} items={createItems} dark={prefs.dark} onClose={closeCreate} />}
+    {(panel === 'github' || panel === 'gist') && <GitHubPanel files={[...files.map(f => (f.id === active ? { ...f, doc: docNow() } : f)), ...emptyList.map(d => ({ id: `keep-${d}`, name: `${d}/.gitkeep`, doc: '', keep: true }))]} file={{ ...file, doc: docNow() }}
       initialTab={panel === 'gist' ? 'gist' : 'repo'} onClose={() => { setPanel(null); setGhLinked(Boolean(readToken())); }} onToast={text => setToast({ text })} />}
     {panel === 'palette' && <CommandPalette commands={commands} onClose={() => setPanel(null)} />}
     {toast && createPortal(<div className="hce-toast" role="status">{toast.text}{toast.undo && <button type="button" className="hce-link hce-link--light" onClick={undoClose}>Deshacer</button>}</div>, document.body)}

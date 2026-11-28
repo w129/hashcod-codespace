@@ -79,7 +79,7 @@ export async function pushFiles(token, repo, files, message, onStep) {
   const entries = [];
   for (const [i, f] of files.entries()) {
     onStep?.(`Subiendo ${i + 1} de ${files.length}: ${cleanPath(f.name)}`);
-    const blob = await gh(token, 'POST', `/repos/${fn}/git/blobs`, { content: b64(f.doc), encoding: 'base64' });
+    const blob = await gh(token, 'POST', `/repos/${fn}/git/blobs`, f.doc ? { content: b64(f.doc), encoding: 'base64' } : { content: '', encoding: 'utf-8' });
     entries.push({ path: cleanPath(f.name), mode: '100644', type: 'blob', sha: blob.sha });
   }
   onStep?.('Creando el commit…');

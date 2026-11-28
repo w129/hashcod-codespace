@@ -191,7 +191,9 @@
 
 /* ── Vista previa de Markdown (compacta: en lugar del editor; amplia: al lado) ─────────────────────────────────────────────── */
 .hce-content.is-preview .hce-slot { display: none; }
-.hce-content.is-split { display: grid; grid-template-columns: 1fr 1fr; }
+/* minmax(0, 1fr): sin él, una línea de código larga ensancha la columna del editor y deja la vista previa sin sitio. */
+.hce-content.is-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.hce-content.is-split > * { min-width: 0; }
 .hce-content.is-split .hce-md { border-left: 1px solid var(--hce-line); }
 .hce-md { height: 100%; overflow: auto; padding: 14px 18px; color: var(--hce-fg); font: 13.5px/1.65 Inter, ui-sans-serif, -apple-system, "Segoe UI", sans-serif; }
 .hce-md > :first-child { margin-top: 0; }
@@ -427,7 +429,7 @@
 .hce-md .hce-md-task-item { list-style: none; }
 .hce-md .hce-md-task-item > p { display: inline; }
 .hce-md .hce-md-task { margin: 0 6px 0 -20px; vertical-align: -2px; accent-color: #16a34a; cursor: pointer; }
-.hce-md-alert { --a: #0969da; margin: 1em 0; padding: 8px 14px; border-left: 3px solid var(--a); border-radius: 0 6px 6px 0; background: color-mix(in srgb, var(--a) 6%, transparent); color: var(--hce-fg); }
+.hce-md .hce-md-alert { --a: #0969da; margin: 1em 0; padding: 8px 14px; border-left: 3px solid var(--a); border-radius: 0 6px 6px 0; background: color-mix(in srgb, var(--a) 6%, transparent); color: var(--hce-fg); }
 .hce-md-alert.is-tip { --a: #1a7f37; } .hce-md-alert.is-important { --a: #8250df; } .hce-md-alert.is-warning { --a: #9a6700; } .hce-md-alert.is-caution { --a: #cf222e; }
 .hce-md-alert-title { margin: 0 0 4px !important; color: var(--a); font-weight: 600; }
 .hce-md-alert-title::before { content: "ⓘ "; }
@@ -438,3 +440,9 @@
 @media (prefers-reduced-motion: reduce) { .hce-mdbar { animation: none; } .hce-switch, .hce-switch i, .hce-md-caret { transition: none; } }
 .hce-create.is-up { transform-origin: bottom left; animation-name: hce-create-up; }
 @keyframes hce-create-up { from { opacity: 0; transform: translateY(4px) scale(.98); } }
+/* Cabecera YAML como tabla (como GitHub) y tablas que, si no caben, se desplazan solas en lugar de romper la vista. */
+.hce-md table { display: block; max-width: 100%; overflow-x: auto; }
+.hce-md .hce-md-frontmatter { margin-bottom: 1.2em; font-size: .88em; }
+.hce-md .hce-md-frontmatter th { background: var(--hce-panel); font-weight: 600; text-align: left; white-space: nowrap; }
+.hce-md .hce-md-frontmatter td { vertical-align: top; }
+.hce-md .hce-md-frontmatter-raw { margin-bottom: 1.2em; }

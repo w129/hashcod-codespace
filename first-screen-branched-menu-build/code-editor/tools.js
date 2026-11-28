@@ -49,6 +49,26 @@ async function parser() {
   return mdParser;
 }
 
+/** La cabecera YAML como tabla (clave arriba, valor abajo, como GitHub); si no es «clave: valor» simple, como bloque de código. */
+function frontMatter(yaml) {
+  const pairs = [];
+  let simple = true;
+  for (const line of yaml.split(/\r?\n/)) {
+    if (!line.trim() || /^\s*#/.test(line)) continue;
+    const m = /^([A-Za-z0-9_.-]+):\s*(.*)$/.exec(line);
+    if (m) pairs.push([m[1], m[2].replace(/^(["'])(.*)\1$/, '$2')]);
+    else if (pairs.length && /^\s+\S/.test(line)) pairs[pairs.length - 1][1] += ` ${line.trim().replace(/^-\s+/, '· ')}`;
+    else simple = false;
+  }
+  const el = (tag, text, cls) => { const n = document.createElement(tag); if (text !== undefined) n.textContent = text; if (cls) n.className = cls; return n; };
+  if (!simple || !pairs.length) { const pre = el('pre', undefined, 'hce-md-frontmatter-raw'); pre.append(el('code', yaml)); return pre; }
+  const table = el('table', undefined, 'hce-md-frontmatter'), head = el('tr'), body = el('tr');
+  for (const [k, v] of pairs) { head.append(el('th', k)); body.append(el('td', v)); }
+  table.append(el('thead'), el('tbody'));
+  table.tHead.append(head); table.tBodies[0].append(body);
+  return table;
+}
+
 const ALERTS = { NOTE: 'Nota', TIP: 'Consejo', IMPORTANT: 'Importante', WARNING: 'Advertencia', CAUTION: 'Precaución' };
 
 /**
@@ -57,6 +77,9 @@ const ALERTS = { NOTE: 'Nota', TIP: 'Consejo', IMPORTANT: 'Importante', WARNING:
  */
 export async function renderMarkdown(md) {
   const [md2, { default: DOMPurify }, { slugger }] = await Promise.all([parser(), import('dompurify'), import('./md-slug.js')]);
+  // Cabecera YAML («---» al principio, como en las skills y en muchos README): GitHub la muestra como tabla, no como título.
+  const fm = /^\uFEFF?---[ \t]*\r?\n([\s\S]*?)\r?\n(?:---|\.\.\.)[ \t]*(?:\r?\n|$)/.exec(md);
+  if (fm) md = md.slice(fm[0].length);
   const raw = await md2.parse(md);
   // Sin manejadores en línea (on…=) antes de analizar el HTML: DOMPurify los quitaría igual, pero Chrome avisa una violación de la
   // CSP solo por verlos al analizar. DOMPurify sigue siendo quien sanea de verdad.
@@ -68,6 +91,7 @@ export async function renderMarkdown(md) {
     if (a.getAttribute('href').startsWith('#')) return;
     a.target = '_blank'; a.rel = 'noopener noreferrer nofollow';
   });
+  if (fm) box.prepend(frontMatter(fm[1]));
   const slug = slugger();
   box.querySelectorAll('h1, h2, h3, h4, h5, h6').forEach(h => { h.id = `hce-md-${slug(h.textContent)}`; });
   box.querySelectorAll('blockquote').forEach(q => {

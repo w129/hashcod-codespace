@@ -1,0 +1,97 @@
+/* Editor de código debajo de la bitácora (CodeEditor.jsx). Tokens del CodeBlock de shadcn/ui (rounded-xl, border, cabecera h-10 con
+   borde inferior, botones ghost icon-xs de 24 px, contenido mono con números atenuados y líneas resaltadas) sobre la paleta zinc. */
+.hce { display: grid; gap: 10px; }
+.hce-intro { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; }
+.hce-hint { display: inline-flex; align-items: center; gap: 4px; color: #a1a1aa; font-size: 10.5px; }
+.hce-block { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid #e4e4e7; border-radius: 12px; background: #fff;
+  box-shadow: 0 1px 2px rgba(9, 9, 11, .04); color: #18181b; font: 12px/1.4 Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.hce-block:focus-within { border-color: #d4d4d8; box-shadow: 0 0 0 3px rgba(10, 10, 10, .05); }
+.hce-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Pestañas de archivos */
+.hce-tabs { display: flex; align-items: stretch; gap: 2px; min-height: 30px; padding: 4px 6px 0; overflow-x: auto; background: #fafafa; border-bottom: 1px solid #f4f4f5;
+  scrollbar-width: none; }
+.hce-tabs::-webkit-scrollbar { display: none; }
+.hce-tab { display: inline-flex; flex: none; align-items: center; max-width: 160px; border: 1px solid transparent; border-bottom: 0; border-radius: 7px 7px 0 0; color: #71717a; }
+.hce-tab[data-active] { border-color: #e4e4e7; background: #fff; color: #0a0a0a; margin-bottom: -1px; }
+.hce-tab > button:first-child { min-width: 0; overflow: hidden; padding: 4px 4px 4px 9px; border: 0; background: none; color: inherit; font: 500 11.5px/1.4 Inter, ui-sans-serif, -apple-system, "Segoe UI", sans-serif;
+  font-family: inherit; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+.hce-tab-close { display: grid; place-items: center; width: 18px; height: 18px; margin-right: 4px; padding: 0; border: 0; border-radius: 4px; background: none; color: #a1a1aa; cursor: pointer; opacity: .6; }
+.hce-tab:hover .hce-tab-close, .hce-tab[data-active] .hce-tab-close { opacity: 1; }
+.hce-tab-close:hover { background: #f4f4f5; color: #0a0a0a; }
+.hce-tab-add { display: grid; flex: none; place-items: center; width: 24px; height: 24px; align-self: center; padding: 0; border: 0; border-radius: 6px; background: none;
+  color: #71717a; cursor: pointer; }
+.hce-tab-add:hover { background: #f4f4f5; color: #0a0a0a; }
+
+/* Cabecera: icono + nombre del archivo, acciones a la derecha */
+.hce-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 40px; padding: 0 6px 0 12px; border-bottom: 1px solid #e4e4e7; color: #71717a; }
+.hce-title { display: flex; flex: 1; align-items: center; gap: 7px; min-width: 0; font-size: 12px; }
+.hce-title svg { flex: none; }
+.hce-name { min-width: 0; overflow: hidden; padding: 2px 4px; margin-left: -4px; border: 0; border-radius: 5px; background: none; color: #52525b;
+  font: 500 12px/1.3 "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace; text-align: left; text-overflow: ellipsis; white-space: nowrap; cursor: text; }
+.hce-name:hover { background: #f4f4f5; color: #0a0a0a; }
+.hce-name-input { flex: 1; min-width: 0; padding: 3px 6px; border: 1px solid #a1a1aa; border-radius: 6px; outline: none; color: #0a0a0a;
+  font: 500 12px/1.3 "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace; box-shadow: 0 0 0 3px rgba(10, 10, 10, .06); }
+.hce-actions { display: flex; flex: none; align-items: center; gap: 2px; }
+.hce-icon { display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 6px; background: none; color: #71717a; cursor: pointer;
+  transition: background-color .15s ease, color .15s ease; }
+.hce-icon:hover { background: #f4f4f5; color: #0a0a0a; }
+.hce-icon[aria-pressed="true"] { background: #f4f4f5; color: #0a0a0a; }
+.hce-icon.is-done { color: #16a34a; }
+/* Lenguaje en la barra de estado (como VS Code): parece texto y se elige con un clic. */
+.hce-lang select { height: 20px; margin: -2px 0; padding: 0 2px; border: 1px solid transparent; border-radius: 5px; background: transparent; color: inherit;
+  font: 500 10.5px/1 Inter, ui-sans-serif, -apple-system, "Segoe UI", sans-serif; font-family: inherit; cursor: pointer; -webkit-appearance: none; appearance: none; }
+.hce-lang select:hover { border-color: #e4e4e7; background: #fff; color: #0a0a0a; }
+.hce-icon:focus-visible, .hce-name:focus-visible, .hce-tab button:focus-visible, .hce-tab-add:focus-visible, .hce-lang select:focus-visible, .hce-link:focus-visible {
+  outline: 2px solid #0a0a0a; outline-offset: 1px; }
+
+/* Contenido */
+.hce-content { position: relative; height: 280px; min-height: 0; }
+.hce-slot, .hce-host { height: 100%; }
+.hce-slot:empty { display: none; }
+.hce-block[data-status="ready"] .hce-preview { display: none; }
+.hce-preview { position: absolute; inset: 0; margin: 0; padding: 8px 0; overflow: auto; color: #3f3f46; cursor: text;
+  font: 12.5px/1.65 "SFMono-Regular", ui-monospace, Menlo, Consolas, "Liberation Mono", monospace; white-space: pre; }
+.hce-block.is-wrap .hce-preview { white-space: pre-wrap; overflow-wrap: anywhere; }
+.hce-preview-line { display: block; padding-right: 14px; }
+.hce-preview-line i { display: inline-block; width: 46px; padding-right: 10px; color: #a1a1aa; font-style: normal; text-align: right; user-select: none; }
+.hce-preview-line.is-hl { background: rgba(59, 130, 246, .08); box-shadow: inset 2px 0 0 #3b82f6; }
+.hce-block[data-status="loading"] .hce-preview { animation: hce-wait 1.4s ease-in-out infinite; }
+.hce-placeholder { display: grid; place-items: center; height: 100%; padding: 16px; color: #a1a1aa; font-size: 12px; text-align: center; }
+.hce-error { position: absolute; left: 8px; right: 8px; bottom: 8px; padding: 8px 10px; border-radius: 8px; background: #fef2f2; color: #991b1b; font-size: 11.5px; }
+.hce-link { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.hce-link--light { margin-left: 8px; color: #fff; }
+
+/* Barra de estado */
+.hce-status { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 26px; padding: 4px 12px; border-top: 1px solid #f4f4f5; background: #fafafa;
+  color: #71717a; font-size: 10.5px; font-variant-numeric: tabular-nums; }
+.hce-saved { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; }
+.hce-saved::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #22c55e; }
+.hce-saved.is-pending::before { background: #f59e0b; }
+.hce-saved.is-full { color: #b91c1c; }
+.hce-saved.is-full::before { background: #dc2626; }
+
+/* Vista amplia */
+.hce-wide-backdrop { position: fixed; inset: 0; z-index: 2147483600; display: grid; place-items: center; padding: 24px; background: rgba(250, 250, 250, .55);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); animation: hce-fade .16s ease; }
+.hce-wide { width: min(1100px, 100%); height: min(760px, calc(100dvh - 48px)); border-radius: 16px; box-shadow: 0 30px 80px -24px rgba(9, 9, 11, .4);
+  animation: hce-pop .2s cubic-bezier(.2, .8, .2, 1); }
+.hce-wide .hce-content { flex: 1; height: auto; }
+.hce-wide .hce-tab { max-width: 220px; }
+
+/* Por encima de la barra de aceptación de políticas, que ocupa el borde inferior. */
+.hce-toast { position: fixed; left: 50%; bottom: 96px; z-index: 2147483647; display: flex; align-items: center; padding: 9px 14px; border-radius: 10px; background: #0a0a0a;
+  color: #fff; font: 12px/1.3 Inter, ui-sans-serif, sans-serif; transform: translateX(-50%); box-shadow: 0 14px 34px -14px rgba(9, 9, 11, .6); animation: hce-fade .18s ease; }
+
+@keyframes hce-wait { 50% { opacity: .55; } }
+@keyframes hce-fade { from { opacity: 0; } }
+@keyframes hce-pop { from { opacity: 0; transform: translateY(8px) scale(.99); } }
+@media (max-width: 720px) {
+  .hce-wide-backdrop { padding: 0; }
+  .hce-wide { width: 100%; height: 100dvh; border: 0; border-radius: 0; }
+  .hce-hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hce-wide-backdrop, .hce-wide, .hce-toast, .hce-block[data-status="loading"] .hce-preview { animation: none; }
+  .hce-icon { transition: none; }
+}

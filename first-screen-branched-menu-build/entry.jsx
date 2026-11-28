@@ -9,6 +9,7 @@ import InfoCenter, { INFO_SECTIONS, isInfoSection } from './InfoCenter';
 import AccountQrCard from './AccountQrCard';
 import PlatformJournal from './PlatformJournal';
 import InternetSpeed from './InternetSpeed';
+import CodeEditor from './CodeEditor';
 
 // Next to "Inicio": "Prueba" while the free trial month is active, "Suscripción" once Hashcod Pro is
 // paid, nothing otherwise (free mode with neither). Reads the same /api/platform-period the checkout
@@ -395,6 +396,7 @@ function FirstScreenMenuStack() {
       <PanelBoundary><CalendarExample /></PanelBoundary>
       <PanelBoundary><PlatformActivity /></PanelBoundary>
       <PanelBoundary><PlatformJournal /></PanelBoundary>
+      <PanelBoundary><CodeEditor /></PanelBoundary>
       <PanelBoundary><InviteSection /></PanelBoundary>
       <PanelBoundary><InfoCenter section={section} onSection={selectSection} onClose={closeInfo} /></PanelBoundary>
     </div>
@@ -412,7 +414,7 @@ function mountBranchedMenu() {
   node.dataset.reactMounted = 'true';
   window.HashcodFirstScreenBranchedMenu = Object.freeze({
     mounted: true,
-    version: '20261128-speed1'
+    version: '20261128-editor1'
   });
   return true;
 }

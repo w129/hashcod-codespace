@@ -98,3 +98,6 @@ graphify-out/
 
 # FileCodeBox: su carpeta de datos es un enlace a data_storage/filecodebox dentro del contenedor
 third_party/filecodebox/data
+
+# Núcleo del editor de código (CodeMirror), lo compila el Dockerfile con first-screen-branched-menu-build
+components/code-editor/

@@ -288,10 +288,13 @@ const SHORTCUTS = [
   [['↑', '↓'], 'Hashcod Command: recupera comandos anteriores.', '/'],
   [['Ctrl', 'Alt', 'P'], 'Pausa o reanuda la conexión de Control IA.'],
   [['F2'], 'Activa el ratón cuando usas el puntero de la pantalla.'],
+  [['Ctrl', 'H'], 'Abre o cierra el Shogi (将棋) con tu partida guardada.'],
   [['←', '→'], 'Tour guiado: paso anterior o siguiente.', '/'],
 ];
-function KeysSection() {
-  return <ul className="ic-keys">{SHORTCUTS.map(([keys, text, joiner = '+']) => <li key={text}><span className="ic-keys-combo">{keys.map((key, i) => <React.Fragment key={key}>{i > 0 && <span aria-hidden="true">{joiner}</span>}<Kbd>{key}</Kbd></React.Fragment>)}</span><span>{text}</span></li>)}</ul>;
+function KeysSection({ onClose }) {
+  // En móvil no hay Ctrl + H: el botón abre el Shogi igual (shogi/ShogiGate.jsx expone window.HashcodShogi).
+  const playShogi = () => { onClose(); setTimeout(() => window.HashcodShogi?.open(), 0); };
+  return <>{window.HashcodShogi && <button type="button" className="ic-button ic-button--primary" onClick={playShogi}>Jugar Shogi (将棋)</button>}<ul className="ic-keys">{SHORTCUTS.map(([keys, text, joiner = '+']) => <li key={text}><span className="ic-keys-combo">{keys.map((key, i) => <React.Fragment key={key}>{i > 0 && <span aria-hidden="true">{joiner}</span>}<Kbd>{key}</Kbd></React.Fragment>)}</span><span>{text}</span></li>)}</ul></>;
 }
 
 function SecuritySection() {
@@ -352,7 +355,7 @@ export default function InfoCenter({ section, onSection, onClose }) {
   const body = { 'info-start': <StartSection account={account} files={files} onClose={onClose} />, 'info-account': <AccountSection account={account} />,
     'info-status': <StatusSection open={open && current.value === 'info-status'} />, 'info-tools': <ToolsSection onClose={onClose} />,
     'info-files': <FilesSection files={files} onClose={onClose} />, 'info-commands': <CommandsSection onClose={onClose} />,
-    'info-keys': <KeysSection />, 'info-security': <SecuritySection />, 'info-help': <HelpSection /> }[current.value];
+    'info-keys': <KeysSection onClose={onClose} />, 'info-security': <SecuritySection />, 'info-help': <HelpSection /> }[current.value];
   return createPortal(<div className="ic-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
     <section ref={dialog} className="ic-shell" role="dialog" aria-modal="true" aria-labelledby="ic-title" data-section={current.value}>
       <nav className="ic-nav" aria-label="Secciones del centro de información">

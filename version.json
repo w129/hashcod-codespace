@@ -1,9 +1,19 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.17.1",
+  "version": "200.17.2",
   "channel": "stable",
-  "publishedAt": "2026-11-28T16:49:42Z",
+  "publishedAt": "2026-11-28T17:01:15Z",
   "history": [
+    {
+      "version": "200.17.2",
+      "channel": "stable",
+      "publishedAt": "2026-11-28T17:01:15Z",
+      "title": "Números de línea fijos y vista previa completa",
+      "changes": [
+        "Los números de línea del editor se quedan quietos y con fondo: al desplazar el código de lado ya no se ve el texto detrás.",
+        "La vista previa de Markdown en la vista amplia se desplaza y se ve completa hasta abajo, sin cortarse."
+      ]
+    },
     {
       "version": "200.17.1",
       "channel": "stable",

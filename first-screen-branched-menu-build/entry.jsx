@@ -3,7 +3,6 @@ import { createRoot } from 'react-dom/client';
 import BranchedMenu from './BranchedMenu';
 import { ActivityGraph } from './ActivityGraph';
 import { recordPlatformVisit } from './lib/platform-visits';
-import { fetchRaasSummary } from './lib/platform-raas';
 import { fetchSubscriptionStatus } from './lib/platform-subscription';
 import './activity-graph.css';
 import InfoCenter, { INFO_SECTIONS, isInfoSection } from './InfoCenter';
@@ -265,7 +264,6 @@ function CalendarExample() {
 // shows the visitor's own real history — never placeholder or sample data.
 function PlatformActivity() {
   const [entries, setEntries] = React.useState([]);
-  const [raas, setRaas] = React.useState(null);
 
   React.useEffect(() => {
     let live = true;
@@ -273,7 +271,6 @@ function PlatformActivity() {
       if (live && data) setEntries(data);
       window.dispatchEvent(new CustomEvent('hashcod:visit-recorded'));   // la bitácora anota la entrada del día
     });
-    fetchRaasSummary().then(data => { if (live && data) setRaas(data); });
     return () => { live = false; };
   }, []);
 
@@ -284,17 +281,6 @@ function PlatformActivity() {
         <p aria-live="polite">Cada entrada a Hashcod Codespace queda registrada aquí.</p>
       </div>
       <ActivityGraph data={entries} weeks={14} />
-      {raas && raas.items.length > 0 && (
-        <div className="v-activity-raas" aria-label="Consumo RaaS de este mes">
-          <span className="v-calendar-example__eyebrow">RaaS este mes · {raas.month}</span>
-          <ul>
-            {raas.items.map(item => (
-              <li key={item.key}><span>{item.label}</span><span>{item.count} × US${Number(item.price ?? raas.rate ?? 0).toFixed(2)}</span></li>
-            ))}
-          </ul>
-          <div className="v-activity-raas-total"><span>Total acumulado</span><strong>US${raas.totalUsd.toFixed(2)}</strong></div>
-        </div>
-      )}
     </section>
   );
 }

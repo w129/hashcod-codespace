@@ -36,42 +36,7 @@
 
 .ag-legend-swatch { flex: none; }
 
-.v-activity-raas {
-  display: grid;
-  gap: 6px;
-  margin-top: 4px;
-  padding-top: 10px;
-  border-top: 1px solid #e5e5e5;
-}
-
-.v-activity-raas ul {
-  display: grid;
-  gap: 4px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.v-activity-raas li {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  font-size: 11px;
-  color: #404040;
-}
-
-.v-activity-raas li span:first-child {
-  font-weight: 500;
-  color: #0a0a0a;
-}
-
-.v-activity-raas li span:last-child {
-  flex: none;
-  color: #737373;
-  font-variant-numeric: tabular-nums;
-}
-
+/* Total del mes en la bitácora (PlatformJournal.jsx). El desglose RaaS que iba debajo de Actividad se quitó. */
 .v-activity-raas-total {
   display: flex;
   align-items: baseline;

@@ -1,0 +1,210 @@
+// Núcleo del editor de código de la pantalla principal (CodeEditor.jsx, docs/CODE_EDITOR.md): CodeMirror 6 (MIT, codemirror.net)
+// con resaltado de 18 lenguajes, números de línea, plegado, búsqueda y reemplazo, autocompletado, cierre de paréntesis,
+// varios cursores, deshacer/rehacer y líneas resaltadas (clic en el número de línea), como las «highlighted» del CodeBlock de
+// shadcn. Va en su propio paquete (components/code-editor.bundle.js) y se carga solo cuando el editor aparece en pantalla.
+import { EditorState, Compartment, StateField, StateEffect, RangeSetBuilder, Annotation } from '@codemirror/state';
+import {
+  EditorView, keymap, lineNumbers, highlightActiveLine, highlightActiveLineGutter, drawSelection, dropCursor,
+  rectangularSelection, crosshairCursor, highlightSpecialChars, Decoration, GutterMarker, gutterLineClass,
+} from '@codemirror/view';
+import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands';
+import {
+  foldGutter, foldKeymap, indentOnInput, bracketMatching, syntaxHighlighting, HighlightStyle, StreamLanguage, indentUnit,
+} from '@codemirror/language';
+import { searchKeymap, highlightSelectionMatches, search } from '@codemirror/search';
+import { autocompletion, completionKeymap, closeBrackets, closeBracketsKeymap } from '@codemirror/autocomplete';
+import { tags as t } from '@lezer/highlight';
+// Cada lenguaje se descarga solo cuando hace falta (un trozo aparte por gramática).
+const legacy = (load, pick) => load().then(m => StreamLanguage.define(pick(m)));
+const LANGS = {
+  ts: () => import('@codemirror/lang-javascript').then(m => m.javascript({ typescript: true })),
+  tsx: () => import('@codemirror/lang-javascript').then(m => m.javascript({ typescript: true, jsx: true })),
+  js: () => import('@codemirror/lang-javascript').then(m => m.javascript()),
+  jsx: () => import('@codemirror/lang-javascript').then(m => m.javascript({ jsx: true })),
+  py: () => import('@codemirror/lang-python').then(m => m.python()),
+  html: () => import('@codemirror/lang-html').then(m => m.html()),
+  css: () => import('@codemirror/lang-css').then(m => m.css()),
+  json: () => import('@codemirror/lang-json').then(m => m.json()),
+  md: () => import('@codemirror/lang-markdown').then(m => m.markdown()),
+  php: () => import('@codemirror/lang-php').then(m => m.php()),
+  sql: () => import('@codemirror/lang-sql').then(m => m.sql()),
+  java: () => import('@codemirror/lang-java').then(m => m.java()),
+  cpp: () => import('@codemirror/lang-cpp').then(m => m.cpp()),
+  rs: () => import('@codemirror/lang-rust').then(m => m.rust()),
+  go: () => import('@codemirror/lang-go').then(m => m.go()),
+  xml: () => import('@codemirror/lang-xml').then(m => m.xml()),
+  yaml: () => import('@codemirror/lang-yaml').then(m => m.yaml()),
+  sh: () => legacy(() => import('@codemirror/legacy-modes/mode/shell'), m => m.shell),
+  rb: () => legacy(() => import('@codemirror/legacy-modes/mode/ruby'), m => m.ruby),
+  swift: () => legacy(() => import('@codemirror/legacy-modes/mode/swift'), m => m.swift),
+  kt: () => legacy(() => import('@codemirror/legacy-modes/mode/clike'), m => m.kotlin),
+  txt: () => Promise.resolve([]),
+};
+
+// Colores (tokens zinc de la plataforma; la paleta de sintaxis sigue la de github-light, legible sobre blanco).
+const highlight = HighlightStyle.define([
+  { tag: [t.keyword, t.controlKeyword, t.moduleKeyword, t.operatorKeyword, t.definitionKeyword], color: '#cf222e' },
+  { tag: [t.string, t.special(t.string), t.regexp], color: '#0a3069' },
+  { tag: [t.number, t.bool, t.null, t.atom], color: '#0550ae' },
+  { tag: [t.comment, t.lineComment, t.blockComment, t.docComment], color: '#6e7781', fontStyle: 'italic' },
+  { tag: [t.function(t.variableName), t.function(t.propertyName), t.definition(t.function(t.variableName))], color: '#8250df' },
+  { tag: [t.typeName, t.className, t.namespace, t.standard(t.typeName)], color: '#953800' },
+  { tag: [t.propertyName, t.attributeName], color: '#0550ae' },
+  { tag: [t.tagName, t.angleBracket], color: '#116329' },
+  { tag: [t.variableName, t.definition(t.variableName)], color: '#24292f' },
+  { tag: [t.operator, t.punctuation, t.separator, t.bracket], color: '#57606a' },
+  { tag: [t.heading], color: '#0550ae', fontWeight: '600' },
+  { tag: [t.emphasis], fontStyle: 'italic' }, { tag: [t.strong], fontWeight: '600' },
+  { tag: [t.link, t.url], color: '#0a3069', textDecoration: 'underline' },
+  { tag: [t.meta, t.processingInstruction], color: '#6e7781' },
+  { tag: t.invalid, color: '#82071e' },
+]);
+
+const theme = EditorView.theme({
+  '&': { height: '100%', fontSize: '12.5px', backgroundColor: 'transparent', color: '#18181b' },
+  '&.cm-focused': { outline: 'none' },
+  '.cm-scroller': { fontFamily: '"SFMono-Regular",ui-monospace,Menlo,Consolas,"Liberation Mono",monospace', lineHeight: '1.65' },
+  '.cm-content': { padding: '8px 0', caretColor: '#0a0a0a' },
+  '.cm-line': { padding: '0 14px 0 10px' },
+  '.cm-gutters': { backgroundColor: 'transparent', border: 'none', color: '#a1a1aa' },
+  '.cm-lineNumbers .cm-gutterElement': { padding: '0 6px 0 12px', minWidth: '28px', cursor: 'pointer', fontVariantNumeric: 'tabular-nums' },
+  '.cm-lineNumbers .cm-gutterElement:hover': { color: '#52525b' },
+  '.cm-activeLine': { backgroundColor: 'rgba(244,244,245,.65)' },
+  '.cm-activeLineGutter': { backgroundColor: 'transparent', color: '#18181b' },
+  '.cm-selectionBackground, &.cm-focused .cm-selectionBackground, ::selection': { backgroundColor: 'rgba(59,130,246,.2) !important' },
+  '.cm-cursor': { borderLeftColor: '#0a0a0a', borderLeftWidth: '1.5px' },
+  '.cm-matchingBracket': { backgroundColor: 'rgba(34,197,94,.18)', outline: '1px solid rgba(34,197,94,.4)' },
+  '.cm-selectionMatch': { backgroundColor: 'rgba(250,204,21,.25)' },
+  '.cm-foldGutter .cm-gutterElement': { padding: '0 4px', color: '#a1a1aa', cursor: 'pointer' },
+  '.cm-foldPlaceholder': { backgroundColor: '#f4f4f5', border: '1px solid #e4e4e7', color: '#71717a', borderRadius: '4px', padding: '0 4px' },
+  // Líneas resaltadas, como las «highlighted» del CodeBlock: fondo suave y barra a la izquierda.
+  '.cm-line.hce-hl': { backgroundColor: 'rgba(59,130,246,.08)', boxShadow: 'inset 2px 0 0 #3b82f6' },
+  '.cm-gutterElement.hce-hl-gutter': { color: '#2563eb', fontWeight: '600' },
+  '.cm-tooltip': { border: '1px solid #e4e4e7', borderRadius: '8px', backgroundColor: '#fff', boxShadow: '0 12px 30px -12px rgba(9,9,11,.3)', overflow: 'hidden' },
+  '.cm-tooltip-autocomplete ul li[aria-selected]': { backgroundColor: '#0a0a0a', color: '#fff' },
+  '.cm-panels': { backgroundColor: '#fafafa', color: '#18181b' },
+  '.cm-panels.cm-panels-bottom': { borderTop: '1px solid #e4e4e7' },
+  '.cm-search': { padding: '8px 10px', fontSize: '12px', display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' },
+  '.cm-search input, .cm-search button': { fontFamily: 'inherit', fontSize: '12px', borderRadius: '6px' },
+  '.cm-textfield': { border: '1px solid #e4e4e7', padding: '4px 8px', backgroundColor: '#fff' },
+  '.cm-button': { border: '1px solid #e4e4e7', backgroundImage: 'none', backgroundColor: '#fff', padding: '4px 8px', cursor: 'pointer' },
+  '.cm-panel.cm-search [name=close]': { fontSize: '16px', padding: '0 6px' },
+});
+
+// La búsqueda, el plegado y el resto de textos de CodeMirror, en español.
+const PHRASES = {
+  'Find': 'Buscar', 'Replace': 'Reemplazar', 'next': 'siguiente', 'previous': 'anterior', 'all': 'todas', 'match case': 'mayúsculas',
+  'regexp': 'expresión regular', 'by word': 'palabra completa', 'replace': 'reemplazar', 'replace all': 'reemplazar todas', 'close': 'cerrar',
+  'current match': 'coincidencia actual', 'replaced $ matches': '$ reemplazos', 'replaced match on line $': 'reemplazada en la línea $',
+  'on line': 'en la línea', 'Go to line': 'Ir a la línea', 'go': 'ir', 'Folded lines': 'Líneas plegadas', 'Unfolded lines': 'Líneas desplegadas',
+  'to': 'a', 'folded code': 'código plegado', 'unfold': 'desplegar', 'Fold line': 'Plegar línea', 'Unfold line': 'Desplegar línea',
+  'Completions': 'Sugerencias', 'Selection deleted': 'Selección borrada',
+};
+
+// Cambios hechos por el programa (cargar otro archivo): no son «la persona escribió» y no se guardan sobre el archivo anterior.
+const programmatic = Annotation.define();
+
+// Líneas resaltadas: un conjunto de números de línea (1…n) como estado del editor.
+const setHighlighted = StateEffect.define();
+const highlightedField = StateField.define({
+  create: () => new Set(),
+  update(value, tr) {
+    for (const e of tr.effects) if (e.is(setHighlighted)) return new Set(e.value);
+    if (!tr.docChanged || value.size === 0) return value;
+    // Si cambia el texto, cada línea resaltada sigue a su contenido.
+    const next = new Set();
+    for (const n of value) {
+      if (n > tr.startState.doc.lines) continue;
+      const pos = tr.changes.mapPos(tr.startState.doc.line(n).from, 1);
+      next.add(tr.state.doc.lineAt(pos).number);
+    }
+    return next;
+  },
+  provide: field => [
+    EditorView.decorations.from(field, set => view => {
+      const b = new RangeSetBuilder();
+      [...set].sort((a, c) => a - c).forEach(n => { if (n <= view.state.doc.lines) b.add(view.state.doc.line(n).from, view.state.doc.line(n).from, Decoration.line({ class: 'hce-hl' })); });
+      return b.finish();
+    }),
+  ],
+});
+const hlMarker = new (class extends GutterMarker { elementClass = 'hce-hl-gutter'; })();
+const hlGutter = gutterLineClass.compute([highlightedField], state => {
+  const b = new RangeSetBuilder();
+  [...state.field(highlightedField)].sort((a, c) => a - c).forEach(n => { if (n <= state.doc.lines) b.add(state.doc.line(n).from, state.doc.line(n).from, hlMarker); });
+  return b.finish();
+});
+
+/**
+ * Monta el editor en `parent`. Devuelve los mandos que usa la interfaz.
+ * opts: { doc, lang, wrap, highlighted:number[], onChange(doc), onCursor({line,col,sel,lines}), onHighlight(number[]), onSave() }
+ */
+export function mount(parent, opts) {
+  const langC = new Compartment(), wrapC = new Compartment(), readOnlyC = new Compartment();
+  const emitCursor = view => {
+    const sel = view.state.selection.main, line = view.state.doc.lineAt(sel.head);
+    opts.onCursor?.({ line: line.number, col: sel.head - line.from + 1, sel: Math.abs(sel.to - sel.from), lines: view.state.doc.lines, cursors: view.state.selection.ranges.length });
+  };
+  const toggleLine = (view, lineNo) => {
+    const cur = new Set(view.state.field(highlightedField));
+    cur.has(lineNo) ? cur.delete(lineNo) : cur.add(lineNo);
+    view.dispatch({ effects: setHighlighted.of([...cur]) });
+    opts.onHighlight?.([...cur].sort((a, b) => a - b));
+    return true;
+  };
+  const view = new EditorView({
+    parent,
+    state: EditorState.create({
+      doc: opts.doc || '',
+      extensions: [
+        EditorState.phrases.of(PHRASES),
+        ...(opts.nonce ? [EditorView.cspNonce.of(opts.nonce)] : []),
+        lineNumbers({ domEventHandlers: { mousedown: (v, block) => toggleLine(v, v.state.doc.lineAt(block.from).number) } }),
+        foldGutter({ markerDOM: open => { const s = document.createElement('span'); s.textContent = open ? '▾' : '▸'; s.title = open ? 'Plegar' : 'Desplegar'; return s; } }),
+        highlightActiveLineGutter(), highlightSpecialChars(), history(), drawSelection(), dropCursor(),
+        EditorState.allowMultipleSelections.of(true), indentOnInput(), indentUnit.of('  '), bracketMatching(), closeBrackets(),
+        autocompletion(), rectangularSelection(), crosshairCursor(), highlightActiveLine(), highlightSelectionMatches(),
+        search({ top: false }), syntaxHighlighting(highlight), theme, highlightedField, hlGutter,
+        keymap.of([
+          { key: 'Mod-s', preventDefault: true, run: () => { opts.onSave?.(); return true; } },
+          ...closeBracketsKeymap, ...defaultKeymap, ...searchKeymap, ...historyKeymap, ...foldKeymap, ...completionKeymap, indentWithTab,
+        ]),
+        langC.of([]),
+        wrapC.of(opts.wrap ? EditorView.lineWrapping : []),
+        readOnlyC.of(EditorState.readOnly.of(false)),
+        EditorView.contentAttributes.of({ 'aria-label': 'Editor de código', spellcheck: 'false', autocorrect: 'off', autocapitalize: 'off' }),
+        EditorView.updateListener.of(u => {
+          if (u.docChanged && !u.transactions.some(tr => tr.annotation(programmatic))) opts.onChange?.(u.state.doc.toString());
+          if (u.docChanged || u.selectionSet) emitCursor(u.view);
+        }),
+      ],
+    }),
+  });
+  if (opts.highlighted?.length) view.dispatch({ effects: setHighlighted.of(opts.highlighted) });
+  // El resaltado llega cuando se descarga su gramática; si mientras tanto se cambia de lenguaje, gana el último.
+  let langSeq = 0;
+  const applyLang = lang => {
+    const seq = ++langSeq;
+    return (LANGS[lang] || LANGS.txt)().then(ext => { if (seq === langSeq) view.dispatch({ effects: langC.reconfigure(ext) }); })
+      .catch(() => { if (seq === langSeq) view.dispatch({ effects: langC.reconfigure([]) }); });
+  };
+  const ready = applyLang(opts.lang);
+  emitCursor(view);
+  return {
+    view,
+    ready,
+    setDoc(doc, highlighted = []) {
+      // Otro archivo: estado nuevo (su propio deshacer), sin avisar de un cambio.
+      view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: doc }, effects: setHighlighted.of(highlighted), selection: { anchor: 0 }, annotations: programmatic.of(true) });
+      view.scrollDOM.scrollTop = 0;
+    },
+    setLang: lang => applyLang(lang),
+    setWrap: on => view.dispatch({ effects: wrapC.reconfigure(on ? EditorView.lineWrapping : []) }),
+    getDoc: () => view.state.doc.toString(),
+    focus: () => view.focus(),
+    measure: () => view.requestMeasure(),
+    destroy: () => view.destroy(),
+  };
+}
+
+export const LANGUAGES = Object.keys(LANGS);

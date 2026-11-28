@@ -368,3 +368,12 @@ THE SOFTWARE.
 
 - Source: https://github.com/unjs/uqr, npm `uqr` 0.1.2. License: MIT, Copyright (c) Project Nayuki, Copyright (c) 2023 Anthony Fu.
 - Bundled into `components/first-screen-branched-menu.bundle.js` to draw the account QR as SVG (as jalco-ui's Tip Jar does).
+
+## Editor de código (debajo de la bitácora)
+
+- **CodeMirror 6** — https://codemirror.net (`codemirror`, `@codemirror/*`, `@lezer/*` from npm, exact versions in
+  `first-screen-branched-menu-build/package.json`). License: MIT, Copyright (C) 2018-2021 by Marijn Haverbeke and others.
+  Bundled into `components/code-editor/` (built by the Dockerfile).
+- **shadcn/ui CodeBlock** — https://ui.shadcn.com. License: MIT, Copyright (c) 2023 shadcn. No code is copied:
+  `first-screen-branched-menu-build/CodeEditor.jsx` follows its anatomy (header with file icon and title, ghost icon actions for wrap,
+  download and copy, line numbers and highlighted lines) and its sample file.

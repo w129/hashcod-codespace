@@ -335,6 +335,7 @@ RUN cd /var/www/html/first-screen-branched-menu-build \
     && npm run build \
     && test -s /var/www/html/components/first-screen-branched-menu.bundle.js \
     && test -s /var/www/html/components/first-screen-branched-menu.bundle.css \
+    && test -s /var/www/html/components/code-editor/bundle-entry.js \
     && rm -rf /var/www/html/first-screen-branched-menu-build/node_modules /root/.npm
 
 # Build the Monaco + CodeTabs signed access gate shown over the blurred first screen.

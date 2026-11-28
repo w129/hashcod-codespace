@@ -39,10 +39,13 @@ const shots = process.env.RELEASE_SHOTS;
     const open = async () => { await page.goto(base + '/?intro=1', { waitUntil: 'domcontentloaded' }); await page.locator('#hashcodPlatformIntro').waitFor(); };
 
     // 1) La versión del repositorio, arriba a la derecha de la página de comienzo, a la altura del logo.
-    assert.equal(repoVersion.version, '200.10.9');
+    // Las versiones esperadas salen de la del repositorio (sube con cada cambio): fix +0.0.1, feature +0.1.0, major +1.0.0.
+    const [vMaj, vMin, vPat] = repoVersion.version.split('.').map(Number);
+    const v = repoVersion.version, vFix = `${vMaj}.${vMin}.${vPat + 1}`, vFeat = `${vMaj}.${vMin + 1}.0`, vMajor = `${vMaj + 1}.0.0`;
+    const re = x => x.replace(/\./g, '\\.');
     await open();
     await badge.waitFor();
-    assert.match(await badge.textContent(), /^v200\.10\.9/);
+    assert.match(await badge.textContent(), new RegExp('^v' + re(v)));
     const box = await badge.boundingBox(), logo = await page.locator('.hpi-logo').boundingBox(), vw = page.viewportSize().width;
     assert.ok(box.x + box.width <= vw && vw - (box.x + box.width) < 48, 'pegada al borde derecho');
     assert.ok(box.y < 60 && box.x > logo.x + logo.width, 'arriba, a la derecha del logo');
@@ -52,7 +55,7 @@ const shots = process.env.RELEASE_SHOTS;
     await badge.click();
     await card.waitFor();
     assert.equal(await badge.getAttribute('aria-expanded'), 'true');
-    assert.match(await card.textContent(), /v200\.10\.9.*estable.*Control de versiones en la página de comienzo/s);
+    assert.match(await card.textContent(), new RegExp('v' + re(v) + '.*estable.*' + repoVersion.history[0].title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 's'));
     assert.equal(await card.locator('.hpi-release-changes li').count(), repoVersion.history[0].changes.length);
     if (shots) await page.locator('.hpi-release').screenshot({ path: path.join(shots, 'version-historial.png') });
     await page.keyboard.press('Escape');
@@ -64,15 +67,15 @@ const shots = process.env.RELEASE_SHOTS;
 
     // 3) Un cambio sube la versión con el script y la página muestra la nueva; la anterior pasa al historial.
     const bump = (...args) => execFileSync('python3', [path.join(root, 'scripts/release-version.py'), ...args, '--file', versionFile], { encoding: 'utf8' }).trim();
-    assert.equal(bump('fix', 'Arreglo de prueba', 'Un arreglo.'), '200.10.10');
-    assert.equal(bump('feature', 'Función de prueba', 'Una función nueva.'), '200.11.0');
+    assert.equal(bump('fix', 'Arreglo de prueba', 'Un arreglo.'), vFix);
+    assert.equal(bump('feature', 'Función de prueba', 'Una función nueva.'), vFeat);
     await open();
-    assert.match(await badge.textContent(), /^v200\.11\.0/);
+    assert.match(await badge.textContent(), new RegExp('^v' + re(vFeat)));
     await badge.click();
-    assert.match(await card.locator('.hpi-release-older').textContent(), /v200\.10\.10.*Arreglo de prueba.*v200\.10\.9/s);
-    assert.equal(bump('major', 'Cambio grande', 'Algo grande.', '--pre'), '201.0.0');
+    assert.match(await card.locator('.hpi-release-older').textContent(), new RegExp('v' + re(vFix) + '.*Arreglo de prueba.*v' + re(v), 's'));
+    assert.equal(bump('major', 'Cambio grande', 'Algo grande.', '--pre'), vMajor);
     await open();
-    assert.match(await badge.textContent(), /v201\.0\.0\s*pre/);
+    assert.match(await badge.textContent(), new RegExp('v' + re(vMajor) + '\\s*pre'));
     assert.throws(() => bump('fix', 'Sin cambios'), /falta el título o al menos un cambio/);
 
     // 4) La insignia no estorba la entrada: el botón de entrar sigue funcionando.
@@ -91,6 +94,6 @@ const shots = process.env.RELEASE_SHOTS;
     await open();
     assert.equal(await badge.count(), 0);
     assert.deepEqual(errors, []);
-    console.log('Control de versiones: v200.10.9 arriba a la derecha de la página de comienzo, historial al pulsar (Escape y clic fuera lo cierran), fix/feature/major suben la versión y la página la muestra, pre-release, entrada intacta, móvil y version.json roto sin errores.');
+    console.log('Control de versiones: v' + v + ' arriba a la derecha de la página de comienzo, historial al pulsar (Escape y clic fuera lo cierran), fix/feature/major suben la versión y la página la muestra, pre-release, entrada intacta, móvil y version.json roto sin errores.');
   } finally { await browser?.close(); app?.close(); fs.rmSync(tmp, { recursive: true, force: true }); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

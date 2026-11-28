@@ -9,6 +9,7 @@ import './activity-graph.css';
 import InfoCenter, { INFO_SECTIONS, isInfoSection } from './InfoCenter';
 import AccountQrCard from './AccountQrCard';
 import PlatformJournal from './PlatformJournal';
+import InternetSpeed from './InternetSpeed';
 
 // Next to "Inicio": "Prueba" while the free trial month is active, "Suscripción" once Hashcod Pro is
 // paid, nothing otherwise (free mode with neither). Reads the same /api/platform-period the checkout
@@ -31,7 +32,8 @@ function SubscriptionBadge() {
 const items = [
   {
     label: 'Inicio',
-    badge: <SubscriptionBadge />,
+    // A la derecha: la velocidad de internet de la persona, medida contra la plataforma (InternetSpeed.jsx).
+    badge: <><SubscriptionBadge /><InternetSpeed /></>,
     // Todo lo esencial de la plataforma: cada opción abre su sección del Centro de información (InfoCenter.jsx).
     children: INFO_SECTIONS.map(({ value, label, icon }) => ({ value, label, icon }))
   },
@@ -424,7 +426,7 @@ function mountBranchedMenu() {
   node.dataset.reactMounted = 'true';
   window.HashcodFirstScreenBranchedMenu = Object.freeze({
     mounted: true,
-    version: '20261127-info-center1'
+    version: '20261128-speed1'
   });
   return true;
 }

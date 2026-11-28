@@ -363,18 +363,3 @@ THE SOFTWARE.
 
 - Source: https://github.com/unjs/uqr, npm `uqr` 0.1.2. License: MIT, Copyright (c) Project Nayuki, Copyright (c) 2023 Anthony Fu.
 - Bundled into `components/first-screen-branched-menu.bundle.js` to draw the account QR as SVG (as jalco-ui's Tip Jar does).
-
-## Shogi (将棋) al entrar a la plataforma
-
-- **shogi-board** — https://github.com/murosan/shogi-board. Code license: MIT, Copyright (c) 2017 - murosan. Only the layout idea is
-  taken (board in the middle, pieces in hand beside it, a move list with first/previous/next/last navigation):
-  `first-screen-branched-menu-build/shogi/ShogiGame.jsx`. No code is copied. Its piece and board images are CC BY-NC-SA / CC BY-NC
-  (non-commercial) and are **not** used: the pieces are drawn in SVG by `shogi/Koma.jsx`.
-- **rshogi** — https://github.com/SH11235/rshogi. License: GPL-3.0-or-later. No code is used. The engine in
-  `opencriptg-web/internal/shogi` is original; it follows the publicly documented ideas rshogi also implements (USI/SFEN, iterative
-  deepening search, a separate mate search). Because of the GPL, rshogi is not linked into or shipped with the platform.
-- **shogi_addon_for_Anki** — https://github.com/tokoharu/shogi_addon_for_Anki. No license is published, so nothing is copied; only
-  the idea of loading a position from SFEN (the «Importar SFEN» panel) and exporting KIF.
-- **qipaiyouxi** — https://github.com/bizzancodex/qipaiyouxi. MIT. Reviewed and not used: it holds card and mahjong games, no shogi.
-- **Noto Serif JP** (kanji of the pieces, subset of the characters used) — `assets/shogi/shogi-kanji.woff2`, from Google Fonts.
-  License: SIL Open Font License 1.1, Copyright 2017 Adobe Systems Incorporated (https://openfontlicense.org).

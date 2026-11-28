@@ -1,6 +1,5 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import ShogiGate from './shogi/ShogiGate';
 import BranchedMenu from './BranchedMenu';
 import { ActivityGraph } from './ActivityGraph';
 import { recordPlatformVisit } from './lib/platform-visits';
@@ -425,7 +424,7 @@ function mountBranchedMenu() {
   node.dataset.reactMounted = 'true';
   window.HashcodFirstScreenBranchedMenu = Object.freeze({
     mounted: true,
-    version: '20261128-shogi1'
+    version: '20261127-info-center1'
   });
   return true;
 }
@@ -471,20 +470,9 @@ function mountAccountQr() {
   wait.observe(document.body, { childList: true });
 }
 
-// Shogi al entrar (shogi/ShogiGate.jsx, docs/SHOGI.md): su raíz cuelga de <html>, no de <body>, para quedar por encima de todo y para
-// que dejar la plataforma inerte mientras está abierto no la afecte a ella.
-function mountShogi() {
-  if (document.getElementById('hashcodShogiMount')) return;
-  const host = document.createElement('div');
-  host.id = 'hashcodShogiMount';
-  document.documentElement.appendChild(host);
-  createRoot(host).render(<PanelBoundary><ShogiGate /></PanelBoundary>);
-}
-
 function mountFirstScreenReactIslands() {
   mountBranchedMenu();
   mountAccountQr();
-  mountShogi();
   redeemInviteFromUrl();
 }
 

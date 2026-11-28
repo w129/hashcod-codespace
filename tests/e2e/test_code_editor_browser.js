@@ -51,7 +51,7 @@ const shots = process.env.EDITOR_SHOTS;
     // 1) El ejemplo del CodeBlock: route.ts, líneas 6–10 resaltadas y TypeScript coloreado.
     assert.equal(await card.locator('.hce-name').textContent(), 'app/api/chat/route.ts');
     assert.equal(await card.locator('.cm-line.hce-hl').count(), 5);
-    await page.waitForFunction(() => [...document.querySelectorAll('section.hce .cm-line span')].some(s => s.textContent === 'import' && getComputedStyle(s).color === 'rgb(207, 34, 46)'), null, { timeout: 15000 });
+    await page.waitForFunction(() => [...(document.querySelector('section.hce .hce-host')?.shadowRoot?.querySelectorAll('.cm-line span') || [])].some(s => s.textContent === 'import' && getComputedStyle(s).color === 'rgb(207, 34, 46)'), null, { timeout: 15000 });
     assert.equal(await card.locator('.hce-lang select').inputValue(), 'ts');
     if (shots) { await page.waitForTimeout(400); await card.screenshot({ path: path.join(shots, 'editor-tarjeta.png') }); }
 
@@ -61,7 +61,7 @@ const shots = process.env.EDITOR_SHOTS;
     assert.match(await cm.textContent(), /probado en Hashcod/);
     assert.match(await card.locator('.hce-status').textContent(), /Ln 14, Col 22/);
     await page.keyboard.press('Control+z');
-    await page.waitForFunction(() => !/probado en Hashcod/.test(document.querySelector('section.hce .cm-content').textContent));
+    await page.waitForFunction(() => !/probado en Hashcod/.test(document.querySelector('section.hce .hce-host').shadowRoot.querySelector('.cm-content').textContent));
     await card.locator('.cm-lineNumbers .cm-gutterElement', { hasText: /^2$/ }).click();
     assert.equal(await card.locator('.cm-line.hce-hl').count(), 6, 'la línea 2 queda resaltada');
 
@@ -71,7 +71,7 @@ const shots = process.env.EDITOR_SHOTS;
     await find.waitFor();
     assert.equal(await find.getAttribute('placeholder'), 'Buscar');
     await find.pressSequentially('messages');
-    await page.waitForFunction(() => document.querySelectorAll('section.hce .cm-searchMatch').length >= 2, null, { timeout: 5000 });
+    await page.waitForFunction(() => document.querySelector('section.hce .hce-host').shadowRoot.querySelectorAll('.cm-searchMatch').length >= 2, null, { timeout: 5000 });
     await page.keyboard.press('Escape');
     await card.getByRole('button', { name: 'Ajustar líneas' }).click();
     assert.equal(await card.locator('.cm-content.cm-lineWrapping').count(), 1);
@@ -91,7 +91,7 @@ const shots = process.env.EDITOR_SHOTS;
     const rename = card.locator('.hce-name-input');
     await rename.fill('hola.py'); await rename.press('Enter');
     await cm.click(); await page.keyboard.type('def saludo(nombre):\n    return f"Hola {nombre}"');
-    await page.waitForFunction(() => [...document.querySelectorAll('section.hce .cm-line span')].some(s => s.textContent === 'def' && getComputedStyle(s).color === 'rgb(207, 34, 46)'), null, { timeout: 15000 });
+    await page.waitForFunction(() => [...(document.querySelector('section.hce .hce-host')?.shadowRoot?.querySelectorAll('.cm-line span') || [])].some(s => s.textContent === 'def' && getComputedStyle(s).color === 'rgb(207, 34, 46)'), null, { timeout: 15000 });
     assert.equal(await card.locator('.hce-lang select').inputValue(), 'py');
     assert.ok(coreRequests.filter(u => /chunk-/.test(u)).length >= 2, 'la gramática de Python llegó en su propio trozo');
 
@@ -138,7 +138,7 @@ const shots = process.env.EDITOR_SHOTS;
     await card.locator('.cm-editor').waitFor();
     assert.match(await cm.textContent(), /print\(saludo\("Ana"\)\)/);
     await cm.click(); await page.keyboard.press('Control+z');
-    await page.waitForFunction(() => !/print\(saludo/.test(document.querySelector('section.hce .cm-content').textContent));
+    await page.waitForFunction(() => !/print\(saludo/.test(document.querySelector('section.hce .hce-host').shadowRoot.querySelector('.cm-content').textContent));
 
     // 8) Al recargar sigue todo: pestañas, contenido, líneas resaltadas.
     await page.waitForTimeout(700);
@@ -149,6 +149,36 @@ const shots = process.env.EDITOR_SHOTS;
     await card.locator('.hce-tab button', { hasText: 'route.ts' }).click();
     assert.equal(await card.locator('.cm-line.hce-hl').count(), 6);
 
+    // 8b) Como en producción al entrar por el candado: el documento trae nonces que no coinciden con la cabecera CSP. Los scripts
+    //     cargan igual ('self'), pero un <style> con ese nonce quedaría bloqueado. El editor tiene que verse bien igual.
+    const stale = await ctx.newPage();
+    stale.on('pageerror', e => errors.push(e.message));
+    await stale.route('**/api/platform-period', r => r.fulfill({ json: { ok: true, state: 'active', subscription: { tier: 'pro', expiresAt: exp }, days: 10, expiresAt: exp, serverNow: now } }));
+    await stale.route(u => new URL(u).pathname === '/', async route => {
+      const res = await route.fetch();
+      const html = (await res.text()).replace(/nonce="[^"]*"/g, 'nonce="nonce-de-otra-respuesta"');
+      await route.fulfill({ response: res, body: html });
+    });
+    const staleCsp = [];
+    stale.on('console', m => { if (/Content Security Policy/i.test(m.text())) staleCsp.push(m.text()); });
+    await stale.goto(base + '/', { waitUntil: 'domcontentloaded' });
+    const sCard = stale.locator('section.hce');
+    await sCard.waitFor({ timeout: 30000 }); await sCard.scrollIntoViewIfNeeded();
+    await sCard.locator('.hce-block[data-status="ready"] .cm-editor').waitFor({ timeout: 30000 });
+    const layout = await stale.evaluate(() => {
+      const r = document.querySelector('section.hce .hce-host').shadowRoot;
+      const ed = r.querySelector('.cm-editor'), g = r.querySelector('.cm-gutters'), c = r.querySelector('.cm-content');
+      const kw = [...r.querySelectorAll('.cm-line span')].find(s => s.textContent === 'import');
+      return { editor: getComputedStyle(ed).display, gutters: getComputedStyle(g).display, gutterRight: g.getBoundingClientRect().right, contentLeft: c.getBoundingClientRect().left,
+        keyword: kw && getComputedStyle(kw).color };
+    });
+    assert.equal(layout.editor, 'flex', 'estilos de CodeMirror aplicados: ' + JSON.stringify(layout));
+    assert.equal(layout.gutters, 'flex');
+    assert.ok(layout.contentLeft >= layout.gutterRight - 1, 'números a la izquierda del código, no encima');
+    await stale.waitForFunction(() => [...document.querySelector('section.hce .hce-host').shadowRoot.querySelectorAll('.cm-line span')].some(s => s.textContent === 'import' && getComputedStyle(s).color === 'rgb(207, 34, 46)'), null, { timeout: 15000 });
+    assert.ok(staleCsp.some(t => /style|nonce/i.test(t)) || staleCsp.length === 0, 'solo avisos esperables');
+    await stale.close();
+
     // 9) Móvil: dentro de la pantalla, sin desplazamiento horizontal de la página.
     await page.setViewportSize({ width: 390, height: 844 });
     await page.waitForTimeout(500);
@@ -157,7 +187,7 @@ const shots = process.env.EDITOR_SHOTS;
     assert.ok(bb.x >= 0 && bb.x + bb.width <= 390, 'el editor cabe en el móvil: ' + JSON.stringify(bb));
     if (shots) await card.screenshot({ path: path.join(shots, 'editor-movil.png') });
 
-    assert.deepEqual(csp, [], 'sin bloqueos de la CSP');
+    assert.deepEqual(csp, [], 'sin bloqueos de la CSP en la página normal');
     assert.deepEqual(errors, []);
     console.log('Editor de código: núcleo cargado al aparecer con la CSP real, TypeScript/Python/Go coloreados (gramática aparte), líneas resaltadas, escribir/deshacer, buscar en español, ajustar líneas, copiar y descargar exactos, archivo nuevo y renombrar, abrir del equipo, cerrar y deshacer, vista amplia con el mismo historial, guardado al recargar y móvil.');
   } finally { await browser?.close(); app?.close(); fs.rmSync(tmp, { recursive: true, force: true }); }

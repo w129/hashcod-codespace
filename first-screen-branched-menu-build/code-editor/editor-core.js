@@ -152,13 +152,24 @@ export function mount(parent, opts) {
     opts.onHighlight?.([...cur].sort((a, b) => a - b));
     return true;
   };
+  // El editor vive en un Shadow DOM: ahí CodeMirror pone sus estilos con hojas construidas (adoptedStyleSheets), que la CSP de la
+  // página no bloquea aunque el documento traiga nonces de otra respuesta (al entrar por el candado), y ningún CSS de la plataforma
+  // lo desordena.
+  const shadow = parent.shadowRoot || parent.attachShadow({ mode: 'open' });
+  shadow.replaceChildren();
+  const frame = new CSSStyleSheet();
+  frame.replaceSync(':host{display:block;height:100%;min-height:0}.hce-root{height:100%}');
+  shadow.adoptedStyleSheets = [frame];
+  const holder = document.createElement('div');
+  holder.className = 'hce-root';
+  shadow.appendChild(holder);
   const view = new EditorView({
-    parent,
+    parent: holder,
+    root: shadow,
     state: EditorState.create({
       doc: opts.doc || '',
       extensions: [
         EditorState.phrases.of(PHRASES),
-        ...(opts.nonce ? [EditorView.cspNonce.of(opts.nonce)] : []),
         lineNumbers({ domEventHandlers: { mousedown: (v, block) => toggleLine(v, v.state.doc.lineAt(block.from).number) } }),
         foldGutter({ markerDOM: open => { const s = document.createElement('span'); s.textContent = open ? '▾' : '▸'; s.title = open ? 'Plegar' : 'Desplegar'; return s; } }),
         highlightActiveLineGutter(), highlightSpecialChars(), history(), drawSelection(), dropCursor(),

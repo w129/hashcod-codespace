@@ -25,6 +25,8 @@ del archivo, acciones (ajustar líneas, descargar, copiar, vista amplia) y el c�
 
 El núcleo es un módulo aparte (`components/code-editor/`, ~120 KB comprimido) que se descarga solo cuando el editor aparece en
 pantalla; cada lenguaje es un trozo propio (25–35 KB) que llega al abrir un archivo de ese tipo. Mientras tanto se ve el código
-tal cual. La CSP de la página se respeta: CodeMirror usa su nonce para sus estilos.
+tal cual. El editor vive en un Shadow DOM: CodeMirror pone ahí sus estilos con hojas construidas (`adoptedStyleSheets`), que la
+CSP no bloquea aunque el documento traiga nonces de otra respuesta (pasa al entrar por el candado: antes el editor salía
+desarmado, con los números encima del código), y ningún CSS de la plataforma lo afecta. La prueba reproduce ese caso.
 
 Prueba: `node tests/e2e/test_code_editor_browser.js` (con `npm run build` hecho en `first-screen-branched-menu-build`).

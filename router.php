@@ -165,6 +165,12 @@ if ($bootstrapSyncPath === '/api/pro/cedula') {
     require __DIR__ . '/pro-cedula-api.php';
     exit;
 }
+if ($bootstrapSyncPath === '/api/shogi') {
+    // Shogi (将棋) al entrar a la plataforma: la partida de cada persona, con el servidor como árbitro (shogi-api.php, docs/SHOGI.md).
+    $_SERVER['REQUEST_URI'] = '/api/admin-device/status';
+    require __DIR__ . '/shogi-api.php';
+    exit;
+}
 if ($bootstrapSyncPath === '/api/platform-journal') {
     // Bitácora diaria (debajo de Actividad): solo lectura, con el mismo visitante o la cuenta con sesión. platform-journal-api.php
     $_SERVER['REQUEST_URI'] = '/api/admin-device/status';

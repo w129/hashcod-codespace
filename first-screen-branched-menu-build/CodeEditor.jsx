@@ -11,7 +11,7 @@ import {
 } from '@hugeicons/core-free-icons';
 import './code-editor.css';
 
-const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261128-editor1';
+const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261128-editor2';
 const STORE_KEY = 'hashcodCodeEditor';
 const MAX_FILES = 12, MAX_FILE = 512 * 1024, MAX_OPEN = 1024 * 1024;
 const Icon = ({ icon, size = 14 }) => <HugeiconsIcon icon={icon} size={size} strokeWidth={1.8} aria-hidden="true" />;
@@ -116,7 +116,6 @@ export default function CodeEditor() {
     setStatus('loading');
     loadCore().then(core => {
       if (editor.current) return;
-      host.current.textContent = '';
       const f = filesRef.current.find(x => x.id === activeRef.current) || filesRef.current[0];
       editor.current = core.mount(host.current, {
         doc: f.doc, lang: langOf(f.name), wrap, highlighted: f.highlighted,
@@ -201,7 +200,7 @@ export default function CodeEditor() {
 
   React.useEffect(() => {
     if (!expanded) return undefined;
-    const onKey = e => { if (e.key === 'Escape' && !e.defaultPrevented && !document.querySelector('.hce-wide .cm-panels, .hce-wide .cm-tooltip-autocomplete')) { e.preventDefault(); setExpanded(false); } };
+    const onKey = e => { if (e.key === 'Escape' && !e.defaultPrevented && !host.current?.shadowRoot?.querySelector('.cm-panels, .cm-tooltip-autocomplete')) { e.preventDefault(); setExpanded(false); } };
     window.addEventListener('keydown', onKey);
     const html = document.documentElement, prev = html.style.overflow; html.style.overflow = 'hidden';
     return () => { window.removeEventListener('keydown', onKey); html.style.overflow = prev; };

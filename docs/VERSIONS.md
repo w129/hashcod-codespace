@@ -27,3 +27,6 @@ python3 scripts/release-version.py fix "Título" "Qué cambió" ["Otro cambio" .
 Un `version.json` roto no rompe la página: solo oculta la insignia.
 
 Prueba: `node tests/e2e/test_release_badge_browser.js`.
+
+A la izquierda de la versión va el ticker de HSC (icono de la plataforma, «HSC», 234.06 y el alza «$34.02» en verde), adaptado del
+Ticker de Kibo UI. Son valores fijos que muestra la página; no vienen de ningún mercado.

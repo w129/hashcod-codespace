@@ -377,3 +377,9 @@ THE SOFTWARE.
 - **shadcn/ui CodeBlock** — https://ui.shadcn.com. License: MIT, Copyright (c) 2023 shadcn. No code is copied:
   `first-screen-branched-menu-build/CodeEditor.jsx` follows its anatomy (header with file icon and title, ghost icon actions for wrap,
   download and copy, line numbers and highlighted lines) and its sample file.
+
+## Kibo UI Ticker (página de comienzo)
+
+- Source: https://www.kibo-ui.com/components/ticker (Kibo UI, by Hayden Bleasel). License: MIT.
+- Ported to plain JavaScript + CSS in `components/platform-intro.js` / `platform-intro.css` (no React on that page): round 28 px icon
+  with border, medium-weight symbol, muted price, green change with its 12 px triangle path. The icon is the platform's own `favicon.svg`.

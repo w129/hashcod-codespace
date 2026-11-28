@@ -49,6 +49,14 @@ const shots = process.env.RELEASE_SHOTS;
     const box = await badge.boundingBox(), logo = await page.locator('.hpi-logo').boundingBox(), vw = page.viewportSize().width;
     assert.ok(box.x + box.width <= vw && vw - (box.x + box.width) < 48, 'pegada al borde derecho');
     assert.ok(box.y < 60 && box.x > logo.x + logo.width, 'arriba, a la derecha del logo');
+    // El ticker de HSC, a la izquierda de la versión: icono de la plataforma, símbolo, valor y alza en verde.
+    const ticker = page.locator('.hpi-ticker');
+    assert.deepEqual(await ticker.locator('.hpi-ticker-symbol, .hpi-ticker-price, .hpi-ticker-change').allTextContents(), ['HSC', '234.06', '$34.02']);
+    assert.match(await ticker.locator('.hpi-ticker-icon img').getAttribute('src'), /favicon\.svg/);
+    assert.equal(await ticker.locator('.hpi-ticker-icon img').evaluate(i => i.complete && i.naturalWidth > 0), true, 'el icono carga');
+    assert.equal(await ticker.locator('.hpi-ticker-change').evaluate(n => getComputedStyle(n).color), 'rgb(22, 163, 74)', 'el alza en verde');
+    const tb = await ticker.boundingBox();
+    assert.ok(tb.x + tb.width <= box.x && box.x - (tb.x + tb.width) <= 14 && Math.abs((tb.y + tb.height / 2) - (box.y + box.height / 2)) < 2, 'justo a la izquierda de la versión, alineado: ' + JSON.stringify({ tb, box }));
     if (shots) { await page.waitForTimeout(900); await page.screenshot({ path: path.join(shots, 'version-insignia.png') }); }
 
     // 2) Al pulsarla: la tarjeta con la versión, su título y los cambios. Escape y un clic fuera la cierran.
@@ -61,7 +69,9 @@ const shots = process.env.RELEASE_SHOTS;
     await page.keyboard.press('Escape');
     await card.waitFor({ state: 'hidden' });
     assert.equal(await page.locator('#hashcodPlatformIntro').count(), 1, 'Escape solo cierra la tarjeta');
+    const tickerBefore = await ticker.boundingBox();
     await badge.click(); await card.waitFor();
+    assert.deepEqual(await ticker.boundingBox(), tickerBefore, 'abrir el historial no mueve el ticker');
     await page.mouse.click(700, 500);
     await card.waitFor({ state: 'hidden' });
 
@@ -87,6 +97,9 @@ const shots = process.env.RELEASE_SHOTS;
     await open();
     const m = await badge.boundingBox();
     assert.ok(m.x + m.width <= 390 && m.height <= 30, 'compacta en móvil: ' + JSON.stringify(m));
+    const [lg, tk] = [await page.locator('.hpi-logo').boundingBox(), await page.locator('.hpi-ticker').boundingBox()];
+    assert.ok(tk.y >= lg.y + lg.height || tk.x >= lg.x + lg.width, 'en móvil el ticker no tapa el logo: ' + JSON.stringify({ lg, tk }));
+    assert.ok(tk.x >= 0, 'el ticker cabe en la pantalla');
     if (shots) { await page.waitForTimeout(900); await page.screenshot({ path: path.join(shots, 'version-movil.png') }); }
 
     // 6) Un version.json roto no rompe la página: solo no hay insignia.

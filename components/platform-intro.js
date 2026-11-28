@@ -73,6 +73,112 @@
   logo.width = 778; logo.height = 154; logo.decoding = 'async';
   logo.alt = 'Hashcod Codespace · PSOT · Registro de comprobación';
   root.appendChild(stage); root.appendChild(logo); root.appendChild(button);
+
+  // Control de versiones arriba a la derecha (docs/VERSIONS.md): la versión de la plataforma, que sube con cada cambio
+  // (scripts/release-version.py → version.json; el servidor la deja en #hashcodRelease). Adaptación sin framework del ReleaseBadge
+  // de jalco-ui (ui.justinlevine.me, MIT, por Justin Levine): insignia «inline» con su icono de etiqueta, el divisor y la fecha
+  // relativa, y su disposición «card» para el detalle, aquí con el historial de cambios en lugar del enlace a GitHub.
+  (function releaseBadge() {
+    var data = null;
+    try { data = JSON.parse((doc.getElementById('hashcodRelease') || {}).textContent || 'null'); } catch (e) { data = null; }
+    if (!data || !/^\d+\.\d+\.\d+$/.test(String(data.version))) return;
+    var ns = 'http://www.w3.org/2000/svg';
+    function icon(kind) {
+      var svgEl = doc.createElementNS(ns, 'svg');
+      svgEl.setAttribute('viewBox', '0 0 16 16'); svgEl.setAttribute('aria-hidden', 'true'); svgEl.setAttribute('focusable', 'false');
+      var path = doc.createElementNS(ns, 'path');
+      if (kind === 'tag') {
+        svgEl.setAttribute('fill', 'currentColor');
+        path.setAttribute('d', 'M1 7.775V2.75C1 1.784 1.784 1 2.75 1h5.025c.464 0 .91.184 1.238.513l6.25 6.25a1.75 1.75 0 0 1 0 2.474l-5.026 5.026a1.75 1.75 0 0 1-2.474 0l-6.25-6.25A1.752 1.752 0 0 1 1 7.775Zm1.5 0c0 .066.026.13.073.177l6.25 6.25a.25.25 0 0 0 .354 0l5.025-5.025a.25.25 0 0 0 0-.354l-6.25-6.25a.25.25 0 0 0-.177-.073H2.75a.25.25 0 0 0-.25.25ZM6 5a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z');
+      } else {
+        svgEl.setAttribute('fill', 'none'); svgEl.setAttribute('stroke', 'currentColor'); svgEl.setAttribute('stroke-width', '1.5');
+        svgEl.setAttribute('stroke-linecap', 'round'); svgEl.setAttribute('stroke-linejoin', 'round');
+        var rect = doc.createElementNS(ns, 'rect');
+        rect.setAttribute('x', '2'); rect.setAttribute('y', '3'); rect.setAttribute('width', '12'); rect.setAttribute('height', '11'); rect.setAttribute('rx', '1.5');
+        svgEl.appendChild(rect);
+        path.setAttribute('d', 'M5 1v3M11 1v3M2 7h12');
+      }
+      svgEl.appendChild(path);
+      return svgEl;
+    }
+    function el(tag, cls, text) { var n = doc.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+    // Fecha relativa en español, como formatRelativeDate de jalco-ui.
+    function ago(iso) {
+      var t = Date.parse(iso || ''); if (!isFinite(t)) return '';
+      var days = Math.floor((Date.now() - t) / 86400000);
+      if (days <= 0) return 'hoy';
+      if (days === 1) return 'ayer';
+      if (days < 30) return 'hace ' + days + ' días';
+      if (days < 365) { var m = Math.floor(days / 30); return 'hace ' + m + (m === 1 ? ' mes' : ' meses'); }
+      var y = Math.floor(days / 365); return 'hace ' + y + (y === 1 ? ' año' : ' años');
+    }
+    function fullDate(iso) {
+      var t = Date.parse(iso || ''); if (!isFinite(t)) return '';
+      try { return new Intl.DateTimeFormat('es', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(t)); } catch (e) { return ''; }
+    }
+    var tag = 'v' + data.version, pre = data.channel === 'pre';
+    var wrap = el('div', 'hpi-release');
+    var badge = el('button', 'hpi-release-badge');
+    badge.type = 'button'; badge.id = 'hashcodReleaseBadge';
+    badge.setAttribute('aria-expanded', 'false'); badge.setAttribute('aria-controls', 'hashcodReleaseCard');
+    badge.setAttribute('aria-label', 'Versión ' + data.version + (pre ? ' (prueba previa)' : '') + ': ver los cambios');
+    badge.appendChild(icon('tag'));
+    badge.appendChild(el('span', 'hpi-release-tag', tag));
+    if (pre) badge.appendChild(el('span', 'hpi-release-pre', 'pre'));
+    var when = ago(data.publishedAt);
+    if (when) { badge.appendChild(el('span', 'hpi-release-divider')); badge.appendChild(el('span', 'hpi-release-date', when)); }
+    wrap.appendChild(badge);
+
+    var card = el('div', 'hpi-release-card');
+    card.id = 'hashcodReleaseCard'; card.hidden = true;
+    card.setAttribute('role', 'region'); card.setAttribute('aria-label', 'Control de versiones');
+    var history = Array.isArray(data.history) ? data.history : [];
+    var current = history[0] && history[0].version === data.version ? history[0] : null;
+    var head = el('div', 'hpi-release-card-head');
+    var title = el('div', 'hpi-release-card-tag');
+    title.appendChild(icon('tag')); title.appendChild(el('strong', null, tag));
+    title.appendChild(el('span', pre ? 'hpi-release-pre' : 'hpi-release-stable', pre ? 'pre-release' : 'estable'));
+    head.appendChild(title);
+    card.appendChild(head);
+    card.appendChild(el('p', 'hpi-release-name', (current && current.title) || data.product || 'Hashcod Codespace'));
+    if (data.publishedAt) {
+      var meta = el('p', 'hpi-release-meta');
+      meta.appendChild(icon('calendar'));
+      meta.appendChild(el('span', null, fullDate(data.publishedAt) + (when ? ' · ' + when : '')));
+      card.appendChild(meta);
+    }
+    if (current && current.changes && current.changes.length) {
+      var list = el('ul', 'hpi-release-changes');
+      current.changes.forEach(function (c) { list.appendChild(el('li', null, c)); });
+      card.appendChild(list);
+    }
+    var older = history.filter(function (h) { return h.version !== data.version; }).slice(0, 5);
+    if (older.length) {
+      card.appendChild(el('p', 'hpi-release-eyebrow', 'Versiones anteriores'));
+      var ol = el('ul', 'hpi-release-older');
+      older.forEach(function (h) {
+        var li = el('li');
+        li.appendChild(el('span', 'hpi-release-older-tag', 'v' + h.version));
+        li.appendChild(el('span', 'hpi-release-older-title', h.title || ''));
+        li.appendChild(el('span', 'hpi-release-older-date', ago(h.publishedAt)));
+        ol.appendChild(li);
+      });
+      card.appendChild(ol);
+    }
+    wrap.appendChild(card);
+    root.appendChild(wrap);
+
+    function setOpen(open) {
+      card.hidden = !open;
+      badge.setAttribute('aria-expanded', open ? 'true' : 'false');
+      wrap.classList.toggle('is-open', open);
+    }
+    badge.addEventListener('click', function (e) { e.stopPropagation(); setOpen(card.hidden); });
+    root.addEventListener('click', function (e) { if (!wrap.contains(e.target)) setOpen(false); });
+    root.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !card.hidden) { e.preventDefault(); e.stopPropagation(); setOpen(false); badge.focus(); }
+    });
+  })();
   // Child of <html>, not of <body>: a transform, filter or contain on <body> (or an ancestor) would otherwise become the containing block of
   // this fixed overlay and shrink it to the body's box, leaving a strip of the platform visible beside and below the welcome.
   doc.documentElement.appendChild(root);

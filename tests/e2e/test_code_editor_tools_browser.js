@@ -50,11 +50,11 @@ const shots = process.env.EDITOR_SHOTS;
       if (text) await page.keyboard.insertText(text);
     };
 
-    // 1) La barra de herramientas va encima de las pestañas; GitHub es la primera, con su icono.
+    // 1) La barra de herramientas va encima de las pestañas; (+) Crear y Archivos primero, luego GitHub con su icono.
     const tb = await card.locator('.hce-toolbar').boundingBox(), tabsBox = await card.locator('.hce-tabs').boundingBox();
     assert.ok(tb.y + tb.height <= tabsBox.y + 1, 'arriba de las pestañas');
-    assert.equal(await card.locator('.hce-toolbar .hce-tool').count(), 15);
-    assert.equal(await card.locator('.hce-toolbar .hce-tool').first().getAttribute('data-tool'), 'github');
+    assert.equal(await card.locator('.hce-toolbar .hce-tool').count(), 17);
+    assert.deepEqual(await card.locator('.hce-toolbar .hce-tool').evaluateAll(n => n.slice(0, 3).map(b => b.dataset.tool)), ['create', 'files', 'github'], '(+) Crear y Archivos, luego GitHub');
     assert.equal(await tool('github').locator('svg path').count(), 1, 'icono de GitHub');
     if (shots) { await page.waitForTimeout(300); await card.screenshot({ path: path.join(shots, 'ide-barra.png') }); }
 
@@ -104,7 +104,7 @@ const shots = process.env.EDITOR_SHOTS;
     assert.equal(await shadow(() => getComputedStyle(document.querySelector('section.hce .hce-host').shadowRoot.querySelector('.cm-editor')).color), 'rgb(230, 237, 243)');
     await tool('zoomin').click(); await tool('zoomin').click();
     assert.equal(await shadow(() => getComputedStyle(document.querySelector('section.hce .hce-host').shadowRoot.querySelector('.cm-editor')).fontSize), '14.5px');
-    assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('hashcodCodeEditorPrefs'))), { dark: true, fontSize: 14.5 });
+    assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('hashcodCodeEditorPrefs'))), { dark: true, fontSize: 14.5, explorer: false, collapsed: [] });
 
     // 6) Plegar y desplegar todo, buscar, ir a línea.
     await card.locator('.hce-tab button', { hasText: 'route.ts' }).click();

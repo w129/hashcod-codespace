@@ -57,7 +57,8 @@ export default function GitHubPanel({ files, file, initialTab = 'repo', onClose,
     onToast?.(`Conectado a GitHub como ${u.login}.`);
   });
   const disconnect = () => { saveToken(''); setToken(''); setUser(null); setResult(null); setError(''); onToast?.('GitHub desconectado: el token se borró de este navegador.'); };
-  const nonEmpty = files.filter(f => f.doc.length > 0);
+  // Los vacíos no se suben, salvo los .gitkeep de las carpetas vacías (GitHub no guarda carpetas sin nada dentro).
+  const nonEmpty = files.filter(f => f.doc.length > 0 || f.keep);
   const create = () => run('Creando el repositorio…', async () => {
     if (!nonEmpty.length) throw new Error('No hay nada que subir: todos los archivos están vacíos.');
     const { repo: r, commit } = await createRepoWithFiles(token, { name: draft.name, description: draft.description, isPrivate: draft.isPrivate }, nonEmpty, setStep);

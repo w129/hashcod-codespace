@@ -24,6 +24,8 @@ del archivo, acciones (ajustar líneas, descargar, copiar, vista amplia) y el c�
 
 | Herramienta | Qué hace |
 | --- | --- |
+| **(+) Crear** | Abre hacia abajo el menú de crear: archivo nuevo, carpeta nueva (admite rutas como `src/app`), abrir de tu equipo y plantillas (README.md, .gitignore, package.json, index.html y «Proyecto web», una carpeta con HTML, CSS y JavaScript enlazados). Teclado de menú: ↑/↓, Inicio/Fin, Enter, Esc. Es el lugar para sumar las próximas herramientas de crear. |
+| **Archivos** | Explorador desplegable con el árbol de carpetas y archivos (insignias de color por tipo, el archivo actual resaltado): tocar un archivo lo abre; en cada carpeta, crear un archivo o una carpeta dentro y borrarla si está vacía; plegar todas; teclado de árbol (flechas, Inicio/Fin). En la tarjeta angosta va encima del código; en la vista amplia, a la izquierda. Las carpetas y lo plegado se recuerdan. |
 | **GitHub** | Conecta tu cuenta con un token personal (enlace para crearlo con los permisos «repo» y «gist» ya marcados) y crea un repositorio (privado o público) con todos los archivos abiertos en el primer commit; después, «Subir cambios» hace un commit nuevo. El token solo vive en tu navegador (en la pestaña, o recordado si lo eliges) y se usa directo con api.github.com: **nunca pasa por el servidor de Hashcod**. |
 | **Gist** | Publica el archivo actual como Gist (secreto o público). |
 | **Ejecutar** (Ctrl+Enter) | Corre JavaScript en un worker aparte, sin acceso a la página ni a la red; su consola sale abajo; se detiene a los 5 s; admite `await`. |
@@ -31,7 +33,7 @@ del archivo, acciones (ajustar líneas, descargar, copiar, vista amplia) y el c�
 | **Vista previa** | Markdown renderizado y saneado (DOMPurify); en la vista amplia, al lado del código. |
 | **Buscar**, **Ir a línea**, **Plegar** y **Desplegar todo** | Los mandos de CodeMirror. |
 | **Consola**, **Tema oscuro**, **A− / A+** | Muestra la consola; tema oscuro (también dentro del editor); tamaño de letra de 11 a 18. Se recuerdan. |
-| **ZIP** | Descarga todos los archivos abiertos, con sus carpetas, en un ZIP. |
+| **ZIP** | Descarga todos los archivos abiertos, con sus carpetas, en un ZIP; las carpetas vacías también van (como carpeta). |
 | **Comandos** (Ctrl+Shift+P) | Paleta con todas las acciones, buscable y con sus atajos. |
 
 Las herramientas pesadas (Prettier, marked, DOMPurify) viven en el núcleo diferido y cada una se descarga solo al usarla.
@@ -42,6 +44,9 @@ Las herramientas pesadas (Prettier, marked, DOMPurify) viven en el núcleo difer
 | --- | --- |
 | Tarjeta, pestañas, acciones, vista amplia, guardado | `first-screen-branched-menu-build/CodeEditor.jsx`, `code-editor.css` |
 | Núcleo (CodeMirror, tema, idioma, líneas resaltadas) | `first-screen-branched-menu-build/code-editor/editor-core.js` |
+| Explorador (árbol) y menú (+) Crear con sus plantillas | `code-editor/FileTree.jsx`, `code-editor/CreateMenu.jsx` |
+
+Una carpeta vacía no existe para Git: al subir a GitHub, cada una lleva un `.gitkeep` vacío para que aparezca en el repositorio.
 
 El núcleo es un módulo aparte (`components/code-editor/`, ~120 KB comprimido) que se descarga solo cuando el editor aparece en
 pantalla; cada lenguaje es un trozo propio (25–35 KB) que llega al abrir un archivo de ese tipo. Mientras tanto se ve el código
@@ -49,4 +54,4 @@ tal cual. El editor vive en un Shadow DOM: CodeMirror pone ahí sus estilos con 
 CSP no bloquea aunque el documento traiga nonces de otra respuesta (pasa al entrar por el candado: antes el editor salía
 desarmado, con los números encima del código), y ningún CSS de la plataforma lo afecta. La prueba reproduce ese caso.
 
-Pruebas: `node tests/e2e/test_code_editor_browser.js` y `node tests/e2e/test_code_editor_tools_browser.js` (con `npm run build` hecho en `first-screen-branched-menu-build`).
+Pruebas: `node tests/e2e/test_code_editor_browser.js`, `node tests/e2e/test_code_editor_tools_browser.js` y `node tests/e2e/test_code_editor_files_browser.js` (con `npm run build` hecho en `first-screen-branched-menu-build`).

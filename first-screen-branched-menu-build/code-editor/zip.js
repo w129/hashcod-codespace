@@ -15,14 +15,21 @@ function dosTime(d) {
   return { time: (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), date: ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate() };
 }
 
-/** files: [{name, doc}] → Blob application/zip. Nombres repetidos reciben un sufijo para no pisarse. */
-export function makeZip(files, when = new Date()) {
+const cleanPath = name => String(name).replace(/\\/g, '/').split('/').filter(p => p && p !== '.' && p !== '..').join('/');
+
+/**
+ * files: [{name, doc}] → Blob application/zip. Nombres repetidos reciben un sufijo para no pisarse. folders: rutas de carpetas que
+ * deben quedar aunque estén vacías (entrada de directorio «ruta/», atributo MS-DOS 0x10).
+ */
+export function makeZip(files, when = new Date(), folders = []) {
   const enc = new TextEncoder(), parts = [], central = [], seen = new Map();
   const { time, date } = dosTime(when);
+  const entries = [...folders.map(cleanPath).filter(Boolean).map(d => ({ name: `${d}/`, doc: '', dir: true })), ...files];
   let offset = 0;
-  for (const f of files) {
-    let name = String(f.name).replace(/\\/g, '/').split('/').filter(p => p && p !== '.' && p !== '..').join('/') || 'archivo.txt';
+  for (const f of entries) {
+    let name = f.dir ? f.name : cleanPath(f.name) || 'archivo.txt';
     const n = seen.get(name) || 0; seen.set(name, n + 1);
+    if (n && f.dir) continue;
     if (n) name = name.replace(/(\.[^./]*)?$/, m => ` (${n + 1})${m}`);
     const nameBytes = enc.encode(name), data = enc.encode(f.doc), crc = crc32(data);
     const local = new DataView(new ArrayBuffer(30));
@@ -33,13 +40,14 @@ export function makeZip(files, when = new Date()) {
     const cen = new DataView(new ArrayBuffer(46));
     cen.setUint32(0, 0x02014b50, true); cen.setUint16(4, 20, true); cen.setUint16(6, 20, true); cen.setUint16(8, 0x0800, true); cen.setUint16(10, 0, true);
     cen.setUint16(12, time, true); cen.setUint16(14, date, true); cen.setUint32(16, crc, true); cen.setUint32(20, data.length, true);
-    cen.setUint32(24, data.length, true); cen.setUint16(28, nameBytes.length, true); cen.setUint32(42, offset, true);
+    cen.setUint32(24, data.length, true); cen.setUint16(28, nameBytes.length, true); cen.setUint32(38, f.dir ? 0x10 : 0, true); cen.setUint32(42, offset, true);
     central.push(new Uint8Array(cen.buffer), nameBytes);
     offset += 30 + nameBytes.length + data.length;
   }
   const size = central.reduce((s, p) => s + p.length, 0);
   const end = new DataView(new ArrayBuffer(22));
-  end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true);
+  const count = central.length / 2;
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, count, true); end.setUint16(10, count, true);
   end.setUint32(12, size, true); end.setUint32(16, offset, true);
   return new Blob([...parts, ...central, new Uint8Array(end.buffer)], { type: 'application/zip' });
 }

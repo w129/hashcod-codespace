@@ -29,17 +29,68 @@ export async function formatCode(code, langId, filename = '') {
   }
 }
 
-/** Markdown → HTML saneado (sin scripts, sin manejadores, enlaces en pestaña nueva). */
+// Una instancia propia de marked con lo que entiende el editor: «==resaltado==» → <mark> y casillas de tarea que se pueden marcar.
+let mdParser = null;
+async function parser() {
+  if (mdParser) return mdParser;
+  const { Marked } = await import('marked');
+  mdParser = new Marked({ gfm: true, breaks: false }, {
+    extensions: [{
+      name: 'mark', level: 'inline',
+      start: src => src.indexOf('=='),
+      tokenizer(src) {
+        const m = /^==(?=[^\s=])([\s\S]*?[^\s=])==(?!=)/.exec(src);
+        return m ? { type: 'mark', raw: m[0], tokens: this.lexer.inlineTokens(m[1]) } : undefined;
+      },
+      renderer(token) { return `<mark>${this.parser.parseInline(token.tokens)}</mark>`; },
+    }],
+    renderer: { checkbox: ({ checked }) => `<span class="hce-md-task-src"${checked ? ' data-checked="1"' : ''}></span>` },
+  });
+  return mdParser;
+}
+
+const ALERTS = { NOTE: 'Nota', TIP: 'Consejo', IMPORTANT: 'Importante', WARNING: 'Advertencia', CAUTION: 'Precaución' };
+
+/**
+ * Markdown → HTML saneado (sin scripts, sin manejadores, enlaces externos en pestaña nueva). Además, como en GitHub: anclas en los
+ * títulos (las del índice que inserta el editor), avisos «> [!NOTE]» y casillas de tarea (data-task = su orden en el documento).
+ */
 export async function renderMarkdown(md) {
-  const [{ marked }, { default: DOMPurify }] = await Promise.all([import('marked'), import('dompurify')]);
-  const raw = await marked.parse(md, { gfm: true, breaks: false });
+  const [md2, { default: DOMPurify }, { slugger }] = await Promise.all([parser(), import('dompurify'), import('./md-slug.js')]);
+  const raw = await md2.parse(md);
   // Sin manejadores en línea (on…=) antes de analizar el HTML: DOMPurify los quitaría igual, pero Chrome avisa una violación de la
   // CSP solo por verlos al analizar. DOMPurify sigue siendo quien sanea de verdad.
   const html = raw.replace(/<[^>]*>/g, tag => tag.replace(/\s+on[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, ''));
-  const clean = DOMPurify.sanitize(html, { USE_PROFILES: { html: true }, FORBID_TAGS: ['style', 'form', 'input', 'button', 'iframe'], FORBID_ATTR: ['style'] });
+  const clean = DOMPurify.sanitize(html, { USE_PROFILES: { html: true }, FORBID_TAGS: ['style', 'form', 'input', 'button', 'iframe'], FORBID_ATTR: ['style', 'id', 'name'] });
   const box = document.createElement('div');
   box.innerHTML = clean;
-  box.querySelectorAll('a[href]').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer nofollow'; });
+  box.querySelectorAll('a[href]').forEach(a => {
+    if (a.getAttribute('href').startsWith('#')) return;
+    a.target = '_blank'; a.rel = 'noopener noreferrer nofollow';
+  });
+  const slug = slugger();
+  box.querySelectorAll('h1, h2, h3, h4, h5, h6').forEach(h => { h.id = `hce-md-${slug(h.textContent)}`; });
+  box.querySelectorAll('blockquote').forEach(q => {
+    const p = q.firstElementChild, first = p?.firstChild;
+    const m = first?.nodeType === 3 && /^\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*/i.exec(first.textContent);
+    if (!m) return;
+    const type = m[1].toUpperCase();
+    first.textContent = first.textContent.slice(m[0].length);
+    if (p.firstChild?.nodeName === 'BR') p.firstChild.remove();
+    if (!p.textContent.trim() && !p.querySelector('img')) p.remove();
+    const title = document.createElement('p');
+    title.className = 'hce-md-alert-title'; title.textContent = ALERTS[type];
+    q.className = `hce-md-alert is-${type.toLowerCase()}`;
+    q.prepend(title);
+  });
+  [...box.querySelectorAll('.hce-md-task-src')].forEach((s, i) => {
+    const cb = document.createElement('input');
+    cb.type = 'checkbox'; cb.className = 'hce-md-task'; cb.dataset.task = String(i); cb.checked = s.hasAttribute('data-checked');
+    if (cb.checked) cb.setAttribute('checked', ''); // el atributo: el HTML se pasa como texto y la propiedad sola se perdería
+    cb.setAttribute('aria-label', cb.checked ? 'Tarea hecha: desmarcar' : 'Tarea pendiente: marcar');
+    s.closest('li')?.classList.add('hce-md-task-item');
+    s.replaceWith(cb);
+  });
   return box.innerHTML;
 }
 

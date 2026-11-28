@@ -1,9 +1,20 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.16.0",
+  "version": "200.17.0",
   "channel": "stable",
-  "publishedAt": "2026-11-28T15:43:50Z",
+  "publishedAt": "2026-11-28T16:17:27Z",
   "history": [
+    {
+      "version": "200.17.0",
+      "channel": "stable",
+      "publishedAt": "2026-11-28T16:17:27Z",
+      "title": "Barra de Markdown en el editor",
+      "changes": [
+        "Con un archivo Markdown, debajo de las pestañas sale la barra de formato: títulos, negrita, cursiva, tachado, resaltar texto, código, listas, tareas, cita, enlace, imagen, tabla, bloque de código, avisos e índice.",
+        "Controles de escritura: la tecla \" escribe ñ, y también raya, puntos suspensivos, comillas « », © y ¿ ¡ automáticos; cada uno se apaga con su interruptor.",
+        "En la vista previa se ven el resaltado y los avisos, el índice lleva a cada título y las casillas de tarea se marcan."
+      ]
+    },
     {
       "version": "200.16.0",
       "channel": "stable",

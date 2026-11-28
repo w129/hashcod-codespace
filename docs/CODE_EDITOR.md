@@ -36,6 +36,22 @@ del archivo, acciones (ajustar líneas, descargar, copiar, vista amplia) y el c�
 | **ZIP** | Descarga todos los archivos abiertos, con sus carpetas, en un ZIP; las carpetas vacías también van (como carpeta). |
 | **Comandos** (Ctrl+Shift+P) | Paleta con todas las acciones, buscable y con sus atajos. |
 
+## Barra de Markdown (debajo de las pestañas, solo en archivos .md)
+
+| Herramienta | Qué hace |
+| --- | --- |
+| **Párrafo / Título 1–6** | Menú con la muestra de cada tamaño (Ctrl+Alt+0…6); el botón dice el estilo de la línea actual. |
+| **Negrita, cursiva, tachado, resaltar, código** | Ctrl+B, Ctrl+I, Ctrl+Shift+X, Ctrl+Shift+H, Ctrl+E. Sobre la selección (o la palabra del cursor) lo ponen y, si ya está, lo quitan. El resaltado es `==texto==` y se ve amarillo en el editor y en la vista previa. Los botones se encienden con el formato donde está el cursor. |
+| **Lista, numerada, tareas, cita** | Ctrl+Shift+8 / 7 / 9. Pasan una lista de un tipo a otro; la numerada sigue la cuenta de la de arriba. |
+| **Enlace, imagen** | Ctrl+K. Con una dirección seleccionada la convierte en enlace. |
+| **Tabla** | Cuadrícula de hasta 8 × 6 para elegir columnas y filas (también con flechas). |
+| **Bloque de código, línea, aviso** | Avisos de GitHub (`> [!NOTE]`, consejo, importante, advertencia, precaución), que la vista previa pinta con su color. |
+| **Índice** | Inserta la lista de títulos con enlaces; en la vista previa bajan al título. |
+| **Controles** | Controles de escritura, cada uno con su interruptor (se recuerdan): `"` → ñ (Ñ con Bloq Mayús o en palabras en mayúsculas), `--` → —, `...` → …, `<<`/`>>` → «», `(c)`/`(r)`/`(tm)` → ©®™ y ¿/¡ al cerrar la pregunta. Nunca actúan dentro del código ni de un enlace, y Ctrl+Z justo después devuelve lo tecleado. |
+
+A la derecha, las palabras y los minutos de lectura (sin contar el código). En la vista previa las casillas de tarea se pueden marcar
+y cambian el texto de verdad. Todo esto vive en el núcleo (`code-editor/markdown-kit.js`); la barra es `code-editor/MarkdownBar.jsx`.
+
 Las herramientas pesadas (Prettier, marked, DOMPurify) viven en el núcleo diferido y cada una se descarga solo al usarla.
 
 ## Cómo está hecho
@@ -54,4 +70,4 @@ tal cual. El editor vive en un Shadow DOM: CodeMirror pone ahí sus estilos con 
 CSP no bloquea aunque el documento traiga nonces de otra respuesta (pasa al entrar por el candado: antes el editor salía
 desarmado, con los números encima del código), y ningún CSS de la plataforma lo afecta. La prueba reproduce ese caso.
 
-Pruebas: `node tests/e2e/test_code_editor_browser.js`, `node tests/e2e/test_code_editor_tools_browser.js` y `node tests/e2e/test_code_editor_files_browser.js` (con `npm run build` hecho en `first-screen-branched-menu-build`).
+Pruebas: `node tests/e2e/test_code_editor_browser.js`, `node tests/e2e/test_code_editor_tools_browser.js` `node tests/e2e/test_code_editor_files_browser.js` y `node tests/e2e/test_code_editor_markdown_browser.js` (con `npm run build` hecho en `first-screen-branched-menu-build`).

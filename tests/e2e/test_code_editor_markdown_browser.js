@@ -1,0 +1,182 @@
+'use strict';
+// Barra de Markdown del editor de código (docs/CODE_EDITOR.md), real de punta a punta: router.php por HTTPS (php-cgi, con su CSP) y
+// Chromium tecleando de verdad. La barra sale debajo de las pestañas solo con Markdown; negrita/resaltar se ponen y se quitan;
+// títulos, listas, tabla en cuadrícula, aviso e índice; controles de escritura («"» → ñ, Ñ, raya, …, «», ©, ¿?) con Ctrl+Z que
+// devuelve lo tecleado, nunca en código y apagables; vista previa con <mark>, aviso, índice que baja y casillas que marcan el texto.
+//   node tests/e2e/test_code_editor_markdown_browser.js
+const assert = require('node:assert/strict');
+const { execFileSync } = require('node:child_process');
+const fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto');
+const root = path.resolve(__dirname, '../..');
+const { trustedTls, httpsPhp } = require('./lib/https-front');
+const tls = trustedTls();
+const { chromium } = require('playwright');
+const shots = process.env.EDITOR_SHOTS;
+
+(async () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'editor-md-'));
+  let app, browser;
+  try {
+    assert.ok(fs.existsSync(path.join(root, 'components/code-editor/bundle-entry.js')), 'falta el núcleo: npm run build en first-screen-branched-menu-build');
+    const env = { HASHCOD_SEAL_DB: path.join(tmp, 'db.sqlite'), HASHCOD_SEAL_DATA_DIR: path.join(tmp, 'data'), HASHCOD_SEAL_DOMAIN: 'hashcodcodespace.dev', RENDER: 'true', L8_AUTH_PEPPER: 'p'.repeat(40),
+      APP_ENV: 'test', L8_DATA_ENCRYPTION_KEY: crypto.randomBytes(32).toString('hex'), HASHCOD_OTS_CALENDARS: 'off', REDIS_URL: '',
+      HASHCOD_SHARED_CLOUD_URL: 'https://127.0.0.1:9/functions/v1/hashcod-shared-cloud' };
+    app = await httpsPhp({ script: path.join(root, 'router.php'), cwd: root, env, tls });
+    const base = app.url, host = base.replace('https://', '');
+    const seal = o => execFileSync('php', ['-r', "require 'mldsa-access.php'; echo mldsaSeal(json_decode($argv[1],true));", JSON.stringify(o)], { cwd: root, encoding: 'utf8', env: { ...process.env, ...env } }).trim();
+    const now = Math.floor(Date.now() / 1000), exp = now + 86400;
+    browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
+    const ctx = await browser.newContext({ ignoreHTTPSErrors: true, viewport: { width: 1440, height: 900 }, deviceScaleFactor: shots ? 2 : 1 });
+    await ctx.addCookies(Object.entries({
+      hashcod_auth_v1: seal({ kind: 'auth-v1', host, uid: crypto.randomUUID(), email: 'HC4K-MDBAR-2026', exp, ca: 0, ep: 0 }),
+      hashcod_policy_consent_v1: seal({ kind: 'policy-consent-v1', host, version: '2026.09.18-2', receipt: '0b9c1f3e-1a2b-4c3d-8e4f-5a6b7c8d9e0f', acceptedAt: now }),
+    }).map(([name, value]) => ({ name, value, url: base, httpOnly: true, sameSite: 'Strict' })));
+    const page = await ctx.newPage(), errors = [], csp = [];
+    page.on('pageerror', e => errors.push(e.message));
+    page.on('console', m => { if (/Content Security Policy/i.test(m.text())) csp.push(m.text()); });
+    await page.route('**/api/platform-period', r => r.fulfill({ json: { ok: true, state: 'active', subscription: { tier: 'pro', expiresAt: exp }, days: 10, expiresAt: exp, serverNow: now } }));
+    await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
+    const card = page.locator('section.hce');
+    await card.waitFor({ timeout: 30000 }); await card.scrollIntoViewIfNeeded();
+    await card.locator('.hce-block[data-status="ready"] .cm-editor').waitFor({ timeout: 30000 });
+    const doc = () => page.evaluate(() => [...document.querySelector('section.hce .hce-host').shadowRoot.querySelectorAll('.cm-line')].map(l => l.textContent).join('\n'));
+    const toast = text => page.locator('.hce-toast', { hasText: text }).waitFor({ timeout: 15000 });
+    const bar = card.locator('.hce-mdbar'), md = id => bar.locator(`[data-md="${id}"]`);
+    const pop = page.locator('.hce-create');
+    const editor = card.locator('.cm-content');
+    const clear = async () => { await editor.focus(); await page.keyboard.press('Control+A'); await page.keyboard.press('Delete'); };
+    const typeIn = text => page.keyboard.type(text, { delay: 8 });
+
+    // 1) Solo con Markdown, y debajo de las pestañas (antes del nombre del archivo).
+    assert.equal(await bar.count(), 0, 'route.ts no es Markdown');
+    await card.getByRole('button', { name: 'Archivo nuevo', exact: true }).click();
+    const name = card.locator('.hce-name-input'); await name.fill('notas.md'); await name.press('Enter');
+    await bar.waitFor(); await page.waitForTimeout(250); // tras su entrada suave
+    const [tabsBox, barBox, headBox] = [await card.locator('.hce-tabs').boundingBox(), await bar.boundingBox(), await card.locator('.hce-header').boundingBox()];
+    assert.ok(tabsBox.y + tabsBox.height <= barBox.y + 1 && barBox.y + barBox.height <= headBox.y + 1, 'debajo de la tablilla de pestañas');
+    assert.equal(await md('heading').textContent(), 'Párrafo');
+
+    // 2) Negrita y resaltado: sobre la selección, se ponen y se quitan; el botón se enciende donde está el formato.
+    await editor.focus(); await typeIn('hola mundo');
+    for (let i = 0; i < 5; i++) await page.keyboard.press('Shift+ArrowLeft');
+    await md('bold').click();
+    assert.equal(await doc(), 'hola **mundo**');
+    assert.equal(await md('bold').getAttribute('aria-pressed'), 'true');
+    await md('bold').click();
+    assert.equal(await doc(), 'hola mundo');
+    await md('highlight').click();
+    assert.equal(await doc(), 'hola ==mundo==');
+    assert.equal(await md('highlight').getAttribute('aria-pressed'), 'true');
+    // En el editor se ve resaltado (fondo amarillo dentro del código, no solo en la vista previa).
+    assert.ok(await page.evaluate(() => [...document.querySelector('section.hce .hce-host').shadowRoot.querySelectorAll('.cm-line span')]
+      .some(s => s.textContent === 'mundo' && /rgba\(250, 204, 21/.test(getComputedStyle(s).backgroundColor))), 'resaltado visible en el editor');
+    await page.keyboard.press('Control+Shift+H');
+    assert.equal(await doc(), 'hola mundo', 'Ctrl+Shift+H lo quita');
+    // Con el cursor solo: Ctrl+B deja «****» con el cursor dentro.
+    await page.keyboard.press('End'); await typeIn(' '); await page.keyboard.press('Control+B'); await typeIn('ya');
+    assert.equal(await doc(), 'hola mundo **ya**');
+
+    // 3) Títulos desde su menú (con su muestra de tamaño) y listas.
+    await md('heading').click(); await pop.waitFor();
+    assert.deepEqual(await pop.locator('.hce-md-heading-sample').allTextContents(), ['Párrafo', 'Título 1', 'Título 2', 'Título 3', 'Título 4', 'Título 5', 'Título 6']);
+    if (shots) await page.screenshot({ path: path.join(shots, 'md-titulos.png'), clip: { ...(await md('heading').boundingBox()), x: (await md('heading').boundingBox()).x - 10, y: (await md('heading').boundingBox()).y - 10, width: 300, height: 330 } });
+    await pop.locator('[data-heading="2"]').click(); await pop.waitFor({ state: 'detached' });
+    assert.equal(await doc(), '## hola mundo **ya**');
+    assert.equal(await md('heading').textContent(), 'Título 2');
+    await page.keyboard.press('End'); await page.keyboard.press('Enter'); await page.keyboard.press('Enter'); await typeIn('uno');
+    await md('bullet').click();
+    assert.match(await doc(), /\n- uno$/);
+    await md('ordered').click();
+    assert.match(await doc(), /\n1\. uno$/);
+    await md('task').click();
+    assert.match(await doc(), /\n- \[ \] uno$/);
+    assert.equal(await md('task').getAttribute('aria-pressed'), 'true');
+
+    // 4) Controles de escritura: «"» → ñ (Ñ en mayúsculas), Ctrl+Z devuelve lo tecleado; raya, puntos, «», ©, ¿?
+    await clear();
+    await typeIn('espa"a');
+    assert.equal(await doc(), 'españa');
+    await clear(); await typeIn('ESPA"A');
+    assert.equal(await doc(), 'ESPAÑA');
+    await clear(); await typeIn('ni"');
+    await page.keyboard.press('Control+Z');
+    assert.equal(await doc(), 'ni"', 'Ctrl+Z devuelve la comilla tecleada');
+    await clear(); await typeIn('Hola -- adios... <<cita>> (c) 2026 (tm)');
+    assert.equal(await doc(), 'Hola — adios… «cita» © 2026 ™');
+    await clear(); await typeIn('Bien, y tu? Que tal!');
+    assert.equal(await doc(), '¿Bien, y tu? ¡Que tal!');
+    // Nunca dentro del código ni de un enlace.
+    await clear(); await typeIn('`a"b` y [x](https://e.com "t")');
+    assert.equal(await doc(), '`a"b` y [x](https://e.com "t")');
+    await clear(); await typeIn('```\nconst s = "hola"');
+    assert.match(await doc(), /const s = "hola"/);
+    // Se apagan uno por uno desde «Controles» y se recuerdan.
+    await md('rules').click(); await pop.waitFor();
+    assert.equal(await pop.locator('[role="menuitemcheckbox"]').count(), 6);
+    assert.equal(await pop.locator('[data-rule="enye"] kbd').first().textContent(), '"', 'el primero es «"» → ñ');
+    if (shots) await page.screenshot({ path: path.join(shots, 'md-controles.png'), clip: { x: (await md('rules').boundingBox()).x - 10, y: (await md('rules').boundingBox()).y - 10, width: 340, height: 500 } });
+    await pop.locator('[data-rule="enye"]').click();
+    assert.equal(await pop.locator('[data-rule="enye"]').getAttribute('aria-checked'), 'false');
+    assert.equal(await md('rules').locator('.hce-md-badge').textContent(), '5');
+    await page.keyboard.press('Escape'); await pop.waitFor({ state: 'detached' });
+    await clear(); await typeIn('di "si"');
+    assert.equal(await doc(), 'di "si"', 'apagado: las comillas se quedan');
+    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('hashcodCodeEditorPrefs')).mdRules.enye), false);
+    await md('rules').click(); await pop.locator('[data-rule="enye"]').click(); await page.keyboard.press('Escape');
+
+    // 5) Tabla con la cuadrícula, aviso e índice.
+    await clear(); await typeIn('# Guía\n\n## Instalar\n\n## Uso\n\n');
+    await md('table').click(); await pop.waitFor();
+    await pop.locator('.hce-md-grid-row').nth(2).locator('.hce-md-cell').nth(3).hover();
+    assert.match(await pop.locator('.hce-md-grid-label').textContent(), /^4 columnas × 3 filas/);
+    if (shots) await page.screenshot({ path: path.join(shots, 'md-tabla.png'), clip: { x: (await md('table').boundingBox()).x - 10, y: (await md('table').boundingBox()).y - 10, width: 270, height: 240 } });
+    await pop.locator('.hce-md-grid-row').nth(2).locator('.hce-md-cell').nth(3).click();
+    const tableLines = (await doc()).split('\n').filter(l => l.startsWith('|'));
+    assert.equal(tableLines.length, 5, 'encabezado, separador y 3 filas');
+    assert.equal(tableLines[0], '| Columna 1 | Columna 2 | Columna 3 | Columna 4 |');
+    await page.keyboard.press('Control+End'); await page.keyboard.press('Enter');
+    await md('alert').click(); await pop.locator('[data-alert="WARNING"]').click();
+    await typeIn('Haz una copia antes.');
+    await page.keyboard.insertText('\n\n'); await typeIn('- [ ] Probar'); // (Enter dentro de la cita la continúa, como en CodeMirror)
+    await page.keyboard.press('Control+Home'); await page.keyboard.press('End'); await page.keyboard.press('Enter');
+    await md('toc').click();
+    const full = await doc();
+    assert.match(full, /\*\*Contenido\*\*\n\n- \[Instalar\]\(#instalar\)\n- \[Uso\]\(#uso\)/);
+    assert.match(full, /> \[!WARNING\]\n> Haz una copia antes\./);
+
+    // 6) Vista previa: aviso, enlaces del índice que bajan dentro de la vista, casillas que marcan el texto de verdad, <mark>.
+    await page.keyboard.press('Control+End'); await page.keyboard.insertText('\n\n'); await typeIn('Muy ==importante== aquí');
+    await card.locator('.hce-toolbar [data-tool="preview"]').click();
+    const view = card.locator('.hce-md');
+    await view.locator('mark', { hasText: 'importante' }).waitFor({ timeout: 15000 });
+    assert.equal(await view.locator('.hce-md-alert.is-warning .hce-md-alert-title').textContent(), 'Advertencia');
+    assert.equal(await view.locator('a[href="#uso"]').getAttribute('target'), null, 'los del índice no abren otra pestaña');
+    assert.equal(await view.locator('h2#hce-md-uso').count(), 1);
+    await view.locator('table th', { hasText: 'Columna 4' }).waitFor();
+    const task = view.locator('input.hce-md-task');
+    assert.equal(await task.isChecked(), false);
+    await task.click();
+    await view.locator('input.hce-md-task:checked').waitFor();
+    await page.waitForFunction(() => /- \[x\] Probar/.test(JSON.parse(localStorage.getItem('hashcodCodeEditor')).files.find(f => f.name === 'notas.md').doc), null, { timeout: 5000 });
+    await view.evaluate(v => { v.scrollTop = 0; });
+    await view.locator('a[href="#uso"]').click();
+    await page.waitForFunction(() => { const v = document.querySelector('section.hce .hce-md'), h = v.querySelector('#hce-md-uso'); return h.getBoundingClientRect().top - v.getBoundingClientRect().top < 40; }, null, { timeout: 5000 });
+    if (shots) await card.screenshot({ path: path.join(shots, 'md-vista-previa.png') });
+    await card.locator('.hce-toolbar [data-tool="preview"]').click();
+
+    // 7) En la vista amplia también; y con otro lenguaje la barra se va y las comillas se quedan.
+    await card.getByRole('button', { name: 'Vista amplia' }).click();
+    const wide = page.locator('.hce-wide');
+    await wide.locator('.hce-mdbar').waitFor();
+    if (shots) await page.screenshot({ path: path.join(shots, 'md-amplia.png') });
+    await page.keyboard.press('Escape'); await wide.waitFor({ state: 'detached' });
+    await card.locator('.hce-tab button', { hasText: 'route.ts' }).click();
+    await bar.waitFor({ state: 'detached' });
+    await editor.focus(); await page.keyboard.press('Control+End'); await typeIn('\nconst q = "x"');
+    assert.match(await doc(), /const q = "x"/, 'fuera de Markdown no cambia nada');
+
+    assert.deepEqual(csp, [], 'sin bloqueos de la CSP');
+    assert.deepEqual(errors, []);
+    console.log('Barra de Markdown: solo en .md y debajo de las pestañas; negrita/resaltar se ponen y se quitan (resaltado visible en el editor); títulos, listas, tabla en cuadrícula, aviso e índice; controles «"» → ñ/Ñ, raya, …, «», ©, ¿¡ con Ctrl+Z, nunca en código, apagables y recordados; vista previa con <mark>, aviso, índice que baja y casillas que marcan el texto.');
+  } finally { await browser?.close(); app?.close(); fs.rmSync(tmp, { recursive: true, force: true }); }
+})().catch(e => { console.error(e); process.exitCode = 1; });

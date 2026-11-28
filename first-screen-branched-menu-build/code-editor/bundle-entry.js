@@ -1,5 +1,6 @@
 // Núcleo del editor como módulo aparte (components/code-editor/bundle-entry.js, con un trozo por lenguaje): CodeEditor.jsx lo
 // importa solo cuando el editor aparece en pantalla. Sus estilos van dentro de su Shadow DOM (editor-core.js): no dependen del nonce.
 import { mount, LANGUAGES } from './editor-core';
+import { formatCode, renderMarkdown, runJavaScript, FORMAT_LANGS } from './tools';
 
-export const core = Object.freeze({ mount, LANGUAGES });
+export const core = Object.freeze({ mount, LANGUAGES, tools: Object.freeze({ formatCode, renderMarkdown, runJavaScript, FORMAT_LANGS }) });

@@ -73,21 +73,21 @@ const shots = process.env.EDITOR_SHOTS;
     await find.pressSequentially('messages');
     await page.waitForFunction(() => document.querySelector('section.hce .hce-host').shadowRoot.querySelectorAll('.cm-searchMatch').length >= 2, null, { timeout: 5000 });
     await page.keyboard.press('Escape');
-    await card.getByRole('button', { name: 'Ajustar líneas' }).click();
+    await card.getByRole('button', { name: 'Ajustar líneas', exact: true }).click();
     assert.equal(await card.locator('.cm-content.cm-lineWrapping').count(), 1);
-    await card.getByRole('button', { name: 'Ajustar líneas' }).click();
+    await card.getByRole('button', { name: 'Ajustar líneas', exact: true }).click();
 
     // 4) Copiar y descargar: el texto exacto del editor.
-    await card.getByRole('button', { name: 'Copiar' }).click();
-    await card.getByRole('button', { name: 'Copiado' }).waitFor();
+    await card.getByRole('button', { name: 'Copiar', exact: true }).click();
+    await card.getByRole('button', { name: 'Copiado', exact: true }).waitFor();
     const clip = await page.evaluate(() => navigator.clipboard.readText());
     assert.match(clip, /^import \{ streamText \} from "ai"/); assert.match(clip, /toUIMessageStreamResponse\(\)\n\}$/);
-    const [dl] = await Promise.all([page.waitForEvent('download'), card.getByRole('button', { name: 'Descargar' }).click()]);
+    const [dl] = await Promise.all([page.waitForEvent('download'), card.getByRole('button', { name: 'Descargar', exact: true }).click()]);
     assert.equal(dl.suggestedFilename(), 'route.ts');
     assert.equal(fs.readFileSync(await dl.path(), 'utf8'), clip);
 
     // 5) Archivo nuevo, renombrado a Python: su gramática se descarga aparte y colorea.
-    await card.getByRole('button', { name: 'Archivo nuevo' }).click();
+    await card.getByRole('button', { name: 'Archivo nuevo', exact: true }).click();
     const rename = card.locator('.hce-name-input');
     await rename.fill('hola.py'); await rename.press('Enter');
     await cm.click(); await page.keyboard.type('def saludo(nombre):\n    return f"Hola {nombre}"');
@@ -152,7 +152,7 @@ const shots = process.env.EDITOR_SHOTS;
 
     // 7) Vista amplia: el mismo editor (con su historial); Escape vuelve.
     await card.locator('.hce-tab button', { hasText: 'hola.py' }).click();
-    await card.getByRole('button', { name: 'Vista amplia' }).click();
+    await card.getByRole('button', { name: 'Vista amplia', exact: true }).click();
     const wide = page.locator('.hce-wide');
     await wide.locator('.cm-editor').waitFor();
     assert.equal(await card.locator('.cm-editor').count(), 0, 'el editor se movió, no se duplicó');
@@ -160,6 +160,11 @@ const shots = process.env.EDITOR_SHOTS;
     assert.ok(wb.width > 900 && wb.height > 600, 'vista amplia de verdad: ' + JSON.stringify(wb));
     await wide.locator('.cm-content').click(); await page.keyboard.press('Control+End'); await page.keyboard.type('\nprint(saludo("Ana"))');
     if (shots) { await page.waitForTimeout(300); await page.screenshot({ path: path.join(shots, 'editor-amplio.png') }); }
+    await page.keyboard.press('Control+f');
+    await wide.locator('.cm-search').waitFor();
+    await page.keyboard.press('Escape');
+    await wide.locator('.cm-search').waitFor({ state: 'detached' });
+    assert.equal(await wide.count(), 1, 'el primer Escape cierra la búsqueda, no la vista amplia');
     await page.keyboard.press('Escape');
     await wide.waitFor({ state: 'detached' });
     await card.locator('.cm-editor').waitFor();

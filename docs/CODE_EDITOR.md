@@ -20,6 +20,22 @@ del archivo, acciones (ajustar líneas, descargar, copiar, vista amplia) y el c�
 - **Guardado automático** en este navegador (`localStorage`), Ctrl+S lo confirma. Barra de estado: línea, columna, selección,
   cursores, lenguaje, líneas y estado del guardado.
 
+## Barra de herramientas (arriba)
+
+| Herramienta | Qué hace |
+| --- | --- |
+| **GitHub** | Conecta tu cuenta con un token personal (enlace para crearlo con los permisos «repo» y «gist» ya marcados) y crea un repositorio (privado o público) con todos los archivos abiertos en el primer commit; después, «Subir cambios» hace un commit nuevo. El token solo vive en tu navegador (en la pestaña, o recordado si lo eliges) y se usa directo con api.github.com: **nunca pasa por el servidor de Hashcod**. |
+| **Gist** | Publica el archivo actual como Gist (secreto o público). |
+| **Ejecutar** (Ctrl+Enter) | Corre JavaScript en un worker aparte, sin acceso a la página ni a la red; su consola sale abajo; se detiene a los 5 s; admite `await`. |
+| **Formatear** (Shift+Alt+F) | Prettier para JavaScript, TypeScript, React, CSS, HTML, Markdown, JSON, YAML y GraphQL; Ctrl+Z lo deshace. |
+| **Vista previa** | Markdown renderizado y saneado (DOMPurify); en la vista amplia, al lado del código. |
+| **Buscar**, **Ir a línea**, **Plegar** y **Desplegar todo** | Los mandos de CodeMirror. |
+| **Consola**, **Tema oscuro**, **A− / A+** | Muestra la consola; tema oscuro (también dentro del editor); tamaño de letra de 11 a 18. Se recuerdan. |
+| **ZIP** | Descarga todos los archivos abiertos, con sus carpetas, en un ZIP. |
+| **Comandos** (Ctrl+Shift+P) | Paleta con todas las acciones, buscable y con sus atajos. |
+
+Las herramientas pesadas (Prettier, marked, DOMPurify) viven en el núcleo diferido y cada una se descarga solo al usarla.
+
 ## Cómo está hecho
 
 | Parte | Archivo |
@@ -33,4 +49,4 @@ tal cual. El editor vive en un Shadow DOM: CodeMirror pone ahí sus estilos con 
 CSP no bloquea aunque el documento traiga nonces de otra respuesta (pasa al entrar por el candado: antes el editor salía
 desarmado, con los números encima del código), y ningún CSS de la plataforma lo afecta. La prueba reproduce ese caso.
 
-Prueba: `node tests/e2e/test_code_editor_browser.js` (con `npm run build` hecho en `first-screen-branched-menu-build`).
+Pruebas: `node tests/e2e/test_code_editor_browser.js` y `node tests/e2e/test_code_editor_tools_browser.js` (con `npm run build` hecho en `first-screen-branched-menu-build`).

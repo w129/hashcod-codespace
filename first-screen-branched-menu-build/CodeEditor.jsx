@@ -7,13 +7,19 @@ import { createPortal } from 'react-dom';
 import { HugeiconsIcon } from '@hugeicons/react';
 import {
   FileCodeIcon, TextWrapIcon, Download04Icon, Copy01Icon, Tick02Icon, ArrowExpand01Icon, ArrowShrink01Icon, PlusSignIcon, Cancel01Icon,
-  Upload04Icon, Search01Icon,
+  Upload04Icon, Search01Icon, PlayIcon, MagicWand01Icon, ViewIcon, SearchReplaceIcon, Navigation01Icon, UnfoldLessIcon, UnfoldMoreIcon,
+  Moon02Icon, Sun03Icon, ZoomInAreaIcon, ZoomOutAreaIcon, TerminalIcon, FileZipIcon, CommandIcon, Share08Icon, Delete02Icon,
 } from '@hugeicons/core-free-icons';
 import { LANGUAGE_BY_ID, languageOf, modeOf } from './code-editor/languages';
 import LanguagePicker from './code-editor/LanguagePicker';
+import GitHubPanel, { GitHubMark } from './code-editor/GitHubPanel';
+import CommandPalette from './code-editor/CommandPalette';
+import { readToken, readRepo } from './code-editor/github';
+import { makeZip } from './code-editor/zip';
 import './code-editor.css';
 
-const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261128-editor3';
+const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261128-editor4';
+const PREFS_KEY = 'hashcodCodeEditorPrefs';
 const STORE_KEY = 'hashcodCodeEditor';
 const MAX_FILES = 12, MAX_FILE = 512 * 1024, MAX_OPEN = 1024 * 1024;
 const Icon = ({ icon, size = 14 }) => <HugeiconsIcon icon={icon} size={size} strokeWidth={1.8} aria-hidden="true" />;
@@ -55,8 +61,13 @@ function loadCore() {
   return corePromise;
 }
 
+function readPrefs() {
+  try { const p = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}'); return { dark: Boolean(p.dark), fontSize: Math.min(18, Math.max(11, Number(p.fontSize) || 12.5)) }; }
+  catch { return { dark: false, fontSize: 12.5 }; }
+}
+
 function download(value, filename) {
-  const url = URL.createObjectURL(new Blob([value], { type: 'text/plain;charset=utf-8' }));
+  const url = URL.createObjectURL(value instanceof Blob ? value : new Blob([value], { type: 'text/plain;charset=utf-8' }));
   const link = Object.assign(document.createElement('a'), { href: url, download: filename });
   document.body.appendChild(link); link.click(); link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1500);
@@ -74,8 +85,17 @@ export default function CodeEditor() {
   const [saved, setSaved] = React.useState('saved'); // saved | pending | full
   const [toast, setToast] = React.useState(null);
   const [renaming, setRenaming] = React.useState(false);
+  const [prefs, setPrefs] = React.useState(readPrefs);
+  const [consoleOpen, setConsoleOpen] = React.useState(false);
+  const [consoleLines, setConsoleLines] = React.useState([]);
+  const [runState, setRunState] = React.useState(null); // null | {status:'running'} | {status, ms}
+  const [mdPreview, setMdPreview] = React.useState(false);
+  const [previewHtml, setPreviewHtml] = React.useState('');
+  const [panel, setPanel] = React.useState(null); // null | 'github' | 'gist' | 'palette'
+  const [formatting, setFormatting] = React.useState(false);
+  const [ghLinked, setGhLinked] = React.useState(() => Boolean(readToken()));
   const card = React.useRef(null), slotInline = React.useRef(null), slotWide = React.useRef(null), host = React.useRef(null);
-  const editor = React.useRef(null), fileInput = React.useRef(null), filesRef = React.useRef(files), activeRef = React.useRef(active);
+  const editor = React.useRef(null), fileInput = React.useRef(null), filesRef = React.useRef(files), activeRef = React.useRef(active), actions = React.useRef({});
   filesRef.current = files; activeRef.current = active;
   const file = files.find(f => f.id === active) || files[0];
   const lang = languageOf(file.name);
@@ -117,6 +137,9 @@ export default function CodeEditor() {
         onHighlight: highlighted => setFiles(list => list.map(x => (x.id === activeRef.current ? { ...x, highlighted } : x))),
         onCursor: setCursor,
         onSave: () => setToast({ text: 'Guardado en este navegador.' }),
+        onRun: () => actions.current.run(),
+        onPalette: () => actions.current.palette(),
+        onFormat: () => actions.current.format(),
       });
       setStatus('ready');
     }).catch(() => setStatus('error'));
@@ -196,15 +219,131 @@ export default function CodeEditor() {
     }
   };
 
+  // ── Herramientas del IDE ────────────────────────────────────────────────────────────────────────────────────────────────────────
+  React.useEffect(() => { try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch { /* sin almacenamiento */ } }, [prefs]);
+  const docNow = () => editor.current?.getDoc() ?? file.doc;
+  const needCore = async () => { if (!editor.current) start(); return loadCore(); };
+  const runCode = async () => {
+    if (lang.id !== 'javascript') { setToast({ text: 'Ejecutar funciona con JavaScript (.js): elige JavaScript abajo, en el lenguaje.' }); return; }
+    if (runState?.status === 'running') return;
+    setConsoleOpen(true); setConsoleLines([]); setRunState({ status: 'running' });
+    const core = await needCore();
+    const res = await core.tools.runJavaScript(docNow(), { timeoutMs: 5000, onLine: l => setConsoleLines(x => [...x, l].slice(-500)) });
+    setRunState({ status: res.status, ms: res.ms });
+  };
+  const formatNow = async () => {
+    if (formatting) return;
+    setFormatting(true);
+    try {
+      const core = await needCore();
+      const before = docNow(), after = await core.tools.formatCode(before, lang.id, file.name);
+      if (after === before) setToast({ text: 'Ya estaba bien formateado.' });
+      else { editor.current?.replaceAll(after); setToast({ text: 'Formateado con Prettier. Ctrl+Z lo deshace.' }); }
+    } catch (e) { setToast({ text: e.message || 'No se pudo formatear.' }); }
+    finally { setFormatting(false); }
+  };
+  const togglePreview = () => {
+    if (!mdPreview && lang.id !== 'markdown') { setToast({ text: 'La vista previa es para Markdown (.md): elige Markdown abajo, en el lenguaje.' }); return; }
+    setMdPreview(v => !v);
+  };
+  React.useEffect(() => {
+    if (!mdPreview || lang.id !== 'markdown') return undefined;
+    let live = true;
+    const t = setTimeout(() => { needCore().then(core => core.tools.renderMarkdown(file.doc)).then(html => { if (live) setPreviewHtml(html); }).catch(() => {}); }, 200);
+    return () => { live = false; clearTimeout(t); };
+  }, [mdPreview, file.doc, lang.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  React.useEffect(() => { if (mdPreview && lang.id !== 'markdown') setMdPreview(false); }, [lang.id, mdPreview]);
+  const zipAll = () => {
+    const name = (readRepo()?.full_name.split('/')[1] || files.map(f => f.name.split('/')[0]).find(d => d && !d.includes('.')) || 'hashcod-proyecto') + '.zip';
+    download(makeZip(files.map(f => (f.id === active ? { ...f, doc: docNow() } : f))), name);
+    setToast({ text: `${files.length} ${files.length === 1 ? 'archivo' : 'archivos'} en ${name}.` });
+  };
+  const zoom = d => setPrefs(p => ({ ...p, fontSize: Math.min(18, Math.max(11, Math.round((p.fontSize + d) * 2) / 2)) }));
+  const cmd = name => { if (!editor.current) { start(); setToast({ text: 'El editor se está cargando: inténtalo en un momento.' }); return; } editor.current.command(name); };
+  const openGithub = tab => setPanel(tab === 'gist' ? 'gist' : 'github');
+  actions.current = { run: runCode, palette: () => setPanel('palette'), format: formatNow };
+  const isJs = lang.id === 'javascript', isMd = lang.id === 'markdown';
+  const commands = [
+    { id: 'gh', group: 'GitHub', label: readRepo() ? 'Subir cambios a GitHub' : 'Conectar GitHub y crear repositorio', icon: <GitHubMark size={14} />, run: () => openGithub('repo'), keywords: 'git repositorio commit push' },
+    { id: 'gist', group: 'GitHub', label: 'Publicar el archivo como Gist', icon: <Icon icon={Share08Icon} />, run: () => openGithub('gist'), keywords: 'compartir' },
+    { id: 'run', group: 'Código', label: 'Ejecutar JavaScript', icon: <Icon icon={PlayIcon} />, keys: 'Ctrl+Enter', run: runCode, disabled: !isJs, why: 'solo JavaScript' },
+    { id: 'format', group: 'Código', label: 'Formatear documento (Prettier)', icon: <Icon icon={MagicWand01Icon} />, keys: 'Shift+Alt+F', run: formatNow },
+    { id: 'preview', group: 'Código', label: mdPreview ? 'Cerrar vista previa' : 'Vista previa de Markdown', icon: <Icon icon={ViewIcon} />, run: togglePreview, disabled: !isMd && !mdPreview, why: 'solo Markdown' },
+    { id: 'search', group: 'Editar', label: 'Buscar y reemplazar', icon: <Icon icon={SearchReplaceIcon} />, keys: 'Ctrl+F', run: () => cmd('search') },
+    { id: 'goto', group: 'Editar', label: 'Ir a la línea…', icon: <Icon icon={Navigation01Icon} />, keys: 'Ctrl+Alt+G', run: () => cmd('gotoLine') },
+    { id: 'fold', group: 'Editar', label: 'Plegar todo', icon: <Icon icon={UnfoldLessIcon} />, keys: 'Ctrl+Alt+[', run: () => cmd('foldAll') },
+    { id: 'unfold', group: 'Editar', label: 'Desplegar todo', icon: <Icon icon={UnfoldMoreIcon} />, keys: 'Ctrl+Alt+]', run: () => cmd('unfoldAll') },
+    { id: 'wrap', group: 'Editar', label: wrap ? 'No ajustar líneas' : 'Ajustar líneas', icon: <Icon icon={TextWrapIcon} />, run: () => toggleWrap() },
+    { id: 'theme', group: 'Vista', label: prefs.dark ? 'Tema claro' : 'Tema oscuro', icon: <Icon icon={prefs.dark ? Sun03Icon : Moon02Icon} />, run: () => setPrefs(p => ({ ...p, dark: !p.dark })) },
+    { id: 'zoomin', group: 'Vista', label: 'Letra más grande', icon: <Icon icon={ZoomInAreaIcon} />, run: () => zoom(1) },
+    { id: 'zoomout', group: 'Vista', label: 'Letra más pequeña', icon: <Icon icon={ZoomOutAreaIcon} />, run: () => zoom(-1) },
+    { id: 'console', group: 'Vista', label: consoleOpen ? 'Ocultar la consola' : 'Mostrar la consola', icon: <Icon icon={TerminalIcon} />, run: () => setConsoleOpen(v => !v) },
+    { id: 'wide', group: 'Vista', label: expanded ? 'Vista compacta' : 'Vista amplia', icon: <Icon icon={expanded ? ArrowShrink01Icon : ArrowExpand01Icon} />, run: () => setExpanded(v => !v) },
+    { id: 'new', group: 'Archivos', label: 'Archivo nuevo', icon: <Icon icon={PlusSignIcon} />, run: () => newFile() },
+    { id: 'open', group: 'Archivos', label: 'Abrir archivos de tu equipo', icon: <Icon icon={Upload04Icon} />, run: () => fileInput.current?.click() },
+    { id: 'rename', group: 'Archivos', label: 'Cambiar el nombre del archivo', icon: <Icon icon={FileCodeIcon} />, run: () => setRenaming(true) },
+    { id: 'download', group: 'Archivos', label: 'Descargar el archivo', icon: <Icon icon={Download04Icon} />, run: () => download(docNow(), baseName(file.name)) },
+    { id: 'zip', group: 'Archivos', label: 'Descargar todo en ZIP', icon: <Icon icon={FileZipIcon} />, run: zipAll },
+    { id: 'copy', group: 'Archivos', label: 'Copiar el código', icon: <Icon icon={Copy01Icon} />, run: () => copy() },
+  ];
+
   React.useEffect(() => {
     if (!expanded) return undefined;
-    const onKey = e => { if (e.key === 'Escape' && !e.defaultPrevented && !host.current?.shadowRoot?.querySelector('.cm-panels, .cm-tooltip-autocomplete')) { e.preventDefault(); setExpanded(false); } };
-    window.addEventListener('keydown', onKey);
+    // Escape cierra la vista amplia, salvo que antes deba cerrar algo abierto: la búsqueda o «ir a línea» de CodeMirror, el
+    // autocompletado, o una ventana nuestra. Se mira en la fase de captura, antes de que CodeMirror lo use (él siempre lo marca
+    // como usado, para su modo de salir con Tab, así que defaultPrevented no sirve para decidir).
+    const onKey = e => {
+      if (e.key !== 'Escape' || document.querySelector('.hce-modal-backdrop, .hce-picker')) return;
+      if (host.current?.shadowRoot?.querySelector('.cm-panel, .cm-tooltip-autocomplete')) return;
+      setExpanded(false);
+    };
+    window.addEventListener('keydown', onKey, true);
     const html = document.documentElement, prev = html.style.overflow; html.style.overflow = 'hidden';
-    return () => { window.removeEventListener('keydown', onKey); html.style.overflow = prev; };
+    return () => { window.removeEventListener('keydown', onKey, true); html.style.overflow = prev; };
   }, [expanded]);
 
   const lines = file.doc.split('\n');
+  const tool = (id, icon, label, onClick, o = {}) => <button key={id} type="button" className={`hce-tool${o.accent ? ' hce-tool--accent' : ''}`} data-tool={id}
+    aria-label={label} title={`${label}${o.keys ? ` (${o.keys})` : ''}`} aria-pressed={o.pressed} disabled={o.disabled} onClick={onClick}>
+    {icon}<span className="hce-tool-label">{o.short || label}</span>{o.dot && <i className="hce-tool-dot" aria-hidden="true" />}</button>;
+  const sep = k => <span key={k} className="hce-tool-sep" aria-hidden="true" />;
+  const toolbar = <div className="hce-toolbar" role="toolbar" aria-label="Herramientas del editor" onKeyDown={e => { if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'p') { e.preventDefault(); setPanel('palette'); } }}>
+    {tool('github', <GitHubMark size={15} />, ghLinked ? (readRepo() ? 'GitHub: subir cambios' : 'GitHub: crear repositorio') : 'Conectar GitHub', () => openGithub('repo'), { short: 'GitHub', accent: true, dot: ghLinked })}
+    {tool('gist', <Icon icon={Share08Icon} size={15} />, 'Publicar como Gist', () => openGithub('gist'), { short: 'Gist' })}
+    {sep('s1')}
+    {tool('run', <Icon icon={PlayIcon} size={15} />, 'Ejecutar JavaScript', runCode, { short: runState?.status === 'running' ? 'Ejecutando…' : 'Ejecutar', keys: 'Ctrl+Enter', disabled: runState?.status === 'running' })}
+    {tool('format', <Icon icon={MagicWand01Icon} size={15} />, 'Formatear con Prettier', formatNow, { short: formatting ? 'Formateando…' : 'Formatear', keys: 'Shift+Alt+F', disabled: formatting })}
+    {tool('preview', <Icon icon={ViewIcon} size={15} />, 'Vista previa de Markdown', togglePreview, { short: 'Vista previa', pressed: mdPreview })}
+    {sep('s2')}
+    {tool('search', <Icon icon={SearchReplaceIcon} size={15} />, 'Buscar y reemplazar', () => cmd('search'), { short: 'Buscar', keys: 'Ctrl+F' })}
+    {tool('goto', <Icon icon={Navigation01Icon} size={15} />, 'Ir a la línea', () => cmd('gotoLine'), { short: 'Ir a línea', keys: 'Ctrl+Alt+G' })}
+    {tool('fold', <Icon icon={UnfoldLessIcon} size={15} />, 'Plegar todo', () => cmd('foldAll'), { short: 'Plegar' })}
+    {tool('unfold', <Icon icon={UnfoldMoreIcon} size={15} />, 'Desplegar todo', () => cmd('unfoldAll'), { short: 'Desplegar' })}
+    {sep('s3')}
+    {tool('console', <Icon icon={TerminalIcon} size={15} />, consoleOpen ? 'Ocultar la consola' : 'Mostrar la consola', () => setConsoleOpen(v => !v), { short: 'Consola', pressed: consoleOpen })}
+    {tool('theme', <Icon icon={prefs.dark ? Sun03Icon : Moon02Icon} size={15} />, prefs.dark ? 'Tema claro' : 'Tema oscuro', () => setPrefs(p => ({ ...p, dark: !p.dark })), { short: prefs.dark ? 'Claro' : 'Oscuro', pressed: prefs.dark })}
+    {tool('zoomout', <Icon icon={ZoomOutAreaIcon} size={15} />, 'Letra más pequeña', () => zoom(-1), { short: 'A−', disabled: prefs.fontSize <= 11 })}
+    {tool('zoomin', <Icon icon={ZoomInAreaIcon} size={15} />, 'Letra más grande', () => zoom(1), { short: 'A+', disabled: prefs.fontSize >= 18 })}
+    {sep('s4')}
+    {tool('zip', <Icon icon={FileZipIcon} size={15} />, 'Descargar todo en ZIP', zipAll, { short: 'ZIP' })}
+    <span className="hce-toolbar-spacer" />
+    {tool('palette', <Icon icon={CommandIcon} size={15} />, 'Paleta de comandos', () => setPanel('palette'), { short: 'Comandos', keys: 'Ctrl+Shift+P' })}
+  </div>;
+  const consolePanel = consoleOpen && <div className="hce-console" role="region" aria-label="Consola">
+    <div className="hce-console-head">
+      <Icon icon={TerminalIcon} size={13} /><b>Consola</b>
+      {runState?.status === 'running' && <span className="hce-run is-running">Ejecutando…</span>}
+      {runState && runState.status !== 'running' && <span className={`hce-run is-${runState.status}`}>{runState.status === 'ok' ? 'Terminó' : runState.status === 'timeout' ? 'Detenido' : 'Con error'} · {runState.ms} ms</span>}
+      <span className="hce-toolbar-spacer" />
+      <button type="button" className="hce-icon hce-icon--sm" aria-label="Limpiar la consola" title="Limpiar" onClick={() => { setConsoleLines([]); setRunState(null); }}><Icon icon={Delete02Icon} size={13} /></button>
+      <button type="button" className="hce-icon hce-icon--sm" aria-label="Ocultar la consola" title="Ocultar" onClick={() => setConsoleOpen(false)}><Icon icon={Cancel01Icon} size={12} /></button>
+    </div>
+    <div className="hce-console-body" aria-live="polite">
+      {consoleLines.length === 0 && <p className="hce-console-empty">{isJs ? 'Pulsa Ejecutar (Ctrl+Enter): aquí sale lo que escriba console.log.' : 'Ejecutar funciona con JavaScript (.js).'}</p>}
+      {consoleLines.map((l, i) => <pre key={i} className={`hce-console-line is-${l.type}`}><span>{l.t} ms</span>{l.text}</pre>)}
+    </div>
+  </div>;
+  const previewPane = mdPreview && isMd && <div className="hce-md" aria-label="Vista previa de Markdown" dangerouslySetInnerHTML={{ __html: previewHtml }} />;
   const header = <div className="hce-header">
     <div className="hce-title">
       <Icon icon={FileCodeIcon} />
@@ -245,25 +384,33 @@ export default function CodeEditor() {
       <span className="v-calendar-example__eyebrow">Editor de código</span>
       <span className="hce-hint"><Icon icon={Search01Icon} size={11} />Ctrl+F busca · clic en un número resalta la línea</span>
     </div>
-    <div className={`hce-block${wrap ? ' is-wrap' : ''}`} data-status={status}>
+    <div className={`hce-block${wrap ? ' is-wrap' : ''}${prefs.dark ? ' is-dark' : ''}`} data-status={status} style={{ '--hce-font-size': `${prefs.fontSize}px` }}>
+      {toolbar}
       {tabs}
       {header}
-      <div className="hce-content">
+      <div className={`hce-content${mdPreview && isMd && !expanded ? ' is-preview' : ''}`}>
         {!expanded && <div ref={slotInline} className="hce-slot" />}
+        {!expanded && previewPane}
         {expanded && <div className="hce-placeholder">Editando en la vista amplia · <button type="button" className="hce-link" onClick={() => setExpanded(false)}>volver aquí</button></div>}
         {!expanded && preview}
         {status === 'error' && <div className="hce-error" role="alert">No se pudo cargar el editor. <button type="button" className="hce-link" onClick={() => { setStatus('idle'); setTimeout(start, 0); }}>Reintentar</button></div>}
       </div>
+      {!expanded && consolePanel}
       {footer}
     </div>
     {expanded && createPortal(<div className="hce-wide-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setExpanded(false); }}>
-      <div className={`hce-block hce-wide${wrap ? ' is-wrap' : ''}`} role="dialog" aria-modal="true" aria-label={`Editor de código: ${file.name}`}>
+      <div className={`hce-block hce-wide${wrap ? ' is-wrap' : ''}${prefs.dark ? ' is-dark' : ''}`} role="dialog" aria-modal="true" aria-label={`Editor de código: ${file.name}`} style={{ '--hce-font-size': `${prefs.fontSize}px` }}>
+        {toolbar}
         {tabs}
         {header}
-        <div className="hce-content"><div ref={slotWide} className="hce-slot" />{preview}</div>
+        <div className={`hce-content${mdPreview && isMd ? ' is-split' : ''}`}><div ref={slotWide} className="hce-slot" />{previewPane}{preview}</div>
+        {consolePanel}
         {footer}
       </div>
     </div>, document.body)}
+    {(panel === 'github' || panel === 'gist') && <GitHubPanel files={files.map(f => (f.id === active ? { ...f, doc: docNow() } : f))} file={{ ...file, doc: docNow() }}
+      initialTab={panel === 'gist' ? 'gist' : 'repo'} onClose={() => { setPanel(null); setGhLinked(Boolean(readToken())); }} onToast={text => setToast({ text })} />}
+    {panel === 'palette' && <CommandPalette commands={commands} onClose={() => setPanel(null)} />}
     {toast && createPortal(<div className="hce-toast" role="status">{toast.text}{toast.undo && <button type="button" className="hce-link hce-link--light" onClick={undoClose}>Deshacer</button>}</div>, document.body)}
   </section>;
 }

@@ -300,6 +300,7 @@ function mldsaShouldGateHtml(string $file): bool {
 function mldsaGateHtml(string $base='/', bool $entryIntro=false): string {
     require_once __DIR__ . '/platform-period-lib.php';
     require_once __DIR__ . '/policy-consent-lib.php';
+    require_once __DIR__ . '/platform-version-lib.php';
     $base='/' . trim($base,'/') . '/';
     if($base==='//')$base='/';
     $css=entryAssetUrl($base,'components/mldsa-access-gate.css?v=20261024-sidebarscroll1');
@@ -312,8 +313,8 @@ function mldsaGateHtml(string $base='/', bool $entryIntro=false): string {
     $walkerJs=entryAssetUrl($base,'components/page-mascot-walker.js?v=20261010-walker1');
     $keyMouseCss=entryAssetUrl($base,'components/keyboard-mouse.css?v=20261013-kbmouse1');
     $keyMouseJs=entryAssetUrl($base,'components/keyboard-mouse.js?v=20261013-kbmouse1');
-    $introCss=entryAssetUrl($base,'components/platform-intro.css?v=20261116-magicui-dual1');
-    $introJs=entryAssetUrl($base,'components/platform-intro.js?v=20261116-magicui-dual1');
+    $introCss=entryAssetUrl($base,'components/platform-intro.css?v=20261128-release1');
+    $introJs=entryAssetUrl($base,'components/platform-intro.js?v=20261128-release1');
     $vpnJs=entryAssetUrl($base,'components/vpn-gate.js?v=20261101-1');
     $promptStudioCss=htmlspecialchars($base.'components/text-editor-prompt-studio.css?v=20260930-promptstudio1',ENT_QUOTES,'UTF-8');
     $promptStudioJs=htmlspecialchars($base.'components/text-editor-prompt-studio.js?v=20260930-promptstudio1',ENT_QUOTES,'UTF-8');
@@ -361,7 +362,7 @@ function mldsaGateHtml(string $base='/', bool $entryIntro=false): string {
         .'<p id="d5Status" class="status" role="status" aria-live="polite"></p>'
         .'<p class="fingerprint">ML-DSA-87 · NIST FIPS 204 · fingerprint <span id="d5Fingerprint">—</span></p>'
         .'</section>';
-    return '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="robots" content="noindex,nofollow"><title>Hashcod Codespace</title><link rel="stylesheet" href="'.$css.'"><link rel="stylesheet" href="'.$mascotCss.'"><link rel="stylesheet" href="'.$walkerCss.'"><link rel="stylesheet" href="'.$keyMouseCss.'"><link rel="stylesheet" href="'.$promptStudioCss.'"><link rel="stylesheet" href="'.$brandHeroCss.'">'.($entryIntro?'<link rel="stylesheet" href="'.$branchedMenuCss.'"><link rel="stylesheet" href="'.$centerEmptyStateCss.'"><link rel="stylesheet" href="'.$mobileCss.'">':'').'<link rel="stylesheet" href="'.$introCss.'"><link rel="stylesheet" href="'.$agentCursorCss.'"></head><body'.$bodyAttr.'><script src="'.$introJs.'"></script><script src="'.$vpnJs.'" defer></script>'
+    return '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="robots" content="noindex,nofollow"><title>Hashcod Codespace</title><link rel="stylesheet" href="'.$css.'"><link rel="stylesheet" href="'.$mascotCss.'"><link rel="stylesheet" href="'.$walkerCss.'"><link rel="stylesheet" href="'.$keyMouseCss.'"><link rel="stylesheet" href="'.$promptStudioCss.'"><link rel="stylesheet" href="'.$brandHeroCss.'">'.($entryIntro?'<link rel="stylesheet" href="'.$branchedMenuCss.'"><link rel="stylesheet" href="'.$centerEmptyStateCss.'"><link rel="stylesheet" href="'.$mobileCss.'">':'').'<link rel="stylesheet" href="'.$introCss.'"><link rel="stylesheet" href="'.$agentCursorCss.'"></head><body'.$bodyAttr.'>'.platformVersionScript().'<script src="'.$introJs.'"></script><script src="'.$vpnJs.'" defer></script>'
       .'<main class="access-stage">'
       .($entryIntro?'<div id="d5BrandHero" class="entry-brand-hero"><img class="entry-brand-hashcod" src="'.$brandHashcodLogo.'" width="519" height="142" alt="Hashcod Codespace"><span class="entry-brand-sep" aria-hidden="true"></span><span class="entry-brand-ocg"><img src="'.$brandOcgMark.'" width="126" height="126" alt=""><span class="entry-brand-ocg-words"><span class="entry-brand-ocg-name">OpencriptG</span><span class="entry-brand-ocg-by">by Hashcod</span></span></span></div>':'')
       .($entryIntro?'<section id="d5CenterEmptyStateStage" class="entry-empty-state-stage" aria-label="VC"><div id="d5CenterEmptyStateMount" class="entry-empty-state-mount" data-hashcod-component="EmptyState"></div></section>':'')

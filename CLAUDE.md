@@ -105,3 +105,7 @@ finished and its checks pass, commit it on the session branch, then merge it int
 `git merge --no-ff` (message `Merge: <what changed>`, the repo's convention) and push `main` — don't
 stop at the feature branch or wait to be asked again. If `main` moved, merge it in first and rerun the
 affected checks; never force-push `main`.
+
+**Version control (owner's standing instruction):** every change that lands on `main` bumps the platform version shown on the start
+page. Before the merge, run `python3 scripts/release-version.py fix|feature "Título" "Qué cambió" ...` (fix for fixes and tweaks,
+feature for new functions, major only when the owner asks; Spanish text) and commit `version.json` with the change. See `docs/VERSIONS.md`.

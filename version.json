@@ -1,0 +1,20 @@
+{
+  "product": "Hashcod Codespace",
+  "version": "200.10.9",
+  "channel": "stable",
+  "publishedAt": "2026-11-28T01:56:11Z",
+  "history": [
+    {
+      "version": "200.10.9",
+      "channel": "stable",
+      "publishedAt": "2026-11-28T01:56:11Z",
+      "title": "Control de versiones en la página de comienzo",
+      "changes": [
+        "La versión de la plataforma aparece arriba a la derecha de la página de comienzo, con su historial de cambios.",
+        "Se quitó el juego de Shogi de la entrada.",
+        "La bitácora y Actividad muestran los días en tu hora local.",
+        "Cada herramienta tiene su precio RaaS por uso y queda anotada en la bitácora."
+      ]
+    }
+  ]
+}

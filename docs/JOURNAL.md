@@ -69,3 +69,10 @@ cobra una sola vez (`raas-client.js`). El checkout (pestaña RaaS) cobra el deta
 
 El resumen RaaS del mes multiplica los usos por el precio actual de cada herramienta; la bitácora guarda el importe exacto de cada uso
 en el momento en que ocurrió.
+
+## Fecha local
+
+«Hoy» y cada día de la bitácora (y de Actividad) son los de la persona, no los del servidor. El navegador manda su zona horaria
+en `X-Hashcod-Time-Zone` (`Intl`, p. ej. `America/Lima`). El servidor solo acepta un nombre IANA real
+(`hashcodClientTimeZone`, `platform-visits-lib.php`); si falta o no es válido, usa UTC. Así una entrada a las 20:15 en Lima
+queda en ese día y no en el siguiente. El total del mes sigue el mes del cobro RaaS.

@@ -14,12 +14,14 @@ declare(strict_types=1);
  */
 require_once __DIR__ . '/shared-kv.php';
 require_once __DIR__ . '/mldsa-access.php';
+require_once __DIR__ . '/platform-visits-lib.php';
 
 const PJ_NS = 'journal';
 const PJ_MAX_READ = 5000;
 
 function pjMacKey(): string { return hash_hkdf('sha256', mldsaAccessSecret(), 32, 'hashcod-journal-v1'); }
-function pjDay(int $t): string { return gmdate('Y-m-d', $t); }
+// El día en la zona horaria de la persona (platform-visits-lib.php): una entrada a las 20:15 en Lima es de ese día, no del siguiente en UTC.
+function pjDay(int $t): string { return hashcodClientDay($t); }
 function pjValidOwner(string $owner): bool { return preg_match('/^(?:u:[0-9a-f-]{36}|v:[a-f0-9]{32})$/D', $owner) === 1; }
 
 /** El dueño de esta petición: la cuenta con sesión o, si no hay, el visitante anónimo del navegador. */
@@ -27,7 +29,6 @@ function pjOwner(): string {
     if (!function_exists('hashcodAuthSession')) require_once __DIR__ . '/platform-auth-lib.php';
     $session = hashcodAuthSession();
     if ($session !== null && ($session['guestUntil'] ?? 0) === 0) return 'u:' . strtolower((string)$session['uid']);
-    if (!function_exists('platformVisitorId')) require_once __DIR__ . '/platform-visits-lib.php';
     return 'v:' . platformVisitorId();
 }
 
@@ -130,6 +131,6 @@ function pjSummary(string $owner, int $days = 30): array {
     $month = gmdate('Y-m');
     $monthUsd = round(array_sum(array_map(fn($e) => (float)$e['usd'], array_filter($entries, fn($e) => str_starts_with(pjDay((int)$e['t']), $month)))), 2);
     return ['owner' => str_starts_with($owner, 'u:') ? 'account' : 'browser', 'verified' => pjVerify($entries, $head), 'count' => count($entries),
-        'head' => $head ? substr((string)$head['hash'], 0, 12) : null, 'today' => pjDay(time()), 'month' => $month, 'monthUsd' => $monthUsd,
+        'head' => $head ? substr((string)$head['hash'], 0, 12) : null, 'today' => pjDay(time()), 'timeZone' => hashcodClientTimeZone()->getName(), 'month' => $month, 'monthUsd' => $monthUsd,
         'days' => array_slice(array_values($byDay), 0, $days)];
 }

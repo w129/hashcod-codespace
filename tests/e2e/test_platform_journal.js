@@ -12,6 +12,9 @@ const { trustedTls, httpsPhp } = require('./lib/https-front');
 const tls = trustedTls();
 const { chromium } = require('playwright');
 const db = process.env.HASHCOD_STATE_DATABASE_URL || 'postgresql://hc@127.0.0.1:54329/hcstate';
+// «Hoy» es el día de la persona, no el del servidor (UTC): el navegador va en Lima (UTC−5), donde de 19:00 a 24:00 aún es el día anterior en UTC+0.
+const ZONE = 'America/Lima';
+const localDay = (t, timeZone) => new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(t);
 
 (async () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'journal-'));
@@ -25,7 +28,7 @@ const db = process.env.HASHCOD_STATE_DATABASE_URL || 'postgresql://hc@127.0.0.1:
     const seal = o => execFileSync('php', ['-r', "require 'mldsa-access.php'; echo mldsaSeal(json_decode($argv[1],true));", JSON.stringify(o)], { cwd: root, encoding: 'utf8', env: { ...process.env, ...env } }).trim();
     const uid = crypto.randomUUID(), now = Math.floor(Date.now() / 1000), exp = now + 86400;
     browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
-    const ctx = await browser.newContext({ ignoreHTTPSErrors: true, viewport: { width: 1440, height: 1000 } });
+    const ctx = await browser.newContext({ ignoreHTTPSErrors: true, viewport: { width: 1440, height: 1000 }, timezoneId: ZONE });
     const cookies = {
       hashcod_auth_v1: seal({ kind: 'auth-v1', host, uid, email: 'HC4K-JRNL-2026', exp, ca: 0, ep: 0 }),
       hashcod_platform_period_v1: seal({ kind: 'platform-period-v1', host, state: 'active', subscription: { tier: 'pro', expiresAt: exp }, days: 10, expiresAt: exp, proExpiresAt: exp, trialEndsAt: exp, token: crypto.randomUUID() + '.' + 'x'.repeat(43) }),
@@ -35,7 +38,7 @@ const db = process.env.HASHCOD_STATE_DATABASE_URL || 'postgresql://hc@127.0.0.1:
     const page = await ctx.newPage(), errors = [];
     page.on('pageerror', e => errors.push(e.message));
     await page.route('**/api/platform-period', r => r.fulfill({ json: { ok: true, state: 'active', subscription: { tier: 'pro', expiresAt: exp, trial: { active: true } }, days: 10, expiresAt: exp, serverNow: now } }));
-    const journal = () => page.evaluate(() => fetch('/api/platform-journal', { headers: { 'X-Requested-With': 'XMLHttpRequest' } }).then(r => r.json()));
+    const journal = () => page.evaluate(() => fetch('/api/platform-journal', { headers: { 'X-Requested-With': 'XMLHttpRequest', 'X-Hashcod-Time-Zone': Intl.DateTimeFormat().resolvedOptions().timeZone } }).then(r => r.json()));
 
     // 1) Al entrar: «Hoy» con la entrada del día, en la cuenta; recargar no la repite.
     await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
@@ -46,6 +49,12 @@ const db = process.env.HASHCOD_STATE_DATABASE_URL || 'postgresql://hc@127.0.0.1:
     assert.equal(j.owner, 'account'); assert.equal(j.verified, true);
     assert.equal(j.days[0].entries.filter(e => e.kind === 'visit').length, 1, 'la entrada del día se anota una sola vez');
     assert.equal(await block.locator('[data-slot="stepper-item"][data-status="active"] .jui-step-title').textContent().then(t => t.startsWith('Hoy')), true);
+    assert.equal(j.timeZone, ZONE); assert.equal(j.today, localDay(new Date(), ZONE), 'hoy es el día de Lima');
+    assert.equal(localDay(j.days[0].entries[0].t * 1000, ZONE), j.days[0].day, 'cada entrada va en su día local');
+    const hoy = new Intl.DateTimeFormat('es-DO', { weekday: 'short', day: 'numeric', month: 'short', timeZone: ZONE }).format(new Date());
+    assert.equal(await block.locator('[data-slot="stepper-item"][data-status="active"] .jui-step-title').textContent(), 'Hoy · ' + hoy);
+    const bogusZone = await page.evaluate(() => fetch('/api/platform-journal', { headers: { 'X-Requested-With': 'XMLHttpRequest', 'X-Hashcod-Time-Zone': '../../etc/passwd' } }).then(r => r.json()));
+    assert.equal(bogusZone.timeZone, 'UTC', 'una zona inventada no se acepta');
 
     // 2) Un clic real en el Toolbook: paso con su cobro RaaS, al momento y cuadrando con el resumen RaaS.
     const slot = page.locator('button.htb-slot--tool[data-slot="1-4"]');

@@ -165,6 +165,12 @@ if ($bootstrapSyncPath === '/api/pro/cedula') {
     require __DIR__ . '/pro-cedula-api.php';
     exit;
 }
+if ($bootstrapSyncPath === '/api/speedtest') {
+    // Velocidad de internet (al lado de «Inicio»): bajada, subida y latencia contra este servidor; no guarda nada. speedtest-api.php
+    $_SERVER['REQUEST_URI'] = '/api/admin-device/status';
+    require __DIR__ . '/speedtest-api.php';
+    exit;
+}
 if ($bootstrapSyncPath === '/api/platform-journal') {
     // Bitácora diaria (debajo de Actividad): solo lectura, con el mismo visitante o la cuenta con sesión. platform-journal-api.php
     $_SERVER['REQUEST_URI'] = '/api/admin-device/status';

@@ -1,9 +1,19 @@
 {
   "product": "Hashcod Codespace",
-  "version": "200.10.9",
+  "version": "200.11.0",
   "channel": "stable",
-  "publishedAt": "2026-11-28T01:56:11Z",
+  "publishedAt": "2026-11-28T02:27:40Z",
   "history": [
+    {
+      "version": "200.11.0",
+      "channel": "stable",
+      "publishedAt": "2026-11-28T02:27:40Z",
+      "title": "Velocidad de internet al lado de «Inicio»",
+      "changes": [
+        "A la derecha de «Inicio» se ve tu velocidad de internet, medida de verdad contra el servidor de Hashcod, con su gráfica y tendencia.",
+        "Al pulsarla: bajada, subida, latencia y tus últimas mediciones; «Medir de nuevo» cuando quieras."
+      ]
+    },
     {
       "version": "200.10.9",
       "channel": "stable",

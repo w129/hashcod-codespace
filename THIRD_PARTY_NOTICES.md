@@ -358,6 +358,9 @@ THE SOFTWARE.
   Same anatomy, states and sizes as the originals; Spanish labels; reduced motion respected.
 - The account QR card (`first-screen-branched-menu-build/AccountQrCard.jsx`) follows its TipJarQR / TipJarCompact layout.
 - The Files terminal pill (`center-empty-state-build/FilesTerminal.jsx`) follows its NpmBadge row and card layouts (npm icon path included).
+- The internet speed next to «Inicio» (`first-screen-branched-menu-build/InternetSpeed.jsx`, `internet-speed.css`) ports its
+  DownloadSparkline (line/area/bar geometry, endpoint dot, dashed average baseline, emerald/red trend arrow) to plain React + CSS,
+  fed with real speed measurements instead of npm downloads.
 - The version badge on the start page (`components/platform-intro.js`, `platform-intro.css`) ports its ReleaseBadge (inline «outline»
   variant and «card» layout, tag and calendar icon paths, relative date) to plain JavaScript, with the version history instead of a GitHub link.
 

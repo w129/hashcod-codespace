@@ -9,7 +9,7 @@ import {
   FileCodeIcon, TextWrapIcon, Download04Icon, Copy01Icon, Tick02Icon, ArrowExpand01Icon, ArrowShrink01Icon, PlusSignIcon, Cancel01Icon,
   Upload04Icon, Search01Icon, PlayIcon, MagicWand01Icon, ViewIcon, SearchReplaceIcon, Navigation01Icon, UnfoldLessIcon, UnfoldMoreIcon,
   Moon02Icon, Sun03Icon, ZoomInAreaIcon, ZoomOutAreaIcon, TerminalIcon, FileZipIcon, CommandIcon, Share08Icon, Delete02Icon,
-  Folder01Icon, FolderAddIcon, FileAddIcon,
+  Folder01Icon, FolderAddIcon, FileAddIcon, TextBoldIcon, HighlighterIcon, Table01Icon, ListViewIcon,
 } from '@hugeicons/core-free-icons';
 import { LANGUAGE_BY_ID, languageOf, modeOf } from './code-editor/languages';
 import LanguagePicker from './code-editor/LanguagePicker';
@@ -17,11 +17,12 @@ import GitHubPanel, { GitHubMark } from './code-editor/GitHubPanel';
 import CommandPalette from './code-editor/CommandPalette';
 import FileTree, { buildTree, FileBadge, FolderIcon } from './code-editor/FileTree';
 import CreateMenu, { TEMPLATES } from './code-editor/CreateMenu';
+import MarkdownBar, { DEFAULT_RULES } from './code-editor/MarkdownBar';
 import { readToken, readRepo } from './code-editor/github';
 import { makeZip } from './code-editor/zip';
 import './code-editor.css';
 
-const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261128-editor5';
+const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261128-editor6';
 const PREFS_KEY = 'hashcodCodeEditorPrefs';
 const STORE_KEY = 'hashcodCodeEditor';
 const MAX_FILES = 12, MAX_FILE = 512 * 1024, MAX_OPEN = 1024 * 1024, MAX_FOLDERS = 40;
@@ -70,9 +71,11 @@ function loadCore() {
 function readPrefs() {
   try {
     const p = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
+    const rules = { ...DEFAULT_RULES };
+    if (p.mdRules && typeof p.mdRules === 'object') for (const k of Object.keys(rules)) if (typeof p.mdRules[k] === 'boolean') rules[k] = p.mdRules[k];
     return { dark: Boolean(p.dark), fontSize: Math.min(18, Math.max(11, Number(p.fontSize) || 12.5)), explorer: Boolean(p.explorer),
-      collapsed: Array.isArray(p.collapsed) ? p.collapsed.filter(x => typeof x === 'string').slice(0, 200) : [] };
-  } catch { return { dark: false, fontSize: 12.5, explorer: false, collapsed: [] }; }
+      collapsed: Array.isArray(p.collapsed) ? p.collapsed.filter(x => typeof x === 'string').slice(0, 200) : [], mdRules: rules };
+  } catch { return { dark: false, fontSize: 12.5, explorer: false, collapsed: [], mdRules: { ...DEFAULT_RULES } }; }
 }
 
 function download(value, filename) {
@@ -105,6 +108,7 @@ export default function CodeEditor() {
   const [folders, setFolders] = React.useState(initial.folders);
   const [newFolder, setNewFolder] = React.useState(null); // null | {parent} mientras se escribe el nombre de una carpeta nueva
   const [createOpen, setCreateOpen] = React.useState(false);
+  const [mdFormats, setMdFormats] = React.useState(null); // formatos donde está el cursor (null: el archivo no es Markdown)
   const [expanded, setExpanded] = React.useState(false);
   const [status, setStatus] = React.useState('idle'); // idle | loading | ready | error
   const [cursor, setCursor] = React.useState({ line: 1, col: 1, sel: 0, lines: 1, cursors: 1 });
@@ -124,6 +128,7 @@ export default function CodeEditor() {
   const card = React.useRef(null), slotInline = React.useRef(null), slotWide = React.useRef(null), host = React.useRef(null);
   const createBtn = React.useRef(null), createBtnWide = React.useRef(null);
   const editor = React.useRef(null), fileInput = React.useRef(null), filesRef = React.useRef(files), activeRef = React.useRef(active), actions = React.useRef({});
+  const prefsRef = React.useRef(null);
   filesRef.current = files; activeRef.current = active;
   const file = files.find(f => f.id === active) || files[0];
   const lang = languageOf(file.name);
@@ -168,6 +173,8 @@ export default function CodeEditor() {
         onRun: () => actions.current.run(),
         onPalette: () => actions.current.palette(),
         onFormat: () => actions.current.format(),
+        onMarkdown: setMdFormats,
+        mdRules: prefsRef.current?.mdRules,
       });
       setStatus('ready');
     }).catch(() => setStatus('error'));
@@ -304,6 +311,24 @@ export default function CodeEditor() {
 
   // ── Herramientas del IDE ────────────────────────────────────────────────────────────────────────────────────────────────────────
   React.useEffect(() => { try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch { /* sin almacenamiento */ } }, [prefs]);
+  prefsRef.current = prefs;
+  React.useEffect(() => { editor.current?.setMdRules(prefs.mdRules); }, [prefs.mdRules, status]);
+  // Barra de Markdown: los mandos los hace el núcleo sobre la selección del editor.
+  const mdCmd = (name, arg) => {
+    if (!editor.current) { start(); setToast({ text: 'El editor se está cargando: inténtalo en un momento.' }); return; }
+    const ok = editor.current.markdown(name, arg);
+    if (!ok && name === 'toc') setToast({ text: 'Para el índice, primero agrega títulos (# Título).' });
+  };
+  // Vista previa: los enlaces del índice bajan a su título dentro de la vista; las casillas de tarea se marcan de verdad en el texto.
+  const onPreviewClick = e => {
+    const box = e.target.closest('input.hce-md-task');
+    if (box) { e.preventDefault(); if (editor.current) editor.current.markdown('toggleTask', Number(box.dataset.task)); return; }
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    e.preventDefault();
+    const id = `hce-md-${decodeURIComponent(a.getAttribute('href').slice(1))}`;
+    [...e.currentTarget.querySelectorAll('[id]')].find(h => h.id === id)?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
   const docNow = () => editor.current?.getDoc() ?? file.doc;
   const needCore = async () => { if (!editor.current) start(); return loadCore(); };
   const runCode = async () => {
@@ -360,6 +385,12 @@ export default function CodeEditor() {
     { id: 'run', group: 'Código', label: 'Ejecutar JavaScript', icon: <Icon icon={PlayIcon} />, keys: 'Ctrl+Enter', run: runCode, disabled: !isJs, why: 'solo JavaScript' },
     { id: 'format', group: 'Código', label: 'Formatear documento (Prettier)', icon: <Icon icon={MagicWand01Icon} />, keys: 'Shift+Alt+F', run: formatNow },
     { id: 'preview', group: 'Código', label: mdPreview ? 'Cerrar vista previa' : 'Vista previa de Markdown', icon: <Icon icon={ViewIcon} />, run: togglePreview, disabled: !isMd && !mdPreview, why: 'solo Markdown' },
+    ...(isMd ? [
+      { id: 'md-bold', group: 'Markdown', label: 'Negrita', icon: <Icon icon={TextBoldIcon} />, keys: 'Ctrl+B', run: () => mdCmd('bold') },
+      { id: 'md-highlight', group: 'Markdown', label: 'Resaltar texto', icon: <Icon icon={HighlighterIcon} />, keys: 'Ctrl+Shift+H', run: () => mdCmd('highlight'), keywords: 'marcar subrayar' },
+      { id: 'md-table', group: 'Markdown', label: 'Insertar tabla', icon: <Icon icon={Table01Icon} />, run: () => mdCmd('table', { cols: 3, rows: 2 }) },
+      { id: 'md-toc', group: 'Markdown', label: 'Insertar índice de títulos', icon: <Icon icon={ListViewIcon} />, run: () => mdCmd('toc'), keywords: 'contenido tabla de contenidos' },
+    ] : []),
     { id: 'search', group: 'Editar', label: 'Buscar y reemplazar', icon: <Icon icon={SearchReplaceIcon} />, keys: 'Ctrl+F', run: () => cmd('search') },
     { id: 'goto', group: 'Editar', label: 'Ir a la línea…', icon: <Icon icon={Navigation01Icon} />, keys: 'Ctrl+Alt+G', run: () => cmd('gotoLine') },
     { id: 'fold', group: 'Editar', label: 'Plegar todo', icon: <Icon icon={UnfoldLessIcon} />, keys: 'Ctrl+Alt+[', run: () => cmd('foldAll') },
@@ -474,7 +505,8 @@ export default function CodeEditor() {
       {consoleLines.map((l, i) => <pre key={i} className={`hce-console-line is-${l.type}`}><span>{l.t} ms</span>{l.text}</pre>)}
     </div>
   </div>;
-  const previewPane = mdPreview && isMd && <div className="hce-md" aria-label="Vista previa de Markdown" dangerouslySetInnerHTML={{ __html: previewHtml }} />;
+  const previewPane = mdPreview && isMd && <div className="hce-md" aria-label="Vista previa de Markdown" onClick={onPreviewClick} dangerouslySetInnerHTML={{ __html: previewHtml }} />;
+  const mdBar = isMd && <MarkdownBar formats={mdFormats} onCmd={mdCmd} rules={prefs.mdRules} onRules={mdRules => setPrefs(p => ({ ...p, mdRules }))} dark={prefs.dark} doc={file.doc} />;
   const header = <div className="hce-header">
     <div className="hce-title">
       <Icon icon={FileCodeIcon} />
@@ -518,6 +550,7 @@ export default function CodeEditor() {
     <div className={`hce-block${wrap ? ' is-wrap' : ''}${prefs.dark ? ' is-dark' : ''}`} data-status={status} style={{ '--hce-font-size': `${prefs.fontSize}px` }}>
       {toolbarFor(false)}
       {tabs}
+      {mdBar}
       {header}
       <Main>
         {!expanded && explorerPanel}
@@ -536,6 +569,7 @@ export default function CodeEditor() {
       <div className={`hce-block hce-wide${wrap ? ' is-wrap' : ''}${prefs.dark ? ' is-dark' : ''}`} role="dialog" aria-modal="true" aria-label={`Editor de código: ${file.name}`} style={{ '--hce-font-size': `${prefs.fontSize}px` }}>
         {toolbarFor(true)}
         {tabs}
+        {mdBar}
         {header}
         <Main>{explorerPanel}<div className={`hce-content${mdPreview && isMd ? ' is-split' : ''}`}><div ref={slotWide} className="hce-slot" />{previewPane}{preview}</div></Main>
         {consolePanel}

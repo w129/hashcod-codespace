@@ -25,7 +25,8 @@ const LANGS = {
   html: () => import('@codemirror/lang-html').then(m => m.html()),
   css: () => import('@codemirror/lang-css').then(m => m.css()),
   json: () => import('@codemirror/lang-json').then(m => m.json()),
-  md: () => import('@codemirror/lang-markdown').then(m => m.markdown()),
+  // Markdown con GFM, «==resaltado==», la barra de Markdown y los controles de escritura (code-editor/markdown-kit.js).
+  md: ctx => import('./markdown-kit.js').then(kit => { mdKit = kit; return ctx.markdown(kit); }),
   php: () => import('@codemirror/lang-php').then(m => m.php()),
   sql: () => import('@codemirror/lang-sql').then(m => m.sql()),
   java: () => import('@codemirror/lang-java').then(m => m.java()),
@@ -61,6 +62,8 @@ const LANGS = {
   haxe: () => legacy(() => import('@codemirror/legacy-modes/mode/haxe'), m => m.haxe),
   txt: () => Promise.resolve([]),
 };
+
+let mdKit = null;
 
 // Colores (tokens zinc de la plataforma; la paleta de sintaxis sigue la de github-light, legible sobre blanco).
 const highlight = HighlightStyle.define([
@@ -218,13 +221,16 @@ export function mount(parent, opts) {
   });
   if (opts.highlighted?.length) view.dispatch({ effects: setHighlighted.of(opts.highlighted) });
   // El resaltado llega cuando se descarga su gramática; si mientras tanto se cambia de lenguaje, gana el último.
-  let langSeq = 0;
+  let langSeq = 0, mdSeq = 0, mdRules = { ...(opts.mdRules || {}) };
+  // Cada carga de Markdown trae su aviso de formatos; el «ya no es Markdown» (null) solo cuenta si es de la carga vigente.
+  const ctx = { markdown: kit => { const id = ++mdSeq; return kit.markdownExtension({ getRules: () => mdRules, onFormats: f => { if (f === null && id !== mdSeq) return; opts.onMarkdown?.(f); } }); } };
   const applyLang = lang => {
     const seq = ++langSeq;
-    return (LANGS[lang] || LANGS.txt)().then(ext => { if (seq === langSeq) view.dispatch({ effects: langC.reconfigure(ext) }); })
+    return (LANGS[lang] || LANGS.txt)(ctx).then(ext => { if (seq === langSeq) view.dispatch({ effects: langC.reconfigure(ext) }); })
       .catch(() => { if (seq === langSeq) view.dispatch({ effects: langC.reconfigure([]) }); });
   };
   const ready = applyLang(opts.lang);
+
   emitCursor(view);
   return {
     view,
@@ -249,6 +255,9 @@ export function mount(parent, opts) {
       view.focus();
       return run(view);
     },
+    // Barra de Markdown: negrita, títulos, listas, tabla, índice… (false si el archivo no es Markdown o no cambió nada).
+    markdown: (name, arg) => (mdKit ? mdKit.runMarkdown(view, name, arg) : false),
+    setMdRules: rules => { mdRules = { ...rules }; },
     focus: () => view.focus(),
     measure: () => view.requestMeasure(),
     destroy: () => view.destroy(),

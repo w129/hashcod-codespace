@@ -104,7 +104,8 @@ const shots = process.env.EDITOR_SHOTS;
     assert.equal(await shadow(() => getComputedStyle(document.querySelector('section.hce .hce-host').shadowRoot.querySelector('.cm-editor')).color), 'rgb(230, 237, 243)');
     await tool('zoomin').click(); await tool('zoomin').click();
     assert.equal(await shadow(() => getComputedStyle(document.querySelector('section.hce .hce-host').shadowRoot.querySelector('.cm-editor')).fontSize), '14.5px');
-    assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('hashcodCodeEditorPrefs'))), { dark: true, fontSize: 14.5, explorer: false, collapsed: [] });
+    assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('hashcodCodeEditorPrefs'))), { dark: true, fontSize: 14.5, explorer: false, collapsed: [],
+      mdRules: { enye: true, dashes: true, ellipsis: true, guillemets: true, symbols: true, inverted: true } });
 
     // 6) Plegar y desplegar todo, buscar, ir a línea.
     await card.locator('.hce-tab button', { hasText: 'route.ts' }).click();

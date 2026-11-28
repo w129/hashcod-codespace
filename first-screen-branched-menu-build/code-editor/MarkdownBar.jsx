@@ -1,0 +1,131 @@
+// Barra de Markdown del editor (debajo de las pestañas, solo con archivos Markdown): títulos, negrita, cursiva, tachado, resaltar,
+// código, listas, tareas, cita, enlace, imagen, tabla, bloque de código, línea, avisos de GitHub, índice y los «controles de
+// escritura» («"» → ñ y compañía). Los botones se encienden con el formato que hay donde está el cursor. Patrón de barra de formato
+// de los editores de shadcn/ui (Minimal Tiptap, MIT) con los menús de Watermelon UI; la tabla se elige en una cuadrícula como en
+// Google Docs. Los mandos viven en el núcleo (code-editor/markdown-kit.js).
+import React from 'react';
+import { HugeiconsIcon } from '@hugeicons/react';
+import {
+  TextBoldIcon, TextItalicIcon, TextStrikethroughIcon, HighlighterIcon, CodeIcon, LeftToRightListBulletIcon, LeftToRightListNumberIcon,
+  CheckListIcon, QuoteDownIcon, Link01Icon, Image01Icon, Table01Icon, SourceCodeIcon, SolidLine01Icon, Alert01Icon, ListViewIcon,
+  KeyboardIcon, HeadingIcon,
+} from '@hugeicons/core-free-icons';
+import Popover from './Popover';
+
+const Icon = ({ icon, size = 15 }) => <HugeiconsIcon icon={icon} size={size} strokeWidth={1.8} aria-hidden="true" />;
+
+/** Controles de escritura (todos encendidos al principio; se recuerdan). El primero, pedido así: «"» se vuelve ñ. */
+export const WRITING_RULES = [
+  { id: 'enye', from: '"', to: 'ñ', label: 'Comillas → ñ', hint: 'La tecla " escribe ñ (Ñ con Bloq Mayús o en palabras en mayúsculas)' },
+  { id: 'dashes', from: '--', to: '—', label: 'Raya', hint: 'Dos guiones después de una palabra' },
+  { id: 'ellipsis', from: '...', to: '…', label: 'Puntos suspensivos', hint: 'Tres puntos seguidos' },
+  { id: 'guillemets', from: '<< >>', to: '« »', label: 'Comillas españolas', hint: 'Dobles signos de menor y mayor' },
+  { id: 'symbols', from: '(c)', to: '©', label: 'Símbolos', hint: '(c) → ©, (r) → ®, (tm) → ™' },
+  { id: 'inverted', from: '?', to: '¿…?', label: '¿ ¡ de apertura', hint: 'Al cerrar con ? o ! se abre la oración' },
+];
+export const DEFAULT_RULES = Object.fromEntries(WRITING_RULES.map(r => [r.id, true]));
+
+const HEADINGS = [{ n: 0, label: 'Párrafo' }, ...[1, 2, 3, 4, 5, 6].map(n => ({ n, label: `Título ${n}` }))];
+const ALERTS = [
+  { id: 'NOTE', label: 'Nota', hint: 'Información que conviene ver', color: '#0969da' },
+  { id: 'TIP', label: 'Consejo', hint: 'Una forma mejor de hacerlo', color: '#1a7f37' },
+  { id: 'IMPORTANT', label: 'Importante', hint: 'Lo que no hay que pasar por alto', color: '#8250df' },
+  { id: 'WARNING', label: 'Advertencia', hint: 'Necesita atención enseguida', color: '#9a6700' },
+  { id: 'CAUTION', label: 'Precaución', hint: 'Riesgos o consecuencias', color: '#cf222e' },
+];
+const GRID_COLS = 8, GRID_ROWS = 6;
+const Caret = () => <svg className="hce-md-caret" width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 4l2.5 2.5L7.5 4" stroke="currentColor" strokeWidth="1.4" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+
+function TableGrid({ onPick }) {
+  const [at, setAt] = React.useState({ c: 3, r: 2 });
+  const onKey = e => {
+    const d = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[e.key];
+    if (d) { e.preventDefault(); setAt(p => ({ c: Math.min(GRID_COLS, Math.max(1, p.c + d[0])), r: Math.min(GRID_ROWS, Math.max(1, p.r + d[1])) })); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPick(at); }
+  };
+  return <div className="hce-md-grid-wrap">
+    <div className="hce-md-grid" role="grid" aria-label="Tamaño de la tabla" onKeyDown={onKey}>
+      {Array.from({ length: GRID_ROWS }, (_, r) => <div key={r} role="row" className="hce-md-grid-row">
+        {Array.from({ length: GRID_COLS }, (_, c) => {
+          const on = c < at.c && r < at.r, focus = c === at.c - 1 && r === at.r - 1;
+          return <button key={c} type="button" role="gridcell" tabIndex={focus ? 0 : -1} aria-selected={on} aria-label={`${c + 1} columnas por ${r + 1} filas`}
+            className={`hce-md-cell${on ? ' is-on' : ''}`} onMouseEnter={() => setAt({ c: c + 1, r: r + 1 })} onFocus={() => setAt({ c: c + 1, r: r + 1 })} onClick={() => onPick({ c: c + 1, r: r + 1 })} />;
+        })}
+      </div>)}
+    </div>
+    <p className="hce-md-grid-label" aria-live="polite"><b>{at.c}</b> {at.c === 1 ? 'columna' : 'columnas'} × <b>{at.r}</b> {at.r === 1 ? 'fila' : 'filas'} <small>+ encabezado</small></p>
+  </div>;
+}
+
+export default function MarkdownBar({ formats, onCmd, rules, onRules, dark, doc }) {
+  const f = formats || {};
+  const [open, setOpen] = React.useState(null); // null | 'heading' | 'table' | 'alert' | 'rules'
+  const refs = { heading: React.useRef(null), table: React.useRef(null), alert: React.useRef(null), rules: React.useRef(null) };
+  const close = refocus => { const k = open; setOpen(null); if (refocus && k) refs[k].current?.focus(); };
+  const pick = (name, arg) => { setOpen(null); onCmd(name, arg); };
+  const words = React.useMemo(() => (doc.replace(/```[\s\S]*?```/g, ' ').match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu) || []).length, [doc]);
+  const on = Object.values(rules).filter(Boolean).length;
+
+  // Los botones no le quitan el foco al editor (la selección sigue ahí para aplicarle el formato).
+  const keep = e => e.preventDefault();
+  const btn = (id, icon, label, o = {}) => <button key={id} type="button" className={`hce-md-btn${o.cls ? ` ${o.cls}` : ''}`} data-md={id} aria-label={label}
+    title={`${label}${o.keys ? ` (${o.keys})` : ''}`} aria-pressed={o.pressed === undefined ? undefined : Boolean(o.pressed)} onMouseDown={keep} onClick={() => onCmd(id, o.arg)}>{icon}</button>;
+  const menuBtn = (id, content, label, o = {}) => <button ref={refs[id]} type="button" className={`hce-md-btn hce-md-btn--menu${o.cls ? ` ${o.cls}` : ''}`} data-md={id} aria-label={label} title={label}
+    aria-haspopup={o.popup || 'menu'} aria-expanded={open === id} onMouseDown={keep} onClick={() => setOpen(v => (v === id ? null : id))}>{content}<Caret /></button>;
+  const sep = k => <span key={k} className="hce-tool-sep" aria-hidden="true" />;
+  const headingLabel = f.heading ? `Título ${f.heading}` : 'Párrafo';
+
+  return <div className="hce-mdbar" role="toolbar" aria-label="Formato de Markdown">
+    {menuBtn('heading', <><Icon icon={HeadingIcon} size={14} /><span className="hce-md-btn-text">{headingLabel}</span></>, `Estilo del texto: ${headingLabel}`, { cls: 'hce-md-btn--wide' })}
+    {sep('m1')}
+    {btn('bold', <Icon icon={TextBoldIcon} />, 'Negrita', { keys: 'Ctrl+B', pressed: f.bold })}
+    {btn('italic', <Icon icon={TextItalicIcon} />, 'Cursiva', { keys: 'Ctrl+I', pressed: f.italic })}
+    {btn('strike', <Icon icon={TextStrikethroughIcon} />, 'Tachado', { keys: 'Ctrl+Shift+X', pressed: f.strike })}
+    {btn('highlight', <span className="hce-md-hl"><Icon icon={HighlighterIcon} /><i aria-hidden="true" /></span>, 'Resaltar texto', { keys: 'Ctrl+Shift+H', pressed: f.highlight })}
+    {btn('code', <Icon icon={CodeIcon} />, 'Código en línea', { keys: 'Ctrl+E', pressed: f.code })}
+    {sep('m2')}
+    {btn('bullet', <Icon icon={LeftToRightListBulletIcon} />, 'Lista', { keys: 'Ctrl+Shift+8', pressed: f.bullet })}
+    {btn('ordered', <Icon icon={LeftToRightListNumberIcon} />, 'Lista numerada', { keys: 'Ctrl+Shift+7', pressed: f.ordered })}
+    {btn('task', <Icon icon={CheckListIcon} />, 'Lista de tareas', { keys: 'Ctrl+Shift+9', pressed: f.task })}
+    {btn('quote', <Icon icon={QuoteDownIcon} />, 'Cita', { pressed: f.quote })}
+    {sep('m3')}
+    {btn('link', <Icon icon={Link01Icon} />, 'Enlace', { keys: 'Ctrl+K', pressed: f.link })}
+    {btn('image', <Icon icon={Image01Icon} />, 'Imagen')}
+    {menuBtn('table', <Icon icon={Table01Icon} />, 'Tabla', { popup: 'dialog' })}
+    {btn('codeblock', <Icon icon={SourceCodeIcon} />, 'Bloque de código', { pressed: f.codeblock })}
+    {btn('hr', <Icon icon={SolidLine01Icon} />, 'Línea horizontal')}
+    {menuBtn('alert', <Icon icon={Alert01Icon} />, 'Aviso (nota, consejo, advertencia…)')}
+    {btn('toc', <Icon icon={ListViewIcon} />, 'Insertar índice de títulos')}
+    {sep('m4')}
+    {menuBtn('rules', <><Icon icon={KeyboardIcon} size={14} /><span className="hce-md-btn-text">Controles</span><span className="hce-md-badge">{on}</span></>, `Controles de escritura (${on} de ${WRITING_RULES.length} activos)`, { cls: 'hce-md-btn--wide' })}
+    <span className="hce-toolbar-spacer" />
+    <span className="hce-md-stats" title="Sin contar los bloques de código">{words} {words === 1 ? 'palabra' : 'palabras'} · {Math.max(1, Math.ceil(words / 200))} min de lectura</span>
+
+    {open === 'heading' && <Popover anchor={refs.heading} onClose={close} dark={dark} label="Estilo del texto" width={232}>
+      {HEADINGS.map(h => <button key={h.n} type="button" role="menuitemradio" aria-checked={(f.heading || 0) === h.n} tabIndex={-1} className="hce-create-item hce-md-heading-item" data-heading={h.n} onClick={() => pick('heading', h.n)}>
+        <span className={`hce-md-heading-sample is-h${h.n}`}>{h.label}</span><kbd>Ctrl+Alt+{h.n}</kbd>
+      </button>)}
+    </Popover>}
+    {open === 'table' && <Popover anchor={refs.table} onClose={close} dark={dark} role="dialog" label="Insertar tabla" width={236} focusFirst='[role="gridcell"][tabindex="0"]'>
+      <p className="hce-create-group">Insertar tabla</p>
+      <TableGrid onPick={({ c, r }) => pick('table', { cols: c, rows: r })} />
+    </Popover>}
+    {open === 'alert' && <Popover anchor={refs.alert} onClose={close} dark={dark} label="Aviso" width={268}>
+      <p className="hce-create-group">Avisos de GitHub</p>
+      {ALERTS.map(a => <button key={a.id} type="button" role="menuitem" tabIndex={-1} className="hce-create-item" data-alert={a.id} onClick={() => pick('alert', a.id)}>
+        <span className="hce-create-icon" aria-hidden="true" style={{ color: a.color }}><Icon icon={Alert01Icon} size={16} /></span>
+        <span className="hce-create-text"><b>{a.label}</b><small>{a.hint}</small></span>
+      </button>)}
+    </Popover>}
+    {open === 'rules' && <Popover anchor={refs.rules} onClose={close} dark={dark} label="Controles de escritura" width={316}>
+      <p className="hce-create-group">Controles de escritura</p>
+      {WRITING_RULES.map(r => <button key={r.id} type="button" role="menuitemcheckbox" aria-checked={Boolean(rules[r.id])} tabIndex={-1} className="hce-create-item hce-md-rule" data-rule={r.id}
+        onClick={() => onRules({ ...rules, [r.id]: !rules[r.id] })}>
+        <span className="hce-md-rule-keys" aria-hidden="true"><kbd>{r.from}</kbd><span>→</span><kbd>{r.to}</kbd></span>
+        <span className="hce-create-text"><b>{r.label}</b><small>{r.hint}</small></span>
+        <span className="hce-switch" aria-hidden="true"><i /></span>
+      </button>)}
+      <p className="hce-md-rules-foot">Solo en Markdown y nunca dentro del código. <b>Ctrl+Z</b> justo después devuelve lo que tecleaste.</p>
+    </Popover>}
+  </div>;
+}

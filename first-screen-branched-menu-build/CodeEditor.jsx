@@ -9,9 +9,11 @@ import {
   FileCodeIcon, TextWrapIcon, Download04Icon, Copy01Icon, Tick02Icon, ArrowExpand01Icon, ArrowShrink01Icon, PlusSignIcon, Cancel01Icon,
   Upload04Icon, Search01Icon,
 } from '@hugeicons/core-free-icons';
+import { LANGUAGE_BY_ID, languageOf, modeOf } from './code-editor/languages';
+import LanguagePicker from './code-editor/LanguagePicker';
 import './code-editor.css';
 
-const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261128-editor2';
+const CORE_URL = '/components/code-editor/bundle-entry.js?v=20261128-editor3';
 const STORE_KEY = 'hashcodCodeEditor';
 const MAX_FILES = 12, MAX_FILE = 512 * 1024, MAX_OPEN = 1024 * 1024;
 const Icon = ({ icon, size = 14 }) => <HugeiconsIcon icon={icon} size={size} strokeWidth={1.8} aria-hidden="true" />;
@@ -31,14 +33,6 @@ export async function POST(request: Request) {
   return result.toUIMessageStreamResponse()
 }`;
 
-const EXT = { ts: 'ts', mts: 'ts', cts: 'ts', tsx: 'tsx', js: 'js', mjs: 'js', cjs: 'js', jsx: 'jsx', py: 'py', html: 'html', htm: 'html', css: 'css',
-  json: 'json', md: 'md', markdown: 'md', php: 'php', sql: 'sql', java: 'java', c: 'cpp', h: 'cpp', cc: 'cpp', cpp: 'cpp', hpp: 'cpp',
-  rs: 'rs', go: 'go', xml: 'xml', svg: 'xml', yml: 'yaml', yaml: 'yaml', sh: 'sh', bash: 'sh', zsh: 'sh', rb: 'rb', swift: 'swift', kt: 'kt', txt: 'txt' };
-const LANG_NAME = { ts: 'TypeScript', tsx: 'TSX', js: 'JavaScript', jsx: 'JSX', py: 'Python', html: 'HTML', css: 'CSS', json: 'JSON', md: 'Markdown',
-  php: 'PHP', sql: 'SQL', java: 'Java', cpp: 'C / C++', rs: 'Rust', go: 'Go', xml: 'XML', yaml: 'YAML', sh: 'Shell', rb: 'Ruby', swift: 'Swift', kt: 'Kotlin', txt: 'Texto' };
-const LANG_DEFAULT_EXT = { ts: 'ts', tsx: 'tsx', js: 'js', jsx: 'jsx', py: 'py', html: 'html', css: 'css', json: 'json', md: 'md', php: 'php', sql: 'sql',
-  java: 'java', cpp: 'cpp', rs: 'rs', go: 'go', xml: 'xml', yaml: 'yaml', sh: 'sh', rb: 'rb', swift: 'swift', kt: 'kt', txt: 'txt' };
-const langOf = name => EXT[(String(name).split('.').pop() || '').toLowerCase()] || 'txt';
 const baseName = name => String(name).split('/').pop() || 'archivo.txt';
 const cleanName = name => String(name).replace(/[\\:*?"<>|\u0000-\u001f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 120);
 const uid = () => Math.random().toString(36).slice(2, 10);
@@ -84,7 +78,7 @@ export default function CodeEditor() {
   const editor = React.useRef(null), fileInput = React.useRef(null), filesRef = React.useRef(files), activeRef = React.useRef(active);
   filesRef.current = files; activeRef.current = active;
   const file = files.find(f => f.id === active) || files[0];
-  const lang = langOf(file.name);
+  const lang = languageOf(file.name);
 
   // El nodo del editor es uno solo: se mueve entre la tarjeta y la vista amplia sin perder el deshacer ni el cursor.
   if (!host.current && typeof document !== 'undefined') { host.current = document.createElement('div'); host.current.className = 'hce-host'; }
@@ -118,7 +112,7 @@ export default function CodeEditor() {
       if (editor.current) return;
       const f = filesRef.current.find(x => x.id === activeRef.current) || filesRef.current[0];
       editor.current = core.mount(host.current, {
-        doc: f.doc, lang: langOf(f.name), wrap, highlighted: f.highlighted,
+        doc: f.doc, lang: modeOf(f.name), wrap, highlighted: f.highlighted,
         onChange: doc => setFiles(list => list.map(x => (x.id === activeRef.current ? { ...x, doc } : x))),
         onHighlight: highlighted => setFiles(list => list.map(x => (x.id === activeRef.current ? { ...x, highlighted } : x))),
         onCursor: setCursor,
@@ -140,18 +134,19 @@ export default function CodeEditor() {
   const switchTo = id => {
     const f = files.find(x => x.id === id); if (!f || id === active) return;
     activeRef.current = id; setActive(id); setRenaming(false);
-    if (editor.current) { editor.current.setDoc(f.doc, f.highlighted); editor.current.setLang(langOf(f.name)); }
+    if (editor.current) { editor.current.setDoc(f.doc, f.highlighted); editor.current.setLang(modeOf(f.name)); }
   };
   const addFile = (name, doc = '', focus = true) => {
     if (files.length >= MAX_FILES) { setToast({ text: `Máximo ${MAX_FILES} archivos abiertos: cierra uno antes.` }); return; }
     const f = { id: uid(), name, doc, highlighted: [] };
     setFiles(list => [...list, f]); activeRef.current = f.id; setActive(f.id);
-    if (editor.current) { editor.current.setDoc(doc, []); editor.current.setLang(langOf(name)); if (focus) setTimeout(() => editor.current?.focus(), 0); }
+    if (editor.current) { editor.current.setDoc(doc, []); editor.current.setLang(modeOf(name)); if (focus) setTimeout(() => editor.current?.focus(), 0); }
   };
   const newFile = () => {
-    let n = 1; while (files.some(f => f.name === `sin-titulo-${n}.${LANG_DEFAULT_EXT[lang] || 'txt'}`)) n++;
+    const ext = lang.id === 'dockerfile' ? 'txt' : lang.ext || 'txt';
+    let n = 1; while (files.some(f => f.name === `sin-titulo-${n}.${ext}`)) n++;
     // El foco va al nombre (para escribirlo ya); Enter lo confirma y el editor toma el foco.
-    addFile(`sin-titulo-${n}.${LANG_DEFAULT_EXT[lang] || 'txt'}`, '', false);
+    addFile(`sin-titulo-${n}.${ext}`, '', false);
     setRenaming(true);
   };
   const closeFile = id => {
@@ -162,7 +157,7 @@ export default function CodeEditor() {
     if (id === active) {
       const next = list[Math.min(idx, list.length - 1)];
       activeRef.current = next.id; setActive(next.id);
-      if (editor.current) { editor.current.setDoc(next.doc, next.highlighted); editor.current.setLang(langOf(next.name)); }
+      if (editor.current) { editor.current.setDoc(next.doc, next.highlighted); editor.current.setLang(modeOf(next.name)); }
     }
     if (closed.doc.trim()) setToast({ text: `Cerraste «${baseName(closed.name)}».`, undo: closed, at: idx });
   };
@@ -170,18 +165,21 @@ export default function CodeEditor() {
     const { undo, at } = toast; setToast(null);
     setFiles(list => { const l = list.filter(f => !(f.doc === '' && /^sin-titulo-1\.txt$/.test(f.name) && list.length === 1)); l.splice(Math.min(at, l.length), 0, undo); return l; });
     activeRef.current = undo.id; setActive(undo.id);
-    if (editor.current) { editor.current.setDoc(undo.doc, undo.highlighted); editor.current.setLang(langOf(undo.name)); }
+    if (editor.current) { editor.current.setDoc(undo.doc, undo.highlighted); editor.current.setLang(modeOf(undo.name)); }
   };
   const rename = value => {
     const name = cleanName(value);
     setRenaming(false);
     if (!name || name === file.name) return;
     setFiles(list => list.map(f => (f.id === active ? { ...f, name } : f)));
-    editor.current?.setLang(langOf(name));
+    editor.current?.setLang(modeOf(name));
   };
-  const changeLang = next => {
-    const stem = file.name.includes('.') ? file.name.slice(0, file.name.lastIndexOf('.')) : file.name;
-    rename(`${stem}.${LANG_DEFAULT_EXT[next]}`);
+  // Elegir un lenguaje cambia la extensión del archivo (es lo que decide el lenguaje, también al recargar o descargar).
+  const changeLang = id => {
+    const next = LANGUAGE_BY_ID[id]; if (!next) return;
+    const slash = file.name.lastIndexOf('/'), dir = file.name.slice(0, slash + 1), base = file.name.slice(slash + 1);
+    const stem = /^dockerfile$/i.test(base) ? 'main' : (base.includes('.') ? base.slice(0, base.lastIndexOf('.')) : base) || 'archivo';
+    rename(next.id === 'dockerfile' ? `${dir}Dockerfile` : `${dir}${stem}.${next.ext}`);
   };
   const toggleWrap = () => { const next = !wrap; setWrap(next); editor.current?.setWrap(next); };
   const copy = async () => {
@@ -233,10 +231,7 @@ export default function CodeEditor() {
   </div>;
   const footer = <div className="hce-status" aria-live="polite">
     <span>Ln {cursor.line}, Col {cursor.col}{cursor.sel ? ` · ${cursor.sel} sel.` : ''}{cursor.cursors > 1 ? ` · ${cursor.cursors} cursores` : ''}</span>
-    <label className="hce-lang" title="Cambiar el lenguaje (cambia la extensión del archivo)">
-      <span className="hce-sr">Lenguaje</span>
-      <select value={lang} onChange={e => changeLang(e.target.value)}>{Object.entries(LANG_NAME).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
-    </label>
+    <LanguagePicker value={lang} onChange={changeLang} />
     <span className="hce-status-lines">{status === 'ready' ? cursor.lines : lines.length} líneas</span>
     <span className={`hce-saved is-${saved}`}>{saved === 'saved' ? 'Guardado' : saved === 'pending' ? 'Guardando…' : 'Sin espacio'}</span>
   </div>;

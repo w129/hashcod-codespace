@@ -52,7 +52,7 @@ const shots = process.env.EDITOR_SHOTS;
     assert.equal(await card.locator('.hce-name').textContent(), 'app/api/chat/route.ts');
     assert.equal(await card.locator('.cm-line.hce-hl').count(), 5);
     await page.waitForFunction(() => [...(document.querySelector('section.hce .hce-host')?.shadowRoot?.querySelectorAll('.cm-line span') || [])].some(s => s.textContent === 'import' && getComputedStyle(s).color === 'rgb(207, 34, 46)'), null, { timeout: 15000 });
-    assert.equal(await card.locator('.hce-lang select').inputValue(), 'ts');
+    assert.match(await card.locator('.hce-lang-btn').textContent(), /TypeScript/);
     if (shots) { await page.waitForTimeout(400); await card.screenshot({ path: path.join(shots, 'editor-tarjeta.png') }); }
 
     // 2) Escribir, deshacer, varias líneas; clic en un número resalta la línea.
@@ -92,13 +92,40 @@ const shots = process.env.EDITOR_SHOTS;
     await rename.fill('hola.py'); await rename.press('Enter');
     await cm.click(); await page.keyboard.type('def saludo(nombre):\n    return f"Hola {nombre}"');
     await page.waitForFunction(() => [...(document.querySelector('section.hce .hce-host')?.shadowRoot?.querySelectorAll('.cm-line span') || [])].some(s => s.textContent === 'def' && getComputedStyle(s).color === 'rgb(207, 34, 46)'), null, { timeout: 15000 });
-    assert.equal(await card.locator('.hce-lang select').inputValue(), 'py');
+    assert.match(await card.locator('.hce-lang-btn').textContent(), /Python/);
     assert.ok(coreRequests.filter(u => /chunk-/.test(u)).length >= 2, 'la gramática de Python llegó en su propio trozo');
 
-    // 5b) Elegir el lenguaje en la barra de estado cambia la extensión (y vuelve).
-    await card.locator('.hce-lang select').selectOption('rb');
+    // 5b) Tocar el lenguaje abajo sube la barra con todos los lenguajes de Hashcod Command y sus iconos; buscar y elegir con el
+    //     teclado cambia la extensión y el resaltado; con el ratón también; Escape la cierra.
+    const langBtn = card.locator('.hce-lang-btn');
+    await langBtn.click();
+    const picker = page.locator('.hce-picker');
+    await picker.waitFor();
+    const [pb, lb] = [await picker.boundingBox(), await langBtn.boundingBox()];
+    assert.ok(pb.y + pb.height <= lb.y + 1, 'la barra sube por encima del lenguaje: ' + JSON.stringify({ pb, lb }));
+    assert.equal(await picker.locator('[role="option"]').count(), 61, 'los 58 lenguajes de Hashcod Command, más YAML, XML y Texto');
+    assert.deepEqual(await picker.locator('.hce-picker-group').allTextContents(), ['Bloques principales', 'Más lenguajes', 'Lenguajes modernos', 'Otros']);
+    assert.equal(await picker.locator('#hce-lang-python svg.hce-lang-svg--python-icon').count(), 1, 'Python con su icono SVG de los bloques');
+    assert.match(await picker.locator('#hce-lang-rust img').getAttribute('src'), /^https:\/\/img\.icons8\.com\//, 'Rust con su PNG de Icons8');
+    assert.equal(await picker.locator('#hce-lang-zig .hce-lang-badge').textContent(), 'Zi', 'Zig con su insignia de dos letras');
+    assert.equal(await picker.locator('#hce-lang-python').getAttribute('aria-selected'), 'true', 'el actual marcado');
+    await page.waitForFunction(() => [...document.querySelectorAll('.hce-picker img')].slice(0, 6).every(i => i.complete && i.naturalWidth > 0), null, { timeout: 15000 });
+    if (shots) await page.screenshot({ path: path.join(shots, 'editor-lenguajes-todos.png'), clip: { x: 0, y: Math.max(0, pb.y - 10), width: 700, height: Math.min(900 - Math.max(0, pb.y - 10), pb.height + 120) } });
+    await page.keyboard.type('rus');
+    assert.deepEqual(await picker.locator('[role="option"] .hce-picker-label').allTextContents(), ['Rust']);
+    if (shots) await page.screenshot({ path: path.join(shots, 'editor-lenguajes.png'), clip: { x: 0, y: Math.max(0, pb.y - 10), width: 700, height: Math.min(900 - Math.max(0, pb.y - 10), pb.height + 120) } });
+    await page.keyboard.press('Enter');
+    await picker.waitFor({ state: 'detached' });
+    assert.equal(await card.locator('.hce-name').textContent(), 'hola.rs');
+    assert.match(await langBtn.textContent(), /Rust/);
+    await langBtn.click(); await picker.waitFor();
+    await picker.locator('#hce-lang-ruby').click();
     assert.equal(await card.locator('.hce-name').textContent(), 'hola.rb');
-    await card.locator('.hce-lang select').selectOption('py');
+    await langBtn.click(); await picker.waitFor();
+    await page.keyboard.press('Escape');
+    await picker.waitFor({ state: 'detached' });
+    assert.equal(await card.locator('.hce-name').textContent(), 'hola.rb', 'Escape no cambia nada');
+    await langBtn.click(); await page.keyboard.type('python'); await page.keyboard.press('Enter');
     assert.equal(await card.locator('.hce-name').textContent(), 'hola.py');
 
     // 6) Abrir un archivo del equipo (Go); cerrarlo y deshacer.
@@ -107,7 +134,7 @@ const shots = process.env.EDITOR_SHOTS;
     await card.locator('input[type="file"]').setInputFiles(goFile);
     await card.locator('.hce-tab[data-active] button', { hasText: 'main.go' }).waitFor();
     assert.match(await cm.textContent(), /fmt\.Println/);
-    assert.equal(await card.locator('.hce-lang select').inputValue(), 'go');
+    assert.match(await card.locator('.hce-lang-btn').textContent(), /^Go$/);
     await card.getByRole('button', { name: 'Cerrar main.go' }).click();
     await page.locator('.hce-toast', { hasText: 'Cerraste «main.go»' }).waitFor();
     await page.locator('.hce-toast').getByRole('button', { name: 'Deshacer' }).click();

@@ -5,11 +5,15 @@ del archivo, acciones (ajustar líneas, descargar, copiar, vista amplia) y el c�
 
 ## Qué hace
 
-- **Editar** con CodeMirror 6: resaltado de 21 lenguajes (TypeScript/TSX, JavaScript/JSX, Python, HTML, CSS, JSON, Markdown, PHP,
-  SQL, Java, C/C++, Rust, Go, XML, YAML, Shell, Ruby, Swift, Kotlin, texto), deshacer/rehacer, autocompletado, cierre de
+- **Editar** con CodeMirror 6: resaltado de sintaxis por lenguaje, deshacer/rehacer, autocompletado, cierre de
   paréntesis, plegado, varios cursores (Alt+clic), selección en bloque, sangría con Tab (Esc y luego Tab sale del editor).
 - **Buscar y reemplazar** con Ctrl+F (en español), ir a una línea con Ctrl+Alt+G.
 - **Resaltar líneas**: clic en el número de línea (como las líneas «highlighted» del CodeBlock); siguen a su texto al editar.
+- **Lenguaje**: abajo, en la barra de estado, se toca el lenguaje y sube una barra con los 58 lenguajes de Hashcod Command (más YAML,
+  XML y Texto), con los mismos iconos de sus bloques: los 6 principales en SVG, los demás en PNG de Icons8 y los modernos con su
+  insignia de dos letras. Tiene buscador, el actual marcado, flechas, Enter y Esc. Elegir uno cambia la extensión del archivo
+  (`code-editor/languages.js` toma la lista de `center-empty-state-build/hatch-extra-languages-data.js`, la misma de los bloques;
+  `code-editor/LanguagePicker.jsx`). Los que no tienen gramática propia en CodeMirror usan la más parecida o se ven como texto.
 - **Archivos**: pestañas (hasta 12), archivo nuevo, abrir archivos de tu equipo (texto, hasta 1 MB), renombrar con clic en el
   nombre (la extensión decide el lenguaje) o elegir el lenguaje en la barra de estado, cerrar con «Deshacer».
 - **Descargar** el archivo y **copiar** su texto exacto. **Vista amplia** (el mismo editor, con su historial) y Esc para volver.
